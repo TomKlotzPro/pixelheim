@@ -36,11 +36,16 @@ func dives() -> bool:
 func _physics_process(delta: float) -> void:
 	_aloft = _flies() and not down() and not (dives() and _held > 0.0) and world.foes.in_fight(Foes.CALM_S)
 	super(delta)
-	if dives() and not GameState.settings.reduce_motion:
-		# Up over its foe for as long as it draws back, then down in a breath.
-		var takes := DRAWN if _wind >= 0.0 or _held <= 0.0 else LANDS
-		_climbed = move_toward(_climbed, DIVES_FROM if _wind >= 0.0 else 0.0, DIVES_FROM / takes * delta)
-		sprite.position.y = roundf(_rest - _climbed)
+	_climb(delta)
+
+
+## Up over its foe for as long as it draws back, then down in a breath.
+func _climb(delta: float) -> void:
+	if not dives() or GameState.settings.reduce_motion:
+		return
+	var takes := DRAWN if _wind >= 0.0 or _held <= 0.0 else LANDS
+	_climbed = move_toward(_climbed, DIVES_FROM if _wind >= 0.0 else 0.0, DIVES_FROM / takes * delta)
+	sprite.position.y = roundf(_rest - _climbed)
 
 
 func _walk_to(to: Vector2, speed: float, delta: float) -> void:

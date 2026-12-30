@@ -104,9 +104,12 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if _sees != null:
 		_sees.position = hero - global_position
+	_shadow.visible = _perch.is_empty() or _going
+
+
+func _climb(delta: float) -> void:
 	if _pass == null or not _pass.is_running():
 		_high = move_toward(_high, _height(), CLIMBS * delta)
-	_shadow.visible = _perch.is_empty() or _going
 
 
 ## How high it wants to be: on what it is perched on once it is there, and a
@@ -307,7 +310,7 @@ func _leaves_on(foe: Enemy, _takes: int, _first: bool) -> void:
 	if not _knows("point_out"):
 		return
 	foe.wounds.pointed_until = GameClock.played() + POINTS_S
-	if foe.get_node_or_null("Beak") == null:
+	if foe.get_node_or_null("beak") == null:
 		foe.add_child(Beak.new())
 
 
@@ -340,7 +343,7 @@ class Beak extends Sprite2D:
 	static var _drawn: Texture2D
 
 	func _init() -> void:
-		name = "Beak"
+		name = "beak"
 		if _drawn == null:
 			_drawn = ImageTexture.create_from_image(Marks.lettered(ART, INKS))
 		texture = _drawn

@@ -103,7 +103,7 @@ func test_the_hero_hits_whom_it_points_out_harder_for_a_while() -> void:
 		var had := int(foe.fighter["hp"])
 		foe.wounds.seared(100, null, false)
 		assert_eq(had - int(foe.fighter["hp"]), 115 if age == 2 else 100, "at %d" % age)
-		assert_eq(foe.get_node_or_null("Beak") != null, age == 2, "its mark over it")
+		assert_eq(foe.get_node_or_null("beak") != null, age == 2, "its mark over it")
 		foe.wounds.pointed_until = GameClock.played()
 		had = int(foe.fighter["hp"])
 		foe.wounds.seared(100, null, false)
