@@ -30,6 +30,10 @@ func test_the_fall_comes_down_where_the_wall_is() -> void:
 	for x in range(foot.x - 3, foot.x + 4):
 		assert_true(DungeonLook.solid(map.grid, Vector2i(x, foot.y - 1)), "rock at %d" % x)
 		assert_true(map.is_walkable(Vector2i(x, foot.y)), "floor at %d" % x)
+	# A hero saved where the wall came forward for it wakes beside it.
+	for was: Vector2i in [Vector2i(28, 22), Vector2i(31, 21), Vector2i(33, 21), Vector2i(33, 22)]:
+		var woke := Ways.standing(map, was)
+		assert_true(map.is_walkable(woke) and Vector2(woke - was).length() < 3.0, "%s wakes at %s" % [was, woke])
 
 
 func test_the_bridge_is_walked_and_the_dark_round_it_is_not() -> void:
