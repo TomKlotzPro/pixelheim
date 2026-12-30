@@ -391,6 +391,21 @@ func test_a_hint_read_gives_its_place_to_the_fight() -> void:
 	assert_eq(_up(), "", "the roll's: as long as a line, no longer: %s" % said)
 
 
+## Wenna's rope and the post box's word, said on the road's edge, stood over the
+## pack that came next: what can wait steps aside as a fight starts, a line of
+## the fight stays, and it is said in full once it is over.
+func test_what_can_wait_steps_aside_as_a_fight_starts() -> void:
+	world.messages.log_lines(["Old Wenna sends Brin's best rope."], true)
+	assert_eq(_lines(), ["Old Wenna sends Brin's best rope."])
+	world.foes.fighting = true
+	world.messages.log_fight("Orc Raider roars!")
+	world.messages.update()
+	assert_eq(_lines(), ["Orc Raider roars!"], "the fight has the screen")
+	world.foes.fighting = false
+	(world.messages.log_box.get_child(-1).get_meta("fade") as Tween).custom_step(30.0)
+	assert_eq(_lines(), ["Old Wenna sends Brin's best rope."], "in full, after it")
+
+
 ## The potion's hint, up 1.5 s, was cut by Shield Slam's stun line and never
 ## shown again, already seen. Only the roll's is gone once read: any other
 ## steps aside and comes back after the line, for its full time (PIX-433).

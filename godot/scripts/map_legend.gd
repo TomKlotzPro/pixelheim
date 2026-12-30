@@ -36,7 +36,7 @@ func fill(painting: MapPainting) -> void:
 	# The post roads carried along.
 	if not places.mapped().is_empty():
 		marks.append(["Post roads", Swatch.ROAD])
-	if painting.home and not MapPlaces.givers(painting.world).is_empty():
+	if painting.sees_folk() and not MapPlaces.givers(painting.world).is_empty():
 		marks.append(["Quest", "quest"])
 	# Whom the satchel's post is for.
 	if not places.post_cells().is_empty():

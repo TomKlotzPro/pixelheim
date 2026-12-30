@@ -572,6 +572,10 @@ func update() -> void:
 	_hold_hint_for_card()
 	_old_news()
 	var fighting := _fighting()
+	if fighting:
+		# What can wait and stands there as one starts waits it out: Wenna's
+		# rope and the post box's word stood over a pack's first blows.
+		_step_aside(_log.showing.filter(func(entry: Dictionary) -> bool: return entry["later"]))
 	if _message_now != "" and not _message_tagged and GameClock.seconds() - _message_since >= PLAIN_MESSAGE_S:
 		# A plain message gives way to whatever comes next.
 		_plate.gone(_shown)
