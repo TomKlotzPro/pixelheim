@@ -22,9 +22,8 @@ const PAWS := 0.12
 const BACKS := 20.0
 const SKIDS := 26.0
 const STANDS_S := 0.35
-## So near its line the hero is in its way; so far off it on either side, past
-## half of theirs, its horns still catch a foe.
-const CLEAR := 12.0
+## So far off its line on either side, past half of theirs, its horns still catch
+## a foe.
 const CATCHES := 6.0
 ## It is up again, on its way to where it runs from, so long before it can.
 const SETS_OFF := 1.0
@@ -104,11 +103,11 @@ func _end(from: Vector2, foe: Enemy) -> Vector2:
 ## Open ground all the way, never by a way out, and the hero not on it.
 func _clear(from: Vector2, to: Vector2) -> bool:
 	var hero := world.player.global_position
-	if hero.distance_to(Geometry2D.get_closest_point_to_segment(hero, from, to + from.direction_to(to) * half)) < CLEAR:
+	if hero.distance_to(Geometry2D.get_closest_point_to_segment(hero, from, to + from.direction_to(to) * half)) < TOES:
 		return false
-	var steps := ceili(from.distance_to(to) / TOES)
-	for nth in steps:
-		if world.map.portals.has(Packs.cell_of(to.lerp(from, float(nth) / steps))):
+	var steps := maxi(1, ceili(from.distance_to(to) / 6.0))
+	for nth in steps + 1:
+		if world.map.portals.has(Packs.cell_of(from.lerp(to, float(nth) / steps))):
 			return false
 	return Packs.walks_straight(world.map, from, to)
 
@@ -254,10 +253,12 @@ func _worth_it(spot: Vector2) -> bool:
 	return about.size() >= MANY or about.any(func(foe: Enemy) -> bool: return foe.boss_like)
 
 
-## In among those about the hero, to strike the ground there.
+## In among those about the hero, at the furthest up to them, to strike the ground
+## there.
 func _among_them(foe: Enemy, delta: float) -> void:
-	if not _worth_it(global_position):
-		_walk_to(_flank(foe.global_position, reach_of(foe)), HURRY, delta)
+	var hero := world.player.global_position
+	if not _worth_it(global_position) and global_position.distance_to(hero) > TOES:
+		_walk_to(hero, HURRY, delta)
 		return
 	if gait.rest(delta) or not gait.walking:
 		facing = _side_of(foe)
