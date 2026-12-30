@@ -9,8 +9,10 @@ extends Node
 
 ## How far its point stands over what it's for.
 const PROMPT_CLEAR := 1.0
-## A hat's height over the hero's own.
+## A hat's height over the hero's own, and how much of their side it may graze
+## (leaning over the water, they were in the way of its cap).
 const HAT := 5.0
+const GRAZES := 4.0
 ## How fast it slides to what E meets next, and shows, a second; and how far
 ## under its place it comes in, or dips as E is pressed.
 const SLIDES := 13.0
@@ -159,7 +161,7 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 ## over their head instead, in the same column.
 static func spot_over(target: Rect2, size: Vector2, hero := Rect2()) -> Vector2:
 	var spot := Vector2(target.get_center().x - size.x / 2.0, target.position.y - PROMPT_CLEAR - size.y)
-	if hero.has_area() and Rect2(spot, size).grow(1.0).intersects(hero):
+	if hero.has_area() and Rect2(spot, size).grow(1.0).intersects(hero.grow_individual(-GRAZES, 0.0, -GRAZES, 0.0)):
 		spot.y = hero.position.y - HAT - size.y
 	return spot.snappedf(PromptTag.PIXEL)
 
