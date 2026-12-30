@@ -285,35 +285,6 @@ def lash():
     return {'frames': frames, 'fps': 20, 'glow': False, 'at': [46, 24], 'way': 'side', 'strikes': 1}
 
 
-# ---- steel, thrown all round ----
-def knives():
-    """Knives in every direction: a wheel of them that opens, each with the line it draws."""
-    n, frames, x, y = 9, [], 47.5, 40
-    for i in range(n):
-        cel = Cel(96, 80)
-        r = (9, 21, 31, 37, 40.5, 42.5, 43.5, 44, 44.5)[i]
-        for k in range(14):
-            a = np.radians(360 / 14 * k + 9)
-            way = np.array([np.cos(a), .82 * np.sin(a)])
-            here = np.array([x, y]) + way * (r - (k % 3) * 2)
-            if i < 6:
-                back = here - way * (4, 10, 11, 8, 5, 3)[i]
-                bands(cel, deep(cel, curve(back, here), [.6, 1.1]), [('iron', 4), ('iron', 5)], (0, .8))
-            if i < 7:
-                size = 1 if i < 5 else .7
-                bite, hilt = here + way * 6 * size, here - way * 4 * size
-                blade = deep(cel, curve(here, bite), [1.7 * size, 1.4 * size, .6]) > 0
-                grip = deep(cel, curve(hilt, here), [1.1, 1.1]) > 0
-                cel.fill(grow(blade | grip), 'ink', 0)
-                cel.fill(grip, 'madder', 2)
-                cel.fill(blade, 'iron', 4)
-                cel.fill(blade & ~move(blade, 1, 1), 'iron', 5)
-            elif (k + i) % 2:
-                cel.rect(round(here[0]), round(here[1]), round(here[0]) + 1, round(here[1]), C('iron', 4))
-        frames.append(cel)
-    return {'frames': frames, 'fps': 20, 'glow': False, 'at': [48, 36], 'strikes': 2}
-
-
 def roar():
     """A shout, seen: three fronts of it one behind the other, each in four long bows, thinner as it goes."""
     n, frames, x, y = 10, [], 47.5, 40
@@ -508,5 +479,5 @@ def lance_burst():
     return {'frames': frames, 'fps': 18, 'glow': False, 'at': [36, 32]}
 
 
-SPELLS = {f.__name__: f() for f in (ignite, inferno, supernova, noon, dawn, frost_nova, heaven_bolt, storm_lash, lash, knives, roar, shaken, barbed_arrow, steel_arrow, heart_arrow, dark_arrow, twin_arrows, age_arrow,
+SPELLS = {f.__name__: f() for f in (ignite, inferno, supernova, noon, dawn, frost_nova, heaven_bolt, storm_lash, lash, roar, shaken, barbed_arrow, steel_arrow, heart_arrow, dark_arrow, twin_arrows, age_arrow,
                                     pierced_steel, pierced_heart, pierced_ages, lance, lance_burst)}

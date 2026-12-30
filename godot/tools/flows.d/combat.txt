@@ -105,7 +105,7 @@ skillfx-still | --role ranger fight --wait 0.12 still | skillfx=arrow,(great_imp
 mend-whole | --role cleric --keys 1 --wait 0.3 --lang en | plate=You're already at full health\. skillfx= | combat
 # A rogue's Shadowstep (PIX-455) crosses the gap to the orc two cells off,
 # from (40, 30) to its far side past (42, 30), and strikes it there.
-shadowstep | --role rogue --level 10 cast --skill 3 --wait 0.5 | cell=\(4[34], \d+\) skillfx=smoke_vanish drawn \d+ | combat
+shadowstep | --role rogue --path assassin --level 10 cast --skill shadowstep --wait 0.5 | cell=\(4[34], \d+\) skillfx=tear drawn \d+ | combat
 # Foes that shoot (PIX-410): a coast gunner and a Greyhold bowman stood
 # where a ranger's bow reaches, two cells off, hold there, glow and loose
 # their ball or arrow, and it strikes before they fall: a bite never
