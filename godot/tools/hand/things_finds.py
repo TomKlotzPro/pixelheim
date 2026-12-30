@@ -29,19 +29,15 @@ HERB = '''
 ...22...'''.split()
 
 REED = '''
-.....B.......
-.....Bb......
-.....Bb...B..
-.B...Bb...Bb.
-.Bb..bb...Bb.
-.Bb...g...bb.
-.bb...g...g..
-..g.h.g..hg..
-..g.h.gh.hg.h
-h.gh.hgh.gghh
-.hgghggggggh.
-..hgGgGgGgh..
-...GGgGGgG...'''.split()
+......Bb.
+......Bb.
+.Bb...Bb.
+.Bb...Bb.
+.Bb....g.
+..g.h..g.
+h.g.h.hg.
+.hg.ghgh.
+..GgGgGg.'''.split()
 
 SHARD = '''
 ...4....
