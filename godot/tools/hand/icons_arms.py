@@ -142,7 +142,7 @@ SMALL = {
         '.......R.th...',
         '..........oh..',
         '...........oh.',
-        '............th'], dmwl=('slate', 2), gG=('gilt', 1), rR=('woad', 0), th=('boot', 1), o=('tan', 2)),
+        '............th'], dmwl=('slate', 2), gG=('gilt', 1), rR=('red', 1), th=('boot', 1), o=('tan', 2)),
     'bell_clapper': small_mace('tarnish', (4, 5, 3, 1), 'boot', 'iron'),
     'morning_star': small([
         '.....g........',
@@ -191,7 +191,7 @@ SMALL = {
         '........th....',
         '.........th...',
         '..........th..',
-        '...........th.'], dmw=('pale', 3), gG=('silver', 1), th=('woad', 0)),
+        '...........th.'], dmw=('ivory', 2), gG=('silver', 1), th=('woad', 0)),
     'late_harvest': small([
         '...wwwwww.....',
         '.gwwmmmmwww...',
@@ -317,7 +317,7 @@ def long_lancet(c):
 
 def long_watch(c):
     leaf(c, 'slate', True)
-    tassel(c, 'woad', 0)
+    tassel(c, 'red', 1)
     bar(c, 21, 25, 3, [C('gilt', t) for t in (3, 2, 1, 2, 1)])
     c.fill(tube([(20, 20), (23, 23)], .9), 'tan', 3)  # worn pale where they leaned
     c.fill(tube([(20.5, 19.5), (23, 22)], .3), 'tan', 4)
@@ -398,7 +398,7 @@ def reaper(c, ramp, haft, mid, collar, sickle):
     m = shape(*curve(*sickle))
     c.fill(m, ramp, 3)
     c.fill(m & ~move(m, 0, 2), ramp, 4)
-    c.fill(m & ~move(m, 0, 1), ramp, 5 if ramp not in ('blackiron', 'wine') else 4)
+    c.fill(m & ~move(m, 0, 1), ramp, 5 if ramp not in ('blackiron', 'wine', 'ivory') else 4)
     c.fill(m & ~move(m, 0, -1) & ~move(m, -1, 0), ramp, 2)
     form(c, tube([(3, 4), (6, 7)], 1.7), collar, 2)
 
@@ -412,7 +412,7 @@ def borrowed_scythe(c):
 
 
 def last_quarter(c):
-    reaper(c, 'pale', 'woad', 1, 'silver', [(2, 4), (7, 1), (15, 1), (22, 4.6), (26, 12), (25, 19), (19, 22), (22, 17), (21, 12), (16, 8), (9, 7), (4, 8), (2, 4)])
+    reaper(c, 'ivory', 'woad', 1, 'silver', [(2, 4), (7, 1), (15, 1), (22, 4.6), (26, 12), (25, 19), (19, 22), (22, 17), (21, 12), (16, 8), (9, 7), (4, 8), (2, 4)])
     for x, y in ((11, 13), (18, 20)):
         dots(c, C('ivory', 4), (x, y))
 

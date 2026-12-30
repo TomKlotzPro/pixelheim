@@ -2400,7 +2400,7 @@
       "damage": 17,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [0.9, 0.67, 0.44]
+      "tint": [0.86, 0.76, 0.48]
     },
     "last_word": {
       "name": "Last Word",
