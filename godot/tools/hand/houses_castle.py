@@ -377,7 +377,7 @@ def left_wing(c, Y):
     up = lambda h: Y - h
     yy, xx = grid_of(c)
     one = Cel(c.w, c.h)
-    wall(one, 90, up(108), 250, up(50), 71, 8)
+    wall(one, 80, up(108), 250, up(50), 71, 8)
     for x in (92, 164, 196, 226):
         beam(one, x, up(106), x, up(52))
     beam(one, 90, up(72), 250, up(72), 3)
@@ -672,7 +672,7 @@ def pigeon(c, x, y, k=0):
 def gardens(c, Y):
     """In the hollow before the curtains: roses, box in pots, whatever grows on a warm wall, and the kitchen's cabbages, which were there first."""
     up = lambda h: Y - h
-    leafy(c, [(240 - k * 1.6 + 3 * np.sin(k), up(8 + k * 7), 6.4 - k * .5, 24 - k) for k in range(10)], 134, (2, 3, 4), flowers=[(240 - round(k * 1.6 + 3 * np.sin(k)) * -1 * -1 + (k % 3) - 1, up(10 + k * 7)) for k in range(8)])
+    leafy(c, [(240 - k * 1.6 + 3 * np.sin(k), up(8 + k * 7), 6.4 - k * .5, 24 - k) for k in range(10)], 134, (2, 3, 4), flowers=[(round(240 - k * 1.6 + 3 * np.sin(k)) + k % 3 - 1, up(9 + k * 7)) for k in range(8)])
     leafy(c, [(473 + 3 * np.sin(k), up(8 + k * 8), 6.4 - k * .5, 26 - k) for k in range(10)], 135, (2, 3, 4))
     for x, wide, tall, seed in ((96, 20, 17, 150), (218, 26, 20, 153), (374, 15, 14, 154)):
         bush(c, x, up(1), wide, tall, seed)
@@ -694,6 +694,7 @@ def castle_great():
     sway += flags + ends(c, Y)
     birch(c, 68, Y - 126, 40, 142)
     old_tower(c, 49, Y, 141)
+    rooted(c, Y, 143, door_)
     gardens(c, Y)
     for x, h, k in ((101, 155, 0), (109, 155, 1), (20, 180, 1), (324, 99, 1), (452, 157, 0), (460, 157, 1)):
         pigeon(c, x, Y - h, k)
@@ -701,7 +702,6 @@ def castle_great():
     standing(c, boots, 340, Y - 1)
     c.c[Y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
     c.c = np.where(grow(c.a & (c.c != INK)) & ~c.a, INK, c.c)
-    rooted(c, Y, 143, door_)
     return c, p.facts(door_, smokes, lamp, sway=sway, lamps=others)
 
 
