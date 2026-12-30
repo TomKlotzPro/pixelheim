@@ -1,5 +1,5 @@
 {
-  "about": "The crown's realm (Realm): the foes' camps its troops can free, and the places that ask to join it once theirs is free. A camp is a pack's own (combat.json's spawn): once free the pack lives at `away`, off the road, and the crown keeps a post where it was. `alone`: the troops free it by themselves overnight; else they wait there for the hero. `lead`: whom of the guard (town.json's `guard`) marches at their head.",
+  "about": "The crown's realm (Realm): the foes' camps its troops can free, and the places that ask to join it once theirs is free. A camp is a pack's own (combat.json's spawn): once free the pack lives at `away`, off the road, and the crown keeps a post where it was. `post`: what it sets down there, the standard first; `keepers`: who stays, as npcs.json's villagers (the first keeps the fire at night), and whoever stops by in their `hours`. `post`: what it sets down there, the standard first; `keepers`: who stays, as npcs.json's villagers (the first keeps the fire at night), and whoever stops by in their `hours`. `alone`: the troops free it by themselves overnight; else they wait there for the hero. `lead`: whom of the guard (town.json's `guard`) marches at their head.",
   "camps": [
     {
       "id": "goblins",
@@ -23,8 +23,8 @@
           "y": 43,
           "wander": true,
           "lines": [
-            "They left the sign. \"Toll\". I've turned it round, Majesty. It says \"Toll\" on the other side too.",
-            "People still pay. I don't know what to do with all the buttons."
+            "They left the sign. \"Toll\". I turned it round. It says \"Toll\" on the other side too.",
+            "People still pay, Majesty. What do I do with all the buttons?"
           ],
           "evening": {"mapId": "overworld", "x": 82, "y": 44, "face": "right", "lines": ["You can hear them snore from here, over the hill. They take turns."]}
         },
@@ -36,7 +36,7 @@
           "pose": "task",
           "wander": false,
           "hours": [9, 18],
-          "line": "I stopped to pay the toll. There isn't one? I'll stay a bit, then. I'd set the time aside."
+          "line": "I stopped to pay the toll. There isn't one? I'll stay a while, then. I'd set the time aside."
         }
       ]
     },
@@ -56,14 +56,14 @@
       "post": [{"art": "standard_crown", "x": 17, "y": 42}, {"art": "spear_rack", "x": 24, "y": 41}],
       "keepers": [
         {
-          "name": "Dunstan",
+          "name": "Avice",
           "sprite": "recruit_shield",
           "x": 20,
           "y": 43,
           "wander": true,
           "lines": [
-            "One of them came back for his slippers. He has no feet to speak of, Majesty. I gave him the slippers.",
-            "They folded everything before they left. Even the tent pegs."
+            "One of them came back for his slippers. He's all bone, Majesty. I gave him the slippers.",
+            "They left a note. \"Mind the third peg.\" I read it on my way down."
           ],
           "evening": {"mapId": "overworld", "x": 21, "y": 43, "face": "right", "lines": ["He's been back. He says the left one isn't his."]}
         },
@@ -102,7 +102,7 @@
           "x": 14,
           "y": 15,
           "wander": true,
-          "lines": ["They left a stew on. That was days ago. It's still getting better.", "I've stopped asking what's in it."],
+          "lines": ["They left a stew on. That was days ago, and it's still getting better.", "I've stopped asking what's in it."],
           "evening": {
             "mapId": "overworld",
             "x": 16,
@@ -117,8 +117,14 @@
           "x": 18,
           "y": 15,
           "wander": true,
-          "lines": ["One of them wrote down how to keep their fire. \"Do not blow. Respect it.\"", "So I say good morning to it."],
-          "evening": {"mapId": "overworld", "x": 19, "y": 14, "face": "left", "lines": ["Good evening. That was for the fire, Majesty. But good evening."]}
+          "lines": ["They wrote down how to keep their fire. \"Never blow. It takes offence.\"", "So I say good morning to it. It's been faultless since."],
+          "evening": {
+            "mapId": "overworld",
+            "x": 19,
+            "y": 14,
+            "face": "left",
+            "lines": ["Good evening. That was for the fire, Majesty. Good evening to you too."]
+          }
         }
       ]
     },
@@ -134,7 +140,7 @@
       "words": "Pirates on the beach. They've been leaving tomorrow for two years.",
       "sent": "Odd and Even head for the sea. Neither of them can swim. Both have said so.",
       "report": "They left today, Majesty. We helped with the packing. And with the direction.",
-      "away": {"x": 29, "y": 8},
+      "away": {"x": 28, "y": 3},
       "post": [{"art": "standard_crown", "x": 48, "y": 5}, {"art": "supply_crates", "x": 46, "y": 4}],
       "keepers": [
         {
@@ -143,7 +149,7 @@
           "x": 41,
           "y": 7,
           "wander": true,
-          "lines": ["They got as far as the pond, Majesty. They've launched.", "There's an anchor in the tent. I sleep round it."],
+          "lines": ["They got as far as the pond, Majesty. They've launched.", "They left an anchor in the tent. I sleep round it."],
           "evening": {"mapId": "saltmere", "x": 44, "y": 7, "face": "right", "lines": ["At night they sing about the open sea. You can see the other bank."]}
         }
       ]
@@ -169,10 +175,7 @@
           "x": 39,
           "y": 30,
           "wander": true,
-          "lines": [
-            "Mind the hole. They dug it, then they dug another to put the earth in.",
-            "It's good work, Majesty. I've put a rope round it. People come to look."
-          ],
+          "lines": ["Mind the hole. They dug it, then a second one to put the earth in.", "It's good work, Majesty. People come to look at it."],
           "evening": {"mapId": "blackiron", "x": 34, "y": 29, "face": "right", "lines": ["Put your ear to the ground. That's them. They've been round twice."]}
         }
       ]
@@ -198,13 +201,13 @@
           "x": 38,
           "y": 22,
           "wander": true,
-          "lines": ["They come up at dusk, see the crown's colours and apologise. Then they go down again.", "One left me a candle. It's a very good candle."],
+          "lines": ["They come up at dusk, see our colours and apologise. Then they go down again.", "One of them left me a candle. It's a very good candle."],
           "evening": {
             "mapId": "mirefen",
             "x": 39,
             "y": 21,
             "face": "right",
-            "lines": ["If somebody thin asks you the time, Majesty, tell him the truth. It's late."]
+            "lines": ["Somebody thin may ask you the time, Majesty. Tell him it's late. He knows."]
           }
         }
       ]
@@ -245,7 +248,7 @@
           "x": 20,
           "y": 21,
           "wander": true,
-          "lines": ["They left us their chairs. We need a ladder.", "You can see the whole wood from up there, though."],
+          "lines": ["They left us their chairs. We need a ladder.", "You can see the whole wood from up there. We take turns."],
           "evening": {"mapId": "deepwood", "x": 18, "y": 23, "face": "left", "lines": ["He takes requests now. We shouted one. He sang the goat."]}
         },
         {
@@ -281,24 +284,23 @@
           "x": 45,
           "y": 22,
           "wander": true,
-          "lines": ["The turncoats left their coats behind. Turned, all of them. We've turned them back.", "They fit. That's what worries me, Majesty."],
-          "evening": {"mapId": "greyhold", "x": 46, "y": 22, "face": "right", "lines": ["It's a warm coat. I only wear it the right way round."]}
+          "lines": ["They left their coats. Every one of them turned. We've turned them back.", "They fit, Majesty. That's what worries me."],
+          "evening": {"mapId": "greyhold", "x": 46, "y": 22, "face": "right", "lines": ["It's a warm coat. I wear it the right way round."]}
         },
         {
           "name": "Marl",
           "sprite": "recruit_spear",
-          "x": 39,
-          "y": 23,
-          "wander": false,
-          "lines": ["One of them comes by on Sundays. He asks if we still get paid.", "I say yes. He sits down for a while."],
+          "x": 52,
+          "y": 20,
+          "wander": true,
+          "lines": ["One of them comes by on Sundays to ask if we still get paid.", "I say yes. He sits down for a while."],
           "evening": {
             "mapId": "greyhold",
             "x": 48,
             "y": 22,
             "face": "left",
-            "lines": ["He asked if there was a place left. I said I'd mention it. There. I've mentioned it."]
-          },
-          "face": "left"
+            "lines": ["He asked if there was a place left. I said I'd mention it. I've mentioned it."]
+          }
         }
       ]
     },
@@ -323,14 +325,8 @@
           "x": 44,
           "y": 17,
           "wander": true,
-          "lines": ["The captain left us three pairs of socks. There are two of us. We've drawn up a list.", "It's my day, Majesty. Look. Both feet."],
-          "evening": {
-            "mapId": "frostgate",
-            "x": 46,
-            "y": 16,
-            "face": "right",
-            "lines": ["It's her turn tonight. I'm standing close to the fire. That smell is my boot."]
-          }
+          "lines": ["The captain left us a pair of socks. There are two of us. There's a list.", "It's my day, Majesty. Look. Both feet."],
+          "evening": {"mapId": "frostgate", "x": 46, "y": 16, "face": "right", "lines": ["Ingrith has the socks tonight. That smell is my boot, by the fire."]}
         },
         {
           "name": "Ingrith",
@@ -339,8 +335,8 @@
           "y": 17,
           "wander": true,
           "lines": [
-            "The yetis left hair on everything. It's warm. We've stopped sweeping.",
-            "One waves from up there in the mornings. We wave back. It's only manners."
+            "The yetis left hair on everything. We've stopped sweeping. It's warm.",
+            "One of them waves from up there in the mornings. We wave back. It's only manners."
           ],
           "evening": {"mapId": "frostgate", "x": 49, "y": 16, "face": "left", "lines": ["He's up there now. I can't see him. I'm waving anyway."]}
         }

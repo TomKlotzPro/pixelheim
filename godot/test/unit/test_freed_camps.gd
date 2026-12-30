@@ -36,6 +36,12 @@ func _planned(entry: Dictionary) -> MapView:
 	return view
 
 
+func _fete() -> SettlementState:
+	var fete := SettlementState.new()
+	fete.festival = {"until": DayNight.DAY_CYCLE_STEPS * 3}
+	return fete
+
+
 func _fire(view: MapView) -> Vector2i:
 	return view.camps.values().filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "crown")[0]["fire"]
 
@@ -120,6 +126,7 @@ func test_somebody_keeps_it_by_day_and_by_the_fire_at_night() -> void:
 				assert_false(said.has(line), "said once: %s" % line)
 				said[line] = true
 			if npc.has("evening"):
+				assert_true(Evenings.goes(npc, GameState.progression, _fete(), 0), "%s: on a festival's night too" % who)
 				var night := _cell(npc["evening"])
 				assert_true(map.is_walkable(night) and not map.covered.has(night), "%s by night at %s" % [who, night])
 				assert_lte((night - fire).length(), 2.3, "%s: by the fire" % who)

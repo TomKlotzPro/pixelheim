@@ -28,8 +28,9 @@ static func goes(npc: Dictionary, progression: ProgressionState, settlement: Set
 	var evening: Dictionary = npc.get("evening", {})
 	if evening.is_empty() or progression.prologue != Prologue.DONE or progression.bells != Bells.NONE:
 		return false
-	# A festival's evening is spent on the square, with everyone.
-	if day * DayNight.DAY_CYCLE_STEPS + FALLEN < int(settlement.festival.get("until", 0)):
+	# A festival's evening is spent on the square, with everyone; but a camp of
+	# the crown's is kept all the same.
+	if not npc.has("camp") and day * DayNight.DAY_CYCLE_STEPS + FALLEN < int(settlement.festival.get("until", 0)):
 		return false
 	if evening.has("needs") and evening["needs"] not in Town.done_projects(settlement):
 		return false

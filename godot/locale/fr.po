@@ -22653,6 +22653,10 @@ msgid "All four keepsakes home, and half the Reach in your streets: Pixelheim ca
 msgstr "Les quatre souvenirs rentrés au pays, et la moitié de la Marche des Cendres dans vos rues : Pixelheim peut devenir un bourg."
 
 #: assets/data/town.json
+msgid "All round the walls"
+msgstr ""
+
+#: assets/data/town.json
 msgid "An ember lamp burns at the Mirefen Pass, grave moss in its cage: the fog thins round it."
 msgstr "Une lampe de braise brûle au passage des Marais de Fange, de la mousse des tombes dans sa cage : le brouillard se dissipe autour."
 
@@ -22745,6 +22749,10 @@ msgid "City"
 msgstr "Cité"
 
 #: assets/data/town.json
+msgid "Cobbles from your gate to the last milestone. Everyone walks a quarter faster on them."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Come and look!"
 msgstr "Venez voir !"
 
@@ -22767,6 +22775,14 @@ msgstr "Séchoir à herbes"
 #: assets/data/town.json
 msgid "Either side of the castle's door"
 msgstr "De chaque côté de la porte du château"
+
+#: assets/data/town.json
+msgid "Every road of the Reach"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Every third day! My voice went on the second. Don't tell the crown."
+msgstr ""
 
 #: assets/data/town.json
 msgid "Everybody put something in."
@@ -22957,6 +22973,10 @@ msgid "Market day in Pixelheim! Fish from the far sea, curios off the caravan, a
 msgstr "Jour de marché à Pixelheim ! Du poisson de la mer lointaine, des curiosités de la caravane, et tous les sept jours on recommence."
 
 #: assets/data/town.json
+msgid "Market day in Pixelheim! Fish from the far sea, curios off the caravan, and in three days we do it all again."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Market day tomorrow! The caravan's wagons are a morning off, and half the valley behind them. Bring your purse."
 msgstr "Demain, jour de marché ! Les chariots de la caravane sont à une matinée d'ici, et la moitié de la vallée derrière eux. Apportez votre bourse."
 
@@ -23137,6 +23157,10 @@ msgid "Old Tomas's sundial is set tonight. He'll be up at dawn to check it again
 msgstr "Le cadran du vieux Tomas est posé cette nuit. Il sera debout à l'aube pour le régler sur le soleil. Puis le soleil sur lui."
 
 #: assets/data/town.json
+msgid "On the square"
+msgstr ""
+
+#: assets/data/town.json
 msgid "One cheese a year from everybody"
 msgstr "Un fromage par an et par personne"
 
@@ -23249,12 +23273,20 @@ msgid "The Blackiron waystation stands on the west road, its ember lamp lit. The
 msgstr "La halte de Fernoir se dresse sur la route de l'ouest, sa lampe de braise allumée. Les mineurs disent que c'est la cabane la plus chaude de la Marche."
 
 #: assets/data/town.json
+msgid "The Crown's Colours"
+msgstr ""
+
+#: assets/data/town.json
 msgid "The Frostgate road wants more post carried first"
 msgstr "La route de la Porte-Givre attend encore du courrier"
 
 #: assets/data/town.json
 msgid "The Frostgate waystation stands under the mountain, a frost lily in its ember lamp: the land round it heals twice as fast. Gunnar says the horses won't leave it."
 msgstr "La halte de la Porte-Givre se dresse sous la montagne, un lys de givre dans sa lampe de braise : la terre guérit deux fois plus vite autour. Gunnar dit que les chevaux ne veulent plus la quitter."
+
+#: assets/data/town.json
+msgid "The Great Market"
+msgstr ""
 
 #: assets/data/town.json
 msgid "The Greyhold road wants more post carried first"
@@ -23277,6 +23309,10 @@ msgid "The Post wants a waystation on its roads first"
 msgstr "La Poste attend d'abord une halte sur ses routes"
 
 #: assets/data/town.json
+msgid "The Royal Road"
+msgstr ""
+
+#: assets/data/town.json
 msgid "The SOUP? ...For the crown. With a small spoon."
 msgstr "La SOUPE ? …Pour la couronne. Avec une petite cuillère."
 
@@ -23295,6 +23331,10 @@ msgstr "La halte de Saltmere se dresse à mi-chemin de la route, sa lampe de bra
 #: assets/data/town.json
 msgid "The Statue of the Five"
 msgstr "La Statue des Cinq"
+
+#: assets/data/town.json
+msgid "The banners are up. One hangs upside down. They say it's the wind."
+msgstr ""
 
 #: assets/data/town.json
 msgid "The bed"
@@ -23327,6 +23367,10 @@ msgstr "Le dragon revient - tenir la place jusqu'à l'aube et le libérer"
 #: assets/data/town.json
 msgid "The eggs in her flowers are hers"
 msgstr "Les œufs pondus chez elle sont à elle"
+
+#: assets/data/town.json
+msgid "The first stone is laid. The mayor made it a speech."
+msgstr ""
 
 #: assets/data/town.json
 msgid "The five climbers in bronze on the square. Heroes walk taller past it: +5% XP from every kill."
@@ -23367,6 +23411,10 @@ msgstr "Le mât du maire"
 #: assets/data/town.json
 msgid "The mayor's flagpole goes up tonight by the hall. The flag is a surprise. Mostly to the mayor."
 msgstr "Le mât du maire se dresse cette nuit près de la mairie. Le drapeau est une surprise. Surtout pour le maire."
+
+#: assets/data/town.json
+msgid "The merchants have signed. Barker Jory is resting his voice."
+msgstr ""
 
 #: assets/data/town.json
 msgid "The mountain is quiet, and the whole Reach has heard of Pixelheim: it can grow into a City."
@@ -23415,6 +23463,10 @@ msgstr "Le bureau"
 #: assets/data/town.json
 msgid "The throne first, Majesty. Standing up, it doesn't count."
 msgstr "Le trône d'abord, Majesté. Debout, ça ne compte pas."
+
+#: assets/data/town.json
+msgid "The visiting stalls come back every third day, not every seventh. Bram has offered to watch the cheese."
+msgstr ""
 
 #: assets/data/town.json
 msgid "The weapon rack"
@@ -23559,6 +23611,10 @@ msgstr "Votre château."
 #: assets/data/town.json
 msgid "Your cottage."
 msgstr "Votre maisonnette."
+
+#: assets/data/town.json
+msgid "Your crown in gold on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard."
+msgstr ""
 
 #: assets/data/town.json
 msgid "Your manor."
@@ -24709,6 +24765,10 @@ msgid "skill %d"
 msgstr "compétence %d"
 
 #: scripts/council_screen.gd
+msgid "DONE"
+msgstr ""
+
+#: scripts/council_screen.gd
 msgid "Each morning the captain tells you what the night's round found: %s for every name signed here, and whatever else was lying about."
 msgstr "Chaque matin, le capitaine vous dit ce que la ronde de nuit a trouvé : %s par nom signé ici, et tout ce qui traînait d'autre."
 
@@ -24717,8 +24777,8 @@ msgid "SERVING"
 msgstr "EN SERVICE"
 
 #: scripts/council_screen.gd
-msgid "Sign, and they start today."
-msgstr "Signez, et ils commencent aujourd'hui."
+msgid "Sign, and it starts today."
+msgstr ""
 
 #: scripts/council_screen.gd
 msgid "The council table"
@@ -25303,6 +25363,10 @@ msgstr "Faites le tour des étals sur la place"
 #: scripts/features/market_day/market_day.gd
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
+
+#: scripts/features/market_day/market_day.gd
+msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every third day."
+msgstr ""
 
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
@@ -27544,6 +27608,18 @@ msgstr "Où les trouver : %s."
 msgid "the wilds"
 msgstr "les terres sauvages"
 
+#: scripts/state/realm.gd
+msgid "Already free."
+msgstr ""
+
+#: scripts/state/realm.gd
+msgid "Nobody to lead them. Sign for this one first: %s."
+msgstr ""
+
+#: scripts/state/realm.gd
+msgid "The company is out already."
+msgstr ""
+
 #: scripts/state/routes.gd
 msgid "%d post roads meet here"
 msgstr "%d routes du courrier se croisent ici"
@@ -27563,6 +27639,10 @@ msgstr "La route du courrier vers %s"
 #: scripts/state/routes.gd
 msgid "The post roads to %s and %s"
 msgstr "Les routes du courrier vers %s et %s"
+
+#: scripts/state/royal.gd
+msgid "Already done."
+msgstr ""
 
 #: scripts/state/skills.gd
 msgid "%d/s"

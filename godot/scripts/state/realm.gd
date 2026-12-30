@@ -75,7 +75,7 @@ static func keepers(map_id: String, settlement: SettlementState) -> Array:
 	var out := []
 	for entry: Dictionary in kept_on(map_id, settlement):
 		for i in entry["keepers"].size():
-			out.append(entry["keepers"][i].merged({"id": "post_%s_%d" % [entry["id"], i], "mapId": map_id}))
+			out.append(entry["keepers"][i].merged({"id": "post_%s_%d" % [entry["id"], i], "mapId": map_id, "camp": entry["id"]}))
 	return out
 
 
