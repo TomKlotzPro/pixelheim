@@ -3025,6 +3025,10 @@ msgid "A lake behind the square swells and glints, the trees and the hill's pine
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A larger square and a market with room to walk; small things in your way no longer stop you"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A leaping beast now lands beside you instead of on you"
 msgstr ""
 
@@ -5673,6 +5677,10 @@ msgid "How It Ends"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "How far your next level is, in figures beside your purse, and spare gear says who buys it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Hurt that night, your pack opens on the potion, so the hint's keys drink it instead of taking your sword off"
 msgstr ""
 
@@ -7073,6 +7081,10 @@ msgid "One of Us"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "One of a Kind"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "One source of truth for what you look like: the world, the battle, the inventory doll, the HUD portrait and the stat sheet all wear the same outfit"
 msgstr ""
 
@@ -8222,6 +8234,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Spoils Aloft"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Stairs are simply walked onto, with nothing asked"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10537,6 +10553,10 @@ msgid "The world stopped ticking on one metronome - every villager, beast and bl
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The world's map is a double page of the courier's book"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The world's reaction to E moved into tidy rooms of its own; the balance sim and tests now see the same funded town the game does"
 msgstr ""
 
@@ -10570,6 +10590,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Three new feats: Every Thread Tied, Postmaster of the Reach and The Reach Lit; the Feats page now scrolls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Three pockets for potions by your skills, filled from the pack: H, G and N"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10706,6 +10730,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Twelve Threads"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Twelve things there is only one of, in chests, in odd corners and for a favour, with a page of the journal that keeps their riddles"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10982,6 +11010,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What the Depths Keep"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What you buy for the village rises in front of you, a place at a time: the ruin, the frame, the house"
 msgstr ""
 
 #: assets/data/changelog.json

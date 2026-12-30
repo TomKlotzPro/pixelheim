@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.523.0",
+      "date": "2026-12-30",
+      "codename": "One of a Kind",
+      "notes": [
+        "Twelve things there is only one of, in chests, in odd corners and for a favour, with a page of the journal that keeps their riddles",
+        "The world's map is a double page of the courier's book",
+        "Three pockets for potions by your skills, filled from the pack: H, G and N",
+        "A larger square and a market with room to walk; small things in your way no longer stop you",
+        "What you buy for the village rises in front of you, a place at a time: the ruin, the frame, the house",
+        "Stairs are simply walked onto, with nothing asked",
+        "How far your next level is, in figures beside your purse, and spare gear says who buys it"
+      ]
+    },
+    {
       "version": "0.522.0",
       "date": "2026-12-30",
       "codename": "The Way Round",
