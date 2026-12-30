@@ -39,6 +39,8 @@
         "house": "A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?",
         "rank": "{title}, is it? A fine word. I'll go on calling you \"courier\". I'm old. One name each, that's all I've room for.",
         "house:improved": "{improvement} in that old house! It's starting to look lived in. Houses get lonely, you know.",
+        "court:wardrobe:stays": "There's a wardrobe by my shrine. I've hung my shawl in it. Fifty years I've wanted somewhere to hang that shawl.",
+        "court:mother:tea": "I had tea with Serra's mother. She has told me to sit up straight. Me. I've not enjoyed myself so much in years.",
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
         "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
       },
@@ -103,6 +105,7 @@
         "wish:wish_hessa_birds": "The sparrows have found their table. They squabble, they eat, they forget. I could learn a thing from them.",
         "grudge": "So {name} gave it back. Grudges I can take off you. That one you settled yourself, with interest.",
         "rank": "{title}. Hm. Titles are heavy. Come and sit when you want to put it down for a while.",
+        "court:wardrobe:stays": "People hang their grudges up now, instead of dropping them. It's tidier. I've given them a peg each.",
         "hunt": "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later.",
         "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
       },
@@ -140,6 +143,7 @@
       "deedLines": {
         "court:eggs:yours": "Five eggs this week. I keep count on a slate. Tomas keeps count on his fingers.",
         "court:eggs:gate": "We sat by the gate till dark. It turns out he's funny. Forty years, and nobody told me.",
+        "court:cushion:debt": "Odo wrote the cat a receipt. The cat sat on it. That makes it official, apparently.",
         "wish:wish_ana_kennel": "A kennel with a roof and a blanket, and the dog sleeps beside it. On the road side. Stay off the roads, dog.",
         "wayside:pip_frog": "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots.",
         "wayside:granny_wolves": "You walked old Hennie past the woods? She's told the whole square she walked YOU.",
@@ -234,6 +238,8 @@
         "royal:great_market": "I'm watching the cheese stall, as promised. There's less of it than this morning. I'm watching that too.",
         "court:taster:all": "The soup was fine. I told it so. It was a difficult morning.",
         "court:tax:cheese": "The whole treasury's on one table, by the castle's door. I walk past it. Slowly.",
+        "court:wardrobe:home": "That wardrobe was on its way home. It got as far as the green and stopped for a rest. I know how it feels.",
+        "court:wishes:lend": "I'd wished for a cheese. I've had a letter from the bank. I can have it in the spring, less three per cent.",
         "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
         "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads right back here.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
@@ -324,6 +330,9 @@
         "guard:wick": "Your night watchman found a ladder under my window. It's mine. I like to look at my house from it.",
         "royal:great_market": "Every third day, Majesty. More rivals on my doorstep. (He rubs his hands.) More customers too.",
         "court:tax:cheese": "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought.",
+        "court:cushion:debt": "The cat pays every morning! On the doorstep! In mice! Nobody told me the exchange rate.",
+        "court:cushion:cat": "It hasn't touched it since! Not ONCE! The finest cushion in the Reach, and it wants the box!",
+        "court:wishes:lend": "Gold, on a washing line, in the open! I've walked past eleven times. To admire the pegs.",
         "hunt": "You dealt with {beast}! Marvellous. Terrible for my lucky charms, mind. I've eleven left. Interested?",
         "project:odos_store": "A roof! Walls! A DOOR! I've opened it eleven times this morning. Finest thing I ever had in stock.",
         "project": "Have you seen {project}? I gave generously. Advice, mostly.",
@@ -395,6 +404,8 @@
         "rank": "{title}. That's only a word. Your grip's better than it was. That's work.",
         "outfit": "The whole {set}, every piece. Turn round. ...Somebody knew their trade. Don't you dare grow.",
         "fall": "You fell. The gear's dented and you're not. That's the right way round. Keep it that way.",
+        "court:anvil:mattress": "It bounces. (She shows you. The hammer comes back.) ...My shoulder hasn't been this good in years.",
+        "court:anvil:strings": "I strike, and it rings over there. I've started doing tunes. Tell no one.",
         "grudge": "You took your gold back off {name}? Good. Spend it on a helmet.",
         "choice:brann_goblin:hire": "A goblin digging for Blackiron, in a hat. If he digs straight, I'll make him a better hat."
       },
@@ -443,6 +454,8 @@
         "fall": "You fell, child? Put your tongue out. ...Alive. Next time drink the red one, and sooner.",
         "fall:marsh": "The marsh had you? Wring your socks out, child. No, into this jar. I pay full price.",
         "lamp": "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea.",
+        "court:anvil:mattress": "Not a rattle all day, child. It's so quiet I can hear the trout. ...I preferred the hammer.",
+        "court:anvil:strings": "She thinks I can't tell it's a tune, child. I've put the wine-red one lower. It was flat.",
         "catch": "{catch}, {size}! And you didn't bring me the liver. ...We'll say you forgot.",
         "lantern": "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
       },
@@ -502,6 +515,9 @@
         "guard:nan": "Nan says my soup wants salt. All these years I've run this inn. ...It wanted salt.",
         "royal:royal_road": "People arrive with clean boots now. I'd started to think mud came with the guests.",
         "court:song:lullaby": "One verse and the whole inn was asleep. Him too. I put a blanket on the lute.",
+        "court:cushion:cat": "You gave the cat the cushion, so now it doesn't want it. I could have told you. I had two husbands.",
+        "court:anvil:mattress": "That's one of my mattresses under the anvil. Best guest it's ever had. Doesn't snore, doesn't move.",
+        "court:mother:tea": "Serra's mother asked for my scone recipe, then told me what was wrong with it. She's right. I'm furious.",
         "hunt": "So {beast} is gone. Everyone slept right through last night. I sat up and listened to them do it.",
         "project:the_inn": "The inn's back, with the same creak on the third stair. I asked them to put it in specially.",
         "project": "I took soup to the crew on {project}. They'd have finished sooner without the soup. I regret nothing.",
@@ -567,6 +583,9 @@
       },
       "deedLines": {
         "court:tax:none": "No tax, so people leave things at your door. I'd call that a tax, but with ribbons on.",
+        "court:wardrobe:home": "The ledger has no page for a wardrobe on the green. I've put it under houses, small.",
+        "court:mother:carpet": "I've had to add a line for the barn: residence, red carpet, hay. In that order.",
+        "court:wishes:leave": "Our banker keeps a chair by the fountain, to watch money do nothing. She says it's restful. I've ordered the same.",
         "court:tax:cheese": "The treasury's coming along. It smells, but it's coming along.",
         "royal:royal_road": "I gave the first stone a speech. It listened to the end. You don't get that every day.",
         "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
@@ -671,7 +690,11 @@
       "lines": [
         "A city under the Ashen Mountain. My mother would not believe the streetlights.",
         "They say the one who paid for all this walks around in plain armour. Imagine that."
-      ]
+      ],
+      "deedLines": {
+        "court:mother:carpet": "She walked beside it, so as not to wear it out. She's told everybody at home. It's longer, at home.",
+        "court:mother:tea": "Mother says it's a lovely castle, but there's a draught, and are you eating enough."
+      }
     },
     {
       "id": "settler_fenn",
@@ -682,7 +705,8 @@
       "name": "Fenn",
       "wander": true,
       "minTownTier": 4,
-      "lines": ["Paved streets! My cart has never rolled so smooth.", "I sell to the merchants here now. City prices, friend. City prices."]
+      "lines": ["Paved streets! My cart has never rolled so smooth.", "I sell to the merchants here now. City prices, friend. City prices."],
+      "deedLines": {"court:mother:carpet": "A red carpet to a barn door. My cart's gone round it twice. I've started wiping the wheels."}
     },
     {
       "id": "town_cat",
@@ -697,6 +721,9 @@
       "deedLines": {
         "wish:wish_cat_box": "The cat has spent all morning in its window box, on its cushion, in the sun. It looks at you as if it had always had one.",
         "catch": "The cat has heard about the fish. The cat sits by your pack, very politely, and does not blink.",
+        "court:wardrobe:stays": "The cat has slept in the wardrobe, on somebody's Sunday coat. The coat is a weekday coat now.",
+        "court:cushion:debt": "The cat has paid again this morning. The cat considers that it has overpaid.",
+        "court:cushion:cat": "The cushion is the cat's, by royal decree. The cat sleeps in the box it came in.",
         "project": "The cat has already slept on {project}. It is the cat's now. You may visit.",
         "fall:marsh": "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
       }
@@ -811,6 +838,8 @@
         "lantern": "Pip says the dragon waved at him. He didn't. He waved at me.",
         "festival": "You won the ring toss! I hit the barker once. He said that doesn't count.",
         "project": "I checked {project} all over. It's good. You can tell them I said so.",
+        "court:wardrobe:home": "Pip says he lives in the wardrobe on the green. He doesn't. I knocked.",
+        "court:wishes:leave": "Forty-two coins in the fountain. I count them every day. Pip's isn't one of them. Pip's was a button.",
         "settler": "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first.",
         "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
       }
@@ -1451,6 +1480,7 @@
       "deedLines": {
         "court:song:noon": "Noon! Do you know what happens to a singer at noon? ...People can see you.",
         "court:song:lullaby": "A lullaby's the hardest song there is. If they clap, you've failed.",
+        "court:anvil:strings": "The smith and the alchemist play a duet now. They draw more of a crowd than I do. I'm fine. I'm FINE.",
         "choice:bertil_tree:spare": "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door.",
         "choice:bertil_tree:fell": "Bertil found out about the door. One bet, one pot of paint, and now I owe a woodcutter a tree.",
         "hunt": "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mostly me pacing. But it's begun.",
@@ -1517,6 +1547,10 @@
         "Idle gold is lazy gold. Savings, a caravan, an expansion - put it to work.",
         "The mayor builds with your gold. I make it come BACK. We are not the same."
       ],
+      "deedLines": {
+        "court:wishes:lend": "The mayor asked if I was laundering money, Majesty. Certainly. It had algae on it.",
+        "court:wishes:leave": "I threw one in myself, to see. I've entered it under losses. ...I go and look at it sometimes."
+      },
       "perk": "Mirelle's bank: savings that grow, caravans and expansions",
       "townLinesByTier": {
         "4": [

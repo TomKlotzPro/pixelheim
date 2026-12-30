@@ -42,7 +42,9 @@ static func order(id: String, state: GameStateScript) -> String:
 	if entry.is_empty() or blocker(entry, state) != "":
 		return ""
 	state.pack.gold -= int(entry["cost"])
-	state.settlement.projects.append(id)
+	# With the ages' projects, as Holdings.fund_work: a save from before them
+	# keeps none, and one work alone would unbuild the village.
+	state.settlement.projects.assign(Town.done_projects(state.settlement) + [id])
 	state.last_deed = {"kind": "royal", "of": id}
 	state.pack_changed()
 	state.save_now()

@@ -55,6 +55,19 @@ func test_nobody_before_the_crown() -> void:
 	assert_eq(Court.about(state), [])
 
 
+func test_a_counter_in_the_open_is_kept_too() -> void:
+	state.settlement.settlers.append("settler_mirelle")
+	var folk := Npcs.on_map("town", Town.MAX_TIER, state.settlement.settlers, Town.projects_through(Town.MAX_TIER))
+	var heard: Array[String] = []
+	for hearing: Dictionary in Town.court()["hearings"]:
+		if hearing["npc"] in Court.KEPT:
+			assert_eq(_next(), hearing["id"])
+			assert_true(Court.placed(folk, "town", state).any(func(who: Dictionary) -> bool: return who["id"] == hearing["npc"]), "%s is still there" % hearing["npc"])
+			heard.append(hearing["npc"])
+		state.mark_seen(Court.key(hearing["id"], hearing["options"][0]["id"]))
+	assert_eq(heard, Court.KEPT)
+
+
 func test_an_answer_is_kept_and_seen() -> void:
 	Court.rule(state, "taster", "all")
 	var after := GameStateScript.new()

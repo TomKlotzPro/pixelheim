@@ -677,6 +677,100 @@
           {"id": "none", "label": "No tax", "line": "No tax. (He crosses out the whole page.) I've never enjoyed a form so much."},
           {"id": "cheese", "label": "One cheese a year from everybody", "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it."}
         ]
+      },
+      {
+        "id": "wardrobe",
+        "npc": "shrine_keeper",
+        "lines": [
+          "People come up to the shrine to put down what weighs on them. Grudges. Debts. A marriage, once.",
+          "On Tuesday somebody put down a wardrobe."
+        ],
+        "options": [
+          {
+            "id": "stays",
+            "label": "What's put down stays down",
+            "line": "(She thinks it over.) Then I'll want a bigger broom. ...It has a drawer. I've never had a drawer."
+          },
+          {
+            "id": "home",
+            "label": "Whoever left it carries it home",
+            "line": "It took four men to bring it up. I heard them all the way. (She nearly smiles.) I'll leave a window open."
+          }
+        ]
+      },
+      {
+        "id": "cushion",
+        "npc": "shopkeeper",
+        "lines": [
+          "It's the cat, Majesty! It's asleep on my best cushion. Eleven gold, that cushion. Since OCTOBER.",
+          "I can't sell it with a cat on it. I've offered it to the cat. It looked at me."
+        ],
+        "options": [
+          {"id": "debt", "label": "The cat owes him eleven gold", "line": "A debtor! At last! I'll draw up the papers. ...Where does a cat sign?"},
+          {
+            "id": "cat",
+            "label": "The cushion belongs to the cat",
+            "line": "(A hand on his heart, a hand on his purse.) By appointment to the cat. ...Can I put that on the door?"
+          }
+        ]
+      },
+      {
+        "id": "anvil",
+        "npc": "alchemist_vex",
+        "lines": [
+          "Every time Hilda strikes, child, my shelves jump. This morning a love potion fell in the trout barrel.",
+          "The trout are very happy. Nobody can look at them."
+        ],
+        "options": [
+          {
+            "id": "mattress",
+            "label": "A mattress under the anvil",
+            "line": "A mattress! (She looks at the door.) You'll be the one to tell her, child. I've a brew on."
+          },
+          {
+            "id": "strings",
+            "label": "Hang the bottles up on strings",
+            "line": "On strings? They'd ring every time she struck. (She thinks.) ...Oh. I should rather like that."
+          }
+        ]
+      },
+      {
+        "id": "mother",
+        "npc": "settler_serra",
+        "lines": [
+          "My mother's coming, Majesty. In my letters I may have moved into a palace.",
+          "It's a barn. I live over the hay. I said there was a gallery."
+        ],
+        "options": [
+          {
+            "id": "carpet",
+            "label": "Lend her the castle's carpet",
+            "line": "The red one? To a BARN? (She's nearly crying.) ...She'll wipe her feet before she steps on it."
+          },
+          {
+            "id": "tea",
+            "label": "Have them both to tea at the castle",
+            "line": "To TEA? With you? She'll bring her own cup. She doesn't trust other people's cups."
+          }
+        ]
+      },
+      {
+        "id": "wishes",
+        "npc": "settler_mirelle",
+        "when": {"kind": "settler", "settlerId": "settler_mirelle"},
+        "lines": ["People throw coins in the fountain, Majesty. For wishes. Forty-one, as of last night.", "They just lie there. Wet. Doing NOTHING."],
+        "options": [
+          {
+            "id": "lend",
+            "label": "The bank may lend the wishes out",
+            "line": "At three per cent. (Her voice shakes.) They'll want drying first. I've brought pegs."
+          },
+          {
+            "id": "leave",
+            "label": "A wish stays where it's thrown",
+            "line": "Then I'll sit with them. (She has brought a chair.) Nobody should have to do nothing alone."
+          }
+        ]
       }
     ]
   },

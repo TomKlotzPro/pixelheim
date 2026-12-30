@@ -98,6 +98,16 @@ func test_nothing_stands_in_anyone_s_way() -> void:
 				assert_true(after.has(cell), "age %d: %s still reached from the spawn" % [age, cell])
 
 
+## The crown's answer lays its piece in the place of what stood there: the
+## smith has one anvil, on its mattress or off it.
+func test_an_answer_takes_the_place_of_what_stood_there() -> void:
+	for answer: Array in [[[], "anvil"], [["court:anvil:mattress"], "anvil_bed"]]:
+		var given: Array[String] = []
+		given.assign(answer[0])
+		var there: Array = _town(Town.MAX_TIER, given)["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece["cell"] == Vector2i(62, 16))
+		assert_eq(there.map(func(piece: Dictionary) -> String: return piece["art"]), [answer[1]])
+
+
 func test_a_piece_by_a_house_waits_for_the_house() -> void:
 	# In the Ashes only the hall stands: nothing by the ruins.
 	var ashes := MapData.load_tiered("town", [], 1)
