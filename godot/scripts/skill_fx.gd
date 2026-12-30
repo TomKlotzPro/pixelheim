@@ -37,6 +37,13 @@ const ROLL := 220.0
 const ROLL_PAST := 20.0
 const ROLL_OPEN := 0.7
 const ROLL_PIECES := 11
+## A wave whose strip goes out (its "loop" false) doesn't roll: it comes up out
+## of the ground row after row, this far apart, px, and as thick along a row as
+## this share of its width.
+const ROW := 20.0
+const ROW_THICK := 0.75
+## What a strip's "dull" says is no light (bone, iron) is by night.
+const DULL := Color(0.82, 0.78, 0.92)
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
@@ -123,7 +130,8 @@ func again(skill: Dictionary, centre: Vector2, wide: float, foes: Array) -> void
 	_note(look["field"])
 	if GameState.settings.reduce_motion:
 		return
-	var many := maxi(int(look["many"]) / 2, 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
+	# As thick a shower over a wide ground as over a foe's own.
+	var many := maxi(roundi(int(look["many"]) / 2.0 * maxf(wide / SHOWER_WIDE, 1.0)), 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
 	for nth in many:
 		var spot := centre + Vector2.from_angle((_struck + nth) * 2.4) * wide * sqrt((nth + 0.5) / many)
 		if not _open(spot):
@@ -145,8 +153,18 @@ static func looping(strip: String, who: Node2D) -> AnimatedSprite2D:
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
 	sprite.position = _on(who, strip) if who != null else ON_GROUND - Vector2(0, float(ItemIcons.spell(strip).get("ground", 0.0)))
+	# What comes up first goes round from its "rests" once it has.
+	var rests := int(ItemIcons.spell(strip).get("rests", 0))
+	if rests > 0:
+		sprite.animation_looped.connect(sprite.set_frame.bind(rests))
 	sprite.play()
 	return sprite
+
+
+## A strip's colour here and now: all are as bright by night as they are drawn,
+## but for the "dull".
+static func tint(strip: String, world: World) -> Color:
+	return Color.WHITE.lerp(DULL, world.lights.dark) if world != null and ItemIcons.spell(strip).get("dull", false) else Color.WHITE
 
 
 ## How long a strip plays before it comes to the frame its blow lands on.
@@ -220,6 +238,9 @@ func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
 	for foe: Node2D in targets:
 		far = maxf(far, from.distance_to(foe.global_position) + ROLL_PAST)
 		opens = maxf(opens, absf(ahead.angle_to(foe.global_position - from)) + 0.2)
+	if not ItemIcons.spell(strip)["loop"]:
+		_rows(strip, from, ahead, opens, far, targets)
+		return
 	for nth in ROLL_PIECES:
 		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (ROLL_PIECES - 1)))
 		var goes := 0.0
@@ -233,6 +254,20 @@ func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
 		_flight(sprite, from + along * 8.0, null, end, goes / ROLL, land, _on(null, strip))
 		sprite.rotation = 0.0
 		sprite.frame = frame
+
+
+## Row after row of `strip` coming up as far as `far`, at the pace a wall
+## rolls, each row wider than the last, every other one the other way about,
+## none on a foe: its own hit lands there.
+func _rows(strip: String, from: Vector2, ahead: Vector2, opens: float, far: float, targets: Array) -> void:
+	var apart := float(ItemIcons.spell(strip)["cell"][2]) * ROW_THICK
+	for row in range(1, ceili(far / ROW)):
+		var many := maxi(2, roundi(2.0 * opens * row * ROW / apart))
+		for nth in many:
+			var away := row * ROW + (nth % 2) * ROW / 4.0
+			var spot := from + ahead.rotated(lerpf(-opens, opens, (nth + 0.5) / many)) * away
+			if _open(spot) and targets.all(func(foe: Node2D) -> bool: return spot.distance_to(foe.global_position) > ROW * 0.7):
+				_later(away / ROLL, _play_on.bind(strip, 0, spot, Vector2.RIGHT if (nth + row) % 2 else Vector2.LEFT))
 
 
 ## Whether something can come down there: open ground, as far as is known.
@@ -397,7 +432,7 @@ func _take(strip: String, frames: SpriteFrames) -> AnimatedSprite2D:
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.rotation = 0.0
 	sprite.scale = Vector2.ONE
-	sprite.modulate = Color.WHITE
+	sprite.modulate = tint(strip, (get_parent() as WorldFx).world if get_parent() is WorldFx else null)
 	sprite.show()
 	drawn += 1
 	return sprite

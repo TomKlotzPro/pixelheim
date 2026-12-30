@@ -3,7 +3,7 @@ from math import cos, pi, sin
 import numpy as np
 from kit import C, grow, noise
 from spells_blows import line, shard, stroke, tones
-from spells_dark import broken, curl, ribbon, rim, strip, wisps
+from spells_dark import curl, ribbon, rim, strip, wisps
 from spells_fire import ball, bands, curve, deep, disc, ease
 
 SOUL = [('soul', 0), ('soul', 1), ('soul', 2), ('soul', 3), ('soul', 4)]
@@ -55,9 +55,9 @@ def harvest(cel, i, t):
     """A dark field stands up round the foe, heavy in the ear, and something no one sees reaps it at one stroke."""
     x, ground = 46, 60
     dice = np.random.default_rng(12)
-    stalks = sorted(((7 + 70 * dice.random(), ground - 9 + 11 * dice.random(), 23 + 15 * dice.random(), 9 * (dice.random() - .5), 4 + 5 * dice.random(), .8 * dice.random()) for _ in range(19)), key=lambda one: one[1])
+    stalks = sorted(((7 + 70 * dice.random(), ground - 9 + 11 * dice.random(), 20 + 12 * dice.random(), 9 * (dice.random() - .5), 4 + 5 * dice.random(), .8 * dice.random()) for _ in range(13)), key=lambda one: one[1])
     for n, (px, foot, high, lean, droop, late) in enumerate(stalks):
-        if abs(px - x) < 9 and foot < ground - 3:  # who stands there is not hidden
+        if abs(px - x) < 11:  # who stands there is not hidden
             continue
         up = min(1, (i + .7 - late) / 2.6)
         if up <= 0:
@@ -75,71 +75,17 @@ def harvest(cel, i, t):
         if len(ear) > 4 and fall < 3.6:
             grain = ribbon(cel, ear, lambda u: 5.2 * sin(pi * min(1, .12 + .88 * u)) ** .7)
             cel.fill(grow(grain), *GLOOM[0])
-            cel.fill(grain, *GLOOM[1 if far else 2])
-            cel.fill(rim(grain, -1, -1), *GLOOM[2 if far else 3])
+            cel.fill(grain, 'gel', 2 if far else 3)
+            cel.fill(rim(grain, -1, -1), 'gel', 3 if far else 4)
+            cel.fill(rim(grain, 1, 1), 'gel', 1)
             beard = curve(ear[-1], ear[-1] + (side * 2, 4), ear[-1] + (side * 2, 7))
-            cel.fill(ribbon(cel, beard, lambda u: 1.3), *GLOOM[1])
+            cel.fill(ribbon(cel, beard, lambda u: 1.3), 'gel', 2)
     if 2 < i < 8:
         a0, a1, wide = ((-6, 74, 9), (4, 188, 14), (84, 194, 9), (138, 197, 5), (170, 199, 2.4))[i - 3]
         stroke(cel, lambda u, o=0: (x + (43 + o) * np.cos(np.radians(a0 + (a1 - a0) * u)), ground - 20 + (15 + o * .4) * np.sin(np.radians(a0 + (a1 - a0) * u))),
                0, 1, wide, [C('votive', 4), C(*GLOOM[4]), C(*GLOOM[3]), C(*GLOOM[2]), C(*GLOOM[1])], .7, cool=.4)
     if i > 6:
         wisps(cel, [(20, 42, 1, 14, 3.4, 0), (40, 38, 3, 18, 4, .1), (62, 43, 5, 14, 3.4, .05), (76, 40, 2, 11, 3, .2)], (i - 6) / 5, 14, GLOOM[1], GLOOM[2], GLOOM[0])
-
-
-def ghost_spear(cel, foot, tip, u, ground):
-    """A spear of the dead, `u` of it out of the ground: a leaf of pale light on a dark shaft."""
-    foot, tip = np.array(foot, float), np.array(tip, float)
-    end = foot + (tip - foot) * u
-    way = np.linspace(end - (tip - foot), end, 40)
-    under = np.arange(cel.h)[:, None] <= ground
-    haft, leaf = ribbon(cel, way, lambda v: 2.4 if v < .7 else 0) & under, ribbon(cel, way, lambda v: 0 if v < .58 else 8.4 * sin(pi * min(1, (v - .58) / .42) ** .62) ** .9) & under
-    cel.fill(grow(haft | leaf) & under, *SOUL[0])
-    cel.fill(haft, 'gloom', 3)
-    cel.fill(leaf, *SOUL[2])
-    cel.fill(rim(leaf, 1, 0) | rim(leaf, 0, 1), *SOUL[1])
-    cel.fill(rim(leaf, -1, 0), *SOUL[4])
-    cel.fill(ribbon(cel, way, lambda v: 1.4 if .62 < v < .95 else 0) & leaf, *SOUL[3])
-
-
-def tomb_spears(cel, i, t):
-    """An honour guard comes to attention all round the foe, and brings its spears in."""
-    x, ground = 44, 64
-    if i < 9:  # the cold light they come out of
-        k = min(1, (i + 1) / 3) * (1 if i < 6 else 1 - .28 * (i - 5))
-        pool = np.max([deep(cel, np.stack([x + 28 * k * np.cos(a), ground - 2 + 11 * k * np.sin(a)], 1), [2.6 * k, 2.6 * k]) for a in (np.linspace(0, pi, 48), np.linspace(pi, 2 * pi, 48))], 0)
-        bands(cel, pool, SOUL[:4], (0, .8, 1.5, 2.1))
-    up = (.1, .55, 1.08, 1, 1, 1, .97, .93, .86, .8)[i]
-    for a in sorted(range(0, 360, 45), key=lambda one: sin(np.radians(one + 12))):
-        b = np.radians(a + 12)
-        px, py = x + 29 * cos(b), ground - 2 + 11 * sin(b)
-        ghost_spear(cel, (px, py), (x + 9 * cos(b), py - 41 + 5 * sin(b)), up, py + 1)
-    fading(cel, max(0, i - 5) / 4.6, 13, 4)
-
-
-def bone_cage(cel, i, t):
-    """Ribs come up out of the ground either side of the foe and close over them; they clench, crack, and come down as dust."""
-    x, ground = 36, 58
-    up = (.22, .7, 1, 1, 1, 1)[min(i, 5)]
-    squeeze = (0, 0, 0, 2, 1, 1)[min(i, 5)]
-    for k, (out_, high, back) in enumerate(((11, 45, 5), (18, 40, 2), (25, 33, -2))):
-        for s in (-1, 1):
-            foot = (x + s * (out_ - 1), ground - back)
-            way = curve(foot, (x + s * (out_ + 9 - squeeze), ground - back - high * .62), (x + s * (out_ + 1 - squeeze), ground - back - high * 1.1), (x + s * (1.5 + k * 1.6), ground - high + 2 - back))
-            rib = ribbon(cel, way[:max(5, int(48 * up))], lambda u, up=up: 6.6 * (1 - .82 * (u * up) ** 1.6))
-            cel.fill(grow(rib), 'ink', 0)
-            cel.fill(rib, 'ivory', 3)
-            cel.fill(rim(rib, 1, 1) if s > 0 else rim(rib, -1, 1), 'ivory', 1)
-            cel.fill(rim(rib, 1, 0) & (np.arange(cel.w)[None] > x) if s > 0 else rim(rib, 1, 0), 'ivory', 2)
-            cel.fill(rim(rib, -1, -1), 'ivory', 4)
-    if i < 4:
-        for s in (-1, 1):  # the earth they push aside
-            for dx, r in ((13, 3.6), (20, 3), (27, 2.4)):
-                bands(cel, ball(cel, x + s * (dx + i), ground - 1 - i * .6, r * (1.1 - .24 * i)), [('soil', 2), ('soil', 3), ('soil', 4)], (0, 1, 2))
-    if i > 5:
-        k = (i - 5) / 5
-        seeds = [(16, 48), (20, 30), (28, 17), (44, 17), (52, 30), (56, 48), (36, 14), (26, 52), (46, 52)]
-        broken(cel, seeds, lambda n: ((seeds[n][0] - x) * .25 * k, min(ground - seeds[n][1], 34 * k * k + 6 * k), 1 - .75 * k, 1 - .75 * k, (.7 if n % 2 else -.6) * k))
 
 
 def bloom(cel, i, t):
@@ -290,8 +236,6 @@ def unseen_cut(cel, i, t):
 SPELLS = {
     'soul_rend': strip(56, 78, 10, soul_rend, fps=16, at=[28, 52], ground=14, strikes=3),
     'harvest': strip(92, 72, 11, harvest, fps=16, at=[46, 46], ground=14, way='side', strikes=3),
-    'tomb_spears': strip(88, 80, 10, tomb_spears, fps=15, at=[44, 50], ground=14, strikes=2),
-    'bone_cage': strip(72, 68, 11, bone_cage, fps=16, at=[36, 44], ground=14, strikes=2),
     'bloom': strip(92, 76, 11, bloom, fps=16, at=[46, 48], ground=14, strikes=5),
     'rot': strip(64, 60, 10, rot, fps=14, at=[32, 36], ground=14, strikes=2),
     'wire': strip(48, 40, 8, wire, fps=18, at=[24, 28], way='side', strikes=2),

@@ -1,0 +1,8 @@
+# The necromancer's skills as they are seen (SkillFx, SkillStay), a line each as in flows.txt: a skill cast in an open
+# meadow, and the strips it played.
+# Spears planted row after row, up to the foes and past them: more of them than there are foes.
+necro-spears | --role necromancer --path gravelord --level 15 --map overworld --at 27,42 --hour 11:00 cast --skill bone_spears --crowd 3 --wait 0.4 | skillfx=bone_spear,bone_spears drawn (?![0-5] )\d+ | combat
+# The throne breaks the ground, and a hand comes down over each foe in sight.
+necro-throne | --role necromancer --path bone_king --level 20 --map overworld --at 27,42 --hour 11:00 cast --skill ossuary_throne --crowd 3 --wait 1.0 | skillfx=throne_breaks,heavy_hand drawn (?![0-3] )\d+ | combat
+# It goes on raining, over all of its ground.
+necro-rain | --role necromancer --path plague_incarnate --level 20 --map overworld --at 27,42 --hour 22:00 cast --skill black_rain --crowd 3 --wait 2.2 | skillfx=black_rain,rain_takes drawn \d\d+ | combat night

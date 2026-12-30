@@ -63,7 +63,7 @@ func test_every_skill_plays_strips_of_ours() -> void:
 				_assert_strip(strip, part in GOING + ["lead"], skill["name"])
 		if look["fall"] != "":
 			assert_true(ItemIcons.spell(look["fall"]).has("from"), "%s falls from somewhere" % skill["name"])
-		if int(look["many"]) > 1 or int(look["over"]) > 0 or look["wave"] != "":
+		if int(look["many"]) > 1 or int(look["over"]) > 0 or (look["wave"] != "" and ItemIcons.spell(String(look["wave"]).split(",")[0])["loop"]):
 			assert_ne(look["land"], "", "%s: the others land too" % skill["name"])
 
 
@@ -145,6 +145,25 @@ func test_a_blow_lands_when_its_picture_does() -> void:
 		assert_eq(waits.size(), 2, one[0])
 		for nth in waits.size():
 			assert_almost_eq(waits[nth], float(one[1][nth]), 0.0001, "%s, foe %d" % [one[0], nth])
+
+
+## A wave drawn to go out comes up out of the ground row after row as far as
+## its foe, a foe's own place left to what lands on it.
+func test_a_row_comes_up_all_the_way_to_the_foe() -> void:
+	assert_false(ItemIcons.spell("bone_spear")["loop"])
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	foe.position = Vector2(70, 0)
+	var spots: Array[Vector2] = []
+	var waits := fx.cast({"name": "Bone Spears", "kind": "damage"}, add_child_autofree(preload("res://test/bare_hero.gd").new()), [foe])
+	assert_gt(waits[0], 70.0 / SkillFx.ROLL, "the blow lands once the row is there")
+	await wait_seconds(0.5)
+	for sprite in fx._pool:
+		if sprite.sprite_frames == ItemIcons.effect("bone_spear", false):
+			spots.append(sprite.position)
+	assert_gt(spots.size(), 6, "a row, and wider ones behind it")
+	for spot in spots:
+		assert_gt((spot - SkillFx._on(null, "bone_spear")).distance_to(foe.position), SkillFx.ROW * 0.6, "none on the foe")
 
 
 ## What falls on a foe gone before it lands still lands, where they stood.
@@ -295,3 +314,10 @@ func test_the_heros_shot_flies() -> void:
 	GameState.settings.reduce_motion = true
 	assert_false(fx.swing("bow", Vector2.ZERO, foe, foe.position, 0.1), "still: nothing flies")
 	GameState.settings.reduce_motion = was
+
+
+func test_a_throne_comes_up_once_then_goes_round() -> void:
+	var throne := SkillFx.looping("bone_throne", null)
+	add_child_autofree(throne)
+	throne.animation_looped.emit()
+	assert_gt(throne.frame, 0, "its coming up is not played again")

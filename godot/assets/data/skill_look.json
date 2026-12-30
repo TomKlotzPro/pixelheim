@@ -1,5 +1,5 @@
 {
-  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays, 'skills' what one skill has of its own over its theme's ('' for none). What reaches the foe is one of three: 'fly' a bolt from the hero to them, 'fall' something that comes down on them from the sky ('many' of it, the others round them, each with a landing of its own, 'land'), 'wave' a wall that rolls out over the ground from the hero (its end: 'land'). 'round' opens round the hero as they cast; 'above' stands once over the first foe, for all of those round them; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes. A skill that reaches from afar (combat.json's reach 'ranged') has one of the three, unless its hit comes from the sky or the ground; one up close has none. 'swings' are the weapons' own shots and 'lands' what one bursts into, in place of 'impact', which every other landed blow plays, or 'great_impact': a crit's, a finisher's and the one that fells. 'round' opens round the hero as they cast; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'floor' lies on the ground a field strikes for as long as it does (SkillStay); 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes.",
+  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays, 'skills' what one skill has of its own over its theme's ('' for none). What reaches the foe is one of three: 'fly' a bolt from the hero to them, 'fall' something that comes down on them from the sky ('many' of it, the others round them, each with a landing of its own, 'land'), 'wave' a wall that rolls out over the ground from the hero (its end: 'land'). 'round' opens round the hero as they cast; 'above' stands once over the first foe, for all of those round them; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes. A skill that reaches from afar (combat.json's reach 'ranged') has one of the three, unless its hit comes from the sky or the ground; one up close has none. 'swings' are the weapons' own shots and 'lands' what one bursts into, in place of 'impact', which every other landed blow plays, or 'great_impact': a crit's, a finisher's and the one that fells. 'round' opens round the hero as they cast; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'floor' lies on the ground a field strikes for as long as it does (SkillStay); 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes. What reaches the foe is one of three: 'fly' a bolt from the hero to them, 'fall' something that comes down on them from the sky ('many' of it, the others round them, each with a landing of its own, 'land'), 'wave' a wall that rolls out over the ground from the hero (its end: 'land'), or, when its strip goes out, comes up out of it row after row. 'round' opens round the hero as they cast; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'light' is the colour the ground is lit where it lands, 'within' how much of it the ground of a field takes, 'shake' how hard it shakes.",
   "of": {
     "Power Strike": "Melee",
     "Shield Slam": "Melee",
@@ -59,7 +59,7 @@
     "Final Verdict": "Light",
     "Aegis Strike": "Melee",
     "Pestilence": "Poison",
-    "Bone Armour": "Vampiric",
+    "Bone Armour": "Dark",
     "Bastion Break": "Rock",
     "Rallying Roar": "Monster",
     "Worldsplitter": "Rock",
@@ -118,7 +118,13 @@
     "Pack Hunt": "Monster",
     "The Great Bear": "Monster",
     "Bramble Trap": "Flora",
-    "The Falcon's Dive": "Ranged"
+    "The Falcon's Dive": "Ranged",
+    "Raise the Dead": "Dark",
+    "Bone Spears": "Dark",
+    "The Ossuary Walks": "Dark",
+    "Bone Shield": "Dark",
+    "Bone Cage": "Dark",
+    "Black Rain": "Poison"
   },
   "themes": {
     "Melee": {"hit": "slash", "light": "ffe08a"},
@@ -219,12 +225,12 @@
     "Final Dawn": {"round": "morning", "wave": "first_light", "land": "first_light_out", "hit": "sun_burst", "shake": 3},
     "Soul Rend": {"fly": "", "hit": "soul_rend", "light": "8fd0ff"},
     "Plaguebringer": {"fly": "", "hit": "rot"},
-    "Death Cloud": {"hit": "poison_gas"},
-    "Pestilence": {"hit": "poison_gas"},
-    "Bone Armour": {"round": "bone_cage"},
+    "Death Cloud": {"hit": "poison_gas", "field": "poison_gas"},
+    "Pestilence": {"fly": "plague_letter", "hit": "plague_opens"},
+    "Bone Armour": {"fly": "bone_turns", "hit": "bone_lands", "stays": "bone_ring", "light": "b89cff"},
     "Black Harvest": {"fly": "", "hit": "harvest"},
-    "Tomb Legion": {"fly": "", "hit": "tomb_spears", "light": "8fd0ff"},
-    "Ossuary Throne": {"fly": "", "hit": "bone_cage", "light": "f0e0c0", "shake": 2},
+    "Tomb Legion": {"fly": "", "wave": "tomb_soldier", "hit": "tomb_spears", "light": "a884ff", "shake": 1.5},
+    "Ossuary Throne": {"fly": "", "round": "throne_breaks", "hit": "heavy_hand", "stands": "bone_throne", "light": "b89cff", "shake": 3},
     "Choir of Dawn": {"round": "choir_opens", "hit": "dawn_touch", "stays": "choir", "shake": 1.5},
     "Shield of Faith": {"self": "faith_rises", "stays": "faith_round"},
     "Blessed Arms": {"self": "arms_lit", "stays": "arms_burn"},
@@ -262,7 +268,13 @@
     "Pack Hunt": {"self": "horn_call", "ground": "wolf_prints", "turns": 3, "light": "5ec945"},
     "The Great Bear": {"self": "bear_stars", "ground": "bear_prints", "light": "f0c655", "shake": 3},
     "Bramble Trap": {"fly": "bramble_seed", "ground": "runners", "turns": 4, "hit": "brambles", "light": "6c864b"},
-    "The Falcon's Dive": {"fly": "", "fall": "falcon", "hit": "falcon_strike", "light": "cfe2de", "shake": 2}
+    "The Falcon's Dive": {"fly": "", "fall": "falcon", "hit": "falcon_strike", "light": "cfe2de", "shake": 2},
+    "Raise the Dead": {"self": "grave_opens", "light": "a06cff"},
+    "Bone Spears": {"fly": "", "wave": "bone_spear", "hit": "bone_spears", "light": "b89cff", "shake": 1.5},
+    "Bone Shield": {"self": "bones_gather", "stays": "bone_ring", "light": "b89cff"},
+    "Bone Cage": {"fly": "", "hit": "bone_cage", "light": "b89cff"},
+    "The Ossuary Walks": {"self": "ossuary_opens", "light": "b48cff"},
+    "Black Rain": {"fly": "", "fall": "black_rain", "many": 8, "land": "black_splash", "hit": "rain_takes", "light": "3a2d78", "within": 0.4}
   },
   "swings": {"bow": "arrow", "staff": "spark"},
   "lands": {"staff": "spark_burst"},

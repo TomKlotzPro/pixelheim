@@ -14,6 +14,8 @@ A family is a script beside this one, spells_<family>.py, with SPELLS: a name, a
 - way: for what is drawn striking to the right. 'side': the game mirrors it for a blow that goes left; 'turn': it turns it by
   quarters too, for one that goes up or down.
 - strikes: the frame its blow lands on, for what takes its time (0 if it says nothing).
+- rests: for what is planted and stays: the frame it goes round from, once those before it have played (it comes up).
+- dull: no light of its own (bone, iron): dimmer by night; all others are as bright at night as they are drawn.
 - from: for what falls from the sky, where it comes from, px from where it lands, for a blow that goes right.
 - shade: for what is laid on the ground (a look's `ground`) and only darkens it.
 - glow: the frames are added onto the world as light (a dark pixel adds nothing: no outline); else they are laid as they are.
@@ -104,7 +106,7 @@ def pack():
         if x and x + wide > WIDE:
             x, y, row = 0, y + row, 0
         placed += [(cel, x + i * first.w, y) for i, cel in enumerate(spell['frames'])]
-        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from', 'shade') if k in spell}}
+        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from', 'shade', 'rests', 'dull') if k in spell}}
         x, row = x + wide, max(row, first.h)
     whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
     for cel, px, py in placed:
