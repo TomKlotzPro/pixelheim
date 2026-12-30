@@ -27,6 +27,17 @@
       "opensAfter": "relics_taken"
     },
     {
+      "id": "sela_spoon",
+      "giver": "innkeeper",
+      "name": "Second Helpings",
+      "brief": "Sela is cooking her mother's stew, and somebody has to finish the pot.",
+      "objective": {"kind": "deliver", "itemId": "fresh_fish", "count": 3, "label": "Fish for the pot"},
+      "reward": {"gold": 0, "xp": 20, "itemId": "spoon_on_a_string"},
+      "accepted": "My mother's stew takes three fish, an onion, and somebody who finishes the pot. The onion I have.",
+      "completed": "Not a spoonful left. Then this is yours. It was hers. She'd have liked your elbows on my table.",
+      "opensAfter": "sela_rum"
+    },
+    {
       "id": "cheese_run",
       "giver": "villager_bram",
       "name": "The Cheese Run",
@@ -287,6 +298,17 @@
       "completed": "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
     },
     {
+      "id": "wren_boots",
+      "giver": "settler_wren",
+      "name": "Two Old Boots",
+      "brief": "Wren wants two old boots, and won't say why.",
+      "objective": {"kind": "deliver", "itemId": "old_boot", "count": 2, "label": "Old boots brought"},
+      "reward": {"gold": 0, "xp": 30, "itemId": "first_courier_boots"},
+      "accepted": "Two old boots. People lose them in the water, and anglers throw them back. Don't throw them back.",
+      "completed": "Good soles, those. Now they're on the first courier's boots, and those are on you. They know the way.",
+      "opensAfter": "wren_road"
+    },
+    {
       "id": "loras_lute",
       "giver": "settler_loras",
       "settles": "settler_loras",
@@ -445,6 +467,17 @@
       "accepted": "Yeti fur spins into the warmest thread there is. The Frostgate's full of yetis, I hear. Two pelts' worth?",
       "completed": "Smells awful. Spins beautifully. Here - a little something from my stores while I get weaving.",
       "opensAfter": "relics_taken"
+    },
+    {
+      "id": "mira_thimble",
+      "giver": "settler_mira",
+      "name": "The Last Hem",
+      "brief": "Mira won't sleep until the children's hoods are lined.",
+      "objective": {"kind": "deliver", "itemId": "wolf_pelt", "count": 4, "label": "Pelts brought"},
+      "reward": {"gold": 0, "xp": 30, "itemId": "miras_thimble"},
+      "accepted": "Four wolf pelts, to line the children's hoods. I could sew them in my sleep, if I slept.",
+      "completed": "That's the last hem. Take my thimble, I'm going to bed. If you come apart, it knows what to do.",
+      "opensAfter": "mira_fur"
     },
     {
       "id": "tomas_golems",

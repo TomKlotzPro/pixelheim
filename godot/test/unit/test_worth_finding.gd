@@ -37,27 +37,27 @@ func _found_nowhere_else(piece: String) -> void:
 
 func test_every_open_air_piece_is_found_nowhere_else() -> void:
 	var pieces := _pieces()
-	assert_eq(pieces.size(), 7)
+	assert_eq(pieces.size(), 13)
 	for piece in pieces:
 		assert_eq(pieces.count(piece), 1, "%s lies in one chest" % piece)
 		_found_nowhere_else(piece)
 
 
 ## Underground, the chest only whoever has understood the dungeon's idea gets
-## to (the sea cave's tide, the ice cave's black ice, the mine's carts, the
-## cellars' roll call) pays as well: with a piece of its own any class is glad
+## to (the sea cave's tide and its far bank, the ice cave's black ice, the
+## mine's carts, the cellars' roll call and their last hall) pays as well: with a piece of its own any class is glad
 ## of, worth more than the chest anyone walks up to.
 func test_a_chest_behind_a_dungeons_idea_holds_a_piece_of_its_own() -> void:
 	var found: Array[Dictionary] = []
 	var easy := 0
 	for chest: Dictionary in Interactables._data()["chests"]:
 		var item := Catalog.item(String(chest.get("loot", {}).get("itemId", "")))
-		if chest["id"] in ["seacave_smugglers", "icecave_frozen", "shafts_brakeman", "cellars_muster"]:
+		if chest["id"] in ["seacave_smugglers", "seacave_fare", "icecave_frozen", "shafts_brakeman", "cellars_muster", "cellars_ropes"]:
 			found.append(item)
 			_found_nowhere_else(chest["loot"]["itemId"])
 		elif chest["mapId"] in ["seacave", "icecave_lake", "shafts", "cellars"]:
 			easy = maxi(easy, int(item.get("value", 0)))
-	assert_eq(found.size(), 4)
+	assert_eq(found.size(), 6)
 	for item in found:
 		assert_ne(item["slot"], "weapon", "%s: for any class" % item["name"])
 		assert_true(item.has("quirk"), "%s does something of its own" % item["name"])
@@ -74,7 +74,7 @@ func test_every_class_finds_something() -> void:
 		if item["slot"] == "weapon":
 			scalings.append(item["scaling"])
 	scalings.sort()
-	assert_eq(scalings, ["dexterity", "intelligence", "strength"] as Array[String])
+	assert_eq(scalings, ["best", "dexterity", "intelligence", "strength"] as Array[String], "one for each, and one for any hand")
 
 
 func test_every_open_air_piece_has_one_villager_who_knows_it() -> void:

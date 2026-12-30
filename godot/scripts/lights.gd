@@ -172,6 +172,12 @@ static func underground(map: MapData) -> bool:
 	return map != null and map.style == "cave"
 
 
+## Whether the hero has a light in hand: a lantern in `pack`, or the lamp left
+## on for the dead on their arm.
+static func held(pack: InventoryState) -> bool:
+	return carried(pack.items) or "left_on" in pack.worn_quirks()
+
+
 ## Whether a pack's `items` hold a lantern (PIX-530; Liane's too, PIX-535).
 static func carried(items: Dictionary) -> bool:
 	return LANTERNS.any(func(id: String) -> bool: return int(items.get(id, 0)) > 0)

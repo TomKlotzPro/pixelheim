@@ -76,7 +76,9 @@ func test_everyone_met_stands_on_a_page_of_the_credits() -> void:
 func test_each_recruit_has_a_two_step_arc_ending_in_their_perk() -> void:
 	for recruit_id: String in RECRUITS:
 		var asks := Quests.for_giver(recruit_id)
-		assert_eq(asks.size(), 3, "%s: the move, then two asks" % recruit_id)
+		assert_gte(asks.size(), 3, "%s: the move, then two asks" % recruit_id)
+		for past: Dictionary in asks.slice(3):
+			assert_true(Catalog.is_unique(past["reward"].get("itemId", "")), "%s: past the arc, only for what there is one of" % past["id"])
 		assert_eq(asks[0].get("settles", ""), recruit_id, "%s moves in first" % recruit_id)
 		assert_false(asks[1].has("upgrades"))
 		assert_eq(asks[2].get("upgrades", ""), recruit_id)

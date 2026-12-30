@@ -433,8 +433,50 @@ def oak_door():
     return done(c, 7)
 
 
+# ------------------------------------------------------------------ one of a kind, found by looking (icons_uniques.py)
+
+STONE_SWORD = '''
+.......U.....
+......gUg....
+.......U.....
+....yggGggy..
+.......G.....
+......Lls....
+......Lls....
+......Lls....
+......Lls....
+...554Lls3...
+..5554LlsD3..
+.55444DDD433.
+.544mm443332.
+55mMm4433332.
+54mm44433m322
+.4443m333mM2.
+..tTt332tT2..'''.split()
+
+HELD_OUT = '''
+.ww.........ww.
+wWwv.......wWwv
+wWwvw.....wwWwv
+wwwvw.....wwwvv
+.RrR.......RrR.
+.rRr.......rRr.
+..t.........t..
+...t..sSs..t...
+...tsSSSSSst...
+..sSSSSoSSSSs..
+.ssSSSSSOOSsss.'''.split()
+
+
+def uniques():
+    return {
+        'pulled_stone': little(STONE_SWORD, stone='.D2345', moss='...mM', silver='..slL', gilt='..gGy', umber='..U', grass='..tT'),
+        'snowmans_mittens': little(HELD_OUT, frostfur='..vwW', red='..rR', snow='...sS', flame='.oO', umber='..t'),
+    }
+
+
 def pieces():
-    p = {'find_' + name: piece for name, piece in {**wild(), **left(), **sought()}.items()}
+    p = {'find_' + name: piece for name, piece in {**wild(), **left(), **sought(), **uniques()}.items()}
     p['spyglass'], p['oak_door'] = spyglass(), oak_door()
     p['charred_heap'], p['saved'] = charred_heap(), saved()
     p['cheese'] = done([rolling(n * np.pi / 4) for n in range(8)], 11)

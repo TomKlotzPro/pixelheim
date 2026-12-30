@@ -191,8 +191,8 @@ func _places() -> void:
 			on.add_child(stamp("pack/bare_" + slot.rstrip("12"), at[0], at[1]))
 			continue
 		on.add_child(stamp("pack/place_" + ("weapons" if slot == "weapon" else "apparel"), at[0], at[1]))
-		var rarity := String(worn.get("rarity", ""))
-		if rarity in ["fine", "epic"]:
+		var rarity := InventoryState.rank(worn)
+		if rarity in ["fine", "epic", "unique"]:
 			var rim := Panel.new()
 			var style := StyleBoxFlat.new()
 			style.draw_center = false
@@ -374,7 +374,7 @@ func _guide_lines() -> Array[String]:
 func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var m: Dictionary = marks["list"]
 	var kind := String(one["kind"])
-	var ink := tone(String(one.get("piece", {}).get("rarity", "")), UiStyle.LAMP if chosen else UiStyle.INK)
+	var ink := tone(InventoryState.rank(one.get("piece", {})), UiStyle.LAMP if chosen else UiStyle.INK)
 	var picture := ItemIcons.texture(one["item_id"]) if kind != "guide" else ItemIcons.texture("keepsake_hammer")
 	if kind in ["guide", "recipe"]:
 		# Each material with how many are carried; the guide, the trades'
@@ -503,16 +503,16 @@ func _card(row: Dictionary) -> Dictionary:
 		out["puts"] = _drinks(row)
 		return out
 	var piece: Dictionary = row["piece"]
-	out["rarity"] = piece["rarity"]
+	out["rarity"] = InventoryState.rank(piece)
 	out["worn"] = GameState.pack.is_equipped(piece["uid"])
-	out["line"] = row_line(row)
+	out["line"] = ranked(piece["itemId"], row_line(row))
 	if GameState.trade.verdict(piece) == "":
 		out["numbers"] = [weighs]
 		return out
 	# Not worn: number by number against what it would replace, and the stat
 	# it scales with when the weapon in hand scales with another.
 	var worn := GameState.trade.worn_against(piece["itemId"])
-	out["line"] = Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there")
+	out["line"] = ranked(piece["itemId"], Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there"))
 	out["numbers"] = changes(piece, worn)
 	if not worn.is_empty():
 		var was := int(Catalog.item(worn["itemId"])["weight"])
@@ -571,8 +571,11 @@ func _about(row: Dictionary) -> String:
 	# Last Biscuit's card never said, and a notice had promised one).
 	if Town.trophy_buffs().has(row["item_id"]):
 		said = "%s %s %s." % [said, Text.t("A trophy for the shelf at home."), Town.trophy_buffs()[row["item_id"]]["label"]]
-	# A piece's quirk (PIX-621), in a line after what it is.
+	# A piece's quirk (PIX-621), in a line after what it is; a unique's before
+	# it, with who it is for.
 	var quirk := InventoryState.quirk_line(row["item_id"], row.get("piece", {}))
+	if Catalog.is_unique(row["item_id"]):
+		return "%s. %s %s" % [quirk, Uniques.suits(row["item_id"]), said]
 	return said if quirk == "" else "%s %s." % [said, quirk]
 
 ## What a thing does, in its row: a piece's damage or armour with the forge's
@@ -584,6 +587,11 @@ static func row_line(row: Dictionary) -> String:
 		return stat_line(item, 0)
 	var piece: Dictionary = row["piece"]
 	return stat_line(item, int(piece["bonus"]) + int(piece.get("deepBonus", 0)), InventoryState.shown_affixes(piece))
+
+
+## A card's line about `item_id`, begun with its rank when it is one of a kind.
+static func ranked(item_id: String, line: String) -> String:
+	return "%s   %s" % [Text.t("Unique"), line] if Catalog.is_unique(item_id) else line
 
 
 ## An item's numbers on one line (itemStatLine), a piece's affixes with

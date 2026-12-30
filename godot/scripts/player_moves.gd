@@ -5,6 +5,7 @@ extends RefCounted
 ## it rounds, the slide on black ice, and the dodge roll.
 
 const SPEED := 95.0
+const ROADS := ["path", "bridge"]
 ## How far a body's corner may catch the hero's and still be stepped round
 ## (_past_body): a hair's catch, never a way round what stands before them.
 const CATCH := 3
@@ -57,7 +58,10 @@ func _pace_now() -> float:
 	if Engine.get_physics_frames() >= _pace_until:
 		_pace_until = Engine.get_physics_frames() + 6
 		# Wren's riders taught the hero to travel light.
-		_pace = SPEED * (1.0 + GameState.holdings.walk_bonus()) * (1.0 + float(HeroRules.passives(GameState.hero, GameState.pack)["moveSpeed"]))
+		var worn := HeroRules.passives(GameState.hero, GameState.pack)
+		# The first courier's boots know a road when they are on one.
+		var road := float(worn["roadSpeed"]) if hero.world.map != null and hero.world.map.tile_at(Packs.cell_of(hero.global_position)) in ROADS else 0.0
+		_pace = SPEED * (1.0 + GameState.holdings.walk_bonus()) * (1.0 + float(worn["moveSpeed"]) + road)
 		_burden = Skills.load_pace(GameState.hero, GameState.pack)
 	var pace := _pace * _burden
 	if hero.drinking != "":

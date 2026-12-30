@@ -941,7 +941,6 @@
       "gearIds": [
         "obsidian_blade",
         "dragonbane",
-        "mossback_maul",
         "starfall_staff",
         "gale_longbow",
         "moonsteel_dagger",
@@ -954,7 +953,6 @@
         "frostweave_robe",
         "grave_ward",
         "fountain_guard",
-        "cinderscale_shield",
         "blackiron_bulwark",
         "warden_kite",
         "frost_ward",
@@ -962,7 +960,6 @@
         "warden_helm",
         "blackiron_helm",
         "frost_hood",
-        "greymaw_hood",
         "runed_grips",
         "blackiron_gauntlets",
         "warden_gloves",
@@ -971,10 +968,8 @@
         "blackiron_sabatons",
         "warden_boots",
         "frost_boots",
-        "gulp_tooth",
         "wolfstooth_collar",
         "moon_pendant",
-        "drowned_signet",
         "duelists_ring"
       ],
       "stackIds": ["greater_potion", "elixir", "phoenix_draught", "gem", "dragon_scale", "imp_horn"]
@@ -4444,7 +4439,14 @@
       "catches": [["fresh_fish", 55], ["sea_glass", 15], ["pearl", 20], ["old_boot", 10]]
     },
     {"id": "saltmere_lagoon", "name": "The lagoon", "mapId": "saltmere", "x": 16, "y": 21},
-    {"id": "saltmere_point", "name": "The point", "mapId": "saltmere", "x": 41, "y": 24},
+    {
+      "id": "saltmere_point",
+      "name": "The point",
+      "mapId": "saltmere",
+      "x": 41,
+      "y": 24,
+      "sunk": {"itemId": "smugglers_compass", "said": "And something on the hook that isn't a fish: a compass. It points at your pocket, then thinks again."}
+    },
     {
       "id": "frostgate_hole",
       "name": "The ice hole",

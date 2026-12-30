@@ -266,8 +266,8 @@ func _run(act: Callable) -> void:
 
 ## A foe's blow on them (PlayerHealth.take_hit), asked of the hero as it is of
 ## a companion or a foe.
-func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := true) -> void:
-	health.take_hit(damage, from, infliction, grace)
+func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := true, shot := false) -> void:
+	health.take_hit(damage, from, infliction, grace, shot)
 
 
 ## A stun holds the hero still and cuts a swing or a cast short: under the

@@ -21,6 +21,10 @@ const NO_PASSIVES := {
 	"attackInflict": null, "moveSpeed": 0.0, "dodgeCooldown": 0.0, "dodgeCrit": false,
 	"lifeSteal": 0.0, "skillPower": 0.0, "healBonus": 0.0,
 	"noStagger": false, "blocksFirstBlow": false, "wolvesStand": false,
+	# The uniques' own (Uniques), each on one piece in the world.
+	"softStep": false, "missesFirstShot": false, "fourthRings": false, "sparesPotion": false,
+	"paysTheFerryman": false, "deadKeepOff": false, "knowsChests": false, "freezesBack": false,
+	"roadSpeed": 0.0, "sewsUp": false, "foodBonus": 0.0, "bestStat": false,
 }
 ## However many nodes stack them: a hero no more than 40% quicker, a dodge
 ## no more than 60% sooner.
@@ -71,7 +75,7 @@ static func total_defense(hero: HeroState, pack: InventoryState) -> int:
 ## the doll's ATK with a ring of strength on).
 static func attack(hero: HeroState, pack: InventoryState) -> int:
 	var held := weapon(pack)
-	return effective_stat(hero, pack, weapon_stat(pack)) + (gear_damage(held) if not held.is_empty() else 2)
+	return effective_stat(hero, pack, weapon_stat(pack, hero)) + (gear_damage(held) if not held.is_empty() else 2)
 
 
 static func weapon(pack: InventoryState) -> Dictionary:
@@ -84,10 +88,18 @@ static func craft(hero: HeroState, pack: InventoryState) -> Dictionary:
 	return Bestiary.craft(hero.role_id, "" if held.is_empty() else String(Catalog.item(held["itemId"]).get("sprite", "")))
 
 
-## The stat the weapon in hand scales with; bare hands hit with strength.
-static func weapon_stat(pack: InventoryState) -> String:
+## The stat the weapon in hand scales with; bare hands hit with strength. The
+## sword that came out with its stone takes what `hero` has most of.
+static func weapon_stat(pack: InventoryState, hero: HeroState) -> String:
 	var held := weapon(pack)
-	return Catalog.item(held["itemId"]).get("scaling", "strength") if not held.is_empty() else "strength"
+	var asks: String = Catalog.item(held["itemId"]).get("scaling", "strength") if not held.is_empty() else "strength"
+	if not passives(hero, pack)["bestStat"]:
+		return asks
+	var best := "strength"
+	for stat: String in ["dexterity", "intelligence"]:
+		if effective_stat(hero, pack, stat) > effective_stat(hero, pack, best):
+			best = stat
+	return best
 
 
 ## The path walked so far; pre-graph saves walk their spec (heroPath).

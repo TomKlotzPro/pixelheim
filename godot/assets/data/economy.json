@@ -323,7 +323,19 @@
       "fleet": {"line": "+5% move speed", "passive": {"moveSpeed": 0.05}},
       "leech": {"line": "3% of damage dealt heals you", "passive": {"lifeSteal": 0.03}},
       "packmule": {"line": "+15 carry weight", "passive": {"carryBonus": 15}},
-      "finisher": {"line": "+15% damage to a foe nearly down", "passive": {"lowHpBonus": 0.15}}
+      "finisher": {"line": "+15% damage to a foe nearly down", "passive": {"lowHpBonus": 0.15}},
+      "soft_step": {"line": "Foes notice you from half as far", "passive": {"softStep": true}},
+      "holed": {"line": "Each fight's first shot misses you", "passive": {"missesFirstShot": true}},
+      "ringing": {"line": "Every fourth blow hits all round you", "passive": {"fourthRings": true}},
+      "refill": {"line": "The day's first potion refills itself", "passive": {"sparesPotion": true}},
+      "ferryman": {"line": "Once a day, a fatal blow isn't", "passive": {"paysTheFerryman": true}},
+      "left_on": {"line": "Lights further; the dead come slower", "passive": {"deadKeepOff": true}},
+      "any_hand": {"line": "Hits with your best stat", "passive": {"bestStat": true}},
+      "needle": {"line": "Points at the nearest shut chest", "passive": {"knowsChests": true}},
+      "cold_hands": {"line": "Whoever bites you freezes a moment", "passive": {"freezesBack": true}},
+      "road_wise": {"line": "A third faster on any road", "passive": {"roadSpeed": 0.33}},
+      "stitch": {"line": "Nearly down, you mend once a fight", "passive": {"sewsUp": true}},
+      "second_helping": {"line": "Food mends you twice as much", "passive": {"foodBonus": 1.0}}
     }
   },
   "deepTiers": {

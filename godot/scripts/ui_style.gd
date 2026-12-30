@@ -70,9 +70,10 @@ const KEY_LIGHT := Color("fffaea")
 const KEY_SHADE := Color("e2cfa2")
 ## Arrow keys by name, as their caps read.
 const ARROWS := {"Up": "↑", "Down": "↓", "Left": "←", "Right": "→"}
-## Rarity, inked: fine pieces in blue, epic in purple.
+## Rank, inked: fine pieces in blue, epic in purple, one of a kind in ember.
 const FINE := Color("1f5a9a")
 const EPIC := Color("6e2d8c")
+const UNIQUE := Color("9c4f00")
 ## A number up on what's worn, inked green (PIX-336); down is LAMP.
 const GAIN := Color("2f6b22")
 ## Every screen's pages alike (PIX-388): words and lists stand INSET inside
