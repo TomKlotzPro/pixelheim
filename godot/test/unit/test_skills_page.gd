@@ -272,7 +272,15 @@ func test_a_path_looked_at_shows_its_skills_in_pencil() -> void:
 			assert_string_contains(page.status.text, HeroRules.path_node(path)["name"])
 	assert_eq(page._painted.get_shader_parameter("wood"), 0.0, "not walked, not grown")
 	GameState.hero.level = 5
-	page._choose(page.cells.keys().filter(func(cell: Vector2i) -> bool: return page.cells[cell]["entry"]["id"] == "druid")[0])
+	# By the mouse: the room pressed is one of those laid again.
+	var druid: Vector2i = page.cells.keys().filter(func(cell: Vector2i) -> bool: return page.cells[cell]["entry"]["id"] == "druid")[0]
+	page._show("pyromancer")
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	var middle := page._place(druid) * Book.PX
+	page.rooms.get_children().filter(func(room: Control) -> bool: return room.get_rect().has_point(middle))[0].gui_input.emit(click)
+	assert_eq([page.selected, page.shown], [druid, "druid"])
 	page._act()
 	page._act()
 	assert_eq(Skills.path_of(GameState.hero), "druid", "walked")
