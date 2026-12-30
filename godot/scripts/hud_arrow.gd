@@ -25,9 +25,11 @@ var way := 0:
 		if value != way:
 			way = value
 			queue_redraw()
-## Whether the arrow stands over something to gather on the screen
-## (update_arrow), not at the view's edge.
+## Whether the arrow stands over something to gather on the screen, or the
+## night's water (update_arrow), not at the view's edge.
 var arrow_over := false
+## How high the well's roof stands over the foot of its cells, with a little air.
+const WELL_TALL := 62.0
 
 ## A step off the roads counts for this many on one, when it leads the way.
 const OFF_ROAD := 1.6
@@ -48,7 +50,7 @@ func _init() -> void:
 ## The arrow at the view's edge: toward the bearing's spot on this
 ## map, or the door that starts the way to its map, while it's off screen or
 ## behind the Next line; gone once it's in view (but over something to
-## gather), with nowhere to head for, with the quest marks
+## gather, or the night's water), with nowhere to head for, with the quest marks
 ## turned off, or where it would stand on the hero; on the first
 ## night, to its step's place. Gold while it leads the main story,
 ## cream for a side quest or a bounty.
@@ -73,14 +75,21 @@ func update_arrow() -> void:
 		# a frost lily's two homes taking turns, the lead's cell is bare).
 		var patch: Dictionary = world.view.patches.get(bearing["cell"], {})
 		gathering = patch.get("item", "") == bearing["gather"] and Gathering.is_ready(GameState.world, patch["id"])
+	# On the Night of Ash the well too, one prop among many, and the home its
+	# pail is for, one fire among a village's: till E's cap is there.
+	var watering: bool = GameState.progression.prologue == Prologue.FIRES and bearing.get("map_id", "") == world.map.id and world.interaction.water_beside().is_empty()
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
 	var seen := area.has_point(on_screen) and not behind
-	arrow_over = target != Vector2.INF and seen and gathering and maxi(absi(off.x), absi(off.y)) > 1
+	arrow_over = target != Vector2.INF and seen and (watering or gathering and maxi(absi(off.x), absi(off.y)) > 1)
 	visible = target != Vector2.INF and (arrow_over or not seen)
 	if not visible:
 		return
 	if arrow_over:
-		var over := hud.to_screen(Rect2(target - Vector2(0, MapView.TILE), Vector2.ZERO)).position
+		var top := target - Vector2(0, MapView.TILE)
+		if watering and bearing["cell"] == Prologue.well():
+			var foot := world.interaction.well_cells()
+			top = Vector2(foot.get_center().x + (foot.size.x % 2) / 2.0, foot.end.y) * MapView.TILE - Vector2(0, WELL_TALL)
+		var over := hud.to_screen(Rect2(top, Vector2.ZERO)).position
 		position = Vector2(over.x, maxf(over.y, area.position.y + Marks.arrow_middle().y)).round()
 		way = Marks.way_of(Vector2.DOWN)
 	elif behind:

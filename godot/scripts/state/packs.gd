@@ -237,7 +237,7 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 			for turn: float in SPREAD_TURNS:
 				var spot := hero + (spots[i] - hero).rotated(deg_to_rad(turn)) * (reach / place)
 				# The cheap tests first: most turns end in the wall.
-				if taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE) and walks_straight(map, spot, spot) and walks_straight(map, body, spot):
+				if taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE) and stands_at(map, body, spot):
 					out[i] = spot
 					taken.append(spot)
 					break
@@ -256,7 +256,7 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 							open.append(spot)
 			open.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.distance_squared_to(spots[i]) < b.distance_squared_to(spots[i]))
 			for spot in open:
-				if taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE) and walks_straight(map, spot, spot) and walks_straight(map, body, spot):
+				if taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE) and stands_at(map, body, spot):
 					out[i] = spot
 					taken.append(spot)
 					break
@@ -335,6 +335,14 @@ static func walks_straight(map: MapData, from: Vector2, to: Vector2) -> bool:
 			if not map.is_walkable(cell_of(at + corner)):
 				return false
 	return true
+
+
+## Whether a foe may take its place at `spot` round the hero, whose body is at
+## `body`: open ground there and all the way, and never a doorway, which is no
+## ground of its routes either (behind the village gate's arch the Night of
+## Ash's hounds bit from out of sight).
+static func stands_at(map: MapData, body: Vector2, spot: Vector2) -> bool:
+	return not map.portals.has(cell_of(spot)) and walks_straight(map, spot, spot) and walks_straight(map, body, spot)
 
 
 ## The step out for a foe whose feet's middle, `at`, lies in a shut cell

@@ -207,7 +207,8 @@ func respawn() -> void:
 
 
 ## How far E reaches somebody: a cell and three quarters, where two figures
-## stand arm to arm.
+## stand arm to arm, or anywhere in a cell that touches theirs (corner to
+## corner, the two figures overlapping, E did nothing).
 const REACH := 28.0
 
 
@@ -221,7 +222,8 @@ func beside() -> Dictionary:
 			# One lying under a beam, by the hand they hold out as well.
 			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
 			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
-				if MapView.center(cell).distance_to(world.player.position) > REACH:
+				var off := (cell - world.player_cell).abs()
+				if maxi(off.x, off.y) > 1 and MapView.center(cell).distance_to(world.player.position) > REACH:
 					continue
 				occupied[cell] = villager.data
 				standing[cell] = villager

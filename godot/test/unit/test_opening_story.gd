@@ -190,6 +190,6 @@ func test_a_thing_of_ash_leaves_nothing_of_the_kind_it_borrows() -> void:
 func test_the_nights_level_up_names_its_keys() -> void:
 	state.progression.prologue = Prologue.EMBERS
 	var line: String = state.spoils.earn_xp(100000)
-	assert_string_contains(line, "Press C for your stats and K for your skills.")
+	assert_string_contains(line, "stat points, K for a new skill.")
 	state.questing.finish_prologue()
-	assert_false("for your stats" in state.spoils.earn_xp(10000000), "by day the red Menu plank says it")
+	assert_false("for a new skill" in state.spoils.earn_xp(10000000), "by day the red Menu plank says it")

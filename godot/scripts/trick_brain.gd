@@ -198,7 +198,7 @@ func stand(spot: Vector2, to_player: Vector2) -> Vector2:
 			return enemy.global_position
 	var hero := enemy.global_position + to_player
 	var out := _on_leash(Tricks.circle_spot(hero, enemy.global_position, spot, _turn, trick), hero)
-	if Packs.walks_straight(world.map, hero, out):
+	if Packs.stands_at(world.map, hero, out):
 		return out
 	# A wall where its circle runs: its place in the ring as it is, or alone
 	# round the other way, or where it stands while it can dart from there,
@@ -207,7 +207,7 @@ func stand(spot: Vector2, to_player: Vector2) -> Vector2:
 		return _on_leash(spot, hero)
 	_turn = -_turn
 	out = _on_leash(Tricks.circle_spot(hero, enemy.global_position, spot, _turn, trick), hero)
-	if Packs.walks_straight(world.map, hero, out):
+	if Packs.stands_at(world.map, hero, out):
 		return out
 	return enemy.global_position if Tricks.in_dart(enemy.global_position, hero, trick) else Vector2.INF
 
