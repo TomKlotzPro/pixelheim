@@ -196,7 +196,8 @@ func test_what_hangs_hangs_on_a_walls_face_never_a_torch() -> void:
 
 ## All that blocks is seen, and what stands blocked already: a barrel, a pot, a
 ## stone, a grille and a wall one cell deep (a pillar) by its look (STANDS), a
-## set piece by its floor; a boss's centrepiece is test_boss_acts'.
+## set piece by its floor; a boss's centrepiece is test_boss_acts', the shafts'
+## chasm test_deep_halls'.
 func test_what_stands_stands_where_it_blocked_and_all_that_blocks_is_seen() -> void:
 	for map: MapData in _floors():
 		var stands: Dictionary = DungeonLook.plan(map)["stands"]
@@ -207,7 +208,7 @@ func test_what_stands_stands_where_it_blocked_and_all_that_blocks_is_seen() -> v
 			var tile := String(map.grid[cell])
 			if map.is_walkable(cell) or DungeonLook.solid(map.grid, cell) and not DungeonLook.is_pillar(map.grid, cell):
 				continue
-			if tile == "wreck" and Hunts.living_on(map.id, [], []).size() > 0 or tile in DungeonLook.SEA_WAYS or tile == WatchBells.BELL:
+			if tile == "wreck" and Hunts.living_on(map.id, [], []).size() > 0 or tile in DungeonLook.SEA_WAYS or tile in [WatchBells.BELL, "chasm"]:
 				continue
 			assert_true(stands.has(cell) or map.pieces.has(cell) or map.portals.has(cell), "%s: %s seen at %s" % [map.id, tile, cell])
 
