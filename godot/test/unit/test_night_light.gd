@@ -141,6 +141,19 @@ func test_the_town_at_night_at_every_age() -> void:
 		_check("the town at age %d" % tier, _drawn(MapData.load_tiered("town", projects, 1)), moving)
 
 
+## The castle signed for: the avenue's lamps, the braziers, the great fountain.
+func test_the_town_with_its_castle() -> void:
+	GameState.progression.prologue = Prologue.DONE
+	var before: Dictionary = GameState.settlement.house
+	var projects := Town.projects_through(Town.MAX_TIER)
+	GameState.settlement.town_tier = Town.MAX_TIER
+	GameState.settlement.projects.assign(projects)
+	GameState.settlement.house = {"owned": true, "tier": Crowning.CASTLE}
+	assert_true(Esplanade.whole())
+	_check("the esplanade laid", _drawn(MapData.load_tiered("town", projects, Crowning.CASTLE)))
+	GameState.settlement.house = before
+
+
 ## The same once the story is told, the five lanterns left on the square.
 func test_the_town_at_night_with_the_five_lanterns() -> void:
 	GameState.progression.prologue = Prologue.DONE

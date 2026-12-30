@@ -89,8 +89,8 @@ static func hides_material() -> ShaderMaterial:
 ## top of each (a third box and more go with the second), a hero behind it
 ## seen through it - but for a garland's: a string and a few flags hide
 ## nobody. `lit`: what shines of it at night.
-static func sway_thing(item: CanvasItem, art: String, lit := false) -> void:
-	var said := WorldArt.about("things", art)
+static func sway_thing(item: CanvasItem, art: String, lit := false, family := "things") -> void:
+	var said := WorldArt.about(family, art)
 	var boxes: Array = said["sway"]
 	if not boxes[0] is Array:
 		boxes = [boxes]
