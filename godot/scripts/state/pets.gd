@@ -29,6 +29,30 @@ static func on_sale(town: SettlementState) -> Array:
 	return data()["kinds"].filter(func(row: Dictionary) -> bool: return int(row["tier"]) <= town.town_tier and not owns(town, row["id"]))
 
 
+## The key Hortense's letter is remembered by, once the village has reached an
+## age that brings new `kinds` and she has not written of it (`seen`); "" for
+## nothing to say.
+static func letter(town: SettlementState, seen: Array, kinds: Array = data()["kinds"]) -> String:
+	var key := "hortense_letter:%d" % town.town_tier
+	return key if town.town_tier > 1 and key not in seen and kinds.any(func(row: Dictionary) -> bool: return int(row["tier"]) == town.town_tier) else ""
+
+
+## What one costs: nothing for the first of those Hortense gives away.
+static func price(town: SettlementState, id: String) -> int:
+	var gift := func(of: String) -> bool: return kind(of).get("gift", false)
+	return 0 if gift.call(id) and not town.pets.get("own", {}).keys().any(gift) else int(kind(id)["price"])
+
+
+## The most letters a name has, theirs as the hero's.
+const NAME_MOST := 16
+
+
+## `called` as a name is kept: no longer than the hero's own may be, "" when
+## there is nothing left of it.
+static func name_of(called: String) -> String:
+	return called.strip_edges().left(NAME_MOST).strip_edges()
+
+
 ## One of theirs from now on, and beside them at once.
 static func adopt(town: SettlementState, id: String, called: String, coat: String) -> void:
 	var own: Dictionary = town.pets.get_or_add("own", {})

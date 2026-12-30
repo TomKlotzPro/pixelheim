@@ -1,0 +1,5 @@
+{
+  "basket_shut": {"at": [29, 0, 28, 27], "frames": 4, "foot": [13, 26]},
+  "pet_basket": {"at": [141, 0, 30, 17], "frames": 1, "foot": [14, 16]},
+  "pet_perch": {"at": [0, 0, 29, 35], "frames": 1, "foot": [13, 34]}
+}

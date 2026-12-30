@@ -876,6 +876,19 @@
       }
     },
     {
+      "id": "hortense",
+      "about": "Hortense in front of her shop (Pets), once it is built. `opens` is her counter, a page of its own (PetsScreen). Mabel's figure stands in until her own is drawn: `sprite` is then `hortense`.",
+      "mapId": "town",
+      "x": 28,
+      "y": 33,
+      "sprite": "mabel",
+      "name": "Hortense",
+      "wander": false,
+      "when": {"kind": "project", "projectId": "pet_shop"},
+      "opens": "pets",
+      "lines": ["Careful of that one. And of that one. The one behind you is all right. No, the other one."]
+    },
+    {
       "id": "saltmere_brin",
       "mapId": "saltmere",
       "x": 33,
