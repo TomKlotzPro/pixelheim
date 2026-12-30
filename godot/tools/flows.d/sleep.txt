@@ -1,0 +1,7 @@
+# A night asleep as a player sees it (SleepScene, `--sleep-at`; every other
+# run cuts to its morning): through once, the coin paid and the night saved
+# once, the hero up beside the bed, their animal at its foot. And in Sela's
+# tent while the inn is ash, slept by its own words, its dream told on the
+# way, out before its door.
+sleep-seen | --map town_inn --hour 21:30 --pet dog:2:fawn:Biscuit sleep --sleep-at 1,2,3 | nap=seen cell=\(3, 3\) gold=20 clock=06:00 quill=2/[0-9]+ paused=false open=none pet=dog:2:up:100%:[0-9.]+:sleep | rooms night story pet
+sleep-tent | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,e --lang en --sleep-at 1,2,3 | nap=seen cell=\(45, 28\) gold=20 clock=06:00 quill=[0-9]+/[0-9]+ paused=false open=none | town trade night
