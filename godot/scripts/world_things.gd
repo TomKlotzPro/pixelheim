@@ -10,7 +10,7 @@ extends Node
 ## and Feature.interact), asked after these.
 
 ## What the hero bends to take as E does.
-const TAKEN_BY_HAND: Array[StringName] = [&"lantern", &"chest", &"find", &"patch", &"post_box"]
+const TAKEN_BY_HAND: Array[StringName] = [&"lantern", &"chest", &"find", &"patch", &"post_box", &"way_out"]
 
 ## How far they reach for it on a side they don't face, from their feet to the
 ## middle of its cell.
@@ -79,10 +79,14 @@ var rows: Dictionary[StringName, Dictionary] = {
 		"on": func(cell: Vector2i) -> bool: return _station_at(cell) != "",
 		"use": _station,
 	},
-	# The stairs down to a cellar ask whether to go, as a boss's way out does.
+	# A stair down is walked onto, or E takes it; a boss's way out is E's alone.
 	&"down": {
-		"on": func(cell: Vector2i) -> bool: return Ways.asks(world.map, cell),
-		"use": ask_down,
+		"on": func(cell: Vector2i) -> bool: return Ways.goes_down(world.map, cell),
+		"use": _take_stair,
+	},
+	&"way_out": {
+		"on": func(cell: Vector2i) -> bool: return Depths.risen_at(world.map, cell),
+		"use": _take_stair,
 	},
 	&"project_board": {
 		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == Town.project_board(),
@@ -480,29 +484,14 @@ func _station_at(cell: Vector2i) -> String:
 	return Economy.station_job(world.map.id, tile)
 
 
-## The stairs down from a room to the cellar under it (a house
-## opened straight onto a dungeon): where they go, asked as a question with
-## no face; going down takes them, staying (or Esc) leaves the hero at the
-## top. Never while a boss hunts them: a roll of the fight ended on the stair,
-## and its yes was refused (Departure).
-func ask_down(cell: Vector2i) -> void:
+## E on a stair: down it, or out by the one risen where a boss fell. Not while
+## a boss hunts them.
+func _take_stair(cell: Vector2i) -> void:
 	var boss := world.foes.boss_hunting()
 	if boss != null:
 		world.departure.say_barred(boss)
-		return
-	var map: MapData = world.map
-	# The lower stair to the deep as the day lays it now: the day
-	# may have turned since the map was drawn.
-	world.open_lower(map)
-	var question := Ways.going_down(map, cell)
-	var target: Dictionary = map.portals[cell]
-	var box := preload("res://scripts/dialogue_box.gd").new()
-	box.npc = {"id": question["id"], "name": question["name"], "lines": question["lines"]}
-	box.choices = question["choices"]
-	box.on_choice = func(index: int) -> void:
-		if index == 0:
-			world.departure.use_portal(target)
-	world.add_child(box)
+	else:
+		world.departure.take(cell)
 
 
 # ---- The square and the roads ---------------------------------------------------

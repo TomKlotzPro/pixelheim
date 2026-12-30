@@ -16,8 +16,7 @@ class_name Ways
 ## running on through it and its torches the village's lamps.
 ## A house in the Reach opens onto a room, and the dungeon is down in its
 ## cellar (PIX-256: "strange to walk into a house and find a dungeon"): a
-## stairwell in the room's floor is a way "down", which asks before it takes
-## the hero (going_down), its question naming where it goes.
+## stairwell in the room's floor is a way "down", walked onto.
 ## Pure: MapView draws the gate in the rock; the world turns the hero on
 ## arrival to face into the new map (arrival_facing).
 
@@ -188,7 +187,7 @@ static func goes_under(from: MapData, to: MapData) -> bool:
 
 
 ## Whether `cell` is a way down from a room (a stairwell that leads
-## somewhere): walking onto it, or E facing it, asks first.
+## somewhere): walked onto, or E facing it.
 static func goes_down(map: MapData, cell: Vector2i) -> bool:
 	return map.portals.has(cell) and kind_of(map, cell) == "down"
 
@@ -208,13 +207,6 @@ static func underfoot(map: MapData, at: Vector2) -> Vector2i:
 	return cell
 
 
-## Whether the way at `cell` asks before it takes the hero (going_down): a way
-## down, or the way out risen where a boss fell - right beside the hero, it
-## took them out of the dungeon at a touch, past the chest they had yet to open.
-static func asks(map: MapData, cell: Vector2i) -> bool:
-	return goes_down(map, cell) or Depths.risen_at(map, cell)
-
-
 static var _below := {}
 
 
@@ -230,36 +222,6 @@ static func below(map_id: String) -> String:
 					under = String(room.portals[cell].get("mapId", ""))
 		_below[map_id] = under
 	return _below[map_id]
-
-
-## The question a way down asks (PIX-256), as a conversation with no face:
-## {id, name, lines, choices}; the first answer goes down. One page, the
-## question on it with its answers: the stairs under a place the story knows
-## say what's below before they ask.
-static func going_down(map: MapData, cell: Vector2i) -> Dictionary:
-	if Depths.risen_at(map, cell):
-		return {
-			"id": "way_out",
-			"name": Text.t("Way out"),
-			"lines": [Text.t("%s. Nothing left behind?") % Depths.shortcut_on(map.id)["sign"]],
-			"choices": [Text.t("Leave"), Text.t("Stay")],
-		}
-	var target: Dictionary = map.portals.get(cell, {})
-	var to := String(target.get("mapId", ""))
-	# A deep floor (PIX-643) says which, and what it forges: the lower stair
-	# leads to the deepest tier reached.
-	var line := Depths.way_down(to) if Depths.below(to) > 0 else Text.t("Go down into %s?") % Text.mid(place_of(target))
-	match map.id:
-		"observatory":
-			line = Text.t("Liane's stair goes down through the floor, and the cold comes up it like a draught.") + " " + line
-		"keep":
-			line = Text.t("The keep's stair goes down to the cellars, where something still stands the old watch.") + " " + line
-	return {
-		"id": "way_down",
-		"name": Text.t("The stairs"),
-		"lines": [line],
-		"choices": [Text.t("Go down"), Text.t("Stay")],
-	}
 
 
 ## How far from where a save stood the hero may wake when that ground is

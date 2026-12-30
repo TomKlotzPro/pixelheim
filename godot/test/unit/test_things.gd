@@ -173,18 +173,16 @@ class Guardian extends Node:
 	var fighter := {"name": "Grimshade"}
 
 
-## Roll after roll of a guardian's fight ended on his stair: it asked, and
-## refused the yes.
-func test_a_stair_asks_nothing_while_a_boss_hunts() -> void:
+## Roll after roll of a guardian's fight ended on his stair.
+func test_a_stair_is_barred_while_a_boss_hunts() -> void:
 	var world := _stand("vault_2", false)
 	world.foes = HeldFoes.new()
 	world.messages = HeardMessages.new()
 	world.departure = Departure.new()
 	world.departure.world = world
 	(world.foes as HeldFoes).boss = autofree(Guardian.new())
-	var stair: Vector2i = world.map.portals.keys().filter(func(cell: Vector2i) -> bool: return Ways.asks(world.map, cell))[0]
+	var stair: Vector2i = world.map.portals.keys().filter(func(cell: Vector2i) -> bool: return Ways.goes_down(world.map, cell))[0]
 	for i in 3:
-		world.interaction.things.ask_down(stair)
+		world.interaction.things.use(&"down", stair)
 	assert_eq((world.messages as HeardMessages).said, ["Grimshade bars your way: no leaving until the fight is over."] as Array[String], "said once")
-	assert_eq(world.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node.get("on_choice") != null), [], "and nothing asked")
 	world.free()

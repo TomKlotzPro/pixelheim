@@ -38,7 +38,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - A house on a map is a cluster of `roof` cells with its `door` on the bottom row. Its picture is found by that door's cell, so a house moved in the map is moved in `HouseArt.STANDS` too (`art.md`).
 - What stands about the houses is laid by code, never by the map (`art.md`).
 - A room is a small map, furnished as `art.md` says. Name it in the list at the top of `test_interiors` too, or no test looks at it.
-- A door opens onto a room, never straight onto a cave. The cave is down a `stairwell` in the room's floor, which asks before it takes the hero (`test_cellar_stairs`).
+- A door opens onto a room, never straight onto a cave. The cave is down a `stairwell` in the room's floor (`test_cellar_stairs`). Every stair is walked onto, nothing asked; the way out where a boss fell waits for E, or it takes the hero past the chest.
 - A way the story keeps shut says `barred` in its portal, and `Ways.barred_line` says why.
 
 ## Going from one place to another
