@@ -12,10 +12,17 @@ var _thought := 0
 var _said := ""
 
 
-## The court comes in by the door as its morning begins, goes to its places,
-## and out again once heard or once it's noon.
+## Whoever waits is told of, in the village as in the hall. There the court
+## comes in by the door as its morning begins, goes to its places, and out
+## again once heard or once it's noon.
 func every_second(world: World) -> void:
-	if world.map.id != RoomArt.HOME or Screen.holds() > 0:
+	if world.map.id not in ["town", RoomArt.HOME] or Screen.holds() > 0:
+		return
+	var hearing := Court.waiting(GameState)
+	if not hearing.is_empty() and _said != hearing["id"]:
+		_said = hearing["id"]
+		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
+	if world.map.id != RoomArt.HOME:
 		return
 	var due := {}
 	for who: Dictionary in Court.about(GameState):
@@ -39,10 +46,6 @@ func every_second(world: World) -> void:
 		# Not onto the hero, on the mat.
 		if world.player_cell != door:
 			world.folk.walk_in(who)
-	var hearing := Court.waiting(GameState)
-	if not hearing.is_empty() and _said != hearing["id"]:
-		_said = hearing["id"]
-		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:

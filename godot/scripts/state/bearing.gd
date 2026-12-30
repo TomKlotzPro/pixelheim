@@ -21,7 +21,7 @@ const OVER := 2
 ## still shut (PIX-254), it leads to what opens the gate, in the gate's
 ## words (Gates.detour; `discovered`, the save's fog of war, says whether the
 ## hero is already past it).
-static func active(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null) -> Dictionary:
+static func active(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null, crown := {}) -> Dictionary:
 	# The Night of Ash leads while it runs, whatever is followed (PIX-426).
 	if progression.tracked != "" and progression.prologue == Prologue.DONE:
 		var quest := Quests.by_id(progression.tracked)
@@ -33,20 +33,23 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		if not named.is_empty() and Hunts.on_board(named) and Hunts.status(named, board_floors(progression, settlement), progression.hunted) == "wanted":
 			return Gates.detour(of_bounty(named), progression, settlement, items, discovered)
 	var story := main(progression, settlement, items, discovered)
-	return story if not story.is_empty() else after(progression, settlement, items, discovered, post)
+	return story if not story.is_empty() else after(progression, settlement, items, discovered, post, crown)
 
 
 ## What's left to do once the story is told, one thing: a quest in hand (one
-## ready to hand in first), a notice still wanted on the board, a piece of
+## ready to hand in first), what the `crown` has waiting today (CrownDay.lead),
+## a notice still wanted on the board, a piece of
 ## the Post in the satchel (`post`), then Fafnyr's hoard: the Hollow King in
 ## the Kings' Vault, and the floors under his throne, which have no end. {}
 ## with none of them open.
-static func after(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null) -> Dictionary:
+static func after(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null, crown := {}) -> Dictionary:
 	var in_hand := Quests.all().filter(func(quest: Dictionary) -> bool:
 		return progression.quests.has(quest["id"]) and not progression.quests[quest["id"]].get("done", false))
 	var ready := in_hand.filter(func(quest: Dictionary) -> bool: return Quests.is_ready(quest, progression.quests, items))
 	for quest: Dictionary in ready + in_hand:
 		return Gates.detour(of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
+	if not crown.is_empty():
+		return crown
 	for notice: Dictionary in Hunts.notices(board_floors(progression, settlement), progression.hunted):
 		if notice["id"] not in progression.hunted:
 			return Gates.detour(of_bounty(notice), progression, settlement, items, discovered)
