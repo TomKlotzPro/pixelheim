@@ -137,9 +137,11 @@ func _gather(stop: Dictionary) -> void:
 		elif not known.is_empty():
 			_folk.append(_stand_in(known))
 			_listen(_folk.back(), stop["called"][id], stop["hero"])
-	for i in mini(about.size(), stop["crowd"].size()):
+	# Clear of what the square is dressed with that day.
+	var spots: Array = stop["crowd"].filter(func(at: Vector2) -> bool: return world.map.is_walkable(Packs.cell_of(at)))
+	for i in mini(about.size(), spots.size()):
 		_come.append(about[i])
-		_listen(about[i], stop["crowd"][i], stop["hero"])
+		_listen(about[i], spots[i], stop["hero"])
 
 
 ## `villager` stood `at` a place round the hero, placed by hand as a stand-in is.

@@ -63,10 +63,11 @@ static func each(state: GameStateScript) -> int:
 	return int(Town.guard()["each"]) + (int(Royal.work(Royal.WALLS)["watch"]) if Royal.stands(Royal.WALLS, state.settlement) else 0)
 
 
-## What the captain has to tell this morning: {gold, line}, {} for nothing.
+## What the captain has to tell this morning: {gold, line}, {} for nothing or
+## with him out at the head of the company (Realm).
 static func report(state: GameStateScript) -> Dictionary:
 	var today := Gathering.day_of(state.world.steps)
-	if not state.has_seen(key(CAPTAIN)) or int(state.settlement.house.get(TOLD, -1)) >= today or DayNight.minute_of(state.world.steps) < MORNING * 60:
+	if not state.has_seen(key(CAPTAIN)) or Realm.at_home([{"id": one(CAPTAIN)["who"][0]}], state.settlement).is_empty() or int(state.settlement.house.get(TOLD, -1)) >= today or DayNight.minute_of(state.world.steps) < MORNING * 60:
 		return {}
 	var gold := each(state) * serving(state.progression.story_seen).size()
 	var finds: Array = Town.guard()["finds"]

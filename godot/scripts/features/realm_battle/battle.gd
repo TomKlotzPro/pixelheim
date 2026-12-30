@@ -58,9 +58,6 @@ var chief: Enemy
 var wave := 0
 ## For the report: the foes that ran.
 var ran := 0
-## Whether a fight here was lost or left since the game began: the captain
-## asks otherwise then.
-static var tried := {}
 var _standard: Node2D
 var _bearer: Soldier
 var _camp := {}
@@ -154,7 +151,7 @@ func talk() -> void:
 	world.player.face(captain.global_position - world.player.global_position)
 	var said := Battles.data()
 	var box := DialogueBox.new()
-	box.npc = {"id": "company", "name": captains_name(), "sprite": "captain", "lines": [entry["report"]] if doing == OVER else [said["again"]] if tried.has(entry["id"]) else numbers["ask"]}
+	box.npc = {"id": "company", "name": captains_name(), "sprite": "captain", "lines": [entry["report"]] if doing == OVER else [said["again"]] if Realm.out(GameState.settlement).get("tried", false) else numbers["ask"]}
 	if doing == WAITING:
 		box.choices = [said["yes"], said["no"]]
 		box.replies = ["", said["later"]]
@@ -169,7 +166,8 @@ func begin() -> void:
 	if doing != WAITING:
 		return
 	doing = FIGHTING
-	tried[entry["id"]] = true
+	# Lost or left, the captain asks otherwise the next time.
+	Realm.out(GameState.settlement)["tried"] = true
 	_since = 0.0
 	Sound.play("boss_sighted")
 	captain.say(Battles.data()["charge"][0], true)
@@ -422,9 +420,13 @@ func crowd(one: Soldier) -> Array[Vector2]:
 
 # --- Over ---------------------------------------------------------------------
 
+## The camp is the crown's at once, with what it had put by, and saved: a page
+## shut on the cheering has won all the same. The gold is seen by the fire.
 func _won(left: Array[Enemy]) -> void:
 	doing = CHEERING
 	_since = 0.0
+	GameState.pack.gold += int(numbers["gold"])
+	Realm.free_camp(entry["id"], GameState)
 	for foe in left:
 		drive_off(foe)
 	for one in company():
@@ -467,13 +469,6 @@ func _carry() -> void:
 		_plant()
 
 
-## The camp is the crown's, with what it had put by.
-func _take() -> void:
-	GameState.pack.gold += int(numbers["gold"])
-	GameState.pack_changed()
-	Realm.free_camp(entry["id"], GameState)
-
-
 ## Planted by the fire, once.
 func _plant() -> void:
 	if doing == OVER:
@@ -483,7 +478,7 @@ func _plant() -> void:
 	_standard.position = _standard.position.round()
 	world.fx.dust(_standard.position)
 	Sound.play("strike")
-	_take()
+	GameState.pack_changed()
 	var won := Gains.none()
 	won["gold"] = int(numbers["gold"])
 	world.fx.burst_gains(won, _standard.position)
@@ -508,12 +503,10 @@ func _report() -> void:
 	talk()
 
 
-## The place left, or the hero down: what was won is kept, what was not is for
-## another day, the camp's pack home again.
+## The place left, or the hero down, before it was won: for another day, the
+## camp's pack home again.
 func _exit_tree() -> void:
-	if doing == CHEERING:
-		_take()
-	elif doing == FIGHTING:
+	if doing == FIGHTING:
 		GameState.spoils.revive_pack(entry["spawn"])
 
 

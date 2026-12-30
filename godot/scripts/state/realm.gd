@@ -218,7 +218,7 @@ static func owed(id: String, settlement: SettlementState) -> bool:
 ## can't be.
 static func keep(id: String, state: GameStateScript) -> String:
 	var asked: Dictionary = place(id)["promise"]
-	if state.pack.gold < int(asked["cost"]):
+	if not owed(id, state.settlement) or state.pack.gold < int(asked["cost"]):
 		return ""
 	state.pack.gold -= int(asked["cost"])
 	state.settlement.realm["joined"][id]["kept"] = true

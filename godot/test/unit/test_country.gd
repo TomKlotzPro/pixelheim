@@ -76,3 +76,18 @@ func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
 		assert_false(Yards.kept().has(pole), "somebody's own place: %s" % pole)
 	for id: String in CountryScene.called().merged(CountryScene.SEATS):
 		assert_false(Npcs.by_id(id, []).is_empty(), id)
+
+
+## The page shut between the birth and its supper: it is owed until that
+## evening, and no longer.
+func test_a_supper_missed_is_still_owed_that_day() -> void:
+	assert_false(Country.supper_due(state), "no country, no supper")
+	Country.found(state, "postmark", "blue", "tower")
+	var after := GameStateScript.new()
+	after.apply(SaveCodec.normalize(SaveCodec.reread(state.to_dict())))
+	assert_true(Country.supper_due(after), "not eaten yet")
+	Country.sit_down(after)
+	assert_false(Country.supper_due(after), "once only")
+	after.free()
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	assert_false(Country.supper_due(state), "nor the day after")

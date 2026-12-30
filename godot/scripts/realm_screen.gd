@@ -156,12 +156,15 @@ func _send(id: String) -> String:
 	var line := Realm.send(id, GameState)
 	if line != "":
 		Sound.play("fund")
+		# E pressed on would ask to call them home, and do it.
+		hush()
 	return line
 
 
 func _call_home() -> String:
 	if not _sure:
 		_sure = true
+		hush()
 		return Text.t("Call them home? Their pay stays spent. Press %s again.") % Controls.shown("E")
 	_sure = false
 	Realm.recall(GameState)
