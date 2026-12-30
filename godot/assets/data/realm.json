@@ -125,5 +125,77 @@
     {"id": "mirefen", "mapId": "mirefen", "name": "The Mirefen", "camp": "fen", "envoy": "mire_pike"},
     {"id": "greyhold", "mapId": "greyhold", "name": "Greyhold", "camp": "turncoats", "envoy": "greyhold_mabel"},
     {"id": "frostgate", "mapId": "frostgate", "name": "The Frostgate", "camp": "yetis", "envoy": "frost_gunnar"}
-  ]
+  ],
+  "country": {
+    "about": "The country the realm becomes the morning after its fifth place has joined (Country), on the square, the five envoys there: `gather`, Maren before everybody; `list`, the mayor's; `ask`, and `names`, each its button, what the village calls its ruler from then on (`king`, `queen`), the plate that follows it and the one over that evening's feast (`feast`, `table`); then the flag, on `cloths` and `devices` (tools/hand/places_walls.py), a device with the word somebody has for it as it goes up (`flown`); `drawn`, the plate when the council table changes it later.",
+    "gather": {
+      "line": "Five villages have come to yours.",
+      "detail": "Elder Maren: \"Five villages, and one crown. There's a word for that, you know. It's a country.\""
+    },
+    "list": {
+      "line": "The mayor has a list of names.",
+      "detail": "Mayor Aldric: \"It's a long list, Majesty. The first thirty are Aldricia. We'll start at thirty-one.\""
+    },
+    "ask": "So, what do we call it?",
+    "names": [
+      {
+        "id": "highlantern",
+        "name": "Highlantern",
+        "king": "king of Highlantern",
+        "queen": "queen of Highlantern",
+        "line": "Long live Highlantern!",
+        "detail": "Elder Maren: \"You'd see it from far off, coming home. That's all I ask of a country.\"",
+        "feast": "Highlantern sits down to supper."
+      },
+      {
+        "id": "hearthland",
+        "name": "Hearthland",
+        "king": "king of Hearthland",
+        "queen": "queen of Hearthland",
+        "line": "Long live Hearthland!",
+        "detail": "Sela: \"One big house, then. I'll want a bigger pot.\"",
+        "feast": "Hearthland sits down to supper."
+      },
+      {
+        "id": "postmark",
+        "name": "Postmark",
+        "king": "king of Postmark",
+        "queen": "queen of Postmark",
+        "line": "Long live Postmark!",
+        "detail": "Odo: \"It's on all the letters already. Think what we'll save.\"",
+        "feast": "Postmark sits down to supper."
+      },
+      {
+        "id": "goatland",
+        "name": "Goatland",
+        "king": "king of Goatland",
+        "queen": "queen of Goatland",
+        "line": "Long live Goatland!",
+        "detail": "The goat came second for the crown. She's taking this very well.",
+        "feast": "Goatland sits down to supper."
+      }
+    ],
+    "cloth": "It wants a flag, too. On which cloth?",
+    "cloths": [
+      {"id": "red", "name": "The old red"},
+      {"id": "blue", "name": "Saltmere blue"},
+      {"id": "green", "name": "Deepwood green"},
+      {"id": "plum", "name": "Vex's plum"}
+    ],
+    "device": "And what goes on it?",
+    "devices": [
+      {"id": "crown", "name": "The crown", "detail": "Hilda: \"Good. I can do crowns now.\""},
+      {"id": "flame", "name": "The flame", "detail": "Vex: \"Cloth, with fire on it. Not the other way round. I'll remember.\""},
+      {"id": "tower", "name": "The tower", "detail": "Bram: \"A wall, on a flag. I could lean on that.\""},
+      {"id": "feather", "name": "The feather", "detail": "Pip: \"That's one of the goose's! She'll want it back.\""}
+    ],
+    "flown": "And up it goes, all round the walls.",
+    "table": "Saltmere brought fish. Blackiron brought coal. The Mirefen brought Old Pike, who ate for six.",
+    "drawn": "The new one's going up. Mira wants the old one for a quilt.",
+    "row": {
+      "name": "The country's flag",
+      "where": "On the walls, and wherever your people stand",
+      "words": "Another cloth, or something else on it. Nobody will mind. The mayor will make a speech."
+    }
+  }
 }

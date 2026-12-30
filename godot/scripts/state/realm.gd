@@ -7,7 +7,8 @@ extends RefCounted
 ## company marches under one of the guard (Guard), frees a small camp by
 ## itself overnight, and at a great one waits for the hero to fight beside it.
 ## What is kept lies in the settlement's `realm`: the camps free and the
-## places joined, each by the day, and where the company is.
+## places joined, each by the day, where the company is, and the country it
+## all becomes (Country).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const DATA := "res://assets/data/realm.json"
@@ -130,6 +131,29 @@ static func join(id: String, kept: bool, state: GameStateScript) -> void:
 	with[id] = {"day": Gathering.day_of(state.world.steps), "kept": kept}
 	state.last_deed = {"kind": "joined", "of": id}
 	state.save_now()
+
+
+## The country it is once all five have joined (Country), {name, cloth, device,
+## day}; {} until then.
+static func country(settlement: SettlementState) -> Dictionary:
+	return settlement.realm.get("country", {})
+
+
+## The words and the choices of its birth (Country).
+static func birth() -> Dictionary:
+	return _data()["country"]
+
+
+## The colours it hangs, a cloth and what is on it, as the pictures end
+## (`standard_red_crown`): the crown's own until the country has chosen.
+static func flag(settlement: SettlementState) -> String:
+	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown")]
+
+
+## The flag round the village's walls: a country's, or the crown's once they
+## are ordered (Royal); "" for bare stone.
+static func on_walls(settlement: SettlementState) -> String:
+	return flag(settlement) if not country(settlement).is_empty() or Royal.stands(Royal.WALLS, settlement) else ""
 
 
 static func _one(list: Array, by: String, value: String) -> Dictionary:

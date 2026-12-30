@@ -68,7 +68,7 @@ static func plan_houses(view: MapView) -> void:
 	view.homes = HouseArt.plan(view.data.id, view.data.grid)
 	view.frames = HouseArt.frames(view.data.grid, GameState.town_tier()) if view.data.id == "town" else ([] as Array[Dictionary])
 	HouseArt.block(view.data.grid, view.homes)
-	view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)), view.data.id == "town" and Royal.stands(Royal.WALLS, GameState.settlement)) if Rampart.STONE.has(view.data.id) else {}
+	view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)), Realm.on_walls(GameState.settlement) if view.data.id == "town" else "") if Rampart.STONE.has(view.data.id) else {}
 
 
 ## The town as its own map plans it now, as far as it is seen from its road

@@ -739,7 +739,7 @@ static func skyline(data: MapData) -> Dictionary:
 static func skyline_working(data: MapData, slices: Slicer) -> void:
 	var age := GameState.town_tier()
 	var wishes := Town.wishes_standing(GameState.settlement, Gathering.day_of(GameState.world.steps)) + Court.rulings(GameState.progression.story_seen)
-	var fingerprint := hash([data.grid.hash(), Town.done_projects(GameState.settlement), age, wishes])
+	var fingerprint := hash([data.grid.hash(), Town.done_projects(GameState.settlement), age, wishes, Realm.on_walls(GameState.settlement)])
 	if int(_skylines.get(data.id + data.variant, {}).get("fingerprint", 0)) == fingerprint:
 		return
 	var town := SettlementsLayer.plan_town(slices)

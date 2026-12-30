@@ -23,6 +23,19 @@ func field_crowd() -> String:
 	return " ".join(said)
 
 
+## The country, what is said on its tour, and what its ruler is called.
+func field_country() -> String:
+	var born := Realm.country(GameState.settlement)
+	if not flags.has("country") and born.is_empty():
+		return ""
+	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
+	var clock := DayNight.clock(GameState.world.steps)
+	return "%s; %s; %s; %02d:%02d" % [
+		"%s:%s" % [born["name"], Realm.flag(GameState.settlement)] if not born.is_empty() else "none",
+		"over" if tours.is_empty() else "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""],
+		Standing.called(GameState.progression.story_seen, GameState.settlement), clock.x, clock.y]
+
+
 ## What is said on the square, the answer lit under it, what they are called
 ## and what is on their head.
 func field_crowned() -> String:
@@ -33,7 +46,7 @@ func field_crowned() -> String:
 	if not tours.is_empty():
 		said = "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""]
 	var on := GameState.pack.is_equipped(GameState.pack.gear.filter(func(piece: Dictionary) -> bool: return piece["itemId"] == Town.crowning()["item"]).map(func(piece: Dictionary) -> String: return piece["uid"]).reduce(func(_first: String, last: String) -> String: return last, ""))
-	return "%s; %s; %s" % [said, Standing.called(GameState.progression.story_seen), "worn" if on else "not yet"]
+	return "%s; %s; %s" % [said, Standing.called(GameState.progression.story_seen, GameState.settlement), "worn" if on else "not yet"]
 
 
 ## On a held place (Hamlet.HELD): who holds it, its houses, the banners

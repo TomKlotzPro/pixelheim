@@ -45,6 +45,9 @@ static func named(name: String, start := "") -> Array:
 ## One of `piece`'s pictures, or what shines of it at night (`lit`: null where
 ## nothing of the family does).
 static func texture(name: String, piece: String, frame := 0, lit := false) -> AtlasTexture:
+	# The crown's standard is hung with the flag the country has (Realm.flag).
+	if piece == "standard_crown":
+		piece = "standard_" + Realm.flag(GameState.settlement)
 	var key := "%s/%s/%d/%s" % [name, piece, frame, lit]
 	if not _cuts.has(key):
 		var sheet := (LIT if lit else SHEET) % name

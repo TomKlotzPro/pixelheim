@@ -294,6 +294,18 @@ func step_crowning() -> void:
 	await h.get_tree().create_timer(1.6).timeout
 
 
+func step_country() -> void:
+	# All five places joined, and out of the castle's door the next morning.
+	for step in range(1, Standing.earned(GameState.settlement) + 1):
+		GameState.mark_seen(Standing.seen_id(step))
+	var with: Dictionary = GameState.settlement.realm.get_or_add("joined", {})
+	for place: Dictionary in Realm.places():
+		with.get_or_add(place["id"], {"day": 1, "kept": true})
+	world.stage.note_country()
+	world.stage.play_reveals()
+	await h.get_tree().create_timer(1.6).timeout
+
+
 func step_rise() -> void:
 	# `--rise odos_store`: back from the board with that project built
 	# (PIX-264), whatever age the run's town stands at: the town redrawn,

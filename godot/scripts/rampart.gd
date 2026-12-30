@@ -71,8 +71,9 @@ static var _unrimmed: ShaderMaterial
 ## and the "piece" each is], "steps": {cell: the flight up to its walk},
 ## "covers": [cells past the wall a gatehouse or its steps stand on, and the
 ## fort's yard its wall hides]}. `ashen`: the town still lies in its ruins
-## (Town.ruins); `dressed`: the crown's banners hang all along it (Royal).
-static func plan(grid: Dictionary, map_id: String, ashen := false, dressed := false) -> Dictionary:
+## (Town.ruins); `flag`: the one that hangs all along it (Realm.on_walls), ""
+## for none.
+static func plan(grid: Dictionary, map_id: String, ashen := false, flag := "") -> Dictionary:
 	var out := {"pieces": {}, "towers": {}, "gates": gates(grid), "steps": CLIMBS.get(map_id, {}), "covers": []}
 	var stone: String = STONE[map_id]
 	var once: Dictionary = ONCE.get(map_id, {})
@@ -86,7 +87,7 @@ static func plan(grid: Dictionary, map_id: String, ashen := false, dressed := fa
 		if behind == HIDES:
 			sides = FAR_END
 		var under_tower := sides == DOWN and mask(grid, cell + Vector2i.UP) in CORNERS
-		out["pieces"][cell] = "%s_%d%s" % [stone, sides, HEAD if under_tower else BANNER if dressed and sides == ACROSS and posmod(cell.x, BANNERS) == 0 else _face(stone, cell, sides)]
+		out["pieces"][cell] = "%s_%d%s" % [stone, sides, HEAD if under_tower else "%s_%s" % [BANNER, flag] if flag != "" and sides == ACROSS and posmod(cell.x, BANNERS) == 0 else _face(stone, cell, sides)]
 		if sides in CORNERS:
 			out["towers"][cell] = once.get(cell, TOWER[stone])
 		elif once.has(cell):
@@ -234,6 +235,13 @@ static func raise(view: MapView) -> void:
 		way.material = _goes_on()
 		way.add_to_group("decor")
 		view.actors.add_child(way)
+
+
+## `cell` of the wall standing in `view` drawn as `piece` from now on.
+static func redraw(view: MapView, cell: Vector2i, piece: String) -> void:
+	for layer in view.actors.get_children():
+		if layer is TileMapLayer and (layer as TileMapLayer).tile_set == _tiles and (layer as TileMapLayer).get_cell_source_id(cell) >= 0:
+			(layer as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
 
 
 ## Seen through, with no edge of its own: neither rounded nor rimmed.

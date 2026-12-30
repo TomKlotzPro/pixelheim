@@ -2,8 +2,8 @@ class_name CouncilScreen
 extends LedgerScreen
 ## areas: town rooms +town_house*
 ## The council table in the castle's hall, for whoever wears the crown: the
-## guard to sign for (Guard), who each is and the post they take, and the
-## great works to order (Royal).
+## guard to sign for (Guard), who each is and the post they take, the great
+## works to order (Royal), and once there is a country its flag (Country).
 
 
 func _title() -> String:
@@ -19,7 +19,7 @@ func _view() -> String:
 
 
 func _verb() -> String:
-	return "" if resting or rows[selected].get("done", false) else Text.t("sign")
+	return "" if resting or rows[selected].get("done", false) else String(rows[selected].get("verb", Text.t("sign")))
 
 
 func _info() -> String:
@@ -92,4 +92,24 @@ func _rows() -> Array[Dictionary]:
 					Sound.play("fund")
 				return line,
 		})
+	if not Realm.country(GameState.settlement).is_empty():
+		var flag: Dictionary = Realm.birth()["row"]
+		out.append({"flag": true, "icon": _cloth(), "label": flag["name"], "note": "", "verb": Text.t("choose"), "enabled": true, "line": flag["where"], "words": flag["words"], "action": _change_flag})
 	return out
+
+
+## The middle of the flag's cloth, for its row.
+static func _cloth() -> Texture2D:
+	var whole := WorldArt.texture("things", "standard_crown")
+	var cut := AtlasTexture.new()
+	cut.atlas = whole.atlas
+	cut.region = Rect2(whole.region.position + Vector2(4, 13), Vector2(16, 16))
+	return cut
+
+
+## The table left for the standard beside it, and its two questions.
+func _change_flag() -> String:
+	var world := get_parent() as World
+	close()
+	world.stage.change_flag()
+	return ""
