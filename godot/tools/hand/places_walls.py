@@ -143,24 +143,44 @@ w.w......
 w.w......
 w.w......'''.split()
 JACKDAW = ['.nnn...', 'kn.nn..', '.nnNNn.', '.nNNNNn', '..nNNnn', '...k.k.']
-# the crown's cloth (Royal): the crown alone, for a letter this small is a face
-BANNER = '''
-GgggggggggG
-.RrrrrrrrD.
-.RrrrrrrrD.
-.RYrrYrrYD.
-.RYYrYrYYD.
-.RYYYYYYYD.
-.RyyyyyyyD.
-.RrrrrrrrD.
-.RrrrrrrrD.
-.RyyyyyyyD.
-.RrrrrrrrD.
-.RrrrrrrrD.
-.RrrrrrrrD.
-.Rrrr.rrrD.
-.Rrr...rrD.
-.Rr.....rD.'''.split()
+# the crown's cloth (Realm.flag): four of them, lit, plain and in shade, and what is on it in gold, seven wide; no letter, for one this small is a face
+CLOTHS = {'red': (('red', 3), ('red', 2), ('red', 1)), 'blue': (('blue', 2), ('blue', 1), ('blue', 0)), 'green': (('leaf', 3), ('leaf', 2), ('leaf', 1)), 'plum': (('shroud', 3), ('petal', 0), ('hex', 0))}
+DEVICES = {'crown': '''
+.......
+Y..Y..Y
+YY.Y.YY
+YYYYYYY
+yyyyyyy
+.......
+.......
+yyyyyyy''', 'flame': '''
+...Y...
+..YY...
+..YYY..
+.YYYYY.
+.YYFYY.
+YYFFFYy
+.YFFFy.
+..yyy..''', 'tower': '''
+Y.YYY.y
+YYYYYyy
+.YYYYy.
+.YY.Yy.
+.YY.Yy.
+.YYYYy.
+.YYYYy.
+YYYYYyy''', 'feather': '''
+.....YY
+...YYyY
+..YYyYY
+.YYyYY.
+.YyY...
+..yYY..
+.y.....
+y......'''}
+BANNER = ['GgggggggggG'] + ['.LMMMMMMMD.'] * 12 + ['.LMMM.MMMD.', '.LMM...MMD.', '.LM.....MD.']
+
+
 CAT = ['.o.o.....', '.ooooooo.', 'okokOooOo', '.wooOooOo', '..ooooooO', '.OOOOOOO.']
 
 
@@ -180,9 +200,11 @@ def dress(c, kind, y0=WALK + 4):
                     c.dot(i, y, C('tile', t + (i < x + 3))); c.dot(i, y + 1, C('tile', t - (i == x + 4)))
     if kind == 'chalk':                                      # the days of a siege, or of a dull winter
         c.map(4, 34, CHALK, {'w': C(S, 5)})
-    if kind == 'banner':
+    if (kind or '').startswith('banner'):
+        _, cloth, device = kind.split('_')
         c.shade((xx >= 5) & (xx <= 14) & (yy >= y0 + 1) & (yy <= y0 + 16) & (c.c >= 0), -1)
-        c.map(3, y0 - 1, BANNER, {'G': C('amber', 2), 'g': C('amber', 3), 'R': C('red', 3), 'r': C('red', 2), 'D': C('red', 1), 'Y': C('amber', 4), 'y': C('amber', 3)})
+        c.map(3, y0 - 1, BANNER, {'G': C('amber', 2), 'g': C('amber', 3), **{k: C(*tone) for k, tone in zip('LMD', CLOTHS[cloth])}})
+        c.map(5, y0 + 2, DEVICES[device].split(), {'Y': C('amber', 4), 'y': C('amber', 3), 'F': C('amber', 5)})
     if kind == 'jackdaw':
         c.put(lined(JACKDAW, {'n': C('lilac', 0), 'N': C('ink', 1), 'k': INK}), 4, 11)
     if kind == 'arrows':
@@ -918,7 +940,8 @@ def passage(crown, spring, beyond, sun, stone=S):
 
 # other faces for the cells one sees most: two plain ones, then what happened there
 FACES = [('rampart_10_b', 10, 1, True, None), ('rampart_10_c', 10, 2, True, None), ('rampart_10_ivy', 10, 1, True, 'ivy'), ('rampart_10_mended', 10, 2, True, 'mended'),
-         ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'), ('rampart_10_banner', 10, 2, True, 'banner'),
+         ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'),
+         *(('rampart_10_banner_%s_%s' % flag, 10, 2, True, 'banner_%s_%s' % flag) for flag in ((cloth, device) for cloth in CLOTHS for device in DEVICES)),
          ('rampart_5_landing', 5, 1, True, 'landing'), ('rampart_5_cat', 5, 1, True, 'cat'),
          *(('%s_5_%s' % (stone, kind or plain), 5, seed + first, stone == 'rampart', kind) for stone, first in (('rampart', 0), ('fort', 4))
            for plain, seed, kind in (('b', 1, None), ('c', 2, None), ('d', 3, None), ('', 2, 'head'), ('', 0, 'stay'), ('', 1, 'broken'), ('', 3, 'mended'), ('', 2, 'ivy'))),
