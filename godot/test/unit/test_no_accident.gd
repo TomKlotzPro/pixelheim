@@ -69,6 +69,14 @@ func test_the_cap_stands_over_what_e_takes_first() -> void:
 	world.player.facing = Vector2.DOWN
 	interaction.prompt.update_prompt()
 	assert_eq(interaction.prompt.capped, folk.who, "facing away from it, over the villager")
+	# Behind a board, in its own cell, it hides the hero: E is the board's
+	# whichever way they face (the hint said E, and nothing came).
+	for board: Vector2i in [Town.project_board(), Town.bounty_board()]:
+		world.player_cell = board
+		for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+			world.player.facing = way
+			interaction.prompt.update_prompt()
+			assert_eq([interaction.facing_cell(), interaction.prompt.capped], [board, null], "behind %s, facing %s" % [board, way])
 	folk.who.free()
 	GameState.progression = kept
 
