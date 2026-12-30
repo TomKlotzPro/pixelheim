@@ -26641,10 +26641,6 @@ msgid "reset"
 msgstr "rétablir"
 
 #: scripts/pause_screen.gd
-msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."
-msgstr "C'est copié, votre héros avec. Collez-le dans un message à qui vous a donné le jeu, et dites ce qui s'est passé."
-
-#: scripts/pause_screen.gd
 msgid "Paused"
 msgstr "Pause"
 
@@ -26657,10 +26653,6 @@ msgid "Quit to title"
 msgstr "Retour au titre"
 
 #: scripts/pause_screen.gd
-msgid "Report a problem"
-msgstr "Signaler un problème"
-
-#: scripts/pause_screen.gd
 msgid "Resume"
 msgstr "Reprendre"
 
@@ -26671,6 +26663,10 @@ msgstr "Safari peut oublier une partie laissée une semaine. Chrome, Edge et Fir
 #: scripts/pause_screen.gd
 msgid "Saves"
 msgstr "Sauvegardes"
+
+#: scripts/pause_screen.gd
+msgid "Write to us"
+msgstr "Nous écrire"
 
 #: scripts/player_health.gd
 msgid "Just in time!"
@@ -26699,10 +26695,6 @@ msgstr "%s : aucun ennemi à portée."
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
-
-#: scripts/problem_note.gd
-msgid "What happened:"
-msgstr "Ce qui s'est passé :"
 
 #: scripts/rankup_screen.gd
 msgid "+%d max %s"
@@ -26767,6 +26759,42 @@ msgstr "en route"
 #: scripts/rankup_screen.gd
 msgid "walk this path"
 msgstr "suivre cette voie"
+
+#: scripts/report_screen.gd
+msgid "Close"
+msgstr "Fermer"
+
+#: scripts/report_screen.gd
+msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game."
+msgstr "Copié, avec votre personnage. Collez-le dans un message à qui vous a donné le jeu."
+
+#: scripts/report_screen.gd
+msgid "It's gone. Thank you!"
+msgstr "C'est parti. Merci !"
+
+#: scripts/report_screen.gd
+msgid "On its way..."
+msgstr "En route…"
+
+#: scripts/report_screen.gd
+msgid "Send"
+msgstr "Envoyer"
+
+#: scripts/report_screen.gd
+msgid "Tell us everything"
+msgstr "Dites-nous tout"
+
+#: scripts/report_screen.gd
+msgid "What is stuck, what is odd, what you loved..."
+msgstr "Ce qui coince, ce qui cloche, ce qui vous a plu…"
+
+#: scripts/report_screen.gd
+msgid "Write a word first."
+msgstr "Écrivez d'abord un mot."
+
+#: scripts/report_screen.gd
+msgid "Your place in the game and your hero go with it."
+msgstr "Votre personnage et l'endroit où vous êtes partent avec."
 
 #: scripts/ring_toss_screen.gd
 msgid " Press {key:interact} to throw again."

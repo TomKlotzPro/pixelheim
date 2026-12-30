@@ -154,8 +154,20 @@ func test_playing_the_hero_in_hand_from_its_saves_resumes() -> void:
 func test_a_problem_reported_is_a_note_that_brings_the_moment_back() -> void:
 	var menu := _pause() as PauseScreen
 	menu._take(3)
-	assert_eq(menu.options[menu.selected]["label"], "Report a problem")
-	assert_eq(menu.footer.text, Text.t("Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."))
+	var letter := _over(menu) as ReportScreen
+	letter.leave()
+	assert_eq(letter.word.text, Text.t("Write a word first."), "an empty sheet goes nowhere")
+	var sent: Array[Dictionary] = []
+	letter.post = func(body: String) -> void: sent.append(JSON.parse_string(body))
+	letter.field.text = "  A cat is stuck on the roof.  "
+	letter.leave()
+	letter.leave()
+	assert_eq(sent.size(), 1, "one letter, however often Enter is pressed")
+	assert_string_starts_with(sent[0]["message"], "A cat is stuck on the roof.\n\nPixelheim ")
+	letter.answered(true)
+	assert_eq(letter.word.text, Text.t("It's gone. Thank you!"))
+	letter.answered(false)
+	assert_string_starts_with(letter.word.text, Text.t("Copied, your hero inside."))
 	var ear := ProblemNote.new()
 	for n in 12:
 		ear._log_error("walk", "res://scripts/hero.gd", 12, "", "lost at %d" % (n / 2 * 2), false, Logger.ERROR_TYPE_SCRIPT, [])

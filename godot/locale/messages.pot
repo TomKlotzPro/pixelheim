@@ -26641,10 +26641,6 @@ msgid "reset"
 msgstr ""
 
 #: scripts/pause_screen.gd
-msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."
-msgstr ""
-
-#: scripts/pause_screen.gd
 msgid "Paused"
 msgstr ""
 
@@ -26657,10 +26653,6 @@ msgid "Quit to title"
 msgstr ""
 
 #: scripts/pause_screen.gd
-msgid "Report a problem"
-msgstr ""
-
-#: scripts/pause_screen.gd
 msgid "Resume"
 msgstr ""
 
@@ -26670,6 +26662,10 @@ msgstr ""
 
 #: scripts/pause_screen.gd
 msgid "Saves"
+msgstr ""
+
+#: scripts/pause_screen.gd
+msgid "Write to us"
 msgstr ""
 
 #: scripts/player_health.gd
@@ -26698,10 +26694,6 @@ msgstr ""
 
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
-msgstr ""
-
-#: scripts/problem_note.gd
-msgid "What happened:"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -26766,6 +26758,42 @@ msgstr ""
 
 #: scripts/rankup_screen.gd
 msgid "walk this path"
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "Close"
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game."
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "It's gone. Thank you!"
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "On its way..."
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "Send"
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "Tell us everything"
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "What is stuck, what is odd, what you loved..."
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "Write a word first."
+msgstr ""
+
+#: scripts/report_screen.gd
+msgid "Your place in the game and your hero go with it."
 msgstr ""
 
 #: scripts/ring_toss_screen.gd

@@ -2,7 +2,7 @@ class_name PauseScreen
 extends Screen
 ## areas: screen
 ## The Escape menu (PauseMenu.tsx): resume, the saves (slots and codes),
-## options, a note about what went wrong (ProblemNote), or back to the title.
+## options, a word to whoever makes the game (ReportScreen), or back to the title.
 ## Progress saves itself. W/S choose, E or Enter takes it, Esc resumes. The
 ## world holds still.
 
@@ -18,8 +18,7 @@ var menu: VBoxContainer
 ## "Saved 12 s ago", kept to the second while the menu is open (the
 ## autosave runs under it).
 var saved_line: Label
-## The card's last line: that the game saves itself, or what to do with the
-## note just copied.
+## The card's last line: that the game saves itself.
 var footer: Label
 ## Its card and keys, put aside while a screen over it (Saves, Options)
 ## shows its own in their place.
@@ -67,7 +66,7 @@ func _open() -> void:
 		{"label": "Resume", "action": _resume},
 		{"label": "Saves", "action": _saves},
 		{"label": "Options", "action": open_options},
-		{"label": "Report a problem", "action": _report},
+		{"label": "Write to us", "action": _report},
 		{"label": "Quit to title", "action": _quit},
 	]
 	# A language chosen in Options rebuilt the world in it (PIX-428):
@@ -137,11 +136,7 @@ func open_options() -> void:
 
 
 func _report() -> void:
-	DisplayServer.clipboard_set(ProblemNote.text())
-	footer.text = Text.t("Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened.")
-	footer.add_theme_color_override("font_color", UiStyle.INK)
-	Sound.play("ui_confirm")
-	_draw()
+	open_over(ReportScreen.new(), [card, keys])
 
 
 ## Whether the browser that calls itself `agent` clears what a site has saved
