@@ -106,9 +106,8 @@
       ],
       "land": [
         {"tile": "path", "rect": [82, 20, 82, 22]},
-        {"tile": "path", "rect": [81, 20, 81, 23]},
-        {"tile": "path", "rect": [72, 23, 80, 23]},
-        {"tile": "fence", "rect": [80, 19, 81, 19]},
+        {"tile": "path", "rect": [81, 21, 81, 22]},
+        {"tile": "path", "rect": [72, 23, 81, 23]},
         {"tile": "fence", "rect": [72, 24, 81, 24]},
         {"tile": "path", "rect": [76, 24, 76, 24]}
       ],
@@ -191,18 +190,17 @@
         {"rect": [100, 25, 105, 29], "roof": "roof", "door": [102, 29], "plot": true, "about": "the tall red house"}
       ],
       "land": [
-        {"tile": "grass", "rect": [84, 3, 110, 19]},
-        {"tile": "grass", "rect": [83, 20, 126, 23]},
-        {"tile": "grass", "rect": [84, 24, 110, 41]},
-        {"tile": "grass", "rect": [111, 18, 151, 34]},
+        {"tile": "grass", "rect": [83, 3, 106, 41]},
+        {"tile": "grass", "rect": [107, 3, 107, 9]},
+        {"tile": "grass", "rect": [107, 13, 110, 25]},
+        {"tile": "grass", "rect": [111, 18, 152, 32]},
         {"tile": "path", "rect": [83, 20, 110, 22]},
         {"tile": "path", "rect": [95, 10, 97, 40]},
         {"tile": "path", "rect": [87, 10, 105, 11]},
         {"tile": "path", "rect": [87, 30, 103, 31]},
         {"tile": "path", "rect": [87, 39, 103, 40]},
         {"tile": "path", "rect": [111, 20, 151, 30]},
-        {"tile": "path", "rect": [127, 18, 135, 19]},
-        {"tile": "path", "rect": [130, 31, 132, 33]}
+        {"tile": "path", "rect": [127, 18, 135, 19]}
       ],
       "requires": [
         {
