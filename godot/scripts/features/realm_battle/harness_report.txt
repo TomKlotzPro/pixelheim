@@ -1,0 +1,4 @@
+# The great camps' report fields: `field | says`, as the core's
+# (scripts/harness_fields/), which they join after its head, by name; its
+# function is `field_battle(report)` in feature.gd.
+battle | the crown's company at a great camp: orcs waits; 7 there, then orcs fights (cheers, won); the wave, the foes and the soldiers still up, the foes that ran, how often a soldier sat down

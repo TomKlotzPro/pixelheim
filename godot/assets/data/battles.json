@@ -1,0 +1,84 @@
+{
+  "about": "The crown's great camps (Battles), by their id in realm.json: where its company waits for the hero, and the fight beside it. `stand`: the captain's cell, `facing` the way to the camp; `who`: the others, where each waits round him, in cells, and how (stands, sits, dozes). `ask`: his lines, the last the question. `foes`: who comes out, in two waves, the second with its leader first, said by `leader`. `gold`: what the camp had put by.",
+  "yes": "With me!",
+  "no": "In a moment.",
+  "later": "Take your time, Majesty. They aren't going anywhere. That's the whole trouble.",
+  "again": "Everybody's here, Majesty. A few bumps. They'd like to do it again, only better. Shall we?",
+  "charge": ["For the crown!", "After you!", "Are we going?", "Forward!"],
+  "won": ["We won!", "Did we?", "They ran!", "Ha!", "My hat!", "Again!"],
+  "down": ["Ow.", "My head.", "Stars..."],
+  "free": "Free. The road is yours again.",
+  "blow": {
+    "about": "A soldier's blow beside the hero's own plain one, how often one comes, in seconds, and how many of the foes' they take before they sit down.",
+    "share": 0.2,
+    "every": 2.1,
+    "tough": 8
+  },
+  "level": {"about": "The foes are this far under the hero, never under their own kind nor over `most`.", "under": 2, "most": 18},
+  "camps": {
+    "orcs": {
+      "stand": [16, 20],
+      "facing": "up",
+      "who": [
+        [-2, 0, "spear", "stands"],
+        [2, 0, "shield", "stands"],
+        [-4, 0, "bow", "sits"],
+        [3, 1, "spear", "dozes"],
+        [-1, 1, "shield", "sits"],
+        [1, 1, "bow", "stands"]
+      ],
+      "ask": ["I've counted them a third time, Majesty. It hasn't helped.", "Shall we?"],
+      "foes": [["orc", "orc", "orc", "orc"], ["orc", "orc", "orc"]],
+      "leader": "Their chief comes out of the cave. He was having a nap.",
+      "gold": 900
+    },
+    "trolls": {
+      "stand": [6, 24],
+      "facing": "right",
+      "who": [
+        [-2, 0, "spear", "stands"],
+        [2, 0, "shield", "stands"],
+        [-3, 1, "bow", "sits"],
+        [3, 1, "spear", "dozes"],
+        [-1, 1, "shield", "sits"],
+        [1, 1, "bow", "stands"]
+      ],
+      "ask": ["He's on the eighth verse, Majesty. There are eleven. The lads would sooner fight.", "Shall we?"],
+      "foes": [["troll", "troll", "troll"], ["troll", "troll"]],
+      "leader": "The one who sings comes out. He hadn't finished.",
+      "gold": 1000
+    },
+    "turncoats": {
+      "stand": [31, 28],
+      "facing": "up",
+      "who": [
+        [-2, 0, "spear", "stands"],
+        [2, 0, "shield", "stands"],
+        [-3, 1, "bow", "sits"],
+        [3, 1, "spear", "dozes"],
+        [-1, 1, "shield", "sits"],
+        [1, 1, "bow", "stands"]
+      ],
+      "ask": ["I've had my word with them, Majesty. The tall one still holds his shield too low. I told him so for years.", "Shall we?"],
+      "foes": [["turncoat", "turncoat", "turncoat_bowman", "turncoat"], ["turncoat", "turncoat_bowman", "turncoat"]],
+      "leader": "Their sergeant comes out, one boot on.",
+      "gold": 1100
+    },
+    "yetis": {
+      "stand": [36, 15],
+      "facing": "right",
+      "who": [
+        [-2, 0, "spear", "stands"],
+        [2, 0, "shield", "stands"],
+        [-3, 1, "bow", "sits"],
+        [3, 1, "spear", "dozes"],
+        [-1, 1, "shield", "sits"],
+        [1, 1, "bow", "stands"]
+      ],
+      "ask": ["Three pairs of socks, Majesty, and I can't feel one of them. They're in their bare feet.", "Shall we?"],
+      "foes": [["yeti", "frost_wolf", "frost_wolf", "yeti"], ["yeti", "yeti"]],
+      "leader": "The biggest comes out last. He had hoped you'd be gone.",
+      "gold": 1200
+    }
+  }
+}
