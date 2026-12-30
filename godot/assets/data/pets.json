@@ -1,5 +1,5 @@
 {
-  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone; `dives`: it is in the air all through the fight, down on the foe the hero struck and up again; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
+  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone; `dives`: it is in the air all through the fight, down on the foe the hero struck and up again; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone; `hunts`: it goes for that one too, and stays at it; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either).",
   "every": 5,
   "home": 0.5,
   "kinds": [
@@ -213,6 +213,34 @@
         {"id": "run_rings", "name": "Run rings", "does": "It has a foe run after it, round and round, and leave you be."},
         {"id": "foxfire", "name": "Fox fire", "does": "Whoever comes close enough to strike it burns. By night, it glows a little."},
         {"id": "several_tails", "name": "Several tails", "does": "Once a fight, two foxes of light come out of its tails to help."}
+      ]
+    },
+    {
+      "id": "lion",
+      "name": "Lion",
+      "tier": 4,
+      "price": 500,
+      "coats": [
+        {"id": "sand", "name": "Sand", "called": "Barley"},
+        {"id": "white", "name": "White", "called": "Flour"},
+        {"id": "dark", "name": "Dark mane", "called": "Molasses"}
+      ],
+      "ages": ["Lion cub", "Young lion", "Lion", "Great lion", "The lion of the throne"],
+      "fights": {
+        "kind": "hunts",
+        "health": [0.45, 0.6, 0.75, 0.9, 1.1],
+        "blow": [1.2, 1.2, 1.3, 1.6, 1.8],
+        "every": 2.0,
+        "draws": 0,
+        "voice": "bigbeast_attack"
+      },
+      "does": "Goes for whatever you go for, at your side.",
+      "tricks": [
+        {"id": "try_roar", "name": "Try to roar", "does": "One foe hesitates. It is very proud of it."},
+        {"id": "pride", "name": "Pride", "does": "While it stands beside you, you hit a tenth harder."},
+        {"id": "hunt", "name": "Hunt together", "does": "Strike the foe it has just struck, and your blow counts half as much again."},
+        {"id": "great_roar", "name": "The great roar", "does": "Once a fight, nobody about you dares move for a while."},
+        {"id": "king", "name": "King of beasts", "does": "Wild beasts leave you be, unless you start it."}
       ]
     }
   ]

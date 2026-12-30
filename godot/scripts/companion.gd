@@ -411,6 +411,17 @@ func hero_fights(took: int, _foe: Enemy = null) -> void:
 	hero_dealt += took
 
 
+## How many times over the hero's blow on `foe` counts with him there, one of
+## their own hand or a field's; and whether `foe` lets them by for him: the
+## lion's (features/pet/kinds/lion.gd).
+func backs(_foe: Enemy, _by_hand: bool) -> float:
+	return 1.0
+
+
+func awes(_foe: Enemy) -> bool:
+	return false
+
+
 ## Whether a foe he strikes turns on him, and what his blow sounds like.
 func minded() -> bool:
 	return true
