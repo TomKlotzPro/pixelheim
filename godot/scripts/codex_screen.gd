@@ -152,11 +152,16 @@ static func poured(kills: int) -> int:
 
 
 ## A kind's numbers where it was met: a floor's slime as strong as the floor
-## made it; its XP what a kill pays this hero now (PIX-494).
+## made it; its XP what a kill pays this hero now (PIX-494). Where no pack of
+## a kind roams, those of the one with a name that was met (Rimefang).
 static func numbers_of(kind: String) -> Dictionary:
 	var monster := Bestiary.monster(kind)
 	var own := int(monster["level"])
 	var level := maxi(own, int(GameState.progression.met.get(kind, 0)))
+	for named in Hunts.all():
+		if named["monsterId"] == kind and int(named["level"]) == level and Bestiary.home_of(kind).is_empty():
+			var foe := Hunts.fighter(named["id"])
+			return {"level": level, "health": foe["maxHp"], "damage": foe["attack"], "defence": foe["defense"], "xp": Bestiary.xp_for(foe, GameState.hero.level)}
 	var seen := Bestiary.lifted(monster, level - own) if level > own else monster
 	return {
 		"level": level, "health": roundi(float(seen["maxHp"]) * Bestiary.health_scale(level)), "damage": int(seen["attack"]),
@@ -329,7 +334,7 @@ func _sprites() -> void:
 ## (round its eyes where they shine: a mammoth's back stands over its head).
 func _little(kind: String) -> TextureRect:
 	var spec := Figures.monster(kind)
-	var frames := Figures.frames(spec)
+	var frames := Figures.still(spec)
 	var idle := Figures.pick(frames, "idle", "down")
 	var frame := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Ink.used(frame)
@@ -337,8 +342,8 @@ func _little(kind: String) -> TextureRect:
 	var size := drawn.size.min(pane)
 	var art := AtlasTexture.new()
 	art.atlas = frame.atlas
-	var shining := FigureArt.lit(spec)
-	var has_eyes := shining != null and shining.has_animation(idle)
+	var shining := Figures.still(spec, true)
+	var has_eyes := shining.has_animation(idle)
 	var face := Vector2i(Ink.head(shining if has_eyes else frames, idle).get_center() + frame.get_size() / 2.0)
 	art.region = Rect2(frame.region.position + Vector2((face - size / 2).clamp(drawn.position, drawn.end - size)), size)
 	return Book.drawn(art, Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))

@@ -37,7 +37,12 @@ static func answer(seen: Array[String]) -> Dictionary:
 static func crown(state: GameStateScript, id: String) -> void:
 	state.mark_seen(CROWNED)
 	state.mark_seen("crown:" + id)
-	var item: String = Town.crowning()["item"]
+	state.settlement.realm["crowned"] = Gathering.day_of(state.world.steps)
+	put_on(state, Town.crowning()["item"])
+
+
+## `item`, made for them: theirs, and worn there and then.
+static func put_on(state: GameStateScript, item: String) -> void:
 	var piece := InventoryState.create_gear(item)
 	state.pack.gear.append(piece)
 	state.upkeep.equip(piece["uid"])

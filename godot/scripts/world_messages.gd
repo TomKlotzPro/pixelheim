@@ -510,9 +510,9 @@ func _answered(tag: String) -> void:
 
 ## Whether `text` only says what the Next line says (PIX-571: on
 ## the Night of Ash « Carry water from the well... » stood on the plate right
-## over the same words after "Next").
+## over the same words after "Next"), the place it is in aside.
 func _says_the_line(text: String) -> bool:
-	return world != null and world.hud != null and text == world.hud.next.next_line()
+	return world != null and world.hud != null and world.hud.next.next_line().begins_with(text.trim_suffix("."))
 
 
 ## How long a message holds the plate (PLATE_PACE).
@@ -572,6 +572,10 @@ func update() -> void:
 	_hold_hint_for_card()
 	_old_news()
 	var fighting := _fighting()
+	if fighting:
+		# What can wait and stands there as one starts waits it out: Wenna's
+		# rope and the post box's word stood over a pack's first blows.
+		_step_aside(_log.showing.filter(func(entry: Dictionary) -> bool: return entry["later"]))
 	if _message_now != "" and not _message_tagged and GameClock.seconds() - _message_since >= PLAIN_MESSAGE_S:
 		# A plain message gives way to whatever comes next.
 		_plate.gone(_shown)

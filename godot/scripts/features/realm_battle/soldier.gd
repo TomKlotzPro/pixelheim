@@ -26,11 +26,16 @@ const HELD := 0.22
 ## The step a blow is thrown with.
 const LUNGE := 4.0
 ## How near they come to the hero, and to each other.
-const ROOM := 16.0
-## A blow's number, a soldier's steel.
-const STEEL := Color(0.8, 0.88, 0.95)
+const ROOM := 20.0
+## The crown's pennon on their back (tools/hand/pennon.py): how far under the
+## top of their head its pole is held, how far behind them, and its wave.
+const PENNON_DOWN := 13.0
+const PENNON_BACK := 5.0
+const PENNON_FPS := 6.0
 const WORDS := Color(1.0, 0.94, 0.8)
 const REST_BREATH := 0.35
+## How long a foe a shield has struck keeps to it rather than to the hero.
+const DRAWS_S := 4.0
 
 var battle: RealmBattle
 var kind := ""
@@ -44,9 +49,12 @@ var after := Callable()
 ## Where they stand about their foe, from it.
 var beside := Vector2.ZERO
 var blows := 0
+## When they last struck the foe they are at.
+var _struck := -100.0
 ## How much longer a blow's last picture is held.
 var _held := 0.0
 var _zed: Label
+var _pennon: AnimatedSprite2D
 var _body: StaticBody2D
 var _rest_at := Vector2.ZERO
 
@@ -67,12 +75,29 @@ func _ready() -> void:
 	add_child(EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y))
 	add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
 	add_child(sprite)
+	_raise_pennon()
 	gait = Gait.new(sprite, art, 1.0)
 	_wheel = Sprite2D.new()
 	add_child(_wheel)
 	hp = most()
 	add_to_group(&"company")
 	_wait()
+
+
+## Ours at a glance: over any heap, in the cloth the country flies, and down
+## while they sit it out.
+func _raise_pennon() -> void:
+	var cloth := Realm.flag(GameState.settlement).get_slice("_", 0)
+	_pennon = AnimatedSprite2D.new()
+	_pennon.sprite_frames = WorldArt.frames("pennon", cloth, PENNON_FPS)
+	_pennon.centered = false
+	_pennon.offset = -WorldArt.foot("pennon", cloth)
+	_pennon.position = Vector2(-PENNON_BACK, Ink.crown(sprite.sprite_frames, ["idle_down"], Vector2.ZERO) + PENNON_DOWN)
+	_pennon.show_behind_parent = true
+	sprite.add_child(_pennon)
+	if not GameState.settings.reduce_motion:
+		_pennon.play()
+	_pennon.frame = randi() % _pennon.sprite_frames.get_frame_count("default")
 
 
 func most() -> int:
@@ -122,6 +147,7 @@ func rise() -> void:
 		_zed = null
 	sprite.speed_scale = 1.0
 	_fold(0)
+	_pennon.show()
 	play("idle")
 	hp = most()
 	doing = FIGHTS
@@ -210,6 +236,11 @@ func _make_room(delta: float) -> void:
 		global_position = to
 
 
+## Whether `foe` has turned on them, off the hero: a shield's work.
+func draws(foe: Enemy) -> bool:
+	return kind == "shield" and _foe == foe.get_instance_id() and GameClock.played() - _struck < DRAWS_S
+
+
 # --- A blow -------------------------------------------------------------------
 
 func _draw_back(foe: Enemy) -> void:
@@ -247,9 +278,11 @@ func _strike_it(id: int) -> void:
 		return
 	Juice.flash(foe.sprite)
 	world.fx.skills.impact(foe, global_position, SkillFx.IMPACT_ALPHA)
+	_struck = GameClock.played()
 	var took := Battles.blow(GameState, foe.fighter)
 	dealt += took
-	foe.wounds.chip(took, STEEL, "hit_blunt" if kind == "shield" else "hit_blade")
+	# No number of theirs: seven of them hid the hero's.
+	foe.wounds.chip(took, Color.TRANSPARENT, "hit_blunt" if kind == "shield" else "hit_blade")
 	if Battles.breaks(foe.fighter):
 		battle.drive_off(foe)
 
@@ -296,6 +329,7 @@ func take_hit(_damage: int) -> int:
 func _sit_down() -> void:
 	falls += 1
 	doing = SITS_IT_OUT
+	_pennon.hide()
 	_wind = -1.0
 	_unposed()
 	_seat()
@@ -305,6 +339,7 @@ func _sit_down() -> void:
 
 func get_up(_with: float) -> void:
 	_fold(0)
+	_pennon.show()
 	_wind = -1.0
 	hp = most()
 	_unposed()

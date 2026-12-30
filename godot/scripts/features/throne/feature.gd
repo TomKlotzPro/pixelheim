@@ -10,6 +10,8 @@ extends Feature
 var _thought := 0
 ## Whose waiting was said last: once each.
 var _said := ""
+## The place that joined at this hearing, its card still to come.
+var _joined := {}
 
 
 ## Whoever waits is told of, in the village as in the hall. There the court
@@ -18,6 +20,8 @@ var _said := ""
 func every_second(world: World) -> void:
 	if world.map.id not in ["town", RoomArt.HOME] or Screen.holds() > 0:
 		return
+	if not _joined.is_empty():
+		_welcome(world)
 	var hearing := Court.waiting(GameState)
 	if not hearing.is_empty() and _said != hearing["id"]:
 		_said = hearing["id"]
@@ -42,6 +46,8 @@ func every_second(world: World) -> void:
 			villager.queue_free()
 		else:
 			villager.gather_at = door
+			# Heard already: no "!" on the way out.
+			villager.data.erase("waits")
 	for who: Dictionary in due.values():
 		# Not onto the hero, on the mat.
 		if world.player_cell != door:
@@ -81,8 +87,25 @@ func _hear(world: World, hearing: Dictionary) -> void:
 	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": hearing["lines"]}, true)
 	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
-	box.on_choice = func(index: int) -> void: Court.rule(GameState, hearing["id"], options[index]["id"])
+	box.on_choice = func(index: int) -> void:
+		Court.rule(GameState, hearing["id"], options[index]["id"])
+		_joined = Realm.place(hearing["id"])
+		if options[index].has("gives"):
+			Sound.play("equip")
 	world.add_child(box)
+
+
+## The place that has just joined, said as a freed camp is: what it asked for
+## on its way there, or where the crown's word to it is kept.
+func _welcome(world: World) -> void:
+	var words: String = _joined["promise"]["line"]
+	if Realm.joined(GameState.settlement).size() == Realm.places().size():
+		words = Text.t("That makes five, Majesty. Elder Maren says to sleep on it.")
+	elif Realm.owed(_joined["id"], GameState.settlement):
+		words = Text.t("They have your word. It waits at the council table.")
+	Sound.play("quest_done")
+	world.hud.cards.title_card(Text.t("%s: with the crown") % _joined["name"], HudCards.in_two(words), UiStyle.reading_seconds(words))
+	_joined = {}
 
 
 static func _stands(world: World, cell: Vector2i) -> bool:

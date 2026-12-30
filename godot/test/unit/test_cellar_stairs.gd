@@ -154,7 +154,7 @@ func test_the_captains_table_and_lianes_desk_are_what_is_read() -> void:
 func test_saves_from_before_stand_where_they_stood() -> void:
 	# A hero saved in a cave loads there; one saved where the old doors set
 	# them down outside still stands there, on open ground.
-	for spot: Array in [["icecave", Vector2i(4, 25)], ["icecave", Vector2i(33, 22)], ["cellars", Vector2i(4, 27)], ["frostgate", Vector2i(27, 7)], ["greyhold", Vector2i(37, 13)]]:
+	for spot: Array in [["icecave", Vector2i(4, 25)], ["icecave", Vector2i(34, 22)], ["cellars", Vector2i(4, 27)], ["frostgate", Vector2i(27, 7)], ["greyhold", Vector2i(37, 13)]]:
 		var state: Node = autofree(GameStateScript.new())
 		state.new_game("Robin", "warrior")
 		state.world.map_id = spot[0]

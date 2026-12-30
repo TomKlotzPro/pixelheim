@@ -8,8 +8,10 @@ extends Control
 
 ## Where a page's words stand, in the art's pixels (Book.PX).
 const PAGES: Array[Rect2] = [Rect2(18, 10, 189, 199), Rect2(220, 10, 189, 199)]
-## Between two of the cast, and the widest a small one's name is on one line;
+## Their names' type, the largest that keeps them all to four pages; between
+## two of them, and the widest a small one's name is on one line;
 ## the first page's heading, the last one's cheese, and from line to line.
+const TYPE := 21
 const GAP := 12.0
 const NAME := 132.0
 const HEAD := 36.0
@@ -124,7 +126,7 @@ func _stand(one: Dictionary, x: float, ground: float, names: float) -> void:
 	sprite.scale = Vector2.ONE * Book.PX
 	sprite.position = (Vector2(x / Book.PX - one["aside"], ground / Book.PX - FigureArt.feet(spec))).round() * Book.PX
 	_in(sprite, 0.05)
-	var name := Book.ink("\n".join(one["name"]), _px(), UiStyle.INK)
+	var name := Book.ink("\n".join(one["name"]), TYPE, UiStyle.INK)
 	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name.add_theme_constant_override("line_spacing", -3)
 	name.position = Vector2(roundf(x - one["wide"] / 2.0), names)
@@ -134,17 +136,13 @@ func _stand(one: Dictionary, x: float, ground: float, names: float) -> void:
 
 # ---- who stands where ------------------------------------------------------------
 
-static func _px() -> int:
-	return 20 if GameState.settings.large_text else 18
-
-
 static func _most(row: Array, what: String) -> float:
 	return row.map(func(one: Dictionary) -> float: return one[what]).max()
 
 
 ## What a row needs under its feet: what hangs lower, and the names.
 static func _under(row: Array) -> float:
-	return _most(row, "low") * Book.PX + 4.0 + _px() * LEAD * _most(row, "lines")
+	return _most(row, "low") * Book.PX + 4.0 + TYPE * LEAD * _most(row, "lines")
 
 
 static func _tall(row: Array) -> float:
@@ -192,10 +190,10 @@ static func _measured(id: String) -> Dictionary:
 		ink = ink.merge(Ink.used(frames.get_frame_texture(walk, step)))
 	var middle := frames.get_frame_texture(walk, 0).get_size() / 2.0
 	var ground := middle.y + FigureArt.feet(spec)
-	var name := ChapterScreen.in_rows(Text.t(String(Bestiary.monster(id)["name"])), [1, 2], maxf(ink.size.x * Book.PX, NAME), _px())
+	var name := ChapterScreen.in_rows(Text.t(String(Bestiary.monster(id)["name"])), [1, 2], maxf(ink.size.x * Book.PX, NAME), TYPE)
 	return {
 		"id": id, "name": name, "lines": name.size(), "tall": ground - ink.position.y, "low": maxf(ink.end.y - ground, 0.0),
-		"aside": ink.get_center().x - middle.x, "wide": maxf(ink.size.x * Book.PX, Book.widest(name, _px()) + 4.0),
+		"aside": ink.get_center().x - middle.x, "wide": maxf(ink.size.x * Book.PX, Book.widest(name, TYPE) + 4.0),
 	}
 
 

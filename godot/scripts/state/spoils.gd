@@ -133,7 +133,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	if drop.get("kind") == "gear":
 		owner.pack.gear.append(drop["gear"])
 		Gains.add_piece(gains, drop["gear"])
-	# Nor the floor's pelts and bread (PIX-515); gear it may leave.
+	# Nor the floor's bread (PIX-515); gear it may leave.
 	elif drop.get("kind") == "stack" and not of_ash:
 		owner.pack.add_item(drop["itemId"])
 		Gains.add_item(gains, drop["itemId"])
@@ -227,9 +227,11 @@ func earn_xp(amount: int) -> String:
 	var line := Text.t("Level up: you are now level %d. +%d stat points and +%d skill point%s to spend.") % [
 		owner.hero.level, owner.hero.stat_points - stat_before, skills_won, "s" if skills_won > 1 else "",
 	]
-	# The night's lines name their keys, and so does its level (PIX-515).
+	# The night's lines name their keys, and so does its level (PIX-515), the
+	# first one a player reads: in place of what there is to spend, not after it.
 	if owner.progression.prologue != Prologue.DONE:
-		line += " " + Controls.say(Text.t("Press {key:stats} for your stats and {key:skills} for your skills."))
+		return Controls.say(Text.t("Level up: you are now level %d. Press {key:stats} for your %d stat points, {key:skills} for a new skill.") % [
+			owner.hero.level, owner.hero.stat_points - stat_before])
 	var waiting := Skills.next_skills_note(owner.hero)
 	return line if waiting == "" else "%s %s" % [line, waiting]
 

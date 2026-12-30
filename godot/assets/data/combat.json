@@ -920,11 +920,11 @@
     "outlaws": {"move": "cleave", "every": 3.8, "tell": 0.6, "range": [0, 1.2], "length": 1.25, "width": 2.6, "power": 1.4}
   },
   "dropPools": [
-    {"floor": 1, "gearIds": ["rusty_sword", "hunting_bow", "traveler_cloak", "leather_armor"], "stackIds": ["bread", "apple", "potion_hp", "wolf_pelt"]},
+    {"floor": 1, "gearIds": ["rusty_sword", "hunting_bow", "traveler_cloak", "leather_armor"], "stackIds": ["bread", "apple", "potion_hp"]},
     {
       "floor": 4,
       "gearIds": ["iron_sword", "apprentice_staff", "moon_wand", "steel_shield", "leather_armor", "leather_cap", "bone_charm"],
-      "stackIds": ["potion_hp", "potion_mp", "antidote", "dried_meat", "wolf_pelt"]
+      "stackIds": ["potion_hp", "potion_mp", "antidote", "dried_meat"]
     },
     {
       "floor": 7,

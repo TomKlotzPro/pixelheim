@@ -19,9 +19,27 @@ const HEART: Array[String] = ["town", "overworld"]
 ## Whether the square is waiting for them: all five joined, a night slept on
 ## it, and no country yet.
 static func due(state: GameStateScript) -> bool:
-	var with: Dictionary = state.settlement.realm.get("joined", {})
-	return born(state.settlement).is_empty() and Realm.joined(state.settlement).size() == Realm.places().size() \
-		and with.values().all(func(joined: Dictionary) -> bool: return int(joined["day"]) < Gathering.day_of(state.world.steps))
+	return Realm.country(state.settlement).is_empty() and has_square(state.settlement, Gathering.day_of(state.world.steps))
+
+
+## Whether the square is the country's on `day`: from the morning it is waited
+## for to the evening of its birth.
+static func has_square(settlement: SettlementState, day: int) -> bool:
+	if not Realm.country(settlement).is_empty():
+		return int(Realm.country(settlement).get("day", -1)) == day
+	return Realm.joined(settlement).size() == Realm.places().size() \
+		and settlement.realm["joined"].values().all(func(joined: Dictionary) -> bool: return int(joined["day"]) < day)
+
+
+## Whether it was born with its supper still to come, the page shut between
+## the two: that evening isn't yet, on the day of its birth.
+static func supper_due(state: GameStateScript) -> bool:
+	return not Realm.country(state.settlement).is_empty() and state.world.steps < _supper(int(Realm.country(state.settlement).get("day", -1)))
+
+
+## The steps of `day`'s supper.
+static func _supper(day: int) -> float:
+	return day * DayNight.DAY_CYCLE_STEPS + SUPPER - DayNight.MORNING_MINUTE
 
 
 ## The name it was given, one of `names`; {} before.
@@ -55,7 +73,7 @@ static func fly(state: GameStateScript, cloth: String, device: String) -> void:
 
 ## That evening, and the feast laid out.
 static func sit_down(state: GameStateScript) -> void:
-	state.world.steps = maxf(state.world.steps, Gathering.day_of(state.world.steps) * DayNight.DAY_CYCLE_STEPS + SUPPER - DayNight.MORNING_MINUTE)
+	state.world.steps = maxf(state.world.steps, _supper(Gathering.day_of(state.world.steps)))
 	state.holdings.start_festival(state.settlement.town_tier)
 	state.save_now()
 

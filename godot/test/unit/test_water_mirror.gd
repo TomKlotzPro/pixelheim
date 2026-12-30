@@ -57,3 +57,29 @@ func test_nobody_is_left_behind_in_the_water_of_the_map_just_left() -> void:
 	remove_child(hero)
 	assert_eq([mirror.shown.size(), mirror.moving.size()], [0, 0], "and one who goes takes it along")
 	hero.free()
+
+
+## A farm animal is its own picture and walks about: shown as the folk are,
+## not as a stone (which took its shadow for it).
+func test_a_sheep_on_the_bank_shows() -> void:
+	var view := _mirrored("overworld")
+	add_child(view.actors)
+	var plan: Array[Dictionary] = [{"sheet": "sheep", "kind": "sheep", "cell": Vector2i(60, 27), "area": [Vector2i(60, 27)]}]
+	var herd: Herd = autofree(Herd.new(plan, view.actors))
+	var sheep: AnimatedSprite2D = herd.animals[0]["sprite"]
+	var world: World = preload("res://test/bare_world.gd").new()
+	world.view = view
+	world.stage = Stage.new()
+	var kept := get_tree().current_scene
+	get_tree().root.add_child(world)
+	get_tree().current_scene = world
+	var mirror := WaterMirror.new(view)
+	mirror.over_water = WaterMirror.over(view)
+	add_child_autofree(mirror)
+	mirror._stones()
+	assert_true(mirror.shown.is_empty(), "no stone")
+	mirror._physics_process(0.0)
+	assert_eq(mirror.moving, [sheep] as Array[Node2D])
+	assert_true((mirror.shown[sheep] as Node2D).visible, "in the water under it")
+	get_tree().current_scene = kept
+	world.free()

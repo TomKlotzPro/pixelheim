@@ -91,10 +91,14 @@ static func _plan_hamlet(view: MapView) -> void:
 	# Pixelheim's yards and square by its age, laid as a settlement's dressing
 	# is, with the townsfolk's wishes built.
 	var day := Gathering.day_of(GameState.world.steps)
-	var yards := Yards.plan(view.data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	var market := MarketDay.open(GameState.progression, GameState.settlement, day)
+	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if view.data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))
+	# And, of a market day, the stalls of the places that joined.
+	if view.data.id == "town" and market:
+		yards.append_array(MarketDay.guest_pieces(GameState.settlement, day))
 	# What the crown has set down in a place of its realm.
 	yards.append_array(Realm.dressing(view.data.id, GameState.settlement))
 	# The farmland round its walls on the Reach, laid the same way.

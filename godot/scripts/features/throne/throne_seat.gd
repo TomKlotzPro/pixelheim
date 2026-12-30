@@ -33,10 +33,8 @@ static func foot(cell: Vector2i) -> Vector2:
 
 func _ready() -> void:
 	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])
-	var worn := HeroArt.texture(GameState.upkeep.hero_clad())
 	for half: Vector2i in [Vector2i(0, HIPS), Vector2i(HIPS + THIGHS, HeroArt.CELL)]:
 		var part := Sprite2D.new()
-		part.texture = worn
 		part.region_enabled = true
 		part.region_rect = Rect2(0, half.x, HeroArt.CELL, half.y - half.x)
 		part.centered = false
@@ -44,6 +42,9 @@ func _ready() -> void:
 		part.material = Npc.rim_material()
 		add_child(part)
 		_halves.append(part)
+	_dress()
+	# Mira's mantle is put on them sitting.
+	GameState.inventory_changed.connect(_dress)
 	_breathe()
 	_into = hero.gait.heading
 	hero.drawing.show_shadow(false)
@@ -55,6 +56,11 @@ func _process(_delta: float) -> void:
 		_breathe()
 	elif not hero.gait.walking or hero.gait.heading != _into:
 		queue_free()
+
+
+func _dress() -> void:
+	for part in _halves:
+		part.texture = HeroArt.texture(GameState.upkeep.hero_clad())
 
 
 ## The hero's own breath, turned to the hall.

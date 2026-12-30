@@ -72,7 +72,7 @@ func test_a_percent_and_a_plural_follow_the_language() -> void:
 func test_the_french_names_one_thing_one_way() -> void:
 	Text.apply("fr")
 	var place := Quests.where(Quests.by_id("slime_trouble"))
-	assert_string_contains(place, "champs à l'est")
+	assert_string_contains(place, "porte nord, à droite")
 	assert_false("orêt" in place)
 	assert_string_contains(Text.t("Wear the cap Sela gave you (press {key:inventory} to open your pack)"), "le chapeau")
 	for family: String in Bestiary.family_names().values():

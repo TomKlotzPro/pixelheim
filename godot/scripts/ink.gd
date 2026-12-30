@@ -114,9 +114,21 @@ static func pixels(frame: Texture2D) -> Image:
 	if not frame is AtlasTexture:
 		return frame.get_image()
 	var cut := frame as AtlasTexture
-	if not _sheets.has(cut.atlas):
-		_sheets[cut.atlas] = cut.atlas.get_image()
-	return (_sheets[cut.atlas] as Image).get_region(Rect2i(cut.region))
+	return sheet(cut.atlas).get_region(Rect2i(cut.region))
+
+
+## A whole sheet's pixels, to read and never to change.
+static func sheet(whole: Texture2D) -> Image:
+	if not _sheets.has(whole):
+		_sheets[whole] = whole.get_image()
+	return _sheets[whole]
+
+
+## A sheet made here of `image`: its pixels are known, with nothing to fetch.
+static func made(image: Image) -> ImageTexture:
+	var whole := ImageTexture.create_from_image(image)
+	_sheets[whole] = image
+	return whole
 
 
 ## The idle pose facing the way `anim` faces (a walk's frames bob and lean;

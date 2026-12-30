@@ -34,6 +34,14 @@ func test_the_pages_are_the_maps_found_in_the_worlds_order() -> void:
 		assert_true(FileAccess.file_exists("res://assets/maps/%s.json" % map_id) or Depths.is_planned(map_id), "%s is a map" % map_id)
 
 
+func test_only_a_room_opens_on_the_place_outside() -> void:
+	assert_eq(Atlas.outside(MapData.load_by_id("town_inn")).get("mapId"), "town")
+	assert_eq(Atlas.outside(MapData.load_by_id("keep")).get("mapId"), "greyhold", "its door, not the stairs to the cellars")
+	for map_id: String in Atlas.ORDER:
+		if not Depths.is_planned(map_id):
+			assert_eq(Atlas.outside(MapData.load_by_id(map_id)), {}, "%s has a page" % map_id)
+
+
 func test_the_reach_and_its_regions_are_one_page() -> void:
 	assert_eq(ReachPlane.maps()[0], Atlas.REACH, "the page goes by the plane's middle")
 	for map_id: String in ReachPlane.maps():

@@ -1,0 +1,12 @@
+# The crown's safe roads (features/safe_roads): its flows, as in tools/flows.txt.
+# Two recruits by a camp it freed: they stop before the hero, and one has a word.
+road-patrol | --map overworld --at 17,45 --day 3 --hour 11:00 --freed bones --road bones --seen standing:4,crowned,crown:king --wait 3 --lang en | road=bones@16,4\d:stands "We walk to the big puddle.* | travel field
+# Somebody from a place that joined, on their way to market; with no other place joined, nobody else.
+road-traveller | --map overworld --at 17,45 --day 3 --hour 11:00 --joined saltmere --road saltmere --seen standing:4,crowned,crown:king --wait 3 --lang en | road=saltmere@16,4\d:stands "Herring.* | travel field
+# It rains, and they have one thing to say of it.
+road-rain | --map overworld --at 17,45 --day 4 --hour 09:00 --joined saltmere --road saltmere --seen standing:4,crowned,crown:king --wait 3 --lang en | road=saltmere@16,4\d:stands "Only rain.* | travel field
+# Nobody at night, nor before a camp is freed and a place has joined.
+road-night | --map overworld --at 17,45 --day 3 --hour 22:00 --freed bones --joined saltmere --seen standing:4,crowned,crown:king --wait 3 | road= | travel night
+road-before | --map overworld --at 17,45 --day 3 --hour 11:00 --wait 3 | road= | travel
+# Market day: two of the places that joined keep a stall on the lane's verge, and E has a line.
+road-market | --map town --town-tier 4 --house-tier 4 --at 26,33 --day 6 --hour 11:00 --joined saltmere,blackiron,mirefen --seen standing:4,crowned,crown:king --keys w,e | market=stalls7,folk8 open=none | town trade

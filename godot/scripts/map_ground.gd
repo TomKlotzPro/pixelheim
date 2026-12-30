@@ -53,6 +53,11 @@ const STAMPS := {
 	"pin": [543, 17, 23, 1],
 	"mark": [567, 13, 13, 8],
 	"compass": [581, 61, 70, 1],
+	"camp": [652, 15, 15, 4],
+	"standard": [668, 13, 22, 16],
+	"flag": [691, 33, 46, 4],
+	"arms": [738, 17, 18, 4],
+	"scroll": [757, 22, 33, 3],
 }
 ## The page's rim, px: its ruled border lies out here, over the frame's mat,
 ## so it hides nothing of the map.
@@ -97,7 +102,7 @@ const WASHES := {
 	"water": Color("86b6ba"), "shore": Color("a3c9c0"), "sea": Color("7fb0b9"), "deep_sea": Color("6698a8"),
 	"sand": Color("ead39a"), "marsh": Color("93ae90"), "ash": Color("b9aa9c"), "snow": Color("e6ebe8"),
 	"ice": Color("bfdfe5"), "stone": Color("cfc5ae"), "mountain": Color("c9b792"), "path": Color("e9d6a6"),
-	"wall": Color("b0a795"), "floor": Color("dcc69a"),
+	"wall": Color("b0a795"), "floor": Color("dcc69a"), "chasm": Color("8c7768"),
 	"trodden": Color("d2b78f"), "burnt_rock": Color("a5948a"), "earth": Color("b59a7c"),
 }
 ## What a dungeon plays with (WorldTiles), drawn as the ground it is.

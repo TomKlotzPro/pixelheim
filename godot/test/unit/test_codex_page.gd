@@ -184,6 +184,14 @@ func test_one_met_is_named_in_the_players_language_with_its_numbers() -> void:
 	assert_gt(CodexScreen.numbers_of("wolf")["health"], roundi(Bestiary.monster("wolf")["maxHp"] * Bestiary.health_scale(9)), "as strong as where it was met")
 
 
+func test_one_that_only_goes_by_a_name_has_that_ones_numbers() -> void:
+	lent.progression.met = {"frost_drake": 13, "wolf": 5}
+	var rimefang := Hunts.fighter("rimefang")
+	var shown := CodexScreen.numbers_of("frost_drake")
+	assert_eq([shown["level"], shown["health"], shown["damage"], shown["defence"]], [13, rimefang["maxHp"], rimefang["attack"], rimefang["defense"]])
+	assert_ne(CodexScreen.numbers_of("wolf")["health"], Hunts.fighter("greymaw")["maxHp"], "wolves roam: a wolf's own")
+
+
 ## A save from before kinds were told apart (PIX-188), or counted, keeps its
 ## family's word: all its beasts met, and no « 0 slain » of one that fell.
 func test_an_older_save_keeps_its_familys_word() -> void:

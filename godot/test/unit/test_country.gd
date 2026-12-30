@@ -59,6 +59,10 @@ func test_every_flag_is_drawn_for_the_walls_and_to_stand() -> void:
 			var flag := "%s_%s" % [cloth["id"], device["id"]]
 			assert_true(WorldArt.has(Rampart.FAMILY, "rampart_10_banner_" + flag), flag)
 			assert_true(WorldArt.has("things", "standard_" + flag), flag)
+		# The crown's arms and its crates wear the cloth alone (WorldArt.texture).
+		for piece: String in ["spear_rack", "supply_crates"]:
+			var dressed := "%s_%s" % [piece, cloth["id"]]
+			assert_true(WorldArt.has("things", dressed), dressed)
 
 
 func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
@@ -76,3 +80,28 @@ func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
 		assert_false(Yards.kept().has(pole), "somebody's own place: %s" % pole)
 	for id: String in CountryScene.called().merged(CountryScene.SEATS):
 		assert_false(Npcs.by_id(id, []).is_empty(), id)
+
+
+## The page shut between the birth and its supper: it is owed until that
+## evening, and no longer.
+func test_a_supper_missed_is_still_owed_that_day() -> void:
+	assert_false(Country.supper_due(state), "no country, no supper")
+	Country.found(state, "postmark", "blue", "tower")
+	var after := GameStateScript.new()
+	after.apply(SaveCodec.normalize(SaveCodec.reread(state.to_dict())))
+	assert_true(Country.supper_due(after), "not eaten yet")
+	Country.sit_down(after)
+	assert_false(Country.supper_due(after), "once only")
+	after.free()
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	assert_false(Country.supper_due(state), "nor the day after")
+
+
+## The village is drawn again for the supper, and its folk with it: those of
+## before, still there that frame, are nobody to sit at the table.
+func test_nobody_of_the_town_as_it_was_comes_to_the_supper() -> void:
+	var villager: Npc = preload("res://scripts/npc.gd").new()
+	villager.data = Npcs.by_id("villager_bram", [])
+	assert_true(RevealScreen.comes(villager))
+	villager.queue_free()
+	assert_false(RevealScreen.comes(villager), "on their way out")

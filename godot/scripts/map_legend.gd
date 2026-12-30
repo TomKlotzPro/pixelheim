@@ -33,10 +33,14 @@ func fill(painting: MapPainting) -> void:
 		marks.append([Grudge.called(GameState.spoils.grudge()), Swatch.GRUDGE])
 	if places.legend_lair() != Bearing.NOWHERE:
 		marks.append([GameState.spoils.legend()["name"], Swatch.LEGEND])
-	# The post roads carried along.
-	if not places.mapped().is_empty():
+	# The post roads carried along, those the crown has made safe, and its camps.
+	if places.mapped().any(func(place: String) -> bool: return place not in painting.safe):
 		marks.append(["Post roads", Swatch.ROAD])
-	if painting.home and not MapPlaces.givers(painting.world).is_empty():
+	if not painting.safe.is_empty():
+		marks.append(["Safe roads", Swatch.SAFE])
+	if not places.camps().is_empty():
+		marks.append(["Our camps", Swatch.CAMP])
+	if painting.sees_folk() and not MapPlaces.givers(painting.world).is_empty():
 		marks.append(["Quest", "quest"])
 	# Whom the satchel's post is for.
 	if not places.post_cells().is_empty():
@@ -83,6 +87,8 @@ class Swatch extends Control:
 	const HOLLOW := "hollow"
 	## A post road: a short run of it.
 	const ROAD := "road"
+	const SAFE := "safe"
+	const CAMP := "camp"
 	## The legend's lair and the grudge's, each in its ring.
 	const LEGEND := "legend"
 	const GRUDGE := "grudge"
@@ -101,6 +107,10 @@ class Swatch extends Control:
 		match shape:
 			ROAD:
 				MapPainting.draw_road(self, [[at - Vector2(6, 0), at - Vector2(2, 0)], [at + Vector2(3, 0), at + Vector2(7, 0)]])
+			SAFE:
+				MapPainting.draw_road(self, [[at - Vector2(6, 0), at + Vector2(7, 0)]])
+			CAMP:
+				MapCountry.tent_on(self, at)
 			FILLED, HOLLOW:
 				draw_colored_polygon(MapPainting.diamond_points(at, 8.0), UiStyle.NIGHT)
 				draw_colored_polygon(MapPainting.diamond_points(at, 6.0), MapPainting.GOAL)

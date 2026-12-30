@@ -116,6 +116,8 @@ static func _person(line: Dictionary) -> Dictionary:
 			columns["sit"] = {"at": at + 6, "frames": line["sit"], "fps": 4, "loop": true, "played": SEATED}
 		if line.has("lies"):
 			columns["lies"] = {"at": at + 6 + int(line.get("sit", 0)), "frames": line["lies"], "fps": 1, "loop": true}
+		if line.has("salute"):
+			columns["salute"] = {"at": at + 6 + int(line.get("sit", 0)), "frames": 1, "fps": 1, "loop": true}
 	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns, "level": true}
 
 
@@ -127,6 +129,14 @@ static func drawn(action: String, frame: int) -> int:
 
 static func texture(spec: Dictionary) -> Texture2D:
 	return HeroArt.texture(spec["worn"]) if spec.has("worn") else load(FOLDER + String(spec["sheet"]) + ".png")
+
+
+## A sheet's pixels, fetched off the graphics card once for whoever cuts,
+## mirrors or measures it, 1 to 3 ms each time in a browser. The hero's, a new
+## one for each outfit, and what shines, which nobody measures, aren't kept.
+static func read(sheet: Texture2D) -> Image:
+	var path := sheet.resource_path
+	return sheet.get_image() if path == "" or path.ends_with("_lit.png") else Ink.sheet(sheet)
 
 
 ## What shines of a figure in the dark (the "_lit" sheet beside its own), cut
@@ -185,7 +195,7 @@ static func walk_of(spec: Dictionary) -> Dictionary:
 ## action is drawn in (a villager's own gesture, only from the front).
 static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> SpriteFrames:
 	var size := _pair(said["cell"])
-	var image := sheet.get_image()
+	var image := read(sheet)
 	var line := int(said.get("line", image.get_width() / size.x))
 	var rows: int = (said["rows"] as Array).size() if said.has("rows") else image.get_height() / size.y
 	var ways: Dictionary = {3: PERSON, 5: HERO}.get(rows, BEAST)

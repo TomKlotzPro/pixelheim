@@ -427,9 +427,9 @@ func _tile_in_hand(cell: Vector2i) -> String:
 ## A night's price, asked before it is taken (one E took the
 ## gold, where the deed asks), at an inn bed or Sela's tent, named
 ## `where`: a question with no face, as the stairs down ask, its answers
-## sleeping or not tonight, Esc leaving the gold where it is. Short of the
-## price, it is said and nothing asked. A `keeper` there says their word of
-## the moment on the same page, over the price.
+## sleeping or not (tonight, or by day today), Esc leaving the gold where it
+## is. Short of the price, it is said and nothing asked. A `keeper` there says
+## their word of the moment on the same page, over the price.
 func ask_night(where: String, keeper := {}) -> void:
 	var cost := GameState.upkeep.night_cost()
 	if GameState.pack.gold < cost:
@@ -438,7 +438,8 @@ func ask_night(where: String, keeper := {}) -> void:
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	var said := interaction.talks.counter_word(keeper) if not keeper.is_empty() else ""
 	box.npc = {"id": "inn_bed", "name": where, "lines": [(said + "\n" if said != "" else "") + Text.t("A night here costs %d gold.") % cost]}
-	box.choices = [Text.t("Sleep"), Text.t("Not tonight")]
+	var late := DayNight.is_dusk(GameState.world.steps) or DayNight.is_night(GameState.world.steps)
+	box.choices = [Text.t("Sleep"), Text.t("Not tonight") if late else Text.t("Not today")]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
 			_sleep_at_inn()

@@ -156,12 +156,15 @@ func _send(id: String) -> String:
 	var line := Realm.send(id, GameState)
 	if line != "":
 		Sound.play("fund")
+		# E pressed on would ask to call them home, and do it.
+		hush()
 	return line
 
 
 func _call_home() -> String:
 	if not _sure:
 		_sure = true
+		hush()
 		return Text.t("Call them home? Their pay stays spent. Press %s again.") % Controls.shown("E")
 	_sure = false
 	Realm.recall(GameState)
@@ -171,7 +174,7 @@ func _call_home() -> String:
 ## A foe as the hero meets it, for its row: all that is drawn of it, or of one
 ## too large for a row as much round its head.
 static func _figure(kind: String) -> Texture2D:
-	var frames := Figures.frames(Figures.monster(kind))
+	var frames := Figures.still(Figures.monster(kind))
 	var idle := Figures.pick(frames, "idle", "down")
 	var whole := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))

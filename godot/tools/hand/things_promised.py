@@ -346,4 +346,3 @@ def yard_stove():
 
 def pieces():
     return dict(fog_bell=fog_bell(), miners_bath=miners_bath(), ferry_bench=ferry_bench(), mess_table=mess_table(), yard_stove=yard_stove())
-

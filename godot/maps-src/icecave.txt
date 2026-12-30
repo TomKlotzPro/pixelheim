@@ -9,6 +9,8 @@
 # across the landing, nobody about; under the pillars of the long gallery,
 # where a pack waits; and over all of the frosted hall, whose stair is three
 # slides from either way in, off its columns and its rocks (r).
+# Between the den and the store a whole river came down the wall and froze
+# there, the sky behind it (features/deep_halls).
 id icecave
 style cave
 spawn 4 25
@@ -43,9 +45,9 @@ XXXX...XXXXXXXXXXXX..XXXXXXXXXXXXXXXX...XXXXXX
 XXXX..XXXXXXXXXXXXX..XXXXXXXXXXXXXXXX..XXXXXXX
 XXX...XXXXXXXXXXXXX..XXXXXXXXXXXXXXX...XXXXXXX
 XXXX..XXXXXXXXXXXX.....XXXXXXXXXXXXXX..XXXXXXX
-XXXX..XXXXXXXXX.b......XLXXXXXXXLXX.....XXXXXX
-XXXX..XLXXXXXXX...........XXXXX..........XXXXX
-XX.gggggggXXXXX...X...X....XLX...........XXXXX
+XXXX..XXXXXXXXX.b......XLXXXXXXXXXX.....XXXXXX
+XXXX..XLXXXXXXX...........XXXXXXXX.......XXXXX
+XX.gggggggXXXXX...X...X....XXXXXXX.......XXXXX
 XXggggggg.XXXX.............................XXX
 XX........gggg...........................b.XXX
 XX........ggg.....X...X......Xk............XXX

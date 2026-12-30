@@ -438,6 +438,9 @@ func play_reveals() -> void:
 		note_standing()
 		note_crowning()
 		note_country()
+		if Country.supper_due(GameState):
+			_sit_down()
+			return
 	if GameState.reveals.is_empty():
 		return
 	var stops: Array[Dictionary] = []

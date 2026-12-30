@@ -76,4 +76,7 @@ func _below(figure: Node2D) -> float:
 
 
 func _figures(world: World) -> Array[Node]:
-	return super(world) + get_tree().get_nodes_in_group("npcs") + get_tree().get_nodes_in_group(Fowl.GROUP)
+	var out := super(world)
+	for group: String in ["npcs", Fowl.GROUP, Herd.GROUP]:
+		out.append_array(get_tree().get_nodes_in_group(group))
+	return out

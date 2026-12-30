@@ -174,29 +174,15 @@ func _refresh() -> void:
 		slip(news, "shared/label_on", mark["words"], mark["strip"], Text.t(status.text), float(mark["words"]["box"][0]) + float(mark["words"]["box"][2]) / 2.0, UiStyle.LAMP)
 
 
-## The four ribbons, the open one's red, ringed while the keys stand on them
-## (PIX-546 review: nothing on screen said where they stood).
+## The four ribbons, the open one ringed while the keys stand on them (PIX-546
+## review: nothing on screen said where they stood).
 func _show_tabs() -> void:
-	Layout.clear(tabs_row)
 	var m: Dictionary = marks["tabs"]
-	var wide := TABS.map(func(name: String) -> float: return roundf(Book.wide(Text.t(name), int(m["size"]), true) / Book.PX) + 2.0 * float(m["pad"]))
-	var x: float = float(m["right"]) - wide.reduce(func(sum: float, one: float) -> float: return sum + one + float(m["gap"]), 0.0)
-	for at in TABS.size():
-		var open := at == tab
-		var chip := Control.new()
-		chip.position = Vector2(x, 0) * Book.PX
-		chip.size = Vector2(wide[at], float(m["touch"])) * Book.PX
-		chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		chip.set_meta("chosen", open)  # What play.py's `focus` reads (PlayBridge.chosen).
-		chip.gui_input.connect(_on_tab_click.bind(at))
-		tabs_row.add_child(chip)
-		var ribbon := "shared/ribbon_tab_open" if open else "shared/ribbon_tab"
-		chip.add_child(stretched(ribbon, Rect2(-1, float(m["top"]) - 1.0, wide[at] + 4.0, art(ribbon).get_size().y)))
-		chip.add_child(Book.line(Text.t(TABS[at]), Vector2(wide[at] / 2.0, float(m["middle_open" if open else "middle"])), int(m["size"]), LIT if open else UiStyle.INK, open, "center"))
-		if open and on_tabs:
-			chip.set_meta("lit", true)
-			chip.add_child(ring(Rect2(1, float(m["top"]) + 1.0, wide[at] - 2.0, 13), LIT))
-		x += float(wide[at]) + float(m["gap"])
+	show_ribbons(m, TABS, func(at: int) -> void: turn(at - tab))
+	if on_tabs:
+		var chip := tabs_row.get_child(tab) as Control
+		chip.set_meta("lit", true)
+		chip.add_child(ring(Rect2(1, float(m["top"]) + 1.0, chip.size.x / Book.PX - 2.0, 13), LIT))
 
 
 ## One row: its name and what moves it, a bead on its line, a switch's stamp,
@@ -216,7 +202,11 @@ func _show_row(list: Control, index: int) -> void:
 	line.gui_input.connect(_on_row_click.bind(index))
 	list.add_child(line)
 	var ink := UiStyle.LAMP if chosen else UiStyle.INK
-	word(line, m["alone" if row.has("act") else "label"], Text.t(String(row["label"])), ink, chosen)
+	var label: Dictionary = m["alone" if row.has("act") else "label"]
+	if _slides(row):  # Its name keeps clear of its line.
+		var box: Array = label["box"]
+		label = label.merged({"box": [box[0], box[1], m["line"][0] - box[0] - 3.0, box[3]]}, true)
+	word(line, label, Text.t(String(row["label"])), ink, chosen).name = "label"
 	var value := Text.t(String(row["value"]))
 	if _slides(row):
 		var piece: Dictionary = Book.doc("ledger/ledger")["pieces"]
@@ -290,14 +280,6 @@ func _on_row_click(event: InputEvent, index: int) -> void:
 		_act(steps)
 	else:
 		_refresh()
-
-
-## A click on a tab opens it.
-func _on_tab_click(event: InputEvent, at: int) -> void:
-	var click := event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-		get_viewport().set_input_as_handled()
-		turn(at - tab)
 
 
 func _input(event: InputEvent) -> void:

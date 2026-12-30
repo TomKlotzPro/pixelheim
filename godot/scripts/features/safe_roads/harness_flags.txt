@@ -1,0 +1,3 @@
+# The safe roads' harness flags: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--road | <saltmere, blackiron, mirefen, greyhold, frostgate, pedlar, family, or a camp's id for its patrol> | the first party on this map's roads is that one, on its way where the road passes nearest the hero (with --joined or --freed, by day); the report's road= says who is about

@@ -15,6 +15,10 @@ const PX := 3
 const JOINED := ["first"]
 
 static var _docs := {}
+## Every picture a page has asked for, kept: read again at each opening they
+## were half of its first frame, 20 to 60 ms in a browser. The whole book is
+## 22 MB.
+static var _kept: Dictionary[String, Texture2D] = {}
 
 
 ## Where everything lies, from book.json (and JOINED), or for a page with one
@@ -61,7 +65,9 @@ static func marks(name: String) -> Dictionary:
 
 
 static func texture(layer: String) -> Texture2D:
-	return load(DIR + layer + ".png")
+	if not _kept.has(layer):
+		_kept[layer] = load(DIR + layer + ".png")
+	return _kept[layer]
 
 
 ## A mark, on the canvas: the middle of its art pixel.

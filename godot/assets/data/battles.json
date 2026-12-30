@@ -1,5 +1,5 @@
 {
-  "about": "The crown's great camps (Battles), by their id in realm.json: where its company waits for the hero, and the fight beside it. `stand`: the captain's cell, `facing` the way to the camp; `who`: the others, where each waits round him, in cells, and how (stands, sits, dozes). `ask`: his lines, the last the question. `foes`: who comes out, in two waves, the second with its leader first, said by `leader`. `gold`: what the camp had put by.",
+  "about": "The crown's great camps (Battles), by their id in realm.json: where its company waits for the hero, and the fight beside it. `stand`: the captain's cell, `facing` the way to the camp; `who`: the others, where each waits round him, in cells, and how (stands, sits, dozes). `ask`: his lines, the last the question. `foes`: who comes out, a wave after the other, the last with their leader first, said by `leader`; `gate`: the cell they come out by, where their camp has no room to fight in. `gold`: what the camp had put by.",
   "yes": "With me!",
   "no": "In a moment.",
   "later": "Take your time, Majesty. They aren't going anywhere. That's the whole trouble.",
@@ -7,14 +7,22 @@
   "charge": ["For the crown!", "After you!", "Are we going?", "Forward!"],
   "won": ["We won!", "Did we?", "They ran!", "Ha!", "My hat!", "Again!"],
   "down": ["Ow.", "My head.", "Stars..."],
+  "more": "There's more of them!",
   "free": "Free. The road is yours again.",
   "blow": {
     "about": "A soldier's blow beside the hero's own plain one, how often one comes, in seconds, and how many of the foes' they take before they sit down.",
-    "share": 0.25,
-    "every": 1.9,
-    "tough": 8
+    "share": 0.55,
+    "every": 1.6,
+    "tough": 14
   },
-  "level": {"about": "The foes are this far under the hero, never under their own kind nor over `most`.", "under": 3, "most": 18},
+  "level": {
+    "about": "The foes are this far under the hero, never under their own kind nor over `most`; and how many times their kind's health they have here, against eight of ours, their `leader` more, and what share of its blow each strikes. A camp may say its own (`level`): a troll's blow stuns.",
+    "under": 3,
+    "most": 18,
+    "hardy": 1.5,
+    "leader": 1.6,
+    "strikes": 0.85
+  },
   "camps": {
     "orcs": {
       "stand": [16, 20],
@@ -28,7 +36,7 @@
         [1, 1, "bow", "stands"]
       ],
       "ask": ["I've counted them a third time, Majesty. It hasn't helped.", "Shall we?"],
-      "foes": [["orc", "orc", "orc", "orc"], ["orc", "orc", "orc"]],
+      "foes": [["orc", "orc", "orc", "orc"], ["orc", "orc", "orc", "orc"], ["orc", "orc", "orc", "orc"]],
       "leader": "Their chief comes out of the cave. He was having a nap.",
       "gold": 900
     },
@@ -44,7 +52,8 @@
         [1, 1, "bow", "stands"]
       ],
       "ask": ["He's on the eighth verse, Majesty. There are eleven. The lads would sooner fight.", "Shall we?"],
-      "foes": [["troll", "troll", "troll"], ["troll", "troll"]],
+      "level": {"strikes": 0.68},
+      "foes": [["troll", "troll", "troll"], ["troll", "troll", "troll"], ["troll", "troll", "troll"]],
       "leader": "The one who sings comes out. He hadn't finished.",
       "gold": 1000
     },
@@ -60,7 +69,12 @@
         [1, 1, "bow", "stands"]
       ],
       "ask": ["I've had my word with them, Majesty. The tall one still holds his shield too low. I told him so for years.", "Shall we?"],
-      "foes": [["turncoat", "turncoat", "turncoat_bowman"], ["turncoat", "turncoat_bowman", "turncoat"]],
+      "gate": [37, 27],
+      "foes": [
+        ["turncoat", "turncoat", "turncoat_bowman", "turncoat"],
+        ["turncoat", "turncoat", "turncoat_bowman"],
+        ["turncoat", "turncoat_bowman", "turncoat", "turncoat"]
+      ],
       "leader": "Their sergeant comes out, one boot on.",
       "gold": 1100
     },
@@ -76,7 +90,7 @@
         [1, 1, "bow", "stands"]
       ],
       "ask": ["Three pairs of socks, Majesty, and I can't feel one of them. They're in their bare feet.", "Shall we?"],
-      "foes": [["yeti", "frost_wolf", "frost_wolf", "yeti"], ["yeti", "yeti"]],
+      "foes": [["yeti", "frost_wolf", "frost_wolf", "yeti"], ["yeti", "frost_wolf", "yeti"], ["yeti", "yeti", "frost_wolf"]],
       "leader": "The biggest comes out last. He had hoped you'd be gone.",
       "gold": 1200
     }

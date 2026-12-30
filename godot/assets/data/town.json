@@ -601,7 +601,7 @@
     ]
   },
   "court": {
-    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there) or lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
+    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there), lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>) or `gives` the hero a thing made for them, worn at once (Mira's mantle, the first morning); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
     "from": 6,
     "to": 12,
     "visitor": {"x": 19, "y": 7},
@@ -690,6 +690,28 @@
         "options": [
           {"id": "done", "label": "It's done", "line": "(He holds out his hands, as if it were there already.) ...I felt that.", "leans": ["open"]},
           {"id": "word", "label": "You have my word", "line": "Your word. Right. I'll tell the drivers. We'll stand round it."}
+        ]
+      },
+      {
+        "id": "robe",
+        "npc": "settler_mira",
+        "lines": [
+          "(Through a mouthful of pins.) Arms up, Majesty. The whole Reach bows to you now, and you're dressed for rain.",
+          "Red wool, gold thread, winter fur. And a loop for the satchel, because I know you. How long shall I cut it in front?"
+        ],
+        "options": [
+          {
+            "id": "mantle",
+            "label": "Short, I still walk",
+            "line": "(She looks at your boots. Then at the hem. Then at your boots.) I'll sew a second hem. For Sundays.",
+            "gives": "royal_mantle"
+          },
+          {
+            "id": "gown",
+            "label": "Down to the ground",
+            "line": "(She looks at the hem. Then at the road outside.) Lift it for the puddles. You'll forget. I've cut two.",
+            "gives": "royal_gown"
+          }
         ]
       },
       {
@@ -1084,7 +1106,7 @@
   "bountyBoard": {"x": 43, "y": 21},
   "settlerArcs": {"ivaPotions": 3, "lorasCrit": 0.2, "wrenWalk": 0.1, "mirelleRate": 0.0075},
   "market": {
-    "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before.",
+    "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before. `guests`: who keeps a stall there for each place that joined the realm (realm.json's id), what is on it (things.json's) and their `line`.",
     "every": 7,
     "fromAge": 1,
     "eve": "Market day tomorrow! The caravan's wagons are a morning off, and half the valley behind them. Bring your purse.",
@@ -1106,6 +1128,13 @@
       {"id": "market_odette", "sprite": "odette", "name": "Odette the Baker", "shop": "market_baker"},
       {"id": "market_ferrol", "sprite": "ferrol", "name": "Old Ferrol", "shop": "market_curios"},
       {"id": "market_sabra", "sprite": "sabra", "name": "Sabra the Spicer", "shop": "market_spice"}
+    ],
+    "guests": [
+      {"id": "saltmere", "sprite": "gil", "art": "stall_salt", "line": "Salt herring. It keeps till spring. So does the smell."},
+      {"id": "blackiron", "sprite": "pit_old", "art": "stall_coal", "line": "Coal on the left, nails on the right. Somebody mixed them up once. Once."},
+      {"id": "mirefen", "sprite": "wat", "art": "stall_reeds", "line": "Baskets, hats, brooms. It's all reeds. So was the bed, till this morning."},
+      {"id": "greyhold", "sprite": "guard", "art": "stall_loaves", "line": "Garrison bread. The mallet's for slicing."},
+      {"id": "frostgate", "sprite": "crowd_shawl", "art": "stall_wool", "line": "Pure wool, very warm. I've sold two to a yeti."}
     ]
   },
   "festival": {

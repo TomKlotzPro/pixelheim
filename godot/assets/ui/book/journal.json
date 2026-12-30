@@ -88,6 +88,15 @@
   "journal/album_greyhold.png": [18, 18],
   "journal/album_frostgate.png": [18, 18],
   "journal/album_morvax_forge.png": [18, 18],
+  "journal/reign_crowned.png": [9, 9],
+  "journal/reign_court.png": [9, 9],
+  "journal/reign_camp.png": [9, 9],
+  "journal/reign_country.png": [9, 9],
+  "journal/reign_saltmere.png": [9, 9],
+  "journal/reign_blackiron.png": [9, 9],
+  "journal/reign_mirefen.png": [9, 9],
+  "journal/reign_greyhold.png": [9, 9],
+  "journal/reign_frostgate.png": [9, 9],
   "journal/album_empty.png": [17, 17],
   "journal/album_chosen.png": [22, 21]
  },
@@ -416,6 +425,26 @@
     "name": [32, 1, 114, 10],
     "count": [146, 1, 40, 10],
     "line": [32, 12, 154, 18]
+   }
+  },
+  "reign": {
+   "columns": [
+    [19, 30],
+    [219, 28]
+   ],
+   "size": [187, 20],
+   "rows": 9,
+   "stamp": [10, 9],
+   "name": [23, 1.5, 128, 9],
+   "day": [152, 1.5, 34, 9],
+   "line": [23, 9.5, 163, 8],
+   "large": {
+    "rows": 6,
+    "size": [187, 30],
+    "stamp": [10, 12],
+    "name": [23, 2, 118, 10],
+    "day": [140, 2, 46, 10],
+    "line": [23, 13, 163, 10]
    }
   }
  }

@@ -21,6 +21,9 @@ func test_each_great_camp_has_its_fight_and_open_ground_for_the_company() -> voi
 				for cell: Vector2i in stood:
 					assert_true(map.is_walkable(cell) and not map.portals.has(cell), "%s: %s is open ground" % [camp["id"], cell])
 				assert_gt(Vector2(stand - Vector2i(spawn["x"], spawn["y"])).length(), float(Packs.rules()["noticeTiles"]), "%s: they wait out of the camp's sight" % camp["id"])
+		if fight.has("gate"):
+			var gate := Vector2i(int(fight["gate"][0]), int(fight["gate"][1]))
+			assert_true(map.is_walkable(gate) and not stood.has(gate), "%s: they come out on open ground" % camp["id"])
 		for wave: Array in fight["foes"]:
 			for kind: String in wave:
 				assert_true(int(Bestiary.monster(kind)["level"]) + Battles.lift(kind, 20) == 17, "%s: %s comes up to a hero of 20" % [camp["id"], kind])
@@ -33,3 +36,31 @@ func test_a_soldiers_blow_leaves_the_last_one_to_the_hero() -> void:
 	assert_true(Battles.breaks(foe), "nearly beaten, it runs")
 	foe["elite"] = true
 	assert_false(Battles.breaks(foe), "a chief is the hero's")
+
+
+func test_in_a_battle_a_foe_lasts_longer_and_strikes_less_hard() -> void:
+	var blows := []
+	for camp: String in ["orcs", "trolls"]:
+		var foe := Bestiary.spawn("troll")
+		var alone := foe.duplicate()
+		Battles.harden(foe, camp)
+		assert_gt(int(foe["maxHp"]), int(alone["maxHp"]), camp)
+		assert_eq(foe["hp"], foe["maxHp"], "%s: and starts whole" % camp)
+		assert_lt(int(foe["attack"]), int(alone["attack"]), camp)
+		blows.append(foe["attack"])
+	assert_lt(blows[1], blows[0], "the trolls' camp says its own")
+
+
+func test_a_foe_goes_for_the_soldier_it_was_given_however_near_the_hero_is() -> void:
+	var world: World = autofree(preload("res://test/bare_world.gd").new())
+	var hero: Player = autofree(preload("res://test/bare_hero.gd").new())
+	hero.position = Vector2(10, 0)
+	world.player = hero
+	var foe: Enemy = autofree(Enemy.new())
+	foe.world = world
+	var soldier: Soldier = autofree(Soldier.new())
+	soldier.position = Vector2(80, 0)
+	foe.quarry = soldier
+	assert_eq(foe.attack.aim(Vector2(10, 0)), Vector2(80, 0))
+	foe.quarry = null
+	assert_eq(foe.attack.aim(Vector2(10, 0)), Vector2(10, 0), "the hero's again")

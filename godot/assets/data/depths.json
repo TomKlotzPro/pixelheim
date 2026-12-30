@@ -132,7 +132,14 @@
       },
       "entrance": {"x": 4, "y": 27},
       "floors": [
-        {"mapId": "shafts", "light": [0.38, 0.33, 0.37], "lift": 0, "find": "shafts_cheese", "down": {"x": 38, "y": 3, "arrive": {"x": 38, "y": 4}}},
+        {
+          "mapId": "shafts",
+          "light": [0.38, 0.33, 0.37],
+          "lift": 0,
+          "chasm": {"note": "Far below, somebody waves a lantern. You wave back. It seems only polite."},
+          "find": "shafts_cheese",
+          "down": {"x": 38, "y": 3, "arrive": {"x": 38, "y": 4}}
+        },
         {
           "mapId": "shafts_gallery",
           "lift": 1,
@@ -284,7 +291,14 @@
       },
       "entrance": {"x": 4, "y": 25},
       "floors": [
-        {"mapId": "icecave", "light": [0.31, 0.36, 0.5], "lift": 0, "find": "icecave_strongbox", "down": {"x": 38, "y": 2, "arrive": {"x": 38, "y": 3}}},
+        {
+          "mapId": "icecave",
+          "light": [0.31, 0.36, 0.5],
+          "lift": 0,
+          "find": "icecave_strongbox",
+          "down": {"x": 38, "y": 2, "arrive": {"x": 38, "y": 3}},
+          "fall": {"x": 30.4, "y": 23, "note": "A whole river, stopped on its way down. One salmon is still going up."}
+        },
         {
           "mapId": "icecave_lake",
           "lift": 1,

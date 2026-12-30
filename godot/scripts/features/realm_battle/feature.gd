@@ -5,8 +5,10 @@ extends Feature
 ## map; E on the captain asks whether to go in. The soldiers in the fight are
 ## Soldier's, its numbers and words battles.json's (Battles).
 
-## How near the hero stands to the captain for E to be his.
-const BESIDE := 24.0
+## How near the hero stands to the captain for E to be his: past the soldiers
+## round him, who fill the road.
+const BESIDE := 52.0
+const Fighting := preload("res://scripts/harness_steps/combat.gd")
 
 var battle: RealmBattle
 
@@ -21,6 +23,8 @@ func every_second(world: World) -> void:
 	var camp := Realm.waiting(GameState)
 	if not camp.is_empty() and camp["mapId"] == world.map.id and world.view != null and not world.player.dead and not Battles.of(camp["id"]).is_empty():
 		battle = RealmBattle.at(world, camp)
+		# Cleared lately or not, they are at home to it.
+		GameState.spoils.revive_pack(camp["spawn"])
 
 
 ## The captain, waiting or with his report told.
@@ -53,6 +57,9 @@ func step_battle(h: Harness) -> void:
 	every_second(world)
 	world.player.health.invulnerable = not h.flags.has("hurt")
 	battle.begin()
+	if h.flags.has("--roll"):
+		await _played(h)
+		return
 	var asked := String(h.flags.value("--battle-for", "150"))
 	var most := float(asked.trim_prefix("won:"))
 	var since := GameClock.played()
@@ -65,6 +72,41 @@ func step_battle(h: Harness) -> void:
 		_drive(world, _nearest(world))
 		await h.get_tree().physics_frame
 	world.player.scripted_dir = Vector2.ZERO
+
+
+## `--roll`, `--reads`, `skilled` and `--drink`, as a fight in the wild takes
+## them: a player's own fight, and in the log what it cost, for a balance pass.
+func _played(h: Harness) -> void:
+	var hero := h.world.player
+	var fighter := Fighting.new()
+	fighter.h = h
+	fighter.world = h.world
+	fighter.flags = h.flags
+	fighter.report = h.report
+	fighter.guide = battle.captain
+	fighter.drinks_under = 3
+	var most := int(GameState.hero.stats["maxHp"])
+	var potions := GameState.upkeep.potions_left()
+	var least := [most]
+	var falls := func(hp: int, _most: int) -> void: least[0] = mini(least[0], hp)
+	GameState.hp_changed.connect(falls)
+	var since := GameClock.played()
+	# A door taken in the heat of it ends it (every_second).
+	var how := "left"
+	while is_instance_valid(battle) and GameClock.played() < since + 240.0:
+		if hero.dead or battle.doing != RealmBattle.FIGHTING:
+			how = "FELL" if hero.dead else "won"
+			break
+		await fighter.fight_rolling(battle.foes, float(h.flags.value("--roll")))
+		await h.get_tree().physics_frame
+	GameState.hp_changed.disconnect(falls)
+	if not is_instance_valid(battle):
+		print("[battle] ", how, " ", h.world.map.id)
+		return
+	print("[battle] %s %s %d dice %s: %s %.0fs least %d%% left %d%% drank %d soldiers %d%% sat %d ran %d wave %d" % [
+		battle.entry["id"], GameState.hero.role_id, GameState.hero.level, h.flags.value("--dice", "0"), how, GameClock.played() - since,
+		100 * least[0] / most, 100 * GameState.hero.hp / most, potions - GameState.upkeep.potions_left(), roundi(100.0 * battle.company().reduce(func(all: int, one: Soldier) -> int: return all + one.dealt, 0) / battle.health),
+		battle.company().reduce(func(all: int, one: Soldier) -> int: return all + one.falls, 0), battle.ran, battle.wave])
 
 
 ## The hero toward `foe`, and at it once there; standing when there is none.

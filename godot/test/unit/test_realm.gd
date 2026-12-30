@@ -78,3 +78,16 @@ func test_the_realm_is_in_the_save_and_an_old_save_has_none() -> void:
 	assert_true(MainQuest.holds({"kind": "freed", "campId": "goblins"}, after.progression, after.settlement))
 	assert_true(MainQuest.holds({"kind": "joined", "placeId": "saltmere"}, after.progression, after.settlement))
 	after.free()
+
+
+func test_a_promise_is_paid_once_with_the_last_coin() -> void:
+	Realm.join("saltmere", false, state)
+	var cost := int(Realm.place("saltmere")["promise"]["cost"])
+	state.pack.gold = cost - 1
+	assert_eq(Realm.keep("saltmere", state), "", "one coin short")
+	assert_true(Realm.owed("saltmere", state.settlement))
+	state.pack.gold = cost
+	assert_ne(Realm.keep("saltmere", state), "")
+	state.pack.gold = cost
+	assert_eq(Realm.keep("saltmere", state), "", "kept already")
+	assert_eq(state.pack.gold, cost)

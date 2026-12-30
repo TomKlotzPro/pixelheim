@@ -49,6 +49,42 @@ func test_a_stall_more_with_each_age_and_each_one_stands() -> void:
 			assert_true(map.is_walkable(cell) and not blocked.has(cell), "age %d: %s stands on open ground" % [age, keeper["id"]])
 
 
+## Each place that joined has its turn on the lane's verge, two a market, on
+## open ground with everything the village can have laid out.
+func test_the_places_that_joined_take_turns() -> void:
+	var settlement := SettlementState.new()
+	settlement.town_tier = Town.MAX_TIER
+	assert_eq(MarketDay.guests(settlement, 6), [], "nobody before a place joins")
+	var town: Dictionary = TownYards._town(Town.MAX_TIER)
+	var map: MapData = town["map"]
+	var wishes := TownYards.wishes_through(Town.MAX_TIER)
+	for work: Dictionary in Town.royal()["works"]:
+		wishes.append(work["id"])
+	wishes.append("country")
+	settlement.realm["joined"] = {}
+	for place: Dictionary in Realm.places():
+		settlement.realm["joined"][place["id"]] = {"day": 1}
+		var came := {}
+		for day in range(6, 7 * 12, 7):
+			var guests := MarketDay.guests(settlement, day)
+			assert_eq(guests.size(), mini(2, Realm.joined(settlement).size()))
+			for guest: Dictionary in guests:
+				came[guest["id"]] = true
+		assert_eq(came.size(), Realm.joined(settlement).size(), "each has its turn, %d joined" % came.size())
+	for day in range(6, 7 * 6, 7):
+		var guests := MarketDay.guest_pieces(settlement, day)
+		var laid: Array = Hamlet.plan(map, town["kept"], Yards.plan(map, Town.MAX_TIER, true, wishes) + guests)["pieces"]
+		var blocked := {}
+		for piece: Dictionary in laid:
+			for cell: Vector2i in piece["cells"] if piece["kind"] == "stand" else []:
+				blocked[cell] = true
+		for guest: Dictionary in guests:
+			assert_true(laid.any(func(piece: Dictionary) -> bool: return piece["cell"] == guest["cell"] and piece.get("art", "") == guest["art"]), "%s stands on day %d" % [guest["art"], day])
+		for keeper: Dictionary in MarketDay.guest_keepers(settlement, day):
+			var cell := Vector2i(int(keeper["x"]), int(keeper["y"]))
+			assert_true(map.is_walkable(cell) and not blocked.has(cell), "%s stands on open ground" % keeper["id"])
+
+
 func test_no_stall_on_another_day() -> void:
 	var plain := Yards.plan(TownYards._town(4)["map"], 4)
 	assert_false(plain.any(func(piece: Dictionary) -> bool: return piece.get("market", false)))
@@ -184,3 +220,23 @@ func _state(age: int) -> GameStateScript:
 	state.settlement.town_tier = age
 	state.progression.prologue = Prologue.DONE
 	return state
+
+
+## The crown's carpet, the country's flags and its table stand where the stalls
+## would: the market waits for another day.
+func test_no_market_round_a_crown_nor_a_countrys_birth() -> void:
+	var state := _state(Town.MAX_TIER)
+	var open := func(day: int) -> bool: return MarketDay.open(state.progression, state.settlement, day)
+	state.settlement.house.merge({"owned": true, "tier": Crowning.CASTLE}, true)
+	state.progression.story_seen.append(Crowning.NIGHT)
+	assert_true(Crowning.due(state.settlement, state.progression.story_seen))
+	assert_false(open.call(6), "the crown waits on the square")
+	state.progression.story_seen.append(Crowning.CROWNED)
+	assert_true(open.call(6), "crowned, the stalls go up")
+	for place: Dictionary in Realm.places():
+		state.settlement.realm.get_or_add("joined", {})[place["id"]] = {"day": 6, "kept": true}
+	assert_true(open.call(6), "the fifth joined this morning")
+	assert_false(open.call(13), "the country waits to be born")
+	state.settlement.realm["country"] = {"name": "postmark", "cloth": "red", "device": "crown", "day": 13}
+	assert_false(open.call(13), "and has its supper there")
+	assert_true(open.call(20))

@@ -42,7 +42,8 @@
         "court:wardrobe:stays": "There's a wardrobe by my shrine. I've hung my shawl in it. Fifty years I've wanted somewhere to hang that shawl.",
         "court:mother:tea": "I had tea with Serra's mother. She has told me to sit up straight. Me. I've not enjoyed myself so much in years.",
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
-        "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
+        "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it.",
+        "freed": "One more road nobody has to be afraid of. I remember when there weren't any."
       },
       "smiles": [
         "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
@@ -260,7 +261,8 @@
         "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
         "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle.",
-        "joined:greyhold": "Greyhold's joined us. I asked what they eat up there. Standing up, they said. I'd to sit down."
+        "joined:greyhold": "Greyhold's joined us. I asked what they eat up there. Standing up, they said. I'd to sit down.",
+        "freed": "I'd have gone with them. I had my coat on. Then somebody mentioned cheese."
       },
       "linesWhen": [
         {
@@ -344,7 +346,8 @@
         "house:improved": "{improvement}! I told you it would fit. I measured by eye. Don't ask which eye.",
         "grudge": "You got your gold back off {name}, and more! It must be heavy. Put it down. Here, say. On the counter.",
         "catch": "{catch}, {size}! I'd have paid you by the inch. ...I'd have done the measuring, mind.",
-        "lantern": "Every lamp on the Reach, lit by a dragon, free of charge. FREE. I had to sit down."
+        "lantern": "Every lamp on the Reach, lit by a dragon, free of charge. FREE. I had to sit down.",
+        "freed": "Do you know what comes down a free road? Customers. And Barker Jory. You can't have everything."
       },
       "skyLines": {
         "rain": "Rain! Nobody hurries away from a counter in the rain. Browse. Drip. Take your time.",
@@ -532,7 +535,8 @@
         "festival": "You won the ring toss! Jory came by. He had the small stew and a long think.",
         "choice:brann_goblin:hire": "A goblin at Blackiron, with a job and a hat! Good. Everyone does better with a hat.",
         "lantern": "Every lamp on the Reach at once! Nobody went to bed. I sold no beds at all and I've never been so glad.",
-        "joined:saltmere": "Saltmere's ours now! There's fish pie on the board. There always was. Now it's official."
+        "joined:saltmere": "Saltmere's ours now! There's fish pie on the board. There always was. Now it's official.",
+        "freed": "The company came in for supper. There's no soup left. I'm not sure about the spoons."
       },
       "skyLines": {
         "rain": "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In that order.",
@@ -595,7 +599,8 @@
         "court:tax:cheese": "The treasury's coming along. It smells, but it's coming along.",
         "royal:royal_road": "I gave the first stone a speech. It listened to the end. You don't get that every day.",
         "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told.",
-        "joined:blackiron": "Blackiron's joined us! I shook hands with all forty of them. It hasn't come off."
+        "joined:blackiron": "Blackiron's joined us! I shook hands with all forty of them. It hasn't come off.",
+        "freed": "A free road, Majesty! I've ordered a sign for it. It says \"Road\"."
       },
       "minTownTier": 0,
       "ashesLines": [
@@ -631,6 +636,8 @@
         "A village that pays its own way - the mayor talks about you, you know."
       ],
       "deedLines": {
+        "court:robe:mantle": "I've seen the hem. I said nothing. I'm saying nothing now.",
+        "court:robe:gown": "You forgot. (She's looking at the hem.) I've cut a third.",
         "wish:wish_mira_dye": "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours.",
         "wayside:bard_rhyme": "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either.",
         "outfit": "The whole {set}, every piece, and it fits! I'd take the hem up a finger. Don't tell whoever made it.",
@@ -807,6 +814,8 @@
         "night": "I'm not up late. I'm on guard. If the goose comes at night, somebody has to shout."
       },
       "deedLines": {
+        "court:robe:mantle": "Is it warm? Is it heavy? Can I hide under it? Can the GOOSE hide under it?",
+        "court:robe:gown": "It's so long you could be standing on a box and nobody would know. Are you? Standing on a box?",
         "court:goose:ban": "I painted the sign. The goose looked at it. Then it ate the brush.",
         "guard:twins": "I can tell them apart! That one's Odd. ...No. That one.",
         "royal:royal_walls": "Your crown's on every flag now! So if you lose it, we've got spares.",
@@ -827,7 +836,8 @@
         "lantern": "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED.",
         "settler": "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come.",
         "wish": "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to.",
-        "joined:frostgate": "The Frostgate's ours! Does that mean the snow's ours? Can we have some down here?"
+        "joined:frostgate": "The Frostgate's ours! Does that mean the snow's ours? Can we have some down here?",
+        "freed": "Did you win? Did they run? Did anybody fall in anything?"
       }
     },
     {
@@ -1404,7 +1414,8 @@
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:twins"},
       "minTownTier": 4,
-      "lines": ["Halt! Who goes...", "My brother says the other half."]
+      "lines": ["Halt! Who goes...", "My brother says the other half."],
+      "deedLines": {"freed": "Did you hear the report? I wrote half of it."}
     },
     {
       "id": "guard_even",
@@ -1416,7 +1427,8 @@
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:twins"},
       "minTownTier": 4,
-      "lines": ["...there? Oh. Good morning, Majesty.", "I never get to start one."]
+      "lines": ["...there? Oh. Good morning, Majesty.", "I never get to start one."],
+      "deedLines": {"freed": "I wrote the other half. It's the half with the full stops."}
     },
     {
       "id": "guard_nan",
@@ -1428,7 +1440,8 @@
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:nan"},
       "minTownTier": 4,
-      "lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight, Majesty. There. That's a crown."]
+      "lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight, Majesty. There. That's a crown."],
+      "deedLines": {"freed": "I count the company out and I count it back in. Last time there was one too many. He's a baker. He likes the walk."}
     },
     {
       "id": "guard_john",
@@ -1449,7 +1462,8 @@
             "They said: hold the gate. (He lifts it a little.) I'm holding it."
           ]
         }
-      ]
+      ],
+      "deedLines": {"freed": "They let me fold the tents. I folded one goblin by mistake. He was very nice about it."}
     },
     {
       "id": "guard_wick",
@@ -1462,7 +1476,8 @@
       "when": {"kind": "seen", "sceneId": "guard:wick"},
       "minTownTier": 4,
       "lines": ["Midnight, and all's well! ...Nearly midnight. Nearly well.", "Grandfather was fifty years late for the watch. I'm only ever late by a night."],
-      "hours": [19.5, 6]
+      "hours": [19.5, 6],
+      "deedLines": {"freed": "They say there's nothing left out there to be afraid of. I've made a list, to be sure."}
     },
     {
       "id": "recruit_spear",
@@ -1488,7 +1503,8 @@
           "lines": ["The captain says I'll be dangerous one day. He didn't say who to.", "It's my turn for the helmet. I can't see a thing."]
         }
       ],
-      "hours": [7, 19]
+      "hours": [7, 19],
+      "deedLines": {"freed": "They've promised I can go next time. They've promised it every time, but this time they looked at me."}
     },
     {
       "id": "recruit_shield",
@@ -1505,7 +1521,8 @@
         "I've hit this dummy so often that I say good morning to it first.",
         "My mother wanted a baker. I still get up at five."
       ],
-      "hours": [7, 19]
+      "hours": [7, 19],
+      "deedLines": {"freed": "The company borrowed my shield. It's seen more of the world than I have."}
     },
     {
       "id": "recruit_bow",
@@ -1522,7 +1539,8 @@
         "The sheep came to watch, the first day. They've kept to the far side since.",
         "My turn for the helmet is Thursday. Till then I'm to keep my head down."
       ],
-      "hours": [7, 19]
+      "hours": [7, 19],
+      "deedLines": {"freed": "I waved them off. Somebody had to. I'm told it was very good waving."}
     }
   ],
   "recruits": [
@@ -1929,6 +1947,12 @@
     "wish": [
       "Have you seen {wish}? Up overnight. I heard hammering and thought it was the goose.",
       "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. It'll be a big one."
+    ],
+    "freed": [
+      "The company marched past my door, all in step. Well. All in the same direction.",
+      "So that camp's gone! I might travel, now. ...I might think about travelling.",
+      "My cousin went the long way round that camp for ten years. He's a bit put out. He'd grown to like the view.",
+      "Your soldiers came back singing. They left singing too, but this time they all knew the words."
     ]
   },
   "festivalBarker": {

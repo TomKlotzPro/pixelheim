@@ -13,6 +13,8 @@ func before_each() -> void:
 	state.settlement.house.merge({"owned": true, "tier": Crowning.CASTLE}, true)
 	state.settlement.town_tier = Town.MAX_TIER
 	Crowning.crown(state, "king")
+	# Mira has been: test_mira_is_first_and_her_mantle_is_worn.
+	state.mark_seen(Court.key("robe", "mantle"))
 	_at(3, 8)
 
 
@@ -72,14 +74,28 @@ func test_an_answer_is_kept_and_seen() -> void:
 	Court.rule(state, "taster", "all")
 	var after := GameStateScript.new()
 	after.apply(SaveCodec.normalize(state.to_dict()))
-	assert_eq(Court.rulings(after.progression.story_seen), ["court:taster:all"] as Array[String])
+	assert_eq(Court.rulings(after.progression.story_seen), ["court:robe:mantle", "court:taster:all"] as Array[String])
 	assert_eq(Court.waiting(after), {}, "nor is a second one heard that morning, loaded again")
 	after.free()
 	var laid := Yards.RULINGS.map(func(piece: Dictionary) -> String: return piece["ruling"])
 	for ruling: String in Court.answers():
-		assert_true(Court.answers()[ruling]["option"].has("post") or ruling in laid or not Realm.place(ruling.get_slice(":", 1)).is_empty(), "%s is seen" % ruling)
+		var option: Dictionary = Court.answers()[ruling]["option"]
+		assert_true(option.has("post") or option.has("gives") or ruling in laid or not Realm.place(ruling.get_slice(":", 1)).is_empty(), "%s is seen" % ruling)
 	for ruling: String in laid:
 		assert_true(Court.answers().has(ruling), "%s is an answer" % ruling)
+
+
+func test_mira_is_first_and_her_mantle_is_worn() -> void:
+	state.progression.story_seen.erase(Court.key("robe", "mantle"))
+	var hearing := Court.waiting(state)
+	assert_eq(hearing["npc"], "settler_mira")
+	for option: Dictionary in hearing["options"]:
+		Court.rule(state, "robe", option["id"])
+		var after := GameStateScript.new()
+		after.apply(SaveCodec.normalize(state.to_dict()))
+		assert_eq(after.upkeep.hero_clad()["body"], option["gives"], "on them, and once loaded again")
+		assert_true(ResourceLoader.exists("res://assets/world/hero/body_%s.png" % option["gives"]), "drawn")
+		after.free()
 
 
 func test_who_is_at_court_is_not_in_the_village() -> void:
@@ -110,6 +126,23 @@ func test_they_stand_on_open_ground() -> void:
 			places.append(Court.answers()[ruling]["option"]["post"])
 	for at: Dictionary in places:
 		assert_true(map.is_walkable(Vector2i(int(at["x"]), int(at["y"]))), str(at))
+
+
+## Mira's mantle is put on them there: the figure on the throne is dressed anew.
+func test_who_sits_is_dressed_in_what_they_are_given() -> void:
+	GameState.new_game("Robin", "warrior")
+	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
+	hero.drawing.raise_figure()
+	var seat := ThroneSeat.new()
+	seat.hero = hero
+	add_child_autofree(seat)
+	var before := seat._halves[0].texture
+	Court.rule(GameState, "robe", "gown")
+	hero.drawing.dress()
+	assert_false(hero.drawing._shadow.visible, "who waits unseen before the throne casts none")
+	assert_not_same(seat._halves[0].texture, before)
+	assert_same(seat._halves[0].texture, HeroArt.texture(GameState.upkeep.hero_clad()))
+	GameState.new_game("Robin", "warrior")
 
 
 ## Sat down while still turning to the throne, drawn a moment on the way

@@ -45,8 +45,12 @@ func destination_cell() -> Vector2i:
 	return Waypoints.cell(painting.destination) + painting.at_of(painting.destination["mapId"])
 
 
-## Where the hero stands on the page (when it's theirs).
+## Where the hero stands on the page (when it's theirs): from a room, at its
+## door.
 func hero_cell() -> Vector2i:
+	var out := Atlas.outside(painting.world.map)
+	if not out.is_empty():
+		return Vector2i(int(out["x"]), int(out["y"])) + painting.at_of(out["mapId"])
 	return painting.world.player_cell + painting.at_of(painting.world.map.id)
 
 
@@ -122,6 +126,23 @@ func shut_gates() -> Array[Dictionary]:
 	return out
 
 
+# --- The crown's ---------------------------------------------------------------
+
+## The camps the crown keeps on the page's maps (Realm), each where its
+## standard stands.
+func camps() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for sheet: Dictionary in painting.on_page():
+		for entry: Dictionary in Realm.kept_on(sheet["id"], GameState.settlement):
+			out.append(Vector2i(int(entry["post"][0]["x"]), int(entry["post"][0]["y"])) + sheet["at"])
+	return out
+
+
+## The post roads its camps have made safe, where the Ashenreach is drawn.
+func safe_roads() -> Array[String]:
+	return Routes.places().filter(func(place: String) -> bool: return painting.holds(Routes.MAP) and Realm.road_safe(place, GameState.settlement))
+
+
 # --- The post ------------------------------------------------------------------
 
 ## The post roads drawn on this page: the routes that have carried anything,
@@ -147,7 +168,7 @@ func post_cells() -> Array[Vector2i]:
 
 
 func _person_cell(npc_id: String) -> Vector2i:
-	if painting.home:
+	if painting.sees_folk():
 		for villager: Npc in painting.world.get_tree().get_nodes_in_group("npcs"):
 			if not villager.away and String(villager.data.get("id", "")) == npc_id:
 				return Vector2i((villager.position / 16.0).floor()) + painting.at_of(painting.world.map.id)
@@ -160,7 +181,7 @@ func _person_cell(npc_id: String) -> Vector2i:
 	var ids: Array = painting.on_page().map(func(sheet: Dictionary) -> String: return sheet["id"])
 	if not ids.any(func(id: String) -> bool: return Catalog.place_name(id) == Catalog.place_name(to)):
 		return Bearing.NOWHERE
-	var exit := Atlas.way_off(ids, painting.world.map.id if painting.home and painting.holds(painting.world.map.id) else String(ids[0]), to)
+	var exit := Atlas.way_off(ids, painting.world.map.id if painting.sees_folk() else String(ids[0]), to)
 	return exit["cell"] + painting.at_of(exit["map"]) if not exit.is_empty() else Bearing.NOWHERE
 
 
@@ -209,7 +230,7 @@ func _lead(which: String) -> Dictionary:
 func _cell_of(lead: Dictionary) -> Vector2i:
 	if lead.is_empty():
 		return Bearing.NOWHERE
-	if painting.home and String(lead["who"]) != "":
+	if painting.sees_folk() and String(lead["who"]) != "":
 		for villager: Npc in painting.world.get_tree().get_nodes_in_group("npcs"):
 			if not villager.away and String(villager.data.get("id", "")) == lead["who"]:
 				return Vector2i((villager.position / 16.0).floor()) + painting.at_of(painting.world.map.id)

@@ -69,12 +69,13 @@ func pick() -> void:
 
 
 ## Where the chase goes: who it fights, or the wagon when that is nearer
-## than the hero.
+## than the hero; one of the crown's soldiers, however near the hero is: who
+## fights whom there is RealmBattle's to say.
 func aim(to_player: Vector2) -> Vector2:
 	_at_quarry = false
 	if foe.hunts_wagon():
 		var to_wagon := foe.quarry.global_position - foe.global_position
-		if to_wagon.length() < to_player.length():
+		if foe.quarry is Companion or to_wagon.length() < to_player.length():
 			_at_quarry = true
 			return to_wagon
 		return to_player
@@ -83,25 +84,31 @@ func aim(to_player: Vector2) -> Vector2:
 
 ## The bite's tell: it crouches to spring, its outline heating, with a blip,
 ## leaning back away from its mark so it reads at a glance; under clear
-## warnings a band on the ground shows where it will land.
+## warnings a band on the ground shows where it will land. One meant for a
+## soldier of the crown's is his to mind: in a battle, what glows and is heard
+## is for the hero.
 func tell_bite(toward: Vector2) -> void:
 	tell_left = float(Packs.rules()["biteTellSeconds"])
 	draw_back()
 	var rest := foe.sprite.scale
 	var at := foe.sprite.position
 	var back := -toward.normalized() * LEAN_BACK
+	var for_hero := not (_at_quarry and foe.quarry is Companion)
+	var heats := Juice.heats(foe.sprite) if for_hero else func(_much: float) -> void: pass
 	var tell := foe.sprite.create_tween().set_parallel()
 	_tell_tween = tell
-	tell.tween_method(Juice.heats(foe.sprite), 0.0, 0.6, tell_left * 0.6)
+	tell.tween_method(heats, 0.0, 0.6, tell_left * 0.6)
 	tell.tween_property(foe.sprite, "scale", rest * Vector2(1.12, 0.88), tell_left * 0.6)
 	tell.tween_property(foe.sprite, "position", at + back, tell_left * 0.6).set_ease(Tween.EASE_OUT)
 	tell.tween_property(foe.sprite, "skew", LEAN_SKEW * signf(back.x), tell_left * 0.6)
-	tell.chain().tween_method(Juice.heats(foe.sprite), 0.6, 1.0, tell_left * 0.4)
+	tell.chain().tween_method(heats, 0.6, 1.0, tell_left * 0.4)
 	tell.tween_property(foe.sprite, "scale", rest, tell_left * 0.4)
 	# The spring: forward again, fast.
 	tell.tween_property(foe.sprite, "position", at, tell_left * 0.4).set_ease(Tween.EASE_IN)
 	tell.tween_property(foe.sprite, "skew", 0.0, tell_left * 0.4)
-	tell.chain().tween_callback(Juice.heats(foe.sprite).bind(0.0))
+	tell.chain().tween_callback(heats.bind(0.0))
+	if not for_hero:
+		return
 	Sound.play("tell")
 	if GameState.settings.clear_warnings:
 		var hero := Rect2(target().global_position + Foes.HERO.position, Foes.HERO.size)

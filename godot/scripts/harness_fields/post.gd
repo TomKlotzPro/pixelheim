@@ -45,8 +45,11 @@ func field_mapped() -> String:
 	var screen := _map_screen()
 	if screen == null:
 		return ""
-	var roads: Array[String] = screen.painting.places.mapped()
-	return ",".join(roads) if not roads.is_empty() else "none"
+	var painting: MapPainting = screen.painting
+	var roads := painting.places.mapped()
+	# The crown's: its camps on the page, the roads they made safe, the country named across it.
+	var crowned := "" if GameState.settlement.realm.is_empty() else ";camps:%d;safe:%d;%s" % [painting.places.camps().size(), painting.safe.size(), painting.country.called.replace(" ", ".")]
+	return (",".join(roads) if not roads.is_empty() else "none") + crowned
 
 
 func field_post() -> String:

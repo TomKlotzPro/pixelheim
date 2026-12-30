@@ -3,7 +3,7 @@
 A garment stands empty and faces us, the light from its upper left, in the colours the hero wears it in (hero.py's
 wardrobe). Plate is told by hard facets, mail by its rows, leather by soft folds and stitches, silk by long bright folds.
 """
-from kit import C
+from kit import C, move, np, poly
 
 SMALL, LARGE = {}, {}
 
@@ -845,3 +845,72 @@ worn('snowball_tuft', '''
 .......543..4..332........
 .......4....4....3........
 ''', 'frostfur', f=('plaster', 5), H=('red', 3), R=('red', 2), r=('red', 1), x=('red', 0))
+
+
+# The crown's mantle, in its two cuts: winter fur with its black tails, red cloth to the heels, a gold hem, and what it opens on.
+ROYAL = dict(k=('soot', 1), h=('gilt', 4), g=('gilt', 3), n=('gilt', 2), B=('blue', 2), A=('blue', 1), D=('blue', 0))
+
+worn('royal_mantle', '''
+....fd00de....
+..fffd00deee..
+.3ffff00eeed2.
+332kfffeeek211
+3322kffeek2211
+32222khgk21111
+3222gBBAAg2111
+3322ghhnng2211
+3322gBBAAg2211
+3322gggnng2211
+3222g0000g2111
+3222g0000g2111
+hhggg0000gnnnn
+''', 'red', 'plaster', **ROYAL)
+
+worn('royal_gown', '''
+....fd00de....
+..fffd00deee..
+.3ffff00eeed2.
+332kfffeeek211
+3322kffeek2211
+32222khgk21111
+3222gBBAAg2111
+332gghhnnng211
+322gBBgADDg211
+322gBBgADDg211
+32gBBBgAADDg11
+32gBBBgAADDg11
+hggggggnnnnnnn
+''', 'red', 'plaster', **ROYAL)
+
+
+def royal(gown):
+    """The same, large."""
+    def draw(c):
+        area = lambda *pts: poly(c.h, c.w, pts)
+        c.fill(area((8, 4), (19, 4), (19, 25), (8, 25)), 'red', 0)
+        under = area((10, 8), (17, 8), (17, 13), (20, 26), (7, 26), (10, 13)) if gown else area((10, 8), (17, 8), (18, 22), (9, 22))
+        x = np.arange(c.w)
+        c.fill(under, 'blue', np.where(x < 12, 2, np.where(x < 16, 1, 0)))
+        c.fill(under & (x > 12) & (x < 15), 'gilt', np.where(x < 14, 4, 2))
+        c.fill(under & ~move(under, 0, -2), 'gilt', np.where(x < 13, 4, 2))
+        c.rect(10, 17, 17, 18, C('gilt', 3))
+        c.rect(10, 18, 17, 18, C('gilt', 1))
+        for pts, side in (((8, 3), (11, 8), (8 if gown else 9, 26), (1, 26), (2, 9), (4, 5)), 1), (((19, 3), (16, 8), (19 if gown else 18, 26), (26, 26), (25, 9), (23, 5)), -1):
+            m = area(*pts)
+            c.fill(m, 'red', (2 if side > 0 else 1) + (m & ~move(m, 1, 0)))
+            for x0, x1, tone in ((5, 4, 1), (7, 6, 3)) if side > 0 else ((22, 23, 0), (20, 21, 2)):
+                c.line(x0, 11, x1, 24, C('red', tone))
+            c.fill(m & ~move(m, -side, 0) & (np.arange(c.h)[:, None] > 11), 'gilt', 3 if side > 0 else 2)
+            low = m & ~move(m, 0, -2)
+            c.fill(low, 'gilt', np.where(x < 5, 4, 3) - (low & ~move(m, 0, -1)) - (side < 0))
+        fur = area((9, 1), (18, 1), (22, 4), (22, 8), (17, 13), (14, 14), (13, 14), (10, 13), (5, 8), (5, 4)) & ~area((11, 1), (16, 1), (15, 5), (14, 8), (13, 8), (12, 5))
+        c.fill(fur, 'plaster', np.where(x < 14, 5, 4) - (fur & ~move(fur, -1, -1)))
+        for a, b in ((8, 4), (7, 7), (10, 9), (19, 4), (19, 7), (16, 10)):  # the lie of the hair
+            c.line(a, b, a + (1 if a < 13 else -1), b + 1, C('plaster', 3))
+        for a, b in ((5, 8), (7, 10), (10, 13), (17, 13), (20, 10), (22, 8)):
+            c.line(a, b, a, b + 2, C('soot', 1))
+        c.map(12, 11, ['.hg.', 'hRrn', 'gRrn', '.nn.'], {'h': C('gilt', 4), 'g': C('gilt', 3), 'n': C('gilt', 1), 'R': C('red', 3), 'r': C('red', 2)})
+    return draw
+
+
+LARGE.update(royal_mantle=royal(False), royal_gown=royal(True))

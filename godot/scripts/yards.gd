@@ -388,7 +388,7 @@ static func _standing() -> Dictionary:
 	for at: Dictionary in Town.festival("stalls") + [Town.festival("handcart")]:
 		spots.append(Vector2i(int(at["x"]) + 1, int(at["y"])))
 	# Market day's keepers by their stalls (PIX-619).
-	for stall: Dictionary in MarketDay.STALLS:
+	for stall: Dictionary in MarketDay.STALLS + MarketDay.GUESTS:
 		spots.append(stall["keeper"])
 	spots.append_array(Evenings.town_cells())
 	for cell: Vector2i in spots:

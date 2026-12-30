@@ -9,6 +9,8 @@
 # camp, its rail through them; and one nose to the rocks that shut the nook in
 # the north-west (n), where the brakeman's chest is: sent away first, it comes
 # back with the run-up to break through.
+# Between the cart hall and the old working the line crossed a chasm (o), on a
+# chain bridge that still stands (features/deep_halls).
 id shafts
 style cave
 spawn 4 27
@@ -24,6 +26,7 @@ key r track shafts
 key W cart shafts
 key R rubble shafts
 key n floor -
+key o chasm -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -38,13 +41,13 @@ XnnrXXXXXXXXXXXXXXX...XXXXXXXXX..............XXX
 XnnrXXXXXXXXXXXXXXX...XLXXXXXXXX.............XXX
 XnnrXXXLXXXXXXXXXX.......XXXXXXXk............XXX
 XnnRXX...XXXXXXXk.........XXXXXX.........XXXXXXX
-XXXW.....XXXXXXX...........XXXXXXXXX....XXXXXXXX
-XXXr......XLXLX............XXXXXXXXX..XXXXXXXXXX
-XXXr........................XXXXXXXX..XXXXXXXXXX
-XXXr........................XXXXXXXX..XXXXXXXXXX
-XXXr..........X.............XXXXXXXX..XXXXXXXXXX
-XXXr..k....XXXXX...........XXLXXXXXX...XXXXXXXXX
-XXXr.....XXXXXXXXXXXXXXXXXXX....XLXX..XXXXXXXXXX
+XXXW.....XXXXXXX...........XXXXXooo.....oXXXXXXX
+XXXr......XLXLX............XXXoooooo..oooooooXXX
+XXXr........................XXoooooo..ooooooooXX
+XXXr........................XXoooooo..ooooooooXX
+XXXr..........X.............XXXXXXXo..ooooooooXX
+XXXr..k....XXXXX...........XXLXXXXX....XXooooXXX
+XXXr.....XXXXXXXXXXXXXXXXXXX....XLXX...XXXXXXXXX
 XXXr....XXXXXXXXXXXXXXXXXXXX.......X....XXXXXXXX
 XXXXX...XXXXXXXXXXXXXXXXXXXX.............bXLXXXX
 XXXXX...XXXXXXXXXXXXXXXXXXXXXXX..............XXX

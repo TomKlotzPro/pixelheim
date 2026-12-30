@@ -1,5 +1,5 @@
 class_name CompanionTalk
-extends PanelContainer
+extends HeadPlate
 ## areas: story screen
 ## What Bram says on the way: a line at a time on a small plate over his
 ## head, each once a hero (Company.line), never in a fight or while a mark
@@ -13,17 +13,11 @@ const BETWEEN_S := 16.0
 ## before he talks of leaning.
 const CALM_S := 2.5
 const STILL_S := 10.0
-## The plate's widest, and how far over his head its foot stands.
-const WIDE := 300.0
-const OVER := 8.0
 ## The kinds of foe he has a word on, by what their id holds.
 const FOES := ["wolf", "goblin", "skeleton", "golem"]
 
-var world: World
 var who: Companion
 var saying := ""
-var _words: Label
-var _left := 0.0
 var _half := 0.0
 var _quiet := FIRST_S
 var _map := ""
@@ -35,12 +29,7 @@ var _hunted := 0
 
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", UiStyle.plate(10))
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_words = UiStyle.plate_text("")
-	_words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(_words)
-	visible = false
+	super()
 	_slipped = world.player.health.slipped
 	_hunted = GameState.progression.hunted.size()
 	GameState.monster_slain.connect(func(kind: String) -> void: _felled = kind)
@@ -99,18 +88,8 @@ func now() -> Dictionary:
 
 func say(id: String, line: String) -> void:
 	saying = id
-	_left = UiStyle.reading_seconds(line)
+	put(line, who.figure())
 	_half = _left / 2.0
-	UiStyle.sized(_words, UiStyle.reading(16))
-	_words.text = line
-	var wide := _words.get_theme_font("font").get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, _words.get_theme_font_size("font_size")).x
-	# As many lines as it needs, about as long as each other: no last word alone.
-	var most := WIDE * (1.4 if GameState.settings.large_text else 1.0)
-	var lines := ceilf(wide / (most * 0.9))
-	_words.custom_minimum_size.x = ceilf(wide) + 2.0 if lines <= 1.0 else minf(ceilf(wide / lines * 1.2), most)
-	reset_size()
-	visible = true
-	_place()
 
 
 func hush() -> void:
@@ -126,25 +105,12 @@ func _process(delta: float) -> void:
 		_quiet = BETWEEN_S / 2.0
 		hush()
 		return
-	_left -= delta
+	var over := run_out(delta)
 	# Half its time up is read: cut by a stair, it came again on the next floor.
 	if _left <= _half:
 		GameState.mark_seen(Company.SAID % saying)
-	if _left <= 0.0:
+	if over:
 		_quiet = BETWEEN_S
 		hush()
 		return
-	# Free to shrink: a wrapped label measures itself tall for a frame.
-	reset_size()
-	_place()
-
-
-## Over his head, or under his feet when the hero stands there; on the screen.
-func _place() -> void:
-	var him := world.hud.to_screen(who.figure())
-	var at := Vector2(him.get_center().x - size.x / 2.0, him.position.y - OVER - size.y)
-	if Rect2(at, size).intersects(world.hud.hero_on_screen()):
-		at.y = him.end.y + OVER
-	at.x = clampf(at.x, 8.0, 1272.0 - size.x)
-	at.y = clampf(at.y, 8.0, world.hud.dock.top() - size.y - 8.0)
-	position = at.round()
+	stand(who.figure())

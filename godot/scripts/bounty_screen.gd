@@ -119,7 +119,7 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 
 ## A named one as it stands in its lair, cut to what is drawn of it.
 static func own_picture(named_id: String) -> Texture2D:
-	var frames := Figures.frames(Figures.fighter(Hunts.fighter(named_id)))
+	var frames := Figures.still(Figures.fighter(Hunts.fighter(named_id)))
 	var cell := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
 	var picture := AtlasTexture.new()
 	picture.atlas = cell.atlas

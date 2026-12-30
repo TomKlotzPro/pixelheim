@@ -15,6 +15,8 @@ const FLY_S := 0.25
 const MOTH_S := 0.15
 ## The middle of the card, across.
 const CARD_MIDDLE := 317.0
+## Where the right-hand page begins, past the fold: no ribbon is glued before it.
+const FOLD := 214.0
 ## Words on a stamp's dark foot, and on the tab that is open.
 const LIT := Color("fff6df")
 
@@ -311,6 +313,54 @@ func show_tabs(tabs: Array[Dictionary]) -> void:
 		word(holder, m["word"], String(one["word"]), tone, chosen and Book.wide(String(one["word"]), int(m["word"]["size"]), true) <= room, lift)
 
 
+# ---- the ribbons -----------------------------------------------------------------------
+
+## Ribbons along the top of the right-hand page instead of its tabs, up to
+## its edge and the open one's red: `m` says how they lie, `names` what they
+## say, `pick` takes the one pressed. `signs` has a stamp to go after the
+## word of some of them, by their place. As large as leaves them all on the
+## page.
+func show_ribbons(m: Dictionary, names: Array, pick: Callable, signs := {}) -> void:
+	var on := sheet("tabs")
+	Layout.clear(on)
+	var px := int(m["size"]) + 1
+	var pad := float(m["pad"])
+	var after: Array[float] = []
+	var wide: Array[float] = []
+	var x := 0.0
+	while x < FOLD and px > 16:
+		px -= 1
+		x = float(m["right"])
+		after.clear()
+		wide.clear()
+		for at in names.size():
+			after.append(art(signs[at]).get_width() + float(m["gap"]) if signs.has(at) else 0.0)
+			wide.append(roundf(Book.wide(Text.t(names[at]), px, true) / Book.PX) + after[at] + 2.0 * pad)
+			x -= wide[at] + float(m["gap"])
+	for at in names.size():
+		var open := at == tab
+		var middle := float(m["middle_open" if open else "middle"])
+		var chip := Control.new()
+		chip.position = Vector2(x, 0) * Book.PX
+		chip.size = Vector2(wide[at], float(m["touch"])) * Book.PX
+		chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		chip.set_meta("chosen", open)  # What play.py's `focus` reads (PlayBridge.chosen).
+		chip.gui_input.connect(func(event: InputEvent) -> void:
+			var click := event as InputEventMouseButton
+			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+				get_viewport().set_input_as_handled()
+				pick.call(at)
+		)
+		on.add_child(chip)
+		var ribbon := "shared/ribbon_tab_open" if open else "shared/ribbon_tab"
+		chip.add_child(stretched(ribbon, Rect2(-1, float(m["top"]) - 1.0, wide[at] + 4.0, art(ribbon).get_size().y)))
+		chip.add_child(Book.line(Text.t(names[at]), Vector2((wide[at] - after[at]) / 2.0, middle), px, LIT if open else UiStyle.INK, open, "center"))
+		if signs.has(at):
+			var stamped := art(signs[at])
+			chip.add_child(Book.drawn(stamped, Vector2(wide[at] - pad - stamped.get_width(), roundf(middle - stamped.get_height() / 2.0))))
+		x += wide[at] + float(m["gap"])
+
+
 # ---- the list --------------------------------------------------------------------------
 
 ## The rows of `things` the page has room for, from `first`, which follows
@@ -348,6 +398,8 @@ func show_rows(things: Array[Dictionary], on_row: int) -> void:
 		on.add_child(piece("shared/scroll"))
 		var s: Dictionary = marks["scroll"]
 		on.add_child(stamp("shared/scroll_thumb", s["from"][0], lerpf(s["from"][1], s["to"][1], float(first) / (listed.size() - most))))
+		if last < listed.size() and m.has("more"):
+			on.add_child(stamp("shared/more", m["more"][0], m["more"][1]))
 
 
 ## A row's own words and marks on `row`, counted from its corner.

@@ -120,6 +120,23 @@ func test_a_shooter_in_a_lump_steps_round_the_hero_and_stays() -> void:
 	assert_eq(Packs.aside(gap, MapView.center(Vector2i(1, 3)), MapView.center(Vector2i(1, 7)), behind), Vector2.ZERO, "a lane one cell wide")
 
 
+## At the village's gate a hound's place round the hero fell in the gateway,
+## behind the arch: it bit from out of sight.
+func test_no_foe_takes_its_place_in_a_doorway() -> void:
+	var map := MapData.new()
+	map.size = Vector2i(9, 9)
+	for x in 9:
+		for y in 9:
+			map.grid[Vector2i(x, y)] = "grass"
+	for x in 9:
+		map.portals[Vector2i(x, 3)] = {"kind": "map", "mapId": "overworld"}
+	var hero := MapView.center(Vector2i(4, 4))
+	assert_false(Packs.stands_at(map, hero, hero + Vector2(0, -11)), "not in the way out behind them")
+	assert_true(Packs.stands_at(map, hero, hero + Vector2(0, 11)), "before them it may")
+	for spot in Packs.spread(map, hero, [hero + Vector2(0, -11), hero + Vector2(0, 34)] as Array[Vector2], BODY_AT):
+		assert_false(map.portals.has(Packs.cell_of(spot)), "nor does the ring put one there")
+
+
 ## PIX-455: Shadowstep crosses only ground the hero could walk, and never
 ## through a way out.
 func test_a_step_crosses_only_open_ground() -> void:

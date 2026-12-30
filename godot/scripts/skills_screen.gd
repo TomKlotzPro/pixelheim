@@ -483,7 +483,7 @@ static func pencilled(icon: Texture2D, state: String) -> Texture2D:
 	var key := [icon, state]
 	if _pencilled.has(key):
 		return _pencilled[key]
-	var from := icon.get_image()
+	var from := Ink.pixels(icon)
 	var art := Image.create(from.get_width(), from.get_height(), false, Image.FORMAT_RGBA8)
 	var whole := Rect2i(Vector2i.ZERO, from.get_size())
 	for y in from.get_height():
@@ -672,8 +672,9 @@ func _describe() -> void:
 	if not path:
 		from = marks["words"][1]
 		var kind := _kind_line(entry)
-		var line: Array = [name[0], marks["kind"][1], name[2], marks["kind"][3]]
-		card.add_child(Book.write(Book.ink(kind, Book.fitting(kind, line[2] * Book.PX, [18, 17, 16]), UiStyle.FADED), line))
+		# Clear of the frame, whose line the box ends on.
+		var line: Array = [name[0], marks["kind"][1], name[2] - 4.0, marks["kind"][3]]
+		card.add_child(Book.write(Book.ink(kind, Book.fitting(kind, line[2] * Book.PX, [18, 17, 16, 15]), UiStyle.FADED), line))
 	var room := Book.box([name[0], from, name[2], foot[1] + (0 if numbers != null else foot[3]) - from])
 	reader.position = room.position
 	reader.custom_minimum_size.x = room.size.x
@@ -713,10 +714,11 @@ func _picture(entry: Dictionary, path: bool) -> void:
 		card.add_child(Book.drawn(icon, Vector2(at[0] + _marks["icon"][0], at[1] + _marks["icon"][1])))
 
 
-## What a skill is and which bough it's on, by the skill that starts it.
+## What a skill is and which bough it's on, by the skill that starts it: an
+## upgrade's own words name that skill, and both ran into the card's frame.
 func _kind_line(entry: Dictionary) -> String:
 	var kind := _kind_label(entry["kind"])
-	if not entry.has("requires"):
+	if not entry.has("requires") or entry["kind"] == "upgrade":
 		return kind
 	return Text.t("%s, path of %s") % [kind, cells[Vector2i(int(entry["branch"]), 2)]["entry"]["name"]]
 

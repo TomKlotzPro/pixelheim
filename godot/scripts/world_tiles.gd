@@ -34,6 +34,8 @@ const TILE_INFO := {
 	# The Greyhold cellars' (PIX-255): a stone knight over a grave, and
 	# iron grilles.
 	"statue": false, "grille": false,
+	# The dark under the shafts' chain bridge (Chasm).
+	"chasm": false,
 	# The dungeons' ideas to play with: the ice cave's black ice, slid on
 	# (BlackIce); the sea cave's channels, shut at high tide, and where a raft
 	# floats across one at high tide (Tide), over the `sea`; the mine's rails,

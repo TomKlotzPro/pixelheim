@@ -2134,6 +2134,28 @@
       "slot": "head",
       "quest": true
     },
+    "royal_mantle": {
+      "name": "Royal Mantle",
+      "category": "apparel",
+      "sprite": "robe",
+      "weight": 6,
+      "value": 0,
+      "description": "Red wool, gold thread, winter fur. Mira sewed a label inside: \"Not for puddles.\" There is mud on the label.",
+      "armor": 5,
+      "slot": "body",
+      "quest": true
+    },
+    "royal_gown": {
+      "name": "Royal Gown",
+      "category": "apparel",
+      "sprite": "robe",
+      "weight": 6,
+      "value": 0,
+      "description": "Blue wool under red. A label inside says: \"Lift it on the stairs.\" Mira has seen you on the stairs.",
+      "armor": 5,
+      "slot": "body",
+      "quest": true
+    },
     "rolfs_nightcap": {
       "name": "Rolf's Nightcap",
       "category": "apparel",

@@ -58,6 +58,18 @@ func test_sent_from_its_row_and_called_home_when_asked_twice() -> void:
 	assert_true(Realm.out(GameState.settlement).is_empty(), "home")
 
 
+func test_e_pressed_on_and_on_only_sends_them() -> void:
+	var page := _page()
+	_choose(page, "bones")
+	Screen._quiet_until = 0
+	var press := InputEventAction.new()
+	press.action = "interact"
+	press.pressed = true
+	for times in 4:
+		page._unhandled_input(press)
+	assert_eq(Realm.out(GameState.settlement).get("camp", ""), "bones", "sent, and not called home again")
+
+
 func test_the_journal_says_where_the_company_is() -> void:
 	var says := func() -> Array: return Journal.rows(GameState.progression, GameState.settlement, {}).filter(func(row: Dictionary) -> bool: return row["id"] == Journal.COMPANY)
 	assert_eq(says.call(), [])
@@ -67,13 +79,28 @@ func test_the_journal_says_where_the_company_is() -> void:
 	assert_false(Realm.notice(GameState.settlement).has("cell"), "nowhere to go: they do it alone")
 	Realm.recall(GameState)
 	Realm.send("orcs", GameState)
-	assert_eq(Realm.notice(GameState.settlement)["cell"], Vector2i(16, 12), "the pack's own place")
+	assert_eq(Realm.notice(GameState.settlement)["cell"], Battles.captains_cell("orcs"), "to the captain, not past him to the camp")
+
+
+func test_the_goal_leads_to_the_company_unless_a_quest_is_followed() -> void:
+	# Every gate on the way open, as they are to whoever wears a crown.
+	GameState.mark_seen(Letters.confession_id())
+	var lead := func() -> Dictionary: return Bearing.active(GameState.progression, GameState.settlement, {})
+	Realm.send("bones", GameState)
+	assert_false(lead.call().has("row"), "they do it alone")
+	Realm.recall(GameState)
+	Realm.send("orcs", GameState)
+	assert_eq([lead.call()["map_id"], lead.call()["cell"]], ["overworld", Battles.captains_cell("orcs")])
+	assert_eq(Journal.followed(GameState.progression, GameState.settlement, {}), Journal.COMPANY, "the bow is on its row")
+	GameState.progression.quests["slime_trouble"] = {"progress": 0, "done": false}
+	GameState.progression.tracked = "slime_trouble"
+	assert_eq(lead.call()["quest_id"], "slime_trouble", "what the hero follows first")
 
 
 func test_the_news_reads_on_two_lines() -> void:
 	for entry: Dictionary in Realm.camps():
 		var words: String = "%s: \"%s\"" % [Guard.one(entry["lead"])["name"], entry["report"]]
-		var cut := Plugin.in_two(words)
+		var cut := HudCards.in_two(words)
 		assert_eq(cut.replace("\n", " "), words)
 		assert_eq(cut.count("\n"), 1, words)
-	assert_eq(Plugin.in_two("Gone."), "Gone.")
+	assert_eq(HudCards.in_two("Gone."), "Gone.")

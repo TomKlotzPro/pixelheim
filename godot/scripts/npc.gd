@@ -523,6 +523,20 @@ func _step_to(next: Vector2i) -> void:
 	_step.tween_property(self, "position", place_of(cell), STEP_SECONDS)
 
 
+## A tick of a walk somebody leads them on (RoadParty): there, at the pace that
+## takes, and standing the way they went once they stop.
+func led(to: Vector2, delta: float) -> void:
+	var by := to - position
+	position = to
+	cell = Packs.cell_of(to)
+	if by.length() > 0.01:
+		_step_dir = Gait.steer(_step_dir, by)
+		_facing = _step_dir
+		gait.walk(_step_dir, by.length(), delta)
+	elif gait.rest(delta) and not greeting:
+		_idle(_facing)
+
+
 ## The walk on physics ticks, beside the step's tween (PIX-243): frames by
 ## the ground covered, the last step held a breath before they settle facing
 ## the way they went, then a look that way before they turn back to face the
@@ -619,14 +633,15 @@ const BOW_S := 1.05
 
 
 ## The hero goes by and has a name here (Regard): they turn to them on `side`,
-## nod, or bow, look a moment longer and turn back, each half-way round first,
-## as after a step. With motion reduced they only turn.
+## nod, or bow (the crown's recruits salute), look a moment longer and turn
+## back, each half-way round first, as after a step. With motion reduced they
+## only turn.
 func greet(side: Vector2, bows: bool) -> void:
 	var to := Gait.dir_of(side)
 	_greets = create_tween()
 	_turn(_facing, to)
 	if not GameState.settings.reduce_motion:
-		_greets.tween_callback(func() -> void: sprite.play(Figures.bow(sprite.sprite_frames, to) if bows else "grave_" + to))
+		_greets.tween_callback(func() -> void: sprite.play("salute_" + to if sprite.sprite_frames.has_animation("salute_" + to) else Figures.bow(sprite.sprite_frames, to) if bows else "grave_" + to))
 	_greets.tween_interval(BOW_S if bows else NOD_S)
 	_greets.tween_callback(_idle.bind(to))
 	_greets.tween_interval(LOOK_SECONDS)

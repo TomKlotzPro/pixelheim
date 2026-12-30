@@ -71,6 +71,8 @@ func _open() -> void:
 	# (PIX-508: I then E took the sword in hand off mid-fight).
 	if Prologue.hurt(GameState.progression.prologue, GameState.hero.hp, int(GameState.hero.stats["maxHp"])):
 		selected = Prologue.pack_row(_rows())
+	elif GameState.progression.prologue == Prologue.CAP:
+		selected = Prologue.cap_row(_rows())
 	_refresh()
 	doll.breathe()
 

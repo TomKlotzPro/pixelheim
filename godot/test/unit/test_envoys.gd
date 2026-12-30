@@ -37,7 +37,7 @@ func _holds(kind: String, days := 0) -> bool:
 
 
 func test_a_place_asks_once_its_camp_is_free_and_before_the_village() -> void:
-	assert_eq(_next(), "taster")
+	assert_eq(_next(), "robe")
 	Realm.free_camp("pirates", state)
 	Realm.free_camp("diggers", state)
 	assert_eq(_next(), "saltmere")
@@ -52,7 +52,7 @@ func test_a_place_asks_once_its_camp_is_free_and_before_the_village() -> void:
 	_at(5, 8)
 	assert_eq(_next(), "blackiron", "heard once")
 	Realm.join("blackiron", true, state)
-	assert_eq(_next(), "taster", "and not at all once it has joined")
+	assert_eq(_next(), "robe", "and not at all once it has joined")
 
 
 func test_done_is_paid_for_at_once() -> void:
