@@ -15,14 +15,14 @@ static var _from := {}
 ## Every one of them, in the order they are written.
 static func all() -> Array[String]:
 	var out: Array[String] = []
-	out.assign(Catalog._data()["items"].keys().filter(Catalog.is_unique))
+	out.assign(Text.doc("catalog")["items"].keys().filter(Catalog.is_unique))
 	return out
 
 
 ## Where `item_id` comes from: ["chest" | "foe" | "quest", its id].
 static func from(item_id: String) -> Array:
 	if _from.is_empty():
-		for chest: Dictionary in Interactables._data()["chests"]:
+		for chest: Dictionary in Interactables.chests():
 			_from[chest.get("loot", {}).get("itemId", "")] = ["chest", chest["id"]]
 		for spot: Dictionary in Bestiary.fishing_spots():
 			_from[spot.get("sunk", {}).get("itemId", "")] = ["chest", "sunk_" + String(spot["id"])]
@@ -53,7 +53,7 @@ static func suits(item_id: String) -> String:
 	if scaling not in HIT_WITH:
 		return Text.t("Suits anyone.")
 	var names: PackedStringArray = []
-	for role: Dictionary in Catalog._data()["roles"].values():
+	for role: Dictionary in Text.doc("catalog")["roles"].values():
 		var stats: Dictionary = role["baseStats"]
 		if HIT_WITH.all(func(stat: String) -> bool: return int(stats[stat]) <= int(stats[scaling])):
 			names.append(role["name"])

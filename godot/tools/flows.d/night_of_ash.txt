@@ -20,7 +20,7 @@ road | --prologue 1 | map=overworld cell=\(48, 34\) | story travel
 # (PIX-671: Esc moved the night on unheard); one who leaves after it finds
 # him up, and the next E goes on from his second line. Its cell
 # east of him is blocked while it lies there (from the east the hero stood
-# in its fire). From the west E takes his outstretched hand, two cells from
+# in its fire): they pass by the row above. From the west E takes his outstretched hand, two cells from
 # his own (`hand`: it did nothing with his fingers at the hero's feet).
 ash-beam | --prologue 3 --at 63,11 --lang en | night=3 beam=pinned | story town night
 ash-beam-hounds | --prologue 6 --at 63,11 --lang en | night=6 beam=pinned | story town night
@@ -28,7 +28,7 @@ ash-beam-off | --prologue 3 --at 63,11 --keys e,e,wait,wait,wait --lang en | ope
 ash-beam-left | --prologue 3 --at 63,11 --keys e,esc,wait,wait,wait --lang en | open=none night=3 beam=pinned | story town night
 ash-beam-hand | --prologue 3 --at 61,12 --keys r,e --lang en | open=dialogue_box cell=\(61, 12\) night=3 beam=pinned | story town night
 ash-beam-back | --prologue 3 --at 63,11 --keys e,e,esc,wait,wait,wait,e --lang en | open=dialogue_box night=3 beam=gone said=The beam.*I'm Bram\..* | story town night
-ash-beam-east | --prologue 3 --at 66,12 --walk l,l,l,l,l,l,l,l --lang en | cell=\(65, 12\) night=3 beam=pinned | story town night
+ash-beam-east | --prologue 3 --at 66,12 --walk l,l,l,l,l,l,l,l --lang en | cell=\(58, 11\) night=3 beam=pinned | story town night
 # Before her tent, a step short of level with Sela, E is hers all the same
 # (Npcs.beside's corners).
 ash-sela-corner | --prologue 4 --at 45,28 --keys w,e --lang en | open=dialogue_box cell=\(45, 28\) | story town night
@@ -157,10 +157,10 @@ ash-home-roll | --map town --prologue 8 --at 30,11 --keys w,shift,wait | cell=\(
 ash-home-doused | --map town --prologue 8 douse --at 30,11 --walk u,u | cell=\(30, [89]\) night=8 | story town night
 # The keepers' crates west of the square block the cells they are drawn on
 # (PIX-515: drawn low in their cells, a hero stopped beside one stood clear
-# above it): held left at (35, 27) and right at (31, 27), Vex's stops the
-# hero either side, and the row between it and Odo's is open.
-ash-crate-west | --map town --prologue 8 --at 35,27 --walk l,l,l | cell=\(34, 27\) | story town night
-ash-crate-east | --map town --prologue 8 --at 31,27 --walk r,r,r | cell=\(32, 27\) | story town night
+# above it): held left at (35, 27) and right at (31, 27), the hero goes round
+# Vex's by the row under it, and the row between it and Odo's is open.
+ash-crate-west | --map town --prologue 8 --at 35,27 --walk l,l,l | cell=\(32, 28\) | story town night
+ash-crate-east | --map town --prologue 8 --at 31,27 --walk r,r,r | cell=\(34, 28\) | story town night
 ash-crate-gap | --map town --prologue 8 --at 35,26 --walk l,l,l | cell=\(3[01], 26\) | story town night
 # The well and the burning homes take E from beside them (PIX-460: one
 # cell and one facing each): below the well facing away from it, and facing

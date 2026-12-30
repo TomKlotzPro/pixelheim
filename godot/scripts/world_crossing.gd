@@ -144,6 +144,12 @@ func walks_through() -> bool:
 	return _fades() and GameState.progression.prologue == Prologue.DONE and not world.night.running()
 
 
+## Whether the hero's own map can be drawn again round them: not on the story's
+## two nights, which set their own scene as it is come to (`go`).
+func walks_on() -> bool:
+	return GameState.progression.prologue == Prologue.DONE and not world.night.running() and not passing
+
+
 ## Whether `cell` of the hero's map is the village's gate, and it is walked
 ## through.
 func gate_at(cell: Vector2i) -> bool:

@@ -2270,6 +2270,8 @@
       "armor": 8,
       "slot": "offhand",
       "quirk": "left_on",
+      "tint": [0.78, 0.78, 0.92],
+      "shape": "lamp",
       "grants": {"intelligence": 2, "endurance": 2},
       "riddle": "In the fen's furthest corner, a light nobody came home to."
     },

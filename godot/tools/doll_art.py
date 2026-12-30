@@ -1642,6 +1642,25 @@ def orb_mark(p):
         star(p, x, y, "fffef8", r)
 
 
+def lamp(p):
+    """The lamp left on: black iron, hung by its ring from the fist."""
+    cel(p, oval(150, 84, 5, 5) - oval(150, 84, 2.4, 2.4), METAL)
+    cel(p, box(143, 95, 15, 17), METAL[2:] + METAL[3:] * 2)
+    cel(p, poly((147, 88), (154, 88), (160, 95), (141, 95)), METAL)
+    cel(p, poly((142, 111), (159, 111), (161, 116), (140, 116)), METAL)
+    p.put(box(143, 96, 2, 15) | box(156, 96, 2, 15), METAL[1])
+
+
+def lamp_mark(p):
+    """Its flame, which nobody lit, blue behind the glass."""
+    glass = box(145, 96, 11, 15)
+    p.put(glass, "22405e")
+    p.put(oval(150, 104, 5, 7) & glass, "3d7fa6")
+    p.put(poly((150.4, 97), (154, 104), (153, 109), (147.6, 109), (146.6, 104)), "7fd0e4")
+    p.put(poly((150.4, 101), (152.4, 105.4), (151.6, 109), (149, 109), (148.6, 105)), "f0ffff")
+    p.put({(146, y) for y in range(98, 103)}, "b9e9f4")
+
+
 def letter(p):
     m = p.part(poly((147, 64), (166, 60), (169, 71.6), (150, 75.6)), PAGE[1], INK)
     line(p, [(147, 64), (158.6, 69.4), (166, 60)], PAGE[3], m)
@@ -1783,7 +1802,8 @@ def paired(pictures):
 
 def layers():
     out = {**bare_skin(), **heads(), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
-           "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
+           "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark),
+           "shield/lamp_held": held(lamp).image(), "shield/lamp_mark": bare(lamp_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
            "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
     for name, (make, *look) in BODIES.items():
         for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
@@ -1832,7 +1852,8 @@ def leads(art):
     attack = {n: nearest(art["weapon/%s_rest" % n], 40, 100) for n in WEAPONS}
     armour = {n: nearest(art["shield/%s_mark" % n], 176, 84) for n in SHIELDS}
     attack["none"], armour["none"] = nearest(art["hands/bare"], 40, 80), nearest(art["hands/bare"], 180, 100)
-    armour["orb"] = nearest(art["shield/orb_held"], 176, 84)
+    for n in ("orb", "lamp"):
+        armour[n] = nearest(art["shield/%s_held" % n], 176, 84)
     return {"attack": attack, "armour": armour, "load": nearest(art["satchel"], 58, 131)}
 
 

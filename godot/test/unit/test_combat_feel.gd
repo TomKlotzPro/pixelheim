@@ -693,6 +693,10 @@ func _cornered() -> CharacterBody2D:
 	hero.world.player = hero
 	hero.world.interaction = autofree(Interaction.new())
 	hero.world.interaction.world = hero.world
+	# What the hand would take is asked of all this before a step aside.
+	hero.world.view = MapView.new(hero.world.map, null)
+	hero.world.night = autofree(Night.new())
+	hero.world.night.world = hero.world
 	var walls: StaticBody2D = add_child_autofree(StaticBody2D.new())
 	for rect: Rect2 in [Rect2(CORNER + Vector2(-100, -20), Vector2(200, 20)), Rect2(CORNER + Vector2(-60, 0), Vector2(20, 80))]:
 		var shape := CollisionShape2D.new()

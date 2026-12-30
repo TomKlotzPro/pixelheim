@@ -86,10 +86,11 @@ static func reached_on(npc: Dictionary) -> Array:
 	return npc.get("counter", []).map(func(at: Array) -> Vector2i: return Vector2i(int(at[0]), int(at[1])))
 
 
-## Where dancer `n` is at `beats` of the dance.
+## Where dancer `n` is at `beats` of the dance. They rest half a step aside of
+## the fire's own column: right before it, one had its flame for hair.
 static func ring_at(n: int, beats: float) -> Vector2:
 	var turn := floorf(beats) + smoothstep(0.0, MOVING, fposmod(beats, 1.0))
-	return RING + RING_WIDE * Vector2.from_angle(TAU * (n / float(DANCERS) + turn / 8.0))
+	return RING + RING_WIDE * Vector2.from_angle(TAU * (n / float(DANCERS) + (turn + 0.5) / 8.0))
 
 
 ## Which way dancer `n` looks on the spot: at the fire, and by turns, two of

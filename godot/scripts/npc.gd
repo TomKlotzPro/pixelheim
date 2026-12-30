@@ -252,6 +252,12 @@ static func body_of(crown: float) -> Rect2:
 	return Rect2(-BODY.x / 2.0, top, BODY.x, BODY_FOOT - top)
 
 
+## Whether their body stands on any of `ground`.
+func stands_on(ground: Rect2) -> bool:
+	var box := (body.shape as RectangleShape2D).size
+	return not away and ground.intersects(Rect2(global_position + body.position - box / 2.0, box))
+
+
 ## What making one who looks like `look` reads off its pictures, read ahead of
 ## their coming (Arrival.draw_ahead).
 static func look_over(look: String) -> void:

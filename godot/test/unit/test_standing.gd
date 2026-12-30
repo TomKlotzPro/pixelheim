@@ -34,6 +34,44 @@ func test_it_is_told_on_open_ground_at_every_age() -> void:
 				assert_true(map.is_walkable(Vector2i(at / MapView.TILE)), "age %d, %s" % [age, Vector2i(at / MapView.TILE)])
 
 
+## The village is drawn at each of its four ages, on an ordinary day and on a
+## festival's: whoever comes stands on ground with nothing on it, beside each
+## other, and leaves the hero's face free. (Tom, the village's first age just
+## reached: « j'ai l'impression qu'ils sont par-dessus des étalages ».)
+func test_nobody_stands_over_a_stall_nor_over_another_at_any_age() -> void:
+	var kept := GameState.settlement
+	for age in range(1, Town.MAX_TIER + 1):
+		GameState.settlement = _settlement(age, 0)
+		GameState.settlement.projects.assign(Town.projects_through(age))
+		for festival: bool in [false, true]:
+			if festival:
+				GameState.holdings.start_festival(age)
+			var actors: Node2D = add_child_autofree(Node2D.new())
+			var ground: Node2D = add_child_autofree(Node2D.new())
+			var view := MapView.new(MapData.load_tiered("town", GameState.settlement.projects, 1), actors)
+			view.plan(Vector2i(40, 40))
+			view.build(ground)
+			var stop := Standing.stop(age)
+			var wished: int = stop["crowd"].size()
+			OpenGround.gather(view, stop)
+			var says := "age %d%s: " % [age, ", its festival" if festival else ""]
+			assert_eq(stop["crowd"].size(), wished, says + "room for everybody")
+			var stood: Array = [stop["at"], stop["hero"]] + stop["crowd"]
+			for at: Vector2 in stood:
+				assert_true(OpenGround.new(view, stop["hero"]).is_open(at), says + "nothing under or behind %s" % Packs.cell_of(at))
+				for other: Vector2 in stood:
+					if other != at:
+						assert_false(_figure(at).intersects(_figure(other)), says + "%s beside %s" % [Packs.cell_of(at), Packs.cell_of(other)])
+			for at: Vector2 in stop["crowd"]:
+				assert_false(_figure(at).intersects(Rect2(stop["hero"] + OpenGround.FACE.position, OpenGround.FACE.size)), says + "%s leaves the hero's face free" % Packs.cell_of(at))
+			view.clear()
+	GameState.settlement = kept
+
+
+func _figure(at: Vector2) -> Rect2:
+	return Rect2(at + OpenGround.FIGURE.position, OpenGround.FIGURE.size)
+
+
 func test_people_speak_of_it_once_and_not_of_the_one_before() -> void:
 	var bram: Dictionary = Npcs.townsfolk().filter(func(npc: Dictionary) -> bool: return npc["id"] == "villager_bram")[0]
 	var seen: Array[String] = [Standing.seen_id(1)]

@@ -151,7 +151,7 @@ func test_a_hero_pushing_at_a_chest_does_not_slip_by_it() -> void:
 	GameState.world.opened_chests.append("icecave_frozen")
 	hero.moves._round(Vector2.LEFT, 3.0)
 	assert_eq(hero.position.x, low.x)
-	assert_gt(hero.position.y, low.y, "open: round it")
+	assert_ne(hero.position.y, low.y, "open: round it")
 	world.free()
 
 

@@ -301,13 +301,13 @@ func _says(fragment: String) -> bool:
 ## W/S turn, each leaf whole.
 func test_the_feats_turn_with_large_reading_text_alone() -> void:
 	_open("feats")
-	assert_eq(screen._leaves(), 1)
+	assert_eq(screen.leaves(), 1)
 	for deed: Dictionary in Deeds.all():
 		assert_true(_says(Text.t(deed["name"])), deed["name"])
 	screen.close()
 	GameState.settings.large_text = true
 	_open("feats")
-	assert_eq(screen._leaves(), 2)
+	assert_eq(screen.leaves(), 2)
 	assert_false(_says(Text.t(Deeds.all()[-1]["name"])))
 	_key(KEY_S)
 	assert_true(_says(Text.t(Deeds.all()[-1]["name"])), "the last ones a leaf on")

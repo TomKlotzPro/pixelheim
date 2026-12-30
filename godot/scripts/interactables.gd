@@ -28,13 +28,17 @@ static func _data() -> Dictionary:
 	return _doc
 
 
+static func chests() -> Array:
+	return _data()["chests"]
+
+
 static func chests_on(map_id: String) -> Array:
 	if Depths.below(map_id) > 0:
 		return _deep_find(Depths.floor_of(map_id))
 	# Kept by map: E's reach asks it of every cell round the hero.
 	var by_map: Dictionary = _data().get_or_add("by_map", {})
 	if not by_map.has(map_id):
-		by_map[map_id] = _data()["chests"].filter(func(chest: Dictionary) -> bool: return chest["mapId"] == map_id)
+		by_map[map_id] = chests().filter(func(chest: Dictionary) -> bool: return chest["mapId"] == map_id)
 	return by_map[map_id]
 
 

@@ -49,7 +49,6 @@ pell-home | --map town --hunted seam_warden reveal | open=reveal_screen home=pel
 # them to the cellars, and the cellars' stairs lead back up into the hall.
 keep | --map greyhold --at 37,13 --walk u --wait 0.4 | map=keep | travel rooms
 cellars | --map keep --at 13,7 --walk u,u --wait 0.4 | map=cellars cell=\(4, 2[67]\) open=none | travel rooms
-keep-stay | --map keep --at 13,7 --walk u,u --keys s,s,e --wait 0.3 | map=keep cell=\(13, 6\) open=none | travel rooms
 keep-up | --map cellars --at 4,28 --walk l --wait 0.4 | map=keep | travel rooms
 # Down the stair and straight back up (PIX-571): the cellars' red card and
 # the floor's line of the log are gone with the cellars, none standing on

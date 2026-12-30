@@ -26,7 +26,7 @@ func test_it_leads_round_the_skeletons_to_every_days_reeds() -> void:
 	HudArrow.go_round(wary, map, [camp])
 	var decks := Gathering.decks(map)
 	var skirted := 0
-	for day in 14:
+	for day in 40:
 		var patches := Gathering.patches_on(decks, day, map.id)
 		for reed: Vector2i in patches:
 			if patches[reed]["item"] == "marsh_reed":

@@ -6,14 +6,22 @@ extends RefCounted
 
 const SPEED := 95.0
 const ROADS := ["path", "bridge"]
-## How far a body's corner may catch the hero's and still be stepped round
-## (_past_body): a hair's catch, never a way round what stands before them.
+## How far aside a hero stopped dead steps by themselves past the end of a wall,
+## the ground open there (_aside): half a cell.
+const ASIDE := 8
+## And round a thing standing about: half its foot (MapView.HAMLET_FOOT), half
+## the hero and a pixel over, so one alone never holds them, however squarely
+## walked at.
+const ROUND_IT := 12
+## How far on it must be open from there to be a way past, not a nook. More than
+## either step, or a hero held aslant would go round and round in a corner.
+const PAST := 14.0
+## What means to hold them (a foe, somebody to talk to, a thing E takes) they
+## step round by no more than this: a hair's catch, never a way out of a fight.
 const CATCH := 3
-## How far a hero walking up into a stump steps round it (_past_body): half
-## its foot and half their body, and a pixel clear. From below their figure
-## hides it, a stump being shorter than they are, and stopped dead they read
-## it as open grass; from the side or above it shows, and stops them still.
-const STUMP_REACH := 9
+## Somebody walked into this long, in seconds, is stepped round as well, by up
+## to a cell, or brushed past where there is no room.
+const BRUSH_SECONDS := 0.35
 
 var hero: Player
 ## Walking slower under a pack past what they can carry, as the walk last
@@ -24,6 +32,13 @@ var overloaded := false
 var _pace := SPEED
 var _burden := 1.0
 var _pace_until := 0
+## What is left of a step round something, a leg after the other, and the way
+## held as it was begun.
+var _legs: Array[Vector2] = []
+var _held := Vector2.ZERO
+## How long they have walked into somebody, and whom they brush past till clear.
+var _pressed := 0.0
+var _brushed: Npc
 ## How they slide on the ice cave's black ice.
 var ice := BlackIce.new()
 var dodge_ready := true
@@ -43,10 +58,19 @@ func walk(delta: float) -> void:
 	var pace := _pace_now()
 	hero.velocity = input * pace
 	var from := hero.global_position
-	_slide(_inside(input.normalized()))
-	# Straight into the wall or a body.
-	if input != Vector2.ZERO and (input.x == 0.0 or input.y == 0.0) and hero.global_position.is_equal_approx(from):
-		_round(input, pace * delta)
+	# Let go of, no way is held: ZERO's angle is RIGHT's.
+	var way := Vector2.from_angle(snappedf(input.angle(), PI / 4.0)).round() if input != Vector2.ZERO else Vector2.ZERO
+	if not _legs.is_empty() and way == _held:
+		_step_aside(pace * delta)
+	else:
+		_legs = []
+		_slide(_inside(input.normalized()) + _brushing())
+		# In a corner the physics nudges them a hair to and fro, no step at all.
+		if input == Vector2.ZERO or hero.global_position.distance_to(from) > pace * delta * 0.2:
+			_pressed = 0.0
+		else:
+			_pressed += delta
+			_round(way, pace * delta)
 	_stride(input, from, delta)
 
 
@@ -81,27 +105,87 @@ func _pace_now() -> float:
 	return pace
 
 
-## Stopped dead walking straight along `input`: `far` pixels at most round
-## what only just catches them.
-func _round(input: Vector2, far: float) -> void:
+## Stopped dead walking `way` (one of the eight): `far` pixels at most round
+## what stopped them.
+func _round(way: Vector2, far: float) -> void:
 	var map := hero.world.map
 	# With a shoulder over a door: across to it, and the next step goes in.
-	var door := Ways.door_by_shoulder(map, hero.global_position, Vector2i(input.round()), Player.BODY.x / 2.0)
+	var door := Ways.door_by_shoulder(map, hero.global_position, Vector2i(way), Player.BODY.x / 2.0) if way.x == 0.0 or way.y == 0.0 else Ways.NOWHERE
 	if door != Ways.NOWHERE:
-		hero.move_and_collide(((MapView.center(door) - hero.global_position) * Vector2(absf(input.y), absf(input.x))).limit_length(far))
+		hero.move_and_collide(((MapView.center(door) - hero.global_position) * Vector2(absf(way.y), absf(way.x))).limit_length(far))
 		return
-	# Caught on a wall's corner beside open floor: round it at a walk, as far
-	# as the feet reach over, less the hair the body keeps off a wall.
-	var across := Ways.past_corner(map, hero.global_position, Vector2i(input.round()), Rect2(Player.BODY_AT - Player.BODY / 2.0, Player.BODY).grow(hero.safe_margin))
-	if across == Vector2.ZERO:
-		across = _past_body(input.round())
-	# Never off what E would take: pushed at from the foot of its row, a
-	# chest let them slip by.
-	if across != Vector2.ZERO:
-		var things := hero.world.interaction.things
-		if things.takes(things.meant(Packs.cell_of(hero.global_position) + Vector2i(input.round()))) != &"":
-			return
-	hero.move_and_collide(across.limit_length(far))
+	_legs = _aside(way)
+	_held = way
+	if not _legs.is_empty():
+		_step_aside(far)
+
+
+## `far` pixels at most of the step aside begun, and no more of it once
+## something stops that too.
+func _step_aside(far: float) -> void:
+	var step := _legs[0].limit_length(far)
+	if hero.move_and_collide(step) != null:
+		_legs = []
+	elif step == _legs[0]:
+		_legs.pop_front()
+	else:
+		_legs[0] -= step
+
+
+## The shortest step aside that takes the hero, stopped dead walking `way`, past
+## what stopped them, or none. Straight at a corner or a thing, a step across to
+## either side; aslant, in the corner two things make, a step back from one that
+## frees the way along the other, and its first pixels, or they fall back into
+## the corner. What is wider than the step (a wall, a fence) stops them, and so
+## does a gap they don't fit.
+func _aside(way: Vector2) -> Array[Vector2]:
+	var hit := hero.move_and_collide(way, true)
+	var by := hit.get_collider() as Node if hit != null else null
+	var straight := way.x == 0.0 or way.y == 0.0
+	var across := Vector2(absf(way.y), absf(way.x))
+	var reach := ASIDE if by is TileMapLayer else ROUND_IT
+	if by is Npc and _pressed >= BRUSH_SECONDS:
+		reach = MapView.TILE if straight else ROUND_IT
+	elif by is Npc or by != null and by.is_in_group("mobs"):
+		reach = CATCH
+	# Never off what the hand would take: pushed at from the foot of its row, a
+	# chest let them slip by. Nor round what E minds: the hill's post was walked
+	# round by who walked up to it.
+	var interaction := hero.world.interaction
+	var ahead := interaction.things.meant(Packs.cell_of(hero.global_position) + Vector2i(way)) if straight else Vector2i.ZERO
+	if straight and interaction.things.takes(ahead) in Things.TAKEN_BY_HAND:
+		return []
+	for over in range(1, reach + 1):
+		for side: float in [1.0, -1.0]:
+			var step := across * side * over if straight else Vector2(-way.x, 0.0) * over if side > 0.0 else Vector2(0.0, -way.y) * over
+			var on := way if straight else Vector2(0.0, way.y) if side > 0.0 else Vector2(way.x, 0.0)
+			if not hero.test_move(hero.global_transform, step) and not hero.test_move(hero.global_transform.translated(step), on * PAST) and not _leads_off(step, on):
+				if straight and over > CATCH and interaction.minds(ahead):
+					return []
+				var legs: Array[Vector2] = [step]
+				if not straight:
+					legs.append(on * CATCH)
+				return legs
+	# Past that, back to the middle of their own row (or column) when that frees
+	# the way: a villager's body reaches 6 px into the row under them
+	# (Npc.BODY_FOOT), and its middle passes anyone a row off, by design.
+	var middle := (MapView.center(Packs.cell_of(hero.position)) - hero.position) * across if straight else Vector2.ZERO
+	if middle != Vector2.ZERO and not hero.test_move(hero.global_transform, middle) and not hero.test_move(hero.global_transform.translated(middle), way):
+		return [middle]
+	if by is Npc and _pressed >= BRUSH_SECONDS:
+		_brushed = by
+	return []
+
+
+## Whether a `step` aside and the way `on` from there take the hero where they
+## didn't aim to go: in at a door, down a stair, onto black ice.
+func _leads_off(step: Vector2, on: Vector2) -> bool:
+	var map := hero.world.map
+	for far: float in [0.0, PAST / 2.0, PAST]:
+		var cell := Packs.cell_of(hero.global_position + step + on * far)
+		if map.portals.has(cell) and Ways.kind_of(map, cell) != "edge" or BlackIce.on(map, MapView.center(cell)):
+			return true
+	return false
 
 
 ## The hero drawn walking along `input`, having stood at `from` before this
@@ -162,31 +246,6 @@ func _sure_footed() -> bool:
 	return ice.way == Vector2i.ZERO and GameState.pack.worn_items().get("feet", "") == "frost_boots"
 
 
-## The step across that takes the hero, stopped walking a straight `way`,
-## past the corner of a body that caught theirs by CATCH px or less, or ZERO:
-## pressed against a tent from the south, its step leaves their body two
-## pixels over a villager's foot, and they would stop dead in the corner the
-## two make, the ground beside them open. The nearest step either side that
-## frees the way, as Ways.past_corner rounds a wall's. Past that, back to the
-## middle of the hero's own row (or column) when that frees it: a villager's
-## body reaches 6 px into the row under them (Npc.BODY_FOOT), and its middle
-## passes anyone a row off, by design. A stump walked up into is stepped
-## round by its whole foot (STUMP_REACH).
-func _past_body(way: Vector2) -> Vector2:
-	var across := Vector2(absf(way.y), absf(way.x))
-	var ahead: KinematicCollision2D = hero.move_and_collide(way, true) if way == Vector2.UP else null
-	var stump := ahead != null and ahead.get_collider() is Node and (ahead.get_collider() as Node).is_in_group(Scatter.STUMP_BODIES)
-	for over: int in range(1, (STUMP_REACH if stump else CATCH) + 1):
-		for side: float in [1.0, -1.0]:
-			var step := across * side * over
-			if not hero.test_move(hero.global_transform, step) and not hero.test_move(hero.global_transform.translated(step), way):
-				return step
-	var middle := (MapView.center(Packs.cell_of(hero.position)) - hero.position) * across
-	if middle != Vector2.ZERO and not hero.test_move(hero.global_transform, middle) and not hero.test_move(hero.global_transform.translated(middle), way):
-		return middle
-	return Vector2.ZERO
-
-
 ## move_and_slide, passing through `foes`.
 func _slide(foes: Array) -> void:
 	var past := foes.filter(func(foe: Node) -> bool: return foe is PhysicsBody2D)
@@ -195,6 +254,13 @@ func _slide(foes: Array) -> void:
 	hero.move_and_slide()
 	for foe: PhysicsBody2D in past:
 		hero.remove_collision_exception_with(foe)
+
+
+## Whom they brush past, as long as their feet are on them.
+func _brushing() -> Array:
+	if _brushed != null and not (is_instance_valid(_brushed) and _brushed.stands_on(Rect2(hero.global_position + Player.BODY_AT - Player.BODY / 2.0, Player.BODY).grow(1.0))):
+		_brushed = null
+	return [_brushed] if _brushed != null else []
 
 
 ## The foes whose feet the hero's overlap, but for those `heading` walks on

@@ -226,7 +226,7 @@ func hold_lantern() -> void:
 		return
 	_hold_pail()
 	var ring: Variant = HeroArt.ring(hero.sprite.animation, hero.sprite.frame)
-	held.visible = ring != null and hero.carrying == null and Lights.held(GameState.pack)
+	held.visible = ring != null and hero.carrying == null and Lights.carried(GameState.pack.items)
 	if held.visible:
 		held.show_behind_parent = HeroArt.ring_behind(hero.sprite.animation)
 		# Down with them when the shader sinks the hero (Wading).
