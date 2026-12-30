@@ -49,37 +49,39 @@ eEf4444333f.
               bite=[(3, 3, 'k4'), (4, 4, 'O'), (8, 3, '3k'), (8, 4, 'O'), (4, 7, '4wRwk'), (5, 8, 'bRrb'), (6, 9, 'bb')],
               glad=[(4, 7, '4bRrk'), (5, 8, 'bbb')])
 YOUNG = faced('''
-.44...........
-.444..........
-.4ee4...eee...
-.4eee444EEEe..
-..44444q3ffEe.
-..4444qq33.fE.
-..44kk4q3kk.f.
-..444o4q3o3...
-..44444qAAaNN.
-...4444Aaaaann
-...4444aaaaan.
-....444bmmmmm.
-.....44bbbb...''', '''
-.44...........
-.454..........
-.4554...eee...
-.45554443EEe..
-..45544443fEe.
-..44444433.fE.
-..44444333..f.
-..3444433333..
-..33443333Naa.
-...2333332aNn.
-...3223332.a..
-....33333.....
-.....222......''', (5, 8),
+.44.............
+.444............
+.4ee4...eee.....
+.4eee444EEEe....
+..44444q3ffEe...
+..4444qq33.fE...
+..44kk4q3kk.f...
+..444o4q3o3.....
+..44444qAAAa....
+...4444AAAaaaNN.
+...44444Aaaaaann
+....4444aaaaaaan
+.....444bmmmmmm.
+......44bbbbb...''', '''
+.44.............
+.454............
+.4554...eee.....
+.45554443EEe....
+..45544443fEe...
+..44444433.fE...
+..44444333..f...
+..3444433333....
+..33443333aaNN..
+...2333332aaann.
+...32233332aaa..
+....333333.a....
+.....33333......
+......222.......''', (5, 8),
               shut=[(4, 6, '44'), (9, 6, '33'), (4, 7, 'kk'), (9, 7, 'kk')],
               meek=[(4, 6, '44'), (9, 6, '33')],
-              snarl=[(4, 6, 'k4'), (4, 7, 'ok'), (9, 6, '3k'), (9, 7, 'ko'), (10, 10, 'kkk'), (7, 11, 'bkkwwk'), (6, 12, '4bkkwk '), (7, 13, 'bbbb')],
-              bite=[(4, 6, 'k4'), (4, 7, 'ok'), (9, 6, '3k'), (9, 7, 'ko'), (6, 11, '4wRRRw '), (6, 12, '4bRrr '), (7, 13, 'bwrw'), (8, 14, 'bbb')],
-              glad=[(7, 11, 'bbkkkk'), (6, 12, '4bRrrk '), (7, 13, 'bbbb')])
+              snarl=[(4, 6, 'k4'), (4, 7, 'ok'), (9, 6, '3k'), (9, 7, 'ko'), (11, 11, 'kkk'), (8, 12, 'bkkwwkk'), (7, 13, '4bkkwkb'), (8, 14, 'bbbbb')],
+              bite=[(4, 6, 'k4'), (4, 7, 'ok'), (9, 6, '3k'), (9, 7, 'ko'), (7, 12, '4wRRRRw '), (7, 13, '4bRrrr '), (8, 14, 'bwrrw'), (9, 15, 'bbbb')],
+              glad=[(8, 13, 'bRrrbb'), (8, 14, 'bbbb')])
 BIG = faced('''
 ...44444.......
 .ee4444433ee...
@@ -122,9 +124,9 @@ GUARD = faced('''
 ..44444sAAAaaNNn.
 ..44444Aaaaaannn.
 ..4444baaaaaaaan.
-..4444bbaabbbbbb.
-...444bbbmmmmmm..
-...3444bbbbbbbb..
+..4444bbaaabbmmm.
+...444bbbmmmmbbb.
+...3444bbmbbbbb..
 ....333.bbbbbb...''', '''
 ....4555443......
 .ee455544433.ee..
@@ -141,7 +143,7 @@ GUARD = faced('''
 .....22222.......''', (6, 8),
               shut=[(3, 5, '444'), (10, 5, '333'), (3, 6, 'kkk'), (10, 6, 'kkk')],
               meek=[(3, 5, '444'), (10, 5, '333')],
-              snarl=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (11, 6, 'ko'), (11, 10, 'kkk'), (7, 11, 'bbkkwwwk'), (6, 12, 'bbkkkkwkb'), (7, 13, 'bbbbbbbb')],
+              snarl=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (11, 6, 'ko'), (11, 10, 'kkk'), (7, 11, 'bbkkwwwkb'), (6, 12, 'bbkkkkwkbb'), (7, 13, 'bbbbbbbb')],
               bite=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (11, 6, 'ko'), (7, 11, 'bbwRRRRRw'), (6, 12, 'bbbRRrrrr'), (7, 13, 'bbwrrrw'), (8, 14, 'bbbbbb')],
               glad=[(7, 12, 'bbRrrrkb'), (7, 13, 'bbbbbbbb')])
 ROYAL = faced('''
@@ -156,11 +158,11 @@ eEEf4kkk4q3kkkEf..
 ..4444444AAAaaNNn.
 ..444444Aaaaaannn.
 ..444444baaaaaaan.
-..44444bbaaabbbbbb
-..44444bbbmmmmmmb.
-...3444bbbbbbbbbb.
-....344cbbbbbcbb..
-.....33.ccc..cc...''', '''
+..44444bbaaaabbmm.
+..44444bbbbmmmmbb.
+...3444bbbmbbbbb..
+....344cbbbbbbbb..
+.....33.cccc.cc...''', '''
 .....4555443......
 ..ee455554443ee...
 .eeE4555444433Ee..
@@ -178,7 +180,7 @@ eEEf4444443333Eff.
 ......2222........''', (6, 8),
               shut=[(5, 5, '444'), (11, 5, '333'), (5, 6, 'kkk'), (11, 6, 'kkk')],
               meek=[(5, 5, '444'), (11, 5, '333')],
-              snarl=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (12, 6, 'ko'), (12, 10, 'kkk'), (8, 11, 'bbkkwwwkb'), (7, 12, 'bbkkkkwkkb')],
+              snarl=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (12, 6, 'ko'), (12, 10, 'kkk'), (8, 11, 'bbkkwwwkb'), (7, 12, 'bbkkkkwkkb'), (7, 13, 'bbbbbbbbb')],
               bite=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (12, 6, 'ko'), (8, 11, 'bbwRRRRRw'), (7, 12, 'bbbRRrrrrb'), (7, 13, 'bbbwrrrrw '), (7, 14, 'cbbbrrrb '), (9, 15, 'bbbbb')],
               glad=[(8, 12, 'bbRrrrkb'), (7, 13, 'bbbbbbbbbb')])
 HEADS = (PUPPY, YOUNG, BIG, GUARD, ROYAL)
@@ -315,7 +317,7 @@ class Dog:
 
     def dressed(self):
         if self.k.mantle:
-            cloth(self.s, self.back, self.k.z)
+            cloth(self.s, self.back, self.act not in ('sit', 'sleep', 'fallen'))
 
     def head(self):
         s, k, z = self.s, self.k, self.k.z
@@ -418,14 +420,14 @@ def around(d, on, head):
 CROWN = ('Y..Y..Y', 'YY.Y.YY', 'YYYYYYY', 'yyyyyyy')
 
 
-def cloth(s, pts, z):
-    """The mantle, on its back whichever way the back lies: red, hemmed with gold, the crown on its flank."""
+def cloth(s, pts, crown):
+    """The mantle, on its back whichever way the back lies: red, hemmed with gold, the crown on its flank while the flank is in full view."""
     (hx, hy, rh), (mx, my, rw), (sx, sy, rc) = pts
     wide = s.limb(*[(x, y, r + .7) for x, y, r in pts])
     long = np.hypot(sx - hx, sy - hy)
     ux, uy = (sx - hx) / long, (sy - hy) / long
     along, off = ((s.x - hx) * ux + (s.y - hy) * uy) / long, (s.x - hx) * uy - (s.y - hy) * ux  # how far from the hip to the chest; how far off that line, towards the back
-    hem = -rw * .6 + .5 * np.sin(along * 9)
+    hem = -rw * .85 + .5 * np.sin(along * 9)
     m = wide & (along > -.1) & (along < .86) & (off > hem)
     s.form(m, 'red', (3, 2, 2, 1), (.12, .6, .88))
     down = round(uy), -round(ux)  # one pixel towards the back
@@ -434,7 +436,8 @@ def cloth(s, pts, z):
     s.c.fill(edge, 'amber', 2)
     s.c.shade(grow(m) & ~m, -1)
     cx, cy = hx + (sx - hx) * .4 + uy * rw * .3, hy + (sy - hy) * .4 - ux * rw * .3
-    s.map(cx - 3, cy - 2, CROWN, {'Y': C('amber', 4), 'y': C('amber', 3)})
+    if crown:
+        s.map(cx - 3, cy - 2, CROWN, {'Y': C('amber', 4), 'y': C('amber', 3)})
     s.hand |= m
 
 
@@ -513,7 +516,7 @@ def curled(d, i):
     """Asleep in a ring, its nose by its tail; its side goes up, and down."""
     s, k, z = d.s, d.k, d.k.z
     rh, rw, rc = k.round
-    w, up = (k.sho[0] - k.hip[0]) * .5 + rh * .4, i * min(1, z)
+    w, up = (k.sho[0] - k.hip[0]) * .56 + rh * .5, i * min(1, z)
     X, Y = d.x, d.y
     d.p.dx = 0
 
@@ -526,15 +529,15 @@ def curled(d, i):
     rows, (ax, ay) = HEADS[AGES.index(k)]['back' if d.away else 'shut']
     below = len([r for r in rows.split('\n') if r.strip()]) - 1 - ay
     if d.away:
-        s.map(X(w * .7) - ax, Y(rc * .9 + below) - ay, rows, dress(d.coat))
+        s.map(X(w * .7) - ax, Y(rc * .3 + below) - ay, rows, dress(d.coat))
         ring_(), d.tail([(-w - rh * .9, 1.6 * z, .9 * k.tail[0][2]), (-w * .7, .7, k.tail[1][2]), (-w * .1, .6, k.tail[1][2] * .8)])
         return
     ring_()
     own = Cel(s.n, s.n)
-    own.map(round(X(w * .55) - ax), round(Y(below) - ay), [r for r in rows.split('\n') if r.strip()], dress(d.coat))
-    d.p.head = (w * .55, below)
+    own.map(round(X(w * .75) - ax), round(Y(below) - ay), [r for r in rows.split('\n') if r.strip()], dress(d.coat))
+    d.p.head = (w * .75, below)
     k.collar(d, d.body, own.a)
-    s.map(X(w * .55) - ax, Y(below) - ay, rows, dress(d.coat), 2)
+    s.map(X(w * .75) - ax, Y(below) - ay, rows, dress(d.coat), 2)
     d.tail([(-w - rh * .8, 1.4 * z, .9 * k.tail[0][2]), (-w * .5, .6, k.tail[1][2]), (w * .1, .6, k.tail[1][2] * .8)])
 
 
