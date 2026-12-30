@@ -1064,3 +1064,75 @@ func test_quest_marks_off_leave_the_givers_off_the_map() -> void:
 		screen.close()
 		await wait_process_frames(1)
 	GameState.settings.quest_marks = marks
+
+
+# --- The crown's realm ----------------------------------------------------------
+
+## Everything free, every place joined, Saltmere still owed; a country called
+## `name`, or none yet.
+func _reign(name: String) -> void:
+	var realm := {"freed": {}, "joined": {}}
+	for entry: Dictionary in Realm.camps():
+		realm["freed"][entry["id"]] = 1
+	for entry: Dictionary in Realm.places():
+		realm["joined"][entry["id"]] = {"day": 2, "kept": entry["id"] != "saltmere"}
+	if name != "":
+		realm["country"] = {"name": name, "cloth": "green", "device": "feather", "day": 3}
+	GameState.settlement.realm = realm
+
+
+## The country's name lies across the land clear of every mark, of every other
+## name and of its cartouche, whichever name it bears; its places' names keep
+## the room of their standard; and it is laid out with no waypoint chosen too.
+func test_the_country_is_lettered_across_the_land_clear_of_all() -> void:
+	Atlas.walk_all(GameState.world.discovered)
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		for named: Dictionary in Realm.birth()["names"]:
+			_reign(named["id"])
+			var screen: MapScreen = _open("overworld")[0]
+			var painting := screen.painting
+			var said := "%s, %s" % [lang, named["name"]]
+			assert_eq("".join(painting.country.letters.map(func(each: Dictionary) -> String: return each["letter"])), Country.born(GameState.settlement)["name"].to_upper(), said)
+			assert_true(painting.country.cartouche.has_area(), said)
+			assert_eq(painting.places.camps().size(), Realm.camps().size(), said)
+			var page := Rect2(Vector2.ZERO, painting.custom_minimum_size)
+			for box: Rect2 in painting.country.boxes() + ([painting.country.cartouche] as Array[Rect2]):
+				assert_true(page.encloses(box), "%s: %s on the page" % [said, box])
+				for mark: Rect2 in painting.mark_boxes():
+					assert_false(box.intersects(mark), "%s: %s clear of the mark at %s" % [said, box, mark.get_center()])
+				for i in painting.names.label_boxes().size():
+					assert_false(box.intersects(painting.names.label_boxes()[i]), "%s: %s clear of %s" % [said, box, painting.names._labels[i]["text"]])
+			var flying := painting.names._labels.filter(func(label: Dictionary) -> bool: return label["flies"] > 0.0)
+			assert_between(flying.size(), 4, Realm.places().size(), said)
+			# Laid out anew with nothing chosen, after a page whose choice had its tag.
+			painting.paint(painting.sheets, painting.tile_px - 0.5, true, {})
+			assert_gt(painting.country.letters.size(), 0, said)
+			screen.close()
+			await wait_process_frames(1)
+	Text.apply("en")
+	GameState.settlement.realm = {}
+
+
+## Before the country the crown's own marks are there, and the legend says
+## them; with none, the page is as it was.
+func test_the_crowns_camps_and_safe_roads_are_on_the_page() -> void:
+	Atlas.walk_all(GameState.world.discovered)
+	var words := func(screen: MapScreen) -> Array: return screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+	var screen: MapScreen = _open("overworld")[0]
+	assert_eq([screen.painting.places.camps().size(), screen.painting.safe.size(), "Our camps" in words.call(screen)], [0, 0, false])
+	screen.close()
+	_reign("")
+	screen = _open("overworld")[0]
+	for entry: Dictionary in Realm.places():
+		assert_has(screen.painting.safe, entry["mapId"], "the road there is safe")
+	assert_eq([screen.painting.country.letters.size(), screen.painting.country.cartouche.has_area()], [0, false], "no country yet")
+	var said: Array = words.call(screen)
+	assert_true("Our camps" in said and "Safe roads" in said, str(said.slice(0, 12)))
+	assert_false("Post roads" in said, "all safe")
+	GameState.settlement.realm["freed"].erase("goblins")
+	assert_lt(screen.painting.places.safe_roads().size(), screen.painting.safe.size(), "a camp by a road is the foes' again")
+	assert_eq(Realm.said_of("saltmere", GameState.settlement), "With the crown. Still owed: a bell for the fog.")
+	assert_eq([Realm.said_of("blackiron", GameState.settlement), Realm.said_of("overworld", GameState.settlement)], ["With the crown.", ""])
+	screen.close()
+	GameState.settlement.realm = {}

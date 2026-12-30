@@ -23,8 +23,9 @@ var wishes := {}
 ## them)}, and Lantern Night's own marks; saved only while there is one.
 var festival := {}
 ## The crown's realm (Realm): {freed: {camp: day}, out: {camp, since}, joined:
-## {place: {day, kept}}, country: {name, cloth, device, day}}; saved only once
-## there is any of it.
+## {place: {day, kept}}, country: {name, cloth, device, day}}, and the days it was
+## crowned and first answered at court (crowned, court: no such day in a save
+## from before the Reign's page); saved only once there is any of it.
 var realm := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null

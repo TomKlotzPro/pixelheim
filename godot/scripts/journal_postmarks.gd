@@ -104,6 +104,10 @@ func show_place() -> void:
 	var wide := JournalScreen.RIGHT_ENDS - x
 	var y: float = mark["post_for"][1]
 	var px: int = journal.sizes([18])[0]
+	# What it is to the crown, and what it is owed (Realm).
+	var realm := Realm.said_of(place, GameState.settlement)
+	if realm != "":
+		y = BookSheet.write(leaf_page, realm, [x, y, wide, 0], [px, px - 1, px - 2], UiStyle.LAMP, false, "left", 2) + 3.0
 	var ids := Post.delivered_at(post, place)
 	var who: Array[String] = []
 	var kept: Array[String] = []

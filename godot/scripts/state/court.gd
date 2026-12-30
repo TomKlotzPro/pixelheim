@@ -68,6 +68,8 @@ static func offered(hearing: Dictionary, state: GameStateScript) -> Array:
 static func rule(state: GameStateScript, hearing: String, option: String) -> void:
 	state.mark_seen(key(hearing, option))
 	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
+	if rulings(state.progression.story_seen).size() == 1:
+		state.settlement.realm["court"] = Gathering.day_of(state.world.steps)
 	state.last_deed = {"kind": "court", "of": "%s:%s" % [hearing, option]}
 	var gift := String(answers()[key(hearing, option)]["option"].get("gives", ""))
 	if gift != "":

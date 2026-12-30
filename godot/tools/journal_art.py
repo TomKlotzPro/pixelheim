@@ -704,6 +704,13 @@ FAINT, BLUE, PLUM, OCHRE = hx("7d5f3e"), hx("2f5273"), hx("6e2d8c"), hx("8a6420"
 # A place's postmark: its emblem and its ink (post.json's `book`).
 POSTED = {"town": (HOUSE, LAMP), "saltmere": (FISH, BLUE), "overworld": (SIGN, OCHRE), "mirefen": (REED, PLUM), "deepwood": (PINE, hx("5e3b1d")),
           "blackiron": (PICK, INK), "greyhold": (TOWER, FAINT), "frostgate": (FLAKE, BLUE), "morvax_forge": (ANVIL, LAMP)}
+# The reign's own (JournalReign), beside the places': struck small, one a line.
+REIGN = {
+    "crowned": (".....#.....\n#....#....#\n##..###..##\n###.###.###\n###########\n.#########.\n...........\n.#########.", LAMP),
+    "court": ("..#.....#..\n..#######..\n..##...##..\n..##.#.##..\n..##...##..\n..#######..\n.#########.\n.#.......#.\n.#########.\n..##...##..\n..##...##..", PLUM),
+    "camp": (".....###...\n.....####..\n.....#.....\n....###....\n...#####...\n...##.##...\n..###.###..\n..##...##..\n.###...###.\n###########", hx("5e3b1d")),
+    "country": ("###########\n.#########.\n.##.#.#.##.\n.##.....##.\n.##.....##.\n.#########.\n.#########.\n.####.####.\n.###...###.\n.##.....##.", LAMP),
+}
 STRUCK = {"pixelheim": ("town", 26, 187, 0.9), "saltmere": ("saltmere", 195, 194, 0.95), "blackiron": ("blackiron", 111, 111, 0.85),
           "greyhold": ("greyhold", 181, 134, 0.9), "frostgate": ("frostgate", 70, 75, 0.9), "mountain": ("morvax_forge", 128, 77, 0.9)}
 GLOW = {"pixelheim": (56, 191, 44, 24), "saltmere": (190, 172, 28, 34), "blackiron": (62, 124, 52, 36), "greyhold": (177, 102, 36, 26),
@@ -946,6 +953,8 @@ def journal(out):
         page.stamp("journal/post_" + kind, lambda i: piece(i, kind), (46, 45))
     for place in POSTED:
         page.stamp("journal/album_" + place, lambda i: big_mark(i, place), (60, 60))
+    for name, (rows, ink) in {**REIGN, **{place: POSTED[place] for place in ("saltmere", "blackiron", "mirefen", "greyhold", "frostgate")}}.items():
+        page.stamp("journal/reign_" + name, lambda i: postmark(i, 60, 60, rows.replace("#", "K"), ink, 8.4, 0.92, 9 + len(name)), (60, 60))
     page.stamp("journal/album_empty", lambda i: big_mark(i, "", False), (60, 60))
     page.stamp("journal/album_chosen", lambda i: stroke(i, [(60 + (20.5 + a / 200) * math.cos(math.radians(a - 100)), 60 + (19.5 + a / 200) * math.sin(math.radians(a - 100))) for a in range(0, 396, 6)], LAMP, n=3), (60, 60))
     page.save(JOURNAL)
@@ -1002,6 +1011,7 @@ JOURNAL = {
     "postmarks": {"count": [80, 14, 126, 8], "grid": [19, 28], "cell": [62, 60], "columns": 3, "rows": 3, "mark": [27, 22], "ring": [27, 22], "name": [0, 43, 60, 16],
                   "mark_at": [246, 52], "place": [290, 36, 118, 12], "dated": [290, 50, 118, 16], "post_for": [222, 82, 186, 16], "kept": [222, 102, 186, 34], "delivered": [222, 140, 186, 66]},
     "feats": {"columns": [[19, 30], [219, 28]], "size": [187, 36], "rows": 5, "medal": [1, 3], "name": [32, 3, 118, 9], "count": [154, 3, 32, 9], "line": [32, 12, 154, 14], "brings": [32, 26, 154, 8], "large": {"rows": 4, "size": [187, 45], "name": [32, 1, 114, 10], "count": [146, 1, 40, 10], "line": [32, 12, 154, 18]}},
+    "reign": {"columns": [[19, 30], [219, 28]], "size": [187, 20], "rows": 9, "stamp": [10, 9], "name": [23, 1.5, 128, 9], "day": [152, 1.5, 34, 9], "line": [23, 9.5, 163, 8], "large": {"rows": 6, "size": [187, 30], "stamp": [10, 12], "name": [23, 2, 118, 10], "day": [140, 2, 46, 10], "line": [23, 13, 163, 10]}},
 }
 
 

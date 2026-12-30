@@ -63,6 +63,18 @@ func _midway(letters: Array) -> void:
 		if at > 3:
 			Post.hand_over(GameState.post, ids[at])
 			Post.stamp(GameState.post, ids[at], Post.book()[at % Post.book().size()]["place"], at)
+	_reigning()
+
+
+## A crown whose realm is whole, its country born: every line the Reign can hold.
+func _reigning() -> void:
+	GameState.progression.story_seen.append_array([Crowning.CROWNED, "crown:queen", Court.answers().keys()[0]])
+	var realm := {"crowned": 110, "court": 111, "freed": {}, "joined": {}, "country": {"name": "highlantern", "cloth": "green", "device": "feather", "day": 1234}}
+	for entry: Dictionary in Realm.camps():
+		realm["freed"][entry["id"]] = 112
+	for entry: Dictionary in Realm.places():
+		realm["joined"][entry["id"]] = {"day": 113, "kept": entry["id"] != "saltmere"}
+	GameState.settlement.realm = realm
 
 
 func _open(tab: String) -> JournalScreen:
@@ -113,7 +125,7 @@ func test_no_line_crosses_the_fold_nor_stands_on_another() -> void:
 				var ribbon := screen.tabs_row.get_child(0) as Control
 				assert_gte(ribbon.global_position.x, FOOT, "%s: the ribbons keep to the right page" % language)
 				for at in maxi(1, mini(screen.count(), 24)):
-					if tab != "feats":
+					if tab not in ["feats", "reign"]:
 						screen.choose(at)
 					for leaf in screen._leaves():
 						wrong.append_array(_faults(screen, "%s%s %s %d" % [language, " large" if large else "", tab, at]))

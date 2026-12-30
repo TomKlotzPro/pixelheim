@@ -113,6 +113,8 @@ func paint(maps: Array[Dictionary], px: float, hero_here: bool, chosen: Dictiona
 	if turned:
 		_lay_out()
 	_name_destination(_named)
+	if turned:
+		country.lay_out(_named)
 	names.place_labels(_named)
 	queue_redraw()
 
@@ -138,7 +140,6 @@ func _lay_out() -> void:
 	_named = Atlas.page_labels(on_page(), discovered)
 	safe = places.safe_roads()
 	rose = _bare_corner()
-	country.lay_out(_named)
 
 
 ## Whether the page is blank but for a patch or two: next to nothing of it
