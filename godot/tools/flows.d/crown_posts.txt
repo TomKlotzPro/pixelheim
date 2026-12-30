@@ -1,6 +1,6 @@
 # The camps the crown keeps (Realm, features/crown_posts): their flows, as in tools/flows.txt.
 # By day: the crown's things all laid, its recruit at the post, a carter stopped by, the goblins over the hill.
-crown-post-day | --map overworld --at 83,46 --level 14 --day 3 --hour 11:00 --freed goblins | posts=goblins:3;Perkin@8[01],4[34]\+crowd_carrier@80,46;pack@82,54 | story field
+crown-post-day | --map overworld --at 83,46 --level 14 --day 3 --hour 11:00 --freed goblins | posts=goblins:3;Perkin@8[01],4[34]\+crowd_carrier@85,46;pack@82,54 | story field
 # By night: the recruit by the fire, the carter gone home, and no pack of the night in sight of it.
 crown-post-night | --map overworld --at 83,46 --level 14 --day 3 --hour 22:00 --freed goblins | posts=goblins:3;Perkin@82,44;pack@82,54 packs=(?!.*skeleton).*goblin:asleep.* | story field night
 # Two keep a great camp, and what they say there.

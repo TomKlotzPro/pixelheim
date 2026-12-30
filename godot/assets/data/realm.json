@@ -14,7 +14,7 @@
       "sent": "Odd and Even march east. Odd says it's Even's turn to be in front.",
       "report": "The goblins are gone, Majesty. They paid the toll on the way out. We didn't ask.",
       "away": {"x": 82, "y": 54},
-      "post": [{"art": "standard_crown", "x": 85, "y": 42}, {"art": "supply_crates", "x": 83, "y": 40}, {"art": "handcart", "x": 78, "y": 46}],
+      "post": [{"art": "standard_crown", "x": 85, "y": 42}, {"art": "supply_crates", "x": 83, "y": 40}, {"art": "handcart", "x": 83, "y": 46}],
       "keepers": [
         {
           "name": "Perkin",
@@ -30,7 +30,7 @@
         },
         {
           "sprite": "crowd_carrier",
-          "x": 80,
+          "x": 85,
           "y": 46,
           "face": "right",
           "pose": "task",
@@ -167,7 +167,7 @@
       "sent": "Little John ducks under the gate and is gone.",
       "report": "I stood in the way. They dug round me. Then they'd dug themselves out.",
       "away": {"x": 15, "y": 28},
-      "post": [{"art": "standard_crown", "x": 42, "y": 30}, {"art": "supply_crates", "x": 32, "y": 29}],
+      "post": [{"art": "standard_crown", "x": 41, "y": 28}, {"art": "supply_crates", "x": 32, "y": 28}],
       "keepers": [
         {
           "name": "Osric",
