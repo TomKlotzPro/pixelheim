@@ -37,6 +37,11 @@ const ROLL := 220.0
 const ROLL_PAST := 20.0
 const ROLL_OPEN := 0.7
 const ROLL_PIECES := 11
+## A wave whose strip goes out (its "loop" false) doesn't roll: it comes up out
+## of the ground row after row, this far apart, px, and as thick along a row as
+## this share of its width.
+const ROW := 20.0
+const ROW_THICK := 0.85
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
@@ -220,6 +225,9 @@ func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
 	for foe: Node2D in targets:
 		far = maxf(far, from.distance_to(foe.global_position) + ROLL_PAST)
 		opens = maxf(opens, absf(ahead.angle_to(foe.global_position - from)) + 0.2)
+	if not ItemIcons.spell(strip)["loop"]:
+		_rows(strip, from, ahead, opens, far, targets)
+		return
 	for nth in ROLL_PIECES:
 		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (ROLL_PIECES - 1)))
 		var goes := 0.0
@@ -233,6 +241,20 @@ func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
 		_flight(sprite, from + along * 8.0, null, end, goes / ROLL, land, _on(null, strip))
 		sprite.rotation = 0.0
 		sprite.frame = frame
+
+
+## Row after row of `strip` coming up as far as `far`, at the pace a wall
+## rolls, each row wider than the last, every other one the other way about,
+## none on a foe: its own hit lands there.
+func _rows(strip: String, from: Vector2, ahead: Vector2, opens: float, far: float, targets: Array) -> void:
+	var apart := float(ItemIcons.spell(strip)["cell"][2]) * ROW_THICK
+	for row in range(1, ceili(far / ROW)):
+		var many := maxi(2, roundi(2.0 * opens * row * ROW / apart))
+		for nth in many:
+			var away := row * ROW + (nth % 2) * ROW / 4.0
+			var spot := from + ahead.rotated(lerpf(-opens, opens, (nth + 0.5) / many)) * away
+			if _open(spot) and targets.all(func(foe: Node2D) -> bool: return spot.distance_to(foe.global_position) > ROW * 0.7):
+				_later(away / ROLL, _play_on.bind(strip, 0, spot, Vector2.RIGHT if (nth + row) % 2 else Vector2.LEFT))
 
 
 ## Whether something can come down there: open ground, as far as is known.

@@ -117,31 +117,6 @@ def tomb_spears(cel, i, t):
     fading(cel, max(0, i - 5) / 4.6, 13, 4)
 
 
-def bone_cage(cel, i, t):
-    """Ribs come up out of the ground either side of the foe and close over them; they clench, crack, and come down as dust."""
-    x, ground = 36, 58
-    up = (.22, .7, 1, 1, 1, 1)[min(i, 5)]
-    squeeze = (0, 0, 0, 2, 1, 1)[min(i, 5)]
-    for k, (out_, high, back) in enumerate(((11, 45, 5), (18, 40, 2), (25, 33, -2))):
-        for s in (-1, 1):
-            foot = (x + s * (out_ - 1), ground - back)
-            way = curve(foot, (x + s * (out_ + 9 - squeeze), ground - back - high * .62), (x + s * (out_ + 1 - squeeze), ground - back - high * 1.1), (x + s * (1.5 + k * 1.6), ground - high + 2 - back))
-            rib = ribbon(cel, way[:max(5, int(48 * up))], lambda u, up=up: 6.6 * (1 - .82 * (u * up) ** 1.6))
-            cel.fill(grow(rib), 'ink', 0)
-            cel.fill(rib, 'ivory', 3)
-            cel.fill(rim(rib, 1, 1) if s > 0 else rim(rib, -1, 1), 'ivory', 1)
-            cel.fill(rim(rib, 1, 0) & (np.arange(cel.w)[None] > x) if s > 0 else rim(rib, 1, 0), 'ivory', 2)
-            cel.fill(rim(rib, -1, -1), 'ivory', 4)
-    if i < 4:
-        for s in (-1, 1):  # the earth they push aside
-            for dx, r in ((13, 3.6), (20, 3), (27, 2.4)):
-                bands(cel, ball(cel, x + s * (dx + i), ground - 1 - i * .6, r * (1.1 - .24 * i)), [('soil', 2), ('soil', 3), ('soil', 4)], (0, 1, 2))
-    if i > 5:
-        k = (i - 5) / 5
-        seeds = [(16, 48), (20, 30), (28, 17), (44, 17), (52, 30), (56, 48), (36, 14), (26, 52), (46, 52)]
-        broken(cel, seeds, lambda n: ((seeds[n][0] - x) * .25 * k, min(ground - seeds[n][1], 34 * k * k + 6 * k), 1 - .75 * k, 1 - .75 * k, (.7 if n % 2 else -.6) * k))
-
-
 def bloom(cel, i, t):
     """One flower: a dark bud shoots up under whoever stands there, opens flat, shows them its heart, and shuts on them."""
     x, ground = 46, 62
@@ -291,7 +266,6 @@ SPELLS = {
     'soul_rend': strip(56, 78, 10, soul_rend, fps=16, at=[28, 52], ground=14, strikes=3),
     'harvest': strip(92, 72, 11, harvest, fps=16, at=[46, 46], ground=14, way='side', strikes=3),
     'tomb_spears': strip(88, 80, 10, tomb_spears, fps=15, at=[44, 50], ground=14, strikes=2),
-    'bone_cage': strip(72, 68, 11, bone_cage, fps=16, at=[36, 44], ground=14, strikes=2),
     'bloom': strip(92, 76, 11, bloom, fps=16, at=[46, 48], ground=14, strikes=5),
     'rot': strip(64, 60, 10, rot, fps=14, at=[32, 36], ground=14, strikes=2),
     'wire': strip(48, 40, 8, wire, fps=18, at=[24, 28], way='side', strikes=2),
