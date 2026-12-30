@@ -36,9 +36,15 @@ walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, 5\) | town
 # A stump stops the hero at its base, no wider than it is drawn (PIX-571:
 # its foot was a bush's ten pixels by ten, and a hero whose feet passed clear
 # above one stopped dead on open grass): walked past with the feet over the
-# one at 7,7, and still in the way of a hero walking straight at it.
+# one at 7,7, and a hero walking straight at it steps round it by themselves.
 stump-above | --map greyhold --at 10,8 --walk u,l,l,l,l | map=greyhold cell=\(5, 7\) | field
-stump-stops | --map greyhold --at 11,7 --walk l,l,l,l,l,l | map=greyhold cell=\(8, 7\) | field
+stump-round | --map greyhold --at 11,7 --walk l,l,l,l,l,l | map=greyhold cell=\([45], 7\) | field
+# How freely one walks among what stands about: held each of the eight ways from
+# every cell of the ways people take, nothing with open ground beside it stops
+# the hero (241 times in the Village, 756 in the City, before they stepped round).
+strolls-city | --map town --town-tier 4 --house-tier 4 --level 14 --day 3 --hour 11:00 strolls | map=town strolls=\d+ beside 0 .* | town
+strolls-inn | --map town_inn --town-tier 3 strolls | map=town_inn strolls=\d+ beside 0 .* | town rooms
+strolls-saltmere | --map saltmere --day 3 --hour 11:00 alone strolls | map=saltmere strolls=\d+ beside 0 .* | field
 # Walking up into a stump, the hero's figure hides it, and at town 10,17
 # they stopped dead on what read as open grass (PIX-672): from below they
 # step round it and walk on.

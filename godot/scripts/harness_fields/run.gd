@@ -83,3 +83,7 @@ func field_saves() -> String:
 
 func field_soundtrack() -> String:
 	return "%s %s" % [Sound.soundtrack, Sound.report()["music"]] if flags.has("music") else ""
+
+
+func field_strolls() -> String:
+	return report.noted("strolls")
