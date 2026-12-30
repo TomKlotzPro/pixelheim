@@ -114,6 +114,32 @@ func test_a_seal_takes_a_rank() -> void:
 	assert_eq(page.intro.text, "No skill points to spend.", "and says why not")
 
 
+## A whole tree's point alone to spend: the menu says "+1" beside Stats, and
+## the page opens on the seal that takes it (Tom, 2026-12-30: "no point to
+## spend", it said, on a stat). With a stat point too, on the weapon's stat.
+func test_the_page_opens_where_its_only_point_goes() -> void:
+	GameState.settings.reduce_motion = true
+	_lend("mage")
+	preload("res://test/whole_tree.gd").learn(GameState.hero)
+	GameState.hero.stat_points = 0
+	GameState.hero.skill_points = 1
+	var first: Dictionary = Skills.beyond_tracks()[0]
+	GameState.hero.beyond[first["id"]] = int(first["cap"])
+	var page := StatsScreen.new()
+	add_child_autofree(page)
+	assert_eq(page.selected, Skills.STATS.size() + 1, "the first seal is mastered, the second takes it")
+	assert_string_contains(page.count.text, "1 skill point")
+	assert_true(page.rows[page.selected]["enabled"])
+	assert_eq(_opened_on(1), Skills.STATS.find("intelligence"))
+
+
+func _opened_on(stat_points: int) -> int:
+	GameState.hero.stat_points = stat_points
+	var page := StatsScreen.new()
+	add_child_autofree(page)
+	return page.selected
+
+
 ## A pack past what the hero can carry says so and what it costs, until a
 ## point of strength carries it.
 func test_too_heavy_a_pack_is_said_until_strength_carries_it() -> void:

@@ -489,6 +489,30 @@ func test_the_chests_choice_stays_on_the_loaf_taken() -> void:
 	assert_eq(chest.selected, 0, "and W/S choose by place as ever")
 
 
+## Everything one needn't carry goes in at the barrel's first row, and Z moves
+## a whole stack where E moves one.
+func test_the_barrel_takes_a_stack_or_everything_at_once() -> void:
+	GameState.settlement.house = {"owned": true, "storage": {}}
+	GameState.pack.items = {"wolf_pelt": 4, "gem": 3, "potion_hp": 2, "letter_hale": 1}
+	var chest := HomeScreen.new()
+	chest.mode = "storage"
+	_open(chest)
+	assert_false(chest.rows.any(func(row: Dictionary) -> bool: return String(row["label"]).contains(Catalog.item_name("letter_hale"))), "a quest's letter has no place there")
+	assert_false(chest._command(_action("drop_all")).is_valid() and chest._has_all(), "nothing chosen, nothing for Z")
+	chest._select(chest.rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == "Store %s" % Catalog.item_name("wolf_pelt")))
+	assert_string_contains(chest._footer(), "Z  all of it")
+	chest._command(_action("drop_all")).call()
+	assert_eq(GameState.settlement.house["storage"], {"wolf_pelt": 4}, "the whole stack")
+	chest._select(0)
+	assert_false("Z  all of it" in chest._footer(), "a row that is everything already")
+	chest._command(_action("interact")).call()
+	assert_eq(GameState.settlement.house["storage"], {"wolf_pelt": 4, "gem": 3})
+	assert_eq(GameState.pack.items, {"potion_hp": 2, "letter_hale": 1})
+	assert_string_contains(chest.status.text, "3")
+	chest._command(_action("interact")).call()
+	assert_eq(chest.status.text, "Nothing left here that wants putting away.")
+
+
 ## PIX-614 gave Furnish a page beside its list, and the nook, whose page
 ## said nothing, kept its list alone on the right (PIX-639). Every fixture
 ## of the house has its page.

@@ -79,12 +79,15 @@ func _rows() -> Array[Dictionary]:
 	var pack := GameState.pack
 	match mode:
 		"storage":
-			for id: String in pack.items.keys():
-				out.append(_row_for(id, Text.t("store"), Text.t("Store %s") % Catalog.item_name(id), "×%d" % pack.items[id], true,
-					func() -> String: return "Stored." if GameState.household.store_item(id) else ""))
-			for id: String in GameState.settlement.house["storage"].keys():
-				out.append(_row_for(id, Text.t("take out"), Text.t("Take %s") % Catalog.item_name(id), "×%d" % GameState.settlement.house["storage"][id], true,
-					func() -> String: return "Taken." if GameState.household.take_item(id) else ""))
+			var stored: Dictionary = GameState.settlement.house["storage"]
+			if not pack.items.is_empty() or not stored.is_empty():
+				out.append(_all_away())
+			for id: String in pack.items:
+				# A quest's things weigh nothing, and are handed over from the pack.
+				if not Catalog.item(id).get("quest", false):
+					out.append(_barrel_row(id, Text.t("store"), Text.t("Store %s"), int(pack.items[id]), "Stored.", GameState.household.store_item))
+			for id: String in stored:
+				out.append(_barrel_row(id, Text.t("take out"), Text.t("Take %s"), int(stored[id]), "Taken.", GameState.household.take_item))
 		"workbench":
 			# By trade and level, a twin tagged with what it is made from,
 			# and a refusal saying what is missing, as at the counter (PIX-630).
@@ -127,6 +130,42 @@ func _rows() -> Array[Dictionary]:
 					func() -> String: return GameState.household.combine_potions(from), "It takes two.",
 				))
 	return out
+
+
+## Everything the hero needn't carry, into the barrel in one go.
+func _all_away() -> Dictionary:
+	var going := GameState.household.to_put_away()
+	var many := going.reduce(func(sum: int, id: String) -> int: return sum + int(GameState.pack.items[id]), 0) as int
+	return {
+		"icon": art("shared/satchel"), "label": Text.t("Put it all away"), "note": "×%d" % many if many > 0 else "", "verb": Text.t("put away"),
+		"words": Text.t("Everything but your potions, your food and what a quest is waiting for."),
+		"enabled": many > 0, "why": "Nothing left here that wants putting away.",
+		"action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_away(),
+	}
+
+
+## A stack on one side of the barrel or the other: E moves one of it over,
+## `all` the whole of it.
+func _barrel_row(id: String, verb: String, label: String, count: int, done: String, move: Callable) -> Dictionary:
+	var row := _row_for(id, verb, label % Catalog.item_name(id), "×%d" % count, true, func() -> String: return done if move.call(id) else "")
+	if count > 1:
+		row["all"] = func() -> String: return done if move.call(id, count) else ""
+	return row
+
+
+func _command(event: InputEvent) -> Callable:
+	if event.is_action_pressed("drop_all") and _has_all():
+		return _do.bind("all")
+	return super(event)
+
+
+func _has_all() -> bool:
+	return not resting and selected < rows.size() and rows[selected].has("all")
+
+
+func _footer() -> String:
+	var keys := super()
+	return keys.replace("Esc  close", "Z  all of it      Esc  close") if _has_all() else keys
 
 
 ## A bare shelf is the pack's empty drawer: a row that said so could be chosen,
