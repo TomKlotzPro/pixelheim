@@ -75,7 +75,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 # --- The report's fields, by name ---------------------------------------------
 
 ## What of the hero's gear is at home, and how much is left in the pack unworn.
-func field_kept(_report: HarnessReport) -> String:
+func field_kept(report: HarnessReport) -> String:
 	var kept := GameState.household.stored_gear().map(func(piece: Dictionary) -> String: return piece["itemId"])
 	return "" if kept.is_empty() else "barrel %s; spare %d" % [",".join(kept), GameState.household.spare_gear().size()]
 

@@ -114,5 +114,12 @@ def whet_table():
     return stand(c, 2, 1)
 
 
+def rail_bare():
+    """The pegs before Odo has sold anybody the right to hang a sword on them."""
+    from furniture import pegs
+    c, f = pegs(3)
+    return c, {k: v for k, v in f.items() if k != 'places'}
+
+
 def armoury():
-    return {f.__name__: f() for f in (outfit_stand, outfit_place, runner, shields, whet_table)}
+    return {f.__name__: f() for f in (outfit_stand, outfit_place, rail_bare, runner, shields, whet_table)}

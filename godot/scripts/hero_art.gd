@@ -136,7 +136,7 @@ const HAT := 8
 ## rig from the front, on wood in place of them, with no face, no bag and no
 ## scarf (tools/hand/stands.py), its weapon on end beside it.
 static func on_stand(worn: Dictionary) -> Texture2D:
-	var name := "stand %s" % [worn]
+	var name := "stand_%s" % [worn]
 	if _sheets.has(name):
 		return _sheets[name]
 	var said := FigureArt.table("hero/stands.json")

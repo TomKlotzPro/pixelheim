@@ -846,18 +846,15 @@
       "things": [["bush_2", 30.2, 5.0], ["bush_1", 30.0, 10.4], ["bush_3", -0.2, 11.6], ["flowerbed_red", 11.0, 14.4], ["flowerbed_yellow", 22.0, 14.4]]
     },
     "pieces": [
-      ["wall_lamp", 4, 0, -4],
+      ["wall_lamp", 4, 0],
       ["counter_bench", 5, 2],
       ["window_stone", 9, 0],
-      ["pegs_3", 10, 0, 8],
-      ["pegs_3", 13, 0, 8],
-      ["pegs_3", 16, 0, 8],
+      ["rail_bare", 13, 0, 8],
       ["window_stone", 20, 0],
-      ["wall_lamp", 21, 0, 4],
       ["whet_table", 9, 2, 8],
-      ["grindstone", 12, 2],
-      ["bench", 23, 2],
-      ["boots", 25, 2],
+      ["grindstone", 19, 2],
+      ["bench", 2, 2],
+      ["boots", 27, 2],
       ["crate", 26, 11],
       ["crate", 27, 11],
       ["runner", 4, 6],
@@ -892,8 +889,8 @@
         ["outfit_stand", 16, 10],
         ["outfit_stand", 20, 10]
       ],
-      "rack:1": [["weapon_wall", 10, 0, 8]],
-      "rack:2": [["weapon_wall", 10, 0, 8], ["shields", 13, 0, 8], ["arms_wall", 16, 0, 8]]
+      "rack:1": [["pegs_3", 13, 0, 8]],
+      "rack:2": [["armour_stand", 12, 2], ["pegs_3", 13, 0, 8], ["armour_stand_2", 17, 2], ["shields", 21, 0, 8]]
     }
   },
   "castle_garden": {
