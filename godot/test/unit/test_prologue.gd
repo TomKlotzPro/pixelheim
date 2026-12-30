@@ -349,6 +349,16 @@ func test_the_pack_opens_on_the_potion_for_a_hero_hurt_that_night() -> void:
 	assert_eq(Prologue.pack_row([]), 0, "an empty pack as it opens")
 
 
+## On the cap's beat the pack opened on the armour a hound had left.
+func test_the_pack_opens_on_the_cap_on_its_beat() -> void:
+	state.pack.gear.append(InventoryState.create_gear("leather_armor"))
+	state.pack.gear.append(InventoryState.create_gear("leather_cap"))
+	var rows: Array = state.pack.listing("all")
+	assert_ne(rows[0]["item_id"], "leather_cap", "the armour stands above it")
+	assert_eq(rows[Prologue.cap_row(rows)]["item_id"], "leather_cap")
+	assert_eq(Prologue.cap_row([]), 0, "an empty pack as it opens")
+
+
 ## PIX-505: the prompt stood over the roof, three cells from a hero below
 ## the well, and under the rim, on bare ground, for one facing down at it.
 func test_the_wells_prompt_sits_on_its_roof() -> void:
