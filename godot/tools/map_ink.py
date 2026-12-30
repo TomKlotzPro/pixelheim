@@ -144,14 +144,14 @@ def massif(seed: int, shoulders: list) -> Image.Image:
     return art
 
 
-def drawn(rows: str) -> Image.Image:
-    """A stamp drawn by hand, a letter a pixel."""
+def drawn(rows: str, inks: dict = {}) -> Image.Image:
+    """A stamp drawn by hand, a letter a pixel, some in `inks` of its own."""
     lines = rows.strip("\n").split("\n")
     wide = max(len(line) for line in lines)
     art = Image.new("RGBA", (wide, len(lines)), (0, 0, 0, 0))
     for y, line in enumerate(lines):
         for x, letter in enumerate(line):
-            art.putpixel((x, y), INKS[letter])
+            art.putpixel((x, y), inks.get(letter) or INKS[letter])
     return art
 
 
@@ -668,6 +668,167 @@ KRRK.....KRRK
 .KK.......KK.
 """]
 
+# A camp the crown keeps: its tent, and its colours over it ("R" the cloth's).
+CAMP = """
+.......KK......
+.......KRRKK...
+.......KRRRRK..
+.......KRrKK...
+.......KKK.....
+.......KK......
+......KWwK.....
+.....KWWwwK....
+.....KWWKwK....
+....KWWKKwwK...
+...KWWWKKKwwK..
+...KWWKKKKwwK..
+..KWWWKKKKwwwK.
+.KKKKKKKKKKKKKK
+...ssssssssssss
+"""
+
+# The crown's standard beside a place's name, and the country's flag in the
+# cartouche: a cloth ("L" lit, "M", "D" in shade) hung from a gilt bar.
+STANDARD = """
+......K......
+.....KYK.....
+KKKKKKYKKKKKK
+KYYYYYYYYYYgK
+KKKKKKKKKKKKK
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMMMMMDK.
+.KLMMMKMMMDK.
+.KLMMKtKMMDK.
+.KLMKKtKKMDK.
+.KKK.KtK.KKK.
+.....KtK.....
+.....KtKs....
+.....KKKsss..
+"""
+# The four cloths and what goes on them (tools/hand/places_walls.py's CLOTHS
+# and DEVICES, in the map's inks).
+CLOTHS = {
+    "red": ((216, 82, 58), (176, 50, 34), (126, 32, 28)),
+    "blue": ((104, 146, 192), (66, 104, 156), (44, 72, 116)),
+    "green": ((112, 152, 78), (74, 116, 60), (48, 82, 48)),
+    "plum": ((150, 98, 150), (112, 66, 116), (78, 44, 84)),
+}
+DEVICES = {
+    "crown": """
+.......
+Y..Y..Y
+YY.Y.YY
+YYYYYYY
+ggggggg
+.......
+YYYYYYg
+.......
+""", "flame": """
+...Y...
+..YY...
+..YYY..
+.YYYYY.
+.YYWYY.
+YYWWWYg
+.YWWWg.
+..ggg..
+""", "tower": """
+Y.YYY.g
+YYYYYgg
+.YYYYg.
+.YY.Yg.
+.YY.Yg.
+.YYYYg.
+.YYYYg.
+YYYYYgg
+""", "feather": """
+.....YY
+...YYgY
+..YYgYY
+.YYgYY.
+.YgY...
+..gYY..
+.g.....
+g......
+"""}
+ARMS = {
+    "crown": """
+........Y........
+.......YWY.......
+.Y......Y......Y.
+YWY....YYY....YWY
+.Y....YYYYY....Y.
+.YY...YYYYY...Yg.
+.YYY.YYYYYYY.YYg.
+.YYYYYYYYYYYYYgg.
+.YYYYYYYYYYYYYgg.
+..YYYYYYYYYYYgg..
+..ggggggggggggg..
+..YWYYYWYWYYYWg..
+..YYYYYYYYYYYYg..
+..ggggggggggggg..
+""", "flame": """
+.......Y.......
+......YY.......
+.....YYY.......
+.....YYYY...Y..
+....YYYYYY.YY..
+...YYYYYYYYYY..
+..YYYYYYYYYYY..
+..YYYYWYYYYYYY.
+.YYYYWWYYYYYYY.
+.YYYYWWWYYYYYYg
+.YYYWWWWWYYYYYg
+.YYYWWWWWWYYYgg
+..YYWWWWWWYYYg.
+..gYYWWWWYYYgg.
+...ggYYYYYggg..
+.....gggggg....
+""", "tower": """
+YYY.YYYYY.ggg
+YYY.YYYYY.ggg
+YYYYYYYYYYggg
+YYYYYYYYYYggg
+.gggggggggggg
+..YYYYYYYggg.
+..YYYggYYggg.
+..YYYggYYggg.
+..YYYggYYggg.
+..YYYYYYYggg.
+..YYYYYYYggg.
+..YYYYYYYggg.
+..YYYggYYggg.
+..YYggggYggg.
+..YYggggYggg.
+.YYYggggYYggg
+YYYYggggYYggg
+""", "feather": """
+............YYY.
+..........YYYYYY
+........YYYYYgYY
+......YYYYYYgYYY
+.....YYYYYYgYYY.
+....YYYYYYgYYYY.
+....YYYYYgYYYY..
+...YYYYYgYYYYY..
+...YYYYgYYYY....
+...YYYgYYYYYY...
+...YYgYYYYY.....
+...YgYYYYY......
+...gYYYY........
+..gY............
+.gg.............
+gg..............
+"""}
+
 
 FLOWERS = ["""
 .R...
@@ -744,6 +905,70 @@ def sign(what: str) -> Image.Image:
     pen.arc([1, 1, 11, 11], 20, 160, fill=INKS["w"])
     art.alpha_composite(drawn(SIGNS[what]), (3, 3))
     return art
+
+
+def dyed(rows: str, cloth: str) -> Image.Image:
+    """`rows` drawn with the crown's cloth of that colour."""
+    lit, own, shade = (tone + (255,) for tone in CLOTHS[cloth])
+    return drawn(rows, {"L": lit, "M": own, "D": shade, "r": shade, "R": own})
+
+
+def standard(cloth: str, device: str) -> Image.Image:
+    art = dyed(STANDARD, cloth)
+    art.alpha_composite(drawn(DEVICES[device]), (3, 6))
+    return art
+
+
+def flag(cloth: str) -> Image.Image:
+    """The country's flag as the cartouche shows it, bare: its cloth in three
+    soft folds, cut in two at the foot, on a gilt bar."""
+    wide, tall = 33, 46
+    lit, own, shade = (tone + (255,) for tone in CLOTHS[cloth])
+    art = Image.new("RGBA", (wide, tall), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(art)
+    for x in range(3, wide - 3):
+        # The foot: two points, the notch between them; the hem dips with the folds.
+        foot = tall - 2 - round(9 * max(0.0, 1.0 - abs(x - 16) / 8.0))
+        tone = lit if x in (4, 5, 6, 14, 23) else shade if x in (3, 10, 11, 19, 20, 28, 29) else own
+        pen.line([x, 6, x, foot], fill=tone)
+        pen.point([x, foot], fill=INKS["g"])
+        pen.point([x, foot + 1], fill=INKS["K"])
+        pen.point([x, 6], fill=shade)
+    pen.line([2, 6, 2, tall - 2], fill=INKS["K"])
+    pen.line([wide - 3, 6, wide - 3, tall - 2], fill=INKS["K"])
+    pen.rectangle([0, 2, wide - 1, 5], fill=INKS["Y"], outline=INKS["K"])
+    pen.line([2, 4, wide - 3, 4], fill=INKS["g"])
+    pen.rectangle([15, 0, 17, 5], fill=INKS["Y"], outline=INKS["K"])
+    return art
+
+
+def arms(device: str) -> Image.Image:
+    """What the flag bears, in the middle of a stamp as large for all four."""
+    art = Image.new("RGBA", (17, 18), (0, 0, 0, 0))
+    big = drawn(ARMS[device])
+    art.alpha_composite(big, ((17 - big.width) // 2, (18 - big.height) // 2))
+    return art
+
+
+def scroll(part: str) -> Image.Image:
+    """The ribbon a name is lettered on: its left end, its middle, which runs
+    on, or its right end."""
+    wide, band, drop = 22, 27, 6
+    art = Image.new("RGBA", (wide, band + drop), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(art)
+    from_x = 0
+    if part != "middle":
+        from_x = 11
+        pen.polygon([(0, drop), (from_x + 5, drop), (from_x + 5, band + drop - 1), (0, band + drop - 1), (6, drop + band // 2)], fill=INKS["w"], outline=INKS["K"])
+        pen.polygon([(from_x, band - 1), (from_x + 5, band - 1), (from_x + 5, band + drop - 1)], fill=INKS["t"], outline=INKS["K"])
+    pen.rectangle([from_x, 0, wide, band - 1], fill=INKS["W"])
+    pen.line([from_x, band - 2, wide, band - 2], fill=INKS["w"])
+    pen.line([from_x, 0, wide, 0], fill=INKS["K"])
+    pen.line([from_x, band - 1, wide, band - 1], fill=INKS["K"])
+    if part != "middle":
+        pen.line([from_x, 0, from_x, band - 1], fill=INKS["K"])
+        pen.line([from_x + 1, 1, from_x + 1, band - 2], fill=INKS["w"])
+    return art.transpose(Image.FLIP_LEFT_RIGHT) if part == "right" else art
 
 
 def tower(pen: ImageDraw.ImageDraw, x: int, top: int, wide: int, foot: int, roof: int) -> None:
@@ -1010,6 +1235,11 @@ ROWS = [
     ("pin", [drawn(PIN)]),
     ("mark", [drawn(rows) for rows in MARKS]),
     ("compass", [compass(30)]),
+    ("camp", [dyed(CAMP, cloth) for cloth in CLOTHS]),
+    ("standard", [standard(cloth, device) for cloth in CLOTHS for device in DEVICES]),
+    ("flag", [flag(cloth) for cloth in CLOTHS]),
+    ("arms", [arms(device) for device in DEVICES]),
+    ("scroll", [scroll(part) for part in ("left", "middle", "right")]),
 ]
 
 

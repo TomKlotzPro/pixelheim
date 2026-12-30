@@ -368,7 +368,7 @@ static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Ar
 		var sum := Vector2.ZERO
 		for cell: Vector2i in seen:
 			sum += Vector2(cell)
-		out.append({"text": Catalog.place_name(sheet["id"]), "at": sum / seen.size() + Vector2(0.5, 0.5) + Vector2(sheet["at"]), "way": false})
+		out.append({"text": Catalog.place_name(sheet["id"]), "at": sum / seen.size() + Vector2(0.5, 0.5) + Vector2(sheet["at"]), "way": false, "of": sheet["id"]})
 	return out
 
 

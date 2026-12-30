@@ -257,6 +257,28 @@ static func on_walls(settlement: SettlementState) -> String:
 	return flag(settlement) if Royal.stands(Royal.WALLS, settlement) else ""
 
 
+## Whether the post road to `place` is safe: every camp by it on the Ashenreach
+## is the crown's, or with none there the one at its end.
+static func road_safe(place: String, settlement: SettlementState) -> bool:
+	var road := Routes.path_cells(place)
+	var by_it := camps().filter(func(entry: Dictionary) -> bool:
+		return entry["mapId"] == Routes.MAP and road.any(func(cell: Vector2i) -> bool: return Vector2(cell - _cell(entry["post"][0])).length() <= WATCH))
+	if by_it.is_empty():
+		by_it = camps().filter(func(entry: Dictionary) -> bool: return entry["mapId"] == place)
+	return not by_it.is_empty() and by_it.all(func(entry: Dictionary) -> bool: return is_free(entry["id"], settlement))
+
+
+## What the map and the journal say of `map_id` once its place has joined, and
+## what the crown owes it still; "" for any other.
+static func said_of(map_id: String, settlement: SettlementState) -> String:
+	var entry := one(joined(settlement), "mapId", map_id)
+	if entry.is_empty():
+		return ""
+	var with := Country.over(map_id, settlement)
+	var line := Text.t("With the crown.") if with == "" else Text.t("Part of %s.") % with
+	return line if not owed(entry["id"], settlement) else line + " " + Text.t("Still owed: %s.") % entry["promise"]["thing"]
+
+
 static func one(list: Array, by: String, value: String) -> Dictionary:
 	for entry: Dictionary in list:
 		if entry[by] == value:

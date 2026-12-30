@@ -24,6 +24,7 @@ const HOP_PX := 3.0
 
 var places := MapPlaces.new(self)
 var names := MapNames.new(self)
+var country := MapCountry.new(self)
 ## The paper round the names and the marks' rings, and what the sheet is seen
 ## by: day, or the lookout's night.
 var paper_ink := Color("efe0b6")
@@ -67,6 +68,8 @@ var _bed: Control
 var rose := Rect2()
 ## The gates shut on this page whose ground was seen (MapPlaces.shut_gates).
 var gates: Array[Dictionary] = []
+## The post roads on it no camp threatens any more (Realm.road_safe).
+var safe: Array[String] = []
 ## What the page names, before it's placed (Atlas.page_labels).
 var _named: Array[Dictionary] = []
 ## How far the chosen waypoint's ring has grown and the hero's pin hopped
@@ -133,7 +136,9 @@ func _lay_out() -> void:
 		_bed.queue_redraw()
 	gates = places.shut_gates()
 	_named = Atlas.page_labels(on_page(), discovered)
+	safe = places.safe_roads()
 	rose = _bare_corner()
+	country.lay_out(_named)
 
 
 ## Whether the page is blank but for a patch or two: next to nothing of it
@@ -180,14 +185,19 @@ func _bare_corner() -> Rect2:
 	for corner: Vector2 in [Vector2(0, 1), Vector2(1, 1), Vector2(0, 0), Vector2(1, 0)]:
 		var box := Rect2(Vector2.ONE * ROSE_GAP + spare * corner, size).abs()
 		box.position = box.position.floor()
-		var over := Rect2i(Rect2(box.grow(ROSE_GAP).position / tile_px, box.grow(ROSE_GAP).size / tile_px))
-		var bare := true
-		for y in range(maxi(over.position.y, 0), mini(over.end.y + 1, cells.y)):
-			for x in range(maxi(over.position.x, 0), mini(over.end.x + 1, cells.x)):
-				bare = bare and _seen[y * cells.x + x] == 0
-		if bare and not places.waypoints().any(func(entry: Dictionary) -> bool: return box.has_point(_center(entry["cell"]))):
+		if is_bare(box):
 			return box
 	return Rect2()
+
+
+## Whether nothing seen and no waypoint is in `box` (px), nor close round it.
+func is_bare(box: Rect2) -> bool:
+	var over := Rect2i(Rect2(box.grow(ROSE_GAP).position / tile_px, box.grow(ROSE_GAP).size / tile_px))
+	for y in range(maxi(over.position.y, 0), mini(over.end.y + 1, cells.y)):
+		for x in range(maxi(over.position.x, 0), mini(over.end.x + 1, cells.x)):
+			if _seen[y * cells.x + x] != 0:
+				return false
+	return not places.waypoints().any(func(entry: Dictionary) -> bool: return box.has_point(_center(entry["cell"])))
 
 
 # --- The maps on it ------------------------------------------------------------
@@ -257,9 +267,9 @@ func _framed_box(framed: Dictionary) -> Rect2:
 
 
 ## Every mark drawn on the page as the box it covers: the waypoints', the shut
-## gates', the lairs', the post's, the forgetter's, the hero's and the quest
-## givers', the goal's and the story's diamonds, and the chosen waypoint's ring
-## at its widest and its tag.
+## gates', the lairs', the crown's tents, the post's, the forgetter's, the
+## hero's and the quest givers', the goal's and the story's diamonds, and the
+## chosen waypoint's ring at its widest and its tag.
 func mark_boxes() -> Array[Rect2]:
 	var mark := mark_px()
 	var marked: Array[Vector2i] = []
@@ -268,6 +278,7 @@ func mark_boxes() -> Array[Rect2]:
 	for gate: Dictionary in gates:
 		marked.append(gate["cell"])
 	marked.append_array(places.lairs())
+	marked.append_array(places.camps())
 	marked.append_array(places.post_cells())
 	if places.forgetter_cell() != Bearing.NOWHERE:
 		marked.append(places.forgetter_cell())
@@ -379,9 +390,12 @@ func _draw() -> void:
 	if rose.has_area():
 		var shape: Array = MapGround.STAMPS["compass"]
 		draw_texture_rect_region(MapGround.SHEET, rose, Rect2(0, shape[0], shape[1], shape[2]), Color(1, 1, 1, 0.8))
+	country.draw()
 	_draw_roads()
 	names.draw_labels()
 	var mark := mark_px()
+	for cell in places.camps():
+		MapCountry.tent_on(self, _center(cell))
 	# Every waypoint where it stands, greyed until it's open.
 	for entry: Dictionary in places.waypoints():
 		_stamp(_center(entry["cell"]), "open" if MapPlaces.is_open(entry["waypoint"]) else "closed")
@@ -421,11 +435,17 @@ func _draw() -> void:
 
 
 ## Each post road in gold along its road (Routes.path_cells), over the
-## ground the hero has seen and nowhere else.
+## ground the hero has seen and nowhere else; a safe one whole.
 func _draw_roads() -> void:
+	draw_road(self, road_runs())
+
+
+## The roads' stitches, [from, to] in px.
+func road_runs() -> Array:
 	var roads := places.mapped()
+	roads.append_array(safe.filter(func(place: String) -> bool: return place not in roads))
 	if roads.is_empty():
-		return
+		return []
 	var seen: Dictionary = GameState.world.discovered.get(Routes.MAP, {})
 	var at := at_of(Routes.MAP)
 	var runs: Array = []
@@ -434,9 +454,9 @@ func _draw_roads() -> void:
 		for i in range(1, path.size()):
 			# A stitch two cells long, a cell between: by the ground, so two
 			# roads running together keep one thread.
-			if (path[i].x + path[i].y) % 3 != 0 and seen.has(path[i - 1]) and seen.has(path[i]):
+			if (place in safe or (path[i].x + path[i].y) % 3 != 0) and seen.has(path[i - 1]) and seen.has(path[i]):
 				runs.append([_center(path[i - 1] + at).floor(), _center(path[i] + at).floor()])
-	draw_road(self, runs)
+	return runs
 
 
 ## A post road's stitches (`runs`: [from, to] px), gold in the pen's ink,
