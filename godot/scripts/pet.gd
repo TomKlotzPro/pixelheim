@@ -786,7 +786,8 @@ func _after(seconds: float, what: Callable) -> void:
 
 
 func _say() -> void:
-	Sound.play(Sound.voice_for(id, "attack", fights.get("voice", "whiff")), true, VOICE[age], VOICE_DB)
+	var voice := Sound.voice_for(id, "attack", fights.get("voice", "whiff"))
+	Sound.play(voice, true, VOICE[age], VOICE_DB)
 
 
 ## Where its breath comes out: the far end of its head as it strikes.
