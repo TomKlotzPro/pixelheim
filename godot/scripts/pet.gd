@@ -60,13 +60,29 @@ const UP_AFTER := 1.5
 ## Stroked: so far past its place the hero reaches it, and how long it is glad.
 const HAND_OUT := 14.0
 const GLAD_S := 0.9
-## Growing: it shakes itself, the light comes in, and it is the next one as
-## that goes; from no further than this off the hero.
-const SHAKES_S := 0.9
-const TURNS_S := 0.3
-const LIGHT_GOES_S := 0.8
+## It grows from no further than this off the hero.
 const GROWS_NEAR := 6.0 * MapView.TILE
-const GROWS_LIGHT := Color(1.0, 0.84, 0.52)
+## Its tricks (pets.json's `tricks`). `fetch`: one fall in so many, and how long it goes on
+## looking for what it is after. `growl`: how near the hero is too near. `hold`:
+## so many turns held by the first bite. `stand`: under this share of the hero's
+## health, from no further off them, and no oftener: a great foe still beats a
+## hero who only stands there.
+const FETCHES := 0.25
+const FETCH_S := 6.0
+const TOO_NEAR := 1.7 * MapView.TILE
+const HOLDS := 2
+const BADLY_HURT := 0.3
+const STEPS_IN := 4.0 * MapView.TILE
+const STEPS_IN_EVERY := 12.0
+## `nose`: a chest so many cells off, once the hero has stood so long, and how
+## far ahead of them it goes to point at it. `claws`: a scratch bleeds this
+## share of its blow a turn, for so many. `shadow`: what its first blow counts.
+const SMELLS := 14
+const SMELLS_AFTER := 1.2
+const POINTS := 2.2 * MapView.TILE
+const BLEEDS := 0.08
+const BLEED_TURNS := 3
+const FROM_THE_DARK := 2.0
 
 ## Its head's share of its height, for the HUD.
 const HEAD := 0.56
@@ -96,8 +112,17 @@ var _struck := 0
 var _follows := false
 var _held := 0.0
 var _next_bark := 0.0
+var _next_step_in := 0.0
 ## The moment it grows in, while it runs.
-var _growing: Tween
+var _growing: GrowthScreen
+## Those it has struck already, by id; what it has gone to fetch ({at, gains,
+## left}); the chest it points at, those it has said it smells, and whether
+## it has sniffed about since the hero stopped.
+var _struck_by_it := {}
+var _brings := {}
+var _smells := NO_CELL
+var _smelt := {}
+var _sniffed := false
 
 
 ## The hero's animal beside them, and nobody where they have none or on a
@@ -192,6 +217,10 @@ func title() -> String:
 func come_up() -> void:
 	if down():
 		get_up(UP_WITH)
+	if not _brings.is_empty():
+		_give()
+	_struck_by_it.clear()
+	_smells = NO_CELL
 	var hero := world.player.global_position
 	_ahead = world.player.facing
 	_hero_was = hero
@@ -230,6 +259,8 @@ func _physics_process(delta: float) -> void:
 	# A step, not a door or a line of the Reach.
 	if went.length() > 0.1 and went.length() < MapView.TILE:
 		_still_for = 0.0
+		_sniffed = false
+		_smells = NO_CELL
 		if hero.distance_to(Packs.middle(_by_bed)) > BED_LEFT:
 			_by_bed = NO_CELL
 		_ahead = Vector2.from_angle(rotate_toward(_ahead.angle(), went.angle(), SWINGS * delta))
@@ -251,7 +282,11 @@ func _physics_process(delta: float) -> void:
 	var foe := _pick_foe()
 	if foe != null:
 		_fight(foe, delta)
+	elif not _brings.is_empty():
+		_fetch(delta)
 	else:
+		if not _sniffed and _still_for > SMELLS_AFTER and not world.foes.in_fight(Foes.CALM_S):
+			_sniff()
 		_follow(delta)
 
 
@@ -272,17 +307,19 @@ func _follow(delta: float) -> void:
 			play("idle")
 			return
 		_walk_to(to, clampf(apart * EAGER, AMBLE, HURRY), delta)
-		_give_way(delta)
+		_give_way(to, delta)
 		return
 	_going = false
 	_stand(delta)
 
 
-## Off the hero's toes as they come through it.
-func _give_way(delta: float) -> void:
+## Off the hero's toes as they come through it, or as it goes `to` their other
+## side: round them.
+func _give_way(to: Vector2, delta: float) -> void:
 	var hero := world.player.global_position
 	var off := global_position - hero
-	var out := hero + (off if off != Vector2.ZERO else _ahead.orthogonal()).normalized() * TOES
+	var way := rotate_toward((off if off != Vector2.ZERO else _ahead.orthogonal()).angle(), (to - hero).angle(), SWINGS * delta)
+	var out := hero + Vector2.from_angle(way) * TOES
 	if off.length() < TOES and Packs.walks_straight(world.map, global_position, out):
 		global_position = global_position.move_toward(out, HURRY * delta)
 
@@ -293,6 +330,11 @@ func _give_way(delta: float) -> void:
 func _place(hero: Vector2) -> Vector2:
 	if _by_bed != NO_CELL:
 		return Packs.middle(_by_bed)
+	if _smells != NO_CELL:
+		var to := Packs.middle(_smells) - hero
+		var spot := hero + to.limit_length(minf(POINTS, to.length() - MapView.TILE))
+		if to.length() > 2.0 * MapView.TILE and not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
+			return spot
 	var back := -_ahead * near
 	var side := _ahead.orthogonal() * near
 	var his := side.dot(world.companion.global_position - hero) if world.companion != null else 0.0
@@ -315,6 +357,10 @@ func _stand(delta: float) -> void:
 	_quiet += delta
 	if _quiet > SITS_AFTER and _by_bed == NO_CELL and _still_for > SITS_AFTER:
 		_by_bed = _bed_foot(BED_NEAR)
+	if _smells != NO_CELL:
+		facing = Gait.dir_of(Packs.middle(_smells) - global_position)
+		play("idle" if _quiet < LOOKS.x else "sit")
+		return
 	if _quiet > SLEEPS_AFTER or (_by_bed != NO_CELL and _quiet > LOOKS.x):
 		play("sleep")
 		return
@@ -378,9 +424,7 @@ func stroke() -> void:
 	world.player.drawing.reach()
 	facing = "left" if to.x > 0.0 else "right"
 	_going = false
-	_quiet = 0.0
-	_held = GLAD_S
-	play("joy")
+	glad()
 	PetLight.heart(self, Vector2(0, _top("joy") - 9.0))
 	Sound.play("skill_docked", true, 1.0, VOICE_DB)
 
@@ -396,58 +440,28 @@ func figure() -> Rect2:
 
 
 func grows() -> bool:
-	return _growing != null and _growing.is_valid()
+	return is_instance_valid(_growing)
 
 
-## Old enough for its next age, and the moment calm.
+## Old enough for its next age, the moment calm, and nothing else on the screen.
 func _may_grow() -> bool:
-	return not grows() and age < Pets.age(GameState.settlement, id) and not down() and is_visible_in_tree() and not world.player.dead \
+	return not grows() and Screen.holds() == 0 and age < Pets.age(GameState.settlement, id) and not down() and is_visible_in_tree() and not world.player.dead \
 			and not world.foes.in_fight(UP_AFTER) and global_position.distance_to(world.player.global_position) < GROWS_NEAR
 
 
-## It stops, shakes itself, the light comes in to it, and it stands there the
-## next one. The world goes on round it; Esc has done with it.
+## Into its next age, the world held still for it (GrowthScreen).
 func grow() -> void:
-	var to := Pets.age(GameState.settlement, id)
 	_going = false
 	_wind = -1.0
-	play("idle")
-	_growing = create_tween()
-	if not GameState.settings.reduce_motion:
-		var rest := sprite.position
-		PetLight.gather(self, Vector2(0, _top() / 2.0), Vector2(half * 2.0, -_top()), SHAKES_S + TURNS_S)
-		for shake in 8:
-			_growing.tween_property(sprite, "position:x", rest.x + (1.5 if shake % 2 == 0 else -1.5), SHAKES_S / 9.0)
-		_growing.tween_property(sprite, "position:x", rest.x, SHAKES_S / 9.0)
-		_growing.parallel().tween_method(_whiten, 0.0, 1.0, TURNS_S)
-		_growing.tween_callback(_grown.bind(to))
-		_growing.tween_method(_whiten, 1.0, 0.0, LIGHT_GOES_S).set_ease(Tween.EASE_IN)
-	else:
-		_growing.tween_callback(_grown.bind(to))
-	_growing.tween_callback(play.bind("joy"))
-	_growing.tween_interval(GLAD_S)
+	_growing = GrowthScreen.of(self, Pets.age(GameState.settlement, id))
+	world.add_child(_growing)
 
 
-## How white it stands, 0 to 1, whichever of its figures it wears.
-func _whiten(much: float) -> void:
-	Juice.shines(sprite).call(much)
-
-
-func _grown(to: int) -> void:
-	wear(to)
-	_whiten(0.0 if GameState.settings.reduce_motion else 1.0)
-	hp = most()
-	var middle := global_position + Vector2(0, _top() / 2.0)
-	world.fx.skill_flash(middle, GROWS_LIGHT, true, self, 0.2)
-	world.fx.float_text(Text.t("%s has grown") % called, global_position + Vector2(0, _top() - 16.0), UiStyle.GOLD, true, self)
-	Sound.play("ascend_flare")
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if grows() and event.is_action_pressed("menu"):
-		_growing.custom_step(SHAKES_S + TURNS_S + LIGHT_GOES_S + GLAD_S)
-		_growing.kill()
-		get_viewport().set_input_as_handled()
+## Its joy, for a moment.
+func glad() -> void:
+	_quiet = 0.0
+	_held = GLAD_S
+	play("joy")
 
 
 # --- Fighting -----------------------------------------------------------------
@@ -591,8 +605,16 @@ func _land(on: int) -> void:
 	var had := int(foe.fighter["hp"])
 	Juice.flash(foe.sprite)
 	world.fx.skills.impact(foe, global_position)
-	foe.wounds.take_help(blow_on(foe), self, false)
+	var first := not _struck_by_it.has(on)
+	_struck_by_it[on] = true
+	var sudden := first and _knows("shadow")
+	var takes := roundi(blow_on(foe) * (FROM_THE_DARK if sudden else 1.0))
+	foe.wounds.take_help(takes, self, sudden)
 	dealt += maxi(0, had - int(foe.fighter["hp"]))
+	if first and _knows("hold"):
+		foe.wounds.freeze(HOLDS)
+	if _knows("claws"):
+		foe.wounds.afflict({"kind": "bleed", "chance": 1.0, "turns": BLEED_TURNS, "power": maxi(1, roundi(takes * BLEEDS))})
 
 
 ## What a blow of its takes from `foe`.
@@ -624,11 +646,89 @@ func _bark() -> bool:
 	_held = HELD
 	play("attack")
 	_calls_out()
+	if _knows("growl"):
+		for foe in foes:
+			if foe.global_position.distance_to(hero) <= TOO_NEAR:
+				foe.wounds.push(hero, Juice.shove(true, false))
 	return true
 
 
 func _calls_out() -> void:
 	Sound.play(Sound.voice_for(id, "attack", "whiff"), true, VOICE[age], VOICE_DB)
+
+
+# --- Its tricks -----------------------------------------------------------------
+
+## Whether it has learnt `trick`, one an age (Pets.tricks).
+func _knows(trick: String) -> bool:
+	return Pets.knows(GameState.settlement, trick)
+
+
+## `foe` has fallen: now and then one more of what its kind carries is the
+## hero's (`fetch`), and it goes for it once the fight leaves it time.
+func sent_for(foe: Enemy) -> void:
+	if down() or not _knows("fetch") or Prologue.of_ash(GameState.progression.prologue, foe.fighter):
+		return
+	# Never what is had once (Fafnyr's scale).
+	var carried := Bestiary.drops_of(foe.fighter["id"]).filter(func(one: Dictionary) -> bool: return not one.has("once"))
+	if carried.is_empty() or GameState.roll.call() >= FETCHES:
+		return
+	var item: String = carried[0]["itemId"]
+	GameState.pack.add_item(item)
+	var gains := Gains.none()
+	Gains.add_item(gains, item)
+	_brings = {"at": foe.global_position, "gains": gains, "left": FETCH_S}
+
+
+## To where it lies, and there it is: in the pack already, whatever keeps it.
+func _fetch(delta: float) -> void:
+	_quiet = 0.0
+	_brings["left"] -= delta
+	if _brings["left"] <= 0.0 or global_position.distance_to(_brings["at"]) < half + 4.0:
+		_give()
+		glad()
+		return
+	_walk_to(_brings["at"], HURRY, delta)
+
+
+func _give() -> void:
+	world.fx.show_gains(_brings["gains"], global_position + Vector2(0, _top()), true, true)
+	_brings = {}
+
+
+## A blow that was for the hero, badly hurt and not far: it is in its way
+## (`stand`). Whether it was.
+func steps_in(damage: int) -> bool:
+	var hero := GameState.hero
+	if down() or grows() or hero.hp > int(hero.stats["maxHp"]) * BADLY_HURT or not _knows("stand") \
+			or GameClock.played() < _next_step_in or global_position.distance_to(world.player.global_position) > STEPS_IN:
+		return false
+	_next_step_in = GameClock.played() + STEPS_IN_EVERY
+	world.fx.float_text(Text.t("%s steps in") % called, global_position + Vector2(0, _top()), BLOW)
+	world.fx.dust(global_position)
+	take_hit(damage)
+	return true
+
+
+## The hero has stopped: the nearest chest they haven't opened, near enough for
+## its nose (`nose`), and it goes and points at it.
+func _sniff() -> void:
+	_sniffed = true
+	if not _knows("nose"):
+		return
+	var here := Packs.cell_of(world.player.global_position)
+	var near_one := {}
+	for chest: Dictionary in Interactables.chests_on(world.map.id):
+		var at := Vector2i(int(chest["x"]), int(chest["y"]))
+		if GameState.spoils.is_opened(chest) or not Interactables.lies_out(chest, GameState.progression.quests) or here.distance_to(at) > SMELLS:
+			continue
+		if near_one.is_empty() or here.distance_squared_to(at) < here.distance_squared_to(_smells):
+			near_one = chest
+			_smells = at
+	if near_one.is_empty() or _smelt.has(near_one["id"]):
+		return
+	_smelt[near_one["id"]] = true
+	world.fx.float_text(Text.t("%s smells something") % called, global_position + Vector2(0, _top()), UiStyle.GOLD)
 
 
 # --- Struck, lying down, up again -----------------------------------------------

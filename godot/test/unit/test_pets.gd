@@ -40,6 +40,36 @@ func test_one_grows_every_five_levels_and_those_at_home_learn_half() -> void:
 	assert_eq(Pets.age(town, "dog"), Pets.AGES - 1, "no further than the last")
 
 
+## The first dog or cat costs nothing, whatever else is theirs already; the
+## next is paid for.
+func test_the_first_is_free_and_the_next_is_not() -> void:
+	assert_eq([Pets.price(town, "dog"), Pets.price(town, "cat")], [0, 0])
+	Pets.adopt(town, "cat", "Soot", "black")
+	assert_eq(Pets.price(town, "dog"), int(Pets.kind("dog")["price"]))
+	assert_gt(Pets.price(town, "dog"), 0)
+
+
+func test_a_name_keeps_to_its_length_and_is_never_only_spaces() -> void:
+	assert_eq(Pets.name_of("  Biscuit "), "Biscuit")
+	assert_eq(Pets.name_of("   "), "")
+	assert_eq(Pets.name_of("Bartholomewsworthy"), "Bartholomewswort")
+	for row: Dictionary in Pets.data()["kinds"]:
+		for coat: Dictionary in row["coats"]:
+			assert_lte(String(coat.get("called", "")).length(), Pets.NAME_MOST, "%s %s" % [row["id"], coat["id"]])
+
+
+## Hortense writes once an age, and only when it brought somebody.
+func test_a_letter_when_the_village_brings_a_new_kind() -> void:
+	var kinds := [{"id": "dog", "tier": 1}, {"id": "owl", "tier": 3}]
+	assert_eq(Pets.letter(town, [], kinds), "", "what was there from the first is no news")
+	town.town_tier = 2
+	assert_eq(Pets.letter(town, [], kinds), "", "nobody came with this one")
+	town.town_tier = 3
+	var key := Pets.letter(town, [], kinds)
+	assert_ne(key, "")
+	assert_eq(Pets.letter(town, [key], kinds), "", "told once")
+
+
 func test_every_coat_of_every_age_is_drawn() -> void:
 	for row: Dictionary in Pets.data()["kinds"]:
 		assert_eq(row["ages"].size(), Pets.AGES, row["id"])

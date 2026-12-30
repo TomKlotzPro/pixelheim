@@ -9,12 +9,12 @@ func _ids(npcs: Array[Dictionary]) -> Array:
 
 
 func test_town_folk_follow_the_town_tier() -> void:
-	assert_eq(_ids(Npcs.on_map("town", 1, [])), ["elder", "shrine_keeper", "villager_ana", "villager_bram", "town_cat", "town_dog"])
+	assert_eq(_ids(Npcs.on_map("town", 1, [])), ["elder", "shrine_keeper", "villager_ana", "villager_bram", "town_cat", "town_dog", "hortense"])
 	assert_eq(
 		_ids(Npcs.on_map("town", 4, [])),
 		[
 			"elder", "shrine_keeper", "villager_ana", "villager_bram", "settler_mira", "settler_tomas",
-			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell",
+			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell", "hortense",
 			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick", "recruit_spear", "recruit_shield", "recruit_bow",
 		]
 	)
@@ -32,13 +32,14 @@ func test_recruits_wait_in_the_wilds_until_they_settle() -> void:
 ## The town's age is Pixelheim's alone (PIX-328): the other villages never
 ## burned, so their people (the four hubs', the mountain's) and the
 ## recruits waiting in the wilds stand on their maps at every age, the
-## Ashes too, with or without the buildings; Pixelheim's own still wait.
+## Ashes too, with or without the buildings; Pixelheim's own still wait, and so
+## does whoever is on the road till they move in (Hortense, `until`).
 func test_the_other_places_people_are_home_at_every_age() -> void:
 	var maps := {}
 	for tier in range(0, Town.MAX_TIER + 1):
 		for done: Variant in [null, Town.projects_through(tier)]:
 			for npc: Dictionary in Npcs._data()["npcs"]:
-				if Catalog.place_name(npc["mapId"]) != Catalog.place_name("town"):
+				if Catalog.place_name(npc["mapId"]) != Catalog.place_name("town") and not npc.has("until"):
 					maps[npc["mapId"]] = true
 					assert_has(_ids(Npcs.on_map(npc["mapId"], tier, [], done)), npc["id"], "%s on %s at age %d" % [npc["id"], npc["mapId"], tier])
 			for recruit: Dictionary in Npcs._data()["recruits"]:

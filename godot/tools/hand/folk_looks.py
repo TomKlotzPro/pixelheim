@@ -2636,7 +2636,50 @@ WHO['rowan'] = dict(
           {'things': [('mirror2', 'r', 0)], 'r': [(29, 29), (32, 31), (32, 28)], 'l': [(17, 29), (14, 25), (17, 19)], 'face': 'smile'}, {'things': [('mirror2', 'r', 0)], 'r': [(29, 29), (32, 31), (32, 28)], 'face': 'smile', 'air': [(38, 21, R('.W. WWW .W.'))]}])
 
 
-# ------------------------------------------------------------------ the crowd: nameless folk of the town (assets/data/crowd.json)
+# ---------------------------------------------------------------- the road's own: she sells animals, and says what is wrong with them first
+WHO['hortense'] = dict(
+    build='stout_robe', skin='tan', H=('ash', 4), A=('slate', 3), C=('chestnut', 3), X=('straw', 3), sleeve='wvV', line='V', bare=.6, sit='mug',
+    head=((1, R('''...............
+                   ............uu.
+                   ...HHhh...WWWuu
+                   ..HHhjhhhWWwwu.
+                   .HHhjhhhhWwwv..
+                   HHhjhhhhjwvJ...
+                   .HhffffffjhjJ..
+                   HHf^fff^fshjJ..
+                   hhfefffefsjjJ..
+                   .hsfFfffssjJ...
+                   .j.fsmmsfsj....
+                   ...sffffss.....''')),
+          (-1, R('''..............
+                    .uu...........
+                    uuWWWHHhh.....
+                    .uwwWWhhhhh...
+                    ..vwwWhjhhhF..
+                    ...HvwhhjfffF.
+                    ..HHhhjhjfff..
+                    .HHhhjhjsF^f..
+                    .HhhjJhfsfeff.
+                    .hhjJ.hssfsff.
+                    ..jJj..ssfmm..
+                    .......ssfff..''')),
+          (-1, R('''...............
+                    .uu............
+                    uuWWW.HHHh.....
+                    .uwwWWHhhjhh...
+                    ..vwwWhhjhhhj..
+                    ...HvwhjhhhhjJ.
+                    ..HHhhjhhjhhjJ.
+                    ..HhhjhhjhhjhJ.
+                    ..hhhjhhjhhjjJ.
+                    ...hjhHHhjhjJ..
+                    ....jHhhjjJ....
+                    .....hhjjJ.....'''))),
+    over={0: (-5, 0, R('.CWffffwD. .CcXffxcD. .CcccWTcD. .CccDDDdD. .CccCcddD.')), 1: (-3, 0, R('..CWff. ..CcXx. ..CccT ..CcDD ..Cccd')), 2: (-5, 0, R('.C......D. ..C....D.. ...Cc.D... ....cd.... CcccccccdD'))},
+    low={0: (-5, 6, R('CccccccddD CcTcgccDDD CDDDDccCCD CCCcDcccdD CcccDcccdD cccddccddD')), 1: (0, 6, R('Cccd CcTd CDDD CCcD Cccd ccdd'))},
+    rest={0: {'l': [(16, 30), (13, 33), (17, 35)], 'r': [(30, 30), (33, 33), (29, 35)]}, 1: {'r': [(21, 29), (17, 33), (22, 35)]}, 2: {'l': [(16, 30), (13, 33), (17, 35)], 'r': [(30, 30), (33, 33), (29, 35)]}},
+    task=[{}, {'r': [(30, 30), (33, 31), (30, 27)], 'front': 'r'}, {'r': [(30, 30), (33, 31), (30, 27)], 'front': 'r', 'head': (1, 0), 'face': 'shut'}, {'r': [(30, 30), (33, 31), (31, 28)], 'front': 'r', 'head': (1, 0)}])
+
 
 def alike(of, without='', **own):
     """Somebody whose hair is cut as `of`'s, and nothing else is theirs; `without`: the letters of what that one wears in it, or what is there instead."""

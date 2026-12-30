@@ -1,0 +1,3 @@
+# Hortense's story's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name.
+tracks | what Hortense's story shows: the morning's prints (drawn or gone, and how many of their cells were walked over), the sausage on the path, where the puppy and the kitten are (under, behind, out; none without her cart) and the last words over Sela or the cart: prints:drawn.3 sausage:there cart:under.under

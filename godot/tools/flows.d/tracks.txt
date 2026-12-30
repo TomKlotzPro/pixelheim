@@ -1,0 +1,20 @@
+# Hortense's story, which nothing announces (features/tracks): its flows, as in tools/flows.txt.
+# Each morning small prints from the inn's back wall to the path outside, gone by noon; none before the inn stands, nor once followed.
+tracks-prints | --map town --at 42,12 --town-tier 1 --day 3 --hour 08:00 --wait 2 | map=town tracks=prints:drawn\.0 .* | town story
+tracks-prints-reach | --map overworld --at 48,39 --town-tier 1 --day 3 --hour 08:00 --wait 2 | map=overworld tracks=prints:drawn\.\d sausage:there cart:under\.under | travel story
+tracks-prints-noon | --map town --at 42,12 --town-tier 1 --day 3 --hour 12:30 --wait 2 | map=town tracks=prints:gone\.0 .* | town story
+tracks-prints-early | --map town --at 42,12 --town-tier 0 --day 3 --hour 08:00 --wait 2 | map=town tracks= | town story
+tracks-prints-followed | --map overworld --at 46,38 --town-tier 1 --day 3 --hour 08:00 --walk l,l,l,l,l,l,l,l,l,l,l,l --wait 0.5 --lang en | plate=Two sets of small prints\..* tracks=prints:drawn\.\d+ .* | town story travel
+tracks-prints-once | --map town --at 42,12 --town-tier 1 --day 4 --hour 08:00 --seen tracks_prints --wait 2 | map=town tracks= | town story
+# The sausage on the path, picked up with E.
+tracks-sausage | --map overworld --at 32,37 --town-tier 1 --day 3 --hour 14:00 --keys s,e --wait 0.5 --lang en | plate=A sausage\..* tracks=.*sausage:gone.* | travel story
+# Sela to herself as the hero goes by, no mark for it; the yaps by the cart at night.
+tracks-grumble | --map town_inn --at 8,7 --town-tier 1 --day 3 --hour 14:00 --keys w,w,wait --wait 0.5 --lang en | map=town_inn tracks=.*said:Another sausage gone\. | town rooms story
+tracks-yaps | --map overworld --at 32,38 --town-tier 1 --day 3 --hour 22:00 --wait 3 --lang en | tracks=.*cart:.*said:\(.*\) | travel night story
+# The two under the cart, behind her once somebody is near; E on Hortense: a sausage is what they'd come out for.
+tracks-bolt | --map overworld --at 30,44 --town-tier 1 --day 3 --hour 08:00 --wait 3 | tracks=.*cart:behind\.behind.* | travel story
+tracks-asks | --map overworld --at 29,44 --town-tier 1 --day 3 --hour 08:00 --keys w,e --wait 0.5 --lang en | open=dialogue_box said=If it's about a sausage, I know nothing\. | travel story
+tracks-gives | --map overworld --at 29,44 --town-tier 1 --day 3 --hour 08:00 --seen tracks_sausage,tracks_cart --keys w,e,e,e,e,e,e,e,e,e,e,e,e --wait 1 --lang en | open=none tracks=.*cart:out\.out.* | travel story
+tracks-waits | --map overworld --at 29,44 --town-tier 4 --day 3 --hour 08:00 --seen hortense_met --keys w,e --wait 0.5 --lang en | open=dialogue_box said=A roof\. Four walls\..* tracks=.*cart:out\.out.* | travel story
+# The journal's page of it, once a clue is found and not before: two lines, nothing to follow.
+tracks-journal | --map town --at 40,20 --town-tier 1 --seen tracks_grumble journal overflow --lang fr large | open=journal_screen overflow=0 | quest story lang

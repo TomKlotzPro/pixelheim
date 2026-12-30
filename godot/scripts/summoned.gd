@@ -318,6 +318,11 @@ func thud() -> String:
 	return row["thud"]
 
 
+## The tricks are the hero's own animal's.
+func _knows(_trick: String) -> bool:
+	return false
+
+
 func _calls_out() -> void:
 	Sound.play(Sound.voice_for(String(row["voice"]), "attack", "whiff"), true, 1.0, VOICE_DB)
 

@@ -66,6 +66,12 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 		var row := _row("people", COMPANY, company["title"], Bearing.at_place(company["title"], company["step"], company.get("mapId", ""), company.get("cell", Bearing.NOWHERE)), company["detail"])
 		row["follows"] = false
 		by_group["people"].append(row)
+	# What small footprints lead to (Tracks), once one is found: nothing says where.
+	var tracks := Tracks.page(progression, settlement)
+	if not tracks.is_empty():
+		var row := _row("people", Tracks.ID, tracks["title"], Bearing.at_place(tracks["title"], tracks["step"], "", Bearing.NOWHERE), tracks["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
 	# What the hero's house can have next at Odo's (PIX-628), nothing to follow.
 	var home := Town.next_for_home(settlement.house)
 	if not home.is_empty() and Standing.earned(settlement) >= int(home.get("standing", 0)):

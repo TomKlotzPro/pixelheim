@@ -1,7 +1,7 @@
 extends GutTest
 ## The hero's animal in the world (Pet): how it fights at each age, whom its
 ## bark turns, that it lies down and gets up but never dies, what it learns
-## from what the hero earns, and the moment it grows in.
+## from what the hero earns, the moment it grows in, and each of its tricks.
 
 const TICK := 1.0 / 60.0
 
@@ -13,9 +13,26 @@ class SomeFoes extends Foes:
 		return fighting
 
 
-class QuietFx extends WorldFx:
+class QuietLooks extends SkillFx:
 	func _ready() -> void:
 		pass
+
+	func impact(_who: Node2D, _from: Vector2, _alpha := 1.0, _great := false) -> void:
+		pass
+
+
+class QuietFx extends WorldFx:
+	var given: Array[Dictionary] = []
+
+	func _init() -> void:
+		skills = QuietLooks.new()
+		add_child(skills)
+
+	func _ready() -> void:
+		pass
+
+	func show_gains(gains: Dictionary, _at: Vector2, _tallied := true, _at_once := false) -> void:
+		given.append(gains)
 
 	func float_text(_text: String, _at: Vector2, _color: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
 		pass
@@ -38,6 +55,11 @@ class QuietWords extends Messages:
 
 	func log_now(line: String, _while := Callable()) -> void:
 		said.append(line)
+
+
+class StillCamera extends CameraRig:
+	func shake(_strength: float, _seconds: float, _along := Vector2.ZERO) -> void:
+		pass
 
 
 class SomeFoe extends Enemy:
@@ -72,6 +94,7 @@ func _beside(id: String, age := 0) -> Pet:
 	_world.foes = autofree(SomeFoes.new())
 	_world.fx = autofree(QuietFx.new())
 	_world.messages = autofree(QuietWords.new())
+	_world.camera_rig = autofree(StillCamera.new())
 	var pet := Pet.new()
 	pet.world = _world
 	pet.id = id
@@ -155,17 +178,17 @@ func test_it_learns_what_the_hero_earns_and_grows_once_it_is_calm() -> void:
 	assert_false(pet._may_grow(), "in a fight, it waits")
 	(_world.foes as SomeFoes).fighting = false
 	assert_true(pet._may_grow())
+	add_child(_world)
 	pet.grow()
 	assert_true(pet.grows())
 	assert_eq(pet.age, 0, "it shakes itself first")
 	# Esc: at its end at once.
-	var esc := InputEventAction.new()
-	esc.action = "menu"
-	esc.pressed = true
-	pet._unhandled_input(esc)
+	pet._growing.close()
 	assert_eq(pet.age, 1)
-	assert_false(pet.grows())
 	assert_eq(pet.hp, pet.most(), "whole, and more of it")
+	await wait_process_frames(2)
+	assert_false(pet.grows())
+	remove_child(_world)
 
 
 func test_e_strokes_it_at_hand_and_never_in_a_fight() -> void:
@@ -176,3 +199,136 @@ func test_e_strokes_it_at_hand_and_never_in_a_fight() -> void:
 	assert_true(pet.in_reach())
 	pet.global_position += Vector2(60, 0)
 	assert_false(pet.in_reach(), "too far for a hand")
+
+
+# --- Its tricks -----------------------------------------------------------------
+
+## A foe of `kind`, `off` from the hero.
+func _foe(off := Vector2(20, 0), kind := "wolf") -> Enemy:
+	var foe := Enemy.new()
+	foe.world = _world
+	foe.fighter = Bestiary.spawn(kind)
+	foe.fighter["hp"] = 100000
+	foe.fighter["maxHp"] = 100000
+	add_child_autofree(foe)
+	foe.add_to_group("mobs")
+	foe.set_physics_process(false)
+	foe.set_process(false)
+	foe.plain()
+	foe.hunting = true
+	foe.enter(EnemyState.CHASE)
+	foe.global_position = _hero.global_position + off
+	return foe
+
+
+func test_each_has_five_tricks_and_the_game_knows_every_one() -> void:
+	var known := FileAccess.get_file_as_string("res://scripts/pet.gd") + FileAccess.get_file_as_string("res://scripts/state/upkeep.gd")
+	for id: String in ["dog", "cat"]:
+		assert_eq(Pets.tricks(id, Pets.AGES - 1).size(), Pets.AGES, id)
+		for age in Pets.AGES:
+			var trick: Dictionary = Pets.tricks(id, age)[-1]
+			# Its first is how it fights.
+			if age > 0:
+				assert_string_contains(known, '"%s"' % trick["id"])
+			_beside(id, age)
+			assert_true(Pets.knows(GameState.settlement, trick["id"]))
+			assert_eq(Pets.tricks(id, age).size(), age + 1)
+	Pets.take(GameState.settlement, "")
+	assert_false(Pets.knows(GameState.settlement, "pounce"), "nobody beside them, nobody's tricks")
+
+
+func test_it_fetches_one_more_of_what_a_foe_carries_now_and_then() -> void:
+	var pet := _beside("dog", 1)
+	var had := int(GameState.pack.items.get("wolf_pelt", 0))
+	GameState.roll = func() -> float: return 0.99
+	pet.sent_for(_foe())
+	assert_eq(int(GameState.pack.items.get("wolf_pelt", 0)), had, "not every time")
+	GameState.roll = func() -> float: return 0.0
+	pet.sent_for(_foe(Vector2(3, 0)))
+	assert_eq(int(GameState.pack.items.get("wolf_pelt", 0)), had + 1, "in the pack at once")
+	(_world.foes as SomeFoes).fighting = false
+	pet.global_position = _hero.global_position
+	pet._fetch(TICK)
+	assert_eq((_world.fx as QuietFx).given.size(), 1, "and shown once it has got to it")
+	var scale := int(GameState.pack.items.get("dragon_scale", 0))
+	pet.sent_for(_foe(Vector2.ZERO, "dragon"))
+	assert_eq(int(GameState.pack.items.get("dragon_scale", 0)), scale, "never what is had but once")
+
+
+func test_its_growl_throws_back_whoever_is_too_near_the_hero() -> void:
+	for age: int in [1, 2]:
+		var pet := _beside("dog", age)
+		var near := _foe(Vector2(16, 0))
+		var far := _foe(Vector2(60, 0))
+		assert_true(pet._bark())
+		assert_eq(near.wounds.knock_left > 0.0, age == 2, "at %d" % age)
+		assert_almost_eq(far.wounds.knock_left, 0.0, 0.001)
+		near.remove_from_group("mobs")
+		far.remove_from_group("mobs")
+
+
+func test_its_first_bite_holds_a_foe_and_no_other() -> void:
+	var pet := _beside("dog", 3)
+	var foe := _foe()
+	pet._land(foe.get_instance_id())
+	assert_true(foe.ailments.is_stunned())
+	foe.ailments.effects.clear()
+	pet._land(foe.get_instance_id())
+	assert_false(foe.ailments.is_stunned())
+
+
+func test_the_blows_are_for_it_when_the_hero_is_badly_hurt() -> void:
+	var pet := _beside("dog", 4)
+	pet.global_position = _hero.global_position
+	assert_false(pet.steps_in(5), "they can take it themselves")
+	GameState.hero.hp = 1
+	var had := pet.hp
+	assert_true(pet.steps_in(5))
+	assert_eq(pet.hp, had - 5)
+	assert_false(pet.steps_in(5), "not every one of them")
+	pet._next_step_in = 0.0
+	pet.global_position += Vector2(200, 0)
+	assert_false(pet.steps_in(5), "too far off")
+
+
+func test_its_claws_leave_a_foe_bleeding_and_its_first_blow_counts_double() -> void:
+	GameState.roll = func() -> float: return 0.5
+	var took: Array[int] = []
+	for age: int in [2, 3]:
+		var pet := _beside("cat", age)
+		var foe := _foe()
+		for blow in 2:
+			var had := int(foe.fighter["hp"])
+			pet._land(foe.get_instance_id())
+			took.append(had - int(foe.fighter["hp"]))
+		assert_eq(foe.ailments.kinds(), ["bleed"] as Array[String])
+		assert_gt(int(foe.ailments.effects[0]["power"]), 0)
+	assert_eq(took[0], took[1], "a cat of its third age")
+	assert_gt(took[2], took[3], "from the dark")
+
+
+func test_a_grown_cat_lends_a_life_a_day() -> void:
+	_beside("cat", 4)
+	GameState.hero.hp = 3
+	assert_false(GameState.upkeep.hurt(50))
+	assert_true(GameState.upkeep.lent)
+	assert_eq(GameState.hero.hp, 1)
+	assert_true(GameState.upkeep.hurt(50), "one, not nine")
+	GameState.hero.hp = 3
+	GameState.world.steps += 1440
+	assert_false(GameState.upkeep.hurt(50), "another day, another life")
+
+
+func test_it_points_at_a_chest_still_shut() -> void:
+	var pet := _beside("cat", 1)
+	var chest: Dictionary = Interactables.chests_on("overworld").filter(func(one: Dictionary) -> bool: return not one.has("quest"))[0]
+	var at := Vector2i(int(chest["x"]), int(chest["y"]))
+	_world.map = MapData.load_by_id("overworld")
+	_hero.global_position = Packs.middle(at + Vector2i(3, 0))
+	pet._sniff()
+	assert_eq(pet._smells, at)
+	pet._smells = Pet.NO_CELL
+	for one: Dictionary in Interactables.chests_on("overworld"):
+		GameState.world.opened_chests.append(one["id"])
+	pet._sniff()
+	assert_eq(pet._smells, Pet.NO_CELL, "nothing left to smell")

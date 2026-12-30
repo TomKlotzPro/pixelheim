@@ -101,11 +101,14 @@ func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool, shot
 		_nipped_until = GameClock.played() + INVULNERABLE_SECONDS
 		hero.world.fx.skills.impact(hero, from, SkillFx.HERO_IMPACT_ALPHA)
 		return
+	# Near the end, their dog takes it for them.
+	if world.pet != null and world.pet.steps_in(damage):
+		return
 	var was := GameState.hero.hp
 	GameState.upkeep.hurt(damage)
 	if GameState.upkeep.spared:
 		Sound.play("ward")
-		world.fx.float_text(Text.t("not today"), hero.global_position + Player.OVER, UiStyle.GOLD, true, hero)
+		world.fx.float_text(Text.t("%s lends you a life") % world.pet.called if GameState.upkeep.lent and world.pet != null else Text.t("not today"), hero.global_position + Player.OVER, UiStyle.GOLD, true, hero)
 	var sewn := GameState.upkeep.sews_up()
 	if sewn > 0:
 		world.fx.float_number(sewn, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), true, hero)

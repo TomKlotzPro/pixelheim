@@ -881,6 +881,8 @@ func on_enemy_died(enemy: Node) -> void:
 	world.soundscape.quiet_gold = true
 	var won := GameState.spoils.defeat_monster(enemy.fighter, enemy.region, cleared, floor_level, Depths.forged(world.map.id))
 	world.soundscape.quiet_gold = false
+	if world.pet != null:
+		world.pet.sent_for(enemy)
 	# The week's legend pays its prize where it falls, with the kill, and is
 	# the news after it (PIX-641).
 	var prize := GameState.spoils.slay_legend(String(enemy.fighter.get("legend", "")), Bestiary.level_of(enemy.fighter))
