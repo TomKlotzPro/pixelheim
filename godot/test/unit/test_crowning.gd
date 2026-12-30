@@ -49,14 +49,18 @@ func test_the_crown_and_the_answer_are_kept() -> void:
 	after.free()
 
 
-func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
-	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1)
-	var places: Array = [CrownScene.MAYOR, CrownScene.HERO] + CrownScene.CALLED.values() + CrownScene.CROWD
+## Before the castle: on open ground, and nobody's picture on anybody else's nor
+## on the carpet, but the hero and whoever brings the crown.
+func test_everybody_stands_on_open_ground_and_nobody_on_another() -> void:
+	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE)
+	var places: Array = [CrownScene.MAYOR, CrownScene.HERO, CrownScene.BRINGS] + CrownScene.CALLED.values() + CrownScene.CROWD
 	for at: Vector2i in places:
 		assert_true(map.is_walkable(at), str(at))
-		assert_eq(places.count(at), 1, str(at))
-	for id: String in CrownScene.CALLED:
-		assert_false(Npcs.by_id(id, []).is_empty(), id)
+		var figure := Rect2(MapView.center(at) + OpenGround.FIGURE.position, OpenGround.FIGURE.size)
+		assert_eq(places.filter(func(other: Vector2i) -> bool: return figure.intersects(Rect2(MapView.center(other) + OpenGround.FIGURE.position, OpenGround.FIGURE.size))).size(), 1, str(at))
+		assert_eq(figure.intersects(CrownScene.CARPET), at in [CrownScene.HERO, CrownScene.BRINGS, CrownScene.FROM], str(at))
+	for id: String in CrownScene.CALLED.keys() + CrownScene.CHILDREN:
+		assert_true(not Npcs.by_id(id, []).is_empty() or id.begins_with("crowd_"), id)
 
 
 ## Those who put something in the crown speak of it once it is on, before

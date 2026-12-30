@@ -543,6 +543,16 @@ func led(to: Vector2, delta: float) -> void:
 		_idle(_facing)
 
 
+## Walked `to` by a scene while the world is held (TourScene), by the ground
+## they cover.
+func walked(to: Vector2) -> void:
+	var by := to - position
+	position = to
+	reset_physics_interpolation()
+	if by.length() > 0.01:
+		gait.walk(Gait.dir_of(by), by.length(), get_process_delta_time())
+
+
 ## The walk on physics ticks, beside the step's tween (PIX-243): frames by
 ## the ground covered, the last step held a breath before they settle facing
 ## the way they went, then a look that way before they turn back to face the

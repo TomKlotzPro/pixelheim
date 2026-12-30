@@ -1,5 +1,5 @@
 class_name EggScene
-extends Node2D
+extends TourScene
 ## areas: town story
 ## The dragon's egg brought to whoever wears the crown (Brood). A shadow goes
 ## over the square; Fafnyr comes down, people make room, and he puts it at the
@@ -39,33 +39,24 @@ const STRIDE := 4.0
 const FPS := 2.0
 const GLOW := 0.3
 
-var world: World
-## Where the hero stands (map pixels).
-var hero: Vector2
 var by_dragon := false
 ## What must be over before any of it (the crown on their head).
 var after := Callable()
 var _place: Dictionary
-var _left: Array[Node] = []
 var _egg: Node2D
 var _shadow: AnimatedSprite2D
 var _dragon: AnimatedSprite2D
 var _miners: Array[AnimatedSprite2D] = []
 var _cart: Sprite2D
-## What is playing: finished at once by whoever moves on.
-var _now: Tween
 
 
 func _init(of: World, on_step := false) -> void:
-	world = of
+	super(of, MapView.center(CrownScene.STEP if on_step else CrownScene.HERO))
 	_place = STEP if on_step else SQUARE
-	# Beside the door: the smoke of the cabin below goes up before it.
-	hero = HouseArt.foot_of(HouseArt.own_rect(world.view)) + Vector2(24, 6) if on_step else MapView.center(CrownScene.HERO)
-	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func view() -> Vector2:
-	return hero + _place["view"]
+	return middle + _place["view"]
 
 
 ## One of the egg's pictures, `raised` over the ground it is sorted on, its
@@ -222,42 +213,33 @@ func take_up() -> void:
 	var pip := _one("kid_pip")
 	if pip != null:
 		var from := pip.position
-		_now.tween_method(func(way: float) -> void: _walk(pip, from.lerp(_at("laid") + Vector2(17, -3), way)), 0.0, 1.0, seconds(0.7))
+		_now.tween_method(func(way: float) -> void: pip.walked(from.lerp(_at("laid") + Vector2(17, -3), way)), 0.0, 1.0, seconds(0.7))
 		_now.tween_callback(func() -> void: pip.look_to(Vector2i.LEFT))
 	_now.tween_interval(seconds(0.5))
 	_now.tween_callback(func() -> void:
-		world.player.face(_at("laid") - hero)
+		world.player.face(_at("laid") - middle)
 		world.player.drawing.hold_out("reach"))
 	_now.tween_interval(seconds(0.45))
 	_now.tween_callback(func() -> void:
 		_egg.queue_free()
 		_stand(WorldArt.sprite("things", "egg_straw"), _at("laid"))
-		_look(hero)
+		_look(middle)
 		world.player.face(Vector2.RIGHT)
 		world.player.drawing.hold_out()
 		_egg = burning("egg", IN_ARMS)
-		_stand(_egg, hero + HELD))
+		_stand(_egg, middle + HELD))
 
 
 # ---- What they share ---------------------------------------------------------------
 
-## Whatever was playing at its end, and room for what plays now.
 func _begin() -> void:
 	if after.is_valid():
 		after.call()
-	if _now != null and _now.is_valid():
-		_now.custom_step(60.0)
-	_now = create_tween()
-	_now.tween_interval(0.0)
-
-
-## Nothing takes any time with motion reduced.
-static func seconds(of: float) -> float:
-	return 0.0 if GameState.settings.reduce_motion else of
+	super()
 
 
 func _at(what: String) -> Vector2:
-	return hero + _place[what]
+	return middle + _place[what]
 
 
 func _stand(thing: Node2D, at: Vector2) -> void:
@@ -294,37 +276,17 @@ func _step(who: AnimatedSprite2D, to: Vector2, dir: String) -> void:
 	who.frame = int(absf(to.x) / STRIDE) % who.sprite_frames.get_frame_count(who.animation)
 
 
-## Everybody there who can turn to look at something.
-func _people() -> Array:
-	return world.actors.get_children().filter(func(one: Node) -> bool: return one is Npc and RevealScreen.comes(one) and one.position.distance_to(hero) < 140.0)
-
-
-func _one(id: String) -> Npc:
-	var found := _people().filter(func(one: Npc) -> bool: return one.data.get("id", "") == id)
-	return found[0] if not found.is_empty() else null
-
-
 func _look(at: Vector2) -> void:
-	for one: Npc in _people():
-		one.look_to(Vector2i(at - one.position))
-	world.player.face(at - hero)
+	super(at)
+	world.player.face(at - middle)
 	world.player.drawing.play("idle")
-
-
-func _walk(one: Npc, to: Vector2) -> void:
-	var way := to - one.position
-	if way.length() > 0.1:
-		one.sprite.animation = "walk_" + Gait.dir_of(way)
-	one.sprite.frame = int(to.distance_to(hero) / STRIDE) % one.sprite.sprite_frames.get_frame_count(one.sprite.animation)
-	one.position = to
-	one.reset_physics_interpolation()
 
 
 ## Those who stood where he lands are somewhere else, either side of his head.
 func _make_room() -> void:
 	var gone := {}
 	for one: Npc in _people():
-		var over := one.position.x - hero.x
+		var over := one.position.x - middle.x
 		if over > 20.0:
 			gone[one] = [one.position, one.position + Vector2(42, -46) if over > 40.0 else Vector2(-2, -34)]
 	if gone.is_empty():
@@ -332,7 +294,7 @@ func _make_room() -> void:
 	var run := create_tween()
 	run.tween_method(func(way: float) -> void:
 		for one: Npc in gone:
-			_walk(one, gone[one][0].lerp(gone[one][1], way)), 0.0, 1.0, seconds(0.6))
+			one.walked(gone[one][0].lerp(gone[one][1], way)), 0.0, 1.0, seconds(0.6))
 	run.tween_callback(func() -> void: _look(_at("laid") + HIS_FEET))
 
 
@@ -376,7 +338,5 @@ func _shake() -> void:
 
 func _exit_tree() -> void:
 	world.camera_rig.camera.offset = Vector2.ZERO
-	for thing in _left:
-		if is_instance_valid(thing):
-			thing.queue_free()
+	super()
 	Brood.bring(GameState)

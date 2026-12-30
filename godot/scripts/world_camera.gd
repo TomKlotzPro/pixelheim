@@ -447,10 +447,16 @@ func stretch() -> float:
 func fit_zoom() -> void:
 	if camera == null or not follows:
 		return
+	camera.zoom = crisp(ZOOM)
+	# The lag shown was counted in the old size's pixels.
+	_lag_shown = Vector2.INF
+
+
+## `wanted` screen pixels an art pixel on the canvas, as near as this window
+## has it whole.
+func crisp(wanted: float) -> Vector2:
 	var scale := stretch()
 	# A phone's small screen still gets art pixels two screen pixels big
 	# (PIX-162): a hero you can see.
 	var least := 2.0 if Touch.enabled() else 1.0
-	camera.zoom = Vector2.ONE * maxf(least, roundf(ZOOM * scale)) / scale
-	# The lag shown was counted in the old size's pixels.
-	_lag_shown = Vector2.INF
+	return Vector2.ONE * maxf(least, roundf(wanted * scale)) / scale

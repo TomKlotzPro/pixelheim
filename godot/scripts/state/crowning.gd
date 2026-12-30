@@ -3,7 +3,7 @@ extends RefCounted
 ## areas: town story
 ## The crown Pixelheim gives the boss it made (Tom: "that I become king, with
 ## my court"). The morning after their first night in the castle everybody is
-## on the square, by the red carpet; the courier says whether it's a king or a
+## before its door, by the red carpet; the courier says whether it's a king or a
 ## queen, and the crown is theirs to wear: town.json's `crowning`. The story
 ## ledger keeps the night (NIGHT), that it's done (CROWNED) and which it was
 ## ("crown:queen").
@@ -15,7 +15,7 @@ const CROWNED := "crowned"
 const CASTLE := 4
 
 
-## Whether the square is waiting for them: a night slept in the castle, and
+## Whether everybody is waiting for them: a night slept in the castle, and
 ## no crown yet.
 static func due(settlement: SettlementState, seen: Array[String]) -> bool:
 	return NIGHT in seen and CROWNED not in seen and lives_in_castle(settlement)
@@ -56,23 +56,27 @@ static func placed(cells: Dictionary) -> Dictionary:
 	return out
 
 
-## Its stops on the town's tour (RevealScreen): everyone there, who put what
-## in the crown, the question, and, answered, the crown on.
+## Its stops on the town's tour (RevealScreen), before the castle: everyone
+## there, the hero come down to them; who put what in the crown, brought up the
+## carpet; the question, and, answered, the crown on.
 static func stops(state: GameStateScript, scene: CrownScene) -> Array[Dictionary]:
 	var said := Town.crowning()
-	var mayor := MapView.center(CrownScene.MAYOR)
+	var hero := MapView.center(CrownScene.HERO)
+	var wide := {"at": hero, "view": CrownScene.ALL, "near": CrownScene.WIDE, "foot": CrownScene.FOOT}
+	var near := {"at": hero, "view": CrownScene.NEAR, "near": CameraRig.ZOOM, "foot": CrownScene.FOOT}
 	var first := {
-		"at": mayor, "hero": MapView.center(CrownScene.HERO), "called": placed(CrownScene.CALLED), "crowd": CrownScene.CROWD.map(MapView.center),
-		"view": CrownScene.view(), "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
-		"folk": [{"id": "mayor", "sprite": "mayor", "x": CrownScene.MAYOR.x, "y": CrownScene.MAYOR.y, "face": "down"}],
-	}
-	var made := {"at": mayor, "view": CrownScene.view(), "sound": "ui_page", "line": String(said["made"]["line"]), "detail": String(said["made"]["detail"])}
-	var asked := {"at": mayor, "view": CrownScene.view(), "sound": "ui_page", "line": String(said["ask"]), "asks": []}
+		"hero": MapView.center(CrownScene.STEP) + CrownScene.SILL, "stays": true, "called": placed(CrownScene.CALLED), "crowd": CrownScene.CROWD.map(MapView.center),
+		"first": CrownScene.CHILDREN, "kept": CrownScene.CARPET, "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
+		"folk": [{"id": "mayor", "sprite": "mayor", "x": CrownScene.MAYOR.x, "y": CrownScene.MAYOR.y, "face": "right"}],
+		"takes": CrownScene.SEEN_S, "play": scene.come_down, "seconds": CrownScene.DOWN_S,
+	}.merged(wide)
+	var made := {"sound": "ui_page", "line": String(said["made"]["line"]), "detail": String(said["made"]["detail"]), "play": scene.bring_up, "seconds": CrownScene.UP_S}.merged(near)
+	var asked := {"sound": "ui_page", "line": String(said["ask"]), "asks": [], "play": scene.hurry_up, "seconds": 0.0}.merged(near)
 	for one: Dictionary in said["answers"]:
 		asked["asks"].append({"label": String(one["label"]), "then": func() -> Dictionary:
 			scene.owed = crown.bind(state, String(one["id"]))
 			return {
-				"at": mayor, "view": CrownScene.view(), "sound": "town_grows", "line": String(one["line"]), "detail": String(one["detail"]),
+				"sound": "town_grows", "line": String(one["line"]), "detail": String(one["detail"]),
 				"play": scene.put_on, "seconds": CrownScene.FLIGHT_S, "hail": true,
-			}})
+			}.merged(near)})
 	return [first, made, asked]

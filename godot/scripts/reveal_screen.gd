@@ -19,7 +19,10 @@ extends Screen
 ## is where the tour leaves them, crowd: where
 ## whoever is about the town comes to stand round them (map pixels), view:
 ## where the camera looks, when it isn't `at`, called: who must be there and
-## where ({id: map pixels}), set: a node laid out in the town for the tour,
+## where ({id: map pixels}), first: ids of those who get the crowd's first
+## places, kept: where of it nobody stands (map pixels), set: a node laid out in
+## the town for the tour, near: how close the camera comes (CameraRig.ZOOM) and
+## `takes` how long it is on its way, foot: how low its words end,
 ## play: what happens there before the words, `seconds` long, hail: everybody
 ## hops for joy, asks: the answers it waits for, [{label, shows: what changes
 ## in the world while it is the one lit, then: the stop that comes of it}],
@@ -27,6 +30,13 @@ extends Screen
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
+## The camera goes from one stop to the next in so long, or, when that is
+## further than what one sees, no faster than this (map pixels a second), and
+## never in more than the last: the whole avenue goes by, on the way from the
+## castle to the square.
+const TRAVELS_S := 0.9
+const FASTEST := 640.0
+const LONGEST_S := 2.8
 ## What it brings comes a breath after its name.
 const DETAIL_DELAY := 0.35
 ## How high they hop for joy, and how often.
@@ -228,7 +238,11 @@ func _bring_hero(stop: Dictionary) -> void:
 ## turned to them.
 func _gather(stop: Dictionary) -> void:
 	var about: Array = get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return villager not in _folk and comes(villager))
-	about.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.distance_squared_to(stop["at"]) < b.position.distance_squared_to(stop["at"]))
+	var first: Array = stop.get("first", [])
+	about.sort_custom(func(a: Npc, b: Npc) -> bool:
+		if (a.data["id"] in first) != (b.data["id"] in first):
+			return a.data["id"] in first
+		return a.position.distance_squared_to(stop["at"]) < b.position.distance_squared_to(stop["at"]))
 	# Whoever must be there, out of their shop if they are in it.
 	for id: String in stop.get("called", {}):
 		var there := about.find_custom(func(villager: Npc) -> bool: return villager.data.get("id", "") == id)
@@ -267,13 +281,16 @@ func _listen(villager: Npc, at: Vector2, hero: Vector2) -> void:
 ## Everybody hops for joy, no two together, and lands where they stood.
 func _hail() -> void:
 	for i in _come.size() + _folk.size():
-		var sprite: Node2D = (_come + _folk)[i].sprite
-		var stood := sprite.position.y
-		var hop := sprite.create_tween()
-		hop.tween_interval(i * 0.37 - floorf(i * 0.37))
-		for times in HOPS:
-			hop.tween_property(sprite, "position:y", stood - HOP, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			hop.tween_property(sprite, "position:y", stood, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		hop((_come + _folk)[i], HOPS, i * 0.37 - floorf(i * 0.37))
+
+
+static func hop(who: Npc, times: int, after := 0.0) -> void:
+	var stood := who.sprite.position.y
+	var up := who.sprite.create_tween()
+	up.tween_interval(after)
+	for time in times:
+		up.tween_property(who.sprite, "position:y", stood - HOP, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		up.tween_property(who.sprite, "position:y", stood, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 ## The answers under a question, and the one lit.
@@ -347,12 +364,12 @@ func _ask(asks: Array, first: int) -> void:
 		wide += button.size.x + (ANSWERS_APART if i > 0 else 0.0)
 	var x := roundf(640 - wide / 2.0)
 	for button in _answers:
-		button.position = Vector2(x, CAPTION_FOOT - button.size.y)
+		button.position = Vector2(x, _foot() - button.size.y)
 		x += button.size.x + ANSWERS_APART
 	caption.position.y = _answers[0].position.y - 14 - caption.get_minimum_size().y
 	wide = maxf(wide, Layout.words_width(caption))
 	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
-	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, CAPTION_FOOT + 20 - note.position.y)
+	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, _foot() + 20 - note.position.y)
 	_light(first)
 	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer")
 	Screen.hush()
@@ -402,7 +419,12 @@ func _next() -> void:
 	if stop.has("crowd"):
 		_gather(stop)
 	_tour = world.camera_rig.camera.create_tween()
-	_tour.tween_property(world.camera_rig.camera, "global_position", stop.get("view", stop["at"]), 0.0 if GameState.settings.reduce_motion else 0.9).set_trans(Tween.TRANS_SINE)
+	var camera := world.camera_rig.camera
+	var to: Vector2 = stop.get("view", stop["at"])
+	var seconds := 0.0 if GameState.settings.reduce_motion else maxf(stop.get("takes", TRAVELS_S), minf(world.camera_rig.view_centre().distance_to(to) / FASTEST, LONGEST_S))
+	_tour.tween_property(camera, "global_position", to, seconds).set_trans(Tween.TRANS_SINE)
+	if stop.has("near"):
+		_tour.parallel().tween_property(camera, "zoom", world.camera_rig.crisp(stop["near"]), seconds).set_trans(Tween.TRANS_SINE)
 	if redraws:
 		_tour.tween_callback(_come_to_rest.bind(_index))
 		return
@@ -466,10 +488,15 @@ func _show(label: Label, text: String) -> void:
 	label.size = Vector2(1000, 0)
 
 
+## How low this stop's words end.
+func _foot() -> float:
+	return stops[_index].get("foot", CAPTION_FOOT)
+
+
 ## Standing on the dock's top edge however many lines they take: what it
 ## brings at the foot, its name over it.
 func _lay_out() -> void:
-	var foot := CAPTION_FOOT
+	var foot := _foot()
 	if detail.text != "":
 		detail.position.y = foot - detail.get_minimum_size().y
 		foot = detail.position.y - 4
@@ -477,7 +504,7 @@ func _lay_out() -> void:
 	# The note as wide as the longer line, the lines' own width.
 	var wide := minf(maxf(Layout.words_width(caption), Layout.words_width(detail)), caption.size.x)
 	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
-	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, CAPTION_FOOT + 20 - note.position.y)
+	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, _foot() + 20 - note.position.y)
 	note.visible = caption.text != ""
 
 
@@ -516,6 +543,7 @@ func close() -> void:
 	if not GameState.settings.reduce_motion:
 		world.camera_rig.camera.global_position = seen
 	world.camera_rig.take_back()
+	world.camera_rig.fit_zoom()
 	super.close()
 	if on_done.is_valid():
 		on_done.call()
