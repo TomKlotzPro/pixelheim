@@ -46,7 +46,10 @@ static func inside(shape: PackedVector2Array) -> Callable:
 static func hurt(world: World, who: Node2D, fighter: Dictionary, power: float, from: Vector2, inflicts: Variant = null, grace := true, shot := false) -> int:
 	var damage := roundi(Bestiary.monster_attack_damage(fighter, GameState.hero, GameState.pack, GameState.roll) * power)
 	if who is Companion:
-		return (who as Companion).take_hit(damage)
+		var felt := (who as Companion).take_hit(damage)
+		if felt > 0 and who is Pet:
+			(who as Pet).struck_by(fighter)
+		return felt
 	var was := GameState.hero.hp
 	world.player.take_hit(damage, from, inflicts, grace, shot)
 	return was - GameState.hero.hp
