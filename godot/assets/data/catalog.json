@@ -2353,6 +2353,69 @@
       "quirk": "second_helping",
       "grants": {"endurance": 2, "strength": 1},
       "riddle": "Round an innkeeper's neck, until somebody finishes the pot."
+    },
+    "greenwood_hood": {
+      "name": "Stalker's Hood",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 2,
+      "value": 160,
+      "description": "The antlers were shed, not taken. Deer still nod to you, one colleague to another. Crafted, never sold.",
+      "armor": 3,
+      "slot": "head",
+      "set": "greenwood",
+      "grants": {"dexterity": 1}
+    },
+    "greenwood_cloak": {
+      "name": "Cloak of Leaves",
+      "category": "apparel",
+      "sprite": "cloak",
+      "weight": 6,
+      "value": 320,
+      "description": "Four hundred leaves, sewn on one by one. Hilda would rather you didn't mention autumn. Crafted, never sold.",
+      "armor": 8,
+      "slot": "body",
+      "set": "greenwood",
+      "grants": {"dexterity": 1}
+    },
+    "greenwood_wraps": {
+      "name": "Barkhide Gloves",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 2,
+      "value": 150,
+      "description": "Moss at the cuffs. It was there first. Crafted, never sold.",
+      "armor": 2,
+      "slot": "hands",
+      "set": "greenwood",
+      "grants": {"dexterity": 1},
+      "tint": [0.42, 0.29, 0.18]
+    },
+    "greenwood_boots": {
+      "name": "Mossfoot Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 3,
+      "value": 150,
+      "description": "Soled with moss. Even the twigs keep quiet about it. Crafted, never sold.",
+      "armor": 3,
+      "slot": "feet",
+      "set": "greenwood",
+      "tint": [0.38, 0.27, 0.17]
+    },
+    "greenwood_buckler": {
+      "name": "Heartwood Buckler",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 6,
+      "value": 260,
+      "description": "A slice of an oak that fell in a storm. A hundred and twelve rings, if anyone asks. Crafted, never sold.",
+      "armor": 5,
+      "slot": "offhand",
+      "set": "greenwood",
+      "grants": {"dexterity": 1},
+      "tint": [0.62, 0.46, 0.3],
+      "shape": "buckler"
     }
   },
   "roles": {
@@ -2488,6 +2551,12 @@
       "region": "frost",
       "pieces": ["frost_hood", "frostweave_robe", "frost_mitts", "frost_boots", "frost_ward"],
       "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "chill"}}
+    },
+    "greenwood": {
+      "name": "Deepwood Stalker",
+      "region": "deepwood",
+      "pieces": ["greenwood_hood", "greenwood_cloak", "greenwood_wraps", "greenwood_boots", "greenwood_buckler"],
+      "bonuses": {"3": {"grants": {"dexterity": 2}}, "5": {"grants": {"dexterity": 3}, "armor": 4, "quirk": "soft_step"}}
     }
   }
 }

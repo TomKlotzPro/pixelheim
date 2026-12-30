@@ -937,7 +937,20 @@
     },
     {
       "floor": 11,
-      "gearIds": ["war_hammer", "longbow", "arch_staff", "shadow_cloak", "runic_armor", "wyrm_visor", "duelists_ring"],
+      "gearIds": [
+        "war_hammer",
+        "longbow",
+        "arch_staff",
+        "shadow_cloak",
+        "runic_armor",
+        "wyrm_visor",
+        "duelists_ring",
+        "greenwood_hood",
+        "greenwood_cloak",
+        "greenwood_wraps",
+        "greenwood_boots",
+        "greenwood_buckler"
+      ],
       "stackIds": ["greater_potion", "elixir", "antidote", "ember_salve", "imp_horn", "gem"]
     },
     {

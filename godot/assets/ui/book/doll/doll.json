@@ -196,6 +196,14 @@
    62,
    5
   ],
+  "head/Wild-Stag": [
+   79,
+   6
+  ],
+  "head/Wild-Stag_braid": [
+   79,
+   6
+  ],
   "head/Own-Crown": [
    92,
    4
@@ -631,6 +639,22 @@
   "body/Guard-Warden_arm": [
    81,
    48
+  ],
+  "body/Wild-Stag_wind": [
+   48,
+   30
+  ],
+  "body/Wild-Stag_back": [
+   96,
+   87
+  ],
+  "body/Wild-Stag": [
+   96,
+   39
+  ],
+  "body/Wild-Stag_arm": [
+   82,
+   42
   ],
   "body/Own-Mantle_wind": [
    41,

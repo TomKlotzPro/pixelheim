@@ -553,6 +553,31 @@ def head_oilskin(p, tones):
     p.cel(oval(120, 21.6, 2.6, 2.6), BRASS, (1, -1), 1, INK)
 
 
+def antler(p, beam, tines, tones):
+    """A young stag's: a beam, and what points up from it."""
+    m = brush(beam, 5, 4.4, 1.6).union(*(brush(t, 3.4, 2.8, 1.2) for t in tines))
+    cel(p, m, tones, turn=1)
+
+
+def head_stag(p, tones, bone):
+    """A deep hood, its edge cut as leaves are, and the antlers a stag had done with."""
+    f = face(p)
+    antler(p, [(120, 15), (129, 15), (137, 12.6), (141, 7.6)], [[(130, 15), (131.6, 7.6)]], bone[1:] + bone[3:])
+    hood = fill([(123, 19, 1), (118, 12.6), (110, 9.6), (102, 13), (97, 21), (95.6, 32), (95, 42), (89, 51, 1), (95, 51), (92, 58, 1), (99, 56), (101, 62, 1), (106, 57), (111, 62, 1), (115, 57), (122, 60, 1), (123, 55), (118, 50), (111.6, 44), (109, 36), (111, 28.6), (117, 24.4), (126, 25.6, 1)])
+    shaded(p, {q for q in f if q[1] < 31 or q[0] < 112})
+    m = cel(p, hood, tones, (1, -.8), 4)
+    folds(p, m, tones, (2, 5, (103, 17), (99, 32), (101, 48)), (3, 1.6, (109, 11), (104, 20), (103, 30)), (0, 2, (120, 17), (112, 13.6), (106, 14)))
+    for x, y, d in ((99, 20, 9), (105, 25, 9), (97, 31, 9), (103, 36, 9), (98, 42, 8), (105, 46, 8), (112, 50, 6)):  # its leaves, each with its vein
+        leaf = fill([(x - 3.4, y), (x, y - 2.4), (x + 3.4, y), (x + 2.6, y + d * .6), (x, y + d, 1), (x - 2.6, y + d * .6)]) & m
+        p.put(near(leaf) & m, tones[3])
+        p.put(leaf, tones[1])
+        p.put({q for q in leaf if q[0] < x}, tones[2])
+        line(p, [(x + 1, y - 1), (x + 1, y + d * .6)], tones[0], leaf)
+    rim = cel(p, brush([(125, 22.6), (114, 24.6), (108.6, 34), (111, 43), (119, 50.6)], 3.4, 3.4, 3), tones, turn=1)
+    p.put({q for q in rim if (q[0] + 1, q[1]) not in rim}, tones[3])
+    antler(p, [(105, 18), (95, 18), (86, 14), (81, 7.6)], [[(95, 17), (95.6, 7.6)]], bone)
+
+
 def head_brakeman(p, tones):
     """A railwayman's cap, its wheel in brass."""
     nape(p)
@@ -1006,8 +1031,8 @@ def mourner():
     return four(back, body, arm)
 
 
-def cloak(p, tones, torn=False):
-    """Off the shoulders and out on the wind, over the scarf's ends."""
+def cloak(p, tones, torn=False, sewn=None):
+    """Off the shoulders and out on the wind, over the scarf's ends. `sewn(p, m)`: what is sewn on it."""
     pts = [(102, 50), (92, 58), (84, 74), (74, 96), (62, 116), (49, 131, 1), (57, 136), (62, 144, 1), (74, 141), (82, 149, 1), (95, 145), (106, 150, 1), (120, 145), (134, 149, 1), (138, 122), (135, 90), (130, 62), (124, 50)]
     m = fill(pts)
     if torn:
@@ -1022,6 +1047,8 @@ def cloak(p, tones, torn=False):
     elif tones is OCHRE:  # a patch, sewn by someone in a hurry
         patch = p.part(poly((76, 118), (85, 116), (87, 126), (78, 128)) & m, tones[2], tones[3])
         p.put({q for q in near(patch) if sum(q) % 3 == 0}, PAGE[1], m)
+    if sewn:
+        sewn(p, m)
     tail(p)
 
 
@@ -1094,6 +1121,61 @@ def jerkin(hide, cloth=None, linen=LINEN, trousers=EARTH, torn=False, points=Fal
         bracer(p, hide)
         cape(p, cloth, False, points) if cloth else pauldron(p, hide, hide, 2)
     return four(lambda p: legs(p, trousers), body, arm, (lambda p: cloak(p, cloth, torn)) if cloth else tail)
+
+
+FERN = ramp("8aac5e 4a7845 2d553e 1c3530")
+
+
+def leaves(p, m):
+    """Sewn in rows from the hem up, one or two of them turned."""
+    for row, y in enumerate(range(142, 52, -8)):
+        for x in range(44 + row % 2 * 4, 142, 8):
+            leaf = fill([(x - 4, y - 5), (x, y - 7), (x + 4, y - 5), (x + 3.4, y + 1), (x - 1, y + 7, 1), (x - 4, y + 1)]) & m
+            tones = OCHRE if (row * 5 + x // 8 * 3) % 11 == 0 else FERN
+            p.put(near(leaf) & m, tones[3])
+            p.put(leaf, tones[1])
+            p.put({q for q in leaf if q[0] < x or q[0] < 84 - row * -1}, tones[2])
+            line(p, [(x + 1, y - 5), (x, y + 3)], tones[0] if x > 70 else tones[1], leaf)
+
+
+def bark(p, far=False):
+    """A slab of it on a shoulder, broken off above."""
+    tones = ramp("c09a72 8a6248 5d4038 3a2a30")
+    pts = [(121, 58, 1), (121, 51, 1), (124, 47, 1), (127, 50, 1), (131, 45, 1), (133, 52, 1), (137, 51, 1), (139, 60), (137, 68, 1), (130, 66), (123, 64, 1)] if far else \
+        [(110, 52, 1), (107, 49, 1), (103, 44, 1), (101, 48, 1), (96, 43, 1), (94, 50, 1), (88, 49, 1), (86, 60), (84, 73, 1), (91, 71), (97, 74, 1), (103, 69), (109, 67, 1)]
+    m = cel(p, fill(pts), tones, turn=3)
+    grain = [[(126, 51), (127, 58), (126, 64)], [(131, 49), (132, 58), (131, 66)]] if far else [[(90, 51), (90, 60), (88, 71)], [(96, 47), (96, 58), (94, 72)], [(102, 48), (102, 58), (100, 70)], [(106, 52), (106, 60), (105, 67)]]
+    for way in grain:
+        line(p, way, tones[3], m)
+        line(p, moved(way, 1, 0), tones[0], m)
+    moss = {q for q in m if (q[0], q[1] + 3) not in m and (q[0] * 7) % 5 < 3}
+    p.put(moss, FERN[1])
+
+
+def stalker():
+    """The deep wood's: soft hide, a cloak sewn of leaves, bark on the shoulders."""
+    hide = ramp("b08a62 7c5a44 553c38 362830")
+
+    def body(p):
+        far_arm(p, hide)
+        bracer(p, hide, True)
+        chest = trunk(p, FERN)
+        shirt(p, chest, hide, FERN[3])
+        for y in (62, 67):  # a peg through a loop
+            line(p, [(114, y), (122, y)], PAGE[2], chest)
+        for x, y, d in ((104, 87, 13), (111, 88, 14), (118, 87, 13), (125, 85, 13)):  # big ones at the belt
+            leaf = p.part(fill([(x - 4, y), (x + 4, y - 1), (x + 4, y + d * .5), (x, y + d, 1), (x - 4, y + d * .5)]), FERN[1], INK)
+            p.put({q for q in leaf if q[0] < x}, FERN[2])
+            line(p, [(x + 1, y), (x, y + d - 4)], FERN[0], leaf)
+        belt(p)
+        bark(p, True)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, hide)
+        bracer(p, hide)
+        bark(p)
+    return four(lambda p: legs(p, EARTH), body, arm, lambda p: cloak(p, FERN, sewn=leaves))
 
 
 def touch_cow(p):
@@ -1687,6 +1769,7 @@ HEADS = {
     "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
+    "Wild-Stag": (head_stag, FERN, ramp("fff4d8 dcc7a0 a58c78 685260")),
     "Own-Crown": (head_crown,),
 }
 BODIES = {
@@ -1714,6 +1797,7 @@ BODIES = {
     "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
+    "Wild-Stag": (stalker,),
     "Own-Mantle": (royal, False),
     "Own-Gown": (royal, True),
     "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), ramp("dc6a6c a03040 722238 481830"), badge_crown),

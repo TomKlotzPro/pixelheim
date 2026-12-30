@@ -1029,6 +1029,30 @@
    41,
    3
   ],
+  "head/Archer-Airy": [
+   31,
+   2
+  ],
+  "head/Archer-Airy_braid": [
+   31,
+   2
+  ],
+  "head/Archer-Airy_curls": [
+   31,
+   2
+  ],
+  "head/Archer-Airy_bun": [
+   31,
+   2
+  ],
+  "head/Wild-Stag": [
+   40,
+   3
+  ],
+  "head/Wild-Stag_braid": [
+   40,
+   3
+  ],
   "head/Own-Crown": [
    46,
    2
@@ -1060,6 +1084,14 @@
   "shield/orb_mark": [
    68,
    22
+  ],
+  "shield/lamp_held": [
+   70,
+   39
+  ],
+  "shield/lamp_mark": [
+   72,
+   48
   ],
   "hands/glove": [
    40,
@@ -1456,6 +1488,22 @@
   "body/Guard-Warden_arm": [
    40,
    24
+  ],
+  "body/Wild-Stag_wind": [
+   24,
+   15
+  ],
+  "body/Wild-Stag_back": [
+   48,
+   43
+  ],
+  "body/Wild-Stag": [
+   48,
+   19
+  ],
+  "body/Wild-Stag_arm": [
+   41,
+   21
   ],
   "body/Own-Mantle_wind": [
    21,
