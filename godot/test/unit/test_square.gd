@@ -1,8 +1,8 @@
 extends GutTest
 ## The town on every kind of day (PIX-627): Tom's festival square had an
 ## old man, a straw hat and the barker in one column, their figures over
-## one another. On an ordinary day, on market day, on a festival day and on
-## a festival that falls on market day, at every age, with everyone the
+## one another. On an ordinary day, on market day and on a festival day (a
+## market that falls on one stays home), at every age, with everyone the
 ## story can bring home: nobody stands within a cell of anybody else, nor
 ## on anything set out, whether pacing by their door by day or gathered on
 ## the square at dusk and all a festival day; and the square's spots stand
@@ -11,7 +11,7 @@ extends GutTest
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const TownYards := preload("res://test/unit/test_yards.gd")
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
-const KINDS := ["ordinary", "market", "festival", "both"]
+const KINDS := ["ordinary", "market", "festival"]
 ## Market day (MarketDay.on_day: every seventh, the seventh) and another.
 const MARKET_DAY := 6
 const OTHER_DAY := 3
@@ -28,8 +28,8 @@ const BY_DUSK := [1050, 1170]
 func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 	for age in Town.MAX_TIER + 1:
 		for kind: String in KINDS:
-			var market: bool = kind in ["market", "both"]
-			var festival: bool = kind in ["festival", "both"]
+			var market := kind == "market"
+			var festival := kind == "festival"
 			if age == 0 and (market or festival):
 				continue
 			var state := _state(age)
@@ -106,8 +106,8 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 ## 2026-12-14: the teal one's lower half cut off by a paved rectangle;
 ## 2026-12-15: « ça bloque la route »). The first "tents", of one tile, were
 ## houses' gables, open at the foot where the wall goes on below. Each is a
-## tent of its own drawn whole (TentArt) across two cells, at every age, on
-## a festival and on one that falls on market day: both cells open when the camps are laid and on one paving (never
+## tent of its own drawn whole (TentArt) across two cells, at every age on a
+## festival: both cells open when the camps are laid and on one paving (never
 ## half on the border and half on the flags), nothing standing in the row
 ## over it, a cell clear of the post box, the
 ## lamps and the square's spots, its peak at the square's edge, and nobody
@@ -129,25 +129,24 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 		assert_true(Rect2(square.grow(1).position * MapView.TILE, square.grow(1).size * MapView.TILE).intersects(_shown(stall)), "%s by the square" % art)
 	for age in range(1, Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", TownYards._town(age)["map"].grid, age)
-		for market: bool in [false, true]:
-			var said := "age %d, a festival%s" % [age, " on market day" if market else ""]
-			var bare: MapData = TownYards._town(age)["map"]
-			var lamps := bare.grid.keys().filter(func(cell: Vector2i) -> bool: return bare.grid[cell] == "lamp")
-			var map := _town(age, market, true)
-			for stall: Dictionary in Town.festival("stalls"):
-				var cells := _tent(stall)
-				for cell in cells:
-					assert_true(bare.is_walkable(cell) and not bare.covered.has(cell), "%s: %s open for the tent" % [said, cell])
-					assert_true(map.is_walkable(cell + Vector2i.UP) and not map.covered.has(cell + Vector2i.UP), "%s: nothing stands where the tent rises, %s" % [said, cell + Vector2i.UP])
-					assert_false(_near(cell, Post.box_cell()), "%s: %s a cell clear of the post box" % [said, cell])
-					assert_false(spots.any(func(spot: Vector2i) -> bool: return _near(cell, spot)), "%s: %s a cell clear of the square's spots" % [said, cell])
-					for at: Vector2i in [cell, cell + Vector2i.UP]:
-						assert_false(_way(bare, paved, square, at), "%s: the tent on a way at %s" % [said, at])
-						assert_false(lamps.any(func(lamp: Vector2i) -> bool: return _near(at, lamp)), "%s: %s a cell clear of the lamps" % [said, at])
-				assert_eq(paved.get(cells[0], ""), paved.get(cells[1], ""), "%s: the tent at %s on one paving" % [said, cells[0]])
-				var hidden := Town.gathering_spots(map).filter(func(spot: Vector2i) -> bool: return _shown(stall).intersects(Rect2(spot * MapView.TILE - Vector2i(0, HEAD), Vector2(MapView.TILE, MapView.TILE + HEAD))))
-				hidden += map.covered.keys().filter(func(at: Vector2i) -> bool: return at.y < cells[0].y and at not in lamps and _shown(stall).intersects(Rect2(at * MapView.TILE, Vector2.ONE * MapView.TILE)))
-				assert_eq(hidden, [], "%s: nobody and nothing behind the tent at %s" % [said, cells[0]])
+		var said := "age %d, a festival" % age
+		var bare: MapData = TownYards._town(age)["map"]
+		var lamps := bare.grid.keys().filter(func(cell: Vector2i) -> bool: return bare.grid[cell] == "lamp")
+		var map := _town(age, false, true)
+		for stall: Dictionary in Town.festival("stalls"):
+			var cells := _tent(stall)
+			for cell in cells:
+				assert_true(bare.is_walkable(cell) and not bare.covered.has(cell), "%s: %s open for the tent" % [said, cell])
+				assert_true(map.is_walkable(cell + Vector2i.UP) and not map.covered.has(cell + Vector2i.UP), "%s: nothing stands where the tent rises, %s" % [said, cell + Vector2i.UP])
+				assert_false(_near(cell, Post.box_cell()), "%s: %s a cell clear of the post box" % [said, cell])
+				assert_false(spots.any(func(spot: Vector2i) -> bool: return _near(cell, spot)), "%s: %s a cell clear of the square's spots" % [said, cell])
+				for at: Vector2i in [cell, cell + Vector2i.UP]:
+					assert_false(_way(bare, paved, square, at), "%s: the tent on a way at %s" % [said, at])
+					assert_false(lamps.any(func(lamp: Vector2i) -> bool: return _near(at, lamp)), "%s: %s a cell clear of the lamps" % [said, at])
+			assert_eq(paved.get(cells[0], ""), paved.get(cells[1], ""), "%s: the tent at %s on one paving" % [said, cells[0]])
+			var hidden := Town.gathering_spots(map).filter(func(spot: Vector2i) -> bool: return _shown(stall).intersects(Rect2(spot * MapView.TILE - Vector2i(0, HEAD), Vector2(MapView.TILE, MapView.TILE + HEAD))))
+			hidden += map.covered.keys().filter(func(at: Vector2i) -> bool: return at.y < cells[0].y and at not in lamps and _shown(stall).intersects(Rect2(at * MapView.TILE, Vector2.ONE * MapView.TILE)))
+			assert_eq(hidden, [], "%s: nobody and nothing behind the tent at %s" % [said, cells[0]])
 
 
 ## What the market's visitors set down (MarketDay.GOODS) keeps off the
@@ -226,7 +225,8 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 	var laid: Dictionary = Hamlet.plan(map, town["kept"], dressing)
 	# None left out for the boards, the post and the tents (the tubs by the hall
 	# were, and nothing said so).
-	assert_eq(laid["pieces"].size(), dressing.size(), "age %d%s%s: every piece laid" % [age, ", market day" if market else "", ", a festival" if festival else ""])
+	var on: Array = laid["pieces"].map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+	assert_eq(dressing.filter(func(entry: Dictionary) -> bool: return entry["cell"] not in on), [], "age %d%s%s: every piece laid" % [age, ", market day" if market else "", ", a festival" if festival else ""])
 	if festival and not market:
 		assert_eq(laid["pieces"].filter(func(piece: Dictionary) -> bool: return ["long_table", "fire_bowl"].has(piece.get("art", ""))).size(), 2, "age %d: the festival's table and its fire" % age)
 	# Every visitor's stall stands, a festival's tents up or not: a keeper by
@@ -324,3 +324,86 @@ static func _faces(at: Vector2i, face: String, other: Vector2i) -> bool:
 		"up":
 			return to.y < 0
 	return to.y > 0
+
+
+## The square read from above in a second (Tom, 2026-12-30: « les lanternes et
+## les panneaux au milieu du village tout est trop collé »): at every age, on
+## a plain day, market day and a festival, the fountain has the paving three
+## cells round it to itself, one free cell runs round each thing but a stall's
+## neighbours, and no picture is drawn over another.
+const FOUNTAIN := Rect2i(39, 23, 3, 3)
+const RING := 3.0
+const OUT_ON := Rect2i(31, 20, 21, 13)
+## Two pictures' edges may meet by this many pixels.
+const TOUCH := 3
+
+
+func test_each_thing_on_the_square_has_room_round_it() -> void:
+	for age in Town.MAX_TIER + 1:
+		for kind: String in KINDS if age > 0 else ["ordinary"]:
+			var things := _set_out(age, kind == "market", kind == "festival")
+			var wrong := {}
+			for i in things.size():
+				var one: Dictionary = things[i]
+				if not FOUNTAIN.has_point(one["cells"][0]) and one["cells"].any(func(cell: Vector2i) -> bool: return Vector2(cell).distance_to(Vector2(cell.clamp(FOUNTAIN.position, FOUNTAIN.end - Vector2i.ONE))) <= RING):
+					wrong["%s on the fountain's ring" % one["said"]] = true
+				for other: Dictionary in things.slice(i + 1):
+					# The box before its own house, and the fence round the dry basin.
+					if (one["art"].begins_with("post_") and other["art"].begins_with("post_")) or (FOUNTAIN.has_point(one["cells"][0]) and FOUNTAIN.has_point(other["cells"][0])):
+						continue
+					if not (_sold_at(one) and _sold_at(other)) and one["cells"].any(func(cell: Vector2i) -> bool: return other["cells"].any(func(at: Vector2i) -> bool: return _near(cell, at))):
+						wrong["%s against %s" % [one["said"], other["said"]]] = true
+					var over := _over(one, other)
+					if over > TOUCH:
+						wrong["%s over %s, %d px" % [one["said"], other["said"], over]] = true
+			assert_gt(things.size(), 6, "age %d, %s day: something to look at" % [age, kind])
+			assert_eq(wrong.keys(), [], "age %d, %s day" % [age, kind])
+
+
+## What stands on the square, each with its `cells` and where its picture's
+## top left is drawn (`at`): the map's own, the yards', the boards, the post,
+## the day's tents, and the ending's lanterns and bench.
+func _set_out(age: int, market: bool, festival: bool) -> Array[Dictionary]:
+	var town: Dictionary = TownYards._town(age)
+	var map: MapData = town["map"]
+	var out: Array[Dictionary] = []
+	var add := func(art: String, cells: Array, off := Vector2.ZERO, foot := MapView.TILE) -> void:
+		var family := "tents" if art.begins_with("fair_") else "houses_hubs" if art == "post_house" else "things"
+		var at := Vector2(cells[0] * MapView.TILE) + Vector2((cells.size() if art == "post_house" else HamletArt.cells_wide(art)) * MapView.TILE / 2.0, foot) + off - WorldArt.foot(family, art)
+		out.append({"art": art, "said": "%s at %s" % [art, cells[0]], "cells": cells, "at": Vector2i(at.round()), "picture": WorldArt.texture(family, art).get_image()})
+	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
+		if OUT_ON.has_point(prop["cell"]):
+			assert_true(WorldArt.has("things", prop["art"]), "drawn: %s %s" % [prop["kind"], prop["art"]])
+			var great: bool = prop["cell"] in Yards.SQUARE_LAMPS and age >= Yards.SQUARE_LAMPS_AGE
+			add.call("lamp_double" if great else prop["art"], [prop["cell"]] + prop["covers"].filter(func(cell: Vector2i) -> bool: return cell != prop["cell"]), Vector2.ZERO, (prop["foot"] as Rect2).end.y)
+	for piece: Dictionary in Hamlet.plan(map, town["kept"], Yards.plan(map, age, market, TownYards.wishes_through(age), festival))["pieces"]:
+		if OUT_ON.has_point(piece["cell"]) and piece["kind"] == "stand" and WorldArt.has("things", piece["art"]):
+			add.call(piece["art"], piece["cells"])
+	add.call("board_projects", [Town.project_board()], Vector2(CampsLayer.STEPS["board_projects"], 0))
+	add.call("board_wanted", [Town.bounty_board()], Vector2(CampsLayer.STEPS["board_wanted"], 0))
+	add.call("post_box", [Post.box_cell()], Vector2(CampsLayer.STEPS["post_box"], 0))
+	add.call("post_house", Post.house_cells())
+	for stall: Dictionary in Town.festival("stalls") if festival else []:
+		add.call(stall["art"], _tent(stall))
+	if age > 0:
+		for i in Town.lanterns().size():
+			add.call("lantern_%d" % (i + 1), [Town.lanterns()[i]], LampArt.FIVE_FOOT, MapView.TILE / 2.0)
+		add.call("bench_wide", [Homecoming.bench(), Homecoming.bench() + Vector2i.RIGHT])
+	return out
+
+
+static func _sold_at(thing: Dictionary) -> bool:
+	return thing["art"].begins_with("stall_") or thing["art"] == "handcart"
+
+
+## How many pixels `one` and `other` both paint.
+static func _over(one: Dictionary, other: Dictionary) -> int:
+	var a: Image = one["picture"]
+	var b: Image = other["picture"]
+	var both := Rect2i(one["at"], a.get_size()).intersection(Rect2i(other["at"], b.get_size()))
+	var out := 0
+	for y in range(both.position.y, both.end.y):
+		for x in range(both.position.x, both.end.x):
+			if a.get_pixelv(Vector2i(x, y) - one["at"]).a > 0.25 and b.get_pixelv(Vector2i(x, y) - other["at"]).a > 0.25:
+				out += 1
+	return out

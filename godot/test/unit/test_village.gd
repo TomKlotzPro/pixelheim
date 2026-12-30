@@ -92,7 +92,7 @@ func test_the_river_is_crossed_only_by_the_bridge() -> void:
 func test_the_squares_boards_and_lanterns_stand_on_it() -> void:
 	var square := Town.square()
 	for spot: Vector2i in [Town.project_board(), Town.bounty_board()] + Town.lanterns():
-		assert_lt(Vector2(spot).distance_to(Vector2(square)), 6.0, "%s by the square's heart" % spot)
+		assert_lt(Vector2(spot).distance_to(Vector2(square)), 7.5, "%s round the square's heart, the bounties the furthest" % spot)
 		assert_eq(MapData.load_by_id("town").tile_at(spot), "path", "%s on the square's ground" % spot)
 	assert_eq(Town.lanterns().size(), 5)
 

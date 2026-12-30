@@ -13,19 +13,19 @@ crowd-town | --map town --town-tier 3 --hour 12:00 | nameless=stand9,sit1,dance0
 crowd-city | --map town --town-tier 4 --hour 12:00 | nameless=stand10,sit1,dance0,shut0 crowd=\d+ folk [0-3] marks | town trade
 crowd-city-early | --map town --town-tier 4 --hour 06:20 | nameless=stand1,sit0,dance0,shut4 | town trade
 crowd-city-night | --map town --town-tier 4 --hour 22:00 | nameless=stand0,sit0,dance0,shut4 | town night
-crowd-market | --map town --town-tier 4 --day 6 --hour 12:00 | nameless=stand6,sit1,dance0,shut0 market=stalls5,folk6 crowd=\d+ folk [0-3] marks | town trade
+crowd-market | --map town --town-tier 4 --day 6 --hour 12:00 | nameless=stand4,sit1,dance0,shut0 market=stalls5,folk6 crowd=\d+ folk [0-3] marks | town trade
 # E beside one of them says their line on the plate, no talk opened, in
 # English and French; across the counter too for who keeps the stall.
-crowd-word | --map town --town-tier 4 --hour 12:00 --at 42,28 --keys w,e --lang en | open=none plate=We're not arguing\. We're agreeing, loudly\. | town
-crowd-word-fr | --map town --town-tier 4 --hour 12:00 --at 42,28 --keys w,e overflow --lang fr | open=none plate=On ne se dispute pas\..* overflow=0 | town lang
-crowd-counter | --map town --town-tier 4 --hour 12:00 --at 34,25 --keys w,e --lang en | open=none plate=The carrots are this morning's\..* | town trade
+crowd-word | --map town --town-tier 4 --hour 12:00 --at 41,28 --keys w,e --lang en | open=none plate=We're not arguing\. We're agreeing, loudly\. | town
+crowd-word-fr | --map town --town-tier 4 --hour 12:00 --at 41,28 --keys w,e overflow --lang fr | open=none plate=On ne se dispute pas\..* overflow=0 | town lang
+crowd-counter | --map town --town-tier 4 --hour 12:00 --at 50,27 --keys w,e --lang en | open=none plate=The carrots are this morning's\..* | town trade
 crowd-bench | --map town --town-tier 4 --hour 12:00 --at 29,26 --keys w,e --lang en | open=none cell=\(29, 26\) plate=I've told this one twice today\..* | town
 # A festival after dark: the dance round the fire, somebody at the table and
 # at each tent, the player (Loras himself once he lives here), the stalls shut
 # for the holiday, and the town's own folk still out.
-crowd-festival | --map town --town-tier 4 --hour 20:00 festival --settlers iva,wren,mirelle,mira --at 40,28 --wait 0.6 | nameless=stand7,sit0,dance4,shut4 crowd=[12]\d folk [0-3] marks | town night
+crowd-festival | --map town --town-tier 4 --hour 20:00 festival --settlers iva,wren,mirelle,mira --at 40,28 --wait 0.6 | nameless=stand7,sit0,dance4,shut2 crowd=[12]\d folk [0-3] marks | town night
 crowd-festival-loras | --map town --town-tier 1 --hour 20:00 festival --settlers loras --at 40,28 --wait 0.6 | nameless=stand6,sit0,dance4,shut0 crowd=\d+ folk [0-3] marks | town night
-crowd-festival-over | --map town --town-tier 4 --hour 02:00 festival --at 40,28 --wait 0.6 | nameless=stand0,sit0,dance0,shut4 | town night
+crowd-festival-over | --map town --town-tier 4 --hour 02:00 festival --at 40,28 --wait 0.6 | nameless=stand0,sit0,dance0,shut2 | town night
 # The inn of an evening, and past midnight.
 crowd-inn | --map town_inn --town-tier 4 --hour 20:30 | map=town_inn nameless=stand0,sit7,dance0,shut0 | town rooms night
 crowd-inn-hamlet | --map town_inn --town-tier 1 --hour 20:30 | map=town_inn nameless=stand0,sit3,dance0,shut0 | town rooms night

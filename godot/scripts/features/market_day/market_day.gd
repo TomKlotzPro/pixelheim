@@ -7,25 +7,27 @@ class_name MarketDay
 ## small thing to look forward to between them. It counts days as Lantern
 ## Night does (Gathering.day_of) and saves nothing: the day says whether the
 ## stalls are out. Each stall is one of our own things (WorldArt)
-## laid as Yards lays the market's, on the square's paving (`paved`) either
-## side of the way up from the south street to the fountain, then along that
-## street, its keeper behind the board, their face between the goods and the
+## laid as Yards lays the market's: the first two on the pitches the draper
+## and the baker lend them (Yards' `lent`), the others west along the south
+## street (where Hortense's shop goes up: built, it has their room), its
+## keeper behind the board, their face between the goods and the
 ## cloth, opening a counter of economy.json's with a thing or two sold nowhere
-## else, a lantern hung out over it after dark (`lit`); a stall more with each age. Barker Jory calls it, the
-## mayor says it is coming the day before, and the journal names it both
-## days. The words and the keepers are town.json's `market`. Pure: Yards
-## lays the stalls, Folk stands the keepers, the feature plays the rest.
+## else, a lantern hung out over it after dark (`lit`); a stall more with each
+## age. Barker Jory calls it, the mayor says it is coming the day before, and
+## the journal names it both days. The words and the keepers are town.json's
+## `market`. Pure: Yards lays the stalls, Folk stands the keepers, the feature
+## plays the rest.
 
 ## The stalls, each with the age it first comes at: its picture (what it
 ## sells lies on its counter), its left cell (two cells wide), where its keeper
 ## stands behind it (`lean`: from that cell's middle to where the cloth and the
 ## goods leave their face to be seen) and who (town.json's `market.keepers`).
 const STALLS := [
-	{"art": "stall_fish_2", "cell": Vector2i(36, 27), "keeper": Vector2i(36, 26), "lean": Vector2i(8, 7), "who": "market_brenna", "age": 1},
-	{"art": "stall_cloth_2", "cell": Vector2i(43, 28), "keeper": Vector2i(44, 27), "lean": Vector2i(-8, 7), "who": "market_tove", "age": 1},
-	{"art": "stall_bread_2", "cell": Vector2i(43, 32), "keeper": Vector2i(43, 31), "lean": Vector2i(0, 7), "who": "market_odette", "age": 2},
-	{"art": "stall_empty", "cell": Vector2i(28, 32), "keeper": Vector2i(28, 31), "lean": Vector2i(8, 10), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens_2", "cell": Vector2i(24, 32), "keeper": Vector2i(24, 31), "lean": Vector2i(8, 8), "who": "market_sabra", "age": 4},
+	{"art": "stall_fish_2", "cell": Vector2i(44, 32), "keeper": Vector2i(44, 31), "lean": Vector2i(8, 7), "who": "market_brenna", "age": 1},
+	{"art": "stall_cloth_2", "cell": Vector2i(47, 32), "keeper": Vector2i(48, 31), "lean": Vector2i(-8, 7), "who": "market_tove", "age": 1},
+	{"art": "stall_bread_2", "cell": Vector2i(28, 32), "keeper": Vector2i(28, 31), "lean": Vector2i(0, 7), "who": "market_odette", "age": 2},
+	{"art": "stall_empty", "cell": Vector2i(24, 32), "keeper": Vector2i(24, 31), "lean": Vector2i(8, 10), "who": "market_ferrol", "age": 3},
+	{"art": "stall_greens_2", "cell": Vector2i(20, 32), "keeper": Vector2i(20, 31), "lean": Vector2i(8, 8), "who": "market_sabra", "age": 4},
 ]
 ## Where the crown's other places set up once they have joined (Realm), two of
 ## them a market, each in its turn: further along the street south, that the
@@ -33,7 +35,7 @@ const STALLS := [
 ## `market.guests`; they have a line for the hero and no counter, for a price
 ## there would send whoever wants a reed to a stall that isn't up yet.
 const GUESTS := [
-	{"cell": Vector2i(20, 32), "keeper": Vector2i(20, 31), "lean": Vector2i(8, 8)},
+	{"cell": Vector2i(20, 28), "keeper": Vector2i(22, 28), "lean": Vector2i.ZERO},
 	{"cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "lean": Vector2i.ZERO},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
@@ -74,11 +76,12 @@ static func _every(great: bool) -> int:
 
 ## Whether the stalls are out on day `day`: market day, no night of the
 ## story's (the Night of Ash, the Night of Bells) on the square, and the square
-## not kept for a crown or a country: its carpet, its flags and its table stand
-## where the stalls would.
+## not kept for a crown, a country or a festival: the carpet, or the tents,
+## stand where the stalls would.
 static func open(progression: ProgressionState, settlement: SettlementState, day: int) -> bool:
 	return on_day(settlement.town_tier, day, Royal.stands(Royal.MARKET, settlement)) and progression.prologue == Prologue.DONE and progression.bells == Bells.NONE \
-		and not Crowning.due(settlement, progression.story_seen) and not Country.has_square(settlement, day)
+		and not Crowning.due(settlement, progression.story_seen) and not Country.has_square(settlement, day) \
+		and day * DayNight.DAY_CYCLE_STEPS >= int(settlement.festival.get("until", 0))
 
 
 ## The stalls out at `age`.

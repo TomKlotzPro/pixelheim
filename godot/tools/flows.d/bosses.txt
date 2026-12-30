@@ -82,7 +82,7 @@ boss-lost | --map overworld --at 92,46 fight --foe tidecaller --foe-at 92,61 --f
 bossfell | --map shafts_blackseam fight slay --foe seam_warden --wait 0.3 | map=shafts_blackseam fell=1 | combat dungeon
 noescape | --map icecave_glass fight --foe rimefang flee | map=icecave_glass | combat dungeon
 # A named monster's bounty on the board (PIX-156).
-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e | open=bounty_screen | town quest screen
+bounty | --map town --at 47,23 --hunted tidecaller,seam_warden --keys w,e | open=bounty_screen | town quest screen
 # The Tidecaller's end (Tom's second playtest): worn down first, so a
 # blow's pale ghost still eases as the last one lands, and its bar gone
 # once it has fallen, to a blow or to poison, or once the hero has fallen

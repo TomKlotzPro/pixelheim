@@ -107,7 +107,7 @@ dawn-card-mash | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,
 # No rebuilding before the dawn decides it (PIX-510): that night the
 # projects board, the hall's ledger and the hero's door say the night's
 # line and open nothing.
-ash-board-shut | --map town --prologue 9 --at 37,22 --keys w,e --wait 0.5 --lang en | open=none plate=That can wait for morning\. Tonight, the village comes first\. | story night town
+ash-board-shut | --map town --prologue 9 --at 35,22 --keys w,e --wait 0.5 --lang en | open=none plate=That can wait for morning\. Tonight, the village comes first\. | story night town
 ash-ledger-shut | --map town_hall --prologue 9 --at 12,5 --keys w,e --wait 0.5 --lang en | map=town_hall open=none plate=That can wait for morning\. Tonight, the village comes first\. | story night rooms
 # The hall is the night's hall too (PIX-516: it stood whole on the square,
 # windows warm, a feast laid inside for nobody; its door opens that night):
@@ -157,11 +157,11 @@ ash-home-roll | --map town --prologue 8 --at 30,11 --keys w,shift,wait | cell=\(
 ash-home-doused | --map town --prologue 8 douse --at 30,11 --walk u,u | cell=\(30, [89]\) night=8 | story town night
 # The keepers' crates west of the square block the cells they are drawn on
 # (PIX-515: drawn low in their cells, a hero stopped beside one stood clear
-# above it): held left at (35, 27) and right at (31, 27), the hero goes round
+# above it): held left at (34, 21) and right at (30, 21), the hero goes round
 # Vex's by the row under it, and the row between it and Odo's is open.
-ash-crate-west | --map town --prologue 8 --at 35,27 --walk l,l,l | cell=\(32, 28\) | story town night
-ash-crate-east | --map town --prologue 8 --at 31,27 --walk r,r,r | cell=\(34, 28\) | story town night
-ash-crate-gap | --map town --prologue 8 --at 35,26 --walk l,l,l | cell=\(3[01], 26\) | story town night
+ash-crate-west | --map town --prologue 8 --at 34,21 --walk l,l,l | cell=\(3[1-3], 2[02]\) | story town night
+ash-crate-east | --map town --prologue 8 --at 30,21 --walk r,r,r | cell=\(3[2-4], 2[02]\) | story town night
+ash-crate-gap | --map town --prologue 8 --at 35,23 --walk l,l,l,l | cell=\(3[01], 23\) | story town night
 # The well and the burning homes take E from beside them (PIX-460: one
 # cell and one facing each): below the well facing away from it, and facing
 # away from a burning frame. A home from a pail's throw too, two cells

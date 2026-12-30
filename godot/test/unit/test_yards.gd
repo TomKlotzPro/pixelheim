@@ -182,9 +182,11 @@ func test_the_market_fills_with_each_age() -> void:
 	assert_eq(stalls, ["stall_bread", "stall_cloth", "stall_fish", "stall_greens"], "the City's four stalls")
 	var cart: Vector2i = Yards.MARKET.filter(func(entry: Dictionary) -> bool: return entry.get("art", "") == "handcart")[0]["cell"]
 	var standing := Yards.MARKET.filter(func(entry: Dictionary) -> bool: return String(entry.get("art", "")).begins_with("stall_"))
+	# The greens' among them, a counter of the map's.
+	var city := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1)
 	assert_true(standing.any(func(entry: Dictionary) -> bool:
 		var off: Vector2i = entry["cell"] + Vector2i.RIGHT - cart
-		return maxi(absi(off.x), absi(off.y)) <= 1), "the cart stands by the stalls")
+		return maxi(absi(off.x), absi(off.y)) <= 1) or city.tile_at(cart + Vector2i(-1, -1)) == "crate", "the cart stands by the stalls")
 	# On cells of its own, never before a stall's counter (PIX-639: parked
 	# under the red stall, it stood over its front).
 	for entry: Dictionary in standing:

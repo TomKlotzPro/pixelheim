@@ -20,8 +20,8 @@ bells-home | --map overworld --bells 1 --at 48,39 --walk d,d,d --wait 0.6 | map=
 # save loaded in town by day on that step.
 run-home | --map town --delivered letter_morvax --seen maren_confession,chapter_7 --wait 1.2 | map=town bells=lanterns next=lanterns | story town night
 run-home-load | --load res://test/fixtures/run_home_town.json --wait 0.3 | map=town cell=\(41, 30\) bells=lanterns lit=0 next=lanterns | save story town night
-bells-lantern | --map town --bells 1 --at 36,24 --keys w,e | bells=lanterns lit=1 | story town night
-bells-post | --map town --bells 1 --at 38,23 --keys w,w,w,w,w,w,e --wait 0.5 | map=town cell=\(38, 23\) bells=lanterns lit=1 | story town night
+bells-lantern | --map town --bells 1 --at 35,25 --keys w,e | bells=lanterns lit=1 | story town night
+bells-post | --map town --bells 1 --at 38,21 --keys w,w,w,w,w,w,e --wait 0.5 | map=town cell=\(38, 21\) bells=lanterns lit=1 | story town night
 bells-lanterns | --map town --bells 1 light | bells=embers lit=5 burning=3 mobs=5 next=embers | story town night
 bells-douse | --map town --bells 2 douse | bells=embers burning=0 mobs=5 | story town night
 bells-quiet | --map town --bells 2 clear douse --wait 0.5 | bells=hold mobs=1 next=hold | story town night combat
