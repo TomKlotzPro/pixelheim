@@ -3023,7 +3023,7 @@
         "branch": 0,
         "tier": 5,
         "name": "Choir of Dawn",
-        "description": "For 6 seconds light sings round you, and every foe it touches hears it.",
+        "description": "Light sings round you for 6 seconds. Foes pay to listen.",
         "kind": "active",
         "skill": {
           "name": "Choir of Dawn",
@@ -3116,7 +3116,7 @@
         "branch": 2,
         "tier": 5,
         "name": "Halo",
-        "description": "+2 DEF, a quicker roll, and whoever strikes you takes a quarter of it back.",
+        "description": "+2 DEF, a quicker roll, and a quarter of each blow returned.",
         "kind": "passive",
         "passive": {"defense": 2, "dodgeCooldown": 0.25, "thorns": 0.25}
       },
@@ -3204,7 +3204,7 @@
         "branch": 0,
         "tier": 5,
         "name": "Guardian Angel",
-        "description": "Felled, someone lifts you up again with most of your health. Once every five minutes.",
+        "description": "When you fall, someone catches you. Once every 5 minutes.",
         "kind": "passive",
         "passive": {"risesOnce": 0.6}
       },
@@ -3214,17 +3214,18 @@
         "branch": 2,
         "tier": 0,
         "name": "Falling Star",
-        "description": "You saw where it would land.",
+        "description": "It lands on your foe, and on whoever stands too near.",
         "kind": "active",
         "skill": {
           "name": "Falling Star",
           "description": "You saw where it would land.",
-          "mpCost": 8,
+          "mpCost": 9,
           "kind": "damage",
-          "multiplier": 2.4,
+          "multiplier": 1.6,
           "reach": "ranged",
           "stat": "intelligence",
-          "unlockLevel": 1
+          "unlockLevel": 1,
+          "area": true
         }
       },
       {
@@ -3245,7 +3246,7 @@
         "branch": 2,
         "tier": 2,
         "name": "Foretold",
-        "description": "You knew that blow was coming: a quicker roll, and a sure crit after it.",
+        "description": "You saw it coming: a quicker roll, and a sure crit after it.",
         "kind": "passive",
         "passive": {"dodgeCooldown": 0.2, "dodgeCrit": true}
       },
@@ -3288,19 +3289,20 @@
         "branch": 2,
         "tier": 5,
         "name": "The Stopped Hour",
-        "description": "Time holds its breath: every foe in sight stands still.",
+        "description": "Every foe in sight stops mid-step for 2 seconds. You don't.",
         "kind": "active",
         "skill": {
           "name": "The Stopped Hour",
           "description": "Time holds its breath.",
           "mpCost": 17,
           "kind": "damage",
-          "multiplier": 2.2,
+          "multiplier": 1.5,
           "reach": "storm",
           "area": true,
-          "inflicts": {"kind": "stun", "chance": 1, "turns": 2, "power": 0},
+          "inflicts": {"kind": "stun", "chance": 1, "turns": 2, "power": 0, "still": true},
           "stat": "intelligence",
-          "unlockLevel": 1
+          "unlockLevel": 1,
+          "boon": {"seconds": 4, "passive": {"castHaste": 0.2, "moveSpeed": 0.2}}
         }
       }
     ],
@@ -5207,9 +5209,9 @@
       "signature": {
         "name": "Dawnbreaker",
         "description": "The morning, thrown.",
-        "mpCost": 11,
+        "mpCost": 12,
         "kind": "damage",
-        "multiplier": 2.4,
+        "multiplier": 3.0,
         "reach": "ranged",
         "area": true,
         "stat": "intelligence",
@@ -5561,12 +5563,13 @@
         "description": "A second sun, for as long as it takes.",
         "mpCost": 14,
         "kind": "damage",
-        "multiplier": 3.0,
+        "multiplier": 1.5,
         "reach": "storm",
         "area": true,
         "inflicts": {"kind": "burn", "chance": 0.8, "turns": 3, "power": 8},
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "field": {"seconds": 3}
       },
       "tier": 3,
       "branch": "a",

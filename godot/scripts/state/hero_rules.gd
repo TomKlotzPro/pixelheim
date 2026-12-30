@@ -167,6 +167,15 @@ static func passives(hero: HeroState, pack: InventoryState) -> Dictionary:
 	return merged
 
 
+## The owned passive skill that grants `key`, by its name: what it shows is its
+## look's. "" for none.
+static func granted_by(hero: HeroState, key: String) -> String:
+	for node: Dictionary in Skills.own(hero):
+		if node["id"] in hero.skill_nodes and node.get("passive", {}).has(key):
+			return node["name"]
+	return ""
+
+
 ## What a bite is worth, against another of its kind.
 static func _bite(bite: Dictionary) -> float:
 	return float(bite["chance"]) * int(bite["turns"]) * maxi(1, int(bite["power"]))

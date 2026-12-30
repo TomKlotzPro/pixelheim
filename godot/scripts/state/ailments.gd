@@ -91,6 +91,8 @@ func inflict(infliction: Variant, roll: Callable, passives := {}) -> bool:
 		"turnsLeft": maxi(turns, int(current.get("turnsLeft", 0))),
 		"power": maxi(int(infliction["power"]), int(current.get("power", 0))),
 	}
+	if infliction.has("still"):
+		refreshed["still"] = true
 	effects = effects.filter(func(effect: Dictionary) -> bool: return effect["kind"] != kind)
 	effects.append(refreshed)
 	return true
@@ -130,6 +132,11 @@ func tick(delta: float) -> Array[Dictionary]:
 
 func is_stunned() -> bool:
 	return not _find("stun").is_empty()
+
+
+## Stunned in the middle of what they were doing: time stopped, not they.
+func is_still() -> bool:
+	return _find("stun").has("still")
 
 
 func kinds() -> Array[String]:

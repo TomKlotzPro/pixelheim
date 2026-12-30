@@ -1,0 +1,6 @@
+# The cleric's skies: one falling star above a whole crowd (its look's "above").
+cleric-falling-star | --role cleric --path fate_voice --level 20 cast --skill falling_star --crowd 4 | skillfx=star_strikes,dawn_touch drawn \d+ | combat
+# A second sun that stands over the ground it burns, and strikes there again.
+cleric-second-sun | --role cleric --path light_avatar --level 20 cast --skill judgement_sun --crowd 4 --wait 1.5 | skillfx=second_sun,dawn_ray drawn \d+ | combat
+# The hour stops for whoever it finds.
+cleric-stopped-hour | --role cleric --path fate_voice --level 20 cast --skill the_stopped_hour --crowd 4 | skillfx=hour_stops,held drawn \d+ | combat

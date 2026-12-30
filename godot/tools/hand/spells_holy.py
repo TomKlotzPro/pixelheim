@@ -150,7 +150,7 @@ def bell_at(cel, x, foot, swing=0, hot=False):
     sun = [(x + swing * .55, top + 19.5)]
     for sx, sy in sun:  # a sun in relief on its flank
         cel.fill((ball(cel, sx - 1, sy, 3) > 0) & cel.a, *lit[4])
-        cel.fill((ball(cel, sx - 1, sy, 1.6) > 0) & cel.a, *lit[1])
+        cel.rect(round(sx) - 1, round(sy) - 1, round(sx), round(sy), C(*lit[1]))  # square: a rounder one this small has four arms
 
 
 def bell():
