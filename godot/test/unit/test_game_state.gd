@@ -49,6 +49,12 @@ func test_state_round_trips_through_a_save() -> void:
 	assert_eq(state.to_dict(), before)
 
 
+func test_another_heros_news_is_none_of_this_ones() -> void:
+	state.reveals.append("project:odos_store")
+	state.apply(SaveCodec.normalize(state.to_dict()))
+	assert_true(state.reveals.is_empty())
+
+
 func test_gold_chest_pays_once() -> void:
 	var nook := _chest("town_nook")
 	var result: Dictionary = state.spoils.open_chest(nook)

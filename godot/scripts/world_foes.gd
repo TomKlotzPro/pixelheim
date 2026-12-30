@@ -216,6 +216,11 @@ func spawn_named(named_id: String, cell := Vector2i(-1, -1)) -> Node:
 	return enemy
 
 
+## The pack out in a battle of its own (RealmBattle), by its spawn: not looked
+## for at home meanwhile.
+var fought := ""
+
+
 ## The wilds keep their hours (PIX-252), looked at every second and on
 ## arriving (`arriving`): the packs the hour has out (Packs.out_at) come
 ## home, the night's at dusk and the day's at dawn, and the others go; a pack
@@ -237,6 +242,8 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 	# off the lower stair once it opens).
 	for spawn: Dictionary in Depths.spawns_by(world.map):
 		var id: String = spawn["id"]
+		if id == fought:
+			continue
 		var home := MapView.center(Vector2i(spawn["x"], spawn["y"]))
 		var members: Array = standing.get(id, [])
 		var hidden := arriving or _unseen(home, members)

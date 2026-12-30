@@ -184,6 +184,7 @@ func begin() -> void:
 		_mark.queue_free()
 	# Lost or left, the captain asks otherwise the next time.
 	Realm.out(GameState.settlement)["tried"] = true
+	GameState.mark_dirty()
 	_since = 0.0
 	Sound.play("boss_sighted")
 	captain.say(Battles.data()["charge"][0], true)
@@ -207,8 +208,8 @@ func _first_wave() -> void:
 				spots.append(mob.global_position)
 			mob.remove_from_group("mobs")
 			mob.queue_free()
-	# On the slain ledger while the fight lasts, or the hour brings them home.
-	GameState.spoils.clear_pack(entry["spawn"])
+	# Or the hour brings them home meanwhile.
+	world.foes.fought = entry["spawn"]
 	wave = 1
 	for i in kinds.size():
 		_call_out(kinds[i], spots[i] if i < spots.size() else _by(_gate() if numbers.has("gate") else _camp["fire"], i), i, false)
@@ -481,6 +482,7 @@ func _won(left: Array[Enemy]) -> void:
 	doing = CHEERING
 	_since = 0.0
 	GameState.pack.gold += int(numbers["gold"])
+	GameState.spoils.clear_pack(entry["spawn"])
 	Realm.free_camp(entry["id"], GameState)
 	for foe in left:
 		drive_off(foe)
@@ -558,11 +560,10 @@ func _report() -> void:
 	talk()
 
 
-## The place left, or the hero down, before it was won: for another day, the
+## The place left, or the hero down: what wasn't won is for another day, the
 ## camp's pack home again.
 func _exit_tree() -> void:
-	if doing == FIGHTING:
-		GameState.spoils.revive_pack(entry["spawn"])
+	world.foes.fought = ""
 
 
 ## Whether the captain has said it is over.
