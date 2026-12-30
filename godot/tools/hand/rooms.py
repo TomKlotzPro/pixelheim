@@ -472,8 +472,8 @@ SHELLS = {
     'home_bare': ('home_bare', 15, 12, [136], [(6, 4), (9, 3)]), 'home_mended': ('home_mended', 26, 12, [96], [(4, 4), (14, 4), (20, 4)]), 'home_fine': ('home_fine', 30, 12, [96], [(4, 4), (14, 4), (21, 6)]),
     'castle': ('castle', 39, 22, [96], [(19, 6), (8, 5), (30, 8), (2, 7), (2, 13), (2, 18), (36, 7), (36, 13), (36, 18)], 19),
     'pets': ('pets', 30, 14, [208], [(14, 6), (6, 5), (6, 9), (22, 10)], None),
-    'chamber': ('chamber', 30, 14, [96], [(14, 6), (8, 5)], None),
-    'library': ('library', 30, 14, [], [(14, 6), (24, 5)], None),
+    'chamber': ('chamber', 30, 14, [80], [(22, 7), (12, 6)], None),
+    'library': ('library', 30, 14, [], [(5, 7), (21, 7)], None),
     'kitchen': ('kitchen', 30, 14, [192], [(13, 5), (4, 6)], None),
     'garden': ('garden', 30, 14, [], [(14, 6), (24, 5)], None),
     'armoury': ('armoury', 30, 14, [], [(14, 6), (24, 6)], None),
@@ -546,13 +546,46 @@ def pets_floor(c, worn):
 
 
 def chamber_floor(c, worn):
-    """The hall's boards, waxed by somebody else for once."""
-    boards(c, 101, WAXED, (5, 7), (60, 130), worn, .06)
+    """Walnut laid in herringbone, a straight border along the walls: a floor for bare feet, polished by somebody who sang."""
+    yy, xx = grid_of(c)
+    g = rng(101)
+    c.fill(yy >= 0, 'cocoa', 3)
+    long, high = 24, 8                                                        # a chevron's half, and how far down the next one lies
+    col = xx // long
+    up = np.where(col % 2 == 0, xx % long, long - 1 - xx % long) // 2
+    row = (yy + up) // high
+    tone = np.array([[int(g.choice([0, 0, 0, 0, 1, -1])) for _ in range(c.w // long + 2)] for _ in range(c.h // high + 4)])
+    pick = tone[row, col]
+    c.fill(pick == 1, 'umber', 2); c.fill(pick == -1, 'chestnut', 2)
+    c.fill((yy + up) % high == high - 1, 'cocoa', 2)
+    c.shade((xx % long == long - 1) & (yy % 2 == 0), -1)
+    x0, x1, y1 = 13, c.w - 14, c.h - 14
+    edge = (xx < x0) | (xx > x1) | (yy < 9) | (yy > y1)
+    c.fill(edge, 'cocoa', 2); c.fill(edge & ((xx == x0 - 1) | (xx == x1 + 1) | (yy == 8) | (yy == y1 + 1)), 'cocoa', 1)
+    c.fill(edge & (((xx == x0 - 4) | (xx == x1 + 4)) & (yy >= 5) & (yy <= y1 + 4) | ((yy == 5) | (yy == y1 + 4)) & (xx >= x0 - 4) & (xx <= x1 + 4)), 'hide', 3)   # a thread of pale wood in it
+    strokes(c, 14, 10, x1 - 1, y1 - 1, 103, 420, (4, 9), .5)
+    if worn is not None:
+        c.shade((worn + (noise(c.h, c.w, 23, 104, 1.6) - .5) * .9 > .86) & ~edge, 1)
 
 
 def library_floor(c, worn):
-    """Old dark boards, the ones that don't creak."""
-    boards(c, 103, DARK, (5, 7), (60, 130), worn, .08)
+    """Pale oak in great squares, a dark key at each corner: whoever laid it counted, and it comes out right."""
+    yy, xx = grid_of(c)
+    g = rng(103)
+    wide, high = 32, 24
+    ax, ay = (c.w - 13 * wide) // 2, 8
+    u, v = (xx - ax) % wide, (yy - ay) % high
+    col, row = (xx - ax) // wide, (yy - ay) // high
+    tone = np.array([[int(g.choice([0, 0, 0, 0, 0, 1])) for _ in range(20)] for _ in range(20)])[row % 20, col % 20]
+    c.fill(yy >= 0, 'oak', 3); c.fill(tone == 1, 'hide', 3)
+    across = (col + row) % 2 == 0                                             # boards one way, then the other
+    c.shade(across & (v % 6 == 5), -1); c.shade(~across & (u % 8 == 7), -1)
+    c.shade((u == 0) | (v == 0), -1); c.shade((u == 1) | (v == 1), 1)
+    strokes(c, 2, 2, c.w - 3, c.h - 3, 107, 380, (4, 10), .5)
+    du, dv = np.minimum(u, wide - u), np.minimum(v, high - v)
+    c.fill(du / 5 + dv / 4 < 1, 'cocoa', 2); c.fill((du / 5 + dv / 4 < 1) & (du / 5 + dv / 4 >= .75), 'cocoa', 1)
+    if worn is not None:
+        c.shade(worn + (noise(c.h, c.w, 23, 108, 1.6) - .5) * .9 > .86, 1)
 
 
 def kitchen_floor(c, worn):

@@ -1,0 +1,3 @@
+# The castle's library: `field | says`, as the core's (scripts/harness_fields/);
+# its function is `field_frames(report)` in feature.gd.
+frames | in the castle's library: how many of its five frames hold their letter: 3 of 5

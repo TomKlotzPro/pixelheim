@@ -61,7 +61,7 @@ func field_improved(report: HarnessReport) -> String:
 	var shows := household.best_weapons(int(built.get("shows", 0)))
 	return "%s laid %s%s%s rack %s unseen %d buff %s" % [
 		",".join(steps) if not steps.is_empty() else "none", ",".join(laid) if not laid.is_empty() else "none",
-		" canopy" if built["pieces"].any(func(piece: Dictionary) -> bool: return piece["name"] == "bed_canopy") else "",
+		" canopy" if built["pieces"].any(func(piece: Dictionary) -> bool: return piece["name"] in ["bed_canopy", "bed_great"]) else "",
 		" nook" if report.world.map.grid.values().has("cauldron") else "",
 		",".join(shows) if not shows.is_empty() else "none", household.unseen().size(), ",".join(buffs) if not buffs.is_empty() else "none",
 	]

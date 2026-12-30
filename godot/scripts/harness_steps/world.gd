@@ -113,12 +113,13 @@ func step_sleep() -> void:
 	# from a free cell beside it, press E and say yes to its price (PIX-246,
 	# PIX-687); the report adds the clock the hero woke at.
 	var map: MapData = world.map
+	var over: Dictionary = world.view.room.get("over", {})
 	var bed := Vector2i(-1, -1)
 	var stand := Vector2i(-1, -1)
 	for y in map.size.y:
 		for x in map.size.x:
 			var cell := Vector2i(x, y)
-			if bed.x >= 0 or map.tile_at(cell) != "bed":
+			if bed.x >= 0 or over.get(cell, map.tile_at(cell)) != "bed":
 				continue
 			for side: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP]:
 				if stand.x < 0 and map.is_walkable(cell + side):

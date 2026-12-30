@@ -99,7 +99,8 @@ def tall_window(x0, seed):
     for x in (14, 31):
         c.rect(x, H - 8, x, H - 6, C(S, 1))
     c.rect(3, H - 5, 46, H - 5, C(S, 0))
-    return hang(c, 3, panes=[6, 5, 37, H - 14], reach=124)
+    c, said = hang(c, 3)
+    return c, dict(said, panes=[8, 7, 37, H - 14], reach=112, **({'moon': True} if x0 > 90 else {}))
 
 
 # ---- the bed
@@ -213,18 +214,16 @@ def covers_great():
 
 # ---- the fire, the bath, what one dresses at
 
-def post_horn(n, cx, cy):
-    """A coil lying on its own tube, mouthpiece left, bell right, a tassel under it."""
-    yy, xx = grid_of(n)
-    r = np.hypot(xx - cx, yy - cy + 2)
-    coil = (r > 3.1) & (r < 5.4)
-    n.fill(coil, 'gilt', 2); n.fill(coil & (xx - cx + yy - cy < -1), 'gilt', 3); n.fill(coil & (xx - cx + yy - cy > 4), 'gilt', 1)
-    n.map(cx - 9, cy + 1, ['.............98.', '............987.', '=9999999999988..', '7888888888888877', '.777777777777777', '............777.', '.............77.'][0:7], GILT)
-    n.map(cx - 3, cy + 6, ['w.w', 'w.w', 'www'], {'w': C('ivory', 3)})
+def tent_painted(n, x, y):
+    """A small oil in a gilt frame: a tent, a fire, a great deal of sky. The only thing the hero hung here themselves."""
+    n.rect(x, y, x + 25, y + 19, C('gilt', 2)); n.rect(x, y, x + 25, y, C('gilt', 4)); n.rect(x, y, x, y + 19, C('gilt', 3)); n.rect(x + 25, y + 1, x + 25, y + 19, C('gilt', 1)); n.rect(x, y + 19, x + 25, y + 19, C('gilt', 1)); n.rect(x + 2, y + 2, x + 23, y + 17, C(OAK, 0))
+    n.map(x + 3, y + 3, ['bbbbsbbbbbbbbbmmbbbb', 'bbbbbbbbbsbbbmmbbbsb', 'bsbbbbbbbbbbbmmbbbbb', 'bbbbbbbsbbbbbbmmbbbb', 'ccccbbbbbbbbbbbbbbcc', 'cchcccbbbcbbbbcccccc', 'chhhhccccwcccchhhccc', 'hhhhhhhcwWvchhhhhhhh', 'gggghhhwWWvvhhhhhggg',
+                              'gggggggwWovvvggggggg', 'ggggggwWoovvvggggggg', 'gggGGwWWOoVvvvgfgggg', 'GGGGGGGGOOGGGGfFfGGG', 'GGGGgGGGGGGGGGtFtGGG'],
+          {'b': C('blue', 0), 'c': C('blue', 1), 's': C('blue', 4), 'm': C('pale', 4), 'h': C('pine', 0), 'g': C('pine', 1), 'G': C('pine', 2), 'w': C('canvas', 4), 'W': C('canvas', 3), 'v': C('canvas', 2), 'V': C('canvas', 1), 'o': C('flame', 2), 'O': C('flame', 1), 'f': C('flame', 1), 'F': C('flame', 3), 't': C('timber', 1)})
 
 
 def hearth_chamber(frame):
-    """Pale stone, the post's horn over it; inside, blue tiles a sailor paid a debt with. The clock on the mantel is right twice a day, and nobody minds."""
+    """Pale stone, a small painting over it; inside, blue tiles a sailor paid a debt with. The clock on the mantel is right twice a day, and nobody minds."""
     from furniture import fire, coals, candle, worn, HEARTH
     c, yy, xx = canvas(66, 66)
     foot, mid = 63, 32.5
@@ -233,9 +232,7 @@ def hearth_chamber(frame):
     c.c[lean & (yy < 35)] = -1
     c.shade((xx > 47) & (yy < 35), -1); c.shade((np.abs(xx - mid + (noise(66, 66, 6, 4) - .5) * 9) < (yy - 20) * .5) & (yy < 35) & (yy > 20), -1)
     c.rect(11, 1, 54, 4, C(S, 4)); c.rect(11, 1, 54, 1, C(S, 5)); c.rect(11, 4, 54, 4, C(S, 1)); c.rect(16, 2, 49, 2, C('soot', 1))
-    round_ = ellipse(66, 66, mid, 18, 11, 10.4)                                # a roundel with the horn
-    c.fill(grow(round_), S, 1); c.fill(round_, 'wine', 1); c.fill(round_ & ~move(round_, 1, 2), 'wine', 0); c.fill(round_ & ~move(round_, -1, -1), 'wine', 2)
-    lay(c, lambda n: post_horn(n, 32, 17), line=('wine', 0))
+    lay(c, tent_painted, 20, 8, line=(S, 1))
     ashlar(c, 3, 39, 62, foot, 217, 4, 8, 16)
     c.shade((xx > 58) & (yy > 38), -1)
     mouth = (np.abs(xx - mid) <= 20) & (yy > 41) & (yy <= foot - 3) & ~((yy < 46) & (np.abs(xx - mid) > 20 - (46 - yy) * 1.7))
@@ -253,8 +250,8 @@ def hearth_chamber(frame):
             c.rect(x, y, x + 4, y + 4, C('mist', 4)); c.rect(x, y + 4, x + 4, y + 4, C('mist', 2)); c.rect(x + 4, y, x + 4, y + 4, C('mist', 2))
             c.map(x, y, ['..b.', '.bb.', 'bbbb'] if k % 2 == 0 else ['b..b', '.bb.', 'b..b'], {'b': C('blue', 1)})
     coals(c, 19, 45, foot - 5, foot - 3, frame, 41)
-    for x, k in ((-7, 1), (6, 4)):
-        fire(c, mid + x, foot - 6, frame + k, 1.0, HEARTH)
+    for x, k in ((-5, 1), (5, 4)):
+        fire(c, mid + x, foot - 6, frame + k, .8, HEARTH)
     lay(c, lambda n: (rod(n, [(20, foot - 6), (40, foot - 4)], 1.4, OAK, 2), rod(n, [(28, foot - 4), (46, foot - 7)], 1.3, OAK, 1)), line=(OAK, 0))
     for x in (23, 37):
         c.rect(x, foot - 6, x + 2, foot - 6, C('ember', 4))
@@ -263,11 +260,11 @@ def hearth_chamber(frame):
     c.rect(1, 35, 64, 39, C(S, 4)); c.rect(1, 35, 64, 35, C(S, 5)); c.rect(1, 38, 64, 38, C(S, 2)); c.rect(1, 39, 64, 39, C(S, 0)); worn(c, 2, 63, 35, 19, 12)
     for x in (5, 57):                                                          # carved ends
         c.map(x, 40, ['5554', '5443', '.543', '.443', '..32'], {str(t): C(S, t) for t in range(6)})
-    f, g = candle(c, 8, 34, 6, frame), candle(c, 56, 34, 4, frame + 2)
-    for x in (6, 54):
+    f, g = candle(c, 5, 34, 6, frame), candle(c, 58, 34, 4, frame + 2)
+    for x in (3, 56):
         c.rect(x, 34, x + 5, 34, C('gilt', 2)); c.rect(x, 34, x + 1, 34, C('gilt', 4))
-    lay(c, lambda n: n.map(14, 26, ['...77...', '..9998..', '.9wwww7.', '.9wkww7.', '.9wkkw7.', '.9wwww7.', '.999877.', '99998777'], {**GILT, 'w': C('ivory', 4), 'k': INK}), line=(S, 1))   # the clock
-    lay(c, lambda n: n.map(43, 28, ['.sssssr', 'srsssrs', 'ssrsrss', 'sssrsss', 'rrrrrrr'], {'s': C('ivory', 3), 'r': C('ivory', 1)}), line=(S, 1))       # a letter to answer
+    lay(c, lambda n: n.map(11, 26, ['...77...', '..9998..', '.9wwww7.', '.9wkww7.', '.9wkkw7.', '.9wwww7.', '.999877.', '99998777'], {**GILT, 'w': C('ivory', 4), 'k': INK}), line=(S, 1))   # the clock
+    lay(c, lambda n: n.map(47, 28, ['.sssssr', 'srsssrs', 'ssrsrss', 'sssrsss', 'rrrrrrr'], {'s': C('ivory', 3), 'r': C('ivory', 1)}), line=(S, 1))       # a letter to answer
     c.rect(1, foot - 2, 64, foot, C(S, 3)); c.rect(1, foot - 2, 64, foot - 2, C(S, 5)); c.rect(1, foot, 64, foot, C(S, 1)); worn(c, 1, 64, foot - 2, 12)
     for x in (18, 44):
         c.rect(x, foot - 1, x, foot, C(S, 1))
@@ -450,21 +447,83 @@ def niche_iron(full=False):
     """A hole in the thickest of the walls, shut by a lattice as wide as a thumb. What it keeps, it keeps."""
     from furniture import hang
     c, yy, xx = canvas(34, 34)
-    out = (xx >= 2) & (xx <= 31) & (yy >= 10) & (yy <= 30) | (np.hypot((xx - 16.5) / 15, (yy - 11) / 7.4) <= 1) & (yy <= 11)
+    out = (xx >= 2) & (xx <= 31) & (yy >= 7) & (yy <= 21) | (np.hypot((xx - 16.5) / 15, (yy - 8) / 6.4) <= 1) & (yy <= 8)
     c.fill(out, S, 3); c.fill(out & ~move(out, 1, 1), S, 5); c.fill(out & ~move(out, -1, 0), S, 1)
-    hole = (xx >= 6) & (xx <= 27) & (yy >= 11) & (yy <= 28) | (np.hypot((xx - 16.5) / 11, (yy - 12) / 5.4) <= 1) & (yy <= 12)
+    hole = (xx >= 6) & (xx <= 27) & (yy >= 8) & (yy <= 19) | (np.hypot((xx - 16.5) / 11, (yy - 9) / 4.4) <= 1) & (yy <= 9)
     c.fill(grow(hole) & ~hole, S, 1); c.fill(hole, 'ink', 0)
     if full:
-        c.fill(hole & (yy > 18) & (yy < 21), OAK, 2); c.fill(hole & (yy == 19), OAK, 3)
-        for x, y in ((8, 14), (14, 13), (20, 14), (8, 23), (15, 22), (21, 23)):
+        for x, y in ((7, 9), (21, 8), (23, 13)):
             c.map(x, y, ['.44..', '.33..', '4433.', '43332', '33322'], {'4': C('hide', 4), '3': C('hide', 3), '2': C('hide', 1)})
-        c.map(12, 26, ['..=9..98.', '9987.9887'], GILT); c.map(20, 17, ['98', '87'], GILT)
+        c.map(7, 15, ['...=9....98..........', '.9987.9.9887.........', '99888799988879.......', '88777877787777.......'], GILT)
+    c.c[~out] = -1
     lattice = hole & (((xx - yy) % 6 == 0) | ((xx + yy) % 6 == 0))
     c.fill(lattice, IRON, 3); c.fill(hole & ((xx - yy) % 6 == 0) & ((xx + yy) % 6 == 0), IRON, 4)
     c.fill(hole & ~move(hole, 1, 0), IRON, 4); c.fill(hole & ~move(hole, -1, 0), IRON, 2); c.fill(hole & ~move(hole, 0, -1), IRON, 2)
-    lay(c, lambda n: n.map(13, 18, ['.bccb.', 'b....a', 'dddddc', 'dc88cb', 'dc78cb', 'cbbbba'], {**{q: C(IRON, t) for t, q in enumerate('abcde')}, **GILT}), line=(IRON, 0))
-    c.rect(2, 29, 31, 30, C(S, 3)); c.rect(2, 29, 31, 29, C(S, 5)); c.rect(2, 31, 31, 31, C(S, 0))
+    lay(c, lambda n: n.map(14, 10, ['.bccb.', 'b....a', 'dddddc', 'dc88cb', 'dc78cb', 'cbbbba'], {**{q: C(IRON, t) for t, q in enumerate('abcde')}, **GILT}), line=(IRON, 0))
+    c.rect(2, 20, 31, 21, C(S, 3)); c.rect(2, 20, 31, 20, C(S, 5)); c.rect(2, 22, 31, 22, C(S, 0))
     return hang(c, 2)
+
+
+def hanging_blue():
+    """Four cells of old blue cloth on a rod behind a small bed: it hides a crack, and makes a headboard of nothing."""
+    from furniture import hang
+    c, yy, xx = canvas(66, 34)
+    cloth = (xx >= 3) & (xx <= 62) & (yy >= 5) & (yy <= 29 + (np.sin(xx * .9) > .3))
+    _velvet(c, cloth, 'slate', 1, xx, 7.5, 1)
+    c.fill(cloth & (yy < 7), 'slate', 0); c.fill(cloth & (yy >= 27) & (yy < 29), 'gilt', 1); c.fill(cloth & (yy == 27) & (xx % 4 < 3), 'gilt', 2)
+    for k, y in enumerate((11, 19)):
+        for x in range(9 + (k % 2) * 6, 58, 12):
+            c.map(x, y, ['.8.', '8=8', '.8.'], GILT)
+    c.rect(1, 3, 64, 4, C('gilt', 2)); c.rect(1, 3, 64, 3, C('gilt', 4)); c.rect(0, 2, 1, 5, C('gilt', 3)); c.rect(64, 2, 65, 5, C('gilt', 1))
+    for x in range(6, 62, 7):
+        c.rect(x, 2, x, 6, C('gilt', 1))
+    return hang(c, 4)
+
+
+def dresser_ewer():
+    """Three drawers, a jug and its basin. The bottom drawer holds letters nobody was in for; one day."""
+    from furniture import piece, stand, worn
+    c, yy, xx, cx, y1 = piece(1, 1, 20)
+    c.rect(2, 13, 15, y1 - 1, C(OAK, 2)); c.rect(2, 13, 2, y1 - 1, C(OAK, 4)); c.rect(15, 13, 15, y1 - 1, C(OAK, 0)); c.rect(2, y1 - 1, 15, y1 - 1, C(OAK, 0)); c.rect(2, y1, 4, y1, C(OAK, 1)); c.rect(13, y1, 15, y1, C(OAK, 0))
+    for y in (17, 23, 29):
+        c.rect(4, y, 13, y + 4, C(OAK, 3)); c.rect(4, y, 13, y, C(OAK, 4)); c.rect(4, y + 4, 13, y + 4, C(OAK, 1)); c.rect(6, y + 2, 7, y + 2, C('gilt', 3)); c.rect(10, y + 2, 11, y + 2, C('gilt', 3))
+    c.rect(4, 33, 9, 33, C('ivory', 4))                                       # a corner of one of them
+    c.rect(1, 12, 16, 15, C(OAK, 3)); c.rect(1, 14, 16, 14, C(OAK, 5)); worn(c, 1, 16, 14, 3, 7); c.rect(1, 15, 16, 15, C(OAK, 1))
+    lay(c, lambda n: n.map(3, 4, ['....ww......', '...wbvww....', '....wv..w...', '...wwvv.w...', '..wbwbvvw...', '..wwwwvv....', '.wwwwwvvvv..', 'wbbwbbwbbvv.', '.wwwwwwvvv..', '..vvvvvvv...'], {'w': C('plaster', 5), 'v': C('plaster', 2), 'b': C('slate', 2)}))
+    return stand(c, 1, 1)
+
+
+def chaise_blue():
+    """To sit on for a minute after walking for a year. One end is worn already: the end with the view."""
+    from furniture import piece, stand
+    c, yy, xx, cx, y1 = piece(3, 1, 16)
+    for x in (6, 24, 42):
+        c.map(x, y1 - 5, ['987', '.8.', '987', '.7.', '.8.', '87.'], GILT)
+    back = (yy <= 20) & (yy >= 13 - np.clip((xx - 20) / 24, 0, 1) ** 1.6 * 10) & (xx >= 16) & (xx <= 46)
+    c.fill(back, 'slate', 2); c.fill(back & ~move(back, 0, 1), 'gilt', 3); c.fill(back & move(back, 0, 1) & ~move(back, 0, 2), 'gilt', 1); c.fill(back & ~move(back, -2, 0), 'slate', 1)
+    for x in range(22, 44, 7):
+        for y in (12, 16):
+            if back[y, x] and back[y - 3, x]:
+                c.dot(x, y, C('slate', 0)); c.dot(x + 1, y - 1, C('slate', 3))
+    roll = ellipse(c.h, c.w, 43, 9, 5, 6)                                      # the head's end, rolled over
+    c.fill(roll, 'slate', 2); c.fill(roll & ~move(roll, 1, 1), 'slate', 4); c.fill(ellipse(c.h, c.w, 43.4, 9.4, 3, 3.8), 'slate', 1); c.fill(ellipse(c.h, c.w, 43.4, 9.4, 1.4, 1.8), 'gilt', 2)
+    seat = (xx >= 2) & (xx <= 47) & (yy >= 17) & (yy <= 26)
+    c.fill(seat, 'slate', 2); c.fill(seat & (yy < 21), 'slate', 3); c.fill(seat & (yy == 17), 'slate', 4); c.fill(seat & (yy == 21), 'slate', 4); c.fill(seat & (yy >= 25), 'gilt', 1); c.fill(seat & (yy == 25), 'gilt', 3); c.fill(seat & (xx >= 46) & (yy < 25), 'slate', 1)
+    c.fill(seat & (yy < 20) & (yy > 17) & (np.abs(xx - 34) < 6), 'slate', 4)
+    lay(c, lambda n: n.map(3, 13, ['.wwwwwwwwww....', 'wwvwwwwwwwwwv..', 'wwwwvwwwwwwwvv.', 'rrrrrrrrrrrrrr.', 'wwwwwwwwwwwwvv.', 'wwwwvwwwwwwwv..', '.wwwvwwwwwwwv..', '.rrrrrrrrrrrr..', '.wwwvwwwwwwwv..', '.wwwvwwwwwvww..', '.wwwwwwwwwvwv..', '.rrrrrrrrrrrr..', '.w.w.w.w.w.w...'], {'w': C('plaster', 4), 'v': C('plaster', 2), 'r': C('wine', 2)}))   # the road's blanket's sister
+    return stand(c, 3, 1)
+
+
+def letterbox():
+    """A post box of one's own, indoors, by the door: nobody asked for it, and it is never empty."""
+    from furniture import hang
+    c, yy, xx = canvas(18, 34)
+    c.rect(3, 9, 14, 24, C('red', 1)); c.rect(3, 9, 3, 24, C('red', 2)); c.rect(14, 9, 14, 24, C('red', 0)); c.rect(3, 23, 14, 24, C('red', 0)); c.rect(4, 10, 4, 21, C('red', 2))
+    c.rect(2, 6, 15, 9, C('red', 1)); c.rect(3, 5, 14, 5, C('red', 2)); c.rect(2, 6, 15, 6, C('red', 2)); c.rect(2, 9, 15, 9, C('red', 0))
+    c.rect(5, 12, 12, 14, C('gilt', 2)); c.rect(5, 12, 12, 12, C('gilt', 4)); c.rect(6, 13, 11, 13, C('ink', 0))
+    lay(c, lambda n: n.map(6, 9, ['wwwwwv', 'wvwwvv', 'wwvvwv', 'wwwwwv'], {'w': C('ivory', 4), 'v': C('ivory', 2)}), line=('red', 0))
+    c.map(7, 17, ['9998', '8..7', '87.7', '.88.'], {**GILT, '.': C('red', 0)}); c.rect(6, 25, 11, 26, C(IRON, 2)); c.rect(6, 25, 11, 25, C(IRON, 3))
+    return hang(c, 1)
 
 
 # ---- the library
@@ -583,7 +642,8 @@ def window_bay():
     c.rect(1, foot - 4, 128, foot - 1, C(S, 3)); c.rect(1, foot - 4, 128, foot - 4, C(S, 5)); c.rect(1, foot - 1, 128, foot - 1, C(S, 1)); worn(c, 2, 127, foot - 4, 3, 13)
     for x in (22, 64, 106):
         c.rect(x, foot - 3, x, foot - 1, C(S, 1))
-    return hang(c, 8, panes=[6, 4, 118, 34], reach=140)
+    c, said = hang(c, 8)
+    return c, dict(said, panes=[8, 6, 118, 34], reach=104, shafts=[24, 66, 108])
 
 
 def window_seat():
@@ -753,4 +813,4 @@ def chamber():
     return {'bed_great': bed_great(), 'covers_great': covers_great(), 'window_home': tall_window(12, 3), 'window_home_2': tall_window(100, 7),
             'hearth_chamber': stand([c for c, _, _ in fire_], 4, 1, flame=[32, 54], candles=[fire_[0][1], fire_[0][2]], smoke=[32, 5]),
             'bath_copper': stand([bath_copper(i) for i in range(4)], 3, 2), 'screen_painted': screen_painted(), 'wardrobe': wardrobe(), 'mirror_long': mirror_long(),
-            'rug_barefoot': rug_barefoot(), 'niche_iron': niche_iron(), 'niche_iron_2': niche_iron(True)}
+            'rug_barefoot': rug_barefoot(), 'niche_iron': niche_iron(), 'niche_iron_2': niche_iron(True), 'hanging_blue': hanging_blue(), 'dresser_ewer': dresser_ewer(), 'chaise_blue': chaise_blue(), 'letterbox': letterbox()}
