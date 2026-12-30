@@ -42,8 +42,9 @@ const HINT_READ_S := 1.5
 ## for something shown once). Not the roll's, said as a fight starts
 ## (PIX-476): it reads as long as any line.
 const HINT_SECONDS := 5.0
-## The first-time hints of a dungeon's own ways: of use as the hero comes in (_first).
-const OF_THE_PLACE := ["tide", "cart"]
+## The first-time hints of use at once (_first): a dungeon's own ways as the hero
+## comes in, the potion's key as they stand half dead.
+const AT_ONCE := ["tide", "cart", "heal"]
 ## Tags a message may open with, set on the ribbon at its head.
 const MESSAGE_TAGS := ["Quest accepted", "Quest complete", "Level up", "Mastery"]
 ## A plain message gives way to the next after this long; a tagged one
@@ -260,7 +261,7 @@ func hint_line(id: String, words: Callable) -> void:
 	var entry := _log.add(words.call())
 	entry["hint"] = id
 	entry["words"] = words
-	if id in OF_THE_PLACE:
+	if id in AT_ONCE:
 		_first(entry)
 	update()
 

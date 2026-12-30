@@ -558,6 +558,14 @@ func note_deliveries(announce := true) -> void:
 		owner.noted.emit(lines)
 
 
+## Whether a delivery taken still lacks some of `item_id`.
+func still_asked(item_id: String) -> bool:
+	return Quests.all().any(func(quest: Dictionary) -> bool:
+		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
+		var objective: Dictionary = quest["objective"]
+		return objective["kind"] == "deliver" and objective["itemId"] == item_id and not entry.is_empty() and not entry["done"] and Catalog.held(owner.pack.items, item_id) < int(objective["count"]))
+
+
 ## The accepted delivery that spending `costs` (item id -> count) would set
 ## back (PIX-206): {quest, item}, or {} when none is touched.
 func delivery_dip(costs: Dictionary) -> Dictionary:

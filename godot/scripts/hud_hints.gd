@@ -39,6 +39,11 @@ func hint(id: String, values := {}, key := "") -> void:
 		return
 	if hud.world.messages.hint_up() == seen_id or _held_hints.any(func(held: Array) -> bool: return held[2] == seen_id):
 		return
+	# Half dead with a potion on them, no other hint goes before its key: a new
+	# mage fell to three skeletons, the roll's line still up.
+	var other := hud.world.messages.hint_up()
+	if id == "heal" and other != "":
+		hud.world.messages.drop_hint(other)
 	if hints_wait():
 		_held_hints.append([id, values, seen_id])
 		return

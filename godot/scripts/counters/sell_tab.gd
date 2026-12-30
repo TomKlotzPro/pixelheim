@@ -41,17 +41,18 @@ func rows() -> Array[Dictionary]:
 			continue
 		var count: int = pack.items[item_id]
 		var junk: int = lot["items"].get(item_id, 0)
+		var asked := not GameState.questing.delivery_dip({item_id: count}).is_empty()
 		out.append({
 			"key": "stack:" + item_id,
 			"label": Catalog.item_name(item_id), "count": count, "cost": trade.item_pays(item_id), "icon": item_id, "item_id": item_id,
-			"tag": junk_tag(junk, count),
+			"tag": Text.t("for a quest") if asked else junk_tag(junk, count),
 			"junk": (Text.t("Junk: nothing needs it.") if junk == count else Text.t("Junk: %d more than crafting needs, safe to sell.") % junk) if junk > 0 else "",
 			"words": String(Catalog.item(item_id).get("description", "")), "verb": verb(), "enabled": true, "stack": item_id,
-			# One alone goes at once.
+			# One alone goes at once, unless a quest waits for it.
 			"action": func() -> void:
 				if count > 1:
 					ask(1)
-				else:
+				elif not _wanted(item_id, 1):
 					_sold(trade.sell_item(item_id)),
 		})
 	for instance in pack.gear:
@@ -85,6 +86,16 @@ static func _lot_line(lot: Dictionary) -> String:
 	for uid: String in lot["gear"]:
 		parts.append(gear_label(GameState.pack.gear_by_uid(uid)))
 	return ", ".join(parts)
+
+
+## Whether somebody waits for what is about to go: the keeper says who, and the
+## same again sells it (Wren's pelt went for 20 gold with the first E).
+func _wanted(item_id: String, count: int) -> bool:
+	var question := GameState.questing.ask_before_dip("sell:" + item_id, {item_id: count})
+	if question != "":
+		counter.status.text = question
+		Sound.play("ui_deny")
+	return question != ""
 
 
 func _sold(gold: int) -> void:
@@ -198,6 +209,8 @@ func answer() -> void:
 	if amount > 0:
 		var item_id: String = counter.rows[counter.selected]["stack"]
 		var sold := amount
+		if _wanted(item_id, sold):
+			return
 		amount = 0
 		var gold := GameState.trade.sell_item(item_id, sold)
 		counter.status.text = Text.t("Sold %s for %dg.") % [Text.count(sold, Catalog.item_name(item_id)), gold] if gold > 0 else "Not for sale."

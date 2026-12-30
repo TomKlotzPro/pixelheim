@@ -144,6 +144,18 @@ func test_one_hint_at_a_time_the_next_in_its_turn() -> void:
 	assert_eq(_up(), "fright", "its turn")
 
 
+## A new mage fell to three skeletons with two potions on them, the roll's line
+## up all the while.
+func test_the_potions_key_waits_behind_no_other_hint() -> void:
+	var hp := GameState.hero.hp
+	GameState.pack.items["potion_hp"] = 1
+	hud.hint("dodge")
+	GameState.hero.hp = int(GameState.hero.stats["maxHp"]) / 2 - 1
+	hud.hint("heal")
+	assert_eq([_up(), hud.hints.hint_held()], ["heal", ""], "half dead: at once")
+	GameState.hero.hp = hp
+
+
 func test_a_hint_waits_for_a_title_card() -> void:
 	var card := hud.cards.title_card("La Grotte marine", "")
 	hud.hint("dodge")

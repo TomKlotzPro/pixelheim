@@ -56,7 +56,7 @@ func lay() -> void:
 		var lines := _good(on, {
 			"icon": one["icon"], "label": String(one["label"]) + (" \u00d7%d" % one["count"] if int(one.get("count", 1)) > 1 else ""),
 			"words": String(one.get("price", "")) if free else Text.thousands(int(one["cost"])), "coin": not free,
-			"kind": "owned" if free else "" if one["enabled"] else "dear", "sign": _sign(one), "rarity": String(one.get("piece", {}).get("rarity", "")),
+			"kind": "owned" if free else "" if one["enabled"] else "dear", "sign": _sign(one), "better": _better(one), "rarity": String(one.get("piece", {}).get("rarity", "")),
 		}, at.x, at.y, chosen)
 		if chosen:
 			page.loop(on, "shop/loop_%s%d" % ["large_" if _large != "" else "", lines], at.x, at.y)
@@ -138,6 +138,13 @@ static func _sign(one: Dictionary) -> String:
 	return ""
 
 
+## Whether a good is marked as the pack marks a piece better than what's worn:
+## among swords, bows and staves a newcomer can't tell which are for them.
+static func _better(one: Dictionary) -> bool:
+	var piece: Dictionary = one.get("piece", {})
+	return not piece.is_empty() and GameState.trade.verdict({"uid": ""}.merged(piece)) == "better"
+
+
 # ---- the bench -------------------------------------------------------------------------
 
 ## The bench instead, for the chosen `row` of `tab` ({} for none): what it
@@ -214,6 +221,8 @@ func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> in
 	page.word(on, name, "\n".join(lines), UiStyle.LAMP if chosen else GoodsPage.tone(String(one.get("rarity", ""))), chosen, Vector2(x, y))
 	if String(one.get("sign", "")) != "":
 		on.add_child(page.stamp("shop/" + String(one["sign"]), x - half + float(g["sign"][0]), y + float(g["sign"][1])))
+	if one.get("better", false):
+		on.add_child(page.stamp("shared/better", x - half - 2.0, y + float(strip["top"]) + roundf(float(strip["tall"][lines.size() - 1]) / 2.0)))
 	return lines.size()
 
 
