@@ -76,3 +76,13 @@ func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
 		assert_false(Yards.kept().has(pole), "somebody's own place: %s" % pole)
 	for id: String in CountryScene.called().merged(CountryScene.SEATS):
 		assert_false(Npcs.by_id(id, []).is_empty(), id)
+
+
+## The village is drawn again for the supper, and its folk with it: those of
+## before, still there that frame, are nobody to sit at the table.
+func test_nobody_of_the_town_as_it_was_comes_to_the_supper() -> void:
+	var villager: Npc = preload("res://scripts/npc.gd").new()
+	villager.data = Npcs.by_id("villager_bram", [])
+	assert_true(RevealScreen.comes(villager))
+	villager.queue_free()
+	assert_false(RevealScreen.comes(villager), "on their way out")
