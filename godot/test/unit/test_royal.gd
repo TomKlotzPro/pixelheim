@@ -34,6 +34,14 @@ func test_a_work_is_paid_for_once_and_stays() -> void:
 	after.free()
 
 
+## A save from before the projects were kept has none: its ages still stand.
+func test_a_work_leaves_an_old_saves_village_standing() -> void:
+	state.settlement.town_tier = 4
+	state.settlement.projects.clear()
+	assert_ne(Royal.order(Royal.ROAD, state), "")
+	assert_has(Town.done_projects(state.settlement), "fountain")
+
+
 func test_the_great_market_comes_every_third_day() -> void:
 	var every := int(Royal.work(Royal.MARKET)["every"])
 	var days := range(1, 22).filter(func(day: int) -> bool: return MarketDay.on_day(4, day, true))
