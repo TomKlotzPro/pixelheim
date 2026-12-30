@@ -1,0 +1,4 @@
+# The gear at home, its report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_kept(report)` in feature.gd.
+kept | the gear in the barrel at home, and how many pieces nobody wears are still in the pack: barrel iron_sword,steel_shield; spare 1

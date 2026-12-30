@@ -47,7 +47,9 @@ func _info() -> String:
 	match mode:
 		"storage":
 			var stored: Dictionary = house["storage"]
-			return Text.t("Stored:\n") + ("\n".join(stored.keys().map(func(id: String) -> String: return Text.count(int(stored[id]), Catalog.item_name(id)))) if not stored.is_empty() else Text.t("Nothing yet."))
+			var kept := stored.keys().map(func(id: String) -> String: return Text.count(int(stored[id]), Catalog.item_name(id)))
+			kept.append_array(GameState.household.stored_gear().map(InventoryState.gear_name))
+			return Text.t("Stored:\n") + ("\n".join(kept) if not kept.is_empty() else Text.t("Nothing yet."))
 		"trophies":
 			var lines: Array[String] = [Text.t("On the shelf:")]
 			for id: String in GameState.household.trophies():
@@ -80,14 +82,21 @@ func _rows() -> Array[Dictionary]:
 	match mode:
 		"storage":
 			var stored: Dictionary = GameState.settlement.house["storage"]
+			var spare := GameState.household.spare_gear()
 			if not pack.items.is_empty() or not stored.is_empty():
 				out.append(_all_away())
+			if not spare.is_empty():
+				out.append(_all_gear(spare.size()))
 			for id: String in pack.items:
 				# A quest's things weigh nothing, and are handed over from the pack.
 				if not Catalog.item(id).get("quest", false):
 					out.append(_barrel_row(id, Text.t("store"), Text.t("Store %s"), int(pack.items[id]), "Stored.", GameState.household.store_item))
+			for piece: Dictionary in spare:
+				out.append(_gear_row(piece, Text.t("store"), Text.t("Store %s"), "Stored.", GameState.household.store_gear))
 			for id: String in stored:
 				out.append(_barrel_row(id, Text.t("take out"), Text.t("Take %s"), int(stored[id]), "Taken.", GameState.household.take_item))
+			for piece: Dictionary in GameState.household.stored_gear():
+				out.append(_gear_row(piece, Text.t("take out"), Text.t("Take %s"), "Taken.", GameState.household.take_gear))
 		"workbench":
 			# By trade and level, a twin tagged with what it is made from,
 			# and a refusal saying what is missing, as at the counter (PIX-630).
@@ -142,6 +151,29 @@ func _all_away() -> Dictionary:
 		"enabled": many > 0, "why": "Nothing left here that wants putting away.",
 		"action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_away(),
 	}
+
+
+## And the arms and armour nobody is wearing, on a line of their own: what a
+## hero wanted for tonight never goes with the pelts.
+func _all_gear(many: int) -> Dictionary:
+	return {
+		"icon": ItemIcons.texture("leather_armor"), "label": Text.t("All my spare gear"), "note": "×%d" % many, "verb": Text.t("put away"),
+		"words": Text.t("Every weapon and piece of armour you aren't wearing. It's all still yours, and none of it is on your back."),
+		"enabled": true, "action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_gear_away(),
+	}
+
+
+## One piece of gear on either side of the barrel, as the pack shows it.
+func _gear_row(piece: Dictionary, verb: String, label: String, done: String, move: Callable) -> Dictionary:
+	var id := String(piece["itemId"])
+	var says := InventoryScreen.row_line({"kind": "gear", "item_id": id, "piece": piece})
+	var row := _row_for(id, verb, label % InventoryState.gear_name(piece), says, true, func() -> String: return done if move.call(piece["uid"]) else "")
+	var quirk := InventoryState.quirk_line(id, piece)
+	row.merge({
+		"name": InventoryState.gear_name(piece), "rarity": InventoryState.rank(piece), "line": InventoryScreen.ranked(id, says),
+		"words": row["words"] if quirk == "" else "%s %s." % [row["words"], quirk],
+	}, true)
+	return row
 
 
 ## A stack on one side of the barrel or the other: E moves one of it over,

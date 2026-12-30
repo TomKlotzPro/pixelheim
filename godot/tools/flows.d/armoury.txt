@@ -1,0 +1,5 @@
+# The hero's gear at home (features/armoury): its flows, as in tools/flows.txt.
+# At the barrel, the second row takes every piece nobody wears, and what is
+# worn stays on; then up to the last row, and that piece is back in the pack.
+barrel-gear | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e overflow --lang en | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield,leather_cap; spare 0 | rooms
+barrel-gear-back | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e,w,w,e overflow --lang fr large | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield; spare 1 | rooms lang
