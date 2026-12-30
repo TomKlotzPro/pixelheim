@@ -35,6 +35,7 @@ const WIDE := {
 	"stall_salt": 2, "stall_coal": 2, "stall_reeds": 2, "stall_loaves": 2, "stall_wool": 2,
 	"charred_heap": 3, "saved": 3, "goose_guard": 2, "bard_stool": 2, "eggs": 2, "gifts": 2, "cheese_tax": 2,
 	"miners_bath": 3, "ferry_bench": 2, "mess_table": 3, "yard_stove": 2,
+	"quarter_cherry": 3, "quarter_costumes": 3, "quarter_bread_cart": 3, "quarter_flowers": 3, "quarter_planks": 2,
 	"garden_hedge_nw": 3, "garden_hedge_ne": 3, "garden_hedge_sw": 3, "garden_hedge_se": 3, "garden_arch": 2, "garden_basin": 2, "garden_gravel": 8,
 }
 
@@ -49,7 +50,7 @@ const CAMP := ["camp_fire", "bedroll", "camp_log", "cook_pot", "cook_spit", "coo
 
 ## The sheet one of our own things is on (WorldArt).
 static func family(name: String) -> String:
-	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "things"
+	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "quarter_yard" if name.begins_with("quarter_") else "things"
 
 
 ## Whether `name` is one of our own things.
