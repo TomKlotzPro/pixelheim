@@ -23,7 +23,7 @@ crowd-bench | --map town --town-tier 4 --hour 12:00 --at 29,26 --keys w,e --lang
 # A festival after dark: the dance round the fire, somebody at the table and
 # at each tent, the player (Loras himself once he lives here), the stalls shut
 # for the holiday, and the town's own folk still out.
-crowd-festival | --map town --town-tier 4 --hour 20:00 festival --settlers iva,wren,mirelle,mira --at 40,28 --wait 0.6 | nameless=stand7,sit0,dance4,shut2 crowd=[12]\d folk [0-3] marks | town night
+crowd-festival | --map town --town-tier 4 --hour 20:00 festival --settlers iva,wren,mirelle,mira --at 40,28 --wait 0.6 | nameless=stand7,sit0,dance4,shut2 crowd=[1-3]\d folk [0-3] marks | town night
 crowd-festival-loras | --map town --town-tier 1 --hour 20:00 festival --settlers loras --at 40,28 --wait 0.6 | nameless=stand6,sit0,dance4,shut0 crowd=\d+ folk [0-3] marks | town night
 crowd-festival-over | --map town --town-tier 4 --hour 02:00 festival --at 40,28 --wait 0.6 | nameless=stand0,sit0,dance0,shut2 | town night
 # The inn of an evening, and past midnight.

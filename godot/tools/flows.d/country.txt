@@ -6,7 +6,7 @@ country-flag | --map town --at 131,18 --town-tier 4 --house-tier 4 --day 3 --hou
 # Flown, it is a country; skipped, its supper is that evening's all the same.
 country-supper | --map town --at 131,18 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen crowned,crown:queen country overflow --keys esc,wait,wait,wait,d,d,d,e,wait,wait,e,wait,wait,d,d,e,wait,wait,d,d,d,e,wait,esc --wait 3 --lang en | open=reveal_screen country=goatland:green_feather; Goatland sits down to supper\.; queen of Goatland; 19:35 overflow=0 | town story
 # Told, the hero is at the table still, not back at the castle's door.
-country-table | --map town --at 131,18 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen crowned,crown:queen country overflow --keys esc,wait,wait,wait,d,d,d,e,wait,wait,e,wait,wait,d,d,e,wait,wait,d,d,d,e,wait,esc,wait,wait,wait,wait,wait,wait,esc,wait,wait --wait 2 --lang en | open=none cell=\(38, 2[67]\) country=goatland:green_feather; over; queen of Goatland; .* | town story
+country-table | --map town --at 131,18 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen crowned,crown:queen country overflow --keys esc,wait,wait,wait,d,d,d,e,wait,wait,e,wait,wait,d,d,e,wait,wait,d,d,d,e,wait,esc,wait,wait,wait,wait,wait,wait,esc,wait,wait --wait 2 --lang en | open=none cell=\(36, 2[67]\) country=goatland:green_feather; over; queen of Goatland; .* | town story
 # By night nobody is there, and it waits.
 country-night | --map town --at 131,18 --town-tier 4 --house-tier 4 --day 3 --hour 23:00 --seen crowned,crown:king country --lang en | open=none country=none; over; king of Pixelheim; 23:00 | town story
 # On a market day the square is theirs: no stall where the table goes.

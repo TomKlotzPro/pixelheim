@@ -1,7 +1,7 @@
 # Home up the hill (features/up_the_hill): its flows, as in tools/flows.txt.
 # The castle's door is the hero's from its deed on, walked into as the old one was, and out of the hall one is on its steps.
 hill-walk-in | --map town --at 131,19 --town-tier 4 --house-tier 4 --walk u --wait 0.6 --lang en | map=town_house | town travel rooms
-hill-walk-out | --map town_house --house-tier 4 --town-tier 4 --at 19,11 --walk d --wait 0.6 --lang en | map=town cell=\(131, \d+\) vista=stands | town travel rooms
+hill-walk-out | --map town_house --house-tier 4 --town-tier 4 --at 19,18 --walk d,d --wait 0.6 --lang en | map=town cell=\(131, \d+\) vista=stands | town travel rooms
 # A save made before the old door still wakes there, and the way home leads up the hill.
 hill-old-door | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 16:00 --seen standing:4,ending_stay,first_lamp --wait 1.5 --lang en | cell=\(15, 27\) nextsays=Sleep in your castle tonight | town quest
 # The old house is a school: E reads its door, and once crowned the wall behind it.
