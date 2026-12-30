@@ -170,6 +170,24 @@ const HEDGES := [[Vector2i(26, 3), Vector2i(36, 3), 2], [Vector2i(18, 3), Vector
 ## A border's flower beds, three of a colour together (no two side by side
 ## alike), then the grass between.
 const HEDGE := ["flowerbed_red", "flowerbed_red_2", "flowerbed_red", "", "flowerbed_blue", "flowerbed_blue_2", "flowerbed_blue", "", "flowerbed_yellow", "flowerbed_yellow_2", "flowerbed_yellow", ""]
+## The new quarter's own (HouseArt.STANDS), each by the house it is of and with
+## grass about it: nothing there stands over anything else. The players' wash
+## day, and their trunk; the baker's cart and the wood for his oven; the red
+## house's garden and a bench on the street; at the street's head, between the
+## bank and the baths, a cherry with a bench round it; what no longer fits on
+## the blue house's sills; the lute-maker's wood.
+const QUARTER := [
+	{"art": "quarter_costumes", "line": 3, "cell": Vector2i(109, 15), "by": Vector2i(103, 18), "age": 3},
+	{"art": "quarter_trunk", "cell": Vector2i(109, 18), "by": Vector2i(103, 18), "age": 3},
+	{"art": "quarter_bread_cart", "cell": Vector2i(92, 24), "by": Vector2i(88, 29), "age": 3},
+	{"art": "woodpile", "cell": Vector2i(93, 28), "by": Vector2i(88, 29), "age": 3},
+	{"art": "kitchen_garden_2", "cell": Vector2i(98, 25), "flat": true, "by": Vector2i(102, 29), "age": 3},
+	{"art": "kitchen_garden_4", "cell": Vector2i(99, 25), "flat": true, "by": Vector2i(102, 29), "age": 3},
+	{"art": "bench", "cell": Vector2i(98, 28), "by": Vector2i(102, 29), "age": 3},
+	{"art": "quarter_cherry", "cell": Vector2i(95, 8), "by": Vector2i(89, 9), "age": 4},
+	{"art": "quarter_flowers", "cell": Vector2i(92, 35), "by": Vector2i(88, 38), "age": 4},
+	{"art": "quarter_planks", "cell": Vector2i(98, 36), "shift": Vector2i(-3, 0), "by": Vector2i(102, 38), "age": 4},
+]
 ## The market (PIX-382 step 4) round the map's own two counters (MapProps,
 ## from the Village): the first stall, bare in the Hamlet (`until` that age),
 ## then with the draper's cloth, the coast's catch and what stands beside.
@@ -333,7 +351,7 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## among them, are laid last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry: Dictionary in PIECES + PETS_YARD + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
+	for entry: Dictionary in PIECES + PETS_YARD + QUARTER + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))

@@ -293,7 +293,7 @@ def bakery():
     stood(c, 62, y - 13, lambda o: o.map(1, 1, MEAL, flour), 14, 15)
     lamp = lantern(c, dc + 13, y - 32)
     street(c, p, d)
-    return c, p.facts(d, [[93, y - 124]], lamp)
+    return c, p.facts(d, [[93, y - 124]], lamp, flame=[93, y - 20])
 
 
 def pennon(c, x, y, foot, ramp, long=15):
@@ -411,7 +411,6 @@ def playhouse():
     lights(hut, cx - 3, y - 102, 7, 6, 'oak', 4, pane=3, sill=False)
     sway = [pennon(hut, cx - 21, y - 140, y - 104, 'red'), pennon(hut, cx + 19, y - 134, y - 104, 'blue')]
     slope(hut, cx - 25, cx + 24, y - 119, y - 105, 844, 'tile', hip=9, sag=0, sun=-.4)
-    hut.c[(yy > rim - 7) & hut.a & ((xx - cx) ** 2 < 0)] = -1
     hut.outline()
     hut.c[(yy >= rim - tall - 1) & ~(yy < rim - tall + (1 - np.sqrt(np.clip(1 - ((xx - cx) / wide) ** 2, 0, 1))) * tall)] = -1
     c.put(hut, 0, 0)
@@ -465,7 +464,7 @@ def playhouse():
         stood(c, x, z, lambda o: o.map(1, 1, WAVE, {'w': C('plaster', 5 - late), 'a': C('woad', 3), 'b': C('woad', 2), 'c': C('woad', 1)}), 28, 11)
     c.c[p.y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
     c.outline()
-    return c, p.facts(d, [], lamp, sway=sway)
+    return c, p.facts(d, [], lamp, sway=sway, flame=[cx, y - 16])
 
 
 def glazed(c, m, seed, light, laid):
@@ -690,7 +689,7 @@ def bathhouse():
         cupola(c, x, foot, half, tall, seed)
         c.map(x - 1, foot - tall - 5, ['.a.', 'aab', '.b.', '.a.', 'aab', 'bbb'], {'a': C('gilt', 3), 'b': C('gilt', 1)})
     drum_ = (np.abs(xx - cx) <= 40) & (yy >= y - 64) & (yy <= y - 40)
-    c.fill(drum_, 'plaster', np.where(xx < cx - 22, 5, np.where(xx < cx + 14, 4, np.where(xx < cx + 30, 3, 2)))); c.shade(drum_ & (yy > y - 55) & (yy < y - 50), 0)
+    c.fill(drum_, 'plaster', np.where(xx < cx - 22, 5, np.where(xx < cx + 14, 4, np.where(xx < cx + 30, 3, 2))))
     for k, x in enumerate((-34, -22, -10, 4, 16, 28)):  # its own small windows, round under the dome
         w = 5 if abs(x) < 30 else 4
         c.rect(cx + x - 1, y - 61, cx + x + w, y - 52, C('woad', 1)); lights(c, cx + x, y - 60, w, 8, 'woad', 2, pane=2, seed=k, sill=False)
