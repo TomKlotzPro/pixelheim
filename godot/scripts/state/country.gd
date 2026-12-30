@@ -11,7 +11,7 @@ extends RefCounted
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## The table is laid at this hour, the same day.
-const SUPPER := 19 * 60 + 15
+const SUPPER := 19 * 60 + 35
 ## The maps of it, beside the five places': Pixelheim, and the land between.
 const HEART: Array[String] = ["town", "overworld"]
 
@@ -27,6 +27,11 @@ static func due(state: GameStateScript) -> bool:
 ## The name it was given, one of `names`; {} before.
 static func born(settlement: SettlementState) -> Dictionary:
 	return Realm._one(Realm.birth()["names"], "id", Realm.country(settlement).get("name", ""))
+
+
+## What it lays out in the village (Yards.plan's `wishes`).
+static func laid(settlement: SettlementState) -> Array[String]:
+	return ([] as Array[String]) if Realm.country(settlement).is_empty() else (["country"] as Array[String])
 
 
 ## Its name on `map_id`, "" where it isn't, or before there is one.
@@ -60,11 +65,8 @@ static func sit_down(state: GameStateScript) -> void:
 static func stops(state: GameStateScript, scene: CountryScene) -> Array[Dictionary]:
 	var said := Realm.birth()
 	var mayor := MapView.center(CountryScene.MAYOR)
-	var called := {}
-	for id: String in CountryScene.called():
-		called[id] = MapView.center(CountryScene.called()[id])
 	var first := {
-		"at": mayor, "hero": MapView.center(CountryScene.HERO), "called": called, "crowd": CountryScene.CROWD.map(MapView.center),
+		"at": mayor, "hero": MapView.center(CountryScene.HERO), "called": _placed(CountryScene.called()), "crowd": CountryScene.CROWD.map(MapView.center),
 		"view": CountryScene.view(), "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": CountryScene.MAYOR.x, "y": CountryScene.MAYOR.y, "face": "down"}],
 	}
@@ -102,6 +104,16 @@ static func flag_asked(scene: CountryScene, view: Vector2, then: Callable) -> Di
 ## Everybody at the long table, that evening.
 static func supper(settlement: SettlementState) -> Dictionary:
 	return {
-		"at": CountryScene.TABLE, "sound": "ring_prize", "hero": MapView.center(CountryScene.HERO), "crowd": [],
+		"at": MapView.center(CountryScene.FOOT), "view": CountryScene.SUPPER, "sound": "ring_prize",
+		"hero": MapView.center(CountryScene.HEAD), "called": _placed(CountryScene.SEATS), "crowd": CountryScene.ROUND.map(MapView.center),
+		"folk": [{"id": "mayor", "sprite": "mayor", "x": CountryScene.FOOT.x, "y": CountryScene.FOOT.y, "face": "right"}],
 		"line": String(born(settlement)["feast"]), "detail": String(Realm.birth()["table"]), "hail": true,
 	}
+
+
+## `cells` ({id: cell}) as a stop's `called` wants them.
+static func _placed(cells: Dictionary) -> Dictionary:
+	var out := {}
+	for id: String in cells:
+		out[id] = MapView.center(cells[id])
+	return out

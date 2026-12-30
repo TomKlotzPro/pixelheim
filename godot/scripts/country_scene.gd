@@ -2,15 +2,14 @@ class_name CountryScene
 extends Node2D
 ## areas: town story rooms +town_house*
 ## What is laid out for the birth of the country (Country): on the square the
-## red carpet, and either side of the mayor a standard whose flag changes with
-## the answer lit; then the flag let down along the north wall, one after the
-## other. In the castle's hall, for the council table to change it, the one
-## standard by the table. RevealScreen puts it there as its tour opens and
-## takes it away as it goes.
+## red carpet, and either side of the fountain the standard that stays there
+## (Yards.COUNTRY), its flag changing with the answer lit; then the flag let
+## down along the north wall, one after the other. In the castle's hall, for
+## the council table to change it, the one standard by the table. RevealScreen
+## puts it there as its tour opens and takes it away as it goes.
 
 const MAYOR := Vector2i(40, 26)
 const HERO := Vector2i(40, 28)
-const STANDARDS: Array[Vector2i] = [Vector2i(37, 26), Vector2i(43, 26)]
 ## The envoys nearest the carpet, Maren before them; then whoever is about.
 const ENVOYS_STAND: Array[Vector2i] = [Vector2i(38, 27), Vector2i(42, 28), Vector2i(38, 29), Vector2i(42, 29), Vector2i(38, 28)]
 const MAREN := Vector2i(42, 27)
@@ -23,8 +22,20 @@ const CROWD: Array[Vector2i] = [
 ## In the castle's hall, clear of the council table.
 const BY_THE_TABLE := Vector2i(34, 7)
 ## Where the camera looks at the wall from, and at the feast.
-const WALL := Vector2(30.5 * MapView.TILE, 7.5 * MapView.TILE)
-const TABLE := Vector2(40.5 * MapView.TILE, 28.5 * MapView.TILE)
+const WALL := Vector2(30.5 * MapView.TILE, 4.5 * MapView.TILE)
+const SUPPER := Vector2(39.5 * MapView.TILE, 27.0 * MapView.TILE)
+## Who is where round the long table (Yards.FESTIVAL): the crown at its head,
+## Maren beside them, the mayor at the far end, the envoys between; then
+## whoever was about (ROUND), clear of the crown.
+const HEAD := Vector2i(38, 27)
+const FOOT := Vector2i(34, 27)
+const SEATS := {
+	"greyhold_mabel": Vector2i(35, 26), "frost_gunnar": Vector2i(37, 26), "elder": Vector2i(38, 26),
+	"saltmere_brin": Vector2i(35, 28), "mire_pike": Vector2i(36, 28), "mines_garrick": Vector2i(37, 28),
+}
+const ROUND: Array[Vector2i] = [
+	Vector2i(34, 28), Vector2i(34, 26), Vector2i(33, 27), Vector2i(33, 28), Vector2i(40, 27), Vector2i(41, 28), Vector2i(41, 26),
+]
 ## Each flag that is SEEN from there is let down in DROP_S, the next a BEAT
 ## after it.
 const SEEN := 220.0
@@ -72,7 +83,7 @@ func _ready() -> void:
 		carpet.position = MapView.center(HERO + Vector2i(0, 3)) + Vector2(0, MapView.TILE / 2.0)
 		world.view.ground.add_child(carpet)
 		_left.append(carpet)
-	for cell: Vector2i in STANDARDS if _indoors == Vector2i.ZERO else ([_indoors] as Array[Vector2i]):
+	for cell: Vector2i in Yards.COUNTRY.map(func(piece: Dictionary) -> Vector2i: return piece["cell"]) if _indoors == Vector2i.ZERO else [_indoors]:
 		var root := MapLayer.stand_on(world.view, Node2D.new(), cell, Vector2(0, MapView.TILE))
 		_standards.append(PropsLayer.stand_thing(root, "standard_crown", Vector2(MapView.TILE / 2.0, 0)) as Sprite2D)
 		_left.append(root)
@@ -121,7 +132,7 @@ func _let_down(cell: Vector2i, piece: String, after: float) -> void:
 	flag.hide()
 	world.view.actors.add_child(flag)
 	_left.append(flag)
-	var drop := flag.create_tween()
+	var drop := create_tween()
 	drop.tween_interval(after)
 	drop.tween_callback(func() -> void:
 		flag.show()

@@ -229,6 +229,8 @@
       },
       "knows": {"supper_sword": "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemaker in the valley. The suppers were better there."},
       "deedLines": {
+        "country:goatland": "Goatland. I voted for it. So did the goat.",
+        "country": "A whole country, and my wall's right in the middle of it. I've told the wall.",
         "court:taster:cheese": "Royal Cheese Taster. I had it written on a card. I showed the card to a cheese.",
         "guard:john": "Little John asked me where the gate goes. I said, \"Where it was.\" He's thinking about it.",
         "court:taster:all": "The soup was fine. I told it so. It was a difficult morning.",
@@ -496,6 +498,7 @@
         "It was the stew or the poultice. Probably the stew."
       ],
       "deedLines": {
+        "country": "Six villages at one table, and every one of them wants the recipe. There is no recipe.",
         "court:song:noon": "Not a note under my windows last night. I slept so well I burnt the porridge.",
         "guard:nan": "Nan says my soup wants salt. All these years I've run this inn. ...It wanted salt.",
         "court:song:lullaby": "One verse and the whole inn was asleep. Him too. I put a blanket on the lute.",
@@ -557,6 +560,7 @@
         "night": "Still up? So am I. The ledger's asleep. I'm only keeping it company."
       },
       "deedLines": {
+        "country": "I'm the mayor of a capital now. It's the same chair. I sit in it differently.",
         "court:tax:none": "No tax, so people leave things at your door. I'd call that a tax, but with ribbons on.",
         "court:tax:cheese": "The treasury's coming along. It smells, but it's coming along.",
         "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
@@ -824,6 +828,7 @@
         "The lighthouse on the point went dark years ago. A town that can't see the sea shouldn't live by it."
       ],
       "deedLines": {
+        "country": "Saltmere used to be the end of the road. Now we're the coast of something.",
         "catch": "{catch}, {size}, at {spot}. It's in the harbour book, in ink. The last record in ink was a boot.",
         "outfit:oilskin": "The full Saltmere Oilskin! You look like a proper harbour hand. You'll never be dry again, mind.",
         "hunt:tidecaller": "The Tidecaller's down! I've stood the harbour a round. Just the one round. It's a small harbour.",

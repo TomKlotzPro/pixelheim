@@ -65,6 +65,8 @@ func _open() -> void:
 	world.camera_rig.follows = false
 	# The camera answers to the tour while the world is held.
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
+	# And the light is the hour's, when the clock has moved on for it (a supper).
+	world.lights.process_mode = Node.PROCESS_MODE_ALWAYS
 	# Every building on the tour shows its ruin until its stop: none is seen
 	# finished before it rises.
 	for stop in stops:
@@ -368,6 +370,7 @@ func close() -> void:
 	if not _hero_was.is_empty():
 		_stand_hero(_hero_was[0], _hero_was[1])
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
+	world.lights.process_mode = Node.PROCESS_MODE_INHERIT
 	world.camera_rig.follows = true
 	world.camera_rig.cut()
 	super.close()

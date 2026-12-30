@@ -1,0 +1,78 @@
+extends GutTest
+## areas: town story rooms travel
+## The country the crown's realm becomes (Country): born on the square the
+## morning after the fifth place has joined, once, with a name and a flag that
+## are kept, said and hung everywhere from then on.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+var state: GameStateScript
+
+
+func before_each() -> void:
+	state = GameStateScript.new()
+	state.new_game("Tom", "warrior")
+	state.world.steps = 3 * DayNight.DAY_CYCLE_STEPS
+
+
+func after_each() -> void:
+	state.free()
+
+
+func _join(places: Array, day: int) -> void:
+	for place: Dictionary in places:
+		state.settlement.realm.get_or_add("joined", {})[place["id"]] = {"day": day, "kept": true}
+
+
+func test_it_waits_for_the_morning_after_the_fifth() -> void:
+	assert_false(Country.due(state), "nobody yet")
+	_join(Realm.places().slice(1), 1)
+	assert_false(Country.due(state), "four")
+	_join(Realm.places().slice(0, 1), 3)
+	assert_false(Country.due(state), "the fifth, today")
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	assert_true(Country.due(state))
+	Country.found(state, "postmark", "blue", "tower")
+	assert_false(Country.due(state), "once only")
+
+
+func test_its_name_and_its_flag_are_kept_and_said() -> void:
+	assert_eq([Realm.flag(state.settlement), Realm.on_walls(state.settlement), Country.over("town", state.settlement)], ["red_crown", "", ""], "the crown's, and none on the walls")
+	state.mark_seen("crown:queen")
+	Country.found(state, "postmark", "blue", "tower")
+	var after := GameStateScript.new()
+	after.apply(SaveCodec.normalize(state.to_dict()))
+	assert_true(SaveCodec.well_typed(state.to_dict()))
+	var born: Dictionary = Country.born(after.settlement)
+	assert_eq(Standing.called(after.progression.story_seen, after.settlement), born["queen"])
+	assert_eq([Realm.flag(after.settlement), Realm.on_walls(after.settlement)], ["blue_tower", "blue_tower"])
+	for map_id: String in ["town", "overworld", "saltmere", "greyhold"]:
+		assert_eq(Country.over(map_id, after.settlement), born["name"], map_id)
+	assert_eq(Country.over("sea_cave", after.settlement), "", "nobody's, down there")
+	Country.fly(after, "plum", "feather")
+	assert_eq([Realm.flag(after.settlement), Country.born(after.settlement)], ["plum_feather", born], "another flag, the same country")
+	after.free()
+
+
+func test_every_flag_is_drawn_for_the_walls_and_to_stand() -> void:
+	for cloth: Dictionary in Realm.birth()["cloths"]:
+		for device: Dictionary in Realm.birth()["devices"]:
+			var flag := "%s_%s" % [cloth["id"], device["id"]]
+			assert_true(WorldArt.has(Rampart.FAMILY, "rampart_10_banner_" + flag), flag)
+			assert_true(WorldArt.has("things", "standard_" + flag), flag)
+
+
+func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
+	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1)
+	var poles := Yards.COUNTRY.map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+	var table: Array = [Vector2i(35, 27), Vector2i(36, 27), Vector2i(37, 27)]
+	for places: Array in [
+		[CountryScene.MAYOR, CountryScene.HERO] + CountryScene.called().values() + CountryScene.CROWD + poles,
+		[CountryScene.HEAD, CountryScene.FOOT] + CountryScene.SEATS.values() + CountryScene.ROUND + table + poles,
+	]:
+		for at: Vector2i in places:
+			assert_true(map.is_walkable(at), str(at))
+			assert_eq(places.count(at), 1, str(at))
+	for pole: Vector2i in poles:
+		assert_false(Yards.kept().has(pole), "somebody's own place: %s" % pole)
+	for id: String in CountryScene.called().merged(CountryScene.SEATS):
+		assert_false(Npcs.by_id(id, []).is_empty(), id)
