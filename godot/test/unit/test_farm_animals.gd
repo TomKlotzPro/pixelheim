@@ -100,13 +100,15 @@ func test_the_pigs_keep_to_their_sty() -> void:
 		if animal["kind"] == "pig":
 			for cell: Vector2i in animal["area"]:
 				assert_true(FarmAnimals.STY.has_point(cell), "a pig only in its sty: %s" % cell)
-	# Round it, the town map's fence and the wall, but for its gate.
+	# Round it, the town map's fence and the wall, but for its gate. (Nobody
+	# walks out by a corner.)
 	var gates: Array[Vector2i] = []
 	var ring := FarmAnimals.STY.grow(1)
 	for y in range(ring.position.y, ring.end.y):
 		for x in range(ring.position.x, ring.end.x):
 			var cell := Vector2i(x, y)
-			if not FarmAnimals.STY.has_point(cell) and map.tile_at(cell) not in ["fence", "wall"]:
+			var corner := x in [ring.position.x, ring.end.x - 1] and y in [ring.position.y, ring.end.y - 1]
+			if not corner and not FarmAnimals.STY.has_point(cell) and map.tile_at(cell) not in ["fence", "wall"]:
 				gates.append(cell)
 	assert_eq(gates.size(), 1, "fenced all round but its gate: %s" % [gates])
 	assert_true(gates.size() == 1 and map.tile_at(gates[0] + Vector2i.DOWN) in Hamlet.WAYS, "its gate on the road")
