@@ -67,7 +67,7 @@ func test_the_journal_says_where_the_company_is() -> void:
 	assert_false(Realm.notice(GameState.settlement).has("cell"), "nowhere to go: they do it alone")
 	Realm.recall(GameState)
 	Realm.send("orcs", GameState)
-	assert_eq(Realm.notice(GameState.settlement)["cell"], Vector2i(16, 12), "the pack's own place")
+	assert_eq(Realm.notice(GameState.settlement)["cell"], Battles.captains_cell("orcs"), "to the captain, not past him to the camp")
 
 
 func test_the_news_reads_on_two_lines() -> void:
