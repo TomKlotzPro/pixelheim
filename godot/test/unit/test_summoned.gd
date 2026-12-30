@@ -195,3 +195,13 @@ func test_struck_it_winces() -> void:
 	one._wind = -1.0
 	one.take_hit(1)
 	assert_eq(one.doing(), "hurt")
+
+
+func test_it_never_stands_on_the_hero() -> void:
+	var bear := _call("bear")[0]
+	bear._held = 0.0
+	bear.global_position = _hero.global_position + Vector2(3, 0)
+	for _tick in 60:
+		bear._make_room(TICK)
+	assert_false(bear._on_the_hero(bear.global_position), "stepped off their toes within a second")
+	assert_false(bear._on_the_hero(bear._flank(_hero.global_position + Vector2(18, 0), 34.0)), "and round them to their foe")

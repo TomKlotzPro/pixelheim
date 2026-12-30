@@ -1,9 +1,10 @@
 {
-  "about": "Who comes when a skill calls (its `summon`: `who` of these, how many, for how many seconds, `power` harder; Summoned, scripts/summoned.gd). `fights`, as an animal's (pets.json): its `health` a share of the hero's own, its `blow` a share of the stat the skill is of, one `every` so many seconds (less the more of them there are, Summoned.ROOM), drawn back for `drawn` of them, and how many foes it `draws` off the hero as it calls out. `pace`: how fast it goes beside an animal; `wide`: how far round its blow the ground shakes and strikes too, px. `voice` and `thud`: its cry and its blow, in audio.json. `leaves`: \"trots\" (away, out of sight) or \"falls\" (where it stands, and into the ground). Drawn by tools/hand/summons.py.",
+  "about": "Who comes when a skill calls (its `summon`: `who` of these, how many, for how many seconds, `power` harder; Summoned, scripts/summoned.gd). `fights`, as an animal's (pets.json): its `health` a share of the hero's own, its `blow` a share of the stat the skill is of, one `every` so many seconds (less the more of them there are, Summoned.ROOM), drawn back for `drawn` of them, and how many foes it `draws` off the hero as it calls out. `pace`: how fast it goes beside an animal; `wide`: how far round its blow the ground shakes and does half of it to the others, px. `light`: the rim round its feet, that says whose side it is on. `voice` and `thud`: its cry and its blow, in audio.json. `leaves`: \"trots\" (away, out of sight) or \"falls\" (where it stands, and into the ground). Drawn by tools/hand/summons.py.",
   "kinds": [
     {
       "id": "wolf",
       "sheet": "summons/wolf",
+      "light": "#e6ffc4",
       "voice": "wolf",
       "thud": "hit_blade",
       "leaves": "trots",
@@ -14,6 +15,7 @@
     {
       "id": "bear",
       "sheet": "summons/bear",
+      "light": "#e6ffc4",
       "voice": "yeti",
       "thud": "hit_blunt",
       "leaves": "trots",
@@ -24,6 +26,7 @@
     {
       "id": "skeleton",
       "sheet": "summons/skeleton",
+      "light": "#b79cff",
       "voice": "skeleton",
       "thud": "hit_blade",
       "leaves": "falls",
@@ -34,6 +37,7 @@
     {
       "id": "bone_giant",
       "sheet": "summons/bone_giant",
+      "light": "#b79cff",
       "voice": "golem",
       "thud": "hit_blunt",
       "leaves": "falls",

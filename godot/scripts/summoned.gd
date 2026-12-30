@@ -25,7 +25,13 @@ const EACH_ITS_OWN := 3.0 * MapView.TILE
 ## for every other one. One takes about a quarter of a fight off the hero, the
 ## most a hero can call some two fifths.
 const ROOM := 0.4
-## What it leaves free round the hero as it goes round a foe.
+## A great one's blow does this much of itself to whoever stands by its foe.
+const GLANCES := 0.5
+## The rim of light round its feet: so far out past its shadow, and how strong.
+const RIM_OUT := Vector2i(4, 2)
+const RIM_ALPHA := 0.75
+## What it leaves free round the hero, past its own body: it goes round them,
+## never through, and no blow is worth standing on their toes.
 const HEROS_ROOM := 14.0
 ## Struck, how long it winces.
 const WINCES_S := 0.25
@@ -50,6 +56,7 @@ var way := 0
 ## Whether it came on a story's night.
 var _night := false
 var _leaves := false
+var _share := 1.0
 var _off_to := NOWHERE
 
 
@@ -91,7 +98,28 @@ func _ready() -> void:
 	called = id
 	fights = row["fights"]
 	_draw_as({"sheet": row["sheet"], "family": FigureArt.FAMILY})
+	add_child(_light_round())
+	move_child(get_child(-1), 0)
 	hp = most()
+
+
+## A rim of its caller's light round its shadow, a pixel wide: whose side it is
+## on, at a glance, in any crowd and in the dark.
+func _light_round() -> Sprite2D:
+	var size := Vector2i(_shadow.texture.get_size()) + RIM_OUT * 2
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	var within := func(x: int, y: int) -> bool:
+		return ((Vector2(x, y) + Vector2(0.5, 0.5)) / Vector2(size) * 2.0 - Vector2.ONE).length_squared() <= 1.0
+	for y in size.y:
+		for x in size.x:
+			if within.call(x, y) and not (within.call(x - 1, y) and within.call(x + 1, y) and within.call(x, y - 1) and within.call(x, y + 1)):
+				image.set_pixel(x, y, Color(Color(String(row["light"])), RIM_ALPHA))
+	var rim := Sprite2D.new()
+	rim.texture = ImageTexture.create_from_image(image)
+	rim.position = _shadow.position
+	rim.z_as_relative = false
+	Lights.unshade(rim)
+	return rim
 
 
 ## Up out of the ground, or out of the trees, the first time; then as the
@@ -158,7 +186,7 @@ func _physics_process(delta: float) -> void:
 		leave()
 		return
 	super(delta)
-	if not _leaves and _wind < 0.0 and _held <= 0.0:
+	if not _leaves and _held <= 0.0:
 		_make_room(delta)
 
 
@@ -186,17 +214,18 @@ func _stand(delta: float) -> void:
 	super(delta)
 
 
-## Off the others' feet, and off the hero's.
+## Off the others' feet, and faster than it walks off the hero's.
 func _make_room(delta: float) -> void:
 	var off := Vector2.ZERO
-	var others: Array[Node2D] = [world.player]
-	others.append_array(world.friends())
-	for other in others:
+	for other in world.friends():
 		var gap := global_position - other.global_position
 		var room := half * 0.8 + ((other as Pet).half * 0.8 if other is Pet else 7.0)
 		if other != self and gap.length() < room:
 			off += (gap if gap != Vector2.ZERO else Vector2.RIGHT.rotated(way)).normalized() * (1.0 - gap.length() / room)
-	var to := global_position + off.limit_length(1.0) * PACE * delta
+	var out := global_position - world.player.global_position
+	if _on_the_hero(global_position):
+		off = (out if out != Vector2.ZERO else Vector2.UP).normalized() * 1.6 + off.limit_length(0.5)
+	var to := global_position + off.limit_length(1.6) * PACE * delta
 	if off != Vector2.ZERO and Packs.walks_straight(world.map, global_position, to):
 		global_position = to
 
@@ -225,8 +254,12 @@ func _pick_foe() -> Enemy:
 	return at
 
 
+func _on_the_hero(spot: Vector2) -> bool:
+	return spot.distance_to(world.player.global_position) < half * 0.8 + HEROS_ROOM
+
+
 func _at_side(at: Vector2, reach: float) -> bool:
-	return absf(at.x - global_position.x) <= reach + 3.0 and absf(at.y - global_position.y) <= BESIDE_ROWS
+	return not _on_the_hero(global_position) and absf(at.x - global_position.x) <= reach + 3.0 and absf(at.y - global_position.y) <= BESIDE_ROWS
 
 
 ## The place at its foe's side, or a little above or below it, nearest it that
@@ -234,13 +267,11 @@ func _at_side(at: Vector2, reach: float) -> bool:
 func _flank(at: Vector2, reach: float) -> Vector2:
 	var best := at
 	var least := INF
-	var others: Array[Node2D] = [world.player]
-	others.append_array(world.friends())
 	for off: Vector2 in [Vector2(reach, 1), Vector2(-reach, 1), Vector2(reach * 0.75, 15), Vector2(-reach * 0.75, 15), Vector2(reach * 0.75, -13), Vector2(-reach * 0.75, -13)]:
 		var spot := at + off
-		var cost := global_position.distance_to(spot)
-		for other in others:
-			if other != self and other.global_position.distance_to(spot) < (half * 0.8 + HEROS_ROOM if other == world.player else half):
+		var cost := global_position.distance_to(spot) + (6.0 * MapView.TILE if _on_the_hero(spot) else 0.0)
+		for other in world.friends():
+			if other != self and other.global_position.distance_to(spot) < half:
 				cost += 4.0 * MapView.TILE
 		if cost < least and Packs.walks_straight(world.map, at, spot):
 			least = cost
@@ -254,7 +285,7 @@ func _raise(foe: Enemy, heavy: bool) -> void:
 
 
 ## A great one's shakes the ground: whoever stands near the foe it strikes has
-## their share.
+## half of it.
 func _land(on: int) -> void:
 	var foe := instance_from_id(on) as Enemy
 	var wide := float(row["wide"])
@@ -262,15 +293,17 @@ func _land(on: int) -> void:
 	if wide > 0.0 and foe != null:
 		world.camera_rig.shake(SHAKES, SHAKES_FOR)
 		world.fx.dust(foe.global_position)
+		_share = GLANCES
 		for other: Enemy in get_tree().get_nodes_in_group("mobs"):
 			if other != foe and other.global_position.distance_to(foe.global_position) <= wide:
 				super(other.get_instance_id())
+		_share = 1.0
 	super(on)
 	world.player.lasting.helped += dealt - was
 
 
 func blow_on(foe: Enemy) -> int:
-	var raw := Skills.summon_power(GameState.hero, GameState.pack, skill) * float(fights["blow"]) / (1.0 + ROOM * maxi(0, world.player.lasting.called.size() - 1))
+	var raw := Skills.summon_power(GameState.hero, GameState.pack, skill) * float(fights["blow"]) * _share / (1.0 + ROOM * maxi(0, world.player.lasting.called.size() - 1))
 	return Bestiary.through_armor(Bestiary.variance(raw, GameState.roll), int(foe.fighter["defense"]))
 
 

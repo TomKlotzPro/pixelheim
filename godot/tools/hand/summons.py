@@ -2,7 +2,8 @@
 or only those named) into assets/world/summons, and writes every one's measures in summons.json.
 
 None may be taken for a foe, by day or by night. What comes to the ranger carries the wood on its back: moss, and young leaves that give a
-little light in the dark. What rises for the necromancer wears a scrap of violet, with a violet ember where its heart was."""
+little light in the dark. What rises for the necromancer has a violet ember where its heart was, and brown sackcloth on it, not the crypt's
+silver and violet."""
 import os
 import sys
 import numpy as np
@@ -125,7 +126,7 @@ def wolf(row, act, i):
     return c
 
 
-# ---------------------------------------------------------------- the risen: an old soldier under a violet hood, who kept the spade
+# ---------------------------------------------------------------- the risen: an old soldier under a sackcloth hood, who kept the spade
 
 foes.FPS['rise'] = 8
 
@@ -133,13 +134,13 @@ foes.FPS['rise'] = 8
 class Risen(Skeleton):
     """It stands as one stands who was told to wait here, a long time ago: on its spade, one foot over the other."""
     key = {'z': (C('umbra', 3), C('umbra', 4)), 'Z': (C('umbra', 4), C('umbra', 4)), 'e': (C('umbra', 2), C('umbra', 3)), 'E': (C('umbra', 3), C('umbra', 4)),
-           'P': C('gloom', 3), 'p': C('gloom', 2), 'q': C('gloom', 1), 'A': C('ash', 2), 'a': C('ash', 1)}
+           'P': C('thatch', 2), 'p': C('thatch', 1), 'q': C('thatch', 0), 'A': C('ash', 2), 'a': C('ash', 1)}
     drop = 3
     camps, blow, reach, sweep = (), 'overhead', 12, 3
     trail, burns = (C('votive', 4), C('votive', 3)), True
     carry = {FRONT: (-1.2, .42, -90), SIDE: (1.15, .42, -90), BACK: (1.2, .42, -90)}
     rest_off = {FRONT: (.66, .8), SIDE: (-.1, .8), BACK: (-.66, .8)}
-    heads = {FRONT: rows('''....Pp....
+    heads = {FRONT: rows('''..PP......
                             ...PPpp...
                             ..PPPppq..
                             .PPpppppq.
@@ -150,10 +151,10 @@ class Risen(Skeleton):
                             Pq33kk32qq
                             .Pq2k2k2q.
                             ..q.22.q..'''),
-             SIDE: rows('''..Pp......
-                           .PPPPp....
-                           .PPPPPpp..
-                           PPPPPPppp.
+             SIDE: rows('''PP........
+                           pPPPp.....
+                           .qPPPPpp..
+                           .PPPPPPpq.
                            PPPPpq443.
                            PPPpq44443
                            PPPpq43kk2
@@ -161,7 +162,7 @@ class Risen(Skeleton):
                            .PPpq22222
                            .PPpq2k222
                            ..Ppq.2321'''),
-             BACK: rows('''....Pp....
+             BACK: rows('''......pq..
                            ...PPpp...
                            ..PPPppq..
                            .PPPPPppq.
