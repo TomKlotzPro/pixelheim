@@ -1,6 +1,5 @@
 """What the crown promised the places that joined it (Realm), once it has kept its word: a bell for the fog, a bath for forty,
 a bench that doesn't sink, a table for a whole garrison, a stove nobody lets go out. things.py packs them."""
-import sys
 from things_crown import KETTLE
 from things_village import *
 
@@ -342,12 +341,9 @@ def yard_stove():
             lay(c, log, x, y, 3.2)
         ink(c)
         cels.append(c)
-    return done(cels, 33, flame=[27, 47], mouths=[[22, 4]])
+    return done(cels, 41, flame=[27, 47], mouths=[[22, 4]])
 
 
 def pieces():
     return dict(fog_bell=fog_bell(), miners_bath=miners_bath(), ferry_bench=ferry_bench(), mess_table=mess_table(), yard_stove=yard_stove())
 
-
-if __name__ == '__main__':
-    pack('things', pieces(), sys.argv[1])

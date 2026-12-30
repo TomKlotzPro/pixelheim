@@ -301,5 +301,5 @@
   "window_box_cat": {"at": [508, 696, 23, 15], "frames": 1, "foot": [11, 14]},
   "woodpile": {"at": [273, 645, 42, 26], "frames": 1, "foot": [20, 25]},
   "woodpile_snow": {"at": [0, 645, 42, 28], "frames": 1, "foot": [20, 27]},
-  "yard_stove": {"at": [384, 0, 67, 74], "frames": 8, "foot": [32, 73], "flame": [26, 47], "mouths": [[21, 4]]}
+  "yard_stove": {"at": [384, 0, 67, 74], "frames": 8, "foot": [40, 73], "flame": [26, 47], "mouths": [[21, 4]]}
 }
