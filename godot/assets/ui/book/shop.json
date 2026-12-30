@@ -132,6 +132,10 @@
    1,
    1
   ],
+  "shared/tab_quest.png": [
+   1,
+   1
+  ],
   "shared/tab_craft.png": [
    1,
    1
@@ -181,6 +185,10 @@
    20
   ],
   "shared/picture_misc.png": [
+   17,
+   20
+  ],
+  "shared/picture_quest.png": [
    17,
    20
   ],

@@ -697,6 +697,35 @@ func test_the_gates_tag_says_the_villages_name() -> void:
 	Text.apply("en")
 
 
+## The goal's diamond stood on the land alone, and its name was looked for: it
+## stands before the name of where the hero is headed, on the page or in the
+## chosen waypoint's tag, after the title where no name on the page says it,
+## and after the waypoint to travel to for it.
+func test_the_place_to_go_to_is_marked_by_its_name() -> void:
+	Atlas.walk_all(GameState.world.discovered)
+	for row: Array in [["overworld", "mirefen", Vector2i(30, 20), "The Mirefen", "The Mirefen Pass"], ["overworld", "town", Vector2i(24, 33), "Pixelheim", "Pixelheim Gate"], ["overworld", "overworld", Vector2i(12, 40), "The Sunken Marsh", "The Mirefen Pass"], ["town", "town", Vector2i(24, 33), "", ""], ["town", "saltmere", Vector2i(20, 20), "The Ashenreach", "Saltmere Hamlet"]]:
+		var world := StandIn.new()
+		world.map = MapData.load_by_id(row[0])
+		world.hud = Hud.new()
+		autofree(world.hud)
+		world.hud.next.bearing = {"who": "", "map_id": row[1], "cell": row[2]}
+		add_child(world)
+		_worlds.append(world)
+		var screen := _open_on(world)
+		await wait_process_frames(1)
+		var names := screen.painting.names
+		var marked := names._labels.filter(func(label: Dictionary) -> bool: return label["points"] > 0.0).map(func(label: Dictionary) -> String: return label["text"])
+		if screen.painting.tag != null and screen.painting.tag.find_children("*", "Control", true, false).any(func(node: Node) -> bool: return node is MapLegend.Swatch):
+			marked.append("tag")
+		var by_tag := not names.goal.is_empty() and names.said_by_tag(names.goal)
+		assert_eq(marked, [] if row[3] == "" else ["tag"] if by_tag else [row[3]], "%s to %s" % [row[0], row[1]])
+		assert_eq(screen.goal.visible, row[3] == "", "%s to %s: the title says it when nothing else does" % [row[0], row[1]])
+		var listed := screen.list.cards.filter(func(entry: Dictionary) -> bool: return entry["card"].get_child(0).get_child(0).get_child_count() > 0).map(func(entry: Dictionary) -> String: return (entry["card"].get_child(0).get_child(0) as Label).text)
+		assert_eq(listed, [] if row[4] == "" else [row[4]], "%s to %s: the waypoint to take" % [row[0], row[1]])
+		screen.close()
+		await wait_process_frames(1)
+
+
 ## PIX-662's review: a way's name reads as its door's - « La Grotte de
 ## glace », swept across the Frostgate, lay at its foot by Gunnar's camp,
 ## 115 px from the observatory, « The Sea Cave » by Saltmere Hamlet. Every

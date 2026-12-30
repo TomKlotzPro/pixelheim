@@ -13,6 +13,10 @@ const PLATE := Vector2(4, 1)
 const RIDGE := 2
 ## How many orders `place_labels` tries.
 const ROUNDS := 3
+## The room the goal's diamond takes before the name of where the hero is
+## headed, and how wide it is.
+const POINTED := 18.0
+const DIAMOND := 13.0
 
 var painting: MapPainting
 ## What the names are lettered in, the ways' and the regions' (the lookout's,
@@ -20,8 +24,11 @@ var painting: MapPainting
 var ways_ink := UiStyle.INK
 var region_ink := Color("8a2c14")
 ## The names, placed: [{text, lines, at (px), size, way, air (the room past its
-## letters), flies (the room of the crown's standard before it, or 0)}].
+## letters), flies (the room of the crown's standard before it, or 0), points
+## (that of the goal's diamond)}].
 var _labels: Array[Dictionary] = []
+## Which of them says where the hero is headed (MapPlaces.headed), {} for none.
+var goal := {}
 
 
 func _init(of: MapPainting) -> void:
@@ -52,7 +59,8 @@ func draw_labels() -> void:
 			var lines: PackedStringArray = label["lines"]
 			for i in lines.size():
 				var width := font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x
-				var base: Vector2 = label["at"] + Vector2(label["flies"] + floorf((label["size"].x - label["flies"] - width) / 2.0), ascent + i * font.get_height(UiStyle.TEXT))
+				var before: float = label["flies"] + label["points"]
+				var base: Vector2 = label["at"] + Vector2(before + floorf((label["size"].x - before - width) / 2.0), ascent + i * font.get_height(UiStyle.TEXT))
 				if pass_ < BARE.size():
 					painting.draw_string_outline(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, BARE[pass_][0], Color(painting.paper_ink, BARE[pass_][1]))
 				else:
@@ -60,6 +68,8 @@ func draw_labels() -> void:
 	for label: Dictionary in _labels:
 		if label["flies"] > 0.0:
 			MapCountry.standard_on(painting, (label["at"] + Vector2(0, (label["size"].y - float(MapGround.STAMPS["standard"][2])) / 2.0)).round())
+		if label["points"] > 0.0:
+			painting.diamond(label["at"] + Vector2(label["flies"] + POINTED / 2.0 - 1.0, label["size"].y / 2.0), DIAMOND)
 
 
 ## The page's names (`page`: Atlas.page_labels, in its order) placed on it, in
@@ -67,11 +77,14 @@ func draw_labels() -> void:
 ## and of the plates placed before it, inside the map it names (a wild region's
 ## name inside its region) where it fits, never over another map's or region's
 ## ground, a way's name nearer its door than any other mark and than any other
-## name, or left off. A way's or a region's name left off that has room among
+## name, or left off. The one that says where the hero is headed has the goal's
+## diamond before it. A way's or a region's name left off that has room among
 ## the marks goes first the next round, and the round leaving the fewest off is
 ## kept (from the Blackiron Valley, « The Ash Fields » under the Mountain
-## Road's door left that road's name no room); the maps' own names only yield.
+## Road's door left that road's name no room), the goal's above all; the maps'
+## own names only yield.
 func place_labels(page: Array[Dictionary]) -> void:
+	goal = painting.places.headed(page)
 	var font := UiStyle.body_font()
 	var bounds := painting.custom_minimum_size
 	var marked := painting.mark_boxes()
@@ -107,9 +120,10 @@ func place_labels(page: Array[Dictionary]) -> void:
 	for round in ROUNDS:
 		var placed := _placed(order, marked, marks, grounds, font, bounds)
 		var off := _unsaid(order, placed)
-		if fewest < 0 or off.size() < fewest:
+		var lost := off.size() + (order.size() if goal in off else 0)
+		if fewest < 0 or lost < fewest:
 			_labels = placed
-			fewest = off.size()
+			fewest = lost
 		if round == ROUNDS - 1:
 			break
 		# Only a name with room among the marks alone is worth a round
@@ -180,6 +194,8 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 					clear.append(ground.grow(-Atlas.GAP))
 		# The crown's standard before the name of a place of its realm.
 		var flies := MapCountry.STANDARD if Realm.said_of(label.get("of", ""), GameState.settlement) != "" else 0.0
+		var points := POINTED if label == goal else 0.0
+		var before := flies + points
 		# One line inside its map where it fits there, then two, then a wild
 		# region's a word a line (« The Sunken Marsh » on its 96 px); only then
 		# mostly over it; a way's a word a line last of all (from the Frostgate,
@@ -188,7 +204,7 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 		var text: String = label["text"]
 		var words := text.split(" ")
 		var stacks: Array = []
-		for lines: PackedStringArray in [_lines(text, font, within.size.x - PLATE.x * 2.0 - flies), _lines(text, font, 1.0)] + ([words] if label.has("within") else []):
+		for lines: PackedStringArray in [_lines(text, font, within.size.x - PLATE.x * 2.0 - before), _lines(text, font, 1.0)] + ([words] if label.has("within") else []):
 			if lines not in stacks:
 				stacks.append(lines)
 		var tries: Array = []
@@ -208,7 +224,7 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 			var lines: PackedStringArray = each[0]
 			var size := Vector2(0, font.get_height(UiStyle.TEXT) * lines.size())
 			for line: String in lines:
-				size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x + flies)
+				size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x + before)
 			var plate: Vector2 = size + each[2] * 2.0
 			var at := Atlas.label_at(spot, plate, bounds, label["way"], painting.mark_px(), clear, within, each[1], marks, others, nearest)
 			if at != Atlas.NOWHERE:
@@ -218,7 +234,7 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 				taken.append(Rect2(at, plate))
 				if label["way"]:
 					doors[door].z = Atlas.edge(spot, Rect2(at, plate))
-				out.append({"text": label["text"], "lines": lines, "at": at + each[2], "size": size, "way": label["way"], "air": each[2], "flies": flies})
+				out.append({"text": label["text"], "lines": lines, "at": at + each[2], "size": size, "way": label["way"], "air": each[2], "flies": flies, "points": points})
 				break
 	return out
 

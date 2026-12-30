@@ -80,6 +80,12 @@ func has_place() -> bool:
 	return map == "" or Depths.is_planned(map) or FileAccess.file_exists("res://assets/maps/%s.json" % map)
 
 
+## Whether these were meant for the harness and `--screenshot` is missing: the
+## real game would open and save over the player's own hero.
+func astray() -> bool:
+	return not (_found.is_empty() and problems.is_empty()) and not has("--screenshot") and not has("play")
+
+
 ## The command line's flags, parsed the first time they're asked for; in a
 ## batch (`--batch <file>`, PIX-360), the flags of the flow it's on.
 static func given() -> HarnessFlags:

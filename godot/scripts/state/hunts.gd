@@ -105,11 +105,15 @@ static func yields_at(named_id: String) -> float:
 	return float(named(named_id).get("yieldsAt", 0.0))
 
 
-## Whether a fighter stands down now, with the health it has left: a named
-## foe at or under its `yieldsAt` share, or one that carries its own (the
-## Night of Bells' Fafnyr, PIX-253 step 9).
+## The share of its health a fighter gives up at, 0 for one that fights to
+## the end: its name's, or its own (the Night of Bells' Fafnyr, PIX-253 step 9).
+static func gives_up_at(fighter: Dictionary) -> float:
+	return float(fighter.get("yieldsAt", yields_at(String(fighter.get("named", "")))))
+
+
+## Whether a fighter stands down now, with the health it has left.
 static func yields(fighter: Dictionary) -> bool:
-	var share := float(fighter.get("yieldsAt", yields_at(String(fighter.get("named", "")))))
+	var share := gives_up_at(fighter)
 	return share > 0.0 and int(fighter["hp"]) <= ceili(int(fighter["maxHp"]) * share)
 
 

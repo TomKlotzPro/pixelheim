@@ -29729,6 +29729,14 @@ msgid "Display %s"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Done: %d more in the barrel."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Everything but your potions, your food and what a quest is waiting for."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "In your pack:"
 msgstr ""
 
@@ -29738,6 +29746,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Needs:"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Nothing left here that wants putting away."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -29758,6 +29770,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "On the shelf:"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Put it all away"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -29829,6 +29845,10 @@ msgid "You: %s"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "all of it"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "display"
 msgstr ""
 
@@ -29838,6 +29858,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "have %d"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "put away"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30030,6 +30054,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Potions"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Quest"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -30498,10 +30526,6 @@ msgstr ""
 
 #: scripts/map_legend.gd
 msgid "Post roads"
-msgstr ""
-
-#: scripts/map_legend.gd
-msgid "Quest"
 msgstr ""
 
 #: scripts/map_legend.gd

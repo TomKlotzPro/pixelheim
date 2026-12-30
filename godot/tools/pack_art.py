@@ -39,7 +39,7 @@ FUR = ramp("f4c27a dd9446 b46a2a 7c4418")
 KINDS = {
     "all": ramp("f3e2b8 d8bd84 8d6a3f"), "weapons": ramp("efb79c d98a6a 93432c"), "apparel": ramp("bcd0dc 8dadc2 456782"),
     "potions": ramp("e6bccb cc8fa6 87476a"), "food": ramp("f2d78f dcb055 95682a"), "misc": ramp("ccd8a0 a2b56e 5d7439"),
-    "craft": ramp("e4c8a2 c49c6e 7c5630"),
+    "quest": ramp("cdc6e6 9d92c9 564b86"), "craft": ramp("e4c8a2 c49c6e 7c5630"),
 }
 EDGES = {"common": "fffaea", "fine": "bcd6ee", "epic": "dcc2ec", "unique": "f0c074"}  # a stamp's paper, by its rank
 AWNINGS = {"red": CLOAK, "blue": ramp("8dadc2 4f738e 34516a 1f3345"), "green": ramp("a9bf7c 5f8440 3f6236 26401f"), "ochre": ramp("f2d78f cf963a 95682a 5e3b1d")}
@@ -988,6 +988,8 @@ def words(x: float, middle: float, wide: int, size, align: str = "left", lines: 
 
 
 TABS = [219 + round(27.4 * i) for i in range(7)]
+# The pack has one more, each as wide as its word asks: a corner, how wide.
+PACK_TABS = [[219, 18], [237, 26], [263, 24], [287, 24], [311, 24], [335, 24], [359, 24], [383, 26]]
 KEYS = [101, 224, 320, 11]
 
 
@@ -1018,6 +1020,7 @@ def large_card() -> dict:
 def pack_marks() -> dict:
     rows = [42 + 25 * i for i in range(5)]
     marks = common_marks()
+    marks["tabs"]["at"] = [[x, 3, wide] for x, wide in PACK_TABS]
     marks.update({
         "title": words(19, 19, 90, 30), "purse": {"number": words(206, 19, 66, 24, "right"), "bag": [-11, 19]}, "level": words(53.6, 36.6, 30, 24),
         "places": {slot: [28 if i < 5 else 197, rows[i % 5]] for i, slot in enumerate(("head", "neck", "body", "hands", "feet", "weapon", "offhand", "ring1", "ring2"))},

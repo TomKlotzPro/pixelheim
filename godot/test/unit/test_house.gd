@@ -64,6 +64,49 @@ func test_each_tier_has_its_own_interior() -> void:
 		assert_eq(MapData.load_tiered("town_house", [], tier).grid.values().count("bed"), 1, "one bed, one hero (PIX-628)")
 
 
+## "Put it all away" takes materials and odd things, and leaves the hero what
+## they drink, eat, light their way with or owe somebody.
+func test_put_it_all_away_leaves_what_the_hero_still_needs() -> void:
+	_own_house()
+	state.pack.items = {"wolf_pelt": 4, "gem": 1, "potion_hp": 3, "bread": 2, "tin_lantern": 1, "letter_hale": 1}
+	assert_eq(state.household.to_put_away(), ["wolf_pelt", "gem"])
+	assert_eq(state.household.put_away(), 5)
+	assert_eq(state.settlement.house["storage"], {"wolf_pelt": 4, "gem": 1})
+	assert_eq(state.pack.items, {"potion_hp": 3, "bread": 2, "tin_lantern": 1, "letter_hale": 1})
+	assert_eq(state.household.put_away(), 0, "nothing left to put away")
+
+
+## What a quest asks for stays in the pack until it is handed over.
+func test_put_it_all_away_keeps_a_promise() -> void:
+	_own_house()
+	var asks := Quests.all().filter(func(quest: Dictionary) -> bool:
+		var wants: Dictionary = quest["objective"]
+		return wants["kind"] == "deliver" and Catalog.item(wants["itemId"])["category"] == "misc")
+	assert_gt(asks.size(), 0)
+	var wants: Dictionary = asks[0]["objective"]
+	state.pack.items = {wants["itemId"]: int(wants["count"])}
+	assert_eq(state.household.to_put_away(), [wants["itemId"]], "nobody waits for it")
+	state.progression.quests[asks[0]["id"]] = {"progress": 0, "done": false}
+	assert_eq(state.household.to_put_away(), [], "promised to %s" % asks[0]["name"])
+
+
+## What a quest gives has the pack's own tab and weighs nothing (v0.526), so
+## what a hero had put in the barrel to walk lighter is back with them.
+func test_a_quests_things_weigh_nothing_and_leave_the_barrel() -> void:
+	_own_house()
+	state.settlement.house["storage"] = {"marens_promise": 1, "wolf_pelt": 2}
+	var carried: int = state.pack.carried_weight()
+	state.apply(SaveCodec.normalize(SaveCodec.reread(state.to_dict())))
+	assert_eq(state.settlement.house["storage"], {"wolf_pelt": 2})
+	assert_eq(int(state.pack.items["marens_promise"]), 1)
+	assert_eq(state.pack.carried_weight(), carried)
+	for id: String in Catalog._data()["items"]:
+		var item := Catalog.item(id)
+		if item.get("quest", false):
+			assert_eq(int(item["weight"]), 0, "%s weighs nothing" % id)
+			assert_true(item["category"] in ["quest", "apparel"], "%s is under Quest, or worn" % id)
+
+
 func test_storage_moves_stacks_between_pack_and_home() -> void:
 	assert_false(state.household.store_item("potion_hp"), "no house, no barrel")
 	_own_house()

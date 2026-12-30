@@ -203,11 +203,17 @@ func _touched(index: int) -> void:
 
 
 func _act() -> void:
+	_do("action")
+
+
+## What the chosen row does, by its key in the row: E's `action`, or the
+## barrel's `all`.
+func _do(what: String) -> void:
 	if rows.is_empty() or resting:
 		return
 	var row := rows[selected]
 	var asked := Sound.asked
-	status.text = row["action"].call() if row["enabled"] else String(row.get("why", "Not possible right now."))
+	status.text = row[what].call() if row["enabled"] else String(row.get("why", "Not possible right now."))
 	if not row["enabled"]:
 		Sound.play("ui_deny")
 	elif Sound.asked == asked and status.text != "":

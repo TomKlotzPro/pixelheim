@@ -29729,6 +29729,14 @@ msgid "Display %s"
 msgstr "Exposer %s"
 
 #: scripts/home_screen.gd
+msgid "Done: %d more in the barrel."
+msgstr "C'est rangé : %d de plus dans le tonneau."
+
+#: scripts/home_screen.gd
+msgid "Everything but your potions, your food and what a quest is waiting for."
+msgstr "Tout, sauf vos potions, vos vivres et ce qu'une quête attend."
+
+#: scripts/home_screen.gd
 msgid "In your pack:"
 msgstr "Dans votre sac :"
 
@@ -29739,6 +29747,10 @@ msgstr "Il en faut deux."
 #: scripts/home_screen.gd
 msgid "Needs:"
 msgstr "Il faut :"
+
+#: scripts/home_screen.gd
+msgid "Nothing left here that wants putting away."
+msgstr "Il n'y a plus rien à ranger."
 
 #: scripts/home_screen.gd
 msgid "Nothing to do here yet."
@@ -29759,6 +29771,10 @@ msgstr "Sur l'étagère."
 #: scripts/home_screen.gd
 msgid "On the shelf:"
 msgstr "Sur l'étagère :"
+
+#: scripts/home_screen.gd
+msgid "Put it all away"
+msgstr "Tout ranger"
 
 #: scripts/home_screen.gd
 msgid "Restores %d %s"
@@ -29829,6 +29845,10 @@ msgid "You: %s"
 msgstr "Vous : %s"
 
 #: scripts/home_screen.gd
+msgid "all of it"
+msgstr "tout"
+
+#: scripts/home_screen.gd
 msgid "display"
 msgstr "exposer"
 
@@ -29839,6 +29859,10 @@ msgstr "distiller"
 #: scripts/home_screen.gd
 msgid "have %d"
 msgstr "en sac : %d"
+
+#: scripts/home_screen.gd
+msgid "put away"
+msgstr "ranger"
 
 #: scripts/home_screen.gd
 msgid "store"
@@ -30031,6 +30055,10 @@ msgstr "Seul ce qui se boit ou se mange va dans une poche."
 #: scripts/inventory_screen.gd
 msgid "Potions"
 msgstr "Potions"
+
+#: scripts/inventory_screen.gd
+msgid "Quest"
+msgstr "Quête"
 
 #: scripts/inventory_screen.gd
 msgid "Ring"
@@ -30499,10 +30527,6 @@ msgstr "Nos camps"
 #: scripts/map_legend.gd
 msgid "Post roads"
 msgstr "Routes du courrier"
-
-#: scripts/map_legend.gd
-msgid "Quest"
-msgstr "Quête"
 
 #: scripts/map_legend.gd
 msgid "Safe roads"

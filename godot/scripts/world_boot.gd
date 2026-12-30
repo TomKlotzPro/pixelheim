@@ -9,14 +9,20 @@ class_name WorldBoot
 
 
 ## Whether this launch has no game to start: `--help`, the paid packs missing,
-## or a harness run sent to no map. It has said why, stands still and quits,
-## but for a player without the packs, who reads the notice.
+## a harness's flags without `--screenshot`, or a harness run sent to no map. It
+## has said why, stands still and quits, but for a player without the packs, who
+## reads the notice.
 static func refused(world: World, flags: HarnessFlags) -> bool:
 	if flags.has("--help"):
 		# The table, and nothing else: no slot is read or written.
 		print(HarnessFlags.help())
 		world.process_mode = Node.PROCESS_MODE_DISABLED
 		world.get_tree().quit()
+		return true
+	if flags.astray():
+		push_error("harness flags without --screenshot: the player's own save would be played")
+		world.process_mode = Node.PROCESS_MODE_DISABLED
+		world.get_tree().quit(1)
 		return true
 	UiStyle.setup()
 	# The game requires its paid packs: without them it says which and how to

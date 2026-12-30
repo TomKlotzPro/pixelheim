@@ -61,6 +61,15 @@ func test_a_place_that_is_not_there_is_reported() -> void:
 		assert_true(HarnessFlags.new(PackedStringArray(["--map", map])).problems.is_empty(), map)
 
 
+## A run that forgot `--screenshot` opened the real game and saved over its
+## player's hero.
+func test_flags_without_a_harness_run_are_astray() -> void:
+	for line: Array in [["--map", "town"], ["fight"], ["--screenshots"]]:
+		assert_true(HarnessFlags.new(PackedStringArray(line)).astray(), str(line))
+	for line: Array in [[], ["play"], ["--screenshot", "--map", "town"]]:
+		assert_false(HarnessFlags.new(PackedStringArray(line)).astray(), str(line))
+
+
 func test_a_list_splits_on_its_commas() -> void:
 	var flags := HarnessFlags.new(PackedStringArray(["--screenshot", "--keys", "e,esc", "--at", "40,27"]))
 	assert_eq(flags.list("--keys"), PackedStringArray(["e", "esc"]))

@@ -89,6 +89,28 @@ func take_item(item_id: String, count := 1) -> bool:
 	return true
 
 
+## What "Put it all away" takes out of the pack: materials and odd things.
+## What one eats or drinks stays with the hero, and so do the lantern that
+## lights their way and what a quest or the story waits for.
+func to_put_away() -> Array[String]:
+	var out: Array[String] = []
+	for item_id: String in owner.pack.items:
+		var costs := {item_id: int(owner.pack.items[item_id])}
+		if Catalog.item(item_id)["category"] == "misc" and item_id != Lights.HAND_LANTERN \
+			and owner.questing.delivery_dip(costs).is_empty() and owner.questing.story_dip("barrel", costs).is_empty():
+			out.append(item_id)
+	return out
+
+
+## All of it into the barrel at once: how many things went.
+func put_away() -> int:
+	var moved := 0
+	for item_id in to_put_away():
+		var count := int(owner.pack.items[item_id])
+		moved += count if store_item(item_id, count) else 0
+	return moved
+
+
 func trophies() -> Array:
 	return owner.settlement.house.get("trophies", [])
 

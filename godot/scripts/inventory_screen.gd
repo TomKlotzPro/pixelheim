@@ -16,12 +16,12 @@ extends GoodsPage
 
 const TABS := [
 	["all", "All"], ["weapons", "Weapons"], ["apparel", "Apparel"], ["potions", "Potions"],
-	["food", "Food"], ["misc", "Misc"], ["craft", "Craft"],
+	["food", "Food"], ["misc", "Misc"], ["quest", "Quest"], ["craft", "Craft"],
 ]
 ## What each tab is drawn with (the first, the satchel).
 const TAB_ICONS := {
 	"weapons": "iron_sword", "apparel": "leather_armor", "potions": "potion_hp",
-	"food": "dried_meat", "misc": "ember_shard", "craft": "keepsake_hammer",
+	"food": "dried_meat", "misc": "ember_shard", "quest": "chancellors_letter", "craft": "keepsake_hammer",
 }
 ## Who keeps each trade's station, for the Craft tab.
 const STATIONS := {"smithing": "Hilda's forge", "alchemy": "Vex's cauldron"}
@@ -107,7 +107,7 @@ func _set_footer() -> void:
 	var verb := _verb(row)
 	if verb != "" and not (row["kind"] == "guide" and world == null):
 		acts = "{key:interact}  " + verb + "      "
-	if not row["kind"] in ["guide", "recipe"]:
+	if not row["kind"] in ["guide", "recipe"] and not Catalog.item(row["item_id"]).get("quest", false):
 		acts += "X  drop      "
 		if int(row.get("count", 1)) > 1:
 			acts += "Z  drop all      "
@@ -317,6 +317,8 @@ func _order() -> void:
 		return
 	on.add_child(_cap("{key:sort}", Vector2(mark["key"][0], mark["key"][1])))
 	word(on, mark["words"], Text.t("Sorted by %s") % sort_name(GameState.settings.pack_sort), UiStyle.FADED)
+	if TABS[tab][0] == "quest":
+		return
 	on.add_child(stamp("shared/weight", marks["heads"]["weight"][0], marks["heads"]["weight"][1]))
 	on.add_child(stamp("shared/coin", marks["heads"]["worth"][0], marks["heads"]["worth"][1]))
 
@@ -410,8 +412,9 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var slot := GameState.upkeep.quick_slot(one["item_id"]) if _drinks(one) else -1
 	if slot >= 0:
 		row.add_child(_cap("{key:%s}" % Controls.QUICK[slot], Vector2(m["mark"][0], m["mark"][1]) - CAP_MIDDLE))
-	word(row, m["weight"], str(int(item["weight"])), UiStyle.FADED)
-	word(row, m["worth"], Text.thousands(_worth(one)), UiStyle.INK, true)
+	if not item.get("quest", false):
+		word(row, m["weight"], str(int(item["weight"])), UiStyle.FADED)
+		word(row, m["worth"], Text.thousands(_worth(one)), UiStyle.INK, true)
 
 
 ## What a piece's row is stamped with, told apart by its shape, never by
@@ -491,7 +494,9 @@ func _card(row: Dictionary) -> Dictionary:
 	var item := Catalog.item(row["item_id"])
 	out["icon"] = ItemIcons.large(row["item_id"])
 	out["kind"] = item["category"]
-	out["worth"] = Text.thousands(_worth(row))
+	# What a quest gives is neither weighed nor sold.
+	var kept: bool = item.get("quest", false)
+	out["worth"] = "" if kept else Text.thousands(_worth(row))
 	if row["kind"] == "recipe":
 		# The words say its trade and where; the line, what it gives.
 		out["line"] = stat_line(item, 0)
@@ -499,8 +504,9 @@ func _card(row: Dictionary) -> Dictionary:
 	var weighs := {"label": Text.t("Weight"), "now": str(int(item["weight"]))}
 	if row["kind"] != "gear":
 		out["line"] = row_line(row)
-		out["numbers"] = [weighs] if not _drinks(row) else []
+		out["numbers"] = [weighs] if not (_drinks(row) or kept) else []
 		out["puts"] = _drinks(row)
+		out["spare"] = kept
 		return out
 	var piece: Dictionary = row["piece"]
 	out["rarity"] = InventoryState.rank(piece)

@@ -201,7 +201,36 @@ func forgetter_cell() -> Vector2i:
 ## the way to its map; NOWHERE when there's none, or with the quest marks
 ## turned off.
 func goal_cell() -> Vector2i:
-	return _cell_of(_lead("bearing"))
+	return _cell_of(lead("bearing"))
+
+
+## The one of the page's names (`named`: Atlas.page_labels) that says where the
+## hero is headed: the way the goal goes by, else the wild region or the map it
+## lies in; {} with none (only the title names it).
+func headed(named: Array[Dictionary]) -> Dictionary:
+	var goal := goal_cell()
+	var over := {}
+	for label: Dictionary in named:
+		if label["way"]:
+			if goal != Bearing.NOWHERE and (label["at"] as Vector2).distance_to(Vector2(goal) + Vector2(0.5, 0.5)) < DOORWAY:
+				return label
+		elif label.has("within"):
+			if goal != Bearing.NOWHERE and (label["within"] as Rect2i).has_point(goal):
+				over = label
+		elif over.is_empty() and String(label.get("of", "")) == String(lead("bearing").get("map_id", "")):
+			over = label
+	return over
+
+
+## Whether the page's title alone says where the hero is headed (`named` as
+## `headed` takes it): somewhere on the page, or in a room of its place.
+func titled(named: Array[Dictionary]) -> bool:
+	var to := Catalog.place_name(lead("bearing").get("map_id", ""))
+	return goal_cell() != Bearing.NOWHERE and headed(named).is_empty() and painting.on_page().any(func(sheet: Dictionary) -> bool: return Catalog.place_name(sheet["id"]) == to)
+
+
+## How far apart (cells) two cells of one door may lie.
+const DOORWAY := 3.0
 
 
 ## Where the main story goes next on this page while a side quest or a bounty
@@ -209,34 +238,34 @@ func goal_cell() -> Vector2i:
 ## never lost. NOWHERE while the story leads (the goal is it), and where the
 ## two meet (the goal's diamond says it).
 func story_cell() -> Vector2i:
-	var cell := _cell_of(_lead("story"))
+	var cell := _cell_of(lead("story"))
 	return Bearing.NOWHERE if cell == goal_cell() else cell
 
 
 ## The HUD's lead `which` ("bearing", or "story" behind it), or {} where
-## there's no saying: no HUD, no page, the quest marks turned off.
-func _lead(which: String) -> Dictionary:
+## there's no saying: no HUD, the quest marks turned off.
+func lead(which: String) -> Dictionary:
 	var hud: Hud = painting.world.hud if painting.world != null else null
-	if hud == null or painting.map == null or not GameState.settings.quest_marks:
+	if hud == null or not GameState.settings.quest_marks:
 		return {}
-	var lead: Variant = hud.next.get(which)
-	return lead if lead is Dictionary else {}
+	var leads: Variant = hud.next.get(which)
+	return leads if leads is Dictionary else {}
 
 
-## Where `lead` points on this page, in its cells: the person it's about
+## Where `to_go` points on this page, in its cells: the person it's about
 ## where they stand now, its spot when it's on a map drawn here, or the
 ## door on the page where the hero's way to its map leaves it (on
 ## another page, only one that way crosses); NOWHERE for nowhere.
-func _cell_of(lead: Dictionary) -> Vector2i:
-	if lead.is_empty():
+func _cell_of(to_go: Dictionary) -> Vector2i:
+	if to_go.is_empty() or painting.map == null:
 		return Bearing.NOWHERE
-	if painting.sees_folk() and String(lead["who"]) != "":
+	if painting.sees_folk() and String(to_go["who"]) != "":
 		for villager: Npc in painting.world.get_tree().get_nodes_in_group("npcs"):
-			if not villager.away and String(villager.data.get("id", "")) == lead["who"]:
+			if not villager.away and String(villager.data.get("id", "")) == to_go["who"]:
 				return Vector2i((villager.position / 16.0).floor()) + painting.at_of(painting.world.map.id)
-	var to := String(lead["map_id"])
+	var to := String(to_go["map_id"])
 	if painting.holds(to):
-		var cell: Vector2i = lead["cell"]
+		var cell: Vector2i = to_go["cell"]
 		return cell + painting.at_of(to) if cell != Bearing.NOWHERE else cell
 	var ids: Array = painting.on_page().map(func(sheet: Dictionary) -> String: return sheet["id"])
 	# Another page: where the hero's way crosses it, if it does.

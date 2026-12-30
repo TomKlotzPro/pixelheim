@@ -70,6 +70,10 @@ func _open() -> void:
 	open_book("Stats", marks["title"])
 	# On the stat the weapon asks for, whatever the role (PIX-442).
 	selected = maxi(0, Skills.STATS.find(HeroRules.weapon_stat(GameState.pack, GameState.hero)))
+	# With a whole tree's points alone to spend, on the first seal they buy:
+	# the menu had said "+1" and the page "No points to spend".
+	if GameState.hero.stat_points == 0 and Skills.beyond_open(GameState.hero):
+		selected = Skills.STATS.size() + Skills.beyond_tracks().find_custom(func(track: Dictionary) -> bool: return Skills.can_buy_beyond(GameState.hero, track))
 	_portrait()
 	_star()
 	_card()
