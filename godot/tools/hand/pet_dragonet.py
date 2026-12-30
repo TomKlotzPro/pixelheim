@@ -38,7 +38,6 @@ SPIKE = Skin('oxblood', 1, (.0, .5), line=1)
 GOLD = Skin('amber', 2, (-.1, .3, .7), group='gold', line=1)
 BEHIND, BEFORE = -1e5, 500.  # where its wings are: painted flat, one behind all the rest of it, one before
 
-# HEADS
 # Its heads, going right: the skull and the upper jaw, then the lower one, shut, ajar and wide. A letter: 0-5 its hide, h-J a horn, e E its eye, b c the
 # plates under its jaw, t a tooth, r R its mouth, f-G the fire in it, q-s a bit of the shell.
 HEADS = (
@@ -184,7 +183,6 @@ JIi....iHi..............
 ................bbbbb.......'''}),
 )
 AT = ((4, 7), (5, 8), (6, 10), (7, 11), (9, 13))  # where the neck enters
-# END
 
 LIDS = (  # its eye, shut and half shut: where, and the letters
     {'shut': ((5, 5, '54'), (4, 6, 'k44k'), (4, 7, '3kk4')), 'half': ((5, 5, '54'), (4, 6, 'kkk'), (4, 7, 'ekk'))},
@@ -193,7 +191,7 @@ LIDS = (  # its eye, shut and half shut: where, and the letters
     {'shut': ((10, 8, '444'), (11, 9, 'k44k'), (12, 10, 'kk4')), 'half': ((10, 8, '444'), (11, 9, 'kkkk'), (12, 10, 'Eek'))},
     {'shut': ((12, 10, '4444'), (13, 11, 'k444k'), (14, 12, 'kkk4')), 'half': ((12, 10, '4444'), (13, 11, 'kkkkk'), (14, 12, 'EEek'))})
 KEY = {str(t): C('oxblood', t) for t in range(6)}
-KEY.update({'k': INK, 'n': C('oxblood', 0), 'e': (C('amber', 3), C('flame', 2)), 'E': (C('amber', 5), C('flame', 4)), 'a': C('slag', 2), 'b': C('slag', 3), 'c': C('slag', 4), 'd': C('slag', 5),
+KEY.update({'k': INK, 'n': C('oxblood', 0), 'e': (C('amber', 3), C('flame', 1)), 'E': (C('amber', 4), C('flame', 3)), 'a': C('slag', 2), 'b': C('slag', 3), 'c': C('slag', 4), 'd': C('slag', 5),
             'h': C('slag', 1), 'H': C('slag', 2), 'i': C('slag', 2), 'I': C('slag', 4), 'J': C('slag', 5), 't': C('ivory', 4), 'r': C('red', 0), 'R': C('red', 2),
             's': C('blackiron', 3), 'S': C('blackiron', 2), 'q': C('blackiron', 4), 'x': C('red', 0), **{ch: (C('flame', t), C('flame', t)) for ch, t in zip('fFgG', (1, 2, 3, 4))}})
 
@@ -371,6 +369,11 @@ def pose(age, act, i):
     if act == 'fallen':
         down = -(a.tall - a.belly[1] * .85)
         return dict(low=down, flat=1, feet=((10, 0), (7, 0), (3, 0), (3, 0)), coil=((10 * less, 0, 0), (24 * less, -3, 2), (36 * less, -6, 5)), wings=(None, between(TUCKED, LOW, .35)), tail=((4, 0), (10, 0))), 'half', 'shut'
+    if age > 2 and act in ('windup', 'attack'):  # it has learnt to stay up there (`wing`): it breathes from the air, on a beat of its wings
+        neck, tip, blaze, jaw, puff, held = {
+            'windup': (((-8, 3), .16, (20, 44), 'ajar', 1, (RISING, RISING)), ((-13, 6), .24, (30, 74), 'ajar', 2, (HIGH, HIGH))),
+            'attack': (((12, -11), -.04, (44, 120), 'wide', 0, (HIGH, WIDE)), ((14, -12), -.07, (44, 120), 'wide', 0, (AHEAD, LOW)), ((8, -7), 0, (60, 90), 'ajar', 0, (RISING, RISING)))}[act][i]
+        return dict(up=30 + 2 * i, pitch=tip, neck=neck, puff=puff, blaze=blaze, wings=held, feet=((-7, 8), (-11, 10), (-20, 9), (-17, 11)), tail=((0, 4), (0, 12 - 8 * i))), 'calm', jaw
     if act == 'windup':
         far, near = between(LOOSE, HIGH, .5 + .4 * i), between(LOOSE, HIGH, .4 + .4 * i)
         return dict(low=-3, pitch=.1 + .07 * i, fwd=-4 - 3 * i, neck=(-10 - 4 * i, 1 + 2 * i), puff=1 + i, blaze=((20, 44), (30, 74))[i], wings=(far, near), tail=((0, 0), (6 - 12 * i, 8)), feet=((3, 0), (3, 0), (0, 0), (0, 0))), 'calm', 'ajar'

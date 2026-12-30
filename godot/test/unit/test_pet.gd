@@ -116,7 +116,7 @@ func test_it_fights_as_its_age_says_and_never_worse_as_it_grows() -> void:
 		var was := {"health": 0.0, "blow": 0.0, "draws": 0}
 		for age in Pets.AGES:
 			var now := Pets.fights(row["id"], age)
-			assert_has(["guards", "pounces"], now["kind"], row["id"])
+			assert_has(["guards", "pounces", "afar"], now["kind"], row["id"])
 			assert_between(float(now["every"]), 1.0, 5.0, row["id"])
 			for figure: String in was:
 				assert_gte(float(now[figure]), float(was[figure]), "%s at %d: its %s" % [row["id"], age, figure])
@@ -223,7 +223,7 @@ func _foe(off := Vector2(20, 0), kind := "wolf") -> Enemy:
 
 func test_each_has_five_tricks_and_the_game_knows_every_one() -> void:
 	var known := FileAccess.get_file_as_string("res://scripts/pet.gd") + FileAccess.get_file_as_string("res://scripts/state/upkeep.gd")
-	for id: String in ["dog", "cat"]:
+	for id: String in ["dog", "cat", "dragonet"]:
 		assert_eq(Pets.tricks(id, Pets.AGES - 1).size(), Pets.AGES, id)
 		for age in Pets.AGES:
 			var trick: Dictionary = Pets.tricks(id, age)[-1]
@@ -305,6 +305,94 @@ func test_its_claws_leave_a_foe_bleeding_and_its_first_blow_counts_double() -> v
 		assert_gt(int(foe.ailments.effects[0]["power"]), 0)
 	assert_eq(took[0], took[1], "a cat of its third age")
 	assert_gt(took[2], took[3], "from the dark")
+
+
+## The dragonet of `age` on the way between the hero and the foe they fight, over
+## open ground.
+func _dragonet(age: int, foe_at := Vector2(16, 0)) -> Array:
+	var pet := _beside("dragonet", age)
+	_world.map = MapData.load_by_id("overworld")
+	_hero.global_position = Packs.middle(Vector2i(70, 40))
+	var foe := _foe(foe_at)
+	pet.global_position = _hero.global_position + foe_at / 2.0
+	pet.hero_fights(5, foe)
+	return [pet, foe]
+
+
+func test_from_afar_it_keeps_off_its_foe_and_out_of_the_heros_way() -> void:
+	for age: int in [0, 2, 4]:
+		for off: Vector2 in [Vector2(16, 0), Vector2(0, -20), Vector2(-90, 10)]:
+			var both := _dragonet(age, off)
+			var pet: Pet = both[0]
+			var foe: Enemy = both[1]
+			pet._next_blow = GameClock.played() + 100.0
+			for tick in 180:
+				pet._physics_process(TICK)
+			var said := "at %d, its foe %s off the hero" % [age, off]
+			assert_true(pet._well_placed(pet.global_position, foe.global_position), said)
+			assert_between(pet.global_position.distance_to(foe.global_position), Pet.STANDS.x, Pet.STANDS.y, said)
+			foe.remove_from_group("mobs")
+
+
+func test_its_breath_burns_the_first_on_its_line_then_everybody() -> void:
+	for age: int in [1, 2]:
+		var both := _dragonet(age, Vector2(48, 0))
+		var pet: Pet = both[0]
+		pet.global_position = _hero.global_position
+		var next := _foe(Vector2(68, 0))
+		var beside := _foe(Vector2(48, 40))
+		pet._breathe(both[1])
+		await wait_seconds(0.5)
+		assert_eq(both[1].ailments.kinds(), ["burn"] as Array[String])
+		assert_eq(next.ailments.kinds().size(), 1 if age == 2 else 0, "the one behind it, at %d" % age)
+		assert_eq(beside.ailments.kinds().size(), 0, "off its line")
+		for foe: Enemy in [both[1], next, beside]:
+			foe.remove_from_group("mobs")
+
+
+func test_in_a_fight_it_stays_in_the_air_where_no_blow_reaches_it() -> void:
+	var pet: Pet = _dragonet(3)[0]
+	var had := pet.hp
+	pet._physics_process(TICK)
+	assert_eq(pet.doing(), "fly")
+	assert_eq(pet.take_hit(5), 0)
+	assert_eq(pet.hp, had)
+	(_world.foes as SomeFoes).fighting = false
+	pet._physics_process(TICK)
+	assert_eq(pet.take_hit(5), 5, "on the ground again")
+
+
+func test_its_light_is_out_while_it_is_down() -> void:
+	assert_null(_beside("dragonet", 0)._glow, "not yet")
+	var pet := _beside("dragonet", 1)
+	assert_true(pet._glow.is_in_group("lights"))
+	pet.take_hit(pet.hp)
+	assert_true(pet._glow.get_meta("unlit"))
+	pet.get_up(1.0)
+	assert_false(pet._glow.get_meta("unlit"))
+
+
+func test_its_great_fire_is_for_three_about_the_hero_and_once_a_fight() -> void:
+	var both := _dragonet(4)
+	var pet: Pet = both[0]
+	var second := _foe(Vector2(-20, 0))
+	pet.global_position = both[1].global_position + Vector2(0, 48)
+	pet._keep_off(both[1], TICK)
+	assert_false(pet._heavy, "two of them")
+	var third := _foe(Vector2(0, 30))
+	pet._next_blow = 0.0
+	pet._keep_off(both[1], TICK)
+	assert_true(pet._heavy)
+	pet._bring_down(1.0)
+	await wait_seconds(0.4)
+	for foe: Enemy in [both[1], second, third]:
+		assert_eq(foe.ailments.kinds(), ["burn"] as Array[String])
+	pet._next_blow = 0.0
+	pet._keep_off(both[1], TICK)
+	assert_false(pet._heavy, "spent")
+	(_world.foes as SomeFoes).fighting = false
+	pet._physics_process(TICK)
+	assert_false(pet._spent, "and another for the next fight")
 
 
 func test_a_grown_cat_lends_a_life_a_day() -> void:

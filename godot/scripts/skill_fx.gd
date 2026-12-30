@@ -37,6 +37,7 @@ const ROLL := 220.0
 const ROLL_PAST := 20.0
 const ROLL_OPEN := 0.7
 const ROLL_PIECES := 11
+const RING_PIECES := 14
 ## The impact sits under the blow's flash, knockback and stop.
 const IMPACT_ALPHA := 0.8
 ## On the hero it is fainter still (PIX-497: with their own flash and blink
@@ -170,18 +171,30 @@ func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
 		far = maxf(far, from.distance_to(foe.global_position) + ROLL_PAST)
 		opens = maxf(opens, absf(ahead.angle_to(foe.global_position - from)) + 0.2)
 	for nth in ROLL_PIECES:
-		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (ROLL_PIECES - 1)))
-		var goes := 0.0
-		while goes < far and _open(from + along * (goes + 8.0)):
-			goes += 8.0
-		if goes < 16.0:
-			continue
-		var end := from + along * goes
-		var sprite := _take(strip, _frames(strip, true))
-		var frame := nth * 3 % sprite.sprite_frames.get_frame_count("default")
-		_flight(sprite, from + along * 8.0, null, end, goes / ROLL, land, _on(null, strip))
-		sprite.rotation = 0.0
-		sprite.frame = frame
+		_piece(nth, strip, land, from, ahead.rotated(lerpf(-opens, opens, float(nth) / (ROLL_PIECES - 1))), far)
+
+
+## The same wall opening all round `from`, `far` out: a dragon's great fire (Pet).
+func ring(strip: String, land: String, from: Vector2, far: float) -> void:
+	_note(strip)
+	if GameState.settings.reduce_motion:
+		return
+	for nth in RING_PIECES:
+		_piece(nth, strip, land, from, Vector2.from_angle(TAU * nth / RING_PIECES), far)
+
+
+## The `nth` piece of a wall, rolling `along` as far as the way is open.
+func _piece(nth: int, strip: String, land: String, from: Vector2, along: Vector2, far: float) -> void:
+	var goes := 0.0
+	while goes < far and _open(from + along * (goes + 8.0)):
+		goes += 8.0
+	if goes < 16.0:
+		return
+	var sprite := _take(strip, _frames(strip, true))
+	var frame := nth * 3 % sprite.sprite_frames.get_frame_count("default")
+	_flight(sprite, from + along * 8.0, null, from + along * goes, goes / ROLL, land, _on(null, strip))
+	sprite.rotation = 0.0
+	sprite.frame = frame
 
 
 ## Whether something can come down there: open ground, as far as is known.
