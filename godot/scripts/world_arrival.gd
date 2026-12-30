@@ -94,6 +94,26 @@ func look_ahead(cell: Vector2i) -> void:
 	_ahead.drawn_from = [_as_it_stands(), place.grid.hash()]
 
 
+## The hero's own map drawn again while they walk it, a little of each frame;
+## asked again once it is whole, it takes the old one's place with nothing of
+## it to see (Passage.UNSEEN): whoever asks sees to it that what changed is out
+## of sight. True once it has.
+func draw_again() -> bool:
+	if world.crossing.passing:
+		return false
+	if _ahead == null:
+		var place := world.load_map(world.map.id)
+		draw_ahead(place, world.player_cell, true)
+		_ahead.budget = MapAhead.WALKING_MS
+		_ahead.drawn_from = [_as_it_stands(), place.grid.hash()]
+	if _ahead.view.data.id != world.map.id or not drawn_ahead():
+		return false
+	# They have walked on since it was begun.
+	_ahead.view.arrival = world.player_cell
+	world.go(_ahead.view.data, world.player_cell, Passage.UNSEEN)
+	return true
+
+
 ## `place` as it was drawn ahead of the gate, if that is still how it stands
 ## (minutes can pass before the hero walks through); else `place` itself, to
 ## be drawn anew.

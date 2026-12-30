@@ -55,7 +55,7 @@ func _draw_first(arrival: Vector2i) -> void:
 
 
 ## One way to change place: the hero comes to `place` at `arrival` the way
-## `how` says (Passage: DOOR, DARK, CUT, SEAMLESS, REDRAW, GATE), and that
+## `how` says (Passage: DOOR, DARK, CUT, SEAMLESS, REDRAW, GATE, UNSEEN), and that
 ## way decides what arriving does (Passage.DOES) - so a map drawn again round
 ## the hero is no door. `place` is a map read as the town has grown
 ## (World.load_map); a hand-over's is the map drawn beside the hero's
@@ -76,7 +76,7 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 	# night sets its scene out as the town is come to, its foes with it
 	# (Stage.arrive, Night.arrive), and has no other way to put its fires
 	# and lanterns back: under one, the town drawn again is come to again.
-	if how == Passage.REDRAW and (world.map == null or place.id != world.map.id or GameState.progression.prologue != Prologue.DONE or world.night.running()):
+	if how in [Passage.REDRAW, Passage.UNSEEN] and (world.map == null or place.id != world.map.id or GameState.progression.prologue != Prologue.DONE or world.night.running()):
 		how = Passage.CUT
 	if how == Passage.GATE:
 		if walks_through():

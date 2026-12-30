@@ -18,6 +18,7 @@ const ROWS := {
 	Passage.SEAMLESS: "foes save name arrival",
 	Passage.REDRAW: "news fade",
 	Passage.GATE: "foes ailments save name arrival news",
+	Passage.UNSEEN: "",
 }
 const HERE := Vector2i(3, 3)
 const THERE := Vector2i(7, 5)
@@ -376,7 +377,7 @@ func _did(world: ModeWorld, went: Dictionary) -> Array:
 
 func _row(how: int, web: bool) -> Array:
 	var row: Array = []
-	for word: String in String(ROWS[how]).split(" "):
+	for word: String in String(ROWS[how]).split(" ", false):
 		# Only the web has music to hush (Sound.hushes_builds).
 		if web or word != "hush":
 			row.append(StringName(word))
@@ -384,7 +385,7 @@ func _row(how: int, web: bool) -> Array:
 
 
 func test_the_table_is_the_one_written_here() -> void:
-	assert_eq(Passage.DOES.size(), ROWS.size(), "six ways")
+	assert_eq(Passage.DOES.size(), ROWS.size(), "seven ways")
 	for how: int in ROWS:
 		assert_eq(Passage.DOES[how], _row(how, true), Passage.NAMES[how])
 		for effect: StringName in Passage.EFFECTS:
@@ -403,7 +404,7 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 			Sound.hushes_builds = web
 			_saves.clear()
 			var world := _world()
-			var redraw := how == Passage.REDRAW
+			var redraw := how in [Passage.REDRAW, Passage.UNSEEN]
 			var walked := how == Passage.GATE
 			var place := _map("overworld" if redraw else "town" if walked else "deepwood")
 			if how == Passage.SEAMLESS:
