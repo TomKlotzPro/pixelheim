@@ -2,11 +2,11 @@
 beasts.py on bones of its own: where the shoulders, the hips, the feet and the tail are is a pose, its faces are placed by hand.
 
 It is painted once, in three matters (hide, bars, pale fur), and each coat says what these are. `python pet_cat.py OUT.png [age ...]`: every frame, large."""
-from beasts import Stage
+from beasts import Stage, shrink
 from kit import *
 
 CELLS = (32, 48, 48, 72, 72)
-STRIDES = (4, 5, 4.5, 5, 6)
+STRIDES = (4.75, 5, 4.75, 5, 6)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
 COATS = ('grey', 'ginger', 'black')
 FLOOR = {32: 27, 48: 39, 72: 61}
 
@@ -17,7 +17,7 @@ FUR = {
              'eye': (C('leaf', 5), C('leaf', 5)), 'nose': C('madder', 2), 'ear': C('copper', 2), 'tip': BAR},
     'ginger': {HIDE: [('rust', 1), ('rust', 2), ('rust', 3), ('tile', 4), ('tile', 5), ('tile', 6)], BAR: [('rust', 0), ('rust', 1), ('rust', 2), ('hair', 1), ('rust', 3), ('tile', 4)], PALE: [('rust', 3), ('ivory', 1), ('ivory', 2), ('ivory', 3), ('ivory', 4), ('ivory', 4)],
                'eye': (C('flame', 3), C('flame', 3)), 'nose': C('madder', 2), 'ear': C('madder', 3), 'tip': PALE},
-    'black': {HIDE: [('jet', 0), ('jet', 0), ('jet', 1), ('jet', 2), ('jet', 3), ('jet', 4)], BAR: [('jet', 0), ('jet', 0), ('jet', 1), ('jet', 1), ('jet', 2), ('jet', 3)], PALE: [('jet', 0), ('jet', 1), ('jet', 2), ('jet', 3), ('jet', 3), ('jet', 4)],
+    'black': {HIDE: [('jet', 0), ('jet', 0), ('jet', 1), ('jet', 2), ('jet', 3), ('iron', 3)], BAR: [('jet', 0), ('jet', 0), ('jet', 1), ('jet', 1), ('jet', 2), ('jet', 3)], PALE: [('jet', 0), ('jet', 1), ('jet', 2), ('jet', 3), ('jet', 3), ('jet', 4)],
               'eye': (C('gilt', 3), C('flame', 3)), 'nose': C('jet', 0), 'ear': C('chest', 1), 'tip': HIDE},
 }
 
@@ -94,7 +94,7 @@ HEADS = (
 .44iq33qi32.
 .444yy4y322.
 ..44ynnyx2..
-...4xqyyxw..
+...4xvvyxw..
 ....xxxw....''', (4, 7)),
      'hiss': ('''
 ............
@@ -118,8 +118,8 @@ HEADS = (
 ..33d3d3d22.
 .333d3d3d222
 3333d3d3d222
-33333d3d3222
-33333d3d3222
+333333d33222
+333333d33222
 .3333333222.
 ..33333222..
 ...333222...''', (4, 7))},
@@ -130,8 +130,8 @@ HEADS = (
 ..4434d3d33222.
 .443d3d3d3d322.
 4433d33d33d3322
-443e3333333e322
-4443ee333ee3322
+444433333333322
+443eee333eee322
 4444iq333qi3322
 .44434444433322
 .5443344433332.
@@ -160,12 +160,12 @@ HEADS = (
      'back': ('''
 ..22.......22..
 .2442.....2442.
-.24233d3d322422
-..333d3d3d3222.
-.333d3d3d3d3222
-3333d3d3d3d3222
-33333d33d3d3222
-33333d33d333222
+.242333d3322422
+..33d33d33d222.
+.333d33d33d3222
+3333d33d33d3222
+3333d33d33d3222
+3333333d3333222
 333333333333222
 .3333333333222.
 .3333333333222.
@@ -182,9 +182,9 @@ HEADS = (
 ...4434d3d43322....
 ..44d34d3d43d322...
 ..44d33333333d3222.
-.44ye333333333ey22.
-.44yeee33333eeey32.
-.w5yyiqy333yqiyy2w.
+.444y333333333y222.
+.44eee333333eee232.
+.w5yiiqy333yqiiy2w.
 w5w4byy34443yyb3vwv
 w5yw4b334443bb3vwv.
 w5yyw4yynnnyy3vwwv.
@@ -225,15 +225,15 @@ w5yy4yykkkkkyy3vwv.
 ..KK.........KK....
 ...3.........2.....
 ...33.......22.....
-...34233d3d32422...
-...34233d3d32422...
-...3333d3d3d32222..
-..333d3d3d3d32222..
-..333d3d33d3d3222..
-.3333d33333d33222..
-.3333d33333333322..
+...342333d332422...
+...342333d332422...
+...333d33d33d2222..
+..3333d33d33d2222..
+..3333d33d33d3222..
+.33333d33d33d3222..
+.33333333d3333322..
 .w33333333333322v..
-w5w3b33333333b2vwv.
+w5w3333333333322wv.
 w5yw33333333322wwv.
 w5yyw333333332wwwv.
 .w5yyw33333322wwv..
@@ -242,6 +242,9 @@ w5yyw333333332wwwv.
 ....w..122221.v....
 .......gGGGGg......''', (7, 14))},
 )
+
+# The lynx's spots: across, down, and which end of each hangs lower.
+SPOTS = ((-5, -2, 0), (-1, -3, 1), (3, -2, 0), (7, -3, 1), (11, -2, 1), (15, -3, 0), (-3, 1, 1), (1, 1, 0), (5, 1, 1), (9, 2, 0), (13, 1, 0), (-5, 4, 0), (-1, 5, 1), (3, 5, 0), (7, 5, 1), (-3, 8, 0), (1, 9, 1))
 
 # How each is built, in pixels: across from the middle, up from the ground.
 AGES = (
@@ -279,13 +282,13 @@ def letters(coat, shut):
 class Cat:
     """One frame of one age: a stage, its build, and the way it goes."""
 
-    def __init__(self, age, row, coat, dx=0., up=0.):
-        self.k, self.row, self.coat, self.dx, self.up = AGES[age], row, coat, dx, up
+    def __init__(self, age, row, coat, up=0.):
+        self.k, self.row, self.coat, self.up = AGES[age], row, coat, up
         self.heads, self.age = HEADS[age], age
         self.s = Stage(CELLS[age], FLOOR[CELLS[age]])
 
     def X(self, x):
-        return self.s.mid + x + self.dx
+        return self.s.mid + x
 
     def Y(self, y):
         return self.s.floor - y - self.up
@@ -345,11 +348,9 @@ class Cat:
             self.pale(end)
         return m
 
-    def head(self, at, face, shut, turned=False):
-        rows, (ax, ay) = self.heads['back' if self.row and face != 'side' else face]
+    def head(self, at, face, shut):
+        rows, (ax, ay) = self.heads['back' if self.row else face]
         rows = [r for r in rows.split('\n') if r]
-        if turned:
-            rows, ax = [r[::-1] for r in rows], len(rows[0]) - 1 - ax
         self.s.map(self.X(at[0]) - ax, self.Y(at[1]) - ay, rows, letters(self.coat, shut), 1)
 
     def trunk(self, hip, sho, arch, blade):
@@ -359,9 +360,18 @@ class Cat:
         self.form(m)
         return m
 
+    def spots(self, m, at):
+        """A lynx has them instead: scattered, no two in line, none on its edge. `at`: what they move with."""
+        x, y = round(self.X(at[0])), round(self.Y(at[1]))
+        m = shrink(m)
+        for dx, dy, long in SPOTS:
+            self.barred(m & (np.abs(self.s.x - x - dx - .5) < 1) & (self.s.y == y + dy) | m & (self.s.x == x + dx + long) & (self.s.y == y + dy + 1))
+
     def stripes(self, m, hip, sho, n):
         """Down its side from the spine and a little back, long and short by turns."""
         (hx, hy), (sx, sy), (rh, _, rc) = hip, sho, self.k['round']
+        if self.age == 4:
+            return self.spots(m, hip)
         for i in range(n):
             a = (i + .5) / n
             x, y, r = hx + (sx - hx) * a, hy + (sy - hy) * a, rh + (rc - rh) * a
@@ -372,9 +382,11 @@ class Cat:
     def done(self):
         s, c, f = self.s, self.s.c, FUR[self.coat]
         s.c.c = np.where(c.a & ~s.hand & (c.glow < 0), tidy(c.c, c.a & ~s.hand & (c.glow < 0)), c.c)
-        if self.coat == 'black':  # the light it has is a line along the top of it
-            edge = c.a & ~move(c.a, 0, 1) & (c.c // 8 == RAMP[HIDE])
-            c.c = np.where(edge, C(HIDE, 5), c.c)
+        if self.coat == 'black':  # the light it has is a line along the top of it, a dimmer one down its left: over its bars too, and never a lone fleck
+            hide = c.a & np.isin(c.c // 8, (RAMP[HIDE], RAMP[BAR]))
+            for way, light in (((1, 0), C(PALE, 5)), ((0, 1), C(HIDE, 5))):
+                edge = hide & ~move(c.a, *way)
+                c.c = np.where(edge & (sum(move(edge, i, j).astype(int) for i in range(-2, 3) for j in range(-2, 3)) > 3), light, c.c)
         tufts = c.c == TUFT
         c.c[tufts] = -1
         was = c.c.copy()
@@ -387,9 +399,9 @@ class Cat:
         return c
 
 
-def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, face='calm', shut=False, arch=0., blade=0., dx=0., up=0., turned=False):
+def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, face='calm', shut=False, arch=0., blade=0., up=0.):
     """On its four legs. `feet`: near fore, far fore, near hind, far hind, each (across, up)."""
-    c = Cat(age, row, coat, dx, up)
+    c = Cat(age, row, coat, up)
     k = c.k
     hip, sho, head, tail = hip or k['hip'], sho or k['sho'], head or k['head'], tail or k['tail']
     z, deep, (rh, rw, rc) = k['z'], k['deep'], k['round']
@@ -408,7 +420,9 @@ def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, f
 
     def haunch():
         m = lay(False, False)
-        if k['bars'] > 3:  # and round its thigh
+        if age == 4:
+            c.spots(m, (hip[0] + 1, hip[1] - 1))
+        elif k['bars'] > 3:  # and round its thigh
             for up in (.45, -.35, -1.1):
                 x, y = hip[0] - rh * .9, hip[1] + rh * up
                 c.barred(m & c.path((x - 1, y - .4, .6), (x + rh * (.9 if up else .6), y + .5, .5)))
@@ -433,13 +447,13 @@ def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, f
             c.pale(m & (c.s.x > c.X((sho[0] + head[0]) / 2 + .6 * z)))
 
     if row:
-        neck(); c.head(head, face, shut, turned); lay(True, True); lay(True, False); lay(False, True); trunk(); haunch(); c.tail(tail)
+        neck(); c.head(head, face, shut); lay(True, True); lay(True, False); lay(False, True); trunk(); haunch(); c.tail(tail)
     else:
-        c.tail(tail); lay(False, True); lay(True, True); trunk(); haunch(); lay(True, False); neck(); c.head(head, face, shut, turned)
+        c.tail(tail); lay(False, True); lay(True, True); trunk(); haunch(); lay(True, False); neck(); c.head(head, face, shut)
     return c.done()
 
 
-def low(age, row, coat, i, head=None, face='calm', shut=False, tail=None, stretch=0.):
+def low(age, row, coat, i, head=None, shut=False, tail=None, stretch=0.):
     """Down on its belly, its fore paws before it: a great one at rest, and any of them that has had enough."""
     c = Cat(age, row, coat)
     k = c.k
@@ -453,7 +467,7 @@ def low(age, row, coat, i, head=None, face='calm', shut=False, tail=None, stretc
     e = k['leg'][2] + .2
 
     def arm(far):
-        x, y = sho[0] + far * 2 * z, far * .9 * z
+        x, y = sho[0] + far * (2 - 1.4 * stretch) * z, far * .9 * z
         m = c.path((x, rc * .7 + y, k['leg'][0] * 1.1), (x + 1.5 * z, e * .7 + y, e), (x + (5 + stretch) * z, e * .5 + y, e)) & (c.s.y <= c.Y(y) + .3)
         c.form(m, (3, 2, 1, 1) if far else (4, 3, 2, 1), (.14, .6, .86))
         c.pale(m & (c.s.x > c.X(x + (3.6 + stretch) * z)))
@@ -468,15 +482,18 @@ def low(age, row, coat, i, head=None, face='calm', shut=False, tail=None, stretc
         x = hip[0] + rh * .6
         c.pale(c.form(c.path((x, .5, e), (x + rh * 1.5 + k['paw'], .5, e)), (4, 3, 2, 2)))
         m = c.form(c.s.blob(c.X(x), c.Y(rh * .85), rh * 1.12, rh), (4, 3, 2, 1), (.2, .6, .88))
-        c.stripes(m, (hip[0], rh * .9), (sho[0], rh * .9), k['bars'])
+        if age == 4:
+            c.spots(m, (hip[0] + 1, hip[1] - 1))
+        for up in (.7, 1.3) if 2 < k['bars'] and age < 4 else ():
+            c.barred(m & c.path((x - rh * 1.1, rh * up, .5), (x + rh * .1, rh * up + .3, .4)))
 
     def neck():
         c.form(c.path((sho[0], sho[1] + .5, k['neck'][0]), (head[0], head[1], k['neck'][1])), (3, 3, 2, 1), (.2, .6, .88), 0)
 
     if row:
-        neck(); c.head(head, face, shut); arm(1); arm(0); trunk(); haunch(); c.tail(tail)
+        neck(); c.head(head, 'calm', shut); arm(1); arm(0); trunk(); haunch(); c.tail(tail)
     else:
-        c.tail(tail); arm(1); trunk(); haunch(); arm(0); neck(); c.head(head, face, shut)
+        c.tail(tail); arm(1); trunk(); haunch(); arm(0); neck(); c.head(head, 'calm', shut)
     return c.done()
 
 
@@ -524,7 +541,9 @@ def sit(age, row, coat, i):
         c.form(m)
         if not row:
             c.pale(m & (c.s.x > c.X(sho[0] + rc * .1 + .3 * z)) & (c.s.y < c.Y(sho[1] * .45)))
-        for j in range(k['bars'] - 1):  # its bars go down across its back
+        if age == 4:
+            c.spots(m, hip)
+        for j in range(k['bars'] - 1) if age < 4 else ():  # its bars go down across its back
             a = (j + .7) / k['bars']
             x, y = hip[0] + (sho[0] - hip[0]) * a, hip[1] + (sho[1] - hip[1]) * a
             c.barred(m & c.path((x - rh * 1.2, y + 1.2 * z, .55), (x - .2 * z, y + (.2 if j % 2 else .6) * z, .4)))
@@ -533,7 +552,9 @@ def sit(age, row, coat, i):
         x = hip[0] + rh * .55
         c.pale(c.form(c.path((x + .5, .5, e), (x + rh * 1.1 + k['paw'] + .4 * z, .5, e)), (4, 3, 2, 2)))
         m = c.form(c.s.blob(c.X(x), c.Y(rh * .92), rh * 1.12, rh * 1.08), (4, 3, 2, 1), (.2, .6, .88))
-        if k['bars'] > 2:
+        if age == 4:
+            c.spots(m, (hip[0] + 1, hip[1] - 1))
+        elif k['bars'] > 2:
             for up in (.7, 1.3):
                 c.barred(m & c.path((x - rh * 1.1, rh * up, .5), (x + rh * .1, rh * up + .3, .4)))
 
@@ -568,21 +589,24 @@ def curled(age, row, coat, i):
 
     def body():
         c.form(side, (4, 3, 2, 1), (.16, .56, .84))
-        for j in range(k['bars']):
+        if age == 4:
+            c.spots(side, (-w * .3, rh * 1.2 + i * .7))
+        for j in range(k['bars']) if age < 4 else ():
             x = -w * .9 + 1.7 * w * (j + .5) / k['bars']
             top = h - .4 - ((x / (w + rh)) ** 2) * h * .5
             c.barred(side & c.path((x - .3, top, .6), (x - 1.4 * z, top - rh * (.9 if j % 2 else .6), .45)))
         m = c.form(c.s.blob(c.X(-w * .82), c.Y(rh * .8), rh * 1.1, rh * .92), (4, 3, 2, 1), (.2, .6, .88))
-        if k['bars'] > 2:
+        if 2 < k['bars'] and age < 4:
             c.barred(m & c.path((-w * .82 - rh, rh * 1.2, .5), (-w * .82, rh * 1.3, .4)))
 
-    if row:
+    if row:  # its tail goes round on the far side
         c.head((w * .62, h - ay * .1 - .6), 'calm', True)
+        c.tail(ring, (3, 2, 2, 1))
         body()
     else:
         body()
         c.head((w * .62 + ax - 4, high - 1 - ay + (0 if age < 3 else -.4)), 'calm', True)
-    c.tail(ring, (3, 2, 2, 1))
+        c.tail(ring, (3, 2, 2, 1))
     return c.done()
 
 
