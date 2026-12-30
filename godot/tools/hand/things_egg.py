@@ -16,8 +16,8 @@ def shape(c, cx, foot):
 
 
 def shell(c, cx, foot, beat, within=True, heart=7.5):
-    """Its scales, each row laid over the one below it and turned a little further round, and the fire where two of them meet:
-    amber behind the one at its heart, out before the edge. By day as by night: the light is its own."""
+    """Its scales, each row laid over the one below it and turned a little further round, and the fire under their tips, never the
+    whole way round one (a net of it, painted on): amber at its heart, out before the edge. By day as by night: the light is its own."""
     yy, xx = np.mgrid[0:c.h, 0:c.w]
     m, wide = shape(c, cx, foot)
     c.fill(m & within, SHELL, 1)
@@ -34,7 +34,7 @@ def shell(c, cx, foot, beat, within=True, heart=7.5):
             c.fill(p & within, SHELL, t)
             c.fill(p & within & ~move(p, 1, 0) & (up < .8), SHELL, t + 1)
             c.fill(p & within & ~move(p, -1, 0) & (up < .8), SHELL, t - 1)
-            gap = (gap & ~p) | (grow(p) & ~p & m & (up < .72))
+            gap = (gap & ~p) | (grow(p) & ~p & m & (up < .3))
     heat = 1.5 + beat - np.hypot((xx - cx + 1.6) / 3.4, (yy - (foot - heart)) / 4.2)
     alight(c, gap & within, np.select([heat > 2.1, heat > 1.3, heat > .5, heat > -.2], [3, 2, 1, 0], -1))
     return m

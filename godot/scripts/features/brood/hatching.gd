@@ -3,7 +3,7 @@ extends Node2D
 ## areas: rooms story +town_house*
 ## The egg's last morning (Brood), before the great hearth: three knocks from
 ## the inside, the shell gives, and a small dragonet climbs out of the ash,
-## jumps down and sneezes a spark. The hero gives it a name (EggName), and it
+## jumps down and sneezes a spark. The hero gives it a name (EggNameScreen), and it
 ## is theirs.
 
 const KNOCKS_S := 2.6
@@ -142,7 +142,7 @@ func ask() -> void:
 	if _born == null:
 		climb_out()
 	_now.custom_step(60.0)
-	var page := EggName.new()
+	var page := EggNameScreen.new()
 	page.on_named = func(called: String) -> void:
 		Brood.hatch(GameState.settlement, called)
 		GameState.save_now()

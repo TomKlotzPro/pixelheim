@@ -1,4 +1,4 @@
-class_name EggName
+class_name EggNameScreen
 extends Screen
 ## areas: rooms +town_house*
 ## One line to write the dragonet's name on, under the hatching it waits at.

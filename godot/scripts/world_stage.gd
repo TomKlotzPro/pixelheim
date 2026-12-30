@@ -483,8 +483,10 @@ func play_reveals() -> void:
 			"standing":
 				stops.append(Standing.stop(int(key)))
 			"crown":
-				stops.append_array(Crowning.stops(GameState, CrownScene.new(world)))
-				stops.append_array(Brood.stops(GameState, EggScene.new(world)))
+				var crown := CrownScene.new(world)
+				var egg := EggScene.new(world)
+				egg.after = crown.settle
+				stops.append_array(Crowning.stops(GameState, crown) + Brood.stops(GameState, egg))
 			"egg":
 				stops.append_array(Brood.stops(GameState, EggScene.new(world, true), true))
 			"country":

@@ -43,9 +43,12 @@ var world: World
 ## Where the hero stands (map pixels).
 var hero: Vector2
 var by_dragon := false
+## What must be over before any of it (the crown on their head).
+var after := Callable()
 var _place: Dictionary
 var _left: Array[Node] = []
 var _egg: Node2D
+var _shadow: AnimatedSprite2D
 var _dragon: AnimatedSprite2D
 var _miners: Array[AnimatedSprite2D] = []
 var _cart: Sprite2D
@@ -92,27 +95,28 @@ func pass_over() -> void:
 		_now.tween_interval(seconds(0.4))
 		_now.tween_callback(_look.bind(_at("cart") + Vector2(120, 0)))
 		return
-	var shadow := AnimatedSprite2D.new()
-	shadow.sprite_frames = Figures.frames(Remembers.FREED)
-	shadow.play(Figures.pick(shadow.sprite_frames, "fly", "left"))
-	shadow.modulate = Color(0, 0, 0, 0.5)
-	shadow.scale = Vector2.ONE * 1.5
-	shadow.z_index = 40
-	_stand(shadow, view())
+	_shadow = AnimatedSprite2D.new()
+	_shadow.sprite_frames = Figures.frames(Remembers.FREED)
+	_shadow.play(Figures.pick(_shadow.sprite_frames, "fly", "left"))
+	_shadow.modulate = Color(0, 0, 0, 0.5)
+	_shadow.scale = Vector2.ONE * 1.5
+	_shadow.z_index = 40
+	_stand(_shadow, view())
 	Sound.play("distant_roar")
 	if GameState.settings.reduce_motion:
-		_look(shadow.position)
+		_look(_shadow.position)
 		return
 	_now.tween_method(func(way: float) -> void:
-		shadow.position = view() + Vector2(lerpf(330, -330, way), lerpf(-70, 40, way))
-		_look(shadow.position), 0.0, 1.0, PASSES_S)
-	_now.tween_callback(shadow.hide)
+		_shadow.position = view() + Vector2(lerpf(330, -330, way), lerpf(-70, 40, way))
+		_look(_shadow.position), 0.0, 1.0, PASSES_S)
 
 
 # ---- 2. It comes -------------------------------------------------------------------
 
 func bring() -> void:
 	_begin()
+	if _shadow != null:
+		_shadow.hide()
 	if by_dragon:
 		_come_down()
 	else:
@@ -239,6 +243,8 @@ func take_up() -> void:
 
 ## Whatever was playing at its end, and room for what plays now.
 func _begin() -> void:
+	if after.is_valid():
+		after.call()
 	if _now != null and _now.is_valid():
 		_now.custom_step(60.0)
 	_now = create_tween()

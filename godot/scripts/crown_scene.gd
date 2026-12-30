@@ -50,6 +50,8 @@ func _init(of: World) -> void:
 func _ready() -> void:
 	var carpet := WorldArt.sprite("furniture", "rug_royal")
 	carpet.position = MapView.center(HERO + Vector2i(0, 3)) + Vector2(0, MapView.TILE / 2.0)
+	# In the evening the egg brought next (EggScene) shines on it.
+	Relief.dress(carpet, false)
 	world.view.ground.add_child(carpet)
 	_left.append(carpet)
 	# Before whoever carries it, and behind nobody else.
@@ -79,6 +81,13 @@ func put_on() -> void:
 			var thrown := create_tween().set_loops(THROWN)
 			thrown.tween_callback(_throw)
 			thrown.tween_interval(0.45))
+
+
+## On their head at once: somebody hurries on to what comes after it.
+func settle() -> void:
+	if owed.is_valid():
+		_crown.hide()
+		_landed()
 
 
 ## Confetti by the basketful, the width of the square.
