@@ -1,5 +1,5 @@
 {
-  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays, 'skills' what one skill has of its own over its theme's ('' for none). What reaches the foe is one of three: 'fly' a bolt from the hero to them, 'fall' something that comes down on them from the sky ('many' of it, the others round them, each with a landing of its own, 'land'), 'wave' a wall that rolls out over the ground from the hero (its end: 'land'). 'round' opens round the hero as they cast; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes. A skill that reaches from afar (combat.json's reach 'ranged') has one of the three, unless its hit comes from the sky or the ground; one up close has none. 'swings' are the weapons' own shots and 'lands' what one bursts into, in place of 'impact', which every other landed blow plays, or 'great_impact': a crit's, a finisher's and the one that fells.",
+  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays, 'skills' what one skill has of its own over its theme's ('' for none). What reaches the foe is one of three: 'fly' a bolt from the hero to them, 'fall' something that comes down on them from the sky ('many' of it, the others round them, each with a landing of its own, 'land'), 'wave' a wall that rolls out over the ground from the hero (its end: 'land'). 'arc' is laid from the hero to the foe and from each to the next, for a chain that leaps. 'field' comes up here and there on the ground a field strikes, each second, or once over all a great storm reaches. 'round' opens round the hero as they cast; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes. A skill that reaches from afar (combat.json's reach 'ranged') has one of the three, unless its hit comes from the sky or the ground; one up close has none. 'swings' are the weapons' own shots and 'lands' what one bursts into, in place of 'impact', which every other landed blow plays, or 'great_impact': a crit's, a finisher's and the one that fells.",
   "of": {
     "Power Strike": "Melee",
     "Shield Slam": "Melee",
@@ -150,8 +150,8 @@
     "Flash Step": {"round": "flash_step", "hit": "spark_star"},
     "Storm Shield": {"self": "storm_shield", "stays": "shield_arcs"},
     "Jolt": {"self": "jolt", "stays": "heel_sparks"},
-    "Stormlash": {"arc": "storm_arc", "hit": "storm_lash", "shake": 2},
-    "Heavenfall": {"round": "sky_opens", "hit": "heaven_bolt", "field": "sky_bolt", "shake": 3},
+    "Stormlash": {"arc": "storm_arc", "hit": "storm_lash", "light": "b48cff", "shake": 2},
+    "Heavenfall": {"round": "sky_opens", "hit": "heaven_bolt", "field": "sky_bolt", "light": "b48cff", "shake": 3},
     "Bramble": {"hit": "bramble"},
     "Roots": {"hit": "root_grasp"},
     "Swarm": {"fly": "wasps", "hit": "stung", "stands": "swarm", "light": "f5cd4e"},

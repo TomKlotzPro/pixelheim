@@ -44,6 +44,8 @@ const FIELD_STRIPS := 6
 ## many come up over all it reaches, and in how long, the nearest first.
 const SOWN := 14
 const SOWING := 0.45
+## How much is left of a bolt from the sky with "Flashes" off.
+const DIMMED := 0.35
 const FIELD_ALPHA := 0.7
 ## The impact sits under the blow's flash, knockback and stop.
 const IMPACT_ALPHA := 0.8
@@ -307,7 +309,7 @@ func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0, way := Ve
 		sprite.set_meta("strip", strip)
 		at = on.global_position
 	sprite.position = (at + _on(on, strip)).round()
-	sprite.modulate.a = alpha
+	sprite.modulate.a = alpha * (DIMMED if ItemIcons.spell(strip).has("flash") and not GameState.settings.flashes else 1.0)
 	_turn(sprite, String(ItemIcons.spell(strip).get("way", "")), way)
 	sprite.play()
 	return sprite

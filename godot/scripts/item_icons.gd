@@ -88,9 +88,11 @@ static func _look() -> Dictionary:
 ## strips, its own over them, each a strip's name or "" - "fly" (a bolt from
 ## the hero to the foe), "fall" (what comes down on them from the sky, "many"
 ## of it, the others landing round them with their "land"), "wave" (what rolls
-## out over the ground, and its end, "land"), "round" (what opens round the
-## hero as they cast), "hit" (what lands on the foe), "field" (what comes up on
-## the ground of one that goes on striking there), "self" (what rises round
+## out over the ground, and its end, "land"), "arc" (what is laid from the hero
+## to the foe and on to the next, for a chain: SkillArc), "round" (what opens
+## round the hero as they cast), "hit" (what lands on the foe), "field" (what
+## comes up on the ground of one that goes on striking there, or all over what
+## a great storm reaches, once), "self" (what rises round
 ## the hero for a heal, a ward or a boon), and for as long as what it leaves
 ## runs (SkillStay) "stays" (what goes on round them) and "stands" (what is
 ## planted where it was cast) - and "light", the colour the ground is lit where they

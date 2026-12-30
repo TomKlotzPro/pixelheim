@@ -158,6 +158,17 @@ func test_a_great_storm_sows_the_ground() -> void:
 		assert_almost_eq(waits[2] - waits[0], SkillFx.SOWING * 2.0 / 3.0, 0.0001, "%s: its foes one after the other" % storm)
 
 
+## With "Flashes" off the bolts from the sky are dimmed, and nothing else is.
+func test_bolts_are_dimmed_without_flashes() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	var was: bool = GameState.settings.flashes
+	GameState.settings.flashes = false
+	for one: Array in [["heaven_bolt", SkillFx.DIMMED], ["forest_spire", 1.0]]:
+		assert_almost_eq(fx.play(one[0], foe).modulate.a, float(one[1]), 0.01, one[0])
+	GameState.settings.flashes = was
+
+
 ## What falls on a foe gone before it lands still lands, where they stood.
 func test_a_rock_falls_where_its_foe_stood() -> void:
 	var fx: SkillFx = add_child_autofree(SkillFx.new())

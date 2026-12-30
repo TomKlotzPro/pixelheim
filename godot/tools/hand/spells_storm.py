@@ -382,7 +382,7 @@ def sky_opens(cel, i, t):
 
 
 SPELLS = {
-    'sky_bolt': strip(40, 100, 8, sky_bolt, fps=20, glow=False, at=[20, 76], ground=14, strikes=1),
+    'sky_bolt': strip(40, 100, 8, sky_bolt, fps=20, glow=False, at=[20, 76], ground=14, strikes=1, flash=1),
     'spark_star': strip(40, 40, 8, spark_star, fps=20, glow=False, at=[20, 20]),
     'storm_arc': strip(64, 24, 6, storm_arc, fps=20, glow=False, at=[0, 12]),
     'storm_cloud': strip(64, 60, 12, storm_cloud, fps=10, loop=True, glow=False, at=[32, 52]),
@@ -391,7 +391,7 @@ SPELLS = {
     'shield_arcs': strip(56, 58, 10, shield_arcs, fps=12, loop=True, glow=False, at=[28, 39], ground=11),
     'jolt': strip(60, 96, 12, jolt, fps=16, glow=False, at=[30, 70], ground=11),
     'heel_sparks': strip(36, 20, 8, heel_sparks, fps=12, loop=True, glow=False, at=[17, 3], ground=11),
-    'storm_lash': strip(66, 122, 11, storm_lash, fps=18, glow=False, at=[32, 98], ground=14, strikes=1),
-    'heaven_bolt': strip(96, 144, 10, heaven_bolt, fps=16, glow=False, at=[48, 113], ground=14, strikes=2),
+    'storm_lash': strip(66, 122, 11, storm_lash, fps=18, glow=False, at=[32, 98], ground=14, strikes=1, flash=1),
+    'heaven_bolt': strip(96, 144, 10, heaven_bolt, fps=16, glow=False, at=[48, 113], ground=14, strikes=2, flash=1),
     'sky_opens': strip(56, 142, 6, sky_opens, fps=20, glow=False, at=[28, 116], ground=14, strikes=3),
 }
