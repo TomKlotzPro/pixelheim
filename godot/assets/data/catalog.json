@@ -2376,7 +2376,7 @@
       "damage": 14,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [0.94, 0.94, 1]
+      "tint": [0.94, 0.94, 1.0]
     },
     "long_lancet": {
       "name": "Long Lancet",
@@ -2388,7 +2388,7 @@
       "damage": 15,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [0.86, 0.95, 1]
+      "tint": [0.86, 0.95, 1.0]
     },
     "bell_clapper": {
       "name": "Bell Clapper",
@@ -2400,7 +2400,7 @@
       "damage": 17,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [0.88, 0.7, 0.42]
+      "tint": [0.9, 0.67, 0.44]
     },
     "last_word": {
       "name": "Last Word",
@@ -2424,7 +2424,7 @@
       "damage": 15,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [0.62, 0.76, 1]
+      "tint": [0.62, 0.76, 1.0]
     },
     "borrowed_scythe": {
       "name": "Borrowed Scythe",
@@ -2448,7 +2448,7 @@
       "damage": 22,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [0.96, 0.86, 1]
+      "tint": [0.96, 0.86, 1.0]
     },
     "hildas_long_evening": {
       "name": "Hilda's Long Evening",
@@ -2484,7 +2484,7 @@
       "damage": 23,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [1, 0.93, 0.72]
+      "tint": [1.0, 0.97, 0.86]
     },
     "morning_star": {
       "name": "Morning Star",
@@ -2496,7 +2496,7 @@
       "damage": 23,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [1, 0.84, 0.44]
+      "tint": [1.0, 0.8, 0.42]
     },
     "late_harvest": {
       "name": "Late Harvest",

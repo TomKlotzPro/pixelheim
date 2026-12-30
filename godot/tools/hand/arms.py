@@ -407,9 +407,9 @@ SHIELDS = {
         'side': ['lsss', 'lRrd', 'lrrd', 'lrxd', 'lggd', 'lsmd', 'lsmd', 'ssmd', 'ssmd', 'ssmd', '.smd', '.smd', '.sdd', '..d.'],
         'back': ['122222221', '123333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '1ggggggg1', '123333321', '.1233321.', '.1233321.', '..12321..', '...121...', '....1....']},
     'tome': {  # held open: two pages, what is written on them, the boards under them and a red ribbon
-        'front': ['..ppp.ppp..', 'mpPPPHPPPPd', 'mpHhPHPHhPd', 'mpPPPHPPPPd', 'mpHHhHPhHPd', 'mPPPPHPPPPd', 'mhHHhHhHHhd', 'mmmddDdmddd', '.dd..r..dd.', '.....x.....'],
-        'side': ['.ppp.', 'mPPPp', 'mPHhP', 'mPPPP', 'mPhHP', 'mPPPP', 'mhHhh', 'mmddd', '..r..', '..x..'],
-        'back': ['.pppp.pppp.', 'mmmmmDmmddd', 'mssmmDmmmdd', 'msmmmDmmmdd', 'msmmmDmmmdd', 'mmmmmDmmddd', 'mmmmdDmdddd', '.ddd...ddd.']},
+        'front': ['..ppp.ppp..', 'mpPPPhPPPPd', 'mPPPPHPPPPd', 'mPhhPHPhhhd', 'mPPPPHPPPPd', 'mPhhhHPhhPd', 'mPPPPHPPPPd', 'mhHHhHhHHhd', 'mmmddDdmddd', '.dd..r..dd.', '.....x.....'],
+        'side': ['.ppp.', 'mPPPp', 'mPPPP', 'mPhhP', 'mPPPP', 'mPhhP', 'mPPPP', 'mhHhh', 'mmddd', '..r..', '..x..'],
+        'back': ['.pppp.pppp.', 'mmmmmDmmddd', 'mssmmDmmmdd', 'msmmmDmmmdd', 'msmmmDmmmdd', 'msmmmDmmmdd', 'mmmmmDmmddd', 'mmmmdDmdddd', '.ddd...ddd.']},
     'mantle': {  # moss and scale, thrown over the arm
         'front': ['..uUuUu..', '.uUvuUvu.', 'lUvsUvsmv', 'lssmsmmmd', 'lsmdsmmdd', 'lsmssmdsd', 'lsmdsmmdd', 'ssmssmdsD', 'smmdmmddD', 'smdDmmdD.', 'sm.Dmd.D.', '.d..d....'],
         'side': ['.uUu..', 'uUvUu.', 'lUsvsv', 'lsmsmd', 'lsdsmd', 'lsmdmd', 'smmdmd', 'smdsmD', 'smdDmD', 'sm.DdD', '.d..D.'],
@@ -424,7 +424,7 @@ SHIELDS = {
 HALF = {
     'round': ['..lssm..', '.l1431d.', 'l314312d', 'l431432d', 'l43lsm2d', 's43smd2d', 's33mdD2d', 's331432d', 'm313122d', '.m1321d.', '..mddD..'],
     'heater': ['lssssss', 'lRrrrrd', 'lRrrrxd', 'lrrrxxd', 'lGgggnd', 'lsmmmmd', 'lsmmmdd', 'ssmmmdd', 'ssmmmdd', '.smmmd.', '.ssmdd.', '..smd..', '..sdd..', '...d...'],
-    'tome': ['..pp.pp.', 'mpPPHPPd', 'mpHhHhHd', 'mpPPHPPd', 'mpHHHhHd', 'mPPPHPPd', 'mhHhHHhd', 'mmmdDddd', '.dd.r.d.', '....x...'],
+    'tome': ['..pp.pp.', 'mpPPhPPd', 'mPPPHPPd', 'mPhhHhhd', 'mPPPHPPd', 'mPhhHhPd', 'mPPPHPPd', 'mhHhHHhd', 'mmmdDddd', '.dd.r.d.', '....x...'],
     'buckler': ['..lss.', '.lsmmd', 'lsmmmd', 'ssmrxd', 'ssmxxd', 'smmmdd', '.smmd.', '..ddD.'],
     'kite': ['lssssd', 'lsmmmd', 'ssmmmd', 'sspppd', 'ssPrrd', 'ssPPhd', 'ssmmdd', '.smmmd', '.ssmdd', '..smd.', '...d..'],
     'tower': ['.lssss.', 'lssmmmd', 'lssssdd', 'ssmmmmd', 'ssmmmmd', 'ssspppd', 'sssPrPd', 'sssPPhd', 'smmmmdd', 'ssssddd', 'smmmddd', 'smmmddD', '.ddddD.'],
