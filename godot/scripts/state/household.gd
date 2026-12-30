@@ -279,6 +279,9 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 				text += " " + Text.t("A warm %s waits on the hearth, for the road.") % Catalog.item_name(meal)
 			if stirring:
 				text += " " + Text.t("There are voices outside. A lot of them, for this hour.")
+			# The egg is before the hall's fire, and the bed two walls away.
+			if Brood.ripe(owner.settlement):
+				text += " " + Text.t("Somebody is knocking, in the hall. Somebody small.")
 			return {"text": text, "slept": true}
 		"barrel":
 			return {"panel": "storage"}

@@ -3,7 +3,7 @@
 Drawn with the rest of the furniture (furniture.py)."""
 from things_shapes import *
 from masonry import ashlar, grid_of
-from rooms import strokes
+from rooms import strokes, carpet
 
 S, IRON, OAK = 'stone', 'blackiron', 'cocoa'
 LETTER = ['eeeeeeeeee', 'elwwwwwwle', 'ewlwwwwlwe', 'ewwlwwlwwe', 'ewwwrrwwwe', 'ewwwrrwwwe', 'eeeeeeeeee']
@@ -44,14 +44,14 @@ def dais():
         c.rect(x, y0, x, y1, INK)
     c.rect(4, 63, WIDE - 3, 63, C('soot', 1))
     x0, x1 = WIDE // 2 - 21, WIDE // 2 + 22
-    _carpet(c, x0, x1, 1, 63)
+    carpet(c, x0, x1, 1, 63, -6)                                               # the hall's floor goes on with it, to the door (rooms.py)
     for y in (47, 58):                                                         # it goes down each step
         c.shade((grid_of(c)[0] >= y) & (grid_of(c)[0] < y + 5) & (grid_of(c)[1] >= x0) & (grid_of(c)[1] <= x1), -1)
     return c, {'foot': [c.w // 2, c.h - 1], 'cells': [7, 4], 'flat': True}
 
 
 def rug_royal():
-    """The rest of the red cloth, to the door; a fringe where it ends."""
+    """A length of the red cloth for the square, the day of the crown; a fringe where it ends."""
     w, h = 48, 96
     c = Cel(w + 2, h + 2)
     _carpet(c, 3, 46, 1, h - 5)

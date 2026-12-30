@@ -8,7 +8,8 @@ extends GutTest
 ## walked under (PIX-425): it covers the hero's middle, never their head.
 
 const MAPS := ["town@0", "town@4", "overworld", "deepwood", "saltmere", "greyhold", "frostgate", "blackiron", "mirefen", "mountain_road", "morvax_forge",
-	"town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "observatory", "keep", "pet_room", "town_house@1", "town_house@2", "town_house@3", "town_house@4"]
+	"town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "observatory", "keep", "pet_room", "town_house@1", "town_house@2", "town_house@3", "town_house@4",
+	"castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury"]
 ## More of the hero than this hidden is lost (the gate's arch: about 0.8).
 const LOST := 0.9
 ## And of a villager.

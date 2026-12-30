@@ -1623,16 +1623,18 @@ def everything():
     out['cauldron'] = stand([cauldron(i) for i in range(4)], 1, 1, flame=[9, 10])
     out['cauldron_2'] = stand([cauldron(i, True) for i in range(4)], 1, 1, flame=[9, 10])
     out['still'] = stand([still(i) for i in range(4)], 2, 1, flame=[9, 32])
-    out['candelabra'] = stand([c for c, _ in tall], 1, 1, flame=tall[0][1])
+    out['candelabra'] = stand([c for c, _ in tall], 1, 1, flame=tall[0][1], reach=70)
     for bed, x0, x1, chin, y1, under in ((bed_straw, 4, 19, 14, 31, ('hide', 3)), (bed_plain, 5, 16, 17, 32, ('plaster', 3)), (bed_good, 5, 16, 19, 34, ('plaster', 3)), (bed_canopy, 7, 20, 34, 50, ('plaster', 3))):
         out['covers_' + bed.__name__[4:]] = bedclothes(bed, x0, x1, chin, y1, under)
     out.update(laid())
     from furniture_lived import lived  # here, as they draw with what is above
     from furniture_royal import royal
     from furniture_pets import pets
+    from furniture_hall import hall
     out.update(lived())
     out.update(royal())
     out.update(pets())
+    out.update(hall())
     return out
 
 

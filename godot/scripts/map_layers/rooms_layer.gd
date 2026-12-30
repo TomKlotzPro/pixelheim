@@ -14,7 +14,7 @@ const BREW := Color(0.62, 1.0, 0.55)
 ## What burns by day too, its fire seen whatever the light: a hearth or a
 ## forge warms the whole room, a still's or a pot's fire the floor before it,
 ## this far.
-const HEARTHS := ["hearth", "hearth_home", "hearth_great", "forge_hearth", "coal_bed"]
+const HEARTHS := ["hearth", "hearth_home", "hearth_great", "hearth_hall", "forge_hearth", "coal_bed"]
 const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
 const POT_REACH := 40.0
 ## What of them burns, to be let down for the night (SleepScene).
@@ -240,6 +240,8 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 				(fire as AnimatedSprite2D).frame = 0
 		return
 	lit.material = Lights.unshaded()
+	# How far its candles reach, where many stand close (the castle's hall).
+	var reach: float = said.get("reach", LightsLayer.CANDLE_REACH)
 	if always:
 		lit.add_to_group(FIRES)
 	else:
@@ -250,11 +252,11 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 	elif piece["name"] in HEARTHS:
 		LightsLayer.add_hearth(view, root.position + corner + _point(said["flame"]))
 		for candle: Array in said.get("candles", []):
-			LightsLayer.add_candle(view, root.position + corner + _point(candle))
+			LightsLayer.add_candle(view, root.position + corner + _point(candle), Lights.CANDLE, reach)
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):
-				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else LightsLayer.CANDLE_REACH)
+				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else reach)
 
 
 static func _point(at: Array) -> Vector2:

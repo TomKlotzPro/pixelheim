@@ -1,0 +1,20 @@
+# The castle's hall (scripts/features/castle_hall/): the sun through its high
+# windows lies on the west side in the morning, on the red cloth at noon, on
+# the east side at evening; by night the moon's does, and its candles are lit.
+hall-morning | --map town_house --house-tier 4 --town-tier 4 --improved all --at 19,18 --day 3 --hour 08:00 --seen crowned,crown:king --wait 0.4 | navesun=sun.1[56]\.\d,8\.6.* | rooms
+hall-noon | --map town_house --house-tier 4 --town-tier 4 --improved all --at 19,18 --day 3 --hour 12:00 --seen crowned,crown:king --wait 0.4 overflow --lang fr | navesun=sun.19\.\d,8\.6.* overflow=0 hudclash=none | rooms lang
+hall-evening | --map town_house --house-tier 4 --town-tier 4 --improved all --at 19,18 --day 3 --hour 18:00 --seen crowned,crown:king --wait 0.4 | navesun=sun.2[34]\.\d,8\.6.* | rooms
+hall-night | --map town_house --house-tier 4 --town-tier 4 --improved all --at 19,18 --day 3 --hour 23:00 --seen crowned,crown:king --wait 0.4 | navesun=moon.1[5-9]\.\d,8\.6.* lamplight=posts.0/0.panes.0.flames.[1-9]\d*.beams.0 | rooms night
+# What people have left there says a line.
+hall-chess | --map town_house --house-tier 4 --town-tier 4 --at 8,12 --day 3 --hour 13:00 --seen crowned,crown:king --keys s,e,wait --wait 0.4 --lang en | plate=Chess,.by.post.* | rooms
+hall-hat | --map town_house --house-tier 4 --town-tier 4 --at 10,17 --day 3 --hour 13:00 --seen crowned,crown:king --keys s,e,wait --wait 0.4 --lang en | plate=The.bench.for.those.who.wait.* | rooms
+hall-boots | --map town_house --house-tier 4 --town-tier 4 --at 22,18 --day 3 --hour 13:00 --seen crowned,crown:king --keys s,e,wait --wait 0.4 --lang en | plate=The.guard's.other.boots.* | rooms
+# Its five rooms, each by its own door and back through it (a step held at the
+# door goes on by one inside).
+hall-chamber | --map town_house --house-tier 4 --town-tier 4 --at 3,12 --day 3 --hour 13:00 --seen crowned,crown:king --walk l,l --wait 0.8 | map=castle_chamber cell=\(2[67], 7\) | rooms travel
+hall-kitchen | --map town_house --house-tier 4 --town-tier 4 --at 3,17 --day 3 --hour 13:00 --seen crowned,crown:king --walk l,l --wait 0.8 | map=castle_kitchen cell=\(2[67], 7\) | rooms travel
+hall-library | --map town_house --house-tier 4 --town-tier 4 --at 35,6 --day 3 --hour 13:00 --seen crowned,crown:king --walk r,r --wait 0.8 | map=castle_library cell=\([23], 7\) | rooms travel
+hall-armoury | --map town_house --house-tier 4 --town-tier 4 --at 35,12 --day 3 --hour 13:00 --seen crowned,crown:king --walk r,r --wait 0.8 | map=castle_armoury cell=\([23], 7\) | rooms travel
+hall-garden | --map town_house --house-tier 4 --town-tier 4 --at 35,17 --day 3 --hour 13:00 --seen crowned,crown:king --walk r,r --wait 0.8 | map=castle_garden cell=\([23], 7\) | rooms travel
+hall-back | --map castle_chamber --house-tier 4 --town-tier 4 --at 26,6 --day 3 --hour 13:00 --seen crowned,crown:king --walk r,r --wait 0.8 | map=town_house cell=\([23], 13\) | rooms travel
+hall-back-east | --map castle_garden --house-tier 4 --town-tier 4 --at 3,6 --day 3 --hour 13:00 --seen crowned,crown:king --walk l,l --wait 0.8 | map=town_house cell=\(3[56], 18\) | rooms travel

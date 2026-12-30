@@ -243,11 +243,11 @@ func _reentry() -> void:
 ## `rooms` (PIX-318): every room entered in turn as a door enters it, the
 ## room the run began in last (its shot), and counted as drawn: a ROOM line
 ## each, with its shell, its pieces and its stairs down (MapView.room_drawn);
-## the report's rooms= sums them up: furnished 9/9 stairs keep,observatory.
+## the report's rooms= sums them up: furnished 15/15 stairs keep,observatory.
 func _rooms() -> void:
 	var start: String = world.map.id
-	var order: Array = RoomArt.ROOMS.filter(func(id: String) -> bool: return id != start)
-	if start in RoomArt.ROOMS:
+	var order: Array = (RoomArt.ROOMS + RoomArt.WINGS).filter(func(id: String) -> bool: return id != start)
+	if RoomArt.is_room(start):
 		order.append(start)
 	var furnished := 0
 	var stairs: Array[String] = []
