@@ -1,4 +1,5 @@
-"""What stands in the castle's hall: a dais, the courier's throne, pillars, stained glass, cloths with the sealed letter.
+"""What stands in the castle's hall: a dais, the courier's throne, cloths with the sealed letter, the map of the realm. Its pillars, its
+windows and what people have left there are in furniture_hall.py.
 
 Drawn with the rest of the furniture (furniture.py)."""
 from things_shapes import *
@@ -84,55 +85,6 @@ def throne():
         c.rect(x + 1, y1 - 17, x + 3, y1, C(OAK, 2)); c.rect(x + 1, y1 - 17, x + 1, y1, C(OAK, 4)); c.rect(x + 3, y1 - 17, x + 3, y1, C(OAK, 0)); c.rect(x, y1 - 1, x + 4, y1, C('gilt', 1))
     lay(c, lambda n: (n.rect(35, 40, 39, 41, C('boot', 3)), n.rect(34, 42, 34, 47, C('boot', 3)), n.rect(40, 42, 40, 47, C('boot', 2)), n.map(33, 47, ['3333333332', '3433333322', '3222222221', '3333733322', '3333333322', '.22222221.'], {'1': C('boot', 1), '2': C('boot', 2), '3': C('boot', 3), '4': C('boot', 4), '7': C('gilt', 2)})))
     return stand(c, 3, 2)
-
-
-def pillar(kind=''):
-    """One of the hall's, drums of pale stone a cart carried one by one. On one of them somebody has moved in."""
-    up = 10 if kind else 0
-    c, yy, xx = canvas(26, 72 + up)
-    y1, cx, top = c.h - 3, 12.5, 14 + up
-    shaft = (np.abs(xx - cx) <= 6.6) & (yy >= top) & (yy <= y1 - 6)
-    turn = np.clip((xx - cx) / 6.6, -1, 1)
-    c.fill(shaft, S, np.select([turn < -.75, turn < -.2, turn < .35, turn < .75], [3, 4, 3, 2], 1))
-    for k, y in enumerate(range(top + 11, y1 - 8, 12)):
-        c.fill(shaft & (yy == y), S, np.where(turn < .3, 2, 0))
-    for y, half, h, t in ((y1 - 5, 9, 3, 3), (y1 - 2, 11, 3, 2), (top - 4, 8, 4, 3), (top - 9, 11, 5, 3)):
-        c.rect(int(cx - half + .5), y, int(cx + half), y + h - 1, C(S, t)); c.rect(int(cx - half + .5), y, int(cx + half) - 2, y, C(S, 5)); c.rect(int(cx + half) - 2, y + 1, int(cx + half), y + h - 1, C(S, t - 2)); c.rect(int(cx - half + .5), y + h - 1, int(cx + half), y + h - 1, C(S, 1))
-    c.rect(5, top + 1, 20, top + 2, C('gilt', 1)); c.rect(5, top + 1, 14, top + 1, C('gilt', 3))
-    if kind:                                                                   # asleep, its head under its wing
-        lay(c, lambda n: n.map(6, 7, ['...3443.....', '..344443....', '.344544433..', '.3445554433.', '.33444433322', '..333332211.', '...o..o.....'], {**{q: C('ash', t) for q, t in zip('12345', (1, 2, 3, 4, 5))}, 'o': C('rust', 3)}))
-    return stand(c, 1, 1)
-
-
-DAY = {'sky': ('blue', 4), 'high': ('blue', 3), 'sun': ('gilt', 4), 'glow': ('flame', 3), 'far': ('slate', 2), 'snow': ('mist', 5), 'hill': ('leaf', 3), 'near': ('leaf', 2), 'road': ('gilt', 3), 'base': ('red', 2), 'gem': ('flame', 2)}
-
-
-def window_royal(turned=False):
-    """Stained glass in a pointed arch: a sun, the mountain, and the road that goes there."""
-    c = Cel(22, 34)
-    yy, xx = grid_of(c)
-    frame = (xx >= 1) & (xx <= 20) & (yy >= 11) & (yy <= 29) | (np.hypot((xx - 10.5) / 10.2, (yy - 12) / 10.5) <= 1) & (yy <= 12)
-    c.fill(frame, S, 3); c.fill(frame & ~move(frame, 1, 0), S, 5); c.fill(frame & ~move(frame, -1, 0), S, 1); c.fill(frame & ~move(frame, 0, 1), S, 5)
-    glass = (xx >= 5) & (xx <= 16) & (yy >= 11) & (yy <= 26) | (np.hypot((xx - 10.5) / 6.4, (yy - 12) / 7.5) <= 1) & (yy <= 12)
-    c.fill(grow(glass), 'ink', 1)
-    x = 21 - xx if turned else xx
-    peak = np.abs(x - 12) * 1.3 + 11
-    way = 10.5 + 2.6 * np.sin((yy - 15) * .62)
-    sun = np.hypot(x - 7.5, yy - 10)
-    kinds = [('base', yy > 23), ('road', (yy > 16) & (np.abs(x - way) < .5 + (yy - 15) * .16)), ('near', yy > 20), ('hill', yy > 17 + (x > 12)), ('snow', (yy >= peak) & (yy < 14)), ('far', yy >= peak), ('sun', sun < 2), ('glow', sun < 3.4), ('high', yy < 9), ('sky', yy > 0)]
-    left = glass.copy()
-    for name, where in kinds:
-        ramp, t = DAY[name]
-        here = left & where
-        c.c = np.where(here, np.vectorize(lambda v: v)(C(ramp, t)), c.c)
-        dark = here & ((x * 3 + yy * 5) % 7 < 2)                               # no two panes of one glass
-        c.c = np.where(dark, C(ramp, max(0, t - 1)), c.c)
-        left &= ~where
-    for gx in (7, 10, 14):
-        c.dot(gx, 25, C('gilt', 3))
-    c.fill(glass & ((yy == 17) | (yy == 23) | ((xx == 10 + turned) & ((yy < 17) & (yy > 12)))), 'soot', 1)
-    c.rect(1, 28, 20, 29, C(S, 4)); c.rect(1, 28, 20, 28, C(S, 5)); c.rect(1, 30, 20, 30, C(S, 0))
-    return c, {'foot': [11, 33], 'cells': [1, 0], 'hung': True, 'panes': [5, 6, 12, 21], 'stained': True}
 
 
 def banner_letter():
@@ -224,5 +176,5 @@ def crown():
 def royal():
     from furniture import stand as _stand, hang as _hang                       # late: furniture.py draws these with its own
     globals().update(stand=_stand, hang=_hang)
-    return {'dais': dais(), 'rug_royal': rug_royal(), 'throne': throne(), 'pillar': pillar(), 'pillar_nest': pillar('pigeon'), 'window_royal': window_royal(), 'window_royal_2': window_royal(True),
+    return {'dais': dais(), 'rug_royal': rug_royal(), 'throne': throne(),
             'banner_letter': banner_letter(), 'cloth_royal': cloth_royal(), 'map_realm': map_realm(), 'cushion': cushion(), 'crown': crown()}
