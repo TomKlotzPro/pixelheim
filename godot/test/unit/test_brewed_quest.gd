@@ -50,6 +50,13 @@ func test_a_brew_after_the_quest_says_it_is_ready() -> void:
 	assert_true(noted.any(func(line: String) -> bool: return "A First Brew: ready to hand in to" in line), "the brew is announced: %s" % [noted])
 
 
+func test_a_thing_carried_before_it_is_asked_for_is_ready_too() -> void:
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
+	state.pack.add_item("cheese_wheel")
+	assert_string_contains(state.questing.resolve_quests("villager_bram"), "Quest accepted")
+	assert_true(noted.any(func(line: String) -> bool: return "The Cheese Run: ready to hand in to" in line), "the log says so: %s" % [noted])
+
+
 func test_what_was_made_is_saved_only_once_there_is_some() -> void:
 	var before := {}
 	state.progression.write_into(before)
