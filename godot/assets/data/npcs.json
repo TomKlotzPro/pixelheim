@@ -1321,6 +1321,24 @@
       "knows": {"airy_hat": "That hat! He bowed to me, and the arrow went straight through it. I married the archer."}
     },
     {
+      "id": "reach_hortense",
+      "about": "The dealer in animals, by her broken cart until her shop is built (Tracks; `until`): what she says first is story.json's `hortense`, these once she has been won over.",
+      "mapId": "overworld",
+      "x": 29,
+      "y": 43,
+      "sprite": "hortense",
+      "name": "Hortense",
+      "minTownTier": 1,
+      "when": {"kind": "project", "projectId": "the_inn"},
+      "until": {"kind": "project", "projectId": "pet_shop"},
+      "wander": false,
+      "lines": [
+        "A roof. Four walls. I'll see to the smell.",
+        "The neighbours are skeletons. Quiet. They bury their own rubbish.",
+        "I've told the wheel it can't get any worse. It's thinking about it."
+      ]
+    },
+    {
       "id": "deep_bertil",
       "about": "PIX-584: the Deepwood's side story (bertil_tree), in the clearing by the way in from the Reach, out of the trolls' reach.",
       "mapId": "deepwood",

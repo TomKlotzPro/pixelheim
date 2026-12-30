@@ -60,6 +60,7 @@
   "wat": {"build": "man", "task": 4, "fps": 4, "stride": 4},
   "goblin_pedlar": {"build": "child", "task": 4, "fps": 4, "stride": 4},
   "rowan": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "hortense": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4, "sit": 4},
   "crowd_grocer": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "crowd_fisher": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "crowd_baker": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},

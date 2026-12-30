@@ -32,13 +32,14 @@ func test_recruits_wait_in_the_wilds_until_they_settle() -> void:
 ## The town's age is Pixelheim's alone (PIX-328): the other villages never
 ## burned, so their people (the four hubs', the mountain's) and the
 ## recruits waiting in the wilds stand on their maps at every age, the
-## Ashes too, with or without the buildings; Pixelheim's own still wait.
+## Ashes too, with or without the buildings; Pixelheim's own still wait, and so
+## does whoever is on the road till they move in (Hortense, `until`).
 func test_the_other_places_people_are_home_at_every_age() -> void:
 	var maps := {}
 	for tier in range(0, Town.MAX_TIER + 1):
 		for done: Variant in [null, Town.projects_through(tier)]:
 			for npc: Dictionary in Npcs._data()["npcs"]:
-				if Catalog.place_name(npc["mapId"]) != Catalog.place_name("town"):
+				if Catalog.place_name(npc["mapId"]) != Catalog.place_name("town") and not npc.has("until"):
 					maps[npc["mapId"]] = true
 					assert_has(_ids(Npcs.on_map(npc["mapId"], tier, [], done)), npc["id"], "%s on %s at age %d" % [npc["id"], npc["mapId"], tier])
 			for recruit: Dictionary in Npcs._data()["recruits"]:

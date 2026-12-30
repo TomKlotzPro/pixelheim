@@ -802,5 +802,52 @@
         ]
       }
     ]
+  },
+  "hortense": {
+    "about": "Hortense's story (Tracks): `title` and, by how far it has been found, the journal's two lines (`clue`, `cart`, `met`). `asks`, the first words at the cart; `again`, until the sausage is found; `gives`, once it is held out; `followed` and `picked`, the plates of the prints and the sausage; `yaps`, over the cart by night; `grumbles`, Sela to herself. For her shop (Pets): `free`, the first animal; `swap`, one left for another; `each`, a line a kind she sells; `grown`, the hero by with one that has grown.",
+    "title": "Small footprints",
+    "clue": {"step": "Something small goes out by the gate before anyone is up.", "detail": "Sela is a sausage short every morning. It may be a coincidence."},
+    "cart": {
+      "step": "A woman by a broken cart knows nothing about any sausage.",
+      "detail": "The two behind her skirts know a good deal. They would come out for one."
+    },
+    "met": {
+      "step": "Hortense would stop here for good, with a roof over the two of them.",
+      "detail": "Roofs go through the projects board, on the square. The wheel is in no hurry."
+    },
+    "asks": [
+      "If it's about a sausage, I know nothing.",
+      "Three days I've kept an eye on this wheel. It hasn't moved. The mule has.",
+      "(Behind her skirts, somebody breathes. Then somebody else.)",
+      "That one bites. So does that one. I sell animals, and I say what's wrong with them first. It saves people the walk back."
+    ],
+    "again": [
+      "They dropped a sausage on the path last night, at the corner of the wall. They've been sulking ever since.",
+      "Bring it, and you'll see all of them. I'd go myself, but somebody has to watch the wheel."
+    ],
+    "gives": [
+      "(You hold out the sausage.)",
+      "One bite gone. That's theirs, then.",
+      "(Two noses come out. The rest follows. It is not shared fairly.)",
+      "Well. The last one who tried that lost a glove.",
+      "I'd stop here for good, if there were a roof. I'm not fussy. They are."
+    ],
+    "followed": "Two sets of small prints. One of the two was dragging something.",
+    "picked": "A sausage. Somebody with a very small mouth took one bite and lost it. In the satchel it goes.",
+    "yaps": ["(yap)", "(yap, yap)", "(a very small growl)"],
+    "grumbles": ["Another sausage gone.", "Every night. One sausage.", "Never the bacon. Why never the bacon?"],
+    "free": "The first one's free. That isn't kindness. I've seen what they eat.",
+    "swap": "Leave me that one. It'll complain about you till noon, then it'll miss you.",
+    "each": {
+      "dog": "A dog. He'll think you're wonderful. Don't let it go to your head.",
+      "cat": "A cat. She hasn't chosen you. She's letting you pay.",
+      "griffin": "A chicken, surely. The beak's a bit much, I'll grant you.",
+      "ram": "A kid. He eats washing. He'll be a bigger goat and eat bigger washing.",
+      "fox": "A fox. He's honest: he looks you in the eye while he takes it.",
+      "owl": "An owl. Up all night, and she'll have opinions about your bedtime.",
+      "bear": "A bear cub. Small, for now. Measure your door.",
+      "lion": "A lion cub. He thinks he's a cat. I'd leave it there."
+    },
+    "grown": "That's never the one you had off me. ...It is. It's still got the look."
   }
 }

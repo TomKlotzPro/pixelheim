@@ -81,6 +81,7 @@ static func _bare_cells(view: MapView) -> Dictionary:
 	cells.append_array(view.routes["blocks"] + view.routes["open"])
 	# Wherever a wayside moment may stand, any day.
 	cells.append_array(WaysideMoments.spots_on(view.data.id))
+	cells.append_array(TracksLayer.spots_on(view.data.id))
 	for npc: Dictionary in _folk(view):
 		cells.append(Vector2i(int(npc["x"]), int(npc["y"])))
 	for cell: Vector2i in cells:
