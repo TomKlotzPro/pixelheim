@@ -36,7 +36,7 @@
         {"id": "black", "name": "Jet black", "called": "Liquorice"}
       ],
       "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"],
-      "fights": {"kind": "pounces", "health": [0.4, 0.5, 0.6, 0.7, 0.8], "blow": [1.6, 1.65, 1.7, 1.75, 1.8], "every": 2.6, "draws": 0},
+      "fights": {"kind": "pounces", "health": [0.4, 0.5, 0.6, 0.7, 0.8], "blow": [1.4, 1.4, 1.4, 1.4, 1.4], "every": [2.2, 2.2, 2.2, 2.8, 2.8], "draws": 0},
       "gift": true,
       "does": "Strikes fast and hard, and smells out treasure.",
       "tricks": [

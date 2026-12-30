@@ -160,7 +160,7 @@ func _beside() -> Array[Dictionary]:
 		out.append({
 			"pet": id, "picture": head(id, age, mine["coat"]), "label": mine["name"], "typed": true, "done": id == with, "enabled": id != with, "why": Text.t("%s is with you already.") % mine["name"],
 			"note": Text.t("%s, level %d") % [Text.t(Pets.kind(id)["ages"][age]), Pets.level(town, id)],
-			"line": Pets.kind(id).get("does", ""), "words": Tracks.words()["swap" if id == with else "grown"] if id == with or age >= 2 else "", "verb": Text.t("take"), "action": _take.bind(id),
+			"words": "\n".join([_knows(id, age), Tracks.words()["swap" if id == with else "grown"] if id == with or age >= 2 else ""]).strip_edges(), "verb": Text.t("take"), "action": _take.bind(id),
 		})
 	if not out.is_empty():
 		out.append({
@@ -168,6 +168,12 @@ func _beside() -> Array[Dictionary]:
 			"words": Text.t("They'll be here. They won't be sulking. That's what I'll tell you."), "verb": Text.t("go alone"), "action": _take.bind(""),
 		})
 	return out
+
+
+## What `id` has learnt by `age`, by name; how it fights, for one with no trick.
+func _knows(id: String, age: int) -> String:
+	var names := Pets.tricks(id, age).map(func(trick: Dictionary) -> String: return trick["name"])
+	return Pets.kind(id).get("does", "") if names.is_empty() else Text.t("Tricks: %s.") % ", ".join(names)
 
 
 # ---- what E does -----------------------------------------------------------------------

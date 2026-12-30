@@ -29520,6 +29520,14 @@ msgstr "Nous écrire"
 msgid "%s has had enough. Carry on without."
 msgstr "%s en a assez. Continuez sans."
 
+#: scripts/pet.gd
+msgid "%s smells something"
+msgstr "%s flaire quelque chose"
+
+#: scripts/pet.gd
+msgid "%s steps in"
+msgstr "%s s'interpose"
+
 #: scripts/pets_screen.gd
 msgid "%s comes with you."
 msgstr "%s vient avec vous."
@@ -29621,6 +29629,10 @@ msgid "They'll be here. They won't be sulking. That's what I'll tell you."
 msgstr "Ils seront là. Ils ne bouderont pas. C'est ce que je vous dirai."
 
 #: scripts/pets_screen.gd
+msgid "Tricks: %s."
+msgstr "Tours : %s."
+
+#: scripts/pets_screen.gd
 msgid "What it will be, once it has walked far enough with you."
 msgstr "Ce qu'il sera, quand il aura assez marché avec vous."
 
@@ -29667,6 +29679,10 @@ msgstr "celui-ci"
 #: scripts/pets_screen.gd
 msgid "write"
 msgstr "écrire"
+
+#: scripts/player_health.gd
+msgid "%s lends you a life"
+msgstr "%s vous prête une vie"
 
 #: scripts/player_health.gd
 msgid "Just in time!"
@@ -30321,6 +30337,10 @@ msgid "Music"
 msgstr "Musique"
 
 #: scripts/state/ailments.gd
+msgid "%s is bleeding!"
+msgstr "%s saigne !"
+
+#: scripts/state/ailments.gd
 msgid "%s is burning!"
 msgstr "%s brûle !"
 
@@ -30343,6 +30363,10 @@ msgstr "Le poison vous ronge !"
 #: scripts/state/ailments.gd
 msgid "You are stunned!"
 msgstr "Le choc vous étourdit !"
+
+#: scripts/state/ailments.gd
+msgid "bleeding"
+msgstr "saignement"
 
 #: scripts/state/ailments.gd
 msgid "burn"

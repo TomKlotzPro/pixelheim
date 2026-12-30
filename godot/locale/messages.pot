@@ -29520,6 +29520,14 @@ msgstr ""
 msgid "%s has had enough. Carry on without."
 msgstr ""
 
+#: scripts/pet.gd
+msgid "%s smells something"
+msgstr ""
+
+#: scripts/pet.gd
+msgid "%s steps in"
+msgstr ""
+
 #: scripts/pets_screen.gd
 msgid "%s comes with you."
 msgstr ""
@@ -29621,6 +29629,10 @@ msgid "They'll be here. They won't be sulking. That's what I'll tell you."
 msgstr ""
 
 #: scripts/pets_screen.gd
+msgid "Tricks: %s."
+msgstr ""
+
+#: scripts/pets_screen.gd
 msgid "What it will be, once it has walked far enough with you."
 msgstr ""
 
@@ -29666,6 +29678,10 @@ msgstr ""
 
 #: scripts/pets_screen.gd
 msgid "write"
+msgstr ""
+
+#: scripts/player_health.gd
+msgid "%s lends you a life"
 msgstr ""
 
 #: scripts/player_health.gd
@@ -30321,6 +30337,10 @@ msgid "Music"
 msgstr ""
 
 #: scripts/state/ailments.gd
+msgid "%s is bleeding!"
+msgstr ""
+
+#: scripts/state/ailments.gd
 msgid "%s is burning!"
 msgstr ""
 
@@ -30342,6 +30362,10 @@ msgstr ""
 
 #: scripts/state/ailments.gd
 msgid "You are stunned!"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "bleeding"
 msgstr ""
 
 #: scripts/state/ailments.gd
