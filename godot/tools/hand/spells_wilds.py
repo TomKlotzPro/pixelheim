@@ -245,22 +245,19 @@ def held_breath():
     return {'frames': frames, 'fps': 18, 'glow': False, 'at': [40, 42], 'strikes': 4}
 
 
-BLACK = [('jet', 0), ('jet', 1), ('jet', 3), ('hoar', 3), ('hoar', 5)]
-
-
 def black_lance():
     """The whole wind behind one black arrow: a lance of it, the dark at its heart, the air torn white along both sides."""
     frames = []
     for i in range(4):
-        t, cel = i / 4, Cel(24, 96)
+        t, cel = i / 4, Cel(24, 68)
         for s in (-1, 1):
-            bands(cel, drawn(cel, curve((11.5, 5), (11.5 + s * 6, 26), (11.5 + s * (7 + wave(t, .2, 1.5)), 58), (11.5 + s * (3 + wave(t, .5, 2)), 92)), [.6, 1.9, 2.1, 1.2, .5]), WIND[1:], (0, .7, 1.4))
+            bands(cel, drawn(cel, curve((11.5, 5), (11.5 + s * 7, 20), (11.5 + s * (7 + wave(t, .2, 1.5)), 42), (11.5 + s * (3 + wave(t, .5, 2)), 65)), [.6, 1.9, 2.1, 1.2, .5]), WIND[1:], (0, .7, 1.4))
         for k in range(3):
-            y = 36 + (17 * k + 14 * i) % 52
-            cel.line(11 + (k - 1) * 9, y, 11 + (k - 1) * 9, y + 9, C('mist', 3))
-        cel.fill(deep(cel, curve((11.5, 12), (11.5, 60)), [2.2, 1.6, .5]) > 0, 'jet', 1)
-        cel.fill(poly(96, 24, [(11, 1), (12, 1), (16, 14), (12, 11), (11, 11), (7, 14)]), 'jet', 2)
-        cel.fill(poly(96, 24, [(11, 1), (11, 10), (7, 14)]), 'hoar', 4)
+            y = 28 + (13 * k + 9 * i) % 32
+            cel.line(11 + (k - 1) * 9, y, 11 + (k - 1) * 9, y + 7, C('mist', 3))
+        cel.fill(deep(cel, curve((11.5, 12), (11.5, 50)), [2.2, 1.6, .5]) > 0, 'jet', 1)
+        cel.fill(poly(68, 24, [(11, 1), (12, 1), (16, 14), (12, 11), (11, 11), (7, 14)]), 'jet', 2)
+        cel.fill(poly(68, 24, [(11, 1), (11, 10), (7, 14)]), 'hoar', 4)
         frames.append(cel)
     return {'frames': frames, 'fps': 18, 'loop': True, 'glow': False, 'at': [12, 12]}
 
@@ -321,7 +318,7 @@ def age_lance():
         cel.fill(head, 'jelly', 5)
         cel.fill(poly(144, 72, [(35, 3), (35, 19), (29, 24)]), 'mist', 5)
         frames.append(cel)
-    return {'frames': frames, 'fps': 18, 'loop': True, 'glow': True, 'at': [36, 26]}
+    return {'frames': frames, 'fps': 18, 'loop': True, 'glow': False, 'at': [36, 26]}
 
 
 def wake():
@@ -332,7 +329,7 @@ def wake():
         for lag, high, by, thick, dx in ((0, 38, 8, 3.1, -4), (.35, 31, 7, 2.4, 5), (.7, 22, 6, 1.9, 0)):
             top = (x + dx + by + wave(t, lag, 2.4), ground - high + wave(t, lag + .25, 2))
             path = curve((x + dx - 9, ground), (x + dx - 5 + wave(t, lag, 2), ground - high * .7), (top[0] - 4, top[1] - 7), top, (top[0] + 1, top[1] + 9), (top[0] - 7, top[1] + 8))
-            bands(cel, deep(cel, path, [.7, thick, thick, thick * .7, .6]), WIND[1:], (0, .8, 1.6, 2.4))
+            bands(cel, deep(cel, path, [.7, thick, thick, thick * .7, .6]), WIND[:4], (0, .8, 1.6, 2.4))
         for k in range(4):
             u = (t + k / 4) % 1
             leaflet(cel, x - 14 + 28 * u, ground - 3 - 15 * np.sin(np.pi * u) - 3 * k, u * 2 + k * .3, 4 + k % 2)
@@ -349,7 +346,7 @@ def wake_out():
             k = min(1, u + lag * u)
             if k < .96:
                 path = curve((x + dx - 9 + 8 * k, ground), (x + dx - 4 + 8 * k, ground - high * (1 - k)), (x + dx + 8 + 6 * k, ground - high * (1 - k) - 5 * (1 - k)), (x + dx + 11, ground - 2 - 12 * (1 - k)))
-                bands(cel, deep(cel, path, [.6, thick * (1 - .6 * k), thick * (1 - .6 * k), .6]), WIND[1:4], (0, .8, 1.6))
+                bands(cel, deep(cel, path, [.6, thick * (1 - .6 * k), thick * (1 - .6 * k), .6]), WIND[:3], (0, .8, 1.6))
         for k in range(5):
             v = u * 1.1 - .04 * k
             if v < .95:

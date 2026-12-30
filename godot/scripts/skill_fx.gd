@@ -42,6 +42,8 @@ const ROLL_PIECES := 11
 ## goes on once it has been through them all, px: off the screen.
 const LEAD := 2.4
 const LEAD_PAST := 260.0
+## The tail of what flies past which it comes out of the bow bit by bit, px.
+const LONG := 40.0
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
@@ -366,7 +368,16 @@ func fly(strip: String, from: Vector2, target: Node2D, end: Vector2, seconds: fl
 	var frames := _frames(strip, true)
 	if frames == null:
 		return false
-	_flight(_take(strip, frames), from, target, end, seconds, hit)
+	var sprite := _take(strip, frames)
+	_flight(sprite, from, target, end, seconds, hit)
+	# A long one is drawn out of the bow: its tail never shows behind whoever
+	# looses it.
+	var told := ItemIcons.spell(strip)
+	var tail := float(told["cell"][3]) - float(told["at"][1])
+	var far := from.distance_to(end)
+	if tail > LONG and far > 0.0:
+		sprite.scale.y = 0.1
+		sprite.create_tween().tween_property(sprite, "scale:y", minf(1.0, far / tail), seconds * minf(1.0, tail / far))
 	return true
 
 
