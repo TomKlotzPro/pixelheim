@@ -312,7 +312,7 @@ def mantle(c, p, when):
         c.fill(m, 'red', 2 + (m & ~move(m, 1, 0)).astype(int) - (m & ~move(m, -3, 0)).astype(int))
         for (x0, y0), (x1, y1) in folds:  # each fold's shade, and the light on the next
             c.line(x0, y0, x1, y1, C('red', 1))
-            c.line(x0 + 1, y0 + 2, x1 + 1, y1, C('red', 3))
+            c.line(x0 + 1, y0 + 1, (x0 + x1) // 2 + 1, (y0 + y1) // 2, C('red', 3))
         if edge:
             c.fill(m & ~move(m, -edge, 0), 'gilt', 3 if edge > 0 else 2)
         gold = m & ~move(m, 0, -2)
