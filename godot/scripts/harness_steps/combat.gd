@@ -481,7 +481,7 @@ var guide: Companion
 ## blow is coming or a guard is up, and roll through it S seconds before the
 ## blow lands. Once and it is over, unless `kill`. `--reads 0.5` rolls only
 ## that share of the blows, every other one, and stands in the rest. `pack` may
-## grow as it is fought (RealmBattle's second wave).
+## grow as it is fought (RealmBattle's next wave).
 func fight_rolling(pack: Array, lead: float) -> void:
 	var hero := world.player
 	var since := GameClock.played()

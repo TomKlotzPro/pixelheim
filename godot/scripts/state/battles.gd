@@ -34,6 +34,15 @@ static func lift(kind: String, hero_level: int) -> int:
 	return maxi(0, mini(hero_level - int(level["under"]), int(level["most"])) - int(Bestiary.monster(kind)["level"]))
 
 
+## `fighter`, one of the camp's, as it stands in a battle: it lasts longer than
+## its kind does alone against the hero, and strikes less hard.
+static func harden(fighter: Dictionary) -> void:
+	var level: Dictionary = data()["level"]
+	fighter["maxHp"] = roundi(int(fighter["maxHp"]) * float(level["leader" if fighter["elite"] else "hardy"]))
+	fighter["hp"] = fighter["maxHp"]
+	fighter["attack"] = roundi(int(fighter["attack"]) * float(level["strikes"]))
+
+
 ## What a soldier's blow takes off `foe`: a share of the hero's own plain one,
 ## through its armour, and never its last: that one is the hero's, or it runs.
 static func blow(state: GameStateScript, foe: Dictionary) -> int:
