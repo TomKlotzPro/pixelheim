@@ -42,7 +42,7 @@ var pail: Sprite2D
 var ailment_icon: Sprite2D
 var _spring: Tween
 ## What shines of their gear in the dark, over them: hot seams, a wisp's jar.
-var _shine: AnimatedSprite2D
+var shine: AnimatedSprite2D
 ## On the ground under their feet: stays there through the squash.
 var _shadow: Sprite2D
 ## Where the last ghost was left.
@@ -63,7 +63,7 @@ func raise_figure() -> void:
 	# A clean white flash when struck, the outline kept.
 	sprite.material = Juice.fighter_material()
 	hero.add_child(sprite)
-	_shine = EnemyDrawing.shine_on(sprite, _shining())
+	shine = EnemyDrawing.shine_on(sprite, _shining())
 	# On the sprite, so it takes its squash and lift, but neither its tint
 	# nor its flash (its own material).
 	held = Sprite2D.new()
@@ -115,7 +115,7 @@ func dress() -> void:
 	var playing := sprite.animation
 	var at := sprite.frame
 	sprite.sprite_frames = Figures.frames(hero.art)
-	_shine.sprite_frames = _shining()
+	shine.sprite_frames = _shining()
 	sprite.play(playing if sprite.sprite_frames.has_animation(playing) else Figures.pick(sprite.sprite_frames, "idle", "down"))
 	sprite.frame = at
 	_lay_shadow()
@@ -237,7 +237,7 @@ func hold_lantern() -> void:
 	_hold_pail()
 	# Down with them when the shader sinks the hero (Wading).
 	var sunk := Vector2(0, Wading.sunk(hero.sprite))
-	_shine.position = sunk
+	shine.position = sunk
 	var ring: Variant = HeroArt.ring(hero.sprite.animation, hero.sprite.frame)
 	held.visible = ring != null and hero.carrying == null and Lights.carried(GameState.pack.items)
 	if held.visible:

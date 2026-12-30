@@ -39,9 +39,14 @@ const TUCKED := [
 	["desk", "chair_front", "the writer's, behind the desk"],
 	["table_long", "stool", "a stool on the table's far side"],
 	["stool", "table_long", "one on its near side, before its legs"],
+	["chair_back", "table_reading", "the readers' near side"],
+	["chair_back", "desk_letters", "the writer's, drawn up to it"],
+	["window_seat", "window_bay", "the seat built into the bay"],
+	["shelf_wall", "shelf_wall", "one long bookcase, its uprights shared"],
+	["bed_", "hanging_", "the cloth hangs behind its head"],
+	["", "glass_wall", "a garden stands before its glass"],
+	["throne", "cloth_royal", "under its own canopy"],
 ]
-## The castle's hall answers for itself while it is built anew.
-const HALL := "town_house@4"
 const STEPS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 
@@ -150,8 +155,6 @@ func test_every_piece_has_its_own_place() -> void:
 func test_no_picture_covers_another() -> void:
 	var masks := {}
 	for key: String in ROOMS:
-		if key == HALL:
-			continue
 		var bare := _map(key).grid
 		for steps: Dictionary in _together(key):
 			var pieces := (RoomArt.plan(key, bare, steps)["pieces"] as Array).filter(func(piece: Dictionary) -> bool: return piece["way"] != "flat")
