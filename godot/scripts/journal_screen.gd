@@ -111,12 +111,12 @@ func _command(event: InputEvent) -> Callable:
 				if count() > 1:
 					return choose.bind(postmarks.place_by(by))
 			"feats", "finds", "reign":
-				if _leaves() > 1:
+				if leaves() > 1:
 					return turn.bind(by)
 	if event.is_action_pressed("interact"):
 		if tab == "quests" and quests.can_follow():
 			return quests.follow.bind(selected)
-		if tab == "letters" and _leaves() > 1:
+		if tab == "letters" and leaves() > 1:
 			return turn.bind(1)
 	return Callable()
 
@@ -229,10 +229,10 @@ func set_footer() -> void:
 			if quests.rows.size() > 1:
 				line = "{key:move_up}/{key:move_down}  choose      " + line
 		"feats", "finds", "reign":
-			if _leaves() > 1:
+			if leaves() > 1:
 				line = "{key:move_up}/{key:move_down}  turn      " + line
 		_:
-			if tab == "letters" and _leaves() > 1:
+			if tab == "letters" and leaves() > 1:
 				line = "{key:interact}  turn      " + line
 			if count() > 1:
 				line = "{key:move_up}/{key:move_down}  choose      " + line
@@ -274,7 +274,7 @@ func choose(index: int, reveal := true) -> void:
 
 ## How many leaves the open page has: a letter delivered has two with Large
 ## reading text, the feats as many as they fill.
-func _leaves() -> int:
+func leaves() -> int:
 	match tab:
 		"letters":
 			return 2 if large and selected < pages.size() and pages[selected]["delivered"] else 1
@@ -286,7 +286,7 @@ func _leaves() -> int:
 
 
 func turn(by: int) -> void:
-	leaf = wrapi(leaf + by, 0, _leaves()) if tab == "letters" else clampi(leaf + by, 0, _leaves() - 1)
+	leaf = wrapi(leaf + by, 0, leaves()) if tab == "letters" else clampi(leaf + by, 0, leaves() - 1)
 	Sound.play("ui_page")
 	if tab == "letters":
 		letters.show_letter()

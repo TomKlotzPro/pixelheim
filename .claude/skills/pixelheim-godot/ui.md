@@ -146,8 +146,10 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 - `HudDock` (`world.hud.dock`) holds the health, the mana, the potions, the skills and the menu's book. Call its `refresh()` after a change to anything the hero shows.
 - In calm play the skills and the potions fade. Something new that needs them goes in `busy()` (keeps them up as long as it lasts) or calls `wake()` (brings them back once). `test_quiet_hud`.
 - What's placed by where a thing stands in the world goes through `Hud.to_screen(rect)`: on a phone or a tablet the canvas is offset, and a sum done by hand lands beside it.
+- The three pockets of potions: `Upkeep.quick(slot)` says what each holds, `put_quick` keeps the player's choice (`pack.quick`), `PlayerHealth.press_quick(slot)` drinks it (`test_quick_slots`).
 - Words over the world stand on paper (`UiStyle.plate`, `told`, `paper_tag`), never on a see-through box, or they are outlined floats.
 - The keys of a scene over the world are `UiStyle.plated_footer`. What hangs at the top right begins at `Hud.UNDER_CLOCK`; what comes at the top left keeps off `Hud.next_rect()`, the line that says where to go next.
+- A picture of the screen is as large as `get_visible_rect() * get_final_transform()`, never its texture: on a dense screen a frozen road covered the square.
 - A new piece of the HUD joins the rects the words keep off (`Hud.shown`). A flow's report says `hudclash=` when two overlap: it must stay empty.
 
 ## Saying something in play
@@ -172,6 +174,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 
 ## The map
 
+- The map is a double page of the book: its places are `book/map.json` (`tools/map_page_art.py`), its land is painted on the book's own paper (`MapPainting.in_book`). The lookout alone keeps its parchment.
 - `MapGround` works a map's page out from its own tiles, so a changed map is a changed chart.
 - A new kind of tile is drawn as grass there until it has its rows: `WASHES` for its colour, `SCATTER` and `PROPS` for what stands on it.
 - A new cave's floor goes in `FLOORS`, a door told from afar in `LANDMARKS`, a shop in `SIGNS`.

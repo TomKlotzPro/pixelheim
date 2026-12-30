@@ -25,7 +25,7 @@ func show_leaf() -> void:
 	Layout.clear(journal.listed)
 	var mark := journal.ruled("feats")
 	var rows := int(mark["rows"])
-	var leaves := journal._leaves()
+	var leaves := journal.leaves()
 	# A page pressed turns to what lies on its side.
 	for side in 2:
 		if journal.leaf + side * 2 - 1 in range(leaves):

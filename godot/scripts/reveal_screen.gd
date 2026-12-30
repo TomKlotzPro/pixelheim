@@ -74,16 +74,24 @@ func _open() -> void:
 	# And the light is the hour's, when the clock has moved on for it (a supper).
 	world.lights.process_mode = Node.PROCESS_MODE_ALWAYS
 	if not redraws:
+		_find_room()
 		_set_out()
 	_next()
+
+
+## Where people will stand, among all that stands or is about to: looked for
+## before what rises is out of sight (one stood before the square's fire bowl,
+## its flame on her head).
+func _find_room() -> void:
+	for stop in stops:
+		if stop.has("crowd"):
+			OpenGround.gather(world.view, stop)
 
 
 ## Every building on the tour shows its ruin until its stop: none is seen
 ## finished before it rises. And who its words are about, stood there.
 func _set_out() -> void:
 	for stop in stops:
-		if stop.has("crowd"):
-			OpenGround.gather(world.view, stop)
 		if stop.has("set"):
 			world.actors.add_child(stop["set"])
 	if world.map.id == "town":
@@ -124,6 +132,7 @@ func _change_town() -> void:
 		was.under = kept.under
 		was.stand = kept.stand
 		return
+	_find_room()
 	var stood := {}
 	for node: Node in kept.stand.get_children():
 		if node is AnimatedSprite2D:

@@ -181,7 +181,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 - Only the `actors` layer is interpolated between physics ticks. Move an actor by tween with `TWEEN_PROCESS_PHYSICS`, and switch interpolation off inside a `SubViewport`.
 - When the hero is put somewhere rather than walked there, call `world.camera_rig.cut()`.
 - Never turn on the project's snapping of transforms to pixels, nor hang the camera on the hero: every step would shake.
-- A hero who catches a corner by a hair is stepped round it by `Ways.past_corner` and `PlayerMoves._past_body`: no need to widen a way for that.
+- A hero stopped by a corner or a small thing steps round it (`PlayerMoves._aside`). The harness's `strolls` counts what still stops them.
 - The weight of a blow (stop, shove, shake, flash, squash) is `Juice`, in one place, and nothing with Reduce motion (`test_blow_weight`).
 
 ## Icons
