@@ -21,12 +21,14 @@ const KINDS: Dictionary[String, Dictionary] = {
 ## From white-hot to nearly out: the crown's red and gold, and each cloth a
 ## country's flag can have (realm.json's `cloths`).
 const TONES: Dictionary[String, Array] = {
-	"gold": ["fff6d0", "fdd873", "dc932c", "7d4a24"],
+	"gold": ["fff0b8", "f8c65c", "cf8428", "74421f"],
 	"red": ["ffd8b8", "ff6e50", "d42c38", "701c30"],
 	"blue": ["d2f0ff", "62aeff", "2f68dc", "223a86"],
 	"green": ["ecffc4", "8cd860", "3a9c4a", "1d5340"],
 	"plum": ["f6d6ff", "c47cf0", "8640c0", "44246e"],
 }
+const CORNERS: Array[Vector2] = [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]
+const TURNS: Array[int] = [0, 1, 2, 0, 2, 3]
 ## Quads enough for the kind that has the most (its sparks by its tail).
 const QUADS := 1760
 ## Its light comes up as it opens and goes down, slowly: never a flash. With
@@ -127,15 +129,19 @@ func _exit_tree() -> void:
 static func _sparks() -> ArrayMesh:
 	if _quads != null:
 		return _quads
+	# Filled in place: it is made as the first goes up, in the middle of play.
 	var points := PackedVector2Array()
 	var uvs := PackedVector2Array()
 	var indices := PackedInt32Array()
+	points.resize(QUADS * 4)
+	uvs.resize(QUADS * 4)
+	indices.resize(QUADS * 6)
 	for i in QUADS:
-		var first := points.size()
-		var number := Vector2(i, 0)
-		points.append_array([number, number, number, number])
-		uvs.append_array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN])
-		indices.append_array([first, first + 1, first + 2, first, first + 2, first + 3])
+		for corner in 4:
+			points[i * 4 + corner] = Vector2(i, 0)
+			uvs[i * 4 + corner] = CORNERS[corner]
+		for at in 6:
+			indices[i * 6 + at] = i * 4 + TURNS[at]
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
