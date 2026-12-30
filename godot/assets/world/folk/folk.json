@@ -76,5 +76,11 @@
   "pit_big": {"build": "huge", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "pit_lass": {"build": "lass", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "pit_old": {"build": "bent", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
-  "pit_lad": {"build": "child", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true}
+  "pit_lad": {"build": "child", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "captain": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "guard_odd": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "guard_even": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "guard_nan": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
+  "guard_john": {"build": "huge", "task": 4, "fps": 4, "stride": 4},
+  "guard_wick": {"build": "man", "task": 4, "fps": 4, "stride": 4}
 }
