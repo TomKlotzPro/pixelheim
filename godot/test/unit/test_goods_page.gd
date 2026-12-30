@@ -257,8 +257,11 @@ func test_the_mouse_reaches_the_shelves_and_the_pack() -> void:
 	var third := Vector2(counter.marks["shelves"]["columns"][2], float(counter.marks["shelves"]["boards"][0]) - 6.0) * Book.PX
 	_tap(third)
 	assert_eq([counter.selected, counter.resting, GameState.pack.gold], [2, false, 1000], "chosen, not bought")
+	var cost := int(counter.rows[2]["cost"])
 	_tap(third)
-	assert_eq(GameState.pack.gold, 1000 - int(counter.rows[2]["cost"]), "bought")
+	assert_eq(GameState.pack.gold, 1000 - cost, "bought")
+	_tap(third)
+	assert_eq([GameState.pack.gold, GameState.pack.is_equipped(GameState.pack.gear[-1]["uid"])], [1000 - cost, true], "put on, not bought twice")
 	_tap(third, MOUSE_BUTTON_WHEEL_DOWN)
 	assert_eq(counter.shelves.shelf, 1, "the next page of the shelves")
 	_tap((Vector2(counter.marks["list"]["at"][0], counter.marks["list"]["at"][1]) + Vector2(40, float(counter.marks["list"]["step"]) * 1.5)) * Book.PX)

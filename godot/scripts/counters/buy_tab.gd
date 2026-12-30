@@ -55,6 +55,10 @@ func _goods() -> Array[Dictionary]:
 			var since: String = Text.t("\nThe shop's own, since Pixelheim became a %s.") if shop_id == "odo" else (
 				Text.t("\nThe forge's own, since Pixelheim became a %s.") if shop_id == "smith" else Text.t("\nThe workshop's own, since Pixelheim became a %s."))
 			words += since % String(Town.tier(Economy.age_of(shop_id, item_id))["name"]).to_lower()
+		var bought := trade.waiting(item_id)
+		if not bought.is_empty():
+			out.append(_put_on(bought, words))
+			continue
 		out.append({
 			"key": "ware:" + str(item_id),
 			"label": Catalog.item_name(item_id), "cost": price, "icon": item_id, "item_id": item_id,
@@ -65,6 +69,20 @@ func _goods() -> Array[Dictionary]:
 			"action": func() -> void: _after(trade.buy_item(item_id), Text.t("Bought %s.") % Catalog.item_name(item_id), "Not enough gold."),
 		})
 	return out
+
+
+## A good whose twin waits in the pack, better than what's worn: E puts it on
+## before it buys another. A newcomer's first hat was paid for and never worn.
+func _put_on(bought: Dictionary, words: String) -> Dictionary:
+	return {
+		"key": "ware:" + String(bought["itemId"]),
+		"label": gear_label(bought), "price": Text.t("yours"), "icon": bought["itemId"], "item_id": bought["itemId"],
+		"piece": bought, "words": words, "verb": Text.t("put it on"), "enabled": true,
+		"action": func() -> void:
+			GameState.upkeep.equip(bought["uid"])
+			counter.status.text = Text.t("You put on %s.") % InventoryState.gear_name(bought)
+			Sound.play("equip"),
+	}
 
 
 ## The business's deed (BUY_PROPERTY): rent after every victory.

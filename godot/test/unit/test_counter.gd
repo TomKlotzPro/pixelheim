@@ -309,6 +309,17 @@ func test_a_piece_is_set_against_what_wearing_it_takes_off() -> void:
 	assert_eq(state.trade.worn_against("band_of_grit"), first, "both full: the first ring comes off, as equip does")
 
 
+func test_a_piece_bought_and_better_waits_to_be_put_on() -> void:
+	assert_true(state.trade.waiting("leather_cap").is_empty(), "none in the pack")
+	var cap := _carry("leather_cap")
+	assert_eq(state.trade.waiting("leather_cap"), cap, "a bare head: E puts it on")
+	state.upkeep.equip(cap["uid"])
+	assert_true(state.trade.waiting("leather_cap").is_empty(), "worn, it is for sale again")
+	_wear("iron_sword")
+	_carry("rusty_sword")
+	assert_true(state.trade.waiting("rusty_sword").is_empty(), "worse than what's worn: never asked for")
+
+
 # ---- prices, unchanged -------------------------------------------------------------
 
 func test_the_owner_still_pays_a_tenth_less() -> void:
