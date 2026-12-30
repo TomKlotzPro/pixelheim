@@ -121,6 +121,7 @@ func test_somebody_keeps_it_by_day_and_by_the_fire_at_night() -> void:
 				var cell := _cell(npc) + step
 				assert_true(map.is_walkable(cell) and not map.covered.has(cell) and not map.portals.has(cell), "%s on open ground at %s" % [who, cell])
 				assert_false(stood.has(cell), "%s at nobody's elbow" % who)
+				assert_false(view.patch_decks.values().any(func(deck: Array) -> bool: return deck.has(cell)), "%s in no patch of herbs at %s" % [who, cell])
 				stood[cell] = true
 			for line: String in npc.get("lines", [npc.get("line", "")]) + npc.get("evening", {}).get("lines", []):
 				assert_false(said.has(line), "said once: %s" % line)

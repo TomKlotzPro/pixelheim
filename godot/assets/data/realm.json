@@ -245,14 +245,14 @@
         {
           "name": "Linnet",
           "sprite": "recruit_bow",
-          "x": 20,
-          "y": 21,
+          "x": 21,
+          "y": 24,
           "wander": true,
           "lines": ["They left us their chairs. We need a ladder.", "You can see the whole wood from up there. We take turns."],
           "evening": {"mapId": "deepwood", "x": 18, "y": 23, "face": "left", "lines": ["He takes requests now. We shouted one. He sang the goat."]}
         },
         {
-          "sprite": "crowd_player",
+          "sprite": "crowd_reader",
           "x": 19,
           "y": 24,
           "face": "left",
@@ -290,8 +290,8 @@
         {
           "name": "Marl",
           "sprite": "recruit_spear",
-          "x": 52,
-          "y": 20,
+          "x": 39,
+          "y": 27,
           "wander": true,
           "lines": ["One of them comes by on Sundays to ask if we still get paid.", "I say yes. He sits down for a while."],
           "evening": {
@@ -317,7 +317,7 @@
       "sent": "The captain marches north in three pairs of socks. Join them at the yetis' camp.",
       "report": "The yetis have gone back up, Majesty. We're keeping the fire they left. It's a good fire.",
       "away": {"x": 43, "y": 4},
-      "post": [{"art": "standard_crown", "x": 49, "y": 14}, {"art": "spear_rack", "x": 48, "y": 12}, {"art": "supply_crates", "x": 42, "y": 16}],
+      "post": [{"art": "standard_crown", "x": 50, "y": 14}, {"art": "spear_rack", "x": 48, "y": 12}, {"art": "supply_crates", "x": 42, "y": 16}],
       "keepers": [
         {
           "name": "Hob",
