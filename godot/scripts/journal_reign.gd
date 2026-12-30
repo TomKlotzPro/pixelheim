@@ -60,6 +60,8 @@ func show_leaf() -> void:
 	Layout.clear(journal.listed)
 	var mark := _marks()
 	var rows := int(mark["rows"])
+	# In Large text as large as keeps a line to its row: over on a second, it lay on the next one's name.
+	var smaller: Array = [20, 18, 17, 16] if journal.large else []
 	for spot in mini(2 * rows, journal.pages.size() - journal.leaf * 2 * rows):
 		var entry := journal.pages[journal.leaf * 2 * rows + spot]
 		var corner: Array = mark["columns"][spot / rows]
@@ -67,10 +69,10 @@ func show_leaf() -> void:
 		var y: float = corner[1] + (spot % rows) * mark["size"][1]
 		journal.art.stamp(journal.listed, "journal/reign_" + String(entry["stamp"]), [x + mark["stamp"][0], y + mark["stamp"][1]])
 		var name: Array = mark["name"]
-		BookSheet.write(journal.listed, entry["name"], [x + name[0], y + name[1], name[2], name[3]], journal.sizes([20, 19, 18, 17, 16]), UiStyle.INK, true)
+		BookSheet.write(journal.listed, entry["name"], [x + name[0], y + name[1], name[2], name[3]], journal.sizes([20, 19, 18, 17, 16]) + smaller, UiStyle.INK, true)
 		if entry["day"] >= 0:
 			var day: Array = mark["day"]
 			var ends := JournalScreen.LEFT_ENDS if spot < rows else JournalScreen.RIGHT_ENDS
 			BookSheet.write(journal.listed, Text.t("Day %d") % (int(entry["day"]) + 1), [ends - day[2], y + day[1], day[2], day[3]], journal.sizes([17, 16]), UiStyle.FADED, false, "right")
 		var line: Array = mark["line"]
-		BookSheet.write(journal.listed, entry["line"], [x + line[0], y + line[1], line[2], line[3]], journal.sizes([18, 17, 16]), UiStyle.FADED)
+		BookSheet.write(journal.listed, entry["line"], [x + line[0], y + line[1], line[2], line[3]], journal.sizes([18, 17, 16]) + smaller, UiStyle.FADED)
