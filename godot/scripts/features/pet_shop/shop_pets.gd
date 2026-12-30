@@ -31,9 +31,9 @@ static func in_basket(town: SettlementState) -> Array:
 	return _behind(town).filter(func(id: String) -> bool: return id not in in_window(town)).slice(0, 1)
 
 
-## The hero's own who aren't beside them.
+## The hero's own who aren't beside them, until they have a room at the castle.
 static func _behind(town: SettlementState) -> Array:
-	return (town.pets.get("own", {}) as Dictionary).keys().filter(func(id: String) -> bool: return id != Pets.beside(town))
+	return [] if PetHome.open(town) else (town.pets.get("own", {}) as Dictionary).keys().filter(func(id: String) -> bool: return id != Pets.beside(town))
 
 
 func build(view: MapView, slices: Slicer) -> void:

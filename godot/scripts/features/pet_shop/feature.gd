@@ -22,19 +22,27 @@ var _letter := ""
 
 ## One bought leaves the window, one left behind is seen there; and the
 ## morning after the village has grown, a word from Hortense on who came in
-## waits for the hero in town.
+## waits for the hero in town; or after the castle has, on where theirs live now.
 func every_second(world: World) -> void:
 	ShopPets.keep(world.view)
+	# From the second after, with nothing else being said: the court speaks of
+	# its own morning in the same one, and cut the letter short.
+	if _letter != "" and not world.messages.up() and world.map.id in ["town", RoomArt.HOME]:
+		_read_out(world)
 	var day := Gathering.day_of(GameState.world.steps)
 	if _day == day - 1:
 		_letter = Pets.letter(GameState.settlement, GameState.progression.story_seen) if "pet_shop" in GameState.settlement.projects else ""
+		if _letter == "":
+			_letter = PetHome.letter(GameState.settlement, GameState.progression.story_seen)
 	_day = day
-	if _letter == "" or world.map.id != "town":
-		return
+
+
+func _read_out(world: World) -> void:
+	var said := PetHome.written(GameState.progression.story_seen) if _letter == PetHome.LETTER else Text.t("A letter from Hortense: \"A new little one has come in. Hurry. It's eating the straw.\"")
 	GameState.mark_seen(_letter)
 	_letter = ""
 	Sound.play("ui_page")
-	world.messages.flash(Text.t("A letter from Hortense: \"A new little one has come in. Hurry. It's eating the straw.\""))
+	world.messages.flash(said)
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:

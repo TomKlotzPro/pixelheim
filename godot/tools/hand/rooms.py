@@ -470,8 +470,9 @@ SHELLS = {
     'alchemist': ('home_mended', 20, 12, [150, 208, 240], [(9, 3), (13, 3), (4, 6)]), 'hall': ('hall', 30, 12, [272], [(9, 3), (17, 4), (22, 6)]),
     'observatory': ('observatory', 20, 12, [], [(6, 3), (12, 4), (15, 4)]), 'keep': ('stone', 20, 12, [], [(6, 5), (12, 5)]), 'morvax': ('stone', 18, 11, [88], [(7, 4), (2, 4), (12, 4)]),
     'home_bare': ('home_bare', 15, 12, [136], [(6, 4), (9, 3)]), 'home_mended': ('home_mended', 26, 12, [96], [(4, 4), (14, 4), (20, 4)]), 'home_fine': ('home_fine', 30, 12, [96], [(4, 4), (14, 4), (21, 6)]),
-    'castle': ('castle', 39, 14, [96], [(19, 6), (8, 5), (30, 8)], 19),
+    'castle': ('castle', 39, 14, [96], [(19, 6), (8, 5), (30, 8), (2, 7)], 19), 'pets': ('pets', 30, 14, [208], [(14, 6), (6, 5), (6, 9), (22, 10)], None),
 }
+SIDE = {'castle': 'left', 'pets': 'right'}                                    # a door through a side wall, on rows 6 and 7 of the map: the hall's and the animals' room's give on one passage
 
 
 def castle_wall(c):
@@ -516,16 +517,68 @@ def castle_floor(c, worn):
     c.put(s, x0, 0)
 
 
-GREAT = {'castle': (castle_wall, castle_floor, 'stone')}                      # a look of one whole room, never cut into small pieces
+def pets_floor(c, worn):
+    """The hall's boards, longer trodden by more feet; stone before the fire, where sparks fall; and what claws have written here and there."""
+    boards(c, 85, WAXED, (5, 7), (50, 120), worn, .08)
+    x0, x1, deep = 7 * 16, 19 * 16 - 1, 50                                    # the hearth's stone, its kerb on three sides
+    s = Cel(x1 - x0 + 1, deep)
+    flags(s, 91, [('ash', 3), ('ash', 3), ('ash', 2)], (14, 18), (22, 38))
+    s.rect(0, deep - 4, s.w - 1, deep - 1, C('stone', 2)); s.rect(0, deep - 4, s.w - 1, deep - 4, C('stone', 3)); s.rect(0, deep - 1, s.w - 1, deep - 1, C('stone', 0))
+    for x in (0, s.w - 4):
+        s.rect(x, 0, x + 3, deep - 1, C('stone', 2)); s.rect(x, 0, x, deep - 1, C('stone', 3)); s.rect(x + 3, 0, x + 3, deep - 1, C('stone', 0))
+    for x in range(23, s.w - 8, 31):
+        s.rect(x, deep - 3, x, deep - 2, C('stone', 1))
+    c.put(s, x0, 0)
+    for x, y, long, lean in ((58, 70, 13, -1), (344, 118, 11, -1), (372, 60, 12, 1), (176, 142, 12, 1), (322, 74, 10, -1)):   # three claws at a time
+        for k in range(3):
+            for i in range(long - abs(k - 1) * 2):
+                if (i + k) % 7 != 5:
+                    nudge(c, x + k * 3 + lean * (i // 3), y + i + k, -1)
+
+
+GREAT = {'castle': (castle_wall, castle_floor, 'stone'), 'pets': (castle_wall, pets_floor, 'stone')}   # a look of one whole room, never cut into small pieces
+
+
+def passage(c, right, seed):
+    """A way through a side wall, two cells wide, into a covered passage: its back wall, its worn flags, going off into the dark."""
+    face, ground = Cel(32, 32), Cel(32, 32)
+    ashlar(face, 0, 0, 31, 31, seed, 3, 6, 15); face.rect(0, 29, 31, 31, C('stone', 2)); face.rect(0, 29, 31, 29, C('stone', 4)); face.rect(0, 31, 31, 31, C('stone', 0))
+    flags(ground, seed + 1, [('ash', 3), ('ash', 3), ('ash', 2)], (9, 12), (12, 20))
+    x0, y0 = (c.w - 32 if right else 0), 16 + 6 * 16
+    far = np.arange(32)[None, :] if right else 31 - np.arange(32)[None, :]    # how deep into the passage, from the room
+    for cel, y in ((face, 0), (ground, 5)):
+        rag = (noise(32, 32, 7, seed + y, 5) - .5) * 5
+        for deep in (8, 13, 18, 23):
+            cel.shade(far + rag > deep, -1)
+        cel.fill(far + rag > 28, 'ink', 2)
+    c.put(face, x0, y0 - 32); c.put(ground, x0, y0)
+    wall_x = c.w - 32 if right else 24                                        # the wall itself, cut through: its thickness is one hollowed stone
+    c.rect(wall_x, y0 - 40, wall_x + 7, y0 - 1, C('stone', 0))
+    for y, n, kind in ((y0 - 40, 24, 'top'), (y0 + 32, 24, 'front')):
+        s = Cel(n, 8)
+        coping(s, seed + y, 'stone')
+        s = turned(s, kind)
+        s.shade((far[:, 8:] if right else far[:, :24]) > 18, -1); s.shade((far[:, 8:] if right else far[:, :24]) > 24, -1)
+        c.put(s, x0 + (8 if right else 0), y)
+    s = Cel(36, 8)
+    coping(s, seed + 7, 'stone')
+    c.put(turned(s, 'side_right' if right else 'side_left'), wall_x, y0 - 40)
+    c.map(wall_x, y0, ['32222223'] + ['23333332', '23444432', '23444432', '23444432'] * 7 + ['23333332', '22333322', '12222221'], {q: C('stone', int(q)) for q in '1234'})
+    c.rect(wall_x, y0 + 15, wall_x + 7, y0 + 15, C('stone', 1)); c.rect(wall_x + 2, y0 + 16, wall_x + 5, y0 + 16, C('stone', 4))
+    for y in (y0 - 5, y0 + 32):                                               # a dressed block at each end of the cut, a gilt ring let into it
+        c.rect(wall_x - 1, y, wall_x + 8, y + 4, C('stone', 3)); c.rect(wall_x - 1, y, wall_x + 8, y, C('stone', 5)); c.rect(wall_x - 1, y, wall_x - 1, y + 4, C('stone', 4))
+        c.rect(wall_x + 8, y + 1, wall_x + 8, y + 4, C('stone', 1)); c.rect(wall_x - 1, y + 4, wall_x + 8, y + 4, C('stone', 1)); c.rect(wall_x + 2, y + 2, wall_x + 5, y + 2, C('gilt', 1)); c.dot(wall_x + 2, y + 2, C('gilt', 3))
+    c.rect(c.w - 1 if right else 0, 0, c.w - 1 if right else 0, c.h - 1, -1)
 
 
 def shell(name):
     """An empty room, whole. The picture is the room's cells and one row over them; (0, 16) is the corner of cell (0, 0)."""
-    look, w, h, fires, ways, out = (*SHELLS[name], 8)[:6]                      # `out`: the door's cell
+    look, w, h, fires, ways, out = (*SHELLS[name], 8)[:6]                      # `out`: the door's cell, None for a room with none but in its side
     wall, floor, ramp = {**LOOKS, **GREAT}[look]
     seed = sum(map(ord, name))
     c = Cel(w * 16, h * 16 + 16)
-    inner, deep, door = (w - 4) * 16, (h - 4) * 16, (out - 1.5) * 16
+    inner, deep = (w - 4) * 16, (h - 4) * 16
+    way = ((out - 1.5) * 16, deep) if out else (inner, 80)
     face = Cel(inner, 32)
     wall(face)
     yy, xx = grid_of(face)
@@ -537,7 +590,7 @@ def shell(name):
     yy, xx = grid_of(ground)
     worn = np.zeros((deep, inner))
     for a, b in ways:                                                        # from the door to where one goes, each bends a little
-        x0, y0, x1, y1 = door, deep, (a - 1.5) * 16, (b - 1.5) * 16
+        x0, y0, x1, y1 = *way, (a - 1.5) * 16, (b - 1.5) * 16
         k = np.clip(((xx - x0) * (x1 - x0) + (yy - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
         worn = np.maximum(worn, 1 - np.hypot(xx - x0 - k * (x1 - x0) - 7 * np.sin(k * 3), yy - y0 - k * (y1 - y0)) / 34)
     floor(ground, worn)
@@ -553,7 +606,10 @@ def shell(name):
         s = Cel(16, 16)
         corner(s, kind, ramp)
         c.put(s, x, y)
-    c.put(threshold(ramp), out * 16 - 9, (h - 1) * 16 - 1)
+    if out:
+        c.put(threshold(ramp), out * 16 - 9, (h - 1) * 16 - 1)
+    if name in SIDE:
+        passage(c, SIDE[name] == 'right', seed)
     return c, {'foot': [w * 8, h * 16 + 15], 'room': [w, h], 'look': look}
 
 

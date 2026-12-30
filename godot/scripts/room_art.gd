@@ -7,8 +7,9 @@ class_name RoomArt
 ## what it blocks; RoomsLayer draws it.
 
 ## Every room behind a door: the town's, Liane's over the ice cave and Captain
-## Hale's over the cellars (PIX-256), Morvax's at the top of the mountain road.
-const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "town_house", "observatory", "keep", "morvax_forge"]
+## Hale's over the cellars (PIX-256), Morvax's at the top of the mountain road, the
+## animals' off the castle's hall (PetHome).
+const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "town_house", "observatory", "keep", "morvax_forge", "pet_room"]
 ## Those with a floor of flags, for the feet on it (World.step_at).
 const STONE_ROOMS := ["town_smith", "keep", "morvax_forge"]
 ## Rooms with no window to the day: Morvax's forge is cut into the rock.
@@ -44,12 +45,12 @@ static func layouts() -> Dictionary:
 
 
 ## Where a room's furniture may not stand: the keepers and the cells about
-## them, the way in from each door and the spawn, a stairwell and the floor
+## them, the way in from each door, in the front wall or a side one, and the spawn, a stairwell and the floor
 ## round it.
 static func reserved(data: MapData) -> Dictionary:
 	var out := {data.spawn: true}
 	for cell: Vector2i in data.portals:
-		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.UP * 2]:
+		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.UP * 2, Vector2i.LEFT, Vector2i.RIGHT]:
 			out[cell + step] = true
 	for npc: Dictionary in Npcs.townsfolk():
 		if npc.get("mapId", "") == data.id:

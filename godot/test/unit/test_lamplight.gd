@@ -340,10 +340,13 @@ func test_morvaxs_forge_is_cold() -> void:
 
 
 ## What holds a flame stays whole when the hero stands behind it: seen through,
-## it left its candles hanging in the air.
+## it left its candles hanging in the air. But a post, which would hide them
+## whole, and is seen through with its lantern on (RoomsLayer).
 func test_no_flame_without_its_candle() -> void:
 	for id: String in RoomArt.ROOMS:
-		var burning := _glows(_view(MapData.load_tiered(id, [], 1))).filter(func(glow: Node2D) -> bool: return glow.material == Lights.unshaded())
+		var view := _view(MapData.load_tiered(id, [], 1))
+		var posts := (view.room["pieces"] as Array).filter(func(piece: Dictionary) -> bool: return String(piece["name"]).begins_with("post_")).map(func(piece: Dictionary) -> Vector2: return piece["foot"])
+		var burning := _glows(view).filter(func(glow: Node2D) -> bool: return glow.material == Lights.unshaded() and (glow.get_parent() as Node2D).position not in posts)
 		assert_gt(burning.size(), 0, id)
 		for glow: Node2D in burning:
 			var stands: Node2D = glow.get_parent().get_child(0)

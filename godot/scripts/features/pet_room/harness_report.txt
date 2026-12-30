@@ -1,0 +1,4 @@
+# The animals' room: `field | says`, as the core's (scripts/harness_fields/),
+# which it joins after its head, by name; its function is
+# `field_petroom(report)` in feature.gd.
+petroom | the castle's room for the hero's animals, once they are in it: who is at home there and what each is at (sleep, sit, about, homeward), and who is beside the hero: cat sleep, dog about; beside dragonet

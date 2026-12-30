@@ -83,6 +83,8 @@ func test_who_is_seen_there() -> void:
 	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [["dog"], []])
 	Pets.take(town, "")
 	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [["dog"], ["cat"]])
+	town.house = {"owned": true, "tier": Crowning.CASTLE}
+	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [[], []], "at the castle they have a room of their own")
 
 
 ## The keys that move and choose write its name, as every other does, and Enter
