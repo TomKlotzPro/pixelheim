@@ -17,7 +17,7 @@ class_name HouseArt
 ## "arms" are over the door.
 
 const TILE := MapView.TILE
-const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_pets", Rampart.FAMILY]
+const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_pets", "houses_quarter", Rampart.FAMILY]
 ## Which picture stands at each door, by map.
 const STANDS := {
 	"town": {
@@ -25,6 +25,9 @@ const STANDS := {
 		Yards.MAREN: "home_moss", Yards.UPPER: "home_tile", Yards.LANE_WEST: "home_tile_west", Yards.HOME: "home_wide",
 		Yards.LANE_EAST: "cottage_moss", Yards.FARM: "farmhouse", Yards.THATCH: "cottage_thatch", Yards.MOSS: "cottage_east",
 		Yards.SLATE: "barn", Yards.LAWN: "lawn_house", Yards.WEST: "blue_house", Yards.STEAD: "crimson_house", Yards.PETS: "pet_shop",
+		# The new quarter, over the river.
+		Vector2i(89, 18): "guildhall", Vector2i(103, 18): "playhouse", Vector2i(88, 29): "bakery", Vector2i(102, 29): "tall_house_red",
+		Vector2i(89, 9): "counting_house", Vector2i(103, 9): "bathhouse", Vector2i(88, 38): "tall_house_blue", Vector2i(102, 38): "tall_house_green",
 	},
 	"saltmere": {Vector2i(37, 14): "salt_big", Vector2i(22, 14): "salt_long", Vector2i(44, 14): "salt_small"},
 	"blackiron": {Vector2i(7, 15): "iron_small", Vector2i(19, 15): "iron_long", Vector2i(32, 25): "iron_thatch"},
