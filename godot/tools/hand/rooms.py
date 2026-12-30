@@ -470,9 +470,18 @@ SHELLS = {
     'alchemist': ('home_mended', 20, 12, [150, 208, 240], [(9, 3), (13, 3), (4, 6)]), 'hall': ('hall', 30, 12, [272], [(9, 3), (17, 4), (22, 6)]),
     'observatory': ('observatory', 20, 12, [], [(6, 3), (12, 4), (15, 4)]), 'keep': ('stone', 20, 12, [], [(6, 5), (12, 5)]), 'morvax': ('stone', 18, 11, [88], [(7, 4), (2, 4), (12, 4)]),
     'home_bare': ('home_bare', 15, 12, [136], [(6, 4), (9, 3)]), 'home_mended': ('home_mended', 26, 12, [96], [(4, 4), (14, 4), (20, 4)]), 'home_fine': ('home_fine', 30, 12, [96], [(4, 4), (14, 4), (21, 6)]),
-    'castle': ('castle', 39, 14, [96], [(19, 6), (8, 5), (30, 8), (2, 7)], 19), 'pets': ('pets', 30, 14, [208], [(14, 6), (6, 5), (6, 9), (22, 10)], None),
+    'castle': ('castle', 39, 22, [96], [(19, 6), (8, 5), (30, 8), (2, 7), (2, 13), (2, 18), (36, 7), (36, 13), (36, 18)], 19),
+    'pets': ('pets', 30, 14, [208], [(14, 6), (6, 5), (6, 9), (22, 10)], None),
+    'chamber': ('chamber', 30, 14, [96], [(14, 6), (8, 5)], None),
+    'library': ('library', 30, 14, [], [(14, 6), (24, 5)], None),
+    'kitchen': ('kitchen', 30, 14, [192], [(13, 5), (4, 6)], None),
+    'garden': ('garden', 30, 14, [], [(14, 6), (24, 5)], None),
+    'armoury': ('armoury', 30, 14, [], [(14, 6), (24, 6)], None),
 }
-SIDE = {'castle': 'left', 'pets': 'right'}                                    # a door through a side wall, on rows 6 and 7 of the map: the hall's and the animals' room's give on one passage
+SIDE = {  # the doors through side walls: which wall, and the upper of the two rows of the map it opens on. A room's and the hall's give on one passage
+    'castle': (('left', 6), ('left', 12), ('left', 17), ('right', 6), ('right', 12), ('right', 17)), 'pets': (('right', 6),),
+    'chamber': (('right', 6),), 'kitchen': (('right', 6),), 'library': (('left', 6),), 'garden': (('left', 6),), 'armoury': (('left', 6),),
+}
 
 
 def castle_wall(c):
@@ -536,15 +545,51 @@ def pets_floor(c, worn):
                     nudge(c, x + k * 3 + lean * (i // 3), y + i + k, -1)
 
 
-GREAT = {'castle': (castle_wall, castle_floor, 'stone'), 'pets': (castle_wall, pets_floor, 'stone')}   # a look of one whole room, never cut into small pieces
+def chamber_floor(c, worn):
+    """The hall's boards, waxed by somebody else for once."""
+    boards(c, 101, WAXED, (5, 7), (60, 130), worn, .06)
 
 
-def passage(c, right, seed):
-    """A way through a side wall, two cells wide, into a covered passage: its back wall, its worn flags, going off into the dark."""
+def library_floor(c, worn):
+    """Old dark boards, the ones that don't creak."""
+    boards(c, 103, DARK, (5, 7), (60, 130), worn, .08)
+
+
+def kitchen_floor(c, worn):
+    """Flags, scrubbed every evening and spilled on every morning."""
+    flags(c, 107, [('ash', 3), ('ash', 3), ('ash', 2)], (12, 17), (18, 34), worn)
+
+
+def garden_floor(c, worn):
+    """Wet flags, and along the back wall a bed of earth behind its kerb."""
+    flags(c, 109, [('ash', 2), ('ash', 3), ('ash', 2)], (12, 17), (18, 34), worn)
+    bed = Cel(c.w, 22)
+    earth(bed, 113)
+    bed.rect(0, 18, c.w - 1, 21, C('stone', 2)); bed.rect(0, 18, c.w - 1, 18, C('stone', 3)); bed.rect(0, 21, c.w - 1, 21, C('stone', 0))
+    for x in range(27, c.w - 8, 33):
+        bed.rect(x, 19, x, 20, C('stone', 1))
+    c.put(bed, 0, 0)
+
+
+def armoury_floor(c, worn):
+    """Broad boards that have had things dropped on them."""
+    boards(c, 127, OLD, (6, 9), (46, 118), worn, .14)
+
+
+GREAT = {  # a look of one whole room, never cut into small pieces
+    'castle': (castle_wall, castle_floor, 'stone'), 'pets': (castle_wall, pets_floor, 'stone'),
+    'chamber': (castle_wall, chamber_floor, 'stone'), 'library': (castle_wall, library_floor, 'stone'),
+    'kitchen': (castle_wall, kitchen_floor, 'stone'), 'garden': (castle_wall, garden_floor, 'stone'),
+    'armoury': (castle_wall, armoury_floor, 'stone'),
+}
+
+
+def passage(c, right, row, seed):
+    """A way through a side wall at `row` and the one under it, into a covered passage: its back wall, its worn flags, going off into the dark."""
     face, ground = Cel(32, 32), Cel(32, 32)
     ashlar(face, 0, 0, 31, 31, seed, 3, 6, 15); face.rect(0, 29, 31, 31, C('stone', 2)); face.rect(0, 29, 31, 29, C('stone', 4)); face.rect(0, 31, 31, 31, C('stone', 0))
     flags(ground, seed + 1, [('ash', 3), ('ash', 3), ('ash', 2)], (9, 12), (12, 20))
-    x0, y0 = (c.w - 32 if right else 0), 16 + 6 * 16
+    x0, y0 = (c.w - 32 if right else 0), 16 + row * 16
     far = np.arange(32)[None, :] if right else 31 - np.arange(32)[None, :]    # how deep into the passage, from the room
     for cel, y in ((face, 0), (ground, 5)):
         rag = (noise(32, 32, 7, seed + y, 5) - .5) * 5
@@ -578,7 +623,7 @@ def shell(name):
     seed = sum(map(ord, name))
     c = Cel(w * 16, h * 16 + 16)
     inner, deep = (w - 4) * 16, (h - 4) * 16
-    way = ((out - 1.5) * 16, deep) if out else (inner, 80)
+    way = ((out - 1.5) * 16, deep) if out else (inner if SIDE[name][0][0] == 'right' else 0, 80)
     face = Cel(inner, 32)
     wall(face)
     yy, xx = grid_of(face)
@@ -608,8 +653,8 @@ def shell(name):
         c.put(s, x, y)
     if out:
         c.put(threshold(ramp), out * 16 - 9, (h - 1) * 16 - 1)
-    if name in SIDE:
-        passage(c, SIDE[name] == 'right', seed)
+    for side, row in SIDE.get(name, ()):
+        passage(c, side == 'right', row, seed + row - 6)
     return c, {'foot': [w * 8, h * 16 + 15], 'room': [w, h], 'look': look}
 
 

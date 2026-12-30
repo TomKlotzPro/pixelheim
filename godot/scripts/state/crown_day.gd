@@ -90,11 +90,12 @@ static func _to_sign(state: GameStateScript) -> Dictionary:
 	return {}
 
 
-## At `piece` of the castle's hall, "" for the square.
+## At `piece`, in whichever room of the castle it stands; "" for the square.
 static func _told(row: String, title: String, step: String, detail: String, piece: String) -> Dictionary:
 	var out := Bearing.at_place(title, step, "town", Town.square())
-	if piece != "":
-		var stands := RoomArt.placed("%s@%d" % [RoomArt.HOME, Crowning.CASTLE], piece)
-		out = Bearing.at_place(title, step, RoomArt.HOME, Vector2i(stands.get_center().x, stands.end.y))
-		out["place"] = Text.t("Your castle")
+	for room: String in ["%s@%d" % [RoomArt.HOME, Crowning.CASTLE]] + RoomArt.WINGS:
+		var stands := RoomArt.placed(room, piece)
+		if stands.has_area():
+			out = Bearing.at_place(title, step, room.get_slice("@", 0), Vector2i(stands.get_center().x, stands.end.y))
+			out["place"] = Text.t("Your castle")
 	return out.merged({"row": row, "detail": detail, "due": true})
