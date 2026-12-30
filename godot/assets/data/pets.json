@@ -1,5 +1,5 @@
 {
-  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
+  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone; `dives`: it is in the air all through the fight, down on the foe the hero struck and up again; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
   "every": 5,
   "home": 0.5,
   "kinds": [
@@ -58,14 +58,21 @@
         {"id": "ash", "name": "Ash grey", "called": "Clinker"}
       ],
       "ages": ["Owlet", "Young owl", "Horned owl", "Great horned owl", "The Grand Duke"],
-      "fights": {"kind": "dives", "health": [0.4, 0.5, 0.6, 0.7, 0.85], "blow": [1.2, 1.25, 1.3, 1.35, 1.4], "every": [2.4, 2.4, 2.4, 2.6, 2.6], "draws": 0},
+      "fights": {
+        "kind": "dives",
+        "health": [0.4, 0.5, 0.6, 0.7, 0.85],
+        "blow": [1.2, 1.25, 1.3, 1.35, 1.4],
+        "every": [2.4, 2.4, 2.4, 2.6, 2.6],
+        "draws": 0,
+        "lands": "claw"
+      },
       "does": "Falls on them out of the air, and is gone. Nobody hears a thing.",
       "tricks": [
         {"id": "night_eyes", "name": "See in the dark", "does": "By night and under the ground, you see further."},
         {"id": "silent_wings", "name": "Silent wings", "does": "By night, foes take longer to notice you."},
-        {"id": "point_out", "name": "Point out", "does": "The foe it has struck feels your blows more."},
+        {"id": "point_out", "name": "Point out", "does": "It marks the foe it has struck, and you hit that one harder."},
         {"id": "feather_storm", "name": "Storm of feathers", "does": "It strikes three foes in one pass."},
-        {"id": "wisdom", "name": "Wisdom", "does": "You learn a little more from everything. It looks as if it knew already."}
+        {"id": "wisdom", "name": "Wisdom", "does": "You learn more from every fight. It looks as if it knew already."}
       ]
     },
     {

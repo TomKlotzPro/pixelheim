@@ -716,6 +716,11 @@ func _barked(_foes: Array) -> void:
 	pass
 
 
+## A foe at `at` would see the hero: whether, with it there, it doesn't.
+func hushes(_at: Vector2) -> bool:
+	return false
+
+
 ## A blow of `damage` meant for the hero: whether it took it for them.
 func steps_in(_damage: int) -> bool:
 	return false

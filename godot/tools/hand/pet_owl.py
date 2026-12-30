@@ -12,6 +12,7 @@ CELLS = (32, 48, 48, 72, 96)
 STRIDES = (5, 6, 7, 8, 9)  # its feet are off the ground: this only says how fast its wings beat
 COATS = ('brown', 'snowy', 'ash')
 MORE = (('fly', 6, 10, True),)  # what it does beside what they all do (pets.ACTS)
+FPS = {'sit': .8}  # its head turns, and stays there a while
 FLOOR = {32: 26, 48: 38, 72: 60, 96: 82}
 YAW, STANDS = .62, .98  # towards us, in the air and on its feet; away it is turned as much the other way
 

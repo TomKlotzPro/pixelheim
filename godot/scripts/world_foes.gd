@@ -668,7 +668,10 @@ func can_notice(enemy: Node) -> bool:
 	# In the night watch's slippers, only from half as far.
 	if at.distance_to(world.player.global_position) > Packs.tiles("noticeTiles") / 2.0 and HeroRules.passives(GameState.hero, GameState.pack)["softStep"]:
 		return false
-	return Packs.can_see(world.map, Vector2i((at / MapView.TILE).floor()), Vector2i((world.player.position / MapView.TILE).floor()))
+	if not Packs.can_see(world.map, Vector2i((at / MapView.TILE).floor()), Vector2i((world.player.position / MapView.TILE).floor())):
+		return false
+	# Nor, by night, with an owl about, from as far as it would.
+	return world.pet == null or not world.pet.hushes(at)
 
 
 ## Whether a named foe sits its throne while its guards (its `guards`, a
