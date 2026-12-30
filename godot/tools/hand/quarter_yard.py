@@ -95,30 +95,6 @@ def quarter_costumes():
     return done(c, 29.5, sway=[[10, rope(10), 40, g - rope(10) - 4]])
 
 
-def quarter_trunk():
-    """The players' trunk: a paper crown, a wooden sword, a ruff, and one feather that has been six different birds."""
-    c, yy, xx = canvas(40, 40)
-    lay(c, lambda n: [n.rect(8, 9, 31, 17, C('timber', 1)), n.rect(8, 7, 31, 9, C(O, 3)), n.rect(9, 7, 30, 7, C(O, 5)), n.rect(8, 8, 8, 17, C(O, 4)), n.rect(31, 8, 31, 17, C(O, 1))])  # the lid, thrown back
-    lay(c, lambda n: [n.line(27, 20, 33, 4, C('pale', 5)), n.line(28, 20, 34, 4, C('pale', 3)), n.line(28, 13, 33, 15, C('amber', 3)), n.line(28, 14, 33, 16, C('amber', 1))])
-
-    def feather(n):
-        for i in range(15):
-            x = 13 - round(4 * np.sin(i / 9)) - i // 6
-            n.rect(x - 1, 19 - i, x + 1 - (i > 12), 19 - i, C('water', 3)); n.dot(x - 1, 19 - i, C('water', 4)); n.dot(x + 1, 19 - i, C('water', 2))
-        n.map(6, 4, ['.aab.', 'aggcb', 'agGcb', '.bbb.'], {'a': C('water', 4), 'b': C('water', 2), 'c': C('blue', 1), 'g': C('gilt', 4), 'G': C('gilt', 2)})
-    lay(c, feather)
-    lay(c, lambda n: n.map(15, 12, ['a..a..a..', 'aa.aa.ab.', 'aaaaaaab.', 'acaaacab.', 'aaaaaabb.'], {'a': C('amber', 4), 'b': C('amber', 2), 'c': C('madder', 2)}))
-
-    def chest_(n):
-        n.rect(6, 18, 33, 33, C(O, 3)); n.rect(6, 18, 33, 18, C(O, 5)); n.rect(6, 19, 33, 19, C(O, 4)); n.rect(6, 25, 33, 25, C(O, 1)); n.rect(6, 26, 33, 26, C(O, 4)); n.rect(6, 32, 33, 33, C(O, 1)); n.rect(33, 18, 33, 33, C(O, 1)); n.rect(6, 18, 6, 32, C(O, 5))
-        for x in (10, 27):
-            n.rect(x, 18, x + 2, 33, C('madder', 2)); n.rect(x, 18, x, 33, C('madder', 3)); n.rect(x + 2, 18, x + 2, 33, C('madder', 1)); n.dot(x + 1, 21, C('gilt', 4)); n.dot(x + 1, 29, C('gilt', 3))
-        n.map(17, 22, ['ggg.', 'gkgh', 'gkgh', '.gh.'], {'g': C('gilt', 3), 'h': C('gilt', 1), 'k': INK})
-    lay(c, chest_)
-    lay(c, lambda n: n.map(12, 16, ['.a5a5a5a5a5a.', 'a5b5b5b5b5b5a', '5b.b5b5b5b.b5', '...b.b.b.b...'], {'a': C('plaster', 5), '5': C('plaster', 4), 'b': C('plaster', 2)}), line=('plaster', 1))
-    return done(c, 19.5)
-
-
 def quarter_bread_cart():
     """The baker's round: twice about the quarter at seven, and home with nothing but the crumbs. The mice know the hour."""
     c, yy, xx = canvas(56, 48)
@@ -177,7 +153,7 @@ def quarter_planks():
     return done(c, 18)
 
 
-THINGS = [quarter_cherry, quarter_costumes, quarter_trunk, quarter_bread_cart, quarter_flowers, quarter_planks]
+THINGS = [quarter_cherry, quarter_costumes, quarter_bread_cart, quarter_flowers, quarter_planks]
 
 if __name__ == '__main__':
     pack('quarter_yard', {f.__name__: f() for f in THINGS})

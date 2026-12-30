@@ -171,16 +171,16 @@ const HEDGES := [[Vector2i(26, 3), Vector2i(36, 3), 2], [Vector2i(18, 3), Vector
 ## alike), then the grass between.
 const HEDGE := ["flowerbed_red", "flowerbed_red_2", "flowerbed_red", "", "flowerbed_blue", "flowerbed_blue_2", "flowerbed_blue", "", "flowerbed_yellow", "flowerbed_yellow_2", "flowerbed_yellow", ""]
 ## The new quarter's own (HouseArt.STANDS), each by the house it is of and with
-## grass about it: nothing there stands over anything else. The players' wash
-## day, and their trunk; the baker's cart and the wood for his oven; the red
-## house's garden and a bench on the street; at the street's head, between the
-## bank and the baths, a cherry with a bench round it; what no longer fits on
-## the blue house's sills; the lute-maker's wood.
+## grass about it: nothing there stands over anything else, the avenue's lamps
+## and the castle's tower among them. The players' wash day; the baker's cart at
+## his oven and the wood for it; the red house's garden and a bench on the
+## street; at the street's head, between the bank and the baths, a cherry with a
+## bench round it; what no longer fits on the blue house's sills; the
+## lute-maker's wood.
 const QUARTER := [
 	{"art": "quarter_costumes", "line": 3, "cell": Vector2i(109, 15), "by": Vector2i(103, 18), "age": 3},
-	{"art": "quarter_trunk", "cell": Vector2i(109, 18), "by": Vector2i(103, 18), "age": 3},
-	{"art": "quarter_bread_cart", "cell": Vector2i(92, 24), "by": Vector2i(88, 29), "age": 3},
-	{"art": "woodpile", "cell": Vector2i(93, 28), "by": Vector2i(88, 29), "age": 3},
+	{"art": "quarter_bread_cart", "cell": Vector2i(92, 29), "shift": Vector2i(4, 0), "by": Vector2i(88, 29), "age": 3},
+	{"art": "woodpile", "cell": Vector2i(93, 25), "by": Vector2i(88, 29), "age": 3},
 	{"art": "kitchen_garden_2", "cell": Vector2i(98, 25), "flat": true, "by": Vector2i(102, 29), "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(99, 25), "flat": true, "by": Vector2i(102, 29), "age": 3},
 	{"art": "bench", "cell": Vector2i(98, 28), "by": Vector2i(102, 29), "age": 3},
