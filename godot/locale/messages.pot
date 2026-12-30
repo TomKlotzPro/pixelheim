@@ -16585,6 +16585,10 @@ msgid "%s's Turning"
 msgstr ""
 
 #: assets/data/post.json
+msgid "'Pixelheim has crowned its courier.' (She looks at the letter. She looks at the crown.) ...And you brought it yourself?"
+msgstr ""
+
+#: assets/data/post.json
 msgid "(Another rumble on the roof, a long one. A letter flutters down, smoking a little.)"
 msgstr ""
 
@@ -16781,6 +16785,10 @@ msgid "...Don't tell her. She'll know. She always knows."
 msgstr ""
 
 #: assets/data/post.json
+msgid "...Hilda. Then it'll see the lot of us out. Wait, I've something to put in with the answer."
+msgstr ""
+
+#: assets/data/post.json
 msgid "...How much? Wait. I'll ask her myself."
 msgstr ""
 
@@ -16821,7 +16829,15 @@ msgid "A banner folded small, moth-eaten at the edges. A grey tower on it, still
 msgstr ""
 
 #: assets/data/post.json
+msgid "A boat! (He turns the page over.) A boat that leaks. It's the thought that floats."
+msgstr ""
+
+#: assets/data/post.json
 msgid "A bowl of Tam's stew under a cloth, a note pinned to the cloth. Still hot."
+msgstr ""
+
+#: assets/data/post.json
+msgid "A crown out of a stewpot? Who did the solder?"
 msgstr ""
 
 #: assets/data/post.json
@@ -16866,6 +16882,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "A new lamp by the bridge?"
+msgstr ""
+
+#: assets/data/post.json
+msgid "A rivet. (He opens a drawer marked 'Royal, general'. It holds one letter.) There. That's two."
 msgstr ""
 
 #: assets/data/post.json
@@ -16942,6 +16962,14 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "Aldric"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Aldric. Congratulations to the pot. This is a rivet, in case the spoon ever comes off. - Garrick"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Aldric. The harbour bows, as far as its back allows. We'll send a boat for the feast. It leaks. - Ola"
 msgstr ""
 
 #: assets/data/post.json
@@ -17365,6 +17393,10 @@ msgid "From Foreman Garrick. Written on the back of an ore ledger."
 msgstr ""
 
 #: assets/data/post.json
+msgid "From Garrick, at Blackiron. Small, square and much too heavy."
+msgstr ""
+
+#: assets/data/post.json
 msgid "From Gunnar's caravan, up on the Frostgate. Frost on the seal."
 msgstr ""
 
@@ -17394,6 +17426,14 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "From Loras the Bard. Written out fair, with the tune in the margin."
+msgstr ""
+
+#: assets/data/post.json
+msgid "From Mayor Aldric. Sealed twice, and tied with a ribbon."
+msgstr ""
+
+#: assets/data/post.json
+msgid "From Mayor Aldric. The ribbon is a little shorter this time."
 msgstr ""
 
 #: assets/data/post.json
@@ -17454,6 +17494,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "From Morvax. The ink is fresh, and so is the number."
+msgstr ""
+
+#: assets/data/post.json
+msgid "From Ola, at Saltmere. It smells of smoked fish and good manners."
 msgstr ""
 
 #: assets/data/post.json
@@ -17809,6 +17853,10 @@ msgid "Letter for Foreman Garrick"
 msgstr ""
 
 #: assets/data/post.json
+msgid "Letter for Garrick"
+msgstr ""
+
+#: assets/data/post.json
 msgid "Letter for Gunnar"
 msgstr ""
 
@@ -17850,6 +17898,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "Letter for Mister Dragon, care of Hilda's chimney"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Letter for Ola"
 msgstr ""
 
 #: assets/data/post.json
@@ -18029,6 +18081,10 @@ msgid "Never answer the first question, courier. Make them ask two."
 msgstr ""
 
 #: assets/data/post.json
+msgid "News of the crown"
+msgstr ""
+
+#: assets/data/post.json
 msgid "Nine coppers! Fifty years late!"
 msgstr ""
 
@@ -18125,6 +18181,10 @@ msgid "Parcel for Mabel the Sutler"
 msgstr ""
 
 #: assets/data/post.json
+msgid "Parcel for Mayor Aldric"
+msgstr ""
+
+#: assets/data/post.json
 msgid "Parcel for Merchant Odo"
 msgstr ""
 
@@ -18202,6 +18262,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "Reply for Hob"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Reply for Mayor Aldric"
 msgstr ""
 
 #: assets/data/post.json
@@ -18545,6 +18609,14 @@ msgid "To Old Pell, who had the canary. Maren's courier says you're still alive,
 msgstr ""
 
 #: assets/data/post.json
+msgid "To the harbour of Saltmere. Pixelheim has crowned its courier. Kneeling is not required. There is mud. - Aldric, still mayor"
+msgstr ""
+
+#: assets/data/post.json
+msgid "To the mines of Blackiron. The same news as the harbour, with less mud. - Aldric, still mayor"
+msgstr ""
+
+#: assets/data/post.json
 msgid "To the stablemaster. I need a horse that likes snow. - Gunnar"
 msgstr ""
 
@@ -18574,6 +18646,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "WRAPPED"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Wait there, Majesty. I'll write back. You're going that way, aren't you?"
 msgstr ""
 
 #: assets/data/post.json

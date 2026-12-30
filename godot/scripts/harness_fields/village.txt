@@ -1,6 +1,7 @@
 # The report line's fields that village.gd writes (HarnessFields), a line each:
 # `field | says`, in the order of its functions.
 crowd | on the town: how many folk stand there, then any two within a cell of each other (id+id; not two of the festival's dancers) and any on what is set out or off open ground (id@x,y; not who is seated), then the talk marks showing: 17 folk 3 marks (PIX-627)
+crowned | with crowning: the plate read on the square and the answer lit under it, or over; what the village calls the courier; whether the crown is on their head
 fort | on a place someone holds (Hamlet.HELD, Greyhold): who holds it, its houses, the banners hung in their colour, its arms out (racks, harness and dummies) and its paved cells its traffic has worn: turncoats:houses5,red3,arms7,worn35, garrison once Ulla's The Turncoats is handed in (PIX-399)
 hamlet | on a settlement beyond Pixelheim: its look and its dressing counted by how each piece stands: fishing:line1,moored2,stand4,wall3 (PIX-313)
 home | who the story brought home to live in town, by first name: wenna (PIX-255)
@@ -10,6 +11,5 @@ hub | on a hub's map: its place, the step it has grown to and what of it stands,
 lived | on the town (with the paid pack): its age, the market's stalls, wares and cart, the trades' signs and the planters laid (Yards' sets), and its paved cells its traffic has worn: 4:market23,street3,green11,worn258 (PIX-382 step 4)
 morvax | Morvax on the hero's map: his cell, and bench when he keeps his place by the fountain for good, where no bench is drawn since PIX-627 (PIX-253 step 10)
 rise | with --rise: how far the building on the tour has risen: ruin, rising, built (PIX-264)
-crowned | with crowning: the plate read on the square and the answer lit under it, or over; what the village calls the courier; whether the crown is on their head
 standing | with standing: what the village calls the courier now (its step), how many came to hear it said and the plate it is said on
 yards | on the town (with the paid pack): its age and its yards and square counted by how each piece stands: 4:flat15,line7,stand61,wall31 (PIX-382)

@@ -23,6 +23,19 @@ func field_crowd() -> String:
 	return " ".join(said)
 
 
+## What is said on the square, the answer lit under it, what they are called
+## and what is on their head.
+func field_crowned() -> String:
+	if not flags.has("crowning"):
+		return ""
+	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
+	var said := "over"
+	if not tours.is_empty():
+		said = "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""]
+	var on := GameState.pack.is_equipped(GameState.pack.gear.filter(func(piece: Dictionary) -> bool: return piece["itemId"] == Town.crowning()["item"]).map(func(piece: Dictionary) -> String: return piece["uid"]).reduce(func(_first: String, last: String) -> String: return last, ""))
+	return "%s; %s; %s" % [said, Standing.called(GameState.progression.story_seen), "worn" if on else "not yet"]
+
+
 ## On a held place (Hamlet.HELD): who holds it, its houses, the banners
 ## hung in its holder's colour, its arms out (racks, harness and dummies) and
 ## its paved cells worn: turncoats:houses5,red3,arms7,worn35.
@@ -126,19 +139,6 @@ func field_standing() -> String:
 	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
 	var said := "%d heard by %d: %s" % [Standing.told(GameState.progression.story_seen), tours[0].heard_by(), tours[0].caption.text] if not tours.is_empty() else "%d" % Standing.told(GameState.progression.story_seen)
 	return said
-
-
-## What is said on the square, the answer lit under it, what they are called
-## and what is on their head.
-func field_crowned() -> String:
-	if not flags.has("crowning"):
-		return ""
-	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
-	var said := "over"
-	if not tours.is_empty():
-		said = "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""]
-	var on := GameState.pack.is_equipped(GameState.pack.gear.filter(func(piece: Dictionary) -> bool: return piece["itemId"] == Town.crowning()["item"]).map(func(piece: Dictionary) -> String: return piece["uid"]).reduce(func(_first: String, last: String) -> String: return last, ""))
-	return "%s; %s; %s" % [said, Standing.called(GameState.progression.story_seen), "worn" if on else "not yet"]
 
 
 func field_yards() -> String:

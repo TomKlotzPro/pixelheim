@@ -14438,7 +14438,7 @@ msgstr "(Elle ne se retourne pas.) Pas maintenant, qui que vous soyez. Il reste 
 
 #: assets/data/npcs.json
 msgid "(She looks at the crown for a long time.) The solder's holding. ...It suits you."
-msgstr "(Elle regarde longtemps la couronne.) La soudure tient. … Elle vous va bien."
+msgstr "(Elle regarde longtemps la couronne.) La soudure tient. Et… elle vous va bien."
 
 #: assets/data/npcs.json
 msgid "(She looks up at the mountain for a long time.) Rest. We'll talk at dawn."
@@ -16585,6 +16585,10 @@ msgid "%s's Turning"
 msgstr "Le Tournant de %s"
 
 #: assets/data/post.json
+msgid "'Pixelheim has crowned its courier.' (She looks at the letter. She looks at the crown.) ...And you brought it yourself?"
+msgstr "« Pixelheim a couronné son courrier. » (Elle regarde la lettre. Elle regarde la couronne.) Et c'est vous qui l'apportez ?"
+
+#: assets/data/post.json
 msgid "(Another rumble on the roof, a long one. A letter flutters down, smoking a little.)"
 msgstr "(Un autre grondement sur le toit, un long. Une lettre redescend en voletant, fumant un peu.)"
 
@@ -16781,6 +16785,10 @@ msgid "...Don't tell her. She'll know. She always knows."
 msgstr "…Ne lui dites rien. Elle le saura. Elle sait toujours tout."
 
 #: assets/data/post.json
+msgid "...Hilda. Then it'll see the lot of us out. Wait, I've something to put in with the answer."
+msgstr "…Hilda. Alors elle nous enterrera tous. Attendez, j'ai un petit quelque chose à mettre avec la réponse."
+
+#: assets/data/post.json
 msgid "...How much? Wait. I'll ask her myself."
 msgstr "…Combien ? Attendez. Je vais lui demander moi-même."
 
@@ -16821,8 +16829,16 @@ msgid "A banner folded small, moth-eaten at the edges. A grey tower on it, still
 msgstr "Une bannière pliée serré, mangée aux mites sur les bords. Une tour grise dessus, encore vive."
 
 #: assets/data/post.json
+msgid "A boat! (He turns the page over.) A boat that leaks. It's the thought that floats."
+msgstr "Un bateau ! (Il retourne la page.) Un bateau qui prend l'eau. C'est l'intention qui flotte."
+
+#: assets/data/post.json
 msgid "A bowl of Tam's stew under a cloth, a note pinned to the cloth. Still hot."
 msgstr "Un bol du ragoût de Tam sous un torchon, un mot épinglé au torchon. Encore chaud."
+
+#: assets/data/post.json
+msgid "A crown out of a stewpot? Who did the solder?"
+msgstr "Une couronne dans une marmite ? C'est qui, la soudure ?"
 
 #: assets/data/post.json
 msgid "A crust you can HEAR?"
@@ -16867,6 +16883,10 @@ msgstr "Une lampe de mineur en or massif, bien trop lourde pour descendre dans u
 #: assets/data/post.json
 msgid "A new lamp by the bridge?"
 msgstr "Une nouvelle lampe près du pont ?"
+
+#: assets/data/post.json
+msgid "A rivet. (He opens a drawer marked 'Royal, general'. It holds one letter.) There. That's two."
+msgstr "Un rivet. (Il ouvre un tiroir marqué « Royaume, divers ». Il y a une lettre dedans.) Voilà. Ça fait deux."
 
 #: assets/data/post.json
 msgid "A rock, wrapped in a page of very neat capitals. It has a sparkly bit."
@@ -16943,6 +16963,14 @@ msgstr "Alchimiste. De la neige, surtout. Et des mitaines : une fourrure de y�
 #: assets/data/post.json
 msgid "Aldric"
 msgstr "Aldric"
+
+#: assets/data/post.json
+msgid "Aldric. Congratulations to the pot. This is a rivet, in case the spoon ever comes off. - Garrick"
+msgstr "Aldric. Mes félicitations à la marmite. Ci-joint un rivet, si jamais la cuillère se décroche. - Garrick"
+
+#: assets/data/post.json
+msgid "Aldric. The harbour bows, as far as its back allows. We'll send a boat for the feast. It leaks. - Ola"
+msgstr "Aldric. Le port s'incline, autant que son dos le permet. On enverra un bateau pour la fête. Il prend l'eau. - Ola"
 
 #: assets/data/post.json
 msgid "All five. (He reads it again, to be sure of the number.) All five."
@@ -17365,6 +17393,10 @@ msgid "From Foreman Garrick. Written on the back of an ore ledger."
 msgstr "Du contremaître Garrick. Écrite au dos d'un registre de minerai."
 
 #: assets/data/post.json
+msgid "From Garrick, at Blackiron. Small, square and much too heavy."
+msgstr "De Garrick, à Fernoir. Petit, carré, et bien trop lourd."
+
+#: assets/data/post.json
 msgid "From Gunnar's caravan, up on the Frostgate. Frost on the seal."
 msgstr "De la caravane de Gunnar, là‑haut sur la Porte-Givre. Du givre sur le cachet."
 
@@ -17395,6 +17427,14 @@ msgstr "De Loras le barde. Plusieurs mots sont barrés."
 #: assets/data/post.json
 msgid "From Loras the Bard. Written out fair, with the tune in the margin."
 msgstr "De Loras le barde. Recopiée au propre, avec l'air dans la marge."
+
+#: assets/data/post.json
+msgid "From Mayor Aldric. Sealed twice, and tied with a ribbon."
+msgstr "Du maire Aldric. Deux cachets, et un ruban."
+
+#: assets/data/post.json
+msgid "From Mayor Aldric. The ribbon is a little shorter this time."
+msgstr "Du maire Aldric. Le ruban est un peu plus court, cette fois."
 
 #: assets/data/post.json
 msgid "From Merchant Odo. Neatly written, with prices."
@@ -17455,6 +17495,10 @@ msgstr "De Morvax. Un seul mot, et c'est un nombre."
 #: assets/data/post.json
 msgid "From Morvax. The ink is fresh, and so is the number."
 msgstr "De Morvax. L'encre est fraîche, et le nombre aussi."
+
+#: assets/data/post.json
+msgid "From Ola, at Saltmere. It smells of smoked fish and good manners."
+msgstr "D'Ola, à Saltmere. Ça sent le poisson fumé et la politesse."
 
 #: assets/data/post.json
 msgid "From Ola, in Saltmere. It smells of the harbour."
@@ -17809,6 +17853,10 @@ msgid "Letter for Foreman Garrick"
 msgstr "Lettre pour le contremaître Garrick"
 
 #: assets/data/post.json
+msgid "Letter for Garrick"
+msgstr "Lettre pour Garrick"
+
+#: assets/data/post.json
 msgid "Letter for Gunnar"
 msgstr "Lettre pour Gunnar"
 
@@ -17851,6 +17899,10 @@ msgstr "Lettre pour Odo le marchand"
 #: assets/data/post.json
 msgid "Letter for Mister Dragon, care of Hilda's chimney"
 msgstr "Lettre pour monsieur le Dragon, aux bons soins de la cheminée de Hilda"
+
+#: assets/data/post.json
+msgid "Letter for Ola"
+msgstr "Lettre pour Ola"
 
 #: assets/data/post.json
 msgid "Letter for Ola the Fisher"
@@ -18029,6 +18081,10 @@ msgid "Never answer the first question, courier. Make them ask two."
 msgstr "Ne répondez jamais à la première question. Faites-en poser deux."
 
 #: assets/data/post.json
+msgid "News of the crown"
+msgstr "La nouvelle de la couronne"
+
+#: assets/data/post.json
 msgid "Nine coppers! Fifty years late!"
 msgstr "Neuf sous ! Avec cinquante ans de retard !"
 
@@ -18125,6 +18181,10 @@ msgid "Parcel for Mabel the Sutler"
 msgstr "Colis pour Mabel la cantinière"
 
 #: assets/data/post.json
+msgid "Parcel for Mayor Aldric"
+msgstr "Colis pour le maire Aldric"
+
+#: assets/data/post.json
 msgid "Parcel for Merchant Odo"
 msgstr "Colis pour Odo le marchand"
 
@@ -18203,6 +18263,10 @@ msgstr "Réponse pour Gunnar"
 #: assets/data/post.json
 msgid "Reply for Hob"
 msgstr "Réponse pour Hob"
+
+#: assets/data/post.json
+msgid "Reply for Mayor Aldric"
+msgstr "Réponse pour le maire Aldric"
 
 #: assets/data/post.json
 msgid "Reply for Mirelle the Banker"
@@ -18545,6 +18609,14 @@ msgid "To Old Pell, who had the canary. Maren's courier says you're still alive,
 msgstr "Au vieux Pell, qui avait le canari. Maren me fait dire que vous êtes toujours en vie, et l'oiseau aussi. Tam m'a écrit un jour que cet oiseau avait mordu Morvax. C'est vrai ? - Wenna, la sœur de Tam"
 
 #: assets/data/post.json
+msgid "To the harbour of Saltmere. Pixelheim has crowned its courier. Kneeling is not required. There is mud. - Aldric, still mayor"
+msgstr "Au port de Saltmere. Pixelheim a couronné son courrier. Inutile de vous agenouiller : il y a de la boue. - Aldric, maire quand même"
+
+#: assets/data/post.json
+msgid "To the mines of Blackiron. The same news as the harbour, with less mud. - Aldric, still mayor"
+msgstr "Aux mines de Fernoir. Même nouvelle que pour le port, avec moins de boue. - Aldric, maire quand même"
+
+#: assets/data/post.json
 msgid "To the stablemaster. I need a horse that likes snow. - Gunnar"
 msgstr "À la palefrenière. Il me faut un cheval qui aime la neige. - Gunnar"
 
@@ -18575,6 +18647,10 @@ msgstr "Les réactifs de Vex"
 #: assets/data/post.json
 msgid "WRAPPED"
 msgstr "EMBALLÉ"
+
+#: assets/data/post.json
+msgid "Wait there, Majesty. I'll write back. You're going that way, aren't you?"
+msgstr "Bougez pas, Majesté, je réponds. Vous repassez par là‑bas, non ?"
 
 #: assets/data/post.json
 msgid "Wait there, courier. An honest merchant asks his questions in writing."

@@ -25,7 +25,7 @@ static var _swing: ShaderMaterial
 
 ## What the nameplate says about a door: {"name", "about"}. `target` is the
 ## map the door leads to ("" for the house, which opens by its deed).
-static func about(label: String, target: String, house_owned: bool) -> Dictionary:
+static func about(label: String, target: String, house_owned: bool, house_tier := 1) -> Dictionary:
 	if Town.deeds().has(target):
 		var shop := Economy.shop(Economy.shop_at(target))
 		return {"name": Town.deeds()[target]["name"], "about": shop["keeper"]}
@@ -35,7 +35,7 @@ static func about(label: String, target: String, house_owned: bool) -> Dictionar
 		"town_hall":
 			return {"name": "Town Hall", "about": _keeper(target, "the town's ledger")}
 	if label == "HOME" or (target == "" and house_owned):
-		return {"name": "Home", "about": "Your house"}
+		return {"name": Town.house_tier_name(house_tier), "about": "Your house"}
 	if label == "FOR SALE":
 		return {"name": "For sale", "about": Text.sum(Text.t("A house: %dg, at the door"), Town.deed_cost())}
 	return {"name": label.capitalize(), "about": ""}
