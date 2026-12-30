@@ -230,8 +230,9 @@ const WISHES := [
 ## spot it is about: Pip's haunt on the green or the castle's door, the
 ## fountain's foot or before the inn's windows, Ana's flowers, the castle's
 ## own step again, Old Hessa's shrine or as far down as the green, Odo's door,
-## and the forge's yard or the brewery's. One takes the place of what stood on
-## its cell: the smith's anvil, put to bed.
+## the forge's yard or the brewery's, Serra's barn or the castle's lawn, and
+## the fountain's west side. One takes the place of what stood on its cell: the
+## smith's anvil, put to bed.
 const RULINGS := [
 	{"art": "goose_sign", "cell": Vector2i(38, 31), "ruling": "court:goose:ban"},
 	{"art": "goose_guard", "cell": Vector2i(12, 26), "paved": true, "ruling": "court:goose:guard"},
@@ -250,6 +251,10 @@ const RULINGS := [
 	{"art": "cat_cushion", "cell": Vector2i(35, 10), "ruling": "court:cushion:cat"},
 	{"art": "anvil_bed", "cell": Vector2i(62, 16), "ruling": "court:anvil:mattress"},
 	{"art": "bottle_line", "line": 3, "cell": Vector2i(28, 15), "ruling": "court:anvil:strings"},
+	{"art": "mother_carpet", "cell": Vector2i(74, 20), "flat": true, "ruling": "court:mother:carpet"},
+	{"art": "tea_table", "cell": Vector2i(19, 28), "ruling": "court:mother:tea"},
+	{"art": "coins_drying", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:lend"},
+	{"art": "wish_chair", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:leave"},
 ]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}

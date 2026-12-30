@@ -399,7 +399,7 @@ def bottle_line():
 
 
 def mother_carpet():
-    """The castle's own, unrolled to a barn door. Her steps go up beside it, and her boots wait at the end."""
+    """The castle's own, unrolled to a barn door. Her boots wait at the end of it; her steps go up beside it."""
     c, yy, xx = canvas(52, 62)
     x0, x1, y0, y1 = 14, 33, 5, 54
     c.rect(x0, y0, x1, y1, C('wine', 1))
@@ -414,9 +414,8 @@ def mother_carpet():
         c.dot(x, y1 + 1, C('gilt', 2)); c.dot(x, y1 + 2, C('gilt', 1 + x % 4 // 2))
     lay(c, lambda n: n.map(38, 47, ['bB..bB.', 'bB..bB.', 'bBb.bBb', 'bbBbbbB', 'nnnnnnn'], {'b': C('boot', 3), 'B': C('boot', 1), 'n': C('boot', 0)}))
     c.map(38, 46, ['ww..ww.'], {'w': C(LINEN, 5)})            # their stockings folded over
-    for i, y in enumerate(range(12, 50, 7)):
-        x = 9 - i % 2 * 4
-        c.map(x, y, ['ss', 'ss', '..', 'ss'], {'s': C('soil', 4)})
+    for i, y in enumerate(range(9, 42, 6)):
+        c.map(42 - i % 2 * 4, y, ['ss', 'ss', '..', 'ss'], {'s': C('soil', 3)})
     return done(c, 23.5)
 
 
@@ -462,24 +461,20 @@ def coins_drying():
     c, yy, xx = canvas(56, 44)
     g, x0, x1 = 37, 6, 37
     rope = lambda x: int(round(13 + 3 * 4 * (x - x0) / (x1 - x0) * (1 - (x - x0) / (x1 - x0))))
-    for x, t in ((x0 - 1, 4), (x1, 3)):
-        for i in range(2):
-            c.rect(x + i, 10, x + i, g, C(O, t - 2 * i))
-    lay(c, rod, [(43, 8), (42, g)], .7, O, 4)                 # the net, still dripping
+    for i in range(2):                                        # a cane, and the net's own pole: it is still dripping
+        c.rect(x0 - 1 + i, 10, x0 - 1 + i, g, C(O, 4 - 2 * i)); c.rect(x1 + i, 7, x1 + i, g, C(O, 4 - 2 * i))
+    mesh = poly(44, 56, [(39, 9), (50, 9), (49, 16), (45, 21), (41, 17)])
+    c.fill(mesh, LINEN, 2); c.fill(mesh & (((xx + yy) % 4 == 0) | ((xx - yy) % 4 == 0)), LINEN, 4)
+    c.fill(ellipse(44, 56, 44.5, 8.6, 6, 2.4), 'umber', 3); c.fill(ellipse(44, 56, 44.5, 8.6, 4.8, 1.3), 'umber', 0)
     ink(c)
     for x in range(x0 + 1, x1):
-        c.dot(x, rope(x), C(LINEN, 5 if x % 4 else 3))
+        c.dot(x, rope(x), C('umber', 1 if x % 4 else 2))
     for x in range(x0 + 3, x1 - 6, 7):
-        lay(c, lambda n: n.map(x, rope(x + 2) + 2, ['.aab.', 'abbbc', 'abdbc', 'bbbcc', '.ccd.'], COIN), line=('gilt', 0))
-        c.rect(x + 2, rope(x + 2) - 1, x + 2, rope(x + 2) + 2, C(O, 5)); c.rect(x + 3, rope(x + 2), x + 3, rope(x + 2) + 2, C(O, 2))
-    mesh = poly(44, 56, [(44, 9), (54, 9), (53, 16), (49, 21), (46, 17)])
-    c.fill(mesh & ((xx + yy) % 3 > 0) & ((xx - yy) % 3 > 0), LINEN, 2); c.fill(mesh & (((xx + yy) % 3 == 0) | ((xx - yy) % 3 == 0)), LINEN, 4)
-    ring = ellipse(44, 56, 49, 8.6, 5.6, 2.4)
-    c.fill(ring, 'umber', 3); c.fill(ellipse(44, 56, 49, 8.6, 4.4, 1.3), 'umber', 0)
-    ink(c)
-    for x, y in ((12, g + 1), (22, g), (29, g + 1), (48, g)):    # what has dripped
+        y = rope(x + 2)
+        lay(c, lambda n: n.map(x, y + 2, ['.aab.', 'aabbc', 'abccc', 'bbccd', '.ccd.'], COIN))
+        c.rect(x + 2, y - 1, x + 2, y + 2, C(O, 5)); c.rect(x + 3, y, x + 3, y + 2, C(O, 2))
+    for x, y in ((12, g + 1), (22, g), (29, g + 1), (45, g)):    # what has dripped
         c.rect(x, y, x + 1, y, C('water', 3))
-    tuft(c, x0 - 3, g, 2)
     return done(c, 21.5, sway=[[x0 + 1, 12, x1 - x0 - 2, 13]])
 
 

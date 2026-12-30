@@ -733,6 +733,44 @@
             "line": "On strings? They'd ring every time she struck. (She thinks.) ...Oh. I should rather like that."
           }
         ]
+      },
+      {
+        "id": "mother",
+        "npc": "settler_serra",
+        "lines": [
+          "My mother's coming, Majesty. In my letters I may have moved into a palace.",
+          "It's a barn. I live over the hay. I said there was a gallery."
+        ],
+        "options": [
+          {
+            "id": "carpet",
+            "label": "Lend her the castle's carpet",
+            "line": "The red one? To a BARN? (She's nearly crying.) ...She'll wipe her feet before she steps on it."
+          },
+          {
+            "id": "tea",
+            "label": "Have them both to tea at the castle",
+            "line": "To TEA? With you? She'll bring her own cup. She doesn't trust other people's cups."
+          }
+        ]
+      },
+      {
+        "id": "wishes",
+        "npc": "settler_mirelle",
+        "when": {"kind": "settler", "settlerId": "settler_mirelle"},
+        "lines": ["People throw coins in the fountain, Majesty. For wishes. Forty-one, as of last night.", "They just lie there. Wet. Doing NOTHING."],
+        "options": [
+          {
+            "id": "lend",
+            "label": "The bank may lend the wishes out",
+            "line": "At three per cent. (Her voice shakes.) They'll want drying first. I've brought pegs."
+          },
+          {
+            "id": "leave",
+            "label": "A wish stays where it's thrown",
+            "line": "Then I'll sit with them. (She has brought a chair.) Nobody should have to do nothing alone."
+          }
+        ]
       }
     ]
   },
