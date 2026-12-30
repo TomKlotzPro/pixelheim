@@ -46,9 +46,7 @@ func test_every_house_of_every_map_at_every_age_has_its_picture() -> void:
 		var houses := HouseArt.plan(map.id, map.grid)
 		assert_false(houses.is_empty(), "%s has houses" % map.id)
 		for house in houses:
-			# (What stands in for a picture not drawn yet is of its own size.)
-			if map.id != "town" or house["piece"] not in HouseArt.STAND_INS.values():
-				_stands(house["piece"], house["rect"], house["door"], "%s %s" % [map.id, house["door"]])
+			_stands(house["piece"], house["rect"], house["door"], "%s %s" % [map.id, house["door"]])
 			assert_false(worn.has(house["piece"]), "%s: no two houses alike (%s)" % [map.id, house["piece"]])
 			worn[house["piece"]] = true
 

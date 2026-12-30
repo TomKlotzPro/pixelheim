@@ -71,8 +71,7 @@ func test_the_castle_stands_on_the_ruins_own_ground() -> void:
 		GameState.settlement.house.merge({"owned": true, "tier": size}, true)
 		var castle: Dictionary = HouseArt.plan("town", _town(Town.MAX_TIER).grid).filter(func(house: Dictionary) -> bool: return house["door"] == Yards.CASTLE)[0]
 		assert_eq(castle["rect"], CASTLE, "its footprint")
-		var piece := "castle_great" if size == 4 else "castle_ruin"
-		assert_eq(castle["piece"], piece if HouseArt.family_of(piece) != "" else HouseArt.STAND_INS[piece], "size %d" % size)
+		assert_eq(castle["piece"], "castle_great" if size == 4 else "castle_ruin", "size %d" % size)
 	GameState.settlement.house = was
 
 

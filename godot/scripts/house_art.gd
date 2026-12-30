@@ -41,11 +41,6 @@ const STANDS := {
 ## The hero's own house from the street, by its size (Town.house_tier, 0 while
 ## it is for sale).
 const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_manor"]
-## What stands in for a picture of the east bank until it is drawn.
-const STAND_INS := {
-	"castle_great": "home_castle", "castle_ruin": "keep", "guildhall": "salt_big", "playhouse": "salt_long", "counting_house": "grey_house",
-	"bathhouse": "iron_long", "bakery": "salt_small", "tall_house_red": "frost_house", "tall_house_blue": "guard_a", "tall_house_green": "guard_b",
-}
 ## The burnt houses that kept something of their own, by their door; the
 ## others are a ruin of their size.
 const BURNT := {Yards.VEX: "alchemist_burnt"}
@@ -115,8 +110,6 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 		if map_id == "town" and house["door"] in [Yards.HOME, Yards.CASTLE]:
 			var size := Town.house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
 			house["piece"] = OWN[size] if house["door"] == Yards.HOME else "castle_great" if size == OWN.size() - 1 else "castle_ruin"
-		if family_of(house["piece"]) == "":
-			house["piece"] = STAND_INS.get(house["piece"], "")
 	return out
 
 
