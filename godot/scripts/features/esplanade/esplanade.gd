@@ -19,7 +19,7 @@ const AXIS := 131
 ## cell (a half: two lengths of a balustrade share a pier), the row its foot is
 ## on].
 const PAIRS := [
-	["sentry_box", "sentry_box", 110, 19], ["bed_1", "bed_2", 117, 19], ["griffin_left", "griffin_right", 125, 19],
+	["sentry_box", "sentry_box", 110, 19], ["bed_1", "bed_2", 117, 19], ["griffin_left", "griffin_right", 125, 20],
 	["lamp", "lamp", 110, 23], ["statue_morvax", "statue_oskar", 114, 24], ["statue_tam", "statue_liane", 119, 24], ["brazier", "brazier", 124, 24],
 	["urn_1", "urn_2", 110, 30], ["balustrade", "balustrade_gap", 114, 30], ["balustrade", "balustrade", 116.5, 30], ["pole", "pole", 123, 30],
 	["orange_1", "", 113, 34], ["yew_rounds", "yew_rounds", 117, 34], ["lamp", "lamp", 121, 34], ["bench", "bench", 125, 34],
@@ -35,8 +35,6 @@ const OLD := [["fountain_dry", 128, 27], ["statue_liane", 142, 24], ["plinth", 1
 ## picture stands on.
 const GATE := Vector2i(82, 24)
 const GATE_OPENS := 2
-## Where its door hangs, swung out over the way's north side.
-const LEAF := Vector2i(81, 20)
 const FPS := 7.0
 ## How many rows before a thing are kept clear of trees and bushes.
 const CLEAR := 3
@@ -123,12 +121,9 @@ func build(view: MapView, slices: Slicer) -> void:
 	var all := laid(whole())
 	slices.add_each("decor_esplanade", all.size(), func(i: int) -> void: _stand(view, all[i]))
 	slices.add("decor_east_gate", func() -> void:
-		var open := GameState.town_tier() >= GATE_OPENS
-		_raise(view, "gate_east" if open else "gate_east_boarded", Vector2(GATE.x * TILE + TILE / 2.0, (GATE.y + 1) * TILE))
+		_raise(view, "gate_east" if GameState.town_tier() >= GATE_OPENS else "gate_east_boarded", Vector2(GATE.x * TILE + TILE / 2.0, (GATE.y + 1) * TILE))
 		for tower: int in [GATE.y, GATE.y - 5]:
-			cast(view, Vector2(GATE.x * TILE + TILE / 2.0, (tower + 1) * TILE), TILE * 1.5, TILE * 3.0)
-		if open:
-			_raise(view, "gate_leaf", Vector2(LEAF.x * TILE + TILE, LEAF.y * TILE + 4)))
+			cast(view, Vector2(GATE.x * TILE + TILE / 2.0, (tower + 1) * TILE), TILE * 1.5, TILE * 3.0))
 
 
 ## `piece` among the actors with its foot at `at`, moving if it has frames.

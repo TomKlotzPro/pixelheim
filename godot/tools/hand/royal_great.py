@@ -2,7 +2,7 @@
 gate in the old east wall. royal.py packs them."""
 import masonry as M
 import places_walls as walls
-from clay import Clay, Joint, Skin
+from clay import Clay, Joint
 from royal_five import HARD, folds, stone
 from things_village import *
 
@@ -260,9 +260,9 @@ def mouth(c, x0, wide, y0, left, boarded):
                 code = C('oak', (3, 2, 4, 2, 3, 3, 2, 4, 3, 2)[n % 10] - (k == 4) * 2 - dim + (k == 0))
                 if 5 <= h < 8 or 16 <= h < 19:
                     code = C('oak', (5 if h % 8 > 2 else 4) - dim)
-            elif within(4.6):                                 # dressed stones round it
+            elif within(6):                                   # dressed stones round it
                 a = np.arctan2(h - spring, u * half) if h > spring else h / 6. + 9
-                code = C(S, 5 - dim - (int(a * 3.2) % 2)) if (a * 3.2) % 1 > .14 else C(S, 2 - dim)
+                code = C(S, 4 - dim) if (a * 1.6) % 1 > .12 else C(S, 2 - dim)
             else:                                             # the wall's own courses
                 row = int(h // 5)
                 code = C(S, (1 if h % 5 < 1 or (d + row * 5) % 11 == 0 else 3 + ((d + row * 5) // 11 + row) % 2) - dim)
@@ -295,7 +295,7 @@ def gate_east(boarded=False):
     c.put(past, 0, 0)
     arch = Cel(c.w, c.h)
     mouth(arch, cx - 5, 8, far, True, boarded); mouth(arch, cx + 5, 12, far, False, boarded)
-    for d in range(SPAN + 6):                                 # the walk over it, one guard wide, a low kerb either side
+    for d in range(SPAN + 14):                                # the walk over it, one guard wide, a low kerb either side
         y = far + d - TALL + 1
         for x in range(cx - 4, cx + 5):
             k = x - cx
@@ -327,22 +327,10 @@ def gate_east(boarded=False):
     if boarded:
         M.leafy(c, [(left - 9, far + 42, 3, 12), (left - 8, far + 34, 2.6, 12), (left - 7, far + 26, 2.4, 10), (left + 25, far + 45, 3, 12), (left + 24, far + 38, 2.6, 10)], 21, (1, 2, 3, 4))
     else:
-        lay(c, lantern, left - 14, far - 32)
-        c.rect(left - 11, far - 34, left - 6, far - 34, C('blackiron', 3)); c.dot(left - 11, far - 33, C('blackiron', 2))
+        lay(c, lantern, left + 21, far - 32)                  # on the side with no pigs under it
+        c.rect(left + 18, far - 34, left + 24, far - 34, C('blackiron', 3)); c.dot(left + 24, far - 33, C('blackiron', 2))
     ink(c)
-    return stand_(c, left + 7.5, g, *(() if boarded else [(left - 11, far - 26)]))
-
-
-def leaf():
-    """What is left of its door, swung out, its face to us: the other one burnt very well, that winter."""
-    c, yy, xx = canvas(36, 44)
-    planks_, x1, g = walls.planks, 27, 36
-    planks_(c, poly(c.h, c.w, [(x1 - 18, g - 21), (x1 - 9, g - 26), (x1, g - 27), (x1, g), (x1 - 18, g)]), x1 - 9, 5)
-    for y in (g - 17, g - 5):
-        walls.strap(c, x1 - 15, x1 - 2, y, False)
-    ink(c)
-    tuft(c, x1 - 19, g, 3); tuft(c, x1 - 8, g, 2)
-    return done(c, x1 + 1)
+    return stand_(c, left + 7.5, g, *(() if boarded else [(left + 24, far - 26)]))
 
 
 def stand_(c, x, g, flame=None):
@@ -355,7 +343,7 @@ def stand_(c, x, g, flame=None):
 def pieces():
     p = dict(fountain_great=(done([fountain(f) for f in range(4)], 65), [7, 2]), fountain_dry=(done(fountain(0, True), 65), [7, 2]),
              griffin_left=(griffin(True), [2, 1]), griffin_right=(griffin(False, True), [2, 1]),
-             gate_east=(gate_east(), [1, 5]), gate_east_boarded=(gate_east(True), [1, 5]), gate_leaf=(leaf(), [1, 1]))
+             gate_east=(gate_east(), [1, 5]), gate_east_boarded=(gate_east(True), [1, 5]))
     out = {name: (cel, dict(facts, cells=cells)) for name, ((cel, facts), cells) in p.items()}
     out['stair_great'] = stair()
     return out
