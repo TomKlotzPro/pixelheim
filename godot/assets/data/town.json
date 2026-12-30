@@ -1133,13 +1133,13 @@
   },
   "square": {"x": 40, "y": 24},
   "gathering": {
-    "about": "PIX-627: where the town stands about on the square at dusk and all a festival day, in twos and threes, each taking the next free spot in this order, facing its group's middle (Town.gathering_face) and drawn in toward it (Town.gathering_lean): round the festival's table, round its fire, before the oak's bench, on the children's hopscotch, by the greens' stall, below the hall's left windows, at the mouth of the lane east. No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right behind a thing set out; one right below a thing (a head over a table read as standing in it), under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square).",
+    "about": "PIX-627: where the town stands about on the square at dusk and all a festival day, in twos and threes, each taking the next free spot in this order, facing its group's middle (Town.gathering_face) and drawn in toward it (Town.gathering_lean): round the festival's table, round its fire, before the oak's bench, on the children's hopscotch, halfway down to the south street, below the hall's left windows, at the mouth of the lane east. No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right behind a thing set out; one right below a thing (a head over a table read as standing in it), under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square).",
     "groups": [
       [[34, 27], [38, 27], [36, 28]],
       [[42, 28], [46, 28], [43, 26]],
       [[28, 27], [30, 27], [26, 26]],
       [[46, 25], [48, 25]],
-      [[35, 25], [37, 24]],
+      [[41, 30], [42, 32]],
       [[33, 21], [35, 22]],
       [[48, 21], [50, 20], [48, 19]]
     ]

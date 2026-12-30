@@ -14,6 +14,9 @@ var items := {}
 var gear: Array[Dictionary] = []
 ## equipped slot (weapon, body, ring1, ...) -> gear uid
 var equipped := {}
+## What the player put in each quick slot, "" for one that picks by itself
+## (Upkeep.quick).
+var quick: Array[String] = ["", "", ""]
 
 
 ## Unique within a save: millisecond clock + counter + entropy (gearUid).
@@ -25,8 +28,12 @@ static func gear_uid() -> String:
 
 ## A fresh piece (createGear): common pieces carry no bonus; fine and epic
 ## ones roll theirs from the rarity's range (weapon or armor) with `roll`.
+## A unique's numbers are its own (its row's), an epic's of its level: nothing
+## is rolled on it.
 static func create_gear(item_id: String, rarity := "common", roll: Callable = Callable()) -> Dictionary:
 	var bonus := 0
+	if Catalog.is_unique(item_id):
+		rarity = "common"
 	if rarity != "common":
 		var def: Dictionary = Economy.rarity(rarity)
 		var weapon: bool = Catalog.item(item_id).get("category", "") == "weapons"
@@ -45,6 +52,12 @@ static func create_gear(item_id: String, rarity := "common", roll: Callable = Ca
 		var pool: Array = Economy.quirks()["epic"]
 		piece["quirk"] = pool[mini(floori((roll.call() if roll.is_valid() else randf()) * pool.size()), pool.size() - 1)]
 	return piece
+
+
+## What a piece's name and stamp are coloured by: "unique" for one of a kind,
+## else its rarity; "" for no piece.
+static func rank(instance: Dictionary) -> String:
+	return "unique" if Catalog.is_unique(String(instance.get("itemId", ""))) else String(instance.get("rarity", ""))
 
 
 ## A piece's own quirk (PIX-621), "" for none: its item's (a named
@@ -129,9 +142,12 @@ static func roman(number: int) -> String:
 
 
 ## "Fine Iron Sword of Might", "Abyssal Starfall Staff of Insight": the
-## rarity (or the deep tier), the item, its strongest affix (PIX-191).
+## rarity (or the deep tier), the item, its strongest affix (PIX-191). A
+## unique's is its own, the same everywhere.
 static func gear_name(instance: Dictionary) -> String:
 	var name := Catalog.item_name(instance["itemId"])
+	if Catalog.is_unique(instance["itemId"]):
+		return name
 	# Named, not positional: French puts a deep tier after the item (PIX-196)
 	# and a fine piece's adjective before it, taking its capital ({lower}):
 	# « de qualité » before an affix's « de » stacked two (PIX-543). {s} is
@@ -173,6 +189,8 @@ static func from_dict(data: Dictionary) -> InventoryState:
 	pack.items = data["inventory"].duplicate()
 	pack.gear.assign(data["gear"].map(func(g: Dictionary) -> Dictionary: return g.duplicate()))
 	pack.equipped = data["equipped"].duplicate()
+	pack.quick.assign(data.get("quick", pack.quick))
+	pack.quick.resize(3)
 	# A deep piece from before PIX-218 carried the deep's bonus in the
 	# forge's: it moves out, once, so the forge can work on it again.
 	for piece: Dictionary in pack.gear:
@@ -187,6 +205,8 @@ func write_into(state: Dictionary) -> void:
 	state["inventory"] = items.duplicate()
 	state["gear"] = gear.map(func(g: Dictionary) -> Dictionary: return g.duplicate())
 	state["equipped"] = equipped.duplicate()
+	if quick != ["", "", ""]:
+		state["quick"] = quick.duplicate()
 
 
 func add_item(item_id: String, count := 1) -> void:

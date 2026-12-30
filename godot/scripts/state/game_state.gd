@@ -27,6 +27,8 @@ signal message(text: String)
 signal noted(lines: Array)
 ## Who lives where changed: a recruit left the wilds for town.
 signal settlers_changed
+## One of a kind (Uniques) handed over by somebody.
+signal unique_given(item_id: String)
 ## The hero was made whole (inn, healer): the live body refills too.
 signal healed
 ## Made whole by a rest or a healer (make_whole) and by nothing less: whoever

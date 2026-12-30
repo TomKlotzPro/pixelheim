@@ -7,32 +7,34 @@ class_name MarketDay
 ## small thing to look forward to between them. It counts days as Lantern
 ## Night does (Gathering.day_of) and saves nothing: the day says whether the
 ## stalls are out. Each stall is one of our own things (WorldArt)
-## laid as Yards lays the market's, on the square's paving (`paved`) south of
-## the town's own or on the lawn along the lane west, clear of them all, its
-## keeper beside it opening a counter of economy.json's with a thing or two
-## sold nowhere else; a stall more with each age. Barker Jory calls it, the
+## laid as Yards lays the market's, on the square's paving (`paved`) either
+## side of the way up from the south street to the fountain, then along that
+## street, its keeper behind the board, their face between the goods and the
+## cloth, opening a counter of economy.json's with a thing or two sold nowhere
+## else, a lantern hung out over it after dark (`lit`); a stall more with each age. Barker Jory calls it, the
 ## mayor says it is coming the day before, and the journal names it both
 ## days. The words and the keepers are town.json's `market`. Pure: Yards
 ## lays the stalls, Folk stands the keepers, the feature plays the rest.
 
 ## The stalls, each with the age it first comes at: its picture (what it
 ## sells lies on its counter), its left cell (two cells wide), where its keeper
-## stands beside it, and who (town.json's `market.keepers`).
+## stands behind it (`lean`: from that cell's middle to where the cloth and the
+## goods leave their face to be seen) and who (town.json's `market.keepers`).
 const STALLS := [
-	{"art": "stall_fish_2", "cell": Vector2i(35, 27), "keeper": Vector2i(34, 27), "who": "market_brenna", "age": 1},
-	{"art": "stall_cloth_2", "cell": Vector2i(43, 26), "keeper": Vector2i(45, 26), "who": "market_tove", "age": 1},
-	{"art": "stall_bread_2", "cell": Vector2i(46, 26), "keeper": Vector2i(48, 26), "who": "market_odette", "age": 2},
-	{"art": "stall_empty", "cell": Vector2i(20, 28), "keeper": Vector2i(22, 28), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens_2", "cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "who": "market_sabra", "age": 4},
+	{"art": "stall_fish_2", "cell": Vector2i(36, 27), "keeper": Vector2i(36, 26), "lean": Vector2i(8, 7), "who": "market_brenna", "age": 1},
+	{"art": "stall_cloth_2", "cell": Vector2i(43, 28), "keeper": Vector2i(44, 27), "lean": Vector2i(-8, 7), "who": "market_tove", "age": 1},
+	{"art": "stall_bread_2", "cell": Vector2i(43, 32), "keeper": Vector2i(43, 31), "lean": Vector2i(0, 7), "who": "market_odette", "age": 2},
+	{"art": "stall_empty", "cell": Vector2i(28, 32), "keeper": Vector2i(28, 31), "lean": Vector2i(8, 10), "who": "market_ferrol", "age": 3},
+	{"art": "stall_greens_2", "cell": Vector2i(24, 32), "keeper": Vector2i(24, 31), "lean": Vector2i(8, 8), "who": "market_sabra", "age": 4},
 ]
 ## Where the crown's other places set up once they have joined (Realm), two of
-## them a market, each in its turn: on the verge of the lane south, that the
-## roads come in by. Who they are and what is on their boards is town.json's
+## them a market, each in its turn: further along the street south, that the
+## roads come in by, and by the lane west. Who they are and what is on their boards is town.json's
 ## `market.guests`; they have a line for the hero and no counter, for a price
 ## there would send whoever wants a reed to a stall that isn't up yet.
 const GUESTS := [
-	{"cell": Vector2i(24, 32), "keeper": Vector2i(26, 32)},
-	{"cell": Vector2i(28, 32), "keeper": Vector2i(30, 32)},
+	{"cell": Vector2i(20, 32), "keeper": Vector2i(20, 31), "lean": Vector2i(8, 8)},
+	{"cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "lean": Vector2i.ZERO},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots
@@ -98,7 +100,7 @@ static func pieces(age: int) -> Array[Dictionary]:
 
 
 static func _piece(stall: Dictionary) -> Dictionary:
-	return {"art": stall["art"], "cell": stall["cell"], "age": stall.get("age", 0), "paved": true, "market": true}
+	return {"art": stall["art"], "cell": stall["cell"], "age": stall.get("age", 0), "paved": true, "market": true, "lit": true}
 
 
 ## Which of the crown's other places have a stall out on market day `day`, and
@@ -121,18 +123,21 @@ static func guest_keepers(settlement: SettlementState, day: int) -> Array[Dictio
 	var out: Array[Dictionary] = []
 	for guest: Dictionary in guests(settlement, day):
 		var at: Vector2i = guest["keeper"]
-		out.append({"id": "market_from_" + guest["id"], "name": "", "sprite": guest["sprite"], "mapId": "town", "x": at.x, "y": at.y, "wander": false, "pose": "", "line": guest["line"]})
+		var left: Vector2i = guest["cell"]
+		var lean: Vector2i = guest["lean"]
+		out.append({"id": "market_from_" + guest["id"], "name": "", "sprite": guest["sprite"], "mapId": "town", "x": at.x, "y": at.y, "lean": [lean.x, lean.y], "wander": false, "pose": "", "line": guest["line"], "counter": [[left.x, left.y], [left.x + 1, left.y]]})
 	return out
 
 
-## The keepers by their stalls at `age`, as villagers (Folk): each stands
+## The keepers of the stalls at `age`, as villagers (Folk): each stands
 ## still and opens their counter (`shop`) to E.
 static func keepers(age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for stall: Dictionary in stalls(age):
 		var keeper := _keeper(String(stall["who"]))
 		var at: Vector2i = stall["keeper"]
-		keeper.merge({"mapId": "town", "x": at.x, "y": at.y, "wander": false, "lines": [Economy.shop(String(keeper["shop"]))["greeting"]]})
+		var lean: Vector2i = stall["lean"]
+		keeper.merge({"mapId": "town", "x": at.x, "y": at.y, "lean": [lean.x, lean.y], "wander": false, "lines": [Economy.shop(String(keeper["shop"]))["greeting"]]})
 		out.append(keeper)
 	return out
 

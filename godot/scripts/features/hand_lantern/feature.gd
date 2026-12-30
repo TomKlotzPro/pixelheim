@@ -29,6 +29,6 @@ func every_second(world: World) -> void:
 
 func field_handlight(report: HarnessReport) -> String:
 	var lantern: PointLight2D = report.world.lights.lantern if report.world.lights != null else null
-	if not is_instance_valid(lantern) or not Lights.carried(GameState.pack.items):
+	if not is_instance_valid(lantern) or not Lights.held(GameState.pack):
 		return ""
 	return "lantern %d %s" % [roundi(lantern.texture_scale * Lights.TEXTURE_PX / 2.0), "lit" if lantern.visible else "dark"]

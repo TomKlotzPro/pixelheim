@@ -280,11 +280,33 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 	# What it took, not what a guard turned aside: a hero who stood swinging
 	# at a raised guard would heal as if every blow landed.
 	steal_life(maxi(0, had - int(body.fighter["hp"])))
+	if first and HeroRules.passives(GameState.hero, GameState.pack)["fourthRings"]:
+		_rung = (_rung + 1) % 4
+		if _rung == 0:
+			_ring(body, dealt)
 	for other: Enemy in onward:
 		if other != body and struck_by["spread"]["kind"] != "leap":
 			_land(other, struck_by, false, float(struck_by["spread"]["share"]))
 		else:
 			_leap(body, other, struck_by)
+
+
+## The bell-ringer's gloves: every fourth blow that lands rings, and strikes
+## whatever else stands about the hero with a share of it.
+const RING_REACH := 2.5 * Reach.TILE
+const RING_SHARE := 0.6
+var _rung := 0
+
+
+func _ring(struck_already: Enemy, dealt: int) -> void:
+	Sound.play("ward", false, 0.6)
+	var ring := RingOut.new()
+	ring.reach = RING_REACH
+	ring.position = hero.global_position
+	hero.world.fx.add_child(ring)
+	for foe: Enemy in living_foes():
+		if foe != struck_already and foe.global_position.distance_to(hero.global_position) <= RING_REACH:
+			foe.take_hit(maxi(1, roundi(dealt * RING_SHARE)), hero.global_position)
 
 
 ## The foes a last bolt goes on to from `body` (Reach.spread).

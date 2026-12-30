@@ -6,7 +6,7 @@ class_name Skills
 ## the sheet can't drift from the fight. Pure; GameState spends the points.
 
 const STATS := ["strength", "intelligence", "dexterity", "defense", "endurance"]
-const ABBR := {"strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF", "endurance": "END"}
+const ABBR := {"strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF", "endurance": "END", "best": "your best"}
 const BLURBS := {
 	"strength": "Melee attack with STR weapons and skills, and how much you can carry.",
 	"intelligence": "The power of your skills and heals - and for casters, the size of the mana pool.",
@@ -543,7 +543,7 @@ static func measures(stat: String, hero: HeroState, pack: InventoryState) -> Arr
 	var out: Array[Dictionary] = []
 	# The swing of the weapon this stat drives, as the doll counts it, worn
 	# grants in (PIX-632: the bare stat said one under its ATK).
-	if stat == HeroRules.weapon_stat(pack):
+	if stat == HeroRules.weapon_stat(pack, hero):
 		var attack := HeroRules.attack(hero, pack)
 		out.append({"says": Text.t("ATK %d") % attack, "name": Text.t("attack").capitalize(), "value": str(attack)})
 	# The strongest strike of the skills it drives, as it goes off (PIX-651's

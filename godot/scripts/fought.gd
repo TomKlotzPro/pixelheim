@@ -40,14 +40,15 @@ static func inside(shape: PackedVector2Array) -> Callable:
 	return func(spot: Vector2) -> bool: return Geometry2D.is_point_in_polygon(spot, shape)
 
 
-## A blow of `fighter`'s on `who`, `power` times its bite, from `from`: what
-## it took from them (nothing when a roll, a ward or their grace took it).
-static func hurt(world: World, who: Node2D, fighter: Dictionary, power: float, from: Vector2, inflicts: Variant = null, grace := true) -> int:
+## A blow of `fighter`'s on `who`, `power` times its bite, from `from`, a
+## `shot` flown there or not: what it took from them (nothing when a roll, a
+## ward or their grace took it).
+static func hurt(world: World, who: Node2D, fighter: Dictionary, power: float, from: Vector2, inflicts: Variant = null, grace := true, shot := false) -> int:
 	var damage := roundi(Bestiary.monster_attack_damage(fighter, GameState.hero, GameState.pack, GameState.roll) * power)
 	if who is Companion:
 		return (who as Companion).take_hit(damage)
 	var was := GameState.hero.hp
-	world.player.take_hit(damage, from, inflicts, grace)
+	world.player.take_hit(damage, from, inflicts, grace, shot)
 	return was - GameState.hero.hp
 
 

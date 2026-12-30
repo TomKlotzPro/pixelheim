@@ -1147,7 +1147,7 @@ func _thirsty() -> CharacterBody2D:
 func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 	var hero := _thirsty()
 	var seconds := float(Bestiary.drink_rules()["seconds"])
-	hero.health.press_heal()
+	hero.health.press_quick(0)
 	assert_eq(hero.drinking, "potion_hp")
 	hero.health.tick_drink(seconds * 0.9)
 	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [5, 3], "nothing till it is down")
@@ -1166,7 +1166,7 @@ func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 func test_a_blow_never_takes_a_waiting_drinks_place() -> void:
 	var hero := _thirsty()
 	hero.swing.attack()
-	hero.health.press_heal()
+	hero.health.press_quick(0)
 	hero.press(hero.swing.can_attack, hero.swing.attack)
 	hero.swing.end_swing()
 	hero.swing.attack_ready = true
@@ -1176,7 +1176,7 @@ func test_a_blow_never_takes_a_waiting_drinks_place() -> void:
 
 func test_a_hero_who_falls_mid_drink_keeps_the_potion() -> void:
 	var hero := _thirsty()
-	hero.health.press_heal()
+	hero.health.press_quick(0)
 	hero.die()
 	hero.health.tick_drink(1.0)
 	assert_eq([hero.drinking, GameState.pack.items["potion_hp"]], ["", 3])
@@ -1189,23 +1189,64 @@ func test_the_next_drink_in_a_fight_waits() -> void:
 	hero.health.press_drink("potion_hp")
 	hero.health.tick_drink(float(Bestiary.drink_rules()["seconds"]))
 	assert_false(hero.health.may_drink())
-	hero.health.press_heal()
+	hero.health.press_quick(0)
 	assert_eq([hero.drinking, slots.refused], ["", [HudSlots.POTION] as Array[int]], "its slot flashes")
 	hero.health._drink_ready_at = GameClock.played()
-	hero.health.press_heal()
+	hero.health.press_quick(0)
 	assert_eq(hero.drinking, "potion_hp")
 
 
 func test_a_drink_with_nothing_to_mend_or_none_left_is_refused_with_a_word() -> void:
 	var hero := _thirsty()
 	GameState.hero.hp = int(GameState.hero.stats["maxHp"])
-	hero.health.press_heal()
+	hero.health.press_quick(0)
 	assert_eq([hero.drinking, hero.refused], ["", "You're already at full health."])
 	GameState.hero.hp = 5
 	GameState.pack.items = {"bread": 2, "antidote": 1}
-	hero.health.press_heal()
+	hero.health.press_quick(0)
 	assert_eq([hero.drinking, hero.refused], ["", "No potions left."])
 	assert_eq((hero.world.hud.dock.skills_row as FakeSlots).refused, [HudSlots.POTION, HudSlots.POTION] as Array[int])
+
+
+## The quick slots share the drink's turn: three of them heal no quicker than
+## one. What mends nothing (mana, a cure) waits for no turn and takes none.
+func test_no_quick_slot_heals_out_of_turn() -> void:
+	var hero := _thirsty()
+	var slots: FakeSlots = hero.world.hud.dock.skills_row
+	var seconds := float(Bestiary.drink_rules()["seconds"])
+	GameState.pack.items = {"potion_hp": 3, "stamina_draught": 2, "bread": 2, "antidote": 1}
+	GameState.upkeep.put_quick("bread", 2)
+	GameState.hero.mp = 0
+	hero.health.press_quick(0)
+	hero.health.tick_drink(seconds)
+	hero.health.press_quick(2)
+	assert_eq([hero.drinking, slots.refused], ["", [HudSlots.POTION - 2] as Array[int]], "bread mends too: not yet")
+	hero.health.press_quick(1)
+	assert_eq(hero.drinking, "stamina_draught", "energy at once")
+	hero.health.tick_drink(seconds)
+	assert_gt(GameState.hero.mp, 0)
+	hero.health._drink_ready_at = GameClock.played()
+	hero.health.press_quick(2)
+	assert_eq(hero.drinking, "bread", "its turn come")
+	hero.health.tick_drink(seconds)
+	assert_false(hero.health.may_drink(), "and the next one waits as after a potion")
+	hero.ailments.inflict({"kind": "poison", "chance": 1.0, "power": 1, "turns": 3}, func() -> float: return 0.0)
+	assert_has(hero.ailments.kinds(), "poison")
+	GameState.upkeep.put_quick("antidote", 1)
+	hero.health.press_quick(1)
+	hero.health.tick_drink(seconds)
+	assert_eq([hero.ailments.kinds(), GameState.pack.items], [[], {"potion_hp": 2, "stamina_draught": 1, "bread": 1}], "a cure at once, and it cures")
+
+
+func test_an_empty_quick_slot_says_how_to_fill_it() -> void:
+	var hero := _thirsty()
+	hero.health.press_quick(2)
+	assert_eq([hero.drinking, hero.refused], ["", "Nothing in this slot. On a potion or food in your pack, press N to put it here."])
+	GameState.pack.items = {"bread": 1}
+	GameState.upkeep.put_quick("bread", 2)
+	GameState.pack.items = {}
+	hero.health.press_quick(2)
+	assert_eq(hero.refused, "Bread Loaf: none left.")
 
 
 ## PIX-694: drinking, the hero walks at the drink's share of their pace.

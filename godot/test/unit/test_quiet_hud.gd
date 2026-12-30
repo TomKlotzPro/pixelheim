@@ -173,7 +173,7 @@ func test_a_spent_slot_keeps_its_key_and_its_count_legible() -> void:
 	GameState.pack.items.clear()
 	dock.refresh()
 	dock._process(0.0)
-	for on: Dictionary in [dock.skills_row.slots[0], dock.skills_row.potion]:
+	for on: Dictionary in [dock.skills_row.slots[0], dock.skills_row.pockets[0]]:
 		assert_lt((on["art"] as CanvasItem).modulate.a, 1.0, "its icon dim")
 		for piece: CanvasItem in [on["slot"], on["key"], on["cost"]]:
 			assert_eq(piece.modulate.a * piece.self_modulate.a, 1.0, str(piece.name))
@@ -224,7 +224,7 @@ func test_on_touch_the_potion_stands_clear_of_the_menu() -> void:
 	dock._process(0.0)
 	await wait_process_frames(3)
 	Touch.forced = false
-	var slot := (dock.skills_row.potion["slot"] as Control).get_global_rect()
+	var slot := (dock.skills_row.pockets[-1]["slot"] as Control).get_global_rect()
 	assert_gte(dock.menu_button.position.x - slot.end.x, 40.0)
 	assert_gt(dock.skills_row.position.x, dock.plate.get_rect().end.x)
 
@@ -239,7 +239,7 @@ func test_a_slip_stands_clear_of_every_piece() -> void:
 		dock.refresh()
 		dock._process(0.0)
 		await wait_process_frames(3)
-		var all: Array = dock.skills_row.slots.map(func(slot: Dictionary) -> Control: return slot["slot"]) + [dock.skills_row.potion["slot"]]
+		var all: Array = (dock.skills_row.slots + dock.skills_row.pockets).map(func(slot: Dictionary) -> Control: return slot["slot"])
 		for on: Control in all:
 			dock._over = on
 			dock._show_slip()

@@ -63,3 +63,18 @@ func test_what_a_key_opens_is_made_ready_one_thing_a_frame() -> void:
 	assert_true(ahead.is_queued_for_deletion(), "gone once it is done")
 	for layer: String in ["spread", "shared/card", "pack/beam", "tree/%s/owner" % GameState.hero.role_id]:
 		assert_true(Book._kept.has(layer), layer)
+
+
+## Paper laid under words of any size keeps its borders whole: what lies
+## between them is cut short, or laid again, and nothing is stretched.
+func test_paper_under_words_keeps_its_borders() -> void:
+	for room: float in [20.0, 120.0, 193.0, 500.0]:
+		var runs := BookSheet.Backing._runs(193.0, room, 8.0, 7.0)
+		assert_eq(runs[0], [0.0, 0.0, 8.0], "the near border")
+		assert_eq(runs[-1], [room - 7.0, 186.0, 7.0], "the far one")
+		var at := 0.0
+		for run: Array in runs:
+			assert_eq(run[0], at, "%s: laid end to end" % room)
+			assert_true(run[1] + run[2] <= 193.0, "%s: out of the picture's own pixels" % room)
+			at += run[2]
+		assert_eq(at, room, "as wide as asked")

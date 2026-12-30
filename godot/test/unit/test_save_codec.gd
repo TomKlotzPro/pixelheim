@@ -126,6 +126,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.hero.path = ["juggernaut"]
 	game.hero.spec = "juggernaut"
 	game.hero.mastery = {"beasts": 3}
+	game.pack.quick.assign(["", "bread", "antidote"])
 	game.settlement.house["rested"] = 4
 	game.settlement.house["tier"] = 2
 	game.settlement.bard_song = true

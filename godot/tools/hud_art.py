@@ -352,24 +352,24 @@ def stamps() -> None:
 
 
 def pocket() -> None:
-    """The potion's place: a pocket of the satchel's leather, stitched, that
-    its flask stands in."""
-    w, h = STAMP
-    img = sheet(w + 2, h + 2)
-    back = block(img.size, 2, 6, w - 1, h, "round")
+    """A quick slot: a pocket of the satchel's leather, stitched, that a flask
+    stands in. Narrower than a stamp: three of them hang side by side."""
+    w, h = 22, 34
+    img = sheet(w + 1, h + 2)
+    back = block(img.size, 1, 6, w - 1, h, "round")
     put(img, grow(back), INK)
     put(img, back, HIDE[4])
-    put(img, AND(back, block(img.size, 0, 0, w + 2, 9)), HIDE[3])
+    put(img, AND(back, block(img.size, 0, 0, w + 1, 9)), HIDE[3])
     save(thrown(img), "pocket_back")
-    img = sheet(w + 2, h + 2)
-    front = AND(block(img.size, 2, 6, w - 1, h, "round"), poly(img.size, [(0, 20), (8, 20), (14, 23), (15, 23), (21, 20), (w + 2, 20), (w + 2, h + 2), (0, h + 2)]))
+    img = sheet(w + 1, h + 2)
+    front = AND(block(img.size, 1, 6, w - 1, h, "round"), poly(img.size, [(0, 20), (6, 20), (10, 23), (11, 23), (15, 20), (w + 1, 20), (w + 1, h + 2), (0, h + 2)]))
     put(img, front, HIDE[1])
     put(img, SUB(front, shift(front, 0, -4)), HIDE[2])
     top = SUB(front, shift(front, 0, 1))
     put(img, shift(top, 0, 1), HIDE[0])
     put(img, top, INK)
-    put(img, AND(SUB(front, shift(front, -1, 0)), block(img.size, 0, 22, w + 2, h)), HIDE[3])
-    stitches = [at for at in line(4, 23, 4, h - 3) + line(5, h - 2, w - 4, h - 2) + line(w - 3, h - 3, w - 3, 23)]
+    put(img, AND(SUB(front, shift(front, -1, 0)), block(img.size, 0, 22, w + 1, h)), HIDE[3])
+    stitches = [at for at in line(3, 23, 3, h - 3) + line(4, h - 2, w - 4, h - 2) + line(w - 3, h - 3, w - 3, 23)]
     dots(img, stitches, hx("f0cf94"), 1, 1)
     save(img, "pocket")
 

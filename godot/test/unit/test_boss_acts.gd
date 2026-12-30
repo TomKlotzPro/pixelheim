@@ -73,7 +73,7 @@ class StubMessages extends Messages:
 class StubHero extends "res://test/bare_hero.gd":
 	var hits := 0
 
-	func take_hit(damage: int, _from: Vector2, _inflicts: Variant = null, _grace := true) -> void:
+	func take_hit(damage: int, _from: Vector2, _inflicts: Variant = null, _grace := true, _shot := false) -> void:
 		hits += 1
 		GameState.hero.hp = maxi(1, GameState.hero.hp - damage)
 

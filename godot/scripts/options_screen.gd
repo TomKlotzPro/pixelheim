@@ -16,7 +16,7 @@ extends GoodsPage
 const TABS := ["Sound", "Display", "Access", "Controls"]
 const PICTURES := ["opt_sound", "opt_display", "opt_access", "opt_keys"]
 ## How many of the keys stand in the Controls' left column.
-const KEYS_LEFT := 8
+const KEYS_LEFT := 9
 ## What each tab holds, said under its rows while the keys are on the tabs
 ## (PIX-550), in TABS' order.
 const TAB_HELP := [

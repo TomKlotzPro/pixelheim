@@ -65,7 +65,7 @@ func rows() -> Array[Dictionary]:
 			"label": gear_label(instance), "cost": trade.gear_pays(instance), "icon": instance["itemId"], "item_id": instance["itemId"],
 			"piece": instance, "tag": Text.t("junk") if junk else "", "junk": Text.t("Junk: worse than what you wear.") if junk else "",
 			"words": String(Catalog.item(instance["itemId"]).get("description", "")), "verb": verb(), "enabled": true,
-			"action": func() -> void: _sold(trade.sell_gear(uid)),
+			"action": _sell_piece.bind(instance),
 		})
 	return out
 
@@ -86,6 +86,16 @@ static func _lot_line(lot: Dictionary) -> String:
 	for uid: String in lot["gear"]:
 		parts.append(gear_label(GameState.pack.gear_by_uid(uid)))
 	return ", ".join(parts)
+
+
+## A piece sold; one of a kind only when E is pressed again.
+func _sell_piece(instance: Dictionary) -> void:
+	var question := Text.t("There's only one %s. Do it again to sell it.") % InventoryState.gear_name(instance)
+	if Catalog.is_unique(instance["itemId"]) and counter.status.text != question:
+		counter.status.text = question
+		Sound.play("ui_deny")
+		return
+	_sold(GameState.trade.sell_gear(instance["uid"]))
 
 
 ## Whether somebody waits for what is about to go: the keeper says who, and the

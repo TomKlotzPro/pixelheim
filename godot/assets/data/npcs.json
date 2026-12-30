@@ -758,7 +758,7 @@
       "id": "town_dog",
       "mapId": "town",
       "x": 43,
-      "y": 31,
+      "y": 34,
       "sprite": "dog",
       "name": "The dog",
       "wander": true,
@@ -981,7 +981,8 @@
             "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
           ]
         }
-      ]
+      ],
+      "knows": {"pulled_stone": "The king-stone! We've all pulled it. Nobody ever thought of taking it home."}
     },
     {
       "id": "saltmere_rook",
@@ -1181,7 +1182,8 @@
           "lines": ["Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."]
         }
       ],
-      "shop": "caravan"
+      "shop": "caravan",
+      "knows": {"snowmans_mittens": "Those are Olaf's! He stood guard all winter and never once complained. Best man I ever had."}
     },
     {
       "id": "frost_linnea",
@@ -1249,7 +1251,8 @@
       "wander": false,
       "shop": "quartermaster",
       "lines": ["The mine pays in iron, I sell in iron."],
-      "linesWhen": [{"when": {"kind": "hub", "place": "blackiron", "step": 3}, "lines": ["The mine pays in iron, I sell in iron. I also have an awning now."]}]
+      "linesWhen": [{"when": {"kind": "hub", "place": "blackiron", "step": 3}, "lines": ["The mine pays in iron, I sell in iron. I also have an awning now."]}],
+      "knows": {"refill_ring": "Old Jory's ring! He told us the flask was bottomless. We told him he was. We owe him an apology."}
     },
     {
       "id": "greyhold_mabel",
@@ -1279,7 +1282,8 @@
           "when": {"kind": "questDone", "questId": "mabel_watchword"},
           "lines": ["I left a pie on the postern step. Gone by morning, plate washed. My cart goes in now."]
         }
-      ]
+      ],
+      "knows": {"third_watch_slippers": "My Albert's slippers! Third watch, thirty years. I used to ask why his feet were never cold."}
     },
     {
       "id": "reach_odile",
@@ -1300,7 +1304,8 @@
       "lines": [
         "My geese are down on the river. The big one's Duchess. She's bitten a knight.",
         "Somebody leaves me letters in the old oak by the forest. Unsigned. Every week. I've read them all twice."
-      ]
+      ],
+      "knows": {"airy_hat": "That hat! He bowed to me, and the arrow went straight through it. I married the archer."}
     },
     {
       "id": "deep_bertil",
@@ -1331,7 +1336,8 @@
         "The fog's thick tonight. It's thick every night. A man could use a light."
       ],
       "knows": {
-        "thursday_billhook": "The road crew's! \"Done by Thursday,\" they said. I offered them the ferry home. They said they'd sooner swim. ...They swam."
+        "thursday_billhook": "The road crew's! \"Done by Thursday,\" they said. I offered them the ferry home. They said they'd sooner swim. ...They swam.",
+        "left_on_lamp": "I left that on for the dead. They never said thank you, but they never rocked the boat. Take it. I see fine."
       },
       "deedLines": {
         "catch": "{catch}, {size}? The fen's had bigger. I've never caught one, mind. But it's had them.",

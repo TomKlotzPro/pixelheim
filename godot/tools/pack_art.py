@@ -41,7 +41,7 @@ KINDS = {
     "potions": ramp("e6bccb cc8fa6 87476a"), "food": ramp("f2d78f dcb055 95682a"), "misc": ramp("ccd8a0 a2b56e 5d7439"),
     "craft": ramp("e4c8a2 c49c6e 7c5630"),
 }
-EDGES = {"common": "fffaea", "fine": "bcd6ee", "epic": "dcc2ec"}  # a stamp's paper, by its rarity
+EDGES = {"common": "fffaea", "fine": "bcd6ee", "epic": "dcc2ec", "unique": "f0c074"}  # a stamp's paper, by its rank
 AWNINGS = {"red": CLOAK, "blue": ramp("8dadc2 4f738e 34516a 1f3345"), "green": ramp("a9bf7c 5f8440 3f6236 26401f"), "ochre": ramp("f2d78f cf963a 95682a 5e3b1d")}
 
 # What is delivered, for the page being drawn.

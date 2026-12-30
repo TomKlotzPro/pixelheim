@@ -321,12 +321,12 @@ static func same_scaling(piece: Dictionary, worn: Dictionary) -> bool:
 ## A piece the counter calls junk (PIX-336): worse for the hero in every
 ## way that matters, so selling it loses nothing (PIX-374: a mage's staff
 ## went, set against a great axe). Not worn, no set's, no quest's, no named
-## foe's prize, nothing gold or the deep went into (forged, reforged,
+## foe's prize, no unique, nothing gold or the deep went into (forged, reforged,
 ## quenched, deep-forged); and worse than what's worn in its slot (than
 ## both rings, for a ring), scaling with the same stat.
 func junk_piece(instance: Dictionary) -> bool:
 	var item := Catalog.item(instance["itemId"])
-	if owner.pack.is_equipped(instance["uid"]) or item.has("set") or item.get("quest", false):
+	if owner.pack.is_equipped(instance["uid"]) or item.has("set") or item.get("quest", false) or Catalog.is_unique(instance["itemId"]):
 		return false
 	if instance.get("forged", false) or instance.has("quenched") or int(instance.get("deep", 0)) > 0:
 		return false
@@ -336,6 +336,16 @@ func junk_piece(instance: Dictionary) -> bool:
 	return slots.all(func(slot: String) -> bool:
 		var worn := owner.pack.gear_by_uid(owner.pack.equipped.get(slot, ""))
 		return worse(instance, worn) and same_scaling(instance, worn))
+
+
+## Whether a piece in the pack has nothing left to give the hero: no better
+## than what is worn (for a ring, than both), no set's, no quirk of its own.
+## Its card says where it is still worth something. Wider than junk, which
+## sells without asking.
+func spare(piece: Dictionary) -> bool:
+	if owner.progression.prologue != Prologue.DONE or Catalog.item(piece["itemId"]).has("set") or InventoryState.quirk_of(piece) != "":
+		return false
+	return junk_piece(piece) if Catalog.item(piece["itemId"]).get("slot", "") == "ring" else verdict(piece) in ["worse", "same"]
 
 
 ## Everything "Sell all junk" sells here (PIX-336): {items: {id: count},
@@ -389,7 +399,7 @@ func reforge_gear(uid: String) -> String:
 	var instance := owner.pack.gear_by_uid(uid)
 	var shop_id := active_shop()
 	var rules: Dictionary = Economy.forge_rules("reforge")
-	if instance.is_empty() or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
+	if instance.is_empty() or Catalog.is_unique(instance["itemId"]) or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
 		return ""
 	if int(owner.hero.jobs["smithing"]["level"]) < int(rules["smithing"]):
 		return ""

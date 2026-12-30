@@ -17472,6 +17472,74 @@ msgstr "{title}. Hm. C'est lourd, un titre. Venez vous asseoir quand vous voudre
 msgid "{title}. That's only a word. Your grip's better than it was. That's work."
 msgstr "{title}. Ce n'est qu'un mot. Votre prise est meilleure qu'avant. Ça, c'est du travail."
 
+#: assets/data/pets.json
+msgid "Big dog"
+msgstr "Grand chien"
+
+#: assets/data/pets.json
+msgid "Black"
+msgstr "Noirs"
+
+#: assets/data/pets.json
+msgid "Cat"
+msgstr "Chat"
+
+#: assets/data/pets.json
+msgid "Dog"
+msgstr "Chien"
+
+#: assets/data/pets.json
+msgid "Fawn"
+msgstr "Fauve"
+
+#: assets/data/pets.json
+msgid "Ginger"
+msgstr "Roux"
+
+#: assets/data/pets.json
+msgid "Great cat"
+msgstr "Grand félin"
+
+#: assets/data/pets.json
+msgid "Grey"
+msgstr "Gris"
+
+#: assets/data/pets.json
+msgid "Guard dog"
+msgstr "Chien de garde"
+
+#: assets/data/pets.json
+msgid "Kitten"
+msgstr "Chaton"
+
+#: assets/data/pets.json
+msgid "Prowler"
+msgstr "Chasseur"
+
+#: assets/data/pets.json
+msgid "Puppy"
+msgstr "Chiot"
+
+#: assets/data/pets.json
+msgid "Royal lynx"
+msgstr "Lynx royal"
+
+#: assets/data/pets.json
+msgid "Royal mastiff"
+msgstr "Molosse royal"
+
+#: assets/data/pets.json
+msgid "Russet"
+msgstr "Roux"
+
+#: assets/data/pets.json
+msgid "Young cat"
+msgstr "Jeune chat"
+
+#: assets/data/pets.json
+msgid "Young dog"
+msgstr "Jeune chien"
+
 #: assets/data/post.json
 msgid "\"An army marches on its stomach. Mine marches on my tent.\""
 msgstr "« Une armée marche à l'estomac. La mienne marche à ma tente. »"
@@ -26569,10 +26637,6 @@ msgid "Dodge roll"
 msgstr "Roulade"
 
 #: scripts/controls.gd
-msgid "Drink a potion"
-msgstr "Boire une potion"
-
-#: scripts/controls.gd
 msgid "Drop"
 msgstr "Jeter"
 
@@ -26623,6 +26687,18 @@ msgstr "Pg suiv"
 #: scripts/controls.gd
 msgid "PgUp"
 msgstr "Pg préc"
+
+#: scripts/controls.gd
+msgid "Potion 1"
+msgstr "Potion 1"
+
+#: scripts/controls.gd
+msgid "Potion 2"
+msgstr "Potion 2"
+
+#: scripts/controls.gd
+msgid "Potion 3"
+msgstr "Potion 3"
 
 #: scripts/controls.gd
 msgid "Shift"
@@ -27119,10 +27195,6 @@ msgstr "Un héros a besoin d'un nom."
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
 msgstr "Commencer l'aventure"
-
-#: scripts/create_screen.gd
-msgid "Black"
-msgstr "Noirs"
 
 #: scripts/create_screen.gd
 msgid "Brown"
@@ -27669,8 +27741,24 @@ msgid "%d HP"
 msgstr "%d PV"
 
 #: scripts/hud_slots.gd
+msgid "%s: none left."
+msgstr "%s : il n'en reste plus."
+
+#: scripts/hud_slots.gd
 msgid "No potions left."
 msgstr "Plus de potion."
+
+#: scripts/hud_slots.gd
+msgid "Nothing in this slot."
+msgstr "Cette poche est vide."
+
+#: scripts/hud_slots.gd
+msgid "On a potion or food in your pack, press %s to put it here."
+msgstr "Dans le sac, choisissez une potion ou un plat, puis %s pour le glisser ici."
+
+#: scripts/hud_slots.gd
+msgid "cures %s"
+msgstr "soigne : %s"
 
 #: scripts/inventory_screen.gd
 msgid " (two!)"
@@ -27693,8 +27781,16 @@ msgid "%s %d, at %s."
 msgstr "%s %d, devant %s."
 
 #: scripts/inventory_screen.gd
+msgid "%s comes off key %s."
+msgstr "%s quitte la touche %s."
+
+#: scripts/inventory_screen.gd
 msgid "%s goes back in the pack."
 msgstr "Rangé dans le sac : %s."
+
+#: scripts/inventory_screen.gd
+msgid "%s is on key %s."
+msgstr "%s est sur la touche %s."
 
 #: scripts/inventory_screen.gd
 msgid "+%d HP"
@@ -27753,6 +27849,10 @@ msgid "Head"
 msgstr "Tête"
 
 #: scripts/inventory_screen.gd
+msgid "Hilda's forge pays best for it, or salvages it for parts."
+msgstr "Hilda en donne le meilleur prix à la forge, ou en tire des matériaux."
+
+#: scripts/inventory_screen.gd
 msgid "Load"
 msgstr "Charge"
 
@@ -27777,12 +27877,20 @@ msgid "Off-hand"
 msgstr "Main gauche"
 
 #: scripts/inventory_screen.gd
+msgid "Only what you drink or eat goes in a quick slot."
+msgstr "Seul ce qui se boit ou se mange va dans une poche."
+
+#: scripts/inventory_screen.gd
 msgid "Potions"
 msgstr "Potions"
 
 #: scripts/inventory_screen.gd
 msgid "Ring"
 msgstr "Anneau"
+
+#: scripts/inventory_screen.gd
+msgid "Set key"
+msgstr "Touche"
 
 #: scripts/inventory_screen.gd
 msgid "Sort"
@@ -27857,10 +27965,6 @@ msgid "You've only just had one."
 msgstr "Vous venez d'en prendre."
 
 #: scripts/inventory_screen.gd
-msgid "cures %s"
-msgstr "soigne : %s"
-
-#: scripts/inventory_screen.gd
 msgid "drop"
 msgstr "jeter"
 
@@ -27875,6 +27979,10 @@ msgstr "type"
 #: scripts/inventory_screen.gd
 msgid "name"
 msgstr "nom"
+
+#: scripts/inventory_screen.gd
+msgid "set key"
+msgstr "assigner"
 
 #: scripts/inventory_screen.gd
 msgid "take it off"
@@ -28561,10 +28669,6 @@ msgid "Just in time!"
 msgstr "Juste à temps !"
 
 #: scripts/player_health.gd
-msgid "You're already at full health."
-msgstr "Vous êtes déjà en pleine santé."
-
-#: scripts/player_health.gd
 msgid "dodged"
 msgstr "esquivé"
 
@@ -28583,6 +28687,10 @@ msgstr "%s : aucun ennemi à portée."
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
+
+#: scripts/player_skills.gd
+msgid "You're already at full health."
+msgstr "Vous êtes déjà en pleine santé."
 
 #: scripts/rankup_screen.gd
 msgid "+%d max %s"
@@ -29117,10 +29225,6 @@ msgid "Rank %d"
 msgstr "Rang %d"
 
 #: scripts/skills_screen.gd
-msgid "Set key"
-msgstr "Touche"
-
-#: scripts/skills_screen.gd
 msgid "Skill"
 msgstr "Actif"
 
@@ -29179,10 +29283,6 @@ msgstr "apprendre"
 #: scripts/skills_screen.gd
 msgid "learn it for 1 point"
 msgstr "apprendre pour 1 point"
-
-#: scripts/skills_screen.gd
-msgid "set key"
-msgstr "assigner"
 
 #: scripts/skills_screen.gd
 msgid "walk"

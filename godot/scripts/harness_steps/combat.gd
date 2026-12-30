@@ -462,7 +462,7 @@ var casts := 0
 func _drink() -> void:
 	world.player.scripted_dir = Vector2.ZERO
 	if flags.value("--drink") == "key":
-		world.player.health.press_heal()
+		world.player.health.press_quick(0)
 		return
 	world.screens.open_inventory()
 	var pack := world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen

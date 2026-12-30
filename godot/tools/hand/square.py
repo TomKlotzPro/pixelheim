@@ -12,16 +12,18 @@ its turf: shaders/meadow.gdshaderinc lays the picture over them), so its edge is
 from kit import *
 from ground import TUFTS, SPRIGS, FLOWERS, WHITE, GOLD, OCHRE
 
-WIDE, TALL = 336, 208        # 21 cells by 13, from (30, 18): the square's 17 by 9 and two cells round it
+WIDE, TALL = 368, 304        # 23 cells by 19, from (29, 15): the fountain in its middle
 SQUASH = .74                 # a circle on the ground, seen from the front and a little above
 Y, X = np.mgrid[0:TALL, 0:WIDE]
 DX, DY = X + .5 - WIDE / 2, Y + .5 - TALL / 2
+LOW = DY - 34                # off the square's own middle: it runs further below the fountain than above it
+WELL = (-88, 96)             # the old well's, whose turf stays
 FAR = np.hypot(DX, DY / SQUASH)
 TURN = np.arctan2(DY / SQUASH, DX)
 
-# Where feet go: from the hall's door, the two ways down, the lane, the avenue and the stalls to the fountain (px off its middle).
+# Where feet go: from the hall's door, the two ways down, the lane, the south street and the stalls to the fountain (px off its middle).
 WAYS = [[(0, -84), (0, -36)], [(-128, -104), (-124, -74), (-88, -48), (-40, -22)], [(128, -104), (124, -74), (90, -46), (40, -22)],
-        [(-168, 42), (-92, 30), (-40, 14)], [(0, 104), (0, 34)], [(146, 30), (100, 22), (42, 8)]]
+        [(-184, 42), (-92, 30), (-40, 14)], [(6, 152), (-4, 96), (0, 34)], [(120, 96), (112, 30), (42, 8)]]
 
 
 def near(ways):
@@ -78,8 +80,9 @@ MOSS = [C('grass', t) for t in range(6)]
 
 def edge(seed, ax, ay, ragged):
     """Under 1 where the paving lies: a rounded oblong, swollen at the mouths of its streets, its rim wandering."""
-    out = (np.abs(DX / ax) ** 2.7 + np.abs(DY / ay) ** 2.7) ** (1 / 2.7)
+    out = (np.abs(DX / ax) ** 3.4 + np.abs(LOW / ay) ** 3.4) ** (1 / 3.4)
     out = out - .38 * np.exp(-(near(WAYS) / 23) ** 2)
+    out = np.maximum(out, 1.5 - .5 * np.hypot((DX - WELL[0]) / 23, (DY - WELL[1]) / 30))
     out = np.where((DY < -40) & (np.abs(DX + 4) < 90), out - .35, out)   # up to the hall's foot
     return out + (noise(TALL, WIDE, 26, seed) - .5) * ragged + (noise(TALL, WIDE, 11, seed + 1) - .5) * ragged * .5
 
@@ -170,22 +173,22 @@ def grow_on(c, said, many, reach=(.8, 1.12)):
 
 def city():
     """The whole of it: sandstone setts, two rings of slate to tell the circle, then flags to the last wall."""
-    rings = [15, (11, 13, .12), (9, 11, .16), (9, 10, .16), (6, 9, .1), (9, 11, .16), (9, 11, .18), (10, 12, .18), (6, 9, .1), (11, 15, .2), (12, 19, .22), (14, 22, .24), (15, 24, .26), (16, 25, .28), (18, 27, .3), (18, 27, .3), (18, 28, .3)]
-    looks = [GREY, SANDY, SANDY, SLATE, SANDY, SANDY, SANDY, SLATE] + [SANDY] * 8
-    c, said = paint(4, 402, rings, 5.0, looks, (141, 80, .22), (.55, .8))
+    rings = [15, (11, 13, .12), (9, 11, .16), (9, 10, .16), (6, 9, .1), (9, 11, .16), (9, 11, .18), (10, 12, .18), (6, 9, .1), (11, 15, .2), (12, 19, .22), (14, 22, .24), (15, 24, .26), (16, 25, .28), (18, 27, .3), (18, 27, .3), (18, 28, .3)] + [(18, 28, .3)] * 3
+    looks = [GREY, SANDY, SANDY, SLATE, SANDY, SANDY, SANDY, SLATE] + [SANDY] * 11
+    c, said = paint(4, 402, rings, 5.0, looks, (166, 110, .22), (.55, .8))
     doorstep(c, SANDY, 41)
-    grow_on(c, said, 34)
+    grow_on(c, said, 48)
     return c
 
 
 def town():
     """The first rings, grey, and beyond them the flags they had: the rest is trodden earth still."""
-    rings = [15, (11, 13, .12), (9, 11, .16), (9, 10, .16), (6, 9, .1), (10, 12, .18), (11, 14, .2), (13, 19, .26), (15, 23, .3), (16, 25, .3), (18, 26, .3), (18, 27, .3), (18, 28, .3)]
-    looks = [SANDY, GREY, GREY, SLATE] + [GREY] * 8
-    c, said = paint(3, 302, rings, 6.0, looks, (112, 74, .5), (.75, .9))
+    rings = [15, (11, 13, .12), (9, 11, .16), (9, 10, .16), (6, 9, .1), (10, 12, .18), (11, 14, .2), (13, 19, .26), (15, 23, .3), (16, 25, .3), (18, 26, .3), (18, 27, .3), (18, 28, .3)] + [(18, 28, .3)] * 3
+    looks = [SANDY, GREY, GREY, SLATE] + [GREY] * 11
+    c, said = paint(3, 302, rings, 6.0, looks, (150, 102, .45), (.75, .9))
     doorstep(c, GREY, 31)
-    hopscotch(c, said, 214, 136)
-    grow_on(c, said, 40, (.7, 1.2))
+    hopscotch(c, said, 230, 184)
+    grow_on(c, said, 60, (.7, 1.2))
     return c
 
 
@@ -246,7 +249,7 @@ def village():
                 continue
             a = (k + g.uniform(-.16, .16) + ring * .5) / n * 2 * np.pi
             stone_at(c, g, WIDE / 2 + np.cos(a) * r, TALL / 2 + np.sin(a) * r * SQUASH, big * g.uniform(.8, 1.12))
-    for x, y in ((-3, -48), (4, -57), (-2, -66), (3, -76), (-62, 12), (-75, 17), (64, 9), (77, 14), (2, 50), (-3, 60)):
+    for x, y in ((-3, -48), (4, -57), (-2, -66), (3, -76), (-62, 12), (-75, 17), (64, 9), (77, 14), (2, 50), (-3, 60), (4, 71), (-2, 83), (3, 95), (-4, 106), (2, 118), (-2, 131), (3, 143)):
         stone_at(c, g, WIDE / 2 + x + g.uniform(-2, 2), TALL / 2 + y + g.uniform(-1, 1), g.uniform(4.2, 5.4))
     return c
 
@@ -266,16 +269,18 @@ def stone_at(c, g, x, y, r):
 
 # Before the stones (px off the middle): where forty people walk from the hall to the tent and to the well, and out by the
 # lanes; and the cart, that came in by the west lane and stood at the hall's door.
-FEET = [[(-2, -60), (6, -40), (36, -20), (58, 10), (66, 34), (64, 62)], [(4, -40), (-8, -6), (-30, 28), (-60, 60)], [(66, 62), (24, 67), (-60, 64)], [(14, 66), (14, 110)],
-        [(-60, 60), (-100, 34), (-170, 40)], [(4, -44), (70, -54), (170, -60)]]
-EARTH = [(1.6, 2, 17.4, 9), (0, 8, 3, 2), (9, 10, 3, 3), (1.2, 0, 2.8, 2.4), (17, 0, 3, 2), (20, 1, 1, 2)]      # the bare ground, in the picture's cells
-CART = [(-172, 34), (-128, 33), (-92, 26), (-58, 12), (-34, -10), (-22, -34), (-16, -58)]
+FEET = [[(-2, -60), (6, -40), (36, -20), (58, 10), (66, 34), (64, 62)], [(4, -40), (-8, -6), (-30, 28), (-60, 60)], [(66, 62), (24, 67), (-60, 64)], [(14, 66), (10, 152)],
+        [(-60, 60), (-100, 34), (-184, 40)], [(4, -44), (70, -54), (184, -60)]]
+EARTH = [(2, 5, 19, 8), (3, 12.6, 18, 5.4), (0, 11, 3, 2), (0, 18, 23, 1), (2.2, 0, 2.8, 5.4), (18, 0, 3, 5), (21, 4, 2, 2)]      # the bare ground, in the picture's cells
+CART = [(-184, 34), (-128, 33), (-92, 26), (-58, 12), (-34, -10), (-22, -34), (-16, -58)]
 
 
 def bare():
     m = np.zeros((TALL, WIDE), bool)
     for x, y, w, h in EARTH:
-        m[y * 16:int((y + h) * 16), int(x * 16):int((x + w) * 16)] = True
+        m[int(y * 16):int((y + h) * 16), int(x * 16):int((x + w) * 16)] = True
+    m[14 * 16:17 * 16, 5 * 16:7 * 16] = False                 # the well's turf, and the great lamp's
+    m[14 * 16:15 * 16, 20 * 16:21 * 16] = False
     return m
 
 
@@ -317,8 +322,8 @@ def trodden_earth(seed, ash=None):
     """The square's earth before it had stones, pale where feet go. `ash`: how thick it blew, 0..1 a pixel, swept to the sides
     by who walks there."""
     c = Cel(WIDE, TALL)
-    far = np.where(DX < 0, 112, 134)
-    here = (np.abs(DX / far) ** 3 + np.abs((DY - 2) / 70) ** 3) ** (1 / 3) + (noise(TALL, WIDE, 34, seed, 20) - .5) * .5 + (noise(TALL, WIDE, 9, seed + 1, 5) - .5) * .16 < 1
+    far = np.where(DX < 0, 138, 156)
+    here = (np.abs(DX / far) ** 3 + np.abs(LOW / 102) ** 3) ** (1 / 3) + (noise(TALL, WIDE, 34, seed, 20) - .5) * .5 + (noise(TALL, WIDE, 9, seed + 1, 5) - .5) * .16 < 1
     way = near(FEET)
     feet = np.exp(-(way / 14) ** 2)
     big, small = noise(TALL, WIDE, 40, seed + 2, 11) - .5, noise(TALL, WIDE, 8, seed + 3, 3) - .5
@@ -373,7 +378,7 @@ def ashes():
     the wet ground by the well, where the buckets went from hand to hand toward the west houses."""
     ash = np.clip(.92 - (DX + 136) / 270, 0, 1) - np.clip((-DX - 136) / 30, 0, 1)
     strays = (noise(TALL, WIDE, 13, 14) - .5) * 44                 # and it dies away in drifts down the ways out
-    c = trodden_earth(12, ash - np.clip((36 - Y + strays) / 16, 0, 1.4) - np.clip((Y - 170) / 20, 0, 1))
+    c = trodden_earth(12, ash - np.clip((strays - 68 - DY) / 16, 0, 1.4) - np.clip((DY + strays * .5 - 104) / 20, 0, 1))
     wheels(c, CART, 13, 21)
     damp(c, ((-60, 57, 27), (-84, 50, 13), (-116, 43, 11), (-139, 47, 7), (-156, 40, 9)), 23)
     prints(c, [(-128, -4), (-96, -30), (-72, -58)])
@@ -385,7 +390,7 @@ def hamlet():
     """The ash is gone; the ways stay, and the ruts of all that timber."""
     c = trodden_earth(31)
     wheels(c, CART, 13, 22)
-    wheels(c, [(172, -80), (144, -85), (118, -78), (96, -50), (52, 8), (24, 44), (10, 78), (4, 112)], 13, 25)
+    wheels(c, [(172, -80), (144, -85), (118, -78), (96, -50), (52, 8), (24, 44), (10, 78), (4, 112), (6, 152)], 13, 25)
     camp(c, 74, 42)
     return c
 

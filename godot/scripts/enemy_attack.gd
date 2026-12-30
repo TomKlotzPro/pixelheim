@@ -159,6 +159,8 @@ func bite(to_player: Vector2) -> void:
 	# the hero's purse and nobody else's).
 	if foe.trick != null:
 		foe.trick.bit(took > 0 and bitten == foe.world.player)
+	if took > 0 and bitten == foe.world.player and GameState.upkeep.freezes_back(GameClock.played()):
+		foe.wounds.freeze()
 	_rest()
 	# The hero's thorns: a share of the bite back, what a ward took of it too.
 	if bitten == foe.world.player:

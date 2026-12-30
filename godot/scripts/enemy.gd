@@ -445,6 +445,13 @@ func _stand_to_attention(delta: float) -> void:
 		enter(EnemyState.CHASE if hunting else EnemyState.HOMEWARD)
 
 
+## The dead come on at half their pace while the hero holds the lamp left on
+## for them.
+func _shy_of_light() -> float:
+	var dead := Bestiary.family_of(String(fighter["id"])) == "undead"
+	return 0.5 if dead and HeroRules.passives(GameState.hero, GameState.pack)["deadKeepOff"] else 1.0
+
+
 ## At the hero, or its place in the ring round them, by its way round what
 ## stands between (EnemyRoute); in reach, a flash tells the bite, which lands
 ## if the hero is still close when the tell is done (EnemyAttack).
@@ -464,11 +471,11 @@ func _chase(to_player: Vector2, delta: float) -> void:
 		# Its place in the ring round the hero, slowing onto it, and once
 		# there facing them.
 		var to_spot := spot - global_position
-		velocity = route.toward(to_spot, delta).limit_length(CHASE_SPEED * pace * delta) / delta
+		velocity = route.toward(to_spot, delta).limit_length(CHASE_SPEED * pace * delta) / delta * _shy_of_light()
 		if to_spot.length() < 1.0:
 			facing = Gait.steer(facing, to_player)
 	else:
-		velocity = route.heading(to_player, delta) * CHASE_SPEED * pace
+		velocity = route.heading(to_player, delta) * CHASE_SPEED * pace * _shy_of_light()
 	stance.keep_off(to_player, delta)
 	if attack.tell_left >= 0:
 		velocity *= 0.3

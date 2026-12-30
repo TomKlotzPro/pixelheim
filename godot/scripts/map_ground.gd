@@ -643,6 +643,7 @@ class Sheet extends SubViewport:
 	var drawing := Drawing.new()
 	## What stands on the new ground, coming up out of its washes.
 	var fresh := Drawing.new()
+	var _bound := false
 	var _inking: Tween
 
 	func _init() -> void:
@@ -657,11 +658,22 @@ class Sheet extends SubViewport:
 			on.position = Vector2.ONE * RIM
 			add_child(on)
 
+	## Painted on a page of the courier's book, its corner `at` there (canvas
+	## px), and not on a parchment of its own.
+	func bind(at: Vector2) -> void:
+		_bound = true
+		_tell("bound", true)
+		_tell("leaf", Book.texture("spread"))
+		_tell("leaf_at", at)
+
 	## `page`, `on` px big, as far as `seen` (MapGround.known), from what was
 	## seen `before`.
 	func show_page(page: Chart, on: Vector2i, seen: PackedByteArray, before: PackedByteArray) -> void:
 		size = on + Vector2i.ONE * RIM * 2
 		paper.size = size
+		if _bound:
+			drawing.room = Rect2i(-Vector2i.ONE * RIM, size)
+			fresh.room = drawing.room
 		_tell("washes", ImageTexture.create_from_image(page.washes))
 		_tell("masks", ImageTexture.create_from_image(page.masks))
 		_tell("wide", ImageTexture.create_from_image(page.wide))
@@ -707,6 +719,9 @@ class Sheet extends SubViewport:
 class Drawing extends Control:
 	var page: Chart
 	var seen := PackedByteArray()
+	## On the book, with no rim there to end the land: a stamp that would be cut
+	## at the sheet's edge is left out.
+	var room := Rect2i()
 
 	func show_seen(on: Chart, far: PackedByteArray) -> void:
 		page = on
@@ -737,6 +752,8 @@ class Drawing extends Control:
 				"fence":
 					_fence(box, each[3])
 				_:
+					if room.has_area() and not room.encloses(box):
+						continue
 					var shape: Array = STAMPS[what]
 					var tint: Color = each[3]
 					tint.a = 1.0 - each[5] / float(BEYOND + 2)

@@ -519,7 +519,7 @@ func show_card(says: Dictionary) -> void:
 			var drawn: Texture2D = says["picture"]
 			on.add_child(Book.drawn(drawn, Vector2(m["stamp"][0], m["stamp"][1]) - drawn.get_size() * 2.0 / Book.PX, 4))
 		else:
-			on.add_child(stamp("shared/stamp_" + (rarity if rarity in ["fine", "epic"] else "common"), m["stamp"][0], m["stamp"][1]))
+			on.add_child(stamp("shared/stamp_" + (rarity if rarity in ["fine", "epic", "unique"] else "common"), m["stamp"][0], m["stamp"][1]))
 			if says.get("face") != null:
 				# Somebody's portrait on it (CouncilScreen), at two for one.
 				var face: Texture2D = says["face"]
@@ -577,8 +577,9 @@ func _cap(key: String, at: Vector2) -> Control:
 	return cap
 
 
-static func tone(rarity: String, plain := UiStyle.INK) -> Color:
-	return UiStyle.FINE if rarity == "fine" else UiStyle.EPIC if rarity == "epic" else plain
+## The ink a piece's name is written in, by its rank (InventoryState.rank).
+static func tone(rank: String, plain := UiStyle.INK) -> Color:
+	return {"fine": UiStyle.FINE, "epic": UiStyle.EPIC, "unique": UiStyle.UNIQUE}.get(rank, plain)
 
 
 ## The numbers along the card's foot, as many as end before `ends`; the

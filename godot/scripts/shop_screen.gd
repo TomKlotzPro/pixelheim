@@ -422,7 +422,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 		if float(m["tag"]["box"][1]) - float(mark["box"][1]) < 4.0:
 			mark = mark.duplicate(true)
 			mark["box"][2] = starts - float(mark["box"][0]) - (17.0 if int(one.get("count", 1)) > 1 else 2.0)
-	var name := word(row, mark, String(one["label"]), tone(String(one.get("piece", {}).get("rarity", "")), UiStyle.LAMP if chosen else UiStyle.INK) if able else UiStyle.LAMP if chosen else UiStyle.FADED, chosen or one.has("lot"), down)
+	var name := word(row, mark, String(one["label"]), tone(InventoryState.rank(one.get("piece", {})), UiStyle.LAMP if chosen else UiStyle.INK) if able else UiStyle.LAMP if chosen else UiStyle.FADED, chosen or one.has("lot"), down)
 	if int(one.get("count", 1)) > 1:
 		word(row, m["many"], "\u00d7%d" % one["count"], UiStyle.FADED, true, down + Vector2(span(name).y + 2.0 - float(m["many"]["box"][0]), 0))
 	if one.has("cost"):
@@ -441,13 +441,21 @@ func _card(row: Dictionary) -> Dictionary:
 	var piece := _open_tab().piece_of(row)
 	var out := {
 		"name": row["label"], "icon": art("shop/junk") if row.has("lot") else ItemIcons.large(item_id), "kind": item.get("category", "misc"),
-		"rarity": String(piece.get("rarity", "common")), "enabled": row["enabled"], "verb": row["verb"],
+		"rarity": InventoryState.rank(piece), "enabled": row["enabled"], "verb": row["verb"],
 	}
 	if row.has("cost"):
 		out["worth"] = Text.thousands(int(row["cost"]))
 	out.merge(_open_tab().card(row, item, piece), true)
 	var words: PackedStringArray = out["words"]
 	words.append_array(_extras(item_id, piece))
+	# One of a kind says what it does (its quirk, the last of these) first, and
+	# who it is for.
+	if Catalog.is_unique(item_id):
+		var power := words[-1]
+		words.remove_at(words.size() - 1)
+		words.insert(0, Uniques.suits(item_id))
+		words.insert(0, power)
+		out["line"] = InventoryScreen.ranked(item_id, String(out.get("line", "")))
 	out["words"] = _flowing(words)
 	var numbers: Array[Dictionary] = out["numbers"]
 	if out.has("lines"):

@@ -135,6 +135,9 @@ func test_a_french_pieces_adjective_agrees_in_number() -> void:
 		if Catalog.item(item_id)["category"] not in ["weapons", "apparel"]:
 			continue
 		pieces += 1
+		# One of a kind goes by its bare name.
+		if Catalog.is_unique(item_id):
+			continue
 		var first := Catalog.item_name(item_id).get_slice(" ", 0)
 		var s := "s" if first in PLURAL else ""
 		var fine := InventoryState.gear_name({"itemId": item_id, "rarity": "fine"})

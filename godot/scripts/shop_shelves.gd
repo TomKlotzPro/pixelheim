@@ -56,7 +56,7 @@ func lay() -> void:
 		var lines := _good(on, {
 			"icon": one["icon"], "label": String(one["label"]) + (" \u00d7%d" % one["count"] if int(one.get("count", 1)) > 1 else ""),
 			"words": String(one.get("price", "")) if free else Text.thousands(int(one["cost"])), "coin": not free,
-			"kind": "owned" if free else "" if one["enabled"] else "dear", "sign": _sign(one), "better": _better(one), "rarity": String(one.get("piece", {}).get("rarity", "")),
+			"kind": "owned" if free else "" if one["enabled"] else "dear", "sign": _sign(one), "better": _better(one), "rarity": InventoryState.rank(one.get("piece", {})),
 		}, at.x, at.y, chosen)
 		if chosen:
 			page.loop(on, "shop/loop_%s%d" % ["large_" if _large != "" else "", lines], at.x, at.y)

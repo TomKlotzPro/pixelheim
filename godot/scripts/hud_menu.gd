@@ -3,7 +3,7 @@ extends PanelContainer
 ## areas: screen
 ## The menu of screens, open over the book: every screen by its icon, its name
 ## and its key, the points waiting to be spent counted beside it, and for a pad
-## the skills it has no button for. The mouse, a finger, a pad or the arrows
+## the skills and the quick slot it has no button for. The mouse, a finger, a pad or the arrows
 ## choose a line.
 
 const SCREENS := [
@@ -17,7 +17,7 @@ const ICON := 32
 
 var dock: HudDock
 var menu_rows := {}
-## The menu's lines in order (the screens, then skills 4-6), and the one a
+## The menu's lines in order (the screens, skills 4-6, the last quick slot), and the one a
 ## pad or the arrows are on, -1 when the mouse opened it.
 var menu_lines: Array[Dictionary] = []
 var menu_focus := -1
@@ -55,6 +55,10 @@ func _ready() -> void:
 		var row := _menu_line(lines, cast, null)
 		row["skill"] = index
 		row["id"] = "skill%d" % (index + 1)
+	# And the quick slot it has none for.
+	_menu_line(lines, func() -> void:
+		close_menu()
+		dock.world.player.health.press_quick(2), null)["id"] = "quick_3"
 	_show_focus()
 
 
@@ -172,6 +176,12 @@ func refresh_menu() -> int:
 		row["cap"].visible = not Controls.pad
 		row["word"].text = String(docked[index].get("name", "")) if has else ""
 		row["art"].texture = ItemIcons.skill(docked[index]["name"]) if has else null
+	var last: Dictionary = menu_lines[-1]
+	var holds := GameState.upkeep.quick(2)
+	last["line"].visible = Controls.pad and int(holds["left"]) > 0
+	last["cap"].visible = false
+	last["word"].text = Text.count(int(holds["left"]), Catalog.item_name(holds["id"])) if int(holds["left"]) > 0 else ""
+	last["art"].texture = ItemIcons.texture(holds["id"]) if int(holds["left"]) > 0 else null
 	_show_focus()
 	return waiting_all
 

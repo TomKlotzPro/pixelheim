@@ -1,10 +1,11 @@
 class_name HudSlots
 extends HBoxContainer
 ## areas: screen
-## The skills and the potion, left of the book: each skill a stamp with its key
-## over it and its price in its corner, none for an empty key; the potion in its
-## pocket, how many are left on it. In calm play they fade away
-## (`rests`) and come back the moment they matter.
+## The skills and the quick slots, left of the book: each skill a stamp with its
+## key over it and its price in its corner, none for an empty key; in three
+## pockets what the hero drinks or eats without opening the pack, how many are
+## left on each. In calm play they fade away (`rests`) and come back the moment
+## they matter.
 
 ## Calm this long, the skills and the potions rest; how fast they go, and
 ## how fast they are back.
@@ -14,8 +15,12 @@ const WAKE_FADE_S := 0.08
 ## A stamp, its shade and all; the ground its picture stands on; how far a
 ## key's cap stands over it.
 const STAMP := Vector2(62, 74)
+## A pocket: narrower, three beside six stamps.
+const POCKET := Vector2(46, 74)
 const FACE := Rect2(8, 8, 46, 44)
 const CAP_RISE := 10
+## An empty pocket: in the shade, there and no more.
+const HOLLOW := Color(0.74, 0.66, 0.62)
 ## A price the hero can't pay.
 const TOO_DEAR := UiStyle.LAMP
 ## A slot whose key did nothing (refuse): lit red, back in this long.
@@ -29,13 +34,15 @@ var dock: HudDock
 var slots: Array[Dictionary] = []
 ## Seconds since they last mattered (busy, wake).
 var calm := 0.0
-## The potion's slot, after the skills', and the place `refuse` knows it by.
+## The quick slots, after the skills, and the place `refuse` knows the first
+## by: the second's is -2, the third's -3.
 const POTION := -1
-var potion := {}
-## The potion to drink now, how many are left and what it mends (refresh),
-## and what the slot shows of them.
-var _potion_now: Array = ["", 0, 0]
-var _potion_shown: Array = []
+var pockets: Array[Dictionary] = []
+## What each holds now (Upkeep.quick) and its slip, the hash of what that was
+## worked out from, and what each pocket shows.
+var _holds: Array = []
+var _packed := 0
+var _pockets_shown: Array = [[], [], []]
 var _shown: Array = []
 ## The skills on the keys, and the hash of what they were worked out from.
 var _docked: Array = []
@@ -53,21 +60,21 @@ func _init(of: HudDock) -> void:
 ## (ItemIcons) on its bright ground, faded and postmarked while it
 ## can't be cast; its key on a cap over its top edge; after a cast a veil over
 ## every icon draws back up as the skills' shared turn runs out. A
-## click casts it too. A skill with no icon shows its initials. After them, the
-## potion's pocket.
+## click casts it too. A skill with no icon shows its initials. After them, a
+## little apart, the pockets.
 func _ready() -> void:
 	add_theme_constant_override("separation", 0)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for index in Controls.SKILL_KEYS.size():
 		slots.append(_slot(func() -> void: dock.world.player.skills.press_skill(index), "stamp"))
 		_key_tag(index)
-	# The potion the heal key drinks, a little apart: how many are
-	# left stands on its pocket.
-	var gap := Control.new()
-	gap.custom_minimum_size.x = 8
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(gap)
-	potion = _slot(func() -> void: dock.world.player.health.press_heal(), "pocket_back")
+	for index in Controls.QUICK.size():
+		var gap := Control.new()
+		# A finger's width more between two pockets, where a finger drinks.
+		gap.custom_minimum_size.x = 8 if index == 0 else 16 if Touch.enabled() else 0
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(gap)
+		pockets.append(_slot(func() -> void: dock.world.player.health.press_quick(index), "pocket_back"))
 
 
 ## Whether the skills and the potions step aside: calm for REST_AFTER_S,
@@ -110,7 +117,7 @@ func rest(delta: float, struck: bool) -> void:
 func _slot(press: Callable, paper: String) -> Dictionary:
 	var pocketed := paper == "pocket_back"
 	var slot := Control.new()
-	slot.custom_minimum_size = STAMP
+	slot.custom_minimum_size = POCKET if pocketed else STAMP
 	slot.mouse_filter = Control.MOUSE_FILTER_STOP
 	dock.speaks(slot)
 	UiStyle.clicks(slot, press)
@@ -124,7 +131,7 @@ func _slot(press: Callable, paper: String) -> Dictionary:
 	slot.add_child(mark)
 	var art := TextureRect.new()
 	art.size = Vector2(32, 32)
-	art.position = Vector2(15, 8 if pocketed else 14)
+	art.position = Vector2(7, 8) if pocketed else Vector2(15, 14)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -145,7 +152,7 @@ func _slot(press: Callable, paper: String) -> Dictionary:
 	slot.add_child(key)
 	# What it costs, printed in the stamp's corner as a stamp's price is
 	#; how many are left, on the pocket.
-	var cost := HudArt.figure(Rect2(4, 47, 54, 20), HudArt.ON_BRASS, Color("46260f")) if pocketed \
+	var cost := HudArt.figure(Rect2(4, 47, 38, 20), HudArt.ON_BRASS, Color("46260f")) if pocketed \
 		else HudArt.figure(Rect2(10, 47, 41, 20), HudDock.PRINT, Color.TRANSPARENT, HORIZONTAL_ALIGNMENT_RIGHT)
 	slot.add_child(cost)
 	add_child(slot)
@@ -184,7 +191,7 @@ func update_slots() -> void:
 		_docked = Skills.docked(hero).slice(0, slots.size())
 	var skills := _docked
 	_sweep(skills)
-	_show_potion()
+	_show_pockets()
 	var states := skills.map(func(skill: Dictionary) -> bool:
 		return not skill.is_empty() and Skills.cast_block(hero, skill) == "" and dock.world.player.skills.skill_ready
 	)
@@ -226,36 +233,74 @@ func update_slots() -> void:
 	reset_size()
 
 
-## The potion the heal key would drink now and how many are left (a red 0 and
-## the flask dim with none); in a fight it rises back out of its pocket as the
-## next one comes due.
-func _show_potion() -> void:
-	var id: String = _potion_now[0]
-	var gives: int = _potion_now[2]
+## What each quick slot would drink now and how many are left (a red 0 and the
+## flask dim with none, a bare pocket with nothing in it); in a fight what
+## mends rises back out of its pocket as the next one comes due.
+func _show_pockets() -> void:
+	var hero := GameState.hero
+	var packed := [hero.hp, hero.mp, hero.stats, GameState.pack.items, GameState.pack.quick].hash()
+	if packed != _packed:
+		_packed = packed
+		_holds = range(pockets.size()).map(func(slot: int) -> Dictionary:
+			var holds := GameState.upkeep.quick(slot)
+			var given := Catalog.item(holds["id"])
+			holds["slip"] = [Catalog.item_name(holds["id"]), gives_line(given)] if int(holds["left"]) > 0 else bare(slot, holds["id"])
+			return holds)
 	var wait: float = dock.world.player.health.drink_wait()
 	var turn := float(Bestiary.drink_rules()["cooldown"])
-	var art: TextureRect = potion["art"]
-	art.position.y = 8.0 + veil_height(26.0, turn - wait, turn)
-	var shown := _potion_now + [wait > 0.0]
-	if shown == _potion_shown:
-		return
-	_potion_shown = shown
-	wake()
-	art.texture = ItemIcons.texture(id if id != "" else "potion_hp")
-	art.modulate.a = 1.0 if id != "" else 0.45
-	(potion["slot"] as Control).set_meta("slip", [Catalog.item_name(id), Text.t("%d HP") % gives] if id != "" else [Text.t("No potions left."), ""])
-	var left: Label = potion["cost"]
-	left.text = "x%d" % shown[1]
-	left.add_theme_color_override("font_color", HudArt.ON_BRASS if id != "" else HudDock.LOW)
+	for index in pockets.size():
+		var pocket := pockets[index]
+		# The heal key's flask stays, dim, with none left: it is what it is for.
+		var id: String = _holds[index]["id"] if _holds[index]["id"] != "" or index > 0 else "potion_hp"
+		var left: int = _holds[index]["left"]
+		var waits := wait > 0.0 and Upkeep.is_mending(Catalog.item(id))
+		var art: TextureRect = pocket["art"]
+		art.position.y = 8.0 + (veil_height(26.0, turn - wait, turn) if waits else 0.0)
+		var slip: Array = _holds[index]["slip"]
+		var shown := [id, left, slip, waits]
+		if shown == _pockets_shown[index]:
+			continue
+		_pockets_shown[index] = shown
+		wake()
+		art.texture = ItemIcons.texture(id) if id != "" else null
+		art.modulate.a = 1.0 if left > 0 else 0.45
+		(pocket["slot"] as Control).set_meta("slip", slip)
+		for piece: CanvasItem in [pocket["under"], pocket["over"], pocket["key"]]:
+			piece.modulate = Color.WHITE if id != "" else HOLLOW
+		var count: Label = pocket["cost"]
+		count.text = "x%d" % left if id != "" else ""
+		count.add_theme_color_override("font_color", HudArt.ON_BRASS if left > 0 else HudDock.LOW)
+
+
+## What drinking or eating `item` gives now, on its pocket's slip.
+static func gives_line(item: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	if item.has("restoreHp"):
+		parts.append(Text.t("%d HP") % GameState.upkeep.mends(item))
+	if item.has("restoreMp"):
+		parts.append("%d %s" % [GameState.upkeep.fills(item), Skills.resource_label(GameState.hero.role_id)])
+	if item.has("cures"):
+		parts.append(Text.t("cures %s") % Ailments.label(item["cures"]))
+	return "   ".join(parts)
+
+
+## What quick slot `slot` says with nothing in it to drink, as a slip's name
+## and its words: there is no more of `id`, or how to fill it.
+static func bare(slot: int, id: String) -> Array[String]:
+	if id != "":
+		return [Text.t("%s: none left.") % Catalog.item_name(id), ""]
+	if slot == 0:
+		return [Text.t("No potions left."), ""]
+	return [Text.t("Nothing in this slot."), Text.t("On a potion or food in your pack, press %s to put it here.") % Controls.say(Controls.puts(slot))]
 
 
 ## A skill's key pressed for nothing (not ready, too dear, no foe):
 ## its slot flashes red, whole, and settles.
 func refuse(index: int) -> void:
-	if index < POTION or index >= slots.size():
+	if POTION - index >= pockets.size() or index >= slots.size():
 		return
 	wake()
-	var on: Dictionary = potion if index == POTION else slots[index]
+	var on: Dictionary = slots[index] if index >= 0 else pockets[POTION - index]
 	var slot: Control = on["slot"]
 	var last: Tween = on.get("flash")
 	if last != null and last.is_valid():
@@ -302,10 +347,12 @@ func _describe(skill: Dictionary) -> Array:
 	return [skill["name"], "%s\n%s" % [cost, skill.get("description", "")]]
 
 
-## The keys on their caps, and the potion to drink now (HudDock.refresh).
+## The keys on their caps, and what the quick slots hold looked at again
+## (HudDock.refresh). A pad drinks the third from the menu: no cap.
 func refresh_slots() -> void:
 	for index in slots.size():
 		_key_tag(index)
-	tag_key(potion["key"], Controls.say("{key:heal}"))
-	var drink := GameState.upkeep.best_potion()
-	_potion_now = [drink, GameState.upkeep.potions_left(), GameState.upkeep.mends(Catalog.item(drink)) if drink != "" else 0]
+	for index in pockets.size():
+		var action := Controls.QUICK[index]
+		tag_key(pockets[index]["key"], Controls.say("{key:%s}" % action) if not Controls.pad or Controls.PAD_BUTTONS.has(action) else "")
+	_packed = 0

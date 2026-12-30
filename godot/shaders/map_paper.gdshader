@@ -28,6 +28,13 @@ uniform vec2 page = vec2(384.0, 256.0);
 uniform float tile_px = 4.0;
 // The sheet's rim round the page, px (MapGround.RIM).
 const float RIM = 10.0;
+// On a page of the courier's book (assets/ui/book/spread.png), its corner at
+// `leaf_at` there: the book's own paper, fold and all, under the washes, which
+// end in the brush's edge and not at a ruled line.
+uniform bool bound = false;
+uniform sampler2D leaf : filter_nearest, repeat_disable;
+uniform vec2 leaf_at;
+const vec3 LEAF = vec3(0.953, 0.890, 0.730);
 // A cave: a plan of its floors, the rock round them hatched.
 uniform bool plan = false;
 
@@ -118,6 +125,11 @@ void fragment() {
 	float edge = min(min(px.x, page.x - px.x), min(px.y, page.y - px.y));
 	float worn = 1.0 - smoothstep(0.0, 26.0, edge + 22.0 * (cloud(px / 19.0) - 0.5));
 	paper = mix(paper, paper * vec3(0.86, 0.76, 0.62), worn * 0.8);
+	vec3 bare = PAPER;
+	if (bound) {
+		paper = texelFetch(leaf, ivec2((px + leaf_at) / 3.0), 0).rgb;
+		bare = LEAF;
+	}
 
 	vec4 wash = smooth_at(washes, cell + hand);
 	vec4 mask = smooth_at(masks, cell + hand * 0.55);
@@ -126,7 +138,7 @@ void fragment() {
 	if (ink < 1.0) {
 		seen = mix(smooth_at(before, cell + hand).r, seen, smoothstep(0.0, 0.5, ink * 1.5 - cloud(px / 40.0 + 77.0)));
 	}
-	seen *= step(0.02, wash.a) * step(out_by, 0.0);
+	seen *= step(0.02, wash.a) * (bound ? smoothstep(-2.0, 20.0, edge + 9.0 * (cloud(px / 17.0 + 3.0) - 0.5)) : step(out_by, 0.0));
 	vec3 tint = wash.rgb / max(wash.a, 0.004);
 	float water = mask.r / max(mask.a, 0.004);
 	float road = mask.g / max(mask.a, 0.004);
@@ -137,7 +149,7 @@ void fragment() {
 	float laid = smoothstep(0.34, 0.60, seen + (blot - 0.5) * 0.5);
 	float pool = laid * (1.0 - smoothstep(0.55, 0.95, seen + (blot - 0.5) * 0.4));
 	float pigment = 0.86 + 0.28 * (cloud(px / 37.0 + 8.0) - 0.5) + 0.10 * (blot - 0.5);
-	vec3 painted = tint * (paper / PAPER);
+	vec3 painted = tint * (paper / bare);
 	vec3 color = mix(paper, painted, laid * clamp(pigment, 0.0, 1.0));
 	color *= 1.0 - 0.10 * pool;
 
@@ -178,7 +190,7 @@ void fragment() {
 	}
 
 	// The rim: a ruled border, its measure told off in dark and bare.
-	if (out_by > 0.0) {
+	if (out_by > 0.0 && !bound) {
 		color = paper;
 		float along = past.x > past.y ? px.y - page.y * 0.5 : px.x - page.x * 0.5;
 		bool corner = past.x > 0.0 && past.y > 0.0;

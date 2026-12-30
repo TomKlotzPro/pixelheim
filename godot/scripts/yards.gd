@@ -14,7 +14,7 @@ class_name Yards
 ##   bread on their counters, a flowering hedge along the wall by the gate,
 ##   washing strung between the houses, kitchen gardens (Maren's, the
 ##   cottage's, the east lawn's), sacks by Odo's, the inn's crates;
-## - the Town: a bench by the avenue, the hedge longer, the east
+## - the Town: a bench by the river, the hedge longer, the east
 ##   lawn's garden grown with its scarecrow, hay by the slate hall and the
 ##   east field, a cart by the forge;
 ## - the City: garlands from the hall's balcony, one to the old oak and one
@@ -122,7 +122,7 @@ const PIECES := [
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(77, 31), "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(79, 31), "age": 3},
-	{"art": "bench_wide", "cell": Vector2i(42, 30), "age": 3},
+	{"art": "bench_wide", "cell": Vector2i(38, 35), "age": 3},
 	{"art": "kitchen_garden_3", "cell": Vector2i(58, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(59, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(60, 31), "flat": true, "age": 3},
@@ -173,8 +173,8 @@ const MARKET := [
 	{"art": "stall_empty", "cell": Vector2i(50, 23), "age": 1, "until": 1},
 	{"art": "stall_bread", "cell": Vector2i(50, 23), "age": 2},
 	{"art": "stall_cloth", "cell": Vector2i(50, 26), "age": 3},
-	# Before their feet who sells the bread (Crowd).
-	{"art": "basket", "cell": Vector2i(49, 24), "age": 3},
+	# At the foot of the bread stall.
+	{"art": "basket", "cell": Vector2i(49, 24), "paved": true, "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
 	# 54,28 hid its end).
 	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4, "clearing": true},
@@ -194,7 +194,7 @@ const GREEN := [
 	{"art": "planter_2", "cell": Vector2i(41, 13), "age": 3},
 	{"art": "planter", "cell": Vector2i(61, 13), "age": 3},
 	{"art": "tubs", "cell": Vector2i(35, 20), "paved": true, "age": 3},
-	{"art": "planter_3", "cell": Vector2i(49, 21), "age": 3},
+	{"art": "planter_3", "cell": Vector2i(49, 21), "paved": true, "age": 3},
 	{"art": "planter", "cell": Vector2i(20, 13), "age": 4},
 	{"art": "planter_3", "cell": Vector2i(26, 13), "age": 4},
 	{"art": "planter", "cell": Vector2i(35, 13), "age": 4},
@@ -205,8 +205,8 @@ const GREEN := [
 ## (Town.wishes_standing): Bram's fence on the river's bank below his spot
 ## on the square's rim (its two ends and a rail between,
 ## three long so it reads as a fence, not a log; the City's stalls stand
-## either side of the avenue between), the dog's kennel on the green
-## by his spot, Pip's swing west of the well, Nell's bell by her spot,
+## either side of the avenue between), the dog's kennel on the same bank
+## by his spot, Pip's swing west of the well, Nell's bell beyond the kennel,
 ## the cat's window box under the window over its spot by the inn (`shift`:
 ## that far east of its cell, where its house's window is), Mira's dye tubs by
 ## her corner, Old Tomas's sundial across Upper Street from his beat (the "!"
@@ -217,24 +217,24 @@ const WISHES := [
 	{"art": "fence_2", "cell": Vector2i(35, 35), "wish": "wish_bram_fence"},
 	{"art": "fence_10", "cell": Vector2i(36, 35), "wish": "wish_bram_fence"},
 	{"art": "fence_8", "cell": Vector2i(37, 35), "wish": "wish_bram_fence"},
-	{"art": "kennel", "cell": Vector2i(45, 30), "wish": "wish_ana_kennel"},
+	{"art": "kennel", "cell": Vector2i(47, 35), "wish": "wish_ana_kennel"},
 	{"art": "window_box_cat", "cell": Vector2i(58, 10), "wall": true, "shift": Vector2i(7, 0), "wish": "wish_cat_box"},
-	{"art": "swing", "cell": Vector2i(31, 31), "wish": "wish_pip_swing"},
-	{"art": "tag_bell", "cell": Vector2i(45, 32), "wish": "wish_nell_bell"},
+	{"art": "swing", "cell": Vector2i(30, 31), "wish": "wish_pip_swing"},
+	{"art": "tag_bell", "cell": Vector2i(49, 35), "wish": "wish_nell_bell"},
 	{"art": "dye_tubs", "cell": Vector2i(8, 19), "wish": "wish_mira_dye"},
 	{"art": "sundial", "cell": Vector2i(43, 13), "wish": "wish_tomas_sundial"},
 	{"art": "bird_table", "cell": Vector2i(11, 10), "wish": "wish_hessa_birds"},
 	{"art": "flagpole", "cell": Vector2i(34, 16), "wish": "wish_aldric_flag"},
 ]
 ## What the crown's answers lay out (Court), each by the answer's key, on the
-## spot it is about: Pip's haunt on the green or the castle's door, the
+## spot it is about: Pip's haunt on the square or the castle's door, the
 ## fountain's foot or before the inn's windows, Ana's flowers, the castle's
 ## own step again, Old Hessa's shrine or as far down as the green, Odo's door,
 ## the forge's yard or the brewery's, Serra's barn or the castle's lawn, and
 ## the fountain's west side. One takes the place of what stood on its cell: the
 ## smith's anvil, put to bed.
 const RULINGS := [
-	{"art": "goose_sign", "cell": Vector2i(38, 31), "ruling": "court:goose:ban"},
+	{"art": "goose_sign", "cell": Vector2i(38, 31), "paved": true, "ruling": "court:goose:ban"},
 	{"art": "goose_guard", "cell": Vector2i(12, 26), "paved": true, "ruling": "court:goose:guard"},
 	{"art": "bard_stool", "cell": Vector2i(43, 25), "paved": true, "ruling": "court:song:noon"},
 	{"art": "lute_bed", "cell": Vector2i(50, 13), "ruling": "court:song:lullaby"},
@@ -246,7 +246,7 @@ const RULINGS := [
 	{"art": "gifts", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:none"},
 	{"art": "cheese_tax", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:cheese"},
 	{"art": "wardrobe", "cell": Vector2i(13, 5), "paved": true, "ruling": "court:wardrobe:stays"},
-	{"art": "wardrobe_home", "cell": Vector2i(46, 29), "ruling": "court:wardrobe:home"},
+	{"art": "wardrobe_home", "cell": Vector2i(46, 29), "paved": true, "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
 	{"art": "cat_cushion", "cell": Vector2i(35, 10), "ruling": "court:cushion:cat"},
 	{"art": "anvil_bed", "cell": Vector2i(62, 16), "ruling": "court:anvil:mattress"},

@@ -90,7 +90,7 @@ func test_item_chest_stacks_into_the_pack() -> void:
 
 func test_gear_chest_adds_an_instance() -> void:
 	var result: Dictionary = state.spoils.open_chest(_chest("ash_west"))
-	assert_eq(result["gains"]["items"], [{"id": "supper_sword", "count": 1, "rarity": "common", "name": "Supper Sword"}])
+	assert_eq(result["gains"]["items"], [{"id": "supper_sword", "count": 1, "rarity": "unique", "name": "Supper Sword"}])
 	assert_eq(state.pack.gear.size(), 2)
 	assert_eq(state.pack.gear[1]["itemId"], "supper_sword")
 

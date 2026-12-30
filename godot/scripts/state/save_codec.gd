@@ -58,7 +58,7 @@ const SHAPE := {
 		"stats": COUNTS, "statPoints": NUMBER, "skillPoints": NUMBER, "skillNodes": TEXTS, "skillDock": TEXTS, "beyond": COUNTS,
 		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
 	},
-	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING},
+	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}],
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
 	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER}}, "with": TYPE_STRING}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
@@ -223,6 +223,8 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	# step, what's delivered, the day the box was emptied), once it holds
 	# anything.
 	_put(doc, "post", state.get("post"))
+	# What the player put in the quick slots, once they chose.
+	_put(doc["pack"], "quick", state.get("quick"))
 	doc["buffs"] = buffs
 	return doc
 
@@ -277,6 +279,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	state["inventory"] = pack.get("items", {})
 	state["gear"] = pack.get("gear", [])
 	state["equipped"] = pack.get("worn", {})
+	_put(state, "quick", pack.get("quick"))
 
 	var buffs := _section(doc, "buffs")
 	var house := _section(doc, "home")
