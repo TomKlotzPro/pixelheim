@@ -16,9 +16,9 @@ crowd-city-night | --map town --town-tier 4 --hour 22:00 | nameless=stand0,sit0,
 crowd-market | --map town --town-tier 4 --day 6 --hour 12:00 | nameless=stand6,sit1,dance0,shut0 market=stalls5,folk6 crowd=\d+ folk [0-3] marks | town trade
 # E beside one of them says their line on the plate, no talk opened, in
 # English and French; across the counter too for who keeps the stall.
-crowd-word | --map town --town-tier 4 --hour 12:00 --at 42,28 --keys w,e --lang en | open=none plate=We're not arguing\. We're agreeing, loudly\. | town
-crowd-word-fr | --map town --town-tier 4 --hour 12:00 --at 42,28 --keys w,e overflow --lang fr | open=none plate=On ne se dispute pas\..* overflow=0 | town lang
-crowd-counter | --map town --town-tier 4 --hour 12:00 --at 34,25 --keys w,e --lang en | open=none plate=The carrots are this morning's\..* | town trade
+crowd-word | --map town --town-tier 4 --hour 12:00 --at 41,28 --keys w,e --lang en | open=none plate=We're not arguing\. We're agreeing, loudly\. | town
+crowd-word-fr | --map town --town-tier 4 --hour 12:00 --at 41,28 --keys w,e overflow --lang fr | open=none plate=On ne se dispute pas\..* overflow=0 | town lang
+crowd-counter | --map town --town-tier 4 --hour 12:00 --at 50,27 --keys w,e --lang en | open=none plate=The carrots are this morning's\..* | town trade
 crowd-bench | --map town --town-tier 4 --hour 12:00 --at 29,26 --keys w,e --lang en | open=none cell=\(29, 26\) plate=I've told this one twice today\..* | town
 # A festival after dark: the dance round the fire, somebody at the table and
 # at each tent, the player (Loras himself once he lives here), the stalls shut

@@ -54,11 +54,11 @@ first-ask | --map town --town-tier 0 --at 46,28 --keys w,e --lang en | open=dial
 first-ask-fr | --map town --town-tier 0 --at 46,28 --keys w,e,e large overflow --lang fr | open=dialogue_box said=Écrasez-en trois.* overflow=0 | town story quest lang
 # The mayor's word opens the town ledger; the board on the square opens it too (PIX-147).
 mayor | --map town_hall talk --keys e,e,e | open=town_hall_screen | town rooms screen
-board | --map town --at 37,22 --keys w,e | open=town_hall_screen | town quest screen
+board | --map town --at 35,22 --keys w,e | open=town_hall_screen | town quest screen
 # Behind it, where it hides the hero, too; and paid for the inn, it leaves by
 # itself so that the inn is seen going up.
-board-behind | --map town --at 37,20 --walk d --keys e | cell=\(37, 21\) open=town_hall_screen | town quest screen
-board-paid | --map town --town-tier 0 --seen maren_tin --delivered slime_trouble --purse 500 --potions marsh_reed:3 --at 37,22 --keys w,e,wait,e,e --wait 1.6 | open=none gold=350 | town quest screen
+board-behind | --map town --at 35,20 --walk d --keys e | cell=\(35, 21\) open=town_hall_screen | town quest screen
+board-paid | --map town --town-tier 0 --seen maren_tin --delivered slime_trouble --purse 500 --potions marsh_reed:3 --at 35,22 --keys w,e,wait,e,e --wait 1.6 | open=none gold=350 | town quest screen
 # The mayor's talk left on its first line, with Esc or a step away, opens
 # no ledger: only one heard to its end does (PIX-665).
 mayor-left | --map town_hall talk --keys esc,wait | open=none | town rooms screen

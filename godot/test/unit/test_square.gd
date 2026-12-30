@@ -368,8 +368,8 @@ func _set_out(age: int, market: bool, festival: bool) -> Array[Dictionary]:
 	var map: MapData = town["map"]
 	var out: Array[Dictionary] = []
 	var add := func(art: String, cells: Array, off := Vector2.ZERO, foot := MapView.TILE) -> void:
-		var family := "tents" if art.begins_with("fair_") else "things"
-		var at := Vector2(cells[0] * MapView.TILE) + Vector2(HamletArt.cells_wide(art) * MapView.TILE / 2.0, foot) + off - WorldArt.foot(family, art)
+		var family := "tents" if art.begins_with("fair_") else "houses_hubs" if art == "post_house" else "things"
+		var at := Vector2(cells[0] * MapView.TILE) + Vector2((cells.size() if art == "post_house" else HamletArt.cells_wide(art)) * MapView.TILE / 2.0, foot) + off - WorldArt.foot(family, art)
 		out.append({"art": art, "said": "%s at %s" % [art, cells[0]], "cells": cells, "at": Vector2i(at.round()), "picture": WorldArt.texture(family, art).get_image()})
 	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
 		if OUT_ON.has_point(prop["cell"]):

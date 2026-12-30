@@ -90,7 +90,7 @@ fit-hall-ashes | --map town_hall --town-tier 0 --seen maren_tin --delivered slim
 fit-hall-ashes-en | --map town_hall --town-tier 0 --seen maren_tin --delivered slime_trouble hall --keys s overflow --lang en | open=town_hall_screen overflow=0 reading= status=Marsh Reed: the Sunken Marsh\. | screen lang town
 # The board with every waystation offered, in French (PIX-322).
 fit-hall-roads | --map town --routes all hall overflow --lang fr | open=town_hall_screen overflow=0 works=waystation_saltmere,waystation_blackiron,waystation_greyhold,waystation_frostgate | screen lang town
-fit-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e overflow --lang fr | open=bounty_screen overflow=0 | screen lang quest
+fit-bounty | --map town --at 47,23 --hunted tidecaller,seam_warden --keys w,e overflow --lang fr | open=bounty_screen overflow=0 | screen lang quest
 # A full screen puts the HUD aside, so none of its words stands on the dock,
 # the clock or the quill (PIX-346: overflow counts them too): the screens
 # the playtest caught on them, in English too, and the bank. The dawn keeps
