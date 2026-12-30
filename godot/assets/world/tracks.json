@@ -1,0 +1,12 @@
+{
+  "crate_empty": {"at": [30, 66, 18, 19], "frames": 1, "foot": [9, 18]},
+  "crate_tipped": {"at": [0, 66, 30, 22], "frames": 1, "foot": [13, 21]},
+  "dealer_cart": {"at": [0, 0, 101, 66], "frames": 3, "foot": [47, 58], "flame": [10, 26]},
+  "eyes_cat": {"at": [88, 66, 8, 4], "frames": 1, "foot": [4, 2]},
+  "eyes_dog": {"at": [96, 66, 9, 4], "frames": 1, "foot": [4, 2]},
+  "paw_cat": {"at": [78, 66, 5, 5], "frames": 1, "foot": [2, 2]},
+  "paw_cat_side": {"at": [83, 66, 5, 5], "frames": 1, "foot": [2, 2]},
+  "paw_dog": {"at": [71, 66, 7, 6], "frames": 1, "foot": [3, 3]},
+  "paw_dog_side": {"at": [65, 66, 6, 7], "frames": 1, "foot": [3, 3]},
+  "sausage": {"at": [48, 66, 17, 11], "frames": 1, "foot": [8, 10]}
+}

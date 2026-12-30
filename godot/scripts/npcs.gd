@@ -61,6 +61,9 @@ static func on_map(map_id: String, town_tier: int, settlers: Array, done: Varian
 			# (where they'd stand, who can be written to) gets them anyway.
 			if npc.has("when") and met.is_valid() and not met.call(npc["when"]):
 				continue
+			# Or until then: Hortense by her cart, till her shop is built.
+			if npc.has("until") and met.is_valid() and met.call(npc["until"]):
+				continue
 			if town_tier == 0 and npc.has("ashesLines"):
 				npc = npc.duplicate()
 				npc["lines"] = npc["ashesLines"]
