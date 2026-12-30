@@ -3773,11 +3773,11 @@
         "branch": 1,
         "tier": 0,
         "name": "Judgement",
-        "description": "A blessed blow of righteous strength.",
+        "description": "Heard, weighed and hit: one blessed blow.",
         "kind": "active",
         "skill": {
           "name": "Judgement",
-          "description": "A blessed blow.",
+          "description": "Heard, weighed, hit.",
           "mpCost": 5,
           "kind": "damage",
           "multiplier": 1.7,
@@ -3792,7 +3792,7 @@
         "branch": 1,
         "tier": 1,
         "name": "Judgement II",
-        "description": "Judgement lands heavier.",
+        "description": "The same verdict, with more weight behind it.",
         "kind": "upgrade",
         "patch": {"multiplier": 2.2}
       },
@@ -3806,7 +3806,7 @@
         "kind": "active",
         "skill": {
           "name": "Lay on Hands",
-          "description": "Healing light.",
+          "description": "Warm hands, even in gauntlets.",
           "mpCost": 6,
           "mpShare": 0.18,
           "kind": "heal",
@@ -3835,7 +3835,7 @@
         "kind": "active",
         "skill": {
           "name": "Consecrate",
-          "description": "Holy fire on the ground.",
+          "description": "Holy fire, right where you stand.",
           "mpCost": 9,
           "kind": "damage",
           "multiplier": 0.8,
@@ -3867,7 +3867,7 @@
         "kind": "active",
         "skill": {
           "name": "Divine Storm",
-          "description": "Holy steel sweeps.",
+          "description": "All the way round, blade first.",
           "mpCost": 9,
           "kind": "damage",
           "multiplier": 1.7,
@@ -3884,7 +3884,7 @@
         "branch": 0,
         "tier": 1,
         "name": "Divine Storm II",
-        "description": "Divine Storm hits harder.",
+        "description": "The wind gets up: Divine Storm hits harder.",
         "kind": "upgrade",
         "patch": {"multiplier": 2.3}
       },
@@ -3906,7 +3906,7 @@
         "branch": 0,
         "tier": 3,
         "name": "Wrath of Heaven",
-        "description": "The sky takes a side: massive STR damage.",
+        "description": "The sky takes a side: yours.",
         "kind": "active",
         "skill": {
           "name": "Wrath of Heaven",
@@ -4007,7 +4007,7 @@
         "kind": "active",
         "skill": {
           "name": "Blade of Light",
-          "description": "Your blade burns with light.",
+          "description": "Your blade brought three friends.",
           "mpCost": 11,
           "kind": "self",
           "boon": {"seconds": 12, "passive": {"blowPower": 0.3, "attackInflict": {"kind": "burn", "chance": 0.5, "turns": 2, "power": 8}}},
@@ -4052,7 +4052,7 @@
         "branch": 0,
         "tier": 0,
         "name": "Shieldbreaker",
-        "description": "A shield blow with your full weight: heavy STR damage that may stun.",
+        "description": "Your full weight behind a shield: it often stuns.",
         "kind": "active",
         "skill": {
           "name": "Shieldbreaker",
@@ -4193,11 +4193,11 @@
         "branch": 2,
         "tier": 3,
         "name": "Absolution",
-        "description": "A verdict of light: heal and full cleanse.",
+        "description": "All is forgiven: health back, every ailment gone.",
         "kind": "active",
         "skill": {
           "name": "Absolution",
-          "description": "A verdict of light.",
+          "description": "All is forgiven, poison included.",
           "mpCost": 12,
           "mpShare": 0.34,
           "kind": "heal",
@@ -5312,7 +5312,7 @@
       "passive": {"defense": 5, "stunResist": true},
       "signature": {
         "name": "Aegis Wall",
-        "description": "A wall of light, and you walk behind it.",
+        "description": "A wall of light, all the way round.",
         "mpCost": 9,
         "kind": "damage",
         "multiplier": 2.0,

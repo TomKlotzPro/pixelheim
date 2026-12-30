@@ -167,7 +167,7 @@
     "Alpha's Call": {"hit": "bite", "light": "9de35a"},
     "Stampede": {"hit": "rock_shards"},
     "Judgement": {"hit": "divine_sword"},
-    "Consecrate": {"hit": "divine_fire"},
+    "Consecrate": {"hit": "divine_fire", "field": "divine_fire"},
     "Wrath of Heaven": {"fall": "light_blade", "many": 7, "land": "blade_stuck", "hit": "divine_sword", "shake": 2},
     "Divine Storm": {"round": "light_storm"},
     "Shieldbreaker": {"hit": "light_shield"},

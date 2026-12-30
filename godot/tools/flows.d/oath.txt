@@ -1,0 +1,7 @@
+# What the paladin's skills leave to be seen and felt (tools/hand/spells_oath.py): each cast by its name, its own strips played.
+# The verdict falls once, on one foe.
+oath-verdict | --role paladin --path justicar --level 20 cast --skill trial_by_light | skillfx=verdict_falls,verdict drawn \d+ | combat
+# A sword comes down for each of them.
+oath-swords | --role paladin --path justicar --level 20 cast --skill swords_of_heaven --crowd 4 | skillfx=light_nova,heaven_sword,heaven_stuck drawn \d+ | combat
+# The ground laid in mosaic strikes them each second, and mends the hero the while.
+oath-ground | --role paladin --path guardian --level 20 wounded cast --skill holy_ground --crowd 3 --wait 3 | skillfx=light_nova,holy_shaft drawn \d+ | combat
