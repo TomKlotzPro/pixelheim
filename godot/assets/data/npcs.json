@@ -636,6 +636,8 @@
         "A village that pays its own way - the mayor talks about you, you know."
       ],
       "deedLines": {
+        "court:robe:mantle": "I've seen the hem. I said nothing. I'm saying nothing now.",
+        "court:robe:gown": "You forgot. (She's looking at the hem.) I've cut a third.",
         "wish:wish_mira_dye": "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours.",
         "wayside:bard_rhyme": "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either.",
         "outfit": "The whole {set}, every piece, and it fits! I'd take the hem up a finger. Don't tell whoever made it.",
@@ -812,6 +814,8 @@
         "night": "I'm not up late. I'm on guard. If the goose comes at night, somebody has to shout."
       },
       "deedLines": {
+        "court:robe:mantle": "Is it warm? Is it heavy? Can I hide under it? Can the GOOSE hide under it?",
+        "court:robe:gown": "It's so long you could be standing on a box and nobody would know. Are you? Standing on a box?",
         "court:goose:ban": "I painted the sign. The goose looked at it. Then it ate the brush.",
         "guard:twins": "I can tell them apart! That one's Odd. ...No. That one.",
         "royal:royal_walls": "Your crown's on every flag now! So if you lose it, we've got spares.",

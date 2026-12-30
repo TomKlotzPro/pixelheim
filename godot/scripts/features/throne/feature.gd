@@ -88,6 +88,8 @@ func _hear(world: World, hearing: Dictionary) -> void:
 	box.on_choice = func(index: int) -> void:
 		Court.rule(GameState, hearing["id"], options[index]["id"])
 		_joined = Realm.place(hearing["id"])
+		if options[index].has("gives"):
+			Sound.play("equip")
 	world.add_child(box)
 
 
