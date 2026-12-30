@@ -13,8 +13,8 @@ class_name Crowd
 ## The ring round the festival's fire (Yards.FESTIVAL's bowl): its middle and
 ## how far off it they dance, how many of them, and a beat: an eighth of the
 ## way round in the first of it, then a breath on the spot (`ring_face`).
-const RING := Vector2(696, 436)
-const RING_WIDE := Vector2(36, 20)
+const RING := Vector2(744, 452)
+const RING_WIDE := Vector2(32, 20)
 const DANCERS := 4
 const BEAT_S := 4.0
 const MOVING := 0.64

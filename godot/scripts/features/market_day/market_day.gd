@@ -74,11 +74,12 @@ static func _every(great: bool) -> int:
 
 ## Whether the stalls are out on day `day`: market day, no night of the
 ## story's (the Night of Ash, the Night of Bells) on the square, and the square
-## not kept for a crown or a country: its carpet, its flags and its table stand
-## where the stalls would.
+## not kept for a crown, a country or a festival: the carpet, or the tents,
+## stand where the stalls would.
 static func open(progression: ProgressionState, settlement: SettlementState, day: int) -> bool:
 	return on_day(settlement.town_tier, day, Royal.stands(Royal.MARKET, settlement)) and progression.prologue == Prologue.DONE and progression.bells == Bells.NONE \
-		and not Crowning.due(settlement, progression.story_seen) and not Country.has_square(settlement, day)
+		and not Crowning.due(settlement, progression.story_seen) and not Country.has_square(settlement, day) \
+		and day * DayNight.DAY_CYCLE_STEPS >= int(settlement.festival.get("until", 0))
 
 
 ## The stalls out at `age`.

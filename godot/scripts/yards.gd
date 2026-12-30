@@ -151,8 +151,8 @@ const PIECES := [
 ## the fire (`fire`: its flame's foot from the cell's corner), the garlands
 ## the City keeps up all year and one from the oak round the dragon's neck.
 const FESTIVAL: Array[Dictionary] = [
-	{"art": "long_table", "cell": Vector2i(35, 27), "paved": true, "candle": true, "age": 1},
-	{"art": "fire_bowl", "cell": Vector2i(43, 27), "paved": true, "fire": Vector2(8, 4), "age": 1},
+	{"art": "long_table", "cell": Vector2i(33, 27), "paved": true, "candle": true, "age": 1},
+	{"art": "fire_bowl", "cell": Vector2i(46, 28), "paved": true, "fire": Vector2(8, 4), "age": 1},
 	{"art": "garland_oak", "hung": Vector2i(508, 326), "cell": Vector2i(29, 25), "age": 1, "until": 3},
 	{"art": "garland_lamp", "hung": Vector2i(676, 277), "cell": Vector2i(51, 21), "age": 2, "until": 3},
 	{"art": "garland_dragon", "hung": Vector2i(518, 345), "cell": Vector2i(39, 26), "age": 3},
@@ -172,7 +172,7 @@ const HEDGE := ["flowerbed_red", "flowerbed_red_2", "flowerbed_red", "", "flower
 ## from the Village): the first stall, bare in the Hamlet (`until` that age),
 ## then with the draper's cloth, the coast's catch and what stands beside.
 const MARKET := [
-	{"art": "stall_empty", "cell": Vector2i(50, 26), "age": 1, "until": 1},
+	{"art": "stall_empty", "cell": Vector2i(44, 32), "paved": true, "lent": true, "age": 1, "until": 1},
 	{"art": "stall_bread", "cell": Vector2i(44, 32), "paved": true, "lent": true, "age": 2},
 	{"art": "stall_cloth", "cell": Vector2i(47, 32), "paved": true, "lent": true, "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
@@ -400,11 +400,11 @@ static func _standing() -> Dictionary:
 				_stood[Vector2i(int(npc["x"]), int(npc["y"])) + offset] = true
 	var spots: Array = Town.lanterns() + Post.house_cells()
 	spots.append_array([Town.project_board(), Town.bounty_board(), Post.box_cell(), Bells.landing(), Homecoming.bench(), Town.ashes_tent([]), Town.ashes_tent([]) + Vector2i.RIGHT])
-	for at: Dictionary in Town.festival("stalls") + [Town.festival("barker"), Town.festival("handcart"), Town.ashes_wake()]:
+	# Not the festival's tents: the stalls whose pitches they have aren't laid that day (`lent`).
+	for at: Dictionary in [Town.festival("barker"), Town.festival("handcart"), Town.ashes_wake()]:
 		spots.append(Vector2i(int(at["x"]), int(at["y"])))
-	# A festival's tent stands across two cells, and so does its handcart.
-	for at: Dictionary in Town.festival("stalls") + [Town.festival("handcart")]:
-		spots.append(Vector2i(int(at["x"]) + 1, int(at["y"])))
+	# The handcart stands across two cells.
+	spots.append(Vector2i(int(Town.festival("handcart")["x"]) + 1, int(Town.festival("handcart")["y"])))
 	# Market day's keepers by their stalls (PIX-619).
 	for stall: Dictionary in MarketDay.STALLS + MarketDay.GUESTS:
 		spots.append(stall["keeper"])

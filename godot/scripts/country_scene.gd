@@ -23,18 +23,18 @@ const CROWD: Array[Vector2i] = [
 const BY_THE_TABLE := Vector2i(34, 7)
 ## Where the camera looks at the wall from, and at the feast.
 const WALL := Vector2(30.5 * MapView.TILE, 4.5 * MapView.TILE)
-const SUPPER := Vector2(39.5 * MapView.TILE, 27.0 * MapView.TILE)
+const SUPPER := Vector2(37.5 * MapView.TILE, 27.0 * MapView.TILE)
 ## Who is where round the long table (Yards.FESTIVAL): the crown at its head,
 ## Maren beside them, the mayor at the far end, the envoys between; then
 ## whoever was about (ROUND), clear of the crown.
-const HEAD := Vector2i(38, 27)
-const FOOT := Vector2i(34, 27)
+const HEAD := Vector2i(36, 27)
+const FOOT := Vector2i(32, 27)
 const SEATS := {
-	"greyhold_mabel": Vector2i(36, 26), "frost_gunnar": Vector2i(37, 26), "elder": Vector2i(39, 26),
-	"saltmere_brin": Vector2i(35, 28), "mire_pike": Vector2i(36, 28), "mines_garrick": Vector2i(37, 28),
+	"greyhold_mabel": Vector2i(34, 26), "frost_gunnar": Vector2i(35, 26), "elder": Vector2i(37, 26),
+	"saltmere_brin": Vector2i(33, 28), "mire_pike": Vector2i(34, 28), "mines_garrick": Vector2i(35, 28),
 }
 const ROUND: Array[Vector2i] = [
-	Vector2i(34, 28), Vector2i(34, 26), Vector2i(33, 27), Vector2i(33, 28), Vector2i(40, 27), Vector2i(41, 28), Vector2i(41, 26),
+	Vector2i(32, 28), Vector2i(32, 26), Vector2i(31, 27), Vector2i(31, 28), Vector2i(38, 27), Vector2i(39, 28), Vector2i(39, 26),
 ]
 ## Each flag that is SEEN from there is let down in DROP_S, the next a BEAT
 ## after it.

@@ -11,7 +11,7 @@ extends GutTest
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const TownYards := preload("res://test/unit/test_yards.gd")
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
-const KINDS := ["ordinary", "market", "festival", "both"]
+const KINDS := ["ordinary", "market", "festival"]
 ## Market day (MarketDay.on_day: every seventh, the seventh) and another.
 const MARKET_DAY := 6
 const OTHER_DAY := 3
@@ -28,8 +28,8 @@ const BY_DUSK := [1050, 1170]
 func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 	for age in Town.MAX_TIER + 1:
 		for kind: String in KINDS:
-			var market: bool = kind in ["market", "both"]
-			var festival: bool = kind in ["festival", "both"]
+			var market := kind == "market"
+			var festival := kind == "festival"
 			if age == 0 and (market or festival):
 				continue
 			var state := _state(age)
@@ -129,8 +129,8 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 		assert_true(Rect2(square.grow(1).position * MapView.TILE, square.grow(1).size * MapView.TILE).intersects(_shown(stall)), "%s by the square" % art)
 	for age in range(1, Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", TownYards._town(age)["map"].grid, age)
-		for market: bool in [false, true]:
-			var said := "age %d, a festival%s" % [age, " on market day" if market else ""]
+		for market: bool in [false]:
+			var said := "age %d, a festival" % age
 			var bare: MapData = TownYards._town(age)["map"]
 			var lamps := bare.grid.keys().filter(func(cell: Vector2i) -> bool: return bare.grid[cell] == "lamp")
 			var map := _town(age, market, true)
