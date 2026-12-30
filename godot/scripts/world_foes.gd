@@ -665,6 +665,9 @@ func can_notice(enemy: Node) -> bool:
 		return false
 	if not Packs.within_notice(at, world.player.global_position) or not world.camera_rig.in_view(at):
 		return false
+	# A beast lets the king of beasts by.
+	if world.friends().any(func(friend: Companion) -> bool: return friend.awes(enemy)):
+		return false
 	# In the night watch's slippers, only from half as far.
 	if at.distance_to(world.player.global_position) > Packs.tiles("noticeTiles") / 2.0 and HeroRules.passives(GameState.hero, GameState.pack)["softStep"]:
 		return false
