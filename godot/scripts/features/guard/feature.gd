@@ -24,9 +24,9 @@ func every_second(world: World) -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.data["id"] != WATCHMAN:
 			continue
-		if not villager.has_node("Lantern"):
+		if not villager.has_node("lantern"):
 			var light := Lights.make(LANTERN, LANTERN_REACH, Lights.LAMP, 1.0, true)
-			light.name = "Lantern"
+			light.name = "lantern"
 			villager.add_child(light)
 		if not villager.away and villager.gather_at in [Npc.NOWHERE, villager.cell]:
 			_corner = (_corner + 1) % ROUND.size()
@@ -46,12 +46,13 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return true
 	var by := world.folk.beside()
 	var told := Guard.report(GameState)
-	if told.is_empty() or not by.get("reports", false):
+	if told.is_empty() or by.is_empty() or not (by["npc"] as Dictionary).get("reports", false):
 		return false
+	world.player.face(Vector2(by["side"]))
 	Guard.take(GameState)
 	Sound.play("coin_gain")
 	var box := DialogueBox.new()
-	box.npc = by.merged({"lines": [told["line"]]}, true)
+	box.npc = (by["npc"] as Dictionary).merged({"lines": [told["line"]]}, true)
 	world.add_child(box)
 	return true
 

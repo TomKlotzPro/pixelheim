@@ -2,11 +2,11 @@
 import sys
 from pathlib import Path
 
-import harbour, lanes, mines, portraits, snow, square, voices, works
+import guard, harbour, lanes, mines, portraits, snow, square, voices, works
 from kit import N
 
 FACES = Path(__file__).resolve().parents[2] / 'assets/ui/faces'
-CAST = {name: draw for group in (portraits, square, lanes, harbour, mines, snow, works, voices) for name, draw in group.CAST.items()}
+CAST = {name: draw for group in (portraits, square, lanes, harbour, mines, snow, works, voices, guard) for name, draw in group.CAST.items()}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or CAST:

@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.517.0",
+      "date": "2026-12-30",
+      "codename": "The Guard",
+      "notes": [
+        "Whoever wears the crown can hire a guard: go to the council table in your castle's hall, and sign. The captain first, then a pair of twins, a grandmother, a very large man, and somebody who is always late",
+        "Each of them takes a post in the village and keeps it: your door, the gate, the well. By night, a lantern goes round the streets",
+        "Each morning the captain tells you what the night's round found, and hands it over. It is mostly gold"
+      ]
+    },
+    {
       "version": "0.516.0",
       "date": "2026-12-30",
       "codename": "The Court",

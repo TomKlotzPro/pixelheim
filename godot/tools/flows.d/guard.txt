@@ -1,3 +1,11 @@
 # The crown's guard (features/guard): its flows, as in tools/flows.txt.
-# E at the council table: the captain first, and the rest wait on them.
-guard-table | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --gold 5000 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --keys s,e,wait --wait 0.4 overflow --lang fr | overflow=0 | rooms town
+# E at the council table opens it, the captain first: too poor to sign for anybody, and nothing written over anything.
+guard-table | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --keys s,e,wait --wait 0.4 overflow --lang fr | open=council_screen overflow=0 | rooms town
+# Without the crown the table is a table.
+guard-table-uncrowned | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4 --keys s,e,wait --wait 0.4 | open=none | rooms town
+# Hired, each at a post of their own by day; the watchman sleeps.
+guard-posts | --map town --town-tier 4 --house-tier 4 --at 15,27 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins,guard:nan,guard:john,guard:wick | guard=captain.twins.nan.john.wick;.here.fenwick@19,26.odd@14,26.even@16,26.nan@34,32.john@36,4;.report.waits | town story
+# By night the watchman walks his round, past where he set out from.
+guard-round | --map town --town-tier 4 --house-tier 4 --at 33,24 --day 3 --hour 22:00 --wait 6 --seen standing:4,crowned,crown:king,guard:captain,guard:wick | guard=captain.wick;.here.fenwick@19,26.wick@(?!33,27)\d+,\d+;.report.waits | town night
+# The captain's report, handed over once: E on him, and it is told.
+guard-report | --map town --town-tier 4 --house-tier 4 --at 19,27 --day 3 --hour 08:00 --keys w,e,wait --wait 0.4 --seen standing:4,crowned,crown:king,guard:captain | open=dialogue_box guard=captain;.here.fenwick@19,26;.report.told | town story

@@ -246,13 +246,17 @@ static func offered(post: PostState, progression: ProgressionState, settlement: 
 ## Whether a thread is in this hero's story (PIX-326): one that says an
 ## `ending` is told only after that answer to Morvax (his letters from the
 ## bench by the fountain, or from his forge), and one that waits on a side
-## story's answer only after that answer (Snikt's biscuits).
+## story's answer only after that answer (Snikt's biscuits); one with an
+## `until` is over once that has come about (Fenwick, left in charge of
+## Greyhold, is the crown's captain now).
 static func for_hero(entry: Dictionary, progression: ProgressionState) -> bool:
 	# A thread a side story's answer starts (PIX-623: its first piece waits
 	# on a `choice`) is told only to the hero who gave that answer.
 	for when: Dictionary in (entry["pieces"][0] as Dictionary).get("when", []):
 		if when["kind"] == "choice" and not MainQuest.holds(when, progression, null):
 			return false
+	if entry.has("until") and MainQuest.holds(entry["until"], progression, null):
+		return false
 	return String(entry.get("ending", "")) in ["", Homecoming.chosen(progression)]
 
 

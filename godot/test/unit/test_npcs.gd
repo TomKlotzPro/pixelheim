@@ -15,6 +15,7 @@ func test_town_folk_follow_the_town_tier() -> void:
 		[
 			"elder", "shrine_keeper", "villager_ana", "villager_bram", "settler_mira", "settler_tomas",
 			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell",
+			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick",
 		]
 	)
 
@@ -358,6 +359,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"court":
 					# What the crown decided (Court).
 					assert_true(Court.answers().has("court:" + of), where)
+				"guard":
+					# Whom the crown signed for (Guard).
+					assert_false(Guard.one(of).is_empty(), where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]

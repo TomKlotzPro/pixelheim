@@ -60,7 +60,7 @@ static func sign_on(id: String, state: GameStateScript) -> String:
 ## What the captain has to tell this morning: {gold, line}, {} for nothing.
 static func report(state: GameStateScript) -> Dictionary:
 	var today := Gathering.day_of(state.world.steps)
-	if not state.has_seen(key(CAPTAIN)) or int(state.settlement.house.get(TOLD, today)) >= today or DayNight.minute_of(state.world.steps) < MORNING * 60:
+	if not state.has_seen(key(CAPTAIN)) or int(state.settlement.house.get(TOLD, -1)) >= today or DayNight.minute_of(state.world.steps) < MORNING * 60:
 		return {}
 	var gold := int(Town.guard()["each"]) * serving(state.progression.story_seen).size()
 	var finds: Array = Town.guard()["finds"]
