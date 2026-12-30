@@ -311,19 +311,28 @@ def cat_cushion():
     for x, t in ((9, 4), (20, 2)):                            # a stand with turned legs
         c.rect(x, 25, x + 1, g, C(W_, t - 1)); c.rect(x, 25, x, g, C(W_, t)); c.rect(x - 1, 28, x + 2, 28, C(W_, t)); c.rect(x - 1, g, x + 2, g, C(W_, 1))
     c.rect(11, 30, 19, 30, C(W_, 2)); c.rect(7, 22, 23, 24, C(W_, 3)); c.rect(7, 22, 23, 22, C(W_, 4)); c.rect(7, 24, 23, 24, C(W_, 1))
-    def pad(n):                                               # plump in the middle, drawn out at its corners
-        for x in range(3, 28):
-            u = abs(x - 15) / 12.
-            rise = 1 - u ** 2.4
-            top, foot = 14.4 - 2.6 * rise + (u > .9), 19.4 + 2 * rise - (u > .9)
-            for y in range(int(round(top)), int(round(foot)) + 1):
-                v = (y - top) / (foot - top)
-                n.dot(x, y, C('red', 2 if v < .52 and x < 23 else 1 if v < .86 else 0))
-            n.dot(x, int(round(14.6 + 3.6 * rise)) + 1, C('amber', 3 if x % 3 else 2))
-        n.rect(8, 13, 12, 13, C('red', 3)); n.line(15, 12, 15, 14, C('red', 0)); n.dot(14, 14, C('red', 0)); n.dot(16, 14, C('red', 0)); n.dot(15, 13, C('amber', 4))
+    def pad(n):                                               # seen from above: drawn out at its corners, plump between them
+        for y in range(6, 24):
+            for x in range(0, 31):
+                v = (y - 9) / 10.
+                w = 10 + 4 * v - 2 * np.sin(np.pi * min(max(v, 0), 1))        # its sides pinched in
+                u = (x - 15) / w
+                far, seam = 9 - 2.2 * (1 - u * u), 19 + 1.2 * (1 - u * u)
+                if abs(u) > 1 or y < far or y > seam + 2.6 * (1 - u ** 4):
+                    continue
+                n.dot(x, y, C('red', 1 if y > seam else 2) if x < 24 else C('red', 0 if y > seam else 1))
+                if 0 <= y - seam < 1:
+                    n.dot(x, y, C('amber', 3 if x < 22 else 2))
+        for x, y, dx, dy in ((6, 9, 1, 1), (24, 9, -1, 1), (4, 18, 1, -1), (26, 18, -1, -1)):                 # creased from each corner
+            n.rect(min(x, x + dx), y, max(x, x + dx), y, C('red', 1)); n.dot(x + 2 * dx, y + dy, C('red', 1))
+        n.rect(10, 8, 18, 8, C('red', 3))
+        n.fill(ellipse(40, 58, 15, 13.4, 6.4, 3.4), 'red', 0); n.fill(ellipse(40, 58, 15.6, 14, 6, 2.9), 'red', 1)       # where it lay since October
+        n.fill(ellipse(40, 58, 16, 14.4, 4.6, 1.9), 'red', 2); n.rect(13, 17, 19, 17, C('red', 3))
     lay(c, pad)
-    for x, y in ((1, 13), (28, 13), (1, 19), (28, 19)):       # its four tassels, still combed
-        lay(c, lambda n: n.map(x, y, ['yy', 'yo', 'yo', 'o.'], {'y': C('amber', 4), 'o': C('amber', 2)}))
+    for x, y in ((3, 7), (26, 7), (0, 19), (29, 19)):         # its four tassels, still combed
+        lay(c, lambda n: n.map(x, y, ['yy', 'yo', 'o.'] if y < 9 else ['yy', 'yo', 'yo', 'o.'], {'y': C('amber', 4), 'o': C('amber', 2)}))
+    for x, y in ((17, 14), (8, 11), (22, 17)):                # and what it left there; never two side by side, they'd look at you
+        c.rect(x, y, x + 1, y, C('hair', 3))
     lay(c, crate_box, 35, 26, 18, 8, 3, 0, False)
     c.rect(35, 17, 52, 25, C(O, 0)); c.rect(35, 17, 52, 17, C(O, 3)); c.rect(35, 17, 35, 26, C(O, 3)); c.rect(52, 17, 52, 26, C(O, 1))
     c.rect(36, 19, 51, 25, C('straw', 1)); c.rect(36, 19, 51, 20, C('straw', 0))
@@ -332,7 +341,7 @@ def cat_cushion():
     ink(c)
     for x, y, t in ((36, 23, 3), (50, 22, 2), (38, 26, 3), (47, 26, 2), (43, 26, 3)):
         c.line(x, y, x + 1, y + 2, C('straw', t))
-    for x, y in ((41, 23), (45, 22), (48, 28), (39, 29)):
+    for x, y in ((44, 23), (48, 28), (39, 29)):
         c.rect(x, y, x + 1, y, C('hair', 3))
     tuft(c, 31, g, 2)
     return done(c, 27)
