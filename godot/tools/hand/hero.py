@@ -298,6 +298,81 @@ def fur(ramp, tone):
                              'away': (18, ['.aa......bb.', 'a+aaababbbbc', '+a+aabbabbbc', 'aabaabbabbcc', '.b.bb.bc.bc.'])}, k, edge=True)
 
 
+def mantle(c, p, when):
+    """The crown's own: red cloth to the heels, a gold hem, open before them, and flying when they run. All it leaves to be
+    seen from behind is the bag, which goes over it: they still have letters to bring."""
+    f, t, l, s, n = p['facing'], p['top'], p['lean'], wave(p), rig.CELL
+    base, runs = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2), streams(p)
+    a, b = s(0, 1.4), s(1, 1.5)
+
+    def cloth(pts, folds=(), edge=0):
+        """`edge`: on which side it opens (1 right, -1 left), and has gold down it."""
+        m = poly(n, n, pts)
+        c.shade(grow(m) & ~m, -2)
+        c.fill(m, 'red', 2 + (m & ~move(m, 1, 0)).astype(int) - (m & ~move(m, -3, 0)).astype(int))
+        for (x0, y0), (x1, y1) in folds:  # each fold's shade, and the light on the next
+            c.line(x0, y0, x1, y1, C('red', 1))
+            c.line(x0 + 1, y0 + 2, x1 + 1, y1, C('red', 3))
+        if edge:
+            c.fill(m & ~move(m, -edge, 0), 'gilt', 3 if edge > 0 else 2)
+        gold = m & ~move(m, 0, -2)
+        c.fill(gold, 'gilt', 3 - (gold & ~move(m, 0, -1)).astype(int) + (gold & ~move(m, 4, 0) & move(m, 0, -1)).astype(int))
+
+    if f == 'front' and when == 'under':
+        c.fill(poly(n, n, [(18 + l, t + 1), (29 + l, t + 1), (32 + a, base), (15 + a, base)]), 'red', 0)
+    if f == 'front' and when == 'hip':  # down over the arms at rest, their hands out of it
+        cloth([(16 + l, t + 1), (21 + l, t + 1), (19 + a, base), (13 + a, base)], [((18 + l, t + 5), (15 + a, base - 2))], 1)
+        cloth([(26 + l, t + 1), (31 + l, t + 1), (34 + a, base), (28 + a, base)], [((29 + l, t + 5), (31 + a, base - 2))], -1)
+        for w, hand in (('m', p['hand']), ('o', p['off_hand'])):
+            if w not in p['over'] + p['under']:
+                rig.paint(c, rig.limb([hand, hand], 2), ('skin', 3))
+    if f == 'side' and when == 'hip':
+        foot = [(20, base - 1), (10 + a, base + b), (6 + a, base - 4 + b)] if runs else [(24, base), ((14 if p['lie'] else 12) + a, base)]
+        cloth([(18 + l, t), (25 + l, t), (26 + l, t + 3), (24 + l, t + 8), *foot, (15 + l, t + 4)],
+              [((20 + l, t + 5), (foot[0][0] - 6, base - 2)), ((23 + l, t + 5), (foot[0][0] - 2, base - 3))])
+    if f == 'back' and when == 'over':
+        cloth([(17 + l, t), (30 + l, t), (32 + l, t + 3), (34 + a, base), (13 + a, base), (15 + l, t + 3)],
+              [((19 + l, t + 5), (17 + a, base - 2)), ((23 + l, t + 5), (22 + a, base - 2)), ((27 + l, t + 5), (28 + a, base - 2))])
+    if f == 'quarter' and when == 'under':
+        foot = [(25, base - 1), (12 + a, base + b), (8 + a, base - 4 + b)] if runs else [(30, base), (13 + a, base)]
+        cloth([(17 + l, t + 1), (28 + l, t), *foot, (14 + l, t + 5)])
+    if f == 'quarter' and when == 'hip':
+        foot = [(20, base - 1), (13 + a, base + b), (9 + a, base - 4 + b)] if runs else [(20 + a, base), (13 + a, base)]
+        cloth([(16 + l, t + 1), (22 + l, t + 1), *foot, (14 + l, t + 5)], [((18 + l, t + 5), (foot[1][0] + 3, base - 2))], 1)
+        if 'm' not in p['over']:
+            rig.paint(c, rig.limb([p['hand']] * 2, 2), ('skin', 3))
+    if f == 'away' and when == 'over':
+        foot = [(28, base - 1), (13 + a, base + b), (8 + a, base - 3 + b)] if runs else [(33 + a, base), (14 + a, base)]
+        cloth([(17 + l, t), (29 + l, t), (31 + l, t + 3), (31 + l, t + 7), *foot, (15 + l, t + 4)],
+              [((19 + l, t + 5), (foot[1][0] + 4, base - 2)), ((23 + l, t + 5), (foot[0][0] - 9, base - 2)), ((27 + l, t + 5), (foot[0][0] - 4, base - 2))])
+
+
+def ermine(c, p, when):
+    """The mantle's collar: winter fur, black tails hanging along its edge (higher up they make eyes of it), and its clasp."""
+    key = dict(tones('plaster', 4), k=C('soot', 1), G=C('gilt', 4), g=C('gilt', 3), n=C('gilt', 1))
+    if when == 'over':
+        on(c, p, -1, {
+            'front': (16, ['..aa........bb..', '.a+aaa....bbbbc.', 'a+a+aaaabbbbbbcc', '+a+aaaabbbbbbbcc', 'a+aakaabbbbkbbcc', 'bkaakaaGgbbkbkcd', '.kcc.cbgnbc.ck..']),
+            'side': (18, ['.aa.......', 'a+aaabbbb.', '+a+aabbbbc', 'a+aabbbkcc', 'bkaakbbkcd', '.kccckbc..']),
+            'back': (16, ['..aa........bb..', '.a+aaaaabbbbbbc.', 'a+a+aaaabbbbbbcc', '+a+aaaabbbbbbbcc', 'a+aakaabbbbkbbcc', 'bkaakabkbbbkbkcd', '.kcc.cbkbcc.ck..']),
+            'quarter': (16, ['..aa.......b..', '.a+aaa....bbc.', 'a+a+aaabbbbbbc', '+a+aaaabbbbbcc', 'a+aakaabbbkbcc', 'bkaakaabGgkbkd', '.kcc.cbbgn.ck.']),
+            'away': (17, ['..aa......bb..', '.a+aaaabbbbbc.', 'a+a+aaabbbbbcc', '+a+aaabbbbbbcc', 'a+akaabbbkbbcc', 'bkakabkbbkbkcd', '.kc.cbkbcc.ck.'])}, key, edge=True)
+
+
+def over_all(c, p, when):
+    """The bag, over a mantle that hides them from behind."""
+    behind = p['facing'] in ('back', 'away')
+    if when != 'hip' or not behind:
+        satchel(c, p, 'hip' if behind and when == 'over' else when)
+
+
+def muddy(c, p, when):
+    """The road, on their boots."""
+    if when == 'chest':
+        boots = c.c // 8 == RAMP['boot']
+        c.c[boots & ~move(boots, 0, -1)] = C('soil', 3)
+
+
 def wear(*parts):
     def draw(c, p, when):
         for d in parts:
@@ -334,6 +409,8 @@ def wardrobe():
     ranger = look('moss', 2, sleeve=('timber', 3), skirt='tunic', belt=('timber', 1))
     silk = look('silver', 3, skirt='robe', belt=('lilac', 1))
     quit_ = look('blue', 1, skirt='tunic', legs=('stone', 1))
+    royal = look('blue', 1, skirt='tunic', belt=('gilt', 2), legs=('earth', 1))
+    gown_ = look('blue', 1, skirt='robe', belt=('gilt', 2))
     return {
         'plain': (PLAIN, wear(WAISTCOAT, *bag)),
         'leather_armor': (leather, wear(  # laced; one patch of it was a cow's
@@ -399,6 +476,8 @@ def wardrobe():
                               'back': (24, ['wrw', 'wvw', 'wvw', 'WWW']), 'quarter': (22, ['wwwwww', 'vwwwwv', 'wvwwvw', 'wwvrww', 'WWWWWW'])}, dict(KEY, v=C('plaster', 2)), edge=True))),
         'nobodys_cloak': (look('water', 1, sleeve=('water', 2), belt=('timber', 1)), wear(under, cloak('water', 3, lining=('water', 0)),
             part('hip', 2, {'front': (26, ['.ss', '.sS', '.S.', '.S.']), 'side': (25, ['ss', 'sS', 'S.', 'S.']), 'quarter': (25, ['ss', 'sS', 'S.', 'S.'])}, {'s': C('silver', 4), 'S': C('silver', 2)}), collar, in_hand)),
+        'royal_mantle': (royal, wear(muddy, hem(royal, ('gilt', 3)), mantle, over_all, in_hand, ermine)),
+        'royal_gown': (gown_, wear(muddy, hem(gown_, ('gilt', 3), 2), mantle, over_all, in_hand, ermine)),
         **{'plain_' + n: worn for n, worn in classes().items()},
     }
 

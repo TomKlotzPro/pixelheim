@@ -54,6 +54,8 @@ const BODIES := {
 	"silkweave_robe": "Mage-Silk",
 	"resignation_mail": "Soldier-Blue",
 	"nobodys_cloak": "Mage-Cyan",
+	"royal_mantle": "Own-Mantle",
+	"royal_gown": "Own-Gown",
 }
 const OWN := {
 	"warrior": "Own-Warrior",

@@ -1172,6 +1172,78 @@ def robe(tones, trim, sash, touch, fur=False):
     return four(back, body, arm)
 
 
+def ermine(p, pts, tails):
+    """Winter fur over a shoulder, its foot in tufts, black tails hanging along it."""
+    m = fill(pts)
+    foot = [(x, y) for x, y in m if (x, y + 1) not in m and x % 4 == 0]
+    m |= set().union(*(poly((x - 2, y - 1), (x + 2, y - 1), (x - 1, y + 3)) for x, y in foot))
+    cel(p, m, WOOL, (1, -.7), 4)
+    for x, y in ((q[0], q[1] - 6) for q in tails):  # the lie of the hair, above each
+        line(p, [(x, y - 2), (x - 1, y + 1)], WOOL[2], m)
+        line(p, [(x + 3, y - 4), (x + 2, y - 2)], WOOL[0], m)
+    for x, y in tails:
+        p.put(brush([(x + .4, y - 3), (x, y), (x - .6, y + 3)], 1, 2.4, 0), "33293c")
+
+
+def royal(gown):
+    """The crown's mantle, by the village's weaver: red cloth to the heels, a gold hem, winter fur over the shoulders. Under it a
+    blue tunic and a courier's trousers, or a gown to the ground; and on the hem, already, the road's mud."""
+    cloth, blue = ramp("e4603f b42f30 7e2236 4a1830"), ramp("7c96d0 3f5aa4 2c3f7e 1e2856")
+
+    def trimmed(p, m, deep=4):
+        """Gold along the foot of `m`."""
+        gold = {q for q in m if (q[0], q[1] + deep) not in m and q[1] > 90}
+        p.put({q for q in m - gold if (q[0], q[1] + 1) in gold}, cloth[3])
+        p.put(gold, BRASS[1])
+        p.put({q for q in gold if (q[0], q[1] - 1) not in gold}, BRASS[0])
+        p.put({q for q in gold if (q[0], q[1] + 1) not in gold}, BRASS[2])
+        return gold
+
+    def muddy(p, gold, *spots):
+        for x, y, r in spots:
+            p.put(oval(x, y, r, r * .7), "6e4a3c", gold)
+
+    def wind(p):
+        m = fill([(102, 50), (90, 58), (80, 76), (69, 100), (56, 122), (42, 138, 1), (52, 142), (64, 146), (78, 149), (94, 151), (110, 152), (126, 152), (142, 149, 1), (143, 122), (139, 90), (132, 62), (124, 50)])
+        cel(p, m, cloth, (1, -.6), 5)
+        folds(p, m, cloth, (2, 8, (96, 62), (84, 94), (66, 138)), (3, 2.2, (97, 62), (84, 104), (60, 166)), (3, 2.2, (93, 82), (88, 118), (80, 172)), (0, 2.6, (90, 64), (75, 96), (46, 152)),
+              (3, 2, (82, 84), (69, 112), (44, 158)), (0, 2.2, (95, 94), (92, 130), (92, 172)), (2, 5, (112, 100), (114, 124), (114, 150)))
+        line(p, [(133, 84), (136, 108), (136, 150)], cloth[3], m)
+        line(p, [(134, 84), (137, 108), (137, 150)], cloth[0], m)
+        muddy(p, trimmed(p, m), (55, 142, 3), (62, 146, 2), (134, 151, 3.4), (128, 151, 2))
+
+    def body(p):
+        far_arm(p, blue)
+        bracer(p, BRASS, True)
+        chest = trunk(p, blue)
+        band = fill([(120, 50, 1), (124, 50, 1), (122.6, 66), (121, 80, 1), (117.6, 80, 1), (118.6, 66)])
+        if gown:
+            chest |= cel(p, fill([(101, 80), (98, 98), (92, 122), (87, 147, 1), (99, 151), (112, 149), (127, 152), (140, 148, 1), (136, 124), (131, 98), (126, 80)]), blue, (1, -.6), 5)
+            folds(p, {q for q in chest if q[1] > 84}, blue, (2, 5, (104, 86), (99, 118), (94, 148)), (3, 2.2, (108, 88), (103, 124), (98, 176)), (3, 2.2, (114, 90), (112, 126), (110, 176)), (3, 2.2, (124, 88), (130, 122), (134, 176)), (0, 2.2, (128, 88), (134, 118), (138, 147)))
+            band |= fill([(118, 84, 1), (121.6, 84, 1), (124, 118), (126, 154, 1), (118.6, 154, 1), (118.6, 118)])
+        hem = trimmed(p, chest, 5 if gown else 3)
+        p.put(near(band) & chest - hem, blue[3])
+        p.put(band & chest, BRASS[1])
+        p.put({q for q in band & chest if (q[0] + 1, q[1]) not in band}, BRASS[0])
+        p.put({q for q in band & chest if (q[0] - 1, q[1]) not in band}, BRASS[2])
+        if gown:
+            muddy(p, hem, (94, 149, 3), (101, 150, 2))
+        belt(p, BRASS, False)
+        p.put(oval(119, 81.6, 1.8, 1.8), RED[1], cel(p, oval(118.6, 82, 4, 4), BRASS, turn=1))
+        ermine(p, [(102, 46), (101, 55), (106, 63), (115, 67), (124, 67), (132, 65), (138, 62), (135, 54), (129, 48), (124, 46.4), (114, 51)], [(107, 64), (114, 68), (121, 69), (128, 67), (134, 64)])
+
+    def arm(p):
+        near_arm(p, blue)
+        bracer(p, BRASS)
+        m = cel(p, fill([(107, 52), (98, 51), (89, 57), (80, 73), (73, 94), (66, 118), (57, 143, 1), (68, 147), (81, 149, 1), (83, 122), (87, 96), (95, 78), (104, 66)]), cloth, (1, -.6), 5)
+        line(p, [(94, 74), (84, 96), (78, 120), (75, 150)], cloth[3], m)
+        folds(p, m, cloth, (2, 4, (95, 58), (84, 80), (74, 112), (68, 144)), (0, 2.2, (103, 60), (92, 78), (84, 100), (81, 128)), (3, 2, (88, 68), (76, 98), (56, 160)))
+        muddy(p, trimmed(p, m), (62, 146, 2.4))
+        ermine(p, [(111, 50), (103, 46.4), (95, 49), (88, 55), (83, 64), (81, 70), (89, 73), (98, 72), (106, 67), (110, 60)], [(85, 71), (91, 74), (98, 72), (104, 68)])
+        clasp(p, 111, 57, r=3.2)
+    return four(lambda p: legs(p, EARTH), body, arm, wind)
+
+
 def ruff(p, spots):
     """Fur, in tufts."""
     white = ramp("ffffff e6ecf2 b8c8d8 8296b0")
@@ -1597,6 +1669,8 @@ BODIES = {
     "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
+    "Own-Mantle": (royal, False),
+    "Own-Gown": (royal, True),
     "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), ramp("dc6a6c a03040 722238 481830"), badge_crown),
 }
 

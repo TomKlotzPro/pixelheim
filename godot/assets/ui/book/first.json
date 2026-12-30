@@ -1457,6 +1457,38 @@
    40,
    24
   ],
+  "body/Own-Mantle_wind": [
+   21,
+   24
+  ],
+  "body/Own-Mantle_back": [
+   48,
+   43
+  ],
+  "body/Own-Mantle": [
+   48,
+   22
+  ],
+  "body/Own-Mantle_arm": [
+   28,
+   22
+  ],
+  "body/Own-Gown_wind": [
+   21,
+   24
+  ],
+  "body/Own-Gown_back": [
+   48,
+   43
+  ],
+  "body/Own-Gown": [
+   43,
+   22
+  ],
+  "body/Own-Gown_arm": [
+   28,
+   22
+  ],
   "body/Guard-Knight_wind": [
    24,
    15
