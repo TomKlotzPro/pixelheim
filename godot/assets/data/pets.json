@@ -54,14 +54,14 @@
       "price": 350,
       "coats": [
         {"id": "red", "name": "Red", "called": "Paprika"},
-        {"id": "silver", "name": "Silver", "called": "Sixpence"},
-        {"id": "snow", "name": "Snow", "called": "Meringue"}
+        {"id": "silver", "name": "Silver-tipped", "called": "Sixpence"},
+        {"id": "snow", "name": "Snow", "called": "Sorbet"}
       ],
       "ages": ["Fox cub", "Young fox", "Fox", "Sly fox", "Fox of many tails"],
       "fights": {
         "kind": "pounces",
         "health": [0.4, 0.5, 0.6, 0.7, 0.8],
-        "blow": [0.7, 0.72, 0.74, 0.76, 0.78],
+        "blow": [0.6, 0.62, 0.64, 0.66, 0.68],
         "every": 1.2,
         "draws": [0, 1, 1, 1, 1],
         "voice": "wolf_attack"
@@ -71,7 +71,7 @@
         {"id": "light_paws", "name": "Light paws", "does": "Each bite comes back with a coin or two of theirs."},
         {"id": "play_dead", "name": "Play dead", "does": "Struck down, it was only pretending. Once a fight."},
         {"id": "run_rings", "name": "Run rings", "does": "It has a foe run after it, round and round, and leave you be."},
-        {"id": "foxfire", "name": "Foxfire", "does": "Whoever strikes it burns. By night, it glows a little."},
+        {"id": "foxfire", "name": "Fox fire", "does": "Whoever strikes it burns. By night, it glows a little."},
         {"id": "several_tails", "name": "Several tails", "does": "Once a fight, two foxes of light come out of its tails to help."}
       ]
     },

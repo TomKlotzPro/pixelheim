@@ -32,7 +32,7 @@ const TAILS_S := 6.0
 const SHEER := Color(0.5, 0.86, 1.0, 0.8)
 const OF_LIGHT := {
 	"id": "fox_of_light", "sheet": "pets/fox_2_snow", "light": "#aeeeff", "voice": "", "thud": "hit_spell", "leaves": "trots", "pace": 1.2, "wide": 0,
-	"fights": {"kind": "guards", "health": 0.4, "blow": 0.8, "every": 1.2, "drawn": DRAWN_POUNCE, "draws": 0},
+	"fights": {"kind": "guards", "health": 0.4, "blow": 0.35, "every": 1.2, "drawn": DRAWN_POUNCE, "draws": 0},
 }
 
 ## A fire's picture, burning cold.
@@ -101,10 +101,15 @@ func _behind(at: Vector2, off: float, down: float) -> Vector2:
 	return at
 
 
-## On its way `to` a place by the foe at `at`: round it, as far as the ground is
-## open there.
+## On its way `to` a place by the foe at `at`: round it, and round the hero while
+## they stand on that side of it, as far as the ground is open there.
 func _round(at: Vector2, to: Vector2) -> Vector2:
-	var spot := at + Vector2.from_angle(rotate_toward((global_position - at).angle(), (to - at).angle(), TURN)) * at.distance_to(to)
+	var hero := world.player.global_position - at
+	var way := rotate_toward((global_position - at).angle(), (to - at).angle(), TURN)
+	var off := at.distance_to(to)
+	if absf(angle_difference(way, hero.angle())) < PI / 2.0 and hero.length() < off + near:
+		off = hero.length() + near
+	var spot := at + Vector2.from_angle(way) * off
 	return spot if Packs.walks_straight(world.map, at, spot) else to
 
 
@@ -172,15 +177,15 @@ func _calls_off() -> bool:
 	return false
 
 
-## ...and it round that one, out of its teeth: the other way at a wall. False
-## once nobody is after it, or in a corner.
+## ...and it round that one, out of its teeth: the other way at a wall, or at
+## the hero's feet. False once nobody is after it, or in a corner.
 func _leads_on(delta: float) -> bool:
 	var foe := instance_from_id(_after_it) as Enemy
 	if foe != null and GameClock.played() < _runs_till and _there(foe) and foe.attack.target() == self:
 		var at := foe.global_position
 		for turn: float in [_way_round, -_way_round]:
 			var spot := at + Vector2.from_angle((global_position - at).angle() + TURN * turn) * (RINGS + Enemy.body_of(foe.fighter).x / 2.0)
-			if Packs.walks_straight(world.map, at, spot):
+			if spot.distance_to(world.player.global_position) > TOES and Packs.walks_straight(world.map, at, spot):
 				_way_round = turn
 				_walk_to(spot, HURRY, delta)
 				return true

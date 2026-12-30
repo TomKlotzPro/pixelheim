@@ -32,14 +32,17 @@ func test_it_goes_round_a_foe_and_bites_it_from_behind() -> void:
 	pet.global_position = _hero.global_position + Vector2(-20, 0)
 	var foe := _foe(Vector2(24, 0))
 	var nearest := INF
+	var toes := INF
 	for tick in 90:
 		pet._fight(foe, TICK)
 		nearest = minf(nearest, pet.global_position.distance_to(foe.global_position))
+		toes = minf(toes, pet.global_position.distance_to(_hero.global_position))
 		if pet._wind >= 0.0:
 			break
 	assert_gt(pet._wind, 0.0, "it has got there")
 	assert_gt(pet.global_position.x, foe.global_position.x, "at its back")
 	assert_gt(nearest, pet.reach_of(foe) * 0.7, "round it, not through")
+	assert_gt(toes, Pet.TOES, "nor through the hero")
 
 
 func test_each_bite_comes_back_with_a_coin_till_the_foe_has_no_more() -> void:
