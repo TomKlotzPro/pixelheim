@@ -125,7 +125,7 @@ def basin_round(frame):
     """The round basin, a bowl on a stem in it, and one thread of water that has been falling since the masons left."""
     from furniture import piece
     c, yy, xx, cx, y1 = piece(6, 3, 24)
-    my, rx, ry = y1 - 29, 46, 20
+    my, rx, ry = y1 - 29, 45.7, 19.7
     outer = ellipse(c.h, c.w, cx, my, rx, ry)
     side = (move(outer, 0, 8) | move(outer, 0, 4)) & ~outer
     turn = (xx - cx) / rx

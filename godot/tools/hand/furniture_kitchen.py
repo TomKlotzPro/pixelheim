@@ -37,8 +37,8 @@ def hearth_kitchen(step, frame):
         r = 2.3 + k * .62
         x += r
         if k == 5:
-            ring = np.abs(np.hypot(xx - round(x), yy - (7 + int(3 + r * .55) + r)) - r) < .7
-            c.fill(ring & (yy < 30), S, 5); c.map(round(x) - 1, 8, ['.d.', '.c.', 'c..', '.c.'], key(blackiron='abcde'))
+            clean = (np.hypot(xx - round(x), yy - (7 + int(3 + r * .55) + r)) <= r + .2) | ((xx == round(x)) & (yy > 10) & (yy < 16))
+            c.fill(clean & (yy < 30), S, 4); c.fill(clean & ~move(clean, -1, -1) & (yy < 30), S, 5); c.map(round(x) - 1, 8, ['.d.', '.c.', 'c..'], key(blackiron='abcde'))   # the smoke has drawn round it
         else:
             copper(c, round(x), 7, r)
         x += r + 2.6
@@ -70,11 +70,15 @@ def hearth_kitchen(step, frame):
     for x in (26, 96):                                                        # the irons, and the spit across them
         c.rect(x, foot - 22, x + 1, foot - 3, C(IRON, 2)); c.rect(x, foot - 22, x, foot - 3, C(IRON, 4)); c.map(x - 1, foot - 25, ['c..b', 'dccb'], key(blackiron='abcde')); c.rect(x - 1, foot - 3, x + 2, foot - 3, C(IRON, 1))
     c.rect(24, foot - 23, 99, foot - 23, C(IRON, 4)); c.rect(24, foot - 22, 99, foot - 22, C(IRON, 1)); c.map(99, foot - 25, ['.d', 'cd', 'c.', 'cc'], key(blackiron='abcde'))
-    if step > 1:                                                              # three birds and a joint, going round since this morning
-        for x, w in ((51, 5), (63, 5), (77, 8)):
-            m = ellipse(c.h, c.w, x, foot - 22, w, 4.4)
-            c.fill(grow(m), 'rust', 0); c.fill(m, 'rust', 2); c.fill(m & ellipse(c.h, c.w, x - 1, foot - 23, w - 1, 3), 'rust', 3); c.fill(m & ellipse(c.h, c.w, x - 2, foot - 24, w - 3, 1.3), 'rust', 4)
-            c.fill(m & ((xx - x) % 4 == 2), 'rust', 1)
+    if step > 1:                                                              # a joint tied in nine places, going round since this morning
+        y = foot - 22
+        m = ellipse(c.h, c.w, 67, y, 14.5, 5.6) | ellipse(c.h, c.w, 60, y, 9, 6.4)
+        for x in (48, 83):
+            lay(c, lambda n: n.map(x, y - 2, ['.55.', '5544', '4443', '.43.'], {q: C('ivory', int(q)) for q in '345'}))
+        c.fill(grow(m), 'rust', 0); c.fill(m, 'rust', 2); c.fill(m & move(m, 0, -4) & move(m, 2, 0), 'rust', 3)
+        c.fill(m & ellipse(c.h, c.w, 61, y - 3, 7, 1.6), 'rust', 4); c.fill(m & ellipse(c.h, c.w, 58, y - 4, 2.6, .9), 'rust', 5); c.fill(m & ~move(m, 0, -1), 'ember', 3)
+        for x in range(53, 81, 5):
+            c.fill(m & (xx == x + ((yy - y) ** 2 > 12)), 'hide', 4); c.fill(m & (xx == x + 1 + ((yy - y) ** 2 > 12)), 'rust', 1)
     if big:                                                                   # the pot, on its chain
         c.line(35, 39, 35, foot - 21, C(IRON, 3)); c.line(35, foot - 21, 31, foot - 17, C(IRON, 3)); c.line(35, foot - 21, 40, foot - 17, C(IRON, 2))
         pot = ellipse(c.h, c.w, 35.5, foot - 12, 7.6, 6) & (yy > foot - 17)
@@ -169,7 +173,7 @@ def counter_long():
 def sink_stone():
     """One block of stone, hollowed by a mason with time on his hands; the tap has dripped since."""
     from furniture import piece, stand
-    c, yy, xx, cx, y1 = piece(3, 1, 14)
+    c, yy, xx, cx, y1 = piece(3, 1, 12)
     for x in (4, 38):
         ashlar(c, x, y1 - 6, x + 8, y1, 201 + x, 2, 7, 9)
     ashlar(c, 2, y1 - 15, 47, y1 - 6, 203, 3, 12, 60); c.rect(2, y1 - 6, 47, y1 - 6, C(S, 0)); c.rect(2, y1 - 19, 47, y1 - 14, C(S, 4)); c.rect(2, y1 - 19, 47, y1 - 19, C(S, 5)); c.rect(2, y1 - 13, 47, y1 - 13, C(S, 2)); c.rect(47, y1 - 18, 47, y1 - 6, C(S, 1))
@@ -196,12 +200,11 @@ def larder_cheese():
     lay(c, lambda n: n.map(31, a - 5, ['.4444.', '434343', '333332', '.2222.'], {q: C('straw', int(q)) for q in '234'}))
     r = np.hypot(xx - 23.5, yy - b + 7.5)                                    # the wheel, on its edge, so whoever passes sees who has been
     wheel = (r < 7.4) & (yy < b)
-    c.fill(wheel, 'straw', 3); c.fill(wheel & (np.hypot(xx - 21.5, yy - b + 9.5) < 4.6), 'straw', 4); c.fill(wheel & (r > 6.1), 'gilt', 2); c.fill(wheel & (r > 6.1) & (xx + yy < b + 14), 'gilt', 3)
-    for x, y in ((20, b - 5), (24, b - 4), (19, b - 9), (24, b - 8)):
-        c.rect(x, y, x + 1, y, C('gilt', 1))
-    for x, y in ((26, b - 14), (29.6, b - 11.4), (30.6, b - 7.4)):             # three teeth's worth, all of them wide
-        tooth = np.hypot(xx - x, yy - y) < 2.7
-        c.fill(grow(tooth) & wheel, 'straw', 2); c.fill(tooth, OAK, 0)
+    c.fill(wheel, 'straw', 3); c.fill(wheel & (np.hypot(xx - 21, yy - b + 10) < 4.4), 'straw', 4); c.fill(wheel & (r > 5.9), 'wine', 2); c.fill(wheel & (r > 5.9) & (xx + yy < b + 14), 'wine', 3)   # red wax round it
+    c.rect(20, b - 4, 21, b - 4, C('gilt', 1)); c.dot(25, b - 11, C('gilt', 1)); c.dot(23, b - 7, C('gilt', 2))
+    for x, y in ((31.2, b - 11), (31.6, b - 6.6)):                            # two good bites, one under the other
+        tooth = np.hypot(xx - x, yy - y) < 2.9
+        c.fill(grow(tooth) & wheel, 'straw', 5); c.fill(tooth & wheel, OAK, 0)
     c.rect(12, b - 1, 37, b - 1, C('hide', 4)); c.rect(16, b - 1, 31, b - 1, C('hide', 2)); lay(c, lambda n: n.map(32, b - 3, ['.4.', '443'], {'4': C('straw', 4), '3': C('straw', 2)}))
     crock(c, 13, d, 8, 9, 'tan', 3); crock(c, 22, d, 7, 7, 'ash', 3)
     lay(c, lambda n: n.map(30, d - 5, ['.wx.wx..', 'wxxwxxwx', '34343432', '23232322', '.222222.'], {'w': C('wine', 4), 'x': C('wine', 3), **{q: C('thatch', int(q)) for q in '234'}}))

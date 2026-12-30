@@ -44,7 +44,7 @@ static func _line(name: String) -> String:
 		"larder_cheese":
 			return Text.t("One wheel of cheese, with a bite out of it. You know that bite. Bram calls it tasting.")
 		_:
-			return Text.t("Three hams and a bare hook. The note on the hook says \"Back soon\", in Bram's hand.")
+			return Text.t("Two hams and a bare hook. The note on the hook says \"Back soon\", in Bram's hand.")
 
 
 func field_glass(report: HarnessReport) -> String:

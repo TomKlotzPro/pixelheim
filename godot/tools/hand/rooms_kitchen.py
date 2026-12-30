@@ -32,7 +32,7 @@ def garden_floor(c, worn):
     edge = np.minimum(np.minimum(xx, c.w - 1 - xx), np.minimum(yy, c.h - 1 - yy))
     joint = c.c // 8 == RAMP['soot']
     c.fill(joint, S, 1)
-    c.shade(~joint & (noise(c.h, c.w, 34, 61, 9) < .44), 1)                   # where it has had time to dry
+    c.shade(~joint & (noise(c.h, c.w, 34, 61, 9) < .37), 1)                   # where it has had time to dry
     green = noise(c.h, c.w, 17, 8, 11) + np.clip(1 - edge / 34, 0, 1) * .42
     c.fill(joint & (green > .74), 'moss', 1); c.fill(joint & (green > .92), 'moss', 2); c.fill(move(joint, 0, -1) & ~joint & (green > 1.06), 'moss', 2)
     bx, by = BASIN

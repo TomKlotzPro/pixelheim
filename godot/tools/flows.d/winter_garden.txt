@@ -1,0 +1,8 @@
+# The castle's winter garden and its kitchen (features/winter_garden): their flows, as in tools/flows.txt.
+# The sky comes through the glass: the sun at noon, the moon at night, next to nothing through a shower.
+glass-sun | --map castle_garden --house-tier 4 --town-tier 4 --at 5,7 --day 3 --hour 12:00 --seen crowned,crown:king --improved all | map=castle_garden glass=sun.[01].*leaning.* | rooms town
+glass-moon | --map castle_garden --house-tier 4 --town-tier 4 --at 5,7 --day 3 --hour 23:00 --seen crowned,crown:king | map=castle_garden glass=moon.0.[4-9].* | rooms night
+glass-rain | --map castle_garden --house-tier 4 --town-tier 4 --at 5,7 --day 4 --hour 09:25 --seen crowned,crown:king | map=castle_garden glass=sun.0.*rain | rooms town
+# E reads what has a line to it: the coins in the basin, the cheese somebody has tasted.
+glass-coins | --map castle_garden --house-tier 4 --town-tier 4 --at 11,6 --day 3 --hour 12:00 --seen crowned,crown:king --keys d,e --wait 0.4 --lang en | open=none plate=.*Three.coins.* | rooms town
+kitchen-cheese | --map castle_kitchen --house-tier 4 --town-tier 4 --at 26,3 --day 3 --hour 12:00 --seen crowned,crown:king --keys w,e --wait 0.4 --lang en | open=none plate=.*Bram.calls.it.tasting.* | rooms town

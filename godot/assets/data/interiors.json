@@ -798,7 +798,7 @@
       ["stool", 7, 10],
       ["bucket", 8, 10, 2]
     ],
-    "improved": {"hearth:1": [["hearth_kitchen_1", 11, 2]], "hearth:2": [["hearth_kitchen_2", 11, 2], ["shelf_bread", 20, 2]], "barrel:1": [["casks", 2, 10]]}
+    "improved": {"hearth:1": [["hearth_kitchen_1", 11, 2]], "hearth:2": [["hearth_kitchen_2", 11, 2], ["shelf_bread", 20, 2]], "barrel:1": [["casks", 3, 10]]}
   },
   "castle_library": {
     "shell": "library",
