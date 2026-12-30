@@ -266,6 +266,40 @@ func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
 	assert_eq(world.went.get("id", ""), "mirefen_pass", "the second travels")
 
 
+## A left click where a player would point, through all that lies over it.
+func _point(at: Vector2) -> void:
+	for down: bool in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = down
+		click.position = at
+		click.global_position = at
+		get_viewport().push_input(click, true)
+
+
+func test_the_mouse_reaches_the_arrows_the_rows_and_the_flags() -> void:
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var screen: MapScreen = _open("overworld")[0]
+	# Over GUT's own window, which would take the clicks on the right-hand page.
+	screen.layer = 1000
+	await wait_process_frames(3)
+	var count: Array = screen.art.marks["count"]
+	var turn: int = screen.art.marks["turn"]
+	var first := screen.page
+	_point(Book.at([count[0] + turn, count[1]]))
+	assert_ne(screen.page, first, "the arrow on")
+	_point(Book.at([count[0] - turn, count[1]]))
+	assert_eq(screen.page, first, "and the arrow back")
+	await wait_process_frames(3)
+	_point(_staffed_card(screen, 1).get_global_rect().get_center())
+	assert_eq(screen.selected, 1, "a row in the list")
+	await wait_process_frames(3)
+	_point(screen.painting.global_position + screen.painting.flag_at(screen.usable[2]))
+	assert_eq(screen.selected, 2, "a flag on the land")
+	GameState.settings.reduce_motion = motion
+
+
 func test_a_page_next_to_blank_says_how_it_fills() -> void:
 	GameState.world.discovered = {}
 	var screen: MapScreen = _open("town")[0]
