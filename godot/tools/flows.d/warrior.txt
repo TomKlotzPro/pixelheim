@@ -1,0 +1,10 @@
+# The warrior's great skills: their flows, as in tools/flows.txt.
+# The ground opens round the hero and under every foe in sight.
+warrior-earthshaker | --role warrior --path unbroken --level 20 cast --skill earthshaker --crowd 4 --wait 0.3 | skillfx=quake,maw.* drawn \d+ | combat
+# The world splits: a crest of slabs rolls out, and the crack opens under each.
+warrior-worldsplitter | --role warrior --path unbroken --level 20 cast --skill worldsplitter --crowd 4 --wait 0.4 | skillfx=rift,split.* drawn \d+ | combat
+# A banner planted, and the blade that goes round: it strikes again each second.
+warrior-banner | --role warrior --path warfather --level 20 cast --skill war_banner --wait 0.4 | skillfx=gust.* drawn \d+ | combat
+warrior-whirlwind | --role warrior --path warfather --level 20 cast --skill whirlwind --crowd 3 --wait 1.5 | skillfx=slash.* drawn \d+ | combat
+# The riders, and the hero landed beside the first of them they meet.
+warrior-last-charge | --role warrior --path warfather --level 20 cast --skill the_last_charge --crowd 3 --wait 0.4 | skillfx=last_ride,lances.* drawn \d+ | combat
