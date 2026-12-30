@@ -3869,6 +3869,10 @@ msgid "Any stack can be dropped - one at a time, or the whole pile with Drop All
 msgstr "Toute pile peut être jetée - un objet à la fois, ou la pile entière avec Tout jeter"
 
 #: assets/data/changelog.json
+msgid "Armour stands for your home, at Odo's: hang a whole outfit and change into another in one go. The barrel keeps gear too, and what is at home weighs nothing"
+msgstr "Des porte-armures pour chez vous, au Bazar d'Odo : accrochez-y une tenue entière et passez de l'une à l'autre d'un coup. Le tonneau garde aussi l'équipement, et ce qui est à la maison ne pèse rien"
+
+#: assets/data/changelog.json
 msgid "Ascension"
 msgstr "Ascension"
 
@@ -4903,6 +4907,10 @@ msgstr "Bordés de lumière"
 #: assets/data/changelog.json
 msgid "Eight new items, and five of them can ONLY be made, never bought: from the Reedwoven Buckler to Scaled Mail"
 msgstr "Huit nouveaux objets, dont cinq qui ne peuvent QUE se fabriquer, jamais s'acheter : de la Targe de roseaux à la Cotte d'écailles"
+
+#: assets/data/changelog.json
+msgid "Eight new outfits, each with its own look and a power for whoever wears it whole, and seventeen new weapons: spears, scythes, maces, rapiers, crossbows, and books that hit back. The best of them glow in the dark"
+msgstr "Huit nouvelles tenues, chacune avec son allure et un pouvoir pour qui la porte entière, et dix-sept nouvelles armes : lances, faux, masses, rapières, arbalètes, et des livres qui répondent. Les plus belles luisent dans le noir"
 
 #: assets/data/changelog.json
 msgid "Elbow Room"
@@ -6245,6 +6253,10 @@ msgid "It grows as you rebuild it, from the Town Hall alone among the ashes to t
 msgstr "Il grandit à mesure que vous le reconstruisez, de la Mairie seule au milieu des cendres aux lanternes et à la fontaine de la cité"
 
 #: assets/data/changelog.json
+msgid "Its great hall is a nave of stained glass, and five rooms open round it: your bedchamber, a library, a winter garden, a kitchen and an armoury. What you improve at home shows in the room it belongs to"
+msgstr "Sa grande salle est une nef de vitraux, et cinq pièces s'ouvrent autour : votre chambre, une bibliothèque, un jardin d'hiver, une cuisine et une armurerie. Ce que vous améliorez chez vous se voit dans la pièce qui va avec"
+
+#: assets/data/changelog.json
 msgid "Its light goes with it, over the dead orchards, the ruined farms and whoever stands there"
 msgstr "Sa lumière l'accompagne, sur les vergers morts, les fermes en ruine et tous ceux qui s'y trouvent"
 
@@ -7071,6 +7083,10 @@ msgstr "Plus rien ne pousse sur la terre battue d'un campement, aucun arbre du m
 #: assets/data/changelog.json
 msgid "Nothing playing is cut when they arrive: the next sound and the next change of place use them"
 msgstr "Rien de ce qui joue n'est coupé à leur arrivée : le son suivant et le prochain changement de lieu les utilisent"
+
+#: assets/data/changelog.json
+msgid "Nothing stands on top of anything else now: every shop, every room and every yard was gone over"
+msgstr "Plus rien n'en cache un autre : les boutiques, les pièces et les jardins ont tous été repris"
 
 #: assets/data/changelog.json
 msgid "Nothing that blocks grows beside a villager or a wayside spot any more, so no stump hides under Mirelle, Odile, Dagny or Bertil to trap the hero"
@@ -8073,6 +8089,10 @@ msgid "Roll at the last instant or land your heavy blow, and the foe stands open
 msgstr "Une roulade au dernier instant, ou votre coup le plus lourd, et l'ennemi s'ouvre au sien : frappez ensemble"
 
 #: assets/data/changelog.json
+msgid "Room for a Crown"
+msgstr "De la place pour une couronne"
+
+#: assets/data/changelog.json
 msgid "Room to Breathe"
 msgstr "De l'air"
 
@@ -8423,6 +8443,10 @@ msgstr "Six quêtes qui en répétaient une autre ont disparu, et six autres val
 #: assets/data/changelog.json
 msgid "Six more little ones at Hortense's: a chick and a kid for the Village, a fox cub and an owlet for the Town, a bear cub and a lion cub for the City. Each comes in three coats and grows up through five ages"
 msgstr "Six petits de plus chez Hortense : un poussin et un chevreau pour le Village, un renardeau et un oisillon de hibou pour le Bourg, un ourson et un lionceau pour la Cité. Chacun a trois robes et grandit en cinq âges"
+
+#: assets/data/changelog.json
+msgid "Six new neighbours live in the quarter, and at dusk Tilly lights its lamps one by one"
+msgstr "Six nouveaux voisins habitent le quartier, et à la tombée du jour Tilly en allume les réverbères un par un"
 
 #: assets/data/changelog.json
 msgid "Six new places to wear something: helmet, gloves, boots, collar, and TWO rings"
@@ -9813,6 +9837,10 @@ msgid "The castle is for the boss of Pixelheim. Inside: a great hall between its
 msgstr "Le château est réservé au chef de Pixelheim. Dedans : une grande salle entre ses piliers, des vitraux qui posent leurs couleurs sur les dalles, et un trône où vous asseoir"
 
 #: assets/data/changelog.json
+msgid "The castle is one at last: towers, a chapel, a great stair, on its hill above the esplanade. A ruin stands there until you sign the deed. If it was yours already, it waits for you up there with all your things in it"
+msgstr "Le château en est enfin un : des tours, une chapelle, un grand escalier, sur sa colline au-dessus de l'esplanade. Tant que le titre n'est pas signé, c'est une ruine. S'il était déjà à vous, il vous attend là‑haut, avec toutes vos affaires dedans"
+
+#: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr "La grotte au pied de la montagne mène en dessous, une fois le dragon tombé"
 
@@ -9891,6 +9919,10 @@ msgstr "Les ateliers se présentent enfin : une enclume pend au-dessus de la p
 #: assets/data/changelog.json
 msgid "The crown is yours to wear, on the map, in the book and in the corner of the screen: a spoon, a button, a bell and a bit of glass, and as good as the best helmet"
 msgstr "La couronne se porte pour de bon, sur la carte, dans le livre et dans le coin de l'écran : une cuillère, un bouton, un grelot et un bout de verre, et elle protège comme le meilleur casque"
+
+#: assets/data/changelog.json
+msgid "The crowning is at your own door: the whole village in two wings before the castle, the red carpet down the stair, and the crown coming up it past everybody"
+msgstr "Le couronnement se fait devant votre porte : tout le village en deux haies devant le château, le tapis rouge sur l'escalier, et la couronne qui le remonte en passant devant tout le monde"
 
 #: assets/data/changelog.json
 msgid "The cutscenes' title cards and captions speak French, the doors keep their signs in French once you own a house, and switching language mid-game renames the Deep Hunt and the journal's leads at once"
@@ -10653,6 +10685,10 @@ msgid "The square has people in it: someone at every stall, at the well, under t
 msgstr "La place a du monde : quelqu'un à chaque étal, au puits, sous le chêne. Le soir, les tables de Sela se remplissent, et à la fête, on danse"
 
 #: assets/data/changelog.json
+msgid "The square has room to breathe: nothing round the fountain any more, the boards and the lanterns set well apart, the market along the street to the south"
+msgstr "La place respire : plus rien autour de la fontaine, les panneaux et les lanternes bien écartés, le marché le long de la rue du sud"
+
+#: assets/data/changelog.json
 msgid "The stat sheet explains all of it with live numbers, as always"
 msgstr "La fiche de caractéristiques explique tout avec des chiffres en direct, comme toujours"
 
@@ -10803,6 +10839,10 @@ msgstr "La vue passe de 15x11 à 21x13 tuiles : vous voyez PLUS du monde à la
 #: assets/data/changelog.json
 msgid "The village fountain sits square on its plaza again: the gravel now runs under it from the Village on, so no grey edge peeks out at its top left"
 msgstr "La fontaine du village repose de nouveau bien au milieu de sa place : le gravier passe sous elle dès le Village, et plus aucun bord gris ne dépasse en haut à gauche"
+
+#: assets/data/changelog.json
+msgid "The village is twice as wide. Past the farm a gate opens on a new quarter of eight houses, which goes up with the Town and the City, and at the end of its avenue lies an esplanade with statues, a great fountain and a park by the water"
+msgstr "Le village est deux fois plus grand. Passé la ferme, une porte ouvre sur un nouveau quartier de huit maisons, qui se bâtit avec le Bourg et la Cité, et au bout de son avenue une esplanade, avec ses statues, sa grande fontaine et son parc au bord de l'eau"
 
 #: assets/data/changelog.json
 msgid "The village remembers: after the ending more than twenty people have a word on what you did, and after dark a few leave their usual spot for Sela's bar or a favourite lamp"

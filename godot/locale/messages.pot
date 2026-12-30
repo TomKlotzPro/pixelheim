@@ -3869,6 +3869,10 @@ msgid "Any stack can be dropped - one at a time, or the whole pile with Drop All
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Armour stands for your home, at Odo's: hang a whole outfit and change into another in one go. The barrel keeps gear too, and what is at home weighs nothing"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Ascension"
 msgstr ""
 
@@ -4902,6 +4906,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Eight new items, and five of them can ONLY be made, never bought: from the Reedwoven Buckler to Scaled Mail"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Eight new outfits, each with its own look and a power for whoever wears it whole, and seventeen new weapons: spears, scythes, maces, rapiers, crossbows, and books that hit back. The best of them glow in the dark"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6245,6 +6253,10 @@ msgid "It grows as you rebuild it, from the Town Hall alone among the ashes to t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Its great hall is a nave of stained glass, and five rooms open round it: your bedchamber, a library, a winter garden, a kitchen and an armoury. What you improve at home shows in the room it belongs to"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Its light goes with it, over the dead orchards, the ruined farms and whoever stands there"
 msgstr ""
 
@@ -7070,6 +7082,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Nothing playing is cut when they arrive: the next sound and the next change of place use them"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Nothing stands on top of anything else now: every shop, every room and every yard was gone over"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8073,6 +8089,10 @@ msgid "Roll at the last instant or land your heavy blow, and the foe stands open
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Room for a Crown"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Room to Breathe"
 msgstr ""
 
@@ -8422,6 +8442,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Six more little ones at Hortense's: a chick and a kid for the Village, a fox cub and an owlet for the Town, a bear cub and a lion cub for the City. Each comes in three coats and grows up through five ages"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Six new neighbours live in the quarter, and at dusk Tilly lights its lamps one by one"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9813,6 +9837,10 @@ msgid "The castle is for the boss of Pixelheim. Inside: a great hall between its
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The castle is one at last: towers, a chapel, a great stair, on its hill above the esplanade. A ruin stands there until you sign the deed. If it was yours already, it waits for you up there with all your things in it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr ""
 
@@ -9890,6 +9918,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The crown is yours to wear, on the map, in the book and in the corner of the screen: a spoon, a button, a bell and a bit of glass, and as good as the best helmet"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The crowning is at your own door: the whole village in two wings before the castle, the red carpet down the stair, and the crown coming up it past everybody"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10653,6 +10685,10 @@ msgid "The square has people in it: someone at every stall, at the well, under t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The square has room to breathe: nothing round the fountain any more, the boards and the lanterns set well apart, the market along the street to the south"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The stat sheet explains all of it with live numbers, as always"
 msgstr ""
 
@@ -10802,6 +10838,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The village fountain sits square on its plaza again: the gravel now runs under it from the Village on, so no grey edge peeks out at its top left"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The village is twice as wide. Past the farm a gate opens on a new quarter of eight houses, which goes up with the Town and the City, and at the end of its avenue lies an esplanade with statues, a great fountain and a park by the water"
 msgstr ""
 
 #: assets/data/changelog.json

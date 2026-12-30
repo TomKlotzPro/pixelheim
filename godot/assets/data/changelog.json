@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "0.528.0",
+      "date": "2026-12-31",
+      "codename": "Room for a Crown",
+      "notes": [
+        "The village is twice as wide. Past the farm a gate opens on a new quarter of eight houses, which goes up with the Town and the City, and at the end of its avenue lies an esplanade with statues, a great fountain and a park by the water",
+        "The castle is one at last: towers, a chapel, a great stair, on its hill above the esplanade. A ruin stands there until you sign the deed. If it was yours already, it waits for you up there with all your things in it",
+        "Its great hall is a nave of stained glass, and five rooms open round it: your bedchamber, a library, a winter garden, a kitchen and an armoury. What you improve at home shows in the room it belongs to",
+        "Eight new outfits, each with its own look and a power for whoever wears it whole, and seventeen new weapons: spears, scythes, maces, rapiers, crossbows, and books that hit back. The best of them glow in the dark",
+        "Armour stands for your home, at Odo's: hang a whole outfit and change into another in one go. The barrel keeps gear too, and what is at home weighs nothing",
+        "The crowning is at your own door: the whole village in two wings before the castle, the red carpet down the stair, and the crown coming up it past everybody",
+        "The square has room to breathe: nothing round the fountain any more, the boards and the lanterns set well apart, the market along the street to the south",
+        "Six new neighbours live in the quarter, and at dusk Tilly lights its lamps one by one",
+        "Nothing stands on top of anything else now: every shop, every room and every yard was gone over"
+      ]
+    },
+    {
       "version": "0.527.0",
       "date": "2026-12-30",
       "codename": "Fur, Feathers and Horns",
