@@ -56,13 +56,6 @@ func _pocket(slot: int) -> String:
 	return "%s %s" % [(pocket["key"].get_node("words") as Label).text, (pocket["cost"] as Label).text.trim_prefix("x")]
 
 
-func field_quick() -> String:
-	if not flags.has("--potions") or world.player == null or world.hud.dock == null:
-		return ""
-	return ", ".join(range(Controls.QUICK.size()).map(func(slot: int) -> String:
-		return ("%s %s" % [_pocket(slot), GameState.upkeep.quick(slot)["id"]]).strip_edges()))
-
-
 func field_feet() -> String:
 	if not flags.has("--walk"):
 		return ""
@@ -96,6 +89,13 @@ func field_jumps() -> String:
 
 func field_led() -> String:
 	return report.noted("led")
+
+
+func field_quick() -> String:
+	if not flags.has("--potions") or world.player == null or world.hud.dock == null:
+		return ""
+	return ", ".join(range(Controls.QUICK.size()).map(func(slot: int) -> String:
+		return ("%s %s" % [_pocket(slot), GameState.upkeep.quick(slot)["id"]]).strip_edges()))
 
 
 func field_slow() -> String:
