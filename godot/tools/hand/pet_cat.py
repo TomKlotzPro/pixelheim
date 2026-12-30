@@ -629,16 +629,6 @@ def curled(age, row, coat, i):
     return c.done()
 
 
-def trot(i, d, high):
-    """A foot `i` frames into a trot that covers `d` a frame: three on the ground, three in the air."""
-    return ((d, 0), (0, 0), (-d, 0), (-d * .9, high * .7), (0, high), (d * .95, high * .55))[i % 6]
-
-
-def bound(i, d):
-    """And of a kitten's bounds."""
-    return ((d * .5, 0), (-d * .5, 0), (-d * .8, 1), (-.4, 1.8), (d * .5, 1.8), (d * .8, .9))[i % 6]
-
-
 def flow(age, at, wide, lift=0.):
     """Its tail with a wave going down it, `at` in turns."""
     pts = AGES[age]['tail']

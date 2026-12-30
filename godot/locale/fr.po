@@ -17977,8 +17977,8 @@ msgid "When it barks, whoever stands too close to you is thrown back."
 msgstr "Quand il aboie, qui vous serre de trop près est repoussé."
 
 #: assets/data/pets.json
-msgid "When you are badly hurt, the blows are for it."
-msgstr "Quand vous êtes au plus mal, les coups sont pour lui."
+msgid "When you are badly hurt, it throws itself in front of you."
+msgstr "Quand vous êtes au plus mal, il se jette devant vous."
 
 #: assets/data/pets.json
 msgid "Whoever it scratches goes on bleeding."

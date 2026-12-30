@@ -285,6 +285,8 @@ func test_the_blows_are_for_it_when_the_hero_is_badly_hurt() -> void:
 	var had := pet.hp
 	assert_true(pet.steps_in(5))
 	assert_eq(pet.hp, had - 5)
+	assert_false(pet.steps_in(5), "not every one of them")
+	pet._next_step_in = 0.0
 	pet.global_position += Vector2(200, 0)
 	assert_false(pet.steps_in(5), "too far off")
 

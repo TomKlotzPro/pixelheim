@@ -65,13 +65,15 @@ const GROWS_NEAR := 6.0 * MapView.TILE
 ## Its tricks (pets.json's `tricks`). `fetch`: one fall in so many, and how long it goes on
 ## looking for what it is after. `growl`: how near the hero is too near. `hold`:
 ## so many turns held by the first bite. `stand`: under this share of the hero's
-## health, from no further off them.
+## health, from no further off them, and no oftener: a great foe still beats a
+## hero who only stands there.
 const FETCHES := 0.25
 const FETCH_S := 6.0
 const TOO_NEAR := 1.7 * MapView.TILE
 const HOLDS := 2
 const BADLY_HURT := 0.3
 const STEPS_IN := 4.0 * MapView.TILE
+const STEPS_IN_EVERY := 12.0
 ## `nose`: a chest so many cells off, once the hero has stood so long, and how
 ## far ahead of them it goes to point at it. `claws`: a scratch bleeds this
 ## share of its blow a turn, for so many. `shadow`: what its first blow counts.
@@ -110,6 +112,7 @@ var _struck := 0
 var _follows := false
 var _held := 0.0
 var _next_bark := 0.0
+var _next_step_in := 0.0
 ## The moment it grows in, while it runs.
 var _growing: GrowthScreen
 ## Those it has struck already, by id; what it has gone to fetch ({at, gains,
@@ -678,8 +681,9 @@ func _give() -> void:
 func steps_in(damage: int) -> bool:
 	var hero := GameState.hero
 	if down() or grows() or hero.hp > int(hero.stats["maxHp"]) * BADLY_HURT or not _knows("stand") \
-			or global_position.distance_to(world.player.global_position) > STEPS_IN:
+			or GameClock.played() < _next_step_in or global_position.distance_to(world.player.global_position) > STEPS_IN:
 		return false
+	_next_step_in = GameClock.played() + STEPS_IN_EVERY
 	world.fx.float_text(Text.t("%s steps in") % called, global_position + Vector2(0, _top()), BLOW)
 	world.fx.dust(global_position)
 	take_hit(damage)

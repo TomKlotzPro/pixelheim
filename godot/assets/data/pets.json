@@ -22,7 +22,7 @@
         {"id": "fetch", "name": "Fetch", "does": "Now and then it finds one more of what a foe leaves."},
         {"id": "growl", "name": "Growl", "does": "When it barks, whoever stands too close to you is thrown back."},
         {"id": "hold", "name": "Hold on", "does": "The first time it bites a foe, that foe stays where it is."},
-        {"id": "stand", "name": "Stand guard", "does": "When you are badly hurt, the blows are for it."}
+        {"id": "stand", "name": "Stand guard", "does": "When you are badly hurt, it throws itself in front of you."}
       ]
     },
     {

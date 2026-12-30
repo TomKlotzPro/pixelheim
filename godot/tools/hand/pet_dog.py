@@ -1,7 +1,7 @@
 """The dog beside the hero, at its five ages: a puppy too small for its paws, a young dog all legs, a big farm dog, a guard dog with its scar and
 its studded collar, the crown's own mastiff under its mantle. Drawn with the beasts' forms (beasts.py), its heads by hand."""
 import numpy as np
-from beasts import Stage, marked, stride
+from beasts import Stage, bound, marked, trot
 from kit import *
 
 CELLS, COATS = (32, 48, 48, 72, 72), ('fawn', 'black', 'russet')
@@ -322,7 +322,7 @@ AGES = (
         leg=(2.8, 1.95, 1.7), paw=1.9, reach=1.5, deep=2.4, side=(3, 2.2), z=1.25, spring=2, collar=gold, mantle=True,
         tail=((-15.6, 14.6, 1.7), (-19, 13.6, 1.9), (-22, 11, 1.6), (-24, 9.8, .9))),
 )
-STRIDES = tuple(round(2.75 * k.reach, 2) for k in AGES)
+STRIDES = (4.75, 5, 5, 5.25, 6)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
 
 
 def by(at, dx=0., dy=0.):
@@ -358,7 +358,14 @@ class Pose:
 def pose(k, age, act, i):
     z, p = k.z, Pose(k)
     if act == 'walk':
-        steps = [(x + under, y) for (x, y), under in zip(stride(i, 6, k.reach / z), (.5, .1, 1.7, -1.1))]  # each foot swings about its own hip or shoulder
+        d = STRIDES[age] / z
+        if age == 0:  # it bounds after them, its rump going up as its head comes down
+            hind, fore = bound(i, d), bound(i + 3, d)
+            up, tip = (0, .8, 1.8, .6, 0, 1.2)[i] / z, (.4, 1.2, .6, -.6, -1, -.2)[i] / z
+            return p.move(k, (0, (up - tip) * .7), (0, (up + tip) * .7), (.4, up * .6 + tip * .8), (-1, 1.4 - up * .5), [fore, (fore[0] + 1, fore[1]), hind, (hind[0] + 1, hind[1])])
+        high = (0, 3, 2.8, 3.2, 3.6)[age] / z
+        feet = trot(i, d, high), trot(i + 3, d, high), trot(i + 3, d, high * .8), trot(i, d, high * .8)
+        steps = [(x + under, y) for (x, y), under in zip(feet, (.5, .1, 1.7, -1.1))]  # each foot swings about its own hip or shoulder
         bob, lag = (0, 1, .4, 0, 1, .4)[i], (0, .6, 1, 0, .6, 1)[i]
         return p.move(k, (0, bob * .5), (0, bob), (.6, bob * .7 - .8), (-lag * .6, 1.2 - lag), steps)
     if act == 'windup':

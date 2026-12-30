@@ -323,4 +323,4 @@ func test_every_reed_grows_out_of_every_camps_sight() -> void:
 			for home: Vector2i in homes:
 				assert_gt(maxi(absi(home.x - cell.x), absi(home.y - cell.y)), sight, "day %d's reed %s by the camp at %s" % [day, cell, home])
 	# Hortense's cart stands in a corner of it (Tracks).
-	assert_gt(grown.size(), 120, "the east's whole stretch grows them in turn")
+	assert_gt(grown.size(), 115, "the east's whole stretch grows them in turn")

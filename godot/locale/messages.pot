@@ -17977,7 +17977,7 @@ msgid "When it barks, whoever stands too close to you is thrown back."
 msgstr ""
 
 #: assets/data/pets.json
-msgid "When you are badly hurt, the blows are for it."
+msgid "When you are badly hurt, it throws itself in front of you."
 msgstr ""
 
 #: assets/data/pets.json
