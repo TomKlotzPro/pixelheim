@@ -67,7 +67,7 @@
         "voice": "animal_sheep",
         "thud": "hit_blunt"
       },
-      "does": "Steps back, lowers its head, and goes straight through.",
+      "does": "Lowers its head and goes straight through.",
       "tricks": [
         {"id": "butt", "name": "Butt", "does": "Whoever it runs into is thrown out of the way."},
         {"id": "saddlebags", "name": "Saddlebags", "does": "It wears the post's bags: you carry 15 more."},
