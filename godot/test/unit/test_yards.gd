@@ -10,7 +10,7 @@ const Hamlets := preload("res://test/unit/test_hamlet.gd")
 ## The town at `age` as MapView plans it: its houses (their cells roof), its
 ## props' feet covered, and its yards laid with every townsfolk's wish of its
 ## ages standing (PIX-642): {map, kept, grown, planned}.
-static func _town(age: int) -> Dictionary:
+static func _town(age: int, rulings: Array[String] = []) -> Dictionary:
 	var map := MapData.load_tiered("town", Town.projects_through(age), 1)
 	HouseArt.block(map.grid, MapHouses.houses(map.grid))
 	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
@@ -19,8 +19,22 @@ static func _town(age: int) -> Dictionary:
 				map.covered[cell] = true
 	var kept := Hamlet.kept_on(map)
 	kept.merge(Yards.kept())
-	var grown := Yards.plan(map, age, false, wishes_through(age))
+	var grown := Yards.plan(map, age, false, wishes_through(age) + rulings)
 	return {"map": map, "kept": kept, "grown": grown, "planned": Hamlet.plan(map, kept, grown)}
+
+
+## The town at each age, then the City with the first answer to everything the
+## crown is asked (Court), and with the second.
+static func _towns() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for age in Town.MAX_TIER + 1:
+		out.append(_town(age))
+	for nth in 2:
+		var given: Array[String] = []
+		for hearing: Dictionary in Town.court()["hearings"]:
+			given.append(Court.key(hearing["id"], hearing["options"][nth]["id"]))
+		out.append(_town(Town.MAX_TIER, given))
+	return out
 
 
 ## Every townsfolk's wish of the ages up to `age` (PIX-642).
@@ -33,9 +47,11 @@ static func wishes_through(age: int) -> Array[String]:
 
 
 func test_every_piece_stands_where_it_is_placed_at_every_age() -> void:
-	for age in Town.MAX_TIER + 1:
-		var town := _town(age)
-		assert_eq(town["planned"]["pieces"].size(), town["grown"].size(), "age %d: no piece left out" % age)
+	for town in _towns():
+		var laid: Array = town["planned"]["pieces"].map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+		var out: Array = town["grown"].filter(func(entry: Dictionary) -> bool: return entry["cell"] not in laid)
+		assert_eq(out.map(func(entry: Dictionary) -> String: return "%s at %s" % [entry.get("art", entry.get("grows", "")), entry["cell"]]), [], "no piece left out")
+		assert_eq(town["planned"]["pieces"].size(), town["grown"].size())
 
 
 func test_each_age_is_richer_and_keeps_the_last() -> void:
@@ -56,8 +72,9 @@ func test_each_age_is_richer_and_keeps_the_last() -> void:
 
 
 func test_nothing_stands_in_anyone_s_way() -> void:
-	for age in Town.MAX_TIER + 1:
-		var town := _town(age)
+	var towns := _towns()
+	for age in towns.size():
+		var town := towns[age]
 		var map: MapData = town["map"]
 		var paved := {}
 		for piece: Dictionary in town["planned"]["pieces"]:

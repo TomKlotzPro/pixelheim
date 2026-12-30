@@ -600,6 +600,86 @@
       }
     ]
   },
+  "court": {
+    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there) or lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>); npcs.json's deedLines speak of it.",
+    "from": 6,
+    "to": 12,
+    "visitor": {"x": 19, "y": 7},
+    "waits": "%s is waiting before the throne.",
+    "aside": "The throne first, Majesty. Standing up, it doesn't count.",
+    "hearings": [
+      {
+        "id": "taster",
+        "npc": "villager_bram",
+        "lines": ["Majesty. It's about the cheese.", "Royal cheese could be poisoned. Somebody brave ought to taste it before you. Every time. A big piece."],
+        "options": [
+          {
+            "id": "cheese",
+            "label": "Name him Royal Cheese Taster",
+            "line": "(He wipes his eyes.) Mother always said cheese would get me nowhere.",
+            "post": {"title": "Royal Cheese Taster", "x": 16, "y": 8, "says": "Not poisoned. I'll check it again, to be safe."}
+          },
+          {
+            "id": "all",
+            "label": "Name him taster, soup included",
+            "line": "The SOUP? ...For the crown. With a small spoon.",
+            "post": {"title": "Royal Taster of Everything", "x": 16, "y": 8, "says": "The cheese is safe. The soup is soup."}
+          }
+        ]
+      },
+      {
+        "id": "goose",
+        "npc": "kid_pip",
+        "lines": ["It's the goose. It bit me. I've got a witness. It bit the witness too.", "You've got a crown now. You can ban it."],
+        "options": [
+          {"id": "ban", "label": "Ban the goose from the square", "line": "YES! I'll paint the sign myself! ...Can geese read?"},
+          {"id": "guard", "label": "Hire the goose as a guard", "line": "WHAT? ...Does it get a helmet? It gets a HELMET?"}
+        ]
+      },
+      {
+        "id": "song",
+        "npc": "innkeeper",
+        "when": {"kind": "settler", "settlerId": "settler_loras"},
+        "lines": [
+          "It's the bard. He sings under my windows till two in the morning. My guests cry. Not the good way.",
+          "I don't want him gone. I want him elsewhere."
+        ],
+        "options": [
+          {"id": "noon", "label": "Have him sing at noon, by the fountain", "line": "At noon! He's never been awake at noon. ...Perfect."},
+          {
+            "id": "lullaby",
+            "label": "Lullabies only, after midnight",
+            "line": "Lullabies. (She tries to picture it.) He'll be asleep himself by the second verse."
+          }
+        ]
+      },
+      {
+        "id": "eggs",
+        "npc": "villager_ana",
+        "lines": ["Tomas's hen lays in my flowers. His hen, my flowers. He says the eggs are his. I say my flowers aren't a nest."],
+        "options": [
+          {"id": "yours", "label": "The eggs in her flowers are hers", "line": "Ha! (She's counting already.) I'll bake him a cake. With his own eggs."},
+          {
+            "id": "gate",
+            "label": "Open a gate between the two gardens",
+            "line": "A gate? We'd have to talk to each other. ...After forty years. What does one even say?"
+          }
+        ]
+      },
+      {
+        "id": "tax",
+        "npc": "mayor",
+        "lines": [
+          "There's the question of a tax, Majesty. A crown usually comes with one.",
+          "I've left the amount blank. And the word 'tax'. It upsets people."
+        ],
+        "options": [
+          {"id": "none", "label": "No tax", "line": "No tax. (He crosses out the whole page.) I've never enjoyed a form so much."},
+          {"id": "cheese", "label": "One cheese a year from everybody", "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it."}
+        ]
+      }
+    ]
+  },
   "ashesCamp": {"tent": {"x": 44, "y": 27}, "wake": {"x": 43, "y": 27, "facing": "down"}},
   "homecomings": {
     "10": "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew.",

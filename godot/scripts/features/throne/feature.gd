@@ -1,18 +1,54 @@
 extends Feature
 ## areas: rooms +town_house*
 ## The hero's throne, in the hall of their castle (Tom: "that I become king,
-## with my court"): E sits them on it (ThroneSeat), E again is the next thing
-## one thinks up there, and a step gets them up. Its flows are in
-## tools/flows.d/throne.txt.
+## with my court"): E sits them on it (ThroneSeat), and whoever waits on the
+## carpet that morning (Court) tells their trouble and gets an answer; with
+## nobody waiting, E is the next thing one thinks up there. A step gets them
+## up. Its flows are in tools/flows.d/throne.txt and court.txt.
 
 ## Which thought comes next, the first again after the last.
 var _thought := 0
+## Whose waiting was said last: once each.
+var _said := ""
+
+
+## The court comes in by the door as its morning begins, goes to its places,
+## and out again once heard or once it's noon.
+func every_second(world: World) -> void:
+	if world.map.id != RoomArt.HOME or Screen.holds() > 0:
+		return
+	var due := {}
+	for who: Dictionary in Court.about(GameState):
+		due[who["id"]] = who
+	var door: Vector2i = world.map.portals.keys()[0] + Vector2i.UP
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		var id := String(villager.data["id"])
+		if not id.begins_with("court_") or villager.is_queued_for_deletion():
+			continue
+		if due.has(id):
+			villager.data = due[id]
+			villager.rest_face = due[id]["face"]
+			villager.home = Vector2i(int(due[id]["x"]), int(due[id]["y"]))
+			villager.gather_at = villager.home
+			due.erase(id)
+		elif villager.cell == door:
+			villager.queue_free()
+		else:
+			villager.gather_at = door
+	for who: Dictionary in due.values():
+		# Not onto the hero, on the mat.
+		if world.player_cell != door:
+			world.folk.walk_in(who)
+	var hearing := Court.waiting(GameState)
+	if not hearing.is_empty() and _said != hearing["id"]:
+		_said = hearing["id"]
+		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _stands(world, cell) or ThroneSeat.taken(world) != null:
 		return null
-	return Rect2(ThroneSeat.foot(cell) - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
+	return Rect2(ThroneSeat.foot(_seat(world)) - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
 
 
 func interact(world: World, cell: Vector2i) -> bool:
@@ -21,16 +57,37 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if ThroneSeat.taken(world) == null:
 		var seat := ThroneSeat.new()
 		seat.hero = world.player
-		seat.position = ThroneSeat.foot(cell) + Vector2.DOWN
+		seat.position = ThroneSeat.foot(_seat(world)) + Vector2.DOWN
 		world.view.actors.add_child(seat)
+	var hearing := Court.waiting(GameState)
+	if not hearing.is_empty():
+		_hear(world, hearing)
+		return true
 	var thoughts := _thoughts()
 	world.messages.flash(thoughts[_thought % thoughts.size()])
 	_thought += 1
 	return true
 
 
+## `hearing` told to the throne, and answered.
+func _hear(world: World, hearing: Dictionary) -> void:
+	var options: Array = hearing["options"]
+	var box := DialogueBox.new()
+	box.npc = Npcs.by_id(hearing["npc"], []).merged({"lines": hearing["lines"]}, true)
+	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
+	box.on_choice = func(index: int) -> void: Court.rule(GameState, hearing["id"], options[index]["id"])
+	world.add_child(box)
+
+
 static func _stands(world: World, cell: Vector2i) -> bool:
 	return world.map.id == RoomArt.HOME and RoomArt.placed(world.map.id + world.map.variant, "throne").has_point(cell)
+
+
+## Of the cells the throne stands on, the one its seat is over.
+static func _seat(world: World) -> Vector2i:
+	var stands := RoomArt.placed(world.map.id + world.map.variant, "throne")
+	return Vector2i(stands.get_center().x, stands.end.y - 1)
 
 
 static func _thoughts() -> Array[String]:
@@ -45,6 +102,21 @@ static func _thoughts() -> Array[String]:
 
 
 # --- The report's fields, by name ---------------------------------------------
+
+## The court this morning: who waits, who stands in the hall, the answers
+## given so far and, in the village, what they laid out.
+func field_court(report: HarnessReport) -> String:
+	var given := Court.rulings(GameState.progression.story_seen).map(func(ruling: String) -> String: return ruling.trim_prefix("court:"))
+	var here := report.world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return String(villager.data["id"]).begins_with("court_"))
+	if given.is_empty() and here.is_empty():
+		return ""
+	var laid: Array = report.world.view.hamlet.get("pieces", []).filter(func(piece: Dictionary) -> bool: return piece.has("ruling")).map(func(piece: Dictionary) -> String: return piece["art"])
+	return "%s; hall %s; given %s; laid %s" % [
+		Court.waiting(GameState).get("id", "nobody"),
+		"empty" if here.is_empty() else " ".join(here.map(func(villager: Npc) -> String: return "%s@%d,%d" % [villager.data["who"], villager.cell.x, villager.cell.y])),
+		"none" if given.is_empty() else " ".join(given),
+		"nothing" if laid.is_empty() else " ".join(laid)]
+
 
 ## In the castle: who is on the throne.
 func field_throne(report: HarnessReport) -> String:

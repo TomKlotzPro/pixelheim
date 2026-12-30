@@ -1,4 +1,5 @@
-# The hero's throne: `field | says`, as the core's (scripts/harness_fields/),
+# The hero's throne and their court: `field | says`, as the core's (scripts/harness_fields/),
 # which it joins after its head, by name; its function is
 # `field_throne(report)` in feature.gd.
+court | the crowned hero's morning court: whose hearing waits (or nobody), who stands in the hall and where, the answers given, and what they laid out in the village
 throne | in the hero's castle, whether they sit on their throne (taken) or not (empty)

@@ -138,6 +138,8 @@
         "night": "You're out late. So am I. If anyone asks, we were looking for the dog."
       },
       "deedLines": {
+        "court:eggs:yours": "Five eggs this week. I keep count on a slate. Tomas keeps count on his fingers.",
+        "court:eggs:gate": "We sat by the gate till dark. It turns out he's funny. Forty years, and nobody told me.",
         "wish:wish_ana_kennel": "A kennel with a roof and a blanket, and the dog sleeps beside it. On the road side. Stay off the roads, dog.",
         "wayside:pip_frog": "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots.",
         "wayside:granny_wolves": "You walked old Hennie past the woods? She's told the whole square she walked YOU.",
@@ -227,6 +229,9 @@
       },
       "knows": {"supper_sword": "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemaker in the valley. The suppers were better there."},
       "deedLines": {
+        "court:taster:cheese": "Royal Cheese Taster. I had it written on a card. I showed the card to a cheese.",
+        "court:taster:all": "The soup was fine. I told it so. It was a difficult morning.",
+        "court:tax:cheese": "The whole treasury's on one table, by the castle's door. I walk past it. Slowly.",
         "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
         "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads right back here.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
@@ -313,6 +318,8 @@
       "wander": false,
       "lines": ["Welcome, welcome! Finest goods this side of the mountain. The counter is always open."],
       "deedLines": {
+        "court:tax:none": "No tax! To celebrate, my prices stay exactly where they are.",
+        "court:tax:cheese": "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought.",
         "hunt": "You dealt with {beast}! Marvellous. Terrible for my lucky charms, mind. I've eleven left. Interested?",
         "project:odos_store": "A roof! Walls! A DOOR! I've opened it eleven times this morning. Finest thing I ever had in stock.",
         "project": "Have you seen {project}? I gave generously. Advice, mostly.",
@@ -487,6 +494,8 @@
         "It was the stew or the poultice. Probably the stew."
       ],
       "deedLines": {
+        "court:song:noon": "Not a note under my windows last night. I slept so well I burnt the porridge.",
+        "court:song:lullaby": "One verse and the whole inn was asleep. Him too. I put a blanket on the lute.",
         "hunt": "So {beast} is gone. Everyone slept right through last night. I sat up and listened to them do it.",
         "project:the_inn": "The inn's back, with the same creak on the third stair. I asked them to put it in specially.",
         "project": "I took soup to the crew on {project}. They'd have finished sooner without the soup. I regret nothing.",
@@ -527,7 +536,7 @@
         {
           "id": "crowned_mayor",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
-          "line": "There's a form for crowns. I've filled it in. Under 'trade' I put 'courier'."
+          "line": "There's a form for crowns. Under 'trade' I put 'courier'. And in the mornings, people will bring you their troubles. Bram's first. It's about cheese."
         },
         {
           "id": "after_mayor",
@@ -544,7 +553,11 @@
         "rain": "Rain, and not one drip in the hall. I've been round with a bucket. Twice. I was rather hoping.",
         "night": "Still up? So am I. The ledger's asleep. I'm only keeping it company."
       },
-      "deedLines": {"wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."},
+      "deedLines": {
+        "court:tax:none": "No tax, so people leave things at your door. I'd call that a tax, but with ribbons on.",
+        "court:tax:cheese": "The treasury's coming along. It smells, but it's coming along.",
+        "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
+      },
       "minTownTier": 0,
       "ashesLines": [
         "The hall stood. Stone does that. Everything else is cinders and stubbornness.",
@@ -623,6 +636,8 @@
         "New roofs going up everywhere. My grandson has a TRADE now. A trade!"
       ],
       "deedLines": {
+        "court:eggs:yours": "She brought me a cake. With my own eggs in it. ...It's a good cake.",
+        "court:eggs:gate": "There's a gate now. I said good morning through it. She said it back. I had to sit down.",
         "wish:wish_tomas_sundial": "In my day we told the time by the cows. This is better. Mostly. It does nothing at night. Lazy, if you ask me.",
         "wayside:stuck_cow": "A cow stopped the road, they say. In my day that was the news for a week. It still is.",
         "house": "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed.",
@@ -733,6 +748,8 @@
         "night": "I'm not up late. I'm on guard. If the goose comes at night, somebody has to shout."
       },
       "deedLines": {
+        "court:goose:ban": "I painted the sign. The goose looked at it. Then it ate the brush.",
+        "court:goose:guard": "The goose has a helmet. I don't have a helmet. I'm not even jealous.",
         "wish:wish_pip_swing": "My swing! I went so high I saw the goose's pond. The goose saw me too. It's coming. I'm staying up here.",
         "wayside:pip_frog": "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are.",
         "grudge": "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried.",
@@ -1271,6 +1288,8 @@
         "I am composing 'The Ballad of the Ashen Patron'. It needs a triumphant ending. No pressure."
       ],
       "deedLines": {
+        "court:song:noon": "Noon! Do you know what happens to a singer at noon? ...People can see you.",
+        "court:song:lullaby": "A lullaby's the hardest song there is. If they clap, you've failed.",
         "choice:bertil_tree:spare": "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door.",
         "choice:bertil_tree:fell": "Bertil found out about the door. One bet, one pot of paint, and now I owe a woodcutter a tree.",
         "hunt": "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mostly me pacing. But it's begun.",
@@ -1460,6 +1479,7 @@
       ],
       "knows": {"resignation_mail": "Corporal Wick's mail. Fifty years I've had him down as late for watch. ...Resigned, then. I'll fix the book."},
       "deedLines": {
+        "court:goose:guard": "The new recruit doesn't sleep, doesn't talk and bites. Best guard I've ever had.",
         "hunt:hollow_captain": "You gave him the order. Thirty years I've known there was one to give. ...I never had the rank.",
         "outfit:warden": "The whole Greyhold Warden kit. Stand up straight in it. ...You'll do. The old guard would open the gate.",
         "rank": "{title}. Good. A rank means somebody's counting on you. Don't salute. You'd do it wrong.",

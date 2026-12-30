@@ -2,6 +2,9 @@
 # E sits them on it, a second E is another thought, a step gets them up.
 throne-sit | --map town_house --house-tier 4 --at 19,4 --keys w,e,wait --wait 0.6 overflow --lang fr | map=town_house throne=taken overflow=0 | rooms
 throne-twice | --map town_house --house-tier 4 --at 19,4 --keys w,e,wait,e,wait --wait 0.4 | throne=taken | rooms
+# Nobody stands hidden behind it: along the wall one is stopped beside it, and sits from there.
+throne-behind | --map town_house --house-tier 4 --at 22,2 --keys a,a,a,a,wait --wait 0.3 | cell=.21,.2. throne=empty | rooms
+throne-side | --map town_house --house-tier 4 --at 22,2 --keys a,a,a,a,e,wait --wait 0.9 | cell=.21,.2. throne=taken | rooms
 throne-up | --map town_house --house-tier 4 --at 19,4 --keys w,e,wait,s,wait --wait 0.4 | throne=empty | rooms
 # The castle's hall from its door, everything Odo sells in its corners.
 castle-in | --map town_house --house-tier 4 --improved all --at 19,10 overflow --wait 0.6 | map=town_house throne=empty overflow=0 | rooms

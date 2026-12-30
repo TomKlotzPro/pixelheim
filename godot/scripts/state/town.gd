@@ -824,6 +824,11 @@ static func crowning() -> Dictionary:
 	return _data()["crowning"]
 
 
+## Whose quarrels the crown settles, and how (Court).
+static func court() -> Dictionary:
+	return _data()["court"]
+
+
 static func trophy_buffs() -> Dictionary:
 	return _data()["trophyBuffs"]
 

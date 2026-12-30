@@ -83,7 +83,7 @@ def throne():
         c.rect(x, y1 - 21, x + 4, y1 - 18, C(OAK, 3)); c.rect(x, y1 - 21, x + 4, y1 - 21, C(OAK, 5)); c.rect(x, y1 - 18, x + 4, y1 - 18, C(OAK, 1)); c.rect(x, y1 - 20, x + 1, y1 - 19, C('gilt', 2))
         c.rect(x + 1, y1 - 17, x + 3, y1, C(OAK, 2)); c.rect(x + 1, y1 - 17, x + 1, y1, C(OAK, 4)); c.rect(x + 3, y1 - 17, x + 3, y1, C(OAK, 0)); c.rect(x, y1 - 1, x + 4, y1, C('gilt', 1))
     lay(c, lambda n: (n.rect(35, 40, 39, 41, C('boot', 3)), n.rect(34, 42, 34, 47, C('boot', 3)), n.rect(40, 42, 40, 47, C('boot', 2)), n.map(33, 47, ['3333333332', '3433333322', '3222222221', '3333733322', '3333333322', '.22222221.'], {'1': C('boot', 1), '2': C('boot', 2), '3': C('boot', 3), '4': C('boot', 4), '7': C('gilt', 2)})))
-    return stand(c, 1, 1)
+    return stand(c, 3, 2)
 
 
 def pillar(kind=''):
