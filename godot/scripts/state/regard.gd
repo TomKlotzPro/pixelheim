@@ -35,5 +35,5 @@ static func words(who: String, state: GameStateScript) -> Array[String]:
 	if turn == 0:
 		first = said["own"].get(who, first)
 	elif turn == 1 and Epithet.called(state) != "":
-		first = String(crowned["named"]) % Epithet.called(state)
+		first = String(crowned["wished"]) % Epithet.called(state)
 	return [first, crowned["day"]]

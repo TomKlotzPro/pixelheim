@@ -795,7 +795,7 @@
   "regard": {
     "about": "How people greet whoever the village has given a name to (Regard, features/regard), a word over their head now and then as the hero goes by: `ranked`, one a rank before the crown; `crowned`, by the hour, and once people have a name for them; `own`, what only that one would say, one day in three.",
     "ranked": ["Hello, neighbour.", "Regards to the mayor.", "Is the council sitting?", "All well, boss?"],
-    "crowned": {"morning": "Good morning, Majesty.", "day": "Majesty.", "evening": "Good evening, Majesty.", "named": "Long live %s!"},
+    "crowned": {"morning": "Good morning, Majesty.", "day": "Majesty.", "evening": "Good evening, Majesty.", "wished": "Long live %s!"},
     "own": {
       "elder": "Hello, courier.",
       "shrine_keeper": "Quiet day, Majesty. Keep it so.",
