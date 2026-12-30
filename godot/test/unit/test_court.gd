@@ -128,6 +128,21 @@ func test_they_stand_on_open_ground() -> void:
 		assert_true(map.is_walkable(Vector2i(int(at["x"]), int(at["y"]))), str(at))
 
 
+## Mira's mantle is put on them there: the figure on the throne is dressed anew.
+func test_who_sits_is_dressed_in_what_they_are_given() -> void:
+	GameState.new_game("Robin", "warrior")
+	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
+	hero.drawing.raise_figure()
+	var seat := ThroneSeat.new()
+	seat.hero = hero
+	add_child_autofree(seat)
+	var before := seat._halves[0].texture
+	Court.rule(GameState, "robe", "gown")
+	assert_not_same(seat._halves[0].texture, before)
+	assert_same(seat._halves[0].texture, HeroArt.texture(GameState.upkeep.hero_clad()))
+	GameState.new_game("Robin", "warrior")
+
+
 ## Sat down while still turning to the throne, drawn a moment on the way
 ## between: the turn done, they sit on; a step another way gets them up.
 func test_the_throne_keeps_who_sits_down_mid_turn() -> void:
