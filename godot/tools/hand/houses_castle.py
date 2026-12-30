@@ -368,7 +368,7 @@ def the_keep(c, Y):
     cone(one, 349, up(286), up(238), 19, 68, 'slate')
     finial(one, 349, up(284))
     lay(c, one)
-    sway.append(standard(c, 293, up(293), up(270)))
+    sway.append(standard(c, 293, up(285), up(268)))
     return sway
 
 

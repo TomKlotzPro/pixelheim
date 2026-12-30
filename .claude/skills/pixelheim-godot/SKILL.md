@@ -109,6 +109,7 @@ Any change a player sees also needs:
 - `art.md`: icons, houses, rooms, props, people, beasts, faces, walks, the camera.
 - `land.md`: the ground, roads, woods, water, weather, light, shadows, particles, shaders.
 - `world.md`: maps, doors, foes and their brains, great foes, balance, loot, shops, quests, night, weather, dungeons, the village's growth, the Post.
+- `town.md`: the village's map, its yards and square, the castle and its rooms, gear kept at home.
 - `realm.md`: the crown, its court, guard and works, the camps, the places that join, the country.
 - `skills.md`: the hero's skills, their paths, how they look, how they are balanced.
 - `pets.md`: the hero's animals, their growth and tricks, Hortense's shop, the dragon's egg.
