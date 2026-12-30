@@ -37,8 +37,8 @@ static func rows() -> Array:
 
 
 ## `folk`, who live on `map_id` that day, with the crowd among them at the
-## town's `age`, its works `done`. A festival that falls on market day has the market's room, so
-## its own table, fire and dance wait (Yards.plan).
+## town's `age`, its works `done`. A market that falls on a festival stays home
+## (MarketDay.open), so a day is one or the other.
 static func among(folk: Array, map_id: String, age: int, done: Array, market: bool, festival: bool) -> Array:
 	var day := "market" if market else "fete" if festival else "plain"
 	if day == "fete":
