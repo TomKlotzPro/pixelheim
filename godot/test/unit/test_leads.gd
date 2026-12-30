@@ -32,9 +32,10 @@ func test_a_lead_for_every_way_to_come_by_it() -> void:
 func test_loot_names_the_wilds_that_drop_it() -> void:
 	var imp_horn: String = _texts("imp_horn").filter(func(text: String) -> bool: return text.begins_with("now and then in loot in"))[0]
 	assert_string_contains(imp_horn, "the Mirefen")
-	var wolf_pelt: String = _texts("wolf_pelt").filter(func(text: String) -> bool: return text.begins_with("now and then in loot in"))[0]
-	assert_string_contains(wolf_pelt, "the Whispering Forest")
-	assert_false(_texts("wolf_pelt").any(func(text: String) -> bool: return "from floor" in text and "loot" in text), "no 'loot from floor N' for the wilds")
+	var bread: String = _texts("bread").filter(func(text: String) -> bool: return text.begins_with("now and then in loot in"))[0]
+	assert_string_contains(bread, "the Whispering Forest")
+	assert_false(_texts("bread").any(func(text: String) -> bool: return "from floor" in text and "loot" in text), "no 'loot from floor N' for the wilds")
+	assert_false(_texts("wolf_pelt").any(func(text: String) -> bool: return "loot" in text), "a pelt is a wolf's: no jelly leaves one")
 
 
 func test_the_nearest_lead_comes_first() -> void:

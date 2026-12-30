@@ -133,7 +133,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	if drop.get("kind") == "gear":
 		owner.pack.gear.append(drop["gear"])
 		Gains.add_piece(gains, drop["gear"])
-	# Nor the floor's pelts and bread (PIX-515); gear it may leave.
+	# Nor the floor's bread (PIX-515); gear it may leave.
 	elif drop.get("kind") == "stack" and not of_ash:
 		owner.pack.add_item(drop["itemId"])
 		Gains.add_item(gains, drop["itemId"])

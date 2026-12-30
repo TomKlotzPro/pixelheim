@@ -152,11 +152,16 @@ static func poured(kills: int) -> int:
 
 
 ## A kind's numbers where it was met: a floor's slime as strong as the floor
-## made it; its XP what a kill pays this hero now (PIX-494).
+## made it; its XP what a kill pays this hero now (PIX-494). Where no pack of
+## a kind roams, those of the one with a name that was met (Rimefang).
 static func numbers_of(kind: String) -> Dictionary:
 	var monster := Bestiary.monster(kind)
 	var own := int(monster["level"])
 	var level := maxi(own, int(GameState.progression.met.get(kind, 0)))
+	for named in Hunts.all():
+		if named["monsterId"] == kind and int(named["level"]) == level and Bestiary.home_of(kind).is_empty():
+			var foe := Hunts.fighter(named["id"])
+			return {"level": level, "health": foe["maxHp"], "damage": foe["attack"], "defence": foe["defense"], "xp": Bestiary.xp_for(foe, GameState.hero.level)}
 	var seen := Bestiary.lifted(monster, level - own) if level > own else monster
 	return {
 		"level": level, "health": roundi(float(seen["maxHp"]) * Bestiary.health_scale(level)), "damage": int(seen["attack"]),

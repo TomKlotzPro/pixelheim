@@ -202,7 +202,11 @@ func _show_row(list: Control, index: int) -> void:
 	line.gui_input.connect(_on_row_click.bind(index))
 	list.add_child(line)
 	var ink := UiStyle.LAMP if chosen else UiStyle.INK
-	word(line, m["alone" if row.has("act") else "label"], Text.t(String(row["label"])), ink, chosen)
+	var label: Dictionary = m["alone" if row.has("act") else "label"]
+	if _slides(row):  # Its name keeps clear of its line.
+		var box: Array = label["box"]
+		label = label.merged({"box": [box[0], box[1], m["line"][0] - box[0] - 3.0, box[3]]}, true)
+	word(line, label, Text.t(String(row["label"])), ink, chosen).name = "label"
 	var value := Text.t(String(row["value"]))
 	if _slides(row):
 		var piece: Dictionary = Book.doc("ledger/ledger")["pieces"]

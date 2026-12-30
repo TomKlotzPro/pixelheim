@@ -109,7 +109,7 @@ func test_drops_match_the_web() -> void:
 	var gear := Bestiary.roll_drop(7, "elite", _dice([0.1, 0.2, 0.5, 0.05, 0.9]))
 	assert_eq(gear["kind"], "gear")
 	assert_eq([gear["gear"]["itemId"], gear["gear"]["rarity"], gear["gear"]["bonus"]], ["iron_armor", "epic", 5])
-	assert_eq(Bestiary.roll_drop(1, "normal", _dice([0.1, 0.9, 0.3])), {"kind": "stack", "itemId": "apple"})
+	assert_eq(Bestiary.roll_drop(1, "normal", _dice([0.1, 0.9, 0.5])), {"kind": "stack", "itemId": "apple"})
 	assert_eq(Bestiary.roll_drop(1, "normal", _dice([0.3])), {}, "no drop")
 
 
@@ -144,7 +144,7 @@ func test_a_kill_pays_xp_and_gold_and_clears_the_spawn() -> void:
 
 func test_foraging_and_drops_land_in_the_pack() -> void:
 	# drop: chance yes, stack, apple; forage: yes, double yes
-	state.roll = _dice([0.1, 0.9, 0.3, 0.1, 0.1])
+	state.roll = _dice([0.1, 0.9, 0.5, 0.1, 0.1])
 	var won: Dictionary = state.spoils.defeat_monster(Bestiary.wild(Bestiary.spawn("slime")), "forest", "", 1)
 	assert_eq(state.pack.items["apple"], 1)
 	assert_eq(state.pack.items["forest_herb"], 2)
