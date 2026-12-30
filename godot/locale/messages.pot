@@ -3193,6 +3193,10 @@ msgid "Ask First"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Ask around afterwards: those who won their quarrel have a word to say about it, and those who lost it have two"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Ask by Name"
 msgstr ""
 
@@ -6621,6 +6625,10 @@ msgid "Once the story is over, the last night of every Reach year is Lantern Nig
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Once you wear the crown, your mornings are taken: somebody waits on the red carpet with a quarrel to settle. Sit on the throne, press E, listen, and decide"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Once your whole skill tree is learned, spare skill points buy ranks beyond it in Stats: more skill power, health back from every blow, and more health, each capped"
 msgstr ""
 
@@ -8421,6 +8429,10 @@ msgid "The Courier's Hill"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Court"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Crowning"
 msgstr ""
 
@@ -9781,6 +9793,10 @@ msgid "The three renderers now share one camera, one day/night clock and one int
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The throne no longer gets you up when you sit down with the Up key still held, and nobody can stand hidden behind it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The title is Pixelheim itself: the town's square at the golden hour behind the name, evening falling while the menu is up, a slow camera along the street to the river"
 msgstr ""
 
@@ -10486,6 +10502,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What the Depths Keep"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What you decide shows, in your hall or out in the village, and stays there. A new guard may have feathers"
 msgstr ""
 
 #: assets/data/changelog.json

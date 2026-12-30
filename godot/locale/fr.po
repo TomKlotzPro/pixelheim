@@ -3193,6 +3193,10 @@ msgid "Ask First"
 msgstr "Demander d'abord"
 
 #: assets/data/changelog.json
+msgid "Ask around afterwards: those who won their quarrel have a word to say about it, and those who lost it have two"
+msgstr "Faites un tour ensuite : ceux qui ont eu gain de cause ont un mot à en dire, et ceux qui ont perdu en ont deux"
+
+#: assets/data/changelog.json
 msgid "Ask by Name"
 msgstr "Demander par son nom"
 
@@ -6621,6 +6625,10 @@ msgid "Once the story is over, the last night of every Reach year is Lantern Nig
 msgstr "Une fois l'histoire finie, la dernière nuit de chaque année de la Marche est la Nuit des Lanternes : le village fait la fête, les lampes attendent dans le noir, et Fafnyr traverse les étoiles pour les allumer une à une (Échap pour passer ; avec « Réduire les animations », elles s'allument toutes d'un coup)"
 
 #: assets/data/changelog.json
+msgid "Once you wear the crown, your mornings are taken: somebody waits on the red carpet with a quarrel to settle. Sit on the throne, press E, listen, and decide"
+msgstr "Une fois la couronne sur la tête, vos matinées sont prises : quelqu'un attend sur le tapis rouge avec une querelle à régler. Asseyez-vous sur le trône, appuyez sur E, écoutez, et tranchez"
+
+#: assets/data/changelog.json
 msgid "Once your whole skill tree is learned, spare skill points buy ranks beyond it in Stats: more skill power, health back from every blow, and more health, each capped"
 msgstr "Une fois tout l'arbre de compétences appris, les points restants achètent des rangs au-delà, dans Stats : plus de puissance, de la santé rendue à chaque coup et plus de santé, chacun plafonné"
 
@@ -8421,6 +8429,10 @@ msgid "The Courier's Hill"
 msgstr "La colline du courrier"
 
 #: assets/data/changelog.json
+msgid "The Court"
+msgstr "La cour"
+
+#: assets/data/changelog.json
 msgid "The Crowning"
 msgstr "Le couronnement"
 
@@ -9781,6 +9793,10 @@ msgid "The three renderers now share one camera, one day/night clock and one int
 msgstr "Les trois moteurs de rendu partagent désormais une caméra, une horloge jour/nuit et une règle d'invite d'interaction - l'invite du rendu classique avait discrètement dérivé ; elle s'accorde de nouveau avec les autres"
 
 #: assets/data/changelog.json
+msgid "The throne no longer gets you up when you sit down with the Up key still held, and nobody can stand hidden behind it"
+msgstr "Le trône ne vous relève plus quand vous vous asseyez en gardant la touche Haut enfoncée, et personne ne peut plus se cacher derrière"
+
+#: assets/data/changelog.json
 msgid "The title is Pixelheim itself: the town's square at the golden hour behind the name, evening falling while the menu is up, a slow camera along the street to the river"
 msgstr "Le titre, c'est Pixelheim lui-même : la place de la ville à l'heure dorée derrière le nom, le soir qui tombe pendant que le menu est ouvert, une caméra lente le long de la rue jusqu'à la rivière"
 
@@ -10487,6 +10503,10 @@ msgstr "Ce qui pousse au sol change de place d'un jour à l'autre : chaque mat
 #: assets/data/changelog.json
 msgid "What the Depths Keep"
 msgstr "Ce que gardent les profondeurs"
+
+#: assets/data/changelog.json
+msgid "What you decide shows, in your hall or out in the village, and stays there. A new guard may have feathers"
+msgstr "Ce que vous décidez se voit, dans votre grande salle ou dehors dans le village, et y reste. Il se peut qu'un nouveau garde ait des plumes"
 
 #: assets/data/changelog.json
 msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"

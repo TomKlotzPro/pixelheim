@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.516.0",
+      "date": "2026-12-30",
+      "codename": "The Court",
+      "notes": [
+        "Once you wear the crown, your mornings are taken: somebody waits on the red carpet with a quarrel to settle. Sit on the throne, press E, listen, and decide",
+        "What you decide shows, in your hall or out in the village, and stays there. A new guard may have feathers",
+        "Ask around afterwards: those who won their quarrel have a word to say about it, and those who lost it have two",
+        "The throne no longer gets you up when you sit down with the Up key still held, and nobody can stand hidden behind it"
+      ]
+    },
+    {
       "version": "0.515.0",
       "date": "2026-12-30",
       "codename": "The Crowning",
