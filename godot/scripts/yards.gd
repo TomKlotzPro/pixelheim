@@ -321,6 +321,13 @@ const COUNTRY := [
 	{"art": "standard_crown", "cell": Vector2i(35, 26), "paved": true},
 	{"art": "standard_crown", "cell": Vector2i(44, 26), "paved": true},
 ]
+## Before the school (School): its slate, its bell, and the hopscotch chalked
+## from its step.
+const SCHOOL := [
+	{"art": "hopscotch", "cell": Vector2i(15, 27), "flat": true, "paved": true},
+	{"art": "school_slate", "cell": Vector2i(12, 26), "paved": true},
+	{"art": "tag_bell", "cell": Vector2i(18, 26), "paved": true},
+]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
@@ -348,6 +355,8 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 		out.append_array(GARDENS)
 	if "country" in wishes:
 		out.append_array(COUNTRY)
+	if "school" in wishes:
+		out.append_array(SCHOOL)
 	return out
 
 

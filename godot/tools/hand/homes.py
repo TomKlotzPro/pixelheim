@@ -187,9 +187,9 @@ BOOT = {7: ['ww..', 'aab.', 'aab.', 'aab.', 'aabb', 'aaab', 'cccc'], 6: ['ww..',
 BROOD = ('red', 'blue', 'thatch', 'leaf', 'petal')  # one colour a child, on the boots and on the bed
 
 
-def boots(c, x, y):
+def boots(c, x, y, sizes=(7, 6, 5, 4, 3)):
     """The family's boots, from the biggest to the last, `y` the row they stand on."""
-    for h, cloth in zip((7, 6, 5, 4, 3), BROOD):
+    for h, cloth in zip(sizes, tuple(BROOD) * 2):
         for _ in range(2):
             c.map(x, y - h + 1, BOOT[h], {'w': C(cloth, 3), 'a': C('timber', 3), 'b': C('timber', 1), 'c': C('timber', 0)})
             x += len(BOOT[h][0]) - (_ == 0)

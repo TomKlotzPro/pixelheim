@@ -1485,6 +1485,43 @@ def tag_bell():
     return done(c, x + 5, hangs=[x + 6, 15, 11, 18], hook=[x + 11, 15])
 
 
+def hopscotch():
+    """Chalked from the school's step to the lane, and played on since; the pebble is on its last square but one."""
+    c, yy, xx = canvas(26, 44)
+    chalk = C('plaster', 4)
+    for x, y in ((8, 3), (3, 11), (13, 11), (8, 19), (3, 27), (13, 27), (8, 35)):
+        c.rect(x, y, x + 9, y, chalk); c.rect(x, y + 7, x + 9, y + 7, chalk); c.rect(x, y, x, y + 7, chalk); c.rect(x + 9, y, x + 9, y + 7, chalk)
+    for x, y in ((11, 3), (17, 6), (3, 14), (9, 18), (22, 13), (16, 26), (4, 34), (12, 42), (8, 38), (20, 34)):   # rubbed out by a heel
+        c.c[y, x] = -1; c.a[y, x] = False
+    lay(c, lambda n: n.map(16, 14, ['ab', 'bc'], {'a': C(S, 5), 'b': C(S, 3), 'c': C(S, 2)}))
+    return done(c, 12.5)
+
+
+LESSON = '''
+................
+..www...........
+..www....www....
+...w....wWWWw...
+.wwwww.wWWWWWw..
+...w..wwWWWWWWw.
+...w....wWWWWWw.
+..w.w....wwwww..
+.w...w..........'''.split()
+
+
+def school_slate():
+    """The school's slate out in the lane: this morning's subject has a very big bag."""
+    c, yy, xx = canvas(34, 40)
+    g = 34
+    post(c, 5, 6, g, (4, 2, 1), T); post(c, 25, 6, g, (3, 2, 1), T)
+    level(c, 4, 25, 28, 27, 4, 5)
+    lay(c, lambda n: (n.rect(6, 8, 26, 24, C(T, 3)), n.rect(6, 8, 26, 8, C(T, 5)), n.rect(8, 10, 24, 22, C('slate', 0)), n.rect(8, 10, 24, 10, C('ink', 0)),
+                      n.map(8, 12, LESSON, {'w': C('plaster', 5), 'W': C('plaster', 3)})))
+    c.rect(9, 24, 11, 24, C('plaster', 5)); c.rect(20, 24, 21, 24, C('petal', 2))   # two ends of chalk
+    ink(c)
+    return done(c, 16.5)
+
+
 def dye_tubs():
     """Woad and madder, and a skein of each let drip; the grass by them will be two colours for years."""
     c, yy, xx = canvas(46, 40)
@@ -1587,7 +1624,7 @@ def pieces():
         p['fence_%d' % n], p['fence_%d_snow' % n] = fence(n), fence(n, True)
     for kind in ('rail', 'given'):
         p['fence_5_' + kind], p['fence_5_%s_snow' % kind] = fence(5, False, kind), fence(5, True, kind)
-    p.update(tag_bell=tag_bell(), dye_tubs=dye_tubs(), sundial=sundial(), bird_table=bird_table(), window_box_cat=window_box_cat())
+    p.update(tag_bell=tag_bell(), hopscotch=hopscotch(), school_slate=school_slate(), dye_tubs=dye_tubs(), sundial=sundial(), bird_table=bird_table(), window_box_cat=window_box_cat())
     p.update(planter=planter(), planter_2=planter(2), planter_3=planter(3))
     for n in (1, 2, 3):
         p['washing_%d' % n], p['pot_%d' % n], p['grave_%d' % n] = washing(n), pot(n), grave(n)

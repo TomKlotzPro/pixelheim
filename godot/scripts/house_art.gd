@@ -37,9 +37,10 @@ const STANDS := {
 	"frostgate": {Vector2i(27, 6): "observatory", Vector2i(10, 38): "frost_house", Vector2i(17, 38): "frost_hut"},
 	"mountain_road": {Vector2i(17, 5): "morvax_forge"},
 }
-## The hero's own house from the street, by its size (Town.house_tier, 0 while
-## it is for sale).
-const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_manor"]
+## The house on the hero's plot from the street, by the size of their own
+## (Town.house_tier, 0 while it is for sale): once it is the castle, up the
+## hill, the village's school (School).
+const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_school"]
 ## What stands in for a picture of the east bank until it is drawn.
 const STAND_INS := {
 	"castle_great": "home_castle", "castle_ruin": "keep", "guildhall": "salt_big", "playhouse": "salt_long", "counting_house": "grey_house",

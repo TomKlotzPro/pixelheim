@@ -296,7 +296,8 @@ func keep_hours(arriving := false) -> void:
 		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
-		var evening := Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps)
+		var lesson := School.lesson(id, GameState.settlement, minute) if map.id == "town" and not night and not gathering else {}
+		var evening: Vector2i = lesson.get("cell", Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
 		var gone := night and evening == Npc.NOWHERE \
 			and (id not in waited or Evenings.out(villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
 		if villager.away != gone and (arriving or (not rig.in_view(villager.position, tile) and (gone or not home_seen))):
@@ -305,7 +306,7 @@ func keep_hours(arriving := false) -> void:
 			continue
 		if evening != Npc.NOWHERE:
 			villager.gather_at = evening
-			villager.rest_face = String(villager.data["evening"]["face"])
+			villager.rest_face = String(lesson.get("face", villager.data.get("evening", {}).get("face", "down")))
 			if villager.cell != evening and (arriving or (not rig.in_view(villager.position, tile) and not rig.in_view(MapView.center(evening), tile))):
 				villager.place_at(evening)
 			continue
