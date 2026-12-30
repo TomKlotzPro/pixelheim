@@ -30,9 +30,10 @@ const SLEEPS_AFTER := 18.0
 const UP_FROM := {"sit": 0.15, "sleep": 0.45}
 const LOOKS := Vector2(1.4, 3.2)
 ## A bed so many cells off is where it goes to sleep; one so near the hero
-## comes to, they have just slept in.
+## comes to, they have just slept in; so far from it they are going.
 const BED_NEAR := 5
 const BED_BESIDE := 2
+const BED_LEFT := 2.5 * MapView.TILE
 const NO_CELL := Vector2i(-1, -1)
 const FADES_S := 0.3
 ## A blow drawn back so long, a pounce sooner; when it lands and how long its
@@ -153,6 +154,9 @@ func wear(at_age: int) -> void:
 	if FigureArt.lit(art) != null:
 		EnemyDrawing.shine_on(sprite, FigureArt.lit(art))
 	gait = Gait.new(sprite, art)
+	# A small one's strides are short: its paws keep up with the ground as fast
+	# as it ever walks, and never slide.
+	gait.quickest = maxf(Gait.MAX_FPS, HURRY / gait.stride)
 	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
 	if _shadow != null:
 		_shadow.queue_free()
@@ -219,7 +223,8 @@ func _physics_process(delta: float) -> void:
 	# A step, not a door or a line of the Reach.
 	if went.length() > 0.1 and went.length() < MapView.TILE:
 		_still_for = 0.0
-		_by_bed = NO_CELL
+		if hero.distance_to(Packs.middle(_by_bed)) > BED_LEFT:
+			_by_bed = NO_CELL
 		_ahead = Vector2.from_angle(rotate_toward(_ahead.angle(), went.angle(), SWINGS * delta))
 	if grows():
 		return
@@ -276,14 +281,15 @@ func _give_way(delta: float) -> void:
 
 
 ## Where it goes beside a hero at `hero`: behind them, on the side it is on
-## already, else the first of the others over open ground, never a way out;
-## the foot of a bed, once they have stood by one.
+## already, or the companion isn't, else the first of the others over open
+## ground, never a way out; the foot of a bed, once they have stood by one.
 func _place(hero: Vector2) -> Vector2:
 	if _by_bed != NO_CELL:
 		return Packs.middle(_by_bed)
 	var back := -_ahead * near
 	var side := _ahead.orthogonal() * near
-	if side.dot(global_position - hero) < 0.0:
+	var his := side.dot(world.companion.global_position - hero) if world.companion != null else 0.0
+	if his > 0.0 or (his == 0.0 and side.dot(global_position - hero) < 0.0):
 		side = -side
 	for spot: Vector2 in [hero + back * BEHIND + side * ASIDE, hero + back * BEHIND - side * ASIDE, hero + back, hero + side, hero - side]:
 		if not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
@@ -295,7 +301,8 @@ func _place(hero: Vector2) -> Vector2:
 func _stand(delta: float) -> void:
 	if not (gait.rest(delta) or not gait.walking):
 		return
-	if world.foes.in_fight(Foes.CALM_S):
+	# Not by the bed they have woken in: the fight they fell in is far off.
+	if _by_bed == NO_CELL and world.foes.in_fight(Foes.CALM_S):
 		_bristle()
 		return
 	_quiet += delta
@@ -315,7 +322,7 @@ func _stand(delta: float) -> void:
 
 
 ## The open cell at the foot of the bed nearest the hero, `within` cells of
-## them, or NO_CELL.
+## them, the one beside it where they stand there themselves, or NO_CELL.
 func _bed_foot(within: int) -> Vector2i:
 	if not RoomArt.is_room(world.map.id):
 		return NO_CELL
@@ -323,11 +330,15 @@ func _bed_foot(within: int) -> Vector2i:
 	var best := NO_CELL
 	for y in range(here.y - within, here.y + within + 1):
 		for x in range(here.x - within, here.x + within + 1):
-			var foot := Vector2i(x, y) + Vector2i.DOWN
-			if world.map.tile_at(Vector2i(x, y)) != "bed" or not world.map.is_walkable(foot) or world.map.portals.has(foot):
+			if world.map.tile_at(Vector2i(x, y)) != "bed":
 				continue
-			if best == NO_CELL or foot.distance_squared_to(here) < best.distance_squared_to(here):
-				best = foot
+			for off: Vector2i in [Vector2i.DOWN, Vector2i(-1, 1), Vector2i.ONE, Vector2i.LEFT, Vector2i.RIGHT]:
+				var foot := Vector2i(x, y) + off
+				if foot == here or not world.map.is_walkable(foot) or world.map.portals.has(foot):
+					continue
+				if best == NO_CELL or foot.distance_squared_to(here) < best.distance_squared_to(here):
+					best = foot
+				break
 	return best
 
 
@@ -363,13 +374,13 @@ func stroke() -> void:
 	_quiet = 0.0
 	_held = GLAD_S
 	play("joy")
-	PetLight.heart(self, Vector2(0, _top() - 9.0))
+	PetLight.heart(self, Vector2(0, _top("joy") - 9.0))
 	Sound.play("skill_docked", true, 1.0, VOICE_DB)
 
 
-## The top of its back as it stands, from its node.
-func _top() -> float:
-	return Ink.crown(sprite.sprite_frames, ["idle_down"], sprite.position)
+## The top of its head as it stands, or at its highest in `act`, from its node.
+func _top(act := "idle") -> float:
+	return Ink.crown(sprite.sprite_frames, [Figures.pick(sprite.sprite_frames, act, "down")], sprite.position)
 
 
 ## Where it is drawn, for the E cap over it.
@@ -428,6 +439,7 @@ func _grown(to: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if grows() and event.is_action_pressed("menu"):
 		_growing.custom_step(SHAKES_S + TURNS_S + LIGHT_GOES_S + GLAD_S)
+		_growing.kill()
 		get_viewport().set_input_as_handled()
 
 
