@@ -21,12 +21,19 @@ extends Screen
 ## where the camera looks, when it isn't `at`, called: who must be there and
 ## where ({id: map pixels}), set: a node laid out in the town for the tour,
 ## play: what happens there before the words, `seconds` long, hail: everybody
-## hops for joy, asks: the answers it waits for, [{label, shows: what changes
+## hops for joy, far: whether the camera stands back to have it whole, the words
+## lower under it, asks: the answers it waits for, [{label, shows: what changes
 ## in the world while it is the one lit, then: the stop that comes of it}],
 ## lit: which of them first}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
+## And under something seen from `far`: the dock is aside.
+const FAR_FOOT := 688.0
+## The camera goes from stop to stop in so long, or longer to one far off: so
+## many of the world's pixels a second.
+const TRAVEL := 0.9
+const PACE := 850.0
 ## What it brings comes a breath after its name.
 const DETAIL_DELAY := 0.35
 ## How high they hop for joy, and how often.
@@ -401,8 +408,12 @@ func _next() -> void:
 		_bring_hero(stop)
 	if stop.has("crowd"):
 		_gather(stop)
-	_tour = world.camera_rig.camera.create_tween()
-	_tour.tween_property(world.camera_rig.camera, "global_position", stop.get("view", stop["at"]), 0.0 if GameState.settings.reduce_motion else 0.9).set_trans(Tween.TRANS_SINE)
+	var camera := world.camera_rig.camera
+	var to: Vector2 = stop.get("view", stop["at"])
+	var takes := 0.0 if GameState.settings.reduce_motion else maxf(TRAVEL, camera.global_position.distance_to(to) / PACE)
+	_tour = camera.create_tween()
+	_tour.tween_property(camera, "global_position", to, takes).set_trans(Tween.TRANS_SINE)
+	_tour.parallel().tween_property(camera, "zoom", world.camera_rig.far() if stop.get("far", false) else world.camera_rig.near(), takes).set_trans(Tween.TRANS_SINE)
 	if redraws:
 		_tour.tween_callback(_come_to_rest.bind(_index))
 		return
@@ -425,7 +436,7 @@ func _play(stop: Dictionary) -> void:
 	var rise: RebuildRise = _rises.get(_index)
 	if rise != null:
 		_tour.tween_callback(rise.play)
-		_tour.tween_interval(RebuildRise.seconds())
+		_tour.tween_interval(RebuildRise.seconds(rise.castle()))
 	if stop.has("play"):
 		_tour.tween_callback(stop["play"])
 		_tour.tween_interval(stop["seconds"] if not GameState.settings.reduce_motion else 0.0)
@@ -469,7 +480,8 @@ func _show(label: Label, text: String) -> void:
 ## Standing on the dock's top edge however many lines they take: what it
 ## brings at the foot, its name over it.
 func _lay_out() -> void:
-	var foot := CAPTION_FOOT
+	var lowest := FAR_FOOT if stops[_index].get("far", false) else CAPTION_FOOT
+	var foot := lowest
 	if detail.text != "":
 		detail.position.y = foot - detail.get_minimum_size().y
 		foot = detail.position.y - 4
@@ -477,7 +489,7 @@ func _lay_out() -> void:
 	# The note as wide as the longer line, the lines' own width.
 	var wide := minf(maxf(Layout.words_width(caption), Layout.words_width(detail)), caption.size.x)
 	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
-	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, CAPTION_FOOT + 20 - note.position.y)
+	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, lowest + 20 - note.position.y)
 	note.visible = caption.text != ""
 
 

@@ -372,9 +372,9 @@
       "name": "Castle",
       "cost": 30000,
       "standing": 4,
-      "offer": "A great hall round the old house: pillars, stained glass, a throne. The whole village builds it, and all you have moves in.",
+      "offer": "The old king's ruin on the hill, whole again: towers, stained glass, a throne. The whole village builds it, and all you have moves in.",
       "line": "Your castle.",
-      "detail": "They built it round the old house. The door is the same: it knows you. Sleep here tonight: the village is up to something."
+      "detail": "They carried your old door up the hill. It knows you. Sleep here tonight: the village is up to something."
     }
   ],
   "homeImprovements": [
