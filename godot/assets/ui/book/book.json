@@ -13,189 +13,461 @@
    206,
    9
   ],
+  "tree/warrior/juggernaut/pencil.png": [
+   10,
+   8
+  ],
+  "tree/warrior/juggernaut/painted.png": [
+   10,
+   8
+  ],
+  "tree/warrior/juggernaut/owner.png": [
+   10,
+   8
+  ],
+  "tree/warrior/warlord/pencil.png": [
+   10,
+   8
+  ],
+  "tree/warrior/warlord/painted.png": [
+   10,
+   8
+  ],
+  "tree/warrior/warlord/owner.png": [
+   10,
+   8
+  ],
   "tree/warrior/pencil.png": [
    10,
-   2
-  ],
-  "tree/warrior/painted.png": [
-   10,
-   2
-  ],
-  "tree/warrior/owner.png": [
-   10,
-   2
+   9
   ],
   "tree/warrior/animal.png": [
    182,
    191
   ],
+  "tree/mage/pyromancer/pencil.png": [
+   10,
+   8
+  ],
+  "tree/mage/pyromancer/painted.png": [
+   10,
+   8
+  ],
+  "tree/mage/pyromancer/owner.png": [
+   10,
+   8
+  ],
+  "tree/mage/stormcaller/pencil.png": [
+   10,
+   8
+  ],
+  "tree/mage/stormcaller/painted.png": [
+   10,
+   8
+  ],
+  "tree/mage/stormcaller/owner.png": [
+   10,
+   8
+  ],
+  "tree/mage/cryomancer/pencil.png": [
+   10,
+   8
+  ],
+  "tree/mage/cryomancer/painted.png": [
+   10,
+   8
+  ],
+  "tree/mage/cryomancer/owner.png": [
+   10,
+   8
+  ],
+  "tree/mage/druid/pencil.png": [
+   10,
+   8
+  ],
+  "tree/mage/druid/painted.png": [
+   10,
+   8
+  ],
+  "tree/mage/druid/owner.png": [
+   10,
+   8
+  ],
   "tree/mage/pencil.png": [
    10,
-   2
-  ],
-  "tree/mage/painted.png": [
-   10,
-   2
-  ],
-  "tree/mage/owner.png": [
-   10,
-   2
+   9
   ],
   "tree/mage/animal.png": [
    185,
    187
   ],
+  "tree/rogue/assassin/pencil.png": [
+   10,
+   11
+  ],
+  "tree/rogue/assassin/painted.png": [
+   10,
+   11
+  ],
+  "tree/rogue/assassin/owner.png": [
+   10,
+   11
+  ],
+  "tree/rogue/trickster/pencil.png": [
+   10,
+   11
+  ],
+  "tree/rogue/trickster/painted.png": [
+   10,
+   11
+  ],
+  "tree/rogue/trickster/owner.png": [
+   10,
+   11
+  ],
   "tree/rogue/pencil.png": [
    10,
-   5
-  ],
-  "tree/rogue/painted.png": [
-   10,
-   5
-  ],
-  "tree/rogue/owner.png": [
-   10,
-   5
+   11
   ],
   "tree/rogue/animal.png": [
    184,
    189
   ],
+  "tree/cleric/templar/pencil.png": [
+   10,
+   8
+  ],
+  "tree/cleric/templar/painted.png": [
+   10,
+   8
+  ],
+  "tree/cleric/templar/owner.png": [
+   10,
+   8
+  ],
+  "tree/cleric/oracle/pencil.png": [
+   10,
+   8
+  ],
+  "tree/cleric/oracle/painted.png": [
+   10,
+   8
+  ],
+  "tree/cleric/oracle/owner.png": [
+   10,
+   8
+  ],
   "tree/cleric/pencil.png": [
    10,
-   2
-  ],
-  "tree/cleric/painted.png": [
-   10,
-   2
-  ],
-  "tree/cleric/owner.png": [
-   10,
-   2
+   9
   ],
   "tree/cleric/animal.png": [
    185,
    193
   ],
+  "tree/ranger/deadeye/pencil.png": [
+   10,
+   10
+  ],
+  "tree/ranger/deadeye/painted.png": [
+   10,
+   10
+  ],
+  "tree/ranger/deadeye/owner.png": [
+   10,
+   10
+  ],
+  "tree/ranger/beastmaster/pencil.png": [
+   10,
+   10
+  ],
+  "tree/ranger/beastmaster/painted.png": [
+   10,
+   10
+  ],
+  "tree/ranger/beastmaster/owner.png": [
+   10,
+   10
+  ],
   "tree/ranger/pencil.png": [
    10,
-   4
-  ],
-  "tree/ranger/painted.png": [
-   10,
-   4
-  ],
-  "tree/ranger/owner.png": [
-   10,
-   4
+   11
   ],
   "tree/ranger/animal.png": [
    184,
    190
   ],
+  "tree/paladin/justicar/pencil.png": [
+   10,
+   8
+  ],
+  "tree/paladin/justicar/painted.png": [
+   10,
+   8
+  ],
+  "tree/paladin/justicar/owner.png": [
+   10,
+   8
+  ],
+  "tree/paladin/guardian/pencil.png": [
+   10,
+   8
+  ],
+  "tree/paladin/guardian/painted.png": [
+   10,
+   8
+  ],
+  "tree/paladin/guardian/owner.png": [
+   10,
+   8
+  ],
   "tree/paladin/pencil.png": [
    10,
-   2
-  ],
-  "tree/paladin/painted.png": [
-   10,
-   2
-  ],
-  "tree/paladin/owner.png": [
-   10,
-   2
+   9
   ],
   "tree/paladin/animal.png": [
    185,
    191
   ],
+  "tree/necromancer/plaguelord/pencil.png": [
+   10,
+   10
+  ],
+  "tree/necromancer/plaguelord/painted.png": [
+   10,
+   10
+  ],
+  "tree/necromancer/plaguelord/owner.png": [
+   10,
+   10
+  ],
+  "tree/necromancer/bonelord/pencil.png": [
+   10,
+   10
+  ],
+  "tree/necromancer/bonelord/painted.png": [
+   10,
+   10
+  ],
+  "tree/necromancer/bonelord/owner.png": [
+   10,
+   10
+  ],
   "tree/necromancer/pencil.png": [
    10,
-   7
-  ],
-  "tree/necromancer/painted.png": [
-   10,
-   7
-  ],
-  "tree/necromancer/owner.png": [
-   10,
-   7
+   11
   ],
   "tree/necromancer/animal.png": [
    184,
    191
   ],
-  "mountain.png": [
+  "climb/2/sky.png": [
    281,
    18
   ],
-  "dragon.png": [
-   374,
+  "climb/2/summit_a.png": [
+   294,
    45
   ],
-  "way_0_1a_pencil.png": [
+  "climb/2/summit_a_pencil.png": [
+   294,
+   45
+  ],
+  "climb/2/way_1a_pencil.png": [
    316,
    100
   ],
-  "way_0_1a_ink.png": [
+  "climb/2/way_1a_ink.png": [
    315,
    99
   ],
-  "way_0_1b_pencil.png": [
-   337,
-   101
-  ],
-  "way_0_1b_ink.png": [
-   336,
-   100
-  ],
-  "way_1a_2a_pencil.png": [
+  "climb/2/way_2a_pencil.png": [
    310,
    80
   ],
-  "way_1a_2a_ink.png": [
+  "climb/2/way_2a_ink.png": [
    309,
    76
   ],
-  "way_1a_2b_pencil.png": [
-   319,
-   75
+  "climb/2/way_3a_pencil.png": [
+   317,
+   45
   ],
-  "way_1a_2b_ink.png": [
+  "climb/2/way_3a_ink.png": [
+   316,
+   44
+  ],
+  "climb/2/summit_b.png": [
+   317,
+   35
+  ],
+  "climb/2/summit_b_pencil.png": [
    318,
-   74
+   35
   ],
-  "way_1b_2a_pencil.png": [
-   323,
-   75
+  "climb/2/way_1b_pencil.png": [
+   337,
+   101
   ],
-  "way_1b_2a_ink.png": [
-   322,
-   74
+  "climb/2/way_1b_ink.png": [
+   336,
+   100
   ],
-  "way_1b_2b_pencil.png": [
+  "climb/2/way_2b_pencil.png": [
    358,
    80
   ],
-  "way_1b_2b_ink.png": [
+  "climb/2/way_2b_ink.png": [
    356,
    76
   ],
-  "way_2a_3a_pencil.png": [
-   317,
-   52
+  "climb/2/way_3b_pencil.png": [
+   346,
+   38
   ],
-  "way_2a_3a_ink.png": [
-   316,
+  "climb/2/way_3b_ink.png": [
+   345,
+   35
+  ],
+  "climb/2/dragon.png": [
+   374,
+   45
+  ],
+  "climb/4/sky.png": [
+   256,
+   20
+  ],
+  "climb/4/summit_a.png": [
+   261,
+   25
+  ],
+  "climb/4/summit_a_pencil.png": [
+   261,
+   25
+  ],
+  "climb/4/way_1a_pencil.png": [
+   287,
+   103
+  ],
+  "climb/4/way_1a_ink.png": [
+   285,
+   100
+  ],
+  "climb/4/way_2a_pencil.png": [
+   278,
+   82
+  ],
+  "climb/4/way_2a_ink.png": [
+   277,
+   78
+  ],
+  "climb/4/way_3a_pencil.png": [
+   281,
+   51
+  ],
+  "climb/4/way_3a_ink.png": [
+   280,
    50
   ],
-  "way_2b_3b_pencil.png": [
-   346,
-   46
+  "climb/4/summit_b.png": [
+   295,
+   28
   ],
-  "way_2b_3b_ink.png": [
-   345,
-   42
+  "climb/4/summit_b_pencil.png": [
+   296,
+   28
+  ],
+  "climb/4/way_1b_pencil.png": [
+   321,
+   102
+  ],
+  "climb/4/way_1b_ink.png": [
+   320,
+   101
+  ],
+  "climb/4/way_2b_pencil.png": [
+   321,
+   83
+  ],
+  "climb/4/way_2b_ink.png": [
+   320,
+   79
+  ],
+  "climb/4/way_3b_pencil.png": [
+   317,
+   40
+  ],
+  "climb/4/way_3b_ink.png": [
+   316,
+   38
+  ],
+  "climb/4/summit_c.png": [
+   330,
+   32
+  ],
+  "climb/4/summit_c_pencil.png": [
+   330,
+   32
+  ],
+  "climb/4/way_1c_pencil.png": [
+   338,
+   102
+  ],
+  "climb/4/way_1c_ink.png": [
+   337,
+   101
+  ],
+  "climb/4/way_2c_pencil.png": [
+   347,
+   80
+  ],
+  "climb/4/way_2c_ink.png": [
+   346,
+   77
+  ],
+  "climb/4/way_3c_pencil.png": [
+   350,
+   44
+  ],
+  "climb/4/way_3c_ink.png": [
+   349,
+   40
+  ],
+  "climb/4/summit_d.png": [
+   362,
+   35
+  ],
+  "climb/4/summit_d_pencil.png": [
+   362,
+   35
+  ],
+  "climb/4/way_1d_pencil.png": [
+   339,
+   103
+  ],
+  "climb/4/way_1d_ink.png": [
+   338,
+   100
+  ],
+  "climb/4/way_2d_pencil.png": [
+   393,
+   83
+  ],
+  "climb/4/way_2d_ink.png": [
+   392,
+   80
+  ],
+  "climb/4/way_3d_pencil.png": [
+   390,
+   57
+  ],
+  "climb/4/way_3d_ink.png": [
+   389,
+   56
+  ],
+  "climb/4/dragon.png": [
+   250,
+   26
   ],
   "card.png": [
    262,
@@ -291,13 +563,89 @@
   ]
  },
  "stamps": {
+  "tree/warrior/juggernaut/wreath.png": [
+   24,
+   14
+  ],
+  "tree/warrior/warlord/wreath.png": [
+   24,
+   14
+  ],
+  "tree/mage/pyromancer/wreath.png": [
+   23,
+   14
+  ],
+  "tree/mage/stormcaller/wreath.png": [
+   24,
+   14
+  ],
+  "tree/mage/cryomancer/wreath.png": [
+   23,
+   13
+  ],
+  "tree/mage/druid/wreath.png": [
+   23,
+   14
+  ],
+  "tree/rogue/assassin/wreath.png": [
+   23,
+   14
+  ],
+  "tree/rogue/trickster/wreath.png": [
+   23,
+   14
+  ],
+  "tree/cleric/templar/wreath.png": [
+   23,
+   14
+  ],
+  "tree/cleric/oracle/wreath.png": [
+   23,
+   14
+  ],
+  "tree/ranger/deadeye/wreath.png": [
+   23,
+   13
+  ],
+  "tree/ranger/beastmaster/wreath.png": [
+   23,
+   13
+  ],
+  "tree/paladin/justicar/wreath.png": [
+   24,
+   14
+  ],
+  "tree/paladin/guardian/wreath.png": [
+   24,
+   14
+  ],
+  "tree/necromancer/plaguelord/wreath.png": [
+   23,
+   14
+  ],
+  "tree/necromancer/bonelord/wreath.png": [
+   23,
+   14
+  ],
   "medallion_known_0.png": [
    12,
    12
   ],
+  "bowl_known.png": [
+   8,
+   8
+  ],
   "medallion_passive_0.png": [
    11,
    11
+  ],
+  "bowl_passive.png": [
+   8,
+   8
+  ],
+  "bowl_ready.png": [
+   9,
+   0
   ],
   "medallion_ready_0.png": [
    13,
@@ -403,16 +751,8 @@
    5,
    13
   ],
-  "stain_0.png": [
-   22,
-   21
-  ],
-  "stain_1.png": [
+  "stain.png": [
    25,
-   22
-  ],
-  "stain_2.png": [
-   22,
    22
   ],
   "wreath.png": [
@@ -871,92 +1211,346 @@
     "align": "center"
    }
   },
-  "camps": {
-   "1,a": [
-    314,
-    97
-   ],
-   "1,b": [
-    358,
-    97
-   ],
-   "2,a": [
-    318,
-    72
-   ],
-   "2,b": [
-    355,
-    71
-   ],
-   "3,a": [
-    318,
-    39
-   ],
-   "3,b": [
-    348,
-    31
-   ]
-  },
-  "camp_names": {
-   "1,a": {
-    "box": [
-     262,
-     87,
-     35,
-     19
-    ],
-    "align": "right"
+  "climbs": {
+   "2": {
+    "camps": {
+     "1,a": [
+      314,
+      97
+     ],
+     "1,b": [
+      358,
+      97
+     ],
+     "2,a": [
+      318,
+      72
+     ],
+     "2,b": [
+      355,
+      71
+     ],
+     "3,a": [
+      318,
+      39
+     ],
+     "3,b": [
+      348,
+      31
+     ]
+    },
+    "names": {
+     "1,a": {
+      "box": [
+       262,
+       87,
+       35,
+       19
+      ],
+      "align": "right"
+     },
+     "1,b": {
+      "box": [
+       377,
+       87,
+       35,
+       19
+      ],
+      "align": "left"
+     },
+     "2,a": {
+      "box": [
+       262,
+       62,
+       43,
+       19
+      ],
+      "align": "right"
+     },
+     "2,b": {
+      "box": [
+       370,
+       61,
+       42,
+       19
+      ],
+      "align": "left"
+     },
+     "3,a": {
+      "box": [
+       262,
+       29,
+       43,
+       19
+      ],
+      "align": "right"
+     },
+     "3,b": {
+      "box": [
+       363,
+       21,
+       49,
+       19
+      ],
+      "align": "left"
+     }
+    },
+    "start": [
+     335,
+     114
+    ]
    },
-   "1,b": {
-    "box": [
-     377,
-     87,
-     35,
-     19
+   "4": {
+    "camps": {
+     "1,a": [
+      284,
+      98
+     ],
+     "1,b": [
+      319,
+      98
+     ],
+     "1,c": [
+      355,
+      98
+     ],
+     "1,d": [
+      391,
+      98
+     ],
+     "2,a": [
+      281,
+      73
+     ],
+     "2,b": [
+      321,
+      74
+     ],
+     "2,c": [
+      351,
+      72
+     ],
+     "2,d": [
+      393,
+      76
+     ],
+     "3,a": [
+      283,
+      46
+     ],
+     "3,b": [
+      318,
+      33
+     ],
+     "3,c": [
+      354,
+      35
+     ],
+     "3,d": [
+      398,
+      53
+     ]
+    },
+    "names": {
+     "1,a": {
+      "box": [
+       301,
+       88,
+       48,
+       19
+      ],
+      "align": "left"
+     },
+     "1,b": {
+      "box": [
+       336,
+       88,
+       48,
+       19
+      ],
+      "align": "left"
+     },
+     "1,c": {
+      "box": [
+       291,
+       88,
+       48,
+       19
+      ],
+      "align": "right"
+     },
+     "1,d": {
+      "box": [
+       327,
+       88,
+       48,
+       19
+      ],
+      "align": "right"
+     },
+     "2,a": {
+      "box": [
+       298,
+       63,
+       48,
+       19
+      ],
+      "align": "left"
+     },
+     "2,b": {
+      "box": [
+       338,
+       64,
+       48,
+       19
+      ],
+      "align": "left"
+     },
+     "2,c": {
+      "box": [
+       287,
+       62,
+       48,
+       19
+      ],
+      "align": "right"
+     },
+     "2,d": {
+      "box": [
+       329,
+       66,
+       48,
+       19
+      ],
+      "align": "right"
+     },
+     "3,a": {
+      "box": [
+       300,
+       36,
+       48,
+       19
+      ],
+      "align": "left"
+     },
+     "3,b": {
+      "box": [
+       335,
+       23,
+       48,
+       19
+      ],
+      "align": "left"
+     },
+     "3,c": {
+      "box": [
+       290,
+       25,
+       48,
+       19
+      ],
+      "align": "right"
+     },
+     "3,d": {
+      "box": [
+       334,
+       43,
+       48,
+       19
+      ],
+      "align": "right"
+     }
+    },
+    "start": [
+     337,
+     113
     ],
-    "align": "left"
-   },
-   "2,a": {
-    "box": [
-     262,
-     62,
-     43,
-     19
-    ],
-    "align": "right"
-   },
-   "2,b": {
-    "box": [
-     370,
-     61,
-     42,
-     19
-    ],
-    "align": "left"
-   },
-   "3,a": {
-    "box": [
-     262,
-     29,
-     43,
-     19
-    ],
-    "align": "right"
-   },
-   "3,b": {
-    "box": [
-     363,
-     21,
-     49,
-     19
-    ],
-    "align": "left"
+    "feet": {
+     "a": [
+      284,
+      121
+     ],
+     "b": [
+      319,
+      121
+     ],
+     "c": [
+      355,
+      121
+     ],
+     "d": [
+      391,
+      121
+     ]
+    }
    }
   },
-  "start": [
-   335,
-   114
-  ],
+  "tints": {
+   "pyromancer": [
+    "a8401f",
+    "a8661c"
+   ],
+   "stormcaller": [
+    "5c4694",
+    "94701e"
+   ],
+   "cryomancer": [
+    "2f6c8a",
+    "5276a8"
+   ],
+   "druid": [
+    "3f6e34",
+    "75682a"
+   ],
+   "juggernaut": [
+    "4f6878",
+    "8a6230"
+   ],
+   "warlord": [
+    "9a2f28",
+    "a06a22"
+   ],
+   "assassin": [
+    "7a2844",
+    "5a6a26"
+   ],
+   "trickster": [
+    "2c7076",
+    "a0742a"
+   ],
+   "templar": [
+    "a87c2c",
+    "a25a38"
+   ],
+   "oracle": [
+    "5c5e9c",
+    "80589c"
+   ],
+   "deadeye": [
+    "96602c",
+    "55723f"
+   ],
+   "beastmaster": [
+    "3a623c",
+    "8e3a38"
+   ],
+   "justicar": [
+    "a83428",
+    "b07c26"
+   ],
+   "guardian": [
+    "4a6c96",
+    "6a7a92"
+   ],
+   "plaguelord": [
+    "66752a",
+    "94592c"
+   ],
+   "bonelord": [
+    "5c5284",
+    "8a7e68"
+   ]
+  },
   "title": [
    19,
    11,

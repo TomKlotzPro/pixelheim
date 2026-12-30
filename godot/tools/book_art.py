@@ -10,11 +10,13 @@ is stamped on a mark that stands on the mark, "strips" the size and number of
 the frames that lie side by side in one picture, "skills", "stats" and
 "chapter" the pages' marks and the boxes their words are written in.
 
-A class's tree is three pictures of one size: pencil.png the whole of it
+A path's tree is three pictures of one size: pencil.png the whole of it
 sketched, painted.png the whole of it finished, and owner.png, which says of
 each painted pixel whose it is and when it comes: red ten times the skill's
 number (branch * 6 + tier + 1), 0 for what is always painted; green 0 to 255,
-the order it comes in as that skill is learned.
+the order it comes in as that skill is learned; blue, that it is wood. Its
+class's own pencil.png is the tree of a hero on no path: its two side boughs
+bare.
 
 Run from godot/: python3 tools/book_art.py [OUT] (needs Pillow).
 """
@@ -849,7 +851,162 @@ KINDS = {
 }
 
 
-def tufts(role: str) -> list:
+FLAME = """
+...r...
+..rr...
+..rar..
+.raYr..
+.raYYr.
+raYWYar
+raYWYar
+.raYar.
+..rrr..
+"""
+FLAKE = """
+...W...
+.c.W.c.
+..cWc..
+WWWBWWW
+..cWc..
+.c.W.c.
+...W...
+"""
+BOLT = """
+...YY
+..YY.
+.YYy.
+YYYYy
+..Yy.
+.Yy..
+.y...
+"""
+SHIELD = """
+MMMMMMm
+MBBBBBm
+MBBYBBm
+MBYYYbm
+.MBYbm.
+..Mbm..
+...m...
+"""
+PENNON = """
+u......
+uRRr...
+uRRRRr.
+uRRRq..
+uqq....
+u......
+u......
+"""
+DAGGER = """
+..M..
+..Mm.
+..Mm.
+..Mm.
+..Mm.
+.yyy.
+..t..
+..t..
+"""
+JINGLE = """
+..z..
+.yYy.
+yYYyy
+yYyyz
+kkkkk
+yyyzz
+.yzz.
+"""
+MOON = """
+..WWw.
+.WWw..
+WWw...
+WWw...
+WWWw.w
+.WWWw.
+"""
+ARROWHEAD = """
+...M...
+..MMm..
+..MMm..
+.MMmmm.
+MM.t.mm
+...t...
+.w.t.w.
+..wtw..
+"""
+TOADSTOOL = """
+..yyz..
+.yYyyz.
+yyyyYzz
+zzzzzzz
+..Www..
+..Www..
+.wwwww.
+"""
+BONE = """
+.WW....
+WWWw...
+WWWWw..
+..WWWw.
+...WWWW
+....WWw
+....Ww.
+"""
+
+# Each path's own two boughs: its leaves (as in KINDS), what grows among them,
+# what its wreath is tied of, and the wash in its medallions, left and right.
+PATHS = {
+    "mage": {
+        "pyromancer": {"cut": "maple", "leaves": [ramp("ffd98a f0a03c c9601f 8a3216"), ramp("f6b45c dd7428 a8401a 6f2412"), ramp("ffe9a8 f7c552 d98a26 9a4e18"), ramp("ec8a50 c24a26 8a2a1a 5a1a14")],
+                       "pick": (0, 0, 1, 1, 2, 3), "line": hx("4a1c12"), "grown": (FLAME, MAPLE, SPARK), "wreath": (MAPLE, (FLAME, FLAME)), "tints": ("a8401f", "a8661c")},
+        "stormcaller": {"cut": "puff", "leaves": [ramp("cbb6ec 9b7fd0 6d52a4 463374"), ramp("b8a4e0 8468be 5a4292 3a2a66"), ramp("fbe7a0 eec352 bf8c2a 7e5518"), ramp("dccbf4 b197dc 8067b2 54418a")],
+                        "pick": (0, 1, 1, 2, 2, 3), "line": hx("2c1f4e"), "grown": (BOLT, STAR, SPARK), "wreath": (dyed(OAK_LEAF, "Vvn"), (BOLT, BOLT)), "tints": ("5c4694", "94701e")},
+        "cryomancer": {"cut": "needle", "leaves": [ramp("f6fdff cfe9f4 94bfdc 5d86ad"), ramp("e4f3fb b4d8ec 7aa9cc 4a6f98"), ramp("ffffff e2eef8 b0c8e0 7894b8"), ramp("d2f0ee a2d4d6 68a5b2 3f7086")],
+                       "pick": (0, 0, 1, 1, 2, 3), "line": hx("2c4a6e"), "grown": (FLAKE, CRYSTAL, FLAKE), "wreath": (dyed(SPRIG, "WcB"), (FLAKE, CRYSTAL)), "tints": ("2f6c8a", "5276a8")},
+        "druid": {"cut": "round", "leaves": [ramp("a9cf7a 6fa24a 44743a 2a4c2e"), ramp("c3d88a 8cb257 5a853e 37572f"), ramp("86b878 4f8a52 336241 20412f"), ramp("d8dc94 a9b35a 75833a 4a5428")],
+                  "pick": (0, 0, 1, 2, 2, 3), "line": hx("1c3322"), "grown": (BERRIES, DAISY, GREEN_LEAF), "wreath": (GREEN_LEAF, (BERRIES, DAISY)), "tints": ("3f6e34", "75682a")},
+    },
+    "warrior": {
+        "juggernaut": {"cut": "round", "leaves": [ramp("b9cbd0 859ca6 5a6f7c 39495a"), ramp("a6bcb4 718c86 4b635f 304443"), ramp("dcb880 b08648 7c5a2c 4f381c"), ramp("ccd6d6 9db0b6 6f838d 47586a")],
+                       "pick": (0, 0, 1, 1, 2, 3), "line": hx("22303c"), "grown": (SHIELD, ACORN, BLOSSOM), "wreath": (dyed(OAK_LEAF, "Mmn"), (SHIELD, ACORN)), "tints": ("4f6878", "8a6230")},
+        "warlord": {"cut": "round", "leaves": [ramp("e88a5e c24a34 8c2a24 571a1c"), ramp("d8684e a83630 74211f 47151a"), ramp("f6d27c dca23e a66c24 6a4118"), ramp("f0a468 cc6a34 94401f 5c2616")],
+                    "pick": (0, 0, 1, 2, 2, 3), "line": hx("3e1614"), "grown": (PENNON, ACORN, MAPLE), "wreath": (dyed(OAK_LEAF, "rRq"), (PENNON, ACORN)), "tints": ("9a2f28", "a06a22")},
+    },
+    "rogue": {
+        "assassin": {"cut": "willow", "leaves": [ramp("b5606e 82304a 561f38 351528"), ramp("8f5270 602c50 3f1d3a 281428"), ramp("a3ad68 727f3c 4c5829 313a1e"), ramp("c9788a 97465e 662c46 411c32")],
+                     "pick": (0, 0, 1, 1, 3, 2), "line": hx("200c1c"), "grown": (DAGGER, MOONFLOWER, KEY), "wreath": (dyed(GREEN_LEAF, "rqN"), (DAGGER, DAGGER)), "tints": ("7a2844", "5a6a26")},
+        "trickster": {"cut": "willow", "leaves": [ramp("9fd8cc 5aa9a2 357a7c 22505a"), ramp("7fc0c2 46908f 2c6670 1d4350"), ramp("eccd86 c9973f 936525 5f3f1a"), ramp("b9e2c4 78b894 4c876e 30594e")],
+                      "pick": (0, 0, 1, 1, 3, 2), "line": hx("15333c"), "grown": (JINGLE, PURSE, KEY), "wreath": (dyed(GREEN_LEAF, "cBb"), (JINGLE, PURSE)), "tints": ("2c7076", "a0742a")},
+    },
+    "cleric": {
+        "templar": {"cut": "cloud", "leaves": [ramp("fff3c4 f4d67e d6a240 966a20"), ramp("ffeaa8 ecc05c c28a30 805618"), ramp("fffdf4 f6eedc d8c6a4 a08a64"), ramp("ffdf98 e2a648 ac7228 6c4418")],
+                    "pick": (0, 0, 1, 2, 2, 3), "line": hx("5e3d14"), "grown": (SUN_BELL, APPLE_BLOOM, SHIELD), "wreath": (dyed(GREEN_LEAF, "Yyz"), (SUN_BELL, SUN_BELL)), "tints": ("a87c2c", "a25a38")},
+        "oracle": {"cut": "cloud", "leaves": [ramp("f3f0ff cfcbee 9c99cc 686698"), ramp("e2ecfb b4c9e8 8099c4 536a94"), ramp("ffffff e8e8f4 bcc0d8 868cae"), ramp("ecd8f4 c8a6dc 9676b0 664e80")],
+                   "pick": (0, 0, 1, 1, 2, 3), "line": hx("3c3a66"), "grown": (MOON, STAR, APPLE_BLOOM), "wreath": (dyed(GREEN_LEAF, "WVn"), (MOON, STAR)), "tints": ("5c5e9c", "80589c")},
+    },
+    "ranger": {
+        "deadeye": {"cut": "needle", "leaves": [ramp("e8bc7c c48a48 8f5c2c 5a381e"), ramp("d8a066 ad6c36 7a4624 4c2a1a"), ramp("bacf90 7fa662 557d4e 37583b"), ramp("f2d594 d4a850 9c7430 624618")],
+                    "pick": (0, 0, 1, 3, 2, 2), "line": hx("38200f"), "grown": (ARROWHEAD, FEATHER, CONE), "wreath": (dyed(SPRIG, "Yyz"), (ARROWHEAD, ARROWHEAD)), "tints": ("96602c", "55723f")},
+        "beastmaster": {"cut": "needle", "leaves": [ramp("8db277 557f4a 37593a 22392b"), ramp("a8c084 6f9250 4a6a3a 2e4628"), ramp("b5645c 863a3a 5c2529 3b191f"), ramp("74a284 43715a 2c5044 1c3430")],
+                        "pick": (0, 0, 1, 1, 3, 2), "line": hx("14261f"), "grown": (BERRIES, CONE, FEATHER), "wreath": (SPRIG, (BERRIES, BERRIES)), "tints": ("3a623c", "8e3a38")},
+    },
+    "paladin": {
+        "justicar": {"cut": "maple", "leaves": [ramp("f2946a cf4f33 962f24 5e1d1a"), ramp("ffeaa4 f3c454 d09232 98611e"), ramp("e87858 ba3c2c 822420 521818"), ramp("fcd688 eaa244 c47228 8c481a")],
+                     "pick": (0, 0, 2, 2, 1, 3), "line": hx("4c1a12"), "grown": (SUN_BELL, MAPLE, STAR), "wreath": (dyed(OAK_LEAF, "rRq"), (SUN_BELL, SUN_BELL)), "tints": ("a83428", "b07c26")},
+        "guardian": {"cut": "maple", "leaves": [ramp("f6f9fb d3dde6 9fb0c2 6b7d94"), ramp("cfe0f0 97b6d4 6689ae 43608a"), ramp("ffffff ebe6d6 c2b8a0 8d8270"), ramp("b8d0e4 7f9fc0 547496 36506e")],
+                     "pick": (0, 0, 1, 1, 2, 3), "line": hx("2e4260"), "grown": (SHIELD, DAISY, SUN_BELL), "wreath": (dyed(OAK_LEAF, "cBb"), (SHIELD, SHIELD)), "tints": ("4a6c96", "6a7a92")},
+    },
+    "necromancer": {
+        "plaguelord": {"cut": "wisps", "leaves": [ramp("c6cd86 979f4c 697032 434a22"), ramp("aeb974 7f8b46 565f30 383f20"), ramp("c99a68 9c6638 6c4424 452a17"), ramp("d6d398 adab5e 7c7838 4f4d24")],
+                       "pick": (0, 0, 1, 1, 2, 3), "line": hx("2a2e12"), "grown": (TOADSTOOL, WISP, SKULL), "wreath": (dyed(DEAD_LEAF, "hGg"), (TOADSTOOL, TOADSTOOL)), "tints": ("66752a", "94592c")},
+        "bonelord": {"cut": "wisps", "leaves": [ramp("f6efdc d8cdb2 a89c86 6f6658"), ramp("cfc4e0 9a8cba 6c6090 443c62"), ramp("ffffff e6dfcc bcb29c 80786a"), ramp("b6aed0 8076a4 585078 383252")],
+                     "pick": (0, 0, 1, 1, 2, 3), "line": hx("2c2640"), "grown": (BONE, SKULL, DEAD_LEAF), "wreath": (DEAD_LEAF, (BONE, SKULL)), "tints": ("5c5284", "8a7e68")},
+    },
+}
+
+
+def tufts(cut: str) -> list:
     """The crown's tufts, [x, y, radius, seed, branch, tier]: each its
     nearest skill's. The dead tree has lost some, its skills none of all."""
     out, rnd = [], random.Random(23)
@@ -863,9 +1020,10 @@ def tufts(role: str) -> list:
             if dome > 1.02 or (y > 128 and far > 21) or y > 160 or (x < 52 and y < 40) or x < 25:
                 continue
             size, seed = rnd.uniform(9, 12.5), rnd.randrange(9999)
-            if KINDS[role]["cut"] == "wisps" and seed % 5 < 2 and far > 12:
+            if cut == "wisps" and seed % 5 < 2 and far > 12:
                 continue
-            out.append((x, y, size, seed, near[2], near[3]))
+            # None over the page's edge, on the table.
+            out.append((x, max(y, TOP + 3 + size * 0.9), size, seed, near[2], near[3]))
     # None under the page's title, which is longer in French.
     out = [c for c in out if c[0] - c[2] * 1.1 > 84 or c[1] - c[2] * 0.8 > 25]
     out.sort(key=lambda c: c[1])
@@ -1038,24 +1196,65 @@ def turf(img: Image.Image, tones: list) -> None:
             stroke(img, [(x + lean, y), (x + lean * 2, y - tall)], tone)
 
 
+def penned(sketch: Image.Image, timber: Image.Image, lines: Image.Image) -> None:
+    """The wood in pencil, over the foliage."""
+    clear(sketch, grow(timber))
+    put(sketch, SUB(grow(timber), timber), PENCIL_FIRM)
+    put(sketch, AND(lines, over(noise(3, 5), 128)), PENCIL_PALE)
+
+
 def tree(role: str) -> None:
+    """The class's tree: in pencil with its two side boughs bare, for a hero
+    on no path yet; and for each path those boughs in its own leaves."""
     kind = KINDS[role]
-    # In pencil, the whole of it: how far the crown will come, first.
-    sketch = sheet()
-    dots(sketch, [p for p in ring(134, 116, 124, 106) if 10 < p[1] < 132 and (p[0] > 56 or p[1] > 60)], PENCIL_PALE, 5, 3)
-    crown = tufts(role)
-    for x, y, r, seed, _, _ in crown:
-        sketched(sketch, x, y, r, seed, kind["cut"])
+    crown = tufts(kind["cut"])
     timber, mine = wood()
-    # Painted, and whose each pixel is.
+    # How far the crown will come, first.
+    reach_ = [p for p in ring(134, 116, 124, 106) if 10 < p[1] < 132 and (p[0] > 56 or p[1] > 60)]
+    lines = None
+    for path, own in PATHS[role].items():
+        kinds = (own, kind, own)
+        folder = "tree/%s/%s/" % (role, path)
+        sketch = sheet()
+        dots(sketch, reach_, PENCIL_PALE, 5, 3)
+        for x, y, r, seed, b, _ in crown:
+            sketched(sketch, x, y, r, seed, kinds[b]["cut"])
+        art, whose, when, grain = canopy(crown, kinds, kind, timber)
+        lines = lines or grain
+        timbered = blank()
+        wp, tp, bp = whose.load(), when.load(), timbered.load()
+        for at, (skill, order) in mine.items():
+            wp[at], tp[at], bp[at] = skill, order, 255
+        penned(sketch, timber, lines)
+        box = OR(art.getchannel("A"), sketch.getchannel("A")).getbbox()
+        lay(sketch, folder + "pencil.png", box)
+        lay(art, folder + "painted.png", box)
+        # In steps of eight: as smooth to the eye, and half the file.
+        lay(Image.merge("RGB", (whose.point(lambda v: v * 10), when.point(lambda v: v if v >= 248 else v & ~7), timbered)), folder + "owner.png", box)
+        wreath(folder + "wreath.png", *own["wreath"], own["line"])
+    bare = sheet()
+    dots(bare, reach_, PENCIL_PALE, 5, 3)
+    for x, y, r, seed, b, _ in crown:
+        if b == 1:
+            sketched(bare, x, y, r, seed, kind["cut"])
+    penned(bare, timber, lines)
+    lay(bare, "tree/%s/pencil.png" % role)
+    pet = sheet()
+    stamp(pet, sprite(kind["animal"]), *kind["at"])
+    lay(pet, "tree/%s/animal.png" % role)
+
+
+def canopy(crown: list, kinds: tuple, trunk: dict, timber: Image.Image) -> tuple:
+    """The tree finished, each bough as `kinds` has it: the picture, whose
+    each pixel is and when it comes, and the bark's lines."""
     art, whose, when = sheet(), blank(), Image.new("L", (WIDE, TALL), 0)
-    turf(art, kind["turf"])
+    turf(art, trunk["turf"])
     reach = {}
     for x, y, r, _, b, t in crown:
         sx, sy = SEATS[b][t]
         reach[(b, t)] = max(reach.get((b, t), 1), math.hypot(x - sx, y - sy))
     for x, y, r, seed, b, t in crown:
-        took = painted(art, x, y, r, seed, kind)
+        took = painted(art, x, y, r, seed, kinds[b])
         whose.paste(b * 6 + t + 1, (0, 0, WIDE, TALL), took)
         sx, sy = SEATS[b][t]
         start = 0.22 + 0.55 * math.hypot(x - sx, y - sy) / reach[(b, t)]
@@ -1063,17 +1262,17 @@ def tree(role: str) -> None:
         for j in range(box[1], box[3]):
             for i in range(box[0], box[2]):
                 if tp[i, j]:
-                    px[i, j] = min(255, round(255 * (start + 0.2 * min(1, math.hypot(i - x, j - y) / (r + 2)))))
+                    px[i, j] = min(247, round(255 * (start + 0.2 * min(1, math.hypot(i - x, j - y) / (r + 2)))))
     # What grows among the leaves, clear of the names and the seats.
     taken = [(x - 13, y - 14, x + 13, y + 13) for branch in SEATS for x, y in branch]
     taken += [(x - 21, y + 12, x + 21, y + 27) for branch in SEATS for x, y in branch]
     solid, rnd = grow(timber, 2).load(), random.Random(5)
-    things = [sprite(thing, INK) for thing in kind["grown"]]
+    things = [[sprite(thing, INK) for thing in one["grown"]] for one in kinds]
     for turn in range(3):
         for b in range(3):
             for t in range(6):
                 x, y = SEATS[b][t]
-                thing = things[(b + t + turn) % 3]
+                thing = things[b][(b + t + turn) % 3]
                 spots = [(x + i, y + j) for i in range(-28, 29, 4) for j in range(-24, 25, 4) if 15 < math.hypot(i, j) < 30]
                 rnd.shuffle(spots)
                 for at in spots:
@@ -1092,32 +1291,17 @@ def tree(role: str) -> None:
                     taken.append((box[0] - 6, box[1] - 6, box[2] + 6, box[3] + 6))
                     break
     # The wood over the leaves, each stretch its skill's.
-    lines = bark(art, timber, kind["bark"])
-    if kind.get("ticks"):
+    lines = bark(art, timber, trunk["bark"])
+    if trunk.get("ticks"):
         # White bark, its dark slits.
         slits = blank()
         for i in range(150):
             x, y = rnd.randrange(30, 240), rnd.randrange(30, 206)
             stroke(slits, [(x, y), (x + rnd.randrange(1, 5), y)], 255)
-        put(art, AND(slits, shrink(timber)), kind["bark"][3])
+        put(art, AND(slits, shrink(timber)), trunk["bark"][3])
     for x in (101, 168):
-        stamp(art, sprite(kind["fallen"], INK), x, 206)
-    wp, tp = whose.load(), when.load()
-    for at, (skill, order) in mine.items():
-        wp[at], tp[at] = skill, order
-    outline = SUB(grow(timber), timber)
-    clear(sketch, grow(timber))
-    put(sketch, outline, PENCIL_FIRM)
-    put(sketch, AND(lines, over(noise(3, 5), 128)), PENCIL_PALE)
-    box = OR(art.getchannel("A"), sketch.getchannel("A")).getbbox()
-    lay(sketch, "tree/%s/pencil.png" % role, box)
-    lay(art, "tree/%s/painted.png" % role, box)
-    owner = Image.merge("RGB", (whose.point(lambda v: v * 10), when, blank()))
-    lay(owner, "tree/%s/owner.png" % role, box)
-    if kind["animal"]:
-        pet = sheet()
-        stamp(pet, sprite(kind["animal"]), *kind["at"])
-        lay(pet, "tree/%s/animal.png" % role)
+        stamp(art, sprite(trunk["fallen"], INK), x, 206)
+    return art, whose, when, lines
 
 
 # The skill's seat, in its states, stamped on its mark.
@@ -1146,6 +1330,16 @@ def circled(name: str, start: float, turn: float, r0: float, r1: float, heavy: b
         mark(img, "%s_%d.png" % (name, step), x, y)
 
 
+def blanched(bowl: Image.Image, name: str) -> None:
+    """A medallion's wash alone and white, for a path to dye its own."""
+    img = sheet()
+    put(img, bowl, hx("ffffff"))
+    put(img, SUB(bowl, shift(bowl, -2, -3) if name == "ready" else shift(bowl, -3, -3)), hx("aeaeae"))
+    if name != "ready":
+        put(img, SUB(bowl, shift(bowl, 1, 1)), hx("aeaeae"))
+    mark(img, "bowl_%s.png" % name, MX, MY)
+
+
 def medallions() -> None:
     x, y = MX, MY
     for b, (lit, dark) in enumerate(TINTS):
@@ -1164,6 +1358,8 @@ def medallions() -> None:
             put(img, SUB(bowl, shift(bowl, -3, -3)), dark)
             put(img, SUB(bowl, shift(bowl, 1, 1)), dark)
             mark(img, "medallion_%s_%d.png" % (name, b), x, y)
+            if b == 0:
+                blanched(bowl, name)
         # Ready: a ring of wet ink, the wash already rising in it.
         img = sheet()
         put(img, disc(x, y, 12.4), WET[1])
@@ -1172,6 +1368,8 @@ def medallions() -> None:
         rising = AND(bowl, poly([(x - 14, y + 2), (x - 9, y + 1), (x - 5, y + 3), (x, y + 2), (x + 5, y), (x + 9, y + 2), (x + 14, y + 1), (x + 14, y + 14), (x - 14, y + 14)]))
         put(img, rising, lit)
         put(img, SUB(rising, shift(rising, -2, -3)), dark)
+        if b == 0:
+            blanched(rising, "ready")
         dots(img, [p for p in ring(x, y, 11.2) if (p[0] - x) + (p[1] - y) < -9], WET[0])
         for dx, dy, r in ((9, 9, 1.6), (12, 12, 1.0), (-13, 6, 0.8), (13, -5, 0.8)):
             put(img, disc(x + dx, y + dy, r), WET[1])
@@ -1224,14 +1422,21 @@ hhGg.hGGg
     mark(img, "level_tag.png", x, y)
 
 
-# The climb.
-CAMPS = {"1,a": (314, 97), "1,b": (358, 97), "2,a": (318, 72), "2,b": (355, 71), "3,a": (318, 39), "3,b": (348, 31)}
-START = (335, 114)
-WAYS = {
-    "0_1a": [START, (327, 112), (320, 106), (314, 97)], "0_1b": [START, (346, 112), (353, 106), (358, 97)],
-    "1a_2a": [(314, 97), (311, 86), (318, 72)], "1a_2b": [(314, 97), (324, 91), (336, 85), (355, 71)],
-    "1b_2a": [(358, 97), (348, 91), (336, 85), (318, 72)], "1b_2b": [(358, 97), (361, 86), (355, 71)],
-    "2a_3a": [(318, 72), (324, 63), (318, 57), (319, 46)], "2b_3b": [(355, 71), (347, 62), (353, 52), (347, 38)],
+# The climb, by how many ways a class has up it: two summits, or a mage's
+# four. A camp is "rank,way"; `lines`, by the camp a walk comes up to, what it
+# goes by from the camp under it.
+CLIMBS = {
+    2: {"start": (335, 114),
+        "camps": {"1,a": (314, 97), "1,b": (358, 97), "2,a": (318, 72), "2,b": (355, 71), "3,a": (318, 39), "3,b": (348, 31)},
+        "lines": {"1,a": [(327, 112), (320, 106)], "1,b": [(346, 112), (353, 106)], "2,a": [(311, 86)], "2,b": [(361, 86)],
+                  "3,a": [(324, 63), (318, 57)], "3,b": [(347, 62), (353, 52)]}},
+    4: {"start": (337, 113),
+        "camps": {"1,a": (284, 98), "1,b": (319, 98), "1,c": (355, 98), "1,d": (391, 98),
+                  "2,a": (281, 73), "2,b": (321, 74), "2,c": (351, 72), "2,d": (393, 76),
+                  "3,a": (283, 46), "3,b": (318, 33), "3,c": (354, 35), "3,d": (398, 53)},
+        "lines": {"1,a": [(322, 113), (300, 111), (290, 106)], "1,b": [(331, 109), (324, 105)], "1,c": [(343, 109), (350, 105)], "1,d": [(352, 113), (374, 111), (385, 106)],
+                  "2,a": [(279, 86)], "2,b": [(324, 87)], "2,c": [(348, 85)], "2,d": [(396, 87)],
+                  "3,a": [(285, 63), (282, 55)], "3,b": [(318, 58), (321, 46)], "3,c": [(355, 60), (351, 48)], "3,d": [(391, 66), (395, 60)]}},
 }
 COURIER = """
 ...KKKK...
@@ -1251,46 +1456,182 @@ KRtRRRTtK.
 """
 
 
-def climb() -> None:
-    """The mountain, its flags, and the ways between its camps."""
-    img = sheet()
-    wash(img, AND(disc(336, 66, 58, 48), rag(61, 84, 24)), hx("a9cdca"), 0.4)
-    wash(img, AND(disc(340, 60, 44, 34), rag(64, 128, 26)), hx("8fbcbd"), 0.28)
-    snow, rock = hx("fffaf0"), hx("d9c0a4")
+def rock(wide: int, tall: int, seed: int, tints: list, snow: float) -> Image.Image:
+    """A peak in its own stone: `tints` what multiplies the snow, then the
+    rock; `snow` how far down it lies."""
+    art = peak(wide, tall, seed)
+    px = art.load()
+    for y in range(tall):
+        for x in range(wide):
+            r, g, b, a = px[x, y]
+            if a and (r, g, b) != INK:
+                tone = tints[0] if y < tall * snow + 2.4 * jag(5, x * 0.7) else tints[1]
+                px[x, y] = tuple(v * w // 255 for v, w in zip((r, g, b), tone)) + (255 if a > 90 else 120,)
+    return art
 
-    def tinted(art: Image.Image, tint: Color) -> Image.Image:
+
+def pines(img: Image.Image, spots: list, tint: Color) -> None:
+    for i, (x, y) in enumerate(spots):
+        art = drawn(PINES[i % 3])
         px = art.load()
-        for y in range(art.height):
-            for x in range(art.width):
-                r, g, b, a = px[x, y]
+        for j in range(art.height):
+            for k in range(art.width):
+                r, g, b, a = px[k, j]
                 if a and (r, g, b) != INK:
-                    tone = snow if y < art.height * 0.24 + 2 * jag(5, x * 0.7) else tint
-                    px[x, y] = tuple(v * w // 255 for v, w in zip((r, g, b), tone)) + (255 if a > 90 else 120,)
-        return art
+                    px[k, j] = tuple(v * w // 255 for v, w in zip((r, g, b), tint)) + (255 if a > 90 else 120,)
+        img.alpha_composite(art, (x - 3, y - 11))
 
-    for wide, tall, seed, x, y in ((30, 30, 21, 294, 88), (34, 34, 25, 345, 87), (58, 72, 4, 294, 45), (66, 82, 9, 315, 35)):
-        img.alpha_composite(tinted(peak(wide, tall, seed), rock), (x, y))
-    for i, (x, y) in enumerate(((299, 120), (306, 122), (313, 120), (357, 121), (365, 122), (373, 120))):
-        img.alpha_composite(tinted(drawn(PINES[i % 3]), hx("8fae6a")), (x - 3, y - 11))
-    lay(img, "mountain.png")
-    beast = sheet()
-    beast.alpha_composite(drawn(DRAGON), (374, 45))
-    lay(beast, "dragon.png")
-    for name, pts in WAYS.items():
-        line = line_of(pts)[6:-6] if name[0] != "0" else line_of(pts)[3:-5]
-        img = sheet()
-        for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):
-            dots(img, [(x + dx, y + dy) for x, y in line], hx("f3e2bf"), 2, 2)
-        dots(img, line, INK, 2, 2)
-        lay(img, "way_%s_pencil.png" % name)
-        img = sheet()
-        lane = blank()
-        for x, y in line:
-            ImageDraw.Draw(lane).rectangle([x - 1, y - 1, x + 1, y + 1], fill=255)
-        put(img, AND(SUB(grow(lane), lane), over(noise(3, 31), 60)), INK)
-        put(img, lane, hx("fbeecb"))
-        dots(img, line, hx("8c2a14"), 2, 2)
-        lay(img, "way_%s_ink.png" % name)
+
+def puffs(img: Image.Image, at: list, tones: list) -> None:
+    """A cloud, its rounds [x, y, r] one shape, lit along its top."""
+    whole = blank()
+    for x, y, r in at:
+        whole = OR(whole, disc(x, y, r, r * 0.82))
+    pen(img, whole, tones[3])
+    put(img, whole, tones[1])
+    put(img, SUB(whole, shift(whole, -1, -3)), tones[2])
+    put(img, AND(SUB(whole, shift(whole, 1, 2)), whole), tones[0])
+    for x, y, r in at[1::2]:
+        # Where one round turns under the next.
+        dots(img, [(round(x + r * 0.5 * math.cos(t)), round(y + r * 0.45 * math.sin(t))) for t in (0.5, 1.0, 1.5)], tones[2])
+
+
+SNOW, STONE = hx("fffaf0"), hx("d9c0a4")
+TWIN = {"a": ((30, 30, 21, 294, 88), (58, 72, 4, 294, 45)), "b": ((34, 34, 25, 345, 87), (66, 82, 9, 315, 35))}
+
+
+def twin(way: str) -> Image.Image:
+    """One of the two summits every class but the mage climbs."""
+    img = sheet()
+    for wide, tall, seed, x, y in TWIN[way]:
+        img.alpha_composite(rock(wide, tall, seed, [SNOW, STONE], 0.24), (x, y))
+    pines(img, [(299, 120), (306, 122), (313, 120)] if way == "a" else [(357, 121), (365, 122), (373, 120)], hx("8fae6a"))
+    return img
+
+
+def ember(img: Image.Image) -> None:
+    """Fire's: its head gone, the mountain's own fire in it."""
+    wide, tall, left, top = 52, 78, 258, 36
+    art = rock(wide, tall, 107, [hx("bda08c"), hx("bda08c")], 0)
+    px = art.load()
+    rim = [round(15 + 2.0 * jag(5, x * 0.55)) for x in range(wide)]
+    head = [x for x in range(wide) if any(px[x, y][3] > 200 for y in range(rim[x] + 1))]
+    for x in head:
+        for y in range(rim[x]):
+            px[x, y] = (0, 0, 0, 0)
+        px[x, rim[x]] = INK + (255,)
+        if head[0] < x < head[-1]:
+            px[x, rim[x] - 1] = hx("f2b13c" if x % 3 else "ffe39a") + (255,)
+            px[x, rim[x] - 2] = INK + (255,)
+    # It runs down two creases, and cools as it goes.
+    for start, lean, run in ((head[1], -0.34, 17), (head[-3], 0.42, 27)):
+        for i in range(run):
+            x, y = round(start + lean * i + 1.4 * jag(9 + start, i * 0.4)), rim[start] + 1 + i
+            if 0 < x < wide - 1 and px[x, y][3] > 200:
+                px[x, y] = hx("ffe39a" if i < 3 else "f0932e" if i < run * 0.6 else "c4481e") + (255,)
+                if i < run * 0.7:
+                    px[x + 1, y] = hx("f0932e" if i < 5 else "c4481e") + (255,)
+    mid = left + (head[0] + head[-1]) // 2
+    puffs(img, [(mid + 2, top + 11, 2.4), (mid + 5, top + 6, 3.2), (mid + 9, top + 1, 4.0), (mid + 14, top - 4, 4.8), (mid + 20, top - 7, 4.2), (mid + 25, top - 8, 2.8)], ramp("f8ecd4 e3d0b2 c2a98c 7d6452"))
+    img.alpha_composite(art, (left, top))
+
+
+def gale(img: Image.Image) -> None:
+    """The storm's: a slate peak, its head clear of the cloud it wears."""
+    img.alpha_composite(rock(52, 86, 9, [hx("f4f0fb"), hx("b6b0c6")], 0.13), (293, 28))
+    bolt = [(304, 62), (300, 71), (304, 71), (299, 81), (302, 81), (298, 90)]
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        stroke(img, [(x + dx, y + dy) for x, y in bolt], hx("4a3a5e"))
+    stroke(img, bolt, hx("f7cf62"))
+    stroke(img, bolt[:2], hx("fff1c0"))
+    puffs(img, [(300, 60, 3.4), (306, 57, 4.8), (314, 59, 4.4), (320, 56, 5.4), (328, 59, 4.6), (334, 57, 4.4), (340, 60, 3.0)], ramp("cdc7dc a29bb8 746d90 3f3858"))
+
+
+def frost(img: Image.Image) -> None:
+    """Ice's: snow most of the way down, and a river standing still in it."""
+    art = rock(50, 82, 4, [hx("fbffff"), hx("b9d6e8")], 0.6)
+    px = art.load()
+    for y in range(art.height):
+        for x in range(art.width):
+            r, g, b, a = px[x, y]
+            if a > 100 and (r, g, b) != INK and r < 190:
+                # Its shade is blue, never grey.
+                px[x, y] = hx("c3dcec" if r > 130 else "9dbfda" if r > 96 else "7ba3c4") + (a,)
+    img.alpha_composite(art, (330, 32))
+    ice = limb([(361, 60, 1.0), (363, 70, 1.8), (361, 81, 2.4), (365, 93, 2.8), (364, 103, 3.2)])
+    pen(img, ice, hx("5d86ad"))
+    put(img, ice, hx("e4f5fb"))
+    put(img, AND(ice, shift(ice, 2, 0)), hx("b3d8ea"))
+    for x, y in ((362, 67), (363, 78), (362, 87), (365, 97)):
+        stroke(img, [(x - 1, y), (x + 1, y + 1)], hx("7ba3c4"))
+    # Two splinters of it at the foot.
+    for x, y, tall in ((334, 113, 9), (339, 114, 6)):
+        spur = poly([(x - 2, y), (x - 1, y - tall + 2), (x, y - tall), (x + 2, y - tall + 4), (x + 2, y)])
+        part(img, spur, ramp("effcff cbe7f3 93bdd8 5d86ad"), 1, hx("3d5f86"))
+
+
+def wild(img: Image.Image) -> None:
+    """The forest's: green to the top, and on it the oldest tree there is."""
+    img.alpha_composite(rock(54, 62, 25, [hx("c0cd98"), hx("b0c084")], 0.5), (362, 52))
+    pines(img, [(374, 93), (380, 84), (403, 96), (380, 106), (405, 108), (372, 114), (410, 114)], hx("8fae6a"))
+    part(img, OR(limb([(384, 62, 2.6), (385, 55, 1.6), (384, 48, 1.4)]), limb([(385, 54, 1.2), (390, 48, 0.8)])), ramp("b98d58 8d6539 5e3f22 3a2414"), 1)
+    puffs(img, [(376, 48, 3.4), (380, 43, 4.6), (387, 40, 5.2), (393, 44, 4.4), (396, 48, 3.0), (386, 46, 4.6)], ramp("bccb7e 84a052 5a7c3f 33472a"))
+
+
+FOUR = {"a": ember, "b": gale, "c": frost, "d": wild}
+
+
+def unpainted(img: Image.Image) -> Image.Image:
+    """The same in pencil, its colours not gone in: a way not taken."""
+    out, px = sheet(), img.load()
+    to = out.load()
+    seen = [(x, y, sum(px[x, y][:3]) / 3.0) for y in range(TALL) for x in range(WIDE) if px[x, y][3] > 200]
+    middle = sorted(light for _, _, light in seen if light > 84)
+    middle = middle[len(middle) // 2]
+    for x, y, light in seen:
+        shaded = light < middle * 0.84 and (x + y) % 3 == 0
+        to[x, y] = (PENCIL if light < 84 else PENCIL_PALE if shaded else PAPER[1]) + (255,)
+    return out
+
+
+def climb() -> None:
+    """The mountains, their flags, and the ways between their camps."""
+    for ways, laid in CLIMBS.items():
+        folder, sky = "climb/%d/" % ways, sheet()
+        if ways == 2:
+            wash(sky, AND(disc(336, 66, 58, 48), rag(61, 84, 24)), hx("a9cdca"), 0.4)
+            wash(sky, AND(disc(340, 60, 44, 34), rag(64, 128, 26)), hx("8fbcbd"), 0.28)
+        else:
+            wash(sky, AND(disc(338, 66, 82, 46), rag(61, 84, 24)), hx("a9cdca"), 0.4)
+            wash(sky, AND(disc(344, 58, 62, 32), rag(64, 128, 26)), hx("8fbcbd"), 0.28)
+        lay(sky, folder + "sky.png")
+        for way in "abcd"[:ways]:
+            img = twin(way) if ways == 2 else sheet()
+            if ways == 4:
+                FOUR[way](img)
+            lay(img, folder + "summit_%s.png" % way)
+            lay(unpainted(img), folder + "summit_%s_pencil.png" % way)
+            under = laid["start"]
+            for rank in "123":
+                name = "%s,%s" % (rank, way)
+                pts = [under] + laid["lines"][name] + [laid["camps"][name]]
+                line = line_of(pts)[6:-6] if rank != "1" else line_of(pts)[3:-5]
+                under = laid["camps"][name]
+                img = sheet()
+                for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):
+                    dots(img, [(x + dx, y + dy) for x, y in line], hx("f3e2bf"), 2, 2)
+                dots(img, line, INK, 2, 2)
+                lay(img, folder + "way_%s%s_pencil.png" % (rank, way))
+                img, lane = sheet(), blank()
+                for x, y in line:
+                    ImageDraw.Draw(lane).rectangle([x - 1, y - 1, x + 1, y + 1], fill=255)
+                put(img, AND(SUB(grow(lane), lane), over(noise(3, 31), 60)), INK)
+                put(img, lane, hx("fbeecb"))
+                dots(img, line, hx("8c2a14"), 2, 2)
+                lay(img, folder + "way_%s%s_ink.png" % (rank, way))
+        beast = sheet()
+        beast.alpha_composite(drawn(DRAGON), (374, 45) if ways == 2 else (250, 26))
+        lay(beast, folder + "dragon.png")
     # The flags: its own shape for each state.
     x, y = MX, MY
     red, grey = drawn(FLAG), drawn(FLAG_FAR)
@@ -1382,16 +1723,14 @@ def beside() -> None:
     lay(slip(CARD_BOX, ((x0 + 14, y0 + 58, x1 - 14),), ((-1, 1), (1, -1), (-1, -1)), 13), "card.png")
     # A stain and a wreath, where the card's picture is.
     x, y = MX, MY
-    for b, (lit, _) in enumerate(TINTS):
-        img = sheet()
-        rnd = random.Random(b + 2)
-        for far, k in ((22.5, 0.5), (16, 0.4)):
-            turns = [i * math.pi / 5.5 for i in range(11)]
-            drop = blob([(x + math.cos(a) * far * rnd.uniform(0.88, 1.1), y + math.sin(a) * far * 0.93 * rnd.uniform(0.88, 1.1)) for a in turns])
-            wash(img, drop, mix(lit, PAPER[0], 0.4), k)
-            # Where the wash dried last.
-            wash(img, SUB(drop, shrink(drop)), lit, 0.35)
-        mark(img, "stain_%d.png" % b, x, y)
+    img, rnd = sheet(), random.Random(3)
+    for far, k in ((22.5, 0.5), (16, 0.4)):
+        turns = [i * math.pi / 5.5 for i in range(11)]
+        drop = blob([(x + math.cos(a) * far * rnd.uniform(0.88, 1.1), y + math.sin(a) * far * 0.93 * rnd.uniform(0.88, 1.1)) for a in turns])
+        wash(img, drop, hx("ffffff"), k)
+        # Where the wash dried last.
+        wash(img, SUB(drop, shrink(drop)), hx("d0d0d0"), 0.35)
+    mark(img, "stain.png", x, y)
     wreath("wreath.png", OAK_LEAF, (ACORN, ACORN), hx("33401f"))
     for role, kind in KINDS.items():
         wreath("tree/%s/wreath.png" % role, *kind["wreath"], kind["line"])
@@ -1774,16 +2113,26 @@ def marks() -> dict:
     pixels: a box is [x, y, wide, tall]."""
     x0, y0, x1, y1 = CARD_BOX
     names = {"%d,%d" % (b, t): {"box": [x - 20, y + 13, 40, 13], "align": "center"} for b, branch in enumerate(SEATS) for t, (x, y) in enumerate(branch)}
-    camps = {}
-    for key, (x, y) in CAMPS.items():
-        left = key[-1] == "a"
-        near = 17 if key[0] == "1" else 13
-        camps[key] = {"box": [262, y - 10, x - near - 262, 19] if left else [x + near + 2, y - 10, 412 - x - near - 2, 19], "align": "right" if left else "left"}
+    climbs = {}
+    for ways, laid in CLIMBS.items():
+        said = {}
+        for key, (x, y) in laid["camps"].items():
+            if ways == 2:
+                left = key[-1] == "a"
+                near = 17 if key[0] == "1" else 13
+                said[key] = {"box": [262, y - 10, x - near - 262, 19] if left else [x + near + 2, y - 10, 412 - x - near - 2, 19], "align": "right" if left else "left"}
+            else:
+                # Beside the way walked, over the ones that aren't.
+                left = key[-1] in "cd"
+                said[key] = {"box": [x - 64, y - 10, 48, 19] if left else [x + 17, y - 10, 48, 19], "align": "right" if left else "left"}
+        climbs[ways] = {"camps": {key: list(at) for key, at in laid["camps"].items()}, "names": said, "start": list(laid["start"])}
+    # Before one is walked the four are named at their feet, no camp above.
+    climbs[4]["feet"] = {way: [CLIMBS[4]["camps"]["1," + way][0], 121] for way in "abcd"}
     return {
         "skills": {
             "medallions": {"%d,%d" % (b, t): [x, y] for b, branch in enumerate(SEATS) for t, (x, y) in enumerate(branch)},
             "icon": [-8, -8], "digit": [9, -12], "names": names,
-            "camps": {key: list(at) for key, at in CAMPS.items()}, "camp_names": camps, "start": list(START),
+            "climbs": climbs, "tints": {path: list(own["tints"]) for paths in PATHS.values() for path, own in paths.items()},
             "title": [19, 11, 70, 14], "ascension": [268, 11, 138, 8],
             "points": {"acorns": [24, 189], "step": [10, 0], "most": 5, "words": [19, 197, 50, 8]},
             "card": {"box": [x0, y0, x1 - x0 + 1, y1 - y0 + 1], "picture": [x0 + 28, y0 + 29], "name": [x0 + 56, y0 + 6, 86, 12],
@@ -1803,7 +2152,7 @@ def check(book: dict) -> None:
     """What the pages count on: a change that breaks it says so here."""
     seats = [tuple(at) for at in book["skills"]["medallions"].values()]
     assert all(math.hypot(x - a, y - b) >= 25 for i, (x, y) in enumerate(seats) for a, b in seats[:i]), "two medallions touch"
-    for role in KINDS:
+    for role in ["%s/%s" % (role, path) for role in KINDS for path in PATHS[role]]:
         pencil, paint, owner = (Image.open(os.path.join(OUT, "tree", role, name + ".png")) for name in ("pencil", "painted", "owner"))
         assert pencil.size == paint.size == owner.size, role
         whose = owner.getchannel("R")
