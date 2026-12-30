@@ -58,6 +58,8 @@ const ROADS := ["path", "bridge", "dock"]
 ## this many times as much: round it where there is another way, never shut.
 ## A newcomer it sent for reeds fell to the skeletons' camp on the way.
 const WARY := 4.0
+## How many cells more than they see it keeps off them: nobody follows it to the cell.
+const BERTH := 2
 ## The open ground of the map `_ground_of` (null where it leads straight), as
 ## it was with so many cells shut; the homes it goes round, and the hero's cell
 ## when it last asked; and the walk it last led, from the hero's cell on.
@@ -113,7 +115,8 @@ func _point(beat: float) -> void:
 	var watering: bool = GameState.progression.prologue == Prologue.FIRES and bearing.get("map_id", "") == world.map.id and world.interaction.water_beside().is_empty()
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
 	var was := visible and pointing and not arrow_over
-	var seen := area.grow(-SEEN if was else 0.0).has_point(on_screen) and not behind
+	# In sight past a pack's ground it isn't there yet: on it leads, round them.
+	var seen := area.grow(-SEEN if was else 0.0).has_point(on_screen) and not behind and not _past_a_pack(target)
 	arrow_over = target != Vector2.INF and seen and (watering or gathering and maxi(absi(off.x), absi(off.y)) > 1)
 	pointing = target != Vector2.INF and (arrow_over or not seen)
 	if not pointing:
@@ -232,7 +235,18 @@ func _led(target: Vector2) -> Vector2:
 			var one := MapView.center(way[mini(i - 1 + ahead, way.size() - 1)])
 			sum += one.lerp(MapView.center(way[mini(i + ahead, way.size() - 1)]), clampf(out, 0.0, 1.0))
 		return sum / AHEAD
-	return target
+	return MapView.center(way[mini(AHEAD, way.size() - 1)]) if _past_a_pack(target) else target
+
+
+## Whether the straight way to `target` runs over the ground the walk goes round.
+func _past_a_pack(target: Vector2) -> bool:
+	if target == Vector2.INF or _homes.is_empty():
+		return false
+	var sight := Gathering.camp_sight()
+	var here := hud.world.player_cell
+	var there := Packs.cell_of(target)
+	var over := func(home: Vector2i) -> bool: return Geometry2D.get_closest_point_to_segment(home, here, there).distance_to(home) <= sight
+	return _homes.any(over) and way_to(there).all(func(cell: Vector2i) -> bool: return _homes.all(func(home: Vector2i) -> bool: return home.distance_to(cell) > sight))
 
 
 ## The walk from the hero to `to`, by the roads where they go there and round
@@ -282,7 +296,7 @@ static func go_round(ground: AStarGrid2D, map: MapData, homes: Array[Vector2i], 
 
 
 static func _weigh(ground: AStarGrid2D, map: MapData, home: Vector2i, times: float) -> void:
-	var sight := Gathering.camp_sight()
+	var sight := Gathering.camp_sight() + BERTH
 	for y in range(home.y - sight, home.y + sight + 1):
 		for x in range(home.x - sight, home.x + sight + 1):
 			var cell := Vector2i(x, y)

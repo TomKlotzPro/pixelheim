@@ -96,3 +96,6 @@ onepage | --map saltmere charted worldmap | open=map_screen dest=saltmere_hamlet
 # Reach's road to the Sea Cave's mouth no pack hunts the hero (two gunners and a
 # crab, camped three cells off that road, shot at whoever walked past).
 led-sea-cave | --map saltmere --town-tier 1 --seen maren_tin --at 16,3 led --zoom play --level 5 --taken wenna_tidecaller --follow wenna_tidecaller | led=6,23 hp74/74 hunted 0 | travel quest hud combat
+# And to the reeds for Sela's inn, the second past a corner of the skeletons'
+# ground: in sight or not, the arrow leads round it (all three came).
+led-reeds | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --level 2 --at 48,40 led --zoom play | led=31,41 22,50 28,56 48,42 hp50/50 hunted 0 | travel quest hud combat
