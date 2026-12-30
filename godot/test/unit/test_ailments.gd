@@ -105,3 +105,11 @@ func test_a_stopped_hour_holds_them_as_they_were() -> void:
 	assert_true(caught.is_stunned() and caught.is_still())
 	caught.tick(1.0)
 	assert_false(caught.is_still(), "time goes on")
+
+
+## A cat's claws make a foe bleed, which no skill counts: the hero's own blow on
+## it was lost to a script error.
+func test_a_blow_counts_on_a_foe_whatever_it_suffers() -> void:
+	for kind: String in ["poison", "burn", "bleed", "stun", "chill"]:
+		assert_eq(HeroRules.against([kind] as Array[String], HeroRules.NO_PASSIVES), 1.0, kind)
+	assert_eq(HeroRules.against(["bleed", "burn"] as Array[String], HeroRules.NO_PASSIVES.merged({"againstBurn": 0.5}, true)), 1.5)

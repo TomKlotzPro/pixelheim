@@ -127,6 +127,7 @@ var _look_left := 0.0
 var _shadow: Sprite2D
 var _face: Texture2D
 var _by_bed := NO_CELL
+var _abed := false
 ## How it fights at its age (Pets.fights).
 var fights := {}
 var _lies := false
@@ -269,6 +270,13 @@ func come_up() -> void:
 	_appear()
 
 
+## The hero lies down for the night: to `foot`, a cell by their bed, and curled
+## up there at once.
+func to_bed(foot: Vector2i) -> void:
+	_by_bed = foot
+	_abed = true
+
+
 func _appear() -> void:
 	if not GameState.settings.reduce_motion:
 		modulate.a = 0.0
@@ -280,7 +288,7 @@ func _rested() -> void:
 	if down():
 		get_up(1.0)
 	hp = most()
-	if is_inside_tree() and _bed_foot(BED_BESIDE) != NO_CELL:
+	if is_inside_tree() and not _abed and _bed_foot(BED_BESIDE) != NO_CELL:
 		come_up()
 
 
@@ -296,10 +304,11 @@ func _physics_process(delta: float) -> void:
 		_smells = NO_CELL
 		if hero.distance_to(Packs.middle(_by_bed)) > BED_LEFT:
 			_by_bed = NO_CELL
+			_abed = false
 		_ahead = Vector2.from_angle(rotate_toward(_ahead.angle(), went.angle(), SWINGS * delta))
 	if grows():
 		return
-	if global_position.distance_to(hero) > LOST:
+	if global_position.distance_to(hero) > LOST and not _abed:
 		come_up()
 	var fought := world.foes.in_fight(Foes.CALM_S)
 	_aloft = fought and _knows("wing")
@@ -409,7 +418,7 @@ func _stand(delta: float) -> void:
 		facing = Gait.dir_of(Packs.middle(_smells) - global_position)
 		play("idle" if _quiet < LOOKS.x else "sit")
 		return
-	if _quiet > SLEEPS_AFTER or (_by_bed != NO_CELL and _quiet > LOOKS.x):
+	if _quiet > SLEEPS_AFTER or (_by_bed != NO_CELL and (_abed or _quiet > LOOKS.x)):
 		play("sleep")
 		return
 	if _quiet > SITS_AFTER:

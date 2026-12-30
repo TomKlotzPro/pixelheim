@@ -56,9 +56,12 @@ static func unsolved(progression: ProgressionState, settlement: SettlementState)
 
 
 ## Its page in the journal, {title, step, detail}: {} before anything is found
-## and once her shop stands.
+## and once her shop stands. Once she has been spoken to it is no riddle any
+## more, and it says where to look.
 static func page(progression: ProgressionState, settlement: SettlementState) -> Dictionary:
 	if not CLUES.any(func(clue: String) -> bool: return clue in progression.story_seen) or not waiting(progression, settlement):
 		return {}
-	var part := "met" if MET in progression.story_seen else "cart" if FOUND in progression.story_seen else "clue"
+	var part := "met" if MET in progression.story_seen else "clue"
+	if part == "clue" and FOUND in progression.story_seen:
+		part = "carried" if SAUSAGE in progression.story_seen else "cart"
 	return {"title": words()["title"]}.merged(words()[part])

@@ -263,7 +263,8 @@ func fly(picture: Texture2D, from: Vector2, to: Vector2) -> void:
 
 ## The tabs along the page's top: each its "word", its "kind" (its colour),
 ## its "icon" and its "count" (-1: it counts nothing); an empty one is
-## pencilled in.
+## pencilled in. A page with more of them than the tab's own width leaves
+## room for says how wide each is, after its corner.
 func show_tabs(tabs: Array[Dictionary]) -> void:
 	var on := sheet("tabs")
 	Layout.clear(on)
@@ -274,21 +275,37 @@ func show_tabs(tabs: Array[Dictionary]) -> void:
 		var chosen := index == tab
 		var holder := Control.new()
 		holder.position = Vector2(m["at"][index][0], m["at"][index][1]) * Book.PX
-		holder.size = Vector2(m["box"][2], m["box"][3]) * Book.PX
+		var full := int(m["box"][2])
+		var wide := int(m["at"][index][2]) if (m["at"][index] as Array).size() > 2 else full
+		holder.size = Vector2(wide, m["box"][3]) * Book.PX
 		holder.set_meta("chosen", chosen)  # What play.py's `focus` reads.
 		UiStyle.clicks(holder, _switch.bind(index))
 		on.add_child(holder)
-		holder.add_child(stamp("shared/tab_" + ("on" if chosen else "none" if count == 0 else String(one["kind"])), 0, 0))
+		var paper_tab := stamp("shared/tab_" + ("on" if chosen else "none" if count == 0 else String(one["kind"])), 0, 0)
+		holder.add_child(_narrowed(paper_tab, full - wide) if wide < full else paper_tab)
 		var lift := Vector2(0, m["on"]) if chosen else Vector2.ZERO
 		var tone := LIT if chosen else UiStyle.FADED if count == 0 else UiStyle.INK
 		var digits := 0 if chosen or count <= 0 else mini(2, str(count).length())
 		var at: Array = m["icon"][digits]
 		var picture: Texture2D = one["icon"]
-		holder.add_child(icon(SkillsScreen.pencilled(picture, "far") if count == 0 and not chosen else picture, float(at[0]), float(at[1]) + lift.y))
+		var by := Vector2(-floorf((full - wide) / 2.0), 0)
+		holder.add_child(icon(SkillsScreen.pencilled(picture, "far") if count == 0 and not chosen else picture, float(at[0]) + by.x, float(at[1]) + lift.y))
 		if digits > 0:
-			word(holder, m["count"][digits], str(mini(count, 99)), tone, true)
-		var room := (float(m["word"]["box"][2]) - 3.0) * Book.PX
-		word(holder, m["word"], String(one["word"]), tone, chosen and Book.wide(String(one["word"]), int(m["word"]["size"]), true) <= room, lift)
+			word(holder, m["count"][digits], str(mini(count, 99)), tone, true, by)
+		var under: Dictionary = m["word"]
+		word(holder, under.merged({"box": [0, under["box"][1], wide, under["box"][3]]}, true), String(one["word"]), tone, chosen and Book.wide(String(one["word"]), int(under["size"]), true) <= (wide - 3) * Book.PX, lift)
+
+
+## `tab` with `less` of its middle left out, its two ends side by side.
+func _narrowed(whole: TextureRect, less: int) -> Control:
+	var out := Control.new()
+	out.position = whole.position
+	var size := whole.texture.get_size()
+	var left := floorf((size.x - less) / 2.0)
+	out.add_child(Book.drawn(Ink.part(whole.texture, Rect2(0, 0, left, size.y)), Vector2.ZERO))
+	out.add_child(Book.drawn(Ink.part(whole.texture, Rect2(left + less, 0, size.x - less - left, size.y)), Vector2(left, 0)))
+	whole.free()
+	return out
 
 
 # ---- the ribbons -----------------------------------------------------------------------

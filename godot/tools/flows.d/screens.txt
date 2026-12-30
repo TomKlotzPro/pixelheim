@@ -148,6 +148,13 @@ pack-carry | --map town inventory | open=inventory_screen carry=25/90 | screen
 pack-verdicts | --map town --level 20 --wear arch_staff,steel_axe,iron_sword,tower_shield,leather_armor inventory --tab weapons | open=inventory_screen verdict=better 3 worse 2 | screen
 fit-pack-verdict | --map town --level 20 --wear arch_staff,steel_axe,iron_sword inventory --keys d,s overflow --lang fr | open=inventory_screen overflow=0 verdict=.*better.* | screen lang
 fit-pack-verdict-large | --map town --level 20 --wear arch_staff,steel_axe,iron_sword large inventory --keys d,s overflow --lang fr | open=inventory_screen overflow=0 verdict=.*better.* | screen lang
+fit-pack-quest | --map town inventory --tab quest overflow --lang fr | open=inventory_screen overflow=0 | screen lang
+fit-pack-quest-large | --map town large inventory --tab quest overflow --lang fr | open=inventory_screen overflow=0 | screen lang
+fit-pack-quest-en | --map town inventory --tab quest overflow --lang en | open=inventory_screen overflow=0 | screen lang
+fit-barrel | --map town_house home --mode storage --keys s,s,s overflow --lang fr | open=home_screen overflow=0 | screen lang
+fit-barrel-large | --map town_house large home --mode storage --keys s,s,s overflow --lang fr | open=home_screen overflow=0 | screen lang
+fit-barrel-all | --map town_house home --mode storage --keys s,e overflow --lang en | open=home_screen overflow=0 | screen lang
+fit-map-goal-large | --map overworld --level 6 --day 3 --town-tier 1 --seen maren_tin --delivered slime_trouble --taken mira_moss --follow mira_moss --routes all charted large worldmap overflow --lang fr | open=map_screen overflow=0 page=overworld | screen lang travel quest
 fit-pack-craft-large | --map town large inventory --tab craft --keys s,s overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-craft-large-en | --map town large inventory --tab craft --keys s,s overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # A pack whose first row's description runs past three lines of the big

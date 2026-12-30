@@ -60,6 +60,8 @@ var blank: Label
 ## The waypoints, and the legend at their foot.
 var side_column: VBoxContainer
 var title: Label
+## The goal's diamond after the title, where only the title names its place.
+var goal := MapLegend.Swatch.new()
 ## « Map 2 / 6 », between the pen's arrows that turn the page.
 var pager: Control
 var counter: Label
@@ -78,6 +80,7 @@ func _open() -> void:
 	here = Atlas.outside(world.map).get("mapId", world.map.id)
 	open_book(_named(here), art.marks["title"])
 	title = book.get_node("title")
+	title.add_child(goal)
 	_add_land()
 	_add_side()
 	_add_pager()
@@ -276,6 +279,8 @@ func _show() -> void:
 	blank.visible = painting.bare()
 	# The country's own name is on the page where it has its cartouche.
 	title.text = _named(page) if not painting.country.cartouche.has_area() else Depths.page_title(page)
+	goal.visible = painting.titled()
+	goal.position = Vector2(Layout.words_width(title) + 10.0, roundf((title.get_minimum_size().y - MapLegend.Swatch.SIDE) / 2.0))
 	pager.visible = pages.size() > 1
 	# "Map" before it: alone beside a dungeon's name it read as its floor.
 	counter.text = Text.t("Map %d / %d") % [pages.find(page) + 1, pages.size()]

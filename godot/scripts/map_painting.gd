@@ -146,6 +146,11 @@ func _lay_out() -> void:
 	rose = _bare_corner()
 
 
+## Whether only the page's title says where the hero is headed (MapPlaces).
+func titled() -> bool:
+	return places.titled(_named)
+
+
 ## Whether the page is blank but for a patch or two: next to nothing of it
 ## seen, and no place on it named.
 func bare() -> bool:
@@ -336,7 +341,8 @@ func village_box() -> Rect2:
 
 ## The chosen waypoint's tag: a slip of paper with its name in the red pen
 ## and the region it sets you down in, over its ring, off the doors of the
-## ways the page names (`named`: Atlas.page_labels).
+## ways the page names (`named`: Atlas.page_labels). Where it says the name of
+## where the hero is headed, it has the goal's diamond.
 func _name_destination(named: Array[Dictionary]) -> void:
 	if tag != null:
 		remove_child(tag)
@@ -355,7 +361,13 @@ func _name_destination(named: Array[Dictionary]) -> void:
 	lines.add_theme_constant_override("separation", 0)
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.add_child(lines)
-	lines.add_child(UiStyle.strong(destination["name"], 16, UiStyle.LAMP))
+	var called := HBoxContainer.new()
+	called.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lines.add_child(called)
+	var headed := places.headed(named)
+	if not headed.is_empty() and names.said_by_tag(headed):
+		called.add_child(MapLegend.Swatch.new())
+	called.add_child(UiStyle.strong(destination["name"], 16, UiStyle.LAMP))
 	var region := Waypoints.region_name(destination, _map_of(destination["mapId"]))
 	if region != "":
 		lines.add_child(UiStyle.label(region, 12, UiStyle.FADED))
@@ -449,10 +461,10 @@ func _draw() -> void:
 	# diamond; where the hero is headed, a diamond; both under the hero's mark.
 	var story := places.story_cell()
 	if story != Bearing.NOWHERE:
-		_diamond(_diamond_at(story, mark + STORY_GROW), mark + STORY_GROW, true)
+		diamond(_diamond_at(story, mark + STORY_GROW), mark + STORY_GROW, true)
 	var goal := places.goal_cell()
 	if goal != Bearing.NOWHERE:
-		_diamond(_diamond_at(goal, mark + 6.0), mark + 6.0)
+		diamond(_diamond_at(goal, mark + 6.0), mark + 6.0)
 	if home:
 		var shape: Array = MapGround.STAMPS["pin"]
 		draw_texture_rect_region(MapGround.SHEET, Rect2(_hero_box().position - Vector2(0, _pose.y), Vector2(shape[1], shape[2])), Rect2(0, shape[0], shape[1], shape[2]))
@@ -496,7 +508,7 @@ static func draw_road(canvas: CanvasItem, runs: Array) -> void:
 ## A gold diamond with a dark rim, `size` px across, its points on the
 ## screen's pixels; `hollow` (the main story's, behind the goal) a ring of
 ## gold between dark lines, the page showing through.
-func _diamond(center: Vector2, size: float, hollow := false) -> void:
+func diamond(center: Vector2, size: float, hollow := false) -> void:
 	var at := Waypoints.snap_point(center, _shown)
 	for band: Array in Waypoints.diamond_bands(floorf(size / 2.0), hollow, _shown):
 		var color := GOAL if band[2] else UiStyle.NIGHT

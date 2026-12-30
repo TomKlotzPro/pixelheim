@@ -477,6 +477,12 @@ func apply(state: Dictionary) -> void:
 	# A save that won a keepsake before its family could come home finds
 	# them home (PIX-255: Wenna at Sela's inn, with the ladle won).
 	holdings.come_home(true)
+	# A quest's things weigh nothing any more (v0.526): those a hero had put in
+	# the barrel to walk lighter are back in the pack, under their own tab.
+	var stored: Dictionary = settlement.house.get("storage", {})
+	for item_id: String in stored.keys():
+		if Catalog.item(item_id).get("quest", false):
+			household.take_item(item_id, int(stored[item_id]))
 	# One made while the dawn's scenes played finds the fountain built.
 	if Bells.over(progression):
 		holdings.scale_in_fountain()

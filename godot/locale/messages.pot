@@ -3425,6 +3425,10 @@ msgid "At half health every named monster roars and gains a move that fits it: G
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At home, the barrel has a Put it all away: everything goes in but your potions, your food and what a quest is waiting for. A whole stack goes in or out at once"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At level 5 the rank-up opens with no LEVEL UP left frozen behind you"
 msgstr ""
 
@@ -4729,6 +4733,10 @@ msgid "Everything found its new place: chests, monsters, waypoints, signs and vi
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Everything in Its Place"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Everything is synthesised live in your browser, no audio files"
 msgstr ""
 
@@ -5218,6 +5226,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Going through a door, your hero now fades into it instead of standing over it while the place changes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Going to bed is seen: boots at the foot of the bed, the lamps out one by one, the moon over the floor, then the morning at the window. Any key goes straight to the morning"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6789,6 +6801,10 @@ msgid "On the first night, the burning houses light the square in soft pools: no
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On the map, a gold diamond stands beside the name of the place to go to, and beside the waypoint that takes you nearest"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On the map, one click chooses and the next one travels. What can't be undone asks first, and a hero you deleted can be brought back"
 msgstr ""
 
@@ -7341,6 +7357,10 @@ msgid "QUESTS! Five promises around the village: slimes for Sela, cheese for Bra
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Quest things have a tab of their own in the pack and weigh nothing. Those left in the barrel come back by themselves"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Quick Hands"
 msgstr ""
 
@@ -7862,6 +7882,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Sign for a building on the square and the board steps aside, so you see it rise"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Sign two or three deeds for your house at one visit and it is one house that grows, from what stood there into the last of them"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9369,6 +9393,10 @@ msgid "The dreams, the collar, the Vault's door and both endings play in the rea
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The egg waits in the middle of the rug before the hearth, clear of the pots"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The ending's closing captions stay on screen longer once typed, so the last words can be read: about three seconds when you come home, and as long as the music allows when you stay"
 msgstr ""
 
@@ -9674,6 +9702,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The level over a foe that sits or sleeps comes down to it, and in the journal a chapter's name no longer runs under the letter beside it."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The life bar of a boss who gives up is empty: it counts down to the moment they stop, not to the last breath"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10901,6 +10933,10 @@ msgid "What the Depths Keep"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "What was dropped on the path by the wall glints now, and the journal says where to look once you have met the one who lost it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "What you buy for the village rises in front of you, a place at a time: the ruin, the frame, the house"
 msgstr ""
 
@@ -10970,6 +11006,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "When the music arrives while another tune plays, it takes over in a soft crossfade instead of waiting for the next change of place"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "When the point left to spend is for a seal, the Stats page opens on it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11262,6 +11302,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your blows count again on a foe your cat has made bleed"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -25649,6 +25693,10 @@ msgid "Hortense would stop here for good, with a roof over the two of them."
 msgstr ""
 
 #: assets/data/story.json
+msgid "Hortense's two would come out for it. Her broken cart is just round the corner of the wall."
+msgstr ""
+
+#: assets/data/story.json
 msgid "I am no good with small fires. ...Bring it home."
 msgstr ""
 
@@ -25738,6 +25786,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "One morning, before the stalls open, Fafnyr comes up the street on foot. He stops at the house Pixelheim had to build twice."
+msgstr ""
+
+#: assets/data/story.json
+msgid "One sausage, one bite short, in the satchel."
 msgstr ""
 
 #: assets/data/story.json
@@ -25857,7 +25909,7 @@ msgid "The tally marks"
 msgstr ""
 
 #: assets/data/story.json
-msgid "The two behind her skirts know a good deal. They would come out for one."
+msgid "The two behind her skirts lost one on the path, at the corner of the wall. They would come out for it."
 msgstr ""
 
 #: assets/data/story.json
@@ -29729,6 +29781,14 @@ msgid "Display %s"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Done: %d more in the barrel."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Everything but your potions, your food and what a quest is waiting for."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "In your pack:"
 msgstr ""
 
@@ -29738,6 +29798,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Needs:"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Nothing left here that wants putting away."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -29758,6 +29822,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "On the shelf:"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Put it all away"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -29829,6 +29897,10 @@ msgid "You: %s"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "all of it"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "display"
 msgstr ""
 
@@ -29838,6 +29910,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "have %d"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "put away"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30030,6 +30106,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Potions"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Quest"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -30498,10 +30578,6 @@ msgstr ""
 
 #: scripts/map_legend.gd
 msgid "Post roads"
-msgstr ""
-
-#: scripts/map_legend.gd
-msgid "Quest"
 msgstr ""
 
 #: scripts/map_legend.gd

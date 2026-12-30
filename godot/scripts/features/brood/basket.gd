@@ -1,10 +1,12 @@
 class_name Basket
 extends MapLayer
 ## areas: rooms +town_house*
-## The iron basket by the great hearth of the castle, and what is in it
-## (Brood.piece): the egg, its fire going slowly round, then its shell.
+## The iron basket before the great hearth of the castle, in the middle of its
+## rug, and what is in it (Brood.piece): the egg, its fire going slowly round,
+## then its shell. Nothing stands behind it, whatever the house has bought
+## (it stood over the cooking pot).
 
-const CELL := Vector2i(6, 4)
+const CELL := Vector2i(8, 5)
 const GROUP := "egg_basket"
 
 

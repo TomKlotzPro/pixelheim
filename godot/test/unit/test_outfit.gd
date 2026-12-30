@@ -93,7 +93,9 @@ func test_every_piece_is_drawn_on_the_diagonals_standing_and_walking() -> void:
 			for row: int in [FigureArt.HERO["down_right"][0], FigureArt.HERO["up_right"][0]]:
 				for column in int(rig["columns"]):
 					var cell := HeroArt._image(layer).get_region(Rect2i(column * HeroArt.CELL, row * HeroArt.CELL, HeroArt.CELL, HeroArt.CELL))
-					if cell.is_invisible() == wanted.has(column):
+					# The night's shirt has its waking there, in the ways between (HeroArt.NIGHT).
+					var waking := layer == "body_night" and HeroArt.NIGHT.any(func(one: Array) -> bool: return one[0] == Vector2i(column, row))
+					if cell.is_invisible() == (wanted.has(column) or waking):
 						fail_test("%s, row %d, column %d" % [layer, row, column])
 
 

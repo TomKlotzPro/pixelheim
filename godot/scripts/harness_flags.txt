@@ -97,7 +97,7 @@ pause |  | the pause menu | pause | 340
 scanlines |  | with pause or options: the scanlines on
 inventory |  | the pack, worth reading: a fine sword, armour and a ring worn, potions | inventory | 360
 heavy |  | with inventory: wolf pelts piled in until the pack weighs a good third over what the hero can carry (PIX-626: the doll's weight bar red, overloaded)
---tab | <n|name> | the tab the opened screen shows: shop by number; inventory by name (all, weapons, apparel, potions, food, misc, craft) and journal by name (quests, letters, post, book, reign, feats)
+--tab | <n|name> | the tab the opened screen shows: shop by number; inventory by name (all, weapons, apparel, potions, food, misc, quest, craft) and journal by name (quests, letters, post, book, reign, feats)
 codex |  | the codex, a record to read | codex | 370
 bestiary |  | with codex: every kind met, its trick seen
 quest |  | the elder's conversation closes: Maren's tin opened, its letters and her quest taken (PIX-253) | quest | 380
@@ -126,6 +126,7 @@ picked |  | every patch on the map picked today and what it gave spent (the pack
 chest |  | with --map town: the nook chest faced and opened | chest | 530
 station |  | the room's first station (a cauldron, a forge), or the one above --at's cell (PIX-402: the smithy's coal bed), faced and E pressed; the report adds tab= (PIX-234) | station | 540
 sleep |  | with --map town_inn: the room's first bed faced, E pressed and its price said yes to, a night slept; the report adds clock= (PIX-246, PIX-687) | sleep | 550
+--sleep-at | <s,s,...> | a night slept is seen as a player sees it (SleepScene; harness runs cut to the morning), held at each of those seconds for a picture beside the shot (shot_0.50.png); with sleep, or --keys in Sela's tent; the report adds nap= | sleep_at | 715
 --hunted | <ids> | named monsters already slain before the map loads (PIX-156; PIX-255: their lairs empty, a dungeon's shortcut open, a keepsake's family home); the report adds home= for them | hunted | 560
 reveal |  | the town risen (PIX-147): the lamps' stop, then the age's; with --hunted, the first one's homecoming (or the door of whoever its keepsake brought home, PIX-255) | reveal | 570
 rebuilt |  | back from the board with something built: the town redrawn, faded in, then its tour (PIX-238) | rebuilt | 580
@@ -133,7 +134,7 @@ standing |  | the village's new name for the courier (Standing), told on the squ
 crowning |  | the morning after the first night in the castle (Crowning): everybody on the square with a crown, the question, and the crown on; with --town-tier 4 --house-tier 4, by day; --keys e,e,right,e walks it to its end; the report adds crowned= | crowning | 586
 country |  | the morning after the fifth place joined (Country): everybody on the square with the envoys, the name, the flag, and that evening's supper; with --town-tier 4 --house-tier 4, by day; the report adds country= | country | 587
 hubtour |  | a hub grown since its last tour has its tour as the run arrives there (PIX-324: with --routes; other runs skip it); the report adds tour=
---rise | <project> | back from the board with that project built (or `house`, the hero's own grown to its --house-tier): its stop on the tour, the ruin giving way and the building rising in dust and confetti, then its name and what it brings (PIX-264); --wait counts from the rise; the report adds rise= | rise | 590
+--rise | <project> | back from the board with that project built (or `house`, the hero's own grown to its --house-tier; `houses`, by every deed up to it at once): its stop on the tour, the ruin giving way and the building rising in dust and confetti, then its name and what it brings (PIX-264); --wait counts from the rise; the report adds rise= | rise | 590
 ending |  | the ending (PIX-150; PIX-253 step 10): Morvax told "Come home.", the festival and the tour's first stop, his answer; the report adds ending= | ending | 600
 stay |  | with ending: Morvax told "Stay with them.", the lanterns ending (PIX-253 step 10)
 --seen | <ids> | stories already told this hero | seen | 610

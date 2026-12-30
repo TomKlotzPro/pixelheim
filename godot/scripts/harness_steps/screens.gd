@@ -129,6 +129,8 @@ func step_inventory() -> void:
 	GameState.upkeep.equip(armor["uid"])
 	GameState.upkeep.equip(ring["uid"])
 	GameState.pack.items.merge({"potion_hp": 3, "antidote": 1, "wolf_pelt": 2})
+	if flags.value("--tab") == "quest":
+		GameState.pack.items.merge({"letter_hale": 1, "oskars_shield": 1, "biscuit_tin": 1, "wisp_jar": 1})
 	if flags.has("heavy"):
 		_overload()
 	world.screens.open_inventory()
@@ -229,7 +231,7 @@ func step_home() -> void:
 	# The workbench fitted, as the shelf's E does: without it a craft is refused (trade.at_station).
 	if mode == "workbench":
 		GameState.settlement.house["workbench"] = true
-	GameState.pack.items.merge({"potion_hp": 4, "gem": 1})
+	GameState.pack.items.merge({"potion_hp": 4, "gem": 1, "letter_hale": 1})
 	var screen := preload("res://scripts/home_screen.gd").new()
 	screen.mode = mode
 	world.add_child(screen)
