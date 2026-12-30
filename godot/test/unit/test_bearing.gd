@@ -96,6 +96,23 @@ func test_a_followed_quest_leads_and_then_says_to_hand_it_in() -> void:
 	assert_eq(lead["cell"], Vector2i(int(vex["x"]), int(vex["y"])), "to Vex herself")
 
 
+## His own quest, or a letter for him, while the captain is out before a great
+## camp: to him there, and said; to his post again once he is home.
+func test_the_captain_out_with_the_company_is_found_there() -> void:
+	state.progression.quests["fenwick_locket"] = {"progress": 1, "done": false}
+	var leads := func() -> Array: return [
+		Bearing.of_quest(Quests.by_id("fenwick_locket"), state.progression, state.settlement, {"fenwicks_locket": 1}),
+		Bearing._of_post(Post.piece("charge_orders"), state.progression, state.settlement)]
+	var home: Array = leads.call().map(func(lead: Dictionary) -> Array: return [lead["map_id"], lead["cell"], lead["step"]])
+	for camp: Dictionary in Realm.camps().filter(func(entry: Dictionary) -> bool: return entry["lead"] == Guard.CAPTAIN):
+		state.settlement.realm["out"] = {"camp": camp["id"], "since": 0}
+		for lead: Dictionary in leads.call():
+			assert_eq([lead["map_id"], lead["cell"]], [camp["mapId"], Battles.captains_cell(camp["id"])], lead["title"])
+			assert_string_contains(lead["step"], "is out with the company: %s" % camp["land"])
+	Realm.recall(state)
+	assert_eq(leads.call().map(func(lead: Dictionary) -> Array: return [lead["map_id"], lead["cell"], lead["step"]]), home)
+
+
 func test_a_followed_quest_done_hands_back_to_the_story() -> void:
 	state.progression.tracked = "herbs_for_vex"
 	assert_true(_lead()["main"], "not taken yet: the story leads")

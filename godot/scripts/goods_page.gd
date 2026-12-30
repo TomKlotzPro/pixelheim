@@ -95,12 +95,7 @@ func open_list() -> void:
 ## first time it is asked for.
 func sheet(called: String) -> Control:
 	if not _sheets.has(called):
-		var made := Control.new()
-		made.name = called
-		made.size = Touch.DESIGN
-		made.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		book.add_child(made)
-		_sheets[called] = made
+		_sheets[called] = super(called)
 	return _sheets[called]
 
 
@@ -111,13 +106,7 @@ func art(layer: String, frame := -1) -> Texture2D:
 	if not _art_kept.has(key):
 		var strip: Array = (paper.get("strips", {}) as Dictionary).get(layer + ".png", [])
 		var whole := Book.texture(layer)
-		if strip.is_empty():
-			_art_kept[key] = whole
-		else:
-			var cut := AtlasTexture.new()
-			cut.atlas = whole
-			cut.region = Rect2(int(strip[0]) * posmod(frame, int(strip[2])), 0, strip[0], strip[1])
-			_art_kept[key] = cut
+		_art_kept[key] = whole if strip.is_empty() else Ink.part(whole, Rect2(int(strip[0]) * posmod(frame, int(strip[2])), 0, strip[0], strip[1]))
 	return _art_kept[key]
 
 
@@ -254,12 +243,7 @@ func press(room: Rect2, does: Callable, tip := "") -> Control:
 	# Its tooltip is a window that samples as its owner does: crisp (PIX-384).
 	out.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if does.is_valid():
-		out.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				out.accept_event()
-				does.call()
-		)
+		UiStyle.clicks(out, does)
 	book.add_child(out)
 	return out
 
@@ -291,14 +275,8 @@ func show_tabs(tabs: Array[Dictionary]) -> void:
 		var holder := Control.new()
 		holder.position = Vector2(m["at"][index][0], m["at"][index][1]) * Book.PX
 		holder.size = Vector2(m["box"][2], m["box"][3]) * Book.PX
-		holder.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		holder.set_meta("chosen", chosen)  # What play.py's `focus` reads.
-		holder.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				holder.accept_event()
-				_switch(index)
-		)
+		UiStyle.clicks(holder, _switch.bind(index))
 		on.add_child(holder)
 		holder.add_child(stamp("shared/tab_" + ("on" if chosen else "none" if count == 0 else String(one["kind"])), 0, 0))
 		var lift := Vector2(0, m["on"]) if chosen else Vector2.ZERO
@@ -343,14 +321,8 @@ func show_ribbons(m: Dictionary, names: Array, pick: Callable, signs := {}) -> v
 		var chip := Control.new()
 		chip.position = Vector2(x, 0) * Book.PX
 		chip.size = Vector2(wide[at], float(m["touch"])) * Book.PX
-		chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		chip.set_meta("chosen", open)  # What play.py's `focus` reads (PlayBridge.chosen).
-		chip.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				get_viewport().set_input_as_handled()
-				pick.call(at)
-		)
+		UiStyle.clicks(chip, pick.bind(at))
 		on.add_child(chip)
 		var ribbon := "shared/ribbon_tab_open" if open else "shared/ribbon_tab"
 		chip.add_child(stretched(ribbon, Rect2(-1, float(m["top"]) - 1.0, wide[at] + 4.0, art(ribbon).get_size().y)))
@@ -554,8 +526,9 @@ func show_card(says: Dictionary) -> void:
 				on.add_child(Book.drawn(face, Vector2(m["stamp"][0], m["stamp"][1]) - face.get_size() / Book.PX, 2))
 			else:
 				on.add_child(stamp("shared/picture_" + String(says["kind"]), m["stamp"][0], m["stamp"][1]))
-				var picture: Texture2D = says["icon"]
-				on.add_child(Book.drawn(picture, Vector2(m["icon"][0], m["icon"][1]) - (picture.get_size() / 2.0).round()))
+				if says.get("icon") != null:
+					var picture: Texture2D = says["icon"]
+					on.add_child(Book.drawn(picture, Vector2(m["icon"][0], m["icon"][1]) - (picture.get_size() / 2.0).round()))
 		if String(says.get("worth", "")) != "":
 			var worth := word(on, m["worth"], String(says["worth"]), LIT, true, Vector2(2.5, 0))
 			on.add_child(stamp("shared/coin_small", span(worth).x + float(m["coin"][0]), m["coin"][1]))
@@ -720,9 +693,7 @@ func pull(out := 1.0) -> void:
 func _thread(on: Control, layer: String, cut: Vector2, out: float, way: Vector2) -> void:
 	var line := piece(layer)
 	var rest := art(layer).get_size() - cut
-	var shown := AtlasTexture.new()
-	shown.atlas = art(layer)
-	shown.region = Rect2(cut, Vector2(rest.x if way.x == 0.0 else roundf(rest.x * out), rest.y if way.y == 0.0 else roundf(rest.y * out)))
+	var shown := Ink.part(art(layer), Rect2(cut, Vector2(rest.x if way.x == 0.0 else roundf(rest.x * out), rest.y if way.y == 0.0 else roundf(rest.y * out))))
 	line.position += cut * Book.PX
 	line.texture = shown
 	line.size = shown.region.size * Book.PX

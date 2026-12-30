@@ -8,17 +8,12 @@ extends RefCounted
 ## either's road. Worked out from the day and the realm alone: nothing is
 ## saved. features/safe_roads walks them.
 
-const DATA := "res://assets/data/roads.json"
 ## Mixed into every day's roll.
 const SEED := 520
 
-static var _doc := {}
-
 
 static func data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string(DATA)))
-	return _doc
+	return Text.doc("roads")
 
 
 ## Whether anybody is on a road at this hour, under this sky: nobody at night

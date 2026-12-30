@@ -52,26 +52,12 @@ static func still() -> bool:
 	return GameState.settings.reduce_motion
 
 
-## A layer of the page, everything on it in the page's own pixels.
-func sheet(called: String) -> Control:
-	var layer_ := Control.new()
-	layer_.name = called
-	layer_.size = Touch.DESIGN
-	layer_.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book.add_child(layer_)
-	return layer_
-
-
 ## A place that takes a finger or the mouse, `room` in the art's pixels.
 func touched(room: Rect2, does: Callable) -> Control:
 	var place := Control.new()
 	place.position = room.position * Book.PX
 	place.size = room.size * Book.PX
-	place.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	place.gui_input.connect(func(event: InputEvent) -> void:
-		if clicked(event):
-			does.call()
-	)
+	UiStyle.clicks(place, does)
 	return place
 
 

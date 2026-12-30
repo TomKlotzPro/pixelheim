@@ -304,6 +304,15 @@ func verdict(piece: Dictionary) -> String:
 	return "mixed" if up and down else "better" if up else "worse" if down else "same"
 
 
+## The piece of `item_id` that waits in the pack, better than what's worn in its
+## place, {} when there is none.
+func waiting(item_id: String) -> Dictionary:
+	for piece in owner.pack.gear:
+		if piece["itemId"] == item_id and verdict(piece) == "better":
+			return piece
+	return {}
+
+
 ## Whether two pieces' damage grows with the same stat (armour with none).
 static func same_scaling(piece: Dictionary, worn: Dictionary) -> bool:
 	return Catalog.item(piece["itemId"]).get("scaling", "") == Catalog.item(worn["itemId"]).get("scaling", "")

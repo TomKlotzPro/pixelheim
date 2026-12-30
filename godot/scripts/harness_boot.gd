@@ -228,7 +228,7 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		GameState.progression.prologue = Prologue.DONE
 		GameState.world.steps = 0.0
 		GameState.world.map_id = "town"
-		var spawn: Dictionary = Catalog._data()["townSpawn"]
+		var spawn: Dictionary = Catalog.town_spawn()
 		GameState.world.cell = Vector2i(int(spawn["x"]), int(spawn["y"]))
 		GameState.pack.remove_item("chancellors_letter")
 	if flags.has("--house-tier"):

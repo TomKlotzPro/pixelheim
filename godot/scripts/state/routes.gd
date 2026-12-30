@@ -30,7 +30,7 @@ const HUT := Vector2i(3, 3)
 
 
 static func _data() -> Dictionary:
-	return Post._data()["routes"]
+	return Text.doc("post")["routes"]
 
 
 ## Every route, in the data's order.
@@ -48,10 +48,7 @@ static func places() -> Array[String]:
 
 ## The route to `place`, {} for none.
 static func route(place: String) -> Dictionary:
-	for entry: Dictionary in all():
-		if entry["place"] == place:
-			return entry
-	return {}
+	return Catalog.one(all(), place, "place")
 
 
 ## Every fork a signpost may stand at, in the data's order.
@@ -60,10 +57,7 @@ static func forks() -> Array:
 
 
 static func fork(fork_id: String) -> Dictionary:
-	for entry: Dictionary in forks():
-		if entry["id"] == fork_id:
-			return entry
-	return {}
+	return Catalog.one(forks(), fork_id)
 
 
 ## A cell as the data writes it: [x, y].

@@ -11,13 +11,9 @@ const LOOP: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), V
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const CORNERS: Array[Vector2i] = [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/npcs.json")))
-	return _doc
+	return Text.doc("npcs")
 
 
 ## The fixed townsfolk, every map's, whatever the town's age (on_map says

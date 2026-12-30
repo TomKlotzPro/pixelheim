@@ -33,11 +33,6 @@ func _title() -> String:
 
 
 ## The picture and the words under it lie as the great map's do (RealmScreen).
-func _lay() -> void:
-	marks["news"] = marks["realm_news"]
-	super()
-
-
 func _words_at() -> String:
 	return "realm"
 
@@ -166,10 +161,7 @@ static func sprite_of(hire: Dictionary) -> String:
 
 ## Their portrait, cut to a stamp's window.
 static func _face(sprite: String) -> Texture2D:
-	var cut := AtlasTexture.new()
-	cut.atlas = Faces.of(sprite)
-	cut.region = Rect2(7, 8, 50, 56)
-	return cut
+	return Ink.part(Faces.of(sprite), Rect2(7, 8, 50, 56))
 
 
 ## Their head as the village sees it, for their row: the tallest of them is
@@ -178,10 +170,7 @@ static func _head(sprite: String) -> Texture2D:
 	var frames := Figures.still(Figures.villager(sprite))
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))
-	var cut := AtlasTexture.new()
-	cut.atlas = whole.atlas
-	cut.region = Rect2(whole.region.position + Vector2(whole.region.size.x / 2.0 - 8.0, maxf(drawn.end.y - 33.0, drawn.position.y)), Vector2(16, 16))
-	return cut
+	return Ink.part(whole, Rect2(whole.region.size.x / 2.0 - 8.0, maxf(drawn.end.y - 33.0, drawn.position.y), 16, 16))
 
 
 func _rows() -> Array[Dictionary]:
@@ -274,11 +263,7 @@ func _paid(signs: Callable) -> String:
 
 ## The middle of the flag's cloth, for its row.
 static func _cloth() -> Texture2D:
-	var whole := WorldArt.texture("things", "standard_crown")
-	var cut := AtlasTexture.new()
-	cut.atlas = whole.atlas
-	cut.region = Rect2(whole.region.position + Vector2(4, 13), Vector2(16, 16))
-	return cut
+	return Ink.part(WorldArt.texture("things", "standard_crown"), Rect2(4, 13, 16, 16))
 
 
 ## The table left for the standard beside it, and its two questions.

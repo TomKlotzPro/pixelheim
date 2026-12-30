@@ -46,20 +46,18 @@ static func named(name: String, start := "") -> Array:
 ## nothing of the family does).
 static func texture(name: String, piece: String, frame := 0, lit := false) -> AtlasTexture:
 	# The crown's standard is hung with the flag the country has (Realm.flag),
-	# and its arms and its crates wear that flag's cloth.
+	# and its arms, its crates and its tents wear that flag's cloth.
 	if piece == "standard_crown":
 		piece = "standard_" + Realm.flag(GameState.settlement)
-	elif piece in ["spear_rack", "supply_crates"]:
-		piece += "_" + Realm.flag(GameState.settlement).get_slice("_", 0)
+	elif piece in ["spear_rack", "supply_crates"] or (piece == "crown" and name == TentArt.FAMILY):
+		piece = Realm.clothed(piece, family(name), GameState.settlement)
 	var key := "%s/%s/%d/%s" % [name, piece, frame, lit]
 	if not _cuts.has(key):
 		var sheet := (LIT if lit else SHEET) % name
 		var cut: AtlasTexture = null
 		if ResourceLoader.exists(sheet):
 			var at: Array = about(name, piece)["at"]
-			cut = AtlasTexture.new()
-			cut.atlas = load(sheet)
-			cut.region = Rect2(float(at[0]) + frame * float(at[2]), float(at[1]), float(at[2]), float(at[3]))
+			cut = Ink.part(load(sheet), Rect2(float(at[0]) + frame * float(at[2]), float(at[1]), float(at[2]), float(at[3])))
 		_cuts[key] = cut
 	return _cuts[key]
 

@@ -85,3 +85,14 @@ func test_the_jetty_bites_then_rests() -> void:
 func test_pixelheim_sends_the_hero_to_saltmere() -> void:
 	assert_eq(Quests.for_giver("kid_pip").map(func(q: Dictionary) -> String: return q["id"]), ["pip_fish"])
 	assert_string_contains(Quests.by_id("pip_fish")["accepted"], "Saltmere")
+
+
+func test_the_tidecaller_leaves_a_piece_worth_wearing_each_time() -> void:
+	for seed_id in 20:
+		var state: Node = autofree(GameStateScript.new())
+		var dice := RandomNumberGenerator.new()
+		dice.seed = seed_id
+		state.roll = dice.randf
+		var before: int = state.pack.gear.size()
+		state.spoils.defeat_monster(Hunts.fighter("tidecaller"), "seacave", "", 4)
+		assert_eq(state.pack.gear.size(), before + 1, "dice %d" % seed_id)

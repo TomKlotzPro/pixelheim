@@ -116,7 +116,9 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 		# time, then rare.
 		var once := String(carried.get("once", ""))
 		var chance := float(carried.get("after", carried["chance"])) if once != "" and once in owner.progression.firsts else float(carried["chance"])
-		if owner.roll.call() < chance:
+		# What somebody asked for is sure until there is enough of it: a den of
+		# two wolves at evens sent the hero home with one pelt, or none.
+		if owner.roll.call() < chance or owner.questing.still_asked(carried["itemId"]):
 			if once != "" and once not in owner.progression.firsts:
 				owner.progression.firsts.append(once)
 			owner.pack.add_item(carried["itemId"])
@@ -127,7 +129,10 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 		Gains.add_item(gains, fighter["carries"])
 	if fighter.has("named"):
 		log.append_array(hunted(fighter["named"]))
-	var kind := "boss" if Bestiary.is_boss(fighter["id"]) else ("elite" if fighter["elite"] else "normal")
+	# A chapter's great foe always leaves something worth the way down beside
+	# its relic: the Tidecaller, the first of them, left a strip of dried meat.
+	var great := Bestiary.is_boss(fighter["id"]) or Relics.kept_by(String(fighter.get("named", ""))) != ""
+	var kind := "boss" if great else ("elite" if fighter["elite"] else "normal")
 	# A pack that comes out only after dark drops more often (PIX-252).
 	var drop := Bestiary.roll_drop(floor_level, kind, owner.roll, forged, Packs.night_luck(fighter))
 	if drop.get("kind") == "gear":

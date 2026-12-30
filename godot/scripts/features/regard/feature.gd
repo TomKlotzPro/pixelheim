@@ -39,7 +39,7 @@ func stepped(world: World) -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.position.distance_to(feet) > (Regard.NEAR if near == null else near.position.distance_to(feet)):
 			continue
-		if villager.at_leisure() and _since(_greeted.get(villager.data["id"], -INF)) >= Regard.AGAIN_S:
+		if villager.at_leisure() and GameClock.since(_greeted.get(villager.data["id"], -INF)) >= Regard.AGAIN_S:
 			near = villager
 	if near == null:
 		return
@@ -47,7 +47,7 @@ func stepped(world: World) -> void:
 	_greeted[id] = GameClock.played()
 	near.greet(feet - near.position, GameState.has_seen(Crowning.CROWNED))
 	_last = {"who": id, "how": "bows" if GameState.has_seen(Crowning.CROWNED) else "nods", "said": ""}
-	if _since(_said) < Regard.WORD_S:
+	if GameClock.since(_said) < Regard.WORD_S:
 		return
 	for words in Regard.words(id, GameState):
 		var at := _over(world, near, words)
@@ -63,12 +63,6 @@ func stepped(world: World) -> void:
 static func _in_the_village(world: World) -> bool:
 	return world.map.id != RoomArt.HOME and Catalog.place_name(world.map.id) == Catalog.place_name("town") \
 			and GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE
-
-
-## The seconds of play since `at`; a clock begun again since is long ago.
-static func _since(at: float) -> float:
-	var past := GameClock.played() - at
-	return past if past >= 0.0 else INF
 
 
 ## Where `words` stand over `villager`'s head (WorldFx.say's `at`), INF

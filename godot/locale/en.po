@@ -1730,10 +1730,6 @@ msgid "The stores thank you. So does my nose. Here - you've earned it."
 msgstr "The stores thank you. So does my nose. Here - you've earned it."
 
 #: assets/data/progression.json
-msgid "The wolves den in the fields east of here - mind their teeth."
-msgstr "The wolves den in the fields east of here - mind their teeth."
-
-#: assets/data/progression.json
 msgid "There's my girl! Cross as ever. Thank you - the air's safe to breathe as long as she's singing."
 msgstr "There's my girl! Cross as ever. Thank you - the air's safe to breathe as long as she's singing."
 

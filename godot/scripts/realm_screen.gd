@@ -48,7 +48,6 @@ func _words_at() -> String:
 
 
 func _lay() -> void:
-	marks["news"] = marks["realm_news"]
 	super()
 	for index in Realm.camps().size():
 		press(Rect2(_at(Realm.camps()[index]["id"]) - Vector2(REACH.x / 2.0, REACH.y - 3.0), REACH), _touched.bind(index))
@@ -93,11 +92,9 @@ func _rows() -> Array[Dictionary]:
 func _card(row: Dictionary) -> Dictionary:
 	var entry := Realm.camp(row["camp"])
 	var led := Text.t("Led by %s") if entry["alone"] else Text.t("Led by %s, and you")
-	var face := AtlasTexture.new()
-	face.atlas = art("beasts/" + String(entry["foe"]))
-	face.region = Rect2(FACES[entry["foe"]], Vector2(50, 56))
 	return super(row).merged({
-		"line": led % Guard.one(entry["lead"])["name"], "picture": null, "face": face,
+		"line": led % Guard.one(entry["lead"])["name"], "picture": null,
+		"face": Ink.part(art("beasts/" + String(entry["foe"])), Rect2(FACES[entry["foe"]], Vector2(50, 56))),
 		"words": entry["report"] if row["done"] else entry["sent"] if row["camp"] == _away() else entry["words"],
 	}, true)
 
@@ -180,7 +177,4 @@ static func _figure(kind: String) -> Texture2D:
 	var drawn := Rect2(Ink.used(whole))
 	var size := drawn.size.min(ROW)
 	var head := Ink.head(frames, idle).get_center() + whole.get_size() / 2.0
-	var cut := AtlasTexture.new()
-	cut.atlas = whole.atlas
-	cut.region = Rect2(whole.region.position + (head - size / 2.0).round().clamp(drawn.position, drawn.end - size), size)
-	return cut
+	return Ink.part(whole, Rect2((head - size / 2.0).round().clamp(drawn.position, drawn.end - size), size))

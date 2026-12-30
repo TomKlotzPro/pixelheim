@@ -1135,6 +1135,47 @@
      19
     ]
    },
+   "nothing": {
+    "box": [
+     234,
+     124.667,
+     160,
+     19
+    ],
+    "size": [
+     26,
+     23,
+     20
+    ],
+    "align": "center",
+    "lines": 2,
+    "pitch": 28
+   },
+   "news": {
+    "words": {
+     "box": [
+      50,
+      143,
+      124,
+      17
+     ],
+     "size": [
+      24,
+      21
+     ],
+     "align": "center",
+     "lines": 2,
+     "pitch": 24
+    },
+    "strip": {
+     "top": 141,
+     "tall": [
+      12,
+      20
+     ],
+     "wider": 8
+    }
+   },
    "card": {
     "name": {
      "box": [

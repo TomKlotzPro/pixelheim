@@ -68,6 +68,7 @@ For any other script or tool, ask by what it does: `python3 godot/tools/layout.p
 - A door or a reload frees every foe at once. A lambda that may outlive its node keeps `get_instance_id()` and asks `instance_from_id()`: a freed capture is an error at each call.
 - Every menu extends `Screen`. Take a key as an event, never by polling `Input`: the screen and the hero would both act on it (`ui.md`).
 - Every word a player reads goes through `Text.t` or a data file, then `python3 godot/tools/i18n.py`, then its French in `locale/fr.po`.
+- Written once, use it: a data table is `Text.doc(name)`, its row `Catalog.one(rows, id, by)`, a piece of a picture `Ink.part(of, box)`, a click `UiStyle.clicks(thing, does)`, a page's layer `sheet(name)`, time since `GameClock.since(at)`.
 
 ## How a feature plugs in
 

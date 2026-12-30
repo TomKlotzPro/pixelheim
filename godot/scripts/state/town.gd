@@ -8,13 +8,9 @@ class_name Town
 const MAX_TIER := 4
 const TWO_32 := 4294967296
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/town.json")))
-	return _doc
+	return Text.doc("town")
 
 
 ## A town age by number, 0 (the Ashes, PIX-146) to MAX_TIER (the City).
@@ -129,11 +125,16 @@ static func project_blocker(project_id: String, progression: ProgressionState, s
 	var blockers := age_blockers(tier_number, progression, settlement)
 	if not blockers.is_empty():
 		return blockers[0] + "."
-	if gold < int(entry["cost"]["gold"]):
-		return Text.t("The treasury asks %d gold.") % entry["cost"]["gold"]
-	for item_id: String in entry["cost"]["items"]:
-		if int(items.get(item_id, 0)) < int(entry["cost"]["items"][item_id]):
-			return Text.t("It takes %s.") % Text.count(int(entry["cost"]["items"][item_id]), Catalog.item_name(item_id))
+	return _short_of(entry["cost"], gold, items)
+
+
+## What `cost` still wants of the treasury and the pack, "" for nothing.
+static func _short_of(cost: Dictionary, gold: int, items: Dictionary) -> String:
+	if gold < int(cost["gold"]):
+		return Text.t("The treasury asks %d gold.") % cost["gold"]
+	for item_id: String in cost["items"]:
+		if int(items.get(item_id, 0)) < int(cost["items"][item_id]):
+			return Text.t("It takes %s.") % Text.count(int(cost["items"][item_id]), Catalog.item_name(item_id))
 	return ""
 
 
@@ -146,10 +147,7 @@ static func works() -> Array:
 
 
 static func work(work_id: String) -> Dictionary:
-	for entry: Dictionary in works():
-		if entry["id"] == work_id:
-			return entry
-	return {}
+	return Catalog.one(works(), work_id)
 
 
 ## Whether a work is offered yet: its `needs` (a main quest step) met, and
@@ -180,12 +178,7 @@ static func work_blocker(work_id: String, progression: ProgressionState, settlem
 		return Text.t("Already built.")
 	if not work_offered(work_id, progression, settlement, post):
 		return Text.t("Finish the %s first.") % tier(int(entry["wish"]))["name"] if entry.has("wish") else String(entry["line"]) + "."
-	if gold < int(entry["cost"]["gold"]):
-		return Text.t("The treasury asks %d gold.") % entry["cost"]["gold"]
-	for item_id: String in entry["cost"]["items"]:
-		if int(items.get(item_id, 0)) < int(entry["cost"]["items"][item_id]):
-			return Text.t("It takes %s.") % Text.count(int(entry["cost"]["items"][item_id]), Catalog.item_name(item_id))
-	return ""
+	return _short_of(entry["cost"], gold, items)
 
 
 ## The townsfolk's wishes standing on `day` (PIX-642): each funded on a day
@@ -601,10 +594,7 @@ static func commissions() -> Array:
 
 
 static func commission(commission_id: String) -> Dictionary:
-	for entry: Dictionary in commissions():
-		if entry["id"] == commission_id:
-			return entry
-	return {}
+	return Catalog.one(commissions(), commission_id)
 
 
 ## The day's owner's pick in a shop the hero owns (PIX-178).
@@ -722,10 +712,7 @@ static func arc(key: String) -> Variant:
 
 
 static func recruit(id: String) -> Dictionary:
-	for entry: Dictionary in Npcs.recruits():
-		if entry["id"] == id:
-			return entry
-	return {}
+	return Catalog.one(Npcs.recruits(), id)
 
 
 # ---- the growing house (house.ts) -----------------------------------------------

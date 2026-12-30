@@ -285,11 +285,8 @@ func _hang(share: float, carried: int, most: int) -> void:
 		size = 1 + fullness.filter(func(full: float) -> bool: return share > full).size()
 		on.add_child(piece("pack/beam"))
 		var full := piece("pack/beam_full")
-		var cut := AtlasTexture.new()
-		cut.atlas = full.texture
-		cut.region = Rect2(0, 0, clampf(x + 1.0 - full.position.x / Book.PX, 0.0, full.texture.get_width()), full.texture.get_height())
-		full.texture = cut
-		full.size = cut.region.size * Book.PX
+		full.texture = Ink.part(full.texture, Rect2(0, 0, clampf(x + 1.0 - full.position.x / Book.PX, 0.0, full.texture.get_width()), full.texture.get_height()))
+		full.size = (full.texture as AtlasTexture).region.size * Book.PX
 		on.add_child(full)
 	on.add_child(stamp("pack/satchel_%d" % size, x, y + float(mark["satchel"])))
 	on.add_child(stamp("pack/runner", x, y))

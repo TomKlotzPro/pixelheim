@@ -1,6 +1,6 @@
 class_name Passage
 ## areas: all
-## How the hero comes to a place: the six ways `world.go` takes and what
+## How the hero comes to a place: the seven ways `world.go` takes and what
 ## each one does where it arrives (Arrival.enter_map asks it). Entered one
 ## way whatever had happened, a town drawn again round the hero - back from
 ## the board, a hub grown by the post, Lantern Night's stalls going up - did
@@ -11,14 +11,15 @@ class_name Passage
 ## waking at the inn), SEAMLESS is the Reach's hand-over at a line, REDRAW
 ## draws the hero's own map again in place, and GATE walks on through the
 ## village's gate, whose two sides are drawn as one place (Skyline): a door
-## with nothing of one to see or to hear.
+## with nothing of one to see or to hear. UNSEEN is a redraw with nothing of
+## it to see either: what changed is out of sight (Arrival.draw_again).
 ## Pure: the world reads `does` at each thing a door did, and
 ## test_passage.gd holds every way to its row.
 
-enum { DOOR, DARK, CUT, SEAMLESS, REDRAW, GATE }
+enum { DOOR, DARK, CUT, SEAMLESS, REDRAW, GATE, UNSEEN }
 
 ## Each way's name, for a test's or a report's words.
-const NAMES: Array[String] = ["door", "dark", "cut", "seamless", "redraw", "gate"]
+const NAMES: Array[String] = ["door", "dark", "cut", "seamless", "redraw", "gate", "unseen"]
 
 ## What arriving may do, each a thing a door does:
 ## SOUND, the door's sound;
@@ -59,6 +60,7 @@ const DOES := {
 	SEAMLESS: [FOES, SAVE, NAME, ARRIVAL],
 	REDRAW: [NEWS, FADE],
 	GATE: [FOES, AILMENTS, SAVE, NAME, ARRIVAL, NEWS],
+	UNSEEN: [],
 }
 
 

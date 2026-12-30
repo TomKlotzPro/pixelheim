@@ -38,6 +38,8 @@ var way := 0:
 var arrow_over := false
 ## Whether it points at anything: gone, it fades where it was.
 var pointing := false
+## Whether a win's words rise through where it stands: it fades and lets them by.
+var _lets_by := false
 ## Its heading as it turns, the slide that keeps it off the plates, and the
 ## foot of where it keeps to, as they go to what they should be.
 var _turn := 0.0
@@ -75,7 +77,7 @@ func _init() -> void:
 ## all the way there at once.
 func update_arrow(beat := INF) -> void:
 	_point(beat)
-	modulate.a = move_toward(modulate.a, 1.0 if pointing else 0.0, SHOWS * beat)
+	modulate.a = move_toward(modulate.a, 1.0 if pointing and not _lets_by else 0.0, SHOWS * beat)
 	visible = modulate.a > 0.0
 
 
@@ -163,6 +165,7 @@ func _point(beat: float) -> void:
 	# dock brought the edge down to them, the way out just past): standing
 	# there, the goal is a step or two off and the arrow has nothing to say.
 	pointing = not rect().grow(ARROW_CLEAR).intersects(hud.hero_on_screen())
+	_lets_by = world.fx.shown().any(func(words: Rect2) -> bool: return hud.to_screen(words).intersects(rect()))
 
 
 ## Where the arrow keeps to: the screen itself (a phone's is wider than the

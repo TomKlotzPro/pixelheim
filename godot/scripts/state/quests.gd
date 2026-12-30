@@ -5,15 +5,13 @@ class_name Quests
 ## count kills; deliveries count what the pack holds and hand it over on
 ## turn-in, as do Maren's relics (one of each, PIX-170). Pure, over the exported progression.json; GameState applies them.
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/progression.json")))
-		_doc["timed"] = _doc["quests"].filter(func(quest: Dictionary) -> bool: return quest.has("timed"))
-		_doc["escorts"] = _doc["quests"].filter(func(quest: Dictionary) -> bool: return quest["objective"]["kind"] == "escort")
-	return _doc
+	var doc := Text.doc("progression")
+	if not doc.has("timed"):
+		doc["timed"] = doc["quests"].filter(func(quest: Dictionary) -> bool: return quest.has("timed"))
+		doc["escorts"] = doc["quests"].filter(func(quest: Dictionary) -> bool: return quest["objective"]["kind"] == "escort")
+	return doc
 
 
 static func all() -> Array:
@@ -31,10 +29,7 @@ static func escorts() -> Array:
 
 
 static func by_id(quest_id: String) -> Dictionary:
-	for quest: Dictionary in all():
-		if quest["id"] == quest_id:
-			return quest
-	return {}
+	return Catalog.one(all(), quest_id)
 
 
 ## What `quest`'s giver says as it's handed in: another line where the great foe

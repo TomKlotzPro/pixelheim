@@ -66,7 +66,7 @@ var done: bool:
 
 
 func _ready() -> void:
-	var art := Figures.villager(SHEETS[kind])
+	var art := Figures.villager(Faces.drawn_as(SHEETS[kind]))
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = Figures.frames(art)
 	_rest_at = Vector2(0, Figures.lift(art))
@@ -238,20 +238,20 @@ func _make_room(delta: float) -> void:
 
 ## Whether `foe` has turned on them, off the hero: a shield's work.
 func draws(foe: Enemy) -> bool:
-	return kind == "shield" and _foe == foe.get_instance_id() and GameClock.played() - _struck < DRAWS_S
+	return kind == "shield" and foe_id == foe.get_instance_id() and GameClock.played() - _struck < DRAWS_S
 
 
 # --- A blow -------------------------------------------------------------------
 
 func _draw_back(foe: Enemy) -> void:
-	_foe = foe.get_instance_id()
+	foe_id = foe.get_instance_id()
 	_wind = DRAWN
 	_pose(foe, BACK_FRAME)
 
 
 func _land() -> void:
 	_next_blow = GameClock.played() + float(Battles.data()["blow"]["every"]) * randf_range(0.8, 1.2)
-	var foe := instance_from_id(_foe) as Enemy
+	var foe := instance_from_id(foe_id) as Enemy
 	if foe == null or foe.dying or foe.faded:
 		_unposed()
 		return
@@ -261,14 +261,14 @@ func _land() -> void:
 	if kind == "bow":
 		world.fx.skills.swing("bow", global_position + Vector2(0, -6), foe, foe.global_position, FLIES)
 		Sound.play("shoot")
-		get_tree().create_timer(FLIES, false).timeout.connect(_strike_it.bind(_foe))
+		get_tree().create_timer(FLIES, false).timeout.connect(_strike_it.bind(foe_id))
 		return
 	if not GameState.settings.reduce_motion:
 		var lunge := sprite.create_tween()
 		lunge.tween_property(sprite, "position", _rest_at + global_position.direction_to(foe.global_position) * LUNGE, 0.06)
 		lunge.tween_property(sprite, "position", _rest_at, 0.2)
 	if global_position.distance_to(foe.global_position) <= reach_of(foe) + 8.0:
-		_strike_it(_foe)
+		_strike_it(foe_id)
 
 
 ## Theirs to hurt and to drive off, the hero's to fell (Battles.blow).

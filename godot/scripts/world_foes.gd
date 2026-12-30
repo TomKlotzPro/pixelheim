@@ -475,6 +475,18 @@ func _unseen(home: Vector2, members: Array) -> bool:
 	return true
 
 
+## The pack of `spawn_id` gone from its `camp`, the crown's now (Realm.housed:
+## keep_hours has it come at its new home). False while it could be seen to go.
+func move_out(spawn_id: String, camp: Vector2) -> bool:
+	var members: Array = _standing().get(spawn_id, [])
+	if not _unseen(camp, members):
+		return false
+	for member: Node in members:
+		member.queue_free()
+	pack_alive.erase(spawn_id)
+	return true
+
+
 ## A sleeper woken (struck, or the hero at arm's length): the rest of its
 ## pack wake with it, and watch for the hero as by day.
 func wake_pack(spawn_id: String) -> void:
@@ -879,6 +891,9 @@ func on_enemy_died(enemy: Node) -> void:
 		world.night.ember_fell(enemy)
 	if enemy.fighter.has("named"):
 		Sound.play("bounty_slain")
+		var relic := Relics.kept_by(String(enemy.fighter["named"]))
+		if relic != "" and not GameState.settings.reduce_motion:
+			world.fx.loot.keepsake(relic, enemy.global_position)
 		# A region dungeon's boss down: its shortcut out opens (PIX-255), and
 		# a way out where it fell when that's far from it (PIX-292), once it
 		# has finished falling (PIX-339).

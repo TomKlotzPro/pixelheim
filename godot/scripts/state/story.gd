@@ -10,13 +10,9 @@ class_name Story
 ## step 8). Pure, over story.json's "elderLines" and "dreams"; scenes and
 ## moments stay with Cutscene.
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/story.json")))
-	return _doc
+	return Text.doc("story")
 
 
 ## The dream a night's rest brings (PIX-154): the first one earned and not yet

@@ -65,14 +65,8 @@ func _show_choice() -> void:
 		var at := Vector2(int(m["at"][0]) + place % int(m["wide"]) * int(m["step"][0]) + int(sway[0]), int(m["at"][1]) + place / int(m["wide"]) * int(m["step"][1]) + int(sway[1]))
 		var poster := _poster(on, rows[index], at, 2, m)
 		poster.mouse_filter = Control.MOUSE_FILTER_STOP
-		poster.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		poster.set_meta("chosen", index == selected)  # What play.py's `focus` reads.
-		poster.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				poster.accept_event()
-				_touched(index)
-		)
+		UiStyle.clicks(poster, _touched.bind(index))
 		if index == selected:
 			poster.add_child(ring(Rect2(Vector2.ZERO, poster.size / Book.PX).grow(1)))
 	var pages := ceili(float(rows.size()) / shown)
@@ -105,7 +99,10 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 	window.add_child(drawn)
 	var slain: bool = not row["enabled"]
 	var ink := UiStyle.FADED if slain else UiStyle.INK
-	word(holder, m["name"], Text.t(String(row["label"])), ink, true)
+	var name := Text.t(String(row["label"]))
+	# One too long for a small poster takes two lines, never an ellipsis.
+	var long := Book.wide(name, m["name"]["size"][-1], true) > float(m["name"]["box"][2]) * Book.PX
+	word(holder, m.get("name_long", m["name"]) if long else m["name"], name, ink, true)
 	var pays := row.has("gold") and not slain
 	var note := word(holder, m["price"], Text.thousands(int(row["gold"])) if pays else Text.t(String(row["note"])), ink, true, Vector2(4.5 if pays else 0.0, 0))
 	if pays:
@@ -121,11 +118,7 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 static func own_picture(named_id: String) -> Texture2D:
 	var frames := Figures.still(Figures.fighter(Hunts.fighter(named_id)))
 	var cell := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
-	var picture := AtlasTexture.new()
-	picture.atlas = cell.atlas
-	var ink := Rect2(Ink.used(cell))
-	picture.region = Rect2(cell.region.position + ink.position, ink.size)
-	return picture
+	return Ink.part(cell, Rect2(Ink.used(cell)))
 
 
 ## The beast on `row`'s poster: a grudge's or a legend's kind, a named one

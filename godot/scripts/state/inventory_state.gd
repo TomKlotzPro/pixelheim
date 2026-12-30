@@ -261,10 +261,7 @@ func worn_items() -> Dictionary:
 
 
 func gear_by_uid(uid: String) -> Dictionary:
-	for instance in gear:
-		if instance["uid"] == uid:
-			return instance
-	return {}
+	return Catalog.one(gear, uid, "uid")
 
 
 func is_equipped(uid: String) -> bool:

@@ -446,11 +446,8 @@ static func slabs(frame: Dictionary) -> Array[Sprite2D]:
 		spans = [Vector2(facts["back"], facts["front"]), Vector2(0, facts["back"]), Vector2(facts["front"], whole.region.size.y)]
 	var out: Array[Sprite2D] = []
 	for span in spans:
-		var cut := AtlasTexture.new()
-		cut.atlas = whole.atlas
-		cut.region = Rect2(whole.region.position + Vector2(0, span.x), Vector2(whole.region.size.x, span.y - span.x))
 		var part := Sprite2D.new()
-		part.texture = cut
+		part.texture = Ink.part(whole, Rect2(0, span.x, whole.region.size.x, span.y - span.x))
 		part.centered = false
 		var line := minf(span.y, foot.y)
 		part.position = foot_of(rect) + Vector2(0, line - foot.y)
@@ -496,12 +493,8 @@ static func shadow_of(piece: String, at: Vector2) -> Rect2:
 ## The `box` of `piece`'s picture (of its night's, `lit`) as a sprite of its
 ## own over the whole, held by the same foot, moving as `look` says.
 static func _part(family: String, piece: String, box: Rect2i, lit: bool, look: Dictionary) -> Sprite2D:
-	var whole := WorldArt.texture(family, piece, 0, lit)
-	var cut := AtlasTexture.new()
-	cut.atlas = whole.atlas
-	cut.region = Rect2(whole.region.position + Vector2(box.position), box.size)
 	var sprite := Sprite2D.new()
-	sprite.texture = cut
+	sprite.texture = Ink.part(WorldArt.texture(family, piece, 0, lit), Rect2(box))
 	sprite.centered = false
 	sprite.offset = Vector2(box.position) - WorldArt.foot(family, piece)
 	MapLayer.sway(sprite, look)

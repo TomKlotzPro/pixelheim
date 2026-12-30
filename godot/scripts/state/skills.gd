@@ -21,10 +21,7 @@ static func tree(role_id: String) -> Array:
 
 
 static func node(role_id: String, node_id: String) -> Dictionary:
-	for entry: Dictionary in tree(role_id):
-		if entry["id"] == node_id:
-			return entry
-	return {}
+	return Catalog.one(tree(role_id), node_id)
 
 
 ## Forgetting (PIX-86): every bought skill, for its point back, at 20 gold a
@@ -287,10 +284,7 @@ static func _seconds(value: float) -> String:
 
 
 static func _known(hero: HeroState, key: String) -> Dictionary:
-	for skill: Dictionary in hero_skills(hero):
-		if skill["key"] == key:
-			return skill
-	return {}
+	return Catalog.one(hero_skills(hero), key, "key")
 
 
 ## `skill` at the price this hero pays: a heal asks for a share of the whole

@@ -96,6 +96,12 @@ static func placed(room_key: String, name: String) -> Rect2i:
 	return Rect2i()
 
 
+## Where `name` stands in the castle's hall as the hero has it; empty on any
+## other map.
+static func in_hall(world: World, name: String) -> Rect2i:
+	return placed(HOME + world.map.variant, name) if world.map != null and world.map.id == HOME else Rect2i()
+
+
 ## A layout's line as a piece: its name and family, how it is there ("stands",
 ## "hung" or "flat"), the cells it takes and its foot, in the room's pixels. A
 ## hung one's foot is the wall's, where it meets the floor.

@@ -164,7 +164,7 @@ static func plays(step: Dictionary, progression: ProgressionState, settlement: S
 ## The story's words in the player's language (PIX-208): translated as they
 ## load, so a title card upper-cases and a caption names the hero after.
 static func _story() -> Dictionary:
-	return Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/story.json")))
+	return Text.doc("story")
 
 
 func _open() -> void:
@@ -265,10 +265,8 @@ func _sheet(color: Color) -> ColorRect:
 ## sight until there is something to write.
 func _lay_strip() -> void:
 	var wide := StoryPicture.seen_in(Touch.view_size(self)).x
-	var paper := AtlasTexture.new()
-	paper.atlas = load(StoryPicture.DIR + "strip.png")
-	paper.region = Rect2((paper.atlas.get_width() - wide) / 2, 0, wide, paper.atlas.get_height())
-	strip = Book.drawn(paper, Vector2.ZERO)
+	var paper: Texture2D = load(StoryPicture.DIR + "strip.png")
+	strip = Book.drawn(Ink.part(paper, Rect2((paper.get_width() - wide) / 2, 0, wide, paper.get_height())), Vector2.ZERO)
 	strip.set_meta(Layout.DECOR, true)
 	strip.position = Vector2(floorf((VIEW.x - strip.size.x + 1.0) / 2.0), VIEW.y)
 	add_child(strip)

@@ -187,7 +187,8 @@ func _write_field() -> void:
 ## The page's sentence, or in red what it lacks (`lack`).
 func _say_whose(lack: String) -> void:
 	var at: Array = marks["sentence"]
-	var line := Book.line(Text.t(lack if lack != "" else "This book belongs to"), Vector2(at[0], at[1] + (3.5 if GameState.settings.large_text else 4.5)),
+	# Higher in Large text: the quill's feather lies under its last word.
+	var line := Book.line(Text.t(lack if lack != "" else "This book belongs to"), Vector2(at[0], at[1] + (2.2 if GameState.settings.large_text else 4.5)),
 		px("sentence"), UiStyle.LAMP if lack != "" else UiStyle.INK)
 	sentence.replace_by(line)
 	sentence.queue_free()

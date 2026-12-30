@@ -55,13 +55,13 @@ func every_second(world: World) -> void:
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	if not _stands(world, cell) or ThroneSeat.taken(world) != null:
+	if not RoomArt.in_hall(world, "throne").has_point(cell) or ThroneSeat.taken(world) != null:
 		return null
 	return Rect2(ThroneSeat.foot(_seat(world)) - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
 
 
 func interact(world: World, cell: Vector2i) -> bool:
-	if not _stands(world, cell):
+	if not RoomArt.in_hall(world, "throne").has_point(cell):
 		return false
 	if ThroneSeat.taken(world) == null:
 		var seat := ThroneSeat.new()
@@ -108,13 +108,9 @@ func _welcome(world: World) -> void:
 	_joined = {}
 
 
-static func _stands(world: World, cell: Vector2i) -> bool:
-	return world.map.id == RoomArt.HOME and RoomArt.placed(world.map.id + world.map.variant, "throne").has_point(cell)
-
-
 ## Of the cells the throne stands on, the one its seat is over.
 static func _seat(world: World) -> Vector2i:
-	var stands := RoomArt.placed(world.map.id + world.map.variant, "throne")
+	var stands := RoomArt.in_hall(world, "throne")
 	return Vector2i(stands.get_center().x, stands.end.y - 1)
 
 
@@ -149,6 +145,6 @@ func field_court(report: HarnessReport) -> String:
 ## In the castle: who is on the throne.
 func field_throne(report: HarnessReport) -> String:
 	var world := report.world
-	if world.map == null or world.map.id != RoomArt.HOME or not RoomArt.placed(world.map.id + world.map.variant, "throne").has_area():
+	if not RoomArt.in_hall(world, "throne").has_area():
 		return ""
 	return "taken" if ThroneSeat.taken(world) != null and not world.player.sprite.visible else "empty"

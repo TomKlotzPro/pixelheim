@@ -297,6 +297,8 @@ func test_the_chosen_thing_is_kept_across_tabs_and_a_changed_list() -> void:
 	counter.switch(1)
 	counter.selling.ask(6)
 	counter._act()
+	assert_eq(herbs.call(), at - 1, "the story's first brew takes one: asked again")
+	counter._act()
 	assert_eq(herbs.call(), -1, "the last herbs sold")
 	assert_eq(counter.selected, mini(at - 1, counter.rows.size() - 1), "the place, once the thing is gone")
 

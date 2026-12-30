@@ -2773,6 +2773,10 @@ msgid "A gold arrow at the edge of the screen points the way while your goal is 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A great foe's relic is seen at last: it rises where they fell, hangs in its own light and comes to you"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A great wheel stands over Blackiron's mine. It hasn't turned for a long time, and the miners know why."
 msgstr ""
 
@@ -4837,6 +4841,10 @@ msgid "Fireflies blink over the grass and in the woods at dusk and by night, glo
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Fireworks"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "First Brew"
 msgstr ""
 
@@ -5813,6 +5821,10 @@ msgid "Large reading text: cards end on a whole line, the price and your gold st
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Large text fits on every page, bounty posters included, and seventy French lines are better said"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Last Stand"
 msgstr ""
 
@@ -6621,6 +6633,10 @@ msgid "On a computer nothing changes"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On a festival's evening fireworks go up over the village, seven kinds of them, and the river holds their light"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On a festival's evening its lanterns are seen from up there too, a string of small lights going down the river to the sea"
 msgstr ""
 
@@ -6790,6 +6806,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Once you wear the crown, your mornings are taken: somebody waits on the red carpet with a quarrel to settle. Sit on the throne, press E, listen, and decide"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Once your flag is chosen, the crown's tents, its recruits and their shields wear its colour"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8977,6 +8997,10 @@ msgid "The Sea Cave is a rock arch at the foot of the cliff, the Ashen Mountain'
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Sea Cave's drowned galleries burn a cold green light of their own"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Sea Cave's pools and its tide give the cave back upside down: its walls, its lanterns, whoever wades in them, and what waits in the deepest one."
 msgstr ""
 
@@ -9901,6 +9925,10 @@ msgid "The shops hang boards of their own from wrought-iron brackets over their 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The shops show with a green arrow what beats the gear you wear, and what you buy goes on with one more E"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The six regions now lie around the Ashenreach the way their roads run: the roads into the Blackiron valley, the Mirefen, the Deepwood and Saltmere moved, and every pass is three wide"
 msgstr ""
 
@@ -10718,6 +10746,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What grows on the ground moves from day to day: each morning a region grows its few patches in new spots, on bare ground away from villages, camps and roads"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What somebody asked you for drops for sure until you have enough of it, and a shopkeeper asks before buying it from you"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -20949,6 +20981,10 @@ msgid "In a jar in the Mirefen's north-west reeds."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "In the Whispering Forest, by an old tent under the village's east wall."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "In the goblin diggers' camp, on the valley's north-west slope."
 msgstr ""
 
@@ -22281,10 +22317,6 @@ msgid "The wisp winks out of the jar and drifts back to the north-west reeds, su
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The wolves den in the fields east of here - mind their teeth."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall."
 msgstr ""
 
@@ -22330,6 +22362,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "They clap loudest at the bit where you trip. I've put it in twice."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They den where the forest starts, by an old tent under the village's east wall. Mind their teeth."
 msgstr ""
 
 #: assets/data/progression.json
@@ -26781,6 +26817,10 @@ msgid "The deed is yours."
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
+msgid "You put on %s."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
 msgid "buy"
 msgstr ""
 
@@ -26789,7 +26829,15 @@ msgid "owned"
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
+msgid "put it on"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
 msgid "sold"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "yours"
 msgstr ""
 
 #: scripts/counters/counter_tab.gd
@@ -27002,6 +27050,10 @@ msgstr ""
 
 #: scripts/counters/sell_tab.gd
 msgid "all"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "for a quest"
 msgstr ""
 
 #: scripts/counters/sell_tab.gd
@@ -27769,10 +27821,6 @@ msgid "You leave %s behind."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "You put on %s."
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "You travel to %s."
 msgstr ""
 
@@ -27802,10 +27850,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "name"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "put it on"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -29178,6 +29222,10 @@ msgstr ""
 
 #: scripts/state/ailments.gd
 msgid "stun"
+msgstr ""
+
+#: scripts/state/bearing.gd
+msgid "%s is out with the company: %s"
 msgstr ""
 
 #: scripts/state/bearing.gd

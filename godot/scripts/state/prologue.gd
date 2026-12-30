@@ -97,7 +97,7 @@ static func fires_needed() -> int:
 
 
 static func data() -> Dictionary:
-	return Quests._data()["prologue"]
+	return Text.doc("progression")["prologue"]
 
 
 ## Sela's cap stays in the pack while the night runs (PIX-344): its beat

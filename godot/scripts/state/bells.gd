@@ -26,7 +26,7 @@ const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "daw
 
 
 static func data() -> Dictionary:
-	return Quests._data()["bells"]
+	return Text.doc("progression")["bells"]
 
 
 ## The night's end in the story ledger: the collar opened.
@@ -93,18 +93,12 @@ static func jobs(settlers: Array, town_tier: int) -> Array[Dictionary]:
 
 ## The first job of a kind tonight ("bell"), {} when nobody does it.
 static func job(kind: String, settlers: Array, town_tier: int) -> Dictionary:
-	for entry in jobs(settlers, town_tier):
-		if entry["job"] == kind:
-			return entry
-	return {}
+	return Catalog.one(jobs(settlers, town_tier), kind, "job")
 
 
 ## A villager's job tonight, {} for one who has none.
 static func job_of(npc_id: String, settlers: Array, town_tier: int) -> Dictionary:
-	for entry in jobs(settlers, town_tier):
-		if entry["who"] == npc_id:
-			return entry
-	return {}
+	return Catalog.one(jobs(settlers, town_tier), npc_id, "who")
 
 
 ## Who is out on the night, at their places, saying the night's lines

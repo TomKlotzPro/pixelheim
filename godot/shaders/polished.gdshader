@@ -31,6 +31,8 @@ uniform sampler2D tideway : filter_linear, repeat_disable, hint_default_black;
 uniform vec2 map_pixels = vec2(16.0);
 uniform float tide = 0.0;
 uniform bool pooled = false;
+// What the lamps burn, from the amber they are drawn in (DungeonLayer.lamp_tone).
+uniform vec3 burns = vec3(1.0);
 // How far in from its shore it is deep enough to show anything, in pixels.
 const float DEEP_ENOUGH = 2.0;
 // The sea takes the red first.
@@ -126,7 +128,7 @@ void fragment() {
 		}
 	} else if (strip.g < 0.5) {
 		// A flame shines by itself, there as on the wall.
-		seen.rgb *= vec3(1.0) / max(to_canvas(world_tone.rgb), vec3(0.02));
+		seen.rgb *= burns / max(to_canvas(world_tone.rgb), vec3(0.02));
 	}
 	much *= shines ? seen.a : 0.0;
 	COLOR = vec4(seen.rgb * (pooled ? SEA : vec3(1.0)) * much, pooled && strip.g > 0.5 ? much : 0.0) + over;

@@ -24,8 +24,8 @@ def poster():
     for x, y in ((4, 9), (76, 9), (4, 69), (76, 69)): c = box(x, y, x + 4, y + 4) & paper; p.put(c, K); p.put(box(x + 1, y + 1, x + 3, y + 3) & paper, 'c8503a')
     for a, b, y in ((9, 26, 66), (32, 51, 65), (57, 74, 66), (14, 40, 68), (45, 70, 68), (8, 20, 70), (26, 58, 70), (63, 76, 70)): p.put(box(a, y, b, y + 1), 'b48850' if y < 70 else '94683c')
     for i in range(9): a = -math.pi * (.08 + i * .105); p.put(line((42 + math.cos(a) * 33, 46 + math.sin(a) * 30), (42 + math.cos(a) * 44, 46 + math.sin(a) * 40)) & w, 'c89c60')
-    # between the name and the price: a rule with a lozenge, printed a little short
-    p.put(box(12, 88, 35, 89) | box(49, 88, 72, 89), 'a87a4c'); p.put(poly((42, 85.4), (45.4, 88.5), (42, 91.6), (38.6, 88.5)) & paper, 'c8503a'); p.put({(36, 88), (47, 88)}, 'a87a4c')
+    # between the name and the price: a rule with a flat lozenge, printed a little short; clear of a name on two lines and of the price
+    p.put(box(14, 89, 37, 90) | box(47, 89, 70, 90), 'a87a4c'); p.put(box(40, 89, 45, 90) | box(41, 88, 44, 91), 'c8503a')
     # the pin, and the shadow it throws
     p.put(line((43, 8), (47, 12)) & paper, 'b48850'); m = oval(42, 5.4, 3.6, 3.6); p.put(near(m), '5a1c1c'); p.cel(m, ['ff8c70', 'd8402f', 'a82a2c', '7c1c28'], 2); p.put({(40, 3), (41, 3), (40, 4)}, 'ffe0cc')
     return p

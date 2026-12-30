@@ -22,15 +22,12 @@ class_name Gates
 const NOWHERE := Vector2i(-1, -1)
 const STEPS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
-static var _doc := {}
 ## Gate id -> what lies past it (beyond), worked out once from the maps.
 static var _past := {}
 
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/gates.json")))
-	return _doc
+	return Text.doc("gates")
 
 
 ## Every gate, in the story's order.
@@ -39,10 +36,7 @@ static func all() -> Array:
 
 
 static func by_id(gate_id: String) -> Dictionary:
-	for gate: Dictionary in all():
-		if gate["id"] == gate_id:
-			return gate
-	return {}
+	return Catalog.one(all(), gate_id)
 
 
 ## The gates standing on `map_id`.

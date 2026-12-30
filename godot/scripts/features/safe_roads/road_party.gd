@@ -131,7 +131,7 @@ func _physics_process(delta: float) -> void:
 		if not _patrols():
 			var on := gone - float(entry["who"][i].get("behind", 0.0))
 			_them[i].modulate.a = clampf(minf(on, _length - on) / FADE, 0.0, 1.0)
-	if not waits and not caught_out and _since_met() >= AGAIN_S and not world.foes.in_fight() \
+	if not waits and not caught_out and GameClock.since(_met) >= AGAIN_S and not world.foes.in_fight() \
 			and _them.any(func(one: Node2D) -> bool: return one.position.distance_to(hero) < NEAR):
 		_meet(hero)
 
@@ -161,11 +161,6 @@ func _step_aside(i: int, hero: Vector2, delta: float) -> void:
 	if along != Vector2.ZERO and ahead > -CLEAR and ahead < AHEAD and absf(across) < CLEAR:
 		wanted = across - CLEAR if across >= 0.0 else across + CLEAR
 	_aside[i] = move_toward(_aside[i], wanted, ASIDE_PACE * delta)
-
-
-func _since_met() -> float:
-	var past := GameClock.played() - _met
-	return past if past >= 0.0 else INF
 
 
 ## The hero met: they stop and turn to them, the crown's own salute and

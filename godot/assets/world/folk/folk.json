@@ -85,5 +85,14 @@
   "guard_wick": {"build": "man", "task": 4, "fps": 4, "stride": 4},
   "recruit_spear": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
   "recruit_shield": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "salute": 1},
-  "recruit_bow": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1}
+  "recruit_bow": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_spear_blue": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_spear_green": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_spear_plum": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_shield_blue": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_shield_green": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_shield_plum": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_bow_blue": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_bow_green": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "recruit_bow_plum": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1}
 }

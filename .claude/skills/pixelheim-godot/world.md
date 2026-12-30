@@ -138,7 +138,8 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 1. Write its row in `quests` of `progression.json`: who gives it, `objective`, `reward`, and its words (`ask`, `accepted`, `completed`).
 2. `opensAfter` names the main step or the quest it waits for. A side quest waits until the hero can finish it.
 3. Its objective's kind (`kill`, `deliver`, `deliverTo`, `craft`, `hunt`, `relics`, `escort`) tells `Bearing` where the arrow, the map and the journal lead. A new kind needs its lead there.
-4. What it asks for must lie this side of the gates then open.
+4. What a taken delivery still lacks drops for sure (`Questing.still_asked`); a counter tags it and asks once before buying it (`SellTab._wanted`); a ware whose better twin waits in the pack goes on with E (`Trade.waiting`).
+5. What it asks for must lie this side of the gates then open.
 
 - The main story is `mainQuest`: chapters of steps, each met by what the save holds (`MainQuest`). A hero who ran ahead is never sent back. An errand among them is `optional`.
 - How its words are written, what its find says and what the village answers are in `story.md`.
@@ -205,5 +206,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 | The starlings over Greyhold (`features/starlings/`) | none: `StarlingDusk` | one flight an evening, some evenings, begun while somebody is out there. The whole flight is worked out in `starlings.gdshader` from its second: after moving the keep, look at `--at 28,10 --starlings 54` |
 | The lanterns on the village's river (`features/river_lanterns/`) | `festival.handcart` in `town.json` | a festival's evening alone; saved: `laid` in the festival, that the hero's is down. Their light on the water is drawn (`tools/hand/river_lanterns.py`): none is a real light but the handcart's. After moving the river or the pond, run `test_river_lanterns` and look at `--at 41,34 --hour 21:30 festival` |
 | The stars that fall in the water (`features/falling_stars/`) | none | every 30 to 80 s of a dry night with open water in sight; saved nowhere, told by nobody. What the water shows needs no mask: a node of `view.ground` right after `view.water_layer` is under the land. `--falling-star 0.4` holds one |
+| The fireworks (`features/fireworks/`) | none: `FireworkNight` says when and which, `Firework.KINDS` and `TONES` are the bursts | a festival's evening and the country's night; `--fireworks`, report `fireworks=` |
 | A dungeon's one great sight (`features/deep_halls/`) | `depths.json`: `fall` (FrozenFall) or `chasm` (tile `o`) | painter `dungeon_halls.py`, report `sight=` |
+| What a great foe kept (`LootPop.keepsake`) | `depths.json` | it rises where the foe fell, and the stair waits for it. A floor's `lamps` there is what its wall lamps burn: give each floor its own light |
 | The great landmarks (`Landmarks`) | their sets in `landmarks.gd` | painted by `places_sights.py`, packed by `places.py`; `,` in a set keeps ground clear, `lamps` in a piece's facts gives a halo. Stand one on the row above the road, under about 105 px, or the screen cuts its top |

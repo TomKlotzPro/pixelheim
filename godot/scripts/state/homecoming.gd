@@ -22,7 +22,7 @@ const STAY := "stay"
 
 
 static func data() -> Dictionary:
-	return Quests._data()["home"]
+	return Text.doc("progression")["home"]
 
 
 ## The answers, in the choice's order: [{id, label, detail, reply, at?}].
@@ -31,10 +31,7 @@ static func choices() -> Array:
 
 
 static func choice(choice_id: String) -> Dictionary:
-	for entry: Dictionary in choices():
-		if entry["id"] == choice_id:
-			return entry
-	return {}
+	return Catalog.one(choices(), choice_id)
 
 
 ## The chapter's title, over the choice: "Coming Home".

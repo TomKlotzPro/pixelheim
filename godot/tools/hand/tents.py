@@ -336,9 +336,9 @@ BOOTS = ['ab..ab.', 'ab..ab.', 'bb..bb.', 'abb.abb', 'ddd.ddd']
 CROWN = ['y....y....y', 'yy..yyy..yy', 'yyyyyyyyyyy', 'yyyyyyyyyyy', 'yyyyyyyyyyy', '...........', 'ggggggggggg']
 
 
-def crown():
-    """The crown's own, where its people keep a camp somebody else had: a red fly over cream walls, a gold hem, every rope as tight as the
-    next, and before the door two boots standing to attention."""
+def crown(cloth='red'):
+    """The crown's own, where its people keep a camp somebody else had: a fly of the country's cloth over cream walls, a gold hem, every rope as
+    tight as the next, and before the door two boots standing to attention."""
     s = Tent()
     c = s.c
     back, top = (32, 17), (54, 21)                             # the ridge, from its far end to the door's
@@ -374,6 +374,7 @@ def crown():
     for (x, y), (px, py) in (((14.6, 48), (15, 62)), ((25, 53), (21, 70)), ((36, 57), (32, 72)), ((69.6, 56), (72.6, 69))):
         s.rope((x, y), ((x + px) / 2 - .4, (y + py) / 2 + 1), (px, py)); s.peg(px, py, px < 44)
     s.front(lambda n: n.map(62, 70, BOOTS, key(boot='edcba')))
+    dyed(c, 'ember', cloth)
     s.flaps, s.wide = [[56, 11, 13, 7]], 52
     return s
 
@@ -1189,7 +1190,7 @@ def cook_kettle():
 
 
 def pieces():
-    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {draw.__name__: draw() for draw in (camp_fire, bedroll, camp_log, cook_fish, cook_kettle, cook_pot, cook_spit)}
+    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {'crown_' + cloth: piece(lambda: crown(cloth)) for cloth in DYES} | {draw.__name__: draw() for draw in (camp_fire, bedroll, camp_log, cook_fish, cook_kettle, cook_pot, cook_spit)}
 
 
 if __name__ == '__main__':

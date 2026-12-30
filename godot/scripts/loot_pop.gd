@@ -14,7 +14,7 @@ extends Node2D
 ## a few dozen draws. Its dice are its own, so a burst never moves the
 ## game's.
 
-enum {COIN, SPARK, DROP, FLASH}
+enum {COIN, SPARK, DROP, FLASH, KEEPSAKE}
 
 ## Past this many in the air a win's shares land at once: nothing waits on
 ## a coin that was never drawn.
@@ -28,6 +28,11 @@ const TICK_MOST := 10
 const TICK_RUN_S := 0.5
 ## How long the twinkle where one landed lasts.
 const FLASH_S := 0.14
+## A great foe's keepsake: how far over the ground it hangs, how far it
+## drifts up and down there, and its light.
+const HANG := Vector2(0, -34)
+const DRIFT := 1.5
+const KEPT_LIGHT := Color(1.0, 0.72, 0.36)
 
 var world: World
 var fx: WorldFx
@@ -53,6 +58,7 @@ var drops: PackedStringArray = []
 var big := false
 var gold_due := 0
 var gold_counted := 0
+var kept := ""
 
 static var _art := {}
 
@@ -141,6 +147,23 @@ func burst(gains: Dictionary, at: Vector2, feet: Vector2, grand := false) -> voi
 	set_process(not _bits.is_empty())
 
 
+## What a great foe sat on (a relic), once its coins are in: it comes up out
+## of the ground at `feet`, hangs there in its own light, then goes to the
+## hero, its name over them.
+func keepsake(item_id: String, feet: Vector2) -> void:
+	var born := _clock + LootBurst.KEPT_AFTER_S
+	var bit := _bit(KEEPSAKE, born, feet)
+	bit["from"] = feet
+	bit["rest"] = feet + HANG
+	bit["out"] = LootBurst.KEPT_UP_S
+	bit["leave"] = born + LootBurst.KEPT_UP_S + LootBurst.KEPT_HANGS_S
+	bit["lands"] = float(bit["leave"]) + LootBurst.FLY_S
+	bit["tone"] = KEPT_LIGHT
+	bit["item"] = item_id
+	kept = item_id
+	set_process(true)
+
+
 ## A pooled entry, born `now`, its float at `at`.
 func _bit(kind: int, now: float, at: Vector2) -> Dictionary:
 	var bit: Dictionary = _spare.pop_back() if not _spare.is_empty() else {}
@@ -177,6 +200,9 @@ func _process(delta: float) -> void:
 			_land(bit)
 			_spare.append(bit)
 		else:
+			if bit["kind"] == KEEPSAKE and not bit.has("rung") and _clock >= float(bit["born"]):
+				bit["rung"] = true
+				Sound.play("rare_drop")
 			i += 1
 	# The purse still rings once for coins left behind through a door.
 	if left_coins:
@@ -230,6 +256,10 @@ func _land(bit: Dictionary, quiet := false) -> void:
 		tone = WorldFx.GAIN_TONES["xp"]
 	else:
 		tone = bit["tone"]
+		if kind == KEEPSAKE:
+			strength = 1.0
+			Sound.play("pickup")
+			fx.float_text(Catalog.item_name(bit["item"]), _purse(bit["at"]) + WorldFx.OVER_FOE, UiStyle.GOLD, true)
 	var flash := _bit(FLASH, _clock, bit["at"])
 	flash["lands"] = _clock + FLASH_S
 	flash["tone"] = tone
@@ -305,6 +335,16 @@ func _draw() -> void:
 					var ground: Vector2 = LootBurst.hop(bit["from"], bit["rest"], 0.0, age / float(bit["out"]))
 					draw_rect(Rect2(roundf(ground.x) - 3, roundf(ground.y), 7, 1), shade)
 				draw_texture(_pouch(bit["tone"]), (at - Vector2(4, 7)).round())
+			KEEPSAKE:
+				if age < 0.0:
+					continue
+				var flies := _clock >= float(bit["leave"])
+				var art := ItemIcons.texture(bit["item"]) if flies else ItemIcons.large(bit["item"])
+				var over := Vector2.ZERO if flies else Vector2(0, DRIFT * sin(age * 2.6))
+				draw_texture(art, (at + over - art.get_size() / 2.0).round(), Color(1, 1, 1, clampf(age / 0.25, 0.0, 1.0)))
+				# A glint along it, now and then.
+				if not flies and fmod(age, 0.8) > 0.68:
+					_twinkle((at + over + Vector2(8, -8) * (1.0 if fmod(age, 1.6) < 0.8 else -0.7)).round(), UiStyle.KEY_LIGHT, 2)
 			FLASH:
 				var strength: float = bit["strength"]
 				var fade := 1.0 - age / FLASH_S
@@ -321,6 +361,12 @@ func _draw_glows() -> void:
 				_halo(_small(), _where(bit, _clock), Color(WorldFx.GAIN_TONES["xp"], 0.5))
 			FLASH:
 				_halo(_small(), _purse(bit["at"]) + bit["from"], Color(bit["tone"], float(bit["strength"]) * (1.0 - age / FLASH_S)))
+			KEEPSAKE:
+				if age < 0.0:
+					continue
+				var lit := minf(clampf(age / LootBurst.KEPT_UP_S, 0.0, 1.0), clampf((float(bit["lands"]) - _clock) / LootBurst.FLY_S, 0.0, 1.0))
+				_halo(_wide(), _where(bit, _clock), Color(KEPT_LIGHT, (0.55 + 0.08 * sin(age * 3.0)) * lit))
+				_halo(_soft(), bit["from"], Color(KEPT_LIGHT, 0.45 * lit))
 			DROP:
 				var landed: float = float(bit["out"])
 				if bit["shine"] == "" or age < landed:
@@ -351,15 +397,15 @@ func _twinkle(at: Vector2, tone: Color, arm: int) -> void:
 
 
 ## What the harness reports (loot=): "coins 6 flying 3 sparks 4 drops
-## 1:epic counted 5/8", " big" after a boss's or a named monster's burst;
-## "" before any burst.
+## 1:epic counted 5/8", " big" after a boss's or a named monster's burst,
+## " kept tams_ladle" after one that sat on a relic; "" before any burst.
 func summary() -> String:
 	if coins + sparks + drops.size() == 0:
 		return ""
-	var flying := _bits.filter(func(bit: Dictionary) -> bool: return bit["kind"] != FLASH).size()
+	var flying := _bits.filter(func(bit: Dictionary) -> bool: return bit["kind"] not in [FLASH, KEEPSAKE]).size()
 	var fell := "%d:%s" % [drops.size(), "+".join(drops)] if not drops.is_empty() else "0"
 	var said: Array = ["coins", coins, "flying", flying, "sparks", sparks, "drops", fell, "counted", "%d/%d" % [gold_counted, gold_due]]
-	return " ".join(said.map(str)) + (" big" if big else "")
+	return " ".join(said.map(str)) + (" big" if big else "") + (" kept " + kept if kept != "" else "")
 
 
 # --- The art: drawn here at the world's scale, a pixel a world pixel ---------
@@ -416,17 +462,22 @@ static func _soft() -> Texture2D:
 	return _oval("soft", 23, 15)
 
 
+## A keepsake's light.
+static func _wide() -> Texture2D:
+	return _oval("wide", 57, 57, 9.0)
+
+
 static func _small() -> Texture2D:
 	return _oval("small", 7, 7)
 
 
-static func _oval(key: String, wide: int, tall: int) -> Texture2D:
+static func _oval(key: String, wide: int, tall: int, steps := 4.0) -> Texture2D:
 	if not _art.has(key):
 		var art := Image.create(wide, tall, false, Image.FORMAT_RGBA8)
 		for y in tall:
 			for x in wide:
 				var off := Vector2((x + 0.5) / wide - 0.5, (y + 0.5) / tall - 0.5).length() * 2.0
-				art.set_pixel(x, y, Color(1, 1, 1, ceilf(clampf(1.0 - off, 0.0, 1.0) * 4.0) / 4.0 * 0.8))
+				art.set_pixel(x, y, Color(1, 1, 1, ceilf(clampf(1.0 - off, 0.0, 1.0) * steps) / steps * 0.8))
 		_art[key] = ImageTexture.create_from_image(art)
 	return _art[key]
 

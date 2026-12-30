@@ -909,6 +909,16 @@ static func keys(spec: String, on_dark := false, by_mouse := false) -> HBoxConta
 	return row
 
 
+## A click on `thing`, under the mouse's hand, does `does` and goes no further.
+static func clicks(thing: Control, does: Callable) -> void:
+	thing.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	thing.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			thing.accept_event()
+			does.call())
+
+
 ## A click on `thing` presses the key `name` stands for: what a footer says,
 ## the mouse can do too (v0.484: the pages opened by mouse and none closed).
 static func _answers(thing: Control, name: String) -> void:
@@ -916,14 +926,8 @@ static func _answers(thing: Control, name: String) -> void:
 	if key == KEY_NONE:
 		return
 	thing.mouse_filter = Control.MOUSE_FILTER_STOP
-	thing.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	thing.set_meta(&"presses", key)
-	thing.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			thing.accept_event()
-			Controls.press(key)
-	)
+	clicks(thing, Controls.press.bind(key))
 
 
 ## A screen eases in once built: the dark fades up and the pages rise a few

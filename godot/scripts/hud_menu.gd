@@ -69,12 +69,7 @@ static func menu_skill_shown(pad: bool, docked: Array, index: int) -> bool:
 func _menu_line(lines: VBoxContainer, run: Callable, icon: Texture2D) -> Dictionary:
 	var line := PanelContainer.new()
 	line.mouse_filter = Control.MOUSE_FILTER_STOP
-	line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	line.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			run.call()
-	)
+	UiStyle.clicks(line, run)
 	var at := menu_lines.size()
 	line.mouse_entered.connect(func() -> void:
 		menu_hover = at

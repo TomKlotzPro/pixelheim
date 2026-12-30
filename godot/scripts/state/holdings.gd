@@ -392,6 +392,9 @@ func _top_up_potions() -> int:
 ## record, so an age finished on Lantern Night keeps the night's marks
 ## (PIX-367): its lamps still wait for Fafnyr, or stay lit once he's flown.
 func start_festival(age: int) -> void:
+	# What the last one kept (the lantern laid, the rockets seen) was its own.
+	if not festival_on():
+		owner.settlement.festival.clear()
 	owner.settlement.festival.merge({
 		"until": int(owner.world.steps) + int(Town.festival("days")) * DayNight.DAY_CYCLE_STEPS,
 		"age": age,

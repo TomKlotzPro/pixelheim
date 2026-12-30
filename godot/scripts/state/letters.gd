@@ -21,7 +21,7 @@ class_name Letters
 
 
 static func _doc() -> Dictionary:
-	return Quests._data()["letters"]
+	return Text.doc("progression")["letters"]
 
 
 ## The tin, in the story ledger once it's found.
@@ -99,7 +99,7 @@ static func news_for(npc_id: String, progression: ProgressionState) -> String:
 ## first paid night (the night the first dream comes), or "" after
 ## (PIX-672: said on waking, it made the night's plate three lines).
 static func room_line(progression: ProgressionState) -> String:
-	var first: String = Story._data()["dreams"][0]["id"]
+	var first: String = Text.doc("story")["dreams"][0]["id"]
 	return String(_doc()["room"]) if progression.prologue == Prologue.DONE and first not in progression.story_seen else ""
 
 
@@ -167,7 +167,7 @@ static func confession_id() -> String:
 
 ## Her confession's lines (story.json's elderLines).
 static func confession_lines() -> Array:
-	for entry: Dictionary in Story._data()["elderLines"]:
+	for entry: Dictionary in Text.doc("story")["elderLines"]:
 		if entry["id"] == confession_id():
 			return entry["lines"]
 	return []
@@ -221,7 +221,7 @@ static func readings() -> Array[Dictionary]:
 			var reading: Dictionary = quest["reading"].duplicate()
 			reading["quest"] = quest
 			out.append(reading)
-	for piece: Dictionary in Story._data().get("readings", []):
+	for piece: Dictionary in Text.doc("story").get("readings", []):
 		out.append(piece)
 	return out
 
@@ -239,10 +239,7 @@ static func drawn_on(map_id: String) -> Array[Dictionary]:
 ## The reading by its id in the story ledger (the main quest's step that
 ## waits on it), {} for none.
 static func reading(scene_id: String) -> Dictionary:
-	for entry: Dictionary in readings():
-		if entry["sceneId"] == scene_id:
-			return entry
-	return {}
+	return Catalog.one(readings(), scene_id, "sceneId")
 
 
 ## The maps a reading waits on (asked every frame by the prompt): map id ->

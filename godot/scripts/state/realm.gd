@@ -11,7 +11,6 @@ extends RefCounted
 ## all becomes (Country).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-const DATA := "res://assets/data/realm.json"
 ## The company is where it was sent this many steps after it left: before any
 ## hero who walks there from the castle.
 const MARCH := 60
@@ -21,13 +20,9 @@ const MORNING := 6
 ## far off as the fire is seen from (half the screen, corner to corner).
 const WATCH := 15
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string(DATA)))
-	return _doc
+	return Text.doc("realm")
 
 
 static func camps() -> Array:
@@ -35,12 +30,12 @@ static func camps() -> Array:
 
 
 static func camp(id: String) -> Dictionary:
-	return one(camps(), "id", id)
+	return Catalog.one(camps(), id)
 
 
 ## The camp a pack (combat.json's spawn) keeps, {} for any other pack.
 static func camp_of(spawn_id: String) -> Dictionary:
-	return one(camps(), "spawn", spawn_id)
+	return Catalog.one(camps(), spawn_id, "spawn")
 
 
 static func places() -> Array:
@@ -48,7 +43,7 @@ static func places() -> Array:
 
 
 static func place(id: String) -> Dictionary:
-	return one(places(), "id", id)
+	return Catalog.one(places(), id)
 
 
 static func is_free(id: String, settlement: SettlementState) -> bool:
@@ -102,6 +97,18 @@ static func at_home(folk: Array, settlement: SettlementState) -> Array:
 		return folk
 	var lead: Array = Guard.one(camp(gone["camp"])["lead"])["who"]
 	return folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in lead)
+
+
+## Where `npc_id` is while they lead the company out to a great camp, {mapId,
+## x, y, afield: the land's name}: before it, waiting for the hero, their own
+## post empty. {} for anybody else, and at a small camp: they are back by the
+## morning.
+static func afield(npc_id: String, settlement: SettlementState) -> Dictionary:
+	var gone := camp(out(settlement).get("camp", ""))
+	if gone.is_empty() or gone["alone"] or npc_id not in Guard.one(gone["lead"])["who"]:
+		return {}
+	var stand := Battles.captains_cell(gone["id"])
+	return {"mapId": gone["mapId"], "x": stand.x, "y": stand.y, "afield": gone["land"]}
 
 
 static func _cell(row: Dictionary) -> Vector2i:
@@ -251,6 +258,13 @@ static func flag(settlement: SettlementState) -> String:
 	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown")]
 
 
+## `piece` as `drawn` (a sheet's facts) has it in that flag's cloth, itself
+## where it has no such picture: the crown's red is what most of them come in.
+static func clothed(piece: String, drawn: Dictionary, settlement: SettlementState) -> String:
+	var worn := "%s_%s" % [piece, flag(settlement).get_slice("_", 0)]
+	return worn if drawn.has(worn) else piece
+
+
 ## The flag round the village's walls (Royal), "" for bare stone.
 static func on_walls(settlement: SettlementState) -> String:
 	return flag(settlement) if Royal.stands(Royal.WALLS, settlement) else ""
@@ -270,16 +284,9 @@ static func road_safe(place: String, settlement: SettlementState) -> bool:
 ## What the map and the journal say of `map_id` once its place has joined, and
 ## what the crown owes it still; "" for any other.
 static func said_of(map_id: String, settlement: SettlementState) -> String:
-	var entry := one(joined(settlement), "mapId", map_id)
+	var entry := Catalog.one(joined(settlement), map_id, "mapId")
 	if entry.is_empty():
 		return ""
 	var with := Country.over(map_id, settlement)
 	var line := Text.t("With the crown.") if with == "" else Text.t("Part of %s.") % with
 	return line if not owed(entry["id"], settlement) else line + " " + Text.t("Still owed: %s.") % entry["promise"]["thing"]
-
-
-static func one(list: Array, by: String, value: String) -> Dictionary:
-	for entry: Dictionary in list:
-		if entry[by] == value:
-			return entry
-	return {}

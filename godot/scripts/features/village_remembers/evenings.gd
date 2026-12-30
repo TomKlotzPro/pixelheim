@@ -39,8 +39,12 @@ static func goes(npc: Dictionary, progression: ProgressionState, settlement: Set
 
 ## `npc` where they are now: at their evening's place, saying what they say
 ## there, else as given. One the hero sees is there only once they are
-## (`world.evenings`): Bram, not gone in yet, is still on the square.
+## (`world.evenings`): Bram, not gone in yet, is still on the square. The
+## captain out with the crown's company is where it waits (Realm.afield).
 static func at(npc: Dictionary, progression: ProgressionState, settlement: SettlementState, world: WorldState) -> Dictionary:
+	var afield := Realm.afield(npc.get("id", ""), settlement)
+	if not afield.is_empty():
+		return npc.merged(afield, true)
 	return moved(npc) if world.evenings.get(npc.get("id", ""), out(npc, progression, settlement, world.steps)) else npc
 
 

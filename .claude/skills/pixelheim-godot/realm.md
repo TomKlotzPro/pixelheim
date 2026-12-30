@@ -17,6 +17,7 @@ What the hero becomes once the village is a City: ranks, a castle, a crown, a co
 | The four great camps' fights (`Battles`) | `battles.json`: where the company waits, its words, three waves, the gold | `features/realm_battle/`: `RealmBattle` the fight, `Soldier` each of ours. Won in three waves; what is won is saved when it is won, the show comes after |
 | A place that joins | `places` in `realm.json` (`standards`, `promise`), its hearing in `town.json` under the same id | conditions `joined`, `owed` (with `days`), `kept`; what it hangs out: `Realm.dressing` |
 | The country | `Country` (rules), `country_scene.gd` (its morning) | name, cloth and device in `settlement.realm`; every banner asks `Realm.flag` |
+| What wears the flag's cloth | `<piece>_<cloth>`, `DYES` in `kit.py` | drawn once a cloth, picked by `Realm.clothed`; a map changed out of sight is drawn again with `Arrival.draw_again` |
 | What people call the ruler (`Epithet`) | `leans` on an answer, `epithets`, both in `town.json` | greetings and bows: `features/regard/` |
 | The crown's mantle | the hearing `robe` in `town.json` | an answer's `gives` is an item worn at once (`Crowning.put_on`). A new thing for the body: `hero.py`, `icons_coats.py`, `doll_art.py`, then `hud_art.py`, `first_art.py`, a row in `catalog.json` and in `HeroDoll.BODIES` |
 | The council table | `council_screen.gd`, `tools/ledgers/council.py` then `facts.py` | three ribbons (`GoodsPage.show_ribbons`): a coin on one with something to pay for now, a tick once all is done |

@@ -103,7 +103,7 @@ var _next_call := 0.0
 ## Seconds he has waited on a named foe that never misses, as the hero fights it.
 var _waited := 0.0
 ## The foe he goes for, and the one opened for him, by id (a door frees them).
-var _foe := 0
+var foe_id := 0
 var _opened := 0
 var _open_until := -100.0
 ## The blow coming down: seconds left, and whether it is the heavy one.
@@ -485,10 +485,10 @@ func _pick_foe() -> Enemy:
 		_close()
 	if now - _hero_fought > HELPS_SECONDS or world.player.dead:
 		return null
-	var at := instance_from_id(_foe) as Enemy
+	var at := instance_from_id(foe_id) as Enemy
 	if at == null or not _fights(at):
 		at = _nearest(global_position, _fights)
-		_foe = at.get_instance_id() if at != null else 0
+		foe_id = at.get_instance_id() if at != null else 0
 	return at
 
 
@@ -549,7 +549,7 @@ func _flank(at: Vector2, reach: float) -> Vector2:
 
 ## The wheel goes up over his head: the tell, higher and longer for a heavy.
 func _raise(foe: Enemy, heavy: bool) -> void:
-	_foe = foe.get_instance_id()
+	foe_id = foe.get_instance_id()
 	_heavy = heavy
 	_wind = WIND_UP
 	facing = Gait.dir_of(foe.global_position - global_position)
@@ -565,7 +565,7 @@ func _raise(foe: Enemy, heavy: bool) -> void:
 
 func _bring_down(delta: float) -> void:
 	_wind -= delta
-	var foe := instance_from_id(_foe) as Enemy
+	var foe := instance_from_id(foe_id) as Enemy
 	if _wind > 0.0:
 		# On its heels while the wheel is up: a shove would lose him the blow.
 		if foe != null and not foe.dying:

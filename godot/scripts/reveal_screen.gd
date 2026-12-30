@@ -15,7 +15,8 @@ extends Screen
 ## [{at: Vector2 (map pixels), line: String, detail: String (smaller, under
 ## the line), project: id (raised at its stop), folk: who its words are about,
 ## stood there for the tour ({id, sprite, x, y, face}), hero: where the hero
-## stands to hear them (map pixels), by whoever is at `at`, crowd: where
+## stands to hear them (map pixels), by whoever is at `at`, stays: whether that
+## is where the tour leaves them, crowd: where
 ## whoever is about the town comes to stand round them (map pixels), view:
 ## where the camera looks, when it isn't `at`, called: who must be there and
 ## where ({id: map pixels}), set: a node laid out in the town for the tour,
@@ -114,7 +115,7 @@ func _stand_in(who: Dictionary) -> Npc:
 ## other (Maren told a courier who wasn't there they were one of hers).
 func _bring_hero(stop: Dictionary) -> void:
 	var to: Vector2 = stop["hero"] - stop["at"]
-	_hero_was = [world.player.position, world.player.facing]
+	_hero_was.assign([] if stop.get("stays", false) else [world.player.position, world.player.facing])
 	_stand_hero(stop["hero"], -to)
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		if villager.position == stop["at"]:

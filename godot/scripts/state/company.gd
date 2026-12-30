@@ -14,13 +14,9 @@ const ALONE := "alone"
 ## What a line of his is remembered by, among the moments seen.
 const SAID := "bram:%s"
 
-static var _doc := {}
-
 
 static func data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/companion.json")))
-	return _doc
+	return Text.doc("companion")
 
 
 ## Whether his chapter is the story's now, what he comes for still ahead:

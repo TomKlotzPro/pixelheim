@@ -108,10 +108,7 @@ static func drawn(art: Texture2D, corner: Vector2, px := PX) -> TextureRect:
 
 ## The part `part` of `layer` alone: a frame of it, a pencil worn short.
 static func cut(layer: String, part: Rect2, corner: Vector2) -> TextureRect:
-	var piece := AtlasTexture.new()
-	piece.atlas = texture(layer)
-	piece.region = part
-	return drawn(piece, corner)
+	return drawn(Ink.part(texture(layer), part), corner)
 
 
 ## Where frame `step` is in a layer that holds several side by side ("strips").

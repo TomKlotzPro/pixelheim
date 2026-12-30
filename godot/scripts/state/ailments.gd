@@ -149,7 +149,4 @@ func clear() -> void:
 
 
 func _find(kind: String) -> Dictionary:
-	for effect in effects:
-		if effect["kind"] == kind:
-			return effect
-	return {}
+	return Catalog.one(effects, kind, "kind")

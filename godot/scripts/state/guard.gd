@@ -20,10 +20,7 @@ static func key(id: String) -> String:
 
 
 static func one(id: String) -> Dictionary:
-	for hire: Dictionary in Town.guard()["hires"]:
-		if hire["id"] == id:
-			return hire
-	return {}
+	return Catalog.one(Town.guard()["hires"], id)
 
 
 ## Those who serve, as `hires` has them.
