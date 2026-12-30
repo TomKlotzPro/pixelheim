@@ -1,0 +1,4 @@
+# The castle's winter garden: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_glass(report)` in feature.gd.
+glass | the winter garden's glass, once the hero is in it (Glasshouse): what lies through it on the flags, the sun or the moon, how strongly and leaning how far, then rain when it runs down the panes: sun 0.8 leaning 0.1, moon 0.6 leaning -0.4 rain

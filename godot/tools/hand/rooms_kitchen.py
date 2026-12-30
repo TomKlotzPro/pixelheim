@@ -27,12 +27,12 @@ def _puddle(c, x, y, rx, ry, seed):
 def garden_floor(c, worn):
     """Flags that are never dry, moss where nobody treads; round the basin two rings of cut stone, laid by somebody with a string and a nail."""
     from rooms import flags
-    flags(c, 131, [(S, 3)], (15, 20), (28, 50), worn)
+    flags(c, 131, [(S, 2)], (15, 20), (28, 50))
     yy, xx = grid_of(c)
     edge = np.minimum(np.minimum(xx, c.w - 1 - xx), np.minimum(yy, c.h - 1 - yy))
     joint = c.c // 8 == RAMP['soot']
     c.fill(joint, S, 1)
-    c.shade(~joint & (noise(c.h, c.w, 34, 61, 9) > .57), -1)                  # where it has not dried
+    c.shade(~joint & (noise(c.h, c.w, 34, 61, 9) < .44), 1)                   # where it has had time to dry
     green = noise(c.h, c.w, 17, 8, 11) + np.clip(1 - edge / 34, 0, 1) * .42
     c.fill(joint & (green > .74), 'moss', 1); c.fill(joint & (green > .92), 'moss', 2); c.fill(move(joint, 0, -1) & ~joint & (green > 1.06), 'moss', 2)
     bx, by = BASIN
@@ -48,7 +48,7 @@ def garden_floor(c, worn):
         c.fill(ring & (q > hi - .022), S, 1); c.fill(ring & (q < lo + .02) & (yy < by), S, t + 1)
     c.fill((q >= 1) & (q < 1.03), 'soot', 1)
     c.fill((np.abs(q - .845) < .012) & (green > .6), 'moss', 2)
-    for x, y, rx, ry, seed in ((84, 96, 17, 5, 3), (322, 118, 21, 5, 7), (272, 101, 9, 3, 11), (44, 38, 10, 3, 13)):
+    for x, y, rx, ry, seed in ((146, 133, 18, 5, 3), (222, 121, 15, 4, 7), (280, 104, 9, 3, 11), (46, 40, 12, 3, 13)):
         _puddle(c, x, y, rx, ry, seed)
     x0, y0 = 176, 141                                                         # where it all goes in the end
     c.rect(x0 - 1, y0 - 1, x0 + 17, y0 + 8, C(S, 1)); c.rect(x0, y0, x0 + 16, y0 + 7, C('blackiron', 0))
@@ -88,12 +88,12 @@ def kitchen_floor(c, worn):
     from rooms import flags
     g = rng(83)
     n = 13
-    c.rect(0, 0, c.w - 1, c.h - 1, C('soil', 0))
+    c.rect(0, 0, c.w - 1, c.h - 1, C('soil', 1))
     for j in range(c.h // n + 1):
         for i in range(-1, c.w // n + 1):
             x, y = max(0, i * n + (j % 2) * (n // 2)), j * n
             ramp, t = 'soil', 2 if g.random() < .13 else 3
-            c.rect(x, y, x + n - 2, y + n - 2, C(ramp, t)); c.rect(x, y + n - 2, x + n - 2, y + n - 2, C(ramp, t - 1))
+            c.rect(x, y, x + n - 2, y + n - 2, C(ramp, t)); c.rect(x, y + n - 2, x + n - 2, y + n - 2, C(ramp, 2))
             if g.random() < .3:
                 c.rect(x + 1, y, x + int(g.integers(3, 8)), y, C(ramp, t + 1))
             if g.random() < .07:

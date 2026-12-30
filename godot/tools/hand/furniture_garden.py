@@ -101,20 +101,24 @@ def glass_wall():
             _leaf(c, x, 1 + droop, g, lift=-1 if g.random() < .5 else 0)
         for x, y in ((24, 13), (47, 12), (78, 10)):
             c.map(root + way * x, y, GRAPES, {q: C('shroud', int(q)) for q in '123'})
-    lit = [(20, 12), (33, 5), (61, 24), (75, 10), (97, 14), (109, 5), (121, 22), (148, 11), (163, 5), (188, 12), (225, 5), (252, 12), (268, 24), (291, 5), (301, 16), (318, 11), (336, 5), (350, 23), (391, 12), (402, 5)]
-    for k, (x, y) in enumerate(lit):                                          # stars, where a pane has nothing before it, and a moon three days short
-        if c.c[y, x] // 8 == RAMP['ice']:
-            c.glow[y, x] = C('ice', 5)
-            if k % 5 == 0:
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    if c.c[y + dy, x + dx] // 8 == RAMP['ice']:
-                        c.glow[y + dy, x + dx] = C('ice', 1)
-    moon = ellipse(h, w, 308, 13.5, 4.6, 4.6)
     glass = c.c // 8 == RAMP['ice']
-    c.glow = np.where(moon & glass, np.where(ellipse(h, w, 306.6, 12.6, 3.7, 3.9), C('pallor', 5), C('pallor', 3)), c.glow)
+    c.glow = np.where(glass & (yy > 13) & (yy < 18) & (np.abs(xx - 262 + (yy - 15) * 9) < 26) & (noise(h, w, 4, 71, 9) > .5), C('ice', 3), c.glow)   # a rag of cloud with the moon behind it
+    moon = ellipse(h, w, 264, 13, 5.4, 5.4)
+    c.glow = np.where(moon & glass, np.where(ellipse(h, w, 262.6, 12.2, 4.6, 4.9), C('pallor', 5), C('pallor', 4)), c.glow)
+    c.glow = np.where(ellipse(h, w, 262, 14, 1.4, 1) & moon & glass | ellipse(h, w, 265, 11, 1, .8) & moon & glass, C('pallor', 4), c.glow)
+    far = rng(303)
+    for k in range(70):                                                       # stars, thinner toward the mountain, a few of them large
+        x, y = int(far.integers(4, w - 4)), int(3 + far.random() ** 1.5 * 22)
+        if not glass[y, x] or np.hypot(x - 264, y - 13) < 11:
+            continue
+        c.glow[y, x] = C('ice', 5 if k % 3 else 4)
+        if k % 9 == 0:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if glass[y + dy, x + dx]:
+                    c.glow[y + dy, x + dx] = C('ice', 2)
     n = Cel(w + 2, h + 2)
     n.put(c, 1, 1)
-    return n, {'foot': [n.w // 2, n.h - 1], 'cells': [26, 0], 'hung': True, 'panes': [1, 1, w, deep], 'glasshouse': True}
+    return n, {'foot': [n.w // 2, n.h - 1], 'cells': [26, 0], 'hung': True, 'panes': [1, 1, w, deep], 'glasshouse': list(BAYS)}
 
 
 def basin_round(frame):
