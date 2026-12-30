@@ -96,9 +96,10 @@ const FIRE_WIDE := 3.2
 ## what stands in it by the water.
 const AUTUMN := ["autumn_1", "autumn_2", "autumn_3", "autumn_1", "autumn_2", "autumn_3", "autumn_4"]
 const BIRCHES := ["birch_1", "birch_2"]
-## The Deepwood's old giants, set out this far apart where the wood runs on
-## round them.
-const GIANT := "oak_old"
+## The country's old giants, the Deepwood's set out this far apart where the
+## wood runs on round them; the inn's own, its swing and who lives in it, is the
+## village's alone (Yards, "oak_old").
+const GIANT := "oak_great"
 const GIANTS := Vector2i(12, 8)
 
 ## The dark between the trunks where the crowns close, over the ridges' rock
