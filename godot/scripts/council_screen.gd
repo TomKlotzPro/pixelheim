@@ -74,6 +74,8 @@ func _rows() -> Array[Dictionary]:
 			"cost": {"gold": asked["cost"]}, "enabled": GameState.pack.gold >= int(asked["cost"]), "why": Text.t("Not enough gold."), "line": asked["where"], "words": asked["words"],
 			"action": func() -> String:
 				Sound.play("fund")
+				# Its row goes with it: the next one waits to be chosen.
+				resting = true
 				return Realm.keep(place["id"], GameState),
 		})
 	for hire: Dictionary in Town.guard()["hires"]:

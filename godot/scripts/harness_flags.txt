@@ -33,6 +33,7 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --freed | <ids> | those foes' camps freed by the crown's troops (realm.json's `camps`)
 --sent | <id> | the crown's company sent to that camp on the first day: before it at a great one, on its way home from a small one
 --joined | <ids> | those places in the crown's realm (realm.json's `places`), `saltmere:owed` with what it was promised still owed
+--purse | <n> | that much gold in the hero's purse before the first map
 --prologue | <n> | the Night of Ash at its step n (harness runs skip it otherwise)
 --bells | <n> | the Night of Bells at its beat n (PIX-253 step 9: 1 the lanterns, 2 the embers and roofs, 3 Fafnyr on the square): the story set up to it in a Village building its Town, the night begun on the town map and moved on; the report adds bells=, lit=, burning= and jobs= | bells | 30
 --house-tier | <n> | a house of the hero's, at that tier

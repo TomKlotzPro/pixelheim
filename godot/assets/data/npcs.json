@@ -875,7 +875,7 @@
         {
           "when": {"kind": "kept", "placeId": "saltmere"},
           "lines": [
-            "It's a good bell. I've had my supper hot three nights running. (Very quietly.) Listen to me. I can whisper.",
+            "It's a good bell. My supper's hot, for once. (Very quietly.) Listen to me. I can whisper.",
             "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
           ]
         },
@@ -983,7 +983,7 @@
           "lines": ["Forty baths in one day. It turns out we'd counted one of the lads twice. He'd two colours."]
         },
         {"when": {"kind": "owed", "placeId": "blackiron", "days": 4}, "lines": ["About the bath. The canary's asked to move upwind."]},
-        {"when": {"kind": "owed", "placeId": "blackiron"}, "lines": ["The lads have voted on who goes first in the bath. It took two days. No hurry, now."]},
+        {"when": {"kind": "owed", "placeId": "blackiron"}, "lines": ["The lads have voted on who goes first in the bath. It took all morning. No hurry, now."]},
         {
           "when": {"kind": "hunted", "named": "seam_warden"},
           "lines": ["Something worse below, I said. Turns out you were worse. The lads have named a cart after you."]
@@ -1197,7 +1197,7 @@
         },
         {
           "when": {"kind": "owed", "placeId": "greyhold"},
-          "lines": ["There's a table coming, I told them. They've washed their hands. They're just holding them, now."]
+          "lines": ["There's a table coming, I told them. They've washed their hands. They've held them up ever since."]
         },
         {"when": {"kind": "hub", "place": "greyhold", "step": 3}, "lines": ["I still sell what keeps soldiers alive. Now there's a queue for it."]},
         {

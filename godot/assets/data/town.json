@@ -617,7 +617,11 @@
           "One thing. In the fog, Ola stands on the jetty and shouts, for the boats. Thirty years of it. She'd like a bell. So would we."
         ],
         "options": [
-          {"id": "done", "label": "It's done", "line": "(He takes his cap off.) A bell. I'll tell Ola tonight. Gently. She'll want one last shout."},
+          {
+            "id": "done",
+            "label": "It's done",
+            "line": "(He looks at the ceiling for a moment.) A bell. I'll tell Ola tonight. Gently. She'll want one last shout."
+          },
           {
             "id": "word",
             "label": "You have my word",
@@ -647,8 +651,8 @@
           "The Mirefen's for joining. We'd want a bench by the ferry, that's all. One that doesn't sink. We've lost four. One had a man on it."
         ],
         "options": [
-          {"id": "done", "label": "It's done", "line": "On stilts? With a roof? They'll come from all over to sit on it. (He counts.) Well. He will."},
-          {"id": "word", "label": "You have my word", "line": "Your word, then. The fen's full of words. They float, mind. The benches never did."}
+          {"id": "done", "label": "It's done", "line": "On stilts? With a roof? They'll come from all over to sit on it. (He counts them.) Well. I will."},
+          {"id": "word", "label": "You have my word", "line": "Your word, then. A word floats, at least. The benches never did."}
         ]
       },
       {

@@ -126,13 +126,13 @@
       "name": "Saltmere",
       "camp": "pirates",
       "envoy": "saltmere_brin",
-      "standards": [{"art": "standard_crown", "cell": [18, 3]}, {"art": "standard_crown", "cell": [32, 15]}],
+      "standards": [{"art": "standard_crown", "cell": [15, 4]}, {"art": "standard_crown", "cell": [32, 15]}],
       "promise": {
         "cost": 1500,
         "where": "By the jetty, Saltmere",
         "words": "Ola shouts in the fog, for the boats. A bell would do it, and she could have her supper.",
         "line": "The bell's off to Saltmere. Ola's been told. She said, \"WHAT?\"",
-        "piece": {"art": "fog_bell", "cell": [36, 28]}
+        "piece": {"art": "fog_bell", "cell": [38, 27]}
       }
     },
     {
@@ -156,7 +156,7 @@
       "name": "The Mirefen",
       "camp": "fen",
       "envoy": "mire_pike",
-      "standards": [{"art": "standard_crown", "cell": [57, 7]}, {"art": "standard_crown", "cell": [31, 26]}],
+      "standards": [{"art": "standard_crown", "cell": [58, 4]}, {"art": "standard_crown", "cell": [31, 26]}],
       "promise": {
         "cost": 1500,
         "where": "By the water, the Mirefen",
