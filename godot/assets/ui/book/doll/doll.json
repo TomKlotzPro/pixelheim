@@ -204,6 +204,14 @@
    79,
    6
   ],
+  "head/Wild-Ember": [
+   82,
+   2
+  ],
+  "head/Wild-Ember_braid": [
+   82,
+   2
+  ],
   "head/Wild-Bird": [
    73,
    7
@@ -687,6 +695,22 @@
   "body/Wild-Stag_arm": [
    82,
    42
+  ],
+  "body/Wild-Ember_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Ember_back": [
+   96,
+   87
+  ],
+  "body/Wild-Ember": [
+   95,
+   39
+  ],
+  "body/Wild-Ember_arm": [
+   74,
+   41
   ],
   "body/Wild-Bird_wind": [
    54,

@@ -294,6 +294,31 @@
     {"id": "craft_nightjar_gloves", "itemId": "nightjar_gloves", "needs": {"wolf_pelt": 1, "old_steel": 1}, "job": {"id": "smithing", "level": 6}},
     {"id": "craft_nightjar_boots", "itemId": "nightjar_boots", "needs": {"wolf_pelt": 2, "deep_root": 1}, "job": {"id": "smithing", "level": 6}},
     {"id": "craft_nightjar_buckler", "itemId": "nightjar_buckler", "needs": {"old_steel": 3, "deep_root": 2}, "job": {"id": "smithing", "level": 7}},
+    {"id": "craft_emberforged_helm", "itemId": "emberforged_helm", "needs": {"blackiron_ore": 3, "ember_shard": 2}, "job": {"id": "smithing", "level": 7}},
+    {
+      "id": "craft_emberforged_plate",
+      "itemId": "emberforged_plate",
+      "needs": {"blackiron_ore": 5, "ember_shard": 3, "imp_horn": 1},
+      "job": {"id": "smithing", "level": 8}
+    },
+    {
+      "id": "craft_emberforged_gauntlets",
+      "itemId": "emberforged_gauntlets",
+      "needs": {"blackiron_ore": 2, "ember_shard": 2},
+      "job": {"id": "smithing", "level": 7}
+    },
+    {
+      "id": "craft_emberforged_sabatons",
+      "itemId": "emberforged_sabatons",
+      "needs": {"blackiron_ore": 3, "ember_shard": 1},
+      "job": {"id": "smithing", "level": 7}
+    },
+    {
+      "id": "craft_emberforged_bulwark",
+      "itemId": "emberforged_bulwark",
+      "needs": {"blackiron_ore": 5, "old_steel": 2, "ember_shard": 2},
+      "job": {"id": "smithing", "level": 8}
+    },
     {"id": "steep_potion_hp", "itemId": "greater_potion", "needs": {"potion_hp": 2}, "job": {"id": "alchemy", "level": 1}, "steep": true},
     {"id": "steep_potion_mp", "itemId": "elixir", "needs": {"potion_mp": 2}, "job": {"id": "alchemy", "level": 2}, "steep": true}
   ],

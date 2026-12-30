@@ -2542,6 +2542,68 @@
       "grants": {"dexterity": 1},
       "tint": [0.24, 0.28, 0.46],
       "shape": "buckler"
+    },
+    "emberforged_helm": {
+      "name": "Emberforged Helm",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 7,
+      "value": 260,
+      "description": "Warm inside, all year round. In winter, people ask to borrow it. Crafted, never sold.",
+      "armor": 5,
+      "slot": "head",
+      "set": "emberforged",
+      "grants": {"strength": 1}
+    },
+    "emberforged_plate": {
+      "name": "Emberforged Plate",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 24,
+      "value": 560,
+      "description": "Hilda took it off the fire when it was ready. The fire has yet to agree. Crafted, never sold.",
+      "armor": 12,
+      "slot": "body",
+      "set": "emberforged",
+      "grants": {"strength": 1}
+    },
+    "emberforged_gauntlets": {
+      "name": "Emberforged Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 6,
+      "value": 240,
+      "description": "Good for bread, less so for letters. Hold the post by its corners. Crafted, never sold.",
+      "armor": 4,
+      "slot": "hands",
+      "set": "emberforged",
+      "grants": {"strength": 1},
+      "tint": [0.62, 0.3, 0.22]
+    },
+    "emberforged_sabatons": {
+      "name": "Emberforged Sabatons",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 7,
+      "value": 240,
+      "description": "Snow does not argue with them. Neither do carpets, for long. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "emberforged",
+      "tint": [0.55, 0.27, 0.21]
+    },
+    "emberforged_bulwark": {
+      "name": "Furnace Door",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 17,
+      "value": 420,
+      "description": "The door of a furnace, latch and all. The furnace is still looking for it. Crafted, never sold.",
+      "armor": 8,
+      "slot": "offhand",
+      "set": "emberforged",
+      "tint": [0.66, 0.32, 0.24],
+      "shape": "tower"
     }
   },
   "roles": {
@@ -2695,6 +2757,12 @@
       "region": "castle",
       "pieces": ["nightjar_hood", "nightjar_leathers", "nightjar_gloves", "nightjar_boots", "nightjar_buckler"],
       "bonuses": {"3": {"grants": {"dexterity": 2}}, "5": {"grants": {"dexterity": 4}, "armor": 5, "quirk": "shadowstep"}}
+    },
+    "emberforged": {
+      "name": "Emberforged",
+      "region": "ash",
+      "pieces": ["emberforged_helm", "emberforged_plate", "emberforged_gauntlets", "emberforged_sabatons", "emberforged_bulwark"],
+      "bonuses": {"3": {"grants": {"strength": 3}}, "5": {"grants": {"strength": 4}, "armor": 6, "quirk": "ember"}}
     }
   }
 }

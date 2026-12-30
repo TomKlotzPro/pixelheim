@@ -6,7 +6,7 @@ extends GutTest
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const SET_QUIRKS := {
 	"oilskin": "quick_roll", "blackiron": "steadfast", "warden": "first_block", "frostweave": "chill",
-	"greenwood": "soft_step", "fenlight": "grave_tithe", "nightjar": "shadowstep",
+	"greenwood": "soft_step", "fenlight": "grave_tithe", "nightjar": "shadowstep", "emberforged": "ember",
 }
 
 var state: Node

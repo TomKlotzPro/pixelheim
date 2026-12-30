@@ -644,6 +644,45 @@ def head_nightjar(p, tones):
     folds(p, m, tones, (2, 5, (100, 20), (97, 33), (98, 48)), (3, 1.6, (107, 11), (101, 20), (100, 31)), (3, 1.4, (102, 38), (101, 47), (104, 57)), (0, 2.2, (110, 11.6), (121, 15.6), (129, 25)), (3, 1.4, (108, 24), (119, 21), (130, 29)))
 
 
+COPPER = ramp("e98a58 b04a3c 74303c 432038")
+HOT = ramp("ffe9a0 fbb440 ea7a2e a8402e")
+
+
+def seam(p, way, on=None):
+    """Where the forge still shows between two plates."""
+    p.put(brush(way, 2.6, 2.6, 2.6), HOT[2], on)
+    p.put(brush(way, 1.2, 1.2, 1.2), HOT[1], on)
+    p.put({q for q in stroke(way) if q[0] % 5 == 0}, HOT[0], on)
+
+
+def head_forged(p, shell):
+    """Shut to the chin, and down the middle of it a comb of thin plates that is still hot."""
+    face(p, False)
+    comb = fill([(126, 20), (128, 11, 1), (122, 7), (121, 4, 1), (113, 2.6), (111, 4.6, 1), (106, 2.6), (97, 5), (95.6, 7.6, 1), (89, 9), (85, 17), (86, 19.6, 1), (83, 26), (87, 34, 1), (94, 34), (98, 24), (104, 16), (112, 12.6), (120, 14)])
+    m = cel(p, comb, HOT[1:] + HOT[3:], (1, -1), 3)
+    for a, b in (((121, 14), (122, 4)), ((114, 12), (113, 1)), ((107, 14), (103, 2)), ((102, 18), (94, 6)), ((98, 24), (86, 13)), ((95, 30), (83, 24))):  # one plate over the next
+        line(p, [a, b], HOT[3], m)
+        line(p, [(a[0] + 1, a[1]), (b[0] + 1, b[1])], HOT[1], m)
+    p.put({q for q in m if (q[0], q[1] - 1) not in m or (q[0], q[1] - 2) not in m}, HOT[0])
+    nape = cel(p, fill([(98, 27), (108, 28), (108, 42), (104, 47), (96, 52, 1), (92, 50, 1), (96, 42), (98, 36)]), shell[1:] + shell[3:], turn=2)
+    seam(p, [(97, 41), (102, 42.6), (108, 41)], nape)
+    dome = cel(p, fill([(98, 30), (98, 22), (102.6, 15), (110, 11.6), (118, 12.6), (124.6, 17.4), (127.6, 25), (113, 32)]), shell, (1, -.8), 4)
+    folds(p, dome, shell, (3, 1.4, (113, 12), (112, 20), (112, 30)), (0, 2, (119, 15), (122, 20), (122, 26)), (2, 2.4, (105, 14), (102, 21), (103, 28)))
+    chin = cel(p, fill([(104.6, 34, 1), (116, 38), (130, 34, 1), (130, 43), (125, 51, 1), (114, 52), (106, 46)]), shell, (1, -.4), 3)
+    folds(p, chin, shell, (2, 3, (107, 40), (111, 46), (117, 49)))
+    line(p, [(124, 38), (123.6, 50)], shell[0], chin)
+    line(p, [(123, 38), (122.6, 50)], shell[3], chin)
+    for x, y in ((111, 42), (114, 43), (117, 44)):
+        p.put(box(x, y, 1, 3), shell[3], chin)
+    v = cel(p, fill([(102, 28, 1), (113, 28), (126, 24.6, 1), (134, 28, 1), (131, 38.6, 1), (122, 40, 1), (117, 38.6), (110, 41, 1), (104, 38)]), shell, turn=2)
+    p.put(fill([(110, 33, 1), (118, 31.6), (128, 31, 1), (128, 35, 1), (118, 36.4), (110.6, 36, 1)]), "1e1622", v)
+    eyes(p, "cdb8a8")
+    p.put([(113, 34), (114, 33), (122, 33)], "1e1622")
+    folds(p, v, shell, (0, 1.6, (104, 30), (114, 30), (126, 27), (133, 29)))
+    for x, y in ((105, 33), (106, 37)):
+        p.put([(x, y)], shell[0], v)
+
+
 def head_brakeman(p, tones):
     """A railwayman's cap, its wheel in brass."""
     nape(p)
@@ -1297,6 +1336,48 @@ def nightjar():
     return four(lambda p: legs(p, jet), body, arm)
 
 
+def broad(p, far=False):
+    """A shoulder of two plates, half as broad again as whoever is under it."""
+    upper = [(120, 50), (126, 45), (135, 45), (142, 51), (144, 60, 1), (133, 62), (122, 59)] if far else [(112, 51), (105, 44), (94, 42), (84, 46), (77.6, 55), (76, 66, 1), (88, 69), (101, 67), (111, 61, 1)]
+    lower = [(122, 58), (133, 60), (144, 59), (143, 70, 1), (133, 72), (124, 68, 1)] if far else [(77, 64), (89, 67), (101, 65), (110, 60), (107, 72), (98, 78), (86, 80), (77, 77, 1)]
+    cel(p, fill(lower), COPPER, turn=2)
+    m = cel(p, fill(upper), COPPER, (1, -.8), 4)
+    if far:
+        folds(p, m, COPPER, (0, 2, (127, 48), (135, 49), (140, 55)), (2, 2.4, (122, 53), (124, 58)))
+        seam(p, [(122, 60), (133, 62.4), (144, 61)])
+    else:
+        folds(p, m, COPPER, (0, 2.4, (92, 46), (101, 47), (108, 54)), (2, 5, (81, 56), (80, 64)), (3, 1.4, (99, 43), (94, 53), (92, 68)))
+        seam(p, [(76.6, 67), (88, 70), (101, 68), (110, 62)])
+
+
+def forged():
+    """Copper-red plate with the forge still in its seams, and shoulders one has to turn at a door."""
+    def body(p):
+        far_arm(p, COPPER, (11.6, 11, 8))
+        bracer(p, COPPER, True)
+        skirt = cel(p, fill([(101, 78), (99, 90), (96, 104, 1), (106, 107), (118, 106), (133, 102, 1), (129, 89), (126, 78)]), COPPER, (1, -.6), 4)
+        line(p, [(114, 86), (114, 106)], COPPER[3], skirt)
+        for way in ([(98, 92), (112, 95), (129, 91)], [(97, 99), (112, 102), (131, 97)]):  # tassets
+            line(p, way, COPPER[3], skirt)
+            line(p, moved(way, 0, 1), COPPER[0], skirt)
+        chest = cel(p, fill([(102, 50), (97.6, 57), (98, 67), (102, 79, 1), (113, 82), (126, 79, 1), (131.6, 67), (130.6, 57), (124, 50), (113, 48)]), COPPER, (1, -.7), 5)
+        folds(p, chest, COPPER, (2, 5, (101, 56), (103, 67), (107, 77)), (0, 3.4, (126, 60), (127, 67), (123, 74)))
+        line(p, [(119, 62), (120, 70), (117, 80)], COPPER[3], chest)
+        line(p, [(120, 62), (121, 70), (118, 80)], COPPER[0], chest)
+        p.put(brush([(101, 56), (110, 63), (120, 64), (131, 57)], 3, 4.4, 3), HOT[3], chest)  # at the throat, where the neck piece meets the breast
+        p.put(brush([(101, 56), (110, 63), (120, 64), (131, 57)], 1.6, 2.8, 1.6), HOT[2], chest)
+        p.put(brush([(106, 60), (111, 63), (120, 63.6), (127, 60)], 1, 1.4, 1), HOT[0], chest)
+        belt(p)
+        broad(p, True)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, COPPER, (12.8, 11.8, 8.4))
+        bracer(p, COPPER)
+        broad(p)
+    return four(lambda p: greaves(p, COPPER, COPPER[1:] + COPPER[3:]), body, arm)
+
+
 def touch_cow(p):
     """It smells of adventure: one patch still has the cow's own coat."""
     patch = p.part(poly((118, 88), (127, 86), (128.4, 96), (119, 98)), PAGE[1], DEER[3])
@@ -1909,6 +1990,7 @@ HEADS = {
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
     "Wild-Stag": (head_stag, FERN, ramp("fff4d8 dcc7a0 a58c78 685260")),
+    "Wild-Ember": (head_forged, COPPER),
     "Wild-Bird": (head_nightjar, ramp("6c82ac 3c4c7c 283158 1a1d3c")),
     "Wild-Fen": (head_fen, ramp("b9b07c 8a8458 5d5d48 383c3c")),
     "Own-Crown": (head_crown,),
@@ -1939,6 +2021,7 @@ BODIES = {
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
     "Wild-Stag": (stalker,),
+    "Wild-Ember": (forged,),
     "Wild-Bird": (nightjar,),
     "Wild-Fen": (robe, ramp("6f8f5c 45664c 2c4a42 1b3036"), REED[1:] + REED[3:], REED, touch_fen, False, reeds),
     "Own-Mantle": (royal, False),

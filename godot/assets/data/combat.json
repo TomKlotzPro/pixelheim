@@ -997,7 +997,12 @@
         "nightjar_leathers",
         "nightjar_gloves",
         "nightjar_boots",
-        "nightjar_buckler"
+        "nightjar_buckler",
+        "emberforged_helm",
+        "emberforged_plate",
+        "emberforged_gauntlets",
+        "emberforged_sabatons",
+        "emberforged_bulwark"
       ],
       "stackIds": ["greater_potion", "elixir", "phoenix_draught", "gem", "dragon_scale", "imp_horn"]
     }

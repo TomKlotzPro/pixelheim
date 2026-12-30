@@ -600,3 +600,236 @@ def moonless(c):
 
 SMALL['nightjar_buckler'] = LARGE['nightjar_buckler'] = moonless
 LARGE['nightjar_leathers'] = night_leathers
+
+
+# --- the embers --------------------------------------------------------------------------------------------------------
+HOT = dict(tile='dcba+', flame='QqEAW', jet='k')
+SMALL['emberforged_helm'] = hand('''
+...AAAAA......
+..AqEqEqA.....
+.AqQqQqQqA....
+.AEQaaaabQA...
+AqQa++aabbQ...
+AEQa+aabbbbb..
+.AQaaaabbbbc..
+..aaaabbb+++++
+..aabkkkkkkkk.
+..aabbkkkkkkc.
+..aabbb+abbcc.
+..aabbb+abbc..
+...abbbb+cc...
+....ccc.cc....''', **HOT)
+LARGE['emberforged_helm'] = hand('''
+.......AAAA.AAA...........
+.....AAEEqAAEEqAAA........
+....AEEqQEEqQEEqQEAA......
+...AEEqQEEqQEEqQEEqEA.....
+..AEEqQEEqQEEqQEEqQEEA....
+..AEqQEEqQQQQQQQqQEEqEA...
+.AEEqQEQQaaaaaabQQEEqQA...
+.AEqQEQaaa+++aaabbQEqQA...
+.AEqQQaa+++aaaabbbbQQQ....
+.AEqQaa++aaaaaabbbbbQ.....
+..AEQaa+aaaaaabbbbbbbb....
+..AEQaaaaaaaaabbbbbbbbc...
+...AQaaaaaaaabbbbbbbbbc...
+....aaaaaabbbbbb++++++++..
+....aaaabbbbb++aaaaaaaaabb
+....aaabbckkkkkkkkkkkkkkc.
+....aaabbckkkkkkkkkkkkkkc.
+....aaabbbckkkkkkkkkkkkcc.
+....aaabbbbbaa+abbbbbbcc..
+....aaabbbbbaa+abbbbbccc..
+.....aabbbbbba+abbbbbcc...
+.....aabbbbbba+abbbbccc...
+.....cabbbbbbb+abbbccc....
+......ccbbbccccabbccc.....
+.........ccc...cccc.......''', **HOT)
+
+
+def forged_plate(c):
+    """Shoulders first. The forge is still in the seams."""
+    k = key(**HOT)
+    yy, xx = np.mgrid[0:28, 0:28]
+    m = poly(28, 28, ((9, 4), (18, 4), (20, 10), (19, 18), (21, 25), (6, 25), (8, 18), (7, 10)))
+    c.fill(m, 'tile', np.where(xx < 12, 3, 2) - (xx > 16))
+    c.shade(m & ~move(m, -1, 0), -1)
+    c.fill(poly(28, 28, ((11, 3), (16, 3), (15, 6), (12, 6))), 'jet', 0)
+    c.map(8, 4, '''
+Eq........qQ
+.EEq....qEQ.
+..WEEqqEEq..
+...qEWWEq...
+.++..qq.....
+.++..c......
+.+...c......
+.....c......
+.....c......
+ccccccdddddd
+aaabbbbbbccc
+aa.bbcbb.ccc
+aaabbcbbbccc
+ccccccdddddd
+aa.bbcbb.ccc
+aaabbcbbbccc
+aa.bbcbb.ccc'''.split(), k)
+    left = '''
+...aaaa...
+.aa+++aab.
+aa+++aaabb
+a++aaaabbb
+a+aaaabbbc
+aaaaabbbbc
+aaabbbbbcc
+EWEEWEEqqq
+.a++aabbc.
+.aa+abbbc.
+.aaabbbcc.
+.qEEqEqqQ.
+..a+abbc..
+..aabbcc..
+...ccc....'''.split()
+    c.map(1, 2, left, k)
+    c.map(17, 2, '''
+...bbbb...
+.ab++abbc.
+aa++abbbcc
+b++abbbbcc
+b+abbbbccc
+bbbbbbbccd
+bbbbbccccd
+qqEqqEqqQQ
+.b+abbccd.
+.bbbbbccd.
+.bbbbcccd.
+.qqEqqQQQ.
+..babccd..
+..bbcccd..
+...ddd....'''.split(), k)
+
+
+SMALL['emberforged_plate'] = hand('''
+.aaa..kk..bbb.
+a++aaqkkqb+bbc
+a+aabEEEEbbbcc
+aaabcbEqbbbccd
+EEqqbbbbbcqqQQ
+.aabbbcbbbbcd.
+.aabb+cbbbbcd.
+.Eqb+bcbbbbqQ.
+...aabcbbbc...
+...ccccdddd...
+...aabcbbbc...
+...aabcbbcc...
+...ccccdddd...
+...aabbbbcc...''', tile='dcba+', flame='QqEAW', jet='k')
+
+SMALL['emberforged_gauntlets'] = gloves(grip('tile', 0, h=C('tile', 5), H=C('tile', 3), E=C('flame', 2), q=C('flame', 1), Q=C('flame', 0)), '''
+    .....hh.H..
+    ....443.3.H
+    ....EEq.qqQ
+    h...4443332
+    44..4443332
+    4qE.EEEqqqQ
+    .4444333332
+    ..444433332
+    ...44333322
+    ...EEEqqqQ.
+    ..54443332.
+    ..54443332.
+    ..22222111.''')
+LARGE['emberforged_gauntlets'] = pair(grip('tile', 0, h=C('tile', 5), H=C('tile', 3), E=C('flame', 2), q=C('flame', 1), Q=C('flame', 0), W=C('flame', 3)), HAND_CUT, '''
+    ..EWEEEqqqqqqQ..
+    ..444433333222..
+    .55444333332222.
+    .55444333332222.
+    5544443333332222
+    5554443333322222
+    5544443333332222
+    2222222111111111''', (6, 6, '''
+    554443333
+    WEEEqqqqQ
+    554443333
+    .22221111
+    554443333
+    EEEqqqqQQ'''))
+
+SMALL['emberforged_sabatons'] = boots('''
+..544322.
+..544332.
+..EEqqqQ.
+...44322.
+...44322.
+...44322.
+..EEqqqQ.
+..544322.
+.5443322.
+5544433222
+EEEqqqqqQQ
+4443333222
+SSSS..SSSS''', (4, 1), jet='S', tile='.12345', flame='QqEAW')
+LARGE['emberforged_sabatons'] = boots('''
+....5444333322..
+...54444333322..
+...55444433322..
+...5544443333222
+....222222211111
+....54443333222.
+....54443333222.
+....EWEEqqqqqQQ.
+....54443333222.
+....54443333222.
+....54443333222.
+....54443333222.
+....EWEEqqqqqQQ.
+....54443333222.
+...544443333222.
+..5544443333222.
+.55444433332222.
+5554444333332222
+EWEEEEqqqqqqqqQQ
+5544443333322222
+4444333332222222
+2222221111111111
+SSSSSSS..SSSSSSS''', (7, 1), jet='S', tile='.12345', flame='QqEAW')
+
+SMALL['emberforged_bulwark'] = hand('''
+.aaaabbbbc.
+a+aaabbbbcc
+a+bbbbbbccc
+abkkkkkkkcc
+abWEEqEqQcc
+abkkkkkkkcc
+a+bbbbbbccd
+abkkkkkkkcd
+abEWEqqEQcd
+abkkkkkkkcd
+aabbbbbcccd
+aabbbbbcccd
+.bbbccccdd.''', **HOT)
+LARGE['emberforged_bulwark'] = hand('''
+...aaaaaaabbbbbbbc...
+.aaa+++aaabbbbbbbccc.
+aa++++aaaabbbbbbbbccc
+a++aaaaabbbbbbbbbccco
+a+acccccccccccccccbcc
+aabckkkkkkkkkkkkkcbcc
+aabckEWWEEEqEEqqkcbco
+aabckqEEqqqqqqQQkcbcc
+aabckkkkkkkkkkkkkcbcc
+aabbbbbbbbbbbbbbbbccc
+aa+aabbbbbbbbbbbbbccc
+aabckkkkkkkkkkkkkcbcd
+aabckWEEWWEEqEqqkcbcd
+aabckEqqEEqqqqQQkcbcd
+aabckkkkkkkkkkkkkcbcd
+aabbbbbbbbbbbbbbbbccd
+a+aabbbbbbssssbbbbccd
+aabbbbbbbs+..sSbbbccd
+aabbbbbbbsS.SSSbbbccd
+aabbbbbbbbSSSSbbbcccd
+aabbbbbbbbbbbbbbbcccd
+.abbbbbbbbbbbbbbcccd.
+.ccbbbbbbbbbbcccccdd.
+...ccccccccccccddd...''', **dict(HOT, stone='.S.s', timber='o'))
+LARGE['emberforged_plate'] = forged_plate
