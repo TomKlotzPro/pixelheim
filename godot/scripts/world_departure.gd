@@ -76,7 +76,8 @@ func use_portal(target: Dictionary) -> void:
 	var at: Variant = world.map.portals.find_key(target)
 	if at != null and Ways.kind_of(world.map, at) in ["stairs", "down", "cave"]:
 		Sound.play("stairs")
-	world.go(next, arrival, Passage.on_foot(world.map, next), turn)
+	if await world.go(next, arrival, Passage.on_foot(world.map, next), turn):
+		_show_new_corners()
 
 
 ## A boss on the hunt holds the way out: back a step, and told.
@@ -130,13 +131,15 @@ func enter_house() -> void:
 
 
 ## What the hero bought at Odo's since they were last home, shown once as
-## they walk in: a gold bloom over each corner redone, the sound of a thing
-## built, and their names on the plate.
+## they walk into the room it is laid in: a gold bloom over each corner redone,
+## the sound of a thing built, and their names on the plate.
 func _show_new_corners() -> void:
-	var fresh := GameState.household.unseen()
-	if fresh.is_empty() or world.map.id != RoomArt.HOME:
+	if not RoomArt.at_home(world.map.id):
 		return
 	var corners: Dictionary = world.view.room.get("corners", {})
+	var fresh := GameState.household.unseen().filter(func(id: String) -> bool: return corners.has(id))
+	if fresh.is_empty():
+		return
 	var names: Array[String] = []
 	for id: String in fresh:
 		names.append(String(Town.improvement_step(id, GameState.household.improved(id)).get("name", "")))
@@ -148,7 +151,7 @@ func _show_new_corners() -> void:
 			world.fx.skill_flash(middle / cells.size() + world.view.offset, UiStyle.GOLD, true, null, NEW_CORNER_S)
 	Sound.play("rebuild")
 	world.messages.flash(Text.t("New at home: %s.") % Text.listed(names))
-	GameState.household.seen_all()
+	GameState.household.have_seen(fresh)
 
 
 ## The hero has fallen: they wake at the inn, healed.

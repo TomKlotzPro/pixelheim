@@ -183,7 +183,7 @@ func hint_there(seen_id: String) -> bool:
 		"tide":
 			return Depths.idea(hud.world.map.id).get("kind", "") == "tide"
 		"house":
-			return hud.world.map.id == "town_house"
+			return RoomArt.at_home(hud.world.map.id)
 		"cart":
 			return hud.world.map.grid.values().has(MineCarts.CART)
 		"heal":

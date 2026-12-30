@@ -54,8 +54,8 @@ static func _plan_room(view: MapView) -> void:
 		return
 	# The hero's house as its improvements have it (PIX-628): a fixture not
 	# yet bought is open floor.
-	var steps: Dictionary = GameState.household.improvements() if view.data.id == RoomArt.HOME else {}
-	if view.data.id == RoomArt.HOME:
+	var steps: Dictionary = GameState.household.improvements() if RoomArt.at_home(view.data.id) else {}
+	if RoomArt.at_home(view.data.id):
 		RoomArt.unbuilt(view.data.grid, steps)
 	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps, Letters.shut_on(view.data.id, GameState.progression))
 	for cell: Vector2i in view.room["blocked"]:

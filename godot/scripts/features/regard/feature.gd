@@ -61,7 +61,7 @@ func stepped(world: World) -> void:
 ## The town and its rooms by day or night, but the hero's own house, where the
 ## court has manners of its own; not on the story's two nights.
 static func _in_the_village(world: World) -> bool:
-	return world.map.id != RoomArt.HOME and Catalog.place_name(world.map.id) == Catalog.place_name("town") \
+	return not RoomArt.at_home(world.map.id) and Catalog.place_name(world.map.id) == Catalog.place_name("town") \
 			and GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE
 
 

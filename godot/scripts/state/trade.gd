@@ -492,7 +492,7 @@ func craft(recipe_id: String) -> Dictionary:
 	if Catalog.item(entry["itemId"]).has("slot"):
 		# Mastery shows in the work (PIX-182): Fine or Epic the more levels
 		# above the recipe, a level more at the home workbench.
-		var bench := 1 if owner.world.map_id.begins_with("town_house") and owner.settlement.house.get("workbench", false) else 0
+		var bench := 1 if RoomArt.at_home(owner.world.map_id) and owner.settlement.house.get("workbench", false) else 0
 		var rarity := Economy.craft_rarity(int(owner.hero.jobs[job]["level"]), int(entry["job"]["level"]), owner.roll, bench)
 		if rarity == "common" and job == "smithing" and Economy.forges_fine(owner.hero.jobs["smithing"]["level"]):
 			rarity = "fine"

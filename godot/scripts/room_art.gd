@@ -16,6 +16,8 @@ const STONE_ROOMS := ["town_smith", "keep", "morvax_forge"]
 const WINDOWLESS := ["morvax_forge"]
 ## The hero's house: its improvements are laid in it.
 const HOME := "town_house"
+## The castle's rooms off its hall, as much home as the hall is (`at_home`).
+const WINGS: Array[String] = ["castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury"]
 ## Fixtures an improvement brings (PIX-628): the manor's cauldron is the herb
 ## rack's last step, its cell open floor until then.
 const HOME_FIXTURES := {"cauldron": ["herbs", 3]}
@@ -30,7 +32,13 @@ static var _layouts := {}
 
 
 static func is_room(map_id: String) -> bool:
-	return map_id in ROOMS
+	return map_id in ROOMS or map_id in WINGS
+
+
+## Whether `map_id` is under the hero's own roof: E on its furniture, its
+## workbench and its improvements are the house's in every room of it.
+static func at_home(map_id: String) -> bool:
+	return map_id == HOME or map_id in WINGS
 
 
 ## interiors.json, a room by its key (a map's id and its variant, the house's
