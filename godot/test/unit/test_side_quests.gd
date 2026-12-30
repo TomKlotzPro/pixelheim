@@ -56,7 +56,7 @@ func test_what_the_town_wants_waits_in_the_regions_chests() -> void:
 func test_every_promise_says_where_to_go() -> void:
 	assert_string_contains(Quests.where(Quests.by_id("garrick_seam")), "Black Seam")
 	assert_string_contains(Quests.where(Quests.by_id("sela_rum")), "Sea Cave")
-	assert_string_contains(Quests.where(Quests.by_id("slime_trouble")), "east of the village gate")
+	assert_string_contains(Quests.where(Quests.by_id("slime_trouble")), "Past the north gate")
 	assert_string_contains(Quests.where(Quests.by_id("wenna_smugglers")), "Where to look: ")
 	assert_string_contains(Quests.where(Quests.by_id("maren_relics")), "Saltmere")
 	# PIX-184: every promise, deliveries too (Linnea's icefin comes from a hole in the ice).
@@ -114,3 +114,18 @@ func test_a_giver_speaks_their_ask() -> void:
 			assert_gt(quest["answer"].size(), 0, "%s has its answer" % quest["id"])
 			continue
 		assert_ne(String(quest.get("accepted", "")), "", "%s has its ask" % quest["id"])
+
+
+## Wren's den holds two wolves by day, a pelt at evens each: the hero went home
+## with one, and the den stood empty.
+func test_what_somebody_asked_for_is_sure_until_there_is_enough() -> void:
+	var hero: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	hero.roll = func() -> float: return 0.99
+	hero.pack.items.erase("wolf_pelt")
+	var wolf := Bestiary.spawn("wolf")
+	hero.spoils.defeat_monster(wolf, "forest", "", 0)
+	assert_eq(int(hero.pack.items.get("wolf_pelt", 0)), 0, "nobody asked: the die decides")
+	hero.progression.quests["wren_leather"] = {"progress": 0, "done": false}
+	for i in 3:
+		hero.spoils.defeat_monster(wolf, "forest", "", 0)
+	assert_eq(int(hero.pack.items["wolf_pelt"]), 2, "the two she asked for, then the die again")

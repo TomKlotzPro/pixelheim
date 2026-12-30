@@ -116,7 +116,9 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 		# time, then rare.
 		var once := String(carried.get("once", ""))
 		var chance := float(carried.get("after", carried["chance"])) if once != "" and once in owner.progression.firsts else float(carried["chance"])
-		if owner.roll.call() < chance:
+		# What somebody asked for is sure until there is enough of it: a den of
+		# two wolves at evens sent the hero home with one pelt, or none.
+		if owner.roll.call() < chance or owner.questing.still_asked(carried["itemId"]):
 			if once != "" and once not in owner.progression.firsts:
 				owner.progression.firsts.append(once)
 			owner.pack.add_item(carried["itemId"])
