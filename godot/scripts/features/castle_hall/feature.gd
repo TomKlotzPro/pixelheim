@@ -46,9 +46,9 @@ static func _faced(world: World, cell: Vector2i) -> String:
 
 # --- The report's fields, by name ---------------------------------------------
 
-## Where the sun lies in the hall: the columns its windows' middles are on.
+## Whose light lies in the hall, and the cells the middles of its windows are on.
 func field_navesun(report: HarnessReport) -> String:
 	var lie := NaveLight.on(report.world.view)
 	if lie.is_empty():
 		return ""
-	return "%s %s" % ["on" if lie[0].visible else "out", " ".join(lie.map(func(light: PointLight2D) -> String: return "%.1f,%.1f" % [light.position.x / MapView.TILE, light.position.y / MapView.TILE]))]
+	return "%s %s" % ["out" if not lie[0].visible else "sun" if lie[0].get_meta("by_day") else "moon", " ".join(lie.map(func(light: PointLight2D) -> String: return "%.1f,%.1f" % [light.position.x / MapView.TILE, light.position.y / MapView.TILE]))]

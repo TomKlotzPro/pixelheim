@@ -1,4 +1,4 @@
 # The castle's hall: `field | says`, as the core's (scripts/harness_fields/),
 # which it joins after its head, by name; its function is
 # `field_navesun(report)` in feature.gd.
-navesun | the castle's hall: whether the sun comes in by its high windows (on, out) and the cell the middle of each lies on, from the back: on 19.8,8.6 19.8,15.4
+navesun | the castle's hall: whose light comes in by its high windows (sun, moon, out) and the cell the middle of each lies on, from the back: sun 19.8,8.6 19.8,15.4

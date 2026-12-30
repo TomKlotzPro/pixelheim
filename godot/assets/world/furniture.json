@@ -22,7 +22,7 @@
   "bench_waiting_2": {"at": [54, 552, 54, 26], "frames": 1, "foot": [27, 25], "cells": [3, 1]},
   "books_pile": {"at": [800, 486, 22, 32], "frames": 4, "foot": [11, 31], "cells": [1, 1], "flame": [10, 7]},
   "boots": {"at": [530, 552, 22, 20], "frames": 1, "foot": [11, 19], "cells": [1, 1]},
-  "candelabra": {"at": [736, 408, 22, 38], "frames": 4, "foot": [11, 37], "cells": [1, 1], "flame": [10, 4], "reach": 72},
+  "candelabra": {"at": [736, 408, 22, 38], "frames": 4, "foot": [11, 37], "cells": [1, 1], "flame": [10, 4], "reach": 70},
   "casks": {"at": [708, 486, 38, 33], "frames": 1, "foot": [19, 32], "cells": [2, 1]},
   "cauldron": {"at": [0, 522, 24, 30], "frames": 4, "foot": [12, 29], "cells": [1, 1], "flame": [11, 12]},
   "cauldron_2": {"at": [96, 522, 24, 30], "frames": 4, "foot": [12, 29], "cells": [1, 1], "flame": [11, 12]},

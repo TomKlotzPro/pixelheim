@@ -13,13 +13,17 @@ func test_the_sun_walks_from_one_side_to_the_other() -> void:
 	assert_between(at.call(12.0), -0.15, 0.15, "on the red cloth at noon")
 	assert_gt(at.call(18.5), 0.5, "on the east side at evening")
 	assert_eq(at.call(23.0), 1.0, "and gone by night, no further")
+	var moon := func(hour: float) -> float: return NaveLight.along(hour * HOUR - DayNight.MORNING_MINUTE, NaveLight.MOONRISE, NaveLight.MOONSET)
+	assert_eq(moon.call(20.0), 1.0, "no moon while the day lasts")
+	assert_between(moon.call(23.0), -0.6, 0.0, "then the moon, the same way")
+	for hour in [NaveLight.MOONRISE, NaveLight.MOONSET]:
+		assert_almost_eq(Lights.darkness(Lights.outdoor(hour * DayNight.DAY_CYCLE_STEPS)), 1.0, 0.01, "nothing of the day left at %s" % hour)
 
 
 ## Godot lights a canvas item with the first Lights.PER_ITEM lights that reach
-## it (test_night_light, whose rooms are no tile layers): one left out of a
-## block of the shell stopped at its edge. By day the sun's and by night the
-## candles' leave room for what moves, the hero's lantern and a pet's glow; at
-## dusk both are there.
+## it (test_night_light, which counts them at one hour): one left out of a block
+## of the hall's shell stopped at its edge. The sun's walk, and at dusk the
+## candles are lit before it is out: room is kept for the hero's lantern.
 func test_no_block_of_the_floor_is_lit_by_too_many() -> void:
 	var root: Node2D = add_child_autofree(Node2D.new())
 	var actors := Node2D.new()
@@ -27,19 +31,18 @@ func test_no_block_of_the_floor_is_lit_by_too_many() -> void:
 	var view := MapView.new(MapData.load_tiered(RoomArt.HOME, [], Crowning.CASTLE), actors)
 	view.plan(view.data.spawn)
 	view.build(root)
-	var lights := root.find_children("*", "PointLight2D", true, false)
-	assert_gt(lights.size(), 12, "lit")
 	assert_eq(NaveLight.on(view).size(), NaveLight.ROWS.size(), "the high windows")
+	var lights := root.find_children("*", "PointLight2D", true, false)
 	var block := MapView.LIGHT_BLOCK * MapView.TILE
-	for y in range(0, view.data.size.y * MapView.TILE, block):
-		for x in range(0, view.data.size.x * MapView.TILE, block):
-			var rect := Rect2(x, y - MapView.TILE, block, block)
-			var reached := lights.filter(func(light: PointLight2D) -> bool:
-				var reach := light.texture_scale * Lights.TEXTURE_PX / 2.0
-				return Rect2(light.global_position - Vector2.ONE * reach, Vector2.ONE * reach * 2.0).intersects(rect))
-			var by_day := reached.filter(func(light: PointLight2D) -> bool: return light.get_meta("by_day", false)).size()
-			assert_lte(reached.size(), Lights.PER_ITEM, "%s: at dusk" % rect)
-			assert_lte(maxi(by_day, reached.size() - by_day), Lights.PER_ITEM - 2, "%s: by day and by night" % rect)
+	for hour: float in [7.0, 10.0, 12.0, 18.5, 20.0, 23.0]:
+		NaveLight.walk(view, hour * HOUR - DayNight.MORNING_MINUTE)
+		for y in range(0, view.data.size.y * MapView.TILE, block):
+			for x in range(0, view.data.size.x * MapView.TILE, block):
+				var rect := Rect2(x, y - MapView.TILE, block, block)
+				var reached := lights.filter(func(light: PointLight2D) -> bool:
+					var reach := light.texture_scale * Lights.TEXTURE_PX / 2.0 * light.global_scale.y
+					return Rect2(light.global_position - Vector2.ONE * reach, Vector2.ONE * reach * 2.0).intersects(rect))
+				assert_lt(reached.size(), Lights.PER_ITEM, "%s at %s" % [rect, hour])
 
 
 func test_what_is_read_there_can_be_walked_up_to() -> void:

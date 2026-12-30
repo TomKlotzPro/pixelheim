@@ -5,10 +5,10 @@ extends MapLayer
 ## looking down from as high as they are: each lies on the floor of the nave in
 ## its own colours, between two pairs of pillars. They walk as the sun does: on
 ## the west side in the morning, across the red cloth at noon, on the east side
-## as the evening comes, longer and more slant the lower it is. At night the
-## wheels of candles hung as high as that light the hall from end to end, and
-## the cloths that say what is behind each door are seen by whoever looks for
-## their bed.
+## as the evening comes, longer and more slant the lower it is. By night the moon
+## takes the same way through the same glass, the wheels of candles hung as
+## high as that light the hall from end to end, and the cloths that say what is
+## behind each door are seen by whoever looks for their bed.
 
 ## The nave's middle and the row each window lies on, in cells, and how far
 ## they go either side of that middle.
@@ -23,11 +23,19 @@ const LEANS := 0.62
 const LONGER := 0.45
 const BRIGHTER := 0.4
 const LOW := Color(1.0, 0.8, 0.46)
+## The moon's hours, shares of the day: those when nothing of the day is left
+## (Lights.DAY_LIGHT), so the one is out before the other comes.
+const MOONRISE := 0.635
+const MOONSET := 0.86
+const MOON := 0.9
+## Greener than the bed's (SleepScene.MOONLIGHT), which lay violet on this stone.
+const MOONLIGHT := Color(0.46, 0.86, 1.0)
 const GROUP := &"nave_light"
-## The wheels, over the nave and over each side: where, in cells, and how far
-## each reaches, in pixels. One each: a block of the floor takes so many lights
-## and no more (Lights.PER_ITEM).
-const WHEELS: Array[Vector3] = [Vector3(19.5, 12.5, 176.0), Vector3(8.0, 12.5, 110.0), Vector3(32.0, 12.5, 110.0)]
+## The wheels, over the nave and, on each side, over what is done there and
+## over the bench by the door: where, in cells, and how far each reaches, in
+## pixels. No more and no wider: a block of the floor takes so many lights
+## (Lights.PER_ITEM).
+const WHEELS: Array[Vector3] = [Vector3(19.5, 13.5, 176.0), Vector3(8.0, 12.5, 110.0), Vector3(32.0, 9.5, 110.0), Vector3(8.5, 18.0, 90.0), Vector3(31.0, 18.0, 90.0)]
 const WHEEL_ENERGY := 0.8
 ## The cloths at the doors, on the shell's picture (rooms.py's SIGNS): how
 ## large, and their upper left corners from the row of each door.
@@ -82,20 +90,24 @@ static func on(view: MapView) -> Array:
 	return [] if view == null else view.beams.filter(func(light: PointLight2D) -> bool: return is_instance_valid(light) and light.is_in_group(GROUP))
 
 
-## Where the sun is at `steps`, from -1 as it rises to 1 as it sets.
-static func along(steps: float) -> float:
-	var t := wrapf(steps / DayNight.DAY_CYCLE_STEPS, DayNight.SUNRISE, 1.0 + DayNight.SUNRISE)
-	return clampf(inverse_lerp(DayNight.SUNRISE, DayNight.SUNSET, t), 0.0, 1.0) * 2.0 - 1.0
+## Where the sun is at `steps`, or the moon, from -1 as it rises to 1 as it
+## sets and until it rises again.
+static func along(steps: float, rises := DayNight.SUNRISE, sets := DayNight.SUNSET) -> float:
+	var t := wrapf(steps / DayNight.DAY_CYCLE_STEPS, rises, 1.0 + rises)
+	return clampf(inverse_lerp(rises, sets, t), 0.0, 1.0) * 2.0 - 1.0
 
 
 static func walk(view: MapView, steps: float) -> void:
-	var sun := along(steps)
+	var moon := along(steps, MOONRISE, MOONSET)
+	var night := moon < 1.0
+	var at := moon if night else along(steps)
 	for light: PointLight2D in on(view):
-		light.position.x = (MIDDLE + sun * WALKS) * TILE
-		light.skew = sun * LEANS
-		light.scale.y = 1.0 + LONGER * absf(sun)
-		light.set_meta("tint", Lights.SUN.lerp(LOW, sun * sun))
-		light.set_meta("energy", ENERGY * (1.0 + BRIGHTER * sun * sun))
+		light.position.x = (MIDDLE + at * WALKS) * TILE
+		light.skew = at * LEANS
+		light.scale.y = 1.0 + LONGER * absf(at)
+		light.set_meta("by_day", not night)
+		light.set_meta("tint", MOONLIGHT if night else Lights.SUN.lerp(LOW, at * at))
+		light.set_meta("energy", MOON * (1.0 - at * at) if night else ENERGY * (1.0 + BRIGHTER * at * at))
 
 
 ## Two lights under one arch, thrown on the floor: the sky at the far end, then
