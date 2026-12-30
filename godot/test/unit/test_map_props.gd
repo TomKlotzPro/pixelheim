@@ -86,7 +86,7 @@ func test_fences_join_their_neighbours() -> void:
 	assert_eq(arts[Vector2i(0, 0)], "fence_6", "corner: east and south")
 	assert_eq(arts[Vector2i(1, 0)], "fence_10", "a run")
 	assert_eq(arts[Vector2i(2, 0)], "fence_8", "the run's end")
-	assert_true(arts[Vector2i(0, 1)] in ["fence_5_rail", "fence_5_down"], "up the screen, a rail")
+	assert_eq(arts[Vector2i(0, 1)], "fence_5_rail", "up the screen, a rail")
 	assert_true(arts[Vector2i(0, 2)] in ["fence_5", "fence_5_given"], "from one post to the next")
 	assert_eq(arts[Vector2i(0, 3)], "fence_3", "corner: north and east")
 	for cell: Vector2i in arts:
@@ -112,7 +112,7 @@ func test_every_prop_has_its_picture() -> void:
 	var arts := MapProps.STALLS + ["lamp_post", "shrine", "barrel", "crate", "crate_open", "fountain", "well", "well_small", "chest", "chest_open", "pouch"]
 	for joins in 16:
 		arts.append("fence_%d" % joins)
-	for kind: String in ["rail", "given", "down"]:
+	for kind: String in ["rail", "given"]:
 		arts.append("fence_5_%s" % kind)
 	for art: String in arts:
 		assert_true(WorldArt.has("things", art), art)
