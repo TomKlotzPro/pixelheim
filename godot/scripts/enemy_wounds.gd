@@ -175,10 +175,12 @@ func chip(damage: int, color: Color, blow := "hit_blunt") -> void:
 	lose(damage, color)
 
 
-## `damage` off its health, the number up in `color`; at none left it falls.
+## `damage` off its health, the number up in `color`, none up in a clear one;
+## at none left it falls.
 func lose(damage: int, color: Color, crit := false) -> void:
 	foe.fighter["hp"] = maxi(0, int(foe.fighter["hp"]) - damage)
-	foe.world.fx.float_number(damage, foe.global_position + Vector2(0, minf(-18.0, foe.chest.y * 2.0)), color, crit, foe)
+	if color.a > 0.0:
+		foe.world.fx.float_number(damage, foe.global_position + Vector2(0, minf(-18.0, foe.chest.y * 2.0)), color, crit, foe)
 	# One that yields at a share of its health (the Hollow Captain) stands
 	# down there, even under a blow that would have felled it.
 	if Hunts.yields(foe.fighter):

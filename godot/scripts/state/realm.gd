@@ -172,9 +172,8 @@ static func notice(settlement: SettlementState) -> Dictionary:
 	if not entry["alone"]:
 		said["step"] = Text.t("Join the company: %s") % entry["land"]
 		said["mapId"] = entry["mapId"]
-		for spawn: Dictionary in Bestiary.spawns_on(entry["mapId"]):
-			if spawn["id"] == entry["spawn"]:
-				said["cell"] = Vector2i(int(spawn["x"]), int(spawn["y"]))
+		# To the captain, not to the foes' fire past him.
+		said["cell"] = Battles.captains_cell(entry["id"])
 	return said
 
 

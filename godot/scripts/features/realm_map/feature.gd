@@ -35,14 +35,6 @@ static func in_two(words: String) -> String:
 	return words if cut < 0 else words.left(cut + 1) + "\n" + words.substr(cut + 2)
 
 
-## To the great camp the company stands before, while no quest is followed.
-func lead(_world: World) -> Dictionary:
-	var said := Realm.notice(GameState.settlement)
-	if not said.has("cell") or GameState.progression.tracked != "":
-		return {}
-	return Gates.detour(Bearing.at_place(said["title"], said["step"], said["mapId"], said["cell"]), GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered)
-
-
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _stands(world, cell):
 		return null
