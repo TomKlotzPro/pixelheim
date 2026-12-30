@@ -295,7 +295,7 @@ var prompted := false:
 		prompted = value
 		if _mark != null:
 			_mark.visible = not value
-		if data.has("line"):
+		if data.has("line") and not greeting:
 			_idle(_facing if value else rest_face)
 
 
@@ -362,7 +362,7 @@ func _process(delta: float) -> void:
 		return
 	# Whoever has E over them waits for the hero (walked up to, Bram strolled
 	# off before the key was pressed).
-	if not data["wander"] or prompted:
+	if not data["wander"] or prompted or greeting:
 		return
 	var next: Vector2i = home + Npcs.pace_offset(data, offsets, _beat())
 	# Never step onto the hero, nor brush past them; wait for the next pace instead.
@@ -537,6 +537,8 @@ func _physics_process(delta: float) -> void:
 	if moved > 0.0:
 		gait.walk(_step_dir, moved, delta)
 		return
+	if greeting:
+		return
 	if gait.rest(delta):
 		_idle(_step_dir)
 		_look_left = LOOK_SECONDS
@@ -585,6 +587,8 @@ func _work() -> void:
 ## A hand out to the hero on `side` of them, as a letter or a thing changes
 ## hands: the talk holds the world, and the two of them, still.
 func hold_out(side: Vector2i) -> void:
+	if greeting:
+		_greets.kill()
 	_facing = Gait.dir_of(Vector2(side))
 	_look_left = LOOK_SECONDS
 	sprite.play(Figures.pick(sprite.sprite_frames, "give", _facing))
@@ -596,8 +600,49 @@ func hold_out(side: Vector2i) -> void:
 func look_to(side: Vector2i) -> void:
 	if beam != null or seated():
 		return
+	if greeting:
+		_greets.kill()
 	_look_left = LOOK_SECONDS
 	_idle(Gait.dir_of(Vector2(side)))
+
+
+## Greeting the hero who goes by (greet), till they are as they were.
+var _greets: Tween
+var greeting: bool:
+	get:
+		return _greets != null and _greets.is_running()
+## How long a nod takes, and a bow (Figures.BOW).
+const NOD_S := 0.5
+const BOW_S := 1.05
+
+
+## The hero goes by and has a name here (Regard): they turn to them on `side`,
+## nod, or bow, look a moment longer and turn back, each half-way round first,
+## as after a step. With motion reduced they only turn.
+func greet(side: Vector2, bows: bool) -> void:
+	var to := Gait.dir_of(side)
+	_greets = create_tween()
+	_turn(_facing, to)
+	if not GameState.settings.reduce_motion:
+		_greets.tween_callback(func() -> void: sprite.play(Figures.bow(sprite.sprite_frames, to) if bows else "grave_" + to))
+	_greets.tween_interval(BOW_S if bows else NOD_S)
+	_greets.tween_callback(_idle.bind(to))
+	_greets.tween_interval(LOOK_SECONDS)
+	_turn(to, rest_face)
+
+
+func _turn(from: String, to: String) -> void:
+	var via := Gait.through(from, to)
+	if via != "":
+		_greets.tween_callback(_idle.bind(via))
+		_greets.tween_interval(Gait.TURN_SECONDS)
+	_greets.tween_callback(_idle.bind(to))
+
+
+## Whether they are free to greet somebody: up, standing, at nothing that has
+## them (a seat, the dance, a scene, a walk), and somebody who can bow.
+func at_leisure() -> bool:
+	return not (away or greeting or unmarked or lying() or seated() or data.has("ring") or gait.walking) and sprite.sprite_frames.has_animation("grave_" + rest_face)
 
 
 ## Drawn as the talk leaves them: Old Pell has his canary with him from the

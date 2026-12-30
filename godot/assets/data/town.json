@@ -617,13 +617,15 @@
             "id": "cheese",
             "label": "Name him Royal Cheese Taster",
             "line": "(He wipes his eyes.) Mother always said cheese would get me nowhere.",
-            "post": {"title": "Royal Cheese Taster", "x": 16, "y": 8, "says": "Not poisoned. I'll check it again, to be safe."}
+            "post": {"title": "Royal Cheese Taster", "x": 16, "y": 8, "says": "Not poisoned. I'll check it again, to be safe."},
+            "leans": ["cheese"]
           },
           {
             "id": "all",
             "label": "Name him taster, soup included",
             "line": "The SOUP? ...For the crown. With a small spoon.",
-            "post": {"title": "Royal Taster of Everything", "x": 16, "y": 8, "says": "The cheese is safe. The soup is soup."}
+            "post": {"title": "Royal Taster of Everything", "x": 16, "y": 8, "says": "The cheese is safe. The soup is soup."},
+            "leans": ["open"]
           }
         ]
       },
@@ -632,8 +634,8 @@
         "npc": "kid_pip",
         "lines": ["It's the goose. It bit me. I've got a witness. It bit the witness too.", "You've got a crown now. You can ban it."],
         "options": [
-          {"id": "ban", "label": "Ban the goose from the square", "line": "YES! I'll paint the sign myself! ...Can geese read?"},
-          {"id": "guard", "label": "Hire the goose as a guard", "line": "WHAT? ...Does it get a helmet? It gets a HELMET?"}
+          {"id": "ban", "label": "Ban the goose from the square", "line": "YES! I'll paint the sign myself! ...Can geese read?", "leans": ["stern"]},
+          {"id": "guard", "label": "Hire the goose as a guard", "line": "WHAT? ...Does it get a helmet? It gets a HELMET?", "leans": ["goose"]}
         ]
       },
       {
@@ -645,11 +647,12 @@
           "I don't want him gone. I want him elsewhere."
         ],
         "options": [
-          {"id": "noon", "label": "Have him sing at noon, by the fountain", "line": "At noon! He's never been awake at noon. ...Perfect."},
+          {"id": "noon", "label": "Have him sing at noon, by the fountain", "line": "At noon! He's never been awake at noon. ...Perfect.", "leans": ["stern"]},
           {
             "id": "lullaby",
             "label": "Lullabies only, after midnight",
-            "line": "Lullabies. (She tries to picture it.) He'll be asleep himself by the second verse."
+            "line": "Lullabies. (She tries to picture it.) He'll be asleep himself by the second verse.",
+            "leans": ["fair"]
           }
         ]
       },
@@ -658,11 +661,17 @@
         "npc": "villager_ana",
         "lines": ["Tomas's hen lays in my flowers. His hen, my flowers. He says the eggs are his. I say my flowers aren't a nest."],
         "options": [
-          {"id": "yours", "label": "The eggs in her flowers are hers", "line": "Ha! (She's counting already.) I'll bake him a cake. With his own eggs."},
+          {
+            "id": "yours",
+            "label": "The eggs in her flowers are hers",
+            "line": "Ha! (She's counting already.) I'll bake him a cake. With his own eggs.",
+            "leans": ["penny"]
+          },
           {
             "id": "gate",
             "label": "Open a gate between the two gardens",
-            "line": "A gate? We'd have to talk to each other. ...After forty years. What does one even say?"
+            "line": "A gate? We'd have to talk to each other. ...After forty years. What does one even say?",
+            "leans": ["fair"]
           }
         ]
       },
@@ -674,8 +683,13 @@
           "I've left the amount blank. And the word 'tax'. It upsets people."
         ],
         "options": [
-          {"id": "none", "label": "No tax", "line": "No tax. (He crosses out the whole page.) I've never enjoyed a form so much."},
-          {"id": "cheese", "label": "One cheese a year from everybody", "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it."}
+          {"id": "none", "label": "No tax", "line": "No tax. (He crosses out the whole page.) I've never enjoyed a form so much.", "leans": ["open"]},
+          {
+            "id": "cheese",
+            "label": "One cheese a year from everybody",
+            "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it.",
+            "leans": ["cheese", "penny"]
+          }
         ]
       }
     ]
@@ -692,7 +706,8 @@
         "post": "By the castle's door",
         "cost": 1500,
         "words": "They threw him in the cells for asking where the pay went. This time he counts it.",
-        "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing."
+        "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing.",
+        "leans": ["fair"]
       },
       {
         "id": "twins",
@@ -710,7 +725,8 @@
         "post": "At the well",
         "cost": 900,
         "words": "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back.",
-        "line": "Nan has taken the well. She brought her knitting."
+        "line": "Nan has taken the well. She brought her knitting.",
+        "leans": ["goose"]
       },
       {
         "id": "john",
@@ -751,7 +767,8 @@
         "cost": 9000,
         "pace": 1.25,
         "words": "Cobbles from your gate to the last milestone. Everyone walks a quarter faster on them.",
-        "line": "The first stone is laid. The mayor made it a speech."
+        "line": "The first stone is laid. The mayor made it a speech.",
+        "leans": ["open"]
       },
       {
         "id": "great_market",
@@ -760,7 +777,8 @@
         "cost": 6000,
         "every": 3,
         "words": "The visiting stalls come back every third day, not every seventh. Bram has offered to watch the cheese.",
-        "line": "The merchants have signed. Barker Jory is resting his voice."
+        "line": "The merchants have signed. Barker Jory is resting his voice.",
+        "leans": ["cheese"]
       },
       {
         "id": "royal_walls",
@@ -769,7 +787,85 @@
         "cost": 4000,
         "watch": 20,
         "words": "Your crown in gold on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard.",
-        "line": "The banners are up. One hangs upside down. They say it's the wind."
+        "line": "The banners are up. One hangs upside down. They say it's the wind.",
+        "leans": ["stern"]
+      }
+    ]
+  },
+  "regard": {
+    "about": "How people greet whoever the village has given a name to (Regard, features/regard), a word over their head now and then as the hero goes by: `ranked`, one a rank before the crown; `crowned`, by the hour, and once people have a name for them; `own`, what only that one would say, one day in three.",
+    "ranked": ["Hello, neighbour.", "Regards to the mayor.", "Is the council sitting?", "All well, boss?"],
+    "crowned": {"morning": "Good morning, Majesty.", "day": "Majesty.", "evening": "Good evening, Majesty.", "named": "Long live %s!"},
+    "own": {
+      "elder": "Hello, courier.",
+      "shrine_keeper": "Quiet day, Majesty. Keep it so.",
+      "villager_ana": "Stay on the roads, Majesty.",
+      "villager_bram": "It isn't cheese, Majesty.",
+      "shopkeeper": "For you, Majesty, the usual price!",
+      "smith": "Don't dent it, Majesty.",
+      "alchemist_vex": "Hello, child. ...Majesty.",
+      "innkeeper": "Have you eaten, Majesty?",
+      "mayor": "I've a form for that bow.",
+      "settler_mira": "I'd take that hem up, Majesty.",
+      "settler_tomas": "That's as low as I go.",
+      "settler_loras": "Nothing rhymes with Majesty.",
+      "kid_pip": "Your crown's crooked!",
+      "kid_nell": "Still the crown. I checked.",
+      "guard_odd": "Your Maj...",
+      "guard_even": "...esty.",
+      "guard_nan": "Stand up straight, Majesty.",
+      "guard_john": "Gate's still here, Majesty."
+    }
+  },
+  "epithets": {
+    "about": "The name people give the crown for what it decides (Epithet): an answer of the court, a guard signed for or a great work may lean to a trait (`leans`), and the strongest of `names`, once `from` decisions lean to it, is what they call them: `king` or `queen`, two names in English for French to agree. The first villager they have a word with says so: their `own` line for that name, or for any, else the name's `line`.",
+    "from": 2,
+    "own": {
+      "elder": "They call you %s now. I'll stay with \"courier\", if it's all the same to you.",
+      "kid_pip": "Everybody calls you %s now. Can I have a name too? A long one."
+    },
+    "names": [
+      {
+        "id": "fair",
+        "king": "the Fair",
+        "queen": "the Just",
+        "line": "They call you %s now. Both sides agreed on it. That never happens.",
+        "own": {"settler_tomas": "In my day we called them \"you up there\". You, they call %s."}
+      },
+      {
+        "id": "open",
+        "king": "the Open-Handed",
+        "queen": "the Generous",
+        "line": "They call you %s now. We'd have had it carved, but you'd have paid for it.",
+        "own": {"shopkeeper": "They call you %s now. It's lovely. It's terrible for trade, but it's lovely."}
+      },
+      {
+        "id": "cheese",
+        "king": "the Friend of Cheese",
+        "queen": "the Cheese's Friend",
+        "line": "They call you %s now. The other foods are getting worried.",
+        "own": {"villager_bram": "They call you %s now. I may have started it. I'm not even sorry."}
+      },
+      {
+        "id": "goose",
+        "king": "the Friend of the Goose",
+        "queen": "the Goose's Friend",
+        "line": "They call you %s now. The goose walks about as if it had won something.",
+        "own": {"kid_pip": "Everybody calls you %s now. The goose has been UNBEARABLE."}
+      },
+      {
+        "id": "penny",
+        "king": "the Penny-Pincher",
+        "queen": "the Coin-Counter",
+        "line": "They call you %s now. It's meant kindly, and it cost nothing. We thought you'd like that.",
+        "own": {"shopkeeper": "They call you %s now. I've never been so proud of a customer."}
+      },
+      {
+        "id": "stern",
+        "king": "the Stern",
+        "queen": "the Strict",
+        "line": "They call you %s now. Quietly. We all stand up straight to say it.",
+        "own": {"kid_nell": "They call you %s now. I checked. Only behind your back, and very politely."}
       }
     ]
   },

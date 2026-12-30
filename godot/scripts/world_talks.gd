@@ -346,7 +346,8 @@ func _todays(npc: Dictionary) -> Dictionary:
 
 
 ## What `npc` says before their own lines, the first of: whose the piece in
-## the hero's pack was, what they say once (Npcs.once_line), a word on the
+## the hero's pack was, what they say once (Npcs.once_line), the name the
+## crown has been given (Epithet), a word on the
 ## hero's latest deed, the rain
 ## or the night. {"line", "heard"}: `heard` marks it said, called only once
 ## it is; {} for none, nor on the two nights whose lines are the story's.
@@ -360,6 +361,10 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"]))}
+	# The name people have for the crown, new or changed (the first one asked says).
+	var named := Epithet.word(npc, GameState)
+	if not named.is_empty():
+		return named
 	var reaction := "" if id in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
 	if reaction != "":
 		return {"line": reaction, "heard": GameState.deed_told.append.bind(id)}
