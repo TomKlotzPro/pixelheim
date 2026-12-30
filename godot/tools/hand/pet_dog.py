@@ -7,14 +7,14 @@ from kit import *
 CELLS, COATS = (32, 48, 48, 72, 72), ('fawn', 'black', 'russet')
 HAIR = {'fawn': ('sand', (4, 3, 2, 1)), 'black': ('jet', (3, 2, 1, 0)), 'russet': ('russet', (5, 4, 3, 2))}
 # The letters of a head, and the matter and the tone the first of them has: its hair from dark to light, its muzzle, its ears, the blaze between its eyes.
-LETTERS = {'fawn': {'12345': ('sand', 0), 'cba': ('cocoa', 0), 'fEe': ('cocoa', 1), 'q': ('sand', 4)},
-           'black': {'12345': ('jet', 0), 'cba': ('jet', 1), 'fEe': ('jet', 0), 'q': ('jet', 3)},
-           'russet': {'12345': ('russet', 1), 'cba': ('plaster', 2), 'fEe': ('russet', 1), 'q': ('plaster', 5)}}
+LETTERS = {'fawn': {'12345': ('sand', 0), 'cbaA': ('cocoa', 0), 'fEe': ('cocoa', 1), 'q': ('sand', 4)},
+           'black': {'12': ('jet', 0), '345': ('jet', 1), 'cbaA': ('jet', 0), 'fEe': ('jet', 0), 'q': ('jet', 3)},
+           'russet': {'12345': ('russet', 1), 'cbaA': ('plaster', 2), 'fEe': ('russet', 1), 'q': ('plaster', 5)}}
 
 
 def dress(coat):
     k = {letter: C(ramp, first + n) for letters, (ramp, first) in LETTERS[coat].items() for n, letter in enumerate(letters)}
-    return dict(k, k=INK, O=C('amber', 3) if coat == 'black' else INK, n=INK, N=C('jet', 3), o=C('amber', 2 if coat == 'black' else 1), w=C('ivory', 4), r=C('petal', 1), R=C('wine', 1), s={'fawn': C('tan', 2), 'black': C('tan', 3), 'russet': C('sand', 4)}[coat])
+    return dict(k, k=INK, O=C('amber', 3) if coat == 'black' else INK, n=INK, N=C('jet', 3), o=C('amber', 2 if coat == 'black' else 1), w=C('ivory', 4), r=C('petal', 1), R=C('wine', 1), s={'fawn': C('tan', 2), 'black': C('silver', 2), 'russet': C('sand', 4)}[coat])
 
 
 # ---------------------------------------------------------------- the heads: rows, and where the neck enters
@@ -36,13 +36,13 @@ eEf443q333f.
 .ff.4qaaNn..
 ...44aaaab..
 ....4bkkb...''', '''
-..e4444eee..
-.ee444433eE.
-eeE4444333Ef
-eEE4444333Ef
-eEf4443333f.
-.ff.44333an.
-....4433b...''', (4, 5),
+..e4554eee..
+.ee555444eE.
+eeE4544443eE
+eEE4444433Ef
+eEf4444333f.
+.ff.44333aN.
+....3333....''', (4, 5),
               shut=[(4, 3, '4'), (8, 3, '3'), (3, 4, 'fkk'), (7, 4, 'kk')],
               meek=[(3, 3, '4k'), (3, 4, '44')],
               snarl=[(3, 3, 'k4'), (4, 4, 'k'), (8, 3, '3k'), (8, 4, 'k'), (4, 7, '4wkwb')],
@@ -57,24 +57,24 @@ YOUNG = faced('''
 .4444qq333fE.
 .44kk4q3kk.f.
 .444o4q3o3...
-..4444qaaa...
-..4444aaaaNn.
+..4444qAAa...
+..4444AaaaNn.
 ...444aaaann.
 ....44bkkkk..
 .....4bbbb...''', '''
 .4...........
 .44..........
-.444...ee....
-.4454443.Ee..
-.45554443fEe.
-.45554443.fE.
-.455444433.f.
-.4454444333..
-..444444333..
-..444443332Nn
-...4443332an.
-....333322...
-.....3322....''', (4, 8),
+.454...eee...
+.4555443eEe..
+.45544343EEe.
+.44444343.fE.
+.44444333.f..
+.3444433333..
+..334433332aN
+..23333322.a.
+...3223332...
+....33333....
+.....222.....''', (4, 8),
               shut=[(3, 6, '44'), (8, 6, '33'), (3, 7, 'kk'), (8, 7, 'kk')],
               meek=[(3, 6, '44'), (8, 6, '33')],
               snarl=[(3, 6, 'k4'), (3, 7, 'ok'), (8, 6, '3k'), (8, 7, 'ko'), (6, 11, 'wkwkw'), (5, 12, '4bkkkb'), (6, 13, 'bbbb')],
@@ -87,24 +87,24 @@ eeE4444q33eEE.
 eEE444qq333Ef.
 eEE4kk4q3kkEf.
 eEf44o4q3o3ff.
-.ff4444qaa3f..
-...4444aaaaNn.
+.ff4444qAA3f..
+...4444AaaaNn.
 ...4444aaaann.
 ....444aaaaa..
 .....44bbkkkk.
 ......4bbbbb..''', '''
-...44444......
+...455443.....
 .ee4555443ee..
-eeE455554433E.
-eEE4555444333Ef
-eEE4554444333Ef
-eEf44444443ff.
-.ff4444444333.
-...444444333..
-...4444433aNn.
-....44333aan..
-.....33332....
-......322.....''', (5, 7),
+eeE45444343eE.
+eEE44444343eEf
+eEE44444333EEf
+eEf34444333Eff
+.ff3344333.ff.
+...2334333aaNn
+...3223322.aa.
+....332233....
+.....33333....
+......222.....''', (5, 7),
             shut=[(4, 4, '44'), (9, 4, '33'), (4, 5, 'kk'), (9, 5, 'kk')],
             meek=[(4, 4, '44'), (9, 4, '33')],
             snarl=[(4, 4, 'k4'), (4, 5, 'ok'), (9, 4, '3k'), (9, 5, 'ko'), (6, 10, '4wkwkwk'), (5, 11, '44bkkkkb'), (7, 12, 'bbbbb')],
@@ -118,27 +118,27 @@ GUARD = faced('''
 ..444s4qq33333f.
 ..4kksk4q3kkk3..
 ..444ok4q3ko33..
-..4444s4aaaa33..
-..44444saaaaNnn.
+..4444s4AAAA33..
+..44444sAaaaNnn.
 ..4444baaaaannn.
-..4444baaaaaaaa.
+..4444bbaaabbbb.
 ...444bbkkkkkkk.
 ...3444bbbbbbbb.
 ....333.bbbbb...''', '''
-....4444444.....
-.ee445554433.ee.
-eeE45555544333Ef
-.fE4555554433EEf
-..45555544443.f.
-..445554444433..
-..444444444333..
-..44444443333...
-..4444444333aNn.
-..344444333aann.
-..33444433aaaa..
-...3334443332...
-....333333322...
-.....2222222....''', (6, 8),
+....4555443.....
+.ee455544433.ee.
+.eE4554443433EeE
+.fE4444443433EEf
+..4444444343.ff.
+..344444433333..
+..334444333332aN
+..23344433332ann
+..32233333322aa.
+..3322222233.a..
+...333333332....
+....3333332.....
+.....22222......
+................''', (6, 8),
               shut=[(3, 5, '444'), (10, 5, '333'), (3, 6, 'kkk'), (10, 6, 'kkk')],
               meek=[(3, 5, '444'), (10, 5, '333')],
               snarl=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (10, 6, 'ko3'), (6, 11, 'bwkwkwkwk'), (6, 12, '4bkkkkkb'), (8, 13, 'bbbbb')],
@@ -152,29 +152,29 @@ eeEE4444qq333EEff
 eEEf4444qq3333Ef.
 eEEf4kkk4q3kkkEf.
 .Ef444ok4q3ko3f..
-.ff44444qaaa33...
-..444444aaaaaNnn.
+.ff44444qAAA33...
+..444444AAaaaNnn.
 ..44444baaaaannn.
-..44444baaaaaaaa.
+..44444bbaaabbbb.
 ..44444bbaakkkkk.
 ...3444bbbkbbbbb.
 ....344cbbbbcbbb.
 .....33.ccc..cc..''', '''
-.....4444444.....
-..ee445554443ee..
-.eeE455555443eEE.
-eeEE4555554433Eff
-eEEf4555554443Ef.
-eEEf4455544443Ef.
-.Ef44444444433f..
-.ff44444444333...
-..444444444332Nn.
-..34444443332ann.
-..333444433aaaa..
-..3333344333aa...
-...33333333aa....
-....333333322....
-.....2222222.....''', (6, 8),
+.....4555443.....
+..ee455554443ee..
+.eeE4555444433Ee.
+eeEE4454443433EEf
+eEEf4444443433EEf
+eEEf4444443333Eff
+.Ef34444443333fff
+.ff334444333.2aN.
+...233444333322nn
+...2233433332aaa.
+...322333322.aa..
+....33222233.....
+....33333333.....
+.....333333......
+......2222.......''', (6, 8),
               shut=[(5, 5, '444'), (11, 5, '333'), (5, 6, 'kkk'), (11, 6, 'kkk')],
               meek=[(5, 5, '444'), (11, 5, '333')],
               snarl=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (11, 6, 'ko3'), (7, 11, 'bawkwkwkw'), (7, 12, 'bbkkkkkkb')],
@@ -195,16 +195,16 @@ class Age:
 
 
 AGES = (
-    Age(hip=(-4, 4.6), sho=(0, 4.8), head=(1.4, 7), round=(2.7, 2.6, 2.9), neck=(2.2, 2), leg=(1.4, 1.2, 1.35), paw=1.5, reach=.62, deep=1, side=(1.6, 1), z=.45, spring=4, collar=lambda *a: string(*a), mantle=False,
+    Age(hip=(-4.6, 4.7), sho=(.2, 4.9), head=(1.4, 7), round=(2.7, 2.6, 2.9), neck=(2.2, 2), leg=(1.4, 1.2, 1.35), paw=1.1, reach=.62, deep=1, side=(1.6, 1), z=.45, spring=4, collar=lambda *a: string(*a), mantle=False,
         tail=((-6, 5.6, .9), (-7.4, 7, .9), (-7.8, 8.8, .6))),
     Age(hip=(-6.4, 11.2), sho=(1.6, 11), head=(4.6, 14.6), round=(2.7, 1.9, 2.9), neck=(2.3, 2), leg=(1.5, 1, .95), paw=1, reach=1.05, deep=2, side=(2, 1.6), z=.85, spring=5, collar=lambda *a: scarf(*a), mantle=False,
         tail=((-8.6, 11.6, .9), (-11, 13.4, 1), (-12.4, 16.6, .9), (-12, 19, .6))),
     Age(hip=(-7.6, 10.6), sho=(3, 10.6), head=(6.4, 14.6), round=(3.6, 3.2, 4.4), neck=(3.6, 3.1), leg=(1.9, 1.35, 1.2), paw=1.4, reach=1.15, deep=2, side=(2.2, 2), z=1., spring=3.4, collar=lambda *a: bell(*a), mantle=False,
-        tail=((-10.4, 12, 1.2), (-12.6, 9.4, 1.5), (-14.4, 6.8, 1.3), (-15.8, 6.8, .8))),
-    Age(hip=(-9.4, 11), sho=(3.6, 12), head=(8.8, 14.4), round=(4.1, 4, 5.8), neck=(5, 4.5), leg=(2.4, 1.7, 1.45), paw=1.6, reach=1.25, deep=2, side=(2.6, 2), z=1.1, spring=2.4, collar=lambda *a: spikes(*a), mantle=False,
+        tail=((-10.2, 12.6, 1.3), (-12.8, 11.2, 1.5), (-15.2, 11, 1.3), (-17, 12.8, .8))),
+    Age(hip=(-9.4, 11.6), sho=(3.6, 12), head=(8.8, 14.4), round=(3.9, 3.8, 5.8), neck=(5, 4.5), leg=(2.4, 1.7, 1.45), paw=1.6, reach=1.25, deep=2, side=(2.6, 2), z=1.1, spring=2.4, collar=lambda *a: spikes(*a), mantle=False,
         tail=((-12.4, 13, 1.4), (-15, 11.4, 1.6), (-17.4, 9, 1.3))),
     Age(hip=(-11.4, 13.4), sho=(3.8, 13), head=(8.6, 18.8), round=(4.8, 4.3, 5.9), neck=(5.2, 4.6), leg=(2.8, 1.95, 1.7), paw=1.9, reach=1.5, deep=2.4, side=(3, 2.2), z=1.25, spring=2, collar=lambda *a: gold(*a), mantle=True,
-        tail=((-15.4, 14.4, 1.6), (-18.4, 10.6, 1.9), (-20, 6.6, 1.6), (-21.4, 5.4, .9))),
+        tail=((-15.6, 15.2, 1.7), (-19, 13.6, 1.9), (-21.6, 10, 1.6), (-23.4, 8.2, .9))),
 )
 STRIDES = tuple(round(2.75 * k.reach, 2) for k in AGES)
 
@@ -289,7 +289,8 @@ class Dog:
         """A leg, then the paw at its end; the russet's are white to the ankle."""
         s, e = self.s, self.k.leg[2]
         paw = s.limb((px, py - .6, e * .9), (px + self.k.paw, py - .6, e * .9))
-        self.form(leg, (.12, .5, .8), far)
+        s.c.shade(grow(leg | paw) & ~(leg | paw), -1 - (self.coat == 'russet'))
+        self.form(leg, (.12, .5, .8), far, 0)
         self.form(paw, (0, .62, 1), far, 0)
         if self.coat == 'russet':
             self.white((leg | paw) & (s.y > py - 2.8 * self.k.z - .6))
@@ -353,7 +354,7 @@ def band(d, on, head, wide):
 def ring(d, on, head, wide, ramp, tones_):
     m = band(d, on, head, wide)
     s = d.s
-    s.c.shade(grow(m) & ~m & on, -1)
+    s.c.shade(grow(m) & ~m & on, -(wide > 1))
     s.c.fill(m, ramp, tones_[1])
     s.c.fill(m & ~move(m, 1, 1) & (s.x < s.mid + d.p.head[0] + d.p.dx), ramp, tones_[0])
     s.c.fill(m & ~move(m, -1, -1), ramp, tones_[2])
@@ -363,7 +364,7 @@ def ring(d, on, head, wide, ramp, tones_):
 
 def string(d, on, head):
     """A bit of red wool, till its neck is worth a collar."""
-    ring(d, on, head, 1, 'red', (3, 2, 2))
+    ring(d, on, head, 1, 'red', (2, 2, 2))
 
 
 def scarf(d, on, head):
@@ -459,7 +460,7 @@ def standing(d):
             kx, ky = jx * .62 + fx * .38 + 2. * z, fy + tall * .56
             lean = np.clip((jx - fx) / tall, -.5, 1)
             ox, oy = fx - (1.5 - 1.7 * lean) * z, fy + tall * .34
-            pts = (jx, jy, a * 1.7), (kx, ky, a * 1.05), (ox, oy, b), (fx, fy + e, e)
+            pts = (jx, jy, a * 1.6), (kx, ky, a), (ox, oy, b), (fx, fy + e, e)
         d.foot(s.limb(*[(d.x(x), d.y(y), r) for x, y, r in pts]), d.x(fx), d.y(fy), far)
 
     def trunk():
@@ -524,7 +525,7 @@ def curled(d, i):
     below = len([r for r in rows.split('\n') if r.strip()]) - 1 - ay
     if d.away:
         s.map(X(w * .7) - ax, Y(rc * .9 + below) - ay, rows, dress(d.coat))
-        ring_()
+        ring_(), d.tail([(-w - rh * .9, 1.6 * z, .9 * k.tail[0][2]), (-w * .7, .7, k.tail[1][2]), (-w * .1, .6, k.tail[1][2] * .8)])
         return
     ring_()
     own = Cel(s.n, s.n)
@@ -580,7 +581,9 @@ def draw(row, act, i, age, coat):
         fallen(d)
     else:
         standing(d)
+    c = s.c
+    for _ in range(2):  # no pinhole between a leg and the tail
+        c.c = np.where(~c.a & (sum(move(c.a, dx, dy).astype(int) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) > 2), INK, c.c)
     if coat == 'black':  # a line of light on whatever of it looks up: it must be seen by night too
-        c = s.c
         c.c = np.where(c.a & ~move(c.a, 0, 1) & (c.c // 8 == RAMP['jet']) & (c.c % 8 > 0), C('jet', 4), c.c)
     return s.done()
