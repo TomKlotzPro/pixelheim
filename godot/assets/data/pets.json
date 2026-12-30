@@ -18,6 +18,14 @@
       "price": 150,
       "coats": [{"id": "grey", "name": "Grey"}, {"id": "ginger", "name": "Ginger"}, {"id": "black", "name": "Black"}],
       "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"]
+    },
+    {
+      "id": "dragonet",
+      "name": "Dragonet",
+      "tier": 9,
+      "price": 0,
+      "coats": [{"id": "ember", "name": "Ember"}],
+      "ages": ["Hatchling", "Young dragonet", "Dragonet", "Young dragon", "The crown's dragon"]
     }
   ]
 }
