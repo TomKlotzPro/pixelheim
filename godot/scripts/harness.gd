@@ -64,6 +64,17 @@ func _input(event: InputEvent) -> void:
 			Input.action_release(action)
 
 
+## The key of the skill the hero knows by its English name, in small letters
+## (ice_armour), "" for none: by the name it reads as, for one whose icon isn't
+## drawn yet.
+static func key_of(said: String) -> String:
+	for skill: Dictionary in Skills.hero_skills(GameState.hero):
+		var english := ItemIcons.english_skill(skill["name"])
+		if (english if english != "" else String(skill["name"])).to_snake_case().replace(" ", "_") == said:
+			return skill["key"]
+	return ""
+
+
 ## `--keys e,e,esc,...` presses real keys, one at a time, as a player would.
 func keys(flags: HarnessFlags) -> void:
 	if not flags.has("--keys"):

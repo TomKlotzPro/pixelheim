@@ -322,11 +322,15 @@ func is_walkable(cell: Vector2i) -> bool:
 	return map.is_walkable(cell)
 
 
-## Who walks with the hero now: whoever is in his chapter, their animal.
+## Who walks with the hero now: whoever is in his chapter, their animal, and
+## those their skills have called.
 func friends() -> Array[Companion]:
 	var out: Array[Companion] = []
 	for one: Companion in [companion, pet]:
 		if one != null:
+			out.append(one)
+	if player != null:
+		for one in player.lasting.called:
 			out.append(one)
 	return out
 

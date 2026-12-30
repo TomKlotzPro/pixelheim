@@ -1,0 +1,8 @@
+# Those a skill calls (scripts/features/summons/, Summoned), a line each as in
+# flows.txt. Each comes beside the hero and goes for the foes they fight
+# (summoned=), with its share of the damage (summonedhelped=).
+summons-wolf | --map overworld --at 70,40 --role ranger --path beastmaster --level 5 --dock call_of_the_wolf skilled fight kill hurt pack --foe goblin | summoned=wolf:1:\d+\.\ds:\w+ summonedhelped=[1-5]\d% | combat
+summons-pack | --map overworld --at 70,40 --role ranger --path wild_sovereign --level 20 --dock pack_hunt skilled fight kill hurt pack --foe imp | summoned=wolf:3:\d+\.\ds:\w+ summonedhelped=[1-5]\d% | combat
+summons-bear | --map overworld --at 70,40 --role ranger --path wild_sovereign --level 20 --dock the_great_bear skilled fight kill hurt pack --foe imp | summoned=bear:1:\d+\.\ds:\w+ summonedhelped=[1-5]\d% | combat
+summons-bones | --map overworld --at 70,40 --role necromancer --path bone_king --level 20 --dock raise_the_dead skilled fight kill hurt pack --foe imp | summoned=skeleton:2:\d+\.\ds:\w+ summonedhelped=[1-5]\d% | combat
+summons-giant | --map overworld --at 70,40 --role necromancer --path bone_king --level 20 --dock the_ossuary_walks skilled fight kill hurt pack --foe imp | summoned=bone_giant:1:\d+\.\ds:\w+ summonedhelped=[1-5]\d% | combat

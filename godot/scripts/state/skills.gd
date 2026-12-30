@@ -515,6 +515,17 @@ static func ward_power(hero: HeroState, pack: InventoryState, skill: Dictionary)
 	return roundi(power * (1.0 + float(HeroRules.passives(hero, pack)["wardBonus"])))
 
 
+## How hard those `skill` calls strike, before each one's own share of it
+## (summons.json), and how long they stay: the passive that lends them strength
+## lends them as much time.
+static func summon_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> float:
+	return HeroRules.effective_stat(hero, pack, skill["stat"]) * float(skill["summon"].get("power", 1.0)) * (1.0 + float(HeroRules.passives(hero, pack)["summonPower"]))
+
+
+static func summon_seconds(hero: HeroState, pack: InventoryState, skill: Dictionary) -> float:
+	return float(skill["summon"]["seconds"]) * (1.0 + float(HeroRules.passives(hero, pack)["summonPower"]))
+
+
 static func carry_capacity(hero: HeroState, pack: InventoryState) -> int:
 	return 60 + HeroRules.effective_stat(hero, pack, "strength") * 3 + int(HeroRules.passives(hero, pack)["carryBonus"])
 

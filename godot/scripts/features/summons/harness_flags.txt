@@ -1,0 +1,3 @@
+# The called ones' harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), at the end of its table.
+--dock | <names> | those skills on the dock's keys in that order, by their English names (call_of_the_wolf,the_great_bear), the other keys empty: what skilled fights with | dock | 281

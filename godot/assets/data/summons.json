@@ -1,0 +1,45 @@
+{
+  "about": "Who comes when a skill calls (its `summon`: `who` of these, how many, for how many seconds, `power` harder; Summoned, scripts/summoned.gd). `fights`, as an animal's (pets.json): its `health` a share of the hero's own, its `blow` a share of the stat the skill is of, one `every` so many seconds, drawn back for `drawn` of them, and how many foes it `draws` off the hero as it calls out. `pace`: how fast it goes beside an animal; `wide`: how far round its blow the ground shakes and strikes too, px. `voice` and `thud`: its cry and its blow, in audio.json. `leaves`: \"trots\" (away, out of sight) or \"falls\" (where it stands, and into the ground). Drawn by tools/hand/summons.py.",
+  "kinds": [
+    {
+      "id": "wolf",
+      "sheet": "beasts/wolf",
+      "voice": "wolf",
+      "thud": "hit_blade",
+      "leaves": "trots",
+      "pace": 1.0,
+      "wide": 0,
+      "fights": {"kind": "guards", "health": 0.6, "blow": 0.9, "every": 1.5, "drawn": 0.3, "draws": 1}
+    },
+    {
+      "id": "bear",
+      "sheet": "great/yeti",
+      "voice": "yeti",
+      "thud": "hit_blunt",
+      "leaves": "trots",
+      "pace": 0.8,
+      "wide": 34,
+      "fights": {"kind": "guards", "health": 1.6, "blow": 1.8, "every": 2.4, "drawn": 0.55, "draws": 3}
+    },
+    {
+      "id": "skeleton",
+      "sheet": "foes/skeleton",
+      "voice": "skeleton",
+      "thud": "hit_blade",
+      "leaves": "falls",
+      "pace": 0.85,
+      "wide": 0,
+      "fights": {"kind": "guards", "health": 0.7, "blow": 0.9, "every": 1.7, "drawn": 0.34, "draws": 1}
+    },
+    {
+      "id": "bone_giant",
+      "sheet": "great/golem",
+      "voice": "golem",
+      "thud": "hit_blunt",
+      "leaves": "falls",
+      "pace": 0.7,
+      "wide": 38,
+      "fights": {"kind": "guards", "health": 1.8, "blow": 2.0, "every": 2.6, "drawn": 0.6, "draws": 3}
+    }
+  ]
+}

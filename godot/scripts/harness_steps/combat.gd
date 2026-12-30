@@ -78,9 +78,7 @@ func step_cast() -> void:
 	# name (ice_armour), put on the first key; `--crowd N`, so many foes.
 	var asked := flags.value("--skill", "1")
 	if not asked.is_valid_int():
-		for skill: Dictionary in Skills.hero_skills(GameState.hero):
-			if ItemIcons.english_skill(skill["name"]).to_snake_case().replace(" ", "_") == asked:
-				Skills.bind(GameState.hero, skill["key"], 0)
+		Skills.bind(GameState.hero, Harness.key_of(asked), 0)
 		asked = "1"
 	var index := int(asked) - 1
 	var docked: Array = Skills.docked(GameState.hero)

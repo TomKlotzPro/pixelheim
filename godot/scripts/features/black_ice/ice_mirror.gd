@@ -96,7 +96,7 @@ func _below(_figure: Node2D) -> float:
 ## Who moves over it: the hero, who walks with them, the foes.
 func _figures(world: World) -> Array[Node]:
 	var out := get_tree().get_nodes_in_group("mobs")
-	for one: Variant in [world.player, world.companion, world.pet, world.stage.escort]:
+	for one: Variant in [world.player, world.stage.escort] + world.friends():
 		if is_instance_valid(one):
 			out.append(one)
 	return out

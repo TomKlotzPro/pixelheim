@@ -72,6 +72,9 @@ func cast(index: int) -> void:
 			and not (skill.get("cleanse", false) and not hero.ailments.kinds().is_empty()):
 		hero.refuse(Text.t("You're already at full health."), index)
 		return
+	if skill.has("summon") and RoomArt.is_room(hero.world.map.id):
+		hero.refuse(Text.t("Not indoors. Somebody has just swept."), index)
+		return
 	var targets: Array = []
 	var landing := hero.global_position
 	var open := Callable()

@@ -3,9 +3,10 @@ extends RefCounted
 ## areas: combat
 ## What a skill leaves running once it is cast (Player.lasting): the ward that
 ## takes blows in the hero's place, what it lends them for a while
-## (HeroState.boons), the mending that comes back second by second, and the
-## ground, or the air round them, that goes on striking. All on the game's
-## clock, none of it saved, gone when they fall.
+## (HeroState.boons), the mending that comes back second by second, the
+## ground, or the air round them, that goes on striking, and whoever it called
+## to fight beside them (Summoned). All on the game's clock, none of it saved,
+## gone when they fall.
 
 ## A field strikes, and a mending comes, this often.
 const EVERY := 1.0
@@ -27,14 +28,19 @@ var _ward_key := ""
 var _mends: Array[Dictionary] = []
 ## [{skill, left, next, at, map}]: `at` where it was laid, for one that stays.
 var fields: Array[Dictionary] = []
+## Who came when called, till they go of themselves.
+var called: Array[Summoned] = []
 ## What is seen of each while it runs, by its skill's key.
 var _seen := {}
 var _trickle := 0.0
 var _rises_at := 0.0
-## For the harness's report: blows a ward took, fields' strikes, times up again.
+## For the harness's report: blows a ward took, fields' strikes, times up again,
+## and what those called took off foes, and the hero while they were there.
 var soaked := 0
 var strikes := 0
 var rose := 0
+var helped := 0
+var beside := 0
 
 
 func _init(of: Player) -> void:
@@ -62,10 +68,21 @@ func begin(skill: Dictionary, targets: Array) -> void:
 		fields = fields.filter(func(one: Dictionary) -> bool: return one["skill"].get("key", "") != key)
 		# Its first strike was the cast's.
 		fields.append({"skill": skill, "left": roundi(float(skill["field"]["seconds"]) / EVERY) - 1, "next": EVERY, "at": centre, "map": hero.world.map.id})
+	if skill.has("summon"):
+		send_home(key)
+		for _nth in int(skill["summon"]["count"]):
+			called.append(Summoned.come(skill, hero))
 	if share_left(key) > 0.0:
 		if is_instance_valid(_seen.get(key)):
 			(_seen[key] as Node).queue_free()
 		_seen[key] = SkillStay.begin(skill, hero, centre, Reach.px(_ground(skill)) if skill.has("field") else 0.0)
+
+
+## Those the skill on `key` called go, or everyone.
+func send_home(key := "") -> void:
+	for one: Summoned in called.duplicate():
+		if key in ["", one.key]:
+			one.leave()
 
 
 ## The ground a field strikes, as Reach reads it.
@@ -96,6 +113,9 @@ func share_left(key: String) -> float:
 	for mend in _mends:
 		if mend["key"] == key:
 			most = maxf(most, float(mend["left"]) / float(mend["times"]))
+	for one in called:
+		if one.key == key:
+			most = maxf(most, one.left())
 	return clampf(most, 0.0, 1.0)
 
 
@@ -204,4 +224,5 @@ func clear() -> void:
 	ward = 0
 	_mends.clear()
 	fields.clear()
+	send_home()
 	GameState.hero.boons.clear()
