@@ -46,18 +46,18 @@ func test_decimals_as_each_language_writes_them() -> void:
 
 
 func test_counts_stand_apart_from_the_name() -> void:
-	assert_eq(Text.count(3, "Marsh Reed"), "3 × Marsh Reed")
-	assert_eq(Text.count(1, "Wolf Pelt"), "1 × Wolf Pelt")
+	assert_eq(Text.count(3, "Marsh Reed"), "3\u00a0×\u00a0Marsh Reed", "never cut at a line's end")
+	assert_eq(Text.count(1, "Wolf Pelt"), "1\u00a0×\u00a0Wolf Pelt")
 	assert_eq([Text.more(1), Text.more(3)], ["1 more", "3 more"])
 	# The counts the game builds read the same way.
 	var recipe: Dictionary = Economy.recipes()[0]
 	for line: String in Economy.missing_names(recipe, {}):
-		assert_string_contains(line, " × ", "a recipe's missing materials")
+		assert_string_contains(line, "\u00a0×\u00a0", "a recipe's missing materials")
 	for project: Dictionary in Town.age(1)["projects"]:
 		if not project["cost"]["items"].is_empty():
-			assert_string_contains(Town.cost_line(project["id"]), " × ", "a project's price")
+			assert_string_contains(Town.cost_line(project["id"]), "\u00a0×\u00a0", "a project's price")
 	Text.apply("fr")
-	assert_eq(Text.count(3, Catalog.item_name("marsh_reed")), "3 × Roseau des marais")
+	assert_eq(Text.count(3, Catalog.item_name("marsh_reed")), "3\u00a0×\u00a0Roseau des marais")
 
 
 # ---- where a fall wakes ------------------------------------------------------------

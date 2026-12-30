@@ -9,6 +9,12 @@ extends LedgerScreen
 ## the ages it stands at come last (PIX-642), built overnight: one funded
 ## stays on the board, marked TONIGHT, until it stands (PIX-657).
 
+## How long the board stays once a building is paid for on the square, before
+## it makes way for it.
+const LEAVES_S := 0.9
+
+var _leaving := false
+
 
 ## The first choice falls on the work the story asks for, when it asks for one
 ## (the goal said "Rebuild Sela's inn", and the first E chose Odo's shop).
@@ -119,6 +125,26 @@ func _card(row: Dictionary) -> Dictionary:
 	if line == "":
 		line = Town.cost_line(chosen["id"]) if chosen["cost"] is Dictionary else Text.coins(int(chosen["cost"]))
 	return super(row).merged({"words": words, "line": line, "numbers": [], "spare": true}, true)
+
+
+## What is paid for at the board goes up on the square at once (Stage.after_board),
+## so the board leaves by itself a breath after: a newcomer's inn stood built
+## behind it, and nothing said so until they thought of closing it.
+func _act() -> void:
+	if _leaving:
+		return
+	var risen := GameState.reveals.size()
+	super()
+	if GameState.reveals.size() > risen and GameState.world.map_id == "town":
+		_leaving = true
+		create_tween().tween_callback(func() -> void:
+			hush()
+			close()).set_delay(LEAVES_S)
+
+
+## Meanwhile nothing else is chosen or paid for; Esc still leaves at once.
+func _command(event: InputEvent) -> Callable:
+	return Callable() if _leaving else super(event)
 
 
 func _chosen_project() -> Dictionary:

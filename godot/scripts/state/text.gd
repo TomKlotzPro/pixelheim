@@ -115,9 +115,9 @@ static func decimal(value: float, decimals := 2) -> String:
 
 ## So many of a thing (PIX-347): "3 × Marsh Reed", « 3 × Roseau des
 ## marais ». The count stands apart from the name, so no plural has to
-## agree, in either language.
+## agree, in either language; and never at a line's end without its name.
 static func count(amount: int, name: String) -> String:
-	return "%d × %s" % [amount, name]
+	return "%d\u00a0×\u00a0%s" % [amount, name]
 
 
 ## Whether a data string is words a player reads: it has a capital or a

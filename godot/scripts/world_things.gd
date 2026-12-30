@@ -189,14 +189,15 @@ func cap_over(kind: StringName, cell: Vector2i) -> Rect2:
 
 ## The cell of the thing meant by facing `cell`: its own, or the middle of one
 ## drawn three cells wide (`wide`) faced at either side (E answered under the
-## middle alone), unless what stands there answers for itself: the post box,
-## by the bounty board.
+## middle alone) or hiding the hero, who stands behind it in its own cell (the
+## hint said E, and E did nothing), unless what stands there answers for
+## itself: the post box, by the bounty board.
 func meant(cell: Vector2i) -> Vector2i:
 	for kind in rows:
 		if rows[kind].has("wide"):
-			for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
-				if rows[kind]["on"].call(cell + side) and takes(cell) == &"":
-					return cell + side
+			for by: Vector2i in [cell + Vector2i.LEFT, cell + Vector2i.RIGHT, world.player_cell]:
+				if rows[kind]["on"].call(by) and takes(cell) == &"":
+					return by
 	return cell
 
 
