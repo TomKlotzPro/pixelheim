@@ -2477,6 +2477,10 @@ msgid "A Game's Face"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Good Nose"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A Grander Welcome"
 msgstr ""
 
@@ -2981,6 +2985,10 @@ msgid "A path is a permanent identity: an always-on passive theme and a SIGNATUR
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A pet shop to build in the village: choose the animal, its colour while it is little, and its name"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A phone starts with large text, which now reaches the shops' and ledgers' descriptions too"
 msgstr ""
 
@@ -3314,6 +3322,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "An Honest Bank"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "An animal of your own walks beside you, fights with you, learns from your fights and changes form every five levels: five forms, each bigger than the last, each with a trick"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6901,6 +6913,10 @@ msgid "One Voice"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "One at a time beside you: the others wait at the shop and go on learning, half as fast"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "One chest in the Mirefen is not a chest. Good luck."
 msgstr ""
 
@@ -9317,7 +9333,15 @@ msgid "The dawn's words come once every fire is out and the survivors stand on a
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The day of your crowning brings a present that must be kept warm"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The decor got real carpentry too: lamp posts with glowing lanterns, a roofed well, rail fences that connect, market stalls under striped awnings, round barrels, plank crates - and real trees in the deep woods"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The dog takes blows for you and draws the foes; the cat strikes fast and smells out treasure"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9390,6 +9414,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first one costs nothing, if you find out who it belongs to. Nobody will tell you where to look. Look down"
 msgstr ""
 
 #: assets/data/changelog.json

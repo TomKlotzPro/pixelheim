@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.524.0",
+      "date": "2026-12-30",
+      "codename": "A Good Nose",
+      "notes": [
+        "An animal of your own walks beside you, fights with you, learns from your fights and changes form every five levels: five forms, each bigger than the last, each with a trick",
+        "A pet shop to build in the village: choose the animal, its colour while it is little, and its name",
+        "The dog takes blows for you and draws the foes; the cat strikes fast and smells out treasure",
+        "One at a time beside you: the others wait at the shop and go on learning, half as fast",
+        "The first one costs nothing, if you find out who it belongs to. Nobody will tell you where to look. Look down",
+        "The day of your crowning brings a present that must be kept warm"
+      ]
+    },
+    {
       "version": "0.523.0",
       "date": "2026-12-30",
       "codename": "One of a Kind",
