@@ -8,13 +8,15 @@ class_name MarketDay
 ## Night does (Gathering.day_of) and saves nothing: the day says whether the
 ## stalls are out. Each stall is one of our own things (WorldArt)
 ## laid as Yards lays the market's: the first two on the pitches the draper
-## and the baker lend them (Yards' `lent`), the others along the south street,
-## its keeper behind the board, their face between the goods and the cloth,
-## opening a counter of economy.json's with a thing or two sold nowhere
-## else, a lantern hung out over it after dark (`lit`); a stall more with each age. Barker Jory calls it, the
-## mayor says it is coming the day before, and the journal names it both
-## days. The words and the keepers are town.json's `market`. Pure: Yards
-## lays the stalls, Folk stands the keepers, the feature plays the rest.
+## and the baker lend them (Yards' `lent`), the others west along the south
+## street (where Hortense's shop goes up: built, it has their room), its
+## keeper behind the board, their face between the goods and the
+## cloth, opening a counter of economy.json's with a thing or two sold nowhere
+## else, a lantern hung out over it after dark (`lit`); a stall more with each
+## age. Barker Jory calls it, the mayor says it is coming the day before, and
+## the journal names it both days. The words and the keepers are town.json's
+## `market`. Pure: Yards lays the stalls, Folk stands the keepers, the feature
+## plays the rest.
 
 ## The stalls, each with the age it first comes at: its picture (what it
 ## sells lies on its counter), its left cell (two cells wide), where its keeper
