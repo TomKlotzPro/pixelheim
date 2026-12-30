@@ -27,6 +27,8 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 		var step := Text.t("Go and see who is whispering outside") if slept else Text.t("Sleep in your castle tonight")
 		out.append(_told("crowning", Text.t("Your castle"), step, Text.t("The village is up to something. Nobody will say what. Pip nearly did."), "" if slept else "bed_straw"))
 		return out
+	if Country.due(state):
+		out.append(_told("country", Text.t("Five villages, one crown"), Text.t("Go and see who has come to the square"), Text.t("The mayor has a list of names. He won't say for what."), ""))
 	var hearing := Court.waiting(state)
 	if not hearing.is_empty():
 		var step := String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"]
@@ -37,10 +39,8 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 		var post: Dictionary = captain["hired"]["as"]
 		var report := Bearing.at_place(Text.t("The night's round"), Text.t("%s has a report for you") % post["name"], post["mapId"], Vector2i(int(post["x"]), int(post["y"])))
 		out.append(report.merged({"row": "report", "who": captain["id"], "place": hire["post"], "detail": Text.t("Each morning the captain hands over whatever was found."), "due": true}, true))
-	if Realm.joined(state.settlement).size() == Realm.places().size() and Realm.country(state.settlement).is_empty():
-		var due := Country.due(state)
-		var step := Text.t("Go and see who has come to the square") if due else Text.t("Sleep on it: all five have joined you")
-		out.append(_told("country", Text.t("Five villages, one crown"), step, Text.t("The mayor is writing a list of names. He won't say for what."), "" if due else "bed_straw"))
+	if Realm.joined(state.settlement).size() == Realm.places().size() and Realm.country(state.settlement).is_empty() and not Country.due(state):
+		out.append(_told("country", Text.t("Five villages, one crown"), Text.t("Sleep on it: all five have joined you"), Text.t("The mayor is writing a list of names. He won't say for what."), "bed_straw"))
 	for place: Dictionary in Realm.joined(state.settlement):
 		if Realm.owed(place["id"], state.settlement):
 			var cost := int(place["promise"]["cost"])
@@ -49,7 +49,7 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	var camp := _to_free(state)
 	if not camp.is_empty():
 		var step := Text.t("Send the company out: %s (%d gold)") % [camp["land"], int(camp["cost"])]
-		out.append(_told("map", Text.t("The great map"), step, Text.t("Behind the council table. Free a village's camp, and the village may want to join you."), "map_realm").merged({"due": state.pack.gold >= int(camp["cost"])}, true))
+		out.append(_told("map", Text.t("The great map"), step, Text.t("Behind the council table. Clear the camp by a village, and the village may want to join you."), "map_realm").merged({"due": state.pack.gold >= int(camp["cost"])}, true))
 	var next := _to_sign(state)
 	if not next.is_empty():
 		var step := Text.t("Next at the council table: %s (%d gold)") % [next["name"], int(next["cost"])]

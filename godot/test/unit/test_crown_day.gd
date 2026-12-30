@@ -86,11 +86,11 @@ func test_the_realm_is_told_from_the_first_camp_to_the_country() -> void:
 		Realm.join(entry["id"], true, state)
 	assert_eq(CrownDay.lead(state)["step"], "Sleep on it: all five have joined you")
 	_at(4, 8)
-	Guard.take(state)
-	state.settlement.house[Court.HEARD] = 4
-	assert_eq(CrownDay.lead(state)["step"], "Go and see who has come to the square")
+	assert_eq(CrownDay.lead(state)["step"], "Go and see who has come to the square", "before the court and the report")
 	assert_eq(CrownDay.lead(state)["map_id"], "town")
 	Country.found(state, "goatland", "green", "feather")
+	Guard.take(state)
+	state.settlement.house[Court.HEARD] = 4
 	assert_eq(CrownDay.lead(state), {})
 
 
