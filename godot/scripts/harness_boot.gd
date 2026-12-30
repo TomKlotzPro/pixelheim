@@ -193,6 +193,14 @@ static func before_first_map(flags: HarnessFlags) -> void:
 			if project_id not in done:
 				done.append(project_id)
 		GameState.settlement.projects.assign(done)
+	# The crown's realm (Realm): camps free, the company sent out an hour and
+	# more ago, places joined (`saltmere:owed` for a promise not yet kept).
+	for id: String in flags.list("--freed"):
+		(GameState.settlement.realm.get_or_add("freed", {}) as Dictionary)[id] = 1
+	if flags.has("--sent"):
+		GameState.settlement.realm["out"] = {"camp": flags.value("--sent"), "since": 0}
+	for said: String in flags.list("--joined"):
+		(GameState.settlement.realm.get_or_add("joined", {}) as Dictionary)[said.get_slice(":", 0)] = {"day": 1, "kept": not said.ends_with(":owed")}
 	# `--settlers iva,wren`: recruits already living in town, before the
 	# first map is drawn (PIX-338: Mirelle's table stands by the hall).
 	for short: String in flags.list("--settlers"):

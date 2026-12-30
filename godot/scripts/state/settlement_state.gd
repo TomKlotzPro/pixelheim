@@ -22,6 +22,9 @@ var wishes := {}
 ## age, won, told and laid (the lanterns on the river, and the hero's among
 ## them)}, and Lantern Night's own marks; saved only while there is one.
 var festival := {}
+## The crown's realm (Realm): {freed: {camp: day}, out: {camp, since}, joined:
+## {place: {day, kept}}}; saved only once there is any of it.
+var realm := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -38,6 +41,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.investments = data.get("investments")
 	town.festival = data.get("festival", {}).duplicate()
 	town.wishes = data.get("wishes", {}).duplicate()
+	town.realm = data.get("realm", {}).duplicate(true)
 	return town
 
 
@@ -56,3 +60,5 @@ func write_into(state: Dictionary) -> void:
 		state["festival"] = festival.duplicate()
 	if not wishes.is_empty():
 		state["wishes"] = wishes.duplicate()
+	if not realm.is_empty():
+		state["realm"] = realm.duplicate(true)
