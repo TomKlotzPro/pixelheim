@@ -31,6 +31,9 @@ const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
+## Past the garden, where the sheep go once the crown's recruits have the
+## meadow (Yards.WORKS).
+const FAR_MEADOW := Rect2i(60, 28, 5, 5)
 const RIVER_FIELD := Rect2i(63, 21, 3, 9)
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
@@ -104,6 +107,8 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		if int(entry["age"]) > age:
 			continue
 		var pen: Rect2i = entry["pen"]
+		if pen == MEADOW and kept.has(Yards.WORKS[0]["cell"]):
+			pen = FAR_MEADOW
 		var area: Array[Vector2i] = []
 		for y in range(pen.position.y, pen.end.y):
 			for x in range(pen.position.x, pen.end.x):

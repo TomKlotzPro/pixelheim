@@ -3,7 +3,6 @@ and the yard where forty recruits take turns with nine helmets. things.py packs 
 from things_village import *
 
 HAT = ['...54443...', '..5544332..', '..5443322..', '.544433221.', '55443332211']   # a guard's (folk_guard.py)
-SPEAR = ['..5..', '.454.', '.343.', '..3..']
 CROWN = ['y...y...y', 'Y..yYy..y', 'yY.yYy.yy', 'yyyyyyyyy', 'yyyyyyyyg', 'ggggggggg']
 GOLD = {'y': C('amber', 4), 'Y': C('amber', 5), 'g': C('amber', 3)}
 STEEL = key(slate='012345')
@@ -92,5 +91,64 @@ def supply_crates():
     return done(c, 19)
 
 
+def straw_dummy():
+    """A sack of straw on a stake, in the yard for one job: to be hit. The stitches are where it has been hit already."""
+    c, yy, xx = canvas(42, 46)
+    x, g = 20, 38
+    post(c, x - 1, 24, g, (4, 3, 1), O)
+    c.rect(x - 5, g - 1, x + 6, g, C(O, 1)); c.rect(x - 5, g - 1, x + 1, g - 1, C(O, 3))
+    for at, flip in ((x - 16, False), (x + 12, True)):        # what's left of its arms
+        lay(c, lambda n: n.map(at, 12, ['5..4.', '.5443', '45433', '.4432', '5.33.', '..3.2'], key(thatch='012345'), flip=flip))
+    lay(c, level, x - 12, 14, x + 12, 16, 3, 2)
+    lay(c, lambda n: n.map(x - 5, 1, ['...5.4....', '..5445.4..', '.55454543.', '.45444543.', '4.5444433.', '...44433.4', '...4343..3'], key(thatch='012345')))
+    body = poly(c.h, c.w, [(x - 3, 7), (x + 3, 7), (x + 4, 10), (x + 8, 15), (x + 8, 24), (x + 9, 30), (x + 4, 30), (x, 32), (x - 5, 30), (x - 9, 31), (x - 8, 23), (x - 7, 15), (x - 4, 10)])
+
+    def sack(n):
+        solid(n, body, LINEN, 4)
+        n.rect(x - 3, 9, x + 3, 9, C('umber', 2)); n.dot(x - 2, 9, C('umber', 4)); n.dot(x + 4, 10, C('umber', 3)); n.dot(x + 5, 11, C('umber', 3))
+        for dx, long in ((-2, 6), (1, 4), (3, 7)):            # it creases under the string
+            n.line(x + dx, 11, x + dx + (dx > 0) - (dx < 0), 10 + long, C(LINEN, 3 if dx < 2 else 2))
+        n.line(x + 2, 23, x + 6, 28, C('umber', 1)); n.line(x + 3, 23, x + 7, 28, C('thatch', 4))
+        n.line(x - 5, 17, x - 2, 22, C('umber', 3))
+        for sx, sy in ((x - 5, 19), (x - 2, 18), (x - 4, 21), (x - 1, 20)):
+            n.dot(sx, sy, C('umber', 3))
+        n.rect(x - 6, 26, x - 2, 29, C(LINEN, 3)); n.map(x - 7, 25, ['s.s.s.s', '.......', 's.....s', '.......', 's.s.s.s'], {'s': C('umber', 3)})
+    lay(c, sack)
+    for sx, sy in ((x + 8, 28), (x + 7, 30), (x + 9, 31), (x + 6, 33), (x + 10, 34)):
+        c.dot(sx, sy, C('thatch', 5 if sy < 32 else 4))
+    ink(c)
+    tuft(c, x - 6, g, 2)
+    return done(c, x)
+
+
+def archery_butt():
+    """Straw rope wound into a wheel and stood on its edge. Of the week's arrows the wheel has one."""
+    c, yy, xx = canvas(44, 48)
+    g, x, y = 40, 17, 19
+    for a, b, t in (((26, 24), (33, g - 2), 2), ((13, 26), (9, g), 4), ((21, 26), (24, g), 3)):
+        lay(c, rod_, a, b, t)
+    rx, ry, deep = 7.4, 13, 5
+    back = ellipse(c.h, c.w, x + deep, y, rx, ry) | (ellipse(c.h, c.w, x, y, 40, ry) & (xx >= x) & (xx <= x + deep))
+
+    def wheel(n):
+        n.fill(back, 'thatch', np.where(yy < y - 5, 3, np.where(yy < y + 6, 2, 1)))
+        n.fill(back & ((yy + xx // 2) % 4 == 0), 'thatch', 1)
+        face = ellipse(c.h, c.w, x, y, rx, ry)
+        far = np.hypot((xx - x) / rx, (yy - y) / ry)
+        n.fill(face, 'thatch', np.where((far * 6).astype(int) % 2 == 0, 4, 3))
+        n.fill(face & (far < .74), 'red', np.where(xx + yy < x + y, 3, 2)); n.fill(face & (far < .4), 'amber', np.where(xx + yy < x + y, 5, 4))
+        n.fill(face & (far > .86) & (xx + yy < x + y - 6), 'thatch', 5)
+    lay(c, wheel)
+    for ax, ay in ((5, 9), (4, 34)):
+        lay(c, lambda n: n.map(ax, ay, ['R.......', 'rRtTTTTT', 'R.......'], {'R': C('red', 3), 'r': C('red', 1), 't': C(O, 2), 'T': C(O, 4)}))
+    ink(c)
+    tuft(c, 6, g, 2); tuft(c, 34, g - 2, 2)
+    return done(c, 18)
+
+
+def rod_(n, a, b, t):
+    n.line(a[0], a[1], b[0], b[1], C(O, t)); n.line(a[0] + 1, a[1], b[0] + 1, b[1], C(O, t - 1))
+
+
 def pieces():
-    return dict(standard_crown=standard_crown(), spear_rack=spear_rack(), supply_crates=supply_crates())
+    return dict(standard_crown=standard_crown(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt())

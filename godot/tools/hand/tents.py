@@ -3,7 +3,7 @@ tents_lit.png (what shines of them at night) and tents.json.
 
 A tent is a few sheets hung on what holds them. `Tent.sheet` paints one: its outline, the way it leans, and its folds, each a ridge of
 cloth from where it is held to where it lets go; the light on them is worked out from that, so every fold is lit on one side and dark on
-the other, and all fifteen stand under one sun. Then the mouth, the dark in it and the one lamp deep in the dark; the rest by hand."""
+the other, and all sixteen stand under one sun. Then the mouth, the dark in it and the one lamp deep in the dark; the rest by hand."""
 import sys
 from clay import fur
 from things_shapes import *

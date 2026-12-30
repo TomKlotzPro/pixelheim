@@ -738,7 +738,7 @@ static func skyline(data: MapData) -> Dictionary:
 ## time: 10 ms of a frame when the Reach is drawn beside the hero.
 static func skyline_working(data: MapData, slices: Slicer) -> void:
 	var age := GameState.town_tier()
-	var wishes := Town.wishes_standing(GameState.settlement, Gathering.day_of(GameState.world.steps)) + Court.rulings(GameState.progression.story_seen)
+	var wishes := Town.wishes_standing(GameState.settlement, Gathering.day_of(GameState.world.steps)) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects
 	var fingerprint := hash([data.grid.hash(), Town.done_projects(GameState.settlement), age, wishes])
 	if int(_skylines.get(data.id + data.variant, {}).get("fingerprint", 0)) == fingerprint:
 		return

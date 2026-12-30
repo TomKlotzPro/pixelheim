@@ -243,6 +243,17 @@ const RULINGS := [
 	{"art": "gifts", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:none"},
 	{"art": "cheese_tax", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:cheese"},
 ]
+## What the crown's works lay out (Royal), each by the work's id: the muster
+## yard, a dummy two cells from whoever hits it and the butt four from the
+## archer, who wants it nearer (npcs.json's recruits), the rack by the road
+## and the standard by the garden. The rows between are the way through.
+const WORKS := [
+	{"art": "spear_rack", "cell": Vector2i(50, 32), "work": Royal.YARD},
+	{"art": "straw_dummy", "cell": Vector2i(53, 29), "work": Royal.YARD},
+	{"art": "straw_dummy", "cell": Vector2i(57, 29), "work": Royal.YARD},
+	{"art": "archery_butt", "cell": Vector2i(57, 32), "work": Royal.YARD},
+	{"art": "standard_crown", "cell": Vector2i(59, 29), "work": Royal.YARD},
+]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
@@ -251,8 +262,8 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## `grown` entries. On market day (`market`, PIX-619) the
 ## visitors' stalls stand on the square too (MarketDay.pieces), on a
 ## `festival` on any other day its table and its fire, and the
-## `wishes` standing (PIX-642) and the crown's rulings among them are laid
-## last, so they never take a yard's place.
+## `wishes` standing (PIX-642), the crown's rulings and its works among them
+## are laid last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
@@ -260,6 +271,7 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))
 	out.append_array(RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes))
+	out.append_array(WORKS.filter(func(entry: Dictionary) -> bool: return entry["work"] in wishes))
 	return out
 
 
