@@ -170,6 +170,23 @@ FFHFFGHHJJ
 jjjjjjjjjj
 j.j.j..j.j''', (4, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', jet='k')
 
+# the parade's: bright as the rest, a cuff of the crown's red
+pair('crownsguard_boots', '''
+...HHhhj..
+..HHhhhjj.
+...yGGgn..
+..5544332.
+..5444332.
+..544y332.
+..5444332.
+...444332.
+...yGGgn..
+..5544332.
+.555443322
+5544433322
+1111111111
+pppp..pppp''', (4, 0), silver='.12345', red='..jhH', gilt='.ngGy', soot='.p')
+
 # soft, for floors and rooftops: the toe looks up too
 pair('starweave_boots', '''
 ....yGGn..
@@ -551,6 +568,31 @@ Iiiijjj333333322211
 nnnnnnnnnnnnnnnnnnn
 Nnnnnnnnnnnn.nnnnnn
 .NNNNNNNNNNN.NNNNN.''', (7, 1), slate='.12345', tide='.UuTt', iron='..jiI', soot='.Nn')
+
+pair('crownsguard_boots', '''
+......HHHHhhhhhjj..
+.....HHkkkkkkkkhj..
+.....HHhhhhhhhhjjj.
+......HHhhhhhhjjj..
+......yyGGGGGggnn..
+......55544443332..
+......55444433332..
+......5444y433332..
+......544yGy33322..
+......5444y433322..
+......54444333322..
+.......5444333322..
+......yyGGGGGggnn..
+......55444433322..
+......55444433322..
+.....555444333322..
+....5555444333322..
+..5555544443333322.
+.55555444443333322.
+5555544444333333222
+5544444443333332222
+1111111111111111111
+pppppppppppp.pppppp''', (7, 1), silver='.12345', red='..jhH', gilt='.ngGy', soot='.p')
 
 pair('starweave_boots', '''
 .........yyyGGG....

@@ -194,6 +194,7 @@ GGKGGgKGGGKGG
 .3..43..2..
 ....42.....
 ....3......''', ice='.12345', snow='.....w'),
+    'crownsguard_shield': lambda c: small_crownsguard(c),
     'starweave_orb': lambda c: orrery(c, 7.5, 7.5, 5.4, [(6, 5), (9, 9), (5, 9), (10, 5)], 6.2, 2),
     'grave_ward': by_hand('''
 .....4444.....
@@ -663,6 +664,31 @@ k..dt.r..
     shot.c[~inside(m, 1)] = -1
     c.put(shot, 0, 0)
     c.map(9, 1, ['.555', '555.'], key(ice='.....5'))
+
+
+CROWN = ['y...y...G', 'yG.yGg.Gg', 'yGyGGgGGg', 'yGGGGGGgn', 'GGGGggggn', 'nnnnnnnnn']
+
+
+def small_crownsguard(c):
+    h = np.zeros(16)
+    h[1:15] = [4.6, 5.6, 6.4, 6.4, 6.4, 6.4, 6.4, 5.6, 5.6, 4.6, 3.6, 2.6, 1.6, .6]
+    m = np.abs(xx - 7.5) < h[:, None]
+    face = inside(m)
+    c.fill(m, 'gilt', 3 + (~move(m, 1, 1)).astype(int) - (xx + yy > 17))
+    c.fill(face, 'red', 3 - (xx > 7) - (xx > 11))
+    c.map(4, 4, ['y..G..g', 'yGyGgGg', 'GGGgggn', 'nnnnnnn'], key(gilt='.ngGy'))
+
+
+def crownsguard_shield(c):
+    """No dent in it yet, and it is not for want of being stood behind."""
+    m = plate(12.5, 1, [6, 8, 9] + [10] * 9 + [9] * 3 + [8] * 2 + [7] * 2 + [6] * 2 + [5, 4, 3, 2, 1])
+    face = rimmed(c, m, 'gilt', 3, 2)
+    c.fill(face, 'red', 3 - (XX > 12) - (XX > 19))
+    c.fill(face & ~move(face, 1, 1), 'red', 1)
+    c.fill(face & (XX == 12), 'red', 4)
+    c.map(8, 8, CROWN, key(gilt='.ngGy'))
+    for x, y in ((5, 4), (20, 4), (5, 13), (20, 13), (12, 23)):
+        c.dot(x, y, C('gilt', 4))
 
 
 def orrery(c, cx, cy, r, stars, wide, high):

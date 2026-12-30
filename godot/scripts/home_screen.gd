@@ -91,7 +91,7 @@ func _rows() -> Array[Dictionary]:
 		"workbench":
 			# By trade and level, a twin tagged with what it is made from,
 			# and a refusal saying what is missing, as at the counter (PIX-630).
-			var entries := Economy.recipes_in_order()
+			var entries := Economy.recipes_in_order(GameState.progression.story_seen)
 			for entry: Dictionary in entries:
 				var recipe_id: String = entry["id"]
 				var row := _row_for(

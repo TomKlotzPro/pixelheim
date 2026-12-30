@@ -335,7 +335,7 @@ func _rows() -> Array[Dictionary]:
 func _craft_rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = [{"kind": "guide", "item_id": ""}]
 	var here := _jobs_here()
-	var entries := Economy.recipes_in_order()
+	var entries := Economy.recipes_in_order(GameState.progression.story_seen)
 	# What can be made here first, then each trade by level and name.
 	for made_here: bool in [true, false]:
 		for entry: Dictionary in entries:
@@ -446,7 +446,7 @@ static func _worth(row: Dictionary) -> int:
 func _tab_count(category: String) -> int:
 	if category == "craft":
 		return Economy.recipes().filter(func(entry: Dictionary) -> bool:
-			return Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs)
+			return Economy.offered(entry, GameState.progression.story_seen) and Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs)
 		).size()
 	return GameState.pack.listing(category).size()
 

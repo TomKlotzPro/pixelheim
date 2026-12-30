@@ -209,6 +209,22 @@ SMALL = {
         55444433333322
         44433333333222
         .111111111111.'''),
+    # the crown's: bright steel, and a plume that arrives a moment after it does
+    'crownsguard_helm': small(K('silver', H=C('red', 4), h=C('red', 3), j=C('red', 2), J=C('red', 1), **BRASS), '''
+        ..HHHHhh......
+        .HHhhhhhjj....
+        HHhhhjjjhjj...
+        HhhjJ.4hhj3...
+        Hhj.54444333..
+        Hhj.5544y3332.
+        hj.55444y33322
+        jJ.55444y33322
+        ...yyGGGGGggnn
+        ...1111111111.
+        ...543....321.
+        ...543....321.
+        ....543..321..
+        .....43..32...'''),
     # Rolf's: knitted, long, and it falls where it likes
     # the village's: a hoop off the inn's old pot; Sela's spoon, Vex's glass, a seal, Bram's button, Wren's bell
     'village_crown': small(K('gilt', s=C('iron', 5), S=C('iron', 3), v=C('leaf', 5), V=C('leaf', 3), R=C('red', 3), r=C('red', 2), x=C('red', 1), b=C('blue', 3), B=C('blue', 1), c=C('copper', 4), C=C('copper', 2)), '''
@@ -378,6 +394,21 @@ for name, make in {
         ...55444332
         ..554443332
         ..tTTTTTuuu''', palm=K('boulder')),
+    # bright to the fingertips, gold at the wrist
+    'crownsguard_gauntlets': gloves(K('silver', H=C('red', 3), h=C('red', 2), **BRASS), '''
+        .......54..
+        ....55.54.4
+        ....54.43.3
+        4...5414313
+        44..5554443
+        443.1111111
+        .4445544433
+        ..441111111
+        ...4544433.
+        ....yGGgn..
+        ...5544433.
+        ..555444333
+        ..HHHhhhhhh'''),
     # yeti fur at the wrist, the hand open to shape a spell
     'frost_mitts': gloves(K('ice', F=C('frostfur', 5), G=C('frostfur', 4), H=C('frostfur', 3), J=C('frostfur', 2)), '''
         .....FFG...
@@ -766,6 +797,33 @@ def frost_hood(c):
         i..'''), dict(i=C('ice', 3), I=C('ice', 5)))
 
 
+def crownsguard_helm(c):
+    """Polished by somebody who takes it seriously; the plume does not."""
+    plume = spans(c, 1, (9, 16), (6, 18), (4, 19), (3, 20), (2, 20), (1, 20), (1, 10, 13, 20), (1, 9, 14, 19), (1, 8, 15, 18), (1, 7), (1, 7), (1, 6), (1, 6), (1, 6), (2, 6), (2, 5), (3, 5))
+    ball(c, plume, 'red', (7, 3), (15, 15), (.45, .9), 4)
+    edges(c, plume)
+    for a, b in (((8, 3), (3, 8)), ((12, 3), (5, 10)), ((16, 4), (9, 7)), ((5, 11), (3, 16))):  # its barbs
+        c.line(*a, *b, C('red', 2))
+    dome = spans(c, 8, (13, 18), (11, 20), (10, 21), (9, 22), (8, 23), (8, 23), (7, 24))
+    ball(c, dome, 'silver', (11, 9), (13, 11), (.4, .8, 1.15), 5)
+    c.rect(15, 8, 16, 14, C('gilt', 3)); c.rect(16, 8, 16, 14, C('gilt', 2))
+    c.map(5, 15, rows('''
+        yyyyyyyGGGGGGGGGgggggn
+        GGGGGGGGggggggggggnnnn
+        .11111111111111111111.'''), dict(K('silver'), **BRASS))
+    hollow(c, 18, (11, 20), (11, 20), (11, 20), (11, 20), (12, 19), (12, 19), (13, 18))
+    c.map(7, 18, rows('''
+        5554..........4432
+        5554..........4432
+        55544........44432
+        55544........44332
+        .55544......44332.
+        .55444......44332.
+        ..55444....44332..
+        ....4432..3321....'''), K('silver'))
+    c.map(9, 20, ['y'], BRASS); c.map(22, 20, ['g'], BRASS)
+
+
 def starweave_hat(c):
     """Soft all the way up: it bent under a star."""
     tip = spans(c, 1, (9, 16), (7, 18), (5, 19), (4, 20), (3, 10, 12, 21), (3, 8, 12, 21), (2, 6, 12, 21), (2, 6, 11, 22), (2, 5, 11, 22), (3, 5, 11, 22), (10, 22), (10, 23), (10, 23), (9, 23), (9, 23), (9, 24), (8, 24), (8, 24))
@@ -992,7 +1050,7 @@ def pair(key, hand, cuff, *over, dx=6, dy=-1, palm=None):
     return draw
 
 
-LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
+LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'crownsguard_helm', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
 LARGE.update({
     # a band of diamonds, and a thread somebody meant to tuck in
     'wool_gloves': pair(K('gloom', w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2), V=C('lilac', 1)), MITTEN, '''
@@ -1093,6 +1151,23 @@ LARGE.update({
         54444433333322
         11111111111111
         .4444333333222'''), palm=K('boulder')),
+    # bright to the fingertips, gold at the wrist, the crown on each back
+    'crownsguard_gauntlets': pair(K('silver', H=C('red', 4), h=C('red', 3), j=C('red', 2), **BRASS), HAND, '''
+        ....yyGGGGggnn..
+        ...55544443333..
+        ..5554444433332.
+        .55544444433332.
+        .554444444433332
+        5554444444333332
+        yyGGGGGGGGgggnnn
+        HHHHhhhhhhhjjjjj''', (6, 8, '''
+        55555444444433
+        54444444444332
+        11111111111111
+        55544444443332
+        54444444433332
+        11111111111111
+        .4444444433322''')),
     # soft to the fingertips, a star on the back
     'starweave_gloves': pair(K('midnight', **BRASS), HAND, '''
         .....yyGGGgn....

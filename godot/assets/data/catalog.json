@@ -1420,6 +1420,69 @@
       "tint": [0.72, 0.92, 1.0],
       "shape": "orb"
     },
+    "crownsguard_helm": {
+      "name": "Crownsguard Helm",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 5,
+      "value": 360,
+      "description": "The plume arrives a moment after you do. Crafted, never sold.",
+      "armor": 6,
+      "slot": "head",
+      "set": "crownsguard",
+      "grants": {"strength": 1}
+    },
+    "crownsguard_plate": {
+      "name": "Crownsguard Plate",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 17,
+      "value": 820,
+      "description": "Polished until it answers. The cape hangs from one shoulder; the other is for the bag. Crafted, never sold.",
+      "armor": 13,
+      "slot": "body",
+      "set": "crownsguard",
+      "grants": {"strength": 1}
+    },
+    "crownsguard_gauntlets": {
+      "name": "Crownsguard Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 4,
+      "value": 320,
+      "description": "For waving. They also hit things. Crafted, never sold.",
+      "armor": 4,
+      "slot": "hands",
+      "set": "crownsguard",
+      "grants": {"dexterity": 1},
+      "tint": [0.88, 0.84, 0.88]
+    },
+    "crownsguard_boots": {
+      "name": "Crownsguard Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 4,
+      "value": 320,
+      "description": "Red at the cuff, so the mud knows where to stop. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "crownsguard",
+      "tint": [0.85, 0.8, 0.83]
+    },
+    "crownsguard_shield": {
+      "name": "Crownsguard Shield",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 9,
+      "value": 560,
+      "description": "The crown is painted on it, so everyone knows who to stand beside. Crafted, never sold.",
+      "armor": 8,
+      "slot": "offhand",
+      "set": "crownsguard",
+      "grants": {"strength": 1},
+      "tint": [0.8, 0.24, 0.28],
+      "shape": "kite"
+    },
     "starweave_hat": {
       "name": "Starweave Hat",
       "category": "apparel",
@@ -2551,6 +2614,12 @@
       "region": "frost",
       "pieces": ["frost_hood", "frostweave_robe", "frost_mitts", "frost_boots", "frost_ward"],
       "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "chill"}}
+    },
+    "crownsguard": {
+      "name": "The Crown's Own",
+      "region": "town",
+      "pieces": ["crownsguard_helm", "crownsguard_plate", "crownsguard_gauntlets", "crownsguard_boots", "crownsguard_shield"],
+      "bonuses": {"3": {"grants": {"strength": 2, "dexterity": 1}}, "5": {"grants": {"strength": 3, "dexterity": 1}, "armor": 5, "quirk": "beside"}}
     },
     "starweave": {
       "name": "Starweave",

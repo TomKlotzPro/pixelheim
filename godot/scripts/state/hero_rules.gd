@@ -23,7 +23,8 @@ const ARMOR_SLOTS := ["body", "offhand", "head", "hands", "feet", "neck", "ring1
 ## longer ("stunTurns"), chains that leap further ("chainMore"); more damage to
 ## a foe already ailing ("againstBurn"...); an ailment that passes on as its
 ## foe falls ("spreads"); and getting up once, at that share of their health
-## ("risesOnce", PlayerHealth.rises).
+## ("risesOnce", PlayerHealth.rises). The Crown's Own: whoever fights beside
+## them a share harder ("besidePower", beside).
 const NO_PASSIVES := {
 	"defense": 0, "carryBonus": 0, "critChance": 0.0, "killRefundMp": 0,
 	"goldBonus": 0.0, "lowHpBonus": 0.0, "stunResist": false, "poisonResist": false,
@@ -33,7 +34,7 @@ const NO_PASSIVES := {
 	"blowPower": 0.0, "wardBonus": 0.0, "summonPower": 0.0, "skillCrit": 0.0, "castHaste": 0.0,
 	"thorns": 0.0, "regen": 0.0, "ailPower": 0.0, "stunTurns": 0, "chainMore": 0,
 	"againstBurn": 0.0, "againstChill": 0.0, "againstPoison": 0.0, "againstStun": 0.0,
-	"spreads": "", "risesOnce": 0.0,
+	"spreads": "", "risesOnce": 0.0, "besidePower": 0.0,
 	# The uniques' own (Uniques), each on one piece in the world.
 	"softStep": false, "missesFirstShot": false, "fourthRings": false, "sparesPotion": false,
 	"paysTheFerryman": false, "deadKeepOff": false, "knowsChests": false, "freezesBack": false,
@@ -90,6 +91,12 @@ static func total_defense(hero: HeroState, pack: InventoryState) -> int:
 static func attack(hero: HeroState, pack: InventoryState) -> int:
 	var held := weapon(pack)
 	return effective_stat(hero, pack, weapon_stat(pack, hero)) + (gear_damage(held) if not held.is_empty() else 2)
+
+
+## What a blow of `raw` takes from a foe of `defense` when somebody beside the
+## hero strikes it: their companion, their animal, whoever they called.
+static func beside(raw: float, defense: int, hero: HeroState, pack: InventoryState, roll: Callable) -> int:
+	return Bestiary.through_armor(Bestiary.variance(raw * (1.0 + float(passives(hero, pack)["besidePower"])), roll), defense)
 
 
 static func weapon(pack: InventoryState) -> Dictionary:

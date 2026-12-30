@@ -227,6 +227,22 @@ bccbbb..4BBwwwwQQ2..bbbaaa
 .....bbbbbabbbbabbbba.....
 ''', 'iron', 'gilt', B=('blue', 2), Q=('blue', 1), w=('plaster', 5))
 
+worn('crownsguard_plate', '''
+....deddcb....
+.543d0000yxw..
+55433d00cyxxw.
+54433ddccyxxwv
+ddccf4e4eyxxwv
+4331feeedyxxwv
+432.ddddcxxwwv
+dcc.4333bxxwwv
+...544332xxwwv
+...ddddcbxwwwv
+..55444332wwv.
+..5444333ddd..
+..ddddccb.....
+''', 'silver', 'gilt', 'red')
+
 worn('blackiron_plate', '''
 4............3
 433..2222..322
@@ -929,6 +945,25 @@ def royal(gown):
     return draw
 
 
+def crownsguard_plate(c):
+    """The city's cut, polished until it answers, and red cloth off one shoulder."""
+    LARGE['city_plate'](c)
+    was = c.c.copy()
+    for ramp, tone, now in [('iron', t, t) for t in range(6)] + [('blue', 2, 4), ('blue', 1, 3), ('plaster', 5, 4)]:
+        c.c[was == C(ramp, tone)] = C('silver', now)
+    m = poly(c.h, c.w, [(17, 3), (22, 4), (25, 8), (26, 14), (26, 26), (17, 26), (18, 16), (15, 9)])
+    c.c[m] = C('red', 2)
+    c.fill(m & ~move(m, 2, 0), 'red', 3)
+    c.fill(m & ~move(m, -2, 0), 'red', 1)
+    for a, b, t in (((19, 9), (20, 24), 1), ((20, 11), (21, 22), 3), ((23, 8), (23, 24), 1), ((18, 6), (22, 6), 4)):
+        c.line(*a, *b, C('red', t))
+    low = m & ~move(m, 0, -2)
+    c.fill(low, 'gilt', 3 - (low & ~move(m, 0, -1)))
+    gold = {'y': C('gilt', 4), 'G': C('gilt', 3), 'g': C('gilt', 2), 'n': C('gilt', 1)}
+    c.map(16, 6, ['.yG.', 'yGgn', 'Ggnn', '.nn.'], gold)
+    c.map(7, 10, ['y...y...G', 'yG.yGg.Gg', 'yGyGGgGGg', 'yGGGGGGgn', 'GGGGggggn', 'nnnnnnnnn'], gold)
+
+
 def starweave_robe(c):
     """It pales towards the foot, as the sky does; what glints is thread."""
     area = lambda *pts: poly(c.h, c.w, pts)
@@ -956,4 +991,4 @@ def starweave_robe(c):
         c.dot(a, b, star['y'])
 
 
-LARGE.update(royal_mantle=royal(False), royal_gown=royal(True), starweave_robe=starweave_robe)
+LARGE.update(royal_mantle=royal(False), royal_gown=royal(True), starweave_robe=starweave_robe, crownsguard_plate=crownsguard_plate)

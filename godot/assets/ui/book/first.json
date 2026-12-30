@@ -1013,6 +1013,14 @@
    37,
    2
   ],
+  "head/Guard-Crown": [
+   34,
+   2
+  ],
+  "head/Guard-Crown_braid": [
+   34,
+   2
+  ],
   "head/Archer-Brakeman": [
    47,
    4
@@ -1462,6 +1470,22 @@
    19
   ],
   "body/Warrior-Gilded_arm": [
+   40,
+   24
+  ],
+  "body/Guard-Crown_wind": [
+   24,
+   15
+  ],
+  "body/Guard-Crown_back": [
+   48,
+   43
+  ],
+  "body/Guard-Crown": [
+   47,
+   19
+  ],
+  "body/Guard-Crown_arm": [
    40,
    24
   ],

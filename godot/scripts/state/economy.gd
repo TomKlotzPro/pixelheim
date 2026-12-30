@@ -598,11 +598,17 @@ static func recipes() -> Array:
 	return _data()["recipes"]
 
 
-## Every recipe by trade, then easiest first, then by name: the pack's Craft
-## tab, a counter's and the workbench's rows (PIX-630: the workbench's ran
-## in the data's order, Smithing 6, 2, 3, 6, Alchemy 4...).
-static func recipes_in_order() -> Array:
-	var entries := recipes().duplicate()
+## Whether a recipe is offered yet: some wait for a moment of the story
+## (`when`, one of `seen`: Hilda cuts the crown's own for a crowned head).
+static func offered(entry: Dictionary, seen: Array[String]) -> bool:
+	return not entry.has("when") or entry["when"] in seen
+
+
+## Every recipe offered by trade, then easiest first, then by name: the pack's
+## Craft tab, a counter's and the workbench's rows (PIX-630: the workbench's
+## ran in the data's order, Smithing 6, 2, 3, 6, Alchemy 4...).
+static func recipes_in_order(seen: Array[String]) -> Array:
+	var entries := recipes().filter(func(entry: Dictionary) -> bool: return offered(entry, seen))
 	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if a["job"]["id"] != b["job"]["id"]:
 			return a["job"]["id"] < b["job"]["id"]

@@ -596,6 +596,20 @@ def head_airy(p, tones):
     folds(p, b, tones, (0, 1.6, (112, 27.8), (126, 26), (138, 26)), (3, 1.5, (91, 30), (106, 31.4), (122, 29.4)))
 
 
+def head_plumed(p, shell, plume):
+    """The guard's open helm in the crown's colours: a gold brow, and a plume that has room behind it."""
+    m = p.part(fill([(119, 13), (116, 7.4), (104, 6.6), (90, 8), (79, 14), (72, 24), (68, 39, 1), (75, 32), (75, 43, 1), (82, 33), (83, 40, 1), (90, 28), (99, 19), (108, 15)]), plume[1], INK)
+    folds(p, m, plume, (2, 4, (110, 13), (92, 16), (81, 27), (76, 38)), (0, 2.6, (114, 8.6), (98, 8), (84, 13), (74, 25)), (3, 1.4, (108, 11.6), (92, 13), (80, 22), (73, 34)), (3, 1.4, (104, 15), (91, 20), (83, 31)), (0, 1.3, (106, 10), (92, 11), (80, 19)))
+    kept = dict(p.px)
+    head_guard(p, shell, plume)
+    p.px.update({q: c for q, c in kept.items() if q[0] < 97})
+    b = cel(p, brush([(97.6, 30), (111, 31.6), (128.6, 28.6)], 4, 4.6, 4), BRASS, turn=1)
+    p.put([(104, 30), (122, 29)], BRASS[3], b)
+    ridge = brush([(114, 12), (117, 20), (116.6, 28)], 2, 2.6, 2.6)
+    p.put(ridge, BRASS[1], set(p.px))
+    p.put({q for q in ridge if (q[0] - 1, q[1]) not in ridge}, BRASS[0])
+
+
 def head_star(p, tones):
     """Tall, soft, and nothing in it: it fell back over, and a star has gone with the tip."""
     nape(p)
@@ -1429,6 +1443,13 @@ def touch_gilded(p):
     star(p, 123, 66, BRASS[0])
 
 
+def touch_crown(p):
+    """The crown's own, small and plain on the breast."""
+    m = p.part(poly((117, 60), (120, 65), (122.6, 58.6), (125.6, 64.6), (128, 59.4), (127.6, 71), (118, 71.6)), BRASS[1], INK)
+    p.put({q for q in m if (q[0] - 1, q[1]) not in m or (q[0], q[1] - 1) not in m}, BRASS[0])
+    p.put(box(118, 69, 10, 2), BRASS[2], m)
+
+
 def touch_ember(p):
     for c in ([(103, 58), (107, 62), (106, 67), (110, 72)], [(107, 62), (111, 60)], [(124, 74), (127, 68), (125, 62), (128, 58)], [(104, 92), (108, 97), (107, 103)]):
         line(p, c, "e07030")
@@ -1702,6 +1723,7 @@ SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
+BRIGHT = ramp("fefcfa dcdce8 a6a8bc 6a6c86")
 STARRY = ramp("7d8fd6 39488f 272f68 191b46")
 SAIL, DEER = ramp("98bcd8 5482aa 3a5c82 283c5c"), ramp("cf9a5c 96653e 694434 42292c")
 HEADS = {
@@ -1715,6 +1737,7 @@ HEADS = {
     "Guard-Warden": (head_guard, STEEL, TEAL, ramp("d8fff6 62c8c4 34888e 1f5a66")),
     "Mage-Frost": (head_fur, FROST, ICE),
     "Mage-Star": (head_star, STARRY),
+    "Guard-Crown": (head_plumed, BRIGHT, ramp("f8906a cc3c3c 922a3a 561b32")),
     "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
@@ -1743,6 +1766,7 @@ BODIES = {
     "Soldier-Blue": (hauberk, ramp("86aae0 4668b4 304788 212c5c"), badge_resigned, ramp("6c8cc8 38549a 283a74 1c2450")),
     "Warrior-Scaled": (plate, JADE, ramp("f0c698 bf8656 865840 563634"), COPPER, touch_none, True),
     "Warrior-Gilded": (plate, ramp("fbf8f2 d2d0da 9c98ac 646079"), BRASS, NIGHT, touch_gilded),
+    "Guard-Crown": (plate, BRIGHT, BRASS, ramp("e8705a bc3640 84263a 501a30"), touch_crown),
     "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
