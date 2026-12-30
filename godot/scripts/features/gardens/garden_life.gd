@@ -2,8 +2,8 @@ class_name GardenLife
 extends MapLayer
 ## areas: town night +town-age*
 ## What lives in the Royal Gardens (Royal.GARDENS, laid by Yards.GARDENS):
-## butterflies over the two beds and a petal off the arch now and then, by day,
-## and the bird that comes to the basin to drink (GardenBird).
+## butterflies over the two beds, a petal off the arch now and then and the bird
+## that comes to the basin to drink (GardenBird) by day, fireflies by night.
 
 ## A foot of each rose bed's cells: red on the left, white on the right.
 const BEDS := [Vector2i(51, 29), Vector2i(56, 29), Vector2i(51, 31), Vector2i(56, 31), Vector2i(51, 30), Vector2i(56, 30)]
@@ -31,6 +31,15 @@ func build(view: MapView, slices: Slicer) -> void:
 		bird.add_to_group("decor")
 		view.actors.add_child(bird)
 		view.set_meta("gardens", [flies, bird])
+		var glows := Motes.make_fireflies()
+		glows.amount = 7
+		glows.position = Vector2(864, 484)
+		glows.emission_rect_extents = Vector2(46, 26)
+		glows.z_index = 7
+		glows.hide()
+		glows.add_to_group("decor")
+		view.actors.add_child(glows)
+		view.set_meta("garden_glows", glows)
 		if GameState.settings.reduce_motion:
 			return
 		for colour: Color in PETALS:
@@ -44,10 +53,13 @@ func build(view: MapView, slices: Slicer) -> void:
 			view.actors.add_child(petals))
 
 
-## Asleep by night, and while it rains.
+## What flies by day is asleep, and what glows is out.
 func set_night(view: MapView, night: bool) -> void:
-	for one: Node2D in of(view):
+	var them := of(view)
+	for one: Node2D in them:
 		one.awake = not night
+	if not them.is_empty():
+		(view.get_meta("garden_glows") as Node2D).visible = night
 
 
 ## [the butterflies, the bird], or [] where there are none.
