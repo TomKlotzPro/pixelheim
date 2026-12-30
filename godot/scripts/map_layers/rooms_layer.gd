@@ -17,6 +17,8 @@ const BREW := Color(0.62, 1.0, 0.55)
 const HEARTHS := ["hearth", "hearth_home", "hearth_great", "forge_hearth", "coal_bed"]
 const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
 const POT_REACH := 40.0
+## What of them burns, to be let down for the night (SleepScene).
+const FIRES := &"fires"
 ## How far the day through a window lies on the floor (Lights.shaft).
 const SUN_REACH := 64.0
 ## Through the castle's stained glass, further: it is the picture of the glass.
@@ -238,7 +240,9 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 				(fire as AnimatedSprite2D).frame = 0
 		return
 	lit.material = Lights.unshaded()
-	if not always:
+	if always:
+		lit.add_to_group(FIRES)
+	else:
 		lit.visible = false
 		view.night_glows.append(lit)
 	if window:

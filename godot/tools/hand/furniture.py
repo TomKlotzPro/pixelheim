@@ -413,6 +413,33 @@ def bed_canopy():
     return stand(c, 1, 2)
 
 
+def bedclothes(bed, x0, x1, chin, y1, under):
+    """What goes over whoever sleeps in `bed`, on that bed's own canvas: the bed open, its covers thrown back to the foot, then the same covers
+    drawn up round them, twice, a breath apart. `x0`, `x1`: inside its rails; `chin`: the last row of their head; `y1`: where the footboard hides the rest."""
+    cel, facts = bed()
+    yy, xx = np.mgrid[0:cel.h, 0:cel.w]
+    side = (xx - (x0 + x1) / 2) / ((x1 - x0 + 1) / 2)                          # -1 at the left rail, 1 at the right one
+    thrown = Cel(cel.w, cel.h)
+    inside = (xx >= x0) & (xx <= x1) & (yy <= y1)
+    thrown.fill(inside & (yy > chin), *under); thrown.shade(inside & (yy > chin) & (np.abs(side + .1) < .45) & (yy < y1 - 5), -1); thrown.shade(inside & (yy > chin) & (xx == x1), -1)
+    heap = np.where(inside & (yy >= y1 - 4 - (side < .2)), cel.c[y1 - 3], -1)
+    thrown.c = np.where(heap >= 0, heap, thrown.c); thrown.shade((heap >= 0) & (yy == y1 - 4 - (side < .2)), 1); thrown.shade((heap >= 0) & (yy == y1), -1)
+    out = [thrown]
+    for breath in (0, 1):
+        c = Cel(cel.w, cel.h)
+        rise = np.round((2.2 + breath * (yy < chin + 9)) * np.clip(1 - side ** 2 * 1.05, 0, 1)).astype(int)  # they are round, the cover goes over them
+        top = chin + 3 - rise
+        m = inside & (yy >= top)
+        c.c = np.where(m, cel.c[np.clip(yy + rise, chin + 6, y1), xx], -1)
+        c.shade(m & (side > -.75) & (side < -.3), 1); c.shade(m & (side > .45), -1); c.shade(m & (side > .8), -1)
+        c.shade(m & (np.abs(side - .05) < .1) & (yy > chin + 10), -1)           # between their legs
+        c.shade(m & (yy == y1 - 3) & (np.abs(np.abs(side) - .4) < .25), 1)      # and their feet
+        c.fill(m & (yy < top + 3), *under); c.fill(m & (yy < top + 3) & (side > .5), under[0], under[1] - 1); c.fill(m & (yy == top) & (side < .3), under[0], under[1] + 1)
+        c.shade(m & (yy == top + 3), -1)
+        out.append(c)
+    return out, dict(facts, chin=[cel.w // 2, chin], inside=[x0, x1, y1])
+
+
 # ---- counters
 
 
@@ -1597,6 +1624,8 @@ def everything():
     out['cauldron_2'] = stand([cauldron(i, True) for i in range(4)], 1, 1, flame=[9, 10])
     out['still'] = stand([still(i) for i in range(4)], 2, 1, flame=[9, 32])
     out['candelabra'] = stand([c for c, _ in tall], 1, 1, flame=tall[0][1])
+    for bed, x0, x1, chin, y1, under in ((bed_straw, 4, 19, 14, 31, ('hide', 3)), (bed_plain, 5, 16, 17, 32, ('plaster', 3)), (bed_good, 5, 16, 19, 34, ('plaster', 3)), (bed_canopy, 7, 20, 34, 50, ('plaster', 3))):
+        out['covers_' + bed.__name__[4:]] = bedclothes(bed, x0, x1, chin, y1, under)
     out.update(laid())
     from furniture_lived import lived  # here, as they draw with what is above
     from furniture_royal import royal

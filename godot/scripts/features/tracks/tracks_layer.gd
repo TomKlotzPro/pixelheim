@@ -85,6 +85,7 @@ func build(view: MapView, slices: Slicer) -> void:
 			return
 		if Tracks.dropped(progression, settlement):
 			var sausage := PatchesLayer.pickup(WorldArt.texture(ART, "sausage"), DROPPED, 1.0)
+			sausage.add_child(ChestsLayer.glint())
 			sausage.add_to_group(SAUSAGE)
 			view.ground.add_child(sausage)
 		_stand_cart(view))

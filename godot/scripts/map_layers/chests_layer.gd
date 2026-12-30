@@ -93,13 +93,7 @@ static func gleam() -> Node2D:
 ## wisp (its `mark`) in the fen's wisps' halo and light.
 static func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
 	var lying := PatchesLayer.find(chest["loot"]["itemId"], cell)
-	var glint := AnimatedSprite2D.new()
-	glint.sprite_frames = AshRuins.glint_frames()
-	glint.centered = false
-	glint.material = Lights.unshaded()
-	glint.position = Vector2(-TILE / 2.0, -TILE)
-	glint.play()
-	lying.add_child(glint)
+	lying.add_child(glint())
 	if chest.get("mark", "") == "wisp":
 		var halo := Sprite2D.new()
 		halo.texture = MireArt.halo()
@@ -107,6 +101,17 @@ static func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
 		lying.add_child(halo)
 		lying.add_child(Lights.make(Vector2.ZERO, MireDressing.WISP_REACH, MireArt.WISP, MireDressing.WISP_ENERGY))
 	return lying
+
+
+## The burnt steads' glint, over what lies in the middle of a cell.
+static func glint() -> AnimatedSprite2D:
+	var out := AnimatedSprite2D.new()
+	out.sprite_frames = AshRuins.glint_frames()
+	out.centered = false
+	out.material = Lights.unshaded()
+	out.position = Vector2(-TILE / 2.0, -TILE)
+	out.play()
+	return out
 
 
 ## `sprite`, in the middle of its cell, drawn as a chest shut or open, its

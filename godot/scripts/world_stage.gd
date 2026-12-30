@@ -463,6 +463,11 @@ func play_reveals(redraws := false) -> void:
 					"detail": "\n".join(Town.brings(key)), "project": key,
 				})
 			"house":
+				# However many deeds were signed before they came to look, it is one house
+				# that grows, out of what stood before the first into what the last one says.
+				var deeds := GameState.reveals.filter(func(other: String) -> bool: return other.begins_with("house:"))
+				if entry != deeds.back():
+					continue
 				var own := HouseArt.own_rect(world.view)
 				var size := Town.house_size(int(key))
 				var seen := Vector2(own.get_center() * MapView.TILE) + BUILDING_FRAMING
@@ -470,7 +475,7 @@ func play_reveals(redraws := false) -> void:
 				seen.y = minf(seen.y, HouseArt.foot_of(own).y - WorldArt.size("houses_hero", HouseArt.OWN[int(key)]).y + TOWERS_SEEN)
 				stops.append({
 					"at": seen, "line": String(size["line"]), "detail": String(size["detail"]),
-					"grown_from": HouseArt.OWN[int(key) - 1],
+					"grown_from": HouseArt.OWN[int(String(deeds.front()).get_slice(":", 1)) - 1],
 				})
 			"age":
 				var newcomers := Npcs.newcomers(int(key))

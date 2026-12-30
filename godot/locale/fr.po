@@ -26153,6 +26153,10 @@ msgid "Hortense would stop here for good, with a roof over the two of them."
 msgstr "Hortense s'arrêterait bien ici pour de bon, avec un toit sur la tête des deux petits."
 
 #: assets/data/story.json
+msgid "Hortense's two would come out for it. Her broken cart is just round the corner of the wall."
+msgstr "Les deux d'Hortense sortiraient pour elle. Sa charrette cassée est juste après le coin de la muraille."
+
+#: assets/data/story.json
 msgid "I am no good with small fires. ...Bring it home."
 msgstr "Les petits feux, je ne sais pas faire. …Rapportez-la."
 
@@ -26243,6 +26247,10 @@ msgstr "Une à une, les lanternes se sont éteintes. La montagne n'en a rien dit
 #: assets/data/story.json
 msgid "One morning, before the stalls open, Fafnyr comes up the street on foot. He stops at the house Pixelheim had to build twice."
 msgstr "Un matin, avant l'ouverture des étals, Fafnyr remonte la rue à pied. Il s'arrête devant la maison qu'il a fallu bâtir deux fois."
+
+#: assets/data/story.json
+msgid "One sausage, one bite short, in the satchel."
+msgstr "Une saucisse dans la sacoche, une bouchée en moins."
 
 #: assets/data/story.json
 msgid "Oskar swung the pick, Liane did the sums, Tam fed the miners and Morvax paid. I set my mark last."
@@ -26361,8 +26369,8 @@ msgid "The tally marks"
 msgstr "Les bâtons"
 
 #: assets/data/story.json
-msgid "The two behind her skirts know a good deal. They would come out for one."
-msgstr "Les deux derrière ses jupes en savent long. Pour une saucisse, ils sortiraient."
+msgid "The two behind her skirts lost one on the path, at the corner of the wall. They would come out for it."
+msgstr "Les deux derrière ses jupes en ont perdu une sur le chemin, au coin de la muraille. Pour elle, ils sortiraient."
 
 #: assets/data/story.json
 msgid "The wind turns, and brings the mountain's smoke down the pass. There's a voice in it, very large and mostly asleep."

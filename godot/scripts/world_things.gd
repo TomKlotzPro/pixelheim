@@ -73,7 +73,7 @@ var rows: Dictionary[StringName, Dictionary] = {
 	},
 	&"inn_bed": {
 		"on": func(cell: Vector2i) -> bool: return world.map.id == "town_inn" and _tile_in_hand(cell) == "bed",
-		"use": func(_cell: Vector2i) -> void: ask_night(Text.t("The bed")),
+		"use": func(cell: Vector2i) -> void: ask_night(Text.t("The bed"), cell),
 	},
 	&"station": {
 		"on": func(cell: Vector2i) -> bool: return _station_at(cell) != "",
@@ -385,8 +385,7 @@ func _house_door(_cell: Vector2i) -> void:
 func _house_interact(cell: Vector2i) -> void:
 	# Your own bed: a night's sleep, till morning.
 	if _tile_in_hand(cell) == "bed":
-		world.crossing.sleep_through(func() -> void:
-			world.messages.flash(GameState.household.house_interact(cell, "bed")["text"]))
+		world.crossing.sleep_through(func() -> String: return GameState.household.house_interact(cell, "bed")["text"], cell)
 		return
 	# The workbench is a big buy: it asks first.
 	var cost := Town.workbench_cost()
@@ -436,10 +435,10 @@ func _tile_in_hand(cell: Vector2i) -> String:
 ## sleeping or not (tonight, or by day today), Esc leaving the gold where it
 ## is. Short of the price, it is said and nothing asked. A `keeper` there says
 ## their word of the moment on the same page, over the price.
-func ask_night(where: String, keeper := {}) -> void:
+func ask_night(where: String, cell: Vector2i, keeper := {}) -> void:
 	var cost := GameState.upkeep.night_cost()
 	if GameState.pack.gold < cost:
-		_sleep_at_inn()
+		_sleep_at_inn(cell)
 		return
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	var said := interaction.talks.counter_word(keeper) if not keeper.is_empty() else ""
@@ -448,20 +447,18 @@ func ask_night(where: String, keeper := {}) -> void:
 	box.choices = [Text.t("Sleep"), Text.t("Not tonight") if late else Text.t("Not today")]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
-			_sleep_at_inn()
+			_sleep_at_inn(cell)
 	world.add_child(box)
 
 
-## A night at the inn: in one of its beds, or in Sela's tent before
-## it's rebuilt. With the coin, the screen goes dark, the night passes and
-## Morvax may speak in a dream; without it, Sela says the price.
-func _sleep_at_inn() -> void:
+## A night at the inn: in the bed on `cell`, or in Sela's tent before it's
+## rebuilt. With the coin, the night passes and Morvax may speak in a dream;
+## without it, Sela says the price.
+func _sleep_at_inn(cell: Vector2i) -> void:
 	if GameState.pack.gold < GameState.upkeep.night_cost():
 		world.messages.flash(GameState.upkeep.rest_at_inn())
 		return
-	world.crossing.sleep_through(func() -> void:
-		world.messages.flash(GameState.upkeep.rest_at_inn())
-		world.stage.dream())
+	world.crossing.sleep_through(GameState.upkeep.rest_at_inn, cell, world.stage.dream)
 
 
 ## A station faced (E at them was silent, and nothing in the room

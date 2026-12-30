@@ -9,10 +9,8 @@ extends Node
 
 ## How long a new corner's bloom holds before it fades.
 const NEW_CORNER_S := 1.5
-## A sleeper's head (HeroArt.asleep) from the foot of the inn's bed, its chin on
-## the sheet's fold; and how long they lie there once back, the dark's opening
-## (Fall.OPENS_S) and a moment more.
-const PILLOW := Vector2(-24, -47)
+## How long they lie in the inn's bed once back, the dark's opening (Fall.OPENS_S)
+## and a moment more.
 const ASLEEP_S := 1.3
 ## A boss that bars the way says so once in this long: a stair lies in more
 ## than one guardian's hall, and roll after roll of the fight ends on it.
@@ -206,17 +204,12 @@ func on_player_died() -> void:
 		world.hud.hint("way_back")
 
 
-## In the inn's bed, beside the cell they get up on: only their head shows, on
-## its pillow, until the dark has opened, or the player does anything at all.
+## In the inn's bed, beside the cell they get up on, the covers up to their
+## chin, until the dark has opened, or the player does anything at all.
 func _wake_in_bed() -> void:
 	var hero := world.player
-	var bed := RoomArt.placed(world.map.id, "bed_plain")
-	var asleep := Sprite2D.new()
-	asleep.texture = HeroArt.asleep(GameState.upkeep.hero_clad())
-	asleep.centered = false
-	# A pixel nearer than the bed's foot, to lie over it.
-	asleep.position = Vector2(MapView.center(bed.position).x, bed.end.y * MapView.TILE + 1)
-	asleep.offset = PILLOW
+	var bed: Dictionary = world.view.room["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == "bed_plain")[0]
+	var asleep := SleepScene.Lying.new(bed, HeroArt.abed(GameState.upkeep.hero_clad()))
 	world.view.actors.add_child(asleep)
 	hero.drawing.show_shadow(false)
 	hero.sprite.hide()

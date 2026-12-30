@@ -49,7 +49,7 @@ func meet(beside: Dictionary) -> void:
 		if id == "innkeeper":
 			# Her price asked as an inn bed asks it (the same
 			# night was bought with a second E here, a Sleep there).
-			interaction.things.ask_night(Text.t("Sela's tent"), npc)
+			interaction.things.ask_night(Text.t("Sela's tent"), Town.ashes_tent(Town.done_projects(GameState.settlement)), npc)
 		else:
 			_open_stall(Economy.shop_at(String(Npcs.by_id(id, []).get("mapId", ""))), counter_word(npc))
 	elif GameState.trade.active_shop() != "" and not quest_word and id == Npcs.keeper_of(world.map.id).get("id", ""):

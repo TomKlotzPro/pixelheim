@@ -129,9 +129,11 @@ func step_sleep() -> void:
 	world.player_cell = stand
 	world.player.face(Vector2(bed - stand))
 	world.interaction.interact()
-	# The bed asks its price first (PIX-687): the first answer, sleep.
-	await h.tap(KEY_S)
-	await h.tap(KEY_E)
+	# An inn's bed asks its price first (PIX-687): the first answer, sleep.
+	if Screen.holds() > 0:
+		await h.tap(KEY_S)
+		await h.tap(KEY_E)
+	await step_sleep_at()
 	await h.get_tree().create_timer(0.3).timeout
 	# The dream the night brought plays on a place and an hour of its own
 	# (PIX-577): passed, the hero is back by the bed at the hour they woke.
@@ -140,6 +142,27 @@ func step_sleep() -> void:
 			(node as Cutscene).finish()
 	var woke := DayNight.clock(GameState.world.steps)
 	report.note("clock", "%02d:%02d" % [woke.x, woke.y])
+
+
+## `--sleep-at S,S`: the night on screen held at each of those seconds, a
+## picture of each beside the shot, then left to run to its morning.
+func step_sleep_at() -> void:
+	var night := world.get_node_or_null("sleep_scene") as SleepScene
+	if night == null:
+		return
+	for second in SleepScene.stops:
+		if is_instance_valid(night):
+			night.hold_at = second
+		while is_instance_valid(night) and night.at < second:
+			await h.get_tree().process_frame
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			(await DesktopLook.snapshot(h)).save_png("%s_%.2f.png" % [String(flags.value("--shot", "res://screenshot.png")).get_basename(), second])
+	if is_instance_valid(night):
+		night.hold_at = INF
+	while is_instance_valid(night):
+		await h.get_tree().process_frame
+	report.note("nap", "seen")
 
 
 ## `--wait S` holds the shot (an entrance still playing: the title's logo).

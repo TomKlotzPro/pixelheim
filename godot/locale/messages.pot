@@ -26153,6 +26153,10 @@ msgid "Hortense would stop here for good, with a roof over the two of them."
 msgstr ""
 
 #: assets/data/story.json
+msgid "Hortense's two would come out for it. Her broken cart is just round the corner of the wall."
+msgstr ""
+
+#: assets/data/story.json
 msgid "I am no good with small fires. ...Bring it home."
 msgstr ""
 
@@ -26242,6 +26246,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "One morning, before the stalls open, Fafnyr comes up the street on foot. He stops at the house Pixelheim had to build twice."
+msgstr ""
+
+#: assets/data/story.json
+msgid "One sausage, one bite short, in the satchel."
 msgstr ""
 
 #: assets/data/story.json
@@ -26361,7 +26369,7 @@ msgid "The tally marks"
 msgstr ""
 
 #: assets/data/story.json
-msgid "The two behind her skirts know a good deal. They would come out for one."
+msgid "The two behind her skirts lost one on the path, at the corner of the wall. They would come out for it."
 msgstr ""
 
 #: assets/data/story.json
