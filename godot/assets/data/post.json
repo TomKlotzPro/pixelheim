@@ -921,6 +921,7 @@
     {
       "id": "in_charge",
       "title": "Fenwick in charge",
+      "until": {"kind": "seen", "sceneId": "guard:captain"},
       "pieces": [
         {
           "id": "charge_orders",

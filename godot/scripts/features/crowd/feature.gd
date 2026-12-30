@@ -8,7 +8,7 @@ extends Feature
 func field_nameless(report: HarnessReport) -> String:
 	var said := {"stand": 0, "sit": 0, "dance": 0}
 	for villager: Npc in report.world.get_tree().get_nodes_in_group("npcs"):
-		if villager.data.has("hours") and not villager.away:
+		if villager.data.has("pose") and not villager.away:
 			said[villager.data["pose"] if said.has(villager.data["pose"]) else "stand"] += 1
 	var shut := report.world.get_tree().get_nodes_in_group(Crowd.STALLS).filter(func(still: Sprite2D) -> bool: return still.texture == WorldArt.texture("things", String(still.get_meta(Crowd.STALLS)) + "_shut"))
 	said["shut"] = shut.size()

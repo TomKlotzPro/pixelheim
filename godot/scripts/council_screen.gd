@@ -1,0 +1,79 @@
+class_name CouncilScreen
+extends LedgerScreen
+## areas: town rooms +town_house*
+## The council table in the castle's hall, for whoever wears the crown: the
+## guard to sign for (Guard), who each is and the post they take.
+
+
+func _title() -> String:
+	return "The council table"
+
+
+func _intro() -> String:
+	return "Sign, and they start today."
+
+
+func _view() -> String:
+	return "hall_4"
+
+
+func _verb() -> String:
+	return "" if resting or rows[selected].get("done", false) else Text.t("sign")
+
+
+func _info() -> String:
+	var serving := Guard.serving(GameState.progression.story_seen)
+	var lines: Array[String] = [Text.t("Your guard: %d of %d serving.") % [serving.size(), Town.guard()["hires"].size()]]
+	if serving.is_empty():
+		lines.append(Text.t("Two suits of armour stand by the throne. There's nobody in them."))
+	else:
+		lines.append(Text.t("Each morning the captain tells you what the night's round found: %s for every name signed here, and whatever else was lying about.") % Text.coins(int(Town.guard()["each"])))
+	return "\n".join(lines)
+
+
+func _card(row: Dictionary) -> Dictionary:
+	var hire := Guard.one(String(row.get("hire", "")))
+	return super(row).merged({"words": hire["words"], "line": hire["post"], "face": _face(_sprite(hire))}, true)
+
+
+static func _sprite(hire: Dictionary) -> String:
+	var who := Npcs.by_id(String(hire["who"][0]), [])
+	return String((who.get("hired", {"as": who})["as"] as Dictionary)["sprite"])
+
+
+## Their portrait, cut to a stamp's window.
+static func _face(sprite: String) -> Texture2D:
+	var cut := AtlasTexture.new()
+	cut.atlas = Faces.of(sprite)
+	cut.region = Rect2(7, 8, 50, 56)
+	return cut
+
+
+## Their head as the village sees it, for their row: the tallest of them is
+## 33 pixels, and what is drawn higher is a spear.
+static func _head(sprite: String) -> Texture2D:
+	var frames := Figures.frames(Figures.villager(sprite))
+	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
+	var drawn := Rect2(Ink.used(whole))
+	var cut := AtlasTexture.new()
+	cut.atlas = whole.atlas
+	cut.region = Rect2(whole.region.position + Vector2(whole.region.size.x / 2.0 - 8.0, maxf(drawn.end.y - 33.0, drawn.position.y)), Vector2(16, 16))
+	return cut
+
+
+func _rows() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for hire: Dictionary in Town.guard()["hires"]:
+		var id: String = hire["id"]
+		var serves := GameState.has_seen(Guard.key(id))
+		var blocker := Guard.blocker(hire, GameState)
+		out.append({
+			"hire": id, "icon": _head(_sprite(hire)), "label": hire["name"], "note": Text.t("SERVING") if serves else "", "done": serves, "cost": {"gold": hire["cost"]},
+			"enabled": blocker == "", "why": blocker,
+			"action": func() -> String:
+				var line := Guard.sign_on(id, GameState)
+				if line != "":
+					Sound.play("fund")
+				return line,
+		})
+	return out

@@ -230,6 +230,7 @@
       "knows": {"supper_sword": "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemaker in the valley. The suppers were better there."},
       "deedLines": {
         "court:taster:cheese": "Royal Cheese Taster. I had it written on a card. I showed the card to a cheese.",
+        "guard:john": "Little John asked me where the gate goes. I said, \"Where it was.\" He's thinking about it.",
         "court:taster:all": "The soup was fine. I told it so. It was a difficult morning.",
         "court:tax:cheese": "The whole treasury's on one table, by the castle's door. I walk past it. Slowly.",
         "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
@@ -319,6 +320,7 @@
       "lines": ["Welcome, welcome! Finest goods this side of the mountain. The counter is always open."],
       "deedLines": {
         "court:tax:none": "No tax! To celebrate, my prices stay exactly where they are.",
+        "guard:wick": "Your night watchman found a ladder under my window. It's mine. I like to look at my house from it.",
         "court:tax:cheese": "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought.",
         "hunt": "You dealt with {beast}! Marvellous. Terrible for my lucky charms, mind. I've eleven left. Interested?",
         "project:odos_store": "A roof! Walls! A DOOR! I've opened it eleven times this morning. Finest thing I ever had in stock.",
@@ -495,6 +497,7 @@
       ],
       "deedLines": {
         "court:song:noon": "Not a note under my windows last night. I slept so well I burnt the porridge.",
+        "guard:nan": "Nan says my soup wants salt. All these years I've run this inn. ...It wanted salt.",
         "court:song:lullaby": "One verse and the whole inn was asleep. Him too. I put a blanket on the lute.",
         "hunt": "So {beast} is gone. Everyone slept right through last night. I sat up and listened to them do it.",
         "project:the_inn": "The inn's back, with the same creak on the third stair. I asked them to put it in specially.",
@@ -749,6 +752,7 @@
       },
       "deedLines": {
         "court:goose:ban": "I painted the sign. The goose looked at it. Then it ate the brush.",
+        "guard:twins": "I can tell them apart! That one's Odd. ...No. That one.",
         "court:goose:guard": "The goose has a helmet. I don't have a helmet. I'm not even jealous.",
         "wish:wish_pip_swing": "My swing! I went so high I saw the goose's pond. The goose saw me too. It's coming. I'm staying up here.",
         "wayside:pip_frog": "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are.",
@@ -982,6 +986,31 @@
         "Ulla let me stay. I fetch the water. It's a living."
       ],
       "deedLines": {"lamp:greyhold": "A lamp on the Greyhold road. I fetch the water by its light now. Same water. Better light."},
+      "hired": {
+        "id": "captain",
+        "as": {
+          "mapId": "town",
+          "x": 19,
+          "y": 26,
+          "sprite": "captain",
+          "reports": true,
+          "name": "Captain Fenwick",
+          "wander": false,
+          "linesWhen": [
+            {
+              "when": {"kind": "seen", "sceneId": "court:goose:guard"},
+              "lines": [
+                "The goose was here before me. We talked it over. I have the days.",
+                "I pay them on Fridays, out loud, in front of everybody. The goose takes hers in bread."
+              ]
+            }
+          ],
+          "lines": [
+            "A red cloak again. I went through the pockets first. No orders. No holes, either.",
+            "I pay them on Fridays, out loud, in front of everybody. It takes all morning. It's my favourite morning."
+          ]
+        }
+      },
       "linesWhen": [
         {"when": {"kind": "hunted", "named": "hollow_captain"}, "lines": ["The captain's finally lying down, they say. He still owes me four months' pay."]},
         {"when": {"kind": "hub", "place": "greyhold", "step": 2}, "lines": ["I'm in charge of the awning now. Water and awning. It's practically a rank."]}
@@ -1209,6 +1238,67 @@
         "I wore the red cloak, and I ran. Fenwick says somebody kept quiet for us. I mend nets now. Nets don't ask where the pay went.",
         "Five of us came home by the north stair. My mother hit me with a ladle, then fed me. In that order."
       ]
+    },
+    {
+      "id": "guard_odd",
+      "mapId": "town",
+      "x": 14,
+      "y": 26,
+      "sprite": "guard_odd",
+      "name": "Odd",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:twins"},
+      "minTownTier": 4,
+      "lines": ["Halt! Who goes...", "My brother says the other half."]
+    },
+    {
+      "id": "guard_even",
+      "mapId": "town",
+      "x": 16,
+      "y": 26,
+      "sprite": "guard_even",
+      "name": "Even",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:twins"},
+      "minTownTier": 4,
+      "lines": ["...there? Oh. Good morning, Majesty.", "I never get to start one."]
+    },
+    {
+      "id": "guard_nan",
+      "mapId": "town",
+      "x": 34,
+      "y": 32,
+      "sprite": "guard_nan",
+      "name": "Nan",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:nan"},
+      "minTownTier": 4,
+      "lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight, Majesty. There. That's a crown."]
+    },
+    {
+      "id": "guard_john",
+      "mapId": "town",
+      "x": 36,
+      "y": 4,
+      "sprite": "guard_john",
+      "name": "Little John",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:john"},
+      "minTownTier": 4,
+      "lines": ["They said: hold the gate. (He lifts it a little.) I'm holding it.", "It was heavier with the hinges on."]
+    },
+    {
+      "id": "guard_wick",
+      "mapId": "town",
+      "x": 33,
+      "y": 27,
+      "sprite": "guard_wick",
+      "name": "Young Wick",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:wick"},
+      "minTownTier": 4,
+      "lines": ["Midnight, and all's well! ...Nearly midnight. Nearly well.", "Grandfather was fifty years late for the watch. I'm only ever late by a night."],
+      "hours": [19.5, 6]
     }
   ],
   "recruits": [
@@ -1455,6 +1545,12 @@
       "name": "Sergeant Ulla",
       "once": [
         {
+          "id": "guard_ulla",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "until": {"kind": "seen", "sceneId": "guard:captain"},
+          "line": "A crown wants a guard. There's a council table in your castle: sit down, sign things. Start with a captain. ...Not me. I've got a gate."
+        },
+        {
           "id": "lamp_ulla",
           "when": [{"kind": "seen", "sceneId": "first_lamp"}],
           "line": "Thirty years on a barricade, keeping folk out. Now it's a gate with a lamp on, and I say good evening to people. It's exhausting."
@@ -1479,6 +1575,7 @@
       ],
       "knows": {"resignation_mail": "Corporal Wick's mail. Fifty years I've had him down as late for watch. ...Resigned, then. I'll fix the book."},
       "deedLines": {
+        "guard:captain": "Captain Fenwick. (She straightens his collar from ten yards away, just by looking.) He'll do.",
         "court:goose:guard": "The new recruit doesn't sleep, doesn't talk and bites. Best guard I've ever had.",
         "hunt:hollow_captain": "You gave him the order. Thirty years I've known there was one to give. ...I never had the rank.",
         "outfit:warden": "The whole Greyhold Warden kit. Stand up straight in it. ...You'll do. The old guard would open the gate.",

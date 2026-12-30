@@ -1,0 +1,67 @@
+extends GutTest
+## areas: town story rooms
+## The crown's guard (Guard): the captain first, each paid once and at their
+## post from then on, and a report each morning that is handed over once.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+var state: GameStateScript
+
+
+func before_each() -> void:
+	state = GameStateScript.new()
+	state.new_game("Tom", "warrior")
+	state.settlement.town_tier = Town.MAX_TIER
+	state.pack.gold = 5000
+	_at(3, 14)
+
+
+func after_each() -> void:
+	state.free()
+
+
+func _at(day: int, hour: int) -> void:
+	state.world.steps = day * 1440 + hour * 60 - 360
+
+
+func test_the_captain_first_and_each_paid_once() -> void:
+	assert_eq(Guard.sign_on("nan", state), "", "nobody gives her orders yet")
+	assert_ne(Guard.sign_on(Guard.CAPTAIN, state), "")
+	assert_ne(Guard.sign_on("nan", state), "")
+	assert_eq(Guard.sign_on("nan", state), "", "serving already")
+	assert_eq(state.pack.gold, 5000 - int(Guard.one(Guard.CAPTAIN)["cost"]) - int(Guard.one("nan")["cost"]))
+	state.pack.gold = 0
+	assert_eq(Guard.sign_on("john", state), "", "nobody works for nothing")
+
+
+func test_a_report_a_morning_handed_over_once() -> void:
+	Guard.sign_on(Guard.CAPTAIN, state)
+	assert_eq(Guard.report(state), {}, "the first round is tonight's")
+	_at(4, 5)
+	assert_eq(Guard.report(state), {}, "still dark")
+	_at(4, 8)
+	Guard.sign_on("nan", state)
+	var gold := state.pack.gold
+	assert_eq(int(Guard.report(state)["gold"]), 2 * int(Town.guard()["each"]))
+	Guard.take(state)
+	assert_eq(state.pack.gold, gold + 2 * int(Town.guard()["each"]))
+	var after := GameStateScript.new()
+	after.apply(SaveCodec.normalize(state.to_dict()))
+	assert_eq(Guard.report(after), {}, "told once, a game loaded again or not")
+	after.world.steps += 1440
+	assert_false(Guard.report(after).is_empty(), "and again the next morning")
+	after.free()
+
+
+func test_everybody_hired_is_somebody_at_a_post() -> void:
+	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE)
+	for hire: Dictionary in Town.guard()["hires"]:
+		for id: String in hire["who"]:
+			var npc := Npcs.by_id(id, [])
+			assert_false(npc.is_empty(), id)
+			if npc.has("hired"):
+				npc = npc.merged(npc["hired"]["as"], true)
+			else:
+				assert_eq(npc["when"], {"kind": "seen", "sceneId": Guard.key(hire["id"])}, id)
+			assert_eq(npc["mapId"], "town", id)
+			assert_not_null(Faces.of(npc["sprite"]), "%s has a face" % id)
+			assert_true(map.is_walkable(Vector2i(int(npc["x"]), int(npc["y"]))), "%s's post" % id)

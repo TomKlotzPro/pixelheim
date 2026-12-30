@@ -496,9 +496,14 @@ func show_card(says: Dictionary) -> void:
 			on.add_child(Book.drawn(drawn, Vector2(m["stamp"][0], m["stamp"][1]) - drawn.get_size() * 2.0 / Book.PX, 4))
 		else:
 			on.add_child(stamp("shared/stamp_" + (rarity if rarity in ["fine", "epic"] else "common"), m["stamp"][0], m["stamp"][1]))
-			on.add_child(stamp("shared/picture_" + String(says["kind"]), m["stamp"][0], m["stamp"][1]))
-			var picture: Texture2D = says["icon"]
-			on.add_child(Book.drawn(picture, Vector2(m["icon"][0], m["icon"][1]) - (picture.get_size() / 2.0).round()))
+			if says.get("face") != null:
+				# Somebody's portrait on it (CouncilScreen), at two for one.
+				var face: Texture2D = says["face"]
+				on.add_child(Book.drawn(face, Vector2(m["stamp"][0], m["stamp"][1]) - face.get_size() / Book.PX, 2))
+			else:
+				on.add_child(stamp("shared/picture_" + String(says["kind"]), m["stamp"][0], m["stamp"][1]))
+				var picture: Texture2D = says["icon"]
+				on.add_child(Book.drawn(picture, Vector2(m["icon"][0], m["icon"][1]) - (picture.get_size() / 2.0).round()))
 		if String(says.get("worth", "")) != "":
 			var worth := word(on, m["worth"], String(says["worth"]), LIT, true, Vector2(2.5, 0))
 			on.add_child(stamp("shared/coin_small", span(worth).x + float(m["coin"][0]), m["coin"][1]))

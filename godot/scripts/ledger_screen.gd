@@ -271,7 +271,8 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 		row.add_child(Book.drawn(picture, at - picture.get_size() / Book.PX, 2))
 	elif one.get("icon") != null:
 		var thing: Texture2D = one["icon"]
-		row.add_child(icon(thing if enabled else SkillsScreen.pencilled(thing, "far"), at.x, at.y))
+		# In colour once it is theirs, a sketch while it is out of reach.
+		row.add_child(icon(thing if enabled or one.get("done", false) else SkillsScreen.pencilled(thing, "far"), at.x, at.y))
 	var note := Text.t(String(one.get("note", "")))
 	var ink := UiStyle.LAMP if chosen else UiStyle.INK if enabled else UiStyle.FADED
 	word(row, m["name_alone" if note == "" and (one.get("cost", {}) as Dictionary).is_empty() else "name"], Text.t(String(one["label"])), ink, true)

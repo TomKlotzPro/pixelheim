@@ -680,6 +680,67 @@
       }
     ]
   },
+  "guard": {
+    "about": "The crown's guard (Guard), signed for at the council table in the castle's hall (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
+    "each": 40,
+    "report": "The night's round, Majesty: %d gold, and %s",
+    "hires": [
+      {
+        "id": "captain",
+        "who": ["greyhold_fenwick"],
+        "name": "Fenwick, captain",
+        "post": "By the castle's door",
+        "cost": 1500,
+        "words": "They threw him in the cells for asking where the pay went. This time he counts it.",
+        "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing."
+      },
+      {
+        "id": "twins",
+        "who": ["guard_odd", "guard_even"],
+        "name": "Odd and Even",
+        "post": "Either side of the castle's door",
+        "cost": 2400,
+        "words": "Two guards for the price of two. One starts the sentence, the other ends it.",
+        "line": "Odd and Even are at your door. Nobody can tell which is which. They've stopped trying."
+      },
+      {
+        "id": "nan",
+        "who": ["guard_nan"],
+        "name": "Nan",
+        "post": "At the well",
+        "cost": 900,
+        "words": "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back.",
+        "line": "Nan has taken the well. She brought her knitting."
+      },
+      {
+        "id": "john",
+        "who": ["guard_john"],
+        "name": "Little John",
+        "post": "At the village's gate",
+        "cost": 2200,
+        "words": "Told to hold the gate, he took it off its hinges to hold it properly.",
+        "line": "Little John is holding the gate. He'd like to know until when."
+      },
+      {
+        "id": "wick",
+        "who": ["guard_wick"],
+        "name": "Young Wick",
+        "post": "The night's round",
+        "cost": 1200,
+        "words": "Never once on time of a morning, like his grandfather. So he gets the night, and a lantern.",
+        "line": "Young Wick starts tonight. He's already late."
+      }
+    ],
+    "finds": [
+      "one boot, the left. Somebody hopped home.",
+      "a ladder under Odo's window. Odo says it's his.",
+      "the mayor's hat, up a tree. He hadn't noticed.",
+      "a love letter. We read it twice, to be sure.",
+      "half a cheese. We have a suspect.",
+      "nothing else. It was a lovely night. We put that in the book.",
+      "a goose. It searched us."
+    ]
+  },
   "ashesCamp": {"tent": {"x": 44, "y": 27}, "wake": {"x": 43, "y": 27, "facing": "down"}},
   "homecomings": {
     "10": "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew.",

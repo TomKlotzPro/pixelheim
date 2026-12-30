@@ -1,0 +1,4 @@
+# The crown's guard: `field | says`, as the core's (scripts/harness_fields/),
+# which it joins after its head, by name; its function is
+# `field_guard(report)` in feature.gd.
+guard | the crown's guard: who serves, who of them stands on this map and where, and whether the captain's morning report waits (or is told)
