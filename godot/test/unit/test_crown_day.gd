@@ -47,7 +47,7 @@ func test_the_crowns_morning_and_the_table_until_all_is_signed() -> void:
 		Guard.sign_on(hire["id"], state)
 	assert_eq(CrownDay.lead(state), {}, "the great works can wait")
 	_at(4, 14)
-	assert_eq(CrownDay.lead(state)["step"], "Ask Captain Fenwick what the night's round found")
+	assert_eq(CrownDay.lead(state)["step"], "Hear Fenwick's report")
 	assert_eq(CrownDay.lead(state)["map_id"], "town")
 	Guard.take(state)
 	for work: Dictionary in Town.royal()["works"]:

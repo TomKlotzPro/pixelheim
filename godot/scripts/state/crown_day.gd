@@ -32,7 +32,7 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 		var hire := Guard.one(Guard.CAPTAIN)
 		var captain: Dictionary = Npcs.by_id(hire["who"][0], [])
 		var post: Dictionary = captain["hired"]["as"]
-		var report := Bearing.at_place(Text.t("The night's round"), Text.t("Ask %s what the night's round found") % post["name"], post["mapId"], Vector2i(int(post["x"]), int(post["y"])))
+		var report := Bearing.at_place(Text.t("The night's round"), Text.t("Hear %s's report") % captain["name"], post["mapId"], Vector2i(int(post["x"]), int(post["y"])))
 		out.append(report.merged({"row": "report", "who": captain["id"], "place": hire["post"], "detail": Text.t("Each morning the captain hands over whatever was found."), "due": true}, true))
 	var next := _to_sign(state)
 	if not next.is_empty():
