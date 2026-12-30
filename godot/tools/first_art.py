@@ -620,7 +620,7 @@ def marks() -> dict:
         "sky": [13, 41, 196, 152], "light": [20, 50, 22, 22], "hero": [-15, 32], "seats": [list(s) for s in SEATS], "icon": [-8, -8],
     }
     create = dict(left, **{
-        "sizes": {"sentence": [22, 28], "seat": [18, 24], "choice": [18, 24], "lead": [18, 22], "legend": [16, 20], "row": [20, 24], "line": [18, 24], "class": [30, 30],
+        "sizes": {"sentence": [22, 26], "seat": [18, 24], "choice": [18, 24], "lead": [18, 22], "legend": [16, 20], "row": [20, 24], "line": [18, 24], "class": [30, 30],
                   "words": [18, 24], "tag": [18, 20], "value": [26, 26], "begin": [22, 26], "tab": [18, 20]},
         "animal": [145, 194], "seat_names": {"under": 16.4, "lead": 6.6, "wide": 38, "right": 210},
         "night": {"words": [23, 199, 160, 9], "gap": 12, "loop": 4, "finger": 15, "key": [205, 198], "lit": [17, 195]},

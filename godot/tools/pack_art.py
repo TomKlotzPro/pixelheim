@@ -1033,6 +1033,7 @@ def pack_marks() -> dict:
         "large": {
             "list": {"at": [219, 43], "step": 20, "rows": 5, "wide": 190, "icon": [11, 10], "name": words(22, 5.6, 94, [26, 23, 20]), "name_free": words(22, 5.6, 104, [26, 23, 20]), "many": words(24, 5.6, 14, 24), "line": words(22, 14, 100, [23, 20, 17]), "needs": words(22, 14, 140, [23, 20, 17]), "alone": third(4.4), "mark": [128, 10], "can": [180, 10],
                      "weight": words(158, 10, 18, 24, "right"), "worth": words(186, 10, 28, [26, 22], "right"), "rule": [3, 19]},
+            "nothing": words(314, 130, 160, [26, 23, 20], "center", 2, 28),
             "card": large_card(),
         },
     })
@@ -1058,6 +1059,7 @@ def shop_marks() -> dict:
             "bubble": {"box": [18, 27, 108, 33], "words": words(23, 35, 98, [24, 22, 20, 18], "left", 4, 25), "pad": 11, "least": 2},
             "list": {"at": [219, 43], "step": 20, "rows": 5, "wide": 190, "icon": [11, 10], "name": words(22, 5.6, 120, [26, 23, 20]), "name_free": words(22, 5.6, 120, [26, 23, 20]), "many": words(24, 5.6, 14, 24), "tag": words(22, 14, 100, [23, 20, 17]), "alone": third(4.4), "can": [180, 10],
                      "worth": words(186, 10, 28, [26, 22], "right"), "rule": [3, 19]},
+            "nothing": words(314, 130, 160, [26, 23, 20], "center", 2, 28),
             "card": dict(large_card(), sell={"lines": 1, "after": words(238, 184, 160, 24), "picker": words(238, 200, 70, 28), "keys": 194, "apart": 3}),
         },
     })
