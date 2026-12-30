@@ -362,6 +362,15 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"guard":
 					# Whom the crown signed for (Guard).
 					assert_false(Guard.one(of).is_empty(), where)
+				"royal":
+					# A great work the crown ordered (Royal).
+					assert_false(Royal.work(of).is_empty(), where)
+				"freed":
+					# A camp the crown's troops freed (Realm).
+					assert_true(of == "" or not Realm.camp(of).is_empty(), where)
+				"joined":
+					# A place that joined the realm (Realm).
+					assert_true(of == "" or not Realm.place(of).is_empty(), where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]

@@ -38,7 +38,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOCALE = os.path.join(ROOT, "locale")
 POT = os.path.join(LOCALE, "messages.pot")
-DATA = ["catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd"]
+DATA = ["catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd", "realm"]
 MAPS_DATA = ["interactables"]
 LANGUAGES = ["fr"]
 ## English's own catalogue: only the strings a line's rules change (`set_line`).

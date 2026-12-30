@@ -87,7 +87,6 @@ func test_it_sets_off_from_the_loading_picture() -> void:
 		assert_eq(picture.layers[name].position, Vector2.ZERO, name)
 		assert_eq(picture.layers[name].region_rect.position, Vector2.ZERO, name)
 	assert_eq([picture.courier.frame, picture.cat.frame, picture.letter.visible, picture.dragon.visible], [0, 0, false, false])
-	picture.chosen = 3
 	ShaderWarm.warming = true
 	picture._process(1.0)
 	ShaderWarm.warming = false
@@ -96,7 +95,7 @@ func test_it_sets_off_from_the_loading_picture() -> void:
 		picture._process(1.0)
 	assert_almost_eq(picture.seconds, 700 * TitleScreen.STEP_S, 0.01, "a long frame moves it a step")
 	for name: String in picture.layers:
-		assert_eq(picture.layers[name].position, picture.layers[name].position.round(), "%s on whole pixels" % name)
+		assert_eq(picture.layers[name].position, Vector2.ZERO, "%s where it was painted" % name)
 
 
 func test_reduce_motion_holds_it() -> void:

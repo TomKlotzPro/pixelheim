@@ -29,6 +29,8 @@ func _info() -> String:
 		lines.append(Text.t("Two suits of armour stand by the throne. There's nobody in them."))
 	else:
 		lines.append(Text.t("Each morning the captain tells you what the night's round found: %s for every name signed here, and whatever else was lying about.") % Text.coins(Guard.each(GameState)))
+	var works: Array = Town.royal()["works"]
+	lines.append(Text.t("Great works: %d of %d done.") % [works.filter(func(work: Dictionary) -> bool: return Royal.stands(work["id"], GameState.settlement)).size(), works.size()])
 	return "\n".join(lines)
 
 

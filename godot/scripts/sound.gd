@@ -524,7 +524,8 @@ func _stream(path: String) -> AudioStreamWAV:
 
 
 ## The pages' own sounds (PIX-138): a swish of paper as a screen opens, a
-## pen's tick as a choice moves, a soft fall as it closes. Made here, in the
+## knuckle on wood as a choice moves (low and soft: it is the sound heard
+## most, and a high tick got on Tom's nerves), a soft fall as it closes. Made here, in the
 ## rendered sounds' chiptune voice:
 ## [seconds, wave, from Hz, to Hz, volume] per blip, played in turn.
 ## The fight has three of its own (PIX-209): a swing's swish, a skill's
@@ -534,7 +535,7 @@ const UI_SOUNDS := {
 	# The open at the close's level (the audio pass): it came 4 dB over every
 	# other page sound and most stingers, on the game's most common moment.
 	"open": [[0.05, "noise", 0.0, 0.0, 0.065], [0.05, "triangle", 660.0, 880.0, 0.065]],
-	"tick": [[0.025, "square", 1320.0, 1320.0, 0.05]],
+	"tick": [[0.045, "triangle", 260.0, 150.0, 0.07]],
 	"close": [[0.07, "triangle", 620.0, 360.0, 0.10]],
 	"swing": [[0.05, "noise", 0.0, 0.0, 0.05], [0.03, "triangle", 420.0, 280.0, 0.04]],
 	"cast": [[0.05, "triangle", 520.0, 1040.0, 0.08], [0.06, "square", 1040.0, 1300.0, 0.03]],

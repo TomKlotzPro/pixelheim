@@ -626,9 +626,9 @@
       ["Boss_Encounter_SFX_Pack.zip", "Boss_Encounter_SFX_Pack/Boss_Encounter_SFX/Battle/Boss_Final_Blow.wav", {"keep": 1.135}]
     ],
     "ui_tick": [
-      ["100_rpg_ui_sfx.zip", "007_Hover_07.wav", {"keep": 0.095}],
-      ["100_rpg_ui_sfx.zip", "003_Hover_03.wav", {"keep": 0.115}],
-      ["100_rpg_ui_sfx.zip", "004_Hover_04.wav", {"keep": 0.1}]
+      ["Leohpaz_MedievalCarnival_SFX_Pack.zip", "Leohpaz_MedievalCarnival_SFX_Pack/Characters/step_wooden_bridge_1.wav", {"keep": 0.17, "pitch": 1.3, "lowpass": 1800, "db": -4}],
+      ["Leohpaz_MedievalCarnival_SFX_Pack.zip", "Leohpaz_MedievalCarnival_SFX_Pack/Characters/step_wooden_bridge_2.wav", {"keep": 0.17, "pitch": 1.3, "lowpass": 1800, "db": -4}],
+      ["Leohpaz_MedievalCarnival_SFX_Pack.zip", "Leohpaz_MedievalCarnival_SFX_Pack/Characters/step_wooden_bridge_3.wav", {"keep": 0.17, "pitch": 1.3, "lowpass": 1800, "db": -4}]
     ],
     "ui_confirm": [
       ["100_rpg_ui_sfx.zip", "011_Confirm_01.wav", {"keep": 0.275}],
