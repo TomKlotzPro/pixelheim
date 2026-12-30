@@ -55,7 +55,7 @@ static func house(world: World) -> void:
 static func _lead(one: Pet) -> Lodger:
 	var lodger := Lodger.new()
 	lodger.pet = one
-	lodger._place = PetHome.lies(one.id)
+	lodger._place = PetHome.lies(one.id, one.half)
 	lodger._down = PetHome.floor_under(one.world.map, lodger._place["at"])
 	lodger._goal = lodger._down
 	one.set_physics_process(false)

@@ -36,13 +36,18 @@ static func at_home(town: SettlementState) -> Array:
 
 
 ## Where `id` lies in its place, in the room's pixels (`at`), and the line it
-## is sorted on there (`on`): over the piece it lies in.
-static func lies(id: String) -> Dictionary:
+## is sorted on there (`on`): over the piece it lies in, or on the floor before
+## one it has outgrown (`takes`, the widest half that gets in: the cask's).
+static func lies(id: String, half := 0.0) -> Dictionary:
 	for laid: Array in RoomArt.layouts()[ROOM]["pieces"]:
 		if laid[0] == PLACES[id]:
 			var piece := RoomArt.piece(laid)
-			var said: Array = WorldArt.about(piece["family"], piece["name"])["lies"]
+			var about := WorldArt.about(piece["family"], piece["name"])
+			var said: Array = about["lies"]
 			var at: Vector2 = piece["foot"] - WorldArt.foot(piece["family"], piece["name"]) + Vector2(float(said[0]), float(said[1]))
+			if half > float(about.get("takes", INF)):
+				at.y = piece["foot"].y + 14.0
+				return {"at": at, "on": at.y}
 			return {"at": at, "on": piece["foot"].y + 0.5 if piece["way"] == "stands" else at.y}
 	return {}
 

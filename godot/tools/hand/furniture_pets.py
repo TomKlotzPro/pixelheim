@@ -95,9 +95,11 @@ def basket(w, d, up, cloth, seed, chewed=False):
     hole = ellipse(c.h, c.w, mid, (top + lip) / 2 + 1, half - 3, (lip - top) / 2 - 1)
     c.fill(hole, 'hide', 0)
     cushion = ellipse(c.h, c.w, mid, (top + lip) / 2 + 2, half - 4, (lip - top) / 2 - 2)
-    c.fill(cushion, cloth, 2); c.fill(cushion & (np.hypot((xx - mid) / half + .3, (yy - lip) / (lip - top) + .75) < .5), cloth, 3)
-    dent = ellipse(c.h, c.w, mid + 1, (top + lip) / 2 + 2, half * .45, (lip - top) * .2)
-    c.fill(dent, cloth, 1); c.fill(dent & ~move(dent, -1, -1), cloth, 3)
+    c.fill(cushion, cloth, 2); c.fill(cushion & ~move(cushion, 2, 2), cloth, 1); c.fill(cushion & ~move(cushion, -2, -2), cloth, 3)
+    for k, x in enumerate(np.arange(mid - half * .5, mid + half * .5, 7)):     # creased, never a hollow: that was a mouth
+        for i in range(5):
+            y = int((top + lip) / 2 + 3 + k % 2 * 2 - i // 2)
+            c.dot(int(x) + i, y, C(cloth, 1)); c.dot(int(x) + i, y + 1, C(cloth, 3))
     rim = ring & ~ellipse(c.h, c.w, mid, (top + lip) / 2 + 1, half - 3, (lip - top) / 2 - 1)   # plaited over, light where it faces up and left
     c.fill(rim, 'hide', np.where((xx // 3 + yy // 3) % 2 == 0, 4, 3) - (xx > mid + half * .55) + ((yy < top + 3) & (xx < mid)))
     c.fill((yy == lip + 1) & side, 'hide', 1)
@@ -132,7 +134,7 @@ def den_cask():
     c.fill(spill, 'moss', 3); c.fill(spill & ~move(spill, 0, -1), 'moss', 0); c.fill(spill & (np.abs((xx - yy * .6) % 9 - 4) < .7), 'moss', 2); c.fill(spill & (xx > mx + 5), 'moss', 1)
     c.map(int(mx) - 14, y1 - 4, ['...34', '.3445', '34553', '1332.', '1....'], {q: C('ivory', int(q) - 1) for q in '12345'})
     c.map(int(mx) - 2, 3, ['.77.', '7887', '.77.'], {'7': C('gilt', 1), '8': C('gilt', 3)})
-    return stand(c, 3, 1, lies=[int(mx), y1 - 7])
+    return stand(c, 3, 1, lies=[int(mx), y1 - 7], takes=22)                   # nobody wider than 22 px a side gets in
 
 
 def perch_oak():
@@ -232,9 +234,9 @@ def rug_best():
     c.fill(body, 'wine', 2)
     for d, ramp, t in ((0, 'wine', 0), (1, 'gilt', 1), (2, 'wine', 1), (3, 'wine', 1), (4, 'wine', 1), (5, 'wine', 1), (6, 'wine', 1), (7, 'gilt', 1), (8, 'wine', 0)):
         c.fill(body & (e == d), ramp, t)
-    for x in range(x0 + 11, x1 - 8, 12):                                      # in the border, a print and a bud by turns
+    for x in range(x0 + 11, x1 - 8, 12):                                      # in the border, a lozenge and a bud by turns
         for y in (y0 + 3, y1 - 5):
-            c.map(x, y, ['g.g', '...', 'ggg'] if (x // 12) % 2 else ['.g.', 'gGg', '.g.'], {'g': C('gilt', 1), 'G': C('gilt', 3)})
+            c.map(x, y, ['.g.', 'g.g', '.g.'] if (x // 12) % 2 else ['.g.', 'gGg', '.g.'], {'g': C('gilt', 1), 'G': C('gilt', 3)})
     for y in range(y0 + 13, y1 - 10, 11):
         for x in (x0 + 3, x1 - 5):
             c.map(x, y, ['.g.', 'gGg', '.g.'], {'g': C('gilt', 1), 'G': C('gilt', 3)})
@@ -257,13 +259,11 @@ def rug_best():
     c.fill(move(pad, 1, 3) & ~pad, 'wine', 0)
     c.fill(pad, 'amber', 3); c.fill(pad & ((xx - cx) / 29 + (yy - cy) / 14 < -.5), 'amber', 4); c.fill(pad & ((xx - cx) / 29 + (yy - cy) / 14 > .7), 'amber', 2)
     c.fill(pad & ~move(pad, 1, 1), 'amber', 5); c.fill(pad & ~move(pad, -1, -1), 'amber', 1)
-    dent = ellipse(c.h, c.w, cx + 1, cy + 2, 18, 7)                           # and the hollow of whoever took it
-    c.fill(dent & ~move(dent, 1, 1), 'amber', 1); c.fill(dent & move(dent, 1, 1), 'amber', 2); c.fill(dent & ~move(dent, -1, -1), 'amber', 4)
-    for x in (-17, 0, 17):
-        for y in (-7, 11):
-            c.dot(cx + x, cy + y, C('amber', 1)); c.dot(cx + x - 1, cy + y - 1, C('amber', 5))
+    soft = move(pad, 2, 2) & move(pad, -2, -2)                                # quilted in lozenges, a knot where the threads cross
+    one, two = (xx - int(cx) + 2 * (yy - int(cy))) % 16, (xx - int(cx) - 2 * (yy - int(cy))) % 16
+    c.shade(soft & ((one < 2) | (two < 2)), 1); c.fill(soft & (one < 2) & (two < 2), 'amber', 5)
     for a, b in ((-30, -14), (30, -14), (-30, 15), (30, 15)):
-        c.map(int(cx + a) - 1, int(cy + b) - 1, ['.R.', 'RrR', 'rrq', 'r.q'], {'R': C('wine', 4), 'r': C('wine', 3), 'q': C('wine', 1)})
+        c.map(int(cx + a) - 1, int(cy + b) - 1, ['.R.', 'RrR', 'rrq', 'r.q'], {'R': C('amber', 5), 'r': C('amber', 3), 'q': C('amber', 1)})
     return c, {'foot': [c.w // 2, c.h - 1], 'cells': [7, 4], 'flat': True, 'lies': [int(cx) + 1, int(cy) + 9]}
 
 
@@ -330,10 +330,11 @@ def slab_warm():
         top = ((np.abs(xx - cx) / 32.5) ** 6 + (np.abs(yy - (y1 - 13)) / 8.6) ** 4) < 1
         edge = move(top, 0, 3) & ~top
         c.fill(edge, S, 1); c.fill(edge & (yy == y1 - 2), S, 0); c.fill(top, S, 3); c.fill(top & ~move(top, 1, 1), S, 5); c.fill(top & ~move(top, -1, -1), S, 2)
-        burn = np.hypot((xx - cx - 2) / 23, (yy - (y1 - 12)) / 6) + (noise(c.h, c.w, 6, 12) - .5) * .5
-        c.fill(top & (burn < 1), 'soot', 3); c.fill(top & (burn < .72), 'soot', 1); c.fill(top & (burn < .4), 'soot', 0)
-        for x, y in ((cx - 9, y1 - 14), (cx - 8, y1 - 13), (cx + 12, y1 - 11), (cx + 13, y1 - 11), (cx + 3, y1 - 15)):     # it still holds a little of it
-            c.dot(x, y, C('ember', 2 + (f + x) % 3)); c.glow[y, x] = C('ember', 2 + (f + x) % 3)
+        burn = np.hypot((xx - cx - 2) / 25, (yy - (y1 - 12)) / 6.5) + (noise(c.h, c.w, 6, 12) - .5) * .3
+        c.fill(top & (burn < 1), 'soot', 3); c.fill(top & (burn < .85) & (noise(c.h, c.w, 5, 3) > .62), 'soot', 2)
+        for i in range(17):                                                   # and split by it: the crack still holds a little
+            x, y = cx - 14 + i, y1 - 9 - (i * 2 // 5) - (i % 5 == 2)
+            c.dot(x, y + 1, C('soot', 1)); c.dot(x, y, C('ember', 1 + (f + i) % 3)); c.glow[y, x] = C('ember', 1 + (f + i) % 3)
         for x0, n in ((cx - 27, 6), (cx + 20, 5)):                            # a crack each side
             for i in range(n):
                 nudge(c, x0 + i, y1 - 15 + i // 2, -2)

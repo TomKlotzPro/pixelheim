@@ -50,6 +50,9 @@ func test_every_kind_has_its_own_place() -> void:
 		spots.append(place["at"])
 	for row: Dictionary in Pets.data()["kinds"]:
 		assert_true(PetHome.PLACES.has(row["id"]), "%s, in the game, has one" % row["id"])
+	var before := PetHome.lies("fox", 35.0)
+	assert_gt(before["at"].y, PetHome.lies("fox")["at"].y, "a fox too big for the cask lies before it")
+	assert_eq([PetHome.floor_under(map, before["at"]), before["on"]], [before["at"], before["at"].y], "on open floor, on its own line")
 
 
 func test_who_is_at_home() -> void:

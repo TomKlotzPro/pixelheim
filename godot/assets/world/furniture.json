@@ -42,7 +42,7 @@
   "crown": {"at": [881, 382, 17, 11], "frames": 1, "foot": [8, 10], "cells": [1, 1]},
   "cushion": {"at": [859, 382, 22, 12], "frames": 1, "foot": [11, 11], "cells": [1, 1]},
   "dais": {"at": [722, 0, 114, 66], "frames": 1, "foot": [57, 65], "cells": [7, 4], "flat": true},
-  "den_cask": {"at": [524, 162, 54, 50], "frames": 1, "foot": [27, 49], "cells": [3, 1], "lies": [26, 40]},
+  "den_cask": {"at": [524, 162, 54, 50], "frames": 1, "foot": [27, 49], "cells": [3, 1], "lies": [26, 40], "takes": 22},
   "desk": {"at": [480, 348, 38, 30], "frames": 1, "foot": [19, 29], "cells": [2, 1], "flame": [30, 8]},
   "desk_counting": {"at": [394, 272, 22, 38], "frames": 1, "foot": [11, 37], "cells": [1, 2], "flame": [14, 8]},
   "desk_orders": {"at": [106, 222, 54, 46], "frames": 1, "foot": [27, 45], "cells": [3, 2], "flame": [44, 18]},
