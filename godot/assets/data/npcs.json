@@ -758,7 +758,7 @@
       "id": "town_dog",
       "mapId": "town",
       "x": 43,
-      "y": 31,
+      "y": 34,
       "sprite": "dog",
       "name": "The dog",
       "wander": true,

@@ -20,10 +20,10 @@ class_name MarketDay
 ## stands beside it, and who (town.json's `market.keepers`).
 const STALLS := [
 	{"art": "stall_fish_2", "cell": Vector2i(35, 27), "keeper": Vector2i(34, 27), "who": "market_brenna", "age": 1},
-	{"art": "stall_cloth_2", "cell": Vector2i(43, 26), "keeper": Vector2i(45, 26), "who": "market_tove", "age": 1},
-	{"art": "stall_bread_2", "cell": Vector2i(46, 26), "keeper": Vector2i(48, 26), "who": "market_odette", "age": 2},
-	{"art": "stall_empty", "cell": Vector2i(20, 28), "keeper": Vector2i(22, 28), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens_2", "cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "who": "market_sabra", "age": 4},
+	{"art": "stall_cloth_2", "cell": Vector2i(43, 28), "keeper": Vector2i(45, 28), "who": "market_tove", "age": 1},
+	{"art": "stall_bread_2", "cell": Vector2i(43, 32), "keeper": Vector2i(45, 32), "who": "market_odette", "age": 2},
+	{"art": "stall_empty", "cell": Vector2i(28, 32), "keeper": Vector2i(30, 32), "who": "market_ferrol", "age": 3},
+	{"art": "stall_greens_2", "cell": Vector2i(24, 32), "keeper": Vector2i(26, 32), "who": "market_sabra", "age": 4},
 ]
 ## Where the crown's other places set up once they have joined (Realm), two of
 ## them a market, each in its turn: on the verge of the lane south, that the
@@ -31,8 +31,8 @@ const STALLS := [
 ## `market.guests`; they have a line for the hero and no counter, for a price
 ## there would send whoever wants a reed to a stall that isn't up yet.
 const GUESTS := [
-	{"cell": Vector2i(24, 32), "keeper": Vector2i(26, 32)},
-	{"cell": Vector2i(28, 32), "keeper": Vector2i(30, 32)},
+	{"cell": Vector2i(24, 28), "keeper": Vector2i(26, 28)},
+	{"cell": Vector2i(20, 28), "keeper": Vector2i(22, 28)},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots

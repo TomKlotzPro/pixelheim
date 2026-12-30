@@ -95,7 +95,7 @@ func test_the_traffic_wears_the_busiest_streets_by_age() -> void:
 ## the feet left on it, and no stone.
 func test_the_square_is_one_painted_floor() -> void:
 	var grid := _town()
-	var square := Rect2i(32, 20, 17, 9)
+	var square := Rect2i(31, 20, 19, 13)
 	for tier in range(Town.MAX_TIER + 1):
 		var floor_: Dictionary = Streets.floor_of("town", tier)
 		assert_eq(floor_["rect"], square, "age %d: the square's cells are its own" % tier)
@@ -110,7 +110,7 @@ func test_the_square_is_one_painted_floor() -> void:
 		assert_true(over.encloses(square.grow(1)), "age %d: it runs out past the square" % tier)
 		# The avenue, the west lane and the two streets down to it: its flags
 		# run into each from the Town (the Village only rings its well site).
-		for mouth: Rect2i in [Rect2i(39, 29, 3, 1), Rect2i(31, 26, 1, 2), Rect2i(31, 19, 3, 1), Rect2i(47, 19, 3, 1)]:
+		for mouth: Rect2i in [Rect2i(39, 32, 3, 1), Rect2i(31, 26, 1, 2), Rect2i(31, 19, 3, 1), Rect2i(47, 19, 3, 1)]:
 			assert_eq(paved.has(mouth.get_center()), tier >= 2, "age %d: a way meets it at %s" % [tier, mouth])
 			var stones := picture.get_region(Rect2i((mouth.position - over.position) * 16, mouth.size * 16))
 			assert_true(tier < 3 or stones.get_used_rect().has_area(), "age %d: its flags run into the way at %s" % [tier, mouth])

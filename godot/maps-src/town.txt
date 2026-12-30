@@ -5,7 +5,10 @@
 # shrine stands in a grove under the cliffs (north-west), the forge on Forge
 # Lane runs east to the bridge and the farms and orchard across the river,
 # Vex brews by her herb garden, the homes keep to Hearth Lane (south-west),
-# and the green below the square runs down past the old well to the river.
+# and the square runs from the hall's foot down past the old well to the south
+# street: nineteen cells by thirteen, the fountain in its upper half, the market
+# below it. (It was seventeen by nine, a green between it and the street: the
+# stalls stood on one another. Tom, 2026-12-30: "un peu à l'étroit".)
 # Every building faces south, its door on its bottom row. (A fishing dock
 # ran out from the green, two planks into a river four wide, and read as a
 # bridge left half built, from the green and from the Reach: PIX-287.)
@@ -79,19 +82,19 @@ map
 .#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSSc.....~~~~.....=+++++#.
 .#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSsSDSSSSSb.....~~~~.....=+....#.
 .#^.........++++++.TTpTDTTTT...===lSSSSSDSSSSSl====================HHHH======+....#.
-.#^................=========....=================.=================HHHH======++.++#.
-.#..RRRRRR.RRRRRRRRR............=================..................~~~~.=========b#.
-.#..RRRRRR.RRRRRRRRR..MMMMMM....=================..................~~~~.=========c#.
-.#..RRRRRR.RRRRRRRRR..MMMMMM....=================......FF....FF....~~~~.++++=+++++#.
-.#..RRRRRR.RRRRRRRRR..MMMMMM....=================......FFF....F....~~~~.."""""""".#.
-.#..RRdRRR.RRRRdRRRR..MMdMMM....=================........*FF*......~~~~.."""""""".#.
-.#..=============================================.........FFF......~~~~.."""""""".#.
-.#..=============================================.......*....*.....~~~~.."""""""".#.
-.#..............................=================.....FF...........~~~~.."""""""".#.
-.#....................FFFFFFF..l.......===.......l.................~~~~~."""""""".#.
-.#....................FF***FF..........===..*.....................~~~~~~+++++++++.#.
-.#....................FF***FF..*..w....===...*....................~~~~~~..........#.
-.#....................FFF*FFF...*......===.....*..................~~~~~FFFFFFFFFFF#.
+.#^................=========...====================================HHHH======++.++#.
+.#..RRRRRR.RRRRRRRRR...........===================.................~~~~.=========b#.
+.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.................~~~~.=========c#.
+.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.....FF....FF....~~~~.++++=+++++#.
+.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.....FFF....F....~~~~.."""""""".#.
+.#..RRdRRR.RRRRdRRRR..MMdMMM...===================.......*FF*......~~~~.."""""""".#.
+.#..==============================================........FFF......~~~~.."""""""".#.
+.#..==============================================......*....*.....~~~~.."""""""".#.
+.#..............................==================....FF...........~~~~.."""""""".#.
+.#....................FFFFFFF..l==..=============l.................~~~~~."""""""".#.
+.#....................FF***FF...==..==============................~~~~~~+++++++++.#.
+.#....................FF***FF..*==w.==============................~~~~~~..........#.
+.#....................FFF*FFF...==================................~~~~~FFFFFFFFFFF#.
 .#....========================================================..~~~~~~~FFFFFFFFFFF#.
 .#....========================================================..~~~~~~~FFFFFFFFFFF#.
 .#..............................................................~~~~~~~FFFFFFFFFFF#.

@@ -80,7 +80,7 @@ func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void:
 	var map := _town(Town.MAX_TIER, false, false)
 	# Its flags, the lane before the oak and the mouth of the one east.
-	var square := Rect2i(26, 19, 25, 10)
+	var square := Rect2i(26, 19, 25, 14)
 	var fountain: Array = MapProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and square.has_point(prop["cell"]))
 	assert_eq(fountain.size(), 1, "the fountain found")
 	fountain = fountain[0]["covers"]
@@ -117,7 +117,7 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 ## top corners, across the mouths of the two streets down to it from Upper
 ## Street, their peaks in the streets.
 func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> void:
-	var square := Rect2i(32, 20, 17, 9)
+	var square := Rect2i(31, 20, 19, 13)
 	var spots: Array[Vector2i] = []
 	for group: Array in SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/town.json"))["gathering"]["groups"]:
 		for spot: Array in group:
@@ -154,7 +154,7 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 ## town's ways at every age (PIX-657: the handcart lay across the City's
 ## street down the square's west side, and the hero stopped at it).
 func test_the_markets_goods_keep_off_its_ways() -> void:
-	var square := Rect2i(32, 20, 17, 9)
+	var square := Rect2i(31, 20, 19, 13)
 	for age in range(1, Town.MAX_TIER + 1):
 		var bare: MapData = TownYards._town(age)["map"]
 		var paved := Streets.plan("town", bare.grid, age)
