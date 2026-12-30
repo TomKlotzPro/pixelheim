@@ -19,7 +19,7 @@ static func says(piece: String) -> String:
 		"statue_tam": return Text.t("Tam. He cooked for five, all the way up. Somebody still leaves him pepper.")
 		"statue_oskar": return Text.t("Oskar. He carried the most and complained the loudest. The pigeon came later.")
 		"statue_liane": return Text.t("Liane. She did the sums and wrote everything down, this line included.")
-		"statue_morvax": return Text.t("Morvax. He paid for all five, and asked for two more inches.")
+		"statue_morvax": return Text.t("Morvax. He paid for everything. His plinth is two inches taller, and nobody will say why.")
 		"statue_maren": return Text.t("Maren. She has asked twice for it to come down. Somebody knitted it a scarf instead.")
 		"plinth", "statue_fallen": return Text.t("Oskar, flat on his back in the grass. He'd complain, if it weren't so comfortable.")
 		"fountain_dry": return Text.t("Dry since the old kings. There's still a coin in it, so somebody is still waiting.")

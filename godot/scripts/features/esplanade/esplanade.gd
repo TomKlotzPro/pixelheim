@@ -16,11 +16,12 @@ const MAP := "town"
 ## The castle's middle column (Yards.CASTLE).
 const AXIS := 131
 ## [what stands in the west, what stands in the east, the west one's first
-## cell, the row its foot is on].
+## cell (a half: two lengths of a balustrade share a pier), the row its foot is
+## on].
 const PAIRS := [
-	["sentry_box", "sentry_box", 110, 19], ["bed_1", "bed_2", 117, 19], ["griffin_left", "griffin_right", 125, 19],
+	["sentry_box", "sentry_box", 110, 19], ["bed_1", "bed_2", 117, 19], ["griffin_left", "griffin_right", 125, 20],
 	["lamp", "lamp", 110, 23], ["statue_morvax", "statue_oskar", 114, 24], ["statue_tam", "statue_liane", 119, 24], ["brazier", "brazier", 124, 24],
-	["urn_1", "urn_2", 110, 30], ["balustrade", "balustrade_gap", 114, 30], ["balustrade", "balustrade", 117, 30], ["pole", "pole", 123, 30],
+	["urn_1", "urn_2", 110, 30], ["balustrade", "balustrade_gap", 114, 30], ["balustrade", "balustrade", 116.5, 30], ["pole", "pole", 123, 30],
 	["orange_1", "", 113, 34], ["yew_rounds", "yew_rounds", 117, 34], ["lamp", "lamp", 121, 34], ["bench", "bench", 125, 34],
 	["bed_2", "bed_1", 112, 38],
 ]
@@ -34,9 +35,11 @@ const OLD := [["fountain_dry", 128, 27], ["statue_liane", 142, 24], ["plinth", 1
 ## picture stands on.
 const GATE := Vector2i(82, 24)
 const GATE_OPENS := 2
-## Where its door hangs, swung out over the way's north side.
-const LEAF := Vector2i(81, 20)
+## From the gate's lantern down to the road it lights.
+const UNDER := Vector2(0, 36)
 const FPS := 7.0
+## How many rows before a thing are kept clear of trees and bushes.
+const CLEAR := 3
 const FOUNTAIN_REACH := 96.0
 const FIRE_REACH := 104.0
 const FIRE_ENERGY := 0.5
@@ -59,7 +62,7 @@ static func laid(all: bool) -> Array[Dictionary]:
 	for pair: Array in PAIRS if all else []:
 		out.append({"piece": pair[0], "x": float(pair[2]), "row": int(pair[3])})
 		if pair[1] != "":
-			out.append({"piece": pair[1], "x": float(2 * AXIS + 1 - int(pair[2]) - _cells(pair[1]).x), "row": int(pair[3])})
+			out.append({"piece": pair[1], "x": 2.0 * AXIS + 1.0 - float(pair[2]) - _cells(pair[1]).x, "row": int(pair[3])})
 	return out
 
 
@@ -107,9 +110,11 @@ func plan(view: MapView, slices: Slicer) -> void:
 	slices.add("plan_esplanade", func() -> void:
 		for one in laid(whole()):
 			for cell in blocks(one):
-				view.solid_scatter.erase(cell)
-				view.bare[cell] = true
-				view.data.covered[cell] = true)
+				view.data.covered[cell] = true
+				# And nothing grows before it.
+				for down in CLEAR + 1:
+					view.solid_scatter.erase(cell + Vector2i.DOWN * down)
+					view.bare[cell + Vector2i.DOWN * down] = true)
 
 
 func build(view: MapView, slices: Slicer) -> void:
@@ -118,10 +123,14 @@ func build(view: MapView, slices: Slicer) -> void:
 	var all := laid(whole())
 	slices.add_each("decor_esplanade", all.size(), func(i: int) -> void: _stand(view, all[i]))
 	slices.add("decor_east_gate", func() -> void:
-		var open := GameState.town_tier() >= GATE_OPENS
-		_raise(view, "gate_east" if open else "gate_east_boarded", Vector2(GATE.x * TILE + TILE / 2.0, (GATE.y + 1) * TILE))
-		if open:
-			_raise(view, "gate_leaf", Vector2(LEAF.x * TILE + TILE, LEAF.y * TILE + 4)))
+		var at_ := Vector2(GATE.x * TILE + TILE / 2.0, (GATE.y + 1) * TILE)
+		if GameState.town_tier() >= GATE_OPENS:
+			var lantern := _raise(view, "gate_east", at_).get_child(1)
+			_light(view, lantern, Lights.make(_flame("gate_east", at_) + UNDER, LightsLayer.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+		else:
+			_raise(view, "gate_east_boarded", at_)
+		for tower: int in [GATE.y, GATE.y - 5]:
+			cast(view, Vector2(GATE.x * TILE + TILE / 2.0, (tower + 1) * TILE), TILE * 1.5, TILE * 3.0))
 
 
 ## `piece` among the actors with its foot at `at`, moving if it has frames.
@@ -196,7 +205,7 @@ static func _light_lamp(view: MapView, root: Node2D, on_ground: Vector2) -> void
 	_light(view, halo, Lights.make(on_ground + Vector2(0, -4), LightsLayer.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
 
 
-## A brazier: ash by day, and a fire from dusk's end that nobody has to ask for.
+## A brazier: ash by day, a fire of an evening, lit with the village's windows.
 static func _light_fire(view: MapView, root: Node2D, on_ground: Vector2) -> void:
 	var fire: AnimatedSprite2D
 	for lit: bool in [false, true]:
@@ -204,8 +213,9 @@ static func _light_fire(view: MapView, root: Node2D, on_ground: Vector2) -> void
 		fire.frame = int(on_ground.x) % 6
 		fire.material = Lights.unshaded() if lit else see_through_material()
 		fire.visible = false
+		fire.set_meta("cell", Vector2i((on_ground + Vector2.UP) / TILE))
 		root.add_child(fire)
-		view.night_glows.append(fire)
+		view.hut_glows.append(fire)
 	_light(view, fire, Lights.make(on_ground + Vector2(0, -6), FIRE_REACH, Lights.FIRE, FIRE_ENERGY, true))
 
 

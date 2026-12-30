@@ -1,7 +1,6 @@
 """The Five of the story, in stone, before the castle (royal.py packs them): each modelled in clay (clay.py), then cut in the crown's stone.
 Tam with his ladle, Oskar behind his shield, Liane and the lantern, Morvax who paid, and Maren, who has asked for hers to come down."""
 from clay import FAR, Clay, Joint, Skin
-from things_village import moss, tuft
 from things_shapes import *
 
 FACES = np.pi / 2
@@ -113,7 +112,7 @@ dmlhhhllsmd
     return f.done()
 
 
-def oskar():
+def oskar(armed=True):
     """He complained all the way up, and stood at the front of it: legs apart, the shield on the ground before him, the pick on his shoulder."""
     f = Figure(turn=.2)
     f.robe(11, 25, (7, 8.8), deep=4)
@@ -121,10 +120,12 @@ def oskar():
     f.ball((0, 28.6, 0), (6.4, 8.6, 8.8), stone(1, group='mail'))
     f.limb(((0, 34, -7.8), (0, 35.2, 0), (0, 34, 7.8)), (4.3, 4.3, 4.3), stone(1, group='mail'))
     f.limb(((6, 22.4, 7), (7.8, 21.6, 0), (6, 22.4, -7)), (1.1, 1.3, 1.1), stone(1, (.3, .8)))
-    f.limb(((7, 22, 8.6), (-2, 48, 12.6)), (1, 1), HARD.like(group='haft'))
-    f.limb(((-2, 45, 5.4), (-2.4, 48.4, 12.4), (-2, 44.4, 19.6)), (.7, 1.9, .7), HARD.like(group='pick'))
+    if armed:
+        f.limb(((7, 22, 8.6), (-2, 48, 12.6)), (1, 1), HARD.like(group='haft'))
+        f.limb(((-2, 45, 5.4), (-2.4, 48.4, 12.4), (-2, 44.4, 19.6)), (.7, 1.9, .7), HARD.like(group='pick'))
     f.arm(1, (1.6, 26, 14), (7.4, 25.8, 9.2), (0, 34, 9), (3.8, 3.1, 2.4), fist=2.5)
-    f.ball((10.4, 13, -7.4), (2.4, 11.6, 9.8), stone(1, (-.5, 0, .5, .86), group='shield'), yaw=-.1)
+    if armed:
+        f.ball((10.4, 13, -7.4), (2.4, 11.6, 9.8), stone(1, (-.5, 0, .5, .86), group='shield'), yaw=-.1)
     f.arm(-1, (2, 26.6, -14), (9.4, 24, -8.6), (0, 34, -9), (3.8, 3.1, 2.4), fist=2.5)
     f.head("""
 ...lhhls...
@@ -142,6 +143,8 @@ hhhhhhlllsm
 ..slhsmd...
 ...sls.....""".split(), (1, 41.4, 0), (4.8, 5.4, 4.8), (5, 6))
     c = f.done()
+    if not armed:
+        return c
     x, y, _ = f.c.see((13, 13, -8.2))                       # what a siege did to its face: the rim, the boss, the dents
     yy, xx = np.mgrid[0:c.h, 0:c.w]
     d = np.hypot((xx - round(x)) / 9.6, (yy - round(y)) / 11.4)

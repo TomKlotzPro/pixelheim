@@ -4,7 +4,6 @@ import masonry as M
 from places_fort import coals, fire
 from places_walls import CLOTHS
 from things_crown import BORNE, GOLD
-from things_gardens import globe, leaves, spiral
 from things_village import *
 
 G, B, H = 'gilt', 'blackiron', 'pine'

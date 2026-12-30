@@ -2,7 +2,7 @@
 gate in the old east wall. royal.py packs them."""
 import masonry as M
 import places_walls as walls
-from clay import Clay, Joint, Skin
+from clay import Clay, Joint
 from royal_five import HARD, folds, stone
 from things_village import *
 
@@ -91,7 +91,7 @@ def fountain(frame, dry=False):
             if (frame + x) % 4:
                 c.dot(cx + x, y0 + y, C('gold', 3)); c.dot(cx + x + 1, y0 + y, C('gold', 4))
     # the stem of the middle basin, then the basin, then the same again, smaller
-    y1, y2 = b - 34, b - 51
+    y1, y2 = b - 33, b - 48
     for x in range(-7, 8):
         u = x / 7.
         for y in range(y1 + 6, y0 + 4):
@@ -245,40 +245,35 @@ SPAN, TALL = 48, 32                                           # the way under it
 
 
 def mouth(c, x0, wide, y0, left, boarded):
-    """One side of the gatehouse, leaning out as it goes down as the wall's own sides do, and the arch in it: seen from above, so aslant.
+    """One side of the arch, leaning out as it goes down as the wall's own sides do: seen from above, so aslant, and the road through it.
     `x0`: its column against the walk; `y0`: the canvas's row of its far end on the ground."""
-    mid, half, spring, crown, dim = SPAN / 2, 18, 13, 25, 0 if left else 1
+    mid, half, spring, crown, dim = SPAN / 2, 19, 12, 24, 0 if left else 1
     for i in range(wide):
         h, x = TALL * (1 - (i + .6) / wide), x0 - i if left else x0 + i
         for d in range(SPAN):
             y, u = int(round(y0 + d - h)), (d + .5 - mid) / half
             within = lambda more: abs(u) * half <= half + more and (h <= spring or (u * half / (half + more)) ** 2 + ((h - spring) / (crown + more - spring)) ** 2 <= 1)
             if within(0):
-                if boarded:                                   # upright boards, no two of an age, and two battens across
-                    n, k = d // 5, d % 5
-                    code = C('oak', (3, 2, 4, 2, 3, 3, 2, 4, 3, 2)[n % 10] - (k == 4) * 2 - dim + (k == 0))
-                    if 5 <= h < 8 or 16 <= h < 19:
-                        code = C('oak', (5 if h % 8 > 2 else 4) - dim)
-                else:                                         # the way in: its floor for a step or two, then the dark
-                    code = C(S, 2 - dim) if h < 2.5 else C(S, 1) if h < 5 else C(S, 0) if u < -.72 else INK
-            elif within(4):                                   # dressed stones round it
+                if not boarded:
+                    continue
+                n, k = d // 5, d % 5                          # upright boards, no two of an age, and two battens across
+                code = C('oak', (3, 2, 4, 2, 3, 3, 2, 4, 3, 2)[n % 10] - (k == 4) * 2 - dim + (k == 0))
+                if 5 <= h < 8 or 16 <= h < 19:
+                    code = C('oak', (5 if h % 8 > 2 else 4) - dim)
+            elif within(6):                                   # dressed stones round it
                 a = np.arctan2(h - spring, u * half) if h > spring else h / 6. + 9
-                code = C(S, 5 - dim - (int(a * 3.2) % 2)) if (a * 3.2) % 1 > .14 else C(S, 2 - dim)
+                code = C(S, 4 - dim) if (a * 1.6) % 1 > .12 else C(S, 2 - dim)
             else:                                             # the wall's own courses
                 row = int(h // 5)
                 code = C(S, (1 if h % 5 < 1 or (d + row * 5) % 11 == 0 else 3 + ((d + row * 5) // 11 + row) % 2) - dim)
-            if h > TALL - 3:
-                code = C(S, 5 - dim)
+            if h > crown + 2 and not (left or boarded):        # the arch's own thickness, away from the light
+                code = C(S, 1 if d % 7 else 0)
             c.dot(x, y, code)
-        if i == wide - 1:                                     # its foot, in the grass but for the way
-            for d in range(SPAN):
-                if abs(d + .5 - mid) > half:
-                    c.dot(x, int(round(y0 + d - h)), C('grass', 0) if d % 5 else INK)
 
 
 def gate_east(boarded=False):
-    """The arch in the old east wall, that nobody had a use for until there was something to walk to: the guard's walk goes on over the way, which
-    runs beneath from left to right, between a tower that kept its hat and one that gave its own for tiles. `boarded`: before anybody had time for it."""
+    """The way through the old east wall, that nobody had a use for until there was something to walk to: a slender arch over the road, for the
+    guard to cross by, between a tower that kept its hat and one that gave its own for tiles. `boarded`: before anybody had time for it."""
     c, yy, xx = canvas(84, 172)
     g, left = 164, 40                                         # g: the bottom of the second row of wall past the way; left: the wall's own column
     cx, far = left + 6, g - 32 - SPAN
@@ -290,15 +285,31 @@ def gate_east(boarded=False):
     turret(far + 1, 11, 47)
     walls.cone(c, cx, far - 72, far - 45, 16, 11, lean=1.5)
     c.rect(cx + 1, far - 76, cx + 1, far - 71, C(T, 3)); ball(c, cx + 1, far - 77, 1.4, 1.4, S, (4, 3, 1, 0))
-    walls.slit(c, cx - 9, far - 20, lit=not boarded)
-    mouth(c, left - 5, 4, far, True, boarded); mouth(c, left + 14, 11, far, False, boarded)
-    c.rect(left - 4, far + SPAN - TALL - 12, left + 13, far + SPAN + 8, C(S, 2))
-    for n in range(3):                                        # the walk goes on over it, as it does on the wall
-        cell = walls.rampart_down(5, (n + 1) % 4)
-        cell.c[:, :5] = cell.c[:, 23:] = -1; cell.glow[:] = -1
-        c.put(cell, left - 9, far + 16 * (n + 1) - 1 - 55 - (TALL - 26))
-    for n in range(2):                                        # and the wall past it, which the map leaves to this picture
-        c.put(walls.rampart_down(5, n), left - 9, far + SPAN + 16 * (n + 1) - 1 - 55)
+    walls.slit(c, cx - 1, far - 40, lit=not boarded)
+    if not boarded:                                           # inside, where the carts have rubbed
+        c.rect(cx - 9, far - 9, cx - 5, far - 9, C(S, 5)); c.rect(cx + 5, far - 8, cx + 9, far - 8, C(S, 3))
+    past = Cel(c.w, c.h)
+    for n in range(2):                                        # the wall past it, which the map leaves to this picture
+        past.put(walls.rampart_down(5, n), left - 9, far + SPAN + 16 * (n + 1) - 1 - 55)
+    past.c[:g - 44] = -1                                      # nothing of it over the road
+    c.put(past, 0, 0)
+    arch = Cel(c.w, c.h)
+    mouth(arch, cx - 5, 8, far, True, boarded); mouth(arch, cx + 5, 12, far, False, boarded)
+    for d in range(SPAN + 14):                                # the walk over it, one guard wide, a low kerb either side
+        y = far + d - TALL + 1
+        for x in range(cx - 4, cx + 5):
+            k = x - cx
+            t = (4, 5, 2, 4, 4, 4, 3, 5, 2)[k + 4] - (d % 6 == 5 and abs(k) < 3) - (d % 12 == 3 and abs(k) in (3, 4)) * 2
+            arch.dot(x, y, C(S, max(0, t)))
+    ink(arch)
+    for d in (4, 19, 34):                                     # its merlons, as the wall's, a size down
+        for x0, tones in ((cx - 7, (4, 3, 2)), (cx + 5, (4, 3, 1))):
+            y = far + d - TALL + 1
+            for i, t in enumerate(tones):
+                arch.rect(x0 + i, y - 6, x0 + i, y + 2, C('tile', t)); arch.rect(x0 + i, y + 3, x0 + i, y + 5, C(S, max(1, t - 1)))
+            arch.rect(x0, y - 7, x0 + 2, y - 7, INK); arch.rect(x0, y + 6, x0 + 2, y + 6, C(S, 0))
+            arch.rect(x0 - 1, y - 6, x0 - 1, y + 5, INK) if x0 < cx else arch.rect(x0 + 3, y - 6, x0 + 3, y + 5, INK)
+    c.put(arch, 0, 0)
     foot = g - 4
     top_ = foot - 40
     for part in (0, 1):                                       # the one that went bareheaded: its far teeth, its shaft and its floor, its near teeth
@@ -316,22 +327,10 @@ def gate_east(boarded=False):
     if boarded:
         M.leafy(c, [(left - 9, far + 42, 3, 12), (left - 8, far + 34, 2.6, 12), (left - 7, far + 26, 2.4, 10), (left + 25, far + 45, 3, 12), (left + 24, far + 38, 2.6, 10)], 21, (1, 2, 3, 4))
     else:
-        lantern(c, left - 13, far - 32)
-        c.rect(left - 10, far - 34, left - 6, far - 34, C('blackiron', 3)); c.rect(left - 10, far - 33, left - 10, far - 33, C('blackiron', 2))
+        lay(c, lantern, left + 21, far - 32)                  # on the side with no pigs under it
+        c.rect(left + 18, far - 34, left + 24, far - 34, C('blackiron', 3)); c.dot(left + 24, far - 33, C('blackiron', 2))
     ink(c)
-    return stand_(c, left + 7.5, g, *(() if boarded else [(left - 10, far - 26)]))
-
-
-def leaf():
-    """What is left of its door, swung out, its face to us: the other one burnt very well, that winter."""
-    c, yy, xx = canvas(36, 44)
-    planks_, x1, g = walls.planks, 27, 36
-    planks_(c, poly(c.h, c.w, [(x1 - 18, g - 21), (x1 - 9, g - 26), (x1, g - 27), (x1, g), (x1 - 18, g)]), x1 - 9, 5)
-    for y in (g - 17, g - 5):
-        walls.strap(c, x1 - 15, x1 - 2, y, False)
-    ink(c)
-    tuft(c, x1 - 19, g, 3); tuft(c, x1 - 8, g, 2)
-    return done(c, x1 + 1)
+    return stand_(c, left + 7.5, g, *(() if boarded else [(left + 24, far - 26)]))
 
 
 def stand_(c, x, g, flame=None):
@@ -344,7 +343,7 @@ def stand_(c, x, g, flame=None):
 def pieces():
     p = dict(fountain_great=(done([fountain(f) for f in range(4)], 65), [7, 2]), fountain_dry=(done(fountain(0, True), 65), [7, 2]),
              griffin_left=(griffin(True), [2, 1]), griffin_right=(griffin(False, True), [2, 1]),
-             gate_east=(gate_east(), [1, 5]), gate_east_boarded=(gate_east(True), [1, 5]), gate_leaf=(leaf(), [1, 1]))
+             gate_east=(gate_east(), [1, 5]), gate_east_boarded=(gate_east(True), [1, 5]))
     out = {name: (cel, dict(facts, cells=cells)) for name, ((cel, facts), cells) in p.items()}
     out['stair_great'] = stair()
     return out

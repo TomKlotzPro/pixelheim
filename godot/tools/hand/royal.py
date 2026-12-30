@@ -3,7 +3,6 @@ fountain, the stair and its griffins, the gate in the old east wall, and all tha
 
 python -B royal.py [folder]: draws them all again from nothing: royal.png, royal_lit.png, royal.json."""
 import sys
-import masonry as M
 import royal_five as five
 import royal_great as great
 import royal_park as park
@@ -110,7 +109,7 @@ def empty():
 
 def fallen():
     """Oskar, flat on his back since nobody remembers when. The grass has gone round him, out of respect."""
-    him = five.FIVE['oskar']()
+    him = five.oskar(armed=False)
     n = Cel(him.h, him.w)                                     # head to the left: turned over its corner, the light stays where it was
     n.c, n.glow = him.c.T.copy(), him.glow.T.copy()
     y0, y1, x0, x1 = *np.nonzero(n.a.any(1))[0][[0, -1]], *np.nonzero(n.a.any(0))[0][[0, -1]]
@@ -119,16 +118,16 @@ def fallen():
     g = 8 + y1 - y0
     aged(c, 9, g, 6)
     r = rng(5)
-    for x in range(c.w):                                      # sunk into it
+    for x in range(24, c.w):                                  # sunk into it, up to the beard
         col = np.nonzero(c.a[:, x])[0]
         if len(col):
             k = int(col.max()) - 1 - int(round(1.2 + np.sin(x / 3.1)))
             c.c[k:, x] = -1
-    for x in range(9, c.w - 8, 5):
+    for x in range(24, c.w - 8, 5):
         col = np.nonzero(c.a[:, x])[0]
         if len(col):
-            tuft(c, x - 1, int(col.max()) + 1, 2 + int(r.integers(0, 3)))
-    for x, y in ((14, 14), (40, 30), (52, 12)):               # daisies, where he can't reach
+            tuft(c, x - 1, int(col.max()) - 1, 2 + int(r.integers(0, 3)))
+    for x, y in ((6, 9), (46, 31), (54, 9)):                  # daisies, where he can't reach
         lay(c, lambda q: q.map(x, y, ['.a.', 'aba', '.a.'], {'a': C(P, 5), 'b': C('amber', 4)}), line=('grass', 1))
     return done(c, c.w // 2)
 
