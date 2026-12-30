@@ -170,8 +170,8 @@ func draw() -> void:
 
 static func stamp(on: CanvasItem, kind: String, which: int, at: Rect2) -> void:
 	var shape: Array = MapGround.STAMPS[kind]
-	# By the light the sheet is seen by, a little more of it: the lookout's is the moon's.
-	var light: Color = (on as MapPainting).night.lightened(0.35) if on is MapPainting else Color.WHITE
+	# By the light the sheet is seen by, a little more of it on the cloths: the lookout's is the moon's.
+	var light: Color = (on as MapPainting).night.lightened(0.0 if kind == "scroll" else 0.35) if on is MapPainting else Color.WHITE
 	on.draw_texture_rect_region(MapGround.SHEET, at, Rect2(which * (float(shape[1]) + 1.0), shape[0], shape[1], shape[2]), light)
 
 
