@@ -112,7 +112,11 @@ func _change_town() -> void:
 	kept.under = was.under
 	kept.stand = was.stand
 	kept.ground_tint = was.ground_tint
-	# Not taken down with it (MapView.clear).
+	# Not taken down with it (MapView.clear, Arrival._leave): the ruin's walls
+	# and hearth stand till it gives way.
+	for node in get_tree().get_nodes_in_group("decor"):
+		if kept.stand.is_ancestor_of(node) or kept.under.is_ancestor_of(node):
+			node.remove_from_group("decor")
 	was.under = null
 	was.stand = null
 	world.arrival.finish_ahead()

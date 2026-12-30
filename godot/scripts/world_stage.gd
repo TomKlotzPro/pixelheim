@@ -524,6 +524,9 @@ func play_reveals(redraws := false) -> void:
 	var flags := HarnessFlags.given()
 	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
+		# No tour to change the town: it is drawn again all the same.
+		if redraws:
+			world.arrival.draw_grown()
 		return
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world

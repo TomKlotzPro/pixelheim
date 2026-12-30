@@ -381,6 +381,10 @@ func _give_way() -> void:
 	var melt := create_tween()
 	_tweens.append(melt)
 	melt.tween_method(dissolve, 0.0, 1.0, GIVE_SECONDS)
+	if left != null:
+		# Its smoke with it, which doesn't melt.
+		melt.tween_callback(left.under.hide)
+		melt.tween_callback(left.stand.hide)
 	# Untyped: some of it went with the folk of the old town (Arrival._leave).
 	for piece: Variant in _rubble:
 		if not is_instance_valid(piece):

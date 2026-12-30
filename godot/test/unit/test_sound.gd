@@ -1005,10 +1005,20 @@ class BoardWorld extends "res://test/bare_world.gd":
 class Grown extends Arrival:
 	var given := true
 	var asked := 0
+	var begun := 0
 
 	func draw_grown() -> bool:
 		asked += 1
 		return given
+
+	func begin_grown() -> void:
+		begun += 1
+
+
+## The hero free to have their own map drawn again round them.
+class Walks extends Crossing:
+	func walks_on() -> bool:
+		return true
 
 
 class Said extends Messages:
@@ -1044,6 +1054,12 @@ func test_the_town_after_the_board_is_drawn_again_with_no_dark() -> void:
 	grown.given = true
 	await stage.after_board()
 	assert_eq([grown.asked, GameState.reveals.size()], [2, 0], "told once it is drawn")
+	# A work paid for is begun for its tour to bring in; with no tour (a
+	# harness run's), it is drawn all the same.
+	world.crossing = autofree(Walks.new())
+	GameState.reveals.assign(["project:the_inn"])
+	await stage.after_board()
+	assert_eq([grown.begun, grown.asked, GameState.reveals.size()], [1, 3, 0], "no tour, and the work is there")
 	GameState.reveals.assign(kept)
 	var post: PostState = GameState.post
 	GameState.post = PostState.new()
@@ -1051,7 +1067,7 @@ func test_the_town_after_the_board_is_drawn_again_with_no_dark() -> void:
 	world.map.id = "saltmere"
 	await stage.after_post()
 	GameState.post = post
-	assert_eq(grown.asked, 3, "a hub grown by the post the same way")
+	assert_eq(grown.asked, 4, "a hub grown by the post the same way")
 	assert_eq([world.asked, world.drawn], [[], []], "and neither through a dark")
 
 
