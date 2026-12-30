@@ -108,8 +108,8 @@ fit-skills-l20 | --map town skills --level 20 overflow --lang fr | open=skills_s
 # Vex's first lines in French stood 26 px off it).
 fit-talk-large | --map town_hall large talk overflow --lang fr | open=dialogue_box overflow=0 | screen lang town story
 fit-talk-large-vex | --map town_alchemist large talk overflow --lang fr | open=dialogue_box overflow=0 | screen lang town story
-fit-hall-large | --map town_hall large talk --keys e,e,e,pgdn overflow --lang fr | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang town
-fit-hall-large-en | --map town_hall large talk --keys e,e,e,pgdn overflow --lang en | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang town
+fit-hall-large | --map town_hall --settlers iva,wren,mirelle large talk --keys e,e,e,pgdn overflow --lang fr | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang town
+fit-hall-large-en | --map town_hall --settlers iva,wren,mirelle large talk --keys e,e,e,pgdn overflow --lang en | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang town
 # A mage's Stats card holds its words whole under its numbers, with Large
 # reading text too, in either tongue (PIX-626's review: in its window they
 # paged it 72 px in French, 36 in English).
@@ -127,8 +127,8 @@ fit-shop-large | --map town_shop large shop overflow --lang fr | open=shop_scree
 # recipe's on its Craft tab, the journal's chosen quest, the Skills page's,
 # and every line of the counter's card: a piece's numbers under the hero at
 # the smithy, the price while it asks how many of a stack.
-pad-hall-large | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --lang fr | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed pad | screen lang town
-pad-hall-large-en | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --lang en | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed pad | screen lang town
+pad-hall-large | --map town_hall --settlers iva,wren,mirelle large talk --keys e,e,e,pad_pgdn overflow --lang fr | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed pad | screen lang town
+pad-hall-large-en | --map town_hall --settlers iva,wren,mirelle large talk --keys e,e,e,pad_pgdn overflow --lang en | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed pad | screen lang town
 fit-pack-large | --map town large inventory overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-large-en | --map town large inventory overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # The doll's numbers in the kit's look (PIX-626): a pack a good third past

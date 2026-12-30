@@ -1,34 +1,10 @@
 {
   "tiers": [
-    {"tier": 0, "name": "Ashes", "blurb": "What Fafnyr left: footings, cinders, and the people too stubborn to leave.", "perks": []},
-    {
-      "tier": 1,
-      "name": "Hamlet",
-      "blurb": "Rebuilt from the ashes, roof by stubborn roof. Now it can grow.",
-      "perks": [
-        "every door open again: the store, the forge, the brewery and the inn",
-        "Odo pays a tenth more, Hilda forges and Vex brews for a tenth less",
-        "a night at the inn leaves you rested for a while"
-      ]
-    },
-    {
-      "tier": 2,
-      "name": "Village",
-      "blurb": "Lamps on the street, stalls on the square, and a new face who chose to stay.",
-      "perks": ["market stalls and street lamps dress the square", "rent rises: every till fills a tenth faster"]
-    },
-    {
-      "tier": 3,
-      "name": "Town",
-      "blurb": "A fountain sings in the plaza. Builders raise new roofs. Word spreads.",
-      "perks": ["a fountain plaza and new houses", "the inn honours its patron: rest costs half"]
-    },
-    {
-      "tier": 4,
-      "name": "City",
-      "blurb": "Lamplit avenues, flowers on the square, full houses. Pixelheim, city of the Ashenreach.",
-      "perks": ["a lamplit avenue to the mountain gate and flowers around the square", "merchants pay 20% more for everything you sell"]
-    }
+    {"tier": 0, "name": "Ashes", "blurb": "Ashes, and people too stubborn to leave."},
+    {"tier": 1, "name": "Hamlet", "blurb": "A hamlet, roof by stubborn roof.", "brings": "every door open again"},
+    {"tier": 2, "name": "Village", "blurb": "A village, with lamps, stalls and a few new faces.", "brings": "lamps, stalls and a tenth more rent"},
+    {"tier": 3, "name": "Town", "blurb": "A town. The fountain sings, the builders sing louder.", "brings": "a fountain, and the inn at half price"},
+    {"tier": 4, "name": "City", "blurb": "A city, with full houses and flowers nobody asked for.", "brings": "flowers, and 20% more for all you sell"}
   ],
   "standings": {
     "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `name` is said mid-sentence, on the Stats page.",
@@ -129,8 +105,8 @@
         {"rect": [73, 5, 78, 9], "roof": "roof_thatch", "door": [76, 9], "about": "the farmhouse at the head of the east field's lane, in the orchard"}
       ],
       "requires": [
-        {"kind": "relics", "count": 2, "line": "Hope comes home - bring two of the relics back to Pixelheim"},
-        {"kind": "settlers", "count": 1, "line": "Someone has chosen to live here - bring one settler home"}
+        {"kind": "relics", "count": 2, "short": "two relics", "line": "Hope comes home - bring two of the relics back to Pixelheim"},
+        {"kind": "settlers", "count": 1, "short": "a settler", "line": "Someone has chosen to live here - bring one settler home"}
       ],
       "opens": {
         "about": "PIX-253 step 5: the Village's beat, as the story brings it. Its keepsakes are Saltmere's and Blackiron's, and the gates take them in that order, so it opens with chapter 3: once someone the story brings home completes what it asks (Old Pell, with the ingot), the town's tour ends at the board with these words.",
@@ -202,7 +178,14 @@
           "about": "a gabled house on the east lawn, a verge between its back and Forge Lane (where the forge sends the hero out, facing south); its yard clears the two trees east of it that hid its woodpile and its roof's corner"
         }
       ],
-      "requires": [{"kind": "relics", "count": 4, "line": "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"}],
+      "requires": [
+        {
+          "kind": "relics",
+          "count": 4,
+          "short": "all four relics",
+          "line": "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
+        }
+      ],
       "opens": {
         "about": "PIX-253 step 7: the Town's beat, as the story brings it. Its four keepsakes come home in the gates' order, Liane's lantern last, so it opens with chapter 5: once Aske comes home with the lantern (or the Village is finished after him), the town's tour ends at the board with these words. The fountain still wants Fafnyr's scale (chapter 7), so the Town is finished then, as ever.",
         "line": "All four keepsakes home, and half the Reach in your streets: Pixelheim can grow into a Town.",
@@ -311,7 +294,7 @@
           "about": "a farmstead where the south-east woods meet the field"
         }
       ],
-      "requires": [{"kind": "freed", "line": "The dragon comes back - hold the square till dawn and set him free"}],
+      "requires": [{"kind": "freed", "short": "a dragon, free", "line": "The dragon comes back - hold the square till dawn and set him free"}],
       "opens": {
         "about": "PIX-253 step 10: the City is the age after the Night of Bells. It asks for the dragon freed (the collar's scene in the story ledger); once the Town is finished and it stands open, the town's tour ends at the board with these words.",
         "line": "The mountain is quiet, and the whole Reach has heard of Pixelheim: it can grow into a City.",

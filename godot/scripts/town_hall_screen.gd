@@ -56,27 +56,30 @@ func _finished() -> bool:
 	return not resting and rows[selected].get("done", false)
 
 
-## Where the village stands and what the age it builds asks, then who has come
-## to live here and what the hero owns: the page scrolls. What the chosen work
-## is stands on its card (PIX-488: seen whole before you pay for it).
+## Few words, so large ones.
+func _words_at() -> String:
+	return "says"
+
+
+## Read at a glance: what stands (the picture shows it), what is next and how
+## far along, what that brings and what it still waits for. Then what the hero
+## owns and who has come to live here: the page scrolls. What a work is and
+## gives stands on its card (PIX-488: seen whole before you pay for it), how
+## to get what is waited for in what E answers on it.
 func _info() -> String:
-	var now := Town.tier(GameState.town_tier())
-	var lines: Array[String] = [
-		Text.t("Pixelheim today: %s (age %d of %d)") % [now["name"], now["tier"], Town.MAX_TIER],
-		String(now["blurb"]),
-	]
+	var lines: Array[String] = [String(Town.tier(GameState.town_tier())["blurb"]), ""]
 	var building := Town.current_age(GameState.settlement)
 	if building == 0:
-		lines.append_array(["", Text.t("Every project is built. Pixelheim stands at its full height."), "",
-			Text.t("Commissions: costly works the town would build in your honour, each a lasting edge.")])
+		lines.append(Text.t("Everything is built. The rest is showing off, and it pays."))
 	else:
-		lines.append_array(["", Text.t("Building the %s") % Town.tier(building)["name"]])
+		var asked: Array = Town.age(building)["projects"]
+		var done := Town.done_projects(GameState.settlement)
+		lines.append(Text.t("Next: %s (%d/%d built)") % [Town.tier(building)["name"], asked.filter(func(entry: Dictionary) -> bool: return entry["id"] in done).size(), asked.size()])
+		lines.append(Text.t("Once built: %s.") % Town.tier(building)["brings"])
 		var blockers := Town.age_blockers(building, GameState.progression, GameState.settlement)
-		for need: Dictionary in Town.age(building)["requires"]:
-			lines.append("%s %s" % [Text.t("Needed:") if need["line"] in blockers else Text.t("Done:"), need["line"]])
-		# The perks are written as they read here, mid-sentence (PIX-540: lower-cased
-		# whole, the list said "odo pays", "hilda forges").
-		lines.append(Text.t("When it's done: %s.") % Text.listed(Town.tier(building)["perks"]))
+		var waits: Array = Town.age(building)["requires"].filter(func(need: Dictionary) -> bool: return need["line"] in blockers)
+		if not waits.is_empty():
+			lines.append(Text.t("Still missing: %s.") % Text.listed(waits.map(func(need: Dictionary) -> String: return need["short"])))
 	lines.append_array(_holdings())
 	lines.append_array(_townsfolk())
 	return "\n".join(lines)
