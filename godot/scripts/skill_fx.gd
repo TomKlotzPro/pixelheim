@@ -62,6 +62,10 @@ const SOWN := 14
 const SOWING := 0.45
 ## How much is left of a bolt from the sky with "Flashes" off.
 const DIMMED := 0.35
+## A ring opening round a hero (ring): its pieces.
+const RING_PIECES := 14
+## A ring opens from so far round the hero, who stands clear of it.
+const RING_FROM := 22.0
 ## The impact sits under the blow's flash, knockback and stop.
 const IMPACT_ALPHA := 0.8
 ## On the hero it is fainter still (PIX-497: with their own flash and blink
@@ -365,20 +369,33 @@ func _roll(look: Dictionary, from: Vector2, spots: Array, whole := 0.0) -> void:
 		_rows(strips[0], from, ahead, opens, far, spots)
 		return
 	for nth in pieces:
-		var strip := strips[nth % strips.size()]
 		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (pieces - (0 if whole > 0.0 else 1))))
-		var goes := 0.0
-		while goes < far and _open(from + along * (goes + 8.0)):
-			goes += 8.0
-		if goes < 16.0:
-			continue
-		var end := from + along * goes
-		var sprite := _take(strip, _frames(strip, true))
-		var frame := nth * 3 % sprite.sprite_frames.get_frame_count("default")
-		_flight(sprite, from + along * 8.0, null, end, goes / ROLL, look["land"], _on(null, strip))
-		sprite.rotation = 0.0
-		_turn(sprite, String(ItemIcons.spell(strip).get("way", "")), ahead)
-		sprite.frame = frame
+		_piece(nth, strips[nth % strips.size()], look["land"], from, along, far, ahead)
+
+
+## A wall opening all round `from`, `far` out: a dragon's great fire (Pet).
+func ring(strip: String, land: String, from: Vector2, far: float) -> void:
+	_note(strip)
+	if GameState.settings.reduce_motion:
+		return
+	for nth in RING_PIECES:
+		_piece(nth, strip, land, from, Vector2.from_angle(TAU * nth / RING_PIECES), far, Vector2.RIGHT, RING_FROM)
+
+
+## The `nth` piece of a wall, rolling `along` from `near` as far as the way is
+## open, for a blow that goes `ahead`.
+func _piece(nth: int, strip: String, land: String, from: Vector2, along: Vector2, far: float, ahead: Vector2, near := 8.0) -> void:
+	var goes := 0.0
+	while goes < far and _open(from + along * (goes + 8.0)):
+		goes += 8.0
+	if goes < near + 8.0:
+		return
+	var sprite := _take(strip, _frames(strip, true))
+	var frame := nth * 3 % sprite.sprite_frames.get_frame_count("default")
+	_flight(sprite, from + along * near, null, from + along * goes, goes / ROLL, land, _on(null, strip))
+	sprite.rotation = 0.0
+	_turn(sprite, String(ItemIcons.spell(strip).get("way", "")), ahead)
+	sprite.frame = frame
 
 
 ## Row after row of `strip` coming up as far as `far`, at the pace a wall

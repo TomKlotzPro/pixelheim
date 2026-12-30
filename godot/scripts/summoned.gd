@@ -286,7 +286,7 @@ func _raise(foe: Enemy, heavy: bool) -> void:
 
 ## A great one's shakes the ground: whoever stands near the foe it strikes has
 ## half of it.
-func _land(on: int) -> void:
+func _land(on: int, _counts := 1.0) -> void:
 	var foe := instance_from_id(on) as Enemy
 	var wide := float(row["wide"])
 	var was := dealt
@@ -323,7 +323,7 @@ func _knows(_trick: String) -> bool:
 	return false
 
 
-func _calls_out() -> void:
+func _say() -> void:
 	var voice := Sound.voice_for(String(row["voice"]), "attack", "whiff")
 	Sound.play(voice, true, 1.0, VOICE_DB)
 

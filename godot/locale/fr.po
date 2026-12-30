@@ -19025,6 +19025,10 @@ msgid "Biscuit"
 msgstr "Biscotte"
 
 #: assets/data/pets.json
+msgid "Breathe fire"
+msgstr "Cracher le feu"
+
+#: assets/data/pets.json
 msgid "Cat"
 msgstr "Chat"
 
@@ -19039,6 +19043,10 @@ msgstr "Marron"
 #: assets/data/pets.json
 msgid "Dog"
 msgstr "Chien"
+
+#: assets/data/pets.json
+msgid "Dragon fire"
+msgstr "Feu de dragon"
 
 #: assets/data/pets.json
 msgid "Dragonet"
@@ -19089,6 +19097,14 @@ msgid "Hold on"
 msgstr "Ne plus lâcher"
 
 #: assets/data/pets.json
+msgid "In a fight it stays in the air, where no blow reaches it."
+msgstr "Au combat, il reste en l'air, là où aucun coup ne l'atteint."
+
+#: assets/data/pets.json
+msgid "It glows by night, and under the ground."
+msgstr "Il luit la nuit, et sous la terre."
+
+#: assets/data/pets.json
 msgid "It strikes whatever you have just struck."
 msgstr "Il frappe ce que vous venez de frapper."
 
@@ -19097,12 +19113,24 @@ msgid "It turns towards the chests you walked past."
 msgstr "Il se tourne vers les coffres que vous n'avez pas ouverts."
 
 #: assets/data/pets.json
+msgid "Its fire goes through everybody in its way."
+msgstr "Son feu traverse tous ceux qui se trouvent devant."
+
+#: assets/data/pets.json
 msgid "Its first blow on a foe counts double."
 msgstr "Son premier coup sur un ennemi compte double."
 
 #: assets/data/pets.json
 msgid "Jet black"
 msgstr "Noir de jais"
+
+#: assets/data/pets.json
+msgid "Keep a light on"
+msgstr "Garder une veilleuse"
+
+#: assets/data/pets.json
+msgid "Keeps its distance, and breathes fire."
+msgstr "Garde ses distances, et crache le feu."
 
 #: assets/data/pets.json
 msgid "Kitten"
@@ -19127,6 +19155,10 @@ msgstr "De temps en temps, il trouve un butin de plus sur l'ennemi tombé."
 #: assets/data/pets.json
 msgid "Once a day, it lends you one."
 msgstr "Une fois par jour, il vous en prête une."
+
+#: assets/data/pets.json
+msgid "Once a fight, when three foes are about you, it puts a ring of fire round you."
+msgstr "Une fois par combat, quand trois ennemis vous cernent, il trace un cercle de feu autour de vous."
 
 #: assets/data/pets.json
 msgid "Pounce"
@@ -19157,6 +19189,10 @@ msgid "Smell out treasure"
 msgstr "Flairer les trésors"
 
 #: assets/data/pets.json
+msgid "Sneeze"
+msgstr "Éternuer"
+
+#: assets/data/pets.json
 msgid "Stand guard"
 msgstr "Faire rempart"
 
@@ -19167,6 +19203,10 @@ msgstr "Se met devant vous, et prend les coups."
 #: assets/data/pets.json
 msgid "Strikes fast and hard, and smells out treasure."
 msgstr "Frappe vite et fort, et flaire les trésors."
+
+#: assets/data/pets.json
+msgid "Take wing"
+msgstr "Prendre son envol"
 
 #: assets/data/pets.json
 msgid "The crown's dragon"
@@ -19183,6 +19223,10 @@ msgstr "Quand il aboie, qui vous serre de trop près est repoussé."
 #: assets/data/pets.json
 msgid "When you are badly hurt, it throws itself in front of you."
 msgstr "Quand vous êtes au plus mal, il se jette devant vous."
+
+#: assets/data/pets.json
+msgid "Whoever it breathes on goes on burning."
+msgstr "Ceux sur qui il souffle continuent de brûler."
 
 #: assets/data/pets.json
 msgid "Whoever it scratches goes on bleeding."

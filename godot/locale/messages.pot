@@ -19025,6 +19025,10 @@ msgid "Biscuit"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Breathe fire"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Cat"
 msgstr ""
 
@@ -19038,6 +19042,10 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Dog"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Dragon fire"
 msgstr ""
 
 #: assets/data/pets.json
@@ -19089,6 +19097,14 @@ msgid "Hold on"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "In a fight it stays in the air, where no blow reaches it."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "It glows by night, and under the ground."
+msgstr ""
+
+#: assets/data/pets.json
 msgid "It strikes whatever you have just struck."
 msgstr ""
 
@@ -19097,11 +19113,23 @@ msgid "It turns towards the chests you walked past."
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Its fire goes through everybody in its way."
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Its first blow on a foe counts double."
 msgstr ""
 
 #: assets/data/pets.json
 msgid "Jet black"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Keep a light on"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Keeps its distance, and breathes fire."
 msgstr ""
 
 #: assets/data/pets.json
@@ -19126,6 +19154,10 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Once a day, it lends you one."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Once a fight, when three foes are about you, it puts a ring of fire round you."
 msgstr ""
 
 #: assets/data/pets.json
@@ -19157,6 +19189,10 @@ msgid "Smell out treasure"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Sneeze"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Stand guard"
 msgstr ""
 
@@ -19166,6 +19202,10 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Strikes fast and hard, and smells out treasure."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Take wing"
 msgstr ""
 
 #: assets/data/pets.json
@@ -19182,6 +19222,10 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "When you are badly hurt, it throws itself in front of you."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Whoever it breathes on goes on burning."
 msgstr ""
 
 #: assets/data/pets.json
