@@ -21,8 +21,7 @@ func every_second(world: World) -> void:
 	var camp := Realm.waiting(GameState)
 	if not camp.is_empty() and camp["mapId"] == world.map.id and world.view != null and not world.player.dead and not Battles.of(camp["id"]).is_empty():
 		battle = RealmBattle.at(world, camp)
-		# Cleared lately, or the page shut in the middle of the fight: they wait
-		# for the company at home.
+		# Cleared lately or not, they are at home to it.
 		GameState.spoils.revive_pack(camp["spawn"])
 
 
