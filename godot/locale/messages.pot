@@ -7649,6 +7649,10 @@ msgid "Slaying one makes you a Boss slayer: +10% damage for 10 minutes, counting
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Sleep a night in your castle, then walk out in the morning: the whole village is on the square with a crown. King or queen, you say which"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Sleep till morning: face a bed at the inn (for the night's coin) or your own bed at home and press E; the screen goes dark and you wake at dawn, restored. Walking into the inn no longer takes a bed by itself"
 msgstr ""
 
@@ -8417,6 +8421,10 @@ msgid "The Courier's Hill"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Crowning"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Deep Hunt"
 msgstr ""
 
@@ -8993,6 +9001,10 @@ msgid "The craft stations finally introduce themselves: an anvil hangs over the 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The crown is yours to wear, on the map, in the book and in the corner of the screen: a spoon, a button, a bell and a bit of glass, and as good as the best helmet"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cutscenes' title cards and captions speak French, the doors keep their signs in French once you own a house, and switching language mid-game renames the Deep Hunt and the journal's leads at once"
 msgstr ""
 
@@ -9537,6 +9549,10 @@ msgid "The places you carry post to grow in three steps as their road fills, eac
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The plate at your door says what you live in: a hut, a cottage, a manor or a castle"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The playtest's lessons, and its shop, ledger and workbench presets fixed"
 msgstr ""
 
@@ -10046,6 +10062,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Those who made it have a word to say about it, and the post carries the news to the other towns. The courier delivers it, naturally"
 msgstr ""
 
 #: assets/data/changelog.json

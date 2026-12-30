@@ -7649,6 +7649,10 @@ msgid "Slaying one makes you a Boss slayer: +10% damage for 10 minutes, counting
 msgstr "En abattre un fait de vous un Tueur de boss : +10 % de dégâts pendant 10 minutes, décomptés en haut à gauche"
 
 #: assets/data/changelog.json
+msgid "Sleep a night in your castle, then walk out in the morning: the whole village is on the square with a crown. King or queen, you say which"
+msgstr "Dormez une nuit dans votre château, puis sortez au matin : tout le village vous attend sur la place avec une couronne. Roi ou reine, c'est vous qui dites"
+
+#: assets/data/changelog.json
 msgid "Sleep till morning: face a bed at the inn (for the night's coin) or your own bed at home and press E; the screen goes dark and you wake at dawn, restored. Walking into the inn no longer takes a bed by itself"
 msgstr "Dormir jusqu'au matin : face à un lit de l'auberge (contre le prix de la nuit) ou à votre propre lit, appuyez sur E ; l'écran s'assombrit et vous vous réveillez à l'aube, en pleine forme. Entrer à l'auberge ne prend plus un lit tout seul"
 
@@ -8417,6 +8421,10 @@ msgid "The Courier's Hill"
 msgstr "La colline du courrier"
 
 #: assets/data/changelog.json
+msgid "The Crowning"
+msgstr "Le couronnement"
+
+#: assets/data/changelog.json
 msgid "The Deep Hunt"
 msgstr "La Traque des Profondeurs"
 
@@ -8993,6 +9001,10 @@ msgid "The craft stations finally introduce themselves: an anvil hangs over the 
 msgstr "Les ateliers se présentent enfin : une enclume pend au-dessus de la porte de la FORGE, un chaudron bouillonnant au-dessus de POTIONS"
 
 #: assets/data/changelog.json
+msgid "The crown is yours to wear, on the map, in the book and in the corner of the screen: a spoon, a button, a bell and a bit of glass, and as good as the best helmet"
+msgstr "La couronne se porte pour de bon, sur la carte, dans le livre et dans le coin de l'écran : une cuillère, un bouton, un grelot et un bout de verre, et elle protège comme le meilleur casque"
+
+#: assets/data/changelog.json
 msgid "The cutscenes' title cards and captions speak French, the doors keep their signs in French once you own a house, and switching language mid-game renames the Deep Hunt and the journal's leads at once"
 msgstr "Les cartons et les légendes des cinématiques parlent français, les portes gardent leurs enseignes en français une fois la maison achetée, et changer de langue en cours de partie renomme aussitôt la Traque des Profondeurs et les pistes du journal"
 
@@ -9537,6 +9549,10 @@ msgid "The places you carry post to grow in three steps as their road fills, eac
 msgstr "Les lieux où vous portez le courrier grandissent en trois étapes à mesure que leur route se remplit, chacune montrée par une petite visite : le phare de Saltmere réparé, vitré de verre de mer, puis allumé ; un étal au camp des mineurs ; la tente de Mabel à Greyhold devenue un marché ; un refuge au feu allumé au camp de Gunnar"
 
 #: assets/data/changelog.json
+msgid "The plate at your door says what you live in: a hut, a cottage, a manor or a castle"
+msgstr "La pancarte à votre porte dit où vous habitez : cabane, maisonnette, manoir ou château"
+
+#: assets/data/changelog.json
 msgid "The playtest's lessons, and its shop, ledger and workbench presets fixed"
 msgstr "Les leçons du test de jeu, et ses préréglages de boutique, de registre et d'établi corrigés"
 
@@ -10047,6 +10063,10 @@ msgstr "Leurs rochers et leurs crêtes sont calcinés, avec des arbres morts au 
 #: assets/data/changelog.json
 msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
 msgstr "Trente pièces d'équipement ont reçu des calques ajustés à la main, taillés selon l'anatomie du héros - chaque épée, hache, arc, bâton, robe, heaume et bouclier, déclinés par palette"
+
+#: assets/data/changelog.json
+msgid "Those who made it have a word to say about it, and the post carries the news to the other towns. The courier delivers it, naturally"
+msgstr "Ceux qui l'ont faite ont leur mot à dire, et la poste porte la nouvelle aux autres villes. C'est le courrier qui livre, évidemment"
 
 #: assets/data/changelog.json
 msgid "Three Floors Down"
