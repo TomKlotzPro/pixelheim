@@ -8,6 +8,7 @@ backsteps | with motion: frames the hero stepped back on screen while walking fo
 casts | with skilled: the skills the hero cast in the fight
 craft | the hero's way with their weapon (PIX-693): the finishers (a bow's sure shots) and counter-blows landed and the rolls begun at the last instant: finishers:3,counters:1,slipped:1
 drunk | with --potions, or once the hero has drunk mid-play: how many drinks, then the dock's potion as it reads, its key and how many are left: 1 dock H 2 (PIX-694)
+quick | with --potions: the three quick slots as their pockets read, each its key, how many are left and the item in it: H 3 potion_hp, G 1 potion_mp, N
 feet | after --walk by water the hero can't walk on (a river, a pool, the sea): dry while the body that stops them, their feet, lies on none of its cells, else wet; the banks are drawn inside those cells (PIX-467)
 hero | with --role or --level: the hero as built, role:level, health/mana, strength, intelligence, dexterity, endurance, skills learned and the weapon in hand: mage:10:91/140:3,28,4,12:skills12:arch_staff (PIX-379)
 jumps | with turning: the hero's drawn way changing more than an eighth of a turn at once, a snap round a corner (PIX-293)

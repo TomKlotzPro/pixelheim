@@ -10,6 +10,9 @@ extends RefCounted
 ## at a hero who hardly feels the second bite.
 const INVULNERABLE_SECONDS := 0.5
 const BLINK := 0.6
+## A drink's flash and its number, for health and for mana or energy.
+const MENDED := Color(0.5, 1.0, 0.6)
+const FILLED := Color(0.55, 0.78, 1.0)
 ## Out of a fight, a little energy comes back this often.
 const REST_TICK := 2.0
 
@@ -204,31 +207,37 @@ func heal() -> void:
 	hp = GameState.hero.hp
 
 
-## The heal key or the dock's potion pressed: the potion that fits the health
-## missing, or the word why not.
-func press_heal() -> void:
+## A quick slot's key or its pocket pressed (the heal key is the first's):
+## what it holds drunk, or the word why not.
+func press_quick(slot: int) -> void:
 	if hero.dead:
 		return
-	if GameState.upkeep.potions_left() == 0:
-		hero.refuse(Text.t("No potions left."), HudSlots.POTION)
-	elif GameState.hero.hp >= int(GameState.hero.stats["maxHp"]):
-		hero.refuse(Text.t("You're already at full health."), HudSlots.POTION)
-	elif not may_drink():
-		hero.not_ready(HudSlots.POTION)
+	var holds := GameState.upkeep.quick(slot)
+	var item := Catalog.item(holds["id"]) if holds["id"] != "" else {}
+	var why := HudSlots.bare_words(slot, holds["id"])
+	if int(holds["left"]) > 0:
+		# One that picks by itself looks at the bar it is for: at full health
+		# the heal key keeps the elixir, mana short or not.
+		why = GameState.upkeep.needless(item if holds["for"] == "" else {holds["for"]: 1}, hero.ailments.kinds())
+	if why != "":
+		hero.refuse(why, HudSlots.POTION - slot)
+	elif not may_drink(Upkeep.is_mending(item)):
+		hero.not_ready(HudSlots.POTION - slot)
 	else:
-		press_drink()
+		press_drink("", slot)
 
 
-## `item_id` drunk (the one that fits best, unnamed) as soon as the hero's
-## hands are free.
-func press_drink(item_id := "") -> void:
-	hero.press(can_drink, _drink.bind(item_id), Player.SKILL_KEPT_SECONDS, hero.not_ready.bind(HudSlots.POTION))
+## `item_id` drunk (what quick slot `slot` holds by then, unnamed) as soon as
+## the hero's hands are free.
+func press_drink(item_id := "", slot := 0) -> void:
+	var drinks: String = item_id if item_id != "" else GameState.upkeep.quick(slot)["id"]
+	hero.press(can_drink if Upkeep.is_mending(Catalog.item(drinks)) else can_sip, _drink.bind(item_id, slot), Player.SKILL_KEPT_SECONDS, hero.not_ready.bind(HudSlots.POTION - slot))
 
 
 ## Whether a drink asked for now would start, but for a swing or a roll to
 ## finish first.
-func may_drink() -> bool:
-	return hero.drinking == "" and not hero.ailments.is_stunned() and drink_wait() <= Player.SKILL_KEPT_SECONDS
+func may_drink(mending := true) -> bool:
+	return hero.drinking == "" and not hero.ailments.is_stunned() and (not mending or drink_wait() <= Player.SKILL_KEPT_SECONDS)
 
 
 ## How long till the next drink, in seconds: only a fight makes one wait.
@@ -237,18 +246,25 @@ func drink_wait() -> float:
 
 
 func can_drink() -> bool:
-	return hero.can_act() and not hero.attacking and hero.carrying == null and drink_wait() <= 0.0
+	return can_sip() and drink_wait() <= 0.0
+
+
+## The same for what mends nothing (mana, a cure): it waits for no turn, nor
+## takes one.
+func can_sip() -> bool:
+	return hero.can_act() and not hero.attacking and hero.carrying == null
 
 
 ## The flask raised: what it mends comes once it is down (tick_drink), so a
 ## hero who falls first has not spent it.
-func _drink(item_id := "") -> void:
-	hero.drinking = item_id if item_id != "" else GameState.upkeep.best_potion()
+func _drink(item_id := "", slot := 0) -> void:
+	hero.drinking = item_id if item_id != "" else String(GameState.upkeep.quick(slot)["id"])
 	if hero.drinking == "":
 		return
 	var rules := Bestiary.drink_rules()
 	_drink_left = float(rules["seconds"])
-	_drink_ready_at = GameClock.played() + float(rules["cooldown"])
+	if Upkeep.is_mending(Catalog.item(hero.drinking)):
+		_drink_ready_at = GameClock.played() + float(rules["cooldown"])
 	hero.world.messages.withdraw(hero.refused)
 	hero.refused = ""
 	Sound.play("item_use")
@@ -264,11 +280,18 @@ func tick_drink(delta: float) -> void:
 	var item_id := hero.drinking
 	hero.drinking = ""
 	var was := GameState.hero.hp
+	var had := GameState.hero.mp
 	# Kept if they were made whole meanwhile.
-	if not GameState.upkeep.use_item(item_id)["used"]:
+	var used := GameState.upkeep.use_item(item_id, hero.ailments.kinds())
+	if not used["used"]:
 		return
 	drunk += 1
-	if Catalog.item(item_id)["category"] == "potions":
+	hero.ailments.cure(used["cures"])
+	var item := Catalog.item(item_id)
+	if item["category"] == "potions" and Upkeep.is_mending(item):
 		hero.world.hud.hints.hint_learnt("heal")
-	hero.world.fx.skill_flash(hero.global_position, Color(0.5, 1.0, 0.6), true)
-	hero.world.fx.float_number(GameState.hero.hp - was, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
+	var mended := GameState.hero.hp - was
+	hero.world.fx.skill_flash(hero.global_position, MENDED if mended > 0 else FILLED, true)
+	for gained: Array in [[mended, MENDED], [GameState.hero.mp - had, FILLED]]:
+		if gained[0] > 0:
+			hero.world.fx.float_number(gained[0], hero.global_position + Player.OVER, gained[1], false, hero)

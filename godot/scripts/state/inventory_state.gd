@@ -14,6 +14,9 @@ var items := {}
 var gear: Array[Dictionary] = []
 ## equipped slot (weapon, body, ring1, ...) -> gear uid
 var equipped := {}
+## What the player put in each quick slot, "" for one that picks by itself
+## (Upkeep.quick).
+var quick: Array[String] = ["", "", ""]
 
 
 ## Unique within a save: millisecond clock + counter + entropy (gearUid).
@@ -173,6 +176,8 @@ static func from_dict(data: Dictionary) -> InventoryState:
 	pack.items = data["inventory"].duplicate()
 	pack.gear.assign(data["gear"].map(func(g: Dictionary) -> Dictionary: return g.duplicate()))
 	pack.equipped = data["equipped"].duplicate()
+	pack.quick.assign(data.get("quick", pack.quick))
+	pack.quick.resize(3)
 	# A deep piece from before PIX-218 carried the deep's bonus in the
 	# forge's: it moves out, once, so the forge can work on it again.
 	for piece: Dictionary in pack.gear:
@@ -187,6 +192,8 @@ func write_into(state: Dictionary) -> void:
 	state["inventory"] = items.duplicate()
 	state["gear"] = gear.map(func(g: Dictionary) -> Dictionary: return g.duplicate())
 	state["equipped"] = equipped.duplicate()
+	if quick != ["", "", ""]:
+		state["quick"] = quick.duplicate()
 
 
 func add_item(item_id: String, count := 1) -> void:

@@ -13,7 +13,9 @@ const BINDABLE := {
 	"move_right": ["Move right", KEY_D],
 	"attack": ["Attack", KEY_J],
 	"dodge": ["Dodge roll", KEY_SHIFT],
-	"heal": ["Drink a potion", KEY_H],
+	"heal": ["Potion 1", KEY_H],
+	"quick_2": ["Potion 2", KEY_G],
+	"quick_3": ["Potion 3", KEY_N],
 	"interact": ["Talk / interact", KEY_E],
 	"inventory": ["Pack", KEY_I],
 	"map": ["World map", KEY_M],
@@ -28,6 +30,8 @@ const ALTERNATES := {
 	"attack": [KEY_SPACE], "interact": [KEY_ENTER], "map": [KEY_TAB], "dodge": [KEY_L],
 	"drop": [KEY_X], "drop_all": [KEY_Z], "menu": [KEY_ESCAPE],
 }
+## The three quick slots' keys, in their order: the heal key is the first's.
+const QUICK: Array[String] = ["heal", "quick_2", "quick_3"]
 ## Skills by their place in the hero's list: the number row, fixed.
 const SKILL_KEYS := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6]
 ## InputMap's "any device" (Godot's InputMap::ALL_DEVICES).
@@ -38,11 +42,13 @@ const ALL_DEVICES := -1
 ## menu; the D-pad walks like the stick. The right stick's click drinks a
 ## potion (PIX-694): of the buttons left it is the one no hand has a use for
 ## yet (B only ever goes back, so one press too many out of a menu would
-## drink one), and it is hard to press by accident.
+## drink one), and it is hard to press by accident. The left stick's click,
+## the last one free, is the second quick slot's; the third is in the dock's
+## menu.
 const PAD_BUTTONS := {
 	"interact": JOY_BUTTON_A, "attack": JOY_BUTTON_X, "inventory": JOY_BUTTON_Y, "menu": JOY_BUTTON_START,
 	"dodge": JOY_BUTTON_RIGHT_SHOULDER, "skill_1": JOY_BUTTON_LEFT_SHOULDER, "dock_menu": JOY_BUTTON_BACK,
-	"heal": JOY_BUTTON_RIGHT_STICK,
+	"heal": JOY_BUTTON_RIGHT_STICK, "quick_2": JOY_BUTTON_LEFT_STICK,
 	"move_up": JOY_BUTTON_DPAD_UP, "move_down": JOY_BUTTON_DPAD_DOWN,
 	"move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT,
 }
@@ -51,7 +57,7 @@ const PAD_TRIGGERS := {"skill_2": JOY_AXIS_TRIGGER_LEFT, "skill_3": JOY_AXIS_TRI
 ## What a keycap reads for an action while the player plays by pad.
 const PAD_NAMES := {
 	"interact": "A", "attack": "X", "inventory": "Y", "menu": "Start", "dodge": "RB",
-	"heal": "R3", "skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back",
+	"heal": "R3", "quick_2": "L3", "quick_3": "Back", "skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back",
 	"move_up": "↑", "move_down": "↓", "move_left": "←", "move_right": "→",
 	"map": "Back", "journal": "Back", "stats": "Back", "skills": "Back", "codex": "Back",
 	"skill_4": "Back", "skill_5": "Back", "skill_6": "Back",
@@ -129,7 +135,7 @@ static func rebind(bindings: Dictionary, action: String, key: int) -> Dictionary
 ## [its key, the bindable actions that screen takes too]. A footer names
 ## one as "{key:sort}". Talk / interact bound to R took the pack's sort,
 ## which had no other key.
-const PACK_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "inventory"]
+const PACK_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "inventory", "heal", "quick_2", "quick_3"]
 const SKILLS_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "skills"]
 const SAVES_ACTIONS := ["move_up", "move_down", "interact"]
 const OWN := {
@@ -328,6 +334,13 @@ static func press(key: int) -> void:
 		event.keycode = learned.get(key, key)
 		event.pressed = down
 		Input.parse_input_event(event)
+
+
+## The key that puts a thing of the pack in quick slot `slot`, as `say` reads
+## it: the slot's own, or on a pad, where the third has none, the shoulder and
+## the triggers its first three skills are on.
+static func puts(slot: int) -> String:
+	return "{key:skill_%d}" % (slot + 1) if pad else "{key:%s}" % QUICK[slot]
 
 
 ## Rebuilds the InputMap from scratch: primaries, alternates, the pad.

@@ -113,6 +113,11 @@ func mends(item: Dictionary) -> int:
 	return roundi(hp_restore(item) * _potency())
 
 
+## The mana or energy it gives back now, as `mends`.
+func fills(item: Dictionary) -> int:
+	return roundi(int(item.get("restoreMp", 0)) * _potency())
+
+
 func _potency() -> float:
 	return 1.0 + owner.holdings.commission_buff("potion") + owner.household.home_buff("potion")
 
@@ -123,34 +128,99 @@ static func is_mending(item: Dictionary) -> bool:
 	return item.has("restoreHp") and not item.has("cures")
 
 
-## The health potions carried, by id: what the heal key drinks.
-func _heal_potions() -> Array:
+## Whether `item` is drunk or eaten at all.
+static func is_taken(item: Dictionary) -> bool:
+	return item.has("restoreHp") or item.has("restoreMp") or item.has("cures")
+
+
+## The potions carried that give `what` ("restoreHp", what the heal key
+## drinks, or "restoreMp"), by id. One for mana given a slot of its own is
+## left to it; the heal key passes over none.
+func _potions(what: String) -> Array:
 	return owner.pack.items.keys().filter(func(id: String) -> bool:
 		var item := Catalog.item(id)
-		return int(owner.pack.items[id]) > 0 and item.get("category", "") == "potions" and is_mending(item))
+		return int(owner.pack.items[id]) > 0 and item.get("category", "") == "potions" and item.has(what) and not item.has("cures") \
+			and (what == "restoreHp" or id not in owner.pack.quick))
 
 
-## How many the heal key can still drink.
-func potions_left() -> int:
-	return _heal_potions().reduce(func(sum: int, id: String) -> int: return sum + int(owner.pack.items[id]), 0)
+## How many of them there are: health potions, what the heal key can still
+## drink.
+func potions_left(what := "restoreHp") -> int:
+	return _potions(what).reduce(func(sum: int, id: String) -> int: return sum + int(owner.pack.items[id]), 0)
 
 
-## The potion that fits the health missing (PIX-694): the smallest that fills
-## it, else the largest; between two alike the one that refills itself (the
-## Everflask), then the cheaper. "" with none.
-func best_potion() -> String:
-	var missing := int(owner.hero.stats["maxHp"]) - owner.hero.hp
+## The potion that fits what is missing of the hero's health (PIX-694), or of
+## their mana: the smallest that fills it, else the largest; between two alike
+## the one that refills itself (the Everflask), then the cheaper. For mana, one
+## that mends too is kept for last. "" with none.
+func best_potion(what := "restoreHp") -> String:
+	var health := what == "restoreHp"
+	var missing := int(owner.hero.stats["maxHp"]) - owner.hero.hp if health else int(owner.hero.stats["maxMp"]) - owner.hero.mp
 	var best := ""
 	var rank: Array = []
-	for id: String in _heal_potions():
+	for id: String in _potions(what):
 		var item := Catalog.item(id)
-		var gives := mends(item)
-		var fills := gives >= missing
-		var its := [0 if fills else 1, gives if fills else -gives, 0 if item.has("emptiesTo") else 1, int(item["value"])]
+		var gives := mends(item) if health else fills(item)
+		var enough := gives >= missing
+		var its := [int(not health and item.has("restoreHp")), 0 if enough else 1, gives if enough else -gives, 0 if item.has("emptiesTo") else 1, int(item["value"])]
 		if best == "" or its < rank:
 			best = id
 			rank = its
 	return best
+
+
+# ---- the quick slots -------------------------------------------------------------------
+
+## What each quick slot drinks for until the player puts something in it
+## (InventoryState.quick): health, then mana or energy; the last is empty.
+const PICKS: Array[String] = ["restoreHp", "restoreMp", ""]
+
+
+## What quick slot `slot` holds: {"id", "left", "for"}. What the player put
+## there while there is some; else the potion that fits what the slot is "for"
+## (PICKS), of all that are left; else what they put there, none left. "id" is
+## "" when it is empty, "for" when it holds the player's own choice.
+func quick(slot: int) -> Dictionary:
+	var chosen := owner.pack.quick[slot]
+	var own := {"id": chosen, "left": int(owner.pack.items.get(chosen, 0)), "for": ""}
+	if own["left"] > 0 or PICKS[slot] == "":
+		return own
+	var best := best_potion(PICKS[slot])
+	return own if best == "" and chosen != "" else {"id": best, "left": potions_left(PICKS[slot]), "for": PICKS[slot]}
+
+
+## The quick slot `item_id` is in now, -1 for none: the player's choice before
+## what a slot picks.
+func quick_slot(item_id: String) -> int:
+	var put := owner.pack.quick.find(item_id)
+	return put if put >= 0 else range(PICKS.size()).map(func(slot: int) -> String: return quick(slot)["id"]).find(item_id)
+
+
+## Puts `item_id` in quick slot `slot`; what was there goes where this one
+## was, as on the skills' keys. Put again where it already is, it comes out
+## and the slot picks by itself: false then.
+func put_quick(item_id: String, slot: int) -> bool:
+	var quick := owner.pack.quick
+	var stays := quick[slot] != item_id
+	var was := quick.find(item_id)
+	if was >= 0:
+		quick[was] = quick[slot] if stays else ""
+	if stays:
+		quick[slot] = item_id
+	owner.pack_changed()
+	return stays
+
+
+## Why `item` would do nothing for the hero now, in words: what it fills is
+## full, and it cures nothing of theirs (`ailing`). "" when it would.
+func needless(item: Dictionary, ailing: Array) -> String:
+	var hurt: bool = item.has("restoreHp") and owner.hero.hp < int(owner.hero.stats["maxHp"])
+	var spent: bool = item.has("restoreMp") and owner.hero.mp < int(owner.hero.stats["maxMp"])
+	if hurt or spent or item.get("cures", "") in ailing:
+		return ""
+	if item.has("cures") or item.has("restoreHp") == item.has("restoreMp"):
+		return Text.t("You have no need of that right now.")
+	return Text.t("You're already at full health.") if item.has("restoreHp") else Text.t("Your %s is already full.") % Skills.resource_label(owner.hero.role_id)
 
 
 ## 60 + 3 per point of strength (worn grants included) + carry passives.
@@ -232,14 +302,10 @@ func drop_gear(uid: String) -> bool:
 ## a 25 g potion went for "Restored 0 HP"). Returns {used, text, cures}.
 func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 	var item := Catalog.item(item_id)
-	if owner.pack.items.get(item_id, 0) <= 0 or not (item.has("restoreHp") or item.has("restoreMp") or item.has("cures")):
+	if owner.pack.items.get(item_id, 0) <= 0 or not is_taken(item):
 		return {"used": false, "text": "", "cures": ""}
-	var heals: bool = item.has("restoreHp") and owner.hero.hp < int(owner.hero.stats["maxHp"])
-	var fills: bool = item.has("restoreMp") and owner.hero.mp < int(owner.hero.stats["maxMp"])
-	if not (heals or fills or item.get("cures", "") in ailing):
-		var why := Text.t("You have no need of that right now.")
-		if not item.has("cures") and item.has("restoreHp") != item.has("restoreMp"):
-			why = Text.t("You're already at full health.") if item.has("restoreHp") else Text.t("Your %s is already full.") % Skills.resource_label(owner.hero.role_id)
+	var why := needless(item, ailing)
+	if why != "":
 		return {"used": false, "text": why, "cures": ""}
 	owner.pack.remove_item(item_id)
 	# The Everflask stays in the pack, empty, till a night's sleep (PIX-376).
@@ -251,7 +317,7 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 		owner.hero.hp += healed
 		parts.append(Text.t("%d HP") % healed)
 	if item.has("restoreMp"):
-		var restored := mini(int(owner.hero.stats["maxMp"]), owner.hero.mp + roundi(int(item["restoreMp"]) * _potency())) - owner.hero.mp
+		var restored := mini(int(owner.hero.stats["maxMp"]), owner.hero.mp + fills(item)) - owner.hero.mp
 		owner.hero.mp += restored
 		parts.append("%d %s" % [restored, Skills.resource_label(owner.hero.role_id)])
 	owner.pack_changed()

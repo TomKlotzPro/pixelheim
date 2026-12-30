@@ -109,6 +109,8 @@ func _set_footer() -> void:
 		acts += "X  drop      "
 		if int(row.get("count", 1)) > 1:
 			acts += "Z  drop all      "
+		if _drinks(row):
+			acts += "/".join(range(Controls.QUICK.size()).map(Controls.puts)) + "  set key      "
 	var head := "{key:move_left}/{key:move_right}  tabs      {key:move_up}/{key:move_down}  choose      " + acts
 	say_keys(Layout.footer_for(reader, head + "{key:inventory} / Esc  close"))
 
@@ -404,6 +406,12 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	word(row, m["line"], line, UiStyle.FADED)
 	if mark != "":
 		row.add_child(stamp("shared/" + mark, m["mark"][0], m["mark"][1]))
+	# In a quick slot: its key, where a worn piece has its postmark.
+	var slot := GameState.upkeep.quick_slot(one["item_id"]) if _drinks(one) else -1
+	if slot >= 0:
+		var cap := _cap(Controls.puts(slot), Vector2.ZERO)
+		cap.position = Vector2(m["mark"][0], m["mark"][1]) * Book.PX - cap.get_combined_minimum_size() / 2.0
+		row.add_child(cap)
 	word(row, m["weight"], str(int(item["weight"])), UiStyle.FADED)
 	word(row, m["worth"], Text.thousands(_worth(one)), UiStyle.INK, true)
 
@@ -412,6 +420,11 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 ## colour alone: worn, or better, worse, mixed or the same (Trade.verdict).
 func verdict_mark(row: Dictionary) -> String:
 	return "postmark" if GameState.pack.is_equipped(row["piece"]["uid"]) else GameState.trade.verdict(row["piece"])
+
+
+## Whether a row is something one drinks or eats: what a quick slot takes.
+func _drinks(row: Dictionary) -> bool:
+	return row["kind"] == "stack" and Upkeep.is_taken(Catalog.item(row["item_id"]))
 
 
 ## A row's name as the list writes it: a piece's whole title (its rarity,
@@ -456,6 +469,7 @@ func _tap_actions() -> Array[Dictionary]:
 	return [
 		{"label": "Drop", "call": _drop.bind(false)},
 		{"label": "Drop all", "call": _drop.bind(true)},
+		{"label": "Set key", "call": _put_next},
 		{"label": "Sort", "call": _sort},
 	]
 
@@ -507,6 +521,8 @@ func _card(row: Dictionary) -> Dictionary:
 			(out["numbers"] as Array).append({"label": weighs["label"], "now": str(was), "then": weighs["now"], "better": int(item["weight"]) < was})
 		if not Trade.same_scaling(piece, worn):
 			out["words"] = "%s. %s" % [Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")), out["words"]]
+	if GameState.trade.spare(piece):
+		out["words"] = "%s %s" % [Text.t("Hilda pays best for it, or salvages it for parts."), out["words"]]
 	return out
 
 
@@ -588,8 +604,7 @@ func _verb(row: Dictionary) -> String:
 			return Text.t("craft it") if String(entry["job"]["id"]) in _jobs_here() and Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs) else ""
 		"gear":
 			return Text.t("take it off") if GameState.pack.is_equipped(row["piece"]["uid"]) else Text.t("put it on")
-	var item := Catalog.item(row["item_id"])
-	return Text.t("use") if item.has("restoreHp") or item.has("restoreMp") or item.has("cures") else ""
+	return Text.t("use") if _drinks(row) else ""
 
 
 # ---- the hands -------------------------------------------------------------------------
@@ -614,6 +629,10 @@ func _command(event: InputEvent) -> Callable:
 		command = _drop.bind(true)
 	elif Controls.own_pressed(event, "sort"):
 		command = _sort
+	else:
+		for slot in Controls.QUICK.size():
+			if event.is_action_pressed(Controls.QUICK[slot]) or event.is_action_pressed("skill_%d" % (slot + 1)):
+				command = _put.bind(slot)
 	return command
 
 
@@ -697,6 +716,29 @@ func _primary() -> void:
 			if used["cures"] != "" and world != null and world.player.ailments.cure(used["cures"]):
 				status.text += Text.t(" Cured %s.") % Ailments.label(used["cures"])
 	_refresh()
+
+
+## A quick slot's key: the chosen potion or food goes in it, or out again if
+## it was put there already.
+func _put(slot: int) -> void:
+	if rows.is_empty():
+		return
+	var row: Dictionary = rows[selected]
+	if not _drinks(row):
+		_tell("Only what you drink or eat goes in a quick slot.")
+		return
+	var key := Controls.say(Controls.puts(slot))
+	var stays := GameState.upkeep.put_quick(row["item_id"], slot)
+	Sound.play("skill_docked")
+	status.text = Text.t("%s is on key %s.") % [_row_name(row), key] if stays else Text.t("%s comes off key %s.") % [_row_name(row), key]
+	_refresh()
+
+
+## A finger's way: the slot after the one the chosen thing is in, the first
+## if it is in none.
+func _put_next() -> void:
+	if not rows.is_empty():
+		_put((GameState.upkeep.quick_slot(rows[selected]["item_id"]) + 1) % Controls.QUICK.size())
 
 
 ## A recipe crafted where the hero stands, or why it can't be.

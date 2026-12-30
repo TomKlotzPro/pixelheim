@@ -14,7 +14,7 @@ const PAN := 0.45
 const HOLD := 1.55
 ## A key on its way as it began (a swing at the foe) doesn't pass it unseen.
 const GRACE := 0.3
-const FIGHTING: Array[String] = ["attack", "dodge", "heal", "skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "move_up", "move_down", "move_left", "move_right"]
+const FIGHTING: Array[String] = ["attack", "dodge", "heal", "quick_2", "quick_3", "skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "move_up", "move_down", "move_left", "move_right"]
 ## Its frames play a little slower than in the fight.
 const SLOW := 0.6
 const CARD_FOOT := 560.0

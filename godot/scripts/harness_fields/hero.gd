@@ -47,8 +47,20 @@ func field_craft() -> String:
 func field_drunk() -> String:
 	if world.player == null or world.hud.dock == null or (world.player.health.drunk == 0 and not flags.has("--potions")):
 		return ""
-	var slot: Dictionary = world.hud.dock.skills_row.potion
-	return "%d dock %s %s" % [world.player.health.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"] as Label).text.trim_prefix("x")]
+	return "%d dock %s" % [world.player.health.drunk, _pocket(0)]
+
+
+## A quick slot as its pocket reads: its key and how many are left.
+func _pocket(slot: int) -> String:
+	var pocket: Dictionary = world.hud.dock.skills_row.pockets[slot]
+	return "%s %s" % [(pocket["key"].get_node("words") as Label).text, (pocket["cost"] as Label).text.trim_prefix("x")]
+
+
+func field_quick() -> String:
+	if not flags.has("--potions") or world.player == null or world.hud.dock == null:
+		return ""
+	return ", ".join(range(Controls.QUICK.size()).map(func(slot: int) -> String:
+		return ("%s %s" % [_pocket(slot), GameState.upkeep.quick(slot)["id"]]).strip_edges()))
 
 
 func field_feet() -> String:

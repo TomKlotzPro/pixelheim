@@ -36,7 +36,7 @@
     "value": {"box": [92, 4.667, 90, 9], "size": [22, 20, 18], "align": "right"},
     "state": {"box": [92, 5, 62, 9], "size": [18, 17], "align": "right"},
     "stamp": [157, 3], "line": [86, 5], "share": {"box": [166, 5, 18, 9], "size": [18, 17, 16], "align": "right"}},
-   "keys": {"at": [[220, 32], [317, 32]], "step": 20, "wide": 95, "tall": 18,
+   "keys": {"at": [[220, 32], [317, 32]], "step": 19, "wide": 95, "tall": 18,
     "label": {"box": [5, 5, 58, 9], "size": [18, 17, 16], "align": "left"}, "alone": {"box": [5, 5, 86, 9], "size": [18, 17, 16], "align": "left"}, "cap": [91, 9]}},
   "large": {
    "options": {"picture": [62, 26],
@@ -48,7 +48,7 @@
      "value": {"box": [92, 3.667, 90, 10], "size": [26, 24, 22], "align": "right"},
      "state": {"box": [92, 4, 62, 10], "size": [23, 20], "align": "right"},
      "stamp": [157, 3], "line": [86, 5], "share": {"box": [164, 4, 21, 10], "size": [22, 20], "align": "right"}},
-    "keys": {"at": [[220, 32], [317, 32]], "step": 20, "wide": 95, "tall": 18,
+    "keys": {"at": [[220, 32], [317, 32]], "step": 19, "wide": 95, "tall": 18,
      "label": {"box": [5, 4, 62, 10], "size": [23, 21, 19, 17], "align": "left"}, "alone": {"box": [5, 4, 86, 10], "size": [23, 21, 19, 17], "align": "left"}, "cap": [91, 9]}},
    "board": {"news": {"words": {"box": [230, 186, 172, 13], "size": [24, 21], "align": "center", "lines": 2, "pitch": 24}, "strip": {"top": 184, "tall": [12, 20, 28], "wider": 8}}},
    "tells": {"box": [19, 137, 184, 73], "size": 24, "pitch": 27, "lines": 8, "more": [206, 208]},

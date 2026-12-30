@@ -338,6 +338,16 @@ func junk_piece(instance: Dictionary) -> bool:
 		return worse(instance, worn) and same_scaling(instance, worn))
 
 
+## Whether a piece in the pack has nothing left to give the hero: no better
+## than what is worn (for a ring, than both), no set's, no quirk of its own.
+## Its card says where it is still worth something. Wider than junk, which
+## sells without asking.
+func spare(piece: Dictionary) -> bool:
+	if owner.progression.prologue != Prologue.DONE or Catalog.item(piece["itemId"]).has("set") or InventoryState.quirk_of(piece) != "":
+		return false
+	return junk_piece(piece) if Catalog.item(piece["itemId"]).get("slot", "") == "ring" else verdict(piece) in ["worse", "same"]
+
+
 ## Everything "Sell all junk" sells here (PIX-336): {items: {id: count},
 ## gear: [uid], gold}. Never what a taken delivery needs.
 func junk() -> Dictionary:
