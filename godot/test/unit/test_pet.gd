@@ -332,3 +332,23 @@ func test_it_points_at_a_chest_still_shut() -> void:
 		GameState.world.opened_chests.append(one["id"])
 	pet._sniff()
 	assert_eq(pet._smells, Pet.NO_CELL, "nothing left to smell")
+
+
+## Up against a counter or a wall, their feet a pixel in it, the hero still has
+## it beside them, never hidden behind their back.
+func test_it_keeps_its_place_when_the_hero_leans_on_a_wall() -> void:
+	var pet := _beside("dog")
+	var map := MapData.load_by_id("town")
+	_world.map = map
+	var leant := 0
+	for y in range(1, map.size.y - 2):
+		for x in range(2, map.size.x - 2):
+			var cell := Vector2i(x, y)
+			var open := range(-2, 3).all(func(off: int) -> bool: return map.is_walkable(cell + Vector2i(off, 0)) and map.is_walkable(cell + Vector2i(off, 1)))
+			if not open or map.is_walkable(cell + Vector2i.UP) or leant == 20:
+				continue
+			leant += 1
+			var hero := Vector2(cell) * MapView.TILE + Vector2(8, 3)
+			assert_false(Packs.walks_straight(map, hero, hero), "%s: in the wall" % cell)
+			assert_gt(pet._place(hero).distance_to(hero), Pet.TOES, "%s" % cell)
+	assert_gt(leant, 5)

@@ -339,10 +339,11 @@ func _lean_way() -> float:
 ## The open spot beside the hero nearest him, never a way out.
 func _beside(hero: Vector2) -> Vector2:
 	var best := hero
+	var from := Packs.off_the_wall(world.map, hero)
 	for off: Vector2 in [Vector2(-20, 0), Vector2(20, 0), Vector2(0, -18), Vector2(0, 18)]:
 		var spot := hero + off
 		var cell := Packs.cell_of(spot)
-		if world.map.portals.has(cell) or not Packs.walks_straight(world.map, hero, spot):
+		if world.map.portals.has(cell) or not Packs.walks_straight(world.map, from, spot):
 			continue
 		if best == hero or global_position.distance_to(spot) < global_position.distance_to(best):
 			best = spot
@@ -524,7 +525,7 @@ func _hold_back(delta: float) -> bool:
 		GameState.mark_seen(Company.SAID % "held_off")
 	var hero := world.player.global_position
 	var back := hero + foe.global_position.direction_to(hero) * BACK
-	if not Packs.walks_straight(world.map, hero, back):
+	if not Packs.walks_straight(world.map, Packs.off_the_wall(world.map, hero), back):
 		return false
 	if global_position.distance_to(back) > 3.0:
 		_walk_to(back, HURRY, delta)

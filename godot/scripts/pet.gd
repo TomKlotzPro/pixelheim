@@ -323,10 +323,11 @@ func _give_way(to: Vector2, delta: float) -> void:
 func _place(hero: Vector2) -> Vector2:
 	if _by_bed != NO_CELL:
 		return Packs.middle(_by_bed)
+	var from := Packs.off_the_wall(world.map, hero)
 	if _smells != NO_CELL:
 		var to := Packs.middle(_smells) - hero
 		var spot := hero + to.limit_length(minf(POINTS, to.length() - MapView.TILE))
-		if to.length() > 2.0 * MapView.TILE and not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
+		if to.length() > 2.0 * MapView.TILE and not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, from, spot):
 			return spot
 	var back := -_ahead * near
 	var side := _ahead.orthogonal() * near
@@ -334,7 +335,7 @@ func _place(hero: Vector2) -> Vector2:
 	if his > 0.0 or (his == 0.0 and side.dot(global_position - hero) < 0.0):
 		side = -side
 	for spot: Vector2 in [hero + back * BEHIND + side * ASIDE, hero + back * BEHIND - side * ASIDE, hero + back, hero + side, hero - side]:
-		if not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
+		if not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, from, spot):
 			return spot
 	return hero + Vector2(0, -1)
 
