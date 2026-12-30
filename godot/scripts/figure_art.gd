@@ -129,6 +129,13 @@ static func texture(spec: Dictionary) -> Texture2D:
 	return HeroArt.texture(spec["worn"]) if spec.has("worn") else load(FOLDER + String(spec["sheet"]) + ".png")
 
 
+## A sheet's pixels, fetched off the graphics card once for whoever cuts,
+## mirrors or measures it, 1 to 3 ms each time in a browser; but the hero's is
+## a new one for each outfit, and isn't kept.
+static func read(sheet: Texture2D) -> Image:
+	return Ink.sheet(sheet) if sheet.resource_path != "" else sheet.get_image()
+
+
 ## What shines of a figure in the dark (the "_lit" sheet beside its own), cut
 ## as it is; null for one with none.
 static func lit(spec: Dictionary) -> SpriteFrames:
@@ -185,7 +192,7 @@ static func walk_of(spec: Dictionary) -> Dictionary:
 ## action is drawn in (a villager's own gesture, only from the front).
 static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> SpriteFrames:
 	var size := _pair(said["cell"])
-	var image := sheet.get_image()
+	var image := read(sheet)
 	var line := int(said.get("line", image.get_width() / size.x))
 	var rows: int = (said["rows"] as Array).size() if said.has("rows") else image.get_height() / size.y
 	var ways: Dictionary = {3: PERSON, 5: HERO}.get(rows, BEAST)

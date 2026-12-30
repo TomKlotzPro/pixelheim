@@ -158,6 +158,12 @@ func _card(row: Dictionary) -> Dictionary:
 	return super(row).merged({"face": _face(row["who"])}, true)
 
 
+## Whose picture somebody the crown can hire goes by.
+static func sprite_of(hire: Dictionary) -> String:
+	var who := Npcs.by_id(String(hire["who"][0]), [])
+	return String((who.get("hired", {"as": who})["as"] as Dictionary)["sprite"])
+
+
 ## Their portrait, cut to a stamp's window.
 static func _face(sprite: String) -> Texture2D:
 	var cut := AtlasTexture.new()
@@ -169,7 +175,7 @@ static func _face(sprite: String) -> Texture2D:
 ## Their head as the village sees it, for their row: the tallest of them is
 ## 33 pixels, and what is drawn higher is a spear.
 static func _head(sprite: String) -> Texture2D:
-	var frames := Figures.frames(Figures.villager(sprite))
+	var frames := Figures.still(Figures.villager(sprite))
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))
 	var cut := AtlasTexture.new()
@@ -198,8 +204,7 @@ func _guard() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for hire: Dictionary in Town.guard()["hires"]:
 		var id: String = hire["id"]
-		var who := Npcs.by_id(String(hire["who"][0]), [])
-		var sprite: String = (who.get("hired", {"as": who})["as"] as Dictionary)["sprite"]
+		var sprite := sprite_of(hire)
 		var serves := GameState.has_seen(Guard.key(id))
 		var blocker := Guard.blocker(hire, GameState)
 		out.append({

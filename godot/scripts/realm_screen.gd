@@ -174,7 +174,7 @@ func _call_home() -> String:
 ## A foe as the hero meets it, for its row: all that is drawn of it, or of one
 ## too large for a row as much round its head.
 static func _figure(kind: String) -> Texture2D:
-	var frames := Figures.frames(Figures.monster(kind))
+	var frames := Figures.still(Figures.monster(kind))
 	var idle := Figures.pick(frames, "idle", "down")
 	var whole := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))

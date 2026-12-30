@@ -329,7 +329,7 @@ func _sprites() -> void:
 ## (round its eyes where they shine: a mammoth's back stands over its head).
 func _little(kind: String) -> TextureRect:
 	var spec := Figures.monster(kind)
-	var frames := Figures.frames(spec)
+	var frames := Figures.still(spec)
 	var idle := Figures.pick(frames, "idle", "down")
 	var frame := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Ink.used(frame)
@@ -337,8 +337,8 @@ func _little(kind: String) -> TextureRect:
 	var size := drawn.size.min(pane)
 	var art := AtlasTexture.new()
 	art.atlas = frame.atlas
-	var shining := FigureArt.lit(spec)
-	var has_eyes := shining != null and shining.has_animation(idle)
+	var shining := Figures.still(spec, true)
+	var has_eyes := shining.has_animation(idle)
 	var face := Vector2i(Ink.head(shining if has_eyes else frames, idle).get_center() + frame.get_size() / 2.0)
 	art.region = Rect2(frame.region.position + Vector2((face - size / 2).clamp(drawn.position, drawn.end - size)), size)
 	return Book.drawn(art, Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
