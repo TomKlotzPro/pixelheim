@@ -9,7 +9,7 @@ WIDE, TALL = 188, 134
 # land hangs from the way out that leads to it.
 LAY = {'overworld': (42, 38, 1.083, 1.0), 'blackiron': (6.8, 36.4, .64, .72), 'mirefen': (5.4, 66.7, .62, .66), 'saltmere': (47.3, 104, .68, .8),
        'deepwood': (146, 67.4, .62, .72), 'greyhold': (146, 32.6, .62, .68), 'frostgate': (93.2, 7.9, .8, .64)}
-NAMES = {'town': (105, 107), 'saltmere': (54, 102), 'blackiron': (24, 64), 'mirefen': (28, 101), 'deepwood': (162, 100), 'greyhold': (162, 55), 'frostgate': (128, 36)}
+NAMES = {'town': (105, 107), 'saltmere': (57, 124), 'blackiron': (24, 64), 'mirefen': (28, 101), 'deepwood': (162, 100), 'greyhold': (162, 55), 'frostgate': (128, 36)}
 K, SOFT = '2e1c28', '5c4a58'
 RED, THATCH, SLATE, MOSS, SNOW = ('e8826a', 'c4524a', '8e343c'), ('f6d27c', 'd8a24e', 'a06c38'), ('a9bcd8', '7488b0', '4c5a84'), ('b4c874', '829c50', '5a783e'), ('ffffff', 'dfe9f4', 'a4b8d8')
 HOME = ['...K...', '..KaK..', '.KabcK.', 'KabbbcK', 'KKwwWKK', '.KwdWK.', '.KwdWK.']

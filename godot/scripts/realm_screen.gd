@@ -11,6 +11,8 @@ extends LedgerScreen
 const READ := "realm_map"
 ## A press this near a camp's mark chooses its row.
 const REACH := Vector2(16, 18)
+## The most of a foe a row has room for.
+const ROW := Vector2(28, 28)
 ## The corner of each foe's face in the bestiary's drawing of it.
 const FACES := {
 	"goblin": Vector2(8, 8), "skeleton": Vector2(15, 0), "orc": Vector2(3, 2), "pirate": Vector2(24, 0), "goblin_spear": Vector2(18, 0),
@@ -166,12 +168,16 @@ func _call_home() -> String:
 	return Text.t("They're home. They'd packed sandwiches.")
 
 
-## A foe as the hero meets it, cut to what is drawn of it, for its row.
+## A foe as the hero meets it, for its row: all that is drawn of it, or of one
+## too large for a row as much round its head.
 static func _figure(kind: String) -> Texture2D:
 	var frames := Figures.frames(Figures.monster(kind))
-	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
+	var idle := Figures.pick(frames, "idle", "down")
+	var whole := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))
+	var size := drawn.size.min(ROW)
+	var head := Ink.head(frames, idle).get_center() + whole.get_size() / 2.0
 	var cut := AtlasTexture.new()
 	cut.atlas = whole.atlas
-	cut.region = Rect2(whole.region.position + drawn.position, drawn.size)
+	cut.region = Rect2(whole.region.position + (head - size / 2.0).round().clamp(drawn.position, drawn.end - size), size)
 	return cut

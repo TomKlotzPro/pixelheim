@@ -7,4 +7,4 @@ realm-map-uncrowned | --map town_house --house-tier 4 --town-tier 4 --at 34,7 --
 # The morning after a small camp the news finds the hero where they are, and the camp is free.
 realm-news | --map overworld --at 60,46 --day 3 --hour 08:00 --wait 1.5 --seen standing:4,crowned,crown:king,guard:captain,guard:nan --sent bones | realm=bones;; | travel town
 # At a great camp the company waits for the hero, and the Next line leads there.
-realm-waits | --map town --town-tier 4 --at 40,27 --day 3 --hour 08:00 --wait 1.5 --seen standing:4,crowned,crown:king,guard:captain --sent orcs --lang en | realm=;orcs.there; next=Join.the.company:.The.Ash.Fields.* | travel town story
+realm-waits | --map town --town-tier 4 --built river_bridge --delivered letter_wenna --at 40,27 --day 3 --hour 08:00 --wait 1.5 --seen standing:4,crowned,crown:king,guard:captain --sent orcs --lang en | realm=;orcs.there; nextsays=Join.the.company:.The.Ash.Fields.* | travel town story
