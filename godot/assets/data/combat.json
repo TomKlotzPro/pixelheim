@@ -3594,7 +3594,7 @@
           "description": "A wolf at your side.",
           "mpCost": 10,
           "kind": "self",
-          "summon": {"who": "wolf", "count": 1, "seconds": 20, "power": 1.3},
+          "summon": {"who": "wolf", "count": 1, "seconds": 20},
           "stat": "dexterity",
           "unlockLevel": 1
         }
@@ -3608,7 +3608,7 @@
         "name": "Fangs",
         "description": "The wolf stays 30 seconds and bites harder.",
         "kind": "upgrade",
-        "patch": {"summon": {"who": "wolf", "count": 1, "seconds": 30, "power": 1.8}}
+        "patch": {"summon": {"who": "wolf", "count": 1, "seconds": 30, "power": 1.6}}
       },
       {
         "id": "ranger_wolfblood",
@@ -3684,7 +3684,7 @@
           "description": "Poisons the wound.",
           "mpCost": 6,
           "kind": "damage",
-          "multiplier": 1.1,
+          "multiplier": 1.4,
           "stat": "dexterity",
           "inflicts": {"kind": "poison", "chance": 0.85, "turns": 3, "power": 5},
           "unlockLevel": 1,
@@ -4927,12 +4927,12 @@
         "description": "Your shadow has teeth: it poisons one foe, then the next.",
         "mpCost": 8,
         "kind": "damage",
-        "multiplier": 1.7,
+        "multiplier": 1.8,
         "stat": "dexterity",
         "inflicts": {"kind": "poison", "chance": 0.9, "turns": 3, "power": 6},
         "unlockLevel": 1,
         "reach": "ranged",
-        "chain": 1
+        "chain": 2
       },
       "tier": 1,
       "branch": "b",
@@ -5273,7 +5273,7 @@
         "description": "The pack answers, and it was hungry.",
         "mpCost": 11,
         "kind": "damage",
-        "multiplier": 1.8,
+        "multiplier": 2.4,
         "reach": "ranged",
         "area": true,
         "inflicts": {"kind": "poison", "chance": 0.95, "turns": 3, "power": 7},
