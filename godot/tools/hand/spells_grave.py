@@ -220,34 +220,6 @@ def rot(cel, i, t):
                 cel.rect(px, py, px + (gone < .6), py + (gone < .4), C(*green[4 if gone < .5 else 3]))
 
 
-def wire(cel, i, t):
-    """A loop of wire out of the dark behind them: it drops, it draws tight, it sings."""
-    x, y = 24, 14 + (0, 5, 7, 7, 7, 7, 7)[min(i, 6)]
-    rx, ry = (15, 12, 7.4, 7, 7.2, 8, 9)[min(i, 6)], (6, 4.6, 2.6, 2.4, 2.6, 3, 3.4)[min(i, 6)]
-    a = np.linspace(0, 2 * pi, 48)
-    loop = np.stack([x + rx * np.cos(a), y + ry * np.sin(a)], 1)
-    ring = deep(cel, loop, [1.1, 1.1]) > 0
-    behind = (np.arange(cel.h)[:, None] < y - .4) & (np.abs(np.arange(cel.w)[None] - x) < rx - 1.6)
-    ring &= ~behind  # the neck it goes round
-    for up in (-3, 3):  # its two ends, pulled back
-        ring |= deep(cel, curve((x - rx + 1, y), (x - rx - 6, y + up * .4), (2 + i * .6, y + up - 1)), [1, 1]) > 0
-    if i < 6:
-        cel.fill(move_down(ring) & ~ring, 'iron', 0)
-        cel.fill(ring, 'iron', 5 if i in (2, 3) else 4)
-    if 1 < i < 7:
-        k = (i - 2) / 5
-        for b in (-62, -28, 6, 34, 208, 236):
-            go = 9 + 9 * ease(k)
-            shard(cel, x + go * cos(np.radians(b)), y - go * sin(np.radians(b)) * .8, -b, 6 * (1 - .7 * k), 2 * (1 - .6 * k), tones('hoar5 iron5 iron4'))
-    fading(cel, max(0, i - 4) / 3, 2)
-
-
-def move_down(mask):
-    down = np.zeros_like(mask)
-    down[1:] = mask[:-1]
-    return down
-
-
 def cuts(many, hot, wide, seed, pace=.62):
     """Cut upon cut through one spot, each a white line, then its own colour, then a hair, then nothing."""
     dice = np.random.default_rng(seed)
@@ -266,27 +238,6 @@ def cuts(many, hot, wide, seed, pace=.62):
     return draw
 
 
-def unseen_cut(cel, i, t):
-    """Nothing; a glint; one hair of light from shoulder to hip; then it opens."""
-    x, y = 28, 28
-    a, b = (8, 9), (49, 46)
-    dark = tones('ink0 umbra0 umbra1 red1 red2')
-    if i == 0:
-        for j in range(4):
-            shard(cel, a[0] + 3 * cos(pi / 2 * j), a[1] + 3 * sin(pi / 2 * j), 90 * j, 6, 1.6, tones('hoar5 iron5'))
-        stroke(cel, line(*a, x, y), 0, 1, 1, tones('hoar5 iron5'), both=True)
-    elif i < 6:
-        wide = (0, 3, 9, 8, 5, 2.4)[i]
-        stroke(cel, line(a[0] + 1.6 * (i - 1), a[1] + 1.5 * (i - 1), *b, 3), 0, 1, wide + 3.4, tones('hoar5 red3 red2') if i < 3 else tones('red3 red2 red1'), .55, both=True, cool=.2)
-        if i > 1:
-            stroke(cel, line(a[0] + 4 + 1.6 * (i - 1), a[1] + 3.7 + 1.5 * (i - 1), b[0] - 4, b[1] - 3.7, 3), 0, 1, wide, dark[:3], .55, both=True, cool=0)
-    if 1 < i < 9:
-        k = (i - 2) / 7
-        for k0, (px, py, side) in enumerate(((17, 17, 1), (24, 23, -1), (31, 30, 1), (37, 36, -1), (43, 41, 1))):
-            go = side * (5 + 13 * ease(k))
-            shard(cel, px + go * .67, py - go * .74, -48 if side > 0 else 132, 8 * (1 - .7 * k), 2.8 * (1 - .7 * k), tones('red3 red2 red1') if k0 % 2 else tones('hoar5 red3 red2'))
-
-
 SPELLS = {
     'soul_rend': strip(56, 78, 10, soul_rend, fps=16, at=[28, 52], ground=14, strikes=3),
     'harvest': strip(92, 72, 11, harvest, fps=16, at=[46, 46], ground=14, way='side', strikes=3),
@@ -294,8 +245,5 @@ SPELLS = {
     'bone_cage': strip(72, 68, 11, bone_cage, fps=16, at=[36, 44], ground=14, strikes=2),
     'bloom': strip(92, 76, 11, bloom, fps=16, at=[46, 48], ground=14, strikes=5),
     'rot': strip(64, 60, 10, rot, fps=14, at=[32, 36], ground=14, strikes=2),
-    'wire': strip(48, 40, 8, wire, fps=18, at=[24, 28], way='side', strikes=2),
-    'thousand_cuts': strip(56, 56, 12, cuts(15, tones('hoar5 red3 red2 red1'), 4, 3), fps=20, at=[28, 28], strikes=2),
     'hundred_cuts': strip(64, 64, 12, cuts(11, tones('hoar5 flame4 gilt3 gilt2 gilt1'), 7, 8, .8), fps=20, at=[32, 32], strikes=2),
-    'unseen_cut': strip(56, 56, 9, unseen_cut, fps=20, at=[28, 28], way='side', strikes=2),
 }
