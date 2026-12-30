@@ -57,7 +57,8 @@ func walk(delta: float) -> void:
 	var pace := _pace_now()
 	hero.velocity = input * pace
 	var from := hero.global_position
-	var way := Vector2.from_angle(snappedf(input.angle(), PI / 4.0)).round()
+	# Let go of, no way is held: ZERO's angle is RIGHT's.
+	var way := Vector2.from_angle(snappedf(input.angle(), PI / 4.0)).round() if input != Vector2.ZERO else Vector2.ZERO
 	if not _legs.is_empty() and way == _held:
 		_step_aside(pace * delta)
 	else:

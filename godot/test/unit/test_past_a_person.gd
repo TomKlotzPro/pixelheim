@@ -26,6 +26,22 @@ class StubNpc extends Npc:
 		pass
 
 
+## A hero whose keys are the test's, and a walk that draws nothing.
+class StubHero extends "res://test/bare_hero.gd":
+	var held := Vector2.ZERO
+
+	func heading() -> Vector2:
+		return held
+
+
+class StubMoves extends PlayerMoves:
+	func _pace_now() -> float:
+		return SPEED
+
+	func _stride(_input: Vector2, _from: Vector2, _delta: float) -> void:
+		pass
+
+
 ## What E takes: the cell the test says, by hand.
 class StubThings extends Things:
 	var at := Vector2i(-1, -1)
@@ -45,7 +61,7 @@ func before_each() -> void:
 	world.interaction.things.free()
 	world.interaction.things = StubThings.new()
 	world.interaction.add_child(world.interaction.things)
-	_hero = preload("res://test/bare_hero.gd").new()
+	_hero = StubHero.new()
 	_hero.world = world
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
@@ -152,6 +168,31 @@ func test_a_person_walked_into_a_moment_is_passed() -> void:
 	assert_eq(_hero.moves._brushing().size(), 1, "past them")
 	_hero.position.x -= 40.0
 	assert_eq(_hero.moves._brushing(), [], "and solid again once clear of them")
+
+
+## The walk itself round a thing, tick by tick: no jump, and let go of the keys on
+## the way they stop there and then.
+func test_a_thing_is_walked_round_at_the_walk_s_own_pace() -> void:
+	_thing(PERSON)
+	var moves := StubMoves.new(_hero)
+	var tick := 1.0 / 60.0
+	for way: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
+		_hero.position = MapView.center(PERSON) - way * 20.0 + Vector2(absf(way.y), absf(way.x)) * 2.0
+		await wait_physics_frames(2)
+		var aside := 0
+		for i in 60:
+			(_hero as StubHero).held = way
+			var at := _hero.position
+			moves.walk(tick)
+			assert_lte(_hero.position.distance_to(at), PlayerMoves.SPEED * tick + 0.1, "%s, tick %s: no jump" % [way, i])
+			if not moves._legs.is_empty():
+				aside += 1
+				(_hero as StubHero).held = Vector2.ZERO
+				at = _hero.position
+				moves.walk(tick)
+				assert_eq(_hero.position, at, "%s, tick %s: let go, they stop" % [way, i])
+		assert_between(aside, 1, 12, "%s: a step aside" % way)
+		assert_gt((_hero.position - MapView.center(PERSON)).dot(way), 24.0, "%s: and on past it" % way)
 
 
 ## A thing no wider than its cell is stepped round, to the side that is nearer,
