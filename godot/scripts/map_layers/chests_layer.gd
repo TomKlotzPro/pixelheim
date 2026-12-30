@@ -39,7 +39,10 @@ static func show_finds(view: MapView) -> void:
 		if chest["look"] != "chest":
 			# A pouch on the road, herbs in the grass, a canary in her cage:
 			# picked up, the size of what lies about.
-			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "find_canary" if chest["look"] == "cage" else "pouch"), cell, 1.0))
+			var unique := Catalog.is_unique(chest.get("loot", {}).get("itemId", ""))
+			var lying := _quest_find(chest, cell) if chest.has("quest") or unique else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "find_canary" if chest["look"] == "cage" else "pouch"), cell, 1.0))
+			if unique:
+				lying.add_child(gleam())
 			view.actors.add_child(lying)
 			view.chest_sprites[chest["id"]] = lying
 			continue
@@ -84,7 +87,7 @@ static func gleam() -> Node2D:
 	return out
 
 
-## A find a quest sends the hero to: the thing itself (PatchesLayer.find; as
+## A find a quest sends the hero to, or one of a kind: the thing itself (PatchesLayer.find; as
 ## the road's small brown pouch it was lost among the stumps and pebbles),
 ## under the burnt steads' glint (AshRuins: lit day and night), and a jarred
 ## wisp (its `mark`) in the fen's wisps' halo and light.

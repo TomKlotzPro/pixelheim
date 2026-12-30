@@ -48,17 +48,12 @@ func fill() -> void:
 
 ## How many lines a leaf holds, both its pages.
 func room() -> int:
-	return 2 * int(_marks()["rows"])
-
-
-func _marks() -> Dictionary:
-	var mark: Dictionary = journal.art.marks["reign"]
-	return mark.merged(mark["large"], true) if journal.large else mark
+	return 2 * int(journal.ruled("reign")["rows"])
 
 
 func show_leaf() -> void:
 	Layout.clear(journal.listed)
-	var mark := _marks()
+	var mark := journal.ruled("reign")
 	var rows := int(mark["rows"])
 	# In Large text as large as keeps a line to its row: over on a second, it lay on the next one's name.
 	var smaller: Array = [20, 18, 17, 16] if journal.large else []

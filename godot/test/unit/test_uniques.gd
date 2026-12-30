@@ -167,3 +167,24 @@ func test_a_fishers_line_brings_the_compass_up_once() -> void:
 	state.world.steps = DayNight.next_morning(state.world.steps)
 	state.spoils.fish(spot["id"])
 	assert_eq(got.call(), 1, "one only")
+
+
+## The journal's Finds (JournalFinds) reads the save: what each comes from is known, and only what was done counts.
+func test_each_is_found_by_what_the_save_holds() -> void:
+	var state := GameStateScript.new()
+	state.new_game("Tom", "mage")
+	var kinds := {}
+	for item_id in Uniques.all():
+		var at := Uniques.from(item_id)
+		kinds[at[0]] = int(kinds.get(at[0], 0)) + 1
+		assert_false(Uniques.found(item_id, state), "%s: not yet" % item_id)
+		match at[0]:
+			"chest":
+				state.world.opened_chests.append(at[1])
+			"foe":
+				state.progression.hunted.append(at[1])
+			"quest":
+				state.progression.quests[at[1]] = {"progress": 0, "done": true}
+		assert_true(Uniques.found(item_id, state), "%s: found" % item_id)
+	assert_eq(kinds, {"foe": 5, "chest": 20, "quest": 3})
+	state.free()

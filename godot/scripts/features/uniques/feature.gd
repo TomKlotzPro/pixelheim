@@ -2,7 +2,7 @@ extends Feature
 ## areas: field combat
 ## What is one of a kind (Uniques), in the world: the smuggler's compass's
 ## needle by the hero's feet while it is worn, and one handed over by somebody
-## shown as one out of a chest is. Its report field's row is beside this
+## shown as one out of a chest is. Its report fields' rows are beside this
 ## script, its flows in tools/flows.d/uniques.txt.
 
 
@@ -24,3 +24,9 @@ func field_needle(report: HarnessReport) -> String:
 	if needle == null:
 		return ""
 	return "none" if needle.goal == Vector2.INF else "%d,%d" % [int(needle.goal.x / MapView.TILE), int(needle.goal.y / MapView.TILE)]
+
+
+## How many of them the hero has had; nothing for none.
+func field_finds(_report: HarnessReport) -> String:
+	var found := Uniques.all().filter(func(item_id: String) -> bool: return Uniques.found(item_id, GameState))
+	return "" if found.is_empty() else "%d/%d" % [found.size(), Uniques.all().size()]

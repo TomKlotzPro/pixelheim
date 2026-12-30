@@ -1,4 +1,5 @@
 # One of a kind (Uniques): `field | says`, as the core's
 # (scripts/harness_fields/), which it joins after its head, by name; its
-# function is `field_needle(report)` in feature.gd.
+# functions are `field_<name>(report)` in feature.gd.
 needle | while the smuggler's compass is worn: the cell of the shut chest its needle points at, or none
+finds | how many of the things there is only one of the hero has had, of how many (Uniques.found)
