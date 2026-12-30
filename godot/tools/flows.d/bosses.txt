@@ -133,12 +133,12 @@ seamwarden-stays | --map shafts_blackseam --hunted seam_warden | map=shafts_blac
 # his bar is gone once he has had his say (PIX-288); far from the north
 # stair a way out opens where he lay down, by it the stair alone, and
 # straight up by either (PIX-292).
-captain-bar | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --wait 5 | map=cellars_hall open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(30, 8\) | dungeon combat story
+captain-bar | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --wait 7.5 | map=cellars_hall open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(30, 8\) | dungeon combat story
 captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r,r,1 --wait 0.4 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
 captain-near | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.35 --keys e,e,e,e --wait 0.5 | map=cellars_hall stood=1 wayout=\(30, 3\) | dungeon combat
 captain-door | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk u,u,u --wait 0.4 | map=cellars cell=\(4, 2[67]\) | dungeon travel combat
 # Rimefang's end: its bar gone once it stands down (PIX-288), a way out
 # beside its bed, far from the ice slide, and straight back by it to the
 # foot of Liane's stair (PIX-292).
-rimefang-bar | --map icecave_glass --at 26,12 fight kill --foe rimefang --foe-left 0.11 --keys e,e,e,e --wait 5 | map=icecave_glass open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(2[78], 10\) | dungeon combat
+rimefang-bar | --map icecave_glass --at 26,12 fight kill --foe rimefang --foe-left 0.11 --keys e,e,e,e --wait 7.5 | map=icecave_glass open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(2[78], 10\) | dungeon combat
 rimefang-out | --map icecave_glass --at 26,10 fight kill --foe rimefang --foe-left 0.11 --keys e,e,e,e --then-walk r,r,1 --wait 0.4 | map=icecave cell=\([4-6], 2[45]\) bossbar=none | dungeon travel combat
