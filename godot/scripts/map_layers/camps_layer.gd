@@ -138,6 +138,14 @@ static func planning(view: MapView, slices: Slicer) -> void:
 static func plan_in(view: MapView, camps: Dictionary) -> void:
 	# A copy: the town's pieces and the Post's are added to it below.
 	view.camps = camps.duplicate(true)
+	# One the crown keeps (Realm): its tent where the foe's was, its kettle on
+	# the fire, and no longer that pack's nor its stash's.
+	for entry: Dictionary in Realm.kept_on(view.data.id, GameState.settlement):
+		for piece: Dictionary in view.camps.values():
+			if piece.get("spawn", "") == entry["spawn"]:
+				piece.erase("spawn")
+				piece["art"] = "crown"
+				view.camps[piece["fire"]]["cooks"] = "cook_kettle"
 	if view.data.id == "town":
 		view.camps[Town.project_board()] = {"kind": "board"}
 		# Its neighbour wears a wanted poster: the bounties (PIX-156).

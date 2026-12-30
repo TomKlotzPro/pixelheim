@@ -86,7 +86,9 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	# And those who come to this room of the town's for the evening.
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
 		folk.append_array(Evenings.guests(map_id, Npcs.on_map("town", settlement.town_tier, settlers, Town.done_projects(settlement)), progression, settlement, day))
-	return folk
+	# Whoever leads the crown's company is out with it, and its recruits keep
+	# the camps it freed.
+	return Realm.at_home(folk, settlement) + Realm.keepers(map_id, settlement)
 
 
 ## The villager `npc` in by the map's door, for the place they have here.
@@ -291,7 +293,7 @@ func keep_hours(arriving := false) -> void:
 		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
-		var evening := Evenings.town_cell(villager.data, GameState.progression, GameState.settlement, GameState.world.steps) if map.id == "town" else Npc.NOWHERE
+		var evening := Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps)
 		var gone := night and evening == Npc.NOWHERE \
 			and (id not in waited or Evenings.out(villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
 		if villager.away != gone and (arriving or (not rig.in_view(villager.position, tile) and (gone or not home_seen))):
@@ -322,7 +324,7 @@ func keep_hours(arriving := false) -> void:
 	for villager: Npc in folk:
 		if not villager.away and not villager.data.get("evening", {}).is_empty():
 			GameState.world.evenings[villager.data["id"]] = villager.data.get("guest", false) \
-				or (map.id == "town" and villager.cell == Evenings.town_cell(villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
+				or villager.cell == Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps)
 
 
 ## The open ground of the map `_ground_of`, which its folk walk over.

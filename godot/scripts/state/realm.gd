@@ -16,6 +16,9 @@ const DATA := "res://assets/data/realm.json"
 const MARCH := 60
 ## A small camp's report comes from this hour on, the morning after.
 const MORNING := 6
+## No pack of the night rises this near a fire the crown keeps, in cells: as
+## far off as the fire is seen from (half the screen, corner to corner).
+const WATCH := 15
 
 static var _doc := {}
 
@@ -49,6 +52,59 @@ static func place(id: String) -> Dictionary:
 
 static func is_free(id: String, settlement: SettlementState) -> bool:
 	return settlement.realm.get("freed", {}).has(id)
+
+
+## The camps of map `map_id` the crown keeps.
+static func kept_on(map_id: String, settlement: SettlementState) -> Array:
+	return camps().filter(func(entry: Dictionary) -> bool: return entry["mapId"] == map_id and is_free(entry["id"], settlement))
+
+
+## What the crown has set down at them (`post`), the standard first, as
+## Hamlet.plan's entries: no tree's crown over any.
+static func laid(map_id: String, settlement: SettlementState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in kept_on(map_id, settlement):
+		for piece: Dictionary in entry["post"]:
+			out.append({"art": piece["art"], "cell": _cell(piece), "clearing": true, "camp": entry["id"]})
+	return out
+
+
+## Who keeps them (`keepers`), as Npcs.on_map gives villagers: at their post by
+## day, by the fire after dark (Evenings), the first of them always; and
+## whoever stops by in their `hours`.
+static func keepers(map_id: String, settlement: SettlementState) -> Array:
+	var out := []
+	for entry: Dictionary in kept_on(map_id, settlement):
+		for i in entry["keepers"].size():
+			out.append(entry["keepers"][i].merged({"id": "post_%s_%d" % [entry["id"], i], "mapId": map_id, "camp": entry["id"]}))
+	return out
+
+
+## `spawn` (combat.json's) where its pack lives now: off at `away` once the
+## crown keeps its camp.
+static func housed(spawn: Dictionary, settlement: SettlementState) -> Dictionary:
+	var entry := camp_of(spawn.get("id", ""))
+	return spawn.merged(entry["away"], true) if not entry.is_empty() and is_free(entry["id"], settlement) else spawn
+
+
+## Whether `spawn`'s pack stays in the dark: one of the night, its home within
+## WATCH of a camp the crown keeps, where its first keeper sits by the fire.
+static func keeps_off(spawn: Dictionary, settlement: SettlementState) -> bool:
+	return Packs.of_the_night(spawn) and kept_on(spawn["mapId"], settlement).any(func(entry: Dictionary) -> bool:
+		return Vector2(_cell(spawn) - _cell(entry["keepers"][0]["evening"])).length() <= WATCH)
+
+
+## Those of `folk` (Folk.on) who aren't out at the head of the company.
+static func at_home(folk: Array, settlement: SettlementState) -> Array:
+	var gone := out(settlement)
+	if gone.is_empty():
+		return folk
+	var lead: Array = Guard.one(camp(gone["camp"])["lead"])["who"]
+	return folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in lead)
+
+
+static func _cell(row: Dictionary) -> Vector2i:
+	return Vector2i(int(row["x"]), int(row["y"]))
 
 
 ## Where the company is, {camp, since}; {} at home.
