@@ -77,8 +77,9 @@ func test_every_summons_of_the_trees_has_somebody_to_answer_it() -> void:
 		assert_true(asked.has(row["id"]), "%s is called by some skill" % row["id"])
 		asked.erase(row["id"])
 		var frames := Figures.frames({"sheet": row["sheet"], "family": "ours"})
-		for anim: String in ["idle_right", "walk_right", "windup_right", "attack_right", "death_right"]:
-			assert_true(frames.has_animation(anim), "%s: %s" % [row["id"], anim])
+		# A beast goes on its own feet; bones fall where they stand.
+		for anim: String in ["idle", "walk", "windup", "attack", "hurt", "rise"] + (["death"] if row["leaves"] == "falls" else []):
+			assert_true(frames.has_animation(anim + "_right"), "%s: %s" % [row["id"], anim])
 	assert_eq(asked, {}, "nobody is called who doesn't come")
 
 
@@ -173,3 +174,24 @@ func test_the_passive_lends_them_strength_and_as_much_time() -> void:
 	GameState.hero.skill_nodes.append("necromancer_grave_pact")
 	assert_almost_eq(Skills.summon_power(GameState.hero, GameState.pack, skill), plain * 1.4, 0.01)
 	assert_almost_eq(Skills.summon_seconds(GameState.hero, GameState.pack, skill), 28.0, 0.01)
+
+
+func test_the_more_of_them_the_less_each_strikes() -> void:
+	var foe := SomeFoe.new()
+	foe.world = _world
+	add_child_autofree(foe)
+	var dice := GameState.roll
+	GameState.roll = func() -> float: return 0.5
+	var by_one := _call("wolf")[0].blow_on(foe)
+	var by_each := _call("wolf", 3)[0].blow_on(foe)
+	GameState.roll = dice
+	assert_lt(by_each, by_one, "each a little less")
+	assert_gt(by_each * 3, by_one, "and together more")
+
+
+func test_struck_it_winces() -> void:
+	var one := _call("wolf")[0]
+	one._held = 0.0
+	one._wind = -1.0
+	one.take_hit(1)
+	assert_eq(one.doing(), "hurt")

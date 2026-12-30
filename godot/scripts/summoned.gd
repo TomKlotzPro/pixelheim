@@ -16,10 +16,19 @@ extends Pet
 ## past the animal's own place and the companion's.
 const OUT := 46.0
 const WAYS := [65.0, -65.0, 115.0, -115.0, 0.0, 180.0]
-## With no open ground there, nearer.
+## With no open ground there, any other way round, then nearer.
+const ELSEWHERE := [90.0, -90.0, 30.0, -30.0, 150.0, -150.0]
 const NEARER := [1.0, 0.65, 0.4]
 ## A foe one of the others is on counts as so much further off.
 const EACH_ITS_OWN := 3.0 * MapView.TILE
+## The more of them there are, the less room each has to strike: so much less
+## for every other one. One takes about a quarter of a fight off the hero, the
+## most a hero can call some two fifths.
+const ROOM := 0.4
+## What it leaves free round the hero as it goes round a foe.
+const HEROS_ROOM := 14.0
+## Struck, how long it winces.
+const WINCES_S := 0.25
 ## How far above or below a foe's middle it still strikes it from its side.
 const BESIDE_ROWS := 18.0
 ## Going: how far off a beast trots, how fast, and how long it is seen to.
@@ -163,8 +172,9 @@ func _walk_to(to: Vector2, speed: float, delta: float) -> void:
 ## nearer in where the ground is narrow.
 func _place(hero: Vector2) -> Vector2:
 	for nearer: float in NEARER:
-		for nth in WAYS.size():
-			var spot := hero - _ahead.rotated(deg_to_rad(WAYS[(way + nth) % WAYS.size()])) * maxf(OUT, near) * nearer
+		for nth in WAYS.size() + ELSEWHERE.size():
+			var round_by: float = WAYS[(way + nth) % WAYS.size()] if nth < WAYS.size() else ELSEWHERE[nth - WAYS.size()]
+			var spot := hero - _ahead.rotated(deg_to_rad(round_by)) * maxf(OUT, near) * nearer
 			if not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
 				return spot
 	return hero + Vector2(0, -1)
@@ -230,7 +240,7 @@ func _flank(at: Vector2, reach: float) -> Vector2:
 		var spot := at + off
 		var cost := global_position.distance_to(spot)
 		for other in others:
-			if other != self and other.global_position.distance_to(spot) < half:
+			if other != self and other.global_position.distance_to(spot) < (half * 0.8 + HEROS_ROOM if other == world.player else half):
 				cost += 4.0 * MapView.TILE
 		if cost < least and Packs.walks_straight(world.map, at, spot):
 			least = cost
@@ -260,7 +270,7 @@ func _land(on: int) -> void:
 
 
 func blow_on(foe: Enemy) -> int:
-	var raw := Skills.summon_power(GameState.hero, GameState.pack, skill) * float(fights["blow"])
+	var raw := Skills.summon_power(GameState.hero, GameState.pack, skill) * float(fights["blow"]) / (1.0 + ROOM * maxi(0, world.player.lasting.called.size() - 1))
 	return Bestiary.through_armor(Bestiary.variance(raw, GameState.roll), int(foe.fighter["defense"]))
 
 
@@ -284,6 +294,14 @@ func _calls_out() -> void:
 ## Nobody's to strike once it is on its way.
 func down() -> bool:
 	return _leaves
+
+
+func take_hit(damage: int) -> int:
+	var took := super(damage)
+	if took > 0 and not _leaves and _wind < 0.0 and _held <= 0.0:
+		play("hurt")
+		_held = WINCES_S
+	return took
 
 
 func _sit_down() -> void:

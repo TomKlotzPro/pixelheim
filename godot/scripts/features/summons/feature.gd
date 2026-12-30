@@ -3,12 +3,28 @@ extends Feature
 ## Those a skill calls (Summoned), plugged in: a story's night sends them off,
 ## and the harness's summoned= and summonedhelped=. PlayerLasting calls them.
 
+var _behind := ""
+
 
 func every_second(world: World) -> void:
 	Summoned.keep(world)
 
 
 # --- The harness ----------------------------------------------------------------
+
+## `--behind 40`, with cast: the hero stands there still, whoever they called
+## about them and the foes on the hunt, that long or until they fall.
+func step_behind(h: Harness) -> void:
+	var hero := h.world.player
+	var since := GameClock.played()
+	hero.health.invulnerable = false
+	while not hero.dead and GameClock.played() - since < float(h.flags.value("--behind")):
+		for foe: Enemy in h.get_tree().get_nodes_in_group("mobs"):
+			if not foe.dying and not foe.hunting and foe.global_position.distance_to(hero.global_position) < 6.0 * MapView.TILE:
+				foe.notice()
+		await h.get_tree().physics_frame
+	_behind = "%s after %.0fs" % ["fell" if hero.dead else "stood", GameClock.played() - since]
+
 
 ## `--dock call_of_the_wolf,the_great_bear`: those skills on the dock's keys, in
 ## that order, and nothing on the others: what `skilled` fights with.
@@ -38,3 +54,7 @@ func field_summonedhelped(report: HarnessReport) -> String:
 	if lasting.helped + lasting.beside == 0:
 		return ""
 	return "%d%%" % roundi(100.0 * lasting.helped / (lasting.helped + lasting.beside))
+
+
+func field_behind(_report: HarnessReport) -> String:
+	return _behind

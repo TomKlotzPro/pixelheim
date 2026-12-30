@@ -1,3 +1,4 @@
 # The called ones' harness flags: `flag | takes | does | step | order`, as the
 # core's (scripts/harness_flags.txt), at the end of its table.
 --dock | <names> | those skills on the dock's keys in that order, by their English names (call_of_the_wolf,the_great_bear), the other keys empty: what skilled fights with | dock | 281
+--behind | <s> | with cast: then the hero stands still behind whoever came, every foe near on the hunt and nothing sparing them, that many seconds or until they fall; the report adds behind= | behind | 661
