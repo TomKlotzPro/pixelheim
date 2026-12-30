@@ -412,8 +412,9 @@ func _wants_potion() -> bool:
 
 ## `skilled`: the hero's skills used as a player does who presses what they
 ## can pay for: under half their health the smallest heal that makes them
-## whole (else the largest), otherwise the strongest strike that reaches,
-## never into a raised guard. True when one went.
+## whole (else the largest), otherwise a ward or a boon that isn't on them
+## already, then the strongest strike that reaches, never into a raised guard.
+## True when one went.
 func _cast_skill() -> bool:
 	var hero := world.player
 	if not flags.has("skilled") or not hero.skills.can_cast():
@@ -428,13 +429,20 @@ func _cast_skill() -> bool:
 		var skill: Dictionary = docked[index]
 		if skill.is_empty() or Skills.cast_block(GameState.hero, skill) != "" or (int(skill.get("hpCost", 0)) > 0 and hurt):
 			continue
+		# What it left last time still runs: not again yet.
+		if hero.lasting.share_left(skill["key"]) > 0.0:
+			continue
 		var value := 0.0
 		if skill["kind"] == "heal":
 			var mended := Skills.heal_power(GameState.hero, GameState.pack, skill)
 			# Over any strike's; past what is missing, less is better.
 			value = 0.0 if not hurt else 1000.0 + (mended if mended < missing else 2.0 * missing - mended * 0.001)
+		elif skill["kind"] == "self":
+			value = 0.0 if foes.is_empty() else 100.0 - int(skill["mpCost"])
 		else:
-			value = float(skill["multiplier"]) * hero.skills.skill_targets(skill, foes).size()
+			var struck: int = hero.skills.skill_targets(skill, foes).size()
+			# A field's comes again each second, on as many as it may strike.
+			value = float(skill["multiplier"]) * mini(struck, int(skill.get("field", {}).get("strikes", struck))) * float(skill.get("field", {}).get("seconds", 1.0))
 		if value > worth:
 			worth = value
 			best = index

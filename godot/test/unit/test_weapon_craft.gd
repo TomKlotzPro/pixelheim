@@ -242,22 +242,24 @@ func test_a_paths_heal_asks_its_share_too() -> void:
 ## can have there, no point in Endurance or INT (Rally once cost 36 of 21).
 func test_every_skill_fits_the_smallest_pool_of_its_class() -> void:
 	var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	const Whole := preload("res://test/whole_tree.gd")
 	for role: String in OWN:
-		state.new_game("Robin", role)
-		var hero: HeroState = state.hero
-		var opens := {}
-		for entry: Dictionary in Skills.tree(role):
-			hero.skill_nodes.append(entry["id"])
-			opens[entry["id"]] = Skills.tier_level(entry)
-		while true:
-			for skill: Dictionary in Skills.hero_skills(hero):
-				if hero.level >= int(opens[skill["key"]]):
-					hero.mp = int(hero.stats["maxMp"])
-					assert_false(Skills.cant_pay(hero, skill), "%s, level %d: %s for %d of %d" % [role, hero.level, skill["name"], skill["mpCost"], hero.mp])
-			if hero.level == 20:
-				break
-			hero.xp = hero.xp_to_next
-			HeroRules.apply_level_ups(hero)
+		for path: String in Whole.paths(role):
+			state.new_game("Robin", role)
+			var hero: HeroState = state.hero
+			Whole.learn(hero, path)
+			var opens := {"path": 5}
+			for entry: Dictionary in Skills.own(hero):
+				opens[entry["id"]] = Skills.tier_level(entry)
+			while true:
+				for skill: Dictionary in Skills.hero_skills(hero):
+					if hero.level >= int(opens[skill["key"]]):
+						hero.mp = int(hero.stats["maxMp"])
+						assert_false(Skills.cant_pay(hero, skill), "%s, level %d: %s for %d of %d" % [path, hero.level, skill["name"], skill["mpCost"], hero.mp])
+				if hero.level == 20:
+					break
+				hero.xp = hero.xp_to_next
+				HeroRules.apply_level_ups(hero)
 
 
 func test_energy_stops_at_the_cap() -> void:

@@ -3,10 +3,14 @@ extends RefCounted
 ## areas: combat
 ## Status effects on one combatant (combat.ts), in real time: a web turn lasts
 ## TURN_SECONDS. Poison and burn deal their power every turn; stun holds the
-## combatant for its turns. A re-roll of the same kind refreshes it to the
-## higher duration and power, never stacking (rollInfliction).
+## combatant for its turns; chill hurts nobody but slows whoever has it
+## (`pace`). A re-roll of the same kind refreshes it to the higher duration
+## and power, never stacking (rollInfliction).
 
 const TURN_SECONDS := 1.0
+## The share of its pace a chilled fighter keeps, and a boss.
+const CHILLED := 0.5
+const CHILLED_BOSS := 0.75
 
 ## An ailment's name for the player, in their language (PIX-196): the
 ## kinds are ids.
@@ -18,6 +22,8 @@ static func label(kind: String) -> String:
 			return Text.t("burn")
 		"stun":
 			return Text.t("stun")
+		"chill":
+			return Text.t("chill")
 	return kind
 
 
@@ -28,6 +34,8 @@ static func seen(kind: String) -> String:
 			return Text.t("%s is poisoned!")
 		"burn":
 			return Text.t("%s is burning!")
+		"chill":
+			return Text.t("%s slows down!")
 	return Text.t("%s sees stars!")
 
 
@@ -41,8 +49,13 @@ static func told(kind: String) -> String:
 			return Text.t("You are burning!")
 		"stun":
 			return Text.t("You are stunned!")
+		"chill":
+			return Text.t("You are chilled!")
 	return ""
 
+
+## What costs its bearer no health.
+const HARMLESS := ["stun", "chill"]
 
 ## {kind, turnsLeft, power}
 var effects: Array[Dictionary] = []
@@ -106,7 +119,7 @@ func tick(delta: float) -> Array[Dictionary]:
 		_clock -= TURN_SECONDS
 		var remaining: Array[Dictionary] = []
 		for effect in effects:
-			if effect["kind"] != "stun":
+			if effect["kind"] not in HARMLESS:
 				ticks.append({"kind": effect["kind"], "damage": effect["power"]})
 			if effect["turnsLeft"] > 1:
 				effect["turnsLeft"] -= 1
@@ -130,9 +143,19 @@ func kinds() -> Array[String]:
 ## burn, never a stun), or "".
 func wearing() -> String:
 	for effect in effects:
-		if effect["kind"] != "stun":
+		if effect["kind"] not in HARMLESS:
 			return effect["kind"]
 	return ""
+
+
+## The share of its pace this one keeps: a chill slows it.
+func pace(boss: bool) -> float:
+	return 1.0 if _find("chill").is_empty() else (CHILLED_BOSS if boss else CHILLED)
+
+
+## What ails it of `kind`, {} for nothing.
+func of(kind: String) -> Dictionary:
+	return _find(kind)
 
 
 ## A remedy takes one ailment away (an antidote, a salve).

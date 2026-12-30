@@ -47,7 +47,8 @@ func test_every_role_takes_six_to_fifteen_hits_from_its_match() -> void:
 			var hit := foe * (1.0 - Bestiary.turned_aside(foe, HeroRules.total_defense(hero, kit[1])))
 			var hits := float(hero.stats["maxHp"]) / hit
 			gut.p("L%d %s: HP %d, DEF %d, %.1f a hit, %.1f hits" % [level, role, hero.stats["maxHp"], HeroRules.total_defense(hero, kit[1]), hit, hits])
-			assert_between(hits, 6.0, 17.0, "a level-%d %s against a foe of their level" % [level, role])
+			# A caster's ward takes what these leave out.
+			assert_between(hits, 5.5, 17.0, "a level-%d %s against a foe of their level" % [level, role])
 
 
 func test_armour_never_makes_anyone_immune() -> void:
@@ -90,7 +91,8 @@ func _kitted(role: String, level: int) -> Array:
 		HeroRules.apply_level_ups(hero)
 	for i in int(DEF_A_LEVEL.get(role, 0)) * (level - 1):
 		Skills.apply_stat_point(hero, "defense")
-	for entry: Dictionary in Skills.tree(role):
+	hero.path = [preload("res://test/whole_tree.gd").paths(role)[0]]
+	for entry: Dictionary in Skills.own(hero):
 		if entry["kind"] == "passive" and int(entry.get("passive", {}).get("defense", 0)) > 0 and Skills.tier_level(entry) <= level:
 			hero.skill_nodes.append(entry["id"])
 	var pack := InventoryState.new()

@@ -65,6 +65,15 @@ func _init(args := PackedStringArray()) -> void:
 		problems.append("no map " + value("--map"))
 
 
+## The steps `--path` has walked: those it names, and those before the first
+## of them.
+func path() -> Array:
+	var steps: Array = Array(list("--path")).filter(func(id: String) -> bool: return id != "none")
+	while not steps.is_empty() and not (HeroRules.path_node(steps[0])["from"] as Array).is_empty():
+		steps.push_front(HeroRules.path_node(steps[0])["from"][0])
+	return steps
+
+
 ## Whether the place `--map` names is there (none named: the hero's own).
 func has_place() -> bool:
 	var map := value("--map")

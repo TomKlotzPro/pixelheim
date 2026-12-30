@@ -4,6 +4,7 @@ extends GutTest
 ## the hero's own numbers.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
+const Whole := preload("res://test/whole_tree.gd")
 
 var _kept: Array = []
 
@@ -20,16 +21,28 @@ func after_each() -> void:
 	get_tree().paused = false
 
 
-func _page(role: String, level := 1) -> SkillsScreen:
+## The page of a new hero of the role, on `path` (none unsaid).
+func _page(role: String, level := 1, path := "") -> SkillsScreen:
 	var lent: Node = autofree(GameStateScript.new())
 	lent.new_game("Aldegonde", role)
 	GameState.hero = lent.hero
 	GameState.pack = lent.pack
 	GameState.hero.level = level
+	if path != "":
+		GameState.hero.path = [path]
 	GameState.hero.skill_points = 3
 	var page := SkillsScreen.new()
 	add_child_autofree(page)
 	return page
+
+
+## Every path of every class: [role, path].
+func _paths() -> Array:
+	var out := []
+	for role: String in CreateScreen.ROLES:
+		for path: String in Whole.paths(role):
+			out.append([role, path])
+	return out
 
 
 ## `box` on the medallion round `middle`, both in the book's pixels.
@@ -41,9 +54,10 @@ func test_no_name_stands_on_another_or_on_a_medallion() -> void:
 	var wrong: Array[String] = []
 	for language: String in ["en", "fr"]:
 		Text.apply(language)
-		for role: String in CreateScreen.ROLES:
-			for level: int in [1, 6, 9, 20]:
-				var page := _page(role, level)
+		for walked: Array in _paths():
+			for level: int in [1, 6, 20]:
+				var role: String = walked[1]
+				var page := _page(walked[0], level, "" if level == 1 else role)
 				var written := {}
 				for cell: Vector2i in page.names:
 					var name := "%s %s, level %d: %s" % [role, language, level, page.cells[cell]["entry"]["name"]]
@@ -66,9 +80,11 @@ func test_no_name_stands_on_another_or_on_a_medallion() -> void:
 
 
 func test_the_arrows_go_from_every_place_to_every_other() -> void:
-	for role: String in CreateScreen.ROLES:
-		var page := _page(role)
-		assert_eq(page.cells.size(), 24, "%s: eighteen skills and six camps" % role)
+	for walked: Array in _paths() + CreateScreen.ROLES.map(func(id: String) -> Array: return [id, ""]):
+		var role := "%s %s" % walked
+		var page := _page(walked[0], 1 if walked[1] == "" else 6, walked[1])
+		var places := 12 if walked[1] == "" else 24
+		assert_eq(page.cells.size(), places, "%s: the craft's six skills, the path's twelve and six camps" % role)
 		for from: Vector2i in page.cells:
 			var seen: Array[Vector2i] = [from]
 			for at in seen:
@@ -76,7 +92,7 @@ func test_the_arrows_go_from_every_place_to_every_other() -> void:
 					var to := page._toward(at, step)
 					if to not in seen:
 						seen.append(to)
-			assert_eq(seen.size(), 24, "%s: all the page from %s" % [role, from])
+			assert_eq(seen.size(), places, "%s: all the page from %s" % [role, from])
 		page.free()
 
 
@@ -84,8 +100,9 @@ func test_the_card_has_room_for_every_skills_numbers() -> void:
 	var marks: Dictionary = Book.marks("skills")
 	for language: String in ["en", "fr"]:
 		Text.apply(language)
-		for role: String in CreateScreen.ROLES:
-			var page := _page(role, 14)
+		for walked: Array in _paths():
+			var role: String = walked[1]
+			var page := _page(walked[0], 14, role)
 			for known: bool in [false, true]:
 				for cell: Vector2i in page.cells:
 					var entry: Dictionary = page.cells[cell]["entry"]
@@ -100,13 +117,13 @@ func test_the_card_has_room_for_every_skills_numbers() -> void:
 					assert_gt(row.get_child_count(), 0, name)
 					assert_lte(row.get_combined_minimum_size().x, room, name)
 					row.free()
-				GameState.hero.skill_nodes.assign(Skills.tree(role).map(func(entry: Dictionary) -> String: return entry["id"]))
+				Whole.learn(GameState.hero, role)
 			page.free()
 
 
 func test_what_a_passive_changes_is_the_hero_before_and_after() -> void:
-	var page := _page("warrior", 11)
-	var skin: Dictionary = page.cells[Vector2i(1, 3)]["entry"]
+	var page := _page("warrior", 11, "juggernaut")
+	var skin: Dictionary = page.cells[Vector2i(0, 3)]["entry"]
 	var before := HeroRules.total_defense(GameState.hero, GameState.pack)
 	var row: Array = Skills.change(GameState.hero, GameState.pack, skin)[0]
 	assert_eq(row[1], str(before))
@@ -115,9 +132,9 @@ func test_what_a_passive_changes_is_the_hero_before_and_after() -> void:
 
 func test_a_press_chooses_and_does_no_more() -> void:
 	GameState.settings.reduce_motion = true
-	var page := _page("warrior", 2)
-	var slam := Vector2i(1, 2)
-	page._choose(Vector2i(0, 2))
+	var page := _page("warrior", 6, "juggernaut")
+	var slam := Vector2i(0, 2)
+	page._choose(Vector2i(1, 2))
 	page._press(slam)
 	assert_eq(page.selected, slam)
 	assert_does_not_have(GameState.hero.skill_nodes, page.cells[slam]["entry"]["id"])
@@ -131,20 +148,20 @@ func test_a_press_chooses_and_does_no_more() -> void:
 
 
 func test_a_skill_is_told_by_how_near_it_is() -> void:
-	var page := _page("warrior", 1)
+	var page := _page("warrior", 2)
 	var hero := GameState.hero
-	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(0, 2)]["entry"]), "known", "the skill they start with")
-	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 2)]["entry"]), "ready", "a point learns it now")
-	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 3)]["entry"]), "far", "needs the one before")
+	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 2)]["entry"]), "known", "the skill they start with")
+	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 3)]["entry"]), "ready", "a point learns it now")
+	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 5)]["entry"]), "far", "needs the one before")
 	hero.skill_points = 0
-	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 2)]["entry"]), "locked", "no point")
+	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 3)]["entry"]), "locked", "no point")
 
 
 ## However fast the choice moves on, the card comes to rest in its corners
 ## and the ring whole round the last one.
 func test_the_card_comes_to_rest_however_fast_the_choice_moves() -> void:
 	GameState.settings.reduce_motion = false
-	var page := _page("warrior", 12)
+	var page := _page("warrior", 12, "warlord")
 	for i in 6:
 		page._choose(Vector2i(i % 3, 2 + i % 2))
 		await wait_process_frames(2)
@@ -160,7 +177,7 @@ func test_the_card_comes_to_rest_however_fast_the_choice_moves() -> void:
 ## Every place takes a finger (44 px at least) and no other's.
 func test_a_finger_chooses_every_place() -> void:
 	GameState.settings.reduce_motion = true
-	var page := _page("mage", 12)
+	var page := _page("mage", 12, "pyromancer")
 	var rooms: Array[Control] = []
 	for node in page.book.get_children():
 		if (node as Control).mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND:
@@ -185,8 +202,9 @@ func test_a_finger_chooses_every_place() -> void:
 func test_every_card_is_read_whole_at_the_normal_size() -> void:
 	for language: String in ["en", "fr"]:
 		Text.apply(language)
-		for role: String in CreateScreen.ROLES:
-			var page := _page(role, 20)
+		for walked: Array in _paths():
+			var role: String = walked[1]
+			var page := _page(walked[0], 20, role)
 			for cell: Vector2i in page.cells:
 				page.selected = cell
 				page._layout()
@@ -201,8 +219,9 @@ func test_the_foot_holds_whatever_it_says() -> void:
 	var foot := Book.box(Book.marks("skills")["card"]["button"])
 	for language: String in ["en", "fr"]:
 		Text.apply(language)
-		for role: String in CreateScreen.ROLES:
-			var page := _page(role, 20)
+		for walked: Array in _paths():
+			var role: String = walked[1]
+			var page := _page(walked[0], 20, role)
 			page._forget()
 			var says := [page.status.text, "Only a skill you know can go on a key.", "That path isn't yours to walk now."]
 			for cell: Vector2i in page.cells:
@@ -225,7 +244,7 @@ func test_a_path_is_asked_about_before_it_is_walked() -> void:
 	page._act()
 	assert_true(not GameState.hero.path, "asked, not walked")
 	assert_eq(page.status.text, "For good. Once more to walk it.")
-	page._choose(Vector2i(0, 2))
+	page._choose(Vector2i(1, 2))
 	page._choose(camp)
 	page._act()
 	assert_true(not GameState.hero.path, "asked again")

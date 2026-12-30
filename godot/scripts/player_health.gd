@@ -30,6 +30,9 @@ var _drink_left := 0.0
 var _drink_ready_at := 0.0
 ## Drinks taken so far, for the harness's report.
 var drunk := 0
+## What the last blow that reached them weighed, what a ward took of it
+## counted; 0 for one that never landed (a foe's bite asks, for thorns).
+var blow := 0
 
 
 func _init(of: Player) -> void:
@@ -68,6 +71,7 @@ func _slip() -> void:
 ## lands, only a half-second guard against the other summons' bites: they
 ## count once, like any pack's.
 func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool) -> void:
+	blow = 0
 	if invulnerable or hero.dead or (not grace and GameClock.played() < _nipped_until):
 		return
 	var world := hero.world
@@ -84,6 +88,13 @@ func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool) -> v
 		# Steel taking the blow: the equip's two clinks.
 		Sound.play("ward")
 		world.fx.float_text(Text.t("warded"), hero.global_position + Player.OVER, Color(1.0, 0.72, 0.45))
+		return
+	blow = damage
+	damage = hero.lasting.soak(damage)
+	if damage == 0:
+		# The ward took it all: nothing of it reaches them but its moment.
+		_nipped_until = GameClock.played() + INVULNERABLE_SECONDS
+		hero.world.fx.skills.impact(hero, from, SkillFx.HERO_IMPACT_ALPHA)
 		return
 	var was := GameState.hero.hp
 	GameState.upkeep.hurt(damage)
@@ -114,13 +125,19 @@ func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool) -> v
 	if not grace:
 		_nipped_until = GameClock.played() + INVULNERABLE_SECONDS
 		return
+	spared(INVULNERABLE_SECONDS)
+
+
+## Nothing touches them for `seconds`, blinking as long as it lasts: a blink
+## each sixth of a second, never so faint that the hero is lost under a great
+## foe's opened body (Rimefang, a yeti).
+func spared(seconds: float) -> void:
 	invulnerable = true
-	# The blink lasts as long as the grace: three blinks, never so faint that
-	# the hero is lost under a great foe's opened body (Rimefang, a yeti).
-	var tween := hero.create_tween().set_loops(3)
-	tween.tween_property(hero.sprite, "modulate:a", BLINK, INVULNERABLE_SECONDS / 6.0)
-	tween.tween_property(hero.sprite, "modulate:a", 1.0, INVULNERABLE_SECONDS / 6.0)
-	hero.after(INVULNERABLE_SECONDS, func() -> void: invulnerable = false)
+	var blinks := maxi(3, roundi(seconds * 6.0))
+	var tween := hero.create_tween().set_loops(blinks)
+	tween.tween_property(hero.sprite, "modulate:a", BLINK, seconds / blinks / 2.0)
+	tween.tween_property(hero.sprite, "modulate:a", 1.0, seconds / blinks / 2.0)
+	hero.after(seconds, func() -> void: invulnerable = false)
 
 
 ## The hero knocked back by a blow from `from`.
@@ -175,6 +192,7 @@ func tick_ailments(delta: float) -> void:
 		if hp == 0:
 			hero.ailments.clear()
 			hero.die()
+			hp = GameState.hero.hp
 			break
 	hero.drawing.show_ailment()
 

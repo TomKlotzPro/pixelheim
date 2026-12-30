@@ -177,7 +177,7 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		elif at > 0:
 			GameState.hero.look[line] = named[index]
 	if flags.has("--level"):
-		_level_up(int(flags.value("--level")))
+		_level_up(int(flags.value("--level")), flags)
 	# `--town-tier N` previews the village at another age; without it
 	# a run shows the Hamlet its flows were written for (`--town-tier 0` is a
 	# new hero's Ashes).
@@ -321,15 +321,21 @@ static func before_first_map(flags: HarnessFlags) -> void:
 
 
 ## `--level N` (PIX-379, from playtest 4's driver): a hero of that level as
-## the game makes one, each level-up's growth and points; the stat points
-## two to one on the role's own stat and endurance, its tree bought in order
-## while points last, the band's kit worn, then healed whole. Before the
-## first map, so it's drawn in the kit and no skill's first-time hint shows.
-static func _level_up(level: int) -> void:
+## the game makes one, each level-up's growth and points; on the path
+## `--path` names, or the class's first as far as their rank goes; the stat
+## points two to one on the role's own stat and endurance, its tree bought in
+## order while points last, the band's kit worn, then healed whole. Before
+## the first map, so it's drawn in the kit and no skill's first-time hint
+## shows.
+static func _level_up(level: int, flags: HarnessFlags) -> void:
 	var hero := GameState.hero
 	while hero.level < level:
 		hero.xp = hero.xp_to_next
 		HeroRules.apply_level_ups(hero)
+	if flags.has("--path"):
+		hero.path = flags.path()
+	while not flags.has("--path") and Ranks.pending_tier(hero) > 0:
+		GameState.training.choose_path(Ranks.path_choices(hero)[0]["id"])
 	# The role's own stat: its starting weapon's.
 	var stat: String = Catalog.item(GameState.starter_weapon(hero.role_id))["scaling"]
 	var band := 0
@@ -348,7 +354,7 @@ static func _level_up(level: int) -> void:
 	var bought := true
 	while bought:
 		bought = false
-		for entry: Dictionary in Skills.tree(hero.role_id):
+		for entry: Dictionary in Skills.own(hero):
 			bought = GameState.training.buy_skill_node(entry["id"]) or bought
 	hero.hp = int(hero.stats["maxHp"])
 	hero.mp = int(hero.stats["maxMp"])

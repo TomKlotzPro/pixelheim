@@ -37,6 +37,10 @@ const ROLL := 220.0
 const ROLL_PAST := 20.0
 const ROLL_OPEN := 0.7
 const ROLL_PIECES := 11
+## A field's strike: how many of its strips come up on its ground, and how
+## faint its hit is on a foe, struck again every second.
+const FIELD_STRIPS := 6
+const FIELD_ALPHA := 0.7
 ## The impact sits under the blow's flash, knockback and stop.
 const IMPACT_ALPHA := 0.8
 ## On the hero it is fainter still (PIX-497: with their own flash and blink
@@ -54,6 +58,8 @@ var drawn := 0
 var _pool: Array[AnimatedSprite2D] = []
 ## The next to take back when every sprite is busy.
 var _oldest := 0
+## How many times a field has struck: each time its strips come up elsewhere.
+var _struck := 0
 
 
 func _init() -> void:
@@ -69,7 +75,7 @@ func _init() -> void:
 func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 	var look := ItemIcons.skill_look(String(skill["name"]))
 	var waits: Array[float] = []
-	if skill["kind"] == "heal":
+	if skill["kind"] != "damage":
 		_note(look["self"])
 		if play(look["self"], hero) != null:
 			waits.append(0.0)
@@ -82,20 +88,53 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 	var at := hero.global_position
 	if look["wave"] != "" and not targets.is_empty():
 		_roll(look["wave"], look["land"], at, targets)
+	# A chain goes on from each foe to the next, as long as a bolt flies.
+	var chain := skill.has("chain")
+	var lag := 0.0
 	for foe: Node2D in targets:
 		var way := foe.global_position - at
-		var wait := _strikes(look["round"])
+		var wait := lag + _strikes(look["round"])
 		if look["fall"] != "":
 			wait = FALL + (SHOWER / 2.0 if int(look["many"]) > 1 else 0.0)
 			_shower(look, foe, way)
 		elif look["fly"] != "":
-			wait = FLIGHT
-			fly(look["fly"], at, foe, foe.global_position, FLIGHT, look["hit"])
+			wait = lag + FLIGHT
+			_later(lag, _fly_at.bind(look["fly"], at, _id(foe), foe.global_position, look["hit"]))
 		else:
 			wait += way.length() / ROLL if look["wave"] != "" else 0.0
 			_later(wait, _play_on.bind(look["hit"], _id(foe), foe.global_position, way))
 		waits.append(wait + _strikes(look["hit"]))
+		if chain:
+			at = foe.global_position
+			lag += FLIGHT
 	return waits
+
+
+## A bolt off at a foe known by its id: at where it stood, if it has gone since.
+func _fly_at(strip: String, from: Vector2, foe: int, end: Vector2, hit: String) -> void:
+	fly(strip, from, instance_from_id(foe) as Node2D, end, FLIGHT, hit)
+
+
+## A field's strike (PlayerLasting) on the ground `wide` px round `centre`:
+## what falls there falls again, or its own strips (its look's "field") come
+## up here and there, and its hit plays on each of `foes`.
+func again(skill: Dictionary, centre: Vector2, wide: float, foes: Array) -> void:
+	var look := ItemIcons.skill_look(String(skill["name"]))
+	_note(look["field"])
+	if GameState.settings.reduce_motion:
+		return
+	var many := maxi(int(look["many"]) / 2, 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
+	for nth in many:
+		var spot := centre + Vector2.from_angle((_struck + nth) * 2.4) * wide * sqrt((nth + 0.5) / many)
+		if not _open(spot):
+			continue
+		if look["fall"] != "":
+			_later(PlayerLasting.EVERY * 0.7 * nth / many, _fall.bind(look["fall"], 0, spot, Vector2.RIGHT, look["land"]))
+		else:
+			_later(PlayerLasting.EVERY * 0.7 * nth / many, _play_on.bind(look["field"], 0, spot, Vector2.RIGHT))
+	_struck += 1
+	for foe: Node2D in foes:
+		play(look["hit"], foe, Vector2.ZERO, FIELD_ALPHA, foe.global_position - centre)
 
 
 ## How long a strip plays before it comes to the frame its blow lands on.

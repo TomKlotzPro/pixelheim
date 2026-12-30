@@ -49,13 +49,14 @@ func test_every_hint_has_words() -> void:
 func test_a_skill_learned_is_announced() -> void:
 	var state: Node = autofree(GameStateScript.new())
 	state.new_game("Robin", "warrior")
+	state.hero.level = 3
 	state.hero.skill_points = 2
 	var heard: Array = []
 	state.skill_learned.connect(func(entry: Dictionary, _key: int) -> void: heard.append(entry["id"]))
-	var bought: bool = state.training.buy_skill_node("warrior_shield_slam")
+	var bought: bool = state.training.buy_skill_node("warrior_rally")
 	assert_true(bought)
-	assert_eq(heard, ["warrior_shield_slam"])
+	assert_eq(heard, ["warrior_rally"])
 	# A passive is no button to press: no hint.
 	state.hero.skill_points = 2
-	state.training.buy_skill_node("warrior_iron_skin")
+	assert_true(state.training.buy_skill_node("warrior_executioner"))
 	assert_eq(heard.size(), 1)

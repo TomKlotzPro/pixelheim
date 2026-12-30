@@ -245,8 +245,8 @@ func wake(named: bool, loaded := {}) -> void:
 		slot_note = unread_note(slot, seen["kind"])
 		save_now()
 	else:
-		apply(saved)
 		slot_note = backup_note(seen)
+		apply(saved)
 	if slot != NO_SLOT and settings.last_slot != slot:
 		settings.last_slot = slot
 		settings.save_file()
@@ -262,8 +262,8 @@ func play_slot(target: int) -> bool:
 		return false
 	save_now()
 	_use_slot(target)
-	apply(seen["state"])
 	slot_note = backup_note(seen)
+	apply(seen["state"])
 	return true
 
 
@@ -444,6 +444,8 @@ func apply(state: Dictionary) -> void:
 	reveals.clear()
 	sky_told = {}
 	hero = HeroState.from_dict(state["hero"])
+	if Skills.settle(hero) and slot_note == "":
+		slot_note = Text.t("Your skill tree has grown: every skill point is yours to spend again.")
 	pack = InventoryState.from_dict(state)
 	settlement = SettlementState.from_dict(state)
 	progression = ProgressionState.from_dict(state)

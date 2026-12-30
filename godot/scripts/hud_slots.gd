@@ -266,14 +266,14 @@ func refuse(index: int) -> void:
 	on["flash"] = flash
 
 
-## The skills' shared turn after a cast (PlayerSkills.SKILL_TURN): a veil over
+## The skills' shared turn after a cast (PlayerSkills.turn): a veil over
 ## each skill's icon, drawing back up as the turn runs out.
 func _sweep(skills: Array) -> void:
 	if dock.world.player.skills.skill_ready:
 		_turn_from = -1.0
 	elif _turn_from < 0.0:
 		_turn_from = GameClock.played()
-	var high := veil_height(FACE.size.y, GameClock.played() - _turn_from, PlayerSkills.SKILL_TURN) if _turn_from >= 0.0 else 0.0
+	var high := veil_height(FACE.size.y, GameClock.played() - _turn_from, dock.world.player.skills.turn) if _turn_from >= 0.0 else 0.0
 	for index in slots.size():
 		var veil: ColorRect = slots[index]["veil"]
 		var has: bool = index < skills.size() and not (skills[index] as Dictionary).is_empty()

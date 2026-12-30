@@ -69,24 +69,9 @@ func forget_skills() -> bool:
 		return false
 	if Skills.FORGOT_SKILLS not in owner.hero.forgot:
 		owner.hero.forgot.append(Skills.FORGOT_SKILLS)
-	for node_id: String in forgotten:
-		var grants: Dictionary = Skills.node(owner.hero.role_id, node_id).get("grantStats", {})
-		for stat: String in ["maxHp", "maxMp"]:
-			if grants.has(stat):
-				owner.hero.stats[stat] = int(owner.hero.stats[stat]) - int(grants[stat])
-		owner.hero.skill_nodes.erase(node_id)
-		if node_id in owner.hero.skill_dock:
-			owner.hero.skill_dock[owner.hero.skill_dock.find(node_id)] = ""
 	# Ranks beyond the tree go back with it, and what they grew (PIX-217).
-	var ranks := 0
-	for track: Dictionary in Skills.beyond_tracks():
-		var rank := int(owner.hero.beyond.get(track["id"], 0))
-		ranks += rank
-		owner.hero.stats["maxHp"] = int(owner.hero.stats["maxHp"]) - int(track.get("maxHp", 0)) * rank
-	owner.hero.beyond = {}
-	owner.hero.hp = mini(owner.hero.hp, int(owner.hero.stats["maxHp"]))
-	owner.hero.mp = mini(owner.hero.mp, int(owner.hero.stats["maxMp"]))
-	owner.hero.skill_points += forgotten.size() + ranks
+	owner.hero.skill_points += Skills.forgotten_points(owner.hero)
+	Skills.take_back(owner.hero)
 	owner.pack.gold -= cost
 	owner.pack_changed()
 	owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))

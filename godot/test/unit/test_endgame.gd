@@ -19,9 +19,7 @@ func test_a_whole_trees_spare_points_buy_ranks_beyond_it() -> void:
 	hero.skill_points = 3
 	var power: Dictionary = Skills.beyond_tracks()[0]
 	assert_false(Skills.can_buy_beyond(hero, power), "not before the tree is whole")
-	for entry: Dictionary in Skills.tree(hero.role_id):
-		if entry["id"] not in hero.skill_nodes:
-			hero.skill_nodes.append(entry["id"])
+	preload("res://test/whole_tree.gd").learn(hero)
 	assert_true(Skills.beyond_open(hero))
 	var before := float(HeroRules.passives(hero, state.pack)["skillPower"])
 	assert_true(state.training.buy_beyond("power"))
@@ -36,9 +34,7 @@ func test_a_whole_trees_spare_points_buy_ranks_beyond_it() -> void:
 
 func test_forgetting_gives_the_ranks_back_too() -> void:
 	var hero: HeroState = state.hero
-	for entry: Dictionary in Skills.tree(hero.role_id):
-		if entry["id"] not in hero.skill_nodes:
-			hero.skill_nodes.append(entry["id"])
+	preload("res://test/whole_tree.gd").learn(hero)
 	hero.skill_points = 2
 	state.training.buy_beyond("vigor")
 	state.training.buy_beyond("steal")
@@ -65,8 +61,7 @@ func test_potions_heal_a_share_of_a_grown_hero() -> void:
 func test_the_rank_up_tells_the_truth() -> void:
 	var hero: HeroState = state.hero
 	assert_false(Skills.tree_whole(hero))
-	for entry: Dictionary in Skills.tree(hero.role_id):
-		hero.skill_nodes.append(entry["id"])
+	preload("res://test/whole_tree.gd").learn(hero)
 	assert_true(Skills.tree_whole(hero))
 	assert_false(Skills.all_learned(hero))
 	for track: Dictionary in Skills.beyond_tracks():

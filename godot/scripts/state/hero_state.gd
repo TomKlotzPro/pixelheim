@@ -37,6 +37,9 @@ var jobs := {}
 var spec: Variant = null
 var path: Variant = null
 var mastery: Variant = null
+## What a skill lends them for a while (PlayerSkills.bestow): {key, passive,
+## until}, `until` on GameClock.played. A fight's, never saved.
+var boons: Array[Dictionary] = []
 
 
 ## XP from one level to the next (PIX-141): it climbs, so kills that pay

@@ -267,13 +267,15 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 		GameState.hero, GameState.pack, body.fighter,
 		GameState.settlement.bard_song == true, GameState.roll, GameState.holdings.song_crit(), GameState.household.home_buff("crit") + (1.0 if primed else 0.0)
 	)
-	# A slain boss's edge sharpens every blow a while.
-	var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale() * weight))
+	# A slain boss's edge sharpens every blow a while; a foe already ailing
+	# feels it more under some passives.
+	var passives := HeroRules.passives(GameState.hero, GameState.pack)
+	var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale() * weight * HeroRules.against(body.ailments.kinds(), passives)))
 	var had := int(body.fighter["hp"])
 	# Asked now: the blow may fell it.
 	var onward := _spread(body, struck_by["spread"]) if first and struck_by.has("spread") else []
 	world.fx.skills.impacts_held = lands != ""
-	body.take_hit(dealt, hero.global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"] or opened, Sound.blow_for(GameState.pack.worn_items().get("weapon", "")), counter or struck_by.get("heavy", false))
+	body.take_hit(dealt, hero.global_position, HeroRules.infliction(passives["attackInflict"], passives), swing["crit"] or opened, Sound.blow_for(GameState.pack.worn_items().get("weapon", "")), counter or struck_by.get("heavy", false))
 	world.fx.skills.impacts_held = false
 	# What it took, not what a guard turned aside: a hero who stood swinging
 	# at a raised guard would heal as if every blow landed.
@@ -312,9 +314,11 @@ func counter_landed() -> void:
 
 
 ## The gold rim while a counter-blow waits, a pale one while a held arrow is
-## at its best.
+## at its best, a ward's while one holds.
 func show_counter() -> void:
 	var rim := UiStyle.GOLD if GameClock.played() < counter_until else Sweep.STEEL[1] if drawn and craft.sweet(GameClock.played()) else Color.TRANSPARENT
+	if rim == Color.TRANSPARENT and hero.lasting.ward > 0:
+		rim = Color(PlayerLasting.WARDED, 0.8)
 	(hero.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT if hero.dead else rim)
 
 

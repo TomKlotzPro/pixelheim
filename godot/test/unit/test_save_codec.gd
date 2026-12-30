@@ -50,12 +50,32 @@ func test_every_fixture_comes_back_from_a_save_the_same() -> void:
 
 func test_a_fixture_saved_again_is_the_file_it_was() -> void:
 	# Its sections, field for field: the card and the version are written
-	# afresh with every save.
+	# afresh with every save. A hero from before the paths had skills of their
+	# own has their points back (Skills.settle): theirs is what it was but for
+	# what they had learned, and what that had grown.
 	for path in _fixtures():
 		var raw: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string(path))
 		var again := SaveCodec.to_file(_loaded(FileAccess.get_file_as_string(path)).to_dict(), raw["savedAt"])
 		for key: String in SECTIONS + ["pixelheim", "savedAt", "playSeconds"]:
-			assert_eq(again.get(key), raw.get(key), "%s: %s" % [path, key])
+			var was: Variant = raw.get(key)
+			var now: Variant = again.get(key)
+			if key == "hero" and now["skills"]["nodes"] != was["skills"]["nodes"]:
+				assert_eq(int(now["skillPoints"]), Skills.earned(int(now["level"])), "%s: every point back" % path)
+				was = _unlearned(was)
+				now = _unlearned(now)
+			assert_eq(now, was, "%s: %s" % [path, key])
+
+
+## A file's hero less what their skills are and grew.
+func _unlearned(section: Dictionary) -> Dictionary:
+	var out := section.duplicate(true)
+	for key in ["skillPoints", "hp", "mp"]:
+		out.erase(key)
+	for key in ["maxHp", "maxMp"]:
+		out["stats"].erase(key)
+	for key in ["nodes", "path", "spec", "dock", "beyond"]:
+		out["skills"].erase(key)
+	return out
 
 
 func test_what_a_save_names_is_still_in_the_game() -> void:

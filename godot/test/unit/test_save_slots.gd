@@ -211,7 +211,11 @@ func test_importing_writes_the_slot_and_plays_it() -> void:
 	state.import_into(2, imported)
 	assert_eq(state.slot, 2)
 	assert_eq(state.hero.hero_name, "Brann")
-	assert_eq(slots.read(2), imported)
+	var written := slots.read(2)
+	for key: String in imported:
+		if key != "hero":
+			assert_eq(written[key], imported[key], key)
+	assert_eq(written["hero"]["mastery"], imported["hero"]["mastery"], "the hero themself, their skills settled")
 	var settings := GameSettings.new(DIR + "/settings.cfg")
 	settings.load_file()
 	assert_eq(settings.last_slot, 2, "the next launch continues the imported hero")

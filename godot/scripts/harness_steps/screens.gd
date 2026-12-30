@@ -22,7 +22,7 @@ func step_rankup() -> void:
 	var hero := GameState.hero
 	# With `--path` the steps already walked are, so no fork holds the moment.
 	if flags.has("--path"):
-		hero.path = Array(flags.list("--path"))
+		hero.path = flags.path()
 	hero.level = (HeroRules.rank_index(hero.level) + 1) * 5 - 1
 	hero.xp_to_next = HeroState.xp_to_next_for(hero.level)
 	hero.xp = hero.xp_to_next
@@ -39,8 +39,9 @@ func step_rankup() -> void:
 
 func step_path() -> void:
 	# A path already walked: `--path juggernaut,bastion`.
-	GameState.hero.path = Array(flags.list("--path"))
-	Skills.place_on_dock(GameState.hero, "path")
+	GameState.hero.path = flags.path()
+	if not GameState.hero.path.is_empty():
+		Skills.place_on_dock(GameState.hero, "path")
 
 
 func step_stats() -> void:

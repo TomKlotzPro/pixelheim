@@ -45,7 +45,7 @@ static var _pencilled := {}
 ## rows 0-1 (branch a, b; a column a rank), the tree's tiers on rows 2-7 (a
 ## column a bough).
 var cells := {}
-var selected := Vector2i(0, 2)
+var selected := Vector2i(1, 2)
 ## Where each name of the tree is written (`_spots`).
 var names := {}
 ## What changes as the hero learns: the names, the medallions, the camps.
@@ -109,11 +109,15 @@ func _open() -> void:
 	_marks = Book.marks("skills")
 	open_book("Skills", _marks["title"])
 	var hero := GameState.hero
-	for entry: Dictionary in Skills.tree(hero.role_id):
+	for entry: Dictionary in Skills.own(hero):
 		cells[Vector2i(int(entry["branch"]), 2 + int(entry["tier"]))] = {"kind": "node", "entry": entry}
+	# shortcut: two summits a page; a mage's four schools come two by two, the
+	# hero's own among them, until the climb is drawn with four.
+	var walked := HeroRules.walked(hero)
+	var summits: Array = ["c", "d"] if not walked.is_empty() and HeroRules.path_node(walked[0])["branch"] in ["c", "d"] else ["a", "b"]
 	for node: Dictionary in Bestiary.path_nodes():
-		if node["roleId"] == hero.role_id:
-			cells[Vector2i(int(node["tier"]) - 1, 0 if node["branch"] == "a" else 1)] = {"kind": "path", "entry": node}
+		if node["roleId"] == hero.role_id and node["branch"] in summits:
+			cells[Vector2i(int(node["tier"]) - 1, summits.find(node["branch"]))] = {"kind": "path", "entry": node}
 	names = _spots()
 	_draw_tree(hero)
 	_draw_thread(false)
@@ -699,9 +703,9 @@ func _picture(entry: Dictionary, path: bool) -> void:
 ## upgrade's own words name that skill, and both ran into the card's frame.
 func _kind_line(entry: Dictionary) -> String:
 	var kind := _kind_label(entry["kind"])
-	if not entry.has("requires") or entry["kind"] == "upgrade":
+	if not entry.has("path"):
 		return kind
-	return Text.t("%s, path of %s") % [kind, cells[Vector2i(int(entry["branch"]), 2)]["entry"]["name"]]
+	return Text.t("%s, path of %s") % [kind, HeroRules.path_node(entry["path"])["name"]]
 
 
 ## What a skill is, in a word.
@@ -761,23 +765,24 @@ func _figures(entry: Dictionary, path: bool, room: float) -> HBoxContainer:
 	return row
 
 
-## A skill's cost and punch, as the web prints it; a heal's, what it restores
-## in this hero's hands, its upgrades in.
+## A skill's cost and punch, as the web prints it, a second's for one that
+## lasts; what a heal restores and a ward takes in this hero's hands, its
+## upgrades in; the cost alone for what has no number of its own.
 func _numbers(entry: Dictionary) -> String:
 	if not entry.has("skill"):
 		return ""
 	var skill := Skills.priced(GameState.hero, (entry["skill"] as Dictionary).duplicate())
-	if skill["kind"] == "heal":
-		for known: Dictionary in Skills.hero_skills(GameState.hero):
-			if known["key"] == entry.get("id", ""):
-				skill = known
-		return "%s · %s %s" % [Text.t("heals %d") % Skills.heal_power(GameState.hero, GameState.pack, skill), skill["mpCost"], Skills.resource_label(GameState.hero.role_id)]
-	if skill["kind"] != "damage":
-		return ""
-	var verb := "damage to all" if skill.get("area", false) else "damage"
+	for known: Dictionary in Skills.hero_skills(GameState.hero):
+		if known["key"] == entry.get("id", ""):
+			skill = known
 	var cost := "%s %s" % [skill["mpCost"], Skills.resource_label(GameState.hero.role_id)]
 	if skill.get("hpCost", 0) > 0:
 		cost += Text.t(" + %d HP") % skill["hpCost"]
+	if skill["kind"] == "heal":
+		return "%s · %s" % [Text.t("heals %d") % Skills.heal_power(GameState.hero, GameState.pack, skill), cost]
+	if skill["kind"] == "self":
+		return "%s · %s" % [Text.t("takes %d for you") % Skills.ward_power(GameState.hero, GameState.pack, skill), cost] if skill.has("ward") else cost
+	var verb := "a second" if skill.has("field") else "damage to all" if skill.get("area", false) else "damage"
 	return Text.t("%sx %s %s · %s") % [Text.decimal(float(skill["multiplier"])), Text.t(Skills.ABBR.get(skill["stat"], skill["stat"])), Text.t(verb), cost]
 
 

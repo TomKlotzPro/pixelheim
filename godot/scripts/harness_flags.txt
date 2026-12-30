@@ -27,7 +27,7 @@ hints |  | the first-time hints on and none seen yet, as a new player has them (
 shadows |  | the night's shadows on (Options: Shadows), as a player can set them; off by default
 --role | <id> | a new hero of that role before the first map, its starting weapon in hand (PIX-379): warrior, mage, ranger, cleric, paladin, rogue or necromancer; the report adds hero=
 --hero-look | <cut,hair,skin> | how the hero looks, by HeroArt.CHOICES (braid,jet,umber); with create, chosen on the page
---level | <n> | a hero of that level as the game makes one (PIX-379): its level-ups' health, mana and points, the stat points 2:1 on its weapon's stat and endurance, its role's tree bought in order, a kit of gear for the level worn; the rank's title (the hero looks the same at every rank); the report adds hero=
+--level | <n> | a hero of that level as the game makes one (PIX-379): its level-ups' health, mana and points, the stat points 2:1 on its weapon's stat and endurance, a path walked (--path), its skills bought in order, a kit of gear for the level worn; the rank's title (the hero looks the same at every rank); the report adds hero=
 --town-tier | <n> | the village at that age (default the Hamlet the flows were written for; 0 is a new hero's Ashes)
 --built | <ids> | those village projects built too, whatever the age (PIX-283: --town-tier 0 --built the_inn is the Ashes with only Sela's inn rebuilt)
 --freed | <ids> | those foes' camps freed by the crown's troops (realm.json's `camps`)
@@ -85,7 +85,7 @@ worldmap |  | the world map (with the lairs the board posts: --hunted) | worldma
 rankup |  | enough XP to cross into the next rank: the ascension plays; the report adds ascension= and motes= (PIX-244) | rankup | 270
 walk-path |  | with rankup: walk the new rank's path
 --rank-beat | <beat> | with rankup: the ascension held still at that beat (hush, lift, flare, named, unlocks, settled; PIX-244); the report adds ascension= and motes=
---path | <ids> | a path already walked (juggernaut,bastion) | path | 280
+--path | <ids> | a path already walked (juggernaut,bastion), or its last step alone (unbroken: those before it too); with --level its skills are bought (unsaid, the class's first path as far as the level's rank goes; none, no path yet) | path | 280
 stats |  | the stats sheet, points to spend | stats | 290
 skills |  | the skills sheet, points to spend | skills | 300
 create |  | hero creation over the title, a role picked (--role, else the ranger) and a name typed | create | 310
@@ -161,7 +161,7 @@ pack |  | with fight: the foe's pack round it, Foes.PACK_SIZE of its kind all on
 alone |  | with fight: every other foe on the map gone first (a Vault guardian's room has a pack of its own)
 --reads | <share> | with --roll: only that share of the blows told on the hero is rolled, at an even beat (0.5: every other one), the rest taken as they come: a player who fights decently, not perfectly
 --drink | <key|pack> | with fight, kill and hurt: the hero drinks once under half their health (PIX-694), by the heal key or from the pack, opened and read a moment
-skilled |  | with fight and kill: the hero casts too, the strongest strike they can pay for that reaches, or a heal under half their health; the report adds casts=
+skilled |  | with fight and kill: the hero casts too, the strongest strike they can pay for that reaches, a ward, a boon or what else lasts once the last has run out, or a heal under half their health; the report adds casts=
 rollaway |  | with fight: after it the hero rolls twice away from the foe, as the first hint teaches, and the report adds foes= (PIX-493) | rollaway | 685
 --pack-size | <n> | with pack: n foes in it in place of Foes.PACK_SIZE (PIX-492: five felled in one fight)
 ontell |  | with fight: once a foe's trick shows its mark (a loud one's arm, a reloading gunner's clock), the hero stands a row over that foe, on its mark (PIX-667) | ontell | 687

@@ -34,9 +34,7 @@ func _page(role: String, whole := false, points := 3) -> StatsScreen:
 	_lend(role)
 	GameState.hero.stat_points = points
 	if whole:
-		for entry: Dictionary in Skills.tree(role):
-			if entry["id"] not in GameState.hero.skill_nodes:
-				GameState.hero.skill_nodes.append(entry["id"])
+		preload("res://test/whole_tree.gd").learn(GameState.hero)
 		GameState.hero.skill_points = points
 	var page := StatsScreen.new()
 	add_child_autofree(page)

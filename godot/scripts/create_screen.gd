@@ -532,7 +532,7 @@ func _show_skill() -> void:
 	Layout.clear(_seats)
 	Layout.clear(_names)
 	skill_chips.clear()
-	var skills: Array = Catalog.role(_role())["skills"]
+	var skills := Skills.craft(_role())
 	for index in skills.size():
 		var seat: Array = marks["seats"][index]
 		var read := index == skill_index
@@ -616,7 +616,7 @@ func _write_card() -> void:
 	cells.clear()
 	for index in STATS.size():
 		_number(index)
-	_say_skill(Catalog.role(_role())["skills"][skill_index], mark["skill"], lead)
+	_say_skill(Skills.craft(_role())[skill_index], mark["skill"], lead)
 
 
 ## A number: its short name, itself, and its pencil in the box, as long as

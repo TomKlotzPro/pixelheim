@@ -2175,25 +2175,15 @@
       "pitch": "Steel and stubbornness",
       "baseStats": {"maxHp": 42, "maxMp": 8, "strength": 9, "intelligence": 3, "dexterity": 5, "defense": 5, "endurance": 8},
       "growth": {"maxHp": 7, "maxMp": 1},
-      "resource": "endurance",
-      "skills": [
-        {"name": "Power Strike", "description": "A crushing blow dealing heavy physical damage.", "unlockLevel": 1},
-        {"name": "Shield Slam", "description": "A staggering bash that can stun the enemy for a second.", "unlockLevel": 3},
-        {"name": "Berserk", "description": "Reckless fury: massive damage, but it costs 8 HP.", "unlockLevel": 6}
-      ]
+      "resource": "endurance"
     },
     "mage": {
       "name": "Mage",
-      "description": "Glass cannon. Fragile, but Fireball melts anything with a face.",
+      "description": "Glass cannon. Fire, frost, lightning or the forest: you choose what it fires.",
       "pitch": "Glass cannon, loud spells",
       "baseStats": {"maxHp": 28, "maxMp": 24, "strength": 3, "intelligence": 10, "dexterity": 4, "defense": 2, "endurance": 3},
       "growth": {"maxHp": 6, "maxMp": 5},
-      "resource": "mana",
-      "skills": [
-        {"name": "Fireball", "description": "Hurls a fireball for heavy magic damage.", "unlockLevel": 1},
-        {"name": "Ignite", "description": "Sets the enemy ablaze, burning it for 3 seconds.", "unlockLevel": 3},
-        {"name": "Frost Nova", "description": "A blast of cold that can freeze the enemy solid.", "unlockLevel": 6}
-      ]
+      "resource": "mana"
     },
     "rogue": {
       "name": "Rogue",
@@ -2201,12 +2191,7 @@
       "pitch": "Fast, sharp, gone",
       "baseStats": {"maxHp": 34, "maxMp": 12, "strength": 6, "intelligence": 4, "dexterity": 10, "defense": 3, "endurance": 6},
       "growth": {"maxHp": 6, "maxMp": 2},
-      "resource": "endurance",
-      "skills": [
-        {"name": "Backstab", "description": "Strikes a vital spot for heavy dexterity damage.", "unlockLevel": 1},
-        {"name": "Poison Blade", "description": "A coated dagger that leaves the enemy poisoned.", "unlockLevel": 3},
-        {"name": "Shadowstep", "description": "Vanish and reappear behind the enemy for a devastating strike.", "unlockLevel": 6}
-      ]
+      "resource": "endurance"
     },
     "cleric": {
       "name": "Cleric",
@@ -2214,12 +2199,7 @@
       "pitch": "Holds the line, heals it too",
       "baseStats": {"maxHp": 42, "maxMp": 18, "strength": 6, "intelligence": 7, "dexterity": 4, "defense": 6, "endurance": 4},
       "growth": {"maxHp": 6, "maxMp": 4},
-      "resource": "mana",
-      "skills": [
-        {"name": "Mend", "description": "Channels light to restore health.", "unlockLevel": 1},
-        {"name": "Smite", "description": "Searing radiance burns the enemy.", "unlockLevel": 3},
-        {"name": "Sanctuary", "description": "A ward of light that heals and purges all ailments.", "unlockLevel": 6}
-      ]
+      "resource": "mana"
     },
     "ranger": {
       "name": "Ranger",
@@ -2227,12 +2207,7 @@
       "pitch": "Death at a distance",
       "baseStats": {"maxHp": 36, "maxMp": 10, "strength": 5, "intelligence": 4, "dexterity": 9, "defense": 3, "endurance": 7},
       "growth": {"maxHp": 6, "maxMp": 1},
-      "resource": "endurance",
-      "skills": [
-        {"name": "Aimed Shot", "description": "A measured arrow to a weak point for heavy dexterity damage.", "unlockLevel": 1},
-        {"name": "Barbed Arrow", "description": "A cruel arrowhead that leaves the wound poisoned.", "unlockLevel": 3},
-        {"name": "Rain of Arrows", "description": "The sky darkens. Everything under it regrets something.", "unlockLevel": 6}
-      ]
+      "resource": "endurance"
     },
     "paladin": {
       "name": "Paladin",
@@ -2240,12 +2215,7 @@
       "pitch": "Armour outside, faith inside",
       "baseStats": {"maxHp": 44, "maxMp": 14, "strength": 8, "intelligence": 5, "dexterity": 3, "defense": 6, "endurance": 5},
       "growth": {"maxHp": 7, "maxMp": 2},
-      "resource": "mana",
-      "skills": [
-        {"name": "Judgement", "description": "A blessed blow of righteous strength.", "unlockLevel": 1},
-        {"name": "Lay on Hands", "description": "Healing light through gauntleted palms.", "unlockLevel": 3},
-        {"name": "Consecrate", "description": "Holy fire that clings: damage now, burning after.", "unlockLevel": 6}
-      ]
+      "resource": "mana"
     },
     "necromancer": {
       "name": "Necromancer",
@@ -2253,22 +2223,17 @@
       "pitch": "Everything they touch keeps dying",
       "baseStats": {"maxHp": 30, "maxMp": 22, "strength": 3, "intelligence": 9, "dexterity": 4, "defense": 2, "endurance": 3},
       "growth": {"maxHp": 6, "maxMp": 5},
-      "resource": "mana",
-      "skills": [
-        {"name": "Soul Bolt", "description": "A lash of stolen life for heavy magic damage.", "unlockLevel": 1},
-        {"name": "Blight", "description": "A creeping rot that poisons for 4 seconds.", "unlockLevel": 3},
-        {"name": "Grave Chill", "description": "The cold of the tomb: damage, and the enemy may freeze in fear.", "unlockLevel": 6}
-      ]
+      "resource": "mana"
     }
   },
   "skillRoots": {
-    "warrior": ["warrior_power_strike", "warrior_shield_slam", "warrior_berserk"],
-    "mage": ["mage_fireball", "mage_ignite", "mage_frost_nova"],
-    "rogue": ["rogue_backstab", "rogue_poison_blade", "rogue_shadowstep"],
-    "cleric": ["cleric_mend", "cleric_smite", "cleric_sanctuary"],
-    "ranger": ["ranger_aimed_shot", "ranger_barbed_arrow", "ranger_rain"],
-    "paladin": ["paladin_judgement", "paladin_lay_on_hands", "paladin_consecrate"],
-    "necromancer": ["necro_soul_bolt", "necro_blight", "necro_grave_chill"]
+    "mage": ["mage_arcane_bolt"],
+    "warrior": ["warrior_power_strike"],
+    "rogue": ["rogue_backstab"],
+    "cleric": ["cleric_mend"],
+    "ranger": ["ranger_aimed_shot"],
+    "paladin": ["paladin_judgement"],
+    "necromancer": ["necro_soul_bolt"]
   },
   "places": {
     "overworld": "The Ashenreach",

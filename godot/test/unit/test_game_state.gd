@@ -118,7 +118,7 @@ func test_carry_passives_count_skills_and_only_the_deepest_path_step() -> void:
 	var carry := func() -> int: return HeroRules.passives(hero, InventoryState.new())["carryBonus"]
 	assert_eq(carry.call(), 0)
 	hero.skill_nodes.append("ranger_fieldcraft")
-	assert_eq(carry.call(), 15)
+	assert_eq(carry.call(), 0, "a skill of a path not walked gives nothing")
 	hero.spec = "beastmaster"  # a pre-graph save walks its spec
 	assert_eq(carry.call(), 35)
 	hero.path = ["beastmaster", "packlord"]

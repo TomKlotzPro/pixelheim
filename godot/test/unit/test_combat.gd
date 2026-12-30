@@ -64,7 +64,7 @@ func test_hero_damage_matches_the_web() -> void:
 
 func test_an_inspired_crit_matches_the_web() -> void:
 	var ranger := HeroState.create("R", "ranger")
-	ranger.skill_nodes.append("ranger_deadeye")
+	ranger.skill_nodes.append("ranger_trailblazer")
 	ranger.path = ["beastmaster"]
 	var pack := InventoryState.new()
 	var bow := InventoryState.create_gear("hunting_bow")
@@ -72,8 +72,8 @@ func test_an_inspired_crit_matches_the_web() -> void:
 	pack.equipped = {"weapon": bow["uid"]}
 	assert_eq(Bestiary.hero_attack_damage(ranger, pack, Bestiary.spawn("wolf"), true, _dice([0.05, 0.5])), 21)
 	var passives := HeroRules.passives(ranger, pack)
-	assert_eq(passives["carryBonus"], 20)
-	assert_almost_eq(passives["critChance"], 0.1, 0.0001)
+	assert_eq(passives["carryBonus"], 35, "the path's and the skill's")
+	assert_almost_eq(passives["critChance"], 0.0, 0.0001)
 	assert_true(passives["poisonResist"])
 	assert_false(passives["stunResist"])
 

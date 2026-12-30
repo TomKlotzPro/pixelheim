@@ -375,6 +375,7 @@ class FakeFight extends Foes:
 ## and how often it was struck.
 class FakeFoe extends Node2D:
 	var fighter := Bestiary.spawn("wolf")
+	var ailments := Ailments.new()
 	var stance := {"edge": 14.0}
 	var dying := false
 	var faded := false
@@ -415,6 +416,7 @@ func _hero() -> CharacterBody2D:
 func _rogue() -> CharacterBody2D:
 	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
 	lent.new_game("Robin", "rogue")
+	lent.hero.path = ["assassin"]
 	lent.hero.skill_nodes.append("rogue_shadowstep")
 	lent.hero.skill_dock.assign(["rogue_shadowstep"])
 	lent.hero.mp = 50
