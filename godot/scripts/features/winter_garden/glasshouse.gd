@@ -9,11 +9,14 @@ extends Node2D
 
 const MAP := "castle_garden"
 const GLASS := "glass_wall"
-## How bright the flags are where the sun, the moon and the sky's own light
-## fall on them.
-const SUN_ENERGY := 1.0
+## How bright the flags are where the sun falls on them, a high one (x) and a
+## low one (y): on the browser's canvas, and on the desktop app's linear one
+## (DesktopLook), where as much light shows less. Then the moon's and the
+## sky's own.
+const SUN_ENERGY := Vector2(0.42, 1.25)
+const SUN_LINEAR := Vector2(0.95, 1.4)
 const MOON_ENERGY := 0.7
-const SKY_ENERGY := 0.2
+const SKY_ENERGY := 0.16
 const SKY := Color(0.86, 0.95, 1.0)
 ## A low sun's gold on the flags: the cave's (RoofGarden.LOW) lay pink on them.
 const LOW := Color(1.0, 0.8, 0.36)
@@ -74,7 +77,7 @@ func pane(foot: Vector2) -> void:
 	look.set_shader_parameter("lit", WorldArt.texture("furniture", GLASS, 0, true).atlas)
 	glass.material = look
 	add_child(glass)
-	light = Lights.make(foot, 1.0, RoofGarden.HIGH, SUN_ENERGY, false, squares(said["glasshouse"]))
+	light = Lights.make(foot, 1.0, RoofGarden.HIGH, MOON_ENERGY, false, squares(said["glasshouse"]))
 	light.remove_from_group("lights")
 	light.texture_scale = 1.0
 	light.offset = Vector2(0, light.texture.get_height() / 2.0)
@@ -121,7 +124,8 @@ func turn(steps: float) -> void:
 	var low := clampf(inverse_lerp(DayNight.SHADOW_NOON, 1.0, Vector2(cast.x, cast.y).length()), 0.0, 1.0)
 	light.transform = Transform2D(Vector2.RIGHT, Vector2(clampf(cast.x, -1.0, 1.0) * SLANT, 1.0 + 0.2 * low), light.position)
 	light.color = DesktopLook.canvas_color(RoofGarden.MOON if by_moon else RoofGarden.HIGH.lerp(LOW, low), DesktopLook.linear)
-	light.energy = cast.z * (1.0 - 0.9 * rain) * (MOON_ENERGY if by_moon else SUN_ENERGY * (1.0 + 0.35 * low))
+	var strong := SUN_LINEAR if DesktopLook.linear else SUN_ENERGY
+	light.energy = cast.z * (1.0 - 0.9 * rain) * (MOON_ENERGY if by_moon else lerpf(strong.x, strong.y, low))
 	var look := glass.material as ShaderMaterial
 	look.set_shader_parameter("sky", LightRig.clouded(Lights.outdoor(steps), rain, 0.0))
 	look.set_shader_parameter("night", dark * (1.0 - rain))

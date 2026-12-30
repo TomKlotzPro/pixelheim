@@ -39,7 +39,7 @@ def garden_floor(c, worn):
     q = np.hypot((xx - bx) / 78, (yy - by) / 43)
     a = (np.degrees(np.arctan2((yy - by) / 43, (xx - bx) / 78)) + 360) % 360
     g = rng(5)
-    for lo, hi, n, t in ((.84, 1.0, 40, 4), (.60, .84, 30, 3)):
+    for lo, hi, n, t in ((.84, 1.0, 40, 3), (.60, .84, 30, 2)):
         ring = (q < hi) & (q >= lo)
         k = (a * n / 360).astype(int)
         tones = t + g.choice([0, 0, 0, 0, -1], n)

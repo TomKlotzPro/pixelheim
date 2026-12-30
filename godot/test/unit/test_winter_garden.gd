@@ -23,7 +23,7 @@ func test_the_hour_comes_through_the_glass() -> void:
 	garden.turn(_at(12.0))
 	var noon := garden.light.energy
 	var aslant := garden.light.transform.y.x
-	assert_gt(noon, 0.5, "the sun lies on the flags")
+	assert_gt(noon, 0.3, "the sun lies on the flags")
 	garden.turn(_at(17.5))
 	assert_gt(garden.light.transform.y.x, aslant + 0.1, "a low one's comes in aslant")
 	assert_lt(garden.light.color.b, garden.light.color.r * 0.7, "and gold")
