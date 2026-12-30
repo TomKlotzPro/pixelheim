@@ -278,8 +278,7 @@ def mouth(c, x0, wide, y0, left, boarded):
 
 def gate_east(boarded=False):
     """The arch in the old east wall, that nobody had a use for until there was something to walk to: the guard's walk goes on over the way, which
-    runs beneath from left to right, between a tower that kept its hat and one that gave its own for tiles. One leaf of the door is left, swung
-    out: the other burnt very well, that winter. `boarded`: before anybody had time for it."""
+    runs beneath from left to right, between a tower that kept its hat and one that gave its own for tiles. `boarded`: before anybody had time for it."""
     c, yy, xx = canvas(84, 172)
     g, left = 164, 40                                         # g: the bottom of the second row of wall past the way; left: the wall's own column
     cx, far = left + 6, g - 32 - SPAN
@@ -292,13 +291,6 @@ def gate_east(boarded=False):
     walls.cone(c, cx, far - 72, far - 45, 16, 11, lean=1.5)
     c.rect(cx + 1, far - 76, cx + 1, far - 71, C(T, 3)); ball(c, cx + 1, far - 77, 1.4, 1.4, S, (4, 3, 1, 0))
     walls.slit(c, cx - 9, far - 20, lit=not boarded)
-    if not boarded:                                           # the leaf, its face to us
-        def door(n):
-            m = poly(n.h, n.w, [(left - 23, far - 17), (left - 14, far - 22), (left - 5, far - 23), (left - 5, far + 4), (left - 23, far + 4)])
-            walls.planks(n, m, left - 14, 5)
-            for y in (far - 13, far - 1):
-                walls.strap(n, left - 20, left - 7, y, False)
-        lay(c, door)
     mouth(c, left - 5, 4, far, True, boarded); mouth(c, left + 14, 11, far, False, boarded)
     c.rect(left - 4, far + SPAN - TALL - 12, left + 13, far + SPAN + 8, C(S, 2))
     for n in range(3):                                        # the walk goes on over it, as it does on the wall
@@ -327,22 +319,32 @@ def gate_east(boarded=False):
         lantern(c, left - 13, far - 32)
         c.rect(left - 10, far - 34, left - 6, far - 34, C('blackiron', 3)); c.rect(left - 10, far - 33, left - 10, far - 33, C('blackiron', 2))
     ink(c)
-    if not boarded:
-        tuft(c, left - 24, far + 4, 3)
-    return stand_(c, left + 7.5, g)
+    return stand_(c, left + 7.5, g, *(() if boarded else [(left - 10, far - 26)]))
 
 
-def stand_(c, x, g):
+def leaf():
+    """What is left of its door, swung out, its face to us: the other one burnt very well, that winter."""
+    c, yy, xx = canvas(36, 44)
+    planks_, x1, g = walls.planks, 27, 36
+    planks_(c, poly(c.h, c.w, [(x1 - 18, g - 21), (x1 - 9, g - 26), (x1, g - 27), (x1, g), (x1 - 18, g)]), x1 - 9, 5)
+    for y in (g - 17, g - 5):
+        walls.strap(c, x1 - 15, x1 - 2, y, False)
+    ink(c)
+    tuft(c, x1 - 19, g, 3); tuft(c, x1 - 8, g, 2)
+    return done(c, x1 + 1)
+
+
+def stand_(c, x, g, flame=None):
     y0, y1, x0, x1 = *np.nonzero(c.a.any(1))[0][[0, -1]], *np.nonzero(c.a.any(0))[0][[0, -1]]
-    n = Cel(x1 - x0 + 3, y1 - y0 + 3)
+    n = Cel(int(x1 - x0) + 3, int(y1 - y0) + 3)
     n.c[1:-1, 1:-1], n.glow[1:-1, 1:-1] = c.c[y0:y1 + 1, x0:x1 + 1], c.glow[y0:y1 + 1, x0:x1 + 1]
-    return n, dict(foot=[int(x - x0 + 1), int(g - 1 - y0 + 1)])
+    return n, dict(foot=[int(x - x0 + 1), int(g - 1 - y0 + 1)], **(dict(flame=[int(flame[0] - x0 + 1), int(flame[1] - y0 + 1)]) if flame else {}))
 
 
 def pieces():
     p = dict(fountain_great=(done([fountain(f) for f in range(4)], 65), [7, 2]), fountain_dry=(done(fountain(0, True), 65), [7, 2]),
              griffin_left=(griffin(True), [2, 1]), griffin_right=(griffin(False, True), [2, 1]),
-             gate_east=(gate_east(), [1, 5]), gate_east_boarded=(gate_east(True), [1, 5]))
+             gate_east=(gate_east(), [1, 5]), gate_east_boarded=(gate_east(True), [1, 5]), gate_leaf=(leaf(), [1, 1]))
     out = {name: (cel, dict(facts, cells=cells)) for name, ((cel, facts), cells) in p.items()}
     out['stair_great'] = stair()
     return out

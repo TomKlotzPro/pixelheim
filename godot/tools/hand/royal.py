@@ -114,7 +114,7 @@ def fallen():
     n = Cel(him.h, him.w)                                     # head to the left: turned over its corner, the light stays where it was
     n.c, n.glow = him.c.T.copy(), him.glow.T.copy()
     y0, y1, x0, x1 = *np.nonzero(n.a.any(1))[0][[0, -1]], *np.nonzero(n.a.any(0))[0][[0, -1]]
-    c, yy, xx = canvas(x1 - x0 + 16, y1 - y0 + 16)
+    c, yy, xx = canvas(int(x1 - x0) + 16, int(y1 - y0) + 16)
     c.put(n, 8 - x0, 8 - y0)
     g = 8 + y1 - y0
     aged(c, 9, g, 6)

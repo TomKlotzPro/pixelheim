@@ -82,7 +82,7 @@ def brazier(burning):
             c.map(x - 1, 30, ['.a.', 'a.b', 'abb'], {'a': C('oldcopper', 5 if x < cx else 3), 'b': C('oldcopper', 1)})
         ink(c)
         cels.append(c)
-    return done(cels if burning else cels[0], cx, flame=[cx, 20])
+    return done(cels, cx, flame=[cx, 20]) if burning else done(cels[0], cx)
 
 
 def pole(cloth, device):
