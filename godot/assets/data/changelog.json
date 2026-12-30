@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.521.0",
+      "date": "2026-12-30",
+      "codename": "Fireworks",
+      "notes": [
+        "On a festival's evening fireworks go up over the village, seven kinds of them, and the river holds their light",
+        "A great foe's relic is seen at last: it rises where they fell, hangs in its own light and comes to you",
+        "The Sea Cave's drowned galleries burn a cold green light of their own",
+        "The shops show with a green arrow what beats the gear you wear, and what you buy goes on with one more E",
+        "What somebody asked you for drops for sure until you have enough of it, and a shopkeeper asks before buying it from you",
+        "Once your flag is chosen, the crown's tents, its recruits and their shields wear its colour",
+        "Large text fits on every page, bounty posters included, and seventy French lines are better said"
+      ]
+    },
+    {
       "version": "0.520.0",
       "date": "2026-12-30",
       "codename": "The Reign",
