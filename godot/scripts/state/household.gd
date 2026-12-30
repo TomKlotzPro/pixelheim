@@ -296,11 +296,19 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 				return {"text": Text.t("A workbench and a small cauldron, fitted to the shelf. Craft at home, forever.")}
 			return {"text": Text.t("A proper workbench would fit this shelf. Tools and parts cost %d gold.") % cost}
 		"hearth":
+			if owner.world.map_id in RoomArt.WINGS:
+				return {"text": [
+					Text.t("A hearth to roast an ox in. So far, one egg."),
+					Text.t("The pot has been on since this morning. It will be soup when it decides to."),
+					Text.t("The joint goes round, the bread comes up. Neither of them needs you."),
+				][mini(improved("hearth"), 2)]}
 			return {"text": (
 				Text.t("The hearth roars beside your workbench. Home industry.") if owner.settlement.house.get("workbench", false)
 				else Text.t("The hearth crackles, warm and idle. A workbench would fit by the shelf...")
 			)}
 		"counter":
+			if owner.world.map_id in RoomArt.WINGS:
+				return {"text": Text.t("Flour from one end to the other. The dough is resting. Somebody should.")}
 			return {"text": Text.t("Your kitchen counter. Clean, empty, hopeful.")}
 		"trophy_shelf":
 			return {"panel": "trophies"}

@@ -754,25 +754,25 @@
       "things": [["bush_1", 0.2, 5.0], ["bush_2", 0.0, 10.4], ["bush_3", 30.2, 11.6], ["flowerbed_blue", 6.0, 14.4], ["flowerbed_yellow", 20.0, 14.4]]
     },
     "pieces": [
-      ["window_stone", 5, 0],
-      ["pans", 10, 0],
-      ["shelf_plates", 17, 0],
-      ["herbs_line", 20, 0],
-      ["window_stone", 25, 0],
-      ["hearth_home", 13, 2],
-      ["log_basket", 15, 2],
-      ["counter_bench", 12, 7],
-      ["stool", 13, 8, 0, 2],
-      ["barrel", 2, 3],
-      ["sacks_in", 4, 2],
-      ["milk_churn", 7, 2],
-      ["crate", 2, 11],
-      ["crate", 3, 11],
-      ["bucket", 16, 7, -4],
+      ["window_stone", 3, 0, 8],
+      ["beam_hams", 5, 0],
+      ["window_stone", 22, 0, 8],
+      ["hearth_kitchen_0", 11, 2],
+      ["sink_stone", 2, 2],
+      ["log_basket", 10, 2],
+      ["larder_cheese", 25, 2],
+      ["counter_long", 11, 6],
       ["post_lamp", 9, 7],
-      ["post_lamp_2", 19, 8]
+      ["post_lamp_2", 20, 7],
+      ["barrel", 2, 10],
+      ["sacks_in", 22, 11],
+      ["crate_greens", 25, 11],
+      ["milk_churn", 27, 4],
+      ["boots", 27, 9],
+      ["stool", 7, 10],
+      ["bucket", 8, 10, 2]
     ],
-    "improved": {"hearth:1": [["cauldron_2", 12, 2, -2, 2]], "hearth:2": [["cauldron_2", 12, 2, -2, 2], ["shelf_bread", 15, 2]], "barrel:1": [["casks", 2, 4]]}
+    "improved": {"hearth:1": [["hearth_kitchen_1", 11, 2]], "hearth:2": [["hearth_kitchen_2", 11, 2], ["shelf_bread", 20, 2]], "barrel:1": [["casks", 3, 10]]}
   },
   "castle_library": {
     "shell": "library",
@@ -855,28 +855,28 @@
       "things": [["bush_2", 30.2, 5.0], ["bush_1", 30.0, 10.4], ["bush_3", -0.2, 11.6], ["flowerbed_red", 11.0, 14.4], ["flowerbed_yellow", 22.0, 14.4]]
     },
     "pieces": [
-      ["window_stone", 4, 0],
-      ["window_stone", 9, 0],
-      ["window_stone", 14, 0],
-      ["window_stone", 19, 0],
-      ["window_stone", 24, 0],
-      ["herb_bed", 13, 6],
-      ["plant_1", 3, 2],
-      ["plant_2", 7, 2],
-      ["plant_1", 11, 2],
-      ["plant_2", 17, 2],
-      ["plant_1", 26, 2],
-      ["bench", 19, 9],
-      ["bucket", 18, 7, -4],
-      ["plant_2", 26, 11],
-      ["plant_1", 2, 11],
-      ["post_lamp", 11, 8],
-      ["post_lamp_2", 22, 6]
+      ["glass_wall", 2, 0],
+      ["broadleaf", 2, 2],
+      ["fern_pot_1", 6, 2],
+      ["broadleaf", 26, 2],
+      ["orange_tree_1", 9, 4],
+      ["orange_tree_2", 19, 4],
+      ["basin_round", 12, 4],
+      ["garden_seat", 7, 8],
+      ["herb_square_0", 20, 7],
+      ["lemon_pot", 24, 5],
+      ["watering_can", 26, 8],
+      ["crook_lamp", 10, 9],
+      ["crook_lamp", 18, 9],
+      ["potting_table", 24, 11],
+      ["orange_tree_2", 3, 10],
+      ["fern_pot_2", 6, 10],
+      ["fern_pot_1", 15, 11]
     ],
     "improved": {
-      "herbs:1": [["shelf_herbs", 20, 2]],
-      "herbs:2": [["shelf_herbs", 20, 2], ["herb_trough_1", 13, 9], ["herb_trough_2", 15, 9]],
-      "herbs:3": [["cauldron", 22, 2], ["shelf_herbs", 20, 2], ["herb_trough_1", 13, 9], ["herb_trough_2", 15, 9]]
+      "herbs:1": [["herb_square_1", 20, 7], ["drying_frame", 20, 11]],
+      "herbs:2": [["herb_square_2", 20, 7], ["drying_frame", 20, 11]],
+      "herbs:3": [["herb_square_2", 20, 7], ["drying_frame", 20, 11], ["cauldron_arbour", 22, 5]]
     }
   }
 }

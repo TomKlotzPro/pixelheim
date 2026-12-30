@@ -14,8 +14,8 @@ const BREW := Color(0.62, 1.0, 0.55)
 ## What burns by day too, its fire seen whatever the light: a hearth or a
 ## forge warms the whole room, a still's or a pot's fire the floor before it,
 ## this far.
-const HEARTHS := ["hearth", "hearth_home", "hearth_great", "hearth_hall", "hearth_chamber", "forge_hearth", "coal_bed"]
-const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
+const HEARTHS := ["hearth", "hearth_home", "hearth_great", "hearth_hall", "hearth_chamber", "hearth_kitchen_0", "hearth_kitchen_1", "hearth_kitchen_2", "forge_hearth", "coal_bed"]
+const POTS := {"cauldron": BREW, "cauldron_arbour": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
 const POT_REACH := 40.0
 ## What of them burns, to be let down for the night (SleepScene).
 const FIRES := &"fires"
@@ -224,7 +224,8 @@ static func untended(view: MapView) -> bool:
 static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D) -> void:
 	var said := WorldArt.about(piece["family"], piece["name"])
 	var window := said.has("panes")
-	if not said.has("flame") and not window:
+	# The winter garden's glass has the sky's own hour in it (Glasshouse).
+	if not said.has("flame") and not window or said.has("glasshouse"):
 		return
 	var at: Vector2 = still.position if still != null else Vector2.ZERO
 	var corner := at - WorldArt.foot(piece["family"], piece["name"])
@@ -255,6 +256,8 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 		LightsLayer.add_hearth(view, root.position + corner + _point(said["flame"]))
 		for candle: Array in said.get("candles", []):
 			LightsLayer.add_candle(view, root.position + corner + _point(candle), Lights.CANDLE, reach)
+		if said.has("steam"):
+			SettlementsLayer.add_smoke_thread(view, root.position + corner + _point(said["steam"]), "steam")
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):

@@ -5,6 +5,7 @@ are cut from strips closed on themselves, for a room of any other size.
 python -B rooms.py [folder]: draws them all again from nothing: rooms and shells, .png, _lit.png and .json."""
 import sys
 from masonry import *
+from rooms_kitchen import garden_floor, garden_wall, kitchen_floor, kitchen_wall
 
 
 class Strip(Cel):
@@ -474,8 +475,8 @@ SHELLS = {
     'pets': ('pets', 30, 14, [208], [(14, 6), (6, 5), (6, 9), (22, 10)], None),
     'chamber': ('chamber', 30, 14, [80], [(22, 7), (12, 6)], None),
     'library': ('library', 30, 14, [], [(5, 7), (21, 7)], None),
-    'kitchen': ('kitchen', 30, 14, [192], [(13, 5), (4, 6)], None),
-    'garden': ('garden', 30, 14, [], [(14, 6), (24, 5)], None),
+    'kitchen': ('kitchen', 30, 14, [240], [(13, 4), (6, 6), (21, 6)], None),
+    'garden': ('garden', 30, 14, [], [(9, 7), (14, 9), (21, 7)], None),
     'armoury': ('armoury', 30, 14, [], [(14, 6), (24, 6)], None),
 }
 SIDE = {  # the doors through side walls: which wall, and the upper of the two rows of the map it opens on. A room's and the hall's give on one passage
@@ -622,22 +623,6 @@ def library_floor(c, worn):
         c.shade(worn + (noise(c.h, c.w, 23, 108, 1.6) - .5) * .9 > .86, 1)
 
 
-def kitchen_floor(c, worn):
-    """Flags, scrubbed every evening and spilled on every morning."""
-    flags(c, 107, [('ash', 3), ('ash', 3), ('ash', 2)], (12, 17), (18, 34), worn)
-
-
-def garden_floor(c, worn):
-    """Wet flags, and along the back wall a bed of earth behind its kerb."""
-    flags(c, 109, [('ash', 2), ('ash', 3), ('ash', 2)], (12, 17), (18, 34), worn)
-    bed = Cel(c.w, 22)
-    earth(bed, 113)
-    bed.rect(0, 18, c.w - 1, 21, C('stone', 2)); bed.rect(0, 18, c.w - 1, 18, C('stone', 3)); bed.rect(0, 21, c.w - 1, 21, C('stone', 0))
-    for x in range(27, c.w - 8, 33):
-        bed.rect(x, 19, x, 20, C('stone', 1))
-    c.put(bed, 0, 0)
-
-
 def armoury_floor(c, worn):
     """Broad boards that have had things dropped on them."""
     boards(c, 127, OLD, (6, 9), (46, 118), worn, .14)
@@ -646,7 +631,7 @@ def armoury_floor(c, worn):
 GREAT = {  # a look of one whole room, never cut into small pieces
     'castle': (castle_wall, castle_floor, 'stone'), 'pets': (castle_wall, pets_floor, 'stone'),
     'chamber': (castle_wall, chamber_floor, 'stone'), 'library': (castle_wall, library_floor, 'stone'),
-    'kitchen': (castle_wall, kitchen_floor, 'stone'), 'garden': (castle_wall, garden_floor, 'stone'),
+    'kitchen': (kitchen_wall, kitchen_floor, 'stone'), 'garden': (garden_wall, garden_floor, 'stone'),
     'armoury': (castle_wall, armoury_floor, 'stone'),
 }
 
