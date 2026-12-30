@@ -36,6 +36,11 @@ const TELLING := 8
 ## the one against a tower's front, where no merlon stands.
 const RUN_DOWN := ["_b", "_stay", "_c", "_d", "_broken", "_b", "", "_stay", "_d", "_ivy", "_c", "", "_b", "_stay", "_d", "_mended", "_c"]
 const HEAD := "_head"
+## The crown's cloth on a run's face, one every so many cells.
+const BANNER := "_banner"
+const BANNERS := 4
+## One of them, its crown sewn on upside down.
+const SEWN_WRONG := {"town": Vector2i(28, 2)}
 ## What is there once in the whole world, by map and cell: the storks' nest on
 ## one of the town's corners, the cat asleep on its east wall, and the way
 ## onto its west one, where Upper Street ends: the steps by the cell their foot
@@ -63,12 +68,17 @@ static var _sources := {}
 static var _unrimmed: ShaderMaterial
 
 
+static func _banner(map_id: String, cell: Vector2i) -> String:
+	return BANNER + ("_sewn_wrong" if SEWN_WRONG.get(map_id) == cell else "")
+
+
 ## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":
 ## {cell: its picture}, "towers": {corner cell: its picture}, "gates": [`gates`'
 ## and the "piece" each is], "steps": {cell: the flight up to its walk},
 ## "covers": [cells past the wall a gatehouse or its steps stand on, and the
-## fort's yard its wall hides]}. `ashen`: the town still lies in its ruins (Town.ruins).
-static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary:
+## fort's yard its wall hides]}. `ashen`: the town still lies in its ruins
+## (Town.ruins); `dressed`: the crown's banners hang all along it (Royal).
+static func plan(grid: Dictionary, map_id: String, ashen := false, dressed := false) -> Dictionary:
 	var out := {"pieces": {}, "towers": {}, "gates": gates(grid), "steps": CLIMBS.get(map_id, {}), "covers": []}
 	var stone: String = STONE[map_id]
 	var once: Dictionary = ONCE.get(map_id, {})
@@ -82,7 +92,7 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 		if behind == HIDES:
 			sides = FAR_END
 		var under_tower := sides == DOWN and mask(grid, cell + Vector2i.UP) in CORNERS
-		out["pieces"][cell] = "%s_%d%s" % [stone, sides, HEAD if under_tower else _face(stone, cell, sides)]
+		out["pieces"][cell] = "%s_%d%s" % [stone, sides, HEAD if under_tower else _banner(map_id, cell) if dressed and sides == ACROSS and posmod(cell.x, BANNERS) == 0 else _face(stone, cell, sides)]
 		if sides in CORNERS:
 			out["towers"][cell] = once.get(cell, TOWER[stone])
 		elif once.has(cell):

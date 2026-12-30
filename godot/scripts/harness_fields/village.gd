@@ -126,6 +126,17 @@ func field_morvax() -> String:
 	return "%s%s" % [villager.cell, " bench" if villager.data.get("bench", false) else ""]
 
 
+func field_realm() -> String:
+	var realm := GameState.settlement.realm
+	if realm.is_empty():
+		return ""
+	var gone := ""
+	if not Realm.out(GameState.settlement).is_empty():
+		gone = "%s.%s" % [Realm.out(GameState.settlement)["camp"], "there" if not Realm.waiting(GameState).is_empty() else ("back" if not Realm.back(GameState).is_empty() else "out")]
+	var with := Realm.joined(GameState.settlement).map(func(entry: Dictionary) -> String: return entry["id"] + ("" if realm["joined"][entry["id"]].get("kept", false) else "*"))
+	return "%s;%s;%s" % [".".join(realm.get("freed", {}).keys()), gone, ".".join(with)]
+
+
 func field_rise() -> String:
 	if not flags.has("--rise"):
 		return ""

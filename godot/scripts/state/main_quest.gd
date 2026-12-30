@@ -113,6 +113,12 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 		"posted":
 			# Pieces of the Post, every one delivered.
 			return when["pieces"].all(func(id: String) -> bool: return id in progression.post.delivered)
+		"freed":
+			# A foe's camp the crown's troops have freed (Realm).
+			return Realm.is_free(when["campId"], settlement)
+		"joined":
+			# A place of the realm.
+			return Realm.has_joined(when["placeId"], settlement)
 		"unbuilt":
 			# A step the story hasn't written yet (PIX-253 steps 8 and 9
 			# had home waiting so, until step 10 wrote it): never met.

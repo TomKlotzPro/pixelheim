@@ -320,14 +320,14 @@ func _draw_menu() -> void:
 ## The chosen plank lit; the rest plain, under the mouse too, so a plank the
 ## pointer rests on goes plain as the keys move the choice away. Planks are
 ## restyled, not rebuilt, so a pointer resting on the menu never takes the
-## choice back from the keys. The painting's eye follows it down.
+## choice back from the keys. The painting behind holds still (Tom: it moved
+## with every key).
 func _show_choice() -> void:
 	for index in planks.size():
 		var plank := planks[index]
 		UiStyle.focus(plank, index == selected)
 		plank.add_theme_stylebox_override("hover", plank.get_theme_stylebox("normal"))
 		plank.add_theme_color_override("font_hover_color", UiStyle.plank_ink(index == selected))
-	picture.chosen = selected
 
 
 func _process(delta: float) -> void:

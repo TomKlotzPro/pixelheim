@@ -50,15 +50,17 @@ const CRY_AIR := Vector2(3.0, 1.0)
 const HERO_AIR := Vector2(WorldFx.SIDE_AIR + WorldFx.BIG_MARGIN, WorldFx.BIG_MARGIN) - CRY_AIR + Vector2.ONE
 
 
-## Whether day `day` is market day at the town's `age`.
-static func on_day(age: int, day: int) -> bool:
-	return age >= int(Town.market("fromAge")) and posmod(day, int(Town.market("every"))) == int(Town.market("every")) - 1
+## Whether day `day` is market day at the town's `age`; the crown's `great`
+## market comes round sooner (Royal).
+static func on_day(age: int, day: int, great := false) -> bool:
+	var every := int(Royal.work(Royal.MARKET)["every"] if great else Town.market("every"))
+	return age >= int(Town.market("fromAge")) and posmod(day, every) == every - 1
 
 
 ## Whether the stalls are out on day `day`: market day, and no night of
 ## the story's (the Night of Ash, the Night of Bells) on the square.
 static func open(progression: ProgressionState, settlement: SettlementState, day: int) -> bool:
-	return on_day(settlement.town_tier, day) and progression.prologue == Prologue.DONE and progression.bells == Bells.NONE
+	return on_day(settlement.town_tier, day, Royal.stands(Royal.MARKET, settlement)) and progression.prologue == Prologue.DONE and progression.bells == Bells.NONE
 
 
 ## The stalls out at `age`.
@@ -95,7 +97,7 @@ static func keepers(age: int) -> Array[Dictionary]:
 ## market's words and no ring toss.
 static func barker() -> Dictionary:
 	var spot: Dictionary = Town.festival("barker")
-	return Npcs.festival_barker().merged({"id": "market_barker", "x": int(spot["x"]), "y": int(spot["y"]), "lines": Town.market("barker")["lines"]}, true)
+	return Npcs.festival_barker().merged({"id": "market_barker", "x": int(spot["x"]), "y": int(spot["y"]), "lines": Town.market("barker")["great" if Royal.stands(Royal.MARKET, GameState.settlement) else "lines"]}, true)
 
 
 ## His cry at second `second`, "" between two.
@@ -165,7 +167,7 @@ static func mayor_word(progression: ProgressionState, settlement: SettlementStat
 ## detail}, {} any other day.
 static func notice(progression: ProgressionState, settlement: SettlementState, day: int) -> Dictionary:
 	if open(progression, settlement, day):
-		return {"title": Text.t("Market day"), "step": Text.t("Visit the stalls on the square"), "detail": Text.t("Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day.")}
+		return {"title": Text.t("Market day"), "step": Text.t("Visit the stalls on the square"), "detail": Text.t("Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every third day.") if Royal.stands(Royal.MARKET, settlement) else Text.t("Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day.")}
 	if open(progression, settlement, day + 1):
 		return {"title": Text.t("Market day tomorrow"), "step": Text.t("Come back to the square tomorrow"), "detail": Text.t("The caravan's wagons reach Pixelheim in the morning: stalls on the square for one day, with things sold nowhere else.")}
 	return {}

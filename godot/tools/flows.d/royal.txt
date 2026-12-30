@@ -1,0 +1,5 @@
+# The crown's great works (Royal), ordered at the council table (features/guard): its flows, as in tools/flows.txt.
+# The table with every work done, nothing written over anything.
+royal-table | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --built royal_road,great_market,royal_walls --seen standing:4,crowned,crown:king --keys s,e,wait --wait 0.4 overflow --lang fr | open=council_screen overflow=0 | rooms town
+# The market is out on day 2 once the crown asked for it (it comes on day 6 without).
+royal-market | --map town --town-tier 4 --house-tier 4 --at 40,27 --day 2 --hour 11:00 --built great_market --seen standing:4,crowned,crown:king | market=stalls[1-9],folk[1-9] | town

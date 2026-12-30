@@ -36,10 +36,6 @@ const DAWN_S := 3.0
 const OUT_S := Vector2(5.0, 50.0)
 const STARS := 90
 const STAR_INKS := [Color("e9eee0"), Color("a0b4cd"), Color("7892ba")]
-## How far the eye moves for each line of the menu, across and down, in
-## pixels of the nearest layer. It never moves by itself: on whole pixels a
-## slow drift is a tick every few seconds, not a glide.
-const LOOK := 1.6
 ## The clouds' way, in pixels a second.
 const CLOUDS := {"clouds_far": 0.7, "clouds_near": 1.3}
 ## The wind's lean on the tallest grass, in pixels.
@@ -81,17 +77,14 @@ const GLOWS := {
 
 ## The story is told for the hero in hand: it is dawn.
 var told := false
-## The painting's own time, and the line of the menu chosen.
+## The painting's own time.
 var seconds := 0.0
-var chosen := 0
 var places: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + "title.json"))
 var layers: Dictionary[String, Sprite2D] = {}
 var courier: Sprite2D
 var cat: Sprite2D
 var letter: Sprite2D
 var dragon: Sprite2D
-## What the eye has followed the menu down to, of `chosen`.
-var _looked := 0.0
 var _tick := -1
 var _sheet := SubViewport.new()
 var _ink := ShaderMaterial.new()
@@ -101,8 +94,6 @@ var _stars: Array[Dictionary] = []
 var _glows := {}
 ## The range with him asleep on it, and without.
 var _ledges: Array[Texture2D] = []
-## How far a layer may slide before the screen would see past its edge.
-var _room := Vector2.ZERO
 
 
 ## What the game draws on the painting itself, in its pixels.
@@ -173,7 +164,6 @@ func _fit(view: Vector2) -> void:
 	var px := maxi(PX, ceili(maxf(view.x / SIZE.x, view.y / SIZE.y)))
 	size = SIZE * px
 	position = ((Touch.DESIGN - size) / 2.0).round()
-	_room = ((size - view) / 2.0 / px).floor()
 
 
 func _sprite(name: String, frames: int, on: Node) -> Sprite2D:
@@ -215,7 +205,6 @@ func _process(delta: float) -> void:
 	# A long first frame (a shader's first compile on the web) moves it on a
 	# step: its first second is still the loading picture's.
 	seconds += minf(delta, TitleScreen.STEP_S)
-	_looked = lerpf(_looked, chosen, 1.0 - exp(-3.0 * delta))
 	pose()
 
 
@@ -228,9 +217,6 @@ func pose() -> void:
 		ink.set_shader_parameter("turned", turn.z)
 	_grass.set_shader_parameter("seconds", seconds)
 	_grass.set_shader_parameter("wind", LEAN * float(places["wind"]) * smoothstep(0.0, 4.0, seconds))
-	var eye := -Vector2.ONE * _looked * LOOK
-	for name: String in layers:
-		layers[name].position = (eye * float(places["parallax"][name])).round().clamp(-_room, _room)
 	for name: String in CLOUDS:
 		layers[name].region_rect.position.x = fposmod(floorf(-seconds * CLOUDS[name] * float(places["wind"])), layers[name].texture.get_width())
 	courier.frame = int(seconds * 7.0) % courier.hframes

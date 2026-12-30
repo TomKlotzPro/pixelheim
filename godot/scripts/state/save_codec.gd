@@ -61,7 +61,7 @@ const SHAPE := {
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING},
 	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}],
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
-	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
+	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "felled": COUNTS, "worldSteps": NUMBER,
@@ -162,6 +162,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(town, "projects", state.get("projects"))
 	_put(town, "festival", state.get("festival"))
 	_put(town, "wishes", state.get("wishes"))
+	_put(town, "realm", state.get("realm"))
 	var invested: Variant = state.get("investments")
 	if invested is Dictionary:
 		var rest: Dictionary = invested.duplicate()
@@ -291,6 +292,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	_put(state, "projects", town.get("projects"))
 	_put(state, "festival", town.get("festival"))
 	_put(state, "wishes", town.get("wishes"))
+	_put(state, "realm", town.get("realm"))
 	if town.has("invested") or INVESTED.values().any(func(key: String) -> bool: return town.has(key)):
 		var held: Variant = town.get("invested", {})
 		# A hand-edited file's other type is well_typed's to call damaged, not a crash here.

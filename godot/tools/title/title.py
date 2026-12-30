@@ -6,8 +6,7 @@ from paint import *
 OUT = HERE + '/out/'; KEYS = HERE + '/work/'
 LAYERS = {'sky': sky.sky, 'clouds_far': sky.clouds_far, 'clouds_near': sky.clouds_near, 'range': far.range_, 'lands': far.lands, 'valley': valley.valley, 'hill': fore.hill, 'grass': fore.grass,
           'courier': cast.courier, 'cat': cast.cat, 'dragon': cast.dragon, 'letter': cast.letter}
-PLACES = {'parallax': {'sky': 0, 'clouds_far': .06, 'clouds_near': .12, 'range': .1, 'lands': .22, 'valley': .42, 'hill': .8, 'grass': 1},
-          'crater': [424, 70], 'breath': [341, 113], 'courier': [402, 239], 'cat': [430, 239], 'stars': [0, 0, 560, 128],
+PLACES = {'crater': [424, 70], 'breath': [341, 113], 'courier': [402, 239], 'cat': [430, 239], 'stars': [0, 0, 560, 128],
           'dragon': [[-40, 98], [60, 68], [150, 48], [280, 45], [400, 47], [600, 62]], 'letter': [[600, 170], [500, 196], [410, 168], [300, 150], [190, 104], [-30, 60]], 'wind': -1,
           'frames': {'courier': 6, 'cat': 4, 'dragon': 6, 'letter': 6}}
 

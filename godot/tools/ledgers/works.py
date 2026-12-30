@@ -91,10 +91,21 @@ def lantern_walk(p):
     sky(p, *NIGHT); m = poly((-3, 20), (5, 9), (9, 7), (14, 0), (19, 6), (22, 12), (28, 20)); p.put(near(m), K); p.put(m, '6c64a0'); p.put(poly((14, 0), (19, 6), (22, 12), (28, 20), (14, 20), (16, 10)), '544c88'); p.put(poly((11, 4), (14, 0), (17, 4), (14, 3)), 'f0ecfc'); p.put({(3, 3), (21, 2), (7, 2)}, 'c8d0f0'); r = line((4, 19), (20, 16), (5, 12), (18, 9), (11, 6), (15, 3)); p.put(r, 'a89cd0')
     for x, y in ((4, 18), (12, 17), (20, 15), (12, 13), (6, 11), (12, 9), (18, 8), (12, 5)): p.veil(near({(x, y)}) | {(x - 1, y - 1), (x + 1, y - 1)}, 'ff9c3c', .6); p.put({(x, y)}, 'fff0a8')
 def healers_hall(p): sky(p, 'c4e8d4', 'd8f0dc', 'f0f8e4', ground=GRASS); hut(p, 3, 17, 18, 8, 6, ('a8e0b4', '6cb48c', '40846c'), ('ffffff', 'd8dce8')); p.put(box(10, 11, 15, 17), K); p.put(box(11, 12, 14, 17), 'a8683c'); win(p, 5, 11, 2, 3), win(p, 17, 11, 2, 3); p.rows(9, 2, ['..KKK..', '..KnK..', '..KwK..', '.KwwwK.', 'KwrrrwK', 'KrrrrRK', '.KKKKK.'], P)
+def royal_road(p):
+    sky(p, *DAY, ground=GRASS, at=9); m = poly((10, 9), (14, 9), (22, 20), (2, 20)); p.put(near(m), K); p.put(m, 'c4c0cc')
+    for y, w in ((10, 2), (12, 3), (14, 4), (17, 5)):
+        for x in range(12 - 2 * w, 12 + 2 * w + 1, w): p.put({(x + (y // 2) % 2, y), (x + (y // 2) % 2, y + 1)}, '8c88a0'); p.put({(x + 1, y)} & m, 'ece8f0')
+        p.put({(x, y + 1) for x in range(24)} & m, '9490a8')
+    post(p, 4, 14, 7, r=3); post(p, 19, 12, 6, r=3)
+def great_market(p): market_stalls(p); [p.put(line((0, 2), (11, 4)) | line((12, 4), (23, 2)), K)]; [p.put(poly((x, y), (x + 3, y), (x + 1.5, y + 3)), c) for x, y, c in ((1, 2, 'ffd864'), (6, 3, '68a0d8'), (14, 3, '86c054'), (19, 2, 'ffd864'))]
+def royal_walls(p):
+    sky(p, *DAY, ground=GRASS); m = box(0, 6, 24, 17); p.put(m, 'b4b0c0'); p.put(box(0, 6, 24, 7) | box(0, 5, 24, 6), K); [p.put(box(x, 2, x + 4, 6), K) or p.put(box(x + 1, 3, x + 3, 6), 'cc5644') for x in (0, 6, 14, 20)]
+    for y in range(9, 17, 3): p.put({(x, y) for x in range(24)}, '9490a8'); p.put({(x + (y % 2) * 3, y - 1) for x in range(0, 24, 6)}, '9490a8')
+    for x in (3, 14): p.put(box(x - 1, 6, x + 8, 17), K); p.put(box(x, 7, x + 7, 15), 'd63a48'); p.put(box(x, 15, x + 3, 17) | box(x + 4, 15, x + 7, 17), 'd63a48'); p.put(box(x, 7, x + 7, 8), 'ffd864'); p.rows(x + 1, 9, ['y.y.y', 'yyyyy', 'YYYYY'], P)
 
 WORKS = [n for n in '''odos_store hildas_forge vexs_brewery the_inn street_lamps market_stalls thatch_cottage fountain slate_hall moss_cottage grand_avenue flower_beds
 river_bridge waystation_saltmere waystation_blackiron waystation_greyhold waystation_frostgate lamp_mirefen post_house wish_bram_fence wish_ana_kennel wish_cat_box
-wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall'''.split()]
+wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls'''.split()]
 
 def stamp(name):
     """The picture on its bit of gummed paper."""

@@ -829,6 +829,11 @@ static func guard() -> Dictionary:
 	return _data()["guard"]
 
 
+## The great works the crown can order (Royal).
+static func royal() -> Dictionary:
+	return _data()["royal"]
+
+
 ## Whose quarrels the crown settles, and how (Court).
 static func court() -> Dictionary:
 	return _data()["court"]
