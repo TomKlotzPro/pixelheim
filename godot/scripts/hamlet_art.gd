@@ -30,9 +30,9 @@ const WIDE := {
 	"well": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
 	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2,
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "dye_tubs": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
+	"wardrobe": 2, "wardrobe_home": 2, "cat_debt": 2, "cat_cushion": 2, "bottle_line": 3, "tea_table": 2,
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2, "long_table": 3,
 	"charred_heap": 3, "saved": 3, "goose_guard": 2, "bard_stool": 2, "eggs": 2, "gifts": 2, "cheese_tax": 2,
-	"wardrobe": 2, "wardrobe_home": 2, "cat_debt": 2, "cat_cushion": 2, "bottle_line": 3, "tea_table": 2,
 }
 
 static var _afloat := {}

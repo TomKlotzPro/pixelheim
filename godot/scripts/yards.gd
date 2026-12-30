@@ -272,10 +272,10 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))
-	var rulings := RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes)
-	var taken := rulings.map(func(entry: Dictionary) -> Vector2i: return entry["cell"])
-	out.assign(out.filter(func(entry: Dictionary) -> bool: return entry["cell"] not in taken))
-	out.append_array(rulings)
+	for ruling: Dictionary in RULINGS:
+		if ruling["ruling"] in wishes:
+			out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != ruling["cell"])
+	out.append_array(RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes))
 	return out
 
 

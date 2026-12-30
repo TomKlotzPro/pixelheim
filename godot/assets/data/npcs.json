@@ -39,10 +39,10 @@
         "house": "A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?",
         "rank": "{title}, is it? A fine word. I'll go on calling you \"courier\". I'm old. One name each, that's all I've room for.",
         "house:improved": "{improvement} in that old house! It's starting to look lived in. Houses get lonely, you know.",
-        "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
-        "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it.",
         "court:wardrobe:stays": "There's a wardrobe by my shrine. I've hung my shawl in it. Fifty years I've wanted somewhere to hang that shawl.",
-        "court:mother:tea": "I had tea with Serra's mother. She has told me to sit up straight. Me. I've not enjoyed myself so much in years."
+        "court:mother:tea": "I had tea with Serra's mother. She has told me to sit up straight. Me. I've not enjoyed myself so much in years.",
+        "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
+        "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
       },
       "smiles": [
         "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
@@ -105,9 +105,9 @@
         "wish:wish_hessa_birds": "The sparrows have found their table. They squabble, they eat, they forget. I could learn a thing from them.",
         "grudge": "So {name} gave it back. Grudges I can take off you. That one you settled yourself, with interest.",
         "rank": "{title}. Hm. Titles are heavy. Come and sit when you want to put it down for a while.",
+        "court:wardrobe:stays": "People hang their grudges up now, instead of dropping them. It's tidier. I've given them a peg each.",
         "hunt": "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later.",
-        "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse.",
-        "court:wardrobe:stays": "People hang their grudges up now, instead of dropping them. It's tidier. I've given them a peg each."
+        "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
       },
       "forgetting": {"ask": "What would you put down, courier?", "askFree": "What would you put down, courier? The first time is on the shrine."}
     },
@@ -143,6 +143,7 @@
       "deedLines": {
         "court:eggs:yours": "Five eggs this week. I keep count on a slate. Tomas keeps count on his fingers.",
         "court:eggs:gate": "We sat by the gate till dark. It turns out he's funny. Forty years, and nobody told me.",
+        "court:cushion:debt": "Odo wrote the cat a receipt. The cat sat on it. That makes it official, apparently.",
         "wish:wish_ana_kennel": "A kennel with a roof and a blanket, and the dog sleeps beside it. On the road side. Stay off the roads, dog.",
         "wayside:pip_frog": "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots.",
         "wayside:granny_wolves": "You walked old Hennie past the woods? She's told the whole square she walked YOU.",
@@ -156,8 +157,7 @@
         "hunt": "So {beast} is gone. One less thing on the roads. I'll still stay on the roads.",
         "lamp": "A lamp on the post road. Now you can see the wolves coming. I'd rather not, but it's a start.",
         "fall:marsh": "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone.",
-        "festival": "You won the ring toss? Good. The barker owes me three throws from last year. And a pie.",
-        "court:cushion:debt": "Odo wrote the cat a receipt. The cat sat on it. That makes it official, apparently."
+        "festival": "You won the ring toss? Good. The barker owes me three throws from last year. And a pie."
       }
     },
     {
@@ -237,6 +237,8 @@
         "guard:john": "Little John asked me where the gate goes. I said, \"Where it was.\" He's thinking about it.",
         "court:taster:all": "The soup was fine. I told it so. It was a difficult morning.",
         "court:tax:cheese": "The whole treasury's on one table, by the castle's door. I walk past it. Slowly.",
+        "court:wardrobe:home": "That wardrobe was on its way home. It got as far as the green and stopped for a rest. I know how it feels.",
+        "court:wishes:lend": "I'd wished for a cheese. I've had a letter from the bank. I can have it in the spring, less three per cent.",
         "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
         "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads right back here.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
@@ -254,9 +256,7 @@
         "with": "We felled {beast}, you and me. I've told the wall twice. It wants to hear it from you.",
         "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
-        "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle.",
-        "court:wardrobe:home": "That wardrobe was on its way home. It got as far as the green and stopped for a rest. I know how it feels.",
-        "court:wishes:lend": "I'd wished for a cheese. I've had a letter from the bank. I can have it in the spring, less three per cent."
+        "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
       },
       "linesWhen": [
         {
@@ -328,6 +328,9 @@
         "court:tax:none": "No tax! To celebrate, my prices stay exactly where they are.",
         "guard:wick": "Your night watchman found a ladder under my window. It's mine. I like to look at my house from it.",
         "court:tax:cheese": "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought.",
+        "court:cushion:debt": "The cat pays every morning! On the doorstep! In mice! Nobody told me the exchange rate.",
+        "court:cushion:cat": "It hasn't touched it since! Not ONCE! The finest cushion in the Reach, and it wants the box!",
+        "court:wishes:lend": "Gold, on a washing line, in the open! I've walked past eleven times. To admire the pegs.",
         "hunt": "You dealt with {beast}! Marvellous. Terrible for my lucky charms, mind. I've eleven left. Interested?",
         "project:odos_store": "A roof! Walls! A DOOR! I've opened it eleven times this morning. Finest thing I ever had in stock.",
         "project": "Have you seen {project}? I gave generously. Advice, mostly.",
@@ -336,10 +339,7 @@
         "house:improved": "{improvement}! I told you it would fit. I measured by eye. Don't ask which eye.",
         "grudge": "You got your gold back off {name}, and more! It must be heavy. Put it down. Here, say. On the counter.",
         "catch": "{catch}, {size}! I'd have paid you by the inch. ...I'd have done the measuring, mind.",
-        "lantern": "Every lamp on the Reach, lit by a dragon, free of charge. FREE. I had to sit down.",
-        "court:cushion:debt": "The cat pays every morning! On the doorstep! In mice! Nobody told me the exchange rate.",
-        "court:cushion:cat": "It hasn't touched it since! Not ONCE! The finest cushion in the Reach, and it wants the box!",
-        "court:wishes:lend": "Gold, on a washing line, in the open! I've walked past eleven times. To admire the pegs."
+        "lantern": "Every lamp on the Reach, lit by a dragon, free of charge. FREE. I had to sit down."
       },
       "skyLines": {
         "rain": "Rain! Nobody hurries away from a counter in the rain. Browse. Drip. Take your time.",
@@ -402,10 +402,10 @@
         "rank": "{title}. That's only a word. Your grip's better than it was. That's work.",
         "outfit": "The whole {set}, every piece. Turn round. ...Somebody knew their trade. Don't you dare grow.",
         "fall": "You fell. The gear's dented and you're not. That's the right way round. Keep it that way.",
-        "grudge": "You took your gold back off {name}? Good. Spend it on a helmet.",
-        "choice:brann_goblin:hire": "A goblin digging for Blackiron, in a hat. If he digs straight, I'll make him a better hat.",
         "court:anvil:mattress": "It bounces. (She shows you. The hammer comes back.) ...My shoulder hasn't been this good in years.",
-        "court:anvil:strings": "I strike, and it rings over there. I've started doing tunes. Tell no one."
+        "court:anvil:strings": "I strike, and it rings over there. I've started doing tunes. Tell no one.",
+        "grudge": "You took your gold back off {name}? Good. Spend it on a helmet.",
+        "choice:brann_goblin:hire": "A goblin digging for Blackiron, in a hat. If he digs straight, I'll make him a better hat."
       },
       "skyLines": {
         "rain": "Rain. Good for the bucket, bad for steel. Dry yours. With a rag. Not your sleeve.",
@@ -452,10 +452,10 @@
         "fall": "You fell, child? Put your tongue out. ...Alive. Next time drink the red one, and sooner.",
         "fall:marsh": "The marsh had you? Wring your socks out, child. No, into this jar. I pay full price.",
         "lamp": "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea.",
-        "catch": "{catch}, {size}! And you didn't bring me the liver. ...We'll say you forgot.",
-        "lantern": "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud.",
         "court:anvil:mattress": "Not a rattle all day, child. It's so quiet I can hear the trout. ...I preferred the hammer.",
-        "court:anvil:strings": "She thinks I can't tell it's a tune, child. I've put the wine-red one lower. It was flat."
+        "court:anvil:strings": "She thinks I can't tell it's a tune, child. I've put the wine-red one lower. It was flat.",
+        "catch": "{catch}, {size}! And you didn't bring me the liver. ...We'll say you forgot.",
+        "lantern": "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
       },
       "skyLines": {
         "rain": "Rainwater, child, and it's free! I've every jar I own out in it. Mind the jars.",
@@ -512,6 +512,9 @@
         "court:song:noon": "Not a note under my windows last night. I slept so well I burnt the porridge.",
         "guard:nan": "Nan says my soup wants salt. All these years I've run this inn. ...It wanted salt.",
         "court:song:lullaby": "One verse and the whole inn was asleep. Him too. I put a blanket on the lute.",
+        "court:cushion:cat": "You gave the cat the cushion, so now it doesn't want it. I could have told you. I had two husbands.",
+        "court:anvil:mattress": "That's one of my mattresses under the anvil. Best guest it's ever had. Doesn't snore, doesn't move.",
+        "court:mother:tea": "Serra's mother asked for my scone recipe, then told me what was wrong with it. She's right. I'm furious.",
         "hunt": "So {beast} is gone. Everyone slept right through last night. I sat up and listened to them do it.",
         "project:the_inn": "The inn's back, with the same creak on the third stair. I asked them to put it in specially.",
         "project": "I took soup to the crew on {project}. They'd have finished sooner without the soup. I regret nothing.",
@@ -521,10 +524,7 @@
         "legend:old_biscuit": "Old Biscuit's gone, and I've got my pie dish back! ...There are bite marks in it. In the DISH.",
         "festival": "You won the ring toss! Jory came by. He had the small stew and a long think.",
         "choice:brann_goblin:hire": "A goblin at Blackiron, with a job and a hat! Good. Everyone does better with a hat.",
-        "lantern": "Every lamp on the Reach at once! Nobody went to bed. I sold no beds at all and I've never been so glad.",
-        "court:cushion:cat": "You gave the cat the cushion, so now it doesn't want it. I could have told you. I had two husbands.",
-        "court:anvil:mattress": "That's one of my mattresses under the anvil. Best guest it's ever had. Doesn't snore, doesn't move.",
-        "court:mother:tea": "Serra's mother asked for my scone recipe, then told me what was wrong with it. She's right. I'm furious."
+        "lantern": "Every lamp on the Reach at once! Nobody went to bed. I sold no beds at all and I've never been so glad."
       },
       "skyLines": {
         "rain": "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In that order.",
@@ -574,11 +574,11 @@
       },
       "deedLines": {
         "court:tax:none": "No tax, so people leave things at your door. I'd call that a tax, but with ribbons on.",
-        "court:tax:cheese": "The treasury's coming along. It smells, but it's coming along.",
-        "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told.",
         "court:wardrobe:home": "The ledger has no page for a wardrobe on the green. I've put it under houses, small.",
         "court:mother:carpet": "I've had to add a line for the barn: residence, red carpet, hay. In that order.",
-        "court:wishes:leave": "Our banker keeps a chair by the fountain, to watch money do nothing. She says it's restful. I've ordered the same."
+        "court:wishes:leave": "Our banker keeps a chair by the fountain, to watch money do nothing. She says it's restful. I've ordered the same.",
+        "court:tax:cheese": "The treasury's coming along. It smells, but it's coming along.",
+        "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
       },
       "minTownTier": 0,
       "ashesLines": [
@@ -711,11 +711,11 @@
       "deedLines": {
         "wish:wish_cat_box": "The cat has spent all morning in its window box, on its cushion, in the sun. It looks at you as if it had always had one.",
         "catch": "The cat has heard about the fish. The cat sits by your pack, very politely, and does not blink.",
-        "project": "The cat has already slept on {project}. It is the cat's now. You may visit.",
-        "fall:marsh": "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven.",
         "court:wardrobe:stays": "The cat has slept in the wardrobe, on somebody's Sunday coat. The coat is a weekday coat now.",
         "court:cushion:debt": "The cat has paid again this morning. The cat considers that it has overpaid.",
-        "court:cushion:cat": "The cushion is the cat's, by royal decree. The cat sleeps in the box it came in."
+        "court:cushion:cat": "The cushion is the cat's, by royal decree. The cat sleeps in the box it came in.",
+        "project": "The cat has already slept on {project}. It is the cat's now. You may visit.",
+        "fall:marsh": "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
       }
     },
     {
@@ -827,10 +827,10 @@
         "lantern": "Pip says the dragon waved at him. He didn't. He waved at me.",
         "festival": "You won the ring toss! I hit the barker once. He said that doesn't count.",
         "project": "I checked {project} all over. It's good. You can tell them I said so.",
-        "settler": "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first.",
-        "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked.",
         "court:wardrobe:home": "Pip says he lives in the wardrobe on the green. He doesn't. I knocked.",
-        "court:wishes:leave": "Forty-two coins in the fountain. I count them every day. Pip's isn't one of them. Pip's was a button."
+        "court:wishes:leave": "Forty-two coins in the fountain. I count them every day. Pip's isn't one of them. Pip's was a button.",
+        "settler": "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first.",
+        "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
       }
     },
     {
@@ -1409,11 +1409,11 @@
       "deedLines": {
         "court:song:noon": "Noon! Do you know what happens to a singer at noon? ...People can see you.",
         "court:song:lullaby": "A lullaby's the hardest song there is. If they clap, you've failed.",
+        "court:anvil:strings": "The smith and the alchemist play a duet now. They draw more of a crowd than I do. I'm fine. I'm FINE.",
         "choice:bertil_tree:spare": "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door.",
         "choice:bertil_tree:fell": "Bertil found out about the door. One bet, one pot of paint, and now I owe a woodcutter a tree.",
         "hunt": "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mostly me pacing. But it's begun.",
-        "festival": "Champion of the ring toss! Verse twelve. Nothing rhymes with toss. ...Moss. I'm so sorry.",
-        "court:anvil:strings": "The smith and the alchemist play a duet now. They draw more of a crowd than I do. I'm fine. I'm FINE."
+        "festival": "Champion of the ring toss! Verse twelve. Nothing rhymes with toss. ...Moss. I'm so sorry."
       },
       "perk": "Loras plays a marching song before a hunt: +12% crit until it ends",
       "townLinesByTier": {
