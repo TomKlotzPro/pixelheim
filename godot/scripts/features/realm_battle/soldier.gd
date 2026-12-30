@@ -66,7 +66,7 @@ var done: bool:
 
 
 func _ready() -> void:
-	var art := Figures.villager(SHEETS[kind])
+	var art := Figures.villager(Faces.drawn_as(SHEETS[kind]))
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = Figures.frames(art)
 	_rest_at = Vector2(0, Figures.lift(art))

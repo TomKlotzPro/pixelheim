@@ -180,6 +180,19 @@ def shift(code, by):
     return np.where(code < 0, code, r * 8 + np.clip(t + by, 0, SIZE[np.clip(r, 0, len(SIZE) - 1)] - 1))
 
 
+# the country's cloth (Realm.flag) where it isn't red, from its deepest fold to its brightest edge, tone for tone 'red' and a tent's 'ember'
+DYES = {'blue': (('glacier', 0), *(('blue', t) for t in range(4))), 'green': tuple(('leaf', t) for t in range(5)), 'plum': (('shroud', 0), ('hex', 0), ('petal', 0), ('shroud', 3), ('shroud', 4))}
+
+
+def dyed(c, ramp, cloth):
+    """The same picture, whatever it has of `ramp` in one of DYES (red stays as it is)."""
+    for a in (c.c, c.glow) if cloth in DYES else ():
+        was = a.copy()
+        for t in range(8):
+            a[was == RAMP[ramp] * 8 + t] = C(*DYES[cloth][min(t, 4)])
+    return c
+
+
 def rng(seed):
     return np.random.default_rng(seed)
 

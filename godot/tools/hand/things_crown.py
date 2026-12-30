@@ -70,11 +70,12 @@ def standard(cloth='red', device='crown'):
     return done(c, x, sway=[x - 8, y0, 17, 28])
 
 
-def round_shield(n, x, y, r=5.6):
-    """The recruits': red boards, a gold rim, an iron boss somebody has polished."""
+def round_shield(n, x, y, cloth='red', r=5.6):
+    """The recruits': boards painted as their cloth is, a gold rim, an iron boss somebody has polished."""
     yy, xx = np.mgrid[0:n.h, 0:n.w]
     ball(n, x, y, r, r, 'amber', (4, 3, 2, 1)); m = ellipse(n.h, n.w, x, y, r - 1.3, r - 1.3)
     n.fill(m, 'red', np.where(xx + yy < x + y - 2, 3, np.where(xx + yy < x + y + 4, 2, 1)))
+    dyed(n, 'red', cloth)
     ball(n, x, y, 1.7, 1.7, 'slate', (5, 4, 3, 2))
 
 
@@ -94,7 +95,7 @@ def spear_rack(cloth='red'):
                 n.map(x + 2, top + 4, ['RRr..', 'RRRrr', 'RRr..', 'r....'], {'R': C(*CLOTHS[cloth][1]), 'r': C(*CLOTHS[cloth][2])})
         lay(c, spear)
     lay(c, level, x0 - 1, 31, x1 + 3, 33, 3, 3)
-    lay(c, round_shield, 22, 38)
+    lay(c, round_shield, 22, 38, cloth)
     lay(c, lambda n: n.map(x0 - 4, 21, HAT, STEEL))
     ink(c)
     tuft(c, x0 - 3, g, 2); tuft(c, x1 + 2, g, 2)

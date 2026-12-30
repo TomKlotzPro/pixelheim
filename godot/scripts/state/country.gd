@@ -120,11 +120,12 @@ static func flag_asked(scene: CountryScene, view: Vector2, then: Callable) -> Di
 	return asked
 
 
-## Everybody at the long table, that evening.
+## Everybody at the long table, that evening; the hero is there still once it
+## has been told.
 static func supper(settlement: SettlementState) -> Dictionary:
 	return {
 		"at": MapView.center(CountryScene.FOOT), "view": CountryScene.SUPPER, "sound": "ring_prize",
-		"hero": MapView.center(CountryScene.HEAD), "called": _placed(CountryScene.SEATS), "crowd": CountryScene.ROUND.map(MapView.center),
+		"hero": MapView.center(CountryScene.HEAD), "stays": true, "called": _placed(CountryScene.SEATS), "crowd": CountryScene.ROUND.map(MapView.center),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": CountryScene.FOOT.x, "y": CountryScene.FOOT.y, "face": "right"}],
 		"line": String(born(settlement)["feast"]), "detail": String(Realm.birth()["table"]), "hail": true,
 	}

@@ -124,4 +124,9 @@ def jem():
     s.cel(brush([(56, 67), (61, 54), (58, 41)], 8, 7.6, 6), IRON, edge=(1, 1)); s.hand('grip', 52, 28)
     return s
 
+def dyed(draw, cloth):
+    """The same recruit in the country's cloth, when it isn't red (Realm.flag)."""
+    s, other = draw(), dict(zip(RED, cloth)); s.px = {q: other.get(c, c) for q, c in s.px.items()}; return s
+
 CAST = {'captain': captain, 'guard_odd': lambda: twin(True), 'guard_even': lambda: twin(False), 'guard_nan': nan, 'guard_john': john, 'guard_wick': wick, 'recruit_spear': ned, 'recruit_shield': bess, 'recruit_bow': jem}
+CAST.update({'%s_%s' % (name, dye): lambda draw=CAST[name], cloth=cloth: dyed(draw, cloth) for name in ('recruit_spear', 'recruit_shield', 'recruit_bow') for dye, cloth in (('blue', BLUE), ('green', GREEN), ('plum', PLUM))})

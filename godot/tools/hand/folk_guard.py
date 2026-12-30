@@ -1,6 +1,7 @@
 """The crown's own guard (town.json's `guard`), as folk_looks.py has everybody else: one cloth, red with the village's letter on it, and
 under each kettle hat somebody it was not made for."""
 from folk_looks import R, WHO
+from kit import DYES
 
 HAT = ['...54443...', '..5544332..', '..5443322..', '.544433221.', '55443332211']
 LETTERED = {0: (-3, 1, R('WWWWWW WvWWvw WWrrWw wwwwwv')), 2: (-3, 2, R('.AaaB. AaaabB'))}
@@ -122,3 +123,5 @@ GUARD['recruit_bow'] = recruit(skin='fair', H=('hair', 2), X=('ember', 3), drop=
                              held={0: [('bow', 'r', 0)], 1: [('bow', 'r', 0)], 2: [('bow', 'l', 0)]}, give='l', salute=(TO_BROW['l'], TO_BROW['side'], TO_BROW['r']),
                              task=[{'r': [(29, 29), (34, 28), (38, 27)]}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)]},
                                    {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)], 'face': 'shut'}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (18, 30), (22, 27)], 'front': 'l'}])
+# And in the country's cloth, whichever it has chosen (Realm.flag).
+GUARD.update({'%s_%s' % (name, cloth): dict(GUARD[name], dye=cloth) for name in ('recruit_spear', 'recruit_shield', 'recruit_bow') for cloth in DYES})

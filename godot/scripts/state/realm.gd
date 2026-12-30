@@ -99,6 +99,18 @@ static func at_home(folk: Array, settlement: SettlementState) -> Array:
 	return folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in lead)
 
 
+## Where `npc_id` is while they lead the company out to a great camp, {mapId,
+## x, y, afield: the land's name}: before it, waiting for the hero, their own
+## post empty. {} for anybody else, and at a small camp: they are back by the
+## morning.
+static func afield(npc_id: String, settlement: SettlementState) -> Dictionary:
+	var gone := camp(out(settlement).get("camp", ""))
+	if gone.is_empty() or gone["alone"] or npc_id not in Guard.one(gone["lead"])["who"]:
+		return {}
+	var stand := Battles.captains_cell(gone["id"])
+	return {"mapId": gone["mapId"], "x": stand.x, "y": stand.y, "afield": gone["land"]}
+
+
 static func _cell(row: Dictionary) -> Vector2i:
 	return Vector2i(int(row["x"]), int(row["y"]))
 
@@ -244,6 +256,13 @@ static func birth() -> Dictionary:
 ## (`standard_red_crown`): the crown's own until the country has chosen.
 static func flag(settlement: SettlementState) -> String:
 	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown")]
+
+
+## `piece` as `drawn` (a sheet's facts) has it in that flag's cloth, itself
+## where it has no such picture: the crown's red is what most of them come in.
+static func clothed(piece: String, drawn: Dictionary, settlement: SettlementState) -> String:
+	var worn := "%s_%s" % [piece, flag(settlement).get_slice("_", 0)]
+	return worn if drawn.has(worn) else piece
 
 
 ## The flag round the village's walls (Royal), "" for bare stone.
