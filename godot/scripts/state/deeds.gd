@@ -13,7 +13,7 @@ class_name Deeds
 
 
 static func all() -> Array:
-	return Quests._data()["deeds"]
+	return Text.doc("progression")["deeds"]
 
 
 ## Whether `deed` is done for this hero now.

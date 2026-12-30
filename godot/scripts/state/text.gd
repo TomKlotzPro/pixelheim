@@ -181,11 +181,10 @@ static func doc(name: String) -> Dictionary:
 ## Every cached data document, dropped (they reload translated).
 static func forget() -> void:
 	_docs = {}
-	Quests._doc = {}
 	Bestiary._doc = {}
 	Interactables._doc = {}
-	Depths._doc = {}
-	Post._doc = {}
+	Depths._floors = {}
+	Post._pieces = {}
 	Bestiary._found = {}
 	Bestiary._found_at_night = {}
 	generation += 1

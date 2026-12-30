@@ -26,7 +26,7 @@ const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "daw
 
 
 static func data() -> Dictionary:
-	return Quests._data()["bells"]
+	return Text.doc("progression")["bells"]
 
 
 ## The night's end in the story ledger: the collar opened.

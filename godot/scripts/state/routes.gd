@@ -30,7 +30,7 @@ const HUT := Vector2i(3, 3)
 
 
 static func _data() -> Dictionary:
-	return Post._data()["routes"]
+	return Text.doc("post")["routes"]
 
 
 ## Every route, in the data's order.

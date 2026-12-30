@@ -405,13 +405,13 @@ func _pair_off(left: Array[Enemy]) -> void:
 	# And each soldier the foe they are at, else the nearest with the fewest on it.
 	var at_it := {}
 	for one: Soldier in up:
-		var foe := instance_from_id(one._foe) as Enemy if one._foe != 0 else null
+		var foe := instance_from_id(one.foe_id) as Enemy if one.foe_id != 0 else null
 		if foe != null and foe in left:
 			at_it[foe] = int(at_it.get(foe, 0)) + 1
 		else:
-			one._foe = 0
+			one.foe_id = 0
 	for one: Soldier in up:
-		if one._foe == 0:
+		if one.foe_id == 0:
 			var best: Enemy = null
 			var least := INF
 			# A shield looks for whoever is at the hero.
@@ -422,16 +422,16 @@ func _pair_off(left: Array[Enemy]) -> void:
 					least = far
 					best = foe
 			if best != null:
-				one._foe = best.get_instance_id()
+				one.foe_id = best.get_instance_id()
 				at_it[best] = int(at_it.get(best, 0)) + 1
 	_places(up)
 
 
 ## The foe `one` is at, null for none.
 func foe_of(one: Soldier) -> Enemy:
-	if doing != FIGHTING or one._foe == 0:
+	if doing != FIGHTING or one.foe_id == 0:
 		return null
-	var foe := instance_from_id(one._foe) as Enemy
+	var foe := instance_from_id(one.foe_id) as Enemy
 	return foe if foe != null and not foe.dying and not foe.faded else null
 
 

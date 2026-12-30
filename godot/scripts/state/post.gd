@@ -34,20 +34,18 @@ class_name Post
 ## and Fafnyr flies the furthest piece of each day's post himself (the
 ## Dragon Post).
 
-static var _doc := {}
 ## Piece id -> {piece, thread (its id), index (its place in the thread)}.
 static var _pieces := {}
 
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/post.json")))
-		_pieces = {}
-		for thread: Dictionary in _doc["threads"]:
+	var doc := Text.doc("post")
+	if _pieces.is_empty():
+		for thread: Dictionary in doc["threads"]:
 			var pieces: Array = thread["pieces"]
 			for index in pieces.size():
 				_pieces[pieces[index]["id"]] = {"piece": pieces[index], "thread": thread["id"], "index": index}
-	return _doc
+	return doc
 
 
 ## Every thread, in the data's order.

@@ -48,16 +48,21 @@ static func put_on(state: GameStateScript, item: String) -> void:
 	state.upkeep.equip(piece["uid"])
 
 
+## `cells` ({id: cell}) as a stop's `called` wants them.
+static func placed(cells: Dictionary) -> Dictionary:
+	var out := {}
+	for id: String in cells:
+		out[id] = MapView.center(cells[id])
+	return out
+
+
 ## Its stops on the town's tour (RevealScreen): everyone there, who put what
 ## in the crown, the question, and, answered, the crown on.
 static func stops(state: GameStateScript, scene: CrownScene) -> Array[Dictionary]:
 	var said := Town.crowning()
 	var mayor := MapView.center(CrownScene.MAYOR)
-	var called := {}
-	for id: String in CrownScene.CALLED:
-		called[id] = MapView.center(CrownScene.CALLED[id])
 	var first := {
-		"at": mayor, "hero": MapView.center(CrownScene.HERO), "called": called, "crowd": CrownScene.CROWD.map(MapView.center),
+		"at": mayor, "hero": MapView.center(CrownScene.HERO), "called": placed(CrownScene.CALLED), "crowd": CrownScene.CROWD.map(MapView.center),
 		"view": CrownScene.view(), "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": CrownScene.MAYOR.x, "y": CrownScene.MAYOR.y, "face": "down"}],
 	}

@@ -125,11 +125,16 @@ static func project_blocker(project_id: String, progression: ProgressionState, s
 	var blockers := age_blockers(tier_number, progression, settlement)
 	if not blockers.is_empty():
 		return blockers[0] + "."
-	if gold < int(entry["cost"]["gold"]):
-		return Text.t("The treasury asks %d gold.") % entry["cost"]["gold"]
-	for item_id: String in entry["cost"]["items"]:
-		if int(items.get(item_id, 0)) < int(entry["cost"]["items"][item_id]):
-			return Text.t("It takes %s.") % Text.count(int(entry["cost"]["items"][item_id]), Catalog.item_name(item_id))
+	return _short_of(entry["cost"], gold, items)
+
+
+## What `cost` still wants of the treasury and the pack, "" for nothing.
+static func _short_of(cost: Dictionary, gold: int, items: Dictionary) -> String:
+	if gold < int(cost["gold"]):
+		return Text.t("The treasury asks %d gold.") % cost["gold"]
+	for item_id: String in cost["items"]:
+		if int(items.get(item_id, 0)) < int(cost["items"][item_id]):
+			return Text.t("It takes %s.") % Text.count(int(cost["items"][item_id]), Catalog.item_name(item_id))
 	return ""
 
 
@@ -173,12 +178,7 @@ static func work_blocker(work_id: String, progression: ProgressionState, settlem
 		return Text.t("Already built.")
 	if not work_offered(work_id, progression, settlement, post):
 		return Text.t("Finish the %s first.") % tier(int(entry["wish"]))["name"] if entry.has("wish") else String(entry["line"]) + "."
-	if gold < int(entry["cost"]["gold"]):
-		return Text.t("The treasury asks %d gold.") % entry["cost"]["gold"]
-	for item_id: String in entry["cost"]["items"]:
-		if int(items.get(item_id, 0)) < int(entry["cost"]["items"][item_id]):
-			return Text.t("It takes %s.") % Text.count(int(entry["cost"]["items"][item_id]), Catalog.item_name(item_id))
-	return ""
+	return _short_of(entry["cost"], gold, items)
 
 
 ## The townsfolk's wishes standing on `day` (PIX-642): each funded on a day

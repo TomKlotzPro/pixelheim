@@ -36,7 +36,6 @@ const WAY_OUT_NEAR := 4.0
 ## that cell itself won't take it.
 const WAY_OUT_REACH := 3
 
-static var _doc := {}
 ## Map id -> its floor: the data's entry with its "dungeon" and its
 ## "number" (from 1, top down).
 static var _floors := {}
@@ -48,17 +47,16 @@ static var _deep := {}
 
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/depths.json")))
-		_floors = {}
-		for dungeon_id: String in _doc["dungeons"]:
-			var listed: Array = _doc["dungeons"][dungeon_id]["floors"]
+	var doc := Text.doc("depths")
+	if _floors.is_empty():
+		for dungeon_id: String in doc["dungeons"]:
+			var listed: Array = doc["dungeons"][dungeon_id]["floors"]
 			for i in listed.size():
 				var entry: Dictionary = listed[i].duplicate()
 				entry["dungeon"] = dungeon_id
 				entry["number"] = i + 1
 				_floors[entry["mapId"]] = entry
-	return _doc
+	return doc
 
 
 ## Every region dungeon by id.
