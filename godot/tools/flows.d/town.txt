@@ -49,6 +49,12 @@ houses-hamlet | --map town --town-tier 1 | map=town houses=1:11 | town
 houses-village | --map town --town-tier 2 --at 76,10 | map=town cell=\(76, 10\) houses=2:13 | town
 houses-town | --map town --town-tier 3 --at 57,26 | map=town cell=\(57, 26\) houses=3:20 | town
 houses-city | --map town --town-tier 4 --at 76,37 | map=town cell=\(76, 37\) houses=4:26 | town
+# The east bank: boarded up until the Village, then out by the old east wall's
+# gate and on; the avenue past the crossing, and up to the castle's step.
+east-gate-shut | --map town --town-tier 1 --at 80,21 --walk r,r,r | map=town cell=\(80, 21\) | town
+east-gate | --map town --town-tier 2 --at 80,22 --walk r,r,r,r | map=town cell=\(8[45], 22\) | town
+east-avenue | --map town --town-tier 3 --at 94,21 --walk r,r,r,r | map=town cell=\(9[89], 21\) houses=3:20 | town
+castle-step | --map town --town-tier 4 --at 131,21 --walk u,u,u,u,u | map=town cell=\(131, 18\) | town
 # Out of the village through its gate and back in (PIX-248: one rampart,
 # the gate three wide between its towers): up the gate road, through the
 # middle of the gate and through its side, onto the road just past the gate

@@ -52,9 +52,14 @@ func test_all_a_project_changes_is_lifted_at_its_stop() -> void:
 		for plot: Dictionary in Town.plots(done) + Town.plots(before_done):
 			for cell in _cells(plot["rect"]):
 				elsewhere[cell] = true
-		for cell: Vector2i in Town.age_houses(done).merged(Town.land(done)):
-			if not Town.age_houses(before_done).merged(Town.land(before_done)).has(cell):
+		for cell: Vector2i in Town.age_houses(done):
+			if not Town.age_houses(before_done).has(cell):
 				elsewhere[cell] = true
+		for cell: Vector2i in Town.land(done):
+			if not Town.land(before_done).has(cell):
+				# (A fence the land takes from its neighbour ends there.)
+				for near in _cells(Rect2i(cell, Vector2i.ONE).grow(1)):
+					elsewhere[near] = true
 		for cell: Vector2i in after.grid:
 			if after.grid[cell] != before.grid.get(cell) and not elsewhere.has(cell):
 				assert_true(_inside(footprint, cell), "%s changes %s inside its footprint" % [project_id, cell])
