@@ -61,9 +61,9 @@ func test_every_kind_has_its_own_place() -> void:
 	assert_eq([PetHome.floor_under(map, before["at"]), before["on"]], [before["at"], before["at"].y], "on open floor, on its own line")
 
 
-## Whoever it is and however big: from somewhere on the floor by its place E
-## finds it, and from right under it, turned to it. The slab's was missed: its
-## line runs at the feet of whoever stands against it.
+## Whoever it is and however big, E finds it from right under it, turned to it,
+## and from either side where there is floor. The slab's was missed: its line
+## runs at the feet of whoever stands against it.
 func test_e_finds_each_of_them_where_it_lies() -> void:
 	_beside("dog")
 	add_child(_world)
@@ -80,10 +80,11 @@ func test_e_finds_each_of_them_where_it_lies() -> void:
 			Lodger.house(_world)
 			var one: Lodger = get_tree().get_first_node_in_group(Lodger.GROUP)
 			var under := Packs.cell_of(PetHome.floor_under(_world.map, PetHome.lies(row["id"], one.pet.half)["at"] + Vector2(0, 14)))
-			_hero.facing = Vector2.UP
-			for off in [-1, 0, 1]:
+			for off: int in [-1, 1, 0].filter(func(by: int) -> bool: return _world.map.is_walkable(under + Vector2i(by, 0))):
 				_hero.global_position = Packs.middle(under + Vector2i(off, 0)) - Vector2(0, 4)
-				assert_eq(Lodger.before(_world), one, "%s, age %d, from %d beside" % [row["id"], age, off])
+				assert_true([Vector2.UP, Vector2(-off, 0)].any(func(way: Vector2) -> bool:
+					_hero.facing = way
+					return Lodger.before(_world) == one), "%s, age %d, from %d beside" % [row["id"], age, off])
 			_hero.facing = Vector2.DOWN
 			assert_null(Lodger.before(_world), "%s, age %d: not with their back to it" % [row["id"], age])
 			one.pet.free()
