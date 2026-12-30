@@ -95,12 +95,7 @@ func open_list() -> void:
 ## first time it is asked for.
 func sheet(called: String) -> Control:
 	if not _sheets.has(called):
-		var made := Control.new()
-		made.name = called
-		made.size = Touch.DESIGN
-		made.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		book.add_child(made)
-		_sheets[called] = made
+		_sheets[called] = super(called)
 	return _sheets[called]
 
 
@@ -248,12 +243,7 @@ func press(room: Rect2, does: Callable, tip := "") -> Control:
 	# Its tooltip is a window that samples as its owner does: crisp (PIX-384).
 	out.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if does.is_valid():
-		out.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				out.accept_event()
-				does.call()
-		)
+		UiStyle.clicks(out, does)
 	book.add_child(out)
 	return out
 
@@ -285,14 +275,8 @@ func show_tabs(tabs: Array[Dictionary]) -> void:
 		var holder := Control.new()
 		holder.position = Vector2(m["at"][index][0], m["at"][index][1]) * Book.PX
 		holder.size = Vector2(m["box"][2], m["box"][3]) * Book.PX
-		holder.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		holder.set_meta("chosen", chosen)  # What play.py's `focus` reads.
-		holder.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				holder.accept_event()
-				_switch(index)
-		)
+		UiStyle.clicks(holder, _switch.bind(index))
 		on.add_child(holder)
 		holder.add_child(stamp("shared/tab_" + ("on" if chosen else "none" if count == 0 else String(one["kind"])), 0, 0))
 		var lift := Vector2(0, m["on"]) if chosen else Vector2.ZERO
@@ -337,14 +321,8 @@ func show_ribbons(m: Dictionary, names: Array, pick: Callable, signs := {}) -> v
 		var chip := Control.new()
 		chip.position = Vector2(x, 0) * Book.PX
 		chip.size = Vector2(wide[at], float(m["touch"])) * Book.PX
-		chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		chip.set_meta("chosen", open)  # What play.py's `focus` reads (PlayBridge.chosen).
-		chip.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				get_viewport().set_input_as_handled()
-				pick.call(at)
-		)
+		UiStyle.clicks(chip, pick.bind(at))
 		on.add_child(chip)
 		var ribbon := "shared/ribbon_tab_open" if open else "shared/ribbon_tab"
 		chip.add_child(stretched(ribbon, Rect2(-1, float(m["top"]) - 1.0, wide[at] + 4.0, art(ribbon).get_size().y)))

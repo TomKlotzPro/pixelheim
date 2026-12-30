@@ -57,6 +57,16 @@ func lay_book() -> void:
 		_rise()
 
 
+## A layer of the page, everything of it in the page's own pixels.
+func sheet(called: String) -> Control:
+	var out := Control.new()
+	out.name = called
+	out.size = Touch.DESIGN
+	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	book.add_child(out)
+	return out
+
+
 ## The keys along the desk, those that act now (UiStyle.refooted), in its
 ## middle, or as near it as the quill and the letter lying there leave them;
 ## a line too long for that and the letter is put away.

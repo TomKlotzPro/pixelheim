@@ -72,7 +72,7 @@ func _open() -> void:
 	open_book("Codex", [0, 0, 0, 0])
 	var title := book.get_node("title") as Label
 	_set_in(title, Text.t("Codex"), _box("title"), true)
-	beast = _layer("beast")
+	beast = sheet("beast")
 	var seen := _box("seen")
 	if not GameState.settings.large_text:
 		# Beside the title, however long it runs.
@@ -80,7 +80,7 @@ func _open() -> void:
 	_say(book, "%d/%d" % [known.size(), Bestiary.monster_ids().size()], seen, UiStyle.FADED)
 	_album()
 	book.add_child(Book.piece("codex/card"))
-	lesson = _layer("lesson")
+	lesson = sheet("lesson")
 	book.add_child(Book.piece("fold"))
 	for kind in places:
 		_press_room(kind)
@@ -98,28 +98,12 @@ func _open() -> void:
 	say_keys("Arrows  choose      {key:codex} / Esc  close")
 
 
-## A layer of the spread, everything of it in the page's own pixels.
-func _layer(called: String) -> Control:
-	var sheet := Control.new()
-	sheet.name = called
-	sheet.size = Touch.DESIGN
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book.add_child(sheet)
-	return sheet
-
-
 func _press_room(kind: String) -> void:
 	var press := Control.new()
 	var size: Array = marks["stamps"]["size"]
 	press.size = Vector2(size[0] + 1, size[1] + 1) * Book.PX
 	press.position = Book.at([places[kind].x, places[kind].y]) - press.size / 2.0
-	press.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	press.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			get_viewport().set_input_as_handled()
-			choose(kind)
-	)
+	UiStyle.clicks(press, choose.bind(kind))
 	book.add_child(press)
 
 

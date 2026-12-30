@@ -91,14 +91,8 @@ func _show_choice() -> void:
 		var letter := Control.new()
 		letter.position = at * Book.PX
 		letter.size = Vector2(m["size"][0], m["size"][1]) * Book.PX
-		letter.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		letter.set_meta("chosen", chosen)  # What play.py's `focus` reads.
-		letter.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				letter.accept_event()
-				_touched(index)
-		)
+		UiStyle.clicks(letter, _touched.bind(index))
 		on.add_child(letter)
 		letter.add_child(Book.drawn(art("first/note"), Vector2.ZERO))
 		word(letter, m["words"], Text.t(String(rows[index]["label"])), UiStyle.LAMP if chosen else UiStyle.INK, true)
