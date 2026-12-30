@@ -3,4 +3,4 @@
 --pet | <kind:age:coat[:name]> | that animal of pets.json the hero's and beside them, at that age (0 to 4), before the first map (dog:2:fawn:Biscuit; several, the last beside them); the report adds pet=
 petgrows |  | the hero's animal (--pet) has learnt what its next age takes: it grows into it beside them | petgrows | 458
 petstroke |  | the hero turned to their animal (--pet), E pressed: they stroke it | petstroke | 511
-petdown |  | the hero's animal (--pet) struck once too often, after fight's swing where it is asked for: it lies there till no foe is about | petdown | 675
+petdown |  | the hero's animal (--pet) struck once too often, after fight's swing where it is asked for: it lies there till no foe is about | petdown | 676

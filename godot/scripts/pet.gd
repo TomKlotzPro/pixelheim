@@ -606,7 +606,8 @@ func _bark() -> bool:
 	_next_bark = GameClock.played() + BARK_EVERY
 	_held = HELD
 	play("attack")
-	Sound.play(Sound.voice_for(id, "attack", "whiff"), true, VOICE[age], VOICE_DB)
+	var voice := Sound.voice_for(id, "attack", "whiff")
+	Sound.play(voice, true, VOICE[age], VOICE_DB)
 	return true
 
 

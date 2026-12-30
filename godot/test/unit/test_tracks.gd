@@ -103,5 +103,5 @@ func test_what_it_leaves_about_stands_clear() -> void:
 
 ## Every kind the shop sells has her word for it.
 func test_a_word_for_every_animal() -> void:
-	for kind: Dictionary in Pets.data()["kinds"]:
+	for kind: Dictionary in Pets.data()["kinds"].filter(func(kind: Dictionary) -> bool: return int(kind["tier"]) <= Town.MAX_TIER):
 		assert_true(Tracks.words()["each"].has(kind["id"]), kind["id"])

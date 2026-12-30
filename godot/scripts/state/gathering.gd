@@ -275,7 +275,8 @@ static func _kept_clear(map: MapData) -> Dictionary:
 			_mark(out, cell, houses if tile.begins_with("roof") else TOWN_REACH)
 	for npc: Dictionary in Npcs.townsfolk():
 		if npc["mapId"] == map.id:
-			_mark(out, Vector2i(int(npc["x"]), int(npc["y"])), TOWN_REACH)
+			# Whoever only waits there for a while is no village.
+			_mark(out, Vector2i(int(npc["x"]), int(npc["y"])), DOOR_REACH if npc.has("until") else TOWN_REACH)
 	for recruit: Dictionary in Npcs.recruits():
 		var found: Dictionary = recruit.get("found", {})
 		if found.get("mapId", "") == map.id:

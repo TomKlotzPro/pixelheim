@@ -117,7 +117,7 @@ func _little() -> Array[Dictionary]:
 		var enough := GameState.pack.gold >= price
 		out.append({
 			"pet": id, "picture": head(id, 0, one["coats"][0]["id"]), "label": one["ages"][0], "enabled": enough, "why": Text.t("Not enough gold."),
-			"line": one.get("does", ""), "words": one.get("words", ""), "action": _ask_coat.bind(id),
+			"line": one.get("does", ""), "words": Tracks.words()["each"].get(id, ""), "action": _ask_coat.bind(id),
 		}.merged({"note": Text.t("FREE, the first one")} if price == 0 else {"cost": {"gold": price}}))
 	if town.town_tier < Town.MAX_TIER:
 		var says := Text.t("Not yet. It hasn't finished deciding what it is.")
@@ -160,7 +160,7 @@ func _beside() -> Array[Dictionary]:
 		out.append({
 			"pet": id, "picture": head(id, age, mine["coat"]), "label": mine["name"], "typed": true, "done": id == with, "enabled": id != with, "why": Text.t("%s is with you already.") % mine["name"],
 			"note": Text.t("%s, level %d") % [Text.t(Pets.kind(id)["ages"][age]), Pets.level(town, id)],
-			"line": Pets.kind(id).get("does", ""), "words": "", "verb": Text.t("take"), "action": _take.bind(id),
+			"line": Pets.kind(id).get("does", ""), "words": Tracks.words()["swap" if id == with else "grown"] if id == with or age >= 2 else "", "verb": Text.t("take"), "action": _take.bind(id),
 		})
 	if not out.is_empty():
 		out.append({
