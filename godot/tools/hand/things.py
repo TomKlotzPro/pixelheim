@@ -1,9 +1,10 @@
-"""What stands about a village: lamps and boards here, and the sheet of all the things_*.py: market, yard, harbour, village, finds.
+"""What stands about a village: lamps and boards here, and the sheet of all the things_*.py: market, yard, harbour, village, finds, court, crown.
 
 python -B things.py [folder]: draws them all again from nothing: things.png, things_lit.png, things.json."""
 import sys
 from functools import partial
 import things_court as court
+import things_crown as crown
 import things_finds as finds
 import things_harbour as harbour
 import things_market as market
@@ -309,7 +310,7 @@ WINTER = dict({name + out: -1 for name in LAMPS for out in ('', '_off')}, signpo
 
 if __name__ == '__main__':
     folder = sys.argv[1] if len(sys.argv) > 1 else WORLD
-    p = {**pieces(), **market.pieces(), **yard.pieces(), **harbour.pieces(), **village.pieces(), **finds.pieces(), **court.pieces()}
+    p = {**pieces(), **market.pieces(), **yard.pieces(), **harbour.pieces(), **village.pieces(), **finds.pieces(), **court.pieces(), **crown.pieces()}
     p.update({name + '_snow': snowed(p[name], sink) for name, sink in WINTER.items()})
     pack('things', p, folder)
     print(len(p), 'pieces')
