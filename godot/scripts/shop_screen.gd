@@ -527,9 +527,11 @@ func _deal() -> void:
 	elif row["enabled"]:
 		row["action"].call()
 	else:
-		# What it lacks, where the tab says; anything else, only no.
+		# What it lacks, where the tab says, or the gold; anything else, only no.
 		var why: String = row["why_of"].call() if row.has("why_of") else ""
-		_tell(why if why != "" else "Not possible right now.")
+		if why == "":
+			why = "Not enough gold." if int(row.get("cost", 0)) > GameState.pack.gold else "Not possible right now."
+		_tell(why)
 		Sound.play("ui_deny")
 		return
 	refresh()
