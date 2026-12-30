@@ -1,0 +1,84 @@
+class_name Court
+extends RefCounted
+## areas: town story rooms +town_house*
+## The crowned courier's court (Tom: "that I become king, with my court"):
+## town.json's `court`. In the morning whoever has something to settle waits
+## on the hall's carpet, one a day; heard from the throne, they get one of two
+## answers, and it is seen from then on: a friend with a post in the hall, or
+## something laid out in the village (Yards.RULINGS). The story ledger keeps
+## each answer ("court:goose:guard"), the house's record the day of the last.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+const HEARD := "heard"
+
+
+static func key(hearing: String, option: String) -> String:
+	return "court:%s:%s" % [hearing, option]
+
+
+## Every answer given, by its key, in the hearings' order.
+static func rulings(seen: Array[String]) -> Array[String]:
+	var out: Array[String] = []
+	for hearing: Dictionary in Town.court()["hearings"]:
+		for option: Dictionary in hearing["options"]:
+			if key(hearing["id"], option["id"]) in seen:
+				out.append(key(hearing["id"], option["id"]))
+	return out
+
+
+## Whether the hall receives: a crown, a castle, and the morning.
+static func sits(state: GameStateScript) -> bool:
+	var hour := DayNight.minute_of(state.world.steps) / 60.0
+	return state.has_seen(Crowning.CROWNED) and Crowning.lives_in_castle(state.settlement) and hour >= float(Town.court()["from"]) and hour < float(Town.court()["to"])
+
+
+## Who waits on the carpet this morning, their whole hearing; {} for nobody.
+static func waiting(state: GameStateScript) -> Dictionary:
+	if not sits(state) or int(state.settlement.house.get(HEARD, -1)) == Gathering.day_of(state.world.steps):
+		return {}
+	var given := rulings(state.progression.story_seen)
+	for hearing: Dictionary in Town.court()["hearings"]:
+		if not given.any(func(ruling: String) -> bool: return ruling.get_slice(":", 1) == hearing["id"]):
+			return hearing
+	return {}
+
+
+## Heard, and answered: kept, and the village's latest news.
+static func rule(state: GameStateScript, hearing: String, option: String) -> void:
+	state.mark_seen(key(hearing, option))
+	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
+	state.mark_dirty()
+
+
+## `folk` of `map_id` with the court sitting: in the hall whoever waits and
+## those with a post, who aren't about the village meanwhile. A keeper stays
+## at their counter: nobody finds the shop shut for it.
+static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array:
+	if map_id not in ["town", RoomArt.HOME] or not sits(state):
+		return folk
+	var here := _court(state)
+	if map_id == RoomArt.HOME:
+		return folk + here
+	var gone := here.map(func(who: Dictionary) -> String: return who["who"])
+	return folk.filter(func(who: Dictionary) -> bool: return who["id"] not in gone)
+
+
+static func _court(state: GameStateScript) -> Array:
+	var out: Array = []
+	var next := waiting(state)
+	if not next.is_empty():
+		out.append(_stands(next["npc"], Town.court()["visitor"], "up", "", Town.court()["aside"]))
+	for ruling in rulings(state.progression.story_seen):
+		for hearing: Dictionary in Town.court()["hearings"]:
+			for option: Dictionary in hearing["options"]:
+				if key(hearing["id"], option["id"]) == ruling and option.has("post"):
+					out.append(_stands(hearing["npc"], option["post"], "right" if int(option["post"]["x"]) < int(Town.court()["visitor"]["x"]) else "left", option["post"]["title"], option["post"]["says"]))
+	return out
+
+
+static func _stands(id: String, at: Dictionary, face: String, title: String, says: String) -> Dictionary:
+	var who := Npcs.by_id(id, [])
+	return {
+		"id": "court_" + id, "who": id, "court": true, "mapId": RoomArt.HOME, "x": int(at["x"]), "y": int(at["y"]), "face": face, "wander": false,
+		"name": who["name"] if title == "" else Text.t("%s, %s") % [who["name"], title], "sprite": who["sprite"], "lines": [says],
+	}
