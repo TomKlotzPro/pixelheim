@@ -17472,6 +17472,74 @@ msgstr ""
 msgid "{title}. That's only a word. Your grip's better than it was. That's work."
 msgstr ""
 
+#: assets/data/pets.json
+msgid "Big dog"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Black"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Cat"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Dog"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Fawn"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Ginger"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Great cat"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Grey"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Guard dog"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Kitten"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Prowler"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Puppy"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Royal lynx"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Royal mastiff"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Russet"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Young cat"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Young dog"
+msgstr ""
+
 #: assets/data/post.json
 msgid "\"An army marches on its stomach. Mine marches on my tent.\""
 msgstr ""
@@ -26569,10 +26637,6 @@ msgid "Dodge roll"
 msgstr ""
 
 #: scripts/controls.gd
-msgid "Drink a potion"
-msgstr ""
-
-#: scripts/controls.gd
 msgid "Drop"
 msgstr ""
 
@@ -26622,6 +26686,18 @@ msgstr ""
 
 #: scripts/controls.gd
 msgid "PgUp"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Potion 1"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Potion 2"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Potion 3"
 msgstr ""
 
 #: scripts/controls.gd
@@ -27118,10 +27194,6 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Black"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -27669,7 +27741,23 @@ msgid "%d HP"
 msgstr ""
 
 #: scripts/hud_slots.gd
+msgid "%s: none left."
+msgstr ""
+
+#: scripts/hud_slots.gd
 msgid "No potions left."
+msgstr ""
+
+#: scripts/hud_slots.gd
+msgid "Nothing in this slot."
+msgstr ""
+
+#: scripts/hud_slots.gd
+msgid "On a potion or food in your pack, press %s to put it here."
+msgstr ""
+
+#: scripts/hud_slots.gd
+msgid "cures %s"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -27693,7 +27781,15 @@ msgid "%s %d, at %s."
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "%s comes off key %s."
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "%s goes back in the pack."
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "%s is on key %s."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -27753,6 +27849,10 @@ msgid "Head"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "Hilda's forge pays best for it, or salvages it for parts."
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "Load"
 msgstr ""
 
@@ -27777,11 +27877,19 @@ msgid "Off-hand"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "Only what you drink or eat goes in a quick slot."
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "Potions"
 msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Ring"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Set key"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -27857,10 +27965,6 @@ msgid "You've only just had one."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "cures %s"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "drop"
 msgstr ""
 
@@ -27874,6 +27978,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "name"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "set key"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -28561,10 +28669,6 @@ msgid "Just in time!"
 msgstr ""
 
 #: scripts/player_health.gd
-msgid "You're already at full health."
-msgstr ""
-
-#: scripts/player_health.gd
 msgid "dodged"
 msgstr ""
 
@@ -28582,6 +28686,10 @@ msgstr ""
 
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
+msgstr ""
+
+#: scripts/player_skills.gd
+msgid "You're already at full health."
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -29117,10 +29225,6 @@ msgid "Rank %d"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "Set key"
-msgstr ""
-
-#: scripts/skills_screen.gd
 msgid "Skill"
 msgstr ""
 
@@ -29178,10 +29282,6 @@ msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "learn it for 1 point"
-msgstr ""
-
-#: scripts/skills_screen.gd
-msgid "set key"
 msgstr ""
 
 #: scripts/skills_screen.gd
