@@ -104,7 +104,7 @@ def royal_walls(p):
     for x in (3, 14): p.put(box(x - 1, 6, x + 8, 17), K); p.put(box(x, 7, x + 7, 15), 'd63a48'); p.put(box(x, 15, x + 3, 17) | box(x + 4, 15, x + 7, 17), 'd63a48'); p.put(box(x, 7, x + 7, 8), 'ffd864'); p.rows(x + 1, 9, ['y.y.y', 'yyyyy', 'YYYYY'], P)
 def muster_yard(p):
     sky(p, *DAY, ground=GRASS, at=14); p.put(box(0, 12, 24, 14), '7cac4c')
-    p.rows(0, 2, ['..KyKyKyK..', '...KyyyK...', '..KKKKKKK..', '.KwWWWWWDK.', 'KKwWWWWWDKK', 'nnwWWWWWDnn', 'KKyyyyyyyKK', '.KwWWWWWDK.', '.KwWWWWWDK.', '.KMyyyyyMK.', '..KKKKKKK..', '....KnK....', '....KnK....', '..KKKnKKK..', '..KnnnnnK..', '..KKKKKKK..'], P)
+    p.rows(0, 2, ['...KyK.K...', '..KyyKyyK..', '..KKyyyKK..', '.KwWWWWWDK.', 'KKwWWWWWDKK', 'nnwWWWWWDnn', 'KKyyyyyyyKK', '.KwWWWWWDK.', '.KwWWWWWDK.', '.KMyyyyyMK.', '..KKKKKKK..', '....KnK....', '....KnK....', '..KKKnKKK..', '..KnnnnnK..', '..KKKKKKK..'], P)
     for a, b in (((15, 13), (13, 18)), ((20, 13), (22, 18))): m = brush([a, b], 1.6, 1.6, 1.6); p.put(near(m), K); p.put(m, 'b87844')
     m = oval(17.5, 8, 5.6, 6.6); p.put(near(m), K); p.put(m, 'e8bc70'); p.put(rim(m, 1, 1), 'a8743c'); p.put(oval(17.5, 8, 4, 4.8), 'e0583e'); p.put(oval(17.5, 8, 2, 2.6), 'ffd864'); a = line((9, 1), (15, 4)); p.put(near(a) - m, K); p.put(a, 'fffaf0')
 

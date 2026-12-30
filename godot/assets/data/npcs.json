@@ -1310,10 +1310,7 @@
       "wander": false,
       "when": {"kind": "project", "projectId": "muster_yard"},
       "minTownTier": 4,
-      "lines": [
-        "It's my turn for the helmet till noon. I can't see a thing. Nobody can see me blink, either.",
-        "The dummy's winning. It has more patience than me."
-      ],
+      "lines": ["It's my turn for the helmet. I can't see a thing. Nobody can see me blink, either.", "The dummy's winning. It has more patience than me."],
       "linesWhen": [
         {
           "when": {"kind": "seen", "sceneId": "guard:nan"},
@@ -1324,7 +1321,7 @@
         },
         {
           "when": {"kind": "seen", "sceneId": "guard:captain"},
-          "lines": ["The captain says I'll be dangerous one day. He didn't say who to.", "It's my turn for the helmet till noon. I can't see a thing."]
+          "lines": ["The captain says I'll be dangerous one day. He didn't say who to.", "It's my turn for the helmet. I can't see a thing."]
         }
       ],
       "hours": [7, 19]

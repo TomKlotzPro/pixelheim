@@ -187,13 +187,21 @@ static func _way(map: MapData, paved: Dictionary, square: Rect2i, cell: Vector2i
 func _state(age: int) -> GameStateScript:
 	var state: GameStateScript = autofree(GameStateScript.new())
 	state.settlement.town_tier = age
-	state.settlement.projects.assign(Town.projects_through(age))
+	state.settlement.projects.assign(Town.projects_through(age) + _ordered(age))
 	state.settlement.settlers.assign(Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"]))
 	state.progression.prologue = Prologue.DONE
 	state.progression.story_seen.append("ending_home")
 	state.progression.quests["odile_letters"] = {"progress": 1, "done": true, "choice": "tell"}
 	assert_eq(Homecoming.chosen(state.progression), Homecoming.HOME)
 	return state
+
+
+## The crown's muster yard and its recruits, in the City.
+static func _ordered(age: int) -> Array[String]:
+	var out: Array[String] = []
+	if age == Town.MAX_TIER:
+		out.append(Royal.YARD)
+	return out
 
 
 ## The town at `age` as MapView covers it: its props, its yards (the
@@ -214,7 +222,7 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 		camps.append_array(_tent(stall))
 	for cell in camps:
 		map.covered[cell] = true
-	var dressing := Yards.plan(map, age, market, TownYards.wishes_through(age), festival)
+	var dressing := Yards.plan(map, age, market, TownYards.wishes_through(age) + _ordered(age), festival)
 	var laid: Dictionary = Hamlet.plan(map, town["kept"], dressing)
 	# None left out for the boards, the post and the tents (the tubs by the hall
 	# were, and nothing said so).
