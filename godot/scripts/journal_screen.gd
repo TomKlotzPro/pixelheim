@@ -1,7 +1,7 @@
 class_name JournalScreen
 extends BookPage
 ## areas: quest
-## The journal, six pages of the courier's book, a ribbon each. The ribbons,
+## The journal, seven pages of the courier's book, a ribbon each. The ribbons,
 ## the keys, the choice and the page's layers are here; each page fills them:
 ## - Quests: the hero's map of the story and what to do next (JournalMap), the
 ##   open threads and the chosen one's card (JournalQuests);
@@ -10,13 +10,14 @@ extends BookPage
 ##   (JournalPost);
 ## - Postmarks: a page a place, stamped (JournalPostmarks);
 ## - Reign: what the crown did, a stamp a line, once there is one (JournalReign);
+## - Finds: what there is only one of, drawn once found (JournalFinds);
 ## - Feats: every long goal, done or how far along, its medal (here).
 ## A list down a page, the threads' or the post's, is JournalList. The words
 ## are the size the drawn pages leave them (assets/ui/book/journal.json,
 ## letters.json); Large reading text has marks of its own.
 
-const TABS := ["quests", "letters", "post", "book", "reign", "feats"]
-const TAB_NAMES := {"quests": "Quests", "letters": "Letters", "post": "Post", "book": "Postmarks", "reign": "Reign", "feats": "Feats"}
+const TABS := ["quests", "letters", "post", "book", "reign", "finds", "feats"]
+const TAB_NAMES := {"quests": "Quests", "letters": "Letters", "post": "Post", "book": "Postmarks", "reign": "Reign", "finds": "Finds", "feats": "Feats"}
 ## The pages the journal had before, as the harness's --tab still names them.
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 const CREAM := Color("fff6df")
@@ -36,6 +37,7 @@ var letters := JournalLetters.new(self)
 var post := JournalPost.new(self)
 var postmarks := JournalPostmarks.new(self)
 var reign := JournalReign.new(self)
+var finds := JournalFinds.new(self)
 var list := JournalList.new(self)
 ## What the open page chooses among: threads, letters, pieces of post,
 ## places; and the one chosen.
@@ -108,13 +110,13 @@ func _command(event: InputEvent) -> Callable:
 			"book":
 				if count() > 1:
 					return choose.bind(postmarks.place_by(by))
-			"feats", "reign":
-				if _leaves() > 1:
+			"feats", "finds", "reign":
+				if leaves() > 1:
 					return turn.bind(by)
 	if event.is_action_pressed("interact"):
 		if tab == "quests" and quests.can_follow():
 			return quests.follow.bind(selected)
-		if tab == "letters" and _leaves() > 1:
+		if tab == "letters" and leaves() > 1:
 			return turn.bind(1)
 	return Callable()
 
@@ -175,12 +177,14 @@ func _show() -> void:
 			postmarks.fill()
 		"reign":
 			reign.fill()
+		"finds":
+			finds.fill()
 		"feats":
 			_feats()
 	set_footer()
 
 
-## The five ribbons, the open one's red: as wide as their words, up to the
+## The ribbons, the open one's red: as wide as their words, up to the
 ## page's right edge.
 func _ribbons() -> void:
 	Layout.clear(tabs_row)
@@ -188,15 +192,18 @@ func _ribbons() -> void:
 	var shown := _tabs()
 	var x: float = mark["right"] + mark["gap"]
 	# As big as leaves them all on the right page.
-	var rooms := func(size: int) -> float: return shown.reduce(func(sum: float, id: String) -> float: return sum + Book.wide(Text.t(TAB_NAMES[id]), size, id == tab) / Book.PX + 2.0 * mark["pad"] + mark["gap"], 0.0)
+	var room_of := func(id: String, size: int, pad: float) -> float: return roundf(Book.wide(Text.t(TAB_NAMES[id]), size, id == tab) / Book.PX + 2.0 * pad)
+	var rooms := func(size: int) -> float: return shown.reduce(func(sum: float, id: String) -> float: return sum + room_of.call(id, size, mark["pad"]) + mark["gap"], 0.0)
 	var room_sizes := range(int(mark["size"]), 15, -1)
 	var fits := room_sizes.find_custom(func(size: int) -> bool: return rooms.call(size) <= x - 214.0)
 	var px: int = room_sizes[fits]
+	# Where the smallest still runs over the fold, each ribbon's ends give their share.
+	var pad: float = mark["pad"] - maxf(0.0, ceilf((rooms.call(px) - (x - 214.0)) / shown.size()) / 2.0)
 	for back in range(shown.size() - 1, -1, -1):
 		var id: String = shown[back]
 		var open := id == tab
 		var called := Text.t(TAB_NAMES[id])
-		var room := roundf(Book.wide(called, px, open) / Book.PX + 2.0 * mark["pad"])
+		var room: float = room_of.call(id, px, pad)
 		x -= room + mark["gap"]
 		var chip := Control.new()
 		chip.name = id
@@ -221,11 +228,11 @@ func set_footer() -> void:
 				line = "{key:interact}  follow      " + line
 			if quests.rows.size() > 1:
 				line = "{key:move_up}/{key:move_down}  choose      " + line
-		"feats", "reign":
-			if _leaves() > 1:
+		"feats", "finds", "reign":
+			if leaves() > 1:
 				line = "{key:move_up}/{key:move_down}  turn      " + line
 		_:
-			if tab == "letters" and _leaves() > 1:
+			if tab == "letters" and leaves() > 1:
 				line = "{key:interact}  turn      " + line
 			if count() > 1:
 				line = "{key:move_up}/{key:move_down}  choose      " + line
@@ -267,24 +274,26 @@ func choose(index: int, reveal := true) -> void:
 
 ## How many leaves the open page has: a letter delivered has two with Large
 ## reading text, the feats as many as they fill.
-func _leaves() -> int:
+func leaves() -> int:
 	match tab:
 		"letters":
 			return 2 if large and selected < pages.size() and pages[selected]["delivered"] else 1
 		"reign":
 			return ceili(float(pages.size()) / reign.room())
-		"feats":
+		"feats", "finds":
 			return ceili(float(pages.size()) / (2 * _feat_rows()))
 	return 1
 
 
 func turn(by: int) -> void:
-	leaf = wrapi(leaf + by, 0, _leaves()) if tab == "letters" else clampi(leaf + by, 0, _leaves() - 1)
+	leaf = wrapi(leaf + by, 0, leaves()) if tab == "letters" else clampi(leaf + by, 0, leaves() - 1)
 	Sound.play("ui_page")
 	if tab == "letters":
 		letters.show_letter()
 	elif tab == "reign":
 		reign.show_leaf()
+	elif tab == "finds":
+		finds.show_leaf()
 	else:
 		_medals()
 	set_footer()
@@ -300,6 +309,12 @@ func press_on(layer: Control, box: Array, does: Callable) -> Control:
 	layer.add_child(room)
 	UiStyle.clicks(room, does)
 	return room
+
+
+## A page of rows' marks, with Large reading text its own.
+func ruled(page: String) -> Dictionary:
+	var mark: Dictionary = art.marks[page]
+	return mark.merged(mark["large"], true) if large else mark
 
 
 ## The sizes a line may take: the drawn page's own, a third bigger with
@@ -338,15 +353,13 @@ func _feats() -> void:
 
 
 func _feat_rows() -> int:
-	return int((art.marks["feats"]["large"] if large else art.marks["feats"])["rows"])
+	return int(ruled("feats")["rows"])
 
 
 func _medals() -> void:
 	Layout.clear(listed)
 	var state := GameState
-	var mark: Dictionary = art.marks["feats"].duplicate()
-	if large:
-		mark.merge(mark["large"], true)
+	var mark := ruled("feats")
 	var in_column := _feat_rows()
 	for spot in mini(2 * in_column, pages.size() - leaf * 2 * in_column):
 		var deed := pages[leaf * 2 * in_column + spot]

@@ -38,7 +38,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - A house on a map is a cluster of `roof` cells with its `door` on the bottom row. Its picture is found by that door's cell, so a house moved in the map is moved in `HouseArt.STANDS` too (`art.md`).
 - What stands about the houses is laid by code, never by the map (`art.md`).
 - A room is a small map, furnished as `art.md` says. Name it in the list at the top of `test_interiors` too, or no test looks at it.
-- A door opens onto a room, never straight onto a cave. The cave is down a `stairwell` in the room's floor, which asks before it takes the hero (`test_cellar_stairs`).
+- A door opens onto a room, never straight onto a cave. The cave is down a `stairwell` in the room's floor (`test_cellar_stairs`). Every stair is walked onto, nothing asked; the way out where a boss fell waits for E, or it takes the hero past the chest.
 - A way the story keeps shut says `barred` in its portal, and `Ways.barred_line` says why.
 
 ## Going from one place to another
@@ -133,6 +133,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - `test_economy` keeps a shop to its trade, and whatever it sells from being sold back at a gain.
 - What grows is `gathering` in `combat.json`. `Gathering` deals each morning's patches from the day. A reed in a camp's sight is never dealt: a new hero is sent there first.
 - What a piece of gear changes in play is a quirk (`quirks` in `economy.json`), added up with the skills in `HeroRules`.
+- One of a kind has a `riddle`: a bare name, its numbers all in its own row. `Uniques.from` reads where it is found, and the journal's Finds page keeps the riddle till then.
 
 ## A quest
 
@@ -175,7 +176,8 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - It grows by ages, each a set of projects in `ages` of `town.json`: a cost, the tiles it changes, the ruins it clears, a perk.
 - In a villager's row (`story.md`), `minTownTier` is the age that brings them. Only Pixelheim's people wait for one: everywhere else they are home from the start.
 - Nobody stands within a cell of anyone else or of anything set out, whatever the day and the age (`test_square`). Where they gather at dusk is `gathering` in `town.json`.
-- What is set out never stands on a road or across its mouth.
+- What is set out never stands on a road or across its mouth. On the square (x 31-49, y 20-32, the fountain in its middle) a seller stands on the row above their stall's two cells, and x 38-42 stays open below the fountain.
+- A work bought shows itself: `RevealScreen` keeps the old village on the screen and raises what is new a place at a time (`RebuildRise`). Who comes to look is stood by `OpenGround`, never on fixed cells.
 - At most three marks over heads show at once, the story's first (`Folk`).
 - Its nameless folk are `crowd.json` (`Crowd`): where, at which ages, on which days and between which hours, and the one line E gets. A row can keep a stall (`keeps`), sit (`seat`, the foot of the seat) or dance (`ring`).
 - A stall whose picture has a `_shut` twin is under its sheet while nobody keeps it (`Crowd.sheet`).

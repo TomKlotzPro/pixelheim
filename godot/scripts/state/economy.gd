@@ -164,7 +164,9 @@ static func quench_stat(instance: Dictionary) -> String:
 	if best != "":
 		return best
 	var item := Catalog.item(instance["itemId"])
-	return String(item.get("scaling", "strength")) if item["category"] == "weapons" else "defense"
+	var scales := String(item.get("scaling", "strength")) if item["category"] == "weapons" else "defense"
+	# The one that takes any hand is made to last, whoever's it is.
+	return "endurance" if scales == "best" else scales
 
 
 ## Each +1 costs more as the piece grows (forgeCost).

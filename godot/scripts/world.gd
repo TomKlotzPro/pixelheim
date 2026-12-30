@@ -276,15 +276,12 @@ func _process(delta: float) -> void:
 	interaction.step_on(cell)
 	for feature in Features.all():
 		feature.stepped(self)
-	if Ways.asks(map, cell):
-		# The stairs down from a room ask first (PIX-256), as a boss's way out
-		# does: the hero waits beside it, like at a dungeon's gate.
-		departure.step_back()
-		interaction.things.ask_down(cell)
-	elif map.portals.has(cell) and not neighbours.seamless(cell):
+	# The way out risen where a boss fell waits for E: right beside the hero, it
+	# took them out at a touch, past the chest they had yet to open.
+	if map.portals.has(cell) and not neighbours.seamless(cell) and not Depths.risen_at(map, cell):
 		# A road out to a map drawn beside this one walks on into it (the
 		# hand-over at the line, Neighbours); every other way is a door.
-		departure.use_portal(map.portals[cell])
+		departure.take(cell)
 
 
 ## Walking into the bought house's shut door walks you in.

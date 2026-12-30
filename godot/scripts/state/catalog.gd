@@ -21,6 +21,12 @@ static func item(item_id: String) -> Dictionary:
 	return _data()["items"].get(item_id, {})
 
 
+## Whether there is one of `item_id` in the world, found once and sold nowhere:
+## it has a riddle, its line in the bag's page of them (Uniques).
+static func is_unique(item_id: String) -> bool:
+	return item(item_id).has("riddle")
+
+
 static func item_name(item_id: String) -> String:
 	return item(item_id).get("name", item_id.capitalize())
 

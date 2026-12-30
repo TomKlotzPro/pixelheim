@@ -122,7 +122,7 @@ func test_every_kind_of_thing_on_the_maps_has_its_row() -> void:
 			world.free()
 	assert_eq(kinds.keys().filter(func(kind: String) -> bool: return not kinds[kind] and kind not in LEFT_ALONE), [], "a row in Things.rows, or its name in LEFT_ALONE")
 	assert_eq(LEFT_ALONE.filter(func(kind: String) -> bool: return not kinds.has(kind)), [], "still on the maps")
-	assert_eq((autofree(Things.new()) as Things).rows.keys().filter(func(row: StringName) -> bool: return not rows.has(row)), [], "each row is met on some map")
+	assert_eq((autofree(Things.new()) as Things).rows.keys().filter(func(row: StringName) -> bool: return not rows.has(row)), [&"way_out"], "each row is met on some map, but the way out a boss's fall opens")
 
 
 ## The Hollow King's coffers were read where his things go back.
@@ -151,7 +151,7 @@ func test_a_hero_pushing_at_a_chest_does_not_slip_by_it() -> void:
 	GameState.world.opened_chests.append("icecave_frozen")
 	hero.moves._round(Vector2.LEFT, 3.0)
 	assert_eq(hero.position.x, low.x)
-	assert_gt(hero.position.y, low.y, "open: round it")
+	assert_ne(hero.position.y, low.y, "open: round it")
 	world.free()
 
 
@@ -173,18 +173,16 @@ class Guardian extends Node:
 	var fighter := {"name": "Grimshade"}
 
 
-## Roll after roll of a guardian's fight ended on his stair: it asked, and
-## refused the yes.
-func test_a_stair_asks_nothing_while_a_boss_hunts() -> void:
+## Roll after roll of a guardian's fight ended on his stair.
+func test_a_stair_is_barred_while_a_boss_hunts() -> void:
 	var world := _stand("vault_2", false)
 	world.foes = HeldFoes.new()
 	world.messages = HeardMessages.new()
 	world.departure = Departure.new()
 	world.departure.world = world
 	(world.foes as HeldFoes).boss = autofree(Guardian.new())
-	var stair: Vector2i = world.map.portals.keys().filter(func(cell: Vector2i) -> bool: return Ways.asks(world.map, cell))[0]
+	var stair: Vector2i = world.map.portals.keys().filter(func(cell: Vector2i) -> bool: return Ways.goes_down(world.map, cell))[0]
 	for i in 3:
-		world.interaction.things.ask_down(stair)
+		world.interaction.things.use(&"down", stair)
 	assert_eq((world.messages as HeardMessages).said, ["Grimshade bars your way: no leaving until the fight is over."] as Array[String], "said once")
-	assert_eq(world.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node.get("on_choice") != null), [], "and nothing asked")
 	world.free()

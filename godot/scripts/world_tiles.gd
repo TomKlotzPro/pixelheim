@@ -25,7 +25,7 @@ const TILE_INFO := {
 	"shore": false, "sea": false, "deep_sea": false, "dock": true,
 	"snow": true, "ice": true, "stone": true,
 	# A stairwell cut in a room's floor (PIX-256): the way down to the
-	# cellar under a house, walked onto (it asks first).
+	# cellar under a house, walked onto.
 	"stairwell": true,
 	# A region dungeon's floors (PIX-255): a wreck's beams, the sea's
 	# boulders, and the shortcut's door in the rock while it's sealed; the

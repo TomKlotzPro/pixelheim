@@ -180,6 +180,22 @@
    83,
    7
   ],
+  "head/Archer-Airy": [
+   62,
+   5
+  ],
+  "head/Archer-Airy_braid": [
+   62,
+   5
+  ],
+  "head/Archer-Airy_curls": [
+   62,
+   5
+  ],
+  "head/Archer-Airy_bun": [
+   62,
+   5
+  ],
   "head/Own-Crown": [
    92,
    4
@@ -211,6 +227,14 @@
   "shield/orb_mark": [
    135,
    43
+  ],
+  "shield/lamp_held": [
+   139,
+   78
+  ],
+  "shield/lamp_mark": [
+   145,
+   96
   ],
   "hands/glove": [
    81,
@@ -804,6 +828,10 @@
    "orb": [
     159,
     66
+   ],
+   "lamp": [
+    160,
+    94
    ]
   },
   "load": [

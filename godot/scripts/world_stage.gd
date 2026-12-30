@@ -379,24 +379,31 @@ func festival() -> void:
 		world.add_child(petals)
 
 
-## Back from the board with something built: the town redraws around the
-## hero, then shows it (Passage.REDRAW: no door, whoever walks it stays).
+## Back from the board with something built: the town is drawn again round the
+## hero with nothing of it to see, and its tour opens in that same frame, what
+## is new kept down till its own moment (RebuildRise).
 func after_board() -> void:
 	# The game quit with the board open (PIX-504): the ledger leaves a tree
 	# the world has left already, and there is no town to draw.
 	if not world.is_inside_tree():
 		return
-	if GameState.reveals.is_empty() or world.map.id != "town" or not await world.hushed_build():
+	if GameState.reveals.is_empty() or world.map.id != "town":
 		return
-	world.go(world.load_map("town"), world.player_cell, Passage.REDRAW)
+	# The tour opens over the town as it was, and changes it stop by stop.
+	var first := GameState.reveals[0].get_slice(":", 0)
+	if first in ["project", "house"] and world.crossing.walks_on():
+		world.arrival.begin_grown()
+		play_reveals(true)
+	elif await world.arrival.draw_grown():
+		play_reveals()
 
 
 ## A piece of post handed over at a hub that it made grow (PIX-324): the
-## place redraws around the hero, then has its tour.
+## place is drawn again the same way, then has its tour.
 func after_post() -> void:
-	if world.map == null or Hubs.news(GameState.post, world.map.id).is_empty() or not await world.hushed_build():
+	if world.map == null or Hubs.news(GameState.post, world.map.id).is_empty() or not await world.arrival.draw_grown():
 		return
-	world.go(world.load_map(world.map.id), world.player_cell, Passage.REDRAW)
+	play_hub_tour()
 
 
 ## A hub's tour of its own (PIX-324, Hubs): the first time the hero is at a
@@ -431,7 +438,7 @@ func play_hub_tour() -> void:
 ## the age it reached, a homecoming - the camera tours them, then hands back.
 ## A project's stop raises it out of its ruin (PIX-264) and says what it
 ## brings; an age's names who moved in with it.
-func play_reveals() -> void:
+func play_reveals(redraws := false) -> void:
 	if world.map.id != "town" or not world.is_inside_tree():
 		return
 	if not world.harness:
@@ -470,7 +477,7 @@ func play_reveals() -> void:
 					"at": MapView.center(Town.square()),
 					"line": Text.t("Pixelheim is a %s now.") % String(Town.tier(int(key))["name"]).to_lower(),
 					"detail": Text.t("New in town: %s.") % ", ".join(newcomers.map(Text.mid)) if not newcomers.is_empty() else "",
-					"sound": "town_grows", "dust": true,
+					"sound": "town_grows", "dust": true, "age": int(key),
 				})
 				if GameState.holdings.festival_on():
 					stops.append({
@@ -517,10 +524,14 @@ func play_reveals() -> void:
 	var flags := HarnessFlags.given()
 	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
+		# No tour to change the town: it is drawn again all the same.
+		if redraws:
+			world.arrival.draw_grown()
 		return
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
 	tour.stops = stops
+	tour.redraws = redraws
 	tour.on_done = done
 	world.add_child(tour)
 
@@ -562,12 +573,13 @@ func change_flag() -> void:
 	world.add_child(tour)
 
 
-## Its flag up, that evening's feast: the town drawn again as it is dressed
-## for one, then shown.
+## Its flag up, that evening's feast: hours on, so out of the dark, the town
+## drawn again as it is dressed for one, then shown.
 func _sit_down() -> void:
 	Country.sit_down(GameState)
 	GameState.reveals.append("supper:")
-	after_board()
+	if world.map.id == "town" and await world.hushed_build():
+		world.go(world.load_map("town"), world.player_cell, Passage.REDRAW)
 
 
 ## By day, with no bell rung: there are people about.

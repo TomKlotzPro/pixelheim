@@ -127,9 +127,9 @@ func test_no_line_crosses_the_fold_nor_stands_on_another() -> void:
 				for at in maxi(1, mini(screen.count(), 24)):
 					if tab not in ["feats", "reign"]:
 						screen.choose(at)
-					for leaf in screen._leaves():
+					for leaf in screen.leaves():
 						wrong.append_array(_faults(screen, "%s%s %s %d" % [language, " large" if large else "", tab, at]))
-						if screen._leaves() > 1:
+						if screen.leaves() > 1:
 							screen.turn(1)
 				screen.close()
 	assert_eq(wrong.size(), 0, "\n".join(wrong.slice(0, 40)))
@@ -168,9 +168,9 @@ func test_every_letter_is_read_whole() -> void:
 			for at in screen.pages.size():
 				screen.choose(at)
 				var read := ""
-				for leaf in screen._leaves():
+				for leaf in screen.leaves():
 					read += " ".join(screen.about.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text.replace("\n", " "))) + " "
-					if screen._leaves() > 1:
+					if screen.leaves() > 1:
 						screen.turn(1)
 				var quest: Dictionary = screen.pages[at]["quest"]
 				for line: String in Letters.answer(quest):

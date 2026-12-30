@@ -69,7 +69,7 @@ func _open() -> void:
 	marks = Book.marks("stats")
 	open_book("Stats", marks["title"])
 	# On the stat the weapon asks for, whatever the role (PIX-442).
-	selected = maxi(0, Skills.STATS.find(HeroRules.weapon_stat(GameState.pack)))
+	selected = maxi(0, Skills.STATS.find(HeroRules.weapon_stat(GameState.pack, GameState.hero)))
 	_portrait()
 	_star()
 	_card()
@@ -183,7 +183,7 @@ func _star() -> void:
 	book.add_child(Book.piece("star_hub"))
 	var held := HeroRules.weapon(GameState.pack)
 	if not held.is_empty():
-		var asks := HeroRules.weapon_stat(GameState.pack)
+		var asks := HeroRules.weapon_stat(GameState.pack, GameState.hero)
 		book.add_child(Book.piece("weapon_" + asks))
 		book.add_child(_icon(ItemIcons.texture(held["itemId"]), marks["weapon"][asks]))
 	glow = Book.stamp("stat_glow", marks["dial"])
@@ -598,7 +598,7 @@ func _rows() -> Array[Dictionary]:
 	var hero := GameState.hero
 	var out: Array[Dictionary] = []
 	# The stat the weapon in hand scales with is tagged; bare hands have none.
-	var held := HeroRules.weapon_stat(GameState.pack) if not HeroRules.weapon(GameState.pack).is_empty() else ""
+	var held := HeroRules.weapon_stat(GameState.pack, GameState.hero) if not HeroRules.weapon(GameState.pack).is_empty() else ""
 	for stat: String in Skills.STATS:
 		out.append({
 			"label": "%s %d" % [Text.t(Skills.ABBR[stat]), hero.stats[stat]],

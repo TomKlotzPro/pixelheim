@@ -142,7 +142,7 @@ class SpyStage extends Stage:
 	func festival() -> void:
 		confetti += 1
 
-	func play_reveals() -> void:
+	func play_reveals(_redraws := false) -> void:
 		shown += 1
 
 	func play_hub_tour() -> void:

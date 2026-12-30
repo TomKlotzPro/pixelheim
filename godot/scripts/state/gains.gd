@@ -36,7 +36,7 @@ static func add_item(gains: Dictionary, item_id: String, count := 1) -> void:
 static func add_piece(gains: Dictionary, piece: Dictionary) -> void:
 	_add(gains, {
 		"id": String(piece["itemId"]), "count": 1,
-		"rarity": String(piece.get("rarity", "common")), "name": InventoryState.gear_name(piece),
+		"rarity": InventoryState.rank(piece), "name": InventoryState.gear_name(piece),
 	})
 
 
@@ -68,7 +68,7 @@ static func is_empty(gains: Dictionary) -> bool:
 
 ## The rows a win floats as, from the bottom up: the purse, then each item.
 ## Each is {"key" (what a merged win updates in place), "text", "tone" (xp,
-## gold, or the item's rarity: common, fine, epic) and "item" (the item's
+## gold, or the item's rank: common, fine, epic, unique) and "item" (the item's
 ## id, for its icon; "" for the purse)}; the purse's gold carries its XP as
 ## "then" ("+36 gold · +7 XP"), XP alone is a row of its own. Nothing won is
 ## no row: never "+0 gold".

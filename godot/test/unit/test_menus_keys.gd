@@ -584,6 +584,9 @@ func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
 	await wait_process_frames(3)
 	for word: String in ["use", "drop", "drop all"]:
 		assert_has(_says(pack.footer), word, "the pack's own keys on what it holds")
+	assert_has(_says(pack.sheet("card")), "set key", "and on its card those of the quick slots")
+	var caps := pack.sheet("card").find_children("*", "Control", true, false).filter(func(thing: Control) -> bool: return thing.has_meta(&"presses"))
+	assert_eq(caps.map(func(cap: Control) -> int: return cap.get_meta(&"presses")), [KEY_H, KEY_G, KEY_N], "which a click presses too")
 	assert_has(_says(pack.sheet("order")), "R", "and the sort's over the list")
 
 
@@ -839,7 +842,7 @@ func test_options_open_on_their_tabs_and_the_rows_lead_back_to_them() -> void:
 	assert_true(options.on_tabs, "down past the last: the tabs")
 	var all: Array[String] = []
 	for tab in OptionsScreen.TABS.size():
-		assert_lte(options.rows_of(tab).filter(func(row: Dictionary) -> bool: return row.get("column", 0) == 0).size(), 8, "%s: a column of eight rows at most" % OptionsScreen.TABS[tab])
+		assert_lte(options.rows_of(tab).filter(func(row: Dictionary) -> bool: return row.get("column", 0) == 0).size(), 9, "%s: a column of nine rows at most" % OptionsScreen.TABS[tab])
 		for row: Dictionary in options.rows_of(tab):
 			all.append(row["label"])
 	assert_eq(all.size(), options._build().size(), "every row on a tab")
@@ -857,7 +860,7 @@ func test_on_a_key_row_left_and_right_cross_columns_and_only_e_rebinds() -> void
 		options._command(_action(action)).call()
 		assert_eq(options.listening, "", "%s arms no rebind" % action)
 		assert_eq(int(_chosen(options).get("column", 0)), 1, "it crosses to the other column")
-		assert_eq(String(_chosen(options)["label"]), "Pack", "to the row level with it")
+		assert_eq(String(_chosen(options)["label"]), "Talk / interact", "to the row level with it")
 		options._command(_action(action)).call()
 		assert_eq(String(_chosen(options)["label"]), "Move up", "and back")
 	options = _options("Move up")

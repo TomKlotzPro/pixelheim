@@ -384,12 +384,21 @@ func fish(spot_id: String, night := false, storm := false) -> Dictionary:
 			owner.last_deed = {"kind": "catch", "catch": Text.t(Catalog.item_name(caught)), "size": Text.t("%d cm") % cm,
 				"spot": Text.mid(Text.t(spot["name"])), "place": Text.mid(Text.t(Catalog.place_name(spot["mapId"])))}
 	owner.pack.add_item(caught)
-	owner.world.gathered_at[spot_id] = int(owner.world.steps)
 	Gains.add_item(gains, caught)
+	# What lies on the bottom here comes up with the second day's catch.
+	var sunk := "sunk_" + spot_id
+	var message := ""
+	if spot.has("sunk") and owner.world.gathered_at.has(spot_id) and sunk not in owner.world.opened_chests:
+		owner.world.opened_chests.append(sunk)
+		var piece := InventoryState.create_gear(spot["sunk"]["itemId"])
+		owner.pack.gear.append(piece)
+		Gains.add_piece(gains, piece)
+		message = Text.t(spot["sunk"]["said"])
+	owner.world.gathered_at[spot_id] = int(owner.world.steps)
 	if Economy.grant_job_xp(owner.hero.jobs, "foraging", int(Gathering.rules()["jobXp"])) > 0:
 		lines.append(Text.t("Foraging reached %d!") % owner.hero.jobs["foraging"]["level"])
 	owner.pack_changed()
-	return {"message": "", "lines": lines, "gains": gains, "item": caught, "size": cm, "record": record}
+	return {"message": message, "lines": lines, "gains": gains, "item": caught, "size": cm, "record": record}
 
 
 ## A foe of `level` snatches gold (PIX-489, Tricks.snatched): what it took,

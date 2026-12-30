@@ -102,11 +102,10 @@ func test_every_keeper_has_a_counter_with_something_sold_nowhere_else() -> void:
 		assert_true(stock.any(func(item_id: String) -> bool: return not elsewhere.has(item_id)), "%s: something no shop sells" % keeper["id"])
 		for item_id: String in stock:
 			assert_lte(Economy.sell_price_at("odo", item_id, Town.MAX_TIER) * 1.1 * 1.1, float(Economy.buy_price(item_id)), "%s can't be sold on for more" % item_id)
-		assert_eq(MarketDay.shop_on(Vector2i(int(keeper["x"]), int(keeper["y"])), Town.MAX_TIER), "", "%s stands beside the counter" % keeper["id"])
+		assert_eq(MarketDay.shop_on(Vector2i(int(keeper["x"]), int(keeper["y"])), Town.MAX_TIER), "", "%s stands off the counter" % keeper["id"])
 	for stall: Dictionary in MarketDay.STALLS:
 		assert_ne(MarketDay.shop_on(stall["cell"] + Vector2i.RIGHT, Town.MAX_TIER), "")
 		assert_eq(MarketDay.shop_on(stall["cell"], int(stall["age"]) - 1), "", "not before its age")
-		assert_eq((stall["keeper"] - stall["cell"]).y, 0, "its keeper beside it")
 
 
 func test_the_visitors_look_like_no_one_in_town() -> void:
@@ -240,3 +239,18 @@ func test_no_market_round_a_crown_nor_a_countrys_birth() -> void:
 	state.settlement.realm["country"] = {"name": "postmark", "cloth": "red", "device": "crown", "day": 13}
 	assert_false(open.call(13), "and has its supper there")
 	assert_true(open.call(20))
+
+
+## Whoever sells stands behind their own board, the customers before it
+## (Tom, 2026-12-30: the market had no room to stand in): the visitors, the
+## crown's other places' and the town's own (Crowd's `keeps`), on a cell of
+## the row over their stall's two.
+func test_every_seller_stands_behind_their_board() -> void:
+	var stood: Array = MarketDay.STALLS.map(func(stall: Dictionary) -> Array: return [stall["keeper"], stall["cell"]])
+	for npc: Dictionary in SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/crowd.json"))["folk"]:
+		if npc.has("keeps"):
+			stood.append([Vector2i(int(npc["x"]), int(npc["y"])), Crowd.reached_on(npc)[0]])
+	assert_eq(stood.size(), 9, "five visitors and the town's four")
+	for pair: Array in stood:
+		var board: Vector2i = pair[1]
+		assert_has([board + Vector2i.UP, board + Vector2i(1, -1)], pair[0], "behind the board at %s" % board)

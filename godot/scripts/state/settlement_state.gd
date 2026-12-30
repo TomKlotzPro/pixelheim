@@ -27,6 +27,9 @@ var festival := {}
 ## crowned and first answered at court (crowned, court: no such day in a save
 ## from before the Reign's page); saved only once there is any of it.
 var realm := {}
+## The hero's animals (Pets): {own: {kind: {name, coat, xp}}, with: kind};
+## saved only once there is one.
+var pets := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -44,6 +47,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.festival = data.get("festival", {}).duplicate()
 	town.wishes = data.get("wishes", {}).duplicate()
 	town.realm = data.get("realm", {}).duplicate(true)
+	town.pets = data.get("pets", {}).duplicate(true)
 	return town
 
 
@@ -64,3 +68,5 @@ func write_into(state: Dictionary) -> void:
 		state["wishes"] = wishes.duplicate()
 	if not realm.is_empty():
 		state["realm"] = realm.duplicate(true)
+	if not pets.is_empty():
+		state["pets"] = pets.duplicate(true)

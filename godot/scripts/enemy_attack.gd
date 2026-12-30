@@ -139,6 +139,8 @@ func bite(to_player: Vector2) -> void:
 	# the hero's purse and nobody else's).
 	if foe.trick != null:
 		foe.trick.bit(took > 0 and bitten == foe.world.player)
+	if took > 0 and bitten == foe.world.player and GameState.upkeep.freezes_back(GameClock.played()):
+		foe.wounds.freeze()
 	foe.get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
 
 

@@ -49,7 +49,7 @@ trick-mend | fight --foe troll --foe-left 0.5 --wait 3 | tricks=mend:1 | combat
 # the mimic's and the smuggler's bites snatch gold.
 trick-rally | fight pack --foe orc --wait 2.5 | tricks=rally:1 | combat
 trick-rally-still | fight pack still --foe orc --wait 2.5 | tricks=rally:1 | combat
-trick-rally-hushed | fight kill hurt pack --foe orc --foe-distance 4 --role warrior --level 5 --wait 0.5 | map=town mobs=0 tricks=hushed:[1-9],rally:[1-9] | combat
+trick-rally-hushed | fight kill hurt pack --foe orc --foe-distance 5 --role warrior --level 5 --wait 0.5 | map=town mobs=0 tricks=hushed:[1-9],rally:[1-9] | combat
 trick-burrow | fight --foe goblin_digger --wait 2.5 | tricks=burrow:1 | combat
 trick-burrow-still | fight still --foe goblin_digger --wait 2.5 | tricks=burrow:1 | combat
 trick-burrow-felled | fight kill hurt --foe goblin_digger --role warrior --level 5 --wait 0.5 | map=town mobs=0 tricks=burrow:[1-9] | combat

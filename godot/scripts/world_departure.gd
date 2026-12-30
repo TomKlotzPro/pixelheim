@@ -27,6 +27,13 @@ var barred_said := ""
 var _barred_at := -BARRED_S
 
 
+## By the way at `cell`. The lower stair leads to the deep as the day lays it
+## now: the day may have turned since the map was drawn.
+func take(cell: Vector2i) -> void:
+	world.open_lower(world.map)
+	use_portal(world.map.portals[cell])
+
+
 ## Through a portal the hero stepped on (or the harness sent them to): a
 ## door, a gate or a stair to another map. A gate the story keeps shut
 ## (`barred`: the mountain's until Maren's promise, the Kings' Vault's until

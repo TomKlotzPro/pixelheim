@@ -154,10 +154,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		press(moves.can_dodge, moves.dodge.bind(heading()))
 		return
-	if event.is_action_pressed("heal"):
-		get_viewport().set_input_as_handled()
-		health.press_heal()
-		return
+	for slot in Controls.QUICK.size():
+		if event.is_action_pressed(Controls.QUICK[slot]):
+			get_viewport().set_input_as_handled()
+			health.press_quick(slot)
+			return
 	for index in Controls.SKILL_KEYS.size():
 		if event.is_action_pressed("skill_%d" % (index + 1)):
 			get_viewport().set_input_as_handled()
@@ -171,7 +172,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func press(can: Callable, act: Callable, seconds := PRESS_KEPT_SECONDS, lapse := Callable()) -> void:
 	# But a swing never takes a waiting drink's: struck on through, the hero
 	# would not be healed, nor told.
-	if can == swing.can_attack and _kept_can == health.can_drink and GameClock.played() <= _kept_until:
+	if can == swing.can_attack and _kept_can in [health.can_drink, health.can_sip] and GameClock.played() <= _kept_until:
 		return
 	_kept_can = can
 	_kept_act = act
@@ -265,8 +266,8 @@ func _run(act: Callable) -> void:
 
 ## A foe's blow on them (PlayerHealth.take_hit), asked of the hero as it is of
 ## a companion or a foe.
-func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := true) -> void:
-	health.take_hit(damage, from, infliction, grace)
+func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := true, shot := false) -> void:
+	health.take_hit(damage, from, infliction, grace, shot)
 
 
 ## A stun holds the hero still and cuts a swing or a cast short: under the

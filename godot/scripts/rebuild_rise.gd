@@ -57,6 +57,17 @@ var grown_from := ""
 ## reports it).
 var phase := "ruin"
 
+## Set when the town changes under the tour (RevealScreen._change_town): the
+## view this stop has of it (map pixels), the town that was on the screen till
+## then, still lying over the new one, what stood in it and is gone, and what is
+## new in this view, in place of a past drawn again.
+var zone := Rect2()
+var left: MapView
+var gone: Array[Node2D] = []
+var fresh: Array[Node2D] = []
+## An age's own house, raised at a stop of its own.
+var raises := Rect2i()
+
 var _view: MapView
 var _footprint: Array[Rect2i] = []
 ## The town as it stood, over the town as it stands, and the materials it's
@@ -85,11 +96,44 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group(GROUP)
 	_view = world.view
-	_footprint.assign(Town.footprint(project_id) if grown_from == "" else [HouseArt.own_rect(_view)])
+	if raises.has_area():
+		_footprint.append(raises)
+	elif grown_from != "":
+		_footprint.append(HouseArt.own_rect(_view))
+	elif project_id != "":
+		_footprint.assign(Town.footprint(project_id))
+	if zone.has_area():
+		_take_over()
+		return
 	_draw_past()
 	_lift_houses()
 	_lift_flowers()
 	_hold_back()
+
+
+## The town that was on the screen, just as it was: nothing of it changes till
+## the stop plays.
+func _take_over() -> void:
+	# Only what is new goes up: one that stood already stands on.
+	_footprint = _footprint.filter(func(rect: Rect2i) -> bool:
+		return zone.intersects(Rect2(rect.position * TILE, rect.size * TILE)) and (raises.has_area() or not _view.houses.has(rect) or _view.houses[rect] in fresh))
+	_past = left.under if left != null else Node2D.new()
+	if left == null:
+		add_child(_past)
+	else:
+		_dissolves(left)
+	_rubble.assign(gone)
+	# A house goes up as a house, whoever's it is.
+	for rect: Rect2i in _view.houses:
+		if _view.houses[rect] in fresh and rect not in _footprint:
+			_footprint.append(rect)
+	_lift_houses()
+	_hold_lights()
+	for node in fresh:
+		if not _hidden.has(node):
+			node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+			_hide(node)
+			_props.append(node)
 
 
 ## From play() until it stands: when its name shows.
@@ -146,6 +190,8 @@ func finish() -> void:
 			(prop as Node2D).physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 			(prop as Node2D).reset_physics_interpolation()
 	_past.queue_free()
+	if left != null:
+		left.stand.queue_free()
 	for building: Dictionary in _buildings:
 		(building["root"] as Node2D).queue_free()
 	for bloom in _blooms:
@@ -192,8 +238,12 @@ func _draw_past() -> void:
 	# Its front posts before the rubble inside.
 	for part in burnt:
 		_past.add_child(part)
-	# What it draws untoned (houses, spans, the rubble) takes the ground's
-	# shader at no strength, so all of it can dissolve as one.
+	_dissolves(past)
+
+
+## What `past` draws untoned (houses, spans, the rubble) takes the ground's
+## shader at no strength, so all of it can dissolve as one.
+func _dissolves(past: MapView) -> void:
 	var plain := past.ground_tint.duplicate() as ShaderMaterial
 	plain.set_shader_parameter("strength", 0.0)
 	_past_materials.append(plain)
@@ -305,6 +355,10 @@ func _hold_back() -> void:
 			prop.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 			_hide(prop)
 			_props.append(prop)
+	_hold_lights()
+
+
+func _hold_lights() -> void:
 	for node: Node in _view.props.get_children():
 		if node is Node2D and _inside(Vector2i(((node as Node2D).position / TILE).floor())):
 			_hide(node as Node2D)
@@ -319,13 +373,24 @@ func _hide(node: CanvasItem) -> void:
 ## The ruin gives way: a cloud of dust off it, its rubble sinking, the town
 ## as it stood dissolving into the town as it stands.
 func _give_way() -> void:
-	Sound.play("ruin_falls")
+	Sound.play("ruin_falls" if left != null or not zone.has_area() else "rebuild")
 	var dissolve := func(at: float) -> void:
 		for material in _past_materials:
 			material.set_shader_parameter("dissolve", at)
-	_past.create_tween().tween_method(dissolve, 0.0, 1.0, GIVE_SECONDS)
-	for piece in _rubble:
-		var sink := piece.create_tween()
+	# Not a tween of theirs: a town that was on the screen is held with the world.
+	var melt := create_tween()
+	_tweens.append(melt)
+	melt.tween_method(dissolve, 0.0, 1.0, GIVE_SECONDS)
+	if left != null:
+		# Its smoke with it, which doesn't melt.
+		melt.tween_callback(left.under.hide)
+		melt.tween_callback(left.stand.hide)
+	# Untyped: some of it went with the folk of the old town (Arrival._leave).
+	for piece: Variant in _rubble:
+		if not is_instance_valid(piece):
+			continue
+		var sink := create_tween()
+		_tweens.append(sink)
 		sink.tween_property(piece, "scale:y", 0.05, GIVE_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var fx: WorldFx = world.fx
 	for rect in _footprint:

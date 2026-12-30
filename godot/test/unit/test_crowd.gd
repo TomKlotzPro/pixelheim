@@ -84,6 +84,9 @@ func test_the_dance_goes_round_the_fire_and_waits_for_the_hero() -> void:
 	# Two of the four turn once round themselves, ending on the fire as the rest.
 	var turned := range(Crowd.DANCERS).filter(func(n: int) -> bool: return [0.7, 0.75, 0.83, 0.9].map(func(at: float) -> String: return Crowd.ring_face(n, at)).any(func(face: String) -> bool: return face != Crowd.ring_face(n, 0.99)))
 	assert_eq(turned.size(), 2, "two turn at a time")
+	for beat in 8:
+		for n in Crowd.DANCERS:
+			assert_gt(absf(Crowd.ring_at(n, beat).x - Crowd.RING.x), 10.0, "none rests right before the fire")
 	for beat in 32:
 		for n in Crowd.DANCERS:
 			assert_gt(Crowd.ring_at(n, beat / 4.0).distance_to(Crowd.ring_at((n + 1) % Crowd.DANCERS, beat / 4.0)), 16.0, "no two on one spot")

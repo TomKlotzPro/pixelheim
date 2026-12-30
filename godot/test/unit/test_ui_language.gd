@@ -22,10 +22,11 @@ func _scripts() -> Dictionary:
 	return out
 
 
-## The footer lines the scripts write: screen_footer's, and _footer()'s.
+## The footer lines the scripts write: screen_footer's, the book's pages' own
+## (BookPage.say_keys), and _footer()'s.
 func _footer_lines() -> Array[String]:
 	var lines: Array[String] = []
-	var called := RegEx.create_from_string("UiStyle\\.screen_footer\\((?:Text\\.t\\()?\\s*\"([^\"]*)\"")
+	var called := RegEx.create_from_string("(?:UiStyle\\.screen_footer|\\bsay_keys)\\((?:Text\\.t\\()?\\s*\"([^\"]*)\"")
 	var returned := RegEx.create_from_string("func _footer\\(\\) -> String:\\s*return (?:Text\\.t\\()?\"([^\"]*)\"")
 	var sources := _scripts()
 	for file: String in sources:
@@ -42,6 +43,7 @@ func test_screens_use_the_one_footer() -> void:
 		assert_false(sources[file].contains("UiStyle.footer("), "%s puts its keys where every screen does (screen_footer)" % file)
 
 
+## Leaving a question keeps things as they are, and says so: « Esc  keep ».
 func test_leaving_comes_last_and_is_called_close() -> void:
 	var lines := _footer_lines()
 	assert_gt(lines.size(), 5, "the footers were found")
@@ -50,7 +52,7 @@ func test_leaving_comes_last_and_is_called_close() -> void:
 		for index in commands.size():
 			if commands[index].contains("Esc"):
 				assert_eq(index, commands.size() - 1, "Esc last in: %s" % line)
-				assert_true(commands[index].ends_with("  close"), "leaving is 'close' in: %s" % line)
+				assert_true(commands[index].ends_with("  close") or commands[index].ends_with("  keep"), "leaving is 'close' in: %s" % line)
 
 
 func test_full_screens_set_their_title_in_one_place() -> void:

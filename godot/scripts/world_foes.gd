@@ -665,6 +665,9 @@ func can_notice(enemy: Node) -> bool:
 		return false
 	if not Packs.within_notice(at, world.player.global_position) or not world.camera_rig.in_view(at):
 		return false
+	# In the night watch's slippers, only from half as far.
+	if at.distance_to(world.player.global_position) > Packs.tiles("noticeTiles") / 2.0 and HeroRules.passives(GameState.hero, GameState.pack)["softStep"]:
+		return false
 	return Packs.can_see(world.map, Vector2i((at / MapView.TILE).floor()), Vector2i((world.player.position / MapView.TILE).floor()))
 
 
@@ -904,7 +907,10 @@ func on_enemy_died(enemy: Node) -> void:
 	if enemy.fighter.has("named"):
 		Sound.play("bounty_slain")
 		var relic := Relics.kept_by(String(enemy.fighter["named"]))
-		if relic != "" and not GameState.settings.reduce_motion:
+		var own := String(Hunts.named(String(enemy.fighter["named"])).get("drop", ""))
+		if Catalog.is_unique(own):
+			world.fx.loot.keepsake(own, enemy.global_position)
+		elif relic != "" and not GameState.settings.reduce_motion:
 			world.fx.loot.keepsake(relic, enemy.global_position)
 		# A region dungeon's boss down: its shortcut out opens (PIX-255), and
 		# a way out where it fell when that's far from it (PIX-292), once it

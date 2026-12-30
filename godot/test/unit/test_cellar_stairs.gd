@@ -4,9 +4,8 @@ extends GutTest
 ## No door in a building opens straight onto a cave or a dungeon's floors:
 ## the Frostgate's observatory opens onto Liane's room and Greyhold's keep
 ## onto Captain Hale's hall, each with a stairwell in its floor down to its
-## cave, whose stairs lead back up into the room. Going down asks first, the
-## question naming where they go (PIX-269: no nameplate pops up by the
-## stair). Every cell the hero lands on is open
+## cave, whose stairs lead back up into the room. A stair is walked onto,
+## nothing asked. Every cell the hero lands on is open
 ## ground with open ground ahead, and saves made before stand where they
 ## stood.
 
@@ -112,22 +111,14 @@ func test_every_cell_the_hero_arrives_on_is_open_ground_facing_in() -> void:
 	assert_eq(landings, 8, "into each room and out, down each stair and up")
 
 
-func test_the_stairs_ask_before_they_take_you_down_and_name_where_they_go() -> void:
+func test_only_the_stairwell_goes_down() -> void:
 	for house: Dictionary in HOUSES:
 		var room := MapData.load_by_id(house["room"])
 		var down := _down(room)
-		var question := Ways.going_down(room, down)
-		assert_eq(question["lines"].size(), 1, "one page: the question with its answers")
-		var line: String = question["lines"][0]
-		assert_true(line.ends_with("?"), "%s: it asks" % room.id)
-		assert_string_contains(line, Text.mid(Catalog.place_name(house["cave"])))
-		assert_eq(question["choices"].size(), 2, "go down, or stay")
 		var ways := Ways.on(room).filter(func(way: Dictionary) -> bool: return way["kind"] == "down")
 		assert_eq(ways.size(), 1)
-		assert_eq(Ways.place_of(ways[0]["to"]), Catalog.place_name(house["cave"]), "the question names the cave")
-		for cell: Vector2i in room.portals:
-			if cell != down:
-				assert_false(Ways.goes_down(room, cell), "%s: the door at %s just opens" % [room.id, cell])
+		assert_eq(Ways.place_of(ways[0]["to"]), Catalog.place_name(house["cave"]), "it goes to the cave")
+		assert_false(Depths.risen_at(room, down), "%s: walked onto, it takes the hero" % room.id)
 
 
 func test_the_stairwell_is_drawn_and_the_way_to_it_kept_clear() -> void:

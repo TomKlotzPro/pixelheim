@@ -88,7 +88,7 @@ func takes(row: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var piece := piece_of(row)
 	if not piece.is_empty():
-		out.append({"icon": piece["itemId"], "label": gear_label(piece), "rarity": piece["rarity"]})
+		out.append({"icon": piece["itemId"], "label": gear_label(piece), "rarity": InventoryState.rank(piece)})
 	if row.has("cost"):
 		out.append({"icon": "gold_pile", "label": Catalog.item_name("gold_pile"), "words": Text.thousands(int(row["cost"])), "coin": true, "kind": "" if GameState.pack.gold >= int(row["cost"]) else "lack"})
 	return out

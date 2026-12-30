@@ -131,6 +131,12 @@ func _afflict(infliction: Variant) -> void:
 			interrupt()
 
 
+## Frozen a moment by what it bit (the snowman's mittens), as a blow's own
+## stun would hold it: a boss shrugs it off as it does those.
+func freeze() -> void:
+	_afflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0})
+
+
 ## Struck on its way it winces (our own sheets draw it), never in a blow, a
 ## tell or a trick's pose: those are read off its picture. The picture alone:
 ## it closes in as it did.

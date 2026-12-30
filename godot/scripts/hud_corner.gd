@@ -37,7 +37,11 @@ var company: VBoxContainer
 var level_label: Label
 var purse: HBoxContainer
 var _purse_tag: PanelContainer
-## Beside the purse while the pack weighs more than the hero can carry: it was
+## How far they are to their next level, in figures: the groove's arc alone
+## wasn't read.
+var _xp_tag: PanelContainer
+var xp_label: Label
+## Beside it while the pack weighs more than the hero can carry: it was
 ## said once, and they walked slower without a word after that.
 var _heavy_tag: PanelContainer
 ## "hp" and "res": {"tube", "value"}.
@@ -76,6 +80,10 @@ func _ready() -> void:
 	purse = UiStyle.purse(0, 16, HudDock.PRINT)
 	(purse.get_node("sum") as Label).add_theme_font_size_override("font_size", HudArt.FIGURE + 1)
 	_purse_tag.add_child(purse)
+	_xp_tag = _tag(_purse_tag.position)
+	xp_label = (purse.get_node("sum") as Label).duplicate()
+	xp_label.add_theme_color_override("font_color", UiStyle.GAIN)
+	_xp_tag.add_child(xp_label)
 	_heavy_tag = _tag(_purse_tag.position)
 	_heavy_tag.add_child(UiStyle.strong(Text.t("Too heavy"), HudArt.FIGURE + 1, UiStyle.LAMP))
 	_heavy_tag.hide()
@@ -169,13 +177,17 @@ func refresh_corner() -> void:
 	level_label.text = str(hero.level)
 	UiStyle.purse_set(purse, pack.gold)
 	_purse_tag.reset_size()
-	_heavy_tag.position = _purse_tag.position + Vector2(_purse_tag.size.x + 4.0, -3.0)
+	var share := clampf(float(hero.xp) / maxi(1, hero.xp_to_next), 0.0, 1.0)
+	xp_label.text = Text.t("XP %d%%") % int(share * 100.0)
+	_xp_tag.reset_size()
+	_xp_tag.position.x = _purse_tag.position.x + _purse_tag.size.x + 4.0
+	_heavy_tag.position = Vector2(_xp_tag.position.x + _xp_tag.size.x + 4.0, _purse_tag.position.y - 3.0)
 	_dress()
 	_set_bar("hp", hero.hp, int(hero.stats["maxHp"]), health_holds())
 	var stamina: bool = Catalog.role(hero.role_id)["resource"] == "endurance"
 	_set_bar("res", hero.mp, int(hero.stats["maxMp"]), "en" if stamina else "mp")
 	_emblem.texture = HudArt.texture("bolt" if stamina else "drop")
-	(ring.material as ShaderMaterial).set_shader_parameter("share", clampf(float(hero.xp) / maxi(1, hero.xp_to_next), 0.0, 1.0))
+	(ring.material as ShaderMaterial).set_shader_parameter("share", share)
 	set_meta("slip", [hero.hero_name, "%s · %s" % [Text.t("Lv %d") % hero.level, Text.t("XP %d/%d") % [hero.xp, hero.xp_to_next]]])
 
 

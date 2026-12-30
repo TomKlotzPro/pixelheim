@@ -6,11 +6,11 @@
     {"name": "the ways down to the square", "rect": [31, 13, 19, 7], "ground": ["path"], "from": {}, "worn": 3},
     {
       "name": "the square",
-      "rect": [32, 20, 17, 9],
+      "rect": [31, 20, 19, 13],
       "ground": ["path", "well", "counter", "crate", "barrel"],
       "from": {"2": "gravel", "3": "mossy", "4": "sandstone"},
       "worn": 4,
-      "floor": {"from": {"0": "square_0", "1": "square_1", "2": "square_2", "3": "square_3", "4": "square_4"}, "at": [30, 18]},
+      "floor": {"from": {"0": "square_0", "1": "square_1", "2": "square_2", "3": "square_3", "4": "square_4"}, "at": [29, 15]},
       "trodden": [
         [32, 20, 2, 2],
         [34, 21, 2, 1],
@@ -22,7 +22,7 @@
         [42, 23, 2, 1],
         [40, 20, 2, 3],
         [38, 22, 5, 5],
-        [40, 27, 2, 2],
+        [40, 27, 2, 6],
         [32, 26, 3, 2],
         [35, 26, 4, 1],
         [32, 22, 1, 4],

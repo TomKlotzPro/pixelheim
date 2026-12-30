@@ -573,6 +573,102 @@
         "qty": 3
       },
       "said": "Scales the size of shields, shed on the hoard over a hundred years of bad sleep. Hilda will want these."
+    },
+    {
+      "id": "greyhold_rounds",
+      "mapId": "greyhold",
+      "x": 55,
+      "y": 4,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "third_watch_slippers"
+      },
+      "said": "A guard's slippers, very neat, on a roster: the third watch, signed for every round. All in the same ink."
+    },
+    {
+      "id": "deep_hat",
+      "mapId": "deepwood",
+      "x": 4,
+      "y": 44,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "airy_hat"
+      },
+      "said": "A hat with an arrow through it, front to back. The note says he had been bowing at the time."
+    },
+    {
+      "id": "cellars_ropes",
+      "mapId": "cellars",
+      "x": 45,
+      "y": 3,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "ringers_gloves"
+      },
+      "said": "A bell-ringer's gloves, and the end of a rope, cut very neatly. He'd had enough, or the bell had."
+    },
+    {
+      "id": "slope_flask",
+      "mapId": "blackiron",
+      "x": 20,
+      "y": 3,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "refill_ring"
+      },
+      "said": "A flask, empty, and a silver ring round its foot. You look again. The flask is full."
+    },
+    {
+      "id": "seacave_fare",
+      "mapId": "seacave",
+      "x": 41,
+      "y": 6,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "ferrymans_coin"
+      },
+      "said": "One coin on a folded coat, and a note: \"Came back for my coat. Forgot it again.\""
+    },
+    {
+      "id": "mire_lamp",
+      "mapId": "mirefen",
+      "x": 4,
+      "y": 44,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "left_on_lamp"
+      },
+      "said": "A lamp, still burning. By the look of it, the oil ran out a hundred years ago."
+    },
+    {
+      "id": "ring_stone",
+      "mapId": "overworld",
+      "x": 5,
+      "y": 54,
+      "look": "glint",
+      "loot": {
+        "kind": "gear",
+        "itemId": "pulled_stone"
+      },
+      "said": "A sword in a stone. You pull. It comes out beautifully, stone and all."
+    },
+    {
+      "id": "pass_mittens",
+      "mapId": "frostgate",
+      "x": 6,
+      "y": 14,
+      "look": "glint",
+      "loot": {
+        "kind": "gear",
+        "itemId": "snowmans_mittens"
+      },
+      "said": "Under the snow, two mittens, held out, and nobody holding them out any more. Also a carrot."
     }
   ],
   "signs": {

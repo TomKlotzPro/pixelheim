@@ -30,6 +30,8 @@ const PLACES := {
 	"head": "Head", "neck": "Neck", "body": "Body", "hands": "Hands", "feet": "Feet",
 	"weapon": "Weapon", "offhand": "Off-hand", "ring1": "Ring", "ring2": "Ring",
 }
+## From a key's cap's corner to its middle.
+const CAP_MIDDLE := Vector2(5, 5.667)
 ## The level's number, printed on the stamp.
 const PRINTED := Color("4f706c")
 ## The satchel along its beam as the load changes.
@@ -189,8 +191,8 @@ func _places() -> void:
 			on.add_child(stamp("pack/bare_" + slot.rstrip("12"), at[0], at[1]))
 			continue
 		on.add_child(stamp("pack/place_" + ("weapons" if slot == "weapon" else "apparel"), at[0], at[1]))
-		var rarity := String(worn.get("rarity", ""))
-		if rarity in ["fine", "epic"]:
+		var rarity := InventoryState.rank(worn)
+		if rarity in ["fine", "epic", "unique"]:
 			var rim := Panel.new()
 			var style := StyleBoxFlat.new()
 			style.draw_center = false
@@ -372,7 +374,7 @@ func _guide_lines() -> Array[String]:
 func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var m: Dictionary = marks["list"]
 	var kind := String(one["kind"])
-	var ink := tone(String(one.get("piece", {}).get("rarity", "")), UiStyle.LAMP if chosen else UiStyle.INK)
+	var ink := tone(InventoryState.rank(one.get("piece", {})), UiStyle.LAMP if chosen else UiStyle.INK)
 	var picture := ItemIcons.texture(one["item_id"]) if kind != "guide" else ItemIcons.texture("keepsake_hammer")
 	if kind in ["guide", "recipe"]:
 		# Each material with how many are carried; the guide, the trades'
@@ -404,6 +406,10 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	word(row, m["line"], line, UiStyle.FADED)
 	if mark != "":
 		row.add_child(stamp("shared/" + mark, m["mark"][0], m["mark"][1]))
+	# In a quick slot: its key, where a worn piece has its postmark.
+	var slot := GameState.upkeep.quick_slot(one["item_id"]) if _drinks(one) else -1
+	if slot >= 0:
+		row.add_child(_cap("{key:%s}" % Controls.QUICK[slot], Vector2(m["mark"][0], m["mark"][1]) - CAP_MIDDLE))
 	word(row, m["weight"], str(int(item["weight"])), UiStyle.FADED)
 	word(row, m["worth"], Text.thousands(_worth(one)), UiStyle.INK, true)
 
@@ -412,6 +418,11 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 ## colour alone: worn, or better, worse, mixed or the same (Trade.verdict).
 func verdict_mark(row: Dictionary) -> String:
 	return "postmark" if GameState.pack.is_equipped(row["piece"]["uid"]) else GameState.trade.verdict(row["piece"])
+
+
+## Whether a row is something one drinks or eats: what a quick slot takes.
+func _drinks(row: Dictionary) -> bool:
+	return row["kind"] == "stack" and Upkeep.is_taken(Catalog.item(row["item_id"]))
 
 
 ## A row's name as the list writes it: a piece's whole title (its rarity,
@@ -456,6 +467,7 @@ func _tap_actions() -> Array[Dictionary]:
 	return [
 		{"label": "Drop", "call": _drop.bind(false)},
 		{"label": "Drop all", "call": _drop.bind(true)},
+		{"label": "Set key", "call": _put_next},
 		{"label": "Sort", "call": _sort},
 	]
 
@@ -487,19 +499,20 @@ func _card(row: Dictionary) -> Dictionary:
 	var weighs := {"label": Text.t("Weight"), "now": str(int(item["weight"]))}
 	if row["kind"] != "gear":
 		out["line"] = row_line(row)
-		out["numbers"] = [weighs]
+		out["numbers"] = [weighs] if not _drinks(row) else []
+		out["puts"] = _drinks(row)
 		return out
 	var piece: Dictionary = row["piece"]
-	out["rarity"] = piece["rarity"]
+	out["rarity"] = InventoryState.rank(piece)
 	out["worn"] = GameState.pack.is_equipped(piece["uid"])
-	out["line"] = row_line(row)
+	out["line"] = ranked(piece["itemId"], row_line(row))
 	if GameState.trade.verdict(piece) == "":
 		out["numbers"] = [weighs]
 		return out
 	# Not worn: number by number against what it would replace, and the stat
 	# it scales with when the weapon in hand scales with another.
 	var worn := GameState.trade.worn_against(piece["itemId"])
-	out["line"] = Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there")
+	out["line"] = ranked(piece["itemId"], Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there"))
 	out["numbers"] = changes(piece, worn)
 	if not worn.is_empty():
 		var was := int(Catalog.item(worn["itemId"])["weight"])
@@ -507,7 +520,25 @@ func _card(row: Dictionary) -> Dictionary:
 			(out["numbers"] as Array).append({"label": weighs["label"], "now": str(was), "then": weighs["now"], "better": int(item["weight"]) < was})
 		if not Trade.same_scaling(piece, worn):
 			out["words"] = "%s. %s" % [Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")), out["words"]]
+	if GameState.trade.spare(piece):
+		out["words"] = "%s %s" % [Text.t("Hilda's forge pays best for it, or salvages it for parts."), out["words"]]
 	return out
+
+
+## On what one drinks or eats, across the card's foot from what E does: the
+## keys that put it in a quick slot, for the mouse too.
+func show_card(says: Dictionary) -> void:
+	super(says)
+	if not says.get("puts", false):
+		return
+	var on := sheet("card")
+	var m: Dictionary = marks["card"]
+	var caps := UiStyle.keys("/".join(range(Controls.QUICK.size()).map(Controls.puts)), false, true)
+	on.add_child(caps)
+	caps.position = Vector2(m["label"]["box"][0], m["key"][1]) * Book.PX
+	var box: Array = (m["button"]["box"] as Array).duplicate()
+	box[0] = m["label"]["box"][0] + caps.get_combined_minimum_size().x / Book.PX + 2.5
+	word(on, (m["button"] as Dictionary).merged({"box": box, "align": "left"}, true), Text.t("set key"), UiStyle.FADED, true)
 
 
 ## The chosen row in full, under the list: what an item is, where a recipe
@@ -540,8 +571,11 @@ func _about(row: Dictionary) -> String:
 	# Last Biscuit's card never said, and a notice had promised one).
 	if Town.trophy_buffs().has(row["item_id"]):
 		said = "%s %s %s." % [said, Text.t("A trophy for the shelf at home."), Town.trophy_buffs()[row["item_id"]]["label"]]
-	# A piece's quirk (PIX-621), in a line after what it is.
+	# A piece's quirk (PIX-621), in a line after what it is; a unique's before
+	# it, with who it is for.
 	var quirk := InventoryState.quirk_line(row["item_id"], row.get("piece", {}))
+	if Catalog.is_unique(row["item_id"]):
+		return "%s. %s %s" % [quirk, Uniques.suits(row["item_id"]), said]
 	return said if quirk == "" else "%s %s." % [said, quirk]
 
 ## What a thing does, in its row: a piece's damage or armour with the forge's
@@ -553,6 +587,11 @@ static func row_line(row: Dictionary) -> String:
 		return stat_line(item, 0)
 	var piece: Dictionary = row["piece"]
 	return stat_line(item, int(piece["bonus"]) + int(piece.get("deepBonus", 0)), InventoryState.shown_affixes(piece))
+
+
+## A card's line about `item_id`, begun with its rank when it is one of a kind.
+static func ranked(item_id: String, line: String) -> String:
+	return "%s   %s" % [Text.t("Unique"), line] if Catalog.is_unique(item_id) else line
 
 
 ## An item's numbers on one line (itemStatLine), a piece's affixes with
@@ -588,8 +627,7 @@ func _verb(row: Dictionary) -> String:
 			return Text.t("craft it") if String(entry["job"]["id"]) in _jobs_here() and Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs) else ""
 		"gear":
 			return Text.t("take it off") if GameState.pack.is_equipped(row["piece"]["uid"]) else Text.t("put it on")
-	var item := Catalog.item(row["item_id"])
-	return Text.t("use") if item.has("restoreHp") or item.has("restoreMp") or item.has("cures") else ""
+	return Text.t("use") if _drinks(row) else ""
 
 
 # ---- the hands -------------------------------------------------------------------------
@@ -614,6 +652,10 @@ func _command(event: InputEvent) -> Callable:
 		command = _drop.bind(true)
 	elif Controls.own_pressed(event, "sort"):
 		command = _sort
+	else:
+		for slot in Controls.QUICK.size():
+			if event.is_action_pressed(Controls.QUICK[slot]) or event.is_action_pressed("skill_%d" % (slot + 1)):
+				command = _put.bind(slot)
 	return command
 
 
@@ -697,6 +739,29 @@ func _primary() -> void:
 			if used["cures"] != "" and world != null and world.player.ailments.cure(used["cures"]):
 				status.text += Text.t(" Cured %s.") % Ailments.label(used["cures"])
 	_refresh()
+
+
+## A quick slot's key: the chosen potion or food goes in it, or out again if
+## it was put there already.
+func _put(slot: int) -> void:
+	if rows.is_empty():
+		return
+	var row: Dictionary = rows[selected]
+	if not _drinks(row):
+		_tell("Only what you drink or eat goes in a quick slot.")
+		return
+	var key := Controls.say("{key:%s}" % Controls.QUICK[slot])
+	var stays := GameState.upkeep.put_quick(row["item_id"], slot)
+	Sound.play("skill_docked")
+	status.text = Text.t("%s is on key %s.") % [_row_name(row), key] if stays else Text.t("%s comes off key %s.") % [_row_name(row), key]
+	_refresh()
+
+
+## A finger's way: the slot after the one the chosen thing is in, the first
+## if it is in none.
+func _put_next() -> void:
+	if not rows.is_empty():
+		_put((GameState.upkeep.quick_slot(rows[selected]["item_id"]) + 1) % Controls.QUICK.size())
 
 
 ## A recipe crafted where the hero stands, or why it can't be.

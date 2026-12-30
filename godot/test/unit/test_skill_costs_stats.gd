@@ -65,13 +65,13 @@ func test_the_dock_counts_the_potions_left() -> void:
 	GameState.pack.items = {"potion_hp": 2, "greater_potion": 1, "bread": 4}
 	var dock := _dock()
 	dock._process(0.0)
-	assert_eq(_words(dock.skills_row.potion["key"]).text, "H")
-	assert_eq(dock.skills_row.potion["cost"].text, "x3", "every health potion, no bread")
+	assert_eq(_words(dock.skills_row.pockets[0]["key"]).text, "H")
+	assert_eq(dock.skills_row.pockets[0]["cost"].text, "x3", "every health potion, no bread")
 	GameState.pack.items = {}
 	dock.refresh()
 	dock._process(0.0)
-	assert_eq(dock.skills_row.potion["cost"].text, "x0")
-	assert_eq(dock.skills_row.potion["cost"].get_theme_color("font_color"), HudDockScript.LOW, "red")
+	assert_eq(dock.skills_row.pockets[0]["cost"].text, "x0")
+	assert_eq(dock.skills_row.pockets[0]["cost"].get_theme_color("font_color"), HudDockScript.LOW, "red")
 
 
 func test_cant_pay_counts_the_health_a_skill_takes_too() -> void:

@@ -58,10 +58,10 @@ const SHAPE := {
 		"stats": COUNTS, "statPoints": NUMBER, "skillPoints": NUMBER, "skillNodes": TEXTS, "skillDock": TEXTS, "beyond": COUNTS,
 		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
 	},
-	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING},
+	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}],
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
-	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
+	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER}}, "with": TYPE_STRING}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "felled": COUNTS, "worldSteps": NUMBER,
@@ -163,6 +163,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(town, "festival", state.get("festival"))
 	_put(town, "wishes", state.get("wishes"))
 	_put(town, "realm", state.get("realm"))
+	_put(town, "pets", state.get("pets"))
 	var invested: Variant = state.get("investments")
 	if invested is Dictionary:
 		var rest: Dictionary = invested.duplicate()
@@ -222,6 +223,8 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	# step, what's delivered, the day the box was emptied), once it holds
 	# anything.
 	_put(doc, "post", state.get("post"))
+	# What the player put in the quick slots, once they chose.
+	_put(doc["pack"], "quick", state.get("quick"))
 	doc["buffs"] = buffs
 	return doc
 
@@ -276,6 +279,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	state["inventory"] = pack.get("items", {})
 	state["gear"] = pack.get("gear", [])
 	state["equipped"] = pack.get("worn", {})
+	_put(state, "quick", pack.get("quick"))
 
 	var buffs := _section(doc, "buffs")
 	var house := _section(doc, "home")
@@ -293,6 +297,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	_put(state, "festival", town.get("festival"))
 	_put(state, "wishes", town.get("wishes"))
 	_put(state, "realm", town.get("realm"))
+	_put(state, "pets", town.get("pets"))
 	if town.has("invested") or INVESTED.values().any(func(key: String) -> bool: return town.has(key)):
 		var held: Variant = town.get("invested", {})
 		# A hand-edited file's other type is well_typed's to call damaged, not a crash here.

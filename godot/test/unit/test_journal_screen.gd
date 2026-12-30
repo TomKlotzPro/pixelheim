@@ -216,10 +216,12 @@ func test_the_tabs_turn_and_hold_the_letters_and_feats() -> void:
 	assert_eq(screen.tab, "letters")
 	assert_null(screen.map.now_step, "the quests' top is the quests'")
 	_key(KEY_D)
+	assert_eq(screen.tab, "finds")
+	_key(KEY_D)
 	assert_eq(screen.tab, "feats")
 	_key(KEY_D)
 	assert_eq(screen.tab, "quests", "round again")
-	_click(screen.tabs_row.get_child(2))
+	_click(screen.tabs_row.get_child(3))
 	assert_eq(screen.tab, "feats", "a click on a tab opens it")
 	_key(KEY_E)
 	assert_eq(GameState.progression.tracked, "", "E follows nothing off the quests")
@@ -299,13 +301,13 @@ func _says(fragment: String) -> bool:
 ## W/S turn, each leaf whole.
 func test_the_feats_turn_with_large_reading_text_alone() -> void:
 	_open("feats")
-	assert_eq(screen._leaves(), 1)
+	assert_eq(screen.leaves(), 1)
 	for deed: Dictionary in Deeds.all():
 		assert_true(_says(Text.t(deed["name"])), deed["name"])
 	screen.close()
 	GameState.settings.large_text = true
 	_open("feats")
-	assert_eq(screen._leaves(), 2)
+	assert_eq(screen.leaves(), 2)
 	assert_false(_says(Text.t(Deeds.all()[-1]["name"])))
 	_key(KEY_S)
 	assert_true(_says(Text.t(Deeds.all()[-1]["name"])), "the last ones a leaf on")
