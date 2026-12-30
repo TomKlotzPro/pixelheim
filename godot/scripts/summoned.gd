@@ -324,7 +324,8 @@ func _knows(_trick: String) -> bool:
 
 
 func _calls_out() -> void:
-	Sound.play(Sound.voice_for(String(row["voice"]), "attack", "whiff"), true, 1.0, VOICE_DB)
+	var voice := Sound.voice_for(String(row["voice"]), "attack", "whiff")
+	Sound.play(voice, true, 1.0, VOICE_DB)
 
 
 # --- Struck -------------------------------------------------------------------

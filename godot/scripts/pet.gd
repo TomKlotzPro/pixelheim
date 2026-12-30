@@ -654,7 +654,8 @@ func _bark() -> bool:
 
 
 func _calls_out() -> void:
-	Sound.play(Sound.voice_for(id, "attack", "whiff"), true, VOICE[age], VOICE_DB)
+	var voice := Sound.voice_for(id, "attack", "whiff")
+	Sound.play(voice, true, VOICE[age], VOICE_DB)
 
 
 # --- Its tricks -----------------------------------------------------------------
