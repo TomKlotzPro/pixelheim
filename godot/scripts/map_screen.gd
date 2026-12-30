@@ -51,8 +51,9 @@ var here := ""
 static var asked := {}
 var art := BookSheet.of("map")
 var painting: MapPainting
-## From the chosen waypoint to its row, under the marks and the names.
+## From the chosen waypoint to the pin at its row, under the marks and the names.
 var thread: SkillsScreen.RedThread
+var pin: TextureRect
 var list: WaypointList
 ## What a page with next to nothing on it says (the first day's stood blank).
 var blank: Label
@@ -114,11 +115,9 @@ func _add_land() -> void:
 	painting.lie_on(ground)
 	painting.gui_input.connect(_on_flag_input)
 	book.add_child(painting)
-	blank = Layout.wrapped(Book.ink(Text.t("This page is drawn as you walk."), 20, UiStyle.FADED), 260.0)
-	blank.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	blank.position = Vector2(170, 440)
-	blank.size.x = 260.0
-	painting.add_child(blank)
+	var bare: Array = art.marks["blank"]
+	var says := "\n".join(BookSheet.wrapped(Text.t("This page is drawn as you walk."), bare[2] * Book.PX, 20))
+	blank = BookSheet.say(sheet("blank"), says, Vector2(bare[0], bare[1]), 20, UiStyle.FADED, false, "center")
 
 
 ## The waypoints down the side of the page, the legend at their foot.
@@ -136,6 +135,7 @@ func _add_side() -> void:
 	list.fill()
 	legend = MapLegend.new()
 	side_column.add_child(legend.framed(art))
+	pin = art.stamp(sheet("pin"), "shared/pin", [0, 0])
 
 
 ## « Map 1 / 15 » over the list, a pen's arrow either side: always in the one
@@ -290,12 +290,14 @@ func _show() -> void:
 ## pixels: none while none is chosen, or its row is out of sight.
 func tie(to: Vector2, out := 1.0) -> void:
 	thread.visible = selected >= 0 and to != Vector2.INF
+	pin.visible = thread.visible
 	if not thread.visible:
 		return
 	var flag := painting.position + painting.flag_at(usable[selected])
 	thread.from = ((flag + (to - flag).normalized() * painting.ring_reach(0)) / Book.PX).floor()
 	thread.to = (to / Book.PX).floor()
 	thread.out = out
+	pin.position = (thread.to - Vector2(2, 2)) * Book.PX
 
 
 ## Another map's page, as the town has grown, loaded once.
