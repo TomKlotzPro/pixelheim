@@ -18,7 +18,7 @@ fit-options-display | --map town --keys esc,s,s,e,d overflow --lang fr | top=opt
 fit-options-access | --map town --keys esc,s,s,e,d,d overflow --lang fr | top=options_screen tab=access overflow=0 | screen lang
 fit-options-controls | --map town --keys esc,s,s,e,a overflow --lang fr | top=options_screen tab=controls overflow=0 | screen lang
 fit-options-large | --map town large --keys esc,s,s,e,d,d,s overflow --lang fr | top=options_screen tab=access row Language overflow=0 | screen lang
-fit-options-keys-large | --map town large --keys esc,s,s,e,a,s,d overflow --lang fr | top=options_screen tab=controls row Pack overflow=0 | screen lang
+fit-options-keys-large | --map town large --keys esc,s,s,e,a,s,d overflow --lang fr | top=options_screen tab=controls row Talk / interact overflow=0 | screen lang
 options-rows-end | --map town --keys esc,s,s,e,s,s,s,s,s,s | top=options_screen tab=sound | screen
 # The Soundtrack (Options, Sound): Orchestral by default, a place's track
 # the orchestral recording's file; E on its row, the last of the tab, and

@@ -38,8 +38,8 @@ var calm := 0.0
 ## by: the second's is -2, the third's -3.
 const POTION := -1
 var pockets: Array[Dictionary] = []
-## What each holds now (Upkeep.quick), the hash of what that was worked out
-## from, and what each pocket shows.
+## What each holds now (Upkeep.quick) and its slip, the hash of what that was
+## worked out from, and what each pocket shows.
 var _holds: Array = []
 var _packed := 0
 var _pockets_shown: Array = [[], [], []]
@@ -241,7 +241,11 @@ func _show_pockets() -> void:
 	var packed := [hero.hp, hero.mp, hero.stats, GameState.pack.items, GameState.pack.quick].hash()
 	if packed != _packed:
 		_packed = packed
-		_holds = range(pockets.size()).map(GameState.upkeep.quick)
+		_holds = range(pockets.size()).map(func(slot: int) -> Dictionary:
+			var holds := GameState.upkeep.quick(slot)
+			var given := Catalog.item(holds["id"])
+			holds["slip"] = [Catalog.item_name(holds["id"]), gives_line(given)] if int(holds["left"]) > 0 else bare(slot, holds["id"])
+			return holds)
 	var wait: float = dock.world.player.health.drink_wait()
 	var turn := float(Bestiary.drink_rules()["cooldown"])
 	for index in pockets.size():
@@ -249,11 +253,10 @@ func _show_pockets() -> void:
 		# The heal key's flask stays, dim, with none left: it is what it is for.
 		var id: String = _holds[index]["id"] if _holds[index]["id"] != "" or index > 0 else "potion_hp"
 		var left: int = _holds[index]["left"]
-		var item := Catalog.item(id)
-		var waits := wait > 0.0 and Upkeep.is_mending(item)
+		var waits := wait > 0.0 and Upkeep.is_mending(Catalog.item(id))
 		var art: TextureRect = pocket["art"]
 		art.position.y = 8.0 + (veil_height(26.0, turn - wait, turn) if waits else 0.0)
-		var slip := [Catalog.item_name(id), gives_line(item)] if left > 0 else bare(index, _holds[index]["id"])
+		var slip: Array = _holds[index]["slip"]
 		var shown := [id, left, slip, waits]
 		if shown == _pockets_shown[index]:
 			continue
