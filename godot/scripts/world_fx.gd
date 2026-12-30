@@ -106,6 +106,8 @@ const BIG_MARGIN := 4.0
 ## Two words side by side stand a space apart (PIX-515: a foe's 11 beside
 ## the hero's red 4 read "114").
 const SIDE_AIR := 3.0
+## And how far under its top, where the HUD's Next line hangs.
+const TOP_AIR := 18.0
 ## A blow's number with no room over its foe (step_aside) comes up at the
 ## foe's side: from ASIDE_NEAR to ASIDE_MOST px off, the nearest that is
 ## clear, ASIDE_DROP lower, so its rise ends beside the level tag, under
@@ -734,6 +736,9 @@ func show_find(gains: Dictionary, feet: Vector2, over: Vector2, at_once := false
 func name_unique(item_id: String, at: Vector2, delay: float, life: float) -> void:
 	var seen := _view()
 	var top := at.y - ItemIcons.LARGE / 2.0 - 2.0 * GAIN_ROW
+	# Under the feet it rose from, where the banner along the view's top would hide the name.
+	if seen.has_area() and top < seen.position.y + TOP_AIR:
+		top = at.y - LootPop.HANG.y + GAIN_ROW / 2.0
 	for row: Array in [[Catalog.item_name(item_id), GAIN_TONES["unique"]], [InventoryState.quirk_line(item_id), UiStyle.CREAM]]:
 		var label := _floating(row[0], row[1])
 		var ink := _ink(label)

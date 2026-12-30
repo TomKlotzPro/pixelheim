@@ -2215,10 +2215,9 @@
       "sprite": "helm",
       "weight": 1,
       "value": 360,
-      "description": "One arrow went in here and out there. The huntsman called it ventilation and went on wearing it.",
+      "description": "The arrow goes in here and comes out there. The huntsman called it ventilation and kept it on.",
       "armor": 6,
       "slot": "head",
-      "tint": [0.55, 0.5, 0.28],
       "quirk": "holed",
       "grants": {"dexterity": 2, "endurance": 2},
       "riddle": "In the wood's last corner, left on a branch by somebody very lucky."

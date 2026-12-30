@@ -27,6 +27,6 @@ func field_needle(report: HarnessReport) -> String:
 
 
 ## How many of them the hero has had; nothing for none.
-func field_finds(_report: HarnessReport) -> String:
+func field_uniques(report: HarnessReport) -> String:
 	var found := Uniques.all().filter(func(item_id: String) -> bool: return Uniques.found(item_id, GameState))
 	return "" if found.is_empty() else "%d/%d" % [found.size(), Uniques.all().size()]
