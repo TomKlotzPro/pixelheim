@@ -84,7 +84,7 @@ func test_the_pad_is_thumb_sized_and_fits() -> void:
 
 func test_screens_put_their_key_only_commands_on_the_tap_bar() -> void:
 	var pack: Node = autofree(preload("res://scripts/inventory_screen.gd").new())
-	assert_eq(pack._tap_actions().map(func(entry: Dictionary) -> String: return entry["label"]), ["Drop", "Drop all", "Sort"])
+	assert_eq(pack._tap_actions().map(func(entry: Dictionary) -> String: return entry["label"]), ["Drop", "Drop all", "Set key", "Sort"])
 	var skills: Node = autofree(preload("res://scripts/skills_screen.gd").new())
 	assert_eq(skills._tap_actions().map(func(entry: Dictionary) -> String: return entry["label"]), ["Set key", "Forget"])
 

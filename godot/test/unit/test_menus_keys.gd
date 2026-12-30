@@ -584,6 +584,9 @@ func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
 	await wait_process_frames(3)
 	for word: String in ["use", "drop", "drop all"]:
 		assert_has(_says(pack.footer), word, "the pack's own keys on what it holds")
+	assert_has(_says(pack.sheet("card")), "set key", "and on its card those of the quick slots")
+	var caps := pack.sheet("card").find_children("*", "Control", true, false).filter(func(thing: Control) -> bool: return thing.has_meta(&"presses"))
+	assert_eq(caps.map(func(cap: Control) -> int: return cap.get_meta(&"presses")), [KEY_H, KEY_G, KEY_N], "which a click presses too")
 	assert_has(_says(pack.sheet("order")), "R", "and the sort's over the list")
 
 
