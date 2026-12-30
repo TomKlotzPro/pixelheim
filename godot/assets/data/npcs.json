@@ -1476,6 +1476,10 @@
         "Idle gold is lazy gold. Savings, a caravan, an expansion - put it to work.",
         "The mayor builds with your gold. I make it come BACK. We are not the same."
       ],
+      "deedLines": {
+        "court:wishes:lend": "The mayor asked if I was laundering money, Majesty. Certainly. It had algae on it.",
+        "court:wishes:leave": "I threw one in myself, to see. I've entered it under losses. ...I go and look at it sometimes."
+      },
       "perk": "Mirelle's bank: savings that grow, caravans and expansions",
       "townLinesByTier": {
         "4": [
@@ -1483,11 +1487,7 @@
           "Idle gold is lazy gold. Savings, a caravan, an expansion - put it to work."
         ]
       },
-      "perkUp": "Mirelle's bank: savings that grow 3% a day, caravans and expansions",
-      "deedLines": {
-        "court:wishes:lend": "The mayor asked if I was laundering money, Majesty. Certainly. It had algae on it.",
-        "court:wishes:leave": "I threw one in myself, to see. I've entered it under losses. ...I go and look at it sometimes."
-      }
+      "perkUp": "Mirelle's bank: savings that grow 3% a day, caravans and expansions"
     },
     {
       "id": "saltmere_wenna",
