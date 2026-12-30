@@ -177,7 +177,7 @@ const MARKET := [
 	{"art": "basket", "cell": Vector2i(49, 24), "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
 	# 54,28 hid its end).
-	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4, "clearing": true},
+	{"art": "handcart", "cell": Vector2i(52, 26), "age": 4, "clearing": true},
 ]
 ## The trades' signs by their doors (PIX-382 step 4): the brewery's cauldron,
 ## the forge's anvil and its grindstone.
@@ -243,6 +243,34 @@ const RULINGS := [
 	{"art": "gifts", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:none"},
 	{"art": "cheese_tax", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:cheese"},
 ]
+## The Royal Gardens (Royal.GARDENS), on the lawn between the square and the
+## kitchen garden, where the sheep were (FarmAnimals sends them to the river):
+## a hedge all round with its way in from the lane, a rose bed down each side,
+## the basin in the middle and the bench under its arch at the end of the walk.
+const GARDENS := [
+	{"art": "garden_gravel", "cell": Vector2i(50, 32), "flat": true},
+	{"cell": Vector2i(51, 29), "wide": 6, "flat": true},
+	{"cell": Vector2i(51, 30), "wide": 6, "flat": true},
+	{"cell": Vector2i(51, 31), "wide": 6, "flat": true},
+	{"art": "garden_hedge_nw", "cell": Vector2i(50, 28), "hedge": true, "lit": true},
+	{"art": "garden_arch", "cell": Vector2i(53, 28), "hedge": true},
+	{"art": "garden_hedge_ne", "cell": Vector2i(55, 28), "hedge": true, "lit": true},
+	{"art": "garden_side_1", "cell": Vector2i(50, 29), "hedge": true},
+	{"art": "garden_side_2", "cell": Vector2i(50, 30), "hedge": true},
+	{"art": "garden_side_3", "cell": Vector2i(50, 31), "hedge": true},
+	{"art": "garden_side_2", "cell": Vector2i(57, 29), "hedge": true},
+	{"art": "garden_side_3", "cell": Vector2i(57, 30), "hedge": true},
+	{"art": "garden_side_1", "cell": Vector2i(57, 31), "hedge": true},
+	{"art": "garden_red_1", "cell": Vector2i(51, 29), "hedge": true},
+	{"art": "garden_red_2", "cell": Vector2i(51, 30), "hedge": true},
+	{"art": "garden_red_3", "cell": Vector2i(51, 31), "hedge": true},
+	{"art": "garden_white_1", "cell": Vector2i(56, 29), "hedge": true},
+	{"art": "garden_white_2", "cell": Vector2i(56, 30), "hedge": true},
+	{"art": "garden_white_3", "cell": Vector2i(56, 31), "hedge": true},
+	{"art": "garden_basin", "cell": Vector2i(53, 30)},
+	{"art": "garden_hedge_sw", "cell": Vector2i(50, 32), "hedge": true},
+	{"art": "garden_hedge_se", "cell": Vector2i(55, 32), "hedge": true},
+]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
@@ -251,7 +279,7 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## `grown` entries. On market day (`market`, PIX-619) the
 ## visitors' stalls stand on the square too (MarketDay.pieces), on a
 ## `festival` on any other day its table and its fire, and the
-## `wishes` standing (PIX-642) and the crown's rulings among them are laid
+## `wishes` standing (PIX-642), the crown's rulings and works among them, are laid
 ## last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -260,6 +288,8 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))
 	out.append_array(RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes))
+	if Royal.GARDENS in wishes:
+		out.append_array(GARDENS)
 	return out
 
 

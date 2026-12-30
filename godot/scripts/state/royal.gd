@@ -13,6 +13,9 @@ const ROAD := "royal_road"
 const MARKET := "great_market"
 ## The crown's banners round the walls (Rampart); the night's round finds more.
 const WALLS := "royal_walls"
+## A garden on the lawn by the square (Yards.GARDENS, features/gardens), and an
+## hour on its bench a day (Upkeep.rest_in_gardens).
+const GARDENS := "royal_gardens"
 
 
 static func work(id: String) -> Dictionary:
