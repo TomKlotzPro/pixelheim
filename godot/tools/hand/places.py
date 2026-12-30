@@ -4,6 +4,7 @@ python -B places.py [folder]: draws them all again from nothing, places_walls.py
 import sys
 import places_bridges as bridges
 import places_shut as shut
+import places_sights as sights
 import places_walls as walls
 import places_ways as ways
 from places_walls import M, LEAF, lined, stand, stones
@@ -290,6 +291,6 @@ def pieces():
 
 
 if __name__ == '__main__':
-    out = {**walls.pieces(), **ways.pieces(), **bridges.pieces(), **shut.pieces(), **pieces()}
+    out = {**walls.pieces(), **ways.pieces(), **bridges.pieces(), **shut.pieces(), **sights.pieces(), **pieces()}
     print(len(out), 'pieces')
     pack('places', out, sys.argv[1] if len(sys.argv) > 1 else WORLD)

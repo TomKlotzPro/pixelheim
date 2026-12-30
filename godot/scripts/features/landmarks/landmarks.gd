@@ -115,6 +115,39 @@ const SETS := {
 	"mile": [
 		"k",
 	],
+	# The great ones, one to a land that had nothing to stop for: Blackiron's
+	# pump on its drowned pit, the mill where the ash ends, the Frostgate's own
+	# gate (the road runs between its pillars), the fen's lantern tree, the last
+	# spring before the smithy.
+	"pump": [
+		".,,,,,,..",
+		".Eooooo..",
+		".,,,,,,,.",
+		"..n~~~~..",
+		".~~~~~~~n",
+		".~~~~~~~.",
+		"n.~~~~n..",
+	],
+	"mill": [
+		"n,,,,.",
+		",,,,,y",
+		"4moo3f",
+	],
+	"gate": [
+		"Do...do",
+	],
+	"lanterns": [
+		",,,,,,,,,,",
+		",,,,,,,,,,",
+		"a,,,,,,,,f",
+		"f,,,,,,,,,",
+		",,,Joo,,f,",
+	],
+	"spring": [
+		"p,,,,,,",
+		",,,,,,p",
+		"f,wooof",
+	],
 	"lupins": [
 		"...2.2..",
 		".2.222..",
@@ -156,6 +189,14 @@ const PIECES := {
 	"q": {"in": ["wreck_cart"], "blocks": 3},
 	"V": {"in": ["scarecrow_reach"], "blocks": 1},
 	"K": {"in": ["kite_tree"], "blocks": 1},
+	"E": {"in": ["pump"], "blocks": 6},
+	"m": {"in": ["burnt_mill"], "blocks": 3},
+	"D": {"in": ["frost_gate"], "blocks": 2},
+	"d": {"in": ["frost_gate_right"], "blocks": 2},
+	"J": {"in": ["lantern_tree"], "blocks": 3},
+	"w": {"in": ["spring"], "blocks": 4},
+	"n": {"in": ["rock_burnt_1", "rock_burnt_2"], "blocks": 1},
+	"p": {"in": ["pine_small_1", "pine_small_2"]},
 	"1": {"in": ["flower_red_1", "flower_red_2"], "flat": true},
 	"2": {"in": ["flower_lilac_1", "flower_lilac_2"], "flat": true},
 	"3": {"in": ["flower_white_1", "flower_white_2"], "flat": true},
@@ -165,6 +206,8 @@ const WELL := "well_old"
 const WALL := "#"
 const FLOOR := "_"
 const WATER := "~"
+## Ground kept clear round a great one: nothing grows in front of it.
+const CLEAR := ","
 ## Where each stands, by the cell of its top-left letter.
 const PLACES := {
 	"overworld": [
@@ -176,7 +219,12 @@ const PLACES := {
 		# The old roads' own: a candle at the fork, a seat for who waits for the
 		# coach, a milestone on each, and a cart nobody came back for.
 		["shrine", Vector2i(17, 35)], ["seat", Vector2i(51, 34)], ["mile", Vector2i(44, 34)], ["mile", Vector2i(15, 46)], ["wreck", Vector2i(18, 45)],
+		["mill", Vector2i(83, 12)],
 	],
+	"blackiron": [["pump", Vector2i(13, 23)]],
+	"frostgate": [["gate", Vector2i(24, 14)]],
+	"mirefen": [["lanterns", Vector2i(26, 19)]],
+	"mountain_road": [["spring", Vector2i(13, 20)]],
 	"saltmere": [
 		["oak", Vector2i(8, 3)], ["pond", Vector2i(29, 3)], ["thicket", Vector2i(9, 8)], ["boulders", Vector2i(9, 20)],
 		["birches", Vector2i(27, 8)], ["lupins", Vector2i(36, 6)],
@@ -210,7 +258,7 @@ static func lay(map: MapData, kept: Dictionary) -> Dictionary:
 
 static func _none() -> Dictionary:
 	var blocks: Array[Vector2i] = []
-	return {"sites": [], "stand": [], "blooms": [], "water": {}, "walls": {}, "floors": {}, "blocks": blocks}
+	return {"sites": [], "stand": [], "blooms": [], "water": {}, "walls": {}, "floors": {}, "clear": {}, "blocks": blocks}
 
 
 static func _lay_one(out: Dictionary, place: Array, map: MapData, kept: Dictionary) -> void:
@@ -235,6 +283,7 @@ static func _lay_one(out: Dictionary, place: Array, map: MapData, kept: Dictiona
 			WALL: out["walls"][cell] = true
 			FLOOR: out["floors"][cell] = true
 			WATER: out["water"][cell] = true
+			CLEAR: out["clear"][cell] = true
 			var letter:
 				var piece: Dictionary = PIECES[letter]
 				var h := absi(hash(cell))
@@ -318,7 +367,7 @@ static func _drawn(cells: Dictionary, tile: String) -> Dictionary:
 
 ## Every cell a landmark draws on.
 static func _cells(laid: Dictionary) -> Array:
-	var out: Array = laid["blocks"] + laid["floors"].keys()
+	var out: Array = laid["blocks"] + laid["floors"].keys() + laid["clear"].keys()
 	for part: String in ["stand", "blooms"]:
 		for one: Dictionary in laid[part]:
 			out.append(one["cell"])

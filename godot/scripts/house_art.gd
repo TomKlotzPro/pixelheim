@@ -12,8 +12,9 @@ class_name HouseArt
 ## what blocks, whole but for its door, and its picture stands on the middle of
 ## it, as wide, its door on its door. What is said of each: how many "cells" it
 ## stands on, its "door", its "chimneys" (where smoke leaves), the flame of the
-## lantern by its door ("lamp"), where its board hangs ("sign"), what the wind
-## moves ("sway"), whether its owner's "arms" are over the door.
+## lantern by its door ("lamp"), those hung all over it ("lamps"), where its
+## board hangs ("sign"), what the wind moves ("sway"), whether its owner's
+## "arms" are over the door.
 
 const TILE := MapView.TILE
 const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", Rampart.FAMILY]
@@ -57,13 +58,14 @@ const LANTERN_DOWN := TILE * 0.75
 const WINDOW_SPILL := 48.0
 ## What burns in the open among the places (WorldArt's `places`), and how far its
 ## fire lights the ground; it burns by day too, as the forge's does.
-const HEARTHS := {"forge_stack": 72.0, "campfire": 80.0}
+const HEARTHS := {"forge_stack": 72.0, "campfire": 80.0, "lantern_tree": 92.0}
 ## How far the light of a gate's two torches reaches.
 const GATE_REACH := 72.0
 ## The standing stones' sign: a cold light that never flickers, and its reach.
-const SIGNS := {"standing_stone": 34.0}
-## How fast what moves of a place plays: a fire, the ship on the swell.
-const PLACE_FPS := {"ship": 1.2, "buoy": 1.2}
+const SIGNS := {"standing_stone": 34.0, "frost_gate": 40.0, "frost_gate_right": 40.0}
+## How fast what moves of a place plays: a fire, the ship on the swell, a mill
+## that only tries.
+const PLACE_FPS := {"ship": 1.2, "buoy": 1.2, "pump": 5.0, "burnt_mill": 3.0}
 const FIRE_FPS := 8.0
 ## A window this near the ground throws its light on it; one higher, under the
 ## roof, only shines. So does one this near another's light or the lantern's,
@@ -270,7 +272,9 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	var house := WorldArt.sprite(family, piece)
 	if int(facts.get("frames", 1)) > 1:
 		house.free()
-		root.add_child(_moving(family, piece, at, false))
+		var moving := _moving(family, piece, at, false)
+		moving.material = MapLayer.see_through_material()
+		root.add_child(moving)
 		# What shines of it over the dark, on the same beat.
 		var lit := _moving(family, piece, at, true)
 		lit.material = Lights.unshaded()
@@ -293,6 +297,8 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	var smoke := "forge" if piece in FORGES else "cottage"
 	for chimney: Array in facts.get("chimneys", []):
 		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), smoke)
+	for lamp: Array in facts.get("lamps", []):
+		LightsLayer.add_halo(view, point(piece, at, lamp), LightsLayer.LAMP_HALO, LightsLayer.LAMP_HALO_PEAK)
 	if FIRES.has(piece):
 		var step := Vector2((float(facts["door"][0]) + float(facts["door"][2])) / 2.0, float(facts["door"][3]) + 6.0)
 		view.props.add_child(Lights.make(point(piece, at, [step.x, step.y]), FIRES[piece], Lights.FIRE, Lights.FIRE_ENERGY, true))

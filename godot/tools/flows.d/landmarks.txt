@@ -3,9 +3,15 @@
 # in flows.txt.
 # Every landmark placed on the Reach stands, with the Post's waystations all
 # built among them too: none on the ground a station takes.
-landmarks-reach | --map overworld --at 45,40 | map=overworld landmarks=birches 2 boulders 1 copse 1 croft 2 felled 1 kite 1 lupins 1 mile 2 oak 2 pond 2 poppies 1 scarecrow 1 seat 1 shrine 1 stones 1 thicket 1 well 1 wreck 1 blocks 98 | travel field
-landmarks-stations | --map overworld --routes saltmere:6,blackiron:6,greyhold:6 --built waystation_saltmere,waystation_blackiron,waystation_greyhold --at 45,40 | map=overworld landmarks=birches 2 boulders 1 copse 1 croft 2 felled 1 kite 1 lupins 1 mile 2 oak 2 pond 2 poppies 1 scarecrow 1 seat 1 shrine 1 stones 1 thicket 1 well 1 wreck 1 blocks 98 | travel field
+landmarks-reach | --map overworld --at 45,40 | map=overworld landmarks=birches 2 boulders 1 copse 1 croft 2 felled 1 kite 1 lupins 1 mile 2 mill 1 oak 2 pond 2 poppies 1 scarecrow 1 seat 1 shrine 1 stones 1 thicket 1 well 1 wreck 1 blocks 102 | travel field
+landmarks-stations | --map overworld --routes saltmere:6,blackiron:6,greyhold:6 --built waystation_saltmere,waystation_blackiron,waystation_greyhold --at 45,40 | map=overworld landmarks=birches 2 boulders 1 copse 1 croft 2 felled 1 kite 1 lupins 1 mile 2 mill 1 oak 2 pond 2 poppies 1 scarecrow 1 seat 1 shrine 1 stones 1 thicket 1 well 1 wreck 1 blocks 102 | travel field
 # The pond's bank stops the hero; the birches are walked through, as a
 # wood's trees are.
 landmarks-pond | --map overworld --at 81,49 --walk r,r,r,r | map=overworld cell=\(83, 49\) | travel field
 landmarks-birches | --map overworld --at 82,53 --walk l,l,l | map=overworld cell=\(7[789], 53\) | travel field
+# One great thing to a land that had nothing to stop for: walked under, for the
+# Frostgate's gate; the pump's own timbers stop the hero.
+landmarks-gate | --map frostgate --at 27,16 --walk u,u,u,u | map=frostgate cell=\(27, 12\).*landmarks=gate 1 blocks 4 | travel field
+landmarks-pump | --map blackiron --at 21,24 --walk l,l,l | map=blackiron cell=\(20, 24\).*landmarks=pump 1 blocks 32 | travel field
+landmarks-lanterns | --map mirefen --at 30,25 --walk u,u,u | map=mirefen cell=\(30, 24\).*landmarks=lanterns 1 blocks 3 | travel field
+landmarks-spring | --map mountain_road --at 16,23 --walk u,u | map=mountain_road cell=\(16, 23\).*landmarks=spring 1 blocks 4 | travel field
