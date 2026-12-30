@@ -73,7 +73,7 @@ func test_the_journal_says_where_the_company_is() -> void:
 func test_the_news_reads_on_two_lines() -> void:
 	for entry: Dictionary in Realm.camps():
 		var words: String = "%s: \"%s\"" % [Guard.one(entry["lead"])["name"], entry["report"]]
-		var cut := Plugin.in_two(words)
+		var cut := HudCards.in_two(words)
 		assert_eq(cut.replace("\n", " "), words)
 		assert_eq(cut.count("\n"), 1, words)
-	assert_eq(Plugin.in_two("Gone."), "Gone.")
+	assert_eq(HudCards.in_two("Gone."), "Gone.")

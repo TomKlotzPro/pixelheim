@@ -4,16 +4,19 @@ extends RefCounted
 ## What the castle has waiting for the hero, told where they look for what to
 ## do, as market day is (MarketDay.notice): the night to spend in it and the
 ## crown on the square (Crowning), who stands before the throne this morning
-## (Court), the captain's report (Guard), and what the council table can sign
-## next. The journal has a row for each; the Next line leads to the first
-## that is due once nothing else is asked (Bearing.after).
+## (Court), the captain's report (Guard), the country about to be born
+## (Country), the crown's word still owed to a place and the camp to send the
+## company to next (Realm), and what the council table can sign. The journal
+## has a row for each; the Next line leads to the first that is due once
+## nothing else is asked (Bearing.after).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
 
 ## Each a lead of Bearing's with its `row` in the journal, that row's
-## `detail`, and whether it is `due`: the table can wait, once the hero has
-## signed at it.
+## `detail`, and whether it is `due`: what costs more than the purse holds can
+## wait, and so can the table, once the hero has signed at it and while there
+## is somebody to lead the company.
 static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not Crowning.lives_in_castle(state.settlement):
@@ -34,10 +37,25 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 		var post: Dictionary = captain["hired"]["as"]
 		var report := Bearing.at_place(Text.t("The night's round"), Text.t("%s has a report for you") % post["name"], post["mapId"], Vector2i(int(post["x"]), int(post["y"])))
 		out.append(report.merged({"row": "report", "who": captain["id"], "place": hire["post"], "detail": Text.t("Each morning the captain hands over whatever was found."), "due": true}, true))
+	if Realm.joined(state.settlement).size() == Realm.places().size() and Realm.country(state.settlement).is_empty():
+		var due := Country.due(state)
+		var step := Text.t("Go and see who has come to the square") if due else Text.t("Sleep on it: all five have joined you")
+		out.append(_told("country", Text.t("Five villages, one crown"), step, Text.t("The mayor is writing a list of names. He won't say for what."), "" if due else "bed_straw"))
+	for place: Dictionary in Realm.joined(state.settlement):
+		if Realm.owed(place["id"], state.settlement):
+			var cost := int(place["promise"]["cost"])
+			var step := Text.t("Keep your word to %s (%d gold)") % [Text.mid(place["name"]), cost]
+			out.append(_told("word_" + place["id"], Text.t("Your word to %s") % Text.mid(place["name"]), step, place["promise"]["words"], "table_council").merged({"due": state.pack.gold >= cost}, true))
+	var camp := _to_free(state)
+	if not camp.is_empty():
+		var step := Text.t("Send the company out: %s (%d gold)") % [camp["land"], int(camp["cost"])]
+		out.append(_told("map", Text.t("The great map"), step, Text.t("Behind the council table. Free a village's camp, and the village may want to join you."), "map_realm").merged({"due": state.pack.gold >= int(camp["cost"])}, true))
 	var next := _to_sign(state)
 	if not next.is_empty():
 		var step := Text.t("Next at the council table: %s (%d gold)") % [next["name"], int(next["cost"])]
-		out.append(_told("table", Text.t("The council table"), step, Text.t("To the right of the throne: people to hire, great works to order."), "table_council").merged({"due": Guard.serving(seen).is_empty()}, true))
+		var leaderless := camp.is_empty() and Realm.out(state.settlement).is_empty() and state.pack.gold >= int(next["cost"]) \
+			and Realm.camps().any(func(entry: Dictionary) -> bool: return not Realm.is_free(entry["id"], state.settlement))
+		out.append(_told("table", Text.t("The council table"), step, Text.t("To the right of the throne: people to hire, great works to order."), "table_council").merged({"due": Guard.serving(seen).is_empty() or leaderless}, true))
 	return out
 
 
@@ -47,6 +65,18 @@ static func lead(state: GameStateScript) -> Dictionary:
 		if one["due"]:
 			return one
 	return {}
+
+
+## The camp the company can be sent to next: the first it can be paid for, else
+## the first with somebody to lead it; {} while it is out, or with none left.
+static func _to_free(state: GameStateScript) -> Dictionary:
+	if not Realm.out(state.settlement).is_empty():
+		return {}
+	var led := Realm.camps().filter(func(entry: Dictionary) -> bool: return not Realm.is_free(entry["id"], state.settlement) and state.has_seen(Guard.key(entry["lead"])))
+	for entry: Dictionary in led:
+		if state.pack.gold >= int(entry["cost"]):
+			return entry
+	return {} if led.is_empty() else led[0]
 
 
 ## The first hire not serving, then the first work not ordered.

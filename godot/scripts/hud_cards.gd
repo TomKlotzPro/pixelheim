@@ -61,6 +61,15 @@ func title_card(title: String, line: String, holds := 2.4) -> PanelContainer:
 	return card
 
 
+## `words` on two lines, cut after the sentence that ends nearest their middle.
+static func in_two(words: String) -> String:
+	var cut := -1
+	for at in words.length() - 1:
+		if words[at] in ".!?" and words[at + 1] == " " and (cut < 0 or absi(at - words.length() / 2) < absi(cut - words.length() / 2)):
+			cut = at
+	return words if cut < 0 else words.left(cut + 1) + "\n" + words.substr(cut + 2)
+
+
 ## A title card, its words on it (a boss's entrance shows its own:
 ## BossEntrance): paper ruled in red, pinned on a silk ribbon whose tails come
 ## out at its sides.

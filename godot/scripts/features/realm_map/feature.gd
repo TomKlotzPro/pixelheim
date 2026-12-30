@@ -23,16 +23,7 @@ func every_second(world: World) -> void:
 	Realm.free_camp(entry["id"], GameState)
 	Sound.play("quest_done")
 	var words := Text.t("%s: \"%s\"") % [Guard.one(entry["lead"])["name"], entry["report"]]
-	world.hud.cards.title_card(Text.t("%s: all clear") % entry["land"], in_two(words), UiStyle.reading_seconds(words))
-
-
-## `words` on two lines, cut after the sentence that ends nearest their middle.
-static func in_two(words: String) -> String:
-	var cut := -1
-	for at in words.length() - 1:
-		if words[at] in ".!?" and words[at + 1] == " " and (cut < 0 or absi(at - words.length() / 2) < absi(cut - words.length() / 2)):
-			cut = at
-	return words if cut < 0 else words.left(cut + 1) + "\n" + words.substr(cut + 2)
+	world.hud.cards.title_card(Text.t("%s: all clear") % entry["land"], HudCards.in_two(words), UiStyle.reading_seconds(words))
 
 
 ## To the great camp the company stands before, while no quest is followed.

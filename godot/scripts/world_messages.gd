@@ -510,9 +510,9 @@ func _answered(tag: String) -> void:
 
 ## Whether `text` only says what the Next line says (PIX-571: on
 ## the Night of Ash « Carry water from the well... » stood on the plate right
-## over the same words after "Next").
+## over the same words after "Next"), the place it is in aside.
 func _says_the_line(text: String) -> bool:
-	return world != null and world.hud != null and text == world.hud.next.next_line()
+	return world != null and world.hud != null and world.hud.next.next_line().begins_with(text.trim_suffix("."))
 
 
 ## How long a message holds the plate (PLATE_PACE).
