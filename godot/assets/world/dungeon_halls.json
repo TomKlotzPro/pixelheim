@@ -3,7 +3,7 @@
   "bridge_post_lamp": {"at": [485, 196, 25, 42], "frames": 1, "foot": [11, 41], "cells": [1, 1], "lies": "stand", "flame": [19, 14]},
   "chain_bridge": {"at": [416, 196, 48, 104], "frames": 1, "foot": [25, 27], "cells": [0, 0], "lies": "floor"},
   "chasm_bottom": {"at": [0, 0, 378, 196], "frames": 1, "foot": [1, 1], "cells": [0, 0], "lies": "floor"},
-  "chasm_gallery": {"at": [378, 0, 334, 164], "frames": 1, "foot": [1, 1], "cells": [0, 0], "lies": "floor", "way": [12, 76, 320]},
+  "chasm_gallery": {"at": [378, 0, 334, 164], "frames": 1, "foot": [1, 1], "cells": [0, 0], "lies": "floor", "way": [184, 76, 288]},
   "chasm_near": {"at": [712, 0, 288, 128], "frames": 1, "foot": [1, 1], "cells": [0, 0], "lies": "floor"},
   "chasm_void": {"at": [0, 196, 288, 128], "frames": 1, "foot": [1, 1], "cells": [0, 0], "lies": "floor"},
   "fall": {"at": [288, 196, 128, 124], "frames": 1, "foot": [63, 124], "cells": [0, 0], "lies": "stand"},

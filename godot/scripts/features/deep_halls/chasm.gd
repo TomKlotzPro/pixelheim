@@ -4,8 +4,8 @@ extends Node2D
 ## The chasm the upper shafts' line crossed, and the chain bridge that is left
 ## of it (tools/hand/dungeon_halls.py). Under the near rock, a gallery still
 ## lit and the bottom, which go along with the view (shaders/chasm.gdshader);
-## on the gallery somebody goes to and fro with a lantern, and waves it at
-## whoever stops on the bridge.
+## on the gallery, east of the bridge so that it hides nobody, somebody goes to
+## and fro with a lantern, and waves it at whoever stops up there.
 
 ## The hole's first cell on its map, and how big its picture is.
 const FROM := Vector2i(29, 12)
@@ -33,7 +33,7 @@ var words := {}
 ## Where the walker is along the boards, on the gallery's picture, and which
 ## way it goes; seconds the hero has stood on the bridge, and seconds of its
 ## wave left, under 0 once it has waved at this crossing.
-var along := 150.0
+var along := 226.0
 var way := 1.0
 var stood := 0.0
 var waving := 0.0
@@ -111,7 +111,7 @@ func live(delta: float, at: Vector2) -> void:
 	if not BRIDGE.has_point(at):
 		stood = 0.0
 		waving = maxf(waving, 0.0)
-	elif waving >= 0.0 and waving - delta <= 0.0 and stood < SEES:
+	elif waving == 0.0 and stood < SEES:
 		stood += delta
 		if stood >= SEES:
 			waving = WAVES

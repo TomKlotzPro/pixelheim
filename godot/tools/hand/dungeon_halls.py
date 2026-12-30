@@ -217,7 +217,7 @@ def gallery(w=334, h=164):
             if y % 3 == 0:
                 c.rect(x, y, x + 4, y, C(T, 4))
     c.c[0] = c.c[-1] = -1; c.c[:, 0] = c.c[:, -1] = -1
-    return framed(c), {'foot': [1, 1], 'cells': [0, 0], 'lies': 'floor', 'way': [12, 76, w - 14]}
+    return framed(c), {'foot': [1, 1], 'cells': [0, 0], 'lies': 'floor', 'way': [184, 76, 288]}
 
 
 def bottom(w=378, h=196):
