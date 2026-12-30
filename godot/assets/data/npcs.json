@@ -876,6 +876,18 @@
       }
     },
     {
+      "id": "hortense",
+      "mapId": "town",
+      "x": 27,
+      "y": 33,
+      "sprite": "hortense",
+      "name": "Hortense",
+      "wander": false,
+      "when": {"kind": "project", "projectId": "pet_shop"},
+      "opens": "pets",
+      "lines": ["Careful of that one. And of that one. The one behind you is all right. No, the other one."]
+    },
+    {
       "id": "saltmere_brin",
       "mapId": "saltmere",
       "x": 33,

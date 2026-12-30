@@ -1228,7 +1228,7 @@
       {
         "id": "pet_shop",
         "seen": "hortense_met",
-        "name": "Give Hortense a roof",
+        "name": "A roof for Hortense",
         "blurb": "A low house on the south street, with straw, a wide window and a yard. Hortense sells small animals. She will tell you which ones bite before you ask.",
         "cost": {"gold": 100, "items": {"forest_herb": 3}},
         "line": "Nobody has asked for it yet",

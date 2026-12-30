@@ -148,20 +148,20 @@ def basket_shut():
     """Whoever comes next, under a cloth: two breaths asleep, then something pushes, and looks where it is."""
     out = []
     for lift, look in ((0, 0), (1, 0), (3, 0), (4, 1)):
-        c, yy, xx = things.canvas(40, 36)
-        wicker(c, 6, 33, 20, 29)
-        dome = ellipse(36, 40, 19.5, 20, 13.5, 8.5 + lift * .4) & (yy <= 21)
-        bump = ellipse(36, 40, 25 - lift, 14 - lift, 4.2 + lift * .3, 4 + lift * .5) & (yy <= 21) if lift > 1 else dome
+        c, yy, xx = things.canvas(32, 32)
+        wicker(c, 5, 26, 19, 27)
+        dome = ellipse(32, 32, 15.5, 19, 10.5, 7 + lift * .4) & (yy <= 20)
+        bump = ellipse(32, 32, 20 - lift * .5, 14 - lift, 3.6 + lift * .3, 3.5 + lift * .5) & (yy <= 20) if lift > 1 else dome
         cloth = dome | bump
-        c.fill(cloth, 'woad', np.where(xx + yy * .8 < 27, 3, np.where(xx + yy * .5 < 40, 2, 1)))
-        c.shade(cloth & (np.abs((xx - 19.5) - (yy - 12) * .5) < 1), -1); c.shade(cloth & (np.abs((xx - 12) + (yy - 14) * .4) < 1), 1)
-        for x in range(7, 33, 5):
-            c.fill((yy >= 21) & (yy <= 24 - (x // 5) % 2) & (np.abs(xx - x - 1) <= 2), 'woad', np.where(xx > x + 1, 1, 2)); c.dot(x, 21, C('woad', 3))
+        c.fill(cloth, 'woad', np.where(xx + yy * .8 < 23, 3, np.where(xx + yy * .5 < 33, 2, 1)))
+        c.shade(cloth & (np.abs((xx - 15.5) - (yy - 12) * .5) < 1), -1); c.shade(cloth & (np.abs((xx - 9) + (yy - 14) * .4) < 1), 1)
+        for x in range(6, 26, 5):
+            c.fill((yy >= 20) & (yy <= 23 - (x // 5) % 2) & (np.abs(xx - x - 1) <= 2), 'woad', np.where(xx > x + 1, 1, 2)); c.dot(x, 20, C('woad', 3))
         if look:  # the hem goes up a finger: a dark gap, and what is in it
-            c.rect(24, 18, 31, 21, C('cocoa', 0)); c.rect(24, 17, 31, 17, C('woad', 3)); c.dot(26, 19, C('gold', 4)); c.dot(29, 19, C('gold', 4))
+            c.rect(18, 17, 25, 20, C('cocoa', 0)); c.rect(18, 16, 25, 16, C('woad', 3)); c.dot(20, 18, C('gold', 4)); c.dot(23, 18, C('gold', 4))
         things.ink(c)
         out.append(c)
-    return things.done(out, 19)
+    return things.done(out, 15)
 
 
 if __name__ == '__main__':

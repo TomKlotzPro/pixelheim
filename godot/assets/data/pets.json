@@ -1,5 +1,5 @@
 {
-  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here.",
+  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `fights`: what it does in a fight, one line; `words`: what she says of it. A coat's `called` is the name put forward for one in it.",
   "every": 5,
   "home": 0.5,
   "kinds": [
@@ -8,16 +8,30 @@
       "name": "Dog",
       "tier": 1,
       "price": 150,
-      "coats": [{"id": "fawn", "name": "Fawn"}, {"id": "black", "name": "Black"}, {"id": "russet", "name": "Russet"}],
-      "ages": ["Puppy", "Young dog", "Big dog", "Guard dog", "Royal mastiff"]
+      "coats": [
+        {"id": "fawn", "name": "Fawn", "called": "Biscuit"},
+        {"id": "black", "name": "Black", "called": "Cinder"},
+        {"id": "russet", "name": "Russet", "called": "Chestnut"}
+      ],
+      "ages": ["Puppy", "Young dog", "Big dog", "Guard dog", "Royal mastiff"],
+      "gift": true,
+      "fights": "Stands in front of you, and takes the blows.",
+      "words": "That one bites. Not you. I asked it."
     },
     {
       "id": "cat",
       "name": "Cat",
       "tier": 1,
       "price": 150,
-      "coats": [{"id": "grey", "name": "Grey"}, {"id": "ginger", "name": "Ginger"}, {"id": "black", "name": "Black"}],
-      "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"]
+      "coats": [
+        {"id": "grey", "name": "Grey", "called": "Pebble"},
+        {"id": "ginger", "name": "Ginger", "called": "Marmalade"},
+        {"id": "black", "name": "Black", "called": "Liquorice"}
+      ],
+      "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"],
+      "gift": true,
+      "fights": "Strikes fast and hard, and smells out treasure.",
+      "words": "That one bites too. It lets you think it was an accident."
     }
   ]
 }
