@@ -439,8 +439,9 @@ func unstage() -> void:
 ## Replaces the whole state with a normalized save.
 func apply(state: Dictionary) -> void:
 	_own = {}
-	# Another hero's deed is no news to this one (PIX-618).
+	# Another hero's deed is no news to this one (PIX-618), nor what they built.
 	last_deed = {}
+	reveals.clear()
 	sky_told = {}
 	hero = HeroState.from_dict(state["hero"])
 	pack = InventoryState.from_dict(state)
