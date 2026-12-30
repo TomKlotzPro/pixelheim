@@ -103,7 +103,7 @@ def wood(p, whose, name, step, tones, keep, kind='crown', seed=5, chance=1.0, r=
             if whose.get((a, b)) != name or (a, b) in keep or rnd(a, b, seed + 1) > chance: continue
             if kind == 'crown': crown(p, a + .5, b, r + rnd(a, b) * .8, tones, seed)
             elif kind == 'pine': pine(p, a, b, 5 + int(rnd(a, b) * 3), tones, name == 'snow')
-            else: p.put({(a, b), (a, b - 1), (a, b - 2), (a - 1, b - 3), (a + 1, b - 2), (a + 2, b - 3)}, tones[4])
+            elif (a, b - 5) not in keep: s = 1 if rnd(b, a) > .5 else -1; p.put({(a, b - i) for i in range(6)} | {(a + s, b - 3), (a + 2 * s, b - 4), (a + 2 * s, b - 5), (a - s, b - 2), (a - 2 * s, b - 3)}, tones[4])   # a burnt trunk, its boughs at two heights: neither a letter nor a cross
 
 
 ROADS = [[(106, 80), (105, 75), (97, 72), (95, 69), (95, 60), (95, 48), (95, 42)], [(40, 72), (62, 71), (95, 71), (128, 72), (148, 71), (151, 76), (152, 85), (164, 87), (176, 86)], [(95, 54), (112, 54), (130, 53), (148, 53), (160, 53), (167, 49)],
