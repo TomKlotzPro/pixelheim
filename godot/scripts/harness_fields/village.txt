@@ -1,7 +1,7 @@
 # The report line's fields that village.gd writes (HarnessFields), a line each:
 # `field | says`, in the order of its functions.
-crowd | on the town: how many folk stand there, then any two within a cell of each other (id+id; not two of the festival's dancers) and any on what is set out or off open ground (id@x,y; not who is seated), then the talk marks showing: 17 folk 3 marks (PIX-627)
 country | with country or --country: the country's name and its flag, or none; what is read on its tour and the answer lit under it; what the village calls its ruler; the hour: postmark:blue_tower; So, what do we call it? [Postmark]; king of Postmark; 11:00
+crowd | on the town: how many folk stand there, then any two within a cell of each other (id+id; not two of the festival's dancers) and any on what is set out or off open ground (id@x,y; not who is seated), then the talk marks showing: 17 folk 3 marks (PIX-627)
 crowned | with crowning: the plate read on the square and the answer lit under it, or over; what the village calls the courier; whether the crown is on their head
 fort | on a place someone holds (Hamlet.HELD, Greyhold): who holds it, its houses, the banners hung in their colour, its arms out (racks, harness and dummies) and its paved cells its traffic has worn: turncoats:houses5,red3,arms7,worn35, garrison once Ulla's The Turncoats is handed in (PIX-399)
 hamlet | on a settlement beyond Pixelheim: its look and its dressing counted by how each piece stands: fishing:line1,moored2,stand4,wall3 (PIX-313)

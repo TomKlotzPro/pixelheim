@@ -4,6 +4,19 @@ extends HarnessFields
 ## their houses, their folk and what is laid out on their streets.
 
 
+## The country, what is said on its tour, and what its ruler is called.
+func field_country() -> String:
+	var born := Realm.country(GameState.settlement)
+	if not flags.has("country") and born.is_empty():
+		return ""
+	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
+	var clock := DayNight.clock(GameState.world.steps)
+	return "%s; %s; %s; %02d:%02d" % [
+		"%s:%s" % [born["name"], Realm.flag(GameState.settlement)] if not born.is_empty() else "none",
+		"over" if tours.is_empty() else "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""],
+		Standing.called(GameState.progression.story_seen, GameState.settlement), clock.x, clock.y]
+
+
 func field_crowd() -> String:
 	if world.map == null or world.map.id != "town":
 		return ""
@@ -21,19 +34,6 @@ func field_crowd() -> String:
 				said.append("%s+%s" % [folk[i].data["id"], other.data["id"]])
 	said.append("%d marks" % folk.filter(func(villager: Npc) -> bool: return villager.may_mark and villager.mark_rank >= 0).size())
 	return " ".join(said)
-
-
-## The country, what is said on its tour, and what its ruler is called.
-func field_country() -> String:
-	var born := Realm.country(GameState.settlement)
-	if not flags.has("country") and born.is_empty():
-		return ""
-	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
-	var clock := DayNight.clock(GameState.world.steps)
-	return "%s; %s; %s; %02d:%02d" % [
-		"%s:%s" % [born["name"], Realm.flag(GameState.settlement)] if not born.is_empty() else "none",
-		"over" if tours.is_empty() else "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""],
-		Standing.called(GameState.progression.story_seen, GameState.settlement), clock.x, clock.y]
 
 
 ## What is said on the square, the answer lit under it, what they are called

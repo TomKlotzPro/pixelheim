@@ -94,7 +94,7 @@ func _rows() -> Array[Dictionary]:
 		})
 	if not Realm.country(GameState.settlement).is_empty():
 		var flag: Dictionary = Realm.birth()["row"]
-		out.append({"flag": true, "icon": _cloth(), "label": flag["name"], "note": "", "verb": Text.t("change"), "enabled": true, "line": flag["where"], "words": flag["words"], "action": _change_flag})
+		out.append({"icon": _cloth(), "label": flag["name"], "note": "", "verb": Text.t("change"), "enabled": true, "line": flag["where"], "words": flag["words"], "action": _change_flag})
 	return out
 
 
