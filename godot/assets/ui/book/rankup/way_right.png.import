@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xlqdypgigvod"
-path="res://.godot/imported/way_right_52.png-df85572b5cdb2a870e26dc08fe89b51b.ctex"
+uid="uid://dadxesygj65ku"
+path="res://.godot/imported/way_right.png-9964e2de4b35206e87e5501b6ca97021.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/book/rankup/way_right_52.png"
-dest_files=["res://.godot/imported/way_right_52.png-df85572b5cdb2a870e26dc08fe89b51b.ctex"]
+source_file="res://assets/ui/book/rankup/way_right.png"
+dest_files=["res://.godot/imported/way_right.png-9964e2de4b35206e87e5501b6ca97021.ctex"]
 
 [params]
 

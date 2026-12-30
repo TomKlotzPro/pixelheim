@@ -13,7 +13,14 @@ var _left: Array[Callable] = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for folder: String in ["", "shared/", "pack/", "journal/", "tree/%s/" % GameState.hero.role_id, "letters/", "ledger/", "shop/", "codex/", "map/"]:
+	var hero := GameState.hero
+	var ways := SkillsScreen.ways_of(hero.role_id)
+	var folders: Array = ["", "shared/", "pack/", "journal/", "climb/%d/" % ways.size(), "tree/%s/" % hero.role_id, "letters/", "ledger/", "shop/", "codex/", "map/"]
+	# The path walked, or all of them for a hero who has still to choose.
+	for way in ways:
+		if Skills.path_of(hero) in ["", way]:
+			folders.append("tree/%s/%s/" % [hero.role_id, way])
+	for folder: String in folders:
 		for file in ResourceLoader.list_directory(Book.DIR + folder):
 			if file.ends_with(".png"):
 				_left.append(Book.texture.bind(folder + file.get_basename()))

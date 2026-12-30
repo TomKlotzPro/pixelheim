@@ -61,7 +61,7 @@ func test_what_a_key_opens_is_made_ready_one_thing_a_frame() -> void:
 	for i in things:
 		ahead._process(0.0)
 	assert_true(ahead.is_queued_for_deletion(), "gone once it is done")
-	for layer: String in ["spread", "shared/card", "pack/beam", "tree/%s/owner" % GameState.hero.role_id]:
+	for layer: String in ["spread", "shared/card", "pack/beam", "tree/%s/%s/owner" % [GameState.hero.role_id, SkillsScreen.ways_of(GameState.hero.role_id)[-1]], "climb/2/summit_a"]:
 		assert_true(Book._kept.has(layer), layer)
 
 

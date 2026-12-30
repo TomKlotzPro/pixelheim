@@ -62,7 +62,7 @@ static var _seen := ""
 ## the rows over the tree, -1 up for the ways a, b, c, d (a column a rank),
 ## the tree's tiers on rows 2-7 (a column a bough).
 var cells := {}
-## The class's ways, by the path each begins with, in their order.
+## The class's ways (`ways_of`).
 var ways: Array[String] = []
 ## The path whose skills are on the side boughs: the hero's own, or the one
 ## looked at on the climb; "" leaves them bare.
@@ -136,9 +136,7 @@ func _open() -> void:
 	_marks = Book.marks("skills")
 	open_book("Skills", _marks["title"])
 	var hero := GameState.hero
-	for step: Dictionary in Bestiary.path_nodes():
-		if step["roleId"] == hero.role_id and int(step["tier"]) == 1:
-			ways.append(step["id"])
+	ways = ways_of(hero.role_id)
 	shown = Skills.path_of(hero)
 	_find_cells()
 	# Start on the first pending path step, else the first learnable node.
@@ -180,6 +178,15 @@ func _open() -> void:
 	if Skills.path_of(hero) != "" and _seen != _whose() and not cells.values().any(func(cell: Dictionary) -> bool: return cell["entry"].has("path") and cell["entry"]["id"] in hero.skill_nodes):
 		# Walked elsewhere, at the rise in rank: they grow at the next look.
 		_grow_boughs()
+
+
+## A class's ways, by the path each begins with, in their order.
+static func ways_of(role: String) -> Array[String]:
+	var out: Array[String] = []
+	for step: Dictionary in Bestiary.path_nodes():
+		if step["roleId"] == role and int(step["tier"]) == 1:
+			out.append(step["id"])
+	return out
 
 
 ## What stands on the page: the craft's skills and those of the path shown,
@@ -649,6 +656,8 @@ func _climb(hero: HeroState) -> void:
 			var inked: bool = cells[cell]["entry"]["id"] in walked or _claimable(cells[cell])
 			view.add_child(Book.piece("climb/%d/way_%s_%s" % [ways.size(), _camp(cell).replace(",", ""), "ink" if inked else "pencil"]))
 	var stands: Array = _climbs()["start"]
+	# The ways not taken first: the names of the one walked are written over.
+	camps.sort_custom(func(one: Vector2i, other: Vector2i) -> bool: return not walked.is_empty() and _way(one) != walked[0] and _way(other) == walked[0])
 	for cell: Vector2i in camps:
 		var entry: Dictionary = cells[cell]["entry"]
 		var flag := "here" if not walked.is_empty() and walked[-1] == entry["id"] else ("walked" if entry["id"] in walked else ("ready" if _claimable(cells[cell]) else "far"))

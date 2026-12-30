@@ -222,6 +222,37 @@ func test_a_press_chooses_a_way_the_next_asks_and_a_third_walks_it() -> void:
 	assert_eq(screen.walked, second)
 
 
+## A mage's four ways stand two by two and are chosen by where they stand;
+## the order and the stamp step aside for them, and come back once one is
+## walked.
+func test_a_mages_four_ways_are_chosen_by_place() -> void:
+	GameState.settings.reduce_motion = true
+	_lent.new_game("Robin", "mage")
+	GameState.hero = _lent.hero
+	GameState.pack = _lent.pack
+	_open(5)
+	screen.skip()
+	assert_eq(screen.choices.map(func(way: Dictionary) -> String: return way["id"]), ["pyromancer", "stormcaller", "cryomancer", "druid"])
+	assert_eq(screen.ways.get_child_count(), 4)
+	assert_eq(screen.order.modulate.a, 0.0, "room made")
+	for way: Dictionary in screen.choices:
+		assert_eq(screen._opens(way).size(), 3, "%s: its signature and two first skills" % way["id"])
+	var go := func(action: String) -> void:
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = true
+		screen._command(event).call()
+	for step: Array in [["move_right", 1], ["move_down", 3], ["move_left", 2], ["move_up", 0], ["move_down", 2]]:
+		go.call(step[0])
+		assert_eq(screen.selected, step[1], step[0])
+	screen._process(RankupScreen.BREATH)
+	screen._take()
+	screen._process(RankupScreen.BREATH)
+	screen._take()
+	assert_eq(Skills.path_of(GameState.hero), "cryomancer")
+	assert_eq(screen.order.modulate.a, 1.0, "and given back")
+
+
 ## Both ways' words stand on their boards at every fork of every class, and
 ## clear of the hero, in both languages and with Large reading text.
 func test_the_ways_hold_their_words() -> void:

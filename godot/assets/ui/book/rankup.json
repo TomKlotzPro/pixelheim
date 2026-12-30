@@ -14,18 +14,13 @@
  },
  "stamps": {
   "shared/slip.png": [0, 0],
-  "rankup/way_left_52.png": [1, 1],
-  "rankup/way_left_52_lit.png": [4, 4],
-  "rankup/way_left_60.png": [1, 1],
-  "rankup/way_left_60_lit.png": [4, 4],
-  "rankup/way_left_88.png": [1, 1],
-  "rankup/way_left_88_lit.png": [4, 4],
-  "rankup/way_right_52.png": [1, 1],
-  "rankup/way_right_52_lit.png": [4, 4],
-  "rankup/way_right_60.png": [1, 1],
-  "rankup/way_right_60_lit.png": [4, 4],
-  "rankup/way_right_88.png": [1, 1],
-  "rankup/way_right_88_lit.png": [4, 4],
+  "rankup/way_left.png": [1, 1],
+  "rankup/way_left_lit.png": [4, 4],
+  "rankup/tip_left.png": [0, 0],
+  "rankup/way_right.png": [1, 1],
+  "rankup/way_right_lit.png": [4, 4],
+  "rankup/tip_right.png": [-130, 0],
+  "rankup/rim.png": [11, 11],
   "rankup/flag.png": [-1, 0],
   "rankup/flag_pale.png": [-1, 0],
   "rankup/ribbon_54.png": [80, 4],
@@ -41,7 +36,7 @@
   "rankup/leaf_flying.png": [5, 7],
   "rankup/heart.png": [5, 5],
   "rankup/bolt.png": [5, 5],
-  "rankup/star.png": [8, 8]
+  "rankup/star.png": [7, 7]
  },
  "strips": {
   "rankup/hand_stamp.png": [48, 53, 2],
@@ -97,41 +92,51 @@
   "stamp": [377, 77],
   "prints": [309, 79],
   "ways": {
-   "left": {
-    "dim": [19, 98],
-    "lit": [19, 93]
+   "at": {
+    "1": [
+     [14, 88]
+    ],
+    "2": [
+     [14, 88],
+     [273, 88]
+    ],
+    "4": [
+     [14, 12],
+     [273, 12],
+     [14, 82],
+     [273, 82]
+    ]
    },
-   "right": {
-    "dim": [268, 98],
-    "lit": [268, 93]
-   },
-   "heights": [52, 60, 88],
-   "touch": {
-    "left": [19, 93, 118, 60],
-    "right": [303, 93, 106, 60]
-   },
+   "size": [139, 64],
    "flag": {
-    "left": [31, 3],
-    "right": [302, 3]
+    "left": [26, 2],
+    "right": [289, 2]
    },
    "name": {
-    "left": [45, 4, 90, 12],
-    "right": [316, 4, 79, 12]
+    "left": [40, 3, 101, 12],
+    "right": [303, 3, 98, 12]
    },
    "words": {
-    "left": [32, 18, 103, 21],
-    "right": [303, 18, 97, 21]
+    "left": [27, 17, 114],
+    "right": [287, 17, 113]
    },
-   "line": 6.8,
-   "sign_from_foot": 10
+   "skills": {
+    "left": [46, 84, 122],
+    "right": [306, 344, 382]
+   },
+   "picture": 41,
+   "said": 57,
+   "room": 37,
+   "beside": 14,
+   "line": 6.8
   },
   "gains": {
    "middle": 200,
    "left_ends": 199,
    "right_starts": 227,
    "icon": 7,
-   "word": 17,
-   "gap": 12,
+   "word": 18,
+   "gap": 11,
    "size": 20
   },
   "flying": {
@@ -152,8 +157,6 @@
   },
   "large": {
    "scale": 1.35,
-   "way_words": [18, 17, 16],
-   "ways_up": 12,
    "with_ways": {
     "mark_up": 10,
     "hand_stamp": null,
