@@ -26,14 +26,18 @@ const PERCH_NEAR := 3.0 * MapView.TILE
 const PERCH_LEFT := 5.0 * MapView.TILE
 ## What it perches on, by the kinds of what stands about (MapProps, Routes).
 const PERCHES := ["fence", "barrel", "crate", "lamp", "signpost"]
-## `night_eyes`: how far it lets the hero see, in a paler light than any lamp's,
-## and a softer one. `silent_wings`: a foe sees them from this share of its way, by
-## night; and how long before it is said again. `point_out`: for how long.
-## `feather_storm`: so many foes, no further than this from the first, those after
-## it taking a share of its blow; the feathers it leaves in the air, by its coat.
-const SEES := 190.0
+## `night_eyes`: how far it lets the hero see, in a paler light than any lamp's, and
+## how well, under the sky and under the ground (wider than a lantern, and softer).
+## `silent_wings`: by night a foe sees them from this share of its way; and how long
+## before that is said again. `point_out`: for how long. `feather_storm`: so many
+## foes, no further than this from the first, those after it taking a share of its
+## blow; the feathers it leaves in the air, by its coat.
+## shortcut: the light is one more than test_night_light's MOVING counts, so two spells
+## landing at once where the most lamps are can leave one lamp out for that moment;
+## count it there, and thin those lamps out, if it is ever seen.
+const SEES := 210.0
 const MOONLIT := Color(0.74, 0.84, 1.0)
-const SEES_ENERGY := 0.26
+const SEES_WELL := Vector2(0.28, 0.46)
 const UNSEEN := 0.6
 const HUSH_EVERY := 12.0
 const HUSH := Color(0.75, 0.86, 1.0)
@@ -42,12 +46,14 @@ const STORM := 3
 const STORM_NEAR := 4.0 * MapView.TILE
 const STORM_BLOW := 0.7
 const PLUMAGE := {"brown": Color("8a5a34"), "snowy": Color("e6e2da"), "ash": Color("8d93a1")}
+const FEATHERS := 5
 const FEATHER := [
-	"..ooo",
-	".oFLo",
-	"oFLo.",
-	"oFo..",
-	"o....",
+	".....LL",
+	"...LLFo",
+	"..LFFS.",
+	".LFFS..",
+	".FSSo..",
+	"o......",
 ]
 
 ## How high it is, its shadow left on the ground; and its sprite on the ground.
@@ -71,16 +77,23 @@ func _draw_as(art: Dictionary) -> void:
 	_high = _high
 
 
+## Its head as it stands: as it goes, the end of it is a wing.
+func _portrait(_going_right: AtlasTexture) -> Texture2D:
+	return super(sprite.sprite_frames.get_frame_texture("idle_right", 0) as AtlasTexture)
+
+
 func wear(at_age: int) -> void:
 	super(at_age)
 	if _sees == null and _knows("night_eyes"):
-		_sees = Lights.make(Vector2.ZERO, SEES, MOONLIT, SEES_ENERGY)
+		_sees = Lights.make(Vector2.ZERO, SEES, MOONLIT, SEES_WELL.x)
 		add_child(_sees)
 
 
 func come_up() -> void:
 	_let_go()
 	_high = 0.0
+	if _sees != null:
+		_sees.set_meta("energy", SEES_WELL.y if Lights.underground(world.map) else SEES_WELL.x)
 	super()
 
 
@@ -231,28 +244,26 @@ func _show_hit(foe: Enemy) -> void:
 	world.fx.skills.play(fights["lands"], foe, Vector2.ZERO, 1.0, Vector2.RIGHT if facing == "right" else Vector2.LEFT)
 
 
-## A few of its feathers in the air at `at`.
+## A few of its feathers in the air at `at`, each its own way, then down (sprites:
+## particles would draw from the fight's dice).
 func _moult(at: Vector2) -> void:
 	if GameState.settings.reduce_motion:
 		return
-	var some := CPUParticles2D.new()
 	var tone: Color = PLUMAGE[Pets.kept(GameState.settlement, id)["coat"]]
-	some.texture = ImageTexture.create_from_image(Marks.lettered(FEATHER, {"o": tone.darkened(0.55), "F": tone, "L": tone.lightened(0.35)}))
-	some.one_shot = true
-	some.explosiveness = 0.9
-	some.amount = 5
-	some.lifetime = 0.9
-	some.spread = 180.0
-	some.initial_velocity_min = 24.0
-	some.initial_velocity_max = 52.0
-	some.damping_min = 50.0
-	some.damping_max = 70.0
-	some.gravity = Vector2(0, 34)
-	some.position = at - Vector2(0, 10)
-	some.z_index = 2
-	some.finished.connect(some.queue_free)
-	get_parent().add_child(some)
-	some.emitting = true
+	var feather := ImageTexture.create_from_image(Marks.lettered(FEATHER, {"L": tone.lightened(0.3), "F": tone, "S": tone.darkened(0.35), "o": tone.darkened(0.6)}))
+	for nth in FEATHERS:
+		var one := Sprite2D.new()
+		one.texture = feather
+		one.material = sprite.material
+		one.flip_h = nth % 2 == 1
+		one.position = at - Vector2(0, 10)
+		one.z_index = 2
+		get_parent().add_child(one)
+		var falls := one.create_tween()
+		falls.tween_property(one, "position", one.position + Vector2.from_angle(TAU * (nth + 0.3) / FEATHERS) * Vector2(26, 16), 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		falls.tween_property(one, "position:y", 16.0, 0.6).as_relative()
+		falls.parallel().tween_property(one, "modulate:a", 0.0, 0.2).set_delay(0.4)
+		falls.tween_callback(one.queue_free)
 
 
 func _sit_down() -> void:

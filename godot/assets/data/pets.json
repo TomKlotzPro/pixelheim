@@ -66,13 +66,13 @@
         "draws": 0,
         "lands": "claw"
       },
-      "does": "Falls on them out of the air, and is gone. Nobody hears a thing.",
+      "does": "Falls on them without a sound, and is gone.",
       "tricks": [
         {"id": "night_eyes", "name": "See in the dark", "does": "By night and under the ground, you see further."},
         {"id": "silent_wings", "name": "Silent wings", "does": "By night, foes take longer to notice you."},
         {"id": "point_out", "name": "Point out", "does": "It marks the foe it has struck, and you hit that one harder."},
         {"id": "feather_storm", "name": "Storm of feathers", "does": "It strikes three foes in one pass."},
-        {"id": "wisdom", "name": "Wisdom", "does": "You learn more from every fight. It looks as if it knew already."}
+        {"id": "wisdom", "name": "Wisdom", "does": "You learn more from every fight. It knew already."}
       ]
     },
     {
