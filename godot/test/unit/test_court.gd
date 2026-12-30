@@ -79,6 +79,19 @@ func test_who_is_at_court_is_not_in_the_village() -> void:
 	assert_eq(Court.placed([], RoomArt.HOME, state), [])
 
 
+func test_a_counter_in_the_open_is_kept_too() -> void:
+	state.settlement.settlers.append("settler_mirelle")
+	var folk := Npcs.on_map("town", Town.MAX_TIER, state.settlement.settlers, Town.projects_through(Town.MAX_TIER))
+	var heard: Array[String] = []
+	for hearing: Dictionary in Town.court()["hearings"]:
+		if hearing["npc"] in Court.KEPT:
+			assert_eq(_next(), hearing["id"])
+			assert_true(Court.placed(folk, "town", state).any(func(who: Dictionary) -> bool: return who["id"] == hearing["npc"]), "%s is still there" % hearing["npc"])
+			heard.append(hearing["npc"])
+		state.mark_seen(Court.key(hearing["id"], hearing["options"][0]["id"]))
+	assert_eq(heard, Court.KEPT)
+
+
 func test_they_stand_on_open_ground() -> void:
 	var map := MapData.load_tiered("town_house", [], Crowning.CASTLE)
 	var places: Array = [Town.court()["visitor"]]

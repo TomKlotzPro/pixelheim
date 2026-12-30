@@ -10,6 +10,8 @@ extends RefCounted
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const HEARD := "heard"
+## Whose counter is out in the open: what the shrine's keeper undoes, and the bank.
+const KEPT: Array[String] = [Skills.FORGETTER, "settler_mirelle"]
 
 
 static func key(hearing: String, option: String) -> String:
@@ -67,7 +69,7 @@ static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array
 	if map_id == RoomArt.HOME:
 		return folk + here
 	var gone := here.map(func(who: Dictionary) -> String: return who["who"])
-	return folk.filter(func(who: Dictionary) -> bool: return who["id"] not in gone)
+	return folk.filter(func(who: Dictionary) -> bool: return who["id"] not in gone or who["id"] in KEPT)
 
 
 ## Who is in the hall now, as Folk stands a villager: nobody but in the
