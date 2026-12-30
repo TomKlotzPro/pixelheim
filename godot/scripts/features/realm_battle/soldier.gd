@@ -96,7 +96,7 @@ func _wait() -> void:
 	if how == "sits":
 		_seat()
 	else:
-		_play("idle")
+		play("idle")
 	if how == "dozes":
 		facing = "down"
 		sprite.play("grave_down")
@@ -122,7 +122,7 @@ func rise() -> void:
 		_zed = null
 	sprite.speed_scale = 1.0
 	_fold(0)
-	_play("idle")
+	play("idle")
 	hp = most()
 	doing = FIGHTS
 	_next_blow = GameClock.played() + randf_range(0.4, 1.6)
@@ -131,7 +131,7 @@ func rise() -> void:
 ## Down on the ground, their legs folded away as Bram's are.
 func _seat() -> void:
 	facing = "down"
-	_play("idle")
+	play("idle")
 	_fold(SEAT)
 
 
@@ -173,7 +173,7 @@ func _physics_process(delta: float) -> void:
 		_make_room(delta)
 	elif gait.rest(delta) or not gait.walking:
 		facing = Gait.dir_of(foe.global_position - global_position)
-		_play("idle")
+		play("idle")
 	if strikes:
 		_draw_back(foe)
 
@@ -272,7 +272,7 @@ func _pose(foe: Enemy, frame: int) -> void:
 func _unposed() -> void:
 	_held = 0.0
 	sprite.flip_h = false
-	_play("idle")
+	play("idle")
 
 
 # --- Struck -------------------------------------------------------------------
@@ -318,7 +318,7 @@ func say(words: String, big := false) -> void:
 ## Up in the air and down again, twice.
 func cheer() -> void:
 	facing = "down"
-	_play("idle")
+	play("idle")
 	if GameState.settings.reduce_motion:
 		return
 	var hop := sprite.create_tween().set_loops(2)

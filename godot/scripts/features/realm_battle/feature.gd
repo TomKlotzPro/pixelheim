@@ -79,7 +79,7 @@ func _drive(world: World, foe: Enemy) -> void:
 		hero.swing.attack()
 		return
 	if not Packs.walks_straight(world.map, hero.global_position, foe.global_position):
-		var way := battle.captain._plan(Packs.cell_of(hero.global_position), Packs.cell_of(foe.global_position))
+		var way := battle.captain.plan(Packs.cell_of(hero.global_position), Packs.cell_of(foe.global_position))
 		if way.size() > 1:
 			gap = Packs.middle(way[1]) - hero.global_position
 	hero.scripted_dir = gap.normalized()

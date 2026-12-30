@@ -164,7 +164,7 @@ func go() -> void:
 func walk_home() -> void:
 	var here := Packs.cell_of(global_position)
 	for cell: Vector2i in world.map.portals:
-		if world.map.portals[cell].get("mapId", "") in ["overworld", "town"] and not _plan(here, cell).is_empty():
+		if world.map.portals[cell].get("mapId", "") in ["overworld", "town"] and not plan(here, cell).is_empty():
 			_homeward = Packs.middle(cell)
 			break
 	if _homeward == NOWHERE or GameState.settings.reduce_motion:
@@ -219,7 +219,7 @@ func _ready() -> void:
 	_wheel.visible = false
 	add_child(_wheel)
 	hp = most()
-	_play("idle")
+	play("idle")
 	# A night, a bench, a healer: whole again with the hero.
 	GameState.rested.connect(_rested)
 
@@ -314,7 +314,7 @@ func _stand(delta: float) -> void:
 		facing = Gait.steer(facing, world.player.global_position - global_position)
 	else:
 		facing = "down"
-	_play("idle")
+	play("idle")
 
 
 ## Which side of him there is something to lean on: -1 left, 1 right, 0 none.
@@ -353,7 +353,7 @@ func _walk_to(to: Vector2, speed: float, delta: float) -> void:
 		_route.clear()
 	if Packs.cell_of(global_position) != there and not Packs.walks_straight(world.map, global_position, to):
 		if _route.is_empty() or there != _route_to or _route_left <= 0.0:
-			_route = _plan(Packs.cell_of(global_position), there)
+			_route = plan(Packs.cell_of(global_position), there)
 			_route_to = there
 			_route_left = ROUTE_EVERY
 			if _route.is_empty():
@@ -384,7 +384,7 @@ func ground_changed() -> void:
 	_route.clear()
 
 
-func _plan(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
+func plan(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	var area := Packs.route_area(from, to, EnemyRoute.ROUTE_MARGIN)
 	if _grid == null or _grid_map != world.map or not _grid.region.encloses(area.intersection(Rect2i(Vector2i.ZERO, world.map.size))):
 		_grid = Packs.route_grid(world.map, area.grow(EnemyRoute.ROUTE_SLACK))
@@ -528,7 +528,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 			return
 	elif gait.rest(delta) or not gait.walking:
 		facing = Gait.dir_of(at - global_position)
-		_play("idle")
+		play("idle")
 	if opened or GameClock.played() >= _next_blow:
 		_raise(foe, opened)
 
@@ -634,7 +634,7 @@ func _sit_down() -> void:
 	_close()
 	gait.halt()
 	facing = "down"
-	_play("idle")
+	play("idle")
 	sprite.skew = 0.0
 	_fold(SEAT)
 	_wheel.visible = true
@@ -677,7 +677,7 @@ func figure() -> Rect2:
 	return Rect2(global_position + Vector2(-Npc.FIGURE_WIDE / 2.0, top), Vector2(Npc.FIGURE_WIDE, FigureArt.GROUND - top))
 
 
-func _play(anim: String) -> void:
+func play(anim: String) -> void:
 	gait.halt()
 	var wanted := Figures.pick(sprite.sprite_frames, anim, facing)
 	if sprite.animation != wanted or not sprite.is_playing():

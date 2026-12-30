@@ -35,12 +35,12 @@ static func camps() -> Array:
 
 
 static func camp(id: String) -> Dictionary:
-	return _one(camps(), "id", id)
+	return one(camps(), "id", id)
 
 
 ## The camp a pack (combat.json's spawn) keeps, {} for any other pack.
 static func camp_of(spawn_id: String) -> Dictionary:
-	return _one(camps(), "spawn", spawn_id)
+	return one(camps(), "spawn", spawn_id)
 
 
 static func places() -> Array:
@@ -48,7 +48,7 @@ static func places() -> Array:
 
 
 static func place(id: String) -> Dictionary:
-	return _one(places(), "id", id)
+	return one(places(), "id", id)
 
 
 static func is_free(id: String, settlement: SettlementState) -> bool:
@@ -257,7 +257,7 @@ static func on_walls(settlement: SettlementState) -> String:
 	return flag(settlement) if Royal.stands(Royal.WALLS, settlement) else ""
 
 
-static func _one(list: Array, by: String, value: String) -> Dictionary:
+static func one(list: Array, by: String, value: String) -> Dictionary:
 	for entry: Dictionary in list:
 		if entry[by] == value:
 			return entry

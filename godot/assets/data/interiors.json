@@ -690,7 +690,7 @@
       ["table_council", 31, 8],
       ["chair_right", 30, 9, 4],
       ["chair_left", 36, 9, -4],
-      ["plant_1", 36, 6]
+      ["plant_1", 36, 10]
     ],
     "improved": {
       "bed:1": [["bed_plain", 2, 2]],

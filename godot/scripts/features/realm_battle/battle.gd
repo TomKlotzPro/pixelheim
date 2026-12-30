@@ -150,7 +150,7 @@ func talk() -> void:
 		_report()
 		return
 	captain.facing = Gait.dir_of(world.player.global_position - captain.global_position)
-	captain._play("idle")
+	captain.play("idle")
 	world.player.face(captain.global_position - world.player.global_position)
 	var said := Battles.data()
 	var box := DialogueBox.new()
@@ -303,7 +303,7 @@ func _greet() -> void:
 	var way: String = Gait.dir_of(to) if to.length() < 4.0 * MapView.TILE else captain.looks
 	if way != captain.facing:
 		captain.facing = way
-		captain._play("idle")
+		captain.play("idle")
 
 
 func _fight(delta: float) -> void:

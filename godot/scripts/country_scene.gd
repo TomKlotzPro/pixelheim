@@ -30,7 +30,7 @@ const SUPPER := Vector2(39.5 * MapView.TILE, 27.0 * MapView.TILE)
 const HEAD := Vector2i(38, 27)
 const FOOT := Vector2i(34, 27)
 const SEATS := {
-	"greyhold_mabel": Vector2i(35, 26), "frost_gunnar": Vector2i(37, 26), "elder": Vector2i(39, 26),
+	"greyhold_mabel": Vector2i(36, 26), "frost_gunnar": Vector2i(37, 26), "elder": Vector2i(39, 26),
 	"saltmere_brin": Vector2i(35, 28), "mire_pike": Vector2i(36, 28), "mines_garrick": Vector2i(37, 28),
 }
 const ROUND: Array[Vector2i] = [
