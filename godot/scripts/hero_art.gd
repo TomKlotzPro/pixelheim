@@ -161,7 +161,21 @@ static func on_stand(worn: Dictionary) -> Texture2D:
 	return _sheets[name]
 
 
-static func _dress(worn: Dictionary) -> Image:
+## What shines of them in the dark (their pieces' "_lit" sheets); null where
+## nothing they wear does.
+static func shining(worn: Dictionary) -> Texture2D:
+	var glows := {}
+	var wanted := layers(worn)
+	for layer: String in wanted:
+		var sheet := String(wanted[layer][0]) + "_lit"
+		if ResourceLoader.exists(FOLDER + sheet + ".png"):
+			glows[layer] = _dyed(sheet, wanted[layer][1])
+	return null if glows.is_empty() else ImageTexture.create_from_image(_dress(worn, glows))
+
+
+## Every piece laid over the ones under it, cell by cell; or only what shines of
+## them (`glows`, by layer), hidden where another piece lies over it.
+static func _dress(worn: Dictionary, glows := {}) -> Image:
 	var pieces := {}
 	var wanted := layers(worn)
 	for layer: String in wanted:
@@ -173,6 +187,7 @@ static func _dress(worn: Dictionary) -> Image:
 			pieces[dyes[0]] = Figures.dyed(pieces[dyes[0]], CELL, dyes[1])
 	var size: Vector2i = pieces["body"].get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	var dark := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var said := FigureArt.table("hero/hero.json")
 	var weapon := String(wanted.get("weapon", ["weapon_"])[0]).trim_prefix("weapon_")
 	var behind: Dictionary = said["weapon_first"].get(weapon, {})
@@ -187,8 +202,14 @@ static func _dress(worn: Dictionary) -> Image:
 				order = order.filter(func(layer: String) -> bool: return layer != "shield")
 			var cell := Rect2i(column * CELL, row * CELL, CELL, CELL)
 			for layer: String in order:
-				if pieces.has(layer):
+				if not pieces.has(layer):
+					continue
+				if glows.is_empty():
 					out.blend_rect(pieces[layer], cell, cell.position)
+					continue
+				out.blit_rect_mask(dark, pieces[layer], cell, cell.position)
+				if glows.has(layer):
+					out.blend_rect(glows[layer], cell, cell.position)
 	return out
 
 

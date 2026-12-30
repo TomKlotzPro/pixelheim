@@ -41,6 +41,8 @@ var held_glass: Sprite2D
 var pail: Sprite2D
 var ailment_icon: Sprite2D
 var _spring: Tween
+## What shines of their gear in the dark, over them: hot seams, a wisp's jar.
+var _shine: AnimatedSprite2D
 ## On the ground under their feet: stays there through the squash.
 var _shadow: Sprite2D
 ## Where the last ghost was left.
@@ -61,6 +63,7 @@ func raise_figure() -> void:
 	# A clean white flash when struck, the outline kept.
 	sprite.material = Juice.fighter_material()
 	hero.add_child(sprite)
+	_shine = EnemyDrawing.shine_on(sprite, _shining())
 	# On the sprite, so it takes its squash and lift, but neither its tint
 	# nor its flash (its own material).
 	held = Sprite2D.new()
@@ -112,9 +115,16 @@ func dress() -> void:
 	var playing := sprite.animation
 	var at := sprite.frame
 	sprite.sprite_frames = Figures.frames(hero.art)
+	_shine.sprite_frames = _shining()
 	sprite.play(playing if sprite.sprite_frames.has_animation(playing) else Figures.pick(sprite.sprite_frames, "idle", "down"))
 	sprite.frame = at
 	_lay_shadow()
+
+
+## What shines of what they wear now; frames of nothing where nothing does.
+func _shining() -> SpriteFrames:
+	var frames := FigureArt.lit(hero.art)
+	return frames if frames != null else SpriteFrames.new()
 
 
 ## The shadow for the sheet worn now, under the sprite: none while it is hidden,
@@ -225,12 +235,14 @@ func hold_lantern() -> void:
 	if held == null:
 		return
 	_hold_pail()
+	# Down with them when the shader sinks the hero (Wading).
+	var sunk := Vector2(0, Wading.sunk(hero.sprite))
+	_shine.position = sunk
 	var ring: Variant = HeroArt.ring(hero.sprite.animation, hero.sprite.frame)
 	held.visible = ring != null and hero.carrying == null and Lights.carried(GameState.pack.items)
 	if held.visible:
 		held.show_behind_parent = HeroArt.ring_behind(hero.sprite.animation)
-		# Down with them when the shader sinks the hero (Wading).
-		held.position = ring - HeroArt.LANTERN_RING + Vector2(0, Wading.sunk(hero.sprite))
+		held.position = ring - HeroArt.LANTERN_RING + sunk
 		var lights: LightRig = hero.world.lights if hero.world != null else null
 		held_glass.visible = lights != null and is_instance_valid(lights.lantern) and lights.lantern.visible
 		# Fading in and out with its light.

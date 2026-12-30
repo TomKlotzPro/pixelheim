@@ -2787,6 +2787,257 @@
       "slot": "offhand",
       "tint": [0.46, 0.6, 0.9],
       "shape": "heater"
+    },
+    "greenwood_hood": {
+      "name": "Stalker's Hood",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 2,
+      "value": 160,
+      "description": "The antlers were shed, not taken. Deer still nod to you, one colleague to another. Crafted, never sold.",
+      "armor": 3,
+      "slot": "head",
+      "set": "greenwood",
+      "grants": {"dexterity": 1}
+    },
+    "greenwood_cloak": {
+      "name": "Cloak of Leaves",
+      "category": "apparel",
+      "sprite": "cloak",
+      "weight": 6,
+      "value": 320,
+      "description": "Four hundred leaves, sewn on one by one. Hilda would rather you didn't mention autumn. Crafted, never sold.",
+      "armor": 8,
+      "slot": "body",
+      "set": "greenwood",
+      "grants": {"dexterity": 1}
+    },
+    "greenwood_wraps": {
+      "name": "Barkhide Gloves",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 2,
+      "value": 150,
+      "description": "Moss at the cuffs. It was there first. Crafted, never sold.",
+      "armor": 2,
+      "slot": "hands",
+      "set": "greenwood",
+      "grants": {"dexterity": 1},
+      "tint": [0.42, 0.29, 0.18]
+    },
+    "greenwood_boots": {
+      "name": "Mossfoot Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 3,
+      "value": 150,
+      "description": "Soled with moss. Even the twigs keep quiet about it. Crafted, never sold.",
+      "armor": 3,
+      "slot": "feet",
+      "set": "greenwood",
+      "tint": [0.38, 0.27, 0.17]
+    },
+    "greenwood_buckler": {
+      "name": "Heartwood Buckler",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 6,
+      "value": 260,
+      "description": "A slice of an oak that fell in a storm. A hundred and twelve rings, if anyone asks. Crafted, never sold.",
+      "armor": 5,
+      "slot": "offhand",
+      "set": "greenwood",
+      "grants": {"dexterity": 1},
+      "tint": [0.62, 0.46, 0.3],
+      "shape": "buckler"
+    },
+    "fenlight_hat": {
+      "name": "Drooping Hat",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 2,
+      "value": 160,
+      "description": "The brim gave up years ago. A frog lives on it, and the frog was there first. Crafted, never sold.",
+      "armor": 3,
+      "slot": "head",
+      "set": "fenlight",
+      "grants": {"intelligence": 1}
+    },
+    "fenlight_robe": {
+      "name": "Reedcollar Robe",
+      "category": "apparel",
+      "sprite": "robe",
+      "weight": 5,
+      "value": 320,
+      "description": "The hem is wet. It was dry when Vex hung it up. Crafted, never sold.",
+      "armor": 8,
+      "slot": "body",
+      "set": "fenlight",
+      "grants": {"intelligence": 1}
+    },
+    "fenlight_mitts": {
+      "name": "Peat Mitts",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 1,
+      "value": 140,
+      "description": "Good for picking moss off headstones. Somebody has to. Crafted, never sold.",
+      "armor": 2,
+      "slot": "hands",
+      "set": "fenlight",
+      "grants": {"intelligence": 1},
+      "tint": [0.36, 0.35, 0.28]
+    },
+    "fenlight_waders": {
+      "name": "Fen Waders",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 3,
+      "value": 140,
+      "description": "Watertight to the knee. The Mirefen starts at the thigh. Crafted, never sold.",
+      "armor": 3,
+      "slot": "feet",
+      "set": "fenlight",
+      "tint": [0.36, 0.35, 0.28]
+    },
+    "fenlight_jar": {
+      "name": "Fenlight Jar",
+      "category": "apparel",
+      "sprite": "orb",
+      "weight": 2,
+      "value": 260,
+      "description": "The wisp moved in by itself. There are holes in the lid, and it has never once tried them. Crafted, never sold.",
+      "armor": 5,
+      "slot": "offhand",
+      "set": "fenlight",
+      "grants": {"intelligence": 1},
+      "tint": [0.6, 0.8, 0.6],
+      "shape": "jar"
+    },
+    "nightjar_hood": {
+      "name": "Nightjar Hood",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 2,
+      "value": 200,
+      "description": "The cloth hides everything but a sneeze. Crafted, never sold.",
+      "armor": 4,
+      "slot": "head",
+      "set": "nightjar",
+      "grants": {"dexterity": 1}
+    },
+    "nightjar_leathers": {
+      "name": "Nightjar Leathers",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 8,
+      "value": 420,
+      "description": "The feathers were found one at a time, in the dark. It took a while. Crafted, never sold.",
+      "armor": 10,
+      "slot": "body",
+      "set": "nightjar",
+      "grants": {"dexterity": 1}
+    },
+    "nightjar_gloves": {
+      "name": "Light Gloves",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 1,
+      "value": 190,
+      "description": "Light-fingered, both of them. They have promised to stop. Crafted, never sold.",
+      "armor": 3,
+      "slot": "hands",
+      "set": "nightjar",
+      "grants": {"dexterity": 1},
+      "tint": [0.2, 0.22, 0.36]
+    },
+    "nightjar_boots": {
+      "name": "Hushed Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 2,
+      "value": 190,
+      "description": "They make no sound on gravel. The gravel finds it unsettling. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "nightjar",
+      "tint": [0.2, 0.22, 0.34]
+    },
+    "nightjar_buckler": {
+      "name": "Moonless Buckler",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 5,
+      "value": 320,
+      "description": "Blackened, so the moon can't give you away. The moon was also asked nicely. Crafted, never sold.",
+      "armor": 6,
+      "slot": "offhand",
+      "set": "nightjar",
+      "grants": {"dexterity": 1},
+      "tint": [0.24, 0.28, 0.46],
+      "shape": "buckler"
+    },
+    "emberforged_helm": {
+      "name": "Emberforged Helm",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 7,
+      "value": 260,
+      "description": "Warm inside, all year round. In winter, people ask to borrow it. Crafted, never sold.",
+      "armor": 5,
+      "slot": "head",
+      "set": "emberforged",
+      "grants": {"strength": 1}
+    },
+    "emberforged_plate": {
+      "name": "Emberforged Plate",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 24,
+      "value": 560,
+      "description": "Hilda took it off the fire when it was ready. The fire has yet to agree. Crafted, never sold.",
+      "armor": 12,
+      "slot": "body",
+      "set": "emberforged",
+      "grants": {"strength": 1}
+    },
+    "emberforged_gauntlets": {
+      "name": "Emberforged Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 6,
+      "value": 240,
+      "description": "Good for bread, less so for letters. Hold the post by its corners. Crafted, never sold.",
+      "armor": 4,
+      "slot": "hands",
+      "set": "emberforged",
+      "grants": {"strength": 1},
+      "tint": [0.8, 0.3, 0.2]
+    },
+    "emberforged_sabatons": {
+      "name": "Emberforged Sabatons",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 7,
+      "value": 240,
+      "description": "Snow does not argue with them. Neither do carpets, for long. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "emberforged",
+      "tint": [0.74, 0.28, 0.19]
+    },
+    "emberforged_bulwark": {
+      "name": "Furnace Door",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 17,
+      "value": 420,
+      "description": "The door of a furnace, latch and all. The furnace is still looking for it. Crafted, never sold.",
+      "armor": 8,
+      "slot": "offhand",
+      "set": "emberforged",
+      "tint": [0.8, 0.3, 0.2],
+      "shape": "door"
     }
   },
   "roles": {
@@ -2949,6 +3200,30 @@
       "region": "town",
       "pieces": ["starweave_hat", "starweave_robe", "starweave_gloves", "starweave_boots", "starweave_orb"],
       "bonuses": {"3": {"grants": {"intelligence": 3}}, "5": {"grants": {"intelligence": 4}, "armor": 5, "quirk": "runed"}}
+    },
+    "greenwood": {
+      "name": "Deepwood Stalker",
+      "region": "deepwood",
+      "pieces": ["greenwood_hood", "greenwood_cloak", "greenwood_wraps", "greenwood_boots", "greenwood_buckler"],
+      "bonuses": {"3": {"grants": {"dexterity": 2}}, "5": {"grants": {"dexterity": 3}, "armor": 4, "quirk": "soft_step"}}
+    },
+    "fenlight": {
+      "name": "Fenlight",
+      "region": "mire",
+      "pieces": ["fenlight_hat", "fenlight_robe", "fenlight_mitts", "fenlight_waders", "fenlight_jar"],
+      "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "grave_tithe"}}
+    },
+    "nightjar": {
+      "name": "Nightjar",
+      "region": "castle",
+      "pieces": ["nightjar_hood", "nightjar_leathers", "nightjar_gloves", "nightjar_boots", "nightjar_buckler"],
+      "bonuses": {"3": {"grants": {"dexterity": 2}}, "5": {"grants": {"dexterity": 4}, "armor": 5, "quirk": "shadowstep"}}
+    },
+    "emberforged": {
+      "name": "Emberforged",
+      "region": "ash",
+      "pieces": ["emberforged_helm", "emberforged_plate", "emberforged_gauntlets", "emberforged_sabatons", "emberforged_bulwark"],
+      "bonuses": {"3": {"grants": {"strength": 3}}, "5": {"grants": {"strength": 4}, "armor": 6, "quirk": "ember"}}
     }
   }
 }

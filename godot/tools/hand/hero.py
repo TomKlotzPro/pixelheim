@@ -2,7 +2,9 @@
 import json
 import math
 import os
+import sys
 import arms
+import hero_wilds
 import pail
 import rig
 from kit import *
@@ -550,6 +552,7 @@ def wardrobe():
             part('hip', 2, {'front': (26, ['.ss', '.sS', '.S.', '.S.']), 'side': (25, ['ss', 'sS', 'S.', 'S.']), 'quarter': (25, ['ss', 'sS', 'S.', 'S.'])}, {'s': C('silver', 4), 'S': C('silver', 2)}), collar, in_hand)),
         'royal_mantle': (royal, wear(muddy, hem(royal, ('gilt', 3)), mantle, over_all, in_hand, ermine)),
         'royal_gown': (gown_, wear(muddy, hem(gown_, ('gilt', 3), 2), mantle, over_all, in_hand, ermine)),
+        **hero_wilds.bodies(sys.modules[__name__]),
         **{'plain_' + n: worn for n, worn in classes().items()},
     }
 
@@ -1550,6 +1553,7 @@ HELMS = {
             ..aaaabbbbbbbbbbccc.
             aa++aaaabbbbbbbbbbcc
             .cccdddddddddddddcc.'''.split())}),
+    **hero_wilds.HELMS,
     'brakemans_cap': (dict(R, o=C('red', 4), k=C('blackiron', 1), K=C('blackiron', 3), l=C('blackiron', 2), **BRASS), {
         'front': (-1, -4, '''
             ...oRRRrrr.....

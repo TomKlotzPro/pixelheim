@@ -385,6 +385,7 @@ def behind(kind, facing):
 S = {'l': C('stone', 5), 's': C('stone', 4), 'm': C('stone', 3), 'd': C('stone', 2), 'D': C('stone', 1),
      'u': C('moss', 4), 'U': C('moss', 3), 'v': C('moss', 2),
      'p': C('plaster', 5), 'P': C('plaster', 4), 'h': C('plaster', 2), 'H': C('plaster', 1), 'r': C('red', 2), 'x': C('red', 1), 'R': C('red', 3),  # the book's crest: a sealed letter, or its wax
+     'k': C('jet', 0), 'y': (C('flame', 2), C('flame', 3)), 'Y': (C('flame', 3), C('flame', 4)), 'o': (C('flame', 1), C('flame', 1)),  # fire behind iron
      'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2), '1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3), '4': C('timber', 4),
      'b': (C('blue', 3), C('blue', 4)), 'B': (C('blue', 4), C('plaster', 5)), 'q': (C('blue', 2), C('blue', 3))}
 SHIELDS = {
@@ -412,6 +413,10 @@ SHIELDS = {
         'front': ['..ppp.ppp..', 'mpPPPhPPPPd', 'mPPPPHPPPPd', 'mPhhPHPhhhd', 'mPPPPHPPPPd', 'mPhhhHPhhPd', 'mPPPPHPPPPd', 'mhHHhHhHHhd', 'mmmddDdmddd', '.dd..r..dd.', '.....x.....'],
         'side': ['.ppp.', 'mPPPp', 'mPPPP', 'mPhhP', 'mPPPP', 'mPhhP', 'mPPPP', 'mhHhh', 'mmddd', '..r..', '..x..'],
         'back': ['.pppp.pppp.', 'mmmmmDmmddd', 'mssmmDmmmdd', 'msmmmDmmmdd', 'msmmmDmmmdd', 'msmmmDmmmdd', 'mmmmmDmmddd', 'mmmmdDmdddd', '.ddd...ddd.']},
+    'door': {  # a furnace's: two slits with the fire behind them, a latch
+        'front': ['lssssssmm', 'lsmmmmmmd', 'lkkkkkkkd', 'skYyyyokd', 'skkkkkkkd', 'smmmmmmmd', 'skkkkkkkd', 'skyYyyokd', 'skkkkkkkd', 'smmmmmddd', 'smmGgkddd', 'smmmmdddD', 'dddddddDD'],
+        'side': ['lssmm', 'lsmmd', 'lkkkd', 'skYod', 'skkkd', 'smmmd', 'skkkd', 'skyod', 'skkkd', 'smmdd', 'smGkd', 'smddD', 'dddDD'],
+        'back': ['mmmmmmmmd', 'mddddddDd', 'mdgdddgDd', 'mddddddDd', 'mddddddDd', 'mdnnnnnDd', 'mddddddDd', 'mddddddDd', 'mddddddDd', 'mdgdddgDd', 'mddddddDd', 'mdDDDDDDd', 'ddddddddD']},
     'mantle': {  # moss and scale, thrown over the arm
         'front': ['..uUuUu..', '.uUvuUvu.', 'lUvsUvsmv', 'lssmsmmmd', 'lsmdsmmdd', 'lsmssmdsd', 'lsmdsmmdd', 'ssmssmdsD', 'smmdmmddD', 'smdDmmdD.', 'sm.Dmd.D.', '.d..d....'],
         'side': ['.uUu..', 'uUvUu.', 'lUsvsv', 'lsmsmd', 'lsdsmd', 'lsmdmd', 'smmdmd', 'smdsmD', 'smdDmD', 'sm.DdD', '.d..D.'],
@@ -430,13 +435,14 @@ HALF = {
     'buckler': ['..lss.', '.lsmmd', 'lsmmmd', 'ssmrxd', 'ssmxxd', 'smmmdd', '.smmd.', '..ddD.'],
     'kite': ['lssssd', 'lsmmmd', 'ssmmmd', 'sspppd', 'ssPrrd', 'ssPPhd', 'ssmmdd', '.smmmd', '.ssmdd', '..smd.', '...d..'],
     'tower': ['.lssss.', 'lssmmmd', 'lssssdd', 'ssmmmmd', 'ssmmmmd', 'ssspppd', 'sssPrPd', 'sssPPhd', 'smmmmdd', 'ssssddd', 'smmmddd', 'smmmddD', '.ddddD.'],
+    'door': ['lssssmm', 'lsmmmmd', 'lkkkkkd', 'skYyyod', 'skkkkkd', 'smmmmmd', 'skkkkkd', 'skyYyod', 'skkkkkd', 'smmmddd', 'smGgkdd', 'smmmddD', 'ddddDDD'],
     'mantle': ['.uUuUu.', 'uUvuUvu', 'lUvUsvv', 'lssmsmd', 'lsmdsmd', 'lsmsmdd', 'lsmdsmd', 'ssmsmdD', 'smmdmdD', 'smdDmdD', 'sm.Dmd.', '.d..d..'],
     'orb': SHIELDS['orb']['front'],
 }
 for _shape, _rows in SHIELDS.items():
     _w = max(map(len, _rows['back']))
     _rows.update(quarter=HALF[_shape], away=_rows['back'] if _shape == 'orb' else [r[:1] + r[2:_w // 2] + r[_w // 2 + 1:] for r in _rows['back']])
-SHIELDS['lamp'] = {}  # the belt's lantern in black iron, by its ring from the fist (shield)
+SHIELDS.update(lamp={}, jar={})  # hung from the fist (HUNG)
 
 
 def shield(shape, facing, column):
@@ -446,13 +452,14 @@ def shield(shape, facing, column):
     if p['action'] == 'bow' or (p['action'] == 'roll' and p['frame'] < 3):
         return c
     fallen = p['action'] == 'death' and p['frame'] > 0
-    if shape == 'lamp':
+    if shape in HUNG:
         x, y = p['off_hand']
         if p['action'] in ('slam', 'staff'):
             x, y = p['off_shoulder'][0], p['off_shoulder'][1] + 5
         if facing == 'side' and p['action'] in ('idle', 'walk', 'staff'):
             x = max(x, p['off_shoulder'][0] + 7)
-        c.map(*((4, 35) if fallen else (x - 4, min(y, rig.GROUND - 9))), LANTERN[column % 3], GRAVE)
+        rows, k = HUNG[shape]
+        c.map(*((4, 35) if fallen else (x - 4, min(y, rig.GROUND - 9))), rows[column % 3], k)
         return c
     rows = SHIELDS[shape]['front' if fallen else facing]
     w, h = max(map(len, rows)), len(rows)
@@ -490,6 +497,16 @@ TIN = {'k': INK, 't': C('stone', 5), 'T': C('stone', 3), 's': C('stone', 4), 'j'
 
 GRAVE = {'k': INK, 't': C('blackiron', 4), 'T': C('blackiron', 2), 's': C('blackiron', 3), 'j': C('blackiron', 1),
          'o': (C('wraith', 1), C('wraith', 2)), 'y': (C('wraith', 2), C('wraith', 3)), 'Y': (C('wraith', 3), C('wraith', 4)), 'F': (C('wraith', 4), C('wraith', 4))}
+
+JAR = [  # a pickling jar by a loop of string, cloth over its mouth; what is in it goes round
+    ['...jj...', '.kwwWWk.', '.kWWvvk.', 'kGg..hHk', 'kg.oo.hk', 'koYFo.hk', 'k.oYo.hk', 'k..o..Hk', '.kkkkkk.'],
+    ['...jj...', '.kwwWWk.', '.kWWvvk.', 'kGgo.hHk', 'kgoYo.hk', 'k.oFYohk', 'k..oo.hk', 'k.....Hk', '.kkkkkk.'],
+    ['...jj...', '.kwwWWk.', '.kWWvvk.', 'kGg..hHk', 'kg..oohk', 'k.oYFohk', 'k.oYYohk', 'k..o..Hk', '.kkkkkk.'],
+]
+JAR = [[row.replace('.', '_') if row[0] == 'k' else row for row in rows] for rows in JAR]
+WISP = {'k': INK, 'j': C('khaki', 4), 'w': C('linen', 4), 'W': C('linen', 3), 'v': C('linen', 2), 'G': C('water', 5), 'g': C('water', 4), 'h': C('water', 3), 'H': C('water', 2),
+        '_': (C('bog', 1), C('gel', 1)), 'o': (C('gel', 3), C('gel', 3)), 'Y': (C('gel', 4), C('gel', 4)), 'F': (C('gel', 5), C('gel', 5))}
+HUNG = {'lamp': (LANTERN, GRAVE), 'jar': (JAR, WISP)}  # the belt's lantern in black iron, by its ring; a wisp
 
 
 def lantern():

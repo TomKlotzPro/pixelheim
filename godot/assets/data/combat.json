@@ -963,7 +963,27 @@
     },
     {
       "floor": 11,
-      "gearIds": ["war_hammer", "longbow", "arch_staff", "shadow_cloak", "runic_armor", "wyrm_visor", "duelists_ring", "borrowed_scythe", "overdue_book"],
+      "gearIds": [
+        "war_hammer",
+        "longbow",
+        "arch_staff",
+        "shadow_cloak",
+        "runic_armor",
+        "wyrm_visor",
+        "duelists_ring",
+        "borrowed_scythe",
+        "overdue_book",
+        "greenwood_hood",
+        "greenwood_cloak",
+        "greenwood_wraps",
+        "greenwood_boots",
+        "greenwood_buckler",
+        "fenlight_hat",
+        "fenlight_robe",
+        "fenlight_mitts",
+        "fenlight_waders",
+        "fenlight_jar"
+      ],
       "stackIds": ["greater_potion", "elixir", "antidote", "ember_salve", "imp_horn", "gem"]
     },
     {
@@ -1015,7 +1035,17 @@
         "moon_pendant",
         "duelists_ring",
         "thousand_pardons",
-        "morning_star"
+        "morning_star",
+        "nightjar_hood",
+        "nightjar_leathers",
+        "nightjar_gloves",
+        "nightjar_boots",
+        "nightjar_buckler",
+        "emberforged_helm",
+        "emberforged_plate",
+        "emberforged_gauntlets",
+        "emberforged_sabatons",
+        "emberforged_bulwark"
       ],
       "stackIds": ["greater_potion", "elixir", "phoenix_draught", "gem", "dragon_scale", "imp_horn"]
     }

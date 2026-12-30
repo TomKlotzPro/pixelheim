@@ -144,7 +144,12 @@ static func read(sheet: Texture2D) -> Image:
 static func lit(spec: Dictionary) -> SpriteFrames:
 	var path := FOLDER + String(spec["sheet"]) + "_lit.png"
 	if not _lit.has(path):
-		_lit[path] = cut(load(path), Figures.mirrored(load(path)), about(spec["sheet"])) if ours(spec) and ResourceLoader.exists(path) else null
+		var shines: Texture2D = null
+		if spec.has("worn"):
+			shines = HeroArt.shining(spec["worn"])
+		elif ours(spec) and ResourceLoader.exists(path):
+			shines = load(path)
+		_lit[path] = cut(shines, Figures.mirrored(shines), about(spec["sheet"])) if shines != null else null
 	return _lit[path]
 
 

@@ -244,6 +244,46 @@
    62,
    5
   ],
+  "head/Wild-Stag": [
+   79,
+   6
+  ],
+  "head/Wild-Stag_braid": [
+   79,
+   6
+  ],
+  "head/Wild-Ember": [
+   82,
+   2
+  ],
+  "head/Wild-Ember_braid": [
+   82,
+   2
+  ],
+  "head/Wild-Bird": [
+   73,
+   7
+  ],
+  "head/Wild-Bird_braid": [
+   73,
+   7
+  ],
+  "head/Wild-Fen": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_braid": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_curls": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_bun": [
+   68,
+   1
+  ],
   "head/Own-Crown": [
    92,
    4
@@ -283,6 +323,14 @@
   "shield/lamp_mark": [
    145,
    96
+  ],
+  "shield/jar_held": [
+   136,
+   77
+  ],
+  "shield/jar_mark": [
+   141,
+   101
   ],
   "hands/glove": [
    81,
@@ -728,6 +776,70 @@
    81,
    48
   ],
+  "body/Wild-Stag_wind": [
+   48,
+   30
+  ],
+  "body/Wild-Stag_back": [
+   96,
+   87
+  ],
+  "body/Wild-Stag": [
+   96,
+   39
+  ],
+  "body/Wild-Stag_arm": [
+   82,
+   42
+  ],
+  "body/Wild-Ember_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Ember_back": [
+   96,
+   87
+  ],
+  "body/Wild-Ember": [
+   95,
+   39
+  ],
+  "body/Wild-Ember_arm": [
+   74,
+   41
+  ],
+  "body/Wild-Bird_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Bird_back": [
+   96,
+   87
+  ],
+  "body/Wild-Bird": [
+   96,
+   39
+  ],
+  "body/Wild-Bird_arm": [
+   70,
+   43
+  ],
+  "body/Wild-Fen_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Fen_back": [
+   69,
+   23
+  ],
+  "body/Wild-Fen": [
+   85,
+   39
+  ],
+  "body/Wild-Fen_arm": [
+   75,
+   49
+  ],
   "body/Own-Mantle_wind": [
    41,
    48
@@ -928,6 +1040,14 @@
    126,
    57
   ],
+  "shield/door": [
+   131,
+   62
+  ],
+  "shield/door_mark": [
+   130,
+   61
+  ],
   "shield/mantle": [
    129,
    75
@@ -1021,6 +1141,10 @@
     176,
     84
    ],
+   "door": [
+    169,
+    84
+   ],
    "mantle": [
     163,
     77
@@ -1036,6 +1160,10 @@
    "lamp": [
     160,
     94
+   ],
+   "jar": [
+    162,
+    91
    ]
   },
   "load": [
@@ -1081,6 +1209,7 @@
     "5c3639": "563234",
     "ae8862": "aa8660",
     "523b38": "503a37",
+    "aa8a8a": "987c7c",
     "b5765a": "985e44",
     "eadcca": "e3cab0",
     "c9a294": "b18e81",
@@ -1122,6 +1251,7 @@
     "5c3639": "4d2e31",
     "ae8862": "a6845e",
     "523b38": "4f3a37",
+    "aa8a8a": "847075",
     "b5765a": "7a4838",
     "eadcca": "cfb198",
     "c9a294": "997d7a",
@@ -1163,6 +1293,7 @@
     "5c3639": "472b2d",
     "ae8862": "a3825c",
     "523b38": "4e3936",
+    "aa8a8a": "72656f",
     "b5765a": "56352c",
     "eadcca": "b39787",
     "c9a294": "816e72",
