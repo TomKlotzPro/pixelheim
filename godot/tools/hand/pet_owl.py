@@ -1,7 +1,7 @@
 """The owl that goes with the hero, at its five ages: a ball of down with feet; a young one, half its down gone; a slim horned one; a great horned
 one with its white bib; the Grand Duke, under its red mantlet and its chain. The wild one (owl.py) grown solid: a body in clay (clay.py), its heads
 placed by hand, and wings worked out feather by feather, so that it can be turned as one likes. It never walks: what the others walk, it flies, low.
-`python pet_owl.py OUT.png [age ...]`: every frame, large."""
+`python pet_owl.py OUT.png brown [age ...]`: every frame in that coat, large."""
 from functools import lru_cache
 
 import numpy as np
@@ -332,7 +332,7 @@ def feathers(coat, a):
                 tail=Skin(back, first, (-.1, .4), over=bars, line=0), leg=Skin(breast, pale, (.1, .72), line=0))
 
 
-def wing(clay, root, side, pose, a, coat, lit=0):
+def wing(clay, root, side, pose, a, coat):
     """One held open, `pose` as WIDE: its skin sampled along it and across it, the nearest sample of a pixel telling which feather it is of."""
     (back, first), (breast, pale), bar = BACK[coat] if a.down < 1 else DOWN[coat], BREAST[coat] if a.down < 1 else DOWN[coat], BAR[coat]
     wrist, tip, trail = [np.array(p, float) * (1, 1, side) for p in pose]
@@ -363,13 +363,13 @@ def wing(clay, root, side, pose, a, coat, lit=0):
     if above:
         tone = np.select([T < .16, T < .44], [3, 2], 1)
         bars = ((T > .6) & (T < .72) | (T > .9)) & (R < .66) | (np.mod(R * a.wing, 5) < 1.7) & (R >= .62) & (T > .3)
-        code = np.array([C(back, first + q) for q in range(-1, 6)])[np.clip(tone - bars + lit, -1, 4) + 1]
+        code = np.array([C(back, first + q) for q in range(-1, 6)])[np.clip(tone - bars, -1, 4) + 1]
         spots = (np.abs(T - .40) < .05) & (np.mod(np.round(R * a.wing), 3) < 1) & (a.down == 0)
         code = np.where(spots, C(breast, pale + 2), code)
     else:
         tone = np.select([T < .2, T < .5], [3, 2], 2)
         bars = (T > .86) | (np.mod(R * a.wing, 5) < 1.5) & (R > .55) & (T > .35)
-        code = np.array([C(breast, pale + q) for q in range(-1, 5)])[np.clip(tone - bars + lit, -1, 3) + 1]
+        code = np.array([C(breast, pale + q) for q in range(-1, 5)])[np.clip(tone - bars, -1, 3) + 1]
         code = np.where((np.abs(R - .5) < .06) & (T < .3) & (T > .08), bar, code)  # the dark comma at its wrist
     if a.royal:
         code = np.where(R < .17, C('red', 2 if above else 1), np.where(R < .21, C('amber', 3 if above else 2), code))
@@ -381,13 +381,13 @@ def wing(clay, root, side, pose, a, coat, lit=0):
 TOES = {'small': ('TtT',), 'stand': ('TtT', 't.t'), 'reach': ('T.T.T', 'tTtTt', 'k.k.k')}
 
 
-def body(clay, a, age, coat, away, lean=None, up=0., fwd=0., side=0., low=0., puff=0., roll=0., head='quarter', eyes=0, nod=(0, 0), flip=False, wings=None, tail=0., feet=None, tuck=False):
+def body(clay, a, age, coat, away, lean=None, up=0., fwd=0., low=0., puff=0., head='quarter', eyes=0, nod=(0, 0), flip=False, wings=None, tail=0., feet=None, tuck=False):
     """All of it. `lean`: how far it leans forward (1.4: flat in the air); `up`: how high off the ground; `low`: how far it has settled on its feet;
     `head`: which of its faces, `flip`: turned the other way, `nod`: moved so far; `wings`: None folded, else how each is held, its right one
     first; `tail`: how far it is fanned; `feet`: where each is from the middle of its body (forward, up, out), None on the ground."""
     lean = a.lean if lean is None else lean
     f, u, s = a.egg
-    trunk = Joint((fwd, a.stands + up - low, side)).to(0, 0, 0, pitch=-lean, roll=roll)
+    trunk = Joint((fwd, a.stands + up - low, 0)).to(0, 0, 0, pitch=-lean)
     skins = feathers(coat, a)
     clay.caped = trunk, [0]
     clay.ball(trunk, (f + puff, u - low * .3, s + puff), skins['body'])
@@ -401,7 +401,7 @@ def body(clay, a, age, coat, away, lean=None, up=0., fwd=0., side=0., low=0., pu
     for n, out in enumerate((1, -1)):
         hip = trunk(f * .05, -u * .62, s * .42 * out)
         if feet is None:
-            foot = np.array((fwd * .4 + f * .22, .8, side + a.foot * out))
+            foot = np.array((fwd * .4 + f * .22, .8, a.foot * out))
         else:
             ahead, below, wide = feet[n]
             foot = trunk.at + np.array((ahead, below, wide * out))
