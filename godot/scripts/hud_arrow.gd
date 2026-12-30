@@ -246,7 +246,7 @@ func _past_a_pack(target: Vector2) -> bool:
 	var here := hud.world.player_cell
 	var there := Packs.cell_of(target)
 	var over := func(home: Vector2i) -> bool: return Geometry2D.get_closest_point_to_segment(home, here, there).distance_to(home) <= sight
-	return _homes.any(over) and way_to(there).all(func(cell: Vector2i) -> bool: return _homes.all(func(home: Vector2i) -> bool: return home.distance_to(cell) > sight))
+	return _homes.any(over) and way_to(there).size() > 1 and way_to(there).all(func(cell: Vector2i) -> bool: return _homes.all(func(home: Vector2i) -> bool: return home.distance_to(cell) > sight))
 
 
 ## The walk from the hero to `to`, by the roads where they go there and round
