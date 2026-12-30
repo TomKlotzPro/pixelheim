@@ -152,8 +152,10 @@ func test_a_chain_is_seen_leaping() -> void:
 func test_a_great_storm_sows_the_ground() -> void:
 	for storm: String in ["Heavenfall", "Wrath of the Forest"]:
 		var fx: SkillFx = add_child_autofree(SkillFx.new())
-		fx.cast({"name": storm, "kind": "damage", "reach": "storm"}, add_child_autofree(preload("res://test/bare_hero.gd").new()), [])
+		var foe: Node2D = add_child_autofree(Node2D.new())
+		var waits := fx.cast({"name": storm, "kind": "damage", "reach": "storm"}, add_child_autofree(preload("res://test/bare_hero.gd").new()), [foe, foe, foe])
 		assert_true(ItemIcons.skill_look(storm)["field"] in fx.asked, "%s: the ground too" % storm)
+		assert_almost_eq(waits[2] - waits[0], SkillFx.SOWING * 2.0 / 3.0, 0.0001, "%s: its foes one after the other" % storm)
 
 
 ## What falls on a foe gone before it lands still lands, where they stood.

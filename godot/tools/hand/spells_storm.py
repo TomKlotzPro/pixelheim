@@ -80,7 +80,7 @@ def crawl(cel, x, y, near, far, k, seed, many=5, flat=.36, tone=PALE):
 def glare(cel, x, y, r, flat=.34):
     """The light where it strikes the ground."""
     d = 1 - np.hypot((np.arange(cel.w)[None] - x) / r, (np.arange(cel.h)[:, None] - y) / (r * flat))
-    for tone, mark in ((EDGE, 0), (GOLD, .16), (PALE, .3), (WHITE, .5)):
+    for tone, mark in ((EDGE, 0), (GOLD, .2), (PALE, .46), (WHITE, .7)):  # little white: by night many at once would blind
         cel.fill(d > mark, *tone)
 
 
@@ -341,18 +341,18 @@ def heaven_bolt(cel, i, t):
         for s, end in ((0, .45 + .4 * i), (1, .3 + .45 * i)):
             hair(cel, (trunk, again)[s], (PALE, EDGE)[s], EDGE if not s else None, (0, end))
     elif i < 4:
-        w = (11, 15)[i - 2]
+        w = (9, 11)[i - 2]
         for k, end, s in ((2, (90, 44), 1), (3, (8, 62), 2), (4, (91, 86), 3), (5, (5, 104), 4), (6, (80, 116), 5), (1, (14, 30), 6))[:4 if i == 2 else 6]:
             arm = way_of(trunk[k], end, 4, 6, 90 + s)
-            bolt(cel, arm, w * .36, .8, (EDGE, GOLD, PALE, WHITE) if i == 3 else (EDGE, GOLD, PALE))
+            bolt(cel, arm, w * .4, .8, (EDGE, GOLD, PALE))
             if i == 3:
                 bolt(cel, way_of(arm[2], (end[0] - 6 * np.sign(end[0] - 48), end[1] + 17), 2, 3, s), 1.6, .5, (EDGE, GOLD, PALE))
         bolt(cel, trunk, w * .8, w, far=True)
-        glare(cel, x, ground, (30, 45)[i - 2], .24)
+        glare(cel, x, ground, (24, 32)[i - 2], .26)
     elif i == 4:
         bolt(cel, again, 5, 6.5, far=True)
         bolt(cel, way_of(again[5], (84, 98), 3, 5, 7), 2.4, .7, (EDGE, GOLD, PALE))
-        glare(cel, x, ground, 24, .26)
+        glare(cel, x, ground, 20, .26)
     elif i == 5:
         hair(cel, again, GOLD, part=(.25, 1))
         glare(cel, x, ground, 11, .3)

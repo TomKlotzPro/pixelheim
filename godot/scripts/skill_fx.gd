@@ -122,6 +122,8 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 			at = foe.global_position
 			hand = at + _on(foe)
 			lag += FLIGHT
+		elif sown:  # one after the other, as the ground is: never the whole screen at once
+			lag += SOWING / targets.size()
 	return waits
 
 
