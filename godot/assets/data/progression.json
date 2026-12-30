@@ -1652,7 +1652,7 @@
   },
   "home": {
     "about": "PIX-253 step 10, chapter 8: Morvax's choice and the endings, played by Homecoming and the world's Stage. Once the collar is off Morvax waits by the fountain (`waits`) with his question (`ask`); closing his words opens the choice (throne_screen.gd, re-aimed): each of `choices` is an ending, its scene in story.json's moments (`ending:home`, `ending:stay`), kept in the story ledger (no new save field). The ending tours the town: Morvax's `reply` (at his bench), each age's landmark, the square, Hilda's forge (`forge`: Fafnyr on her roof warming his belly) and Maren (`maren`), then the scene and the credits. After it: home, he sits on the bench by the fountain (`waits`) with his `bench` lines and the day's `argument` (a pair a day: his side, and Maren's at her shrine); staying, he is at his forge (`peace`) and comes down to his bench on festival days (`festival`), and Maren says `marenStay`. The fifth letter's row in the satchel says how it came out (`answered`, by the answer).",
-    "waits": [37, 32],
+    "waits": [32, 25],
     "ask": [
       "(Morvax turns Maren's letter over in his hands. It has gone soft at the folds.)",
       "Fifty years I counted Pixelheim's lamps from the mountain. Forty-one, last night. I counted twice.",

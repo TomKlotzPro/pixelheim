@@ -23,5 +23,5 @@ market-mayor-eve | --map town_hall --day 5 talk --lang en | said=Market day tomo
 market-mayor-eve-fr | --map town_hall --day 5 talk --lang fr | said=Demain, jour de marché.* speaker=mayor | town rooms story lang
 market-mayor | --map town_hall --day 6 talk --lang en | said=Market day! Out you go.* speaker=mayor | town rooms story
 # Lantern Night falls on a market day (day 27): the festival keeps Jory and
-# his ring toss, the visitors' stalls stand beside its tents.
-market-lantern | --map town --lantern fly --at 40,28 --keys w,e,e,e | open=ring_toss_screen market=stalls2,folk2 | town screen story
+# his ring toss, and the visitors pack up: its tents stand on their pitches.
+market-lantern | --map town --lantern fly --at 40,28 --keys w,e,e,e | open=ring_toss_screen market= | town screen story

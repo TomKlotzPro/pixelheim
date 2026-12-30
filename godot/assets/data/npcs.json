@@ -131,7 +131,7 @@
           "line": "I stepped off the road yesterday. One foot. With Old Greymaw gone, I thought I'd see what it's like. It's grass."
         }
       ],
-      "evening": {"mapId": "town", "x": 33, "y": 25, "face": "down", "lines": ["I'm not lost, the dog's lost. I'm where I always am: on the road."]},
+      "evening": {"mapId": "town", "x": 31, "y": 27, "face": "down", "lines": ["I'm not lost, the dog's lost. I'm where I always am: on the road."]},
       "wander": true,
       "lines": [
         "The merchant waters down his elixirs, I swear it. Buy the cheese instead.",
@@ -470,7 +470,7 @@
         "night": "Some brews only work at night. Shy ones. Keep your voice down."
       },
       "knows": {"quitters_staff": "That's Tansy's staff! \"The frogs are nicer\", she wrote. I was very nice, child. ...I was quite nice."},
-      "stall": {"x": 34, "y": 26, "project": "vexs_brewery"}
+      "stall": {"x": 33, "y": 21, "project": "vexs_brewery"}
     },
     {
       "id": "innkeeper",
@@ -777,8 +777,8 @@
     {
       "id": "kid_pip",
       "mapId": "town",
-      "x": 40,
-      "y": 31,
+      "x": 36,
+      "y": 32,
       "sprite": "child",
       "name": "Pip",
       "once": [
@@ -843,8 +843,8 @@
     {
       "id": "kid_nell",
       "mapId": "town",
-      "x": 33,
-      "y": 25,
+      "x": 40,
+      "y": 30,
       "sprite": "child_alt",
       "name": "Nell",
       "once": [

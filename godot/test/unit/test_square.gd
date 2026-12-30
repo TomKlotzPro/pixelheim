@@ -226,7 +226,8 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 	var laid: Dictionary = Hamlet.plan(map, town["kept"], dressing)
 	# None left out for the boards, the post and the tents (the tubs by the hall
 	# were, and nothing said so).
-	assert_eq(laid["pieces"].size(), dressing.size(), "age %d%s%s: every piece laid" % [age, ", market day" if market else "", ", a festival" if festival else ""])
+	var on: Array = laid["pieces"].map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+	assert_eq(dressing.filter(func(entry: Dictionary) -> bool: return entry["cell"] not in on), [], "age %d%s%s: every piece laid" % [age, ", market day" if market else "", ", a festival" if festival else ""])
 	if festival and not market:
 		assert_eq(laid["pieces"].filter(func(piece: Dictionary) -> bool: return ["long_table", "fire_bowl"].has(piece.get("art", ""))).size(), 2, "age %d: the festival's table and its fire" % age)
 	# Every visitor's stall stands, a festival's tents up or not: a keeper by
