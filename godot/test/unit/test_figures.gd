@@ -315,6 +315,9 @@ func test_a_still_is_the_first_of_their_breath() -> void:
 		specs.append(Figures.monster(id))
 	for sprite: String in FigureArt.table("folk/folk.json"):
 		specs.append(Figures.villager(sprite))
+	# The bounty board's named ones.
+	for entry in Hunts.all():
+		specs.append(Figures.fighter(Hunts.fighter(entry["id"])))
 	for spec in specs:
 		var met := Figures.frames(spec)
 		Figures._frames_cache.erase(Figures.look_of(spec))
