@@ -55,6 +55,10 @@ func test_every_stall_of_the_town_is_kept_by_day_and_sheeted_at_night() -> void:
 		for market: bool in [false, true]:
 			var kept := _there("town", age, 12.0, market).filter(func(npc: Dictionary) -> bool: return npc.has("keeps")).map(func(npc: Dictionary) -> String: return npc["keeps"])
 			for art: String in stands:
+				# The draper and the baker lend the visitors their pitches.
+				if market and art in ["stall_cloth", "stall_bread", "stall_empty"]:
+					assert_does_not_have(kept, art, "age %d: %s home on market day" % [age, art])
+					continue
 				assert_has(kept, art, "age %d%s: %s kept at noon" % [age, ", market day" if market else "", art])
 	var still := WorldArt.sprite("things", "stall_fish")
 	still.set_meta(Crowd.STALLS, "stall_fish")

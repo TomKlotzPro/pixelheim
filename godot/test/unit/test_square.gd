@@ -324,3 +324,86 @@ static func _faces(at: Vector2i, face: String, other: Vector2i) -> bool:
 		"up":
 			return to.y < 0
 	return to.y > 0
+
+
+## The square read from above in a second (Tom, 2026-12-30: « les lanternes et
+## les panneaux au milieu du village tout est trop collé »): at every age, on
+## a plain day, market day and a festival, the fountain has the paving three
+## cells round it to itself, one free cell runs round each thing but a stall's
+## neighbours, and no picture is drawn over another.
+const FOUNTAIN := Rect2i(39, 23, 3, 3)
+const RING := 3.0
+const OUT_ON := Rect2i(31, 20, 21, 13)
+## Two pictures' edges may meet by this many pixels.
+const TOUCH := 3
+
+
+func test_each_thing_on_the_square_has_room_round_it() -> void:
+	for age in Town.MAX_TIER + 1:
+		for kind: String in KINDS if age > 0 else ["ordinary"]:
+			var things := _set_out(age, kind == "market", kind == "festival")
+			var wrong := {}
+			for i in things.size():
+				var one: Dictionary = things[i]
+				if not FOUNTAIN.has_point(one["cells"][0]) and one["cells"].any(func(cell: Vector2i) -> bool: return Vector2(cell).distance_to(Vector2(cell.clamp(FOUNTAIN.position, FOUNTAIN.end - Vector2i.ONE))) <= RING):
+					wrong["%s on the fountain's ring" % one["said"]] = true
+				for other: Dictionary in things.slice(i + 1):
+					# The box before its own house, and the fence round the dry basin.
+					if (one["art"].begins_with("post_") and other["art"].begins_with("post_")) or (FOUNTAIN.has_point(one["cells"][0]) and FOUNTAIN.has_point(other["cells"][0])):
+						continue
+					if not (_sold_at(one) and _sold_at(other)) and one["cells"].any(func(cell: Vector2i) -> bool: return other["cells"].any(func(at: Vector2i) -> bool: return _near(cell, at))):
+						wrong["%s against %s" % [one["said"], other["said"]]] = true
+					var over := _over(one, other)
+					if over > TOUCH:
+						wrong["%s over %s, %d px" % [one["said"], other["said"], over]] = true
+			assert_gt(things.size(), 6, "age %d, %s day: something to look at" % [age, kind])
+			assert_eq(wrong.keys(), [], "age %d, %s day" % [age, kind])
+
+
+## What stands on the square, each with its `cells` and where its picture's
+## top left is drawn (`at`): the map's own, the yards', the boards, the post,
+## the day's tents, and the ending's lanterns and bench.
+func _set_out(age: int, market: bool, festival: bool) -> Array[Dictionary]:
+	var town: Dictionary = TownYards._town(age)
+	var map: MapData = town["map"]
+	var out: Array[Dictionary] = []
+	var add := func(art: String, cells: Array, off := Vector2.ZERO, foot := MapView.TILE) -> void:
+		var family := "tents" if art.begins_with("fair_") else "things"
+		var at := Vector2(cells[0] * MapView.TILE) + Vector2(HamletArt.cells_wide(art) * MapView.TILE / 2.0, foot) + off - WorldArt.foot(family, art)
+		out.append({"art": art, "said": "%s at %s" % [art, cells[0]], "cells": cells, "at": Vector2i(at.round()), "picture": WorldArt.texture(family, art).get_image()})
+	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
+		if OUT_ON.has_point(prop["cell"]):
+			assert_true(WorldArt.has("things", prop["art"]), "drawn: %s %s" % [prop["kind"], prop["art"]])
+			var great: bool = prop["cell"] in Yards.SQUARE_LAMPS and age >= Yards.SQUARE_LAMPS_AGE
+			add.call("lamp_double" if great else prop["art"], [prop["cell"]] + prop["covers"].filter(func(cell: Vector2i) -> bool: return cell != prop["cell"]), Vector2.ZERO, (prop["foot"] as Rect2).end.y)
+	for piece: Dictionary in Hamlet.plan(map, town["kept"], Yards.plan(map, age, market, TownYards.wishes_through(age), festival))["pieces"]:
+		if OUT_ON.has_point(piece["cell"]) and piece["kind"] == "stand" and WorldArt.has("things", piece["art"]):
+			add.call(piece["art"], piece["cells"])
+	add.call("board_projects", [Town.project_board()], Vector2(CampsLayer.STEPS["board_projects"], 0))
+	add.call("board_wanted", [Town.bounty_board()], Vector2(CampsLayer.STEPS["board_wanted"], 0))
+	add.call("post_box", [Post.box_cell()], Vector2(CampsLayer.STEPS["post_box"], 0))
+	add.call("post_house", Post.house_cells())
+	for stall: Dictionary in Town.festival("stalls") if festival else []:
+		add.call(stall["art"], _tent(stall))
+	if age > 0:
+		for i in Town.lanterns().size():
+			add.call("lantern_%d" % (i + 1), [Town.lanterns()[i]], LampArt.FIVE_FOOT, MapView.TILE / 2.0)
+		add.call("bench_wide", [Homecoming.bench(), Homecoming.bench() + Vector2i.RIGHT])
+	return out
+
+
+static func _sold_at(thing: Dictionary) -> bool:
+	return thing["art"].begins_with("stall_") or thing["art"] == "handcart"
+
+
+## How many pixels `one` and `other` both paint.
+static func _over(one: Dictionary, other: Dictionary) -> int:
+	var a: Image = one["picture"]
+	var b: Image = other["picture"]
+	var both := Rect2i(one["at"], a.get_size()).intersection(Rect2i(other["at"], b.get_size()))
+	var out := 0
+	for y in range(both.position.y, both.end.y):
+		for x in range(both.position.x, both.end.x):
+			if a.get_pixelv(Vector2i(x, y) - one["at"]).a > 0.25 and b.get_pixelv(Vector2i(x, y) - other["at"]).a > 0.25:
+				out += 1
+	return out

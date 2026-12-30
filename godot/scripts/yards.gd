@@ -232,7 +232,7 @@ const WISHES := [
 ## the fountain's west side. One takes the place of what stood on its cell: the
 ## smith's anvil, put to bed.
 const RULINGS := [
-	{"art": "goose_sign", "cell": Vector2i(46, 29), "paved": true, "ruling": "court:goose:ban"},
+	{"art": "goose_sign", "cell": Vector2i(42, 35), "paved": true, "ruling": "court:goose:ban"},
 	{"art": "goose_guard", "cell": Vector2i(12, 26), "paved": true, "ruling": "court:goose:guard"},
 	{"art": "bard_stool", "cell": Vector2i(46, 29), "paved": true, "ruling": "court:song:noon"},
 	{"art": "lute_bed", "cell": Vector2i(50, 13), "ruling": "court:song:lullaby"},
@@ -244,7 +244,7 @@ const RULINGS := [
 	{"art": "gifts", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:none"},
 	{"art": "cheese_tax", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:cheese"},
 	{"art": "wardrobe", "cell": Vector2i(13, 5), "paved": true, "ruling": "court:wardrobe:stays"},
-	{"art": "wardrobe_home", "cell": Vector2i(46, 29), "paved": true, "ruling": "court:wardrobe:home"},
+	{"art": "wardrobe_home", "cell": Vector2i(55, 27), "paved": true, "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
 	{"art": "cat_cushion", "cell": Vector2i(35, 10), "ruling": "court:cushion:cat"},
 	{"art": "anvil_bed", "cell": Vector2i(62, 16), "ruling": "court:anvil:mattress"},
