@@ -82,7 +82,6 @@ const TALL_RED := Vector2i(102, 29)
 const COUNTING := Vector2i(89, 9)
 const BATHS := Vector2i(103, 9)
 const TALL_BLUE := Vector2i(88, 38)
-const TALL_GREEN := Vector2i(102, 38)
 
 ## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
 ## things, `grows` one of what grows), with the age it comes at. Each door
@@ -163,14 +162,13 @@ const PIECES := [
 	{"art": "neighbour_planks", "cell": Vector2i(83, 23), "by": GUILDHALL, "age": 3},
 	{"lamp": true, "cell": Vector2i(94, 12), "by": GUILDHALL, "age": 3},
 	{"art": "neighbour_bills", "cell": Vector2i(108, 19), "by": PLAYHOUSE, "age": 3},
-	{"art": "neighbour_cloud", "cell": Vector2i(107, 26), "by": PLAYHOUSE, "age": 3},
+	{"art": "neighbour_cloud", "cell": Vector2i(107, 25), "by": PLAYHOUSE, "age": 3},
 	{"art": "neighbour_flour", "cell": Vector2i(84, 30), "shift": Vector2i(-6, 0), "by": BAKERY, "age": 3},
 	{"lamp": true, "cell": Vector2i(98, 32), "by": TALL_RED, "age": 3},
 	{"art": "neighbour_strongbox", "cell": Vector2i(84, 12), "by": COUNTING, "age": 4},
 	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
-	{"art": "washing_2", "line": 3, "cell": Vector2i(107, 34), "by": TALL_GREEN, "age": 4},
 ]
 ## What a festival sets out on the square, but on a market day, when the
 ## visitors' stalls have the room: the table everybody brought something to,
