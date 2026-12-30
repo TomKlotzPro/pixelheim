@@ -124,6 +124,13 @@ static func sheet(whole: Texture2D) -> Image:
 	return _sheets[whole]
 
 
+## A sheet made here of `image`: its pixels are known, with nothing to fetch.
+static func made(image: Image) -> ImageTexture:
+	var whole := ImageTexture.create_from_image(image)
+	_sheets[whole] = image
+	return whole
+
+
 ## The idle pose facing the way `anim` faces (a walk's frames bob and lean;
 ## its rest doesn't), or `anim` itself when it faces no way.
 static func rest_pose(frames: SpriteFrames, anim: String) -> String:

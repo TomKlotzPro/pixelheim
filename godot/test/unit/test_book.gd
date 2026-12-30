@@ -51,17 +51,15 @@ func test_a_long_line_of_keys_keeps_off_the_quill_and_the_letter() -> void:
 	await get_tree().process_frame
 
 
-func test_the_pages_a_key_opens_are_read_ahead_one_picture_a_frame() -> void:
-	var pages := BookAhead.pages("mage")
-	for layer: String in ["spread", "shared/card", "pack/beam", "tree/mage/owner"]:
-		assert_has(pages, layer)
+func test_what_a_key_opens_is_made_ready_one_thing_a_frame() -> void:
 	Book._kept.clear()
 	var ahead := BookAhead.new()
 	add_child(ahead)
+	var things := ahead._left.size()
 	ahead._process(0.0)
 	assert_eq(Book._kept.size(), 1)
-	for i in pages.size():
+	for i in things:
 		ahead._process(0.0)
 	assert_true(ahead.is_queued_for_deletion(), "gone once it is done")
-	for layer in BookAhead.pages(GameState.hero.role_id):
-		assert_true(Book.kept(layer), layer)
+	for layer: String in ["spread", "shared/card", "pack/beam", "tree/%s/owner" % GameState.hero.role_id]:
+		assert_true(Book._kept.has(layer), layer)

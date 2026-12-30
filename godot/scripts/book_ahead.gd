@@ -1,40 +1,35 @@
 class_name BookAhead
 extends Node
 ## areas: screen
-## The pictures of the pages a key opens read before the first of them is
-## opened, one a frame from the title on, and kept (Book.texture): read as the
-## page opened, some fifty at a time, they were more than half of its first
-## frame, 20 to 60 ms in a browser. World adds it, and it goes once it is done.
+## What the pages a key opens are drawn with, made ready before the first of
+## them is opened, one thing a frame from the title on, and kept
+## (Book.texture, Figures.still): made as the page opened, some fifty at a
+## time, it was more than half of its first frame, 20 to 90 ms in a browser.
+## World adds it, and it goes once it is done.
 
-## Where they are, the pages opened soonest first; the hero's own tree after.
-const FOLDERS: Array[String] = ["", "shared/", "pack/", "journal/", "letters/", "ledger/", "shop/", "codex/"]
-
-var _left: PackedStringArray
-
-
-static func pages(role_id: String) -> PackedStringArray:
-	var out: PackedStringArray
-	for folder: String in FOLDERS + ["tree/%s/" % role_id]:
-		for file in ResourceLoader.list_directory(Book.DIR + folder):
-			if file.ends_with(".png"):
-				out.append(folder + file.get_basename())
-	out.reverse()
-	return out
+## The last of it first.
+var _left: Array[Callable] = []
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_left = pages(GameState.hero.role_id)
+	for folder: String in ["", "shared/", "pack/", "journal/", "tree/%s/" % GameState.hero.role_id, "letters/", "ledger/", "shop/", "codex/"]:
+		for file in ResourceLoader.list_directory(Book.DIR + folder):
+			if file.ends_with(".png"):
+				_left.append(Book.texture.bind(folder + file.get_basename()))
+	# Whom the codex and the great map show, and whom the council table does.
+	for kind: String in Bestiary.monster_ids():
+		for lit: bool in [false, true]:
+			_left.append(Figures.still.bind(Figures.monster(kind), lit))
+	for hire: Dictionary in Town.guard()["hires"]:
+		_left.append(Figures.still.bind(Figures.villager(CouncilScreen.sprite_of(hire))))
+	_left.reverse()
 
 
 func _process(_delta: float) -> void:
 	if ShaderWarm.warming:
 		return
-	# On to the next one no page has shown yet.
-	while not _left.is_empty():
-		var layer := _left[-1]
-		_left.resize(_left.size() - 1)
-		if not Book.kept(layer):
-			Book.texture(layer)
-			return
-	queue_free()
+	if _left.is_empty():
+		queue_free()
+		return
+	_left.pop_back().call()

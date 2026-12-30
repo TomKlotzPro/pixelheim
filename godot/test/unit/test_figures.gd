@@ -316,7 +316,15 @@ func test_a_still_is_the_first_of_their_breath() -> void:
 	for sprite: String in FigureArt.table("folk/folk.json"):
 		specs.append(Figures.villager(sprite))
 	for spec in specs:
-		var met := Figures.frames(spec).get_frame_texture("idle_down", 0) as AtlasTexture
+		var met := Figures.frames(spec)
 		Figures._frames_cache.erase(Figures.look_of(spec))
-		var still := Figures.still(spec).get_frame_texture("idle_down", 0) as AtlasTexture
-		assert_eq([still.atlas, still.region], [met.atlas, met.region], spec["sheet"])
+		assert_true(_same(Figures.still(spec), met), spec["sheet"])
+		var shines := FigureArt.lit(spec)
+		if shines == null or not shines.has_animation("idle_down"):
+			assert_false(Figures.still(spec, true).has_animation("idle_down"), "%s: nothing shines" % spec["sheet"])
+		else:
+			assert_true(_same(Figures.still(spec, true), shines), "%s: what shines" % spec["sheet"])
+
+
+func _same(still: SpriteFrames, met: SpriteFrames) -> bool:
+	return still.get_frame_texture("idle_down", 0).get_image().get_data() == met.get_frame_texture("idle_down", 0).get_image().get_data()

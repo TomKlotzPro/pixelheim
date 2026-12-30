@@ -39,10 +39,10 @@ func _card(row: Dictionary) -> Dictionary:
 	var hire := Guard.one(String(row.get("hire", "")))
 	if hire.is_empty():
 		return super(row)
-	return super(row).merged({"words": hire["words"], "line": hire["post"], "face": _face(_sprite(hire))}, true)
+	return super(row).merged({"words": hire["words"], "line": hire["post"], "face": _face(sprite_of(hire))}, true)
 
 
-static func _sprite(hire: Dictionary) -> String:
+static func sprite_of(hire: Dictionary) -> String:
 	var who := Npcs.by_id(String(hire["who"][0]), [])
 	return String((who.get("hired", {"as": who})["as"] as Dictionary)["sprite"])
 
@@ -85,7 +85,7 @@ func _rows() -> Array[Dictionary]:
 		var serves := GameState.has_seen(Guard.key(id))
 		var blocker := Guard.blocker(hire, GameState)
 		out.append({
-			"hire": id, "icon": _head(_sprite(hire)), "label": hire["name"], "note": Text.t("SERVING") if serves else "", "done": serves, "cost": {"gold": hire["cost"]},
+			"hire": id, "icon": _head(sprite_of(hire)), "label": hire["name"], "note": Text.t("SERVING") if serves else "", "done": serves, "cost": {"gold": hire["cost"]},
 			"enabled": blocker == "", "why": blocker,
 			"action": func() -> String:
 				var line := Guard.sign_on(id, GameState)

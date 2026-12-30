@@ -70,10 +70,6 @@ static func texture(layer: String) -> Texture2D:
 	return _kept[layer]
 
 
-static func kept(layer: String) -> bool:
-	return _kept.has(layer)
-
-
 ## A mark, on the canvas: the middle of its art pixel.
 static func at(mark: Array) -> Vector2:
 	return (Vector2(mark[0], mark[1]) + Vector2.ONE / 2.0) * PX

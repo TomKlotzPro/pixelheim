@@ -213,21 +213,27 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 static var _stills := {}
 
 
-## `spec` for its picture on a page: its frames once somebody has met it, else
-## how it stands and no more. A sheet cut whole is some 9 ms in a browser, and
-## the codex opens on thirty.
-static func still(spec: Dictionary) -> SpriteFrames:
-	var key := look_of(spec)
-	if _frames_cache.has(key):
-		return _frames_cache[key]
+## `spec` for its picture on a page, or what shines of it (`lit`; no animation
+## in it where nothing does): its frames once somebody has met it, else how it
+## stands and no more, on a picture of its own. A sheet cut whole is some 9 ms
+## in a browser and stays in memory, and the codex opens on thirty.
+static func still(spec: Dictionary, lit := false) -> SpriteFrames:
+	if not lit and _frames_cache.has(look_of(spec)):
+		return _frames_cache[look_of(spec)]
+	var key := [look_of(spec), lit]
 	if not _stills.has(key):
-		var cell := AtlasTexture.new()
-		cell.atlas = FigureArt.texture(spec)
-		cell.region = Rect2(Vector2.ZERO, FigureArt.cell(spec))
 		var out := SpriteFrames.new()
 		out.remove_animation("default")
-		out.add_animation("idle_down")
-		out.add_frame("idle_down", cell)
+		var shines := FigureArt.FOLDER + String(spec["sheet"]) + "_lit.png"
+		if not lit or ResourceLoader.exists(shines):
+			var sheet: Texture2D = load(shines) if lit else FigureArt.texture(spec)
+			var stands := sheet.get_image().get_region(Rect2i(Vector2i.ZERO, FigureArt.cell(spec)))
+			if not stands.is_invisible():
+				var cell := AtlasTexture.new()
+				cell.atlas = Ink.made(stands)
+				cell.region = Rect2(Vector2.ZERO, stands.get_size())
+				out.add_animation("idle_down")
+				out.add_frame("idle_down", cell)
 		_stills[key] = out
 	return _stills[key]
 
