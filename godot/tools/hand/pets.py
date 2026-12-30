@@ -1,0 +1,41 @@
+"""The hero's animals, each in five ages and a few coats: `python pets.py [dog cat ...]` draws them (all, or only those named) into
+`assets/world/pets/<kind>_<age>_<coat>.png`, and writes every one's measures in pets.json.
+
+A kind is a module `pet_<kind>.py`: CELLS, the side of its cell at each age (32, 48, 72 or 96); COATS, the names of its coats
+(the ids of pets.json's `coats`); STRIDES, the ground a frame of its walk covers at each age, in pixels; and
+draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
+import glob
+import importlib
+import os
+import sys
+from beasts import table
+from kit import *
+
+HERE = os.path.join(WORLD, 'pets')
+AGES = 5
+ACTS = (('idle', 4, 4, True), ('walk', 6, 10, True), ('sit', 4, 3, True), ('sleep', 2, 1.5, True), ('windup', 2, 6, True), ('attack', 3, 12, False),
+        ('fallen', 1, 1, True), ('joy', 4, 9, False))
+GROUND = {32: 28, 48: 40, 72: 62, 96: 84}
+
+
+def draw(names=()):
+    os.makedirs(HERE, exist_ok=True)
+    facts = {}
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pet_*.py'))):
+        kind = os.path.basename(path)[4:-3]
+        of = importlib.import_module('pet_' + kind)
+        for age in range(AGES):
+            n = of.CELLS[age]
+            for coat in of.COATS:
+                name = '%s_%d_%s' % (kind, age, coat)
+                file = os.path.join(HERE, name)
+                if not names or kind in names:
+                    grid(file, [[of.draw(row, act, i, age, coat) for act, frames, _, _ in ACTS for i in range(frames)] for row in (0, 1)])
+                box = Image.open(file + '.png').crop((0, 0, n, n)).getchannel('A').getbbox()
+                facts[name] = {'cell': [n, n], 'foot': [n // 2, GROUND[n]], 'rows': ['towards', 'away'], 'columns': table(ACTS),
+                               'body': [box[0], box[1], box[2] - box[0], box[3] - box[1]], 'lit': os.path.exists(file + '_lit.png'), 'stride': of.STRIDES[age]}
+    write(os.path.join(HERE, 'pets.json'), facts)
+
+
+if __name__ == '__main__':
+    draw(sys.argv[1:])

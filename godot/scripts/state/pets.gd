@@ -1,0 +1,84 @@
+class_name Pets
+## areas: combat town save
+## The hero's animals (assets/data/pets.json): bought little, their coat
+## chosen and their name given then. One walks beside the hero and learns from
+## every fight as they do; those who stay home learn half as fast. Every five
+## levels one grows into the next of its five ages. Pure rules over the
+## save's `settlement.pets`: {own: {kind: {name, coat, xp}}, with: kind}.
+
+const AGES := 5
+
+
+static func data() -> Dictionary:
+	return Text.doc("pets")
+
+
+static func kind(id: String) -> Dictionary:
+	return Catalog.one(data()["kinds"], id)
+
+
+static func owns(town: SettlementState, id: String) -> bool:
+	return town.pets.get("own", {}).has(id)
+
+
+## The kinds the shop has for them: come with the village's age, and not
+## theirs already.
+static func on_sale(town: SettlementState) -> Array:
+	return data()["kinds"].filter(func(row: Dictionary) -> bool: return int(row["tier"]) <= town.town_tier and not owns(town, row["id"]))
+
+
+## One of theirs from now on, and beside them at once.
+static func adopt(town: SettlementState, id: String, called: String, coat: String) -> void:
+	var own: Dictionary = town.pets.get_or_add("own", {})
+	own[id] = {"name": called, "coat": coat, "xp": 0}
+	take(town, id)
+
+
+## Who walks beside the hero, "" for nobody.
+static func beside(town: SettlementState) -> String:
+	return town.pets.get("with", "")
+
+
+## `id` beside the hero, the one who was goes home; "" sends them all home.
+static func take(town: SettlementState, id: String) -> void:
+	town.pets["with"] = id
+
+
+## What is kept of one of theirs: {name, coat, xp}.
+static func kept(town: SettlementState, id: String) -> Dictionary:
+	return town.pets["own"][id]
+
+
+## Their level, by the hero's own ladder.
+static func level(town: SettlementState, id: String) -> int:
+	return level_at(int(kept(town, id)["xp"]))
+
+
+static func level_at(xp: int) -> int:
+	var at := 1
+	while xp >= HeroState.xp_to_next_for(at):
+		xp -= HeroState.xp_to_next_for(at)
+		at += 1
+	return at
+
+
+## Which of its five ages one is at, 0 to 4.
+static func age(town: SettlementState, id: String) -> int:
+	return mini(level(town, id) / int(data()["every"]), AGES - 1)
+
+
+## The XP the hero earned, learnt from: whole by the one beside them, a share
+## by the others. Those who grew into their next age, by kind.
+static func earn(town: SettlementState, xp: int) -> Array[String]:
+	var grown: Array[String] = []
+	for id: String in town.pets.get("own", {}):
+		var was := age(town, id)
+		kept(town, id)["xp"] += xp if id == beside(town) else int(xp * float(data()["home"]))
+		if age(town, id) > was:
+			grown.append(id)
+	return grown
+
+
+## The sheet of `id` at `of_age` in `coat`, as Figures draws it.
+static func sheet(id: String, of_age: int, coat: String) -> Dictionary:
+	return {"sheet": "pets/%s_%d_%s" % [id, of_age, coat], "family": "ours"}
