@@ -282,12 +282,9 @@ func _in_family(box: Dictionary, called: String) -> Dictionary:
 ## Frame `index` of a layer whose frames lie side by side, stamped on `mark`.
 func _frame(layer: String, index: int, mark: Array) -> TextureRect:
 	var strip: Array = Book.doc()["strips"][layer + ".png"]
-	var cut := AtlasTexture.new()
-	cut.atlas = Book.texture(layer)
-	cut.region = Rect2(strip[0] * index, 0, strip[0], strip[1])
 	var piece := Book.stamp(layer, mark)
-	piece.texture = cut
-	piece.size = cut.region.size * Book.PX
+	piece.texture = Ink.part(Book.texture(layer), Rect2(strip[0] * index, 0, strip[0], strip[1]))
+	piece.size = piece.texture.get_size() * Book.PX
 	return piece
 
 
@@ -340,13 +337,10 @@ func _little(kind: String) -> TextureRect:
 	var drawn := Ink.used(frame)
 	var pane := Vector2i(marks["stamps"]["pane"][0], marks["stamps"]["pane"][1])
 	var size := drawn.size.min(pane)
-	var art := AtlasTexture.new()
-	art.atlas = frame.atlas
 	var shining := Figures.still(spec, true)
 	var has_eyes := shining.has_animation(idle)
 	var face := Vector2i(Ink.head(shining if has_eyes else frames, idle).get_center() + frame.get_size() / 2.0)
-	art.region = Rect2(frame.region.position + Vector2((face - size / 2).clamp(drawn.position, drawn.end - size)), size)
-	return Book.drawn(art, Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
+	return Book.drawn(Ink.part(frame, Rect2i((face - size / 2).clamp(drawn.position, drawn.end - size), size)), Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
 
 
 static func _pencil(line: Color, stroke: Color, paper: Color) -> ShaderMaterial:
@@ -439,10 +433,7 @@ func _portrait() -> void:
 	# so that the upper may rise a pixel: it breathes.
 	var waist := roundi(art.get_height() * WAIST)
 	for half: Rect2 in [Rect2(0, waist - 1, art.get_width(), art.get_height() - waist + 1), Rect2(0, 0, art.get_width(), waist)]:
-		var cut := AtlasTexture.new()
-		cut.atlas = art
-		cut.region = half
-		drawing.add_child(Book.drawn(cut, corner + half.position))
+		drawing.add_child(Book.drawn(Ink.part(art, half), corner + half.position))
 	beast.add_child(_frame("codex/runner", 0, marks["runner"]["alone" if alone else "at"]))
 	beast.get_child(-1).name = "runner"
 	var foot := _note()
@@ -509,10 +500,7 @@ func _note() -> float:
 	var slip: Array = marks["note"]["slip"]
 	var tall := minf(roundi(mark["at"][1] - slip[1] + (rows - 1) * step_of(mark, mark["size"]) / Book.PX + 5.5), slip[3])
 	var paper := Book.piece("codex/slip")
-	var cut := AtlasTexture.new()
-	cut.atlas = paper.texture
-	cut.region = Rect2(0, 0, paper.texture.get_width(), tall)
-	paper.texture = cut
+	paper.texture = Ink.part(paper.texture, Rect2(0, 0, paper.texture.get_width(), tall))
 	paper.size.y = tall * Book.PX
 	note.add_child(paper)
 	note.add_child(Book.stamp("codex/slip_foot", [slip[0], slip[1] + tall]))

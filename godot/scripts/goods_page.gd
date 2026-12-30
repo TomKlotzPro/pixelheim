@@ -111,13 +111,7 @@ func art(layer: String, frame := -1) -> Texture2D:
 	if not _art_kept.has(key):
 		var strip: Array = (paper.get("strips", {}) as Dictionary).get(layer + ".png", [])
 		var whole := Book.texture(layer)
-		if strip.is_empty():
-			_art_kept[key] = whole
-		else:
-			var cut := AtlasTexture.new()
-			cut.atlas = whole
-			cut.region = Rect2(int(strip[0]) * posmod(frame, int(strip[2])), 0, strip[0], strip[1])
-			_art_kept[key] = cut
+		_art_kept[key] = whole if strip.is_empty() else Ink.part(whole, Rect2(int(strip[0]) * posmod(frame, int(strip[2])), 0, strip[0], strip[1]))
 	return _art_kept[key]
 
 
@@ -720,9 +714,7 @@ func pull(out := 1.0) -> void:
 func _thread(on: Control, layer: String, cut: Vector2, out: float, way: Vector2) -> void:
 	var line := piece(layer)
 	var rest := art(layer).get_size() - cut
-	var shown := AtlasTexture.new()
-	shown.atlas = art(layer)
-	shown.region = Rect2(cut, Vector2(rest.x if way.x == 0.0 else roundf(rest.x * out), rest.y if way.y == 0.0 else roundf(rest.y * out)))
+	var shown := Ink.part(art(layer), Rect2(cut, Vector2(rest.x if way.x == 0.0 else roundf(rest.x * out), rest.y if way.y == 0.0 else roundf(rest.y * out))))
 	line.position += cut * Book.PX
 	line.texture = shown
 	line.size = shown.region.size * Book.PX

@@ -47,10 +47,7 @@ func picture(layer: String, frame := 0) -> Texture2D:
 	var strip: Array = _doc["strips"].get(layer + ".png", [])
 	if strip.is_empty():
 		return Book.texture(layer)
-	var cut := AtlasTexture.new()
-	cut.atlas = Book.texture(layer)
-	cut.region = Rect2(strip[0] * (frame % int(strip[2])), 0, strip[0], strip[1])
-	return cut
+	return Ink.part(Book.texture(layer), Rect2(strip[0] * (frame % int(strip[2])), 0, strip[0], strip[1]))
 
 
 ## `layer` stretched to `wide` by `tall` (its own where 0), its mark on `at`.

@@ -42,6 +42,12 @@ static func played() -> float:
 	return (Engine.get_physics_frames() - origin - held) / float(Engine.physics_ticks_per_second)
 
 
+## The seconds of play since `at`; a clock begun again since is long ago.
+static func since(at: float) -> float:
+	var past := played() - at
+	return past if past >= 0.0 else INF
+
+
 ## The same as `seconds` in whole milliseconds.
 static func msec() -> int:
 	return (Engine.get_physics_frames() - origin) * 1000 / Engine.physics_ticks_per_second

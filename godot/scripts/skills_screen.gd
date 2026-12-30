@@ -470,10 +470,7 @@ func _keycap(mark: Array, number: int) -> void:
 
 ## A digit of the book's (digits.png: 1 to 9, then 0), its corner at `corner`.
 func _digit(number: int, corner: Vector2) -> TextureRect:
-	var digit := AtlasTexture.new()
-	digit.atlas = Book.texture("digits")
-	digit.region = Rect2(posmod(number - 1, 10) * 4, 0, 3, 5)
-	return Book.drawn(digit, corner)
+	return Book.cut("digits", Rect2(posmod(number - 1, 10) * 4, 0, 3, 5), corner)
 
 
 ## An icon as it is before the ink: its outline and its darks, in pencil. Kept

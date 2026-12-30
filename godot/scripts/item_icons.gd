@@ -36,11 +36,8 @@ static func _drawn(group: String, name: String) -> Texture2D:
 	if cell.is_empty():
 		return null
 	var side := LARGE if group == "large" else 16
-	var icon := AtlasTexture.new()
-	icon.atlas = load(OURS + ("large.png" if group == "large" else "small.png"))
-	icon.region = Rect2(cell[0] * side, cell[1] * side, side, side)
-	_cache[key] = icon
-	return icon
+	_cache[key] = Ink.part(load(OURS + ("large.png" if group == "large" else "small.png")), Rect2(cell[0] * side, cell[1] * side, side, side))
+	return _cache[key]
 
 
 ## An item's icon, 16x16.
@@ -166,10 +163,7 @@ static func effect(name: String, loop := true) -> SpriteFrames:
 	frames.set_animation_loop("default", loop)
 	var at: Array = said["cell"]
 	for i in int(said["frames"]):
-		var cell := AtlasTexture.new()
-		cell.atlas = load(SPELLS + ".png")
-		cell.region = Rect2(at[0] + i * at[2], at[1], at[2], at[3])
-		frames.add_frame("default", cell)
+		frames.add_frame("default", Ink.part(load(SPELLS + ".png"), Rect2(at[0] + i * at[2], at[1], at[2], at[3])))
 	_cache[key] = frames
 	return frames
 

@@ -121,11 +121,7 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 static func own_picture(named_id: String) -> Texture2D:
 	var frames := Figures.still(Figures.fighter(Hunts.fighter(named_id)))
 	var cell := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
-	var picture := AtlasTexture.new()
-	picture.atlas = cell.atlas
-	var ink := Rect2(Ink.used(cell))
-	picture.region = Rect2(cell.region.position + ink.position, ink.size)
-	return picture
+	return Ink.part(cell, Rect2(Ink.used(cell)))
 
 
 ## The beast on `row`'s poster: a grudge's or a legend's kind, a named one

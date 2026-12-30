@@ -152,9 +152,7 @@ static func lettering() -> Control:
 ## One of name.png's four pictures, the painting's pixels (TitlePicture.PX).
 static func _drawn(row: int) -> TextureRect:
 	var sheet := preload("res://assets/title/name.png")
-	var cut := AtlasTexture.new()
-	cut.atlas = sheet
-	cut.region = Rect2(0, row * sheet.get_height() / 4.0, sheet.get_width(), sheet.get_height() / 4.0)
+	var cut := Ink.part(sheet, Rect2(0, row * sheet.get_height() / 4.0, sheet.get_width(), sheet.get_height() / 4.0))
 	var drawn := TextureRect.new()
 	drawn.texture = cut
 	drawn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

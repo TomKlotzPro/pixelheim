@@ -69,10 +69,7 @@ func say_keys(line: String) -> void:
 	var ends := LETTER.position.x * Book.PX - 3.0
 	var long := footer.size.x > ends - KEYS
 	if long and not has_node(^"desk/bare"):
-		var plank := AtlasTexture.new()
-		plank.atlas = Book.texture("spread")
-		plank.region = Rect2(LETTER.position - Vector2(70, 0), LETTER.size)
-		var bare := Book.drawn(plank, LETTER.position)
+		var bare := Book.cut("spread", Rect2(LETTER.position - Vector2(70, 0), LETTER.size), LETTER.position)
 		bare.name = "bare"
 		get_node(^"desk").add_child(bare)
 	if has_node(^"desk/bare"):
@@ -90,10 +87,7 @@ func _rise() -> void:
 	bare.size = COVERS.size * Book.PX
 	bare.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	desk.add_child(bare)
-	var cut := AtlasTexture.new()
-	cut.atlas = desk.texture
-	cut.region = COVERS
-	var pages := Book.drawn(cut, COVERS.position)
+	var pages := Book.drawn(Ink.part(desk.texture, COVERS), COVERS.position)
 	book.add_child(pages)
 	book.modulate.a = 0.0
 	book.position.y = RISES

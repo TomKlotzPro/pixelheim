@@ -28,6 +28,7 @@ func _open() -> void:
 	sheet("view")
 	sheet("purse")
 	_tells(marks[_words_at()])
+	marks["news"] = marks.get(_words_at() + "_news", marks["news"])
 	_lay()
 	sheet("news")
 	_refresh()

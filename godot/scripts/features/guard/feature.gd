@@ -36,7 +36,7 @@ func every_second(world: World) -> void:
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _table(world, cell):
 		return null
-	var stands := RoomArt.placed(world.map.id + world.map.variant, "table_council")
+	var stands := RoomArt.in_hall(world, "table_council")
 	return Rect2(stands.position * MapView.TILE, stands.size * MapView.TILE)
 
 
@@ -59,7 +59,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 ## Whether `cell` is the castle's council table, and theirs to sit at.
 static func _table(world: World, cell: Vector2i) -> bool:
-	return world.map.id == RoomArt.HOME and GameState.has_seen(Crowning.CROWNED) and RoomArt.placed(world.map.id + world.map.variant, "table_council").has_point(cell)
+	return GameState.has_seen(Crowning.CROWNED) and RoomArt.in_hall(world, "table_council").has_point(cell)
 
 
 # --- The report's fields, by name ---------------------------------------------
