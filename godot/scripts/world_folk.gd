@@ -196,9 +196,9 @@ func respawn() -> void:
 	spawn_for(world.map)
 
 
-## How far E reaches somebody: a cell and a half along, half a cell aside, the
-## furthest a hero in the cell beside theirs may stand.
-const REACH := 25.5
+## How far E reaches somebody: a cell and three quarters, where two figures
+## stand arm to arm.
+const REACH := 28.0
 
 
 ## The villager beside the hero (Npcs.beside), with who: the one standing

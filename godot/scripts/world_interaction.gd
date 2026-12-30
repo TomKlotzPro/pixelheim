@@ -107,8 +107,11 @@ func water_beside() -> Dictionary:
 			if _gives_water(world.player_cell + side):
 				water = {"cell": world.player_cell + side, "ruin": -1}
 				break
-	if not water.is_empty() and water["cell"] != facing_cell() and not world.folk.beside().is_empty():
-		return {}
+	if not water.is_empty() and water["cell"] != facing_cell():
+		var by: Dictionary = world.folk.beside()
+		# In a cell beside theirs: one a step off leaves them the water.
+		if not by.is_empty() and Vector2(by["cell"] - world.player_cell).length() < 1.5:
+			return {}
 	return water
 
 
@@ -162,9 +165,13 @@ func well_cells() -> Rect2i:
 
 ## The hero stepped onto `cell`: ground treasure there is picked up, a
 ## patch is gathered, and a gate the story keeps shut says what opens it.
+## What lies just behind them their own figure hides, so it is walked on too:
+## a newcomer stood, to the eye, on the reed the arrow marked, and nothing came.
 func step_on(cell: Vector2i) -> void:
 	things.collect_ground_treasure(cell)
 	things.gather_at(cell)
+	things.collect_ground_treasure(cell + Vector2i.UP, WorldFx.OVER_THING)
+	things.gather_at(cell + Vector2i.UP, WorldFx.OVER_THING)
 	_near_gate(cell)
 
 

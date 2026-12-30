@@ -34,6 +34,10 @@ const STAT_TAGS := {"maxHp": "HP", "strength": "STR", "intelligence": "INT", "de
 ## them that run on while held.
 const FIELD_KEYS := [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_TAB, KEY_ESCAPE]
 const RUNS := [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]
+## What turns the opening's lines: for this long after it, a tap too many is
+## no letter of a name, nor a Begin without one.
+const SCENE_KEYS := ["interact", "ui_accept", "attack"]
+const LATE_TAP_S := 0.5
 ## Where Tab goes round, the first two the right page's leaves.
 const STOPS := ["trade", "looks", "night"]
 const WAYS := {"move_up": Vector2i.UP, "move_down": Vector2i.DOWN, "move_left": Vector2i.LEFT, "move_right": Vector2i.RIGHT}
@@ -57,6 +61,7 @@ const HOPS := 3.0
 const REACH := 12.0
 
 var world: World
+var opened := GameClock.seconds()
 ## Begin with the Night of Ash, the first night and the tutorial (PIX-197).
 var play_night := true
 ## The first night's two beginnings (PIX-228), the one in force circled.
@@ -809,6 +814,9 @@ func _input(event: InputEvent) -> void:
 	if not on_top():
 		return
 	var key := event as InputEventKey
+	if key != null and GameClock.seconds() < opened + LATE_TAP_S and SCENE_KEYS.any(event.is_action):
+		get_viewport().set_input_as_handled()
+		return
 	var field_key := key != null and key.pressed and (not key.echo or key.keycode in RUNS) and key.keycode in FIELD_KEYS
 	if field_key or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		var command := _command(event)

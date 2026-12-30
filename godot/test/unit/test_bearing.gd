@@ -63,6 +63,20 @@ func test_the_slimes_lead_to_their_fields_and_count() -> void:
 	assert_string_contains(Bearing.line(lead), "(0/3)")
 
 
+## Every errand in hand leads somewhere on a map (Wren's pelts, followed, had
+## no place and no arrow): to the foe that has it, to who sells it. The gems
+## alone turn up in any loot, and the relics are the story's to lead to.
+func test_every_errand_in_hand_leads_somewhere() -> void:
+	for quest: Dictionary in Quests.all():
+		state.progression.quests[quest["id"]] = {"progress": 0, "done": false}
+		var lead := Bearing.of_quest(quest, state.progression, state.settlement, {})
+		assert_eq(lead["map_id"] == "", quest["id"] in ["mirelle_vault", "maren_relics"], "%s: %s" % [quest["id"], Bearing.line(lead)])
+	var pelts := Bearing.of_quest(Quests.by_id("wren_leather"), state.progression, state.settlement, {})
+	assert_eq(Bearing.line(pelts, 3).replace("\u00a0", " "), "Wolf pelts brought (0/2) - The Whispering Forest")
+	assert_eq(Bearing.line(pelts, 2).replace("\u00a0", " "), "Wolf pelts brought (0/2) - The Whispering Forest, level 4", "two over the hero, and said")
+	assert_eq(Bearing.of_quest(Quests.by_id("cheese_run"), state.progression, state.settlement, {})["who"], "shopkeeper", "Odo sells it")
+
+
 func test_a_followed_quest_leads_and_then_says_to_hand_it_in() -> void:
 	state.questing.resolve_quests("alchemist_vex")
 	state.progression.tracked = "herbs_for_vex"

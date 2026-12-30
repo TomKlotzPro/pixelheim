@@ -72,6 +72,7 @@ class SetLineTest(unittest.TestCase):
         self.assertEqual(i18n.set_line("Qui êtes-vous" + narrow + "?"), "Qui êtes" + hyphen + "vous" + narrow + "?")
         asked = "Peut-être, mais où est-il passé" + narrow + "?"
         self.assertEqual(i18n.set_line(asked), asked, "only the last word's hyphen")
+        self.assertEqual(i18n.set_line("Là-haut, au-delà-même"), "Là" + hyphen + "haut, au-delà-même", "« là-haut » is never cut in two")
         once = i18n.set_line("Quel temps fait-il" + narrow + "? - Maren")
         self.assertEqual(i18n.set_line(once), once, "a set line stays as it is")
 

@@ -50,6 +50,10 @@ const RAIN_CHANCE := 40
 const SHOWER_MIN := DayNight.DAY_CYCLE_STEPS / 12.0
 const SHOWER_MAX := DayNight.DAY_CYCLE_STEPS * 3.0 / 16.0
 const SHOWER_RAMP := DayNight.DAY_CYCLE_STEPS / 48.0
+## The first day's comes at two in the afternoon, as a share of the day (it
+## starts at six): the dice had it pour from the minute the dawn after the
+## Night of Ash was over, all through a new hero's first walk out.
+const FIRST_SHOWER := 8.0 / 24.0
 ## Rain darkens and cools the light.
 const RAIN_LIGHT := Color(0.7, 0.8, 0.92)
 ## How many showers in a hundred are thunderstorms (PIX-491): never a day
@@ -137,12 +141,14 @@ static func _falling(steps: float, storms_only: bool) -> float:
 	return most
 
 
-## Day `day`'s shower: [the step it starts, how long it lasts], or [].
+## Day `day`'s shower: [the step it starts, how long it lasts], or []. Day
+## 0 ends with the first dawn, which is fair.
 static func _shower(day: int) -> Array:
 	var h := absi(hash(day * 7919 + 104729))
-	if h % 100 >= RAIN_CHANCE:
+	if day == 0 or h % 100 >= RAIN_CHANCE:
 		return []
-	var start := (day + (h >> 7) % 1000 / 1000.0) * DayNight.DAY_CYCLE_STEPS
+	var share := FIRST_SHOWER if day == 1 else (h >> 7) % 1000 / 1000.0
+	var start := (day + share) * DayNight.DAY_CYCLE_STEPS
 	return [start, lerpf(SHOWER_MIN, SHOWER_MAX, (h >> 17) % 1000 / 1000.0)]
 
 

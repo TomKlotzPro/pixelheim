@@ -10,6 +10,8 @@ extends RefCounted
 ## Pure: everything it needs is passed in.
 
 const NOWHERE := Vector2i(-1, -1)
+## How many levels over the hero's a lead's foes stand before `line` says it.
+const OVER := 2
 
 
 ## The active lead: {title, step, place, map_id, cell, who, progress,
@@ -265,7 +267,7 @@ static func _quest_way(lead: Dictionary, quest: Dictionary, progression: Progres
 ## to brew at Vex's while its mark stood in the marsh), the way's words
 ## too, with what tells the HUD and the map it is a patch's.
 static func _follow(lead: Dictionary, way: Dictionary) -> void:
-	for key: String in ["place", "map_id", "cell", "who", "progress", "quest_id", "gather", "region"]:
+	for key: String in ["place", "map_id", "cell", "who", "progress", "quest_id", "gather", "region", "level"]:
 		lead[key] = way[key]
 	if way["gather"] != "":
 		lead["step"] = way["step"]
@@ -298,16 +300,17 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 		"hunt":
 			_at_lair(lead, Hunts.named(objective["named"]))
 		"kill":
-			var home := Bestiary.home_of(objective["monsterId"])
-			if not home.is_empty():
-				_at(lead, home["mapId"], Vector2i(int(home["x"]), int(home["y"])))
+			_at_home(lead, objective["monsterId"])
 		"deliver":
 			for chest: Dictionary in Interactables._data()["chests"]:
 				if chest.get("loot", {}).get("itemId", "") == objective["itemId"]:
 					_at(lead, chest["mapId"], Vector2i(int(chest["x"]), int(chest["y"])))
 					break
-			if lead["map_id"] == "":
-				_at_growth(lead, {objective["itemId"]: count}, items)
+			if lead["map_id"] == "" and _at_growth(lead, {objective["itemId"]: count}, items) == "":
+				# Or over a counter in the village: Bram's cheese, Wren's apples.
+				var keeper := Npcs.keeper_of(Economy.sold_in(objective["itemId"]))
+				if not keeper.is_empty():
+					_at_npc(lead, keeper["id"], progression, settlement)
 		"escort":
 			# To the wagon where it waits, at the start of its road.
 			var def := Bestiary.escort(objective["escort"])
@@ -356,7 +359,7 @@ static func at_place(title: String, step: String, map_id: String, cell: Vector2i
 
 
 static func _blank(title: String, step: String) -> Dictionary:
-	return {"title": title, "step": step, "place": "", "map_id": "", "cell": NOWHERE, "who": "", "progress": "", "quest_id": "", "named": "", "main": false, "gather": "", "region": ""}
+	return {"title": title, "step": step, "place": "", "map_id": "", "cell": NOWHERE, "who": "", "progress": "", "quest_id": "", "named": "", "main": false, "gather": "", "region": "", "level": 0}
 
 
 ## At `cell` of `map_id` (NOWHERE: somewhere on that map), named by its place:
@@ -372,7 +375,7 @@ static func _at(lead: Dictionary, map_id: String, cell: Vector2i) -> void:
 ## At where the first of `needs` (item -> how many) the pack is short of
 ## grows (PIX-560), named by its region as the map names it, with how many
 ## are in hand: the item, or "" when the pack has them all or no patch
-## grows what's short and no water gives it. `gather` and `region` say so to the HUD, which leads
+## grows what's short, no water gives it and no foe has it. `gather` and `region` say so to the HUD, which leads
 ## to today's nearest patch, and to the map, which names the region.
 static func _at_growth(lead: Dictionary, needs: Dictionary, items: Dictionary) -> String:
 	for item_id: String in needs:
@@ -395,7 +398,25 @@ static func _at_growth(lead: Dictionary, needs: Dictionary, items: Dictionary) -
 		lead["gather"] = item_id
 		lead["region"] = home["region"]
 		return item_id
+	# Nothing short of grows: to the foes that have it (Wren's pelts, followed,
+	# showed no place and no arrow).
+	for item_id: String in needs:
+		var have := Catalog.held(items, item_id)
+		var foe := Bestiary.carrier_of(item_id)
+		if have < int(needs[item_id]) and foe != "":
+			_at_home(lead, foe)
+			lead["place"] = Economy.region_name(Bestiary.home_of(foe))
+			lead["progress"] = "%d/%d" % [have, int(needs[item_id])]
+			return item_id
 	return ""
+
+
+## Where a kind of foe lives, and how strong it is.
+static func _at_home(lead: Dictionary, monster_id: String) -> void:
+	var home := Bestiary.home_of(monster_id)
+	if not home.is_empty():
+		_at(lead, home["mapId"], Vector2i(int(home["x"]), int(home["y"])))
+		lead["level"] = int(Bestiary.monster(monster_id)["level"]) + Depths.lift(home["mapId"])
 
 
 static func _at_giver(lead: Dictionary, quest: Dictionary, progression: ProgressionState, settlement: SettlementState) -> void:
@@ -426,6 +447,7 @@ static func _at_tin(lead: Dictionary, progression: ProgressionState, settlement:
 static func _at_lair(lead: Dictionary, named: Dictionary) -> void:
 	if named.has("mapId") and named.has("lair"):
 		_at(lead, named["mapId"], Hunts.lair(named))
+		lead["level"] = int(named["level"])
 
 
 static var _doors := {}
@@ -482,8 +504,10 @@ static func _learn_doors() -> void:
 
 ## The Next line (PIX-239): the step, the place it's in when the
 ## step doesn't already say it, and the count. A step that's a sentence
-## ("Hand it in to Bram.") loses its full stop before what follows it.
-static func line(lead: Dictionary) -> String:
+## ("Hand it in to Bram.") loses its full stop before what follows it. Foes
+## OVER levels above `hero_level` have theirs said: a newcomer's arrow led to
+## the wolves, who had them down in six seconds.
+static func line(lead: Dictionary, hero_level := 99) -> String:
 	if lead.is_empty():
 		return ""
 	var text := String(lead["step"])
@@ -501,4 +525,6 @@ static func line(lead: Dictionary) -> String:
 	if place != "":
 		# The dash holds to the step, as the catalogues' do (i18n.py's set_line).
 		text += "\u00a0- " + place
+	if int(lead.get("level", 0)) >= hero_level + OVER:
+		text = Text.t("%s, level %d") % [text.trim_suffix("."), int(lead["level"])]
 	return text

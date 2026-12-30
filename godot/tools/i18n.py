@@ -55,17 +55,18 @@ HEADER = {
 
 
 ## The hyphen before a sentence's last word, the one its ? or ! follows.
-_LAST_HYPHEN = re.compile("-(?=[^\\s-]+\u202f[?!])")
+_KEPT_HYPHEN = re.compile("-(?=[^\\s-]+\u202f[?!])|(?<=\\b[Ll]à)-(?=[a-z])")
 
 
 def set_line(text):
     """`text` as a line sets it (PIX-478, PIX-484), written into the catalogues
     so nothing has to set it as the game runs: the spaced hyphen, the house's
     dash, holds to the word before it (a no-break space: a wrapped line ends
-    on it, never starts with it), and a French question's or cry's last word
-    keeps the word hyphened to it (a no-break hyphen: « êtes-vous ? » whole).
+    on it, never starts with it), a French question's or cry's last word
+    keeps the word hyphened to it (a no-break hyphen: « êtes-vous ? » whole),
+    and « là-haut » is never cut in two.
     Setting a set line changes nothing."""
-    return _LAST_HYPHEN.sub("\u2011", text).replace(" - ", "\u00a0- ")
+    return _KEPT_HYPHEN.sub("\u2011", text).replace(" - ", "\u00a0- ")
 
 
 def not_words():

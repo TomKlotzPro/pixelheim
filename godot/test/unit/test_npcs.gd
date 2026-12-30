@@ -271,6 +271,18 @@ func test_a_villager_on_a_corner_is_beside_too() -> void:
 	assert_eq(Npcs.beside(occupied, hero, Vector2i.UP)["npc"]["id"], "side")
 
 
+## And so is one a cell off, the hero at the near edge of their own (Bram's
+## arm all but touched theirs, and E said nothing); nobody stands on theirs.
+func test_a_villager_a_cell_off_in_reach_is_beside_too() -> void:
+	var hero := Vector2i(5, 5)
+	var occupied := {Vector2i(3, 5): {"id": "west"}, Vector2i(5, 3): {"id": "north"}, hero: {"id": "nobody"}}
+	var found := Npcs.beside(occupied, hero, Vector2i.LEFT)
+	assert_eq([found["npc"]["id"], found["cell"], found["side"]], ["west", Vector2i(3, 5), Vector2i.LEFT])
+	found = Npcs.beside(occupied, hero, Vector2i.UP)
+	assert_eq([found["npc"]["id"], found["side"]], ["north", Vector2i.UP])
+	assert_eq(Npcs.beside({hero: {"id": "nobody"}}, hero, Vector2i.UP), {})
+
+
 ## A living village (PIX-149): the town's own folk talk about the hero's
 ## latest deed first, each in their own words; keepers, builders, animals,
 ## the elder and the mayor keep to their business.

@@ -270,7 +270,7 @@ func _say_of(chest: Dictionary, result: Dictionary) -> void:
 
 ## Treasure underfoot (a glint on the road, herbs): picked up, and what it
 ## was rises over the hero.
-func collect_ground_treasure(cell: Vector2i) -> void:
+func collect_ground_treasure(cell: Vector2i, over := WorldFx.OVER_HERO) -> void:
 	var chest := _shut_at(cell)
 	if chest.is_empty() or chest["look"] == "chest":
 		return
@@ -282,7 +282,7 @@ func collect_ground_treasure(cell: Vector2i) -> void:
 		if world.view.chest_sprites.has(chest["id"]):
 			world.view.chest_sprites[chest["id"]].queue_free()
 		world.view.chest_sprites.erase(chest["id"])
-		world.fx.show_gains(result["gains"], MapView.center(cell) + WorldFx.OVER_HERO)
+		world.fx.show_gains(result["gains"], MapView.center(cell) + over)
 
 
 ## Whether a patch ready to pick today grows on `cell`.
@@ -292,7 +292,7 @@ func _patch_ready(cell: Vector2i) -> bool:
 
 
 ## A patch underfoot is picked; what it gave rises over the hero
-## standing in it, or `over` the patch E picked from beside it.
+## standing in it, or `over` the patch picked from beside it.
 func gather_at(cell: Vector2i, over := WorldFx.OVER_HERO) -> void:
 	var patch: Dictionary = world.view.patches.get(cell, {})
 	if patch.is_empty():

@@ -122,6 +122,15 @@ static func struck(from: Vector2, facing: Vector2, spots: Array[Vector2], radii:
 	return hit
 
 
+## The way a swing from `from` facing `facing` has to look to land: as it is
+## with a foe in its reach there or none anywhere round, else towards the nearest.
+static func turned(from: Vector2, facing: Vector2, spots: Array[Vector2], radii: Array[float], reach: Dictionary) -> Vector2:
+	if not struck(from, facing, spots, radii, reach).is_empty():
+		return facing
+	var nearest := struck(from, Vector2.ZERO, spots, radii, reach.merged({"shot": true}, true))
+	return facing if nearest.is_empty() else from.direction_to(spots[nearest[0]])
+
+
 ## Who a damage skill strikes among the foes at `spots`, by index: the
 ## nearest it reaches, those ahead of `facing` first; for an area skill
 ## every foe in its area as well (a melee one's or a burst's round the hero,

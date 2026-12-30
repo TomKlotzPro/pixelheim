@@ -478,6 +478,28 @@ func test_a_blow_while_the_hero_steps_is_dodged() -> void:
 		ghost.free()
 
 
+## A newcomer hammered the key at the grass while three skeletons bit from
+## the sides: with nobody where they look, the hero turns to the nearest foe the
+## blade reaches; to none out of its reach, nor off a foe it lands on already,
+## nor against a way pressed.
+func test_a_swing_at_nobody_turns_to_the_foe_beside() -> void:
+	for turn: Array in [
+		[[Vector2(-16, 0)], Vector2.ZERO, Vector2.LEFT, "the foe at their back"],
+		[[Vector2(0, -18), Vector2(-14, 0)], Vector2.ZERO, Vector2.LEFT, "the nearer of two"],
+		[[Vector2(-40, 0)], Vector2.ZERO, Vector2.DOWN, "out of reach"],
+		[[Vector2(0, 16), Vector2(-14, 0)], Vector2.ZERO, Vector2.DOWN, "one before them already"],
+		[[Vector2(-16, 0)], Vector2.DOWN, Vector2.DOWN, "a way pressed"],
+	]:
+		var hero := _hero()
+		var foes: Array = turn[0].map(_foe)
+		hero.face(Vector2.DOWN)
+		hero.scripted_dir = turn[1]
+		hero.swing.attack()
+		assert_eq(hero.facing, turn[2], turn[3])
+		for foe: Node in foes:
+			foe.free()
+
+
 ## PIX-439: a press the hero can't honour yet waits for them.
 func test_a_press_during_a_swing_fires_when_the_hero_is_free() -> void:
 	var hero := _hero()

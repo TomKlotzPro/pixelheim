@@ -86,4 +86,8 @@ fit-next-large-menu | --map town --at 40,30 --seen maren_tin --taken slime_troub
 # reed patch to gather till the hero is beside it; facing the trophy shelf, the E cap.
 hoard-card-plate | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 --zoom play --lang en | map=vault_5 card=The Old Kings' Hoard hudclash=none | dungeon travel
 reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 32,44 --wait 0.5 --zoom play --lang en | gather=.*@patch arrowed | gathering quest hud field
+# An errand for what a foe carries leads to its home, by its region's name (a
+# newcomer followed Wren's pelts and saw no place and no arrow), and says their
+# level when it is well over the hero's.
+pelt-arrow | --map overworld --seen maren_tin --taken wren_leather --follow wren_leather --level 2 --at 62,44 --wait 0.5 --zoom play --lang en | nextsays=Wolf pelts brought \(0/2\).- The Whispering Forest, level 4 | gathering quest hud field
 trophy-cap | --map town_house --house-tier 2 --at 11,3 --keys w | cell=\(11, 3\) prompt=shown | rooms

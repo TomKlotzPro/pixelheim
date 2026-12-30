@@ -86,6 +86,14 @@ static func shop_stock(shop_id: String, stage: int, town_tier := 0) -> Array[Str
 	return stock
 
 
+## The town shop (its room's map) that has `item_id` from the first day, or "".
+static func sold_in(item_id: String) -> String:
+	for map_id: String in _data()["shopMaps"]:
+		if item_id in shop_stock(_data()["shopMaps"][map_id], 1):
+			return map_id
+	return ""
+
+
 ## How far along the shops' stock is (PIX-176): the relics won, each a step
 ## up (economy.json "stockByRelics"; a shop's stock still counts in the old
 ## mountain's floors).
@@ -373,7 +381,12 @@ static func grows_at(item_id: String) -> Dictionary:
 ## the Greening once a lamp's ring is whole), so the Next line and
 ## the map say one name; "" for what no patch grows.
 static func grown_name(item_id: String) -> String:
-	var home := grows_at(item_id)
+	return region_name(grows_at(item_id))
+
+
+## The name of the region `home` lies in ({mapId, region}), as the map writes
+## it today; "" for {}.
+static func region_name(home: Dictionary) -> String:
 	return "" if home.is_empty() else Atlas.region_title(home["region"], _map(home["mapId"]))
 
 

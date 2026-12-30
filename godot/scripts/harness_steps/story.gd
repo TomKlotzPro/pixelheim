@@ -169,6 +169,7 @@ func _pick(cell: Vector2i) -> bool:
 		return false
 	var sides: Array = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].map(func(side: Vector2i) -> Vector2i: return cell + side)
 	sides.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return (a - world.player_cell).length_squared() < (b - world.player_cell).length_squared())
+	var had := Catalog.held(GameState.pack.items, patch["item"])
 	# Again from where they stand if a villager out on the road walked into
 	# the way since it was found (PIX-693), as a player goes round.
 	for attempt in 3:
@@ -176,7 +177,6 @@ func _pick(cell: Vector2i) -> bool:
 			break
 	if world.player_cell != sides[0]:
 		return false
-	var had := Catalog.held(GameState.pack.items, patch["item"])
 	world.player.face(Vector2(cell - world.player_cell))
 	await h.tap(KEY_E)
 	return Catalog.held(GameState.pack.items, patch["item"]) > had

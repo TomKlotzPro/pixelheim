@@ -66,6 +66,7 @@ func attack() -> void:
 	hero.attacking = true
 	hit_this_swing = []
 	hero.velocity = Vector2.ZERO
+	_turn_to_foe()
 	craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
 	blow = craft.blow(GameClock.played())
 	# One way, back the other, then up for the finisher, which leaps and comes
@@ -82,6 +83,17 @@ func attack() -> void:
 	if blow.get("heavy", false):
 		Sound.play("cast_melee")
 	hero.after(float(blow.get("cooldown", ATTACK_COOLDOWN)), func() -> void: attack_ready = true)
+
+
+## With nobody where they look, the hero turns to the nearest foe the swing
+## would reach, as a skill finds it whichever way they face (a newcomer swung
+## at the grass while three skeletons bit from the sides). A way pressed is
+## the player's own choice, and stays.
+func _turn_to_foe() -> void:
+	var foes := living_foes()
+	var way := Reach.turned(hero.global_position, hero.facing, spots_of(foes), radii_of(foes), Reach.swing(hero.art["attack"]))
+	if way != hero.facing and hero.heading() == Vector2.ZERO:
+		hero.face(way)
 
 
 ## A tick of the swing, which roots the hero: its blow lands on every foe it
