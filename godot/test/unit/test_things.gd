@@ -13,7 +13,7 @@ const LEFT_ALONE: Array[String] = [
 	# Walls and water.
 	"wall", "roof", "door_shut", "sealed", "fence", "mountain", "rock", "water", "shore", "sea", "deep_sea",
 	# What is only looked at.
-	"camp", "bedroll", "beside", "fire", "log", "hut", "lamp", "shrine", "stall", "winch",
+	"camp", "bedroll", "beside", "fire", "log", "hut", "lamp", "shrine", "stall", "winch", "chasm",
 	# The water E carries on a night of fires, before the rows (Interaction.water_beside).
 	"well", "fountain",
 	# A feature's own (Feature.prompt_at).

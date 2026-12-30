@@ -166,7 +166,7 @@
       "words": "Goblins with picks in Blackiron's yard. They dig. They dig well. It isn't their yard.",
       "sent": "Little John ducks under the gate and is gone.",
       "report": "I stood in the way. They dug round me. Then they'd dug themselves out.",
-      "away": {"x": 15, "y": 28},
+      "away": {"x": 13, "y": 28},
       "post": [{"art": "standard_crown", "x": 41, "y": 28}, {"art": "supply_crates", "x": 32, "y": 28}],
       "keepers": [
         {
