@@ -325,7 +325,7 @@ static func ruins(done: Array) -> Array[Dictionary]:
 		for ruin: Dictionary in project_entry.get("ruins", []):
 			var door: Array = ruin.get("door", [-1, -1])
 			out.append({
-				"rect": _rect(ruin["rect"]),
+				"rect": rect_of(ruin["rect"]),
 				"door": Vector2i(int(door[0]), int(door[1])),
 				"project": project_entry["id"],
 				"home": String(ruin.get("home", "")),
@@ -334,7 +334,7 @@ static func ruins(done: Array) -> Array[Dictionary]:
 
 
 ## town.json's [x0, y0, x1, y1] (corners included) as a rect of cells.
-static func _rect(corners: Array) -> Rect2i:
+static func rect_of(corners: Array) -> Rect2i:
 	return Rect2i(int(corners[0]), int(corners[1]), int(corners[2]) - int(corners[0]) + 1, int(corners[3]) - int(corners[1]) + 1)
 
 
@@ -397,7 +397,7 @@ static func sites(done: Array) -> Array[Dictionary]:
 	for candidate: Dictionary in age(building_age(done)).get("projects", []):
 		if candidate["id"] in done or not candidate.has("site"):
 			continue
-		out.append({"project": candidate["id"], "rect": _rect(candidate["site"])})
+		out.append({"project": candidate["id"], "rect": rect_of(candidate["site"])})
 	return out
 
 
@@ -448,11 +448,11 @@ const SEEN := Vector2i(9, 4)
 static func project_center(project_id: String) -> Vector2i:
 	var entry := built(project_id)
 	if entry.has("house"):
-		var stands := _rect(entry["house"]["rect"])
+		var stands := rect_of(entry["house"]["rect"])
 		return stands.position + (stands.size - Vector2i.ONE) / 2
 	var ruins: Array = entry.get("ruins", [])
 	if not ruins.is_empty():
-		var main := _rect(ruins[0]["rect"])
+		var main := rect_of(ruins[0]["rect"])
 		return main.position + (main.size - Vector2i.ONE) / 2
 	var cells: Array[Vector2i] = []
 	for cell: Array in entry["tiles"]:
@@ -477,11 +477,11 @@ static func footprint(project_id: String) -> Array[Rect2i]:
 	var entry := built(project_id)
 	var out: Array[Rect2i] = []
 	if entry.has("house"):
-		out.append(_rect(entry["house"]["rect"]))
+		out.append(rect_of(entry["house"]["rect"]))
 	for ruin: Dictionary in entry.get("ruins", []):
-		out.append(_rect(ruin["rect"]))
+		out.append(rect_of(ruin["rect"]))
 	if entry.has("site"):
-		out.append(_rect(entry["site"]))
+		out.append(rect_of(entry["site"]))
 	for cell: Array in entry.get("tiles", []):
 		var at := Vector2i(int(cell[0]), int(cell[1]))
 		if not out.any(func(rect: Rect2i) -> bool: return rect.has_point(at)):
@@ -559,7 +559,7 @@ static func land(done: Array) -> Dictionary:
 	var out := {}
 	for entry in _finished(done):
 		for patch: Dictionary in entry.get("land", []):
-			var rect := _rect(patch["rect"])
+			var rect := rect_of(patch["rect"])
 			for y in range(rect.position.y, rect.end.y):
 				for x in range(rect.position.x, rect.end.x):
 					out[Vector2i(x, y)] = patch["tile"]
@@ -572,7 +572,7 @@ static func plots(done: Array) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for house: Dictionary in age(building_age(done)).get("houses", []):
 		if house.get("plot", false):
-			out.append({"rect": _rect(house["rect"])})
+			out.append({"rect": rect_of(house["rect"])})
 	return out
 
 
@@ -580,11 +580,11 @@ static func plots(done: Array) -> Array[Dictionary]:
 static func house_tiles(house: Dictionary) -> Dictionary:
 	var out := {}
 	if house.has("yard"):
-		var yard := _rect(house["yard"])
+		var yard := rect_of(house["yard"])
 		for y in range(yard.position.y, yard.end.y):
 			for x in range(yard.position.x, yard.end.x):
 				out[Vector2i(x, y)] = "grass"
-	var rect := _rect(house["rect"])
+	var rect := rect_of(house["rect"])
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			out[Vector2i(x, y)] = house["roof"]

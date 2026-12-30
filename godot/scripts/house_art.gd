@@ -141,10 +141,10 @@ static func frames(grid: Dictionary, age: int) -> Array[Dictionary]:
 	for tier in range(1, mini(age + 1, Town.MAX_TIER) + 1):
 		for project: Dictionary in Town.age(tier).get("projects", []):
 			if project.has("site"):
-				var rect := Town._rect(project["site"])
+				var rect := Town.rect_of(project["site"])
 				out.append({"rect": rect, "door": Vector2i(-1, -1), "piece": sized("raised", rect, 0)})
 		for house: Dictionary in Town.age(tier).get("houses", []):
-			var rect := Town._rect(house["rect"])
+			var rect := Town.rect_of(house["rect"])
 			var piece := sized("raised", rect, 0)
 			# Never the same timber twice: the other plot of its size is only staked out.
 			if house.get("plot", false) and not out.any(func(frame: Dictionary) -> bool: return frame["piece"] == piece and standing.call(frame)):
