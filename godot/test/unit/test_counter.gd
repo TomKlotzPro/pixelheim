@@ -76,6 +76,24 @@ func test_a_weapon_is_junk_only_against_one_that_scales_with_the_same_stat() -> 
 	assert_true(state.trade.junk_piece(_carry("rusty_sword")), "a plainly worse sword still is")
 
 
+func test_a_piece_no_better_than_whats_worn_is_spare() -> void:
+	# Its card says where it is worth something: wider than junk.
+	_wear("iron_sword")
+	var rusty: Dictionary = state.pack.gear[0]
+	assert_true(state.trade.spare(rusty), "worse")
+	assert_true(state.trade.spare(_carry("iron_sword")), "as good, and worn already")
+	assert_false(state.trade.spare(HeroRules.weapon(state.pack)), "never what's worn")
+	assert_false(state.trade.spare(_carry("leather_cap")), "nothing worn there: one to put on")
+	_wear("scaled_greaves")
+	assert_true(state.trade.spare(_carry("worn_boots")))
+	assert_false(state.trade.spare(_carry("oilskin_boots")), "a set's piece may make a set")
+	var quirky := _carry("rusty_sword")
+	quirky["quirk"] = Economy.quirks()["all"].keys()[0]
+	assert_false(state.trade.spare(quirky), "a quirk is a reason to keep it")
+	state.progression.prologue = Prologue.GATE
+	assert_false(state.trade.spare(rusty), "the prologue has no time for shops")
+
+
 func test_the_frostweave_mages_lot_keeps_her_staff_and_wand() -> void:
 	# PIX-374: at Hilda's her Fine Frost Staff +3 and Stormglass Wand went for 1382g.
 	state.apply(SaveCodec.parse_any(FileAccess.get_file_as_string("res://test/fixtures/frostweave_mage.json")))
