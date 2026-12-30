@@ -867,6 +867,10 @@ func test_the_log_is_put_away_while_a_conversation_is_open() -> void:
 	world.messages.update()
 	assert_true(world.messages.log_box.visible, "the world runs again: back")
 	assert_eq(_up(), "journal", "the same line")
+	var fade: Tween = world.messages.log_box.get_child(-1).get_meta("fade")
+	world.child_entered_tree.emit(autofree(Screen.new()))
+	world.messages.update()
+	assert_true(fade.is_valid(), "for the time it had left, not all of it again after each talk")
 	world.child_entered_tree.emit(autofree(Node.new()))
 	assert_true(world.messages.log_box.visible, "anything else joining the world leaves it")
 
