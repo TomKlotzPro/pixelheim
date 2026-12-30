@@ -240,6 +240,8 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 				(fire as AnimatedSprite2D).frame = 0
 		return
 	lit.material = Lights.unshaded()
+	# How far its candles reach, where many stand close (the castle's hall).
+	var reach: float = said.get("reach", LightsLayer.CANDLE_REACH)
 	if always:
 		lit.add_to_group(FIRES)
 	else:
@@ -250,11 +252,11 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 	elif piece["name"] in HEARTHS:
 		LightsLayer.add_hearth(view, root.position + corner + _point(said["flame"]))
 		for candle: Array in said.get("candles", []):
-			LightsLayer.add_candle(view, root.position + corner + _point(candle))
+			LightsLayer.add_candle(view, root.position + corner + _point(candle), Lights.CANDLE, reach)
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):
-				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else LightsLayer.CANDLE_REACH)
+				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else reach)
 
 
 static func _point(at: Array) -> Vector2:

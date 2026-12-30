@@ -14,22 +14,22 @@ def pillar_cloth(frame, side, nest=False):
     """A drum of pale stone with the castle's cloth hung down it, and an iron arm that holds a candle over the nave. `side`: 1 its candle on the right."""
     from furniture import candle
     up = 10 if nest else 0
-    c, yy, xx = canvas(44, 76 + up)
+    c, yy, xx = canvas(44, 68 + up)                                            # no taller and no wider: whoever walks behind one is still seen (test_hero_seen)
     y1, cx, top = c.h - 3, 21.5, 14 + up
-    shaft = (np.abs(xx - cx) <= 7.6) & (yy >= top) & (yy <= y1 - 6)
-    turn = np.clip((xx - cx) / 7.6, -1, 1)
+    shaft = (np.abs(xx - cx) <= 6.6) & (yy >= top) & (yy <= y1 - 6)
+    turn = np.clip((xx - cx) / 6.6, -1, 1)
     c.fill(shaft, S, np.select([turn < -.75, turn < -.2, turn < .35, turn < .75], [3, 4, 3, 2], 1))
-    for y in range(top + 12, y1 - 8, 13):
+    for y in range(top + 11, y1 - 8, 12):
         c.fill(shaft & (yy == y), S, np.where(turn < .3, 2, 0))
-    for y, half, h, t in ((y1 - 6, 10, 4, 3), (y1 - 2, 12, 3, 2), (top - 4, 9, 4, 3), (top - 9, 12, 5, 3)):   # its foot and its head
+    for y, half, h, t in ((y1 - 5, 9, 3, 3), (y1 - 2, 11, 3, 2), (top - 4, 8, 4, 3), (top - 9, 11, 5, 3)):   # its foot and its head
         a, b = int(cx - half + .5), int(cx + half)
         c.rect(a, y, b, y + h - 1, C(S, t)); c.rect(a, y, b - 2, y, C(S, 5)); c.rect(b - 2, y + 1, b, y + h - 1, C(S, t - 2)); c.rect(a, y + h - 1, b, y + h - 1, C(S, 1))
-    m = (np.abs(xx - cx) <= 6) & (yy >= top + 2) & (yy <= top + 35 - np.abs(np.abs(xx - cx) - 3) * 1.2)       # the cloth, two points at its foot
-    c.fill(m, 'wine', np.array([2, 3, 2, 2, 1, 2, 2, 3, 2, 2, 1, 1, 1])[np.clip((xx - cx + 6).astype(int), 0, 12)])
-    c.fill(m & ((xx == int(cx - 5)) | (xx == int(cx + 6))), 'gilt', 1); c.fill(m & ~move(m, 0, -1), 'gilt', 2); c.fill(m & (yy == top + 3), 'wine', 0)
-    c.map(int(cx - 4), top + 11, LETTER, LETTER_KEY)
-    c.rect(int(cx - 7), top + 1, int(cx + 8), top + 2, C('gilt', 1)); c.rect(int(cx - 7), top + 1, int(cx + 3), top + 1, C('gilt', 3))
-    a = int(cx + 9) if side > 0 else int(cx - 8)                              # the arm, out over the nave, and the cup on its end
+    m = (np.abs(xx - cx) <= 5) & (yy >= top + 2) & (yy <= top + 30 - np.abs(np.abs(xx - cx) - 2.5) * 1.2)     # the cloth, two points at its foot
+    c.fill(m, 'wine', np.array([2, 3, 2, 1, 2, 2, 3, 2, 2, 1, 1])[np.clip((xx - cx + 5).astype(int), 0, 10)])
+    c.fill(m & ((xx == int(cx - 4)) | (xx == int(cx + 5))), 'gilt', 1); c.fill(m & ~move(m, 0, -1), 'gilt', 2); c.fill(m & (yy == top + 3), 'wine', 0)
+    c.map(int(cx - 4), top + 10, LETTER, LETTER_KEY)
+    c.rect(int(cx - 6), top + 1, int(cx + 7), top + 2, C('gilt', 1)); c.rect(int(cx - 6), top + 1, int(cx + 2), top + 1, C('gilt', 3))
+    a = int(cx + 8) if side > 0 else int(cx - 7)                              # the arm, out over the nave, and the cup on its end
     lay(c, lambda n: (n.rect(min(a, a + side * 8), top + 13, max(a, a + side * 8), top + 14, C(IRON, 2)), n.rect(min(a, a + side * 8), top + 13, max(a, a + side * 8), top + 13, C(IRON, 4)),
                       n.line(a, top + 20, a + side * 5, top + 15, C(IRON, 2)), n.rect(a - (side < 0), top + 11, a + (side > 0), top + 21, C(IRON, 3)),
                       n.rect(a + side * 8 - 3, top + 10, a + side * 8 + 3, top + 12, C(IRON, 3)), n.rect(a + side * 8 - 3, top + 10, a + side * 8 + 2, top + 10, C(IRON, 5))))
@@ -156,7 +156,7 @@ def hall():
            'armchair_2': armchair_turned()}
     for name, side, nest in (('pillar_cloth', 1, False), ('pillar_cloth_2', -1, False), ('pillar_cloth_nest', -1, True)):
         lit = [pillar_cloth(i, side, nest) for i in range(4)]
-        out[name] = stand([c for c, _ in lit], 1, 1, flame=lit[0][1])
+        out[name] = stand([c for c, _ in lit], 1, 1, flame=lit[0][1], reach=58)
     fires = [hearth_great(i, True) for i in range(6)]
-    out['hearth_hall'] = stand([c for c, _, _ in fires], 5, 1, flame=[48, 52], candles=[fires[0][1], fires[0][2]], smoke=[48, 5])
+    out['hearth_hall'] = stand([c for c, _, _ in fires], 5, 1, flame=[48, 52], candles=[fires[0][1], fires[0][2]], reach=58, smoke=[48, 5])
     return out

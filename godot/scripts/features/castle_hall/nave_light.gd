@@ -6,25 +6,35 @@ extends MapLayer
 ## its own colours, between two pairs of pillars. They walk as the sun does: on
 ## the west side in the morning, across the red cloth at noon, on the east side
 ## as the evening comes, longer and more slant the lower it is. At night the
-## wheels of candles hung as high as that light the hall from end to end.
+## wheels of candles hung as high as that light the hall from end to end, and
+## the cloths that say what is behind each door are seen by whoever looks for
+## their bed.
 
 ## The nave's middle and the row each window lies on, in cells, and how far
 ## they go either side of that middle.
 const MIDDLE := 19.5
-const ROWS: Array[float] = [8.4, 13.2, 17.8]
+const ROWS: Array[float] = [8.6, 15.4]
 const WALKS := 5.5
-const REACH := 62.0
+const REACH := 70.0
 const ENERGY := 1.5
-## At sunrise and sunset: how slant (radians), how much longer, what colour.
+## At sunrise and sunset: how slant (radians), how much longer and brighter,
+## what colour.
 const LEANS := 0.62
 const LONGER := 0.45
+const BRIGHTER := 0.4
 const LOW := Color(1.0, 0.8, 0.46)
 const GROUP := &"nave_light"
 ## The wheels, over the nave and over each side: where, in cells, and how far
 ## each reaches, in pixels. One each: a block of the floor takes so many lights
 ## and no more (Lights.PER_ITEM).
-const WHEELS: Array[Vector3] = [Vector3(19.5, 12.5, 176.0), Vector3(8.0, 12.5, 128.0), Vector3(32.0, 12.5, 128.0)]
+const WHEELS: Array[Vector3] = [Vector3(19.5, 12.5, 176.0), Vector3(8.0, 12.5, 110.0), Vector3(32.0, 12.5, 110.0)]
 const WHEEL_ENERGY := 0.8
+## The cloths at the doors, on the shell's picture (rooms.py's SIGNS): how
+## large, and their upper left corners from the row of each door.
+const SIGN := Vector2i(16, 24)
+const SIGN_UP := 31
+const SIGN_IN := 5
+const BY_NIGHT := Color(0.78, 0.62, 0.52)
 
 ## Half as wide and half as high as it lies, shares of REACH.
 const WIDE := 0.62
@@ -46,7 +56,26 @@ static func _hang(view: MapView) -> void:
 		view.beams.append(light)
 	for wheel in WHEELS:
 		view.props.add_child(Lights.make(Vector2(wheel.x, wheel.y) * TILE, wheel.z, Lights.CANDLE, WHEEL_ENERGY, true))
+	for door: Vector2i in view.data.portals:
+		if not view.data.portals.has(door + Vector2i.UP) and door.x in [1, view.data.size.x - 2]:
+			_light_sign(view, door)
 	walk(view, GameState.world.steps)
+
+
+static func _light_sign(view: MapView, door: Vector2i) -> void:
+	var whole := WorldArt.texture("shells", "castle")
+	var at := Vector2i(SIGN_IN if door.x == 1 else view.data.size.x * TILE - SIGN_IN - SIGN.x, door.y * TILE - SIGN_UP)
+	var sign := Sprite2D.new()
+	sign.texture = whole.atlas
+	sign.region_enabled = true
+	sign.region_rect = Rect2(whole.region.position + Vector2(at + Vector2i(0, TILE)), SIGN)
+	sign.centered = false
+	sign.position = at
+	sign.material = Lights.unshaded()
+	sign.self_modulate = BY_NIGHT
+	sign.visible = false
+	view.props.add_child(sign)
+	view.night_glows.append(sign)
 
 
 static func on(view: MapView) -> Array:
@@ -66,6 +95,7 @@ static func walk(view: MapView, steps: float) -> void:
 		light.skew = sun * LEANS
 		light.scale.y = 1.0 + LONGER * absf(sun)
 		light.set_meta("tint", Lights.SUN.lerp(LOW, sun * sun))
+		light.set_meta("energy", ENERGY * (1.0 + BRIGHTER * sun * sun))
 
 
 ## Two lights under one arch, thrown on the floor: the sky at the far end, then

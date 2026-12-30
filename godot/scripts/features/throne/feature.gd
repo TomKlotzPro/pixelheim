@@ -24,7 +24,8 @@ func every_second(world: World) -> void:
 	if not _joined.is_empty():
 		_welcome(world)
 	var hearing := Court.waiting(GameState)
-	if not hearing.is_empty() and _said != hearing["id"]:
+	# Once nothing else is being said: the night's own words, as one gets up.
+	if not hearing.is_empty() and _said != hearing["id"] and not world.messages.up():
 		_said = hearing["id"]
 		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
 	if world.map.id != RoomArt.HOME:
