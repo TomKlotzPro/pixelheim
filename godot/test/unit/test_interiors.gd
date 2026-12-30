@@ -9,6 +9,7 @@ const ROOMS := {
 	"town_inn": ["town_inn", 1], "town_shop": ["town_shop", 1], "town_smith": ["town_smith", 1],
 	"town_alchemist": ["town_alchemist", 1], "town_hall": ["town_hall", 1],
 	"town_house": ["town_house", 1], "town_house@2": ["town_house", 2], "town_house@3": ["town_house", 3],
+	"town_house@4": ["town_house", 4],
 	"observatory": ["observatory", 1], "keep": ["keep", 1], "morvax_forge": ["morvax_forge", 1],
 }
 ## What a fixture of the grid may be drawn as, by how its pieces' names begin.
@@ -87,7 +88,7 @@ func test_every_shell_is_as_large_as_its_room() -> void:
 		assert_eq(WorldArt.size("shells", shell), (map.size + Vector2i.DOWN) * RoomArt.TILE, "%s: its cells and a row over them" % key)
 		var inside := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] != "wall" and not map.grid[cell].begins_with("door"))
 		assert_eq(inside.size(), (map.size.x - 4) * (map.size.y - 4), "%s: a stub or a notch inside its walls" % key)
-		assert_lte(map.size.y, 12, "%s: its door clear of the dock" % key)
+		assert_lte(map.size.y, 14, "%s: its door clear of the dock" % key)
 	for id: String in RoomArt.ROOMS:
 		assert_true(RoomArt.layouts().has(id), "%s is laid out" % id)
 
@@ -195,7 +196,7 @@ func test_every_bed_can_be_slept_in() -> void:
 ## pieces and no step's but it; the bare house has none, and the manor's
 ## cauldron comes with the herb rack's last step.
 func test_every_improvement_shows_in_every_house_that_takes_it() -> void:
-	for tier: int in [1, 2, 3]:
+	for tier: int in [1, 2, 3, 4]:
 		var key := "town_house" if tier == 1 else "town_house@%d" % tier
 		var bare := RoomArt.plan(key, _map(key).grid)
 		assert_true(bare["corners"].is_empty(), "%s bare" % key)
@@ -212,9 +213,10 @@ func test_every_improvement_shows_in_every_house_that_takes_it() -> void:
 				assert_ne(names, last, "%s: %s step %d is more than the one before" % [key, id, step])
 				last = names
 	for herbs: int in [0, 2, 3]:
-		var manor := _map("town_house@3")
-		RoomArt.unbuilt(manor.grid, {"herbs": herbs})
-		assert_eq(manor.grid.values().has("cauldron"), herbs == 3, "the alchemy nook's cauldron at step %d" % herbs)
+		for key: String in ["town_house@3", "town_house@4"]:
+			var house := _map(key)
+			RoomArt.unbuilt(house.grid, {"herbs": herbs})
+			assert_eq(house.grid.values().has("cauldron"), herbs == 3, "%s: the alchemy nook's cauldron at step %d" % [key, herbs])
 
 
 ## What is bought hangs where the room's own things hung, as it stands where

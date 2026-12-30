@@ -56,7 +56,7 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 		by_group["people"].append(row)
 	# What the hero's house can have next at Odo's (PIX-628), nothing to follow.
 	var home := Town.next_for_home(settlement.house)
-	if not home.is_empty():
+	if not home.is_empty() and Standing.earned(settlement) >= int(home.get("standing", 0)):
 		var named := String(home["name"]) if home.has("step") else Text.t("a bigger house (%s)") % home["name"]
 		var said := Text.t("Next at Odo's: %s, %d gold") % [named, int(home["cost"])]
 		var row := _row("people", HOME, Text.t("Your house"), Bearing.at_place(Text.t("Your house"), said, "town_shop", Bearing.NOWHERE),

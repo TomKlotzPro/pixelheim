@@ -735,7 +735,7 @@ static func house_tier(owned: bool, tier: int) -> int:
 	return maxi(1, tier) if owned else 0
 
 
-## The next deed Odo can sell; {} without a house or at the Manor.
+## The next deed Odo can sell; {} without a house or at the Castle.
 static func next_house_tier(owned: bool, tier: int) -> Dictionary:
 	var current := house_tier(owned, tier)
 	if current == 0:

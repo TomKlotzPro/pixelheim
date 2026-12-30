@@ -22189,6 +22189,10 @@ msgid "A fountain sings in the plaza. Builders raise new roofs. Word spreads."
 msgstr "Une fontaine chante sur la place. Les bâtisseurs montent de nouveaux toits. La nouvelle se répand."
 
 #: assets/data/town.json
+msgid "A great hall round the old house: pillars, stained glass, a throne. The whole village builds it, and all you have moves in."
+msgstr "Une grande salle autour de la vieille maison : des piliers, des vitraux, un trône. Tout le village la bâtit, et vos affaires y emménagent."
+
+#: assets/data/town.json
 msgid "A heavy iron coffer, and a chest that glints when it's opened."
 msgstr "Un lourd coffre de fer, et un autre qui scintille quand on l'ouvre."
 
@@ -22327,6 +22331,10 @@ msgstr "Joss le bâtisseur"
 #: assets/data/town.json
 msgid "Canopy Bed"
 msgstr "Lit à baldaquin"
+
+#: assets/data/town.json
+msgid "Castle"
+msgstr "Château"
 
 #: assets/data/town.json
 msgid "Cellar Barrels"
@@ -22505,8 +22513,8 @@ msgid "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we
 msgstr "Le maire Aldric : « Il me fallait un bras droit. Le mien est occupé à écrire. Le jour où nous serons un bourg, le conseil voudra une tête. Avec une maisonnette, tout de même. »"
 
 #: assets/data/town.json
-msgid "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. It's the best deal I ever signed.\""
-msgstr "Le maire Aldric : « Je reste maire. À moi les formulaires, à vous tout le reste. La meilleure affaire que j'aie signée. »"
+msgid "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\""
+msgstr "Le maire Aldric : « Je reste maire. À moi les formulaires, à vous tout le reste. Passez donc voir Odo : il a dessiné un plan. Il y a des tours dessus. »"
 
 #: assets/data/town.json
 msgid "Mayor Aldric: \"The council voted: eleven hands and a paw. The dog insisted. A city, now, would want a boss. And a boss wants a manor.\""
@@ -22841,6 +22849,10 @@ msgid "The weapon rack"
 msgstr "Le râtelier d'armes"
 
 #: assets/data/town.json
+msgid "They built it round the old house. The door is the same: it knows you."
+msgstr "On l'a bâti autour de la vieille maison. La porte n'a pas changé : elle vous connaît."
+
+#: assets/data/town.json
 msgid "Torches along Upper Street and by the square, so the night has edges."
 msgstr "Des torches sur la Grand-Rue et la place, pour que la nuit ait des contours."
 
@@ -22927,6 +22939,10 @@ msgstr "Vous voilà bras droit du maire."
 #: assets/data/town.json
 msgid "Your best weapons between two suits of armour."
 msgstr "Vos meilleures armes entre deux armures."
+
+#: assets/data/town.json
+msgid "Your castle."
+msgstr "Votre château."
 
 #: assets/data/town.json
 msgid "Your cottage."
@@ -24216,6 +24232,10 @@ msgstr "Signer le titre"
 msgid "done"
 msgstr "terminé"
 
+#: scripts/counters/home_tab.gd
+msgid "for the boss"
+msgstr "pour le chef"
+
 #: scripts/counters/quench_tab.gd
 msgid "Quenching adds +1 %s, for gold and a gem; each time costs half again."
 msgstr "La trempe ajoute +1 %s, contre de l'or et une gemme ; chaque fois coûte moitié plus."
@@ -24619,6 +24639,26 @@ msgstr "Des lanternes descendent la rivière."
 #: scripts/features/river_lanterns/feature.gd
 msgid "You set a lantern on the river. It catches up with the others."
 msgstr "Vous posez une lanterne sur la rivière. Elle rattrape les autres."
+
+#: scripts/features/throne/feature.gd
+msgid "From up here you can see everything. Even the cheese Bram hid behind a pillar."
+msgstr "D'ici, on voit tout. Même le fromage que Bram a caché derrière un pilier."
+
+#: scripts/features/throne/feature.gd
+msgid "It's a chair. Taller than most, and yours."
+msgstr "C'est un fauteuil. Plus haut que les autres, et c'est le vôtre."
+
+#: scripts/features/throne/feature.gd
+msgid "The pigeon on the pillar is asleep. It has seen others come and go."
+msgstr "Le pigeon dort sur son pilier. Il en a vu passer d'autres."
+
+#: scripts/features/throne/feature.gd
+msgid "Your feet don't touch the ground. Nobody needs to know."
+msgstr "Vos pieds ne touchent pas le sol. Personne n'a besoin de le savoir."
+
+#: scripts/features/throne/feature.gd
+msgid "Your old satchel hangs on the arm. There's still a letter in it."
+msgstr "Votre vieille sacoche pend à l'accoudoir. Il reste une lettre dedans."
 
 #: scripts/features/tide/flood.gd
 msgid "High and dry"
@@ -26555,6 +26595,10 @@ msgstr "Le village n'est pas encore prêt pour moi."
 #: scripts/state/household.gd
 msgid "%s, bought. It's in place the next time you walk in."
 msgstr "%s : c'est acheté. Ce sera en place à votre prochaine visite."
+
+#: scripts/state/household.gd
+msgid "A castle takes a whole village to build. They'd do it for the boss of Pixelheim."
+msgstr "Un château, il faut tout un village pour le bâtir. Pour le chef de Pixelheim, on le ferait."
 
 #: scripts/state/household.gd
 msgid "A proper workbench would fit this shelf. Tools and parts cost %d gold."

@@ -288,6 +288,7 @@ static func daylight(at: Vector2, radius: float, color: Color, energy: float, sh
 
 static var _spill: Texture2D
 static var _shaft: Texture2D
+static var _stained: Texture2D
 
 
 ## A lit window's light (PIX-311): a little round the glass on the wall, and
@@ -308,13 +309,25 @@ static func shaft() -> Texture2D:
 	return _shaft
 
 
+## The same through stained glass, thrown on the floor upside down: the red of
+## its foot nearest the wall, then its road and its hills, then its sky.
+static func stained() -> Texture2D:
+	if _stained == null:
+		var glass := Gradient.new()
+		glass.offsets = [0.0, 0.2, 0.4, 0.62, 1.0]
+		glass.colors = [Color(1.0, 0.42, 0.4), Color(1.0, 0.5, 0.42), Color(1.0, 0.86, 0.42), Color(0.55, 1.0, 0.66), Color(0.5, 0.78, 1.0)]
+		_stained = cast(0.4, 0.2, 0.08, 0.0, 0.7, 0.7, glass)
+	return _stained
+
+
 ## A light thrown down from a window, TEXTURE_PX square, its middle at the
 ## foot of the wall: below it a band `width` wide at the top (a share of the
 ## half size) widening by `spread` and leaning by `lean` as it goes down,
 ## soft at its sides from `edge` of its width and fading to nothing at the
 ## bottom (the steeper, the higher `fade`); above it a soft `halo` round the
-## middle. Smooth, as every light is: built small and scaled up.
-static func cast(lean: float, width: float, spread: float, halo: float, fade := 2.0, edge := 0.3) -> Texture2D:
+## middle. Smooth, as every light is: built small and scaled up. `tint`: its
+## colour down the band, white without.
+static func cast(lean: float, width: float, spread: float, halo: float, fade := 2.0, edge := 0.3, tint: Gradient = null) -> Texture2D:
 	var size := 32
 	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
 	for y in size:
@@ -326,7 +339,7 @@ static func cast(lean: float, width: float, spread: float, halo: float, fade := 
 				var across := absf(u - lean * v) / (width + spread * v)
 				amount = (1.0 - smoothstep(edge, 1.0, across)) * pow(1.0 - v, fade) * smoothstep(0.0, 0.05, v)
 			amount = maxf(amount, halo * (1.0 - smoothstep(0.0, 0.32, Vector2(u, v * 1.3).length())))
-			image.set_pixel(x, y, Color(1, 1, 1, amount))
+			image.set_pixel(x, y, Color(tint.sample(maxf(v, 0.0)) if tint != null else Color.WHITE, amount))
 	image.resize(TEXTURE_PX, TEXTURE_PX, Image.INTERPOLATE_BILINEAR)
 	return ImageTexture.create_from_image(image)
 

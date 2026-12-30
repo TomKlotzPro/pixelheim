@@ -35,7 +35,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
 | a story scene's props, the five keepsakes, Bram's beam | `story.py` | `story` | `Cutscene` (a `prop` step), `LampArt.five`, `Npc._pin` |
-| rooms | `rooms.py`, `furniture.py`, `furniture_lived.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
+| rooms | `rooms.py`, `furniture*.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
@@ -95,8 +95,8 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 ## A room
 
-1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`, what tells who lives there in `furniture_lived.py`.
-2. Lay it out in `assets/data/interiors.json`, by map id: `shell`, then `pieces` as `[name, x, y, dx, dy]`. A name is looked up in the furniture, the rooms and the things.
+1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`, who lives there in `furniture_lived.py`, the castle in `furniture_royal.py`.
+2. Lay it out in `assets/data/interiors.json`, by map id: `shell`, then `pieces` as `[name, x, y, dx, dy]`. Names are looked up in the furniture, rooms and things.
 3. Name the map in `RoomArt.ROOMS`, and in `STONE_ROOMS` for a floor of flags or `WINDOWLESS` when no day comes in.
 4. `test_interiors` holds the sizes, the places, the windows, and every way open.
 

@@ -1598,8 +1598,10 @@ def everything():
     out['still'] = stand([still(i) for i in range(4)], 2, 1, flame=[9, 32])
     out['candelabra'] = stand([c for c, _ in tall], 1, 1, flame=tall[0][1])
     out.update(laid())
-    from furniture_lived import lived  # here, as it draws with what is above
+    from furniture_lived import lived  # here, as they draw with what is above
+    from furniture_royal import royal
     out.update(lived())
+    out.update(royal())
     return out
 
 

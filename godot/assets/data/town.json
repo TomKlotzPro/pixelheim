@@ -65,7 +65,7 @@
         "house": 3,
         "name": "the boss of Pixelheim",
         "said": "You're the boss of Pixelheim now.",
-        "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. It's the best deal I ever signed.\""
+        "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\""
       }
     ]
   },
@@ -355,7 +355,16 @@
   "houseTiers": [
     {"tier": 1, "name": "Cosy Hut", "cost": 0},
     {"tier": 2, "name": "Cottage", "cost": 5000, "line": "Your cottage.", "detail": "A third window under the roof, and roses. Nobody planted the roses."},
-    {"tier": 3, "name": "Manor", "cost": 12000, "line": "Your manor.", "detail": "A storey, a wing and a tower. The pigeons moved in before the roof was on."}
+    {"tier": 3, "name": "Manor", "cost": 12000, "line": "Your manor.", "detail": "A storey, a wing and a tower. The pigeons moved in before the roof was on."},
+    {
+      "tier": 4,
+      "name": "Castle",
+      "cost": 30000,
+      "standing": 4,
+      "offer": "A great hall round the old house: pillars, stained glass, a throne. The whole village builds it, and all you have moves in.",
+      "line": "Your castle.",
+      "detail": "They built it round the old house. The door is the same: it knows you."
+    }
   ],
   "homeImprovements": [
     {
