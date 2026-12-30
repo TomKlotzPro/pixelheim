@@ -5,12 +5,12 @@
       "giver": "innkeeper",
       "name": "Slime Trouble",
       "brief": "Slimes have crept into what's left of Sela's stores. Thin their numbers.",
-      "where": "In the fields east of the village gate.",
+      "where": "Past the north gate, on the right.",
       "objective": {"kind": "kill", "monsterId": "slime", "count": 3, "label": "Slimes flattened"},
       "reward": {"gold": 60, "xp": 20},
       "ask": [
         "Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder.",
-        "Flatten three of them in the fields east of town and there's coin in it for you. I'd like to keep the rest of the ladder."
+        "Flatten three of them, out past the north gate, and there's coin in it for you. I'd like to keep the rest of the ladder."
       ],
       "accepted": "Three fewer slimes in the world and there's coin in it for you.",
       "completed": "The stores thank you. So does my nose. Here - you've earned it."
@@ -151,10 +151,10 @@
       "id": "maren_relics",
       "giver": "elder",
       "name": "Relics of the Five",
-      "brief": "Only what the five climbers left behind will open the mountain's gate.",
+      "brief": "The old wardens barred the mountain's gate when only one of the five came home. What the others left behind will open it.",
       "objective": {"kind": "relics", "items": ["tams_ladle", "black_ingot", "oskars_shield", "lianes_lantern"], "count": 4, "label": "Relics brought home"},
       "reward": {"gold": 0, "xp": 300},
-      "accepted": "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the others left behind will open it: Tam's ladle, the black iron, Oskar's shield, Liane's lantern. My letters know the way. Bring me all four.",
+      "accepted": "The mountain's gate opens for four things, courier: Tam's ladle, the black iron, Oskar's shield, Liane's lantern. My letters know the way. Bring me all four.",
       "completed": "Tam, the iron, Oskar, Liane. All four, home. ...Sit with me a while, courier. You've carried everyone's words but mine."
     },
     {
@@ -1090,8 +1090,8 @@
           {
             "id": "slimes",
             "when": {"kind": "questDone", "questId": "slime_trouble"},
-            "text": "Flatten three slimes in the fields east of town",
-            "hint": "Slimes nest in the fields east of the town gate. Three of them, and Sela pays."
+            "text": "Flatten three slimes in the fields past the north gate",
+            "hint": "Out by the north gate, then turn right: slimes, by somebody's old tent. Three of them, and Sela pays."
           },
           {
             "id": "tin",
@@ -1425,7 +1425,7 @@
       {"who": "", "line": "Nobody spoke for a while."},
       {"who": "mayor", "line": "Then we rebuild. With what, I couldn't tell you."},
       {"who": "elder", "line": "You carried bad news a long way, and you didn't run from the fire. Stay a while."},
-      {"who": "elder", "line": "Fafnyr will come back for what's left of us. Unless someone climbs.", "shadow": true},
+      {"who": "elder", "line": "That was Fafnyr. A dragon always comes back for the rest. Unless someone climbs.", "shadow": true},
       {"who": "", "line": "The Chancellor's courier should have ridden south by noon. You stayed.", "tagline": true}
     ],
     "dayCard": {"title": "Pixelheim", "subtitle": "Day one"},
@@ -1434,7 +1434,7 @@
       "level": 1,
       "elite": true,
       "name": "Ash Hound",
-      "cells": [[38, 8], [42, 9]],
+      "cells": [[37, 10], [43, 11]],
       "cleared": "The hounds crumble into cinders. Someone is calling from Upper Street.",
       "taught": "A roll like that slips their teeth. Someone is calling from Upper Street."
     },

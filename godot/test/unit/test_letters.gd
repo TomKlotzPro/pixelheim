@@ -245,7 +245,7 @@ func test_the_main_quest_is_v2s_eight_chapters_and_the_last() -> void:
 	])
 	var first: Array = MainQuest.chapters()[0]["steps"].slice(0, 4)
 	assert_eq(first.map(func(step: Dictionary) -> String: return step["text"]), [
-		"Ask Sela the innkeeper for work", "Flatten three slimes in the fields east of town",
+		"Ask Sela the innkeeper for work", "Flatten three slimes in the fields past the north gate",
 		"Help Maren dig through what's left of her house", "Rebuild Sela's inn at the projects board",
 	])
 
