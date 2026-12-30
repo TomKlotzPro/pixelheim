@@ -19,6 +19,9 @@ HAND = {
     'keep': [[-76, 76, 61, -76, 76, 61, 'flat'], [-76, -38, 94, -57, -57, 134, 'point'], [39, 76, 94, 57, 57, 134, 'point'], [-30, 31, 117, -8, 8, 132, 'point']],
     'observatory': [[-63, 63, 36, -58, 57, 59, 'ridge'], [-30, 34, 66, -12, 16, 96, 'point'], [-35, -12, 72, -34, -26, 99, 'point']],
     'guard_b': [[-32, 37, 58, -32, 37, 58, 'flat'], [-32, 2, 74, -16, -16, 84, 'point'], [13, 37, 67, 27, 27, 87, 'point']],
+    'castle_great': [[-228, 254, 106, -222, 180, 152, 'ridge'], [-292, -226, 160, -292, -226, 160, 'round'], [-62, 32, 214, -32, 2, 270, 'ridge'], [28, 54, 238, 41, 41, 291, 'point'],
+                     [-65, -29, 130, -47, -47, 192, 'point'], [28, 66, 123, 47, 47, 166, 'point'], [113, 145, 205, 129, 129, 274, 'point'], [163, 209, 139, 186, 186, 186, 'point'],
+                     [227, 285, 160, 256, 256, 236, 'point'], [265, 295, 76, 280, 280, 116, 'point']],
     'lighthouse_dark': LIGHTHOUSE, 'lighthouse_mended': LIGHTHOUSE, 'lighthouse_lit': LIGHTHOUSE,
 }
 
@@ -97,7 +100,7 @@ if __name__ == '__main__':
     import sys
     from PIL import Image, ImageDraw
     cells = []
-    for family in ('houses_town', 'houses_homes', 'houses_sites', 'houses_hubs', 'houses_hero'):
+    for family in ('houses_town', 'houses_homes', 'houses_sites', 'houses_hubs', 'houses_hero', 'houses_castle'):
         sheet = Image.open('assets/world/%s.png' % family).convert('RGBA')
         for name, facts in json.load(open('assets/world/%s.json' % family)).items():
             x, y, w, h = facts['at']
