@@ -108,7 +108,7 @@
     "Restoration": {"self": "vitality_heal", "light": "80ff99"},
     "Time": {"self": "haste", "light": "7fe8ff"},
     "Ranged": {"fly": "arrow", "hit": "impact", "light": "ffe08a"},
-    "Rogue": {"hit": "backstab", "light": "b48cff"},
+    "Rogue": {"hit": "backstab", "light": "ffe2b0"},
     "Dark": {"fly": "dark_ring", "hit": "dark_spike", "light": "c070ff"},
     "Poison": {"fly": "dark_ring", "hit": "poison_skull", "light": "9de35a"},
     "Vampiric": {"fly": "blood_ring", "hit": "vampiric_bite", "light": "ff5a6e"},
