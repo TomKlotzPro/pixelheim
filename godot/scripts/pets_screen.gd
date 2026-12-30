@@ -117,7 +117,7 @@ func _little() -> Array[Dictionary]:
 		var enough := GameState.pack.gold >= price
 		out.append({
 			"pet": id, "picture": head(id, 0, one["coats"][0]["id"]), "label": one["ages"][0], "enabled": enough, "why": Text.t("Not enough gold."),
-			"line": one.get("fights", ""), "words": one.get("words", ""), "action": _ask_coat.bind(id),
+			"line": one.get("does", ""), "words": one.get("words", ""), "action": _ask_coat.bind(id),
 		}.merged({"note": Text.t("FREE, the first one")} if price == 0 else {"cost": {"gold": price}}))
 	if town.town_tier < Town.MAX_TIER:
 		var says := Text.t("Not yet. It hasn't finished deciding what it is.")
@@ -142,7 +142,7 @@ func _named() -> Array[Dictionary]:
 	var price := Pets.price(GameState.settlement, kind)
 	var adopt := {
 		"picture": head(kind, 0, coat), "label": Text.t("Adopt %s") % called, "enabled": called != "", "why": Text.t("It needs a name."), "verb": Text.t("adopt"),
-		"gold": price, "line": Pets.kind(kind).get("fights", ""), "words": Text.t("The coat and the name are for life. The rest of it changes four times."), "action": _adopt,
+		"gold": price, "line": Pets.kind(kind).get("does", ""), "words": Text.t("The coat and the name are for life. The rest of it changes four times."), "action": _adopt,
 	}
 	return [
 		adopt.merged({"note": Text.t("FREE, the first one")} if price == 0 else {"cost": {"gold": price}}),
@@ -158,9 +158,9 @@ func _beside() -> Array[Dictionary]:
 		var mine := Pets.kept(town, id)
 		var age := Pets.age(town, id)
 		out.append({
-			"pet": id, "picture": head(id, age, mine["coat"]), "label": mine["name"], "done": id == with, "enabled": id != with, "why": Text.t("%s is with you already.") % mine["name"],
+			"pet": id, "picture": head(id, age, mine["coat"]), "label": mine["name"], "typed": true, "done": id == with, "enabled": id != with, "why": Text.t("%s is with you already.") % mine["name"],
 			"note": Text.t("%s, level %d") % [Text.t(Pets.kind(id)["ages"][age]), Pets.level(town, id)],
-			"line": Pets.kind(id).get("fights", ""), "words": "", "verb": Text.t("take"), "action": _take.bind(id),
+			"line": Pets.kind(id).get("does", ""), "words": "", "verb": Text.t("take"), "action": _take.bind(id),
 		})
 	if not out.is_empty():
 		out.append({
@@ -257,6 +257,7 @@ func _written() -> void:
 		return
 	var over := field
 	field = null
+	over.focus_exited.disconnect(_written)
 	var said := Pets.name_of(over.text)
 	called = said if said != "" else called
 	over.queue_free()
@@ -265,6 +266,9 @@ func _written() -> void:
 
 
 func _command(event: InputEvent) -> Callable:
+	if field != null:
+		# The keys write; what reaches here (a pad's E, Esc) keeps the name.
+		return _written if event.is_action_pressed("interact") or _closes_on(event) else Callable()
 	if step != KIND and _closes_on(event):
 		return _back
 	if step == KIND:
@@ -276,9 +280,6 @@ func _command(event: InputEvent) -> Callable:
 
 ## A step back: the name to the coat, the coat to who.
 func _back() -> void:
-	if field != null:
-		_written()
-		return
 	_to(step - 1)
 	status.text = ""
 	Sound.play("ui_page")

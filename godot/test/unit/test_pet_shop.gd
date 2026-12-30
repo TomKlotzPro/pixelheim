@@ -70,14 +70,53 @@ func test_it_crowds_nobody_at_any_age() -> void:
 				assert_true([Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].any(func(by: Vector2i) -> bool: return seen.has(cell + by)), "age %d: the chest %s" % [tier, chest["id"]])
 
 
-## Two at most in her window, the newest first; those who stay wait in the yard.
+## The kinds for sale in her window; the hero's own who stay behind in the
+## yard's basket, or on the straw once nothing else lies there.
 func test_who_is_seen_there() -> void:
 	var town: SettlementState = state.settlement
-	assert_eq(ShopPets.in_window(town), ["cat", "dog"])
-	assert_eq(ShopPets.in_yard(town), [])
+	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [["cat", "dog"], []])
 	Pets.adopt(town, "dog", "Biscuit", "fawn")
-	Pets.adopt(town, "cat", "Pebble", "grey")
-	assert_eq(ShopPets.in_window(town), [])
-	assert_eq(ShopPets.in_yard(town), ["dog"], "the one beside the hero is not at home")
+	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [["cat"], []], "the one beside the hero is not at home")
 	Pets.take(town, "")
-	assert_eq(ShopPets.in_yard(town), ["dog", "cat"])
+	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [["cat"], ["dog"]])
+	Pets.adopt(town, "cat", "Pebble", "grey")
+	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [["dog"], []])
+	Pets.take(town, "")
+	assert_eq([ShopPets.in_window(town), ShopPets.in_basket(town)], [["dog"], ["cat"]])
+
+
+## The keys that move and choose write its name, as every other does, and Enter
+## keeps it; so does a pad's E.
+func test_the_name_typed_is_the_name_it_has() -> void:
+	var before := GameState.settlement.pets
+	GameState.settlement.pets = {}
+	var page := PetsScreen.new()
+	add_child_autofree(page)
+	page._ask_coat("dog")
+	page._ask_name("russet")
+	page._refresh()
+	assert_eq(page.called, "Conker", "one is put forward")
+	page._write()
+	for letter: String in ["d", "e", "s", "q", "z"]:
+		_press(OS.find_keycode_from_string(letter.to_upper()), letter.unicode_at(0))
+	assert_eq(page.field.text, "desqz", "written over the one put forward")
+	_press(KEY_ENTER)
+	assert_eq([page.called, page.field, page.step], ["desqz", null, PetsScreen.NAME])
+	page._write()
+	page.field.text = "   "
+	var pad := InputEventAction.new()
+	pad.action = "interact"
+	pad.pressed = true
+	get_viewport().push_input(pad)
+	assert_eq([page.called, page.field], ["desqz", null], "nothing written leaves the one it had")
+	assert_eq(GameState.settlement.pets, {}, "and nobody is adopted yet")
+	GameState.settlement.pets = before
+
+
+func _press(code: Key, letter := 0) -> void:
+	var key := InputEventKey.new()
+	key.keycode = code
+	key.physical_keycode = code
+	key.unicode = letter
+	key.pressed = true
+	get_viewport().push_input(key)

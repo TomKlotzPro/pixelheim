@@ -2,7 +2,7 @@ extends Feature
 ## areas: town +town-age*
 ## Hortense's shop on the south street (town.json's work `pet_shop`, Pets):
 ## the little ones for sale asleep on the window's straw, those of the hero's
-## who stay behind in the yard (ShopPets), and E at the door or the window opens
+## who stay behind in the window or the yard (ShopPets), and E at the door or the window opens
 ## her page (PetsScreen), as E on her does (npcs.json's `opens`).
 
 ## Its front: the half door, and the window beside it.
@@ -20,7 +20,7 @@ var _day := -1
 var _letter := ""
 
 
-## One bought leaves the window, one left behind is in the yard; and the
+## One bought leaves the window, one left behind is seen there; and the
 ## morning after the village has grown, a word from Hortense on who came in
 ## waits for the hero in town.
 func every_second(world: World) -> void:
@@ -57,12 +57,12 @@ static func _front(world: World, cell: Vector2i) -> bool:
 
 # --- The report's fields, by name ---------------------------------------------
 
-## Who lies in the window, who waits in the yard, and who is beside the hero.
+## Who lies in the window, who in the basket, and who is beside the hero.
 func field_petshop(report: HarnessReport) -> String:
 	if report.world.map == null or not ShopPets.stands(report.world.map.id):
 		return ""
 	var town := GameState.settlement
-	return "window %s; yard %s; beside %s" % [_list(ShopPets.in_window(town)), _list(ShopPets.in_yard(town)), Pets.beside(town) if Pets.beside(town) != "" else "nobody"]
+	return "window %s; basket %s; beside %s" % [_list(ShopPets.in_window(town)), _list(ShopPets.in_basket(town)), Pets.beside(town) if Pets.beside(town) != "" else "nobody"]
 
 
 static func _list(ids: Array) -> String:

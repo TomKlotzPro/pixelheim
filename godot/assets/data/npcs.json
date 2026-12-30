@@ -879,7 +879,7 @@
       "id": "hortense",
       "about": "Hortense in front of her shop (Pets), once it is built. `opens` is her counter, a page of its own (PetsScreen). Mabel's figure stands in until her own is drawn: `sprite` is then `hortense`.",
       "mapId": "town",
-      "x": 27,
+      "x": 28,
       "y": 33,
       "sprite": "mabel",
       "name": "Hortense",

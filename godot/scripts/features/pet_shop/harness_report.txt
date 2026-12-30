@@ -1,4 +1,4 @@
 # Hortense's shop: `field | says`, as the core's (scripts/harness_fields/),
 # which it joins after its head, by name; its function is
 # `field_petshop(report)` in feature.gd.
-petshop | Hortense's shop, once it stands and the hero is in town: which kinds sleep in its window, which of the hero's animals wait in its yard, and which is beside them: window cat.dog; yard nobody; beside nobody
+petshop | Hortense's shop, once it stands and the hero is in town: who sleeps in its window (the kinds for sale, or one of the hero's), which of the hero's animals in the yard's basket, and which is beside them: window cat.dog; basket nobody; beside nobody

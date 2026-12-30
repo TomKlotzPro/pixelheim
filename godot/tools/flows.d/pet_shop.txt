@@ -3,20 +3,22 @@
 # before the village's eyes, by day and by night.
 shop-board | --map town --town-tier 1 --seen hortense_met hall overflow --lang fr | open=town_hall_screen overflow=0 works=pet_shop | town quest screen
 shop-not-met | --map town --town-tier 1 hall | open=town_hall_screen works=none | town quest screen
-shop-funded | --map town --town-tier 1 --seen hortense_met --potions forest_herb:3 hall --keys s,e --wait 1.6 | open=none gold=19900 petshop=window.cat.dog;.yard.nobody;.beside.nobody | town quest screen
+shop-funded | --map town --town-tier 1 --seen hortense_met --potions forest_herb:3 hall --keys s,e --wait 1.6 | open=none gold=19900 petshop=window.cat.dog;.basket.nobody;.beside.nobody | town quest screen
 shop-rises | --map town --town-tier 1 --rise pet_shop --wait 1.6 | open=reveal_screen rise=built | town story screen
 # E at her window opens the page, in French and in large text, nothing written over anything.
-shop-page | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait --wait 0.4 overflow --lang fr large | open=pets_screen overflow=0 petshop=window.cat.dog;.yard.nobody;.beside.nobody | town trade
+shop-page | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait --wait 0.4 overflow --lang fr large | open=pets_screen overflow=0 petshop=window.cat.dog;.basket.nobody;.beside.nobody | town trade
 # The covered basket is for later.
-shop-basket | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,s,wait,s,wait,s,wait,e,wait --wait 0.4 overflow --lang fr | open=pets_screen gold=400 overflow=0 petshop=window.cat.dog;.yard.nobody;.beside.nobody | town trade
+shop-basket | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,s,wait,s,wait,s,wait,e,wait --wait 0.4 overflow --lang fr | open=pets_screen gold=400 overflow=0 petshop=window.cat.dog;.basket.nobody;.beside.nobody | town trade
 # The first one is free: who, its coat, and E adopts it by the name put forward.
-shop-first-free | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait --wait 1.4 | open=none gold=400 petshop=window.cat;.yard.nobody;.beside.dog | town trade
-# The second is paid for, and the first waits in the yard; with too little gold nobody comes.
-shop-second-paid | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait,e,wait,e,wait --wait 1.4 | open=none gold=250 petshop=window.nobody;.yard.dog;.beside.cat | town trade
-shop-too-poor | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 100 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait --wait 1.4 | open=pets_screen gold=100 petshop=window.cat;.yard.nobody;.beside.dog | town trade
+shop-first-free | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait --wait 1.4 | open=none gold=400 petshop=window.cat;.basket.nobody;.beside.dog | town trade
+# The second is paid for, and the first waits in the window; with too little gold nobody comes.
+shop-second-paid | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait,e,wait,e,wait --wait 1.4 | open=none gold=250 petshop=window.dog;.basket.nobody;.beside.cat | town trade
+shop-too-poor | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 100 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait --wait 1.4 | open=pets_screen gold=100 petshop=window.cat;.basket.nobody;.beside.dog | town trade
 # Who comes along: with nothing left to buy the page opens on them. The dog
 # again, then nobody at all.
-shop-swap | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait --wait 1.4 | open=pets_screen petshop=window.nobody;.yard.cat;.beside.dog | town trade
-shop-alone | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,d,wait,s,wait,e,wait --wait 1.4 | open=pets_screen petshop=window.cat;.yard.dog;.beside.nobody | town trade
+shop-swap | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait --wait 1.4 | open=pets_screen petshop=window.cat;.basket.nobody;.beside.dog | town trade
+shop-alone | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --purse 400 --keys w,e,wait,e,wait,e,wait,e,wait,e,wait,wait,e,wait,d,wait,s,wait,e,wait --wait 1.4 | open=pets_screen petshop=window.cat;.basket.dog;.beside.nobody | town trade
 # Hortense herself opens the same page.
-shop-hortense | --map town --at 26,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --keys d,e,wait --wait 0.4 | open=pets_screen | town trade
+shop-hortense | --map town --at 27,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --keys d,e,wait --wait 0.4 | open=pets_screen | town trade
+# Lengthened words still fit the three steps.
+shop-long-words | --map town --at 24,33 --town-tier 1 --built pet_shop --day 3 --hour 11:00 --keys w,e,wait,e,wait,e,wait,e,wait --wait 0.8 --pseudo large overflow | open=pets_screen overflow=0 | town trade lang

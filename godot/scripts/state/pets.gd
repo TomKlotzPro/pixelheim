@@ -7,8 +7,6 @@ class_name Pets
 ## save's `settlement.pets`: {own: {kind: {name, coat, xp}}, with: kind}.
 
 const AGES := 5
-## The most letters a name has, theirs as the hero's.
-const NAME_MOST := 16
 
 
 static func data() -> Dictionary:
@@ -41,6 +39,10 @@ static func letter(town: SettlementState, seen: Array, kinds: Array = data()["ki
 static func price(town: SettlementState, id: String) -> int:
 	var gift := func(of: String) -> bool: return kind(of).get("gift", false)
 	return 0 if gift.call(id) and not town.pets.get("own", {}).keys().any(gift) else int(kind(id)["price"])
+
+
+## The most letters a name has, theirs as the hero's.
+const NAME_MOST := 16
 
 
 ## `called` as a name is kept: no longer than the hero's own may be, "" when
