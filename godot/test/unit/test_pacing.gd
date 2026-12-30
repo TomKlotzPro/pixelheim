@@ -23,17 +23,17 @@ const STAGES := [
 	{"id": "town", "sweep": ["forest", "marsh"], "hunt": "", "quests": [
 		"slime_trouble", "cheese_run", "herbs_for_vex", "hildas_buckler", "wren_leather", "iva_reeds", "wren_apples", "iva_herbs", "odile_letters"]},
 	{"id": "coast", "sweep": ["coast", "seacave"], "hunt": "tidecaller", "quests": [
-		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "rook_captain", "pip_fish", "sela_rum", "ola_mermaid"]},
+		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "rook_captain", "pip_fish", "sela_rum", "sela_spoon", "ola_mermaid"]},
 	# The Ash's packs, and its burnt steads' keepsakes carried home (PIX-448).
 	{"id": "road", "sweep": [], "packs": ["ash_1", "ash_2"], "hunt": "", "quests": [
-		"wren_road", "iva_fever", "keepsake_bram", "keepsake_hilda", "keepsake_sela", "keepsake_vex", "keepsake_ana"]},
+		"wren_road", "wren_boots", "iva_fever", "keepsake_bram", "keepsake_hilda", "keepsake_sela", "keepsake_vex", "keepsake_ana"]},
 	{"id": "mines", "sweep": ["mines", "shafts"], "hunt": "seam_warden", "quests": [
 		"letter_pell", "garrick_crew", "garrick_seam", "garrick_helm", "dagny_carts", "pell_canary", "hildas_ore", "bram_shaftcheese", "brann_goblin"]},
 	{"id": "deepwood", "sweep": ["deepwood"], "hunt": "", "quests": ["loras_lute", "tomas_golems", "mira_moss", "bertil_tree"]},
 	{"id": "castle", "sweep": ["castle", "cellars"], "hunt": "hollow_captain", "quests": [
 		"letter_hale", "ulla_turncoats", "ulla_captain", "teo_rest", "teo_steel", "fenwick_locket", "ana_badge", "mabel_watchword"]},
 	{"id": "frost", "sweep": ["frost", "icecave"], "hunt": "rimefang", "quests": [
-		"letter_aske", "aske_wolves", "aske_rimefang", "gunnar_strongbox", "gunnar_wagon", "linnea_lilies", "linnea_icefin", "linnea_hood", "mira_fur", "gunnar_wail"]},
+		"letter_aske", "aske_wolves", "aske_rimefang", "gunnar_strongbox", "gunnar_wagon", "linnea_lilies", "linnea_icefin", "linnea_hood", "mira_fur", "mira_thimble", "gunnar_wail"]},
 	# The four keepsakes home: Maren's turn-in, and Mirelle's asks that wait
 	# on the relics (the vault's gems, the Deepwood's trolls).
 	{"id": "gate", "sweep": [], "hunt": "", "quests": ["maren_relics", "mirelle_vault", "mirelle_ink", "mirelle_caravan"]},

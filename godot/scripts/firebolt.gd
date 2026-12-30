@@ -122,7 +122,7 @@ func _physics_process(delta: float) -> void:
 	for who in Fought.caught(world, _strikes, [get_instance_id()]):
 		if who != world.player and _through:
 			continue
-		var took := Fought.hurt(world, who, caster, power, position, caster.get("inflicts"))
+		var took := Fought.hurt(world, who, caster, power, position, caster.get("inflicts"), true, true)
 		# Dodged or warded, take_hit has its own sound: the strike only lands.
 		if took > 0:
 			var fire := look == "flame"

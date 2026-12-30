@@ -22,6 +22,13 @@ func _ready() -> void:
 	loot.world = world
 	loot.fx = self
 	add_child(loot, false, Node.INTERNAL_MODE_FRONT)
+	GameState.unique_given.connect(_given)
+
+
+## One of a kind handed over by somebody: shown as one out of a chest is, once
+## the talk is over.
+func _given(item_id: String) -> void:
+	loot.keepsake(item_id, world.player.global_position, 0.0)
 
 
 ## A win's colours over the world (PIX-245): XP in a sea-glass green no
@@ -710,12 +717,15 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := fals
 ## out of it, named, and hangs there in its light (LootPop.keepsake); anything
 ## else floats up `over` it as any win does.
 func show_find(gains: Dictionary, feet: Vector2, over: Vector2, at_once := false) -> void:
+	var rest := gains.duplicate(true)
 	for item: Dictionary in gains["items"]:
 		if Catalog.is_unique(item["id"]):
-			Gains.merge(floated, gains)
+			rest["items"].erase(item)
+			var kept := Gains.none()
+			kept["items"].append(item)
+			Gains.merge(floated, kept)
 			loot.keepsake(item["id"], feet, 0.0)
-			return
-	show_gains(gains, feet + over, true, at_once)
+	show_gains(rest, feet + over, true, at_once)
 
 
 ## A unique's name over where it hangs, `at` its middle, and what it does under

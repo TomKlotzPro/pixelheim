@@ -309,6 +309,10 @@ func give_lantern(player: Player) -> void:
 	GameState.inventory_changed.connect(_tend_lantern)
 
 
+## How much further the lamp left on for the dead reaches.
+const GRAVE_LAMP_SHARE := 0.5
+
+
 ## How far the hero's lantern reaches, in pixels, with `share` more: from
 ## the larger reach `under` the ground (PIX-547).
 static func lantern_reach(share: float, under := false) -> float:
@@ -326,8 +330,11 @@ static func lantern_energy(under: bool) -> float:
 ## arm's reach: goblins and hero were one black shape in the mine's corners.
 func _tend_lantern() -> void:
 	if is_instance_valid(lantern):
-		var carried := Lights.carried(GameState.pack.items)
-		Lights.reach(lantern, lantern_reach(GameState.holdings.settler_share("lantern"), _under) if carried or not _under else BARE_REACH)
+		# The lamp left on for the dead reaches further than any other.
+		var lamp: bool = HeroRules.passives(GameState.hero, GameState.pack)["deadKeepOff"]
+		var carried := Lights.held(GameState.pack)
+		var share := GameState.holdings.settler_share("lantern") + (GRAVE_LAMP_SHARE if lamp else 0.0)
+		Lights.reach(lantern, lantern_reach(share, _under) if carried or not _under else BARE_REACH)
 		lantern.set_meta("energy", lantern_energy(_under) if carried else BARE_ENERGY if _under else 0.0)
 
 

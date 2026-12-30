@@ -121,7 +121,9 @@ func _land() -> void:
 	var won := GameState.spoils.fish(spot["id"], night, storm)
 	world.messages.log_lines(won["lines"])
 	var at := position + WorldFx.OVER_THING
-	world.fx.show_gains(won["gains"], at)
+	world.fx.show_find(won["gains"], position, WorldFx.OVER_THING)
+	if won["message"] != "":
+		world.messages.flash(won["message"])
 	var said := Text.t("Record: %d cm") if won["record"] else Text.t("%d cm")
 	# A record pops and stays to be read; a plain size rises and goes.
 	world.fx.float_text(said % won["size"], at + Vector2(0, -10), GOLD if won["record"] else WHITE, won["record"])

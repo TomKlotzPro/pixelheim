@@ -16,9 +16,19 @@ var owner: GameStateScript
 ## When the last blow came at the hero, warded or not (GameClock.played):
 ## the Aegis of the Ash's fight starts after a calm (PIX-376).
 var _last_blow_at := -INF
+## What a fight has seen of the uniques worn: the hat's one shot gone by, the
+## thimble's one mending; and when the mittens last froze anybody.
+var _missed := false
+var _sewn := false
+var _froze_at := -INF
+## Whether the last blow would have felled the hero, and the ferryman's coin
+## paid for it.
+var spared := false
 
 ## A blow after this long without one is a fight's first (PIX-376).
 const CALM_SECONDS := 10.0
+## The mittens freeze no more than one foe in so long.
+const FREEZE_SECONDS := 6.0
 
 
 func _init(state: GameStateScript) -> void:
@@ -27,19 +37,58 @@ func _init(state: GameStateScript) -> void:
 
 ## A monster's blow lands on the hero; returns true when it was the last.
 func hurt(amount: int) -> bool:
-	owner.hero.hp = maxi(0, owner.hero.hp - amount)
+	spared = owner.hero.hp > 0 and amount >= owner.hero.hp and _once_today("paysTheFerryman")
+	owner.hero.hp = 1 if spared else maxi(0, owner.hero.hp - amount)
 	owner.mark_dirty()
 	owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
 	return owner.hero.hp == 0
 
 
-## A blow comes at the hero at `now`: true when the Aegis of the Ash (or
-## the Warden's whole set, PIX-621) takes it whole (PIX-376), the first of
-## a fight, after CALM_SECONDS without one.
-func wards(now: float) -> bool:
+## Whether a worn `passive` that works once a day has its turn left, taken
+## now: kept with what was picked today (Gathering.is_ready).
+func _once_today(passive: String) -> bool:
+	if not HeroRules.passives(owner.hero, owner.pack)[passive] or not Gathering.is_ready(owner.world, passive):
+		return false
+	owner.world.gathered_at[passive] = int(owner.world.steps)
+	return true
+
+
+## A blow comes at the hero at `now`, a `shot` or not: true when the Aegis of
+## the Ash (or the Warden's whole set, PIX-621) takes it whole (PIX-376), the
+## first of a fight, after CALM_SECONDS without one; or when it is a fight's
+## first shot, and goes through the hat it has been through before.
+func wards(now: float, shot := false) -> bool:
 	var first := now - _last_blow_at >= CALM_SECONDS
 	_last_blow_at = now
-	return first and bool(HeroRules.passives(owner.hero, owner.pack)["blocksFirstBlow"])
+	if first:
+		_missed = false
+		_sewn = false
+	var worn := HeroRules.passives(owner.hero, owner.pack)
+	if first and worn["blocksFirstBlow"]:
+		return true
+	if not shot or _missed or not worn["missesFirstShot"]:
+		return false
+	_missed = true
+	return true
+
+
+## Struck to under a third of their health, once a fight, a hero with the
+## thimble on is sewn up by a quarter of it; how much took.
+func sews_up() -> int:
+	var most := int(owner.hero.stats["maxHp"])
+	if _sewn or owner.hero.hp <= 0 or owner.hero.hp * 3 >= most or not HeroRules.passives(owner.hero, owner.pack)["sewsUp"]:
+		return 0
+	_sewn = true
+	return heal_hero(ceili(most / 4.0))
+
+
+## Whether the foe that just bit the hero at `now` freezes for it (the
+## snowman's mittens).
+func freezes_back(now: float) -> bool:
+	if now - _froze_at < FREEZE_SECONDS or not HeroRules.passives(owner.hero, owner.pack)["freezesBack"]:
+		return false
+	_froze_at = now
+	return true
 
 
 ## A heal that lands, up to the cap; returns how much took.
@@ -110,7 +159,8 @@ func hp_restore(item: Dictionary) -> int:
 ## What drinking or eating `item` mends now, the Healers' Hall and the
 ## home's herbs counted (PIX-180).
 func mends(item: Dictionary) -> int:
-	return roundi(hp_restore(item) * _potency())
+	var more := float(HeroRules.passives(owner.hero, owner.pack)["foodBonus"]) if item.get("category", "") == "food" else 0.0
+	return roundi(hp_restore(item) * _potency() * (1.0 + more))
 
 
 func _potency() -> float:
@@ -241,10 +291,13 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 		if not item.has("cures") and item.has("restoreHp") != item.has("restoreMp"):
 			why = Text.t("You're already at full health.") if item.has("restoreHp") else Text.t("Your %s is already full.") % Skills.resource_label(owner.hero.role_id)
 		return {"used": false, "text": why, "cures": ""}
-	owner.pack.remove_item(item_id)
-	# The Everflask stays in the pack, empty, till a night's sleep (PIX-376).
-	if item.has("emptiesTo"):
-		owner.pack.add_item(item["emptiesTo"])
+	# The day's first bottle is on the house (the refill ring).
+	var refilled: bool = item["category"] == "potions" and _once_today("sparesPotion")
+	if not refilled:
+		owner.pack.remove_item(item_id)
+		# The Everflask stays in the pack, empty, till a night's sleep (PIX-376).
+		if item.has("emptiesTo"):
+			owner.pack.add_item(item["emptiesTo"])
 	var parts: Array[String] = []
 	if item.has("restoreHp"):
 		var healed := mini(int(owner.hero.stats["maxHp"]), owner.hero.hp + mends(item)) - owner.hero.hp
@@ -260,6 +313,8 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 	var text := Text.t("You use %s.") % item["name"]
 	if not parts.is_empty():
 		text += Text.t(" Restored %s.") % ", ".join(parts)
+	if refilled:
+		text += " " + Text.t("The bottle is full again.")
 	return {"used": true, "text": text, "cures": item.get("cures", "")}
 
 

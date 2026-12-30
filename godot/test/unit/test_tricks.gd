@@ -80,7 +80,7 @@ class StubHero extends "res://test/bare_hero.gd":
 	## Whether a bite draws blood (a roll gets out of it).
 	var rolls := false
 
-	func take_hit(_damage: int, _from: Vector2, _inflicts: Variant = null, _grace := true) -> void:
+	func take_hit(_damage: int, _from: Vector2, _inflicts: Variant = null, _grace := true, _shot := false) -> void:
 		if not rolls:
 			GameState.hero.hp -= 1
 

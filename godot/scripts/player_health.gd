@@ -67,7 +67,7 @@ func _slip() -> void:
 ## half-second of invulnerability, so the boss's own bite right after still
 ## lands, only a half-second guard against the other summons' bites: they
 ## count once, like any pack's.
-func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool) -> void:
+func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool, shot: bool) -> void:
 	if invulnerable or hero.dead or (not grace and GameClock.played() < _nipped_until):
 		return
 	var world := hero.world
@@ -80,13 +80,21 @@ func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool) -> v
 		world.fx.float_text(Text.t("dodged"), hero.global_position + Player.OVER, Color(0.75, 0.9, 1.0))
 		return
 	# The Aegis of the Ash takes a fight's first blow whole.
-	if GameState.upkeep.wards(GameClock.played()):
-		# Steel taking the blow: the equip's two clinks.
-		Sound.play("ward")
-		world.fx.float_text(Text.t("warded"), hero.global_position + Player.OVER, Color(1.0, 0.72, 0.45))
+	if GameState.upkeep.wards(GameClock.played(), shot):
+		# Steel taking the blow: the equip's two clinks. A shot through the hat
+		# only swishes.
+		var hat: bool = shot and HeroRules.passives(GameState.hero, GameState.pack)["missesFirstShot"]
+		Sound.play("whiff" if hat else "ward")
+		world.fx.float_text(Text.t("through the hat") if hat else Text.t("warded"), hero.global_position + Player.OVER, Color(1.0, 0.72, 0.45))
 		return
 	var was := GameState.hero.hp
 	GameState.upkeep.hurt(damage)
+	if GameState.upkeep.spared:
+		Sound.play("ward")
+		world.fx.float_text(Text.t("not today"), hero.global_position + Player.OVER, UiStyle.GOLD, true, hero)
+	var sewn := GameState.upkeep.sews_up()
+	if sewn > 0:
+		world.fx.float_number(sewn, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), true, hero)
 	hp = GameState.hero.hp
 	Juice.flash(hero.sprite)
 	world.hud.hurt_edge.struck(float(was - hp) / float(GameState.hero.stats["maxHp"]))

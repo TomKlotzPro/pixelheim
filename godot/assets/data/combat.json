@@ -4439,7 +4439,14 @@
       "catches": [["fresh_fish", 55], ["sea_glass", 15], ["pearl", 20], ["old_boot", 10]]
     },
     {"id": "saltmere_lagoon", "name": "The lagoon", "mapId": "saltmere", "x": 16, "y": 21},
-    {"id": "saltmere_point", "name": "The point", "mapId": "saltmere", "x": 41, "y": 24},
+    {
+      "id": "saltmere_point",
+      "name": "The point",
+      "mapId": "saltmere",
+      "x": 41,
+      "y": 24,
+      "sunk": {"itemId": "smugglers_compass", "said": "And something on the hook that isn't a fish: a compass. It points at your pocket, then thinks again."}
+    },
     {
       "id": "frostgate_hole",
       "name": "The ice hole",

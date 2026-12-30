@@ -225,7 +225,7 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			var gold := owner.pack.earn(int(reward["gold"]))
 			var level_line := owner.spoils.earn_xp(int(reward["xp"]))
 			if reward.has("itemId"):
-				owner.pack.add_item(reward["itemId"])
+				_give(reward["itemId"])
 			# A recruit's story ends with them moving to town (PIX-148).
 			if quest.has("settles") and quest["settles"] not in owner.settlement.settlers:
 				owner.settlement.settlers.append(quest["settles"])
@@ -401,7 +401,7 @@ func choose(quest_id: String, option_id: String) -> String:
 	var gold := owner.pack.earn(int(reward.get("gold", 0)))
 	var level_line := owner.spoils.earn_xp(int(reward.get("xp", 0)))
 	if reward.has("itemId"):
-		owner.pack.add_item(reward["itemId"])
+		_give(reward["itemId"])
 	owner.pack_changed()
 	owner.save_now()
 	# Quests.pay's words: French keeps a number with its unit (PIX-471).
@@ -413,6 +413,17 @@ func choose(quest_id: String, option_id: String) -> String:
 		paid.append(Catalog.item_name(reward["itemId"]))
 	var done := Text.t("Quest complete: %s. %s.") % [quest["name"], ", ".join(paid)]
 	return done + ("\n" + level_line if level_line != "" else "")
+
+
+## A reward's thing into the pack: gear a piece of its own, anything else on
+## its stack. One of a kind is shown as it comes (LootPop.keepsake).
+func _give(item_id: String) -> void:
+	if not Catalog.item(item_id).has("slot"):
+		owner.pack.add_item(item_id)
+		return
+	owner.pack.gear.append(InventoryState.create_gear(item_id))
+	if Catalog.is_unique(item_id):
+		owner.unique_given.emit(item_id)
 
 
 ## The hero's answer to a wayside moment (PIX-625, WaysideMoments) on
@@ -437,7 +448,7 @@ func wayside(moment_id: String, option_id: String, map_id: String) -> String:
 	if int(reward.get("xp", 0)) > 0:
 		paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
 	if reward.has("itemId"):
-		owner.pack.add_item(reward["itemId"])
+		_give(reward["itemId"])
 		paid.append(Catalog.item_name(reward["itemId"]))
 	var place := Post.place_of(map_id) if reward.get("stamp", false) else ""
 	var stamped := ""

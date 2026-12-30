@@ -195,7 +195,7 @@ func hint_there(seen_id: String) -> bool:
 			# daylight); and never on a story night (over the Night of Bells'
 			# « Light the five lanterns » it pointed another way, as on the Ash).
 			var story := GameState.progression
-			return not Lights.carried(GameState.pack.items) and hud.world.lights.dark > Lights.LANTERN_DARK and DayNight.is_night(GameState.world.steps) and Lights.under_sky(hud.world.map) \
+			return not Lights.held(GameState.pack) and hud.world.lights.dark > Lights.LANTERN_DARK and DayNight.is_night(GameState.world.steps) and Lights.under_sky(hud.world.map) \
 				and story.prologue == Prologue.DONE and story.bells == Bells.NONE
 	return true
 
