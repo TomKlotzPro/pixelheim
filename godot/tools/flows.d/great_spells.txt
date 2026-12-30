@@ -1,0 +1,11 @@
+# The mage's great spells (SkillFx, SkillStay): their flows, as in tools/flows.txt.
+# A day opens at the hero, rolls out all the way round them and reaches every foe.
+great-supernova | --role mage --path sun_incarnate --level 20 cast --crowd 5 --skill supernova --wait 0.6 | skillfx=supernova,sun_crest,fire_burst drawn [3-9]\d | combat
+# One piece of the sky for the five of them: a rock, its burst, its blast over the four others.
+great-meteor | --role mage --path sun_incarnate --level 20 cast --crowd 5 --skill meteor --wait 0.8 | skillfx=meteor,meteor_burst drawn 6 | combat
+# Coals that go on falling where they were called.
+great-firestorm | --role mage --path cinderlord --level 10 cast --crowd 3 --skill firestorm --wait 3 | skillfx=fire_rock,fire_burst drawn [4-9]\d | combat
+# Cold that rolls all the way round, a tomb of ice for each.
+great-zero | --role mage --path winter_incarnate --level 20 cast --crowd 5 --skill absolute_zero --wait 0.6 | skillfx=zero_hush,rime_wall,ice_tomb drawn [3-9]\d | combat
+# Felled, the bird gets them up again.
+great-phoenix | --role mage --path sun_incarnate --level 20 wounded fight hurt kill pack --pack-size 5 --foe imp | skillfx=.*phoenix.* | combat

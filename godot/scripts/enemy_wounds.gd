@@ -213,9 +213,11 @@ func _passes_on() -> void:
 	var had := foe.ailments.of(kind)
 	if had.is_empty():
 		return
+	var passive := HeroRules.granted_by(GameState.hero, "spreads")
 	for other: Node in foe.get_tree().get_nodes_in_group("mobs"):
 		var near := other as Enemy
 		if near != null and near != foe and not near.dying and not near.faded and near.global_position.distance_to(foe.global_position) <= SPREADS_PX:
+			foe.world.fx.skills.leap(passive, foe.global_position, near)
 			near.wounds._afflict({"kind": kind, "chance": 1.0, "turns": SPREADS_TURNS, "power": had["power"]})
 
 

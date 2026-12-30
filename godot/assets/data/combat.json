@@ -1335,7 +1335,7 @@
           "description": "Ice that slows.",
           "mpCost": 7,
           "kind": "damage",
-          "multiplier": 2.1,
+          "multiplier": 2.3,
           "reach": "ranged",
           "inflicts": {"kind": "chill", "chance": 0.9, "turns": 4, "power": 0},
           "stat": "intelligence",
@@ -1351,7 +1351,7 @@
         "name": "Frostbolt II",
         "description": "Frostbolt hits harder.",
         "kind": "upgrade",
-        "patch": {"multiplier": 2.7}
+        "patch": {"multiplier": 2.9}
       },
       {
         "id": "mage_frost_nova",
@@ -4740,14 +4740,15 @@
       "passive": {"defense": 2, "attackInflict": {"kind": "chill", "chance": 0.35, "turns": 3, "power": 0}},
       "signature": {
         "name": "Frozen Spear",
-        "description": "A spear of ice, thrown to pin.",
+        "description": "One spear of ice for each of them. It stays in.",
         "mpCost": 10,
         "kind": "damage",
-        "multiplier": 2.5,
+        "multiplier": 2.2,
         "reach": "ranged",
         "inflicts": {"kind": "chill", "chance": 1, "turns": 4, "power": 0},
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "area": true
       },
       "tier": 1,
       "branch": "c",
@@ -5036,12 +5037,13 @@
         "description": "The horizon catches.",
         "mpCost": 12,
         "kind": "damage",
-        "multiplier": 2.6,
+        "multiplier": 0.9,
         "reach": "ranged",
         "area": true,
         "inflicts": {"kind": "burn", "chance": 0.95, "turns": 3, "power": 8},
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "field": {"seconds": 4}
       },
       "tier": 2,
       "branch": "a",
@@ -5080,7 +5082,7 @@
         "description": "Spikes of ice in a ring round you.",
         "mpCost": 12,
         "kind": "damage",
-        "multiplier": 2.3,
+        "multiplier": 2.9,
         "reach": "burst",
         "area": true,
         "inflicts": {"kind": "stun", "chance": 0.6, "turns": 1, "power": 0},
@@ -5429,7 +5431,7 @@
         "description": "Everything in sight stops. Even the sound.",
         "mpCost": 14,
         "kind": "damage",
-        "multiplier": 2.9,
+        "multiplier": 3.1,
         "reach": "storm",
         "area": true,
         "inflicts": {"kind": "stun", "chance": 0.9, "turns": 1, "power": 0},
