@@ -1630,9 +1630,11 @@ def everything():
     from furniture_lived import lived  # here, as they draw with what is above
     from furniture_royal import royal
     from furniture_pets import pets
+    from furniture_hall import hall
     out.update(lived())
     out.update(royal())
     out.update(pets())
+    out.update(hall())
     return out
 
 

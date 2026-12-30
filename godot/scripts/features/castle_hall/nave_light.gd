@@ -1,0 +1,94 @@
+class_name NaveLight
+extends MapLayer
+## areas: rooms +town_house*
+## The sun through the high windows of the castle's hall, which one never sees,
+## looking down from as high as they are: each lies on the floor of the nave in
+## its own colours, between two pairs of pillars. They walk as the sun does: on
+## the west side in the morning, across the red cloth at noon, on the east side
+## as the evening comes, longer and more slant the lower it is. At night the
+## wheels of candles hung as high as that light the hall from end to end.
+
+## The nave's middle and the row each window lies on, in cells, and how far
+## they go either side of that middle.
+const MIDDLE := 19.5
+const ROWS: Array[float] = [8.4, 13.2, 17.8]
+const WALKS := 5.5
+const REACH := 62.0
+const ENERGY := 1.5
+## At sunrise and sunset: how slant (radians), how much longer, what colour.
+const LEANS := 0.62
+const LONGER := 0.45
+const LOW := Color(1.0, 0.8, 0.46)
+const GROUP := &"nave_light"
+## The wheels, over the nave and over each side: where, in cells, and how far
+## each reaches, in pixels. One each: a block of the floor takes so many lights
+## and no more (Lights.PER_ITEM).
+const WHEELS: Array[Vector3] = [Vector3(19.5, 12.5, 176.0), Vector3(8.0, 12.5, 128.0), Vector3(32.0, 12.5, 128.0)]
+const WHEEL_ENERGY := 0.8
+
+## Half as wide and half as high as it lies, shares of REACH.
+const WIDE := 0.62
+const HIGH := 0.66
+
+static var _glass: Texture2D
+
+
+func build(view: MapView, slices: Slicer) -> void:
+	if view.data.id + view.data.variant == Bearing.CASTLE:
+		slices.add("nave_light", func() -> void: _hang(view))
+
+
+static func _hang(view: MapView) -> void:
+	for row in ROWS:
+		var light := Lights.daylight(Vector2(MIDDLE, row) * TILE, REACH, Lights.SUN, ENERGY, glass())
+		light.add_to_group(GROUP)
+		view.props.add_child(light)
+		view.beams.append(light)
+	for wheel in WHEELS:
+		view.props.add_child(Lights.make(Vector2(wheel.x, wheel.y) * TILE, wheel.z, Lights.CANDLE, WHEEL_ENERGY, true))
+	walk(view, GameState.world.steps)
+
+
+static func on(view: MapView) -> Array:
+	return [] if view == null else view.beams.filter(func(light: PointLight2D) -> bool: return is_instance_valid(light) and light.is_in_group(GROUP))
+
+
+## Where the sun is at `steps`, from -1 as it rises to 1 as it sets.
+static func along(steps: float) -> float:
+	var t := wrapf(steps / DayNight.DAY_CYCLE_STEPS, DayNight.SUNRISE, 1.0 + DayNight.SUNRISE)
+	return clampf(inverse_lerp(DayNight.SUNRISE, DayNight.SUNSET, t), 0.0, 1.0) * 2.0 - 1.0
+
+
+static func walk(view: MapView, steps: float) -> void:
+	var sun := along(steps)
+	for light: PointLight2D in on(view):
+		light.position.x = (MIDDLE + sun * WALKS) * TILE
+		light.skew = sun * LEANS
+		light.scale.y = 1.0 + LONGER * absf(sun)
+		light.set_meta("tint", Lights.SUN.lerp(LOW, sun * sun))
+
+
+## Two lights under one arch, thrown on the floor: the sky at the far end, then
+## the sun, the hills and the amber of the foot, the leads dark between them.
+## No red: on the pale stone it lay pink.
+static func glass() -> Texture2D:
+	if _glass == null:
+		var size := 64
+		var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+		var blue := Color(0.36, 0.6, 1.0)
+		var sky := Color(0.62, 0.88, 1.0)
+		var gold := Color(1.0, 0.84, 0.36)
+		var green := Color(0.42, 1.0, 0.6)
+		var amber := Color(1.0, 0.7, 0.24)
+		var panes: Array[Array] = [[blue, blue], [sky, blue], [gold, sky], [gold, sky], [green, gold], [green, green], [amber, amber]]
+		for y in size:
+			for x in size:
+				var at := Vector2(x + 0.5, y + 0.5) / size * 2.0 - Vector2.ONE
+				var lit := absf(at.x) < WIDE and at.y < HIGH and (at.y > WIDE - HIGH or Vector2(at.x, at.y - WIDE + HIGH).length() < WIDE)
+				var row := (at.y + HIGH) / (2.0 * HIGH) * panes.size()
+				var lead := absf(at.x) < 0.045 or fposmod(row, 1.0) < 0.14 or absf(absf(at.x) - WIDE / 2.0) < 0.018
+				var tint: Color = panes[clampi(int(row), 0, panes.size() - 1)][0 if at.x < 0.0 else 1]
+				image.set_pixel(x, y, Color(tint, 0.0 if not lit else (0.12 if lead else 0.9)))
+		image.resize(Lights.TEXTURE_PX, Lights.TEXTURE_PX, Image.INTERPOLATE_BILINEAR)
+		_glass = ImageTexture.create_from_image(image)
+	return _glass
