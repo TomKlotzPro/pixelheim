@@ -369,8 +369,8 @@ func _walk_over(next: MapData, by: Vector2) -> void:
 	# Moved, not walked: no hours go by (GameState.walk).
 	world.last_player_position += by
 	HandOver.shift(world.player, by)
-	if world.companion != null:
-		HandOver.shift(world.companion, by)
+	for friend in world.friends():
+		HandOver.shift(friend, by)
 	world.camera_rig.walk_over(by, _bounds_of(next))
 	world.fx.shift(by)
 
@@ -444,6 +444,7 @@ func _wake(next: MapData, how: int, changing: bool, leaving: bool) -> void:
 	if changing and Passage.does(how, Passage.ARRIVAL) and GameState.progression.prologue == Prologue.DONE and not Bestiary.spawns_on(next.id).is_empty():
 		world.hud.hint("dodge")
 	Companion.keep(world, Passage.does(how, Passage.PLACED))
+	Pet.keep(world, Passage.does(how, Passage.PLACED))
 	# The packs looked at again at once, but where they are on their way.
 	world.respawn_check = 1.0 if how == Passage.GATE else 0.0
 	world.soundscape.refresh()

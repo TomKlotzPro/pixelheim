@@ -1,0 +1,5 @@
+# The hero's animal's report fields: `field | says`, as the core's
+# (scripts/harness_fields/); each field's function is `field_<name>(report)`
+# in feature.gd, in the same order.
+pethelped | while the hero's animal is with them and one of the two has struck: its share of what they took off foes, and its falls: 22%:falls1
+pet | the animal beside the hero, its age, whether it is up, its health, how many cells off and what it does: dog:2:up:100%:1.3:sit

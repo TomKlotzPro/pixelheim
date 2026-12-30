@@ -4,7 +4,8 @@ extends Node
 ## The cap over whatever E would meet: the interact key on a tag (PromptTag),
 ## or "!" on a phone, which has its Use button. It asks what E asks, in E's
 ## order (Interaction.interact): the water beside the hero, Things' rows, what
-## a feature put there, the villager beside, then what lies at hand. It has one
+## a feature put there, the villager beside, then what lies at hand, then their
+## animal, once they turn to it. It has one
 ## place, over what it's for (`spot_over`), whichever side the hero is on.
 
 ## How far its point stands over what it's for.
@@ -132,6 +133,9 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 		# A feature's within reach beside the faced cell (the King's things):
 		# the cap over it, not over the cell.
 		_show_prompt(target, cell if kind != &"" or target.intersects(pixels(Rect2i(cell, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
+	elif world.pet != null and world.pet.faced() and world.pet.in_reach():
+		_fresh_key()
+		_show_at(spot_over(world.pet.figure(), prompt_label.size, _hero_drawn()))
 	else:
 		prompt_label.visible = false
 

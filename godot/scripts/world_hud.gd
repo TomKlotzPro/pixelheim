@@ -28,8 +28,10 @@ var nameplate: HudNameplate
 ## The boss slayer's edge while it lasts: a small plate at the top
 ## left, its time running down.
 var edge_plate: PanelContainer
-## The companion's name and health while he walks with the hero.
+## The companion's name and health while he walks with the hero, and their
+## animal's.
 var companion_plate: CompanionPlate
+var pet_plate: CompanionPlate
 ## The hour at the top right: a window on the sky and the time. A
 ## quest's run clock and a scene's keys stand under it (UNDER_CLOCK).
 var clock_plate: SkyClock
@@ -154,6 +156,9 @@ func _place_words() -> void:
 	var under: float = world.camera_rig.dock_top()
 	if messages.up():
 		messages.fit()
+	# And over a companion's line, or their animal's, where it runs that far.
+	if dock != null and dock.plate.company.visible and messages.message_box.position.x < dock.plate.company.get_global_rect().end.x + LINE_GAP:
+		under = minf(under, dock.plate.corner_top())
 	messages.message_box.position.y = under - LINE_GAP - messages.message_box.size.y
 	# The battle log stands on the dock, or on a message, and grows
 	# upward, so a long kill never runs into either.
@@ -364,20 +369,32 @@ func update_edge() -> void:
 	edge_plate.position = Vector2(HudDock.EDGE.x, next.objective_box.get_rect().end.y + LINE_GAP)
 
 
-## The companion's name and health, over the hero's own bars; gone with him.
+## The companion's name and health, over the hero's own bars, and their
+## animal's; gone with them.
 func update_companion() -> void:
-	if world.companion == null or root == null:
-		if companion_plate != null:
-			companion_plate.free()
-			companion_plate = null
-			dock.plate.company.hide()
+	companion_plate = _line_of(world.companion, companion_plate)
+	pet_plate = _line_of(world.pet, pet_plate)
+	if pet_plate != null:
+		# It rests with the skills in calm play, but hurt.
+		pet_plate.modulate.a = 1.0 if world.pet.share() < 1.0 else dock.skills_row.modulate.a
+
+
+func _line_of(who: Companion, plate: CompanionPlate) -> CompanionPlate:
+	if root == null:
+		return plate
+	var company := dock.plate.company
+	if who == null:
+		if plate != null:
+			plate.free()
+			company.visible = company.get_child_count() > 0
 			dock.plate.reset_size()
-		return
-	if companion_plate == null:
-		companion_plate = CompanionPlate.new()
-		dock.plate.company.add_child(companion_plate)
-		dock.plate.company.show()
-	companion_plate.show_of(world.companion)
+		return null
+	if plate == null:
+		plate = CompanionPlate.new()
+		company.add_child(plate)
+		company.show()
+	plate.show_of(who)
+	return plate
 
 
 ## The clock as the steps stand, or at `steps` (the dawn's);

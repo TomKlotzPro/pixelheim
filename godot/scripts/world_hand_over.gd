@@ -74,6 +74,7 @@ func to(beside: Dictionary, arrival: Vector2i) -> void:
 	world.foes.spawn_lairs(true)
 	world.folk.come_in(come)
 	Companion.keep(world)
+	Pet.keep(world)
 	world.soundscape.refresh()
 
 

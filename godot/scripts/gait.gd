@@ -53,6 +53,8 @@ var sprite: AnimatedSprite2D
 var stride := 6.0
 ## Whether Reduce motion holds this walk level (FigureArt.walk_of's `level`).
 var level := false
+## No quicker than this: another's own where its strides are short (Pet).
+var quickest := MAX_FPS
 var walking := false
 ## Where in the cycle the walker is, in frames.
 var phase := 0.0
@@ -91,7 +93,7 @@ func walk(dir: String, moved: float, delta: float) -> void:
 	_steer(dir, delta)
 	var anim := Figures.pick(sprite.sprite_frames, "walk", FigureArt.side(sprite, shown))
 	var count := sprite.sprite_frames.get_frame_count(anim)
-	phase = fposmod(phase + frames_for(moved, stride, delta) * sprite.speed_scale, float(count))
+	phase = fposmod(phase + frames_for(moved, stride, delta, quickest) * sprite.speed_scale, float(count))
 	if sprite.is_playing():
 		sprite.pause()
 	if sprite.animation != anim:
@@ -147,9 +149,9 @@ func drawn_way(motion: Vector2, way: String) -> String:
 
 
 ## Frames of the walk to step on for `moved` px this tick at `stride` px a
-## frame, between MIN_FPS and MAX_FPS.
-static func frames_for(moved: float, step: float, delta: float) -> float:
-	return clampf(moved / maxf(step, 0.01), MIN_FPS * delta, MAX_FPS * delta)
+## frame, between MIN_FPS and `most` a second.
+static func frames_for(moved: float, step: float, delta: float, most := MAX_FPS) -> float:
+	return clampf(moved / maxf(step, 0.01), MIN_FPS * delta, most * delta)
 
 
 ## The way a walker faces heading along `motion`, having faced `was`: the

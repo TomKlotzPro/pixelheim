@@ -224,6 +224,7 @@ func hunted(named_id: String) -> Array[String]:
 ## skills open: PIX-233), or "" when no level came of it.
 func earn_xp(amount: int) -> String:
 	owner.hero.xp += amount
+	teach(amount)
 	var stat_before := owner.hero.stat_points
 	var skill_before := owner.hero.skill_points
 	if grant_levels() == 0:
@@ -239,6 +240,15 @@ func earn_xp(amount: int) -> String:
 			owner.hero.level, owner.hero.stat_points - stat_before])
 	var waiting := Skills.next_skills_note(owner.hero)
 	return line if waiting == "" else "%s %s" % [line, waiting]
+
+
+## The hero's animals learn from it too (Pets.earn): the one beside them grows
+## before their eyes (Pet), one at home is only heard of.
+func teach(amount: int) -> void:
+	var town := owner.settlement
+	for id in Pets.earn(town, amount):
+		if id != Pets.beside(town):
+			owner.noted.emit([Text.t("%s has grown, at home, without waiting for you.") % Pets.kept(town, id)["name"]])
 
 
 ## Banked XP becomes levels: the hero is lifted (HeroRules.apply_level_ups),

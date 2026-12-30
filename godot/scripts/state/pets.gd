@@ -7,6 +7,8 @@ class_name Pets
 ## save's `settlement.pets`: {own: {kind: {name, coat, xp}}, with: kind}.
 
 const AGES := 5
+## How one fights whose row doesn't say (`fights`).
+const FIGHTS := {"kind": "guards", "health": 0.8, "blow": 0.75, "every": 2.0, "draws": 1}
 
 
 static func data() -> Dictionary:
@@ -65,6 +67,15 @@ static func level_at(xp: int) -> int:
 ## Which of its five ages one is at, 0 to 4.
 static func age(town: SettlementState, id: String) -> int:
 	return mini(level(town, id) / int(data()["every"]), AGES - 1)
+
+
+## How `id` fights at `of_age`: {kind, health, blow, every, draws} (pets.json).
+static func fights(id: String, of_age: int) -> Dictionary:
+	var out: Dictionary = FIGHTS.merged(kind(id).get("fights", {}), true)
+	for figure: String in out:
+		if out[figure] is Array:
+			out[figure] = out[figure][of_age]
+	return out
 
 
 ## The XP the hero earned, learnt from: whole by the one beside them, a share
