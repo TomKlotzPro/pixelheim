@@ -38,7 +38,7 @@ reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_tro
 # the day's first reed (on day 3 by the gate's road, out of sight of every
 # camp since PIX-690: no foe in sight of the hero picking it) and a herb
 # picked with E, the potion brewed and handed in.
-reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 31,42 --keys w --lang en | cell=\(31, 42\) prompt=shown gather=Rebuild Sela's inn at the projects board: 150g and Marsh Reed \(0/3\).- The Sunken Marsh @patch | gathering quest hud field
+reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,48 --keys w --lang en | cell=\(30, 48\) prompt=shown gather=Rebuild Sela's inn at the projects board: 150g and Marsh Reed \(0/3\).- The Sunken Marsh @patch | gathering quest hud field
 reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,48 --keys w,e --lang en | cell=\(30, 48\) prompt= floats=Marsh Reed( x2)? patches=26,59;33,38;33,59;45,26;[0-9,;]+ gather=Rebuild Sela's inn at the projects board: 150g and Marsh Reed \([12]/3\).- The Sunken Marsh @patch( arrowed)? | gathering quest hud field
 # Walked along the row under it, the hero's own figure hides the reed: it is
 # picked as if walked on (a newcomer stood on the marked plant, to the eye, and nothing came).
