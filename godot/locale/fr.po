@@ -27637,6 +27637,10 @@ msgid "Too heavy"
 msgstr "Trop lourd"
 
 #: scripts/hud_corner.gd
+msgid "XP %d%%"
+msgstr "XP %d %%"
+
+#: scripts/hud_corner.gd
 msgid "XP %d/%d"
 msgstr "XP %d/%d"
 
@@ -29405,10 +29409,6 @@ msgid "%s, floor %d of %d"
 msgstr "%s, étage %d sur %d"
 
 #: scripts/state/depths.gd
-msgid "Go down to floor {floor} of {place}? ({tier} finds)"
-msgstr "Descendre dans {place}, jusqu'à l'étage {floor} ? (trouvailles {tier})"
-
-#: scripts/state/depths.gd
 msgid "{place}, floor {floor}: {tier} finds"
 msgstr "{place}, étage {floor} : trouvailles {tier}"
 
@@ -30499,38 +30499,6 @@ msgstr "Pas encore trouvé"
 #: scripts/waypoint_list.gd
 msgid "Unstaffed: no one keeps this post yet"
 msgstr "Inoccupé : personne ne tient encore ce poste"
-
-#: scripts/ways.gd
-msgid "%s. Nothing left behind?"
-msgstr "%s. Rien oublié ?"
-
-#: scripts/ways.gd
-msgid "Go down"
-msgstr "Descendre"
-
-#: scripts/ways.gd
-msgid "Go down into %s?"
-msgstr "Descendre dans %s ?"
-
-#: scripts/ways.gd
-msgid "Leave"
-msgstr "Partir"
-
-#: scripts/ways.gd
-msgid "Liane's stair goes down through the floor, and the cold comes up it like a draught."
-msgstr "L'escalier de Liane s'enfonce sous le plancher, et le froid en remonte comme un courant d'air."
-
-#: scripts/ways.gd
-msgid "Stay"
-msgstr "Rester"
-
-#: scripts/ways.gd
-msgid "The keep's stair goes down to the cellars, where something still stands the old watch."
-msgstr "L'escalier du donjon descend aux caves, où quelque chose monte encore l'ancienne garde."
-
-#: scripts/ways.gd
-msgid "The stairs"
-msgstr "L'escalier"
 
 #: scripts/world_bells.gd
 msgid "Dong!"

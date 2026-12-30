@@ -27637,6 +27637,10 @@ msgid "Too heavy"
 msgstr ""
 
 #: scripts/hud_corner.gd
+msgid "XP %d%%"
+msgstr ""
+
+#: scripts/hud_corner.gd
 msgid "XP %d/%d"
 msgstr ""
 
@@ -29405,10 +29409,6 @@ msgid "%s, floor %d of %d"
 msgstr ""
 
 #: scripts/state/depths.gd
-msgid "Go down to floor {floor} of {place}? ({tier} finds)"
-msgstr ""
-
-#: scripts/state/depths.gd
 msgid "{place}, floor {floor}: {tier} finds"
 msgstr ""
 
@@ -30498,38 +30498,6 @@ msgstr ""
 
 #: scripts/waypoint_list.gd
 msgid "Unstaffed: no one keeps this post yet"
-msgstr ""
-
-#: scripts/ways.gd
-msgid "%s. Nothing left behind?"
-msgstr ""
-
-#: scripts/ways.gd
-msgid "Go down"
-msgstr ""
-
-#: scripts/ways.gd
-msgid "Go down into %s?"
-msgstr ""
-
-#: scripts/ways.gd
-msgid "Leave"
-msgstr ""
-
-#: scripts/ways.gd
-msgid "Liane's stair goes down through the floor, and the cold comes up it like a draught."
-msgstr ""
-
-#: scripts/ways.gd
-msgid "Stay"
-msgstr ""
-
-#: scripts/ways.gd
-msgid "The keep's stair goes down to the cellars, where something still stands the old watch."
-msgstr ""
-
-#: scripts/ways.gd
-msgid "The stairs"
 msgstr ""
 
 #: scripts/world_bells.gd
