@@ -30,7 +30,8 @@ const MOONSET := 0.86
 const MOON := 0.9
 ## Greener than the bed's (SleepScene.MOONLIGHT), which lay violet on this stone.
 const MOONLIGHT := Color(0.46, 0.86, 1.0)
-const GROUP := &"nave_light"
+## The windows' lights, kept on the view.
+const META := &"nave_light"
 ## The wheels, over the nave and, on each side, over what is done there and
 ## over the bench by the door: where, in cells, and how far each reaches, in
 ## pixels. No more and no wider: a block of the floor takes so many lights
@@ -57,11 +58,12 @@ func build(view: MapView, slices: Slicer) -> void:
 
 
 static func _hang(view: MapView) -> void:
+	var lie: Array[PointLight2D] = []
 	for row in ROWS:
 		var light := Lights.daylight(Vector2(MIDDLE, row) * TILE, REACH, Lights.SUN, ENERGY, glass())
-		light.add_to_group(GROUP)
 		view.props.add_child(light)
-		view.beams.append(light)
+		lie.append(light)
+	view.set_meta(META, lie)
 	for wheel in WHEELS:
 		view.props.add_child(Lights.make(Vector2(wheel.x, wheel.y) * TILE, wheel.z, Lights.CANDLE, WHEEL_ENERGY, true))
 	for door: Vector2i in view.data.portals:
@@ -73,21 +75,21 @@ static func _hang(view: MapView) -> void:
 static func _light_sign(view: MapView, door: Vector2i) -> void:
 	var whole := WorldArt.texture("shells", "castle")
 	var at := Vector2i(SIGN_IN if door.x == 1 else view.data.size.x * TILE - SIGN_IN - SIGN.x, door.y * TILE - SIGN_UP)
-	var sign := Sprite2D.new()
-	sign.texture = whole.atlas
-	sign.region_enabled = true
-	sign.region_rect = Rect2(whole.region.position + Vector2(at + Vector2i(0, TILE)), SIGN)
-	sign.centered = false
-	sign.position = at
-	sign.material = Lights.unshaded()
-	sign.self_modulate = BY_NIGHT
-	sign.visible = false
-	view.props.add_child(sign)
-	view.night_glows.append(sign)
+	var cloth := Sprite2D.new()
+	cloth.texture = whole.atlas
+	cloth.region_enabled = true
+	cloth.region_rect = Rect2(whole.region.position + Vector2(at + Vector2i(0, TILE)), SIGN)
+	cloth.centered = false
+	cloth.position = at
+	cloth.material = Lights.unshaded()
+	cloth.self_modulate = BY_NIGHT
+	cloth.visible = false
+	view.props.add_child(cloth)
+	view.night_glows.append(cloth)
 
 
 static func on(view: MapView) -> Array:
-	return [] if view == null else view.beams.filter(func(light: PointLight2D) -> bool: return is_instance_valid(light) and light.is_in_group(GROUP))
+	return [] if view == null else (view.get_meta(META, []) as Array).filter(func(light: Variant) -> bool: return is_instance_valid(light))
 
 
 ## Where the sun is at `steps`, or the moon, from -1 as it rises to 1 as it
@@ -101,13 +103,18 @@ static func walk(view: MapView, steps: float) -> void:
 	var moon := along(steps, MOONRISE, MOONSET)
 	var night := moon < 1.0
 	var at := moon if night else along(steps)
+	var energy := MOON * (1.0 - at * at) if night else ENERGY * (1.0 + BRIGHTER * at * at)
+	# Off a linear canvas (the browser's) a light adds to what the eye sees, and
+	# as much sun burnt the stone white: what makes the floor as bright there.
+	if not (night or DesktopLook.linear):
+		energy = pow(1.0 + energy, 1.0 / 2.2) - 1.0
 	for light: PointLight2D in on(view):
 		light.position.x = (MIDDLE + at * WALKS) * TILE
 		light.skew = at * LEANS
 		light.scale.y = 1.0 + LONGER * absf(at)
 		light.set_meta("by_day", not night)
 		light.set_meta("tint", MOONLIGHT if night else Lights.SUN.lerp(LOW, at * at))
-		light.set_meta("energy", MOON * (1.0 - at * at) if night else ENERGY * (1.0 + BRIGHTER * at * at))
+		light.set_meta("energy", energy)
 
 
 ## Two lights under one arch, thrown on the floor: the sky at the far end, then
