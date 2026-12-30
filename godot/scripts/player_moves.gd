@@ -148,20 +148,20 @@ func _aside(way: Vector2) -> Array[Vector2]:
 		reach = MapView.TILE if straight else ROUND_IT
 	elif by is Npc or by != null and by.is_in_group("mobs"):
 		reach = CATCH
-	if straight:
-		# Never off what the hand would take: pushed at from the foot of its row,
-		# a chest let them slip by.
-		var things := hero.world.interaction.things
-		var kind := things.takes(things.meant(Packs.cell_of(hero.global_position) + Vector2i(way)))
-		if kind in Things.TAKEN_BY_HAND:
-			return []
-		if kind != &"":
-			reach = CATCH
+	# Never off what the hand would take: pushed at from the foot of its row, a
+	# chest let them slip by. Nor round what E minds: the hill's post was walked
+	# round by who walked up to it.
+	var interaction := hero.world.interaction
+	var ahead := interaction.things.meant(Packs.cell_of(hero.global_position) + Vector2i(way)) if straight else Vector2i.ZERO
+	if straight and interaction.things.takes(ahead) in Things.TAKEN_BY_HAND:
+		return []
 	for over in range(1, reach + 1):
 		for side: float in [1.0, -1.0]:
 			var step := across * side * over if straight else Vector2(-way.x, 0.0) * over if side > 0.0 else Vector2(0.0, -way.y) * over
 			var on := way if straight else Vector2(0.0, way.y) if side > 0.0 else Vector2(way.x, 0.0)
 			if not hero.test_move(hero.global_transform, step) and not hero.test_move(hero.global_transform.translated(step), on * PAST) and not _leads_off(step, on):
+				if straight and over > CATCH and interaction.minds(ahead):
+					return []
 				var legs: Array[Vector2] = [step]
 				if not straight:
 					legs.append(on * CATCH)
