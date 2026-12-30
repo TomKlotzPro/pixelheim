@@ -148,7 +148,7 @@ static func stand_thing(root: Node2D, art: String, at: Vector2) -> Node2D:
 	still.position = at
 	root.add_child(still)
 	if said.has("sway"):
-		sway_thing(still, art)
+		sway_thing(still, art, false, HamletArt.family(art))
 	elif WorldArt.size(HamletArt.family(art), art).y > SEEN_OVER:
 		still.material = see_through_material()
 	return still
