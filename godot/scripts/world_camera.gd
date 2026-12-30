@@ -25,6 +25,9 @@ var follows := true
 ## exact zoom keeps an art pixel a whole number of screen pixels at any
 ## window size (fit_zoom).
 const ZOOM := 3.0
+## Stood back for something too great for that view (the castle, going up): 640
+## by 360 of the world's pixels, or more.
+const FAR := 2.0
 ## The UI's type drawn over the world (a foe's level and name, a sleeper's
 ## Z) at this scale: one pixel of the label per screen pixel at play zoom, so
 ## those words read at the UI's size and stay crisp whatever ZOOM is (a
@@ -447,16 +450,19 @@ func stretch() -> float:
 func fit_zoom() -> void:
 	if camera == null or not follows:
 		return
-	camera.zoom = crisp(ZOOM)
+	camera.zoom = near()
 	# The lag shown was counted in the old size's pixels.
 	_lag_shown = Vector2.INF
 
 
-## `wanted` screen pixels an art pixel on the canvas, as near as this window
-## has it whole.
-func crisp(wanted: float) -> Vector2:
+func near() -> Vector2:
 	var scale := stretch()
 	# A phone's small screen still gets art pixels two screen pixels big
 	# (PIX-162): a hero you can see.
 	var least := 2.0 if Touch.enabled() else 1.0
-	return Vector2.ONE * maxf(least, roundf(wanted * scale)) / scale
+	return Vector2.ONE * maxf(least, roundf(ZOOM * scale)) / scale
+
+
+## Stood back (FAR), an art pixel a whole number of screen pixels there too.
+func far() -> Vector2:
+	return Vector2.ONE * maxf(1.0, floorf(FAR * stretch())) / stretch()

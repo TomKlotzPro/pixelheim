@@ -26,27 +26,25 @@ const CALLED := {
 	BEARER: Vector2i(126, 25), "smith": Vector2i(128, 22), "innkeeper": Vector2i(134, 22), "alchemist_vex": Vector2i(129, 21), "villager_bram": Vector2i(133, 21),
 	"settler_wren": Vector2i(128, 20), "shopkeeper": Vector2i(134, 20), "elder": Vector2i(133, 19),
 }
-## Whoever is about, in two wings from the carpet to the statues, the children
-## first: nobody's picture on another's nor on what stands there (Esplanade), a
-## cell between two and the next row in the gaps.
+## Whoever is about, in two wings from the carpet out between the statues, the
+## children first: nobody's picture on another's nor on what stands there
+## (Esplanade).
 const CROWD: Array[Vector2i] = [
-	Vector2i(127, 21), Vector2i(135, 21), Vector2i(126, 20), Vector2i(136, 20), Vector2i(126, 22), Vector2i(136, 22), Vector2i(125, 21), Vector2i(137, 21),
-	Vector2i(127, 23), Vector2i(135, 23), Vector2i(124, 20), Vector2i(138, 20), Vector2i(124, 22), Vector2i(138, 22), Vector2i(123, 21), Vector2i(139, 21),
-	Vector2i(122, 20), Vector2i(140, 20), Vector2i(122, 22), Vector2i(140, 22), Vector2i(123, 19), Vector2i(139, 19), Vector2i(121, 21), Vector2i(141, 21),
+	Vector2i(127, 21), Vector2i(135, 21), Vector2i(127, 19), Vector2i(135, 19), Vector2i(126, 22), Vector2i(136, 22), Vector2i(127, 23), Vector2i(135, 23),
+	Vector2i(123, 21), Vector2i(139, 21), Vector2i(122, 22), Vector2i(140, 22), Vector2i(123, 19), Vector2i(139, 19), Vector2i(122, 24), Vector2i(140, 24),
+	Vector2i(118, 21), Vector2i(144, 21), Vector2i(117, 22), Vector2i(145, 22), Vector2i(118, 23), Vector2i(144, 23), Vector2i(119, 26), Vector2i(143, 26),
+	Vector2i(121, 26), Vector2i(141, 26),
 ]
 const CHILDREN: Array[String] = ["kid_nell", "crowd_kid"]
 ## The carpet: nobody stands on it but them.
 const CARPET := Rect2(130 * MapView.TILE, 18 * MapView.TILE, 3 * MapView.TILE, 7 * MapView.TILE)
-## The two pictures there are of it: all of them before the castle, twice as far
-## off as one plays, then the stair; the fountain just under what is said.
-const WIDE := 2.0
-const ALL := Vector2(131.5 * MapView.TILE, 15.3 * MapView.TILE)
-const NEAR := Vector2(131.5 * MapView.TILE, 17.4 * MapView.TILE)
-## Lower than on the other tours: the castle wants the height.
-const FOOT := 676.0
-## How long one looks at all of them before the hero comes down, and how long
+## The two pictures there are of it: all of them before the castle, from far, then
+## the stair; the fountain just under what is said.
+const ALL := Vector2(131.5 * MapView.TILE, 15.5 * MapView.TILE)
+const NEAR := Vector2(131.5 * MapView.TILE, 17.6 * MapView.TILE)
+## How long one looks at all of them before the hero comes out, and how long
 ## that takes, and the crown coming up.
-const SEEN_S := 1.6
+const SEEN_S := 0.7
 const DOWN_S := 1.1
 const UP_S := 3.2
 ## Up off the cushion and down onto their head.
@@ -95,8 +93,9 @@ func come_down() -> void:
 	_begin()
 	var hero := world.player
 	var to := MapView.center(HERO)
+	_now.tween_interval(seconds(SEEN_S))
 	# Over the castle's picture till they are past its foot.
-	hero.z_index = 1
+	_now.tween_callback(func() -> void: hero.z_index = 1)
 	_now.tween_method(func(way: float) -> void: _hero_at((to + DOOR).lerp(to, way)), 0.0, 1.0, seconds(DOWN_S))
 	_now.parallel().tween_property(hero, "modulate:a", 1.0, seconds(0.2)).from(0.0)
 	_now.tween_callback(func() -> void:

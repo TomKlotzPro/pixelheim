@@ -81,7 +81,7 @@ static func stops(state: GameStateScript, scene: EggScene, short := false) -> Ar
 	for step: Array in [["hush", scene.pass_over, EggScene.PASSES_S, ""], ["comes", scene.bring, EggScene.COMES_S, "ui_page"], ["taken", scene.take_up, EggScene.TAKEN_S, "rare_drop"]]:
 		var said: Dictionary = words()[step[0]]
 		said = said.get(by, said)
-		out.append({"at": scene.middle, "view": scene.view(), "line": said["line"], "detail": said["detail"], "play": step[1], "seconds": step[2], "sound": step[3], "near": CameraRig.ZOOM, "foot": CrownScene.FOOT})
+		out.append({"at": scene.middle, "view": scene.view(), "line": said["line"], "detail": said["detail"], "play": step[1], "seconds": step[2], "sound": step[3], "low": true})
 	if short:
 		out.pop_front()
 		out[0].merge({"hero": scene.middle, "stays": true})

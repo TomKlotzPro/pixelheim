@@ -62,13 +62,13 @@ static func placed(cells: Dictionary) -> Dictionary:
 static func stops(state: GameStateScript, scene: CrownScene) -> Array[Dictionary]:
 	var said := Town.crowning()
 	var hero := MapView.center(CrownScene.HERO)
-	var wide := {"at": hero, "view": CrownScene.ALL, "near": CrownScene.WIDE, "foot": CrownScene.FOOT}
-	var near := {"at": hero, "view": CrownScene.NEAR, "near": CameraRig.ZOOM, "foot": CrownScene.FOOT}
+	var wide := {"at": hero, "view": CrownScene.ALL, "far": true}
+	var near := {"at": hero, "view": CrownScene.NEAR, "low": true}
 	var first := {
 		"hero": hero + CrownScene.DOOR, "stays": true, "called": placed(CrownScene.CALLED), "crowd": CrownScene.CROWD.map(MapView.center),
 		"first": CrownScene.CHILDREN, "kept": CrownScene.CARPET, "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": CrownScene.MAYOR.x, "y": CrownScene.MAYOR.y, "face": "right"}],
-		"takes": CrownScene.SEEN_S, "play": scene.come_down, "seconds": CrownScene.DOWN_S,
+		"play": scene.come_down, "seconds": CrownScene.SEEN_S + CrownScene.DOWN_S,
 	}.merged(wide)
 	var made := {"sound": "ui_page", "line": String(said["made"]["line"]), "detail": String(said["made"]["detail"]), "play": scene.bring_up, "seconds": CrownScene.UP_S}.merged(near)
 	var asked := {"sound": "ui_page", "line": String(said["ask"]), "asks": [], "play": scene.hurry_up, "seconds": 0.0}.merged(near)
