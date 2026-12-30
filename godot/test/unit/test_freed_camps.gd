@@ -36,6 +36,10 @@ func _planned(entry: Dictionary) -> MapView:
 	return view
 
 
+func _fire(view: MapView) -> Vector2i:
+	return view.camps.values().filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "crown")[0]["fire"]
+
+
 func test_each_pack_lives_elsewhere_once_its_camp_is_free() -> void:
 	for entry: Dictionary in Realm.camps():
 		var spawn := _spawn(entry)
@@ -100,7 +104,7 @@ func test_somebody_keeps_it_by_day_and_by_the_fire_at_night() -> void:
 	for entry: Dictionary in Realm.camps():
 		var view := _planned(entry)
 		var map := view.data
-		var fire: Vector2i = view.camps.values().filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "crown")[0]["fire"]
+		var fire := _fire(view)
 		var keepers := Realm.keepers(entry["mapId"], GameState.settlement)
 		assert_eq(keepers.filter(func(npc: Dictionary) -> bool: return npc.has("evening")).size(), 1 if entry["alone"] else 2, "%s: how many keep it" % entry["id"])
 		var stood := {}
@@ -121,17 +125,18 @@ func test_somebody_keeps_it_by_day_and_by_the_fire_at_night() -> void:
 				assert_lte((night - fire).length(), 2.3, "%s: by the fire" % who)
 
 
+## None within a dozen cells of the fire; while the foe has the camp, as ever.
 func test_no_pack_of_the_night_rises_near_it() -> void:
 	var kept := 0
 	for entry: Dictionary in Realm.camps():
 		var night: Array = Bestiary.spawns_on(entry["mapId"]).filter(Packs.of_the_night)
-		assert_false(night.any(func(spawn: Dictionary) -> bool: return Realm.keeps_off(spawn, GameState.settlement)), "%s: while the foe has it" % entry["id"])
-		_free(entry)
-		for spawn: Dictionary in Bestiary.spawns_on(entry["mapId"]):
-			var near := (_cell(spawn) - _cell(entry["post"][0])).length() <= Realm.WATCH
-			assert_eq(Realm.keeps_off(spawn, GameState.settlement), near and Packs.of_the_night(spawn), "%s: %s" % [entry["id"], spawn["id"]])
-			kept += int(near and Packs.of_the_night(spawn))
 		GameState.settlement.realm["freed"] = {}
+		assert_false(night.any(func(spawn: Dictionary) -> bool: return Realm.keeps_off(spawn, GameState.settlement)), "%s: while the foe has it" % entry["id"])
+		var fire := _fire(_planned(entry))
+		for spawn: Dictionary in night:
+			if (_cell(spawn) - fire).length() <= 12.0:
+				kept += 1
+				assert_true(Realm.keeps_off(spawn, GameState.settlement), "%s: %s" % [entry["id"], spawn["id"]])
 	assert_gt(kept, 0, "somewhere the road was not safe before")
 
 

@@ -1,0 +1,4 @@
+# The camps the crown keeps: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_posts(report)` in feature.gd.
+posts | the camps of this map the crown keeps: how many of its things are laid, who is about there and where, and where its pack lives now

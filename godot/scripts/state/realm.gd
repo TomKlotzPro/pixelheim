@@ -16,9 +16,9 @@ const DATA := "res://assets/data/realm.json"
 const MARCH := 60
 ## A small camp's report comes from this hour on, the morning after.
 const MORNING := 6
-## No pack of the night rises this near the crown's standard, in cells: its
-## fire is seen from further off than a lamp's (Lamps.REACH).
-const WATCH := 12
+## No pack of the night rises this near a fire the crown keeps, in cells: as
+## far off as the fire is seen from (half the screen, corner to corner).
+const WATCH := 15
 
 static var _doc := {}
 
@@ -87,10 +87,10 @@ static func housed(spawn: Dictionary, settlement: SettlementState) -> Dictionary
 
 
 ## Whether `spawn`'s pack stays in the dark: one of the night, its home within
-## WATCH of a camp the crown keeps.
+## WATCH of a camp the crown keeps, where its first keeper sits by the fire.
 static func keeps_off(spawn: Dictionary, settlement: SettlementState) -> bool:
 	return Packs.of_the_night(spawn) and kept_on(spawn["mapId"], settlement).any(func(entry: Dictionary) -> bool:
-		return Vector2(_cell(spawn) - _cell(entry["post"][0])).length() <= WATCH)
+		return Vector2(_cell(spawn) - _cell(entry["keepers"][0]["evening"])).length() <= WATCH)
 
 
 ## Those of `folk` (Folk.on) who aren't out at the head of the company.
