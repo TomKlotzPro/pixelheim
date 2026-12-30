@@ -38,9 +38,6 @@ const PALES := 2.8
 const LEANS := 0.3
 const LEANS_MOST := 40.0
 const MOONLIGHT := Color(0.42, 0.58, 1.0)
-## The same over open ground, which has the night's blue already.
-const MOON_OUTSIDE := 0.4
-const MOON_BLUE := Color(0.24, 0.4, 1.0)
 const GREY := Color(0.72, 0.78, 0.9)
 const GOLD := Color(1.0, 0.7, 0.32)
 ## A fire let down to its embers, and to its ash.
@@ -62,12 +59,17 @@ const SHUT := 0.68
 const LAIN := Vector2(0.98, 1.3)
 const OPENS := Vector2(3.64, 3.8)
 const SHADOW := Color(0.18, 0.125, 0.21, 0.85)
-## The sky that comes down over the roofs at night: its share of the picture,
-## its stars, how far they turn, and the moon's way over.
-const SKY_DOWN := 0.62
+## The sky that comes down over the village at night: how far down the picture,
+## how far its stars show, how many and how far they turn.
+const SKY_DOWN := 0.44
+const STARS_DOWN := 0.62
 const SKY := Color(0.05, 0.07, 0.19, 0.96)
 const STARS := 150
 const TURNS := 0.85
+## The moon's sheen going over the ground with it: laid over the night, since a
+## light there would show the ash in its daytime colours (moonlit.gdshaderinc).
+const SHEEN := Color(0.4, 0.56, 1.0, 0.24)
+const MOONLIT := Color(1.9, 1.95, 2.0)
 ## The longest step of the clock, whatever a frame took.
 const STEP_MOST := 1.0 / 20.0
 
@@ -120,6 +122,7 @@ var _over: Node2D
 ## The tent's cloth let fall, by day and lit from inside, and their shadow on it.
 var _flaps: Array[Sprite2D] = []
 var _shadow: Sprite2D
+var _sheen: Sprite2D
 var _stars: Array[Vector3] = []
 
 
@@ -239,7 +242,9 @@ func _ready() -> void:
 				world.pet.to_bed(cell)
 				break
 	var hud := world.hud
-	_hud = {"dock": hud.dock.position.y, "next": hud.next.objective_box.position.y}
+	_hud = {"dock": hud.dock.position.y, "next": hud.next.objective_box.position.y, "fades": {}}
+	for piece: CanvasItem in [hud.arrow, hud.nameplate, world.messages.log_box]:
+		_hud["fades"][piece] = piece.modulate.a
 	var rig := world.camera_rig
 	var camera := rig.camera
 	_camera_from = rig.view_centre()
@@ -322,6 +327,12 @@ func _pitch() -> void:
 	_shadow.centered = false
 	_shadow.material = Lights.unshaded()
 	_put(root, _shadow)
+	_sheen = Sprite2D.new()
+	_sheen.texture = Lights.soft()
+	_sheen.material = Lights.glow()
+	_sheen.scale = Vector2(2.4, 1.6)
+	_sheen.z_index = 7
+	_put(_view.actors, _sheen)
 	if _stars.is_empty():
 		var dice := RandomNumberGenerator.new()
 		dice.seed = 526
@@ -364,8 +375,6 @@ func _let_the_night_in() -> void:
 		var reach := beam.texture_scale * Lights.TEXTURE_PX / 2.0
 		_moons.append(Lights.make(beam.position, reach, MOONLIGHT, 0.0, false, beam.texture))
 		_suns.append(Lights.daylight(beam.position, reach, GOLD, 0.0, beam.texture))
-	if _tent != NO_TENT:
-		_moons.append(Lights.make(_heart, 190.0, MOONLIGHT, 0.0))
 	_pillow = Lights.make(_heart, 40.0, MOONLIGHT, 0.0)
 	_ray = Lights.daylight(_heart, 44.0, GOLD, 0.0, Lights.soft())
 	for light: PointLight2D in _moons + _suns + [_pillow, _ray]:
@@ -499,15 +508,16 @@ func _show() -> void:
 	var over := clampf((at - LAMPS.y) / (WAKES - LAMPS.y), 0.0, 1.0)
 	var moon := smoothstep(LAMPS.y - 0.4, CHANGE, at) * (1.0 - morning)
 	for beam in _moons:
-		if _tent == NO_TENT:
-			beam.rotation = lerpf(0.55, -0.6, over)
-		else:
-			beam.position = _heart + Vector2(lerpf(-240.0, 240.0, over), 0)
-		beam.set_meta("tint", (MOONLIGHT if _tent == NO_TENT else MOON_BLUE).lerp(GREY, smoothstep(0.5, 1.0, over)))
-		beam.set_meta("energy", (1.15 if _tent == NO_TENT else MOON_OUTSIDE) * moon)
+		beam.rotation = lerpf(0.55, -0.6, over)
+		beam.set_meta("tint", MOONLIGHT.lerp(GREY, smoothstep(0.5, 1.0, over)))
+		beam.set_meta("energy", 1.15 * moon)
 	for beam in _suns:
 		beam.set_meta("energy", 1.0 * smoothstep(DAWN, WAKES, at) * (1.0 - smoothstep(UP, ENDS, at)))
-	_pillow.set_meta("energy", 0.55 * moon)
+	_pillow.set_meta("energy", 0.55 * moon if _tent == NO_TENT else 0.0)
+	if _tent != NO_TENT:
+		_sheen.position = _heart + Vector2(lerpf(-280.0, 280.0, over), 20.0)
+		_sheen.modulate = Color(SHEEN, SHEEN.a * moon * (1.0 - smoothstep(DREAMS, DAWN, at)))
+		_flaps[0].self_modulate = Color.WHITE.lerp(MOONLIT, moon * (1.0 - day))
 	_ray.set_meta("energy", 0.6 * smoothstep(DAWN + 0.1, WAKES, at) * (1.0 - smoothstep(RISES, ENDS, at)))
 	var home := (1.0 - dusk) if not changed else smoothstep(DAWN + 0.2, UP, at)
 	for one: Node2D in _folk:
@@ -634,7 +644,7 @@ func _draw_sky() -> void:
 	for star in _stars:
 		for i in 10:
 			var spot := pole + Vector2.from_angle(star.y + TURNS * over - i * 0.009) * star.x
-			var low := (spot.y - corner.y) / tall
+			var low := (spot.y - corner.y) / (size.y * STARS_DOWN * near)
 			if low > 0.0 and low < 0.95:
 				_over.draw_rect(Rect2(spot.round(), Vector2.ONE), Color(1.0, 0.96, 0.84, minf(1.4 - 1.4 * low, 1.0) * (0.45 + 0.55 * star.z) * near * (1.0 if i == 0 else 0.6 - i * 0.055)))
 	var moon := HudArt.texture("moon")
@@ -661,8 +671,8 @@ func _show_hud(away: float) -> void:
 	var hud := world.hud
 	hud.dock.position.y = _hud["dock"] + roundf(150.0 * away)
 	hud.next.objective_box.position.y = _hud["next"] - roundf(80.0 * away)
-	for piece: CanvasItem in [hud.arrow, hud.nameplate, world.messages.log_box]:
-		piece.modulate.a = 1.0 - away
+	for piece: CanvasItem in _hud["fades"]:
+		piece.modulate.a = float(_hud["fades"][piece]) * (1.0 - away)
 
 
 ## The picture `near` the bed, on whole screen pixels.
