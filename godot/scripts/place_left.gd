@@ -53,7 +53,7 @@ static func hold(world: World) -> PlaceLeft:
 
 
 func _unseen(layer: int) -> void:
-	for who: CanvasItem in [_world.player, _world.companion]:
+	for who: CanvasItem in [_world.player, _world.companion, _world.pet]:
 		if who != null:
 			who.visibility_layer = layer
 
