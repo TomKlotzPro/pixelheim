@@ -96,6 +96,11 @@ heal-pad | --map town wounded --potions potion_hp:3 --keys pad_r3 --wait 1 --lan
 heal-full | --map town --potions potion_hp:3 --keys h --lang en | drunk=0 dock H 3 plate=You're already at full health\. | combat screen
 heal-none | --map town wounded --potions bread:3 --keys h --lang fr | drunk=0 dock H 0 plate=Plus de potion\. | combat screen lang
 heal-fight-waits | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys h,wait,wait,h,wait,wait --lang en | drunk=1 dock H 2 waiting=drink | combat screen
+# The quick slots: bread put on the second from the pack with its own key, then
+# eaten with it where the hero stands; in a fight it mends, so a press right
+# after the heal key's drink waits its turn too.
+quick-put | --map town wounded --level 5 --potions potion_hp:2,bread:3 --keys i,d,d,d,d,g,esc,g --wait 1 --lang en | open=none drunk=1 dock H 2 quick=H 2 potion_hp, G 2 bread, N | combat screen
+quick-fight-waits | --map town wounded --level 5 --potions potion_hp:2,bread:3 fight hurt --foe wolf --keys i,d,d,d,d,g,esc,h,wait,wait,g,wait,wait --lang en | drunk=1 dock H 1 quick=H 1 potion_hp, G 3 bread, N waiting=drink | combat screen
 heal-pack-fight | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys i,d,d,d,e,wait,wait --lang en | open=none drunk=1 dock H 2 waiting=drink | combat screen
 heal-pack-calm | --map town wounded --level 5 --potions potion_hp:3 --keys i,d,d,d,e,e,esc --lang en | hp=68 open=none drunk=0 dock H 1 | combat screen
 # Walking without the camera shake (PIX-135): needs a window, so --quiet skips

@@ -19,8 +19,8 @@ const STAMP := Vector2(62, 74)
 const POCKET := Vector2(46, 74)
 const FACE := Rect2(8, 8, 46, 44)
 const CAP_RISE := 10
-## An empty pocket: there, and no more.
-const HOLLOW := 0.5
+## An empty pocket: in the shade, there and no more.
+const HOLLOW := Color(0.74, 0.66, 0.62)
 ## A price the hero can't pay.
 const TOO_DEAR := UiStyle.LAMP
 ## A slot whose key did nothing (refuse): lit red, back in this long.
@@ -263,7 +263,7 @@ func _show_pockets() -> void:
 		art.modulate.a = 1.0 if left > 0 else 0.45
 		(pocket["slot"] as Control).set_meta("slip", slip)
 		for piece: CanvasItem in [pocket["under"], pocket["over"], pocket["key"]]:
-			piece.modulate.a = 1.0 if id != "" else HOLLOW
+			piece.modulate = Color.WHITE if id != "" else HOLLOW
 		var count: Label = pocket["cost"]
 		count.text = "x%d" % left if id != "" else ""
 		count.add_theme_color_override("font_color", HudArt.ON_BRASS if left > 0 else HudDock.LOW)

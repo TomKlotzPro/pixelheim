@@ -30,6 +30,8 @@ const PLACES := {
 	"head": "Head", "neck": "Neck", "body": "Body", "hands": "Hands", "feet": "Feet",
 	"weapon": "Weapon", "offhand": "Off-hand", "ring1": "Ring", "ring2": "Ring",
 }
+## From a key's cap's corner to its middle.
+const CAP_MIDDLE := Vector2(5, 5.667)
 ## The level's number, printed on the stamp.
 const PRINTED := Color("4f706c")
 ## The satchel along its beam as the load changes.
@@ -409,9 +411,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	# In a quick slot: its key, where a worn piece has its postmark.
 	var slot := GameState.upkeep.quick_slot(one["item_id"]) if _drinks(one) else -1
 	if slot >= 0:
-		var cap := _cap(Controls.puts(slot), Vector2.ZERO)
-		cap.position = Vector2(m["mark"][0], m["mark"][1]) * Book.PX - cap.get_combined_minimum_size() / 2.0
-		row.add_child(cap)
+		row.add_child(_cap(Controls.puts(slot), Vector2(m["mark"][0], m["mark"][1]) - CAP_MIDDLE))
 	word(row, m["weight"], str(int(item["weight"])), UiStyle.FADED)
 	word(row, m["worth"], Text.thousands(_worth(one)), UiStyle.INK, true)
 
