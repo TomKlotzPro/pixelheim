@@ -85,8 +85,6 @@ const STREET := Vector2i(40, 13)
 ## The contact sheet: three across, each shot at half size.
 const SHEET_COLUMNS := 3
 const SETTLE_SECONDS := 1.2
-## A stair's shot (`down`, PIX-256): this long facing it before it asks.
-const ASK_AFTER := 0.5
 ## A foe noticing (`notice`, PIX-289): the picture this long after it does,
 ## its danger mark up and its hop under way.
 const NOTICE_HOLD := 0.2
@@ -173,9 +171,6 @@ func run() -> void:
 			await _clip(shot, folders, images)
 			continue
 		_stage(shot)
-		if shot.get("down", false):
-			await get_tree().create_timer(ASK_AFTER).timeout
-			world.interaction.things.ask_down(world.player_cell + Vector2i.UP)
 		await get_tree().create_timer(SETTLE_SECONDS).timeout
 		if shot.get("notice", false) and is_instance_valid(_foe):
 			_foe.notice()
@@ -313,10 +308,6 @@ func _stage(shot: Dictionary) -> void:
 		# A letter of Maren's carried, for this shot alone (_unstage).
 		GameState.progression.quests[shot["letter"]] = {"progress": 0, "done": false}
 		GameState.pack.add_item(shot["letter"])
-	if shot.get("down", false):
-		# At the top of a room's stair, facing it (PIX-256): the stairs ask
-		# once the world has drawn the hero turned (run).
-		world.player.face(Vector2.UP)
 	for cell: Vector2i in shot.get("drops", {}):
 		# Laid as the map lays a patch (PatchesLayer.pickup), gone with the visit.
 		world.view.ground.add_child(PatchesLayer.pickup(ItemIcons.texture(shot["drops"][cell]), cell))

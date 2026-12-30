@@ -58,7 +58,7 @@
 # Liane's room and Captain Hale's hall from beside the stairwell, then at
 # its top, the stairs asking.
 {"shot": "lianes_room", "area": "rooms", "map": "observatory", "cell": [13, 7], "time": "day"}
-{"shot": "lianes_stair", "area": "rooms", "map": "observatory", "cell": [13, 6], "time": "day", "down": true}
+{"shot": "lianes_stair", "area": "rooms", "map": "observatory", "cell": [13, 6], "time": "day"}
 # Liane's observatory at night (PIX-311, PIX-315): her telescope at the
 # window, the chart of the sky on the wall, the globe of it by her desk,
 # her candles lit and the corners dark.
@@ -68,7 +68,7 @@
 # keeping the way down seen.
 {"shot": "lianes_frost_night", "area": "rooms", "map": "observatory", "cell": [13, 7], "time": "night"}
 {"shot": "hales_hall", "area": "rooms", "map": "keep", "cell": [13, 7], "time": "day"}
-{"shot": "hales_stair", "area": "rooms", "map": "keep", "cell": [13, 6], "time": "day", "down": true}
+{"shot": "hales_stair", "area": "rooms", "map": "keep", "cell": [13, 6], "time": "day"}
 # Morvax's forge (PIX-253 step 8): the cot, the cold anvil, and fifty
 # years of tally marks on the back wall.
 {"shot": "morvax_forge", "area": "rooms", "map": "morvax_forge", "cell": [11, 3], "time": "day"}
