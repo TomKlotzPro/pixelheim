@@ -127,7 +127,10 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 		Gains.add_item(gains, fighter["carries"])
 	if fighter.has("named"):
 		log.append_array(hunted(fighter["named"]))
-	var kind := "boss" if Bestiary.is_boss(fighter["id"]) else ("elite" if fighter["elite"] else "normal")
+	# A chapter's great foe always leaves something worth the way down beside
+	# its relic: the Tidecaller, the first of them, left a strip of dried meat.
+	var great := Bestiary.is_boss(fighter["id"]) or Relics.kept_by(String(fighter.get("named", ""))) != ""
+	var kind := "boss" if great else ("elite" if fighter["elite"] else "normal")
 	# A pack that comes out only after dark drops more often (PIX-252).
 	var drop := Bestiary.roll_drop(floor_level, kind, owner.roll, forged, Packs.night_luck(fighter))
 	if drop.get("kind") == "gear":
