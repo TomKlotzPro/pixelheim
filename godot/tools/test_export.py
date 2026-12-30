@@ -22,7 +22,7 @@ GODOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # or fields left out would break the shipped game.
 FIELD_ROWS = sorted(os.path.relpath(path, GODOT) for path in glob.glob(os.path.join(GODOT, "scripts", "harness_fields", "*.txt")))
 FEATURE_ROWS = sorted(os.path.relpath(path, GODOT) for path in glob.glob(os.path.join(GODOT, "scripts", "features", "*", "*"))
-                      if not path.endswith((".gd", ".uid")))
+                      if os.path.isfile(path) and not path.endswith((".gd", ".uid")))
 NOT_IMPORTED = ["scripts/harness_flags.txt", "scripts/lookbook_shots.jsonl"] + FIELD_ROWS + FEATURE_ROWS
 
 
