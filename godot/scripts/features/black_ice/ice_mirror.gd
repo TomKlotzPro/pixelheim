@@ -44,7 +44,7 @@ func _enter_tree() -> void:
 
 func _stones() -> void:
 	for stone: Node in view.actors.get_children():
-		if not stone is Node2D or stone.get("sprite") != null or not shows((stone as Node2D).position - Vector2(0, 1)):
+		if not stone is Node2D or stone is AnimatedSprite2D or stone.get("sprite") != null or not shows((stone as Node2D).position - Vector2(0, 1)):
 			continue
 		var pictures := ([stone] + stone.get_children()).filter(func(part: Node) -> bool: return part is Sprite2D)
 		if not pictures.is_empty():
@@ -61,11 +61,13 @@ func _physics_process(_delta: float) -> void:
 			(shown[figure] as Node2D).hide()
 		return
 	for figure: Node2D in _figures(world):
-		if not figure.get("sprite") is AnimatedSprite2D:
+		# A farm animal is its own picture.
+		var sprite: Variant = figure if figure is AnimatedSprite2D else figure.get("sprite")
+		if not sprite is AnimatedSprite2D:
 			continue
 		var seen := shows(figure.position)
 		if seen and not shown.has(figure):
-			_show(figure, figure.get("sprite"))
+			_show(figure, sprite)
 			moving.append(figure)
 		if shown.has(figure):
 			var mirror: Node2D = shown[figure]

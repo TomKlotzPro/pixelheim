@@ -26,6 +26,8 @@ const FOOT := Vector2(8, 13)
 ## How far past the screen's edge an animal still lives, as a foe
 ## (EnemyPeace.REST_MARGIN).
 const REST_MARGIN := 6.0 * MapView.TILE
+## Every animal's picture is in it (the water shows them, WaterMirror).
+const GROUP := "herd"
 ## Each kind's body, in pixels: its feet, inside its cell with room
 ## between two side by side.
 const BODY := {"hen": Vector2(8, 6), "chick": Vector2(6, 5), "sheep": Vector2(12, 6), "pig": Vector2(12, 6), "cow": Vector2(14, 6), "bull": Vector2(14, 6), "horse": Vector2(14, 6)}
@@ -50,6 +52,7 @@ func _init(plan: Array[Dictionary], actors: Node2D) -> void:
 		sprite.speed_scale = dice.randf_range(0.8, 1.2)
 		sprite.position = foot(entry["cell"])
 		sprite.add_to_group("decor")
+		sprite.add_to_group(GROUP)
 		actors.add_child(sprite)
 		# Moved by hand, never pushed: it holds rather than walk into anyone.
 		var body := AnimatableBody2D.new()
