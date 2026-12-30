@@ -14,7 +14,7 @@
       "sent": "Odd and Even march east. Odd says it's Even's turn to be in front.",
       "report": "The goblins are gone, Majesty. They paid the toll on the way out. We didn't ask.",
       "away": {"x": 82, "y": 54},
-      "post": [{"art": "standard_crown", "x": 85, "y": 42}, {"art": "supply_crates", "x": 83, "y": 40}, {"art": "handcart", "x": 77, "y": 44}],
+      "post": [{"art": "standard_crown", "x": 85, "y": 42}, {"art": "supply_crates", "x": 83, "y": 40}, {"art": "handcart", "x": 78, "y": 46}],
       "keepers": [
         {
           "name": "Perkin",
@@ -30,9 +30,10 @@
         },
         {
           "sprite": "crowd_carrier",
-          "x": 79,
-          "y": 45,
+          "x": 80,
+          "y": 46,
           "face": "right",
+          "pose": "task",
           "wander": false,
           "hours": [9, 18],
           "line": "I stopped to pay the toll. There isn't one? I'll stay a bit, then. I'd set the time aside."
@@ -68,12 +69,15 @@
         },
         {
           "sprite": "crowd_elder",
-          "x": 24,
+          "x": 23,
           "y": 44,
           "face": "left",
+          "pose": "sit",
           "wander": false,
           "hours": [8, 17],
-          "line": "Forty years I've gone round by the hill. It's much shorter this way."
+          "line": "Forty years I've gone round by the hill. It's much shorter this way.",
+          "seat": [376, 704],
+          "rise": -4
         }
       ]
     },
@@ -89,8 +93,8 @@
       "words": "Orcs. The captain counted them twice, hoping. He'd like you there.",
       "sent": "The captain marches north with everybody he has. Join them at the orcs' camp.",
       "report": "The orcs have moved on. One left his address, in case we have trouble with someone else.",
-      "away": {"x": 80, "y": 23},
-      "post": [{"art": "standard_crown", "x": 19, "y": 12}, {"art": "spear_rack", "x": 10, "y": 12}, {"art": "supply_crates", "x": 20, "y": 13}],
+      "away": {"x": 25, "y": 26},
+      "post": [{"art": "standard_crown", "x": 19, "y": 12}, {"art": "spear_rack", "x": 10, "y": 12}, {"art": "supply_crates", "x": 21, "y": 12}],
       "keepers": [
         {
           "name": "Berta",
@@ -157,7 +161,7 @@
       "sent": "Little John ducks under the gate and is gone.",
       "report": "I stood in the way. They dug round me. Then they'd dug themselves out.",
       "away": {"x": 15, "y": 28},
-      "post": [{"art": "standard_crown", "x": 41, "y": 30}, {"art": "supply_crates", "x": 32, "y": 29}],
+      "post": [{"art": "standard_crown", "x": 42, "y": 30}, {"art": "supply_crates", "x": 32, "y": 29}],
       "keepers": [
         {
           "name": "Osric",
@@ -186,7 +190,7 @@
       "sent": "Young Wick lights his lantern at noon, to be sure.",
       "report": "They were as scared of me as I was of them, Majesty. I ran last. That's how you win.",
       "away": {"x": 33, "y": 42},
-      "post": [{"art": "standard_crown", "x": 42, "y": 19}, {"art": "supply_crates", "x": 34, "y": 18}],
+      "post": [{"art": "standard_crown", "x": 42, "y": 19}, {"art": "supply_crates", "x": 35, "y": 21}],
       "keepers": [
         {
           "name": "Mabyn",
@@ -218,7 +222,7 @@
       "sent": "The captain hands out wool for the ears. Join them at the trolls' camp.",
       "report": "The trolls have gone deeper in. You can still hear the one. It's prettier from here.",
       "away": {"x": 13, "y": 36},
-      "post": [{"art": "standard_crown", "x": 19, "y": 23}, {"art": "spear_rack", "x": 20, "y": 22}, {"art": "supply_crates", "x": 22, "y": 23}],
+      "post": [{"art": "standard_crown", "x": 18, "y": 22}, {"art": "spear_rack", "x": 9, "y": 23}, {"art": "supply_crates", "x": 16, "y": 20}],
       "keepers": [
         {
           "name": "Tibb",
@@ -236,19 +240,20 @@
           }
         },
         {
-          "name": "Rowan",
+          "name": "Linnet",
           "sprite": "recruit_bow",
-          "x": 22,
-          "y": 20,
+          "x": 20,
+          "y": 21,
           "wander": true,
           "lines": ["They left us their chairs. We need a ladder.", "You can see the whole wood from up there, though."],
           "evening": {"mapId": "deepwood", "x": 18, "y": 23, "face": "left", "lines": ["He takes requests now. We shouted one. He sang the goat."]}
         },
         {
           "sprite": "crowd_player",
-          "x": 20,
+          "x": 19,
           "y": 24,
           "face": "left",
+          "pose": "task",
           "wander": false,
           "hours": [10, 18],
           "line": "I came for the singing. I've got thirty-eight verses down."
@@ -268,7 +273,7 @@
       "sent": "The captain marches on his old fort. Join them at the turncoats' camp.",
       "report": "Four of them asked about the pay, Majesty. I told them the truth: it comes.",
       "away": {"x": 54, "y": 9},
-      "post": [{"art": "standard_crown", "x": 48, "y": 20}, {"art": "supply_crates", "x": 41, "y": 23}],
+      "post": [{"art": "standard_crown", "x": 49, "y": 20}, {"art": "spear_rack", "x": 47, "y": 19}],
       "keepers": [
         {
           "name": "Edda",
@@ -282,9 +287,9 @@
         {
           "name": "Marl",
           "sprite": "recruit_spear",
-          "x": 45,
-          "y": 19,
-          "wander": true,
+          "x": 39,
+          "y": 23,
+          "wander": false,
           "lines": ["One of them comes by on Sundays. He asks if we still get paid.", "I say yes. He sits down for a while."],
           "evening": {
             "mapId": "greyhold",
@@ -292,7 +297,8 @@
             "y": 22,
             "face": "left",
             "lines": ["He asked if there was a place left. I said I'd mention it. There. I've mentioned it."]
-          }
+          },
+          "face": "left"
         }
       ]
     },
@@ -309,7 +315,7 @@
       "sent": "The captain marches north in three pairs of socks. Join them at the yetis' camp.",
       "report": "The yetis have gone back up, Majesty. We're keeping the fire they left. It's a good fire.",
       "away": {"x": 43, "y": 4},
-      "post": [{"art": "standard_crown", "x": 49, "y": 14}, {"art": "spear_rack", "x": 48, "y": 12}, {"art": "supply_crates", "x": 40, "y": 16}],
+      "post": [{"art": "standard_crown", "x": 49, "y": 14}, {"art": "spear_rack", "x": 48, "y": 12}, {"art": "supply_crates", "x": 42, "y": 16}],
       "keepers": [
         {
           "name": "Hob",
