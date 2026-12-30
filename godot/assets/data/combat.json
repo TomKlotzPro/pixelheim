@@ -2269,7 +2269,7 @@
         "branch": 2,
         "tier": 0,
         "name": "War Banner",
-        "description": "Planted for 12 seconds: +25% damage and +10% crit.",
+        "description": "For 12 seconds your blows hit 25% harder, +10% crit.",
         "kind": "active",
         "skill": {
           "name": "War Banner",
