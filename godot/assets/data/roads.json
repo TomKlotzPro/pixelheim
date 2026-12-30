@@ -1,0 +1,123 @@
+{
+  "about": "Who walks the roads once the crown has made them safe (RoadFolk), between these `hours`. `patrols`: two recruits by each camp the crown keeps (realm.json's id), up and down their `way`. `roads`: by map, the way from each place that can join to Pixelheim, corner after corner ([x, y] cells; a half between two). `travellers`: who comes by on them, a place's own under its id, `anywhere` for who is on any of them; `who` they are, the first in front, each so many pixels `behind` them and to one `side` of the road: somebody (folk.json's sprite) or a `beast`, with what it carries (`load`, things.json's, from its middle), and how fast they go. One of them has a `line` for the hero, and another in the `rain`.",
+  "hours": [7, 18],
+  "rain": "Only rain. It used to be goblins.",
+  "patrols": [
+    {
+      "id": "goblins",
+      "mapId": "overworld",
+      "way": [[58, 32.5], [90, 32.5]],
+      "who": [{"sprite": "recruit_shield", "side": -9}, {"sprite": "recruit_bow", "side": 9}],
+      "line": "Nothing to report, Majesty. We've reported it four times."
+    },
+    {
+      "id": "bones",
+      "mapId": "overworld",
+      "way": [[16, 35], [16, 58]],
+      "who": [{"sprite": "recruit_spear"}, {"sprite": "recruit_bow", "behind": 22}],
+      "line": "We walk to the big puddle and back. It's never been so safe, that puddle."
+    },
+    {
+      "id": "orcs",
+      "mapId": "overworld",
+      "way": [[25, 11], [47, 11]],
+      "who": [{"sprite": "recruit_spear"}, {"sprite": "recruit_shield", "behind": 22}],
+      "line": "An orc asked us the way. We told him. He said thank you. We're still shaking."
+    },
+    {
+      "id": "pirates",
+      "mapId": "saltmere",
+      "way": [[20, 16.5], [40, 16.5]],
+      "who": [{"sprite": "recruit_spear", "side": -9}, {"sprite": "recruit_shield", "side": 9}],
+      "line": "Sea on the left going out, on the right coming back. That's how we know."
+    },
+    {
+      "id": "diggers",
+      "mapId": "blackiron",
+      "way": [[47.5, 21], [47.5, 30], [53, 30]],
+      "who": [{"sprite": "recruit_shield"}, {"sprite": "recruit_bow", "behind": 22}],
+      "line": "Nothing to report, Majesty. We've reported it four times."
+    },
+    {
+      "id": "fen",
+      "mapId": "mirefen",
+      "way": [[29, 24.5], [49, 24.5]],
+      "who": [{"sprite": "recruit_spear", "side": -9}, {"sprite": "recruit_bow", "side": 9}],
+      "line": "There was fog this morning. We met ourselves twice, and saluted."
+    },
+    {
+      "id": "trolls",
+      "mapId": "deepwood",
+      "way": [[4, 24.5], [24, 24.5]],
+      "who": [{"sprite": "recruit_shield", "side": -9}, {"sprite": "recruit_shield", "side": 9}],
+      "line": "We march in step now. It's his song. There's nothing we can do."
+    },
+    {
+      "id": "turncoats",
+      "mapId": "greyhold",
+      "way": [[27, 18], [46, 18]],
+      "who": [{"sprite": "recruit_bow"}, {"sprite": "recruit_spear", "behind": 22}],
+      "line": "The deserters left us a list of the warm corners. It's a very good list."
+    },
+    {
+      "id": "yetis",
+      "mapId": "frostgate",
+      "way": [[23, 18], [23, 31], [27, 31], [27, 40]],
+      "who": [{"sprite": "recruit_spear"}, {"sprite": "recruit_bow", "behind": 22}],
+      "line": "I'm in front until the bend, for the wind. Then it's his turn."
+    }
+  ],
+  "roads": {
+    "overworld": {
+      "saltmere": [[16, 62], [16, 32.5], [48, 32.5], [48, 41]],
+      "blackiron": [[1, 20.5], [48.5, 20.5], [48.5, 33], [48, 35], [48, 41]],
+      "mirefen": [[1, 32.5], [48, 32.5], [48, 41]],
+      "greyhold": [[94, 15], [48.5, 15], [48.5, 33], [48, 35], [48, 41]],
+      "frostgate": [[68, 1], [68, 10.5], [48.5, 10.5], [48.5, 33], [48, 35], [48, 41]]
+    }
+  },
+  "travellers": [
+    {
+      "id": "saltmere",
+      "stall": true,
+      "pace": 26,
+      "line": "Herring, for the market. Do stand upwind, Majesty.",
+      "who": [{"sprite": "brenna"}, {"beast": "beasts/horse", "behind": 34, "load": [{"art": "basket", "at": [-4, -12]}]}]
+    },
+    {
+      "id": "blackiron",
+      "pace": 26,
+      "line": "Nails. Eleven hundred this morning. The bag has a hole.",
+      "who": [{"sprite": "pit_big"}, {"sprite": "pit_lad", "behind": 20, "side": 8}]
+    },
+    {"id": "mirefen", "pace": 26, "line": "Reeds. It's all we've got, and people pay for them. We don't ask.", "who": [{"sprite": "crowd_carrier"}]},
+    {
+      "id": "greyhold",
+      "pace": 28,
+      "line": "Garrison bread. It travels well. It'd get there without me.",
+      "who": [{"sprite": "guard"}, {"beast": "beasts/horse", "behind": 34, "load": [{"art": "sack", "at": [-4, -16]}]}]
+    },
+    {
+      "id": "frostgate",
+      "stall": true,
+      "pace": 20,
+      "line": "The wool's on its back, Majesty. No, that isn't the wool. People do ask.",
+      "who": [{"sprite": "tove"}, {"beast": "great/pack_mammoth", "behind": 44}]
+    },
+    {
+      "id": "pedlar",
+      "anywhere": true,
+      "stall": true,
+      "pace": 30,
+      "line": "Thirty years on this road with a knife in my boot. Today it's a sandwich.",
+      "who": [{"sprite": "ferrol"}]
+    },
+    {
+      "id": "family",
+      "anywhere": true,
+      "pace": 24,
+      "line": "First time we've taken the road and not the ditch. He misses the ditch.",
+      "who": [{"sprite": "crowd_shawl"}, {"sprite": "crowd_grey", "behind": 4, "side": 14}, {"sprite": "crowd_kid", "behind": 26, "side": 6}]
+    }
+  ]
+}
