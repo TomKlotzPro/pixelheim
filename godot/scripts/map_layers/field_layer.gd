@@ -200,8 +200,6 @@ static func _add_solid_decor(view: MapView, choice: String, cell: Vector2i) -> v
 	shape.shape = rect
 	shape.position = foot.get_center() - Vector2(0, foot.end.y)
 	body.add_child(shape)
-	if choice in Scatter.STUMPS:
-		body.add_to_group(Scatter.STUMP_BODIES)
 	root.add_child(body)
 	view.actors.add_child(root)
 
