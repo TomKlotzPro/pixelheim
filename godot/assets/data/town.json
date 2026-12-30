@@ -677,6 +677,62 @@
           {"id": "none", "label": "No tax", "line": "No tax. (He crosses out the whole page.) I've never enjoyed a form so much."},
           {"id": "cheese", "label": "One cheese a year from everybody", "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it."}
         ]
+      },
+      {
+        "id": "wardrobe",
+        "npc": "shrine_keeper",
+        "lines": [
+          "People come up to the shrine to put down what weighs on them. Grudges. Debts. A marriage, once.",
+          "On Tuesday somebody put down a wardrobe."
+        ],
+        "options": [
+          {
+            "id": "stays",
+            "label": "What's put down stays down",
+            "line": "(She thinks it over.) Then I'll want a bigger broom. ...It has a drawer. I've never had a drawer."
+          },
+          {
+            "id": "home",
+            "label": "Whoever left it carries it home",
+            "line": "It took four men to bring it up. I heard them all the way. (She nearly smiles.) I'll leave a window open."
+          }
+        ]
+      },
+      {
+        "id": "cushion",
+        "npc": "shopkeeper",
+        "lines": [
+          "It's the cat, Majesty! It's asleep on my best cushion. Eleven gold, that cushion. Since OCTOBER.",
+          "I can't sell it with a cat on it. I've offered it to the cat. It looked at me."
+        ],
+        "options": [
+          {"id": "debt", "label": "The cat owes him eleven gold", "line": "A debtor! At last! I'll draw up the papers. ...Where does a cat sign?"},
+          {
+            "id": "cat",
+            "label": "The cushion belongs to the cat",
+            "line": "(A hand on his heart, a hand on his purse.) By appointment to the cat. ...Can I put that on the door?"
+          }
+        ]
+      },
+      {
+        "id": "anvil",
+        "npc": "alchemist_vex",
+        "lines": [
+          "Every time Hilda strikes, child, my shelves jump. This morning a love potion fell in the trout barrel.",
+          "The trout are very happy. Nobody can look at them."
+        ],
+        "options": [
+          {
+            "id": "mattress",
+            "label": "A mattress under the anvil",
+            "line": "A mattress! (She looks at the door.) You'll be the one to tell her, child. I've a brew on."
+          },
+          {
+            "id": "strings",
+            "label": "Hang the bottles up on strings",
+            "line": "On strings? They'd ring every time she struck. (She thinks.) ...Oh. I should rather like that."
+          }
+        ]
       }
     ]
   },
