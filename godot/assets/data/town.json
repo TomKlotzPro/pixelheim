@@ -1084,7 +1084,7 @@
   "bountyBoard": {"x": 43, "y": 21},
   "settlerArcs": {"ivaPotions": 3, "lorasCrit": 0.2, "wrenWalk": 0.1, "mirelleRate": 0.0075},
   "market": {
-    "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before.",
+    "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before. `guests`: who keeps a stall there for each place that joined the realm (realm.json's id), what is on it (things.json's) and their `line`.",
     "every": 7,
     "fromAge": 1,
     "eve": "Market day tomorrow! The caravan's wagons are a morning off, and half the valley behind them. Bring your purse.",
@@ -1106,6 +1106,13 @@
       {"id": "market_odette", "sprite": "odette", "name": "Odette the Baker", "shop": "market_baker"},
       {"id": "market_ferrol", "sprite": "ferrol", "name": "Old Ferrol", "shop": "market_curios"},
       {"id": "market_sabra", "sprite": "sabra", "name": "Sabra the Spicer", "shop": "market_spice"}
+    ],
+    "guests": [
+      {"id": "saltmere", "sprite": "gil", "art": "stall_salt", "line": "Salt herring. It keeps till spring. So does the smell."},
+      {"id": "blackiron", "sprite": "pit_old", "art": "stall_coal", "line": "Coal on the left, nails on the right. Somebody mixed them up once. Once."},
+      {"id": "mirefen", "sprite": "wat", "art": "stall_reeds", "line": "Baskets, hats, brooms. It's all reeds. So was the bed, till this morning."},
+      {"id": "greyhold", "sprite": "guard", "art": "stall_loaves", "line": "Garrison bread. The mallet's for slicing."},
+      {"id": "frostgate", "sprite": "crowd_shawl", "art": "stall_wool", "line": "Pure wool, very warm. I've sold two to a yeti."}
     ]
   },
   "festival": {

@@ -25,6 +25,15 @@ const STALLS := [
 	{"art": "stall_empty", "cell": Vector2i(20, 28), "keeper": Vector2i(22, 28), "who": "market_ferrol", "age": 3},
 	{"art": "stall_greens_2", "cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "who": "market_sabra", "age": 4},
 ]
+## Where the crown's other places set up once they have joined (Realm), two of
+## them a market, each in its turn: on the verge of the lane south, that the
+## roads come in by. Who they are and what is on their boards is town.json's
+## `market.guests`; they have a line for the hero and no counter, for a price
+## there would send whoever wants a reed to a stall that isn't up yet.
+const GUESTS := [
+	{"cell": Vector2i(24, 32), "keeper": Vector2i(26, 32)},
+	{"cell": Vector2i(28, 32), "keeper": Vector2i(30, 32)},
+]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots
 ## (PIX-657: the cart at 32,26 lay across the street down the square's west
@@ -53,8 +62,12 @@ const HERO_AIR := Vector2(WorldFx.SIDE_AIR + WorldFx.BIG_MARGIN, WorldFx.BIG_MAR
 ## Whether day `day` is market day at the town's `age`; the crown's `great`
 ## market comes round sooner (Royal).
 static func on_day(age: int, day: int, great := false) -> bool:
-	var every := int(Royal.work(Royal.MARKET)["every"] if great else Town.market("every"))
+	var every := _every(great)
 	return age >= int(Town.market("fromAge")) and posmod(day, every) == every - 1
+
+
+static func _every(great: bool) -> int:
+	return int(Royal.work(Royal.MARKET)["every"] if great else Town.market("every"))
 
 
 ## Whether the stalls are out on day `day`: market day, and no night of
@@ -74,10 +87,38 @@ static func stalls(age: int) -> Array:
 static func pieces(age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for stall: Dictionary in stalls(age):
-		out.append({"art": stall["art"], "cell": stall["cell"], "age": stall["age"], "paved": true, "market": true})
+		out.append(_piece(stall))
 	for entry: Dictionary in GOODS:
 		if int(entry["age"]) <= age:
 			out.append(entry.merged({"paved": true}))
+	return out
+
+
+static func _piece(stall: Dictionary) -> Dictionary:
+	return {"art": stall["art"], "cell": stall["cell"], "age": stall.get("age", 0), "paved": true, "market": true}
+
+
+## Which of the crown's other places have a stall out on market day `day`, and
+## where each stands.
+static func guests(settlement: SettlementState, day: int) -> Array:
+	var joined: Array = Town.market("guests").filter(func(guest: Dictionary) -> bool: return Realm.has_joined(guest["id"], settlement))
+	var turn := day / _every(Royal.stands(Royal.MARKET, settlement))
+	return range(mini(GUESTS.size(), joined.size())).map(func(i: int) -> Dictionary: return joined[(turn + i) % joined.size()].merged(GUESTS[i]))
+
+
+## Their stalls, as `pieces`.
+static func guest_pieces(settlement: SettlementState, day: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	out.assign(guests(settlement, day).map(_piece))
+	return out
+
+
+## Who keeps them, as the crowd's nameless stand (Talks.meet): E gets their line.
+static func guest_keepers(settlement: SettlementState, day: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for guest: Dictionary in guests(settlement, day):
+		var at: Vector2i = guest["keeper"]
+		out.append({"id": "market_from_" + guest["id"], "name": "", "sprite": guest["sprite"], "mapId": "town", "x": at.x, "y": at.y, "wander": false, "pose": "", "line": guest["line"]})
 	return out
 
 

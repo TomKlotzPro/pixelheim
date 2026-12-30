@@ -36,7 +36,7 @@
       "mapId": "blackiron",
       "way": [[47.5, 21], [47.5, 30], [53, 30]],
       "who": [{"sprite": "recruit_shield"}, {"sprite": "recruit_bow", "behind": 22}],
-      "line": "Nothing to report, Majesty. We've reported it four times."
+      "line": "They left their shovels, and a hole. We're guarding the hole."
     },
     {
       "id": "fen",
