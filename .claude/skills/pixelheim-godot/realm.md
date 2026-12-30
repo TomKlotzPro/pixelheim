@@ -9,14 +9,22 @@ What the hero becomes once the village is a City: ranks, a castle, a crown, a co
 | The crown's guard (`Guard`) | `guard.hires` in `town.json`; each is a villager in `npcs.json`, there `when` `guard:<id>` is seen (Fenwick by his `hired`) | signed for at the castle's council table (`CouncilScreen`), the captain first: he tells each morning what the round found (`features/guard`). Their cloth is `tools/hand/folk_guard.py`, their faces `tools/portraits/guard.py` |
 | The crown's great works (`Royal`) | `royal.works` in `town.json`, stamps `tools/ledgers/works.py` | ordered at the council table, kept in `settlement.projects`; each read where it shows: `Streets.areas` (`work`), `MarketDay.on_day`, `Rampart.plan` (`dressed`) |
 | The realm (`Realm`) | `realm.json`: `camps` on real packs' spawns, `places` | the save's `settlement.realm`; conditions `freed`, `joined`; harness `--freed`, `--sent`, `--joined` |
-| What waits for the crown | `CrownDay.waiting`, `CrownDay.lead` | a row each in the journal, the first due on the Next line once the story is told. Anything new the crown has waiting gets its row there |
+| What waits for the crown | `CrownDay.waiting`, `CrownDay.lead` | a row each in the journal, the first due on the Next line once the story is told: the camp to send the company to, a word owed, the country's morning. Anything new the crown has waiting gets its row there |
 | Answers and works laid in the village | `Yards.RULINGS`, `Yards.WORKS`, `Yards.GARDENS`, `Yards.COUNTRY` | a piece takes the place of what stood on its cell; one whose spot is taken is left out without a word, so look at it. A `hedge` asks no open ground round it. A keeper whose counter is outdoors goes in `Court.KEPT` |
 | The muster yard, the royal gardens | `Royal.YARD`, `Royal.GARDENS` | recruits in `npcs.json` (`when` the project), cloth `folk_guard.py`, pieces `things_crown.py` and `things_gardens.py`; who strolls there: `strolls` in `npcs.json`, `needs` in `crowd.json`; the bench's rest: `rest_in_gardens` |
 | The great map in the hall | `realm_screen.gd`, `features/realm_map/` | painted by `tools/ledgers/realm.py`, then `facts.py`; the company goes to one camp at a time |
 | A camp the crown freed | `realm.json`: `away`, `post` (the standard first), `keepers` (the first keeps the fire) | where a pack lives now: `Depths.spawns_by`, `Bestiary.home_of`, `Grudge.home`; `Bestiary.spawns_on` stays the data's |
-| The four great camps' fights (`Battles`) | `battles.json`: where the company waits, its words, two waves, the gold | `features/realm_battle/`: `RealmBattle` the fight, `Soldier` each of ours |
+| The four great camps' fights (`Battles`) | `battles.json`: where the company waits, its words, three waves, the gold | `features/realm_battle/`: `RealmBattle` the fight, `Soldier` each of ours. Won in three waves; what is won is saved when it is won, the show comes after |
 | A place that joins | `places` in `realm.json` (`standards`, `promise`), its hearing in `town.json` under the same id | conditions `joined`, `owed` (with `days`), `kept`; what it hangs out: `Realm.dressing` |
 | The country | `Country` (rules), `country_scene.gd` (its morning) | name, cloth and device in `settlement.realm`; every banner asks `Realm.flag` |
 | What people call the ruler (`Epithet`) | `leans` on an answer, `epithets`, both in `town.json` | greetings and bows: `features/regard/` |
+| The crown's mantle | the hearing `robe` in `town.json` | an answer's `gives` is an item worn at once (`Crowning.put_on`). A new thing for the body: `hero.py`, `icons_coats.py`, `doll_art.py`, then `hud_art.py`, `first_art.py`, a row in `catalog.json` and in `HeroDoll.BODIES` |
+| The council table | `council_screen.gd`, `tools/ledgers/council.py` then `facts.py` | three ribbons (`GoodsPage.show_ribbons`): a coin on one with something to pay for now, a tick once all is done |
+| Safe roads | `roads.json` (`RoadFolk`), `features/safe_roads/` | a freed camp's road has its patrol and travellers; the places' stalls on market days: `market.guests` in `town.json` |
+| The realm on the map and in the journal | `MapCountry`, `JournalReign.entries` | a new kind of line in the Reign needs its `reign_<id>` stamp in `tools/journal_art.py` |
 
-Harness: `--freed`, `--sent`, `--joined`, `battle`, `country`, `--country name:cloth:device`, `--epithet`, `--purse`, all with `--town-tier 4 --house-tier 4 --seen crowned,crown:king`. Report fields: `realm`, `posts`, `epithet`, `regard`.
+Balance of a great camp: `--sent <camp> battle hurt kill skilled --roll 0.12 --reads 0.5 --drink key --potions greater_potion:3 --dice n` prints `[battle]`: aim at 8 or 9 wins in 10, 45 to 90 s, soldiers near a quarter.
+
+A scene on the square needs `MarketDay.open` to give way to it, and gathers only villagers who pass `RevealScreen.comes`: a town redrawn that frame still holds the old ones.
+
+Harness: `--freed`, `--sent`, `--joined`, `battle`, `country`, `--country name:cloth:device`, `--epithet`, `--purse`, all with `--town-tier 4 --house-tier 4 --seen crowned,crown:king`. `--road <id>` brings a patrol. Report fields: `realm`, `posts`, `epithet`, `regard`, `road`.

@@ -108,6 +108,6 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 
 ## Known, and left alone
 
-- The first opening of a large screen is one frame of 20 to 30 ms.
+- What a page is drawn with is made ready one thing a frame from the title on (`BookAhead`): a new folder of the book goes in its list; somebody's picture on a page is `Figures.still`, never `Figures.frames` (a whole sheet cut is 9 ms). The great map, the codex and the pack still open in one frame of 40 to 50 ms, the rest in 15 to 30.
 - A first visit to a map has one frame of 35 to 50 ms, under its fade.
 - Saves, a sound pack landing, the lamps lighting at dusk and garbage collection have each been suspected and measured: they are not the hitch you are looking for.
