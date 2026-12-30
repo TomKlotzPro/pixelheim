@@ -1,0 +1,4 @@
+# The crown's mantle, sewn by Mira (Court, town.json's `robe`): its flows, as in tools/flows.txt.
+# The first morning after the crowning she is told of in the village, and cuts it as the throne says: short, or down to the ground.
+robe-short | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --wear village_crown --keys w,e,e,e,1,wait overflow --lang en | open=dialogue_box said=.*second.hem.* court=nobody;.hall.settler_mira@19,7;.given.robe:mantle;.laid.nothing throne=taken overflow=0 | rooms town
+robe-long | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:queen --wear village_crown --keys w,e,e,e,s,s,e,e,wait,wait | open=none court=nobody;.hall.settler_mira@19,\d+;.given.robe:gown;.laid.nothing throne=taken | rooms town
