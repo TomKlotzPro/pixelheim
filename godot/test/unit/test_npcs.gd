@@ -362,6 +362,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"guard":
 					# Whom the crown signed for (Guard).
 					assert_false(Guard.one(of).is_empty(), where)
+				"royal":
+					# A work of the crown's, ordered (Royal).
+					assert_false(Royal.work(of).is_empty(), where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]

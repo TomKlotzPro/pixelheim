@@ -327,6 +327,8 @@ def gravel():
             x, y = int(g_.integers(x0, x1)), int(g_.integers(y0, y1))
             c.map(x, y, (['aab', '.b.'], ['ab'], ['a.', 'bb'])[int(g_.integers(3))], {'a': C(GRIT, 4), 'b': C(GRIT, 2)})
     c.fill(m & ~move(m, 0, 1), GRIT, 2)
+    for x0, x1 in ((46, 57), (58, 68), (69, 81)):             # a step of the castle's stone, where the lane's sand stops
+        c.rect(ox + x0, g - 4, ox + x1, g, C(S, 3)); c.rect(ox + x0, g - 4, ox + x1, g - 4, C(S, 4)); c.rect(ox + x1, g - 3, ox + x1, g, C(S, 2)); c.rect(ox + x0, g, ox + x1, g, C(S, 2))
     for x0 in (ox + 14, ox + 95):                             # the beds are dug
         c.rect(x0, g - 64, x0 + 18, g - 17, C('soil', 1))
     return done(c, ox + 64)
