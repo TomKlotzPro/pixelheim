@@ -16,7 +16,8 @@ const OVER := 2
 
 ## The active lead: {title, step, place, map_id, cell, who, progress,
 ## quest_id, named, main} (`who`: the villager it's about, when it's a
-## person; `named`: a followed bounty's named monster); once the story is
+## person; `named`: a followed bounty's named monster); before the story, the
+## company waiting for the hero (Realm.notice, `row`: the journal's); once it is
 ## done and nothing is followed, what's still open (`after`). Where its place lies past a gate
 ## still shut (PIX-254), it leads to what opens the gate, in the gate's
 ## words (Gates.detour; `discovered`, the save's fog of war, says whether the
@@ -32,6 +33,10 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var named := Hunts.named(progression.tracked)
 		if not named.is_empty() and Hunts.on_board(named) and Hunts.status(named, board_floors(progression, settlement), progression.hunted) == "wanted":
 			return Gates.detour(of_bounty(named), progression, settlement, items, discovered)
+	# The company before a great camp: they went on the hero's word, and wait.
+	var company := Realm.notice(settlement)
+	if company.has("cell"):
+		return Gates.detour(at_place(company["title"], company["step"], company["mapId"], company["cell"]).merged({"row": Journal.COMPANY}), progression, settlement, items, discovered)
 	var story := main(progression, settlement, items, discovered)
 	return story if not story.is_empty() else after(progression, settlement, items, discovered, post, crown)
 

@@ -2,8 +2,8 @@ class_name RealmBattle
 extends Node2D
 ## areas: combat field story
 ## The fight at one of the crown's great camps (Battles): the company before
-## it, waiting for the hero; on their word the camp's foes, awake, in two
-## waves, and the soldiers among them (Soldier); and once their chief is down
+## it, waiting for the hero; on their word the camp's foes, awake, in waves,
+## and the soldiers among them (Soldier); and once their chief is down
 ## or nobody is left, the cheer, the crown's standard carried to the camp's
 ## fire, the captain's report and the camp free (Realm.free_camp). It goes
 ## with the map: lost or left, the company stands there whole next time.
@@ -15,16 +15,21 @@ const LEFT_BEHIND := 26.0 * MapView.TILE
 ## The camp hears them coming from so far, or after so long.
 const HEARD := 5.5 * MapView.TILE
 const HEARD_AFTER := 6.0
-## The second wave comes once so few of the first stand, or after so long.
+## The next wave comes a breath after so few of the last stand, or after so long.
 const FEW := 1
-const SECOND_AFTER := 30.0
+const BREATH_S := 3.0
+const NEXT_AFTER := 30.0
+## How they come out, round the first of them, in cells.
+const DRAWN_UP: Array[Vector2i] = [Vector2i.ZERO, Vector2i(-2, 1), Vector2i(2, 1), Vector2i(0, 2), Vector2i(-3, 0), Vector2i(3, 0)]
 ## How often who fights whom is looked at again, and how long a foe keeps to
 ## the hero who struck it.
 const LOOKS_AGAIN := 0.35
 const KEEPS_TO_HERO := 3.0
 ## The share of the foes that come for the hero by themselves, one at least and
-## only from so near, and how many go for one soldier.
+## only from so near, how many at once whatever they did, their chief aside, and
+## how many go for one soldier.
 const HEROS := 0.3
+const ON_HERO := 2
 const IN_IT := 9.0 * MapView.TILE
 const ON_ONE := 2
 ## The ways round a foe a soldier may stand, and how near two of them do.
@@ -56,8 +61,9 @@ var soldiers: Array[Soldier] = []
 var foes: Array[Enemy] = []
 var chief: Enemy
 var wave := 0
-## For the report: the foes that ran.
+## For the report: the foes that ran, and the health of all who came out.
 var ran := 0
+var health := 0
 ## Over the captain while he waits for a word, as over a villager.
 var _mark: Sprite2D
 var _standard: Node2D
@@ -65,6 +71,8 @@ var _bearer: Soldier
 var _camp := {}
 var _since := 0.0
 var _looks_in := 0.0
+## How long so few of a wave have stood.
+var _few_for := 0.0
 ## Whether the camp has seen them coming.
 var _met := false
 var _told := false
@@ -189,32 +197,52 @@ func begin() -> void:
 # --- The foes -----------------------------------------------------------------
 
 ## The camp's own pack where each stood, awake and at the hero's level, and
-## some more of them.
+## some more of them; out before their gate already where the camp has one.
 func _first_wave() -> void:
 	var kinds: Array = numbers["foes"][0]
 	var spots: Array[Vector2] = []
 	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
 		if mob.spawn_id == entry["spawn"] and not mob.dying:
-			spots.append(mob.global_position)
+			if not numbers.has("gate"):
+				spots.append(mob.global_position)
 			mob.remove_from_group("mobs")
 			mob.queue_free()
 	# On the slain ledger while the fight lasts, or the hour brings them home.
 	GameState.spoils.clear_pack(entry["spawn"])
 	wave = 1
 	for i in kinds.size():
-		_call_out(kinds[i], spots[i] if i < spots.size() else _by(_camp["fire"], i), i, false)
+		_call_out(kinds[i], spots[i] if i < spots.size() else _by(_gate() if numbers.has("gate") else _camp["fire"], i), i, false)
 
 
-func _second_wave() -> void:
-	wave = 2
-	var kinds: Array = numbers["foes"][1]
-	world.messages.log_fight(numbers["leader"])
+## Where they come out of their camp.
+func _gate() -> Vector2:
+	return MapView.center(Vector2i(int(numbers["gate"][0]), int(numbers["gate"][1]))) if numbers.has("gate") else _camp["tent"] + Vector2(0, MapView.TILE)
+
+
+## The next of them, in the last their leader first; ours who sat it out have
+## their breath back, and get up for it.
+func _next_wave() -> void:
+	var kinds: Array = numbers["foes"][wave]
+	wave += 1
+	_since = 0.0
+	var last := _last()
+	if last:
+		world.messages.log_fight(numbers["leader"])
+	else:
+		captain.say(Battles.data()["more"], true)
 	Sound.play("boss_sighted")
+	for one in company():
+		if one.down():
+			one.rise()
 	for i in kinds.size():
-		var foe := _call_out(kinds[i], _by(_camp["tent"] + Vector2(0, MapView.TILE), i), i, i == 0)
+		var foe := _call_out(kinds[i], _by(_gate(), i), i, last and i == 0)
 		world.fx.appear(foe)
-		if i == 0:
+		if foe.fighter["elite"]:
 			chief = foe
+
+
+func _last() -> bool:
+	return wave == numbers["foes"].size()
 
 
 func _call_out(kind: String, at_spot: Vector2, breath: int, elite: bool) -> Enemy:
@@ -222,11 +250,14 @@ func _call_out(kind: String, at_spot: Vector2, breath: int, elite: bool) -> Enem
 	var foe: Enemy = world.foes.spawn_enemy(kind, cell, world.map.region_at(cell), "", elite, true, Vector2i(-1, -1), Battles.lift(kind, GameState.hero.level))
 	foe.global_position = at_spot
 	foe.reset_physics_interpolation()
+	foe.fighter["maxHp"] = roundi(int(foe.fighter["maxHp"]) * float(Battles.data()["level"]["leader" if elite else "hardy"]))
+	foe.fighter["hp"] = foe.fighter["maxHp"]
 	# Theirs is to fight, whoever the hero is, and where they are.
 	foe.woken = true
 	foe.at_bay = true
 	foes.append(foe)
-	if wave == 2:
+	health += int(foe.fighter["maxHp"])
+	if wave > 1:
 		_wake(foe, breath)
 	return foe
 
@@ -256,7 +287,7 @@ func _by(spot: Vector2, i: int) -> Vector2:
 	var taken := {}
 	for foe in standing():
 		taken[Packs.cell_of(foe.global_position)] = true
-	return MapView.center(_open_by(Packs.cell_of(spot) + [Vector2i.ZERO, Vector2i(-2, 1), Vector2i(2, 1), Vector2i(0, 2)][i % 4], taken))
+	return MapView.center(_open_by(Packs.cell_of(spot) + DRAWN_UP[i % DRAWN_UP.size()], taken))
 
 
 ## Those still in the fight.
@@ -274,6 +305,7 @@ func drive_off(foe: Enemy) -> void:
 	if foe.dying or foe.faded:
 		return
 	ran += 1
+	foes.erase(foe)
 	foe.quarry = null
 	foe.wounds.interrupt(false)
 	foe.attack.drop_tell()
@@ -329,34 +361,43 @@ func _fight(delta: float) -> void:
 		_since = 0.0
 		for i in left.size():
 			_wake(left[i], i)
-	if wave == 1 and (left.size() <= FEW or (_met and _since > SECOND_AFTER)):
-		_second_wave()
+	_few_for = _few_for + LOOKS_AGAIN if left.size() <= FEW else 0.0
+	if not _last() and (_few_for > BREATH_S or (_met and _since > NEXT_AFTER)):
+		_few_for = 0.0
+		_next_wave()
 		left = standing()
-	elif wave == 2 and (left.is_empty() or not is_instance_valid(chief) or chief.dying or chief.faded):
+	elif _last() and (left.is_empty() or not is_instance_valid(chief) or chief.dying or chief.faded):
 		_won(left)
 		return
 	_pair_off(left)
 
 
 ## Who goes for whom: the chief, those who shoot, those the hero has struck
-## and the nearest of the rest are the hero's, the others a soldier's.
+## and the nearest of the rest are the hero's, the others a soldier's; and any
+## but the chief a shield has just struck, that shield's.
 func _pair_off(left: Array[Enemy]) -> void:
 	var hero := world.player.global_position
 	left.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.global_position.distance_squared_to(hero) < b.global_position.distance_squared_to(hero))
 	var up := company().filter(func(one: Soldier) -> bool: return not one.done)
 	var on := {}
 	var heros := maxi(1, roundi(left.size() * HEROS))
+	var on_hero := 0
 	for i in left.size():
 		var foe := left[i]
 		if foe.attack.tell_left >= 0.0 or foe.state == EnemyState.CAST:
 			continue
 		var best: Soldier = null
-		var his := foe == chief or not foe.attack.shot.is_empty() or i < heros or GameClock.played() - foe.attack.hero_struck < KEEPS_TO_HERO
+		var his := foe == chief or (on_hero < ON_HERO and (not foe.attack.shot.is_empty() or i < heros or GameClock.played() - foe.attack.hero_struck < KEEPS_TO_HERO))
 		if not his or foe.global_position.distance_to(hero) > IN_IT or not Packs.walks_straight(world.map, foe.global_position, hero):
 			for one: Soldier in up:
 				if int(on.get(one, 0)) < ON_ONE and (best == null or one.global_position.distance_squared_to(foe.global_position) < best.global_position.distance_squared_to(foe.global_position)):
 					best = one
+		if foe != chief:
+			for one: Soldier in up:
+				if one.draws(foe):
+					best = one
 		foe.quarry = best
+		on_hero += int(best == null and foe != chief)
 		if best != null:
 			on[best] = int(on.get(best, 0)) + 1
 		if _met and foe.state == EnemyState.IDLE:
@@ -373,8 +414,10 @@ func _pair_off(left: Array[Enemy]) -> void:
 		if one._foe == 0:
 			var best: Enemy = null
 			var least := INF
+			# A shield looks for whoever is at the hero.
+			var from := hero if one.kind == "shield" else one.global_position
 			for foe in left:
-				var far := one.global_position.distance_to(foe.global_position) + 40.0 * int(at_it.get(foe, 0)) + (30.0 if foe == chief else 0.0)
+				var far := from.distance_to(foe.global_position) + 40.0 * int(at_it.get(foe, 0)) + (30.0 if foe == chief else 0.0)
 				if far < least:
 					least = far
 					best = foe

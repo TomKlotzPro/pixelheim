@@ -160,7 +160,7 @@ func step_fight() -> void:
 	if flags.has("play"):
 		return
 	if flags.has("--roll"):
-		await _fight_rolling(pack, float(flags.value("--roll")))
+		await fight_rolling(pack, float(flags.value("--roll")))
 		return
 	# `kill` swings until the foe (its pack) drops, KILL_SECONDS at most
 	# (PIX-379); plain `fight` swings once a foe and is caught mid-swing.
@@ -398,10 +398,14 @@ func step_potions() -> void:
 const PACK_SECONDS := 1.5
 
 
-## Whether a `--drink` hero drinks now: under half their health, free to.
+## A `--drink` hero drinks under this share of their health: a half, a third.
+var drinks_under := 2
+
+
+## Whether a `--drink` hero drinks now: under that share, and free to.
 func _wants_potion() -> bool:
 	var hero := world.player
-	if not flags.has("--drink") or GameState.hero.hp * 2 >= int(GameState.hero.stats["maxHp"]) or not hero.can_act() or hero.attacking:
+	if not flags.has("--drink") or GameState.hero.hp * drinks_under >= int(GameState.hero.stats["maxHp"]) or not hero.can_act() or hero.attacking:
 		return false
 	return GameState.upkeep.potions_left() > 0 and hero.health.may_drink()
 
@@ -466,6 +470,9 @@ func _drink() -> void:
 ## How late a `--roll` may come: held by a swing past that, it is let go, or
 ## a roll asked for too soon would turn into one at the last instant.
 const LEAD_SLACK := 0.05
+## Who knows the ways round what stands between the hero and a foe, null in a
+## fight on open ground.
+var guide: Companion
 
 
 ## `--roll S` (PIX-693): the fight as a hero who reads it has it, on the
@@ -473,8 +480,9 @@ const LEAD_SLACK := 0.05
 ## `pack`, swing when it can be struck, hold their blade while it is told a
 ## blow is coming or a guard is up, and roll through it S seconds before the
 ## blow lands. Once and it is over, unless `kill`. `--reads 0.5` rolls only
-## that share of the blows, every other one, and stands in the rest.
-func _fight_rolling(pack: Array[Node], lead: float) -> void:
+## that share of the blows, every other one, and stands in the rest. `pack` may
+## grow as it is fought (RealmBattle's second wave).
+func fight_rolling(pack: Array, lead: float) -> void:
 	var hero := world.player
 	var since := GameClock.played()
 	var lost := {"hp": 0, "at": GameState.hero.hp}
@@ -520,7 +528,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 			if _cast_skill():
 				pass
 			elif hero.swing.struck().is_empty():
-				hero.scripted_dir = to_foe.normalized()
+				hero.scripted_dir = _way_to(foe)
 			elif hero.swing.can_attack() and (draws or not foe.turns_blows()):
 				hero.swing.holding = draws
 				hero.swing.attack()
@@ -531,8 +539,17 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 	await h.get_tree().create_timer(0.4).timeout
 
 
+func _way_to(foe: Enemy) -> Vector2:
+	var hero := world.player.global_position
+	if guide != null and not Packs.walks_straight(world.map, hero, foe.global_position):
+		var way := guide.plan(Packs.cell_of(hero), Packs.cell_of(foe.global_position))
+		if way.size() > 1:
+			return hero.direction_to(Packs.middle(way[1]))
+	return hero.direction_to(foe.global_position)
+
+
 ## How far the hero got as they fell, in the log: a balance pass reads it.
-func _say_left(pack: Array[Node]) -> void:
+func _say_left(pack: Array) -> void:
 	for foe: Variant in pack:
 		if is_instance_valid(foe):
 			print("[fight] %s left at %d%%" % [foe.fighter["id"], roundi(100.0 * float(foe.fighter["hp"]) / float(foe.fighter["maxHp"]))])

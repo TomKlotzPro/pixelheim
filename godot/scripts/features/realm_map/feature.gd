@@ -26,14 +26,6 @@ func every_second(world: World) -> void:
 	world.hud.cards.title_card(Text.t("%s: all clear") % entry["land"], HudCards.in_two(words), UiStyle.reading_seconds(words))
 
 
-## To the great camp the company stands before, while no quest is followed.
-func lead(_world: World) -> Dictionary:
-	var said := Realm.notice(GameState.settlement)
-	if not said.has("cell") or GameState.progression.tracked != "":
-		return {}
-	return Gates.detour(Bearing.at_place(said["title"], said["step"], said["mapId"], said["cell"]), GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered)
-
-
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _stands(world, cell):
 		return null
