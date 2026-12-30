@@ -147,7 +147,7 @@ func step_sleep() -> void:
 ## `--sleep-at S,S`: the night on screen held at each of those seconds, a
 ## picture of each beside the shot, then left to run to its morning.
 func step_sleep_at() -> void:
-	var night := world.get_node_or_null("SleepScene") as SleepScene
+	var night := world.get_node_or_null("sleep_scene") as SleepScene
 	if night == null:
 		return
 	for second in SleepScene.stops:

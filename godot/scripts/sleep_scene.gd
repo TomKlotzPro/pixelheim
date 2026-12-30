@@ -212,7 +212,7 @@ static func shown(second: float, from: float, morning: float) -> float:
 
 
 func _ready() -> void:
-	name = "SleepScene"
+	name = "sleep_scene"
 	if not stops.is_empty():
 		hold_at = stops[0]
 	_from = GameState.world.steps
