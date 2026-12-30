@@ -1,7 +1,8 @@
 """The council table seen from its head, 188 x 134: the realm on its map, two candles, a paper to sign, a cheese somebody
 has started, and at the far end the one councillor who is never late. Whoever of the guard serves has left something of
 theirs there, each a picture of its own laid over it (CouncilScreen): the captain's gloves, two mugs that match, some
-knitting, the key of a gate that has no hinges, a lantern lit at noon. `python council.py` paints them into art/."""
+knitting, the key of a gate that has no hinges, a lantern lit at noon. `python council.py`
+paints them into the game, then `python facts.py`."""
 import os, sys
 from ink import *
 from town import *
