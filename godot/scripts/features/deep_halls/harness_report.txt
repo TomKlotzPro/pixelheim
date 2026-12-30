@@ -1,0 +1,4 @@
+# The dungeons' great halls: `field | says`, as the core's
+# (scripts/harness_fields/), which they join after its head, by name; their
+# function is in feature.gd.
+sight | the great sight of this floor (DeepHallsLayer): the ice cave's frozen fall and how strong the light through it is, or the shafts' chain bridge and what the lantern far below does

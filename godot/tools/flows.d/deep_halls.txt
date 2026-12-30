@@ -1,0 +1,6 @@
+# The dungeons' great sights: the hour through the ice cave's frozen fall, and
+# who waves from far below the shafts' chain bridge. Each is told once.
+fall-noon | --map icecave --at 32,24 alone --day 3 --hour 12:00 --wait 1.5 --lang en | log=.*One salmon is still going up\..* sight=fall 0\.40 | dungeon lang
+fall-night | --map icecave --at 32,24 alone --day 3 --hour 23:30 --wait 1 | sight=fall 0\.50 | dungeon
+chasm-wave | --map shafts --at 36,16 alone --wait 2 --lang en | log=.*You wave back\. It seems only polite\..* sight=bridge, below waves | dungeon lang
+chasm-crossed | --map shafts --at 36,20 alone --walk u,u,u,u,u,u,u,u,u --wait 1 | cell=\(36, 1[0-2]\) .*sight=bridge, below | dungeon

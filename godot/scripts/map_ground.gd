@@ -97,7 +97,7 @@ const WASHES := {
 	"water": Color("86b6ba"), "shore": Color("a3c9c0"), "sea": Color("7fb0b9"), "deep_sea": Color("6698a8"),
 	"sand": Color("ead39a"), "marsh": Color("93ae90"), "ash": Color("b9aa9c"), "snow": Color("e6ebe8"),
 	"ice": Color("bfdfe5"), "stone": Color("cfc5ae"), "mountain": Color("c9b792"), "path": Color("e9d6a6"),
-	"wall": Color("b0a795"), "floor": Color("dcc69a"),
+	"wall": Color("b0a795"), "floor": Color("dcc69a"), "chasm": Color("8c7768"),
 	"trodden": Color("d2b78f"), "burnt_rock": Color("a5948a"), "earth": Color("b59a7c"),
 }
 ## What a dungeon plays with (WorldTiles), drawn as the ground it is.
