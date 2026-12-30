@@ -242,7 +242,9 @@ func _ready() -> void:
 				world.pet.to_bed(cell)
 				break
 	var hud := world.hud
-	_hud = {"dock": hud.dock.position.y, "next": hud.next.objective_box.position.y}
+	_hud = {"dock": hud.dock.position.y, "next": hud.next.objective_box.position.y, "fades": {}}
+	for piece: CanvasItem in [hud.arrow, hud.nameplate, world.messages.log_box]:
+		_hud["fades"][piece] = piece.modulate.a
 	var rig := world.camera_rig
 	var camera := rig.camera
 	_camera_from = rig.view_centre()
@@ -669,8 +671,8 @@ func _show_hud(away: float) -> void:
 	var hud := world.hud
 	hud.dock.position.y = _hud["dock"] + roundf(150.0 * away)
 	hud.next.objective_box.position.y = _hud["next"] - roundf(80.0 * away)
-	for piece: CanvasItem in [hud.arrow, hud.nameplate, world.messages.log_box]:
-		piece.modulate.a = 1.0 - away
+	for piece: CanvasItem in _hud["fades"]:
+		piece.modulate.a = float(_hud["fades"][piece]) * (1.0 - away)
 
 
 ## The picture `near` the bed, on whole screen pixels.
