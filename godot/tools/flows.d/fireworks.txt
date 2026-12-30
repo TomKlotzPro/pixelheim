@@ -1,0 +1,9 @@
+# The fireworks over the village (scripts/features/fireworks/), a line each as
+# in flows.txt.
+# On a festival's evening they begin by themselves once it is dark, with
+# whatever is lit already on the river; none by day, nor on a plain evening,
+# and with Flashes off they throw no light.
+fireworks-begin | --map town --town-tier 2 --at 40,28 --hour 21:00 festival --fireworks wait --wait 2 | fireworks=[0-9]+ [a-z]+:[a-z]+.* | town night story
+fireworks-day | --map town --town-tier 2 --at 40,28 --hour 14:00 festival --fireworks wait --wait 2 | fireworks= | town night story
+fireworks-plain | --map town --town-tier 2 --at 40,28 --hour 21:00 --fireworks wait --wait 2 | fireworks= | town night story
+fireworks-kinds | --map town --town-tier 4 --at 40,28 --hour 21:00 festival --fireworks willow:gold:1,ring:red:1 | fireworks=0 willow:gold,ring:red lit | town night story
