@@ -48,6 +48,35 @@
       ]
     },
     {
+      "id": "ram",
+      "name": "Goat",
+      "tier": 2,
+      "price": 180,
+      "coats": [
+        {"id": "white", "name": "White", "called": "Turnip"},
+        {"id": "brown", "name": "Brown", "called": "Nutmeg"},
+        {"id": "black", "name": "Black", "called": "Bramble"}
+      ],
+      "ages": ["Kid", "Young goat", "Billy goat", "Great goat", "Golden horns"],
+      "fights": {
+        "kind": "charges",
+        "health": [0.5, 0.65, 0.8, 1.0, 1.15],
+        "blow": [1.7, 1.8, 1.9, 1.95, 2.0],
+        "every": 4.0,
+        "draws": 0,
+        "voice": "animal_sheep",
+        "thud": "hit_blunt"
+      },
+      "does": "Steps back, lowers its head, and goes straight through.",
+      "tricks": [
+        {"id": "butt", "name": "Butt", "does": "Whoever it runs into is thrown out of the way."},
+        {"id": "saddlebags", "name": "Saddlebags", "does": "It wears the post's bags: you carry 15 more."},
+        {"id": "stubborn", "name": "Stubborn", "does": "No blow stops it on its way, and no raised guard either."},
+        {"id": "ram", "name": "Ram", "does": "It goes through everybody on its line."},
+        {"id": "golden_horns", "name": "Golden horns", "does": "Once a fight it strikes the ground: every foe around it is stunned."}
+      ]
+    },
+    {
       "id": "dragonet",
       "name": "Dragonet",
       "tier": 9,

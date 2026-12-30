@@ -527,7 +527,7 @@ static func summon_seconds(hero: HeroState, pack: InventoryState, skill: Diction
 
 
 static func carry_capacity(hero: HeroState, pack: InventoryState) -> int:
-	return 60 + HeroRules.effective_stat(hero, pack, "strength") * 3 + int(HeroRules.passives(hero, pack)["carryBonus"])
+	return 60 + HeroRules.effective_stat(hero, pack, "strength") * 3 + int(HeroRules.passives(hero, pack)["carryBonus"]) + Pets.bags(GameState.settlement)
 
 
 ## The share of their walk's pace a hero carrying past carry_capacity keeps
