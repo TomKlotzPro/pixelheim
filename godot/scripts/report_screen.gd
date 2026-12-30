@@ -11,7 +11,7 @@ const URL := "https://api.web3forms.com/submit"
 ## write to the one who asked for it. Without one nothing is sent, all is copied.
 # shortcut: the installed game copies too, the service takes browsers alone;
 # give it an answer of its own once people play that one.
-const KEY := ""
+const KEY := "d3d0ddc8-3370-4229-b70a-e5e2caa1d0b2"
 const SHEET := Rect2(100, 40, 226, 132)
 ## The burnt corner of the sheet, kept out of what repeats along its foot.
 const BURN := 20
