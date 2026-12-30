@@ -221,7 +221,7 @@ OLD = [  # the mass, its outline's lumps, then the great domes: few and large, s
 
 
 def old_oak(wild=False):
-    """The old one of the inn's yard. The dragon took one of its arms; the arm is putting out leaves again. `wild`: its like out in the country, whole, nobody's swing on it and nobody home."""
+    """The old one of the inn's yard. The dragon took one of its arms; the arm is putting out leaves again. `wild`: its like out in the country, whole, nobody's swing on it and nobody home in its hollow (Odile's letters lie in one)."""
     w, h, y = 94, 104, 101
     c = Cel(w, h)
     if not wild:
@@ -238,11 +238,11 @@ def old_oak(wild=False):
                 c.dot(x + i, yy, C('leaf', 3 if i % 3 else 2))
                 if 0 < i < n - 1 and c.c[yy - 1, x + i] >= 0:
                     c.dot(x + i, yy - 1, C('leaf', 4))
-    if wild:
-        return trim(wear(c, crown(w, h, [(w - 4 - x, *lump) for x, *lump in OLD], 58, bright=6)), 45 + ROOM)
-    c = wear(c, crown(w, h, OLD, 31, bright=6))
-    c.map(41 + ROOM, 77 + ROOM, ['.kkkk.', 'kkkkkk', 'kykyKk', 'kkkkkk', '.kKKk.'], {'k': INK, 'K': C('timber', 1), 'y': (C('flame', 3), C('flame', 3))})  # somebody lives here
+    c = wear(c, crown(w, h, [(w - 4 - x, *lump) for x, *lump in OLD] if wild else OLD, 58 if wild else 31, bright=6))
+    c.map(41 + ROOM, 77 + ROOM, ['.kkkk.', 'kkkkkk', 'kkkkKk' if wild else 'kykyKk', 'kkkkkk', '.kKKk.'], {'k': INK, 'K': C('timber', 1), 'y': (C('flame', 3), C('flame', 3))})  # somebody lives here
     c.map(40 + ROOM, 76 + ROOM, ['.aaaa', 'a....'], {'a': C('timber', 4)})
+    if wild:
+        return trim(c, 45 + ROOM)
     for x, yy, r, n in ((86, 60, 2.4, 5), (80, 67, 1.5, 3), (81, 74, 1.8, 4)):
         sprout(c, x + ROOM, yy + ROOM, r, n, int(x + yy))
     x0, y0 = (int(v.min()) - 2 for v in np.nonzero(c.a)[::-1])
