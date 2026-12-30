@@ -250,12 +250,13 @@ func _realm() -> Array[Dictionary]:
 				"enabled": false, "why": Text.t("Your word is kept."), "line": asked["where"], "words": asked["line"],
 			})
 		else:
-			var sprite: String = Npcs.by_id(place["envoy"], [])["sprite"]
+			var envoy := Npcs.by_id(place["envoy"], [])
+			var sprite: String = envoy["sprite"]
 			var says := Text.t("Their envoy is on the way to your throne, rehearsing.") if Realm.is_free(place["camp"], state) \
 				else Text.t("Their road isn't safe yet. Send the company, from the great map.")
 			others.append({
 				"id": id, "who": sprite, "icon": _head(sprite), "label": place["name"], "note": Text.t("NOT YET"), "verb": "",
-				"enabled": false, "why": says, "line": Realm.camp(place["camp"])["land"], "words": says,
+				"enabled": false, "why": says, "line": envoy["name"], "words": says,
 			})
 	if not Realm.country(state).is_empty():
 		var flag: Dictionary = Realm.birth()["row"]

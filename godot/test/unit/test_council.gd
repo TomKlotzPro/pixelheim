@@ -81,6 +81,23 @@ func test_a_word_kept_signs_for_nobody_and_leaves_the_place_with_the_crown() -> 
 	assert_eq(_ids()[0], "frostgate")
 
 
+func test_a_click_and_the_pad_turn_the_ribbons() -> void:
+	_table(9000)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	screen.sheet("tabs").get_child(CouncilScreen.REALM).gui_input.emit(click)
+	assert_eq(screen.tab, CouncilScreen.REALM)
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_DPAD_RIGHT
+	pad.pressed = true
+	screen._command(pad).call()
+	assert_eq(screen.tab, CouncilScreen.GUARD, "round to the first")
+	pad.button_index = JOY_BUTTON_DPAD_LEFT
+	screen._command(pad).call()
+	assert_eq(screen.tab, CouncilScreen.REALM, "and back")
+
+
 ## Nothing lies under the fold but, once there is a country, what is done.
 func test_every_ribbon_shows_all_it_has() -> void:
 	for place: Dictionary in Realm.places():
