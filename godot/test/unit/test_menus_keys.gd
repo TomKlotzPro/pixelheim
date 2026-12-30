@@ -338,7 +338,7 @@ func test_a_potion_asks_before_it_is_dropped_and_junk_does_not() -> void:
 		pack._command(_action(key)).call()
 		return int(GameState.pack.items.get(item_id, 0))
 	assert_eq(drop.call("potion_hp", "drop"), 3, "asked, not dropped")
-	assert_string_contains(pack.status.text, "Drop 1 × Health Potion for good? Press X again.")
+	assert_string_contains(pack.status.text, "Drop 1\u00a0×\u00a0Health Potion for good? Press X again.")
 	pack._command(_action("drop")).call()
 	assert_eq(GameState.pack.items["potion_hp"], 2, "one goes on the second")
 	assert_eq(drop.call("forest_herb", "drop"), 6, "the one herb past what crafts keep is junk")
@@ -1024,6 +1024,35 @@ func test_a_finished_work_asks_for_nothing() -> void:
 	assert_eq(hall.status.text, "", "nor where its makings grow")
 	hall._select(row_of.call(works[1]))
 	assert_has(_says(hall), "fund it", "one still to build does")
+
+
+## What is paid for on the square rises there: the board leaves by itself a
+## breath after, nothing more paid for meanwhile. In the hall there is nothing
+## to see yet, and it stays; so it does for a wish, up tomorrow.
+func test_the_board_makes_way_for_what_it_built() -> void:
+	var kept := GameState.world.map_id
+	var hall: TownHallScreen
+	for bought: Array in [["town", "odos_store", true], ["town_hall", "odos_store", false], ["town", "wish_bram_fence", false]]:
+		GameState.settlement.town_tier = 1 if String(bought[1]).begins_with("wish") else 0
+		GameState.settlement.projects.clear()
+		GameState.reveals.clear()
+		GameState.world.map_id = bought[0]
+		GameState.pack.gold = 5000
+		GameState.pack.items = {"marsh_reed": 9, "wolf_pelt": 9}
+		hall = _open(TownHallScreen.new()) as TownHallScreen
+		hall._select(hall.rows.find_custom(func(row: Dictionary) -> bool: return row["project"] == bought[1]))
+		hall._act()
+		var left := GameState.pack.gold
+		assert_lt(left, 5000, "%s: paid for" % [bought])
+		assert_false(hall.is_queued_for_deletion(), "%s: its line has its moment" % [bought])
+		assert_ne(hall._command(_action(&"move_down")).is_valid(), bought[2], "%s: whether the keys still choose" % [bought])
+		if bought[2]:
+			hall._act()
+			assert_eq(GameState.pack.gold, left, "one thing at a time")
+		await get_tree().create_timer(TownHallScreen.LEAVES_S + 0.2).timeout
+		assert_eq(not is_instance_valid(hall) or hall.is_queued_for_deletion(), bought[2], "%s: whether it leaves" % [bought])
+	GameState.reveals.clear()
+	GameState.world.map_id = kept
 
 
 ## The goal says "Rebuild Sela's inn": the board's first choice is the inn, and

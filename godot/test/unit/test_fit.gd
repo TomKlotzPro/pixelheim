@@ -431,14 +431,30 @@ func test_the_halls_card_starts_on_the_chosen_work() -> void:
 	await get_tree().process_frame
 
 
-## PIX-540: the age's perks read mid-sentence and keep their people's
-## capitals (lower-cased whole, they said "odo pays", "hilda forges").
-func test_the_halls_perks_name_people_with_capitals() -> void:
+## The board's left page was a wall of text to a newcomer. What stands, what is
+## next, what that brings and what it waits for are read whole at a glance, at
+## every age, in both languages and in Large text.
+func test_the_halls_page_is_read_at_a_glance() -> void:
+	var kept: SettlementState = GameState.settlement
+	var large: bool = GameState.settings.large_text
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for big: bool in [false, true]:
+			GameState.settings.large_text = big
+			for tier in Town.MAX_TIER + 1:
+				GameState.settlement = SettlementState.new()
+				GameState.settlement.town_tier = tier
+				var screen: Screen = TownHallScreen.new()
+				add_child(screen)
+				await wait_process_frames(2)
+				var said := "%s, large %s, age %d: %s" % [language, big, tier, screen.info.text]
+				assert_false(Layout.runs_long(screen.info_scroll), said)
+				assert_lte(screen.info.get_line_count(), 8, said)
+				assert_string_contains(screen.info.text, String(Town.tier(tier)["blurb"]), said)
+				if tier < Town.MAX_TIER:
+					assert_string_contains(screen.info.text, String(Town.tier(tier + 1)["brings"]), said)
+				screen.close()
+				await get_tree().process_frame
+	GameState.settlement = kept
+	GameState.settings.large_text = large
 	Text.apply("en")
-	var screen: Screen = TownHallScreen.new()
-	add_child(screen)
-	await wait_process_frames(2)
-	assert_string_contains(screen.info.text, "When it's done: every door open again")
-	assert_string_contains(screen.info.text, "; Odo pays a tenth more, Hilda forges and Vex brews")
-	screen.close()
-	await get_tree().process_frame

@@ -521,6 +521,18 @@ func _settle(spawn: Dictionary, pack: Array) -> void:
 	CampLife.settle(pack, CampLife.of(world.map, world.view.camps, spawn, world.view.field), Gathering.day_of(GameState.world.steps))
 
 
+## Where the foes a match for the hero are at home, those that would come for
+## them (none asleep, nor at a meal or a post): the arrow leads round their
+## ground (HudArrow.go_round).
+func to_go_round() -> Array[Vector2i]:
+	var homes: Array[Vector2i] = []
+	for foe: Enemy in get_tree().get_nodes_in_group("mobs"):
+		var home := Packs.cell_of(foe.home)
+		if Bestiary.level_of(foe.fighter) >= GameState.hero.level and not foe.dying and not foe.peace.asleep and not foe.peace.feeding and home not in homes:
+			homes.append(home)
+	return homes
+
+
 ## The packs standing on the map, in the spawns' order, as the harness
 ## reports them (PIX-252): each by its leader's kind, ":asleep" when it
 ## sleeps; only those of `region` when one is given.

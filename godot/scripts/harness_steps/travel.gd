@@ -145,6 +145,54 @@ func _walk(moves: PackedStringArray) -> void:
 	world.player.scripted_dir = Vector2.ZERO
 
 
+## `led`: the hero walks as the arrow points (HudArrow), as a newcomer trusting
+## it does, then straight to what it led to once that is in sight, from one
+## thing on this map to the next, and strikes nobody. They stop a second in
+## every four to look about: who never stops outruns whatever hunts them.
+## Against a wall or a stream they go round by the arrow's own walk.
+func step_led() -> void:
+	var arrow := world.hud.arrow
+	var map := world.map
+	var whole := GameState.hero.hp
+	var hunters := {}
+	var been: Array[Vector2i] = []
+	while world.map == map and not world.player.dead:
+		world.hud.next.look_again()
+		var to := Packs.cell_of(arrow.goal()) if arrow.goal() != Vector2.INF else Bearing.NOWHERE
+		if to == Bearing.NOWHERE or to in been:
+			break
+		been.append(to)
+		var stood := Vector2.INF
+		var round_it := 0
+		var tick := 0
+		while world.map == map and not world.player.dead and world.player_cell != to:
+			var at := world.player.global_position
+			if tick % 240 < 180 and tick % 12 == 0:
+				round_it = 40 if stood.distance_to(at) < 6.0 else round_it
+				stood = at
+			tick += 1
+			round_it -= 1
+			var way := arrow.way_to(to)
+			if way.is_empty():
+				break
+			if tick % 240 >= 180:
+				world.player.scripted_dir = Vector2.ZERO
+			elif round_it > 0:
+				world.player.scripted_dir = at.direction_to(MapView.center(way[1]))
+			elif arrow.pointing and not arrow.arrow_over:
+				world.player.scripted_dir = Vector2.from_angle(arrow.way * TAU / Marks.ARROW_WAYS)
+			else:
+				world.player.scripted_dir = at.direction_to(MapView.center(to))
+			await h.get_tree().physics_frame
+			if world.map == map:
+				for foe: Enemy in h.get_tree().get_nodes_in_group("mobs"):
+					if foe.hunting:
+						hunters[foe.get_instance_id()] = true
+	world.player.scripted_dir = Vector2.ZERO
+	var led := " ".join(been.map(func(cell: Vector2i) -> String: return "%d,%d" % [cell.x, cell.y]))
+	report.note("led", "%s%s hp%d/%d hunted %d" % [led, " fell" if world.player.dead else "", GameState.hero.hp, whole, hunters.size()])
+
+
 ## Waits (up to ten seconds) until the maps wanted beside the hero's are
 ## drawn and stitched (Neighbours) and the camera may look over them, and a
 ## few frames more.

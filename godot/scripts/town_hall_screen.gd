@@ -9,6 +9,12 @@ extends LedgerScreen
 ## the ages it stands at come last (PIX-642), built overnight: one funded
 ## stays on the board, marked TONIGHT, until it stands (PIX-657).
 
+## How long the board stays once a building is paid for on the square, before
+## it makes way for it.
+const LEAVES_S := 0.9
+
+var _leaving := false
+
 
 ## The first choice falls on the work the story asks for, when it asks for one
 ## (the goal said "Rebuild Sela's inn", and the first E chose Odo's shop).
@@ -50,27 +56,30 @@ func _finished() -> bool:
 	return not resting and rows[selected].get("done", false)
 
 
-## Where the village stands and what the age it builds asks, then who has come
-## to live here and what the hero owns: the page scrolls. What the chosen work
-## is stands on its card (PIX-488: seen whole before you pay for it).
+## Few words, so large ones.
+func _words_at() -> String:
+	return "says"
+
+
+## Read at a glance: what stands (the picture shows it), what is next and how
+## far along, what that brings and what it still waits for. Then what the hero
+## owns and who has come to live here: the page scrolls. What a work is and
+## gives stands on its card (PIX-488: seen whole before you pay for it), how
+## to get what is waited for in what E answers on it.
 func _info() -> String:
-	var now := Town.tier(GameState.town_tier())
-	var lines: Array[String] = [
-		Text.t("Pixelheim today: %s (age %d of %d)") % [now["name"], now["tier"], Town.MAX_TIER],
-		String(now["blurb"]),
-	]
+	var lines: Array[String] = [String(Town.tier(GameState.town_tier())["blurb"]), ""]
 	var building := Town.current_age(GameState.settlement)
 	if building == 0:
-		lines.append_array(["", Text.t("Every project is built. Pixelheim stands at its full height."), "",
-			Text.t("Commissions: costly works the town would build in your honour, each a lasting edge.")])
+		lines.append(Text.t("Everything is built. The rest is showing off, and it pays."))
 	else:
-		lines.append_array(["", Text.t("Building the %s") % Town.tier(building)["name"]])
+		var asked: Array = Town.age(building)["projects"]
+		var done := Town.done_projects(GameState.settlement)
+		lines.append(Text.t("Next age: %s (%d/%d built)") % [Town.tier(building)["name"], asked.filter(func(entry: Dictionary) -> bool: return entry["id"] in done).size(), asked.size()])
+		lines.append(Text.t("Once built: %s.") % Town.tier(building)["brings"])
 		var blockers := Town.age_blockers(building, GameState.progression, GameState.settlement)
-		for need: Dictionary in Town.age(building)["requires"]:
-			lines.append("%s %s" % [Text.t("Needed:") if need["line"] in blockers else Text.t("Done:"), need["line"]])
-		# The perks are written as they read here, mid-sentence (PIX-540: lower-cased
-		# whole, the list said "odo pays", "hilda forges").
-		lines.append(Text.t("When it's done: %s.") % Text.listed(Town.tier(building)["perks"]))
+		var waits: Array = Town.age(building)["requires"].filter(func(need: Dictionary) -> bool: return need["line"] in blockers)
+		if not waits.is_empty():
+			lines.append(Text.t("Still missing: %s.") % Text.listed(waits.map(func(need: Dictionary) -> String: return need["short"])))
 	lines.append_array(_holdings())
 	lines.append_array(_townsfolk())
 	return "\n".join(lines)
@@ -119,6 +128,26 @@ func _card(row: Dictionary) -> Dictionary:
 	if line == "":
 		line = Town.cost_line(chosen["id"]) if chosen["cost"] is Dictionary else Text.coins(int(chosen["cost"]))
 	return super(row).merged({"words": words, "line": line, "numbers": [], "spare": true}, true)
+
+
+## What is paid for at the board goes up on the square at once (Stage.after_board),
+## so the board leaves by itself a breath after: a newcomer's inn stood built
+## behind it, and nothing said so until they thought of closing it.
+func _act() -> void:
+	if _leaving:
+		return
+	var risen := GameState.reveals.size()
+	super()
+	if GameState.reveals.size() > risen and GameState.world.map_id == "town":
+		_leaving = true
+		create_tween().tween_callback(func() -> void:
+			hush()
+			close()).set_delay(LEAVES_S)
+
+
+## Meanwhile nothing else is chosen or paid for; Esc still leaves at once.
+func _command(event: InputEvent) -> Callable:
+	return Callable() if _leaving else super(event)
 
 
 func _chosen_project() -> Dictionary:
