@@ -122,6 +122,12 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 		"joined":
 			# A place of the realm.
 			return Realm.has_joined(when["placeId"], settlement)
+		"kept":
+			# What that place was promised, done.
+			return Realm.has_joined(when["placeId"], settlement) and not Realm.owed(when["placeId"], settlement)
+		"owed":
+			# Or not yet, `days` later at least.
+			return Realm.owed(when["placeId"], settlement) and Gathering.day_of(GameState.world.steps) >= int(settlement.realm["joined"][when["placeId"]]["day"]) + int(when.get("days", 0))
 		"unbuilt":
 			# A step the story hasn't written yet (PIX-253 steps 8 and 9
 			# had home waiting so, until step 10 wrote it): never met.

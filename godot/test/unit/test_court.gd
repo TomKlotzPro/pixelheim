@@ -77,7 +77,7 @@ func test_an_answer_is_kept_and_seen() -> void:
 	after.free()
 	var laid := Yards.RULINGS.map(func(piece: Dictionary) -> String: return piece["ruling"])
 	for ruling: String in Court.answers():
-		assert_true(Court.answers()[ruling]["option"].has("post") or ruling in laid, "%s is seen" % ruling)
+		assert_true(Court.answers()[ruling]["option"].has("post") or ruling in laid or not Realm.place(ruling.get_slice(":", 1)).is_empty(), "%s is seen" % ruling)
 	for ruling: String in laid:
 		assert_true(Court.answers().has(ruling), "%s is an answer" % ruling)
 

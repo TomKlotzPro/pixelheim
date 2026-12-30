@@ -4,6 +4,13 @@ extends HarnessFields
 ## their houses, their folk and what is laid out on their streets.
 
 
+func field_colours() -> String:
+	if world.map == null or world.view == null:
+		return ""
+	var laid := Realm.dressing(world.map.id, GameState.settlement).map(func(piece: Dictionary) -> String: return "%s@%d,%d" % [piece["art"], piece["cell"].x, piece["cell"].y])
+	return ".".join(world.view.hamlet.get("pieces", []).filter(func(piece: Dictionary) -> bool: return piece.has("art") and piece.has("cell")).map(func(piece: Dictionary) -> String: return "%s@%d,%d" % [piece["art"], piece["cell"].x, piece["cell"].y]).filter(func(piece: String) -> bool: return piece in laid))
+
+
 func field_crowd() -> String:
 	if world.map == null or world.map.id != "town":
 		return ""

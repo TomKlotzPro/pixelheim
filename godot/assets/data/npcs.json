@@ -257,7 +257,8 @@
         "with": "We felled {beast}, you and me. I've told the wall twice. It wants to hear it from you.",
         "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
-        "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
+        "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle.",
+        "joined:greyhold": "Greyhold's joined us. I asked what they eat up there. Standing up, they said. I'd to sit down."
       },
       "linesWhen": [
         {
@@ -527,7 +528,8 @@
         "legend:old_biscuit": "Old Biscuit's gone, and I've got my pie dish back! ...There are bite marks in it. In the DISH.",
         "festival": "You won the ring toss! Jory came by. He had the small stew and a long think.",
         "choice:brann_goblin:hire": "A goblin at Blackiron, with a job and a hat! Good. Everyone does better with a hat.",
-        "lantern": "Every lamp on the Reach at once! Nobody went to bed. I sold no beds at all and I've never been so glad."
+        "lantern": "Every lamp on the Reach at once! Nobody went to bed. I sold no beds at all and I've never been so glad.",
+        "joined:saltmere": "Saltmere's ours now! There's fish pie on the board. There always was. Now it's official."
       },
       "skyLines": {
         "rain": "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In that order.",
@@ -588,7 +590,8 @@
         "court:wishes:leave": "Our banker keeps a chair by the fountain, to watch money do nothing. She says it's restful. I've ordered the same.",
         "court:tax:cheese": "The treasury's coming along. It smells, but it's coming along.",
         "royal:royal_road": "I gave the first stone a speech. It listened to the end. You don't get that every day.",
-        "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
+        "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told.",
+        "joined:blackiron": "Blackiron's joined us! I shook hands with all forty of them. It hasn't come off."
       },
       "minTownTier": 0,
       "ashesLines": [
@@ -674,7 +677,8 @@
         "wayside:stuck_cow": "A cow stopped the road, they say. In my day that was the news for a week. It still is.",
         "house": "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed.",
         "house:improved": "{improvement}! In my day a house was four walls and a draught, and we said thank you. We didn't mean it.",
-        "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick."
+        "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick.",
+        "joined:mirefen": "The Mirefen's joined. They held a vote. One man, and the rest was frogs."
       },
       "linesByTier": {"4": ["Lamps to the mountain gate! I walked it last night just to see. Twice.", "My grandson has a trade AND a house. A house!"]}
     },
@@ -806,7 +810,8 @@
         "fall:marsh": "Did the marsh get you? It got my boot once. It's still got it. Did you see my boot?",
         "lantern": "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED.",
         "settler": "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come.",
-        "wish": "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to."
+        "wish": "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to.",
+        "joined:frostgate": "The Frostgate's ours! Does that mean the snow's ours? Can we have some down here?"
       }
     },
     {
@@ -872,6 +877,15 @@
       },
       "linesWhen": [
         {
+          "when": {"kind": "kept", "placeId": "saltmere"},
+          "lines": ["Fog last night. The bell rang, and every boat came home. Ola shouted anyway. From her bed."]
+        },
+        {
+          "when": {"kind": "owed", "placeId": "saltmere", "days": 4},
+          "lines": ["The bell, Majesty. I'm not reminding you. Ola is. You can hear her from here."]
+        },
+        {"when": {"kind": "owed", "placeId": "saltmere"}, "lines": ["One bell, when you've a moment. No hurry. It's only fog."]},
+        {
           "when": {"kind": "hub", "place": "saltmere", "step": 3},
           "lines": ["She's lit. Every boat in the bay came home last night, and two that aren't ours. We kept those."]
         },
@@ -898,6 +912,27 @@
         "choice:rook_captain:split": "Rook's buying rounds. Rook never buys rounds. Whatever you two did, I don't want to know. ...Was it fun?"
       },
       "linesWhen": [
+        {
+          "when": {"kind": "kept", "placeId": "saltmere"},
+          "lines": [
+            "It's a good bell. My supper's hot, for once. (Very quietly.) Listen to me. I can whisper.",
+            "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
+          ]
+        },
+        {
+          "when": {"kind": "owed", "placeId": "saltmere", "days": 4},
+          "lines": [
+            "OVER HERE! ...Sorry. Fog. Is it a very big bell? Is that why it takes so long?",
+            "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
+          ]
+        },
+        {
+          "when": {"kind": "owed", "placeId": "saltmere"},
+          "lines": [
+            "Brin says there's a bell coming. (She breathes in.) I'll keep at it till then.",
+            "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
+          ]
+        },
         {
           "when": {"kind": "chosen"},
           "lines": [
@@ -935,6 +970,10 @@
       ],
       "knows": {"nobodys_cloak": "Where did you... No. Never seen that cloak in my life. He'd be so pleased. ...He owes me six spoons."},
       "linesWhen": [
+        {
+          "when": {"kind": "joined", "placeId": "saltmere"},
+          "lines": ["So we're the crown's now. I looked for the tax man, to hide from him. There isn't one. I feel foolish."]
+        },
         {
           "when": {"kind": "project", "projectId": "waystation_saltmere"},
           "lines": ["That lamp on the road has cost me a good dark night's work. I've written to complain."]
@@ -980,6 +1019,12 @@
       },
       "linesWhen": [
         {
+          "when": {"kind": "kept", "placeId": "blackiron"},
+          "lines": ["Forty baths in one day. It turns out we'd counted one of the lads twice. He'd two colours."]
+        },
+        {"when": {"kind": "owed", "placeId": "blackiron", "days": 4}, "lines": ["About the bath. The canary's asked to move upwind."]},
+        {"when": {"kind": "owed", "placeId": "blackiron"}, "lines": ["The lads have voted on who goes first in the bath. It took all morning. No hurry, now."]},
+        {
           "when": {"kind": "hunted", "named": "seam_warden"},
           "lines": ["Something worse below, I said. Turns out you were worse. The lads have named a cart after you."]
         },
@@ -1006,6 +1051,11 @@
         "hunt:seam_warden": "The Seam Warden's down and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
       },
       "linesWhen": [
+        {"when": {"kind": "kept", "placeId": "blackiron"}, "lines": ["Brann had his bath. Nobody knew who he was. We had to be introduced."]},
+        {
+          "when": {"kind": "owed", "placeId": "blackiron"},
+          "lines": ["They're practising the queue. There's nothing at the front of it yet. They say that's the hard part."]
+        },
         {
           "when": {"kind": "seen", "sceneId": "bells_collar"},
           "lines": ["A dragon on her chimney and Hilda's smiled twice this year. Twice! I've sent ore to celebrate."]
@@ -1060,6 +1110,11 @@
         }
       },
       "linesWhen": [
+        {"when": {"kind": "kept", "placeId": "greyhold"}, "lines": ["I sat between two guards last night, and it was supper. It used to mean something else."]},
+        {
+          "when": {"kind": "joined", "placeId": "greyhold"},
+          "lines": ["We're the crown's now. I asked where the pay goes. They showed me. I'd to sit down on the bucket."]
+        },
         {"when": {"kind": "hunted", "named": "hollow_captain"}, "lines": ["The captain's finally lying down, they say. He still owes me four months' pay."]},
         {"when": {"kind": "hub", "place": "greyhold", "step": 2}, "lines": ["I'm in charge of the awning now. Water and awning. It's practically a rank."]}
       ]
@@ -1077,6 +1132,12 @@
         "The yetis took the strongbox and left the furs. Even they know what's worth stealing."
       ],
       "linesWhen": [
+        {"when": {"kind": "kept", "placeId": "frostgate"}, "lines": ["Lit day and night. We draw lots for who gets up to feed it. Everybody cheats, to win."]},
+        {
+          "when": {"kind": "owed", "placeId": "frostgate", "days": 4},
+          "lines": ["Your word's gone a bit cold, Majesty. Nobody's complaining. Nobody can feel their mouth."]
+        },
+        {"when": {"kind": "owed", "placeId": "frostgate"}, "lines": ["We stand round your word, the nine of us. It's better than nothing. It isn't a stove."]},
         {
           "when": {"kind": "hub", "place": "frostgate", "step": 3},
           "lines": ["A lodge with a fire in it, on the Frostgate! The horses chose well, and I'll hear no more about it."]
@@ -1112,6 +1173,14 @@
         "hunt:rimefang": "You left Rimefang your candle! I take it a fresh one on Thursdays now. Don't tell Gunnar. He counts the candles."
       },
       "linesWhen": [
+        {
+          "when": {"kind": "kept", "placeId": "frostgate"},
+          "lines": ["Nine drivers, and ten sets of mittens drying. One's very large. We don't ask. He brings his own wood."]
+        },
+        {
+          "when": {"kind": "joined", "placeId": "frostgate"},
+          "lines": ["We're the crown's now. I went up and told the yetis. From a distance. One of them waved."]
+        },
         {
           "when": {"kind": "hunted", "named": "rimefang"},
           "lines": [
@@ -1166,6 +1235,18 @@
       "shop": "sutler",
       "lines": ["I sell what keeps soldiers alive."],
       "linesWhen": [
+        {
+          "when": {"kind": "kept", "placeId": "greyhold"},
+          "lines": ["They sit. They chew. One of them said thank you, and I had to go and count spoons. The cat's kept the stool."]
+        },
+        {
+          "when": {"kind": "owed", "placeId": "greyhold", "days": 4},
+          "lines": ["Still standing up, the lot of them. One's learnt to sleep that way. I only mention it."]
+        },
+        {
+          "when": {"kind": "owed", "placeId": "greyhold"},
+          "lines": ["There's a table coming, I told them. They've washed their hands. They've held them up ever since."]
+        },
         {"when": {"kind": "hub", "place": "greyhold", "step": 3}, "lines": ["I still sell what keeps soldiers alive. Now there's a queue for it."]},
         {
           "when": {"kind": "questDone", "questId": "mabel_watchword"},
@@ -1232,6 +1313,12 @@
       },
       "linesWhen": [
         {
+          "when": {"kind": "kept", "placeId": "mirefen"},
+          "lines": ["There's a heron on my bench. He won't say where he's going. He paid in fish, mind. A fare's a fare."]
+        },
+        {"when": {"kind": "owed", "placeId": "mirefen", "days": 4}, "lines": ["I sat on a frog this morning. It was the only seat. We were both embarrassed."]},
+        {"when": {"kind": "owed", "placeId": "mirefen"}, "lines": ["No hurry about the bench. I've stood here forty years. I'm only now noticing."]},
+        {
           "when": {"kind": "questDone", "questId": "pike_wisp"},
           "lines": [
             "Three fares this week! They followed the light. Two were going the other way, but a fare's a fare.",
@@ -1270,6 +1357,9 @@
         "SNIKT DIG GOOD. Snikt has job. Snikt has hat. (He taps the hat.) Is good hat.",
         "Brann pays in biscuits. Garrick's lads only get coin. (He looks sorry for Garrick's lads.)",
         "Snikt writes letters now. To the inn lady. About biscuits. Spelling is important."
+      ],
+      "linesWhen": [
+        {"when": {"kind": "kept", "placeId": "blackiron"}, "lines": ["Snikt is last in queue for bath. Water is warm. Water is brown. Is best water."]}
       ]
     },
     {
