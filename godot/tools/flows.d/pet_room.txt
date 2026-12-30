@@ -1,0 +1,10 @@
+# The castle's room for the hero's animals (features/pet_room, PetHome): its
+# flows, as in tools/flows.txt.
+# Shut while nobody would live in it; with one of them, through the hall's west door.
+petroom-shut | --map town_house --house-tier 4 --town-tier 4 --at 3,6 --day 3 --hour 11:00 --seen crowned,crown:king --walk l,l,l --wait 0.3 | map=town_house barred=pets | rooms town
+petroom-door | --map town_house --house-tier 4 --town-tier 4 --at 3,6 --day 3 --hour 11:00 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --walk l,l,l --wait 1.5 | map=pet_room petroom=cat.*beside.dog.* | rooms town
+# By night they sleep; E strokes one and it asks to come along; yes, and the other goes home.
+petroom-swap | --map pet_room --house-tier 4 --town-tier 4 --at 25,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e,wait,wait,wait,wait,1,wait,wait,wait,wait,wait,wait --wait 5 overflow --lang fr large | open=none overflow=0 pet=cat:0:up.* petroom=dog.sleep;.beside.cat | rooms town
+petroom-stays | --map pet_room --house-tier 4 --town-tier 4 --at 25,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e,wait,wait,wait,wait,esc,wait,wait --wait 1 | open=none petroom=cat.sleep;.beside.dog | rooms town
+# Their names on the slates.
+petroom-slates | --map pet_room --house-tier 4 --town-tier 4 --at 6,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e --wait 0.4 --lang en | open=none petroom=cat.sleep;.beside.dog plate=.*Nettle,.Biscuit.* | rooms town

@@ -1,6 +1,6 @@
 # The report line's fields that story.gd writes (HarnessFields), a line each:
 # `field | says`, in the order of its functions.
-barred | the way the story keeps shut that stopped the hero on this run: mountain or vault (PIX-257)
+barred | the way the story keeps shut that stopped the hero on this run: mountain, vault (PIX-257) or pets
 book | in a room with a book drawn on a table: shut while its letter's answer waits, else open (PIX-348)
 chapter | a chapter card's chapter, while it's up (PIX-253)
 continued | the honest card where the story runs out, while it's up: the chapter it waits on (PIX-253 step 8)

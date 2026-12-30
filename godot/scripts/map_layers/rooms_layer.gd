@@ -14,8 +14,8 @@ const BREW := Color(0.62, 1.0, 0.55)
 ## What burns by day too, its fire seen whatever the light: a hearth or a
 ## forge warms the whole room, a still's or a pot's fire the floor before it,
 ## this far.
-const HEARTHS := ["hearth", "hearth_home", "forge_hearth", "coal_bed"]
-const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE}
+const HEARTHS := ["hearth", "hearth_home", "hearth_great", "forge_hearth", "coal_bed"]
+const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
 const POT_REACH := 40.0
 ## How far the day through a window lies on the floor (Lights.shaft).
 const SUN_REACH := 64.0
