@@ -611,6 +611,23 @@ def head_plumed(p, shell, plume):
     p.put({q for q in ridge if (q[0] - 1, q[1]) not in ridge}, BRASS[0])
 
 
+def head_circlet(p, down):
+    """A hoop of gold with the sun on it, a wing laid back from each temple; their own hair stands in it."""
+    for pts, w in (([(121, 21), (125, 13), (124, 4)], (4, 5, 1.4)), ([(123, 22), (129, 16), (131, 8)], (4, 4.4, 1.4))):
+        cel(p, brush(pts, *w), down[1:] + down[3:], turn=1)
+    head_bare(p)
+    b = cel(p, brush([(97.6, 24), (111, 27), (129, 22.6)], 3, 3.4, 3), BRASS, turn=1)
+    p.put([(104, 25), (110, 26)], BRASS[0], b)
+    gem = p.part(oval(125, 23, 3, 3.4), "f4cc50", INK)
+    p.put(oval(124.4, 22, 1.4, 1.6), "fff6c0", gem)
+    for pts, w in (([(108, 29), (98, 28), (88, 27)], (6, 5.4, 1.6)), ([(108, 26), (95, 22), (82, 19)], (7, 6.4, 1.6)), ([(109, 23), (96, 14), (80, 7)], (8, 7.4, 1.6))):  # its feathers, the longest over the rest
+        m = cel(p, brush(pts, *w), down, turn=2)
+        (x0, y0), (x1, y1), (x2, y2) = pts
+        line(p, [(x0 - 4, y0 + .6), (x1, y1 + 1), (x2 + 5, y2 + 1.6)], down[2], m)
+    p.put(oval(108, 25.6, 2.2, 2.4), BRASS[1])
+    p.put([(107, 24), (108, 24), (107, 25)], BRASS[0])
+
+
 def head_swept(p, shell, band, bone):
     """Open like the guard's, every piece of it a scale of his; two horns laid back out of the wind."""
     horn(p, [(119, 16), (112, 10), (101, 5.6), (89, 6)], (6, 5, 1.4), bone)
@@ -1463,6 +1480,13 @@ def touch_crown(p):
     p.put(box(118, 69, 10, 2), BRASS[2], m)
 
 
+def touch_dawn(p):
+    """Half a sun, coming up over the breast."""
+    m = p.part({q for q in oval(122.6, 70, 6.4, 7.4) if q[1] < 70}, BRASS[1], INK)
+    p.put({q for q in oval(121, 69, 4, 5) if q[1] < 70}, BRASS[0], m)
+    line(p, [(115, 71), (130, 70)], BRASS[2])
+
+
 def touch_ember(p):
     for c in ([(103, 58), (107, 62), (106, 67), (110, 72)], [(107, 62), (111, 60)], [(124, 74), (127, 68), (125, 62), (128, 58)], [(104, 92), (108, 97), (107, 103)]):
         line(p, c, "e07030")
@@ -1736,6 +1760,7 @@ SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
+ENAMEL = ramp("fffcf2 f0e2cc c2ac9e 84707a")
 BRIGHT = ramp("fefcfa dcdce8 a6a8bc 6a6c86")
 STARRY = ramp("7d8fd6 39488f 272f68 191b46")
 SAIL, DEER = ramp("98bcd8 5482aa 3a5c82 283c5c"), ramp("cf9a5c 96653e 694434 42292c")
@@ -1750,6 +1775,7 @@ HEADS = {
     "Guard-Warden": (head_guard, STEEL, TEAL, ramp("d8fff6 62c8c4 34888e 1f5a66")),
     "Mage-Frost": (head_fur, FROST, ICE),
     "Mage-Star": (head_star, STARRY),
+    "Guard-Dawn": (head_circlet, ENAMEL),
     "Warrior-Dragon": (head_swept, JADE, COPPER, ramp("fff0c4 dcb878 a47c58 684a48")),
     "Guard-Crown": (head_plumed, BRIGHT, ramp("f8906a cc3c3c 922a3a 561b32")),
     "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
@@ -1780,6 +1806,7 @@ BODIES = {
     "Soldier-Blue": (hauberk, ramp("86aae0 4668b4 304788 212c5c"), badge_resigned, ramp("6c8cc8 38549a 283a74 1c2450")),
     "Warrior-Scaled": (plate, JADE, ramp("f0c698 bf8656 865840 563634"), COPPER, touch_none, True),
     "Warrior-Gilded": (plate, ramp("fbf8f2 d2d0da 9c98ac 646079"), BRASS, NIGHT, touch_gilded),
+    "Guard-Dawn": (plate, ENAMEL, BRASS, ramp("fdec94 f0c24a c88a34 885030"), touch_dawn),
     "Guard-Crown": (plate, BRIGHT, BRASS, ramp("e8705a bc3640 84263a 501a30"), touch_crown),
     "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
@@ -1817,7 +1844,7 @@ def bare(paint, *args):
 
 
 # The hats that let hair out; from under the others only a braid finds its way.
-HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Mage-Star", "Own-Crown"]
+HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Mage-Star", "Guard-Dawn", "Own-Crown"]
 
 
 def heads():

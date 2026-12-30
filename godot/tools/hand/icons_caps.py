@@ -218,6 +218,18 @@ SMALL = {
         55444433333322
         44433333333222
         .111111111111.'''),
+    # a hoop with the sun on its brow, a wing at each temple
+    'dawnwatch_circlet': small(K('plaster', S=C('amber', 5), s=C('amber', 4), t=C('amber', 3), **BRASS), '''
+        55..........44
+        5554......4443
+        .55554..44443.
+        553554..443442
+        ..55354343443.
+        .555434343432.
+        ...43nnnn332..
+        ..yGnnssnngn..
+        ..GGGGSSGGgg..
+        ...nggstggn...''', 3),
     # his own scales, laid the way he wore them; the horns lie back out of the wind
     'dragonscale_helm': small(K('pine', A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), '''
         A............D
@@ -418,6 +430,21 @@ for name, make in {
         ...55444332
         ..554443332
         ..tTTTTTuuu''', palm=K('boulder')),
+    # leather in the hand, white enamel on its back, half a sun on that
+    'dawnwatch_gauntlets': gloves(K('plaster', U=C('umber', 4), u=C('umber', 3), v=C('umber', 2), H=C('amber', 4), h=C('amber', 3), **BRASS), '''
+        .......Uu..
+        ....Uu.Uu.v
+        ....Uu.Uu.v
+        U...Uu1Uv1v
+        UU..5544443
+        Uuu.54yy433
+        .Uuu4yyyG32
+        ..uuGGGGggn
+        ...4444333.
+        ....yGGgn..
+        ...5544433.
+        ..555444333
+        ..HHHhhhhhh''', palm=K('umber')),
     # scaled to the knuckles, and a claw to each finger
     'dragonscale_gauntlets': gloves(K('pine', A=C('ivory', 4), B=C('ivory', 3), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), '''
         .......AB..
@@ -836,6 +863,34 @@ def frost_hood(c):
         i..'''), dict(i=C('ice', 3), I=C('ice', 5)))
 
 
+def dawnwatch_circlet(c):
+    """The sun on its brow, a wing at each temple, and nobody has left the ground yet."""
+    c.fill(spans(c, 14, (8, 19), (6, 21), (6, 21)), 'gilt', 1)  # the hoop comes round towards us
+    c.fill(spans(c, 14, (8, 19)), 'gilt', 2)
+    left = spans(c, 3, (1, 2), (1, 4), (1, 6), (3, 7), (2, 8), (2, 9), (4, 9), (3, 10), (3, 10), (5, 10), (5, 9), (6, 9), (6, 8))
+    for wing, tone, way in ((left, 5, 1), (left[:, ::-1], 4, -1)):
+        c.fill(wing, 'plaster', tone)
+        low = wing & ~(move(wing, -way, 0) & move(wing, 0, -1)) if way > 0 else wing & ~(move(wing, -1, 0) & move(wing, 0, -1))
+        c.shade(low, -1)
+        for (x0, y0), (x1, y1) in (((3, 6), (6, 9)), ((4, 9), (7, 13))):  # its feathers
+            c.line(*((x0, y0, x1, y1) if way > 0 else (27 - x0, y0, 27 - x1, y1)), C('plaster', tone - 2))
+    c.map(5, 16, rows('''
+        yGG............ggn
+        GGGGGG......ggggnn
+        nGGGGGGGGgggggggnm
+        .mnnGGGGGgggggnnm.
+        ....mmnnnnnnnmm...'''), dict(BRASS, m=C('gilt', 0)))
+    c.map(10, 13, rows('''
+        ...nn...
+        n.nSSn.n
+        .nSSssn.
+        nSSssstn
+        nSsssttn
+        .nssttn.
+        n.nttn.n
+        ...nn...'''), dict(S=C('amber', 5), s=C('amber', 4), t=C('amber', 3), n=C('gilt', 1)))
+
+
 def dragonscale_helm(c):
     """His own scales, laid the way he wore them; two horns swept back out of the wind."""
     dome = spans(c, 4, (12, 15), (10, 17), (9, 18), (8, 19), (8, 19), (7, 20), (7, 20), (7, 20), (7, 20), (7, 20))
@@ -1111,7 +1166,7 @@ def pair(key, hand, cuff, *over, dx=6, dy=-1, palm=None):
     return draw
 
 
-LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'crownsguard_helm', 'dragonscale_helm', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
+LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'crownsguard_helm', 'dawnwatch_circlet', 'dragonscale_helm', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
 LARGE.update({
     # a band of diamonds, and a thread somebody meant to tuck in
     'wool_gloves': pair(K('gloom', w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2), V=C('lilac', 1)), MITTEN, '''
@@ -1212,6 +1267,22 @@ LARGE.update({
         54444433333322
         11111111111111
         .4444333333222'''), palm=K('boulder')),
+    # leather in the hand, white enamel on its back, half a sun on that
+    'dawnwatch_gauntlets': pair(K('umber', P=C('plaster', 5), p=C('plaster', 4), q=C('plaster', 3), Q=C('plaster', 2), H=C('amber', 4), h=C('amber', 3), j=C('amber', 2), **BRASS), HAND, '''
+        ....yyGGGGggnn..
+        ...PPPppppqqqq..
+        ..PPppppppqqqqQ.
+        .PPpppppppqqqqQ.
+        .PppppppppqqqqQQ
+        PPppppppppqqqqQQ
+        yyGGGGGGGGgggnnn
+        HHHHhhhhhhhjjjjj''', (6, 8, '''
+        PPPpppppppqqqq
+        PpppyyyyppqqqQ
+        PppyyyyyGpqqqQ
+        PpyyyyyGGGqqqQ
+        GGGGGGGGGggggn
+        .pppppppqqqqQ.''')),
     # scaled to the knuckles, and a claw to each finger
     'dragonscale_gauntlets': pair(K('pine', A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), HAND, '''
         ....HHHHhhhhjj..

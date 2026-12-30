@@ -207,6 +207,7 @@ GGKGGgKGGGKGG
 ....42.....
 ....3......''', ice='.12345', snow='.....w'),
     'crownsguard_shield': lambda c: small_crownsguard(c),
+    'dawnwatch_shield': lambda c: small_dawnwatch(c),
     'starweave_orb': lambda c: orrery(c, 7.5, 7.5, 5.4, [(6, 5), (9, 9), (5, 9), (10, 5)], 6.2, 2),
     'grave_ward': by_hand('''
 .....4444.....
@@ -715,6 +716,32 @@ def crownsguard_shield(c):
     c.map(8, 8, CROWN, key(gilt='.ngGy'))
     for x, y in ((5, 4), (20, 4), (5, 13), (20, 13), (12, 23)):
         c.dot(x, y, C('gilt', 4))
+
+
+def small_dawnwatch(c):
+    h = np.zeros(16)
+    h[1:15] = [6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 5.6, 5.6, 4.6, 3.6, 2.6, 1.6, .6]
+    m = np.abs(xx - 7.5) < h[:, None]
+    face = inside(m)
+    c.fill(m, 'gilt', 3 + (~move(m, 1, 1)).astype(int) - (xx + yy > 17))
+    c.fill(face, 'plaster', 5 - (xx > 7) - (xx > 11))
+    c.fill(face & (yy > 8), 'amber', 3 - (xx > 8))
+    c.map(4, 3, ['...tt...', 't..tt..t', '.t....t.', '...Ss...', '..SSss..', '.SSssss.'], key(amber='...tsS'))
+
+
+def dawnwatch_shield(c):
+    """The sun has been coming up on it ever since it was painted."""
+    m = plate(12.5, 1, [10] * 14 + [9] * 2 + [8] * 2 + [7] * 2 + [6, 5, 4, 3, 2, 1])
+    face = rimmed(c, m, 'gilt', 3, 2)
+    c.fill(face, 'plaster', 5 - (XX > 12) - (XX > 18))
+    d, turn = np.hypot(XX - 12.5, YY - 15.5), np.arctan2(15.5 - YY, XX - 12.5)
+    c.fill(face & (d > 6.4) & (d < 10) & (np.abs((turn / np.pi * 6) % 1 - .5) > .36), 'amber', 3)  # its light, in seven
+    sun = face & (d < 5.2)
+    c.fill(sun, 'amber', 5 - (XX > 12) - (d > 4.2))
+    low = face & (YY > 15)
+    c.fill(low, 'amber', 3 - (XX > 12) + ((YY - 16) % 4 == 0))
+    c.fill(low & (YY == 16), 'gilt', 1)
+    c.shade(face & ~move(face, 1, 1), -1)
 
 
 def orrery(c, cx, cy, r, stars, wide, high):

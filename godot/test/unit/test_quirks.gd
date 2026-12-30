@@ -4,7 +4,7 @@ extends GutTest
 ## each named monster's drop carries its own, and the card says it in a line.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-const SET_QUIRKS := {"oilskin": "quick_roll", "blackiron": "steadfast", "warden": "first_block", "frostweave": "chill", "starweave": "runed", "crownsguard": "beside", "dragonscale": "fire_proof"}
+const SET_QUIRKS := {"oilskin": "quick_roll", "blackiron": "steadfast", "warden": "first_block", "frostweave": "chill", "starweave": "runed", "crownsguard": "beside", "dragonscale": "fire_proof", "dawnwatch": "moonlit"}
 
 var state: Node
 

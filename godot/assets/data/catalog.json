@@ -1524,6 +1524,68 @@
       "tint": [0.8, 0.24, 0.28],
       "shape": "kite"
     },
+    "dawnwatch_circlet": {
+      "name": "Dawnwatch Circlet",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 2,
+      "value": 260,
+      "description": "Two wings, and so far not an inch off the ground. Crafted, never sold.",
+      "armor": 4,
+      "slot": "head",
+      "set": "dawnwatch",
+      "grants": {"intelligence": 1}
+    },
+    "dawnwatch_mail": {
+      "name": "Dawnwatch Mail",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 12,
+      "value": 520,
+      "description": "White enamel. It is either faith or a great deal of soap. Crafted, never sold.",
+      "armor": 10,
+      "slot": "body",
+      "set": "dawnwatch",
+      "grants": {"strength": 1}
+    },
+    "dawnwatch_gauntlets": {
+      "name": "Dawnwatch Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 3,
+      "value": 220,
+      "description": "Good for blessings, and for doors that stick. Crafted, never sold.",
+      "armor": 3,
+      "slot": "hands",
+      "set": "dawnwatch",
+      "tint": [0.95, 0.88, 0.72]
+    },
+    "dawnwatch_boots": {
+      "name": "Dawnwatch Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 3,
+      "value": 220,
+      "description": "For whoever is up first, and lets everybody know. Crafted, never sold.",
+      "armor": 3,
+      "slot": "feet",
+      "set": "dawnwatch",
+      "tint": [0.95, 0.88, 0.72]
+    },
+    "dawnwatch_shield": {
+      "name": "Dawnwatch Shield",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 7,
+      "value": 400,
+      "description": "The sun has been coming up on it ever since it was painted. Crafted, never sold.",
+      "armor": 7,
+      "slot": "offhand",
+      "set": "dawnwatch",
+      "grants": {"strength": 1},
+      "tint": [0.98, 0.86, 0.56],
+      "shape": "kite"
+    },
     "starweave_hat": {
       "name": "Starweave Hat",
       "category": "apparel",
@@ -2655,6 +2717,12 @@
       "region": "frost",
       "pieces": ["frost_hood", "frostweave_robe", "frost_mitts", "frost_boots", "frost_ward"],
       "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "chill"}}
+    },
+    "dawnwatch": {
+      "name": "Dawnwatch",
+      "region": "town",
+      "pieces": ["dawnwatch_circlet", "dawnwatch_mail", "dawnwatch_gauntlets", "dawnwatch_boots", "dawnwatch_shield"],
+      "bonuses": {"3": {"grants": {"strength": 1, "intelligence": 1}}, "5": {"grants": {"strength": 2, "intelligence": 2}, "armor": 4, "quirk": "moonlit"}}
     },
     "dragonscale": {
       "name": "Dragonscale",

@@ -174,18 +174,21 @@ def sip(facing, column):
     return c
 
 
-def cloak(ramp, tone, ragged=False, lining=None, cape=False):
-    """It hangs from the shoulders, open before, and flies when they run; a `cape`, from under the plates, the bag and the scarf over it."""
+def cloak(ramp, tone, ragged=False, lining=None, cape=False, short=0):
+    """It hangs from the shoulders, open before, and flies when they run; a `cape`, from under the plates, the bag and the scarf over it;
+    `short`, by that much off the ground."""
     k = tones(ramp, tone)
 
     def draw(c, p, when):
         f, t, l, s = p['facing'], p['top'], p['lean'], wave(p)
-        base = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2)
+        base = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2) - short
         n = rig.CELL
         if f == 'front' and when == 'under':
             a = s(0, 1.4)
-            m = poly(n, n, [(18 + l, t), (29 + l, t), (32 + a, base), (15 + a, base)])
+            m = poly(n, n, [(18 + l, t), (29 + l, t), (32 + short // 2 + a, base), (15 - short // 2 + a, base)])
             c.fill(m, *(lining or (ramp, tone - 2)))
+            if short:
+                c.fill(m & ~move(m, -2, 0), ramp, tone - 2)
         if f == 'quarter' and when == 'under':  # behind them, the far side of it hidden, blown up and back
             a, b = s(0, 1), s(1, 1.5)
             foot = [(24, base - 1), (13 + a, base - 1 + b), (10 + a, base - 5 + b)] if streams(p) else [(28, base), (14 + a, base)]
@@ -440,6 +443,7 @@ WAISTCOAT = part('chest', 1, {'front': (23, ['wW', 'wW', 'wv']), 'side': (27, ['
 RUNE = {'v': (C('lilac', 3), C('lilac', 3)), 'q': (C('lilac', 1), C('lilac', 1))}  # alight at any hour
 EMBER = {n: (C('flame', t), C('flame', t)) for n, t in (('q', 0), ('e', 1), ('E', 2))}  # as hot by day as by night
 GOLD = {'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2)}
+SUN = dict(n=C('gilt', 1), y=(C('amber', 4), C('flame', 2)), Y=(C('amber', 5), C('flame', 3)))  # it has not quite set
 STARS = {'g': (C('gilt', 3), C('gilt', 3)), 'G': (C('gilt', 4), C('gilt', 4)), 'n': C('gilt', 2), 'm': C('midnight', 4)}  # they keep their light in the dark
 
 
@@ -456,6 +460,7 @@ def wardrobe():
     city = look('silver', 2, skirt='tunic', sleeve=('blue', 1), belt=None, legs=('blue', 0))
     oil = look('woad', 2, skirt='coat', belt=None, legs=('earth', 1))
     guard = look('silver', 3, skirt='tunic', sleeve=('red', 1), belt=None, legs=('stone', 1))
+    dawn = look('plaster', 4, skirt='tunic', sleeve=('umber', 3), belt=None, legs=('umber', 2))
     black = look('blackiron', 2, skirt='tunic', sleeve=('blackiron', 1), belt=None, legs=('blackiron', 1))
     warden = look('silver', 2, skirt='tunic', belt=None, legs=('stone', 1))
     frost = look('ice', 4, skirt='robe', belt=('lilac', 2))
@@ -509,6 +514,8 @@ def wardrobe():
         'crownsguard_plate': (guard, wear(plates('silver', 3, C('gilt', 3), C('gilt', 1)), half_cape, *bag,
             part('hip', 3, {'front': (20, ['G.G.g', 'GGggn', 'nnnnn', 'xxxxx']), 'quarter': (22, ['G.G.g', 'GGggn', 'nnnnn', 'xxxxx']), 'side': (24, ['G.g', 'Ggn', 'nnn', 'xxx'])},
                  dict(GOLD, x=C('silver', 1), **{'.': C('silver', 4)})))),
+        'dawnwatch_mail': (dawn, wear(cloak('amber', 4, cape=True, lining=('amber', 3), short=5), plates('plaster', 4, C('gilt', 3), C('gilt', 2)), *short,
+            part('hip', 2, {'front': (20, ['.nnn.', 'nYYyn', 'YYYyy', 'nnnnn']), 'quarter': (22, ['.nnn.', 'nYYyn', 'YYYyy', 'nnnnn']), 'side': (24, ['.nn', 'nYy', 'YYy', 'nnn'])}, SUN))),
         'oilskin_coat': (oil, wear(
             part('chest', 0, {'front': (19, ['+a...c....', '.a.g.cg...', '.....c....', '.a.g.cg...', '.....c....', 'aa.g.cg.cc', '.....c....', '+a...c....', 'aa...c..cc']),
                               'side': (20, ['.......c', '......gc', '.......c', '......gc', '.......c', 'aa....gc', '.......c']),
@@ -886,6 +893,57 @@ HELMS = {
             .ddddhhjdddddddd
             .abbbbhjbbbbbcc.
             ..ddddddddddd...'''.split())}),
+    'dawnwatch_circlet': (dict(BRASS, w=C('plaster', 5), W=C('plaster', 4), V=C('plaster', 3), v=C('plaster', 2), m=C('gilt', 1), **{k: v for k, v in SUN.items() if k in 'yY'}), {
+        'front': (-5, -5, '''
+            ww..................wW
+            wwwW..............WWWV
+            ..wwwW..........WWWV..
+            .wwVwwW........WWVWWV.
+            ...wwVwW......WWVWV...
+            ..wwWVWv......vWVWVV..
+            ....WWvG..YY..GvVv....
+            .....vGGGGYyGGGgv.....
+            ......mnnnyynnnm......'''.split()),
+        'side': (-8, -5, '''
+            ww................
+            wwwwW.............
+            ..wwwwwW..........
+            .wwVVwwwWW........
+            ...wwwVVwwW.......
+            ..wwwWWWVVWv......
+            .....wWWWWVvG...YY
+            ........vvvGGGGGYy
+            ........mnnnnnnnyy'''.split()),
+        'back': (-5, -5, '''
+            ww..................wW
+            wwwW..............WWWV
+            ..wwwW..........WWWV..
+            .wwVwwW........WWVWWV.
+            ...wwVwW......WWVWV...
+            ..wwWVWv......vWVWVV..
+            ....WWvG......GvVv....
+            .....vGGGGGGGGGgv.....
+            ......mnnnnnnnnm......'''.split()),
+        'quarter': (-7, -5, '''
+            ww...................
+            wwwwW.............wW.
+            ..wwwwwW.........WWV.
+            .wwVVwwwWW......WWV..
+            ...wwwVVwwW.....WVWV.
+            ..wwwWWWVVWv....WVV..
+            .....wWWWWVvGYY.gVv..
+            .......vvGGGGYyGGgn..
+            ........mnnnnyynnnm..'''.split()),
+        'away': (-7, -5, '''
+            ww...................
+            wwwwW.............wW.
+            ..wwwwwW.........WWV.
+            .wwVVwwwWW......WWV..
+            ...wwwVVwwW.....WVWV.
+            ..wwwWWWVVWv....WVV..
+            .....wWWWWVvG...gVv..
+            .......vvGGGGGGGGgn..
+            ........mnnnnnnnnnm..'''.split())}),
     'dragonscale_helm': (tones('pine', 3, A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), {
         'front': (-6, -6, '''
             A........................A
@@ -1696,7 +1754,7 @@ def helm(name):
         k = dict(key, e=key['k']) if p['shut'] and 'e' in key else key
 
         def over(c, *_):
-            wide = [len(row.strip('.')) > 8 and name != 'village_crown' for row in rows]  # a crown has no top
+            wide = [len(row.strip('.')) > 8 and name not in ('village_crown', 'dawnwatch_circlet') for row in rows]  # a crown has no top
             if any(wide):
                 c.c[:max(y + wide.index(True), p['chin'][1] - 8)] = -1
             for j, row in enumerate(rows):  # where it goes round the head, no hair outside it

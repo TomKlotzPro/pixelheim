@@ -227,6 +227,21 @@ bccbbb..4BBwwwwQQ2..bbbaaa
 .....bbbbbabbbbabbbba.....
 ''', 'iron', 'gilt', B=('blue', 2), Q=('blue', 1), w=('plaster', 5))
 
+worn('dawnwatch_mail', '''
+....deddcb....
+.545dNNNNc443.
+55544dNNc44433
+55444444444333
+ddcc44ed43ccbb
+443.4eedd3.332
+ddc.ccccbb.ccb
+.vw.444433.wx.
+vvw5444433xwx.
+vvw5444333xwxy
+vvwdddcccbxwxy
+wwx........xyy
+''', 'plaster', 'gilt', 'amber', N=('jet', 1))
+
 worn('crownsguard_plate', '''
 ....deddcb....
 .543d0000yxw..
@@ -945,6 +960,22 @@ def royal(gown):
     return draw
 
 
+def dawnwatch_mail(c):
+    """White enamel over mail, half a sun on the breast, and the short cape shows either side of it."""
+    LARGE['city_plate'](c)
+    was = c.c.copy()
+    for ramp, tone, now in [('iron', t, min(t + 1, 5)) for t in range(6)] + [('blue', 2, 4), ('blue', 1, 3), ('plaster', 5, 5)]:
+        c.c[was == C(ramp, tone)] = C('plaster', now)
+    c.c[(was == C('iron', 0)) & (np.mgrid[0:c.h, 0:c.w][0] < 7)] = C('jet', 1)
+    for pts, tone in (([(4, 14), (9, 13), (9, 26), (1, 25), (2, 19)], 4), ([(18, 13), (22, 14), (25, 19), (26, 25), (18, 26)], 3)):
+        m = poly(c.h, c.w, pts) & ~c.a
+        c.fill(m, 'amber', tone)
+        c.fill(m & ~move(m, 1, 0), 'amber', tone + 1)
+        c.fill(m & ~move(m, -1, 0), 'amber', tone - 1)
+        c.fill(m & ~move(m, 0, -1), 'amber', tone - 1)
+    c.map(7, 9, ['....y....', '.y..G..g.', '..yyyyG..', '.yyyyyGG.', 'yyyyyyGGg', 'nnnnnnnnn'], {'y': C('gilt', 4), 'G': C('gilt', 3), 'g': C('gilt', 2), 'n': C('gilt', 1)})
+
+
 def crownsguard_plate(c):
     """The city's cut, polished until it answers, and red cloth off one shoulder."""
     LARGE['city_plate'](c)
@@ -991,4 +1022,4 @@ def starweave_robe(c):
         c.dot(a, b, star['y'])
 
 
-LARGE.update(royal_mantle=royal(False), royal_gown=royal(True), starweave_robe=starweave_robe, crownsguard_plate=crownsguard_plate)
+LARGE.update(royal_mantle=royal(False), royal_gown=royal(True), starweave_robe=starweave_robe, crownsguard_plate=crownsguard_plate, dawnwatch_mail=dawnwatch_mail)

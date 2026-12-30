@@ -170,6 +170,23 @@ FFHFFGHHJJ
 jjjjjjjjjj
 j.j.j..j.j''', (4, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', jet='k')
 
+# white enamel, and a small wing at the heel that has never been any help
+pair('dawnwatch_boots', '''
+...yGGgn..
+..5544433.
+..5444433.
+...444332.
+...yGGgn..
+...544332.
+55.544332.
+.552444332
+...444332.
+...yGGgn..
+..5544332.
+.554443322
+5544433322
+uuuu..uuuu''', (4, 0), plaster='..2345', gilt='.ngGy', umber='..u')
+
 # the parade's: bright as the rest, a cuff of the crown's red
 pair('crownsguard_boots', '''
 ...HHhhj..
@@ -568,6 +585,31 @@ Iiiijjj333333322211
 nnnnnnnnnnnnnnnnnnn
 Nnnnnnnnnnnn.nnnnnn
 .NNNNNNNNNNN.NNNNN.''', (7, 1), slate='.12345', tide='.UuTt', iron='..jiI', soot='.Nn')
+
+pair('dawnwatch_boots', '''
+......yyGGGGGggnn..
+.....yykkkkkkkkgn..
+.....yyGGGGGGgggnn.
+......55544443332..
+......55444433332..
+......54444333322..
+5.....54444333322..
+555...54444333322..
+.5555.yyGGGGGggnn..
+..555525444433322..
+55.55552544433322..
+.5555525444333322..
+...5552yGGGGGggnn..
+......55444433322..
+......55444433322..
+.....555444333322..
+....5555444333322..
+..5555544443333322.
+.55555444443333322.
+5555544444333333222
+5544444443333332222
+GGGGGGGGGGGGGGggggg
+uuuuuuuuuuuu.uuuuuu''', (7, 1), plaster='..2345', gilt='.ngGy', umber='..u', soot='k')
 
 pair('crownsguard_boots', '''
 ......HHHHhhhhhjj..

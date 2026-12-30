@@ -1013,6 +1013,22 @@
    37,
    2
   ],
+  "head/Guard-Dawn": [
+   39,
+   1
+  ],
+  "head/Guard-Dawn_braid": [
+   39,
+   1
+  ],
+  "head/Guard-Dawn_curls": [
+   39,
+   1
+  ],
+  "head/Guard-Dawn_bun": [
+   39,
+   1
+  ],
   "head/Warrior-Dragon": [
    35,
    1
@@ -1478,6 +1494,22 @@
    19
   ],
   "body/Warrior-Gilded_arm": [
+   40,
+   24
+  ],
+  "body/Guard-Dawn_wind": [
+   24,
+   15
+  ],
+  "body/Guard-Dawn_back": [
+   48,
+   43
+  ],
+  "body/Guard-Dawn": [
+   47,
+   19
+  ],
+  "body/Guard-Dawn_arm": [
    40,
    24
   ],
