@@ -17809,6 +17809,10 @@ msgid "{title}. That's only a word. Your grip's better than it was. That's work.
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Bark"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Big dog"
 msgstr ""
 
@@ -17818,6 +17822,10 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Cat"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Claws out"
 msgstr ""
 
 #: assets/data/pets.json
@@ -17837,6 +17845,18 @@ msgid "Fawn"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Fetch"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Foes turn on it, and leave you be."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "From the dark"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Ginger"
 msgstr ""
 
@@ -17849,11 +17869,31 @@ msgid "Grey"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Growl"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Guard dog"
 msgstr ""
 
 #: assets/data/pets.json
 msgid "Hatchling"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Hold on"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "It strikes whatever you have just struck."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "It turns towards the chests you walked past."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Its first blow on a foe counts double."
 msgstr ""
 
 #: assets/data/pets.json
@@ -17870,6 +17910,22 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Marmalade"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Nine lives"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Now and then it finds one more of what a foe leaves."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Once a day, it lends you one."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Pounce"
 msgstr ""
 
 #: assets/data/pets.json
@@ -17893,6 +17949,14 @@ msgid "Russet"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Smell out treasure"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Stand guard"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Stands in front of you, and takes the blows."
 msgstr ""
 
@@ -17902,6 +17966,22 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "The crown's dragon"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "The first time it bites a foe, that foe stays where it is."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "When it barks, whoever stands too close to you is thrown back."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "When you are badly hurt, the blows are for it."
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Whoever it scratches goes on bleeding."
 msgstr ""
 
 #: assets/data/pets.json
@@ -28188,6 +28268,18 @@ msgstr ""
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr ""
 
+#: scripts/features/pet/growth_screen.gd
+msgid "%s, level %d"
+msgstr ""
+
+#: scripts/features/pet/growth_screen.gd
+msgid "New trick: %s"
+msgstr ""
+
+#: scripts/features/pet/growth_screen.gd
+msgid "onward"
+msgstr ""
+
 #: scripts/features/pet_shop/feature.gd
 msgid "A letter from Hortense: \"A new little one has come in. Hurry. It's eating the straw.\""
 msgstr ""
@@ -29425,10 +29517,6 @@ msgid "Write to us"
 msgstr ""
 
 #: scripts/pet.gd
-msgid "%s has grown"
-msgstr ""
-
-#: scripts/pet.gd
 msgid "%s has had enough. Carry on without."
 msgstr ""
 
@@ -29442,10 +29530,6 @@ msgstr ""
 
 #: scripts/pets_screen.gd
 msgid "%s is yours. It looks as if it thinks it's the other way round."
-msgstr ""
-
-#: scripts/pets_screen.gd
-msgid "%s, level %d"
 msgstr ""
 
 #: scripts/pets_screen.gd
@@ -29674,10 +29758,6 @@ msgstr ""
 
 #: scripts/rankup_screen.gd
 msgid "later, in Skills"
-msgstr ""
-
-#: scripts/rankup_screen.gd
-msgid "onward"
 msgstr ""
 
 #: scripts/rankup_screen.gd

@@ -17809,6 +17809,10 @@ msgid "{title}. That's only a word. Your grip's better than it was. That's work.
 msgstr "{title}. Ce n'est qu'un mot. Votre prise est meilleure qu'avant. Ça, c'est du travail."
 
 #: assets/data/pets.json
+msgid "Bark"
+msgstr "Aboyer"
+
+#: assets/data/pets.json
 msgid "Big dog"
 msgstr "Grand chien"
 
@@ -17819,6 +17823,10 @@ msgstr "Biscotte"
 #: assets/data/pets.json
 msgid "Cat"
 msgstr "Chat"
+
+#: assets/data/pets.json
+msgid "Claws out"
+msgstr "Sortir les griffes"
 
 #: assets/data/pets.json
 msgid "Conker"
@@ -17837,6 +17845,18 @@ msgid "Fawn"
 msgstr "Fauve"
 
 #: assets/data/pets.json
+msgid "Fetch"
+msgstr "Rapporter"
+
+#: assets/data/pets.json
+msgid "Foes turn on it, and leave you be."
+msgstr "Les ennemis se tournent contre lui et vous laissent tranquille."
+
+#: assets/data/pets.json
+msgid "From the dark"
+msgstr "Surgir de l'ombre"
+
+#: assets/data/pets.json
 msgid "Ginger"
 msgstr "Roux"
 
@@ -17849,12 +17869,32 @@ msgid "Grey"
 msgstr "Gris"
 
 #: assets/data/pets.json
+msgid "Growl"
+msgstr "Grogner"
+
+#: assets/data/pets.json
 msgid "Guard dog"
 msgstr "Chien de garde"
 
 #: assets/data/pets.json
 msgid "Hatchling"
 msgstr "Dragonnet éclos"
+
+#: assets/data/pets.json
+msgid "Hold on"
+msgstr "Ne plus lâcher"
+
+#: assets/data/pets.json
+msgid "It strikes whatever you have just struck."
+msgstr "Il frappe ce que vous venez de frapper."
+
+#: assets/data/pets.json
+msgid "It turns towards the chests you walked past."
+msgstr "Il se tourne vers les coffres que vous n'avez pas ouverts."
+
+#: assets/data/pets.json
+msgid "Its first blow on a foe counts double."
+msgstr "Son premier coup sur un ennemi compte double."
 
 #: assets/data/pets.json
 msgid "Jet black"
@@ -17871,6 +17911,22 @@ msgstr "Réglisse"
 #: assets/data/pets.json
 msgid "Marmalade"
 msgstr "Marmelade"
+
+#: assets/data/pets.json
+msgid "Nine lives"
+msgstr "Neuf vies"
+
+#: assets/data/pets.json
+msgid "Now and then it finds one more of what a foe leaves."
+msgstr "De temps en temps, il trouve un butin de plus sur l'ennemi tombé."
+
+#: assets/data/pets.json
+msgid "Once a day, it lends you one."
+msgstr "Une fois par jour, il vous en prête une."
+
+#: assets/data/pets.json
+msgid "Pounce"
+msgstr "Bondir"
 
 #: assets/data/pets.json
 msgid "Prowler"
@@ -17893,6 +17949,14 @@ msgid "Russet"
 msgstr "Roux"
 
 #: assets/data/pets.json
+msgid "Smell out treasure"
+msgstr "Flairer les trésors"
+
+#: assets/data/pets.json
+msgid "Stand guard"
+msgstr "Faire rempart"
+
+#: assets/data/pets.json
 msgid "Stands in front of you, and takes the blows."
 msgstr "Se met devant vous, et prend les coups."
 
@@ -17903,6 +17967,22 @@ msgstr "Frappe vite et fort, et flaire les trésors."
 #: assets/data/pets.json
 msgid "The crown's dragon"
 msgstr "Dragon de la couronne"
+
+#: assets/data/pets.json
+msgid "The first time it bites a foe, that foe stays where it is."
+msgstr "À sa première morsure, l'ennemi reste cloué sur place."
+
+#: assets/data/pets.json
+msgid "When it barks, whoever stands too close to you is thrown back."
+msgstr "Quand il aboie, qui vous serre de trop près est repoussé."
+
+#: assets/data/pets.json
+msgid "When you are badly hurt, the blows are for it."
+msgstr "Quand vous êtes au plus mal, les coups sont pour lui."
+
+#: assets/data/pets.json
+msgid "Whoever it scratches goes on bleeding."
+msgstr "Qui se fait griffer saigne encore un moment."
 
 #: assets/data/pets.json
 msgid "Young cat"
@@ -28188,6 +28268,18 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
 
+#: scripts/features/pet/growth_screen.gd
+msgid "%s, level %d"
+msgstr "%s, niveau %d"
+
+#: scripts/features/pet/growth_screen.gd
+msgid "New trick: %s"
+msgstr "Nouveau tour : %s"
+
+#: scripts/features/pet/growth_screen.gd
+msgid "onward"
+msgstr "en route"
+
 #: scripts/features/pet_shop/feature.gd
 msgid "A letter from Hortense: \"A new little one has come in. Hurry. It's eating the straw.\""
 msgstr "Une lettre d'Hortense : « Un nouveau petit vient d'arriver. Dépêchez-vous. Il mange la paille. »"
@@ -29425,10 +29517,6 @@ msgid "Write to us"
 msgstr "Nous écrire"
 
 #: scripts/pet.gd
-msgid "%s has grown"
-msgstr "%s a grandi"
-
-#: scripts/pet.gd
 msgid "%s has had enough. Carry on without."
 msgstr "%s en a assez. Continuez sans."
 
@@ -29443,10 +29531,6 @@ msgstr "%s vous accompagne déjà."
 #: scripts/pets_screen.gd
 msgid "%s is yours. It looks as if it thinks it's the other way round."
 msgstr "%s est à vous. À voir sa tête, il pense que c'est l'inverse."
-
-#: scripts/pets_screen.gd
-msgid "%s, level %d"
-msgstr "%s, niveau %d"
 
 #: scripts/pets_screen.gd
 msgid "A covered basket"
@@ -29675,10 +29759,6 @@ msgstr "Votre voie : %s"
 #: scripts/rankup_screen.gd
 msgid "later, in Skills"
 msgstr "plus tard, dans Compétences"
-
-#: scripts/rankup_screen.gd
-msgid "onward"
-msgstr "en route"
 
 #: scripts/rankup_screen.gd
 msgid "walk this path"

@@ -102,6 +102,18 @@ static func fights(id: String, of_age: int) -> Dictionary:
 	return out
 
 
+## What `id` has learnt by `of_age`, one trick an age, the first first ({id, name,
+## does}, pets.json).
+static func tricks(id: String, of_age: int) -> Array:
+	return kind(id).get("tricks", []).slice(0, of_age + 1)
+
+
+## Whether the one beside the hero knows `trick`, by its id.
+static func knows(town: SettlementState, trick: String) -> bool:
+	var with := beside(town)
+	return with != "" and tricks(with, age(town, with)).any(func(one: Dictionary) -> bool: return one["id"] == trick)
+
+
 ## The XP the hero earned, learnt from: whole by the one beside them, a share
 ## by the others. Those who grew into their next age, by kind.
 static func earn(town: SettlementState, xp: int) -> Array[String]:

@@ -60,13 +60,8 @@ const UP_AFTER := 1.5
 ## Stroked: so far past its place the hero reaches it, and how long it is glad.
 const HAND_OUT := 14.0
 const GLAD_S := 0.9
-## Growing: it shakes itself, the light comes in, and it is the next one as
-## that goes; from no further than this off the hero.
-const SHAKES_S := 0.9
-const TURNS_S := 0.3
-const LIGHT_GOES_S := 0.8
+## It grows from no further than this off the hero.
 const GROWS_NEAR := 6.0 * MapView.TILE
-const GROWS_LIGHT := Color(1.0, 0.84, 0.52)
 
 ## Its head's share of its height, for the HUD.
 const HEAD := 0.56
@@ -97,7 +92,7 @@ var _follows := false
 var _held := 0.0
 var _next_bark := 0.0
 ## The moment it grows in, while it runs.
-var _growing: Tween
+var _growing: GrowthScreen
 
 
 ## The hero's animal beside them, and nobody where they have none or on a
@@ -371,9 +366,7 @@ func stroke() -> void:
 	world.player.drawing.reach()
 	facing = "left" if to.x > 0.0 else "right"
 	_going = false
-	_quiet = 0.0
-	_held = GLAD_S
-	play("joy")
+	glad()
 	PetLight.heart(self, Vector2(0, _top("joy") - 9.0))
 	Sound.play("skill_docked", true, 1.0, VOICE_DB)
 
@@ -389,58 +382,28 @@ func figure() -> Rect2:
 
 
 func grows() -> bool:
-	return _growing != null and _growing.is_valid()
+	return is_instance_valid(_growing)
 
 
-## Old enough for its next age, and the moment calm.
+## Old enough for its next age, the moment calm, and nothing else on the screen.
 func _may_grow() -> bool:
-	return not grows() and age < Pets.age(GameState.settlement, id) and not down() and is_visible_in_tree() and not world.player.dead \
+	return not grows() and Screen.holds() == 0 and age < Pets.age(GameState.settlement, id) and not down() and is_visible_in_tree() and not world.player.dead \
 			and not world.foes.in_fight(UP_AFTER) and global_position.distance_to(world.player.global_position) < GROWS_NEAR
 
 
-## It stops, shakes itself, the light comes in to it, and it stands there the
-## next one. The world goes on round it; Esc has done with it.
+## Into its next age, the world held still for it (GrowthScreen).
 func grow() -> void:
-	var to := Pets.age(GameState.settlement, id)
 	_going = false
 	_wind = -1.0
-	play("idle")
-	_growing = create_tween()
-	if not GameState.settings.reduce_motion:
-		var rest := sprite.position
-		PetLight.gather(self, Vector2(0, _top() / 2.0), Vector2(half * 2.0, -_top()), SHAKES_S + TURNS_S)
-		for shake in 8:
-			_growing.tween_property(sprite, "position:x", rest.x + (1.5 if shake % 2 == 0 else -1.5), SHAKES_S / 9.0)
-		_growing.tween_property(sprite, "position:x", rest.x, SHAKES_S / 9.0)
-		_growing.parallel().tween_method(_whiten, 0.0, 1.0, TURNS_S)
-		_growing.tween_callback(_grown.bind(to))
-		_growing.tween_method(_whiten, 1.0, 0.0, LIGHT_GOES_S).set_ease(Tween.EASE_IN)
-	else:
-		_growing.tween_callback(_grown.bind(to))
-	_growing.tween_callback(play.bind("joy"))
-	_growing.tween_interval(GLAD_S)
+	_growing = GrowthScreen.of(self, Pets.age(GameState.settlement, id))
+	world.add_child(_growing)
 
 
-## How white it stands, 0 to 1, whichever of its figures it wears.
-func _whiten(much: float) -> void:
-	Juice.shines(sprite).call(much)
-
-
-func _grown(to: int) -> void:
-	wear(to)
-	_whiten(0.0 if GameState.settings.reduce_motion else 1.0)
-	hp = most()
-	var middle := global_position + Vector2(0, _top() / 2.0)
-	world.fx.skill_flash(middle, GROWS_LIGHT, true, self, 0.2)
-	world.fx.float_text(Text.t("%s has grown") % called, global_position + Vector2(0, _top() - 16.0), UiStyle.GOLD, true, self)
-	Sound.play("ascend_flare")
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if grows() and event.is_action_pressed("menu"):
-		_growing.custom_step(SHAKES_S + TURNS_S + LIGHT_GOES_S + GLAD_S)
-		_growing.kill()
-		get_viewport().set_input_as_handled()
+## Its joy, for a moment.
+func glad() -> void:
+	_quiet = 0.0
+	_held = GLAD_S
+	play("joy")
 
 
 # --- Fighting -----------------------------------------------------------------

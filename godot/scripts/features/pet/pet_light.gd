@@ -1,9 +1,8 @@
 class_name PetLight
 extends Node2D
 ## areas: town field
-## Motes of light about the hero's animal, and nothing else: stroked, a few
-## rise off its back and stand a breath as a small heart; as it grows, they
-## come in to it from all round and go up (Pet).
+## Motes of light over the hero's animal, stroked: a few rise off its back and
+## stand a breath as a small heart (Pet).
 
 const HEART := 16
 const HEART_WIDE := 0.34
@@ -30,19 +29,6 @@ static func heart(on: Node2D, at: Vector2) -> void:
 		var turn := TAU * i / HEART
 		var to := Vector2(16.0 * pow(sin(turn), 3.0), -(13.0 * cos(turn) - 5.0 * cos(2.0 * turn) - 2.0 * cos(3.0 * turn) - cos(4.0 * turn))) * HEART_WIDE
 		light._motes.append([Vector2(to.x * 1.7, 15.0 + absf(to.x)), to, absf(to.x) * 0.02])
-	light._on(on, at)
-
-
-## In to all of `on`, a body of `size` whose middle is `at`, from well about it,
-## over `seconds`.
-static func gather(on: Node2D, at: Vector2, size: Vector2, seconds: float) -> void:
-	var light := PetLight.new()
-	for i in 26:
-		var way := Vector2.from_angle(TAU * i / 26.0)
-		light._motes.append([way * (size.x + 14.0) * randf_range(0.8, 1.4), way * size * 0.45 * randf_range(0.3, 1.0), seconds * 0.5 * randf()])
-	light._comes = seconds * 0.5
-	light._stays = seconds * 0.5
-	light._glow = size
 	light._on(on, at)
 
 
