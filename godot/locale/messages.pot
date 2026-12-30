@@ -281,6 +281,10 @@ msgid "A Deepwood pike, and it knows it. It took your bait out of pity. Cooks li
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A Thousand Pardons"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A ball of ice that never melts, held in the off hand. Blows come slower near it. Crafted, never sold."
 msgstr ""
 
@@ -449,6 +453,10 @@ msgid "A silver owl with garnet eyes. It looks like it knows the answer."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A slice of moon on a long handle. The moon grew another. It does that."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A small brass locket with a red stone. Inside, a girl's face, worn soft by a thumb."
 msgstr ""
 
@@ -462,6 +470,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "A stone mortar from a burnt stead in the Ash Fields, cracked through and still green inside. VEX is scratched on the base."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "A surgeon's, on a long handle, for patients who won't keep still."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -553,6 +565,10 @@ msgid "As deep in the wood as one can go and still be nobody."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "As long as you are, and harder to interrupt."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Ash-field shards bound in living wood. Crafted, never sold."
 msgstr ""
 
@@ -590,6 +606,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Behind a rock no hand can shift. A cart might."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Bell Clapper"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -666,6 +686,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Border-guard issue. The soles outlast the guards."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Borrowed Scythe"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -781,11 +805,19 @@ msgid "Death at a distance"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Death lent it. Nobody has dared ask until when."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Deep Root"
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "Deeproot Bow"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Distant Cousin"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -826,6 +858,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Dry as a sermon. A night at the inn or in your own bed and it's brimming again."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Due back a hundred and twelve years ago. Best not be seen reading it in town."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -878,6 +914,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Everflask (empty)"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Every apprentice must defend their thesis. Some take it literally."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -977,11 +1017,19 @@ msgid "Folded small and sealed with candle wax. It smells strongly of cheese. It
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "For anyone who disagreed with the first arrow."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "For looking the part, every piece of it."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "For quick feet. Engraved inside, very small: \"Lean into it.\""
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "For whatever the first harvest missed. The handle keeps count. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1109,6 +1157,10 @@ msgid "Greyhold's dawn watch, never late because never up. It sleeps right throu
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Greyhold's night guards leaned on it till morning. It is worn to the shape of waiting. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Greyhold's old pattern, made for a garrison that isn't there any more. Still sharp."
 msgstr ""
 
@@ -1170,6 +1222,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Hilda's First Hammer"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Hilda's Long Evening"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1293,6 +1349,14 @@ msgid "It only grows where something is buried. The Mirefen is full of it."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "It rises early. So, for a moment, does whoever it meets."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "It was a small table once. Sela says this one is on the house."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Its first owner breathes fire, and would like it back."
 msgstr ""
 
@@ -1337,6 +1401,18 @@ msgid "Lantern Draught"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Last Quarter"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Last Word"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Late Harvest"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Leather Armour"
 msgstr ""
 
@@ -1346,6 +1422,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Less a shield, more a portable wall."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Letter Opener"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1398,6 +1478,14 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Lodestone Charm"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Long Lancet"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Long Watch"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1517,6 +1605,10 @@ msgid "Moonsteel Dagger"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Morning Star"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Morvax's Forge"
 msgstr ""
 
@@ -1629,6 +1721,14 @@ msgid "Oskar's Shield"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Out of a bell that burnt. It still calls people to order."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Overdue Book"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Owl Brooch"
 msgstr ""
 
@@ -1673,6 +1773,10 @@ msgid "Pixelheim"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Poacher's Crossbow"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Pulled Stone"
 msgstr ""
 
@@ -1682,6 +1786,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Quickstep Ring"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Quieter than a bow, and far less honest."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1722,6 +1830,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Regrows what you were sure was gone."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Regulation issue for couriers, if you read the regulations a certain way."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1825,6 +1937,14 @@ msgid "Sealed with the Crown's red wax, addressed to Elder Maren of Pixelheim. Y
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Second Opinion"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Sela's Round"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Sela's Stew Recipe"
 msgstr ""
 
@@ -1842,6 +1962,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Shaft Cheese"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "She had steel left over and nowhere to be. It is taller than her. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2121,6 +2245,10 @@ msgid "The amethyst on top is definitely watching you."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The arms of a noble house that never existed. Nobody has dared ask."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The arrow goes in here and comes out there. The huntsman called it ventilation and kept it on."
 msgstr ""
 
@@ -2165,6 +2293,10 @@ msgid "The oldest wolf in the forest is still wearing it."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The politest blade in the Reach. One barely notices it."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The ring a wet mug leaves on a table, in silver. The miners swear the mug never did get empty."
 msgstr ""
 
@@ -2206,6 +2338,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "The universal language."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Thesis Defence"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -30070,6 +30206,38 @@ msgstr ""
 
 #: scripts/features/ember_breath/feature.gd
 msgid "The wind goes over the ash, and the fire asleep under it breathes."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "Dry since the old kings. There's still a coin in it, so somebody is still waiting."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "Liane. She did the sums and wrote everything down, this line included."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "Maren. She has asked twice for it to come down. Somebody knitted it a scarf instead."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "Morvax. He paid for everything. His plinth is two inches taller, and nobody will say why."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "Oskar, flat on his back in the grass. He'd complain, if it weren't so comfortable."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "Oskar. He carried the most and complained the loudest. The pigeon came later."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "Tam. He cooked for five, all the way up. Somebody still leaves him pepper."
+msgstr ""
+
+#: scripts/features/esplanade/feature.gd
+msgid "The gardener's hat. The gardener left when the bell rang for dinner."
 msgstr ""
 
 #: scripts/features/fishing/fishing_line.gd

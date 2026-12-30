@@ -125,7 +125,7 @@ const PIECES := [
 	{"art": "cart", "cell": Vector2i(64, 16), "by": FORGE, "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(71, 28), "age": 3},
-	{"grows": "hay_bale", "cell": Vector2i(71, 25), "age": 3},
+	{"grows": "hay_bale", "cell": Vector2i(81, 25), "age": 3},
 	{"art": "bench_wide", "cell": Vector2i(38, 35), "age": 3},
 	{"art": "kitchen_garden_3", "cell": Vector2i(58, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(59, 31), "flat": true, "age": 3},
