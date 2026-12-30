@@ -25,6 +25,8 @@ const STILL_BY_SOMEBODY := 30
 const BESIDE := 8
 ## A way on must stay open this far to be one.
 const ON := 14.0
+## And a way between two things is this wide, in pixels: a cell and a half.
+const ROOM := 24.0
 
 
 func step_strolls() -> void:
@@ -51,12 +53,42 @@ func step_strolls() -> void:
 					worst[key] = worst.get(key, [])
 					worst[key].append("%s@%d,%d" % [Gait.dir_of(way) if way.x == 0.0 or way.y == 0.0 else "%s%s" % ["u" if way.y < 0 else "d", "l" if way.x < 0 else "r"], hero.position.x, hero.position.y])
 	hero.scripted_dir = Vector2.ZERO
+	var narrow := 0
+	for cell: Vector2i in lanes:
+		var gap := _gap(cell)
+		if gap != "":
+			narrow += 1
+			print("GAP %s: %s" % [cell, gap])
 	hero.position = was
 	var names: Array = worst.keys()
 	names.sort_custom(func(a: String, b: String) -> bool: return worst[a].size() > worst[b].size())
 	for who: String in names:
 		print("STROLL %4d %s: %s" % [worst[who].size(), who, " ".join(worst[who].slice(0, 4))])
-	report.note("strolls", "%d beside %d small %d taken %d beasts %d wall %d cells %d" % [tried, stops["beside"], stops["small"], stops["taken"], stops["beast"], stops["wall"], lanes.size()])
+	report.note("strolls", "%d beside %d small %d taken %d beasts %d wall %d cells %d gaps %d" % [tried, stops["beside"], stops["small"], stops["taken"], stops["beast"], stops["wall"], lanes.size(), narrow])
+
+
+## The way through `cell` where less than ROOM is left between what stands
+## either side of it, one of them small: how wide, and between what, "" for none.
+func _gap(cell: Vector2i) -> String:
+	var hero := world.player
+	hero.position = MapView.center(cell)
+	if hero.test_move(hero.global_transform, Vector2.ZERO):
+		return ""
+	for across: Vector2 in [Vector2.RIGHT, Vector2.DOWN]:
+		var along := Vector2(across.y, across.x) * ON
+		if hero.test_move(hero.global_transform, along) or hero.test_move(hero.global_transform, -along):
+			continue
+		var wide := Player.BODY.dot(across)
+		var sides: Array[String] = []
+		for side: float in [-1.0, 1.0]:
+			var hit := hero.move_and_collide(across * side * ROOM, true)
+			if hit == null:
+				break
+			wide += hit.get_travel().length()
+			sides.append("%s %s" % [_name(hit.get_collider(), Packs.cell_of(hit.get_position() - hit.get_normal() * 2.0)), Packs.cell_of(hit.get_position() - hit.get_normal() * 2.0)])
+		if sides.size() == 2 and wide < ROOM and not sides.all(func(who: String) -> bool: return who.begins_with("tile")):
+			return "%d px %s between %s and %s" % [roundi(wide), "wide" if across == Vector2.RIGHT else "high", sides[0], sides[1]]
+	return ""
 
 
 ## Whether the hero, `way` held from where they stand, is stopped dead.

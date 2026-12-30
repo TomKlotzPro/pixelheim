@@ -18,4 +18,4 @@ paced | with cpu: cpu='s median frame in rounds of a fixed piece of work timed b
 rooms | with rooms: what the rooms are drawn from (paid or none), how many of them have walls and a floor, and those with a stair down: paid walled 9/9 stairs keep,observatory (PIX-318)
 saves | with seamless: the saves crossing lines made (once for crossing back and forth, PIX-269)
 soundtrack | with music: the soundtrack chosen (Options: Soundtrack) and the file playing for the track: orchestral orch_town.ogg
-strolls | with strolls: how many walks were held, and how many were stopped dead: with open ground beside them, by something small, by a wall; and the cells they set off from
+strolls | with strolls: how many walks were held, and how many were stopped dead: with open ground beside them, by something small, by what E takes, by a beast, by a wall; the cells they set off from, and how many of them are a way less than a cell and a half wide between two things

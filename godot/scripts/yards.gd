@@ -81,9 +81,9 @@ const PIECES := [
 	{"grows": "bush_2", "wall": true, "cell": Vector2i(34, 5), "by": ODO, "age": 1},
 	{"art": "chopping_block", "cell": Vector2i(62, 5), "by": UPPER, "age": 1},
 	{"art": "barrel", "cell": Vector2i(28, 18), "by": VEX, "age": 1},
-	{"art": "barrel_open", "cell": Vector2i(63, 18), "by": FORGE, "age": 1},
+	{"art": "barrel_open", "cell": Vector2i(62, 18), "by": FORGE, "age": 1},
 	{"art": "chopping_block", "cell": Vector2i(3, 23), "by": LANE_WEST, "age": 1},
-	{"art": "barrel_apples", "cell": Vector2i(21, 25), "by": LANE_EAST, "age": 1},
+	{"art": "barrel_apples", "cell": Vector2i(20, 25), "by": LANE_EAST, "age": 1},
 	# The square's old oak: Fafnyr had its leaves, and they came back.
 	{"grows": "dead_3", "wide": 2, "cell": Vector2i(29, 25), "age": 0, "until": 0},
 	{"art": "charred_heap", "cell": Vector2i(28, 21), "age": 0, "until": 0},

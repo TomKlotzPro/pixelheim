@@ -187,6 +187,40 @@ func test_a_line_of_things_is_a_wall_and_its_end_a_corner() -> void:
 	assert_ne(await _step_under(PERSON + Vector2i(3, 0), 5), Vector2.ZERO, "round its end")
 
 
+## PIX-568: wherever a blow or a walk leaves the hero, pixel by pixel, on a floor
+## of passages a cell wide: stopped by a wall's corner with open floor half their
+## feet or less to a side, they step across to it and the cell ahead is clear.
+func test_by_a_wall_s_corner_they_walk_on_every_way_that_is_open() -> void:
+	var cave := ["#######", "#__#__#", "#_____#", "##_#_##", "#_____#", "#__#__#", "#######"]
+	var walls: Array[Rect2] = []
+	for y in cave.size():
+		for x in String(cave[y]).length():
+			if cave[y][x] == "#":
+				walls.append(Rect2(Vector2(x, y) * MapView.TILE, Vector2.ONE * MapView.TILE))
+				_solid(walls[-1])
+	await wait_physics_frames(2)
+	var caught := 0
+	for y in range(16, 96, 2):
+		for x in range(16, 96):
+			for at: Vector2 in [Vector2(x, y + 0.5), Vector2(y + 0.5, x)]:
+				_hero.position = at
+				var stood := _hero.global_transform
+				var feet := Rect2(at + Player.BODY_AT - Player.BODY / 2.0, Player.BODY)
+				if walls.any(func(wall: Rect2) -> bool: return wall.intersects(feet)):
+					continue
+				for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+					var side := Vector2(absf(way.y), absf(way.x))
+					var half := int(Player.BODY.dot(side) / 2.0)
+					if not _hero.test_move(stood, way) or not range(-half, half + 1).any(func(by: int) -> bool: return not _hero.test_move(stood, side * by) and not _hero.test_move(stood.translated(side * by), way)):
+						continue
+					caught += 1
+					var legs := _hero.moves._aside(way)
+					if legs.is_empty() or _hero.test_move(stood, legs[0]) or _hero.test_move(stood.translated(legs[0]), way * 8.0):
+						fail_test("%s %s: stuck on a corner beside open floor (%s)" % [at, way, legs])
+						return
+	assert_gt(caught, 100, "and corners did catch feet on this floor")
+
+
 ## In the corner a wall and a thing make, a hero held aslant steps back off the
 ## wall and on past the thing.
 func test_a_corner_walked_into_aslant_is_stepped_out_of() -> void:
