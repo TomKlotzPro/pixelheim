@@ -210,7 +210,7 @@ func test_brin_answers_the_lighthouse() -> void:
 		var met := Npcs.beat_met.bind(progression, settlement, post)
 		return Npcs.on_map("saltmere", 1, [], null, true, false, met).filter(func(npc: Dictionary) -> bool: return npc["id"] == "saltmere_brin")[0]["lines"]
 	var own: Array = Npcs.by_id("saltmere_brin", [])["lines"]
-	var said: Array = Npcs.by_id("saltmere_brin", [])["linesWhen"]
+	var said: Array = Npcs.by_id("saltmere_brin", [])["linesWhen"].filter(func(entry: Dictionary) -> bool: return entry["when"]["kind"] == "hub")
 	assert_eq(brin.call(), own, "the lighthouse dark: what he always said")
 	Routes.tally(post, "saltmere", "bram", int(Hubs.marks()[0]))
 	assert_eq(brin.call(), said[1]["lines"], "mended: only a tower")
@@ -237,6 +237,8 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]), "%s: a waystation" % npc["id"])
 				"seen":
 					assert_has([Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, or Bram home from his chapter" % npc["id"])
+				"joined", "kept", "owed":
+					assert_eq(Realm.place(String(when["placeId"])).get("mapId", ""), npc["mapId"], "%s: their own place, the crown's" % npc["id"])
 				"chosen":
 					pass
 				_:
