@@ -173,7 +173,7 @@ const MARKET := [
 	{"art": "stall_empty", "cell": Vector2i(50, 23), "age": 1, "until": 1},
 	{"art": "stall_bread", "cell": Vector2i(50, 23), "age": 2},
 	{"art": "stall_cloth", "cell": Vector2i(50, 26), "age": 3},
-	# Before their feet who sells the bread (Crowd).
+	# At the foot of the bread stall.
 	{"art": "basket", "cell": Vector2i(49, 24), "paved": true, "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
 	# 54,28 hid its end).
