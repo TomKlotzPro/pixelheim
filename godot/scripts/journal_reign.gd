@@ -25,8 +25,8 @@ static func entries(settlement: SettlementState, seen: Array[String]) -> Array[D
 		out.append({"stamp": "court", "day": int(realm.get("court", -1)), "name": Text.t("The first answer at court"), "line": Court.answers()[ruled[0]]["option"]["label"]})
 	for entry: Dictionary in Realm.camps():
 		if Realm.is_free(entry["id"], settlement):
-			var led := Text.t("Led by %s") if entry["alone"] else Text.t("Led by you and %s")
-			out.append({"stamp": "camp", "day": int(realm["freed"][entry["id"]]), "name": Text.t("Free: %s") % Text.mid(entry["land"]), "line": led % Guard.one(entry["lead"])["name"]})
+			var front := Text.t("At the front: %s") if entry["alone"] else Text.t("At the front: you and %s")
+			out.append({"stamp": "camp", "day": int(realm["freed"][entry["id"]]), "name": Text.t("Free: %s") % Text.mid(entry["land"]), "line": front % Text.mid(Guard.one(entry["lead"])["name"])})
 	for entry: Dictionary in Realm.joined(settlement):
 		var owed := Realm.owed(entry["id"], settlement)
 		out.append({
