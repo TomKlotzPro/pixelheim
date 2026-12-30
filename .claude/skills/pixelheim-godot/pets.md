@@ -1,0 +1,20 @@
+# The hero's animals
+
+One walks beside the hero, learns from their fights and changes form every five levels; the others wait at home and learn half as fast. None ever dies: it lies down, and gets up after the fight. They are a find, never a duty: no arrow, no mark on the map, the journal only once something is found.
+
+| What | Its data | How it hangs together |
+|---|---|---|
+| Whose they are, their age, what they know (`Pets`) | `pets.json`, the save's `settlement.pets` | pure rules; a kind comes with the village's `tier`, its coat is chosen when it is little and kept for life |
+| The animal in the world (`Pet`, extends `Companion`) | `fights` in `pets.json`: health and blow as shares of the hero's, a figure for all or one an age | kept by `Pet.keep`. Ask who walks with the hero by `world.friends()`, never by `world.companion` alone |
+| Its tricks, one an age | `tricks` in `pets.json`; asked by `Pets.knows` | each is played where it bites: in `scripts/pet.gd`, `PlayerHealth` (`steps_in`), `Upkeep` (`nine_lives`), `Foes` (`sent_for`) |
+| Its growth (`GrowthScreen`) | `ages` in `pets.json` | played out of a fight only, over a village's or a wild's ground |
+| Its pictures | `tools/hand/pet_dog.py`, `pet_cat.py`: `CELLS`, `COATS`, `STRIDES`, `draw` | `pets.py dog` packs a kind, a sheet an age and a coat, read by `Pets.sheet`; `pets.py _` writes the measures alone. No stride under 4.75, or its feet slide at the hero's pace |
+| Hortense's shop (`PetsScreen`) | the work `pet_shop` in `town.json`, her words in `story.json` | a work with a `house` raises one: its picture by its door in `HouseArt.STANDS`, its yard's pieces in `Yards` `by` that door. `houses_pets.py` packs both, `tools/ledgers/pets.py` paints her page |
+| How one finds her (`Tracks`) | `hortense` in `story.json` | prints in the morning, a sausage, a cart on the Reach; an `npcs.json` row may have an `until` beside its `when` |
+| The dragon's egg (`Brood`, `EggScene`, `Hatching`) | `egg` in `town.json` | laid at the crowning, by the castle's hearth, hatched after three nights slept there. A sprite added later under a scene's own node needs `Relief.dress`, or a lamp turns it near black |
+
+A new kind: its row in `pets.json`, its `pet_<kind>.py`, five tricks and the code for those nobody knew, her words for it (`each` in `story.json`), the French of all that. `test_pets.gd` holds the row to its shape.
+
+Balance: `alone fight hurt kill --foe <id> --role <role> --level <n> --pet kind:age:coat` prints `pethelped=`: a fifth of the fight or so, a third at the most, and a hero who only stands there still falls to a great foe.
+
+Harness: `--pet kind:age:coat[:name]` (several, the last beside the hero), `petgrows`, `petstroke`, `petdown`, `--egg <nights>`, `brought`. Report fields: `pet`, `pethelped`, `tracks`, `egg`.
