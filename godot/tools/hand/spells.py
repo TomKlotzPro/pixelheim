@@ -1,5 +1,5 @@
-"""What a skill, a weapon and a landed blow play on whoever they reach, by our own hand: strips of frames, packed in
-assets/world/spells.png and spells.json. Needs numpy and Pillow.
+"""What a skill, a weapon and a landed blow play on whoever they reach, by our own hand: strips of frames, packed a sheet a
+family in assets/world/spells/, with assets/world/spells.json. Needs numpy and Pillow.
 
 A family is a script beside this one, spells_<family>.py, with SPELLS: a name, and what it is:
 
@@ -15,17 +15,17 @@ A family is a script beside this one, spells_<family>.py, with SPELLS: a name, a
   quarters too, for one that goes up or down.
 - strikes: the frame its blow lands on, for what takes its time (0 if it says nothing).
 - rests: for what is planted and stays: the frame it goes round from, once those before it have played (it comes up).
-- dull: no light of its own (bone, iron): dimmer by night; all others are as bright at night as they are drawn.
+- shaded: for what is no light, how far it goes to the hour's own colour by night (.25 bone and iron, .5 snow and great ice);
+  all others are as bright at night as they are drawn.
 - from: for what falls from the sky, where it comes from, px from where it lands, for a blow that goes right.
 - shade: for what is laid on the ground (a look's `ground`) and only darkens it.
 - sheer: how solid it is (1 if it says nothing), for what stays so long that those behind it must be seen through it.
-- grown: for what stands where it was cast: its first frames, which it comes up in; then it goes round on the others.
 - flash: it lights the whole place for an instant (a bolt from the sky): dimmed for a player who turned flashes off.
 - glow: the frames are added onto the world as light (a dark pixel adds nothing: no outline); else they are laid as they are.
 
     python spells.py proof OUT.png spells_fire [name...]    # every frame x4 on grass, on night and on snow
     python spells.py film OUT.gif spells_fire fireball      # it moving, x6, day and night side by side
-    python spells.py pack
+    python spells.py pack [spells_fire...]                  # every sheet again, or those named
 """
 import glob
 import importlib
@@ -38,7 +38,7 @@ from kit import Cel, WORLD, big, save
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIG = (96, 144)
-WIDE = 2048  # of the sheet: some phones' browsers take no picture over 4096 either way
+WIDE = 2048  # of a sheet: some phones' browsers take no picture over 4096 either way
 GROUNDS = {'grass': (98, 163, 74), 'night': (30, 44, 74), 'snow': (222, 232, 240)}
 
 
@@ -100,25 +100,32 @@ def film(path, family, name):
     shots[0].save(path, save_all=True, append_images=shots[1:], duration=round(1000 / spell['fps']), loop=0)
 
 
-def pack():
-    placed, told, x, y, row = [], {}, 0, 0, 0
-    everything = {n: s for f in families() for n, s in f.SPELLS.items()}
-    for name, spell in sorted(everything.items(), key=lambda one: (-one[1]['frames'][0].h, one[0])):
-        first = checked(name, spell)
-        wide = first.w * len(spell['frames'])
-        if x and x + wide > WIDE:
-            x, y, row = 0, y + row, 0
-        placed += [(cel, x + i * first.w, y) for i, cel in enumerate(spell['frames'])]
-        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from', 'shade', 'rests', 'dull', 'shaded', 'sheer', 'grown', 'flash') if k in spell}}
-        x, row = x + wide, max(row, first.h)
-    whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
-    for cel, px, py in placed:
-        whole.put(cel, px, py)
-    save(whole, os.path.join(WORLD, 'spells'))
-    with open(os.path.join(WORLD, 'spells.json'), 'w', encoding='utf-8') as out:
+def pack(names=None):
+    """Each family on a sheet of its own, spells/<family>.png, so that the game loads only those it plays; spells.json says
+    where each strip is. All of them, or only those named."""
+    path = os.path.join(WORLD, 'spells.json')
+    told = json.load(open(path, encoding='utf-8')) if names else {}
+    for family in families(names):
+        on = family.__name__.split('_', 1)[1]
+        told = {n: t for n, t in told.items() if t['on'] != on}
+        placed, x, y, row = [], 0, 0, 0
+        for name, spell in sorted(family.SPELLS.items(), key=lambda one: (-one[1]['frames'][0].h, one[0])):
+            assert name not in told, '%s: drawn in %s and in %s' % (name, on, told.get(name, {}).get('on'))
+            first = checked(name, spell)
+            wide = first.w * len(spell['frames'])
+            if x and x + wide > WIDE:
+                x, y, row = 0, y + row, 0
+            placed += [(cel, x + i * first.w, y) for i, cel in enumerate(spell['frames'])]
+            told[name] = {'on': on, 'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from', 'shade', 'rests', 'shaded', 'sheer', 'flash') if k in spell}}
+            x, row = x + wide, max(row, first.h)
+        whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
+        for cel, px, py in placed:
+            whole.put(cel, px, py)
+        save(whole, os.path.join(WORLD, 'spells', on))
+        print('%-8s %3d strips, %d x %d' % (on, len(family.SPELLS), whole.w, whole.h))
+    with open(path, 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(told[n])) for n in sorted(told)) + '\n}\n')
-    print(len(told), 'spells,', whole.w, 'x', whole.h)
 
 
 if __name__ == '__main__':
-    {'proof': lambda: proof(sys.argv[2], sys.argv[3], sys.argv[4:]), 'film': lambda: film(*sys.argv[2:5]), 'pack': pack}[sys.argv[1]]()
+    {'proof': lambda: proof(sys.argv[2], sys.argv[3], sys.argv[4:]), 'film': lambda: film(*sys.argv[2:5]), 'pack': lambda: pack(sys.argv[2:])}[sys.argv[1]]()

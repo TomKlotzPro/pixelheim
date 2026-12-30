@@ -503,5 +503,5 @@ SPELLS = {
     'regrowth': strip(60, 68, 12, regrowth, fps=14, glow=False, at=[30, 43], ground=11),
     'regrowing': strip(44, 54, 12, regrowing, fps=10, loop=True, glow=False, at=[22, 35], ground=11),
     'blossoms': strip(84, 74, 12, blossoms, fps=13, glow=False, at=[42, 47], ground=11),
-    'world_tree': strip(96, 144, 14, world_tree, fps=8, loop=True, glow=False, at=[48, 128], sheer=.9, grown=6),
+    'world_tree': strip(96, 144, 14, world_tree, fps=8, loop=True, glow=False, at=[48, 128], sheer=.9, rests=6),
 }

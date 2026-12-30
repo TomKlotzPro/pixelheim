@@ -304,37 +304,10 @@ def heart_arrow():
     return flying(ARROW, dyed(i=('gilt', 4), j=('gilt', 2), f=('red', 3), g=('red', 2)), [(7.5, 16, 12, [('red', 1), ('red', 2), ('red', 3)]), (3, 11, 9, [('red', 2), ('red', 3)]), (12, 13, 9, [('red', 2), ('red', 3)])])
 
 
-def dark_arrow():
-    """A black arrow, its smoke curling off it."""
-    dark = [('umbra', 1), ('umbra', 2), ('umbra', 3)]
-    return flying(ARROW, dyed(i=('umbra', 4), j=('umbra', 3), w=('umbra', 0), s=('gloom', 0), f=('umbra', 3), g=('umbra', 2)), [(2.5, 15, 10, dark), (12.5, 16, 10, dark), (7.5, 20, 7, dark)], glows=('umbra', 1))
-
-
 def twin_arrows():
     """Two of them, wing to wing."""
     pair = [a + '..' + a for a in ARROW]
     return flying(pair, WOOD, [(6, 21, 7, WIND), (17, 21, 7, WIND), (11.5, 9, 14, WIND)], w=24)
-
-
-def age_arrow():
-    """An arrow as old as the wood: made of light, and the ghosts of every time it was loosed behind it."""
-    frames = []
-    leaf = [('moss', 2), ('fel', 1), ('jelly', 4), ('jelly', 5), ('hoar', 5)]
-    for i in range(4):
-        t, cel = i / 4, Cel(24, 48)
-        for k in (2, 1):
-            one = Cel(24, 48)
-            one.map(9, 3 + 9 * k + i % 2, ARROW, {c: C(*leaf[2 - k]) for c in 'kijwsfg'})
-            edge = one.a & ~(move(one.a, 1, 0) & move(one.a, -1, 0) & move(one.a, 0, 1) & move(one.a, 0, -1))
-            cel.c = np.where(edge, one.c, cel.c)
-        for x, lag in ((4, 0), (19, .5)):
-            bands(cel, deep(cel, curve((x, 12 + 3 * t), (x + wave(t, lag, 2), 24), (x + (3 if x < 12 else -3), 42)), [1.6, 2, .6]), leaf[1:4], (0, .7, 1.3))
-        one = Cel(24, 48)
-        one.map(9, 2, ARROW, {'k': C(*leaf[1]), 'i': C(*leaf[4]), 'j': C(*leaf[3]), 'w': C(*leaf[4]), 's': C(*leaf[3]), 'f': C(*leaf[3]), 'g': C(*leaf[2])})
-        cel.fill(grow(one.a), *leaf[0])
-        cel.put(one, 0, 0)
-        frames.append(cel)
-    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [12, 8]}
 
 
 def pierced(lit):
@@ -414,5 +387,5 @@ def lance_burst():
     return {'frames': frames, 'fps': 18, 'glow': False, 'at': [36, 32]}
 
 
-SPELLS = {f.__name__: f() for f in (ignite, inferno, supernova, noon, dawn, frost_nova, lash, roar, shaken, barbed_arrow, steel_arrow, heart_arrow, dark_arrow, twin_arrows, age_arrow,
+SPELLS = {f.__name__: f() for f in (ignite, inferno, supernova, noon, dawn, frost_nova, lash, roar, shaken, barbed_arrow, steel_arrow, heart_arrow, twin_arrows,
                                     pierced_steel, pierced_heart, pierced_ages, lance, lance_burst)}

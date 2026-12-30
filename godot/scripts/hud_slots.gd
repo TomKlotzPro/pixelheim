@@ -197,6 +197,8 @@ func update_slots() -> void:
 	if known != _known:
 		_known = known
 		_docked = Skills.docked(hero).slice(0, slots.size())
+		for skill: Dictionary in _docked:
+			ItemIcons.warm(skill.get("name", ""))
 	var skills := _docked
 	_sweep(skills)
 	_show_pockets()

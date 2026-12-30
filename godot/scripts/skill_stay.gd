@@ -3,15 +3,15 @@ extends Node2D
 ## areas: combat
 ## What is seen of a skill for as long as what it left runs
 ## (PlayerLasting.share_left): the ground a field strikes, ringed in the
-## skill's light under everyone's feet, or paved (its look's "floor"), a strip
+## skill's light under everyone's feet and paved (its look's "floor"), a strip
 ## going round the hero (its "stays") and one planted where it was cast (its
 ## "stands"). It fades as they end.
 
 const COMES := 0.2
 const GOES := 0.35
-## The ring's edge, and the ground within it.
+## The ring's edge; the ground within it is lit as much as its look says
+## ("within").
 const EDGE := 0.7
-const WITHIN := 0.13
 ## What is laid on the ground lets a little of it through.
 const FLOOR_ALPHA := 0.8
 
@@ -39,24 +39,24 @@ static func begin(skill: Dictionary, hero: Player, centre: Vector2, wide: float)
 	shown.global_position = centre.round()
 	if wide > 0.0:
 		var ring := Sprite2D.new()
-		ring.texture = _ring(roundi(wide))
+		ring.texture = _ring(roundi(wide), float(look["within"]))
 		ring.position.y = FigureArt.GROUND
 		ring.modulate = Color(String(look["light"])) if look["light"] != "" else UiStyle.GOLD
 		Lights.unshade(ring)
 		shown.add_child(ring)
-		if look["floor"] != "" and not GameState.settings.reduce_motion:
-			var laid := SkillFx.looping(look["floor"], null)
-			laid.modulate.a = FLOOR_ALPHA
-			shown.add_child(laid)
-	if look["stays"] != "" and not GameState.settings.reduce_motion:
+	if GameState.settings.reduce_motion:
+		return shown
+	if wide > 0.0 and look["floor"] != "":
+		var laid := SkillFx.looping(look["floor"], null)
+		laid.modulate.a = FLOOR_ALPHA
+		shown.add_child(laid)
+	if look["stays"] != "":
 		var round_them := SkillFx.looping(look["stays"], hero)
 		round_them.z_as_relative = false
 		round_them.z_index = SkillFx.Z
 		shown.add_child(round_them)
-	if look["stands"] != "" and not GameState.settings.reduce_motion:
+	if look["stands"] != "":
 		shown._stands = SkillFx.looping(look["stands"], null)
-		var grown := int(ItemIcons.spell(look["stands"]).get("grown", 0))
-		shown._stands.animation_looped.connect(func() -> void: shown._stands.frame = grown)
 		hero.world.actors.add_child(shown._stands)
 		# Behind whoever stands on that very spot: the hero, more often than not.
 		shown._stands.global_position = centre.round() + Vector2.UP
@@ -77,9 +77,10 @@ func _process(delta: float) -> void:
 
 
 ## A ring `wide` px round on whole pixels, white to be coloured: its edge in
-## short strokes, the ground within barely lit. One a width.
-static func _ring(wide: int) -> ImageTexture:
-	if not _rings.has(wide):
+## short strokes, the ground `within` barely lit, or darkened. One a width.
+static func _ring(wide: int, within: float) -> ImageTexture:
+	var key := [wide, within]
+	if not _rings.has(key):
 		var art := Image.create_empty(wide * 2 + 1, wide * 2 + 1, false, Image.FORMAT_RGBA8)
 		for y in art.get_height():
 			for x in art.get_width():
@@ -88,6 +89,6 @@ static func _ring(wide: int) -> ImageTexture:
 				if far > wide:
 					continue
 				var stroke := fposmod(off.angle() * wide / 11.0, 1.0) < 0.62
-				art.set_pixel(x, y, Color(1, 1, 1, EDGE if far > wide - 1.0 and stroke else WITHIN))
-		_rings[wide] = ImageTexture.create_from_image(art)
-	return _rings[wide]
+				art.set_pixel(x, y, Color(1, 1, 1, EDGE if far > wide - 1.0 and stroke else within))
+		_rings[key] = ImageTexture.create_from_image(art)
+	return _rings[key]

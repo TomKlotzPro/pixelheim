@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5s4dda6nfkil"
-path="res://.godot/imported/spells.png-61818017af19b7ea89de4639bd6142d0.ctex"
+uid="uid://d0ijf17f8ej64"
+path="res://.godot/imported/bones.png-4bcb93fd0654a451ab1e10892d7040bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/spells.png"
-dest_files=["res://.godot/imported/spells.png-61818017af19b7ea89de4639bd6142d0.ctex"]
+source_file="res://assets/world/spells/bones.png"
+dest_files=["res://.godot/imported/bones.png-4bcb93fd0654a451ab1e10892d7040bc.ctex"]
 
 [params]
 

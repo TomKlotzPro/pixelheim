@@ -100,7 +100,7 @@ def spear_pinned():
                 x, y = 28 + go * math.cos(b), ground - 3 + go * .8 * math.sin(b)
                 air.line(x, y, x + (5 - i) * math.cos(b), y + (5 - i) * .8 * math.sin(b), C('ice', 5 if i < 2 else 4))
         frames.append(over(air, cel))
-    return {'frames': frames, 'fps': 16, 'glow': False, 'shaded': True, 'at': [24, 36], 'ground': 14, 'way': 'side'}
+    return {'frames': frames, 'fps': 16, 'glow': False, 'shaded': .5, 'at': [24, 36], 'ground': 14, 'way': 'side'}
 
 
 def gripped(w, h, ground, seeds, patches, steps):
@@ -117,7 +117,7 @@ def gripped(w, h, ground, seeds, patches, steps):
             glint(cel, w * .2 + steps * i, 4)
         cel.outline(LINE)
         frames.append(over(low, cel))
-    return {'frames': frames, 'fps': 9, 'loop': True, 'glow': False, 'shaded': True, 'at': [w // 2, ground - 6], 'ground': 6}
+    return {'frames': frames, 'fps': 9, 'loop': True, 'glow': False, 'shaded': .5, 'at': [w // 2, ground - 6], 'ground': 6}
 
 
 def rime():
@@ -167,7 +167,7 @@ def ice_crown():
                 bit(air, x + go * math.cos(a), y - 12 + go * .62 * math.sin(a), 2, C('ice', 5 if i == 2 else 4))
         cel.outline(LINE)
         frames.append(over(low, cel, air))
-    return {'frames': frames, 'fps': 13, 'glow': False, 'shaded': True, 'at': [48, 56], 'ground': 14, 'strikes': 2}
+    return {'frames': frames, 'fps': 13, 'glow': False, 'shaded': .5, 'at': [48, 56], 'ground': 14, 'strikes': 2}
 
 
 def zero_hush():
@@ -219,7 +219,7 @@ def rime_wall():
             u = (t + k / 3) % 1
             puff(low, 23 + dx * (.8 + .3 * u), 39 - 2 * u, r * (1 - .4 * u), 'ice', (3, 4, 5), max(0, u - .4))
         frames.append(over(low, cel))
-    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'shaded': True, 'at': [23, 26], 'ground': 13}
+    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'shaded': .5, 'at': [23, 26], 'ground': 13}
 
 
 def rime_wall_out():
@@ -236,7 +236,7 @@ def rime_wall_out():
             cel = shatter(cel, seeds, lambda k: ((seeds[k][0] - 23) * .3 * p, 20 * p * p), 7 - 5.4 * p, 41, LINE)
         cel.outline(LINE)
         frames.append(cel)
-    return {'frames': frames, 'fps': 12, 'glow': False, 'shaded': True, 'at': [23, 26], 'ground': 13}
+    return {'frames': frames, 'fps': 12, 'glow': False, 'shaded': .5, 'at': [23, 26], 'ground': 13}
 
 
 def pane(cel, x, foot, wide, tall, lean, clear):
@@ -289,7 +289,7 @@ def ice_tomb():
             for x0, y0, long in ((19, 40, 8), (22, 42, 12), (29, 34, 6)):
                 cel.line(x0, y0, x0 + round(long * .4), y0 - long, C('ice', 5))
         frames.append(cel)
-    return {'frames': frames, 'fps': 11, 'glow': False, 'shaded': True, 'at': [24, 45], 'ground': 14, 'strikes': 1}
+    return {'frames': frames, 'fps': 11, 'glow': False, 'shaded': .5, 'at': [24, 45], 'ground': 14, 'strikes': 1}
 
 
 def rime_sheet():
@@ -313,7 +313,7 @@ def rime_sheet():
                     p = (x + math.cos(a) * far, y + .5 * math.sin(a) * far)
                     bands(cel, deep(cel, curve(p, (p[0] + math.cos(b) * long, p[1] + .5 * math.sin(b) * long)), np.array([1.3, .6]) * thin), RIME[1:] if i < 6 else RIME[:2], (0, .8))
         frames.append(clean(cel))
-    return {'frames': frames, 'fps': 6, 'glow': False, 'shaded': True, 'at': [48, 24]}
+    return {'frames': frames, 'fps': 6, 'glow': False, 'shaded': .5, 'at': [48, 24]}
 
 
 SLABS = [  # corners of broken snowpack, clockwise from its upper left: hard on top, blue where it broke
@@ -366,7 +366,7 @@ def avalanche():
             puff(foam, 28 + dx * (1 + .12 * u), ground - 1 - 5 * u, r * (1.05 - .35 * u), 'ice', (3, 5, 5), max(0, u - .55) * 1.6, k)
         cel.outline(LINE)
         frames.append(over(air, cel, foam))
-    return {'frames': frames, 'fps': 14, 'loop': True, 'glow': False, 'shaded': True, 'at': [28, 44], 'ground': 14}
+    return {'frames': frames, 'fps': 14, 'loop': True, 'glow': False, 'shaded': .5, 'at': [28, 44], 'ground': 14}
 
 
 def avalanche_out():
@@ -387,7 +387,7 @@ def avalanche_out():
                 puff(air, 28 + dx * (1 + .2 * p), ground - high * (1 + .3 * p), r * (1.05 - .4 * p), 'ice', (3, 5, 5), max(0, p - .3) * 1.35, k)
         cel.outline(LINE)
         frames.append(over(cel, air))
-    return {'frames': frames, 'fps': 12, 'glow': False, 'shaded': True, 'at': [28, 44], 'ground': 14}
+    return {'frames': frames, 'fps': 12, 'glow': False, 'shaded': .5, 'at': [28, 44], 'ground': 14}
 
 
 def blizzard():
@@ -454,7 +454,7 @@ def hail_land():
                 b = math.radians(a)
                 bit(air, 14 + 15 * ease(u) * math.cos(b), ground - 3 + 15 * ease(u) * math.sin(b) + 9 * u * u, 2 if u < .6 else 1, C('ice', 5 if u < .5 else 4))
         frames.append(over(cel, air))
-    return {'frames': frames, 'fps': 16, 'glow': False, 'shaded': True, 'at': [14, 18], 'ground': 8}
+    return {'frames': frames, 'fps': 16, 'glow': False, 'shaded': .5, 'at': [14, 18], 'ground': 8}
 
 
 def ice_armour():

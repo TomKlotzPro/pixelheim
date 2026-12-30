@@ -87,20 +87,41 @@ static func _look() -> Dictionary:
 ## What a skill plays (SkillFx), by the name the player reads: its theme's
 ## strips, its own over them, each a strip's name or "" - "fly" (a bolt from
 ## the hero to the foe), "fall" (what comes down on them from the sky, "many"
-## of it, the others landing round them with their "land"), "wave" (what rolls
-## out over the ground, and its end, "land"), "round" (what opens round the
-## hero as they cast), "above" (what stands once over the first foe, for all of
-## those round them), "hit" (what lands on the foe), "field" (what comes up on
-## the ground of one that goes on striking there), "self" (what rises round
-## the hero for a heal, a ward or a boon, or as a passive lifts them up again), and for as long as what it leaves
-## runs (SkillStay) "stays" (what goes on round them) and "stands" (what is
-## planted where it was cast) - and "light", the colour the ground is lit where they
-## land (a hex code, or ""), "shake", how hard it shakes.
+## of it, the others landing round them with their "land", and "over": so many
+## more over all its ground), "wave" (what rolls out over the ground, and its
+## end, "land"; several with commas; "lead" flies at its head), "arc" (what is
+## laid from the hero to the foe and on to the next, for a chain: SkillArc),
+## "ground" (laid under everyone, "turns" of it by quarter turns), "round" (what
+## opens round the hero as they cast), "above" (what stands once over the first
+## foe, for all of those round them), "hit" (what lands on the foe), "field"
+## (what comes up on the ground of one that goes on striking there, or all over
+## what a great storm reaches, once), "mark" (what it leaves on the ground for a
+## while), "self" (what rises round the hero for a heal, a ward or a boon) - and
+## for as long as what it leaves runs (SkillStay) "stays" (what goes on round
+## them), "stands" (what is planted where it was cast) and "floor" (what its
+## ground is paved with). "light" is the colour the ground is lit where they land
+## (a hex code, or ""), "within" how much of it a field's ground takes, "shake"
+## how hard it shakes, "hush" how long the music holds its breath, in seconds.
+## Of a passive: "self" as it lifts the hero up again, "fly" and "hit" as what
+## ails a foe leaps from it as it falls.
 static func skill_look(skill_name: String) -> Dictionary:
-	var look := {"fly": "", "fall": "", "many": 1, "land": "", "wave": "", "round": "", "above": "", "hit": "", "field": "", "self": "", "stays": "", "stands": "", "light": "", "shake": 0.0}
+	var look := {
+		"fly": "", "fall": "", "many": 1, "over": 0, "land": "", "wave": "", "lead": "", "arc": "", "ground": "", "turns": 1, "round": "", "above": "", "hit": "", "field": "", "mark": "",
+		"self": "", "stays": "", "stands": "", "floor": "", "light": "", "within": 0.13, "shake": 0.0, "hush": 0.0,
+	}
 	look.merge(_look()["themes"].get(skill_theme(skill_name), {}), true)
 	look.merge(_look()["skills"].get(english_skill(skill_name), {}), true)
 	return look
+
+
+## Reads the sheets a skill plays from before it is cast: a first cast never waits
+## for them (HudSlots, as a skill comes onto a key).
+static func warm(skill_name: String) -> void:
+	for part: Variant in skill_look(skill_name).values():
+		if part is String:
+			for strip: String in part.split(",", false):
+				if not spell(strip).is_empty():
+					_sheet(spell(strip)["on"])
 
 
 ## A skill's theme ("Fire", "Light", "Melee"...), by the name the player
@@ -146,13 +167,18 @@ static func _translated_skills() -> Dictionary:
 	return _skill_names
 
 
-## What spells.json says of a fight's strip: its place on the sheet, its
-## pace, the point of its frame that stands on a fighter, whether it is light
+## What spells.json says of a fight's strip: its family's sheet, its place
+## there, its pace, the point of its frame that stands on a fighter, whether it is light
 ## ({} for one nobody drew).
 static func spell(name: String) -> Dictionary:
 	if _spells.is_empty():
 		_spells = JSON.parse_string(FileAccess.get_file_as_string(SPELLS + ".json"))
 	return _spells.get(name, {})
+
+
+## A family's sheet, kept once read.
+static func _sheet(family: String) -> Texture2D:
+	return _cache.get_or_add("sheet:" + family, load("%s/%s.png" % [SPELLS, family]))
 
 
 ## What plays over a fight, by name (a fireball, a blow, smoke), as frames
@@ -167,7 +193,7 @@ static func effect(name: String, loop := true) -> SpriteFrames:
 	frames.set_animation_loop("default", loop)
 	var at: Array = said["cell"]
 	for i in int(said["frames"]):
-		frames.add_frame("default", Ink.part(load(SPELLS + ".png"), Rect2(at[0] + i * at[2], at[1], at[2], at[3])))
+		frames.add_frame("default", Ink.part(_sheet(said["on"]), Rect2(at[0] + i * at[2], at[1], at[2], at[3])))
 	_cache[key] = frames
 	return frames
 
