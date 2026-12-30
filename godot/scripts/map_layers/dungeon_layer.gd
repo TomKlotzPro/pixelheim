@@ -247,15 +247,21 @@ static func _light_lamps(view: MapView, root: Node2D) -> void:
 	var art := DungeonArt.family(look)
 	var flame: Array = WorldArt.about(art, "lamp")["flame"]
 	var still: bool = GameState.settings.reduce_motion
+	var burns := Depths.lamps(view.data.id)
+	var tone := lamp_tone(view.data.id)
 	var flames := PackedVector2Array()
 	for cell in view.wall_torches:
 		# Its picture lies a pixel out of its cell, from the one above it down.
 		flames.append(Vector2(cell * TILE) + Vector2(float(flame[0]) - 1.0, float(flame[1]) - TILE - 1.0))
-		root.add_child(Lights.make(Vector2(flames[-1].x, cell.y * TILE + TORCH_BEFORE), TORCH_REACH, Lights.FIRE, float(TORCH_ENERGY.get(look, Lights.TORCH_ENERGY)), true))
-	root.add_child(_fires(art, view.wall_torches, still))
+		root.add_child(Lights.make(Vector2(flames[-1].x, cell.y * TILE + TORCH_BEFORE), TORCH_REACH, burns, float(TORCH_ENERGY.get(look, Lights.TORCH_ENERGY)), true))
+	var fires := _fires(art, view.wall_torches, still)
+	fires.modulate = tone
+	root.add_child(fires)
 	# Added onto the dark, never darkened by it, under the dungeon's own dark
 	# as much as at night.
-	root.add_child(_at_each(flames, torch_glow(), Lights.glow()))
+	var glow := _at_each(flames, torch_glow(), Lights.glow())
+	glow.modulate = tone
+	root.add_child(glow)
 	if not still:
 		if _motes_texture == null:
 			var blank := Image.create(int(TORCH_MOTES.x), int(TORCH_MOTES.y), false, Image.FORMAT_RGBA8)
@@ -267,6 +273,15 @@ static func _light_lamps(view: MapView, root: Node2D) -> void:
 		var dust := _at_each(flames, _motes_texture, motes)
 		dust.position.y = MOTES_BELOW
 		root.add_child(dust)
+
+
+## From the amber a lamp's flame is drawn in to what `map_id`'s lamps burn
+## (Depths.lamps), no brighter than it is drawn.
+static func lamp_tone(map_id: String) -> Color:
+	var burns := Depths.lamps(map_id)
+	var tone := Vector3(burns.r / Lights.FIRE.r, burns.g / Lights.FIRE.g, burns.b / Lights.FIRE.b)
+	tone /= maxf(tone.y, 1.0)
+	return Color(tone.x, tone.y, tone.z)
 
 
 ## The glow round a lamp's flame.
