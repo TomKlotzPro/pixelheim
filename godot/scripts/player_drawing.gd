@@ -117,12 +117,13 @@ func dress() -> void:
 	_lay_shadow()
 
 
-## The shadow for the sheet worn now, under the sprite.
+## The shadow for the sheet worn now, under the sprite: none while it is hidden,
+## the hero drawn sitting on the throne or lying in a bed.
 func _lay_shadow() -> void:
 	if _shadow != null:
 		_shadow.free()
 	_shadow = EnemyDrawing.ground_shadow(hero.sprite, 1.0, Figures.lift(hero.art))
-	_shadow.visible = not hero.dead
+	_shadow.visible = hero.sprite.visible and not hero.dead
 	hero.add_child(_shadow)
 	hero.move_child(_shadow, hero.sprite.get_index())
 
