@@ -10,7 +10,7 @@ func test_it_fights_as_its_age_says_and_never_worse_as_it_grows() -> void:
 		var was := {"health": 0.0, "blow": 0.0, "draws": 0}
 		for age in Pets.AGES:
 			var now := Pets.fights(row["id"], age)
-			assert_has(["guards", "pounces", "afar", "dives"], now["kind"], row["id"])
+			assert_has(["guards", "pounces", "afar", "dives", "hunts"], now["kind"], row["id"])
 			assert_between(float(now["every"]), 1.0, 5.0, row["id"])
 			for figure: String in was:
 				assert_gte(float(now[figure]), float(was[figure]), "%s at %d: its %s" % [row["id"], age, figure])

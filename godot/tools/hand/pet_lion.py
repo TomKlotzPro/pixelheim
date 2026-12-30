@@ -98,19 +98,22 @@ FACES = (
 ...vkkkkkw....
 ....vvvw......''', (5, 7)),
      'back': ('''
-..34......44..
-.3ee4....4ee4.
-.3ee31112ee44.
-..33111122244.
-..11111112223.
-.1111111122233
-.1111111122233
-.1111111122233
-.1111111222333
-.111111122233.
-..11111222333.
-...111222333..
-....2222333...''', (5, 7))},
+......bc......
+.01...abc..22.
+0132.aabcd2343
+1343.abbcd3443
+.33.aabbcdd33.
+..11abbbccd22.
+.111abbbccdd22
+.111abbbccdd22
+.11aabbbccdc23
+.1abddbbccecd3
+.1abbcdbcdccd.
+.aabbcedcedcd.
+.abb.ccdcdecd.
+.ab..ccdcd.ce.
+.b....cdd...e.
+......cd......''', (6, 8))},
     {'calm': ('''
 ...1110112...
 ..111001122..
@@ -367,7 +370,7 @@ class Lion:
         """All its locks as one mass, lit as one; then each lifted off the one below it by a line of light, and a line of shade. `drift`: how far their
         ends are behind."""
         size, n = self.k['mane'], self.s.n
-        locks = TUFT if self.age == 1 else [k for k in (BEHIND if self.row else LOCKS) if self.age > 2 or k[3] < 2]
+        locks = TUFT[:-2 if self.row else None] if self.age == 1 else [k for k in (BEHIND if self.row else LOCKS) if self.age > 2 or k[3] < 2]
         top, deep = np.full((n, n), -1), np.zeros((n, n), int)
         for j, (*way, low) in enumerate(locks):
             m = self.path(*curve([(at[0] + x * size + drift[0] * w, max(r * size * .7, at[1] + y * size + drift[1] * w), max(.5, r * size)) for (x, y, r), w in zip(way, (0, .5, 1))], 4))
