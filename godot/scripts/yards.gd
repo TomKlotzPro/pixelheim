@@ -152,7 +152,7 @@ const PIECES := [
 ## the City keeps up all year and one from the oak round the dragon's neck.
 const FESTIVAL: Array[Dictionary] = [
 	{"art": "long_table", "cell": Vector2i(35, 27), "paved": true, "candle": true, "age": 1},
-	{"art": "fire_bowl", "cell": Vector2i(44, 28), "paved": true, "fire": Vector2(8, 4), "age": 1},
+	{"art": "fire_bowl", "cell": Vector2i(43, 27), "paved": true, "fire": Vector2(8, 4), "age": 1},
 	{"art": "garland_oak", "hung": Vector2i(508, 326), "cell": Vector2i(29, 25), "age": 1, "until": 3},
 	{"art": "garland_lamp", "hung": Vector2i(676, 277), "cell": Vector2i(51, 21), "age": 2, "until": 3},
 	{"art": "garland_dragon", "hung": Vector2i(518, 345), "cell": Vector2i(39, 26), "age": 3},
@@ -172,11 +172,9 @@ const HEDGE := ["flowerbed_red", "flowerbed_red_2", "flowerbed_red", "", "flower
 ## from the Village): the first stall, bare in the Hamlet (`until` that age),
 ## then with the draper's cloth, the coast's catch and what stands beside.
 const MARKET := [
-	{"art": "stall_empty", "cell": Vector2i(50, 23), "age": 1, "until": 1},
-	{"art": "stall_bread", "cell": Vector2i(50, 23), "age": 2},
-	{"art": "stall_cloth", "cell": Vector2i(50, 26), "age": 3},
-	# At the foot of the bread stall.
-	{"art": "basket", "cell": Vector2i(49, 24), "paved": true, "age": 3},
+	{"art": "stall_empty", "cell": Vector2i(50, 26), "age": 1, "until": 1},
+	{"art": "stall_bread", "cell": Vector2i(44, 32), "paved": true, "lent": true, "age": 2},
+	{"art": "stall_cloth", "cell": Vector2i(47, 32), "paved": true, "lent": true, "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
 	# 54,28 hid its end).
 	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4, "clearing": true},
@@ -195,8 +193,6 @@ const GREEN := [
 	{"art": "planter_2", "cell": Vector2i(23, 13), "age": 3},
 	{"art": "planter_2", "cell": Vector2i(41, 13), "age": 3},
 	{"art": "planter", "cell": Vector2i(61, 13), "age": 3},
-	{"art": "tubs", "cell": Vector2i(35, 20), "paved": true, "age": 3},
-	{"art": "planter_3", "cell": Vector2i(49, 21), "paved": true, "age": 3},
 	{"art": "planter", "cell": Vector2i(20, 13), "age": 4},
 	{"art": "planter_3", "cell": Vector2i(26, 13), "age": 4},
 	{"art": "planter", "cell": Vector2i(35, 13), "age": 4},
@@ -236,9 +232,9 @@ const WISHES := [
 ## the fountain's west side. One takes the place of what stood on its cell: the
 ## smith's anvil, put to bed.
 const RULINGS := [
-	{"art": "goose_sign", "cell": Vector2i(38, 31), "paved": true, "ruling": "court:goose:ban"},
+	{"art": "goose_sign", "cell": Vector2i(46, 29), "paved": true, "ruling": "court:goose:ban"},
 	{"art": "goose_guard", "cell": Vector2i(12, 26), "paved": true, "ruling": "court:goose:guard"},
-	{"art": "bard_stool", "cell": Vector2i(43, 25), "paved": true, "ruling": "court:song:noon"},
+	{"art": "bard_stool", "cell": Vector2i(46, 29), "paved": true, "ruling": "court:song:noon"},
 	{"art": "lute_bed", "cell": Vector2i(50, 13), "ruling": "court:song:lullaby"},
 	{"art": "eggs", "cell": Vector2i(14, 14), "ruling": "court:eggs:yours"},
 	{"art": "fence_2", "cell": Vector2i(11, 13), "ruling": "court:eggs:gate"},
@@ -316,8 +312,8 @@ const GARDENS := [
 ]
 ## The country's flag either side of the fountain, once there is one (Country).
 const COUNTRY := [
-	{"art": "standard_crown", "cell": Vector2i(35, 26), "paved": true},
-	{"art": "standard_crown", "cell": Vector2i(44, 26), "paved": true},
+	{"art": "standard_crown", "cell": Vector2i(33, 23), "paved": true},
+	{"art": "standard_crown", "cell": Vector2i(49, 23), "paved": true},
 ]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
@@ -332,6 +328,8 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in PIECES + PETS_YARD + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
+		if entry.get("lent", false) and (market or festival):
+			continue
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))

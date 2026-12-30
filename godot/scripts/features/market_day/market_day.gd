@@ -21,11 +21,11 @@ class_name MarketDay
 ## stands behind it (`lean`: from that cell's middle to where the cloth and the
 ## goods leave their face to be seen) and who (town.json's `market.keepers`).
 const STALLS := [
-	{"art": "stall_fish_2", "cell": Vector2i(36, 27), "keeper": Vector2i(36, 26), "lean": Vector2i(8, 7), "who": "market_brenna", "age": 1},
-	{"art": "stall_cloth_2", "cell": Vector2i(43, 28), "keeper": Vector2i(44, 27), "lean": Vector2i(-8, 7), "who": "market_tove", "age": 1},
-	{"art": "stall_bread_2", "cell": Vector2i(43, 32), "keeper": Vector2i(43, 31), "lean": Vector2i(0, 7), "who": "market_odette", "age": 2},
-	{"art": "stall_empty", "cell": Vector2i(28, 32), "keeper": Vector2i(28, 31), "lean": Vector2i(8, 10), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens_2", "cell": Vector2i(24, 32), "keeper": Vector2i(24, 31), "lean": Vector2i(8, 8), "who": "market_sabra", "age": 4},
+	{"art": "stall_fish_2", "cell": Vector2i(44, 32), "keeper": Vector2i(44, 31), "lean": Vector2i(8, 7), "who": "market_brenna", "age": 1},
+	{"art": "stall_cloth_2", "cell": Vector2i(47, 32), "keeper": Vector2i(48, 31), "lean": Vector2i(-8, 7), "who": "market_tove", "age": 1},
+	{"art": "stall_bread_2", "cell": Vector2i(28, 32), "keeper": Vector2i(28, 31), "lean": Vector2i(0, 7), "who": "market_odette", "age": 2},
+	{"art": "stall_empty", "cell": Vector2i(24, 32), "keeper": Vector2i(24, 31), "lean": Vector2i(8, 10), "who": "market_ferrol", "age": 3},
+	{"art": "stall_greens_2", "cell": Vector2i(20, 32), "keeper": Vector2i(20, 31), "lean": Vector2i(8, 8), "who": "market_sabra", "age": 4},
 ]
 ## Where the crown's other places set up once they have joined (Realm), two of
 ## them a market, each in its turn: further along the street south, that the
@@ -33,7 +33,7 @@ const STALLS := [
 ## `market.guests`; they have a line for the hero and no counter, for a price
 ## there would send whoever wants a reed to a stall that isn't up yet.
 const GUESTS := [
-	{"cell": Vector2i(20, 32), "keeper": Vector2i(20, 31), "lean": Vector2i(8, 8)},
+	{"cell": Vector2i(20, 28), "keeper": Vector2i(22, 28), "lean": Vector2i.ZERO},
 	{"cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "lean": Vector2i.ZERO},
 ]
 ## What the visitors set down beside their stalls: the handcart they came

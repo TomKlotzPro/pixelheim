@@ -1930,7 +1930,7 @@
       "evening": {"mapId": "town", "x": 46, "y": 20, "face": "right", "lines": ["Forty lamps, and I've lit thirty-nine. ...I like to keep one for later."]},
       "sprite": "hermit",
       "found": {"mapId": "frostgate", "x": 29, "y": 8, "wander": false},
-      "home": {"x": 35, "y": 24, "wander": true},
+      "home": {"x": 37, "y": 24, "wander": true},
       "comesHome": {
         "letter": "letter_aske",
         "named": "rimefang",

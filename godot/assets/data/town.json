@@ -128,7 +128,7 @@
           "said": "the market stalls",
           "blurb": "Two stalls on the square, and somewhere to haggle.",
           "cost": {"gold": 250, "items": {"wolf_pelt": 2}},
-          "tiles": [[33, 24, "counter"], [34, 24, "crate"], [46, 23, "counter"], [47, 23, "barrel"]]
+          "tiles": [[47, 26, "counter"], [48, 26, "barrel"], [50, 26, "counter"], [51, 26, "crate"]]
         },
         {
           "id": "thatch_cottage",
@@ -328,7 +328,7 @@
       ]
     }
   ],
-  "projectBoard": {"x": 37, "y": 21},
+  "projectBoard": {"x": 35, "y": 21},
   "properties": {
     "town_shop": {"name": "Odo's Emporium", "cost": 2500},
     "town_smith": {"name": "Hilda's Smithy", "cost": 4000},
@@ -1120,7 +1120,7 @@
     "10": "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew.",
     "15": "The square is full and nobody is working. Tonight Pixelheim drinks to the hero who went all the way down."
   },
-  "bountyBoard": {"x": 43, "y": 21},
+  "bountyBoard": {"x": 47, "y": 22},
   "settlerArcs": {"ivaPotions": 3, "lorasCrit": 0.2, "wrenWalk": 0.1, "mirelleRate": 0.0075},
   "market": {
     "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before. `guests`: who keeps a stall there for each place that joined the realm (realm.json's id), what is on it (things.json's) and their `line`.",
@@ -1161,7 +1161,7 @@
     "prizeGold": 30,
     "prizeItem": "festival_pie",
     "prizeCount": 3,
-    "stalls": [{"x": 37, "y": 32, "art": "fair_red"}, {"x": 47, "y": 32, "art": "fair_teal"}],
+    "stalls": [{"x": 43, "y": 32, "art": "fair_red"}, {"x": 47, "y": 32, "art": "fair_teal"}],
     "barker": {"x": 40, "y": 27},
     "handcart": {"x": 40, "y": 35}
   },
@@ -1178,7 +1178,7 @@
       [[48, 21], [50, 20], [48, 19]]
     ]
   },
-  "lanterns": [{"x": 36, "y": 23}, {"x": 38, "y": 22}, {"x": 42, "y": 22}, {"x": 44, "y": 23}, {"x": 40, "y": 26}],
+  "lanterns": [{"x": 35, "y": 24}, {"x": 38, "y": 20}, {"x": 42, "y": 20}, {"x": 45, "y": 24}, {"x": 37, "y": 29}],
   "rent": {
     "about": "PIX-178: each property's rent fills its till by the in-game day (dailyShare of the deed, a tenth more from the Village, expansionBoost more expanded), up to tillDays of it; you collect at the keeper's counter. An owner pays ownerDiscount less in their own shop and gets the day's owner's pick.",
     "dailyShare": 0.04,
