@@ -138,8 +138,12 @@ func _point(beat: float) -> void:
 		var swing := (_spin + TURNS * left) * beat
 		_spin = (_spin - TURNS * swing) * exp(-TURNS * beat)
 		_turn = heading.angle() + (left + swing) * exp(-TURNS * beat)
+	var plates: Array[Rect2] = []
+	for piece: Control in [hud.clock_plate, hud.quill, hud.next.objective_box, hud.edge_plate]:
+		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.0:
+			plates.append(piece.get_rect().grow(4.0))
 	if not arrow_over and not behind:
-		spot = edge_point(area, area.get_center(), Vector2.from_angle(_turn))
+		spot = edge_point(area, area.get_center(), Vector2.from_angle(_turn), plates)
 	# Drawn for the nearest of its ways, never turned: its pixels stay square.
 	# Between two of them it keeps the one it has.
 	var step := TAU / Marks.ARROW_WAYS
@@ -148,9 +152,8 @@ func _point(beat: float) -> void:
 	# Never on the clock or its quill (it stood on the clock's
 	# plate), nor on the Next line or the plate under it.
 	var stands := Rect2(spot - Marks.arrow_middle(), rect().size)
-	for piece: Control in [hud.clock_plate, hud.quill, hud.next.objective_box, hud.edge_plate]:
-		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.0:
-			stands.position += clear_of(stands, piece.get_rect().grow(4.0))
+	for plate in plates:
+		stands.position += clear_of(stands, plate)
 	# Nor on a villager's mark: under the Next line it stands among them.
 	for marked in hud.folk_marked():
 		stands.position += clear_of(stands, marked)
@@ -270,12 +273,19 @@ static func clear_of(at: Rect2, corner: Rect2) -> Vector2:
 	return Vector2(0.0, down) if down <= left or left > at.position.x else Vector2(-left, 0.0)
 
 
-## Where a ray from `from` (inside `area`) along `heading` leaves it.
-static func edge_point(area: Rect2, from: Vector2, heading: Vector2) -> Vector2:
+## Where a ray from `from` (inside `area`) along `heading` leaves it, or comes to
+## one of `plates` with the arrow on it: turning, the arrow goes round a plate's
+## corner, never over it.
+static func edge_point(area: Rect2, from: Vector2, heading: Vector2, plates: Array[Rect2] = []) -> Vector2:
 	var half := area.size / 2.0
 	var reach := INF
 	if absf(heading.x) > 0.0001:
 		reach = minf(reach, half.x / absf(heading.x))
 	if absf(heading.y) > 0.0001:
 		reach = minf(reach, half.y / absf(heading.y))
+	for plate in plates:
+		var wall := plate.grow(1.0).grow_individual(Marks.arrow_middle().x, Marks.arrow_middle().y, Marks.arrow_middle().x, Marks.arrow_middle().y)
+		var met: Variant = AABB(Vector3(wall.position.x, wall.position.y, -1.0), Vector3(wall.size.x, wall.size.y, 2.0)).intersects_ray(Vector3(from.x, from.y, 0.0), Vector3(heading.x, heading.y, 0.0))
+		if met != null:
+			reach = minf(reach, from.distance_to(Vector2(met.x, met.y)))
 	return from + heading * reach

@@ -1,13 +1,8 @@
 # The crown's great camps (features/realm_battle): its flows, as in tools/flows.txt.
 # The company sent before each waits for the hero, whole; E on the captain asks, and nothing begins before the answer.
 battle-asks | --map overworld --at 16,20 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent orcs --keys w,e,wait --wait 0.4 overflow --lang fr | open=dialogue_box overflow=0 battle=orcs.waits;.7.there realm=;orcs.there; | combat story
-# Yes: the camp's foes in two waves against the hero and the soldiers, the standard by its fire, the camp free.
-battle-orcs | --map overworld --at 16,18 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent orcs battle | battle=orcs.won;.wave.2;.foes.0;.up.7;.* realm=orcs;; | combat story
 # Won, the camp is the crown's while they still cheer: a page shut then has won.
 battle-cheers | --map overworld --at 16,18 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent orcs --battle-for won:0.2 battle | battle=orcs.cheers;.* realm=orcs;; | combat story
-battle-trolls | --map deepwood --at 8,24 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent trolls battle | battle=trolls.won;.wave.2;.foes.0;.up.7;.* realm=trolls;; | combat story
-battle-turncoats | --map greyhold --at 37,28 --town-tier 4 --level 16 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent turncoats battle | battle=turncoats.won;.wave.2;.foes.0;.up.7;.* realm=turncoats;; | combat story
-battle-yetis | --map frostgate --at 38,15 --town-tier 4 --level 18 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent yetis battle | battle=yetis.won;.wave.2;.foes.0;.up.7;.* realm=yetis;; | combat story
 # Yes: the camp's foes in three waves against the hero and the soldiers, the standard by its fire, the camp free.
 battle-orcs | --map overworld --at 16,18 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent orcs battle | battle=orcs.won;.wave.3;.foes.0;.up.7;.* realm=orcs;; | combat story
 battle-trolls | --map deepwood --at 8,24 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent trolls battle | battle=trolls.won;.wave.3;.foes.0;.up.7;.* realm=trolls;; | combat story
