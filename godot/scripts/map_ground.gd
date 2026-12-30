@@ -53,6 +53,11 @@ const STAMPS := {
 	"pin": [543, 17, 23, 1],
 	"mark": [567, 13, 13, 8],
 	"compass": [581, 61, 70, 1],
+	"camp": [652, 15, 15, 4],
+	"standard": [668, 13, 22, 16],
+	"flag": [691, 33, 46, 4],
+	"arms": [738, 17, 18, 4],
+	"scroll": [757, 22, 33, 3],
 }
 ## The page's rim, px: its ruled border lies out here, over the frame's mat,
 ## so it hides nothing of the map.

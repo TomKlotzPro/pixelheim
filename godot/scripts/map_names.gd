@@ -20,7 +20,7 @@ var painting: MapPainting
 var ways_ink := UiStyle.INK
 var region_ink := Color("8a2c14")
 ## The names, placed: [{text, lines, at (px), size, way, air (the room past its
-## letters)}].
+## letters), flies (the room of the crown's standard before it, or 0)}].
 var _labels: Array[Dictionary] = []
 
 
@@ -52,11 +52,14 @@ func draw_labels() -> void:
 			var lines: PackedStringArray = label["lines"]
 			for i in lines.size():
 				var width := font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x
-				var base: Vector2 = label["at"] + Vector2(floorf((label["size"].x - width) / 2.0), ascent + i * font.get_height(UiStyle.TEXT))
+				var base: Vector2 = label["at"] + Vector2(label["flies"] + floorf((label["size"].x - label["flies"] - width) / 2.0), ascent + i * font.get_height(UiStyle.TEXT))
 				if pass_ < BARE.size():
 					painting.draw_string_outline(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, BARE[pass_][0], Color(painting.paper_ink, BARE[pass_][1]))
 				else:
 					painting.draw_string(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, ways_ink if label["way"] else region_ink)
+	for label: Dictionary in _labels:
+		if label["flies"] > 0.0:
+			MapCountry.standard_on(painting, (label["at"] + Vector2(0, (label["size"].y - float(MapGround.STAMPS["standard"][2])) / 2.0)).round())
 
 
 ## The page's names (`page`: Atlas.page_labels, in its order) placed on it, in
@@ -80,6 +83,8 @@ func place_labels(page: Array[Dictionary]) -> void:
 		marked.append(painting.village_box().grow(-Atlas.GAP))
 	if painting.rose.has_area():
 		marked.append(painting.rose)
+	if painting.country.cartouche.has_area():
+		marked.append(painting.country.cartouche)
 	# Each map's ground on the page, inside the ridge that shuts it in, and
 	# each wild region's.
 	var grounds: Array[Rect2] = []
@@ -139,6 +144,8 @@ static func _unsaid(order: Array[Dictionary], placed: Array[Dictionary]) -> Arra
 func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector2], grounds: Array[Rect2], font: Font, bounds: Vector2) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var taken := marked.duplicate()
+	# Off the country's letters too where there's room.
+	var sights := painting.chart.sights + painting.country.boxes()
 	# Each door the page names kept as far as its own name's first tries
 	# till that's placed (« Morvax's Forge » lay over the Gilded Stair's
 	# door), then as far as it lies.
@@ -171,6 +178,8 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 			for ground: Rect2 in grounds:
 				if not ground.encloses(own):
 					clear.append(ground.grow(-Atlas.GAP))
+		# The crown's standard before the name of a place of its realm.
+		var flies := MapCountry.STANDARD if Realm.said_of(label.get("of", ""), GameState.settlement) != "" else 0.0
 		# One line inside its map where it fits there, then two, then a wild
 		# region's a word a line (« The Sunken Marsh » on its 96 px); only then
 		# mostly over it; a way's a word a line last of all (from the Frostgate,
@@ -179,7 +188,7 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 		var text: String = label["text"]
 		var words := text.split(" ")
 		var stacks: Array = []
-		for lines: PackedStringArray in [_lines(text, font, within.size.x - PLATE.x * 2.0), _lines(text, font, 1.0)] + ([words] if label.has("within") else []):
+		for lines: PackedStringArray in [_lines(text, font, within.size.x - PLATE.x * 2.0 - flies), _lines(text, font, 1.0)] + ([words] if label.has("within") else []):
 			if lines not in stacks:
 				stacks.append(lines)
 		var tries: Array = []
@@ -199,17 +208,17 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 			var lines: PackedStringArray = each[0]
 			var size := Vector2(0, font.get_height(UiStyle.TEXT) * lines.size())
 			for line: String in lines:
-				size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x)
+				size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x + flies)
 			var plate: Vector2 = size + each[2] * 2.0
 			var at := Atlas.label_at(spot, plate, bounds, label["way"], painting.mark_px(), clear, within, each[1], marks, others, nearest)
 			if at != Atlas.NOWHERE:
-				if painting.chart.sights.any(func(sight: Rect2) -> bool: return sight.intersects(Rect2(at, plate))):
-					var aside := Atlas.label_at(spot, plate, bounds, label["way"], painting.mark_px(), clear + painting.chart.sights, within, each[1], marks, others, nearest)
+				if sights.any(func(sight: Rect2) -> bool: return sight.intersects(Rect2(at, plate))):
+					var aside := Atlas.label_at(spot, plate, bounds, label["way"], painting.mark_px(), clear + sights, within, each[1], marks, others, nearest)
 					at = aside if aside != Atlas.NOWHERE else at
 				taken.append(Rect2(at, plate))
 				if label["way"]:
 					doors[door].z = Atlas.edge(spot, Rect2(at, plate))
-				out.append({"text": label["text"], "lines": lines, "at": at + each[2], "size": size, "way": label["way"], "air": each[2]})
+				out.append({"text": label["text"], "lines": lines, "at": at + each[2], "size": size, "way": label["way"], "air": each[2], "flies": flies})
 				break
 	return out
 

@@ -126,6 +126,23 @@ func shut_gates() -> Array[Dictionary]:
 	return out
 
 
+# --- The crown's ---------------------------------------------------------------
+
+## The camps the crown keeps on the page's maps (Realm), each where its
+## standard stands.
+func camps() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for sheet: Dictionary in painting.on_page():
+		for entry: Dictionary in Realm.kept_on(sheet["id"], GameState.settlement):
+			out.append(Vector2i(int(entry["post"][0]["x"]), int(entry["post"][0]["y"])) + sheet["at"])
+	return out
+
+
+## The post roads its camps have made safe, where the Ashenreach is drawn.
+func safe_roads() -> Array[String]:
+	return Routes.places().filter(func(place: String) -> bool: return painting.holds(Routes.MAP) and Realm.road_safe(place, GameState.settlement))
+
+
 # --- The post ------------------------------------------------------------------
 
 ## The post roads drawn on this page: the routes that have carried anything,

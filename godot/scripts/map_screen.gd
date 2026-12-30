@@ -313,7 +313,8 @@ func _show() -> void:
 	painting.village = _village_on(on_page)
 	painting.paint(on_page, px, home, destination)
 	blank.visible = painting.bare()
-	title.text = _named(page)
+	# The country's own name is on the page where it has its cartouche.
+	title.text = _named(page) if not painting.country.cartouche.has_area() else Depths.page_title(page)
 	pager.visible = pages.size() > 1
 	# "Map" before it: alone beside a dungeon's name it read as its floor.
 	counter.text = Text.t("Map %d / %d") % [pages.find(page) + 1, pages.size()]

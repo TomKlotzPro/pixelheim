@@ -60,6 +60,10 @@ func fill() -> void:
 			# Wrapped: « La Marche des Cendres » ran the list past its room.
 			place_heading = Layout.wrapped(UiStyle.strong(_unbroken(Catalog.place_name(group)), 12, UiStyle.FADED), MapScreen.LIST_WIDTH)
 			list.add_child(place_heading)
+			# A place of the crown's realm says so, and what it is owed.
+			var realm := Realm.said_of(group, GameState.settlement)
+			if realm != "":
+				list.add_child(Layout.wrapped(UiStyle.label(_unbroken(realm), 12, UiStyle.FADED), MapScreen.LIST_WIDTH))
 		var open := Interactables.waypoint_usable(
 			waypoint, GameState.world.discovered, GameState.settlement.settlers
 		)
