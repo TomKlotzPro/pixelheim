@@ -22406,7 +22406,7 @@ msgstr "Le Trou dans la glace"
 
 #: assets/data/progression.json
 msgid "The Last Hem"
-msgstr "Le dernier ourlet"
+msgstr "Le Dernier Ourlet"
 
 #: assets/data/progression.json
 msgid "The Last Wagon Down"

@@ -16,5 +16,5 @@
   "heads": ["head_bare", "head_leather_cap", "head_iron_helm", "head_wyrm_visor", "head_greymaw_hood", "head_oilskin_hood", "head_blackiron_helm", "head_warden_helm", "head_frost_hood", "head_brakemans_cap", "head_rolfs_nightcap", "head_airy_hat", "head_village_crown"],
   "hair": ["", "_braid", "_curls", "_bun"],
   "weapons": ["weapon_sword", "weapon_axe", "weapon_hammer", "weapon_dagger", "weapon_bow", "weapon_staff", "weapon_wand"],
-  "shields": ["shield_buckler", "shield_kite", "shield_tower", "shield_mantle", "shield_orb"]
+  "shields": ["shield_buckler", "shield_kite", "shield_tower", "shield_mantle", "shield_orb", "shield_lamp"]
 }

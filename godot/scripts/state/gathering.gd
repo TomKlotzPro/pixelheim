@@ -221,14 +221,14 @@ static func _beat(region: String) -> float:
 ## The card at `at` in `deck`; or, when it would grow within APART of a
 ## patch already dealt today, the first that doesn't of the cards spread
 ## evenly round the deck from it (up to sixteen, at least eight cards
-## apart). Those are never the cards of the day before or after (a day
-## deals at most a few), so a day still never repeats the next; when none
-## is far enough, the card itself.
+## apart), then of any as far from it in the deck. Those are never the cards
+## of the day before or after (a day deals at most a few), so a day still never
+## repeats the next; when none is far enough, the card itself.
 static func _card_apart(deck: Array, at: int, dealt: Dictionary) -> Vector2i:
 	var turns := clampi(deck.size() / 8, 1, 16)
 	var stride := deck.size() / turns
-	for turn in turns:
-		var cell: Vector2i = deck[posmod(at + turn * stride, deck.size())]
+	for on: int in range(turns).map(func(turn: int) -> int: return turn * stride) + range(8, deck.size() - 7):
+		var cell: Vector2i = deck[posmod(at + on, deck.size())]
 		var clear := true
 		for other: Vector2i in dealt:
 			if maxi(absi(other.x - cell.x), absi(other.y - cell.y)) < APART:

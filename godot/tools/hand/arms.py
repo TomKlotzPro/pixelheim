@@ -268,6 +268,7 @@ HALF = {
 for _shape, _rows in SHIELDS.items():
     _w = max(map(len, _rows['back']))
     _rows.update(quarter=HALF[_shape], away=_rows['back'] if _shape == 'orb' else [r[:1] + r[2:_w // 2] + r[_w // 2 + 1:] for r in _rows['back']])
+SHIELDS['lamp'] = {}  # the belt's lantern in black iron, by its ring from the fist (shield)
 
 
 def shield(shape, facing, column):
@@ -277,6 +278,14 @@ def shield(shape, facing, column):
     if p['action'] == 'bow' or (p['action'] == 'roll' and p['frame'] < 3):
         return c
     fallen = p['action'] == 'death' and p['frame'] > 0
+    if shape == 'lamp':
+        x, y = p['off_hand']
+        if p['action'] in ('slam', 'staff'):
+            x, y = p['off_shoulder'][0], p['off_shoulder'][1] + 5
+        if facing == 'side' and p['action'] in ('idle', 'walk', 'staff'):
+            x = max(x, p['off_shoulder'][0] + 7)
+        c.map(*((4, 35) if fallen else (x - 4, min(y, rig.GROUND - 9))), LANTERN[column % 3], GRAVE)
+        return c
     rows = SHIELDS[shape]['front' if fallen else facing]
     w, h = max(map(len, rows)), len(rows)
     if fallen:
@@ -308,6 +317,9 @@ LANTERN = [  # the ring at the top hangs from the belt; the flame leans, stands,
 ]
 TIN = {'k': INK, 't': C('stone', 5), 'T': C('stone', 3), 's': C('stone', 4), 'j': C('stone', 2),
        'o': (C('flame', 1), C('flame', 2)), 'y': (C('flame', 2), C('flame', 3)), 'Y': (C('flame', 3), C('flame', 4)), 'F': (C('flame', 4), C('flame', 4))}
+
+GRAVE = {'k': INK, 't': C('blackiron', 4), 'T': C('blackiron', 2), 's': C('blackiron', 3), 'j': C('blackiron', 1),
+         'o': (C('wraith', 1), C('wraith', 2)), 'y': (C('wraith', 2), C('wraith', 3)), 'Y': (C('wraith', 3), C('wraith', 4)), 'F': (C('wraith', 4), C('wraith', 4))}
 
 
 def lantern():
