@@ -14,7 +14,7 @@ pet-sleeps | --map town_inn --pet cat:0:black:Soot --wait 21 | map=town_inn pet=
 pet-bed | --map town_inn --pet dog:2:fawn:Biscuit sleep --wait 2 | map=town_inn pet=dog:2:up:100%:[12]\.\d:sleep | rooms town
 pet-fights | --map overworld --at 70,40 --role warrior --level 8 --pet dog:1:fawn:Biscuit fight kill hurt pack --foe orc | map=overworld pet=dog:1:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
 pet-pounces | --map overworld --at 70,40 --role mage --level 8 --pet cat:1:grey:Soot fight kill hurt pack --foe orc | map=overworld pet=cat:1:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
-pet-no-shield | --map shafts_blackseam --at 24,11 --level 9 --pet dog:4:fawn:Biscuit alone fight kill hurt --foe seam_warden --fps 30 | map=town_inn pet=dog:4:up:100%:[12]\.\d:sleep pethelped=\d+%:falls0 | combat
+pet-no-shield | --map shafts_blackseam --at 24,11 --level 8 --pet dog:4:fawn:Biscuit alone fight kill hurt --foe seam_warden --fps 30 | map=town_inn pet=dog:4:up:100%:[12]\.\d:sleep pethelped=\d+%:falls0 | combat
 pet-falls | --map overworld --at 70,40 --role warrior --level 8 --pet dog:1:fawn:Biscuit petdown fight pack --foe orc | map=overworld pet=dog:1:down:0%:\d+\.\d:fallen | combat
 pet-up | --map town --at 40,27 --pet dog:1:fawn:Biscuit petdown --wait 1 | pet=dog:1:up:[56]\d%:\d\.\d:\w+ | town
 pet-grows | --map town --at 40,27 --pet dog:1:fawn:Biscuit petgrows --wait 6 | pet=dog:2:up:100%:\d\.\d:\w+ | town
