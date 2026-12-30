@@ -127,8 +127,8 @@ func test_those_that_camp_sit_and_lie() -> void:
 func test_every_sheet_is_as_its_json_says() -> void:
 	var seen := 0
 	for folder: String in DirAccess.get_directories_at(FigureArt.FOLDER) if DirAccess.dir_exists_absolute(FigureArt.FOLDER) else PackedStringArray():
-		# The hero's are layers (test_outfit).
-		if folder == "hero":
+		# The hero's are layers (test_outfit), the spells' are strips (test_skill_fx).
+		if folder in ["hero", "spells"]:
 			continue
 		var said: Variant = JSON.parse_string(FileAccess.get_file_as_string("%s%s/%s.json" % [FigureArt.FOLDER, folder, folder]))
 		for name: String in said:

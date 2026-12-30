@@ -691,8 +691,10 @@ func _name_keys() -> void:
 		1:
 			# The third step has one way on: nothing to choose.
 			footer = UiStyle.refooted(self, footer, "{key:interact}  walk this path      Esc  later, in Skills")
+		2:
+			footer = UiStyle.refooted(self, footer, "{key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  later, in Skills")
 		_:
-			footer = UiStyle.refooted(self, footer, ("Arrows" if choices.size() > 2 else "{key:move_left}/{key:move_right}") + "  choose      {key:interact}  walk this path      Esc  later, in Skills")
+			footer = UiStyle.refooted(self, footer, "Arrows  choose      {key:interact}  walk this path      Esc  later, in Skills")
 
 
 func _hands_changed() -> void:
