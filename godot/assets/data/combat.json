@@ -5031,12 +5031,13 @@
         "description": "The horizon catches.",
         "mpCost": 12,
         "kind": "damage",
-        "multiplier": 2.6,
+        "multiplier": 0.9,
         "reach": "ranged",
         "area": true,
         "inflicts": {"kind": "burn", "chance": 0.95, "turns": 3, "power": 8},
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "field": {"seconds": 4}
       },
       "tier": 2,
       "branch": "a",

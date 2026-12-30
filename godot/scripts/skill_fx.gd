@@ -37,6 +37,9 @@ const ROLL := 220.0
 const ROLL_PAST := 20.0
 const ROLL_OPEN := 0.7
 const ROLL_PIECES := 11
+## One that rolls out all round the hero (a skill of reach "storm"): how far
+## apart its pieces are where it stops, px.
+const ROLL_APART := 23.0
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
@@ -85,18 +88,31 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 	if GameState.settings.reduce_motion:
 		return waits
 	play(look["round"], hero)
+	if float(look["hush"]) > 0.0:
+		Sound.duck(float(look["hush"]))
 	var at := hero.global_position
-	if look["wave"] != "" and not targets.is_empty():
-		_roll(look["wave"], look["land"], at, targets)
+	var opens := _strikes(look["round"])
+	if not targets.is_empty():
+		var spots := targets.map(func(foe: Node2D) -> Vector2: return foe.global_position)
+		if look["wave"] != "":
+			_later(opens, _roll.bind(look["wave"], look["land"], at, spots, Reach.px(Reach.skill(skill)) if skill.get("reach", "") == "storm" else 0.0))
+		if look["mark"] != "":
+			_later(FALL if look["fall"] != "" else opens, _lay.bind(look["mark"], spots[0] if look["fall"] != "" else at))
 	# A chain goes on from each foe to the next, as long as a bolt flies.
 	var chain := skill.has("chain")
 	var lag := 0.0
 	for foe: Node2D in targets:
 		var way := foe.global_position - at
-		var wait := lag + _strikes(look["round"])
-		if look["fall"] != "":
+		var wait := lag + opens
+		if look["fall"] != "" and int(look["many"]) < 2 and foe != targets[0]:
+			# One great thing falls once, on the first of them: the others are
+			# struck as its blast goes over them.
+			var from_it: Vector2 = foe.global_position - targets[0].global_position
+			wait = FALL + from_it.length() / ROLL
+			_later(wait, _play_on.bind(look["land"], _id(foe), foe.global_position, from_it))
+		elif look["fall"] != "":
 			wait = FALL + (SHOWER / 2.0 if int(look["many"]) > 1 else 0.0)
-			_shower(look, foe, way)
+			_shower(look, foe, way, foe == targets[0])
 		elif look["fly"] != "":
 			wait = lag + FLIGHT
 			_later(lag, _fly_at.bind(look["fly"], at, _id(foe), foe.global_position, look["hit"]))
@@ -169,15 +185,16 @@ func _play_on(strip: String, foe: int, end: Vector2, way: Vector2) -> void:
 	play(strip, instance_from_id(foe) as Node2D, end, 1.0, way)
 
 
-## What falls on `foe`: one of it, or `many`, the others round the foe and
-## each with a landing of its own (its "land"), but on no wall or water.
-func _shower(look: Dictionary, foe: Node2D, way: Vector2) -> void:
+## What falls on `foe`: one of it, or `many`, the others round the `first` of
+## the crowd and each with a landing of its own (its "land"), but on no wall
+## or water.
+func _shower(look: Dictionary, foe: Node2D, way: Vector2, first := true) -> void:
 	var many := int(look["many"])
 	var middle := foe.global_position
 	_later(SHOWER / 2.0 if many > 1 else 0.0, _fall.bind(look["fall"], _id(foe), middle, way, look["hit"]))
 	if many < 2:
-		_shade(middle)
-	for nth in range(1, many):
+		_lay("falling_shade", middle, FALL_SHADE, FALL)
+	for nth in range(1, many if first else 1):
 		var spot := middle + Vector2.from_angle(nth * 2.4) * SHOWER_WIDE * sqrt(float(nth) / many)
 		if _open(spot):
 			_later(SHOWER * nth / many, _fall.bind(look["fall"], 0, spot, way, look["land"]))
@@ -195,33 +212,40 @@ func _fall(strip: String, foe: int, end: Vector2, way: Vector2, hit: String) -> 
 	sprite.scale.x = side
 
 
-## The ground darkening where a great thing is about to land, under everyone.
-func _shade(at: Vector2) -> void:
+## A strip laid on the ground, once, under everyone: what a great thing about
+## to land darkens (in `seconds`), or what it leaves there, lit by itself.
+func _lay(strip: String, at: Vector2, alpha := 1.0, seconds := 0.0) -> void:
 	var fx := get_parent() as WorldFx
 	if fx == null or fx.world == null:
 		return
-	var shade := AnimatedSprite2D.new()
-	shade.sprite_frames = ItemIcons.effect("falling_shade", false)
-	shade.offset = ItemIcons.effect_off("falling_shade")
-	shade.modulate.a = FALL_SHADE
-	shade.speed_scale = shade.sprite_frames.get_frame_count("default") / (shade.sprite_frames.get_animation_speed("default") * FALL)
-	shade.animation_finished.connect(shade.queue_free)
-	Telegraph.under_actors(fx.world, shade)
-	shade.global_position = at + Vector2(0, FigureArt.GROUND)
-	shade.play()
+	var laid := AnimatedSprite2D.new()
+	laid.sprite_frames = ItemIcons.effect(strip, false)
+	laid.offset = ItemIcons.effect_off(strip)
+	laid.modulate.a = alpha
+	if seconds > 0.0:
+		laid.speed_scale = laid.sprite_frames.get_frame_count("default") / (laid.sprite_frames.get_animation_speed("default") * seconds)
+	else:
+		laid.material = Lights.unshaded()
+	laid.animation_finished.connect(laid.queue_free)
+	Telegraph.under_actors(fx.world, laid)
+	laid.global_position = at + Vector2(0, FigureArt.GROUND)
+	laid.play()
 
 
 ## A wall rolling out from `from` over the ground, wide enough for every one of
-## `targets`: each piece as far as the way is open, then its end (`land`).
-func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
-	var ahead := from.direction_to(targets[0].global_position)
-	var far := 0.0
-	var opens := ROLL_OPEN
-	for foe: Node2D in targets:
-		far = maxf(far, from.distance_to(foe.global_position) + ROLL_PAST)
-		opens = maxf(opens, absf(ahead.angle_to(foe.global_position - from)) + 0.2)
-	for nth in ROLL_PIECES:
-		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (ROLL_PIECES - 1)))
+## `spots`: each piece as far as the way is open, then its end (`land`). All
+## the way round, `whole` px out, for one that says so.
+func _roll(strip: String, land: String, from: Vector2, spots: Array, whole := 0.0) -> void:
+	var ahead := from.direction_to(spots[0])
+	var far := whole
+	var opens := PI if whole > 0.0 else ROLL_OPEN
+	var pieces := ceili(TAU * whole / ROLL_APART) if whole > 0.0 else ROLL_PIECES
+	if whole <= 0.0:
+		for spot: Vector2 in spots:
+			far = maxf(far, from.distance_to(spot) + ROLL_PAST)
+			opens = maxf(opens, absf(ahead.angle_to(spot - from)) + 0.2)
+	for nth in pieces:
+		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (pieces - (0 if whole > 0.0 else 1))))
 		var goes := 0.0
 		while goes < far and _open(from + along * (goes + 8.0)):
 			goes += 8.0

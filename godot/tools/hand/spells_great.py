@@ -78,8 +78,8 @@ def comet(w, h, head, tail, r, stone):
 
 
 def meteor():
-    """A piece of the sky: a stone the size of a hearth, white where it leads, and all its fire behind it."""
-    return {'frames': comet(64, 72, (46, 54), (12, 0), 13, 9.5), 'fps': 16, 'loop': True, 'glow': False, 'at': [48, 58], 'from': [-74, -150]}
+    """A piece of the sky: a stone the size of a house's chimney, white where it leads, and all its fire behind it."""
+    return {'frames': comet(96, 116, (68, 88), (14, 2), 21, 16), 'fps': 16, 'loop': True, 'glow': False, 'at': [72, 94], 'from': [-104, -190]}
 
 
 def fire_rock():
@@ -124,29 +124,29 @@ def blast(cel, x, y, i, puffs, hot=FIRE, cooled=COOLING, late=SMOKE):
 
 
 def meteor_burst():
-    """It lands: a white dome, then its fire rolls out low and high, stones with it; a ring of dust runs along the ground and the
-    crater glows under the smoke."""
-    n, frames, x, ground = 11, [], 43.5, 60
-    puffs = [(-25, -6, 10, -1, 8.4), (26, -8, 9.5, -1, 8), (-16, -22, 11.5, -.8, 9.4), (18, -24, 12, -.8, 10), (1, -33, 12.5, -.6, 10.8), (-32, -19, 6.4, .6, 7), (33, -21, 6, .8, 6.6),
-             (-10, -40, 7, .8, 9), (13, -39, 6.4, 1, 9.4), (-4, -12, 14, -2, 7), (9, -10, 12, -2, 6.4)]
-    stones = [(-38, 26, 8, 3), (35, 30, 9, 3), (-22, 40, 9, 2), (21, 44, 9, 2), (-42, 12, 6, 2), (41, 14, 7, 2)]
+    """It lands: a white dome, then its fire rolls out low along the ground and stands up in a tree of flame and smoke, stones
+    with it. What it leaves in the ground is its mark's (spells_inferno's crater)."""
+    n, frames, x, ground = 10, [], 47.5, 98
+    puffs = [(-29, -7, 12, -1, 7), (30, -9, 11.5, -1, 6.6), (-17, -25, 13, -.8, 7.8), (19, -28, 13.5, -.8, 8.4), (1, -42, 15, -.6, 8.8), (-13, -58, 12, .2, 8.8), (12, -63, 11.5, .5, 9),
+             (-1, -76, 9.5, .9, 9.4), (-36, -20, 7.4, .5, 5.8), (37, -23, 7, .7, 5.6), (-5, -15, 17, -2, 5.8), (10, -13, 15, -2, 5.4)]
+    stones = [(-42, 34, 8, 4), (39, 40, 8, 4), (-25, 54, 8, 3), (24, 60, 8, 3), (-45, 16, 6, 2), (44, 18, 7, 2), (6, 70, 9, 2)]
     for i in range(n):
-        cel = Cel(88, 72)
+        cel = Cel(96, 116)
         if i == 0:
-            dome = np.maximum(np.where(np.arange(72)[:, None] <= ground + 3, ball(cel, x, ground - 5, 17), -9), deep(cel, curve((x - 34, ground + 1), (x, ground + 3), (x + 34, ground + 1)), [.8, 4, 5, 4, .8]))
-            bands(cel, dome, FIRE[1:], (0, 1, 2.4, 4.4))
+            dome = np.maximum(np.where(np.arange(116)[:, None] <= ground + 3, ball(cel, x, ground - 7, 25), -9), deep(cel, curve((x - 45, ground + 1), (x, ground + 4), (x + 45, ground + 1)), [.8, 5, 7, 5, .8]))
+            rays = np.max([deep(cel, curve((x, ground - 8), (x + 44 * np.sin(np.radians(a)), ground - 8 - (62 if a == 0 else 46) * np.cos(np.radians(a)))), [9, 4, .7]) for a in (-62, -34, 0, 30, 60)], 0)
+            bands(cel, np.maximum(dome, rays), FIRE[1:], (0, 1, 2.4, 4.4))
             frames.append(clean(cel))
             continue
-        crater(cel, x, ground, i, n, 21)
-        go = ease(i / 6)
+        go = ease(i / 5)
         for s in (-1, 1):  # the ring along the ground
             if i < 7:
-                near, far = 14 + 20 * go, 19 + 23 * go
-                rag(cel, curve((x + s * near, ground + 2), (x + s * (near + far) / 2, ground + 3), (x + s * far, ground - i * .6)), [3.4, 3, 1.6, .7], .2 + .11 * i, late=[('soil', 3), ('soil', 4)])
-        blast(cel, x, ground - 9, i, puffs)
-        thrown(cel, x, ground - 8, i, stones, ground, [('flame', 3), ('flame', 1), ('cinders', 2), ('cinders', 1), ('cinders', 1)])
+                near, far = 16 + 22 * go, 22 + 24 * go
+                rag(cel, curve((x + s * near, ground + 2), (x + s * (near + far) / 2, ground + 3), (x + s * far, ground - i * .8)), [4.6, 4, 2, .7], .2 + .12 * i, late=[('soil', 3), ('soil', 4)])
+        blast(cel, x, ground - 11, i, puffs)
+        thrown(cel, x, ground - 10, i, stones, ground, [('flame', 3), ('flame', 1), ('cinders', 2), ('cinders', 1), ('cinders', 1)])
         frames.append(clean(cel))
-    return {'frames': frames, 'fps': 16, 'glow': False, 'at': [44, 46], 'ground': 14}
+    return {'frames': frames, 'fps': 14, 'glow': False, 'at': [48, 84], 'ground': 14}
 
 
 def fire_land():

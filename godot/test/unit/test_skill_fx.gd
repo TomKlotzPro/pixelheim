@@ -50,11 +50,12 @@ func test_every_skill_plays_strips_of_ours() -> void:
 	assert_gt(skills.size(), 80)
 	for skill: Dictionary in skills:
 		var look := ItemIcons.skill_look(skill["name"])
-		var own: String = look["self"] if skill["kind"] == "heal" else look["hit"]
+		var own: String = look["hit"] if skill["kind"] == "damage" else look["self"] + look["stays"] + look["stands"]
 		assert_ne(own, "", "%s plays something of its own" % skill["name"])
 		assert_true(Color.html_is_valid(look["light"]), "%s lights the ground in its strips' colour" % skill["name"])
-		if skill["kind"] == "heal":
-			_assert_strip(look["self"], false, skill["name"])
+		if skill["kind"] != "damage":
+			if look["self"] != "" or skill["kind"] == "heal":
+				_assert_strip(look["self"], false, skill["name"])
 			continue
 		for part: String in GOING + LANDING:
 			if look[part] != "":

@@ -93,10 +93,13 @@ static func _look() -> Dictionary:
 ## the ground of one that goes on striking there), "self" (what rises round
 ## the hero for a heal, a ward or a boon), and for as long as what it leaves
 ## runs (SkillStay) "stays" (what goes on round them) and "stands" (what is
-## planted where it was cast) - and "light", the colour the ground is lit where they
-## land (a hex code, or ""), "shake", how hard it shakes.
+## planted where it was cast) - and "mark" (what it leaves on the ground for a
+## while), "light", the colour the ground is lit where they land (a hex code,
+## or ""), "shake", how hard it shakes, "hush", how long the music holds its
+## breath, in seconds. Of a passive: "self" as it lifts the hero up again, "fly"
+## and "hit" as what ails a foe leaps from it as it falls.
 static func skill_look(skill_name: String) -> Dictionary:
-	var look := {"fly": "", "fall": "", "many": 1, "land": "", "wave": "", "round": "", "hit": "", "field": "", "self": "", "stays": "", "stands": "", "light": "", "shake": 0.0}
+	var look := {"fly": "", "fall": "", "many": 1, "land": "", "wave": "", "round": "", "hit": "", "field": "", "self": "", "stays": "", "stands": "", "mark": "", "light": "", "shake": 0.0, "hush": 0.0}
 	look.merge(_look()["themes"].get(skill_theme(skill_name), {}), true)
 	look.merge(_look()["skills"].get(english_skill(skill_name), {}), true)
 	return look
