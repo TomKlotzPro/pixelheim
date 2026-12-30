@@ -80,8 +80,7 @@ static func _of_post(entry: Dictionary, progression: ProgressionState, settlemen
 	var who := Post.addressee(entry)
 	var at := Evenings.at(Post.spot(who, progression, settlement), progression, settlement, GameState.world)
 	lead["who"] = who
-	if at.has("mapId"):
-		_at(lead, at["mapId"], Vector2i(int(at.get("x", -1)), int(at.get("y", -1))))
+	_at_person(lead, at)
 	return lead
 
 
@@ -439,8 +438,16 @@ static func _at_giver(lead: Dictionary, quest: Dictionary, progression: Progress
 static func _at_npc(lead: Dictionary, npc_id: String, progression: ProgressionState, settlement: SettlementState) -> void:
 	var npc := Evenings.at(Npcs.by_id(npc_id, settlement.settlers, Town.done_projects(settlement)), progression, settlement, GameState.world)
 	lead["who"] = npc_id
+	_at_person(lead, npc)
+
+
+## At `npc` as they are now (Evenings.at); one out with the crown's company, in
+## words that say so: they aren't home till that camp is free.
+static func _at_person(lead: Dictionary, npc: Dictionary) -> void:
 	if npc.has("mapId"):
 		_at(lead, npc["mapId"], Vector2i(int(npc.get("x", -1)), int(npc.get("y", -1))))
+	if npc.has("afield"):
+		lead["step"] = Text.t("%s is out with the company: %s") % [npc["name"], npc["afield"]]
 
 
 ## At Maren (PIX-253): in the ashes of her house while her tin waits there
