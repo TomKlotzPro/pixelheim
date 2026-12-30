@@ -87,14 +87,15 @@ static func stops(state: GameStateScript, scene: CountryScene) -> Array[Dictiona
 
 
 ## The two questions of a flag, the cloth then what goes on it, `scene`'s
-## standards changing with the answer lit; `then` is given both, and says the
-## stop that comes of them.
+## standards changing with the answer lit, the one they have first; `then` is
+## given both, and says the stop that comes of them.
 static func flag_asked(scene: CountryScene, view: Vector2, then: Callable) -> Dictionary:
 	var said := Realm.birth()
-	var asked := {"at": view, "sound": "ui_page", "line": String(said["cloth"]), "asks": []}
+	var now := func(list: Array, id: String) -> int: return list.find_custom(func(one: Dictionary) -> bool: return one["id"] == id)
+	var asked := {"at": view, "sound": "ui_page", "line": String(said["cloth"]), "asks": [], "lit": now.call(said["cloths"], scene.cloth)}
 	for cloth: Dictionary in said["cloths"]:
 		asked["asks"].append({"label": String(cloth["name"]), "shows": scene.dye.bind(cloth["id"]), "then": func() -> Dictionary:
-			var next := {"at": view, "sound": "ui_page", "line": String(said["device"]), "asks": []}
+			var next := {"at": view, "sound": "ui_page", "line": String(said["device"]), "asks": [], "lit": now.call(said["devices"], scene.device)}
 			for device: Dictionary in said["devices"]:
 				next["asks"].append({"label": String(device["name"]), "shows": scene.bear.bind(device["id"]), "then": then.bind(cloth["id"], device)})
 			return next})

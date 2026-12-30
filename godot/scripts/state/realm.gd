@@ -150,10 +150,9 @@ static func flag(settlement: SettlementState) -> String:
 	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown")]
 
 
-## The flag round the village's walls: a country's, or the crown's once they
-## are ordered (Royal); "" for bare stone.
+## The flag round the village's walls (Royal), "" for bare stone.
 static func on_walls(settlement: SettlementState) -> String:
-	return flag(settlement) if not country(settlement).is_empty() or Royal.stands(Royal.WALLS, settlement) else ""
+	return flag(settlement) if Royal.stands(Royal.WALLS, settlement) else ""
 
 
 static func _one(list: Array, by: String, value: String) -> Dictionary:

@@ -552,7 +552,7 @@ func change_flag() -> void:
 	var asked := Country.flag_asked(scene, view, func(cloth: String, device: Dictionary) -> Dictionary:
 		Country.fly(GameState, cloth, device["id"])
 		return {"at": view, "sound": "fund", "line": String(Realm.birth()["drawn"])})
-	asked["set"] = scene
+	asked.merge({"set": scene, "line": String(Realm.birth()["again"])}, true)
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
 	tour.stops.assign([asked])

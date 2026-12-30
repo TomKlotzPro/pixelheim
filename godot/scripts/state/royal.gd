@@ -22,8 +22,9 @@ static func work(id: String) -> Dictionary:
 	return {}
 
 
+## A country's flag is on the walls, ordered or not (Country).
 static func stands(id: String, settlement: SettlementState) -> bool:
-	return id in settlement.projects
+	return id in settlement.projects or (id == WALLS and not Realm.country(settlement).is_empty())
 
 
 ## What keeps the crown from ordering `entry`, "" for nothing.

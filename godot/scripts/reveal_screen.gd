@@ -21,7 +21,8 @@ extends Screen
 ## where ({id: map pixels}), set: a node laid out in the town for the tour,
 ## play: what happens there before the words, `seconds` long, hail: everybody
 ## hops for joy, asks: the answers it waits for, [{label, shows: what changes
-## in the world while it is the one lit, then: the stop that comes of it}]}]
+## in the world while it is the one lit, then: the stop that comes of it}],
+## lit: which of them first}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
@@ -223,8 +224,8 @@ func _skip_to(index: int) -> void:
 	_next()
 
 
-## A question's answers, side by side under its words.
-func _ask(asks: Array) -> void:
+## A question's answers, side by side under its words, the `first` lit.
+func _ask(asks: Array, first: int) -> void:
 	var wide := 0.0
 	for i in asks.size():
 		var button := UiStyle.button(asks[i]["label"], _answer.bind(i))
@@ -240,7 +241,7 @@ func _ask(asks: Array) -> void:
 	wide = maxf(wide, Layout.words_width(caption))
 	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
 	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, CAPTION_FOOT + 20 - note.position.y)
-	_light(0)
+	_light(first)
 	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer")
 	Screen.hush()
 
@@ -314,7 +315,7 @@ func _next() -> void:
 		if stop.get("hail", false) and not GameState.settings.reduce_motion:
 			_hail()
 		if stop.has("asks"):
-			_ask(stop["asks"])
+			_ask(stop["asks"], stop.get("lit", 0))
 	)
 	if stop.has("asks"):
 		return

@@ -127,7 +127,7 @@
     {"id": "frostgate", "mapId": "frostgate", "name": "The Frostgate", "camp": "yetis", "envoy": "frost_gunnar"}
   ],
   "country": {
-    "about": "The country the realm becomes the morning after its fifth place has joined (Country), on the square, the five envoys there: `gather`, Maren before everybody; `list`, the mayor's; `ask`, and `names`, each its button, what the village calls its ruler from then on (`king`, `queen`), the plate that follows it and the one over that evening's feast (`feast`, `table`); then the flag, on `cloths` and `devices` (tools/hand/places_walls.py), a device with the word somebody has for it as it goes up (`flown`); `drawn`, the plate when the council table changes it later.",
+    "about": "The country the realm becomes the morning after its fifth place has joined (Country), on the square, the five envoys there: `gather`, Maren before everybody; `list`, the mayor's; `ask`, and `names`, each its button, what the village calls its ruler from then on (`king`, `queen`), the plate that follows it and the one over that evening's feast (`feast`, `table`); then the flag, on `cloths` and `devices` (tools/hand/places_walls.py), a device with the word somebody has for it as it goes up (`flown`); `again` and `drawn`, the question and the plate when the council table changes it later.",
     "gather": {
       "line": "Five villages have come to yours.",
       "detail": "Elder Maren: \"Five villages, and one crown. There's a word for that, you know. It's a country.\""
@@ -189,6 +189,7 @@
       {"id": "tower", "name": "The tower", "detail": "Bram: \"A wall, on a flag. I could lean on that.\""},
       {"id": "feather", "name": "The feather", "detail": "Pip: \"That's one of the goose's! She'll want it back.\""}
     ],
+    "again": "Which cloth, this time?",
     "flown": "And up it goes, all round the walls.",
     "table": "Saltmere brought fish. Blackiron brought coal. The Mirefen brought Old Pike, who ate for six.",
     "drawn": "The new one's going up. Mira wants the old one for a quilt.",
