@@ -84,8 +84,8 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 		_note(look[part])
 	if GameState.settings.reduce_motion:
 		return waits
-	play(look["round"], hero)
 	var at := hero.global_position
+	play(look["round"], hero, Vector2.ZERO, 1.0, Vector2.RIGHT if targets.is_empty() else targets[0].global_position - at)
 	if look["wave"] != "" and not targets.is_empty():
 		_roll(look["wave"], look["land"], at, targets)
 	# A chain goes on from each foe to the next, as long as a bolt flies.
