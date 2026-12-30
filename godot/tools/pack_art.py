@@ -1034,6 +1034,7 @@ def pack_marks() -> dict:
             "list": {"at": [219, 43], "step": 20, "rows": 5, "wide": 190, "icon": [11, 10], "name": words(22, 5.6, 94, [26, 23, 20]), "name_free": words(22, 5.6, 104, [26, 23, 20]), "many": words(24, 5.6, 14, 24), "line": words(22, 14, 100, [23, 20, 17]), "needs": words(22, 14, 140, [23, 20, 17]), "alone": third(4.4), "mark": [128, 10], "can": [180, 10],
                      "weight": words(158, 10, 18, 24, "right"), "worth": words(186, 10, 28, [26, 22], "right"), "rule": [3, 19]},
             "nothing": words(314, 130, 160, [26, 23, 20], "center", 2, 28),
+            "news": {"words": words(112, 148, 124, [24, 21], "center", 2, 24), "strip": {"top": 141, "tall": [12, 20], "wider": 8}},
             "card": large_card(),
         },
     })
