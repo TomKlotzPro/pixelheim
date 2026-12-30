@@ -99,7 +99,7 @@
   "tally_wall": {"at": [0, 241, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
   "tapestry": {"at": [38, 241, 70, 36], "frames": 1, "foot": [35, 35], "cells": [4, 0], "hung": true},
   "telescope": {"at": [740, 98, 38, 50], "frames": 1, "foot": [19, 49], "cells": [2, 2]},
-  "throne": {"at": [224, 0, 50, 66], "frames": 1, "foot": [25, 65], "cells": [1, 1]},
+  "throne": {"at": [224, 0, 50, 66], "frames": 1, "foot": [25, 65], "cells": [3, 2]},
   "thrones": {"at": [778, 98, 54, 50], "frames": 1, "foot": [27, 49], "cells": [3, 2]},
   "tool_wall": {"at": [108, 241, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
   "treasure": {"at": [968, 241, 54, 30], "frames": 1, "foot": [27, 29], "cells": [3, 1]},

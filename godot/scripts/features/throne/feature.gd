@@ -48,7 +48,7 @@ func every_second(world: World) -> void:
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _stands(world, cell) or ThroneSeat.taken(world) != null:
 		return null
-	return Rect2(ThroneSeat.foot(cell) - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
+	return Rect2(ThroneSeat.foot(_seat(world)) - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
 
 
 func interact(world: World, cell: Vector2i) -> bool:
@@ -57,7 +57,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if ThroneSeat.taken(world) == null:
 		var seat := ThroneSeat.new()
 		seat.hero = world.player
-		seat.position = ThroneSeat.foot(cell) + Vector2.DOWN
+		seat.position = ThroneSeat.foot(_seat(world)) + Vector2.DOWN
 		world.view.actors.add_child(seat)
 	var hearing := Court.waiting(GameState)
 	if not hearing.is_empty():
@@ -82,6 +82,12 @@ func _hear(world: World, hearing: Dictionary) -> void:
 
 static func _stands(world: World, cell: Vector2i) -> bool:
 	return world.map.id == RoomArt.HOME and RoomArt.placed(world.map.id + world.map.variant, "throne").has_point(cell)
+
+
+## Of the cells the throne stands on, the one its seat is over.
+static func _seat(world: World) -> Vector2i:
+	var stands := RoomArt.placed(world.map.id + world.map.variant, "throne")
+	return Vector2i(stands.get_center().x, stands.end.y - 1)
 
 
 static func _thoughts() -> Array[String]:
