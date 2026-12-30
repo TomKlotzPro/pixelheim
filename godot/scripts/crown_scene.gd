@@ -9,47 +9,46 @@ extends TourScene
 ## their head. RevealScreen puts it in the town as its stop opens and takes it
 ## away as the tour goes.
 
-## The hero's way: from the sill of the castle's door, over its step, down to
-## the stair's last tread, where they stay; the mayor and Maren either side of them.
-const STEP := Yards.CASTLE + Vector2i.DOWN
-const SILL := Vector2(0, -10)
-const HERO := Vector2i(131, 19)
+## The hero's way: out of the castle's door and onto its stair, where they stay,
+## the mayor and Maren a tread below them.
+const DOOR := Vector2(0, -24)
+const HERO := Yards.CASTLE + Vector2i.DOWN
 const MAYOR := Vector2i(129, 19)
-## Whoever brings the crown: up the carpet from its far end, to before the hero
-## (their feet clear of it).
+## Whoever brings the crown: from beside the great fountain, where they wait,
+## round it and up the carpet to the foot of the stair (their feet clear of the
+## last cell, or it would hang over the hero's boots).
 const BEARER := "kid_pip"
-const FROM := Vector2i(131, 27)
-const BRINGS := Vector2i(131, 21)
+const BRINGS := Vector2i(131, 20)
 const SHORT := Vector2(0, 10)
+const COMES_BY: Array[Vector2i] = [Vector2i(126, 25), Vector2i(129, 24), Vector2i(131, 22)]
 ## Those who put something in it, along the carpet in the order it passes them.
 const CALLED := {
-	BEARER: FROM, "smith": Vector2i(129, 23), "innkeeper": Vector2i(133, 23), "alchemist_vex": Vector2i(128, 22), "villager_bram": Vector2i(134, 22),
-	"settler_wren": Vector2i(129, 21), "shopkeeper": Vector2i(133, 21), "elder": Vector2i(133, 19),
+	BEARER: Vector2i(126, 25), "smith": Vector2i(128, 22), "innkeeper": Vector2i(134, 22), "alchemist_vex": Vector2i(129, 21), "villager_bram": Vector2i(133, 21),
+	"settler_wren": Vector2i(128, 20), "shopkeeper": Vector2i(134, 20), "elder": Vector2i(133, 19),
 }
-## Whoever is about, in two wings as wide as the castle's gate and its towers,
-## the children first: nobody's picture on another's, a cell between two and the
-## next row in the gaps.
+## Whoever is about, in two wings from the carpet to the statues, the children
+## first: nobody's picture on another's nor on what stands there (Esplanade), a
+## cell between two and the next row in the gaps.
 const CROWD: Array[Vector2i] = [
-	Vector2i(128, 20), Vector2i(134, 20), Vector2i(127, 21), Vector2i(135, 21), Vector2i(127, 23), Vector2i(135, 23), Vector2i(126, 20), Vector2i(136, 20),
-	Vector2i(126, 22), Vector2i(136, 22), Vector2i(125, 21), Vector2i(137, 21), Vector2i(125, 23), Vector2i(137, 23), Vector2i(124, 20), Vector2i(138, 20),
-	Vector2i(124, 22), Vector2i(138, 22), Vector2i(123, 21), Vector2i(139, 21), Vector2i(123, 23), Vector2i(139, 23), Vector2i(122, 20), Vector2i(140, 20),
-	Vector2i(122, 22), Vector2i(140, 22), Vector2i(121, 21), Vector2i(141, 21), Vector2i(121, 23), Vector2i(141, 23), Vector2i(120, 22), Vector2i(142, 22),
+	Vector2i(127, 21), Vector2i(135, 21), Vector2i(126, 20), Vector2i(136, 20), Vector2i(126, 22), Vector2i(136, 22), Vector2i(125, 21), Vector2i(137, 21),
+	Vector2i(127, 23), Vector2i(135, 23), Vector2i(124, 20), Vector2i(138, 20), Vector2i(124, 22), Vector2i(138, 22), Vector2i(123, 21), Vector2i(139, 21),
+	Vector2i(122, 20), Vector2i(140, 20), Vector2i(122, 22), Vector2i(140, 22), Vector2i(123, 19), Vector2i(139, 19), Vector2i(121, 21), Vector2i(141, 21),
 ]
 const CHILDREN: Array[String] = ["kid_nell", "crowd_kid"]
 ## The carpet: nobody stands on it but them.
-const CARPET := Rect2(130 * MapView.TILE, 18 * MapView.TILE, 3 * MapView.TILE, 12.5 * MapView.TILE)
+const CARPET := Rect2(130 * MapView.TILE, 18 * MapView.TILE, 3 * MapView.TILE, 7 * MapView.TILE)
 ## The two pictures there are of it: all of them before the castle, twice as far
-## off as one plays, then the foot of the stair.
+## off as one plays, then the stair; the fountain just under what is said.
 const WIDE := 2.0
-const ALL := Vector2(131.5 * MapView.TILE, 17.0 * MapView.TILE)
-const NEAR := Vector2(131.5 * MapView.TILE, 19.0 * MapView.TILE)
+const ALL := Vector2(131.5 * MapView.TILE, 15.3 * MapView.TILE)
+const NEAR := Vector2(131.5 * MapView.TILE, 17.4 * MapView.TILE)
 ## Lower than on the other tours: the castle wants the height.
 const FOOT := 676.0
 ## How long one looks at all of them before the hero comes down, and how long
 ## that takes, and the crown coming up.
 const SEEN_S := 1.6
 const DOWN_S := 1.1
-const UP_S := 3.0
+const UP_S := 3.2
 ## Up off the cushion and down onto their head.
 const FLIGHT_S := 1.1
 const RISE := 26.0
@@ -75,13 +74,14 @@ func _init(of: World) -> void:
 
 func _ready() -> void:
 	var carpet := WorldArt.sprite("crowning", "carpet_crown")
-	carpet.position = Vector2(MapView.center(HERO).x, CARPET.position.y)
+	carpet.position = Vector2(MapView.center(HERO).x, CARPET.position.y - 2)
 	# In the evening the egg brought next (EggScene) shines on it.
 	Relief.dress(carpet, false)
-	world.view.ground.add_child(carpet)
+	# Over the great stair, which lies there too.
+	world.view.under.add_child(carpet)
 	_left.append(carpet)
 	# Before whoever carries it, and behind nobody else.
-	position = MapView.center(FROM) + Vector2(0, 1)
+	position = MapView.center(COMES_BY[0]) + Vector2(0, 1)
 	var cushion := WorldArt.sprite("furniture", "cushion")
 	cushion.position = CARRIED
 	add_child(cushion)
@@ -94,10 +94,13 @@ func _ready() -> void:
 func come_down() -> void:
 	_begin()
 	var hero := world.player
-	var from := MapView.center(STEP) + SILL
 	var to := MapView.center(HERO)
-	_now.tween_method(func(way: float) -> void: _hero_at(from.lerp(to, way)), 0.0, 1.0, seconds(DOWN_S))
+	# Over the castle's picture till they are past its foot.
+	hero.z_index = 1
+	_now.tween_method(func(way: float) -> void: _hero_at((to + DOOR).lerp(to, way)), 0.0, 1.0, seconds(DOWN_S))
+	_now.parallel().tween_property(hero, "modulate:a", 1.0, seconds(0.2)).from(0.0)
 	_now.tween_callback(func() -> void:
+		hero.z_index = 0
 		hero.face(Vector2.DOWN)
 		hero.drawing.play("idle")
 		_look(to))
@@ -116,16 +119,18 @@ func bring_up(takes := UP_S) -> void:
 	_begin()
 	_brought = true
 	var bearer := _one(BEARER)
-	var from := MapView.center(FROM)
-	var to := MapView.center(BRINGS) + SHORT
+	var up := Curve2D.new()
+	for cell in COMES_BY:
+		up.add_point(MapView.center(cell))
+	up.add_point(MapView.center(BRINGS) + SHORT)
 	_now.tween_method(func(way: float) -> void:
-		var at := from.lerp(to, way)
+		var at := up.sample_baked(way * up.get_baked_length())
 		position = at + Vector2(0, 1)
 		if bearer != null:
 			bearer.walked(at)
 		for id: String in CALLED:
 			var by := _one(id)
-			if id != BEARER and by != null and not GameState.settings.reduce_motion and not by.has_meta("glad") and by.position.y >= at.y - 4:
+			if id != BEARER and by != null and not GameState.settings.reduce_motion and not by.has_meta("glad") and by.position.y >= at.y - 4 and absf(at.x - middle.x) < 4:
 				by.set_meta("glad", true)
 				RevealScreen.hop(by, 1), 0.0, 1.0, seconds(takes))
 	_now.tween_callback(func() -> void:
@@ -162,11 +167,11 @@ func put_on() -> void:
 			thrown.tween_interval(APART_S))
 
 
-## On their head at once: somebody hurries on to what comes after it.
+## On their head at once, and the cushion put down: somebody hurries on to what
+## comes after it.
 func settle() -> void:
-	if owed.is_valid():
-		_crown.hide()
-		_landed()
+	hide()
+	_landed()
 
 
 ## Petals by the basketful, from the battlements either side of the gate and
@@ -188,4 +193,6 @@ func _landed() -> void:
 
 func _exit_tree() -> void:
 	_landed()
+	world.player.z_index = 0
+	world.player.modulate.a = 1.0
 	super()

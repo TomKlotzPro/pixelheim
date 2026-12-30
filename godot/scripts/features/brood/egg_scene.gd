@@ -1,28 +1,36 @@
 class_name EggScene
 extends TourScene
 ## areas: town story
-## The dragon's egg brought to whoever wears the crown (Brood). A shadow goes
-## over the square; Fafnyr comes down, people make room, and he puts it at the
+## The dragon's egg brought to whoever wears the crown (Brood), before their
+## castle. A shadow goes over it; Fafnyr comes down, people make room, and he puts it at the
 ## hero's feet out of his own mouth, looks at them, and goes. Before he is free
 ## two miners push it up the road instead. Then the hero takes it up out of its
-## straw. RevealScreen has it there for its tour, on the square or on the
-## castle's step, and the egg is theirs as the tour goes, seen or skipped.
+## straw. RevealScreen has it there for its tour, the day of the crowning or
+## another one, and the egg is theirs as the tour goes, seen or skipped.
 
 ## How long each of its three stops plays, before its words.
 const PASSES_S := 2.4
 const COMES_S := 5.2
 const TAKEN_S := 5.0
-## From the hero: where the egg is laid, where the cart stops, and where the
-## camera looks. On the square, down the carpet; on the step, along the street.
-const SQUARE := {"laid": Vector2(4, 36), "cart": Vector2(58, 58), "view": Vector2(40, 24)}
-const STEP := {"laid": Vector2(24, 7), "cart": Vector2(74, 10), "view": Vector2(60, 0)}
-## Where he stands to put it down, from the egg; where he comes from, and how
-## high.
-const HIS_FEET := Vector2(86, 8)
+## From the hero, on the castle's stair: where the egg is laid, down the carpet;
+## where Pip keeps out of the way, by the mayor, and gets too near.
+const LAID := Vector2(4, 36)
+const PIP := Vector2(-15, 16)
+const TOO_NEAR := LAID + Vector2(17, -3)
+## Where he stands to put it down, beside the stair, the room his picture takes
+## there, and what one looks at meanwhile; where he comes from, and how high.
+const HE_STANDS := LAID + Vector2(86, 8)
+const HE_FILLS := Rect2(-68, -104, 146, 116)
+const LOOKS := Vector2(40, 28)
 const FROM := Vector2(250, -40)
 const HIGH := 190.0
-## The way the cart comes, up off the road.
-const ROAD := Vector2(170, 24)
+## The miners' way: up the avenue behind the statues to beside the great
+## fountain, where the cart stops, then she alone round it and up the carpet;
+## and what one looks at.
+const CART := Vector2(-86, 112)
+const ROAD := Vector2(-190, 6)
+const SHE_COMES: Array[Vector2] = [CART + Vector2(30, 2), Vector2(-32, 96), Vector2(-4, 64), LAID + Vector2(-16, 3)]
+const LOOKS_LOW := Vector2(-28, 54)
 ## His head down over it: a picture of his lying down.
 const BOWED := 1
 ## The egg over the ground, on the cart's straw and in somebody's arms, held
@@ -42,21 +50,20 @@ const GLOW := 0.3
 var by_dragon := false
 ## What must be over before any of it (the crown on their head).
 var after := Callable()
-var _place: Dictionary
 var _egg: Node2D
 var _shadow: AnimatedSprite2D
 var _dragon: AnimatedSprite2D
 var _miners: Array[AnimatedSprite2D] = []
 var _cart: Sprite2D
+var _pips: Tween
 
 
-func _init(of: World, on_step := false) -> void:
-	super(of, MapView.center(CrownScene.STEP if on_step else CrownScene.HERO))
-	_place = STEP if on_step else SQUARE
+func _init(of: World) -> void:
+	super(of, MapView.center(CrownScene.HERO))
 
 
 func view() -> Vector2:
-	return middle + _place["view"]
+	return middle + (LOOKS if by_dragon else LOOKS_LOW)
 
 
 ## One of the egg's pictures, `raised` over the ground it is sorted on, its
@@ -78,13 +85,14 @@ static func burning(piece: String, raised := 0.0) -> Node2D:
 
 # ---- 1. The shouting stops ---------------------------------------------------------
 
-## His shadow over the square, everybody's eyes after it; or everybody turned
+## His shadow over them all, everybody's eyes after it; or everybody turned
 ## to the road.
 func pass_over() -> void:
 	_begin()
+	_send_pip(PIP)
 	if not by_dragon:
 		_now.tween_interval(seconds(0.4))
-		_now.tween_callback(_look.bind(_at("cart") + Vector2(120, 0)))
+		_now.tween_callback(_look.bind(middle + CART + ROAD))
 		return
 	_shadow = AnimatedSprite2D.new()
 	_shadow.sprite_frames = Figures.frames(Remembers.FREED)
@@ -106,6 +114,7 @@ func pass_over() -> void:
 
 func bring() -> void:
 	_begin()
+	_send_pip(PIP)
 	if _shadow != null:
 		_shadow.hide()
 	if by_dragon:
@@ -115,7 +124,7 @@ func bring() -> void:
 
 
 func _come_down() -> void:
-	var lands := _at("laid") + HIS_FEET
+	var lands := middle + HE_STANDS
 	_dragon = _figure(Remembers.FREED, lands)
 	var stood := _dragon.position.y
 	_dragon.play(_way_of("fly"))
@@ -150,8 +159,10 @@ func _fly(off: float, ground: Vector2, stood: float) -> void:
 
 
 func _push_it_up() -> void:
-	var stops := _at("cart")
+	var stops := middle + CART
 	_cart = WorldArt.sprite("things", "cart_straw")
+	# Its shafts are behind it, from wherever it comes.
+	_cart.scale.x = -1
 	_stand(_cart, stops)
 	_egg = burning("egg", ON_CART)
 	_stand(_egg, stops)
@@ -159,32 +170,34 @@ func _push_it_up() -> void:
 	_now.tween_method(func(off: float) -> void:
 		var at := stops + ROAD * off
 		_cart.position = at
-		_egg.position = at + Vector2(-2, 1)
-		_step(_miners[0], at + Vector2(30, 0), "left")
-		_step(_miners[1], at + Vector2(-30, 2), "left")
-		_look(at), 1.0, 0.0, seconds(3.4))
-	_now.tween_interval(seconds(0.5))
+		_egg.position = at + Vector2(2, 1)
+		_step(_miners[0], at + Vector2(-30, 0), "right")
+		_step(_miners[1], at + Vector2(30, 2), "right")
+		_look(at), 1.0, 0.0, seconds(2.8))
+	_now.tween_interval(seconds(0.3))
 	# She alone carries it from there.
-	var from := stops + Vector2(-30, 2)
+	var way_up := Curve2D.new()
+	for at in SHE_COMES:
+		way_up.add_point(middle + at)
 	_now.tween_callback(func() -> void:
 		_egg.queue_free()
 		_egg = burning("egg", IN_ARMS)
-		_stand(_egg, from - HELD))
+		_stand(_egg, middle + SHE_COMES[0] + HELD))
 	_now.tween_method(func(way: float) -> void:
-		var at := from.lerp(_at("laid") + Vector2(16, 3), way)
-		_step(_miners[1], at, "left")
-		_egg.position = at + Vector2(-HELD.x, HELD.y)
-		_look(at), 0.0, 1.0, seconds(1.0))
+		var at := way_up.sample_baked(way * way_up.get_baked_length())
+		_step(_miners[1], at, "right")
+		_egg.position = at + HELD
+		_look(at), 0.0, 1.0, seconds(2.0))
 	_now.tween_callback(func() -> void:
 		_egg.queue_free()
 		_lay()
-		_miners[1].play("idle_left"))
+		_miners[1].play("idle_right"))
 
 
 ## It lies there, in its straw.
 func _lay() -> void:
 	_egg = burning("egg_nest")
-	_stand(_egg, _at("laid"))
+	_stand(_egg, middle + LAID)
 	Sound.play("step_grass")
 	if not GameState.settings.reduce_motion:
 		world.fx.dust(_egg.position, true)
@@ -206,23 +219,20 @@ func take_up() -> void:
 			_dragon.play(_way_of("fly"))
 			_dragon.get_parent().z_index = 50
 			Sound.play("dragon_embers")
-			_wind(_at("laid") + HIS_FEET)
+			_wind(middle + HE_STANDS)
 			_hat())
-		_now.tween_method(_fly.bind(_at("laid") + HIS_FEET, _dragon.position.y), 0.0, 1.0, seconds(1.7)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		_now.tween_method(_fly.bind(middle + HE_STANDS, _dragon.position.y), 0.0, 1.0, seconds(1.7)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		_now.tween_callback(func() -> void: _dragon.get_parent().hide())
-	var pip := _one("kid_pip")
-	if pip != null:
-		var from := pip.position
-		_now.tween_method(func(way: float) -> void: pip.walked(from.lerp(_at("laid") + Vector2(17, -3), way)), 0.0, 1.0, seconds(0.7))
-		_now.tween_callback(func() -> void: pip.look_to(Vector2i.LEFT))
+	_now.tween_callback(_send_pip.bind(TOO_NEAR))
+	_now.tween_interval(seconds(0.7))
 	_now.tween_interval(seconds(0.5))
 	_now.tween_callback(func() -> void:
-		world.player.face(_at("laid") - middle)
+		world.player.face(LAID)
 		world.player.drawing.hold_out("reach"))
 	_now.tween_interval(seconds(0.45))
 	_now.tween_callback(func() -> void:
 		_egg.queue_free()
-		_stand(WorldArt.sprite("things", "egg_straw"), _at("laid"))
+		_stand(WorldArt.sprite("things", "egg_straw"), middle + LAID)
 		_look(middle)
 		world.player.face(Vector2.RIGHT)
 		world.player.drawing.hold_out()
@@ -238,8 +248,19 @@ func _begin() -> void:
 	super()
 
 
-func _at(what: String) -> Vector2:
-	return middle + _place[what]
+## Pip, who came with the crown, off to `there` (from the hero).
+func _send_pip(there: Vector2) -> void:
+	var pip := _one("kid_pip")
+	if pip == null:
+		return
+	if _pips != null:
+		_pips.kill()
+	var from := pip.position
+	_pips = create_tween()
+	_pips.tween_method(func(way: float) -> void: pip.walked(from.lerp(middle + there, way)), 0.0, 1.0, seconds(0.6))
+	_pips.tween_callback(func() -> void:
+		pip.gait.halt()
+		pip.look_to(Vector2i(LAID - there)))
 
 
 func _stand(thing: Node2D, at: Vector2) -> void:
@@ -282,20 +303,30 @@ func _look(at: Vector2) -> void:
 	world.player.drawing.play("idle")
 
 
-## Those who stood where he lands are somewhere else, either side of his head.
+## Those who stood where he lands run to the nearest ground there is round him.
 func _make_room() -> void:
+	var his := Rect2(middle + HE_STANDS + HE_FILLS.position, HE_FILLS.size)
+	var ground := OpenGround.new(world.view, his.get_center())
+	ground.take(Vector2.ZERO, his)
+	ground.take(middle, OpenGround.FACE)
 	var gone := {}
 	for one: Npc in _people():
-		var over := one.position.x - middle.x
-		if over > 20.0:
-			gone[one] = [one.position, one.position + Vector2(42, -46) if over > 40.0 else Vector2(-2, -34)]
+		if his.intersects(one.figure()):
+			gone[one] = [one.position, one.position]
+		else:
+			ground.take(one.position)
+	for one: Npc in gone:
+		var to := ground.nearest(one.position)
+		if to != Vector2.INF:
+			gone[one][1] = to
+			ground.take(to)
 	if gone.is_empty():
 		return
 	var run := create_tween()
 	run.tween_method(func(way: float) -> void:
 		for one: Npc in gone:
 			one.walked(gone[one][0].lerp(gone[one][1], way)), 0.0, 1.0, seconds(0.6))
-	run.tween_callback(func() -> void: _look(_at("laid") + HIS_FEET))
+	run.tween_callback(func() -> void: _look(middle + HE_STANDS))
 
 
 ## The mayor keeps his on.

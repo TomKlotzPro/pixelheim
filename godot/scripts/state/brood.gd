@@ -72,8 +72,8 @@ static func looked_at(town: SettlementState, day: int) -> String:
 	return said[day % said.size()]
 
 
-## Its stops on the tour (RevealScreen), on the square after the crown or, for
-## a hero crowned before it, `short`, on the castle's step.
+## Its stops on the tour (RevealScreen), before the castle after the crown or,
+## `short`, for a hero crowned before anybody thought of it.
 static func stops(state: GameStateScript, scene: EggScene, short := false) -> Array[Dictionary]:
 	var by := "fafnyr" if Homecoming.dragon_done(state.progression) else "miners"
 	scene.by_dragon = by == "fafnyr"
@@ -81,7 +81,7 @@ static func stops(state: GameStateScript, scene: EggScene, short := false) -> Ar
 	for step: Array in [["hush", scene.pass_over, EggScene.PASSES_S, ""], ["comes", scene.bring, EggScene.COMES_S, "ui_page"], ["taken", scene.take_up, EggScene.TAKEN_S, "rare_drop"]]:
 		var said: Dictionary = words()[step[0]]
 		said = said.get(by, said)
-		out.append({"at": scene.middle, "view": scene.view(), "line": said["line"], "detail": said["detail"], "play": step[1], "seconds": step[2], "sound": step[3]})
+		out.append({"at": scene.middle, "view": scene.view(), "line": said["line"], "detail": said["detail"], "play": step[1], "seconds": step[2], "sound": step[3], "near": CameraRig.ZOOM, "foot": CrownScene.FOOT})
 	if short:
 		out.pop_front()
 		out[0].merge({"hero": scene.middle, "stays": true})

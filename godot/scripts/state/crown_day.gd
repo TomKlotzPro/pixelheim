@@ -25,7 +25,7 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	if Crowning.CROWNED not in seen:
 		var slept := Crowning.NIGHT in seen
 		var step := Text.t("Go and see who is whispering outside") if slept else Text.t("Sleep in your castle tonight")
-		out.append(_told("crowning", Text.t("Your castle"), step, Text.t("The village is up to something. Nobody will say what. Pip nearly did."), "" if slept else "bed_straw", CrownScene.STEP))
+		out.append(_told("crowning", Text.t("Your castle"), step, Text.t("The village is up to something. Nobody will say what. Pip nearly did."), "" if slept else "bed_straw", CrownScene.HERO))
 		return out
 	if Country.due(state):
 		out.append(_told("country", Text.t("Five villages, one crown"), Text.t("Go and see who has come to the square"), Text.t("The mayor has a list of names. He won't say for what."), ""))

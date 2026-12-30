@@ -231,15 +231,15 @@ const WISHES := [
 	{"art": "flagpole", "cell": Vector2i(34, 16), "wish": "wish_aldric_flag"},
 ]
 ## What the crown's answers lay out (Court), each by the answer's key, on the
-## spot it is about: Pip's haunt on the square or the castle's door, the
-## fountain's foot or before the inn's windows, Ana's flowers, the castle's
-## own step again, Old Hessa's shrine or as far down as the green, Odo's door,
+## spot it is about: Pip's haunt on the square or beside the castle's stair,
+## the fountain's foot or before the inn's windows, Ana's flowers, the other
+## side of the stair, Old Hessa's shrine or as far down as the green, Odo's door,
 ## the forge's yard or the brewery's, Serra's barn or the castle's lawn, and
 ## the fountain's west side. One takes the place of what stood on its cell: the
 ## smith's anvil, put to bed.
 const RULINGS := [
 	{"art": "goose_sign", "cell": Vector2i(38, 31), "paved": true, "ruling": "court:goose:ban"},
-	{"art": "goose_guard", "cell": Vector2i(12, 26), "paved": true, "ruling": "court:goose:guard"},
+	{"art": "goose_guard", "cell": Vector2i(122, 19), "ruling": "court:goose:guard"},
 	{"art": "bard_stool", "cell": Vector2i(43, 25), "paved": true, "ruling": "court:song:noon"},
 	{"art": "lute_bed", "cell": Vector2i(50, 13), "ruling": "court:song:lullaby"},
 	{"art": "eggs", "cell": Vector2i(14, 14), "ruling": "court:eggs:yours"},
@@ -247,8 +247,8 @@ const RULINGS := [
 	{"art": "gate_open", "cell": Vector2i(12, 13), "flat": true, "ruling": "court:eggs:gate"},
 	{"art": "fence_8", "cell": Vector2i(13, 13), "ruling": "court:eggs:gate"},
 	{"art": "bench", "cell": Vector2i(14, 13), "ruling": "court:eggs:gate"},
-	{"art": "gifts", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:none"},
-	{"art": "cheese_tax", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:cheese"},
+	{"art": "gifts", "cell": Vector2i(139, 19), "ruling": "court:tax:none"},
+	{"art": "cheese_tax", "cell": Vector2i(139, 19), "ruling": "court:tax:cheese"},
 	{"art": "wardrobe", "cell": Vector2i(13, 5), "paved": true, "ruling": "court:wardrobe:stays"},
 	{"art": "wardrobe_home", "cell": Vector2i(46, 29), "paved": true, "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
@@ -256,7 +256,7 @@ const RULINGS := [
 	{"art": "anvil_bed", "cell": Vector2i(62, 16), "ruling": "court:anvil:mattress"},
 	{"art": "bottle_line", "line": 3, "cell": Vector2i(28, 15), "ruling": "court:anvil:strings"},
 	{"art": "mother_carpet", "cell": Vector2i(74, 20), "flat": true, "ruling": "court:mother:carpet"},
-	{"art": "tea_table", "cell": Vector2i(19, 28), "ruling": "court:mother:tea"},
+	{"art": "tea_table", "cell": Vector2i(143, 18), "ruling": "court:mother:tea"},
 	{"art": "coins_drying", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:lend"},
 	{"art": "wish_chair", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:leave"},
 ]

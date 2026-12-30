@@ -58,7 +58,7 @@ func test_everybody_stands_on_open_ground_and_nobody_on_another() -> void:
 		assert_true(map.is_walkable(at), str(at))
 		var figure := Rect2(MapView.center(at) + OpenGround.FIGURE.position, OpenGround.FIGURE.size)
 		assert_eq(places.filter(func(other: Vector2i) -> bool: return figure.intersects(Rect2(MapView.center(other) + OpenGround.FIGURE.position, OpenGround.FIGURE.size))).size(), 1, str(at))
-		assert_eq(figure.intersects(CrownScene.CARPET), at in [CrownScene.HERO, CrownScene.BRINGS, CrownScene.FROM], str(at))
+		assert_eq(figure.intersects(CrownScene.CARPET), at in [CrownScene.HERO, CrownScene.BRINGS], str(at))
 	for id: String in CrownScene.CALLED.keys() + CrownScene.CHILDREN:
 		assert_true(not Npcs.by_id(id, []).is_empty() or id.begins_with("crowd_"), id)
 

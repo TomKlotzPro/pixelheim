@@ -524,14 +524,19 @@ func close() -> void:
 	for index: int in _rises:
 		_stand(index)
 	for figure in _folk:
-		figure.queue_free()
+		var gone := figure.create_tween()
+		gone.tween_property(figure, "modulate:a", 0.0, TourScene.seconds(0.4))
+		gone.tween_callback(figure.queue_free)
 	for stop in stops:
 		if stop.has("set"):
 			stop["set"].queue_free()
 	for villager in _come:
 		villager.fete = false
 		villager.unmarked = false
-		villager.place_at(villager.cell)
+		if villager.position.distance_to(MapView.center(villager.cell)) > world.camera_rig.view_rect().size.x:
+			villager.head_back()
+		else:
+			villager.place_at(villager.cell)
 		villager.sync_to_physics = true
 	if not _hero_was.is_empty():
 		_stand_hero(_hero_was[0], _hero_was[1])

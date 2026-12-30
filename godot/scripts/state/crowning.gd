@@ -65,7 +65,7 @@ static func stops(state: GameStateScript, scene: CrownScene) -> Array[Dictionary
 	var wide := {"at": hero, "view": CrownScene.ALL, "near": CrownScene.WIDE, "foot": CrownScene.FOOT}
 	var near := {"at": hero, "view": CrownScene.NEAR, "near": CameraRig.ZOOM, "foot": CrownScene.FOOT}
 	var first := {
-		"hero": MapView.center(CrownScene.STEP) + CrownScene.SILL, "stays": true, "called": placed(CrownScene.CALLED), "crowd": CrownScene.CROWD.map(MapView.center),
+		"hero": hero + CrownScene.DOOR, "stays": true, "called": placed(CrownScene.CALLED), "crowd": CrownScene.CROWD.map(MapView.center),
 		"first": CrownScene.CHILDREN, "kept": CrownScene.CARPET, "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": CrownScene.MAYOR.x, "y": CrownScene.MAYOR.y, "face": "right"}],
 		"takes": CrownScene.SEEN_S, "play": scene.come_down, "seconds": CrownScene.DOWN_S,

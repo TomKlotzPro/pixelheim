@@ -1,5 +1,5 @@
 """What is laid out before the castle on the day of the crowning (scripts/crown_scene.gd): the red carpet, from the door's step down the great
-stair and out over the stones.
+stair and over the stones to the fountain.
 
 python -B crowning.py [folder]: draws it again from nothing: crowning.png, crowning.json."""
 import sys
@@ -8,7 +8,7 @@ from things_village import *
 G, R = 'gilt', 'red'
 ## The stair under it (royal_great.py's `stair_great`): how deep each of its treads is, the riser's two rows with it.
 TREADS = [6, 6, 5, 5, 5, 5]
-LONG = 200
+LONG = 108
 
 
 def carpet():
@@ -32,7 +32,7 @@ def carpet():
     c.rect(x0, y1 - 5, x1, y1 - 3, C(G, 3)); c.rect(x0, y1 - 3, x1, y1 - 3, C(G, 1)); c.rect(x0, y1, x1, y1, C(R, 0))
     for x in range(x0, x1 + 1, 2):
         c.rect(x, y1 + 1, x, y1 + 1 + (x % 6 == 1), C(G, 3))
-    return c, {'foot': [c.w // 2, 1], 'cells': [3, 12], 'flat': True}
+    return c, {'foot': [c.w // 2, 1], 'cells': [3, 7], 'flat': True}
 
 
 def _rows(c, y0, y1):
