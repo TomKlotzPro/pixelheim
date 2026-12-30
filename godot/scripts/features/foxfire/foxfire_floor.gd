@@ -204,8 +204,8 @@ func _process(delta: float) -> void:
 		_bloom = Vector4.ZERO
 	else:
 		_tread(world.player, STEP, FELT)
-		if world.companion != null:
-			_tread(world.companion, THEIR_STEP, THEIRS)
+		for friend in world.friends():
+			_tread(friend, THEIR_STEP, THEIRS)
 		var seen := world.camera_rig.view_rect(32.0)
 		for foe: Node2D in get_tree().get_nodes_in_group("mobs"):
 			if seen.has_point(foe.global_position):

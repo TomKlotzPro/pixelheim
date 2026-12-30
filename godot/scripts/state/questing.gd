@@ -811,6 +811,7 @@ func bells_dawn() -> void:
 	owner.mark_seen(Bells.dawn_id())
 	owner.mark_seen(Bells.collar_id())
 	owner.hero.xp += int(Bells.fafnyr_spec()["xp"])
+	owner.spoils.teach(int(Bells.fafnyr_spec()["xp"]))
 	owner.save_now()
 
 

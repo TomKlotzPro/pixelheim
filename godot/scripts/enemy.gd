@@ -284,7 +284,7 @@ func _physics_process(delta: float) -> void:
 
 ## The tick of the state it is in: its `velocity` for the tick, or the next
 ## state. Returns the way to whom it goes for: the hero, `to_player` away, or
-## the companion while it is on them.
+## a friend of theirs while it is on them.
 func _act(to_player: Vector2, delta: float) -> Vector2:
 	var player: CharacterBody2D = world.player
 	var to_target := to_player
@@ -301,7 +301,7 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 		EnemyState.CHASE:
 			attack.pick()
 			var aim := attack.aim(to_player)
-			if attack.at_companion:
+			if attack.at_friend():
 				to_target = aim
 			# At bay, the fight is where it stands, not a leash from home.
 			var leash := global_position if at_bay else home
@@ -539,7 +539,7 @@ func at_peace() -> bool:
 ## nearer than the ring waits has a place in it too, always at its nearest
 ## (`waits_in_ring`, Packs.ring): walking straight in, it stood on the others.
 func in_ring() -> bool:
-	return hunting and not dying and EnemyState.fighting(state) and not boss_like and not hunts_wagon() and not attack.at_companion and attack.shot.is_empty()
+	return hunting and not dying and EnemyState.fighting(state) and not boss_like and not hunts_wagon() and not attack.at_friend() and attack.shot.is_empty()
 
 
 ## Whether the companion goes in on it: on a named foe only once its blow has

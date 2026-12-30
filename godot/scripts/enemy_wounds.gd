@@ -57,8 +57,8 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 		foe.world.atmosphere.sparks(foe.global_position + (from - foe.global_position).normalized() * 6.0 + foe.chest)
 	_push(from, Juice.shove(crit or heavy, blocked))
 	lose(damage, Color(1, 0.95, 0.85), crit)
-	if foe.world.companion != null:
-		foe.world.companion.hero_fights(had - int(foe.fighter["hp"]))
+	for friend in foe.world.friends():
+		friend.hero_fights(had - int(foe.fighter["hp"]), foe)
 	_show_blow(from, crit, blocked, heavy)
 	_answer()
 	_afflict(infliction)
@@ -152,19 +152,23 @@ func _turned(damage: int, from: Vector2) -> int:
 	return foe.trick.takes(damage, from) if foe.trick != null else damage
 
 
-## The companion's blow: turned as the hero's are, the foe theirs to answer.
-## A heavy one flashes and shoves as a finisher does, a plain one takes
-## health and no more, so it never breaks up the hero's own fight.
-func take_help(damage: int, from: Vector2, heavy: bool) -> void:
+## The blow of `by`, a friend of the hero's: turned as the hero's are, the foe
+## theirs to answer if it minds them (Companion.minded). A heavy one flashes
+## and shoves as a finisher does, a plain one takes health and no more, so it
+## never breaks up the hero's own fight.
+func take_help(damage: int, by: Companion, heavy: bool) -> void:
 	if foe.dying or foe.faded or foe.state == EnemyState.PILE:
 		return
-	foe.attack.companion_struck = GameClock.played()
+	var from := by.global_position
+	if by.minded():
+		foe.attack.companion_struck = GameClock.played()
+		foe.attack.struck_by = by
 	if heavy:
 		_push(from, Juice.shove(true, false))
 		Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS)
 		foe.world.fx.skills.impact(foe, from, SkillFx.IMPACT_ALPHA, true)
 		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
-	chip(_turned(damage, from), Companion.BLOW, "cheese_thud")
+	chip(_turned(damage, from), Companion.BLOW, by.thud())
 	_boss_falls()
 
 

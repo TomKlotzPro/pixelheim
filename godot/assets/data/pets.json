@@ -1,5 +1,5 @@
 {
-  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here.",
+  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here.",
   "every": 5,
   "home": 0.5,
   "kinds": [
@@ -9,7 +9,8 @@
       "tier": 1,
       "price": 150,
       "coats": [{"id": "fawn", "name": "Fawn"}, {"id": "black", "name": "Black"}, {"id": "russet", "name": "Russet"}],
-      "ages": ["Puppy", "Young dog", "Big dog", "Guard dog", "Royal mastiff"]
+      "ages": ["Puppy", "Young dog", "Big dog", "Guard dog", "Royal mastiff"],
+      "fights": {"kind": "guards", "health": [0.6, 0.75, 0.9, 1.1, 1.3], "blow": [1.1, 1.15, 1.2, 1.25, 1.3], "every": 1.7, "draws": [1, 1, 2, 2, 3]}
     },
     {
       "id": "cat",
@@ -17,7 +18,8 @@
       "tier": 1,
       "price": 150,
       "coats": [{"id": "grey", "name": "Grey"}, {"id": "ginger", "name": "Ginger"}, {"id": "black", "name": "Black"}],
-      "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"]
+      "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"],
+      "fights": {"kind": "pounces", "health": [0.4, 0.5, 0.6, 0.7, 0.8], "blow": [1.6, 1.65, 1.7, 1.75, 1.8], "every": 2.6, "draws": 0}
     }
   ]
 }

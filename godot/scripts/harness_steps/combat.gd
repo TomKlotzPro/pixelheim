@@ -225,10 +225,10 @@ func step_fight() -> void:
 		await _die()
 
 
-## A step after a foe gone for the companion, as a player takes (alone, it
+## A step after a foe gone for a friend of the hero's, as a player takes (alone, it
 ## comes to the hero, who stands): a second at most, to a blade's reach.
 func _close_on(foe: Enemy) -> void:
-	if world.companion == null or Reach.swing(world.player.art["attack"]).get("shot", false):
+	if world.friends().is_empty() or Reach.swing(world.player.art["attack"]).get("shot", false):
 		return
 	for _tick in 60:
 		if not is_instance_valid(foe) or foe.dying or foe.global_position.distance_to(world.player.global_position) < 22.0:

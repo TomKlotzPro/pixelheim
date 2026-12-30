@@ -737,8 +737,7 @@ func _alive() -> void:
 	# and so is whoever walks with the hero.
 	var held: Array[Node] = get_tree().get_nodes_in_group("mobs")
 	held.append(world.player)
-	if world.companion != null:
-		held.append(world.companion)
+	held.append_array(world.friends())
 	for node: Node in held:
 		if node.is_queued_for_deletion():
 			continue
