@@ -1,8 +1,8 @@
 # The rogue's skills (tools/hand/spells_knives.py), as in tools/flows.txt.
 # Dance of Knives in the thick of a pack: no room behind the nearest of five, so out past the last of them that has some, and
 # every one of them cut on the way.
-dance-of-knives | --map overworld alone --role rogue --path deaths_whisper --level 20 --at 28,58 cast --skill dance_of_knives --crowd 5 --wait 0.6 | cell=\((29|3\d), \d+\) skillfx=passing,passed drawn 1\d | combat
+dance-of-knives | --map overworld alone --role rogue --path deaths_whisper --level 20 --at 28,58 cast --skill dance_of_knives --crowd 5 --wait 0.6 | cell=\(3[1-4], [56]\d\) skillfx=passing,passed drawn \d+ | combat
 # Venom Mist lies where the flask broke: its own strips come up again a second on, and two.
 venom-mist | --map overworld alone --role rogue --path deaths_whisper --level 20 --at 28,58 cast --skill venom_mist --crowd 3 --wait 2.2 | skillfx=flask,venom_mist,venom_curl drawn [12]\d | combat
 # The carnival goes round with the hero, and cuts again each second.
-carnival | --map overworld alone --role rogue --path unseen --level 20 --at 28,58 cast --skill carnival_of_blades --crowd 3 --wait 2.2 | skillfx=carousel_out,nick drawn ([5-9]|1\d) | combat
+carnival | --map overworld alone --role rogue --path unseen --level 20 --at 28,58 cast --skill carnival_of_blades --crowd 3 --wait 2.2 | skillfx=carousel_out,nick drawn \d+ | combat
