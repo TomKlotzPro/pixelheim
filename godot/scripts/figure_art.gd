@@ -13,8 +13,10 @@ class_name FigureArt
 ## "body" a sword hits, the "lift" of what flies, the "stride" it walks at. A
 ## line that tells no columns is a person's: they all move by one table, the
 ## rig's (hero/rig.json), a villager with a "task" of their own after it.
-## Three rows are a person: front, side (to the right), back. Two are a beast:
-## towards us and away, both going right. The left is the right, mirrored. A
+## Three rows are a person: front, side (to the right), back; five, the hero,
+## whose last two are the ways between, down and right, then up and right. Two
+## are a beast: towards us and away, both going right. The left is the right,
+## mirrored. A
 ## sheet wider than a phone's browser takes is folded: its "line" is how many
 ## columns stand on a line, the rest on further lines of as many rows.
 
@@ -26,6 +28,10 @@ const GROUND := 4.0
 ## Each way's row, and whether it is mirrored. A beast going down or up shows
 ## the side it last turned to (`side`): its "_left" is the other one.
 const PERSON := {"down": [0, false], "right": [1, false], "up": [2, false], "left": [1, true]}
+const HERO := {
+	"down": [0, false], "right": [1, false], "up": [2, false], "left": [1, true],
+	"down_right": [3, false], "up_right": [4, false], "up_left": [4, true], "down_left": [3, true],
+}
 const BEAST := {
 	"down": [0, false], "right": [0, false], "up": [1, false], "left": [0, true],
 	"down_left": [0, true], "up_left": [1, true],
@@ -182,7 +188,7 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 	var image := sheet.get_image()
 	var line := int(said.get("line", image.get_width() / size.x))
 	var rows: int = (said["rows"] as Array).size() if said.has("rows") else image.get_height() / size.y
-	var ways := PERSON if rows == 3 else BEAST
+	var ways: Dictionary = {3: PERSON, 5: HERO}.get(rows, BEAST)
 	var out := SpriteFrames.new()
 	out.remove_animation("default")
 	# What it stands on, for its shadow: its body's width along its ground

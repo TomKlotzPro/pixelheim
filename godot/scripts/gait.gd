@@ -10,7 +10,7 @@ extends RefCounted
 ## and a walker that stops holds its last step a breath before settling, so a
 ## hitch in the input or the chase never flashes the idle.
 ##
-## The figures' sheets draw eight ways, the four between the four too
+## The hero's sheets draw eight ways, the four between the four too
 ## (PIX-293). A sheet that draws them walks a diagonal facing it and turns
 ## through them: a quarter turn shows the way between a moment, so down then
 ## right reads as one smooth step, not a snap. Tom found the hero sliding
@@ -244,6 +244,8 @@ func _lift(anim: String, frame: int) -> void:
 		return
 	var rise := 0
 	if GameState.settings.reduce_motion:
-		var rises := Figures.rises(sprite.sprite_frames, anim)
+		# A way between is set down as its side is: its feet, one before the
+		# other up the picture, tell nothing of the body's rise.
+		var rises := Figures.rises(sprite.sprite_frames, anim.replace("down_", "").replace("up_", ""))
 		rise = rises[frame] if frame < rises.size() else 0
 	sprite.offset.y = float(rise)

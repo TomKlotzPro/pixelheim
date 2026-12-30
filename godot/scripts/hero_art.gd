@@ -11,7 +11,10 @@ const FOLDER := FigureArt.FOLDER + "hero/"
 const CELL := 48
 ## The rows of a head seen from the front, down to its chin.
 const CHIN := 23
-const FACINGS := {"down": "front", "right": "side", "left": "side", "up": "back"}
+const FACINGS := {
+	"down": "front", "right": "side", "left": "side", "up": "back",
+	"down_right": "quarter", "down_left": "quarter", "up_right": "away", "up_left": "away",
+}
 ## What a hero's own look is chosen from (HeroState's `look`), by the names of
 ## the drawings and of hero.json's tones; the first of each is what is drawn
 ## when nobody chose, and is never kept.
@@ -102,9 +105,9 @@ static func _dress(worn: Dictionary) -> Image:
 	var weapon := String(wanted.get("weapon", ["weapon_"])[0]).trim_prefix("weapon_")
 	var behind: Dictionary = said["weapon_first"].get(weapon, {})
 	var both_hands: Array = said["both_hands"].get(weapon, [])
-	for row in 3:
+	for row in (said["facings"] as Array).size():
 		var facing: String = said["facings"][row]
-		for column in size.x / CELL:
+		for column in int(said["drawn"][facing]):
 			var order: Array = said["order"][facing]
 			if float(column) in behind.get(facing, []):
 				order = ["weapon"] + order.filter(func(layer: String) -> bool: return layer != "weapon")
@@ -165,25 +168,29 @@ static func _gear_dyes(worn: Dictionary) -> Dictionary:
 ## Where the ring of the Tin Lantern hangs in that frame of `anim` as the
 ## sprite shows it, from its middle; null while they lie on the ground.
 static func ring(anim: String, frame: int) -> Variant:
-	var way := anim.get_slice("_", 1)
 	var said := FigureArt.table("hero/hero.json")
-	var at: Variant = said["lantern"][FACINGS[way]][FigureArt.drawn(anim.get_slice("_", 0), frame)]
+	var at: Variant = said["lantern"][_facing(anim)][FigureArt.drawn(anim.get_slice("_", 0), frame)]
 	if at == null:
 		return null
 	var from := Vector2(at[0], at[1]) - Vector2.ONE * CELL / 2.0
-	return Vector2(-from.x, from.y) if way == "left" else from
+	return Vector2(-from.x, from.y) if anim.ends_with("left") else from
+
+
+## The facing `anim` is drawn in: "walk_down_right" is a "quarter".
+static func _facing(anim: String) -> String:
+	return FACINGS[anim.substr(anim.find("_") + 1)]
 
 
 ## Whether the lantern hangs behind them that way.
 static func ring_behind(anim: String) -> bool:
-	return FACINGS[anim.get_slice("_", 1)] in FigureArt.table("hero/hero.json")["lantern_first"]
+	return _facing(anim) in FigureArt.table("hero/hero.json")["lantern_first"]
 
 
 ## Where that frame of `anim` has the pail, with water in it or without: {at
 ## (its upper left corner, from the sprite's middle, as the sheet has it),
 ## frame, behind}; empty while both hands fight.
 static func pail(anim: String, frame: int, full: bool) -> Dictionary:
-	var said: Variant = FigureArt.table("hero/hero.json")["pail"][FACINGS[anim.get_slice("_", 1)]][FigureArt.drawn(anim.get_slice("_", 0), frame)]
+	var said: Variant = FigureArt.table("hero/hero.json")["pail"][_facing(anim)][FigureArt.drawn(anim.get_slice("_", 0), frame)]
 	if said == null:
 		return {}
 	return {"at": Vector2(said[0], said[1]) - Vector2.ONE * CELL / 2.0, "frame": int(said[2 if full else 3]), "behind": bool(said[4])}
