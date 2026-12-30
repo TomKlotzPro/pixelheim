@@ -64,7 +64,11 @@ func _pace_now() -> float:
 		pace *= float(Bestiary.drink_rules()["pace"])
 	if hero.carrying != null:
 		pace *= hero.carry_pace
-	pace *= float(hero.world.map.drag.get(Packs.cell_of(hero.global_position), 1.0))
+	var on := Packs.cell_of(hero.global_position)
+	pace *= float(hero.world.map.drag.get(on, 1.0))
+	# The Reach's roads are paved by the crown alone, and quicker for it (Royal).
+	if hero.world.map.id == "overworld" and hero.world.view.streets.has(on):
+		pace *= float(Royal.work(Royal.ROAD)["pace"])
 	# A pack past what they can carry, told as it takes hold.
 	if (_burden < 1.0) != overloaded:
 		overloaded = _burden < 1.0

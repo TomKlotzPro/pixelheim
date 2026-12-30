@@ -2,7 +2,8 @@ class_name CouncilScreen
 extends LedgerScreen
 ## areas: town rooms +town_house*
 ## The council table in the castle's hall, for whoever wears the crown: the
-## guard to sign for (Guard), who each is and the post they take.
+## guard to sign for (Guard), who each is and the post they take, and the
+## great works to order (Royal).
 
 
 func _title() -> String:
@@ -10,7 +11,7 @@ func _title() -> String:
 
 
 func _intro() -> String:
-	return "Sign, and they start today."
+	return "Sign, and it starts today."
 
 
 func _view() -> String:
@@ -27,12 +28,14 @@ func _info() -> String:
 	if serving.is_empty():
 		lines.append(Text.t("Two suits of armour stand by the throne. There's nobody in them."))
 	else:
-		lines.append(Text.t("Each morning the captain tells you what the night's round found: %s for every name signed here, and whatever else was lying about.") % Text.coins(int(Town.guard()["each"])))
+		lines.append(Text.t("Each morning the captain tells you what the night's round found: %s for every name signed here, and whatever else was lying about.") % Text.coins(Guard.each(GameState)))
 	return "\n".join(lines)
 
 
 func _card(row: Dictionary) -> Dictionary:
 	var hire := Guard.one(String(row.get("hire", "")))
+	if hire.is_empty():
+		return super(row)
 	return super(row).merged({"words": hire["words"], "line": hire["post"], "face": _face(_sprite(hire))}, true)
 
 
@@ -72,6 +75,19 @@ func _rows() -> Array[Dictionary]:
 			"enabled": blocker == "", "why": blocker,
 			"action": func() -> String:
 				var line := Guard.sign_on(id, GameState)
+				if line != "":
+					Sound.play("fund")
+				return line,
+		})
+	for work: Dictionary in Town.royal()["works"]:
+		var id: String = work["id"]
+		var stands := Royal.stands(id, GameState.settlement)
+		var blocker := Royal.blocker(work, GameState)
+		out.append({
+			"work": id, "picture": picture_of(id), "label": work["name"], "note": Text.t("DONE") if stands else "", "done": stands,
+			"cost": {"gold": work["cost"]}, "enabled": blocker == "", "why": blocker, "line": work["where"], "words": work["words"],
+			"action": func() -> String:
+				var line := Royal.order(id, GameState)
 				if line != "":
 					Sound.play("fund")
 				return line,

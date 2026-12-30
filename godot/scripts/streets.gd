@@ -54,9 +54,10 @@ static func _data() -> Dictionary:
 	return _doc
 
 
-## The areas a map paves (streets.json), in order.
+## The areas a map paves (streets.json), in order: one that is a royal
+## `work` (Works) once the crown has had it done.
 static func areas(map_id: String) -> Array:
-	return _data().get(map_id, [])
+	return _data().get(map_id, []).filter(func(area: Dictionary) -> bool: return not area.has("work") or area["work"] in GameState.settlement.projects)
 
 
 ## The look each paved cell of `map_id` takes at the town's age `tier`:

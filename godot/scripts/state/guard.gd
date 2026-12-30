@@ -57,12 +57,18 @@ static func sign_on(id: String, state: GameStateScript) -> String:
 	return hire["line"]
 
 
+## What a night's round brings in for each who serves: more from the top of
+## walls the crown has dressed.
+static func each(state: GameStateScript) -> int:
+	return int(Town.guard()["each"]) + (int(Royal.work(Royal.WALLS)["watch"]) if Royal.stands(Royal.WALLS, state.settlement) else 0)
+
+
 ## What the captain has to tell this morning: {gold, line}, {} for nothing.
 static func report(state: GameStateScript) -> Dictionary:
 	var today := Gathering.day_of(state.world.steps)
 	if not state.has_seen(key(CAPTAIN)) or int(state.settlement.house.get(TOLD, -1)) >= today or DayNight.minute_of(state.world.steps) < MORNING * 60:
 		return {}
-	var gold := int(Town.guard()["each"]) * serving(state.progression.story_seen).size()
+	var gold := each(state) * serving(state.progression.story_seen).size()
 	var finds: Array = Town.guard()["finds"]
 	return {"gold": gold, "line": String(Town.guard()["report"]) % [gold, finds[today % finds.size()]]}
 

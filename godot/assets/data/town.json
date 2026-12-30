@@ -741,6 +741,38 @@
       "a goose. It searched us."
     ]
   },
+  "royal": {
+    "about": "The crown's great works (Royal), ordered at the council table beside the guard: paid once, there from that day on, kept among the settlement's projects.",
+    "works": [
+      {
+        "id": "royal_road",
+        "name": "The Royal Road",
+        "where": "Every road of the Reach",
+        "cost": 9000,
+        "pace": 1.25,
+        "words": "Cobbles from your gate to the last milestone. Everyone walks a quarter faster on them.",
+        "line": "The first stone is laid. The mayor made it a speech."
+      },
+      {
+        "id": "great_market",
+        "name": "The Great Market",
+        "where": "On the square",
+        "cost": 6000,
+        "every": 3,
+        "words": "The visiting stalls come back every third day, not every seventh. Bram has offered to watch the cheese.",
+        "line": "The merchants have signed. Barker Jory is resting his voice."
+      },
+      {
+        "id": "royal_walls",
+        "name": "The Crown's Colours",
+        "where": "All round the walls",
+        "cost": 4000,
+        "watch": 20,
+        "words": "Your crown in gold on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard.",
+        "line": "The banners are up. One hangs upside down. They say it's the wind."
+      }
+    ]
+  },
   "ashesCamp": {"tent": {"x": 44, "y": 27}, "wake": {"x": 43, "y": 27, "facing": "down"}},
   "homecomings": {
     "10": "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew.",
@@ -758,6 +790,10 @@
       "lines": [
         "Market day in Pixelheim! Fish from the far sea, curios off the caravan, and every seventh day we do it all again.",
         "The stalls pack up at dawn. What you see today you won't find tomorrow, friend."
+      ],
+      "great": [
+        "Market day in Pixelheim! Fish from the far sea, curios off the caravan, and in three days we do it all again.",
+        "Every third day! My voice went on the second. Don't tell the crown."
       ],
       "cries": ["Market day!", "Fresh from the sea!", "Off the caravan!", "Come and look!"]
     },
