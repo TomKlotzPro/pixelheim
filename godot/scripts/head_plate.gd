@@ -48,6 +48,9 @@ func stand(head: Rect2) -> void:
 		at.y = them.end.y + OVER
 	at.x = clampf(at.x, 8.0, 1272.0 - size.x)
 	at.y = clampf(at.y, 8.0, world.hud.dock.top() - size.y - 8.0)
+	# Never over the quest's line.
+	if Rect2(at, size).intersects(world.hud.next_rect()):
+		at.y = world.hud.next_rect().end.y + OVER
 	position = at.round()
 
 
