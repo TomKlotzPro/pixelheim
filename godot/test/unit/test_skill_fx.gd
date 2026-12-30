@@ -269,3 +269,10 @@ func test_the_heros_shot_flies() -> void:
 	GameState.settings.reduce_motion = true
 	assert_false(fx.swing("bow", Vector2.ZERO, foe, foe.position, 0.1), "still: nothing flies")
 	GameState.settings.reduce_motion = was
+
+
+func test_a_throne_comes_up_once_then_goes_round() -> void:
+	var throne := SkillFx.looping("bone_throne", null)
+	add_child_autofree(throne)
+	throne.animation_looped.emit()
+	assert_gt(throne.frame, 0, "its coming up is not played again")

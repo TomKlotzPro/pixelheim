@@ -46,9 +46,11 @@ static func begin(skill: Dictionary, hero: Player, centre: Vector2, wide: float)
 		var round_them := SkillFx.looping(look["stays"], hero)
 		round_them.z_as_relative = false
 		round_them.z_index = SkillFx.Z
+		round_them.modulate = SkillFx.tint(look["stays"], hero.world)
 		shown.add_child(round_them)
 	if look["stands"] != "" and not GameState.settings.reduce_motion:
 		shown._stands = SkillFx.looping(look["stands"], null)
+		shown._stands.modulate = SkillFx.tint(look["stands"], hero.world)
 		hero.world.actors.add_child(shown._stands)
 		# Behind whoever cast it there.
 		shown._stands.global_position = centre.round() + Vector2.UP

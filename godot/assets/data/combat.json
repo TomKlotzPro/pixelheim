@@ -4403,9 +4403,9 @@
         "branch": 0,
         "tier": 5,
         "name": "Contagion",
-        "description": "A foe that falls poisoned poisons those around it. +20% damage to poisoned foes.",
+        "description": "A foe that falls poisoned poisons those around it. +10% damage to poisoned foes.",
         "kind": "passive",
-        "passive": {"spreads": "poison", "againstPoison": 0.2}
+        "passive": {"spreads": "poison", "againstPoison": 0.1}
       },
       {
         "id": "necromancer_death_cloud",
@@ -4478,9 +4478,9 @@
         "branch": 2,
         "tier": 4,
         "name": "Frailty",
-        "description": "+25% damage to poisoned foes.",
+        "description": "+20% damage to poisoned foes.",
         "kind": "passive",
-        "passive": {"againstPoison": 0.25}
+        "passive": {"againstPoison": 0.2}
       },
       {
         "id": "necromancer_black_rain",
@@ -4518,7 +4518,7 @@
           "description": "An old soldier gets up.",
           "mpCost": 11,
           "kind": "self",
-          "summon": {"who": "skeleton", "count": 1, "seconds": 25},
+          "summon": {"who": "skeleton", "count": 1, "seconds": 25, "power": 1.2},
           "stat": "intelligence",
           "unlockLevel": 1
         }
@@ -4532,7 +4532,7 @@
         "name": "Old Soldiers",
         "description": "Two of them get up.",
         "kind": "upgrade",
-        "patch": {"summon": {"who": "skeleton", "count": 2, "seconds": 25}}
+        "patch": {"summon": {"who": "skeleton", "count": 2, "seconds": 25, "power": 1.4}}
       },
       {
         "id": "necro_deathward",
@@ -4559,7 +4559,7 @@
           "description": "Up out of the ground, row after row.",
           "mpCost": 13,
           "kind": "damage",
-          "multiplier": 2.7,
+          "multiplier": 3.1,
           "reach": "wave",
           "area": true,
           "stat": "intelligence",
@@ -5010,7 +5010,7 @@
         "description": "The bones that strike them come back to you.",
         "mpCost": 8,
         "kind": "damage",
-        "multiplier": 1.8,
+        "multiplier": 2.3,
         "reach": "ranged",
         "ward": {"multiplier": 0.9, "flat": 6, "seconds": 6},
         "stat": "intelligence",
@@ -5716,7 +5716,7 @@
         "description": "It rises, and everyone kneels, one way or another.",
         "mpCost": 14,
         "kind": "damage",
-        "multiplier": 2.7,
+        "multiplier": 3.4,
         "reach": "storm",
         "area": true,
         "inflicts": {"kind": "stun", "chance": 0.5, "turns": 1, "power": 0},

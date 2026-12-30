@@ -96,7 +96,7 @@ wolf-keeps-wounds | --map overworld fight rollaway --foe wolf --foe-distance 4 -
 # glow in their place).
 skillfx-fireball | --role mage cast | skillfx=fireball,fire_burst drawn \d+ | combat
 skillfx-mend | --role cleric wounded cast | skillfx=vitality_heal drawn \d+ | combat
-skillfx-chill | --role necromancer --level 10 cast --skill 3 | skillfx=ice_arrow,ice_crystals drawn \d+ | combat
+skillfx-chill | --role necromancer --level 10 cast --skill grave_chill | skillfx=ice_arrow,ice_crystals drawn \d+ | combat
 skillfx-arrow | --role ranger fight --wait 0.12 | skillfx=arrow,(great_impact,)?impact drawn \d+ | combat
 skillfx-still | --role ranger fight --wait 0.12 still | skillfx=arrow,(great_impact,)?impact drawn 0 | combat
 # A heal with nothing to mend is refused at no cost, as a potion is (PIX-601:

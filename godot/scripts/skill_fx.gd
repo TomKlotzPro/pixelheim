@@ -42,6 +42,8 @@ const ROLL_PIECES := 11
 ## this share of its width.
 const ROW := 20.0
 const ROW_THICK := 0.75
+## What a strip's "dull" says is no light (bone, iron) is by night.
+const DULL := Color(0.82, 0.78, 0.92)
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
@@ -157,6 +159,12 @@ static func looping(strip: String, who: Node2D) -> AnimatedSprite2D:
 		sprite.animation_looped.connect(sprite.set_frame.bind(rests))
 	sprite.play()
 	return sprite
+
+
+## A strip's colour here and now: all are as bright by night as they are drawn,
+## but for the "dull".
+static func tint(strip: String, world: World) -> Color:
+	return Color.WHITE.lerp(DULL, world.lights.dark) if world != null and ItemIcons.spell(strip).get("dull", false) else Color.WHITE
 
 
 ## How long a strip plays before it comes to the frame its blow lands on.
@@ -424,7 +432,7 @@ func _take(strip: String, frames: SpriteFrames) -> AnimatedSprite2D:
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.rotation = 0.0
 	sprite.scale = Vector2.ONE
-	sprite.modulate = Color.WHITE
+	sprite.modulate = tint(strip, (get_parent() as WorldFx).world if get_parent() is WorldFx else null)
 	sprite.show()
 	drawn += 1
 	return sprite
