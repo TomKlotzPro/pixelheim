@@ -644,7 +644,7 @@ def head_nightjar(p, tones):
     folds(p, m, tones, (2, 5, (100, 20), (97, 33), (98, 48)), (3, 1.6, (107, 11), (101, 20), (100, 31)), (3, 1.4, (102, 38), (101, 47), (104, 57)), (0, 2.2, (110, 11.6), (121, 15.6), (129, 25)), (3, 1.4, (108, 24), (119, 21), (130, 29)))
 
 
-COPPER = ramp("e98a58 b04a3c 74303c 432038")
+FORGED = ramp("e98a58 b04a3c 74303c 432038")
 HOT = ramp("ffe9a0 fbb440 ea7a2e a8402e")
 
 
@@ -1340,30 +1340,30 @@ def broad(p, far=False):
     """A shoulder of two plates, half as broad again as whoever is under it."""
     upper = [(120, 50), (126, 45), (135, 45), (142, 51), (144, 60, 1), (133, 62), (122, 59)] if far else [(112, 51), (105, 44), (94, 42), (84, 46), (77.6, 55), (76, 66, 1), (88, 69), (101, 67), (111, 61, 1)]
     lower = [(122, 58), (133, 60), (144, 59), (143, 70, 1), (133, 72), (124, 68, 1)] if far else [(77, 64), (89, 67), (101, 65), (110, 60), (107, 72), (98, 78), (86, 80), (77, 77, 1)]
-    cel(p, fill(lower), COPPER, turn=2)
-    m = cel(p, fill(upper), COPPER, (1, -.8), 4)
+    cel(p, fill(lower), FORGED, turn=2)
+    m = cel(p, fill(upper), FORGED, (1, -.8), 4)
     if far:
-        folds(p, m, COPPER, (0, 2, (127, 48), (135, 49), (140, 55)), (2, 2.4, (122, 53), (124, 58)))
+        folds(p, m, FORGED, (0, 2, (127, 48), (135, 49), (140, 55)), (2, 2.4, (122, 53), (124, 58)))
         seam(p, [(122, 60), (133, 62.4), (144, 61)])
     else:
-        folds(p, m, COPPER, (0, 2.4, (92, 46), (101, 47), (108, 54)), (2, 5, (81, 56), (80, 64)), (3, 1.4, (99, 43), (94, 53), (92, 68)))
+        folds(p, m, FORGED, (0, 2.4, (92, 46), (101, 47), (108, 54)), (2, 5, (81, 56), (80, 64)), (3, 1.4, (99, 43), (94, 53), (92, 68)))
         seam(p, [(76.6, 67), (88, 70), (101, 68), (110, 62)])
 
 
 def forged():
     """Copper-red plate with the forge still in its seams, and shoulders one has to turn at a door."""
     def body(p):
-        far_arm(p, COPPER, (11.6, 11, 8))
-        bracer(p, COPPER, True)
-        skirt = cel(p, fill([(101, 78), (99, 90), (96, 104, 1), (106, 107), (118, 106), (133, 102, 1), (129, 89), (126, 78)]), COPPER, (1, -.6), 4)
-        line(p, [(114, 86), (114, 106)], COPPER[3], skirt)
+        far_arm(p, FORGED, (11.6, 11, 8))
+        bracer(p, FORGED, True)
+        skirt = cel(p, fill([(101, 78), (99, 90), (96, 104, 1), (106, 107), (118, 106), (133, 102, 1), (129, 89), (126, 78)]), FORGED, (1, -.6), 4)
+        line(p, [(114, 86), (114, 106)], FORGED[3], skirt)
         for way in ([(98, 92), (112, 95), (129, 91)], [(97, 99), (112, 102), (131, 97)]):  # tassets
-            line(p, way, COPPER[3], skirt)
-            line(p, moved(way, 0, 1), COPPER[0], skirt)
-        chest = cel(p, fill([(102, 50), (97.6, 57), (98, 67), (102, 79, 1), (113, 82), (126, 79, 1), (131.6, 67), (130.6, 57), (124, 50), (113, 48)]), COPPER, (1, -.7), 5)
-        folds(p, chest, COPPER, (2, 5, (101, 56), (103, 67), (107, 77)), (0, 3.4, (126, 60), (127, 67), (123, 74)))
-        line(p, [(119, 62), (120, 70), (117, 80)], COPPER[3], chest)
-        line(p, [(120, 62), (121, 70), (118, 80)], COPPER[0], chest)
+            line(p, way, FORGED[3], skirt)
+            line(p, moved(way, 0, 1), FORGED[0], skirt)
+        chest = cel(p, fill([(102, 50), (97.6, 57), (98, 67), (102, 79, 1), (113, 82), (126, 79, 1), (131.6, 67), (130.6, 57), (124, 50), (113, 48)]), FORGED, (1, -.7), 5)
+        folds(p, chest, FORGED, (2, 5, (101, 56), (103, 67), (107, 77)), (0, 3.4, (126, 60), (127, 67), (123, 74)))
+        line(p, [(119, 62), (120, 70), (117, 80)], FORGED[3], chest)
+        line(p, [(120, 62), (121, 70), (118, 80)], FORGED[0], chest)
         p.put(brush([(101, 56), (110, 63), (120, 64), (131, 57)], 3, 4.4, 3), HOT[3], chest)  # at the throat, where the neck piece meets the breast
         p.put(brush([(101, 56), (110, 63), (120, 64), (131, 57)], 1.6, 2.8, 1.6), HOT[2], chest)
         p.put(brush([(106, 60), (111, 63), (120, 63.6), (127, 60)], 1, 1.4, 1), HOT[0], chest)
@@ -1372,10 +1372,10 @@ def forged():
         scarf(p)
 
     def arm(p):
-        near_arm(p, COPPER, (12.8, 11.8, 8.4))
-        bracer(p, COPPER)
+        near_arm(p, FORGED, (12.8, 11.8, 8.4))
+        bracer(p, FORGED)
         broad(p)
-    return four(lambda p: greaves(p, COPPER, COPPER[1:] + COPPER[3:]), body, arm)
+    return four(lambda p: greaves(p, FORGED, FORGED[1:] + FORGED[3:]), body, arm)
 
 
 def touch_cow(p):
@@ -2009,7 +2009,7 @@ HEADS = {
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
     "Wild-Stag": (head_stag, FERN, ramp("fff4d8 dcc7a0 a58c78 685260")),
-    "Wild-Ember": (head_forged, COPPER),
+    "Wild-Ember": (head_forged, FORGED),
     "Wild-Bird": (head_nightjar, ramp("6c82ac 3c4c7c 283158 1a1d3c")),
     "Wild-Fen": (head_fen, ramp("b9b07c 8a8458 5d5d48 383c3c")),
     "Own-Crown": (head_crown,),
