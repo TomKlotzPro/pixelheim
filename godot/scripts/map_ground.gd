@@ -75,6 +75,9 @@ const RANGES := ["titan", "giant", "mount", "peak", "crag"]
 ## Pixels a cell from which a page is drawn close up: its ranges opened out,
 ## its fields, fences and shop boards drawn.
 const CLOSE := 5.0
+## Wider than this many cells, a roof is no house: the castle on the village's
+## hill (the Reach's own Pixelheim is 29).
+const CASTLE := 30
 ## What is scattered over a ground: tile -> [stamp, px between two across
 ## and down, how many of them stand].
 const SCATTER := {
@@ -535,6 +538,11 @@ static func _build(page: Chart, built: Dictionary, doors: Dictionary, housed: Di
 				continue
 			var under := _run_of(built, cell, housed)
 			page.houses.append(_cells_of(page, under))
+			if under.size.x > CASTLE:
+				var stood := Vector2(under.get_center().x, under.end.y) * px
+				page.sights.append(Rect2(_stamp_box("keep", stood)))
+				found.append([1, stood, "keep", _stamp_box("keep", stood), Color.WHITE, index, 0])
+				continue
 			var at := page_px(under.position, px)
 			var whole := Rect2i(at, page_px(under.end, px) - at)
 			# No house so small it can't be told for one.

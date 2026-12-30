@@ -141,6 +141,7 @@ static func block(grid: Dictionary, houses: Array[Dictionary]) -> void:
 ## A plot of a later age is still only staked out.
 static func frames(grid: Dictionary, age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var standing := func(frame: Dictionary) -> bool: return frame["piece"] != "" and grid.get((frame["rect"] as Rect2i).position, "") == "fence"
 	for ruin: Dictionary in Town.ruins([]):
 		out.append({"rect": ruin["rect"], "door": ruin["door"], "piece": BURNT.get(ruin["door"], sized("burnt", ruin["rect"], out.size()))})
 	for tier in range(1, mini(age + 1, Town.MAX_TIER) + 1):
@@ -149,10 +150,12 @@ static func frames(grid: Dictionary, age: int) -> Array[Dictionary]:
 				var rect := Town._rect(project["site"])
 				out.append({"rect": rect, "door": Vector2i(-1, -1), "piece": sized("raised", rect, 0)})
 		for house: Dictionary in Town.age(tier).get("houses", []):
-			if house.get("plot", false):
-				var rect := Town._rect(house["rect"])
-				out.append({"rect": rect, "door": Vector2i(-1, -1), "piece": sized("raised", rect, 0)})
-	return out.filter(func(frame: Dictionary) -> bool: return frame["piece"] != "" and grid.get((frame["rect"] as Rect2i).position, "") == "fence")
+			var rect := Town._rect(house["rect"])
+			var piece := sized("raised", rect, 0)
+			# Never the same timber twice: the other plot of its size is only staked out.
+			if house.get("plot", false) and not out.any(func(frame: Dictionary) -> bool: return frame["piece"] == piece and standing.call(frame)):
+				out.append({"rect": rect, "door": Vector2i(-1, -1), "piece": piece})
+	return out.filter(standing)
 
 
 ## The props planned on the town (MapProps.plan) without the log fence round
