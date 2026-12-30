@@ -316,7 +316,7 @@ static func drops_of(monster_id: String) -> Array:
 static var _found := {}
 ## kind -> the regions where it comes out only after dark, named so (PIX-252).
 static var _found_at_night := {}
-## kind -> the first spawn whose pack is of it: {mapId, x, y} (PIX-239).
+## kind -> the first spawn whose pack is of it: {id, mapId, x, y, region} (PIX-239).
 static var _homes := {}
 
 
@@ -343,10 +343,11 @@ static func _said(region_id: String) -> String:
 ## The first spawn in the wild whose pack is of `monster_id`: {mapId, x, y},
 ## or {} when none is (the way to a hunting quest, PIX-239). A pack out at
 ## every hour first (PIX-252), so the way never leads to an empty camp;
-## then one out by day, then one of the night.
+## then one out by day, then one of the night. Where that pack lives now, if
+## the crown has moved it on (Realm).
 static func home_of(monster_id: String) -> Dictionary:
 	_learn_places()
-	return _homes.get(monster_id, {})
+	return Realm.housed(_homes.get(monster_id, {}), GameState.settlement)
 
 
 ## The first kind that drops `item_id` and lives somewhere (home_of), or "":
@@ -377,7 +378,7 @@ static func _learn_places() -> void:
 		var rank: int = {"": 0, "day": 1}.get(String(spawn.get("hours", "")), 2)
 		if rank < int(home_rank.get(species, 99)):
 			home_rank[species] = rank
-			_homes[species] = {"mapId": spawn["mapId"], "x": int(spawn["x"]), "y": int(spawn["y"]), "region": region_id}
+			_homes[species] = {"id": spawn["id"], "mapId": spawn["mapId"], "x": int(spawn["x"]), "y": int(spawn["y"]), "region": region_id}
 	for species: String in by_day:
 		var places: Array[String] = []
 		var at_night: Array[String] = []

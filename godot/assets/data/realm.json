@@ -12,7 +12,32 @@
       "cost": 1000,
       "words": "Goblins, with a sign: \"Toll\". They can't count, so nobody knows how much.",
       "sent": "Odd and Even march east. Odd says it's Even's turn to be in front.",
-      "report": "The goblins are gone, Majesty. They paid the toll on the way out. We didn't ask."
+      "report": "The goblins are gone, Majesty. They paid the toll on the way out. We didn't ask.",
+      "away": {"x": 82, "y": 54},
+      "post": [{"art": "standard_crown", "x": 85, "y": 42}, {"art": "supply_crates", "x": 83, "y": 40}, {"art": "handcart", "x": 77, "y": 44}],
+      "keepers": [
+        {
+          "name": "Perkin",
+          "sprite": "recruit_spear",
+          "x": 80,
+          "y": 43,
+          "wander": true,
+          "lines": [
+            "They left the sign. \"Toll\". I've turned it round, Majesty. It says \"Toll\" on the other side too.",
+            "People still pay. I don't know what to do with all the buttons."
+          ],
+          "evening": {"mapId": "overworld", "x": 82, "y": 44, "face": "right", "lines": ["You can hear them snore from here, over the hill. They take turns."]}
+        },
+        {
+          "sprite": "crowd_carrier",
+          "x": 79,
+          "y": 45,
+          "face": "right",
+          "wander": false,
+          "hours": [9, 18],
+          "line": "I stopped to pay the toll. There isn't one? I'll stay a bit, then. I'd set the time aside."
+        }
+      ]
     },
     {
       "id": "bones",
@@ -25,7 +50,32 @@
       "cost": 1200,
       "words": "Skeletons at the marsh's edge. They pitch tents. Nobody has asked them why.",
       "sent": "Nan takes her knitting. She says it won't be long.",
-      "report": "I told them to go and lie down. They were very touched. Nobody had thought of it."
+      "report": "I told them to go and lie down. They were very touched. Nobody had thought of it.",
+      "away": {"x": 5, "y": 54},
+      "post": [{"art": "standard_crown", "x": 17, "y": 42}, {"art": "spear_rack", "x": 24, "y": 41}],
+      "keepers": [
+        {
+          "name": "Dunstan",
+          "sprite": "recruit_shield",
+          "x": 20,
+          "y": 43,
+          "wander": true,
+          "lines": [
+            "One of them came back for his slippers. He has no feet to speak of, Majesty. I gave him the slippers.",
+            "They folded everything before they left. Even the tent pegs."
+          ],
+          "evening": {"mapId": "overworld", "x": 21, "y": 43, "face": "right", "lines": ["He's been back. He says the left one isn't his."]}
+        },
+        {
+          "sprite": "crowd_elder",
+          "x": 24,
+          "y": 44,
+          "face": "left",
+          "wander": false,
+          "hours": [8, 17],
+          "line": "Forty years I've gone round by the hill. It's much shorter this way."
+        }
+      ]
     },
     {
       "id": "orcs",
@@ -38,7 +88,35 @@
       "cost": 2500,
       "words": "Orcs. The captain counted them twice, hoping. He'd like you there.",
       "sent": "The captain marches north with everybody he has. Join them at the orcs' camp.",
-      "report": "The orcs have moved on. One left his address, in case we have trouble with someone else."
+      "report": "The orcs have moved on. One left his address, in case we have trouble with someone else.",
+      "away": {"x": 80, "y": 23},
+      "post": [{"art": "standard_crown", "x": 19, "y": 12}, {"art": "spear_rack", "x": 10, "y": 12}, {"art": "supply_crates", "x": 20, "y": 13}],
+      "keepers": [
+        {
+          "name": "Berta",
+          "sprite": "recruit_shield",
+          "x": 14,
+          "y": 15,
+          "wander": true,
+          "lines": ["They left a stew on. That was days ago. It's still getting better.", "I've stopped asking what's in it."],
+          "evening": {
+            "mapId": "overworld",
+            "x": 16,
+            "y": 14,
+            "face": "right",
+            "lines": ["Orcs cook for thirty, Majesty. There are two of us. Please sit down."]
+          }
+        },
+        {
+          "name": "Col",
+          "sprite": "recruit_bow",
+          "x": 18,
+          "y": 15,
+          "wander": true,
+          "lines": ["One of them wrote down how to keep their fire. \"Do not blow. Respect it.\"", "So I say good morning to it."],
+          "evening": {"mapId": "overworld", "x": 19, "y": 14, "face": "left", "lines": ["Good evening. That was for the fire, Majesty. But good evening."]}
+        }
+      ]
     },
     {
       "id": "pirates",
@@ -51,7 +129,20 @@
       "cost": 1800,
       "words": "Pirates on the beach. They've been leaving tomorrow for two years.",
       "sent": "Odd and Even head for the sea. Neither of them can swim. Both have said so.",
-      "report": "They left today, Majesty. We helped with the packing. And with the direction."
+      "report": "They left today, Majesty. We helped with the packing. And with the direction.",
+      "away": {"x": 29, "y": 8},
+      "post": [{"art": "standard_crown", "x": 48, "y": 5}, {"art": "supply_crates", "x": 46, "y": 4}],
+      "keepers": [
+        {
+          "name": "Hettie",
+          "sprite": "recruit_bow",
+          "x": 41,
+          "y": 7,
+          "wander": true,
+          "lines": ["They got as far as the pond, Majesty. They've launched.", "There's an anchor in the tent. I sleep round it."],
+          "evening": {"mapId": "saltmere", "x": 44, "y": 7, "face": "right", "lines": ["At night they sing about the open sea. You can see the other bank."]}
+        }
+      ]
     },
     {
       "id": "diggers",
@@ -64,7 +155,23 @@
       "cost": 1800,
       "words": "Goblins with picks in Blackiron's yard. They dig. They dig well. It isn't their yard.",
       "sent": "Little John ducks under the gate and is gone.",
-      "report": "I stood in the way. They dug round me. Then they'd dug themselves out."
+      "report": "I stood in the way. They dug round me. Then they'd dug themselves out.",
+      "away": {"x": 15, "y": 28},
+      "post": [{"art": "standard_crown", "x": 41, "y": 30}, {"art": "supply_crates", "x": 32, "y": 29}],
+      "keepers": [
+        {
+          "name": "Osric",
+          "sprite": "recruit_spear",
+          "x": 39,
+          "y": 30,
+          "wander": true,
+          "lines": [
+            "Mind the hole. They dug it, then they dug another to put the earth in.",
+            "It's good work, Majesty. I've put a rope round it. People come to look."
+          ],
+          "evening": {"mapId": "blackiron", "x": 34, "y": 29, "face": "right", "lines": ["Put your ear to the ground. That's them. They've been round twice."]}
+        }
+      ]
     },
     {
       "id": "fen",
@@ -77,7 +184,26 @@
       "cost": 2000,
       "words": "More bones, by the fen's lamps. They only come out at night, and so does Wick.",
       "sent": "Young Wick lights his lantern at noon, to be sure.",
-      "report": "They were as scared of me as I was of them, Majesty. I ran last. That's how you win."
+      "report": "They were as scared of me as I was of them, Majesty. I ran last. That's how you win.",
+      "away": {"x": 33, "y": 42},
+      "post": [{"art": "standard_crown", "x": 42, "y": 19}, {"art": "supply_crates", "x": 34, "y": 18}],
+      "keepers": [
+        {
+          "name": "Mabyn",
+          "sprite": "recruit_shield",
+          "x": 38,
+          "y": 22,
+          "wander": true,
+          "lines": ["They come up at dusk, see the crown's colours and apologise. Then they go down again.", "One left me a candle. It's a very good candle."],
+          "evening": {
+            "mapId": "mirefen",
+            "x": 39,
+            "y": 21,
+            "face": "right",
+            "lines": ["If somebody thin asks you the time, Majesty, tell him the truth. It's late."]
+          }
+        }
+      ]
     },
     {
       "id": "trolls",
@@ -90,7 +216,44 @@
       "cost": 3000,
       "words": "Trolls by the old path. One of them sings. That's the part nobody can stand.",
       "sent": "The captain hands out wool for the ears. Join them at the trolls' camp.",
-      "report": "The trolls have gone deeper in. You can still hear the one. It's prettier from here."
+      "report": "The trolls have gone deeper in. You can still hear the one. It's prettier from here.",
+      "away": {"x": 13, "y": 36},
+      "post": [{"art": "standard_crown", "x": 19, "y": 23}, {"art": "spear_rack", "x": 20, "y": 22}, {"art": "supply_crates", "x": 22, "y": 23}],
+      "keepers": [
+        {
+          "name": "Tibb",
+          "sprite": "recruit_spear",
+          "x": 12,
+          "y": 22,
+          "wander": true,
+          "lines": ["Shh. There. He's on the second verse.", "There are forty, Majesty. It's about a goat."],
+          "evening": {
+            "mapId": "deepwood",
+            "x": 15,
+            "y": 23,
+            "face": "right",
+            "lines": ["I've caught myself humming it. The goat comes home, if you were wondering."]
+          }
+        },
+        {
+          "name": "Rowan",
+          "sprite": "recruit_bow",
+          "x": 22,
+          "y": 20,
+          "wander": true,
+          "lines": ["They left us their chairs. We need a ladder.", "You can see the whole wood from up there, though."],
+          "evening": {"mapId": "deepwood", "x": 18, "y": 23, "face": "left", "lines": ["He takes requests now. We shouted one. He sang the goat."]}
+        },
+        {
+          "sprite": "crowd_player",
+          "x": 20,
+          "y": 24,
+          "face": "left",
+          "wander": false,
+          "hours": [10, 18],
+          "line": "I came for the singing. I've got thirty-eight verses down."
+        }
+      ]
     },
     {
       "id": "turncoats",
@@ -103,7 +266,35 @@
       "cost": 3000,
       "words": "The garrison's old deserters. The captain knows them by name. He'd like a word first, and you behind him.",
       "sent": "The captain marches on his old fort. Join them at the turncoats' camp.",
-      "report": "Four of them asked about the pay, Majesty. I told them the truth: it comes."
+      "report": "Four of them asked about the pay, Majesty. I told them the truth: it comes.",
+      "away": {"x": 54, "y": 9},
+      "post": [{"art": "standard_crown", "x": 48, "y": 20}, {"art": "supply_crates", "x": 41, "y": 23}],
+      "keepers": [
+        {
+          "name": "Edda",
+          "sprite": "recruit_shield",
+          "x": 45,
+          "y": 22,
+          "wander": true,
+          "lines": ["The turncoats left their coats behind. Turned, all of them. We've turned them back.", "They fit. That's what worries me, Majesty."],
+          "evening": {"mapId": "greyhold", "x": 46, "y": 22, "face": "right", "lines": ["It's a warm coat. I only wear it the right way round."]}
+        },
+        {
+          "name": "Marl",
+          "sprite": "recruit_spear",
+          "x": 45,
+          "y": 19,
+          "wander": true,
+          "lines": ["One of them comes by on Sundays. He asks if we still get paid.", "I say yes. He sits down for a while."],
+          "evening": {
+            "mapId": "greyhold",
+            "x": 48,
+            "y": 22,
+            "face": "left",
+            "lines": ["He asked if there was a place left. I said I'd mention it. There. I've mentioned it."]
+          }
+        }
+      ]
     },
     {
       "id": "yetis",
@@ -116,7 +307,38 @@
       "cost": 3000,
       "words": "Yetis above the road. They aren't cold. That's all anybody knows about them.",
       "sent": "The captain marches north in three pairs of socks. Join them at the yetis' camp.",
-      "report": "The yetis have gone back up, Majesty. We're keeping the fire they left. It's a good fire."
+      "report": "The yetis have gone back up, Majesty. We're keeping the fire they left. It's a good fire.",
+      "away": {"x": 43, "y": 4},
+      "post": [{"art": "standard_crown", "x": 49, "y": 14}, {"art": "spear_rack", "x": 48, "y": 12}, {"art": "supply_crates", "x": 40, "y": 16}],
+      "keepers": [
+        {
+          "name": "Hob",
+          "sprite": "recruit_bow",
+          "x": 44,
+          "y": 17,
+          "wander": true,
+          "lines": ["The captain left us three pairs of socks. There are two of us. We've drawn up a list.", "It's my day, Majesty. Look. Both feet."],
+          "evening": {
+            "mapId": "frostgate",
+            "x": 46,
+            "y": 16,
+            "face": "right",
+            "lines": ["It's her turn tonight. I'm standing close to the fire. That smell is my boot."]
+          }
+        },
+        {
+          "name": "Ingrith",
+          "sprite": "recruit_shield",
+          "x": 49,
+          "y": 17,
+          "wander": true,
+          "lines": [
+            "The yetis left hair on everything. It's warm. We've stopped sweeping.",
+            "One waves from up there in the mornings. We wave back. It's only manners."
+          ],
+          "evening": {"mapId": "frostgate", "x": 49, "y": 16, "face": "left", "lines": ["He's up there now. I can't see him. I'm waving anyway."]}
+        }
+      ]
     }
   ],
   "places": [

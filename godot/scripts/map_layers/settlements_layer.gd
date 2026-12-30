@@ -96,6 +96,8 @@ static func _plan_hamlet(view: MapView) -> void:
 		yards.append_array(Remembers.wood(GameState.progression))
 	# The farmland round its walls on the Reach, laid the same way.
 	yards.append_array(Farmland.plan(view.data, GameState.town_tier()))
+	# What the crown set down at the camps it keeps.
+	yards.append_array(Realm.laid(view.data.id, GameState.settlement))
 	if Hamlet.look_of(view.data.id) == "" and yards.is_empty():
 		return
 	var kept := Hamlet.kept_on(view.data, view.patch_decks)
