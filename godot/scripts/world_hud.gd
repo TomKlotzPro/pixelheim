@@ -156,6 +156,9 @@ func _place_words() -> void:
 	var under: float = world.camera_rig.dock_top()
 	if messages.up():
 		messages.fit()
+	# And over a companion's line, or their animal's, where it runs that far.
+	if dock != null and dock.plate.company.visible and messages.message_box.position.x < dock.plate.company.get_global_rect().end.x + LINE_GAP:
+		under = minf(under, dock.plate.corner_top())
 	messages.message_box.position.y = under - LINE_GAP - messages.message_box.size.y
 	# The battle log stands on the dock, or on a message, and grows
 	# upward, so a long kill never runs into either.
