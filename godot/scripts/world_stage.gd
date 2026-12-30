@@ -446,6 +446,13 @@ func play_reveals() -> void:
 					"line": Text.t("%s: built.") % Town.project(key)["name"],
 					"detail": "\n".join(Town.brings(key)), "project": key,
 				})
+			"house":
+				var own := HouseArt.own_rect(world.view)
+				var size := Town.house_size(int(key))
+				stops.append({
+					"at": Vector2(own.get_center() * MapView.TILE) + BUILDING_FRAMING, "line": String(size["line"]), "detail": String(size["detail"]),
+					"grown_from": HouseArt.OWN[int(key) - 1],
+				})
 			"age":
 				var newcomers := Npcs.newcomers(int(key))
 				stops.append({

@@ -352,7 +352,11 @@
     "town_alchemist": {"name": "Vex's Workshop", "cost": 3500}
   },
   "houseDeedCost": 1500,
-  "houseTiers": [{"tier": 1, "name": "Cosy Hut", "cost": 0}, {"tier": 2, "name": "Cottage", "cost": 5000}, {"tier": 3, "name": "Manor", "cost": 12000}],
+  "houseTiers": [
+    {"tier": 1, "name": "Cosy Hut", "cost": 0},
+    {"tier": 2, "name": "Cottage", "cost": 5000, "line": "Your cottage.", "detail": "A third window under the roof, and roses. Nobody planted the roses."},
+    {"tier": 3, "name": "Manor", "cost": 12000, "line": "Your manor.", "detail": "A storey, a wing and a tower. The pigeons moved in before the roof was on."}
+  ],
   "homeImprovements": [
     {
       "id": "bed",

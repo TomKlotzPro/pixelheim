@@ -140,6 +140,25 @@ def loft(c, x, y, half, seed):
     return hat(c, x, y - 32, y - 13, half + 6, seed)
 
 
+def home_cottage():
+    """The first house, lived in: its boarded room in lime now with a head of its own, flowers at every window, a rose."""
+    c, facts = home_wide()
+    y = facts['foot'][1] - 2
+    old = c.a.copy()
+    wall(c, 116, y - 29, 154, y - 5, 441, 6); rubble(c, 115, y - 5, 155, y, 442, 3, 4)
+    for x in (118, 130, 150):
+        beam(c, x, y - 29, x, y - 6)
+    window(c, 134, y - 26, CASEMENT, key=frame('timber', 0, 'red')); flower_box(c, 133, y - 13, 18, 443)
+    heads(c, 62, 134)
+    boot_bench(c, y)
+    flower_box(c, 24, y - 12, 18, 444)
+    climber(c, 15, y - 1, 44, 445)
+    c.c[y + 1:][~old[y + 1:]] = -1
+    c.c = np.where(grow(c.a & (c.c != INK)) & ~c.a, INK, c.c)
+    c.c[y + 2:] = -1
+    return c, facts
+
+
 def home_manor():
     """The courier's manor: the first house given a storey, a wing, and one tower, for the pigeons."""
     c, p = plot(9, 5, 76)
@@ -244,7 +263,7 @@ def home_castle():
     return done(c, p, d, [smoke], lamp, sway=sway, arms=True)
 
 
-HOUSES = [home_manor, home_castle]
+HOUSES = [home_cottage, home_manor, home_castle]
 
 
 if __name__ == '__main__':

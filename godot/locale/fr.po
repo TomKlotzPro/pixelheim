@@ -22237,8 +22237,16 @@ msgid "A slate hall and a cottage on the bend wait on the board, and Mason Dorra
 msgstr "Une grange d'ardoise et une maisonnette dans le méandre attendent au panneau des chantiers, et Dorran le maçon a creusé le bassin de la fontaine sur la place. Il ne lui manque plus qu'une écaille de dragon."
 
 #: assets/data/town.json
+msgid "A storey, a wing and a tower. The pigeons moved in before the roof was on."
+msgstr "Un étage, une aile et une tour. Les pigeons ont emménagé avant la pose du toit."
+
+#: assets/data/town.json
 msgid "A thatched cottage"
 msgstr "Une chaumière"
+
+#: assets/data/town.json
+msgid "A third window under the roof, and roses. Nobody planted the roses."
+msgstr "Une troisième fenêtre sous le toit, et des roses. Personne n'a planté les roses."
 
 #: assets/data/town.json
 msgid "A window box for the cat"
@@ -22919,6 +22927,14 @@ msgstr "Vous voilà bras droit du maire."
 #: assets/data/town.json
 msgid "Your best weapons between two suits of armour."
 msgstr "Vos meilleures armes entre deux armures."
+
+#: assets/data/town.json
+msgid "Your cottage."
+msgstr "Votre maisonnette."
+
+#: assets/data/town.json
+msgid "Your manor."
+msgstr "Votre manoir."
 
 #: assets/data/town.json
 msgid "a fountain plaza and new houses"
@@ -26561,8 +26577,8 @@ msgid "That needs a bigger house first: %s. Odo sells that deed too."
 msgstr "Il faut d'abord une maison plus grande : %s. Odo vend aussi ce titre."
 
 #: scripts/state/household.gd
-msgid "The %s deed is signed. Your house grew while you were out."
-msgstr "Titre signé : %s. Votre maison s'est agrandie pendant votre absence."
+msgid "The %s deed is signed. Go outside and look!"
+msgstr "L'acte est signé : %s. Allez voir dehors !"
 
 #: scripts/state/household.gd
 msgid "The deed is yours. Welcome home."

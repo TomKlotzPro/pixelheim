@@ -22237,7 +22237,15 @@ msgid "A slate hall and a cottage on the bend wait on the board, and Mason Dorra
 msgstr ""
 
 #: assets/data/town.json
+msgid "A storey, a wing and a tower. The pigeons moved in before the roof was on."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A thatched cottage"
+msgstr ""
+
+#: assets/data/town.json
+msgid "A third window under the roof, and roses. Nobody planted the roses."
 msgstr ""
 
 #: assets/data/town.json
@@ -22918,6 +22926,14 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Your best weapons between two suits of armour."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Your cottage."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Your manor."
 msgstr ""
 
 #: assets/data/town.json
@@ -26561,7 +26577,7 @@ msgid "That needs a bigger house first: %s. Odo sells that deed too."
 msgstr ""
 
 #: scripts/state/household.gd
-msgid "The %s deed is signed. Your house grew while you were out."
+msgid "The %s deed is signed. Go outside and look!"
 msgstr ""
 
 #: scripts/state/household.gd

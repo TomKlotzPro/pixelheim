@@ -19,8 +19,11 @@ extends Node2D
 ## new houses wait hidden, a copy of each going up in their place; its props
 ## and lights wait hidden too. The old ground covers the new until the new is going up on it,
 ## so the stop never shows an empty plot or a black frame. It runs while
-## the tour holds the world (PROCESS_MODE_ALWAYS), under the actors like the
-## houses.
+## the tour holds the world (PROCESS_MODE_ALWAYS), the old town under the
+## actors, the new houses among them.
+##
+## The hero's own house grows the same way, out of the one it was
+## (`grown_from`) in place of a ruin.
 
 const TILE := MapView.TILE
 ## Where the harness and the look book find one.
@@ -48,6 +51,8 @@ const STILL_BEAT := 0.6
 
 var world: World
 var project_id := ""
+## The picture the hero's house had, when it is that house that rises.
+var grown_from := ""
 ## "ruin" until the stop plays it, "rising", then "built" (the harness
 ## reports it).
 var phase := "ruin"
@@ -80,7 +85,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group(GROUP)
 	_view = world.view
-	_footprint = Town.footprint(project_id)
+	_footprint.assign(Town.footprint(project_id) if grown_from == "" else [HouseArt.own_rect(_view)])
 	_draw_past()
 	_lift_houses()
 	_lift_flowers()
@@ -154,6 +159,14 @@ func finish() -> void:
 ## decor (MapView's own drawing of the map without it), and the ruin's
 ## props standing in it.
 func _draw_past() -> void:
+	if grown_from != "":
+		_past = _among_actors(HouseArt.foot_of(_footprint[0]))
+		var old := WorldArt.sprite(HouseArt.family_of(grown_from), grown_from)
+		old.material = _view.ground_tint.duplicate()
+		(old.material as ShaderMaterial).set_shader_parameter("strength", 0.0)
+		_past_materials.append(old.material)
+		_past.add_child(old)
+		return
 	var done := Town.done_projects(GameState.settlement)
 	done.erase(project_id)
 	var before := MapData.load_tiered("town", done, int(GameState.settlement.house.get("tier", 1)))
@@ -218,10 +231,8 @@ func _lift_houses() -> void:
 		if stood == null:
 			continue
 		_hide(stood)
-		var root := Node2D.new()
-		root.position = stood.position
+		var root := _among_actors(stood.position)
 		root.visible = false
-		add_child(root)
 		var timber := HouseArt.sized("raised", rect, 0)
 		var frame: Sprite2D = null
 		if timber != "":
@@ -231,6 +242,16 @@ func _lift_houses() -> void:
 		house.texture = house.texture.duplicate()
 		root.add_child(house)
 		_buildings.append({"root": root, "house": house, "whole": (house.texture as AtlasTexture).region, "offset": house.offset, "frame": frame})
+
+
+## A node on its foot `at`, sorted with what stands before and behind it (a line
+## of washing hung over the roof that rose in front of it), and never held.
+func _among_actors(at: Vector2) -> Node2D:
+	var node := Node2D.new()
+	node.position = at
+	node.process_mode = Node.PROCESS_MODE_ALWAYS
+	_view.actors.add_child(node)
+	return node
 
 
 ## The flat flowers it plants, each lifted into a node standing on its

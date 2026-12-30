@@ -47,8 +47,10 @@ func buy_house_upgrade() -> String:
 		return ""
 	owner.pack.gold -= int(next["cost"])
 	owner.settlement.house["tier"] = next["tier"]
+	# Seen from the street as they walk out (Stage.play_reveals).
+	owner.reveals.append("house:%d" % int(next["tier"]))
 	owner.pack_changed()
-	return Text.t("The %s deed is signed. Your house grew while you were out.") % String(next["name"])
+	return Text.t("The %s deed is signed. Go outside and look!") % String(next["name"])
 
 
 ## The storage barrel (STORE_ITEM / TAKE_ITEM): stacks move between pack and home.

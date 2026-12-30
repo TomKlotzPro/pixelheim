@@ -35,8 +35,8 @@ const STANDS := {
 	"mountain_road": {Vector2i(17, 5): "morvax_forge"},
 }
 ## The hero's own house from the street, by its size (Town.house_tier, 0 while
-## it is for sale): a cottage is the first house with a fuller life in it.
-const OWN := ["home_wide", "home_wide", "home_wide", "home_manor", "home_castle"]
+## it is for sale).
+const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_castle"]
 ## The burnt houses that kept something of their own, by their door; the
 ## others are a ruin of their size.
 const BURNT := {Yards.VEX: "alchemist_burnt"}
@@ -105,6 +105,11 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 		if map_id == "town" and house["door"] == Yards.HOME:
 			house["piece"] = OWN[Town.house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))]
 	return out
+
+
+## The ground the hero's own house stands on, on `view` (the town's).
+static func own_rect(view: MapView) -> Rect2i:
+	return view.homes.filter(func(house: Dictionary) -> bool: return house["door"] == Yards.HOME)[0]["rect"]
 
 
 ## What `houses` cover of `grid` is house, but for their doors: their corners

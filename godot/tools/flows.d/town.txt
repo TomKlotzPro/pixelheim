@@ -80,6 +80,10 @@ rebuilt | --map town --town-tier 2 rebuilt fades | open=reveal_screen dark=0 | t
 # dark screen (PIX-264); with Reduce motion the ruin simply cuts to it.
 rise | --map town --rise odos_store fades --wait 1.6 | open=reveal_screen dark=0 rise=built | town story screen
 rise-still | --map town --rise odos_store still --wait 0.8 | open=reveal_screen rise=built | town story screen
+# The hero's own house, a size bigger as they walk out of Odo's: the one it was
+# gives way to the new; the manor drawn from the street, with the plate's words.
+rise-house | --map town --at 30,12 --town-tier 3 --house-tier 3 --rise house --wait 1.6 overflow --lang fr | open=reveal_screen rise=built overflow=0 | town story screen rooms
+rise-cottage-still | --map town --at 30,12 --town-tier 2 --house-tier 2 --rise house still --wait 0.8 | open=reveal_screen rise=built | town story screen rooms
 # A festival's ring toss (PIX-159).
 festival | --map town --town-tier 2 --at 40,28 festival --keys w,e,e,e | open=ring_toss_screen | town screen
 # Barker Jory's talk left on its first line, with Esc or a step away,
