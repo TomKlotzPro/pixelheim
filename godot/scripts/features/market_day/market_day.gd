@@ -21,13 +21,14 @@ class_name MarketDay
 ## The stalls, each with the age it first comes at: its picture (what it
 ## sells lies on its counter), its left cell (two cells wide), where its keeper
 ## stands behind it (`lean`: from that cell's middle to where the cloth and the
-## goods leave their face to be seen) and who (town.json's `market.keepers`).
+## goods leave their face to be seen) and who (town.json's `market.keepers`);
+## `east`, the column it moves to off Hortense's ground (stalls).
 const STALLS := [
 	{"art": "stall_fish_2", "cell": Vector2i(44, 32), "keeper": Vector2i(44, 31), "lean": Vector2i(8, 7), "who": "market_brenna", "age": 1},
 	{"art": "stall_cloth_2", "cell": Vector2i(47, 32), "keeper": Vector2i(48, 31), "lean": Vector2i(-8, 7), "who": "market_tove", "age": 1},
-	{"art": "stall_bread_2", "cell": Vector2i(28, 32), "keeper": Vector2i(28, 31), "lean": Vector2i(0, 7), "who": "market_odette", "age": 2},
-	{"art": "stall_empty", "cell": Vector2i(24, 32), "keeper": Vector2i(24, 31), "lean": Vector2i(8, 10), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens_2", "cell": Vector2i(20, 32), "keeper": Vector2i(20, 31), "lean": Vector2i(8, 8), "who": "market_sabra", "age": 4},
+	{"art": "stall_bread_2", "cell": Vector2i(28, 32), "keeper": Vector2i(28, 31), "lean": Vector2i(0, 7), "who": "market_odette", "age": 2, "east": 50},
+	{"art": "stall_empty", "cell": Vector2i(24, 32), "keeper": Vector2i(24, 31), "lean": Vector2i(8, 10), "who": "market_ferrol", "age": 3, "east": 56},
+	{"art": "stall_greens_2", "cell": Vector2i(20, 32), "keeper": Vector2i(20, 31), "lean": Vector2i(8, 8), "who": "market_sabra", "age": 4, "east": 53},
 ]
 ## Where the crown's other places set up once they have joined (Realm), two of
 ## them a market, each in its turn: further along the street south, that the
@@ -84,17 +85,26 @@ static func open(progression: ProgressionState, settlement: SettlementState, day
 		and day * DayNight.DAY_CYCLE_STEPS >= int(settlement.festival.get("until", 0))
 
 
-## The stalls out at `age`.
-static func stalls(age: int) -> Array:
-	return STALLS.filter(func(stall: Dictionary) -> bool: return int(stall["age"]) <= age)
+## The stalls out at `age`. The three in the west have the ground Hortense's shop
+## goes up on: with it `built` they stand on the lawn east of the others, and
+## stay away once the Royal Gardens have that as well.
+static func stalls(age: int, built: Array = []) -> Array:
+	var out := STALLS.filter(func(stall: Dictionary) -> bool: return int(stall["age"]) <= age)
+	if "pet_shop" not in built:
+		return out
+	if Royal.GARDENS in built:
+		return out.filter(func(stall: Dictionary) -> bool: return not stall.has("east"))
+	return out.map(func(stall: Dictionary) -> Dictionary:
+		var by := Vector2i(int(stall.get("east", stall["cell"].x)) - stall["cell"].x, 0)
+		return stall.merged({"cell": stall["cell"] + by, "keeper": stall["keeper"] + by}, true))
 
 
 ## The market's dressing at `age`, as Yards' pieces (Hamlet.plan's `grown`):
 ## the stalls, then what stands about; all on the paving, the stalls marked
 ## `market`.
-static func pieces(age: int) -> Array[Dictionary]:
+static func pieces(age: int, built: Array = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for stall: Dictionary in stalls(age):
+	for stall: Dictionary in stalls(age, built):
 		out.append(_piece(stall))
 	for entry: Dictionary in GOODS:
 		if int(entry["age"]) <= age:
@@ -134,9 +144,9 @@ static func guest_keepers(settlement: SettlementState, day: int) -> Array[Dictio
 
 ## The keepers of the stalls at `age`, as villagers (Folk): each stands
 ## still and opens their counter (`shop`) to E.
-static func keepers(age: int) -> Array[Dictionary]:
+static func keepers(age: int, built: Array = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for stall: Dictionary in stalls(age):
+	for stall: Dictionary in stalls(age, built):
 		var keeper := _keeper(String(stall["who"]))
 		var at: Vector2i = stall["keeper"]
 		var lean: Vector2i = stall["lean"]

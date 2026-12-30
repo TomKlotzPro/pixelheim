@@ -49,6 +49,24 @@ func test_a_stall_more_with_each_age_and_each_one_stands() -> void:
 			assert_true(map.is_walkable(cell) and not blocked.has(cell), "age %d: %s stands on open ground" % [age, keeper["id"]])
 
 
+## Hortense's shop goes up where three of them stand: they move to the lawn, all
+## five laid and their keepers behind them; with the gardens there too, neither
+## stall nor keeper comes.
+func test_the_pet_shop_moves_three_of_them() -> void:
+	var done: Array = Town.projects_through(Town.MAX_TIER) + ["pet_shop"]
+	var map := MapData.load_tiered("town", done, Town.MAX_TIER)
+	for gardens: Array in [[], [Royal.GARDENS]]:
+		var laid: Array = Hamlet.plan(map, Yards.kept(), Yards.plan(map, Town.MAX_TIER, true, Array(gardens, TYPE_STRING, "", null)))["pieces"]
+		var stalls: Array = laid.filter(func(piece: Dictionary) -> bool: return piece.get("market", false)).map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+		var keepers := MarketDay.keepers(Town.MAX_TIER, done + gardens)
+		assert_eq(stalls.size(), 5 if gardens.is_empty() else 2)
+		assert_eq(keepers.size(), stalls.size(), "nobody without a stall")
+		for keeper: Dictionary in keepers:
+			var cell := Vector2i(int(keeper["x"]), int(keeper["y"]))
+			assert_true(map.is_walkable(cell), "%s on open ground" % keeper["id"])
+			assert_true(cell + Vector2i.DOWN in stalls or cell + Vector2i(-1, 1) in stalls, "%s behind their own" % keeper["id"])
+
+
 ## Each place that joined has its turn on the lane's verge, two a market, on
 ## open ground with everything the village can have laid out.
 func test_the_places_that_joined_take_turns() -> void:
