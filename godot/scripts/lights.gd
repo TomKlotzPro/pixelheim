@@ -309,13 +309,13 @@ static func shaft() -> Texture2D:
 	return _shaft
 
 
-## The same through stained glass, thrown on the floor upside down: the red of
-## its foot nearest the wall, then its road and its hills, then its sky.
+## The same through stained glass, thrown on the floor upside down: the amber
+## of its foot nearest the wall (its own red lay pink on the marble), then its road and its hills, then its sky.
 static func stained() -> Texture2D:
 	if _stained == null:
 		var glass := Gradient.new()
 		glass.offsets = [0.0, 0.2, 0.4, 0.62, 1.0]
-		glass.colors = [Color(1.0, 0.42, 0.4), Color(1.0, 0.5, 0.42), Color(1.0, 0.86, 0.42), Color(0.55, 1.0, 0.66), Color(0.5, 0.78, 1.0)]
+		glass.colors = [Color(1.0, 0.5, 0.2), Color(1.0, 0.62, 0.26), Color(1.0, 0.86, 0.42), Color(0.55, 1.0, 0.66), Color(0.5, 0.78, 1.0)]
 		_stained = cast(0.4, 0.2, 0.08, 0.0, 0.7, 0.7, glass)
 	return _stained
 

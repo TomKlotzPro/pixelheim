@@ -27380,6 +27380,46 @@ msgstr "un cachet"
 msgid "%s, %s"
 msgstr "%s, %s"
 
+#: scripts/state/crown_day.gd
+msgid "%s has a report for you"
+msgstr "%s a un rapport pour vous"
+
+#: scripts/state/crown_day.gd
+msgid "Each morning the captain hands over whatever was found."
+msgstr "Chaque matin, le capitaine vous remet ce qu'on a trouvé."
+
+#: scripts/state/crown_day.gd
+msgid "Each morning until noon, somebody brings you their troubles. Sit on the throne to hear them."
+msgstr "Chaque matin, jusqu'à midi, quelqu'un vous apporte ses soucis. Asseyez-vous sur le trône pour l'écouter."
+
+#: scripts/state/crown_day.gd
+msgid "Go and see who is whispering outside"
+msgstr "Aller voir qui chuchote dehors"
+
+#: scripts/state/crown_day.gd
+msgid "Next at the council table: %s (%d gold)"
+msgstr "Ensuite à la table du conseil : %s (%d pièces d'or)"
+
+#: scripts/state/crown_day.gd
+msgid "Sleep in your castle tonight"
+msgstr "Dormir dans votre château cette nuit"
+
+#: scripts/state/crown_day.gd
+msgid "The morning's audience"
+msgstr "L'audience du matin"
+
+#: scripts/state/crown_day.gd
+msgid "The village is up to something. Nobody will say what. Pip nearly did."
+msgstr "Le village mijote quelque chose. Personne ne veut dire quoi. Pip a failli."
+
+#: scripts/state/crown_day.gd
+msgid "To the right of the throne: people to hire, great works to order."
+msgstr "À droite du trône : des gens à engager, de grands travaux à commander."
+
+#: scripts/state/crown_day.gd
+msgid "Your castle"
+msgstr "Votre château"
+
 #: scripts/state/depths.gd
 msgid "%s, floor %d"
 msgstr "%s, étage %d"

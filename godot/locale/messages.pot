@@ -27380,6 +27380,46 @@ msgstr ""
 msgid "%s, %s"
 msgstr ""
 
+#: scripts/state/crown_day.gd
+msgid "%s has a report for you"
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "Each morning the captain hands over whatever was found."
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "Each morning until noon, somebody brings you their troubles. Sit on the throne to hear them."
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "Go and see who is whispering outside"
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "Next at the council table: %s (%d gold)"
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "Sleep in your castle tonight"
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "The morning's audience"
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "The village is up to something. Nobody will say what. Pip nearly did."
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "To the right of the throne: people to hire, great works to order."
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "Your castle"
+msgstr ""
+
 #: scripts/state/depths.gd
 msgid "%s, floor %d"
 msgstr ""
