@@ -4981,6 +4981,10 @@ msgid "GOLD WITH A PURPOSE: from Smithing 8 Hilda forges past the cap, up to +12
 msgstr "DE L'OR QUI SERT : dès Forge 8, Hilda forge au-delà du plafond, jusqu'à +12, chaque palier plus cher que le précédent et une gemme à chaque fois ; une fois Pixelheim devenue cité, ses boutiques vendent la Chevalière du roi, l'Égide des Cendres et la Flasque éternelle ; et quand tous les âges sont bâtis, la ville accepte des commandes - la Statue des Cinq (+5 % d'XP), l'Allée des lanternes (+10 % d'or) et la Maison des guérisseurs (les potions soignent un quart de plus)"
 
 #: assets/data/changelog.json
+msgid "GREAT WORKS: at the castle's council table the crown can now order the Royal Road (every road of the Reach cobbled, a quarter faster underfoot), the Great Market (the visiting stalls every third day) and the Crown's Colours (your banners all round the walls, and a night's round that brings in more). One of the crowns was sewn on upside down"
+msgstr "GRANDS TRAVAUX : à la table du conseil du château, la couronne peut maintenant commander la route royale (toutes les routes de la Marche pavées, on y marche un quart plus vite), le grand marché (les étals de passage tous les trois jours) et les couleurs de la couronne (vos bannières tout autour des remparts, et une ronde de nuit qui rapporte plus). Une des couronnes est cousue à l'envers"
+
+#: assets/data/changelog.json
 msgid "GREYHOLD: a new road leaves the east edge of the Ash Fields for Oskar's old fort on its hill - breached walls, a stone yard, his statue, and the keep where turncoats in red cloaks have made themselves at home"
 msgstr "GREYHOLD : une nouvelle route part de la lisière est des Champs de Cendres vers le vieux fort d'Oskar sur sa colline - murailles éventrées, une cour de pierre, sa statue, et le donjon où des renégats en capes rouges ont pris leurs aises"
 
@@ -6057,6 +6061,10 @@ msgid "Most depths now have a twist, shown at the gate: swift foes, warded skill
 msgstr "La plupart des profondeurs ont désormais une particularité, affichée à la porte : ennemis vifs, compétences scellées, morsures venimeuses ou élites altières, avec plus de butin et un trésor plus riche"
 
 #: assets/data/changelog.json
+msgid "Moving through the menus makes a light knock on wood, where it made a sharp beep"
+msgstr "Passer d'une ligne à l'autre dans les menus fait un léger coup sur du bois, là où il y avait un bip aigu"
+
+#: assets/data/changelog.json
 msgid "Murmuration"
 msgstr "Murmuration"
 
@@ -6563,6 +6571,10 @@ msgstr "Sur la route de la montagne, les bois brûlés laissent place aux pins v
 #: assets/data/changelog.json
 msgid "On the river, the duck turns in a curve with her young still in line behind her. Stand near the heron and you will hear its beak take a fish, then its wings as it leaves."
 msgstr "Sur la rivière, la cane tourne en courbe, ses petits toujours en file derrière elle. Près du héron, on entend son bec prendre un poisson, puis ses ailes quand il s'en va."
+
+#: assets/data/changelog.json
+msgid "On the title, the painting behind the menu holds still while you choose"
+msgstr "Sur l'écran titre, le tableau derrière le menu ne bouge plus pendant que vous choisissez"
 
 #: assets/data/changelog.json
 msgid "On the town's tour, a rebuilt building rises at its stop: the ruin gives way in a cloud of dust, the walls go up row by row, and it lands under confetti"
@@ -8555,6 +8567,10 @@ msgstr "La porte"
 #: assets/data/changelog.json
 msgid "The Great Expansion"
 msgstr "La Grande Expansion"
+
+#: assets/data/changelog.json
+msgid "The Great Works"
+msgstr "Les grands travaux"
 
 #: assets/data/changelog.json
 msgid "The Greyhold Cellars have niches, cobwebs and bones, the Ice Cave frost creeping off its walls, and the Kings' Vault red rugs, banners and gold trim"

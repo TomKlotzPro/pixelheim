@@ -4981,6 +4981,10 @@ msgid "GOLD WITH A PURPOSE: from Smithing 8 Hilda forges past the cap, up to +12
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "GREAT WORKS: at the castle's council table the crown can now order the Royal Road (every road of the Reach cobbled, a quarter faster underfoot), the Great Market (the visiting stalls every third day) and the Crown's Colours (your banners all round the walls, and a night's round that brings in more). One of the crowns was sewn on upside down"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "GREYHOLD: a new road leaves the east edge of the Ash Fields for Oskar's old fort on its hill - breached walls, a stone yard, his statue, and the keep where turncoats in red cloaks have made themselves at home"
 msgstr ""
 
@@ -6057,6 +6061,10 @@ msgid "Most depths now have a twist, shown at the gate: swift foes, warded skill
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Moving through the menus makes a light knock on wood, where it made a sharp beep"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Murmuration"
 msgstr ""
 
@@ -6562,6 +6570,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the river, the duck turns in a curve with her young still in line behind her. Stand near the heron and you will hear its beak take a fish, then its wings as it leaves."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the title, the painting behind the menu holds still while you choose"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8554,6 +8566,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Great Expansion"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Great Works"
 msgstr ""
 
 #: assets/data/changelog.json
