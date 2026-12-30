@@ -55,6 +55,7 @@
       "ground": ["path"],
       "name": "the royal road",
       "work": "royal_road",
+      "broad": true,
       "from": {"0": "cobbles"}
     }
   ]

@@ -45,7 +45,10 @@ func test_the_roads_are_cobbled_only_once_ordered() -> void:
 	var was := GameState.settlement.projects.duplicate()
 	assert_eq(Streets.areas("overworld"), [], "mud and gravel")
 	GameState.settlement.projects.append(Royal.ROAD)
-	assert_gt(Streets.plan("overworld", MapData.load_by_id("overworld").grid, 0).size(), 100)
+	var paved := Streets.plan("overworld", MapData.load_by_id("overworld").grid, 0)
+	assert_gt(paved.size(), 100)
+	for cell: Vector2i in paved:
+		assert_true(paved.has(cell + Vector2i.UP) or paved.has(cell + Vector2i.DOWN), "%s is more than an edge" % cell)
 	GameState.settlement.projects.assign(was)
 
 
