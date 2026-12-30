@@ -74,7 +74,7 @@ func _info() -> String:
 	else:
 		var asked: Array = Town.age(building)["projects"]
 		var done := Town.done_projects(GameState.settlement)
-		lines.append(Text.t("Next: %s (%d/%d built)") % [Town.tier(building)["name"], asked.filter(func(entry: Dictionary) -> bool: return entry["id"] in done).size(), asked.size()])
+		lines.append(Text.t("Next age: %s (%d/%d built)") % [Town.tier(building)["name"], asked.filter(func(entry: Dictionary) -> bool: return entry["id"] in done).size(), asked.size()])
 		lines.append(Text.t("Once built: %s.") % Town.tier(building)["brings"])
 		var blockers := Town.age_blockers(building, GameState.progression, GameState.settlement)
 		var waits: Array = Town.age(building)["requires"].filter(func(need: Dictionary) -> bool: return need["line"] in blockers)
