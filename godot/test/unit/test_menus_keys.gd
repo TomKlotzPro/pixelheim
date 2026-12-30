@@ -790,6 +790,9 @@ func test_options_say_what_each_tab_and_row_does() -> void:
 					said[line] = true
 				await wait_process_frames(2)
 				assert_true(room.encloses(options.help.get_global_rect()), "%s%s: the line in its place, %s" % [row["label"], " large, in French" if wide else "", options.help.get_global_rect()])
+				if options._slides(row):
+					var name: Label = options.sheet("rows").get_child(at).get_node("label")
+					assert_lt(name.position.x + float(name.get_meta("wide")), float(options.marks["rows"]["line"][0]) * Book.PX, "%s%s: its name clear of its slider" % [row["label"], " large, in French" if wide else ""])
 			options.turn(1)
 	GameState.settings.large_text = large
 	Text.apply(language)
