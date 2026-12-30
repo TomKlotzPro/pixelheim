@@ -1,5 +1,5 @@
 # The crown's works ordered at the council table (Royal): their flows, as in tools/flows.txt.
 # The muster yard at its drill: E on the archer, and he talks.
-muster-yard-drill | --map town --town-tier 4 --house-tier 4 --built muster_yard --at 53,31 --day 3 --hour 11:00 --keys s,e,wait --wait 0.4 | open=dialogue_box prompt=.*recruit_bow | town night
+muster-yard-drill | --map town --town-tier 4 --house-tier 4 --built muster_yard --at 53,31 --day 3 --hour 11:00 --keys s,e,wait --wait 0.4 | open=dialogue_box speaker=recruit_bow | town night
 # By night the yard is there and nobody at it.
 muster-yard-night | --map town --town-tier 4 --house-tier 4 --built muster_yard --at 53,31 --day 3 --hour 21:30 --keys s,e,wait --wait 0.4 | open=none | town night

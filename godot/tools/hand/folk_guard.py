@@ -92,9 +92,9 @@ GUARD['recruit_spear'] = recruit(skin='pale', H=('thatch', 4),
                                task=[{}, *({'l': [(17, 29), (17 + by // 2, 33), (19 + by, 31)], 'r': [(29, 29), (31 + by // 2, 32), (27 + by, 31)], 'things': [('level', 'l', 0)], 'front': 'l', 'head': (by // 4, 0), 'face': 'shut' if by > 4 else None}
                                             for by in (-2, 6, 0))])
 # Hers fits the parting.
-PLAITS = {0: R('...54443... ..5443322.. .554433221. .HHhhhhhjj. HHhsffshhjj Hhf^fff^fjj hhfefffefjj hjffFffsfjj Hhfsmmssfhj hj.sfffs.hj Hh.......Hh hj.......hj .r.......r.'),
+PLAITS = {0: R('...54443... ..5443322.. .554433221. .HHhhhhhjj. HHhsffshhjj Hhf^fff^fjj hhfefffefjj hjffFffsfjj Hhfsmmssfhj hj.sfffs.hj Hh.sfffs.Hh hj.......hj .r.......r.'),
           1: R('....54443... ...5443322.. ..554433221. .HHHhhhhj... HHhhhhjhff.. Hhhhhjjff^F. HhhhhjsffeFF hhHhjjsffff. .hHhj.sffmm. ..Hhj..sff.. ..hhj....... ..rr........'),
-          2: R('...54443... ..5443322.. .554433221. .HHhhhhhjj. HHhhhjhhhjj HhhhhjhhhjJ hhhhjjhhhjJ hhHhjJhHhjJ .hhj...hhj. .Hhj...Hhj. .hhj...hhj. .rr.....rr.')}
+          2: R('...54443... ..5443322.. .554433221. .HHhhhhhjj. HHhhhjhhhjj HhhhhjhhhjJ hhhhjjhhhjJ hhHhjJhHhjJ .hhjJJJhhj. .HhjsssHhj. .hhj...hhj. .rr.....rr.')}
 SHIELD = R('..YYYyo.. .YRRRrro. YRRRrrrqo YRr554rqo YRr543rqo yrr432rqo orrrrrqqo .orqqqqo. ..ooooo..')
 SHORT = (R('.5. .54 .54 .54 .54 .54 .43 ooO .u. .u.'), (1, 8))
 SWUNG = (R('..o....... ..o455555. uuO4444445 ..O.......'), (1, 2))

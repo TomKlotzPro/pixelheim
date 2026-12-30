@@ -5,6 +5,24 @@ extends GutTest
 ## their drill there by day, each with room and with what they aim at in reach.
 
 const TownYards := preload("res://test/unit/test_yards.gd")
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
+
+func _recruits(state: GameStateScript) -> int:
+	return Folk.on("town", state.progression, state.settlement, state.post, false, 3).filter(func(npc: Dictionary) -> bool: return String(npc["sprite"]).begins_with("recruit_")).size()
+
+
+func test_paid_once_and_they_come() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Tom", "warrior")
+	state.settlement.town_tier = Town.MAX_TIER
+	state.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
+	state.pack.gold = int(Royal.work(Royal.YARD)["cost"])
+	assert_eq(_recruits(state), 0, "nobody before the yard")
+	assert_ne(Royal.order(Royal.YARD, state), "")
+	assert_eq(state.pack.gold, 0)
+	assert_eq(Royal.order(Royal.YARD, state), "", "once")
+	assert_eq(_recruits(state), 3)
 
 
 func _sheep(ordered: Array[String]) -> Array:
