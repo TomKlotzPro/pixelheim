@@ -91,7 +91,7 @@ def fountain(frame, dry=False):
             if (frame + x) % 4:
                 c.dot(cx + x, y0 + y, C('gold', 3)); c.dot(cx + x + 1, y0 + y, C('gold', 4))
     # the stem of the middle basin, then the basin, then the same again, smaller
-    y1, y2 = b - 34, b - 51
+    y1, y2 = b - 33, b - 48
     for x in range(-7, 8):
         u = x / 7.
         for y in range(y1 + 6, y0 + 4):
