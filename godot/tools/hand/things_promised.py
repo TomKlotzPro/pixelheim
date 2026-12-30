@@ -86,11 +86,11 @@ def boots(c, x, foot, ramp, t=0, tall=8):
 
 
 DUCK = '''
-.ww....
-owk....
-.wW..w.
-.wWWWW.
-..WWW..'''.split()
+..ww.....
+.owk.....
+..wW...w.
+..wWWWWW.
+...WWWW..'''.split()
 
 
 def miners_bath():
@@ -120,7 +120,7 @@ def miners_bath():
             m = ellipse(52, 84, x, y, rx, ry) & pool
             c.fill(m, 'snow', 4); c.fill(m & ~move(m, 0, 1), 'snow', 5); c.fill(m & ~move(m, 0, -1), 'snow', 3)
         dy = (0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0)[f]
-        lay(c, lambda n: n.map(cx - 3, y0 - 3 + dy, DUCK[:5 - dy], {'w': C('timber', 5), 'W': C('timber', 4), 'o': C('ember', 3), 'k': C('ink', 0)}))
+        lay(c, lambda n: n.map(cx - 5, y0 - 3 + dy, DUCK[:5 - dy], {'w': C('timber', 5), 'W': C('timber', 4), 'o': C('ember', 3), 'k': C('ink', 0)}), line=('tar', 1))
         def towel(n):
             for i in range(9):
                 x, top = cx + 6 + i, y0 + int(round(dip * np.sqrt(1 - ((6 + i) / r) ** 2)))
@@ -134,7 +134,7 @@ def miners_bath():
             boots(c, x, g + 4, ramp, t, tall)
         ink(c)
         cels.append(c)
-    return done(cels, 33, mouth=[23, 19])
+    return done(cels, 33, mouths=[[15, 23], [30, 22]])
 
 
 HERON = '''
@@ -342,7 +342,7 @@ def yard_stove():
             lay(c, log, x, y, 3.2)
         ink(c)
         cels.append(c)
-    return done(cels, 33, flame=[27, 47], mouth=[22, 4])
+    return done(cels, 33, flame=[27, 47], mouths=[[22, 4]])
 
 
 def pieces():

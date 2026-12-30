@@ -225,7 +225,7 @@
   "lute_bed": {"at": [830, 509, 30, 37], "frames": 1, "foot": [14, 36]},
   "mess_table": {"at": [473, 420, 75, 45], "frames": 1, "foot": [45, 44], "flame": [46, 7], "flames": [[30, 7], [61, 7]]},
   "milk_churn": {"at": [76, 673, 15, 23], "frames": 1, "foot": [7, 22]},
-  "miners_bath": {"at": [0, 584, 79, 31], "frames": 12, "foot": [33, 30], "mouth": [23, 4]},
+  "miners_bath": {"at": [0, 584, 79, 31], "frames": 12, "foot": [33, 30], "mouths": [[15, 8], [30, 7]]},
   "nets": {"at": [550, 509, 51, 39], "frames": 1, "foot": [25, 38], "sway": [[6, 7, 17, 24], [28, 7, 17, 24]]},
   "notice_board": {"at": [601, 509, 38, 39], "frames": 1, "foot": [18, 38]},
   "notice_board_snow": {"at": [713, 466, 38, 43], "frames": 1, "foot": [18, 42]},
@@ -301,5 +301,5 @@
   "window_box_cat": {"at": [508, 696, 23, 15], "frames": 1, "foot": [11, 14]},
   "woodpile": {"at": [273, 645, 42, 26], "frames": 1, "foot": [20, 25]},
   "woodpile_snow": {"at": [0, 645, 42, 28], "frames": 1, "foot": [20, 27]},
-  "yard_stove": {"at": [384, 0, 67, 74], "frames": 8, "foot": [32, 73], "flame": [26, 47], "mouth": [21, 4]}
+  "yard_stove": {"at": [384, 0, 67, 74], "frames": 8, "foot": [32, 73], "flame": [26, 47], "mouths": [[21, 4]]}
 }

@@ -22,7 +22,7 @@ const SMOKE := {
 	"forge": {"swell": 1.05, "soot": 1.0, "climb": 60},
 	"camp": {"swell": 0.4, "soot": 0.0, "climb": 36},
 	"ruin": {"swell": 0.7, "soot": -0.5, "climb": 72},
-	"steam": {"swell": 0.8, "soot": -0.6, "climb": 26},
+	"steam": {"swell": 0.6, "soot": -0.6, "climb": 24},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
 ## and its warmth pooled on the ground about its foot (from its cell's top
@@ -238,8 +238,8 @@ static func _decor_hamlet(view: MapView) -> void:
 						PropsLayer.burn(view, root, root.get_child(0), art)
 					if piece.has("smokes"):
 						# Out of its pipe, or off its water: where its picture says.
-						var mouth: Array = WorldArt.about("things", art)["mouth"]
-						add_smoke_thread(view, Vector2(cell * TILE) + HamletArt.corner(art) + Vector2(mouth[0], mouth[1]), piece["smokes"])
+						for mouth: Array in WorldArt.about("things", art)["mouths"]:
+							add_smoke_thread(view, Vector2(cell * TILE) + HamletArt.corner(art) + Vector2(mouth[0], mouth[1]), piece["smokes"])
 					if piece.has("fire"):
 						var at: Vector2 = Vector2(cell * TILE) + piece["fire"] - root.position
 						CampsLayer.add_fire(view, root, cell, at, Rect2(at - Vector2(4, 2), Vector2(9, 3)))
