@@ -84,7 +84,7 @@ static func stops(state: GameStateScript, scene: CountryScene) -> Array[Dictiona
 	var said := Realm.birth()
 	var mayor := MapView.center(CountryScene.MAYOR)
 	var first := {
-		"at": mayor, "hero": MapView.center(CountryScene.HERO), "called": _placed(CountryScene.called()), "crowd": CountryScene.CROWD.map(MapView.center),
+		"at": mayor, "hero": MapView.center(CountryScene.HERO), "called": Crowning.placed(CountryScene.called()), "crowd": CountryScene.CROWD.map(MapView.center),
 		"view": CountryScene.view(), "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": CountryScene.MAYOR.x, "y": CountryScene.MAYOR.y, "face": "down"}],
 	}
@@ -125,15 +125,7 @@ static func flag_asked(scene: CountryScene, view: Vector2, then: Callable) -> Di
 static func supper(settlement: SettlementState) -> Dictionary:
 	return {
 		"at": MapView.center(CountryScene.FOOT), "view": CountryScene.SUPPER, "sound": "ring_prize",
-		"hero": MapView.center(CountryScene.HEAD), "stays": true, "called": _placed(CountryScene.SEATS), "crowd": CountryScene.ROUND.map(MapView.center),
+		"hero": MapView.center(CountryScene.HEAD), "stays": true, "called": Crowning.placed(CountryScene.SEATS), "crowd": CountryScene.ROUND.map(MapView.center),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": CountryScene.FOOT.x, "y": CountryScene.FOOT.y, "face": "right"}],
 		"line": String(born(settlement)["feast"]), "detail": String(Realm.birth()["table"]), "hail": true,
 	}
-
-
-## `cells` ({id: cell}) as a stop's `called` wants them.
-static func _placed(cells: Dictionary) -> Dictionary:
-	var out := {}
-	for id: String in cells:
-		out[id] = MapView.center(cells[id])
-	return out

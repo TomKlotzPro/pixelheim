@@ -24,7 +24,7 @@ class_name MainQuest
 
 
 static func _doc() -> Dictionary:
-	return Quests._data()["mainQuest"]
+	return Text.doc("progression")["mainQuest"]
 
 
 static func chapters() -> Array:

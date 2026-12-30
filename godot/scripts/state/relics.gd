@@ -10,7 +10,7 @@ class_name Relics
 
 
 static func _doc() -> Dictionary:
-	return Quests._data()["relics"]
+	return Text.doc("progression")["relics"]
 
 
 ## The four out in the Reach: {itemId, named, place}.

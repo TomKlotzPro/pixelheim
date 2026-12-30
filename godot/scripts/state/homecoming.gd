@@ -22,7 +22,7 @@ const STAY := "stay"
 
 
 static func data() -> Dictionary:
-	return Quests._data()["home"]
+	return Text.doc("progression")["home"]
 
 
 ## The answers, in the choice's order: [{id, label, detail, reply, at?}].
