@@ -102,6 +102,25 @@ func fill() -> void:
 			card.mouse_filter = Control.MOUSE_FILTER_PASS
 			card.gui_input.connect(screen.on_card_input.bind(screen.usable.size()))
 			screen.usable.append(waypoint)
+	var goal := screen.painting.places.lead("bearing")
+	var nearest := Waypoints.nearest(screen.usable, screen.here, goal.get("map_id", ""), goal.get("cell", Bearing.NOWHERE))
+	if nearest >= 0:
+		_point_out(cards.filter(func(entry: Dictionary) -> bool: return entry["usable"])[nearest]["card"])
+
+
+## The goal's diamond after the name on `card`: the waypoint to travel to for
+## where the hero is headed.
+func _point_out(card: Control) -> void:
+	var called := card.get_child(0).get_child(0) as Label
+	var mark := MapLegend.Swatch.new()
+	called.add_child(mark)
+	# Its name keeps the room for it, on a line that wraps too.
+	var room := called.custom_minimum_size.x - MapLegend.Swatch.SIDE - 4.0
+	called.custom_minimum_size.x = room
+	called.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var lines := BookSheet.wrapped(called.text, room, sizes[0], true)
+	var tall := called.get_line_height() + called.get_theme_constant("line_spacing")
+	mark.position = Vector2(Book.wide(lines[-1], sizes[0], true) + 6.0, (lines.size() - 1) * tall + floorf((called.get_line_height() - MapLegend.Swatch.SIDE) / 2.0))
 
 
 ## A place's name over its waypoints, in the red pen, ruled out to the edge.

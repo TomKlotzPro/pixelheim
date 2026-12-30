@@ -71,6 +71,34 @@ static func first_on_page(usable: Array, page: String) -> int:
 	return -1
 
 
+## The one in `usable` to travel to for `at` on `map_id`: the fewest maps away,
+## then the nearest to it, or on another map to the door that starts the way
+## there; -1 when each is more maps away than `from`, where the hero stands.
+static func nearest(usable: Array, from: String, map_id: String, at: Vector2i) -> int:
+	var best := -1
+	var least := Vector2(_maps_to(from, map_id) + 1.0, 0.0)
+	for index in usable.size():
+		var on := String(usable[index]["mapId"])
+		var to := at if on == map_id else Bearing.way_out(on, map_id)
+		var far := Vector2(_maps_to(on, map_id), landing(usable[index]).distance_to(to) if to != Bearing.NOWHERE else 0.0)
+		if far < least:
+			best = index
+			least = far
+	return best
+
+
+## How many maps the walk from one to another crosses, INF with no way there.
+static func _maps_to(from: String, to: String) -> float:
+	var on := from
+	var maps := 0.0
+	while on != to:
+		on = Bearing.through(on, Bearing.way_out(on, to))
+		if on == "":
+			return INF
+		maps += 1.0
+	return maps
+
+
 ## The choice moved by `delta` through `count` waypoints, wrapping round;
 ## with none chosen yet, down takes the first and up the last.
 static func step(selected: int, delta: int, count: int) -> int:
