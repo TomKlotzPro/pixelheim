@@ -48,11 +48,13 @@ const LUNGE := 5.0
 const BITES := 2.0
 ## A pounce's dash.
 const DASH := 260.0
-## From afar: how near its foe and how far off it is well placed, on which
-## sides of the hero's way to it (degrees) it looks for a place; how fast what
-## it breathes flies, how wide it strikes, and how much of its head is jaws.
+## From afar: how near its foe and how far off it is well placed, past half its
+## own shoulders, and which ways round it (degrees, 0 to its right) it looks for
+## a place: a beast is only drawn from its sides, so never over it nor under it.
+## How fast what it breathes flies, how wide it strikes, and how much of its
+## head is jaws.
 const STANDS := Vector2(2.5, 3.5) * MapView.TILE
-const SIDES: Array[float] = [70.0, -70.0, 105.0, -105.0, 140.0, -140.0]
+const SIDES: Array[float] = [0.0, 180.0, 22.0, -22.0, 158.0, 202.0, 44.0, -44.0, 136.0, 224.0]
 const FLIES := 240.0
 const STRIKES_WIDE := 6.0
 const JAWS := 5
@@ -104,7 +106,7 @@ const FLAMES := 3
 const FLAME_EVERY := 0.07
 const GREAT_FIRE := 3
 const RING := 3.0 * MapView.TILE
-const GREAT_BLOW := 2.0
+const GREAT_BLOW := 1.25
 
 ## Its head's share of its height, for the HUD.
 const HEAD := 0.56
@@ -707,36 +709,40 @@ func _bark() -> bool:
 ## many about the hero.
 func _keep_off(foe: Enemy, delta: float) -> void:
 	var at := foe.global_position
-	_going = _going or not _well_placed(global_position, at)
+	var ready := GameClock.played() >= _next_blow
+	var well := _well_placed(global_position, at)
+	# All the way there, but for a blow it has the breath for on the road.
+	_going = not well or (_going and not ready)
 	if _going:
 		var post := _post(at)
-		if global_position.distance_to(post) > 2.0:
+		if global_position.distance_to(post) > 0.5:
 			_walk_to(post, HURRY, delta)
 			return
 		_going = false
 	if gait.rest(delta) or not gait.walking:
 		facing = _side_of(foe)
 		play("fly" if _aloft else "idle")
-	if GameClock.played() >= _next_blow and Packs.walks_straight(world.map, at, global_position):
+	if ready and (well or Packs.walks_straight(world.map, at, global_position)):
 		_raise(foe, not _spent and _knows("great_fire") and _round_hero().size() >= GREAT_FIRE)
 
 
-## Whether it sees a foe at `at` from `spot`, neither too near nor too far, and
-## never between it and the hero.
+## Whether it sees a foe at `at` from `spot`, at its side, neither too near nor
+## too far, and never between it and the hero.
 func _well_placed(spot: Vector2, at: Vector2) -> bool:
-	var off := spot.distance_to(at)
+	var gap := (spot - at).abs()
+	var off := gap.length() - half / 2.0
 	var way := Geometry2D.get_closest_point_to_segment(spot, world.player.global_position, at)
-	return off >= STANDS.x and off <= STANDS.y and spot.distance_to(way) > maxf(half, TOES) \
+	return gap.x >= gap.y and off >= STANDS.x and off <= STANDS.y and spot.distance_to(way) > maxf(half, TOES) \
 			and not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, at, spot)
 
 
 ## The nearest such spot, or its own place by the hero where there is none.
 func _post(at: Vector2) -> Vector2:
-	var line := at.direction_to(world.player.global_position) * (STANDS.x + STANDS.y) / 2.0
+	var off := (STANDS.x + STANDS.y + half) / 2.0
 	var best := _place(world.player.global_position)
 	var least := INF
 	for side in SIDES:
-		var spot := at + line.rotated(deg_to_rad(side))
+		var spot := at + Vector2.from_angle(deg_to_rad(side)) * off
 		var cost := global_position.distance_to(spot)
 		if cost < least and _well_placed(spot, at):
 			least = cost
