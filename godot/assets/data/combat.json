@@ -5359,7 +5359,7 @@
         "description": "They get up just long enough.",
         "mpCost": 11,
         "kind": "damage",
-        "multiplier": 2.2,
+        "multiplier": 2.0,
         "reach": "ranged",
         "area": true,
         "stat": "intelligence",
