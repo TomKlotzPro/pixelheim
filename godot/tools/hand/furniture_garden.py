@@ -144,6 +144,8 @@ def basin_round(frame):
     wave = np.round(1.6 * np.sin(yy * .95 + frame * np.pi / 4)).astype(int)
     for x, half in ((-30, 3), (-19, 3), (-8, 2), (9, 2), (18, 3), (29, 3)):    # the panes, lying in it
         c.fill(water & (np.abs(xx - cx - x - wave) <= half) & (yy % 3 != 1) & (yy > my - 11) & (yy < my + 12 - abs(x) * .2), 'pool', 4 if x < 12 else 3)
+    for k, (x, y) in enumerate(((-9, 11), (-5, 13), (6, 12))):                 # three coins at the bottom; one of them winks now and then
+        c.map(cx + x, my + y, ['98', '87'], {'9': C('gilt', 4 if frame % 8 == k * 3 else 3), '8': C('gilt', 2), '7': C('gilt', 1)})
     r = (frame % 8) / 8
     for q in (r, (r + .5) % 1):                                               # the rings of what falls
         d = np.hypot((xx - cx) / 2.3, yy - my - 4)

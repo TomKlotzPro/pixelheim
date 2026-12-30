@@ -6,3 +6,9 @@ glass-rain | --map castle_garden --house-tier 4 --town-tier 4 --at 5,7 --day 4 -
 # E reads what has a line to it: the coins in the basin, the cheese somebody has tasted.
 glass-coins | --map castle_garden --house-tier 4 --town-tier 4 --at 11,6 --day 3 --hour 12:00 --seen crowned,crown:king --keys d,e --wait 0.4 --lang en | open=none plate=.*Three.coins.* | rooms town
 kitchen-cheese | --map castle_kitchen --house-tier 4 --town-tier 4 --at 26,3 --day 3 --hour 12:00 --seen crowned,crown:king --keys w,e --wait 0.4 --lang en | open=none plate=.*Bram.calls.it.tasting.* | rooms town
+# What the house was bought answers E in its new room: the joint on its spit (one egg until then), the casks, the beds, the cauldron under its leaves.
+kitchen-egg | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,3 --day 3 --hour 12:00 --seen crowned,crown:king --keys w,e --wait 0.4 --lang en | open=none plate=.*So.far,.one.egg.* | rooms town
+kitchen-cook | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,3 --day 3 --hour 12:00 --seen crowned,crown:king --improved hearth:2 --keys w,e --wait 0.4 --lang en | open=none plate=.*The.joint.goes.round.* | rooms town
+kitchen-casks | --map castle_kitchen --house-tier 4 --town-tier 4 --at 2,9 --day 3 --hour 12:00 --seen crowned,crown:king --improved barrel:1 --keys s,e,wait --wait 0.6 overflow --lang fr | open=home_screen overflow=0 | rooms town
+glass-herbs | --map castle_garden --house-tier 4 --town-tier 4 --at 22,9 --day 3 --hour 12:00 --seen crowned,crown:king --improved herbs:3 --keys w,e,wait --wait 0.6 --lang en | prompt=shown nextline=shown | rooms town
+glass-brew | --map castle_garden --house-tier 4 --town-tier 4 --at 24,6 --day 3 --hour 12:00 --seen crowned,crown:king --improved herbs:3 --keys w,e,wait --wait 0.6 overflow --lang fr | open=home_screen overflow=0 | rooms town

@@ -175,8 +175,8 @@ def sink_stone():
     from furniture import piece, stand
     c, yy, xx, cx, y1 = piece(3, 1, 12)
     for x in (4, 38):
-        ashlar(c, x, y1 - 6, x + 8, y1, 201 + x, 2, 7, 9)
-    ashlar(c, 2, y1 - 15, 47, y1 - 6, 203, 3, 12, 60); c.rect(2, y1 - 6, 47, y1 - 6, C(S, 0)); c.rect(2, y1 - 19, 47, y1 - 14, C(S, 4)); c.rect(2, y1 - 19, 47, y1 - 19, C(S, 5)); c.rect(2, y1 - 13, 47, y1 - 13, C(S, 2)); c.rect(47, y1 - 18, 47, y1 - 6, C(S, 1))
+        ashlar(c, x, y1 - 6, x + 8, y1, 201 + x, 1, 7, 9)
+    ashlar(c, 2, y1 - 15, 47, y1 - 6, 203, 2, 12, 60); c.rect(2, y1 - 6, 47, y1 - 6, C(S, 0)); c.rect(2, y1 - 19, 47, y1 - 14, C(S, 3)); c.rect(2, y1 - 19, 47, y1 - 19, C(S, 4)); c.rect(2, y1 - 13, 47, y1 - 13, C(S, 2)); c.rect(47, y1 - 18, 47, y1 - 6, C(S, 1))
     c.rect(6, y1 - 18, 28, y1 - 15, C(S, 1)); c.rect(7, y1 - 17, 27, y1 - 15, C('pool', 3)); c.rect(7, y1 - 17, 27, y1 - 17, C('pool', 1)); c.rect(9, y1 - 16, 13, y1 - 16, C('pool', 5)); c.rect(20, y1 - 15, 23, y1 - 15, C('pool', 5))
     lay(c, lambda n: n.map(12, y1 - 26, ['.99899.', '...8...', '..9887.', '..98.87', '..98..7', '..98...'], {'9': C('gilt', 3), '8': C('gilt', 2), '7': C('gilt', 1)}))
     c.dot(18, y1 - 19, C('pool', 5))

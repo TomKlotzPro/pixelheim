@@ -92,17 +92,17 @@ def kitchen_floor(c, worn):
     for j in range(c.h // n + 1):
         for i in range(-1, c.w // n + 1):
             x, y = max(0, i * n + (j % 2) * (n // 2)), j * n
-            ramp, t = 'soil', 2 if g.random() < .13 else 3
-            c.rect(x, y, x + n - 2, y + n - 2, C(ramp, t)); c.rect(x, y + n - 2, x + n - 2, y + n - 2, C(ramp, 2))
+            dark = g.random() < .13                                           # ochre, not red: the sun through a window turns red clay pink
+            c.rect(x, y, x + n - 2, y + n - 2, C('boulder', 2) if dark else C('oak', 3)); c.rect(x, y + n - 2, x + n - 2, y + n - 2, C('oak', 2))
             if g.random() < .3:
-                c.rect(x + 1, y, x + int(g.integers(3, 8)), y, C(ramp, t + 1))
+                c.rect(x + 1, y, x + int(g.integers(3, 8)), y, C('oak', 3 if dark else 4))
             if g.random() < .07:
                 a, b = x + int(g.integers(2, 9)), y + 1
                 while b < y + n - 2:
                     c.dot(a, b, C('soil', 1)); b += 1; a += int(g.choice([-1, 0, 1]))
     if worn is not None:
         soft = worn + (noise(c.h, c.w, 26, 3, 9) - .5) * .7
-        c.fill((soft > .86) & (c.c == C('soil', 3)), 'soil', 4)                # where everybody walks, they have gone pale
+        c.fill((soft > .86) & (c.c == C('oak', 3)), 'oak', 4)                # where everybody walks, they have gone pale
     x0, x1, deep = *HEARTH, 38
     s = Cel(x1 - x0 + 1, deep)
     flags(s, 97, [('ash', 3), ('ash', 3), ('ash', 2)], (14, 18), (24, 40))
