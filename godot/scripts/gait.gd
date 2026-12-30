@@ -29,7 +29,8 @@ const MIN_FPS := 4.0
 const MAX_FPS := 20.0
 ## How long a stopped walker keeps its last step before it settles.
 const SETTLE_SECONDS := 0.1
-## How long a walker turning right round shows its side (or its front) first.
+## How long a walker turning right round shows its side (or its front) first,
+## and one drawn on a diagonal stays on it once a key of the two is let go.
 const TURN_SECONDS := 0.08
 ## How far a walker may head off the way it faces before it turns: past 53
 ## degrees. A diagonal (45) keeps the facing it had, so a stick held near one
@@ -62,6 +63,7 @@ var shown := "down"
 var heading := "down"
 var _settle_left := 0.0
 var _turn_left := 0.0
+var _let_go := 0.0
 
 
 func _init(on: AnimatedSprite2D, spec: Dictionary, scale := 1.0) -> void:
@@ -78,9 +80,13 @@ func walk(dir: String, moved: float, delta: float) -> void:
 	if not walking:
 		walking = true
 		phase = 0.0
-		shown = dir
-		heading = dir
 		_turn_left = 0.0
+		_let_go = 0.0
+		# Drawn eight ways they turn from the way they stood, as in the walk:
+		# a diagonal's first key down, alone a tick, would flick them its way.
+		if not eight_ways():
+			shown = dir
+			heading = dir
 	_settle_left = SETTLE_SECONDS
 	_steer(dir, delta)
 	var anim := Figures.pick(sprite.sprite_frames, "walk", FigureArt.side(sprite, shown))
@@ -226,6 +232,13 @@ func _steer(dir: String, delta: float) -> void:
 			_turn_left = 0.0
 			shown = dir
 		return
+	# Nobody lets go of two keys at once: whoever stops there stands on the
+	# diagonal they walked, not turned an eighth by the last key up.
+	if EIGHT.find(shown) % 2 == 1 and dir != shown and between(shown, dir) == "":
+		_let_go += delta
+		if _let_go < TURN_SECONDS:
+			return
+	_let_go = 0.0
 	heading = dir
 	if dir == shown:
 		return

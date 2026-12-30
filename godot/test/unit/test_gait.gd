@@ -56,6 +56,7 @@ func test_a_walk_steps_by_the_ground_not_the_clock() -> void:
 	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
 	assert_eq(gait.stride, 6.0)
+	gait.face("right")
 	gait.walk("right", 0.0, 0.0)
 	assert_eq(sprite.animation, &"walk_right")
 	assert_eq(sprite.frame, 0, "it sets off on its first step")
@@ -131,13 +132,11 @@ func test_a_quarter_turn_passes_the_way_between() -> void:
 func test_a_diagonal_is_walked_facing_it() -> void:
 	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
+	gait.face("up")
 	gait.walk("up", 0.0, 0.0)
 	# Up, then left held too: an eighth of a turn, at once.
 	gait.walk(gait.drawn_way(Vector2(-1, -1), "up"), 1.5, TICK)
 	assert_eq(sprite.animation, &"walk_up_left")
-	# Up let go: left, an eighth again, at once.
-	gait.walk(gait.drawn_way(Vector2.LEFT, "left"), 1.5, TICK)
-	assert_eq(sprite.animation, &"walk_left")
 
 
 func test_the_eight_ways_hold_near_a_line() -> void:
@@ -174,6 +173,40 @@ func test_what_a_turn_passes_through() -> void:
 	assert_eq(Gait.between("down_right", "up_left"), "down_left", "a diagonal right round shows the face")
 
 
+## Of a diagonal's two keys one is always let go first: whoever stops there
+## stands as they walked, not turned an eighth by the last key up; walking on
+## along one of its ways, they turn.
+func test_a_diagonal_outlasts_the_first_key_let_go() -> void:
+	for motion: Vector2 in [Vector2.RIGHT, Vector2.DOWN]:
+		var sprite := _hero()
+		var gait := Gait.new(sprite, Figures.plain("warrior"))
+		gait.walk("down_right", 0.0, 0.0)
+		for tick in 3:
+			gait.walk(gait.drawn_way(motion, "down"), 1.5, TICK)
+			assert_eq(sprite.animation, &"walk_down_right", "the other key may follow")
+		assert_true(gait.rest(1.0))
+		assert_eq(gait.shown, "down_right", "stopped, they stand as they walked")
+		gait.walk("down_right", 0.0, 0.0)
+		for tick in 6:
+			gait.walk(gait.drawn_way(motion, "down"), 1.5, TICK)
+		assert_eq(sprite.animation, StringName("walk_" + Gait.dir_of(motion)), "walking on, they turn")
+
+
+## Nor do two keys come down at once: setting off on a diagonal, the first key
+## alone a tick or two never flicks the hero to its own way and back.
+func test_the_first_key_down_flicks_nobody() -> void:
+	for stood: String in ["right", "down", "down_right"]:
+		for first: Vector2 in [Vector2.RIGHT, Vector2.DOWN]:
+			var gait := Gait.new(_hero(), Figures.plain("warrior"))
+			gait.face(stood)
+			var drawn := [stood]
+			for motion: Vector2 in [first, first, Vector2.ONE, Vector2.ONE]:
+				gait.walk(gait.drawn_way(motion, stood), 1.5, TICK)
+				if drawn[-1] != gait.shown:
+					drawn.append(gait.shown)
+			assert_eq(drawn, [stood] if stood == "down_right" else [stood, "down_right"], "%s, %s first" % [stood, first])
+
+
 func test_a_hand_turn_and_a_stop_settle_the_way() -> void:
 	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
@@ -190,6 +223,7 @@ func test_a_hand_turn_and_a_stop_settle_the_way() -> void:
 func test_turning_right_round_shows_the_side_first() -> void:
 	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
+	gait.face("right")
 	gait.walk("right", 0.0, 0.0)
 	gait.walk("left", 1.5, TICK)
 	assert_eq(sprite.animation, &"walk_down", "right to left faces down on the way")
@@ -212,6 +246,7 @@ func test_a_diagonal_holds_the_facing() -> void:
 func test_a_stop_holds_the_last_step_a_breath() -> void:
 	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
+	gait.face("up")
 	gait.walk("up", 0.0, 0.0)
 	assert_false(gait.rest(Gait.SETTLE_SECONDS / 2.0), "a hitch in the input isn't a stop")
 	assert_true(gait.walking)
