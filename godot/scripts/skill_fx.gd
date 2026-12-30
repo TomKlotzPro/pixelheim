@@ -5,9 +5,10 @@ extends Node2D
 ## (tools/hand/spells.py), as skill_look.json maps them: a skill plays its
 ## own or its theme's - a bolt flying from the hero to each foe it strikes,
 ## something falling on it from the sky, a wall rolling over the ground, a ring
-## opening round the hero, and what lands on the foe, or what rises round the
-## hero for a heal - the bow looses an arrow, the staff a small bolt, and every
-## landed blow plays a small impact. Drawn at 1x on the world's pixel grid (a
+## opening round the hero, something laid on the ground under everyone, and
+## what lands on the foe, or what rises round the hero for a heal - the bow
+## looses an arrow, the staff a small bolt, and every landed blow plays a small
+## impact. Drawn at 1x on the world's pixel grid (a
 ## quarter turn at most, whole pixels), glows added as light, from a pool of
 ## sprites. Nothing is drawn with motion reduced: callers keep their soft glow
 ## then. A child of WorldFx.
@@ -37,6 +38,10 @@ const ROLL := 220.0
 const ROLL_PAST := 20.0
 const ROLL_OPEN := 0.7
 const ROLL_PIECES := 11
+## What flies at its head (its look's "lead"): how much faster, and how far it
+## goes on once it has been through them all, px: off the screen.
+const LEAD := 2.4
+const LEAD_PAST := 260.0
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
@@ -75,19 +80,27 @@ func _init() -> void:
 func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 	var look := ItemIcons.skill_look(String(skill["name"]))
 	var waits: Array[float] = []
+	var at := hero.global_position
 	if skill["kind"] != "damage":
 		_note(look["self"])
+		_note(look["ground"])
+		_lay(look["ground"], at, int(look["turns"]))
 		if play(look["self"], hero) != null:
-			waits.append(0.0)
+			waits.append(_strikes(look["self"]))
 		return waits
-	for part: String in ["round", "fly", "fall", "wave", "hit"]:
-		_note(look[part])
+	for part: String in ["ground", "round", "fly", "fall", "wave", "lead", "hit"]:
+		for strip in String(look[part]).split(","):
+			_note(strip)
 	if GameState.settings.reduce_motion:
 		return waits
 	play(look["round"], hero)
-	var at := hero.global_position
+	if not targets.is_empty() and skill.has("reach"):
+		var reach := Reach.skill(skill)
+		var middle: Vector2 = targets[0].global_position if reach.has("around") else at
+		_lay(look["ground"], middle, int(look["turns"]))
+		_strew(look, middle, Reach.px({"cells": reach.get("around", reach["cells"])}), targets[0].global_position - at)
 	if look["wave"] != "" and not targets.is_empty():
-		_roll(look["wave"], look["land"], at, targets)
+		_later(_strikes(look["round"]), _roll.bind(look, at, targets))
 	# A chain goes on from each foe to the next, as long as a bolt flies.
 	var chain := skill.has("chain")
 	var lag := 0.0
@@ -95,11 +108,11 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 		var way := foe.global_position - at
 		var wait := lag + _strikes(look["round"])
 		if look["fall"] != "":
-			wait = FALL + (SHOWER / 2.0 if int(look["many"]) > 1 else 0.0)
+			wait = FALL + (SHOWER / 2.0 if _rains(look) else 0.0)
 			_shower(look, foe, way)
 		elif look["fly"] != "":
-			wait = lag + FLIGHT
-			_later(lag, _fly_at.bind(look["fly"], at, _id(foe), foe.global_position, look["hit"]))
+			_later(wait, _fly_at.bind(look["fly"], at, _id(foe), foe.global_position, look["hit"]))
+			wait += FLIGHT
 		else:
 			wait += way.length() / ROLL if look["wave"] != "" else 0.0
 			_later(wait, _play_on.bind(look["hit"], _id(foe), foe.global_position, way))
@@ -123,7 +136,7 @@ func again(skill: Dictionary, centre: Vector2, wide: float, foes: Array) -> void
 	_note(look["field"])
 	if GameState.settings.reduce_motion:
 		return
-	var many := maxi(int(look["many"]) / 2, 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
+	var many := maxi(maxi(int(look["many"]), int(look["over"])) / 2, 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
 	for nth in many:
 		var spot := centre + Vector2.from_angle((_struck + nth) * 2.4) * wide * sqrt((nth + 0.5) / many)
 		if not _open(spot):
@@ -174,13 +187,29 @@ func _play_on(strip: String, foe: int, end: Vector2, way: Vector2) -> void:
 func _shower(look: Dictionary, foe: Node2D, way: Vector2) -> void:
 	var many := int(look["many"])
 	var middle := foe.global_position
-	_later(SHOWER / 2.0 if many > 1 else 0.0, _fall.bind(look["fall"], _id(foe), middle, way, look["hit"]))
-	if many < 2:
-		_shade(middle)
+	_later(SHOWER / 2.0 if _rains(look) else 0.0, _fall.bind(look["fall"], _id(foe), middle, way, look["hit"]))
+	if not _rains(look):
+		_lay("falling_shade", middle, 1, FALL)
 	for nth in range(1, many):
 		var spot := middle + Vector2.from_angle(nth * 2.4) * SHOWER_WIDE * sqrt(float(nth) / many)
 		if _open(spot):
 			_later(SHOWER * nth / many, _fall.bind(look["fall"], 0, spot, way, look["land"]))
+
+
+## Whether a look's fall is a shower, not one great thing.
+static func _rains(look: Dictionary) -> bool:
+	return int(look["many"]) > 1 or int(look["over"]) > 0
+
+
+## What falls over the whole of a skill's ground, `wide` px round `centre`,
+## besides what falls on each foe there (its look's "over"): here and there,
+## each with its landing, however many foes stand on it.
+func _strew(look: Dictionary, centre: Vector2, wide: float, way: Vector2) -> void:
+	var over := int(look["over"])
+	for nth in over:
+		var spot := centre + Vector2.from_angle(nth * 2.4) * wide * sqrt((nth + 0.5) / over)
+		if _open(spot):
+			_later(SHOWER * fposmod(nth * 0.618, 1.0), _fall.bind(look["fall"], 0, spot, way, look["land"]))
 
 
 ## One thing falling on `foe` (by its id, 0 for none: on the ground at `end`),
@@ -195,32 +224,51 @@ func _fall(strip: String, foe: int, end: Vector2, way: Vector2, hit: String) -> 
 	sprite.scale.x = side
 
 
-## The ground darkening where a great thing is about to land, under everyone.
-func _shade(at: Vector2) -> void:
+## A strip laid on the ground at `at`, under everyone: `turns` of it by quarter
+## turns, for one drawn from its middle out. One that is a shadow (its "shade")
+## only darkens the ground, by night too. `seconds`: how long it takes, or as
+## long as it is drawn to.
+func _lay(strip: String, at: Vector2, turns := 1, seconds := 0.0) -> void:
 	var fx := get_parent() as WorldFx
-	if fx == null or fx.world == null:
+	if strip == "" or fx == null or fx.world == null or GameState.settings.reduce_motion:
 		return
-	var shade := AnimatedSprite2D.new()
-	shade.sprite_frames = ItemIcons.effect("falling_shade", false)
-	shade.offset = ItemIcons.effect_off("falling_shade")
-	shade.modulate.a = FALL_SHADE
-	shade.speed_scale = shade.sprite_frames.get_frame_count("default") / (shade.sprite_frames.get_animation_speed("default") * FALL)
-	shade.animation_finished.connect(shade.queue_free)
-	Telegraph.under_actors(fx.world, shade)
-	shade.global_position = at + Vector2(0, FigureArt.GROUND)
-	shade.play()
+	for nth in turns:
+		var laid := AnimatedSprite2D.new()
+		laid.sprite_frames = ItemIcons.effect(strip, false)
+		laid.offset = ItemIcons.effect_off(strip)
+		laid.rotation = nth * PI / 2.0
+		if ItemIcons.spell(strip).get("shade", false):
+			laid.modulate.a = FALL_SHADE
+		else:
+			laid.material = Lights.unshaded()
+		if seconds > 0.0:
+			laid.speed_scale = laid.sprite_frames.get_frame_count("default") / (laid.sprite_frames.get_animation_speed("default") * seconds)
+		laid.animation_finished.connect(laid.queue_free)
+		Telegraph.under_actors(fx.world, laid)
+		laid.global_position = (at + ON_GROUND).round()
+		laid.play()
 
 
 ## A wall rolling out from `from` over the ground, wide enough for every one of
-## `targets`: each piece as far as the way is open, then its end (`land`).
-func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
+## `targets`: each piece as far as the way is open, then its end (`land`). Of
+## several strips (a comma between) its pieces take one each in turn; those
+## drawn going right are mirrored for a blow that goes left. What flies at its
+## head (its look's "lead") goes through them all and on.
+func _roll(look: Dictionary, from: Vector2, targets: Array) -> void:
+	targets = targets.filter(func(foe: Variant) -> bool: return is_instance_valid(foe))
+	if targets.is_empty():
+		return
 	var ahead := from.direction_to(targets[0].global_position)
+	var strips: PackedStringArray = String(look["wave"]).split(",")
 	var far := 0.0
 	var opens := ROLL_OPEN
 	for foe: Node2D in targets:
 		far = maxf(far, from.distance_to(foe.global_position) + ROLL_PAST)
 		opens = maxf(opens, absf(ahead.angle_to(foe.global_position - from)) + 0.2)
+	if look["lead"] != "":
+		fly(look["lead"], from, null, from + ahead * (far + LEAD_PAST), (far + LEAD_PAST) / (ROLL * LEAD))
 	for nth in ROLL_PIECES:
+		var strip := strips[nth % strips.size()]
 		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (ROLL_PIECES - 1)))
 		var goes := 0.0
 		while goes < far and _open(from + along * (goes + 8.0)):
@@ -230,8 +278,9 @@ func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
 		var end := from + along * goes
 		var sprite := _take(strip, _frames(strip, true))
 		var frame := nth * 3 % sprite.sprite_frames.get_frame_count("default")
-		_flight(sprite, from + along * 8.0, null, end, goes / ROLL, land, _on(null, strip))
+		_flight(sprite, from + along * 8.0, null, end, goes / ROLL, look["land"], _on(null, strip))
 		sprite.rotation = 0.0
+		_turn(sprite, String(ItemIcons.spell(strip).get("way", "")), ahead)
 		sprite.frame = frame
 
 

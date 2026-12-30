@@ -96,7 +96,7 @@ static func _look() -> Dictionary:
 ## planted where it was cast) - and "light", the colour the ground is lit where they
 ## land (a hex code, or ""), "shake", how hard it shakes.
 static func skill_look(skill_name: String) -> Dictionary:
-	var look := {"fly": "", "fall": "", "many": 1, "land": "", "wave": "", "round": "", "hit": "", "field": "", "self": "", "stays": "", "stands": "", "light": "", "shake": 0.0}
+	var look := {"fly": "", "fall": "", "many": 1, "over": 0, "land": "", "wave": "", "lead": "", "ground": "", "turns": 1, "round": "", "hit": "", "field": "", "self": "", "stays": "", "stands": "", "light": "", "shake": 0.0}
 	look.merge(_look()["themes"].get(skill_theme(skill_name), {}), true)
 	look.merge(_look()["skills"].get(english_skill(skill_name), {}), true)
 	return look

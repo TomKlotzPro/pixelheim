@@ -211,7 +211,7 @@ def falling_shade():
         cel, u = Cel(48, 20), (i + 1) / 6
         cel.fill(disc(cel, 23.5, 9.5, 4 + 18 * u, 1.6 + 7 * u), 'ink', 2)
         frames.append(cel)
-    return {'frames': frames, 'fps': 16, 'glow': False, 'at': [24, 10]}
+    return {'frames': frames, 'fps': 16, 'glow': False, 'at': [24, 10], 'shade': True}
 
 
 def leaning(cel, x, y, rows, key, lean):
