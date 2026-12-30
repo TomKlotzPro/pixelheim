@@ -3341,7 +3341,7 @@
         "branch": 1,
         "tier": 2,
         "name": "Field Dressing",
-        "description": "Moss, a strip of shirt, a knot: health comes back for 6 seconds.",
+        "description": "Moss, a strip of shirt, a knot. It mends for 6 seconds.",
         "kind": "active",
         "skill": {
           "name": "Field Dressing",
@@ -3402,14 +3402,14 @@
         "branch": 0,
         "tier": 0,
         "name": "Rain of Arrows",
-        "description": "The sky darkens: arrows fall on them for 3 seconds.",
+        "description": "Arrows fall on them for 3 seconds. An umbrella is no help.",
         "kind": "active",
         "skill": {
           "name": "Rain of Arrows",
-          "description": "The sky darkens.",
+          "description": "Look up.",
           "mpCost": 10,
           "kind": "damage",
-          "multiplier": 0.9,
+          "multiplier": 0.8,
           "reach": "ranged",
           "area": true,
           "field": {"seconds": 3},
@@ -3477,7 +3477,7 @@
         "branch": 0,
         "tier": 5,
         "name": "Kill Shot",
-        "description": "An arrow for the last breath: enormous DEX damage.",
+        "description": "So fast that the air forgets to close behind it.",
         "kind": "active",
         "skill": {
           "name": "Kill Shot",
@@ -3517,7 +3517,7 @@
         "branch": 2,
         "tier": 1,
         "name": "Light Step",
-        "description": "Rolls come back a fifth sooner.",
+        "description": "Your dodge is ready a fifth sooner.",
         "kind": "passive",
         "passive": {"dodgeCooldown": 0.2}
       },
@@ -3539,7 +3539,7 @@
         "branch": 2,
         "tier": 3,
         "name": "Wind in the String",
-        "description": "For 10 seconds your arrows hit harder and your feet hardly touch the ground.",
+        "description": "For 10 seconds, arrows bite harder and feet barely land.",
         "kind": "active",
         "skill": {
           "name": "Wind in the String",
@@ -3590,7 +3590,7 @@
         "branch": 0,
         "tier": 0,
         "name": "Call of the Wolf",
-        "description": "A wolf comes out of the trees and fights beside you for 20 seconds.",
+        "description": "A wolf comes out of the trees, on your side for 20 seconds.",
         "kind": "active",
         "skill": {
           "name": "Call of the Wolf",
@@ -3611,7 +3611,7 @@
         "name": "Fangs",
         "description": "The wolf stays 30 seconds and bites harder.",
         "kind": "upgrade",
-        "patch": {"summon": {"who": "wolf", "count": 1, "seconds": 30, "power": 1.4}}
+        "patch": {"summon": {"who": "wolf", "count": 1, "seconds": 30, "power": 1.6}}
       },
       {
         "id": "ranger_wolfblood",
@@ -3632,7 +3632,7 @@
         "branch": 0,
         "tier": 3,
         "name": "Pack Hunt",
-        "description": "Three of them, for 15 seconds. Nobody asked for the wolf's opinion of the third.",
+        "description": "Three wolves for 15 seconds. The third was just passing.",
         "kind": "active",
         "skill": {
           "name": "Pack Hunt",
@@ -3687,7 +3687,7 @@
           "description": "Poisons the wound.",
           "mpCost": 6,
           "kind": "damage",
-          "multiplier": 1.1,
+          "multiplier": 1.4,
           "stat": "dexterity",
           "inflicts": {"kind": "poison", "chance": 0.85, "turns": 3, "power": 5},
           "unlockLevel": 1,
@@ -3756,7 +3756,7 @@
         "branch": 2,
         "tier": 5,
         "name": "The Falcon's Dive",
-        "description": "Out of the sun, at the one you point at.",
+        "description": "Out of the sun, onto the one you point at.",
         "kind": "active",
         "skill": {
           "name": "The Falcon's Dive",
@@ -4927,14 +4927,15 @@
       "passive": {"carryBonus": 20, "poisonResist": true},
       "signature": {
         "name": "Wolf Companion",
-        "description": "Your shadow has teeth: a savaging that poisons.",
+        "description": "Your shadow has teeth: it poisons one foe, then the next.",
         "mpCost": 8,
         "kind": "damage",
-        "multiplier": 1.7,
+        "multiplier": 1.8,
         "stat": "dexterity",
         "inflicts": {"kind": "poison", "chance": 0.9, "turns": 3, "power": 6},
         "unlockLevel": 1,
-        "reach": "ranged"
+        "reach": "ranged",
+        "chain": 2
       },
       "tier": 1,
       "branch": "b",
@@ -5275,7 +5276,7 @@
         "description": "The pack answers, and it was hungry.",
         "mpCost": 11,
         "kind": "damage",
-        "multiplier": 1.8,
+        "multiplier": 2.4,
         "reach": "ranged",
         "area": true,
         "inflicts": {"kind": "poison", "chance": 0.95, "turns": 3, "power": 7},

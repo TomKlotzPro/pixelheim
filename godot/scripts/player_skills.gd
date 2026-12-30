@@ -139,8 +139,12 @@ func _mend(skill: Dictionary, light: String) -> void:
 		hero.drawing.show_ailment()
 		# Said as they go, and not once a new one has landed.
 		world.messages.log_now("All ailments are purged!", func() -> bool: return ailments.kinds().is_empty())
-	var shown: bool = not world.fx.skills.cast(skill, hero, []).is_empty()
+	var waits: Array[float] = world.fx.skills.cast(skill, hero, [])
+	var shown := not waits.is_empty()
 	world.fx.skill_flash(hero.global_position, Color(light) if shown and light != "" else Color(0.5, 1.0, 0.6), not shown)
+	var shake := float(ItemIcons.skill_look(String(skill["name"]))["shake"])
+	if shown and shake > 0.0:
+		hero.after(waits[0], world.camera_rig.shake.bind(shake, SHAKE_SECONDS))
 	if restored > 0:
 		world.fx.float_number(restored, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
 

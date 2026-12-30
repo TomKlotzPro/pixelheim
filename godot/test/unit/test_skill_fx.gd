@@ -6,7 +6,7 @@ extends GutTest
 ## What reaches the foe, and goes round without an end while it does.
 const GOING := ["fly", "fall", "wave"]
 ## What plays once, where it is.
-const LANDING := ["hit", "land", "round", "above", "self"]
+const LANDING := ["hit", "land", "round", "above", "self", "ground"]
 
 
 ## Every skill a hero can cast: each role's actives, every path's signature.
@@ -50,18 +50,20 @@ func test_every_skill_plays_strips_of_ours() -> void:
 	assert_gt(skills.size(), 80)
 	for skill: Dictionary in skills:
 		var look := ItemIcons.skill_look(skill["name"])
-		var own: String = look["self"] if skill["kind"] == "heal" else look["hit"]
+		var own: String = look["hit"] if skill["kind"] == "damage" else look["self"]
 		assert_ne(own, "", "%s plays something of its own" % skill["name"])
 		assert_true(Color.html_is_valid(look["light"]), "%s lights the ground in its strips' colour" % skill["name"])
-		if skill["kind"] == "heal":
+		if skill["kind"] != "damage":
 			_assert_strip(look["self"], false, skill["name"])
+			if look["ground"] != "":
+				_assert_strip(look["ground"], false, skill["name"])
 			continue
-		for part: String in GOING + LANDING:
-			if look[part] != "":
-				_assert_strip(look[part], part in GOING, skill["name"])
+		for part: String in GOING + LANDING + ["lead"]:
+			for strip: String in look[part].split(",", false):
+				_assert_strip(strip, part in GOING + ["lead"], skill["name"])
 		if look["fall"] != "":
 			assert_true(ItemIcons.spell(look["fall"]).has("from"), "%s falls from somewhere" % skill["name"])
-		if int(look["many"]) > 1 or look["wave"] != "":
+		if int(look["many"]) > 1 or int(look["over"]) > 0 or look["wave"] != "":
 			assert_ne(look["land"], "", "%s: the others land too" % skill["name"])
 
 
@@ -110,7 +112,8 @@ func test_no_strip_both_flies_and_lands() -> void:
 	var landed: Array[String] = [ItemIcons.impact(), ItemIcons.impact(true), ItemIcons.lands("staff"), "thud"]
 	for skill: Dictionary in _catalogue():
 		var look := ItemIcons.skill_look(skill["name"])
-		flown.append_array(GOING.map(func(part: String) -> String: return look[part]).filter(func(strip: String) -> bool: return strip != ""))
+		for part: String in GOING + ["lead"]:
+			flown.append_array(look[part].split(",", false))
 		landed.append_array(LANDING.map(func(part: String) -> String: return look[part]))
 	for strip in flown:
 		assert_false(strip in landed, "%s both flies and lands" % strip)
@@ -135,6 +138,8 @@ func test_a_blow_lands_when_its_picture_does() -> void:
 		["Constellation", [strikes.call("constellation"), strikes.call("constellation")]],
 		["Rain of Arrows", [SkillFx.FALL + SkillFx.SHOWER / 2.0, SkillFx.FALL + SkillFx.SHOWER / 2.0]],
 		["Flame Wave", [22.0 / SkillFx.ROLL, 66.0 / SkillFx.ROLL]],
+		["Kill Shot", [strikes.call("held_breath") + SkillFx.FLIGHT, strikes.call("held_breath") + SkillFx.FLIGHT]],
+		["Stampede", [strikes.call("ground_shakes") + 22.0 / SkillFx.ROLL + strikes.call("trampled"), strikes.call("ground_shakes") + 66.0 / SkillFx.ROLL + strikes.call("trampled")]],
 	]:
 		var waits := fx.cast({"name": one[0], "kind": "damage"}, hero, [near, far])
 		assert_eq(waits.size(), 2, one[0])
@@ -158,6 +163,22 @@ func test_a_rock_falls_where_its_foe_stood() -> void:
 	fall.custom_step(SkillFx.FALL + 0.001)
 	assert_eq(fx._pool.filter(func(one: AnimatedSprite2D) -> bool: return one.visible).size(), 1, "the crater, and the rock gone")
 	assert_eq(fx.asked, ["meteor", "meteor_burst"] as Array[String])
+
+
+## A shower over a skill's whole ground: as many as its look says fall there,
+## two or two hundred foes under it, and the dark it brings lies under everyone.
+func test_a_shower_falls_over_all_its_ground() -> void:
+	var said := {"name": "Tempest of Arrows", "kind": "damage", "reach": "storm"}
+	var look := ItemIcons.skill_look(said["name"])
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
+	var foes: Array = []
+	for nth in 3:
+		foes.append(add_child_autofree(Node2D.new()))
+		fx.cast(said, hero, foes)
+		var falls := get_tree().get_processed_tweens().size()
+		assert_gt(falls, int(look["over"]), "more fall than there are foes")
+	assert_true(look["ground"] in fx.asked, "and it darkens first")
 
 
 ## The bolt reaches its foe in the blow's time - where the foe is by then -

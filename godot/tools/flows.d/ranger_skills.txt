@@ -1,0 +1,9 @@
+# The ranger's great skills (SkillFx): what each asks to be drawn, as in tools/flows.txt.
+# A tempest over its whole ground: the dark laid under everyone, more arrows than foes.
+ranger-tempest | alone --role ranger --path stormbow --level 20 --map overworld --at 25,59 cast --crowd 3 --skill tempest_of_arrows --wait 0.8 | skillfx=tempest_dark,gale,gale_arrow,gale_hit drawn [2-9]\d | combat
+# What flies at the head of a wave, once the beat before it is over.
+ranger-ages | alone --role ranger --path stormbow --level 20 --map overworld --at 25,59 cast --crowd 3 --skill arrow_of_ages --wait 0.8 | skillfx=held_breath,wake,age_lance,pierced_ages drawn \d+ | combat
+# A wave of several shapes.
+ranger-stampede | alone --role ranger --path wild_sovereign --level 20 --map overworld --at 25,59 cast --crowd 3 --skill stampede --wait 0.8 | skillfx=ground_shakes,stag,aurochs,boar,trampled drawn \d+ | combat
+# A call: it strikes nobody, and prints come through the grass.
+ranger-call | alone --role ranger --path beastmaster --level 5 --map overworld --at 25,59 cast --skill call_of_the_wolf --wait 0.8 | skillfx=horn_call,wolf_prints drawn \d+ | combat
