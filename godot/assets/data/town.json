@@ -636,12 +636,12 @@
         ]
       },
       {
-        "id": "apples",
+        "id": "eggs",
         "npc": "villager_ana",
-        "lines": ["Tomas's apple tree leans over my fence. His apples, my grass. He says they're his. I say my grass isn't a shelf."],
+        "lines": ["Tomas's hen lays in my flowers. His hen, my flowers. He says the eggs are his. I say my flowers aren't a nest."],
         "options": [
-          {"id": "yours", "label": "What falls on your side is yours", "line": "Ha! (She's counting already.) I'll bake him a pie. With his own apples."},
-          {"id": "gate", "label": "Put a gate in the fence", "line": "A gate? We'd have to talk to each other. ...After forty years. What does one even say?"}
+          {"id": "yours", "label": "What's laid in your flowers is yours", "line": "Ha! (She's counting already.) I'll bake him a cake. With his own eggs."},
+          {"id": "gate", "label": "Put a gate between you two", "line": "A gate? We'd have to talk to each other. ...After forty years. What does one even say?"}
         ]
       },
       {

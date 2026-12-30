@@ -226,6 +226,23 @@ const WISHES := [
 	{"art": "bird_table", "cell": Vector2i(11, 10), "wish": "wish_hessa_birds"},
 	{"art": "flagpole", "cell": Vector2i(34, 16), "wish": "wish_aldric_flag"},
 ]
+## What the crown's answers lay out (Court), each by the answer's key, on the
+## spot it is about: Pip's haunt on the green or the castle's door, the
+## fountain's foot or before the inn's windows, Ana's flowers, and the castle's
+## own step or the Town Hall's.
+const RULINGS := [
+	{"art": "goose_sign", "cell": Vector2i(38, 31), "ruling": "court:goose:ban"},
+	{"art": "goose_guard", "cell": Vector2i(12, 26), "paved": true, "ruling": "court:goose:guard"},
+	{"art": "bard_stool", "cell": Vector2i(43, 25), "paved": true, "ruling": "court:song:noon"},
+	{"art": "lute_bed", "cell": Vector2i(50, 13), "ruling": "court:song:lullaby"},
+	{"art": "eggs", "cell": Vector2i(14, 14), "ruling": "court:eggs:yours"},
+	{"art": "fence_2", "cell": Vector2i(11, 13), "ruling": "court:eggs:gate"},
+	{"art": "gate_open", "cell": Vector2i(12, 13), "ruling": "court:eggs:gate"},
+	{"art": "fence_8", "cell": Vector2i(13, 13), "ruling": "court:eggs:gate"},
+	{"art": "bench", "cell": Vector2i(14, 13), "ruling": "court:eggs:gate"},
+	{"art": "gifts", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:none"},
+	{"art": "cheese_tax", "cell": Vector2i(45, 21), "paved": true, "ruling": "court:tax:cheese"},
+]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
@@ -234,14 +251,15 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## `grown` entries. On market day (`market`, PIX-619) the
 ## visitors' stalls stand on the square too (MarketDay.pieces), on a
 ## `festival` on any other day its table and its fire, and the
-## `wishes` standing (PIX-642) are laid last, so they never take a yard's
-## place.
+## `wishes` standing (PIX-642) and the crown's rulings among them are laid
+## last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))
+	out.append_array(RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes))
 	return out
 
 

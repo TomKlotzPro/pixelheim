@@ -47,6 +47,7 @@ static func waiting(state: GameStateScript) -> Dictionary:
 static func rule(state: GameStateScript, hearing: String, option: String) -> void:
 	state.mark_seen(key(hearing, option))
 	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
+	state.last_deed = {"kind": "court", "of": "%s:%s" % [hearing, option]}
 	state.mark_dirty()
 
 
@@ -54,20 +55,24 @@ static func rule(state: GameStateScript, hearing: String, option: String) -> voi
 ## those with a post, who aren't about the village meanwhile. A keeper stays
 ## at their counter: nobody finds the shop shut for it.
 static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array:
-	if map_id not in ["town", RoomArt.HOME] or not sits(state):
+	if map_id not in ["town", RoomArt.HOME]:
 		return folk
-	var here := _court(state)
+	var here := about(state)
 	if map_id == RoomArt.HOME:
 		return folk + here
 	var gone := here.map(func(who: Dictionary) -> String: return who["who"])
 	return folk.filter(func(who: Dictionary) -> bool: return who["id"] not in gone)
 
 
-static func _court(state: GameStateScript) -> Array:
+## Who is in the hall now, as Folk stands a villager: nobody but in the
+## morning.
+static func about(state: GameStateScript) -> Array:
 	var out: Array = []
+	if not sits(state):
+		return out
 	var next := waiting(state)
 	if not next.is_empty():
-		out.append(_stands(next["npc"], Town.court()["visitor"], "up", "", Town.court()["aside"]))
+		out.append(_stands(next["npc"], Town.court()["visitor"], "up", "", Town.court()["aside"]).merged({"waits": true}))
 	for ruling in rulings(state.progression.story_seen):
 		for hearing: Dictionary in Town.court()["hearings"]:
 			for option: Dictionary in hearing["options"]:
@@ -79,6 +84,6 @@ static func _court(state: GameStateScript) -> Array:
 static func _stands(id: String, at: Dictionary, face: String, title: String, says: String) -> Dictionary:
 	var who := Npcs.by_id(id, [])
 	return {
-		"id": "court_" + id, "who": id, "court": true, "mapId": RoomArt.HOME, "x": int(at["x"]), "y": int(at["y"]), "face": face, "wander": false,
+		"id": "court_" + id, "who": id, "mapId": RoomArt.HOME, "x": int(at["x"]), "y": int(at["y"]), "face": face, "wander": false,
 		"name": who["name"] if title == "" else Text.t("%s, %s") % [who["name"], title], "sprite": who["sprite"], "lines": [says],
 	}

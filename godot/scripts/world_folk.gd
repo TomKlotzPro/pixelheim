@@ -41,8 +41,9 @@ func folk_of(data: MapData) -> Array:
 		var him: String = Npcs.by_id(String(Company.data()["npc"]), [])["name"]
 		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
 	folk.append_array(out_to_see)
-	# Someone by the road today (PIX-625), away from home while they wait.
-	return WaysideMoments.placed(folk, data.id, WaysideMoments.today())
+	# Someone by the road today (PIX-625), away from home while they wait,
+	# and those at the crown's court this morning.
+	return Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -86,6 +87,13 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
 		folk.append_array(Evenings.guests(map_id, Npcs.on_map("town", settlement.town_tier, settlers, Town.done_projects(settlement)), progression, settlement, day))
 	return folk
+
+
+## The villager `npc` in by the map's door, for the place they have here.
+func walk_in(npc: Dictionary) -> void:
+	var villager := _stand(npc)
+	villager.place_at(world.map.portals.keys()[0] + Vector2i.UP)
+	villager.gather_at = villager.home
 
 
 ## The villager `npc` (folk_of) made and stood at home.

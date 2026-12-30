@@ -50,7 +50,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if String(hero.sprite.animation).begins_with("idle"):
 		_breathe()
-	else:
+	elif hero.sprite.animation != &"walk_up":
+		# Up held on from the walk there only pushes them deeper in.
 		queue_free()
 
 
