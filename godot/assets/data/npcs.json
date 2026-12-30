@@ -369,6 +369,11 @@
           "line": "(She looks at the crown for a long time.) The solder's holding. ...It suits you."
         },
         {
+          "id": "crownsguard_smith",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "See the pattern on that nail? The Crown's Own. Nobody's had the head for it, till now."
+        },
+        {
           "id": "after_hilda",
           "when": [{"kind": "chosen"}],
           "line": "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
