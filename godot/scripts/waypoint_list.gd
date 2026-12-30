@@ -129,7 +129,7 @@ static func _unbroken(text: String) -> String:
 ## isn't - not found yet, or no one keeps the post.
 func _note(waypoint: Dictionary, open: bool) -> String:
 	if not Interactables.waypoint_discovered(waypoint, GameState.world.discovered):
-		return Text.t("Not found yet")
+		return Text.t("Its lamp is lit: %s will find it") % screen.world.pet.called if open else Text.t("Not found yet")
 	if not open:
 		return Text.t("Unstaffed: no one keeps this post yet")
 	# A waystation on a post road says where its road goes.

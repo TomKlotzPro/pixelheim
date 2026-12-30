@@ -136,3 +136,9 @@ static func earn(town: SettlementState, xp: int) -> Array[String]:
 ## The sheet of `id` at `of_age` in `coat`, as Figures draws it.
 static func sheet(id: String, of_age: int, coat: String) -> Dictionary:
 	return {"sheet": "pets/%s_%d_%s" % [id, of_age, coat], "family": "ours"}
+
+
+## Whether the one beside the hero flies them off from the map while they stand on
+## `map_id`: only out under the sky.
+static func carries(town: SettlementState, map_id: String) -> bool:
+	return knows(town, "carry") and (map_id == "town" or ReachPlane.holds(map_id))
