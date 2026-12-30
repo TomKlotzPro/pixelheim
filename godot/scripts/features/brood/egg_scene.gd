@@ -310,16 +310,21 @@ func _make_room() -> void:
 	ground.take(Vector2.ZERO, his)
 	ground.take(Vector2.ZERO, CrownScene.CARPET)
 	var gone := {}
+	# The dog is as long as two people are wide.
+	var half := func(one: Npc) -> Vector2: return Vector2(MapView.TILE / 2.0, 0) if one.data.get("id", "") == "town_dog" else Vector2.ZERO
 	for one: Npc in _people():
 		if his.intersects(one.figure()):
 			gone[one] = [one.position, one.position]
 		else:
-			ground.take(one.position)
+			ground.take(one.position - half.call(one))
+			ground.take(one.position + half.call(one))
 	for one: Npc in gone:
-		var to := ground.nearest(one.position)
+		var long: Vector2 = half.call(one) * 2.0
+		var to := ground.nearest(one.position, long)
 		if to != Vector2.INF:
-			gone[one][1] = to
+			gone[one][1] = to + long / 2.0
 			ground.take(to)
+			ground.take(to + long)
 	if gone.is_empty():
 		return
 	var run := create_tween()

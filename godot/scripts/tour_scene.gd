@@ -7,7 +7,7 @@ extends Node2D
 ## it stood there away with it.
 
 ## How far from its middle somebody is still part of it (map pixels).
-const REACH := 190.0
+const REACH := 240.0
 
 var world: World
 ## Where it plays (map pixels).

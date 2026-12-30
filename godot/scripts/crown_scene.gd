@@ -25,13 +25,14 @@ const COMES_BY: Array[Vector2i] = [Vector2i(126, 25), Vector2i(129, 24), Vector2
 const CALLED := {
 	BEARER: Vector2i(126, 25), "smith": Vector2i(128, 22), "innkeeper": Vector2i(134, 22), "alchemist_vex": Vector2i(129, 21), "villager_bram": Vector2i(133, 21),
 	"settler_wren": Vector2i(128, 20), "shopkeeper": Vector2i(134, 20), "elder": Vector2i(133, 19),
+	"town_dog": Vector2i(122, 24),
 }
 ## Whoever is about, in two wings from the carpet out between the statues, the
 ## children first: nobody's picture on another's nor on what stands there
 ## (Esplanade).
 const CROWD: Array[Vector2i] = [
 	Vector2i(127, 21), Vector2i(135, 21), Vector2i(127, 19), Vector2i(135, 19), Vector2i(126, 22), Vector2i(136, 22), Vector2i(127, 23), Vector2i(135, 23),
-	Vector2i(123, 21), Vector2i(139, 21), Vector2i(122, 22), Vector2i(140, 22), Vector2i(123, 19), Vector2i(139, 19), Vector2i(122, 24), Vector2i(140, 24),
+	Vector2i(123, 21), Vector2i(139, 21), Vector2i(122, 22), Vector2i(140, 22), Vector2i(123, 19), Vector2i(139, 19), Vector2i(140, 24),
 	Vector2i(118, 21), Vector2i(144, 21), Vector2i(117, 22), Vector2i(145, 22), Vector2i(118, 23), Vector2i(144, 23), Vector2i(119, 26), Vector2i(143, 26),
 	Vector2i(121, 26), Vector2i(141, 26),
 ]
