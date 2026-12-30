@@ -20949,6 +20949,10 @@ msgid "In a jar in the Mirefen's north-west reeds."
 msgstr "Dans un bocal, dans les roseaux au nord-ouest des Marais de Fange."
 
 #: assets/data/progression.json
+msgid "In the Whispering Forest, by an old tent under the village's east wall."
+msgstr "Dans la Forêt murmurante, près d'une vieille tente, sous le rempart est du village."
+
+#: assets/data/progression.json
 msgid "In the goblin diggers' camp, on the valley's north-west slope."
 msgstr "Dans le camp des gobelins terrassiers, sur la pente nord-ouest de la vallée."
 
@@ -22281,10 +22285,6 @@ msgid "The wisp winks out of the jar and drifts back to the north-west reeds, su
 msgstr "Le feu follet s'échappe du bocal et retourne bouder dans les roseaux du nord-ouest. Allez le rechercher."
 
 #: assets/data/progression.json
-msgid "The wolves den in the fields east of here - mind their teeth."
-msgstr "Les loups ont leur tanière dans les champs à l'est d'ici : gare à leurs crocs."
-
-#: assets/data/progression.json
 msgid "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall."
 msgstr "La cour est calme. Une première depuis des années. Maintenant, le donjon : sa porte descend vers les caves, et quelque chose, là‑dessous, ne laisse personne approcher de la salle du capitaine."
 
@@ -22331,6 +22331,10 @@ msgstr "Elles feront très bien l'affaire. Encore une chose, et je pourrai faire
 #: assets/data/progression.json
 msgid "They clap loudest at the bit where you trip. I've put it in twice."
 msgstr "C'est quand vous trébuchez qu'on applaudit le plus. Je l'ai mis deux fois."
+
+#: assets/data/progression.json
+msgid "They den where the forest starts, by an old tent under the village's east wall. Mind their teeth."
+msgstr "Leur tanière est à l'orée de la forêt, près d'une vieille tente, sous le rempart est du village. Gare à leurs crocs."
 
 #: assets/data/progression.json
 msgid "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
@@ -26781,6 +26785,10 @@ msgid "The deed is yours."
 msgstr "Le titre est à vous."
 
 #: scripts/counters/buy_tab.gd
+msgid "You put on %s."
+msgstr "Équipé : %s."
+
+#: scripts/counters/buy_tab.gd
 msgid "buy"
 msgstr "acheter"
 
@@ -26789,8 +26797,16 @@ msgid "owned"
 msgstr "acquis"
 
 #: scripts/counters/buy_tab.gd
+msgid "put it on"
+msgstr "équiper"
+
+#: scripts/counters/buy_tab.gd
 msgid "sold"
 msgstr "vendu"
+
+#: scripts/counters/buy_tab.gd
+msgid "yours"
+msgstr "à vous"
 
 #: scripts/counters/counter_tab.gd
 msgid "  (worn)"
@@ -27003,6 +27019,10 @@ msgstr "Oui"
 #: scripts/counters/sell_tab.gd
 msgid "all"
 msgstr "tout"
+
+#: scripts/counters/sell_tab.gd
+msgid "for a quest"
+msgstr "pour une quête"
 
 #: scripts/counters/sell_tab.gd
 msgid "how many"
@@ -27769,10 +27789,6 @@ msgid "You leave %s behind."
 msgstr "Vous abandonnez %s."
 
 #: scripts/inventory_screen.gd
-msgid "You put on %s."
-msgstr "Équipé : %s."
-
-#: scripts/inventory_screen.gd
 msgid "You travel to %s."
 msgstr "Vous rejoignez %s."
 
@@ -27803,10 +27819,6 @@ msgstr "type"
 #: scripts/inventory_screen.gd
 msgid "name"
 msgstr "nom"
-
-#: scripts/inventory_screen.gd
-msgid "put it on"
-msgstr "équiper"
 
 #: scripts/inventory_screen.gd
 msgid "take it off"
@@ -29179,6 +29191,10 @@ msgstr "poison"
 #: scripts/state/ailments.gd
 msgid "stun"
 msgstr "étourdissement"
+
+#: scripts/state/bearing.gd
+msgid "%s is out with the company: %s"
+msgstr "%s est en campagne avec la troupe : %s"
 
 #: scripts/state/bearing.gd
 msgid "%s, level %d"
