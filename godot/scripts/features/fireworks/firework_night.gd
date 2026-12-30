@@ -10,6 +10,8 @@ class_name FireworkNight
 const MAP := "town"
 ## Until when they may begin, in minutes of the day.
 const LATE := 2 * 60
+## The first, once the night has gone down for them.
+const FIRST := 2.5
 ## Between two, from one going up to the next.
 const APART := Vector2(3.4, 5.0)
 ## By two, how long after the first the second is lit.
@@ -49,7 +51,7 @@ static func programme(day: int, cloth: String) -> Array[Dictionary]:
 		colours.append_array([cloth, cloth])
 	var out: Array[Dictionary] = []
 	var bag: Array[String] = []
-	var at := 0.0
+	var at := FIRST
 	var side := 1.0 if dice.randf() < 0.5 else -1.0
 	for i in ALONE:
 		if bag.is_empty():

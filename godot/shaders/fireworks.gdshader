@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode unshaded, blend_add;
+render_mode unshaded;
 // One rocket over the village (Firework): it goes up, and after a beat of dark
 // it opens. A quad knows only its number: `tail` of them to a spark, its head
 // and the places it has just left. Where all of them are at each second is
@@ -25,6 +25,7 @@ uniform float trail = 0.4;
 uniform float lasts = 2.4;
 // Where it was lit, from where it opens.
 uniform vec2 lit_at = vec2(0.0, 160.0);
+// Drawn over the village, never added to it: on pale stone a glow goes white.
 uniform vec3 tones[4];
 // The second colour, of an inner shell or a second break.
 uniform vec3 others[4];
@@ -49,7 +50,9 @@ const float OPEN = 0.95;
 const float FLAT = 0.42;
 const float STROKE = 3.0;
 
-varying flat vec3 tone;
+varying flat vec4 tone;
+// How much of the last tone is left: an ember, half gone.
+const float EMBER = 0.55;
 
 // Thrown out by the burst, `e` of the way there.
 vec2 thrown(float n, float e, float t) {
@@ -80,8 +83,10 @@ vec2 thrown(float n, float e, float t) {
 }
 
 void vertex() {
-	float n = floor((VERTEX.x + 0.5) / tail);
-	float back = (VERTEX.x - n * tail) / tail;
+	// The ends of the tails first, the heads over them all.
+	float row = floor((VERTEX.x + 0.5) / sparks);
+	float n = VERTEX.x - row * sparks;
+	float back = (tail - 1.0 - row) / tail;
 	float die = hash(vec2(n, seed + 7.3));
 	vec2 at = vec2(0.0);
 	// How far gone: a tone each, and past the fourth nothing.
@@ -89,7 +94,9 @@ void vertex() {
 	float wide = 1.0;
 	bool second = false;
 	float t = still ? OPEN : seconds - RISES;
-	if (t < 0.0) {
+	if (back < 0.0) {
+		// More quads than this kind has places.
+	} else if (t < 0.0) {
 		float up = seconds / (RISES - DARK);
 		if (n < 3.0) {
 			// One long tail, lent by three sparks.
@@ -105,7 +112,7 @@ void vertex() {
 			at = lit_at * pow(1.0 - born, 1.7) + vec2((die - 0.5) * 9.0 * since, 13.0 * since * since);
 			gone = since < 0.0 ? 9.0 : 1.4 + since * 4.6;
 		}
-	} else if (n < sparks) {
+	} else {
 		float head = 1.0 - exp(-drag * t);
 		float end = 1.0 - exp(-drag * max(0.0, t - trail));
 		float e = mix(head, end, back);
@@ -132,10 +139,10 @@ void vertex() {
 		gone = mod(at.y + floor(world_time * 1.2), 3.0) == 0.0 ? 9.0 : gone;
 	}
 	int step_of = clamp(int(floor(gone)), 0, 3);
-	tone = second ? others[step_of] : tones[step_of];
+	tone = vec4(second ? others[step_of] : tones[step_of], step_of == 3 ? EMBER : 1.0);
 	VERTEX = gone < 4.0 ? at + corner : vec2(0.0);
 }
 
 void fragment() {
-	COLOR = vec4(to_canvas(tone), 1.0);
+	COLOR = vec4(to_canvas(tone.rgb), tone.a);
 }
