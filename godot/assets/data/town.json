@@ -623,7 +623,7 @@
     "about": "The crown Pixelheim gives the boss it made (Crowning), the morning after their first night in the castle: `gather`, the mayor before everybody; `made`, who put what in the crown; `ask`, and `answers`, each with its button, the plate that follows it and the `name` the Stats page gives from then on; `item`, the crown.",
     "item": "village_crown",
     "gather": {
-      "line": "The whole village is on the square.",
+      "line": "The whole village is at your door.",
       "detail": "Mayor Aldric: \"A castle wants a king, or a queen. We voted in the night. The goat came second.\""
     },
     "made": {

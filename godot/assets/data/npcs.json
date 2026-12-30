@@ -1424,8 +1424,8 @@
         "id": "captain",
         "as": {
           "mapId": "town",
-          "x": 19,
-          "y": 26,
+          "x": 128,
+          "y": 20,
           "sprite": "captain",
           "reports": true,
           "name": "Captain Fenwick",
@@ -1747,8 +1747,8 @@
     {
       "id": "guard_odd",
       "mapId": "town",
-      "x": 14,
-      "y": 26,
+      "x": 128,
+      "y": 18,
       "sprite": "guard_odd",
       "name": "Odd",
       "wander": false,
@@ -1760,8 +1760,8 @@
     {
       "id": "guard_even",
       "mapId": "town",
-      "x": 16,
-      "y": 26,
+      "x": 134,
+      "y": 18,
       "sprite": "guard_even",
       "name": "Even",
       "wander": false,

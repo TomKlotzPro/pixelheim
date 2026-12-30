@@ -19,7 +19,7 @@ static func entries(settlement: SettlementState, seen: Array[String]) -> Array[D
 	var out: Array[Dictionary] = []
 	if Crowning.CROWNED not in seen:
 		return out
-	out.append({"stamp": "crowned", "day": int(realm.get("crowned", -1)), "name": Crowning.answer(seen).get("line", ""), "line": Text.t("Crowned on the square. The goat came second.")})
+	out.append({"stamp": "crowned", "day": int(realm.get("crowned", -1)), "name": Crowning.answer(seen).get("line", ""), "line": Text.t("Crowned before everybody. The goat came second.")})
 	var ruled := seen.filter(func(id: String) -> bool: return Court.answers().has(id))
 	if not ruled.is_empty():
 		out.append({"stamp": "court", "day": int(realm.get("court", -1)), "name": Text.t("The first answer at court"), "line": Court.answers()[ruled[0]]["option"]["label"]})

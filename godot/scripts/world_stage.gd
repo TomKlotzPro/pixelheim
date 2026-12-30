@@ -505,7 +505,7 @@ func play_reveals(redraws := false) -> void:
 				egg.after = crown.settle
 				stops.append_array(Crowning.stops(GameState, crown) + Brood.stops(GameState, egg))
 			"egg":
-				stops.append_array(Brood.stops(GameState, EggScene.new(world, true), true))
+				stops.append_array(Brood.stops(GameState, EggScene.new(world), true))
 			"country":
 				stops.append_array(Country.stops(GameState, CountryScene.new(world)))
 				done = _sit_down
@@ -563,7 +563,8 @@ func note_standing() -> void:
 	GameState.reveals.append("standing:%d" % earned)
 
 
-## The square waits for them with a crown (Crowning), last on the tour too.
+## Everybody waits before their door with a crown (Crowning), last on the tour
+## too.
 func note_crowning() -> void:
 	if Crowning.due(GameState.settlement, GameState.progression.story_seen) and _square_is_free():
 		GameState.reveals.append("crown:")
@@ -580,7 +581,7 @@ func note_country() -> void:
 func note_egg() -> void:
 	if not GameState.reveals.is_empty() or not Brood.due(GameState) or not _square_is_free():
 		return
-	if world.player.position.distance_to(HouseArt.foot_of(HouseArt.own_rect(world.view))) < 3 * MapView.TILE:
+	if world.player.position.distance_to(MapView.center(CrownScene.HERO)) < 3 * MapView.TILE:
 		GameState.reveals.append("egg:")
 
 

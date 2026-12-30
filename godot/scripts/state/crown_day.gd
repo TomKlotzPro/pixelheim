@@ -3,7 +3,7 @@ extends RefCounted
 ## areas: quest town story rooms +town_house*
 ## What the castle has waiting for the hero, told where they look for what to
 ## do, as market day is (MarketDay.notice): the night to spend in it and the
-## crown on the square (Crowning), who stands before the throne this morning
+## crown before its door (Crowning), who stands before the throne this morning
 ## (Court), the captain's report (Guard), the country about to be born
 ## (Country), the crown's word still owed to a place and the camp to send the
 ## company to next (Realm), and what the council table can sign. The journal
@@ -25,7 +25,7 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	if Crowning.CROWNED not in seen:
 		var slept := Crowning.NIGHT in seen
 		var step := Text.t("Go and see who is whispering outside") if slept else Text.t("Sleep in your castle tonight")
-		out.append(_told("crowning", Text.t("Your castle"), step, Text.t("The village is up to something. Nobody will say what. Pip nearly did."), "" if slept else "bed_straw"))
+		out.append(_told("crowning", Text.t("Your castle"), step, Text.t("The village is up to something. Nobody will say what. Pip nearly did."), "" if slept else "bed_straw", CrownScene.HERO))
 		return out
 	if Country.due(state):
 		out.append(_told("country", Text.t("Five villages, one crown"), Text.t("Go and see who has come to the square"), Text.t("The mayor has a list of names. He won't say for what."), ""))
@@ -90,9 +90,10 @@ static func _to_sign(state: GameStateScript) -> Dictionary:
 	return {}
 
 
-## At `piece`, in whichever room of the castle it stands; "" for the square.
-static func _told(row: String, title: String, step: String, detail: String, piece: String) -> Dictionary:
-	var out := Bearing.at_place(title, step, "town", Town.square())
+## At `piece`, in whichever room of the castle it stands; "" for `outside`, in
+## the village.
+static func _told(row: String, title: String, step: String, detail: String, piece: String, outside := Town.square()) -> Dictionary:
+	var out := Bearing.at_place(title, step, "town", outside)
 	for room: String in ["%s@%d" % [RoomArt.HOME, Crowning.CASTLE]] + RoomArt.WINGS:
 		var stands := RoomArt.placed(room, piece)
 		if stands.has_area():

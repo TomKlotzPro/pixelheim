@@ -6,7 +6,7 @@ crown-post-night | --map overworld --at 83,46 --level 14 --day 3 --hour 22:00 --
 # Two keep a great camp, and what they say there.
 crown-post-word | --map overworld --at 16,15 --level 14 --day 3 --hour 22:00 --freed orcs --keys w,e,wait --wait 0.4 overflow | open=dialogue_box overflow=0 posts=orcs:3;Berta@16,14\+Col@19,14;pack@25,26 | story night
 # While the company is out, whoever leads it is out too.
-crown-company-out | --map town --town-tier 4 --house-tier 4 --at 15,27 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins,guard:nan --sent goblins | guard=captain.twins.nan;.here.fenwick@19,26.nan@34,32;.report.waits | story town
+crown-company-out | --map town --town-tier 4 --house-tier 4 --at 131,18 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins,guard:nan --sent goblins | guard=captain.twins.nan;.here.fenwick@128,20.nan@34,32;.report.waits | story town
 # Freed that morning with the hero elsewhere on its map: the crown's at once, behind their back, its pack at its new home; and with them standing in it, the pack's still.
 crown-post-behind | --map overworld --at 60,46 --level 14 --day 3 --hour 08:00 --wait 4 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --sent goblins | realm=goblins;; posts=goblins:3;Perkin@.*;pack@82,54 map=overworld cell=\(60, 46\) | story travel field
 crown-post-in-sight | --map overworld --at 83,46 --level 14 --day 3 --hour 08:00 --wait 4 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --sent goblins | realm=goblins;; posts=goblins:0;nobody;pack@82,54 | story travel field
