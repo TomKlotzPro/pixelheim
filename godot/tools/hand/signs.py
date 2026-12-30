@@ -20,6 +20,7 @@ TRADES = {
     'forge': (('tile', 1), ['..............', '...G......Y...', '....G..Y......', '.ooooooooooo..', '.oJJJJJjjjjIo.', '..oojjjIIoo...', '....oIIio.....', '....oIIio.....', '..oojjIIioo...', '..ooooooooo...']),
     'brews': (('lilac', 1), ['.....oooo.....', '......BB......', '.....owwo.....', '.....o..o.....', '....oUTTto....', '...oUWTTTto...', '...oUWTTTto...', '...oUTTTtto...', '....ottttо....'.replace('о', 'o'), '.....oooo.....']),
     'home': (('timber', 3), ['..............', '..............', '..oooo........', '.oGYYGooooooo.', '.oYooYGGGGGGo.', '.oGooGoogogoo.', '.oGGGGo.ogogo.', '..oooo...o.o..', '..............', '..............']),
+    'school': (('slate', 0), ['..............', '....w.....WW..', '...W.W....WW..', '..W...W.......', '.WWwWWwW......', '..W...W..WW...', '..W.w.W..WW...', '..W.w.W.WwwW..', '..WWWWW..W.W..', '..............']),
 }
 
 

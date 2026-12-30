@@ -10,9 +10,9 @@ class_name ShopSign
 ## walks up (world_hud.gd); the board carries no words.
 
 const FAMILY := "signs"
-## The board over each sign's door, by its label. The hall has none: its bell
-## and its banners say what it is.
-const BOARDS := {"GOODS": "goods", "INN": "inn", "FORGE": "forge", "BREWS": "brews", "FOR SALE": "home", "HOME": "home"}
+## The board over each sign's door, by its label. The hall has none, nor the
+## castle: its bell and its banners say what it is.
+const BOARDS := {"GOODS": "goods", "INN": "inn", "FORGE": "forge", "BREWS": "brews", "FOR SALE": "home", "HOME": "home", "SCHOOL": "school"}
 ## How wide a board hangs, with a pixel or two of air: the nameplate pushed
 ## down beside it keeps this clear (HudNameplate.plate_spot, PIX-571).
 const WIDE := 24.0
@@ -34,6 +34,8 @@ static func about(label: String, target: String, house_owned: bool, house_tier :
 			return {"name": "The Inn", "about": _keeper(target, "a bed and a stew")}
 		"town_hall":
 			return {"name": "Town Hall", "about": _keeper(target, "the town's ledger")}
+	if label == "SCHOOL":
+		return {"name": Text.t("The School"), "about": Npcs.by_id("villager_ana", [])["name"]}
 	if label == "HOME" or (target == "" and house_owned):
 		return {"name": Town.house_tier_name(house_tier), "about": "Your house"}
 	if label == "FOR SALE":

@@ -758,7 +758,20 @@
       {
         "x": 15,
         "y": 25,
-        "label": "HOME"
+        "label": "HOME",
+        "castle": false
+      },
+      {
+        "x": 131,
+        "y": 17,
+        "label": "CASTLE",
+        "castle": true
+      },
+      {
+        "x": 15,
+        "y": 25,
+        "label": "SCHOOL",
+        "castle": true
       }
     ]
   },

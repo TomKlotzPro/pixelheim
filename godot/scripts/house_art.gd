@@ -121,7 +121,7 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 
 ## The ground the hero's own house stands on, on `view` (the town's).
 static func own_rect(view: MapView) -> Rect2i:
-	return view.homes.filter(func(house: Dictionary) -> bool: return house["door"] == Yards.HOME)[0]["rect"]
+	return view.homes.filter(func(house: Dictionary) -> bool: return house["door"] == GameState.household.door())[0]["rect"]
 
 
 ## What `houses` cover of `grid` is house, but for their doors: their corners

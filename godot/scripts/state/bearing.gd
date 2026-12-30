@@ -475,6 +475,8 @@ static func way_out(from_map: String, to_map: String) -> Vector2i:
 	if from_map == to_map or to_map == "":
 		return NOWHERE
 	_learn_doors()
+	# The hero's own opens by a deed: no way of the map's.
+	_doors["town"][RoomArt.HOME] = GameState.household.door()
 	var first := {from_map: NOWHERE}
 	var queue: Array[String] = [from_map]
 	while not queue.is_empty():

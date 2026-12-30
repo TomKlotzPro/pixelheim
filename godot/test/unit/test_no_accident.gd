@@ -137,7 +137,7 @@ func test_the_cap_and_e_take_the_same_target() -> void:
 	GameState.post.signs["gate"] = "Bram"
 	var targets: Array[Dictionary] = [
 		{"kind": &"lantern", "map": "town", "at": Bells.lanterns()[0], "says": true},
-		{"kind": &"house_door", "map": "town", "at": Town.house_door(), "says": true},
+		{"kind": &"house_door", "map": "town", "at": GameState.household.door(), "says": true},
 		{"kind": &"project_board", "map": "town", "at": Town.project_board()},
 		{"kind": &"bounty_board", "map": "town", "at": Town.bounty_board()},
 		{"kind": &"note", "map": "wreck", "at": Vector2i(5, 5), "note": "The hull.", "says": true},

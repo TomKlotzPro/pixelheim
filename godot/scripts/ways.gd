@@ -36,7 +36,7 @@ static func door_by_shoulder(map: MapData, at: Vector2, way: Vector2i, half_body
 	var ahead := Vector2i((at / MapView.TILE).floor()) + way
 	for side: int in [0, -1, 1]:
 		var door := ahead + across * side
-		var is_door := map.portals.has(door) or (map.id == "town" and door == Town.house_door()) or Rampart.on_road(map.grid, door)
+		var is_door := map.portals.has(door) or (map.id == "town" and door == GameState.household.door()) or Rampart.on_road(map.grid, door)
 		if is_door and absf((at - MapView.center(door)).dot(Vector2(across))) < MapView.TILE / 2.0 + half_body:
 			return door
 	return NOWHERE

@@ -72,9 +72,11 @@ static func lies_out(chest: Dictionary, quests: Dictionary) -> bool:
 
 
 ## Door signs; the house sign reads HOME instead of FOR SALE once it is owned.
-static func signs_on(map_id: String, house_owned := false) -> Array:
+## A hero who lives in the `castle` has it told at its door, and the school keeps
+## the house they left.
+static func signs_on(map_id: String, house_owned := false, castle := false) -> Array:
 	if house_owned and _data()["signsHouseOwned"].has(map_id):
-		return _data()["signsHouseOwned"][map_id]
+		return _data()["signsHouseOwned"][map_id].filter(func(sign_def: Dictionary) -> bool: return sign_def.get("castle", castle) == castle)
 	return _data()["signs"].get(map_id, [])
 
 

@@ -544,7 +544,6 @@
       ]
     }
   ],
-  "houseDoor": {"mapId": "town", "x": 15, "y": 25},
   "trophyBuffs": {
     "dragon_scale": {"label": "+2 DEF while displayed"},
     "lich_crown": {"label": "+2 to every stat while displayed"},
