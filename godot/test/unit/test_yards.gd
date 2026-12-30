@@ -65,6 +65,8 @@ func test_no_house_hides_what_stands_in_the_yards() -> void:
 		for piece: Dictionary in _town(age)["planned"]["pieces"]:
 			if piece["kind"] in ["flat", "hung"] or piece["kind"] == "wall" and piece.has("grows"):
 				continue
+			if not piece.has("art") and not piece.has("grows"):
+				continue  # a street lamp, which is LampArt's
 			var art: String = piece.get("art", piece.get("grows", ""))
 			var family: String = Woods.FAMILY if piece.has("grows") else HamletArt.family(art)
 			var foot := Vector2(piece["cell"] * MapView.TILE) + Vector2(piece["cells"].size() * MapView.TILE / 2.0, MapView.TILE) + Vector2(piece.get("shift", Vector2i.ZERO))
