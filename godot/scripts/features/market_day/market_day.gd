@@ -11,7 +11,7 @@ class_name MarketDay
 ## side of the way up from the south street to the fountain, then along that
 ## street, its keeper behind the board, their face between the goods and the
 ## cloth, opening a counter of economy.json's with a thing or two sold nowhere
-## else; a stall more with each age. Barker Jory calls it, the
+## else, a lantern hung out over it after dark (`lit`); a stall more with each age. Barker Jory calls it, the
 ## mayor says it is coming the day before, and the journal names it both
 ## days. The words and the keepers are town.json's `market`. Pure: Yards
 ## lays the stalls, Folk stands the keepers, the feature plays the rest.
@@ -100,7 +100,7 @@ static func pieces(age: int) -> Array[Dictionary]:
 
 
 static func _piece(stall: Dictionary) -> Dictionary:
-	return {"art": stall["art"], "cell": stall["cell"], "age": stall.get("age", 0), "paved": true, "market": true}
+	return {"art": stall["art"], "cell": stall["cell"], "age": stall.get("age", 0), "paved": true, "market": true, "lit": true}
 
 
 ## Which of the crown's other places have a stall out on market day `day`, and
