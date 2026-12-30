@@ -42,6 +42,9 @@ class FakeFoes extends Foes:
 	func labels() -> Array[Rect2]:
 		return tags
 
+	func to_go_round() -> Array[Vector2i]:
+		return []
+
 
 ## What rises over the world, as far as it may yet go (WorldFx.reach).
 class FakeFx extends WorldFx:
@@ -679,7 +682,7 @@ func test_the_arrow_leads_over_the_bridge() -> void:
 	world.player.position = MapView.center(world.player_cell)
 	_give_arrow()
 	var door := Bearing.way_out("overworld", "blackiron")
-	var way: Array[Vector2i] = hud.arrow._way_to(door)
+	var way: Array[Vector2i] = hud.arrow.way_to(door)
 	assert_eq([way[0], way[-1]], [world.player_cell, door], "the whole way")
 	assert_true(way.any(func(cell: Vector2i) -> bool: return world.map.tile_at(cell) == "bridge"), "over the bridge")
 	hud.next.bearing = {"map_id": "blackiron", "cell": Bearing.NOWHERE, "who": ""}
@@ -691,9 +694,9 @@ func test_the_arrow_leads_over_the_bridge() -> void:
 	assert_true(hud.arrow.visible)
 	assert_eq(hud.arrow.way, Marks.way_of(Vector2.UP), "up, onto it")
 	world.player_cell += Vector2i.UP
-	assert_eq(hud.arrow._way_to(door), way.slice(1), "a step on, the same way")
+	assert_eq(hud.arrow.way_to(door), way.slice(1), "a step on, the same way")
 	world.map = MapData.load_tiered("vault_1", [], 0)
-	assert_eq(hud.arrow._way_to(Vector2i(5, 5)), [] as Array[Vector2i], "under the ground it is the hero's to find")
+	assert_eq(hud.arrow.way_to(Vector2i(5, 5)), [] as Array[Vector2i], "under the ground it is the hero's to find")
 
 
 ## « elle tremble trop »: it aimed at the walk's first cell past the view's
@@ -706,7 +709,7 @@ func test_the_arrow_glides_as_the_hero_walks() -> void:
 	world.player.position = MapView.center(world.player_cell)
 	_give_arrow()
 	hud.next.bearing = {"map_id": "blackiron", "cell": Bearing.NOWHERE, "who": ""}
-	var road: Array[Vector2i] = hud.arrow._way_to(Bearing.way_out("overworld", "blackiron")).duplicate()
+	var road: Array[Vector2i] = hud.arrow.way_to(Bearing.way_out("overworld", "blackiron")).duplicate()
 	var view := get_viewport()
 	var before := view.canvas_transform
 	var beat := 1.0 / 60.0

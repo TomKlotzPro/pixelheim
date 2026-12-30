@@ -82,6 +82,10 @@ func field_jumps() -> String:
 	return report.noted("jumps")
 
 
+func field_led() -> String:
+	return report.noted("led")
+
+
 func field_slow() -> String:
 	# As the walk last found the load.
 	return str(Skills.OVERLOADED_PACE) if world.player.moves.overloaded else ""
