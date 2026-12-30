@@ -578,6 +578,43 @@ def head_stag(p, tones, bone):
     antler(p, [(105, 18), (95, 18), (86, 14), (81, 7.6)], [[(95, 17), (95.6, 7.6)]], bone)
 
 
+REED = ramp("e6d68c b3a052 6f6a3a 3c3f34")
+FROG = ramp("c8e07a 7cae48 41743c 244636")
+
+
+def bulrush(p, foot, head, wide=4.4):
+    """A reed and its brown head, the tip bare."""
+    cel(p, brush([foot, head], 1.8, 1.8, 1.4), REED, turn=1)
+    x, y = head
+    way = math.atan2(y - foot[1], x - foot[0])
+    cel(p, brush([(x - math.cos(way) * 9, y - math.sin(way) * 9), (x - math.cos(way) * 2, y - math.sin(way) * 2)], wide, wide, wide - 1), ramp("a8704a 6f4436 48293a 2c1c2c"), turn=1)
+
+
+def head_fen(p, tones):
+    """Soft felt gone to moss, its brim given up on both sides; a bulrush in the band, and a frog with seniority."""
+    nape(p)
+    f = face(p)
+    ear(p)
+    locks(p)
+    shaded(p, {q for q in f if q[1] < 32})
+    bulrush(p, (104, 26), (91, 3))
+    crown = cel(p, fill([(99, 30), (98, 22), (94, 19), (89, 21.6), (85, 17), (90, 10), (100, 5), (111, 4), (121, 7), (127, 15), (129, 27), (114, 32)]), tones, (1, -.8), 4)
+    folds(p, crown, tones, (3, 1.8, (91, 17), (98, 14), (107, 15)), (2, 3, (101, 18), (102, 24), (105, 29)), (0, 1.8, (108, 7), (118, 10), (124, 18)), (3, 1.4, (112, 12), (118, 16), (121, 22)))
+    band = {q for q in crown if 22 < q[1] + (q[0] - 99) * .05 < 27 and q[0] > 97}
+    p.put(near(band) & crown, tones[3])
+    for x, y in band:  # plaited
+        p.put({(x, y)}, REED[(x + y) // 2 % 3])
+    b = cel(p, fill([(69, 52, 1), (70, 42), (78, 33), (92, 26.6), (108, 25), (124, 22.8), (140, 24), (152, 32), (158, 44, 1), (150, 39), (139, 32.6), (126, 28.8), (112, 31), (98, 34), (87, 40), (78, 48)]), tones, (1, -.6), 4)
+    folds(p, b, tones, (0, 1.8, (112, 27), (128, 25.2), (142, 28), (152, 36)), (2, 3, (76, 43), (86, 34), (100, 29.6)), (3, 1.4, (84, 39), (96, 32.6), (110, 30)))
+    for x, y in ((89, 33), (97, 30), (146, 30)):  # where the moss has it
+        p.put(oval(x, y, 3, 1.4), ramp("8fa858 5c7a44 3a5a3e 243c34")[1], b)
+    for x, y, rx, ry in ((133.4, 25.4, 2.6, 2), (137, 22.6, 5.4, 3.8), (142, 19.8, 3.8, 3.2)):  # who lives there
+        cel(p, oval(x, y, rx, ry), FROG, turn=1)
+    p.put(oval(136, 24.4, 3, 1.4), FROG[1])
+    p.put(oval(143, 17.4, 1.5, 1.5), FROG[0])
+    p.put(box(143, 17, 2, 1), INK)
+
+
 def head_brakeman(p, tones):
     """A railwayman's cap, its wheel in brass."""
     nape(p)
@@ -1178,6 +1215,29 @@ def stalker():
     return four(lambda p: legs(p, EARTH), body, arm, lambda p: cloak(p, FERN, sewn=leaves))
 
 
+def reeds(p):
+    """Standing round the neck like rays, a bulrush among them here and there."""
+    for i, turn in enumerate(range(176, 372, 7)):
+        far = (31, 40, 35)[i % 3] - (6 if turn > 300 else 0)
+        dx, dy = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        foot, tip = (114 + dx * 10, 57 + dy * 6), (114 + dx * far, 57 + dy * far * .82)
+        if i % 5 == 2:
+            bulrush(p, foot, tip, 4)
+        else:
+            cel(p, brush([foot, tip], 3.4, 3, .8), REED if i % 2 else REED[1:] + REED[3:], turn=1)
+
+
+def touch_fen(p):
+    """The reeds' feet, bound; and lights in the hem that nobody sewed there."""
+    band = brush([(101, 55), (109, 61), (120, 62), (131, 56)], 4.6, 5, 4.6)
+    cel(p, band, REED[1:] + REED[3:], turn=1)
+    for x in range(100, 134, 3):
+        line(p, [(x, 52), (x + 1, 66)], REED[3], band)
+    for x, y, r in ((97, 138, 1.8), (105, 128, 1.2), (110, 143, 1.6), (131, 141, 1.8), (135, 130, 1.2), (128, 121, 1)):
+        p.put(oval(x, y, r + 1.4, r + 1.4), "5f8a4a")
+        p.put(oval(x, y, r, r), "dff0a0")
+
+
 def touch_cow(p):
     """It smells of adventure: one patch still has the cow's own coat."""
     patch = p.part(poly((118, 88), (127, 86), (128.4, 96), (119, 98)), PAGE[1], DEER[3])
@@ -1231,13 +1291,15 @@ def oilcoat(tones):
     return four(back, body, arm)
 
 
-def robe(tones, trim, sash, touch, fur=False):
-    """To the ground, wide sleeves, a band down the front."""
+def robe(tones, trim, sash, touch, fur=False, behind=None):
+    """To the ground, wide sleeves, a band down the front. `behind`: what stands up at its back."""
     gown = [(102, 50), (98, 58), (99, 68), (102, 78), (98, 98), (92, 122), (86, 148, 1), (98, 152), (112, 150), (128, 153), (143, 149, 1), (138, 124), (131, 98), (126, 78), (130.6, 67), (130, 57), (124, 50), (113, 48)]
 
     def back(p):
         m = cel(p, fill([(100, 70), (90, 104), (74, 138), (70, 149, 1), (84, 150), (100, 148), (120, 100), (124, 70)]), tones[2:] + tones[3:] * 2, turn=3)
         folds(p, m, tones, (3, 1.8, (94, 104), (86, 126), (78, 148)))
+        if behind:
+            behind(p)
 
     def body(p):
         s = cel(p, fill([(122, 52), (131, 56), (137, 68), (147, 72), (147, 84), (142, 97), (134, 102, 1), (130, 88), (124, 74)]), tones, (1, -.6), 4)
@@ -1733,6 +1795,24 @@ def lamp(p):
     p.put(box(143, 96, 2, 15) | box(156, 96, 2, 15), METAL[1])
 
 
+def jar(p):
+    """A pickling jar by a loop of string, a cloth tied over its mouth."""
+    cel(p, brush([(144, 92), (146, 82), (151, 79), (156, 82), (158, 92)], 1.8, 1.8, 1.8), METAL, turn=1)
+    cel(p, fill([(141, 97), (138, 102), (138, 114), (142, 119), (160, 119), (164, 114), (164, 102), (161, 97)]), METAL[1:] + METAL[3:], turn=2)
+    p.put(brush([(141, 102), (141, 113)], 1.6, 1.8, 1.4), METAL[0])
+    cel(p, fill([(139, 99, 1), (141, 91), (151, 88.6), (161, 91), (163, 99, 1), (157, 97), (151, 99), (145, 97)]), METAL, turn=2)
+    p.put(brush([(141, 93.6), (151, 95), (161, 93.6)], 1.4, 1.4, 1.4), METAL[3])
+
+
+def jar_mark(p):
+    """What moved into it."""
+    p.put(fill([(144, 101), (141, 104), (141, 113), (144, 117), (158, 117), (161, 113), (161, 104), (158, 101)]), "16323a")
+    for r, tone in ((7.4, "1f5049"), (5.4, "39785a"), (4, "a8ca74"), (2.4, "f4fad8")):
+        p.put(oval(151, 109, r, r * .94), tone)
+    for x, y in ((144.4, 104), (157.6, 113.6), (158, 104.6)):
+        p.put(oval(x, y, .9, .9), "a8ca74")
+
+
 def lamp_mark(p):
     """Its flame, which nobody lit, blue behind the glass."""
     glass = box(145, 96, 11, 15)
@@ -1770,6 +1850,7 @@ HEADS = {
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
     "Wild-Stag": (head_stag, FERN, ramp("fff4d8 dcc7a0 a58c78 685260")),
+    "Wild-Fen": (head_fen, ramp("b9b07c 8a8458 5d5d48 383c3c")),
     "Own-Crown": (head_crown,),
 }
 BODIES = {
@@ -1798,6 +1879,7 @@ BODIES = {
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
     "Wild-Stag": (stalker,),
+    "Wild-Fen": (robe, ramp("6f8f5c 45664c 2c4a42 1b3036"), REED[1:] + REED[3:], REED, touch_fen, False, reeds),
     "Own-Mantle": (royal, False),
     "Own-Gown": (royal, True),
     "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), ramp("dc6a6c a03040 722238 481830"), badge_crown),
@@ -1831,7 +1913,7 @@ def bare(paint, *args):
 
 
 # The hats that let hair out; from under the others only a braid finds its way.
-HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Own-Crown"]
+HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Wild-Fen", "Own-Crown"]
 
 
 def heads():
@@ -1887,7 +1969,8 @@ def paired(pictures):
 def layers():
     out = {**bare_skin(), **heads(), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
            "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark),
-           "shield/lamp_held": held(lamp).image(), "shield/lamp_mark": bare(lamp_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
+           "shield/lamp_held": held(lamp).image(), "shield/lamp_mark": bare(lamp_mark),
+           "shield/jar_held": held(jar).image(), "shield/jar_mark": bare(jar_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
            "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
     for name, (make, *look) in BODIES.items():
         for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
@@ -1936,7 +2019,7 @@ def leads(art):
     attack = {n: nearest(art["weapon/%s_rest" % n], 40, 100) for n in WEAPONS}
     armour = {n: nearest(art["shield/%s_mark" % n], 176, 84) for n in SHIELDS}
     attack["none"], armour["none"] = nearest(art["hands/bare"], 40, 80), nearest(art["hands/bare"], 180, 100)
-    for n in ("orb", "lamp"):
+    for n in ("orb", "lamp", "jar"):
         armour[n] = nearest(art["shield/%s_held" % n], 176, 84)
     return {"attack": attack, "armour": armour, "load": nearest(art["satchel"], 58, 131)}
 

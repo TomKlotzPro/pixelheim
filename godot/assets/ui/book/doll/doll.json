@@ -204,6 +204,22 @@
    79,
    6
   ],
+  "head/Wild-Fen": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_braid": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_curls": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_bun": [
+   68,
+   1
+  ],
   "head/Own-Crown": [
    92,
    4
@@ -243,6 +259,14 @@
   "shield/lamp_mark": [
    145,
    96
+  ],
+  "shield/jar_held": [
+   136,
+   77
+  ],
+  "shield/jar_mark": [
+   141,
+   101
   ],
   "hands/glove": [
    81,
@@ -656,6 +680,22 @@
    82,
    42
   ],
+  "body/Wild-Fen_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Fen_back": [
+   69,
+   23
+  ],
+  "body/Wild-Fen": [
+   85,
+   39
+  ],
+  "body/Wild-Fen_arm": [
+   75,
+   49
+  ],
   "body/Own-Mantle_wind": [
    41,
    48
@@ -856,6 +896,10 @@
    "lamp": [
     160,
     94
+   ],
+   "jar": [
+    162,
+    91
    ]
   },
   "load": [

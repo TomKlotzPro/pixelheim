@@ -949,7 +949,12 @@
         "greenwood_cloak",
         "greenwood_wraps",
         "greenwood_boots",
-        "greenwood_buckler"
+        "greenwood_buckler",
+        "fenlight_hat",
+        "fenlight_robe",
+        "fenlight_mitts",
+        "fenlight_waders",
+        "fenlight_jar"
       ],
       "stackIds": ["greater_potion", "elixir", "antidote", "ember_salve", "imp_horn", "gem"]
     },

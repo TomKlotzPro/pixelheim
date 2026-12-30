@@ -218,3 +218,190 @@ def slice_of_oak(c):
 
 
 SMALL['greenwood_buckler'] = LARGE['greenwood_buckler'] = slice_of_oak
+
+
+# --- the fen -----------------------------------------------------------------------------------------------------------
+FEN = dict(peat='udcba+', khaki='..r.R', cocoa='...T', grass='..G.g')
+SMALL['fenlight_hat'] = hand('''
+......aab..T..
+....aa+abbT...
+...a++aaabR...
+...abaaabRb...
+.gg.RRrRrrr...
+gggaa++aabbb..
+.aaa+aaabbbbc.
+aa+aaaabbbbbcc
+a+aauuuuuubbcc
+aaauuuuuuuubbc
+aad.uuuuuu.dbc
+.d..........d.''', **FEN)
+LARGE['fenlight_hat'] = hand('''
+...........aab......T.....
+........aaa++aabb...TT....
+......aa+++aaaabbb..T.....
+.....a+++aaaaaabbbb.R.....
+.....a++aaaaaaaabbbR......
+....aabbcaaaaaaabbbRb.....
+....abbc.a+aaaaabbRbbc....
+.....cc..a+aaaaabbRbbc....
+.gg.....aa+aaaaabRbbbcc...
+gkgg....RRrRRrRrrRrrrrr...
+gggGg...RRrRRrRrrRrrrrr...
+.GgGaaaaaabbbbbbbbbbbccc..
+..aaa++aaaabbbbbbbbbbbbccc
+.aa++aaaaaabbbbbbbbbbbbbcc
+aa++aaaaaabbbbbbbbbbbbbbcc
+a++aaaaddddddddddddddbbbbc
+a+aaadduuuuuuuuuuuuuuddbbc
+aaaaduuuuuuuuuuuuuuuuuudbc
+aaad.uuuuuuuuuuuuuuuuuu.dc
+.ad....uuuuuuuuuuuuuu....d
+..d......uuuuuuuuuu.......''', **FEN)
+
+
+def reed_robe(c):
+    """Moss-dark and to the ground, reeds standing round the neck, and lights in the hem that nobody sewed there."""
+    big_ = c.w > 16
+    n = 1 if big_ else .5
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+
+    def cloth(*pts, by=0):
+        m = poly(c.h, c.w, [(x * n - (0 if big_ else .4), y * n) for x, y in pts])
+        c.shade(grow(m) & ~m, -2)
+        c.fill(m, 'mire', np.maximum(2 + by + (m & ~move(m, 2, 0)) - (xx > c.w * .6) - (m & ~move(m, -2, 0)), 1))
+        return m
+    cloth((11, 10), (7, 11), (1, 19), (6, 22), (11, 16))
+    cloth((16, 10), (20, 11), (26, 19), (21, 22), (16, 16), by=-1)
+    gown = cloth((10, 9), (17, 9), (18, 15), (23, 26), (4, 26), (9, 15))
+    if big_:
+        for a, b in (((11, 17), (8, 24)), ((15, 17), (16, 24)), ((18, 18), (20, 24))):
+            c.line(*a, *b, C('mire', 1))
+        for x, y in ((2, 19), (3, 20), (4, 21), (22, 21), (23, 20), (24, 19)):
+            c.dot(x, y, C('khaki', 3 - (x > 13)))
+    c.fill(gown & ~move(gown, 0, -2 if big_ else -1), 'mire', 1)
+    belt = gown & (np.abs(yy - 15.5 * n) < (1 if big_ else .5))
+    c.fill(belt, 'khaki', 3 - (xx > c.w * .55))
+    x0, y0 = c.w / 2 - .5, 11 * n
+    c.fill(ellipse(c.h, c.w, x0, y0 - n, 5 * n, 2.6 * n), 'khaki', 1)
+    for i, turn in enumerate(range(186, 360, 12 if big_ else 24)):
+        far, dx, dy = (11 - 2 * (i % 2)) * n, np.cos(np.radians(turn)), np.sin(np.radians(turn)) * .92
+        c.line(round(x0 + dx * 4 * n), round(y0 + dy * 4 * n), round(x0 + dx * far), round(y0 + dy * far), C('khaki', 5 - i % 2 * 2 - (turn > 270)))
+        if i % 4 == 2:
+            for r in (far - 1.4, far):
+                c.dot(round(x0 + dx * r), round(y0 + dy * r), C('cocoa', 3))
+    c.fill(ellipse(c.h, c.w, x0, y0, 3.4 * n, 2.2 * n), 'mire', 0)
+    for x, y, t in ((8, 22, 5), (18, 21, 4), (14, 19, 3), (12, 24, 4), (20, 24, 5)) if big_ else ((4, 11, 5), (9, 10, 4), (7, 11, 3)):
+        c.dot(x, y, C('gel', t))
+    c.c[[0, -1]] = c.c[:, [0, -1]] = -1
+
+
+SMALL['fenlight_robe'] = LARGE['fenlight_robe'] = reed_robe
+
+SMALL['fenlight_mitts'] = gloves(grip('peat', 0, R=C('khaki', 4), r=C('khaki', 2), s=C('skin', 3), z=C('skin', 2)), '''
+    .....ss.z..
+    ....sss.z.z
+    ....443.332
+    s...4443332
+    s4..4443332
+    444.4443332
+    .4444333332
+    ..444433332
+    ...44333322
+    ...RrRrRrr.
+    ...RrRrRrr.
+    ..44433332.
+    ..4.43.3.2.''')
+LARGE['fenlight_mitts'] = pair(grip('peat', 0, h=C('skin', 3), H=C('skin', 2), R=C('khaki', 4), r=C('khaki', 2), g=C('gel', 4), G=C('gel', 2)), HAND_CUT, '''
+    ..RrRrRrRrRrrr..
+    ..RrRrRrRrRrrr..
+    ..222222222221..
+    ..RrRrRrRrRrrr..
+    .55444333332222.
+    5544433333322221
+    5.44.4333.22.221
+    ..4...3....2...1''', (8, 6, '''
+    ..g..g.
+    .gGggG.
+    ggggGg.
+    .GgGgGg
+    ..G.G..'''))
+
+SMALL['fenlight_waders'] = boots('''
+..44433..
+.4433332.
+.4433322.
+..222221.
+..43322..
+..RRrrr..
+..43322..
+..43322..
+.g4g32G..
+gggGgGGg.
+4433332G.
+443333222
+SSSS..SSS''', (4, 1), peat='S12345', khaki='..r.R', gel='..G.g')
+LARGE['fenlight_waders'] = boots('''
+...544444333..
+..54444433332.
+..54444333322.
+..44433333222.
+...2222222211.
+...5443333222.
+...5443333222.
+...RRRRrrrrrr.
+...22222222221
+...5443333222.
+...5443333222.
+...5443332222.
+...5443333222.
+...544g333222.
+..g54gg33g2G2.
+..ggggGggGgGg.
+.gG5gG4GG3GG2G
+.5554443333322
+555444433333222
+554444333332222
+444433333322222
+SSSSSSSS..SSSSS''', (8, 1), peat='S12345', khaki='..r.R', gel='..G.g')
+
+GLASS = dict(khaki='....j', linen='..vWw', water='..Hhg', bog='._', gel='..GoYF')
+SMALL['fenlight_jar'] = hand('''
+.....jj.....
+...jj..jj...
+..wwwWWWvv..
+.wwWWWWvvvv.
+.jjjjjjjjjj.
+.gg______hh.
+gg__oo____hh
+g__oYYo____h
+g_oYFFYo___h
+g_oYFFYo_o_h
+g__oYYo____h
+gG__oo____Gh
+hGGG_GGG_GHh
+.hhHHHHHHHH.''', **GLASS)
+LARGE['fenlight_jar'] = hand('''
+........jjjj........
+......jj....jj......
+.....j........j.....
+....wwwwwWWWWWvv....
+...wwwwWWWWWWvvvv...
+...wWWWWWWWWvvvvv...
+..jjjjjjjjjjjjjjjj..
+...wvWWvWWvvWvvvv...
+...g__v___v__v_hh...
+..gg____________hh..
+.gg_____ooo______hh.
+.g_____oYYYo______h.
+.g____oYYFFYo___o_h.
+.g___oYYFFFFYo____h.
+.g___oYFFFFFYo____h.
+.g___oYYFFFYYo____h.
+.g_o__oYYYYYo_____h.
+.g_____ooYoo_____Hh.
+.g_______o___o___Hh.
+.gG_____________GHh.
+.hGGG___G___GG_GGHh.
+.hhGGGGGGGGGGGGGHHh.
+..hhhHHHHHHHHHHHHh..
+....hhhHHHHHHHHh....''', **GLASS)

@@ -2416,6 +2416,69 @@
       "grants": {"dexterity": 1},
       "tint": [0.62, 0.46, 0.3],
       "shape": "buckler"
+    },
+    "fenlight_hat": {
+      "name": "Drooping Hat",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 2,
+      "value": 160,
+      "description": "The brim gave up years ago. A frog lives on it, and the frog was there first. Crafted, never sold.",
+      "armor": 3,
+      "slot": "head",
+      "set": "fenlight",
+      "grants": {"intelligence": 1}
+    },
+    "fenlight_robe": {
+      "name": "Reedcollar Robe",
+      "category": "apparel",
+      "sprite": "robe",
+      "weight": 5,
+      "value": 320,
+      "description": "The hem is wet. It was dry when Vex hung it up. Crafted, never sold.",
+      "armor": 8,
+      "slot": "body",
+      "set": "fenlight",
+      "grants": {"intelligence": 1}
+    },
+    "fenlight_mitts": {
+      "name": "Peat Mitts",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 1,
+      "value": 140,
+      "description": "Good for picking moss off headstones. Somebody has to. Crafted, never sold.",
+      "armor": 2,
+      "slot": "hands",
+      "set": "fenlight",
+      "grants": {"intelligence": 1},
+      "tint": [0.36, 0.35, 0.28]
+    },
+    "fenlight_waders": {
+      "name": "Fen Waders",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 3,
+      "value": 140,
+      "description": "Watertight to the knee. The Mirefen starts at the thigh. Crafted, never sold.",
+      "armor": 3,
+      "slot": "feet",
+      "set": "fenlight",
+      "tint": [0.36, 0.35, 0.28]
+    },
+    "fenlight_jar": {
+      "name": "Fenlight Jar",
+      "category": "apparel",
+      "sprite": "orb",
+      "weight": 2,
+      "value": 260,
+      "description": "The wisp moved in by itself. There are holes in the lid, and it has never once tried them. Crafted, never sold.",
+      "armor": 5,
+      "slot": "offhand",
+      "set": "fenlight",
+      "grants": {"intelligence": 1},
+      "tint": [0.6, 0.8, 0.6],
+      "shape": "jar"
     }
   },
   "roles": {
@@ -2557,6 +2620,12 @@
       "region": "deepwood",
       "pieces": ["greenwood_hood", "greenwood_cloak", "greenwood_wraps", "greenwood_boots", "greenwood_buckler"],
       "bonuses": {"3": {"grants": {"dexterity": 2}}, "5": {"grants": {"dexterity": 3}, "armor": 4, "quirk": "soft_step"}}
+    },
+    "fenlight": {
+      "name": "Fenlight",
+      "region": "mire",
+      "pieces": ["fenlight_hat", "fenlight_robe", "fenlight_mitts", "fenlight_waders", "fenlight_jar"],
+      "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "grave_tithe"}}
     }
   }
 }
