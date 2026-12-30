@@ -1319,7 +1319,7 @@ def facts():
         # in whose own blows the shield is put away: a staff takes both hands (a bow's sheet has none there)
         'both_hands': {'staff': [i for i in range(rig.COLUMNS) if rig.pose('front', i)['action'] == 'staff']},
         'lantern': {f: every(f, hung) for f in rig.EIGHT},
-        'lantern_first': ['side', 'quarter', 'away'],
+        'lantern_first': ['side', 'quarter'],
         'pail': {f: every(f, pail.held) for f in rig.EIGHT},
         'swap': {'skin': hexes('skin', 'tan', 'umber', 'cocoa'), 'hair': hexes('chestnut', 'hair', 'jet', 'straw', 'silver'),
                  'gloves': hexes('skin'), 'boots': hexes('boot'), 'metal': hexes('stone')},

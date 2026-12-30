@@ -154,10 +154,10 @@ SIDE = {
 QUARTER = {
     'idle': [_p(feet=((-1, 0), (1, 0))), _p(feet=((-1, 0), (1, 0)), drop=1), _p(feet=((-1, 0), (1, 0)), drop=1), _p(feet=((-1, 0), (1, 0)), shut=True)],
     'walk': [
-        _p(feet=((3, -1), (-6, 4)), main=(-4, -4), off=(4, -2), lean=1),
+        _p(feet=((3, -1), (-10, 3)), main=(-4, -4), off=(4, -2), lean=1),
         _p(feet=((-1, 0), (0, 3)), main=(-2, -2), off=(3, -1), lean=1, drop=1),
         _p(feet=((-5, 2), (4, 2)), main=(1, -1), off=(0, -2), lean=1, drop=-1),
-        _p(feet=((-6, 4), (3, -1)), main=(5, -3), off=(-4, -3), lean=1, over='m'),
+        _p(feet=((-8, 3), (3, -1)), main=(5, -3), off=(-4, -3), lean=1, over='m'),
         _p(feet=((0, 3), (-1, 0)), main=(3, -1), off=(-3, -2), lean=1, drop=1, over='m'),
         _p(feet=((4, 2), (-5, 2)), main=(-1, -1), off=(1, -2), lean=1, drop=-1)],
 }
