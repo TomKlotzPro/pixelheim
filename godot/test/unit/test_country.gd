@@ -65,6 +65,30 @@ func test_every_flag_is_drawn_for_the_walls_and_to_stand() -> void:
 			assert_true(WorldArt.has("things", dressed), dressed)
 
 
+## And so do its tents and its recruits, their faces with them (Faces), each in
+## a picture of its own.
+func test_its_tents_and_its_recruits_wear_the_cloth() -> void:
+	var worn := {}
+	for cloth: Dictionary in Realm.birth()["cloths"]:
+		state.settlement.realm["country"] = {"name": "goatland", "cloth": cloth["id"], "device": "feather", "day": 1}
+		GameState.settlement.realm = state.settlement.realm
+		var shown := [WorldArt.texture(TentArt.FAMILY, "crown").region, WorldArt.texture(TentArt.FAMILY, "crown", 0, true).region]
+		assert_eq(shown[0], shown[1], "%s: by night the same tent" % cloth["id"])
+		assert_eq(TentArt.about(Realm.clothed("crown", WorldArt.family(TentArt.FAMILY), state.settlement)).merged({"at": 0}, true), TentArt.about("crown").merged({"at": 0}, true), "%s: pitched as the red one" % cloth["id"])
+		var pictures := [shown[0]]
+		for sprite: String in ["recruit_spear", "recruit_shield", "recruit_bow"]:
+			var look := Faces.drawn_as(sprite)
+			assert_true(Figures.drawn(look), look)
+			assert_eq(FigureArt.about("folk/" + look), FigureArt.about("folk/" + sprite), "%s moves as in red" % look)
+			assert_eq(Faces.of(sprite).resource_path, Faces.ART % look, "%s has a face" % look)
+			pictures.append(look)
+		for picture: Variant in pictures:
+			assert_false(worn.has(picture), "%s: %s is another cloth's" % [cloth["id"], picture])
+			worn[picture] = true
+	GameState.settlement.realm = {}
+	assert_eq([Faces.drawn_as("recruit_bow"), Faces.drawn_as("captain")], ["recruit_bow", "captain"], "red until then, and nobody else's")
+
+
 func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
 	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1)
 	var poles := Yards.COUNTRY.map(func(piece: Dictionary) -> Vector2i: return piece["cell"])

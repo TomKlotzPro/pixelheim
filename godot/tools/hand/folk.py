@@ -494,6 +494,9 @@ def person(who):
             rows[facing].append(draw(who, facing, {**breath[0], **who['salute'][facing]}))
     if 'lies' in who:
         rows[0] += [laid(who, f) for f in range(2)]
+    if 'dye' in who:  # the crown's cloth, when it isn't red
+        for cel in sum(rows, []):
+            dyed(cel, 'red', who['dye'])
     return rows
 
 

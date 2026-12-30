@@ -251,6 +251,13 @@ static func flag(settlement: SettlementState) -> String:
 	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown")]
 
 
+## `piece` as `drawn` (a sheet's facts) has it in that flag's cloth, itself
+## where it has no such picture: the crown's red is what most of them come in.
+static func clothed(piece: String, drawn: Dictionary, settlement: SettlementState) -> String:
+	var worn := "%s_%s" % [piece, flag(settlement).get_slice("_", 0)]
+	return worn if drawn.has(worn) else piece
+
+
 ## The flag round the village's walls (Royal), "" for bare stone.
 static func on_walls(settlement: SettlementState) -> String:
 	return flag(settlement) if Royal.stands(Royal.WALLS, settlement) else ""
