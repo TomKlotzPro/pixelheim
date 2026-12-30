@@ -5,9 +5,10 @@ Drawn with the rest of the furniture (furniture.py)."""
 from things_shapes import *
 from masonry import grid_of
 from rooms import strokes
-from furniture_royal import LETTER, LETTER_KEY, DAY, S, IRON, OAK
+from furniture_royal import LETTER, LETTER_KEY, S, IRON, OAK
 
 STEEL = key(tar='.fghij')
+DAY = {'sky': ('blue', 4), 'high': ('blue', 3), 'sun': ('gilt', 4), 'glow': ('flame', 3), 'far': ('slate', 2), 'snow': ('mist', 5), 'hill': ('leaf', 3), 'near': ('leaf', 2), 'road': ('gilt', 3), 'base': ('red', 2), 'gem': ('flame', 2)}
 
 
 def pillar_cloth(frame, side, nest=False):
