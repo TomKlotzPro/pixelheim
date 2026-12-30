@@ -204,6 +204,11 @@ func _throw(foe: Enemy) -> void:
 			_after(LANDS, _land.bind(one.get_instance_id(), SWEPT))
 
 
+## Its growl: up, its jaws open.
+func _barked(_foes: Array) -> void:
+	play("windup")
+
+
 ## Both its fore paws, and the ground under them.
 func _comes_down() -> void:
 	world.fx.skills.play("slam", null, global_position + Vector2(_ahead_of() * half * 0.8, 0))

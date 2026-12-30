@@ -45,9 +45,10 @@ func test_honey_waits_for_the_fight_to_be_over_and_comes_through_a_door() -> voi
 	GameState.hero.hp = 1
 	assert_false(pet._errand(TICK), "they are about")
 	(_world.foes as SomeFoes).fighting = false
-	while not pet._honey.has("comb"):
-		pet._held = 0.0
+	for tick in 600:
 		pet._physics_process(TICK)
+		if pet._honey.has("comb"):
+			break
 	pet.come_up()
 	assert_gt(GameState.hero.hp, 1, "in its jaws, so with them")
 	assert_eq(pet._honey, {})
