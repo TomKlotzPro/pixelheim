@@ -96,7 +96,7 @@ func _verb() -> String:
 ## is being chosen.
 func _footer() -> String:
 	if field != null:
-		return "Enter  keep it      Esc  back"
+		return "Enter  name it      Esc  back"
 	if step != KIND:
 		return super().replace("Esc  close", "Esc  back")
 	return super().replace("Esc  close", "{key:move_left}/{key:move_right}  tabs      Esc  close")

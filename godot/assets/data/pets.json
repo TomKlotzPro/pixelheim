@@ -10,7 +10,7 @@
       "price": 150,
       "coats": [
         {"id": "fawn", "name": "Fawn", "called": "Biscuit"},
-        {"id": "black", "name": "Black", "called": "Cinder"},
+        {"id": "black", "name": "Jet black", "called": "Cinder"},
         {"id": "russet", "name": "Russet", "called": "Chestnut"}
       ],
       "ages": ["Puppy", "Young dog", "Big dog", "Guard dog", "Royal mastiff"],
@@ -26,7 +26,7 @@
       "coats": [
         {"id": "grey", "name": "Grey", "called": "Pebble"},
         {"id": "ginger", "name": "Ginger", "called": "Marmalade"},
-        {"id": "black", "name": "Black", "called": "Liquorice"}
+        {"id": "black", "name": "Jet black", "called": "Liquorice"}
       ],
       "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"],
       "gift": true,

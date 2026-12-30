@@ -14,22 +14,27 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"pet_shop": ShopPets.new()}
 
 
-## The day the watch last looked (-1: not yet, so a save loaded is no morning).
+## The day the watch last looked (-1: not yet, so a save loaded is no
+## morning), and the letter that came that morning, until it is read.
 var _day := -1
+var _letter := ""
 
 
 ## One bought leaves the window, one left behind is in the yard; and the
-## morning after the village has grown, a word from Hortense on who came in.
+## morning after the village has grown, a word from Hortense on who came in
+## waits for the hero in town.
 func every_second(world: World) -> void:
 	ShopPets.keep(world.view)
 	var day := Gathering.day_of(GameState.world.steps)
-	var morning := _day == day - 1
+	if _day == day - 1:
+		_letter = Pets.letter(GameState.settlement, GameState.progression.story_seen) if "pet_shop" in GameState.settlement.projects else ""
 	_day = day
-	var letter := Pets.letter(GameState.settlement, GameState.progression.story_seen) if morning and "pet_shop" in GameState.settlement.projects else ""
-	if letter != "":
-		GameState.mark_seen(letter)
-		Sound.play("ui_page")
-		world.messages.flash(Text.t("A letter from Hortense: \"A new little one has come in. Hurry. It's eating the straw.\""))
+	if _letter == "" or world.map.id != "town":
+		return
+	GameState.mark_seen(_letter)
+	_letter = ""
+	Sound.play("ui_page")
+	world.messages.flash(Text.t("A letter from Hortense: \"A new little one has come in. Hurry. It's eating the straw.\""))
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
@@ -53,7 +58,7 @@ static func _front(world: World, cell: Vector2i) -> bool:
 # --- The report's fields, by name ---------------------------------------------
 
 ## Who lies in the window, who waits in the yard, and who is beside the hero.
-func field_pet_shop(report: HarnessReport) -> String:
+func field_petshop(report: HarnessReport) -> String:
 	if report.world.map == null or not ShopPets.stands(report.world.map.id):
 		return ""
 	var town := GameState.settlement
