@@ -36,7 +36,7 @@ const WIDE := {
 	"charred_heap": 3, "saved": 3, "goose_guard": 2, "bard_stool": 2, "eggs": 2, "gifts": 2, "cheese_tax": 2,
 	"miners_bath": 3, "ferry_bench": 2, "mess_table": 3, "yard_stove": 2,
 	"garden_hedge_nw": 3, "garden_hedge_ne": 3, "garden_hedge_sw": 3, "garden_hedge_se": 3, "garden_arch": 2, "garden_basin": 2, "garden_gravel": 8,
-	"neighbour_flour": 2, "neighbour_bills": 2, "neighbour_cloud": 3, "neighbour_planks": 2, "neighbour_towels": 3, "neighbour_bathtub": 2,
+	"neighbour_flour": 2, "neighbour_bills": 2, "neighbour_cloud": 3, "neighbour_planks": 2, "neighbour_towels": 3, "neighbour_bathtub": 2, "neighbour_strongbox": 2,
 }
 
 static var _afloat := {}

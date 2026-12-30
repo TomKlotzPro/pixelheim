@@ -1,12 +1,12 @@
 """What the people across the river leave out of doors (scripts/yards.gd): the baker's flour and who sleeps on it, the
-playhouse's bills and its cloud, the carpenter's planks, the bath-keeper's towels and his tub.
+playhouse's bills and its cloud, the carpenter's planks, the bath-keeper's towels and his tub, the counting house's chest.
 
 python -B neighbours.py [folder]: draws the family `neighbours` again from nothing."""
 import sys
 
 import things
 from things_shapes import *
-from things_village import LINEN, O, bag, box, cask, grain, head, hung, level, nail, tuft, upright, wheel
+from things_village import LINEN, IRON, O, bag, box, cask, grain, head, hung, level, nail, tuft, upright, wheel
 
 CAT = '''
 ...k..k..........
@@ -155,6 +155,22 @@ def bathtub():
     return things.done(c, cx, mouths=[[cx - 5, y0 - 3], [cx + 4, y0 - 4]])
 
 
-PIECES = (flour, bills, cloud, planks, towels, bathtub)
+def strongbox():
+    """Three locks, three keys, three people who don't have lunch together. One coin short."""
+    c, yy, xx = canvas(38, 34)
+    x0, x1, g = 6, 30, 28
+    m = box(c, x0, 12, x1, g)
+    c.fill(m, 'slate', 2); c.fill(m & (yy < 14), 'slate', 3); c.rect(x0, 12, x1, 12, C('slate', 4)); c.rect(x0, 18, x1, 18, C('slate', 0)); c.rect(x0, 19, x1, 19, C('slate', 3)); c.rect(x0, g, x1, g, C('slate', 0)); c.rect(x1, 12, x1, g, C('slate', 1))
+    for x in (x0 + 2, 17, x1 - 4):
+        c.rect(x, 12, x + 2, g, C(IRON, 3)); c.rect(x, 12, x, g, C(IRON, 4)); c.rect(x + 2, 12, x + 2, g, C(IRON, 1))
+        for y in (14, 26):
+            c.dot(x + 1, y, C('gilt', 3))
+        lay(c, lambda n: n.map(x - 1, 17, ['.sss.', '.s.s.', 'ggggg', 'gGkgo', 'ggkgo', '.ooo.'], {'s': C('stone', 4), 'g': C('gilt', 3), 'G': C('gilt', 4), 'o': C('gilt', 1), 'k': INK}))
+    lay(c, level, 4, g, 32, g + 2, 3, 4)
+    ink(c); tuft(c, 3, g + 2, 2)
+    return things.done(c, 18)
+
+
+PIECES = (flour, bills, cloud, planks, towels, bathtub, strongbox)
 if __name__ == '__main__':
     pack('neighbours', {'neighbour_' + f.__name__: f() for f in PIECES}, *sys.argv[1:2])

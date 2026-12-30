@@ -4,5 +4,6 @@
   "neighbour_cloud": {"at": [0, 0, 63, 52], "frames": 1, "foot": [29, 51]},
   "neighbour_flour": {"at": [204, 0, 43, 29], "frames": 1, "foot": [19, 28]},
   "neighbour_planks": {"at": [157, 0, 47, 35], "frames": 1, "foot": [22, 34]},
+  "neighbour_strongbox": {"at": [286, 0, 34, 23], "frames": 1, "foot": [17, 22]},
   "neighbour_towels": {"at": [105, 0, 52, 36], "frames": 1, "foot": [25, 35], "sway": [[6, 7, 40, 22]]}
 }

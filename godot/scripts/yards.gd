@@ -79,6 +79,7 @@ const GUILDHALL := Vector2i(89, 18)
 const PLAYHOUSE := Vector2i(103, 18)
 const BAKERY := Vector2i(88, 29)
 const TALL_RED := Vector2i(102, 29)
+const COUNTING := Vector2i(89, 9)
 const BATHS := Vector2i(103, 9)
 const TALL_BLUE := Vector2i(88, 38)
 
@@ -158,12 +159,13 @@ const PIECES := [
 	# Over the river, what its people keep by the door (tools/hand/neighbours.py),
 	# in the gaps between the houses and off the avenue; the street's lamps are
 	# Tilly's (features/lamplighter).
-	{"art": "neighbour_planks", "cell": Vector2i(84, 12), "shift": Vector2i(2, 0), "by": GUILDHALL, "age": 3},
+	{"art": "neighbour_planks", "cell": Vector2i(84, 12), "shift": Vector2i(2, 0), "by": GUILDHALL, "age": 3, "until": 3},
 	{"lamp": true, "cell": Vector2i(94, 12), "by": GUILDHALL, "age": 3},
-	{"art": "neighbour_bills", "cell": Vector2i(108, 19), "shift": Vector2i(-7, 0), "by": PLAYHOUSE, "age": 3},
+	{"art": "neighbour_bills", "cell": Vector2i(108, 19), "shift": Vector2i(-10, 0), "by": PLAYHOUSE, "age": 3},
 	{"art": "neighbour_cloud", "cell": Vector2i(107, 25), "shift": Vector2i(-5, 0), "by": PLAYHOUSE, "age": 3},
 	{"art": "neighbour_flour", "cell": Vector2i(84, 30), "shift": Vector2i(-6, 0), "by": BAKERY, "age": 3},
 	{"lamp": true, "cell": Vector2i(98, 32), "by": TALL_RED, "age": 3},
+	{"art": "neighbour_strongbox", "cell": Vector2i(84, 12), "by": COUNTING, "age": 4},
 	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
