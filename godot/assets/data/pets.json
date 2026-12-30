@@ -34,6 +34,14 @@
       "gift": true,
       "does": "Strikes fast and hard, and smells out treasure.",
       "words": "That one bites too. It lets you think it was an accident."
+    },
+    {
+      "id": "dragonet",
+      "name": "Dragonet",
+      "tier": 9,
+      "price": 0,
+      "coats": [{"id": "ember", "name": "Ember"}],
+      "ages": ["Hatchling", "Young dragonet", "Dragonet", "Young dragon", "The crown's dragon"]
     }
   ]
 }

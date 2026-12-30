@@ -245,6 +245,7 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 			var stirring := Crowning.lives_in_castle(owner.settlement) and not owner.has_seen(Crowning.CROWNED)
 			if stirring:
 				owner.mark_seen(Crowning.NIGHT)
+			Brood.slept(owner.settlement)
 			owner.save_now(owner.SLEPT)
 			var text := Text.t("You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
 				roundi(float(Town.rested_terms("xp")) * 100), fights]
