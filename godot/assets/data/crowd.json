@@ -194,7 +194,7 @@
       "sprite": "crowd_reader",
       "mapId": "town",
       "x": 52,
-      "y": 30,
+      "y": 29,
       "face": "left",
       "pose": "task",
       "ages": [4, 4],
