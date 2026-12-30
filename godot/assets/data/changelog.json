@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.513.0",
+      "date": "2026-12-30",
+      "codename": "One of Us",
+      "notes": [
+        "Pixelheim has a rank for you: as the village grows, and your house with it, you become one of its own, the mayor's right hand, head of the council, then the boss. The mayor comes out on the square to say it, and everyone about gathers round",
+        "People talk about it: Bram, Sela, Hilda, Odo, Vex, Pip and Maren have a word on your new rank, and your Stats page shows it",
+        "The projects board opens on the work your goal asks for: with Sela's inn to rebuild, the first press chose Odo's store"
+      ]
+    },
+    {
       "version": "0.512.0",
       "date": "2026-12-30",
       "codename": "First Day",

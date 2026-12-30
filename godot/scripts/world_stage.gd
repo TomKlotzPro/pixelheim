@@ -323,6 +323,40 @@ const PETALS: Array[Color] = [Color("f3e4d3"), Color("dfa09c"), Color("bd5d55"),
 const BUILDING_FRAMING := Vector2(0, 24)
 
 
+## How long a burst of confetti falls.
+const CONFETTI_SECONDS := 1.8
+
+
+## A burst of the festival's confetti up from the top of `over` (map pixels):
+## over a building as it stands, and over the hero as the village names them.
+static func confetti_over(over: Rect2) -> CPUParticles2D:
+	var colors := Gradient.new()
+	colors.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	colors.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75])
+	colors.colors = PackedColorArray(PETALS)
+	var burst := CPUParticles2D.new()
+	burst.position = Vector2(over.get_center().x, over.position.y)
+	burst.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	burst.emission_rect_extents = Vector2(over.size.x / 2.0, 4)
+	burst.amount = clampi(roundi(over.size.x / MapView.TILE) * 6, 12, 64)
+	burst.lifetime = CONFETTI_SECONDS
+	burst.one_shot = true
+	burst.explosiveness = 0.85
+	burst.direction = Vector2.UP
+	burst.spread = 60.0
+	burst.gravity = Vector2(0, 70)
+	burst.initial_velocity_min = 30.0
+	burst.initial_velocity_max = 60.0
+	burst.damping_min = 10.0
+	burst.damping_max = 20.0
+	burst.scale_amount_min = 1.0
+	burst.scale_amount_max = 2.0
+	burst.color_initial_ramp = colors
+	burst.z_index = 7
+	burst.emitting = true
+	return burst
+
+
 ## Petals over the square: the town's festival, until the hero leaves. Someone
 ## empties a basket from the balcony now and then, and the wind has the rest.
 func festival() -> void:
@@ -396,7 +430,11 @@ func play_hub_tour() -> void:
 ## A project's stop raises it out of its ruin (PIX-264) and says what it
 ## brings; an age's names who moved in with it.
 func play_reveals() -> void:
-	if GameState.reveals.is_empty() or world.map.id != "town" or not world.is_inside_tree():
+	if world.map.id != "town" or not world.is_inside_tree():
+		return
+	if not world.harness:
+		note_standing()
+	if GameState.reveals.is_empty():
 		return
 	var stops: Array[Dictionary] = []
 	for entry: String in GameState.reveals:
@@ -413,7 +451,7 @@ func play_reveals() -> void:
 				stops.append({
 					"at": MapView.center(Town.square()),
 					"line": Text.t("Pixelheim is a %s now.") % String(Town.tier(int(key))["name"]).to_lower(),
-					"detail": Text.t("New in town: %s.") % ", ".join(newcomers) if not newcomers.is_empty() else "",
+					"detail": Text.t("New in town: %s.") % ", ".join(newcomers.map(Text.mid)) if not newcomers.is_empty() else "",
 					"sound": "town_grows", "dust": true,
 				})
 				if GameState.holdings.festival_on():
@@ -423,6 +461,8 @@ func play_reveals() -> void:
 					})
 			"home":
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
+			"standing":
+				stops.append(Standing.stop(int(key)))
 			"hunt":
 				stops.append({"at": MapView.center(Town.bounty_board() + Vector2i(0, 3)), "line": Hunts.homecoming(key, GameState.progression.story_seen)})
 			"settler":
@@ -450,13 +490,25 @@ func play_reveals() -> void:
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("lookbook")
+	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		return
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
 	tour.stops = stops
 	world.add_child(tour)
+
+
+## The village has a new name for the courier (Standing): told last on the
+## tour, by day, when there are people about to hear it.
+func note_standing() -> void:
+	var earned := Standing.earned(GameState.settlement)
+	var alarm := GameState.progression.bells != Bells.NONE or Bells.due(GameState.progression, GameState.settlement)
+	if earned <= Standing.told(GameState.progression.story_seen) or DayNight.is_night(GameState.world.steps) or alarm:
+		return
+	for step in range(1, earned + 1):
+		GameState.mark_seen(Standing.seen_id(step))
+	GameState.reveals.append("standing:%d" % earned)
 
 
 ## The escort's wagon on its map, unless it's there already or was lost a

@@ -277,6 +277,16 @@ func step_rebuilt() -> void:
 	await h.get_tree().create_timer(1.4).timeout
 
 
+func step_standing() -> void:
+	# A new name for the courier, told as they walk in by day; `--house-tier`
+	# is a house of theirs.
+	if flags.has("--house-tier"):
+		GameState.settlement.house["owned"] = true
+	world.stage.note_standing()
+	world.stage.play_reveals()
+	await h.get_tree().create_timer(1.6).timeout
+
+
 func step_rise() -> void:
 	# `--rise odos_store`: back from the board with that project built
 	# (PIX-264), whatever age the run's town stands at: the town redrawn,

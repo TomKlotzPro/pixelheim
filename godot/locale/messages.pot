@@ -6657,6 +6657,10 @@ msgid "One chest in the Mirefen is not a chest. Good luck."
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "One of Us"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "One source of truth for what you look like: the world, the battle, the inventory doll, the HUD portrait and the stat sheet all wear the same outfit"
 msgstr ""
 
@@ -6901,6 +6905,10 @@ msgid "People live here now - talk to them with E, Enter or Space"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "People talk about it: Bram, Sela, Hilda, Odo, Vex, Pip and Maren have a word on your new rank, and your Stats page shows it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "People with something for you wear a speech bubble: \"!\" for a new quest, \"?\" to hand one in, gold when it's the main story"
 msgstr ""
 
@@ -6926,6 +6934,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Pixelheim grows with each age now: a farmhouse in the orchard at the Village, a gabled house on the east lawn at the Town, and at the City a slate house under the mountain and a farmstead by the south-east woods, each with its yard and window boxes; and from the Town on, the fountain glows at night"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Pixelheim has a rank for you: as the village grows, and your house with it, you become one of its own, the mayor's right hand, head of the council, then the boss. The mayor comes out on the square to say it, and everyone about gathers round"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9522,6 +9534,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The post wears roads into the Reach: carry enough letters along a route and a signpost goes up at its forks, named after whoever wrote most along it (Bram's Corner); carry more and the town's board offers a waystation halfway to Saltmere, Blackiron, Greyhold or the Frostgate, with a bench that mends you, a post box, a lamp lit at night and a waypoint to travel to; routes that have carried post show in gold on the map"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The projects board opens on the work your goal asks for: with Sela's inn to rebuild, the first press chose Odo's store"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14401,6 +14417,10 @@ msgid "(She looks up at the mountain for a long time.) Rest. We'll talk at dawn.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "(She puts the hammer down.) Boss. (She picks it up again.) That's all the ceremony I've got."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "(She reads it twice.) Then no one is coming. Again. Fifty years ago I asked the Crown for soldiers too."
 msgstr ""
 
@@ -14662,6 +14682,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Boss, is it? I remember you in the smoke. Sit down, your soup's getting cold."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14941,6 +14965,18 @@ msgid "Have you seen {wish}? Up overnight. I heard hammering and thought it was 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Head of the council! A word about taxes, if I may. The word is no."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Head of the council. I've brewed you something for the meetings. It keeps you awake. Mostly."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Head of the council? Mind it still fits the helmet."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Herbs, reeds, shards - I pay full price for reagents. The wilds are a garden if you survive them."
 msgstr ""
 
@@ -15049,6 +15085,10 @@ msgid "I took soup to the crew on {project}. They'd have finished sooner without
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I voted for you. Twice. Nobody was counting."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I walked past {project} three times this morning."
 msgstr ""
 
@@ -15114,6 +15154,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "If you go down, mind the crypt. And say a word for them, if you know one."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "If you're the mayor's right hand, who's the left one? ...Is it me?"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15257,6 +15301,10 @@ msgid "Mirelle's bank: savings that grow, caravans and expansions"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Morning, boss! ...I've been practising. Was it too much? It was too much."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Morvax"
 msgstr ""
 
@@ -15389,6 +15437,18 @@ msgid "One lamp, fifty years. Forty lamps can't be harder."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "One of us! That comes with a fence. Lean where you like. Not Sundays. Sundays are mine."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "One of us! Then you get the local price! ...It's the same price. I just smile more."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "One of us? Good. Then you know where the coal is."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
 msgstr ""
 
@@ -15470,6 +15530,14 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Rested on Tam's stew: more XP for %d fights."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Right hand, is it? Show me. ...Decent grip. He chose well."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Right hands eat at the big table. It's the same stew. The spoon's bigger."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15717,6 +15785,14 @@ msgid "The board over the shaft used to count the days since the last quake. The
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The boss gets the chair by the fire. The cat's in it. You can always ask."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The boss, in person! For you, half price on the smile."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The canary and the cat have reached an understanding. The understanding is shouting."
 msgstr ""
 
@@ -15762,6 +15838,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The council sits here on Thursdays. Mostly it's soup."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15909,6 +15989,14 @@ msgid "The mayor's ledger survived. Rebuild us, and then - then we go up that mo
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The mayor's right hand! Tell him the goose started it. Whatever he's heard."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The mayor's right hand, in my shop! Would the right hand like to see something expensive?"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The merchant waters down his elixirs, I swear it. Buy the cheese instead."
 msgstr ""
 
@@ -15994,6 +16082,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "There's a hook by the door with nothing on it. That's yours now. For your coat."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16098,6 +16190,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "What would you put down, courier? The first time is on the shrine."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "When I'm boss, I'm banning the goose."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -22397,6 +22493,22 @@ msgid "Mayor Aldric wants a flagpole by the hall. Pixelheim has no flag yet. He 
 msgstr ""
 
 #: assets/data/town.json
+msgid "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we're a town, the council will want a head. One with a cottage, mind.\""
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. It's the best deal I ever signed.\""
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mayor Aldric: \"The council voted: eleven hands and a paw. The dog insisted. A city, now, would want a boss. And a boss wants a manor.\""
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mayor Aldric: \"The ledger said 'passing through'. I've crossed it out. Twice, so it holds. Take a house here, and the day we're a village I'll want a right hand.\""
+msgstr ""
+
+#: assets/data/town.json
 msgid "Mend the river bridge"
 msgstr ""
 
@@ -22789,6 +22901,22 @@ msgid "Writing Desk"
 msgstr ""
 
 #: assets/data/town.json
+msgid "You're one of us now."
+msgstr ""
+
+#: assets/data/town.json
+msgid "You're the boss of Pixelheim now."
+msgstr ""
+
+#: assets/data/town.json
+msgid "You're the head of the council now."
+msgstr ""
+
+#: assets/data/town.json
+msgid "You're the mayor's right hand now."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Your best weapons between two suits of armour."
 msgstr ""
 
@@ -22809,6 +22937,10 @@ msgid "every door open again: the store, the forge, the brewery and the inn"
 msgstr ""
 
 #: assets/data/town.json
+msgid "head of the council"
+msgstr ""
+
+#: assets/data/town.json
 msgid "market stalls and street lamps dress the square"
 msgstr ""
 
@@ -22817,7 +22949,15 @@ msgid "merchants pay 20% more for everything you sell"
 msgstr ""
 
 #: assets/data/town.json
+msgid "one of Pixelheim's own"
+msgstr ""
+
+#: assets/data/town.json
 msgid "rent rises: every till fills a tenth faster"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the boss of Pixelheim"
 msgstr ""
 
 #: assets/data/town.json
@@ -22846,6 +22986,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "the mayor's flagpole"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the mayor's right hand"
 msgstr ""
 
 #: assets/data/town.json

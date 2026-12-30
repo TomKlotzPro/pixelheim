@@ -15,7 +15,9 @@ extends Screen
 ## [{at: Vector2 (map pixels), line: String, detail: String (smaller, under
 ## the line), project: id (raised at its stop), folk: who its words are about,
 ## stood there for the tour ({id, sprite, x, y, face}), hero: where the hero
-## stands to hear them (map pixels), by whoever is at `at`}]
+## stands to hear them (map pixels), by whoever is at `at`, crowd: where
+## whoever is about the town comes to stand round them (map pixels), view:
+## where the camera looks, when it isn't `at`}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
@@ -36,6 +38,8 @@ var _rises := {}
 var _folk: Array[Npc] = []
 ## Where the hero stood and faced before a stop had them elsewhere (`hero`).
 var _hero_was: Array[Vector2] = []
+## Who came to stand in a stop's `crowd`.
+var _come: Array[Npc] = []
 
 
 func _open() -> void:
@@ -93,6 +97,29 @@ func _bring_hero(stop: Dictionary) -> void:
 			villager.look_to(Vector2i(to.sign()))
 
 
+## Whoever is about the town, the nearest first, round the hero: glad, and
+## turned to them.
+func _gather(stop: Dictionary) -> void:
+	var about: Array = get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool:
+		return villager not in _folk and not villager.away and not villager.seated() and not villager.lying())
+	about.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.distance_squared_to(stop["at"]) < b.position.distance_squared_to(stop["at"]))
+	for i in mini(about.size(), stop["crowd"].size()):
+		var villager: Npc = about[i]
+		_come.append(villager)
+		# Placed by hand, as a stand-in is.
+		villager.sync_to_physics = false
+		villager.position = stop["crowd"][i]
+		villager.reset_physics_interpolation()
+		villager.fete = true
+		villager.unmarked = true
+		villager.look_to(Vector2i((stop["hero"] - villager.position).sign()))
+
+
+## How many came (the harness reports it).
+func heard_by() -> int:
+	return _come.size()
+
+
 func _stand_hero(at: Vector2, face: Vector2) -> void:
 	world.player.position = at
 	world.player.reset_physics_interpolation()
@@ -138,8 +165,10 @@ func _next() -> void:
 	note.hide()
 	if stop.has("hero"):
 		_bring_hero(stop)
+	if stop.has("crowd"):
+		_gather(stop)
 	_tour = world.camera_rig.camera.create_tween()
-	_tour.tween_property(world.camera_rig.camera, "global_position", stop["at"], 0.0 if GameState.settings.reduce_motion else 0.9).set_trans(Tween.TRANS_SINE)
+	_tour.tween_property(world.camera_rig.camera, "global_position", stop.get("view", stop["at"]), 0.0 if GameState.settings.reduce_motion else 0.9).set_trans(Tween.TRANS_SINE)
 	var rise: RebuildRise = _rises.get(_index)
 	if rise != null:
 		_tour.tween_callback(rise.play)
@@ -158,6 +187,11 @@ func _next() -> void:
 		if stop.get("dust", false):
 			for spot: Vector2 in [Vector2(-20, 6), Vector2(18, -4), Vector2(0, 14), Vector2(-6, -12)]:
 				world.fx.dust(stop["at"] + spot, true)
+		if stop.has("crowd") and not GameState.settings.reduce_motion:
+			var burst := Stage.confetti_over(Rect2(stop["hero"] - Vector2(56, 24), Vector2(112, 8)))
+			burst.process_mode = Node.PROCESS_MODE_ALWAYS
+			burst.finished.connect(burst.queue_free)
+			world.actors.add_child(burst)
 	)
 	# Long enough to read the lines (the dawn's are long).
 	_tour.tween_interval(UiStyle.reading_seconds(stop["line"] + " " + stop.get("detail", "")))
@@ -200,6 +234,11 @@ func close() -> void:
 		_stand(index)
 	for figure in _folk:
 		figure.queue_free()
+	for villager in _come:
+		villager.fete = false
+		villager.unmarked = false
+		villager.place_at(villager.cell)
+		villager.sync_to_physics = true
 	if not _hero_was.is_empty():
 		_stand_hero(_hero_was[0], _hero_was[1])
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT

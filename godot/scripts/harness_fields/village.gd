@@ -120,6 +120,14 @@ func field_rise() -> String:
 	return rise.phase if rise != null else ("built" if harness._rise_phase != "none" else "none")
 
 
+func field_standing() -> String:
+	if not flags.has("standing"):
+		return ""
+	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
+	var said := "%d heard by %d: %s" % [Standing.told(GameState.progression.story_seen), tours[0].heard_by(), tours[0].caption.text] if not tours.is_empty() else "%d" % Standing.told(GameState.progression.story_seen)
+	return said
+
+
 func field_yards() -> String:
 	if world.map == null or world.map.id != "town" or world.view == null or world.view.hamlet["pieces"].is_empty():
 		return ""

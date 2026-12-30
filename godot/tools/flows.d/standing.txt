@@ -1,0 +1,9 @@
+# What Pixelheim calls the courier: as the village and their house grow, the
+# mayor comes out on the square to say it, before whoever is about; by night
+# nobody is there to hear it, and it waits. In French the plate holds it, and
+# the hero's page says it after their rank.
+standing-one | --map town --town-tier 1 --day 3 --hour 11:00 standing --lang en | open=reveal_screen standing=1 heard by \d+: You're one of us now\. | town story
+standing-boss | --map town --town-tier 4 --house-tier 3 --day 3 --hour 11:00 standing overflow --lang fr | open=reveal_screen standing=4 heard by 10: Vous voilà chef de Pixelheim\. overflow=0 | town story lang
+standing-house-short | --map town --town-tier 4 --house-tier 1 --day 3 --hour 11:00 standing --lang en | standing=2 heard by 10: You're the mayor's right hand now\. | town story
+standing-night | --map town --town-tier 1 --day 3 --hour 23:00 standing --lang en | open=none standing=0 | town story
+standing-over | --map town --town-tier 2 --house-tier 1 --day 3 --hour 11:00 standing --keys e,wait --lang en | open=none standing=2 | town story
