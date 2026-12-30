@@ -109,6 +109,57 @@ func test_the_bar_goes_as_its_boss_falls() -> void:
 	assert_eq(bar.reading(), "fading 0%", "its ghost with it")
 
 
+## Tom beat the Hollow Captain, then Fafnyr, with « 25% restant et hop
+## finito »: one that gives up has its bar down to where it does, so the blow
+## that ends the fight empties it.
+func test_the_bar_is_empty_where_a_foe_gives_up() -> void:
+	for fighter: Dictionary in [Hunts.fighter("hollow_captain"), Hunts.fighter("rimefang"), Bells.fafnyr()]:
+		var bar := _bar()
+		var foe: Foe = autofree(Foe.new())
+		foe.fighter = fighter
+		bar.follow(foe)
+		assert_eq(bar.reading(), "100%", fighter["name"])
+		var most := int(fighter["maxHp"])
+		var least := ceili(most * Hunts.gives_up_at(fighter))
+		fighter["hp"] = (most + least) / 2
+		bar._process(0.01)
+		assert_almost_eq(bar.share, 0.5, 0.01, "%s: halfway to the end of the fight" % fighter["name"])
+		fighter["hp"] = least + 1
+		bar._process(0.01)
+		assert_false(Hunts.yields(fighter))
+		assert_gt(bar.share, 0.0, "%s still fights" % fighter["name"])
+		fighter["hp"] = least
+		bar._process(0.01)
+		assert_true(Hunts.yields(fighter))
+		assert_almost_eq(bar.share, 0.0, 0.001, "%s gives up" % fighter["name"])
+		# Its notches where its health will be then, not where it stands.
+		for notch: ColorRect in bar.notches.filter(func(one: ColorRect) -> bool: return one.visible):
+			var at: float = notch.get_meta("at")
+			fighter["hp"] = roundi(most * at)
+			assert_almost_eq(notch.position.x, bar.tube.room.position.x + bar._width(bar._health()), 1.0, "%s's notch at %.2f" % [fighter["name"], at])
+
+
+## Fafnyr gives up as the day breaks, whatever he has left: that runs out
+## before the bar goes, and all of it before his words can hold the world.
+func test_what_is_left_runs_out_when_a_foe_gives_up_early() -> void:
+	var bar := _bar()
+	var foe: Enemy = autofree(Enemy.new())
+	foe.fighter = Bells.fafnyr()
+	foe.hunting = true
+	bar.follow(foe)
+	bar._process(0.5)
+	foe.dying = true
+	foe.stood_down = true
+	foe.hunting = false
+	bar._process(0.1)
+	assert_eq(bar.share, 0.0)
+	assert_between(bar.ghost_share, 0.5, 0.9, "the rest running out")
+	assert_eq(bar.modulate.a, 1.0, "in full view")
+	for i in 7:
+		bar._process(0.1)
+	assert_false(bar.showing(), "and gone within the beat before its words (Foes.STAND_DOWN_BEAT)")
+
+
 func test_a_new_map_takes_the_bar_down_at_once() -> void:
 	var bar := _bar()
 	var foe: Foe = autofree(Foe.new())

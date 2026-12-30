@@ -7,6 +7,9 @@ extends Control
 ## pale ghost before it drains, so a big hit reads as one. A boss's tube is
 ## notched where its next phase begins (the shares BossBrain roars at), a named
 ## monster's at half, where its second act does (EliteBrain.ACT_AT, PIX-624).
+## One that gives up with health left (Hunts.gives_up_at) has the bar down to
+## there: empty is the end of the fight, always. With a quarter still on it,
+## the Hollow Captain's and Fafnyr's ends read as a fault.
 ## It fades once the foe falls or gives up.
 
 ## The medallion's room and the tube's corner in the plate, the tube's end
@@ -18,6 +21,9 @@ const TOP := 4.0
 ## (a share of the whole bar a second).
 const GHOST_HOLD := 0.4
 const GHOST_DRAIN := 0.6
+## And what is left on the bar of one that gives up before it is empty (Fafnyr
+## as the day breaks): run out and gone before its words.
+const SPENT_DRAIN := 3.0
 
 var target: Node = null
 var plate: Control
@@ -30,6 +36,8 @@ var _face: TextureRect
 var share := 1.0
 var ghost_share := 1.0
 var hold := 0.0
+## The share of its health the foe gives up at.
+var _end := 0.0
 
 
 func _ready() -> void:
@@ -51,6 +59,7 @@ func _ready() -> void:
 		notch.color = HudDock.PRINT
 		notch.size = Vector2(2, tube.room.size.y)
 		notch.position = Vector2(tube.room.position.x + _width(at), tube.room.position.y)
+		notch.set_meta("at", at)
 		notch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tube.add_child(notch)
 		notches.append(notch)
@@ -100,8 +109,10 @@ func follow(enemy: Node) -> void:
 	_face.texture = HudArt.texture("foe/" + String(enemy.fighter.get("named", enemy.fighter["id"])))
 	var phased: bool = not Bestiary.boss_pattern(enemy.fighter["id"]).is_empty()
 	var acts: bool = Hunts.named(String(enemy.fighter.get("named", ""))).has("act")
+	_end = Hunts.gives_up_at(enemy.fighter)
 	for i in notches.size():
 		notches[i].visible = phased if i < BossBrain.PHASES.size() else acts
+		notches[i].position.x = tube.room.position.x + _width(_shown(notches[i].get_meta("at")))
 	share = _health()
 	ghost_share = share
 	hold = 0.0
@@ -126,7 +137,12 @@ func _live() -> bool:
 func _health() -> float:
 	if not is_instance_valid(target) or target.dying:
 		return 0.0
-	return clampf(float(target.fighter["hp"]) / maxi(1, int(target.fighter["maxHp"])), 0.0, 1.0)
+	return _shown(float(target.fighter["hp"]) / maxi(1, int(target.fighter["maxHp"])))
+
+
+## A share of its foe's health as the bar has it: none where it gives up.
+func _shown(health: float) -> float:
+	return clampf(inverse_lerp(_end, 1.0, health), 0.0, 1.0)
 
 
 func _process(delta: float) -> void:
@@ -145,7 +161,8 @@ func _process(delta: float) -> void:
 	if now < share:
 		hold = GHOST_HOLD
 	share = now
-	var trailed := trail(ghost_share, share, hold, delta)
+	var spent := foe != null and foe.stood_down
+	var trailed := trail(ghost_share, share, 0.0 if spent else hold, delta, SPENT_DRAIN if spent else GHOST_DRAIN)
 	ghost_share = trailed[0]
 	hold = trailed[1]
 	tube.show_share(share)
@@ -153,7 +170,7 @@ func _process(delta: float) -> void:
 	# In while it hunts; once it falls, out at once, its ghost draining as it
 	# goes (PIX-345: held up for the ghost, it stood a second over the boss's
 	# fall, and LEVEL UP and the win rose into it).
-	var wanted := 1.0 if _live() else 0.0
+	var wanted := 1.0 if _live() or (spent and ghost_share > 0.0) else 0.0
 	modulate.a = move_toward(modulate.a, wanted, delta * 3.0)
 	if modulate.a == 0.0 and not _live():
 		target = null
@@ -162,9 +179,9 @@ func _process(delta: float) -> void:
 
 ## The ghost after `delta`: it holds, then drains toward the health shown,
 ## never below it. Returns [ghost, hold].
-static func trail(ghost_at: float, health: float, held: float, delta: float) -> Array:
+static func trail(ghost_at: float, health: float, held: float, delta: float, drain := GHOST_DRAIN) -> Array:
 	if ghost_at <= health:
 		return [health, 0.0]
 	if held > 0.0:
 		return [ghost_at, held - delta]
-	return [maxf(health, ghost_at - GHOST_DRAIN * delta), 0.0]
+	return [maxf(health, ghost_at - drain * delta), 0.0]
