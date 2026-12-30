@@ -137,6 +137,18 @@ func again(skill: Dictionary, centre: Vector2, wide: float, foes: Array) -> void
 		play(look["hit"], foe, Vector2.ZERO, FIELD_ALPHA, foe.global_position - centre)
 
 
+## A strip going round for as long as whoever asks keeps it: on `who`, or
+## standing on the ground with none.
+static func looping(strip: String, who: Node2D) -> AnimatedSprite2D:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = ItemIcons.effect(strip, true)
+	sprite.offset = ItemIcons.effect_off(strip)
+	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
+	sprite.position = _on(who, strip) if who != null else ON_GROUND - Vector2(0, float(ItemIcons.spell(strip).get("ground", 0.0)))
+	sprite.play()
+	return sprite
+
+
 ## How long a strip plays before it comes to the frame its blow lands on.
 static func _strikes(strip: String) -> float:
 	var told := ItemIcons.spell(strip)

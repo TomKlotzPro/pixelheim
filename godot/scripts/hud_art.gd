@@ -66,6 +66,8 @@ class Tube extends TextureRect:
 	var fill: TextureRect
 	## The light on the level's edge.
 	var edge: ColorRect
+	## What stands before it: a ward over the hero's health.
+	var guard: ColorRect
 
 	func _init(kind: String, holds: String) -> void:
 		texture = HudArt.texture("tube_" + kind)
@@ -81,6 +83,12 @@ class Tube extends TextureRect:
 		edge.size = Vector2(2, room.size.y)
 		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		fill.add_child(edge)
+		guard = ColorRect.new()
+		guard.color = PlayerLasting.WARDED
+		guard.position = room.position
+		guard.size = Vector2(0, 4)
+		guard.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(guard)
 
 	## What fills the glass, to its end: cut where its rect ends, never
 	## stretched (STRETCH_TILE).
@@ -102,6 +110,9 @@ class Tube extends TextureRect:
 		fill.size.x = level(share, room.size.x)
 		edge.position.x = fill.size.x - 2.0
 		edge.visible = fill.size.x > 2.0 and fill.size.x < room.size.x
+
+	func show_guard(share: float) -> void:
+		guard.size.x = level(share, room.size.x)
 
 	## A share of a glass `wide`, in whole pixels of the art (two of the
 	## canvas's): one at least while there is any (PIX-378: a boss a few

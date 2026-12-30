@@ -27,6 +27,8 @@ var _ward_key := ""
 var _mends: Array[Dictionary] = []
 ## [{skill, left, next, at, map}]: `at` where it was laid, for one that stays.
 var fields: Array[Dictionary] = []
+## What is seen of each while it runs, by its skill's key.
+var _seen := {}
 var _trickle := 0.0
 var _rises_at := 0.0
 ## For the harness's report: blows a ward took, fields' strikes, times up again.
@@ -44,6 +46,7 @@ func _init(of: Player) -> void:
 func begin(skill: Dictionary, targets: Array) -> void:
 	var state := GameState.hero
 	var key := String(skill.get("key", ""))
+	var centre: Vector2 = targets[0].global_position if not targets.is_empty() and Reach.skill(skill).has("around") else hero.global_position
 	if skill.has("ward"):
 		ward_whole = Skills.ward_power(state, GameState.pack, skill)
 		ward = ward_whole
@@ -57,9 +60,18 @@ func begin(skill: Dictionary, targets: Array) -> void:
 		_mends.append({"key": key, "left": times, "times": times, "next": 0.0, "amount": maxi(1, roundi(float(Skills.heal_power(state, GameState.pack, skill)) / times))})
 	if skill.has("field"):
 		fields = fields.filter(func(one: Dictionary) -> bool: return one["skill"].get("key", "") != key)
-		var centre: Vector2 = targets[0].global_position if not targets.is_empty() and Reach.skill(skill).has("around") else hero.global_position
 		# Its first strike was the cast's.
 		fields.append({"skill": skill, "left": roundi(float(skill["field"]["seconds"]) / EVERY) - 1, "next": EVERY, "at": centre, "map": hero.world.map.id})
+	if share_left(key) > 0.0:
+		if is_instance_valid(_seen.get(key)):
+			(_seen[key] as Node).queue_free()
+		_seen[key] = SkillStay.begin(skill, hero, centre, Reach.px(_ground(skill)) if skill.has("field") else 0.0)
+
+
+## The ground a field strikes, as Reach reads it.
+static func _ground(skill: Dictionary) -> Dictionary:
+	var reach := Reach.skill(skill)
+	return {"cells": reach.get("around", reach["cells"])}
 
 
 func _lend(key: String, boon: Dictionary) -> void:
@@ -136,9 +148,8 @@ func _strike(field: Dictionary) -> void:
 	if field["map"] != hero.world.map.id and not field["skill"]["field"].get("follows", false):
 		return
 	var skill: Dictionary = field["skill"]
-	var reach := Reach.skill(skill)
 	var centre: Vector2 = hero.global_position if skill["field"].get("follows", false) else field["at"]
-	var ground := {"cells": reach.get("around", reach["cells"])}
+	var ground := _ground(skill)
 	var foes := hero.swing.living_foes()
 	var spots := PlayerSwing.spots_of(foes)
 	var radii := PlayerSwing.radii_of(foes)

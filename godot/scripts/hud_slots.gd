@@ -21,6 +21,7 @@ const FACE := Rect2(8, 8, 46, 44)
 const CAP_RISE := 10
 ## An empty pocket: in the shade, there and no more.
 const HOLLOW := Color(0.74, 0.66, 0.62)
+const LASTS_HIGH := 4.0
 ## A price the hero can't pay.
 const TOO_DEAR := UiStyle.LAMP
 ## A slot whose key did nothing (refuse): lit red, back in this long.
@@ -142,6 +143,13 @@ func _slot(press: Callable, paper: String) -> Dictionary:
 	veil.size = Vector2(FACE.size.x, 0)
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot.add_child(veil)
+	# What it left still running (PlayerLasting), along its foot.
+	var lasts := ColorRect.new()
+	lasts.color = UiStyle.GOLD
+	lasts.position = Vector2(FACE.position.x, FACE.end.y - LASTS_HIGH)
+	lasts.size = Vector2(0, LASTS_HIGH)
+	lasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(lasts)
 	# Over the flask, the pocket it stands in; over the stamp, the postmark.
 	var over := HudArt.piece("pocket" if pocketed else "postmark")
 	slot.add_child(over)
@@ -156,7 +164,7 @@ func _slot(press: Callable, paper: String) -> Dictionary:
 		else HudArt.figure(Rect2(10, 47, 41, 20), HudDock.PRINT, Color.TRANSPARENT, HORIZONTAL_ALIGNMENT_RIGHT)
 	slot.add_child(cost)
 	add_child(slot)
-	return {"slot": slot, "under": under, "mark": mark, "art": art, "veil": veil, "over": over, "key": key, "cost": cost}
+	return {"slot": slot, "under": under, "mark": mark, "art": art, "veil": veil, "lasts": lasts, "over": over, "key": key, "cost": cost}
 
 
 ## A slot's key on its tag, centred over the slot: the number row's digit,
@@ -323,6 +331,8 @@ func _sweep(skills: Array) -> void:
 		var veil: ColorRect = slots[index]["veil"]
 		var has: bool = index < skills.size() and not (skills[index] as Dictionary).is_empty()
 		veil.size.y = high if has else 0.0
+		var lasts: ColorRect = slots[index]["lasts"]
+		lasts.size.x = ceilf(FACE.size.x * dock.world.player.lasting.share_left(skills[index]["key"]) / 2.0) * 2.0 if has else 0.0
 
 
 ## The veil over a `full`-pixel icon `since` seconds into a `turn`: as tall

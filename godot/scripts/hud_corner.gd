@@ -167,6 +167,7 @@ func update_corner(delta: float, struck: bool) -> void:
 	_look(delta)
 	_stand_aside(delta)
 	(bars["hp"]["tube"] as HudArt.Tube).hold(health_holds())
+	(bars["hp"]["tube"] as HudArt.Tube).show_guard(float(dock.world.player.lasting.ward) / int(GameState.hero.stats["maxHp"]) if dock.world.player != null else 0.0)
 	_heavy_tag.visible = dock.world.player != null and dock.world.player.moves.overloaded
 
 
