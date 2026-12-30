@@ -332,8 +332,8 @@ func test_from_afar_it_keeps_off_its_foe_and_out_of_the_heros_way() -> void:
 			for tick in 180:
 				pet._physics_process(TICK)
 			var said := "at %d, its foe %s off the hero" % [age, off]
-			assert_true(pet._well_placed(pet.global_position, foe.global_position), said)
-			assert_between(pet.global_position.distance_to(foe.global_position) - pet.half / 2.0, Pet.STANDS.x, Pet.STANDS.y, said)
+			assert_true(pet._well_placed(pet.global_position, foe), said)
+			assert_between(pet.global_position.distance_to(foe.global_position) - pet._girth(foe), Pet.STANDS.x, Pet.STANDS.y, said)
 			assert_eq(pet.facing, "right" if foe.global_position.x > pet.global_position.x else "left", said)
 			foe.remove_from_group("mobs")
 
@@ -380,7 +380,7 @@ func test_its_great_fire_is_for_three_about_the_hero_and_once_a_fight() -> void:
 	var both := _dragonet(4)
 	var pet: Pet = both[0]
 	var second := _foe(Vector2(-20, 0))
-	pet.global_position = both[1].global_position + Vector2(48 + pet.half / 2.0, 0)
+	pet.global_position = both[1].global_position + Vector2(48 + pet._girth(both[1]), 0)
 	pet._keep_off(both[1], TICK)
 	assert_false(pet._heavy, "two of them")
 	var third := _foe(Vector2(0, 30))

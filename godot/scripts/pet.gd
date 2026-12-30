@@ -48,8 +48,8 @@ const LUNGE := 5.0
 const BITES := 2.0
 ## A pounce's dash.
 const DASH := 260.0
-## From afar: how near its foe and how far off it is well placed, past half its
-## own shoulders, and which ways round it (degrees, 0 to its right) it looks for
+## From afar: how near its foe's side and how far off it is well placed, past
+## half its own shoulders, and which ways round it (degrees, 0 to its right) it looks for
 ## a place: a beast is only drawn from its sides, so never over it nor under it.
 ## How fast what it breathes flies, how wide it strikes, and how much of its
 ## head is jaws.
@@ -563,10 +563,10 @@ func _fight(foe: Enemy, delta: float) -> void:
 	if pounces() and not (ready and _follows):
 		_follow(delta)
 		return
+	if _bark():
+		return
 	if afar():
 		_keep_off(foe, delta)
-		return
-	if _bark():
 		return
 	var at := foe.global_position
 	var reach := reach_of(foe)
@@ -710,11 +710,11 @@ func _bark() -> bool:
 func _keep_off(foe: Enemy, delta: float) -> void:
 	var at := foe.global_position
 	var ready := GameClock.played() >= _next_blow
-	var well := _well_placed(global_position, at)
+	var well := _well_placed(global_position, foe)
 	# All the way there, but for a blow it has the breath for on the road.
 	_going = not well or (_going and not ready)
 	if _going:
-		var post := _post(at)
+		var post := _post(foe)
 		if global_position.distance_to(post) > 0.5:
 			_walk_to(post, HURRY, delta)
 			return
@@ -726,25 +726,31 @@ func _keep_off(foe: Enemy, delta: float) -> void:
 		_raise(foe, not _spent and _knows("great_fire") and _round_hero().size() >= GREAT_FIRE)
 
 
-## Whether it sees a foe at `at` from `spot`, at its side, neither too near nor
-## too far, and never between it and the hero.
-func _well_placed(spot: Vector2, at: Vector2) -> bool:
+## Whether it sees `foe` from `spot`, at its side, neither too near nor too far,
+## and never between it and the hero.
+func _well_placed(spot: Vector2, foe: Enemy) -> bool:
+	var at := foe.global_position
 	var gap := (spot - at).abs()
-	var off := gap.length() - half / 2.0
+	var off := gap.length() - _girth(foe)
 	var way := Geometry2D.get_closest_point_to_segment(spot, world.player.global_position, at)
 	return gap.x >= gap.y and off >= STANDS.x and off <= STANDS.y and spot.distance_to(way) > maxf(half, TOES) \
 			and not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, at, spot)
 
 
+## Half of `foe`, and of its own half.
+func _girth(foe: Enemy) -> float:
+	return (Enemy.body_of(foe.fighter).x + half) / 2.0
+
+
 ## The nearest such spot, or its own place by the hero where there is none.
-func _post(at: Vector2) -> Vector2:
-	var off := (STANDS.x + STANDS.y + half) / 2.0
+func _post(foe: Enemy) -> Vector2:
+	var off := (STANDS.x + STANDS.y) / 2.0 + _girth(foe)
 	var best := _place(world.player.global_position)
 	var least := INF
 	for side in SIDES:
-		var spot := at + Vector2.from_angle(deg_to_rad(side)) * off
+		var spot := foe.global_position + Vector2.from_angle(deg_to_rad(side)) * off
 		var cost := global_position.distance_to(spot)
-		if cost < least and _well_placed(spot, at):
+		if cost < least and _well_placed(spot, foe):
 			least = cost
 			best = spot
 	return best
