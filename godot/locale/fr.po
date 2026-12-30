@@ -6137,6 +6137,10 @@ msgid "Mind the Hens"
 msgstr "Gare aux poules"
 
 #: assets/data/changelog.json
+msgid "Mira sews the crown a mantle, in the cut you choose, and you wear it everywhere"
+msgstr "Mira coud un manteau à la couronne, dans la coupe que vous choisissez, et vous le portez partout"
+
+#: assets/data/changelog.json
 msgid "Mirror Mirror"
 msgstr "Miroir, mon beau miroir"
 
@@ -6779,6 +6783,10 @@ msgstr "L'Appelle-Marée vaincu, Bram quitte son mur et vous accompagne jusqu'à
 #: assets/data/changelog.json
 msgid "Once the story is over, the last night of every Reach year is Lantern Night: the town keeps a festival, the lamps wait in the dark, and Fafnyr crosses the stars to light every one of them (Esc skips it; with Reduce motion they all light at once)"
 msgstr "Une fois l'histoire finie, la dernière nuit de chaque année de la Marche est la Nuit des Lanternes : le village fait la fête, les lampes attendent dans le noir, et Fafnyr traverse les étoiles pour les allumer une à une (Échap pour passer ; avec « Réduire les animations », elles s'allument toutes d'un coup)"
+
+#: assets/data/changelog.json
+msgid "Once you wear the crown, the Next line always says what waits for you: a camp, a word given, a morning on the square"
+msgstr "Une fois la couronne posée, la ligne du haut dit toujours ce qui vous attend : un camp, une parole donnée, un matin sur la place"
 
 #: assets/data/changelog.json
 msgid "Once you wear the crown, your mornings are taken: somebody waits on the red carpet with a quarrel to settle. Sit on the throne, press E, listen, and decide"
@@ -7917,6 +7925,10 @@ msgid "Softer Ground"
 msgstr "Terrain adouci"
 
 #: assets/data/changelog.json
+msgid "Soldiers walk the roads you freed, people from the places that joined come by, and they keep two stalls on market day"
+msgstr "Des soldats parcourent les routes libérées, on y croise des gens des villages qui vous ont rejoint, et ils tiennent deux étals les jours de marché"
+
+#: assets/data/changelog.json
 msgid "Some day camps sleep by their lit torch at night, a Z drifting up: walk right up to one or strike it and the whole pack wakes"
 msgstr "Certains camps de jour dorment la nuit près de leur torche allumée, un Z flottant au-dessus : approchez tout près ou frappez, et toute la meute se réveille"
 
@@ -7939,6 +7951,10 @@ msgstr "Les bottes de quelqu'un"
 #: assets/data/changelog.json
 msgid "Something cooks over each fire: fish at the pirates', a haunch at the orcs'. As for the goblins' pot, better not to ask."
 msgstr "Quelque chose cuit sur chaque feu : du poisson chez les pirates, un gigot chez les orcs. Pour la marmite des gobelins, mieux vaut ne pas demander."
+
+#: assets/data/changelog.json
+msgid "Something to stop for where there was nothing: an old pump, a gate in the snow, a tree full of lanterns, a burnt mill, a spring, and underground too"
+msgstr "De quoi s'arrêter là où il n'y avait rien : une vieille pompe, une porte dans la neige, un arbre plein de lanternes, un moulin brûlé, une source, et sous terre aussi"
 
 #: assets/data/changelog.json
 msgid "Something wrong? \"Report a problem\", in the pause menu, copies a note to send to whoever gave you the game"
@@ -8941,6 +8957,10 @@ msgid "The Realm"
 msgstr "Le royaume"
 
 #: assets/data/changelog.json
+msgid "The Reign"
+msgstr "Le règne"
+
+#: assets/data/changelog.json
 msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
 msgstr "Le Lancer d'anneaux compte les anneaux sur le piquet sur les trois lancers de la manche, jamais « 0 sur 0 »"
 
@@ -9093,6 +9113,10 @@ msgid "The big wooden bar is gone: health, energy, skills and gold are small dar
 msgstr "La grande barre en bois a disparu : santé, énergie, compétences et or tiennent en petites pièces sombres dans les coins, et les compétences s'effacent quand tout est calme (« Interface toujours affichée », dans les Options, les garde)"
 
 #: assets/data/changelog.json
+msgid "The book's pages open two to three times faster in a browser"
+msgstr "Les pages du livre s'ouvrent deux à trois fois plus vite dans un navigateur"
+
+#: assets/data/changelog.json
 msgid "The breeze is back in 3D: grass, flowers, forest and marsh sway, water shimmers - the same two-frame breath as the classic renderer"
 msgstr "La brise revient en 3D : herbe, fleurs, forêt et marais ondulent, l'eau miroite - le même souffle en deux images que le rendu classique"
 
@@ -9167,6 +9191,10 @@ msgstr "Les commandes passent dans une légende sur le côté - toutes les touc
 #: assets/data/changelog.json
 msgid "The corner buttons speak pixel now: a proper gold speaker and gear instead of emoji"
 msgstr "Les boutons du coin parlent pixel désormais : un vrai haut-parleur et un vrai engrenage dorés au lieu d'emoji"
+
+#: assets/data/changelog.json
+msgid "The council table lies under three ribbons, with a painting of its own where each of your guard leaves something"
+msgstr "La table du conseil se range sous trois rubans, avec un tableau à elle où chacun de vos gardes laisse quelque chose"
 
 #: assets/data/changelog.json
 msgid "The courier's book keeps the Mirefen's and the Deepwood's pages after Iva and Loras move to town"
@@ -9255,6 +9283,10 @@ msgstr "La première course hors du village convient à un nouveau héros : le
 #: assets/data/changelog.json
 msgid "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky"
 msgstr "La première heure et les deux grottes, celle de la mer et celle de la glace, ont été jouées de bout en bout, et ce qui gênait a disparu : les gelées de Sela viennent d'abord, aucune mission n'attend un roseau que vous avez vendu, une sortie demande avant de vous emmener, et chaque flaque garde un morceau de ciel"
+
+#: assets/data/changelog.json
+msgid "The first hour trips you less: the arrow stands over the well, E reaches whoever is corner to corner, and the first errands are said in fewer words"
+msgstr "La première heure est plus simple : la flèche se pose sur le puits, E atteint aussi quelqu'un en diagonale, et les premières courses se disent en moins de mots"
 
 #: assets/data/changelog.json
 msgid "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out"
@@ -9347,6 +9379,10 @@ msgstr "Le gain d'or se cumule à mesure que les pièces arrivent, et des étinc
 #: assets/data/changelog.json
 msgid "The gold in the deepest vault is the colour of gold again. It had been looking rather like lemon"
 msgstr "L'or du caveau le plus profond a retrouvé la couleur de l'or. Il tirait un peu sur le citron"
+
+#: assets/data/changelog.json
+msgid "The great camps come at you in three waves, and your soldiers draw the foes off you"
+msgstr "Les grands camps se prennent en trois vagues, et vos soldats attirent les ennemis loin de vous"
 
 #: assets/data/changelog.json
 msgid "The great fights are fairer and livelier: what is about to strike shows even under a great foe, and standing against it is no longer a shelter. The Hollow King walks the whole of his hall"
@@ -9563,6 +9599,10 @@ msgstr "L'écran de la carte se lit nettement : sa légende se place sous la c
 #: assets/data/changelog.json
 msgid "The map shows the world as it stands: every map you've found is a page, turned with left and right, its roads out and regions named, and the village drawn small inside its walls"
 msgstr "La carte montre le monde tel qu'il est : chaque carte trouvée est une page que l'on tourne avec gauche et droite, ses routes et ses régions nommées, et le village dessiné en petit dans ses murs"
+
+#: assets/data/changelog.json
+msgid "The map shows your camps, your safe roads and your flag, and the journal keeps a page of the reign"
+msgstr "La carte montre vos camps, vos routes sûres et votre drapeau, et le journal garde une page du règne"
 
 #: assets/data/changelog.json
 msgid "The mark of fire or poison over your head shows in the dark"

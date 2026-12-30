@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "0.520.0",
+      "date": "2026-12-30",
+      "codename": "The Reign",
+      "notes": [
+        "Mira sews the crown a mantle, in the cut you choose, and you wear it everywhere",
+        "The council table lies under three ribbons, with a painting of its own where each of your guard leaves something",
+        "Soldiers walk the roads you freed, people from the places that joined come by, and they keep two stalls on market day",
+        "The great camps come at you in three waves, and your soldiers draw the foes off you",
+        "Once you wear the crown, the Next line always says what waits for you: a camp, a word given, a morning on the square",
+        "The map shows your camps, your safe roads and your flag, and the journal keeps a page of the reign",
+        "Something to stop for where there was nothing: an old pump, a gate in the snow, a tree full of lanterns, a burnt mill, a spring, and underground too",
+        "The first hour trips you less: the arrow stands over the well, E reaches whoever is corner to corner, and the first errands are said in fewer words",
+        "The book's pages open two to three times faster in a browser"
+      ]
+    },
+    {
       "version": "0.519.0",
       "date": "2026-12-30",
       "codename": "The Realm",

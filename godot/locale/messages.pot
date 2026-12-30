@@ -6137,6 +6137,10 @@ msgid "Mind the Hens"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Mira sews the crown a mantle, in the cut you choose, and you wear it everywhere"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Mirror Mirror"
 msgstr ""
 
@@ -6778,6 +6782,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Once the story is over, the last night of every Reach year is Lantern Night: the town keeps a festival, the lamps wait in the dark, and Fafnyr crosses the stars to light every one of them (Esc skips it; with Reduce motion they all light at once)"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Once you wear the crown, the Next line always says what waits for you: a camp, a word given, a morning on the square"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7917,6 +7925,10 @@ msgid "Softer Ground"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Soldiers walk the roads you freed, people from the places that joined come by, and they keep two stalls on market day"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Some day camps sleep by their lit torch at night, a Z drifting up: walk right up to one or strike it and the whole pack wakes"
 msgstr ""
 
@@ -7938,6 +7950,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Something cooks over each fire: fish at the pirates', a haunch at the orcs'. As for the goblins' pot, better not to ask."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Something to stop for where there was nothing: an old pump, a gate in the snow, a tree full of lanterns, a burnt mill, a spring, and underground too"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8941,6 +8957,10 @@ msgid "The Realm"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Reign"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
 msgstr ""
 
@@ -9093,6 +9113,10 @@ msgid "The big wooden bar is gone: health, energy, skills and gold are small dar
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The book's pages open two to three times faster in a browser"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The breeze is back in 3D: grass, flowers, forest and marsh sway, water shimmers - the same two-frame breath as the classic renderer"
 msgstr ""
 
@@ -9166,6 +9190,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The corner buttons speak pixel now: a proper gold speaker and gear instead of emoji"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The council table lies under three ribbons, with a painting of its own where each of your guard leaves something"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9254,6 +9282,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first hour trips you less: the arrow stands over the well, E reaches whoever is corner to corner, and the first errands are said in fewer words"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9346,6 +9378,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The gold in the deepest vault is the colour of gold again. It had been looking rather like lemon"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The great camps come at you in three waves, and your soldiers draw the foes off you"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9562,6 +9598,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The map shows the world as it stands: every map you've found is a page, turned with left and right, its roads out and regions named, and the village drawn small inside its walls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The map shows your camps, your safe roads and your flag, and the journal keeps a page of the reign"
 msgstr ""
 
 #: assets/data/changelog.json
