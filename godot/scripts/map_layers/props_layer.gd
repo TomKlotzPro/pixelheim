@@ -80,7 +80,7 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 		var still := stand_thing(root, art, Vector2(HamletArt.cells_wide(art) * TILE / 2.0, sort_y - rise) - Vector2(0, sort_y))
 		if kind == "fountain":
 			_light_fountain(view, root, still, prop["cell"])
-		elif WorldArt.about("things", art).has("flame"):
+		elif WorldArt.about(HamletArt.family(art), art).has("flame"):
 			burn(view, root, still, art)
 		# A run of fence's posts would lay a dark band, so it casts none.
 		if kind != "fence":
@@ -127,29 +127,29 @@ static func stand_thing(root: Node2D, art: String, at: Vector2) -> Node2D:
 		rows.position = at - Vector2(HamletArt.size(art).x / 2.0, HamletArt.size(art).y)
 		root.add_child(rows)
 		return rows
-	var said := WorldArt.about("things", art)
+	var said := WorldArt.about(HamletArt.family(art), art)
 	var still: Node2D
 	if int(said["frames"]) > 1:
 		var moving := AnimatedSprite2D.new()
-		moving.sprite_frames = WorldArt.frames("things", art, THING_FPS)
+		moving.sprite_frames = WorldArt.frames(HamletArt.family(art), art, THING_FPS)
 		moving.centered = false
-		moving.offset = -WorldArt.foot("things", art)
+		moving.offset = -WorldArt.foot(HamletArt.family(art), art)
 		# Each on its own beat; still with Reduce motion.
 		moving.frame = absi(hash(root.position)) % int(said["frames"])
 		if not GameState.settings.reduce_motion:
 			moving.play()
 		still = moving
 	else:
-		still = WorldArt.sprite("things", art)
+		still = WorldArt.sprite(HamletArt.family(art), art)
 		# A stall is sheeted over when nobody keeps it (Crowd.sheet).
-		if WorldArt.has("things", art + "_shut"):
+		if WorldArt.has(HamletArt.family(art), art + "_shut"):
 			still.set_meta(Crowd.STALLS, art)
 			still.add_to_group(Crowd.STALLS)
 	still.position = at
 	root.add_child(still)
 	if said.has("sway"):
 		sway_thing(still, art)
-	elif WorldArt.size("things", art).y > SEEN_OVER:
+	elif WorldArt.size(HamletArt.family(art), art).y > SEEN_OVER:
 		still.material = see_through_material()
 	return still
 

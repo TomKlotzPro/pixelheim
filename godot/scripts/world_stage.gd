@@ -451,7 +451,7 @@ func play_reveals() -> void:
 			"project":
 				stops.append({
 					"at": MapView.center(Town.project_center(key)) + BUILDING_FRAMING,
-					"line": Text.t("%s: built.") % Town.project(key)["name"],
+					"line": Text.t("%s: built.") % Town.built(key)["name"],
 					"detail": "\n".join(Town.brings(key)), "project": key,
 				})
 			"house":

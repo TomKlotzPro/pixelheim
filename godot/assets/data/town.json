@@ -1159,7 +1159,7 @@
     }
   },
   "works": {
-    "about": "PIX-254: works out on the Reach's roads, on the board beside the age's projects once the story offers them (`needs`, a main quest step, with `line` said until then), and not part of any age: built, they open their `gate` (Gates), and while that gate stands open anyway (a hero already past it) they aren't offered. The river bridge burned on the Night of Ash; Old Wenna sends Brin's best rope with her answer. A waystation (PIX-322) names its post `route` instead (post.json's routes): offered once that route has carried enough post (`line` said until then), built it stands halfway along the route, its ember lamp lit. PIX-324: a work may come `after` another is built (the Mirefen Pass's lamp, once the Saltmere waystation stands); a lamp's work stands its lamp where post.json's routes put it (`lamp`), of its kind. The post house (PIX-325) asks `stations` waystations built first; built, it stands on the square behind the post box, and the box holds post.json's `house.bag` pieces a morning. PIX-642: the townsfolk's small wishes, three an age once the town stands at it (`wish`, the age), each somebody's (`owner`, npcs.json's id) and gold alone; funded, it is built overnight and its piece (Yards.WISHES) stands from the next morning, the day it was funded kept in the town's `wishes`. Its `said` is its name mid-sentence, for the village's talk once it stands.",
+    "about": "PIX-254: works out on the Reach's roads, on the board beside the age's projects once the story offers them (`needs`, a main quest step, with `line` said until then), and not part of any age: built, they open their `gate` (Gates), and while that gate stands open anyway (a hero already past it) they aren't offered. The river bridge burned on the Night of Ash; Old Wenna sends Brin's best rope with her answer. A waystation (PIX-322) names its post `route` instead (post.json's routes): offered once that route has carried enough post (`line` said until then), built it stands halfway along the route, its ember lamp lit. PIX-324: a work may come `after` another is built (the Mirefen Pass's lamp, once the Saltmere waystation stands); a lamp's work stands its lamp where post.json's routes put it (`lamp`), of its kind. The post house (PIX-325) asks `stations` waystations built first; built, it stands on the square behind the post box, and the box holds post.json's `house.bag` pieces a morning. PIX-642: the townsfolk's small wishes, three an age once the town stands at it (`wish`, the age), each somebody's (`owner`, npcs.json's id) and gold alone; funded, it is built overnight and its piece (Yards.WISHES) stands from the next morning, the day it was funded kept in the town's `wishes`. Its `said` is its name mid-sentence, for the village's talk once it stands. A work with a `house` raises one on the village's ground (Hortense's shop), `seen` a scene that must have been: it isn't spoken of before.",
     "list": [
       {
         "id": "river_bridge",
@@ -1224,6 +1224,22 @@
         "cost": {"gold": 400, "items": {"marsh_reed": 3, "wolf_pelt": 2}},
         "line": "The Post wants a waystation on its roads first",
         "built": "The post house stands on the square. Wren's riders bring five pieces in each dawn, and Pip is in charge of the doves. The doves have not been told."
+      },
+      {
+        "id": "pet_shop",
+        "seen": "hortense_met",
+        "name": "Give Hortense a roof",
+        "blurb": "A low house on the south street, with straw, a wide window and a yard. Hortense sells small animals. She will tell you which ones bite before you ask.",
+        "cost": {"gold": 100, "items": {"forest_herb": 3}},
+        "line": "Nobody has asked for it yet",
+        "built": "Hortense has a roof, and so has everything she sells. Two of them were asleep in the window before the paint was dry.",
+        "house": {
+          "rect": [21, 29, 25, 32],
+          "roof": "roof_thatch",
+          "door": [22, 32],
+          "yard": [21, 28, 29, 32],
+          "about": "PETS: Hortense's shop, where the grove was, on the south street: its yard is the grass east of it (Yards.PETS_YARD)"
+        }
       },
       {
         "id": "wish_bram_fence",

@@ -69,6 +69,8 @@ const FARM := Vector2i(76, 9)
 const LAWN := Vector2i(57, 25)
 const WEST := Vector2i(6, 18)
 const STEAD := Vector2i(76, 36)
+## Hortense's shop, a work of the board's (town.json's `pet_shop`).
+const PETS := Vector2i(22, 32)
 
 ## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
 ## things, `grows` one of what grows), with the age it comes at. Each door
@@ -116,7 +118,7 @@ const PIECES := [
 	{"art": "kitchen_garden_1", "cell": Vector2i(8, 28), "flat": true, "by": THATCH, "age": 3},
 	{"art": "kitchen_garden_3", "cell": Vector2i(15, 28), "flat": true, "by": MOSS, "age": 3},
 	{"art": "kitchen_garden_1", "cell": Vector2i(16, 28), "flat": true, "by": MOSS, "age": 3},
-	{"art": "woodpile", "cell": Vector2i(20, 30), "by": MOSS, "age": 3},
+	{"art": "woodpile", "cell": Vector2i(12, 31), "by": MOSS, "age": 3},
 	{"art": "basket", "cell": Vector2i(36, 7), "by": ODO, "age": 3},
 	{"art": "cart", "cell": Vector2i(64, 16), "by": FORGE, "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
@@ -267,6 +269,23 @@ const WORKS := [
 	{"art": "archery_butt", "cell": Vector2i(65, 32), "work": Royal.YARD},
 	{"art": "standard_crown", "cell": Vector2i(64, 30), "work": Royal.YARD},
 ]
+## Hortense's yard, on the shop's right: its gate is open by the wall, and
+## the old grove's chest is still where it was.
+const PETS_YARD := [
+	{"art": "fence_2", "cell": Vector2i(26, 28), "by": PETS, "age": 0},
+	{"art": "fence_10", "cell": Vector2i(27, 28), "by": PETS, "age": 0},
+	{"art": "fence_10", "cell": Vector2i(28, 28), "by": PETS, "age": 0},
+	{"art": "fence_12", "cell": Vector2i(29, 28), "by": PETS, "age": 0},
+	{"art": "fence_5", "cell": Vector2i(29, 29), "by": PETS, "age": 0},
+	{"art": "fence_5", "cell": Vector2i(29, 30), "by": PETS, "age": 0},
+	{"art": "fence_5", "cell": Vector2i(29, 31), "by": PETS, "age": 0},
+	{"art": "fence_9", "cell": Vector2i(29, 32), "by": PETS, "age": 0},
+	{"art": "fence_10", "cell": Vector2i(28, 32), "by": PETS, "age": 0},
+	{"art": "fence_2", "cell": Vector2i(27, 32), "by": PETS, "age": 0},
+	{"art": "trough", "cell": Vector2i(27, 29), "by": PETS, "age": 0},
+	{"art": "pet_perch", "cell": Vector2i(28, 31), "by": PETS, "age": 0},
+	{"art": "pet_basket", "cell": Vector2i(27, 31), "by": PETS, "age": 0},
+]
 ## The Royal Gardens (Royal.GARDENS), on the lawn between the square and the
 ## kitchen garden, where the sheep were (FarmAnimals sends them to the river):
 ## a hedge all round with its way in from the lane, a rose bed down each side,
@@ -312,7 +331,7 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## among them, are laid last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
+	for entry: Dictionary in PIECES + PETS_YARD + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))
