@@ -193,11 +193,11 @@ static func infliction(given: Variant, passives: Dictionary) -> Variant:
 	return given.merged({"power": roundi(int(given["power"]) * (1.0 + float(passives["ailPower"])))}, true)
 
 
-## How much harder this hero strikes a foe ailing so.
+## How much harder this hero strikes a foe ailing so (no skill counts bleeding).
 static func against(ailing: Array[String], passives: Dictionary) -> float:
 	var harder := 1.0
 	for kind in ailing:
-		harder += float(passives["against" + kind.capitalize()])
+		harder += float(passives.get("against" + kind.capitalize(), 0.0))
 	return harder
 
 
