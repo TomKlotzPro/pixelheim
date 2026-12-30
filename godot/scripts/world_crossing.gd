@@ -305,17 +305,24 @@ func hushed_build(must := false) -> bool:
 	return clear
 
 
-## A night's sleep: the screen goes dark, `then` lets the night pass (the
-## clock runs on to the morning), and the world wakes to it - its folk where
-## the morning puts them - fading in. With no fades (reduced motion, a
-## harness run) it simply happens.
-func sleep_through(then: Callable) -> void:
+## A night's sleep in the bed on `cell`, seen from the lights going out to the
+## morning (SleepScene). `night` lets it pass in the game and gives the line it
+## is told by; `dream` tells what comes in it. Where it can't be seen the screen
+## goes dark and fades in again; with no fades (reduced motion, a harness run)
+## it simply happens.
+func sleep_through(night: Callable, cell: Vector2i, dream := Callable()) -> void:
 	# What was said before the night is yesterday's (« Quest accepted », set
 	# back to wait by the tent's question, stood on the plate again on
 	# waking, ahead of the night's own line).
 	world.messages.clear()
+	if passing:
+		return
+	if (_fades() or HarnessFlags.given().has("--sleep-at")) and SleepScene.of(world, cell, night, dream) != null:
+		return
 	_through_dark(func() -> void:
-		then.call()
+		world.messages.flash(night.call())
+		if dream.is_valid():
+			dream.call()
 		world.folk.keep_hours(true)
 		fade_in()
 	)

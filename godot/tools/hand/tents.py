@@ -993,7 +993,7 @@ KETTLE = ["...kk....", "..k..k...", "..k..k...", "...cc....", ".aabbbc.d", "abbb
 TANKARD = [".wWwWw..", "wWWWWWw.", "oGYGgoo.", "oGYGgo.o", "oGYGgo.o", "oGYGgoo.", "oGGggo..", ".oooo..."]  # as the inn's own board has it (signs.py)
 
 
-def sela():
+def sela(shut=False):
     """The inn's, while there is no inn: its curtains hung over two of its burnt beams, its sign, its kettle on, a bed made.
     She stands at its east side and Hilda two steps behind her: nothing of it passes its own cells there but a rope, nor to the west,
     where the hero wakes."""
@@ -1014,6 +1014,12 @@ def sela():
         s.dots(thread(at(13, 59.6), at(16.4, 58.6)), C('gilt', 3), C('gilt', 2))
         s.dots(thread(at(13.6, 60.6), at(13.8, 63.4)), C('gilt', 2), C('gilt', 1))
         walls |= half
+    if shut:                                                   # somebody sleeps in it: both let fall over the way in, one lapped on the other
+        for k in (1, -1):
+            at = lambda x, y, *corner: (44 + k * x, y, *corner)
+            half = area(at(-1.4, 30, 1), at(5, 42), at(12, 56), at(13.6, 74.8, 1), at(-2, 74.8, 1))
+            s.sheet(half, 'woad', (.16 * k, 0), [Fold([at(2, 42), at(2.6, 74)], (1, 1.5), .7), Fold([at(6, 50), at(8.4, 74)], (1, 1.7), .7)], base=0, steps=(.06, .42, .76, .96), wear=(.01, 5, 14), lit='pale', seed=11 + k)
+            walls |= half
     s.wet(walls, [(27, 71.4), (36, 72.4), (52, 72), (61, 71)])
     s.solid(area((43, 11, 1), (44, 12.6, 1), (45, 10.2, 1), (45, 21, 1), (43, 21, 1)), 'char', 2, 1)
     roof = np.zeros((H, W), bool)
@@ -1043,7 +1049,8 @@ def sela():
         n.line(50, 47, 50, 58, C('blackiron', 3))              # hung from the ridge on its own chain
         n.map(46, 58, KETTLE, {'k': C('blackiron', 2), 'a': C('blackiron', 4), 'b': C('blackiron', 3), 'c': C('blackiron', 1), 'd': C('blackiron', 4)})
         n.map(46, 69, FIRE, BURNS)
-    s.front(hearth)
+    if not shut:
+        s.front(hearth)
     s.smoke, s.wide, s.flaps = (50, 57), 40, [[46, 10, 10, 7], [28, 60, 7, 14]]
     return s
 
@@ -1060,6 +1067,11 @@ def piece(draw):
     lamp = [int(v) for v in s.room[0]]
     cel, facts = done(s.c, M, flaps=s.flaps, lamp=lamp, smoke=s.smoke, door=s.door)
     return cel, dict(facts, wide=s.wide, tall=facts['foot'][1] - 1)
+
+
+def sela_shut():
+    """Hers with its way in let fall, stood over the open one while the hero sleeps in it (SleepScene): no door, so no tent of its own (TentArt.about)."""
+    return done(sela(True).c, M)
 
 
 def camp_fire():
@@ -1190,7 +1202,7 @@ def cook_kettle():
 
 
 def pieces():
-    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {'crown_' + cloth: piece(lambda: crown(cloth)) for cloth in DYES} | {draw.__name__: draw() for draw in (camp_fire, bedroll, camp_log, cook_fish, cook_kettle, cook_pot, cook_spit)}
+    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {'crown_' + cloth: piece(lambda: crown(cloth)) for cloth in DYES} | {draw.__name__: draw() for draw in (sela_shut, camp_fire, bedroll, camp_log, cook_fish, cook_kettle, cook_pot, cook_spit)}
 
 
 if __name__ == '__main__':
