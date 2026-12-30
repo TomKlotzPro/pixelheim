@@ -5177,6 +5177,10 @@ msgid "Full Orchestra"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Fur, Feathers and Horns"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "GATHERING TEACHES FORAGING: every patch you pick trains it, and a better forager often picks two"
 msgstr ""
 
@@ -6522,6 +6526,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "None fights like another: one lowers its head and charges, one comes from behind, one falls on them without a sound, one stands in front of you, one hunts at your side. Five tricks each, learnt by growing up"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7909,6 +7917,10 @@ msgid "Six errands that only repeated another are gone, and six more are worth t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Six more little ones at Hortense's: a chick and a kid for the Village, a fox cub and an owlet for the Town, a bear cub and a lion cub for the City. Each comes in three coats and grows up through five ages"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Six new places to wear something: helmet, gloves, boots, collar, and TWO rings"
 msgstr ""
 
@@ -9289,11 +9301,19 @@ msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The castle has a room for them, behind the door in the west wall of the hall: a place of its own for each, by the fire, on a perch or on the best rug. E asks one along; the others rest and go on learning"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The castle is for the boss of Pixelheim. Inside: a great hall between its pillars, stained glass that lays its colours on the floor, and a throne you can sit on"
 msgstr ""
 
 #: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The chick is a hen, surely. Hortense is almost certain"
 msgstr ""
 
 #: assets/data/changelog.json

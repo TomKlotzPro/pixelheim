@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.527.0",
+      "date": "2026-12-30",
+      "codename": "Fur, Feathers and Horns",
+      "notes": [
+        "Six more little ones at Hortense's: a chick and a kid for the Village, a fox cub and an owlet for the Town, a bear cub and a lion cub for the City. Each comes in three coats and grows up through five ages",
+        "None fights like another: one lowers its head and charges, one comes from behind, one falls on them without a sound, one stands in front of you, one hunts at your side. Five tricks each, learnt by growing up",
+        "The castle has a room for them, behind the door in the west wall of the hall: a place of its own for each, by the fire, on a perch or on the best rug. E asks one along; the others rest and go on learning",
+        "The chick is a hen, surely. Hortense is almost certain"
+      ]
+    },
+    {
       "version": "0.526.0",
       "date": "2026-12-30",
       "codename": "Everything in Its Place",

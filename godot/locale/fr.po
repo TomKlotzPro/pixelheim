@@ -5177,6 +5177,10 @@ msgid "Full Orchestra"
 msgstr "Grand orchestre"
 
 #: assets/data/changelog.json
+msgid "Fur, Feathers and Horns"
+msgstr "Poils, plumes et cornes"
+
+#: assets/data/changelog.json
 msgid "GATHERING TEACHES FORAGING: every patch you pick trains it, and a better forager often picks two"
 msgstr "LA RÉCOLTE ENSEIGNE LA CUEILLETTE : chaque point de récolte cueilli l'entraîne, et un cueilleur aguerri en ramasse souvent deux"
 
@@ -6523,6 +6527,10 @@ msgstr "Personne à la maison"
 #: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr "Les nœuds à votre portée brillent. Les apprendre semble toujours aussi définitif que ça l'est."
+
+#: assets/data/changelog.json
+msgid "None fights like another: one lowers its head and charges, one comes from behind, one falls on them without a sound, one stands in front of you, one hunts at your side. Five tricks each, learnt by growing up"
+msgstr "Aucun ne se bat comme un autre : l'un baisse la tête et charge, l'un arrive par-derrière, l'un leur tombe dessus sans un bruit, l'un se met devant vous, l'un chasse à vos côtés. Cinq tours chacun, qui s'apprennent en grandissant"
 
 #: assets/data/changelog.json
 msgid "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor"
@@ -7909,6 +7917,10 @@ msgid "Six errands that only repeated another are gone, and six more are worth t
 msgstr "Six quêtes qui en répétaient une autre ont disparu, et six autres valent le détour : une lentille de phare à prendre à marée basse, un lys à cueillir en pleine glissade, un chariot à mener au nez des trolls, une boîte à biscuits que les gobelins ont lavée"
 
 #: assets/data/changelog.json
+msgid "Six more little ones at Hortense's: a chick and a kid for the Village, a fox cub and an owlet for the Town, a bear cub and a lion cub for the City. Each comes in three coats and grows up through five ages"
+msgstr "Six petits de plus chez Hortense : un poussin et un chevreau pour le Village, un renardeau et un oisillon de hibou pour le Bourg, un ourson et un lionceau pour la Cité. Chacun a trois robes et grandit en cinq âges"
+
+#: assets/data/changelog.json
 msgid "Six new places to wear something: helmet, gloves, boots, collar, and TWO rings"
 msgstr "Six nouveaux emplacements d'équipement : casque, gants, bottes, collier et DEUX anneaux"
 
@@ -9289,12 +9301,20 @@ msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps
 msgstr "Les campements des terres sauvages sont habités : l'un s'assoit près du feu, l'autre guette la route, un troisième va de la bûche à la tente. Si l'un d'eux vous aperçoit, tout le camp se lève."
 
 #: assets/data/changelog.json
+msgid "The castle has a room for them, behind the door in the west wall of the hall: a place of its own for each, by the fire, on a perch or on the best rug. E asks one along; the others rest and go on learning"
+msgstr "Le château a une pièce pour eux, derrière la porte du mur ouest de la grande salle : chacun y a sa place, près du feu, sur un perchoir ou sur le meilleur tapis. E pour en emmener un ; les autres se reposent et continuent d'apprendre"
+
+#: assets/data/changelog.json
 msgid "The castle is for the boss of Pixelheim. Inside: a great hall between its pillars, stained glass that lays its colours on the floor, and a throne you can sit on"
 msgstr "Le château est réservé au chef de Pixelheim. Dedans : une grande salle entre ses piliers, des vitraux qui posent leurs couleurs sur les dalles, et un trône où vous asseoir"
 
 #: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr "La grotte au pied de la montagne mène en dessous, une fois le dragon tombé"
+
+#: assets/data/changelog.json
+msgid "The chick is a hen, surely. Hortense is almost certain"
+msgstr "Le poussin est une poule, sûrement. Hortense en est presque certaine"
 
 #: assets/data/changelog.json
 msgid "The choice happens INSIDE the ascension: the letterboxed scene holds, the fork appears as cards, and your hero changes clothes the moment you pick"
