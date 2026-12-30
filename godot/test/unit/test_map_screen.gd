@@ -367,7 +367,7 @@ func test_every_map_found_is_a_page_and_each_is_drawn() -> void:
 		assert_eq(painting.custom_minimum_size, MapScreen.MAP_BOX, "%s fills the frame" % page)
 		var on: Dictionary = painting.sheets[0]
 		assert_true(Rect2(Vector2.ZERO, MapScreen.MAP_BOX).encloses(Rect2(on["at"] * painting.tile_px, on["map"].size * painting.tile_px)), "%s drawn whole" % page)
-		assert_between(painting.tile_px, 3.0 if page == Atlas.REACH else 7.0, float(Atlas.MAX_TILE), "%s at a size to read" % page)
+		assert_between(painting.tile_px, {Atlas.REACH: 3.0, "town": MapGround.CLOSE}.get(page, 7.0), float(Atlas.MAX_TILE), "%s at a size to read" % page)
 		assert_lt(painting._seen.count(0), painting._seen.size(), "%s: what's been seen of it drawn" % page)
 		drawn[page] = true
 		_key(screen, KEY_D)

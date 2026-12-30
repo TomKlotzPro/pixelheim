@@ -17,7 +17,7 @@ class_name HouseArt
 ## "arms" are over the door.
 
 const TILE := MapView.TILE
-const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_pets", Rampart.FAMILY]
+const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_castle", "houses_pets", Rampart.FAMILY]
 ## Which picture stands at each door, by map.
 const STANDS := {
 	"town": {
@@ -25,6 +25,8 @@ const STANDS := {
 		Yards.MAREN: "home_moss", Yards.UPPER: "home_tile", Yards.LANE_WEST: "home_tile_west", Yards.HOME: "home_wide",
 		Yards.LANE_EAST: "cottage_moss", Yards.FARM: "farmhouse", Yards.THATCH: "cottage_thatch", Yards.MOSS: "cottage_east",
 		Yards.SLATE: "barn", Yards.LAWN: "lawn_house", Yards.WEST: "blue_house", Yards.STEAD: "crimson_house", Yards.PETS: "pet_shop",
+		Vector2i(89, 18): "guildhall", Vector2i(103, 18): "playhouse", Vector2i(88, 29): "bakery", Vector2i(102, 29): "tall_house_red",
+		Vector2i(89, 9): "counting_house", Vector2i(103, 9): "bathhouse", Vector2i(88, 38): "tall_house_blue", Vector2i(102, 38): "tall_house_green",
 	},
 	"saltmere": {Vector2i(37, 14): "salt_big", Vector2i(22, 14): "salt_long", Vector2i(44, 14): "salt_small"},
 	"blackiron": {Vector2i(7, 15): "iron_small", Vector2i(19, 15): "iron_long", Vector2i(32, 25): "iron_thatch"},
@@ -37,7 +39,12 @@ const STANDS := {
 }
 ## The hero's own house from the street, by its size (Town.house_tier, 0 while
 ## it is for sale).
-const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_castle"]
+const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_manor"]
+## What stands in for a picture of the east bank until it is drawn.
+const STAND_INS := {
+	"castle_great": "home_castle", "castle_ruin": "keep", "guildhall": "salt_big", "playhouse": "salt_long", "counting_house": "grey_house",
+	"bathhouse": "iron_long", "bakery": "salt_small", "tall_house_red": "frost_house", "tall_house_blue": "guard_a", "tall_house_green": "guard_b",
+}
 ## The burnt houses that kept something of their own, by their door; the
 ## others are a ruin of their size.
 const BURNT := {Yards.VEX: "alchemist_burnt"}
@@ -104,8 +111,11 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 	var out := MapHouses.houses(grid)
 	for house in out:
 		house["piece"] = STANDS.get(map_id, {}).get(house["door"], "")
-		if map_id == "town" and house["door"] == Yards.HOME:
-			house["piece"] = OWN[Town.house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))]
+		if map_id == "town" and house["door"] in [Yards.HOME, Yards.CASTLE]:
+			var size := Town.house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
+			house["piece"] = OWN[size] if house["door"] == Yards.HOME else "castle_great" if size == OWN.size() - 1 else "castle_ruin"
+		if family_of(house["piece"]) == "":
+			house["piece"] = STAND_INS.get(house["piece"], "")
 	return out
 
 
@@ -130,6 +140,7 @@ static func block(grid: Dictionary, houses: Array[Dictionary]) -> void:
 ## A plot of a later age is still only staked out.
 static func frames(grid: Dictionary, age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var standing := func(frame: Dictionary) -> bool: return frame["piece"] != "" and grid.get((frame["rect"] as Rect2i).position, "") == "fence"
 	for ruin: Dictionary in Town.ruins([]):
 		out.append({"rect": ruin["rect"], "door": ruin["door"], "piece": BURNT.get(ruin["door"], sized("burnt", ruin["rect"], out.size()))})
 	for tier in range(1, mini(age + 1, Town.MAX_TIER) + 1):
@@ -137,7 +148,13 @@ static func frames(grid: Dictionary, age: int) -> Array[Dictionary]:
 			if project.has("site"):
 				var rect := Town._rect(project["site"])
 				out.append({"rect": rect, "door": Vector2i(-1, -1), "piece": sized("raised", rect, 0)})
-	return out.filter(func(frame: Dictionary) -> bool: return frame["piece"] != "" and grid.get((frame["rect"] as Rect2i).position, "") == "fence")
+		for house: Dictionary in Town.age(tier).get("houses", []):
+			var rect := Town._rect(house["rect"])
+			var piece := sized("raised", rect, 0)
+			# Never the same timber twice: the other plot of its size is only staked out.
+			if house.get("plot", false) and not out.any(func(frame: Dictionary) -> bool: return frame["piece"] == piece and standing.call(frame)):
+				out.append({"rect": rect, "door": Vector2i(-1, -1), "piece": piece})
+	return out.filter(standing)
 
 
 ## The props planned on the town (MapProps.plan) without the log fence round
@@ -158,10 +175,12 @@ static func unfenced(planned: Dictionary, frames: Array[Dictionary]) -> Dictiona
 ## The `state` ("burnt", "raised") picture of a house of `rect`'s size, the
 ## `turn`th of them where there are several, or "" for none.
 static func sized(state: String, rect: Rect2i, turn: int) -> String:
-	for family: String in FAMILIES:
-		var all := WorldArt.named(family, "%s_%dx%d" % [state, rect.size.x, rect.size.y])
-		if not all.is_empty():
-			return all[turn % all.size()]
+	# The quarter's plots are a row deeper than the old frames.
+	for deep: int in [rect.size.y, rect.size.y - 1]:
+		for family: String in FAMILIES:
+			var all := WorldArt.named(family, "%s_%dx%d" % [state, rect.size.x, deep])
+			if not all.is_empty():
+				return all[turn % all.size()]
 	return ""
 
 

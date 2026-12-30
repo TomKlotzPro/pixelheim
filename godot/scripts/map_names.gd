@@ -178,7 +178,8 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 		if label["way"]:
 			door += 1
 			others = doors.slice(0, door) + doors.slice(door + 1)
-		var within := _sheet_box(Vector2i(label["at"].floor()))
+		# (A way's off a page's one map where it leaves paper: the village's.)
+		var within := _sheet_box(Vector2i(label["at"].floor())) if painting.sheets.size() > 1 or not label["way"] else Rect2(Vector2.ZERO, bounds)
 		# A wild region's name inside its own region (on its map's whole, the
 		# marsh's was written on the forest's side).
 		if label.has("within"):

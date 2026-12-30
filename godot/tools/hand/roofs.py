@@ -14,11 +14,18 @@ CRUMB = 40       # and is this many pixels of the picture at least: a bird, a pe
 WALL = 10        # a wall goes on this far over its door
 RUIN = 26        # a burnt house's walls, where they still stand
 LIGHTHOUSE = [[-16, 16, 84, -16, 16, 84, 'round'], [-12, 12, 112, -12, 12, 112, 'round']]
-# Those whose towers hide their walls, by hand.
+# Those whose towers hide their walls, by hand. The first mass shades all the ground it stands on: where one sees through (a ruin, a frame), the part that hides its own.
 HAND = {
     'keep': [[-76, 76, 61, -76, 76, 61, 'flat'], [-76, -38, 94, -57, -57, 134, 'point'], [39, 76, 94, 57, 57, 134, 'point'], [-30, 31, 117, -8, 8, 132, 'point']],
     'observatory': [[-63, 63, 36, -58, 57, 59, 'ridge'], [-30, 34, 66, -12, 16, 96, 'point'], [-35, -12, 72, -34, -26, 99, 'point']],
     'guard_b': [[-32, 37, 58, -32, 37, 58, 'flat'], [-32, 2, 74, -16, -16, 84, 'point'], [13, 37, 67, 27, 27, 87, 'point']],
+    'castle_great': [[-228, 254, 106, -222, 180, 152, 'ridge'], [-292, -226, 160, -292, -226, 160, 'round'], [-62, 32, 204, -32, 2, 260, 'ridge'], [28, 54, 228, 41, 41, 276, 'point'],
+                     [-65, -29, 130, -47, -47, 192, 'point'], [28, 66, 123, 47, 47, 166, 'point'], [113, 145, 197, 129, 129, 266, 'point'], [163, 209, 139, 186, 186, 186, 'point'],
+                     [227, 285, 160, 256, 256, 236, 'point'], [265, 295, 76, 280, 280, 116, 'point']],
+    'castle_ruin': [[-66, 60, 90, -6, 12, 162, 'gable'], [-292, -226, 160, -292, -226, 160, 'round'], [-226, -170, 46, -226, -170, 46, 'flat'], [-130, -66, 50, -130, -66, 50, 'flat'], [58, 92, 34, 58, 92, 34, 'flat'],
+                    [96, 146, 70, 116, 124, 104, 'gable'], [160, 230, 36, 160, 230, 36, 'flat'], [232, 280, 84, 232, 280, 84, 'round']],
+    'raised_castle': [[-62, 32, 146, -62, 32, 146, 'flat'], [-292, -226, 160, -292, -226, 160, 'round'], [-226, -62, 58, -226, -62, 58, 'flat'], [58, 252, 50, 58, 252, 50, 'flat'],
+                     [-140, -128, 196, -140, -128, 196, 'flat'], [28, 54, 168, 28, 54, 168, 'round'], [58, 140, 110, 58, 140, 153, 'ridge'], [232, 288, 94, 232, 288, 94, 'round']],
     'lighthouse_dark': LIGHTHOUSE, 'lighthouse_mended': LIGHTHOUSE, 'lighthouse_lit': LIGHTHOUSE,
 }
 
@@ -97,7 +104,7 @@ if __name__ == '__main__':
     import sys
     from PIL import Image, ImageDraw
     cells = []
-    for family in ('houses_town', 'houses_homes', 'houses_sites', 'houses_hubs', 'houses_hero'):
+    for family in ('houses_town', 'houses_homes', 'houses_sites', 'houses_hubs', 'houses_hero', 'houses_castle'):
         sheet = Image.open('assets/world/%s.png' % family).convert('RGBA')
         for name, facts in json.load(open('assets/world/%s.json' % family)).items():
             x, y, w, h = facts['at']
