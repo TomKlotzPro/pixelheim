@@ -28,8 +28,7 @@ bank-city-night | --map town --town-tier 4 --at 40,35 night | map=town cell=\(40
 # Pixelheim's yards and square by its age (PIX-382): what each household
 # keeps by its house, the square's oak, the City's garlands lit at night.
 yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,on1,stand26,wall1 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat17,hung2,line4,on1,stand72,wall2 | town night
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,hung2,line4,on1,stand76,wall2 | town night
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat17,hung2,line5,on1,stand82,wall2 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
