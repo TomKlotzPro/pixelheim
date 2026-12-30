@@ -110,3 +110,24 @@ func test_they_stand_on_open_ground() -> void:
 			places.append(Court.answers()[ruling]["option"]["post"])
 	for at: Dictionary in places:
 		assert_true(map.is_walkable(Vector2i(int(at["x"]), int(at["y"]))), str(at))
+
+
+## Sat down while still turning to the throne, drawn a moment on the way
+## between: the turn done, they sit on; a step another way gets them up.
+func test_the_throne_keeps_who_sits_down_mid_turn() -> void:
+	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
+	hero.drawing.raise_figure()
+	hero.gait.face("right")
+	hero.gait.walk("up", 1.5, 1.0 / 60.0)
+	assert_eq(hero.sprite.animation, &"walk_up_right", "mid-turn")
+	var seat := ThroneSeat.new()
+	seat.hero = hero
+	add_child_autofree(seat)
+	for tick in 8:
+		hero.gait.walk("up", 1.5, 1.0 / 60.0)
+		seat._process(1.0 / 60.0)
+	assert_eq(hero.sprite.animation, &"walk_up", "turned")
+	assert_false(seat.is_queued_for_deletion(), "still seated")
+	hero.gait.walk("down", 1.5, 1.0 / 60.0)
+	seat._process(1.0 / 60.0)
+	assert_true(seat.is_queued_for_deletion(), "up again")

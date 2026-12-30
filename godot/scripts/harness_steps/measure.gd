@@ -55,6 +55,8 @@ func step_motion() -> void:
 	# step back, so frames count only while the hero still walks.
 	world.lights.clear_sky = true
 	h.draw_every_frame()
+	# Turned that way before: the turn would move the scarf.
+	world.player.face(Vector2.RIGHT)
 	world.player.scripted_dir = Vector2.RIGHT
 	world.player.sprite.speed_scale = 0.0
 	var hero_x: Array[float] = []

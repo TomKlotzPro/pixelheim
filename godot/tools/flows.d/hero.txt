@@ -103,6 +103,6 @@ heal-pack-calm | --map town wounded --level 5 --potions potion_hp:3 --keys i,d,d
 motion | --map town motion --at 38,32 --fps 144 | backsteps=[01] | motion
 # Turning in the walk (PIX-293): down then right holding both keys a moment,
 # up then left, down then right with no overlap, a diagonal let go of one
-# key, a stick wobbling near a diagonal's edge - nothing flickers (the hero
-# is drawn four ways, so a quarter turn is one frame). Headless.
-turning | --map town turning | turns=[1-6] | town
+# key, a stick wobbling near a diagonal's edge - nothing flickers, and every
+# quarter turn passes the way between. Headless.
+turning | --map town turning | turns=[1-6] jumps=0 | town

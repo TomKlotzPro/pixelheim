@@ -68,8 +68,8 @@ const WALK_LEGS := [[Vector2.ZERO, 3], [Vector2.RIGHT, 20], [Vector2.LEFT, 12], 
 ## The turning walk's legs (PIX-293), keys as a player holds them: a
 ## diagonal is two keys at once.
 const TURN_LEGS := [
-	[Vector2.ZERO, 3], [Vector2.DOWN, 12], [Vector2(0.7071068, 0.7071068), 6], [Vector2.RIGHT, 12], [Vector2.ZERO, 9],
-	[Vector2.UP, 12], [Vector2(-0.7071068, -0.7071068), 6], [Vector2.LEFT, 12], [Vector2.ZERO, 9],
+	[Vector2.ZERO, 3], [Vector2.DOWN, 12], [Vector2(0.7071068, 0.7071068), 12], [Vector2.RIGHT, 12], [Vector2.ZERO, 9],
+	[Vector2.UP, 12], [Vector2(-0.7071068, -0.7071068), 12], [Vector2.LEFT, 12], [Vector2(-0.7071068, 0.7071068), 12], [Vector2.ZERO, 9],
 	[Vector2.DOWN, 12], [Vector2.RIGHT, 12], [Vector2(0.7071068, -0.7071068), 12], [Vector2.UP, 12], [Vector2.ZERO, 9],
 ]
 ## Each filmed walk's legs, by the shot's `legs`.

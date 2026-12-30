@@ -132,14 +132,15 @@ func step_then_walk() -> void:
 ## first answer given (1: a way out asks before it takes the hero).
 func _walk(moves: PackedStringArray) -> void:
 	var dirs := {
-		"l": Vector2i.LEFT, "r": Vector2i.RIGHT, "u": Vector2i.UP, "d": Vector2i.DOWN,
+		"l": Vector2.LEFT, "r": Vector2.RIGHT, "u": Vector2.UP, "d": Vector2.DOWN,
+		"dl": Vector2(-1, 1), "dr": Vector2(1, 1), "ul": Vector2(-1, -1), "ur": Vector2(1, -1),
 	}
 	for move in moves:
 		if move == "1":
 			world.player.scripted_dir = Vector2.ZERO
 			await h.tap(KEY_1)
 			continue
-		world.player.scripted_dir = Vector2(dirs[move])
+		world.player.scripted_dir = (dirs[move] as Vector2).normalized()
 		await h.get_tree().create_timer(0.2).timeout
 	world.player.scripted_dir = Vector2.ZERO
 

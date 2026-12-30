@@ -1,4 +1,5 @@
 """The body everyone in the game shares: one set of poses, three facings, drawn from a short description.
+The hero alone walks and stands in two more, the ways between: `quarter` (down and right) and `away` (up and right).
 
     import rig
     MAREN = dict(build='bent', skin='skin', clothes=dict(top=('lilac', 2), sleeves='long', skirt='robe'),
@@ -21,6 +22,7 @@ from kit import *
 CELL, GROUND = 48, 40
 BOOTS = ('boot', 3) if 'boot' in RAMP else ('timber', 3)
 FACINGS = ('front', 'side', 'back')
+EIGHT = FACINGS + ('quarter', 'away')
 TABLE, COLUMNS = {}, 0
 for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('give', 2, 6, False), ('sword', 5, 14, False),
                                ('bow', 4, 10, False), ('staff', 4, 10, False), ('drink', 2, 5, False),
@@ -147,6 +149,29 @@ SIDE = {
         _p(main=(9, -4), off=(3, -2), lean=2, angle=-20, feet=((-3, 0), (4, 0)))],
 }
 
+# Between the front and the side, and between the side and the back: half seen from there, the far arm behind the chest. The foot
+# on the ground goes back by the 4 px across that 6 along the diagonal are, and up the picture (down it, going away).
+QUARTER = {
+    'idle': [_p(feet=((-1, 0), (1, 0))), _p(feet=((-1, 0), (1, 0)), drop=1), _p(feet=((-1, 0), (1, 0)), drop=1), _p(feet=((-1, 0), (1, 0)), shut=True)],
+    'walk': [
+        _p(feet=((3, -1), (-10, 3)), main=(-4, -4), off=(4, -2), lean=1),
+        _p(feet=((-1, 0), (0, 3)), main=(-2, -2), off=(3, -1), lean=1, drop=1),
+        _p(feet=((-5, 2), (4, 2)), main=(1, -1), off=(0, -2), lean=1, drop=-1),
+        _p(feet=((-8, 3), (3, -1)), main=(5, -3), off=(-4, -3), lean=1, over='m'),
+        _p(feet=((0, 3), (-1, 0)), main=(3, -1), off=(-3, -2), lean=1, drop=1, over='m'),
+        _p(feet=((4, 2), (-5, 2)), main=(-1, -1), off=(1, -2), lean=1, drop=-1)],
+}
+AWAY = {
+    'idle': [_p(feet=((1, 0), (-1, 0))), _p(feet=((1, 0), (-1, 0)), drop=1), _p(feet=((1, 0), (-1, 0)), drop=1), _p(feet=((1, 0), (-1, 0)), shut=True)],
+    'walk': [
+        _p(feet=((3, 1), (-6, 3)), main=(-4, -2), off=(4, -4), lean=1, over='m'),
+        _p(feet=((-1, 0), (0, 3)), main=(-3, -1), off=(3, -2), lean=1, drop=1, over='m'),
+        _p(feet=((-5, 0), (4, 4)), main=(0, -1), off=(0, -2), lean=1, drop=-1),
+        _p(feet=((-6, 3), (3, 1)), main=(3, -5), off=(-4, -2), lean=1),
+        _p(feet=((0, 3), (-1, 0)), main=(2, -3), off=(-3, -1), lean=1, drop=1),
+        _p(feet=((4, 4), (-5, 0)), main=(0, -1), off=(1, -2), lean=1, drop=-1)],
+}
+
 # From behind, everything is the front turned round, but a blow goes away from us: up the picture. (Written as the front
 # is, main hand on the left; `pose` turns it.)
 BACK = dict(FRONT, sword=[
@@ -187,12 +212,17 @@ def action(column):
     raise IndexError(column)
 
 
+def drawn(facing, column):
+    """Whether that frame is ever seen from there: the ways between are walked and stood in, and all else turns to one of the four."""
+    return facing in FACINGS or action(column)[0] in QUARTER
+
+
 def pose(facing, column, build='medium'):
     """Where everything is in that frame, in the cell's pixels (as if standing, when `lie` is told)."""
     b = BUILDS[build]
     name, frame = action(column)
     m = dict(dict(drop=0, lean=0, head=(0, 0), main=(0, 0), off=(0, 0), feet=((0, 0), (0, 0)), over='', under='',
-                  angle=-80, shut=False, lie=0, kneel=False, turn=0, tuck=False), **{'side': SIDE, 'back': BACK, 'front': FRONT}[facing][name][frame])
+                  angle=-80, shut=False, lie=0, kneel=False, turn=0, tuck=False), **{'side': SIDE, 'back': BACK, 'front': FRONT, 'quarter': QUARTER, 'away': AWAY}[facing][name][frame])
     if m['turn'] and facing != 'side':  # over their head: the other side of them is towards us
         facing = 'back' if facing == 'front' else 'front'
     k = min(1, (b['leg'] + b['chest']) / 13)  # a child's gestures are shorter
@@ -208,6 +238,15 @@ def pose(facing, column, build='medium'):
         p['off_hand'] = [24 + off[0], top + reach - 1 + off[1]]
         p['feet'] = [[21 + s(m['feet'][0])[0], m['feet'][0][1]], [22 + s(m['feet'][1])[0], m['feet'][1][1]]]
         p['chin'] = [23 + lean + m['head'][0] + b['stoop'], top - 1 + m['head'][1] + b['stoop']]
+        return p
+    if facing in ('quarter', 'away'):  # the near shoulder lower than the far one, which the chest half hides
+        near, far, h = (18, 27, 1) if facing == 'quarter' else (28, 19, -1)
+        p['shoulder'], p['off_shoulder'] = [near + lean, top + 2], [far + lean, top + 1]
+        p['hand'] = [near + main[0], top + reach + 1 + main[1]]
+        p['off_hand'] = [far + off[0], top + reach - 1 + off[1]]
+        p['feet'] = [[22 - h + m['feet'][0][0], m['feet'][0][1]], [22 + h + m['feet'][1][0], m['feet'][1][1] + 1]]
+        p['chin'] = [23 + lean + m['head'][0], top - 1 + m['head'][1]]
+        p['trail'] = [x < -4 for x, _ in m['feet']]
         return p
     a, h = b['arm'], b['half']
     left = [24 - h - a, top + reach]
@@ -232,6 +271,9 @@ def pose(facing, column, build='medium'):
 
 
 # --- drawing -------------------------------------------------------------------------------------------------------
+ASIDE = ('side', 'quarter', 'away')  # one arm and one leg nearer to us than the other
+
+
 def limb(pts, w):
     """The mask of a limb `w` thick through `pts` (the upper left of its brush)."""
     m = np.zeros((CELL, CELL), bool)
@@ -262,7 +304,7 @@ def elbow(a, b, out, most):
 
 def arm(c, p, which, clothes, skin):
     a, b = (p['shoulder'], p['hand']) if which == 'm' else (p['off_shoulder'], p['off_hand'])
-    side, w = p['facing'] == 'side', p['build']['arm']
+    side, w = p['facing'] in ASIDE, p['build']['arm']
     out = -1 if side or a[0] < 23 else 1
     e = elbow(a, b, out, 2 if side or which in p['over'] else 1)
     sleeve = clothes.get('sleeve', clothes['top'])
@@ -285,7 +327,7 @@ def arm(c, p, which, clothes, skin):
 
 def leg(c, p, i, clothes):
     """A leg and its boot. i: 0 the main side's, 1 the other."""
-    side, b = p['facing'] == 'side', p['build']
+    side, b = p['facing'] in ASIDE, p['build']
     x, up = p['feet'][i]
     legs, boots = clothes.get('legs', ('timber', 2)), clothes.get('boots', BOOTS)
     far = 1 if (side and i == 1) or (not side and up > 1) else 0
@@ -300,24 +342,30 @@ def leg(c, p, i, clothes):
         return
     foot = GROUND - 2 - up
     hx = (21 if side else (24 - hips if x < 23 else 24 + hips - w)) + (p['lean'] // 2 if side else 0)
+    stands = p['action'] == 'idle' and p['facing'] != 'side'
+    if side and p['facing'] != 'side':
+        hx += -1 if (i == 0) == (p['facing'] == 'quarter') else 2 + stands
     m = np.zeros((CELL, CELL), bool)
     n = max(1, foot - 1 - p['hip'])
     for y in range(p['hip'], foot):
         t = (y - p['hip']) / n
-        bend = (1.5 if up > 1 else .6) * math.sin(math.pi * min(1, t)) if side else 0
+        bend = (1.5 if up > 1 else .6) * math.sin(math.pi * min(1, t)) if side and not stands else 0
         q = round(hx + (x - hx) * t + bend)
         m[y, q:q + w] = True
     paint(c, m, (legs[0], legs[1] - far))
     s = np.zeros((CELL, CELL), bool)
     high = min(3, b['leg'] - 1)
-    toe = side and x < 19 and up < 3
+    trails = p['trail'][i] if 'trail' in p else side and x < 19
+    toe = trails and up < 3
     if toe:  # on its toe, the heel up
         s[foot - 2, x:x + 3] = s[foot - 1, x:x + 4] = s[foot, x + 2:x + 5] = True
-    elif side and p['action'] == 'walk' and x < 16:  # thrown up behind them, its toe hanging
+    elif trails and p['action'] == 'walk' and ('trail' in p or x < 16):  # thrown up behind them, its toe hanging
         s[foot - 3:foot - 1, x:x + 3] = s[foot - 2:foot + 1, x + 1:x + 4] = True
     elif side:
         s[foot - high + 1:foot + 1, x:x + w] = True
-        s[foot, x + w] = True
+        s[foot - (p['facing'] == 'away'), x + w] = True
+        if p['facing'] == 'quarter':  # its toe towards us
+            s[foot - 1, x + w], s[foot, x] = True, False
     else:
         s[foot - high + 1:foot + 1, x:x + w] = True
     paint(c, s, (boots[0], boots[1] - far), edge=False)
@@ -330,6 +378,7 @@ def chest(p, extra=0, flare=0, sway=0):
     m = np.zeros((CELL, CELL), bool)
     b, n = p['build'], p['build']['chest']
     side = p['facing'] == 'side'
+    left, right = {'quarter': (0, 1), 'away': (1, 0)}.get(p['facing'], (0, 0))  # turned, it is a column narrower on its far side
     for i in range(n + extra):
         half = b['deep'] if side else b['half'] if i < n - 3 else b.get('waist', b['half'])
         y = p['top'] + i
@@ -337,7 +386,7 @@ def chest(p, extra=0, flare=0, sway=0):
             break
         x = p['lean'] * max(0, n - i) / n + sway * max(0, i - n + 2) / (extra + 1)
         wide = half - (i == 0) + (flare * (i - n + 2) / max(1, extra + 1) if i > n - 2 else 0)
-        m[y, round(24 - wide + x):round(24 + wide + x)] = True
+        m[y, round(24 - wide + left + x):round(24 + wide - right + x)] = True
     return m
 
 
@@ -351,11 +400,14 @@ def gown(p, clothes):
         extra = 3
     sway = 0
     if p['action'] == 'walk' and extra:
-        if p['facing'] != 'side':
+        if p['facing'] not in ASIDE:
             sway = 1.4 * math.sin((p['frame'] - .5) * math.pi / 3)
         else:  # the wind holds it back, and the legs open a robe as they part
             sway, flare = (-.6, -2, -1.4)[p['frame'] % 3], flare + (extra > 3 and p['frame'] % 3 != 1)
     return chest(p, min(extra, p['build']['leg'] - 1) if extra > 3 else extra, flare, sway)
+
+
+BUCKLE = {'front': 23, 'quarter': 25, 'side': 26}
 
 
 def trunk(c, p, clothes):
@@ -376,8 +428,8 @@ def trunk(c, p, clothes):
         band = np.zeros((CELL, CELL), bool)
         band[y] = row
         paint(c, band, clothes['belt'], edge=False)
-        if p['facing'] != 'back':
-            c.dot(23 if p['facing'] == 'front' else 26, y, C('flame', 2))
+        if p['facing'] in BUCKLE:
+            c.dot(BUCKLE[p['facing']], y, C('flame', 2))
     return m
 
 
@@ -388,7 +440,7 @@ def body(facing, column, clothes, build='medium', skin='skin', extra=None):
     c = Cel(CELL, CELL)
     add = extra or (lambda *_: None)
     add(c, p, 'under')
-    side, back = p['facing'] == 'side', p['facing'] == 'back'
+    side, back = p['facing'] in ASIDE, p['facing'] == 'back'
     behind = 'o' if side else p['under']
     for w in 'mo':
         if w in behind:
@@ -401,7 +453,7 @@ def body(facing, column, clothes, build='medium', skin='skin', extra=None):
     if not p['tuck'] or back:
         trunk(c, p, clothes)
     add(c, p, 'chest')
-    near = 'm' if side else p['over']  # the arms before everything: what hangs at the hip goes under them
+    near = 'm' if p['facing'] == 'side' else p['over']  # the arms before everything: what hangs at the hip goes under them
     for w in 'om':
         if w not in behind and w not in near:
             arm(c, p, w, clothes, skin)
