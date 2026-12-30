@@ -45,27 +45,44 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 # --- The harness --------------------------------------------------------------
 
-## `battle`: the hero says yes and fights, swinging at the nearest foe, until
-## it is over (or `--battle-for` seconds of it).
+## `battle`: the hero says yes and fights, going round what stands between and
+## swinging at the nearest foe, until it is over; or `--battle-for` seconds of
+## it, `won:<s>` counted from the last foe's.
 func step_battle(h: Harness) -> void:
 	var world := h.world
 	every_second(world)
 	world.player.health.invulnerable = not h.flags.has("hurt")
 	battle.begin()
-	var until := GameClock.played() + float(h.flags.value("--battle-for", "150"))
-	while GameClock.played() < until and is_instance_valid(battle) and battle.doing != RealmBattle.OVER and not world.player.dead:
-		var foe := _nearest(world)
-		if battle.doing == RealmBattle.FIGHTING and foe != null:
-			var gap := foe.global_position - world.player.global_position
-			var near := gap.length() < 22.0
-			world.player.scripted_dir = Vector2.ZERO if near else gap.normalized()
-			if near:
-				world.player.face(gap)
-				world.player.swing.attack()
-		else:
-			world.player.scripted_dir = Vector2.ZERO
+	var asked := String(h.flags.value("--battle-for", "150"))
+	var most := float(asked.trim_prefix("won:"))
+	var since := GameClock.played()
+	var gave_up := since + 150.0
+	while is_instance_valid(battle) and not world.player.dead and GameClock.played() < gave_up and not battle.told():
+		if asked.begins_with("won:") and battle.doing == RealmBattle.FIGHTING:
+			since = GameClock.played()
+		elif GameClock.played() - since > most:
+			break
+		_drive(world, _nearest(world))
 		await h.get_tree().physics_frame
 	world.player.scripted_dir = Vector2.ZERO
+
+
+## The hero toward `foe`, and at it once there; standing when there is none.
+func _drive(world: World, foe: Enemy) -> void:
+	var hero := world.player
+	hero.scripted_dir = Vector2.ZERO
+	if foe == null or battle.doing != RealmBattle.FIGHTING:
+		return
+	var gap := foe.global_position - hero.global_position
+	if gap.length() < 22.0:
+		hero.face(gap)
+		hero.swing.attack()
+		return
+	if not Packs.walks_straight(world.map, hero.global_position, foe.global_position):
+		var way := battle.captain._plan(Packs.cell_of(hero.global_position), Packs.cell_of(foe.global_position))
+		if way.size() > 1:
+			gap = Packs.middle(way[1]) - hero.global_position
+	hero.scripted_dir = gap.normalized()
 
 
 func _nearest(world: World) -> Enemy:

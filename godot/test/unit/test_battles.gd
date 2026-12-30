@@ -23,7 +23,7 @@ func test_each_great_camp_has_its_fight_and_open_ground_for_the_company() -> voi
 				assert_gt(Vector2(stand - Vector2i(spawn["x"], spawn["y"])).length(), float(Packs.rules()["noticeTiles"]), "%s: they wait out of the camp's sight" % camp["id"])
 		for wave: Array in fight["foes"]:
 			for kind: String in wave:
-				assert_true(int(Bestiary.monster(kind)["level"]) + Battles.lift(kind, 20) == 18, "%s: %s comes up to a hero of 20" % [camp["id"], kind])
+				assert_true(int(Bestiary.monster(kind)["level"]) + Battles.lift(kind, 20) == 17, "%s: %s comes up to a hero of 20" % [camp["id"], kind])
 				assert_eq(Battles.lift(kind, 1), 0, "and is never under its own kind")
 
 

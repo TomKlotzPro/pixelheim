@@ -10,11 +10,11 @@
   "free": "Free. The road is yours again.",
   "blow": {
     "about": "A soldier's blow beside the hero's own plain one, how often one comes, in seconds, and how many of the foes' they take before they sit down.",
-    "share": 0.2,
-    "every": 2.1,
+    "share": 0.25,
+    "every": 1.9,
     "tough": 8
   },
-  "level": {"about": "The foes are this far under the hero, never under their own kind nor over `most`.", "under": 2, "most": 18},
+  "level": {"about": "The foes are this far under the hero, never under their own kind nor over `most`.", "under": 3, "most": 18},
   "camps": {
     "orcs": {
       "stand": [16, 20],
@@ -60,7 +60,7 @@
         [1, 1, "bow", "stands"]
       ],
       "ask": ["I've had my word with them, Majesty. The tall one still holds his shield too low. I told him so for years.", "Shall we?"],
-      "foes": [["turncoat", "turncoat", "turncoat_bowman", "turncoat"], ["turncoat", "turncoat_bowman", "turncoat"]],
+      "foes": [["turncoat", "turncoat", "turncoat_bowman"], ["turncoat", "turncoat_bowman", "turncoat"]],
       "leader": "Their sergeant comes out, one boot on.",
       "gold": 1100
     },

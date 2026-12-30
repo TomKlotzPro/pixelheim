@@ -167,13 +167,14 @@ func _physics_process(delta: float) -> void:
 	var spot := foe.global_position + beside
 	var to_foe := global_position.distance_to(foe.global_position)
 	var near := to_foe <= reach_of(foe) + 4.0
-	if global_position.distance_to(spot) > 3.0 and not (near and GameClock.played() >= _next_blow):
+	var strikes := near and GameClock.played() >= _next_blow and (kind != "bow" or Packs.walks_straight(world.map, global_position, foe.global_position))
+	if global_position.distance_to(spot) > 3.0 and not strikes:
 		_walk_to(spot, HURRY if to_foe > 5.0 * MapView.TILE else PACE, delta)
 		_make_room(delta)
 	elif gait.rest(delta) or not gait.walking:
 		facing = Gait.dir_of(foe.global_position - global_position)
 		_play("idle")
-	if near and GameClock.played() >= _next_blow:
+	if strikes:
 		_draw_back(foe)
 
 

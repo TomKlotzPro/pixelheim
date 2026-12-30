@@ -1,4 +1,4 @@
 # The great camps' harness flags: `flag | takes | does | step | order`, as the
 # core's (scripts/harness_flags.txt), at the end of its table.
 battle |  | with --sent <a great camp> on its map: the hero says yes to the captain and fights beside the company, swinging at the nearest foe, until the standard stands by the fire (`hurt`: the foes may bite back) | battle | 672
---battle-for | <s> | with battle: only so many seconds of it, for a picture
+--battle-for | <s> | with battle: only so many seconds of it, for a picture; `won:<s>`: so many after the last foe's
