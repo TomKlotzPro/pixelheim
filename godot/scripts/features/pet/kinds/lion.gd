@@ -7,20 +7,22 @@ extends Pet
 ## `try_roar`: how often it roars at one foe, for how long, and how many turns
 ## that one hesitates.
 const ROARS_EVERY := 9.0
-const ROAR_S := 0.6
+const ROAR_S := 0.8
 const HESITATES := 1
 ## `pride`: what the hero's blows count while it stands. `hunt`: what the next
 ## one counts on the foe it has just struck, and how long that waits.
 const PROUD := 1.1
 const TOGETHER := 1.5
 const TOGETHER_S := 2.0
-## `great_roar`: how far, for how many turns and how long its picture is held,
-## once so many foes are that near or the hero has no more than this of their
-## health.
+## `great_roar`: how far from it or the hero, for how many turns and how long its
+## picture is held, once so many foes are that near or the hero has no more than
+## this of their health.
 const ROARS_FAR := 4.0 * MapView.TILE
 const FREEZES := 2
-const GREAT_S := 1.0
+const GREAT_S := 1.3
 const CROWDED := 2
+const HEAD_OUT := 0.5
+const HEAD_UP := 0.55
 const BADLY_HURT := 0.5
 ## `king`: beasts lie down for the hero from as far as they would have seen
 ## them, and get up once they are so much further.
@@ -66,43 +68,61 @@ func _fight(foe: Enemy, delta: float) -> void:
 ## now and then, at `foe` once it stands before it.
 func _roars(foe: Enemy) -> bool:
 	if not _spent and _knows("great_roar"):
-		var about := foes_within(ROARS_FAR, global_position, _there)
+		var about := _in_hearing()
 		if about.size() >= CROWDED or (not about.is_empty() and GameState.hero.hp <= int(GameState.hero.stats["maxHp"]) * BADLY_HURT):
-			_great_roar(about)
+			_spent = true
+			_roar(foe, GREAT_S, _great_roar)
 			return true
 	if GameClock.played() < _next_roar or not _at_side(foe.global_position, reach_of(foe)):
 		return false
-	_roar(foe, ROAR_S)
-	_say()
-	_shaken(foe, HESITATES)
-	if age == 0:
-		world.fx.float_text(Text.t("mrrow?"), global_position + Vector2(0, _top()), UiStyle.CREAM, false, self)
-		_after(ROAR_S, _proud)
+	_roar(foe, ROAR_S, _tried.bind(foe.get_instance_id()))
 	return true
 
 
-func _roar(at: Enemy, seconds: float) -> void:
+## It breathes in, and `then` out it comes, its mouth wide.
+func _roar(at: Enemy, seconds: float, then: Callable) -> void:
 	_next_roar = GameClock.played() + ROARS_EVERY
 	_held = seconds
 	facing = _side_of(at)
 	play("roar")
+	sprite.speed_scale = ROAR_S / seconds
+	_after(seconds / 4.0, then)
+	_after(seconds, func() -> void: sprite.speed_scale = 1.0)
 
 
-## One foe hesitated: nobody is prouder.
-func _proud() -> void:
-	if not down():
-		glad()
+## One foe hesitates, and no cub was ever prouder.
+func _tried(at: int) -> void:
+	if down():
+		return
+	_say()
+	var foe := instance_from_id(at) as Enemy
+	if foe != null and _there(foe):
+		_shaken(foe, HESITATES)
+	if age == 0:
+		world.fx.float_text(Text.t("mrrow?"), global_position + Vector2(0, _top()), UiStyle.CREAM, false, self)
+		_after(ROAR_S * 0.75, func() -> void:
+			if not down():
+				glad())
 
 
-## A ring in the dust as far as it is heard, and nobody in it moves.
-func _great_roar(about: Array[Enemy]) -> void:
-	_spent = true
-	_roar(about[0], GREAT_S)
+## Those it reaches from where it stands and from where the hero does.
+func _in_hearing() -> Array[Enemy]:
+	var hero := world.player.global_position
+	return foes_within(INF, hero, func(foe: Enemy) -> bool:
+		return _there(foe) and minf(foe.global_position.distance_to(global_position), foe.global_position.distance_to(hero)) <= ROARS_FAR)
+
+
+## A ring runs out in the dust as far as it is heard, and nobody in it moves.
+func _great_roar() -> void:
+	if down():
+		return
 	Sound.play("dragon_roar", false)
-	world.fx.skills.play("roar", self)
-	world.fx.skills.ring("dust_out", "dust_out", global_position, ROARS_FAR)
-	world.camera_rig.shake(3.0, 0.4)
-	for foe in about:
+	var mouth := global_position + Vector2(half * (HEAD_OUT if facing == "right" else -HEAD_OUT), _top() * HEAD_UP)
+	world.fx.skills.play("roar", null, mouth)
+	world.fx.skills.lay("ground_shakes", global_position - Vector2(0, float(ItemIcons.spell("ground_shakes")["ground"])))
+	world.fx.skills.ring("thud", "", global_position, ROARS_FAR)
+	world.camera_rig.shake(3.0, 0.5)
+	for foe in _in_hearing():
 		_shaken(foe, FREEZES)
 
 
@@ -148,7 +168,7 @@ func backs(foe: Enemy, by_hand: bool) -> float:
 		_backed = PROUD
 		if not _told:
 			_told = true
-			world.fx.skills.play("muscle_up", world.player)
+			world.fx.skills.play("prayer", world.player)
 			_tells("pride")
 	if by_hand and _opened == foe.get_instance_id():
 		_close()

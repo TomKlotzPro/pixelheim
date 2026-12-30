@@ -104,7 +104,7 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 	if skill["kind"] != "damage":
 		_note(look["self"])
 		_note(look["ground"])
-		_lay(look["ground"], at, int(look["turns"]))
+		lay(look["ground"], at, int(look["turns"]))
 		if play(look["self"], hero) != null:
 			waits.append(_strikes(look["self"]))
 		return waits
@@ -168,12 +168,12 @@ func _over_all(look: Dictionary, skill: Dictionary, at: Vector2, spots: Array, o
 	if skill.has("reach"):
 		var reach := Reach.skill(skill)
 		var middle: Vector2 = spots[0] if reach.has("around") else at
-		_lay(look["ground"], middle, int(look["turns"]))
+		lay(look["ground"], middle, int(look["turns"]))
 		_strew(look, middle, Reach.px({"cells": reach.get("around", reach["cells"])}), spots[0] - at)
 	if look["wave"] != "":
 		_later(opens, _roll.bind(look, at, spots, Reach.px(Reach.skill(skill)) if skill.get("reach", "") == "storm" else 0.0))
 	if look["mark"] != "":
-		_later(FALL if look["fall"] != "" else opens, _lay.bind(look["mark"], spots[0] if look["fall"] != "" else at))
+		_later(FALL if look["fall"] != "" else opens, lay.bind(look["mark"], spots[0] if look["fall"] != "" else at))
 
 
 ## A bolt off at a foe known by its id: at where it stood, if it has gone since.
@@ -287,7 +287,7 @@ func _shower(look: Dictionary, foe: Node2D, way: Vector2, first := true) -> void
 	var middle := foe.global_position
 	_later(SHOWER / 2.0 if _rains(look) else 0.0, _fall.bind(look["fall"], _id(foe), middle, way, look["hit"]))
 	if not _rains(look):
-		_lay("falling_shade", middle, 1, FALL)
+		lay("falling_shade", middle, 1, FALL)
 	for nth in range(1, many if first else 1):
 		var spot := middle + Vector2.from_angle(nth * 2.4) * SHOWER_WIDE * sqrt(float(nth) / many)
 		if _open(spot):
@@ -326,7 +326,7 @@ func _fall(strip: String, foe: int, end: Vector2, way: Vector2, hit: String) -> 
 ## quarter turns, for one drawn from its middle out. One that is a shadow (its
 ## "shade") only darkens the ground, by night too. `seconds`: how long it takes,
 ## or as long as it is drawn to.
-func _lay(strip: String, at: Vector2, turns := 1, seconds := 0.0) -> void:
+func lay(strip: String, at: Vector2, turns := 1, seconds := 0.0) -> void:
 	var fx := get_parent() as WorldFx
 	if strip == "" or fx == null or fx.world == null or GameState.settings.reduce_motion:
 		return

@@ -26,6 +26,7 @@ func test_one_foe_hesitates_when_it_tries_to_roar_and_not_at_once_again() -> voi
 	pet.global_position = foe.global_position + Vector2(pet.reach_of(foe), 0)
 	assert_true(pet._roars(foe))
 	assert_eq(pet.doing(), "roar")
+	pet._tried(foe.get_instance_id())
 	assert_true(foe.ailments.is_stunned())
 	foe.ailments.effects.clear()
 	assert_false(pet._roars(foe))
@@ -76,6 +77,7 @@ func test_its_great_roar_stops_them_all_once_a_fight() -> void:
 	assert_false(pet._roars(foe), "not for one alone")
 	GameState.hero.hp = 1
 	assert_true(pet._roars(foe), "but for a hero badly hurt")
+	pet._great_roar()
 	assert_eq([foe.ailments.is_stunned(), far.ailments.is_stunned()], [true, false], "as far as it is heard")
 	_foe(Vector2(-20, 0))
 	assert_false(pet._roars(foe), "once")

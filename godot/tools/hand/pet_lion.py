@@ -8,7 +8,7 @@ from kit import *
 CELLS = (32, 48, 72, 72, 96)
 STRIDES = (4.75, 5, 5, 5.5, 6.25)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
 COATS = ('sand', 'white', 'dark')
-MORE = (('roar', 4, 7, False),)  # what it does beside what they all do (pets.ACTS)
+MORE = (('roar', 4, 5, False),)  # what it does beside what they all do (pets.ACTS)
 FLOOR = {32: 27, 48: 39, 72: 61, 96: 83}
 
 # What each coat is made of, light to dark: its hide, the pale of its muzzle, its mane; then its eyes (by day, by night), its nose.
