@@ -548,14 +548,11 @@ def away(c, y0, y1, ramp=O, lit=5, dark=2):
 def fence(n, winter=False, kind=None):
     """One cell of paling. Which neighbours are fence too: N=1, E=2, S=4, W=8. Half a pale on the border: the neighbour has the other half.
     What runs north goes away from us (draw the back row first): its posts stand two cells apart, and from one to the next the rail runs over the
-    grass. `kind`, of such a run (n = 5): the 'rail' between two posts, a post that has 'given' way to the bindweed, a rail that is 'down'."""
+    grass. `kind`, of such a run (n = 5): the 'rail' between two posts, a post that has 'given' way to the bindweed."""
     c, yy, xx = canvas(48, 48)
     X, Y = 16, 16
     post = kind in (None, 'given')
-    if n & 1 and kind == 'down':                              # one end still up, the pole itself in the grass
-        lay(c, away, Y - 2, Y + 2); lay(c, away, Y + 11, Y + 14)
-        lay(c, lambda q: (q.line(X + 12, Y + 1, X + 21, Y + 9, C(O, 4)), q.line(X + 12, Y + 2, X + 20, Y + 9, C(O, 2))))
-    elif n & 1:
+    if n & 1:
         lay(c, away, Y - 2, Y + 14)
         grain(c, box(c, X + 10, Y - 11, X + 10, Y + 3), n + len(kind or ''), 2, True)
         if winter:
@@ -584,7 +581,7 @@ def fence(n, winter=False, kind=None):
         c.rect(x + 1, top - 1, x + 3, top, C('snow', 5)); c.rect(x, top + 1, x + 1, top + 1, C('snow', 4))
     ink(c)
     if n & 5 and not n & 10 and not winter:                   # nobody scythes round them
-        for x, y in (((X + 4, Y + 14), (X + 10, Y + 14)) if post else ((X + 14, Y + 9), (X + 19, Y + 11)) if kind == 'down' else ((X + 8, Y + 9),)):
+        for x, y in (((X + 4, Y + 14), (X + 10, Y + 14)) if post else ((X + 8, Y + 9),)):
             tuft(c, x, y - 1, 3 if post else 4, 1)
     if kind == 'given' and not winter:                        # it has got as far as the top, and flowers there
         for i in range(12):
@@ -599,7 +596,12 @@ def fence(n, winter=False, kind=None):
         c.c[Y - 13, X + 8:X + 13] = -1
     if n & 10:
         c.c[:, :X] = c.c[:, X + 16:] = -1
-    return done(c, X + 8, cut=(X, X + 15) if n & 10 else None)
+    made, about = done(c, X + 8, cut=(X, X + 15) if n & 10 else None)
+    air = Y + 15 - int(np.nonzero(c.a.any(axis=1))[0].max())
+    if air:                                                   # a rail alone hangs over its ground, which is the posts': stood on its own lowest pixel it left a gap at each
+        whole = Cel(made.w, made.h + air); whole.put(made, 0, 0)
+        made, about['foot'][1] = whole, about['foot'][1] + air
+    return made, about
 
 
 def gate(shut, winter=False):
@@ -1583,7 +1585,7 @@ def pieces():
              toy_boat=toy_boat(), pouch=pouch(), letter=letter(), shrine=shrine(), statue=statue())
     for n in range(16):
         p['fence_%d' % n], p['fence_%d_snow' % n] = fence(n), fence(n, True)
-    for kind in ('rail', 'given', 'down'):
+    for kind in ('rail', 'given'):
         p['fence_5_' + kind], p['fence_5_%s_snow' % kind] = fence(5, False, kind), fence(5, True, kind)
     p.update(tag_bell=tag_bell(), dye_tubs=dye_tubs(), sundial=sundial(), bird_table=bird_table(), window_box_cat=window_box_cat())
     p.update(planter=planter(), planter_2=planter(2), planter_3=planter(3))

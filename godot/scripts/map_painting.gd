@@ -204,6 +204,12 @@ func holds(map_id: String) -> bool:
 	return on_page().any(func(sheet: Dictionary) -> bool: return sheet["id"] == map_id)
 
 
+## Whether whoever stands round the hero is on this page too: not from a room,
+## its people on its own floor (Atlas.outside).
+func sees_folk() -> bool:
+	return home and holds(world.map.id)
+
+
 ## Where `map_id`'s cell (0, 0) lies on the page (it must be on it).
 func at_of(map_id: String) -> Vector2i:
 	for sheet: Dictionary in on_page():
@@ -274,6 +280,7 @@ func mark_boxes() -> Array[Rect2]:
 	var boxes: Array[Rect2] = []
 	if home:
 		boxes.append(_hero_box().grow(1.0))
+	if sees_folk():
 		for villager in MapPlaces.givers(world):
 			marked.append(Vector2i((villager.position / 16.0).floor()) + at_of(world.map.id))
 	for cell in marked:
@@ -400,7 +407,7 @@ func _draw() -> void:
 	# The gates the story keeps shut, a red cross named beside it.
 	for gate: Dictionary in gates:
 		_stamp(_center(gate["cell"]), "shut")
-	if home:
+	if sees_folk():
 		var hero_at := at_of(world.map.id)
 		for villager in MapPlaces.givers(world):
 			_stamp(_center(Vector2i((villager.position / 16.0).floor()) + hero_at), "quest")

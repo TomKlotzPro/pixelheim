@@ -44,7 +44,7 @@ counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_scre
 # her price as an inn bed asks it (PIX-690: a second E bought the night
 # here, Sleep there): Sleep or Not tonight, E waiting till one is chosen.
 # And Maren's tin left with Esc stays shut: no letters taken.
-tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,e --lang en | open=dialogue_box gold=30 next=slimes said=A night here costs 10 gold\. answers=Sleep / Not tonight | town trade quest
+tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,e --lang en | open=dialogue_box gold=30 next=slimes said=A night here costs 10 gold\. answers=Sleep / Not today | town trade quest
 tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept | town trade quest
 tent-not-tonight | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,s,e --lang en | open=none gold=30 | town trade quest
 tin-left | --map town --town-tier 0 --delivered slime_trouble talk --keys e,esc | open=none next=tin | town story

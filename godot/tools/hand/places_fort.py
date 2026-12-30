@@ -224,7 +224,18 @@ def tub(full):
 
 # ------------------------------------------------------------------ the fort
 
-TOWER = ['ww.ww.ww', 'wwwwwwww', '.wwwwww.', '.wwwwww.', '.ww..ww.', '.ww..ww.', '.wwwwww.', 'wwwwwwww']
+TOWER = '''
+ww.www.ws
+ww.www.ws
+wwwwwwwss
+.sssssss.
+.wwwwwws.
+.wwwdwws.
+.wwwdwws.
+.wwwwwws.
+.wwwwwws.
+.wwwwwws.
+wwwwwwwss'''.split()
 
 
 def banner(ramp, t, worn=False):
@@ -246,8 +257,7 @@ def banner(ramp, t, worn=False):
     fall = c.c.copy()
     hem = cloth & ((np.abs(xx - cx) == 8) | (yy == 16))
     c.fill(hem, 'hide', np.clip(3 + fall % 8 - t, 1, 5))
-    tower = Cel(c.w, c.h); tower.map(cx - 4, 24, TOWER, {'w': C('ivory', 3)})
-    c.fill(tower.a & cloth & ~((xx + yy * 3) % 23 == 0) if worn else tower.a, 'ivory', np.clip((2 if worn else 3) + fall % 8 - t, 1, 4))
+    c.map(cx - 4, 22, TOWER, {'w': C('ivory', 2 if worn else 3), 's': C('ivory', 1 if worn else 2), 'd': C(ramp, t - 1)})   # flat: in folds it was two letters
     c.shade(cloth & (yy < 16), -1)
     if worn:
         patch(c, cx + 1, 38, 6, 5, 'ash', 3, .2)

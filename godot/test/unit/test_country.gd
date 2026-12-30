@@ -59,6 +59,10 @@ func test_every_flag_is_drawn_for_the_walls_and_to_stand() -> void:
 			var flag := "%s_%s" % [cloth["id"], device["id"]]
 			assert_true(WorldArt.has(Rampart.FAMILY, "rampart_10_banner_" + flag), flag)
 			assert_true(WorldArt.has("things", "standard_" + flag), flag)
+		# The crown's arms and its crates wear the cloth alone (WorldArt.texture).
+		for piece: String in ["spear_rack", "supply_crates"]:
+			var dressed := "%s_%s" % [piece, cloth["id"]]
+			assert_true(WorldArt.has("things", dressed), dressed)
 
 
 func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:

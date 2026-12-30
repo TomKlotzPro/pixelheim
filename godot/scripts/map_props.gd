@@ -163,12 +163,12 @@ static func fence(cells: Array, cell: Vector2i) -> String:
 
 
 ## The picture of the fence on `cell`, its neighbours `mask`. A run up the
-## screen has a post every other cell and the rail between them; one post in
-## five has given way, and one rail in five is down.
+## screen has a post every other cell and the rail between them, never down
+## (from the side the flower garden's read as a broken fence); one post in
+## five has given way.
 static func _joined(mask: int, cell: Vector2i) -> String:
 	if mask != 5:
 		return "fence_%d" % mask
-	var worn := absi(hash([cell.x, cell.y, WEAR])) % 5 == 0
-	if posmod(cell.y, 2) == 0:
-		return "fence_5_given" if worn else "fence_5"
-	return "fence_5_down" if worn else "fence_5_rail"
+	if posmod(cell.y, 2) == 1:
+		return "fence_5_rail"
+	return "fence_5_given" if absi(hash([cell.x, cell.y, WEAR])) % 5 == 0 else "fence_5"

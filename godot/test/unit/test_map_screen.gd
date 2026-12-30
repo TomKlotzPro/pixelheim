@@ -135,6 +135,19 @@ func test_in_town_the_map_opens_on_the_town_and_choosing_turns_the_page() -> voi
 	screen.close()
 
 
+## A room drew a scrap of floor on a bare page: from inside one the map opens on
+## the place its door gives on, the hero's pin at that door.
+func test_in_a_room_the_map_opens_on_the_place_outside() -> void:
+	var opened := _open("town_inn")
+	var screen: MapScreen = opened[0]
+	assert_eq([screen.painting.map.id, screen.title.text], ["town", Catalog.place_name("town")])
+	assert_true(screen.painting.home, "the hero is on it")
+	assert_eq(screen.painting.places.hero_cell() - screen.painting.at_of("town"), Vector2i(50, 12), "at the inn's door")
+	assert_false("town_inn" in screen.pages, "the room is no page")
+	assert_false(screen.painting.sees_folk(), "its people are not on the village's streets")
+	screen.close()
+
+
 ## PIX-639: the board said « Its lair is marked on your map », and M opened
 ## on the village, the lair a page away: its « where » opens the map on it.
 func test_the_boards_where_opens_the_map_on_the_lairs_page() -> void:

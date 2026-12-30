@@ -45,9 +45,12 @@ static func named(name: String, start := "") -> Array:
 ## One of `piece`'s pictures, or what shines of it at night (`lit`: null where
 ## nothing of the family does).
 static func texture(name: String, piece: String, frame := 0, lit := false) -> AtlasTexture:
-	# The crown's standard is hung with the flag the country has (Realm.flag).
+	# The crown's standard is hung with the flag the country has (Realm.flag),
+	# and its arms and its crates wear that flag's cloth.
 	if piece == "standard_crown":
 		piece = "standard_" + Realm.flag(GameState.settlement)
+	elif piece in ["spear_rack", "supply_crates"]:
+		piece += "_" + Realm.flag(GameState.settlement).get_slice("_", 0)
 	var key := "%s/%s/%d/%s" % [name, piece, frame, lit]
 	if not _cuts.has(key):
 		var sheet := (LIT if lit else SHEET) % name

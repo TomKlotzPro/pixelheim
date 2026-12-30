@@ -51,6 +51,8 @@ var _held := 0
 ## the Ashenreach's).
 var pages: Array[String] = []
 var page := ""
+## The map the hero is on, or from a room the one outside it (Atlas.outside).
+var here := ""
 ## The page the bounty board's « where » asked for, and the map it was read
 ## on, by its MapData's instance id: the next opening shows it, once, and only
 ## on that map (each loads a map anew, so a walk or another save lets it go).
@@ -87,14 +89,15 @@ var _village_for := ""
 func _open() -> void:
 	closing_actions = [&"map"]
 	layer = 5
+	here = Atlas.outside(world.map).get("mapId", world.map.id)
 	dim()
 	_add_title()
 	_add_page()
 	_add_list()
 	_add_legend()
-	pages = Atlas.pages(GameState.world.discovered, world.map.id)
-	page = Atlas.page_of(world.map.id)
-	selected = Waypoints.first_on(usable, world.map.id)
+	pages = Atlas.pages(GameState.world.discovered, here)
+	page = Atlas.page_of(here)
+	selected = Waypoints.first_on(usable, here)
 	var wanted: String = asked.get("page", "")
 	if asked.get("on", 0) == world.map.get_instance_id() and wanted in pages and wanted != page:
 		page = wanted
@@ -109,7 +112,7 @@ func _add_title() -> void:
 	heading.position = UiStyle.TITLE_AT
 	heading.add_theme_constant_override("separation", 20)
 	add_child(heading)
-	title = UiStyle.title(_named(world.map.id))
+	title = UiStyle.title(_named(here))
 	heading.add_child(title)
 	pager = HBoxContainer.new()
 	pager.add_theme_constant_override("separation", 10)
@@ -297,13 +300,13 @@ func show_waypoint(id: String) -> void:
 func _show() -> void:
 	list.highlight()
 	var destination: Dictionary = usable[selected] if selected >= 0 else {}
-	var on_page := Atlas.sheets(page, GameState.world.discovered, world.map.id)
+	var on_page := Atlas.sheets(page, GameState.world.discovered, here)
 	var sizes := {}
 	var home := false
 	for sheet: Dictionary in on_page:
 		sheet["map"] = map_of(sheet["id"])
 		sizes[sheet["id"]] = sheet["map"].size
-		home = home or sheet["map"] == world.map
+		home = home or sheet["id"] == here
 	var size := Atlas.page_size(on_page, sizes)
 	var px := Atlas.tile_px(size, MAP_BOX)
 	Atlas.centre(on_page, size, MAP_BOX / px)

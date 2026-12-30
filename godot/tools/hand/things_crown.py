@@ -78,7 +78,7 @@ def round_shield(n, x, y, r=5.6):
     ball(n, x, y, 1.7, 1.7, 'slate', (5, 4, 3, 2))
 
 
-def spear_rack():
+def spear_rack(cloth='red'):
     """The crown's arms as they came in from the drill, a pennon on whichever had one left; and one of the nine helmets, resting."""
     c, yy, xx = canvas(42, 58)
     g, x0, x1 = 50, 8, 27
@@ -91,7 +91,7 @@ def spear_rack():
             n.rect(x, top + 3, x, g - 6, C(T, 4)); n.rect(x + 1, top + 3, x + 1, g - 6, C(T, 2))
             n.map(x - 2, top - 2, ['..5..', '.454.', '.443.', '.343.', '..3..'], STEEL)
             if flag:
-                n.map(x + 2, top + 4, ['RRr..', 'RRRrr', 'RRr..', 'r....'], {'R': C('red', 2), 'r': C('red', 1)})
+                n.map(x + 2, top + 4, ['RRr..', 'RRRrr', 'RRr..', 'r....'], {'R': C(*CLOTHS[cloth][1]), 'r': C(*CLOTHS[cloth][2])})
         lay(c, spear)
     lay(c, level, x0 - 1, 31, x1 + 3, 33, 3, 3)
     lay(c, round_shield, 22, 38)
@@ -115,13 +115,13 @@ dccccbbaa..
 ..baaaa....""".split()
 
 
-def supply_crates():
+def supply_crates(cloth='red'):
     """A week of the crown's dinners: a crate with its mark on it, two sacks, and a kettle that has seen more war than any of them."""
     c, yy, xx = canvas(44, 46)
     g = 38
     lay(c, bag, 27, g - 1, 5.8, 7.4, -1, False, False)
     lay(c, crate_box, 7, g - 11, 15, 12, 7)
-    c.map(11, g - 8, ['R.R.R', 'RRRRR', 'rrrrr'], {'R': C('red', 1), 'r': C('red', 0)})
+    c.map(11, g - 8, ['R.R.R', 'RRRRR', 'rrrrr'], {'R': C(*CLOTHS[cloth][2]), 'r': C('red', 0) if cloth == 'red' else C(*CLOTHS[cloth][2])})
     lay(c, bag, 24, g, 5.2, 5.4, 1, True, False)
     lay(c, lambda n: n.map(9, g - 23, KETTLE, key(oldcopper='.abcd') | {'k': C('blackiron', 3)}))
     ink(c)
@@ -190,4 +190,5 @@ def rod_(n, a, b, t):
 
 def pieces():
     flags = {'standard_%s_%s' % (cloth, device): standard(cloth, device) for cloth in CLOTHS for device in BORNE}
-    return dict(flags, standard_crown=standard(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt())
+    arms = {'%s_%s' % (draw.__name__, cloth): draw(cloth) for draw in (spear_rack, supply_crates) for cloth in CLOTHS}
+    return dict(flags, **arms, standard_crown=standard(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt())

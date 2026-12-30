@@ -77,6 +77,17 @@ static func page_of(map_id: String) -> String:
 	return REACH if ReachPlane.holds(map_id) else map_id
 
 
+## Where a room's door gives on ({"mapId", "x", "y"}), {} anywhere else: four
+## walls have nothing to chart, so from inside them the map opens on the place
+## outside, the hero's pin at that door.
+static func outside(map: MapData) -> Dictionary:
+	if Ways.indoors(map):
+		for cell: Vector2i in map.portals:
+			if Ways.kind_of(map, cell) == "door":
+				return map.portals[cell]
+	return {}
+
+
 ## The pages the map screen turns through: the page of every map in ORDER
 ## the hero has found, and of the one they stand on wherever it is (a room
 ## in town, which isn't a page of its own, comes first), each once.
