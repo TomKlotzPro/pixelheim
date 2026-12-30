@@ -134,7 +134,7 @@ def den_cask():
     c.fill(spill, 'moss', 3); c.fill(spill & ~move(spill, 0, -1), 'moss', 0); c.fill(spill & (np.abs((xx - yy * .6) % 9 - 4) < .7), 'moss', 2); c.fill(spill & (xx > mx + 5), 'moss', 1)
     c.map(int(mx) - 14, y1 - 4, ['...34', '.3445', '34553', '1332.', '1....'], {q: C('ivory', int(q) - 1) for q in '12345'})
     c.map(int(mx) - 2, 3, ['.77.', '7887', '.77.'], {'7': C('gilt', 1), '8': C('gilt', 3)})
-    return stand(c, 3, 1, lies=[int(mx), y1 - 7], takes=22)                   # nobody wider than 22 px a side gets in
+    return stand(c, 3, 1, lies=[int(mx), y1 - 7], takes=22, low=True)         # nobody wider than 22 px a side gets in, nor sits up
 
 
 def perch_oak():
@@ -172,7 +172,7 @@ def ledge_cat():
         c.map(x - 1, 14, ['.9.', '998', '.8.', '9.8'], {'9': C('gilt', 3), '8': C('gilt', 1)})
     c.map(66, 20, ['r', 'r', 'r', 'R'], {'r': C('wine', 3), 'R': C('wine', 4)}); c.map(64, 24, ['.234.', '23443', '22332', '.122.'], {q: C('wine', int(q)) for q in '1234'})   # a ball of wool, on its last thread
     c.map(6, 23, ['.lk.', 'lkkk', 'kkkj'], {'l': C('slate', 4), 'k': C('slate', 3), 'j': C('slate', 1)})   # the bowl, on its way to the edge
-    return hang(c, 5, lies=[56, 15])
+    return hang(c, 5, lies=[56, 15], low=True)
 
 
 def slates():

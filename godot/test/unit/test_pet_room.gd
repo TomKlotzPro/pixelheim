@@ -33,26 +33,60 @@ func test_hortense_writes_once_whoever_she_is_to_them() -> void:
 	assert_ne(PetHome.written([]), PetHome.written(["hortense_met"]))
 
 
-## Nine places, no two the same, each drawn with where one lies in it, on the
-## room's picture and with open floor under it to get down to.
-func test_every_kind_has_its_own_place() -> void:
+## The room as one walks it, its furniture in the way.
+func _room() -> MapData:
 	var map := MapData.load_by_id(PetHome.ROOM)
 	for cell: Vector2i in RoomArt.plan(PetHome.ROOM, map.grid)["blocked"]:
 		map.grid[cell] = "wall"
-	assert_eq(PetHome.PLACES.size(), 9)
+	return map
+
+
+## Nine places, no two the same, each drawn with where one lies in it, on the
+## room's picture and with open floor under it to get down to.
+func test_every_kind_has_its_own_place() -> void:
+	var map := _room()
+	var places: Dictionary = RoomArt.layouts()[PetHome.ROOM]["places"]
+	assert_eq(places.size(), 9)
 	var spots := []
-	for id: String in PetHome.PLACES:
+	for id: String in places:
 		var place := PetHome.lies(id)
-		assert_false(place.is_empty(), "%s: its %s is in the room" % [id, PetHome.PLACES[id]])
 		assert_true(Rect2(32, 0, map.size.x * 16 - 64, map.size.y * 16 - 32).has_point(place["at"]), "%s within the walls" % id)
 		assert_true(map.is_walkable(Packs.cell_of(PetHome.floor_under(map, place["at"]))), "%s can get down from it" % id)
 		assert_true(spots.all(func(other: Vector2) -> bool: return other.distance_to(place["at"]) > 40.0), "%s has it to itself" % id)
 		spots.append(place["at"])
 	for row: Dictionary in Pets.data()["kinds"]:
-		assert_true(PetHome.PLACES.has(row["id"]), "%s, in the game, has one" % row["id"])
+		assert_true(places.has(row["id"]), "%s, in the game, has one" % row["id"])
 	var before := PetHome.lies("fox", 35.0)
 	assert_gt(before["at"].y, PetHome.lies("fox")["at"].y, "a fox too big for the cask lies before it")
 	assert_eq([PetHome.floor_under(map, before["at"]), before["on"]], [before["at"], before["at"].y], "on open floor, on its own line")
+
+
+## Whoever it is and however big: from somewhere on the floor by its place E
+## finds it, and from right under it, turned to it. The slab's was missed: its
+## line runs at the feet of whoever stands against it.
+func test_e_finds_each_of_them_where_it_lies() -> void:
+	_beside("dog")
+	add_child(_world)
+	_world.foes.fighting = false
+	_world.map = _room()
+	_world.actors = autofree(Node2D.new())
+	add_child(_world.actors)
+	for row: Dictionary in Pets.data()["kinds"]:
+		for age in [0, 4]:
+			GameState.settlement.pets = {}
+			_castle([row["id"]])
+			Pets.kept(GameState.settlement, row["id"])["xp"] = _xp_of(age)
+			GameState.world.steps = range(0, DayNight.DAY_CYCLE_STEPS, 10).filter(func(steps: int) -> bool: return PetHome.doing(row["id"], steps) == PetHome.SLEEPS)[0]
+			Lodger.house(_world)
+			var one: Lodger = get_tree().get_first_node_in_group(Lodger.GROUP)
+			var under := Packs.cell_of(PetHome.floor_under(_world.map, PetHome.lies(row["id"], one.pet.half)["at"] + Vector2(0, 14)))
+			_hero.facing = Vector2.UP
+			for off in [-1, 0, 1]:
+				_hero.global_position = Packs.middle(under + Vector2i(off, 0)) - Vector2(0, 4)
+				assert_eq(Lodger.before(_world), one, "%s, age %d, from %d beside" % [row["id"], age, off])
+			_hero.facing = Vector2.DOWN
+			assert_null(Lodger.before(_world), "%s, age %d: not with their back to it" % [row["id"], age])
+			one.pet.free()
 
 
 func test_who_is_at_home() -> void:
@@ -102,3 +136,6 @@ func test_the_one_asked_along_goes_and_the_other_comes_home() -> void:
 	assert_false(cat.is_in_group("decor"), "it goes with them through the door")
 	assert_false(dog.is_physics_processing())
 	assert_almost_eq(dog.position.x, float(PetHome.lies("dog")["at"].x), 1.0, "in its own basket")
+	var after: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	after.apply(SaveCodec.normalize(SaveCodec.reread(GameState.to_dict())))
+	assert_eq([Pets.beside(after.settlement), PetHome.at_home(after.settlement)], ["cat", ["dog"]], "and the save has it so")

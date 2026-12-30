@@ -179,17 +179,26 @@ static func before(world: World) -> Lodger:
 	var best: Lodger = null
 	var hero := world.player.global_position
 	for one: Lodger in world.get_tree().get_nodes_in_group(GROUP):
-		var at := one.pet.global_position
+		var at := one._nearest(hero)
 		if one._leap < 0.0 and not one._leaves and one.pet.in_reach() and world.player.facing.dot(hero.direction_to(at)) > 0.5 \
-				and (best == null or at.distance_to(hero) < best.pet.global_position.distance_to(hero)):
+				and (best == null or at.distance_to(hero) < best._nearest(hero).distance_to(hero)):
 			best = one
 	return best
+
+
+## What of it is nearest the hero, where it is drawn: on the slab its own line
+## runs at their feet, and it may lie long.
+func _nearest(hero: Vector2) -> Vector2:
+	var at := pet.global_position + Vector2(0, _up)
+	return Vector2(clampf(hero.x, at.x - pet.half * 0.6, at.x + pet.half * 0.6), at.y)
 
 
 ## Stroked as it is beside them; its joy over, whether it comes along, if they
 ## are still there.
 func stroked() -> void:
+	var hero := pet.world.player
 	pet.stroke()
+	hero.face(_nearest(hero.global_position) - hero.global_position)
 	await get_tree().create_timer(Pet.GLAD_S + 0.1, false).timeout
 	if is_inside_tree() and Screen.holds() == 0 and pet.in_reach():
 		_ask()
@@ -199,7 +208,7 @@ func _ask() -> void:
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	var beside := pet.world.pet
 	box.npc = {"id": "lodger", "name": pet.called, "head": pet.head(), "lines": [Text.t("Come along?") if beside == null else Text.t("Come along? %s would stay here.") % beside.called]}
-	box.choices = [Text.t("Come along"), Text.t("Stay by the fire")]
+	box.choices = [Text.t("Come on, then"), Text.t("Stay by the fire")]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
 			comes()

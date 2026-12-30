@@ -7,14 +7,6 @@ class_name PetHome
 ## Its map, and what bars the hall's door to it (`barred`, Ways).
 const ROOM := "pet_room"
 const DOOR := "pets"
-## Each kind's own place, by the piece of the room it lies on (its picture's
-## `lies`): the nine there will be.
-const PLACES := {
-	"dog": "basket_big", "cat": "ledge_cat", "griffin": "nest_great", "ram": "straw_bed", "fox": "den_cask",
-	"owl": "perch_oak", "bear": "rug_wool", "lion": "rug_best", "dragonet": "slab_warm",
-}
-## No sitting up in a cask, nor under a ceiling.
-const LOW := ["cat", "fox"]
 const SLEEPS := "sleep"
 const SITS := "sit"
 const ABOUT := "about"
@@ -32,24 +24,36 @@ static func _own(town: SettlementState) -> Dictionary:
 ## Who isn't walking with the hero, of the kinds the game has.
 static func at_home(town: SettlementState) -> Array:
 	return _own(town).keys().filter(func(id: String) -> bool:
-		return id != Pets.beside(town) and PLACES.has(id) and Pets.data()["kinds"].any(func(row: Dictionary) -> bool: return row["id"] == id))
+		return id != Pets.beside(town) and not Pets.kind(id).is_empty())
+
+
+## The room's own table (interiors.json): whose place is which of its pieces
+## (`places`), and who is up while the others sleep (`up_at_night`).
+static func _room() -> Dictionary:
+	return RoomArt.layouts()[ROOM]
+
+
+## The piece of the room `id` has for its own; one the table doesn't know
+## shares the first.
+static func _place(id: String) -> Dictionary:
+	var name: String = _room()["places"].get(id, _room()["places"].values()[0])
+	for laid: Array in _room()["pieces"]:
+		if laid[0] == name:
+			return RoomArt.piece(laid)
+	return {}
 
 
 ## Where `id` lies in its place, in the room's pixels (`at`), and the line it
 ## is sorted on there (`on`): over the piece it lies in, or on the floor before
 ## one it has outgrown (`takes`, the widest half that gets in: the cask's).
 static func lies(id: String, half := 0.0) -> Dictionary:
-	for laid: Array in RoomArt.layouts()[ROOM]["pieces"]:
-		if laid[0] == PLACES[id]:
-			var piece := RoomArt.piece(laid)
-			var about := WorldArt.about(piece["family"], piece["name"])
-			var said: Array = about["lies"]
-			var at: Vector2 = piece["foot"] - WorldArt.foot(piece["family"], piece["name"]) + Vector2(float(said[0]), float(said[1]))
-			if half > float(about.get("takes", INF)):
-				at.y = piece["foot"].y + 14.0
-				return {"at": at, "on": at.y}
-			return {"at": at, "on": piece["foot"].y + 0.5 if piece["way"] == "stands" else at.y}
-	return {}
+	var piece := _place(id)
+	var about := WorldArt.about(piece["family"], piece["name"])
+	var at: Vector2 = piece["foot"] - WorldArt.foot(piece["family"], piece["name"]) + Vector2(about["lies"][0], about["lies"][1])
+	if half > float(about.get("takes", INF)):
+		at.y = piece["foot"].y + 14.0
+		return {"at": at, "on": at.y}
+	return {"at": at, "on": piece["foot"].y + 0.5 if piece["way"] == "stands" else at.y}
 
 
 ## The first open floor under `at`: where one gets down to from its place.
@@ -63,12 +67,14 @@ static func floor_under(map: MapData, at: Vector2) -> Vector2:
 
 
 ## What `id` does at this hour: asleep at night in its place, and by day by
-## turns about the room, sitting up or asleep; an owl the other way round.
+## turns about the room, sitting up or asleep; an owl the other way round. No
+## sitting up in a cask, nor under a ceiling (its picture's `low`).
 static func doing(id: String, steps: int) -> String:
-	if DayNight.is_night(steps) != (id == "owl"):
+	if DayNight.is_night(steps) != (id in _room()["up_at_night"]):
 		return SLEEPS
 	var now: String = [ABOUT, ABOUT, SITS, SLEEPS][hash([id, steps / 60]) % 4]
-	return SLEEPS if now == SITS and id in LOW else now
+	var piece := _place(id)
+	return SLEEPS if now == SITS and WorldArt.about(piece["family"], piece["name"]).get("low", false) else now
 
 
 ## Hortense's word that the room is there: the key it is remembered by, ""

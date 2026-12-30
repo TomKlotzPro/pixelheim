@@ -717,6 +717,18 @@
       "door": -20,
       "things": [["bush_1", 0.2, 5.0], ["bush_2", 0.0, 10.4], ["bush_3", 30.2, 11.6], ["flowerbed_blue", 6.0, 14.4], ["flowerbed_yellow", 20.0, 14.4]]
     },
+    "places": {
+      "dog": "basket_big",
+      "cat": "ledge_cat",
+      "griffin": "nest_great",
+      "ram": "straw_bed",
+      "fox": "den_cask",
+      "owl": "perch_oak",
+      "bear": "rug_wool",
+      "lion": "rug_best",
+      "dragonet": "slab_warm"
+    },
+    "up_at_night": ["owl"],
     "pieces": [
       ["window_stone", 2, 0, 8],
       ["slates", 5, 0],
