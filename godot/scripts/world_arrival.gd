@@ -114,6 +114,23 @@ func draw_again() -> bool:
 	return true
 
 
+## The hero's own map drawn again with what has just been built or has grown
+## there (Stage.after_board): hidden, a little of each frame, then in the old
+## one's place with nothing of it to see, for its tour to open in that same
+## frame. True once it is; false when the hero went elsewhere meanwhile: it is
+## told as they come back.
+func draw_grown() -> bool:
+	# Begun for the gate near by, or before this was built.
+	drop_ahead()
+	var place := world.map.id
+	var here := func() -> bool: return world.is_inside_tree() and world.map.id == place and not world.crossing.passing
+	while here.call() and not draw_again():
+		if _ahead != null:
+			_ahead.budget = MapAhead.BUDGET_MS
+		await get_tree().process_frame
+	return here.call()
+
+
 ## `place` as it was drawn ahead of the gate, if that is still how it stands
 ## (minutes can pass before the hero walks through); else `place` itself, to
 ## be drawn anew.

@@ -72,6 +72,8 @@ func _open() -> void:
 	# Every building on the tour shows its ruin until its stop: none is seen
 	# finished before it rises.
 	for stop in stops:
+		if stop.has("crowd"):
+			OpenGround.gather(world.view, stop)
 		if stop.has("set"):
 			world.actors.add_child(stop["set"])
 	if world.map.id == "town":
@@ -137,8 +139,9 @@ func _gather(stop: Dictionary) -> void:
 		elif not known.is_empty():
 			_folk.append(_stand_in(known))
 			_listen(_folk.back(), stop["called"][id], stop["hero"])
-	# Clear of what the square is dressed with that day.
-	var spots: Array = stop["crowd"].filter(func(at: Vector2) -> bool: return world.map.is_walkable(Packs.cell_of(at)))
+	# On open ground (OpenGround.gather), and not over one who stays.
+	var staying := about.slice(stop["crowd"].size()).map(func(villager: Npc) -> Rect2: return villager.figure())
+	var spots: Array = stop["crowd"].filter(func(at: Vector2) -> bool: return not staying.any(func(figure: Rect2) -> bool: return figure.intersects(Rect2(at + OpenGround.FIGURE.position, OpenGround.FIGURE.size))))
 	for i in mini(about.size(), spots.size()):
 		_come.append(about[i])
 		_listen(about[i], spots[i], stop["hero"])
@@ -381,8 +384,12 @@ func close() -> void:
 		_stand_hero(_hero_was[0], _hero_was[1])
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
 	world.lights.process_mode = Node.PROCESS_MODE_INHERIT
-	world.camera_rig.follows = true
+	# The camera eases back to the hero from the last thing it looked at.
+	var seen := world.camera_rig.camera.global_position
 	world.camera_rig.cut()
+	if not GameState.settings.reduce_motion:
+		world.camera_rig.camera.global_position = seen
+	world.camera_rig.take_back()
 	super.close()
 	if on_done.is_valid():
 		on_done.call()

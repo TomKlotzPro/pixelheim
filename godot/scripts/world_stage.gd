@@ -379,24 +379,25 @@ func festival() -> void:
 		world.add_child(petals)
 
 
-## Back from the board with something built: the town redraws around the
-## hero, then shows it (Passage.REDRAW: no door, whoever walks it stays).
+## Back from the board with something built: the town is drawn again round the
+## hero with nothing of it to see, and its tour opens in that same frame, what
+## is new kept down till its own moment (RebuildRise).
 func after_board() -> void:
 	# The game quit with the board open (PIX-504): the ledger leaves a tree
 	# the world has left already, and there is no town to draw.
 	if not world.is_inside_tree():
 		return
-	if GameState.reveals.is_empty() or world.map.id != "town" or not await world.hushed_build():
+	if GameState.reveals.is_empty() or world.map.id != "town" or not await world.arrival.draw_grown():
 		return
-	world.go(world.load_map("town"), world.player_cell, Passage.REDRAW)
+	play_reveals()
 
 
 ## A piece of post handed over at a hub that it made grow (PIX-324): the
-## place redraws around the hero, then has its tour.
+## place is drawn again the same way, then has its tour.
 func after_post() -> void:
-	if world.map == null or Hubs.news(GameState.post, world.map.id).is_empty() or not await world.hushed_build():
+	if world.map == null or Hubs.news(GameState.post, world.map.id).is_empty() or not await world.arrival.draw_grown():
 		return
-	world.go(world.load_map(world.map.id), world.player_cell, Passage.REDRAW)
+	play_hub_tour()
 
 
 ## A hub's tour of its own (PIX-324, Hubs): the first time the hero is at a
@@ -562,12 +563,13 @@ func change_flag() -> void:
 	world.add_child(tour)
 
 
-## Its flag up, that evening's feast: the town drawn again as it is dressed
-## for one, then shown.
+## Its flag up, that evening's feast: hours on, so out of the dark, the town
+## drawn again as it is dressed for one, then shown.
 func _sit_down() -> void:
 	Country.sit_down(GameState)
 	GameState.reveals.append("supper:")
-	after_board()
+	if world.map.id == "town" and await world.hushed_build():
+		world.go(world.load_map("town"), world.player_cell, Passage.REDRAW)
 
 
 ## By day, with no bell rung: there are people about.
