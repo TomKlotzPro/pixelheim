@@ -23,6 +23,19 @@ const LOOKS := {
 const USED := ["bed", "hearth", "forge", "coals", "anvil", "cauldron", "stairwell"]
 ## A seat may stand tucked under a table.
 const SEATS := ["stool", "chair_left", "chair_right", "chair_front", "chair_back"]
+## How much of the smaller of two pictures one may cover: the outline two
+## neighbours share.
+const TOUCH := 0.03
+## What may stand before what all the same, by how their names begin, and why;
+## the one behind keeps two thirds of itself in sight.
+const TUCKED := [
+	["table_", "chair_", "a chair drawn up to its table"],
+	["desk", "chair_front", "the writer's, behind the desk"],
+	["table_long", "stool", "a stool on the table's far side"],
+	["stool", "table_long", "one on its near side, before its legs"],
+]
+## The castle's hall answers for itself while it is built anew.
+const HALL := "town_house@4"
 const STEPS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 
@@ -120,6 +133,67 @@ func test_every_piece_has_its_own_place() -> void:
 							continue
 						assert_false(stood.has(cell), "%s: the %s at %s on the %s" % [said, piece["name"], cell, stood.get(cell, "")])
 						stood[cell] = piece["name"]
+
+
+## Nothing stands on anything (Tom, before a basket drawn over a cooking pot):
+## no picture covers more than an outline of another, whatever the house has
+## bought, but for a seat at its table (TUCKED).
+func test_no_picture_covers_another() -> void:
+	var masks := {}
+	for key: String in ROOMS:
+		if key == HALL:
+			continue
+		var bare := _map(key).grid
+		for steps: Dictionary in _together(key):
+			var pieces := (RoomArt.plan(key, bare, steps)["pieces"] as Array).filter(func(piece: Dictionary) -> bool: return piece["way"] != "flat")
+			pieces.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _nearness(a) < _nearness(b))
+			for i in pieces.size():
+				for j in i:
+					var shared := Rect2i(_drawn(pieces[i]).intersection(_drawn(pieces[j])))
+					if not shared.has_area():
+						continue
+					var front := _mask(masks, pieces[i])
+					var behind := _mask(masks, pieces[j])
+					var hidden := 0
+					for y in range(shared.position.y, shared.end.y):
+						for x in range(shared.position.x, shared.end.x):
+							var at := Vector2i(x, y)
+							if front.get_bitv(at - Vector2i(_drawn(pieces[i]).position)) and behind.get_bitv(at - Vector2i(_drawn(pieces[j]).position)):
+								hidden += 1
+					var said := "%s %s: the %s at %s over the %s at %s" % [key, steps, pieces[i]["name"], pieces[i]["foot"], pieces[j]["name"], pieces[j]["foot"]]
+					if TUCKED.any(func(pair: Array) -> bool: return pieces[i]["name"].begins_with(pair[0]) and pieces[j]["name"].begins_with(pair[1])):
+						assert_lt(hidden, behind.get_true_bit_count() / 3, said)
+					elif hidden > 0:
+						assert_lt(hidden, mini(front.get_true_bit_count(), behind.get_true_bit_count()) * TOUCH, said)
+
+
+## The ways that bring every two pieces a room may hold side by side: bare,
+## then every two steps of two of the house's improvements.
+func _together(key: String) -> Array:
+	var alone := _furnished(key).filter(func(steps: Dictionary) -> bool: return steps.size() == 1)
+	var out := [{}]
+	for one: Dictionary in alone:
+		out.append(one)
+		out.append_array(alone.filter(func(other: Dictionary) -> bool: return other.keys()[0] > one.keys()[0]).map(func(other: Dictionary) -> Dictionary: return one.merged(other)))
+	return out
+
+
+## What is drawn over what: what hangs under all, then by the foot, a bed by
+## its head (RoomsLayer.furnish).
+func _nearness(piece: Dictionary) -> float:
+	return -1.0 if piece["way"] == "hung" else piece["foot"].y - (RoomArt.TILE if String(piece["name"]).begins_with("bed_") else 0)
+
+
+## The pixels `piece` draws, read once.
+func _mask(masks: Dictionary, piece: Dictionary) -> BitMap:
+	if not masks.has(piece["name"]):
+		var picture := WorldArt.texture(piece["family"], piece["name"])
+		if not masks.has(piece["family"]):
+			masks[piece["family"]] = picture.atlas.get_image()
+		var mask := BitMap.new()
+		mask.create_from_image_alpha((masks[piece["family"]] as Image).get_region(Rect2i(picture.region)))
+		masks[piece["name"]] = mask
+	return masks[piece["name"]]
 
 
 ## Something stands on every fixture's cell, and what the hero uses by facing
