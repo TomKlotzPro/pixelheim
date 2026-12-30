@@ -3,15 +3,17 @@ extends Node2D
 ## areas: combat
 ## What is seen of a skill for as long as what it left runs
 ## (PlayerLasting.share_left): the ground a field strikes, ringed in the
-## skill's light under everyone's feet, a strip going round the hero (its
-## look's "stays") and one planted where it was cast (its "stands"). It fades
-## as they end.
+## skill's light under everyone's feet, or paved (its look's "floor"), a strip
+## going round the hero (its "stays") and one planted where it was cast (its
+## "stands"). It fades as they end.
 
 const COMES := 0.2
 const GOES := 0.35
 ## The ring's edge, and the ground within it.
 const EDGE := 0.7
 const WITHIN := 0.13
+## What is laid on the ground lets a little of it through.
+const FLOOR_ALPHA := 0.8
 
 static var _rings := {}
 
@@ -42,6 +44,10 @@ static func begin(skill: Dictionary, hero: Player, centre: Vector2, wide: float)
 		ring.modulate = Color(String(look["light"])) if look["light"] != "" else UiStyle.GOLD
 		Lights.unshade(ring)
 		shown.add_child(ring)
+		if look["floor"] != "" and not GameState.settings.reduce_motion:
+			var laid := SkillFx.looping(look["floor"], null)
+			laid.modulate.a = FLOOR_ALPHA
+			shown.add_child(laid)
 	if look["stays"] != "" and not GameState.settings.reduce_motion:
 		var round_them := SkillFx.looping(look["stays"], hero)
 		round_them.z_as_relative = false

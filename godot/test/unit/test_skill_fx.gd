@@ -65,6 +65,16 @@ func test_every_skill_plays_strips_of_ours() -> void:
 			assert_ne(look["land"], "", "%s: the others land too" % skill["name"])
 
 
+## What goes on for as long as a skill runs has no end of its own; what comes up
+## each time its field strikes goes out.
+func test_what_a_skill_leaves_running_is_drawn() -> void:
+	for skill: Dictionary in _catalogue():
+		var look := ItemIcons.skill_look(skill["name"])
+		for part: String in ["stays", "stands", "floor", "field"]:
+			if look[part] != "":
+				_assert_strip(look[part], part != "field", skill["name"])
+
+
 func test_the_weapons_and_the_blows_have_theirs() -> void:
 	for weapon: String in ["bow", "staff"]:
 		_assert_strip(ItemIcons.shot(weapon), true, weapon)

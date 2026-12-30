@@ -39,7 +39,7 @@ def splash(cel, x, ground, i, wide, high=9):
             bands(cel, deep(cel, arc(x, ground - 2, near, near + high * (1.1 - .8 * u), a, a), [.7, 1.7 * (1.1 - u), .7]), LIGHT[1:4], (0, .7, 1.3))
 
 
-BLADE = ('...b...', '..bac..', '...c...', '...b...', '...c...', 'bb.b.bb', 'cabaacd', '.ddcdd.', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..',
+BLADE = ('..bac..', '..acd..', '...c...', '...b...', '...c...', 'bb.b.bb', 'cabaacd', '.ddcdd.', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..',
          '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '...ac..', '...a...', '...a...')
 
 
