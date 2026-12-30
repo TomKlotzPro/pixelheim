@@ -9,7 +9,8 @@ extends Companion
 ## says (`fights`), once the hero does and as long as they do: one that guards
 ## goes for the foe nearest them, its bark turning others on it; one that
 ## pounces waits for their blow, strikes the same foe hard and is back at their
-## side. Struck too often it lies down till the fight is over: it never dies.
+## side; one that strikes from afar keeps off that foe and out of their way to
+## it. Struck too often it lies down till the fight is over: it never dies.
 
 ## How far from the hero it keeps, past half its own body; its place's share of
 ## that behind them and to their side; and how fast that place swings round as
@@ -47,6 +48,16 @@ const LUNGE := 5.0
 const BITES := 2.0
 ## A pounce's dash.
 const DASH := 260.0
+## From afar: how near its foe's side and how far off it is well placed, past
+## half its own shoulders, and which ways round it (degrees, 0 to its right) it looks for
+## a place: a beast is only drawn from its sides, so never over it nor under it.
+## How fast what it breathes flies, how wide it strikes, and how much of its
+## head is jaws.
+const STANDS := Vector2(2.5, 3.5) * MapView.TILE
+const SIDES: Array[float] = [0.0, 180.0, 22.0, -22.0, 158.0, 202.0, 44.0, -44.0, 136.0, 224.0]
+const FLIES := 240.0
+const STRIKES_WIDE := 6.0
+const JAWS := 5
 ## Its bark: how far it is heard, how long who turned keeps to it, and how
 ## long before the next.
 const BARK_NEAR := 5.0 * MapView.TILE
@@ -83,6 +94,19 @@ const POINTS := 2.2 * MapView.TILE
 const BLEEDS := 0.08
 const BLEED_TURNS := 3
 const FROM_THE_DARK := 2.0
+## `sneeze`: what it breathes on burns by this share of its blow a turn, for so
+## many. `night_light`: how far it lights the dark. `flame`: how far past its
+## foe its fire goes on, of so many flames, one so long after another.
+## `great_fire`: so many foes this near the hero, and what it counts on each.
+const SCORCHES := 0.08
+const SCORCH_TURNS := 3
+const GLOWS := 46.0
+const GOES_ON := 2.5 * MapView.TILE
+const FLAMES := 3
+const FLAME_EVERY := 0.07
+const GREAT_FIRE := 3
+const RING := 3.0 * MapView.TILE
+const GREAT_BLOW := 1.25
 
 ## Its head's share of its height, for the HUD.
 const HEAD := 0.56
@@ -123,6 +147,11 @@ var _brings := {}
 var _smells := NO_CELL
 var _smelt := {}
 var _sniffed := false
+## Whether it is in the air (`wing`); its light in the dark; and whether its
+## great fire is spent, till the fight is over.
+var _aloft := false
+var _glow: PointLight2D
+var _spent := false
 
 
 ## The hero's animal beside them, and nobody where they have none or on a
@@ -188,6 +217,10 @@ func wear(at_age: int) -> void:
 	_shadow = EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y)
 	add_child(_shadow)
 	move_child(_shadow, 0)
+	if _glow == null and _knows("night_light"):
+		_glow = Lights.make(Vector2(0, _top() / 2.0), GLOWS, Lights.CANDLE, Lights.CANDLE_ENERGY)
+		_glow.set_meta("pulse", true)
+		add_child(_glow)
 	play("idle")
 
 
@@ -261,6 +294,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if global_position.distance_to(hero) > LOST:
 		come_up()
+	var fought := world.foes.in_fight(Foes.CALM_S)
+	_aloft = fought and _knows("wing")
+	_spent = _spent and fought
 	if down():
 		if not world.foes.in_fight(UP_AFTER) and not world.player.dead:
 			get_up(UP_WITH)
@@ -278,7 +314,7 @@ func _physics_process(delta: float) -> void:
 	elif not _brings.is_empty():
 		_fetch(delta)
 	else:
-		if not _sniffed and _still_for > SMELLS_AFTER and not world.foes.in_fight(Foes.CALM_S):
+		if not _sniffed and _still_for > SMELLS_AFTER and not fought:
 			_sniff()
 		_follow(delta)
 
@@ -304,6 +340,17 @@ func _follow(delta: float) -> void:
 		return
 	_going = false
 	_stand(delta)
+
+
+## In the air it goes straight, over whatever is between.
+func _walk_to(to: Vector2, speed: float, delta: float) -> void:
+	if not _aloft:
+		super(to, speed, delta)
+		return
+	var was := global_position
+	global_position = was.move_toward(to, speed * delta)
+	facing = Gait.steer(facing, global_position - was)
+	play("fly")
 
 
 ## Off the hero's toes as they come through it, or as it goes `to` their other
@@ -468,12 +515,16 @@ func pounces() -> bool:
 	return fights["kind"] == "pounces"
 
 
+func afar() -> bool:
+	return fights["kind"] == "afar"
+
+
 func minded() -> bool:
 	return int(fights["draws"]) > 0
 
 
 func thud() -> String:
-	return "hit_blade"
+	return fights.get("thud", "hit_blade")
 
 
 func hero_fights(took: int, foe: Enemy = null) -> void:
@@ -484,22 +535,22 @@ func hero_fights(took: int, foe: Enemy = null) -> void:
 
 
 ## A foe about, and the hero not yet at it: it stands its hackles up, or
-## crouched, its eye on the nearest.
+## crouched, or is in the air, its eye on the nearest.
 func _bristle() -> void:
 	_quiet = 0.0
 	var foe := _nearest(global_position, _there)
 	if foe != null:
 		facing = Gait.dir_of(foe.global_position - global_position)
-	play("windup" if foe != null else "idle")
+	play("fly" if _aloft else "windup" if foe != null else "idle")
 
 
 ## The one it is at till it has struck it, else the nearest to the hero, or for
-## one that pounces the one they struck; nobody once they have left off
-## fighting.
+## one that pounces or strikes from afar the one they struck; nobody once they
+## have left off fighting.
 func _pick_foe() -> Enemy:
 	if GameClock.played() - _hero_fought > HELPS_SECONDS or world.player.dead:
 		return null
-	var at := instance_from_id(_struck if pounces() else foe_id) as Enemy
+	var at := instance_from_id(_struck if pounces() or afar() else foe_id) as Enemy
 	if at == null or not _fights(at):
 		at = _nearest(world.player.global_position, _fights)
 	foe_id = at.get_instance_id() if at != null else 0
@@ -514,6 +565,9 @@ func _fight(foe: Enemy, delta: float) -> void:
 		_follow(delta)
 		return
 	if _bark():
+		return
+	if afar():
+		_keep_off(foe, delta)
 		return
 	var at := foe.global_position
 	var reach := reach_of(foe)
@@ -550,8 +604,9 @@ func _side_of(foe: Enemy) -> String:
 	return "right" if foe.global_position.x > global_position.x else "left"
 
 
-func _raise(foe: Enemy, _heavy_one: bool) -> void:
+func _raise(foe: Enemy, heavy: bool) -> void:
 	foe_id = foe.get_instance_id()
+	_heavy = heavy
 	_next_blow = GameClock.played() + float(fights["every"]) * randf_range(0.9, 1.1)
 	_wind = DRAWN_POUNCE if pounces() else DRAWN
 	facing = _side_of(foe)
@@ -569,13 +624,19 @@ func _bring_down(delta: float) -> void:
 		foe_id = 0
 		return
 	if _wind >= 0.0:
-		if global_position.distance_to(foe.global_position) > reach_of(foe):
+		if not afar() and global_position.distance_to(foe.global_position) > reach_of(foe):
 			global_position = global_position.move_toward(foe.global_position, PACE * delta)
 		return
 	_follows = false
 	_held = HELD
 	play("attack")
 	foe_id = 0
+	if afar():
+		if _heavy:
+			_great_fire()
+		else:
+			_breathe(foe)
+		return
 	if global_position.distance_to(foe.global_position) > reach_of(foe) + 8.0:
 		return
 	if not GameState.settings.reduce_motion:
@@ -586,14 +647,17 @@ func _bring_down(delta: float) -> void:
 	get_tree().create_timer(LANDS, false).timeout.connect(_land.bind(foe.get_instance_id()))
 
 
-func _land(on: int) -> void:
+func _land(on: int, counts := 1.0) -> void:
 	var foe := instance_from_id(on) as Enemy
 	if foe == null or not _there(foe):
 		return
 	var had := int(foe.fighter["hp"])
-	var raw := Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]), GameState.roll)
+	var raw := Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]) * counts, GameState.roll)
 	Juice.flash(foe.sprite)
-	world.fx.skills.impact(foe, global_position)
+	if afar():
+		world.fx.skills.play(fights["lands"], foe)
+	else:
+		world.fx.skills.impact(foe, global_position)
 	var first := not _struck_by_it.has(on)
 	_struck_by_it[on] = true
 	if first and _knows("shadow"):
@@ -604,6 +668,8 @@ func _land(on: int) -> void:
 		foe.wounds.freeze(HOLDS)
 	if _knows("claws"):
 		foe.wounds.afflict({"kind": "bleed", "chance": 1.0, "turns": BLEED_TURNS, "power": maxi(1, roundi(raw * BLEEDS))})
+	if _knows("sneeze"):
+		foe.wounds.afflict({"kind": "burn", "chance": 1.0, "turns": SCORCH_TURNS, "power": maxi(1, roundi(raw * SCORCHES))})
 
 
 ## At those hunting the hero, the nearest first, as many as it draws: they turn
@@ -629,13 +695,107 @@ func _bark() -> bool:
 	_next_bark = GameClock.played() + BARK_EVERY
 	_held = HELD
 	play("attack")
-	var voice := Sound.voice_for(id, "attack", "whiff")
-	Sound.play(voice, true, VOICE[age], VOICE_DB)
+	_say()
 	if _knows("growl"):
 		for foe in foes:
 			if foe.global_position.distance_to(hero) <= TOO_NEAR:
 				foe.wounds.push(hero, Juice.shove(true, false))
 	return true
+
+
+# --- From afar ------------------------------------------------------------------
+
+## A few cells off its foe and out of the hero's way to it, and what it
+## breathes (pets.json's `shot`) from there: on them all at once where they are
+## many about the hero.
+func _keep_off(foe: Enemy, delta: float) -> void:
+	var at := foe.global_position
+	var ready := GameClock.played() >= _next_blow
+	var well := _well_placed(global_position, foe)
+	# All the way there, but for a blow it has the breath for on the road.
+	_going = not well or (_going and not ready)
+	if _going:
+		var post := _post(foe)
+		if global_position.distance_to(post) > 0.5:
+			_walk_to(post, HURRY, delta)
+			return
+		_going = false
+	if gait.rest(delta) or not gait.walking:
+		facing = _side_of(foe)
+		play("fly" if _aloft else "idle")
+	if ready and (well or Packs.walks_straight(world.map, at, global_position)):
+		_raise(foe, not _spent and _knows("great_fire") and _round_hero().size() >= GREAT_FIRE)
+
+
+## Whether it sees `foe` from `spot`, at its side, neither too near nor too far,
+## and never between it and the hero.
+func _well_placed(spot: Vector2, foe: Enemy) -> bool:
+	var at := foe.global_position
+	var gap := (spot - at).abs()
+	var off := gap.length() - _girth(foe)
+	var way := Geometry2D.get_closest_point_to_segment(spot, world.player.global_position, at)
+	return gap.x >= gap.y and off >= STANDS.x and off <= STANDS.y and spot.distance_to(way) > maxf(half, TOES) \
+			and not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, at, spot)
+
+
+## Half of `foe`, and of its own half.
+func _girth(foe: Enemy) -> float:
+	return (Enemy.body_of(foe.fighter).x + half) / 2.0
+
+
+## The nearest such spot, or its own place by the hero where there is none.
+func _post(foe: Enemy) -> Vector2:
+	var off := (STANDS.x + STANDS.y) / 2.0 + _girth(foe)
+	var best := _place(world.player.global_position)
+	var least := INF
+	for side in SIDES:
+		var spot := foe.global_position + Vector2.from_angle(deg_to_rad(side)) * off
+		var cost := global_position.distance_to(spot)
+		if cost < least and _well_placed(spot, foe):
+			least = cost
+			best = spot
+	return best
+
+
+## At `foe`: the first it meets takes it, or everybody on its line and a little
+## past it (`flame`), each as it comes to them.
+func _breathe(foe: Enemy) -> void:
+	var from := global_position
+	var to := foe.global_position
+	var through := _knows("flame")
+	if through:
+		to += from.direction_to(to) * GOES_ON
+	var on: Array[Enemy] = []
+	for one: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if _fights(one) and one.global_position.distance_to(Geometry2D.get_closest_point_to_segment(one.global_position, from, to)) < STRIKES_WIDE + Enemy.body_of(one.fighter).x / 2.0:
+			on.append(one)
+	on.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.global_position.distance_to(from) < b.global_position.distance_to(from))
+	if not through:
+		on.resize(1)
+		to = on[0].global_position
+	_say()
+	var mouth := _jaws() - SkillFx.ON_BODY
+	for nth in FLAMES if through else 1:
+		_after(nth * FLAME_EVERY, world.fx.skills.fly.bind(fights["shot"], mouth, null, to, from.distance_to(to) / FLIES))
+	for one in on:
+		_after(from.distance_to(one.global_position) / FLIES, _land.bind(one.get_instance_id()))
+
+
+func _after(seconds: float, what: Callable) -> void:
+	get_tree().create_timer(seconds, false).timeout.connect(what)
+
+
+func _say() -> void:
+	Sound.play(Sound.voice_for(id, "attack", fights.get("voice", "whiff")), true, VOICE[age], VOICE_DB)
+
+
+## Where its breath comes out: the far end of its head as it strikes.
+func _jaws() -> Vector2:
+	var frame := sprite.sprite_frames.get_frame_texture(Figures.pick(sprite.sprite_frames, "attack", "right"), 0)
+	var whole := Ink.used(frame)
+	var end := Ink.pixels(frame).get_region(Rect2i(whole.end.x - JAWS, 0, JAWS, frame.get_height())).get_used_rect()
+	var at := Vector2(whole.end.x, end.position.y + end.size.y / 2) - frame.get_size() / 2.0
+	return global_position + sprite.position + Vector2(at.x if facing == "right" else -at.x, at.y)
 
 
 # --- Its tricks -----------------------------------------------------------------
@@ -675,6 +835,23 @@ func _fetch(delta: float) -> void:
 func _give() -> void:
 	world.fx.show_gains(_brings["gains"], global_position + Vector2(0, _top()), true, true)
 	_brings = {}
+
+
+func _round_hero() -> Array[Node]:
+	return get_tree().get_nodes_in_group("mobs").filter(func(foe: Enemy) -> bool: return _fights(foe) and foe.global_position.distance_to(world.player.global_position) <= RING)
+
+
+## Once a fight, a ring of fire opening round the hero, on every foe as it
+## comes to them (`great_fire`).
+func _great_fire() -> void:
+	_spent = true
+	var at := world.player.global_position
+	_say()
+	world.fx.skill_flash(at, Lights.FIRE)
+	world.fx.skills.ring("fire_crest", "fire_crest_out", at, RING)
+	world.camera_rig.shake(2.5, 0.2)
+	for foe: Enemy in _round_hero():
+		_after(at.distance_to(foe.global_position) / SkillFx.ROLL, _land.bind(foe.get_instance_id(), GREAT_BLOW))
 
 
 ## A blow that was for the hero, badly hurt and not far: it is in its way
@@ -718,6 +895,11 @@ func down() -> bool:
 	return _lies
 
 
+## No blow on the ground reaches it in the air.
+func take_hit(damage: int) -> int:
+	return 0 if _aloft else super(damage)
+
+
 func share() -> float:
 	return clampf(float(hp) / most(), 0.0, 1.0)
 
@@ -725,6 +907,7 @@ func share() -> float:
 func _sit_down() -> void:
 	falls += 1
 	_lies = true
+	_shine()
 	_wind = -1.0
 	_held = 0.0
 	play("fallen")
@@ -734,9 +917,16 @@ func _sit_down() -> void:
 
 func get_up(with: float) -> void:
 	_lies = false
+	_shine()
 	hp = maxi(hp, roundi(most() * with))
 	_safe_until = GameClock.played() + GRACE
 	play("idle")
+
+
+## Its light, out while it is down.
+func _shine() -> void:
+	if _glow != null:
+		_glow.set_meta("unlit", _lies)
 
 
 ## What it does now, by the picture it plays (the harness).

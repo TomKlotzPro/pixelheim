@@ -9,12 +9,13 @@ extends Node2D
 const KNOCKS_S := 2.6
 const OUT_S := 3.8
 ## From the basket's foot: where the hero stands, where the camera looks, how
-## far out of the shell it climbs and where it jumps down.
+## far out of the shell it climbs and where it jumps down; and its jaws, from
+## its middle, as it sneezes.
 const HERO := Vector2(50, 10)
 const VIEW := Vector2(28, -6)
 const CLIMBS := Vector2(0, -9)
 const DOWN := Vector2(20, 7)
-const NOSE := Vector2(9, -9)
+const NOSE := Vector2(13, 5)
 
 var world: World
 var _shell: Array[Node2D] = []

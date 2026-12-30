@@ -1,5 +1,5 @@
 {
-  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
+  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
   "every": 5,
   "home": 0.5,
   "kinds": [
@@ -53,7 +53,26 @@
       "tier": 9,
       "price": 0,
       "coats": [{"id": "ember", "name": "Ember"}],
-      "ages": ["Hatchling", "Young dragonet", "Dragonet", "Young dragon", "The crown's dragon"]
+      "ages": ["Hatchling", "Young dragonet", "Dragonet", "Young dragon", "The crown's dragon"],
+      "fights": {
+        "kind": "afar",
+        "health": [0.4, 0.5, 0.6, 0.75, 0.9],
+        "blow": [1.0, 1.05, 1.1, 1.15, 1.2],
+        "every": 2.2,
+        "draws": 0,
+        "shot": ["embers", "fireball", "fireball", "fireball", "fireball"],
+        "lands": "fire_land",
+        "voice": "firebolt_cast",
+        "thud": "firebolt_hit"
+      },
+      "does": "Keeps its distance, and breathes fire.",
+      "tricks": [
+        {"id": "sneeze", "name": "Sneeze", "does": "Whoever it breathes on goes on burning."},
+        {"id": "night_light", "name": "Keep a light on", "does": "It glows by night, and under the ground."},
+        {"id": "flame", "name": "Breathe fire", "does": "Its fire goes through everybody in its way."},
+        {"id": "wing", "name": "Take wing", "does": "In a fight it stays in the air, where no blow reaches it."},
+        {"id": "great_fire", "name": "Dragon fire", "does": "Once a fight, when three foes are about you, it puts a ring of fire round you."}
+      ]
     }
   ]
 }
