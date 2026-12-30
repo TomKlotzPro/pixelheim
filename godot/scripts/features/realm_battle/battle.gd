@@ -26,8 +26,8 @@ const DRAWN_UP: Array[Vector2i] = [Vector2i.ZERO, Vector2i(-2, 1), Vector2i(2, 1
 const LOOKS_AGAIN := 0.35
 const KEEPS_TO_HERO := 3.0
 ## The share of the foes that come for the hero by themselves, one at least and
-## only from so near, how many at once whatever they did, their chief aside, and
-## how many go for one soldier.
+## only from so near, how many at once whatever they did, their chief one of
+## them, and how many go for one soldier.
 const HEROS := 0.3
 const ON_HERO := 2
 const IN_IT := 9.0 * MapView.TILE
@@ -251,8 +251,7 @@ func _call_out(kind: String, at_spot: Vector2, breath: int, elite: bool) -> Enem
 	var foe: Enemy = world.foes.spawn_enemy(kind, cell, world.map.region_at(cell), "", elite, true, Vector2i(-1, -1), Battles.lift(kind, GameState.hero.level))
 	foe.global_position = at_spot
 	foe.reset_physics_interpolation()
-	foe.fighter["maxHp"] = roundi(int(foe.fighter["maxHp"]) * float(Battles.data()["level"]["leader" if elite else "hardy"]))
-	foe.fighter["hp"] = foe.fighter["maxHp"]
+	Battles.harden(foe.fighter, entry["id"])
 	# Theirs is to fight, whoever the hero is, and where they are.
 	foe.woken = true
 	foe.at_bay = true
@@ -382,7 +381,7 @@ func _pair_off(left: Array[Enemy]) -> void:
 	var up := company().filter(func(one: Soldier) -> bool: return not one.done)
 	var on := {}
 	var heros := maxi(1, roundi(left.size() * HEROS))
-	var on_hero := 0
+	var on_hero := int(chief in left)
 	for i in left.size():
 		var foe := left[i]
 		if foe.attack.tell_left >= 0.0 or foe.state == EnemyState.CAST:

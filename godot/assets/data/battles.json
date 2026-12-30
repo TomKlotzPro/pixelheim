@@ -16,11 +16,12 @@
     "tough": 14
   },
   "level": {
-    "about": "The foes are this far under the hero, never under their own kind nor over `most`; and how many times their kind's health they have here, against eight of ours, their `leader` more.",
+    "about": "The foes are this far under the hero, never under their own kind nor over `most`; and how many times their kind's health they have here, against eight of ours, their `leader` more, and what share of its blow each strikes. A camp may say its own (`level`): a troll's blow stuns.",
     "under": 3,
     "most": 18,
     "hardy": 1.5,
-    "leader": 2.0
+    "leader": 1.6,
+    "strikes": 0.85
   },
   "camps": {
     "orcs": {
@@ -51,6 +52,7 @@
         [1, 1, "bow", "stands"]
       ],
       "ask": ["He's on the eighth verse, Majesty. There are eleven. The lads would sooner fight.", "Shall we?"],
+      "level": {"strikes": 0.68},
       "foes": [["troll", "troll", "troll"], ["troll", "troll", "troll"], ["troll", "troll", "troll"]],
       "leader": "The one who sings comes out. He hadn't finished.",
       "gold": 1000

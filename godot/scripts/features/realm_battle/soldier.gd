@@ -95,7 +95,8 @@ func _raise_pennon() -> void:
 	_pennon.position = Vector2(-PENNON_BACK, Ink.crown(sprite.sprite_frames, ["idle_down"], Vector2.ZERO) + PENNON_DOWN)
 	_pennon.show_behind_parent = true
 	sprite.add_child(_pennon)
-	_pennon.play()
+	if not GameState.settings.reduce_motion:
+		_pennon.play()
 	_pennon.frame = randi() % _pennon.sprite_frames.get_frame_count("default")
 
 

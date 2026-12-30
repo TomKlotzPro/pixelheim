@@ -91,13 +91,21 @@ func _played(h: Harness) -> void:
 	var falls := func(hp: int, _most: int) -> void: least[0] = mini(least[0], hp)
 	GameState.hp_changed.connect(falls)
 	var since := GameClock.played()
-	while battle.doing == RealmBattle.FIGHTING and not hero.dead and GameClock.played() < since + 240.0:
+	# A door taken in the heat of it ends it (every_second).
+	var how := "left"
+	while is_instance_valid(battle) and GameClock.played() < since + 240.0:
+		if hero.dead or battle.doing != RealmBattle.FIGHTING:
+			how = "FELL" if hero.dead else "won"
+			break
 		await fighter.fight_rolling(battle.foes, float(h.flags.value("--roll")))
 		await h.get_tree().physics_frame
 	GameState.hp_changed.disconnect(falls)
+	if not is_instance_valid(battle):
+		print("[battle] ", how, " ", h.world.map.id)
+		return
 	print("[battle] %s %s %d dice %s: %s %.0fs least %d%% left %d%% drank %d soldiers %d%% sat %d ran %d wave %d" % [
-		battle.entry["id"], GameState.hero.role_id, GameState.hero.level, h.flags.value("--dice", "0"), "FELL" if hero.dead else "won" if battle.doing != RealmBattle.FIGHTING else "out of time",
-		GameClock.played() - since, 100 * least[0] / most, 100 * GameState.hero.hp / most, potions - GameState.upkeep.potions_left(), roundi(100.0 * battle.company().reduce(func(all: int, one: Soldier) -> int: return all + one.dealt, 0) / battle.health),
+		battle.entry["id"], GameState.hero.role_id, GameState.hero.level, h.flags.value("--dice", "0"), how, GameClock.played() - since,
+		100 * least[0] / most, 100 * GameState.hero.hp / most, potions - GameState.upkeep.potions_left(), roundi(100.0 * battle.company().reduce(func(all: int, one: Soldier) -> int: return all + one.dealt, 0) / battle.health),
 		battle.company().reduce(func(all: int, one: Soldier) -> int: return all + one.falls, 0), battle.ran, battle.wave])
 
 
