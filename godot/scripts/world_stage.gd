@@ -451,7 +451,7 @@ func play_reveals() -> void:
 				stops.append({
 					"at": MapView.center(Town.square()),
 					"line": Text.t("Pixelheim is a %s now.") % String(Town.tier(int(key))["name"]).to_lower(),
-					"detail": Text.t("New in town: %s.") % ", ".join(newcomers) if not newcomers.is_empty() else "",
+					"detail": Text.t("New in town: %s.") % ", ".join(newcomers.map(Text.mid)) if not newcomers.is_empty() else "",
 					"sound": "town_grows", "dust": true,
 				})
 				if GameState.holdings.festival_on():

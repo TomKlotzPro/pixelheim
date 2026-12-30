@@ -6657,6 +6657,10 @@ msgid "One chest in the Mirefen is not a chest. Good luck."
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "One of Us"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "One source of truth for what you look like: the world, the battle, the inventory doll, the HUD portrait and the stat sheet all wear the same outfit"
 msgstr ""
 
@@ -6901,6 +6905,10 @@ msgid "People live here now - talk to them with E, Enter or Space"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "People talk about it: Bram, Sela, Hilda, Odo, Vex, Pip and Maren have a word on your new rank, and your Stats page shows it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "People with something for you wear a speech bubble: \"!\" for a new quest, \"?\" to hand one in, gold when it's the main story"
 msgstr ""
 
@@ -6926,6 +6934,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Pixelheim grows with each age now: a farmhouse in the orchard at the Village, a gabled house on the east lawn at the Town, and at the City a slate house under the mountain and a farmstead by the south-east woods, each with its yard and window boxes; and from the Town on, the fountain glows at night"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Pixelheim has a rank for you: as the village grows, and your house with it, you become one of its own, the mayor's right hand, head of the council, then the boss. The mayor comes out on the square to say it, and everyone about gathers round"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9522,6 +9534,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The post wears roads into the Reach: carry enough letters along a route and a signpost goes up at its forks, named after whoever wrote most along it (Bram's Corner); carry more and the town's board offers a waystation halfway to Saltmere, Blackiron, Greyhold or the Frostgate, with a bench that mends you, a post box, a lamp lit at night and a waypoint to travel to; routes that have carried post show in gold on the map"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The projects board opens on the work your goal asks for: with Sela's inn to rebuild, the first press chose Odo's store"
 msgstr ""
 
 #: assets/data/changelog.json

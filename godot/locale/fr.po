@@ -6657,6 +6657,10 @@ msgid "One chest in the Mirefen is not a chest. Good luck."
 msgstr "Un coffre des Marais de Fange n'est pas un coffre. Bonne chance."
 
 #: assets/data/changelog.json
+msgid "One of Us"
+msgstr "Des nôtres"
+
+#: assets/data/changelog.json
 msgid "One source of truth for what you look like: the world, the battle, the inventory doll, the HUD portrait and the stat sheet all wear the same outfit"
 msgstr "Une seule source de vérité pour votre apparence : le monde, le combat, le mannequin de l'inventaire, le portrait de l'interface et la fiche de caractéristiques portent tous la même tenue"
 
@@ -6901,6 +6905,10 @@ msgid "People live here now - talk to them with E, Enter or Space"
 msgstr "Des gens vivent ici désormais - parlez-leur avec E, Entrée ou Espace"
 
 #: assets/data/changelog.json
+msgid "People talk about it: Bram, Sela, Hilda, Odo, Vex, Pip and Maren have a word on your new rank, and your Stats page shows it"
+msgstr "On en parle : Bram, Sela, Hilda, Odo, Vex, Pip et Maren ont leur mot sur votre nouveau rang, et votre page Stats l'affiche"
+
+#: assets/data/changelog.json
 msgid "People with something for you wear a speech bubble: \"!\" for a new quest, \"?\" to hand one in, gold when it's the main story"
 msgstr "Les personnes qui ont quelque chose pour vous portent une bulle : « ! » pour une nouvelle quête, « ? » pour en rendre une, dorée quand c'est l'histoire principale"
 
@@ -6927,6 +6935,10 @@ msgstr "Pixelheim a doublé vers l'est : de nouvelles maisons, un coin de marc
 #: assets/data/changelog.json
 msgid "Pixelheim grows with each age now: a farmhouse in the orchard at the Village, a gabled house on the east lawn at the Town, and at the City a slate house under the mountain and a farmstead by the south-east woods, each with its yard and window boxes; and from the Town on, the fountain glows at night"
 msgstr "Pixelheim grandit désormais à chaque époque : une ferme dans le verger au Village, une maison à pignon sur la pelouse est au Bourg, et à la Cité une maison d'ardoise sous la montagne et un corps de ferme près des bois du sud-est, chacune avec sa cour et ses jardinières ; et dès le Bourg, la fontaine s'illumine la nuit"
+
+#: assets/data/changelog.json
+msgid "Pixelheim has a rank for you: as the village grows, and your house with it, you become one of its own, the mayor's right hand, head of the council, then the boss. The mayor comes out on the square to say it, and everyone about gathers round"
+msgstr "Pixelheim vous donne un rang : quand le village grandit, et votre maison avec lui, vous devenez enfant du pays, bras droit du maire, tête du conseil, puis chef. Le maire sort l'annoncer sur la place, et tout le monde s'approche"
 
 #: assets/data/changelog.json
 msgid "Pixelheim has one rampart now, not two stacked one over the other"
@@ -9523,6 +9535,10 @@ msgstr "La boîte aux lettres contient trois plis par jour dès le début, et ce
 #: assets/data/changelog.json
 msgid "The post wears roads into the Reach: carry enough letters along a route and a signpost goes up at its forks, named after whoever wrote most along it (Bram's Corner); carry more and the town's board offers a waystation halfway to Saltmere, Blackiron, Greyhold or the Frostgate, with a bench that mends you, a post box, a lamp lit at night and a waypoint to travel to; routes that have carried post show in gold on the map"
 msgstr "Le courrier trace des routes dans la Marche : portez assez de lettres sur une route et un panneau se dresse à ses croisements, au nom de celui qui y a le plus écrit (Le Coin de Bram) ; portez-en davantage et le tableau de la ville propose une halte à mi-chemin de Saltmere, Fernoir, Greyhold ou la Porte-Givre, avec un banc qui vous soigne, une boîte aux lettres, une lanterne allumée la nuit et un relais où voyager ; les routes qui ont porté du courrier s'affichent en or sur la carte"
+
+#: assets/data/changelog.json
+msgid "The projects board opens on the work your goal asks for: with Sela's inn to rebuild, the first press chose Odo's store"
+msgstr "Le panneau des chantiers s'ouvre sur le chantier que demande votre objectif : pour rebâtir l'auberge de Sela, le premier appui choisissait la boutique d'Odo"
 
 #: assets/data/changelog.json
 msgid "The projects board says a wish goes up overnight and marks one funded TONIGHT, the goblin digger's mound lies on the ground, the Kings' Deep stair asks first, the map names a Deep floor, the journal's Bounties open with the board's grudge and legend, and many smaller fixes from the playtest"
