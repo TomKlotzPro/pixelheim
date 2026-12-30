@@ -217,6 +217,25 @@ func test_a_deeds_card_names_the_business_once() -> void:
 	get_tree().paused = false
 
 
+## Asked for what the purse can't pay, a keeper said « Not possible right now »:
+## a refusal that says nothing, beside the gold missing on the card.
+func test_a_keeper_says_the_gold_is_short() -> void:
+	var kept := [GameState.trade.stall_shop, GameState.pack.gold]
+	GameState.trade.stall_shop = Economy.shop_at("town_shop")
+	GameState.pack.gold = 0
+	var counter: ShopScreen = ShopScreen.new()
+	add_child(counter)
+	await wait_process_frames(2)
+	counter.selected = 0
+	counter._act()
+	assert_eq(counter.status.text, "Not enough gold.")
+	counter.close()
+	await wait_process_frames(2)
+	GameState.trade.stall_shop = kept[0]
+	GameState.pack.gold = kept[1]
+	get_tree().paused = false
+
+
 # ---- what's worn, compared ---------------------------------------------------------
 
 func test_the_numbers_go_up_and_down_against_whats_worn() -> void:

@@ -220,12 +220,13 @@ OLD = [  # the mass, its outline's lumps, then the great domes: few and large, s
     (36, 24, 17, 12, .12), (62, 33, 15, 11, .08), (23, 43, 16, 11, .08), (47, 45, 16, 11, .08), (70, 49, 12, 9, .12), (35, 59, 15, 9, .05), (58, 59, 15, 9, .1)]
 
 
-def old_oak():
-    """The old one of the inn's yard. The dragon took one of its arms; the arm is putting out leaves again."""
+def old_oak(wild=False):
+    """The old one of the inn's yard. The dragon took one of its arms; the arm is putting out leaves again. `wild`: its like out in the country, whole, nobody's swing on it and nobody home in its hollow (Odile's letters lie in one)."""
     w, h, y = 94, 104, 101
     c = Cel(w, h)
-    for pts in ([(56, 66, 2.2), (70, 71, 1.6), (80, 68, 1.2), (87, 61, .8)], [(74, 70, 1.2), (80, 75, .8)]):
-        limb(c, pts, tones=(2, 1, 1, 0))
+    if not wild:
+        for pts in ([(56, 66, 2.2), (70, 71, 1.6), (80, 68, 1.2), (87, 61, .8)], [(74, 70, 1.2), (80, 75, .8)]):
+            limb(c, pts, tones=(2, 1, 1, 0))
     for pts in ([(40, 88, 4), (34, 95, 2.6), (25, y, 1)], [(50, 88, 4), (56, 95, 2.6), (66, y, 1)], [(44, 90, 4), (42, 97, 2.6), (39, y, 1.2)], [(48, 92, 3), (51, 98, 2), (54, y, 1.1)]):
         limb(c, pts, bark=3)
     limb(c, [(45, 94, 8), (45, 80, 7), (44, 60, 7.4)], bark=8)
@@ -237,9 +238,11 @@ def old_oak():
                 c.dot(x + i, yy, C('leaf', 3 if i % 3 else 2))
                 if 0 < i < n - 1 and c.c[yy - 1, x + i] >= 0:
                     c.dot(x + i, yy - 1, C('leaf', 4))
-    c = wear(c, crown(w, h, OLD, 31, bright=6))
-    c.map(41 + ROOM, 77 + ROOM, ['.kkkk.', 'kkkkkk', 'kykyKk', 'kkkkkk', '.kKKk.'], {'k': INK, 'K': C('timber', 1), 'y': (C('flame', 3), C('flame', 3))})  # somebody lives here
+    c = wear(c, crown(w, h, [(w - 4 - x, *lump) for x, *lump in OLD] if wild else OLD, 58 if wild else 31, bright=6))
+    c.map(41 + ROOM, 77 + ROOM, ['.kkkk.', 'kkkkkk', 'kkkkKk' if wild else 'kykyKk', 'kkkkkk', '.kKKk.'], {'k': INK, 'K': C('timber', 1), 'y': (C('flame', 3), C('flame', 3))})  # somebody lives here
     c.map(40 + ROOM, 76 + ROOM, ['.aaaa', 'a....'], {'a': C('timber', 4)})
+    if wild:
+        return trim(c, 45 + ROOM)
     for x, yy, r, n in ((86, 60, 2.4, 5), (80, 67, 1.5, 3), (81, 74, 1.8, 4)):
         sprout(c, x + ROOM, yy + ROOM, r, n, int(x + yy))
     x0, y0 = (int(v.min()) - 2 for v in np.nonzero(c.a)[::-1])
@@ -477,7 +480,7 @@ def apple(fruit=False):
 
 def trees():
     """Every tree, {name: cel}, outlined, each with its `foot`."""
-    out = dict(oaks(), **small_oaks(), oak_old=old_oak(), **birches(), **autumns(), **dead(), **mires(), apple=apple(), apple_fruit=apple(fruit=True))
+    out = dict(oaks(), **small_oaks(), oak_old=old_oak(), oak_great=old_oak(wild=True), **birches(), **autumns(), **dead(), **mires(), apple=apple(), apple_fruit=apple(fruit=True))
     for start, few, snow in (('pine_', pines, False), ('pine_small_', small_pines, False), ('snow_', pines, True), ('snow_small_', small_pines, True)):
         out.update({start + n: c for n, c in few(snow).items()})
     return out

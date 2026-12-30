@@ -867,6 +867,10 @@ func test_the_log_is_put_away_while_a_conversation_is_open() -> void:
 	world.messages.update()
 	assert_true(world.messages.log_box.visible, "the world runs again: back")
 	assert_eq(_up(), "journal", "the same line")
+	var fade: Tween = world.messages.log_box.get_child(-1).get_meta("fade")
+	world.child_entered_tree.emit(autofree(Screen.new()))
+	world.messages.update()
+	assert_true(fade.is_valid(), "for the time it had left, not all of it again after each talk")
 	world.child_entered_tree.emit(autofree(Node.new()))
 	assert_true(world.messages.log_box.visible, "anything else joining the world leaves it")
 
@@ -988,7 +992,7 @@ func test_a_message_stands_over_the_line_and_is_short() -> void:
 	assert_true(HudNext.line_shows("Find Sela's tent", false))
 	assert_false(HudNext.line_shows("Find Sela's tent", true), "a fight fades it")
 	assert_false(HudNext.line_shows("", false), "no words, no line")
-	var banker := "Mirelle the Banker: A bank needs streets and lamps, not a hamlet of tents. Grow Pixelheim into a village and we will talk."
+	var banker := "Mirelle the Banker: A bank needs streets and lamps, not a few roofs and a lot of hope. Grow Pixelheim into a village and we will talk."
 	assert_lte(Messages.plate_seconds(banker), Messages.PLATE_MOST_S, "two lines, read in a reader's time")
 	assert_eq(Messages.plate_seconds("No."), Messages.PLATE_LEAST_S)
 	var messages := world.messages

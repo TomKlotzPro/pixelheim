@@ -199,6 +199,10 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			entry = {"progress": progress, "done": false}
 			entries[quest["id"]] = entry
 			note_deliveries(false)
+			# Carried already (Bram's cheese, bought before he asked), it is ready,
+			# and the log says so as a brew's does: his plate said only « accepted ».
+			if not in_hand and asked["kind"] == "deliver" and Quests.is_ready(quest, entries, owner.pack.items):
+				owner.noted.emit([progress_line(quest, int(asked["count"]))])
 			owner.save_now()
 			# The giver's words were just said; the line names the task (PIX-194).
 			if not in_hand:

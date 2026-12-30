@@ -32,6 +32,12 @@ func build(view: MapView, slices: Slicer) -> void:
 		var sheet := Sprite2D.new()
 		sheet.texture = mask(view.data)
 		sheet.centered = false
+		# Half a cell past the map every way, as its ground's corner tiles are
+		# laid: where two maps meet, that half cell of the ground drawn over
+		# the other's sheet lay dry, a pale band ruled across the road.
+		sheet.region_enabled = true
+		sheet.region_rect = Rect2(-Vector2.ONE / 2.0, view.data.size + Vector2i.ONE)
+		sheet.position = -Vector2(TILE, TILE) / 2.0
 		sheet.scale = Vector2(TILE, TILE)
 		sheet.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		sheet.material = _material(sheet.texture)
