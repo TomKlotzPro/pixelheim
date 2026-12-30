@@ -185,3 +185,23 @@ func _state(age: int) -> GameStateScript:
 	state.settlement.town_tier = age
 	state.progression.prologue = Prologue.DONE
 	return state
+
+
+## The crown's carpet, the country's flags and its table stand where the stalls
+## would: the market waits for another day.
+func test_no_market_round_a_crown_nor_a_countrys_birth() -> void:
+	var state := _state(Town.MAX_TIER)
+	var open := func(day: int) -> bool: return MarketDay.open(state.progression, state.settlement, day)
+	state.settlement.house.merge({"owned": true, "tier": Crowning.CASTLE}, true)
+	state.progression.story_seen.append(Crowning.NIGHT)
+	assert_true(Crowning.due(state.settlement, state.progression.story_seen))
+	assert_false(open.call(6), "the crown waits on the square")
+	state.progression.story_seen.append(Crowning.CROWNED)
+	assert_true(open.call(6), "crowned, the stalls go up")
+	for place: Dictionary in Realm.places():
+		state.settlement.realm.get_or_add("joined", {})[place["id"]] = {"day": 6, "kept": true}
+	assert_true(open.call(6), "the fifth joined this morning")
+	assert_false(open.call(13), "the country waits to be born")
+	state.settlement.realm["country"] = {"name": "postmark", "cloth": "red", "device": "crown", "day": 13}
+	assert_false(open.call(13), "and has its supper there")
+	assert_true(open.call(20))
