@@ -222,7 +222,7 @@ func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> in
 	if String(one.get("sign", "")) != "":
 		on.add_child(page.stamp("shop/" + String(one["sign"]), x - half + float(g["sign"][0]), y + float(g["sign"][1])))
 	if one.get("better", false):
-		on.add_child(page.stamp("shared/better", x - half, y + float(strip["top"]) + roundf(float(strip["tall"][lines.size() - 1]) / 2.0)))
+		on.add_child(page.stamp("shared/better", x - half - 2.0, y + float(strip["top"]) + roundf(float(strip["tall"][lines.size() - 1]) / 2.0)))
 	return lines.size()
 
 
