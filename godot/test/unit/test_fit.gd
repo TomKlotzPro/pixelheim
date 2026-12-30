@@ -155,7 +155,7 @@ func test_the_saves_screen_fits_with_saves_it_cant_read() -> void:
 func test_every_screen_fits_every_view() -> void:
 	var kinds: Array[String] = [
 		"title", "create", "pause", "options", "journal", "inventory", "stats", "skills", "codex", "map", "shop",
-		"changelog", "bank", "town_hall", "bounty", "home", "ring_toss",
+		"changelog", "bank", "town_hall", "council", "bounty", "home", "ring_toss",
 	]
 	var out := await _fits(kinds)
 	assert_eq(out.size(), 0, "\n".join(out))
@@ -167,7 +167,7 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 	GameState.settings.large_text = true
 	# And every card that reads in it (PIX-477, PIX-483): it keeps its size.
 	# And the descriptions that grow with it (PIX-484): the pack's, the journal's.
-	var kinds: Array[String] = ["stats", "skills", "codex", "shop", "bank", "town_hall", "bounty", "home", "inventory", "journal", "ring_toss"]
+	var kinds: Array[String] = ["stats", "skills", "codex", "shop", "bank", "town_hall", "council", "bounty", "home", "inventory", "journal", "ring_toss"]
 	var out := await _fits(kinds)
 	GameState.settings.large_text = before
 	assert_eq(out.size(), 0, "\n".join(out))

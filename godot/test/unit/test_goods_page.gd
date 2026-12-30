@@ -93,7 +93,7 @@ func test_no_words_run_into_others() -> void:
 func test_no_words_run_into_others_on_the_ledgers() -> void:
 	for language: String in ["fr", "en"]:
 		for large: bool in [false, true]:
-			for at: String in ["hall", "city", "bank", "bounty", "storage", "workbench", "trophies", "nook", "throne", "options"]:
+			for at: String in ["hall", "city", "bank", "bounty", "storage", "workbench", "trophies", "nook", "throne", "council", "options"]:
 				GameState.new_game("Tester", "warrior")
 				GameState.pack.gold = 98765
 				GameState.settlement.town_tier = 4 if at == "city" else 1
@@ -107,7 +107,7 @@ func test_no_words_run_into_others_on_the_ledgers() -> void:
 				GameState.settings.large_text = large
 				var page := _ledger(at)
 				_apart("%s %s%s, as it opens" % [at, language, " large" if large else ""])
-				for tab in OptionsScreen.TABS.size() if at == "options" else 1:
+				for tab in OptionsScreen.TABS.size() if at == "options" else CouncilScreen.RIBBONS.size() if at == "council" else 1:
 					for step in 5:
 						if at == "options":
 							page.on_tabs = false
@@ -118,11 +118,13 @@ func test_no_words_run_into_others_on_the_ledgers() -> void:
 						_apart("%s %s%s, tab %d, row %d" % [at, language, " large" if large else "", tab, page.selected])
 					if at == "options":
 						page.turn(1)
+					elif at == "council":
+						page._switch(wrapi(page.tab + 1, 0, CouncilScreen.RIBBONS.size()))
 				page.free()
 
 
 func _ledger(at: String) -> GoodsPage:
-	var page: GoodsPage = {"hall": TownHallScreen, "city": TownHallScreen, "bank": BankScreen, "bounty": BountyScreen, "throne": ThroneScreen, "options": OptionsScreen}.get(at, HomeScreen).new()
+	var page: GoodsPage = {"hall": TownHallScreen, "city": TownHallScreen, "bank": BankScreen, "bounty": BountyScreen, "throne": ThroneScreen, "council": CouncilScreen, "options": OptionsScreen}.get(at, HomeScreen).new()
 	if page is HomeScreen:
 		page.mode = at
 	screen = page
