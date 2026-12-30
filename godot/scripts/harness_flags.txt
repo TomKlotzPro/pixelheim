@@ -68,6 +68,7 @@ cpu |  | after --at and seamless, each frame timed from one to the next until th
 motion |  | the walking check (PIX-135): the hero walks right, measured frame by frame; the report adds backsteps= (needs a window); after --at, so it can walk over a line between two maps (PIX-269) | motion | 160
 turning |  | the turning walk (PIX-293): keys held through turns - down then right holding both a moment, up then left, down then right with no overlap, a diagonal let go of one key, a stick wobbling near a diagonal's edge - the way the hero is drawn read every tick; the report adds turns= and jumps= (no window needed) | turning | 170
 --walk | <l,d,r,u,dr,...> | scripted steps, a fifth of a second each; two letters are two keys, a diagonal (dl, dr, ul, ur) | walk | 180
+led |  | the hero walks the arrow's way to where it points on this map, striking nobody, whatever hunts them; the report adds led= | led | 185
 crossing |  | with --walk: each frame of the walk timed, its work (physics to drawing) and its length; a CROSSING line with the most and the 99th percentile, the report adds frames= (PIX-269)
 --then-walk | <l,d,r,u,1> | scripted steps as --walk's (1: a question's first answer, as a way out asks), once the fight and --keys are done and a way out rising where a boss fell has opened (PIX-292: a boss down, straight out by its way out; PIX-339) | then_walk | 720
 night |  | the hour at night, the night's packs out (PIX-252: on a wild map the report's packs= lists them) | night | 190

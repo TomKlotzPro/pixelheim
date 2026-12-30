@@ -145,6 +145,36 @@ func _walk(moves: PackedStringArray) -> void:
 	world.player.scripted_dir = Vector2.ZERO
 
 
+## `led`: the hero walks the arrow's way (HudArrow.way_to) from one thing it
+## points at on this map to the next and strikes nobody, as a newcomer trusting
+## it does.
+func step_led() -> void:
+	var arrow := world.hud.arrow
+	var map := world.map
+	var whole := GameState.hero.hp
+	var least := INF
+	var been: Array[String] = []
+	while world.map == map and not world.player.dead:
+		world.hud.next.look_again()
+		if arrow.goal() == Vector2.INF:
+			break
+		var to := Packs.cell_of(arrow.goal())
+		if "%d,%d" % [to.x, to.y] in been:
+			break
+		been.append("%d,%d" % [to.x, to.y])
+		while world.map == map and not world.player.dead and world.player_cell != to:
+			var way := arrow.way_to(to)
+			if way.is_empty():
+				break
+			world.player.scripted_dir = world.player.position.direction_to(MapView.center(way[1]))
+			await h.get_tree().physics_frame
+			for foe: Enemy in h.get_tree().get_nodes_in_group("mobs"):
+				if world.map == map:
+					least = minf(least, foe.global_position.distance_to(world.player.global_position) / MapView.TILE)
+	world.player.scripted_dir = Vector2.ZERO
+	report.note("led", "%s%s hp%d/%d nearest %.0f" % [" ".join(been), " fell" if world.player.dead else "", GameState.hero.hp, whole, least])
+
+
 ## Waits (up to ten seconds) until the maps wanted beside the hero's are
 ## drawn and stitched (Neighbours) and the camera may look over them, and a
 ## few frames more.

@@ -54,12 +54,18 @@ const AHEAD := 8
 ## A step off the roads counts for this many on one, when it leads the way.
 const OFF_ROAD := 1.6
 const ROADS := ["path", "bridge", "dock"]
+## And a step on the ground of foes a match for the hero (Foes.to_go_round) for
+## this many times as much: round it where there is another way, never shut.
+## A newcomer it sent for reeds fell to the skeletons' camp on the way.
+const WARY := 4.0
 ## The open ground of the map `_ground_of` (null where it leads straight), as
-## it was with so many cells shut; and the walk it last led, from the hero's
-## cell on.
+## it was with so many cells shut; the homes it goes round, and the hero's cell
+## when it last asked; and the walk it last led, from the hero's cell on.
 var _ground: AStarGrid2D
 var _ground_of: MapData
 var _ground_shut := 0
+var _homes: Array[Vector2i] = []
+var _asked_at := Bearing.NOWHERE
 var _walk: Array[Vector2i] = []
 
 
@@ -85,7 +91,7 @@ func _point(beat: float) -> void:
 	var world := hud.world
 	var bearing := hud.next.bearing
 	main = hud.next.leads_story
-	var target := _bearing_point()
+	var target := goal()
 	# Above the words over the dock too (a message, the battle log's line: it
 	# stood on a dungeon floor's name), never on them.
 	var area := arrow_area()
@@ -178,7 +184,7 @@ func arrow_area() -> Rect2:
 
 
 ## Where the arrow points in the world, or Vector2.INF for nowhere.
-func _bearing_point() -> Vector2:
+func goal() -> Vector2:
 	var world := hud.world
 	var bearing := hud.next.bearing
 	if bearing.is_empty() or not GameState.settings.quest_marks:
@@ -208,7 +214,7 @@ func _bearing_point() -> Vector2:
 ## there; and under a roof or the ground, whose ways are the hero's to find.
 func _led(target: Vector2) -> Vector2:
 	var seen := hud.to_world(Rect2(-hud.root.offset, Touch.view_size(hud.world)))
-	var way := _way_to(Vector2i((target / MapView.TILE).floor()))
+	var way := way_to(Packs.cell_of(target))
 	for i in range(1, way.size()):
 		var at := MapView.center(way[i])
 		if seen.has_point(at):
@@ -229,26 +235,64 @@ func _led(target: Vector2) -> Vector2:
 	return target
 
 
-## The walk from the hero to `to`, by the roads where they go there: kept
-## while the hero follows it.
-func _way_to(to: Vector2i) -> Array[Vector2i]:
+## The walk from the hero to `to`, by the roads where they go there and round
+## the foes a match for them: kept while the hero follows it.
+func way_to(to: Vector2i) -> Array[Vector2i]:
 	var map := hud.world.map
+	var here := hud.world.player_cell
 	var shut := map.covered.size() + map.shut.size()
 	if _ground_of != map or _ground_shut != shut:
 		_ground_of = map
 		_ground_shut = shut
 		_walk = []
-		_ground = Packs.route_grid(map, Rect2i(Vector2i.ZERO, map.size)) if map.style != "cave" and PunyTerrain.is_outdoor(map.grid) else null
-		if _ground != null:
-			for cell: Vector2i in map.grid:
-				if map.grid[cell] not in ROADS and _ground.is_in_boundsv(cell):
-					_ground.set_point_weight_scale(cell, OFF_ROAD)
+		_homes = []
+		_asked_at = Bearing.NOWHERE
+		_ground = ground_of(map) if map.style != "cave" and PunyTerrain.is_outdoor(map.grid) else null
 	if _ground == null:
 		return []
-	var here := hud.world.player_cell
+	if here != _asked_at:
+		_asked_at = here
+		var homes := hud.world.foes.to_go_round()
+		if homes != _homes:
+			go_round(_ground, map, homes, _homes)
+			_homes = homes
+			_walk = []
 	var along := _walk.find(here) if not _walk.is_empty() and _walk[-1] == to else -1
 	_walk = _walk.slice(along) if along >= 0 else Packs.route(_ground, here, to)
 	return _walk
+
+
+## The open ground of `map`, its roads the shorter way.
+static func ground_of(map: MapData) -> AStarGrid2D:
+	var ground := Packs.route_grid(map, Rect2i(Vector2i.ZERO, map.size))
+	for cell: Vector2i in map.grid:
+		if ground.is_in_boundsv(cell):
+			ground.set_point_weight_scale(cell, _step(map, cell))
+	return ground
+
+
+## Makes the ground round each of `homes` dear on `ground`, as far as a foe
+## wanders and notices from (Gathering.camp_sight), and what `were` homes a
+## ground like any other.
+static func go_round(ground: AStarGrid2D, map: MapData, homes: Array[Vector2i], were: Array[Vector2i] = []) -> void:
+	for home in were:
+		_weigh(ground, map, home, 1.0)
+	for home in homes:
+		_weigh(ground, map, home, WARY)
+
+
+static func _weigh(ground: AStarGrid2D, map: MapData, home: Vector2i, times: float) -> void:
+	var sight := Gathering.camp_sight()
+	for y in range(home.y - sight, home.y + sight + 1):
+		for x in range(home.x - sight, home.x + sight + 1):
+			var cell := Vector2i(x, y)
+			if ground.is_in_boundsv(cell) and home.distance_to(cell) <= sight:
+				ground.set_point_weight_scale(cell, _step(map, cell) * times)
+
+
+## What a step onto `cell` of `map` counts for, no foe about.
+static func _step(map: MapData, cell: Vector2i) -> float:
+	return 1.0 if map.tile_at(cell) in ROADS else OFF_ROAD
 
 
 ## Where it is drawn, on the HUD's layer.
