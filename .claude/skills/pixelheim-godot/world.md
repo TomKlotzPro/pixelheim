@@ -115,15 +115,6 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - Each class's rhythm with its weapon is `craft` in `combat.json` (`WeaponCraft`). Used without thought it deals what plain swings do.
 - In a fight, whatever mends waits its turn like the heal key (`drink`). The pack must never be quicker.
 
-## A skill of the hero's
-
-1. Write its row in its class's tree, `skillTrees` of `combat.json`: three branches of six, each skill opened by the one it `requires`. A path's own skill is the `signature` of its row in `pathNodes`.
-2. An `upgrade` is a `patch` over the skill it `requires`. A `passive` gives a key of `HeroRules.NO_PASSIVES`: a new one is added there, then read where it acts.
-3. One that hurts names its `reach`, and an area strikes as far as it is drawn (`test_reach`).
-4. Its price fits the smallest pool its class can have (`test_weapon_craft`).
-5. Its picture goes by its English name in a `tools/hand/icons_skills_*.py`, what it plays in `skill_look.json` (`test_item_icons`, `test_skill_fx`): a bolt, a fall, a wall or what opens where the foe stands; its blow lands when that picture does (`SkillFx.cast`).
-6. Its card must hold its words and numbers (`test_skills_page`).
-
 ## Loot, shops and gathering
 
 - An item is a row in `items` of `catalog.json`, an icon small and large (`tools/hand/icons.py`), and somewhere to come from: a pool, a foe's `drops`, a chest, a shelf or a recipe.
