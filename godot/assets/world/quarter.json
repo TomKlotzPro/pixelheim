@@ -1,9 +1,0 @@
-{
-  "quarter_bathtub": {"at": [262, 0, 39, 23], "frames": 1, "foot": [21, 22], "mouths": [[16, 3], [25, 2]]},
-  "quarter_bills": {"at": [63, 0, 42, 40], "frames": 1, "foot": [20, 39]},
-  "quarter_cloud": {"at": [0, 0, 63, 52], "frames": 1, "foot": [29, 51]},
-  "quarter_flour": {"at": [219, 0, 43, 29], "frames": 1, "foot": [19, 28]},
-  "quarter_planks": {"at": [157, 0, 62, 35], "frames": 1, "foot": [30, 34]},
-  "quarter_strongbox": {"at": [301, 0, 34, 23], "frames": 1, "foot": [17, 22]},
-  "quarter_towels": {"at": [105, 0, 52, 36], "frames": 1, "foot": [25, 35], "sway": [[6, 7, 40, 22]]}
-}

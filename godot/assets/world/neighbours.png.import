@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx4qlehxtf8hc"
-path="res://.godot/imported/quarter.png-5073ab8bde02c8ac261a9438a32e6b8c.ctex"
+uid="uid://dgu1oo2ebu21k"
+path="res://.godot/imported/neighbours.png-6ee8d4c63a53cf5015bcdcaa8199b06a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/quarter.png"
-dest_files=["res://.godot/imported/quarter.png-5073ab8bde02c8ac261a9438a32e6b8c.ctex"]
+source_file="res://assets/world/neighbours.png"
+dest_files=["res://.godot/imported/neighbours.png-6ee8d4c63a53cf5015bcdcaa8199b06a.ctex"]
 
 [params]
 

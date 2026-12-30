@@ -1,0 +1,9 @@
+{
+  "neighbour_bathtub": {"at": [262, 0, 39, 23], "frames": 1, "foot": [21, 22], "mouths": [[16, 3], [25, 2]]},
+  "neighbour_bills": {"at": [63, 0, 42, 40], "frames": 1, "foot": [20, 39]},
+  "neighbour_cloud": {"at": [0, 0, 63, 52], "frames": 1, "foot": [29, 51]},
+  "neighbour_flour": {"at": [219, 0, 43, 29], "frames": 1, "foot": [19, 28]},
+  "neighbour_planks": {"at": [157, 0, 62, 35], "frames": 1, "foot": [30, 34]},
+  "neighbour_strongbox": {"at": [301, 0, 34, 23], "frames": 1, "foot": [17, 22]},
+  "neighbour_towels": {"at": [105, 0, 52, 36], "frames": 1, "foot": [25, 35], "sway": [[6, 7, 40, 22]]}
+}

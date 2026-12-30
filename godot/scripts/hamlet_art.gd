@@ -36,7 +36,7 @@ const WIDE := {
 	"charred_heap": 3, "saved": 3, "goose_guard": 2, "bard_stool": 2, "eggs": 2, "gifts": 2, "cheese_tax": 2,
 	"miners_bath": 3, "ferry_bench": 2, "mess_table": 3, "yard_stove": 2,
 	"garden_hedge_nw": 3, "garden_hedge_ne": 3, "garden_hedge_sw": 3, "garden_hedge_se": 3, "garden_arch": 2, "garden_basin": 2, "garden_gravel": 8,
-	"quarter_flour": 2, "quarter_bills": 2, "quarter_cloud": 3, "quarter_planks": 3, "quarter_towels": 3, "quarter_bathtub": 2, "quarter_strongbox": 2,
+	"neighbour_flour": 2, "neighbour_bills": 2, "neighbour_cloud": 3, "neighbour_planks": 3, "neighbour_towels": 3, "neighbour_bathtub": 2, "neighbour_strongbox": 2,
 }
 
 static var _afloat := {}
@@ -50,7 +50,7 @@ const CAMP := ["camp_fire", "bedroll", "camp_log", "cook_pot", "cook_spit", "coo
 
 ## The sheet one of our own things is on (WorldArt).
 static func family(name: String) -> String:
-	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "quarter" if name.begins_with("quarter_") else "things"
+	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "neighbours" if name.begins_with("neighbour_") else "things"
 
 
 ## Whether `name` is one of our own things.

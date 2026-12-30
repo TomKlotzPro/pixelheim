@@ -241,9 +241,9 @@ QUARTER['prudence'] = dict(
     task=[{}, {'r': [(28, 29), (32, 32), (28, 31)], 'front': 'r', 'head': (0, 1)}, {'r': [(28, 29), (32, 32), (26, 31)], 'front': 'r', 'head': (0, 1), 'face': 'shut'}, {'head': (0, 1)}])
 
 # A child's size, and Old Tomas's pole, which he says used to be shorter.
-POLE = R('.y. yY. yYy .o. 454 .3.') + ['.t.'] * 29
+POLE = R('.y. yY. yYy .o. 454 .3.') + ['.t.'] * 26
 QUARTER['tilly'] = dict(
-    build='child', skin='fair', H=('hair', 2), A=('moss', 3), C=('umber', 2), X=('wine', 3), drop=1, props={'pole': (POLE, (1, 24))},
+    build='child', skin='fair', H=('hair', 2), A=('moss', 3), C=('umber', 2), X=('wine', 3), drop=1, props={'pole': (POLE, (1, 21))},
     head=((0, R('''....XXXxxz....
                    ..XXXxxxxxzz..
                    .XXxxxxxxxxzz.

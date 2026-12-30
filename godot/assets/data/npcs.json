@@ -943,8 +943,8 @@
       ],
       "evening": {
         "mapId": "town_inn",
-        "x": 13,
-        "y": 5,
+        "x": 12,
+        "y": 4,
         "face": "down",
         "needs": "the_inn",
         "lines": ["Sela gives me a bowl of soup for every scene I leave out. This is my third bowl."]

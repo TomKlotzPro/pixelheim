@@ -157,6 +157,20 @@ const PIECES := [
 	# Tied to the hall's balcony, over the lanes either side of it.
 	{"art": "garland_oak", "hung": Vector2i(508, 326), "cell": Vector2i(29, 25), "age": 4},
 	{"art": "garland_lamp", "hung": Vector2i(676, 277), "cell": Vector2i(51, 21), "age": 4},
+	# Over the river, what its people keep by the door (tools/hand/neighbours.py),
+	# in the gaps between the houses and off the avenue; the street's lamps are
+	# Tilly's (features/lamplighter).
+	{"art": "neighbour_planks", "cell": Vector2i(83, 23), "by": GUILDHALL, "age": 3},
+	{"lamp": true, "cell": Vector2i(94, 12), "by": GUILDHALL, "age": 3},
+	{"art": "neighbour_bills", "cell": Vector2i(108, 19), "by": PLAYHOUSE, "age": 3},
+	{"art": "neighbour_cloud", "cell": Vector2i(107, 26), "by": PLAYHOUSE, "age": 3},
+	{"art": "neighbour_flour", "cell": Vector2i(84, 30), "shift": Vector2i(-6, 0), "by": BAKERY, "age": 3},
+	{"lamp": true, "cell": Vector2i(98, 32), "by": TALL_RED, "age": 3},
+	{"art": "neighbour_strongbox", "cell": Vector2i(84, 12), "by": COUNTING, "age": 4},
+	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
+	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
+	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
+	{"art": "washing_2", "line": 3, "cell": Vector2i(107, 34), "by": TALL_GREEN, "age": 4},
 ]
 ## What a festival sets out on the square, but on a market day, when the
 ## visitors' stalls have the room: the table everybody brought something to,
@@ -326,31 +340,6 @@ const GARDENS := [
 	{"art": "garden_hedge_sw", "cell": Vector2i(50, 32), "hedge": true},
 	{"art": "garden_hedge_se", "cell": Vector2i(55, 32), "hedge": true},
 ]
-## Over the river, what each keeps by the door (tools/hand/quarter_yards.py):
-## in the gaps between the houses, whose own fronts are full, and none of it
-## on the avenue, whose dress is the Esplanade's. The street's lamps are
-## Tilly's (features/lamplighter).
-const QUARTER := [
-	{"art": "quarter_planks", "cell": Vector2i(83, 23), "by": GUILDHALL, "age": 3},
-	{"art": "quarter_bills", "cell": Vector2i(108, 19), "by": PLAYHOUSE, "age": 3},
-	{"art": "quarter_cloud", "cell": Vector2i(107, 26), "by": PLAYHOUSE, "age": 3},
-	{"art": "quarter_flour", "cell": Vector2i(93, 29), "by": BAKERY, "age": 3},
-	{"art": "barrel", "cell": Vector2i(84, 28), "by": BAKERY, "age": 3},
-	{"art": "planter_2", "cell": Vector2i(98, 28), "by": TALL_RED, "age": 3},
-	{"art": "bench_wide", "cell": Vector2i(107, 30), "by": TALL_RED, "age": 3},
-	{"lamp": true, "cell": Vector2i(94, 12), "by": GUILDHALL, "age": 3},
-	{"lamp": true, "cell": Vector2i(98, 32), "by": TALL_RED, "age": 3},
-	{"art": "quarter_strongbox", "cell": Vector2i(84, 12), "by": COUNTING, "age": 4},
-	{"art": "quarter_towels", "line": 3, "cell": Vector2i(95, 8), "by": BATHS, "age": 4},
-	{"art": "quarter_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
-	{"art": "kitchen_garden_2", "cell": Vector2i(93, 35), "flat": true, "by": TALL_BLUE, "age": 4},
-	{"art": "kitchen_garden_4", "cell": Vector2i(94, 35), "flat": true, "by": TALL_BLUE, "age": 4},
-	{"art": "barrel_open", "cell": Vector2i(84, 38), "by": TALL_BLUE, "age": 4},
-	{"art": "planter_3", "cell": Vector2i(98, 37), "by": TALL_GREEN, "age": 4},
-	{"art": "woodpile", "cell": Vector2i(107, 37), "by": TALL_GREEN, "age": 4},
-	{"art": "washing_2", "line": 3, "cell": Vector2i(107, 34), "by": TALL_GREEN, "age": 4},
-	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
-]
 ## The country's flag either side of the fountain, once there is one (Country).
 const COUNTRY := [
 	{"art": "standard_crown", "cell": Vector2i(35, 26), "paved": true},
@@ -368,7 +357,7 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## among them, are laid last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry: Dictionary in PIECES + PETS_YARD + QUARTER + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
+	for entry: Dictionary in PIECES + PETS_YARD + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))

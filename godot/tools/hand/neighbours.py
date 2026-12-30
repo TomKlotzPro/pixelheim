@@ -1,7 +1,7 @@
 """What the people across the river leave out of doors (scripts/yards.gd): the baker's flour and who sleeps on it, the
 playhouse's bills and its cloud, the carpenter's planks, the bath-keeper's towels and his tub, the counting house's chest.
 
-python -B quarter_yards.py [folder]: draws the family `quarter` again from nothing."""
+python -B neighbours.py [folder]: draws the family `neighbours` again from nothing."""
 import sys
 
 import things
@@ -173,4 +173,4 @@ def strongbox():
 
 PIECES = (flour, bills, cloud, planks, towels, bathtub, strongbox)
 if __name__ == '__main__':
-    pack('quarter', {'quarter_' + f.__name__: f() for f in PIECES}, *sys.argv[1:2])
+    pack('neighbours', {'neighbour_' + f.__name__: f() for f in PIECES}, *sys.argv[1:2])
