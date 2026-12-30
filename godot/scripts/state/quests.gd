@@ -31,10 +31,7 @@ static func escorts() -> Array:
 
 
 static func by_id(quest_id: String) -> Dictionary:
-	for quest: Dictionary in all():
-		if quest["id"] == quest_id:
-			return quest
-	return {}
+	return Catalog.one(all(), quest_id)
 
 
 ## What `quest`'s giver says as it's handed in: another line where the great foe

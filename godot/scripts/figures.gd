@@ -229,11 +229,8 @@ static func still(spec: Dictionary, lit := false) -> SpriteFrames:
 			var sheet: Texture2D = load(shines) if lit else FigureArt.texture(spec)
 			var stands := sheet.get_image().get_region(Rect2i(Vector2i.ZERO, FigureArt.cell(spec)))
 			if not stands.is_invisible():
-				var cell := AtlasTexture.new()
-				cell.atlas = Ink.made(stands)
-				cell.region = Rect2(Vector2.ZERO, stands.get_size())
 				out.add_animation("idle_down")
-				out.add_frame("idle_down", cell)
+				out.add_frame("idle_down", Ink.part(Ink.made(stands), Rect2(Vector2.ZERO, stands.get_size())))
 		_stills[key] = out
 	return _stills[key]
 

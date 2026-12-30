@@ -152,35 +152,26 @@ func _open() -> void:
 	book.visible = still
 	add_child(book)
 	_art.lay(book, "rankup/light")
-	post = _sheet("post")
-	ways = _sheet("ways")
+	post = sheet("post")
+	ways = sheet("ways")
 	for size in 3:
 		var sun := _art.lay(book, "rankup/sun_%d" % (size + 1))
 		sun.visible = still and size == 2
 		suns.append(sun)
 	if not still:
 		_sparks()
-	figure = _sheet("figure")
+	figure = sheet("figure")
 	_cut_out()
-	ribbon = _sheet("ribbon")
-	stamp = _sheet("stamp")
-	tag = _sheet("tag")
-	gains = _sheet("gains")
+	ribbon = sheet("ribbon")
+	stamp = sheet("stamp")
+	tag = sheet("tag")
+	gains = sheet("gains")
 	_flying()
 	_order()
 	_say_brings()
 	for part: Control in [post, ribbon, stamp, tag, gains, ways]:
 		part.visible = false
 	_play()
-
-
-func _sheet(called: String) -> Control:
-	var sheet := Control.new()
-	sheet.name = called
-	sheet.size = Touch.DESIGN
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book.add_child(sheet)
-	return sheet
 
 
 func _sizes(sizes: Array) -> Array:
@@ -289,7 +280,7 @@ func _order() -> void:
 	if not _large:
 		var mark: Dictionary = _art.marks["order"]
 		var said := BookSheet.wrapped(Text.t("By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"), (mark["words"][2] - 3.0) * Book.PX, 18)
-		var order := _sheet("order")
+		var order := sheet("order")
 		_art.stretch(order, "shared/slip", Vector2(mark["box"][0], mark["box"][1]), mark["box"][2] + 3, 15 + said.size() * mark["line"])
 		BookSheet.say(order, "\n".join(said), Vector2(mark["words"][0], mark["words"][1] + 4), 18, UiStyle.INK, false, "left", mark["line"])
 		order.add_child(Book.stamp("pin", mark["pin"]))

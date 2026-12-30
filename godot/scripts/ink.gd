@@ -19,6 +19,15 @@ static var _sheets := {}
 static var _used := {}
 
 
+## The `box` of `of` as a picture of its own: of a cut, counted from its corner.
+static func part(of: Texture2D, box: Rect2) -> AtlasTexture:
+	var cut := of as AtlasTexture
+	var out := AtlasTexture.new()
+	out.atlas = of if cut == null else cut.atlas
+	out.region = box if cut == null else Rect2(cut.region.position + box.position, box.size)
+	return out
+
+
 ## The pixels `text` draws in `font` at `size`, from where a Label draws it:
 ## x from its left edge, y from its top (the baseline at the line's ascent).
 ## Empty for text that draws nothing.

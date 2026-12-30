@@ -12,13 +12,9 @@ class_name Ranks
 ## How many ranks there are (HeroRules.rank_index: 1, 5, 10, 15 and 20).
 const COUNT := 5
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/progression.json")))
-	return _doc
+	return Text.doc("progression")
 
 
 ## The role's title at this level (rankTitle).

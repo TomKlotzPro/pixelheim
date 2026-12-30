@@ -57,9 +57,7 @@ static func texture(name: String, piece: String, frame := 0, lit := false) -> At
 		var cut: AtlasTexture = null
 		if ResourceLoader.exists(sheet):
 			var at: Array = about(name, piece)["at"]
-			cut = AtlasTexture.new()
-			cut.atlas = load(sheet)
-			cut.region = Rect2(float(at[0]) + frame * float(at[2]), float(at[1]), float(at[2]), float(at[3]))
+			cut = Ink.part(load(sheet), Rect2(float(at[0]) + frame * float(at[2]), float(at[1]), float(at[2]), float(at[3])))
 		_cuts[key] = cut
 	return _cuts[key]
 

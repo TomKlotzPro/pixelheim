@@ -29,7 +29,7 @@ func every_second(world: World) -> void:
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _stands(world, cell):
 		return null
-	var cells := _cells(world)
+	var cells := RoomArt.in_hall(world, MAP)
 	var foot := Vector2(cells.position.x + cells.size.x / 2.0, cells.end.y) * MapView.TILE
 	return Rect2(foot - WorldArt.foot("furniture", MAP), WorldArt.size("furniture", MAP))
 
@@ -41,9 +41,5 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
-static func _cells(world: World) -> Rect2i:
-	return RoomArt.placed(world.map.id + world.map.variant, MAP)
-
-
 static func _stands(world: World, cell: Vector2i) -> bool:
-	return world.map.id == RoomArt.HOME and GameState.has_seen(Crowning.CROWNED) and _cells(world).has_point(cell)
+	return GameState.has_seen(Crowning.CROWNED) and RoomArt.in_hall(world, MAP).has_point(cell)

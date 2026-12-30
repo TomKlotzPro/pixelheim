@@ -48,10 +48,7 @@ static func steps() -> Array[Dictionary]:
 
 ## A step by its id, {} if there is none.
 static func step(step_id: String) -> Dictionary:
-	for entry: Dictionary in steps():
-		if entry["id"] == step_id:
-			return entry
-	return {}
+	return Catalog.one(steps(), step_id)
 
 
 ## Whether the save has met a step: its condition, and its chapter's `opens`

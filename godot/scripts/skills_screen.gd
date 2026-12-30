@@ -117,15 +117,15 @@ func _open() -> void:
 	names = _spots()
 	_draw_tree(hero)
 	_draw_thread(false)
-	view = _layer("view")
+	view = sheet("view")
 	var title := book.get_node("title") as Label
 	_paper(book, Rect2(title.position / Book.PX, Vector2(Book.wide(Text.t("Skills"), 30, true), title.size.y) / Book.PX).grow_individual(3, 0, 3, 0))
 	book.move_child(title, -1)
-	ring = _layer("ring")
-	caps = _layer("caps")
+	ring = sheet("ring")
+	caps = sheet("caps")
 	book.add_child(Book.piece("card"))
 	_draw_thread(true)
-	card = _layer("card")
+	card = sheet("card")
 	card.set_meta("chosen", true)  # What play.py's `focus` reads.
 	details = UiStyle.label("", UiStyle.reading(13), UiStyle.INK)
 	reader = Layout.reader(details, 0)
@@ -134,7 +134,7 @@ func _open() -> void:
 	status = Book.write(UiStyle.label("", 14, UiStyle.INK), _marks["card"]["button"], "center")
 	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	book.add_child(status)
-	_pin = _layer("pin")
+	_pin = sheet("pin")
 	# The whole foot of the card for a finger, from its rule down.
 	_press_room(_foot_room().grow_individual(0, 3, 0, 15), _act)
 	for cell: Vector2i in cells:
@@ -147,16 +147,6 @@ func _open() -> void:
 	if not first.is_empty():
 		selected = first[0]
 	_layout()
-
-
-## A layer of the page, everything of it in the page's own pixels.
-func _layer(called: String) -> Control:
-	var sheet := Control.new()
-	sheet.name = called
-	sheet.size = Touch.DESIGN
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book.add_child(sheet)
-	return sheet
 
 
 func _draw_thread(on_card: bool) -> void:
@@ -173,13 +163,7 @@ func _press_room(room: Rect2, does: Callable) -> void:
 	var press := Control.new()
 	press.position = room.position
 	press.size = room.size
-	press.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	press.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			get_viewport().set_input_as_handled()
-			does.call()
-	)
+	UiStyle.clicks(press, does)
 	book.add_child(press)
 
 
@@ -470,10 +454,7 @@ func _keycap(mark: Array, number: int) -> void:
 
 ## A digit of the book's (digits.png: 1 to 9, then 0), its corner at `corner`.
 func _digit(number: int, corner: Vector2) -> TextureRect:
-	var digit := AtlasTexture.new()
-	digit.atlas = Book.texture("digits")
-	digit.region = Rect2(posmod(number - 1, 10) * 4, 0, 3, 5)
-	return Book.drawn(digit, corner)
+	return Book.cut("digits", Rect2(posmod(number - 1, 10) * 4, 0, 3, 5), corner)
 
 
 ## An icon as it is before the ink: its outline and its darks, in pencil. Kept

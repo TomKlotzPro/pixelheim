@@ -112,13 +112,8 @@ func _slot(press: Callable, paper: String) -> Dictionary:
 	var slot := Control.new()
 	slot.custom_minimum_size = STAMP
 	slot.mouse_filter = Control.MOUSE_FILTER_STOP
-	slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	dock.speaks(slot)
-	slot.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			press.call()
-	)
+	UiStyle.clicks(slot, press)
 	var under := HudArt.piece(paper)
 	slot.add_child(under)
 	var mark := UiStyle.strong("", 16, UiStyle.INK)

@@ -44,7 +44,7 @@ static func _supper(day: int) -> float:
 
 ## The name it was given, one of `names`; {} before.
 static func born(settlement: SettlementState) -> Dictionary:
-	return Realm.one(Realm.birth()["names"], "id", Realm.country(settlement).get("name", ""))
+	return Catalog.one(Realm.birth()["names"], Realm.country(settlement).get("name", ""))
 
 
 ## What it lays out in the village (Yards.plan's `wishes`).
@@ -54,7 +54,7 @@ static func laid(settlement: SettlementState) -> Array[String]:
 
 ## Its name on `map_id`, "" where it isn't, or before there is one.
 static func over(map_id: String, settlement: SettlementState) -> String:
-	if map_id not in HEART and Realm.one(Realm.places(), "mapId", map_id).is_empty():
+	if map_id not in HEART and Catalog.one(Realm.places(), map_id, "mapId").is_empty():
 		return ""
 	return born(settlement).get("name", "")
 

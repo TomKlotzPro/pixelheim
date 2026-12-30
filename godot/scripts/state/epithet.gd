@@ -63,7 +63,4 @@ static func _name(id: String, state: GameStateScript) -> String:
 
 
 static func _entry(id: String) -> Dictionary:
-	for entry: Dictionary in Town.epithets()["names"]:
-		if entry["id"] == id:
-			return entry
-	return {}
+	return Catalog.one(Town.epithets()["names"], id)

@@ -20,20 +20,16 @@ extends MapLayer
 ## while their moment waits); this layer stands what's beside them; the
 ## feature takes E.
 
-const DATA := "res://assets/data/wayside.json"
 ## Mixed into every day's roll: change it and every moment moves.
 const SEED := 625
 ## How many mornings in a hundred bring one.
 const CHANCE := 60
 ## The map's meta holding the moment whose prop stands on it.
 const META := "wayside"
-static var _doc := {}
 
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string(DATA)))
-	return _doc
+	return Text.doc("wayside")
 
 
 ## Every moment, in the data's order.
@@ -42,18 +38,12 @@ static func moments() -> Array:
 
 
 static func moment(id: String) -> Dictionary:
-	for each: Dictionary in moments():
-		if each["id"] == id:
-			return each
-	return {}
+	return Catalog.one(moments(), id)
 
 
 ## The answer `option_id` of `moment`, {} for none.
 static func option(moment: Dictionary, option_id: String) -> Dictionary:
-	for each: Dictionary in moment.get("options", []):
-		if each["id"] == option_id:
-			return each
-	return {}
+	return Catalog.one(moment.get("options", []), option_id)
 
 
 ## The moment by a road on day `day`, {} for none: the moment, with the

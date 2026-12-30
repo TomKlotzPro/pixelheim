@@ -70,27 +70,18 @@ func _open() -> void:
 	tin = BookSheet.of("letters")
 	large = GameState.settings.large_text
 	open_book("Journal", art.marks["title"])
-	content = _sheet("content")
-	slip = _sheet("slip")
-	lit = _sheet("lit")
-	listed = _sheet("listed")
-	about = _sheet("about")
-	tabs_row = _sheet("tabs")
+	content = sheet("content")
+	slip = sheet("slip")
+	lit = sheet("lit")
+	listed = sheet("listed")
+	about = sheet("about")
+	tabs_row = sheet("tabs")
 	book.add_child(Book.piece("fold"))
-	over = _sheet("over")
+	over = sheet("over")
 	tab = OLD_TABS.get(tab, tab)
 	if tab not in _tabs():
 		tab = TABS[0]
 	_show()
-
-
-func _sheet(called: String) -> Control:
-	var sheet := Control.new()
-	sheet.name = called
-	sheet.size = Touch.DESIGN
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book.add_child(sheet)
-	return sheet
 
 
 func _command(event: InputEvent) -> Callable:
@@ -211,22 +202,12 @@ func _ribbons() -> void:
 		chip.name = id
 		chip.position = Vector2(x, 0) * Book.PX
 		chip.size = Vector2(room, mark["touch"] + 1) * Book.PX
-		chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		chip.set_meta("chosen", open)  # what play.py's `focus` reads (PlayBridge.chosen)
 		tabs_row.add_child(chip)
 		tabs_row.move_child(chip, 0)
 		art.stretch(chip, "shared/ribbon_tab_open" if open else "shared/ribbon_tab", Vector2(0, mark["top"]), room + 4)
 		BookSheet.say(chip, called, Vector2(room / 2.0, mark["middle_open" if open else "middle"]), px, CREAM if open else TAB_INK, open, "center")
-		_pressed(chip, _switch_to.bind(id))
-
-
-## A press on `room` does `does`.
-func _pressed(room: Control, does: Callable) -> void:
-	room.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			get_viewport().set_input_as_handled()
-			does.call())
+		UiStyle.clicks(chip, _switch_to.bind(id))
 
 
 ## Only the keys that do something now: no choosing among one row or none, no
@@ -316,9 +297,8 @@ func press_on(layer: Control, box: Array, does: Callable) -> Control:
 	var room := Control.new()
 	room.position = Book.box(box).position
 	room.size = Book.box(box).size
-	room.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	layer.add_child(room)
-	_pressed(room, does)
+	UiStyle.clicks(room, does)
 	return room
 
 

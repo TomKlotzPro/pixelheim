@@ -72,7 +72,7 @@ func _open() -> void:
 	open_book("Codex", [0, 0, 0, 0])
 	var title := book.get_node("title") as Label
 	_set_in(title, Text.t("Codex"), _box("title"), true)
-	beast = _layer("beast")
+	beast = sheet("beast")
 	var seen := _box("seen")
 	if not GameState.settings.large_text:
 		# Beside the title, however long it runs.
@@ -80,7 +80,7 @@ func _open() -> void:
 	_say(book, "%d/%d" % [known.size(), Bestiary.monster_ids().size()], seen, UiStyle.FADED)
 	_album()
 	book.add_child(Book.piece("codex/card"))
-	lesson = _layer("lesson")
+	lesson = sheet("lesson")
 	book.add_child(Book.piece("fold"))
 	for kind in places:
 		_press_room(kind)
@@ -98,28 +98,12 @@ func _open() -> void:
 	say_keys("Arrows  choose      {key:codex} / Esc  close")
 
 
-## A layer of the spread, everything of it in the page's own pixels.
-func _layer(called: String) -> Control:
-	var sheet := Control.new()
-	sheet.name = called
-	sheet.size = Touch.DESIGN
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book.add_child(sheet)
-	return sheet
-
-
 func _press_room(kind: String) -> void:
 	var press := Control.new()
 	var size: Array = marks["stamps"]["size"]
 	press.size = Vector2(size[0] + 1, size[1] + 1) * Book.PX
 	press.position = Book.at([places[kind].x, places[kind].y]) - press.size / 2.0
-	press.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	press.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			get_viewport().set_input_as_handled()
-			choose(kind)
-	)
+	UiStyle.clicks(press, choose.bind(kind))
 	book.add_child(press)
 
 
@@ -282,12 +266,9 @@ func _in_family(box: Dictionary, called: String) -> Dictionary:
 ## Frame `index` of a layer whose frames lie side by side, stamped on `mark`.
 func _frame(layer: String, index: int, mark: Array) -> TextureRect:
 	var strip: Array = Book.doc()["strips"][layer + ".png"]
-	var cut := AtlasTexture.new()
-	cut.atlas = Book.texture(layer)
-	cut.region = Rect2(strip[0] * index, 0, strip[0], strip[1])
 	var piece := Book.stamp(layer, mark)
-	piece.texture = cut
-	piece.size = cut.region.size * Book.PX
+	piece.texture = Ink.part(Book.texture(layer), Rect2(strip[0] * index, 0, strip[0], strip[1]))
+	piece.size = piece.texture.get_size() * Book.PX
 	return piece
 
 
@@ -340,13 +321,10 @@ func _little(kind: String) -> TextureRect:
 	var drawn := Ink.used(frame)
 	var pane := Vector2i(marks["stamps"]["pane"][0], marks["stamps"]["pane"][1])
 	var size := drawn.size.min(pane)
-	var art := AtlasTexture.new()
-	art.atlas = frame.atlas
 	var shining := Figures.still(spec, true)
 	var has_eyes := shining.has_animation(idle)
 	var face := Vector2i(Ink.head(shining if has_eyes else frames, idle).get_center() + frame.get_size() / 2.0)
-	art.region = Rect2(frame.region.position + Vector2((face - size / 2).clamp(drawn.position, drawn.end - size)), size)
-	return Book.drawn(art, Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
+	return Book.drawn(Ink.part(frame, Rect2i((face - size / 2).clamp(drawn.position, drawn.end - size), size)), Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
 
 
 static func _pencil(line: Color, stroke: Color, paper: Color) -> ShaderMaterial:
@@ -439,10 +417,7 @@ func _portrait() -> void:
 	# so that the upper may rise a pixel: it breathes.
 	var waist := roundi(art.get_height() * WAIST)
 	for half: Rect2 in [Rect2(0, waist - 1, art.get_width(), art.get_height() - waist + 1), Rect2(0, 0, art.get_width(), waist)]:
-		var cut := AtlasTexture.new()
-		cut.atlas = art
-		cut.region = half
-		drawing.add_child(Book.drawn(cut, corner + half.position))
+		drawing.add_child(Book.drawn(Ink.part(art, half), corner + half.position))
 	beast.add_child(_frame("codex/runner", 0, marks["runner"]["alone" if alone else "at"]))
 	beast.get_child(-1).name = "runner"
 	var foot := _note()
@@ -509,10 +484,7 @@ func _note() -> float:
 	var slip: Array = marks["note"]["slip"]
 	var tall := minf(roundi(mark["at"][1] - slip[1] + (rows - 1) * step_of(mark, mark["size"]) / Book.PX + 5.5), slip[3])
 	var paper := Book.piece("codex/slip")
-	var cut := AtlasTexture.new()
-	cut.atlas = paper.texture
-	cut.region = Rect2(0, 0, paper.texture.get_width(), tall)
-	paper.texture = cut
+	paper.texture = Ink.part(paper.texture, Rect2(0, 0, paper.texture.get_width(), tall))
 	paper.size.y = tall * Book.PX
 	note.add_child(paper)
 	note.add_child(Book.stamp("codex/slip_foot", [slip[0], slip[1] + tall]))

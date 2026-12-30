@@ -70,10 +70,7 @@ static func where(entry: Dictionary) -> String:
 
 ## The one of `held` that pack `spawn_id` keeps, {} for none.
 static func at(held: Array, spawn_id: String) -> Dictionary:
-	for entry: Dictionary in held:
-		if entry["spawn"] == spawn_id:
-			return entry
-	return {}
+	return Catalog.one(held, spawn_id, "spawn")
 
 
 ## `held` after a fall to `kind` of pack `spawn_id` that cost `gold`: its

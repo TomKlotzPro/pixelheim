@@ -152,9 +152,7 @@ static func lettering() -> Control:
 ## One of name.png's four pictures, the painting's pixels (TitlePicture.PX).
 static func _drawn(row: int) -> TextureRect:
 	var sheet := preload("res://assets/title/name.png")
-	var cut := AtlasTexture.new()
-	cut.atlas = sheet
-	cut.region = Rect2(0, row * sheet.get_height() / 4.0, sheet.get_width(), sheet.get_height() / 4.0)
+	var cut := Ink.part(sheet, Rect2(0, row * sheet.get_height() / 4.0, sheet.get_width(), sheet.get_height() / 4.0))
 	var drawn := TextureRect.new()
 	drawn.texture = cut
 	drawn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -257,14 +255,9 @@ func _card() -> void:
 	# The version, which opens What's new too.
 	footer = written(UiStyle.label("v" + version, 13, UiStyle.CREAM, Vector2(MENU_AT.x, FOOT_Y)))
 	footer.mouse_filter = Control.MOUSE_FILTER_STOP
-	footer.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	footer.mouse_entered.connect(func() -> void: footer.add_theme_color_override("font_color", UiStyle.GOLD))
 	footer.mouse_exited.connect(func() -> void: footer.add_theme_color_override("font_color", UiStyle.CREAM))
-	footer.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			_whats_new()
-	)
+	UiStyle.clicks(footer, _whats_new)
 	add_child(footer)
 
 

@@ -98,10 +98,7 @@ static func walked(hero: HeroState) -> Array:
 
 
 static func path_node(id: String) -> Dictionary:
-	for node: Dictionary in Bestiary.path_nodes():
-		if node["id"] == id:
-			return node
-	return {}
+	return Catalog.one(Bestiary.path_nodes(), id)
 
 
 ## Owned passive skills plus the deepest path step (getPassives + activeNode),

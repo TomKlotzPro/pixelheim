@@ -11,7 +11,6 @@ extends RefCounted
 ## all becomes (Country).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-const DATA := "res://assets/data/realm.json"
 ## The company is where it was sent this many steps after it left: before any
 ## hero who walks there from the castle.
 const MARCH := 60
@@ -21,13 +20,9 @@ const MORNING := 6
 ## far off as the fire is seen from (half the screen, corner to corner).
 const WATCH := 15
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string(DATA)))
-	return _doc
+	return Text.doc("realm")
 
 
 static func camps() -> Array:
@@ -35,12 +30,12 @@ static func camps() -> Array:
 
 
 static func camp(id: String) -> Dictionary:
-	return one(camps(), "id", id)
+	return Catalog.one(camps(), id)
 
 
 ## The camp a pack (combat.json's spawn) keeps, {} for any other pack.
 static func camp_of(spawn_id: String) -> Dictionary:
-	return one(camps(), "spawn", spawn_id)
+	return Catalog.one(camps(), spawn_id, "spawn")
 
 
 static func places() -> Array:
@@ -48,7 +43,7 @@ static func places() -> Array:
 
 
 static func place(id: String) -> Dictionary:
-	return one(places(), "id", id)
+	return Catalog.one(places(), id)
 
 
 static func is_free(id: String, settlement: SettlementState) -> bool:
@@ -270,16 +265,9 @@ static func road_safe(place: String, settlement: SettlementState) -> bool:
 ## What the map and the journal say of `map_id` once its place has joined, and
 ## what the crown owes it still; "" for any other.
 static func said_of(map_id: String, settlement: SettlementState) -> String:
-	var entry := one(joined(settlement), "mapId", map_id)
+	var entry := Catalog.one(joined(settlement), map_id, "mapId")
 	if entry.is_empty():
 		return ""
 	var with := Country.over(map_id, settlement)
 	var line := Text.t("With the crown.") if with == "" else Text.t("Part of %s.") % with
 	return line if not owed(entry["id"], settlement) else line + " " + Text.t("Still owed: %s.") % entry["promise"]["thing"]
-
-
-static func one(list: Array, by: String, value: String) -> Dictionary:
-	for entry: Dictionary in list:
-		if entry[by] == value:
-			return entry
-	return {}

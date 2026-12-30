@@ -124,10 +124,7 @@ static func frames(kind: String, variant: int) -> SpriteFrames:
 	out.set_animation_speed("default", FPS)
 	out.set_animation_loop("default", true)
 	for f in FRAMES:
-		var cut := AtlasTexture.new()
-		cut.atlas = sheet
-		cut.region = Rect2(f * size.x, variant * size.y, size.x, size.y)
-		out.add_frame("default", cut)
+		out.add_frame("default", Ink.part(sheet, Rect2(f * size.x, variant * size.y, size.x, size.y)))
 	_cache[key] = out
 	return out
 
