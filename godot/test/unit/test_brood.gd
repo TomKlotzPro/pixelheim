@@ -46,6 +46,13 @@ func test_three_nights_and_it_is_one_of_theirs() -> void:
 	assert_false(Brood.due(state), "nobody brings another")
 
 
+func test_a_night_in_the_castles_bed_counts() -> void:
+	town.pets["egg"] = 1
+	state.world.map_id = RoomArt.HOME
+	state.household.house_interact(Vector2i.ZERO, "bed")
+	assert_eq(Brood.nights(town), 2)
+
+
 func test_every_night_has_a_line_a_day() -> void:
 	for nights in Brood.NIGHTS + 1:
 		town.pets["egg"] = nights

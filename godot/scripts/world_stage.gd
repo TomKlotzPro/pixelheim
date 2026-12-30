@@ -557,8 +557,9 @@ func note_country() -> void:
 ## A hero crowned before anybody thought of an egg (Brood) has it on their own
 ## step as they come out of the castle, on a day with nothing else to tell.
 func note_egg() -> void:
-	var step := HouseArt.own_rect(world.view)
-	if GameState.reveals.is_empty() and Brood.due(GameState) and _square_is_free() and Vector2(world.player_cell).distance_to(Vector2(step.get_center().x, step.end.y)) < 3.0:
+	if not GameState.reveals.is_empty() or not Brood.due(GameState) or not _square_is_free():
+		return
+	if world.player.position.distance_to(HouseArt.foot_of(HouseArt.own_rect(world.view))) < 3 * MapView.TILE:
 		GameState.reveals.append("egg:")
 
 

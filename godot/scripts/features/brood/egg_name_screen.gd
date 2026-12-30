@@ -48,6 +48,11 @@ func _open() -> void:
 	field.select_all.call_deferred()
 
 
+## A pad has no letters: its button takes the name that is there.
+func _command(event: InputEvent) -> Callable:
+	return close if event is InputEventJoypadButton and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) else Callable()
+
+
 func close() -> void:
 	var called := field.text.strip_edges()
 	super.close()
