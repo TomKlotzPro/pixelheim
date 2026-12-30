@@ -67,7 +67,10 @@ func test_struck_down_it_is_only_pretending_and_only_once() -> void:
 	assert_eq(pet.doing(), "dead")
 	assert_eq((_world.messages as QuietWords).said, [] as Array[String], "not a word")
 	pet._physics_process(pet.DEAD_S - TICK)
-	assert_true(pet.down())
+	_hero.dead = true
+	pet._physics_process(TICK * 2.0)
+	assert_true(pet.down(), "not over a fallen hero")
+	_hero.dead = false
 	pet._physics_process(TICK * 2.0)
 	assert_false(pet.down(), "up, with foes about")
 	assert_eq([pet.hp, pet.falls], [roundi(pet.most() * 0.5), 0])
@@ -85,6 +88,7 @@ func test_a_foe_runs_after_it_and_leaves_the_hero_be() -> void:
 	pet.hero_fights(1, foe)
 	assert_false(pet._calls_off(), "they are at that one")
 	GameState.hero.hp = 1
+	pet._next_bark = 0.0
 	pet._next_blow = GameClock.played() + 60.0
 	pet._fight(foe, TICK)
 	assert_eq(foe.attack.target(), pet as Node2D, "and in trouble")

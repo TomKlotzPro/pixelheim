@@ -1,8 +1,9 @@
 extends Pet
 ## areas: combat field dungeon
 ## The fox: in from behind the foe the hero fights, a bite, and out again before
-## it has turned, light and often, round it and never through. What it alone
-## does is its tricks (pets.json), one an age.
+## it has turned, round it and never through; light and often, without waiting
+## for their blow as a cat does. What it alone does is its tricks (pets.json),
+## one an age.
 
 ## Between two bites it waits so far off, by turns so much above and below its
 ## foe's line; it goes round one by so much of a turn at a time; and a hero this
@@ -60,7 +61,8 @@ func wear(at_age: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	_fooled = _fooled and world.foes.in_fight(Foes.CALM_S)
-	if _lies_there <= 0.0:
+	# Never up and pleased with itself over a hero who has fallen.
+	if _lies_there <= 0.0 or world.player.dead:
 		super(delta)
 		return
 	_lies_there -= delta
@@ -164,6 +166,7 @@ func _calls_off() -> bool:
 	var now := GameClock.played()
 	if now < _next_bark or not _knows("run_rings"):
 		return false
+	_next_bark = now + 1.0
 	var well := GameState.hero.hp > int(GameState.hero.stats["maxHp"]) * IN_TROUBLE
 	for foe in foes_within(BARK_NEAR, world.player.global_position, _there):
 		if (well and foe.get_instance_id() == _struck) or foe.attack.target() == self or not foe.attack.turned_on(self, BARK_HOLDS):
@@ -219,9 +222,9 @@ func _shine() -> void:
 func _call_tails() -> void:
 	_spent = true
 	world.fx.skill_flash(global_position + Vector2(0, _top() / 2.0), Lights.ICE)
-	var call := {"key": "several_tails", "stat": HeroRules.weapon_stat(GameState.pack, GameState.hero), "summon": {"row": OF_LIGHT, "seconds": TAILS_S}}
+	var by := {"key": "several_tails", "stat": HeroRules.weapon_stat(GameState.pack, GameState.hero), "summon": {"row": OF_LIGHT, "seconds": TAILS_S}}
 	for nth in TAILS:
-		var one := Summoned.come(call, world.player)
+		var one := Summoned.come(by, world.player)
 		world.player.lasting.called.append(one)
 		one.global_position = global_position
 		one.reset_physics_interpolation()
