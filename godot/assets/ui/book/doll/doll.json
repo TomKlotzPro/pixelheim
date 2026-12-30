@@ -736,6 +736,54 @@
    59,
    47
   ],
+  "weapon/greatsword_metal": [
+   59,
+   4
+  ],
+  "weapon/greatsword_rest": [
+   58,
+   3
+  ],
+  "weapon/spear_metal": [
+   75,
+   3
+  ],
+  "weapon/spear_rest": [
+   74,
+   2
+  ],
+  "weapon/mace_metal": [
+   67,
+   134
+  ],
+  "weapon/mace_rest": [
+   66,
+   76
+  ],
+  "weapon/rapier_metal": [
+   81,
+   108
+  ],
+  "weapon/rapier_rest": [
+   74,
+   77
+  ],
+  "weapon/scythe_metal": [
+   38,
+   7
+  ],
+  "weapon/scythe_rest": [
+   37,
+   6
+  ],
+  "weapon/crossbow_metal": [
+   63,
+   117
+  ],
+  "weapon/crossbow_rest": [
+   62,
+   74
+  ],
   "shield/buckler": [
    135,
    67
@@ -759,6 +807,30 @@
   "shield/tower_mark": [
    130,
    59
+  ],
+  "shield/round": [
+   131,
+   65
+  ],
+  "shield/round_mark": [
+   130,
+   64
+  ],
+  "shield/heater": [
+   133,
+   64
+  ],
+  "shield/heater_mark": [
+   132,
+   63
+  ],
+  "shield/tome": [
+   127,
+   66
+  ],
+  "shield/tome_mark": [
+   126,
+   57
   ],
   "shield/mantle": [
    129,
@@ -799,6 +871,30 @@
     77,
     78
    ],
+   "greatsword": [
+    68,
+    89
+   ],
+   "spear": [
+    84,
+    91
+   ],
+   "mace": [
+    83,
+    109
+   ],
+   "rapier": [
+    74,
+    98
+   ],
+   "scythe": [
+    76,
+    74
+   ],
+   "crossbow": [
+    62,
+    120
+   ],
    "none": [
     81,
     89
@@ -815,6 +911,18 @@
    ],
    "tower": [
     169,
+    84
+   ],
+   "round": [
+    171,
+    84
+   ],
+   "heater": [
+    169,
+    84
+   ],
+   "tome": [
+    176,
     84
    ],
    "mantle": [

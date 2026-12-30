@@ -44,6 +44,7 @@
         "band_of_grit": 6,
         "ring_of_clarity": 6,
         "quickstep_ring": 6,
+        "selas_round": 6,
         "war_hammer": 8,
         "thornwood_bow": 8,
         "briarwood_staff": 8,
@@ -51,6 +52,8 @@
         "wolfstooth_collar": 8,
         "moon_pendant": 8,
         "fang_necklace": 8,
+        "poachers_crossbow": 8,
+        "long_lancet": 8,
         "knights_broadsword": 10,
         "stalker_knife": 10,
         "stormglass_wand": 10,
@@ -62,12 +65,15 @@
         "garnet_ring": 10,
         "sapphire_ring": 10,
         "duelists_ring": 10,
+        "last_word": 10,
         "ashsteel_greataxe": 11,
         "windrunner_bow": 11,
         "emberheart_staff": 11,
         "lion_brooch": 11,
         "owl_brooch": 11,
-        "hawk_brooch": 11
+        "hawk_brooch": 11,
+        "second_opinion": 11,
+        "last_quarter": 11
       },
       "ageStock": {"steel_shield": 2, "lamplit_blade": 2, "iron_armor": 3, "fountain_guard": 3, "tower_shield": 4, "city_plate": 4, "aegis_of_the_ash": 4}
     },
@@ -162,7 +168,9 @@
         "tower_shield": 1,
         "elixir": 1,
         "greater_potion": 1,
-        "ember_salve": 1
+        "ember_salve": 1,
+        "thesis_defence": 1,
+        "distant_cousin": 1
       },
       "ageStock": {}
     },
@@ -203,7 +211,7 @@
       "greeting": "Curios from the far end of every road. No, I don't know what that one does either.",
       "sells": ["potions", "apparel"],
       "buyRates": {},
-      "stock": {"antidote": 1, "stamina_draught": 1, "lodestone_charm": 1},
+      "stock": {"antidote": 1, "stamina_draught": 1, "lodestone_charm": 1, "overdue_book": 1},
       "ageStock": {}
     },
     "market_spice": {
@@ -270,7 +278,10 @@
     {"id": "craft_frost_ward", "itemId": "frost_ward", "needs": {"frost_lily": 3, "sea_glass": 2}, "job": {"id": "alchemy", "level": 3}},
     {"id": "craft_rime_staff", "itemId": "rime_staff", "needs": {"frost_lily": 3, "deep_root": 2}, "job": {"id": "alchemy", "level": 4}},
     {"id": "steep_potion_hp", "itemId": "greater_potion", "needs": {"potion_hp": 2}, "job": {"id": "alchemy", "level": 1}, "steep": true},
-    {"id": "steep_potion_mp", "itemId": "elixir", "needs": {"potion_mp": 2}, "job": {"id": "alchemy", "level": 2}, "steep": true}
+    {"id": "steep_potion_mp", "itemId": "elixir", "needs": {"potion_mp": 2}, "job": {"id": "alchemy", "level": 2}, "steep": true},
+    {"id": "craft_long_watch", "itemId": "long_watch", "needs": {"old_steel": 4, "deep_root": 2}, "job": {"id": "smithing", "level": 7}},
+    {"id": "craft_hildas_long_evening", "itemId": "hildas_long_evening", "needs": {"old_steel": 5, "blackiron_ore": 3}, "job": {"id": "smithing", "level": 8}},
+    {"id": "craft_late_harvest", "itemId": "late_harvest", "needs": {"grave_moss": 3, "old_steel": 2}, "job": {"id": "alchemy", "level": 5}}
   ],
   "jobStations": {
     "smithing": {

@@ -89,6 +89,7 @@ const NIGHT := [[Vector2i(0, 0), 0], [Vector2i(3, 0), 3], [Vector2i(42, 0), 42],
 const ON_END := {
 	"sword": Vector2i(13, 2), "axe": Vector2i(13, 2), "hammer": Vector2i(35, 2), "dagger": Vector2i(12, 0),
 	"bow": Vector2i(20, 1), "staff": Vector2i(21, 0), "wand": Vector2i(21, 0),
+	"greatsword": Vector2i(35, 2), "spear": Vector2i(0, 0), "mace": Vector2i(35, 2), "rapier": Vector2i(13, 2), "scythe": Vector2i(20, 0), "crossbow": Vector2i(22, 2),
 }
 
 
