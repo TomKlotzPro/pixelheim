@@ -299,7 +299,7 @@ def spring(drop):
                 c.dot(x + d * i, y - int(round(4 * np.sin(i / 8 * 2.6))), C('pine', 5 - i // 3)); c.dot(x + d * i, y - int(round(4 * np.sin(i / 8 * 2.6))) + 1, C('pine', 3 - (d > 0)))
     pole = Cel(c.w, c.h)                                                              # the cup
     post(pole, 88, g - 27, g - 4, (5, 3, 1), 'oak'); pole.rect(87, g - 28, 91, g - 27, C('oak', 5))
-    pole.rect(84, g - 25, 87, g - 25, C('blackiron', 3))
+    pole.rect(84, g - 25, 95, g - 25, C('blackiron', 3)); lantern(pole, 92, g - 24, drop % 4)
     for j in range(5):
         pole.dot(84, g - 24 + j, C(S, 5 if j % 2 else 2))
     pole.map(82, g - 19, ['IiiiJ', 'IiijJ', '.iij.', '.ijj.'], {'I': C('silver', 4), 'i': C('silver', 3), 'j': C('silver', 2), 'J': C('silver', 1)})
@@ -316,7 +316,7 @@ def pieces():
         'frost_gate': frost_gate('left'), 'frost_gate_right': frost_gate('right'),
         'burnt_mill': stand([burnt_mill(a) for a in (0, 2, 5, 8, 9, 7, 3, 1)], 66, [3, 1], soil='slag'),
         'lantern_tree': lantern_tree(),
-        'spring': stand([spring(i) for i in range(6)], 57, [4, 1], soil='slag'),
+        'spring': stand([spring(i) for i in range(6)], 57, [4, 1], soil='slag', flame=[95, 66]),
     }
 
 
