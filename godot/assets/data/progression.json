@@ -1545,13 +1545,13 @@
       {
         "who": "elder",
         "job": "watch",
-        "at": [38, 20],
+        "at": [37, 20],
         "lines": ["Fifty years I've waited for this night, courier. I'd have waited fifty more.", "Light them, all five. He'll come where the light is."]
       },
       {
         "who": "frost_aske",
         "job": "lamps",
-        "at": [45, 22],
+        "at": [43, 22],
         "lines": [
           "Every lamp but the five. He goes for the lights, so the lights are where we want him.",
           "Fifty years I kept one lamp. Tonight my job is putting out forty."
@@ -1560,7 +1560,7 @@
       {
         "who": "greyhold_teo",
         "job": "bell",
-        "at": [42, 20],
+        "at": [43, 20],
         "every": 18,
         "stun": 2,
         "first": "Fafnyr: \"Bells. Why is it always bells.\"",

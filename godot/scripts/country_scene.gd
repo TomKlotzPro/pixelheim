@@ -14,7 +14,7 @@ const HERO := Vector2i(40, 28)
 const ENVOYS_STAND: Array[Vector2i] = [Vector2i(38, 27), Vector2i(42, 28), Vector2i(38, 29), Vector2i(42, 29), Vector2i(38, 28)]
 const MAREN := Vector2i(42, 27)
 const VILLAGE := {
-	"innkeeper": Vector2i(37, 28), "shopkeeper": Vector2i(43, 28), "smith": Vector2i(37, 29), "alchemist_vex": Vector2i(43, 29), "villager_bram": Vector2i(36, 28), "kid_pip": Vector2i(41, 29),
+	"innkeeper": Vector2i(37, 28), "shopkeeper": Vector2i(43, 28), "smith": Vector2i(37, 30), "alchemist_vex": Vector2i(43, 29), "villager_bram": Vector2i(36, 28), "kid_pip": Vector2i(41, 29),
 }
 const CROWD: Array[Vector2i] = [
 	Vector2i(36, 27), Vector2i(44, 27), Vector2i(44, 28), Vector2i(36, 29), Vector2i(44, 29), Vector2i(35, 28), Vector2i(45, 28), Vector2i(35, 29), Vector2i(45, 29),

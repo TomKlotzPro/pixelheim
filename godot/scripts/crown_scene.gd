@@ -17,7 +17,7 @@ const CALLED := {
 	"elder": Vector2i(38, 29), "settler_wren": Vector2i(42, 29), "villager_bram": Vector2i(37, 28),
 }
 const CROWD: Array[Vector2i] = [
-	Vector2i(43, 28), Vector2i(37, 27), Vector2i(43, 27), Vector2i(37, 29), Vector2i(43, 29), Vector2i(36, 28), Vector2i(44, 28),
+	Vector2i(43, 28), Vector2i(37, 27), Vector2i(43, 27), Vector2i(37, 30), Vector2i(43, 29), Vector2i(36, 28), Vector2i(44, 28),
 	Vector2i(36, 27), Vector2i(44, 27), Vector2i(36, 29), Vector2i(44, 29),
 ]
 ## Up off the cushion and down onto their head.
