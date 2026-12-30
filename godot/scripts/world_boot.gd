@@ -78,6 +78,7 @@ static func wake(world: World, flags: HarnessFlags) -> void:
 	# as theirs.
 	if not world.harness or flags.has("play"):
 		world.add_child(ShaderWarm.new())
+		world.add_child(BookAhead.new())
 	# The hero in hand back in their place, should the opening's village stand
 	# there still (New Game given up).
 	GameState.unstage()

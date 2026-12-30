@@ -306,3 +306,17 @@ func test_a_leader_keeps_its_own_colours() -> void:
 		foe.fighter = Bestiary.spawn(kind, true)
 		add_child_autofree(foe)
 		assert_eq(foe.sprite.self_modulate, Enemy.ELITE_TINT if kind == "orc" else Color.WHITE, kind)
+
+
+## A page's picture of somebody nobody has met is the one they'd have, met.
+func test_a_still_is_the_first_of_their_breath() -> void:
+	var specs: Array[Dictionary] = []
+	for id: String in Bestiary.monster_ids():
+		specs.append(Figures.monster(id))
+	for sprite: String in FigureArt.table("folk/folk.json"):
+		specs.append(Figures.villager(sprite))
+	for spec in specs:
+		var met := Figures.frames(spec).get_frame_texture("idle_down", 0) as AtlasTexture
+		Figures._frames_cache.erase(Figures.look_of(spec))
+		var still := Figures.still(spec).get_frame_texture("idle_down", 0) as AtlasTexture
+		assert_eq([still.atlas, still.region], [met.atlas, met.region], spec["sheet"])

@@ -210,6 +210,28 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 	return _frames_cache[key]
 
 
+static var _stills := {}
+
+
+## `spec` for its picture on a page: its frames once somebody has met it, else
+## how it stands and no more. A sheet cut whole is some 9 ms in a browser, and
+## the codex opens on thirty.
+static func still(spec: Dictionary) -> SpriteFrames:
+	var key := look_of(spec)
+	if _frames_cache.has(key):
+		return _frames_cache[key]
+	if not _stills.has(key):
+		var cell := AtlasTexture.new()
+		cell.atlas = FigureArt.texture(spec)
+		cell.region = Rect2(Vector2.ZERO, FigureArt.cell(spec))
+		var out := SpriteFrames.new()
+		out.remove_animation("default")
+		out.add_animation("idle_down")
+		out.add_frame("idle_down", cell)
+		_stills[key] = out
+	return _stills[key]
+
+
 ## How `spec` walks: its cycle, fps, stride (the ground a frame carries it,
 ## in the sheet's pixels) and level.
 static func walk_of(spec: Dictionary) -> Dictionary:
@@ -222,9 +244,8 @@ static var _flipped := {}
 ## A sheet mirrored left to right: everyone is drawn going right.
 static func mirrored(texture: Texture2D) -> Texture2D:
 	if not _flipped.has(texture):
-		# A copy: headless, get_image hands back the texture's own image,
-		# and flipping that would turn the sheet itself round.
-		var image := texture.get_image().duplicate() as Image
+		# A copy: this one is kept, and headless it is the texture's own.
+		var image := FigureArt.read(texture).duplicate() as Image
 		image.flip_x()
 		_flipped[texture] = ImageTexture.create_from_image(image)
 	return _flipped[texture]

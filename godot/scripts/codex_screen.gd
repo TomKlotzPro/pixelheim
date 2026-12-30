@@ -329,7 +329,7 @@ func _sprites() -> void:
 ## (round its eyes where they shine: a mammoth's back stands over its head).
 func _little(kind: String) -> TextureRect:
 	var spec := Figures.monster(kind)
-	var frames := Figures.frames(spec)
+	var frames := Figures.still(spec)
 	var idle := Figures.pick(frames, "idle", "down")
 	var frame := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Ink.used(frame)

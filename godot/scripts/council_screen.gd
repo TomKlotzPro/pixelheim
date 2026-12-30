@@ -58,7 +58,7 @@ static func _face(sprite: String) -> Texture2D:
 ## Their head as the village sees it, for their row: the tallest of them is
 ## 33 pixels, and what is drawn higher is a spear.
 static func _head(sprite: String) -> Texture2D:
-	var frames := Figures.frames(Figures.villager(sprite))
+	var frames := Figures.still(Figures.villager(sprite))
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))
 	var cut := AtlasTexture.new()

@@ -483,7 +483,7 @@ static func pencilled(icon: Texture2D, state: String) -> Texture2D:
 	var key := [icon, state]
 	if _pencilled.has(key):
 		return _pencilled[key]
-	var from := icon.get_image()
+	var from := Ink.pixels(icon)
 	var art := Image.create(from.get_width(), from.get_height(), false, Image.FORMAT_RGBA8)
 	var whole := Rect2i(Vector2i.ZERO, from.get_size())
 	for y in from.get_height():
