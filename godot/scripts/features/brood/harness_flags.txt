@@ -1,0 +1,4 @@
+# The dragon's egg's harness flags: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--egg | <n> | the dragon's egg by the castle's hearth, n nights slept there (Brood): 2 cracks it, 3 hatches it as the hero stands in the hall (--map town_house with --town-tier 4 --house-tier 4); the report adds egg=
+brought |  | a crowned hero of an older save out of the castle's door, and the egg brought there; with --map town --at 15,27 --town-tier 4 --house-tier 4 --wear village_crown --seen crowned,crown:king, and bells_collar for Fafnyr himself | brought | 588

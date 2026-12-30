@@ -49,7 +49,7 @@ const CAMP := ["camp_fire", "bedroll", "camp_log", "cook_pot", "cook_spit", "coo
 
 ## The sheet one of our own things is on (WorldArt).
 static func family(name: String) -> String:
-	return TentArt.FAMILY if name in CAMP else "things"
+	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "things"
 
 
 ## Whether `name` is one of our own things.

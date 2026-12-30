@@ -1,0 +1,4 @@
+# The dragon's egg: `field | says`, as the core's (scripts/harness_fields/),
+# which it joins after its head, by name; its function is `field_egg(report)`
+# in feature.gd.
+egg | the dragon's egg: the nights slept by it, or the name of what came out of it, and what stands in its basket (elsewhere when the hero isn't in the hall)

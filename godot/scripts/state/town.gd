@@ -150,18 +150,26 @@ static func work(work_id: String) -> Dictionary:
 	return Catalog.one(works(), work_id)
 
 
+## A project of an age, or a work: whichever has this id.
+static func built(id: String) -> Dictionary:
+	var found := project(id)
+	return found if not found.is_empty() else work(id)
+
+
 ## Whether a work is offered yet: its `needs` (a main quest step) met, and
 ## a waystation's `route` (PIX-322) having carried enough of the Post's
 ## post (`post`, the hero's; none: not yet), the work it comes `after`
 ## built (PIX-324: the Mirefen Pass's lamp, once the Saltmere road's
 ## waystation stands), and the post house's `stations` (PIX-325) built
-## along the roads.
+## along the roads; or a scene `seen` (Hortense met on the road).
 static func work_offered(work_id: String, progression: ProgressionState, settlement: SettlementState, post: PostState = null) -> bool:
 	var entry := work(work_id)
 	# A townsfolk's wish (PIX-642): once the town stands at its age.
 	if entry.has("wish"):
 		return settlement.town_tier >= int(entry["wish"])
 	if entry.has("after") and String(entry["after"]) not in done_projects(settlement):
+		return false
+	if entry.has("seen") and String(entry["seen"]) not in progression.story_seen:
 		return false
 	if entry.has("route"):
 		return post != null and Routes.station_offered(post, String(entry["route"]))
@@ -200,8 +208,7 @@ static func wish_news(wish_id: String) -> Dictionary:
 
 ## A project's (or a work's) price as one line: "250g, 2 × Wolf Pelt".
 static func cost_line(project_id: String) -> String:
-	var priced := project(project_id)
-	var cost: Dictionary = (priced if not priced.is_empty() else work(project_id))["cost"]
+	var cost: Dictionary = built(project_id)["cost"]
 	var parts: Array[String] = [Text.coins(int(cost["gold"]))]
 	for item_id: String in cost["items"]:
 		parts.append(Text.count(int(cost["items"][item_id]), Catalog.item_name(item_id)))
@@ -439,7 +446,10 @@ const SEEN := Vector2i(9, 4)
 ## of the lamps, the hall with them at the screen's edge; of the flower
 ## beds in four corners of town, the bare square (PIX-264).
 static func project_center(project_id: String) -> Vector2i:
-	var entry := project(project_id)
+	var entry := built(project_id)
+	if entry.has("house"):
+		var stands := _rect(entry["house"]["rect"])
+		return stands.position + (stands.size - Vector2i.ONE) / 2
 	var ruins: Array = entry.get("ruins", [])
 	if not ruins.is_empty():
 		var main := _rect(ruins[0]["rect"])
@@ -464,8 +474,10 @@ static func project_center(project_id: String) -> Vector2i:
 ## The cells a project changes as it's built (PIX-264): its ruins, its plot
 ## and each cell it sets. The tour shows the old town there giving way to it.
 static func footprint(project_id: String) -> Array[Rect2i]:
-	var entry := project(project_id)
+	var entry := built(project_id)
 	var out: Array[Rect2i] = []
+	if entry.has("house"):
+		out.append(_rect(entry["house"]["rect"]))
 	for ruin: Dictionary in entry.get("ruins", []):
 		out.append(_rect(ruin["rect"]))
 	if entry.has("site"):
@@ -482,7 +494,7 @@ static func footprint(project_id: String) -> Array[Rect2i]:
 ## roof, the perk it lends (the Hamlet's), and for one with neither, what its
 ## builders promised.
 static func brings(project_id: String) -> Array[String]:
-	var entry := project(project_id)
+	var entry := built(project_id)
 	var out: Array[String] = []
 	for npc: Dictionary in Npcs.townsfolk():
 		if npc.get("stall", {}).get("project", "") == project_id:
@@ -512,6 +524,9 @@ static func town_patches(done: Array) -> Dictionary:
 				for cell: Array in candidate["tiles"]:
 					out[Vector2i(int(cell[0]), int(cell[1]))] = cell[2]
 	out.merge(age_houses(done), true)
+	for entry: Dictionary in works():
+		if entry.has("house") and entry["id"] in done:
+			out.merge(house_tiles(entry["house"]), true)
 	return out
 
 
@@ -528,16 +543,23 @@ static func age_houses(done: Array) -> Dictionary:
 		if not (entry["projects"] as Array).all(func(candidate: Dictionary) -> bool: return candidate["id"] in done):
 			continue
 		for house: Dictionary in entry.get("houses", []):
-			if house.has("yard"):
-				var yard := _rect(house["yard"])
-				for y in range(yard.position.y, yard.end.y):
-					for x in range(yard.position.x, yard.end.x):
-						out[Vector2i(x, y)] = "grass"
-			var rect := _rect(house["rect"])
-			for y in range(rect.position.y, rect.end.y):
-				for x in range(rect.position.x, rect.end.x):
-					out[Vector2i(x, y)] = house["roof"]
-			out[Vector2i(int(house["door"][0]), int(house["door"][1]))] = "door_shut"
+			out.merge(house_tiles(house), true)
+	return out
+
+
+## One of them as tiles.
+static func house_tiles(house: Dictionary) -> Dictionary:
+	var out := {}
+	if house.has("yard"):
+		var yard := _rect(house["yard"])
+		for y in range(yard.position.y, yard.end.y):
+			for x in range(yard.position.x, yard.end.x):
+				out[Vector2i(x, y)] = "grass"
+	var rect := _rect(house["rect"])
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			out[Vector2i(x, y)] = house["roof"]
+	out[Vector2i(int(house["door"][0]), int(house["door"][1]))] = "door_shut"
 	return out
 
 
@@ -809,6 +831,11 @@ static func standings() -> Dictionary:
 ## The crown it gives them (Crowning).
 static func crowning() -> Dictionary:
 	return _data()["crowning"]
+
+
+## The dragon's egg brought with it (Brood).
+static func egg() -> Dictionary:
+	return _data()["egg"]
 
 
 ## Who the crown can hire, and what their rounds find (Guard).

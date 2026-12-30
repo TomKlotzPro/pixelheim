@@ -134,10 +134,16 @@ func _rows() -> Array[Dictionary]:
 	return []
 
 
+## `name` of a row, in the language played: one the player gave (`typed`)
+## stays as they wrote it.
+static func _called(row: Dictionary, name: String) -> String:
+	return name if row.get("typed", false) else Text.t(name)
+
+
 ## The chosen row's card (GoodsPage.show_card).
 func _card(row: Dictionary) -> Dictionary:
 	var says := {
-		"name": Text.t(String(row.get("name", row["label"]))), "line": String(row.get("line", "")), "words": String(row.get("words", "")),
+		"name": _called(row, row.get("name", row["label"])), "line": String(row.get("line", "")), "words": String(row.get("words", "")),
 		"picture": row.get("picture"), "icon": row.get("icon"), "kind": String(row.get("kind", "misc")),
 		"verb": _verb(), "enabled": row["enabled"],
 	}
@@ -276,7 +282,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 		row.add_child(icon(thing if enabled or one.get("done", false) else SkillsScreen.pencilled(thing, "far"), at.x, at.y))
 	var note := Text.t(String(one.get("note", "")))
 	var ink := UiStyle.LAMP if chosen else UiStyle.INK if enabled else UiStyle.FADED
-	word(row, m["name_alone" if note == "" and (one.get("cost", {}) as Dictionary).is_empty() else "name"], Text.t(String(one["label"])), ink, true)
+	word(row, m["name_alone" if note == "" and (one.get("cost", {}) as Dictionary).is_empty() else "name"], _called(one, one["label"]), ink, true)
 	if note != "":
 		word(row, m["note"], note, UiStyle.FADED)
 	elif one.has("cost"):

@@ -7,6 +7,8 @@ class_name Pets
 ## save's `settlement.pets`: {own: {kind: {name, coat, xp}}, with: kind}.
 
 const AGES := 5
+## How one fights whose row doesn't say (`fights`).
+const FIGHTS := {"kind": "guards", "health": 0.8, "blow": 0.75, "every": 2.0, "draws": 1}
 
 
 static func data() -> Dictionary:
@@ -25,6 +27,30 @@ static func owns(town: SettlementState, id: String) -> bool:
 ## theirs already.
 static func on_sale(town: SettlementState) -> Array:
 	return data()["kinds"].filter(func(row: Dictionary) -> bool: return int(row["tier"]) <= town.town_tier and not owns(town, row["id"]))
+
+
+## The key Hortense's letter is remembered by, once the village has reached an
+## age that brings new `kinds` and she has not written of it (`seen`); "" for
+## nothing to say.
+static func letter(town: SettlementState, seen: Array, kinds: Array = data()["kinds"]) -> String:
+	var key := "hortense_letter:%d" % town.town_tier
+	return key if town.town_tier > 1 and key not in seen and kinds.any(func(row: Dictionary) -> bool: return int(row["tier"]) == town.town_tier) else ""
+
+
+## What one costs: nothing for the first of those Hortense gives away.
+static func price(town: SettlementState, id: String) -> int:
+	var gift := func(of: String) -> bool: return kind(of).get("gift", false)
+	return 0 if gift.call(id) and not town.pets.get("own", {}).keys().any(gift) else int(kind(id)["price"])
+
+
+## The most letters a name has, theirs as the hero's.
+const NAME_MOST := 16
+
+
+## `called` as a name is kept: no longer than the hero's own may be, "" when
+## there is nothing left of it.
+static func name_of(called: String) -> String:
+	return called.strip_edges().left(NAME_MOST).strip_edges()
 
 
 ## One of theirs from now on, and beside them at once.
@@ -65,6 +91,27 @@ static func level_at(xp: int) -> int:
 ## Which of its five ages one is at, 0 to 4.
 static func age(town: SettlementState, id: String) -> int:
 	return mini(level(town, id) / int(data()["every"]), AGES - 1)
+
+
+## How `id` fights at `of_age`: {kind, health, blow, every, draws} (pets.json).
+static func fights(id: String, of_age: int) -> Dictionary:
+	var out: Dictionary = FIGHTS.merged(kind(id).get("fights", {}), true)
+	for figure: String in out:
+		if out[figure] is Array:
+			out[figure] = out[figure][of_age]
+	return out
+
+
+## What `id` has learnt by `of_age`, one trick an age, the first first ({id, name,
+## does}, pets.json).
+static func tricks(id: String, of_age: int) -> Array:
+	return kind(id).get("tricks", []).slice(0, of_age + 1)
+
+
+## Whether the one beside the hero knows `trick`, by its id.
+static func knows(town: SettlementState, trick: String) -> bool:
+	var with := beside(town)
+	return with != "" and tricks(with, age(town, with)).any(func(one: Dictionary) -> bool: return one["id"] == trick)
 
 
 ## The XP the hero earned, learnt from: whole by the one beside them, a share

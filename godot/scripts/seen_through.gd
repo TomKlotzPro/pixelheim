@@ -87,8 +87,9 @@ func figures() -> Array[Array]:
 	for foe: Enemy in world.foes.in_sight:
 		if is_instance_valid(foe) and foe.is_visible_in_tree() and not foe.boss_like:
 			(great if foe.drawing.shows_hero else out).append([foe, foe.sprite, FOE])
-	if is_instance_valid(world.companion) and world.companion.is_visible_in_tree() and world.companion.sprite != null:
-		out.append([world.companion, world.companion.sprite, FRIEND])
+	for friend in world.friends():
+		if is_instance_valid(friend) and friend.is_visible_in_tree() and friend.sprite != null:
+			out.append([friend, friend.sprite, FRIEND])
 	out.append([hero, hero.sprite, HERO])
 	for some: Array[Array] in [great, out]:
 		some.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Node2D).global_position.y < (b[0] as Node2D).global_position.y)

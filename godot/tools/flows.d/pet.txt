@@ -1,0 +1,24 @@
+# The hero's animal's flows (scripts/features/pet/, Pet, Pets), a line each as
+# in flows.txt. It keeps a few steps off the hero as they walk, comes in with
+# them through a door and over the line between two maps, and sits, then
+# sleeps, once they stand about, by the bed they slept in too. In a fight it
+# deals about what the companion does (pethelped=), nothing for a hero who
+# stands still, lies down when struck too often and gets up after. E strokes
+# it, it grows beside them, and a cat that smells a chest still shut goes and
+# points at it.
+pet-walks | --map town --at 40,27 --pet dog:0:fawn:Biscuit --walk r,r,l,l,l,d --wait 1.5 | map=town pet=dog:0:up:100%:[12]\.\d:idle | town
+pet-door | --map overworld --at 49,38 --pet cat:1:grey:Soot --walk d,d,d,d --wait 1.5 | map=town pet=cat:1:up:100%:[12]\.\d:idle | travel town
+pet-line | --map blackiron --at 52,30 seamless --pet dog:3:black:Biscuit --walk r,r,r,r,r --wait 1.5 | map=overworld pet=dog:3:up:100%:[12]\.\d:idle | travel field
+pet-sits | --map town --at 40,27 --pet dog:4:russet:Biscuit --wait 8 | pet=dog:4:up:100%:[12]\.\d:sit | town
+pet-sleeps | --map town_inn --pet cat:0:black:Soot --wait 21 | map=town_inn pet=cat:0:up:100%:[12]\.\d:sleep | rooms town
+pet-bed | --map town_inn --pet dog:2:fawn:Biscuit sleep --wait 2 | map=town_inn pet=dog:2:up:100%:[12]\.\d:sleep | rooms town
+pet-fights | --map overworld --at 70,40 --role warrior --level 8 --pet dog:1:fawn:Biscuit fight kill hurt pack --foe orc | map=overworld pet=dog:1:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
+pet-pounces | --map overworld --at 70,40 --role mage --level 8 --pet cat:1:grey:Soot fight kill hurt pack --foe orc | map=overworld pet=cat:1:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
+pet-afar | --map overworld --at 83,50 --role mage --level 8 --pet dragonet:1:ember:Morva fight kill hurt pack --foe orc | map=overworld pet=dragonet:1:up:\d+%:\d\.\d:\w+ pethelped=\d+%:falls0 | combat
+pet-in-the-air | --map overworld --at 83,50 --role warrior --level 21 --pet dragonet:4:ember:Morva fight hurt pack --foe troll --wait 2 | map=overworld pet=dragonet:4:up:100%:\d\.\d:[fwa][a-z]+ | combat
+pet-no-shield | --map shafts_blackseam --at 24,11 --level 9 --pet dog:4:fawn:Biscuit alone fight kill hurt --foe seam_warden --fps 30 | map=town_inn pet=dog:4:up:100%:[12]\.\d:sleep pethelped=\d+%:falls0 | combat
+pet-falls | --map overworld --at 70,40 --role warrior --level 8 --pet dog:1:fawn:Biscuit petdown fight pack --foe orc | map=overworld pet=dog:1:down:0%:\d+\.\d:fallen | combat
+pet-up | --map town --at 40,27 --pet dog:1:fawn:Biscuit petdown --wait 1 | pet=dog:1:up:[56]\d%:\d\.\d:\w+ | town
+pet-grows | --map town --at 40,27 --pet dog:1:fawn:Biscuit petgrows --wait 6 | pet=dog:2:up:100%:\d\.\d:\w+ | town
+pet-smells | --map overworld --at 46,58 alone --pet cat:1:grey:Soot --wait 4 | map=overworld pet=cat:1:up:100%:2\.[1-3]:sit | field
+pet-stroked | --map town --at 40,27 --pet cat:0:grey:Soot petstroke | pet=cat:0:up:100%:[12]\.\d:joy | town

@@ -5,7 +5,7 @@ extends Node
 ## hero on a night of fires, what they face (Things: a row for each kind of
 ## thing, and what it does), what a feature put there (Feature.interact), the
 ## villager beside them (Talks), then what lies at hand on another side
-## (Things.at_hand). The cap over whatever E would meet is
+## (Things.at_hand), and last their own animal (Pet.stroke). The cap over whatever E would meet is
 ## Prompt's. What the hero steps on is picked up, and a shut gate they walk up
 ## to says what opens it. The screens E opens stand on the world.
 
@@ -46,6 +46,10 @@ func interact() -> void:
 	if by != Things.NOWHERE:
 		world.player.turn(Vector2(by - world.player_cell))
 		things.use(things.takes(by), by)
+		return
+	# Nobody and nothing at hand but their own animal.
+	if beside.is_empty() and world.pet != null and world.pet.in_reach():
+		world.pet.stroke()
 		return
 	talks.meet(beside)
 

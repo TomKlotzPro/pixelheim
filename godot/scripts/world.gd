@@ -22,8 +22,10 @@ var map: MapData
 var view: MapView
 var actors: Node2D
 var player: Player
-## Whoever walks and fights beside the hero now, or null (Companion.keep).
+## Whoever walks and fights beside the hero now, or null (Companion.keep),
+## and the hero's own animal (Pet.keep).
 var companion: Companion
+var pet: Pet
 ## The camera (Solid Ground: its own node, CameraRig).
 var camera_rig: CameraRig
 ## What flashes and floats over the world (WorldFx).
@@ -318,6 +320,15 @@ func open_lower(on: MapData) -> Vector2i:
 
 func is_walkable(cell: Vector2i) -> bool:
 	return map.is_walkable(cell)
+
+
+## Who walks with the hero now: whoever is in his chapter, their animal.
+func friends() -> Array[Companion]:
+	var out: Array[Companion] = []
+	for one: Companion in [companion, pet]:
+		if one != null:
+			out.append(one)
+	return out
 
 
 ## One way to change place: the hero comes to `place` at `at` the way `how`

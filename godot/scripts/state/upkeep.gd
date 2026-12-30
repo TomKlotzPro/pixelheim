@@ -22,8 +22,9 @@ var _missed := false
 var _sewn := false
 var _froze_at := -INF
 ## Whether the last blow would have felled the hero, and the ferryman's coin
-## paid for it.
+## paid for it, or their cat lent them a life.
 var spared := false
+var lent := false
 
 ## A blow after this long without one is a fight's first (PIX-376).
 const CALM_SECONDS := 10.0
@@ -37,19 +38,26 @@ func _init(state: GameStateScript) -> void:
 
 ## A monster's blow lands on the hero; returns true when it was the last.
 func hurt(amount: int) -> bool:
-	spared = owner.hero.hp > 0 and amount >= owner.hero.hp and _once_today("paysTheFerryman")
+	var last := owner.hero.hp > 0 and amount >= owner.hero.hp
+	lent = last and Pets.knows(owner.settlement, "nine_lives") and _todays("nine_lives")
+	spared = lent or (last and _once_today("paysTheFerryman"))
 	owner.hero.hp = 1 if spared else maxi(0, owner.hero.hp - amount)
 	owner.mark_dirty()
 	owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
 	return owner.hero.hp == 0
 
 
-## Whether a worn `passive` that works once a day has its turn left, taken
-## now: kept with what was picked today (Gathering.is_ready).
+## Whether a worn `passive` that works once a day has its turn left, taken now.
 func _once_today(passive: String) -> bool:
-	if not HeroRules.passives(owner.hero, owner.pack)[passive] or not Gathering.is_ready(owner.world, passive):
+	return HeroRules.passives(owner.hero, owner.pack)[passive] and _todays(passive)
+
+
+## Whether `thing` still has the day's turn, taken now: kept with what was picked
+## today (Gathering.is_ready).
+func _todays(thing: String) -> bool:
+	if not Gathering.is_ready(owner.world, thing):
 		return false
-	owner.world.gathered_at[passive] = int(owner.world.steps)
+	owner.world.gathered_at[thing] = int(owner.world.steps)
 	return true
 
 

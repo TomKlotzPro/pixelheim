@@ -281,6 +281,16 @@ def stride(i, frames, reach=1.):
     return at(i), at(i + half), at(i + half), at(i)
 
 
+def trot(i, d, high):
+    """A foot `i` frames into a trot that covers `d` a frame: three on the ground, three in the air."""
+    return ((d, 0), (0, 0), (-d, 0), (-d * .9, high * .7), (0, high), (d * .95, high * .55))[i % 6]
+
+
+def bound(i, d):
+    """And of a little one's bounds."""
+    return ((d * .5, 0), (-d * .5, 0), (-d * .8, 1), (-.4, 1.8), (d * .5, 1.8), (d * .8, .9))[i % 6]
+
+
 def on_four(s, row, p, skin):
     """Draws the pose. Coming towards us its fore end is the nearer; going away, its hind end, and we see the back of its head."""
     ramp, back = skin['ramp'], row == 1

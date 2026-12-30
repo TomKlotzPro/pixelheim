@@ -2,7 +2,7 @@ class_name Ailments
 extends RefCounted
 ## areas: combat
 ## Status effects on one combatant (combat.ts), in real time: a web turn lasts
-## TURN_SECONDS. Poison and burn deal their power every turn; stun holds the
+## TURN_SECONDS. Poison, burn and bleed deal their power every turn; stun holds the
 ## combatant for its turns. A re-roll of the same kind refreshes it to the
 ## higher duration and power, never stacking (rollInfliction).
 
@@ -16,6 +16,8 @@ static func label(kind: String) -> String:
 			return Text.t("poison")
 		"burn":
 			return Text.t("burn")
+		"bleed":
+			return Text.t("bleeding")
 		"stun":
 			return Text.t("stun")
 	return kind
@@ -28,6 +30,8 @@ static func seen(kind: String) -> String:
 			return Text.t("%s is poisoned!")
 		"burn":
 			return Text.t("%s is burning!")
+		"bleed":
+			return Text.t("%s is bleeding!")
 	return Text.t("%s sees stars!")
 
 

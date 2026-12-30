@@ -71,7 +71,7 @@ func test_patches_grow_only_on_their_regions_open_ground() -> void:
 		var view := MapView.new(map, null)
 		view.plan(map.spawn)
 		assert_false(view.patch_decks.is_empty(), "%s has ground for patches" % map_id)
-		var villagers: Array = Npcs.on_map(map_id, Town.MAX_TIER, []).map(func(npc: Dictionary) -> Vector2i: return Vector2i(int(npc["x"]), int(npc["y"])))
+		var villagers: Array = Npcs.on_map(map_id, Town.MAX_TIER, []).filter(func(npc: Dictionary) -> bool: return not npc.has("until")).map(func(npc: Dictionary) -> Vector2i: return Vector2i(int(npc["x"]), int(npc["y"])))
 		# The Mirefen's dead trees and huts (PIX-401) stand on deck cells,
 		# which are read before anything is drawn: no patch is dealt under
 		# one (PatchesLayer.deal_patches), checked below.

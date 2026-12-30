@@ -1,4 +1,4 @@
-"""The builders and the late comers: Joss, Dorran, Ilka, Tove, Odette, Ferrol, Sabra, Gil and Ivo."""
+"""The builders and the late comers: Joss, Dorran, Ilka, Tove, Odette, Ferrol, Sabra, Gil, Ivo and Hortense."""
 from sitter import *
 
 def joss():
@@ -108,4 +108,21 @@ def ivo():
     s.put({(22, 57), (23, 57), (22, 58), (23, 58), (50, 57), (51, 57), (50, 58), (51, 58), (35, 58), (36, 58), (35, 57), (36, 57)}, BLUE[2], m)
     s.cel([(2, 67, 1), (4, 59), (9, 57), (14, 60), (15, 67, 1)], BLUE, edge=(1, 1)); s.hand('hold', 9, 55); s.hand('hold', 52, 55, True); return s
 
-CAST = dict(joss=joss, dorran=dorran, ilka=ilka, tove=tove, odette=odette, ferrol=ferrol, sabra=sabra, gil=gil, ivo=ivo)
+def hortense():
+    """The collar was a good fit. She has a feather in her hair, and nobody has liked to say."""
+    s = Sitter('tan', (28, 27), 1, jaw=1.4, chin=.2, cheek=.9); H, S = ASH, s.S
+    k = s.cel(oval(11.4, 23, 6.6, 6.2), H, lines=[(0, 2, (7, 22), (10, 18.6), (14, 19)), (3, 1, (7, 26), (11, 22), (17, 22)), (3, 1, (10, 28), (13, 25), (17, 25.6))]); s.lock(3, H, (8, 27), (5, 31), (6, 36)); s.lock(3, H, (13, 28), (11, 33), (13.4, 37))
+    s.bust(SLATE, 1, 1); s.neck(.8); s.cel([(17, 45, 1), (22, 50.6), (28, 53.6), (34, 51), (38.4, 46, 1), (41, 49), (35, 56), (28, 59.4, 1), (21, 55.6), (14, 49.6)], OCHRE, edge=(1, 1), lines=[(3, 1, (20, 50), (27, 55), (34, 53)), (2, 1.6, (24, 54), (28, 57.6))])
+    b = s.cel([(10, 49, 1), (15, 47.4, 1), (17, 57, 1), (38, 58, 1), (41, 48, 1), (46, 49.4, 1), (46, 67, 1), (11, 67, 1)], LEATHER, [[(38, 57), (46, 48), (46, 67), (38, 67)]], lines=[(0, 1, (18, 58.6), (30, 59.4))])
+    s.cel(brush([(17, 62), (16, 55), (15.4, 51)], 3, 3, 3.6), WOOD, edge=(1, 1)); s.cel([(20, 62), (20.6, 56.6, 1), (24, 58, 1), (27.4, 55.6, 1), (28, 62)], LINEN, edge=(1, 1)); s.cel([(12.6, 60, 1), (30.6, 60.8, 1), (30, 67, 1), (13, 67, 1)], LEATHER, edge=(1, 1))  # one of them
+    s.ear(); s.face(2); s.eyes('stern', '6f7f78'); s.nose(.2, .6, .5, .8); s.brows(T4('b8aca4 8b7f7c 62586a 453e4e'), ((-10.6, -4), (-6.4, -5), (-2, -2.8)), ((1.8, -4.4), (4.6, -6.8), (7.6, -5)), 2.4); s.mouth('set', .4)
+    s.on(H, [(-11, 5, 1), (-14.8, 3), (-16, -4), (-13, -11.4), (-5, -15.4), (3, -14.6), (8.6, -10), (9.4, -3, 1), (7, -5.6), (3, -8.6), (-1, -10.4, 1), (-5, -7), (-9.6, -4), (-10.8, 1)], [[(3, -14.6), (9.6, -9), (9.4, -2), (6, -6), (1, -10.6)]],
+         lines=[(0, 2, (-14, -3), (-11, -9), (-5, -12.6)), (3, 1, (-13.4, 1), (-11.4, -6), (-5, -10)), (3, 1, (-9, -5), (-4, -10), (1, -13)), (3, 1, (3, -12), (6.4, -9), (8.4, -5))]); s.lock(2.6, H, *s.T([(6, -9), (10.6, -5), (10.4, 1)]))
+    s.feather(T4('fffaf0 ece0d2 bfa99f 8a6f6c'), (22, 15), (14, 8), (4, 6), 6.6, cuts=[[(9, 11), (11.6, 7.4), (12.4, 12)]]); t = fill([(1, 4), (6.4, 2), (7.4, 11), (2, 11)]) & {p for p in s.px if s.px[p] in ('fffaf0', 'ece0d2', 'bfa99f')}; s.put(t, RUST[2]); s.put({q for q in t if (q[0], q[1] - 1) not in t}, RUST[1])
+    s.cel(brush([(70, 54), (62, 47), (55, 40)], 10, 9, 8), S, edge=(1, 2)); s.cel([(58, 56), (60, 46), (64, 42, 1), (64, 67, 1), (59, 67, 1)], LINEN, lines=[(3, 1, (61, 48), (60, 56), (61, 66))], edge=(1, 1))
+    s.cel(brush([(52, 42), (50.4, 46), (50, 50)], 2.6, 2.6, 2.6), LEATHER, edge=(1, 0)); r = oval(49, 54, 8.8, 5.4) - oval(49, 53.4, 6, 2.8); s.cel(r, RED, edge=(1, 1)); s.cel([(46.6, 56.6, 1), (51.6, 56.6, 1), (51.6, 61, 1), (46.6, 61, 1)], BRASS, edge=(1, 1))
+    s.hand('grip', 47, 33)
+    for q in ([(50, 36), (54, 38)], [(57, 42), (60, 45.6)], [(59, 40.6), (62, 44)]): s.put(stroke(q), mix(S[2], 'b03a44', .6), set(s.px))
+    return s
+
+CAST = dict(joss=joss, dorran=dorran, ilka=ilka, tove=tove, odette=odette, ferrol=ferrol, sabra=sabra, gil=gil, ivo=ivo, hortense=hortense)

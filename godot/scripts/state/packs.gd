@@ -337,6 +337,13 @@ static func walks_straight(map: MapData, from: Vector2, to: Vector2) -> bool:
 	return true
 
 
+## Where a way from somebody at `at` starts: there, or the middle of their cell
+## when they lean on a wall with their feet a little in it (every line from
+## there starts shut, and whoever walks with the hero had no place beside them).
+static func off_the_wall(map: MapData, at: Vector2) -> Vector2:
+	return at if walks_straight(map, at, at) else middle(cell_of(at))
+
+
 ## Whether a foe may take its place at `spot` round the hero, whose body is at
 ## `body`: open ground there and all the way, and never a doorway, which is no
 ## ground of its routes either (behind the village gate's arch the Night of

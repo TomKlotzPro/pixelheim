@@ -314,7 +314,7 @@ func step_rise() -> void:
 	# The run waits for the camera to get there, so `--wait` counts from
 	# the rise (the fight step's 0.2 s comes first).
 	var project_id := flags.value("--rise")
-	if Town.project(project_id).is_empty() and project_id != "house":
+	if Town.built(project_id).is_empty() and project_id != "house":
 		push_error("--rise: no village project %s (assets/data/town.json)" % project_id)
 	else:
 		if project_id == "house":

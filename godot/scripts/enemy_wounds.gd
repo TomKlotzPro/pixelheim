@@ -50,13 +50,13 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	# Steel on armour throws sparks where the blow lands.
 	if Motes.sparks_off(String(foe.fighter["id"])) and foe.world.get("atmosphere") != null:
 		foe.world.atmosphere.sparks(foe.global_position + (from - foe.global_position).normalized() * 6.0 + foe.chest)
-	_push(from, Juice.shove(crit or heavy, blocked))
+	push(from, Juice.shove(crit or heavy, blocked))
 	lose(damage, Color(1, 0.95, 0.85), crit)
-	if foe.world.companion != null:
-		foe.world.companion.hero_fights(had - int(foe.fighter["hp"]))
+	for friend in foe.world.friends():
+		friend.hero_fights(had - int(foe.fighter["hp"]), foe)
 	_show_blow(from, crit, blocked, heavy)
 	_answer()
-	_afflict(infliction)
+	afflict(infliction)
 	if not foe.dying and foe.trick != null:
 		foe.trick.hurt()
 	_wince()
@@ -65,7 +65,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 ## Shoved by a blow of `weight` (Juice.shove) from `from`; the one that fells
 ## it carries its body instead (_drop). Not while its trick plants it: a
 ## charge's winded moment, a swoop's landing, a mend.
-func _push(from: Vector2, weight: float) -> void:
+func push(from: Vector2, weight: float) -> void:
 	knock = (foe.global_position - from).normalized() * knock_push(foe.fighter, not foe.named.is_empty()) * weight
 	knock_left = 0.0 if foe.trick != null and foe.trick.planted() else KNOCK_TIME
 
@@ -119,9 +119,9 @@ func _answer() -> void:
 			foe.world.foes.on_enemy_noticed(foe)
 
 
-## The hero's afflicting passive takes hold, or not. Nothing ails a pile of
+## The hero's afflicting passive takes hold, or their cat's claws, or not. Nothing ails a pile of
 ## bones: poison would end it unseen.
-func _afflict(infliction: Variant) -> void:
+func afflict(infliction: Variant) -> void:
 	if not foe.dying and foe.state != EnemyState.PILE and foe.ailments.inflict(infliction, GameState.roll):
 		Sound.play("foe_afflicted")
 		# Said as it lands and only while this foe stands: the line may outlive
@@ -131,10 +131,10 @@ func _afflict(infliction: Variant) -> void:
 			interrupt()
 
 
-## Frozen a moment by what it bit (the snowman's mittens), as a blow's own
-## stun would hold it: a boss shrugs it off as it does those.
-func freeze() -> void:
-	_afflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0})
+## Held a moment by what it bit (the snowman's mittens) or by what bit it (a
+## dog's teeth), as a blow's own stun would: a boss shrugs it off as it does those.
+func freeze(turns := 1) -> void:
+	afflict({"kind": "stun", "chance": 1.0, "turns": turns, "power": 0})
 
 
 ## Struck on its way it winces (our own sheets draw it), never in a blow, a
@@ -153,19 +153,23 @@ func _turned(damage: int, from: Vector2) -> int:
 	return foe.trick.takes(damage, from) if foe.trick != null else damage
 
 
-## The companion's blow: turned as the hero's are, the foe theirs to answer.
-## A heavy one flashes and shoves as a finisher does, a plain one takes
-## health and no more, so it never breaks up the hero's own fight.
-func take_help(damage: int, from: Vector2, heavy: bool) -> void:
+## The blow of `by`, a friend of the hero's: turned as the hero's are, the foe
+## theirs to answer if it minds them (Companion.minded). A heavy one flashes
+## and shoves as a finisher does, a plain one takes health and no more, so it
+## never breaks up the hero's own fight.
+func take_help(damage: int, by: Companion, heavy: bool) -> void:
 	if foe.dying or foe.faded or foe.state == EnemyState.PILE:
 		return
-	foe.attack.companion_struck = GameClock.played()
+	var from := by.global_position
+	if by.minded():
+		foe.attack.companion_struck = GameClock.played()
+		foe.attack.struck_by = by
 	if heavy:
-		_push(from, Juice.shove(true, false))
+		push(from, Juice.shove(true, false))
 		Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS)
 		foe.world.fx.skills.impact(foe, from, SkillFx.IMPACT_ALPHA, true)
 		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
-	chip(_turned(damage, from), Companion.BLOW, "cheese_thud")
+	chip(_turned(damage, from), Companion.BLOW, by.thud())
 	if foe.dying and not foe.stood_down and foe.boss_like:
 		foe.world.foes.boss_fell(foe)
 

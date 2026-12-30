@@ -381,9 +381,9 @@ func _standing_in(world: World, room: Rect2) -> Array[Node2D]:
 	var hero := world.player
 	if not (hero.dead or hero.stepping) and room.intersects(Rect2(hero.global_position + feet.position, feet.size)):
 		out.append(hero)
-	var friend := world.companion
-	if Fought.up(friend) and friend.is_physics_processing() and room.intersects(Rect2(friend.global_position + feet.position, feet.size)):
-		out.append(friend)
+	for friend in world.friends():
+		if Fought.up(friend) and friend.is_physics_processing() and room.intersects(Rect2(friend.global_position + feet.position, feet.size)):
+			out.append(friend)
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		var foe := node as Enemy
 		if foe == null or foe.dying or foe.faded or not foe.is_physics_processing():
@@ -482,8 +482,8 @@ func _arrive(world: World, cart: Cart) -> void:
 ## companion.
 func _ground_changed(world: World) -> void:
 	_shut()
-	if world.companion != null:
-		world.companion.ground_changed()
+	for friend in world.friends():
+		friend.ground_changed()
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		if node is Enemy:
 			(node as Enemy).route.ground_changed()

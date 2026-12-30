@@ -876,6 +876,19 @@
       }
     },
     {
+      "id": "hortense",
+      "about": "Hortense in front of her shop (Pets), once it is built. `opens` is her counter, a page of its own (PetsScreen).",
+      "mapId": "town",
+      "x": 28,
+      "y": 33,
+      "sprite": "hortense",
+      "name": "Hortense",
+      "wander": false,
+      "when": {"kind": "project", "projectId": "pet_shop"},
+      "opens": "pets",
+      "lines": ["Careful of that one. And of that one. The one behind you is all right. No, the other one."]
+    },
+    {
       "id": "saltmere_brin",
       "mapId": "saltmere",
       "x": 33,
@@ -1306,6 +1319,24 @@
         "Somebody leaves me letters in the old oak by the forest. Unsigned. Every week. I've read them all twice."
       ],
       "knows": {"airy_hat": "That hat! He bowed to me, and the arrow went straight through it. I married the archer."}
+    },
+    {
+      "id": "reach_hortense",
+      "about": "The dealer in animals, by her broken cart until her shop is built (Tracks; `until`): what she says first is story.json's `hortense`, these once she has been won over.",
+      "mapId": "overworld",
+      "x": 29,
+      "y": 43,
+      "sprite": "hortense",
+      "name": "Hortense",
+      "minTownTier": 1,
+      "when": {"kind": "project", "projectId": "the_inn"},
+      "until": {"kind": "project", "projectId": "pet_shop"},
+      "wander": false,
+      "lines": [
+        "A roof. Four walls. I'll see to the smell.",
+        "The neighbours are skeletons. Quiet. They bury their own rubbish.",
+        "I've told the wheel it can't get any worse. It's thinking about it."
+      ]
     },
     {
       "id": "deep_bertil",
