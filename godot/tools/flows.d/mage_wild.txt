@@ -1,0 +1,9 @@
+# The mage's lightning and forest: what each new kind of look leaves in the world, by the harness's own cast.
+# A chain leaps: the bolt laid from the hero to the first foe, and on to the next.
+mage-chain-leaps | --map overworld --role mage --path stormeye --level 20 --at 76,47 --day 3 --hour 11:00 cast --skill chain_lightning --crowd 4 --wait 0.3 | skillfx=storm_arc,spark_star drawn \d+ | combat skills
+# A great storm strikes its foes and the ground all round.
+mage-heavenfall | --map overworld --role mage --path stormeye --level 20 --at 76,47 --day 3 --hour 11:00 cast --skill heavenfall --crowd 4 --wait 0.5 | skillfx=sky_opens,heaven_bolt,sky_bolt drawn [1-9]\d | combat skills
+# A cloud goes with the hero and strikes two foes a second.
+mage-thunderstorm | --map overworld --role mage --path stormeye --level 20 --at 76,47 --day 3 --hour 11:00 cast --skill thunderstorm --crowd 4 --wait 1.5 | skillfx=sky_bolt drawn \d+ | combat skills
+# The tree stands where it was cast, and its roots come up on whoever comes near.
+mage-world-tree | --map overworld --role mage --path heart_of_the_wild --level 20 --at 76,47 --day 3 --hour 11:00 cast --skill world_tree --crowd 4 --wait 1.5 | skillfx=roots_run,thorns_in,root_spike drawn \d+ | combat skills

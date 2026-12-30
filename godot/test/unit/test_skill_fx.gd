@@ -6,7 +6,7 @@ extends GutTest
 ## What reaches the foe, and goes round without an end while it does.
 const GOING := ["fly", "fall", "wave"]
 ## What plays once, where it is.
-const LANDING := ["hit", "land", "round", "above", "self", "ground"]
+const LANDING := ["hit", "land", "round", "above", "self", "ground", "arc"]
 
 
 ## Every skill a hero can cast: each role's actives, every path's signature.
@@ -94,7 +94,7 @@ func test_the_weapons_and_the_blows_have_theirs() -> void:
 ## unless its blow opens where they stand, from the sky or the ground; one up
 ## close does none of these. None does two at once.
 func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
-	const THERE := ["lash", "storm_lash", "heaven_bolt", "divine_sword", "bell", "light_hammer", "dawn", "noon", "ignite", "inferno", "supernova", "frost_nova", "soul_rend", "rot", "harvest", "tomb_spears", "bone_cage", "bloom"]
+	const THERE := ["lash", "storm_lash", "heaven_bolt", "divine_sword", "bell", "light_hammer", "dawn", "noon", "ignite", "inferno", "supernova", "frost_nova", "soul_rend", "rot", "harvest", "tomb_spears", "bone_cage", "bloom", "sky_bolt", "bramble", "root_grasp"]
 	for skill: Dictionary in _catalogue():
 		if skill["kind"] != "damage":
 			continue
@@ -102,7 +102,7 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 		var ways := GOING.filter(func(part: String) -> bool: return look[part] != "")
 		assert_lt(ways.size(), 2, "%s reaches its foe one way" % skill["name"])
 		if skill["reach"] == "ranged":
-			assert_true(ways.size() == 1 or look["above"] != "" or look["hit"] in THERE, "%s crosses to its foe or opens where they stand" % skill["name"])
+			assert_true(ways.size() == 1 or look["above"] != "" or look["arc"] != "" or look["hit"] in THERE, "%s crosses to its foe or opens where they stand" % skill["name"])
 		elif skill["reach"] in ["melee", "sweep"]:
 			assert_eq(ways, [], "%s is a blow up close" % skill["name"])
 
@@ -165,6 +165,44 @@ func test_a_row_comes_up_all_the_way_to_the_foe() -> void:
 	assert_gt(spots.size(), 6, "a row, and wider ones behind it")
 	for spot in spots:
 		assert_gt((spot - SkillFx._on(null, "bone_spear")).distance_to(foe.position), SkillFx.ROW * 0.6, "none on the foe")
+
+
+## A chain's bolt is laid from the hero to the first foe, and from each to the
+## next once it has struck: as long as the way between them, at any slope.
+func test_a_chain_is_seen_leaping() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foes: Array[Node2D] = []
+	for at: Vector2 in [Vector2(40, 0), Vector2(40, 48)]:
+		foes.append(add_child_autofree(Node2D.new()))
+		foes.back().position = at
+	var waits := fx.cast({"name": "Lash of Vines", "kind": "damage", "chain": 2}, add_child_autofree(preload("res://test/bare_hero.gd").new()), foes)
+	var strikes := func(strip: String) -> float: return float(ItemIcons.spell(strip)["strikes"]) / float(ItemIcons.spell(strip)["fps"])
+	assert_almost_eq(waits[0], strikes.call("vine_arc") + strikes.call("vine_bite"), 0.0001, "struck once the vine has grown to it")
+	assert_almost_eq(waits[1] - waits[0], SkillFx.FLIGHT, 0.0001, "then the next")
+	var laid := fx.get_children().filter(func(node: Node) -> bool: return node is SkillArc)
+	assert_eq(laid.size(), 1, "the next leap waits for the first")
+	assert_eq(laid[0]._to, Vector2(40, 0), "all the way to the foe")
+
+
+## A storm that strikes once comes up over all it reaches, and on its foes.
+func test_a_great_storm_sows_the_ground() -> void:
+	for storm: String in ["Heavenfall", "Wrath of the Forest"]:
+		var fx: SkillFx = add_child_autofree(SkillFx.new())
+		var foe: Node2D = add_child_autofree(Node2D.new())
+		var waits := fx.cast({"name": storm, "kind": "damage", "reach": "storm"}, add_child_autofree(preload("res://test/bare_hero.gd").new()), [foe, foe, foe])
+		assert_true(ItemIcons.skill_look(storm)["field"] in fx.asked, "%s: the ground too" % storm)
+		assert_almost_eq(waits[2] - waits[0], SkillFx.SOWING * 2.0 / 3.0, 0.0001, "%s: its foes one after the other" % storm)
+
+
+## With "Flashes" off the bolts from the sky are dimmed, and nothing else is.
+func test_bolts_are_dimmed_without_flashes() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	var was: bool = GameState.settings.flashes
+	GameState.settings.flashes = false
+	for one: Array in [["heaven_bolt", SkillFx.DIMMED], ["forest_spire", 1.0]]:
+		assert_almost_eq(fx.play(one[0], foe).modulate.a, float(one[1]), 0.01, one[0])
+	GameState.settings.flashes = was
 
 
 ## What falls on a foe gone before it lands still lands, where they stood.

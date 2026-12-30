@@ -18,6 +18,9 @@ A family is a script beside this one, spells_<family>.py, with SPELLS: a name, a
 - dull: no light of its own (bone, iron): dimmer by night; all others are as bright at night as they are drawn.
 - from: for what falls from the sky, where it comes from, px from where it lands, for a blow that goes right.
 - shade: for what is laid on the ground (a look's `ground`) and only darkens it.
+- sheer: how solid it is (1 if it says nothing), for what stays so long that those behind it must be seen through it.
+- grown: for what stands where it was cast: its first frames, which it comes up in; then it goes round on the others.
+- flash: it lights the whole place for an instant (a bolt from the sky): dimmed for a player who turned flashes off.
 - glow: the frames are added onto the world as light (a dark pixel adds nothing: no outline); else they are laid as they are.
 
     python spells.py proof OUT.png spells_fire [name...]    # every frame x4 on grass, on night and on snow
@@ -106,7 +109,7 @@ def pack():
         if x and x + wide > WIDE:
             x, y, row = 0, y + row, 0
         placed += [(cel, x + i * first.w, y) for i, cel in enumerate(spell['frames'])]
-        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from', 'shade', 'rests', 'dull', 'shaded') if k in spell}}
+        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from', 'shade', 'rests', 'dull', 'shaded', 'sheer', 'grown', 'flash') if k in spell}}
         x, row = x + wide, max(row, first.h)
     whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
     for cel, px, py in placed:
