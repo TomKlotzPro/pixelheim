@@ -108,6 +108,7 @@ Any change a player sees also needs:
 - `art.md`: icons, houses, rooms, props, people, beasts, faces, walks, the camera.
 - `land.md`: the ground, roads, woods, water, weather, light, shadows, particles, shaders.
 - `world.md`: maps, doors, foes and their brains, great foes, balance, the hero's skills, loot, shops, quests, night, weather, dungeons, the village's growth, the Post.
+- `realm.md`: the crown, its court, guard and works, the camps, the places that join, the country.
 - `story.md`: scenes, letters, the two story nights, the regions' chapters.
 - `perf.md`: what a frame, a door, a save and a boot may cost, and how to measure it.
 - `release.md`: cutting a release, French house style, the changelog.
