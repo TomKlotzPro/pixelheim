@@ -992,7 +992,7 @@ func test_a_message_stands_over_the_line_and_is_short() -> void:
 	assert_true(HudNext.line_shows("Find Sela's tent", false))
 	assert_false(HudNext.line_shows("Find Sela's tent", true), "a fight fades it")
 	assert_false(HudNext.line_shows("", false), "no words, no line")
-	var banker := "Mirelle the Banker: A bank needs streets and lamps, not a hamlet of tents. Grow Pixelheim into a village and we will talk."
+	var banker := "Mirelle the Banker: A bank needs streets and lamps, not a few roofs and a lot of hope. Grow Pixelheim into a village and we will talk."
 	assert_lte(Messages.plate_seconds(banker), Messages.PLATE_MOST_S, "two lines, read in a reader's time")
 	assert_eq(Messages.plate_seconds("No."), Messages.PLATE_LEAST_S)
 	var messages := world.messages
