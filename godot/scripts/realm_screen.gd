@@ -1,0 +1,177 @@
+class_name RealmScreen
+extends LedgerScreen
+## areas: town rooms travel +town_house*
+## The great map in the castle's hall, for whoever wears the crown (Realm):
+## on the left the realm as it lies, a rag on a stick at each foes' camp, the
+## crown's pennon where one is free and its tent where the company is; on the
+## right the camps, whom to send to each and their pay. The company is called
+## home from the row it went to.
+
+## In the story ledger once the map has been read.
+const READ := "realm_map"
+## A press this near a camp's mark chooses its row.
+const REACH := Vector2(16, 18)
+## The corner of each foe's face in the bestiary's drawing of it.
+const FACES := {
+	"goblin": Vector2(8, 8), "skeleton": Vector2(15, 0), "orc": Vector2(3, 2), "pirate": Vector2(24, 0), "goblin_spear": Vector2(18, 0),
+	"troll": Vector2(13, 17), "turncoat": Vector2(18, 0), "yeti": Vector2(4, 12),
+}
+
+## ledger.json's `realm`: where the camps' marks and the places' names stand
+## on the picture.
+var _lies: Dictionary = Book.doc("ledger/ledger")["pieces"]["realm"]
+## Asked to call the company home: the next E does it.
+var _sure := false
+
+
+func _open() -> void:
+	super()
+	GameState.mark_seen(READ)
+
+
+func _title() -> String:
+	return "The realm"
+
+
+func _intro() -> String:
+	return "One company, one camp at a time."
+
+
+func _view() -> String:
+	return "realm"
+
+
+func _words_at() -> String:
+	return "realm"
+
+
+func _lay() -> void:
+	marks["news"] = marks["realm_news"]
+	super()
+	for index in Realm.camps().size():
+		press(Rect2(_at(Realm.camps()[index]["id"]) - Vector2(REACH.x / 2.0, REACH.y - 3.0), REACH), _touched.bind(index))
+
+
+func _info() -> String:
+	var state := GameState.settlement
+	var free := Realm.camps().filter(func(entry: Dictionary) -> bool: return Realm.is_free(entry["id"], state)).size()
+	var lines: Array[String] = [Text.t("Camps free: %d of %d.") % [free, Realm.camps().size()]]
+	var with := Realm.joined(state).map(func(entry: Dictionary) -> String: return entry["name"])
+	if not with.is_empty():
+		lines.append(Text.t("With the crown: %s.") % Text.listed(PackedStringArray(with)))
+	var gone := Realm.camp(_away())
+	if gone.is_empty():
+		lines.append(Text.t("The company is home. It has polished everything twice."))
+	elif gone["alone"]:
+		lines.append(Text.t("The company is out: %s. News in the morning.") % gone["land"])
+	else:
+		lines.append(Text.t("The company is out: %s. It won't start without you.") % gone["land"])
+	return "\n".join(lines)
+
+
+func _rows() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in Realm.camps():
+		var id: String = entry["id"]
+		var free := Realm.is_free(id, GameState.settlement)
+		var there := id == _away()
+		var why := "" if there else Realm.blocker(entry, GameState)
+		var row := {
+			"camp": id, "picture": _figure(entry["foe"]), "label": entry["land"], "done": free, "enabled": why == "", "why": why,
+			"action": _call_home if there else _send.bind(id),
+		}
+		if free or there:
+			row["note"] = Text.t("FREE") if free else Text.t("THE COMPANY IS THERE")
+		else:
+			row["cost"] = {"gold": entry["cost"]}
+		out.append(row)
+	return out
+
+
+func _card(row: Dictionary) -> Dictionary:
+	var entry := Realm.camp(row["camp"])
+	var led := Text.t("Led by %s") if entry["alone"] else Text.t("Led by %s, and you")
+	var face := AtlasTexture.new()
+	face.atlas = art("beasts/" + String(entry["foe"]))
+	face.region = Rect2(FACES[entry["foe"]], Vector2(50, 56))
+	return super(row).merged({
+		"line": led % Guard.one(entry["lead"])["name"], "picture": null, "face": face,
+		"words": entry["report"] if row["done"] else entry["sent"] if row["camp"] == _away() else entry["words"],
+	}, true)
+
+
+func _verb() -> String:
+	if resting or rows[selected]["done"]:
+		return ""
+	return Text.t("call home") if rows[selected]["camp"] == _away() else Text.t("send")
+
+
+func _select(index: int) -> void:
+	_sure = false
+	super(index)
+
+
+## The marks stand on the picture, the chosen row's over the others.
+func _show_view() -> void:
+	super()
+	var on := sheet("view")
+	for place: String in _lies["names"]:
+		var name := Book.ink(Realm.place(place).get("name", Catalog.place_name(place)), 16, UiStyle.INK, true)
+		name.add_theme_color_override("font_outline_color", Color("f6e6bf"))
+		name.add_theme_constant_override("outline_size", 6)
+		on.add_child(name)
+		var middle := (Vector2(marks["view"][0], marks["view"][1]) + Vector2(_lies["names"][place][0], _lies["names"][place][1])) * Book.PX
+		name.position = (middle - name.get_minimum_size() / 2.0).round()
+	var chosen := {} if resting else rows[selected]
+	for row in rows:
+		if row != chosen:
+			on.add_child(_mark(row))
+	if not chosen.is_empty():
+		on.add_child(Book.drawn(art("ledger/realm_ring"), _at(chosen["camp"]) - Vector2(10, 14)))
+		var mark := _mark(chosen)
+		on.add_child(mark)
+		if not GameState.settings.reduce_motion:
+			var stands := mark.position
+			mark.position.y -= 3 * Book.PX
+			mark.create_tween().tween_property(mark, "position", stands, 0.22).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+
+
+func _mark(row: Dictionary) -> TextureRect:
+	var picture := art("ledger/realm_" + ("company" if row["camp"] == _away() else "free" if row["done"] else "foe"))
+	return Book.drawn(picture, _at(row["camp"]) - Vector2(floorf(picture.get_width() / 2.0), picture.get_height() - 1.0))
+
+
+## Where a camp's mark has its foot, on the page.
+func _at(id: String) -> Vector2:
+	return Vector2(marks["view"][0], marks["view"][1]) + Vector2(_lies["camps"][id][0], _lies["camps"][id][1])
+
+
+static func _away() -> String:
+	return Realm.out(GameState.settlement).get("camp", "")
+
+
+func _send(id: String) -> String:
+	var line := Realm.send(id, GameState)
+	if line != "":
+		Sound.play("fund")
+	return line
+
+
+func _call_home() -> String:
+	if not _sure:
+		_sure = true
+		return Text.t("Call them home? Their pay stays spent. Press %s again.") % Controls.shown("E")
+	_sure = false
+	Realm.recall(GameState)
+	return Text.t("They're home. They'd packed sandwiches.")
+
+
+## A foe as the hero meets it, cut to what is drawn of it, for its row.
+static func _figure(kind: String) -> Texture2D:
+	var frames := Figures.frames(Figures.monster(kind))
+	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0) as AtlasTexture
+	var drawn := Rect2(Ink.used(whole))
+	var cut := AtlasTexture.new()
+	cut.atlas = whole.atlas
+	cut.region = Rect2(whole.region.position + drawn.position, drawn.size)
+	return cut

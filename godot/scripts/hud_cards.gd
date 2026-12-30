@@ -43,7 +43,7 @@ func card_up() -> bool:
 ## boss bar (the Victory card stood on what the boss's fall won,
 ## its gold, its drops and LEVEL UP rising through its plate): under the
 ## hero, mostly, at a boss's fall.
-func title_card(title: String, line: String) -> PanelContainer:
+func title_card(title: String, line: String, holds := 2.4) -> PanelContainer:
 	if hud.root == null:
 		return null
 	var card := card_plate(title, line)
@@ -55,7 +55,7 @@ func title_card(title: String, line: String) -> PanelContainer:
 	card.modulate.a = 0.0
 	var show := card.create_tween().set_ignore_time_scale(true)
 	show.tween_property(card, "modulate:a", 1.0, 0.3)
-	show.tween_interval(2.4)
+	show.tween_interval(holds)
 	show.tween_property(card, "modulate:a", 0.0, 0.6)
 	show.tween_callback(card.queue_free)
 	return card

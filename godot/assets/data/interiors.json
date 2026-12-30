@@ -686,6 +686,7 @@
       ["bucket", 28, 7, 3, 2],
       ["counter_bench", 27, 9],
       ["stool", 28, 10, -2, 2],
+      ["map_realm", 34, 6],
       ["table_council", 31, 8],
       ["chair_right", 30, 9, 4],
       ["chair_left", 36, 9, -4],
