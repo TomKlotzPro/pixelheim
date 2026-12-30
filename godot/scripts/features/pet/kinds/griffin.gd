@@ -19,12 +19,21 @@ const FLAPS_EVERY := 8.0
 const FLAP_S := 0.5
 const AMONG := 2.0 * MapView.TILE
 const STUNS_EVERY := 9.0
+## `carry`: how high it goes with the hero, off the top of any screen; how long
+## it takes coming for them, going up and coming down; and how far over the
+## ground it holds them by the shoulders.
+const SKY := 210.0
+const COMES_S := 0.35
+const RISES_S := 0.9
+const GRIP := Vector2(-10, -1)
 
 ## How long it goes on scratching, and when it may again.
 var _scratching := 0.0
 var _next_scratch := 0.0
 var _next_flap := 0.0
 var _next_stun := 0.0
+## It has the hero up in the air.
+var _carrying := false
 
 
 ## Whoever is about it when it strikes trips over it (`underfoot`); down out of
@@ -100,3 +109,79 @@ func _turn_up() -> void:
 	else:
 		gains["gold"] = GameState.pack.earn(Pets.level(GameState.settlement, id))
 	world.fx.show_gains(gains, global_position + Vector2(0, _top()), true, true)
+
+
+## Out under the sky and nobody after them, it takes the hero there itself
+## (`carry`), whatever lies between.
+func carries_off(there: Callable) -> bool:
+	if down() or grows() or GameState.settings.reduce_motion or world.foes.in_fight(UP_AFTER) or not Pets.carries(GameState.settlement, world.map.id):
+		return false
+	_carry(there)
+	return true
+
+
+## Up with them and out of the picture, then down with them again over there,
+## the world held still both times.
+func _carry(there: Callable) -> void:
+	_carrying = true
+	await _fly_with(0.0, SKY)
+	hide()
+	world.player.hide()
+	await there.call()
+	show()
+	world.player.show()
+	await _fly_with(SKY, 0.0)
+	_carrying = false
+	world.fx.dust(world.player.global_position)
+	glad()
+
+
+func _fly_with(from: float, to: float) -> void:
+	var held := Held.new()
+	world.add_child(held)
+	var hero := world.player
+	var stood := hero.sprite.position.y
+	facing = "right" if hero.global_position.x >= global_position.x else "left"
+	var over := hero.global_position + Vector2(GRIP.x if facing == "right" else -GRIP.x, -1)
+	hero.drawing.play("idle")
+	sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	play("fly")
+	var flight := held.create_tween()
+	if from == 0.0:
+		flight.tween_property(self, "global_position", over, COMES_S)
+	else:
+		global_position = over
+	var at := func(high: float) -> void:
+		sprite.position.y = roundf(_rest + GRIP.y - high)
+		hero.sprite.position.y = roundf(stood - high)
+	at.call(from)
+	flight.tween_method(at, from, to, RISES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN if to > from else Tween.EASE_OUT)
+	await flight.finished
+	sprite.process_mode = Node.PROCESS_MODE_INHERIT
+	sprite.position.y = _rest
+	hero.sprite.position.y = stood
+	held.close()
+
+
+func _appear() -> void:
+	if not _carrying:
+		super()
+
+
+## Never without the hero: gone home meanwhile (a story's night), it leaves
+## them where they are, and to be seen.
+func _exit_tree() -> void:
+	if _carrying and is_instance_valid(world.player):
+		world.player.show()
+
+
+## The world still and no key heard while it flies.
+class Held extends Screen:
+	func _eases_in() -> bool:
+		return false
+
+	func _wants_tap_bar() -> bool:
+		return false
+
+	func _command(_event: InputEvent) -> Callable:
+		return func() -> void: pass

@@ -721,6 +721,12 @@ func steps_in(_damage: int) -> bool:
 	return false
 
 
+## The hero is off to somewhere far, from the map (`there` takes them): whether
+## it takes them itself.
+func carries_off(_there: Callable) -> bool:
+	return false
+
+
 # --- Struck, lying down, up again -----------------------------------------------
 
 func down() -> bool:

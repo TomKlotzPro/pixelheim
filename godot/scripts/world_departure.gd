@@ -117,7 +117,9 @@ func travel_to(waypoint: Dictionary) -> void:
 	Sound.play("travel")
 	var arrival := Vector2i(int(waypoint["arrival"]["x"]), int(waypoint["arrival"]["y"]))
 	var next := world.map if waypoint["mapId"] == world.map.id else world.load_map(waypoint["mapId"])
-	world.go(next, arrival, Passage.through(world.map, next))
+	var there := world.go.bind(next, arrival, Passage.through(world.map, next))
+	if world.pet == null or not world.pet.carries_off(there):
+		there.call()
 
 
 ## Into the bought house, at its door (E on the door, or walking into it).

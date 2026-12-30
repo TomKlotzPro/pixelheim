@@ -7,11 +7,21 @@ extends Pet
 ## its last but for its blow: down on the foe the hero struck, claws first, as
 ## soon as it has its breath, and up again at their side.
 
-## How high a dive starts, and how fast it goes over there.
-const DIVES_FROM := 20.0
+## How high it climbs as it draws back, to come down from, and how fast it goes
+## over there.
+const DIVES_FROM := 24.0
 const SWOOPS := 220.0
 
 var _aloft := false
+## How far over its own height it has climbed, and what that height is.
+var _climbed := 0.0
+var _rest := 0.0
+
+
+func wear(at_age: int) -> void:
+	super(at_age)
+	_climbed = 0.0
+	_rest = sprite.position.y
 
 
 ## Whether it is in the air, a fight on.
@@ -26,6 +36,11 @@ func dives() -> bool:
 func _physics_process(delta: float) -> void:
 	_aloft = _flies() and not down() and not (dives() and _held > 0.0) and world.foes.in_fight(Foes.CALM_S)
 	super(delta)
+	if dives() and not GameState.settings.reduce_motion:
+		# Up over its foe for as long as it draws back, then down in a breath.
+		var takes := DRAWN if _wind >= 0.0 or _held <= 0.0 else LANDS
+		_climbed = move_toward(_climbed, DIVES_FROM if _wind >= 0.0 else 0.0, DIVES_FROM / takes * delta)
+		sprite.position.y = roundf(_rest - _climbed)
 
 
 func _walk_to(to: Vector2, speed: float, delta: float) -> void:
@@ -57,12 +72,13 @@ func _fight(foe: Enemy, delta: float) -> void:
 		_walk_to(_flank(at, reach), SWOOPS, delta)
 
 
+## Down on it, and a little into it.
 func _lunge(foe: Enemy, leap: Tween, rest: Vector2) -> void:
 	if not dives():
 		super(foe, leap, rest)
 		return
-	sprite.position = rest + Vector2(0, -DIVES_FROM)
-	leap.tween_property(sprite, "position", rest, LANDS).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	leap.tween_property(sprite, "position:x", signf(foe.global_position.x - global_position.x) * LUNGE, LANDS)
+	leap.tween_property(sprite, "position:x", 0.0, HELD - LANDS)
 
 
 func take_hit(damage: int) -> int:

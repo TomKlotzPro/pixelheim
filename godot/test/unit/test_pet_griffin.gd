@@ -67,3 +67,17 @@ func test_it_lands_among_them_and_they_see_stars() -> void:
 		for one: Enemy in [foe, by, far]:
 			one.ailments.effects.clear()
 			one.remove_from_group("mobs")
+
+
+func test_grown_it_finds_any_lit_waystation_from_the_air() -> void:
+	_beside("griffin", 4)
+	GameState.settlement.projects.assign(Town.done_projects(GameState.settlement) + ["waystation_blackiron"])
+	var halt: Dictionary = Routes.waypoints(GameState.settlement)[-1]
+	GameState.world.map_id = "overworld"
+	assert_true(Interactables.waypoint_usable(halt, {}, []), "never seen, and lit")
+	assert_false(Interactables.waypoint_usable(Interactables.waypoints()[1], {}, []), "no lamp there")
+	GameState.world.map_id = "town_inn"
+	assert_false(Interactables.waypoint_usable(halt, {}, []), "not from under a roof")
+	GameState.world.map_id = "overworld"
+	Pets.kept(GameState.settlement, "griffin")["xp"] = _xp_of(3)
+	assert_false(Interactables.waypoint_usable(halt, {}, []), "not before it is grown")
