@@ -466,7 +466,7 @@ class Goat:
         s.c.shade(grow(whole) & ~whole, -1)
         self.form(whole, (.12, .5, .8), far, 0)
         ramp, tones = self.coat['leg']
-        shank = whole & (s.y > pts[2 if front else 2][1] - .6)
+        shank = whole & (s.y > pts[2][1] - .6)
         s.form(shank, ramp, [max(0, q - far) for q in tones], (.12, .5, .8), 0)
         e = self.k.leg[2]
         hoof = s.limb((px + .1, py - e * .6, e), (px + .8 * z, py - e * .4, e)) & (s.y > py - (1.6 if z < 1 else 2.4)) & (s.y <= py + .5)
