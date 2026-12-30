@@ -29,15 +29,19 @@ HERB = '''
 ...22...'''.split()
 
 REED = '''
-...B.....
-.h.B..B..
-.hhb..B.h
-.ghbh.bhg
-hgGgghbgG
-.gGghgggG
-.GggGghG.
-..GghGG..
-...GgG...'''.split()
+.....B.......
+.....Bb......
+.....Bb...B..
+.B...Bb...Bb.
+.Bb..bb...Bb.
+.Bb...g...bb.
+.bb...g...g..
+..g.h.g..hg..
+..g.h.gh.hg.h
+h.gh.hgh.gghh
+.hgghggggggh.
+..hgGgGgGgh..
+...GGgGGgG...'''.split()
 
 SHARD = '''
 ...4....
@@ -110,7 +114,7 @@ LILY = '''
 def wild():
     return dict(
         forest_herb=little(HERB, plaster='.....w', amber='....y', **LEAF),
-        marsh_reed=little(REED, umber='..bB', khaki='..Gg.h'),
+        marsh_reed=little(REED, umber='..bB', leaf='..Ggh'),
         ember_shard=little(SHARD, ember='..2345', flame='..fy', cinder='.1c'),
         deep_root=little(ROOT, umber='.1234', soil='..d'),
         grave_moss=little(MOSS, moss='..NMm', stone='..Ss'),
