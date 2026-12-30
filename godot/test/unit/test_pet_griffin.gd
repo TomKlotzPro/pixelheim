@@ -14,8 +14,7 @@ func test_whoever_is_about_it_as_it_pecks_slows_down() -> void:
 	var foe := _foe()
 	var by := _foe(Vector2(30, 0))
 	var far := _foe(Vector2(200, 0))
-	pet.global_position = foe.global_position
-	pet._land(foe.get_instance_id())
+	_strikes(pet, foe)
 	assert_eq([foe, by, far].map(func(one: Enemy) -> String: return one.ailments.of("chill").get("by", "")), ["weight", "weight", ""])
 
 
@@ -44,26 +43,28 @@ func test_it_turns_up_a_herb_of_the_place_or_a_coin_and_not_every_time() -> void
 
 
 func test_its_wings_throw_back_a_crowd_and_leave_one_foe_be() -> void:
-	var pet := _beside("griffin", 2)
-	pet.global_position = _hero.global_position
-	var near := _foe(Vector2(16, 0))
-	var far := _foe(Vector2(60, 0))
-	assert_false(pet._flap(), "one is no crowd")
-	var other := _foe(Vector2(-16, 0))
-	assert_true(pet._flap())
-	assert_eq([near, other, far].map(func(foe: Enemy) -> bool: return foe.wounds.knock_left > 0.0), [true, true, false])
-	assert_false(pet._flap(), "not twice running")
+	for age: int in [2, 4]:
+		var pet := _beside("griffin", age)
+		pet.global_position = _hero.global_position - Vector2(pet.near * 1.1, 0)
+		var near := _foe(Vector2(20, 0))
+		var far := _foe(Vector2(60, 0))
+		assert_false(pet._flap(), "one is no crowd")
+		var other := _foe(Vector2(-12, 34))
+		assert_true(pet._flap(), "from its place at %d" % age)
+		assert_eq([near, other, far].map(func(foe: Enemy) -> bool: return foe.wounds.knock_left > 0.0), [true, true, false])
+		assert_false(pet._flap(), "not twice running")
+		for foe: Enemy in [near, other, far]:
+			foe.remove_from_group("mobs")
 
 
 func test_it_lands_among_them_and_they_see_stars() -> void:
-	for age: int in [2, 3]:
+	for age: int in [2, 3, 4]:
 		var pet := _beside("griffin", age)
 		var foe := _foe()
 		var by := _foe(Vector2(30, 0))
 		var far := _foe(Vector2(200, 0))
-		pet.global_position = foe.global_position
-		pet._land(foe.get_instance_id())
-		assert_eq([foe, by, far].map(func(one: Enemy) -> bool: return one.ailments.is_stunned()), [age == 3, age == 3, false], "at %d" % age)
+		_strikes(pet, foe)
+		assert_eq([foe, by, far].map(func(one: Enemy) -> bool: return one.ailments.is_stunned()), [age > 2, age > 2, false], "at %d" % age)
 		for one: Enemy in [foe, by, far]:
 			one.ailments.effects.clear()
 			one.remove_from_group("mobs")
@@ -81,3 +82,9 @@ func test_grown_it_finds_any_lit_waystation_from_the_air() -> void:
 	GameState.world.map_id = "overworld"
 	Pets.kept(GameState.settlement, "griffin")["xp"] = _xp_of(3)
 	assert_false(Interactables.waypoint_usable(halt, {}, []), "not before it is grown")
+
+
+## Its blow on `foe`, from the side of them it strikes from.
+func _strikes(pet: Pet, foe: Enemy) -> void:
+	pet.global_position = foe.global_position - Vector2(pet.reach_of(foe), 0)
+	pet._land(foe.get_instance_id())

@@ -4,16 +4,18 @@ extends Winged
 ## little, from its third age down on its foe out of the air. What it alone does
 ## is its tricks (pets.json), one an age.
 
-## `underfoot`: how long whoever is about it is slow. `scratch`: no oftener than
-## this, for so long, so many times at the ground, and a herb rather than coins
-## so often. `flap`: so many about the hero crowd them, thrown back so hard, no
-## oftener. `dive`: it lands on everybody so near, no oftener.
+## `underfoot`: how long whoever is about its foe is slow. `scratch`: no
+## oftener than this, for so long, so many times at the ground, and a herb
+## rather than coins so often. `flap`: so many so near the hero crowd them (a
+## pack bites from there), thrown back so hard, no oftener. `dive`: it lands on
+## its foe and on everybody so near them, no oftener.
 const TRIPS := {"kind": "chill", "chance": 1.0, "turns": 2, "power": 0, "by": "weight"}
 const SCRATCHES_EVERY := 90.0
 const SCRATCHES := 3
 const SCRATCH_S := 0.45
 const HERBS := 0.5
 const CROWD := 2
+const CROWDS := 2.4 * MapView.TILE
 const THROWS := 4.0
 const FLAPS_EVERY := 8.0
 const FLAP_S := 0.5
@@ -36,17 +38,17 @@ var _next_stun := 0.0
 var _carrying := false
 
 
-## Whoever is about it when it strikes trips over it (`underfoot`); down out of
+## Its foe, and whoever is about them, trip over it (`underfoot`); down out of
 ## the air it shakes the ground under them all (`dive`).
-func _leaves_on(_foe: Enemy, _takes: int, _first: bool) -> void:
-	var about := foes_within(AMONG, global_position, _there)
+func _leaves_on(on: Enemy, _takes: int, _first: bool) -> void:
+	var about := foes_within(AMONG, on.global_position, _there)
 	for foe in about:
 		if foe.ailments.of("chill").is_empty():
 			foe.wounds.afflict(TRIPS)
 	if not _knows("dive") or GameClock.played() < _next_stun:
 		return
 	_next_stun = GameClock.played() + STUNS_EVERY
-	world.fx.skills.play("ground_shakes", null, global_position)
+	world.fx.skills.play("ground_shakes", null, on.global_position)
 	world.camera_rig.shake(2.5, 0.2)
 	for foe in about:
 		foe.wounds.freeze()
@@ -61,9 +63,9 @@ func _fight(foe: Enemy, delta: float) -> void:
 ## (`flap`). Whether it does.
 func _flap() -> bool:
 	var hero := world.player.global_position
-	if not _knows("flap") or GameClock.played() < _next_flap or global_position.distance_to(hero) > RING:
+	if not _knows("flap") or GameClock.played() < _next_flap or global_position.distance_to(hero) > RING + half:
 		return false
-	var crowd := foes_within(TOO_NEAR, hero, _there)
+	var crowd := foes_within(CROWDS, hero, _there)
 	if crowd.size() < CROWD:
 		return false
 	_next_flap = GameClock.played() + FLAPS_EVERY
