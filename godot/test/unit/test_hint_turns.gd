@@ -669,6 +669,47 @@ func test_the_arrow_leads_over_the_bridge() -> void:
 	assert_eq(hud.arrow._way_to(Vector2i(5, 5)), [] as Array[Vector2i], "under the ground it is the hero's to find")
 
 
+## « elle tremble trop »: it aimed at the walk's first cell past the view's
+## edge, so it leapt a cell at every step. Along the road to Blackiron it goes
+## a few pixels at a time, one way, and turns no more than a step of its ways.
+func test_the_arrow_glides_as_the_hero_walks() -> void:
+	world.map = MapData.load_tiered("overworld", ["river_bridge"], 0)
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	world.player_cell = Vector2i(48, 35)
+	world.player.position = MapView.center(world.player_cell)
+	_give_arrow()
+	hud.next.bearing = {"map_id": "blackiron", "cell": Bearing.NOWHERE, "who": ""}
+	var road: Array[Vector2i] = hud.arrow._way_to(Bearing.way_out("overworld", "blackiron")).duplicate()
+	var view := get_viewport()
+	var before := view.canvas_transform
+	var beat := 1.0 / 60.0
+	var last := Vector2.INF
+	var back := 0
+	var went := Vector2.ZERO
+	var furthest := 0.0
+	var turned := 0
+	for tick in 300:
+		var along := tick * beat * 5.9
+		world.player.position = MapView.center(road[floori(along)]).lerp(MapView.center(road[floori(along) + 1]), fmod(along, 1.0))
+		world.player_cell = road[roundi(along)]
+		view.canvas_transform = Transform2D(0.0, Vector2.ONE * 3.0, 0.0, Vector2(640, 360) - world.player.position * 3.0)
+		var way: int = hud.arrow.way
+		hud.arrow.update_arrow(beat)
+		if last != Vector2.INF:
+			var step := hud.arrow.position - last
+			furthest = maxf(furthest, step.length())
+			turned = maxi(turned, absi(posmod(hud.arrow.way - way + Marks.ARROW_WAYS / 2, Marks.ARROW_WAYS) - Marks.ARROW_WAYS / 2))
+			if step.length() >= 1.0:
+				back += 1 if step.dot(went) < 0.0 else 0
+				went = step
+		last = hud.arrow.position
+	view.canvas_transform = before
+	assert_true(hud.arrow.pointing)
+	assert_lt(furthest, 24.0, "a few pixels at a time, round the bend by the bridge too")
+	assert_lte(turned, 2, "and a little at a time")
+	assert_lte(back, 6, "not to and fro")
+
+
 ## The Cheese Run handed in 2.4 s after it was taken: the plate kept « Quest
 ## accepted » 8 s more, the reward unseen. « Quest complete » takes its
 ## place at once; another quest's stays, and a level is still read.

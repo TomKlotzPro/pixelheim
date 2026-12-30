@@ -3,8 +3,9 @@ extends Node
 ## areas: town rooms trade story quest gathering
 ## What E does in the world, in this order (`interact`): the water beside the
 ## hero on a night of fires, what they face (Things: a row for each kind of
-## thing, and what it does), what a feature put there (Feature.interact), then
-## the villager beside them (Talks). The cap over whatever E would meet is
+## thing, and what it does), what a feature put there (Feature.interact), the
+## villager beside them (Talks), then what lies at hand on another side
+## (Things.at_hand). The cap over whatever E would meet is
 ## Prompt's. What the hero steps on is picked up, and a shut gate they walk up
 ## to says what opens it. The screens E opens stand on the world.
 
@@ -40,7 +41,13 @@ func interact() -> void:
 	for feature in Features.all():
 		if feature.interact(world, faced):
 			return
-	talks.meet(world.folk.beside())
+	var beside: Dictionary = world.folk.beside()
+	var by := things.at_hand() if beside.is_empty() else Things.NOWHERE
+	if by != Things.NOWHERE:
+		world.player.turn(Vector2(by - world.player_cell))
+		things.use(things.takes(by), by)
+		return
+	talks.meet(beside)
 
 
 ## The cell of what the hero faces (Things.meant).

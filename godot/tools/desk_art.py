@@ -580,6 +580,26 @@ def over_the_world() -> None:
     put(img, AND(body, block(img.size, 1, 8, 9, 9)), hx("cdb283"))
     put(img, ring(body), INK)
     piece(img, "cap", (3, 3, 4, 5), (4, 2, 4, 6))
+    # E's tag over whoever E would meet (PromptTag): the cap's paper, larger,
+    # its foot sewn in the courier's red, and the point laid under its middle.
+    w, h = 15, 15
+    img = sheet(w + 1, h + 1)
+    body = block(img.size, 0, 0, w - 1, h - 1, "step")
+    put(img, shift(body, 1, 1), DUSKY)
+    put(img, body, CARD[1])
+    put(img, AND(ring(body, 1), block(img.size, 1, 1, w - 2, 1)), CARD[0])
+    put(img, AND(body, block(img.size, 1, h - 4, w - 2, h - 2)), RED[1])
+    put(img, AND(body, block(img.size, 1, h - 4, w - 2, h - 4)), RED[0])
+    put(img, AND(body, block(img.size, 1, h - 2, w - 2, h - 2)), hx("96301a"))
+    dots(img, line(2, h - 3, w - 3, h - 3), hx("f0a184"), 1, 1)
+    put(img, ring(body), INK)
+    piece(img, "hail", (4, 3, 4, 6), (4, 2, 4, 10))
+    img = sheet(10, 6)
+    point = poly(img.size, [(0, 0), (8, 0), (4, 4)])
+    put(img, shift(point, 1, 1), DUSKY)
+    put(img, point, INK)
+    put(img, poly(img.size, [(1, 0), (7, 0), (4, 3)]), hx("96301a"))
+    save(img, "hail_point")
     # A title, pinned on silk (hud_art.py's tails): two rules round it, brass
     # at its corners.
     w, h = 40, 32

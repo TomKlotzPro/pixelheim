@@ -111,7 +111,7 @@ func test_the_barker_cries_now_and_then() -> void:
 ## PIX-680: beside his head west, his longest cry ran across Fishwife
 ## Brenna, who keeps the stall west of him. At every age, each cry in
 ## English and French, with the hero away, two cells under him, or a cell
-## under him talking to him, E's plate over his head (Prompt.folk_spot),
+## under him talking to him, E's plate over his head (Prompt.spot_over),
 ## it stands by him where its words, from where they come up to where
 ## they've risen, keep clear of every keeper, the hero (as far as WorldFx's
 ## pass keeps a big word off them: nearer, it lifted the cry east of him
@@ -120,16 +120,15 @@ func test_the_barker_cries_now_and_then() -> void:
 func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
 	var locale := TranslationServer.get_locale()
 	var jory := _figure("jory", Town.festival("barker"))
-	var cap := UiStyle.world_keycap("E")
-	add_child_autofree(cap)
-	cap.reset_size()
+	var cap: PromptTag = autofree(PromptTag.new())
+	cap.show_key("E")
 	var at := Vector2i(int(Town.festival("barker")["x"]), int(Town.festival("barker")["y"]))
 	var near := MapView.center(at + Vector2i.DOWN)
-	# The hero as folk_spot reads them (Prompt.update_prompt).
+	# The hero as spot_over reads them (Prompt.update_prompt).
 	var drawn := Rect2(near + Vector2(-Npc.FIGURE_WIDE / 2.0, Hud.HERO_BODY.position.y), Vector2(Npc.FIGURE_WIDE, Hud.HERO_BODY.size.y))
 	# Where it stands and a pixel round it, as _show_at reads it.
-	var plate := Rect2(Prompt.folk_spot(jory, cap.size, false, drawn), cap.size).grow(1.0)
-	assert_lt(plate.end.y, jory.position.y, "E's plate over his head, the hero a cell under him")
+	var plate := Rect2(Prompt.spot_over(jory, cap.size, drawn), cap.size).grow(1.0)
+	assert_lte(plate.end.y, jory.position.y, "E's plate over his head, the hero a cell under him")
 	var heroes := {"away": Vector2.INF, "two cells under": MapView.center(at + Vector2i(0, 2)), "a cell under, E's plate shown": near}
 	# What WorldFx's pass keeps a big word off (keep_clear), or lifts it.
 	var lift_air := Vector2(WorldFx.SIDE_AIR + WorldFx.BIG_MARGIN, WorldFx.BIG_MARGIN)

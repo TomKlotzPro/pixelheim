@@ -1,17 +1,21 @@
 class_name Prompt
 extends Node
 ## areas: town rooms trade story quest gathering
-## The cap over whatever E would meet: the interact key as a keycap,
+## The cap over whatever E would meet: the interact key on a tag (PromptTag),
 ## or "!" on a phone, which has its Use button. It asks what E asks, in E's
 ## order (Interaction.interact): the water beside the hero, Things' rows, what
-## a feature put there, then the villager beside; and it stands clear of what
-## it's for, of the hero and of the HUD's words.
+## a feature put there, the villager beside, then what lies at hand. It has one
+## place, over what it's for (`spot_over`), whichever side the hero is on.
 
-## How far the prompt's foot stands over what it's for.
-const PROMPT_CLEAR := 2.0
-## How fast it slides to what E meets next, and shows, a second.
-const SLIDES := 20.0
-const SHOWS := 10.0
+## How far its point stands over what it's for.
+const PROMPT_CLEAR := 1.0
+## A hat's height over the hero's own.
+const HAT := 5.0
+## How fast it slides to what E meets next, and shows, a second; and how far
+## under its place it comes in, or dips as E is pressed.
+const SLIDES := 13.0
+const SHOWS := 9.0
+const DIPS := Vector2(0.0, 2.0)
 
 var interaction: Interaction
 var world: World:
@@ -22,6 +26,7 @@ var world: World:
 var prompt_label: Control
 var _over := CanvasLayer.new()
 var _slide := Vector2.ZERO
+var _beat := 1.0 / 60.0
 
 
 func build_prompt() -> void:
@@ -36,7 +41,8 @@ func build_prompt() -> void:
 		mark.add_theme_constant_override("outline_size", 3)
 		prompt_label = mark
 	else:
-		prompt_label = UiStyle.world_keycap(_interact_key())
+		prompt_label = PromptTag.new()
+		(prompt_label as PromptTag).show_key(_interact_key())
 	prompt_label.visible = false
 	# Over the world, past the light's passes, under the HUD: the water's
 	# reflections read the world drawn under them, and mirrored the key cap
@@ -54,8 +60,8 @@ func build_prompt() -> void:
 			prompt_label.visible = false)
 
 
-## What the cap stands over ([what E takes faced, the pixels it's drawn in]),
-## kept LOOK_TICKS while the hero stands facing the same way: every feature
+## What the cap stands over ([what E takes, the pixels it's drawn in, its
+## cell]), kept LOOK_TICKS while the hero stands facing the same way: every feature
 ## and the day's post are asked for it, a quarter of the frame at sixty times
 ## a second.
 const LOOK_TICKS := 6
@@ -68,55 +74,62 @@ func _look_ahead(faced: Vector2i) -> Array:
 	var from := [world.map, world.player_cell, faced]
 	if from != _look_from or Engine.get_physics_frames() >= _look_until:
 		var kind := interaction.things.takes(faced)
-		_look = [kind, _prompt_target(faced, kind)]
+		_look = [kind, _prompt_target(faced, kind), faced]
+		if kind == &"" and not (_look[1] as Rect2).has_area():
+			var by := interaction.things.at_hand()
+			if by != Things.NOWHERE:
+				kind = interaction.things.takes(by)
+				_look = [kind, _prompt_target(by, kind), by]
 		_look_from = from
 		_look_until = Engine.get_physics_frames() + LOOK_TICKS
 	return _look
 
 
-## E pressed: what it did shows at once.
+## E pressed: the tag dips under the finger, and what it did shows at once.
 func look_again() -> void:
 	_look_from = []
+	if not GameState.settings.reduce_motion:
+		_slide = DIPS
 
 
 ## The one interaction-prompt rule (interactionPrompt.ts): on the Night of
 ## Ash's fires, the well or a burning home beside the hero, over all of the
 ## well or the burning cell (the Night of Bells' embers likewise); then what
 ## E takes faced, off E's own list (Things.takes), what a feature put there
-## (Feature.prompt_at), and only then a villager beside the hero,
-## whom E reaches last; the prompt floats over them.
-func update_prompt() -> void:
+## (Feature.prompt_at), then a villager beside the hero; and what lies at
+## hand on another side of them (Things.at_hand) with nobody there.
+func update_prompt(beat := 1.0 / 60.0) -> void:
+	_beat = beat
 	var water := interaction.water_beside()
 	# The well with the bucket full has no more to give (its prompt stayed).
 	if not water.is_empty() and not (water["ruin"] < 0 and interaction.bucket_full()):
 		_prompt_on(null)
 		_show_prompt(pixels(interaction.well_cells() if water["ruin"] < 0 else Rect2i(water["cell"], Vector2i.ONE)), water["cell"], water["ruin"] < 0)
 		return
-	var faced := interaction.facing_cell()
-	var ahead := _look_ahead(faced)
+	var facing := interaction.facing_cell()
+	var ahead := _look_ahead(facing)
 	var kind: StringName = ahead[0]
 	var target: Rect2 = ahead[1]
+	var cell: Vector2i = ahead[2]
 	# Something E takes wearing no cap (a board on the Night of Ash) still
-	# keeps E off the folk: no cap at all then.
-	var beside: Dictionary = {} if kind != &"" or target.has_area() else world.folk.beside()
+	# keeps E off the folk: no cap at all then. What is only at hand doesn't.
+	var beside: Dictionary = {} if cell == facing and (kind != &"" or target.has_area()) else world.folk.beside()
 	_prompt_on(beside.get("who"))
 	if not beside.is_empty():
-		# By the one standing there, not their cell (folk_spot).
+		# By the one standing there, not their cell.
 		_fresh_key()
-		var npc := beside["who"] as Npc
-		var west := world.map.covered.has(npc.cell + Vector2i.RIGHT) and not world.map.covered.has(npc.cell + Vector2i.LEFT)
-		_show_at(folk_spot(npc.figure(), prompt_label.size, beside["side"] == Vector2i.DOWN, _hero_drawn(), west))
+		_show_at(spot_over((beside["who"] as Npc).figure(), prompt_label.size, _hero_drawn()))
 		# Their mark back while a word rising there hides the plate.
 		(beside["who"] as Npc).prompted = prompt_label.visible
 		return
 	if world.companion != null and target == world.companion.figure():
 		# Over Bram where he sits, as over a villager, whatever cell is faced.
 		_fresh_key()
-		_show_at(folk_spot(target, prompt_label.size, false, _hero_drawn()))
+		_show_at(spot_over(target, prompt_label.size, _hero_drawn()))
 	elif target.has_area():
 		# A feature's within reach beside the faced cell (the King's things):
 		# the cap over it, not over the cell.
-		_show_prompt(target, faced if kind != &"" or target.intersects(pixels(Rect2i(faced, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
+		_show_prompt(target, cell if kind != &"" or target.intersects(pixels(Rect2i(cell, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
 	else:
 		prompt_label.visible = false
 
@@ -139,34 +152,21 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 	return Rect2()
 
 
-## Where the prompt `size` big stands so it never hides what it's for:
-## over the faced `cell`'s column, its foot PROMPT_CLEAR pixels
-## above the top of `target`, the pixels what E meets is drawn in. Facing
-## down (`below`), the hero stands right there (it covered them
-## whole), so its head is PROMPT_CLEAR under the target's foot instead.
-static func prompt_spot(target: Rect2, cell: Vector2i, size: Vector2, below := false) -> Vector2:
-	var y := target.end.y + PROMPT_CLEAR if below else target.position.y - PROMPT_CLEAR - size.y
-	return Vector2(cell.x * MapView.TILE + roundf((MapView.TILE - size.x) / 2.0), y)
+## Where the prompt `size` big stands: over the middle of `target`, the pixels
+## what E meets is drawn in, its point PROMPT_CLEAR off, in their mark's place
+## (Npc.prompted). It has no other side to go to (it leapt about a villager as
+## the hero walked round them): where the `hero` stands in the way, it stands
+## over their head instead, in the same column.
+static func spot_over(target: Rect2, size: Vector2, hero := Rect2()) -> Vector2:
+	var spot := Vector2(target.get_center().x - size.x / 2.0, target.position.y - PROMPT_CLEAR - size.y)
+	if hero.has_area() and Rect2(spot, size).grow(1.0).intersects(hero):
+		spot.y = hero.position.y - HAT - size.y
+	return spot.snappedf(PromptTag.PIXEL)
 
 
-## Where the prompt `size` big stands for a villager drawn in `figure`:
-## over their head, PROMPT_CLEAR off, in their mark's place
-## (Npc.prompted; over their cell it covered their head). With the hero in
-## the cell `above` them the hero has that place, and under their feet the
-## plate belonged to the ground (Sela's; Bram's on the fence behind him):
-## it stands at their side, head high. Never on the `hero` drawn there
-## (Bram, a step from the cell under the hero's and still drawn
-## beside them, had the plate at his side, over the hero whole): the other
-## of the two places then. Their side is the west one when something stands
-## east of them (by a wayside pedlar's handcart, it read as « press
-## E on the cart »).
-static func folk_spot(figure: Rect2, size: Vector2, above: bool, hero := Rect2(), west := false) -> Vector2:
-	var side := Vector2(figure.position.x - PROMPT_CLEAR - size.x if west else figure.end.x + PROMPT_CLEAR, figure.position.y).round()
-	var over := Vector2(figure.get_center().x - size.x / 2.0, figure.position.y - PROMPT_CLEAR - size.y).round()
-	var first := side if above else over
-	if hero.has_area() and Rect2(first, size).grow(1.0).intersects(hero):
-		return over if above else side
-	return first
+## The same over the faced `cell`'s column of `target` (a long table's).
+static func prompt_spot(target: Rect2, cell: Vector2i, size: Vector2, hero := Rect2()) -> Vector2:
+	return spot_over(Rect2(cell.x * MapView.TILE, target.position.y, MapView.TILE, target.size.y), size, hero)
 
 
 ## The villager E's plate stands on, or none: their mark waits meanwhile
@@ -184,12 +184,11 @@ func _prompt_on(who: Variant) -> void:
 
 ## Where the well's prompt stands: the well wears it in the
 ## middle of its roof, the cells of `target` above its rim, from every side
-## (over it stood three cells from a hero below, and under it, facing down,
-## on bare ground two cells from the hero); a well of one cell as anything
-## else (prompt_spot).
-static func well_spot(target: Rect2, cell: Vector2i, size: Vector2, below := false) -> Vector2:
+## (over it stood three cells from a hero below); a well of one cell as
+## anything else (prompt_spot).
+static func well_spot(target: Rect2, cell: Vector2i, size: Vector2, hero := Rect2()) -> Vector2:
 	if target.size.y <= MapView.TILE:
-		return prompt_spot(target, cell, size, below)
+		return prompt_spot(target, cell, size, hero)
 	return (Vector2(target.get_center().x, target.position.y + (target.size.y - MapView.TILE) / 2.0) - size / 2.0).round()
 
 
@@ -202,37 +201,16 @@ static func pixels(cells: Rect2i) -> Rect2:
 ## been rebound).
 func _show_prompt(target: Rect2, cell: Vector2i, well := false) -> void:
 	_fresh_key()
-	var below: bool = cell.y > world.player_cell.y
-	var spot := well_spot(target, cell, prompt_label.size, below) if well else prompt_spot(target, cell, prompt_label.size, below)
-	# Under the target, at a map's south edge, is under the HUD's words; over
-	# it, behind a door's plate (a signpost's hid it whole, and over
-	# its sign the house door's would). At its side then, away from a villager
-	# at the hero's right.
-	if world.hud != null and (under_words(spot, prompt_label.size, world.hud.words_top_in_world()) if below else world.hud.behind_plate(Rect2(spot, prompt_label.size))):
-		spot = side_spot(target, prompt_label.size, world.folk.beside().get("side") == Vector2i.RIGHT)
+	var spot := well_spot(target, cell, prompt_label.size, _hero_drawn()) if well else prompt_spot(target, cell, prompt_label.size, _hero_drawn())
+	# Hung under a door's plate that names the place (a signpost's hid it whole).
+	if world.hud != null and world.hud.behind_plate(Rect2(spot, prompt_label.size)):
+		spot.y = world.hud.plate_foot() + PROMPT_CLEAR
 	_show_at(spot)
 
 
-## Whether the prompt `size` big at `spot` would stand in the HUD's words,
-## which begin at `top` in the world (at Saltmere's jetty head,
-## the camera held at the map's south edge, the fishing spot's cap stood
-## behind the Next line, only its rim showing): its foot under their top.
-static func under_words(spot: Vector2, size: Vector2, top: float) -> bool:
-	return spot.y + size.y + 1.0 > top
-
-
-## Where the prompt stands then: at the side of `target`, PROMPT_CLEAR off,
-## half way up it, as it stands by a villager the hero is above (folk_spot);
-## the east side, or the `west` one (east, it stood on Ana's mark).
-static func side_spot(target: Rect2, size: Vector2, west := false) -> Vector2:
-	var x := target.position.x - PROMPT_CLEAR - size.x if west else target.end.x + PROMPT_CLEAR
-	return Vector2(x, target.get_center().y - size.y / 2.0).round()
-
-
 func _fresh_key() -> void:
-	if prompt_label is Keycap and not prompt_label.visible:
-		(prompt_label as Keycap).show_key(_interact_key())
-		prompt_label.reset_size()
+	if prompt_label is PromptTag and not prompt_label.visible:
+		(prompt_label as PromptTag).show_key(_interact_key())
 
 
 ## The prompt at `spot`, and still there: what E meets next has it in a short
@@ -243,14 +221,16 @@ func _show_at(spot: Vector2) -> void:
 	# A pixel round it, so that a word stopping at its edge doesn't blink it.
 	var stands := Rect2(spot, prompt_label.size).grow(1.0)
 	var shown := not world.fx.shown().any(func(word: Rect2) -> bool: return word.intersects(stands))
-	var beat := get_physics_process_delta_time()
 	var from := prompt_label.position + _slide - spot
 	var slides := shown and prompt_label.visible and not GameState.settings.reduce_motion and from.length() < MapView.TILE * 3.0
-	_slide = from * exp(-SLIDES * beat) if slides else Vector2.ZERO
-	_over.offset = _slide.round()
+	if shown and not prompt_label.visible and not GameState.settings.reduce_motion:
+		from = DIPS
+		slides = true
+	_slide = from * exp(-SLIDES * _beat) if slides else Vector2.ZERO
+	_over.offset = _slide.snappedf(PromptTag.PIXEL)
 	if not prompt_label.visible:
 		prompt_label.modulate.a = 0.0
-	prompt_label.modulate.a = move_toward(prompt_label.modulate.a, 1.0, SHOWS * beat)
+	prompt_label.modulate.a = move_toward(prompt_label.modulate.a, 1.0, SHOWS * _beat)
 	prompt_label.position = spot
 	prompt_label.visible = shown
 

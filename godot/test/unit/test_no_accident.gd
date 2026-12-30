@@ -73,6 +73,40 @@ func test_the_cap_stands_over_what_e_takes_first() -> void:
 	GameState.progression = kept
 
 
+## « les coffre j'ai du me mettre derrière pour l'ouvrir »: a chest is taken
+## from any side, whichever way the hero faces, with the cap over it; not from
+## two cells off, nor round the corner of two walls.
+func test_what_the_hand_takes_is_taken_from_any_side() -> void:
+	var world: World = autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.new()
+	world.map.id = "overworld"
+	world.map.size = Vector2i(9, 9)
+	for x in 9:
+		for y in 9:
+			world.map.grid[Vector2i(x, y)] = "grass"
+	world.view = MapView.new(world.map, null)
+	world.view.patches[Vector2i(4, 4)] = {"id": "test_patch", "item": "herb"}
+	world.night = autofree(Night.new())
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	var interaction: Interaction = autofree(Interaction.new())
+	world.interaction = interaction
+	interaction.world = world
+	for y in range(3, 6):
+		for x in range(3, 6):
+			var from := Vector2i(x, y)
+			world.player_cell = from
+			world.player.position = MapView.center(from)
+			assert_eq(interaction.things.at_hand(), Vector2i(4, 4), "from %s" % from)
+	world.player_cell = Vector2i(6, 4)
+	world.player.position = MapView.center(world.player_cell)
+	assert_eq(interaction.things.at_hand(), Things.NOWHERE, "two cells off")
+	world.player_cell = Vector2i(5, 5)
+	world.player.position = MapView.center(world.player_cell)
+	for wall: Vector2i in [Vector2i(4, 5), Vector2i(5, 4)]:
+		world.map.grid[wall] = "wall"
+	assert_eq(interaction.things.at_hand(), Things.NOWHERE, "round the corner of two walls")
+
+
 ## What the plate was asked to say.
 class SaidMessages extends Messages:
 	var said: Array[String] = []

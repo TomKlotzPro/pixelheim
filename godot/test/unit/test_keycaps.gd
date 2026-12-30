@@ -74,12 +74,25 @@ func test_a_rebound_key_relabels_its_cap() -> void:
 	assert_true("F" in cap.keys)
 
 
-## A cap's letter is pixel art like the cap round it, on the UI's 2x and the
-## world's 1x alike (PIX-533): Alegreya is the words', and has no arrows.
+## A cap's letter is pixel art like the cap round it (PIX-533): Alegreya is
+## the words', and has no arrows.
 func test_a_caps_letter_is_in_the_pixel_face() -> void:
 	var cap: Keycap = autofree(UiStyle.keycap("↑"))
 	assert_eq(cap.label.get_theme_font("font"), UiStyle.pixel_font())
 	assert_eq(cap.label.get_theme_font_size("font_size"), UiStyle.BODY_PX * UiStyle.UI_SCALE, "at 2x")
-	var world: Keycap = autofree(UiStyle.world_keycap("E"))
-	assert_eq(world.label.get_theme_font("font"), UiStyle.pixel_font())
-	assert_eq(world.label.get_theme_font_size("font_size"), UiStyle.BODY_PX, "at 1x, the camera's to enlarge")
+
+
+## The tag in the world is the HUD's own key, in its hand and at its scale: a
+## letter or a word, its point under the middle, whole pixels on the screen.
+func test_the_worlds_tag_widens_to_a_word_and_keeps_its_point_in_the_middle() -> void:
+	var tag: PromptTag = autofree(PromptTag.new())
+	tag.show_key("E")
+	var one := tag.size
+	assert_almost_eq(one.x * CameraRig.ZOOM, PromptTag.WIDE, 0.01, "a letter's")
+	tag.show_key("Espace")
+	assert_gt(tag.size.x, one.x, "a word's")
+	assert_eq(tag.size.y, one.y)
+	var wide := roundi(tag.size.x * CameraRig.ZOOM)
+	assert_eq((wide - int(PromptTag.POINT.x)) % 4, 0, "its point on the art's own pixels")
+	tag.show_key("↑")
+	assert_eq(tag._face(), UiStyle.pixel_font(), "an arrow, which the titles' face lacks")

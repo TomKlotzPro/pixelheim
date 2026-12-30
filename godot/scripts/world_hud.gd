@@ -293,6 +293,11 @@ func behind_plate(rect: Rect2) -> bool:
 	return _door_plate().has_area() and to_screen(rect).intersects(_door_plate())
 
 
+## The foot of that plate in the world.
+func plate_foot() -> float:
+	return to_world(_door_plate()).end.y
+
+
 ## The hero's figure on the HUD's layer (HERO_BODY about their feet).
 func hero_on_screen() -> Rect2:
 	return to_screen(Rect2(world.player.global_position + HERO_BODY.position, HERO_BODY.size))

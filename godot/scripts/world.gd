@@ -215,7 +215,7 @@ func _process(delta: float) -> void:
 	camera_rig.update(delta)
 	if player == null or player.dead:
 		return
-	interaction.prompt.update_prompt()
+	interaction.prompt.update_prompt(delta)
 	hud.nameplate.update_nameplate()
 	stage.run_clocks(delta)
 	messages.update()
@@ -245,7 +245,7 @@ func _process(delta: float) -> void:
 			feature.every_second(self)
 	hud.update_objective()
 	hud.update_card()
-	hud.arrow.update_arrow()
+	hud.arrow.update_arrow(delta)
 	hud.update_clock()
 	stage.watch_chapters(delta)
 	var cell := Ways.underfoot(map, player.position)

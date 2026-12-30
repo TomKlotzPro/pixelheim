@@ -40,7 +40,7 @@ func _ringed(art: Image, line: Color) -> bool:
 
 
 func test_the_marks_rows_are_whole_and_in_their_own_letters() -> void:
-	var sets := {"talk": [Marks.TALK["!"], Marks.TALK["?"], "oLFS"], "burst": [Marks.BURST, "oLRSi"], "arrow": [Marks.ARROW_RIGHT, Marks.ARROW_DOWN_RIGHT, "#"]}
+	var sets := {"talk": [Marks.TALK["!"], Marks.TALK["?"], "oLFS"], "burst": [Marks.BURST, "oLRSi"]}
 	for name: String in sets:
 		var letters: String = sets[name][-1]
 		for rows: Array in sets[name].slice(0, -1):
@@ -98,33 +98,31 @@ func test_the_three_are_told_apart() -> void:
 	assert_ne(talk.size(), burst.size(), "not the same size either")
 
 
-func test_the_arrow_is_drawn_for_eight_ways_never_turned() -> void:
+## The arrow turned by eighths as the hero walked, a jump each time: it is drawn
+## for each of its many ways, and never turned, so its pixels stay square.
+func test_the_arrow_is_drawn_for_each_of_its_ways() -> void:
 	var size := Marks.arrow(0, true).get_size()
-	for way in 8:
-		var shape := Marks.arrow_shape(way)
-		var heading := Vector2.RIGHT.rotated(way * PI / 4.0)
-		var middle := (Vector2(String(shape[0]).length(), shape.size()) - Vector2.ONE) / 2.0
-		# Its tip is the pixel furthest along its way, on its line.
-		var tip := Vector2.ZERO
-		var furthest := -INF
-		for y in shape.size():
-			for x in String(shape[y]).length():
-				if String(shape[y])[x] == "#" and (Vector2(x, y) - middle).dot(heading) > furthest + 0.01:
-					furthest = (Vector2(x, y) - middle).dot(heading)
-					tip = Vector2(x, y)
-		assert_almost_eq((tip - middle).dot(heading.orthogonal()), 0.0, 0.01, "way %d: its tip on its line" % way)
-		assert_gt(furthest, 4.0, "way %d: and well out" % way)
-		# Mirrored across its line, it is itself.
-		for y in shape.size():
-			for x in String(shape[y]).length():
-				var p := Vector2(x, y) - middle
-				var across := heading.orthogonal()
-				var mirrored := (p - 2.0 * p.dot(across) * across + middle).round()
-				if String(shape[y])[x] == "#" and mirrored.y >= 0 and mirrored.y < shape.size():
-					assert_eq(String(shape[int(mirrored.y)])[int(mirrored.x)], "#", "way %d: even either side of its line at %s" % [way, Vector2(x, y)])
+	var middle := Vector2.ONE * (Marks.ARROW_SIDE + 1) / 2.0
+	var last := Vector2.INF
+	for way in Marks.ARROW_WAYS:
+		var heading := Vector2.from_angle(way * TAU / Marks.ARROW_WAYS)
 		for main: bool in [true, false]:
 			assert_eq(Marks.arrow(way, main).get_size(), size, "way %d: as big as the others" % way)
-			assert_true(_ringed(_without_shadow(Marks.arrow_art(way, main)), UiStyle.NIGHT), "way %d: ringed in the night" % way)
+			var art := _without_shadow(Marks.arrow_art(way, main))
+			assert_true(_ringed(art, UiStyle.NIGHT), "way %d: ringed in the night" % way)
+			# Its tip is the pixel furthest along its way, on its line.
+			var tip := Vector2.ZERO
+			for y in art.get_height():
+				for x in art.get_width():
+					var off := Vector2(x, y) - middle
+					if art.get_pixel(x, y).a > 0.0 and off.dot(heading) > tip.dot(heading):
+						tip = off
+			assert_between(tip.length(), 9.0, 13.0, "way %d: well out" % way)
+			assert_lt(absf(tip.dot(heading.orthogonal())), 2.0, "way %d: on its line" % way)
+			if main and last != Vector2.INF:
+				assert_lt(tip.distance_to(last), 4.0, "way %d: a step from the way before" % way)
+			if main:
+				last = tip
 
 
 ## The arrow's picture without its shadow (the shadow's pixels are
@@ -139,7 +137,7 @@ func _without_shadow(art: Image) -> Image:
 
 func test_the_arrow_is_lit_from_the_top_left_whichever_way_it_points() -> void:
 	var inks: Dictionary = Marks.ARROW_TONES["gold"]
-	for way in 8:
+	for way in Marks.ARROW_WAYS:
 		var art := Marks.arrow_art(way, true)
 		var lit := _middle_of(art, [inks["L"], inks["F"]])
 		var shaded := _middle_of(art, [inks["S"], inks["D"]])
@@ -163,15 +161,15 @@ func _middle_of(art: Image, inks: Array) -> Vector2:
 
 
 func test_a_heading_takes_the_nearest_way() -> void:
+	var step := TAU / Marks.ARROW_WAYS
 	assert_eq(Marks.way_of(Vector2.RIGHT), 0)
-	assert_eq(Marks.way_of(Vector2(1, 0.3)), 0, "a little down of right is right")
-	assert_eq(Marks.way_of(Vector2(1, 0.8)), 1, "down-right")
-	assert_eq(Marks.way_of(Vector2.DOWN), 2)
-	assert_eq(Marks.way_of(Vector2(-1, -1)), 5, "up-left")
-	assert_eq(Marks.way_of(Vector2(0.1, -1)), 6, "up")
-	assert_eq(Marks.way_of(Vector2(1, -0.1)), 0, "and a hair above right, right again")
+	assert_eq(Marks.way_of(Vector2.from_angle(step * 0.4)), 0, "a little down of right is right")
+	assert_eq(Marks.way_of(Vector2.from_angle(step * 0.6)), 1)
+	assert_eq(Marks.way_of(Vector2.DOWN), Marks.ARROW_WAYS / 4)
+	assert_eq(Marks.way_of(Vector2.UP), Marks.ARROW_WAYS * 3 / 4)
+	assert_eq(Marks.way_of(Vector2.from_angle(-step * 0.4)), 0, "and a hair above right, right again")
 	# The arrow stands on its middle, whichever way it points.
-	assert_eq(Marks.arrow_middle(), Vector2(17, 17), "past its dark line, in the UI's pixels")
+	assert_eq(Marks.arrow_middle(), Vector2.ONE * (Marks.ARROW_SIDE + 2), "past its dark line, in the UI's pixels")
 
 
 func test_the_hud_arrow_points_without_turning() -> void:

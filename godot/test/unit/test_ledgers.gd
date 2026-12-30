@@ -55,9 +55,8 @@ func test_mirelles_table_stands_by_the_hall_below_her() -> void:
 
 
 func test_the_prompt_never_hides_what_its_for() -> void:
-	var cap := UiStyle.world_keycap("Shift")
-	add_child_autofree(cap)
-	cap.reset_size()
+	var cap: PromptTag = autofree(PromptTag.new())
+	cap.show_key("Shift")
 	var size := cap.size
 	assert_gt(size.y, 0.0)
 	# Hale's order book: E reads it from any of the table's cells, and the
@@ -78,28 +77,27 @@ func test_the_prompt_never_hides_what_its_for() -> void:
 	_assert_clear([cell], _pixels(Rect2i(cell, Vector2i.ONE)), _pixels(Rect2i(cell, Vector2i.ONE)), size, "a cell")
 
 
-## Faced from above, the prompt stands under the spot (PIX-465: over it,
-## it covered the hero whole): clear of the spot and of the hero above it,
-## by a pixel at least.
-func test_the_prompt_stands_under_a_spot_faced_from_above() -> void:
-	var size := Vector2(14, 16)
+## Faced from above, the prompt stands over the hero's head, clear of both
+## (over the spot it would stand on the hero, and under it, on bare ground).
+func test_the_prompt_stands_over_the_hero_above_a_spot() -> void:
+	var size := Vector2(10, 38.0 / 3.0)
 	var cell := Vector2i(5, 5)
 	var target := _pixels(Rect2i(cell, Vector2i.ONE))
 	var hero := Rect2(MapView.center(cell + Vector2i.UP) + Hud.HERO_BODY.position, Hud.HERO_BODY.size)
-	for off: int in [-1, 1]:
-		var prompt := Rect2(Prompt.prompt_spot(target, cell, size, true) + Vector2(0, off), size)
-		assert_false(prompt.intersects(target), "clear of the spot, %d px off" % off)
-		assert_false(prompt.intersects(hero), "clear of the hero, %d px off" % off)
 	assert_true(Rect2(Prompt.prompt_spot(target, cell, size), size).intersects(hero), "over the spot it would stand on the hero")
+	var prompt := Rect2(Prompt.prompt_spot(target, cell, size, hero), size)
+	assert_false(prompt.intersects(hero), "clear of the hero")
+	assert_lt(prompt.end.y, hero.position.y, "over their head")
+	assert_almost_eq(prompt.get_center().x, target.get_center().x, 0.4, "in the spot's column")
 
 
 ## The prompt, `size` big, over `target` (pixels) faced from each of
-## `faced`: clear of the pixels `sprite` covers, a pixel down too.
+## `faced`: clear of the pixels `sprite` covers.
 func _assert_clear(faced: Array, target: Rect2, sprite: Rect2, size: Vector2, what: String) -> void:
 	# But for its outline, past its cells by a pixel or two.
 	assert_true(target.grow(2).encloses(sprite), "%s: drawn inside what the prompt stands over" % what)
 	for cell: Vector2i in faced:
-		var prompt := Rect2(Prompt.prompt_spot(target, cell, size) + Vector2(0, 1), size)
+		var prompt := Rect2(Prompt.prompt_spot(target, cell, size), size)
 		assert_false(prompt.intersects(sprite), "%s: the prompt %s faced at %s clear of it %s" % [what, prompt, cell, sprite])
 
 
