@@ -278,7 +278,7 @@ const BOW := [[0, 1.0], [1, 1.0], [2, 5.0], [1, 1.5], [0, 2.0]]
 ## leans forward, a pixel at a time. Its animation, "" for who has none (the
 ## cat, the dog).
 static func bow(sheet: SpriteFrames, dir: String) -> String:
-	var anim := "bow_" + dir
+	var anim := "bowed_" + dir  # "bow" is the archers' shot.
 	if sheet.has_animation(anim):
 		return anim
 	if not sheet.has_animation("grave_" + dir):

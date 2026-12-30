@@ -642,9 +642,11 @@ func _turn(from: String, to: String) -> void:
 
 
 ## Whether they are free to greet somebody: up, standing, at nothing that has
-## them (a seat, the dance, a scene, a walk), and somebody who can bow.
+## them (a seat, the dance, the river's lanterns, a scene, a walk), and
+## somebody who can bow.
 func at_leisure() -> bool:
-	return not (away or greeting or unmarked or lying() or seated() or data.has("ring") or gait.walking) and sprite.sprite_frames.has_animation("grave_" + rest_face)
+	return not (away or greeting or unmarked or lying() or seated() or data.get("pose", "") in ["dance", "grave"] or gait.walking) \
+			and sprite.sprite_frames.has_animation("grave_" + rest_face)
 
 
 ## Drawn as the talk leaves them: Old Pell has his canary with him from the
