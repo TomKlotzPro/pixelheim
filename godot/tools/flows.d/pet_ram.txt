@@ -1,0 +1,6 @@
+# The hero's goat (scripts/features/pet/kinds/ram.gd), as in pet.txt. It runs
+# through the foe they fight and gets its breath back for longer than the others,
+# so it deals about what the dog does; in among a pack, its golden horns strike
+# the ground first.
+pet-charges | --map overworld --at 78,46 --role mage --level 12 --pet ram:2:brown:Nutmeg fight kill hurt pack --foe orc | map=overworld pet=ram:2:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
+pet-golden-horns | --map overworld --at 78,46 --role warrior --level 21 --pet ram:4:white:Turnip fight hurt pack --foe troll --wait 1 | map=overworld pet=ram:4:up:\d+%:\d\.\d:\w+ | combat

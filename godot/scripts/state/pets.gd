@@ -9,6 +9,8 @@ class_name Pets
 const AGES := 5
 ## How one fights whose row doesn't say (`fights`).
 const FIGHTS := {"kind": "guards", "health": 0.8, "blow": 0.75, "every": 2.0, "draws": 1}
+## `saddlebags`: how much more the hero carries.
+const BAGS := 15
 
 
 static func data() -> Dictionary:
@@ -112,6 +114,11 @@ static func tricks(id: String, of_age: int) -> Array:
 static func knows(town: SettlementState, trick: String) -> bool:
 	var with := beside(town)
 	return with != "" and tricks(with, age(town, with)).any(func(one: Dictionary) -> bool: return one["id"] == trick)
+
+
+## What the hero's animal carries for them (`saddlebags`).
+static func bags(town: SettlementState) -> int:
+	return BAGS if knows(town, "saddlebags") else 0
 
 
 ## The XP the hero earned, learnt from: whole by the one beside them, a share
