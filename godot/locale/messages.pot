@@ -23989,6 +23989,10 @@ msgid "A cauldron among the herbs and the jars, where two brews become one bette
 msgstr ""
 
 #: assets/data/town.json
+msgid "A city, with full houses and flowers nobody asked for."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A cottage on the bend"
 msgstr ""
 
@@ -24009,15 +24013,15 @@ msgid "A fountain on the square, Fafnyr's scale set in its basin."
 msgstr ""
 
 #: assets/data/town.json
-msgid "A fountain sings in the plaza. Builders raise new roofs. Word spreads."
-msgstr ""
-
-#: assets/data/town.json
 msgid "A gate? We'd have to talk to each other. ...After forty years. What does one even say?"
 msgstr ""
 
 #: assets/data/town.json
 msgid "A great hall round the old house: pillars, stained glass, a throne. The whole village builds it, and all you have moves in."
+msgstr ""
+
+#: assets/data/town.json
+msgid "A hamlet, roof by stubborn roof."
 msgstr ""
 
 #: assets/data/town.json
@@ -24093,6 +24097,14 @@ msgid "A third window under the roof, and roses. Nobody planted the roses."
 msgstr ""
 
 #: assets/data/town.json
+msgid "A town. The fountain sings, the builders sing louder."
+msgstr ""
+
+#: assets/data/town.json
+msgid "A village, with lamps, stalls and a few new faces."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A window box for the cat"
 msgstr ""
 
@@ -24150,6 +24162,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Ashes"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Ashes, and people too stubborn to leave."
 msgstr ""
 
 #: assets/data/town.json
@@ -24517,15 +24533,7 @@ msgid "Iva's school, and its stronger brews: every potion heals a quarter more."
 msgstr ""
 
 #: assets/data/town.json
-msgid "Lamplit avenues, flowers on the square, full houses. Pixelheim, city of the Ashenreach."
-msgstr ""
-
-#: assets/data/town.json
 msgid "Lamps all the way to the mountain gate. Pixelheim walks at night now."
-msgstr ""
-
-#: assets/data/town.json
-msgid "Lamps on the street, stalls on the square, and a new face who chose to stay."
 msgstr ""
 
 #: assets/data/town.json
@@ -24733,10 +24741,6 @@ msgid "Odo pays a tenth more for what you sell him"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Odo pays a tenth more, Hilda forges and Vex brews for a tenth less"
-msgstr ""
-
-#: assets/data/town.json
 msgid "Odo's Emporium"
 msgstr ""
 
@@ -24882,10 +24886,6 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Raise the Saltmere waystation"
-msgstr ""
-
-#: assets/data/town.json
-msgid "Rebuilt from the ashes, roof by stubborn roof. Now it can grow."
 msgstr ""
 
 #: assets/data/town.json
@@ -25381,10 +25381,6 @@ msgid "Well rested for 5 fights more."
 msgstr ""
 
 #: assets/data/town.json
-msgid "What Fafnyr left: footings, cinders, and the people too stubborn to leave."
-msgstr ""
-
-#: assets/data/town.json
 msgid "What's put down stays down"
 msgstr ""
 
@@ -25469,7 +25465,11 @@ msgid "Your word. Right. I'll tell the drivers. We'll stand round it."
 msgstr ""
 
 #: assets/data/town.json
-msgid "a fountain plaza and new houses"
+msgid "a dragon, free"
+msgstr ""
+
+#: assets/data/town.json
+msgid "a fountain, and the inn at half price"
 msgstr ""
 
 #: assets/data/town.json
@@ -25481,10 +25481,6 @@ msgid "a ladder under Odo's window. Odo says it's his."
 msgstr ""
 
 #: assets/data/town.json
-msgid "a lamplit avenue to the mountain gate and flowers around the square"
-msgstr ""
-
-#: assets/data/town.json
 msgid "a love letter. We read it twice, to be sure."
 msgstr ""
 
@@ -25493,7 +25489,19 @@ msgid "a night at the inn leaves you rested for a while"
 msgstr ""
 
 #: assets/data/town.json
-msgid "every door open again: the store, the forge, the brewery and the inn"
+msgid "a settler"
+msgstr ""
+
+#: assets/data/town.json
+msgid "all four relics"
+msgstr ""
+
+#: assets/data/town.json
+msgid "every door open again"
+msgstr ""
+
+#: assets/data/town.json
+msgid "flowers, and 20% more for all you sell"
 msgstr ""
 
 #: assets/data/town.json
@@ -25509,11 +25517,7 @@ msgid "king of Pixelheim"
 msgstr ""
 
 #: assets/data/town.json
-msgid "market stalls and street lamps dress the square"
-msgstr ""
-
-#: assets/data/town.json
-msgid "merchants pay 20% more for everything you sell"
+msgid "lamps, stalls and a tenth more rent"
 msgstr ""
 
 #: assets/data/town.json
@@ -25530,10 +25534,6 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "queen of Pixelheim"
-msgstr ""
-
-#: assets/data/town.json
-msgid "rent rises: every till fills a tenth faster"
 msgstr ""
 
 #: assets/data/town.json
@@ -25605,10 +25605,6 @@ msgid "the flower beds"
 msgstr ""
 
 #: assets/data/town.json
-msgid "the inn honours its patron: rest costs half"
-msgstr ""
-
-#: assets/data/town.json
 msgid "the market stalls"
 msgstr ""
 
@@ -25630,6 +25626,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "the thatched cottage"
+msgstr ""
+
+#: assets/data/town.json
+msgid "two relics"
 msgstr ""
 
 #: assets/data/wayside.json
@@ -30409,10 +30409,6 @@ msgid "BUILT"
 msgstr ""
 
 #: scripts/town_hall_screen.gd
-msgid "Building the %s"
-msgstr ""
-
-#: scripts/town_hall_screen.gd
 msgid "COMMISSIONED"
 msgstr ""
 
@@ -30421,15 +30417,7 @@ msgid "City commissions"
 msgstr ""
 
 #: scripts/town_hall_screen.gd
-msgid "Commissions: costly works the town would build in your honour, each a lasting edge."
-msgstr ""
-
-#: scripts/town_hall_screen.gd
-msgid "Done:"
-msgstr ""
-
-#: scripts/town_hall_screen.gd
-msgid "Every project is built. Pixelheim stands at its full height."
+msgid "Everything is built. The rest is showing off, and it pays."
 msgstr ""
 
 #: scripts/town_hall_screen.gd
@@ -30449,15 +30437,11 @@ msgid "Holdings"
 msgstr ""
 
 #: scripts/town_hall_screen.gd
-msgid "Needed:"
+msgid "Next age: %s (%d/%d built)"
 msgstr ""
 
 #: scripts/town_hall_screen.gd
 msgid "Once built: %s."
-msgstr ""
-
-#: scripts/town_hall_screen.gd
-msgid "Pixelheim today: %s (age %d of %d)"
 msgstr ""
 
 #: scripts/town_hall_screen.gd
@@ -30474,10 +30458,6 @@ msgstr ""
 
 #: scripts/town_hall_screen.gd
 msgid "Village projects"
-msgstr ""
-
-#: scripts/town_hall_screen.gd
-msgid "When it's done: %s."
 msgstr ""
 
 #: scripts/town_hall_screen.gd
