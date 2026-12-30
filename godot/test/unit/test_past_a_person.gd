@@ -53,11 +53,17 @@ class StubThings extends Things:
 		return cell
 
 
+## No feature put anything here.
+class StubInteraction extends Interaction:
+	func minds(cell: Vector2i) -> bool:
+		return things.takes(cell) != &""
+
+
 func before_each() -> void:
 	var world: World = autofree(preload("res://test/bare_world.gd").new())
 	world.map = MapData.new()
 	world.map.size = Vector2i(16, 16)
-	world.interaction = Interaction.new()
+	world.interaction = StubInteraction.new()
 	world.interaction.things.free()
 	world.interaction.things = StubThings.new()
 	world.interaction.add_child(world.interaction.things)

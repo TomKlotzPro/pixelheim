@@ -54,10 +54,13 @@ func interact() -> void:
 	talks.meet(beside)
 
 
-## Whether E would do something with what stands on `cell`: walked at, it stops
-## the hero before it instead of letting them slip round (PlayerMoves._aside).
+## Whether E would do something with what stands on `cell`, and only facing it:
+## walked at, it stops the hero before it instead of letting them slip round
+## (PlayerMoves._aside). What is at hand whichever way they face (a singing
+## crystal, a lamp) lets them by.
 func minds(cell: Vector2i) -> bool:
-	return things.takes(cell) != &"" or not water_beside().is_empty() or Features.all().any(func(feature: Feature) -> bool: return feature.prompt_at(world, cell) != null)
+	return things.takes(cell) != &"" or not water_beside().is_empty() or Features.all().any(func(feature: Feature) -> bool:
+		return feature.prompt_at(world, cell) != null and feature.prompt_at(world, Things.NOWHERE) == null)
 
 
 ## The cell of what the hero faces (Things.meant).
