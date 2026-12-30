@@ -10,7 +10,7 @@ const KNOCKS_S := 2.6
 const OUT_S := 3.8
 ## From the basket's foot: where the hero stands, where the camera looks, how
 ## far out of the shell it climbs and where it jumps down.
-const HERO := Vector2(68, 10)
+const HERO := Vector2(50, 10)
 const VIEW := Vector2(28, -6)
 const CLIMBS := Vector2(0, -9)
 const DOWN := Vector2(20, 7)
