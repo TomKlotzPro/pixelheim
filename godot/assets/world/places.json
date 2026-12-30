@@ -159,7 +159,7 @@
   "slag": {"at": [278, 712, 42, 19], "frames": 1, "cells": [1, 1], "foot": [20, 18]},
   "sledge": {"at": [912, 668, 50, 31], "frames": 1, "cells": [2, 1], "foot": [21, 30]},
   "snowman": {"at": [952, 617, 47, 44], "frames": 1, "cells": [1, 1], "foot": [21, 43]},
-  "spring": {"at": [0, 413, 103, 80], "frames": 6, "cells": [4, 1], "foot": [51, 79]},
+  "spring": {"at": [0, 413, 103, 80], "frames": 6, "cells": [4, 1], "foot": [51, 79], "flame": [89, 55]},
   "stall_ore": {"at": [560, 617, 57, 48], "frames": 1, "foot": [26, 47], "flame": [36, 24], "cells": [2, 1]},
   "standard_grey": {"at": [248, 493, 27, 61], "frames": 1, "cells": [1, 1], "foot": [13, 60], "sway": [[4, 15, 19, 34]]},
   "standard_red": {"at": [275, 493, 27, 61], "frames": 1, "cells": [1, 1], "foot": [13, 60], "sway": [[4, 15, 19, 34]]},
