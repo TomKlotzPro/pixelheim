@@ -14785,6 +14785,10 @@ msgid "Whoever strikes you takes half the blow back."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Whoever strikes you takes half the blow back. +15% skill power."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Wild Sovereign"
 msgstr ""
 

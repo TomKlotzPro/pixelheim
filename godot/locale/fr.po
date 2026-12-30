@@ -14785,6 +14785,10 @@ msgid "Whoever strikes you takes half the blow back."
 msgstr "Qui vous frappe reprend la moitié du coup."
 
 #: assets/data/combat.json
+msgid "Whoever strikes you takes half the blow back. +15% skill power."
+msgstr "Qui vous frappe reprend la moitié du coup. +15 % de puissance des compétences."
+
+#: assets/data/combat.json
 msgid "Wild Sovereign"
 msgstr "Souverain sauvage"
 
