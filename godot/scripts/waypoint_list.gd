@@ -110,9 +110,9 @@ func _heading(place: String, apart: bool) -> Label:
 	var over := StyleBoxEmpty.new()
 	over.content_margin_top = 9.0 if apart else 0.0
 	out.add_theme_stylebox_override("normal", over)
-	var from := (Book.wide(out.text, sizes[1], true) + 12.0) / Book.PX
+	var from := ceilf((Book.wide(out.text, sizes[1], true) + 12.0) / Book.PX)
 	if from * Book.PX < wide - 24.0:
-		var line := screen.art.stretch(out, "shared/heading_rule", Vector2(from, 0), floorf(wide / Book.PX - from))
+		var line := screen.art.stretch(out, "shared/heading_rule", Vector2(from, 0), wide / Book.PX - from)
 		line.position.y = over.content_margin_top + sizes[1] * 0.75
 	return out
 
