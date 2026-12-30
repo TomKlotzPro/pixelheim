@@ -22,7 +22,7 @@ const HOUSES := {
 ## What a fixture of the grid may be drawn as, by how its pieces' names begin.
 const LOOKS := {
 	"bed": ["bed_"], "hearth": ["hearth"], "forge": ["forge_hearth"], "coals": ["coal_bed"], "anvil": ["anvil"],
-	"cauldron": ["cauldron"], "shelf": ["shelf_"], "trophy_shelf": ["shelf_own", "shelf_trophies", "shelf_narrow"],
+	"cauldron": ["cauldron"], "shelf": ["shelf_", "counter_bench"], "trophy_shelf": ["shelf_own", "shelf_trophies", "shelf_narrow"],
 	"counter": ["counter_"], "garden": ["herb_"], "barrel": ["barrel"], "stairwell": ["stairwell"],
 }
 ## Those E answers to in a room that isn't the hero's: a trade, a bed, a stair.

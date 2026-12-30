@@ -6,7 +6,8 @@ extends Resource
 ## PIX-124; until then these records ride along untouched, so an imported
 ## web save keeps its deeds, settlers and bank ledger.
 
-## {owned, storage, workbench?, tier?, trophies?, gardenWins?, ...}
+## {owned, storage, gear? (the pieces in the barrel), stands? (the armour stands,
+## each {slot: the piece on it}), workbench?, tier?, trophies?, gardenWins?, ...}
 var house := {"owned": false, "storage": {}}
 var properties: Array[String] = []
 var town_tier := 1

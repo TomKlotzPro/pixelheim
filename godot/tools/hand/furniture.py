@@ -1634,6 +1634,7 @@ def everything():
     from furniture_chamber import chamber, library
     from furniture_garden import garden
     from furniture_kitchen import kitchen
+    from furniture_armoury import armoury
     out.update(lived())
     out.update(royal())
     out.update(pets())
@@ -1642,6 +1643,7 @@ def everything():
     out.update(library())
     out.update(garden())
     out.update(kitchen())
+    out.update(armoury())
     return out
 
 

@@ -63,7 +63,8 @@ func buy_house_upgrade() -> String:
 	return Text.t("The %s deed is signed. Go outside and look!") % String(next["name"])
 
 
-## The storage barrel (STORE_ITEM / TAKE_ITEM): stacks move between pack and home.
+## The storage barrel (STORE_ITEM / TAKE_ITEM): stacks move between pack and home,
+## and gear, a piece at a time (store_gear).
 func store_item(item_id: String, count := 1) -> bool:
 	var moved := mini(count, owner.pack.items.get(item_id, 0))
 	if not owns_house() or moved <= 0:
@@ -87,6 +88,140 @@ func take_item(item_id: String, count := 1) -> bool:
 	owner.pack.add_item(item_id, moved)
 	owner.pack_changed()
 	return true
+
+
+## The gear in the barrel: each piece whole, as the pack held it, its rarity,
+## its forge and its quirk with it.
+func stored_gear() -> Array:
+	return owner.settlement.house.get("gear", [])
+
+
+## Every piece the hero has at home, in the barrel and on the stands.
+func all_gear() -> Array:
+	return stands().reduce(func(all: Array, hung: Dictionary) -> Array: return all + hung.values(), stored_gear())
+
+
+## The pieces of the pack that may stay at home: none worn, and nothing a quest
+## gave, which weighs nothing and goes with the hero.
+func spare_gear() -> Array:
+	return owner.pack.gear.filter(func(piece: Dictionary) -> bool:
+		return not owner.pack.is_equipped(piece["uid"]) and stays_home(piece))
+
+
+static func stays_home(piece: Dictionary) -> bool:
+	return not Catalog.item(piece["itemId"]).get("quest", false)
+
+
+## A piece of gear into the barrel, and back out of it.
+func store_gear(uid: String) -> bool:
+	var piece := owner.pack.gear_by_uid(uid)
+	if not owns_house() or piece not in spare_gear():
+		return false
+	owner.pack.gear.erase(piece)
+	owner.settlement.house["gear"] = stored_gear() + [piece]
+	owner.pack_changed()
+	return true
+
+
+func take_gear(uid: String) -> bool:
+	var piece: Dictionary = Catalog.one(stored_gear(), uid, "uid")
+	if not owns_house() or piece.is_empty():
+		return false
+	owner.settlement.house["gear"] = stored_gear().filter(func(kept: Dictionary) -> bool: return kept["uid"] != uid)
+	owner.pack.gear.append(piece)
+	owner.pack_changed()
+	return true
+
+
+## Every spare piece into the barrel at once: how many went.
+func put_gear_away() -> int:
+	return spare_gear().filter(func(piece: Dictionary) -> bool: return store_gear(piece["uid"])).size()
+
+
+## What a stand holds of an outfit: jewels stay on the hero.
+const HUNG: Array[String] = ["head", "body", "hands", "feet", "offhand", "weapon"]
+
+
+## The armour stands, in the order they stand in the house: what hangs on each,
+## {slot: piece}, {} on a bare one. It weighs nothing and gives nothing.
+func stands() -> Array:
+	return owner.settlement.house.get("stands", [])
+
+
+func on_stand(index: int) -> Dictionary:
+	return stands()[index] if index < stands().size() else {}
+
+
+## What the hero would leave on a stand: all they wear but their jewels, and
+## what a quest gave, which never leaves them.
+func hangable() -> Dictionary:
+	var out := {}
+	for slot in HUNG:
+		var piece := owner.pack.gear_by_uid(String(owner.pack.equipped.get(slot, "")))
+		if not piece.is_empty() and stays_home(piece):
+			out[slot] = piece
+	return out
+
+
+## All of it onto stand `index`, a bare one.
+func hang_outfit(index: int) -> bool:
+	return on_stand(index).is_empty() and not hangable().is_empty() and _change(index)
+
+
+## The outfit on stand `index` onto the hero, theirs onto it.
+func swap_outfit(index: int) -> bool:
+	return not on_stand(index).is_empty() and _change(index)
+
+
+## The outfit on stand `index` into the pack.
+func take_down(index: int) -> bool:
+	var hung := on_stand(index)
+	if not owns_house() or hung.is_empty():
+		return false
+	_hang(index, {})
+	owner.pack.gear.append_array(hung.values())
+	owner.pack_changed()
+	return true
+
+
+## What hangs there and what the hero wears change places. A quest's piece in
+## the way of one coming down goes into the pack.
+func _change(index: int) -> bool:
+	if not owns_house():
+		return false
+	var coming := on_stand(index)
+	var going := hangable()
+	for slot: String in going:
+		owner.pack.equipped.erase(slot)
+		owner.pack.gear.erase(going[slot])
+	_hang(index, going)
+	owner.pack.gear.append_array(coming.values())
+	owner.pack_changed()
+	for slot: String in coming:
+		owner.upkeep.equip(coming[slot]["uid"])
+	owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
+	return true
+
+
+## The pack as that change would leave it, for its numbers (HomeScreen).
+func changed(index: int) -> InventoryState:
+	var after := InventoryState.new()
+	var coming := on_stand(index)
+	after.gear.assign(owner.pack.gear + coming.values())
+	after.equipped = owner.pack.equipped.duplicate()
+	for slot: String in hangable():
+		after.equipped.erase(slot)
+	for slot: String in coming:
+		after.equipped[slot] = coming[slot]["uid"]
+	return after
+
+
+func _hang(index: int, outfit: Dictionary) -> void:
+	var all := stands().duplicate()
+	while all.size() <= index:
+		all.append({})
+	all[index] = outfit
+	owner.settlement.house["stands"] = all
 
 
 ## What "Put it all away" takes out of the pack: materials and odd things.
@@ -232,7 +367,7 @@ func home_buff(kind: String) -> float:
 ## The weapons the hero owns, best first by damage, each kind once (the
 ## weapon rack shows them, PIX-628): item ids, `count` at most.
 func best_weapons(count: int) -> Array[String]:
-	var pieces: Array = owner.pack.gear.filter(func(piece: Dictionary) -> bool:
+	var pieces := (owner.pack.gear + stored_gear()).filter(func(piece: Dictionary) -> bool:
 		return String(Catalog.item(String(piece["itemId"])).get("slot", "")) == "weapon")
 	pieces.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _hits(a) > _hits(b))
 	var out: Array[String] = []

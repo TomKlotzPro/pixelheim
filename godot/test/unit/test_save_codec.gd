@@ -84,7 +84,7 @@ func test_what_a_save_names_is_still_in_the_game() -> void:
 	for file in DirAccess.get_files_at(FIXTURES + "alpha"):
 		var path := FIXTURES + "alpha/" + file
 		var game := _loaded(FileAccess.get_file_as_string(path))
-		var pieces: Array = game.pack.gear.map(func(piece: Dictionary) -> String: return piece["itemId"])
+		var pieces: Array = (game.pack.gear + game.household.all_gear()).map(func(piece: Dictionary) -> String: return piece["itemId"])
 		for id: String in game.pack.items.keys() + pieces + game.settlement.house["storage"].keys() + game.progression.firsts:
 			assert_false(Catalog.item(id).is_empty(), "%s: the item %s" % [path, id])
 		for id: String in game.hero.skill_nodes:
@@ -129,6 +129,8 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.pack.quick.assign(["", "bread", "antidote"])
 	game.settlement.house["rested"] = 4
 	game.settlement.house["tier"] = 2
+	game.settlement.house["gear"] = [InventoryState.create_gear("steel_axe", "epic")]
+	game.settlement.house["stands"] = [{}, {"body": InventoryState.create_gear("iron_armor", "fine")}]
 	game.settlement.bard_song = true
 	game.settlement.projects.assign(["street_lamps"])
 	game.settlement.festival = {"until": 900, "age": 2, "won": false}
@@ -440,6 +442,7 @@ func test_a_field_of_another_type_is_a_damaged_save_never_a_hero_half_loaded() -
 		["quests", "tracked", 7], ["world", "chests", {}], ["world", "slain", [7]], ["world", "steps", "x"],
 		["world", "fog", {"town": {"x": "x"}}], ["world", "at", {"map": "keep", "x": null, "y": []}],
 		["town", "invested", 7], ["town", "bank", "x"], ["town", "tills", 7], ["town", "tills", {"town": 7}], ["town", "expansions", 7], ["home", "owned", "x"],
+		["home", "gear", 7], ["home", "gear", [{"itemId": "steel_shield"}]], ["home", "stands", [7]], ["home", "stands", [{"body": {"uid": "a"}}]],
 	]
 	for field: Array in wrong:
 		var doc: Dictionary = whole.duplicate(true)

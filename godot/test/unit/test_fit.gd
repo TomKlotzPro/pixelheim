@@ -313,7 +313,7 @@ func test_long_names_keep_to_their_lists() -> void:
 		counter.start_tab = "Home"
 		return counter])
 	screens.append(["town hall", func() -> Screen: return TownHallScreen.new()])
-	for mode: String in ["storage", "workbench", "trophies", "nook"]:
+	for mode: String in ["storage", "workbench", "trophies", "nook", "stand"]:
 		screens.append(["house " + mode, func() -> Screen:
 			var fixture: Screen = HomeScreen.new()
 			fixture.mode = mode

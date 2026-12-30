@@ -3,15 +3,18 @@ extends LedgerScreen
 ## areas: rooms +town_house*
 ## The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook
 ## and the pack's Craft in the web game): the storage barrel, the fitted
-## workbench (both trades), the trophy shelf and the manor's alchemy nook.
+## workbench (both trades), the trophy shelf, the manor's alchemy nook and an
+## armour stand with an outfit on it.
 
-## "storage" | "workbench" | "trophies" | "nook"
+## "storage" | "workbench" | "trophies" | "nook" | "stand"
 var mode := "storage"
+## Which armour stand, the first 0.
+var stand := 0
 
 
 func _title() -> String:
 	return {
-		"storage": "Storage barrel", "workbench": "Workbench", "trophies": "Trophy shelf", "nook": "Alchemy nook",
+		"storage": "Storage barrel", "workbench": "Workbench", "trophies": "Trophy shelf", "nook": "Alchemy nook", "stand": "Armour stand",
 	}[mode]
 
 
@@ -21,6 +24,7 @@ func _intro() -> String:
 		"workbench": "Both trades, at home: forge and brew without walking to town.",
 		"trophies": "Shelve a trophy to show it off; take it back down any time.",
 		"nook": "Two of a brew distill into one better one.",
+		"stand": "An outfit kept ready, weightless till you wear it.",
 	}[mode]
 
 
@@ -28,9 +32,12 @@ func _view() -> String:
 	return mode
 
 
-## The trophies on the shelf, on the view's.
+## The trophies on the shelf, on the view's; the stand in its outfit and the
+## hero in theirs, face to face with us.
 func _show_view() -> void:
 	super()
+	if mode == "stand":
+		_show_outfits()
 	if mode != "trophies":
 		return
 	var places: Array = Book.doc("ledger/ledger")["pieces"]["trophies"]["places"]
@@ -42,12 +49,29 @@ func _show_view() -> void:
 			sheet("view").add_child(Book.drawn(picture, foot - Vector2(picture.get_size().x / 2.0, picture.get_size().y).floor()))
 
 
+func _show_outfits() -> void:
+	var feet: Array = Book.doc("ledger/ledger")["pieces"]["stand"]["places"]
+	var corner := Vector2(marks["view"][0], marks["view"][1])
+	var wood := corner + Vector2(feet[0][0], feet[0][1]) - WorldArt.foot("furniture", ArmourStands.PIECE)
+	sheet("view").add_child(Book.drawn(WorldArt.texture("furniture", ArmourStands.PIECE), wood))
+	var hung := ArmourStands.worn(GameState.household.on_stand(stand))
+	if not hung.is_empty():
+		sheet("view").add_child(Book.drawn(HeroArt.on_stand(hung), wood + ArmourStands.corner()))
+	var hero := HeroArt.texture(GameState.upkeep.hero_clad())
+	sheet("view").add_child(Book.drawn(Ink.part(hero, Rect2(0, 0, HeroArt.CELL, HeroArt.CELL)), corner + Vector2(feet[1][0], feet[1][1]) - Vector2(HeroArt.CELL / 2.0, HeroArt.STANDS_AT)))
+
+
 func _info() -> String:
 	var house := GameState.settlement.house
 	match mode:
+		"stand":
+			var hung := GameState.household.on_stand(stand).values().map(InventoryState.gear_name)
+			return Text.t("On the stand:") + "\n" + ("\n".join(hung) if not hung.is_empty() else Text.t("Nothing. It doesn't seem to mind."))
 		"storage":
 			var stored: Dictionary = house["storage"]
-			return Text.t("Stored:\n") + ("\n".join(stored.keys().map(func(id: String) -> String: return Text.count(int(stored[id]), Catalog.item_name(id)))) if not stored.is_empty() else Text.t("Nothing yet."))
+			var kept := stored.keys().map(func(id: String) -> String: return Text.count(int(stored[id]), Catalog.item_name(id)))
+			kept.append_array(GameState.household.stored_gear().map(InventoryState.gear_name))
+			return Text.t("Stored:\n") + ("\n".join(kept) if not kept.is_empty() else Text.t("Nothing yet."))
 		"trophies":
 			var lines: Array[String] = [Text.t("On the shelf:")]
 			for id: String in GameState.household.trophies():
@@ -80,14 +104,21 @@ func _rows() -> Array[Dictionary]:
 	match mode:
 		"storage":
 			var stored: Dictionary = GameState.settlement.house["storage"]
+			var spare := GameState.household.spare_gear()
 			if not pack.items.is_empty() or not stored.is_empty():
 				out.append(_all_away())
+			if not spare.is_empty():
+				out.append(_all_gear(spare.size()))
 			for id: String in pack.items:
 				# A quest's things weigh nothing, and are handed over from the pack.
 				if not Catalog.item(id).get("quest", false):
 					out.append(_barrel_row(id, Text.t("store"), Text.t("Store %s"), int(pack.items[id]), "Stored.", GameState.household.store_item))
+			for piece: Dictionary in spare:
+				out.append(_gear_row(piece, Text.t("store"), Text.t("Store %s"), "Stored.", GameState.household.store_gear))
 			for id: String in stored:
 				out.append(_barrel_row(id, Text.t("take out"), Text.t("Take %s"), int(stored[id]), "Taken.", GameState.household.take_item))
+			for piece: Dictionary in GameState.household.stored_gear():
+				out.append(_gear_row(piece, Text.t("take out"), Text.t("Take %s"), "Taken.", GameState.household.take_gear))
 		"workbench":
 			# By trade and level, a twin tagged with what it is made from,
 			# and a refusal saying what is missing, as at the counter (PIX-630).
@@ -121,6 +152,21 @@ func _rows() -> Array[Dictionary]:
 				elif pack.items.get(id, 0) > 0:
 					out.append(_row_for(id, Text.t("display"), Text.t("Display %s") % Catalog.item_name(id), Town.trophy_buffs()[id]["label"], true,
 						func() -> String: return "On the shelf." if GameState.household.display_trophy(id) else ""))
+		"stand":
+			var house := GameState.household
+			var hung := house.on_stand(stand)
+			var mine := house.hangable()
+			if hung.is_empty():
+				out.append(_outfit_row(mine, Text.t("Hang mine here"), Text.t("hang it up"),
+					Text.t("All you're wearing but your jewels. What a quest gave you stays on you."),
+					func() -> String: return Text.t("Hung up. It suits the wood.") if house.hang_outfit(stand) else "", mine.is_empty()))
+			else:
+				out.append(_outfit_row(hung, Text.t("Wear it"), Text.t("wear it"),
+					Text.t("The whole of it at once, and what you have on hangs here in its place.") if not mine.is_empty() else Text.t("The whole of it at once."),
+					func() -> String: return Text.t("Changed, from head to foot.") if house.swap_outfit(stand) else ""))
+				out.append(_outfit_row(hung, Text.t("Take it down"), Text.t("take down"),
+					Text.t("All of it into your pack, and the stand is bare."),
+					func() -> String: return Text.t("In your pack, all of it.") if house.take_down(stand) else ""))
 		"nook":
 			for combine: Dictionary in Town.nook_combines():
 				var from: String = combine["from"]
@@ -142,6 +188,55 @@ func _all_away() -> Dictionary:
 		"enabled": many > 0, "why": "Nothing left here that wants putting away.",
 		"action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_away(),
 	}
+
+
+## And the arms and armour nobody is wearing, on a line of their own: what a
+## hero wanted for tonight never goes with the pelts.
+func _all_gear(many: int) -> Dictionary:
+	return {
+		"icon": ItemIcons.texture("leather_armor"), "label": Text.t("All my spare gear"), "note": "×%d" % many, "verb": Text.t("put away"),
+		"words": Text.t("Every weapon and piece of armour you aren't wearing. It's all still yours, and none of it is on your back."),
+		"enabled": true, "action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_gear_away(),
+	}
+
+
+## One piece of gear on either side of the barrel, as the pack shows it.
+func _gear_row(piece: Dictionary, verb: String, label: String, done: String, move: Callable) -> Dictionary:
+	var id := String(piece["itemId"])
+	var says := InventoryScreen.row_line({"kind": "gear", "item_id": id, "piece": piece})
+	var row := _row_for(id, verb, label % InventoryState.gear_name(piece), says, true, func() -> String: return done if move.call(piece["uid"]) else "")
+	var quirk := InventoryState.quirk_line(id, piece)
+	row.merge({
+		"name": InventoryState.gear_name(piece), "rarity": InventoryState.rank(piece), "line": InventoryScreen.ranked(id, says),
+		"words": row["words"] if quirk == "" else "%s %s." % [row["words"], quirk],
+	}, true)
+	return row
+
+
+## What the stand's page can do with a whole `outfit`, in the picture of its
+## largest piece; what it would change, on the card (_card).
+func _outfit_row(outfit: Dictionary, label: String, verb: String, words: String, action: Callable, nothing := false) -> Dictionary:
+	var shown: Dictionary = outfit.get("body", {} if outfit.is_empty() else outfit.values()[0])
+	return {
+		"icon": ItemIcons.texture(String(shown.get("itemId", "leather_armor"))), "label": label, "name": label, "verb": verb, "words": words,
+		"enabled": not nothing, "why": "You're down to your shirt. There's nothing to hang.", "action": action,
+	}
+
+
+func _card(row: Dictionary) -> Dictionary:
+	var says := super(row)
+	if mode == "stand" and row["enabled"] and row["verb"] != Text.t("take down"):
+		var hero := GameState.hero
+		var after := GameState.household.changed(stand)
+		says["numbers"] = [
+			_number(Text.t("attack").capitalize(), HeroRules.attack(hero, GameState.pack), HeroRules.attack(hero, after)),
+			_number(Text.t("Armour"), HeroRules.total_defense(hero, GameState.pack), HeroRules.total_defense(hero, after)),
+		]
+	return says
+
+
+static func _number(label: String, now: int, then: int) -> Dictionary:
+	return {"label": label, "now": str(now)}.merged({} if then == now else {"then": str(then), "better": then > now})
 
 
 ## A stack on one side of the barrel or the other: E moves one of it over,
@@ -176,13 +271,16 @@ func _show_choice() -> void:
 		show_nothing(Text.t("Nothing to do here yet."))
 
 
-## A trophy shelved or taken down hangs on the wall at once (PIX-672), the
-## room behind the screen.
+## A trophy shelved or taken down hangs on the wall at once (PIX-672), an
+## outfit on its stand, the room behind the screen.
 func _act() -> void:
 	super()
 	if mode == "trophies":
 		for wall: Node in get_tree().get_nodes_in_group(RoomsLayer.TROPHY_WALL):
 			RoomsLayer.hang_trophies(wall as Node2D)
+	var world := get_parent() as World
+	if mode == "stand" and world != null:
+		ArmourStands.dress(world.view)
 
 
 ## A row for `item_id`: what E does to it is its `verb`, its card the thing's
