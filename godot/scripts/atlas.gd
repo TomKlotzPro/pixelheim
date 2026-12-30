@@ -79,12 +79,13 @@ static func page_of(map_id: String) -> String:
 
 ## Where a room's door gives on ({"mapId", "x", "y"}), {} anywhere else: four
 ## walls have nothing to chart, so from inside them the map opens on the place
-## outside, the hero's pin at that door.
+## outside, the hero's pin at that door; from a room off another, at that one's.
 static func outside(map: MapData) -> Dictionary:
 	if Ways.indoors(map):
 		for cell: Vector2i in map.portals:
 			if Ways.kind_of(map, cell) == "door":
-				return map.portals[cell]
+				var to: Dictionary = map.portals[cell]
+				return outside(MapData.load_by_id(to["mapId"])) if RoomArt.is_room(to["mapId"]) else to
 	return {}
 
 

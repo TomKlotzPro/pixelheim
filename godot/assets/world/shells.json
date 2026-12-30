@@ -1,14 +1,15 @@
 {
-  "alchemist": {"at": [624, 0, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "home_mended"},
+  "alchemist": {"at": [480, 240, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "home_mended"},
   "castle": {"at": [0, 0, 624, 240], "frames": 1, "foot": [312, 239], "room": [39, 14], "look": "castle"},
-  "hall": {"at": [0, 240, 480, 208], "frames": 1, "foot": [240, 207], "room": [30, 12], "look": "hall"},
-  "home_bare": {"at": [480, 240, 240, 208], "frames": 1, "foot": [120, 207], "room": [15, 12], "look": "home_bare"},
-  "home_fine": {"at": [0, 448, 480, 208], "frames": 1, "foot": [240, 207], "room": [30, 12], "look": "home_fine"},
-  "home_mended": {"at": [480, 448, 416, 208], "frames": 1, "foot": [208, 207], "room": [26, 12], "look": "home_mended"},
-  "inn": {"at": [0, 656, 416, 208], "frames": 1, "foot": [208, 207], "room": [26, 12], "look": "inn"},
-  "keep": {"at": [416, 656, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "stone"},
-  "morvax": {"at": [0, 1072, 288, 192], "frames": 1, "foot": [144, 191], "room": [18, 11], "look": "stone"},
-  "observatory": {"at": [0, 864, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "observatory"},
-  "shop": {"at": [320, 864, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "shop"},
-  "smith": {"at": [640, 864, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "stone"}
+  "hall": {"at": [0, 480, 480, 208], "frames": 1, "foot": [240, 207], "room": [30, 12], "look": "hall"},
+  "home_bare": {"at": [480, 480, 240, 208], "frames": 1, "foot": [120, 207], "room": [15, 12], "look": "home_bare"},
+  "home_fine": {"at": [0, 688, 480, 208], "frames": 1, "foot": [240, 207], "room": [30, 12], "look": "home_fine"},
+  "home_mended": {"at": [480, 688, 416, 208], "frames": 1, "foot": [208, 207], "room": [26, 12], "look": "home_mended"},
+  "inn": {"at": [0, 896, 416, 208], "frames": 1, "foot": [208, 207], "room": [26, 12], "look": "inn"},
+  "keep": {"at": [416, 896, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "stone"},
+  "morvax": {"at": [0, 1312, 288, 192], "frames": 1, "foot": [144, 191], "room": [18, 11], "look": "stone"},
+  "observatory": {"at": [0, 1104, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "observatory"},
+  "pets": {"at": [0, 240, 480, 240], "frames": 1, "foot": [240, 239], "room": [30, 14], "look": "pets"},
+  "shop": {"at": [320, 1104, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "shop"},
+  "smith": {"at": [640, 1104, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "stone"}
 }

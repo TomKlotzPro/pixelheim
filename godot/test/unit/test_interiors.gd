@@ -11,6 +11,7 @@ const ROOMS := {
 	"town_house": ["town_house", 1], "town_house@2": ["town_house", 2], "town_house@3": ["town_house", 3],
 	"town_house@4": ["town_house", 4],
 	"observatory": ["observatory", 1], "keep": ["keep", 1], "morvax_forge": ["morvax_forge", 1],
+	"pet_room": ["pet_room", 1],
 }
 ## What a fixture of the grid may be drawn as, by how its pieces' names begin.
 const LOOKS := {
@@ -51,7 +52,7 @@ func _furnished(key: String) -> Array:
 
 ## The cells the hero can walk to from the door.
 func _reach(map: MapData) -> Dictionary:
-	var start: Vector2i = map.portals.keys()[0] + Vector2i.UP
+	var start := map.spawn
 	var seen := {start: true}
 	var queue: Array[Vector2i] = [start]
 	while not queue.is_empty():

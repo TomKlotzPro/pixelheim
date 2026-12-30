@@ -709,5 +709,33 @@
       "strongbox:2": [["strongbox", 2, 11], ["treasure", 3, 11]],
       "barrel:1": [["casks", 2, 9]]
     }
+  },
+  "pet_room": {
+    "shell": "pets",
+    "yard": {
+      "land": "grass",
+      "door": -20,
+      "things": [["bush_1", 0.2, 5.0], ["bush_2", 0.0, 10.4], ["bush_3", 30.2, 11.6], ["flowerbed_blue", 6.0, 14.4], ["flowerbed_yellow", 20.0, 14.4]]
+    },
+    "pieces": [
+      ["window_stone", 4, 0],
+      ["window_stone", 10, 0],
+      ["window_stone", 19, 0],
+      ["window_stone", 26, 0],
+      ["hearth", 14, 2],
+      ["log_basket", 17, 2],
+      ["armchair", 18, 4],
+      ["post_lamp", 10, 7],
+      ["post_lamp_2", 19, 7],
+      ["rug_diamond", 12, 4],
+      ["rug_red", 11, 8],
+      ["bucket", 12, 2],
+      ["sacks_in", 2, 2],
+      ["barrel", 4, 2],
+      ["crate", 2, 3],
+      ["plant_1", 27, 2],
+      ["stool", 9, 3],
+      ["books_pile", 19, 4]
+    ]
   }
 }

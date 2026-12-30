@@ -20,7 +20,8 @@ const BARRED_S := 6.0
 
 var world: World
 ## The way the story kept shut that last stopped the hero (`barred`: true
-## for the mountain's gate, "vault" for the Kings' Vault's door), for the
+## for the mountain's gate, "vault" for the Kings' Vault's door, "pets" for the
+## animals' room), for the
 ## harness's report.
 var barred_said := ""
 ## When a boss last said it bars the way (GameClock.played).
@@ -59,7 +60,7 @@ func use_portal(target: Dictionary) -> void:
 	if Ways.barred(target, GameState.progression, GameState.settlement):
 		step_back()
 		world.messages.flash(Ways.barred_line(target))
-		barred_said = "vault" if str(target.get("barred", "")) == Vault.DUNGEON else "mountain"
+		barred_said = "mountain" if target["barred"] is bool else str(target["barred"])
 		return
 	var next := world.load_map(target["mapId"])
 	var arrival := Vector2i(int(target["x"]), int(target["y"]))
