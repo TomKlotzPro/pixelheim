@@ -26,7 +26,7 @@ const HELD := 0.22
 ## The step a blow is thrown with.
 const LUNGE := 4.0
 ## How near they come to the hero, and to each other.
-const ROOM := 13.0
+const ROOM := 16.0
 ## A blow's number, a soldier's steel.
 const STEEL := Color(0.8, 0.88, 0.95)
 const WORDS := Color(1.0, 0.94, 0.8)

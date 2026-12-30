@@ -29,7 +29,7 @@ const IN_IT := 9.0 * MapView.TILE
 const ON_ONE := 2
 ## The ways round a foe a soldier may stand, and how near two of them do.
 const WAYS := 10
-const APART := 14.0
+const APART := 18.0
 ## A foe driven off runs so long, then is lost to sight.
 const RUNS_S := 1.5
 const FADES_S := 0.5
@@ -194,9 +194,7 @@ func _first_wave() -> void:
 			mob.remove_from_group("mobs")
 			mob.queue_free()
 	# On the slain ledger while the fight lasts, or the hour brings them home.
-	if entry["spawn"] not in GameState.world.slain:
-		GameState.world.slain.append(entry["spawn"])
-	GameState.world.slain_at[entry["spawn"]] = GameState.world.steps
+	GameState.spoils.clear_pack(entry["spawn"])
 	wave = 1
 	for i in kinds.size():
 		_call_out(kinds[i], spots[i] if i < spots.size() else _by(_camp["fire"], i), i, false)
@@ -514,8 +512,7 @@ func _exit_tree() -> void:
 	if doing == CHEERING:
 		Realm.free_camp(entry["id"], GameState)
 	elif doing == FIGHTING:
-		GameState.world.slain.erase(entry["spawn"])
-		GameState.world.slain_at.erase(entry["spawn"])
+		GameState.spoils.revive_pack(entry["spawn"])
 
 
 ## Whether the captain has said it is over.
