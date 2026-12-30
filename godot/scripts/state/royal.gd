@@ -13,6 +13,9 @@ const ROAD := "royal_road"
 const MARKET := "great_market"
 ## The crown's banners round the walls (Rampart); the night's round finds more.
 const WALLS := "royal_walls"
+## The recruits' yard on the south meadow (Yards.WORKS), and three of them at
+## their drill there by day (npcs.json).
+const YARD := "muster_yard"
 
 
 static func work(id: String) -> Dictionary:

@@ -24,7 +24,7 @@ static func _town(age: int, rulings: Array[String] = []) -> Dictionary:
 
 
 ## The town at each age, then the City with the first answer to everything the
-## crown is asked (Court), and with the second.
+## crown is asked (Court), and with the second, its muster yard laid in both.
 static func _towns() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for age in Town.MAX_TIER + 1:
@@ -33,6 +33,7 @@ static func _towns() -> Array[Dictionary]:
 		var given: Array[String] = []
 		for hearing: Dictionary in Town.court()["hearings"]:
 			given.append(Court.key(hearing["id"], hearing["options"][nth]["id"]))
+		given.append(Royal.YARD)
 		out.append(_town(Town.MAX_TIER, given))
 	return out
 

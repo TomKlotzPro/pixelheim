@@ -1310,6 +1310,66 @@
       "minTownTier": 4,
       "lines": ["Midnight, and all's well! ...Nearly midnight. Nearly well.", "Grandfather was fifty years late for the watch. I'm only ever late by a night."],
       "hours": [19.5, 6]
+    },
+    {
+      "id": "recruit_spear",
+      "mapId": "town",
+      "x": 51,
+      "y": 29,
+      "sprite": "recruit_spear",
+      "name": "Ned",
+      "wander": false,
+      "when": {"kind": "project", "projectId": "muster_yard"},
+      "minTownTier": 4,
+      "lines": ["It's my turn for the helmet. I can't see a thing. Nobody can see me blink, either.", "The dummy's winning. It has more patience than me."],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "guard:nan"},
+          "lines": [
+            "Nan's knitted forty hats, so the nine helmets stop slipping. Mine still slips. I haven't the heart to tell her.",
+            "The dummy's winning. It has more patience than me."
+          ]
+        },
+        {
+          "when": {"kind": "seen", "sceneId": "guard:captain"},
+          "lines": ["The captain says I'll be dangerous one day. He didn't say who to.", "It's my turn for the helmet. I can't see a thing."]
+        }
+      ],
+      "hours": [7, 19]
+    },
+    {
+      "id": "recruit_shield",
+      "mapId": "town",
+      "x": 55,
+      "y": 29,
+      "sprite": "recruit_shield",
+      "name": "Bess",
+      "wander": false,
+      "when": {"kind": "project", "projectId": "muster_yard"},
+      "minTownTier": 4,
+      "lines": [
+        "Nine helmets, and this is the one that fits. I've told nobody. You didn't hear it from me.",
+        "I've hit this dummy so often that I say good morning to it first.",
+        "My mother wanted a baker. I still get up at five."
+      ],
+      "hours": [7, 19]
+    },
+    {
+      "id": "recruit_bow",
+      "mapId": "town",
+      "x": 53,
+      "y": 32,
+      "sprite": "recruit_bow",
+      "name": "Jem",
+      "wander": false,
+      "when": {"kind": "project", "projectId": "muster_yard"},
+      "minTownTier": 4,
+      "lines": [
+        "One arrow in the wheel, eleven in the cabbages. The cabbages never saw it coming.",
+        "The sheep had this meadow before us. They moved out the day I came.",
+        "My turn for the helmet is Thursday. Till then I'm to keep my head down."
+      ],
+      "hours": [7, 19]
     }
   ],
   "recruits": [

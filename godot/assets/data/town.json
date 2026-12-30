@@ -770,6 +770,14 @@
         "watch": 20,
         "words": "Your crown in gold on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard.",
         "line": "The banners are up. One of the crowns was sewn on upside down. Nobody dares say which."
+      },
+      {
+        "id": "muster_yard",
+        "name": "The Muster Yard",
+        "where": "On the south meadow",
+        "cost": 5000,
+        "words": "Forty recruits, nine helmets. They take turns. The meadow is theirs by day, and the sheep have been told.",
+        "line": "The call went out at noon. By one there was a queue. By three it was a straight one."
       }
     ]
   },

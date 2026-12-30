@@ -102,10 +102,15 @@ def royal_walls(p):
     sky(p, *DAY, ground=GRASS); m = box(0, 6, 24, 17); p.put(m, 'b4b0c0'); p.put(box(0, 6, 24, 7) | box(0, 5, 24, 6), K); [p.put(box(x, 2, x + 4, 6), K) or p.put(box(x + 1, 3, x + 3, 6), 'cc5644') for x in (0, 6, 14, 20)]
     for y in range(9, 17, 3): p.put({(x, y) for x in range(24)}, '9490a8'); p.put({(x + (y % 2) * 3, y - 1) for x in range(0, 24, 6)}, '9490a8')
     for x in (3, 14): p.put(box(x - 1, 6, x + 8, 17), K); p.put(box(x, 7, x + 7, 15), 'd63a48'); p.put(box(x, 15, x + 3, 17) | box(x + 4, 15, x + 7, 17), 'd63a48'); p.put(box(x, 7, x + 7, 8), 'ffd864'); p.rows(x + 1, 9, ['y.y.y', 'yyyyy', 'YYYYY'], P)
+def muster_yard(p):
+    sky(p, *DAY, ground=GRASS, at=14); p.put(box(0, 12, 24, 14), '7cac4c')
+    p.rows(0, 2, ['...KyK.K...', '..KyyKyyK..', '..KKyyyKK..', '.KwWWWWWDK.', 'KKwWWWWWDKK', 'nnwWWWWWDnn', 'KKyyyyyyyKK', '.KwWWWWWDK.', '.KwWWWWWDK.', '.KMyyyyyMK.', '..KKKKKKK..', '....KnK....', '....KnK....', '..KKKnKKK..', '..KnnnnnK..', '..KKKKKKK..'], P)
+    for a, b in (((15, 13), (13, 18)), ((20, 13), (22, 18))): m = brush([a, b], 1.6, 1.6, 1.6); p.put(near(m), K); p.put(m, 'b87844')
+    m = oval(17.5, 8, 5.6, 6.6); p.put(near(m), K); p.put(m, 'e8bc70'); p.put(rim(m, 1, 1), 'a8743c'); p.put(oval(17.5, 8, 4, 4.8), 'e0583e'); p.put(oval(17.5, 8, 2, 2.6), 'ffd864'); a = line((9, 1), (15, 4)); p.put(near(a) - m, K); p.put(a, 'fffaf0')
 
 WORKS = [n for n in '''odos_store hildas_forge vexs_brewery the_inn street_lamps market_stalls thatch_cottage fountain slate_hall moss_cottage grand_avenue flower_beds
 river_bridge waystation_saltmere waystation_blackiron waystation_greyhold waystation_frostgate lamp_mirefen post_house wish_bram_fence wish_ana_kennel wish_cat_box
-wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls'''.split()]
+wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls muster_yard'''.split()]
 
 def stamp(name):
     """The picture on its bit of gummed paper."""

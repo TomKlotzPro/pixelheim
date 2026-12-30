@@ -15,7 +15,7 @@ func test_town_folk_follow_the_town_tier() -> void:
 		[
 			"elder", "shrine_keeper", "villager_ana", "villager_bram", "settler_mira", "settler_tomas",
 			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell",
-			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick",
+			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick", "recruit_spear", "recruit_shield", "recruit_bow",
 		]
 	)
 
@@ -236,7 +236,8 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 				"project":
 					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]), "%s: a waystation" % npc["id"])
 				"seen":
-					assert_has([Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, or Bram home from his chapter" % npc["id"])
+					var hired: Array = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return Guard.key(hire["id"]))
+					assert_has(hired + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, or one of the guard hired" % npc["id"])
 				"chosen":
 					pass
 				_:
