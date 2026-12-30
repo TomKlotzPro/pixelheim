@@ -58,6 +58,8 @@ var chief: Enemy
 var wave := 0
 ## For the report: the foes that ran.
 var ran := 0
+## Over the captain while he waits for a word, as over a villager.
+var _mark: Sprite2D
 var _standard: Node2D
 var _bearer: Soldier
 var _camp := {}
@@ -90,6 +92,10 @@ func _ready() -> void:
 				_camp = {"home": home, "fire": home, "tent": home}
 	var stand := Battles.captains_cell(entry["id"])
 	captain = _post("captain", stand, "stands", numbers["facing"])
+	if GameState.settings.quest_marks:
+		_mark = Npc.mark_sprite("offer", false)
+		_mark.position = Npc.mark_spot(_mark.texture.get_size(), captain.sprite.sprite_frames, captain.sprite.animation, captain.sprite.position, captain.sprite.scale)
+		captain.add_child(_mark)
 	for each: Array in numbers["who"]:
 		# In his row they face the camp; behind it, one another.
 		var looks: String = numbers["facing"] if int(each[1]) == 0 else "right" if int(each[0]) < 0 else "left"
@@ -166,6 +172,8 @@ func begin() -> void:
 	if doing != WAITING:
 		return
 	doing = FIGHTING
+	if _mark != null:
+		_mark.queue_free()
 	# Lost or left, the captain asks otherwise the next time.
 	Realm.out(GameState.settlement)["tried"] = true
 	_since = 0.0
@@ -295,10 +303,14 @@ func _physics_process(delta: float) -> void:
 			_carry()
 
 
-## The captain turns to a hero who comes up, and back to the camp.
+## The captain turns to a hero who comes up, his mark away for E's cap, and
+## back to the camp.
 func _greet() -> void:
 	var to := world.player.global_position - captain.global_position
-	var way: String = Gait.dir_of(to) if to.length() < 4.0 * MapView.TILE else captain.looks
+	var near := to.length() < 4.0 * MapView.TILE
+	if _mark != null:
+		_mark.visible = not near
+	var way: String = Gait.dir_of(to) if near else captain.looks
 	if way != captain.facing:
 		captain.facing = way
 		captain.play("idle")

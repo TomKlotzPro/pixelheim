@@ -45,14 +45,53 @@ func test_the_crowns_morning_and_the_table_until_all_is_signed() -> void:
 	state.pack.gold = 50000
 	for hire: Dictionary in Town.guard()["hires"]:
 		Guard.sign_on(hire["id"], state)
-	assert_eq(CrownDay.lead(state), {}, "the great works can wait")
+	assert_eq(CrownDay.lead(state)["title"], "The great map", "the great works can wait, the company can't")
 	_at(4, 14)
 	assert_eq(CrownDay.lead(state)["step"], "Captain Fenwick has a report for you")
 	assert_eq(CrownDay.lead(state)["map_id"], "town")
 	Guard.take(state)
 	for work: Dictionary in Town.royal()["works"]:
 		Royal.order(work["id"], state)
-	assert_eq(_steps(), [], "all signed, all told")
+	assert_eq(_steps(), ["Send the company out: The east road (1000 gold)"], "all signed, all told")
+
+
+## From the first camp to the country, something to go and do is always told:
+## the camp there is gold and a leader for, whom to sign when nobody can lead
+## to those left, a promise that can be paid, the night before and the square.
+func test_the_realm_is_told_from_the_first_camp_to_the_country() -> void:
+	state.mark_seen(Crowning.CROWNED)
+	_at(3, 14)
+	state.pack.gold = 50000
+	Guard.sign_on("captain", state)
+	state.pack.gold = 2600
+	assert_eq(CrownDay.lead(state)["step"], "Send the company out: The Ash Fields (2500 gold)", "the first the captain leads")
+	assert_eq(CrownDay.lead(state)["place"], "Your castle")
+	state.pack.gold = 100
+	assert_eq(CrownDay.lead(state), {}, "nothing it can pay for")
+	assert_has(_steps(), "Send the company out: The Ash Fields (2500 gold)", "still in the journal")
+	state.pack.gold = 50000
+	Realm.send("orcs", state)
+	assert_eq(CrownDay.lead(state), {}, "they are out")
+	for id: String in ["orcs", "trolls", "turncoats", "yetis"]:
+		Realm.free_camp(id, state)
+	assert_eq(CrownDay.lead(state)["step"], "Next at the council table: Odd and Even (2400 gold)", "nobody to lead to those left")
+	for entry: Dictionary in Realm.camps():
+		Realm.free_camp(entry["id"], state)
+	assert_eq(CrownDay.lead(state), {}, "the rest can wait")
+	Realm.join("saltmere", false, state)
+	assert_eq(CrownDay.lead(state)["step"], "Keep your word to Saltmere (1500 gold)")
+	Realm.keep("saltmere", state)
+	assert_eq(CrownDay.lead(state), {})
+	for entry: Dictionary in Realm.places():
+		Realm.join(entry["id"], true, state)
+	assert_eq(CrownDay.lead(state)["step"], "Sleep on it: all five have joined you")
+	_at(4, 8)
+	assert_eq(CrownDay.lead(state)["step"], "Go and see who has come to the square", "before the court and the report")
+	assert_eq(CrownDay.lead(state)["map_id"], "town")
+	Country.found(state, "goatland", "green", "feather")
+	Guard.take(state)
+	state.settlement.house[Court.HEARD] = 4
+	assert_eq(CrownDay.lead(state), {})
 
 
 func test_the_journal_has_a_row_and_the_next_line_leads_once_nothing_else_is_asked() -> void:
@@ -70,5 +109,5 @@ func test_the_journal_has_a_row_and_the_next_line_leads_once_nothing_else_is_ask
 
 
 func test_what_it_leads_to_is_there() -> void:
-	for piece: String in ["bed_straw", "throne", "table_council"]:
+	for piece: String in ["bed_straw", "throne", "table_council", "map_realm"]:
 		assert_true(RoomArt.placed("%s@%d" % [RoomArt.HOME, Crowning.CASTLE], piece).has_area(), piece)

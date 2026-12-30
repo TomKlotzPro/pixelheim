@@ -5,8 +5,9 @@ extends Feature
 ## map; E on the captain asks whether to go in. The soldiers in the fight are
 ## Soldier's, its numbers and words battles.json's (Battles).
 
-## How near the hero stands to the captain for E to be his.
-const BESIDE := 24.0
+## How near the hero stands to the captain for E to be his: past the soldiers
+## round him, who fill the road.
+const BESIDE := 52.0
 
 var battle: RealmBattle
 

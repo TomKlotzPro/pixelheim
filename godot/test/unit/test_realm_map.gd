@@ -79,13 +79,13 @@ func test_the_journal_says_where_the_company_is() -> void:
 	assert_false(Realm.notice(GameState.settlement).has("cell"), "nowhere to go: they do it alone")
 	Realm.recall(GameState)
 	Realm.send("orcs", GameState)
-	assert_eq(Realm.notice(GameState.settlement)["cell"], Vector2i(16, 12), "the pack's own place")
+	assert_eq(Realm.notice(GameState.settlement)["cell"], Battles.captains_cell("orcs"), "to the captain, not past him to the camp")
 
 
 func test_the_news_reads_on_two_lines() -> void:
 	for entry: Dictionary in Realm.camps():
 		var words: String = "%s: \"%s\"" % [Guard.one(entry["lead"])["name"], entry["report"]]
-		var cut := Plugin.in_two(words)
+		var cut := HudCards.in_two(words)
 		assert_eq(cut.replace("\n", " "), words)
 		assert_eq(cut.count("\n"), 1, words)
-	assert_eq(Plugin.in_two("Gone."), "Gone.")
+	assert_eq(HudCards.in_two("Gone."), "Gone.")

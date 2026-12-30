@@ -683,7 +683,7 @@
       ["herb_bed", 29, 5],
       ["post_lamp", 28, 6],
       ["post_lamp_2", 33, 6],
-      ["bucket", 28, 7, 3, 2],
+      ["bucket", 27, 6, 4, 2],
       ["counter_bench", 27, 9],
       ["stool", 28, 10, -2, 2],
       ["map_realm", 34, 6],
