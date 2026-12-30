@@ -7781,6 +7781,10 @@ msgid "Shops now open on their wares, with house deeds last and drawn as a parch
 msgstr "Les boutiques s'ouvrent désormais sur leurs marchandises, les titres de maison en dernier, avec une icône de parchemin"
 
 #: assets/data/changelog.json
+msgid "Sign for a building on the square and the board steps aside, so you see it rise"
+msgstr "Signez un chantier sur la place et le panneau s'efface : vous le voyez sortir de terre"
+
+#: assets/data/changelog.json
 msgid "Signposted"
 msgstr "Balisé"
 
@@ -9077,6 +9081,10 @@ msgid "The Way Out"
 msgstr "La sortie"
 
 #: assets/data/changelog.json
+msgid "The Way Round"
+msgstr "Le détour"
+
+#: assets/data/changelog.json
 msgid "The Whole Reach"
 msgstr "Toute la Marche"
 
@@ -9105,6 +9113,10 @@ msgid "The arrow at the screen's edge is a brass arrow in the game's own style: 
 msgstr "La flèche au bord de l'écran est une flèche de laiton dans le style du jeu : dorée pour l'histoire principale, crème pour le reste"
 
 #: assets/data/changelog.json
+msgid "The arrow leads round foes that are a match for you, wherever there is another way"
+msgstr "La flèche contourne les ennemis de votre taille, partout où il y a un autre chemin"
+
+#: assets/data/changelog.json
 msgid "The arrow toward your goal keeps clear of the line over the dock"
 msgstr "La flèche vers votre but ne passe plus sur la ligne au-dessus de la barre"
 
@@ -9119,6 +9131,10 @@ msgstr "La brûlure des cendres continue par-delà la limite d'une carte, et la 
 #: assets/data/changelog.json
 msgid "The balance sim now walks every legal path chain through the whole game, so no identity is a trap"
 msgstr "La simulation d'équilibrage parcourt désormais chaque enchaînement de voies valide sur tout le jeu, pour qu'aucune identité ne soit un piège"
+
+#: assets/data/changelog.json
+msgid "The bandits by Saltmere's cave road have moved their camp up the meadow"
+msgstr "Les bandits de la route de la grotte, à Saltmere, ont déplacé leur camp dans la prairie"
 
 #: assets/data/changelog.json
 msgid "The bar at the bottom is new: the portrait framed with its rank in gold, framed health and energy bars, the XP as a notched strip along its top, the skills in wooden slots with their keys on little tabs and a veil that draws back as they recharge; and Menu opens a real game menu, each screen with its icon, its name and its key"
@@ -10159,6 +10175,10 @@ msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
 #: assets/data/changelog.json
 msgid "The village's first mornings have their own ground: ash swept aside by everyone's feet, and the ruts of the carts that bring the timber."
 msgstr "Les premiers matins du village ont leur propre sol : la cendre balayée par les pas de tous, et les ornières des chariots qui apportent le bois."
+
+#: assets/data/changelog.json
+msgid "The village's projects board is read at a glance: what stands, what is next and what it brings"
+msgstr "Le panneau des chantiers se lit d'un coup d'œil : ce qui tient debout, ce qui vient et ce que ça apporte"
 
 #: assets/data/changelog.json
 msgid "The village's shops hang their signs on its page, a cave is drawn as a plan with its stairs and torches, and every page fills the frame"

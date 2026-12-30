@@ -7781,6 +7781,10 @@ msgid "Shops now open on their wares, with house deeds last and drawn as a parch
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Sign for a building on the square and the board steps aside, so you see it rise"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Signposted"
 msgstr ""
 
@@ -9077,6 +9081,10 @@ msgid "The Way Out"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Way Round"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Whole Reach"
 msgstr ""
 
@@ -9105,6 +9113,10 @@ msgid "The arrow at the screen's edge is a brass arrow in the game's own style: 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The arrow leads round foes that are a match for you, wherever there is another way"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The arrow toward your goal keeps clear of the line over the dock"
 msgstr ""
 
@@ -9118,6 +9130,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The balance sim now walks every legal path chain through the whole game, so no identity is a trap"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The bandits by Saltmere's cave road have moved their camp up the meadow"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10158,6 +10174,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The village's first mornings have their own ground: ash swept aside by everyone's feet, and the ruts of the carts that bring the timber."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The village's projects board is read at a glance: what stands, what is next and what it brings"
 msgstr ""
 
 #: assets/data/changelog.json

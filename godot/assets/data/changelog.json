@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.522.0",
+      "date": "2026-12-30",
+      "codename": "The Way Round",
+      "notes": [
+        "The arrow leads round foes that are a match for you, wherever there is another way",
+        "The bandits by Saltmere's cave road have moved their camp up the meadow",
+        "The village's projects board is read at a glance: what stands, what is next and what it brings",
+        "Sign for a building on the square and the board steps aside, so you see it rise"
+      ]
+    },
+    {
       "version": "0.521.0",
       "date": "2026-12-30",
       "codename": "Fireworks",
