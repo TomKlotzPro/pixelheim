@@ -14,7 +14,7 @@ LETTERS = {'fawn': {'12345': ('sand', 0), 'cbaA': ('cocoa', 0), 'fEe': ('cocoa',
 
 def dress(coat):
     k = {letter: C(ramp, first + n) for letters, (ramp, first) in LETTERS[coat].items() for n, letter in enumerate(letters)}
-    return dict(k, k=INK, O=C('amber', 3) if coat == 'black' else INK, n=INK, N=C('jet', 3), o=C('amber', 2 if coat == 'black' else 1), w=C('ivory', 4), r=C('petal', 1), R=C('wine', 1), s={'fawn': C('tan', 2), 'black': C('silver', 2), 'russet': C('sand', 4)}[coat])
+    return dict(k, k=INK, m=C('russet', 1) if coat == 'russet' else INK, O=C('amber', 3) if coat == 'black' else INK, n=INK, N=C('jet', 3), o=C('amber', 2 if coat == 'black' else 1), w=C('ivory', 4), r=C('wine', 3), R=C('wine', 1), s={'fawn': C('tan', 2), 'black': C('silver', 2), 'russet': C('sand', 4)}[coat])
 
 
 # ---------------------------------------------------------------- the heads: rows, and where the neck enters
@@ -45,141 +45,142 @@ eEf4444333f.
 ....3333....''', (4, 5),
               shut=[(4, 3, '4'), (8, 3, '3'), (3, 4, 'fkk'), (7, 4, 'kk')],
               meek=[(3, 3, '4k'), (3, 4, '44')],
-              snarl=[(3, 3, 'k4'), (4, 4, 'k'), (8, 3, '3k'), (8, 4, 'k'), (4, 7, '4wkwb')],
-              bite=[(3, 3, 'k4'), (4, 4, 'k'), (8, 3, '3k'), (8, 4, 'k'), (4, 7, '4wRwk'), (5, 8, 'bRrb'), (6, 9, 'bb')],
+              snarl=[(3, 3, 'k4'), (4, 4, 'O'), (8, 3, '3k'), (8, 4, 'O'), (4, 7, '4wkwb')],
+              bite=[(3, 3, 'k4'), (4, 4, 'O'), (8, 3, '3k'), (8, 4, 'O'), (4, 7, '4wRwk'), (5, 8, 'bRrb'), (6, 9, 'bb')],
               glad=[(4, 7, '4bRrk'), (5, 8, 'bbb')])
 YOUNG = faced('''
-.4...........
-.44..........
-.4e4...eee...
-.4ee444.EEe..
-.44444q33fEe.
-.4444qq333fE.
-.44kk4q3kk.f.
-.444o4q3o3...
-..4444qAAa...
-..4444AaaaNn.
-...444aaaann.
-....44bkkkk..
-.....4bbbb...''', '''
-.4...........
-.44..........
-.454...eee...
-.4555443eEe..
-.45544343EEe.
-.44444343.fE.
-.44444333.f..
-.3444433333..
-..334433332aN
-..23333322.a.
-...3223332...
-....33333....
-.....222.....''', (4, 8),
-              shut=[(3, 6, '44'), (8, 6, '33'), (3, 7, 'kk'), (8, 7, 'kk')],
-              meek=[(3, 6, '44'), (8, 6, '33')],
-              snarl=[(3, 6, 'k4'), (3, 7, 'ok'), (8, 6, '3k'), (8, 7, 'ko'), (6, 11, 'wkwkw'), (5, 12, '4bkkkb'), (6, 13, 'bbbb')],
-              bite=[(3, 6, 'k4'), (3, 7, 'ok'), (8, 6, '3k'), (8, 7, 'ko'), (5, 11, '4wRRRw'), (5, 12, '4bRrr'), (6, 13, 'bwrw'), (7, 14, 'bbb')],
-              glad=[(5, 12, 'bRrrk'), (6, 13, 'bbb')])
+.44...........
+.444..........
+.4ee4...eee...
+.4eee444EEEe..
+..44444q3ffEe.
+..4444qq33.fE.
+..44kk4q3kk.f.
+..444o4q3o3...
+..44444qAAaNN.
+...4444Aaaaann
+...4444aaaaan.
+....444bmmmmm.
+.....44bbbb...''', '''
+.44...........
+.454..........
+.4554...eee...
+.45554443EEe..
+..45544443fEe.
+..44444433.fE.
+..44444333..f.
+..3444433333..
+..33443333Naa.
+...2333332aNn.
+...3223332.a..
+....33333.....
+.....222......''', (5, 8),
+              shut=[(4, 6, '44'), (9, 6, '33'), (4, 7, 'kk'), (9, 7, 'kk')],
+              meek=[(4, 6, '44'), (9, 6, '33')],
+              snarl=[(4, 6, 'k4'), (4, 7, 'ok'), (9, 6, '3k'), (9, 7, 'ko'), (10, 10, 'kkk'), (7, 11, 'bkkwwk'), (6, 12, '4bkkwk '), (7, 13, 'bbbb')],
+              bite=[(4, 6, 'k4'), (4, 7, 'ok'), (9, 6, '3k'), (9, 7, 'ko'), (6, 11, '4wRRRw '), (6, 12, '4bRrr '), (7, 13, 'bwrw'), (8, 14, 'bbb')],
+              glad=[(7, 11, 'bbkkkk'), (6, 12, '4bRrrk '), (7, 13, 'bbbb')])
 BIG = faced('''
-...44444......
-.ee4444433ee..
-eeE4444q33eEE.
-eEE444qq333Ef.
-eEE4kk4q3kkEf.
-eEf44o4q3o3ff.
-.ff4444qAA3f..
-...4444AaaaNn.
-...4444aaaann.
-....444aaaaa..
-.....44bbkkkk.
-......4bbbbb..''', '''
-...455443.....
-.ee4555443ee..
-eeE45444343eE.
-eEE44444343eEf
-eEE44444333EEf
-eEf34444333Eff
-.ff3344333.ff.
-...2334333aaNn
-...3223322.aa.
-....332233....
-.....33333....
-......222.....''', (5, 7),
+...44444.......
+.ee4444433ee...
+eeE4444q33eEE..
+eEE444qq333Ef..
+eEE4kk4q3kkEf..
+eEf44o4q3o3f...
+.ff4444qAA3f...
+...44444AAAaNn.
+...4444Aaaaannn
+....444aaaaaan.
+.....44bbmmmmm.
+......4bbbbbb..''', '''
+...455443......
+.ee4555443ee...
+eeE45444343eE..
+eEE44444343eEf.
+eEE44444333EEf.
+eEf34444333Eff.
+.ff3344333.ff..
+...2334333aaaN.
+...3223322.aan.
+....332233.....
+.....33333.....
+......222......''', (5, 7),
             shut=[(4, 4, '44'), (9, 4, '33'), (4, 5, 'kk'), (9, 5, 'kk')],
             meek=[(4, 4, '44'), (9, 4, '33')],
-            snarl=[(4, 4, 'k4'), (4, 5, 'ok'), (9, 4, '3k'), (9, 5, 'ko'), (6, 10, '4wkwkwk'), (5, 11, '44bkkkkb'), (7, 12, 'bbbbb')],
-            bite=[(4, 4, 'k4'), (4, 5, 'ok'), (9, 4, '3k'), (9, 5, 'ko'), (6, 10, '4wRRRRw'), (5, 11, '44bRRrrr'), (6, 12, '4bwrrw'), (7, 13, 'bbbb')],
-            glad=[(6, 11, '4bRrrk'), (7, 12, 'bbbb')])
+            snarl=[(4, 4, 'k4'), (4, 5, 'ok'), (9, 4, '3k'), (9, 5, 'ko'), (10, 9, 'kkk'), (6, 10, '4bkkwwwk'), (6, 11, '4bkkkwkb'), (7, 12, 'bbbbbb')],
+            bite=[(4, 4, 'k4'), (4, 5, 'ok'), (9, 4, '3k'), (9, 5, 'ko'), (6, 10, '4bwRRRRw'), (6, 11, '4bRRrrr '), (6, 12, '4bbwrrw'), (8, 13, 'bbbb')],
+            glad=[(6, 11, '4bbRrrkb'), (7, 12, 'bbbbbb')])
 GUARD = faced('''
-....4444444.....
-.ee444444333.ee.
-.eE44444q3333eEf
-.fE4s44qq3333EEf
-..444s4qq33333f.
-..4kksk4q3kkk3..
-..444ok4q3ko33..
-..4444s4AAAA33..
-..44444sAaaaNnn.
-..4444baaaaannn.
-..4444bbaaabbbb.
-...444bbkkkkkkk.
-...3444bbbbbbbb.
-....333.bbbbb...''', '''
-....4555443.....
-.ee455544433.ee.
-.eE4554443433EeE
-.fE4444443433EEf
-..4444444343.ff.
-..344444433333..
-..334444333332aN
-..23344433332ann
-..32233333322aa.
-..3322222233.a..
-...333333332....
-....3333332.....
-.....22222......
-................''', (6, 8),
+....444444.......
+.ee44444433.ee...
+.eE444444333eEf..
+.fE4s444q333EEf..
+..444s44q3333f...
+..4kksk4q3kkk3...
+..444ok4q33ko3...
+..4444s44AAA33...
+..44444sAAAaaNNn.
+..44444Aaaaaannn.
+..4444baaaaaaaan.
+..4444bbaabbbbbb.
+...444bbbmmmmmm..
+...3444bbbbbbbb..
+....333.bbbbbb...''', '''
+....4555443......
+.ee455544433.ee..
+.eE4554443433EeE.
+.fE4444443433EEf.
+..4444444343.ff..
+..344444433333...
+..334444333333Na.
+..23344433332aNn.
+..32233333322aan.
+..3322222233.aa..
+...333333332.....
+....3333332......
+.....22222.......''', (6, 8),
               shut=[(3, 5, '444'), (10, 5, '333'), (3, 6, 'kkk'), (10, 6, 'kkk')],
               meek=[(3, 5, '444'), (10, 5, '333')],
-              snarl=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (10, 6, 'ko3'), (6, 11, 'bwkwkwkwk'), (6, 12, '4bkkkkkb'), (8, 13, 'bbbbb')],
-              bite=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (10, 6, 'ko3'), (6, 11, 'bwRRRRRRw'), (6, 12, 'bbRRrrrr'), (7, 13, 'bwRrrrw'), (8, 14, 'bbbbb')],
-              glad=[(6, 12, 'bbRrrrkb'), (7, 13, 'bbbbbb')])
+              snarl=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (11, 6, 'ko'), (11, 10, 'kkk'), (7, 11, 'bbkkwwwk'), (6, 12, 'bbkkkkwkb'), (7, 13, 'bbbbbbbb')],
+              bite=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (11, 6, 'ko'), (7, 11, 'bbwRRRRRw'), (6, 12, 'bbbRRrrrr'), (7, 13, 'bbwrrrw'), (8, 14, 'bbbbbb')],
+              glad=[(7, 12, 'bbRrrrkb'), (7, 13, 'bbbbbbbb')])
 ROYAL = faced('''
-.....4444444.....
-..ee444444433ee..
-.eeE44444q333eEE.
-eeEE4444qq333EEff
-eEEf4444qq3333Ef.
-eEEf4kkk4q3kkkEf.
-.Ef444ok4q3ko3f..
-.ff44444qAAA33...
-..444444AAaaaNnn.
-..44444baaaaannn.
-..44444bbaaabbbb.
-..44444bbaakkkkk.
-...3444bbbkbbbbb.
-....344cbbbbcbbb.
-.....33.ccc..cc..''', '''
-.....4555443.....
-..ee455554443ee..
-.eeE4555444433Ee.
-eeEE4454443433EEf
-eEEf4444443433EEf
-eEEf4444443333Eff
-.Ef34444443333fff
-.ff334444333.2aN.
-...233444333322nn
-...2233433332aaa.
-...322333322.aa..
-....33222233.....
-....33333333.....
-.....333333......
-......2222.......''', (6, 8),
+.....444444.......
+..ee44444433ee....
+.eeE444444333eEE..
+eeEE44444q333EEff.
+eEEf4444qq3333Ef..
+eEEf4kkk4q3kkkEf..
+.Ef444ok4q33ko3f..
+.ff444444AAA33....
+..4444444AAAaaNNn.
+..444444Aaaaaannn.
+..444444baaaaaaan.
+..44444bbaaabbbbbb
+..44444bbbmmmmmmb.
+...3444bbbbbbbbbb.
+....344cbbbbbcbb..
+.....33.ccc..cc...''', '''
+.....4555443......
+..ee455554443ee...
+.eeE4555444433Ee..
+eeEE4454443433EEf.
+eEEf4444443433EEf.
+eEEf4444443333Eff.
+.Ef34444443333fff.
+.ff3344443333aNN..
+...233444333aaNnn.
+...223343333aaan..
+...322333322.aa...
+....33222233......
+....33333333......
+.....333333.......
+......2222........''', (6, 8),
               shut=[(5, 5, '444'), (11, 5, '333'), (5, 6, 'kkk'), (11, 6, 'kkk')],
               meek=[(5, 5, '444'), (11, 5, '333')],
-              snarl=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (11, 6, 'ko3'), (7, 11, 'bawkwkwkw'), (7, 12, 'bbkkkkkkb')],
-              bite=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (11, 6, 'ko3'), (7, 11, 'bbwRRRRRw'), (7, 12, 'bbRRrrrrb'), (7, 13, 'cbRrrrrw '), (7, 14, 'cbbwrrwb '), (9, 15, 'bbbb')],
-              glad=[(8, 12, 'bRrrrrkb'), (7, 13, 'cbbRrrkbb'), (8, 14, 'cbbbbbb ')])
+              snarl=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (12, 6, 'ko'), (12, 10, 'kkk'), (8, 11, 'bbkkwwwkb'), (7, 12, 'bbkkkkwkkb')],
+              bite=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (12, 6, 'ko'), (8, 11, 'bbwRRRRRw'), (7, 12, 'bbbRRrrrrb'), (7, 13, 'bbbwrrrrw '), (7, 14, 'cbbbrrrb '), (9, 15, 'bbbbb')],
+              glad=[(8, 12, 'bbRrrrkb'), (7, 13, 'bbbbbbbbbb')])
 HEADS = (PUPPY, YOUNG, BIG, GUARD, ROYAL)
 
 
@@ -198,13 +199,13 @@ AGES = (
     Age(hip=(-4.6, 4.7), sho=(.2, 4.9), head=(1.4, 7), round=(2.7, 2.6, 2.9), neck=(2.2, 2), leg=(1.4, 1.2, 1.35), paw=1.1, reach=.62, deep=1, side=(1.6, 1), z=.45, spring=4, collar=lambda *a: string(*a), mantle=False,
         tail=((-6, 5.6, .9), (-7.4, 7, .9), (-7.8, 8.8, .6))),
     Age(hip=(-6.4, 11.2), sho=(1.6, 11), head=(4.6, 14.6), round=(2.7, 1.9, 2.9), neck=(2.3, 2), leg=(1.5, 1, .95), paw=1, reach=1.05, deep=2, side=(2, 1.6), z=.85, spring=5, collar=lambda *a: scarf(*a), mantle=False,
-        tail=((-8.6, 11.6, .9), (-11, 13.4, 1), (-12.4, 16.6, .9), (-12, 19, .6))),
+        tail=((-8.6, 12.4, 1), (-11.4, 13, 1.1), (-13.8, 15, 1), (-15, 17.6, .6))),
     Age(hip=(-7.6, 10.6), sho=(3, 10.6), head=(6.4, 14.6), round=(3.6, 3.2, 4.4), neck=(3.6, 3.1), leg=(1.9, 1.35, 1.2), paw=1.4, reach=1.15, deep=2, side=(2.2, 2), z=1., spring=3.4, collar=lambda *a: bell(*a), mantle=False,
         tail=((-10.2, 12.6, 1.3), (-12.8, 11.2, 1.5), (-15.2, 11, 1.3), (-17, 12.8, .8))),
-    Age(hip=(-9.4, 11.6), sho=(3.6, 12), head=(8.8, 14.4), round=(3.9, 3.8, 5.8), neck=(5, 4.5), leg=(2.4, 1.7, 1.45), paw=1.6, reach=1.25, deep=2, side=(2.6, 2), z=1.1, spring=2.4, collar=lambda *a: spikes(*a), mantle=False,
+    Age(hip=(-9.4, 11.6), sho=(3.6, 12), head=(8.8, 14.4), round=(3.9, 3.8, 5.8), neck=(5, 4.5), leg=(2.4, 1.7, 1.45), paw=1.6, reach=1.25, deep=2, side=(2.6, 2), z=1.1, spring=2.4, collar=lambda *a: studs(*a), mantle=False,
         tail=((-12.4, 13, 1.4), (-15, 11.4, 1.6), (-17.4, 9, 1.3))),
-    Age(hip=(-11.4, 13.4), sho=(3.8, 13), head=(8.6, 18.8), round=(4.8, 4.3, 5.9), neck=(5.2, 4.6), leg=(2.8, 1.95, 1.7), paw=1.9, reach=1.5, deep=2.4, side=(3, 2.2), z=1.25, spring=2, collar=lambda *a: gold(*a), mantle=True,
-        tail=((-15.6, 15.2, 1.7), (-19, 13.6, 1.9), (-21.6, 10, 1.6), (-23.4, 8.2, .9))),
+    Age(hip=(-11.6, 12.7), sho=(3.8, 12.4), head=(8.8, 17.6), round=(4.7, 4.2, 5.8), neck=(5.2, 4.6), leg=(2.8, 1.95, 1.7), paw=1.9, reach=1.5, deep=2.4, side=(3, 2.2), z=1.25, spring=2, collar=lambda *a: gold(*a), mantle=True,
+        tail=((-15.6, 14.6, 1.7), (-19, 13.2, 1.9), (-21.8, 9.8, 1.6), (-23.6, 8.2, .9))),
 )
 STRIDES = tuple(round(2.75 * k.reach, 2) for k in AGES)
 
@@ -248,7 +249,7 @@ def pose(k, age, act, i):
     if act == 'windup':
         return p.move(k, (-1 - i * .6, 1 - i * .4), (-1.4 - i, -2.6 - i * .4), (-1.6 - i, -5 - i * .6), (1.4, 5 + i), ((4, 0), (3, 0), (-1.4, 0), (1, 0)), 'snarl')
     if act == 'attack':
-        return p.move(k, *(((0, -1), (1, 2.6), (2, 2.4), (-2, 1), ((8.6, 7), (6, 5), (-6.4, 1), (-5, 0)), 'bite', 2, 3 * z),
+        return p.move(k, *(((0, -1), (1, 2.6), (2, 2.4), (-1, 5), ((8.6, 7), (6, 5), (-6.4, 1), (-5, 0)), 'bite', 2, 3 * z),
                            ((0, 1.4), (1.4, -1), (2.2, -2.4), (1, 5), ((5, 0), (3, 0), (-2.4, 0), (1.6, 2)), 'snarl', 3.4),
                            ((0, .2), (0, -.8), (.4, -1.2), (0, 2), ((2, 0), (1, 0), (-1, 0), (1, 0)), 'calm', 1.4))[i])
     if act == 'joy':
@@ -389,12 +390,13 @@ def bell(d, on, head):
         d.s.map(x - 1, y, ('gG', 'og'), {'g': C('amber', 3), 'G': C('amber', 4), 'o': C('amber', 2)}, 1)
 
 
-def spikes(d, on, head):
-    """Iron points on thick leather, against the wolves."""
-    s = d.s
-    ring(d, on, head, 3, 'oxblood', (3, 2, 1))
-    for y, x in around(d, on, head)[1::3]:
-        s.c.dot(x, y, C('silver', 4))
+def studs(d, on, head):
+    """Thick leather, iron studs in it: the wolves' teeth are what it is for."""
+    m = ring(d, on, head, 3, 'oxblood', (3, 2, 1))
+    for y, x in around(d, on, head)[1::4]:
+        for dx, dy, tone in ((0, 0, 4), (1, 0, 3), (0, 1, 2), (1, 1, 1)):
+            if m[min(y + dy, d.s.n - 1), min(x + dx, d.s.n - 1)]:
+                d.s.c.dot(x + dx, y + dy, C('silver', tone))
 
 
 def gold(d, on, head):
