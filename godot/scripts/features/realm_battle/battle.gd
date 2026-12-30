@@ -1,0 +1,529 @@
+class_name RealmBattle
+extends Node2D
+## areas: combat field story
+## The fight at one of the crown's great camps (Battles): the company before
+## it, waiting for the hero; on their word the camp's foes, awake, in two
+## waves, and the soldiers among them (Soldier); and once their chief is down
+## or nobody is left, the cheer, the crown's standard carried to the camp's
+## fire, the captain's report and the camp free (Realm.free_camp). It goes
+## with the map: lost or left, the company stands there whole next time.
+
+enum { WAITING, FIGHTING, CHEERING, OVER }
+
+## A hero further than this from the camp has left the fight.
+const LEFT_BEHIND := 26.0 * MapView.TILE
+## The camp hears them coming from so far, or after so long.
+const HEARD := 5.5 * MapView.TILE
+const HEARD_AFTER := 6.0
+## The second wave comes once so few of the first stand, or after so long.
+const FEW := 1
+const SECOND_AFTER := 30.0
+## How often who fights whom is looked at again, and how long a foe keeps to
+## the hero who struck it.
+const LOOKS_AGAIN := 0.35
+const KEEPS_TO_HERO := 3.0
+## The share of the foes that come for the hero by themselves, one at least and
+## only from so near, and how many go for one soldier.
+const HEROS := 0.3
+const IN_IT := 9.0 * MapView.TILE
+const ON_ONE := 2
+## The ways round a foe a soldier may stand, and how near two of them do.
+const WAYS := 10
+const APART := 18.0
+## A foe driven off runs so long, then is lost to sight.
+const RUNS_S := 1.5
+const FADES_S := 0.5
+const CHEERS_S := 2.2
+## The standard is seen planted before the card says whose the road is, and
+## the card gone before the captain speaks.
+const SEEN_S := 1.4
+const CARD_S := 3.4
+## Where the company stands once the camp is theirs, from its fire, and where
+## the standard is planted by it.
+const ROUND_THE_FIRE: Array[Vector2] = [Vector2(-34, 6), Vector2(34, 6), Vector2(-22, 26), Vector2(22, 26), Vector2(-50, 20), Vector2(50, 20)]
+const PLANTED := Vector2(-20, -8)
+## The standard from whoever carries it, and how long that takes at most.
+const ON_SHOULDER := Vector2(-4, -3)
+const CARRIED_BY := 16.0
+const STANDARD := "standard_crown"
+
+var world: World
+var entry := {}
+var numbers := {}
+var doing := WAITING
+var captain: Soldier
+var soldiers: Array[Soldier] = []
+var foes: Array[Enemy] = []
+var chief: Enemy
+var wave := 0
+## For the report: the foes that ran.
+var ran := 0
+## Whether a fight here was lost or left since the game began: the captain
+## asks otherwise then.
+static var tried := {}
+var _standard: Node2D
+var _bearer: Soldier
+var _camp := {}
+var _since := 0.0
+var _looks_in := 0.0
+## Whether the camp has seen them coming.
+var _met := false
+var _told := false
+
+
+## The company before `camp` on the world's map, waiting.
+static func at(on: World, camp: Dictionary) -> RealmBattle:
+	var battle := RealmBattle.new()
+	battle.world = on
+	battle.entry = camp
+	battle.numbers = Battles.of(camp["id"])
+	battle.y_sort_enabled = true
+	# With the place it goes, as what stands there does.
+	battle.add_to_group("decor")
+	on.actors.add_child(battle)
+	return battle
+
+
+func _ready() -> void:
+	for spawn: Dictionary in Bestiary.spawns_on(world.map.id):
+		if spawn["id"] == entry["spawn"]:
+			_camp = CampLife.of(world.map, world.view.camps, spawn, world.view.field)
+			if _camp.is_empty():
+				var home := MapView.center(Vector2i(spawn["x"], spawn["y"]))
+				_camp = {"home": home, "fire": home, "tent": home}
+	var stand := Battles.captains_cell(entry["id"])
+	captain = _post("captain", stand, "stands", numbers["facing"])
+	for each: Array in numbers["who"]:
+		# In his row they face the camp; behind it, one another.
+		var looks: String = numbers["facing"] if int(each[1]) == 0 else "right" if int(each[0]) < 0 else "left"
+		soldiers.append(_post(each[2], stand + Vector2i(int(each[0]), int(each[1])), each[3], looks))
+	_standard = Node2D.new()
+	_standard.position = captain.position + Vector2(-15, -3)
+	_standard.add_child(WorldArt.sprite("things", STANDARD))
+	add_child(_standard)
+
+
+func _post(kind: String, cell: Vector2i, how: String, looks: String) -> Soldier:
+	var one := Soldier.new()
+	one.world = world
+	one.battle = self
+	one.kind = kind
+	one.how = how
+	one.looks = looks
+	one.position = MapView.center(_open_by(cell))
+	add_child(one)
+	one.reset_physics_interpolation()
+	return one
+
+
+## `cell`, or the open one nearest it that nobody stands on.
+func _open_by(cell: Vector2i, taken := {}) -> Vector2i:
+	for one: Soldier in company():
+		taken[Packs.cell_of(one.position)] = true
+	for far in 6:
+		for y in range(-far, far + 1):
+			for x in range(-far, far + 1):
+				var spot := cell + Vector2i(x, y)
+				if maxi(absi(x), absi(y)) == far and not taken.has(spot) and world.map.is_walkable(spot) and not world.map.portals.has(spot):
+					return spot
+	return cell
+
+
+## The captain and the six.
+func company() -> Array[Soldier]:
+	var out: Array[Soldier] = soldiers.duplicate()
+	if captain != null:
+		out.append(captain)
+	return out
+
+
+func captains_name() -> String:
+	return String(Npcs.by_id("greyhold_fenwick", [])["hired"]["as"]["name"])
+
+
+# --- The word -----------------------------------------------------------------
+
+## The hero before the captain: his lines and the question, his report again
+## once it is over.
+func talk() -> void:
+	if doing == OVER and not _told:
+		_report()
+		return
+	captain.facing = Gait.dir_of(world.player.global_position - captain.global_position)
+	captain._play("idle")
+	world.player.face(captain.global_position - world.player.global_position)
+	var said := Battles.data()
+	var box := DialogueBox.new()
+	box.npc = {"id": "company", "name": captains_name(), "sprite": "captain", "lines": [entry["report"]] if doing == OVER else [said["again"]] if tried.has(entry["id"]) else numbers["ask"]}
+	if doing == WAITING:
+		box.choices = [said["yes"], said["no"]]
+		box.replies = ["", said["later"]]
+		box.on_choice = func(index: int) -> void:
+			if index == 0:
+				begin.call_deferred()
+	world.add_child(box)
+
+
+## The hero has said yes: everybody up, and the camp with them.
+func begin() -> void:
+	if doing != WAITING:
+		return
+	doing = FIGHTING
+	tried[entry["id"]] = true
+	_since = 0.0
+	Sound.play("boss_sighted")
+	captain.say(Battles.data()["charge"][0], true)
+	for one in company():
+		one.rise()
+	soldiers[1].say(Battles.data()["charge"][1])
+	soldiers[3].say(Battles.data()["charge"][2])
+	_first_wave()
+
+
+# --- The foes -----------------------------------------------------------------
+
+## The camp's own pack where each stood, awake and at the hero's level, and
+## some more of them.
+func _first_wave() -> void:
+	var kinds: Array = numbers["foes"][0]
+	var spots: Array[Vector2] = []
+	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if mob.spawn_id == entry["spawn"] and not mob.dying:
+			spots.append(mob.global_position)
+			mob.remove_from_group("mobs")
+			mob.queue_free()
+	# On the slain ledger while the fight lasts, or the hour brings them home.
+	GameState.spoils.clear_pack(entry["spawn"])
+	wave = 1
+	for i in kinds.size():
+		_call_out(kinds[i], spots[i] if i < spots.size() else _by(_camp["fire"], i), i, false)
+
+
+func _second_wave() -> void:
+	wave = 2
+	var kinds: Array = numbers["foes"][1]
+	world.messages.log_fight(numbers["leader"])
+	Sound.play("boss_sighted")
+	for i in kinds.size():
+		var foe := _call_out(kinds[i], _by(_camp["tent"] + Vector2(0, MapView.TILE), i), i, i == 0)
+		world.fx.appear(foe)
+		if i == 0:
+			chief = foe
+
+
+func _call_out(kind: String, at_spot: Vector2, breath: int, elite: bool) -> Enemy:
+	var cell := Packs.cell_of(at_spot)
+	var foe: Enemy = world.foes.spawn_enemy(kind, cell, world.map.region_at(cell), "", elite, true, Vector2i(-1, -1), Battles.lift(kind, GameState.hero.level))
+	foe.global_position = at_spot
+	foe.reset_physics_interpolation()
+	# Theirs is to fight, whoever the hero is, and where they are.
+	foe.woken = true
+	foe.at_bay = true
+	foes.append(foe)
+	if wave == 2:
+		_wake(foe, breath)
+	return foe
+
+
+## Up and at them, each a breath after the one before.
+func _wake(foe: Enemy, breath: int) -> void:
+	var id := foe.get_instance_id()
+	get_tree().create_timer(0.02 + 0.13 * breath, false).timeout.connect(func() -> void:
+		var up := instance_from_id(id) as Enemy
+		if up != null and not up.dying and up.state == EnemyState.IDLE:
+			up.notice())
+
+
+## Whether one of ours is near enough for the camp to be up.
+func _heard(left: Array[Enemy]) -> bool:
+	for foe in left:
+		if foe.global_position.distance_to(world.player.global_position) < HEARD:
+			return true
+		for one in company():
+			if foe.global_position.distance_to(one.global_position) < HEARD:
+				return true
+	return _since > HEARD_AFTER
+
+
+## The `i`th open place about `spot`, each a cell from the others.
+func _by(spot: Vector2, i: int) -> Vector2:
+	var taken := {}
+	for foe in standing():
+		taken[Packs.cell_of(foe.global_position)] = true
+	return MapView.center(_open_by(Packs.cell_of(spot) + [Vector2i.ZERO, Vector2i(-2, 1), Vector2i(2, 1), Vector2i(0, 2)][i % 4], taken))
+
+
+## Those still in the fight.
+func standing() -> Array[Enemy]:
+	var out: Array[Enemy] = []
+	for foe: Variant in foes:
+		if is_instance_valid(foe) and not foe.dying and not foe.faded and not foe.is_queued_for_deletion():
+			out.append(foe)
+	return out
+
+
+## One has had enough: a start back, and off (EnemyFlight), no blow finding it,
+## till it is lost to sight. It is out of the fight at once.
+func drive_off(foe: Enemy) -> void:
+	if foe.dying or foe.faded:
+		return
+	ran += 1
+	foe.quarry = null
+	foe.wounds.interrupt(false)
+	foe.attack.drop_tell()
+	foe.vanish()
+	foe.hunting = false
+	foe.drawing.hide_health()
+	if EnemyState.allowed(foe.state, EnemyState.FLEE):
+		foe.run_off()
+		foe.drawing.fright(GameState.settings.reduce_motion)
+		Sound.play("foe_fright")
+	var off := foe.create_tween()
+	off.tween_interval(RUNS_S)
+	off.tween_property(foe, "modulate:a", 0.0, FADES_S)
+	off.tween_callback(foe.queue_free)
+
+
+# --- The fight ----------------------------------------------------------------
+
+func _physics_process(delta: float) -> void:
+	_since += delta
+	match doing:
+		WAITING:
+			_greet()
+		FIGHTING:
+			_fight(delta)
+		CHEERING:
+			_carry()
+
+
+## The captain turns to a hero who comes up, and back to the camp.
+func _greet() -> void:
+	var to := world.player.global_position - captain.global_position
+	var way: String = Gait.dir_of(to) if to.length() < 4.0 * MapView.TILE else captain.looks
+	if way != captain.facing:
+		captain.facing = way
+		captain._play("idle")
+
+
+func _fight(delta: float) -> void:
+	if world.player.dead or world.player.global_position.distance_to(_camp["home"]) > LEFT_BEHIND:
+		return
+	_looks_in -= delta
+	if _looks_in > 0.0:
+		return
+	_looks_in = LOOKS_AGAIN
+	var left := standing()
+	if not _met and _heard(left):
+		_met = true
+		_since = 0.0
+		for i in left.size():
+			_wake(left[i], i)
+	if wave == 1 and (left.size() <= FEW or (_met and _since > SECOND_AFTER)):
+		_second_wave()
+		left = standing()
+	elif wave == 2 and (left.is_empty() or not is_instance_valid(chief) or chief.dying or chief.faded):
+		_won(left)
+		return
+	_pair_off(left)
+
+
+## Who goes for whom: the chief, those who shoot, those the hero has struck
+## and the nearest of the rest are the hero's, the others a soldier's.
+func _pair_off(left: Array[Enemy]) -> void:
+	var hero := world.player.global_position
+	left.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.global_position.distance_squared_to(hero) < b.global_position.distance_squared_to(hero))
+	var up := company().filter(func(one: Soldier) -> bool: return not one.done)
+	var on := {}
+	var heros := maxi(1, roundi(left.size() * HEROS))
+	for i in left.size():
+		var foe := left[i]
+		if foe.attack.tell_left >= 0.0 or foe.state == EnemyState.CAST:
+			continue
+		var best: Soldier = null
+		var his := foe == chief or not foe.attack.shot.is_empty() or i < heros or GameClock.played() - foe.attack.hero_struck < KEEPS_TO_HERO
+		if not his or foe.global_position.distance_to(hero) > IN_IT or not Packs.walks_straight(world.map, foe.global_position, hero):
+			for one: Soldier in up:
+				if int(on.get(one, 0)) < ON_ONE and (best == null or one.global_position.distance_squared_to(foe.global_position) < best.global_position.distance_squared_to(foe.global_position)):
+					best = one
+		foe.quarry = best
+		if best != null:
+			on[best] = int(on.get(best, 0)) + 1
+		if _met and foe.state == EnemyState.IDLE:
+			foe.notice()
+	# And each soldier the foe they are at, else the nearest with the fewest on it.
+	var at_it := {}
+	for one: Soldier in up:
+		var foe := instance_from_id(one._foe) as Enemy if one._foe != 0 else null
+		if foe != null and foe in left:
+			at_it[foe] = int(at_it.get(foe, 0)) + 1
+		else:
+			one._foe = 0
+	for one: Soldier in up:
+		if one._foe == 0:
+			var best: Enemy = null
+			var least := INF
+			for foe in left:
+				var far := one.global_position.distance_to(foe.global_position) + 40.0 * int(at_it.get(foe, 0)) + (30.0 if foe == chief else 0.0)
+				if far < least:
+					least = far
+					best = foe
+			if best != null:
+				one._foe = best.get_instance_id()
+				at_it[best] = int(at_it.get(best, 0)) + 1
+	_places(up)
+
+
+## The foe `one` is at, null for none.
+func foe_of(one: Soldier) -> Enemy:
+	if doing != FIGHTING or one._foe == 0:
+		return null
+	var foe := instance_from_id(one._foe) as Enemy
+	return foe if foe != null and not foe.dying and not foe.faded else null
+
+
+## Each beside their foe on a side of their own, over open ground, clear of the
+## hero.
+func _places(up: Array) -> void:
+	var taken: Array[Vector2] = [world.player.global_position]
+	for one: Soldier in up:
+		var foe := foe_of(one)
+		if foe == null:
+			continue
+		var middle := foe.global_position
+		var reach := one.reach_of(foe)
+		var from := middle.angle_to_point(one.global_position)
+		var least := INF
+		# Nobody shoots through a wall: with no clear line, half as far.
+		for i in WAYS * (2 if one.kind == "bow" else 1):
+			var off := Vector2.from_angle(from + TAU * i / WAYS) * (reach if i < WAYS else reach / 2.0)
+			var spot := middle + off
+			if (i >= WAYS and least < INF) or not Packs.walks_straight(world.map, middle, spot):
+				continue
+			# From its side, where a blow reads.
+			var costs := one.global_position.distance_to(spot) + 24.0 * absf(off.y) / reach
+			for other in taken:
+				if other.distance_to(spot) < APART:
+					costs += 90.0
+			if costs < least:
+				least = costs
+				one.beside = off
+		taken.append(middle + one.beside)
+
+
+## Where everybody else is, for `one` to keep off them.
+func crowd(one: Soldier) -> Array[Vector2]:
+	var out: Array[Vector2] = [world.player.global_position]
+	for other in company():
+		if other != one:
+			out.append(other.global_position)
+	return out
+
+
+# --- Over ---------------------------------------------------------------------
+
+func _won(left: Array[Enemy]) -> void:
+	doing = CHEERING
+	_since = 0.0
+	for foe in left:
+		drive_off(foe)
+	for one in company():
+		one.go_to(one.global_position)
+		one.cheer()
+	Sound.play("boss_down")
+	world.camera_rig.shake(3.0, 0.2)
+	var words: Array = Battles.data()["won"].duplicate()
+	for i in mini(soldiers.size(), 4):
+		get_tree().create_timer(0.15 + 0.32 * i, false).timeout.connect(soldiers[i].say.bind(words[i], i == 0))
+	get_tree().create_timer(CHEERS_S, false).timeout.connect(_to_the_fire)
+
+
+## The standard to the camp's fire, on the shoulder of whoever is nearest it,
+## and the others round.
+func _to_the_fire() -> void:
+	var fire: Vector2 = _camp["fire"]
+	var six := soldiers.duplicate()
+	six.sort_custom(func(a: Soldier, b: Soldier) -> bool: return a.global_position.distance_squared_to(_standard.global_position) < b.global_position.distance_squared_to(_standard.global_position))
+	var first: Soldier = six[0]
+	first.go_to(_standard.position - ON_SHOULDER, func() -> void:
+		_bearer = first
+		first.go_to(_open_spot(fire + PLANTED), _plant))
+	for i in range(1, six.size()):
+		(six[i] as Soldier).go_to(_open_spot(fire + ROUND_THE_FIRE[i - 1]))
+
+
+## `spot`, or the middle of the open cell nearest it.
+func _open_spot(spot: Vector2) -> Vector2:
+	return spot if Packs.walks_straight(world.map, spot, spot) else MapView.center(_open_by(Packs.cell_of(spot)))
+
+
+## The standard on its bearer's shoulder; and by the fire at last, whatever
+## kept them.
+func _carry() -> void:
+	if _bearer != null:
+		_standard.position = _bearer.position + ON_SHOULDER
+	if _since > CARRIED_BY:
+		_standard.position = _open_spot(_camp["fire"] + PLANTED) + ON_SHOULDER
+		_plant()
+
+
+## The camp is the crown's, with what it had put by.
+func _take() -> void:
+	GameState.pack.gold += int(numbers["gold"])
+	GameState.pack_changed()
+	Realm.free_camp(entry["id"], GameState)
+
+
+## Planted by the fire, once.
+func _plant() -> void:
+	if doing == OVER:
+		return
+	_bearer = null
+	doing = OVER
+	_standard.position = _standard.position.round()
+	world.fx.dust(_standard.position)
+	Sound.play("strike")
+	_take()
+	var won := Gains.none()
+	won["gold"] = int(numbers["gold"])
+	world.fx.burst_gains(won, _standard.position)
+	for one in soldiers:
+		one.cheer()
+	get_tree().create_timer(SEEN_S, false).timeout.connect(func() -> void:
+		world.hud.cards.title_card(entry["land"], Battles.data()["free"])
+		world.messages.make_way())
+	get_tree().create_timer(SEEN_S + CARD_S, false).timeout.connect(func() -> void:
+		var hero := world.player.global_position
+		captain.go_to(_open_spot(hero + hero.direction_to(captain.global_position) * 22.0), _report))
+
+
+## The captain's word on it.
+func _report() -> void:
+	if _told or world.player.dead:
+		return
+	if Screen.holds() > 0:
+		get_tree().create_timer(0.5, false).timeout.connect(_report)
+		return
+	_told = true
+	talk()
+
+
+## The place left, or the hero down: what was won is kept, what was not is for
+## another day, the camp's pack home again.
+func _exit_tree() -> void:
+	if doing == CHEERING:
+		_take()
+	elif doing == FIGHTING:
+		GameState.spoils.revive_pack(entry["spawn"])
+
+
+## Whether the captain has said it is over.
+func told() -> bool:
+	return _told
+
+
+## How it stands, for the report: "orcs waits; 7 there", "orcs fights; wave 2; ...".
+func says() -> String:
+	if doing == WAITING:
+		return "%s waits; %d there" % [entry["id"], company().size()]
+	return "%s %s; wave %d; foes %d; up %d; ran %d; sat %d" % [entry["id"], "fights" if doing == FIGHTING else "cheers" if doing == CHEERING else "won", wave, standing().size(), company().filter(func(one: Soldier) -> bool: return not one.done).size(), ran, company().reduce(func(all: int, one: Soldier) -> int: return all + one.falls, 0)]

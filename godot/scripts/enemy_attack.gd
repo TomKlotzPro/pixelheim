@@ -120,8 +120,11 @@ func bite(to_player: Vector2) -> void:
 	can_bite = false
 	Sound.play(Sound.voice_for(String(foe.fighter["id"]), "attack", "foe_bite"))
 	foe.play("attack" if foe.sprite.sprite_frames.has_animation("attack_" + foe.facing) else "sword")
-	# At the wagon the bite lands on it (the escort counts it).
+	# At the wagon the bite lands on it (the escort counts it); one of the
+	# crown's soldiers feels it as the companion does (RealmBattle).
 	if _at_quarry:
+		if foe.quarry is Companion:
+			Fought.hurt(foe.world, foe.quarry, foe.fighter, 1.0, foe.global_position)
 		foe.get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
 		return
 	var took := Fought.hurt(foe.world, bitten, foe.fighter, 1.0, foe.global_position, foe.fighter.get("inflicts"), not foe.called)
