@@ -1602,8 +1602,8 @@ def climb() -> None:
             wash(sky, AND(disc(336, 66, 58, 48), rag(61, 84, 24)), hx("a9cdca"), 0.4)
             wash(sky, AND(disc(340, 60, 44, 34), rag(64, 128, 26)), hx("8fbcbd"), 0.28)
         else:
-            wash(sky, AND(disc(338, 66, 82, 46), rag(61, 84, 24)), hx("a9cdca"), 0.4)
-            wash(sky, AND(disc(344, 58, 62, 32), rag(64, 128, 26)), hx("8fbcbd"), 0.28)
+            wash(sky, AND(disc(335, 66, 75, 45), rag(62, 84, 24)), hx("a9cdca"), 0.4)
+            wash(sky, AND(disc(340, 58, 58, 32), rag(64, 128, 26)), hx("8fbcbd"), 0.28)
         lay(sky, folder + "sky.png")
         for way in "abcd"[:ways]:
             img = twin(way) if ways == 2 else sheet()
@@ -2115,7 +2115,7 @@ def marks() -> dict:
     names = {"%d,%d" % (b, t): {"box": [x - 20, y + 13, 40, 13], "align": "center"} for b, branch in enumerate(SEATS) for t, (x, y) in enumerate(branch)}
     climbs = {}
     for ways, laid in CLIMBS.items():
-        said = {}
+        said, stands = {}, {}
         for key, (x, y) in laid["camps"].items():
             if ways == 2:
                 left = key[-1] == "a"
@@ -2126,7 +2126,12 @@ def marks() -> dict:
                 left = key[-1] in "cd"
                 gap = 29 if key == "3,d" else 16  # clear of the great tree
                 said[key] = {"box": [x - gap - 48, y - 10, 48, 19] if left else [x + 17, y - 10, 48, 19], "align": "right" if left else "left"}
-        climbs[ways] = {"camps": {key: list(at) for key, at in laid["camps"].items()}, "names": said, "start": list(laid["start"])}
+            # The courier, on the mountain's side of the flag, away from its name;
+            # a mage's thin tops have no room there: on the way, under it.
+            stands[key] = [x + 13 if left else x - 13, y + 9]
+            if ways == 4 and key[0] == "3":
+                stands[key] = [x + 9, y + 9] if key == "3,d" else [x, y + 17]
+        climbs[ways] = {"stands": stands, "camps": {key: list(at) for key, at in laid["camps"].items()}, "names": said, "start": list(laid["start"])}
     # Before one is walked the four are named at their feet, no camp above.
     climbs[4]["feet"] = {way: [CLIMBS[4]["camps"]["1," + way][0], 121] for way in "abcd"}
     return {

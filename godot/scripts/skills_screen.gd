@@ -668,8 +668,7 @@ func _climb(hero: HeroState) -> void:
 		else:
 			flies.modulate = DIM
 		if flag == "here":
-			# On the mountain's side of the flag, away from the camp's name.
-			stands = [_mark(cell)[0] + (13 if _climbs()["names"][_camp(cell)]["align"] == "right" else -13), _mark(cell)[1] + 9]
+			stands = _climbs()["stands"][_camp(cell)]
 			if _key_of("path") > 0:
 				_keycap(_mark(cell), _key_of("path"))
 	view.add_child(Book.stamp("courier", stands))
@@ -686,7 +685,7 @@ func _name_camp(cell: Vector2i, flag: String) -> void:
 		if cell.x == 0:
 			var foot: Array = feet["abcd"[-1 - cell.y]]
 			var chosen := _way(cell) == shown
-			_line(name, foot[0], foot[1], Book.fitting(name, 102.0, [18, 17, 16, 15], chosen), UiStyle.INK if bold or chosen else UiStyle.FADED, chosen)
+			_line(name, foot[0], foot[1], Book.fitting(name, 96.0, [18, 17, 16, 15], chosen), UiStyle.INK if bold or chosen else UiStyle.FADED, chosen)
 		return
 	var written: Dictionary = _climbs()["names"][_camp(cell)]
 	var room := Book.box(written["box"])
