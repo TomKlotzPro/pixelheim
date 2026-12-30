@@ -471,7 +471,8 @@
       "value": 480,
       "description": "Dragonscale over boiled hide. Crafted, never sold.",
       "armor": 12,
-      "slot": "body"
+      "slot": "body",
+      "set": "dragonscale"
     },
     "stamina_draught": {
       "name": "Stamina Draught",
@@ -634,6 +635,7 @@
       "description": "Dragon scale from the knee down. Crafted, never sold.",
       "armor": 5,
       "slot": "feet",
+      "set": "dragonscale",
       "tint": [0.07, 0.56, 0.27]
     },
     "bone_charm": {
@@ -1419,6 +1421,45 @@
       "grants": {"intelligence": 1},
       "tint": [0.72, 0.92, 1.0],
       "shape": "orb"
+    },
+    "dragonscale_helm": {
+      "name": "Dragonscale Helm",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 6,
+      "value": 560,
+      "description": "Scales somebody had outgrown. The horns are not his; he is quite clear about that. Crafted, never sold.",
+      "armor": 7,
+      "slot": "head",
+      "set": "dragonscale",
+      "grants": {"strength": 1}
+    },
+    "dragonscale_gauntlets": {
+      "name": "Dragonscale Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 4,
+      "value": 460,
+      "description": "Warm in the hand, even under snow. Crafted, never sold.",
+      "armor": 4,
+      "slot": "hands",
+      "set": "dragonscale",
+      "grants": {"dexterity": 1},
+      "tint": [0.28, 0.6, 0.38]
+    },
+    "dragonscale_shield": {
+      "name": "Dragonscale Shield",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 9,
+      "value": 620,
+      "description": "It was round already. Hilda only agreed with it. Crafted, never sold.",
+      "armor": 8,
+      "slot": "offhand",
+      "set": "dragonscale",
+      "grants": {"intelligence": 1},
+      "tint": [0.28, 0.6, 0.38],
+      "shape": "buckler"
     },
     "crownsguard_helm": {
       "name": "Crownsguard Helm",
@@ -2614,6 +2655,15 @@
       "region": "frost",
       "pieces": ["frost_hood", "frostweave_robe", "frost_mitts", "frost_boots", "frost_ward"],
       "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "chill"}}
+    },
+    "dragonscale": {
+      "name": "Dragonscale",
+      "region": "town",
+      "pieces": ["dragonscale_helm", "scaled_mail", "dragonscale_gauntlets", "scaled_greaves", "dragonscale_shield"],
+      "bonuses": {
+        "3": {"grants": {"strength": 1, "dexterity": 1, "intelligence": 1}},
+        "5": {"grants": {"strength": 2, "dexterity": 2, "intelligence": 2}, "armor": 5, "quirk": "fire_proof"}
+      }
     },
     "crownsguard": {
       "name": "The Crown's Own",

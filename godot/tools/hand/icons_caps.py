@@ -48,6 +48,15 @@ def edges(c, m, up=1, down=1):
     c.shade(low & ~lit, -down)
 
 
+def scaly(c, m, wide=4, tall=3):
+    """Overlapping scales over a form already shaded: a row lies half a scale along from the one it covers."""
+    y, x = np.mgrid[0:c.h, 0:c.w]
+    at, down = (x + wide // 2 * (y // tall % 2)) % wide, y % tall
+    c.shade(m & (at == 1) & (down < tall - 1), 1)
+    c.shade(m & ((at == 0) | ((down == tall - 1) & (at != wide // 2))), -1)
+    c.shade(m & (at == 0) & (down < tall - 1), -1)
+
+
 QUILL = dict(q=C('plaster', 2), w=C('plaster', 4), W=C('plaster', 5), v=C('plaster', 1))
 BRASS = dict(g=C('gilt', 2), G=C('gilt', 3), y=C('gilt', 4), n=C('gilt', 1))
 
@@ -209,6 +218,21 @@ SMALL = {
         55444433333322
         44433333333222
         .111111111111.'''),
+    # his own scales, laid the way he wore them; the horns lie back out of the wind
+    'dragonscale_helm': small(K('pine', A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), '''
+        A............D
+        AA..554443..BD
+        .AB.544314.BD.
+        .ABB414431BBD.
+        ..ABB4314BBD..
+        ...AB1443BD...
+        ..HHHHhhhhhj..
+        ..1443144314..
+        ..544kkkk432..
+        ..314kkkk341..
+        ...43kkkk43...
+        ...14....31...
+        ....4....2....'''),
     # the crown's: bright steel, and a plume that arrives a moment after it does
     'crownsguard_helm': small(K('silver', H=C('red', 4), h=C('red', 3), j=C('red', 2), J=C('red', 1), **BRASS), '''
         ..HHHHhh......
@@ -394,6 +418,21 @@ for name, make in {
         ...55444332
         ..554443332
         ..tTTTTTuuu''', palm=K('boulder')),
+    # scaled to the knuckles, and a claw to each finger
+    'dragonscale_gauntlets': gloves(K('pine', A=C('ivory', 4), B=C('ivory', 3), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), '''
+        .......AB..
+        ....AB.54.B
+        ....54.43.3
+        A...4414312
+        54..4443443
+        443.1441442
+        .4414314431
+        ..443144321
+        ...HHhhhhj.
+        ....144314.
+        ...44314432
+        ..441443143
+        ..143144314'''),
     # bright to the fingertips, gold at the wrist
     'crownsguard_gauntlets': gloves(K('silver', H=C('red', 3), h=C('red', 2), **BRASS), '''
         .......54..
@@ -797,6 +836,28 @@ def frost_hood(c):
         i..'''), dict(i=C('ice', 3), I=C('ice', 5)))
 
 
+def dragonscale_helm(c):
+    """His own scales, laid the way he wore them; two horns swept back out of the wind."""
+    dome = spans(c, 4, (12, 15), (10, 17), (9, 18), (8, 19), (8, 19), (7, 20), (7, 20), (7, 20), (7, 20), (7, 20))
+    ball(c, dome, 'pine', (10, 7), (12, 12), (.45, .85, 1.2), 4)
+    scaly(c, dome, 5, 4)
+    edges(c, dome)
+    hollow(c, 16, (10, 17), (10, 17), (10, 17), (10, 17), (10, 17), (10, 17), (10, 17), (10, 17))
+    side = spans(c, 16, *[(6, 10, 17, 21)] * 5, (7, 10, 17, 20), (7, 10, 17, 20), (8, 10, 17, 19), (9, 10, 17, 18))
+    ball(c, side, 'pine', (5, 14), (16, 16), (.5, .9), 4)
+    scaly(c, side, 5, 4)
+    edges(c, side)
+    c.map(5, 14, rows('''
+        .HHHHHHHHhhhhhhhj.
+        HHHHHHHhhhhhhhhhjj'''), dict(H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)))
+    for horn, tone in ((spans(c, 1, (1, 1), (1, 2), (1, 3), (2, 4), (2, 5), (3, 6), (3, 7), (4, 8), (5, 9), (6, 9), (7, 9)), 3),
+                       (spans(c, 1, (26, 26), (25, 26), (24, 26), (23, 25), (22, 25), (21, 24), (20, 24), (19, 23), (18, 22), (18, 21), (18, 20)), 2)):
+        c.fill(horn, 'ivory', tone)
+        edges(c, horn)
+    for a, b in (((4, 6), (5, 5)), ((5, 8), (7, 7)), ((6, 10), (8, 8)), ((22, 5), (24, 6)), ((20, 7), (22, 8)), ((19, 9), (21, 10))):  # their rings
+        c.line(*a, *b, C('ivory', 1))
+
+
 def crownsguard_helm(c):
     """Polished by somebody who takes it seriously; the plume does not."""
     plume = spans(c, 1, (9, 16), (6, 18), (4, 19), (3, 20), (2, 20), (1, 20), (1, 10, 13, 20), (1, 9, 14, 19), (1, 8, 15, 18), (1, 7), (1, 7), (1, 6), (1, 6), (1, 6), (2, 6), (2, 5), (3, 5))
@@ -1050,7 +1111,7 @@ def pair(key, hand, cuff, *over, dx=6, dy=-1, palm=None):
     return draw
 
 
-LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'crownsguard_helm', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
+LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'crownsguard_helm', 'dragonscale_helm', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
 LARGE.update({
     # a band of diamonds, and a thread somebody meant to tuck in
     'wool_gloves': pair(K('gloom', w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2), V=C('lilac', 1)), MITTEN, '''
@@ -1151,6 +1212,22 @@ LARGE.update({
         54444433333322
         11111111111111
         .4444333333222'''), palm=K('boulder')),
+    # scaled to the knuckles, and a claw to each finger
+    'dragonscale_gauntlets': pair(K('pine', A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), HAND, '''
+        ....HHHHhhhhjj..
+        ...544415444153.
+        ..4443144431443.
+        .11431114311143.
+        .441544415444153
+        4431444314443143
+        1111431114311143
+        HHHHHhhhhhhhjjjj''', (6, 8, '''
+        54441544415433
+        44431444314332
+        14311143111321
+        41544415444153
+        31444314443143
+        11143111431114'''), (11, -1, '.A. ABD'), (6, 0, '.A. ABD'), (15, 0, '.A AB'), (19, 2, 'A B'), (1, 4, '.A AB')),
     # bright to the fingertips, gold at the wrist, the crown on each back
     'crownsguard_gauntlets': pair(K('silver', H=C('red', 4), h=C('red', 3), j=C('red', 2), **BRASS), HAND, '''
         ....yyGGGGggnn..

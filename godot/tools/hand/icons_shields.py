@@ -39,6 +39,17 @@ def small_cinderscale(c):
     c.fill(m, 'ember', np.where((xx > 9) & (t > 2), t - 1, t))
 
 
+def small_dragonscale(c):
+    """Round, an orange rim like the mail's hem, and a tooth of his for a boss."""
+    m, inner = ellipse(16, 16, 7, 7.5, 6.7, 6.9), ellipse(16, 16, 7, 7.5, 5.4, 5.6)
+    c.fill(move(m, 1, 0), 'hair', 0)
+    c.fill(m, 'hair', 4 - lit(xx, yy, 7, 7.5, -4, 1, 6))
+    row = yy // 3
+    t = np.array([[1, 4, 4, 3], [1, 5, 4, 3], [3, 1, 4, 1]])[yy % 3, (xx + 2 * (row % 2)) % 4]
+    c.fill(inner, 'pine', np.where((xx > 8) & (t > 2), t - 1, t))
+    c.map(6, 6, ['ab', 'abd', '.bd'], key(ivory='.dba'))
+
+
 def small_reed(c):
     m, inner = ellipse(16, 16, 7, 7, 6.7, 6.7), ellipse(16, 16, 7, 7, 5.3, 5.3)
     c.fill(m, 'umber', 3 - lit(xx, yy, 7, 7, -3, 4))
@@ -90,6 +101,7 @@ SMALL = {
 .....521.....''', iron='012345', gilt='.NngGh'),
     'reed_buckler': small_reed,
     'cinderscale_shield': small_cinderscale,
+    'dragonscale_shield': small_dragonscale,
     'fountain_guard': small_fountain,
     'saltwood_buckler': by_hand('''
 .....55.33...
@@ -439,6 +451,20 @@ def cinderscale_shield(c):
     m = plate(13, 1, [12.5] * 13 + [11.5] * 3 + [10] * 3 + [8] * 2 + [6] * 2 + [4, 3, 2])
     scales(c, m, SCALE, [(1, 4, 0), (-2, 5, 5), (1, 4, 10), (4, 3, 15), (7, 2, 19), (10, 1, 21)], 6)
     c.map(16, 8, ['.fyyf.', '0foOf0', '0noon0', '0nnnn0', '.0nn0.'], key(ember='0', oak='.noO', flame='.fy'))
+
+
+def dragonscale_shield(c):
+    """Round when he shed it, near enough. A tooth of his holds the middle; he has others."""
+    m = ellipse(28, 28, 13, 13.5, 12.4, 12.9)
+    c.fill(move(m, 1, 0), 'hair', 0)
+    c.fill(m, 'hair', 3 - lit(XX, YY, 13, 13.5, -4, 9))
+    c.fill(m & ~move(m, 1, 1), 'hair', 4)
+    c.fill(m & ~move(m, -1, -1), 'hair', 1)
+    face = ellipse(28, 28, 13, 13.5, 9.8, 10.3)
+    c.fill(ellipse(28, 28, 13, 13.5, 10.6, 11.1), 'pine', 0)
+    scales(c, face, SCALE, [(0, 4, 0), (3, 4, 5), (0, 5, 10), (3, 4, 15), (0, 5, 20), (3, 4, 25)], 6, 'pine')
+    c.shade(face & (lit(XX, YY, 13, 13.5, 6) > 0), -1)
+    c.map(10, 10, ['.jjjj.', 'jaabbj', 'jabbdj', 'jbbddj', 'jbddej', '.jjjj.'], key(ivory='.edba', hair='..j'))
 
 
 KEEP = """

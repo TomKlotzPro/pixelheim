@@ -27,7 +27,7 @@ const ARMOR_SLOTS := ["body", "offhand", "head", "hands", "feet", "neck", "ring1
 ## them a share harder ("besidePower", beside).
 const NO_PASSIVES := {
 	"defense": 0, "carryBonus": 0, "critChance": 0.0, "killRefundMp": 0,
-	"goldBonus": 0.0, "lowHpBonus": 0.0, "stunResist": false, "poisonResist": false,
+	"goldBonus": 0.0, "lowHpBonus": 0.0, "stunResist": false, "poisonResist": false, "burnResist": false,
 	"attackInflict": null, "moveSpeed": 0.0, "dodgeCooldown": 0.0, "dodgeCrit": false,
 	"lifeSteal": 0.0, "skillPower": 0.0, "healBonus": 0.0,
 	"noStagger": false, "blocksFirstBlow": false, "wolvesStand": false,

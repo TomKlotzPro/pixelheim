@@ -270,6 +270,14 @@
     {"id": "craft_frost_ward", "itemId": "frost_ward", "needs": {"frost_lily": 3, "sea_glass": 2}, "job": {"id": "alchemy", "level": 3}},
     {"id": "craft_rime_staff", "itemId": "rime_staff", "needs": {"frost_lily": 3, "deep_root": 2}, "job": {"id": "alchemy", "level": 4}},
     {
+      "id": "craft_dragonscale_gauntlets",
+      "itemId": "dragonscale_gauntlets",
+      "needs": {"dragon_scale": 1, "wolf_pelt": 1},
+      "job": {"id": "smithing", "level": 7}
+    },
+    {"id": "craft_dragonscale_helm", "itemId": "dragonscale_helm", "needs": {"dragon_scale": 1, "old_steel": 2}, "job": {"id": "smithing", "level": 8}},
+    {"id": "craft_dragonscale_shield", "itemId": "dragonscale_shield", "needs": {"dragon_scale": 1, "old_steel": 3}, "job": {"id": "smithing", "level": 8}},
+    {
       "id": "craft_crownsguard_helm",
       "itemId": "crownsguard_helm",
       "needs": {"old_steel": 3, "pearl": 1},
@@ -352,6 +360,7 @@
       "chill": {"line": "Blows may freeze a foe for a moment", "passive": {"attackInflict": {"kind": "stun", "chance": 0.1, "turns": 1, "power": 0}}},
       "wolf_kin": {"line": "Wolves don't run from you", "passive": {"wolvesStand": true}},
       "beside": {"line": "Those beside you hit 10% harder", "passive": {"besidePower": 0.1}},
+      "fire_proof": {"line": "Fire never takes", "passive": {"burnResist": true}},
       "poison_proof": {"line": "Poison never takes", "passive": {"poisonResist": true}},
       "ember": {"line": "Blows may set a foe alight", "passive": {"attackInflict": {"kind": "burn", "chance": 0.2, "turns": 2, "power": 4}}},
       "mossblood": {"line": "4% of damage dealt heals you", "passive": {"lifeSteal": 0.04}},

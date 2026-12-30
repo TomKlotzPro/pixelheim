@@ -886,6 +886,82 @@ HELMS = {
             .ddddhhjdddddddd
             .abbbbhjbbbbbcc.
             ..ddddddddddd...'''.split())}),
+    'dragonscale_helm': (tones('pine', 3, A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), {
+        'front': (-6, -6, '''
+            A........................A
+            AA..........+a..........BD
+            .AA.......++aabb.......BB.
+            .AAB....++aabbabbb....BBD.
+            ..ABB..+aabcabbcabbb.BBD..
+            ..AABB+abcaabbabcabbBBDD..
+            ...ABBBcabbabcabbabBBDD...
+            ....DBBBbcabbabbcabBDD....
+            .....EDBabbabcabbabDE.....
+            ......HHHHHHHHHhhhhj......
+            ......jcbcbcbcbcbcbj......
+            ......cab.......babd......
+            ......dbb.......bacd......
+            .......cb.......bcd.......
+            ........c.......dd........'''.split()),
+        'side': (-13, -6, '''
+            A........................
+            AA...........++aa........
+            .AAA.......++aaabbb......
+            ..AABB...++aabcabbcbb....
+            ...AABBBBaaabbabbcabbb...
+            ....DABBBBBBabcabbabcbbc.
+            .....DDBBBBBBbabbcabbabbc
+            .......EDDDBBBcabbabcabbc
+            ..........EEDBHHHHHhhhhhj
+            ...........abbcbcbcbcbcbj
+            ...........cabbabb.......
+            ...........dcabcab.......
+            ............dcbbabb......
+            .............ddcbbbc.....
+            .................dcc.....'''.split()),
+        'back': (-6, -6, '''
+            A........................A
+            AA..........+a..........BD
+            .AA.......++aabb.......BB.
+            .AAB....++aabbabbb....BBD.
+            ..ABB..+aabcabbcabbb.BBD..
+            ..AABB+abcaabbabcabbBBDD..
+            ...ABBBcabbabcabbabBBDD...
+            ....DBBBbcabbabbcabBDD....
+            .....EDBHHHHHHhhhhjDE.....
+            ......abcabbcabbcabbd.....
+            ......dabbcabbcabbcbd.....
+            .......dcabbcabbcabd......
+            ........ddcddcddcdd.......'''.split()),
+        'quarter': (-9, -6, '''
+            A........................
+            AA...........++aa.....A..
+            .AAA.......++aaabbb...BD.
+            ..AABB...++aabcabbcb.BBD.
+            ...AABBB+aabbabbcabbbBD..
+            ....DABBBBBabcabbabcbbD..
+            .....DDBBBBBbabbcabbabbc.
+            .......EDDBBBcabbabcabbc.
+            .........EEDHHHHHHhhhhhj.
+            ..........bcbcbcbcbcbcbcj
+            ..........abbabb.....bbc.
+            ..........dcabbc.....bcd.
+            ...........dcabb.....cd..
+            ............ddcbb...bd...'''.split()),
+        'away': (-9, -6, '''
+            A........................
+            AA..........++aa......A..
+            .AAA......++aaabbb....BD.
+            ..AABB..++aabcabbcb..BBD.
+            ...AABBBaaabbabbcabbbBD..
+            ....DABBBBBabcabbabcbbD..
+            .....DDBBBBBbabbcabbabb..
+            .......EDDBBBcabbabcabbc.
+            .........EEDHHHHHHhhhhhj.
+            .........abcabbcabbcabbc.
+            .........dabbcabbcabbcbd.
+            ..........dcabbcabbcabd..
+            ...........ddcddcddcdd...'''.split())}),
     'wyrm_visor': (tones('pine', 3, R=C('pine', 5), r=C('pine', 4), A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), **SLIT), {
         'front': (-4, -4, '''
             AB....aaRrab......BD
@@ -1614,8 +1690,9 @@ def helm(name):
         x, y = p['chin'][0] - 5 + dx, p['chin'][1] - 9 + dy
         if name in ('starweave_hat', 'crownsguard_helm') and (y < 2 or (p['action'] == 'death' and p['frame'] > 1)):  # soft, it gives: its cell ends there
             rows, y = rows[:1] + rows[4:] if name == 'crownsguard_helm' else rows[:4] + rows[7:], y + 3
-            if p['lie'] and name == 'crownsguard_helm':
-                rows = ['..' + r[2:] for r in rows]
+        if p['lie']:  # so do a plume's end and a horn's tip
+            lost = {'crownsguard_helm': 2, 'dragonscale_helm': 5}.get(name, 0)
+            rows = ['.' * lost + r[lost:] for r in rows]
         k = dict(key, e=key['k']) if p['shut'] and 'e' in key else key
 
         def over(c, *_):

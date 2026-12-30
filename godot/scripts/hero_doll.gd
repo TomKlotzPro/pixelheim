@@ -34,6 +34,7 @@ const HEADS := {
 	"frost_hood": "Mage-Frost",
 	"starweave_hat": "Mage-Star",
 	"crownsguard_helm": "Guard-Crown",
+	"dragonscale_helm": "Warrior-Dragon",
 	"brakemans_cap": "Archer-Brakeman",
 	"rolfs_nightcap": "Archer-Purple",
 	"airy_hat": "Archer-Airy",

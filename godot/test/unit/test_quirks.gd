@@ -4,7 +4,7 @@ extends GutTest
 ## each named monster's drop carries its own, and the card says it in a line.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-const SET_QUIRKS := {"oilskin": "quick_roll", "blackiron": "steadfast", "warden": "first_block", "frostweave": "chill", "starweave": "runed", "crownsguard": "beside"}
+const SET_QUIRKS := {"oilskin": "quick_roll", "blackiron": "steadfast", "warden": "first_block", "frostweave": "chill", "starweave": "runed", "crownsguard": "beside", "dragonscale": "fire_proof"}
 
 var state: Node
 
@@ -83,6 +83,15 @@ func test_whoever_fights_beside_the_crowns_own_hits_a_tenth_harder() -> void:
 		_wear(item_id)
 	assert_eq(before, 100)
 	assert_eq(HeroRules.beside(100.0, 0, state.hero, state.pack, middling), 110)
+
+
+func test_fire_never_takes_on_the_dragons_own_scales() -> void:
+	var fire := {"kind": "burn", "chance": 1.0, "turns": 2, "power": 3}
+	var surely := func() -> float: return 0.0
+	assert_true(Ailments.new().inflict(fire, surely, HeroRules.passives(state.hero, state.pack)))
+	for item_id: String in Catalog.armour_set("dragonscale")["pieces"]:
+		_wear(item_id)
+	assert_false(Ailments.new().inflict(fire, surely, HeroRules.passives(state.hero, state.pack)))
 
 
 func test_an_epic_rolls_one_quirk_from_the_list() -> void:

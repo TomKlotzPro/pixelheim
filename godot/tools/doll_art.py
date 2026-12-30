@@ -430,7 +430,8 @@ def head_guard(p, shell, plume, gem=None):
     f = face(p)
     shaded(p, {q for q in f if q[1] < 34})
     eyes(p, "e4cdb8")
-    crest(p, plume)
+    if plume:
+        crest(p, plume)
     for i in (2, 1, 0):  # the nape's lames, one under the other
         m = cel(p, poly((98 - i, 29 + i * 4.4), (108, 29 + i * 4.4), (108, 35.4 + i * 4.4), (103, 36.4 + i * 4.4), (95 - i, 35.4 + i * 4.4)), shell[1:] + shell[3:], turn=1)
         p.put({q for q in m if (q[0], q[1] + 2) not in m}, shell[1])
@@ -608,6 +609,18 @@ def head_plumed(p, shell, plume):
     ridge = brush([(114, 12), (117, 20), (116.6, 28)], 2, 2.6, 2.6)
     p.put(ridge, BRASS[1], set(p.px))
     p.put({q for q in ridge if (q[0] - 1, q[1]) not in ridge}, BRASS[0])
+
+
+def head_swept(p, shell, band, bone):
+    """Open like the guard's, every piece of it a scale of his; two horns laid back out of the wind."""
+    horn(p, [(119, 16), (112, 10), (101, 5.6), (89, 6)], (6, 5, 1.4), bone)
+    head_guard(p, shell, None)
+    dome = fill([(98.6, 30), (98, 22), (102.6, 14.6), (110, 11), (118, 12), (124.6, 17), (127, 24), (127, 29), (113, 32)])
+    p.put(scales(dome, 61), shell[3])
+    p.put(shift(scales(dome, 61), 0, -1) & {q for q in dome if q[0] > 111}, shell[0])
+    b = cel(p, brush([(97.6, 30), (111, 31.6), (128.6, 28.6)], 4, 4.6, 4), band, turn=1)
+    p.put([(104, 30), (122, 29)], band[3], b)
+    horn(p, [(111, 25), (98, 24), (84, 18), (72, 7)], (10, 7.4, 1.4), bone)
 
 
 def head_star(p, tones):
@@ -1737,6 +1750,7 @@ HEADS = {
     "Guard-Warden": (head_guard, STEEL, TEAL, ramp("d8fff6 62c8c4 34888e 1f5a66")),
     "Mage-Frost": (head_fur, FROST, ICE),
     "Mage-Star": (head_star, STARRY),
+    "Warrior-Dragon": (head_swept, JADE, COPPER, ramp("fff0c4 dcb878 a47c58 684a48")),
     "Guard-Crown": (head_plumed, BRIGHT, ramp("f8906a cc3c3c 922a3a 561b32")),
     "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
