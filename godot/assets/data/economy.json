@@ -204,6 +204,16 @@
       "stock": {"bread": 1, "apple": 1, "cheese_wheel": 1, "hunters_stew": 1, "honey_loaf": 1},
       "ageStock": {}
     },
+    "night_oven": {
+      "id": "night_oven",
+      "keeper": "Perrine's Oven",
+      "sprite": "perrine",
+      "greeting": "Seven and six, thirteen, carry the one... one short. (She's asleep on her feet. Her hands go on wrapping.)",
+      "sells": ["food"],
+      "buyRates": {},
+      "stock": {"warm_roll": 1, "cheese_twist": 1, "apple_turnover": 1, "night_pie": 1},
+      "ageStock": {}
+    },
     "market_curios": {
       "id": "market_curios",
       "keeper": "Ferrol's Curios",

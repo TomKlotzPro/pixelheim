@@ -806,8 +806,123 @@ bbbb.bbbss
 ...s...s..'''.split(), key(oak='.b...s'))
 
 
+# ------------------------------------------------------------------ out of Perrine's oven, still warm
+
+WARM_ROLL = rows('''
+....333333....
+..3344444433..
+.334455444433.
+33445544w44332
+3344444ww44332
+344444ww444332
+34w444w4443322
+3ww44444433322
+3w444444333222
+.3344433333222
+..2222222222..
+....222222....''', crown='.12345', ivory='....w')
+
+APPLE_TURNOVER = rows('''
+.....3333.....
+...33444433...
+..3445554433..
+.344554444433.
+.34455rr44433.
+3444554rr44332
+3445r444rr4332
+3444rr444r4322
+34444rr4443322
+23232323232323
+2.2.2.2.2.2.2.''', crown='.12345', ember='..r')
+
+NIGHT_PIE = rows('''
+....333333....
+..3344444433..
+.33445rr44433.
+3344srr4444332
+344srr44444332
+344srrr4r44322
+3344srrrr43322
+.3334444433322
+S2323232323232
+.SSbbbbbbbbB..
+.SSbbbbbbbbB..
+..SBBBBBBBB...''', crown='.12345', ember='sr', slate='.BbS')
+
+
+def lit_dome(c, m, cx, cy, rx, ry, ramp='crown'):
+    """Baked: palest where the light finds it, darkest where it met the stone."""
+    yy, xx = across(c)
+    q = np.hypot((xx - cx) / rx + .4, (yy - cy) / ry + .46)
+    c.fill(m, ramp, np.select([q < .42, q < .86, q < 1.24], [5, 4, 3], 2))
+    c.fill(m & ~move(m, 0, -2), ramp, 1)
+
+
+def warm_roll(c):
+    """In a corner of her apron: it is too hot to hold, and nobody has ever waited."""
+    yy, xx = across(c)
+    cloth = poly(28, 28, [(2, 18), (13, 26), (26, 19), (20, 13), (7, 13)])
+    c.fill(cloth, 'ivory', np.where(xx + yy < 32, 4, 3)); c.fill(cloth & ((xx - yy) % 7 == 0), 'blue', 3); c.fill(cloth & ~move(cloth, 0, -1), 'ivory', 2)
+    m = ellipse(28, 28, 13.5, 13, 10.6, 8.6)
+    lit_dome(c, m, 13.5, 13, 10.6, 8.6)
+    for x in (9, 14, 19):
+        c.map(x - 3, 8 + (x == 14), ['...ww', '..wwo', '.wwo.', 'wwo..', '.o...'], key(crown='..o', ivory='....w'))
+
+
+def twisted(c, turns, x0, y0, step, r):
+    """Dough wound on itself: each turn lies over the one before."""
+    yy, xx = across(c)
+    for k in range(turns):
+        x, y = x0 + k * step, y0 - k * step
+        turn = ellipse(c.h, c.w, x, y, r, r * .78)
+        c.fill(turn & ~c.a, 'crown', 1); c.fill(turn, 'crown', 3)
+        c.fill(turn & (xx - x + yy - y > r * .5), 'crown', 2)
+        c.fill(turn & ~move(turn, 1, 0) | turn & ~move(turn, -1, 0) & (yy > y), 'crown', 1)
+        c.fill(turn & (np.hypot(xx - x + r * .3, yy - y + r * .34) < r * .5), 'crown', 5)
+        c.dot(int(x + r * .4), int(y + r * .2), C('gold', 4))
+
+
+def CHEESE_TWIST(c):
+    twisted(c, 5, 4, 11.6, 1.95, 2.9)
+
+
+def cheese_twist(c):
+    """She ties them asleep, and no two alike. This one is nearly a knot."""
+    twisted(c, 6, 6.4, 21.4, 3, 5.3)
+
+
+def apple_turnover(c):
+    """Folded over once, pinched shut with a fork, and the apple has found the way out."""
+    yy, xx = across(c)
+    m = ellipse(28, 28, 13.5, 20, 12.6, 14.6) & (yy <= 20)
+    lit_dome(c, m, 13.5, 14, 12.6, 9)
+    for x in range(1, 27):                                    # the fork's marks along its edge
+        if m[19, x] or m[20, x]:
+            c.rect(x, 19, x, 21 + (x % 3 == 0), C('crown', 4 if x % 3 else 2))
+    for x, y in ((8, 12), (13, 10), (18, 12)):
+        c.map(x - 1, y - 2, ['..a.', '.aab', '.ab.', 'aab.', 'ab..'], key(ember='.ba'))
+    c.map(20, 18, ['.gg.', 'gGgg', '.ggo', '..o.'], key(gold='..og.G'))
+
+
+def night_pie(c):
+    """The lid has a moon cut in it, to let the steam out and to say who made it."""
+    yy, xx = across(c)
+    dish = (((xx - 13.5) / 11.6) ** 2 + ((yy - 14) / 11) ** 2 <= 1) & (yy >= 14) & (yy < 25)
+    c.fill(dish, 'slate', np.select([xx < 6, xx < 18], [4, 3], 2)); c.fill(dish & (yy > 22), 'slate', 1)
+    crust = ellipse(28, 28, 13.5, 12.6, 12.6, 8)
+    c.fill(move(crust, 0, 1) & (yy > 13), 'crown', 1)
+    turn = np.arctan2((yy - 12.6) / 8, (xx - 13.5) / 12.6)
+    c.fill(crust, 'crown', np.where(np.floor(turn * 10 / np.pi) % 2 == 0, 3, 2))
+    lid = ellipse(28, 28, 13.5, 11.8, 10.4, 6)
+    lit_dome(c, lid, 13.5, 11.8, 10.4, 6); c.fill(lid & ~move(lid, 0, -1), 'crown', 2)
+    moon = ellipse(28, 28, 13, 11.8, 4.6, 4) & ~ellipse(28, 28, 15.4, 10.6, 4, 3.4)
+    c.fill(moon, 'ember', 1); c.fill(moon & move(moon, 0, 1), 'ember', 2)
+    c.map(19, 13, ['rr', '.r'], key(ember='..r'))
+
+
 SMALL = {'apple': APPLE, 'bread': BREAD, 'branns_lunch': BRANNS_LUNCH, 'honey_loaf': HONEY_LOAF, 'cheese_wheel': CHEESE_WHEEL,
          'fresh_fish': fresh_fish, 'icefin': icefin, 'bridge_trout': bridge_trout, 'smug_pike': smug_pike, 'moss_eel': MOSS_EEL, 'sunfin': sunfin,
          'dried_meat': DRIED_MEAT, 'hunters_stew': HUNTERS_STEW, 'lamplighters_supper': lamplighters_supper, 'fountain_roast': FOUNTAIN_ROAST, 'city_banquet': CITY_BANQUET,
-         'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': LAST_BISCUIT, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM}
+         'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': LAST_BISCUIT, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM,
+         'warm_roll': WARM_ROLL, 'cheese_twist': CHEESE_TWIST, 'apple_turnover': APPLE_TURNOVER, 'night_pie': NIGHT_PIE}
 LARGE = {name: globals()[name] for name in SMALL}

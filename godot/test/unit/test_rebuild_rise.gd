@@ -121,7 +121,7 @@ func test_a_project_says_what_it_brings() -> void:
 
 func test_an_age_names_who_moved_in_with_it() -> void:
 	assert_has(Npcs.newcomers(2), "Mira the Weaver")
-	assert_eq(Npcs.newcomers(3), ["Old Tomas"] as Array[String])
+	assert_has(Npcs.newcomers(3), "Old Tomas")
 	for tier in range(1, Town.MAX_TIER + 1):
 		var now := Npcs.on_map("town", tier, []).map(func(npc: Dictionary) -> String: return npc["name"])
 		var then := Npcs.on_map("town", tier - 1, []).map(func(npc: Dictionary) -> String: return npc["name"])

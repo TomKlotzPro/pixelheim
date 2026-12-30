@@ -503,7 +503,9 @@ def person(who):
 if __name__ == '__main__':
     from folk_guard import GUARD
     from folk_looks import WHO
+    from folk_quarter import QUARTER
     WHO.update(GUARD)
+    WHO.update(QUARTER)
     named = [n for n in sys.argv[1:] if n in WHO] or list(WHO)
     for name in named:
         cels = person(WHO[name])

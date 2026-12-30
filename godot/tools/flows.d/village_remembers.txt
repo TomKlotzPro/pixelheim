@@ -36,10 +36,10 @@ chimney-evening | --map town --at 55,20 --seen bells_collar,ending_home --hour 1
 # in sight: beside the hero as night falls Bram has his own lines still, and
 # in the inn he and Loras come in by the door and walk to their places. A
 # letter for him finds him at the bar.
-evening-town | --map town --at 40,26 --town-tier 4 --settlers iva,wren,loras --delivered letter_aske --hunted rimefang --hour 21:00 | map=town remembers=villager_ana@33,27 settler_mira@38,23 settler_tomas@39,5 frost_aske@46,20 | town story night
-evening-inn | --map town_inn --at 10,5 --town-tier 3 --settlers loras --hour 21:00 --keys w,e --lang en | map=town_inn open=dialogue_box said=Somebody has to lean on the bar\..* remembers=villager_bram@10,4 settler_loras@18,5 | town story night rooms
+evening-town | --map town --at 40,26 --town-tier 4 --settlers iva,wren,loras --delivered letter_aske --hunted rimefang --hour 21:00 | map=town remembers=villager_ana@33,27 settler_mira@38,23 settler_tomas@39,5 gudrun@105,23 osmund@71,25 prudence@90,30 frost_aske@46,20 | town story night
+evening-inn | --map town_inn --at 10,5 --town-tier 3 --settlers loras --hour 21:00 --keys w,e --lang en | map=town_inn open=dialogue_box said=Somebody has to lean on the bar\..* remembers=villager_bram@10,4 auberon@12,4 settler_loras@18,5 | town story night rooms
 evening-falls | --map town --at 36,29 --town-tier 3 nightfall --keys w,e --lang en | map=town open=dialogue_box said=(?!Somebody has to lean on the bar).+ remembers=(?!.*bram).* | town story night
-evening-comes-in | --map town_inn --at 10,6 --town-tier 3 --settlers loras nightfall --wait 9 | map=town_inn open=none remembers=villager_bram@10,4 settler_loras@18,5 | town story night rooms
+evening-comes-in | --map town_inn --at 10,6 --town-tier 3 --settlers loras nightfall --wait 9 | map=town_inn open=none remembers=villager_bram@10,4 auberon@12,4 settler_loras@18,5 | town story night rooms
 evening-post | --map town_inn --town-tier 3 --hour 21:00 --post club_ola_reply --keys e,e | map=town_inn post=.*bag:0,sent:2 stamps=town open=none | town story night quest
 evening-inn-day | --map town_inn --at 10,5 --town-tier 3 --settlers loras --keys w,e | map=town_inn open=none | town story rooms
 evening-tomas-fr | --map town --at 39,6 --town-tier 3 --hour 21:00 --keys w,e large overflow --lang fr | open=dialogue_box said=Cette lampe-là, c'est ma préférée.* overflow=0 | town story night lang

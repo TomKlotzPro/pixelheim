@@ -167,6 +167,8 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 	# The map's lamps and what hangs among the hamlet's pieces (PIX-524).
 	var hung: Array = view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lamp", false))
 	assert_eq(view.lamps.size(), view.outdoor_props["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").size() + hung.size(), "every lamp a lamp")
+	# On a wall, that is: a yard over the river has its street lamp on a post.
+	hung = hung.filter(func(piece: Dictionary) -> bool: return piece.get("wall", false))
 	var looks := {}
 	for lamp: Dictionary in view.lamps:
 		for look: String in LampArt.LOOKS:

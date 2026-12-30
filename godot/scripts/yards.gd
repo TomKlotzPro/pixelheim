@@ -73,6 +73,15 @@ const STEAD := Vector2i(76, 36)
 const PETS := Vector2i(22, 32)
 ## The castle on its hill, past the east gate: a ruin until the hero signs for it.
 const CASTLE := Vector2i(131, 17)
+## The eight past the east gate (town.json's `east_bank` houses), four from the
+## Town and four from the City.
+const GUILDHALL := Vector2i(89, 18)
+const PLAYHOUSE := Vector2i(103, 18)
+const BAKERY := Vector2i(88, 29)
+const TALL_RED := Vector2i(102, 29)
+const COUNTING := Vector2i(89, 9)
+const BATHS := Vector2i(103, 9)
+const TALL_BLUE := Vector2i(88, 38)
 
 ## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
 ## things, `grows` one of what grows), with the age it comes at. Each door
@@ -146,6 +155,19 @@ const PIECES := [
 	# Tied to the hall's balcony, over the lanes either side of it.
 	{"art": "garland_oak", "hung": Vector2i(508, 326), "cell": Vector2i(29, 25), "age": 4},
 	{"art": "garland_lamp", "hung": Vector2i(676, 277), "cell": Vector2i(51, 21), "age": 4},
+	# Over the river, what its people keep by the door (tools/hand/neighbours.py),
+	# in the gaps between the houses and off the avenue; the street's lamps are
+	# Tilly's (features/lamplighter).
+	{"art": "neighbour_planks", "cell": Vector2i(84, 12), "shift": Vector2i(2, 0), "by": GUILDHALL, "age": 3, "until": 3},
+	{"lamp": true, "cell": Vector2i(94, 12), "by": GUILDHALL, "age": 3},
+	{"art": "neighbour_bills", "cell": Vector2i(108, 19), "shift": Vector2i(-10, 0), "by": PLAYHOUSE, "age": 3},
+	{"art": "neighbour_cloud", "cell": Vector2i(107, 25), "shift": Vector2i(-5, 0), "by": PLAYHOUSE, "age": 3},
+	{"art": "neighbour_flour", "cell": Vector2i(84, 30), "shift": Vector2i(-6, 0), "by": BAKERY, "age": 3},
+	{"lamp": true, "cell": Vector2i(98, 32), "by": TALL_RED, "age": 3},
+	{"art": "neighbour_strongbox", "cell": Vector2i(84, 12), "by": COUNTING, "age": 4},
+	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
+	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
+	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
 ]
 ## What a festival sets out on the square, but on a market day, when the
 ## visitors' stalls have the room: the table everybody brought something to,

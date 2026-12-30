@@ -15,6 +15,7 @@ func test_town_folk_follow_the_town_tier() -> void:
 		[
 			"elder", "shrine_keeper", "villager_ana", "villager_bram", "settler_mira", "settler_tomas",
 			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell", "hortense",
+			"perrine", "auberon", "gudrun", "tilly", "osmund", "prudence",
 			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick", "recruit_spear", "recruit_shield", "recruit_bow",
 		]
 	)
@@ -223,6 +224,8 @@ func test_brin_answers_the_lighthouse() -> void:
 ## PIX-443: a beat names something the game has, and a line stays short.
 func test_every_beat_is_real_and_every_line_short() -> void:
 	var count := 0
+	# What somebody says once and others take up (the coin under the stage).
+	var told: Array = Npcs.townsfolk().reduce(func(all: Array, npc: Dictionary) -> Array: return all + npc.get("once", []).map(func(entry: Dictionary) -> String: return Npcs.said_id(entry["id"])), [])
 	for npc: Dictionary in Npcs.townsfolk():
 		for entry: Dictionary in npc.get("linesWhen", []):
 			count += 1
@@ -238,7 +241,9 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]) or not Royal.work(String(when["projectId"])).is_empty(), "%s: a waystation, or a work of the crown's" % npc["id"])
 				"seen":
 					var hired: Array = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return Guard.key(hire["id"]))
-					assert_has(hired + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, or one of the guard hired" % npc["id"])
+					assert_has(hired + told + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, one of the guard hired, or a word said" % npc["id"])
+				"settler":
+					assert_false(Town.recruit(String(when["settlerId"])).is_empty(), "%s: %s" % [npc["id"], when["settlerId"]])
 				"joined", "kept", "owed":
 					assert_eq(Realm.place(String(when["placeId"])).get("mapId", ""), npc["mapId"], "%s: their own place, the crown's" % npc["id"])
 				"chosen":

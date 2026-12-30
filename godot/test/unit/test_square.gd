@@ -39,7 +39,7 @@ func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 			var folk := Folk.on("town", state.progression, state.settlement, state.post, festival, day)
 			assert_eq(folk.any(func(npc: Dictionary) -> bool: return npc["id"] == "reach_odile"), market, "age %d %s: Odile in town on market day" % [age, kind])
 			var still := Folk.still(folk)
-			var wanderers := folk.filter(func(npc: Dictionary) -> bool: return npc.get("wander", false))
+			var wanderers := folk.filter(func(npc: Dictionary) -> bool: return npc.get("wander", false) and npc.get("gathers", true))
 			var said := "age %d, %s day" % [age, kind]
 			var wrong := {}
 			# By day the wanderers pace their loops (not on a festival).
@@ -62,7 +62,7 @@ func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 				var gathered: Array[Dictionary] = []
 				for npc: Dictionary in _about(folk, minute):
 					var at := Vector2i(int(npc["x"]), int(npc["y"]))
-					if npc.get("wander", false):
+					if npc in wanderers:
 						at = spots[wanderers.find(npc)] if wanderers.find(npc) < spots.size() else at
 						# A figure's head rises into the cell above: there, over a
 						# crate or a stall, they read as standing in it.
