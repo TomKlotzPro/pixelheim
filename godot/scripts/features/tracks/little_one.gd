@@ -80,6 +80,9 @@ func _physics_process(delta: float) -> void:
 		sprite.play("joy_right")
 	elif not hidden and not (sprite.is_playing() and sprite.animation == &"joy_right"):
 		var looks := hero.position.x - position.x if is_instance_valid(hero) else 1.0
+		if not fed:
+			# Behind her, each peeps out on its own side.
+			looks = -1.0 if kind == "dog" else 1.0
 		_play("sleep" if fed and DayNight.is_night(GameState.world.steps) else "sit" if fed else "idle", looks)
 
 
