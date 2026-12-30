@@ -264,8 +264,10 @@ func test_the_stands_page_has_a_line_for_each_thing_it_can_do() -> void:
 	assert_eq(labels.call(), ["Wear it", "Take it down"])
 	assert_string_contains(page.info.text, "Iron Helm")
 	page._select(0)
+	var says: Array = page._card(page.rows[0])["numbers"]
 	page._act()
 	assert_eq(_worn_in_game("body"), "iron_armor")
+	assert_eq(says.map(func(number: Dictionary) -> String: return number["then"]), [str(HeroRules.attack(GameState.hero, GameState.pack)), str(HeroRules.total_defense(GameState.hero, GameState.pack))], "the numbers its card foretold")
 	assert_eq(labels.call(), ["Hang mine here"], "nothing was worn, so it is bare again")
 	page._select(0)
 	page._act()

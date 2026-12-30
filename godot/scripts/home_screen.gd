@@ -229,8 +229,8 @@ func _card(row: Dictionary) -> Dictionary:
 		var hero := GameState.hero
 		var after := GameState.household.changed(stand)
 		says["numbers"] = [
-			_number(Text.t("Attack"), HeroRules.attack(hero, GameState.pack), HeroRules.attack(hero, after)),
-			_number(Text.t("Armour"), HeroRules.total_armor(GameState.pack), HeroRules.total_armor(after)),
+			_number(Text.t("attack").capitalize(), HeroRules.attack(hero, GameState.pack), HeroRules.attack(hero, after)),
+			_number(Text.t("Armour"), HeroRules.total_defense(hero, GameState.pack), HeroRules.total_defense(hero, after)),
 		]
 	return says
 
