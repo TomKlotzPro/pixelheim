@@ -90,8 +90,8 @@ func test_the_cards_heal_reads_what_it_restores() -> void:
 	hero.skill_nodes.assign(["cleric_mend", "cleric_blessed_hands"])
 	hero.path = ["oracle"]
 	var mend: Dictionary = Skills.hero_skills(hero)[0]
-	var restores := roundi((Skills.skill_power(hero, pack, mend) + int(mend["flat"])) * 1.25)
-	assert_eq(Skills.heal_power(hero, pack, mend), restores, "Mend's power and Blessed Hands' 25%")
+	var restores := roundi((Skills.skill_power(hero, pack, mend) + int(mend["flat"])) * 1.35)
+	assert_eq(Skills.heal_power(hero, pack, mend), restores, "Mend's power, Blessed Hands' 25% and the Oracle's 10%")
 	var card: String = Skills.info("intelligence", hero, pack)["now"]
 	var most: int = Skills.hero_skills(hero).filter(func(skill: Dictionary) -> bool: return skill["kind"] == "heal").map(
 		func(skill: Dictionary) -> int: return Skills.heal_power(hero, pack, skill)).max()

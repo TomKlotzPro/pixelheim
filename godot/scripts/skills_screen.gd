@@ -1178,7 +1178,7 @@ func _act() -> void:
 			status.text = "That path isn't yours to walk now."
 	elif GameState.training.buy_skill_node(entry["id"]):
 		Sound.play("skill_learned")
-		status.text = Text.t("Learned: %s.") % entry["name"]
+		status.text = _learned(entry)
 		# The first skill bought names who can make the hero forget it (PIX-331).
 		var scene := get_tree().current_scene as World
 		if scene != null and scene.hud != null:
@@ -1191,6 +1191,15 @@ func _act() -> void:
 	else:
 		status.text = _why_not(entry)
 	_layout()
+
+
+## A skill just learned: the key it went on, or, the six taken, that one is
+## theirs to choose.
+func _learned(entry: Dictionary) -> String:
+	if entry["kind"] != "active":
+		return Text.t("Learned: %s.") % entry["name"]
+	var key := _key_of(entry["id"])
+	return Text.t("Learned: %s, on key %d.") % [entry["name"], key] if key > 0 else Text.t("%s: on which key? 1-6") % entry["name"]
 
 
 ## Why a node can't be learned yet, in the order the hero would fix it.

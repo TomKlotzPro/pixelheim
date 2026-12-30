@@ -127,9 +127,9 @@ func test_blessed_heals_and_sharper_skills() -> void:
 	var mend: Dictionary = Skills.hero_skills(cleric)[0]
 	var plain := Skills.heal_power(cleric, pack, mend)
 	var whole := Skills.skill_power(cleric, pack, mend) + int(mend["flat"])
-	assert_eq(plain, whole)
+	assert_eq(plain, roundi(whole * 1.1), "the Oracle's own")
 	cleric.skill_nodes.append("cleric_blessed_hands")
-	assert_eq(Skills.heal_power(cleric, pack, mend), roundi(whole * 1.25))
+	assert_eq(Skills.heal_power(cleric, pack, mend), roundi(whole * 1.35))
 	var mage := _hero("mage", 13)
 	var bolt: Dictionary = Skills.hero_skills(mage)[0]
 	var even := func() -> float: return 0.5

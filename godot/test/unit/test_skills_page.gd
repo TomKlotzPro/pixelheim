@@ -301,3 +301,25 @@ func test_the_climb_names_the_ways_walked() -> void:
 	assert_has(said.call(page), "Pyromancer")
 	assert_has(said.call(page), "Tempest", "where they stand")
 	assert_does_not_have(said.call(page), "Druid")
+
+
+## A new skill says the key it went on; the six taken, it asks for one, and
+## the number pressed there is the answer.
+func test_a_new_skill_finds_its_key_or_asks_for_one() -> void:
+	GameState.settings.reduce_motion = true
+	var page := _page("mage", 14, "pyromancer")
+	var hero := GameState.hero
+	hero.skill_points = 20
+	var said: Array[bool] = []
+	for entry: Dictionary in Skills.own(hero):
+		var free := Skills.docked(hero).any(func(skill: Dictionary) -> bool: return skill.is_empty())
+		if not GameState.training.buy_skill_node(entry["id"]) or entry["kind"] != "active":
+			continue
+		var key := page._key_of(entry["id"])
+		assert_eq(page._learned(entry), "Learned: %s, on key %d." % [entry["name"], key] if free else "%s: on which key? 1-6" % entry["name"])
+		said.append(free)
+		if not free:
+			page._choose(page.cells.find_key(page.cells.values().filter(func(cell: Dictionary) -> bool: return cell["entry"]["id"] == entry["id"])[0]))
+			page._bind(2)
+			assert_eq(page._key_of(entry["id"]), 3, "the key pressed is theirs")
+	assert_true(said.has(true) and said.has(false), "a mage of fire knows more than six: %s" % [said])

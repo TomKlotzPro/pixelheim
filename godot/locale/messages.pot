@@ -12461,7 +12461,7 @@ msgid "Fafnyr's scales split with fire - the cave is burning!"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Faith in plate. +2 DEF, +20 HP, and the light hits back."
+msgid "Faith in plate. +2 DEF, +4% crit."
 msgstr ""
 
 #: assets/data/combat.json
@@ -14265,7 +14265,7 @@ msgid "The bones that strike them come back to you."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The book listens back. Kills refund 8 MP, poison-proof, +2 DEF."
+msgid "The book listens back. Kills refund 8 MP, mending deepens, poison-proof, +2 DEF."
 msgstr ""
 
 #: assets/data/combat.json
@@ -31405,6 +31405,10 @@ msgid "%s, path of %s"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "%s: on which key? 1-6"
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "%sx %s %s · %s"
 msgstr ""
 
@@ -31430,6 +31434,10 @@ msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "Learn %s first"
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "Learned: %s, on key %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
