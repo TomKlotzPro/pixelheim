@@ -86,12 +86,12 @@ BIG = faced('''
 .455555544.....
 .4555kk544.....
 4555554kkkkyy..
-45554 4kEk4yyYY.
+4555454kEk4yyYY.
 .4455554kk4yYYYo
 .344555444ooYYYo
 ..34445444.YYohh
 ...344443....h..
-...34443........'''.replace('45554 4', '4555454'), '''
+...34443........''', '''
 ...5...4.......
 .4..54.44......
 ..4555544......
@@ -259,7 +259,6 @@ UNDER = ((2.6, -6.4), (-8, -24), (-19, -17), (-18, -7), (-9, 0))
 PEEPS = ((8, -4), (5, -17), (-4, -15), (-6, -6), (-4, 0))  # the far one, low: past its breast
 RISING = ((-1, 8.6), (-24, -1), (-23, -8), (-16, -8), (-8, -1))
 SPREAD = ((3.6, 10.6), (-17, 25.4), (-26, 14.6), (-21.6, 3), (-7.4, -2.6))
-DROOPS = ((3, 3), (-21, -7), (-23, -10), (-14, -9), (-5, -4))
 
 
 def between(a, b, k):
@@ -489,11 +488,11 @@ class Beast:
             s.c.shade(edge, -1)
         return m
 
-    def hackles(self, at, tone, n=5):
+    def hackles(self, at, tone):
         """Small points in the feathers of its neck, where light turns to shade."""
         ramp, tones = self.of['plume']
         s, k = self.s, self.k
-        for i, (x, y) in enumerate(at):
+        for x, y in at:
             px, py = round(self.x(x)), round(self.y(y))
             for dx, dy in ((0, 0), (1, 1), (2, 0)) if k.z > .9 else ((0, 0), (1, 1)):
                 if self.neck[py + dy, px + dx]:
@@ -531,14 +530,6 @@ class Beast:
         s.c.fill(m & (bow < at + .8), 'amber', 2)
         s.hand |= m
 
-    def jess(self, foot):
-        """A falconer's strap on its leg, for show: nobody holds the other end."""
-        s, (x, y) = self.s, foot
-        m = s.limb((x - 1.4, y - 4.4, .9), (x + 1.4, y - 4.6, .9)) & s.c.a
-        s.c.fill(m, 'red', 2)
-        s.c.fill(m & ~move(m, 0, 1), 'red', 3)
-        s.hand |= m
-
 
 # ---------------------------------------------------------------- what the great ones do
 
@@ -563,7 +554,6 @@ class Pose:
 
 
 TUCKED = ((-2.6, 7.6), (-4.6, 8.4), (-8.6, .6), (-9.4, .4))  # its feet as it flies: the claws under its breast, the paws trailing
-SEIZES = ((8.4, 5.6), (9.6, 8.4), (-1, 5), (1.4, 6))
 
 
 def pose(k, age, act, i):
