@@ -77,3 +77,16 @@ func test_no_report_from_a_captain_out_with_the_company() -> void:
 	assert_eq(Guard.report(state), {}, "nobody at the captain's post")
 	Realm.recall(state)
 	assert_false(Guard.report(state).is_empty(), "home again")
+
+
+## The night's round has a way from each corner to the next, over the bridge and
+## round what stands before the castle.
+func test_the_round_can_be_walked() -> void:
+	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE)
+	for one in Esplanade.laid(true):
+		for cell in Esplanade.blocks(one):
+			map.covered[cell] = true
+	var ground := Packs.route_grid(map, Rect2i(Vector2i.ZERO, map.size))
+	var corners: Array[Vector2i] = preload("res://scripts/features/guard/feature.gd").ROUND
+	for i in corners.size():
+		assert_gt(Packs.route(ground, corners[i], corners[(i + 1) % corners.size()]).size(), 1, str(corners[i]))

@@ -53,6 +53,7 @@ const RISE := 26.0
 ## So many baskets of petals, one after the other, and the bells over them.
 const THROWN := 5
 const BELLS := 3
+const SOFTER := -6.0
 const APART_S := 0.6
 ## From someone's feet: over the head of whoever brings the cushion, and
 ## where a crown sits on the hero.
@@ -158,7 +159,7 @@ func put_on() -> void:
 		_landed()
 		world.player.drawing.play("idle")
 		var bells := create_tween().set_loops(BELLS)
-		bells.tween_callback(Sound.play.bind("bell_ring"))
+		bells.tween_callback(Sound.play.bind("bell_ring", true, 1.0, SOFTER))
 		bells.tween_interval(APART_S * 1.6)
 		if not GameState.settings.reduce_motion:
 			var thrown := create_tween().set_loops(THROWN)

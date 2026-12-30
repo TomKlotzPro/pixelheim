@@ -308,7 +308,7 @@ func _make_room() -> void:
 	var his := Rect2(middle + HE_STANDS + HE_FILLS.position, HE_FILLS.size)
 	var ground := OpenGround.new(world.view, his.get_center())
 	ground.take(Vector2.ZERO, his)
-	ground.take(middle, OpenGround.FACE)
+	ground.take(Vector2.ZERO, CrownScene.CARPET)
 	var gone := {}
 	for one: Npc in _people():
 		if his.intersects(one.figure()):
