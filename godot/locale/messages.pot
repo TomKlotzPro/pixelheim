@@ -2245,6 +2245,10 @@ msgid "A CAT, A DOG AND TWO CHILDREN: Pixelheim has a cat that judges you, a dog
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Castle"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A Clean Start"
 msgstr ""
 
@@ -8909,6 +8913,10 @@ msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The castle is for the boss of Pixelheim. Inside: a great hall between its pillars, stained glass that lays its colours on the floor, and a throne you can sit on"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr ""
 
@@ -10853,11 +10861,19 @@ msgid "Your house announces itself: a FOR SALE sign hangs over the door, and tur
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Your house grows as seen from the street too: a cottage and its rose, a manor and its pigeon tower, then a castle. Sign the deed at Odo's, step outside, and it rises before your eyes"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Your lantern no longer throws shadows out from you like a field of view; the lamps and fires still do"
 msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your look follows you everywhere: the world, battles, the inventory doll"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your own door opens to you whichever side of the street you come from"
 msgstr ""
 
 #: assets/data/changelog.json

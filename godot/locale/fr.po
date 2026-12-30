@@ -2245,6 +2245,10 @@ msgid "A CAT, A DOG AND TWO CHILDREN: Pixelheim has a cat that judges you, a dog
 msgstr "UN CHAT, UN CHIEN ET DEUX ENFANTS : Pixelheim a un chat qui vous juge, un chien qui s'appuie contre vous et - une fois devenu village - Pip et Nell qui courent sur la place"
 
 #: assets/data/changelog.json
+msgid "A Castle"
+msgstr "Un château"
+
+#: assets/data/changelog.json
 msgid "A Clean Start"
 msgstr "Un bon départ"
 
@@ -8909,6 +8913,10 @@ msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps
 msgstr "Les campements des terres sauvages sont habités : l'un s'assoit près du feu, l'autre guette la route, un troisième va de la bûche à la tente. Si l'un d'eux vous aperçoit, tout le camp se lève."
 
 #: assets/data/changelog.json
+msgid "The castle is for the boss of Pixelheim. Inside: a great hall between its pillars, stained glass that lays its colours on the floor, and a throne you can sit on"
+msgstr "Le château est réservé au chef de Pixelheim. Dedans : une grande salle entre ses piliers, des vitraux qui posent leurs couleurs sur les dalles, et un trône où vous asseoir"
+
+#: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr "La grotte au pied de la montagne mène en dessous, une fois le dragon tombé"
 
@@ -10853,12 +10861,20 @@ msgid "Your house announces itself: a FOR SALE sign hangs over the door, and tur
 msgstr "Votre maison s'annonce : un écriteau À VENDRE pend au-dessus de la porte, et devient MAISON une fois le titre de propriété à vous"
 
 #: assets/data/changelog.json
+msgid "Your house grows as seen from the street too: a cottage and its rose, a manor and its pigeon tower, then a castle. Sign the deed at Odo's, step outside, and it rises before your eyes"
+msgstr "Votre maison grandit aussi vue de la rue : une maisonnette et son rosier, un manoir et sa tour aux pigeons, puis un château. Signez le titre chez Odo, sortez, et elle s'élève sous vos yeux"
+
+#: assets/data/changelog.json
 msgid "Your lantern no longer throws shadows out from you like a field of view; the lamps and fires still do"
 msgstr "Votre lanterne ne projette plus d'ombres autour de vous comme un champ de vision ; les lampes et les feux, si"
 
 #: assets/data/changelog.json
 msgid "Your look follows you everywhere: the world, battles, the inventory doll"
 msgstr "Votre apparence vous suit partout : dans le monde, en combat, sur le mannequin de l'inventaire"
+
+#: assets/data/changelog.json
+msgid "Your own door opens to you whichever side of the street you come from"
+msgstr "Votre porte s'ouvre à vous, d'où que vous arriviez dans la rue"
 
 #: assets/data/changelog.json
 msgid "Your shadow stopped following you around like a curse: figures lost the double-dark contact blob and keep one honest sun shadow, with softer shade everywhere"
