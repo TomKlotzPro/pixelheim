@@ -73,6 +73,35 @@
         {"id": "wing", "name": "Take wing", "does": "In a fight it stays in the air, where no blow reaches it."},
         {"id": "great_fire", "name": "Dragon fire", "does": "Once a fight, when three foes are about you, it puts a ring of fire round you."}
       ]
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "tier": 4,
+      "price": 500,
+      "coats": [
+        {"id": "brown", "name": "Brown", "called": "Hazel"},
+        {"id": "black", "name": "Black", "called": "Bilberry"},
+        {"id": "honey", "name": "Honey", "called": "Crumpet"}
+      ],
+      "ages": ["Bear cub", "Young bear", "Bear", "Great bear", "The crown's bear"],
+      "fights": {
+        "kind": "guards",
+        "health": [0.7, 0.85, 0.9, 1.0, 1.2],
+        "blow": [2.2, 2.3, 2.4, 2.5, 2.6],
+        "every": 3.4,
+        "draws": [1, 1, 1, 1, 2],
+        "voice": "bigbeast_attack",
+        "thud": "hit_blunt"
+      },
+      "does": "Slow, and strikes like a falling tree.",
+      "tricks": [
+        {"id": "honey", "name": "Honey", "does": "Once a day, when you are hurt, it goes and finds you some."},
+        {"id": "big_paws", "name": "Big paws", "does": "It strikes everyone who stands in front of it."},
+        {"id": "thick_coat", "name": "Thick coat", "does": "It feels half of any blow, and says so."},
+        {"id": "stand_up", "name": "Stand up", "does": "It rears, and two foes are knocked off their feet."},
+        {"id": "winter_sleep", "name": "Winter sleep", "does": "Struck down, it sleeps a little and gets up whole. Once a fight."}
+      ]
     }
   ]
 }

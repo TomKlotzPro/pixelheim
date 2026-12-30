@@ -153,7 +153,7 @@ EYES = {  # one near, one far, where the head is clay: k ink, y its eye, d what 
 HONEY = ((('.AbA.', 'AbAbA', '.aba.', '..a..', '..a..'), (2, 1)), (('..AAbA..', '.AbAAbA.', 'AAAbAAbA', 'abAAbAa.', '.aabaa..', '..a.a...', '..a.....', '....a...'), (3, 2)))
 RAG = Skin('red', 1, (.05,), group='rag', line=0)
 STRAP = Skin('oxblood', 1, (-.2, .3, .72), group='strap', line=0)
-RED = Skin('red', 1, (-.3, .74), group='cloth', line=0)
+RED = Skin('red', 1, (-.3, .95), group='cloth', line=0)
 GOLD = Skin('amber', 2, (-.1, .4), group='gold', line=1)
 CROWN = ('Y..Y..Y', 'Yy.Y.yY', 'YyyYyyY', '.ooooo.')
 
