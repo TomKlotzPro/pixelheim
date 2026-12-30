@@ -9,6 +9,8 @@ extends GutTest
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
 const Farmlands := preload("res://test/unit/test_farmland.gd")
 
+## The ground one fights on, by the land.
+const OPEN := ["grass", "ash", "snow", "marsh"]
 ## Half a screen, in cells: a wide one shows 26 by 15 (1280 by 720 at three
 ## times the art). A thing this near its middle is well in it.
 const HALF_SCREEN := Vector2i(12, 6)
@@ -55,7 +57,7 @@ func test_every_letter_has_its_piece() -> void:
 				if row[i] == "o":
 					var wide := row.left(i).rstrip("o").length() - 1
 					assert_gt(int(Landmarks.PIECES[row[wide]]["blocks"]), i - wide, "%s: an o after a wide piece" % set_name)
-				elif row[i] not in [".", Landmarks.WALL, Landmarks.FLOOR, Landmarks.WATER]:
+				elif row[i] not in [".", Landmarks.WALL, Landmarks.FLOOR, Landmarks.WATER, Landmarks.CLEAR]:
 					assert_has(Landmarks.PIECES, row[i], "%s's %s" % [set_name, row[i]])
 	for letter: String in Landmarks.PIECES:
 		for piece: String in Landmarks.PIECES[letter]["in"]:
@@ -102,7 +104,7 @@ func test_no_way_is_closed() -> void:
 
 
 ## Room to fight: nothing in the way within two cells of a pack's home, nor
-## on more than a twentieth of the green; and nothing standing at all, tree
+## on more than a twentieth of the open; and nothing standing at all, tree
 ## or bush, within three of a named monster's lair.
 func test_there_is_ground_to_fight_on() -> void:
 	for map_id: String in Landmarks.PLACES:
@@ -119,8 +121,8 @@ func test_there_is_ground_to_fight_on() -> void:
 				var lair := Vector2i(int(named["lair"]["x"]), int(named["lair"]["y"]))
 				for cell: Vector2i in standing:
 					assert_gt(maxi(absi(cell.x - lair.x), absi(cell.y - lair.y)), 3, "%s: %s keeps off %s's lair" % [map_id, cell, named["name"]])
-		var green: Array = map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.tile_at(cell) == "grass")
-		assert_lt(blocks.size(), green.size() / 20.0, "%s: %d of %d cells in the way" % [map_id, blocks.size(), green.size()])
+		var open: Array = map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.tile_at(cell) in OPEN)
+		assert_lt(blocks.size(), open.size() / 20.0, "%s: %d of %d cells in the way" % [map_id, blocks.size(), open.size()])
 
 
 func test_every_screen_of_green_has_something_to_look_at() -> void:
