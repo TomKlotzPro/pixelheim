@@ -14,7 +14,7 @@ class_name Yards
 ##   bread on their counters, a flowering hedge along the wall by the gate,
 ##   washing strung between the houses, kitchen gardens (Maren's, the
 ##   cottage's, the east lawn's), sacks by Odo's, the inn's crates;
-## - the Town: a bench by the avenue, the hedge longer, the east
+## - the Town: a bench by the river, the hedge longer, the east
 ##   lawn's garden grown with its scarecrow, hay by the slate hall and the
 ##   east field, a cart by the forge;
 ## - the City: garlands from the hall's balcony, one to the old oak and one
@@ -205,8 +205,8 @@ const GREEN := [
 ## (Town.wishes_standing): Bram's fence on the river's bank below his spot
 ## on the square's rim (its two ends and a rail between,
 ## three long so it reads as a fence, not a log; the City's stalls stand
-## either side of the avenue between), the dog's kennel on the green
-## by his spot, Pip's swing west of the well, Nell's bell by her spot,
+## either side of the avenue between), the dog's kennel on the same bank
+## by his spot, Pip's swing west of the well, Nell's bell beyond the kennel,
 ## the cat's window box under the window over its spot by the inn (`shift`:
 ## that far east of its cell, where its house's window is), Mira's dye tubs by
 ## her corner, Old Tomas's sundial across Upper Street from his beat (the "!"
@@ -227,7 +227,7 @@ const WISHES := [
 	{"art": "flagpole", "cell": Vector2i(34, 16), "wish": "wish_aldric_flag"},
 ]
 ## What the crown's answers lay out (Court), each by the answer's key, on the
-## spot it is about: Pip's haunt on the green or the castle's door, the
+## spot it is about: Pip's haunt on the square or the castle's door, the
 ## fountain's foot or before the inn's windows, Ana's flowers, the castle's
 ## own step again, Old Hessa's shrine or as far down as the green, Odo's door,
 ## the forge's yard or the brewery's, Serra's barn or the castle's lawn, and
