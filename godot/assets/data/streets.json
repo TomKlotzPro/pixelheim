@@ -30,7 +30,17 @@
         [45, 24, 2, 1],
         [48, 22, 1, 6]
       ]
-    }
+    },
+    {"name": "the new quarter's streets", "rect": [84, 3, 26, 39], "ground": ["path"], "from": {"3": "gravel", "4": "cobbles"}},
+    {"name": "the avenue", "rect": [83, 20, 28, 3], "ground": ["path"], "from": {"3": "cobbles", "4": "sandstone"}, "trodden": [[83, 20, 28, 3]]},
+    {
+      "name": "the esplanade",
+      "rect": [111, 18, 41, 13],
+      "ground": ["path"],
+      "from": {"3": "mossy", "4": "sandstone"},
+      "trodden": [[111, 20, 41, 3], [127, 18, 9, 13]]
+    },
+    {"name": "the walk down to the pond", "rect": [130, 31, 3, 3], "ground": ["path"], "from": {"3": "gravel"}}
   ],
   "greyhold": [
     {"name": "the fort's gates", "rect": [24, 4, 27, 23], "ground": ["stone", "path"], "from": {"0": "setts"}},
