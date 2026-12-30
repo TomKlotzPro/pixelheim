@@ -35,6 +35,8 @@ const OLD := [["fountain_dry", 128, 27], ["statue_liane", 142, 24], ["plinth", 1
 ## picture stands on.
 const GATE := Vector2i(82, 24)
 const GATE_OPENS := 2
+## From the gate's lantern down to the road it lights.
+const UNDER := Vector2(0, 36)
 const FPS := 7.0
 ## How many rows before a thing are kept clear of trees and bushes.
 const CLEAR := 3
@@ -121,7 +123,12 @@ func build(view: MapView, slices: Slicer) -> void:
 	var all := laid(whole())
 	slices.add_each("decor_esplanade", all.size(), func(i: int) -> void: _stand(view, all[i]))
 	slices.add("decor_east_gate", func() -> void:
-		_raise(view, "gate_east" if GameState.town_tier() >= GATE_OPENS else "gate_east_boarded", Vector2(GATE.x * TILE + TILE / 2.0, (GATE.y + 1) * TILE))
+		var at_ := Vector2(GATE.x * TILE + TILE / 2.0, (GATE.y + 1) * TILE)
+		if GameState.town_tier() >= GATE_OPENS:
+			var lantern := _raise(view, "gate_east", at_).get_child(1)
+			_light(view, lantern, Lights.make(_flame("gate_east", at_) + UNDER, LightsLayer.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+		else:
+			_raise(view, "gate_east_boarded", at_)
 		for tower: int in [GATE.y, GATE.y - 5]:
 			cast(view, Vector2(GATE.x * TILE + TILE / 2.0, (tower + 1) * TILE), TILE * 1.5, TILE * 3.0))
 
