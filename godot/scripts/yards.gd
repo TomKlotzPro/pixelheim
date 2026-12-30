@@ -258,9 +258,10 @@ const RULINGS := [
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard round the kitchen garden, a dummy two cells from whoever hits it and
-## the butt four from the archer, who wants it nearer (npcs.json's recruits).
+## the butt four from the archer, who wants it nearer (npcs.json's recruits);
+## the rack where the lane ends, its spears over nobody's cabbages.
 const WORKS := [
-	{"art": "spear_rack", "cell": Vector2i(58, 32), "work": Royal.YARD},
+	{"art": "spear_rack", "cell": Vector2i(62, 35), "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": Vector2i(61, 28), "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": Vector2i(65, 28), "work": Royal.YARD},
 	{"art": "archery_butt", "cell": Vector2i(65, 32), "work": Royal.YARD},
