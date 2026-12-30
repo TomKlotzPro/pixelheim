@@ -28789,8 +28789,8 @@ msgid "The weapon rack"
 msgstr "Le râtelier d'armes"
 
 #: assets/data/town.json
-msgid "The whole village is on the square."
-msgstr "Tout le village est sur la place."
+msgid "The whole village is at your door."
+msgstr "Tout le village est à votre porte."
 
 #: assets/data/town.json
 msgid "The yetis have gone up, and the wagons still haven't gone down. The Frostgate's for joining, Majesty, if it comes with a fire."
@@ -32073,8 +32073,8 @@ msgid "At the front: you and %s"
 msgstr "En tête : vous et %s"
 
 #: scripts/journal_reign.gd
-msgid "Crowned on the square. The goat came second."
-msgstr "Sur la place. La chèvre a fini deuxième."
+msgid "Crowned before everybody. The goat came second."
+msgstr "Devant tout le monde. La chèvre a fini deuxième."
 
 #: scripts/journal_reign.gd
 msgid "Day %d"

@@ -28789,7 +28789,7 @@ msgid "The weapon rack"
 msgstr ""
 
 #: assets/data/town.json
-msgid "The whole village is on the square."
+msgid "The whole village is at your door."
 msgstr ""
 
 #: assets/data/town.json
@@ -32073,7 +32073,7 @@ msgid "At the front: you and %s"
 msgstr ""
 
 #: scripts/journal_reign.gd
-msgid "Crowned on the square. The goat came second."
+msgid "Crowned before everybody. The goat came second."
 msgstr ""
 
 #: scripts/journal_reign.gd
