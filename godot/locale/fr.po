@@ -4653,6 +4653,10 @@ msgid "Every skill has its own look now, from Shade's Puny Skills: fireballs fly
 msgstr "Chaque compétence a désormais son propre effet, tiré des Puny Skills de Shade : les boules de feu volent et explosent, les novas de givre éclosent, la foudre frappe, les soins s'élèvent et chaque coup porté fait jaillir des étincelles ; les arcs tirent des flèches et le bâton lance un orbe arcanique ; et la nuit, les sorts éclairent toujours le sol où ils tombent"
 
 #: assets/data/changelog.json
+msgid "Every skill is drawn anew, on its card and in the world. A new one goes to a free key by itself, or asks which"
+msgstr "Chaque compétence est redessinée, sur sa carte et dans le monde. Une nouvelle se range toute seule sur une touche libre, ou demande laquelle"
+
+#: assets/data/changelog.json
 msgid "Every skill reaches as its kind should: up close for a blow, from afar for a spell or an arrow, all around you for a burst, and the hero turns to the nearest foe in reach"
 msgstr "Chaque compétence porte selon son genre : au contact pour un coup, de loin pour un sort ou une flèche, tout autour de vous pour une explosion, et le héros se tourne vers l'ennemi le plus proche à portée"
 
@@ -5609,6 +5613,10 @@ msgid "In a fight, a foe's level sits just over its own head, so you know whose 
 msgstr "En combat, le niveau d'un ennemi se pose juste au-dessus de sa tête, on sait donc à qui il est. Et le nom d'un grand ennemi ne se cache plus derrière l'horloge"
 
 #: assets/data/changelog.json
+msgid "In a game already begun, the points of what is gone are given back"
+msgstr "Dans une partie déjà commencée, les points de ce qui a disparu sont rendus"
+
+#: assets/data/changelog.json
 msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
 msgstr "Dans un combat contre une bande, l'étiquette de niveau de la bande s'efface devant le signe d'un monstre au lieu de la couvrir"
 
@@ -5619,6 +5627,10 @@ msgstr "Dans les grottes et les mines, l'eau goutte et des pierres dégringolent
 #: assets/data/changelog.json
 msgid "In caves and rooms the hero never walks under the HUD: the view stops above it"
 msgstr "Dans les grottes et les pièces, le héros ne passe plus sous l'interface : la vue s'arrête au-dessus"
+
+#: assets/data/changelog.json
+msgid "In every class half the skills strike several foes at once, and one at least mends"
+msgstr "Dans chaque classe, la moitié des compétences frappent plusieurs ennemis à la fois, et une au moins soigne"
 
 #: assets/data/changelog.json
 msgid "In hero creation, the name field keeps taking letters after Enter on an empty name, and Esc goes back to the title"
@@ -6123,6 +6135,10 @@ msgstr "MORVAX APPELLE LES MORTS : la liche s'entoure de mort et, en faiblissa
 #: assets/data/changelog.json
 msgid "MORVAX KNOWS YOU: the lich greets you by name, and his last words are for someone else"
 msgstr "MORVAX VOUS CONNAÎT : la liche vous salue par votre nom, et ses dernières paroles sont pour quelqu'un d'autre"
+
+#: assets/data/changelog.json
+msgid "Mages choose their school: fire, storm, frost or the forest, which is new. Nobody offers ice to a mage of fire any more"
+msgstr "Les mages choisissent leur école : le feu, la foudre, la glace ou la forêt, toute nouvelle. Plus personne ne propose de glace à un mage de feu"
 
 #: assets/data/changelog.json
 msgid "Mages, clerics and necromancers start with an apprentice staff instead of a rusty sword"
@@ -8027,6 +8043,10 @@ msgstr "Certains soirs, un renard passe là où les cerfs ne sont pas."
 #: assets/data/changelog.json
 msgid "Some evenings, before the lamps, hundreds of starlings come over Greyhold and turn as one. Look where they go down for the night."
 msgstr "Certains soirs, avant les lampes, des centaines d'étourneaux survolent Greyhold et tournent comme un seul oiseau. Regardez où ils descendent pour la nuit."
+
+#: assets/data/changelog.json
+msgid "Some paths call somebody to fight beside them: a wolf, a great bear, an old soldier of bones, a giant"
+msgstr "Certaines voies appellent quelqu'un à se battre à leurs côtés : un loup, un grand ours, un vieux soldat en os, un géant"
 
 #: assets/data/changelog.json
 msgid "Some still nights the Mirefen's fireflies light together: a wave of small gold lights runs over the reeds and the black pools, then a breath of dark. They go out where you walk, and come back behind you."
@@ -10037,6 +10057,10 @@ msgid "The skill tree looks like a tree: three named paths, tier badges from I t
 msgstr "L'arbre de compétences ressemble à un arbre : trois voies nommées, des insignes de palier de I à CAP, des lignes de liaison, et les chiffres de chaque compétence - multiplicateur, caractéristique, coût - avant de vous engager"
 
 #: assets/data/changelog.json
+msgid "The skills of all seven classes are thought out again: a trunk common to the class, then two boughs that belong to the path you choose at level 5"
+msgstr "Les compétences des sept classes sont repensées : un tronc commun à la classe, puis deux branches qui n'appartiennent qu'à la voie choisie au niveau 5"
+
+#: assets/data/changelog.json
 msgid "The skills screen fits on narrow and tall screens too"
 msgstr "L'écran des compétences tient aussi sur les écrans étroits ou hauts"
 
@@ -10425,6 +10449,10 @@ msgid "Their rocks and ridges are scorched with dead trees instead of green mesa
 msgstr "Leurs rochers et leurs crêtes sont calcinés, avec des arbres morts au lieu de plateaux verts à pins, et une cendre grise flotte au vent sur la Cendre, les mines et la route de la montagne"
 
 #: assets/data/changelog.json
+msgid "There is always something to learn with a point, and the greatest spells come between levels 10 and 15: the sky falls, the world tree rises, the throne of bones is set down"
+msgstr "Un point trouve toujours à quoi servir, et les plus grands sorts arrivent entre les niveaux 10 et 15 : le ciel tombe, l'arbre-monde se dresse, le trône d'os se pose"
+
+#: assets/data/changelog.json
 msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
 msgstr "Trente pièces d'équipement ont reçu des calques ajustés à la main, taillés selon l'anatomie du héros - chaque épée, hache, arc, bâton, robe, heaume et bouclier, déclinés par palette"
 
@@ -10499,6 +10527,10 @@ msgstr "Bois et plâtre"
 #: assets/data/changelog.json
 msgid "To Each Light Its Colour"
 msgstr "À chaque lumière sa couleur"
+
+#: assets/data/changelog.json
+msgid "To Each Their Path"
+msgstr "À chacun sa voie"
 
 #: assets/data/changelog.json
 msgid "To move a hero to another machine, use Copy mine here and Save code there"
