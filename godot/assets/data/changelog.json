@@ -1,6 +1,23 @@
 {
   "releases": [
     {
+      "version": "0.526.0",
+      "date": "2026-12-30",
+      "codename": "Everything in Its Place",
+      "notes": [
+        "Quest things have a tab of their own in the pack and weigh nothing. Those left in the barrel come back by themselves",
+        "At home, the barrel has a Put it all away: everything goes in but your potions, your food and what a quest is waiting for. A whole stack goes in or out at once",
+        "On the map, a gold diamond stands beside the name of the place to go to, and beside the waypoint that takes you nearest",
+        "Going to bed is seen: boots at the foot of the bed, the lamps out one by one, the moon over the floor, then the morning at the window. Any key goes straight to the morning",
+        "Sign two or three deeds for your house at one visit and it is one house that grows, from what stood there into the last of them",
+        "The egg waits in the middle of the rug before the hearth, clear of the pots",
+        "The life bar of a boss who gives up is empty: it counts down to the moment they stop, not to the last breath",
+        "When the point left to spend is for a seal, the Stats page opens on it",
+        "Your blows count again on a foe your cat has made bleed",
+        "What was dropped on the path by the wall glints now, and the journal says where to look once you have met the one who lost it"
+      ]
+    },
+    {
       "version": "0.525.0",
       "date": "2026-12-30",
       "codename": "To Each Their Path",
