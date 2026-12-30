@@ -74,7 +74,7 @@ const SIGNS := {"town_inn": 0, "town_smith": 1, "town_shop": 2, "town_alchemist"
 const RANGES := ["titan", "giant", "mount", "peak", "crag"]
 ## Pixels a cell from which a page is drawn close up: its ranges opened out,
 ## its fields, fences and shop boards drawn.
-const CLOSE := 6.0
+const CLOSE := 5.0
 ## What is scattered over a ground: tile -> [stamp, px between two across
 ## and down, how many of them stand].
 const SCATTER := {

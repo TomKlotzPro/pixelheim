@@ -104,6 +104,13 @@
       "houses": [
         {"rect": [73, 5, 78, 9], "roof": "roof_thatch", "door": [76, 9], "about": "the farmhouse at the head of the east field's lane, in the orchard"}
       ],
+      "land": [
+        {"tile": "path", "rect": [82, 20, 82, 22]},
+        {"tile": "path", "rect": [81, 21, 81, 22]},
+        {"tile": "path", "rect": [72, 23, 81, 23]},
+        {"tile": "fence", "rect": [72, 24, 81, 24]},
+        {"tile": "path", "rect": [76, 24, 76, 24]}
+      ],
       "requires": [
         {"kind": "relics", "count": 2, "short": "two relics", "line": "Hope comes home - bring two of the relics back to Pixelheim"},
         {"kind": "settlers", "count": 1, "short": "a settler", "line": "Someone has chosen to live here - bring one settler home"}
@@ -176,7 +183,24 @@
           "door": [57, 25],
           "yard": [53, 22, 62, 26],
           "about": "a gabled house on the east lawn, a verge between its back and Forge Lane (where the forge sends the hero out, facing south); its yard clears the two trees east of it that hid its woodpile and its roof's corner"
-        }
+        },
+        {"rect": [85, 13, 93, 18], "roof": "roof_slate", "door": [89, 18], "plot": true, "about": "the guildhall, on the avenue"},
+        {"rect": [99, 13, 107, 18], "roof": "roof", "door": [103, 18], "plot": true, "about": "the playhouse across the street from it"},
+        {"rect": [86, 25, 91, 29], "roof": "roof_thatch", "door": [88, 29], "plot": true, "about": "the bakery"},
+        {"rect": [100, 25, 105, 29], "roof": "roof", "door": [102, 29], "plot": true, "about": "the tall red house"}
+      ],
+      "land": [
+        {"tile": "grass", "rect": [83, 3, 106, 41]},
+        {"tile": "grass", "rect": [107, 3, 107, 9]},
+        {"tile": "grass", "rect": [107, 13, 110, 25]},
+        {"tile": "grass", "rect": [111, 18, 152, 32]},
+        {"tile": "path", "rect": [83, 20, 110, 22]},
+        {"tile": "path", "rect": [95, 10, 97, 40]},
+        {"tile": "path", "rect": [87, 10, 105, 11]},
+        {"tile": "path", "rect": [87, 30, 103, 31]},
+        {"tile": "path", "rect": [87, 39, 103, 40]},
+        {"tile": "path", "rect": [111, 20, 151, 30]},
+        {"tile": "path", "rect": [127, 18, 135, 19]}
       ],
       "requires": [
         {
@@ -292,7 +316,11 @@
           "door": [76, 36],
           "yard": [72, 37, 80, 38],
           "about": "a farmstead where the south-east woods meet the field"
-        }
+        },
+        {"rect": [85, 4, 93, 9], "roof": "roof_slate", "door": [89, 9], "plot": true, "about": "the counting house"},
+        {"rect": [99, 4, 107, 9], "roof": "roof_moss", "door": [103, 9], "plot": true, "about": "the bathhouse"},
+        {"rect": [86, 34, 91, 38], "roof": "roof_slate", "door": [88, 38], "plot": true, "about": "the tall blue house"},
+        {"rect": [100, 34, 105, 38], "roof": "roof_moss", "door": [102, 38], "plot": true, "about": "the tall green house"}
       ],
       "requires": [{"kind": "freed", "short": "a dragon, free", "line": "The dragon comes back - hold the square till dawn and set him free"}],
       "opens": {

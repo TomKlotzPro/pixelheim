@@ -199,10 +199,10 @@ func test_the_gate_after_the_fire_and_mended() -> void:
 func test_the_wall_is_one_piece_a_cell() -> void:
 	var plan := Rampart.plan(MapData.load_by_id("town").grid, "town")
 	var pieces: Dictionary = plan["pieces"]
-	for corner: Array in [[Vector2i(1, 2), "rampart_6"], [Vector2i(82, 2), "rampart_12"], [Vector2i(1, 43), "rampart_3"], [Vector2i(82, 43), "rampart_9"]]:
+	for corner: Array in [[Vector2i(1, 2), "rampart_6"], [Vector2i(82, 2), "rampart_14"], [Vector2i(154, 2), "rampart_12"], [Vector2i(1, 43), "rampart_3"], [Vector2i(82, 43), "rampart_11"], [Vector2i(154, 43), "rampart_9"]]:
 		assert_eq(pieces[corner[0]], corner[1], "the stone turns the corner at %s" % corner[0])
 		assert_true(plan["towers"].has(corner[0]), "a tower on it")
-	assert_eq(plan["towers"].size(), 4, "and nowhere else")
+	assert_eq(plan["towers"].size(), 6, "and nowhere else")
 	assert_string_starts_with(pieces[Vector2i(20, 2)], "rampart_10", "a run across, its face to the south")
 	assert_string_starts_with(pieces[Vector2i(1, 20)], "rampart_5", "a run down")
 	assert_eq(pieces[Vector2i(66, 2)], "rampart_8", "ending at the river")
@@ -230,7 +230,7 @@ func test_no_two_stretches_of_wall_are_alike() -> void:
 			telling += int(piece.trim_prefix(Rampart.STONE[map_id] + "_10") in Rampart.TOLD[Rampart.STONE[map_id]])
 			assert_ne(piece, pieces.get(cell + Vector2i.RIGHT, ""), "%s: %s twice side by side at %s" % [map_id, piece, cell])
 		assert_between(telling * Rampart.TELLING, 1, across + Rampart.TELLING * 4, "%s: a telling face in eight" % map_id)
-	assert_eq(cats, 1, "one cat, on the town's east wall")
+	assert_eq(cats, 1, "one cat, on the town's old east wall")
 
 
 ## The one flight up to the walk stands where nobody walked before, and comes
@@ -254,9 +254,9 @@ func test_a_save_from_before_wakes_inside_the_walls() -> void:
 	assert_eq(Ways.standing(town, Vector2i(40, 2)), INSIDE, "in the gate: just inside it")
 	assert_eq(Ways.standing(town, Vector2i(20, 2)), Vector2i(20, 3), "where the wall stands now: beside it")
 	assert_eq(Ways.standing(town, Vector2i(40, 30)), Vector2i(40, 30), "on the square, where it stood")
-	for outside: Vector2i in [Vector2i(25, 0), Vector2i(0, 20), Vector2i(83, 20)]:
+	for outside: Vector2i in [Vector2i(25, 0), Vector2i(0, 20), Vector2i(155, 20)]:
 		var woke := Ways.standing(town, outside)
-		assert_true(Rect2i(2, 3, 80, 40).has_point(woke), "out in the fields at %s: inside the walls (%s)" % [outside, woke])
+		assert_true(Rect2i(2, 3, 152, 40).has_point(woke), "out in the fields at %s: inside the walls (%s)" % [outside, woke])
 		assert_true(Ways.open_ground(town, woke), "on open ground (%s)" % woke)
 	var overworld := MapData.load_by_id("overworld")
 	assert_eq(Ways.standing(overworld, Vector2i(47, 42)), Vector2i(47, 41), "in the Reach's gate: on the road before it")

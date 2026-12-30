@@ -6,7 +6,7 @@ class_name Rampart
 ## à l'intérieur du village et l'entrée est pas claire ni la sortie"): its
 ## walk on top, its battlements, its face to the south, each cell's picture
 ## chosen by which of its four neighbours are wall too; a tower at each
-## corner; and where a road runs through, one gatehouse as wide as the road
+## corner and where two walls meet; and where a road runs through, one gatehouse as wide as the road
 ## and its two towers. The town and its ring draw the same gatehouse, so the
 ## two read as one place; while the Night of Ash's ruins still stand it is
 ## the one the fire left, and the Hamlet mends it. All of it stands among the
@@ -42,17 +42,17 @@ const BANNERS := 4
 ## One of them, its crown sewn on upside down.
 const SEWN_WRONG := {"town": Vector2i(28, 2)}
 ## What is there once in the whole world, by map and cell: the storks' nest on
-## one of the town's corners, the cat asleep on its east wall, and the way
+## one of the town's corners, the cat asleep on its old east wall, and the way
 ## onto its west one, where Upper Street ends: the steps by the cell their foot
 ## is on, the parapet open where they come up.
-const ONCE := {"town": {Vector2i(82, 43): "tower_storks", Vector2i(82, 20): "rampart_5_cat", Vector2i(1, 10): "rampart_5_landing"}}
+const ONCE := {"town": {Vector2i(82, 43): "tower_storks", Vector2i(82, 15): "rampart_5_cat", Vector2i(1, 10): "rampart_5_landing"}}
 const CLIMBS := {"town": {Vector2i(2, 12): "wall_steps"}}
 const STEPS := {1: Vector2i.UP, 2: Vector2i.RIGHT, 4: Vector2i.DOWN, 8: Vector2i.LEFT}
-## A run across, a run down, and the corners, by `mask`.
+## A run across, a run down, and the corners, with where one wall meets another, by `mask`.
 const ACROSS := 10
 const DOWN := 5
 const FAR_END := 4
-const CORNERS := [3, 6, 9, 12]
+const CORNERS := [3, 6, 9, 12, 7, 11, 13, 14]
 ## How many cells wide a layer of wall is: sorted among the actors, each row of
 ## a layer is one canvas item, and Godot lights one by a few lights only
 ## (MapView.LIGHT_BLOCK).

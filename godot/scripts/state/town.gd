@@ -512,11 +512,11 @@ static func brings(project_id: String) -> Array[String]:
 ## the ruins of what isn't rebuilt yet, the sites of what's planned and the
 ## houses each finished age raises included.
 static func town_patches(done: Array) -> Dictionary:
-	var out := {}
+	var out := land(done)
 	for ruin: Dictionary in ruins(done):
 		out.merge(ruin_tiles(ruin), true)
 	out.merge(stall_crates(done), true)
-	for site: Dictionary in sites(done):
+	for site: Dictionary in sites(done) + plots(done):
 		out.merge(site_tiles(site), true)
 	for entry: Dictionary in ages():
 		for candidate: Dictionary in entry["projects"]:
@@ -539,11 +539,40 @@ static func town_patches(done: Array) -> Dictionary:
 ## tile, for each age every one of whose projects is `done`.
 static func age_houses(done: Array) -> Dictionary:
 	var out := {}
-	for entry: Dictionary in ages():
-		if not (entry["projects"] as Array).all(func(candidate: Dictionary) -> bool: return candidate["id"] in done):
-			continue
+	for entry in _finished(done):
 		for house: Dictionary in entry.get("houses", []):
 			out.merge(house_tiles(house), true)
+	return out
+
+
+## The ages every one of whose projects is `done`, in order.
+static func _finished(done: Array) -> Array:
+	return ages().filter(func(entry: Dictionary) -> bool:
+		return (entry["projects"] as Array).all(func(candidate: Dictionary) -> bool: return candidate["id"] in done))
+
+
+## The ground each finished age lays (its `land`: every cell of a `rect` its
+## `tile`, a later one over an earlier): the Village opens the east gate, and the
+## Town clears the country past it for the avenue, its streets and the
+## esplanade before the castle's hill. The map's own cells are that country.
+static func land(done: Array) -> Dictionary:
+	var out := {}
+	for entry in _finished(done):
+		for patch: Dictionary in entry.get("land", []):
+			var rect := _rect(patch["rect"])
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					out[Vector2i(x, y)] = patch["tile"]
+	return out
+
+
+## The plots of the houses the building age raises that are staked out until it
+## is done (`plot`), as `sites` has the projects': the new quarter's.
+static func plots(done: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for house: Dictionary in age(building_age(done)).get("houses", []):
+		if house.get("plot", false):
+			out.append({"rect": _rect(house["rect"])})
 	return out
 
 

@@ -71,6 +71,8 @@ const WEST := Vector2i(6, 18)
 const STEAD := Vector2i(76, 36)
 ## Hortense's shop, a work of the board's (town.json's `pet_shop`).
 const PETS := Vector2i(22, 32)
+## The castle on its hill, past the east gate: a ruin until the hero signs for it.
+const CASTLE := Vector2i(131, 17)
 
 ## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
 ## things, `grows` one of what grows), with the age it comes at. Each door
