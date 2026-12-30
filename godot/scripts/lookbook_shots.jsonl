@@ -22,10 +22,10 @@
 # right round and settling, then walking up the street.
 {"shot": "walk", "area": "town", "map": "town", "cell": [38, 13], "time": "day", "walk": true}
 # Turning in the walk (PIX-293), filmed: down, then right with both keys
-# held a moment on the way (the diagonal), up then left the same way,
-# and down then right with no overlap; then a diagonal held and one key
-# let go.
-{"shot": "turn", "area": "town", "map": "town", "cell": [38, 13], "time": "day", "walk": true, "legs": "turn"}
+# held on the way (the diagonal), up then left the same way and on by the
+# diagonal down, and down then right with no overlap; then the last
+# diagonal held and one key let go.
+{"shot": "turn", "area": "town", "map": "town", "cell": [36, 25], "time": "day", "walk": true, "legs": "turn"}
 # Odo's store rising out of its ruin on the town's tour (PIX-264).
 {"shot": "rise", "area": "town", "map": "town", "at": "street", "time": "day", "rise": "odos_store"}
 # The Night of Ash (PIX-327, `ash`: the night at its fires for the shot
