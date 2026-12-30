@@ -157,15 +157,15 @@ QUARTER = {
         _p(feet=((3, -1), (-6, 4)), main=(-4, -4), off=(4, -2), lean=1),
         _p(feet=((-1, 0), (0, 3)), main=(-2, -2), off=(3, -1), lean=1, drop=1),
         _p(feet=((-5, 2), (4, 2)), main=(1, -1), off=(0, -2), lean=1, drop=-1),
-        _p(feet=((-6, 4), (3, -1)), main=(5, -3), off=(-4, -3), lean=1),
-        _p(feet=((0, 3), (-1, 0)), main=(3, -1), off=(-3, -2), lean=1, drop=1),
+        _p(feet=((-6, 4), (3, -1)), main=(5, -3), off=(-4, -3), lean=1, over='m'),
+        _p(feet=((0, 3), (-1, 0)), main=(3, -1), off=(-3, -2), lean=1, drop=1, over='m'),
         _p(feet=((4, 2), (-5, 2)), main=(-1, -1), off=(1, -2), lean=1, drop=-1)],
 }
 AWAY = {
     'idle': [_p(feet=((1, 0), (-1, 0))), _p(feet=((1, 0), (-1, 0)), drop=1), _p(feet=((1, 0), (-1, 0)), drop=1), _p(feet=((1, 0), (-1, 0)), shut=True)],
     'walk': [
-        _p(feet=((3, 1), (-6, 3)), main=(-5, -2), off=(4, -4), lean=1),
-        _p(feet=((-1, 0), (0, 3)), main=(-3, -1), off=(3, -2), lean=1, drop=1),
+        _p(feet=((3, 1), (-6, 3)), main=(-4, -2), off=(4, -4), lean=1, over='m'),
+        _p(feet=((-1, 0), (0, 3)), main=(-3, -1), off=(3, -2), lean=1, drop=1, over='m'),
         _p(feet=((-5, 0), (4, 4)), main=(0, -1), off=(0, -2), lean=1, drop=-1),
         _p(feet=((-6, 3), (3, 1)), main=(3, -5), off=(-4, -2), lean=1),
         _p(feet=((0, 3), (-1, 0)), main=(2, -3), off=(-3, -1), lean=1, drop=1),
@@ -342,13 +342,14 @@ def leg(c, p, i, clothes):
         return
     foot = GROUND - 2 - up
     hx = (21 if side else (24 - hips if x < 23 else 24 + hips - w)) + (p['lean'] // 2 if side else 0)
+    stands = p['action'] == 'idle' and p['facing'] != 'side'
     if side and p['facing'] != 'side':
-        hx += -1 if (i == 0) == (p['facing'] == 'quarter') else 2
+        hx += -1 if (i == 0) == (p['facing'] == 'quarter') else 2 + stands
     m = np.zeros((CELL, CELL), bool)
     n = max(1, foot - 1 - p['hip'])
     for y in range(p['hip'], foot):
         t = (y - p['hip']) / n
-        bend = (1.5 if up > 1 else .6) * math.sin(math.pi * min(1, t)) if side else 0
+        bend = (1.5 if up > 1 else .6) * math.sin(math.pi * min(1, t)) if side and not stands else 0
         q = round(hx + (x - hx) * t + bend)
         m[y, q:q + w] = True
     paint(c, m, (legs[0], legs[1] - far))
@@ -363,6 +364,8 @@ def leg(c, p, i, clothes):
     elif side:
         s[foot - high + 1:foot + 1, x:x + w] = True
         s[foot - (p['facing'] == 'away'), x + w] = True
+        if p['facing'] == 'quarter':  # its toe towards us
+            s[foot - 1, x + w], s[foot, x] = True, False
     else:
         s[foot - high + 1:foot + 1, x:x + w] = True
     paint(c, s, (boots[0], boots[1] - far), edge=False)
@@ -450,7 +453,7 @@ def body(facing, column, clothes, build='medium', skin='skin', extra=None):
     if not p['tuck'] or back:
         trunk(c, p, clothes)
     add(c, p, 'chest')
-    near = 'm' if side else p['over']  # the arms before everything: what hangs at the hip goes under them
+    near = 'm' if p['facing'] == 'side' else p['over']  # the arms before everything: what hangs at the hip goes under them
     for w in 'om':
         if w not in behind and w not in near:
             arm(c, p, w, clothes, skin)

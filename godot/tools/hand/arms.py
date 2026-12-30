@@ -158,7 +158,7 @@ def on_back(kind, p):
                 'quarter': ((15 + x, 26 + y), 118), 'away': ((27 + x, 25 + y), 68)}[f]
     if kind == 'dagger':  # hilt up as a sword's, and shorter
         return {'side': ((14 + x, 23 + y), 287), 'front': ((13 + x, 22 + y), 303), 'back': ((33 + x, 22 + y), 237),
-                'quarter': ((13 + x, 23 + y), 295), 'away': ((30 + x, 22 + y), 246)}[f]
+                'quarter': ((13 + x, 23 + y), 295), 'away': ((31 + x, 21 + y), 230)}[f]
     up = kind in ('axe', 'hammer', 'staff')  # carried head up; a sword hilt up
     if f == 'side':
         return ((18 + x, 28 + y), 108) if up else ((14 + x, 22 + y), 287)
@@ -167,7 +167,7 @@ def on_back(kind, p):
     if f == 'quarter':
         return ((19 + x, 28 + y), 118) if up else ((13 + x, 22 + y), 295)
     if f == 'away':
-        return ((23 + x, 27 + y), 62) if up else ((30 + x, 21 + y), 246)
+        return ((23 + x, 27 + y), 62) if up else ((31 + x, 20 + y), 230)
     return ((25 + x, 27 + y), 52) if up else ((33 + x, 21 + y), 237)
 
 
@@ -257,11 +257,17 @@ SHIELDS = {
 }
 
 
-# Half turned: its face from before, its inside from behind.
-for _shape in SHIELDS.values():
-    _w = max(map(len, _shape['front']))
-    _shape['quarter'] = [r[:1] + r[2:_w // 2] + r[_w // 2 + 1:] for r in _shape['front']]
-    _shape['away'] = [r[:1] + r[2:_w // 2] + r[_w // 2 + 1:] for r in _shape['back']]
+# Half turned: its face from before, the crest gone to its far side, and its inside from behind.
+HALF = {
+    'buckler': ['..lss.', '.lsmmd', 'lsmmmd', 'ssmrxd', 'ssmxxd', 'smmmdd', '.smmd.', '..ddD.'],
+    'kite': ['lssssd', 'lsmmmd', 'ssmmmd', 'sspppd', 'ssPrrd', 'ssPPhd', 'ssmmdd', '.smmmd', '.ssmdd', '..smd.', '...d..'],
+    'tower': ['.lssss.', 'lssmmmd', 'lssssdd', 'ssmmmmd', 'ssmmmmd', 'ssspppd', 'sssPrPd', 'sssPPhd', 'smmmmdd', 'ssssddd', 'smmmddd', 'smmmddD', '.ddddD.'],
+    'mantle': ['.uUuUu.', 'uUvuUvu', 'lUvUsvv', 'lssmsmd', 'lsmdsmd', 'lsmsmdd', 'lsmdsmd', 'ssmsmdD', 'smmdmdD', 'smdDmdD', 'sm.Dmd.', '.d..d..'],
+    'orb': SHIELDS['orb']['front'],
+}
+for _shape, _rows in SHIELDS.items():
+    _w = max(map(len, _rows['back']))
+    _rows.update(quarter=HALF[_shape], away=_rows['back'] if _shape == 'orb' else [r[:1] + r[2:_w // 2] + r[_w // 2 + 1:] for r in _rows['back']])
 
 
 def shield(shape, facing, column):
@@ -282,7 +288,7 @@ def shield(shape, facing, column):
         if p['action'] in ('idle', 'walk', 'staff') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
             x = max(x, p['off_shoulder'][0] + 4)
         if facing == 'quarter':
-            x = max(x, p['off_shoulder'][0] + 1)
+            x = max(x, p['off_shoulder'][0] + 2)
         if facing == 'away':
             x = min(x, p['off_shoulder'][0] - 1)
         x += {'front': 2, 'side': 3, 'back': -1, 'quarter': 2, 'away': -1}[facing]

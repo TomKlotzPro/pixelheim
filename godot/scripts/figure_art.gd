@@ -16,9 +16,9 @@ class_name FigureArt
 ## Three rows are a person: front, side (to the right), back; five, the hero,
 ## whose last two are the ways between, down and right, then up and right. Two
 ## are a beast: towards us and away, both going right. The left is the right,
-## mirrored. A
-## sheet wider than a phone's browser takes is folded: its "line" is how many
-## columns stand on a line, the rest on further lines of as many rows.
+## mirrored. A sheet wider than a phone's browser takes is folded: its "line"
+## is how many columns stand on a line, the rest on further lines of as many
+## rows.
 
 const FAMILY := "ours"
 const FOLDER := "res://assets/world/"

@@ -169,7 +169,7 @@ func test_the_lantern_hangs_from_the_hero_in_every_frame() -> void:
 	var body := HeroArt._image("body_plain")
 	var lantern := HeroArt.lantern().get_image().get_region(Rect2i(0, 0, HeroArt.LANTERN_CELL, HeroArt.LANTERN_CELL))
 	for action: String in ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death"]:
-		for way: String in ["down", "right", "up"]:
+		for way: String in ["down", "right", "up"] + (["down_right", "up_right"] if action in ["idle", "walk"] else []):
 			for frame in int((FigureArt.BLOWS[action] as Array).size() if FigureArt.BLOWS.has(action) else rig[action]["frames"]):
 				var ring: Variant = HeroArt.ring("%s_%s" % [action, way], frame)
 				var said := "%s %s %d" % [action, way, frame]
@@ -177,7 +177,7 @@ func test_the_lantern_hangs_from_the_hero_in_every_frame() -> void:
 					assert_true(action == "death" and frame > 0, said + ": only gone when they are down")
 					continue
 				var corner := Vector2i(ring - HeroArt.LANTERN_RING) + Vector2i.ONE * (HeroArt.CELL / 2)
-				var cell := Vector2i(FigureArt.drawn(action, frame), ["down", "right", "up"].find(way)) * HeroArt.CELL
+				var cell := Vector2i(FigureArt.drawn(action, frame), FigureArt.HERO[way][0]) * HeroArt.CELL
 				var touching := false
 				for y in HeroArt.LANTERN_CELL:
 					for x in HeroArt.LANTERN_CELL:

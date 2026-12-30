@@ -3,9 +3,9 @@ extends GutTest
 ## clock; the motion check's still frame holds; a walk carries on through a
 ## turn and shows its side turning right round; a diagonal holds the facing;
 ## a stop holds the last step a breath; and Reduce motion walks level. And
-## where a sheet draws eight ways (PIX-293; a hand-made one here: ours draw
-## four), a diagonal walks facing it, a quarter turn passes the way between,
-## and a stick near a line between two ways doesn't flicker.
+## where a sheet draws eight ways (PIX-293), as the hero's does, a diagonal
+## walks facing it, a quarter turn passes the way between, and a stick near a
+## line between two ways doesn't flicker.
 
 const TICK := 1.0 / 60.0
 
@@ -27,22 +27,21 @@ func _hero() -> AnimatedSprite2D:
 	return sprite
 
 
-## A walker made here: it draws the ways between the four too, and rises a
-## pixel as its feet pass (its first and third frames).
-func _eight() -> AnimatedSprite2D:
+## A walker made here: it rises a pixel as its feet pass (its first and third
+## frames).
+func _bobbing() -> AnimatedSprite2D:
 	var sheet := Image.create(32, 16, false, Image.FORMAT_RGBA8)
 	sheet.fill_rect(Rect2i(4, 3, 8, 12), Color.WHITE)
 	sheet.fill_rect(Rect2i(20, 4, 8, 12), Color.WHITE)
 	var atlas := ImageTexture.create_from_image(sheet)
 	var sprite: AnimatedSprite2D = autofree(AnimatedSprite2D.new())
 	sprite.sprite_frames = SpriteFrames.new()
-	for way: String in Gait.EIGHT:
-		sprite.sprite_frames.add_animation("walk_" + way)
-		for i in 4:
-			var frame := AtlasTexture.new()
-			frame.atlas = atlas
-			frame.region = Rect2(16 * (i % 2), 0, 16, 16)
-			sprite.sprite_frames.add_frame("walk_" + way, frame)
+	sprite.sprite_frames.add_animation("walk_right")
+	for i in 4:
+		var frame := AtlasTexture.new()
+		frame.atlas = atlas
+		frame.region = Rect2(16 * (i % 2), 0, 16, 16)
+		sprite.sprite_frames.add_frame("walk_right", frame)
 	return sprite
 
 
@@ -109,14 +108,13 @@ func test_the_walk_carries_on_through_a_turn() -> void:
 
 
 ## PIX-293: Tom found the hero turning a quarter in one frame, down to right
-## as he let go of a key. Shade draws the ways between, so the turn passes
-## through one: down, down and right a moment, right - one smooth step, the
-## stride carrying on through all three.
+## as he let go of a key. The hero is drawn the ways between, so the turn
+## passes through one: down, down and right a moment, right - one smooth step,
+## the stride carrying on through all three.
 func test_a_quarter_turn_passes_the_way_between() -> void:
-	var sprite := _eight()
+	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
-	assert_true(gait.eight_ways(), "this sheet draws eight ways")
-	assert_false(Gait.new(_hero(), Figures.plain("warrior")).eight_ways(), "the hero's four")
+	assert_true(gait.eight_ways(), "the hero is drawn eight ways")
 	gait.walk("down", 0.0, 0.0)
 	gait.walk("down", 9.0, 0.1)
 	var phase := gait.phase
@@ -131,7 +129,7 @@ func test_a_quarter_turn_passes_the_way_between() -> void:
 
 
 func test_a_diagonal_is_walked_facing_it() -> void:
-	var sprite := _eight()
+	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
 	gait.walk("up", 0.0, 0.0)
 	# Up, then left held too: an eighth of a turn, at once.
@@ -177,7 +175,7 @@ func test_what_a_turn_passes_through() -> void:
 
 
 func test_a_hand_turn_and_a_stop_settle_the_way() -> void:
-	var sprite := _eight()
+	var sprite := _hero()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
 	gait.walk("down", 0.0, 0.0)
 	gait.walk("right", 1.5, TICK)
@@ -227,7 +225,7 @@ func test_a_stop_holds_the_last_step_a_breath() -> void:
 
 func test_a_walk_rises_as_the_feet_pass() -> void:
 	# A four-beat walk: rise, step, rise, the other step, a pixel's bob.
-	assert_eq(Figures.rises(_eight().sprite_frames, "walk_right"), PackedInt32Array([1, 0, 1, 0]))
+	assert_eq(Figures.rises(_bobbing().sprite_frames, "walk_right"), PackedInt32Array([1, 0, 1, 0]))
 
 
 ## Our people keep a foot on the ground line in every step, whoever walks and
@@ -247,8 +245,25 @@ func test_our_people_walk_on_their_ground_line() -> void:
 	assert_true(Figures.walk_of(hero)["level"], "the hero's hop is set down with Reduce motion")
 
 
+## On a diagonal one foot goes before the other down the picture too: a run
+## that hops as it does seen from the side, and is levelled by as much.
+func test_a_diagonal_hops_as_the_side_does() -> void:
+	var sprite := _hero()
+	var gait := Gait.new(sprite, Figures.plain("warrior"))
+	GameState.settings.reduce_motion = true
+	for way: String in ["right", "down_right", "up_right", "down_left", "up_left"]:
+		gait.halt()
+		gait.walk(way, 0.0, 0.0)
+		var down: Array[float] = []
+		for step in 6:
+			down.append(sprite.offset.y)
+			gait.walk(way, gait.stride, 0.1)
+		assert_eq(sprite.animation, StringName("walk_" + way))
+		assert_eq(down, [0.0, 0.0, 1.0, 0.0, 0.0, 1.0] as Array[float], way)
+
+
 func test_reduce_motion_walks_level() -> void:
-	var sprite := _eight()
+	var sprite := _bobbing()
 	var gait := Gait.new(sprite, Figures.plain("warrior"))
 	gait.level = true
 	gait.walk("right", 0.0, 0.0)

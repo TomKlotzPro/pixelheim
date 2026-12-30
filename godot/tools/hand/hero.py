@@ -97,12 +97,12 @@ def satchel(c, p, when):
         y = p['hip'] - 2 + late
         letter = ['4444443', '4wwwwW3', '4wwrWv3', '4wWWvv2', '3333322', '.22221.']
         flap = ['4444443', '4333332', '4333332', '43g3322', '3333322', '.22221.']
-        x = {'front': 14, 'side': 15 + swing, 'back': 27, 'quarter': 14 + swing, 'away': 24 + swing}[f]
+        x = {'front': 14, 'side': 15 + swing, 'back': 27, 'quarter': 13 + swing, 'away': 25 + swing}[f]
         m = np.zeros((rig.CELL, rig.CELL), bool)
         m[y:y + 6, x:x + 7] = True
         c.shade(grow(m) & ~m, -2)
         c.map(x, y, flap if f in ('back', 'away') or p['action'] == 'give' else letter, KEY)
-        if f in rig.ASIDE or 'm' in p['over']:  # round a hand that passes before the bag, leather: no paper, no clasp
+        if f == 'side' or 'm' in p['over']:  # round a hand that passes before the bag, leather: no paper, no clasp
             near = grow(rig.limb([p['shoulder'], p['hand']], 2)) & m
             near[y + 5] = False
             c.c[near & (c.c // 8 != RAMP['timber'])] = C('timber', 3)
@@ -279,7 +279,7 @@ def cuffs(stuff):
     def draw(c, p, when):
         side = p['facing'] in rig.ASIDE
         for w, a, b in (('m', p['shoulder'], p['hand']), ('o', p['off_shoulder'], p['off_hand'])):
-            near = side or w in p['over']  # drawn after what hangs at the hip
+            near = p['facing'] == 'side' or w in p['over']  # drawn after what hangs at the hip
             if w in p['under'] or (side and w == 'o') or when != ('over' if near else 'hip'):
                 continue
             dx, dy = a[0] - b[0], a[1] - b[1]
@@ -339,17 +339,20 @@ def wardrobe():
         'leather_armor': (leather, wear(  # laced; one patch of it was a cow's
             part('chest', 1, {'front': (19, ['....L.L...', '.....L....', '....L.L...', '..........', '......kwws', '......wwks', '......wkks']),
                               'side': (20, ['......L.', '.......L', '......L.', '........', '.....kws', '.....wks']),
-                              'back': (19, ['....c.....', '....c.....', '....c.....', '..........', '....c.....', '....c.....', '....c.....'])},
+                              'back': (19, ['....c.....', '....c.....', '....c.....', '..........', '....c.....', '....c.....', '....c.....']),
+                              'quarter': (19, ['.....L.L.', '......L..', '.....L.L.', '.........', '......kww', '......wwk', '......wkk'])},
                  tones('timber', 3, k=C('jet', 2), w=W['w'], s=C('timber', 5), L=C('thatch', 4))),
             caps(tones('timber', 4, g=C('timber', 2))), *bag)),
         'iron_armor': (iron, wear(plates('stone', 3), *bag)),
         'mage_robe': (mage, wear(hem(mage, ('gilt', 3)), cuffs(('gilt', 3)),
             part('chest', 1, {'front': (19, ['...G......', '..GnG...n.', '...G......', '..........', '......n...', '.n...nGn..', '......n...', '..n......n']),
                               'side': (20, ['....n...', '...nGn..', '....n...', '........', '..n.....', '.....n..', '.n......']),
-                              'back': (19, ['......G...', '.n...GnG..', '......G...', '..........', '..n.......', '.nGn...n..', '..n.......', '......n...'])}, GOLD), *short)),
+                              'back': (19, ['......G...', '.n...GnG..', '......G...', '..........', '..n.......', '.nGn...n..', '..n.......', '......n...']),
+                              'quarter': (19, ['.....G...', '....GnG..', '.....G...', '.........', '.......n.', '..n...nGn', '.......n.', '...n.....']),
+                              'away': (20, ['...G.....', '..GnG....', '...G.....', '.........', '......n..', '.n...nGn.', '......n..', '..n......'])}, GOLD), *short)),
         'traveler_cloak': (look('timber', 2, sleeve=('plaster', 4)), wear(under, cloak('thatch', 3),
             part('over', 1, {'front': (23, ['gn'])}, GOLD),
-            part('over', 6, {'back': (18, ['RrRr', 'rRrR', 'RrRr'])}, dict(R=C('water', 2), r=C('water', 1))), collar, in_hand)),
+            part('over', 6, {'back': (18, ['RrRr', 'rRrR', 'RrRr']), 'away': (20, ['RrR', 'rRr', 'RrR'])}, dict(R=C('water', 2), r=C('water', 1))), collar, in_hand)),
         'shadow_cloak': (look('jet', 1, sleeve=('jet', 2), legs=('jet', 1), belt=('lilac', 0)), wear(under, cloak('lilac', 0, ragged=True, lining=('jet', 0)),
             part('over', 1, {'front': (22, ['wW.', 'W..', 'Ww.'])}, KEY), collar, in_hand)),
         'scaled_mail': (scaled, wear(cloak('umber', 2, cape=True),
@@ -359,20 +362,21 @@ def wardrobe():
             caps(tones('pine', 4, g=C('hair', 2))), *bag)),
         'runic_armor': (runic, wear(cloak('lilac', 1, cape=True), plates('stone', 2, RUNE['q'], RUNE['q']), *bag,
             part('chest', 2, {'front': (22, ['v.v.v', 'v.v.v', '.vvv.', '..v..', '..v..', '..v..']), 'side': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.']),
-                              'back': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.'])}, RUNE),
-            part('over', 2, {'front': (17, ['vv..........vv']), 'back': (17, ['vv..........vv']), 'side': (21, ['.vv.'])}, RUNE))),
+                              'back': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.']), 'quarter': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.', '.v.'])}, RUNE),
+            part('over', 2, {'front': (17, ['vv..........vv']), 'back': (17, ['vv..........vv']), 'side': (21, ['.vv.']),
+                             'quarter': (17, ['...........v', '.vv.........']), 'away': (18, ['v...........', '..........vv'])}, RUNE))),
         'city_plate': (city, wear(cloak('blue', 1, cape=True), plates('silver', 2, C('gilt', 3), C('gilt', 2)),
-            part('chest', 2, {'front': (22, ['BBBq', 'BwBq', 'wwwq', '.Bq.'])}, {'q': C('blue', 1), 'B': C('blue', 2), 'w': C('plaster', 5)}), *bag)),
+            part('chest', 2, {'front': (22, ['BBBq', 'BwBq', 'wwwq', '.Bq.']), 'quarter': (24, ['BBq', 'Bwq', 'wwq', '.q.'])}, {'q': C('blue', 1), 'B': C('blue', 2), 'w': C('plaster', 5)}), *bag)),
         'oilskin_coat': (oil, wear(
             part('chest', 0, {'front': (19, ['+a...c....', '.a.g.cg...', '.....c....', '.a.g.cg...', '.....c....', 'aa.g.cg.cc', '.....c....', '+a...c....', 'aa...c..cc']),
                               'side': (20, ['.......c', '......gc', '.......c', '......gc', '.......c', 'aa....gc', '.......c']),
                               'back': (19, ['...aa.....', '....c.....', '....c.....', '..........', '...gccg...', '....c.....', '....c.....', '....c.....'])}, tones('woad', 2, g=C('gilt', 3))),
-            part('hip', 5, {'front': (26, ['v.v', 'Ss.', 'sS.'])}, {'v': C('silver', 3), 'S': C('silver', 2), 's': C('silver', 1)}), *bag)),
+            part('hip', 5, {'front': (26, ['v.v', 'Ss.', 'sS.']), 'quarter': (25, ['v.v', 'Ss.', 'sS.'])}, {'v': C('silver', 3), 'S': C('silver', 2), 's': C('silver', 1)}), *bag)),
         'blackiron_plate': (black, wear(cloak('tile', 1, ragged=True, cape=True), plates('blackiron', 2, EMBER['e'], EMBER['q']),
             part('chest', 2, {'front': (22, ['.E..', 'eEe.', '.e..']), 'side': (24, ['.E', 'eE', '.e'])}, EMBER), *bag)),
         'warden_hauberk': (warden, wear(cuffs(('thatch', 3)), cloak('water', 2, cape=True), rings('silver', 2, warden), hem(warden, ('thatch', 3), 2), *bag,
             part('chest', 2, {'front': (22, ['w.w.w', 'wwwww', '.www.', '.w.w.', '.w.w.']), 'side': (24, ['w.w', 'www', 'www', 'w.w']),
-                              'back': (24, ['w.w', 'www', 'www', 'w.w'])}, {'w': C('water', 1)}))),
+                              'back': (24, ['w.w', 'www', 'www', 'w.w']), 'quarter': (24, ['w.w', 'www', 'www', 'w.w', 'w.w'])}, {'w': C('water', 1)}))),
         'frostweave_robe': (frost, wear(hem(frost, ('plaster', 5), 2), cuffs(('plaster', 5)), satchel, in_hand, fur('plaster', 4))),
         'knights_mail': (knight, wear(cloak('red', 1, cape=True), rings('silver', 2, knight),
             part('chest', 0, {'front': (21, ['RrrrrX', 'Rrgrrx', 'RggnrX', 'Rrgrrx', 'nnnnnn', 'Rrrrrx', 'Rrrrrx', 'rrrrxx', '.rrxx.']), 'side': (23, ['rrrx', 'rrrx', 'rrrx', 'rrrx', 'nnnn', 'rrrx', 'rrrx', 'rrxx']),
@@ -383,16 +387,18 @@ def wardrobe():
                               'back': (19, ['..bb..bb..', '.bbb.bbbnn', '..nn...nn.', '..........', '.nnn.bbb..', '..n.bbb.nn', '.bb..n....'])},
                  {'b': C('moss', 3), 'n': C('timber', 2), 'L': C('thatch', 4)}),
             part('over', 0, {'front': (16, ['..a+ab....bbbc..', '.a+abbabbabbbcc.', '.ab.bba.bbb.bcc.', '..b..b...b...c..']), 'side': (18, ['..a+abb.', '.a+abbbc', '.ab.bb.c', '..b..b..']),
-                             'back': (16, ['..a+abbabbabbc..', '.a+abbabbabbbcc.', '.ab.bba.bbb.bcc.', '..b..b...b...c..'])}, tones('moss', 3, **{'+': C('leaf', 5)}), edge=True), *bag)),
+                             'back': (16, ['..a+abbabbabbc..', '.a+abbabbabbbcc.', '.ab.bba.bbb.bcc.', '..b..b...b...c..']),
+                             'quarter': (16, ['...a+ab...bc.', '.a+abbabbbbcc', 'a+abbabbb.bcc', '.ab.bb.b...c.', '..b..b.......']),
+                             'away': (18, ['.a+abbabbbc..', 'a+abbabbabbbc.', '.ab.bbabbabbcc', '..b..b.bb.bbc.', '.........b..c.'])}, tones('moss', 3, **{'+': C('leaf', 5)}), edge=True), *bag)),
         'silkweave_robe': (silk, wear(hem(silk, ('lilac', 1)), cuffs(('lilac', 1)),
             part('chest', 1, {'front': (19, ['....cc....', '....cL....', '....c.L...', '..........', '......LL..', '....LL..L.', '..LL......', '.L........']),
                               'side': (20, ['....L...', '.....L..', '........', '...LL...', '.LL..L..', 'L.....L.']),
                               'back': (19, ['..L.......', '...LL.....', '.....LL...', '..........', '......LL..', '....LL....', '..LL......', '.L........'])}, tones('silver', 3, L=C('lilac', 1))), *short)),
         'resignation_mail': (quit_, wear(cloak('blue', 1, cape=True), rings('blue', 1, quit_), *bag,
             part('chest', 2, {'front': (21, ['wwwwwww', 'vwwwwwv', 'wvwwwvw', 'wwvrvww', 'WWWWWWW']), 'side': (24, ['www', 'vwv', 'wrw', 'WWW']),
-                              'back': (24, ['wrw', 'wvw', 'wvw', 'WWW'])}, dict(KEY, v=C('plaster', 2)), edge=True))),
+                              'back': (24, ['wrw', 'wvw', 'wvw', 'WWW']), 'quarter': (22, ['wwwwww', 'vwwwwv', 'wvwwvw', 'wwvrww', 'WWWWWW'])}, dict(KEY, v=C('plaster', 2)), edge=True))),
         'nobodys_cloak': (look('water', 1, sleeve=('water', 2), belt=('timber', 1)), wear(under, cloak('water', 3, lining=('water', 0)),
-            part('hip', 2, {'front': (26, ['.ss', '.sS', '.S.', '.S.']), 'side': (25, ['ss', 'sS', 'S.', 'S.'])}, {'s': C('silver', 4), 'S': C('silver', 2)}), collar, in_hand)),
+            part('hip', 2, {'front': (26, ['.ss', '.sS', '.S.', '.S.']), 'side': (25, ['ss', 'sS', 'S.', 'S.']), 'quarter': (25, ['ss', 'sS', 'S.', 'S.'])}, {'s': C('silver', 4), 'S': C('silver', 2)}), collar, in_hand)),
         **{'plain_' + n: worn for n, worn in classes().items()},
     }
 
@@ -412,7 +418,7 @@ def ragged(clothes, dark, deep=None):
 def one_cap(k):
     """A cap on their right shoulder alone, `k` as for `caps`."""
     return part('over', 1, {'front': (16, ['.aa.', 'a+ab', 'aabc', 'gggg']), 'side': (20, ['.aabb.', 'a+aabc', 'aaabbc', 'gggggg']), 'back': (28, ['.aa.', 'aabb', 'abbc', 'gggg']),
-                             'quarter': (16, ['......', '.aabb.', 'a+aabc', 'aaabbc', 'gggggg']), 'away': (26, ['......', '.aabb.', 'a+abbc', 'aabbbc', 'gggggg'])}, k, edge=True)
+                             'quarter': (16, ['.....', '.aab.', 'a+abc', 'aabbc', 'ggggg']), 'away': (27, ['.....', '.aab.', 'a+bbc', 'aabbc', 'ggggg'])}, k, edge=True)
 
 
 def classes():
@@ -447,10 +453,13 @@ def classes():
         'ranger': (green, wear(
             part('chest', 2, {'front': (22, ['LwwL', '.LL.', 'L..L']), 'side': (26, ['L.', '.L', 'L.'])}, {'L': C('thatch', 4), 'w': C('plaster', 4)}), cuffs(('timber', 3)),
             part('over', 0, {'front': (16, ['..aaabbbbbbbbc..', '.a+abbbbbbbbbcc.', 'a+abbc....bbbbcc', '.bbc........bcc.']), 'side': (18, ['..aabbb.', '.a+abbbc', 'a+abbbbc', '.bbbbcc.']),
-                             'back': (16, ['..aaabbbbbbbbc..', '.a+abbbbbbbbbcc.', 'a+abbbbbbbbbbbcc', '.bbc..cbbc..bcc.'])}, tones('pine', 3), edge=True), *bag)),
+                             'back': (16, ['..aaabbbbbbbbc..', '.a+abbbbbbbbbcc.', 'a+abbbbbbbbbbbcc', '.bbc..cbbc..bcc.']),
+                             'quarter': (16, ['..aaabbbbbbbc.', '.a+abbbbbbbbcc', 'a+abbbbc...bcc', 'aabbbcc....bc.', '.bbbc.........']),
+                             'away': (18, ['.aaabbbbbbbc..', 'a+abbbbbbbbbc.', 'aabbbbbbbbbbcc', '.bbbbbbbbbbbcc', '..bc..cbbbbbc.'])}, tones('pine', 3), edge=True), *bag)),
         'paladin': (arming, wear(
             part('chest', 0, {'front': (21, ['abbbbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'tttttt', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'cccccc']), 'side': (23, ['abbc', 'abbc', 'abbc', 'abbc', 'abbc', 'tttt', 'abbc', 'abbc', 'abbc', 'abbc', 'cccc']),
-                              'back': (21, ['abbbbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'tttttt', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'cccccc'])}, dict(tones('amber', 4), c=C('amber', 2), w=C('plaster', 5), t=C('timber', 2)), edge=True),
+                              'back': (21, ['abbbbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'tttttt', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'cccccc']),
+                              'quarter': (22, ['abbbc', 'abwwc', 'abwwc', 'abwwc', 'abwwc', 'ttttt', 'abwwc', 'abwwc', 'abwwc', 'abwwc', 'abwwc', 'ccccc'])}, dict(tones('amber', 4), c=C('amber', 2), w=C('plaster', 5), t=C('timber', 2)), edge=True),
             cuffs(('timber', 2)), *bag)),
         'necromancer': (mourning, wear(cuffs(('lilac', 1)),
             part('chest', 1, {'front': (19, ['..d..wd...', '.....kd...', '.....wd...', '..........', '.....wd...', '.....kd...', '.....wd...', '.....kd...', '.....kd...', '.....kd...', '.....kd...']),
@@ -694,7 +703,7 @@ HELMS = {
             ..bbckkkkkkkkkkkc..
             ..bbckkkkekkekkkc..
             ...bbcbbbbarrbbcc..
-            ....cc.ccccbbccc...'''.split()),
+            ....ccbccccbbccc...'''.split()),
         'away': (-5, -4, '''
             AA...............BD
             AB....aaRrab.....BD
@@ -703,10 +712,10 @@ HELMS = {
             .AABaaabRrbbcbbABD.
             ..ABBabbbRrbbbbBD..
             ...DEabcbrrbcbcBD..
-            ...a+accbbrrbbcbrr.
-            ...aabbcbbbrcbbcbrc
-            ...aabcbbbbbbcbbkkc
-            ....abbcbbcbbcbbcc.
+            ...a+accbbrrbbcbbr.
+            ...aabbcbbbrcbbcbrr
+            ...aabcbbbbbbcbbkbd
+            ....abbcbbcbbcbbccd
             .....cbbbbbbbbbcd..
             ......cc.cc.cc.....'''.split())}),
     'greymaw_hood': (tones('stone', 3, k=INK, P=C('petal', 1), w=C('plaster', 4), W=C('plaster', 3), t=C('plaster', 5)), {
@@ -767,13 +776,13 @@ HELMS = {
             .aab....aabc.
             .aaababbbPbc.
             .aabaabbbbbc.
-            .aa+accbbbbcc
-            aaa+acdbbbbkk
-            aabbbbcdbbbwk
-            aabbbbccbbbWc
+            .aa+accbbbbc.
+            aaa+acdbbbbcc
+            aabbbbcdbbbcc
+            aabbbbccbbbbc
             aabbabccbcbb.
             abbbabbbbcbb.
-            .abb.b.bbbcc.
+            .abb.b.bbbc..
             ..b..b....c..'''.split())}),
     'oilskin_hood': (tones('woad', 2, s=C('plaster', 3), **BRASS), {
         'front': (-2, -3, '''
@@ -924,15 +933,15 @@ HELMS = {
             .Y...............Y.
             YO..............YO.
             Oo.....aabb.....Oo.
-            oh....a+b+bb....oi.
+            oh....a+abbb....oi.
             hhi..a+a+bbbc..hhi.
-            .hhhia+a+bbbcchhi..
-            ..hhhia+ab+bbbhij..
-            ...iija+ab+bbcjj...
-            ....aaabb+bbbbc....
+            .hhhiaa+abbbcchhi..
+            ..hhhiaa+abbbbhij..
+            ...iijaa+abbbcjj...
+            ....aaab+bbbbbc....
             ...Fffjffhjfhhjjj..
-            ...aaabbbbbbbbbkkc.
-            ...aabbbcbbbbbbkkc.
+            ...aaabbbbbbbbbbkc.
+            ...aabbbcbbbbbbbkc.
             ....abbbbbbbbbbcc..
             .....cccccccccd....'''.split())}),
     'warden_helm': (tones('slate', 3, T=C('tide', 5), t=C('tide', 4), u=C('tide', 3), U=C('tide', 2), p=C('mist', 4), P=C('tide', 4), **SLIT), {
@@ -1074,7 +1083,7 @@ HELMS = {
             i..555545l.....L43
             ...555455l.....L43
             ...555554l.....L43
-            ...5555455l...L443
+            ...555545l...LL443
             ...55545544LLL443.
             ....4555455444433.
             .....45.44.4543...'''.split()),
@@ -1262,8 +1271,8 @@ def body(name, clothes, extra):
 
 
 def blown(p, rows):
-    """Their hair in profile as they run: its ends fly back a pixel, all but as a foot lands."""
-    if p['facing'] != 'side' or p['action'] != 'walk' or p['frame'] % 3 == 0:
+    """Their hair as they run, seen from their side or half from it: its ends fly back a pixel, all but as a foot lands."""
+    if p['facing'] not in rig.ASIDE or p['action'] != 'walk' or p['frame'] % 3 == 0:
         return rows
     long = lambda r: r.replace('.' + r.lstrip('.')[0], r.lstrip('.')[0] * 2, 1)
     return [long(r) if j >= len(rows) - 2 - p['frame'] % 3 and r[0] == '.' else r for j, r in enumerate(rows)]

@@ -45,7 +45,8 @@ func _ready() -> void:
 		add_child(part)
 		_halves.append(part)
 	_breathe()
-	_into = "walk_" + String(hero.sprite.animation).get_slice("_", 1)
+	var drawn := String(hero.sprite.animation)
+	_into = "walk" + drawn.substr(drawn.find("_"))
 	hero.drawing.show_shadow(false)
 	hero.sprite.hide()
 
