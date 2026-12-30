@@ -125,7 +125,7 @@ tidecaller-leave | --map seacave_grotto --at 21,17 fight --foe tidecaller --foe-
 # The Seam Warden's end: its bar gone once it falls (PIX-288), a way out
 # where it fell far from the ore cage, and straight up by it to the
 # pithead (PIX-292).
-seamwarden-bar | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --wait 4 | map=shafts_blackseam fell=1 bossbar=none shortcut=open wayout=\(31, 4\);\(25, 11\) | dungeon combat
+seamwarden-bar | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --wait 6.5 | map=shafts_blackseam fell=1 bossbar=none shortcut=open wayout=\(31, 4\);\(25, 11\) | dungeon combat
 seamwarden-out | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --then-walk r,1 --wait 0.4 | map=blackiron cell=\(2[78], [56]\) bossbar=none | dungeon travel combat
 # Whoever goes a floor up and comes back finds that stair still there, by its lair.
 seamwarden-stays | --map shafts_blackseam --hunted seam_warden | map=shafts_blackseam wayout=\(31, 4\);\(26, 11\) | dungeon travel

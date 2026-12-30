@@ -30074,7 +30074,7 @@ msgstr "hier"
 
 #: scripts/state/spoils.gd
 msgid "%s leaves you %s!"
-msgstr "%s vous laisse %s !"
+msgstr "%s vous laisse ceci : %s."
 
 #: scripts/state/spoils.gd
 msgid "Foraging reached %d!"

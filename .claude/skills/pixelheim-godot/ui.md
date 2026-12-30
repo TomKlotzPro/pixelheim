@@ -10,7 +10,7 @@ Flags, flows and pictures are in `verify.md`, the words themselves and their Fre
 
 | Extend | For | Read beside it |
 |---|---|---|
-| `LedgerScreen` | rows to choose, a card, one thing E does: the bank, a board, the chest at home | `bounty_screen.gd`, `bank_screen.gd` |
+| `LedgerScreen` | rows to choose, a card, one thing E does: the bank, a board, the chest at home. An empty one calls `show_nothing`, never a row that says so | `bounty_screen.gd`, `bank_screen.gd` |
 | `GoodsPage` | a long list under ribbons, with its own rows and card: the pack, a shop's counter | `inventory_screen.gd` |
 | `BookPage` | any other page of the book | `stats_screen.gd` |
 | `FirstPage` | the pages before a game begins | `saves_screen.gd` |
