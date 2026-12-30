@@ -278,7 +278,8 @@ def cloth(s, pts, boss):
     along, off = ((s.x - hx) * ux + (s.y - hy) * uy) / long, (s.x - hx) * uy - (s.y - hy) * ux  # how far from the hip to the chest; how far off that line, towards the back
     hem = -rw * .85 + .5 * np.sin(along * 9)
     m = wide & (along > -.1) & (along < .86) & (off > hem)
-    m &= move(m, 1, 0) | move(m, -1, 0)  # no thread standing up at its corner
+    m |= move(m, 1, 0) & move(m, -1, 0)  # no nick in its fold, no thread standing up at its corner
+    m &= move(m, 1, 0) | move(m, -1, 0)
     s.form(m, 'red', (3, 2, 2, 1), (.12, .6, .88))
     down = round(uy), -round(ux)  # one pixel towards the back
     edge = m & ~move(m, *down)
@@ -316,10 +317,10 @@ AGES = (
         tail=((-10.2, 12.6, 1.3), (-12.8, 11.2, 1.5), (-15.2, 11, 1.3), (-17, 12.8, .8))),
     Age(hip=(-9.6, 12.4), sho=(3.8, 13), head=(9, 15.6), round=(3.9, 3.8, 5.8), neck=(5, 4.5),
         leg=(2.4, 1.7, 1.45), paw=1.6, reach=1.25, deep=2, side=(2.6, 2), z=1.1, spring=2.4, collar=studs,
-        tail=((-12.8, 13.8, 1.4), (-15.6, 12.4, 1.6), (-18, 10, 1.3))),
+        tail=((-12.8, 14.2, 1.4), (-15.8, 13.4, 1.6), (-18.6, 12, 1.3))),
     Age(hip=(-11.6, 12.7), sho=(3.8, 12.4), head=(8.8, 17.6), round=(4.7, 4.2, 5.8), neck=(5.2, 4.6),
         leg=(2.8, 1.95, 1.7), paw=1.9, reach=1.5, deep=2.4, side=(3, 2.2), z=1.25, spring=2, collar=gold, mantle=True,
-        tail=((-15.6, 14.6, 1.7), (-19, 13.2, 1.9), (-21.8, 9.8, 1.6), (-23.6, 8.2, .9))),
+        tail=((-15.6, 14.6, 1.7), (-19, 13.6, 1.9), (-22, 11, 1.6), (-24, 9.8, .9))),
 )
 STRIDES = tuple(round(2.75 * k.reach, 2) for k in AGES)
 
@@ -587,6 +588,11 @@ def fallen(d):
         tail(), paws(True), trunk(), d.dressed(), haunch(), paws(False), d.head()
 
 
+def beside(m):
+    """How many of a pixel's four neighbours are in it."""
+    return sum(move(m, dx, dy).astype(int) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+
+
 def draw(row, act, i, age, coat):
     n, k = CELLS[age], AGES[age]
     s = Stage(n, {32: 27, 48: 39, 72: 61}[n])
@@ -601,11 +607,10 @@ def draw(row, act, i, age, coat):
     else:
         standing(d)
     c = s.c
+    c.c = np.where(~c.a & (beside(c.a) > 3), move(c.c, 0, 1), c.c)  # no pinhole where two limbs meet
     if coat == 'black':  # a line of light on whatever of it looks up: it must be seen by night too
         c.c = np.where(c.a & ~move(c.a, 0, 1) & (c.c // 8 == RAMP['jet']) & (c.c % 8 > 0), C('jet', 4), c.c)
     c = s.done()
-    beside = lambda m: [move(m, dx, dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-    shut = np.sum(beside(c.a), 0)
-    hole = ~c.a & (shut > 2)  # a bright pinhole or two left between a leg and the tail
-    c.c = np.where(hole & ((shut > 3) | np.any(beside(hole), 0)), INK, c.c)
+    for _ in range(2):  # nor a bright one between a leg and the tail, nor a nick in the line of its back
+        c.c = np.where(~c.a & (beside(c.a) > 2), INK, c.c)
     return c
