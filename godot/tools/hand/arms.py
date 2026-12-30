@@ -232,6 +232,7 @@ def behind(kind, facing):
 S = {'l': C('stone', 5), 's': C('stone', 4), 'm': C('stone', 3), 'd': C('stone', 2), 'D': C('stone', 1),
      'u': C('moss', 4), 'U': C('moss', 3), 'v': C('moss', 2),
      'p': C('plaster', 5), 'P': C('plaster', 4), 'h': C('plaster', 2), 'r': C('red', 2), 'x': C('red', 1),  # the book's crest: a sealed letter, or its wax
+     'k': C('jet', 0), 'y': (C('flame', 2), C('flame', 3)), 'Y': (C('flame', 3), C('flame', 4)), 'o': (C('flame', 1), C('flame', 1)),  # fire behind iron
      'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2), '1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3),
      'b': (C('blue', 3), C('blue', 4)), 'B': (C('blue', 4), C('plaster', 5)), 'q': (C('blue', 2), C('blue', 3))}
 SHIELDS = {
@@ -247,6 +248,10 @@ SHIELDS = {
         'front': ['.lssssss.', 'lssmmmmmd', 'lssssssdd', 'ssmmmmmmd', 'ssmmmmmmd', 'ssppppmmd', 'ssPrrPmmd', 'ssPPPhmmd', 'smmmmmmdd', 'ssssssddd', 'smmmmmddd', 'smmmmdddD', '.ddddddD.'],
         'side': ['.lss.', 'lsmmd', 'lssdd', 'lsmmd', 'ssmmd', 'spppd', 'sPrPd', 'sPPhd', 'smmmd', 'sssdd', 'smmdd', 'smddD', '.ddD.'],
         'back': ['.1222221.', '122333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '122333321', '.1111111.']},
+    'door': {  # a furnace's: two slits with the fire behind them, a latch
+        'front': ['lssssssmm', 'lsmmmmmmd', 'lkkkkkkkd', 'skYyyyokd', 'skkkkkkkd', 'smmmmmmmd', 'skkkkkkkd', 'skyYyyokd', 'skkkkkkkd', 'smmmmmddd', 'smmGgkddd', 'smmmmdddD', 'dddddddDD'],
+        'side': ['lssmm', 'lsmmd', 'lkkkd', 'skYod', 'skkkd', 'smmmd', 'skkkd', 'skyod', 'skkkd', 'smmdd', 'smGkd', 'smddD', 'dddDD'],
+        'back': ['mmmmmmmmd', 'mddddddDd', 'mdgdddgDd', 'mddddddDd', 'mddddddDd', 'mdnnnnnDd', 'mddddddDd', 'mddddddDd', 'mddddddDd', 'mdgdddgDd', 'mddddddDd', 'mdDDDDDDd', 'ddddddddD']},
     'mantle': {  # moss and scale, thrown over the arm
         'front': ['..uUuUu..', '.uUvuUvu.', 'lUvsUvsmv', 'lssmsmmmd', 'lsmdsmmdd', 'lsmssmdsd', 'lsmdsmmdd', 'ssmssmdsD', 'smmdmmddD', 'smdDmmdD.', 'sm.Dmd.D.', '.d..d....'],
         'side': ['.uUu..', 'uUvUu.', 'lUsvsv', 'lsmsmd', 'lsdsmd', 'lsmdmd', 'smmdmd', 'smdsmD', 'smdDmD', 'sm.DdD', '.d..D.'],
@@ -262,6 +267,7 @@ HALF = {
     'buckler': ['..lss.', '.lsmmd', 'lsmmmd', 'ssmrxd', 'ssmxxd', 'smmmdd', '.smmd.', '..ddD.'],
     'kite': ['lssssd', 'lsmmmd', 'ssmmmd', 'sspppd', 'ssPrrd', 'ssPPhd', 'ssmmdd', '.smmmd', '.ssmdd', '..smd.', '...d..'],
     'tower': ['.lssss.', 'lssmmmd', 'lssssdd', 'ssmmmmd', 'ssmmmmd', 'ssspppd', 'sssPrPd', 'sssPPhd', 'smmmmdd', 'ssssddd', 'smmmddd', 'smmmddD', '.ddddD.'],
+    'door': ['lssssmm', 'lsmmmmd', 'lkkkkkd', 'skYyyod', 'skkkkkd', 'smmmmmd', 'skkkkkd', 'skyYyod', 'skkkkkd', 'smmmddd', 'smGgkdd', 'smmmddD', 'ddddDDD'],
     'mantle': ['.uUuUu.', 'uUvuUvu', 'lUvUsvv', 'lssmsmd', 'lsmdsmd', 'lsmsmdd', 'lsmdsmd', 'ssmsmdD', 'smmdmdD', 'smdDmdD', 'sm.Dmd.', '.d..d..'],
     'orb': SHIELDS['orb']['front'],
 }

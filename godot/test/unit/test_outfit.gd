@@ -196,7 +196,7 @@ func test_every_hero_starts_in_their_own_plain_clothes() -> void:
 
 func test_a_glow_stops_where_another_piece_covers_it() -> void:
 	assert_null(HeroArt.shining({"body": "leather_armor"}), "leather has none")
-	var worn := {"body": "emberforged_plate", "head": "emberforged_helm", "offhand": "emberforged_bulwark"}
+	var worn := {"body": "emberforged_plate", "head": "emberforged_helm", "offhand": "tower_shield"}
 	var shines := HeroArt.shining(worn).get_image()
 	var glow := HeroArt._image("body_emberforged_plate_lit")
 	var layers := HeroArt.layers(worn)

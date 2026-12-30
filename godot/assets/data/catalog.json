@@ -2578,7 +2578,7 @@
       "slot": "hands",
       "set": "emberforged",
       "grants": {"strength": 1},
-      "tint": [0.62, 0.3, 0.22]
+      "tint": [0.8, 0.3, 0.2]
     },
     "emberforged_sabatons": {
       "name": "Emberforged Sabatons",
@@ -2590,7 +2590,7 @@
       "armor": 4,
       "slot": "feet",
       "set": "emberforged",
-      "tint": [0.55, 0.27, 0.21]
+      "tint": [0.74, 0.28, 0.19]
     },
     "emberforged_bulwark": {
       "name": "Furnace Door",
@@ -2602,8 +2602,8 @@
       "armor": 8,
       "slot": "offhand",
       "set": "emberforged",
-      "tint": [0.66, 0.32, 0.24],
-      "shape": "tower"
+      "tint": [0.8, 0.3, 0.2],
+      "shape": "door"
     }
   },
   "roles": {

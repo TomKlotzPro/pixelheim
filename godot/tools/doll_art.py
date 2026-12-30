@@ -1971,7 +1971,26 @@ def letter(p):
 
 
 WEAPONS = {"sword": sword, "axe": axe, "hammer": hammer, "dagger": dagger, "bow": bow, "staff": staff, "wand": wand}
-SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "mantle": mantle}
+def door(p):
+    """The door of a furnace, with the fire still behind its two slits."""
+    m = faced(p, fill([(131.6, 65, 1), (141, 63), (150, 62.4), (160, 63), (168.4, 65, 1), (169, 96), (168.4, 128, 1), (150, 130), (131.6, 128, 1), (131, 96)]))
+    p.put({q for q in m if (q[0] - 6, q[1]) not in m}, METAL[2])
+    p.put({q for q in m if (q[0] + 4, q[1]) not in m}, METAL[3])
+    for y in (75, 91):
+        p.put(box(137, y - 1, 26, 1) | box(137, y - 1, 1, 11), METAL[3], m)
+        p.put(box(137, y + 10, 27, 1) | box(163, y, 1, 11), METAL[0], m)
+        p.put(box(138, y, 25, 10), INK)
+        p.put(box(140, y + 2, 21, 6), HOT[3])
+        p.put(box(140, y + 3, 20, 4), HOT[2])
+        p.put(box(141, y + 4, 15, 2), HOT[1])
+        p.put(box(142 + y // 20, y + 4, 6, 1), HOT[0])
+    p.part(box(143, 111, 17, 5), METAL[1], INK)  # the latch
+    p.put(box(143, 115, 17, 1), METAL[3])
+    p.part(oval(146, 113, 3.4, 4), METAL[0], INK)
+    rivets(p, ((135, 69), (150, 67), (165, 69), (135, 122), (150, 125), (165, 122)))
+
+
+SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "door": door, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")

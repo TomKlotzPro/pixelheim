@@ -1721,6 +1721,14 @@
    65,
    30
   ],
+  "shield/door": [
+   65,
+   31
+  ],
+  "shield/door_mark": [
+   65,
+   30
+  ],
   "shield/mantle": [
    64,
    39
