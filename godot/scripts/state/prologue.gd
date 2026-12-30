@@ -79,6 +79,12 @@ static func pack_row(rows: Array) -> int:
 	return maxi(0, at)
 
 
+## The row of Sela's cap, where its own beat opens the pack: an armour a hound
+## left stood above it, and E put that on, then off again.
+static func cap_row(rows: Array) -> int:
+	return maxi(0, rows.find_custom(func(row: Dictionary) -> bool: return row["item_id"] == String(data()["cap"]["itemId"])))
+
+
 ## The beat after `step` (DONE after the last).
 static func next(step: int) -> int:
 	var at := ORDER.find(step)

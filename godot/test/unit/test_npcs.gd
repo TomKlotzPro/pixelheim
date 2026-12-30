@@ -275,6 +275,40 @@ func test_a_villager_on_a_corner_is_beside_too() -> void:
 	assert_eq(Npcs.beside(occupied, hero, Vector2i.UP)["npc"]["id"], "side")
 
 
+## A villager never drawn or stepped.
+class StillNpc:
+	extends Npc
+
+	func _ready() -> void:
+		pass
+
+	func _process(_delta: float) -> void:
+		pass
+
+
+## A newcomer stood corner to corner with Sela, E did nothing: over Folk.REACH
+## between the two, the hero off the middle of their cell.
+func test_e_reaches_whoever_stands_in_a_cell_that_touches() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.new()
+	world.player = preload("res://test/bare_hero.gd").new()
+	world.folk = Folk.new()
+	world.folk.world = world
+	world.add_child(world.folk)
+	var sela := StillNpc.new()
+	sela.data = {"id": "innkeeper_sela"}
+	sela.cell = Vector2i(46, 27)
+	world.folk.add_child(sela)
+	sela.add_to_group("npcs")
+	world.player_cell = Vector2i(47, 28)
+	world.player.position = MapView.center(world.player_cell) + Vector2(6, 6)
+	assert_gt(MapView.center(sela.cell).distance_to(world.player.position), Folk.REACH, "further off than a cell and three quarters")
+	assert_eq(world.folk.beside().get("who"), sela, "their cells touch at a corner")
+	world.player_cell = Vector2i(48, 29)
+	world.player.position = MapView.center(world.player_cell)
+	assert_eq(world.folk.beside(), {}, "two cells off, nobody")
+
+
 ## And so is one a cell off, the hero at the near edge of their own (Bram's
 ## arm all but touched theirs, and E said nothing); nobody stands on theirs.
 func test_a_villager_a_cell_off_in_reach_is_beside_too() -> void:
