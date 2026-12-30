@@ -244,7 +244,7 @@ func _call_out(kind: String, at_spot: Vector2, breath: int, elite: bool) -> Enem
 	var foe: Enemy = world.foes.spawn_enemy(kind, cell, world.map.region_at(cell), "", elite, true, Vector2i(-1, -1), Battles.lift(kind, GameState.hero.level))
 	foe.global_position = at_spot
 	foe.reset_physics_interpolation()
-	Battles.harden(foe.fighter)
+	Battles.harden(foe.fighter, entry["id"])
 	# Theirs is to fight, whoever the hero is, and where they are.
 	foe.woken = true
 	foe.at_bay = true

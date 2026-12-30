@@ -38,6 +38,19 @@ func test_a_soldiers_blow_leaves_the_last_one_to_the_hero() -> void:
 	assert_false(Battles.breaks(foe), "a chief is the hero's")
 
 
+func test_in_a_battle_a_foe_lasts_longer_and_strikes_less_hard() -> void:
+	var blows := []
+	for camp: String in ["orcs", "trolls"]:
+		var foe := Bestiary.spawn("troll")
+		var alone := foe.duplicate()
+		Battles.harden(foe, camp)
+		assert_gt(int(foe["maxHp"]), int(alone["maxHp"]), camp)
+		assert_eq(foe["hp"], foe["maxHp"], "%s: and starts whole" % camp)
+		assert_lt(int(foe["attack"]), int(alone["attack"]), camp)
+		blows.append(foe["attack"])
+	assert_lt(blows[1], blows[0], "the trolls' camp says its own")
+
+
 func test_a_foe_goes_for_the_soldier_it_was_given_however_near_the_hero_is() -> void:
 	var world: World = autofree(preload("res://test/bare_world.gd").new())
 	var hero: Player = autofree(preload("res://test/bare_hero.gd").new())

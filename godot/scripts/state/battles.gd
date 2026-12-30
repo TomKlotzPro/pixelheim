@@ -34,10 +34,10 @@ static func lift(kind: String, hero_level: int) -> int:
 	return maxi(0, mini(hero_level - int(level["under"]), int(level["most"])) - int(Bestiary.monster(kind)["level"]))
 
 
-## `fighter`, one of the camp's, as it stands in a battle: it lasts longer than
+## `fighter`, one of `camp_id`'s, as it stands in a battle: it lasts longer than
 ## its kind does alone against the hero, and strikes less hard.
-static func harden(fighter: Dictionary) -> void:
-	var level: Dictionary = data()["level"]
+static func harden(fighter: Dictionary, camp_id: String) -> void:
+	var level: Dictionary = data()["level"].merged(of(camp_id).get("level", {}), true)
 	fighter["maxHp"] = roundi(int(fighter["maxHp"]) * float(level["leader" if fighter["elite"] else "hardy"]))
 	fighter["hp"] = fighter["maxHp"]
 	fighter["attack"] = roundi(int(fighter["attack"]) * float(level["strikes"]))
