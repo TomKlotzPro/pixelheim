@@ -51,7 +51,7 @@ static func festival_barker() -> Dictionary:
 ## and whether one with a `when` of their own is there at all (PIX-623).
 static func on_map(map_id: String, town_tier: int, settlers: Array, done: Variant = null, gate_open := true, tin_waits := false, met := Callable()) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for npc: Dictionary in _data()["npcs"]:
+	for npc: Dictionary in _data()["npcs"].map(hired):
 		if at_stall(npc, done):
 			if map_id == "town":
 				out.append(standing(npc, done))
@@ -89,6 +89,13 @@ static func on_map(map_id: String, town_tier: int, settlers: Array, done: Varian
 	if done != null and map_id == "town":
 		out.append_array(Town.site_workers(done))
 	return out
+
+
+## `npc` as they are once the crown has hired them away (Guard: Fenwick,
+## Greyhold's water carrier, its captain): their `hired`'s place, cloth and
+## lines; else as they are.
+static func hired(npc: Dictionary) -> Dictionary:
+	return npc.merged(npc["hired"]["as"], true) if npc.has("hired") and GameState.has_seen("guard:" + String(npc["hired"]["id"])) else npc
 
 
 ## Whether a keeper trades from their stall on the square now: their
@@ -314,7 +321,7 @@ static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Var
 static func by_id(id: String, settlers: Array, done: Variant = null) -> Dictionary:
 	for npc: Dictionary in _data()["npcs"]:
 		if npc["id"] == id:
-			return standing(npc, done)
+			return standing(hired(npc), done)
 	for recruit: Dictionary in _data()["recruits"]:
 		if recruit["id"] == id:
 			return as_npc(recruit, id in settlers, 1, done)

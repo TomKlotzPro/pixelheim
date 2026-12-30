@@ -1,0 +1,3 @@
+# The crown's guard (features/guard): its flows, as in tools/flows.txt.
+# E at the council table: the captain first, and the rest wait on them.
+guard-table | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --gold 5000 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --keys s,e,wait --wait 0.4 overflow --lang fr | overflow=0 | rooms town

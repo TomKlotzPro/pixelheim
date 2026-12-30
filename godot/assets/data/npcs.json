@@ -982,6 +982,23 @@
         "Ulla let me stay. I fetch the water. It's a living."
       ],
       "deedLines": {"lamp:greyhold": "A lamp on the Greyhold road. I fetch the water by its light now. Same water. Better light."},
+      "hired": {
+        "id": "captain",
+        "as": {
+          "mapId": "town",
+          "x": 19,
+          "y": 26,
+          "sprite": "captain",
+          "reports": true,
+          "name": "Captain Fenwick",
+          "wander": false,
+          "linesWhen": [],
+          "lines": [
+            "A red cloak again. I went through the pockets first. No orders. No holes, either.",
+            "I pay them on Fridays, out loud, in front of everybody. It takes all morning. It's my favourite morning."
+          ]
+        }
+      },
       "linesWhen": [
         {"when": {"kind": "hunted", "named": "hollow_captain"}, "lines": ["The captain's finally lying down, they say. He still owes me four months' pay."]},
         {"when": {"kind": "hub", "place": "greyhold", "step": 2}, "lines": ["I'm in charge of the awning now. Water and awning. It's practically a rank."]}
@@ -1209,6 +1226,67 @@
         "I wore the red cloak, and I ran. Fenwick says somebody kept quiet for us. I mend nets now. Nets don't ask where the pay went.",
         "Five of us came home by the north stair. My mother hit me with a ladle, then fed me. In that order."
       ]
+    },
+    {
+      "id": "guard_odd",
+      "mapId": "town",
+      "x": 14,
+      "y": 26,
+      "sprite": "guard_odd",
+      "name": "Odd",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:twins"},
+      "minTownTier": 4,
+      "lines": ["Halt! Who goes...", "My brother says the other half."]
+    },
+    {
+      "id": "guard_even",
+      "mapId": "town",
+      "x": 16,
+      "y": 26,
+      "sprite": "guard_even",
+      "name": "Even",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:twins"},
+      "minTownTier": 4,
+      "lines": ["...there? Oh. Good morning, Majesty.", "I never get to start one."]
+    },
+    {
+      "id": "guard_nan",
+      "mapId": "town",
+      "x": 36,
+      "y": 30,
+      "sprite": "guard_nan",
+      "name": "Nan",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:nan"},
+      "minTownTier": 4,
+      "lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight, Majesty. There. That's a crown."]
+    },
+    {
+      "id": "guard_john",
+      "mapId": "town",
+      "x": 37,
+      "y": 3,
+      "sprite": "guard_john",
+      "name": "Little John",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:john"},
+      "minTownTier": 4,
+      "lines": ["They said: hold the gate. (He lifts it a little.) I'm holding it.", "It was heavier with the hinges on."]
+    },
+    {
+      "id": "guard_wick",
+      "mapId": "town",
+      "x": 33,
+      "y": 27,
+      "sprite": "guard_wick",
+      "name": "Young Wick",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:wick"},
+      "minTownTier": 4,
+      "lines": ["Midnight, and all's well! ...Nearly midnight. Nearly well.", "Grandfather was fifty years late for the watch. I'm only ever late by a night."],
+      "hours": [19.5, 6]
     }
   ],
   "recruits": [
@@ -1454,6 +1532,12 @@
       "about": "PIX-255 (story chapter 4): Captain Hale's sergeant, who took Maren's letter for him. Once it's delivered (`comesHome.letter`) and the Hollow Captain has stood down (`comesHome.named`), she brings the old guard to keep Pixelheim's gate (`home`: just inside it, beside its east torch, off the tower PIX-248 raised where she stood), and her wardens dig out the Frostgate road (the avalanche, gates.json, opens on the same step). The town's tour stops at the gate (`homecoming`).",
       "name": "Sergeant Ulla",
       "once": [
+        {
+          "id": "guard_ulla",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "until": {"kind": "seen", "sceneId": "guard:captain"},
+          "line": "A crown wants a guard. There's a council table in your castle: sit down, sign things. Start with a captain. ...Not me. I've got a gate."
+        },
         {
           "id": "lamp_ulla",
           "when": [{"kind": "seen", "sceneId": "first_lamp"}],
