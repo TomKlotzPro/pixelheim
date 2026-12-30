@@ -92,7 +92,7 @@ static func _cast_dressing(view: MapView) -> void:
 
 
 ## How wide our own things that stand on a post are at their foot.
-const POSTS := {"signpost": 8.0, "flagpole": 6.0, "standard_crown": 8.0, "dovecote": 10.0, "scarecrow": 8.0, "washing_1": 0.0, "washing_2": 0.0, "washing_3": 0.0}
+const POSTS := {"signpost": 8.0, "flagpole": 6.0, "standard_crown": 8.0, "dovecote": 10.0, "scarecrow": 8.0, "washing_1": 0.0, "washing": 0.0}
 
 
 ## HamletArt's (or a hub's or a road's) piece `art` standing on the cells

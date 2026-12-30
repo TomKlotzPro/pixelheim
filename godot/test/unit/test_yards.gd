@@ -55,6 +55,45 @@ func test_every_piece_stands_where_it_is_placed_at_every_age() -> void:
 		assert_eq(town["planned"]["pieces"].size(), town["grown"].size())
 
 
+## Nothing of the yards is lost behind a roof (the washing hung behind the
+## hero's own chimney, planters behind Vex's, the hay behind the steading): no
+## house in front of a piece covers more than a corner of it, but for the shrub
+## that stands behind Odo's on purpose.
+func test_no_house_hides_what_stands_in_the_yards() -> void:
+	for age in range(1, Town.MAX_TIER + 1):
+		var houses := HouseArt.plan("town", MapData.load_tiered("town", Town.projects_through(age), 1).grid)
+		for piece: Dictionary in _town(age)["planned"]["pieces"]:
+			if piece["kind"] in ["flat", "hung"] or piece["kind"] == "wall" and piece.has("grows"):
+				continue
+			var art: String = piece.get("art", piece.get("grows", ""))
+			var family: String = Woods.FAMILY if piece.has("grows") else HamletArt.family(art)
+			var foot := Vector2(piece["cell"] * MapView.TILE) + Vector2(piece["cells"].size() * MapView.TILE / 2.0, MapView.TILE) + Vector2(piece.get("shift", Vector2i.ZERO))
+			for house: Dictionary in houses:
+				var base := HouseArt.foot_of(house["rect"])
+				if house["piece"] != "" and base.y > foot.y:
+					assert_lt(_hidden(family, art, foot, HouseArt.family_of(house["piece"]), house["piece"], base), 0.15, "age %d: the %s at %s behind the %s" % [age, art, piece["cell"], house["piece"]])
+
+
+## How much of the picture `art`, its foot at `foot`, the picture `over` of
+## another, its foot at `base`, covers (0 to 1).
+static func _hidden(family: String, art: String, foot: Vector2, of: String, over: String, base: Vector2) -> float:
+	var behind := Rect2i(Vector2i((foot - WorldArt.foot(family, art)).round()), WorldArt.size(family, art))
+	var front := Rect2i(Vector2i((base - WorldArt.foot(of, over)).round()), WorldArt.size(of, over))
+	var shared := behind.intersection(front)
+	if not shared.has_area():
+		return 0.0
+	var under := WorldArt.texture(family, art).get_image()
+	var above := WorldArt.texture(of, over).get_image()
+	var drawn := BitMap.new()
+	drawn.create_from_image_alpha(under)
+	var hidden := 0
+	for y in range(shared.position.y, shared.end.y):
+		for x in range(shared.position.x, shared.end.x):
+			var at := Vector2i(x, y)
+			hidden += int(drawn.get_bitv(at - behind.position) and above.get_pixelv(at - front.position).a > 0.1)
+	return float(hidden) / drawn.get_true_bit_count()
+
+
 func test_each_age_is_richer_and_keeps_the_last() -> void:
 	var before := {}
 	var count := -1
