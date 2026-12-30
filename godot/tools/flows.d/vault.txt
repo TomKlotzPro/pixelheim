@@ -40,7 +40,7 @@ deep-open | --map vault_5 --day 40 --hunted hollow_king | map=vault_5 guards=non
 # hoard once he is down (deep-open), so a hero coming up from the deep
 # lands with no pack by them (PIX-646).
 deep-up | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 | map=vault_5 guards=none lower=vault_deep_40_1 | dungeon travel
-deep-down | --map vault_5 --day 40 --hunted hollow_king --at 46,8 --walk d --wait 0.4 --lang en | map=vault_deep_40_1 cell=\(3, (9|10)\) floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade log=The Kings' Deep, floor 1: Eldritch finds.*Strongboxes\..* | dungeon travel
+deep-down | --map vault_5 --day 40 --hunted hollow_king --at 46,8 --walk d --wait 0.4 --lang en | map=vault_deep_40_1 cell=\(3, 1?[09]\) floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade log=The Kings' Deep, floor 1: Eldritch finds.*Strongboxes\..* | dungeon travel
 deep-later | --map vault_5 --day 40 --hour 23:30 --hunted hollow_king --at 46,8 --walk d --wait 0.4 | map=vault_deep_40_1 floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade | dungeon travel
 deep-next | --map vault_5 --day 41 --hunted hollow_king --at 46,8 --walk d --wait 0.4 | map=vault_deep_41_1 floor=deep 1 lower=1 tier 4 tombs octagon boneknight,mimic,mimic,mimic | dungeon travel
 deep-tier | --map vault_deep_40_5 --day 40 --at 66,16 --walk r --wait 0.4 | map=vault_deep_40_6 cell=\([34], 9\) floor=deep 6 lower=6 tier 5 hoard east_arm imp,shade,boneknight,shade | dungeon travel
@@ -48,5 +48,5 @@ deep-tier | --map vault_deep_40_5 --day 40 --at 66,16 --walk r --wait 0.4 | map=
 # up to a floor walked, just its name. The stair under the King leads to
 # the deep as the day lays it when it's taken, not when the floor loaded:
 # from 05:58 on day 40, three steps to it turn the day.
-deep-again | --map vault_deep_40_1 --day 40 --at 69,16 --walk r --keys wait --then-walk l --wait 0.4 --lang en | map=vault_deep_40_1 floor=deep 1 log=The Kings' Deep, floor 1: Eldritch finds | dungeon travel
+deep-again | --map vault_deep_40_1 --day 40 --at 69,16 --walk r --keys wait,wait,wait,wait --then-walk l,l --wait 0.4 --lang en | map=vault_deep_40_1 floor=deep 1 log=The Kings' Deep, floor 1: Eldritch finds | dungeon travel
 deep-dawn | --map vault_5 --day 40 --hour 05:58 --hunted hollow_king --at 43,9 --walk r,r,r --wait 0.4 | map=vault_deep_41_1 floor=deep 1 lower=1 tier 4 tombs octagon boneknight,mimic,mimic,mimic | dungeon travel

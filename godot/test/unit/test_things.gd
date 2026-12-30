@@ -122,7 +122,7 @@ func test_every_kind_of_thing_on_the_maps_has_its_row() -> void:
 			world.free()
 	assert_eq(kinds.keys().filter(func(kind: String) -> bool: return not kinds[kind] and kind not in LEFT_ALONE), [], "a row in Things.rows, or its name in LEFT_ALONE")
 	assert_eq(LEFT_ALONE.filter(func(kind: String) -> bool: return not kinds.has(kind)), [], "still on the maps")
-	assert_eq((autofree(Things.new()) as Things).rows.keys().filter(func(row: StringName) -> bool: return not rows.has(row)), [], "each row is met on some map")
+	assert_eq((autofree(Things.new()) as Things).rows.keys().filter(func(row: StringName) -> bool: return not rows.has(row)), [&"way_out"], "each row is met on some map, but the way out a boss's fall opens")
 
 
 ## The Hollow King's coffers were read where his things go back.
