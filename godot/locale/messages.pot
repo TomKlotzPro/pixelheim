@@ -14717,6 +14717,10 @@ msgid "A village that pays its own way became a town that pays its weavers."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "About the bath. The canary's asked to move upwind."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Alchemist Vex"
 msgstr ""
 
@@ -14805,6 +14809,10 @@ msgid "Blackiron Plate, head to toe. That's our iron. Don't dent it. ...Dent it 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Blackiron's joined us! I shook hands with all forty of them. It hasn't come off."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Blackiron's the best iron in the Reach and the worst place to dig it. Goblins in the upper shafts, something worse below."
 msgstr ""
 
@@ -14841,11 +14849,19 @@ msgid "Bram's walking out with the goose-girl. Bram! He's ironed a shirt. I didn
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Brann had his bath. Nobody knew who he was. We had to be introduced."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Brann pays in biscuits. Garrick's lads only get coin. (He looks sorry for Garrick's lads.)"
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "Brann's shop is a table. I've told him. He's put a price on the table."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Brin says there's a bell coming. (She breathes in.) I'll keep at it till then."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15033,6 +15049,10 @@ msgid "Five red cloaks went home by the north stair, I hear. I'd have liked a wo
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Fog last night. The bell rang, and every boat came home. Ola shouted anyway. From her bed."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later."
 msgstr ""
 
@@ -15042,6 +15062,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Foreman Garrick"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Forty baths in one day. It turns out we'd counted one of the lads twice. He'd two colours."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15094,6 +15118,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Greyhold's bell hangs in your hall now. The mayor jumps every time I ring it. That's half the fun."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Greyhold's joined us. I asked what they eat up there. Standing up, they said. I'd to sit down."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15257,6 +15285,14 @@ msgid "I rang my bell eleven times this morning. Pip says nine. Pip can't count.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I sat between two guards last night, and it was supper. It used to mean something else."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I sat on a frog this morning. It was the only seat. We were both embarrassed."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
 msgstr ""
 
@@ -15369,6 +15405,10 @@ msgid "I've leant on every fence from here to the river. That one's the best. Do
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I've put pins in the great map, Majesty. It's in the hall, behind the council table. Every pin is somebody who ought to be elsewhere."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I've seen {project}. Very solid. I'd have put in more windows. In my trade you always want more windows."
 msgstr ""
 
@@ -15414,6 +15454,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "It was the stew or the poultice. Probably the stew."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "It's a good bell. My supper's hot, for once. (Very quietly.) Listen to me. I can whisper."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15486,6 +15530,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Linnea"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Lit day and night. We draw lots for who gets up to feed it. Everybody cheats, to win."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15661,7 +15709,15 @@ msgid "Night shift. Somebody has to lean on things in the dark, too."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Nine drivers, and ten sets of mittens drying. One's very large. We don't ask. He brings his own wood."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Nine helmets, and this is the one that fits. I've told nobody. You didn't hear it from me."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "No hurry about the bench. I've stood here forty years. I'm only now noticing."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15694,6 +15750,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Not one burn this week. Do you know what a healer does without burns? I've started knitting. It's worse than the burns."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "OVER HERE! ...Sorry. Fog. Is it a very big bell? Is that why it takes so long?"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15766,6 +15826,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "One arrow in the wheel, eleven in the cabbages. The cabbages never saw it coming."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "One bell, when you've a moment. No hurry. It's only fog."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15925,6 +15989,10 @@ msgid "SNIKT DIG GOOD. Snikt has job. Snikt has hat. (He taps the hat.) Is good 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Saltmere's ours now! There's fish pie on the board. There always was. Now it's official."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Saltmere's small, but she's honest. Mostly. The crabs aren't, and neither are the smugglers."
 msgstr ""
 
@@ -16021,6 +16089,10 @@ msgid "Snikt borrowed my good pick and brought it back sharper. I don't know how
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Snikt is last in queue for bath. Water is warm. Water is brown. Is best water."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Snikt writes letters now. To the inn lady. About biscuits. Spelling is important."
 msgstr ""
 
@@ -16030,6 +16102,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. It'll be a big one."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "So we're the crown's now. I looked for the tax man, to hide from him. There isn't one. I feel foolish."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16097,6 +16173,10 @@ msgid "Stay on the roads if you value your ankles. The packs in the fields don't
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Still standing up, the lot of them. One's learnt to sleep that way. I only mention it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Still up? So am I. The ledger's asleep. I'm only keeping it company."
 msgstr ""
 
@@ -16149,7 +16229,15 @@ msgid "That's one of my mattresses under the anvil. Best guest it's ever had. Do
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The Frostgate's ours! Does that mean the snow's ours? Can we have some down here?"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The Mirefen had you? I patched up its bites for years. Sit still. It always looks worse than it is. Mostly."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The Mirefen's joined. They held a vote. One man, and the rest was frogs."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16170,6 +16258,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The bell, Majesty. I'm not reminding you. Ola is. You can hear her from here."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16385,6 +16477,10 @@ msgid "The inn's back, with the same creak on the third stair. I asked them to p
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The lads have voted on who goes first in the bath. It took all morning. No hurry, now."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The lagoon's good, and the rocks out east. Every so often the sea gives you a pearl. Or a boot."
 msgstr ""
 
@@ -16553,7 +16649,15 @@ msgid "There's a gate now. I said good morning through it. She said it back. I h
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "There's a heron on my bench. He won't say where he's going. He paid in fish, mind. A fare's a fare."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "There's a hook by the door with nothing on it. That's yours now. For your coat."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "There's a table coming, I told them. They've washed their hands. They've held them up ever since."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16605,7 +16709,15 @@ msgid "They say you killed {beast}. I'll believe it when I see the head. ...Oh. 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "They sit. They chew. One of them said thank you, and I had to go and count spoons. The cat's kept the stool."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "They told me to watch the well. Nothing has happened to the well."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They're practising the queue. There's nothing at the front of it yet. They say that's the hard part."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16666,6 +16778,18 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "We sat by the gate till dark. It turns out he's funny. Forty years, and nobody told me."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "We stand round your word, the nine of us. It's better than nothing. It isn't a stove."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "We're the crown's now. I asked where the pay goes. They showed me. I'd to sit down on the bucket."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "We're the crown's now. I went up and told the yetis. From a distance. One of them waved."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16854,6 +16978,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Your night watchman found a ladder under my window. It's mine. I like to look at my house from it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Your word's gone a bit cold, Majesty. Nobody's complaining. Nobody can feel their mouth."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -22245,11 +22373,47 @@ msgid "the Frostgate Pass"
 msgstr ""
 
 #: assets/data/realm.json
+msgid "At night they sing about the open sea. You can see the other bank."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Avice"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Berta"
+msgstr ""
+
+#: assets/data/realm.json
 msgid "Blackiron"
 msgstr ""
 
 #: assets/data/realm.json
 msgid "Blackiron's yard"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "By the jetty, Saltmere"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "By the water, the Mirefen"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Col"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Edda"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Forty miners, one bucket. They'd like a bath. One, big, with a queue."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Forty years I've gone round by the hill. It's much shorter this way."
 msgstr ""
 
 #: assets/data/realm.json
@@ -22265,7 +22429,43 @@ msgid "Goblins, with a sign: \"Toll\". They can't count, so nobody knows how muc
 msgstr ""
 
 #: assets/data/realm.json
+msgid "Good evening. That was for the fire, Majesty. Good evening to you too."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "He asked if there was a place left. I said I'd mention it. I've mentioned it."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "He takes requests now. We shouted one. He sang the goat."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "He's been back. He says the left one isn't his."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "He's up there now. I can't see him. I'm waving anyway."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Hettie"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "I came for the singing. I've got thirty-eight verses down."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "I say yes. He sits down for a while."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "I stood in the way. They dug round me. Then they'd dug themselves out."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "I stopped to pay the toll. There isn't one? I'll stay a while, then. I'd set the time aside."
 msgstr ""
 
 #: assets/data/realm.json
@@ -22273,7 +22473,63 @@ msgid "I told them to go and lie down. They were very touched. Nobody had though
 msgstr ""
 
 #: assets/data/realm.json
+msgid "I've caught myself humming it. The goat comes home, if you were wondering."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "I've stopped asking what's in it."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "In the yard, Blackiron"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "In the yard, Greyhold"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "In the yard, the Frostgate"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Ingrith"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Ingrith has the socks tonight. That smell is my boot, by the fire."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "It's a warm coat. I wear it the right way round."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "It's good work, Majesty. People come to look at it."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "It's my day, Majesty. Look. Both feet."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Linnet"
+msgstr ""
+
+#: assets/data/realm.json
 msgid "Little John ducks under the gate and is gone."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Mabyn"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Marl"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Mind the hole. They dug it, then a second one to put the earth in."
 msgstr ""
 
 #: assets/data/realm.json
@@ -22285,6 +22541,10 @@ msgid "Nan takes her knitting. She says it won't be long."
 msgstr ""
 
 #: assets/data/realm.json
+msgid "Nine drivers, one candle. They'd like a stove in the yard, and nobody to let it go out."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "Odd and Even head for the sea. Neither of them can swim. Both have said so."
 msgstr ""
 
@@ -22293,7 +22553,43 @@ msgid "Odd and Even march east. Odd says it's Even's turn to be in front."
 msgstr ""
 
 #: assets/data/realm.json
+msgid "Ola shouts in the fog, for the boats. A bell would do it, and she could have her supper."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "One of them came back for his slippers. He's all bone, Majesty. I gave him the slippers."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "One of them comes by on Sundays to ask if we still get paid."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "One of them left me a candle. It's a very good candle."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "One of them waves from up there in the mornings. We wave back. It's only manners."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Orcs cook for thirty, Majesty. There are two of us. Please sit down."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "Orcs. The captain counted them twice, hoping. He'd like you there."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Osric"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "People still pay, Majesty. What do I do with all the buttons?"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Perkin"
 msgstr ""
 
 #: assets/data/realm.json
@@ -22301,7 +22597,15 @@ msgid "Pirates on the beach. They've been leaving tomorrow for two years."
 msgstr ""
 
 #: assets/data/realm.json
+msgid "Put your ear to the ground. That's them. They've been round twice."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "Saltmere's beach"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Shh. There. He's on the second verse."
 msgstr ""
 
 #: assets/data/realm.json
@@ -22309,11 +22613,31 @@ msgid "Skeletons at the marsh's edge. They pitch tents. Nobody has asked them wh
 msgstr ""
 
 #: assets/data/realm.json
+msgid "So I say good morning to it. It's been faultless since."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Somebody thin may ask you the time, Majesty. Tell him it's late. He knows."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Somewhere to wait for the ferry. The fen has swallowed four benches so far, one with a man on it."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "The Ash Fields"
 msgstr ""
 
 #: assets/data/realm.json
+msgid "The bell's off to Saltmere. Ola's been told. She said, \"WHAT?\""
+msgstr ""
+
+#: assets/data/realm.json
 msgid "The captain hands out wool for the ears. Join them at the trolls' camp."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "The captain left us a pair of socks. There are two of us. There's a list."
 msgstr ""
 
 #: assets/data/realm.json
@@ -22329,7 +22653,19 @@ msgid "The captain marches on his old fort. Join them at the turncoats' camp."
 msgstr ""
 
 #: assets/data/realm.json
+msgid "The carpenter's off to the Mirefen, with long stilts. And a rope, for himself."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "The cooper's off to Blackiron. He asked them how big. They said, \"Yes.\""
+msgstr ""
+
+#: assets/data/realm.json
 msgid "The east road"
+msgstr ""
+
+#: assets/data/realm.json
+msgid "The garrison eats standing up, like horses. Mabel wants a table they can all sit at."
 msgstr ""
 
 #: assets/data/realm.json
@@ -22349,6 +22685,14 @@ msgid "The orcs have moved on. One left his address, in case we have trouble wit
 msgstr ""
 
 #: assets/data/realm.json
+msgid "The stove's off to the Frostgate. It took four horses. They'd like to stay by it."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "The table's off to Greyhold, on two carts. Nobody has told the cat."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "The trolls have gone deeper in. You can still hear the one. It's prettier from here."
 msgstr ""
 
@@ -22357,11 +22701,63 @@ msgid "The yetis have gone back up, Majesty. We're keeping the fire they left. I
 msgstr ""
 
 #: assets/data/realm.json
+msgid "The yetis left hair on everything. We've stopped sweeping. It's warm."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "There are forty, Majesty. It's about a goat."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They come up at dusk, see our colours and apologise. Then they go down again."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They fit, Majesty. That's what worries me."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They got as far as the pond, Majesty. They've launched."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They left a note. \"Mind the third peg.\" I read it on my way down."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They left a stew on. That was days ago, and it's still getting better."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They left an anchor in the tent. I sleep round it."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They left the sign. \"Toll\". I turned it round. It says \"Toll\" on the other side too."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They left their coats. Every one of them turned. We've turned them back."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "They left today, Majesty. We helped with the packing. And with the direction."
 msgstr ""
 
 #: assets/data/realm.json
+msgid "They left us their chairs. We need a ladder."
+msgstr ""
+
+#: assets/data/realm.json
 msgid "They were as scared of me as I was of them, Majesty. I ran last. That's how you win."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "They wrote down how to keep their fire. \"Never blow. It takes offence.\""
+msgstr ""
+
+#: assets/data/realm.json
+msgid "Tibb"
 msgstr ""
 
 #: assets/data/realm.json
@@ -22370,6 +22766,14 @@ msgstr ""
 
 #: assets/data/realm.json
 msgid "Yetis above the road. They aren't cold. That's all anybody knows about them."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "You can hear them snore from here, over the hill. They take turns."
+msgstr ""
+
+#: assets/data/realm.json
+msgid "You can see the whole wood from up there. We take turns."
 msgstr ""
 
 #: assets/data/realm.json
@@ -22833,6 +23237,14 @@ msgid "(A hand on his heart, a hand on his purse.) By appointment to the cat. ..
 msgstr ""
 
 #: assets/data/town.json
+msgid "(He holds out his hands, as if it were there already.) ...I felt that."
+msgstr ""
+
+#: assets/data/town.json
+msgid "(He looks at the ceiling for a moment.) A bell. I'll tell Ola tonight. Gently. She'll want one last shout."
+msgstr ""
+
+#: assets/data/town.json
 msgid "(He wipes his eyes.) Mother always said cheese would get me nowhere."
 msgstr ""
 
@@ -22890,6 +23302,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "900 gold and 4 deep roots"
+msgstr ""
+
+#: assets/data/town.json
+msgid "A bath. (He looks at his hands.) I've forgotten what colour I am."
 msgstr ""
 
 #: assets/data/town.json
@@ -22993,6 +23409,10 @@ msgid "A storey, a wing and a tower. The pigeons moved in before the roof was on
 msgstr ""
 
 #: assets/data/town.json
+msgid "A stove. In the yard, lit day and night. There's nine drivers and one candle. We take turns."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A thatched cottage"
 msgstr ""
 
@@ -23010,6 +23430,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "A wooden bed and a wool blanket, off the floor at last."
+msgstr ""
+
+#: assets/data/town.json
+msgid "A word's good. We've run a whole harbour on less. We'll join on that, and Ola can go on shouting."
 msgstr ""
 
 #: assets/data/town.json
@@ -23205,6 +23629,10 @@ msgid "Fresh from the sea!"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Greyhold's for joining, Majesty. They sent me because I've the loudest voice and the only clean apron."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Ha! (She's counting already.) I'll bake him a cake. With his own eggs."
 msgstr ""
 
@@ -23281,6 +23709,10 @@ msgid "I don't want him gone. I want him elsewhere."
 msgstr ""
 
 #: assets/data/town.json
+msgid "I walked here, Majesty. Over the bridge. Don't tell anybody."
+msgstr ""
+
+#: assets/data/town.json
 msgid "I've left the amount blank. And the word 'tax'. It upsets people."
 msgstr ""
 
@@ -23302,6 +23734,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "It's a barn. I live over the hay. I said there was a gallery."
+msgstr ""
+
+#: assets/data/town.json
+msgid "It's done"
 msgstr ""
 
 #: assets/data/town.json
@@ -23577,6 +24013,10 @@ msgid "On Tuesday somebody put down a wardrobe."
 msgstr ""
 
 #: assets/data/town.json
+msgid "On stilts? With a roof? They'll come from all over to sit on it. (He counts them.) Well. I will."
+msgstr ""
+
+#: assets/data/town.json
 msgid "On strings? They'd ring every time she struck. (She thinks.) ...Oh. I should rather like that."
 msgstr ""
 
@@ -23590,6 +24030,18 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "One cheese a year from everybody"
+msgstr ""
+
+#: assets/data/town.json
+msgid "One thing. In the fog, Ola stands on the jetty and shouts, for the boats. Thirty years of it. She'd like a bell. So would we."
+msgstr ""
+
+#: assets/data/town.json
+msgid "One thing. The garrison eats standing up, like horses. There's one stool in the whole fort, and the cat has it. I want a table."
+msgstr ""
+
+#: assets/data/town.json
+msgid "One thing. There's forty of us and one bucket, and the bucket's had enough. The lads want a bath. A big one."
 msgstr ""
 
 #: assets/data/town.json
@@ -23701,6 +24153,10 @@ msgid "Strongbox"
 msgstr ""
 
 #: assets/data/town.json
+msgid "That'll do me. I've fed soldiers on promises for years. They aren't filling, but they keep."
+msgstr ""
+
+#: assets/data/town.json
 msgid "The Blackiron road wants more post carried first"
 msgstr ""
 
@@ -23741,6 +24197,10 @@ msgid "The Lantern Walk"
 msgstr ""
 
 #: assets/data/town.json
+msgid "The Mirefen's for joining. We'd want a bench by the ferry, that's all. One that doesn't sink. We've lost four. One had a man on it."
+msgstr ""
+
+#: assets/data/town.json
 msgid "The Muster Yard"
 msgstr ""
 
@@ -23778,6 +24238,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The banners are up. One of the crowns was sewn on upside down. Nobody dares say which."
+msgstr ""
+
+#: assets/data/town.json
+msgid "The beach is quiet, Majesty. We've counted the spoons, and they're all there. Saltmere would like to join you."
 msgstr ""
 
 #: assets/data/town.json
@@ -23838,6 +24302,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The fountain"
+msgstr ""
+
+#: assets/data/town.json
+msgid "The goblins are out of the yard, Majesty. They left it tidier than we do. Blackiron's for joining."
 msgstr ""
 
 #: assets/data/town.json
@@ -23941,7 +24409,15 @@ msgid "The whole village is on the square."
 msgstr ""
 
 #: assets/data/town.json
+msgid "The yetis have gone up, and the wagons still haven't gone down. The Frostgate's for joining, Majesty, if it comes with a fire."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Then I'll sit with them. (She has brought a chair.) Nobody should have to do nothing alone."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Then they'll sit down, and chew, and say thank you. (She thinks about it.) We'll start with sitting down."
 msgstr ""
 
 #: assets/data/town.json
@@ -24061,6 +24537,10 @@ msgid "YES! I'll paint the sign myself! ...Can geese read?"
 msgstr ""
 
 #: assets/data/town.json
+msgid "You have my word"
+msgstr ""
+
+#: assets/data/town.json
 msgid "You're one of us now."
 msgstr ""
 
@@ -24102,6 +24582,18 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Your manor."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Your word'll do. We've waited eleven years. It doesn't show. ...It does show."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Your word, then. A word floats, at least. The benches never did."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Your word. Right. I'll tell the drivers. We'll stand round it."
 msgstr ""
 
 #: assets/data/town.json
@@ -25281,6 +25773,14 @@ msgid "Your guard: %d of %d serving."
 msgstr ""
 
 #: scripts/council_screen.gd
+msgid "Your word to %s"
+msgstr ""
+
+#: scripts/council_screen.gd
+msgid "keep it"
+msgstr ""
+
+#: scripts/council_screen.gd
 msgid "sign"
 msgstr ""
 
@@ -25858,6 +26358,18 @@ msgstr ""
 
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr ""
+
+#: scripts/features/realm_map/feature.gd
+msgid "%s: \"%s\""
+msgstr ""
+
+#: scripts/features/realm_map/feature.gd
+msgid "%s: all clear"
+msgstr ""
+
+#: scripts/features/realm_map/feature.gd
+msgid "There are pins in the great map, behind the council table."
 msgstr ""
 
 #: scripts/features/river_lanterns/feature.gd
@@ -27072,6 +27584,62 @@ msgstr ""
 msgid "walk this path"
 msgstr ""
 
+#: scripts/realm_screen.gd
+msgid "Call them home? Their pay stays spent. Press %s again."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "Camps free: %d of %d."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "FREE"
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "Led by %s"
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "Led by %s, and you"
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "One company, one camp at a time."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "THE COMPANY IS THERE"
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "The company is home. It has polished everything twice."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "The company is out: %s. It won't start without you."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "The company is out: %s. News in the morning."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "The realm"
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "They're home. They'd packed sandwiches."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "With the crown: %s."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "call home"
+msgstr ""
+
 #: scripts/report_screen.gd
 msgid "Close"
 msgstr ""
@@ -28165,7 +28733,19 @@ msgid "Already free."
 msgstr ""
 
 #: scripts/state/realm.gd
+msgid "Back in the morning: %s"
+msgstr ""
+
+#: scripts/state/realm.gd
+msgid "Join the company: %s"
+msgstr ""
+
+#: scripts/state/realm.gd
 msgid "Nobody to lead them. Sign for this one first: %s."
+msgstr ""
+
+#: scripts/state/realm.gd
+msgid "The company"
 msgstr ""
 
 #: scripts/state/realm.gd
