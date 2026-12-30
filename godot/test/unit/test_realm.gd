@@ -59,6 +59,11 @@ func test_a_great_camp_waits_for_the_hero() -> void:
 	_at(5, 8)
 	assert_eq(Realm.waiting(state).get("id", ""), "orcs")
 	assert_eq(Realm.back(state), {}, "never by itself")
+	var purse := state.pack.gold
+	Realm.recall(state)
+	assert_eq(Realm.out(state.settlement), {}, "home again")
+	assert_eq(state.pack.gold, purse, "their pay is spent")
+	assert_false(Realm.is_free("orcs", state.settlement))
 
 
 func test_the_realm_is_in_the_save_and_an_old_save_has_none() -> void:

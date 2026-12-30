@@ -22058,131 +22058,131 @@ msgstr "Fernoir"
 
 #: assets/data/realm.json
 msgid "Blackiron's yard"
-msgstr ""
+msgstr "La cour de Fernoir"
 
 #: assets/data/realm.json
 msgid "Four of them asked about the pay, Majesty. I told them the truth: it comes."
-msgstr ""
+msgstr "Quatre d'entre eux ont demandé pour la solde, Majesté. J'ai dit la vérité : elle arrive."
 
 #: assets/data/realm.json
 msgid "Goblins with picks in Blackiron's yard. They dig. They dig well. It isn't their yard."
-msgstr ""
+msgstr "Des gobelins avec des pioches dans la cour de Fernoir. Ils creusent. Ils creusent bien. Ce n'est pas leur cour."
 
 #: assets/data/realm.json
 msgid "Goblins, with a sign: \"Toll\". They can't count, so nobody knows how much."
-msgstr ""
+msgstr "Des gobelins, avec une pancarte : « Péage ». Ils ne savent pas compter, alors personne ne sait combien."
 
 #: assets/data/realm.json
 msgid "I stood in the way. They dug round me. Then they'd dug themselves out."
-msgstr ""
+msgstr "Je me suis mis au milieu. Ils ont creusé autour. À force de creuser, ils étaient dehors."
 
 #: assets/data/realm.json
 msgid "I told them to go and lie down. They were very touched. Nobody had thought of it."
-msgstr ""
+msgstr "Je leur ai dit d'aller s'allonger. Ça les a beaucoup touchés. Personne n'y avait pensé."
 
 #: assets/data/realm.json
 msgid "Little John ducks under the gate and is gone."
-msgstr ""
+msgstr "Petit-Jean baisse la tête sous la porte, et le voilà parti."
 
 #: assets/data/realm.json
 msgid "More bones, by the fen's lamps. They only come out at night, and so does Wick."
-msgstr ""
+msgstr "Encore des os, près des lampes du marais. Ils ne sortent que la nuit. Wick aussi."
 
 #: assets/data/realm.json
 msgid "Nan takes her knitting. She says it won't be long."
-msgstr ""
+msgstr "Mémé emporte son tricot. Elle dit que ce ne sera pas long."
 
 #: assets/data/realm.json
 msgid "Odd and Even head for the sea. Neither of them can swim. Both have said so."
-msgstr ""
+msgstr "Impair et Pair partent vers la mer. Aucun des deux ne sait nager. Ils l'ont dit tous les deux."
 
 #: assets/data/realm.json
 msgid "Odd and Even march east. Odd says it's Even's turn to be in front."
-msgstr ""
+msgstr "Impair et Pair partent vers l'est. Impair dit que c'est au tour de Pair d'être devant."
 
 #: assets/data/realm.json
 msgid "Orcs. The captain counted them twice, hoping. He'd like you there."
-msgstr ""
+msgstr "Des orcs. Le capitaine les a comptés deux fois, au cas où. Il aimerait autant que vous veniez."
 
 #: assets/data/realm.json
 msgid "Pirates on the beach. They've been leaving tomorrow for two years."
-msgstr ""
+msgstr "Des pirates sur la plage. Ils partent demain. Depuis deux ans."
 
 #: assets/data/realm.json
 msgid "Saltmere's beach"
-msgstr ""
+msgstr "La plage de Saltmere"
 
 #: assets/data/realm.json
 msgid "Skeletons at the marsh's edge. They pitch tents. Nobody has asked them why."
-msgstr ""
+msgstr "Des squelettes au bord du marais. Ils plantent des tentes. Personne ne leur a demandé pourquoi."
 
 #: assets/data/realm.json
 msgid "The Ash Fields"
-msgstr ""
+msgstr "Les terres de cendre"
 
 #: assets/data/realm.json
 msgid "The captain hands out wool for the ears. Join them at the trolls' camp."
-msgstr ""
+msgstr "Le capitaine distribue de la laine pour les oreilles. Rejoignez-les au camp des trolls."
 
 #: assets/data/realm.json
 msgid "The captain marches north in three pairs of socks. Join them at the yetis' camp."
-msgstr ""
+msgstr "Le capitaine part vers le nord avec trois paires de chaussettes aux pieds. Rejoignez-les au camp des yétis."
 
 #: assets/data/realm.json
 msgid "The captain marches north with everybody he has. Join them at the orcs' camp."
-msgstr ""
+msgstr "Le capitaine part vers le nord avec tout son monde. Rejoignez-les au camp des orcs."
 
 #: assets/data/realm.json
 msgid "The captain marches on his old fort. Join them at the turncoats' camp."
-msgstr ""
+msgstr "Le capitaine marche sur son ancien fort. Rejoignez-les au camp des renégats."
 
 #: assets/data/realm.json
 msgid "The east road"
-msgstr ""
+msgstr "La route de l'est"
 
 #: assets/data/realm.json
 msgid "The garrison's old deserters. The captain knows them by name. He'd like a word first, and you behind him."
-msgstr ""
+msgstr "Les anciens déserteurs de la garnison. Le capitaine connaît leurs noms. Il voudrait d'abord leur parler, avec vous derrière lui."
 
 #: assets/data/realm.json
 msgid "The goblins are gone, Majesty. They paid the toll on the way out. We didn't ask."
-msgstr ""
+msgstr "Les gobelins sont partis, Majesté. Ils ont payé le péage en sortant. On n'avait rien demandé."
 
 #: assets/data/realm.json
 msgid "The marsh road"
-msgstr ""
+msgstr "La route du marais"
 
 #: assets/data/realm.json
 msgid "The orcs have moved on. One left his address, in case we have trouble with someone else."
-msgstr ""
+msgstr "Les orcs ont levé le camp. L'un d'eux a laissé son adresse, si jamais on a des ennuis avec quelqu'un d'autre."
 
 #: assets/data/realm.json
 msgid "The trolls have gone deeper in. You can still hear the one. It's prettier from here."
-msgstr ""
+msgstr "Les trolls se sont enfoncés dans les bois. On entend encore le chanteur. D'ici, c'est plus joli."
 
 #: assets/data/realm.json
 msgid "The yetis have gone back up, Majesty. We're keeping the fire they left. It's a good fire."
-msgstr ""
+msgstr "Les yétis sont remontés, Majesté. On garde le feu qu'ils ont laissé. C'est un bon feu."
 
 #: assets/data/realm.json
 msgid "They left today, Majesty. We helped with the packing. And with the direction."
-msgstr ""
+msgstr "Ils sont partis aujourd'hui, Majesté. On a aidé pour les bagages. Et pour la direction."
 
 #: assets/data/realm.json
 msgid "They were as scared of me as I was of them, Majesty. I ran last. That's how you win."
-msgstr ""
+msgstr "Ils avaient aussi peur de moi que moi d'eux, Majesté. J'ai couru en dernier. C'est comme ça qu'on gagne."
 
 #: assets/data/realm.json
 msgid "Trolls by the old path. One of them sings. That's the part nobody can stand."
-msgstr ""
+msgstr "Des trolls près du vieux sentier. L'un d'eux chante. C'est ça que personne ne supporte."
 
 #: assets/data/realm.json
 msgid "Yetis above the road. They aren't cold. That's all anybody knows about them."
-msgstr ""
+msgstr "Des yétis au-dessus de la route. Ils n'ont pas froid. C'est tout ce qu'on sait d'eux."
 
 #: assets/data/realm.json
 msgid "Young Wick lights his lantern at noon, to be sure."
-msgstr ""
+msgstr "Le jeune Wick allume sa lanterne à midi, par prudence."
 
 #: assets/data/story.json
 msgid "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it.\""

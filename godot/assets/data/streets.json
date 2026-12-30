@@ -53,6 +53,7 @@
     {
       "about": "The royal road (town.json's `royal`): every road of the Reach, cobbled once the crown has paid for it.",
       "ground": ["path"],
+      "name": "the royal road",
       "work": "royal_road",
       "from": {"0": "cobbles"}
     }
