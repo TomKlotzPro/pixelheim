@@ -75,14 +75,19 @@ func cast(index: int) -> void:
 	var targets: Array = []
 	var landing := hero.global_position
 	var open := Callable()
+	var by: Node2D = null
 	if skill["kind"] == "damage":
 		var foes := hero.swing.living_foes()
 		targets = skill_targets(skill, foes)
-		# A step lands on the far side of its foe, a charge on this one; with no
-		# room round it, the blow from here, as far as a blade reaches.
+		# A step lands on the far side of its foe, a charge on this one, a chain
+		# of them behind the last it has room by; with no room, the blow from
+		# here, as far as a blade reaches.
 		if skill["reach"] in ["step", "charge"] and not targets.is_empty():
-			open = _may_land.bind(targets[0], foes)
-			landing = Reach.landing(hero.global_position, targets[0].global_position, targets[0].stance.edge, open, skill["reach"] == "charge")
+			var along := targets.duplicate() if skill.has("chain") else [targets[0]]
+			while landing == hero.global_position and not along.is_empty():
+				by = along.pop_back()
+				open = _may_land.bind(by, foes)
+				landing = Reach.landing(hero.global_position, by.global_position, by.stance.edge, open, skill["reach"] == "charge")
 			if landing == hero.global_position:
 				targets = skill_targets(skill.merged({"reach": "melee"}, true), foes)
 		if targets.is_empty():
@@ -106,7 +111,7 @@ func cast(index: int) -> void:
 	hero.swing.craft.drop()
 	hero.velocity = Vector2.ZERO
 	if landing != hero.global_position:
-		_step_to(landing, skill, targets, open)
+		_step_to(landing, by, skill, targets, open)
 		return
 	_unleash(skill, targets)
 
@@ -260,7 +265,7 @@ func _may_land(spot: Vector2, target: Node, foes: Array) -> bool:
 ## there they turn on whoever of `targets` still stands and the skill goes
 ## off. The spot keeps its place by the foe as it moves (a gunner backs off
 ## from a hero closing in), while `open` allows it.
-func _step_to(spot: Vector2, skill: Dictionary, targets: Array, open: Callable) -> void:
+func _step_to(spot: Vector2, foe: Node2D, skill: Dictionary, targets: Array, open: Callable) -> void:
 	var rules: Dictionary = Bestiary.dodge_rules()
 	var start := hero.global_position
 	var seconds := start.distance_to(spot) / float(rules["speed"])
@@ -272,7 +277,6 @@ func _step_to(spot: Vector2, skill: Dictionary, targets: Array, open: Callable) 
 	# On physics ticks, with the interpolated body.
 	var step := hero.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	step.tween_property(hero.sprite, "modulate:a", STEP_FADE, 0.05)
-	var foe: Node2D = targets[0]
 	var behind := spot - foe.global_position
 	var goal := [spot]
 	var cross := func(t: float) -> void:

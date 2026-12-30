@@ -158,7 +158,7 @@ def noose(cel, i, t):
         star(cel, x, y, (10, 5)[i - 3], (6, 3)[i - 3])
 
 
-CUTS = ((-27, -15, 29), (41, -13, 28), (-33, 5, 32), (36, 3, 32), (-22, 15, 28), (46, 14, 27), (-36, -5, 32), (31, -5, 33), (-29, 23, 21), (39, 22, 21), (-6, 0, 35))  # its slant, how far off the middle, half its length: a lattice, then the one across it
+CUTS = ((-27, -14, 30), (41, -10, 30), (-33, 6, 33), (46, 9, 29), (-22, 18, 26), (33, 2, 33), (-38, -3, 30), (-6, 0, 35))  # its slant, how far off the middle, half its length: a lattice, then the one across it
 
 
 def thousand_cuts(cel, i, t):
@@ -167,7 +167,7 @@ def thousand_cuts(cel, i, t):
     x, y = 36, 32
     for n, (slant, off, half) in enumerate(CUTS):
         last = n == len(CUTS) - 1
-        a, born = radians(slant), 7 if last else n * .5
+        a, born = radians(slant), 7 if last else n * .7
         cx, cy = x - sin(a) * off, y + cos(a) * off * .9
         ends = (cx - cos(a) * half, cy - sin(a) * half * .9, cx + cos(a) * half, cy + sin(a) * half * .9)
         if n % 4 > 1:
@@ -175,7 +175,7 @@ def thousand_cuts(cel, i, t):
         if i < 8:
             age = i - born
             if age >= 0:
-                lit(cel, ends, 0, 1 if last else .55 + .5 * age, 3.4 if last else 1 if age >= 1 else 2.2, WHITE if age < 1.5 else PALE, NIGHT if i > 5 else None)
+                lit(cel, ends, 0, 1 if last else .55 + .5 * age, 3.4 if last else 1 if age >= 1 else 2.2, WHITE if age < 1.5 else PALE, NIGHT if last else None)
         elif i == 8:
             lit(cel, ends, wide=3, code=OPENED[1], dark=WET)
             lit(cel, ends, .08, .92, 1, WHITE, None)
@@ -251,26 +251,26 @@ def flask(cel, i, t):
     cel.fill(disc(cel, x - ux * 1.4 - 1.8, y - uy * 1.4 - 2, 1.3, 1), 'ice', 5)
 
 
-VAPOUR = (('gel', 1), ('gel', 3), ('gel', 4))
 SICK = (('gel', 2), ('gel', 4), ('gel', 5))
-BANK = ((-35, -3, 6), (34, -4, 6.6), (-26, -8, 8), (25, -9, 8.4), (-15, -12, 9), (13, -13, 9.6), (-2, -15, 10), (-19, -3, 7.6), (18, -3, 8), (0, -5, 9.6), (-9, -2, 7), (9, -1, 6.6))
-STRANDS = ((14, 44, .3, 25, 6, .05), (25, 40, 1.4, 30, 7, 0), (37, 36, 2.3, 31, 7.4, .08), (50, 34, .8, 34, 8, .02), (61, 37, 3, 31, 7.4, .1), (72, 41, 1.9, 29, 7, .04), (83, 45, .2, 24, 6, .12))  # see wisps
+BANK = ((-25, -1, 3.6), (25, -1.6, 4), (-18, -3, 5), (18, -3.6, 5.2), (-10, -5, 5.6), (9, -5.2, 6), (0, -6.4, 6.4), (-14, 0, 4.4), (13, 0, 4.6), (0, -1, 5.4))
+STRANDS = ((12, 36, .3, 17, 4, .06), (32, 30, 1.2, 27, 5, 0), (50, 34, 2.3, 21, 4.4, .08))  # see wisps
 
 
 def venom_mist(cel, i, t):
-    """Venom Mist: the glass goes, and what was in it gets up: a bank of it along the ground, then long strands that climb."""
-    x, ground = 48, 56
+    """Venom Mist: the glass goes at their feet, and what was in it gets up: a low bank of it, no higher than a belt, then
+    long strands that climb."""
+    x, ground = 32, 46
     if i < 4:
-        for n, (a, far) in enumerate(((-160, 30), (-128, 29), (-98, 34), (-70, 31), (-40, 31), (-15, 29))):
+        for a, far in ((-160, 24), (-128, 25), (-98, 30), (-70, 27), (-40, 26), (-15, 24)):
             go = far * ease((i + 1) / 4)
-            shard(cel, x + cos(radians(a)) * go, ground - 8 + sin(radians(a)) * go + 1.2 * i * i, a + 50 * i, 6 - i, 2.6, [C('ice', 5), C('ice', 3)])
+            shard(cel, x + cos(radians(a)) * go, ground - 6 + sin(radians(a)) * go + 1.2 * i * i, a + 50 * i, 6 - i, 2.6, [C('ice', 5), C('ice', 3)])
     if i > 1:
-        wisps(cel, STRANDS, (i - 2) / 8, 17, SICK[1], SICK[2], SICK[0])
+        wisps(cel, STRANDS, (i - 2) / 8, 15, SICK[1], SICK[2], SICK[0])
     if i < 8:  # it swells, then settles back into the ground
-        wide, grown, sinks = (.42, .72, .9, .98, 1, 1.02, 1.04, 1.05)[i], (.72, 1, 1.04, 1, .96, .9, .84, .78)[i], (0, 0, 0, 2, 5, 8, 11, 13.5)[i]
+        wide, grown, sinks = (.42, .72, .9, .98, 1, 1.02, 1.04, 1.05)[i], (.72, 1, 1.04, 1, .96, .9, .84, .78)[i], (0, 0, 0, 1, 3, 5, 7, 8.5)[i]
         bank = type(cel)(cel.w, cel.h)
         cloud(bank, [(x + px * wide, ground + 1 + py * (.7 + .3 * wide) + sinks, r * grown) for px, py, r in BANK], tuple(C(*c) for c in SICK) + (0,))
-        bank.c = np.where(np.arange(cel.h)[:, None] > ground + 6 - .004 * (np.arange(cel.w)[None, :] - x) ** 2, -1, bank.c)
+        bank.c = np.where(np.arange(cel.h)[:, None] > ground + 5 - .006 * (np.arange(cel.w)[None, :] - x) ** 2, -1, bank.c)
         cel.put(bank, 0, 0)
 
 
@@ -280,7 +280,7 @@ def venom_curl(cel, i, t):
         r = (.6, .95, 1, .8, .5)[i]
         cloud(cel, [(16 + px, 31 - py * r, w * r) for px, py, w in ((-7, 1, 4.4), (7, 1, 4.6), (-3, 4, 5.4), (4, 3.4, 5))], tuple(C(*c) for c in SICK) + (0,))
     if i > 1:
-        wisps(cel, ((9, 23, .4, 17, 5, .04), (17, 21, 1.7, 21, 6, 0), (24, 24, 2.8, 16, 4.6, .1)), (i - 2) / 8, 11, SICK[1], SICK[2], SICK[0])
+        wisps(cel, ((8, 22, .4, 18, 3.6, .04), (16, 19, 1.7, 24, 4.4, 0), (25, 23, 2.8, 17, 3.6, .1)), (i - 2) / 8, 11, SICK[1], SICK[2], SICK[0])
 
 
 # ---- the craft's bandage ----
@@ -740,8 +740,8 @@ SPELLS = {
     'passed': strip(56, 32, 15, passed, fps=20, at=[28, 16], way='turn', strikes=8),
     # its poisons
     'flask': strip(20, 20, 8, flask, fps=20, loop=True, at=[10, 10]),
-    'venom_mist': strip(96, 68, 10, venom_mist, 6, C('gel', 0), fps=12, at=[48, 42], ground=14),
-    'venom_curl': strip(32, 36, 10, venom_curl, 8, C('gel', 0), fps=12, at=[16, 28], ground=3),
+    'venom_mist': strip(64, 56, 10, venom_mist, 3, C('gel', 0), fps=12, at=[32, 32], ground=14),
+    'venom_curl': strip(32, 36, 10, venom_curl, 2, C('gel', 0), fps=12, at=[16, 28], ground=3),
     # the craft
     'bandage': strip(32, 40, 12, bandage, fps=15, at=[16, 24], ground=11),
     'mending': strip(32, 36, 12, mending, fps=10, loop=True, at=[16, 22]),
