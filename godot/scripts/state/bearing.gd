@@ -506,6 +506,8 @@ static func through(map_id: String, door: Vector2i) -> String:
 ## hall opens on rooms no smaller house has.
 static func _doors_of(map_id: String) -> Dictionary:
 	_learn_doors()
+	# The hero's own opens by a deed: no way of the map's.
+	_doors["town"][RoomArt.HOME] = GameState.household.door()
 	return _doors.get(CASTLE if map_id == RoomArt.HOME and Crowning.lives_in_castle(GameState.settlement) else map_id, {})
 
 

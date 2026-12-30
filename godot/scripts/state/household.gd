@@ -24,6 +24,11 @@ func owns_house() -> bool:
 	return owner.settlement.house.get("owned", false)
 
 
+## Which of the village's doors is theirs (Town.house_door), or for sale.
+func door() -> Vector2i:
+	return Town.house_door(Town.house_tier(owns_house(), int(owner.settlement.house.get("tier", 1))))
+
+
 ## The shut door in town: E buys the deed, or names the price (BUY_HOUSE).
 func buy_house() -> String:
 	if owns_house():

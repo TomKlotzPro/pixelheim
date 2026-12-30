@@ -907,6 +907,7 @@ static func garden_yield(harvests: int) -> String:
 	return String(crops[harvests % crops.size()])
 
 
-static func house_door() -> Vector2i:
-	var door: Dictionary = _data()["houseDoor"]
-	return Vector2i(door["x"], door["y"])
+## The door a hero whose house is of `tier` goes home by: the one on their plot,
+## and from the castle on the same one, carried up the hill.
+static func house_door(tier: int) -> Vector2i:
+	return Yards.CASTLE if tier >= Crowning.CASTLE else Yards.HOME

@@ -2,7 +2,7 @@
 # in the six rooms off its side walls (RoomArt.WINGS, PetHome).
 id town_house
 spawn 19 18
-portal 19 20 map town 15 27
+portal 19 20 map town 131 19
 portal 1 6 map pet_room 27 7 barred pets
 portal 1 7 map pet_room 27 7 barred pets
 portal 37 6 map castle_library 2 7

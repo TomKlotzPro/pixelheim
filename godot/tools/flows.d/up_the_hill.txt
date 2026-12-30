@@ -1,0 +1,23 @@
+# Home up the hill (features/up_the_hill): its flows, as in tools/flows.txt.
+# The castle's door is the hero's from its deed on, walked into as the old one was, and out of the hall one is on its steps.
+hill-walk-in | --map town --at 131,19 --town-tier 4 --house-tier 4 --walk u --wait 0.6 --lang en | map=town_house | town travel rooms
+hill-walk-out | --map town_house --house-tier 4 --town-tier 4 --at 19,11 --walk d --wait 0.6 --lang en | map=town cell=\(131, \d+\) vista=stands | town travel rooms
+# A save made before the old door still wakes there, and the way home leads up the hill.
+hill-old-door | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 16:00 --seen standing:4,ending_stay,first_lamp --wait 1.5 --lang en | cell=\(15, 27\) nextsays=Sleep in your castle tonight | town quest
+# The old house is a school: E reads its door, and once crowned the wall behind it.
+school-door | --map town --at 15,26 --town-tier 4 --house-tier 4 --day 3 --hour 14:00 --keys w,e,wait --wait 0.4 --lang en | plate=Lessons\..* open=none | town
+school-door-crowned | --map town --at 15,26 --town-tier 4 --house-tier 4 --day 3 --hour 14:00 --seen crowned,crown:queen --keys w,e,wait --wait 0.4 overflow --lang fr | overflow=0 open=none | town
+school-morning | --map town --at 16,28 --town-tier 4 --house-tier 4 --day 3 --hour 09:00 --wait 0.4 | school=(?=.*villager_ana)(?=.*kid_pip)(?=.*kid_nell).* | town
+school-afternoon | --map town --at 16,28 --town-tier 4 --house-tier 4 --day 3 --hour 14:00 --wait 0.4 | school=empty | town
+# Before the castle the camera stands back and looks up, and comes down to the hero as they leave.
+vista | --map town --at 131,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --wait 0.4 | vista=stands hudclash=none | town screen
+vista-in | --map town --at 111,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk r,r,r,r,r,r,r,r,r,r --wait 2 | vista=stands | town screen
+vista-out | --map town --at 118,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk l,l,l,l,l,l,l,l,l,l --wait 1.6 | vista= | town screen
+# Nor does it stand back over a talk opened there.
+vista-talk | --map town --at 131,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --talk-to kid_pip --wait 1 | open=dialogue_box vista= | town screen
+# The ruin's door, till then.
+ruin-door | --map town --at 131,18 --town-tier 3 --house-tier 3 --day 3 --hour 14:00 --keys w,e,wait --wait 0.4 --lang en | plate=Boarded up\..* map=town vista=stands | town
+# The castle out of the ruin, whole in the frame, its words under it; and a plain cut with Reduce motion.
+rise-castle | --map town --at 30,12 --town-tier 4 --house-tier 4 --rise house --wait 6.2 overflow --lang fr | open=reveal_screen rise=built overflow=0 | town story screen rooms
+rise-castle-still | --map town --at 30,12 --town-tier 4 --house-tier 4 --rise house still --wait 0.8 | open=reveal_screen rise=built | town story screen rooms
+rise-castle-skipped | --map town --at 30,12 --town-tier 4 --house-tier 4 --rise house --keys e --wait 0.8 | open=none rise=built | town story screen rooms

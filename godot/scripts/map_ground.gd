@@ -181,7 +181,7 @@ static func wash_of(tile: String, region: String) -> Color:
 ## The page of `sheets` (Atlas.sheets, each with its map), `cells` big at
 ## `px` pixels a cell, with the `village`'s block on it.
 static func chart(sheets: Array[Dictionary], cells: Vector2i, px: float, village: Dictionary) -> Chart:
-	var key := "%s %s %s %d" % [sheets.map(func(sheet: Dictionary) -> Array: return [sheet["at"], (sheet["map"] as MapData).grid.hash()]), cells, px, village.hash()]
+	var key := "%s %s %s %d %d" % [sheets.map(func(sheet: Dictionary) -> Array: return [sheet["at"], (sheet["map"] as MapData).grid.hash()]), cells, px, village.hash(), _doors(sheets).hash()]
 	if not _charts.has(key):
 		_charts[key] = _drawn(sheets, cells, px, village)
 	return _charts[key]
@@ -294,6 +294,9 @@ static func _doors(sheets: Array[Dictionary]) -> Dictionary:
 		for cell: Vector2i in portals:
 			if portals[cell]["kind"] == "map":
 				out[cell + sheet["at"]] = String(portals[cell]["mapId"])
+		# The hero's own opens by a deed.
+		if sheet["id"] == "town" and GameState.household.owns_house():
+			out[GameState.household.door() + sheet["at"]] = RoomArt.HOME
 	return out
 
 

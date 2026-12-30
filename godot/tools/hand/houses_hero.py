@@ -81,7 +81,7 @@ def cloth(c, x, y, w, h):
     return [x - 1, y, w + 2, h]
 
 
-def old_door(c, cx, y, w=22, h=30):
+def old_door(c, cx, y, w=22, h=30, leaf='madder'):
     """The first house's red door, two leaves of it now, under a round stone arch. Returns its opening."""
     yy, xx = grid_of(c)
     r = w // 2
@@ -95,9 +95,9 @@ def old_door(c, cx, y, w=22, h=30):
     c.fill(arch & ((stone != move(stone, 1, 0)) & (yy < top) | (stone != move(stone, 0, 1)) & (yy >= top)), 'stone', 2)
     c.fill(grow(way) & (yy <= y), 'stone', 1)
     plank = (xx - cx + 40) % 4
-    c.fill(way, 'madder', np.where(plank == 0, 1, np.where(xx < cx, 3, 2)))
+    c.fill(way, leaf, np.where(plank == 0, 1, np.where(xx < cx, 3, 2)))
     c.shade(way & ~move(way, 0, 3), -1)
-    c.rect(cx - 1, top - r + 1, cx - 1, y - 3, C('madder', 0))
+    c.rect(cx - 1, top - r + 1, cx - 1, y - 3, C(leaf, 0))
     for k in (top + 1, y - 9):
         for a, b in ((cx - r + 1, cx - 4), (cx + 2, cx + r - 2)):
             c.rect(a, k, b, k + 1, C('stone', 1)); c.rect(a, k, a + 3, k, C('stone', 3))
@@ -159,7 +159,7 @@ def home_cottage():
     return c, facts
 
 
-def home_manor():
+def home_manor(school=False):
     """The courier's manor: the first house given a storey, a wing, and one tower, for the pigeons."""
     c, p = plot(9, 5, 76)
     yy, xx = grid_of(c)
@@ -203,11 +203,16 @@ def home_manor():
     for x in (cx - 18, cx + 15):
         beam(c, x, y - 34, x, y)
     c.shade((np.abs(xx - cx) < 16) & (yy > y - 35) & (yy < y - 29), -1)
-    d = old_door(c, cx, y, 20, 27)
+    d = old_door(c, cx, y, 20, 27, 'woad' if school else 'madder')
     lamp = lantern(c, cx - 19, y - 30, left=True)
     climber(c, 17, y - 1, 54, 433)
-    standing(c, boots, 101, y - 3)
+    standing(c, boots, 101, y - 3, (4, 3, 4, 3, 3) if school else (7, 6, 5, 4, 3))
     return done(c, p, d, [smoke], lamp)
+
+
+def home_school():
+    """The manor once its courier lives up the hill, their red door gone with them: another, and the whole class's boots."""
+    return home_manor(True)
 
 
 def home_castle():
@@ -263,7 +268,7 @@ def home_castle():
     return done(c, p, d, [smoke], lamp, sway=sway, arms=True)
 
 
-HOUSES = [home_cottage, home_manor, home_castle]
+HOUSES = [home_cottage, home_manor, home_school, home_castle]
 
 
 if __name__ == '__main__':
