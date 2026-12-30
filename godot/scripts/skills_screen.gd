@@ -631,14 +631,23 @@ func _draw_hills() -> void:
 	Layout.clear(_hills)
 	var art := "climb/%d/" % ways.size()
 	_hills.add_child(Book.piece(art + "sky"))
-	var mine := ways.find(Skills.path_of(GameState.hero))
-	for i in ways.size():
-		if mine >= 0 and i != mine:
-			_hills.add_child(Book.piece(art + "summit_%s_pencil" % "abcd"[i]))
-	for i in ways.size():
-		if mine < 0 or i == mine:
-			_hills.add_child(Book.piece(art + "summit_" + "abcd"[i]))
+	var ours := _ours()
+	for way in "abcd".left(ways.size()):
+		if way not in ours:
+			_hills.add_child(Book.piece(art + "summit_%s_pencil" % way))
+	for way: String in ours:
+		_hills.add_child(Book.piece(art + "summit_" + way))
 	_hills.add_child(Book.piece(art + "dragon"))
+
+
+## The ways up that are the hero's, "a" to "d": all of them until one is
+## walked. An older hero may have crossed from one to another.
+func _ours() -> Array:
+	var ours: Array = []
+	for id: String in HeroRules.walked(GameState.hero):
+		if HeroRules.path_node(id)["branch"] not in ours:
+			ours.append(HeroRules.path_node(id)["branch"])
+	return Array("abcd".left(ways.size()).split("")) if ours.is_empty() else ours
 
 
 ## The climb: the ways between the camps, inked where the hero has walked or
@@ -650,20 +659,21 @@ func _climb(hero: HeroState) -> void:
 	if pending == 0:
 		says = Text.t("The climb goes on at level %d." if walked.size() > 0 else "The climb starts at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of %s.") % Text.mid(HeroRules.path_node(walked[-1])["name"])
 	view.add_child(Book.write(Book.ink(says, 18, UiStyle.LAMP if pending > 0 else UiStyle.FADED), _marks["ascension"], "center"))
+	var ours := _ours()
 	var camps := cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "path")
 	for cell: Vector2i in camps:
-		if walked.is_empty() or _way(cell) == walked[0]:
+		if cells[cell]["entry"]["branch"] in ours:
 			var inked: bool = cells[cell]["entry"]["id"] in walked or _claimable(cells[cell])
 			view.add_child(Book.piece("climb/%d/way_%s_%s" % [ways.size(), _camp(cell).replace(",", ""), "ink" if inked else "pencil"]))
 	var stands: Array = _climbs()["start"]
 	# The ways not taken first: the names of the one walked are written over.
-	camps.sort_custom(func(one: Vector2i, other: Vector2i) -> bool: return not walked.is_empty() and _way(one) != walked[0] and _way(other) == walked[0])
+	camps.sort_custom(func(one: Vector2i, other: Vector2i) -> bool: return cells[one]["entry"]["branch"] not in ours and cells[other]["entry"]["branch"] in ours)
 	for cell: Vector2i in camps:
 		var entry: Dictionary = cells[cell]["entry"]
 		var flag := "here" if not walked.is_empty() and walked[-1] == entry["id"] else ("walked" if entry["id"] in walked else ("ready" if _claimable(cells[cell]) else "far"))
 		var flies := Book.stamp("flag_" + flag, _mark(cell))
 		view.add_child(flies)
-		if walked.is_empty() or _way(cell) == walked[0]:
+		if entry["branch"] in ours:
 			_name_camp(cell, flag)
 		else:
 			flies.modulate = DIM

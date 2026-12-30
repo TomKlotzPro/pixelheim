@@ -278,3 +278,18 @@ func test_a_path_looked_at_shows_its_skills_in_pencil() -> void:
 	assert_eq(Skills.path_of(GameState.hero), "druid", "walked")
 	assert_eq(page._painted.get_shader_parameter("wood"), 1.0, "grown")
 	assert_true(Skills.can_buy(GameState.hero, page.cells[Vector2i(0, 2)]["entry"]), "and its first skills are open")
+
+
+## The ways not taken keep no name on the climb; an older hero who crossed
+## from one to another keeps both of theirs.
+func test_the_climb_names_the_ways_walked() -> void:
+	var said := func(page: SkillsScreen) -> Array:
+		return page.view.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+	var page := _page("mage", 12, "pyromancer")
+	assert_has(said.call(page), "Pyromancer")
+	assert_does_not_have(said.call(page), "Stormcaller")
+	GameState.hero.path = ["pyromancer", "tempest"]
+	page._show("pyromancer")
+	assert_has(said.call(page), "Pyromancer")
+	assert_has(said.call(page), "Tempest", "where they stand")
+	assert_does_not_have(said.call(page), "Druid")
