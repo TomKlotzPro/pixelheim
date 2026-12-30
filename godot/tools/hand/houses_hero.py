@@ -206,7 +206,7 @@ def home_manor(school=False):
     d = old_door(c, cx, y, 20, 27, 'woad' if school else 'madder')
     lamp = lantern(c, cx - 19, y - 30, left=True)
     climber(c, 17, y - 1, 54, 433)
-    standing(c, boots, 101, y - 3, (4, 3, 4, 3, 3, 4, 3) if school else (7, 6, 5, 4, 3))
+    standing(c, boots, 101, y - 3, (4, 3, 4, 3, 3) if school else (7, 6, 5, 4, 3))
     return done(c, p, d, [smoke], lamp)
 
 

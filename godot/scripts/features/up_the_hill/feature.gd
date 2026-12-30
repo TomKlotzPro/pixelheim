@@ -41,7 +41,5 @@ func field_school(report: HarnessReport) -> String:
 ## Where the camera stands before the castle: "stands" back, on its way
 ## ("moves"), nothing at the play view.
 func field_vista(report: HarnessReport) -> String:
-	var rig := report.world.camera_rig
-	if rig.camera.zoom == rig.far():
-		return "stands"
-	return "" if rig.camera.zoom == rig.near() else "moves"
+	var back: float = report.world.camera_rig.back
+	return "" if back == 0.0 else "stands" if back == 1.0 else "moves"

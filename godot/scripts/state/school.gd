@@ -5,10 +5,11 @@ class_name School
 ## (`laid`, Yards.SCHOOL), and of a morning she, Nell and Pip are out before its
 ## door (Folk).
 
-## Where each has lessons, and how they stand: Nell on the hopscotch.
+## Where each has lessons, and how they stand: Pip at the slate, Nell on the
+## hopscotch.
 const CLASS := {
 	"villager_ana": {"cell": Vector2i(14, 26), "face": "down"},
-	"kid_nell": {"cell": Vector2i(15, 27), "face": "up"},
+	"kid_nell": {"cell": Vector2i(22, 26), "face": "left"},
 	"kid_pip": {"cell": Vector2i(13, 27), "face": "up"},
 }
 ## From eight to noon, in the day's minutes.

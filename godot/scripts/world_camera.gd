@@ -57,7 +57,7 @@ const LOOK_UP := 30.0
 const LOOK_EASE := 2.5
 var _look_up := 0.0
 ## How far back it stands: 0 at the play view, 1 at FAR.
-var _back := 0.0
+var back := 0.0
 ## The top of something tall that is worth looking up at (Blackiron's great
 ## wheel), INF for none: the view goes up for it too, at most so far, whole
 ## within SIGHT_NEAR pixels of it and no more past SIGHT_FAR.
@@ -247,38 +247,38 @@ func _physics_process(_delta: float) -> void:
 func update(delta: float) -> void:
 	_ease_bounds(delta)
 	_hold()
-	if follows and camera != null and _back != float(before_castle()):
-		_stand_back(float(before_castle()) if GameState.settings.reduce_motion else move_toward(_back, float(before_castle()), delta / VISTA_SECONDS))
+	if follows and camera != null and back != float(before_castle()):
+		_stand_back(float(before_castle()) if GameState.settings.reduce_motion else move_toward(back, float(before_castle()), delta / VISTA_SECONDS))
 	_follow_hero(delta)
 	apply_shake(delta)
 
 
 func before_castle() -> bool:
-	var edge := VISTA_EDGE if _back > 0.0 else 0.0
+	var edge := VISTA_EDGE if back > 0.0 else 0.0
 	return world.map != null and world.map.id == "town" and Rect2(VISTA.position * MapView.TILE, VISTA.size * MapView.TILE).grow(edge).has_point(world.player.position)
 
 
 func _stand_back(by: float) -> void:
-	_back = by
-	camera.zoom = near().lerp(far(), smoothstep(0.0, 1.0, _back))
+	back = by
+	camera.zoom = near().lerp(far(), smoothstep(0.0, 1.0, back))
 
 
 ## Somebody talks: the view comes down to them and the hero, the world held as
 ## it is, and goes up again once they are done.
 func come_down() -> void:
-	if _back <= 0.0 or not follows:
+	if back <= 0.0 or not follows:
 		return
 	var down := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	down.tween_method(func(by: float) -> void:
 		_stand_back(by)
-		_follow_hero(0.0), _back, 0.0, 0.0 if GameState.settings.reduce_motion else 0.5)
+		_follow_hero(0.0), back, 0.0, 0.0 if GameState.settings.reduce_motion else 0.5)
 
 
 ## How much higher the view stands before the castle, its middle at `at` on the
 ## map without: up to the map's top, the hero clear of the dock.
 func _lean(at: float) -> float:
 	var most := ((720.0 + dock_top()) / 2.0 - VISTA_LOW - 360.0) / camera.zoom.y
-	return clampf(at - 360.0 / camera.zoom.y, 0.0, most) * smoothstep(0.0, 1.0, _back)
+	return clampf(at - 360.0 / camera.zoom.y, 0.0, most) * smoothstep(0.0, 1.0, back)
 
 
 ## The hero was placed, not walked: no interpolating from the old spot, and
@@ -293,7 +293,7 @@ func cut() -> void:
 	_lag_shown = Vector2.INF
 	_pace = INF
 	if camera != null:
-		if _back > 0.0 or before_castle():
+		if back > 0.0 or before_castle():
 			_stand_back(float(before_castle()))
 		_camera_at = player.position + Vector2(0, frame_lift())
 		camera.global_position = _camera_at
@@ -307,7 +307,7 @@ func take_back() -> void:
 	_camera_at = camera.global_position
 	_lag_shown = Vector2.INF
 	# Closer again, if that shot stood back, as it goes home.
-	_back = clampf(inverse_lerp(near().x, far().x, camera.zoom.x), 0.0, 1.0)
+	back = clampf(inverse_lerp(near().x, far().x, camera.zoom.x), 0.0, 1.0)
 	if _camera_at.distance_to(world.player.position) > FAR_OFF:
 		_pace = FLIGHT
 
@@ -343,7 +343,7 @@ func _follow_hero(delta: float) -> void:
 	_lag_shown = lag
 	_hero_px = hero_px
 	_look_up = lerpf(_look_up, _head_room(), 1.0 - exp(-LOOK_EASE * delta))
-	var up := Vector2(0, roundf((_look_up + (_lean(drawn.y) if _back > 0.0 else 0.0)) * pixels_per_unit))
+	var up := Vector2(0, roundf((_look_up + (_lean(drawn.y) if back > 0.0 else 0.0)) * pixels_per_unit))
 	camera.global_position = (hero_px - lag - up + (_punch * pixels_per_unit).round()) / pixels_per_unit
 
 
@@ -500,7 +500,7 @@ func stretch() -> float:
 func fit_zoom() -> void:
 	if camera == null or not follows:
 		return
-	_stand_back(_back)
+	_stand_back(back)
 	# The lag shown was counted in the old size's pixels.
 	_lag_shown = Vector2.INF
 

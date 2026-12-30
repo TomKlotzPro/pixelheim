@@ -12,7 +12,9 @@ school-afternoon | --map town --at 16,28 --town-tier 4 --house-tier 4 --day 3 --
 # Before the castle the camera stands back and looks up, and comes down to the hero as they leave.
 vista | --map town --at 131,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --wait 0.4 | vista=stands hudclash=none | town screen
 vista-in | --map town --at 111,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk r,r,r,r,r,r,r,r,r,r --wait 2 | vista=stands | town screen
-vista-out | --map town --at 118,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk l,l,l,l,l,l,l,l,l,l,l,l,l,l | vista= | town screen
+vista-out | --map town --at 118,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk l,l,l,l,l,l,l,l,l,l --wait 1.6 | vista= | town screen
+# Nor does it stand back over a talk opened there.
+vista-talk | --map town --at 131,21 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --talk-to kid_pip --wait 1 | open=dialogue_box vista= | town screen
 # The ruin's door, till then.
 ruin-door | --map town --at 131,18 --town-tier 3 --house-tier 3 --day 3 --hour 14:00 --keys w,e,wait --wait 0.4 --lang en | plate=Boarded up\..* map=town vista=stands | town
 # The castle out of the ruin, whole in the frame, its words under it; and a plain cut with Reduce motion.

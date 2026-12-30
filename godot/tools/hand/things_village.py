@@ -1486,15 +1486,18 @@ def tag_bell():
 
 
 def hopscotch():
-    """Chalked from the school's step to the lane, and played on since; the pebble is on its last square but one."""
-    c, yy, xx = canvas(26, 44)
+    """Chalked along the lane and played on since; the pebble is on its last square but one."""
+    c, yy, xx = canvas(52, 24)
     chalk = C('plaster', 4)
-    for x, y in ((8, 3), (3, 11), (13, 11), (8, 19), (3, 27), (13, 27), (8, 35)):
-        c.rect(x, y, x + 9, y, chalk); c.rect(x, y + 7, x + 9, y + 7, chalk); c.rect(x, y, x, y + 7, chalk); c.rect(x + 9, y, x + 9, y + 7, chalk)
-    for x, y in ((11, 3), (17, 6), (3, 14), (9, 18), (22, 13), (16, 26), (4, 34), (12, 42), (8, 38), (20, 34)):   # rubbed out by a heel
+    for x, y in ((3, 7), (12, 3), (12, 11), (21, 7), (30, 3), (30, 11), (39, 7)):
+        for a in (0, 8):
+            c.rect(x, y + a, x + 9, y + a, chalk)
+        for a in (0, 9):
+            c.rect(x + a, y, x + a, y + 8, chalk)
+    for x, y in ((6, 7), (3, 12), (16, 3), (17, 19), (24, 15), (30, 9), (35, 3), (39, 17), (45, 7), (48, 11), (26, 7), (12, 6)):   # rubbed out by a heel
         c.c[y, x] = -1; c.a[y, x] = False
     lay(c, lambda n: n.map(16, 14, ['ab', 'bc'], {'a': C(S, 5), 'b': C(S, 3), 'c': C(S, 2)}))
-    return done(c, 12.5)
+    return done(c, 25.5)
 
 
 LESSON = '''

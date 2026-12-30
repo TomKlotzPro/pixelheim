@@ -51,3 +51,22 @@ func test_a_save_from_before_the_hill_wakes_where_it_stood() -> void:
 	var town := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 4)
 	for cell: Vector2i in [Vector2i(15, 26), Vector2i(15, 27)]:
 		assert_eq(Ways.standing(town, cell), cell)
+
+
+## The old house is a school once its hero lives up the hill, of a morning; and
+## of the class nobody stands on a thing of its yard, on another, or before its
+## door.
+func test_lessons_of_a_morning_in_the_old_house() -> void:
+	_own(3)
+	assert_eq(School.laid(GameState.settlement), [] as Array[String])
+	assert_eq(School.lesson("kid_pip", GameState.settlement, 9 * 60), {}, "the manor is a house still")
+	_own(4)
+	assert_eq(School.lesson("kid_pip", GameState.settlement, 14 * 60), {}, "out by noon")
+	var town := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 4)
+	var taken: Array = Yards.SCHOOL.filter(func(piece: Dictionary) -> bool: return not piece.has("flat")).map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+	taken.append(Yards.HOME + Vector2i.DOWN)
+	for id: String in School.CLASS:
+		var cell: Vector2i = School.lesson(id, GameState.settlement, 9 * 60)["cell"]
+		assert_true(town.is_walkable(cell) and cell not in taken, id)
+		assert_false(Npcs.by_id(id, []).is_empty(), id)
+		taken.append(cell)

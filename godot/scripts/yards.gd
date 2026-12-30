@@ -321,10 +321,10 @@ const COUNTRY := [
 	{"art": "standard_crown", "cell": Vector2i(35, 26), "paved": true},
 	{"art": "standard_crown", "cell": Vector2i(44, 26), "paved": true},
 ]
-## Before the school (School): its slate, its bell, and the hopscotch chalked
-## from its step.
+## Before the school (School): its slate, its bell, and the hopscotch chalked in
+## the lane.
 const SCHOOL := [
-	{"art": "hopscotch", "cell": Vector2i(15, 27), "flat": true, "paved": true},
+	{"art": "hopscotch", "cell": Vector2i(21, 26), "flat": true, "paved": true},
 	{"art": "school_slate", "cell": Vector2i(12, 26), "paved": true},
 	{"art": "tag_bell", "cell": Vector2i(18, 26), "paved": true},
 ]
