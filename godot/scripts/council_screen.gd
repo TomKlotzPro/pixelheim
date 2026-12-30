@@ -20,7 +20,7 @@ func _view() -> String:
 
 
 func _verb() -> String:
-	return "" if resting or rows[selected].get("done", false) else Text.t("keep it") if rows[selected].has("owed") else Text.t("sign")
+	return "" if resting or rows[selected].get("done", false) else String(rows[selected].get("verb", Text.t("sign")))
 
 
 func _info() -> String:
@@ -70,7 +70,7 @@ func _rows() -> Array[Dictionary]:
 	for place: Dictionary in Realm.joined(GameState.settlement).filter(func(entry: Dictionary) -> bool: return Realm.owed(entry["id"], GameState.settlement)):
 		var asked: Dictionary = place["promise"]
 		out.append({
-			"owed": place["id"], "picture": picture_of(asked["piece"]["art"]), "label": Text.t("Your word to %s") % Text.mid(place["name"]),
+			"verb": Text.t("keep it"), "picture": picture_of(asked["piece"]["art"]), "label": Text.t("Your word to %s") % Text.mid(place["name"]),
 			"cost": {"gold": asked["cost"]}, "enabled": GameState.pack.gold >= int(asked["cost"]), "why": Text.t("Not enough gold."), "line": asked["where"], "words": asked["words"],
 			"action": func() -> String:
 				Sound.play("fund")
