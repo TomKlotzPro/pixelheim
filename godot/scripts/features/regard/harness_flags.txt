@@ -1,0 +1,4 @@
+# How the village greets the hero, its harness flags: `flag | takes | does`, as
+# the core's (scripts/harness_flags.txt), in its table after feature.gd's
+# flags_after().
+--epithet | <fair, open, cheese, goose, penny or stern> | the name people have for the crown (Epithet), told already

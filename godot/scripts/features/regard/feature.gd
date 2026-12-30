@@ -17,6 +17,15 @@ var _said := -INF
 var _last := {}
 
 
+func flags_after() -> String:
+	return "--deed"
+
+
+func before_first_map(flags: HarnessFlags) -> void:
+	if flags.has("--epithet"):
+		GameState.settlement.house[Epithet.WORN] = flags.value("--epithet")
+
+
 func stepped(world: World) -> void:
 	if _world != world.get_instance_id():
 		_world = world.get_instance_id()

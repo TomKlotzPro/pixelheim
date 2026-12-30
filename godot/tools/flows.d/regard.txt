@@ -9,3 +9,5 @@ regard-nobody | --map town --town-tier 3 --house-tier 3 --day 3 --hour 11:00 --a
 regard-own | --map town --town-tier 4 --house-tier 4 --day 3 --hour 15:00 --at 44,32 --seen maren_tin,standing:4,crowned,crown:king --walk u,r --wait 0.4 --lang en | regard=kid_nell.bows:.Still.the.crown\..I.checked\. | town story
 # Two answers that lean the same way: the first villager spoken to tells them the name they have now (a king's, and a queen's).
 epithet-told | --map town --town-tier 4 --house-tier 4 --day 5 --hour 15:00 --at 37,13 --seen maren_tin,standing:4,crowned,crown:king,court:song:lullaby,court:eggs:gate --talk-to settler_tomas --lang en | open=dialogue_box said=In.my.day.*they.call.the.Fair\. epithet=fair2;.the.Fair | town story
+# Worn, it is what somebody wishes them, one day in three.
+epithet-greeted | --map town --town-tier 4 --house-tier 4 --day 4 --hour 15:00 --at 44,32 --seen maren_tin,standing:4,crowned,crown:king --epithet fair --walk u,r --wait 0.4 --lang en | regard=kid_nell.bows:.Long.live.the.Fair! | town story
