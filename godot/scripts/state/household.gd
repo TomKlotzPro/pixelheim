@@ -242,11 +242,16 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 			# hero wakes (PIX-302 step 4).
 			owner.upkeep.sleep_till_morning()
 			var meal := _warm_meal()
+			var stirring := Crowning.lives_in_castle(owner.settlement) and not owner.has_seen(Crowning.CROWNED)
+			if stirring:
+				owner.mark_seen(Crowning.NIGHT)
 			owner.save_now(owner.SLEPT)
 			var text := Text.t("You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
 				roundi(float(Town.rested_terms("xp")) * 100), fights]
 			if meal != "":
 				text += " " + Text.t("A warm %s waits on the hearth, for the road.") % Catalog.item_name(meal)
+			if stirring:
+				text += " " + Text.t("There are voices outside. A lot of them, for this hour.")
 			return {"text": text, "slept": true}
 		"barrel":
 			return {"panel": "storage"}

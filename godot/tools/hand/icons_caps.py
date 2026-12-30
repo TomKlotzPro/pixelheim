@@ -195,6 +195,20 @@ SMALL = {
         ..454lkkkLl32.
         ..4.4llkll3.3.'''),
     # Rolf's: knitted, long, and it falls where it likes
+    # the village's: a hoop off the inn's old pot; Sela's spoon, Vex's glass, a seal, Bram's button, Wren's bell
+    'village_crown': small(K('gilt', s=C('iron', 5), S=C('iron', 3), v=C('leaf', 5), V=C('leaf', 3), R=C('red', 3), r=C('red', 2), x=C('red', 1), b=C('blue', 3), B=C('blue', 1), c=C('copper', 4), C=C('copper', 2)), '''
+        ......55......
+        .sS...54...cC.
+        .Ss..5443..CC.
+        .54..5443..32.
+        .544v4RR3b332.
+        .544V4Rr3B332.
+        .5443rx333332.
+        .544443333332.
+        .111111111111.
+        .554444333322.
+        .544433333221.
+        ..1111111111..''', 1),
     'rolfs_nightcap': small(K('shroud', w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2)), '''
         ....44443.....
         .444443343....
@@ -751,6 +765,62 @@ def rolfs_nightcap(c):
     ball(c, ball_, 'lilac', (3, 18), (5, 5), (.5, .95), 4)
 
 
+def village_crown(c):
+    """Made in an afternoon, by everybody."""
+    y, x = np.mgrid[0:28, 0:28]
+    sag = np.round(2.2 * (1 - ((x - 13.5) / 11.5) ** 2)).astype(int)  # the hoop comes round towards us
+    far = (x > 3) & (x < 24) & (y >= 13) & (y < 18)
+    c.fill(far, 'gilt', 1)
+    c.fill(far & (y == 13), 'gilt', 2)
+    tips = ((4, 8), (9, 7), (13.5, 5), (18, 7), (23, 8))
+    up = np.zeros((28, 28), bool)
+    for cx, top in tips:
+        up |= (y >= top) & (y < 18) & (np.abs(x - cx) <= (y - top) * .27 + .5)
+    front = (up | ((y >= 16) & (x > 1) & (x < 26))) & (y < 22 + sag) & (x > 1) & (x < 26)
+    ball(c, front, 'gilt', (8, 12), (15, 12), (.5, 1.1), 4)
+    edges(c, front)
+    c.fill(up & move(~up, -1, 0) & (y > 9) & (y < 17), 'gilt', 2)  # each point's far side
+    for dy, t in ((17, 1), (18, 5), (21, 2)):  # the hoop's own rim, rolled
+        line = front & (y == dy + sag)
+        c.fill(line, 'gilt', t)
+        c.fill(line & (x > 17), 'gilt', max(1, t - 1))
+    c.map(2, 3, rows('''
+        .SS..
+        SsSI.
+        SssI.
+        SssI.
+        .SI..'''), dict(s=C('iron', 5), S=C('iron', 4), I=C('iron', 2)))
+    c.map(8, 2, rows('''
+        .v.
+        vVu
+        vVu
+        VuU
+        .u.'''), dict(v=C('leaf', 5), V=C('leaf', 4), u=C('leaf', 3), U=C('leaf', 2)))
+    c.map(12, 2, rows('''
+        .55.
+        5544
+        .43.'''), K('gilt'))
+    c.map(17, 3, rows('''
+        .bB.
+        bBBd
+        BkBk
+        .dd.'''), dict(b=C('blue', 4), B=C('blue', 3), d=C('blue', 2), k=C('blue', 0)))
+    c.map(22, 4, rows('''
+        .cC.
+        cCCd
+        CCkd
+        .dd.'''), dict(c=C('copper', 5), C=C('copper', 4), d=C('copper', 3), k=C('copper', 1)))
+    c.map(10, 11, rows('''
+        ..RRRr..
+        .RooRrr.
+        RorrrRrx
+        RrRRRrrx
+        RrRRRxrx
+        rRrrxrxx
+        .rrrrxx.
+        ..xxxx..'''), dict(o=C('red', 4), R=C('red', 3), r=C('red', 2), x=C('red', 1)))
+
+
 def lost_hat(c):
     """Whose? The tag on its band is blank."""
     brim = spans(c, 14, (3, 24), (1, 26), (1, 26), (1, 26), (2, 25), (4, 23), (8, 19))
@@ -872,7 +942,7 @@ def pair(key, hand, cuff, *over, dx=6, dy=-1, palm=None):
     return draw
 
 
-LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'rolfs_nightcap', 'lost_hat')}
+LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
 LARGE.update({
     # a band of diamonds, and a thread somebody meant to tuck in
     'wool_gloves': pair(K('gloom', w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2), V=C('lilac', 1)), MITTEN, '''

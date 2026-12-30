@@ -284,6 +284,16 @@ func step_standing() -> void:
 	await h.get_tree().create_timer(1.6).timeout
 
 
+func step_crowning() -> void:
+	# Out of the castle's door after a night in it, every name told before.
+	for step in range(1, Standing.earned(GameState.settlement) + 1):
+		GameState.mark_seen(Standing.seen_id(step))
+	GameState.mark_seen(Crowning.NIGHT)
+	world.stage.note_crowning()
+	world.stage.play_reveals()
+	await h.get_tree().create_timer(1.6).timeout
+
+
 func step_rise() -> void:
 	# `--rise odos_store`: back from the board with that project built
 	# (PIX-264), whatever age the run's town stands at: the town redrawn,

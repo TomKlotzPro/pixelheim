@@ -819,6 +819,11 @@ static func standings() -> Dictionary:
 	return _data()["standings"]
 
 
+## The crown it gives them (Crowning).
+static func crowning() -> Dictionary:
+	return _data()["crowning"]
+
+
 static func trophy_buffs() -> Dictionary:
 	return _data()["trophyBuffs"]
 

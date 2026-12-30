@@ -34,6 +34,7 @@ const HEADS := {
 	"frost_hood": "Mage-Frost",
 	"brakemans_cap": "Archer-Brakeman",
 	"rolfs_nightcap": "Archer-Purple",
+	"village_crown": "Own-Crown",
 }
 const BODIES := {
 	"leather_armor": "Archer-Leather",

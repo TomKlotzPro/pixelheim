@@ -592,6 +592,37 @@ def head_nightcap(p, tones):
     p.put([(88, 41), (91, 43), (90, 40)], "c0b2c8")
 
 
+def head_crown(p):
+    """The village's: a hoop of brass off the inn's old pot, and on it what each of them gave: Sela's spoon, a bit of Vex's
+    glass, the courier's own seal, Bram's button, a bell of Wren's. Their hair stands in it."""
+    head_bare(p)
+    tips = [(99.6, 12.6), (106.2, 10), (113.2, 7), (120.2, 8.6), (126.6, 11)]
+    dips = [(103.2, 20.6), (109.8, 21.6), (116.8, 20.8), (123.4, 18.4)]
+    zigzag = [q for pair in zip(tips, dips + [(129, 19)]) for q in ((*pair[0], 1), (*pair[1], 1))]
+    c = cel(p, fill([(98, 22, 1), *zigzag, (128.4, 25, 1), (121, 28.4), (112, 30), (104, 29.4), (98.6, 27.6, 1)]), BRASS, (1, -.7), 3)
+    for (x, y), (a, b) in zip(tips, dips + [(129, 19)]):  # each point's own light, and its shade
+        line(p, [(x + .8, y + 3), (a - .8, b - .4)], BRASS[0], c)
+        line(p, [(x - .6, y + 3), (x - 2, b)], BRASS[2], c)
+    line(p, [(98, 23.4), (105, 25.4), (113, 25.8), (121, 24.2), (128.6, 21)], BRASS[3], c)
+    line(p, [(98, 24.4), (105, 26.4), (113, 26.8), (121, 25.2), (128.6, 22)], BRASS[0], c)
+    line(p, [(98.6, 27), (105, 28.6), (113, 29), (121, 27.4), (128, 24.4)], BRASS[2], c)
+    spoon = p.part(oval(99.6, 11.4, 2.3, 3.2), IRON[1], INK)
+    p.put(oval(100.2, 10.6, 1.2, 1.6), IRON[0], spoon)
+    glass = p.part(fill([(106.2, 5, 1), (108.6, 8.6, 1), (106.2, 12, 1), (103.8, 8.6, 1)]), "5fa05a", INK)
+    p.put({(106, 7), (107, 8), (107, 9)}, "c4ec9c", glass)
+    p.put({(105, 9), (105, 10), (106, 11)}, "2f6a4c", glass)
+    button = p.part(oval(120.2, 7.2, 2.6, 2.6), "5588c4", INK)
+    p.put(oval(120.8, 6.4, 1.4, 1.2), "9cc8ea", button)
+    p.put({(119, 8), (121, 8)}, "26365e", button)
+    bell = p.part(oval(126.8, 9.8, 2.4, 2.6), COPPER[0], INK)
+    p.put({(125, 10), (125, 11), (126, 12)}, COPPER[1], bell)
+    p.put({(127, 11), (127, 12)}, COPPER[3], bell)
+    seal = p.part(oval(113.4, 21.6, 3.4, 3.4), RED[1], INK)
+    p.put(oval(114, 20.8, 2, 1.8), RED[0], seal)
+    p.put({(112, 23), (113, 24), (114, 24)}, RED[2], seal)
+    p.put(box(113, 7, 1, 2), "fffaea", c)
+
+
 def flake(p, x, y, c):
     p.put([(x, y), (x, y - 2), (x, y + 2), (x - 2, y), (x + 2, y), (x - 1, y - 1), (x + 1, y + 1), (x + 1, y - 1), (x - 1, y + 1)], c)
 
@@ -1539,6 +1570,7 @@ HEADS = {
     "Mage-Frost": (head_fur, FROST, ICE),
     "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
+    "Own-Crown": (head_crown,),
 }
 BODIES = {
     "Human-Worker-Red": (plain,),
@@ -1596,7 +1628,7 @@ def bare(paint, *args):
 
 
 # The hats that let hair out; from under the others only a braid finds its way.
-HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple"]
+HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Own-Crown"]
 
 
 def heads():

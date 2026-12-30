@@ -9,6 +9,11 @@
       "name": "Elder Maren",
       "once": [
         {
+          "id": "crowned_elder",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "A crown. And I remember the soot on your nose. Come here, it's crooked."
+        },
+        {
           "id": "after_elder",
           "when": [{"kind": "chosen"}],
           "line": "Five letters I never dared post, and you carried every one. There's nothing left in the tin but buttons. ...I still open it."
@@ -16,7 +21,8 @@
         {
           "id": "standing_4_elder",
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
-          "line": "Boss, is it? I remember you in the smoke. Sit down, your soup's getting cold."
+          "line": "Boss, is it? I remember you in the smoke. Sit down, your soup's getting cold.",
+          "until": {"kind": "seen", "sceneId": "crowned"}
         }
       ],
       "wander": false,
@@ -157,6 +163,11 @@
       "name": "Bram",
       "once": [
         {
+          "id": "crowned_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "Your Majesty! Is that my button? It looks better up there than on my trousers. They're on a string now."
+        },
+        {
           "id": "bram_wheel",
           "when": [{"kind": "chapterDone", "chapter": 1}],
           "until": {"kind": "seen", "sceneId": "bells_collar"},
@@ -193,7 +204,8 @@
         {
           "id": "standing_4_villager_bram",
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
-          "line": "Morning, boss! ...I've been practising. Was it too much? It was too much."
+          "line": "Morning, boss! ...I've been practising. Was it too much? It was too much.",
+          "until": {"kind": "seen", "sceneId": "crowned"}
         }
       ],
       "evening": {
@@ -267,6 +279,7 @@
       "sprite": "odo",
       "name": "Merchant Odo",
       "once": [
+        {"id": "crowned_shopkeeper", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Majesty! About the gilding: I've had the receipt framed."},
         {
           "id": "after_odo",
           "when": [{"kind": "chosen"}],
@@ -290,7 +303,12 @@
           "until": {"kind": "seen", "sceneId": "standing:4"},
           "line": "Head of the council! A word about taxes, if I may. The word is no."
         },
-        {"id": "standing_4_shopkeeper", "when": [{"kind": "seen", "sceneId": "standing:4"}], "line": "The boss, in person! For you, half price on the smile."}
+        {
+          "id": "standing_4_shopkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:4"}],
+          "line": "The boss, in person! For you, half price on the smile.",
+          "until": {"kind": "seen", "sceneId": "crowned"}
+        }
       ],
       "wander": false,
       "lines": ["Welcome, welcome! Finest goods this side of the mountain. The counter is always open."],
@@ -320,6 +338,11 @@
       "name": "Smith Hilda",
       "once": [
         {
+          "id": "crowned_smith",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "(She looks at the crown for a long time.) The solder's holding. ...It suits you."
+        },
+        {
           "id": "after_hilda",
           "when": [{"kind": "chosen"}],
           "line": "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
@@ -345,7 +368,8 @@
         {
           "id": "standing_4_smith",
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
-          "line": "(She puts the hammer down.) Boss. (She picks it up again.) That's all the ceremony I've got."
+          "line": "(She puts the hammer down.) Boss. (She picks it up again.) That's all the ceremony I've got.",
+          "until": {"kind": "seen", "sceneId": "crowned"}
         }
       ],
       "wander": false,
@@ -377,6 +401,11 @@
       "sprite": "alchemist",
       "name": "Alchemist Vex",
       "once": [
+        {
+          "id": "crowned_alchemist_vex",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "That green glass held a love potion once. I've rinsed it. Mostly."
+        },
         {
           "id": "after_vex",
           "when": [{"kind": "chosen"}],
@@ -421,6 +450,7 @@
       "sprite": "sela",
       "name": "Innkeeper Sela",
       "once": [
+        {"id": "crowned_innkeeper", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Don't you fret about the spoon. We take turns with the soup."},
         {
           "id": "after_sela",
           "when": [{"kind": "chosen"}],
@@ -447,7 +477,8 @@
         {
           "id": "standing_4_innkeeper",
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
-          "line": "The boss gets the chair by the fire. The cat's in it. You can always ask."
+          "line": "The boss gets the chair by the fire. The cat's in it. You can always ask.",
+          "until": {"kind": "seen", "sceneId": "crowned"}
         }
       ],
       "wander": false,
@@ -493,6 +524,11 @@
       "sprite": "mayor",
       "name": "Mayor Aldric",
       "once": [
+        {
+          "id": "crowned_mayor",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "There's a form for crowns. I've filled it in. Under 'trade' I put 'courier'."
+        },
         {
           "id": "after_mayor",
           "when": [{"kind": "chosen"}],
@@ -665,6 +701,7 @@
       "sprite": "child",
       "name": "Pip",
       "once": [
+        {"id": "crowned_kid_pip", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Do I have to call you Majesty now? Even when we skip stones?"},
         {
           "id": "lamp_pip",
           "when": [{"kind": "seen", "sceneId": "first_lamp"}],
@@ -681,7 +718,12 @@
           "until": {"kind": "seen", "sceneId": "standing:3"},
           "line": "If you're the mayor's right hand, who's the left one? ...Is it me?"
         },
-        {"id": "standing_4_kid_pip", "when": [{"kind": "seen", "sceneId": "standing:4"}], "line": "When I'm boss, I'm banning the goose."}
+        {
+          "id": "standing_4_kid_pip",
+          "when": [{"kind": "seen", "sceneId": "standing:4"}],
+          "line": "When I'm boss, I'm banning the goose.",
+          "until": {"kind": "seen", "sceneId": "crowned"}
+        }
       ],
       "wander": true,
       "minTownTier": 2,
@@ -1267,7 +1309,14 @@
           "Fast travel to the gate drops you on the square - my post runs like a dream."
         ]
       },
-      "perkUp": "Wren's post: travel to the town gate lands you on the square, and you walk a tenth faster above ground"
+      "perkUp": "Wren's post: travel to the town gate lands you on the square, and you walk a tenth faster above ground",
+      "once": [
+        {
+          "id": "crowned_settler_wren",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "The mare's looking for her bell. She says it's all right, since it's you."
+        }
+      ]
     },
     {
       "id": "settler_mirelle",

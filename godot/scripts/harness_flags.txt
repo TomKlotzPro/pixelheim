@@ -123,6 +123,7 @@ sleep |  | with --map town_inn: the room's first bed faced, E pressed and its pr
 reveal |  | the town risen (PIX-147): the lamps' stop, then the age's; with --hunted, the first one's homecoming (or the door of whoever its keepsake brought home, PIX-255) | reveal | 570
 rebuilt |  | back from the board with something built: the town redrawn, faded in, then its tour (PIX-238) | rebuilt | 580
 standing |  | the village's new name for the courier (Standing), told on the square as the hero walks in by day: with --town-tier and --house-tier, whichever those earn; the report adds standing= | standing | 585
+crowning |  | the morning after the first night in the castle (Crowning): everybody on the square with a crown, the question, and the crown on; with --town-tier 4 --house-tier 4, by day; --keys e,e,right,e walks it to its end; the report adds crowned= | crowning | 586
 hubtour |  | a hub grown since its last tour has its tour as the run arrives there (PIX-324: with --routes; other runs skip it); the report adds tour=
 --rise | <project> | back from the board with that project built (or `house`, the hero's own grown to its --house-tier): its stop on the tour, the ruin giving way and the building rising in dust and confetti, then its name and what it brings (PIX-264); --wait counts from the rise; the report adds rise= | rise | 590
 ending |  | the ending (PIX-150; PIX-253 step 10): Morvax told "Come home.", the festival and the tour's first stop, his answer; the report adds ending= | ending | 600

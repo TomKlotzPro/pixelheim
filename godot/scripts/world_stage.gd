@@ -436,6 +436,7 @@ func play_reveals() -> void:
 		return
 	if not world.harness:
 		note_standing()
+		note_crowning()
 	if GameState.reveals.is_empty():
 		return
 	var stops: Array[Dictionary] = []
@@ -475,6 +476,8 @@ func play_reveals() -> void:
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
 				stops.append(Standing.stop(int(key)))
+			"crown":
+				stops.append_array(Crowning.stops(GameState, CrownScene.new(world)))
 			"hunt":
 				stops.append({"at": MapView.center(Town.bounty_board() + Vector2i(0, 3)), "line": Hunts.homecoming(key, GameState.progression.story_seen)})
 			"settler":
@@ -502,7 +505,7 @@ func play_reveals() -> void:
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("lookbook")
+	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		return
 	var tour := preload("res://scripts/reveal_screen.gd").new()
@@ -515,12 +518,22 @@ func play_reveals() -> void:
 ## tour, by day, when there are people about to hear it.
 func note_standing() -> void:
 	var earned := Standing.earned(GameState.settlement)
-	var alarm := GameState.progression.bells != Bells.NONE or Bells.due(GameState.progression, GameState.settlement)
-	if earned <= Standing.told(GameState.progression.story_seen) or DayNight.is_night(GameState.world.steps) or alarm:
+	if earned <= Standing.told(GameState.progression.story_seen) or not _square_is_free():
 		return
 	for step in range(1, earned + 1):
 		GameState.mark_seen(Standing.seen_id(step))
 	GameState.reveals.append("standing:%d" % earned)
+
+
+## The square waits for them with a crown (Crowning), last on the tour too.
+func note_crowning() -> void:
+	if Crowning.due(GameState.settlement, GameState.progression.story_seen) and _square_is_free():
+		GameState.reveals.append("crown:")
+
+
+## By day, with no bell rung: there are people about.
+func _square_is_free() -> bool:
+	return not DayNight.is_night(GameState.world.steps) and GameState.progression.bells == Bells.NONE and not Bells.due(GameState.progression, GameState.settlement)
 
 
 ## The escort's wagon on its map, unless it's there already or was lost a

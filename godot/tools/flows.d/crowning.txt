@@ -1,0 +1,12 @@
+# The morning after the first night in the castle: everybody is on the square,
+# whatever the hour of the day, those who made the crown before the others.
+# The question is asked of whoever skips, and waits: neither Escape nor an E
+# pressed before it is read answers it. Skipped as it flies, the crown is on
+# their head all the same. By night nobody is there, and it waits.
+crowning-dawn | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 06:15 crowning overflow --lang fr | open=reveal_screen crowned=Tout le village est sur la place\.; chef de Pixelheim; not yet overflow=0 | town story lang
+crowning-made | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 crowning overflow --keys e --wait 2 --lang fr | crowned=Tout le monde y a mis quelque chose\.; chef de Pixelheim; not yet overflow=0 | town story lang
+crowning-queen | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 crowning --keys e,e,wait,wait,wait,d,e,wait,wait,wait --wait 1 --lang en | open=reveal_screen crowned=Long live the queen!; queen of Pixelheim; worn | town story
+crowning-waits | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 crowning --keys esc,e,e,wait,wait,wait,esc --wait 1 --lang en | open=reveal_screen crowned=So, what do we shout\? \[Long live the king!\]; the boss of Pixelheim; not yet | town story
+crowning-skipped | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 crowning --keys esc,wait,wait,wait,wait,e,esc --wait 1 --lang en | open=none crowned=over; king of Pixelheim; worn | town story
+crowning-still | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 crowning still --keys esc,wait,wait,wait,e,wait --wait 1 --lang en | open=reveal_screen crowned=Long live the king!; king of Pixelheim; worn | town story
+crowning-night | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 23:00 crowning --lang en | open=none crowned=over; the boss of Pixelheim; not yet | town story

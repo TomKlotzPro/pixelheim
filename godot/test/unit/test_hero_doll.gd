@@ -25,6 +25,14 @@ func test_every_head_and_body_the_small_hero_wears_has_its_big_one() -> void:
 			assert_has(_names({kind: item}), "%s/%s" % [kind, sheet], "%s in %s" % [item, sheet])
 
 
+## And the medallion in the corner has every one of them, under every cut of
+## hair: with a new crown on, it showed a hero without a head.
+func test_the_corner_shows_every_head_and_body() -> void:
+	for name: String in HeroDoll.doc()["at"]:
+		if name.begins_with("head/") or name.trim_prefix("body/") in HeroDoll.BODIES.values():
+			assert_true(HudArt.doc()["hero"].has(name) or name.ends_with("_back"), name)
+
+
 ## Every weapon and off hand of the catalogue is held, and the page's notes
 ## know where to point at it.
 func test_every_weapon_and_shield_of_the_catalogue_is_held() -> void:

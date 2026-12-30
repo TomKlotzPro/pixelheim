@@ -36,6 +36,8 @@
   "counter_shop": {"at": [466, 203, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 1], "flame": [37, 10]},
   "counter_shop_2": {"at": [520, 203, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 1]},
   "counter_smith": {"at": [574, 203, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 1]},
+  "crown": {"at": [783, 277, 17, 11], "frames": 1, "foot": [8, 10], "cells": [1, 1]},
+  "cushion": {"at": [761, 277, 22, 12], "frames": 1, "foot": [11, 11], "cells": [1, 1]},
   "dais": {"at": [110, 0, 114, 66], "frames": 1, "foot": [57, 65], "cells": [7, 4], "flat": true},
   "desk": {"at": [886, 241, 38, 30], "frames": 1, "foot": [19, 29], "cells": [2, 1], "flame": [30, 8]},
   "desk_counting": {"at": [0, 203, 22, 38], "frames": 1, "foot": [11, 37], "cells": [1, 2], "flame": [14, 8]},

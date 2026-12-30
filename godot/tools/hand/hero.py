@@ -861,6 +861,29 @@ HELMS = {
             .aacbcbcbcbcbcb
             wwwwwWwWwWwWbbc
             wWwWwWWvWvWvcb.'''.split())}),
+    # the village's: a hoop of brass, and on it a wax seal, a bit of Vex's green glass, Bram's blue button; its hair shows through
+    'village_crown': (dict(BRASS, y=C('gilt', 5), m=C('gilt', 1), R=C('red', 4), r=C('red', 2), V=C('leaf', 5), v=C('leaf', 3), B=C('water', 4), b=C('water', 2), s=C('iron', 5), t=C('iron', 3)), {
+        'front': (0, -3, '''
+            s....y....g
+            tG..yGg..gn
+            yG..GRg..gn
+            yVGgGrgGBgn
+            nvnnnnnnbnm
+            yGGGGggggnm'''.split()),
+        'side': (-1, -3, '''
+            .y...s....y.
+            .Gn..t...yGg
+            .Gg..Gg..GRg
+            yGggGBggGGrn
+            nnnnnbnnnnnm
+            .GGGGgggggn.'''.split()),
+        'back': (0, -3, '''
+            y....y....s
+            Gn..yGg..gt
+            Gg..Ggn..gn
+            yGGgGGggggn
+            nnnnnnnnnnm
+            .GGGGggggn.'''.split())}),
 }
 
 
@@ -874,8 +897,9 @@ def helm(name):
         k = dict(key, e=key['k']) if p['shut'] and 'e' in key else key
 
         def over(c, *_):
-            wide = [len(row.strip('.')) > 8 for row in rows]
-            c.c[:max(y + wide.index(True), p['chin'][1] - 8)] = -1
+            wide = [len(row.strip('.')) > 8 and name != 'village_crown' for row in rows]  # a crown has no top
+            if any(wide):
+                c.c[:max(y + wide.index(True), p['chin'][1] - 8)] = -1
             for j, row in enumerate(rows):  # where it goes round the head, no hair outside it
                 if wide[j]:
                     c.c[y + j, :x + len(row) - len(row.lstrip('.'))] = -1
