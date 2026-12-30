@@ -65,3 +65,15 @@ func test_everybody_hired_is_somebody_at_a_post() -> void:
 			assert_eq(npc["mapId"], "town", id)
 			assert_not_null(Faces.of(npc["sprite"]), "%s has a face" % id)
 			assert_true(map.is_walkable(Vector2i(int(npc["x"]), int(npc["y"]))), "%s's post" % id)
+
+
+func test_no_report_from_a_captain_out_with_the_company() -> void:
+	Guard.sign_on(Guard.CAPTAIN, state)
+	Guard.sign_on("nan", state)
+	_at(4, 8)
+	state.settlement.realm["out"] = {"camp": "bones", "since": 0}
+	assert_false(Guard.report(state).is_empty(), "somebody else leads it")
+	state.settlement.realm["out"]["camp"] = "orcs"
+	assert_eq(Guard.report(state), {}, "nobody at the captain's post")
+	Realm.recall(state)
+	assert_false(Guard.report(state).is_empty(), "home again")

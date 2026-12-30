@@ -58,6 +58,18 @@ func test_sent_from_its_row_and_called_home_when_asked_twice() -> void:
 	assert_true(Realm.out(GameState.settlement).is_empty(), "home")
 
 
+func test_e_pressed_on_and_on_only_sends_them() -> void:
+	var page := _page()
+	_choose(page, "bones")
+	Screen._quiet_until = 0
+	var press := InputEventAction.new()
+	press.action = "interact"
+	press.pressed = true
+	for times in 4:
+		page._unhandled_input(press)
+	assert_eq(Realm.out(GameState.settlement).get("camp", ""), "bones", "sent, and not called home again")
+
+
 func test_the_journal_says_where_the_company_is() -> void:
 	var says := func() -> Array: return Journal.rows(GameState.progression, GameState.settlement, {}).filter(func(row: Dictionary) -> bool: return row["id"] == Journal.COMPANY)
 	assert_eq(says.call(), [])
