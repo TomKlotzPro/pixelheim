@@ -465,6 +465,10 @@ msgid "A small cask stamped with a skull that someone has tried to scrape off. I
 msgstr "Un tonnelet marqué d'une tête de mort que quelqu'un a tenté de gratter. Il clapote de manière inquiétante."
 
 #: assets/data/catalog.json
+msgid "A small night in a gold ring. The ring is only to hold it by. Crafted, never sold."
+msgstr "Une petite nuit dans un anneau d'or. L'anneau, c'est juste pour la tenir. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "A soldier's badge from Greyhold, the tower on it worn smooth by a thumb."
 msgstr "Un insigne de soldat de Greyhold, dont la tour a été polie par un pouce."
 
@@ -789,6 +793,30 @@ msgid "Corporal Wick's, of Greyhold. He took it off, resigned, and felt lighter 
 msgstr "Celle du caporal Wick, de Greyhold. Il l'a ôtée, a démissionné, et s'est senti plus léger. C'était la cotte."
 
 #: assets/data/catalog.json
+msgid "Crown's Own"
+msgstr "Garde de la Couronne"
+
+#: assets/data/catalog.json
+msgid "Crownsguard Boots"
+msgstr "Bottes de la Garde"
+
+#: assets/data/catalog.json
+msgid "Crownsguard Gauntlets"
+msgstr "Gantelets de la Garde"
+
+#: assets/data/catalog.json
+msgid "Crownsguard Helm"
+msgstr "Casque de la Garde"
+
+#: assets/data/catalog.json
+msgid "Crownsguard Plate"
+msgstr "Plastron de la Garde"
+
+#: assets/data/catalog.json
+msgid "Crownsguard Shield"
+msgstr "Bouclier de la Garde"
+
+#: assets/data/catalog.json
 msgid "Cures burning. Apply liberally, scream less."
 msgstr "Guérit la brûlure. Appliquer généreusement, crier moins."
 
@@ -797,8 +825,36 @@ msgid "Cures poison. Tastes like swamp, works like magic."
 msgstr "Guérit le poison. Goût de marécage, effet magique."
 
 #: assets/data/catalog.json
+msgid "Cut from a clear night. A few of the stars came with it. Crafted, never sold."
+msgstr "Taillée dans une nuit claire. Quelques étoiles sont venues avec. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "Dark, heavy, faintly warm. The Ember Seal was poured from this seam fifty years ago."
 msgstr "Sombre, lourd, à peine tiède. Le Sceau de braise a été coulé avec le fer de ce filon, il y a cinquante ans."
+
+#: assets/data/catalog.json
+msgid "Dawnwatch"
+msgstr "Garde de l'aube"
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Boots"
+msgstr "Bottes de l'aube"
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Circlet"
+msgstr "Diadème de l'aube"
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Gauntlets"
+msgstr "Gantelets de l'aube"
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Mail"
+msgstr "Cotte de l'aube"
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Shield"
+msgstr "Bouclier de l'aube"
 
 #: assets/data/catalog.json
 msgid "Death at a distance"
@@ -835,6 +891,22 @@ msgstr "De l'écaille de dragon, du genou jusqu'en bas. Fait main, jamais en ven
 #: assets/data/catalog.json
 msgid "Dragonbane"
 msgstr "Fléau des dragons"
+
+#: assets/data/catalog.json
+msgid "Dragonscale"
+msgstr "Écailles de dragon"
+
+#: assets/data/catalog.json
+msgid "Dragonscale Gauntlets"
+msgstr "Gantelets d'écailles"
+
+#: assets/data/catalog.json
+msgid "Dragonscale Helm"
+msgstr "Heaume d'écailles"
+
+#: assets/data/catalog.json
+msgid "Dragonscale Shield"
+msgstr "Bouclier d'écailles"
 
 #: assets/data/catalog.json
 msgid "Dragonscale over boiled hide. Crafted, never sold."
@@ -907,6 +979,10 @@ msgstr "Vide, lavée, séchée. Il y a un mot dedans, d'une écriture très appl
 #: assets/data/catalog.json
 msgid "Enchanted Robe"
 msgstr "Robe enchantée"
+
+#: assets/data/catalog.json
+msgid "Even the toes look up. Mind the stairs. Crafted, never sold."
+msgstr "Même les pointes regardent en l'air. Attention aux marches. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Everflask"
@@ -1025,12 +1101,24 @@ msgid "For looking the part, every piece of it."
 msgstr "Pour avoir l'allure qu'il faut, jusqu'à la dernière pièce."
 
 #: assets/data/catalog.json
+msgid "For pointing at the right star. Nobody can check. Crafted, never sold."
+msgstr "Pour montrer la bonne étoile. Personne ne peut vérifier. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "For quick feet. Engraved inside, very small: \"Lean into it.\""
 msgstr "Pour pieds agiles. Gravé à l'intérieur, en tout petit : « Laissez-vous glisser. »"
 
 #: assets/data/catalog.json
+msgid "For waving. They also hit things. Crafted, never sold."
+msgstr "Pour saluer. Ils frappent aussi. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "For whatever the first harvest missed. The handle keeps count. Crafted, never sold."
 msgstr "Pour ceux que la première récolte a oubliés. Le manche tient les comptes. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
+msgid "For whoever is up first, and lets everybody know. Crafted, never sold."
+msgstr "Pour qui se lève avant tout le monde, et le fait savoir. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Forest Herb"
@@ -1119,6 +1207,10 @@ msgstr "Un canon de verre. Feu, glace, foudre ou forêt : c'est vous qui chois
 #: assets/data/catalog.json
 msgid "Gold Coins"
 msgstr "Pièces d'or"
+
+#: assets/data/catalog.json
+msgid "Good for blessings, and for doors that stick. Crafted, never sold."
+msgstr "Bons pour bénir, et pour les portes qui coincent. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Grave Moss"
@@ -1355,6 +1447,10 @@ msgstr "Elle se lève tôt. Ceux qu'elle rencontre aussi, un court instant."
 #: assets/data/catalog.json
 msgid "It was a small table once. Sela says this one is on the house."
 msgstr "C'était un guéridon, autrefois. Sela dit que c'est la maison qui offre."
+
+#: assets/data/catalog.json
+msgid "It was round already. Hilda only agreed with it. Crafted, never sold."
+msgstr "Il était déjà rond. Hilda n'a fait qu'en convenir. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Its first owner breathes fire, and would like it back."
@@ -1777,6 +1873,10 @@ msgid "Poacher's Crossbow"
 msgstr "Arbalète de braconnier"
 
 #: assets/data/catalog.json
+msgid "Polished until it answers. The cape hangs from one shoulder; the other is for the bag. Crafted, never sold."
+msgstr "Poli jusqu'à ce qu'il réponde. La cape tient à une épaule ; l'autre est pour le sac. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "Pulled Stone"
 msgstr "Rocher tiré"
 
@@ -1807,6 +1907,10 @@ msgstr "Rôdeur"
 #: assets/data/catalog.json
 msgid "Ranger's Jerkin"
 msgstr "Pourpoint de rôdeur"
+
+#: assets/data/catalog.json
+msgid "Red at the cuff, so the mud knows where to stop. Crafted, never sold."
+msgstr "Rouges au revers, pour que la boue sache où s'arrêter. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Red wool, gold thread, winter fur. Mira sewed a label inside: \"Not for puddles.\" There is mud on the label."
@@ -1923,6 +2027,10 @@ msgstr "Grèves d'écailles"
 #: assets/data/catalog.json
 msgid "Scaled Mail"
 msgstr "Cotte d'écailles"
+
+#: assets/data/catalog.json
+msgid "Scales somebody had outgrown. The horns are not his; he is quite clear about that. Crafted, never sold."
+msgstr "Des écailles devenues trop petites pour quelqu'un. Les cornes ne sont pas de lui, il y tient. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Sea Glass"
@@ -2053,6 +2161,30 @@ msgid "Starfall Staff"
 msgstr "Bâton d'étoile filante"
 
 #: assets/data/catalog.json
+msgid "Starweave"
+msgstr "Tisse-étoiles"
+
+#: assets/data/catalog.json
+msgid "Starweave Boots"
+msgstr "Bottes tisse-étoiles"
+
+#: assets/data/catalog.json
+msgid "Starweave Gloves"
+msgstr "Gants tisse-étoiles"
+
+#: assets/data/catalog.json
+msgid "Starweave Hat"
+msgstr "Chapeau tisse-étoiles"
+
+#: assets/data/catalog.json
+msgid "Starweave Orb"
+msgstr "Orbe tisse-étoiles"
+
+#: assets/data/catalog.json
+msgid "Starweave Robe"
+msgstr "Robe tisse-étoiles"
+
+#: assets/data/catalog.json
 msgid "Steel Axe"
 msgstr "Hache d'acier"
 
@@ -2103,6 +2235,10 @@ msgstr "Dorade du sud"
 #: assets/data/catalog.json
 msgid "Supper Sword"
 msgstr "Épée du souper"
+
+#: assets/data/catalog.json
+msgid "Tall, soft, and it leans the way you're thinking. Crafted, never sold."
+msgstr "Haut, souple, et il penche du côté où vous pensez. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Taller than most of its owners."
@@ -2265,6 +2401,10 @@ msgid "The city eats well, and Odo makes sure of it."
 msgstr "La cité mange bien, et Odo y veille."
 
 #: assets/data/catalog.json
+msgid "The crown is painted on it, so everyone knows who to stand beside. Crafted, never sold."
+msgstr "La couronne est peinte dessus : chacun sait à côté de qui se tenir. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "The fifth of Maren's letters, the one she kept. Fifty years it said only \"Morvax\". Now it has an address: the forge at the top of the mountain road. A courier never reads the post."
 msgstr "La cinquième lettre de Maren, celle qu'elle a gardée. Cinquante ans, elle n'a porté que « Morvax ». Elle a une adresse, maintenant : la forge en haut de la route de la montagne. Un messager ne lit jamais le courrier."
 
@@ -2291,6 +2431,10 @@ msgstr "Le verre du vieux phare, épais comme une miche. À travers, tout paraî
 #: assets/data/catalog.json
 msgid "The oldest wolf in the forest is still wearing it."
 msgstr "Le plus vieux loup de la forêt la porte encore."
+
+#: assets/data/catalog.json
+msgid "The plume arrives a moment after you do. Crafted, never sold."
+msgstr "Le panache arrive un instant après vous. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "The politest blade in the Reach. One barely notices it."
@@ -2323,6 +2467,10 @@ msgstr "Les coutures forment un mot. Les érudits ne s'accordent pas sur lequel.
 #: assets/data/catalog.json
 msgid "The stone Mossback threw at you, on a handle. The moss keeps growing. Hunted, never sold."
 msgstr "La pierre que Dos-de-Mousse vous a lancée, emmanchée. La mousse continue de pousser. Trophée de chasse, jamais en vente."
+
+#: assets/data/catalog.json
+msgid "The sun has been coming up on it ever since it was painted. Crafted, never sold."
+msgstr "Le soleil s'y lève depuis le jour où on l'a peint. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "The sword came out on the first try. So did the stone. Nobody had said anything about the stone."
@@ -2393,6 +2541,10 @@ msgid "Two purses for one gate. The buyer never asked for his money back. He was
 msgstr "Deux bourses pour une seule porte. L'acheteur n'a jamais réclamé son argent. Il avait trop honte."
 
 #: assets/data/catalog.json
+msgid "Two wings, and so far not an inch off the ground. Crafted, never sold."
+msgstr "Deux ailes, et pour l'instant pas un pouce au-dessus du sol. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "Unscratched Shield"
 msgstr "Bouclier sans rayure"
 
@@ -2445,6 +2597,10 @@ msgid "Warden's Longsword"
 msgstr "Épée longue du gardien"
 
 #: assets/data/catalog.json
+msgid "Warm in the hand, even under snow. Crafted, never sold."
+msgstr "Tièdes dans la main, même sous la neige. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
 msgid "Warm. Snowball never missed it, being so warm."
 msgstr "Chaude. Boule-de-Neige ne s'en est jamais aperçu, il a bien assez chaud."
 
@@ -2467,6 +2623,10 @@ msgstr "Là où des cloches font l'appel des morts, tout au bout d'une salle vid
 #: assets/data/catalog.json
 msgid "White as the pass and just as quiet. Spells cast in it come out crisp. Crafted, never sold."
 msgstr "Blanche comme le col, et tout aussi silencieuse. Les sorts lancés en la portant sortent nets. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
+msgid "White enamel. It is either faith or a great deal of soap. Crafted, never sold."
+msgstr "De l'émail blanc. C'est de la foi, ou beaucoup de savon. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "Whoever keeps the horses keeps them too, for somebody who runs."
@@ -16061,6 +16221,10 @@ msgid "Fine"
 msgstr "de qualité"
 
 #: assets/data/economy.json
+msgid "Fire never takes"
+msgstr "Le feu ne prend jamais"
+
+#: assets/data/economy.json
 msgid "Fish from three seas! Two of them I've seen myself."
 msgstr "Du poisson de trois mers ! J'en ai vu deux de mes yeux."
 
@@ -16271,6 +16435,10 @@ msgstr "La louve qui vole le linge sur les fils de Pixelheim. Elle a les plus be
 #: assets/data/economy.json
 msgid "The yeti who has never once been cold, and tells everyone."
 msgstr "Le yéti qui n'a jamais eu froid de sa vie, et qui le dit à tout le monde."
+
+#: assets/data/economy.json
+msgid "Those beside you hit 10% harder"
+msgstr "À vos côtés, on frappe 10 % plus fort"
 
 #: assets/data/economy.json
 msgid "Three wagons up the pass, one wagon down. What's left is for sale - furs, glass and good steel."
@@ -18127,6 +18295,10 @@ msgstr "Saltmere est petite, mais honnête. Presque. Les crabes, non, et les con
 #: assets/data/npcs.json
 msgid "Saltmere, Blackiron, Greyhold, the Frostgate. The five scattered their keepsakes across the Reach before they climbed."
 msgstr "Saltmere, Fernoir, Greyhold, la Porte-Givre. Les cinq ont semé leurs souvenirs à travers la Marche avant de monter."
+
+#: assets/data/npcs.json
+msgid "See the pattern on that nail? The Crown's Own. Nobody's had the head for it, till now."
+msgstr "Vous voyez ce patron, au clou ? La Garde de la Couronne. Personne n'avait la tête à ça, jusqu'ici."
 
 #: assets/data/npcs.json
 msgid "Sela's set up a tent on the square for the hurt. Go. I'll follow when my legs remember how."
@@ -32531,6 +32703,10 @@ msgstr "%s voit des étoiles !"
 #: scripts/state/ailments.gd
 msgid "%s slows down!"
 msgstr "%s ralentit !"
+
+#: scripts/state/ailments.gd
+msgid "Resist"
+msgstr ""
 
 #: scripts/state/ailments.gd
 msgid "You are burning!"

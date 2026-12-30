@@ -465,6 +465,10 @@ msgid "A small cask stamped with a skull that someone has tried to scrape off. I
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A small night in a gold ring. The ring is only to hold it by. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A soldier's badge from Greyhold, the tower on it worn smooth by a thumb."
 msgstr ""
 
@@ -789,6 +793,30 @@ msgid "Corporal Wick's, of Greyhold. He took it off, resigned, and felt lighter 
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Crown's Own"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Crownsguard Boots"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Crownsguard Gauntlets"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Crownsguard Helm"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Crownsguard Plate"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Crownsguard Shield"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Cures burning. Apply liberally, scream less."
 msgstr ""
 
@@ -797,7 +825,35 @@ msgid "Cures poison. Tastes like swamp, works like magic."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Cut from a clear night. A few of the stars came with it. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Dark, heavy, faintly warm. The Ember Seal was poured from this seam fifty years ago."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dawnwatch"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Boots"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Circlet"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Gauntlets"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Mail"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dawnwatch Shield"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -834,6 +890,22 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Dragonbane"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dragonscale"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dragonscale Gauntlets"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dragonscale Helm"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Dragonscale Shield"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -906,6 +978,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Enchanted Robe"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Even the toes look up. Mind the stairs. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1025,11 +1101,23 @@ msgid "For looking the part, every piece of it."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "For pointing at the right star. Nobody can check. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "For quick feet. Engraved inside, very small: \"Lean into it.\""
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "For waving. They also hit things. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "For whatever the first harvest missed. The handle keeps count. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "For whoever is up first, and lets everybody know. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1118,6 +1206,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Gold Coins"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Good for blessings, and for doors that stick. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1354,6 +1446,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "It was a small table once. Sela says this one is on the house."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "It was round already. Hilda only agreed with it. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1777,6 +1873,10 @@ msgid "Poacher's Crossbow"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Polished until it answers. The cape hangs from one shoulder; the other is for the bag. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Pulled Stone"
 msgstr ""
 
@@ -1806,6 +1906,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Ranger's Jerkin"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Red at the cuff, so the mud knows where to stop. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1922,6 +2026,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Scaled Mail"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Scales somebody had outgrown. The horns are not his; he is quite clear about that. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2053,6 +2161,30 @@ msgid "Starfall Staff"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Starweave"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Starweave Boots"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Starweave Gloves"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Starweave Hat"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Starweave Orb"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Starweave Robe"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Steel Axe"
 msgstr ""
 
@@ -2102,6 +2234,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Supper Sword"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Tall, soft, and it leans the way you're thinking. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2265,6 +2401,10 @@ msgid "The city eats well, and Odo makes sure of it."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The crown is painted on it, so everyone knows who to stand beside. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The fifth of Maren's letters, the one she kept. Fifty years it said only \"Morvax\". Now it has an address: the forge at the top of the mountain road. A courier never reads the post."
 msgstr ""
 
@@ -2290,6 +2430,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "The oldest wolf in the forest is still wearing it."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The plume arrives a moment after you do. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2322,6 +2466,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "The stone Mossback threw at you, on a handle. The moss keeps growing. Hunted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The sun has been coming up on it ever since it was painted. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2393,6 +2541,10 @@ msgid "Two purses for one gate. The buyer never asked for his money back. He was
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Two wings, and so far not an inch off the ground. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Unscratched Shield"
 msgstr ""
 
@@ -2445,6 +2597,10 @@ msgid "Warden's Longsword"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Warm in the hand, even under snow. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Warm. Snowball never missed it, being so warm."
 msgstr ""
 
@@ -2466,6 +2622,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "White as the pass and just as quiet. Spells cast in it come out crisp. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "White enamel. It is either faith or a great deal of soap. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -16061,6 +16221,10 @@ msgid "Fine"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Fire never takes"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Fish from three seas! Two of them I've seen myself."
 msgstr ""
 
@@ -16270,6 +16434,10 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "The yeti who has never once been cold, and tells everyone."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Those beside you hit 10% harder"
 msgstr ""
 
 #: assets/data/economy.json
@@ -18126,6 +18294,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Saltmere, Blackiron, Greyhold, the Frostgate. The five scattered their keepsakes across the Reach before they climbed."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "See the pattern on that nail? The Crown's Own. Nobody's had the head for it, till now."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -32530,6 +32702,10 @@ msgstr ""
 
 #: scripts/state/ailments.gd
 msgid "%s slows down!"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "Resist"
 msgstr ""
 
 #: scripts/state/ailments.gd
