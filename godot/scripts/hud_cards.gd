@@ -109,6 +109,7 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 	if here.is_empty():
 		_drop_place_card()
 		return
+	here["country"] = Country.over(map.id, GameState.settlement)
 	# Never opened over a fight (the forest's, mid-fight over the
 	# camp): unnoted, so the first step once it is over names the place.
 	if hud.world.foes != null and hud.world.foes.in_fight():

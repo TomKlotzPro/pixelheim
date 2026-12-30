@@ -69,11 +69,12 @@ func test_the_nights_round_finds_more_under_the_banners() -> void:
 func test_one_crown_is_sewn_on_upside_down() -> void:
 	var town := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE)
 	var hung := {}
-	for dressed: bool in [false, true]:
-		var pieces: Array = Rampart.plan(town.grid, "town", false, dressed)["pieces"].values()
-		hung[dressed] = pieces.filter(func(name: String) -> bool: return Rampart.BANNER in name)
-	assert_eq(hung[false], [])
-	assert_gt(hung[true].size(), 10)
-	assert_eq(hung[true].filter(func(name: String) -> bool: return name.ends_with("_sewn_wrong")).size(), 1)
-	for name: String in hung[true]:
+	for flag: String in ["", "red_crown", "blue_feather"]:
+		var pieces: Array = Rampart.plan(town.grid, "town", false, flag)["pieces"].values()
+		hung[flag] = pieces.filter(func(name: String) -> bool: return Rampart.BANNER in name)
+	assert_eq(hung[""], [])
+	assert_gt(hung["red_crown"].size(), 10)
+	assert_eq(hung["red_crown"].filter(func(name: String) -> bool: return name.ends_with("_sewn_wrong")).size(), 1)
+	assert_false(hung["blue_feather"].any(func(name: String) -> bool: return name.ends_with("_sewn_wrong")), "the country's flag was sewn with care")
+	for name: String in hung["red_crown"] + hung["blue_feather"]:
 		assert_true(WorldArt.has("places", name), name)

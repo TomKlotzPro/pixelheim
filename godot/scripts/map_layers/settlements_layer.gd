@@ -69,7 +69,7 @@ static func plan_houses(view: MapView) -> void:
 	view.homes = HouseArt.plan(view.data.id, view.data.grid)
 	view.frames = HouseArt.frames(view.data.grid, GameState.town_tier()) if view.data.id == "town" else ([] as Array[Dictionary])
 	HouseArt.block(view.data.grid, view.homes)
-	view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)), view.data.id == "town" and Royal.stands(Royal.WALLS, GameState.settlement)) if Rampart.STONE.has(view.data.id) else {}
+	view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)), Realm.on_walls(GameState.settlement) if view.data.id == "town" else "") if Rampart.STONE.has(view.data.id) else {}
 
 
 ## The town as its own map plans it now, as far as it is seen from its road
@@ -91,7 +91,7 @@ static func _plan_hamlet(view: MapView) -> void:
 	# Pixelheim's yards and square by its age, laid as a settlement's dressing
 	# is, with the townsfolk's wishes built.
 	var day := Gathering.day_of(GameState.world.steps)
-	var yards := Yards.plan(view.data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects, GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(view.data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if view.data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))

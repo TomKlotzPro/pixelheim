@@ -33,7 +33,8 @@ static func at(map: MapData, cell: Vector2i, regions: bool) -> Dictionary:
 ## region named last, moved on to `here`), with `shown` (name -> when it was
 ## last shown, msec, marked for what this shows) at `now`: [title, line], or
 ## [] for none - nowhere new, a name shown in the last AGAIN_MS, or `quiet`
-## (only noted). A new place is titled with its region under it; walking
+## (only noted). A new place is titled with its region under it, or where it
+## has none the "country" `here` is part of; walking
 ## into another region of it, the region is, with the place under it. When
 ## the place has just been named, its region still may be. The ground
 ## between regions (the roads, the village's fields) names nothing and
@@ -45,7 +46,7 @@ static func next(here: Dictionary, was: Dictionary, shown: Dictionary, now: int,
 	var region: String = here["region"]
 	var cards: Array = []
 	if place != String(was.get("place", "")):
-		cards.append([place, region])
+		cards.append([place, region if region != "" else String(here.get("country", ""))])
 		if region != "":
 			cards.append([region, place])
 		was["place"] = place

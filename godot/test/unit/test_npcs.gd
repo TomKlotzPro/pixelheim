@@ -365,6 +365,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"court":
 					# What the crown decided (Court).
 					assert_true(Court.answers().has("court:" + of), where)
+				"country":
+					# The country born (Country): any name, or one by its id.
+					assert_true(of == "" or Realm.birth()["names"].any(func(one: Dictionary) -> bool: return one["id"] == of), where)
 				"guard":
 					# Whom the crown signed for (Guard).
 					assert_false(Guard.one(of).is_empty(), where)

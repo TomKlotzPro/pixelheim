@@ -294,6 +294,11 @@ const GARDENS := [
 	{"art": "garden_hedge_sw", "cell": Vector2i(50, 32), "hedge": true},
 	{"art": "garden_hedge_se", "cell": Vector2i(55, 32), "hedge": true},
 ]
+## The country's flag either side of the fountain, once there is one (Country).
+const COUNTRY := [
+	{"art": "standard_crown", "cell": Vector2i(35, 26), "paved": true},
+	{"art": "standard_crown", "cell": Vector2i(44, 26), "paved": true},
+]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
@@ -302,8 +307,8 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## `grown` entries. On market day (`market`, PIX-619) the
 ## visitors' stalls stand on the square too (MarketDay.pieces), on a
 ## `festival` on any other day its table and its fire, and the
-## `wishes` standing (PIX-642), the crown's rulings and works among them, are laid
-## last, so they never take a yard's place.
+## `wishes` standing (PIX-642), the crown's rulings, its works and the "country"
+## among them, are laid last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
@@ -319,6 +324,8 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 		# The cart of fish made room for the back of their arch.
 		out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != Vector2i(52, 27))
 		out.append_array(GARDENS)
+	if "country" in wishes:
+		out.append_array(COUNTRY)
 	return out
 
 

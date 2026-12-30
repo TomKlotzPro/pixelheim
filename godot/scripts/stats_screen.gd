@@ -104,7 +104,7 @@ func _portrait() -> void:
 	# And what Pixelheim calls them, once it does, then the name it has for
 	# what they decide with the crown on.
 	var epithet := Epithet.called(GameState)
-	var said := [rank, Standing.called(GameState.progression.story_seen), epithet].filter(func(called: String) -> bool: return called != "")
+	var said := [rank, Standing.called(GameState.progression.story_seen, GameState.settlement), epithet].filter(func(called: String) -> bool: return called != "")
 	var titles := _word(", ".join(said), marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
 	# A class's second rank is its own name, said once then.
 	var level := _word(Text.t("Lv %d") % hero.level if rank == identity else Text.t("%s, level %d") % [identity, hero.level], marks["class"], "center", UiStyle.FADED, READ)

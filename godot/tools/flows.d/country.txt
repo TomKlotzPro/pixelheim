@@ -1,0 +1,11 @@
+# The country's birth (Country): its flows, as in tools/flows.txt.
+# The morning after the fifth place joined: everybody and the five envoys on the square; the name is asked of whoever skips, and waits.
+country-asks | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen crowned,crown:king country overflow --keys esc,e,e,wait,wait,wait --wait 1 --lang en | open=reveal_screen country=none; So, what do we call it\? \[Highlantern\]; king of Pixelheim; 11:00 overflow=0 | town story
+# Escape after the name comes to the flag, never past it.
+country-flag | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen crowned,crown:queen country overflow --keys esc,wait,wait,wait,d,d,d,e,esc,wait,wait,wait,d,d --wait 1 --lang en | open=reveal_screen country=none; It wants a flag, too\. On which cloth\? \[Deepwood green\]; queen of Pixelheim; 11:00 overflow=0 | town story
+# Flown, it is a country; skipped, its supper is that evening's all the same.
+country-supper | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen crowned,crown:queen country overflow --keys esc,wait,wait,wait,d,d,d,e,wait,wait,e,wait,wait,d,d,e,wait,wait,d,d,d,e,wait,esc --wait 3 --lang en | open=reveal_screen country=goatland:green_feather; Goatland sits down to supper\.; queen of Goatland; 19:35 overflow=0 | town story
+# By night nobody is there, and it waits.
+country-night | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 23:00 --seen crowned,crown:king country --lang en | open=none country=none; over; king of Pixelheim; 23:00 | town story
+# Its flag chosen again at the council table: the standard beside it, and the walls'.
+country-council | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --country postmark:blue:tower --keys s,e,wait,w,w,wait,e,wait,wait,wait,d,e,wait,wait,wait,d,e --wait 3 overflow --lang en | open=reveal_screen country=postmark:green_feather; The new one's going up\. Mira wants the old one for a quilt\.; king of Postmark; 14:00 overflow=0 | rooms town story

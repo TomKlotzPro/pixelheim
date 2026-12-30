@@ -1,14 +1,51 @@
 """What the crown sets down where its people stand (Yards, the camps it freed): its standard, a rack of spears, what they eat,
 and the yard where forty recruits take turns with nine helmets. things.py packs them."""
+from places_walls import CLOTHS
 from things_village import *
 
 HAT = ['...54443...', '..5544332..', '..5443322..', '.544433221.', '55443332211']   # a guard's (folk_guard.py)
-CROWN = ['y...y...y', 'Y..yYy..y', 'yY.yYy.yy', 'yyyyyyyyy', 'yyyyyyyyg', 'ggggggggg']
+SPEAR = ['..5..', '.454.', '.343.', '..3..']
+# what the standard bears (Realm.flag): the crown until the country has chosen, or one of these; no face, no letter
+BORNE = {'crown': ['y...y...y', 'Y..yYy..y', 'yY.yYy.yy', 'yyyyyyyyy', 'yyyyyyyyg', 'ggggggggg'], 'flame': '''
+....y....
+...yy....
+...yyy...
+..yyyy.y.
+.yyyyyyyy
+.yyyYyyyy
+yyyYYyyyy
+yyYYYYyyg
+yyYYYYyyg
+.yyYYyyg.
+..ggggg..'''.split(), 'tower': '''
+yy.yyy.yg
+yy.yyy.yg
+yyyyyyygg
+.ggggggg.
+.yyyyyyg.
+.yyydyyg.
+.yyydyyg.
+.yyyyyyg.
+.yyyyyyg.
+.yyyyyyg.
+yyyyyyygg'''.split(), 'feather': '''
+........yy
+......yyyg
+....yyyygy
+...yyyygyy
+..yyyygyy.
+..yyygyyy.
+..yygyy...
+..ygyyyy..
+...gyyy...
+..g.......
+.g........
+g.........'''.split()}
 GOLD = {'y': C('amber', 4), 'Y': C('amber', 5), 'g': C('amber', 3)}
 STEEL = key(slate='012345')
 
 
-def standard_crown():
+def standard(cloth='red', device='crown'):
     """The crown's cloth on a pole of its own, hung from a rod: it says from far off whose this is."""
     c, yy, xx = canvas(34, 64)
     x, g, y0 = 16, 57, 11
@@ -18,15 +55,16 @@ def standard_crown():
     plank(c, x - 8, y0 - 2, x + 8, y0 - 1, 3, O)
     for ex in (x - 9, x + 9):
         c.rect(ex, y0 - 2, ex, y0 - 1, C('amber', 4 if ex < x else 2))
-    def cloth(n):
+    ramp, borne = CLOTHS[cloth], BORNE[device]
+    def hung(n):
         for i in range(15):
             t = (2, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2, 2, 1, 2, 1)[i]
             long = 26 - max(0, 5 - abs(i - 7))                # a swallow's tail
             cx = x - 7 + i
-            n.rect(cx, y0, cx, y0 + long, C('red', t)); n.dot(cx, y0, C('red', max(0, t - 1)))
+            n.rect(cx, y0, cx, y0 + long, C(*ramp[3 - t])); n.dot(cx, y0, C(*ramp[min(2, 4 - t)]))
             n.rect(cx, y0 + long - 1, cx, y0 + long, C('amber', 3 - (i > 8))); n.dot(cx, y0 + long - 3, C('amber', 3 - (i > 8)))
-        n.map(x - 4, y0 + 7, CROWN, GOLD)
-    lay(c, cloth)
+        n.map(x - 4, y0 + 10 - len(borne) // 2, borne, dict(GOLD, d=C(*ramp[2])))
+    lay(c, hung)
     footing(c, x, g)
     ink(c)
     return done(c, x, sway=[x - 8, y0, 17, 28])
@@ -151,4 +189,5 @@ def rod_(n, a, b, t):
 
 
 def pieces():
-    return dict(standard_crown=standard_crown(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt())
+    flags = {'standard_%s_%s' % (cloth, device): standard(cloth, device) for cloth in CLOTHS for device in BORNE}
+    return dict(flags, standard_crown=standard(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt())

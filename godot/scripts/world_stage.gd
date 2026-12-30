@@ -437,9 +437,11 @@ func play_reveals() -> void:
 	if not world.harness:
 		note_standing()
 		note_crowning()
+		note_country()
 	if GameState.reveals.is_empty():
 		return
 	var stops: Array[Dictionary] = []
+	var done := Callable()
 	for entry: String in GameState.reveals:
 		var key := entry.get_slice(":", 1)
 		match entry.get_slice(":", 0):
@@ -478,6 +480,11 @@ func play_reveals() -> void:
 				stops.append(Standing.stop(int(key)))
 			"crown":
 				stops.append_array(Crowning.stops(GameState, CrownScene.new(world)))
+			"country":
+				stops.append_array(Country.stops(GameState, CountryScene.new(world)))
+				done = _sit_down
+			"supper":
+				stops.append(Country.supper(GameState.settlement))
 			"hunt":
 				stops.append({"at": MapView.center(Town.bounty_board() + Vector2i(0, 3)), "line": Hunts.homecoming(key, GameState.progression.story_seen)})
 			"settler":
@@ -505,12 +512,13 @@ func play_reveals() -> void:
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("lookbook")
+	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		return
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
 	tour.stops = stops
+	tour.on_done = done
 	world.add_child(tour)
 
 
@@ -529,6 +537,34 @@ func note_standing() -> void:
 func note_crowning() -> void:
 	if Crowning.due(GameState.settlement, GameState.progression.story_seen) and _square_is_free():
 		GameState.reveals.append("crown:")
+
+
+## All five places have joined (Country): the square waits with their envoys.
+func note_country() -> void:
+	if Country.due(GameState) and _square_is_free():
+		GameState.reveals.append("country:")
+
+
+## The country's flag chosen again, by the castle's council table.
+func change_flag() -> void:
+	var scene := CountryScene.new(world, CountryScene.BY_THE_TABLE)
+	var view := MapView.center(CountryScene.BY_THE_TABLE)
+	var asked := Country.flag_asked(scene, view, func(cloth: String, device: Dictionary) -> Dictionary:
+		Country.fly(GameState, cloth, device["id"])
+		return {"at": view, "sound": "fund", "line": String(Realm.birth()["drawn"])})
+	asked.merge({"set": scene, "line": String(Realm.birth()["again"])}, true)
+	var tour := preload("res://scripts/reveal_screen.gd").new()
+	tour.world = world
+	tour.stops.assign([asked])
+	world.add_child(tour)
+
+
+## Its flag up, that evening's feast: the town drawn again as it is dressed
+## for one, then shown.
+func _sit_down() -> void:
+	Country.sit_down(GameState)
+	GameState.reveals.append("supper:")
+	after_board()
 
 
 ## By day, with no bell rung: there are people about.
