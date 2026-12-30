@@ -124,8 +124,7 @@ func _bring_hero(stop: Dictionary) -> void:
 ## Whoever is about the town, the nearest first, round the hero: glad, and
 ## turned to them.
 func _gather(stop: Dictionary) -> void:
-	var about: Array = get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool:
-		return villager not in _folk and not villager.away and not villager.seated() and not villager.lying())
+	var about: Array = get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return villager not in _folk and comes(villager))
 	about.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.distance_squared_to(stop["at"]) < b.position.distance_squared_to(stop["at"]))
 	# Whoever must be there, out of their shop if they are in it.
 	for id: String in stop.get("called", {}):
@@ -142,6 +141,13 @@ func _gather(stop: Dictionary) -> void:
 	for i in mini(about.size(), spots.size()):
 		_come.append(about[i])
 		_listen(about[i], spots[i], stop["hero"])
+
+
+## Whether `villager` can come: not those of the town as it was, when it is
+## drawn again this very frame (the country's supper). Gone at the frame's end,
+## they left a tour that could never close.
+static func comes(villager: Npc) -> bool:
+	return not villager.is_queued_for_deletion() and not villager.away and not villager.seated() and not villager.lying()
 
 
 ## `villager` stood `at` a place round the hero, placed by hand as a stand-in is.

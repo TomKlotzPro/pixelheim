@@ -95,3 +95,13 @@ func test_a_supper_missed_is_still_owed_that_day() -> void:
 	after.free()
 	state.world.steps += DayNight.DAY_CYCLE_STEPS
 	assert_false(Country.supper_due(state), "nor the day after")
+
+
+## The village is drawn again for the supper, and its folk with it: those of
+## before, still there that frame, are nobody to sit at the table.
+func test_nobody_of_the_town_as_it_was_comes_to_the_supper() -> void:
+	var villager: Npc = preload("res://scripts/npc.gd").new()
+	villager.data = Npcs.by_id("villager_bram", [])
+	assert_true(RevealScreen.comes(villager))
+	villager.queue_free()
+	assert_false(RevealScreen.comes(villager), "on their way out")

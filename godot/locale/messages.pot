@@ -13817,6 +13817,10 @@ msgid "A picture laid in small stones, grey with fifty years of dust."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "A whole river, stopped on its way down. One salmon is still going up."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
@@ -13854,6 +13858,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. Kings are mostly corners.\""
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Far below, somebody waves a lantern. You wave back. It seems only polite."
 msgstr ""
 
 #: assets/data/depths.json
@@ -24025,6 +24033,10 @@ msgid "Barrels stacked round the old one, and the store fills its corner."
 msgstr ""
 
 #: assets/data/town.json
+msgid "Baskets, hats, brooms. It's all reeds. So was the bed, till this morning."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Bookshelf"
 msgstr ""
 
@@ -24074,6 +24086,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "City"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Coal on the left, nails on the right. Somebody mixed them up once. Once."
 msgstr ""
 
 #: assets/data/town.json
@@ -24174,6 +24190,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Fresh from the sea!"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Garrison bread. The mallet's for slicing."
 msgstr ""
 
 #: assets/data/town.json
@@ -24697,6 +24717,10 @@ msgid "Potions heal 5% more."
 msgstr ""
 
 #: assets/data/town.json
+msgid "Pure wool, very warm. I've sold two to a yeti."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Quiet day, Majesty. Keep it so."
 msgstr ""
 
@@ -24746,6 +24770,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Sabra the Spicer"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Salt herring. It keeps till spring. So does the smell."
 msgstr ""
 
 #: assets/data/town.json
@@ -27168,10 +27196,6 @@ msgstr ""
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr ""
 
-#: scripts/features/realm_battle/feature.gd
-msgid "out of time"
-msgstr ""
-
 #: scripts/features/realm_map/feature.gd
 msgid "%s: \"%s\""
 msgstr ""
@@ -27908,6 +27932,42 @@ msgstr ""
 msgid "follow it"
 msgstr ""
 
+#: scripts/journal_reign.gd
+msgid "Asked for, and given: %s."
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "At the front: %s"
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "At the front: you and %s"
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "Crowned on the square. The goat came second."
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "Day %d"
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "Free: %s"
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "Joined: %s"
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "Still owed: %s."
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "The first answer at court"
+msgstr ""
+
 #: scripts/journal_screen.gd
 msgid "Brings home: %s"
 msgstr ""
@@ -27934,6 +27994,10 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Quests"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Reign"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -29606,10 +29670,6 @@ msgstr ""
 
 #: scripts/state/realm.gd
 msgid "Part of %s."
-msgstr ""
-
-#: scripts/state/realm.gd
-msgid "Still owed: %s."
 msgstr ""
 
 #: scripts/state/realm.gd

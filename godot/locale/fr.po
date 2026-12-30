@@ -13817,6 +13817,10 @@ msgid "A picture laid in small stones, grey with fifty years of dust."
 msgstr "Une image en petites pierres, grise de cinquante ans de poussière."
 
 #: assets/data/depths.json
+msgid "A whole river, stopped on its way down. One salmon is still going up."
+msgstr "Toute une rivière, arrêtée dans sa chute. Un saumon, lui, remonte toujours."
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
 
@@ -13855,6 +13859,10 @@ msgstr "Fafnyr, tout là‑haut : « L'arsenal. Cent ans sur des épées, po
 #: assets/data/depths.json
 msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. Kings are mostly corners.\""
 msgstr "Fafnyr, tout là‑haut : « Des tombeaux. Les couronnes ont des coins. Les nez ont des coins. Un roi, c'est surtout des coins. »"
+
+#: assets/data/depths.json
+msgid "Far below, somebody waves a lantern. You wave back. It seems only polite."
+msgstr "Tout en bas, quelqu'un agite une lanterne. Vous lui rendez son salut. C'est la moindre des politesses."
 
 #: assets/data/depths.json
 msgid "Five more minutes..."
@@ -23246,7 +23254,7 @@ msgstr "une cloche pour la brume"
 
 #: assets/data/realm.json
 msgid "a bench that stays up"
-msgstr "un banc qui tient debout"
+msgstr "un banc qui ne s'enfonce pas"
 
 #: assets/data/realm.json
 msgid "a stove in the yard"
@@ -23270,7 +23278,7 @@ msgstr "roi de Timbrie"
 
 #: assets/data/realm.json
 msgid "one long table"
-msgstr "une seule longue table"
+msgstr "une longue table"
 
 #: assets/data/realm.json
 msgid "queen of Goatland"
@@ -24025,6 +24033,10 @@ msgid "Barrels stacked round the old one, and the store fills its corner."
 msgstr "Des tonneaux empilés autour de l'ancien, et la réserve remplit son coin."
 
 #: assets/data/town.json
+msgid "Baskets, hats, brooms. It's all reeds. So was the bed, till this morning."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Bookshelf"
 msgstr "Bibliothèque"
 
@@ -24075,6 +24087,10 @@ msgstr "Tonneaux de cellier"
 #: assets/data/town.json
 msgid "City"
 msgstr "Cité"
+
+#: assets/data/town.json
+msgid "Coal on the left, nails on the right. Somebody mixed them up once. Once."
+msgstr ""
 
 #: assets/data/town.json
 msgid "Cobbles from your gate to the last milestone. Everyone walks a quarter faster on them."
@@ -24175,6 +24191,10 @@ msgstr "Quatre murs autour du chaudron, et l'odeur gardée à l'intérieur, ou p
 #: assets/data/town.json
 msgid "Fresh from the sea!"
 msgstr "Poisson tout frais !"
+
+#: assets/data/town.json
+msgid "Garrison bread. The mallet's for slicing."
+msgstr ""
 
 #: assets/data/town.json
 msgid "Gate's still here, Majesty."
@@ -24697,6 +24717,10 @@ msgid "Potions heal 5% more."
 msgstr "Les potions soignent 5 % de plus."
 
 #: assets/data/town.json
+msgid "Pure wool, very warm. I've sold two to a yeti."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Quiet day, Majesty. Keep it so."
 msgstr "Journée calme, Majesté. Que ça dure."
 
@@ -24747,6 +24771,10 @@ msgstr "Le fromage royal, on pourrait l'empoisonner. Il faut quelqu'un de courag
 #: assets/data/town.json
 msgid "Sabra the Spicer"
 msgstr "Sabra l'épicière"
+
+#: assets/data/town.json
+msgid "Salt herring. It keeps till spring. So does the smell."
+msgstr ""
 
 #: assets/data/town.json
 msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families."
@@ -26530,7 +26558,7 @@ msgstr "PAS ENCORE"
 
 #: scripts/council_screen.gd
 msgid "Paid once, there for good. The mayor has a speech ready for each."
-msgstr "Payés une fois, là pour toujours. Le maire a un discours prêt pour chacun."
+msgstr "Payés une fois, là pour de bon. Le maire a un discours pour chacun."
 
 #: scripts/council_screen.gd
 msgid "SERVING"
@@ -26554,7 +26582,7 @@ msgstr "Le royaume"
 
 #: scripts/council_screen.gd
 msgid "Their envoy is on the way to your throne, rehearsing."
-msgstr "Leur envoyé est en route vers votre trône. Il répète."
+msgstr "Quelqu'un vient de leur part jusqu'à votre trône, et répète en chemin."
 
 #: scripts/council_screen.gd
 msgid "Their road isn't safe yet. Send the company, from the great map."
@@ -27167,10 +27195,6 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
-
-#: scripts/features/realm_battle/feature.gd
-msgid "out of time"
-msgstr "à contretemps"
 
 #: scripts/features/realm_map/feature.gd
 msgid "%s: \"%s\""
@@ -27908,6 +27932,42 @@ msgstr "La sacoche du messager"
 msgid "follow it"
 msgstr "la suivre"
 
+#: scripts/journal_reign.gd
+msgid "Asked for, and given: %s."
+msgstr "Demandé, et donné : %s."
+
+#: scripts/journal_reign.gd
+msgid "At the front: %s"
+msgstr "En tête : %s"
+
+#: scripts/journal_reign.gd
+msgid "At the front: you and %s"
+msgstr "En tête : vous et %s"
+
+#: scripts/journal_reign.gd
+msgid "Crowned on the square. The goat came second."
+msgstr "Sur la place. La chèvre a fini deuxième."
+
+#: scripts/journal_reign.gd
+msgid "Day %d"
+msgstr "Jour %d"
+
+#: scripts/journal_reign.gd
+msgid "Free: %s"
+msgstr "En paix : %s"
+
+#: scripts/journal_reign.gd
+msgid "Joined: %s"
+msgstr "Avec nous : %s"
+
+#: scripts/journal_reign.gd
+msgid "Still owed: %s."
+msgstr "Reste dû : %s."
+
+#: scripts/journal_reign.gd
+msgid "The first answer at court"
+msgstr "La première réponse à la cour"
+
 #: scripts/journal_screen.gd
 msgid "Brings home: %s"
 msgstr "Rapporte : %s"
@@ -27935,6 +27995,10 @@ msgstr "Cachets"
 #: scripts/journal_screen.gd
 msgid "Quests"
 msgstr "Quêtes"
+
+#: scripts/journal_screen.gd
+msgid "Reign"
+msgstr "Règne"
 
 #: scripts/journal_screen.gd
 msgid "follow"
@@ -29606,11 +29670,7 @@ msgstr "Personne pour les mener. Signez d'abord pour : %s."
 
 #: scripts/state/realm.gd
 msgid "Part of %s."
-msgstr "Fait partie de : %s."
-
-#: scripts/state/realm.gd
-msgid "Still owed: %s."
-msgstr "Encore à tenir : %s."
+msgstr "Pays : %s."
 
 #: scripts/state/realm.gd
 msgid "The company"
