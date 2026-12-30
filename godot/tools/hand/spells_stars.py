@@ -27,14 +27,20 @@ def behind(cel, x, ground, wide=8, high=29):
 
 
 def dot(cel, x, y, size, tone=0):
-    """A star too small for points: `size` px, `tone` steps further from white."""
+    """A star too small for points: `size` px, `tone` steps further from white. Lit from the upper left, corner to corner:
+    lit from its middle, one of three px would have four arms."""
     x, y = round(x - (size - 1) / 2), round(y - (size - 1) / 2)
     ramp = LIGHT[::-1]
-    cel.rect(x, y, x + size - 1, y + size - 1, C(*ramp[min(tone + 1 + (size > 2), 4)]))
-    if size > 2:
-        cel.rect(x + 1, y, x + size - 2, y + size - 1, C(*ramp[min(tone + 1, 4)]))
-        cel.rect(x, y + 1, x + size - 1, y + size - 2, C(*ramp[min(tone + 1, 4)]))
-        cel.rect(x + 1, y + 1, x + size - 2, y + size - 2, C(*ramp[min(tone, 4)]))
+    for down in range(size):
+        for along in range(size):
+            step = 0 if size < 3 else (0, 0, 1, 1, 2)[down + along]
+            cel.dot(x + along, y + down, C(*ramp[min(tone + step, 4)]))
+
+
+def paste(cel, other, dx, dy):
+    """Another cel's drawing over this one's, its corner at (dx, dy)."""
+    for v, u in zip(*np.nonzero(other.a)):
+        cel.dot(u + dx, v + dy, other.c[v, u])
 
 
 def five(cel, x, y, r, turn=0., hot=False, night=False):
@@ -111,6 +117,25 @@ def star_lands():
 
 
 # the Plough: seven stars, and the line from one to the next; the last goes back to the fourth
+def star_strikes():
+    """One falling star for all of them: it crosses the sky in a breath, and the ground it lands on rings."""
+    tail, lands, frames, x, y, ground = falling_star()['frames'], star_lands()['frames'], [], 48, 110, 124
+    for i in range(4 + len(lands)):
+        cel = Cel(96, 144)
+        if i < 4:
+            to_go = (1, .68, .36, .08)[i]
+            paste(cel, tail[i % len(tail)], round(x - 44 * to_go) - 30, round(y - 100 * to_go) - 52)
+        else:
+            k = i - 4
+            if k < 8:  # wider than the star's own round: as far as it hurts
+                rx, thick = (18, 30, 38, 42, 44.5, 46, 46.5, 47)[k], (5, 4.4, 3.4, 2.6, 2, 1.5, 1.1, .8)[k]
+                for a0 in range(0, 360, 30):
+                    bands(cel, deep(cel, ring(x, ground, rx, rx * .36, a0, a0 + 30 - (0, 0, 0, 2, 7, 13, 19, 24)[k]), [thick * .6, thick * .8, thick * .6]), NIGHT[1:] if k < 3 else NIGHT[1:4], (0, .8, 1.6, 2.4))
+            paste(cel, lands[k], x - 28, y - 34)
+        frames.append(cel)
+    return {'frames': frames, 'fps': 18, 'glow': False, 'at': [x, y], 'ground': 14, 'strikes': 4}
+
+
 PLOUGH = [(-41, -7), (-26, -17), (-12, -9), (3, -3), (9, 15), (35, 17), (40, -9)]
 
 
@@ -487,7 +512,7 @@ def arms_burn():
                 for j in range(48):
                     if near[j] == ahead:
                         depth = np.maximum(depth, ball(part, *path[j], .4 + 2.7 * (j / 47) ** 1.5))
-                bands(part, depth, [LIGHT[0], LIGHT[1], LIGHT[3], LIGHT[4]], (0, .7, 1.4, 2.1))
+                bands(part, depth, [LIGHT[0], LIGHT[1], LIGHT[3], LIGHT[4]], (0, .6, 1.1, 1.6))
             cel.c = np.where(part.a, part.c, cel.c)
             if not ahead:
                 behind(cel, x, ground)
@@ -947,5 +972,5 @@ def bell_tolls():
     return {'frames': frames, 'fps': 14, 'glow': False, 'at': [48, 110], 'ground': 14, 'strikes': 4}
 
 
-SPELLS = {f.__name__: f() for f in (falling_star, star_lands, constellation, hour_stops, hung_sand, held, choir, choir_opens, dawn_ray, dawn_touch, faith_round, faith_rises, arms_burn, arms_lit,
+SPELLS = {f.__name__: f() for f in (star_strikes, constellation, hour_stops, hung_sand, held, choir, choir_opens, dawn_ray, dawn_touch, faith_round, faith_rises, arms_burn, arms_lit,
                                     angel_wings, renewal_rises, renewal_round, heavens_round, heavens_rise, fate_round, fate_rewritten, sun_stands, second_sun, dawn_crest, dawn_crest_out, bell_tolls)}

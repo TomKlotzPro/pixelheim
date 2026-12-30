@@ -80,13 +80,13 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 		if play(look["self"], hero) != null:
 			waits.append(0.0)
 		return waits
-	for part: String in ["round", "over", "fly", "fall", "wave", "hit"]:
+	for part: String in ["round", "above", "fly", "fall", "wave", "hit"]:
 		_note(look[part])
 	if GameState.settings.reduce_motion:
 		return waits
 	play(look["round"], hero)
 	if not targets.is_empty():
-		play(look["over"], null, targets[0].global_position)
+		play(look["above"], null, targets[0].global_position)
 	var at := hero.global_position
 	if look["wave"] != "" and not targets.is_empty():
 		_roll(look["wave"], look["land"], at, targets)
@@ -95,7 +95,7 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 	var lag := 0.0
 	for foe: Node2D in targets:
 		var way := foe.global_position - at
-		var wait := lag + maxf(_strikes(look["round"]), _strikes(look["over"]))
+		var wait := lag + maxf(_strikes(look["round"]), _strikes(look["above"]))
 		if look["fall"] != "":
 			wait = FALL + (SHOWER / 2.0 if int(look["many"]) > 1 else 0.0)
 			_shower(look, foe, way)

@@ -1,5 +1,5 @@
 {
-  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays, 'skills' what one skill has of its own over its theme's ('' for none). What reaches the foe is one of three: 'fly' a bolt from the hero to them, 'fall' something that comes down on them from the sky ('many' of it, the others round them, each with a landing of its own, 'land'), 'wave' a wall that rolls out over the ground from the hero (its end: 'land'). 'round' opens round the hero as they cast; 'over' stands once over the first foe, for all of those round them; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes. A skill that reaches from afar (combat.json's reach 'ranged') has one of the three, unless its hit comes from the sky or the ground; one up close has none. 'swings' are the weapons' own shots and 'lands' what one bursts into, in place of 'impact', which every other landed blow plays, or 'great_impact': a crit's, a finisher's and the one that fells.",
+  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays, 'skills' what one skill has of its own over its theme's ('' for none). What reaches the foe is one of three: 'fly' a bolt from the hero to them, 'fall' something that comes down on them from the sky ('many' of it, the others round them, each with a landing of its own, 'land'), 'wave' a wall that rolls out over the ground from the hero (its end: 'land'). 'round' opens round the hero as they cast; 'above' stands once over the first foe, for all of those round them; 'hit' lands on the foe, and the blow with it (the strip's 'strikes'); 'self' rises round the hero for a heal; 'light' is the colour the ground is lit where it lands, 'shake' how hard it shakes. A skill that reaches from afar (combat.json's reach 'ranged') has one of the three, unless its hit comes from the sky or the ground; one up close has none. 'swings' are the weapons' own shots and 'lands' what one bursts into, in place of 'impact', which every other landed blow plays, or 'great_impact': a crit's, a finisher's and the one that fells.",
   "of": {
     "Power Strike": "Melee",
     "Shield Slam": "Melee",
@@ -148,7 +148,7 @@
     "Thousand Cuts": {"fly": "", "hit": "thousand_cuts", "light": "ff5a6e"},
     "Poison Blade": {"fly": "", "hit": "poison_slash"},
     "Smite": {"fly": "light_ring"},
-    "Bell of Judgement": {"over": "bell_tolls", "hit": "dawn_touch", "shake": 2},
+    "Bell of Judgement": {"hit": "dawn_touch", "shake": 2, "above": "bell_tolls"},
     "Holy Nova": {"round": "light_nova"},
     "Sunfire": {"fly": "light_ring", "hit": "divine_fire"},
     "Sanctuary": {"self": "light_barrier"},
@@ -189,8 +189,8 @@
     "Blessed Arms": {"self": "arms_lit", "stays": "arms_burn"},
     "Renewal": {"self": "renewal_rises", "stays": "renewal_round", "light": "9fb4ff"},
     "Guardian Angel": {"self": "angel_wings"},
-    "Falling Star": {"fall": "falling_star", "hit": "star_lands", "light": "9fb4ff", "shake": 1},
-    "Constellation": {"over": "constellation", "hit": "dawn_touch", "light": "9fb4ff", "shake": 2},
+    "Falling Star": {"above": "star_strikes", "hit": "dawn_touch", "light": "9fb4ff", "shake": 1},
+    "Constellation": {"hit": "dawn_touch", "light": "9fb4ff", "shake": 2, "above": "constellation"},
     "The Stopped Hour": {"round": "hour_stops", "hit": "held", "stands": "hung_sand", "light": "9fb4ff", "shake": 2},
     "Rewrite Fate": {"self": "fate_rewritten", "stays": "fate_round", "light": "ffe27a"},
     "Providence": {"self": "heavens_rise", "stays": "heavens_round", "light": "9fb4ff"}
