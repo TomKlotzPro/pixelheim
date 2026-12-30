@@ -1,5 +1,5 @@
 {
- "about": "The map (tools/map_page_art.py). `land`: the corner of what MapPainting draws; `blank`: the middle and the width of the line a bare page says; `count`: the middle of \u00ab Map 1 / 15 \u00bb, `turn` how far either side of it the pen's arrows stand; `side`: the waypoints' list and, at its foot, the key to the marks.",
+ "about": "The map (tools/map_page_art.py). `land`: the corner of what MapPainting draws; `blank`: the middle and the width of the line a bare page says; `count`: the middle of \u00ab Map 1 / 15 \u00bb, `turn` how far either side of it the pen's arrows stand; `head`, `side`: the waypoints' title, their list and, at its foot, the key to the marks.",
  "scale": 3,
  "page": [
   427,
@@ -83,11 +83,15 @@
    178,
    100
   ],
+  "head": [
+   292,
+   18
+  ],
   "count": [
-   352,
+   380,
    16
   ],
-  "turn": 31,
+  "turn": 29,
   "side": [
    292,
    25,

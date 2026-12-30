@@ -102,7 +102,8 @@ def marks() -> dict:
         # The land's top left corner: its 800 by 540 canvas pixels run on
         # past the fold, which lies on the ridge between the forest and the Deepwood.
         "land": [19, 26],
-        "blank": [118, 178, 100], "count": [352, 16], "turn": 31,
+        "blank": [118, 178, 100],
+        "head": [292, 18], "count": [380, 16], "turn": 29,
         "side": [292, 25, 120, 183],
     }
 
@@ -120,7 +121,7 @@ def main() -> None:
     slices = {"map/key.png": [58, 14, 58, 10], "shared/row_loop.png": [8, 7, 8, 7], "shared/row_light.png": [8, 7, 8, 7], "shared/label_on.png": [3, 3, 4, 4], "shared/heading_rule.png": [1, 0, 1, 0]}
     assert slices["map/key.png"][0] + slices["map/key.png"][2] < tall[0], "nothing left of the key to stretch"
     book = {
-        "about": "The map (tools/map_page_art.py). `land`: the corner of what MapPainting draws; `blank`: the middle and the width of the line a bare page says; `count`: the middle of « Map 1 / 15 », `turn` how far either side of it the pen's arrows stand; `side`: the waypoints' list and, at its foot, the key to the marks.",
+        "about": "The map (tools/map_page_art.py). `land`: the corner of what MapPainting draws; `blank`: the middle and the width of the line a bare page says; `count`: the middle of « Map 1 / 15 », `turn` how far either side of it the pen's arrows stand; `head`, `side`: the waypoints' title, their list and, at its foot, the key to the marks.",
         "scale": 3, "page": [427, 240], "places": {}, "stamps": dict(STAMPS, **{"shared/heading_rule.png": [0, 0], "shared/pin.png": [2, 2]}), "strips": {"shared/row_loop.png": [193, 18, 4]}, "slices": slices, "marks": marks(),
     }
     with open(os.path.join(OUT, "map.json"), "w", encoding="utf-8") as out:

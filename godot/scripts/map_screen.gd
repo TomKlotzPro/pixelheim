@@ -130,6 +130,8 @@ func _add_side() -> void:
 	side_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	side_column.set_meta(Layout.CLEAR, true)
 	book.add_child(side_column)
+	var head: Array = art.marks["head"]
+	BookSheet.say(sheet("head"), Text.t("Waypoints"), Vector2(head[0], head[1]), 24, UiStyle.INK, true)
 	list = WaypointList.new(self)
 	side_column.add_child(list)
 	list.fill()
@@ -138,8 +140,8 @@ func _add_side() -> void:
 	pin = art.stamp(sheet("pin"), "shared/pin", [0, 0])
 
 
-## « Map 1 / 15 » over the list, a pen's arrow either side: always in the one
-## place, so a click on one goes on turning.
+## « Map 1 / 15 » at the page's outer corner, a pen's arrow either side: always
+## in the one place, so a click on one goes on turning.
 func _add_pager() -> void:
 	pager = sheet("pager")
 	var at: Array = art.marks["count"]
