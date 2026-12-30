@@ -32705,10 +32705,6 @@ msgid "%s slows down!"
 msgstr ""
 
 #: scripts/state/ailments.gd
-msgid "Resist"
-msgstr ""
-
-#: scripts/state/ailments.gd
 msgid "You are burning!"
 msgstr ""
 

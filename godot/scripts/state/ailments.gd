@@ -78,7 +78,7 @@ func inflict(infliction: Variant, roll: Callable, passives := {}) -> bool:
 	if not infliction is Dictionary:
 		return false
 	var kind: String = infliction["kind"]
-	if passives.get(kind + "Resist", false):
+	if passives.get("%sResist" % kind, false):
 		return false
 	if roll.call() >= float(infliction["chance"]):
 		return false
