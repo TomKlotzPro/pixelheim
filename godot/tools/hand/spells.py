@@ -103,7 +103,7 @@ def pack():
         if x and x + wide > WIDE:
             x, y, row = 0, y + row, 0
         placed += [(cel, x + i * first.w, y) for i, cel in enumerate(spell['frames'])]
-        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from') if k in spell}}
+        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from', 'shaded') if k in spell}}
         x, row = x + wide, max(row, first.h)
     whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
     for cel, px, py in placed:

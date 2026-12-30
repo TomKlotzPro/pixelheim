@@ -1,7 +1,8 @@
 """Winter's effects: what a mage of ice throws, wears, plants and brings down (spells.py says how a family is written).
 
 Ice is cut, never blown: long flat faces, one in the light and one in the dark, white only on an edge or a glint. Each of
-these takes its beat, strikes at once, holds still, then breaks into pieces that fall; nothing of it fades like smoke.
+these takes its beat, strikes at once, holds still, then breaks into pieces that fall; nothing of it fades like smoke. What is
+snow or a great mass of ice is `shaded`: by night it is moonlit, where a whole wall of it lit by itself went out in one glare.
 """
 import math
 import numpy as np
@@ -99,7 +100,7 @@ def spear_pinned():
                 x, y = 28 + go * math.cos(b), ground - 3 + go * .8 * math.sin(b)
                 air.line(x, y, x + (5 - i) * math.cos(b), y + (5 - i) * .8 * math.sin(b), C('ice', 5 if i < 2 else 4))
         frames.append(over(air, cel))
-    return {'frames': frames, 'fps': 16, 'glow': False, 'at': [24, 36], 'ground': 14, 'way': 'side'}
+    return {'frames': frames, 'fps': 16, 'glow': False, 'shaded': True, 'at': [24, 36], 'ground': 14, 'way': 'side'}
 
 
 def gripped(w, h, ground, seeds, patches, steps):
@@ -116,7 +117,7 @@ def gripped(w, h, ground, seeds, patches, steps):
             glint(cel, w * .2 + steps * i, 4)
         cel.outline(LINE)
         frames.append(over(low, cel))
-    return {'frames': frames, 'fps': 9, 'loop': True, 'glow': False, 'at': [w // 2, ground - 6], 'ground': 6}
+    return {'frames': frames, 'fps': 9, 'loop': True, 'glow': False, 'shaded': True, 'at': [w // 2, ground - 6], 'ground': 6}
 
 
 def rime():
@@ -166,7 +167,7 @@ def ice_crown():
                 bit(air, x + go * math.cos(a), y - 12 + go * .62 * math.sin(a), 2, C('ice', 5 if i == 2 else 4))
         cel.outline(LINE)
         frames.append(over(low, cel, air))
-    return {'frames': frames, 'fps': 13, 'glow': False, 'at': [48, 56], 'ground': 14, 'strikes': 2}
+    return {'frames': frames, 'fps': 13, 'glow': False, 'shaded': True, 'at': [48, 56], 'ground': 14, 'strikes': 2}
 
 
 def zero_hush():
@@ -218,7 +219,7 @@ def rime_wall():
             u = (t + k / 3) % 1
             puff(low, 23 + dx * (.8 + .3 * u), 39 - 2 * u, r * (1 - .4 * u), 'ice', (3, 4, 5), max(0, u - .4))
         frames.append(over(low, cel))
-    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [23, 26], 'ground': 13}
+    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'shaded': True, 'at': [23, 26], 'ground': 13}
 
 
 def rime_wall_out():
@@ -235,12 +236,12 @@ def rime_wall_out():
             cel = shatter(cel, seeds, lambda k: ((seeds[k][0] - 23) * .3 * p, 20 * p * p), 7 - 5.4 * p, 41, LINE)
         cel.outline(LINE)
         frames.append(cel)
-    return {'frames': frames, 'fps': 12, 'glow': False, 'at': [23, 26], 'ground': 13}
+    return {'frames': frames, 'fps': 12, 'glow': False, 'shaded': True, 'at': [23, 26], 'ground': 13}
 
 
 def pane(cel, x, foot, wide, tall, lean, clear):
     """A great crystal seen from in front: its narrow faces are drawn, a lit one and a dark one, and the wide one between them
-    is clear, but for a shine or two, so that whoever stands in it is seen."""
+    is clear, so that whoever stands in it is seen."""
     at = lambda across, up: (x + across * wide + lean * tall * up, foot - tall * up)
     piece = Cel(cel.w, cel.h)
     tip, left, right, il, ir = at(-.12, 1), at(-1, .74), at(1, .66), at(-.62, .7), at(.5, .68)
@@ -253,8 +254,6 @@ def pane(cel, x, foot, wide, tall, lean, clear):
         facet(piece, low, 'ice', 3)
         facet(piece, [at(-.62, .2), at(-.3, .13), at(-.4, .06), at(-.62, .08)], 'ice', 5)
         facet(piece, [il, at(-.62, .56), at(-.1, .7)], 'ice', 3)
-        for across, up, long in ((-.34, .36, .16), (-.16, .33, .24), (.2, .46, .12)):
-            piece.line(*(round(v) for v in at(across, up)), *(round(v) for v in at(across + long * 1.1, up + long)), C('ice', 5))
     before(cel, piece, LINE)
 
 
@@ -286,8 +285,11 @@ def ice_tomb():
             p = (i - 11) / 5
             cel = shatter(ice(1), seeds, lambda k: ((seeds[k][0] - 24) * (.08 + .3 * p), 44 * p * p - 2 * (k % 2)), 12 - 10 * p, foot + 4, LINE)
         cel.outline(LINE)
+        if 0 < i < 12:  # what shines on the clear face, with no line of its own: whoever is in there is seen
+            for x0, y0, long in ((19, 40, 8), (22, 42, 12), (29, 34, 6)):
+                cel.line(x0, y0, x0 + round(long * .4), y0 - long, C('ice', 5))
         frames.append(cel)
-    return {'frames': frames, 'fps': 11, 'glow': False, 'at': [24, 45], 'ground': 14, 'strikes': 1}
+    return {'frames': frames, 'fps': 11, 'glow': False, 'shaded': True, 'at': [24, 45], 'ground': 14, 'strikes': 1}
 
 
 def rime_sheet():
@@ -311,7 +313,7 @@ def rime_sheet():
                     p = (x + math.cos(a) * far, y + .5 * math.sin(a) * far)
                     bands(cel, deep(cel, curve(p, (p[0] + math.cos(b) * long, p[1] + .5 * math.sin(b) * long)), np.array([1.3, .6]) * thin), RIME[1:] if i < 6 else RIME[:2], (0, .8))
         frames.append(clean(cel))
-    return {'frames': frames, 'fps': 6, 'glow': False, 'at': [48, 24]}
+    return {'frames': frames, 'fps': 6, 'glow': False, 'shaded': True, 'at': [48, 24]}
 
 
 SLABS = [  # corners of broken snowpack, clockwise from its upper left: hard on top, blue where it broke
@@ -364,7 +366,7 @@ def avalanche():
             puff(foam, 28 + dx * (1 + .12 * u), ground - 1 - 5 * u, r * (1.05 - .35 * u), 'ice', (3, 5, 5), max(0, u - .55) * 1.6, k)
         cel.outline(LINE)
         frames.append(over(air, cel, foam))
-    return {'frames': frames, 'fps': 14, 'loop': True, 'glow': False, 'at': [28, 44], 'ground': 14}
+    return {'frames': frames, 'fps': 14, 'loop': True, 'glow': False, 'shaded': True, 'at': [28, 44], 'ground': 14}
 
 
 def avalanche_out():
@@ -385,16 +387,16 @@ def avalanche_out():
                 puff(air, 28 + dx * (1 + .2 * p), ground - high * (1 + .3 * p), r * (1.05 - .4 * p), 'ice', (3, 5, 5), max(0, p - .3) * 1.35, k)
         cel.outline(LINE)
         frames.append(over(cel, air))
-    return {'frames': frames, 'fps': 12, 'glow': False, 'at': [28, 44], 'ground': 14}
+    return {'frames': frames, 'fps': 12, 'glow': False, 'shaded': True, 'at': [28, 44], 'ground': 14}
 
 
 def blizzard():
     """A storm with its foot planted: long scarves of snow driven round and round, the near ones white, the far ones blue."""
     n, frames, x = 10, [], 47.5
     # how high over the ground, how wide, how flat, how long (degrees), how thick, where it starts; each is one of three alike
-    scarves = [(6, 40, 11, 62, 2.6, 0), (17, 45, 11, 50, 2.2, 47), (29, 41, 10, 66, 2.8, 95), (41, 34, 8, 58, 2.2, 20), (51, 25, 6, 52, 1.7, 70)]
+    scarves = [(4, 41, 11, 72, 3.4, 0), (17, 45, 11, 62, 3, 47), (30, 42, 10, 74, 3.6, 95), (43, 34, 8, 66, 2.9, 20), (54, 24, 6, 60, 2.2, 70)]
     dice = np.random.default_rng(8)
-    flakes = [(8 + 46 * a, 20 + 26 * b, 360 * c, 1 + int(d > .6)) for a, b, c, d in dice.random((30, 4))]
+    flakes = [(8 + 46 * a, 20 + 26 * b, 360 * c, 1 + int(d > .6)) for a, b, c, d in dice.random((44, 4))]
     for i in range(n):
         cel = Cel(96, 80)
         turn = 120 * i / n
@@ -414,8 +416,7 @@ def blizzard():
                         part = np.maximum(part, r[j] - np.hypot(xx - way[j, 0], (yy - way[j, 1]) * 1.25))
                     bands(cel, part, RIME[1:] if front else ICE[2:4], (0, .7, 1.5))
             for high, rx, a0, size in flakes:
-                a = math.radians(a0 + 2 * turn + (120 if a0 > 240 else 0))
-                a = math.radians(a0) + 2 * TURN * i / n / 2
+                a = math.radians(a0) + TURN * i / n
                 if (math.sin(a) > 0) == front:
                     px, py = round(x + rx * math.cos(a)), round(66 - high + rx * .26 * math.sin(a))
                     cel.rect(px, py, px + size - 1, py + size - 1, C('ice', 5 if front else 3))
@@ -440,11 +441,11 @@ def hail():
 
 def hail_land():
     """It breaks where it lands and leaves a small claw of ice, that goes."""
-    n, frames, ground = 11, [], 26
-    seeds = [(-3, 0, -.4, 8, 2, .1), (3, .4, .4, 9, 2.1, .1), (0, 1.6, .02, 11, 2.4, .05), (6.4, 1.6, .8, 6, 1.7, .2), (-6.6, 1.4, -.8, 6, 1.7, .2)]
+    n, frames, ground = 7, [], 26
+    seeds = [(-3, 0, -.5, 6, 1.7, .1), (3.4, .4, .5, 7, 1.8, .1), (0, 1.4, .06, 8.4, 2, .05)]
     for i in range(n):
         cel, air, t = Cel(28, 32), Cel(28, 32), i / n
-        gone = max(0, (i - 6) / 5)
+        gone = max(0, (i - 4) / 4)
         growth(cel, 14, ground, lambda when: float(np.interp(t, (when, when + .12, when + .2), (0, 1.15, 1))) * (1 - gone), seeds)
         cel.outline(LINE)
         for k, a in enumerate((-150, -115, -80, -48, -20)):
@@ -453,7 +454,7 @@ def hail_land():
                 b = math.radians(a)
                 bit(air, 14 + 15 * ease(u) * math.cos(b), ground - 3 + 15 * ease(u) * math.sin(b) + 9 * u * u, 2 if u < .6 else 1, C('ice', 5 if u < .5 else 4))
         frames.append(over(cel, air))
-    return {'frames': frames, 'fps': 16, 'glow': False, 'at': [14, 18], 'ground': 8}
+    return {'frames': frames, 'fps': 16, 'glow': False, 'shaded': True, 'at': [14, 18], 'ground': 8}
 
 
 def ice_armour():

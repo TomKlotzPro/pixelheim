@@ -153,16 +153,41 @@ func again(skill: Dictionary, centre: Vector2, wide: float, foes: Array) -> void
 		play(look["hit"], foe, Vector2.ZERO, FIELD_ALPHA, foe.global_position - centre)
 
 
+## What a passive that gets the hero up again shows as it does.
+func rise(passive: String, hero: Player) -> void:
+	var strip: String = ItemIcons.skill_look(passive)["self"]
+	_note(strip)
+	play(strip, hero)
+
+
+## What ailed a foe leaping `from` where it fell to one `near` it, as the
+## passive that passes it on looks.
+func leap(passive: String, from: Vector2, near: Node2D) -> void:
+	var look := ItemIcons.skill_look(passive)
+	_note(look["fly"])
+	fly(look["fly"], from, near, near.global_position, FLIGHT, look["hit"])
+
+
 ## A strip going round for as long as whoever asks keeps it: on `who`, or
 ## standing on the ground with none.
 static func looping(strip: String, who: Node2D) -> AnimatedSprite2D:
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = ItemIcons.effect(strip, true)
 	sprite.offset = ItemIcons.effect_off(strip)
-	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
+	_light(sprite, strip)
 	sprite.position = _on(who, strip) if who != null else ON_GROUND - Vector2(0, float(ItemIcons.spell(strip).get("ground", 0.0)))
 	sprite.play()
 	return sprite
+
+
+## How a strip stands in the night: a glow added as light, the rest bright as
+## it is drawn. Snow and great ice ("shaded") go half way to the hour's own
+## colour: bright, a whole wall of them was one glare; left to the dark, ink.
+static func _light(sprite: AnimatedSprite2D, strip: String) -> void:
+	var told := ItemIcons.spell(strip)
+	sprite.material = Lights.glow() if told["glow"] else Lights.unshaded()
+	var hour := (Engine.get_main_loop() as SceneTree).get_first_node_in_group(&"world_light") as CanvasModulate
+	sprite.self_modulate = hour.color.lerp(Color.WHITE, 0.5) if told.get("shaded", false) and hour != null else Color.WHITE
 
 
 ## How long a strip plays before it comes to the frame its blow lands on.
@@ -213,7 +238,7 @@ func _fall(strip: String, foe: int, end: Vector2, way: Vector2, hit: String) -> 
 
 
 ## A strip laid on the ground, once, under everyone: what a great thing about
-## to land darkens (in `seconds`), or what it leaves there, lit by itself.
+## to land darkens (in `seconds`), or what it leaves there.
 func _lay(strip: String, at: Vector2, alpha := 1.0, seconds := 0.0) -> void:
 	var fx := get_parent() as WorldFx
 	if fx == null or fx.world == null:
@@ -225,7 +250,7 @@ func _lay(strip: String, at: Vector2, alpha := 1.0, seconds := 0.0) -> void:
 	if seconds > 0.0:
 		laid.speed_scale = laid.sprite_frames.get_frame_count("default") / (laid.sprite_frames.get_animation_speed("default") * seconds)
 	else:
-		laid.material = Lights.unshaded()
+		_light(laid, strip)
 	laid.animation_finished.connect(laid.queue_free)
 	Telegraph.under_actors(fx.world, laid)
 	laid.global_position = at + Vector2(0, FigureArt.GROUND)
@@ -416,8 +441,7 @@ func _take(strip: String, frames: SpriteFrames) -> AnimatedSprite2D:
 	sprite.sprite_frames = frames
 	sprite.animation = &"default"
 	sprite.frame = 0
-	# Bright at night: a glow added as light, the rest as they are drawn.
-	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
+	_light(sprite, strip)
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.rotation = 0.0
 	sprite.scale = Vector2.ONE

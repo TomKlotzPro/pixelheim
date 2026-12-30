@@ -87,24 +87,6 @@ def fire_rock():
     return {'frames': comet(32, 40, (23, 31), (8, 1), 6, 3.6), 'fps': 16, 'loop': True, 'glow': False, 'at': [24, 33], 'from': [-62, -132]}
 
 
-def crater(cel, x, y, i, lasts, wide):
-    """What it leaves in the ground: a scorched dip, its cracks going out one after the other."""
-    if i < 1:
-        return
-    u = np.clip((i - lasts * .7) / (lasts * .3), 0, 1)
-    if u >= 1:
-        return
-    rx = wide * (1 - .35 * u)
-    cel.fill(disc(cel, x, y, rx, rx * .3) & ~cel.a, *EARTH[1])
-    cel.fill(disc(cel, x, y + 1, rx * .74, rx * .2), *EARTH[0])
-    for k, (a, far) in enumerate(((10, .95), (62, .7), (128, .8), (176, .9), (228, .6), (304, .75))):
-        glow = i / lasts + k * .06
-        if glow < .85:
-            b = np.radians(a)
-            way = curve((x, y), (x + rx * far * .5 * np.cos(b + .4), y + rx * .3 * far * .5 * np.sin(b + .4)), (x + rx * far * np.cos(b), y + rx * .3 * far * np.sin(b)))
-            cel.fill(deep(cel, way, [1.2, .7]) > 0, *(FIRE[3] if glow < .3 else FIRE[2] if glow < .5 else FIRE[1] if glow < .68 else FIRE[0]))
-
-
 def blast(cel, x, y, i, puffs, hot=FIRE, cooled=COOLING, late=SMOKE):
     """Fire that rolls: every puff (where it ends, how big, the frame it is born, how long it lives) runs out from (x, y), one
     cloud with its neighbours, and is eaten from below, so that what is left of each is a curl over a hole."""

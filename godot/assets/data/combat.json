@@ -1351,7 +1351,7 @@
         "name": "Frostbolt II",
         "description": "Frostbolt hits harder.",
         "kind": "upgrade",
-        "patch": {"multiplier": 2.7}
+        "patch": {"multiplier": 2.9}
       },
       {
         "id": "mage_frost_nova",
@@ -4736,14 +4736,15 @@
       "passive": {"defense": 2, "attackInflict": {"kind": "chill", "chance": 0.35, "turns": 3, "power": 0}},
       "signature": {
         "name": "Frozen Spear",
-        "description": "A spear of ice, thrown to pin.",
+        "description": "One spear of ice for each of them. It stays in.",
         "mpCost": 10,
         "kind": "damage",
-        "multiplier": 2.5,
+        "multiplier": 2.2,
         "reach": "ranged",
         "inflicts": {"kind": "chill", "chance": 1, "turns": 4, "power": 0},
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "area": true
       },
       "tier": 1,
       "branch": "c",
@@ -5076,7 +5077,7 @@
         "description": "Spikes of ice in a ring round you.",
         "mpCost": 12,
         "kind": "damage",
-        "multiplier": 2.3,
+        "multiplier": 2.7,
         "reach": "burst",
         "area": true,
         "inflicts": {"kind": "stun", "chance": 0.6, "turns": 1, "power": 0},

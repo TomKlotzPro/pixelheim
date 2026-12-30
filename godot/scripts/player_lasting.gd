@@ -193,7 +193,7 @@ func rises() -> bool:
 	hero.health.hp = GameState.hero.hp
 	hero.health.spared(RISES_SAFE)
 	hero.world.fx.skill_flash(hero.global_position, UiStyle.GOLD, true)
-	hero.world.fx.skills.play(ItemIcons.skill_look(HeroRules.granted_by(GameState.hero, "risesOnce"))["self"], hero)
+	hero.world.fx.skills.rise(HeroRules.granted_by(GameState.hero, "risesOnce"), hero)
 	hero.world.fx.float_text(Text.t("Not yet!"), hero.global_position + Player.OVER, UiStyle.GOLD, true, hero)
 	hero.world.camera_rig.shake(3.0, 0.25)
 	Sound.play("ward", false, 0.8)
