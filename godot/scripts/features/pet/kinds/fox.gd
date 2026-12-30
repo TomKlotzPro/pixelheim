@@ -84,7 +84,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 		_weave = -_weave
 		_raise(foe, false)
 	elif global_position.distance_to(to) > 2.0:
-		_walk_to(_round(at, to), DASH if ready else HURRY, delta)
+		walk_to(_round(at, to), DASH if ready else HURRY, delta)
 	elif gait.rest(delta) or not gait.walking:
 		facing = _side_of(foe)
 		play("idle")
@@ -175,7 +175,7 @@ func _calls_off() -> bool:
 		_runs_till = now + BARK_HOLDS
 		_next_bark = now + RINGS_EVERY
 		foe.drawing.alert(0.3)
-		_say()
+		speak()
 		return true
 	return false
 
@@ -190,7 +190,7 @@ func _leads_on(delta: float) -> bool:
 			var spot := at + Vector2.from_angle((global_position - at).angle() + TURN * turn) * (RINGS + Enemy.body_of(foe.fighter).x / 2.0)
 			if spot.distance_to(world.player.global_position) > TOES and Packs.walks_straight(world.map, at, spot):
 				_way_round = turn
-				_walk_to(spot, HURRY, delta)
+				walk_to(spot, HURRY, delta)
 				return true
 	_after_it = 0
 	return false

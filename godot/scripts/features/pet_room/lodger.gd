@@ -123,7 +123,7 @@ func _go_about(delta: float) -> void:
 	if home:
 		_goal = _down
 	if pet.position.distance_to(_goal) > 2.0:
-		pet._walk_to(_goal, HOMEWARD if _homeward else STROLL, delta)
+		pet.walk_to(_goal, HOMEWARD if _homeward else STROLL, delta)
 	elif home:
 		_leap_to(_place["at"], true)
 	elif pet.gait.rest(delta) or not pet.gait.walking:
@@ -225,7 +225,7 @@ func comes() -> void:
 	world.pet = pet
 	Pets.take(GameState.settlement, pet.id)
 	GameState.save_now()
-	pet._say()
+	pet.speak()
 	_leaves = true
 	if was != null:
 		_lead(was)._homeward = true

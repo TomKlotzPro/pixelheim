@@ -65,7 +65,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 		if mark == Vector2.INF:
 			super(foe, delta)
 			return
-		_walk_to(mark, HURRY, delta)
+		walk_to(mark, HURRY, delta)
 		_give_way(mark, delta)
 
 
@@ -181,7 +181,7 @@ func _go(foe: Enemy) -> void:
 	_met.clear()
 	_aim(to)
 	play("charge")
-	_say()
+	speak()
 	world.fx.skills.play("dust_out", null, global_position, 1.0, _way)
 
 
@@ -275,7 +275,7 @@ func _worth_it(spot: Vector2) -> bool:
 func _among_them(foe: Enemy, delta: float) -> void:
 	var hero := world.player.global_position
 	if not _worth_it(global_position) and global_position.distance_to(hero) > TOES:
-		_walk_to(hero, HURRY, delta)
+		walk_to(hero, HURRY, delta)
 		return
 	if gait.rest(delta) or not gait.walking:
 		facing = _side_of(foe)
@@ -291,7 +291,7 @@ func _strike_the_ground() -> void:
 		return
 	_spent = true
 	_next_blow = GameClock.played() + LOWERS
-	_say()
+	speak()
 	Sound.play("strike")
 	world.fx.skills.play("slam", null, global_position)
 	world.fx.skills.play("roar", null, global_position)

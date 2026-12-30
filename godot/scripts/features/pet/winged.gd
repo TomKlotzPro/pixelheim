@@ -48,7 +48,7 @@ func _climb(delta: float) -> void:
 	sprite.position.y = roundf(_rest - _climbed)
 
 
-func _walk_to(to: Vector2, speed: float, delta: float) -> void:
+func walk_to(to: Vector2, speed: float, delta: float) -> void:
 	if _aloft:
 		_fly_to(to, speed, delta)
 	else:
@@ -79,7 +79,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 	if _at_side(at, reach):
 		_raise(foe, false)
 	else:
-		_walk_to(_flank(at, reach), SWOOPS, delta)
+		walk_to(_flank(at, reach), SWOOPS, delta)
 
 
 ## Down on it, and a little into it.

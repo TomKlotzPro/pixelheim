@@ -181,7 +181,7 @@ func _way_off() -> Vector2:
 func _physics_process(delta: float) -> void:
 	if _leaves:
 		if _off_to != NOWHERE:
-			_walk_to(_off_to, HURRY, delta)
+			walk_to(_off_to, HURRY, delta)
 		return
 	if GameClock.played() >= until:
 		leave()
@@ -193,7 +193,7 @@ func _physics_process(delta: float) -> void:
 
 # --- Walking ------------------------------------------------------------------
 
-func _walk_to(to: Vector2, speed: float, delta: float) -> void:
+func walk_to(to: Vector2, speed: float, delta: float) -> void:
 	super(to, speed * float(row["pace"]), delta)
 
 

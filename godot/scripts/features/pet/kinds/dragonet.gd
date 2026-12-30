@@ -54,7 +54,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 	if _going:
 		var post := _post(foe)
 		if global_position.distance_to(post) > 0.5:
-			_walk_to(post, HURRY, delta)
+			walk_to(post, HURRY, delta)
 			return
 		_going = false
 	if gait.rest(delta) or not gait.walking:
@@ -119,7 +119,7 @@ func _breathe(foe: Enemy) -> void:
 	if not through:
 		on.resize(1)
 		to = on[0].global_position
-	_say()
+	speak()
 	var mouth := _jaws() - SkillFx.ON_BODY
 	for nth in FLAMES if through else 1:
 		_after(nth * FLAME_EVERY, world.fx.skills.fly.bind(fights["shot"], mouth, null, to, from.distance_to(to) / FLIES))
@@ -141,7 +141,7 @@ func _jaws() -> Vector2:
 func _great_fire() -> void:
 	_spent = true
 	var at := world.player.global_position
-	_say()
+	speak()
 	world.fx.skill_flash(at, Lights.FIRE)
 	world.fx.skills.ring("fire_crest", "fire_crest_out", at, RING)
 	world.camera_rig.shake(2.5, 0.2)

@@ -71,7 +71,7 @@ func _flap() -> bool:
 	_next_flap = GameClock.played() + FLAPS_EVERY
 	_held = FLAP_S
 	play("joy")
-	_say()
+	speak()
 	world.fx.skills.play("gale", null, hero)
 	for foe in crowd:
 		foe.wounds.push(hero, THROWS)

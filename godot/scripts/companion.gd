@@ -266,7 +266,7 @@ func _rested() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _homeward != NOWHERE:
-		_walk_to(_homeward, PACE, delta)
+		walk_to(_homeward, PACE, delta)
 		return
 	var hero := world.player.global_position
 	_still_for = _still_for + delta if hero.is_equal_approx(_hero_was) else 0.0
@@ -307,10 +307,10 @@ func _follow(delta: float) -> void:
 	var hero := world.player.global_position
 	var apart := global_position.distance_to(hero)
 	if apart > NEAR:
-		_walk_to(hero, HURRY if apart > 4.0 * MapView.TILE else PACE, delta)
+		walk_to(hero, HURRY if apart > 4.0 * MapView.TILE else PACE, delta)
 		return
 	if apart < TOES and _still_for > 0.3:
-		_walk_to(_beside(hero), PACE, delta)
+		walk_to(_beside(hero), PACE, delta)
 		return
 	_stand(delta)
 
@@ -354,7 +354,7 @@ func _beside(hero: Vector2) -> Vector2:
 ## foes' routes; with no way at all he comes up behind the hero. In its own
 ## cell always straight: a wall beside it stops only a body, and he stood at
 ## the cell's middle, a few pixels short of Cinderjaw, for a whole fight.
-func _walk_to(to: Vector2, speed: float, delta: float) -> void:
+func walk_to(to: Vector2, speed: float, delta: float) -> void:
 	sprite.skew = 0.0
 	var step := to
 	var there := Packs.cell_of(to)
@@ -539,7 +539,7 @@ func _hold_back(delta: float) -> bool:
 	if not Packs.walks_straight(world.map, Packs.off_the_wall(world.map, hero), back):
 		return false
 	if global_position.distance_to(back) > 3.0:
-		_walk_to(back, HURRY, delta)
+		walk_to(back, HURRY, delta)
 	else:
 		_stand(delta)
 	return true
@@ -554,7 +554,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 	var near := global_position.distance_to(at) <= reach + 3.0
 	# On the hero's toes he makes room first, but for an opened foe.
 	if not near or (not opened and global_position.distance_to(world.player.global_position) < TOES and global_position.distance_to(spot) > 3.0):
-		_walk_to(spot, RUSH if opened else HURRY, delta)
+		walk_to(spot, RUSH if opened else HURRY, delta)
 		if global_position.distance_to(at) > reach + 3.0:
 			return
 	elif gait.rest(delta) or not gait.walking:

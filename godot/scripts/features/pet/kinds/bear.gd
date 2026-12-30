@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 
 # --- Its weight, and its feet ---------------------------------------------------
 
-func _walk_to(to: Vector2, speed: float, delta: float) -> void:
+func walk_to(to: Vector2, speed: float, delta: float) -> void:
 	var fought := world.foes.in_fight(Foes.CALM_S)
 	var was := sprite.frame
 	super(to, minf(speed, LUMBERS) if fought else speed, delta)
@@ -132,7 +132,7 @@ func _errand(delta: float) -> bool:
 	var has := _honey.has("comb")
 	var to: Vector2 = world.player.global_position if has else _honey["to"]
 	if _honey["left"] > 0.0 and global_position.distance_to(to) > (near if has else 4.0):
-		_walk_to(to, HURRY, delta)
+		walk_to(to, HURRY, delta)
 	elif has:
 		_give()
 	else:

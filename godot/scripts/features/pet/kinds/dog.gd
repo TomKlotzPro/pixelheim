@@ -51,7 +51,7 @@ func _errand(delta: float) -> bool:
 		_give()
 		glad()
 	else:
-		_walk_to(_brings["at"], HURRY, delta)
+		walk_to(_brings["at"], HURRY, delta)
 	return true
 
 

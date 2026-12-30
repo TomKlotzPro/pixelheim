@@ -94,7 +94,7 @@ func _roar(at: Enemy, seconds: float, then: Callable) -> void:
 func _tried(at: int) -> void:
 	if down():
 		return
-	_say()
+	speak()
 	var foe := instance_from_id(at) as Enemy
 	if foe != null and _there(foe):
 		_shaken(foe, HESITATES)

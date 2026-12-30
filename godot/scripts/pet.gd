@@ -307,7 +307,7 @@ func _follow(delta: float) -> void:
 			_getting_up -= delta
 			play("idle")
 			return
-		_walk_to(to, clampf(apart * EAGER, AMBLE, HURRY), delta)
+		walk_to(to, clampf(apart * EAGER, AMBLE, HURRY), delta)
 		_give_way(to, delta)
 		return
 	_going = false
@@ -531,7 +531,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 	var at := foe.global_position
 	var reach := reach_of(foe)
 	if not _at_side(at, reach):
-		_walk_to(_flank(at, reach), DASH if pounces() else HURRY, delta)
+		walk_to(_flank(at, reach), DASH if pounces() else HURRY, delta)
 	elif gait.rest(delta) or not gait.walking:
 		facing = _side_of(foe)
 		play(_stance("idle"))
@@ -664,7 +664,7 @@ func _bark() -> bool:
 	_next_bark = GameClock.played() + BARK_EVERY
 	_held = HELD
 	play("attack")
-	_say()
+	speak()
 	_barked(foes)
 	return true
 
@@ -681,7 +681,7 @@ func foes_within(within: float, at: Vector2, which := _fights) -> Array[Enemy]:
 	return out
 
 
-func _say() -> void:
+func speak() -> void:
 	var voice := Sound.voice_for(id, "attack", fights.get("voice", "whiff"))
 	Sound.play(voice, true, VOICE[age], VOICE_DB)
 

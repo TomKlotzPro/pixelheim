@@ -138,7 +138,7 @@ func _place(hero: Vector2) -> Vector2:
 
 
 ## Straight to what it perches on, and from it, where nobody walks.
-func _walk_to(to: Vector2, speed: float, delta: float) -> void:
+func walk_to(to: Vector2, speed: float, delta: float) -> void:
 	if _perch.is_empty() and world.map.is_walkable(Packs.cell_of(global_position)):
 		super(to, speed, delta)
 	else:
@@ -199,7 +199,7 @@ func _fight(foe: Enemy, delta: float) -> void:
 	if GameClock.played() < _next_blow:
 		_follow(delta)
 	elif global_position.distance_to(foe.global_position) > STOOPS:
-		_walk_to(foe.global_position, SWOOPS, delta)
+		walk_to(foe.global_position, SWOOPS, delta)
 	else:
 		_raise(foe, false)
 
