@@ -721,6 +721,11 @@ func hushes(_at: Vector2) -> bool:
 	return false
 
 
+## Struck by the foe that is `fighter` (Fought.hurt).
+func struck_by(_fighter: Dictionary) -> void:
+	pass
+
+
 ## A blow of `damage` meant for the hero: whether it took it for them.
 func steps_in(_damage: int) -> bool:
 	return false

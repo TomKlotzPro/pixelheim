@@ -60,13 +60,14 @@ var _share := 1.0
 var _off_to := NOWHERE
 
 
-## One more called by `skill`, come up beside `hero`.
+## One more called by `skill`, come up beside `hero`: `who` of summons.json, or
+## the `row` it brings itself (the fox's tails).
 static func come(by: Dictionary, hero: Player) -> Summoned:
 	var one := Summoned.new()
 	one.world = hero.world
 	one.skill = by
 	one.key = String(by.get("key", ""))
-	one.row = Catalog.one(Text.doc("summons")["kinds"], by["summon"]["who"])
+	one.row = by["summon"]["row"] if by["summon"].has("row") else Catalog.one(Text.doc("summons")["kinds"], by["summon"]["who"])
 	one.lasts = Skills.summon_seconds(GameState.hero, GameState.pack, by)
 	one.until = GameClock.played() + one.lasts
 	while hero.lasting.called.any(func(other: Summoned) -> bool: return other.way == one.way):
