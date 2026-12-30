@@ -1,0 +1,37 @@
+extends GutTest
+## areas: quest story
+## The journal's Reign (JournalReign): what the crown did, by the day, a stamp
+## each; its days are in the save, and an older one that has none says none.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
+
+func test_the_reign_is_told_by_the_day() -> void:
+	var state := GameStateScript.new()
+	state.new_game("Tom", "warrior")
+	assert_eq(JournalReign.entries(state.settlement, state.progression.story_seen), [] as Array[Dictionary], "no crown, nothing to tell")
+	state.world.steps = 2 * DayNight.DAY_CYCLE_STEPS
+	Crowning.crown(state, "queen")
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	Realm.free_camp("bones", state)
+	Court.rule(state, "goose", "guard")
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	Court.rule(state, "taster", "cheese")
+	Realm.join("saltmere", false, state)
+	assert_true(SaveCodec.well_typed(state.to_dict()))
+	var after := GameStateScript.new()
+	after.apply(SaveCodec.normalize(state.to_dict()))
+	var told := JournalReign.entries(after.settlement, after.progression.story_seen)
+	assert_eq(told.map(func(entry: Dictionary) -> String: return entry["stamp"]), ["crowned", "court", "camp", "saltmere"])
+	var day := Gathering.day_of(2 * DayNight.DAY_CYCLE_STEPS)
+	assert_eq(told.map(func(entry: Dictionary) -> int: return entry["day"]), [day, day + 1, day + 1, day + 2], "the first answer's day, not the last's")
+	after.settlement.realm.erase("court")
+	told = JournalReign.entries(after.settlement, after.progression.story_seen)
+	assert_eq([told[0]["stamp"], told[0]["day"]], ["court", -1], "an older save's, before the days that were kept")
+	state.free()
+	after.free()
+
+
+func test_every_line_has_its_stamp() -> void:
+	for id: String in ["crowned", "court", "camp", "country"] + Realm.places().map(func(entry: Dictionary) -> String: return entry["id"]):
+		assert_true(ResourceLoader.exists("res://assets/ui/book/journal/reign_%s.png" % id), id)

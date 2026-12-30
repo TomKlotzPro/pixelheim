@@ -37,6 +37,7 @@ static func answer(seen: Array[String]) -> Dictionary:
 static func crown(state: GameStateScript, id: String) -> void:
 	state.mark_seen(CROWNED)
 	state.mark_seen("crown:" + id)
+	state.settlement.realm["crowned"] = Gathering.day_of(state.world.steps)
 	var item: String = Town.crowning()["item"]
 	var piece := InventoryState.create_gear(item)
 	state.pack.gear.append(piece)

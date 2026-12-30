@@ -14,6 +14,8 @@ const STANDARD := 17.0
 ## How big the country's letters may be, the first that lies clear; and the
 ## paper left bare round them, as round the names'.
 const LETTERS: Array[int] = [38, 34, 30]
+## The furthest one stands from the next (px): a short name's no longer read.
+const APART := 96.0
 const BARE := [[12, 0.25], [8, 0.45], [4, 0.8]]
 ## Where a chosen waypoint's tag lies over its mark: half its width, and how far up.
 const TAG := Vector2(78, 60)
@@ -63,7 +65,7 @@ func boxes() -> Array[Rect2]:
 	var font := UiStyle.title_font()
 	var tall := roundf(letter_px * 0.68)
 	for each: Dictionary in letters:
-		var wide := font.get_string_size(each["letter"], HORIZONTAL_ALIGNMENT_LEFT, -1, letter_px).x
+		var wide := font.get_char_size(each["letter"].unicode_at(0), letter_px).x
 		out.append(Rect2(each["at"] - Vector2(wide / 2.0, tall), Vector2(wide, tall)))
 	return out
 
@@ -97,14 +99,15 @@ func _letter(names: Array[Rect2]) -> void:
 		letter_px = size
 		for y in range(roundi(land.position.y) + size * 2, roundi(foot), 5):
 			for inset: float in [0.05, 0.08, 0.11, 0.14]:
+				var wide := minf(land.size.x * (1.0 - 2.0 * inset), said.length() * APART)
 				for shift: float in [0.0, -14.0, 14.0, -28.0, 28.0]:
 					letters.clear()
 					for i in said.length():
-						letters.append({"letter": said[i], "at": Vector2(land.position.x + shift + land.size.x * lerpf(inset, 1.0 - inset, (i + 0.5) / said.length()), y).round()})
+						letters.append({"letter": said[i], "at": Vector2(land.get_center().x + shift + wide * ((i + 0.5) / said.length() - 0.5), y).round()})
 					var cost := absf(y - size * 0.34 - land.get_center().y) + inset * 100.0 + absf(shift) + (LETTERS[0] - size) * 20.0
 					for box in boxes():
 						var under := box.grow(2.0)
-						cost += 4000.0 if marks.any(under.intersects) else 1000.0 if names.any(under.intersects) else 200.0 if aside.any(under.intersects) else 0.0
+						cost += 4000.0 if marks.any(under.intersects) else 1000.0 if names.any(under.intersects) else 400.0 if aside.any(under.intersects) else 0.0
 						if cost >= best:
 							break
 					if cost < best:
@@ -159,7 +162,7 @@ func draw() -> void:
 	stamp(painting, "scroll", 0, Rect2(ribbon, Vector2(end, part[2])))
 	stamp(painting, "scroll", 2, Rect2(ribbon + Vector2(cartouche.size.x - end, 0), Vector2(end, part[2])))
 	var room := font.get_string_size(called, HORIZONTAL_ALIGNMENT_LEFT, -1, RIBBON_TEXT).x
-	painting.draw_string(font, (ribbon + Vector2((cartouche.size.x - room) / 2.0, 21)).round(), called, HORIZONTAL_ALIGNMENT_LEFT, -1, RIBBON_TEXT, UiStyle.INK)
+	painting.draw_string(font, (ribbon + Vector2((cartouche.size.x - room) / 2.0, 21)).round(), called, HORIZONTAL_ALIGNMENT_LEFT, -1, RIBBON_TEXT, painting.names.ways_ink)
 	stamp(painting, "flag", colours()[0], Rect2(top, Vector2(flag[1], flag[2])))
 	var arms: Array = MapGround.STAMPS["arms"]
 	stamp(painting, "arms", colours()[1], Rect2(top + ARMS_AT, Vector2(arms[1], arms[2])))
@@ -167,8 +170,8 @@ func draw() -> void:
 
 static func stamp(on: CanvasItem, kind: String, which: int, at: Rect2) -> void:
 	var shape: Array = MapGround.STAMPS[kind]
-	# By the light the sheet is seen by: the lookout's is the moon's.
-	var light: Color = (on as MapPainting).night if on is MapPainting else Color.WHITE
+	# By the light the sheet is seen by, a little more of it: the lookout's is the moon's.
+	var light: Color = (on as MapPainting).night.lightened(0.35) if on is MapPainting else Color.WHITE
 	on.draw_texture_rect_region(MapGround.SHEET, at, Rect2(which * (float(shape[1]) + 1.0), shape[0], shape[1], shape[2]), light)
 
 
