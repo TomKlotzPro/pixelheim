@@ -290,7 +290,7 @@
         {
           "name": "Marl",
           "sprite": "recruit_spear",
-          "x": 39,
+          "x": 40,
           "y": 27,
           "wander": true,
           "lines": ["One of them comes by on Sundays to ask if we still get paid.", "I say yes. He sits down for a while."],
