@@ -1,0 +1,5 @@
+{
+  "body": ["", "leather_armor", "iron_armor", "mage_robe", "traveler_cloak", "shadow_cloak", "scaled_mail", "runic_armor", "city_plate", "oilskin_coat", "blackiron_plate", "warden_hauberk", "frostweave_robe", "knights_mail", "ranger_jerkin", "silkweave_robe", "resignation_mail", "nobodys_cloak", "royal_mantle", "royal_gown"],
+  "head": ["", "leather_cap", "iron_helm", "wyrm_visor", "greymaw_hood", "oilskin_hood", "blackiron_helm", "warden_helm", "frost_hood", "brakemans_cap", "rolfs_nightcap", "airy_hat", "village_crown"],
+  "wood": ["c69062", "a16b4c", "a16b4c", "7b4a42", "55303e"]
+}

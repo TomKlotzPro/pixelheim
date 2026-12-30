@@ -1,3 +1,4 @@
 # The gear at home, its harness flags: `flag | takes | does`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
 --spare | <ids> | gear in the hero's pack that nobody wears
+--hung | <ids/ids> | an outfit on each of the hero's armour stands, the first first: iron_helm,iron_armor/mage_robe

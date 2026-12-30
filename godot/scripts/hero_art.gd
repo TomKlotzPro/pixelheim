@@ -125,6 +125,41 @@ static func on_end(worn: Dictionary) -> Texture2D:
 	return ImageTexture.create_from_image(_dyed(weapon[0], weapon[1], alone.get_region(alone.get_used_rect())))
 
 
+## The middle of the weapon beside an armour stand, in the figure's cell, the
+## row it stands on, and how far a hat rises over the bare wood.
+const BESIDE := 8
+const STANDS_AT := 41
+const HAT := 8
+
+
+## An outfit (slot -> item id) as it hangs on an armour stand: a cell of the
+## rig from the front, on wood in place of them, with no face, no bag and no
+## scarf (tools/hand/stands.py), its weapon on end beside it.
+static func on_stand(worn: Dictionary) -> Texture2D:
+	var name := "stand %s" % [worn]
+	if _sheets.has(name):
+		return _sheets[name]
+	var said := FigureArt.table("hero/stands.json")
+	var dyes := _gear_dyes(worn)
+	for part: Array in [["hands", SKIN], ["feet", BOOT]]:
+		for i in (part[1] as Array).size() if not worn.has(part[0]) else 0:
+			dyes[Color(part[1][i]).to_rgba32() >> 8] = Color(said["wood"][i]).to_rgba32() >> 8
+	var cell := Rect2i(0, 0, CELL, CELL)
+	var out := Image.create(CELL, CELL, false, Image.FORMAT_RGBA8)
+	var weapon := on_end(worn)
+	if weapon != null:
+		var alone := weapon.get_image()
+		out.blend_rect(alone, Rect2i(Vector2i.ZERO, alone.get_size()), Vector2i(BESIDE - alone.get_width() / 2, STANDS_AT - alone.get_height()))
+	for row: String in ["body", "head"]:
+		var at := Vector2i(maxi(0, (said[row] as Array).find(worn.get(row, ""))), 0 if row == "body" else 1)
+		out.blend_rect(Figures.dyed(_image("stands").get_region(Rect2i(at * CELL, cell.size)), CELL, dyes), cell, Vector2i.ZERO)
+	var shield: Array = layers(worn).get("shield", [])
+	if not shield.is_empty():
+		out.blend_rect(_dyed(shield[0], shield[1], _image(shield[0]).get_region(cell)), cell, Vector2i.ZERO)
+	_sheets[name] = ImageTexture.create_from_image(out)
+	return _sheets[name]
+
+
 static func _dress(worn: Dictionary) -> Image:
 	var pieces := {}
 	var wanted := layers(worn)

@@ -512,6 +512,44 @@
           "buff": {}
         }
       ]
+    },
+    {
+      "id": "stands",
+      "name": "The armour stands",
+      "steps": [
+        {
+          "name": "Armour Stand",
+          "cost": 350,
+          "tier": 1,
+          "changes": "A wooden figure just your height, for an outfit to hang on.",
+          "gives": "A whole outfit kept ready at home, weighing nothing, and changed into in one go.",
+          "buff": {}
+        },
+        {
+          "name": "Pair of Stands",
+          "cost": 900,
+          "tier": 2,
+          "changes": "A second figure. Neither of them says much.",
+          "gives": "Two outfits kept ready at home: one for the fire, say, and one for the road.",
+          "buff": {}
+        },
+        {
+          "name": "Three Stands",
+          "cost": 2000,
+          "tier": 3,
+          "changes": "A third figure. They're starting to look like company.",
+          "gives": "Three outfits kept ready at home.",
+          "buff": {}
+        },
+        {
+          "name": "Guard of Honour",
+          "cost": 4500,
+          "tier": 4,
+          "changes": "Eight figures in the armoury, in two rows, like a guard of honour that never blinks.",
+          "gives": "Eight outfits kept ready at home.",
+          "buff": {}
+        }
+      ]
     }
   ],
   "houseDoor": {"mapId": "town", "x": 15, "y": 25},

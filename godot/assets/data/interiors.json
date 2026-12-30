@@ -457,6 +457,7 @@
       ["crate", 12, 9]
     ],
     "improved": {
+      "stands:1": [["outfit_stand", 7, 9, -6]],
       "bed:1": [["bed_plain", 2, 2]],
       "hearth:1": [["cauldron_2", 11, 2, 5, 2]],
       "study:1": [["shelf_books", 4, 2]],
@@ -525,6 +526,8 @@
       ["plant_1", 2, 9]
     ],
     "improved": {
+      "stands:1": [["outfit_stand", 7, 9, -5]],
+      "stands:2": [["outfit_stand", 7, 9, -5], ["outfit_stand", 10, 9, -4]],
       "bed:1": [["bed_plain", 2, 2]],
       "bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2]],
       "hearth:1": [["cauldron_2", 6, 2, -2, 2]],
@@ -598,6 +601,9 @@
       ["milk_churn", 3, 9]
     ],
     "improved": {
+      "stands:1": [["outfit_stand", 7, 9, -5]],
+      "stands:2": [["outfit_stand", 7, 9, -5], ["outfit_stand", 10, 9, -4]],
+      "stands:3": [["outfit_stand", 7, 9, -5], ["outfit_stand", 10, 9, -4], ["outfit_stand", 16, 9, 4]],
       "bed:1": [["bed_plain", 2, 2]],
       "bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2]],
       "bed:3": [["bed_canopy", 2, 2], ["nightstand", 3, 2], ["shelf_narrow_2", 4, 2]],
@@ -840,25 +846,55 @@
       "things": [["bush_2", 30.2, 5.0], ["bush_1", 30.0, 10.4], ["bush_3", -0.2, 11.6], ["flowerbed_red", 11.0, 14.4], ["flowerbed_yellow", 22.0, 14.4]]
     },
     "pieces": [
-      ["window_stone", 5, 0],
-      ["wall_lamp", 9, 0, 8],
-      ["tool_wall", 13, 0, -4],
-      ["window_stone", 22, 0],
-      ["wall_lamp", 25, 0],
-      ["shelf_jars", 13, 2],
-      ["shelf_narrow_1", 15, 2],
-      ["bench", 3, 2],
-      ["dummy", 24, 5],
-      ["grindstone", 18, 2],
-      ["crate", 26, 2],
-      ["crate", 26, 3],
-      ["rug_long", 12, 5],
-      ["plant_1", 2, 11],
-      ["bucket", 17, 2],
-      ["post_lamp", 10, 7],
-      ["post_lamp_2", 18, 7]
+      ["wall_lamp", 4, 0, -4],
+      ["counter_bench", 5, 2],
+      ["window_stone", 9, 0],
+      ["pegs_3", 10, 0, 8],
+      ["pegs_3", 13, 0, 8],
+      ["pegs_3", 16, 0, 8],
+      ["window_stone", 20, 0],
+      ["wall_lamp", 21, 0, 4],
+      ["whet_table", 9, 2, 8],
+      ["grindstone", 12, 2],
+      ["bench", 23, 2],
+      ["boots", 25, 2],
+      ["crate", 26, 11],
+      ["crate", 27, 11],
+      ["runner", 4, 6],
+      ["dummy", 26, 6],
+      ["candelabra", 26, 3],
+      ["candelabra", 26, 9],
+      ["candelabra", 10, 5],
+      ["candelabra", 18, 5],
+      ["candelabra", 10, 10],
+      ["candelabra", 18, 10],
+      ["bucket", 2, 11],
+      ["outfit_place", 8, 5],
+      ["outfit_place", 12, 5],
+      ["outfit_place", 16, 5],
+      ["outfit_place", 20, 5],
+      ["outfit_place", 8, 10],
+      ["outfit_place", 12, 10],
+      ["outfit_place", 16, 10],
+      ["outfit_place", 20, 10]
     ],
-    "improved": {"rack:1": [["pegs_3", 18, 0]], "rack:2": [["pegs_3", 18, 0], ["armour_stand", 7, 2], ["armour_stand_2", 20, 2]]}
+    "improved": {
+      "stands:1": [["outfit_stand", 8, 5]],
+      "stands:2": [["outfit_stand", 8, 5], ["outfit_stand", 12, 5]],
+      "stands:3": [["outfit_stand", 8, 5], ["outfit_stand", 12, 5], ["outfit_stand", 16, 5]],
+      "stands:4": [
+        ["outfit_stand", 8, 5],
+        ["outfit_stand", 12, 5],
+        ["outfit_stand", 16, 5],
+        ["outfit_stand", 20, 5],
+        ["outfit_stand", 8, 10],
+        ["outfit_stand", 12, 10],
+        ["outfit_stand", 16, 10],
+        ["outfit_stand", 20, 10]
+      ],
+      "rack:1": [["weapon_wall", 10, 0, 8]],
+      "rack:2": [["weapon_wall", 10, 0, 8], ["shields", 13, 0, 8], ["arms_wall", 16, 0, 8]]
+    }
   },
   "castle_garden": {
     "shell": "garden",

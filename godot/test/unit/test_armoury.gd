@@ -127,3 +127,182 @@ func test_the_barrels_page_moves_gear_a_piece_at_a_time_or_all_at_once() -> void
 	barrel._act()
 	assert_eq(GameState.household.stored_gear().size(), 1)
 	assert_eq(GameState.household.spare_gear().size(), 1)
+
+
+## A piece on the hero.
+func _worn(id: String) -> Dictionary:
+	var piece := _piece(id)
+	state.upkeep.equip(piece["uid"])
+	return piece
+
+
+## The hero in their shirt, with nothing spare.
+func _undressed() -> void:
+	state.pack.gear.clear()
+	state.pack.equipped.clear()
+	state.pack_changed()
+
+
+## What the hero wears, slot by slot, by its name.
+func _wears() -> Dictionary:
+	var out := {}
+	for slot: String in state.pack.equipped:
+		var piece: Dictionary = state.pack.gear_by_uid(String(state.pack.equipped[slot]))
+		if not piece.is_empty():
+			out[slot] = piece["itemId"]
+	return out
+
+
+## An outfit on a stand is out of the pack, off the scales and off the hero's
+## numbers, whole, through a save; the jewels stay on.
+func test_an_outfit_on_a_stand_weighs_nothing_and_gives_nothing() -> void:
+	_undressed()
+	_worn("band_of_grit")
+	var numbers := func() -> Array: return [state.pack.carried_weight(), HeroRules.attack(state.hero, state.pack), HeroRules.total_armor(state.pack)]
+	var bare: Array = numbers.call()
+	var axe := _storied()
+	state.pack.gear.append(axe)
+	state.upkeep.equip(axe["uid"])
+	for id: String in ["iron_helm", "iron_armor", "steel_shield"]:
+		_worn(id)
+	var all := _all()
+	var outfit := _wears()
+	assert_true(state.household.hang_outfit(0))
+	assert_eq(_wears(), {"ring1": "band_of_grit"}, "the jewel alone")
+	assert_eq(numbers.call(), bare)
+	_reread()
+	assert_eq(_all(), all, "none lost, none doubled")
+	assert_eq_deep(state.household.on_stand(0)["weapon"], axe)
+	assert_true(state.household.swap_outfit(0))
+	assert_eq(_wears(), outfit, "back on, in one press")
+	assert_eq(state.household.on_stand(0), {}, "and the stand is bare: nothing was worn")
+	assert_eq(_all(), all)
+
+
+## A set for the fire and a set for the road: one press and they have changed
+## places, a set's bonus with the set, and once more they are as they were.
+func test_two_outfits_change_places_with_their_bonuses() -> void:
+	var road: Array = Catalog.armour_set("blackiron")["pieces"]
+	var fire: Array = Catalog.armour_set("oilskin")["pieces"]
+	for id: String in road:
+		_worn(id)
+	assert_true(state.household.hang_outfit(1), "any of them, the second first")
+	assert_eq(state.household.on_stand(0), {})
+	assert_eq(state.pack.set_counts(), {})
+	for id: String in fire:
+		_worn(id)
+	var all := _all()
+	var numbers := [HeroRules.total_armor(state.pack), state.pack.granted_stat("dexterity")]
+	var after: InventoryState = state.household.changed(1)
+	assert_true(state.household.swap_outfit(1))
+	assert_eq(state.pack.set_counts(), {"blackiron": 5})
+	assert_eq(after.set_counts(), {"blackiron": 5}, "as its page said")
+	assert_eq(after.equipped, state.pack.equipped)
+	assert_eq(state.household.on_stand(1).values().map(func(piece: Dictionary) -> String: return Catalog.item(piece["itemId"])["set"]), ["oilskin", "oilskin", "oilskin", "oilskin", "oilskin"])
+	_reread()
+	assert_true(state.household.swap_outfit(1))
+	assert_eq(state.pack.set_counts(), {"oilskin": 5})
+	assert_eq([HeroRules.total_armor(state.pack), state.pack.granted_stat("dexterity")], numbers)
+	assert_eq(_all(), all)
+	assert_true(state.household.take_down(1))
+	assert_eq(state.household.on_stand(1), {})
+	assert_eq(state.pack.set_counts(), {"oilskin": 5}, "in the pack, not worn")
+	assert_eq(_all(), all)
+
+
+## What a quest gave never hangs: it stays on, or goes into the pack when the
+## outfit coming down has a piece for its place.
+func test_a_quests_piece_never_hangs() -> void:
+	_undressed()
+	_worn("village_crown")
+	assert_false(state.household.hang_outfit(0), "nothing else on: nothing to hang")
+	_worn("iron_armor")
+	assert_true(state.household.hang_outfit(0))
+	assert_eq(_wears(), {"head": "village_crown"})
+	assert_true(state.household.swap_outfit(0))
+	assert_eq(_wears(), {"head": "village_crown", "body": "iron_armor"})
+	_worn("iron_helm")
+	assert_true(state.household.hang_outfit(0))
+	state.upkeep.equip(state.pack.gear.filter(func(piece: Dictionary) -> bool: return piece["itemId"] == "village_crown")[0]["uid"])
+	assert_true(state.household.swap_outfit(0))
+	assert_eq(_wears()["head"], "iron_helm")
+	assert_true(state.pack.gear.any(func(piece: Dictionary) -> bool: return piece["itemId"] == "village_crown"), "the crown is in the pack")
+	assert_false(state.household.stands().any(func(hung: Dictionary) -> bool: return hung.has("head") and hung["head"]["itemId"] == "village_crown"))
+
+
+func test_a_stand_refuses_what_it_cannot_do() -> void:
+	_undressed()
+	assert_false(state.household.hang_outfit(0), "nothing worn")
+	assert_false(state.household.swap_outfit(0), "nothing hung")
+	assert_false(state.household.take_down(0), "nothing hung")
+	_worn("iron_helm")
+	assert_true(state.household.hang_outfit(0))
+	_worn("leather_cap")
+	assert_false(state.household.hang_outfit(0), "one outfit a stand")
+	state.settlement.house["owned"] = false
+	assert_false(state.household.swap_outfit(0), "no house, no stand")
+	assert_false(state.household.take_down(0))
+
+
+## Its page: on a bare stand what one wears goes up, on a dressed one it comes
+## down, on the hero or in the pack.
+func test_the_stands_page_has_a_line_for_each_thing_it_can_do() -> void:
+	GameState.new_game("Tester", "warrior")
+	GameState.settlement.house = {"owned": true, "storage": {}}
+	for id: String in ["iron_helm", "iron_armor"]:
+		var piece := InventoryState.create_gear(id)
+		GameState.pack.gear.append(piece)
+		GameState.upkeep.equip(piece["uid"])
+	var page: HomeScreen = HomeScreen.new()
+	page.mode = "stand"
+	autofree(page)
+	add_child(page)
+	var labels := func() -> Array: return page.rows.map(func(row: Dictionary) -> String: return row["label"])
+	assert_eq(labels.call(), ["Hang mine here"])
+	page._select(0)
+	page._act()
+	assert_eq(labels.call(), ["Wear it", "Take it down"])
+	assert_string_contains(page.info.text, "Iron Helm")
+	page._select(0)
+	page._act()
+	assert_eq(_worn_in_game("body"), "iron_armor")
+	assert_eq(labels.call(), ["Hang mine here"], "nothing was worn, so it is bare again")
+	page._select(0)
+	page._act()
+	page._select(1)
+	page._act()
+	assert_eq(_worn_in_game("body"), "")
+	assert_true(GameState.pack.gear.any(func(piece: Dictionary) -> bool: return piece["itemId"] == "iron_armor"))
+
+
+func _worn_in_game(slot: String) -> String:
+	return String(GameState.pack.gear_by_uid(String(GameState.pack.equipped.get(slot, ""))).get("itemId", ""))
+
+
+## Every outfit and hat the hero may wear has its drawing on the wood: a new
+## one in hero.py wants tools/hand/stands.py run after it.
+func test_every_outfit_is_drawn_on_the_wood() -> void:
+	var hero := FigureArt.table("hero/hero.json")
+	var said := FigureArt.table("hero/stands.json")
+	for kind: String in ["body", "head"]:
+		for name: String in hero["bodies" if kind == "body" else "heads"]:
+			var id := name.trim_prefix(kind + "_")
+			if not id.begins_with("plain") and id not in ["night", "bare"]:
+				assert_has(said[kind], id, "%s: run tools/hand/stands.py" % name)
+	for id: String in ["iron_armor", "mage_robe", "leather_armor"]:
+		assert_ne(HeroArt.on_stand({"body": id}), HeroArt.on_stand({"body": "scaled_mail"}), "%s is not the next one's" % id)
+
+
+## The castle's armoury has its eight places, the bare ones where no stand was
+## bought, and the stands in the order they are filled whatever the step.
+func test_the_armoury_keeps_a_place_for_each_stand() -> void:
+	var grid := MapData.load_by_id("castle_armoury").grid
+	var feet := func(step: int, name: String) -> Array:
+		var plan := RoomArt.plan("castle_armoury", grid, {"stands": step} if step > 0 else {})
+		return plan["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == name).map(func(piece: Dictionary) -> Vector2: return piece["foot"])
+	var all: Array = feet.call(4, ArmourStands.PIECE)
+	assert_eq(all.size(), 8)
+	for step in 5:
+		var stands: Array = feet.call(step, ArmourStands.PIECE)
+		assert_eq(stands, all.slice(0, stands.size()), "step %d: the first ones" % step)
+		assert_eq(stands.size() + feet.call(step, "outfit_place").size(), 8, "step %d: a place each" % step)
