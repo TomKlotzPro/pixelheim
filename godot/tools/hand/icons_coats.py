@@ -638,6 +638,22 @@ eddccbb2122bbbb1100dccbbbb
 ...bccccccccbbbbbbbbbaa...
 ''', 'blue', 'gilt', W=('plaster', 5), V=('plaster', 2))
 
+worn('starweave_robe', '''
+....d0000c....
+..333d00c221..
+.33332dc22211.
+33332233222111
+33e3x2332w2211
+3333xdedcw2211
+3332x2332w2e11
+3322x23e2w2211
+3e32x3332w2211
+3332x3333w2111
+3322x4433we211
+3322x4443w2111
+dddddeddcccccc
+''', 'midnight', 'gilt', 'lilac')
+
 worn('frostweave_robe', '''
 ...fff00eed...
 ..ffff00eeed..
@@ -913,4 +929,31 @@ def royal(gown):
     return draw
 
 
-LARGE.update(royal_mantle=royal(False), royal_gown=royal(True))
+def starweave_robe(c):
+    """It pales towards the foot, as the sky does; what glints is thread."""
+    area = lambda *pts: poly(c.h, c.w, pts)
+    x, y = np.arange(c.w), np.arange(c.h)[:, None]
+    c.fill(area((9, 3), (18, 3), (18, 10), (9, 10)), 'midnight', 0)
+    gown = area((10, 8), (17, 8), (17, 13), (20, 26), (7, 26), (10, 13))
+    wave = np.array([0, 0, 1, 1, 1, 0, 0])[x % 7]
+    c.fill(gown, 'midnight', 2 + (y + wave > 17) + (y + wave > 21) - (x > 15))
+    c.rect(10, 13, 17, 14, C('gilt', 3)); c.rect(10, 14, 17, 14, C('gilt', 2)); c.rect(16, 13, 17, 14, C('gilt', 1))
+    for pts, side in (((8, 2), (12, 9), (8, 26), (1, 26), (2, 9), (4, 4)), 1), (((19, 2), (15, 9), (19, 26), (26, 26), (25, 9), (23, 4)), -1):
+        m = area(*pts)
+        lining = m & ~move(m, -side, 0) & (y > 9)
+        c.fill(m, 'midnight', (2 if side > 0 else 1) + (m & ~move(m, 1, 0)))
+        for x0, x1, tone in ((5, 3, 1), (7, 5, 3)) if side > 0 else ((22, 24, 0), (20, 21, 2)):
+            c.line(x0, 9, x1, 24, C('midnight', tone))
+        c.fill(lining | move(lining, -side, 0) & m, 'lilac', 3 if side > 0 else 2)
+    foot = c.a & ~move(c.a, 0, -2)
+    c.fill(foot, 'gilt', np.where(x < 11, 4, np.where(x < 19, 3, 2)) - (foot & ~move(c.a, 0, -1)))
+    c.map(8, 2, ['ee........dc', '.ee......dc.', '..ee....dc..', '...ee..dc...', '....eddc....', '.....dc.....'], {'e': C('gilt', 4), 'd': C('gilt', 3), 'c': C('gilt', 1)})
+    star = {'y': C('gilt', 4), 'G': C('gilt', 3)}
+    c.map(2, 11, ['..y..', '..G..', 'yGyGy', '..G..', '..y..'], star)
+    c.map(21, 16, ['.y.', 'yGy', '.y.'], star)
+    c.map(12, 18, ['.y.', 'yGy', '.y.'], star)
+    for a, b in ((5, 7), (3, 19), (6, 22), (22, 8), (24, 12), (23, 22), (15, 16), (11, 16), (16, 22)):
+        c.dot(a, b, star['y'])
+
+
+LARGE.update(royal_mantle=royal(False), royal_gown=royal(True), starweave_robe=starweave_robe)

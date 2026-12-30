@@ -194,6 +194,21 @@ SMALL = {
         ..554lkkkkL332
         ..454lkkkLl32.
         ..4.4llkll3.3.'''),
+    # cut from the night: nothing holds its tip up, and a star has gone with it
+    'starweave_hat': small(K('midnight', **BRASS), '''
+        ....54433.....
+        ..5444333322..
+        .544.4433332..
+        .43..5443332..
+        .y...5444332..
+        .....5444332..
+        .....54443332.
+        ....544y43332.
+        ....GyyGGGgnn.
+        ..54444333332.
+        55444433333322
+        44433333333222
+        .111111111111.'''),
     # Rolf's: knitted, long, and it falls where it likes
     # the village's: a hoop off the inn's old pot; Sela's spoon, Vex's glass, a seal, Bram's button, Wren's bell
     'village_crown': small(K('gilt', s=C('iron', 5), S=C('iron', 3), v=C('leaf', 5), V=C('leaf', 3), R=C('red', 3), r=C('red', 2), x=C('red', 1), b=C('blue', 3), B=C('blue', 1), c=C('copper', 4), C=C('copper', 2)), '''
@@ -378,6 +393,21 @@ for name, make in {
         .FFFGFFGGHJ
         FFFFFFGGGHJ
         .F.FF.GG.H.''', laid=(3, -1)),
+    # the night to the elbow, and a star to point with
+    'starweave_gloves': gloves(K('midnight', **BRASS), '''
+        .......54..
+        ....55.54.4
+        ....54.43.3
+        4...5414313
+        44..5444333
+        443.44y4333
+        .4444yGy332
+        ..4444y3332
+        ...4443332.
+        ....yGGgn..
+        ...5443332.
+        ..544433322
+        ..yyGGGggnn'''),
 }.items():
     SMALL[name] = make
 
@@ -736,6 +766,26 @@ def frost_hood(c):
         i..'''), dict(i=C('ice', 3), I=C('ice', 5)))
 
 
+def starweave_hat(c):
+    """Soft all the way up: it bent under a star."""
+    tip = spans(c, 1, (9, 16), (7, 18), (5, 19), (4, 20), (3, 10, 12, 21), (3, 8, 12, 21), (2, 6, 12, 21), (2, 6, 11, 22), (2, 5, 11, 22), (3, 5, 11, 22), (10, 22), (10, 23), (10, 23), (9, 23), (9, 23), (9, 24), (8, 24), (8, 24))
+    ball(c, tip, 'midnight', (9, 4), (17, 22), (.35, .72), 4)
+    edges(c, tip)
+    for a, b in (((13, 6), (16, 11)), ((12, 12), (12, 16)), ((19, 8), (20, 15))):  # its folds
+        c.line(*a, *b, C('midnight', 2 if a[0] < 18 else 1))
+    band = spans(c, 16, (8, 24), (8, 24))
+    c.fill(band, 'gilt', 3)
+    c.map(8, 16, ['yyyyyGGGGGGGGGgnn', 'GGGGGGgggggggnnnn'], BRASS)
+    brim = spans(c, 18, (5, 25), (2, 26), (1, 26), (1, 26), (2, 25))
+    ball(c, brim, 'midnight', (6, 18), (22, 7), (.35, .8), 4)
+    edges(c, brim)
+    c.fill(spans(c, 22, (3, 24), (7, 20)), 'midnight', 0)
+    c.map(1, 10, ['..y..', '.yGy.', '..y..'], BRASS)
+    c.map(14, 11, ['..y..', '..G..', 'yGyGy', '..G..', '..y..'], BRASS)
+    for x, y in ((17, 5), (11, 3), (20, 9)):
+        c.dot(x, y, C('gilt', 4 if y != 9 else 3))
+
+
 def rolfs_nightcap(c):
     """Knitted; darned where the first blow fell."""
     tail = spans(c, 3, (7, 14), (5, 13), (4, 12), (3, 11), (2, 10), (2, 9), (1, 8), (1, 8), (1, 7), (1, 7), (1, 7), (1, 6), (2, 6), (2, 6), (3, 6))
@@ -942,7 +992,7 @@ def pair(key, hand, cuff, *over, dx=6, dy=-1, palm=None):
     return draw
 
 
-LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
+LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
 LARGE.update({
     # a band of diamonds, and a thread somebody meant to tuck in
     'wool_gloves': pair(K('gloom', w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2), V=C('lilac', 1)), MITTEN, '''
@@ -1043,6 +1093,26 @@ LARGE.update({
         54444433333322
         11111111111111
         .4444333333222'''), palm=K('boulder')),
+    # soft to the fingertips, a star on the back
+    'starweave_gloves': pair(K('midnight', **BRASS), HAND, '''
+        .....yyGGGgn....
+        ....4433322211..
+        ...443333222211.
+        ..44333332222111
+        ..43333322222111
+        .444333332222111
+        .yyyyyGGGGGGgggn
+        .GGGGGgggggggnnn''', (9, 6, '''
+        ...y...
+        ...G...
+        ..yGy..
+        yGGyGGy
+        ..yGy..
+        ...G...
+        ...y...'''), (4, 21, '''
+        ....y....
+        .........
+        ........G''')),
     # the hand open to shape a spell
     'frost_mitts': pair(K('ice', F=C('frostfur', 5), G=C('frostfur', 4), H=C('frostfur', 3), J=C('frostfur', 2)), MITTEN_CUT, '''
         ...222222111....

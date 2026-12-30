@@ -148,6 +148,22 @@
    76,
    6
   ],
+  "head/Mage-Star": [
+   75,
+   5
+  ],
+  "head/Mage-Star_braid": [
+   75,
+   5
+  ],
+  "head/Mage-Star_curls": [
+   75,
+   5
+  ],
+  "head/Mage-Star_bun": [
+   75,
+   5
+  ],
   "head/Archer-Brakeman": [
    93,
    9
@@ -469,6 +485,22 @@
    39
   ],
   "body/Mage-Midnight_arm": [
+   75,
+   49
+  ],
+  "body/Mage-Star_wind": [
+   54,
+   30
+  ],
+  "body/Mage-Star_back": [
+   69,
+   65
+  ],
+  "body/Mage-Star": [
+   85,
+   39
+  ],
+  "body/Mage-Star_arm": [
    75,
    49
   ],

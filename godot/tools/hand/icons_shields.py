@@ -194,6 +194,7 @@ GGKGGgKGGGKGG
 .3..43..2..
 ....42.....
 ....3......''', ice='.12345', snow='.....w'),
+    'starweave_orb': lambda c: orrery(c, 7.5, 7.5, 5.4, [(6, 5), (9, 9), (5, 9), (10, 5)], 6.2, 2),
     'grave_ward': by_hand('''
 .....4444.....
 ....4kkkk3....
@@ -662,6 +663,28 @@ k..dt.r..
     shot.c[~inside(m, 1)] = -1
     c.put(shot, 0, 0)
     c.map(9, 1, ['.555', '555.'], key(ice='.....5'))
+
+
+def orrery(c, cx, cy, r, stars, wide, high):
+    """A ball of night in a ring of gold, that leans as such rings do."""
+    y, x = np.mgrid[0:c.h, 0:c.w]
+    d = np.hypot(x - cx, y - cy)
+    m = d <= r
+    c.fill(m, 'midnight', 3 - lit(x, y, cx, cy, -r * .55, r * .35, r))
+    c.fill(m & (d > r - 1) & (x + y > cx + cy + r * .7), 'midnight', 3)  # what light comes round it
+    for a, b in stars:
+        c.dot(a, b, C('gilt', 4))
+    c.dot(int(cx - r * .55), int(cy - r * .6), C('snow', 5)); c.dot(int(cx - r * .55) + 1, int(cy - r * .6), C('midnight', 5))
+    u, v = (x - cx) * .94 - (y - cy) * .34, (x - cx) * .34 + (y - cy) * .94
+    q = np.hypot(u / wide, v / high)
+    ring = (np.abs(q - 1) < (.2 if c.w < 20 else .17)) & ~(m & (v < 0))
+    c.fill(ring, 'gilt', 3 + (x < cx - r * .4).astype(int) - (x > cx + r * .7))
+
+
+def starweave_orb(c):
+    """The ring is only to hold it by."""
+    orrery(c, 13.5, 13.5, 9.6, [(10, 12), (17, 16), (18, 8), (13, 19), (7, 15), (20, 13)], 11.6, 3.4)
+    c.map(12, 8, ['..y..', '..G..', 'yGyGy', '..G..', '..y..'], {'y': C('gilt', 4), 'G': C('gilt', 3)})
 
 
 MOSS = """

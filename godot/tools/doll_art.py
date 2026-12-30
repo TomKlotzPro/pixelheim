@@ -596,6 +596,25 @@ def head_airy(p, tones):
     folds(p, b, tones, (0, 1.6, (112, 27.8), (126, 26), (138, 26)), (3, 1.5, (91, 30), (106, 31.4), (122, 29.4)))
 
 
+def head_star(p, tones):
+    """Tall, soft, and nothing in it: it fell back over, and a star has gone with the tip."""
+    nape(p)
+    f = face(p)
+    ear(p)
+    locks(p)
+    shaded(p, {q for q in f if q[1] < 33})
+    crown = cel(p, fill([(100, 29), (102, 21), (99.6, 15.4), (93, 13.4), (86, 16), (81, 23), (76.6, 28, 1), (76, 19), (81, 11), (91, 7), (105, 7), (116, 11), (124, 19), (128, 26), (114, 30)]), tones, (1, -.8), 4)
+    folds(p, crown, tones, (3, 1.8, (104, 10), (110, 17), (111, 24)), (2, 2.6, (98, 9), (106, 14), (105, 25)), (3, 1.6, (92, 8), (87, 12), (81, 20)), (0, 1.8, (112, 11), (119, 17), (123, 23)), (0, 1.3, (98, 8), (89, 9), (82, 14)))
+    band = {q for q in crown if q[1] > 23 - (q[0] - 100) * .06 and q[0] > 96}
+    p.put(band, BRASS[1])
+    p.put({q for q in band if (q[0], q[1] - 1) not in band}, BRASS[0])
+    b = cel(p, fill([(83, 28), (96, 25.6), (112, 26.6), (129, 23.6), (146, 25), (140, 29.4), (127, 31), (112, 33.6), (95, 33)]), tones, turn=2)
+    folds(p, b, tones, (0, 1.6, (112, 28), (127, 26), (140, 26.4)), (3, 1.5, (90, 30), (105, 31.6), (122, 29.4)))
+    star(p, 117, 17, BRASS[0], 2)
+    star(p, 77, 28, BRASS[0])
+    p.put({(108, 12), (92, 11), (103, 20)}, BRASS[0], crown)
+
+
 def head_nightcap(p, tones):
     """Rolf's: knitted, long, and it falls where it likes."""
     nape(p)
@@ -1286,6 +1305,16 @@ def touch_stars(p):
     p.put(oval(126.6, 66, 3, 3) - oval(128, 65, 2.8, 2.8), BRASS[0])
 
 
+def touch_night(p):
+    """Paler towards the foot, as the sky is, and more in it than one first counts."""
+    for x, y in ((102, 112), (133, 130), (113, 96), (139, 84)):
+        star(p, x, y, BRASS[0], 2)
+    for x, y in ((98, 136), (110, 128), (129, 106), (104, 143), (136, 142), (131, 68)):
+        star(p, x, y, BRASS[1])
+    p.put({(106, 104), (114, 118), (96, 122), (127, 118), (132, 94), (115, 140), (142, 92), (128, 140)}, BRASS[0])
+    clasp(p, 126, 57)
+
+
 def touch_frost(p):
     for x, y in ((102, 114), (110, 134), (133, 132), (128, 106), (98, 136), (127, 68)):
         flake(p, x, y, ICE[1])
@@ -1673,6 +1702,7 @@ SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
+STARRY = ramp("7d8fd6 39488f 272f68 191b46")
 SAIL, DEER = ramp("98bcd8 5482aa 3a5c82 283c5c"), ramp("cf9a5c 96653e 694434 42292c")
 HEADS = {
     "Human-Worker-Red": (head_bare,),
@@ -1684,6 +1714,7 @@ HEADS = {
     "Warrior-Blackiron": (head_horned, BLACK, ramp("b2b6c4 7a7e92 545668 383a4c"), ramp("d08a5c 8a4e38 5c3230 3a2028"), False, ("ffe08a", "f09040")),
     "Guard-Warden": (head_guard, STEEL, TEAL, ramp("d8fff6 62c8c4 34888e 1f5a66")),
     "Mage-Frost": (head_fur, FROST, ICE),
+    "Mage-Star": (head_star, STARRY),
     "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
@@ -1704,6 +1735,7 @@ BODIES = {
     "Archer-Oilskin": (oilcoat, SAIL),
     "Archer-Ranger": (jerkin, ramp("bd9a68 86683f 5c4736 3a2d30"), GREEN, ramp("ece4c4 c4b896 968a7c 675e62"), EARTH, False, True, touch_ranger),
     "Mage-Midnight": (robe, NIGHT, BRASS, BRASS, touch_stars),
+    "Mage-Star": (robe, STARRY, BRASS, VIOLET, touch_night),
     "Mage-Frost": (robe, FROST, ICE, ICE, touch_frost, True),
     "Mage-Silk": (robe, SILK, ramp("ffffff e2e4ee b0b4ca 777c98"), ramp("a596cc 74649c 524674 362e52"), touch_silk),
     "Mage-Cyan": (jerkin, SLATE, ramp("90d4c4 46a096 2c6c70 1f4552"), ramp("86c4c4 3f8389 2b5a66 1f3a48"), EARTH, False, False, touch_nobody),
@@ -1747,7 +1779,7 @@ def bare(paint, *args):
 
 
 # The hats that let hair out; from under the others only a braid finds its way.
-HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Own-Crown"]
+HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Mage-Star", "Own-Crown"]
 
 
 def heads():

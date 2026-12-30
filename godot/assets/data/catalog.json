@@ -1420,6 +1420,69 @@
       "tint": [0.72, 0.92, 1.0],
       "shape": "orb"
     },
+    "starweave_hat": {
+      "name": "Starweave Hat",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 1,
+      "value": 300,
+      "description": "Tall, soft, and it leans the way you're thinking. Crafted, never sold.",
+      "armor": 4,
+      "slot": "head",
+      "set": "starweave",
+      "grants": {"intelligence": 1}
+    },
+    "starweave_robe": {
+      "name": "Starweave Robe",
+      "category": "apparel",
+      "sprite": "robe",
+      "weight": 4,
+      "value": 620,
+      "description": "Cut from a clear night. A few of the stars came with it. Crafted, never sold.",
+      "armor": 10,
+      "slot": "body",
+      "set": "starweave",
+      "grants": {"intelligence": 2}
+    },
+    "starweave_gloves": {
+      "name": "Starweave Gloves",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 1,
+      "value": 280,
+      "description": "For pointing at the right star. Nobody can check. Crafted, never sold.",
+      "armor": 3,
+      "slot": "hands",
+      "set": "starweave",
+      "grants": {"intelligence": 1},
+      "tint": [0.24, 0.32, 0.62]
+    },
+    "starweave_boots": {
+      "name": "Starweave Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 2,
+      "value": 280,
+      "description": "Even the toes look up. Mind the stairs. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "starweave",
+      "tint": [0.2, 0.27, 0.55]
+    },
+    "starweave_orb": {
+      "name": "Starweave Orb",
+      "category": "apparel",
+      "sprite": "orb",
+      "weight": 2,
+      "value": 480,
+      "description": "A small night in a gold ring. The ring is only to hold it by. Crafted, never sold.",
+      "armor": 6,
+      "slot": "offhand",
+      "set": "starweave",
+      "grants": {"intelligence": 1},
+      "tint": [0.36, 0.46, 0.86],
+      "shape": "orb"
+    },
     "rime_staff": {
       "name": "Rime Staff",
       "category": "weapons",
@@ -2488,6 +2551,12 @@
       "region": "frost",
       "pieces": ["frost_hood", "frostweave_robe", "frost_mitts", "frost_boots", "frost_ward"],
       "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "chill"}}
+    },
+    "starweave": {
+      "name": "Starweave",
+      "region": "town",
+      "pieces": ["starweave_hat", "starweave_robe", "starweave_gloves", "starweave_boots", "starweave_orb"],
+      "bonuses": {"3": {"grants": {"intelligence": 3}}, "5": {"grants": {"intelligence": 4}, "armor": 5, "quirk": "runed"}}
     }
   }
 }
