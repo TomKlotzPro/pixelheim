@@ -10,14 +10,17 @@ const HEART_WIDE := 0.34
 const RISES_S := 0.5
 const STANDS_S := 1.05
 const GOES_S := 0.5
-const LIGHT := Color("ffe2a0")
-const HALO := Color(1.0, 0.72, 0.3, 0.34)
+const LIGHT := Color("fff0c0")
+const HALO := Color(0.98, 0.62, 0.18, 0.5)
+const GLOW := Color(1.0, 0.7, 0.28, 0.5)
 
 ## Each mote: where it comes from, where it goes, and when it sets off.
 var _motes: Array[Array] = []
 var _age := 0.0
 var _comes := RISES_S
 var _stays := STANDS_S
+## The soft light they stand in, about them.
+var _glow := Vector2(13, 11)
 
 
 ## Over `on`'s back, its foot at `at`.
@@ -30,14 +33,16 @@ static func heart(on: Node2D, at: Vector2) -> void:
 	light._on(on, at)
 
 
-## In to the middle of `on` at `at`, from `round` px about it, over `seconds`.
-static func gather(on: Node2D, at: Vector2, round: float, seconds: float) -> void:
+## In to all of `on`, a body of `size` whose middle is `at`, from well about it,
+## over `seconds`.
+static func gather(on: Node2D, at: Vector2, size: Vector2, seconds: float) -> void:
 	var light := PetLight.new()
-	for i in 22:
-		var way := Vector2.from_angle(TAU * i / 22.0 + randf_range(-0.1, 0.1)) * Vector2(1.0, 0.7)
-		light._motes.append([way * round * randf_range(0.8, 1.5), way * 3.0, seconds * 0.5 * randf()])
+	for i in 26:
+		var way := Vector2.from_angle(TAU * i / 26.0)
+		light._motes.append([way * (size.x + 14.0) * randf_range(0.8, 1.4), way * size * 0.45 * randf_range(0.3, 1.0), seconds * 0.5 * randf()])
 	light._comes = seconds * 0.5
 	light._stays = seconds * 0.5
+	light._glow = size
 	light._on(on, at)
 
 
@@ -59,6 +64,8 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var still: bool = GameState.settings.reduce_motion
 	var goes := clampf((_age - _comes - _stays) / GOES_S, 0.0, 1.0)
+	var stands := clampf(_age / (_comes + 0.2), 0.0, 1.0) * (1.0 - goes)
+	draw_texture_rect(Lights.soft(), Rect2(-_glow, _glow * 2.0), false, Color(GLOW, GLOW.a * stands * stands))
 	for mote in _motes:
 		var here := clampf((_age - float(mote[2])) / _comes, 0.0, 1.0)
 		if here <= 0.0:

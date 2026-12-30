@@ -125,17 +125,14 @@ static func keep(on: World, placed := false) -> void:
 
 
 func _ready() -> void:
-	sprite = AnimatedSprite2D.new()
-	# Lit as the fighters are, and its own: it flashes when struck.
-	sprite.material = Juice.fighter_material()
 	add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
-	add_child(sprite)
 	wear(Pets.age(GameState.settlement, id))
 	hp = most()
 	GameState.rested.connect(_rested)
 
 
-## Drawn as it is at `at_age`, in the coat it was chosen in.
+## Drawn as it is at `at_age`, in the coat it was chosen in, a figure of its own
+## each time: what follows the old one's frames goes with it.
 func wear(at_age: int) -> void:
 	age = at_age
 	var mine := Pets.kept(GameState.settlement, id)
@@ -144,8 +141,17 @@ func wear(at_age: int) -> void:
 	fights = Pets.fights(id, age)
 	half = FigureArt.width(art) / 2.0
 	near = OFF + half * 0.9
+	if sprite != null:
+		sprite.queue_free()
+	sprite = AnimatedSprite2D.new()
+	# Lit as the fighters are, and its own: it flashes when struck.
+	sprite.material = Juice.fighter_material()
 	sprite.sprite_frames = Figures.frames(art)
 	sprite.position = Vector2(0, Figures.lift(art))
+	add_child(sprite)
+	# What shines of it in the dark: a cat's eyes.
+	if FigureArt.lit(art) != null:
+		EnemyDrawing.shine_on(sprite, FigureArt.lit(art))
 	gait = Gait.new(sprite, art)
 	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
 	if _shadow != null:
@@ -338,7 +344,7 @@ func play(anim: String) -> void:
 ## Whether the hero stands near enough to stroke it, no foe about: E does, with
 ## nothing else at hand (Interaction).
 func in_reach() -> bool:
-	return not down() and not grows() and not world.player.dead and not world.foes.in_fight(UP_AFTER) \
+	return not down() and not grows() and _held <= 0.0 and not world.player.dead and not world.foes.in_fight(UP_AFTER) \
 			and global_position.distance_to(world.player.global_position) <= near + HAND_OUT
 
 
@@ -391,22 +397,27 @@ func grow() -> void:
 	_growing = create_tween()
 	if not GameState.settings.reduce_motion:
 		var rest := sprite.position
-		var flash := Juice.shines(sprite)
-		PetLight.gather(self, Vector2(0, _top() / 2.0), near + 14.0, SHAKES_S + TURNS_S)
+		PetLight.gather(self, Vector2(0, _top() / 2.0), Vector2(half * 2.0, -_top()), SHAKES_S + TURNS_S)
 		for shake in 8:
 			_growing.tween_property(sprite, "position:x", rest.x + (1.5 if shake % 2 == 0 else -1.5), SHAKES_S / 9.0)
 		_growing.tween_property(sprite, "position:x", rest.x, SHAKES_S / 9.0)
-		_growing.parallel().tween_method(flash, 0.0, 1.0, TURNS_S)
+		_growing.parallel().tween_method(_whiten, 0.0, 1.0, TURNS_S)
 		_growing.tween_callback(_grown.bind(to))
-		_growing.tween_method(flash, 1.0, 0.0, LIGHT_GOES_S).set_ease(Tween.EASE_IN)
+		_growing.tween_method(_whiten, 1.0, 0.0, LIGHT_GOES_S).set_ease(Tween.EASE_IN)
 	else:
 		_growing.tween_callback(_grown.bind(to))
 	_growing.tween_callback(play.bind("joy"))
 	_growing.tween_interval(GLAD_S)
 
 
+## How white it stands, 0 to 1, whichever of its figures it wears.
+func _whiten(much: float) -> void:
+	Juice.shines(sprite).call(much)
+
+
 func _grown(to: int) -> void:
 	wear(to)
+	_whiten(0.0 if GameState.settings.reduce_motion else 1.0)
 	hp = most()
 	var middle := global_position + Vector2(0, _top() / 2.0)
 	world.fx.skill_flash(middle, GROWS_LIGHT, true, self, 0.2)
