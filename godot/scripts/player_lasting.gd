@@ -193,6 +193,9 @@ func rises() -> bool:
 	hero.health.hp = GameState.hero.hp
 	hero.health.spared(RISES_SAFE)
 	hero.world.fx.skill_flash(hero.global_position, UiStyle.GOLD, true)
+	for node: Dictionary in Skills.own(GameState.hero):
+		if node["id"] in GameState.hero.skill_nodes and node.get("passive", {}).has("risesOnce"):
+			hero.world.fx.skills.play(ItemIcons.skill_look(node["name"])["self"], hero)
 	hero.world.fx.float_text(Text.t("Not yet!"), hero.global_position + Player.OVER, UiStyle.GOLD, true, hero)
 	hero.world.camera_rig.shake(3.0, 0.25)
 	Sound.play("ward", false, 0.8)

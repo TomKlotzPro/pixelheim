@@ -3287,7 +3287,7 @@
         "branch": 2,
         "tier": 5,
         "name": "The Stopped Hour",
-        "description": "Time holds its breath: every foe in sight stands still.",
+        "description": "Time holds its breath: every foe in sight stands still. You don't.",
         "kind": "active",
         "skill": {
           "name": "The Stopped Hour",
@@ -3297,9 +3297,10 @@
           "multiplier": 2.2,
           "reach": "storm",
           "area": true,
-          "inflicts": {"kind": "stun", "chance": 1, "turns": 2, "power": 0},
+          "inflicts": {"kind": "stun", "chance": 1, "turns": 2, "power": 0, "still": true},
           "stat": "intelligence",
-          "unlockLevel": 1
+          "unlockLevel": 1,
+          "boon": {"seconds": 4, "passive": {"castHaste": 0.2, "moveSpeed": 0.2}}
         }
       }
     ],
@@ -5560,12 +5561,13 @@
         "description": "A second sun, for as long as it takes.",
         "mpCost": 14,
         "kind": "damage",
-        "multiplier": 3.0,
+        "multiplier": 1.6,
         "reach": "storm",
         "area": true,
         "inflicts": {"kind": "burn", "chance": 0.8, "turns": 3, "power": 8},
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "field": {"seconds": 3}
       },
       "tier": 3,
       "branch": "a",

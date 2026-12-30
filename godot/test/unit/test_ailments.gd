@@ -91,3 +91,17 @@ func test_the_hero_shrugs_off_a_stun_chained_onto_the_last() -> void:
 	assert_false(hero.inflict(stun, sure), "2.5 s on, the next is shrugged off")
 	hero.tick(0.5)
 	assert_true(hero.inflict(stun, sure), "3 s on, it holds again")
+
+
+## The Stopped Hour: its stun catches a foe in the middle of a step, a plain
+## one lets them stand down.
+func test_a_stopped_hour_holds_them_as_they_were() -> void:
+	var sure := func() -> float: return 0.0
+	var plain := Ailments.new()
+	plain.inflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0}, sure)
+	assert_true(plain.is_stunned() and not plain.is_still())
+	var caught := Ailments.new()
+	caught.inflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0, "still": true}, sure)
+	assert_true(caught.is_stunned() and caught.is_still())
+	caught.tick(1.0)
+	assert_false(caught.is_still(), "time goes on")

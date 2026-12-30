@@ -6,7 +6,7 @@ extends GutTest
 ## What reaches the foe, and goes round without an end while it does.
 const GOING := ["fly", "fall", "wave"]
 ## What plays once, where it is.
-const LANDING := ["hit", "land", "round", "self"]
+const LANDING := ["hit", "land", "round", "over", "self"]
 
 
 ## Every skill a hero can cast: each role's actives, every path's signature.
@@ -89,7 +89,7 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 		var ways := GOING.filter(func(part: String) -> bool: return look[part] != "")
 		assert_lt(ways.size(), 2, "%s reaches its foe one way" % skill["name"])
 		if skill["reach"] == "ranged":
-			assert_true(ways.size() == 1 or look["hit"] in THERE, "%s crosses to its foe or opens where they stand" % skill["name"])
+			assert_true(ways.size() == 1 or look["over"] != "" or look["hit"] in THERE, "%s crosses to its foe or opens where they stand" % skill["name"])
 		elif skill["reach"] in ["melee", "sweep"]:
 			assert_eq(ways, [], "%s is a blow up close" % skill["name"])
 
@@ -122,6 +122,7 @@ func test_a_blow_lands_when_its_picture_does() -> void:
 		["Fireball", [SkillFx.FLIGHT, SkillFx.FLIGHT]],
 		["Radiant Hammer", [strikes.call("light_hammer"), strikes.call("light_hammer")]],
 		["Holy Nova", [strikes.call("light_nova"), strikes.call("light_nova")]],
+		["Constellation", [strikes.call("constellation"), strikes.call("constellation")]],
 		["Rain of Arrows", [SkillFx.FALL + SkillFx.SHOWER / 2.0, SkillFx.FALL + SkillFx.SHOWER / 2.0]],
 		["Flame Wave", [22.0 / SkillFx.ROLL, 66.0 / SkillFx.ROLL]],
 	]:

@@ -89,14 +89,15 @@ static func _look() -> Dictionary:
 ## the hero to the foe), "fall" (what comes down on them from the sky, "many"
 ## of it, the others landing round them with their "land"), "wave" (what rolls
 ## out over the ground, and its end, "land"), "round" (what opens round the
-## hero as they cast), "hit" (what lands on the foe), "field" (what comes up on
+## hero as they cast), "over" (what stands once over the first foe, for all of
+## those round them), "hit" (what lands on the foe), "field" (what comes up on
 ## the ground of one that goes on striking there), "self" (what rises round
-## the hero for a heal, a ward or a boon), and for as long as what it leaves
+## the hero for a heal, a ward or a boon, or as a passive lifts them up again), and for as long as what it leaves
 ## runs (SkillStay) "stays" (what goes on round them) and "stands" (what is
 ## planted where it was cast) - and "light", the colour the ground is lit where they
 ## land (a hex code, or ""), "shake", how hard it shakes.
 static func skill_look(skill_name: String) -> Dictionary:
-	var look := {"fly": "", "fall": "", "many": 1, "land": "", "wave": "", "round": "", "hit": "", "field": "", "self": "", "stays": "", "stands": "", "light": "", "shake": 0.0}
+	var look := {"fly": "", "fall": "", "many": 1, "land": "", "wave": "", "round": "", "over": "", "hit": "", "field": "", "self": "", "stays": "", "stands": "", "light": "", "shake": 0.0}
 	look.merge(_look()["themes"].get(skill_theme(skill_name), {}), true)
 	look.merge(_look()["skills"].get(english_skill(skill_name), {}), true)
 	return look
