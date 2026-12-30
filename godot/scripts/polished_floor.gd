@@ -116,6 +116,8 @@ func _stones() -> void:
 		_flames.use_parent_material = true
 		_flames.draw.connect(_draw_flames)
 		add_child(_flames)
+		var tone := DungeonLayer.lamp_tone(view.data.id)
+		(material as ShaderMaterial).set_shader_parameter("burns", Vector3(tone.r, tone.g, tone.b))
 
 
 ## Each lamp's flame upside down, as far out from the wall's foot as it burns

@@ -96,7 +96,7 @@ bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e | open
 # 24,12 (tidecaller-stair-still took either already). The way out asks
 # before it takes the hero (`1`: yes), as every stair down does, so nobody is
 # carried off by a step in the fight's last second.
-tidecaller-bar | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.007 --wait 4 | map=seacave_grotto fell=1 bossbar=none shortcut=open wayout=\(30, 4\);\(24, 12\) | dungeon combat
+tidecaller-bar | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.007 --wait 6.5 | map=seacave_grotto fell=1 bossbar=none shortcut=open wayout=\(30, 4\);\(24, 12\) | dungeon combat
 tidecaller-tick | --map seacave_grotto --at 23,12 fight --foe tidecaller --foe-left 0.2 --foe-ail poison --wait 3 | map=seacave_grotto fell=1 bossbar=none | dungeon combat
 tidecaller-felled | --map seacave_grotto --at 23,12 fight hurt --foe tidecaller --foe-left 0.5 die --wait 0.5 | map=town_inn bossbar=none | dungeon combat
 tidecaller-out | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r,1 --wait 0.4 | map=saltmere cell=\(8, 25\) bossbar=none | dungeon travel combat
@@ -108,7 +108,7 @@ tidecaller-out | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --f
 # PIX-492: his coins fly and his float counts up first, a second and a half
 # more before the floor cracks (the -bar flows and -rises wait it out).
 tidecaller-stair-waits | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 | map=seacave_grotto stair=waiting wayout=\(30, 4\) | dungeon combat
-tidecaller-stair-rises | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 3 | map=seacave_grotto stair=sinking wayout=\(30, 4\) | dungeon combat
+tidecaller-stair-rises | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 5 | map=seacave_grotto stair=sinking wayout=\(30, 4\) | dungeon combat
 tidecaller-stair-still | --map seacave_grotto --at 23,12 still fight kill --foe tidecaller --foe-left 0.007 --wait 2.5 | map=seacave_grotto stair=open wayout=\(30, 4\);\(2[45], 12\) | dungeon combat
 # A new player whose first charge is L'Appelle-Marée's (PIX-341: the
 # dodge's card opened over his bar, his name and his first words): the

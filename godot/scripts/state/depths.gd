@@ -182,6 +182,13 @@ static func forged(map_id: String) -> int:
 	return int(floor_of(map_id).get("forged", 0))
 
 
+## What the lamps on a floor's walls burn: fire, or its own `lamps` (the
+## drowned galleries' sea light), so no floor looks like the one above.
+static func lamps(map_id: String) -> Color:
+	var entry := floor_of(map_id)
+	return _color(entry["lamps"]) if entry.has("lamps") else Lights.FIRE
+
+
 ## What `map_id`'s dungeon gives the player to play with (depths.json's
 ## `idea`: its `kind`, "ice", "tide", "carts" or "bells", and its numbers),
 ## {} where there is none. Where it lies is the map's own: its `glaze`,

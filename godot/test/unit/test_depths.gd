@@ -348,3 +348,12 @@ func _walked(map: MapData, from: Vector2i) -> Dictionary:
 				seen[next] = true
 				queue.append(next)
 	return seen
+
+
+func test_the_drowned_galleries_burn_the_seas_own_light() -> void:
+	assert_eq(DungeonLayer.lamp_tone("seacave"), Color.WHITE, "the smugglers' lanterns, as they are drawn")
+	var sea := DungeonLayer.lamp_tone("seacave_galleries")
+	assert_lt(sea.r, 0.5, "no amber a floor down")
+	assert_gt(sea.b, sea.r * 2.0)
+	assert_eq(DungeonLayer.lamp_tone("seacave_grotto"), Color.WHITE)
+	assert_eq(DungeonLayer.lamp_tone("town"), Color.WHITE, "nor anywhere that is no dungeon")
