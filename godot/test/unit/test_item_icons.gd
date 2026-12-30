@@ -48,8 +48,10 @@ func test_every_skill_has_an_icon() -> void:
 ## each has a picture, and no class shows one twice.
 func test_every_skill_of_a_class_has_a_picture_of_its_own() -> void:
 	for role: String in Bestiary._data()["skillTrees"]:
+		# The craft's six, twelve a path, and the three tracks beyond the tree.
 		var names: Array = (Skills.tree(role) + Skills.beyond_tracks()).map(func(entry: Dictionary) -> String: return entry["name"])
-		assert_eq(names.size(), 21, "%s: 18 skills and the three tracks" % role)
+		var paths: Array = preload("res://test/whole_tree.gd").paths(role)
+		assert_eq(names.size(), 6 + 12 * paths.size() + 3, "%s: its craft, all its paths and the three tracks" % role)
 		var seen := {}
 		for skill_name: String in names:
 			var icon := ItemIcons.skill(skill_name)

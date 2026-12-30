@@ -88,12 +88,15 @@ func test_the_cards_heal_reads_what_it_restores() -> void:
 	var hero: HeroState = kit[0]
 	var pack: InventoryState = kit[1]
 	hero.skill_nodes.assign(["cleric_mend", "cleric_blessed_hands"])
+	hero.path = ["oracle"]
 	var mend: Dictionary = Skills.hero_skills(hero)[0]
-	var restores := roundi((Skills.skill_power(hero, pack, mend) + int(mend["flat"])) * 1.25)
-	assert_eq(Skills.heal_power(hero, pack, mend), restores, "Mend's power and Blessed Hands' 25%")
+	var restores := roundi((Skills.skill_power(hero, pack, mend) + int(mend["flat"])) * 1.35)
+	assert_eq(Skills.heal_power(hero, pack, mend), restores, "Mend's power, Blessed Hands' 25% and the Oracle's 10%")
 	var card: String = Skills.info("intelligence", hero, pack)["now"]
-	assert_string_contains(card, Text.t("heals %d") % restores)
-	assert_false(card.contains(Text.t("skill power %d") % restores), "not as skill power")
+	var most: int = Skills.hero_skills(hero).filter(func(skill: Dictionary) -> bool: return skill["kind"] == "heal").map(
+		func(skill: Dictionary) -> int: return Skills.heal_power(hero, pack, skill)).max()
+	assert_string_contains(card, Text.t("heals %d") % most, "the strongest of them")
+	assert_false(card.contains(Text.t("skill power %d") % most), "not as skill power")
 
 
 ## PIX-651's review: a whole-tree cleric's INT card read Divine Word's heal
@@ -105,8 +108,7 @@ func test_a_whole_trees_skill_power_moves_with_its_ranks() -> void:
 		var kit := _equipped(row[0], row[1])
 		var hero: HeroState = kit[0]
 		var pack: InventoryState = kit[1]
-		for entry: Dictionary in Skills.tree(hero.role_id):
-			hero.skill_nodes.append(entry["id"])
+		preload("res://test/whole_tree.gd").learn(hero)
 		assert_true(Skills.tree_whole(hero), "%s: the whole tree" % row[0])
 		var strikes: Array[int] = []
 		for ranks: int in [0, 10]:
@@ -114,7 +116,7 @@ func test_a_whole_trees_skill_power_moves_with_its_ranks() -> void:
 			var card: String = Skills.info(row[2], hero, pack)["now"]
 			var strongest := -1
 			for skill: Dictionary in Skills.hero_skills(hero):
-				if skill.get("stat") == row[2] and skill.get("kind") != "heal":
+				if skill.get("stat") == row[2] and skill.get("kind") == "damage":
 					strongest = maxi(strongest, Skills.shown_power(hero, pack, skill))
 			assert_string_contains(card, Text.t("skill power %d") % strongest, "%s at %d ranks" % [row[0], ranks])
 			assert_false(card.contains(Text.t("heals %d").get_slice("%", 0)), "%s: no heal beside its strike" % row[0])
@@ -159,12 +161,13 @@ func test_nodes_are_learned_in_order_for_a_point_each() -> void:
 	assert_false(state.training.buy_skill_node("warrior_power_strike"), "already known")
 	assert_true(state.training.buy_skill_node("warrior_power_strike_2"))
 	assert_eq(hero.skill_points, 0)
-	assert_false(state.training.buy_skill_node("warrior_shield_slam"), "no points left")
+	assert_false(state.training.buy_skill_node("warrior_rally"), "no points left")
 
 
 func test_some_nodes_grow_the_pools_for_good() -> void:
 	var hero: HeroState = state.hero
-	hero.skill_nodes.append_array(["warrior_shield_slam", "warrior_iron_skin", "warrior_unshakeable"])
+	hero.path = ["juggernaut", "bastion"]
+	hero.skill_nodes.append_array(["warrior_ground_slam", "warrior_ground_slam_2"])
 	hero.level = 10
 	hero.skill_points = 1
 	var max_hp: int = hero.stats["maxHp"]
@@ -250,7 +253,7 @@ func test_forgetting_gives_the_points_back_and_keeps_the_born_skill() -> void:
 	state.hero.level = 3
 	state.hero.skill_points = 2
 	assert_true(state.training.buy_skill_node("warrior_power_strike_2"))
-	assert_true(state.training.buy_skill_node("warrior_shield_slam"))
+	assert_true(state.training.buy_skill_node("warrior_rally"))
 	state.pack.gold = 100
 	assert_eq(Skills.forget_cost(state.hero), 0, "the first time is on the shrine")
 	assert_true(state.training.forget_skills())
@@ -260,7 +263,7 @@ func test_forgetting_gives_the_points_back_and_keeps_the_born_skill() -> void:
 	assert_eq(state.hero.forgot, [Skills.FORGOT_SKILLS] as Array[String])
 	assert_false(state.training.forget_skills(), "nothing bought is left to forget")
 	assert_true(state.training.buy_skill_node("warrior_power_strike_2"))
-	assert_true(state.training.buy_skill_node("warrior_shield_slam"))
+	assert_true(state.training.buy_skill_node("warrior_rally"))
 	assert_eq(Skills.forget_cost(state.hero), 40, "then 20g a skill")
 	assert_true(state.training.forget_skills())
 	assert_eq(state.hero.skill_points, 2)
@@ -269,7 +272,8 @@ func test_forgetting_gives_the_points_back_and_keeps_the_born_skill() -> void:
 
 func test_forgetting_shrinks_what_a_skill_grew() -> void:
 	var before: int = int(state.hero.stats["maxHp"])
-	state.hero.skill_nodes.append_array(["warrior_shield_slam", "warrior_iron_skin", "warrior_unshakeable"])
+	state.hero.path = ["juggernaut", "bastion"]
+	state.hero.skill_nodes.append_array(["warrior_ground_slam", "warrior_ground_slam_2"])
 	state.hero.level = 10
 	state.hero.skill_points = 1
 	assert_true(state.training.buy_skill_node("warrior_mountainheart"))
@@ -383,10 +387,15 @@ func test_forgetting_the_training_without_the_gold_changes_nothing() -> void:
 func test_no_skill_speaks_of_turns() -> void:
 	assert_eq(Ailments.TURN_SECONDS, 1.0, "the words say seconds for turns")
 	var number := RegEx.create_from_string("(\\d+) seconds")
-	for role: String in ["warrior", "ranger", "mage", "cleric", "necromancer", "rogue"]:
+	for role: String in CreateScreen.ROLES:
 		for node: Dictionary in Skills.tree(role):
 			var words := String(node.get("description", ""))
-			assert_false(words.to_lower().contains("turn"), "%s: %s" % [node["id"], words])
+			assert_null(RegEx.create_from_string("\\bturns?\\b").search(words.to_lower().replace("turn round", "")), "%s: %s" % [node["id"], words])
 			var found := number.search(words)
-			if found != null and node.get("skill", {}).has("inflicts"):
-				assert_eq(int(found.get_string(1)), int(node["skill"]["inflicts"]["turns"]), words)
+			if found == null:
+				continue
+			# The seconds it says are those of what it leaves behind it.
+			var does: Dictionary = node.get("skill", node.get("patch", {}))
+			var lasts: Array = ["field", "ward", "boon", "summon"].map(func(part: String) -> int: return int(does.get(part, {}).get("seconds", 0)))
+			lasts.append_array([int(does.get("over", 0)), int(does.get("inflicts", {}).get("turns", 0))])
+			assert_has(lasts, int(found.get_string(1)), "%s: %s" % [node["id"], words])

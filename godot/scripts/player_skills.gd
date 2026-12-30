@@ -2,12 +2,15 @@ class_name PlayerSkills
 extends RefCounted
 ## areas: combat
 ## The hero's skills: a key pressed, the cast, whom it strikes and what it
-## mends, and the step a Shadowstep takes to its foe. The rules and the costs
-## are Skills'; what a skill looks like is SkillFx's.
+## mends, and the way a step or a charge takes to its foe. What goes on once
+## it is cast (a ward, a boon, a field) is PlayerLasting's; the rules and the
+## costs are Skills'; what a skill looks like is SkillFx's.
 
 ## How long a cast takes: one of the web's battle turns (how far it reaches
-## is its kind's, Reach.skill).
+## is its kind's, Reach.skill), sooner with "castHaste" (turn).
 const SKILL_TURN := 1.0
+## What a skill that strikes true is worth ("skillCrit"), as a swing's crit.
+const CRIT := 1.5
 ## Hue of a skill's flash by the stat it draws on.
 const SKILL_COLORS := {
 	"strength": Color(1.0, 0.6, 0.25), "intelligence": Color(0.7, 0.5, 1.0), "dexterity": Color(0.45, 0.9, 0.5),
@@ -19,8 +22,10 @@ const SHAKE_SECONDS := 0.25
 
 var hero: Player
 var skill_ready := true
-## When the skills' shared turn ends, on the game's clock.
+## When the skills' shared turn ends, on the game's clock, and how long the
+## last one was.
 var _skill_ready_at := 0.0
+var turn := SKILL_TURN
 
 
 func _init(of: Player) -> void:
@@ -61,22 +66,31 @@ func cast(index: int) -> void:
 	if block != "":
 		hero.refuse(block, index)
 		return
-	# A heal with nothing to mend or purge is refused at no cost, as a potion is.
-	if skill["kind"] == "heal" and GameState.hero.hp >= int(GameState.hero.stats["maxHp"]) \
+	# A heal with nothing to mend, to purge or to lend is refused at no cost, as
+	# a potion is.
+	if skill["kind"] == "heal" and GameState.hero.hp >= int(GameState.hero.stats["maxHp"]) and not skill.has("ward") and not skill.has("boon") \
 			and not (skill.get("cleanse", false) and not hero.ailments.kinds().is_empty()):
 		hero.refuse(Text.t("You're already at full health."), index)
+		return
+	if skill.has("summon") and RoomArt.is_room(hero.world.map.id):
+		hero.refuse(Text.t("Not indoors. Somebody has just swept."), index)
 		return
 	var targets: Array = []
 	var landing := hero.global_position
 	var open := Callable()
+	var by: Node2D = null
 	if skill["kind"] == "damage":
 		var foes := hero.swing.living_foes()
 		targets = skill_targets(skill, foes)
-		# A step lands on the far side of its foe; with no room round it, the
-		# blow from here, as far as a blade reaches.
-		if skill["reach"] == "step" and not targets.is_empty():
-			open = _may_land.bind(targets[0], foes)
-			landing = Reach.landing(hero.global_position, targets[0].global_position, targets[0].stance.edge, open)
+		# A step lands on the far side of its foe, a charge on this one, a chain
+		# of them behind the last it has room by; with no room, the blow from
+		# here, as far as a blade reaches.
+		if skill["reach"] in ["step", "charge"] and not targets.is_empty():
+			var along := targets.duplicate() if skill.has("chain") else [targets[0]]
+			while landing == hero.global_position and not along.is_empty():
+				by = along.pop_back()
+				open = _may_land.bind(by, foes)
+				landing = Reach.landing(hero.global_position, by.global_position, by.stance.edge, open, skill["reach"] == "charge")
 			if landing == hero.global_position:
 				targets = skill_targets(skill.merged({"reach": "melee"}, true), foes)
 		if targets.is_empty():
@@ -92,45 +106,55 @@ func cast(index: int) -> void:
 		hero.world.stage.prologue_did("skill")
 	GameState.training.pay_for_skill(skill)
 	skill_ready = false
-	_skill_ready_at = GameClock.played() + SKILL_TURN
-	hero.after(SKILL_TURN, func() -> void: skill_ready = true)
+	turn = SKILL_TURN * (1.0 - float(HeroRules.passives(GameState.hero, GameState.pack)["castHaste"]))
+	_skill_ready_at = GameClock.played() + turn
+	hero.after(turn, func() -> void: skill_ready = true)
 	hero.attacking = true
 	hero.casting = true
 	hero.swing.craft.drop()
 	hero.velocity = Vector2.ZERO
 	if landing != hero.global_position:
-		_step_to(landing, skill, targets, open)
+		_step_to(landing, by, skill, targets, open)
 		return
 	_unleash(skill, targets)
 
 
-## The cast going off: the heal on the hero, or the strike on `targets`.
+## The cast going off: the heal on the hero, the strike on `targets`, or
+## neither, for one that only wards or lends; then what it leaves running.
 func _unleash(skill: Dictionary, targets: Array) -> void:
 	hero.drawing.play(hero.art["attack"])
 	Sound.play(Sound.cast_for(String(skill["name"])))
 	# Its own strips light the ground in their colour; the soft glow without
 	# them, in the stat's.
 	var light := String(ItemIcons.skill_look(String(skill["name"]))["light"])
-	if skill["kind"] == "heal":
-		_mend(skill, light)
-	else:
+	if skill["kind"] == "damage":
 		_strike(skill, targets, light)
+	else:
+		_mend(skill, light)
+	hero.lasting.begin(skill, targets)
 
 
 ## Its own strips round the hero, the soft glow without them; the ground lit
-## either way.
+## either way. One that mends `over` a while mends nothing now (PlayerLasting).
 func _mend(skill: Dictionary, light: String) -> void:
 	var world := hero.world
 	var ailments := hero.ailments
-	var restored := GameState.upkeep.heal_hero(Skills.heal_power(GameState.hero, GameState.pack, skill))
+	var restored := 0
+	if skill["kind"] == "heal" and not skill.has("over"):
+		restored = GameState.upkeep.heal_hero(Skills.heal_power(GameState.hero, GameState.pack, skill))
 	if skill.get("cleanse", false) and not ailments.kinds().is_empty():
 		ailments.clear()
 		hero.drawing.show_ailment()
 		# Said as they go, and not once a new one has landed.
 		world.messages.log_now("All ailments are purged!", func() -> bool: return ailments.kinds().is_empty())
-	var shown: bool = not world.fx.skills.cast(skill, hero, []).is_empty()
+	var waits: Array[float] = world.fx.skills.cast(skill, hero, [])
+	var shown := not waits.is_empty()
 	world.fx.skill_flash(hero.global_position, Color(light) if shown and light != "" else Color(0.5, 1.0, 0.6), not shown)
-	world.fx.float_number(restored, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
+	var shake := float(ItemIcons.skill_look(String(skill["name"]))["shake"])
+	if shown and shake > 0.0:
+		hero.after(waits[0], world.camera_rig.shake.bind(shake, SHAKE_SECONDS))
+	if restored > 0:
+		world.fx.float_number(restored, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
 
 
 ## An area skill strikes every foe in its area, not just the nearest
@@ -147,21 +171,46 @@ func _strike(skill: Dictionary, targets: Array, light: String) -> void:
 	var counter := not targets.is_empty() and GameClock.played() < swing.counter_until
 	if counter:
 		swing.counter_landed()
+	# Those it lands on together; a chain's one by one, each a share weaker.
 	var landings := {}
+	var chain := skill.has("chain")
 	for nth in targets.size():
-		landings.get_or_add(0.0 if glow else waits[nth], []).append(targets[nth].get_instance_id())
-	for wait: float in landings:
-		var land := _land.bind(skill, landings[wait], color, glow, counter)
-		if wait > 0.0:
-			hero.after(wait, land)
+		landings.get_or_add([0.0 if glow else waits[nth], nth if chain else 0], []).append(targets[nth].get_instance_id())
+	for key: Array in landings:
+		var kept := pow(float(Reach.rules()["skills"]["chain"]["keeps"]), int(key[1]))
+		var land := _land.bind(skill, landings[key], color, glow, counter, kept)
+		if float(key[0]) > 0.0:
+			hero.after(float(key[0]), land)
 		else:
 			land.call()
 
 
+## What `skill` takes from `foe` now, `kept` of it, and whether it struck true
+## (the passive "skillCrit"): {damage, crit}.
+func _weigh(skill: Dictionary, foe: Node2D, kept := 1.0) -> Dictionary:
+	var passives := HeroRules.passives(GameState.hero, GameState.pack)
+	var crit: bool = float(passives["skillCrit"]) > 0.0 and GameState.roll.call() < float(passives["skillCrit"])
+	var harder: float = kept * GameState.spoils.damage_scale() * HeroRules.against(foe.ailments.kinds(), passives) * (CRIT if crit else 1.0)
+	return {
+		"damage": maxi(1, roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * harder)),
+		"crit": crit, "inflicts": HeroRules.infliction(skill.get("inflicts"), passives),
+	}
+
+
+## A field's strike on `foe` (PlayerLasting): the skill's own, but none of a
+## blow's weight.
+func sear(skill: Dictionary, foe: Enemy) -> void:
+	var had := int(foe.fighter["hp"])
+	var weighed := _weigh(skill, foe)
+	foe.wounds.seared(weighed["damage"], weighed["inflicts"], weighed["crit"])
+	_drain(skill, maxi(0, had - int(foe.fighter["hp"])))
+
+
 ## A skill's blow on the `foes` it reaches together, by their ids: a fall or a
 ## door may have freed them on its way. The ground lit where they stand; its
-## strips are its impact, so a blow's small one stays off.
-func _land(skill: Dictionary, foes: Array, color: Color, glow: bool, counter: bool) -> void:
+## strips are its impact, so a blow's small one stays off. `kept`: the share
+## of it left, down a chain.
+func _land(skill: Dictionary, foes: Array, color: Color, glow: bool, counter: bool, kept := 1.0) -> void:
 	var world := hero.world
 	if hero.dead:
 		return
@@ -171,28 +220,35 @@ func _land(skill: Dictionary, foes: Array, color: Color, glow: bool, counter: bo
 		var foe := instance_from_id(id) as Node2D
 		if foe == null or foe.dying or foe.faded:
 			continue
-		var damage := roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * GameState.spoils.damage_scale() * (float(hero.swing.craft.rules["timing"]["damage"]) if counter else 1.0))
+		var weighed := _weigh(skill, foe, kept * (float(hero.swing.craft.rules["timing"]["damage"]) if counter else 1.0))
 		world.fx.skill_flash(foe.global_position, color, glow)
 		var had := int(foe.fighter["hp"])
-		foe.take_hit(damage, hero.global_position, skill.get("inflicts"), counter, Sound.impact_for(String(skill["name"])), counter)
+		foe.take_hit(weighed["damage"], hero.global_position, weighed["inflicts"], counter or weighed["crit"], Sound.impact_for(String(skill["name"])), counter or skill.get("heavy", false))
 		dealt += maxi(0, had - int(foe.fighter["hp"]))
 	world.fx.skills.impacts_held = false
 	var shake := float(ItemIcons.skill_look(String(skill["name"]))["shake"])
 	if shake > 0.0:
 		world.camera_rig.shake(shake, SHAKE_SECONDS)
-	# What it dealt (or a heal restored) is the numbers over the heads: the
-	# log doesn't say it again. A draining skill gives back a share of what it
-	# took (Drain Life).
-	var drained := roundi(dealt * float(skill.get("drain", 0.0)))
-	if drained > 0:
-		var restored := GameState.upkeep.heal_hero(drained)
-		world.fx.float_number(restored, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
+	_drain(skill, dealt)
 	hero.swing.steal_life(dealt)
 
 
-## The foes `skill` strikes among `foes` (Reach.targets).
+## What a skill dealt (or a heal restored) is the numbers over the heads: the
+## log doesn't say it again. A draining one gives back a share of what it took
+## (Drain Life).
+func _drain(skill: Dictionary, dealt: int) -> void:
+	var drained := roundi(dealt * float(skill.get("drain", 0.0)))
+	if drained > 0:
+		var restored := GameState.upkeep.heal_hero(drained)
+		hero.world.fx.float_number(restored, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
+
+
+## The foes `skill` strikes among `foes` (Reach.targets), a chain further with
+## the passive for it.
 func skill_targets(skill: Dictionary, foes: Array) -> Array:
 	var hit: Array = []
+	if skill.has("chain"):
+		skill = skill.merged({"chain": int(skill["chain"]) + int(HeroRules.passives(GameState.hero, GameState.pack)["chainMore"])}, true)
 	for found in Reach.targets(hero.global_position, hero.facing, PlayerSwing.spots_of(foes), PlayerSwing.radii_of(foes), skill):
 		hit.append(foes[found])
 	return hit
@@ -216,7 +272,7 @@ func _may_land(spot: Vector2, target: Node, foes: Array) -> bool:
 ## there they turn on whoever of `targets` still stands and the skill goes
 ## off. The spot keeps its place by the foe as it moves (a gunner backs off
 ## from a hero closing in), while `open` allows it.
-func _step_to(spot: Vector2, skill: Dictionary, targets: Array, open: Callable) -> void:
+func _step_to(spot: Vector2, foe: Node2D, skill: Dictionary, targets: Array, open: Callable) -> void:
 	var rules: Dictionary = Bestiary.dodge_rules()
 	var start := hero.global_position
 	var seconds := start.distance_to(spot) / float(rules["speed"])
@@ -228,7 +284,6 @@ func _step_to(spot: Vector2, skill: Dictionary, targets: Array, open: Callable) 
 	# On physics ticks, with the interpolated body.
 	var step := hero.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	step.tween_property(hero.sprite, "modulate:a", STEP_FADE, 0.05)
-	var foe: Node2D = targets[0]
 	var behind := spot - foe.global_position
 	var goal := [spot]
 	var cross := func(t: float) -> void:

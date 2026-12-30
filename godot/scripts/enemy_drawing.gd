@@ -29,6 +29,11 @@ const BESIDE := 2.0
 const TAG_HALF_WIDTH := 5.0
 ## Between the level tag and an ailment's icon, and from one to the next.
 const AILMENT_GAP := 1.0
+## From how wide either side of its feet a foe is held by the wide ice (_rimed).
+const RIME_WIDE := 19.0
+## What has a foe by the feet for as long as it is slowed, by what slows it
+## (Ailments: ice when nothing says otherwise).
+const HOLDS_ITS_FEET := {"frost": "rime", "brier": "brier"}
 ## Asleep (PIX-252): how long each "Z" takes to drift up and fade, and the
 ## pause before the next.
 const SLEEP_DRIFT_SECONDS := 1.6
@@ -87,6 +92,7 @@ var _plate_ink := 0.0
 ## first: a foe nothing ails has no nodes for it.
 var ailment_row: Node2D
 var _ailing: Array[String] = []
+var _rime: AnimatedSprite2D
 ## The danger mark over its head as it notices the hero (Marks, PIX-289).
 var mark: Sprite2D
 ## The fright's cue over the head: the cold burst and a drop of sweat.
@@ -512,11 +518,13 @@ func show_ailments() -> void:
 	if kinds == _ailing:
 		return
 	_ailing = kinds
+	var by: String = ailments.of("chill").get("by", "frost") if "chill" in kinds else ""
+	_held(by)
 	for icon in ailment_row.get_children():
 		icon.free()
 	var x := 0.0
 	for kind in kinds:
-		var art := ItemIcons.ailment(kind)
+		var art := ItemIcons.ailment("slow" if kind == "chill" and by != "frost" else kind)
 		# Each is a few art pixels in the corner of a blank 16x16: cut to its
 		# ink, or the row would stand a full tile apart and off the tag's line.
 		var ink := Rect2i() if art == null else Ink.used(art)
@@ -530,6 +538,23 @@ func show_ailments() -> void:
 		icon.material = Lights.unshaded()
 		ailment_row.add_child(icon)
 		x += ink.size.x + AILMENT_GAP
+
+
+## Ice or brambles that have it by the feet for as long as they slow it, so who
+## is caught is seen at a glance; still with motion reduced.
+func _held(by: String) -> void:
+	if not HOLDS_ITS_FEET.has(by):
+		if _rime != null:
+			_rime.queue_free()
+			_rime = null
+		return
+	if _rime != null:
+		return
+	var wide := Reach.stands(foe.fighter).x + Reach.wider(foe.fighter) >= RIME_WIDE
+	_rime = SkillFx.looping(HOLDS_ITS_FEET[by] + ("_wide" if wide else ""), foe)
+	if GameState.settings.reduce_motion:
+		_rime.stop()
+	foe.add_child(_rime)
 
 
 ## The middle of the level tag's right side, or where it would be while the

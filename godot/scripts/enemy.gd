@@ -260,10 +260,13 @@ func _physics_process(delta: float) -> void:
 				world.foes.boss_fell(self)
 			return
 	if ailments.is_stunned():
-		play("idle")
+		if ailments.is_still():
+			sprite.pause()
+		else:
+			play("idle")
 		return
 	var to_target := _act(world.player.global_position - global_position, delta)
-	velocity *= float(world.map.drag.get(Packs.cell_of(global_position), 1.0))
+	velocity *= float(world.map.drag.get(Packs.cell_of(global_position), 1.0)) * ailments.pace(boss_like)
 	var walk := velocity
 	var shove := wounds.shove(delta)
 	velocity += shove

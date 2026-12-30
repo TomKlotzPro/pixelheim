@@ -70,7 +70,7 @@ rankup-plain | --map town --level 19 --path juggernaut,bastion,unbroken large ra
 # A harness hero built as the game makes one (PIX-379): a level-10 mage's
 # growth, its points 2:1 on intelligence and endurance, its tree bought
 # and the band's staff in hand, healed whole.
-hero-mage-10 | --map town --role mage --level 10 | hp=91 hero=mage:10:91/140:3,28,4,12:skills12:arch_staff | combat rank
+hero-mage-10 | --map town --role mage --level 10 | hp=91 hero=mage:10:91/120:3,28,4,12:skills12:arch_staff | combat rank
 # A feat done mid-walk, in French (PIX-343: two lines of it stood over the
 # screen, the quest arrow on them): one box, one line, on the screen, clear
 # of the objective's line and the dock, over the arrow, no plate beside it.

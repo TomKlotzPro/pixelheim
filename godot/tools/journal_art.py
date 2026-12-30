@@ -1166,6 +1166,25 @@ def way(img, side, on, h):
     put(img, SUB(inner, shrink(inner)), hx("e2c98f") if on else hx("d8c08c"))
 
 
+def tip(img, side, h):
+    """The point of a way's tab alone, white: its path dyes it (SkillsScreen's tints)."""
+    y0, y1 = 93, 93 + h
+    a, s = (19, 1) if side < 0 else (407, -1)
+    m = poly([(a, (y0 + y1) / 2), (a + s * 9, y0), (a + s * 9, y1)])
+    put(img, m, hx("ffffff"))
+    put(img, AND(SUB(m, shift(m, -1, -1)), m), hx("b4b4b4"))
+
+
+def rim(img):
+    """The rim round a skill a way opens, its bowl the book's own (bowl_known)."""
+    m = disc(60, 60, 10)
+    put(img, shift(grow(m), 1, 2), hx("c49a58"))
+    pen(img, m, INK)
+    put(img, m, hx("f2c14e"))
+    put(img, SUB(m, shift(m, -2, -2)), hx("b0762c"))
+    put(img, disc(60, 60, 8.5), INK)
+
+
 def ribbon(img, half):
     """The ribbon the new rank is written on, `half` its width."""
     y, h, cx = 150, 22, MX
@@ -1200,7 +1219,7 @@ def sparks(img, k):
 
 
 def gem(img, r=1.0):
-    pts = [(60 + q * math.cos(math.radians(-90 + i * 36)), 60 + q * math.sin(math.radians(-90 + i * 36))) for i, q in enumerate([7.4, 3.2] * 5)]
+    pts = [(60 + q * math.cos(math.radians(-90 + i * 36)), 60 + q * math.sin(math.radians(-90 + i * 36))) for i, q in enumerate([6.5, 2.9] * 5)]
     part(img, poly(pts), [hx("fff0b8"), hx("f2c14e"), hx("c98a34"), hx("8a5a20")], 1)
 
 
@@ -1215,9 +1234,10 @@ def rankup(out):
     for n, k in enumerate((0.5, 0.82, 1), 1):
         page.lay("rankup/sun_%d" % n, lambda i: sunburst(i, k), light)
     for side, name in ((-1, "left"), (1, "right")):
-        for h in (52, 60, 88):
-            for on in (False, True):
-                page.stamp("rankup/way_%s_%d%s" % (name, h, "_lit" if on else ""), lambda i: way(i, side, on, h), (19 if side < 0 else 268, 93))
+        for on in (False, True):
+            page.stamp("rankup/way_%s%s" % (name, "_lit" if on else ""), lambda i: way(i, side, on, 64), (19 if side < 0 else 268, 93))
+        page.stamp("rankup/tip_" + name, lambda i: tip(i, side, 64), (19 if side < 0 else 268, 93))
+    page.stamp("rankup/rim", rim, (60, 60))
     for n, k in ((1, "flag"), (2, "flag_pale")):
         page.stamp("rankup/" + k, lambda i: lay(i, map_ink.drawn(map_ink.MARKS[n]), 40, 40), (40, 40))
     for half in HALVES:
@@ -1246,12 +1266,14 @@ def rankup(out):
         "tag": {"box": [MX, 176, 0, 13], "middle": 183, "pad": 6},
         "order": {"box": [20, 13, 102, 34], "words": [26, 19, 94, 24], "line": 7.2, "pin": [71, 13]},
         "stamp": [377, 77], "prints": [309, 79],
-        "ways": {"left": {"dim": [19, 98], "lit": [19, 93]}, "right": {"dim": [268, 98], "lit": [268, 93]}, "heights": [52, 60, 88],
-                 "touch": {"left": [19, 93, 104, 60], "right": [303, 93, 106, 60]},
-                 "flag": {"left": [31, 3], "right": [302, 3]}, "name": {"left": [45, 4, 90, 12], "right": [316, 4, 79, 12]}, "words": {"left": [32, 18, 103, 21], "right": [303, 18, 97, 21]}, "line": 6.8, "sign_from_foot": 10},
-        "gains": {"middle": 200, "left_ends": MX - 14, "right_starts": MX + 14, "icon": 7, "word": 17, "gap": 12, "size": 20},
+        # The ways' boards by how many there are, their corners; what lies on
+        # one is measured down from its corner.
+        "ways": {"at": {"1": [[14, 88]], "2": [[14, 88], [273, 88]], "4": [[14, 12], [273, 12], [14, 82], [273, 82]]}, "size": [139, 64],
+                 "flag": {"left": [26, 2], "right": [289, 2]}, "name": {"left": [40, 3, 101, 12], "right": [303, 3, 98, 12]}, "words": {"left": [27, 17, 114], "right": [287, 17, 113]},
+                 "skills": {"left": [46, 84, 122], "right": [306, 344, 382]}, "picture": 41, "said": 57, "room": 37, "beside": 14, "line": 6.8},
+        "gains": {"middle": 200, "left_ends": MX - 14, "right_starts": MX + 14, "icon": 7, "word": 18, "gap": 11, "size": 20},
         "flying": {"post": [[146, 24, 0], [128, 62, 1], [62, 78, 2], [286, 22, 1], [404, 84, 0], [100, 70, 3]], "leaf": [[136, 42, 0], [292, 60, 1], [24, 82, 2], [276, 12, 3]]},
-        "large": {"scale": 1.35, "way_words": [18, 17, 16], "ways_up": 12, "with_ways": {"mark_up": 10, "hand_stamp": None, "prints": None, "flying_above": 60}, "gains_size": 24, "order": None},
+        "large": {"scale": 1.35, "with_ways": {"mark_up": 10, "hand_stamp": None, "prints": None, "flying_above": 60}, "gains_size": 24, "order": None},
     })
 
 

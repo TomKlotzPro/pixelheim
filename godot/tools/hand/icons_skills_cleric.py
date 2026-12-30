@@ -1,10 +1,15 @@
-"""The cleric's skills, by our own hand (icons.py packs them): care, the light that strikes and the ward, a bough each. Gold to
-cream is the light; what heals is a sprig, a book, a hand, a bowl of water. No cross stands anywhere."""
+"""The cleric's skills, by our own hand (icons.py packs them): what every cleric knows, the templar's dawn and the oracle's
+night. Gold to cream is the light; what heals is a sprig, a book, a hand, a bowl of water; the oracle's are blue, with a few
+gold stars. No cross stands anywhere: a star has five points."""
+import numpy as np
 from icons_skills_mage import art
+from kit import C, poly
 
 LIGHT = dict(crown='.12345', hoar='.....W')  # 1 2 the edge, 5 the heart; W the very middle
 LEAF = dict(leaf='..abcde')
 STONE = dict(stone='ABCDEF')
+NIGHT = dict(glacier='mno', blue='..uvw')  # m to o the sky, u to w what shines in it
+STEEL = dict(iron='.GHIJK')
 
 SKILLS = {
     'Mend': art('''
@@ -308,20 +313,20 @@ zyyx.zyyx.zyyx
 45t...........
 34............''', canvas='.stuvw', **LIGHT),
     'Providence': art('''
-...55544443...
-..4333333332..
-...wvvvvuuu...
-...wvvvvuut...
-....wvvvut....
-.....wvut.....
-......vu......
-.....5554.....
-....5555d4....
-...5dd5dc44...
-...55ccb444...
-...5555b443...
-..4333333332..
-...33322221...''', water='..tuvw', **LEAF, **LIGHT),
+.....54.......
+...vv43uu.....
+..v......u....
+54...ddc..54..
+43..ddcc..43..
+v...dccb....u.
+v.dd.cb.cc..u.
+v.ddcb.dccb.u.
+.v.ccbaccb.u..
+.54..ab...54..
+.43...a...43..
+...v.....u....
+....uu54u.....
+......43......''', **NIGHT, **LEAF, **LIGHT),
     'Judgement Sun': art('''
 .......32.....
 ...3...33..3..
@@ -367,4 +372,189 @@ uvvw.3444433..
 ...44444......
 ..............
 ..............''', **LIGHT),
+    'Holy Nova II': art('''
+......32......
+....333.......
+....43.44433..
+.2.445544.333.
+.3.44555554.22
+.3.55WW55544..
+.4455WW555.44.
+.44.555554544.
+..445555455.3.
+22.45554544.3.
+.333.445544.2.
+..33444.34....
+.......333....
+......23......''', **LIGHT),
+    'Choir of Dawn': art('''
+......43......
+.3....43....3.
+.43...43...43.
+..43..43..43..
+..43..43..43..
+3..43.43.43..3
+43..4....4..43
+.43...44...43.
+..3.455544.3..
+...45WW5544...
+..45WWW55544..
+..4WWW555544..
+44444444433333
+.222222222222.''', **LIGHT),
+    'Shield of Faith': art('''
+..........KK.K
+..........KKKJ
+....4444.kwKJJ
+..444444kwsk..
+.44222kwsk33..
+.4255kwsk523..
+4425kwk45523..
+42555k345523..
+425554334522..
+442555544232..
+.4425544232...
+.3442222332...
+..33333322....
+....2222......''', ink='k', timber='...s.w', **STEEL, **LIGHT),
+    'Blessed Arms': art('''
+.....4........
+..4.454..4....
+..5445544544..
+.455KJ5JI5554.
+.45KJIJIHJI54.
+..5KJIJIHJIH4.
+.4JKJIJIHJIH5.
+.5KJHIHHGHHG4.
+.4KKJJJIIHHG..
+..JKJJIIIHG...
+..4JJJIIHHG...
+..454444433...
+..IJJIIHHHG...
+..HIIIHHHGG...''', **STEEL, **LIGHT),
+    'Renewal': art('''
+....dddcc.....
+..eddddccccb..
+.edd.....cccb.
+.ed..ddd..ccb.
+ed..eddccb.cb.
+ed.ed...cb.cb.
+.d.ed.45.b.cb.
+.d.dc.554.ccb.
+.dd.dcb4..cb..
+..dd.....cbb..
+...ddc..cbb.d.
+.....c.cbb.ddc
+......cbba.cc.
+.....cbba.....''', **LEAF, **LIGHT),
+    'Guardian Angel': art('''
+.5..........4.
+.W5........54.
+.WW5......554.
+.WWW5....5554.
+5.WWW5..5554.4
+W5WWW5..5554W4
+WWWWW5..5555W4
+.WWWW54.55554.
+5WWWW54.555554
+WWWWW54.55554.
+..WWW54.5554..
+.WWWW5..55554.
+...WW5..555...
+.....4..4.....''', **LIGHT),
+    'Falling Star': art('''
+tu...tu.......
+.uu...uu......
+..uv...uv.....
+...vv...vw....
+t...vw...w....
+uu...ww..4....
+.uv...w.454...
+..vv....454...
+...vw444555443
+....w.4555543.
+.......45543..
+.......45543..
+......4443443.
+......44...33.''', blue='.tuvw', **LIGHT),
+    'Omens': art('''
+...44444433...
+..4nnnnnnm3m..
+..4nnnn4nm3mm.
+..4n55nnnm32m.
+..455nnnnm32m.
+..455nnn4m32m.
+..455nnnnm32m.
+..4555nn5m32m.
+..4n55555m32m.
+..4nn555mm32m.
+..4nnnnnmm32m.
+..4n4nnmmm32m.
+...33333322m..
+....mmmmmmm...''', **NIGHT, **LIGHT),
+    'Foretold': art('''
+.....uvuu.....
+...ovwwvuuo...
+..ovwWwvuuon..
+..uwWwvvuuon..
+..vwwvv5uuon..
+..uvv55555on..
+..uuvv555oom..
+..ouuo5o5onm..
+...ooooonnm...
+....nonnnm....
+...44333332...
+....443332....
+.....4332.....
+...44433322...''', **NIGHT, **LIGHT),
+    'Constellation': lambda c: starry(c),
+    'Hourglass': art('''
+..4444444333..
+...33333332...
+...wv...vuu...
+...wv...vuu...
+...w45554vu...
+....w4543u....
+.....w43u.....
+......5.......
+.....w4vu.....
+....wv5vvu....
+...wv.4.vuu...
+...w.4553vu...
+...w4554433...
+..4444444333..''', **NIGHT, **LIGHT),
+    'The Stopped Hour': lambda c: tumbled(c),
 }
+
+
+def starry(c):
+    """A round of the night, seven stars in it and the line drawn from one to the next."""
+    yy, xx = np.mgrid[0:16, 0:16]
+    round_ = np.hypot(xx - 7.5, yy - 7.5) < 7.2
+    c.fill(round_, 'glacier', 0)
+    c.fill(round_ & (np.hypot(xx - 6.4, yy - 6.2) < 6.6), 'glacier', 1)
+    stars = [(2, 6), (5, 3), (8, 5), (6, 10), (10, 12), (12, 7)]
+    for (x0, y0), (x1, y1) in zip(stars, [*stars[1:], stars[2]]):
+        c.line(x0 + 1, y0, x1, y1, C('blue', 3))
+    for x, y in stars:
+        c.rect(x, y, x + 1, y + 1, C('crown', 4))
+        c.dot(x, y, C('hoar', 5))
+
+
+def tumbled(c):
+    """An hourglass on its way over: its sand has stopped where it was."""
+    a = np.radians(38)
+    way, side = np.array([-np.sin(a), np.cos(a)]), np.array([np.cos(a), np.sin(a)])  # down the glass, across it
+    at = lambda *spots: poly(16, 16, [np.array([7.5, 7.5]) + side * x + way * y for x, y in spots])
+    glass = at((-3, -4.6), (3, -4.6), (2.8, -2.8), (.5, 0), (2.8, 2.8), (3, 4.6), (-3, 4.6), (-2.8, 2.8), (-.5, 0), (-2.8, -2.8))
+    c.fill(glass, 'blue', 3)
+    c.fill(glass & at((0, -7), (5, -7), (5, 7), (0, 7)), 'blue', 2)
+    c.fill(at((-2.4, -3.4), (2.4, -3.4), (0, -.6)) & glass, 'crown', 4)
+    c.fill(at((-2.6, 5), (2.6, 5), (0, 2.8)) & glass, 'crown', 4)
+    for y in (-5.1, 5.1):
+        c.fill(at((-4, y - .6), (4, y - .6), (4, y + .6), (-4, y + .6)), 'crown', 3)
+        c.fill(at((-4, y - .6), (1, y - .6)), 'crown', 4)
+    yy, xx = np.mgrid[0:16, 0:16]
+    turn = np.degrees(np.arctan2(yy - 7.5, xx - 7.5))
+    for tone, where in ((3, (turn < -108) & (turn > -166)), (1, (turn > 14) & (turn < 72))):  # what it has stopped: an hour's dial
+        c.fill((np.abs(np.hypot(xx - 7.5, yy - 7.5) - 6.4) < .62) & where, 'blue', tone)

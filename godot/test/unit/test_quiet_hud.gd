@@ -187,8 +187,7 @@ func test_the_fullest_hud_keeps_its_pieces_apart() -> void:
 		Text.apply(code)
 		await _lend()
 		var hero := GameState.hero
-		for entry: Dictionary in Skills.tree("mage"):
-			hero.skill_nodes.append(entry["id"])
+		preload("res://test/whole_tree.gd").learn(hero)
 		hero.level = 40
 		hero.stat_points = 18
 		hero.skill_points = 9
@@ -220,8 +219,7 @@ func test_the_fullest_hud_keeps_its_pieces_apart() -> void:
 func test_on_touch_the_potion_stands_clear_of_the_menu() -> void:
 	Touch.forced = true
 	await _lend()
-	for entry: Dictionary in Skills.tree("mage"):
-		GameState.hero.skill_nodes.append(entry["id"])
+	preload("res://test/whole_tree.gd").learn(GameState.hero)
 	dock.refresh()
 	dock._process(0.0)
 	await wait_process_frames(3)
@@ -237,8 +235,7 @@ func test_a_slip_stands_clear_of_every_piece() -> void:
 	for code: String in ["en", "fr"]:
 		Text.apply(code)
 		await _lend()
-		for entry: Dictionary in Skills.tree("mage"):
-			GameState.hero.skill_nodes.append(entry["id"])
+		preload("res://test/whole_tree.gd").learn(GameState.hero)
 		dock.refresh()
 		dock._process(0.0)
 		await wait_process_frames(3)

@@ -630,6 +630,7 @@ func test_a_footer_closed_up_stands_in_the_canvas() -> void:
 
 func test_the_skills_footer_names_the_keys_the_card_takes() -> void:
 	var hero := GameState.hero
+	hero.level = 2
 	hero.skill_points = 1
 	var skills := _open(SkillsScreen.new()) as SkillsScreen
 	var first: Vector2i = skills.cells.keys().filter(func(cell: Vector2i) -> bool: return Skills.can_buy(hero, skills.cells[cell]["entry"]))[0]

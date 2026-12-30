@@ -131,14 +131,14 @@ func test_the_level_up_line_counts_what_there_is_to_spend() -> void:
 func test_skill_tiers_open_with_levels() -> void:
 	var hero := HeroState.create("L", "warrior")
 	hero.skill_points = 3
-	var tree := Skills.tree("warrior")
-	var by_tier := {}
-	for entry: Dictionary in tree:
-		by_tier[int(entry["tier"])] = entry
-	assert_eq([0, 1, 2, 3].map(func(tier: int) -> int: return Skills.tier_level(by_tier[tier])), [1, 3, 6, 9])
+	var opens := func(path: String, branch: int) -> Array:
+		return Skills.grown("warrior", path).filter(func(entry: Dictionary) -> bool: return int(entry["branch"]) == branch).map(Skills.tier_level)
+	assert_eq(opens.call("", 1), [1, 2, 2, 3, 7, 10], "the craft")
+	assert_eq(opens.call("warlord", 0), [5, 6, 8, 10, 12, 14], "a path's bough, from the level it is chosen at")
+	assert_eq(opens.call("", 0), [], "nothing on it before")
 	var second: Dictionary = Skills.node("warrior", "warrior_power_strike_2")
-	assert_false(Skills.can_buy(hero, second), "tier 2 waits for level 3")
-	hero.level = 3
+	assert_false(Skills.can_buy(hero, second), "the second waits for level 2")
+	hero.level = 2
 	assert_true(Skills.can_buy(hero, second))
 
 

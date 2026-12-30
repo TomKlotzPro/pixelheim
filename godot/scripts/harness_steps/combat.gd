@@ -74,12 +74,20 @@ func step_die() -> void:
 func step_cast() -> void:
 	# A foe where the skill reaches - two steps away, a step for a blow
 	# (PIX-410) - then the first skill: the strike, the flash, the log.
-	# `--skill N` (PIX-396): the dock's Nth skill.
-	var index := int(flags.value("--skill", "1")) - 1
+	# `--skill N` (PIX-396): the dock's Nth skill, or any the hero knows by its
+	# name (ice_armour), put on the first key; `--crowd N`, so many foes, `--foe`
+	# of that kind.
+	var asked := flags.value("--skill", "1")
+	if not asked.is_valid_int():
+		Skills.bind(GameState.hero, Harness.key_of(asked), 0)
+		asked = "1"
+	var index := int(asked) - 1
 	var docked: Array = Skills.docked(GameState.hero)
 	var at: Vector2i = world.player_cell + Vector2i(1 if index < docked.size() and docked[index].get("reach", "") in ["melee", "sweep"] else 2, 0)
 	world.player.health.invulnerable = true
-	world.foes.spawn_enemy("orc", at, world.map.region_at(at))
+	for nth in int(flags.value("--crowd", "1")):
+		var cell: Vector2i = at + [Vector2i.ZERO, Vector2i(1, -1), Vector2i(1, 1), Vector2i(2, 0), Vector2i(0, 2), Vector2i(0, -2), Vector2i(3, 1), Vector2i(3, -1)][nth % 8]
+		world.foes.spawn_enemy(flags.value("--foe", "orc"), cell, world.map.region_at(cell))
 	world.player.face(Vector2.RIGHT)
 	await h.get_tree().create_timer(0.2).timeout
 	world.player.skills.cast(index)
@@ -412,8 +420,9 @@ func _wants_potion() -> bool:
 
 ## `skilled`: the hero's skills used as a player does who presses what they
 ## can pay for: under half their health the smallest heal that makes them
-## whole (else the largest), otherwise the strongest strike that reaches,
-## never into a raised guard. True when one went.
+## whole (else the largest), otherwise a ward or a boon that isn't on them
+## already, then the strongest strike that reaches, never into a raised guard.
+## True when one went.
 func _cast_skill() -> bool:
 	var hero := world.player
 	if not flags.has("skilled") or not hero.skills.can_cast():
@@ -428,13 +437,20 @@ func _cast_skill() -> bool:
 		var skill: Dictionary = docked[index]
 		if skill.is_empty() or Skills.cast_block(GameState.hero, skill) != "" or (int(skill.get("hpCost", 0)) > 0 and hurt):
 			continue
+		# What it left last time still runs: not again yet.
+		if hero.lasting.share_left(skill["key"]) > 0.0:
+			continue
 		var value := 0.0
 		if skill["kind"] == "heal":
 			var mended := Skills.heal_power(GameState.hero, GameState.pack, skill)
 			# Over any strike's; past what is missing, less is better.
 			value = 0.0 if not hurt else 1000.0 + (mended if mended < missing else 2.0 * missing - mended * 0.001)
+		elif skill["kind"] == "self":
+			value = 0.0 if foes.is_empty() else 100.0 - int(skill["mpCost"])
 		else:
-			value = float(skill["multiplier"]) * hero.skills.skill_targets(skill, foes).size()
+			var struck: int = hero.skills.skill_targets(skill, foes).size()
+			# A field's comes again each second, on as many as it may strike.
+			value = float(skill["multiplier"]) * mini(struck, int(skill.get("field", {}).get("strikes", struck))) * float(skill.get("field", {}).get("seconds", 1.0))
 		if value > worth:
 			worth = value
 			best = index

@@ -405,7 +405,7 @@ DAWN = tones('flame4 crown4 crown3 crown2 crown1')
 
 
 def sword(cel, x, lit):
-    """The great sword, its point down at row 45: a blade with a ridge, a guard that droops, a grip, a pommel."""
+    """The great sword, its point down at row 45: a blade with a ridge, a guard bent down along it, a grip, a pommel."""
     key = dict(zip('abcde', lit))
     cel.map(x - 9, 0, ('........bbb........',
                        '.......babcd.......',
@@ -417,10 +417,12 @@ def sword(cel, x, lit):
                        '........ddd........',
                        '........bcd........',
                        '........bcd........',
-                       '.bb....aaaaa....bb.',
-                       'babbbaaaabbbbbbbbcd',
-                       'cccccccbbbcccccccdd',
-                       '.dd...ddcccdd...dd.'), key)
+                       '......aaaaaaa......',
+                       '...bbbbbaaabbbbb...',
+                       '.bbbccccbbbccccbcc.',
+                       'babc..ddcccdd..cbcd',
+                       'bc...............cd',
+                       'cd...............dd'), key)
     for y in range(14, 46):  # it narrows by steps to its point
         cel.map(x - 3, y, ('dbbaccd' if y < 31 else '.dbacd.' if y < 40 else '..bad..' if y < 44 else '...a...',), key)
 

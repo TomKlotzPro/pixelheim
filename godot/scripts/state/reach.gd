@@ -27,7 +27,8 @@ static func swing(attack: String) -> Dictionary:
 	return swings.get(attack, swings["sword"])
 
 
-## A damage skill's reach, by the kind it names (melee, ranged or burst).
+## A damage skill's reach, by the kind it names (combat.json's reach.skills
+## says what each is).
 static func skill(entry: Dictionary) -> Dictionary:
 	return rules()["skills"][String(entry["reach"])]
 
@@ -133,8 +134,10 @@ static func turned(from: Vector2, facing: Vector2, spots: Array[Vector2], radii:
 
 ## Who a damage skill strikes among the foes at `spots`, by index: the
 ## nearest it reaches, those ahead of `facing` first; for an area skill
-## every foe in its area as well (a melee one's or a burst's round the hero,
-## a ranged one's round that foe). None when no foe is in reach.
+## every foe in its area as well (round that foe for one with an `around`, a
+## ranged one, a step or a charge; else round the hero, or before them within
+## its `arc`); for a chain the nearest others, each from the last. None when
+## no foe is in reach.
 static func targets(from: Vector2, facing: Vector2, spots: Array[Vector2], radii: Array[float], entry: Dictionary) -> Array[int]:
 	var reach := skill(entry)
 	var first := -1
@@ -150,14 +153,24 @@ static func targets(from: Vector2, facing: Vector2, spots: Array[Vector2], radii
 			first = i
 	if first < 0:
 		return []
-	if not entry.get("area", false):
-		return [first]
-	var around := {"cells": reach["around"]} if reach.has("around") else reach
-	var centre := spots[first] if reach.has("around") else from
-	var hit: Array[int] = []
-	for i in spots.size():
-		if i == first or lands(centre, Vector2.ZERO, spots[i], radii[i], around):
-			hit.append(i)
+	var hit: Array[int] = [first]
+	if entry.get("area", false):
+		var around := {"cells": reach["around"]} if reach.has("around") else reach
+		var centre := spots[first] if reach.has("around") else from
+		var way := from.direction_to(spots[first]) if around.has("arc") else Vector2.ZERO
+		for i in spots.size():
+			if i != first and lands(centre, way, spots[i], radii[i], around):
+				hit.append(i)
+	for _leap in int(entry.get("chain", 0)):
+		var last := spots[hit[-1]]
+		var next := -1
+		for i in spots.size():
+			if i not in hit and lands(last, Vector2.ZERO, spots[i], radii[i], rules()["skills"]["chain"]) \
+					and (next < 0 or last.distance_squared_to(spots[i]) < last.distance_squared_to(spots[next])):
+				next = i
+		if next < 0:
+			break
+		hit.append(next)
 	return hit
 
 
@@ -188,9 +201,14 @@ static func spread(from: Vector2, spots: Array[Vector2], radii: Array[float], fi
 ## Where a step from `from` to the foe at `to` lands (Shadowstep, PIX-455):
 ## `edge` past its feet, where it would stand by the hero (EnemyStance.edge_of),
 ## on its far side, else round it to beside it: the first spot `open` takes.
-## `from` when it takes none, the blow struck from where the hero stands.
-static func landing(from: Vector2, to: Vector2, edge: float, open: Callable) -> Vector2:
+## `near` for a charge: on the hero's own side of it. `from` when it takes
+## none, the blow struck from where the hero stands.
+static func landing(from: Vector2, to: Vector2, edge: float, open: Callable, near := false) -> Vector2:
+	if near and from.distance_to(to) <= edge:
+		return from
 	var past := (to - from).normalized() if to != from else Vector2.RIGHT
+	if near:
+		past = -past
 	for turn in STEP_TURNS:
 		var spot := to + past.rotated(deg_to_rad(turn)) * edge
 		if open.call(spot):

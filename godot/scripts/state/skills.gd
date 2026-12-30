@@ -16,12 +16,48 @@ const BLURBS := {
 }
 
 
+## Every skill of a class, its paths' all together. A hero's own are `own`.
 static func tree(role_id: String) -> Array:
 	return Bestiary.skill_tree(role_id)
 
 
 static func node(role_id: String, node_id: String) -> Dictionary:
 	return Catalog.one(tree(role_id), node_id)
+
+
+## [role, path] -> its skills, kept until the data is read again.
+static var _grown := {}
+static var _grown_at := -1
+
+
+## The skills of a class that grow on `path_id` (a first step's id; "" for a
+## hero who walks none yet): the craft, which every hero of the class has and
+## whose skills name no path, and that path's own.
+static func grown(role_id: String, path_id: String) -> Array:
+	if _grown_at != Text.generation:
+		_grown = {}
+		_grown_at = Text.generation
+	var key := role_id + ":" + path_id
+	if not _grown.has(key):
+		_grown[key] = tree(role_id).filter(func(entry: Dictionary) -> bool: return entry.get("path", path_id) == path_id)
+	return _grown[key]
+
+
+## The skills every hero of a class comes to use, whatever their path, in the
+## order they open: the first is the one they begin with.
+static func craft(role_id: String) -> Array:
+	return grown(role_id, "").filter(func(entry: Dictionary) -> bool: return entry["kind"] == "active")
+
+
+## The hero's own tree: a fire mage never learns ice.
+static func own(hero: HeroState) -> Array:
+	return grown(hero.role_id, path_of(hero))
+
+
+## The path the hero walks, by its first step, "" before they choose one.
+static func path_of(hero: HeroState) -> String:
+	var walked := HeroRules.walked(hero)
+	return "" if walked.is_empty() else String(walked[0])
 
 
 ## Forgetting (PIX-86): every bought skill, for its point back, at 20 gold a
@@ -59,6 +95,58 @@ static func forget_cost(hero: HeroState) -> int:
 	return FORGET_GOLD_PER_SKILL * forgettable(hero).size() if FORGOT_SKILLS in hero.forgot else 0
 
 
+## Every skill but the one they were born with taken out of the hero, and
+## every rank beyond the tree, with what they grew; their points are the
+## caller's to give back.
+static func take_back(hero: HeroState) -> void:
+	var born: String = Catalog.skill_roots(hero.role_id)[0]
+	for node_id: String in hero.skill_nodes:
+		var known := node(hero.role_id, node_id)
+		var grew: Dictionary = Bestiary.gone_skills().get(node_id, {}) if known.is_empty() else known.get("grantStats", {})
+		for stat: String in ["maxHp", "maxMp"]:
+			hero.stats[stat] = int(hero.stats[stat]) - int(grew.get(stat, 0))
+		if node_id != born and node_id in hero.skill_dock:
+			hero.skill_dock[hero.skill_dock.find(node_id)] = ""
+	for track: Dictionary in beyond_tracks():
+		hero.stats["maxHp"] = int(hero.stats["maxHp"]) - int(track.get("maxHp", 0)) * int(hero.beyond.get(track["id"], 0))
+	hero.beyond = {}
+	hero.skill_nodes.assign([born])
+	if not hero.skill_dock.is_empty():
+		place_on_dock(hero, born)
+	hero.hp = mini(hero.hp, int(hero.stats["maxHp"]))
+	hero.mp = mini(hero.mp, int(hero.stats["maxMp"]))
+
+
+## The skill points a hero of `level` has earned: one a level, one more a rank.
+static func earned(level: int) -> int:
+	return level - 1 + HeroRules.rank_index(level)
+
+
+## A save from before the paths had skills of their own, set in the trees as
+## they grow now: steps taken on two paths become the last one's whole line,
+## and a hero who knows a skill that isn't on their tree, or not what it
+## follows, has every point back to spend again. True when they do.
+static func settle(hero: HeroState) -> bool:
+	var walked := HeroRules.walked(hero)
+	if not walked.is_empty():
+		var last := HeroRules.path_node(walked[-1])
+		var line := Bestiary.path_nodes().filter(func(step: Dictionary) -> bool:
+			return step["roleId"] == last["roleId"] and step["branch"] == last["branch"] and int(step["tier"]) <= int(last["tier"])
+		).map(func(step: Dictionary) -> String: return step["id"])
+		if line != walked:
+			hero.path = line
+			hero.spec = line[0]
+	var mine := own(hero)
+	var fits := func(node_id: String) -> bool:
+		var entry: Dictionary = Catalog.one(mine, node_id)
+		return not entry.is_empty() and (not entry.has("requires") or entry["requires"] in hero.skill_nodes)
+	if Catalog.skill_roots(hero.role_id)[0] in hero.skill_nodes and hero.skill_nodes.all(fits):
+		return false
+	take_back(hero)
+	hero.skill_points = earned(hero.level)
+	return true
+
+
 ## The stat points spent, by stat: what a stat holds past the role's start,
 ## less what the trophies on the house's shelf lend it (Town.trophy_stat_delta).
 static func spent_stats(hero: HeroState, trophies: Array) -> Dictionary:
@@ -87,12 +175,17 @@ static func forget_training_cost(hero: HeroState, spent: Dictionary) -> int:
 	return spent_points(spent) * hero.level if FORGOT_TRAINING in hero.forgot else 0
 
 
-## A point to spend, not yet owned, its parent owned (canBuyNode), and the
-## level its tier asks (skillTierLevels: 1, 3, 6, 9, 11 and 14, PIX-233).
+## A point to spend, on the hero's own tree, not yet owned, its parent owned
+## (canBuyNode), and the level its tier asks (skillTierLevels).
 static func can_buy(hero: HeroState, entry: Dictionary) -> bool:
-	if hero.skill_points <= 0 or entry["id"] in hero.skill_nodes or hero.level < tier_level(entry):
+	if hero.skill_points <= 0 or entry["id"] in hero.skill_nodes or hero.level < tier_level(entry) or not on_tree(hero, entry):
 		return false
 	return not entry.has("requires") or entry["requires"] in hero.skill_nodes
+
+
+## Whether a skill grows on this hero's tree.
+static func on_tree(hero: HeroState, entry: Dictionary) -> bool:
+	return not entry.has("path") or entry["path"] == path_of(hero)
 
 
 ## Whether a skill point has something to buy now (PIX-207): a node of the
@@ -104,12 +197,12 @@ static func can_spend(hero: HeroState) -> bool:
 
 ## A point to spend and a node of the tree to spend it on.
 static func tree_open(hero: HeroState) -> bool:
-	return hero.skill_points > 0 and tree(hero.role_id).any(func(entry: Dictionary) -> bool: return can_buy(hero, entry))
+	return hero.skill_points > 0 and own(hero).any(func(entry: Dictionary) -> bool: return can_buy(hero, entry))
 
 
-## Every node of the hero's tree learned (PIX-217).
+## Every node of the hero's tree learned (PIX-217), their path's too.
 static func tree_whole(hero: HeroState) -> bool:
-	return tree(hero.role_id).all(func(entry: Dictionary) -> bool: return entry["id"] in hero.skill_nodes)
+	return path_of(hero) != "" and own(hero).all(func(entry: Dictionary) -> bool: return entry["id"] in hero.skill_nodes)
 
 
 ## Beyond the tree (PIX-217): capped tracks a whole tree's spare points buy.
@@ -130,21 +223,25 @@ static func all_learned(hero: HeroState) -> bool:
 	return tree_whole(hero) and beyond_tracks().all(func(track: Dictionary) -> bool: return int(hero.beyond.get(track["id"], 0)) >= int(track["cap"]))
 
 
-## The level a node's tier opens at (skillTierLevels). Each tier opens at the
-## level a hero's points (one a level, one more a rank) would outrun the
-## nodes already open, the latest it can: a point earned always has a node
-## to buy until the tree is whole and the ranks beyond take the rest
-## (PIX-233; with tiers at 10, 13 and 17 a level-9 hero had a point and
-## nothing to spend it on).
+## The level a node's tier opens at (skillTierLevels): the craft's bough on
+## one ladder, a path's two on another, which starts at the level the path
+## is chosen. The two together open just ahead of a hero's points (one a
+## level, one more a rank): a point earned always has a node to buy, a
+## choice of two or more once a path is walked, until the tree is whole at
+## 15 and the ranks beyond take the rest (PIX-233).
 static func tier_level(entry: Dictionary) -> int:
-	var levels: Array = Bestiary.skill_tier_levels()
-	return int(levels[clampi(int(entry.get("tier", 0)), 0, levels.size() - 1)])
+	var levels: Array = Bestiary.skill_tier_levels()["path" if entry.has("path") else "craft"]
+	return int(levels[int(entry["tier"])])
 
 
-## The level the hero's next tier opens at, 0 once every tier is open.
+## The level the hero's next tier opens at, 0 once every tier is open. A hero
+## with no path yet waits for theirs too.
 static func next_tier_level(hero: HeroState) -> int:
 	var next := 0
-	for entry: Dictionary in tree(hero.role_id):
+	var first := int(Bestiary.skill_tier_levels()["path"][0])
+	if path_of(hero) == "" and hero.level < first:
+		next = first
+	for entry: Dictionary in own(hero):
 		var opens := tier_level(entry)
 		if opens > hero.level and (next == 0 or opens < next):
 			next = opens
@@ -154,10 +251,12 @@ static func next_tier_level(hero: HeroState) -> int:
 ## What a point with nothing to buy yet is waiting for (PIX-233): the level
 ## the next skills open at, "" when a point can be spent or none is waiting.
 static func next_skills_note(hero: HeroState) -> String:
-	var next := next_tier_level(hero)
-	if hero.skill_points <= 0 or can_spend(hero) or next == 0:
+	if hero.skill_points <= 0 or can_spend(hero):
 		return ""
-	return Text.t("Next skills at level %d.") % next
+	if path_of(hero) == "" and Ranks.pending_tier(hero) == 1:
+		return Text.t("Choose your path: your next skills grow on it.")
+	var next := next_tier_level(hero)
+	return "" if next == 0 else Text.t("Next skills at level %d.") % next
 
 
 ## Casters spend mana, fighters endurance (resourceLabel).
@@ -194,13 +293,13 @@ static func stamina_regen(hero: HeroState) -> int:
 ## id, or "path" for the signature (one at a time, whichever step it is).
 static func hero_skills(hero: HeroState) -> Array:
 	var skills: Array = []
-	var nodes := tree(hero.role_id)
+	var nodes := own(hero)
 	for entry: Dictionary in nodes:
 		if entry["kind"] != "active" or entry["id"] not in hero.skill_nodes:
 			continue
 		var skill: Dictionary = entry["skill"].duplicate()
 		for upgrade: Dictionary in nodes:
-			if upgrade["kind"] == "upgrade" and upgrade["id"] in hero.skill_nodes and upgrade.get("requires") == entry["id"]:
+			if upgrade["kind"] == "upgrade" and upgrade["id"] in hero.skill_nodes and bettered(upgrade) == entry["id"]:
 				skill.merge(upgrade["patch"], true)
 		skill["key"] = entry["id"]
 		skills.append(priced(hero, skill))
@@ -212,6 +311,12 @@ static func hero_skills(hero: HeroState) -> Array:
 	return skills
 
 
+## The skill an upgrade betters: the one it follows, unless it says another
+## (`betters`: one of the craft's, from a path's bough).
+static func bettered(upgrade: Dictionary) -> String:
+	return upgrade.get("betters", upgrade.get("requires", ""))
+
+
 ## What learning `entry` changes in this hero's own numbers, for the Skills
 ## page's card: [what, before, after] each, the hero as they are on the side
 ## they stand on. An active skill changes none: it brings numbers of its own.
@@ -221,9 +326,12 @@ static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> 
 	var after := HeroState.from_dict(hero.to_dict())
 	before.skill_nodes.erase(entry["id"])
 	for side: HeroState in [before, after]:
-		# An upgrade out of reach still betters its skill.
-		if entry.has("requires") and entry["requires"] not in side.skill_nodes:
-			side.skill_nodes.append(entry["requires"])
+		# An upgrade out of reach still betters its skill, and a path not yet
+		# walked is walked for the look of it.
+		if not on_tree(side, entry):
+			side.path = [entry["path"]]
+		if entry["kind"] == "upgrade" and bettered(entry) not in side.skill_nodes:
+			side.skill_nodes.append(bettered(entry))
 	if not known:
 		after.skill_nodes.append(entry["id"])
 	var grants: Dictionary = entry.get("grantStats", {})
@@ -235,12 +343,15 @@ static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> 
 		if was != now:
 			rows.append([what, was, now])
 	if entry["kind"] == "upgrade":
-		var was := _known(before, entry["requires"])
-		var now := _known(after, entry["requires"])
+		var was := _known(before, bettered(entry))
+		var now := _known(after, bettered(entry))
 		if now["kind"] == "heal":
 			row.call(Text.t("Heals"), str(heal_power(before, pack, was)), str(heal_power(after, pack, now)))
-		else:
+		elif now["kind"] == "damage":
 			row.call(Text.t("Damage"), str(shown_power(before, pack, was)), str(shown_power(after, pack, now)))
+		for part: String in ["field", "summon"]:
+			row.call(Text.t("Lasts"), _seconds(float(was.get(part, {}).get("seconds", 0))), _seconds(float(now.get(part, {}).get("seconds", 0))))
+		row.call(Text.t("They are"), str(int(was.get("summon", {}).get("count", 0))), str(int(now.get("summon", {}).get("count", 0))))
 		var mark: Dictionary = now.get("inflicts", {})
 		if not mark.is_empty():
 			var had: Dictionary = was["inflicts"]
@@ -270,9 +381,12 @@ static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> 
 const SHARES := {
 	"critChance": "Crit chance", "lowHpBonus": "Below 30% HP", "lifeSteal": "Your blows heal",
 	"skillPower": "Skill power", "healBonus": "Your heals", "goldBonus": "Gold from kills", "moveSpeed": "Pace",
+	"blowPower": "Your blows", "wardBonus": "Your wards", "summonPower": "Those you call", "skillCrit": "Skills crit", "castHaste": "Skills sooner",
+	"thorns": "Given back", "regen": "Health a second", "ailPower": "Burns and poisons", "risesOnce": "You rise with",
+	"againstBurn": "On the burning", "againstChill": "On the chilled", "againstPoison": "On the poisoned", "againstStun": "On the stunned",
 }
 ## An ailment's chance, as `change` calls it.
-const INFLICTS := {"stun": "Stun chance", "poison": "Poison chance", "burn": "Burn chance"}
+const INFLICTS := {"stun": "Stun chance", "poison": "Poison chance", "burn": "Burn chance", "chill": "Chill chance"}
 
 
 static func _share(value: float) -> String:
@@ -387,9 +501,29 @@ static func shown_power(hero: HeroState, pack: InventoryState, skill: Dictionary
 
 
 ## What a healing skill restores: its power and what it mends in any hands
-## (`flat`), with the passives that bless heals (PIX-190).
+## (`flat`), with the passives that bless heals (PIX-190); a strike that mends
+## as well, its `mends` in place of its power.
 static func heal_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
-	return roundi((skill_power(hero, pack, skill) + int(skill.get("flat", 0))) * (1.0 + float(HeroRules.passives(hero, pack)["healBonus"])))
+	var power := skill_power(hero, pack, skill) if skill["kind"] == "heal" else roundi(HeroRules.effective_stat(hero, pack, skill["stat"]) * float(skill.get("mends", 0.0)))
+	return roundi((power + int(skill.get("flat", 0))) * (1.0 + float(HeroRules.passives(hero, pack)["healBonus"])))
+
+
+## What a skill's ward takes in the hero's place.
+static func ward_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
+	var ward: Dictionary = skill["ward"]
+	var power := HeroRules.effective_stat(hero, pack, skill["stat"]) * float(ward["multiplier"]) + int(ward["flat"])
+	return roundi(power * (1.0 + float(HeroRules.passives(hero, pack)["wardBonus"])))
+
+
+## How hard those `skill` calls strike, before each one's own share of it
+## (summons.json), and how long they stay: the passive that lends them strength
+## lends them as much time.
+static func summon_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> float:
+	return HeroRules.effective_stat(hero, pack, skill["stat"]) * float(skill["summon"].get("power", 1.0)) * (1.0 + float(HeroRules.passives(hero, pack)["summonPower"]))
+
+
+static func summon_seconds(hero: HeroState, pack: InventoryState, skill: Dictionary) -> float:
+	return float(skill["summon"]["seconds"]) * (1.0 + float(HeroRules.passives(hero, pack)["summonPower"]))
 
 
 static func carry_capacity(hero: HeroState, pack: InventoryState) -> int:
@@ -435,7 +569,7 @@ static func measures(stat: String, hero: HeroState, pack: InventoryState) -> Arr
 		if skill.get("stat") == stat:
 			if skill.get("kind") == "heal":
 				heal = maxi(heal, heal_power(hero, pack, skill))
-			else:
+			elif skill.get("kind") == "damage":
 				strike = maxi(strike, shown_power(hero, pack, skill))
 	if strike >= 0:
 		out.append({"says": Text.t("skill power %d") % strike, "name": Text.t("Skill power"), "value": str(strike)})

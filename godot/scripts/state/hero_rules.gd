@@ -15,12 +15,25 @@ const ARMOR_SLOTS := ["body", "offhand", "head", "hands", "feet", "neck", "ring1
 ## blow that doesn't shove the hero ("noStagger"), a fight's first blow
 ## taken whole ("blocksFirstBlow", the Aegis's rule) and wolves that stand
 ## and fight a hero they would run from ("wolvesStand").
+## The paths' own (30 December): swings ("blowPower"), wards ("wardBonus") and
+## the dead or the beasts called up ("summonPower") a share stronger; skills
+## that crit ("skillCrit") and follow each other sooner ("castHaste"); a share
+## of a blow given back ("thorns") and of the whole health regained a second
+## ("regen"); burns and poisons that bite harder ("ailPower"), stuns that hold
+## longer ("stunTurns"), chains that leap further ("chainMore"); more damage to
+## a foe already ailing ("againstBurn"...); an ailment that passes on as its
+## foe falls ("spreads"); and getting up once, at that share of their health
+## ("risesOnce", PlayerHealth.rises).
 const NO_PASSIVES := {
 	"defense": 0, "carryBonus": 0, "critChance": 0.0, "killRefundMp": 0,
 	"goldBonus": 0.0, "lowHpBonus": 0.0, "stunResist": false, "poisonResist": false,
 	"attackInflict": null, "moveSpeed": 0.0, "dodgeCooldown": 0.0, "dodgeCrit": false,
 	"lifeSteal": 0.0, "skillPower": 0.0, "healBonus": 0.0,
 	"noStagger": false, "blocksFirstBlow": false, "wolvesStand": false,
+	"blowPower": 0.0, "wardBonus": 0.0, "summonPower": 0.0, "skillCrit": 0.0, "castHaste": 0.0,
+	"thorns": 0.0, "regen": 0.0, "ailPower": 0.0, "stunTurns": 0, "chainMore": 0,
+	"againstBurn": 0.0, "againstChill": 0.0, "againstPoison": 0.0, "againstStun": 0.0,
+	"spreads": "", "risesOnce": 0.0,
 	# The uniques' own (Uniques), each on one piece in the world.
 	"softStep": false, "missesFirstShot": false, "fourthRings": false, "sparesPotion": false,
 	"paysTheFerryman": false, "deadKeepOff": false, "knowsChests": false, "freezesBack": false,
@@ -30,6 +43,7 @@ const NO_PASSIVES := {
 ## no more than 60% sooner.
 const MAX_MOVE_SPEED := 0.4
 const MAX_DODGE_CUT := 0.6
+const MAX_CAST_HASTE := 0.35
 
 
 ## Base stat plus everything worn (effectiveStat).
@@ -114,25 +128,30 @@ static func path_node(id: String) -> Dictionary:
 
 
 ## Owned passive skills plus the deepest path step (getPassives + activeNode),
-## then the quirks `pack` wears (PIX-621): last, so a worn bite (Frostweave's
-## chill) is the one that lands over the tree's.
+## the quirks `pack` wears (PIX-621), then what a skill lends them for now.
+## Of two bites of one kind the harder is the one that lands, whichever comes
+## first; of two kinds the last (a worn one, Frostweave's chill, over the
+## tree's).
 static func passives(hero: HeroState, pack: InventoryState) -> Dictionary:
 	var merged := NO_PASSIVES.duplicate()
 	var sources: Array = []
 	var path := walked(hero)
 	if not path.is_empty():
 		sources.append(path_node(path[-1]).get("passive", {}))
-	for node: Dictionary in Skills.tree(hero.role_id):
+	for node: Dictionary in Skills.own(hero):
 		if node["kind"] == "passive" and node["id"] in hero.skill_nodes and node.has("passive"):
 			sources.append(node["passive"])
 	for quirk_id: String in pack.worn_quirks():
 		sources.append(Economy.quirks()["all"][quirk_id]["passive"])
+	for boon in hero.boons:
+		sources.append(boon["passive"])
 	for effects: Dictionary in sources:
 		for key: String in effects:
 			if key == "attackInflict":
-				# The deepest node's bite: the tree lists it after the one it betters.
-				if effects[key] != null:
+				if effects[key] != null and (merged[key] == null or merged[key]["kind"] != effects[key]["kind"] or _bite(effects[key]) > _bite(merged[key])):
 					merged[key] = effects[key]
+			elif key == "spreads":
+				merged[key] = effects[key]
 			elif NO_PASSIVES[key] is bool:
 				merged[key] = merged[key] or effects[key]
 			else:
@@ -144,7 +163,42 @@ static func passives(hero: HeroState, pack: InventoryState) -> Dictionary:
 			merged[key] += float(track.get(key, 0.0)) * rank
 	merged["moveSpeed"] = minf(merged["moveSpeed"], MAX_MOVE_SPEED)
 	merged["dodgeCooldown"] = minf(merged["dodgeCooldown"], MAX_DODGE_CUT)
+	merged["castHaste"] = minf(merged["castHaste"], MAX_CAST_HASTE)
 	return merged
+
+
+## The owned passive skill that grants `key`, by its name: what it shows is its
+## look's. "" for none.
+static func granted_by(hero: HeroState, key: String) -> String:
+	for node: Dictionary in Skills.own(hero):
+		if node["id"] in hero.skill_nodes and node.get("passive", {}).has(key):
+			return node["name"]
+	return ""
+
+
+## What a bite is worth, against another of its kind.
+static func _bite(bite: Dictionary) -> float:
+	return float(bite["chance"]) * int(bite["turns"]) * maxi(1, int(bite["power"]))
+
+
+## An ailment as this hero gives it: their burns and poisons harder
+## ("ailPower"), their stuns longer ("stunTurns").
+static func infliction(given: Variant, passives: Dictionary) -> Variant:
+	if not given is Dictionary:
+		return given
+	if given["kind"] == "stun":
+		return given if int(passives["stunTurns"]) == 0 else given.merged({"turns": int(given["turns"]) + int(passives["stunTurns"])}, true)
+	if float(passives["ailPower"]) == 0.0:
+		return given
+	return given.merged({"power": roundi(int(given["power"]) * (1.0 + float(passives["ailPower"])))}, true)
+
+
+## How much harder this hero strikes a foe ailing so.
+static func against(ailing: Array[String], passives: Dictionary) -> float:
+	var harder := 1.0
+	for kind in ailing:
+		harder += float(passives["against" + kind.capitalize()])
+	return harder
 
 
 ## Five ranks: 1, 5, 10, 15 and 20 (PIX-190 added the last).

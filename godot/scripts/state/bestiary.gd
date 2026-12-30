@@ -127,8 +127,16 @@ static func beyond_tracks() -> Array:
 	return _data()["beyondTree"]["tracks"]
 
 
-static func skill_tier_levels() -> Array:
+## The levels a bough's six tiers open at: the "craft" every hero of a class
+## has, and the "path" theirs grows once they walk one.
+static func skill_tier_levels() -> Dictionary:
 	return _data()["skillTierLevels"]
+
+
+## The skills no tree holds any more, by id: the stats each had given, to be
+## taken back from a hero who had learned one (Skills.take_back).
+static func gone_skills() -> Dictionary:
+	return _data()["goneSkills"]
 
 
 ## The named foes (PIX-156), by id.
@@ -508,17 +516,25 @@ static func matched_attack(level: int) -> float:
 	return attacks[middle] if attacks.size() % 2 == 1 else (attacks[middle - 1] + attacks[middle]) / 2.0
 
 
-## A skill that lands (heroSkillDamage): the skill's power, sharpened by
-## mastery of the foe's family, through the variance; skills pierce half
-## the foe's armour.
+## How much harder a hero strikes this one: near its end, if a passive of
+## theirs says so, and by their mastery of its family.
+static func harder(hero: HeroState, passives: Dictionary, fighter: Dictionary) -> float:
+	var near_end: bool = float(fighter["hp"]) / fighter["maxHp"] < 0.3
+	return (1.0 + (float(passives["lowHpBonus"]) if near_end else 0.0)) * (1.0 + mastery_bonus(hero.mastery, fighter["id"]))
+
+
+## A skill that lands (heroSkillDamage): the skill's power and what the
+## hero's passives add to it, through the variance; skills pierce half the
+## foe's armour.
 static func hero_skill_damage(hero: HeroState, pack: InventoryState, skill: Dictionary, fighter: Dictionary, roll: Callable) -> int:
-	# Skill-power passives (PIX-190) and the hero's mastery of the kind.
-	var raw := Skills.skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["skillPower"])) * (1.0 + mastery_bonus(hero.mastery, fighter["id"]))
+	var passives := HeroRules.passives(hero, pack)
+	var raw := Skills.skill_power(hero, pack, skill) * (1.0 + float(passives["skillPower"])) * harder(hero, passives, fighter)
 	return through_armor(variance(raw, roll), int(fighter["defense"]) / 2.0)
 
 
-## A swing that lands (heroAttackDamage): scaling stat plus weapon, crits,
-## execution bonus, mastery, through the monster's defense.
+## A swing that lands (heroAttackDamage): scaling stat plus weapon, what the
+## passives add to it, crits, execution bonus, mastery, through the monster's
+## defense.
 ## `song_crit`: what Loras's song adds when `inspired` (more with his horn, PIX-157).
 ## `extra_crit`: a crit chance from outside the hero's skills (PIX-179: a banner at home).
 static func hero_attack_damage(hero: HeroState, pack: InventoryState, fighter: Dictionary, inspired: bool, roll: Callable, song_crit := 0.12, extra_crit := 0.0) -> int:
@@ -533,9 +549,7 @@ static func hero_attack(hero: HeroState, pack: InventoryState, fighter: Dictiona
 	var crit: bool = chance > 0 and roll.call() < chance
 	if crit:
 		raw *= 1.5
-	if passives["lowHpBonus"] > 0 and float(fighter["hp"]) / fighter["maxHp"] < 0.3:
-		raw *= 1 + passives["lowHpBonus"]
-	raw *= 1 + mastery_bonus(hero.mastery, fighter["id"])
+	raw *= (1.0 + float(passives["blowPower"])) * harder(hero, passives, fighter)
 	return {"damage": through_armor(variance(raw, roll), int(fighter["defense"])), "crit": crit}
 
 

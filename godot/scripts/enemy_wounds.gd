@@ -13,6 +13,11 @@ extends RefCounted
 ## hardly ever bitten.
 const KNOCK_PUSH := 100.0
 const KNOCK_TIME := 0.12
+## What the hero's thorns take, as its number shows; how far what ailed a
+## fallen foe is passed on, and for how long.
+const THORNS := Color(0.72, 0.9, 0.55)
+const SPREADS_PX := 3.0 * MapView.TILE
+const SPREADS_TURNS := 4
 
 var foe: Enemy
 ## The shove of the last blow, and how long it has left.
@@ -170,8 +175,50 @@ func take_help(damage: int, by: Companion, heavy: bool) -> void:
 		foe.world.fx.skills.impact(foe, from, SkillFx.IMPACT_ALPHA, true)
 		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
 	chip(_turned(damage, from), Companion.BLOW, by.thud())
+	_boss_falls()
+
+
+## A boss no blow of the hero's fells has its moment too: its title, the
+## music cut.
+func _boss_falls() -> void:
 	if foe.dying and not foe.stood_down and foe.boss_like:
 		foe.world.foes.boss_fell(foe)
+
+
+## A skill's field struck it (PlayerLasting): the health, the number and the
+## ailment, but none of a blow's weight - no shove, no stop, no cry.
+func seared(damage: int, infliction: Variant, crit: bool) -> void:
+	if foe.dying or foe.faded or foe.state == EnemyState.PILE:
+		return
+	foe.attack.hero_struck = GameClock.played()
+	foe.peace.wake()
+	lose(damage, Color(1, 0.95, 0.85), crit)
+	_boss_falls()
+	_answer()
+	afflict(infliction)
+
+
+## Its own bite given back by the hero's thorns.
+func pricked(cost: int) -> void:
+	if cost <= 0 or foe.dying or foe.faded:
+		return
+	chip(cost, THORNS)
+	_boss_falls()
+
+
+## Fallen with what the hero's passive passes on ("spreads"): every foe near
+## it catches it, as strong as it was.
+func _passes_on() -> void:
+	var kind := String(HeroRules.passives(GameState.hero, GameState.pack)["spreads"])
+	var had := foe.ailments.of(kind)
+	if had.is_empty():
+		return
+	var passive := HeroRules.granted_by(GameState.hero, "spreads")
+	for other: Node in foe.get_tree().get_nodes_in_group("mobs"):
+		var near := other as Enemy
+		if near != null and near != foe and not near.dying and not near.faded and near.global_position.distance_to(foe.global_position) <= SPREADS_PX:
+			foe.world.fx.skills.leap(passive, foe.global_position, near)
+			near.wounds.afflict({"kind": kind, "chance": 1.0, "turns": SPREADS_TURNS, "power": had["power"]})
 
 
 ## A blow from someone else's hand (Ulla's old guard on the walls, Bram's
@@ -312,6 +359,7 @@ func _die() -> void:
 		foe.brain.interrupt()
 	if foe.trick != null:
 		foe.trick.died()
+	_passes_on()
 	foe.world.foes.on_enemy_died(foe)
 	lie_down()
 

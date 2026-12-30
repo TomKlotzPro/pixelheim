@@ -192,8 +192,12 @@ func wear(at_age: int) -> void:
 	age = at_age
 	var mine := Pets.kept(GameState.settlement, id)
 	called = mine["name"]
-	var art := Pets.sheet(id, age, mine["coat"])
 	fights = Pets.fights(id, age)
+	_draw_as(Pets.sheet(id, age, mine["coat"]))
+	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
+
+
+func _draw_as(art: Dictionary) -> void:
 	half = FigureArt.width(art) / 2.0
 	near = OFF + half * 0.9
 	if sprite != null:
@@ -211,7 +215,6 @@ func wear(at_age: int) -> void:
 	# A small one's strides are short: its paws keep up with the ground as fast
 	# as it ever walks, and never slide.
 	gait.quickest = maxf(Gait.MAX_FPS, HURRY / gait.stride)
-	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
 	if _shadow != null:
 		_shadow.queue_free()
 	_shadow = EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y)
@@ -263,6 +266,10 @@ func come_up() -> void:
 	if _by_bed != NO_CELL:
 		_quiet = SLEEPS_AFTER
 	reset_physics_interpolation()
+	_appear()
+
+
+func _appear() -> void:
 	if not GameState.settings.reduce_motion:
 		modulate.a = 0.0
 		create_tween().tween_property(self, "modulate:a", 1.0, FADES_S)
@@ -571,13 +578,19 @@ func _fight(foe: Enemy, delta: float) -> void:
 		return
 	var at := foe.global_position
 	var reach := reach_of(foe)
-	if absf(at.x - global_position.x) > reach + 3.0 or absf(at.y - global_position.y) > 8.0:
+	if not _at_side(at, reach):
 		_walk_to(_flank(at, reach), DASH if pounces() else HURRY, delta)
 	elif gait.rest(delta) or not gait.walking:
 		facing = _side_of(foe)
 		play("idle")
 	if ready and global_position.distance_to(at) <= reach + 6.0:
 		_raise(foe, false)
+
+
+## Whether it stands where it strikes a foe at `at` from, as it is drawn: on
+## one side of it.
+func _at_side(at: Vector2, reach: float) -> bool:
+	return absf(at.x - global_position.x) <= reach + 3.0 and absf(at.y - global_position.y) <= 8.0
 
 
 func reach_of(foe: Enemy) -> float:
@@ -652,7 +665,6 @@ func _land(on: int, counts := 1.0) -> void:
 	if foe == null or not _there(foe):
 		return
 	var had := int(foe.fighter["hp"])
-	var raw := Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]) * counts, GameState.roll)
 	Juice.flash(foe.sprite)
 	if afar():
 		world.fx.skills.play(fights["lands"], foe)
@@ -660,16 +672,21 @@ func _land(on: int, counts := 1.0) -> void:
 		world.fx.skills.impact(foe, global_position)
 	var first := not _struck_by_it.has(on)
 	_struck_by_it[on] = true
-	if first and _knows("shadow"):
-		raw = roundi(raw * FROM_THE_DARK)
-	foe.wounds.take_help(Bestiary.through_armor(raw, int(foe.fighter["defense"])), self, first and _knows("shadow"))
+	var sudden := first and _knows("shadow")
+	var takes := roundi(blow_on(foe) * counts * (FROM_THE_DARK if sudden else 1.0))
+	foe.wounds.take_help(takes, self, sudden)
 	dealt += maxi(0, had - int(foe.fighter["hp"]))
 	if first and _knows("hold"):
 		foe.wounds.freeze(HOLDS)
 	if _knows("claws"):
-		foe.wounds.afflict({"kind": "bleed", "chance": 1.0, "turns": BLEED_TURNS, "power": maxi(1, roundi(raw * BLEEDS))})
+		foe.wounds.afflict({"kind": "bleed", "chance": 1.0, "turns": BLEED_TURNS, "power": maxi(1, roundi(takes * BLEEDS))})
 	if _knows("sneeze"):
-		foe.wounds.afflict({"kind": "burn", "chance": 1.0, "turns": SCORCH_TURNS, "power": maxi(1, roundi(raw * SCORCHES))})
+		foe.wounds.afflict({"kind": "burn", "chance": 1.0, "turns": SCORCH_TURNS, "power": maxi(1, roundi(takes * SCORCHES))})
+
+
+## What a blow of its takes from `foe`.
+func blow_on(foe: Enemy) -> int:
+	return Bestiary.through_armor(Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]), GameState.roll), int(foe.fighter["defense"]))
 
 
 ## At those hunting the hero, the nearest first, as many as it draws: they turn

@@ -4,8 +4,8 @@ extends CharacterBody2D
 ## The action hero: the body the physics moves, what it is at now, the keys
 ## it answers and the order of its tick. What it does is its pieces': the
 ## walk, the roll and the ice (PlayerMoves), the weapon's blow (PlayerSwing),
-## the skills (PlayerSkills), struck, ailing and drinking (PlayerHealth), how
-## it is drawn (PlayerDrawing). What more than one of them reads is a field
+## the skills (PlayerSkills) and what they leave running (PlayerLasting),
+## struck, ailing and drinking (PlayerHealth), how it is drawn (PlayerDrawing). What more than one of them reads is a field
 ## here; the rest is its piece's own.
 
 ## The body that meets walls: a cell wide, less a few pixels.
@@ -56,6 +56,7 @@ var drawing := PlayerDrawing.new(self)
 var moves := PlayerMoves.new(self)
 var swing := PlayerSwing.new(self)
 var skills := PlayerSkills.new(self)
+var lasting := PlayerLasting.new(self)
 var health := PlayerHealth.new(self)
 
 ## The last cast or drink refused, said on the plate until one goes.
@@ -111,6 +112,7 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 	health.regen(delta)
+	lasting.tick(delta)
 	health.tick_drink(delta)
 	if _held_by_stun():
 		return
@@ -285,6 +287,9 @@ func _held_by_stun() -> bool:
 
 
 func die() -> void:
+	if lasting.rises():
+		return
+	lasting.clear()
 	dead = true
 	drawing.show_shadow(false)
 	_kept_until = -1.0

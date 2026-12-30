@@ -293,14 +293,6 @@ msgid "A blade of sea-glass edge on a pearl grip. It hums like a shell held to t
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "A blast of cold that can freeze the enemy solid."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "A blessed blow of righteous strength."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "A blood-red stone in plain silver. Gunnar's drivers wear them to arm-wrestle."
 msgstr ""
 
@@ -325,27 +317,11 @@ msgid "A coal at its heart that never quite goes out. Warm hands all winter."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "A coated dagger that leaves the enemy poisoned."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "A comb of polished shell with a long green hair caught in it. Seaweed. Probably."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "A cook's ladle, black iron, the handle wrapped in sailcloth. Tam carried it on the climb fifty years ago, and the sea gave it back. One of the relics the five left behind."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "A creeping rot that poisons for 4 seconds."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "A cruel arrowhead that leaves the wound poisoned."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "A crushing blow dealing heavy physical damage."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -405,19 +381,11 @@ msgid "A knuckle of something big, on a cord. It remembers being strong."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "A lash of stolen life for heavy magic damage."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "A little hammer, badly forged, from a burnt stead in the Ash Fields. An H is punched in its head."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "A mantle of moss and scale that death declines to touch. Crafted, never sold."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "A measured arrow to a weak point for heavy dexterity damage."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -493,10 +461,6 @@ msgid "A soldier's badge from Greyhold, the tower on it worn smooth by a thumb."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "A staggering bash that can stun the enemy for a second."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "A stone mortar from a burnt stead in the Ash Fields, cracked through and still green inside. VEX is scratched on the base."
 msgstr ""
 
@@ -510,10 +474,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "A very small, very cross yellow bird. It wants to go home."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "A ward of light that heals and purges all ailments."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -538,10 +498,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Aegis of the Ash"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Aimed Shot"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -613,10 +569,6 @@ msgid "At the very end of a road that was going to be finished."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Backstab"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Baked for the festival, won at the ring toss, eaten far too fast."
 msgstr ""
 
@@ -633,10 +585,6 @@ msgid "Banquet Ribs"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Barbed Arrow"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Beast Cleaver"
 msgstr ""
 
@@ -646,10 +594,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Bent from a thornwood bough and strung with gut. It bites back if you hold it wrong."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Berserk"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -694,10 +638,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Blackiron had one brakeman, and nothing ever moved him. Then he retired. The carts did not."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Blight"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -789,10 +729,6 @@ msgid "Caught off Saltmere this morning, or near enough."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Channels light to restore health."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Cheese Wheel"
 msgstr ""
 
@@ -822,10 +758,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Cold silver that hums faintly at night. The mind runs clearer."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Consecrate"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1021,10 +953,6 @@ msgid "Fingerless, so the hands can still shape a spell. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Fireball"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "First Courier's Boots"
 msgstr ""
 
@@ -1101,10 +1029,6 @@ msgid "Frost Lily"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Frost Nova"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Frostweave"
 msgstr ""
 
@@ -1141,15 +1065,11 @@ msgid "Glass cannon, loud spells"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Glass cannon. Fragile, but Fireball melts anything with a face."
+msgid "Glass cannon. Fire, frost, lightning or the forest: you choose what it fires."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "Gold Coins"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Grave Chill"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1225,10 +1145,6 @@ msgid "He always gave it back. \"Not today,\" he'd say, and he'd row home with a
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Healing light through gauntleted palms."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Health Potion"
 msgstr ""
 
@@ -1277,10 +1193,6 @@ msgid "Hollow, mana-soaked stems from the sunken marsh."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Holy fire that clings: damage now, burning after."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Holy support. Sturdy enough, and Mend keeps you in the fight."
 msgstr ""
 
@@ -1305,15 +1217,7 @@ msgid "Hunting Bow"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Hurls a fireball for heavy magic damage."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Icefin"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Ignite"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1393,10 +1297,6 @@ msgid "Its first owner breathes fire, and would like it back."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Judgement"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Keeps the cleric away."
 msgstr ""
 
@@ -1434,10 +1334,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Lantern Draught"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Lay on Hands"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1594,10 +1490,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Medal of the Tied Thread"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Mend"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1781,14 +1673,6 @@ msgid "Pixelheim"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Poison Blade"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Power Strike"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Pulled Stone"
 msgstr ""
 
@@ -1809,19 +1693,11 @@ msgid "Rabbit's Foot"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Rain of Arrows"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Ranger"
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "Ranger's Jerkin"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Reckless fury: massive damage, but it costs 8 HP."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1925,10 +1801,6 @@ msgid "Saltwood Buckler"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Sanctuary"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Sapphire Ring"
 msgstr ""
 
@@ -1953,19 +1825,11 @@ msgid "Sealed with the Crown's red wax, addressed to Elder Maren of Pixelheim. Y
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Searing radiance burns the enemy."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Sela's Stew Recipe"
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "Sergeant Smug's Bribes"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Sets the enemy ablaze, burning it for 3 seconds."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1977,15 +1841,7 @@ msgid "Shadow Dagger"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Shadowstep"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Shaft Cheese"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Shield Slam"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2010,10 +1866,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Smells of campfires and long roads."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Smite"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2054,10 +1906,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Someone walked far in these. Now it is your turn."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Soul Bolt"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2114,10 +1962,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Stormglass Wand"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Strikes a vital spot for heavy dexterity damage."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2293,10 +2137,6 @@ msgid "The city eats well, and Odo makes sure of it."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "The cold of the tomb: damage, and the enemy may freeze in fear."
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "The fifth of Maren's letters, the one she kept. Fifty years it said only \"Morvax\". Now it has an address: the forge at the top of the mountain road. A courier never reads the post."
 msgstr ""
 
@@ -2338,10 +2178,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "The seamstress swears it was black when she started."
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "The sky darkens. Everything under it regrets something."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2422,10 +2258,6 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Unscratched Shield"
-msgstr ""
-
-#: assets/data/catalog.json
-msgid "Vanish and reappear behind the enemy for a devastating strike."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4821,6 +4653,10 @@ msgid "Every skill has its own look now, from Shade's Puny Skills: fireballs fly
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every skill is drawn anew, on its card and in the world. A new one goes to a free key by itself, or asks which"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every skill reaches as its kind should: up close for a blow, from afar for a spell or an arrow, all around you for a burst, and the hero turns to the nearest foe in reach"
 msgstr ""
 
@@ -5777,6 +5613,10 @@ msgid "In a fight, a foe's level sits just over its own head, so you know whose 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In a game already begun, the points of what is gone are given back"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
 msgstr ""
 
@@ -5786,6 +5626,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In caves and rooms the hero never walks under the HUD: the view stops above it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In every class half the skills strike several foes at once, and one at least mends"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6137,10 +5981,6 @@ msgid "Light Feet"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Light Step"
-msgstr ""
-
-#: assets/data/changelog.json
 msgid "Light and Dark"
 msgstr ""
 
@@ -6294,6 +6134,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "MORVAX KNOWS YOU: the lich greets you by name, and his last words are for someone else"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Mages choose their school: fire, storm, frost or the forest, which is new. Nobody offers ice to a mage of fire any more"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8198,6 +8042,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Some evenings, before the lamps, hundreds of starlings come over Greyhold and turn as one. Look where they go down for the night."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Some paths call somebody to fight beside them: a wolf, a great bear, an old soldier of bones, a giant"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10209,6 +10057,10 @@ msgid "The skill tree looks like a tree: three named paths, tier badges from I t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The skills of all seven classes are thought out again: a trunk common to the class, then two boughs that belong to the path you choose at level 5"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The skills screen fits on narrow and tall screens too"
 msgstr ""
 
@@ -10597,6 +10449,10 @@ msgid "Their rocks and ridges are scorched with dead trees instead of green mesa
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "There is always something to learn with a point, and the greatest spells come between levels 10 and 15: the sky falls, the world tree rises, the throne of bones is set down"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
 msgstr ""
 
@@ -10670,6 +10526,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "To Each Light Its Colour"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "To Each Their Path"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11557,15 +11417,11 @@ msgid "+10% move speed, and kills refund 3 EN."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+10% move speed, and your dodge is ready a quarter sooner."
-msgstr ""
-
-#: assets/data/combat.json
 msgid "+10% move speed."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+15 carry weight, always."
+msgid "+12% crit chance. You never said whose charm it was."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11581,15 +11437,19 @@ msgid "+15% chance to crit for 1.5x damage."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+15% gold from victories."
+msgid "+15% gold from kills, and 2 MP back for each."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+15% skill power."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+2 DEF, a quicker roll, and a quarter of each blow returned."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "+2 DEF, always."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "+2 DEF, and your dodge is ready a quarter sooner."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11609,7 +11469,11 @@ msgid "+20 max HP, permanently."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+20 max MP and kills refund 2 more MP."
+msgid "+20% damage to foes already burning."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+20% damage to poisoned foes."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11617,11 +11481,11 @@ msgid "+25 max HP and +1 DEF, permanently."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+25% gold from kills."
+msgid "+25% damage against foes below 30% HP."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+25% more damage against enemies below 30% HP, and +5% crit."
+msgid "+25% gold from kills."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11629,15 +11493,39 @@ msgid "+3 DEF and +20 max HP, permanently."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "+3 DEF, +20 HP, and your wards hold 40% more."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+3 DEF, +20 max HP, and blows 20% heavier."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+3 DEF. Blades have complained."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "+3% skill power a rank"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+30 max HP and +1 DEF, permanently."
+msgid "+30 HP, and your heals mend a quarter more."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+30% crit, and your blades carry a rumour of venom."
+msgid "+30 max HP and +1 DEF."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+35% damage to foes slowed or frozen."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+4 DEF and quicker on your feet."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "+4 DEF. It itches in spring."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11653,6 +11541,10 @@ msgid "+8 HP a rank"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "1% of your health back each second, fight or no fight."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "5% of the damage you deal heals you."
 msgstr ""
 
@@ -11665,11 +11557,47 @@ msgid "8% of the damage you deal heals you."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A blessed blow."
+msgid "A ball of fire that bursts on every foe around the one it hits."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A bandage tied one-handed: health returns for 5 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A bang, a cloud, and a lot of coughing."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A blow you don't step back from, and a shield behind it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A bolt of raw magic, before it learns a school."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "A breath and a roar."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A cloud that takes your side."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A coat of ice takes the blows for 10 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A coat of ice."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A coated dagger: the foe stays poisoned for a while."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A creeping rot that poisons for 4 seconds."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11685,7 +11613,23 @@ msgid "A crushing blow."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "A flask breaks. Foes breathe what was in it for 4 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A foe that falls burning sets fire to those around it. +15% damage to burning foes."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A foe that falls poisoned poisons those around it. +10% damage to poisoned foes."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "A fortress that marches. +5 DEF, unstaggerable, stronger when bloodied."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A great heal, then 6 seconds of quick feet and spells."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11697,19 +11641,39 @@ msgid "A hammer of light falls."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "A hedge of thorns springs up round you, and drinks."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A jolt to the heart."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A knife that bounces from the first foe to three more."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "A knight in rusted mail walks the drowned road at the bottom of the marsh. He was buried in the bog a hundred years ago and has not noticed. The hands of the bog come up where he points."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A lance of pure force."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "A lance of pure force: enormous INT damage."
-msgstr ""
-
-#: assets/data/combat.json
 msgid "A lash of stolen life."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A little health back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A little health comes back each second, fight or no fight."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A little health comes back every second, in a fight or out of one."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A little health comes back every second. Best not to ask how."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11721,7 +11685,7 @@ msgid "A measured arrow."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A pall of rot over every foe in reach, poisoning them."
+msgid "A pall of rot hangs over them for 4 seconds."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11729,19 +11693,27 @@ msgid "A pall of rot."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "A piece of the sky falls on them all."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "A piece of the sky."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A roar and a wide swing that can stagger."
+msgid "A second sun, for as long as it takes."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A sheath of ice: +2 DEF and +5% move speed."
+msgid "A shard of ice that slows the foe it hits."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A shield blow with your full weight: heavy STR damage that may stun."
+msgid "A shell of magic takes the blows in your place for 8 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A shout that lands like a fist, on all of them."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11749,11 +11721,27 @@ msgid "A sickness with a name on it."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A staggering bash that can stun for a second."
+msgid "A small fire at your heart: health comes back for 6 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A snowstorm settles on them for 5 seconds, striking and slowing all it covers."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A snowstorm settles on them."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "A staggering bash."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A sword comes down for each of them."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A sword for each of them."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11765,15 +11753,11 @@ msgid "A troll steps into the road, palm out. The toll is one wagon."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A verdict of light."
+msgid "A vine that leaps from foe to foe and drinks for you."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A verdict of light: heal and full cleanse."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "A wall of fire rolls over every foe in reach and may set them burning."
+msgid "A wall of fire rolls over every foe before you and leaves them burning."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11781,7 +11765,15 @@ msgid "A wall of fire."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "A war cry that armies would follow."
+msgid "A wall of light, all the way round."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A ward of light that heals and purges all ailments."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A whip of thorns that catches at their feet."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11797,6 +11789,10 @@ msgid "A wide swing."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "A wire at shin height: a whole group trips, often stunned."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "A wire from behind."
 msgstr ""
 
@@ -11805,11 +11801,23 @@ msgid "A wire from behind: heavy DEX damage that may stun."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "A wolf at your side."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "A wolf comes out of the trees, on your side for 20 seconds."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "A word that unmakes wounds: massive heal and full cleanse."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "A yeti and its wolves come down off the lake shore!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Absolute Zero"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11837,6 +11845,10 @@ msgid "After a dodge your next strike is a sure crit, and your dodge is ready a 
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Aimed Shot"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Aimed Shot II"
 msgstr ""
 
@@ -11845,7 +11857,39 @@ msgid "Aimed Shot bites deeper."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "All is forgiven, poison included."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All is forgiven: health back, every ailment gone."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All of it on one foe: extreme DEX damage, maybe a stun."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All of you flowers at once: a great heal, no ailment left."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All the bones at once, for 20 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All the bones at once."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All the way round, blade first."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "All there"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All your weight behind one blow."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11853,11 +11897,23 @@ msgid "Alpha's Call"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "An arrow for each of them."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "An arrow for every foe in sight, and one more to be sure."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "An arrow for the last breath."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "An arrow for the last breath: enormous DEX damage."
+msgid "An old soldier gets up and fights for you for 25 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "An old soldier gets up."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11865,11 +11921,27 @@ msgid "And something on the hook that isn't a fish: a compass. It points at your
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Applause from an empty room."
+msgid "Another +25% damage below 30% HP, and +5% crit."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Arcane Lance"
+msgid "Arcane Bolt"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Arcane Bolt II"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Arcane Bolt hits harder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Arcane Ward"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Archdruid"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11878,6 +11950,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Arrows fall on every foe in reach."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Arrows fall on them for 3 seconds. An umbrella is no help."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11890,6 +11966,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Ash follows you like a court. Attacks burn far more often."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Asked for quietly."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11917,7 +11997,15 @@ msgid "At half health it stamps till the whole glade shakes."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Avalanche"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Avatar of Light"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Backstab"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11926,6 +12014,14 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Backstab cuts deeper."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Barbed Arrow"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bark Skin"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11961,11 +12057,23 @@ msgid "Behind it: a miner's lamp of solid gold."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Behind them, before they turn."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Bell of Judgement"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Berserk"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Berserk costs only 4 HP."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Between the shoulder blades: heavy DEX damage."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11977,7 +12085,27 @@ msgid "Black Harvest"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Black Rain"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Blade of Light"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Blessed Arms"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Blessed Hands"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Blight"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Blizzard"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11989,7 +12117,19 @@ msgid "Blood price"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Bloodcurdler"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Bloodthirst"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bloom"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bond"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11997,11 +12137,43 @@ msgid "Bone Armour"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Bone Cage"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Bone Knight"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Bone Shield"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bone Spears"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Bonelord"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bones take the blows."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bramble"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bramble II"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bramble Trap"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Bramble hits harder."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12013,11 +12185,11 @@ msgid "Bulwark of Faith"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Burn damage over time."
+msgid "Bursts on every foe near."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Calls a piece of the sky down: colossal INT damage."
+msgid "Call of the Wolf"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12025,7 +12197,11 @@ msgid "Captain Hale has laid down his watch."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Catch your breath mid-fight: restores health with your STR."
+msgid "Carnival of Blades"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Catch your breath, and some of your health with it."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12033,7 +12209,27 @@ msgid "Cave Troll"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Chain Lightning"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Channels light to restore health."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Charge"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Charged"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Charges spear first, thinks later. Dodge!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Choir of Dawn"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12065,15 +12261,39 @@ msgid "Claws up: strike its side or back."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Clear water from under the ice: a great heal that washes every ailment away."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Cleave"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Cold blast, may stun."
+msgid "Cold bursts out of you and freezes the foes around."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Consecrate burns hotter."
+msgid "Cold, patient, and hard to hurt: foes slow down around you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Conductor"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Conflagration"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Consecrate"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Consecrate burns longer, hotter, and nearly every foe on it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Constellation"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12085,11 +12305,15 @@ msgid "Constructs"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Count them later."
+msgid "Contagion"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Cross out the wound. Write 'whole'."
+msgid "Conviction"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Crown of Ice"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12101,11 +12325,19 @@ msgid "Crusader of Dawn"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Cryomancer"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Cuts purses. Slay it for more."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Cutthroat"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Dance of Knives"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12141,7 +12373,7 @@ msgid "Deathblow"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Deathless Step"
+msgid "Deathless"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12153,15 +12385,15 @@ msgid "Decay sends invitations. Attacks poison far more often."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Deep Breath"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Deep Freeze"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Deeper power"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "Devastating ambush."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12181,7 +12413,15 @@ msgid "Divine Storm"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Divine Storm II"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Divine Word"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Do not breathe in."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12189,7 +12429,31 @@ msgid "Doubt breaks on you first. +5 DEF, unstaggerable."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Down before the thunder says so."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Down before the thunder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Down they all go."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Drain Life"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Druid"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Each kill gives you 3 EN back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Earthshaker"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12205,15 +12469,31 @@ msgid "Evasion"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Every hoof, claw and wing you ever spared."
+msgid "Every foe in sight stops mid-step for 2 seconds. You don't."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Every war you ever won, swung at once."
+msgid "Every war you ever walked away from, at once."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Everything burns. Plain attacks can ignite; fire answers to you."
+msgid "Everyone who fell beside you, once more."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Everything burns, and it answers to you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Everything in sight stops. Even the sound."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Everything on one throw."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Everything with hooves, going your way."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12241,7 +12521,15 @@ msgid "Fafnyr's scales split with fire - the cave is burning!"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Faith in plate. +2 DEF, +20 HP, and the light hits back."
+msgid "Faith in plate. +2 DEF, +4% crit."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Faith takes the blows."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Falling Star"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12249,7 +12537,35 @@ msgid "Fan of Knives"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Fangs"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Fanned Flames"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Felled, you decline. Half your health, once every five minutes."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Felled, you get up: you swore to. Half your health, once every five minutes."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Felled, you rise from your ashes with half your health. Once every five minutes."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Felled? Deal again: up at 35% health, once every 5 minutes."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Fervour"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Field Dressing"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12269,11 +12585,15 @@ msgid "Fire Imp"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Fireball"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Fireball II"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Fireball burns brighter."
+msgid "Fireball burns hotter."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12285,7 +12605,15 @@ msgid "Firestorm"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Flame Cloak"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Flame Wave"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Flash Step"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12297,7 +12625,91 @@ msgid "Folded under its robe: the banner of a grey tower."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "For 10 seconds bones turn round you: they take the blows, and give 30% back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 10 seconds faith takes the blows."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 10 seconds fire wraps you: whoever strikes you is burnt for it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 10 seconds light takes the blows."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 10 seconds there are two of you: blows hit half as hard again."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 10 seconds, arrows bite harder and feet barely land."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 12 seconds your blows hit 25% harder, +10% crit."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 12 seconds your blows hit a third harder, and burn."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 12 seconds your blows hit harder, and burn."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 4 seconds the blade goes round. So do they."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 5 seconds it rains on every foe in sight, and it is not water."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 5 seconds knives dance round you on their own."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 7 seconds its roots strike and its leaves mend you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 8 seconds a cloud follows you, striking two at a time."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 8 seconds it takes the blows; yours hit 30% harder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "For 8 seconds the ground where you stand strikes your foes and mends you."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Foresight"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Foretold"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Four of you strike. They hit the wrong one."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Frailty"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Freezes the foes around."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Freezes their blood."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12309,11 +12721,31 @@ msgid "Frost Mammoth"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Frost Nova stuns far more reliably."
+msgid "Frost Nova"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Frost Wolf"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Frostbolt"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Frostbolt II"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Frostbolt hits harder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Frozen Spear"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Frozen Spring"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12361,6 +12793,14 @@ msgid "Grandmother Gulp yawns - and her tongue keeps coming!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Grave Chill"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Grave Pact"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Grave Touch"
 msgstr ""
 
@@ -12393,7 +12833,23 @@ msgid "Grimshade swells to fill the room - the shadows reach for you!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Ground Slam"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ground Slam II"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ground Slam hits harder. The ground holds a grudge."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Guardian"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Guardian Angel"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12417,15 +12873,55 @@ msgid "Heal and cleanse."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Heal the wound before its echo."
-msgstr ""
-
-#: assets/data/combat.json
 msgid "Heal what was about to happen."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Healing light."
+msgid "Healing light through gauntleted palms."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Heals and purges."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Heals and washes clean."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Health comes back for 8 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Health comes back, and back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Health grows back for 8 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Health grows back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Heard, weighed and hit: one blessed blow."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Heard, weighed, hit."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Heart of Oak"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Heart of the Wild"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Hearthfire"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12437,15 +12933,27 @@ msgid "Heavenfall"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Heavy magic damage."
-msgstr ""
-
-#: assets/data/combat.json
 msgid "Herald of Rot"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Here, and no further."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Here, then behind them. Every foe there feels it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Here, then there."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "High Judge"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Holds them where they stand."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12469,7 +12977,19 @@ msgid "Hollowmother unfolds, all limbs and hunger."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Holy Ground"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Holy Nova"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Holy Nova II"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Holy Nova hits harder."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12477,7 +12997,7 @@ msgid "Holy Vigour"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Holy fire that clings."
+msgid "Holy fire, right where you stand."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12493,7 +13013,7 @@ msgid "Holy steel sweeps every foe in reach."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Holy steel sweeps."
+msgid "Hourglass"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12502,6 +13022,18 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Hunter's Eye"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ice Armour"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ice that slows."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ignite"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12545,7 +13077,43 @@ msgid "Ironheart's furnace roars open!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "It goes through all of them, and it is still going."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It held last time."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It is not water."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "It knows the way."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It lands on your foe, and on whoever stands too near."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It never travels alone."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It never travels alone: every foe around the first one catches it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It rises, and everyone kneels, one way or another."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It was sown long ago. It is ready now."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It works while you walk away."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12557,15 +13125,23 @@ msgid "Its bite snatches gold. Slay it for more."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Jackpot"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Jolt"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Judgement"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Judgement II"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Judgement Sun"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "Judgement lands heavier."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12629,7 +13205,27 @@ msgid "Knives in every direction: strikes every foe in reach."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Lash of Vines"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Last Bastion"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Lay on Hands"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Leaps from foe to foe."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Leaps from the first foe to three more."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Leeches"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12641,7 +13237,51 @@ msgid "Lichbone"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Loosed once. Arrives always."
+msgid "Light Bones"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Light Step"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Light sings round you for 6 seconds. Foes pay to listen."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Light sings round you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Light takes the blows."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Lightning Bolt"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Lightning Bolt II"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Lightning Bolt hits harder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Lightning leaps to two more. +25% damage to stunned foes."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Look up."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Lord of Winter"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Lucky Charm"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12661,6 +13301,10 @@ msgid "Martyr"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Mend"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Mend II"
 msgstr ""
 
@@ -12670,6 +13314,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Mends when left alone. Keep at it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Mends your wounds a little."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12685,11 +13333,27 @@ msgid "Mimic"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Mirror Blades"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Mirror Feint"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Morning, weaponised. +4 DEF, +8% crit."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Moss and a knot."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Moss on your boots, a bird on your staff, and nothing gets past the hedge."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Moss, a strip of shirt, a knot. It mends for 6 seconds."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12709,7 +13373,7 @@ msgid "Mountainheart"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Never where they look. +10% move speed, and escape artistry pays."
+msgid "Never where they look. +10% move speed, +10% gold."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12721,7 +13385,15 @@ msgid "Nightrunner"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Noon, at midnight, on demand."
+msgid "No stun, no step back, and your blows weigh 10% more."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Nobody looks behind them."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Nobody saw you move. Everybody bleeds."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12733,11 +13405,19 @@ msgid "Nothing has ever knocked you down. +8 DEF, immune to stun and poison."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Nothing left to carry. +10% move speed, and your dodge is ready a quarter sooner."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Nothing stuns you, and no blow moves you back."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Odo has counted the treasure that came back from Grandmother Gulp twice. He is smiling, which nobody has seen before."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Officially, you were never there. A sure crit after a dodge, +15% speed, +30% gold, unstunned."
+msgid "Officially, you were never there. A sure crit after a dodge, +12% crit, +15% speed, +30% gold, never stunned."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12753,6 +13433,18 @@ msgid "Old Greymaw lifts its head and howls!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Old Soldiers"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Omens"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One arrow leaves the string. Four arrive."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "One arrow, one answer."
 msgstr ""
 
@@ -12765,6 +13457,14 @@ msgid "One arrow, one ledger line. +15% crit."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "One blow in three poisons."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One blow in two poisons, and worse. +15% damage to poisoned foes."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "One blow to end arguments."
 msgstr ""
 
@@ -12773,7 +13473,19 @@ msgid "One blow to end arguments: enormous STR damage."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "One flower. No survivors."
+msgid "One flower, for every foe in sight."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One foe, one verdict."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One leaves, four arrive."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One of you is real."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12786,6 +13498,14 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "One shouts, all hit harder. Shush it!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One spear of ice for each of them. It stays in."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One throw, four apologies."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12809,6 +13529,14 @@ msgid "Ossuary Throne"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Out of the sun, onto the one you point at."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Out of the sun."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Outlaw"
 msgstr ""
 
@@ -12817,11 +13545,23 @@ msgid "Outlaws"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Overload"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Pack Hunt"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Packlord"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Pallor"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Patch Up"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12838,6 +13578,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Phantom Jester"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Phoenix"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12861,39 +13605,31 @@ msgid "Plaguelord"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Plain attacks have a 20% chance to poison."
+msgid "Plant it, and hit harder."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Plain attacks have a 20% chance to set enemies burning."
+msgid "Please hold your applause."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Plain attacks have a 25% chance to poison."
+msgid "Poison Blade"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Plain attacks have a 35% chance to set enemies burning, and it burns hotter."
+msgid "Poison never takes hold of you. +15% damage to poisoned foes."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Plain attacks have a 40% chance to poison, and it bites harder."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "Plant your feet: a crushing counter-blow."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "Poison damage over time."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "Poison never touches you."
+msgid "Poison never takes hold of you. +2 DEF."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Poisons the wound."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Power Strike"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12902,6 +13638,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Power Strike hits much harder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Prayer"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12921,6 +13661,14 @@ msgid "Pyromancer"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Quick as Light"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Quicker feet, a quicker roll, quicker skills."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Radiance bursts from you, searing every foe in reach."
 msgstr ""
 
@@ -12933,7 +13681,19 @@ msgid "Radiant Hammer"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Rain of Arrows costs 7 EN."
+msgid "Rain of Arrows"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Rain of Arrows falls for 5 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Raise the Dead"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Raise the Shield"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12949,7 +13709,15 @@ msgid "Rampage"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Read aloud, carried out."
+msgid "Raw magic, thrown."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Read aloud, to all of them."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Reappear behind a foe up to 4 cells away, knife first."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12961,7 +13729,19 @@ msgid "Reckless fury: massive damage, costs 8 HP."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Reckoning"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Regrowth"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Relentless"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Renewal"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12974,6 +13754,22 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Rewrite Fate"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ribs close on every foe around, and hold them for 2 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ribs that close."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ricochet"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Righteous Charge"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12997,6 +13793,10 @@ msgid "Rimeguard"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Riposte"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Rips the life from a foe."
 msgstr ""
 
@@ -13009,15 +13809,23 @@ msgid "Rises once. Strike the bones."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Rot given ambition."
+msgid "Roots"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Rot given ambition: damage and a vicious lasting poison."
+msgid "Roots rise and hold every foe where it stands."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Rot with ambition. Plain attacks can poison."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Round and round."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Row after row, up out of the ground, all the way to the far end."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13029,7 +13837,23 @@ msgid "Sanctified"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Sanctuary"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Sap"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Searing radiance burns the enemy."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Searing radiance."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Second Deal"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13049,7 +13873,19 @@ msgid "Serenity"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Sets the enemy ablaze for 3 seconds."
+msgid "Sets a foe alight for 4 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Sets a foe alight."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Seven stars at once."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Seven stars, and every foe around the first."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13061,11 +13897,43 @@ msgid "Shadows file complaints. +6 DEF, +12% crit, unstaggerable."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Shadowstep"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Shatter"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "She was asleep."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "She was asleep. For 20 seconds she is not."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "She was sitting on a silver cup with a fish on it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Shield Slam"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Shield first, straight at them. Some don't get up at once."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Shield first."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Shield of Faith"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Shield of Light"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13085,10 +13953,6 @@ msgid "Shouts orders from the back. Shush it!"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Sit. Let the kingdom defend itself."
-msgstr ""
-
-#: assets/data/combat.json
 msgid "Skeleton"
 msgstr ""
 
@@ -13098,6 +13962,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Slime"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Smite"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13113,7 +13981,15 @@ msgid "Smoke Bomb"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Smoke Veil"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Smoke and Mirrors"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Smoke slows every foe around, and hurries you for 5 seconds."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13129,7 +14005,19 @@ msgid "Smuggler Gunner"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "So fast that the air forgets to close behind it."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Something tall moves in the pines by the road. Keep the wagon going!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Soothe"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Soul Bolt"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13149,11 +14037,31 @@ msgid "Soul Siphon"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Spells follow each other a fifth faster."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Spells follow each other faster, and so do your steps."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Spellweaver"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Spikes of ice in a ring round you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Split Arrow"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Splits in two when slain."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Spores"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13181,6 +14089,18 @@ msgid "Stood down"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Stops most of them cold. For you, +5 DEF for 8 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Storm Shield"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Storm of Thorns"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Stormbow"
 msgstr ""
 
@@ -13193,7 +14113,15 @@ msgid "Stormlash"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Strike a vital spot."
+msgid "Straight at them, and through whoever stands there."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Straight at them."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Strikes them, mends you."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13213,7 +14141,27 @@ msgid "Supernova"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Swarm"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Swoops onto its shadow. Move!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Swords of Heaven"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Takes the blows for 8 seconds, and gives half of each back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Takes the blows for you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Takes the blows, gives them back."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13226,6 +14174,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Tempest"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Tempest of Arrows"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13258,6 +14210,14 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "The Drowned Knight points, and the bog reaches for you!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Falcon's Dive"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Great Bear"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13297,6 +14257,14 @@ msgid "The Hollow King rises off the hoard, crowned and empty-eyed. \"Thieves,\"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The Last Charge"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Ossuary Walks"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The Seam Warden"
 msgstr ""
 
@@ -13306,6 +14274,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "The Seam Warden strikes the pillars - the roof is coming down!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Stopped Hour"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13337,7 +14309,7 @@ msgid "The bell tolls and the light decides."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The bell tolls and the light decides: huge INT damage."
+msgid "The bell tolls over them all, and the light decides."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13349,7 +14321,11 @@ msgid "The blade that leads. +12% crit, and the killing gets easier."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The book listens back. Kills refund 8 MP, poison-proof, +2 DEF."
+msgid "The bones that strike them come back to you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The book listens back. Kills refund 8 MP, mending deepens, poison-proof, +2 DEF."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13361,11 +14337,11 @@ msgid "The caravans are back over the ridge. Hilda says the first one brought ir
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The cold of the tomb."
+msgid "The cold of the tomb on them all: slowed for 4 seconds."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The cold of the tomb; the enemy may freeze."
+msgid "The cold of the tomb."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13377,15 +14353,11 @@ msgid "The dead pay rent. +4 DEF, venom-proof, kills refund 4 MP."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The dead stand between you and harm, then lash out."
+msgid "The edge for them, the flat for you."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The field reaps itself."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "The first light lands like a verdict."
+msgid "The flat of the shield: may stun."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13393,11 +14365,35 @@ msgid "The forest hunts beside you. +30 carry, venom-proof, attacks poison."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The forest knows your name: your heals mend more."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The forest stands up."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The gavel is a warhammer."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The ground remembers where it landed."
+msgid "The ground around you burns with holy fire for 4 seconds."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The ground opens under every foe in sight."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The ground opens."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The ground splits from your boots to the far wall."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The ground strikes back."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13433,7 +14429,7 @@ msgid "The lake shore"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The last case anyone tries."
+msgid "The last thing they see is the morning."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13441,7 +14437,15 @@ msgid "The law grew hands. +20% crit, +30% gold, +2 DEF."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The longest night of the year, and it has your face."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The marsh-cutters are singing again. Someone has set a candle at the edge of the bog for the Drowned Knight."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The morning, thrown."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13449,7 +14453,19 @@ msgid "The mother of every mimic in the fen sits on the west bank looking like a
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The pack answers before the echo."
+msgid "The mountain comes down on every foe before you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The mountain comes down."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The oldest tree in the wood started somewhere, too."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The pack answers, and it was hungry."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13465,15 +14481,15 @@ msgid "The room becomes a furnace."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The same verdict, with more weight behind it."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The shepherds have hung Greymaw's tail over the well. The sheep sleep easy tonight."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The shield answers for you."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "The shield speaks for the whole line."
+msgid "The shield takes the blows."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13481,15 +14497,7 @@ msgid "The sky cracks its whip twice."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The sky darkens over the enemy."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "The sky darkens."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "The sky on a leash. Kills refund 4 MP; lightning stuns."
+msgid "The sky on a leash. Every kill gives you back 4 MP."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13497,7 +14505,7 @@ msgid "The sky takes a side."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The sky takes a side: massive STR damage."
+msgid "The sky takes a side: yours."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13517,7 +14525,7 @@ msgid "The wagon's overturned and Bergit's bolted back up the pass. Gunnar's rig
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The wall falls forward."
+msgid "The wall falls on them. You are the wall."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13537,6 +14545,18 @@ msgid "The wilds walk with you. +20 carry, poison never touches you."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The wind gets up: Divine Storm hits harder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The wind takes your side."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The wolf stays 30 seconds and bites harder."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The woodcutters are going back into the Deepwood. Fenn swears he heard the trees sigh."
 msgstr ""
 
@@ -13545,11 +14565,47 @@ msgid "The wound refuses. Kills refund 4 MP; your mending deepens."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "They hit the laugh, not the throat."
+msgid "They get up just long enough."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "They lose their way, you don't."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "They only hear it once. +30% crit, and one blow in four poisons."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "They stop. You don't."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "They walked into it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "They walked right into it, all of them."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Thorned Skin"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Thorns that hold them back."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Thousand Cuts"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Three wolves for 15 seconds. The third was just passing."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Three wolves."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13561,7 +14617,19 @@ msgid "Through armour, through excuses."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Through them all."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Thunderlash"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Thunderstorm"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Time holds its breath."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13581,7 +14649,19 @@ msgid "Trailblazer"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Trial by Light"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Trickster"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Tripwire"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Trunks burst from the ground under every foe in sight."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13601,7 +14681,7 @@ msgid "Twin Arrows"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Two answers to one question."
+msgid "Two arrows, two foes, one breath."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13609,7 +14689,15 @@ msgid "Two more at the bend, with a sign: TOLE. Keep them off the wagon!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Two of them get up."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Undead"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Undying Oath"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13621,11 +14709,7 @@ msgid "Unshakeable"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Vanish and reappear behind a foe up to 4 cells away for a devastating strike."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "Vanish, strike, reappear grinning. May stun."
+msgid "Up out of the ground, row after row."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13637,11 +14721,27 @@ msgid "Venom Master"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Venom Mist"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Verdicts, delivered. +12% crit and richer spoils."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Veteran"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Vigil"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Virulence"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Vital Spots"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13661,6 +14761,10 @@ msgid "Walk it from the Deepwood's shrine to the west gate."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "War Banner"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "War Cry"
 msgstr ""
 
@@ -13677,11 +14781,27 @@ msgid "Warm at last"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Warm hands, even in gauntlets."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Warms the wounds shut."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Warpath"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Weather with a grudge. Kills refund 6 MP; the bolts bite harder."
+msgid "Wasps, for 5 seconds. They sting and the sting stays."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Wasps. Many."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Weather with a grudge. Kills refund 6 MP, +8% crit."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13689,11 +14809,55 @@ msgid "Wendigo"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Where you stand, the losing stops."
+msgid "What dies poisoned poisons its friends. Poisons bite +30%."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "What was going to hurt you doesn't, and what did stops."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "What you freeze stays frozen a second longer."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "When you fall, someone catches you. Once every 5 minutes."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Where you walk, it snows. Foes strike you as through deep water."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Whirlwind"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Whoever bites you takes a third of the bite back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Whoever strikes you burns."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Whoever strikes you takes half the blow back."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Whoever strikes you takes half the blow back. +15% skill power."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Wild Sovereign"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Wind in the String"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Winter Incarnate"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13713,11 +14877,19 @@ msgid "Wolves out of the trees - they've smelled the wagon!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "World Tree"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Worldsplitter"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Wrath of Heaven"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Wrath of the Forest"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13729,11 +14901,23 @@ msgid "Yeti"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "You cannot be poisoned."
+msgid "You cannot be stunned."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "You cannot be stunned."
+msgid "You carry 15 more, and your heals mend a fifth more."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "You cross out the last line and write a better one."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "You hit the ground; the ground hits them, and slows them."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "You pass through five of them before the first one falls."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13745,11 +14929,39 @@ msgid "You read the next page. Kills refund 6 MP; mending deepens."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "You saw it coming: a quicker roll, and a sure crit after it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "You saw where it would land."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "You shoot where the world will be. +28% crit, +5% move speed."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "You stopped casting fire. You started being it."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "You were never there. Their bruises were."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your blade brought three friends."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your blows burn with light."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your blows hit 15% harder. Your stories last longer."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your dead hit 40% harder and last as much longer. +2 DEF."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13765,7 +14977,15 @@ msgid "Your dodge is ready a third sooner."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Your fires burn half as hard again."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Your full weight behind a shield."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your full weight behind a shield: it often stuns."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13777,19 +14997,39 @@ msgid "Your heals restore 25% more."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Your honour guard has been waiting."
-msgstr ""
-
-#: assets/data/combat.json
 msgid "Your poison bites much harder."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Your shadow has teeth: a savaging that poisons."
+msgid "Your poisons bite 40% harder."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your shadow has teeth: it poisons one foe, then the next."
 msgstr ""
 
 #: assets/data/combat.json
 msgid "Your skills deal 15% more damage."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your spells have a 15% chance to strike half as hard again."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your spells have a 20% chance to strike half as hard again."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your staff crackles: nearly one blow in five stuns."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your staff poisons nearly every other blow."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your staff sets foes alight nearly every other blow."
 msgstr ""
 
 #: assets/data/combat.json
@@ -14874,10 +16114,6 @@ msgstr ""
 
 #: assets/data/gates.json
 msgid "An avalanche buries the Frostgate road. Ulla's wardens will dig it out once Greyhold's captain stands down."
-msgstr ""
-
-#: assets/data/gates.json
-msgid "Avalanche"
 msgstr ""
 
 #: assets/data/gates.json
@@ -29776,6 +31012,10 @@ msgstr ""
 msgid "warded"
 msgstr ""
 
+#: scripts/player_lasting.gd
+msgid "Not yet!"
+msgstr ""
+
 #: scripts/player_skills.gd
 msgid "All ailments are purged!"
 msgstr ""
@@ -29786,6 +31026,10 @@ msgstr ""
 
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
+msgstr ""
+
+#: scripts/player_skills.gd
+msgid "Not indoors. Somebody has just swept."
 msgstr ""
 
 #: scripts/player_skills.gd
@@ -30269,6 +31513,10 @@ msgid "%s, path of %s"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "%s: on which key? 1-6"
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "%sx %s %s · %s"
 msgstr ""
 
@@ -30285,7 +31533,19 @@ msgid "Forget"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "Grows on the path of %s"
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "In pencil: what grows on the path of %s."
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "Learn %s first"
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "Learned: %s, on key %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -30293,11 +31553,23 @@ msgid "Learned: %s."
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "Level %d"
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "Needs level %d"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "Next skills at level %d."
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "No skill points to spend"
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "Not for good: the shrine gives points back."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -30317,15 +31589,15 @@ msgid "Passive"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "Rank %d"
-msgstr ""
-
-#: scripts/skills_screen.gd
 msgid "Skill"
 msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "That path isn't yours to walk now."
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "The bare boughs wait for the path you choose at level %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -30361,6 +31633,10 @@ msgid "Your ascension demands a path"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "a second"
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "damage to all"
 msgstr ""
 
@@ -30378,6 +31654,10 @@ msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "learn it for 1 point"
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "takes %d for you"
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -30425,7 +31705,15 @@ msgid "%s sees stars!"
 msgstr ""
 
 #: scripts/state/ailments.gd
+msgid "%s slows down!"
+msgstr ""
+
+#: scripts/state/ailments.gd
 msgid "You are burning!"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "You are chilled!"
 msgstr ""
 
 #: scripts/state/ailments.gd
@@ -30442,6 +31730,10 @@ msgstr ""
 
 #: scripts/state/ailments.gd
 msgid "burn"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "chill"
 msgstr ""
 
 #: scripts/state/ailments.gd
@@ -30714,6 +32006,10 @@ msgstr ""
 
 #: scripts/state/game_state.gd
 msgid "Wanderer"
+msgstr ""
+
+#: scripts/state/game_state.gd
+msgid "Your skill tree has grown: every skill point is yours to spend again."
 msgstr ""
 
 #: scripts/state/grudge.gd
@@ -31113,7 +32409,19 @@ msgid "Burn chance"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Burns and poisons"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "Carry"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Chill chance"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Choose your path: your next skills grow on it."
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -31137,6 +32445,10 @@ msgid "EN"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Given back"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "Gold from kills"
 msgstr ""
 
@@ -31157,6 +32469,14 @@ msgid "Heals"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Health a second"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Lasts"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "MP"
 msgstr ""
 
@@ -31173,15 +32493,27 @@ msgid "Melee attack with STR weapons and skills, and how much you can carry."
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Next skills at level %d."
-msgstr ""
-
-#: scripts/state/skills.gd
 msgid "Not enough %s for %s."
 msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Of a level-%d hit"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "On the burning"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "On the chilled"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "On the poisoned"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "On the stunned"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -31201,6 +32533,14 @@ msgid "Skill power"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Skills crit"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Skills sooner"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "Stun chance"
 msgstr ""
 
@@ -31213,6 +32553,14 @@ msgid "The share of every hit you turn aside: each point helps, a little less th
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "They are"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Those you call"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "Too hurt to pay %s's price."
 msgstr ""
 
@@ -31221,11 +32569,23 @@ msgid "You carry"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "You rise with"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Your blows"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "Your blows heal"
 msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Your heals"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Your wards"
 msgstr ""
 
 #: scripts/state/skills.gd

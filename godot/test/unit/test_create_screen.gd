@@ -365,7 +365,7 @@ func test_a_pencil_is_a_share_of_the_rosters_best() -> void:
 func test_the_starting_skills_are_on_the_tree_and_one_is_read() -> void:
 	_open()
 	screen._pick_role(screen.ROLES.find("rogue"))
-	var skills: Array = Catalog.role("rogue")["skills"]
+	var skills := Skills.craft("rogue")
 	assert_eq(screen.skill_chips.size(), skills.size())
 	assert_eq(screen.skill_index, 0, "the first by default")
 	assert_string_contains(_card(), skills[0]["description"])

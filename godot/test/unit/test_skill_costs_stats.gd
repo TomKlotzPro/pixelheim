@@ -88,8 +88,7 @@ func test_cant_pay_counts_the_health_a_skill_takes_too() -> void:
 func test_six_costs_stand_clear_of_the_keys_and_the_icons() -> void:
 	_lend("mage")
 	var hero := GameState.hero
-	for entry: Dictionary in Skills.tree("mage"):
-		hero.skill_nodes.append(entry["id"])
+	preload("res://test/whole_tree.gd").learn(hero)
 	hero.mp = 999
 	var docked := Skills.docked(hero).filter(func(skill: Dictionary) -> bool: return not skill.is_empty())
 	assert_eq(docked.size(), 6)
@@ -149,9 +148,7 @@ func test_bare_hands_open_on_strength_with_no_tag() -> void:
 func test_a_rank_beyond_the_tree_says_what_it_buys_before_it_is_bought() -> void:
 	_lend("mage")
 	var hero := GameState.hero
-	for entry: Dictionary in Skills.tree(hero.role_id):
-		if entry["id"] not in hero.skill_nodes:
-			hero.skill_nodes.append(entry["id"])
+	preload("res://test/whole_tree.gd").learn(hero)
 	hero.skill_points = 3
 	var screen: Screen = await _sheet()
 	for index in Skills.beyond_tracks().size():

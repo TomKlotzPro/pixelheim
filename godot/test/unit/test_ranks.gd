@@ -48,14 +48,27 @@ func test_each_rank_opens_one_step_of_the_path() -> void:
 	assert_eq(hero.spec, "warlord", "spec mirrors the first step")
 	assert_eq(Ranks.pending_tier(hero), 0, "the next step waits for rank 2")
 	hero.level = 10
-	assert_eq(_ids(Ranks.path_choices(hero)), ["bastion", "battlelord"], "the crossover is on offer")
-	assert_false(state.training.choose_path("unbroken"), "a capstone can't be skipped to")
-	assert_true(state.training.choose_path("bastion"))
+	assert_eq(_ids(Ranks.path_choices(hero)), ["battlelord"], "a path is one line to its summit")
+	assert_false(state.training.choose_path("bastion"), "no crossing to the other")
+	assert_false(state.training.choose_path("warfather"), "a capstone can't be skipped to")
+	assert_true(state.training.choose_path("battlelord"))
 	hero.level = 15
-	assert_eq(_ids(Ranks.path_choices(hero)), ["unbroken"], "only its own capstone follows")
-	assert_true(state.training.choose_path("unbroken"))
+	assert_eq(_ids(Ranks.path_choices(hero)), ["warfather"], "only its own capstone follows")
+	assert_true(state.training.choose_path("warfather"))
 	assert_eq(Ranks.path_choices(hero), [], "the walk is complete")
-	assert_eq(HeroRules.passives(state.hero, state.pack)["defense"], HeroRules.path_node("unbroken")["passive"].get("defense", 0))
+	assert_eq(HeroRules.passives(state.hero, state.pack)["critChance"], HeroRules.path_node("warfather")["passive"]["critChance"])
+
+
+## A mage has four schools, every other class two paths, each with three
+## steps of its own.
+func test_every_class_has_its_paths() -> void:
+	for role: String in CreateScreen.ROLES:
+		var firsts := Bestiary.path_nodes().filter(func(step: Dictionary) -> bool: return step["roleId"] == role and int(step["tier"]) == 1)
+		assert_eq(firsts.size(), 4 if role == "mage" else 2, role)
+		for first: Dictionary in firsts:
+			var line := Bestiary.path_nodes().filter(func(step: Dictionary) -> bool: return step["roleId"] == role and step["branch"] == first["branch"])
+			assert_eq(line.map(func(step: Dictionary) -> int: return int(step["tier"])), [1, 2, 3], first["id"])
+			assert_eq([line[1]["from"], line[2]["from"]], [[line[0]["id"]], [line[1]["id"]]], first["id"])
 
 
 func test_older_saves_walk_from_their_spec() -> void:
@@ -63,7 +76,7 @@ func test_older_saves_walk_from_their_spec() -> void:
 	hero.level = 10
 	hero.spec = "juggernaut"
 	hero.path = null
-	assert_eq(_ids(Ranks.path_choices(hero)), ["bastion", "battlelord"])
+	assert_eq(_ids(Ranks.path_choices(hero)), ["bastion"])
 
 
 func test_crossing_a_rank_sends_the_ascension_once() -> void:

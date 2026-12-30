@@ -25,8 +25,7 @@ var companion_struck := -100.0
 var struck_by: Companion
 ## Seconds until a told bite lands; negative while no bite is coming. It is
 ## told once the hero is within EnemyStance.bite_tell, and lands if they're
-## still within bite_lands. Whether it may tell another yet
-## (CONTACT_COOLDOWN).
+## still within bite_lands. Whether it may tell another yet (_rest).
 var tell_left := -1.0
 var can_bite := true
 ## Its shot (Reach.shot), {} for a foe that only bites; seconds till it may
@@ -153,7 +152,7 @@ func bite(to_player: Vector2) -> void:
 	if _at_quarry:
 		if foe.quarry is Companion:
 			Fought.hurt(foe.world, foe.quarry, foe.fighter, 1.0, foe.global_position)
-		foe.get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
+		_rest()
 		return
 	var took := Fought.hurt(foe.world, bitten, foe.fighter, 1.0, foe.global_position, foe.fighter.get("inflicts"), not foe.called)
 	# Whether it drew blood is its trick's to know (a goblin's snatch, out of
@@ -162,7 +161,15 @@ func bite(to_player: Vector2) -> void:
 		foe.trick.bit(took > 0 and bitten == foe.world.player)
 	if took > 0 and bitten == foe.world.player and GameState.upkeep.freezes_back(GameClock.played()):
 		foe.wounds.freeze()
-	foe.get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
+	_rest()
+	# The hero's thorns: a share of the bite back, what a ward took of it too.
+	if bitten == foe.world.player:
+		foe.wounds.pricked(roundi((bitten as Player).health.blow * float(HeroRules.passives(GameState.hero, GameState.pack)["thorns"])))
+
+
+## From this bite to the next, longer while it is chilled.
+func _rest() -> void:
+	foe.get_tree().create_timer(CONTACT_COOLDOWN / foe.ailments.pace(foe.boss_like), false).timeout.connect(func() -> void: can_bite = true)
 
 
 ## Whether its bite landing now strikes a hero standing at `spot`.
@@ -225,7 +232,7 @@ func _flies() -> float:
 ## The told shot flies (Firebolt) from about its chest at where the hero
 ## stands now, as far as _flies.
 func _loose(to_player: Vector2) -> void:
-	shot_left = float(shot["every"])
+	shot_left = float(shot["every"]) / foe.ailments.pace(foe.boss_like)
 	# The way the shot goes, not the way it faced as it took aim: its gun
 	# flashed to the left of a ball flying up.
 	foe.face(to_player)

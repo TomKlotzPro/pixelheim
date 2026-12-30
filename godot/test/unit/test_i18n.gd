@@ -188,7 +188,7 @@ func test_french_keeps_one_word_and_no_bare_names() -> void:
 	assert_eq(Text.t("Expand %s") % Text.t("Odo's Emporium"), "Agrandir : Bazar d'Odo")
 	assert_eq(Ailments.seen("burn") % Text.t("Orc Raider"), "Pillard orc brûle\u202f!")
 	assert_false("messager" in Text.t("What would you put down, courier?"))
-	assert_true("Ancrez‑vous" in Text.t("Plant your feet: a crushing counter-blow."), "a no-break hyphen")
+	assert_true("voulez‑vous" in Text.t("A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?"), "a no-break hyphen")
 
 
 ## A French quest's title that opens on La, Le, Les or L' capitalises the

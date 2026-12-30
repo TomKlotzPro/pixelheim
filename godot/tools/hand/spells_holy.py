@@ -39,7 +39,7 @@ def splash(cel, x, ground, i, wide, high=9):
             bands(cel, deep(cel, arc(x, ground - 2, near, near + high * (1.1 - .8 * u), a, a), [.7, 1.7 * (1.1 - u), .7]), LIGHT[1:4], (0, .7, 1.3))
 
 
-BLADE = ('...b...', '..bac..', '...c...', '...b...', '...c...', 'bb.b.bb', 'cabaacd', '.ddcdd.', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..',
+BLADE = ('..bac..', '..acd..', '...c...', '...b...', '...c...', 'bb.b.bb', 'cabaacd', '.ddcdd.', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..',
          '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '..bac..', '...ac..', '...a...', '...a...')
 
 
@@ -150,7 +150,7 @@ def bell_at(cel, x, foot, swing=0, hot=False):
     sun = [(x + swing * .55, top + 19.5)]
     for sx, sy in sun:  # a sun in relief on its flank
         cel.fill((ball(cel, sx - 1, sy, 3) > 0) & cel.a, *lit[4])
-        cel.fill((ball(cel, sx - 1, sy, 1.6) > 0) & cel.a, *lit[1])
+        cel.rect(round(sx) - 1, round(sy) - 1, round(sx), round(sy), C(*lit[1]))  # square: a rounder one this small has four arms
 
 
 def bell():
