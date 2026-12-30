@@ -1239,8 +1239,7 @@ func test_no_quick_slot_heals_out_of_turn() -> void:
 func test_an_empty_quick_slot_says_how_to_fill_it() -> void:
 	var hero := _thirsty()
 	hero.health.press_quick(2)
-	assert_eq([hero.drinking, hero.refused], ["", HudSlots.bare_words(2, "")])
-	assert_string_contains(hero.refused, "N")
+	assert_eq([hero.drinking, hero.refused], ["", "Nothing in this slot. On a potion or food in your pack, press N to put it here."])
 	GameState.pack.items = {"bread": 1}
 	GameState.upkeep.put_quick("bread", 2)
 	GameState.pack.items = {}

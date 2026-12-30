@@ -253,7 +253,7 @@ func _show_pockets() -> void:
 		var waits := wait > 0.0 and Upkeep.is_mending(item)
 		var art: TextureRect = pocket["art"]
 		art.position.y = 8.0 + (veil_height(26.0, turn - wait, turn) if waits else 0.0)
-		var slip := [Catalog.item_name(id), gives_line(item)] if left > 0 else [bare_words(index, _holds[index]["id"]), ""]
+		var slip := [Catalog.item_name(id), gives_line(item)] if left > 0 else bare(index, _holds[index]["id"])
 		var shown := [id, left, slip, waits]
 		if shown == _pockets_shown[index]:
 			continue
@@ -281,14 +281,14 @@ static func gives_line(item: Dictionary) -> String:
 	return "   ".join(parts)
 
 
-## What quick slot `slot` says with nothing in it to drink: there is no more
-## of `id`, or how to fill it.
-static func bare_words(slot: int, id: String) -> String:
+## What quick slot `slot` says with nothing in it to drink, as a slip's name
+## and its words: there is no more of `id`, or how to fill it.
+static func bare(slot: int, id: String) -> Array[String]:
 	if id != "":
-		return Text.t("%s: none left.") % Catalog.item_name(id)
+		return [Text.t("%s: none left.") % Catalog.item_name(id), ""]
 	if slot == 0:
-		return Text.t("No potions left.")
-	return Text.t("Nothing here yet: on a potion or food in your pack, press %s.") % Controls.say(Controls.puts(slot))
+		return [Text.t("No potions left."), ""]
+	return [Text.t("Nothing in this slot."), Text.t("On a potion or food in your pack, press %s to put it here.") % Controls.say(Controls.puts(slot))]
 
 
 ## A skill's key pressed for nothing (not ready, too dear, no foe):

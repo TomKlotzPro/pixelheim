@@ -214,7 +214,7 @@ func press_quick(slot: int) -> void:
 		return
 	var holds := GameState.upkeep.quick(slot)
 	var item := Catalog.item(holds["id"]) if holds["id"] != "" else {}
-	var why := HudSlots.bare_words(slot, holds["id"])
+	var why := " ".join(HudSlots.bare(slot, holds["id"])).strip_edges()
 	if int(holds["left"]) > 0:
 		# One that picks by itself looks at the bar it is for: at full health
 		# the heal key keeps the elixir, mana short or not.
@@ -290,8 +290,12 @@ func tick_drink(delta: float) -> void:
 	var item := Catalog.item(item_id)
 	if item["category"] == "potions" and Upkeep.is_mending(item):
 		hero.world.hud.hints.hint_learnt("heal")
-	var mended := GameState.hero.hp - was
-	hero.world.fx.skill_flash(hero.global_position, MENDED if mended > 0 else FILLED, true)
-	for gained: Array in [[mended, MENDED], [GameState.hero.mp - had, FILLED]]:
-		if gained[0] > 0:
-			hero.world.fx.float_number(gained[0], hero.global_position + Player.OVER, gained[1], false, hero)
+	# One number: what it mended, else the mana or energy it gave.
+	var gained := GameState.hero.hp - was
+	var light := MENDED
+	if gained == 0 and GameState.hero.mp > had:
+		gained = GameState.hero.mp - had
+		light = FILLED
+	hero.world.fx.skill_flash(hero.global_position, light, true)
+	if gained > 0:
+		hero.world.fx.float_number(gained, hero.global_position + Player.OVER, light, false, hero)

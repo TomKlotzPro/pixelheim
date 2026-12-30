@@ -111,8 +111,6 @@ func _set_footer() -> void:
 		acts += "X  drop      "
 		if int(row.get("count", 1)) > 1:
 			acts += "Z  drop all      "
-		if _drinks(row):
-			acts += "/".join(range(Controls.QUICK.size()).map(Controls.puts)) + "  set key      "
 	var head := "{key:move_left}/{key:move_right}  tabs      {key:move_up}/{key:move_down}  choose      " + acts
 	say_keys(Layout.footer_for(reader, head + "{key:inventory} / Esc  close"))
 
@@ -411,7 +409,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	# In a quick slot: its key, where a worn piece has its postmark.
 	var slot := GameState.upkeep.quick_slot(one["item_id"]) if _drinks(one) else -1
 	if slot >= 0:
-		row.add_child(_cap(Controls.puts(slot), Vector2(m["mark"][0], m["mark"][1]) - CAP_MIDDLE))
+		row.add_child(_cap("{key:%s}" % Controls.QUICK[slot], Vector2(m["mark"][0], m["mark"][1]) - CAP_MIDDLE))
 	word(row, m["weight"], str(int(item["weight"])), UiStyle.FADED)
 	word(row, m["worth"], Text.thousands(_worth(one)), UiStyle.INK, true)
 
@@ -501,7 +499,8 @@ func _card(row: Dictionary) -> Dictionary:
 	var weighs := {"label": Text.t("Weight"), "now": str(int(item["weight"]))}
 	if row["kind"] != "gear":
 		out["line"] = row_line(row)
-		out["numbers"] = [weighs]
+		out["numbers"] = [weighs] if not _drinks(row) else []
+		out["puts"] = _drinks(row)
 		return out
 	var piece: Dictionary = row["piece"]
 	out["rarity"] = piece["rarity"]
@@ -522,8 +521,24 @@ func _card(row: Dictionary) -> Dictionary:
 		if not Trade.same_scaling(piece, worn):
 			out["words"] = "%s. %s" % [Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")), out["words"]]
 	if GameState.trade.spare(piece):
-		out["words"] = "%s %s" % [Text.t("Hilda pays best for it, or salvages it for parts."), out["words"]]
+		out["words"] = "%s %s" % [Text.t("Hilda's forge pays best for it, or salvages it for parts."), out["words"]]
 	return out
+
+
+## On what one drinks or eats, across the card's foot from what E does: the
+## keys that put it in a quick slot, for the mouse too.
+func show_card(says: Dictionary) -> void:
+	super(says)
+	if not says.get("puts", false):
+		return
+	var on := sheet("card")
+	var m: Dictionary = marks["card"]
+	var caps := UiStyle.keys("/".join(range(Controls.QUICK.size()).map(Controls.puts)), false, true)
+	on.add_child(caps)
+	caps.position = Vector2(m["label"]["box"][0], m["key"][1]) * Book.PX
+	var box: Array = (m["button"]["box"] as Array).duplicate()
+	box[0] = m["label"]["box"][0] + caps.get_combined_minimum_size().x / Book.PX + 2.5
+	word(on, (m["button"] as Dictionary).merged({"box": box, "align": "left"}, true), Text.t("set key"), UiStyle.FADED, true)
 
 
 ## The chosen row in full, under the list: what an item is, where a recipe
@@ -727,7 +742,7 @@ func _put(slot: int) -> void:
 	if not _drinks(row):
 		_tell("Only what you drink or eat goes in a quick slot.")
 		return
-	var key := Controls.say(Controls.puts(slot))
+	var key := Controls.say("{key:%s}" % Controls.QUICK[slot])
 	var stays := GameState.upkeep.put_quick(row["item_id"], slot)
 	Sound.play("skill_docked")
 	status.text = Text.t("%s is on key %s.") % [_row_name(row), key] if stays else Text.t("%s comes off key %s.") % [_row_name(row), key]
