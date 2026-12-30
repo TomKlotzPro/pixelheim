@@ -2597,6 +2597,10 @@ msgid "A burnt stead's door now shows a steady pale star while something waits i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A camp you free stays free, and the villages beyond it have something to ask you"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A camp's fire stands in front of its pack, never where the foes stand, and no foe stays stuck in a fire or against anything that stands"
 msgstr ""
 
@@ -4114,6 +4118,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Dust drifts in the torchlight, and no two floors open in the same room any more"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "E has a new tag, over people's heads and nowhere else, the arrow to your goal glides, and chests open from any side"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7049,6 +7057,10 @@ msgid "Paved Ways"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "People bow, say good morning, and end up finding you a nickname"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "People live here now - talk to them with E, Enter or Space"
 msgstr ""
 
@@ -8905,6 +8917,10 @@ msgid "The Reach's west and east rims are notched instead of running down the sc
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Realm"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
 msgstr ""
 
@@ -9326,6 +9342,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The great foes make their entrance whole, and a blow struck too early no longer cuts them short. The last chapter's lamp is yours to take with your own hands, and the last scene shows it lit from top to toe"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The great map in the castle's hall sends your company out: it clears the camps that hold the roads, and waits for you before the big ones"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10377,6 +10397,10 @@ msgid "Twin recipes say what they're made from, hero creation names its stats, a
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Two more great works at the council table: a muster yard and the royal gardens"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Two new feats, Every Letter Delivered and A Full House, and Grandmother Gulp is posted once Pixelheim is a town"
 msgstr ""
 
@@ -10913,6 +10937,10 @@ msgid "Wren the Stablemaster walks horses by the gate - two wolf pelts for saddl
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Write to us, in the pause menu: a letter that really gets there"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "XP, gold and loot float up from where you won them, the fallen foe, the chest, the patch or the water, like the damage numbers: XP in sea-glass green, gold behind a coin, each item with its icon in its rarity's colour"
 msgstr ""
 
@@ -10986,6 +11014,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "You walk in and out of the village through its gate, straight on: the road and the square are one place now, with no curtain between them"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "You walk in eight directions, drawn for each"
 msgstr ""
 
 #: assets/data/changelog.json

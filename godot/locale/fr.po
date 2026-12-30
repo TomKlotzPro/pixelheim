@@ -2597,6 +2597,10 @@ msgid "A burnt stead's door now shows a steady pale star while something waits i
 msgstr "La porte d'une ferme brûlée montre désormais une petite étoile pâle et fixe tant qu'un objet attend dans sa cendre"
 
 #: assets/data/changelog.json
+msgid "A camp you free stays free, and the villages beyond it have something to ask you"
+msgstr "Un camp libéré le reste, et les villages d'à côté ont quelque chose à vous demander"
+
+#: assets/data/changelog.json
 msgid "A camp's fire stands in front of its pack, never where the foes stand, and no foe stays stuck in a fire or against anything that stands"
 msgstr "Le feu d'un campement se tient devant sa meute, jamais là où les ennemis se postent, et aucun ennemi ne reste coincé dans un feu ni contre un obstacle"
 
@@ -4115,6 +4119,10 @@ msgstr "Le crépuscule dure deux heures : pêche, puis rose, puis violet, avec
 #: assets/data/changelog.json
 msgid "Dust drifts in the torchlight, and no two floors open in the same room any more"
 msgstr "La poussière flotte dans la lumière des torches, et deux étages ne s'ouvrent plus jamais sur la même salle"
+
+#: assets/data/changelog.json
+msgid "E has a new tag, over people's heads and nowhere else, the arrow to your goal glides, and chests open from any side"
+msgstr "La touche E a une nouvelle étiquette, au-dessus des gens et nulle part ailleurs, la flèche vers votre but glisse, et les coffres s'ouvrent de tous les côtés"
 
 #: assets/data/changelog.json
 msgid "E moves the talk on and Esc skips to the morning; with Reduce motion the camera cuts and nothing shakes"
@@ -7049,6 +7057,10 @@ msgid "Paved Ways"
 msgstr "Rues pavées"
 
 #: assets/data/changelog.json
+msgid "People bow, say good morning, and end up finding you a nickname"
+msgstr "On s'incline, on vous dit bonjour, et on finit par vous trouver un surnom"
+
+#: assets/data/changelog.json
 msgid "People live here now - talk to them with E, Enter or Space"
 msgstr "Des gens vivent ici désormais - parlez-leur avec E, Entrée ou Espace"
 
@@ -8905,6 +8917,10 @@ msgid "The Reach's west and east rims are notched instead of running down the sc
 msgstr "Les bords ouest et est de la Marche des Cendres sont échancrés au lieu de descendre l'écran en lèvres de falaise toutes droites, le long du Marais englouti, de la route des Bois-Profonds et de la cendre sous Greyhold"
 
 #: assets/data/changelog.json
+msgid "The Realm"
+msgstr "Le royaume"
+
+#: assets/data/changelog.json
 msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
 msgstr "Le Lancer d'anneaux compte les anneaux sur le piquet sur les trois lancers de la manche, jamais « 0 sur 0 »"
 
@@ -9327,6 +9343,10 @@ msgstr "Les grands ennemis sont redessinés à leur vraie taille, et à la moiti
 #: assets/data/changelog.json
 msgid "The great foes make their entrance whole, and a blow struck too early no longer cuts them short. The last chapter's lamp is yours to take with your own hands, and the last scene shows it lit from top to toe"
 msgstr "Les plus grands ennemis font leur entrée tout entiers, et un coup donné trop tôt ne les interrompt plus. La lampe du dernier chapitre se prend de vos propres mains, et la dernière scène la montre de la tête aux pieds"
+
+#: assets/data/changelog.json
+msgid "The great map in the castle's hall sends your company out: it clears the camps that hold the roads, and waits for you before the big ones"
+msgstr "La grande carte du château envoie votre compagnie : elle libère les routes de leurs camps, et vous attend devant les plus grands"
 
 #: assets/data/changelog.json
 msgid "The great skills have pictures of their own: a meteor falls out of the sky, a wall of fire rolls down the road, arrows and blades of light rain down, a dark flower opens under a foe and shuts on it"
@@ -10377,6 +10397,10 @@ msgid "Twin recipes say what they're made from, hero creation names its stats, a
 msgstr "Les recettes jumelles disent de quoi elles sont faites, la création du héros nomme ses caractéristiques, et le tableau, la vieille Hessa, la carte et la fiche de vente parlent clairement"
 
 #: assets/data/changelog.json
+msgid "Two more great works at the council table: a muster yard and the royal gardens"
+msgstr "Deux grands travaux de plus à la table du conseil : un terrain d'exercice et les jardins royaux"
+
+#: assets/data/changelog.json
 msgid "Two new feats, Every Letter Delivered and A Full House, and Grandmother Gulp is posted once Pixelheim is a town"
 msgstr "Deux nouveaux hauts faits, Toutes les lettres remises et Maison pleine, et Grand-mère Glouglou est affichée dès que Pixelheim devient une ville"
 
@@ -10913,6 +10937,10 @@ msgid "Wren the Stablemaster walks horses by the gate - two wolf pelts for saddl
 msgstr "Wren la palefrenière promène des chevaux près de la porte - deux peaux de loup pour le cuir des selles, et le voyage rapide vous dépose droit sur la place de Pixelheim, sans faire la queue à la porte"
 
 #: assets/data/changelog.json
+msgid "Write to us, in the pause menu: a letter that really gets there"
+msgstr "Nous écrire, dans le menu pause : une lettre qui arrive vraiment"
+
+#: assets/data/changelog.json
 msgid "XP, gold and loot float up from where you won them, the fallen foe, the chest, the patch or the water, like the damage numbers: XP in sea-glass green, gold behind a coin, each item with its icon in its rarity's colour"
 msgstr "L'XP, l'or et le butin s'élèvent de là où vous les avez gagnés, le monstre vaincu, le coffre, le point de récolte ou l'eau, comme les dégâts : l'XP en vert d'eau, l'or derrière une pièce, chaque objet avec son icône dans la couleur de sa rareté"
 
@@ -10987,6 +11015,10 @@ msgstr "On monte sur une passerelle et on en descend par ses bouts : l'eau qui
 #: assets/data/changelog.json
 msgid "You walk in and out of the village through its gate, straight on: the road and the square are one place now, with no curtain between them"
 msgstr "On entre au village et on en sort par sa porte, d'une traite : la route et la place ne font plus qu'un seul lieu, sans rideau entre les deux"
+
+#: assets/data/changelog.json
+msgid "You walk in eight directions, drawn for each"
+msgstr "Vous marchez dans huit directions, chacune avec son dessin"
 
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
