@@ -332,6 +332,52 @@ def traveller_snow():
     return traveller(True)
 
 
+BOOTS = ['ab..ab.', 'ab..ab.', 'bb..bb.', 'abb.abb', 'ddd.ddd']
+CROWN = ['y....y....y', 'yy..yyy..yy', 'yyyyyyyyyyy', 'yyyyyyyyyyy', 'yyyyyyyyyyy', '...........', 'ggggggggggg']
+
+
+def crown():
+    """The crown's own, where its people keep a camp somebody else had: a red fly over cream walls, a gold hem, every rope as tight as the
+    next, and before the door two boots standing to attention."""
+    s = Tent()
+    c = s.c
+    back, top = (32, 17), (54, 21)                             # the ridge, from its far end to the door's
+    for x, y in (back, top):
+        s.solid(stroke([(x, y + 6), (x, y - 5)], 1.1), T, 3)
+    wall = area((16.4, 45, 1), (37, 53, 1), (38, 74.6, 1), (17.4, 66.6, 1))
+    s.sheet(wall, 'canvas', (-.36, .0), [Fold([(x, 47 + (x - 14) * .36), (x + .6, 67 + (x - 14) * .36)], (1.2, 2), .8) for x in (21, 28, 34.6)], lit='pale', seed=2)
+    front = area((*top, 1), (70, 53, 1), (68.6, 73.6, 1), (53, 74.6), (38, 74.6, 1), (37, 53, 1))
+    s.sheet(front, 'canvas', (.10, .0), [Fold([(65, 50), (64.6, 73)], (1.2, 1.8), .6), Fold([(41.6, 54), (41.4, 74)], (1.2, 1.8), .6)], lit='pale', seed=3)
+    s.mouth(area((54, 33, 1), (60, 52), (61, 74.6, 1), (46, 74.6, 1), (47.4, 53)), (53.6, 53))
+    s.lamp()
+    for k, x in ((-1, 46.6), (1, 60.4)):                       # its two flaps, drawn back and tied at the same height
+        flap = area((54 + k * .6, 32, 1), (54 + k * 5, 47), (x + k * .6, 60, 1), (x - k * .6, 74.6, 1), (x + k * 5, 74.4, 1), (x + k * 5.4, 60, 1), (54 + k * 9, 46))
+        s.sheet(flap, 'canvas', (.26 * k - .06, -.04), [Fold([(54 + k * 2, 36), (x + k * 3, 60), (x + k * 2.4, 74)], (.8, 1.2, 1.8), .8)], lit='pale', seed=5 + k)
+        s.dots(thread((x - k * .4, 60.4), (x + k * 5.2, 59.6)), C('amber', 4), C('amber', 3))
+    fly = area((*back, 1), (43, 20.4), (*top, 1), (46.6, 38), (36, 57, 1), (30, 53.8), (25, 53.4), (20, 49.8), (14, 48.4, 1), (23.6, 31))
+    folds = [Fold([(33, 19), (26, 34), (17, 48)], (1.4, 2.6, 3), .55), Fold([(36, 20), (31, 34), (21, 50)], (1, 2, 2.6), -.6), Fold([(47, 21), (40, 38), (30, 54)], (1.2, 2.4, 3), .6),
+             Fold([(50, 23), (44, 38), (34, 55)], (1, 1.8, 2.4), -.7), Fold([(34, 18), (43, 23), (53, 22)], (1.4, 2.4, 1.4), -.35)]
+    s.sheet(fly, 'ember', (-.30, .22), folds, base=0, steps=(.12, .52, .80, .985), wear=(.008, 5, 14), lit='ember', seed=4)
+    edge = area((*top, 1), (70, 53, 1), (71, 56.4, 1), (68, 56.6, 1), (54, 27.4, 1), (47.4, 39), (37.4, 57.6, 1), (35.4, 57, 1), (45.6, 37))
+    s.sheet(edge, 'ember', (.12, .10), base=-1, lit='ember', seed=6)
+    s.dots(thread((14.4, 47.4), (20, 48.8), (25, 52.2), (30, 52.8), (36, 55.8)), C('amber', 4), C('amber', 3), C('amber', 3))
+    s.dots(thread((37.8, 56), (48, 37.4), (54, 26.4), (60.4, 38.6), (68.6, 55.2)), C('amber', 3), C('amber', 4), C('amber', 3))
+    for j, row in enumerate(CROWN):                            # sewn on as the cloth lies, a little aslant
+        for i, ch in enumerate(row):
+            if ch != '.':
+                c.dot(28 + i - j // 3, 32 + j + i // 4, C('amber', '..gyY'.index(ch) + (ch == 'y' and i < 7)))
+    c.outline()
+    s.glowing((11, 19, 27, 36), 4)
+    for x, y in (back, top):
+        s.front(lambda n: ball(n, x, y - 6, 1.7, 1.7, 'amber', (5, 4, 3, 2)))
+    s.pennon(56, 12, 'ember', 11)
+    for (x, y), (px, py) in (((14.6, 48), (15, 62)), ((25, 53), (21, 70)), ((36, 57), (32, 72)), ((69.6, 56), (72.6, 69))):
+        s.rope((x, y), ((x + px) / 2 - .4, (y + py) / 2 + 1), (px, py)); s.peg(px, py, px < 44)
+    s.front(lambda n: n.map(62, 70, BOOTS, key(boot='edcba')))
+    s.flaps, s.wide = [[56, 11, 13, 7]], 52
+    return s
+
+
 HALBERD = """
 .......b...
 ......abc..
@@ -1003,7 +1049,7 @@ def sela():
 
 # ------------------------------------------------------------------ the sheet
 
-SLEEPERS = (bandit, fair_red, fair_teal, goblin, goblin_mine, grave, iva, mabel, orc, pirate, sela, traveller, traveller_snow, troll, yeti)
+SLEEPERS = (bandit, crown, fair_red, fair_teal, goblin, goblin_mine, grave, iva, mabel, orc, pirate, sela, traveller, traveller_snow, troll, yeti)
 
 
 def piece(draw):
