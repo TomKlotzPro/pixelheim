@@ -34,8 +34,8 @@ func test_every_project_has_the_ground_it_changes() -> void:
 ## houses, its props and flowers) is all inside its footprint, so the tour
 ## shows the old ground there and lifts all of the new: nothing pops in
 ## elsewhere. The keepers' crates on the square go with them, not with the
-## building, and the plots the next age stakes out and the houses the age
-## raises (PIX-382 step 3) come with the age.
+## building, and the plots the next age stakes out, the houses the age raises
+## (PIX-382 step 3) and the land it lays come with the age.
 func test_all_a_project_changes_is_lifted_at_its_stop() -> void:
 	for project_id in _projects():
 		var done := Town.projects_through(Town.age_of(project_id))
@@ -49,8 +49,11 @@ func test_all_a_project_changes_is_lifted_at_its_stop() -> void:
 			if site["project"] != project_id:
 				for cell in _cells(site["rect"]):
 					elsewhere[cell] = true
-		for cell: Vector2i in Town.age_houses(done):
-			if not Town.age_houses(before_done).has(cell):
+		for plot: Dictionary in Town.plots(done) + Town.plots(before_done):
+			for cell in _cells(plot["rect"]):
+				elsewhere[cell] = true
+		for cell: Vector2i in Town.age_houses(done).merged(Town.land(done)):
+			if not Town.age_houses(before_done).merged(Town.land(before_done)).has(cell):
 				elsewhere[cell] = true
 		for cell: Vector2i in after.grid:
 			if after.grid[cell] != before.grid.get(cell) and not elsewhere.has(cell):
