@@ -1021,6 +1021,19 @@ func test_a_finished_work_asks_for_nothing() -> void:
 	assert_has(_says(hall), "fund it", "one still to build does")
 
 
+## The goal says "Rebuild Sela's inn": the board's first choice is the inn, and
+## its first row when the story asks for no work.
+func test_the_boards_first_choice_is_the_work_the_story_asks_for() -> void:
+	GameState.settlement.town_tier = 0
+	for asked: Array in [[{}, "odos_store"], [{"slime_trouble": {"progress": 3, "done": true}}, "the_inn"]]:
+		GameState.progression.quests = asked[0]
+		GameState.progression.story_seen.assign(["maren_tin"])
+		var hall := _open(TownHallScreen.new()) as TownHallScreen
+		assert_true(hall.resting, "nothing chosen yet")
+		hall._command(_action(&"interact")).call()
+		assert_eq(hall.rows[hall.selected]["project"], asked[1])
+
+
 ## A recipe's hint keeps its indent on every line it runs to.
 func test_an_indented_line_keeps_its_indent_when_it_wraps() -> void:
 	var label: Label = autofree(UiStyle.label("", 14, UiStyle.INK))

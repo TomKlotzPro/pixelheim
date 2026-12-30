@@ -82,8 +82,8 @@ fit-hall | --map town_hall talk --keys e,e,e overflow --lang fr | open=town_hall
 # And as a newcomer finds it in the Ashes, the inn's row chosen (PIX-560):
 # the line under the card says where the reeds grow (in the card, a line
 # more ran it past its box in both languages).
-fit-hall-ashes | --map town_hall --town-tier 0 --seen maren_tin --delivered slime_trouble hall --keys s,s,s,s overflow --lang fr | open=town_hall_screen overflow=0 reading= status=Roseau des marais.: le Marais englouti\. | screen lang town
-fit-hall-ashes-en | --map town_hall --town-tier 0 --seen maren_tin --delivered slime_trouble hall --keys s,s,s,s overflow --lang en | open=town_hall_screen overflow=0 reading= status=Marsh Reed: the Sunken Marsh\. | screen lang town
+fit-hall-ashes | --map town_hall --town-tier 0 --seen maren_tin --delivered slime_trouble hall --keys s overflow --lang fr | open=town_hall_screen overflow=0 reading= status=Roseau des marais.: le Marais englouti\. | screen lang town
+fit-hall-ashes-en | --map town_hall --town-tier 0 --seen maren_tin --delivered slime_trouble hall --keys s overflow --lang en | open=town_hall_screen overflow=0 reading= status=Marsh Reed: the Sunken Marsh\. | screen lang town
 # The board with every waystation offered, in French (PIX-322).
 fit-hall-roads | --map town --routes all hall overflow --lang fr | open=town_hall_screen overflow=0 works=waystation_saltmere,waystation_blackiron,waystation_greyhold,waystation_frostgate | screen lang town
 fit-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e overflow --lang fr | open=bounty_screen overflow=0 | screen lang quest

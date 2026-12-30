@@ -10,6 +10,14 @@ extends LedgerScreen
 ## stays on the board, marked TONIGHT, until it stands (PIX-657).
 
 
+## The first choice falls on the work the story asks for, when it asks for one
+## (the goal said "Rebuild Sela's inn", and the first E chose Odo's shop).
+func _open() -> void:
+	super()
+	var asked: Variant = MainQuest.next_step(GameState.progression, GameState.settlement).get("when", {}).get("projectId")
+	selected = maxi(0, rows.find_custom(func(row: Dictionary) -> bool: return row.get("project") == asked))
+
+
 ## Named for the age the town stands at (PIX-373): it said "Village
 ## projects" at the City too.
 func _title() -> String:
