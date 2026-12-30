@@ -63,7 +63,7 @@ static func _read_frame(world: World, frame: int) -> void:
 
 # --- The report's fields, by name ---------------------------------------------
 
-func field_frames(report: HarnessReport) -> String:
+func field_letterframes(report: HarnessReport) -> String:
 	if report.world.map == null or report.world.map.id != LetterFrames.ROOM:
 		return ""
 	return "%d of 5" % report.world.view.room["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == LetterFrames.FRAMED).size()

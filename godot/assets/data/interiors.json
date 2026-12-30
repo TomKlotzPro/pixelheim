@@ -754,7 +754,7 @@
       ["letterbox", 27, 0, -1],
       ["rug_barefoot", 9, 5, 8],
       ["hearth_chamber", 5, 2],
-      ["log_basket", 9, 2],
+      ["log_basket", 9, 2, 0, 4],
       ["bed_straw", 14, 2, 6],
       ["candelabra", 12, 2],
       ["books_pile", 17, 2],
@@ -772,7 +772,7 @@
     "improved": {
       "bed:1": [["bed_plain", 14, 2, 6]],
       "bed:2": [["bed_good", 14, 2, 6], ["nightstand", 12, 2]],
-      "bed:3": [["bed_great", 13, 2], ["nightstand", 12, 2], ["dresser_ewer", 17, 2]],
+      "bed:3": [["bed_great", 13, 2], ["nightstand", 12, 2, -3], ["dresser_ewer", 17, 2, 3]],
       "strongbox:1": [["strongbox", 3, 2]],
       "strongbox:2": [["treasure", 2, 2], ["strongbox", 2, 4], ["niche_iron_2", 2, 0, 8]]
     }

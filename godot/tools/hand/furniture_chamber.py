@@ -130,13 +130,20 @@ def bed_great():
     c.fill(head, OAK, 2); c.fill(head & ~move(head, 0, 1), OAK, 4); c.fill(head & move(head, 0, 1) & ~move(head, 0, 2), OAK, 3); c.fill(head & ~move(head, 1, 0), OAK, 4); c.fill(head & ~move(head, -1, 0), OAK, 0)
     for x in (int(mid) - 20, int(mid) + 13):                                   # a panel each side, the sealed letter between
         c.rect(x, 40, x + 8, 47, C(OAK, 1)); c.rect(x + 1, 41, x + 8, 47, C(OAK, 3)); c.rect(x + 1, 41, x + 7, 46, C(OAK, 2))
-    c.map(int(mid) - 5, 34, ['999999999998', '9=88888889=7', '9.=88888=..7', '9..=8888=..7', '9...=RR=...7', '9....RR....7', '877777777777'], {**GILT, '.': C('gilt', 1), 'R': C('wine', 2)})
+    c.map(int(mid) - 5, 34, ['999999999999', '979999999977', '987799997787', '98887RR78887', '98888RR88887', '988888888887', '877777777777'], {**GILT, 'R': C('wine', 2)})
     # the bed itself
     x0, x1 = int(mid) - 27, int(mid) + 28
     c.rect(x0, 47, x1, y1 - 6, C(OAK, 1))
     for a, b in ((x0 + 4, int(mid) - 2), (int(mid) + 3, x1 - 4)):              # two great pillows
         c.rect(a + 1, 46, b - 1, 54, C('plaster', 4)); c.rect(a, 47, b, 53, C('plaster', 4)); c.rect(a + 1, 54, b - 1, 54, C('plaster', 2)); c.rect(b, 48, b, 53, C('plaster', 2)); c.rect(a + 2, 53, b - 1, 53, C('plaster', 3))
         c.rect(a + 2, 47, a + 9, 47, C('plaster', 5)); c.rect((a + b) // 2 - 4, 49, (a + b) // 2 + 5, 50, C('plaster', 3)); c.rect((a + b) // 2 - 2, 50, (a + b) // 2 + 3, 51, C('ivory', 2)); c.dot(a + 1, 47, C('plaster', 3)); c.dot(b - 1, 47, C('plaster', 3))
+    m = int(mid)                                                              # and a small one between them, where the head goes
+    c.rect(m - 11, 46, m + 12, 55, C('plaster', 2)); c.rect(m - 10, 47, m + 11, 54, C('plaster', 5)); c.rect(m + 10, 48, m + 11, 54, C('plaster', 4)); c.rect(m - 8, 54, m + 11, 54, C('plaster', 3))
+    for x in (m - 7, m + 7):                                                 # a linen case, banded at its ends
+        c.rect(x, 47, x, 54, C('slate', 4)); c.dot(x, 54, C('slate', 3))
+    c.rect(m - 3, 49, m + 3, 49, C('plaster', 4)); c.rect(m - 4, 50, m + 4, 50, C('plaster', 3)); c.rect(m - 3, 51, m + 3, 51, C('plaster', 4))
+    for x in (m - 11, m + 12):
+        c.dot(x, 46, C('plaster', 4)); c.dot(x, 55, C('plaster', 4))
     c.rect(x0 + 1, 55, x1 - 1, 58, C('plaster', 4)); c.rect(x0 + 1, 55, x1 - 1, 55, C('plaster', 3)); c.rect(x0 + 1, 58, x1 - 1, 58, C('ivory', 1))   # the sheet turned down, its hem embroidered
     for x in range(x0 + 4, x1 - 3, 6):
         c.map(x, 56, ['b.b', '.b.'], {'b': C('slate', 3)})
@@ -506,7 +513,7 @@ def chaise_blue():
             if back[y, x] and back[y - 3, x]:
                 c.dot(x, y, C('slate', 0)); c.dot(x + 1, y - 1, C('slate', 3))
     roll = ellipse(c.h, c.w, 43, 9, 5, 6)                                      # the head's end, rolled over
-    c.fill(roll, 'slate', 2); c.fill(roll & ~move(roll, 1, 1), 'slate', 4); c.fill(ellipse(c.h, c.w, 43.4, 9.4, 3, 3.8), 'slate', 1); c.fill(ellipse(c.h, c.w, 43.4, 9.4, 1.4, 1.8), 'gilt', 2)
+    c.fill(roll, 'slate', 2); c.fill(roll & (xx < 42), 'slate', 3); c.fill(roll & ~move(roll, 1, 1), 'slate', 4); c.fill(roll & ~move(roll, -1, -1), 'slate', 1); c.rect(44, 6, 44, 11, C('slate', 1)); c.dot(43, 12, C('slate', 1))
     seat = (xx >= 2) & (xx <= 47) & (yy >= 17) & (yy <= 26)
     c.fill(seat, 'slate', 2); c.fill(seat & (yy < 21), 'slate', 3); c.fill(seat & (yy == 17), 'slate', 4); c.fill(seat & (yy == 21), 'slate', 4); c.fill(seat & (yy >= 25), 'gilt', 1); c.fill(seat & (yy == 25), 'gilt', 3); c.fill(seat & (xx >= 46) & (yy < 25), 'slate', 1)
     c.fill(seat & (yy < 20) & (yy > 17) & (np.abs(xx - 34) < 6), 'slate', 4)
@@ -521,8 +528,8 @@ def letterbox():
     c.rect(3, 9, 14, 24, C('red', 1)); c.rect(3, 9, 3, 24, C('red', 2)); c.rect(14, 9, 14, 24, C('red', 0)); c.rect(3, 23, 14, 24, C('red', 0)); c.rect(4, 10, 4, 21, C('red', 2))
     c.rect(2, 6, 15, 9, C('red', 1)); c.rect(3, 5, 14, 5, C('red', 2)); c.rect(2, 6, 15, 6, C('red', 2)); c.rect(2, 9, 15, 9, C('red', 0))
     c.rect(5, 12, 12, 14, C('gilt', 2)); c.rect(5, 12, 12, 12, C('gilt', 4)); c.rect(6, 13, 11, 13, C('ink', 0))
-    lay(c, lambda n: n.map(6, 9, ['wwwwwv', 'wvwwvv', 'wwvvwv', 'wwwwwv'], {'w': C('ivory', 4), 'v': C('ivory', 2)}), line=('red', 0))
-    c.map(7, 17, ['9998', '8..7', '87.7', '.88.'], {**GILT, '.': C('red', 0)}); c.rect(6, 25, 11, 26, C(IRON, 2)); c.rect(6, 25, 11, 25, C(IRON, 3))
+    lay(c, lambda n: n.map(6, 8, ['..www.', 'wwwwww', 'wwwwwv', 'wwwwvv', 'wwwwvv'], {'w': C('ivory', 4), 'v': C('ivory', 2)}), line=('red', 0))
+    c.rect(7, 18, 10, 20, C('gilt', 2)); c.rect(7, 18, 10, 18, C('gilt', 4)); c.rect(7, 20, 10, 20, C('gilt', 1)); c.rect(6, 25, 11, 26, C(IRON, 2)); c.rect(6, 25, 11, 25, C(IRON, 3))
     return hang(c, 1)
 
 
@@ -785,14 +792,12 @@ def frame_letter(filled=True):
     """One of the five, under glass, its seal broken and flattened out; or the frame that waits for it."""
     from furniture import hang
     c, yy, xx = canvas(18, 34)
-    c.rect(1, 9, 16, 25, C('gilt', 2)); c.rect(1, 9, 16, 9, C('gilt', 4)); c.rect(1, 9, 1, 25, C('gilt', 3)); c.rect(16, 10, 16, 25, C('gilt', 1)); c.rect(1, 25, 16, 25, C('gilt', 1)); c.rect(3, 11, 14, 23, C(OAK, 1)); c.rect(3, 11, 14, 11, C(OAK, 0)); c.rect(3, 11, 3, 23, C(OAK, 0))
-    for x, y in ((1, 9), (16, 9), (1, 25), (16, 25)):
-        c.dot(x, y, C('gilt', 3))
+    c.rect(3, 9, 14, 25, C('gilt', 2)); c.rect(3, 9, 14, 9, C('gilt', 4)); c.rect(3, 9, 3, 25, C('gilt', 3)); c.rect(14, 10, 14, 25, C('gilt', 1)); c.rect(3, 25, 14, 25, C('gilt', 1)); c.rect(4, 10, 13, 24, C(OAK, 1)); c.rect(4, 10, 13, 10, C(OAK, 0)); c.rect(4, 10, 4, 24, C(OAK, 0))
     c.rect(8, 6, 9, 6, C('gilt', 1)); c.dot(7, 7, C('gilt', 1)); c.dot(10, 7, C('gilt', 1)); c.dot(6, 8, C('gilt', 1)); c.dot(11, 8, C('gilt', 1))
     if filled:
-        c.map(4, 12, ['wwwwwwwwwv', 'wkkkkkkwwv', 'wwwwwwwwwv', 'wkkkkkkkwv', 'wkkkkwwwwv', 'wwwwwwwwwv', 'wkkkkkkwwv', 'wkkkwwwwwv', 'wwwwwrrwwv', 'wwwwrRrrwv', 'vvvvvrrvvv'], {'w': C('ivory', 4), 'v': C('ivory', 2), 'k': C('ash', 3), 'r': C('wine', 2), 'R': C('wine', 4)})
+        c.map(5, 11, ['wwwwwwwv', 'wkkkkkwv', 'wwwwwwwv', 'wkkkkkkv', 'wkkkkwwv', 'wwwwwwwv', 'wkkkkkwv', 'wkkkwwwv', 'wwwwwwwv', 'wwwwrrwv', 'wwwrRrrv', 'wwwwrrwv', 'vvvvvvvv'], {'w': C('ivory', 4), 'v': C('ivory', 2), 'k': C('ash', 3), 'r': C('wine', 2), 'R': C('wine', 4)})
     else:
-        c.rect(4, 12, 14, 23, C('moss', 1)); c.rect(4, 12, 14, 12, C('moss', 0)); c.dot(9, 14, C('gilt', 4)); c.dot(9, 15, C('moss', 0))
+        c.rect(5, 11, 13, 24, C('moss', 1)); c.rect(5, 11, 13, 11, C('moss', 0)); c.rect(5, 11, 5, 24, C('moss', 0)); c.dot(9, 13, C('gilt', 4)); c.dot(9, 14, C('moss', 0))
     return hang(c, 1)
 
 

@@ -382,7 +382,7 @@ func _bed_foot(within: int) -> Vector2i:
 	if not RoomArt.is_room(world.map.id):
 		return NO_CELL
 	var here := Packs.cell_of(world.player.global_position)
-	var over: Dictionary = world.view.room.get("over", {})
+	var over: Dictionary = world.view.room.get("over", {}) if world.view != null else {}
 	# A bed nobody walks over, whole: only its last row has a foot.
 	var solid := func(cell: Vector2i) -> bool: return over.get(cell, "") == "bed" and not world.map.is_walkable(cell)
 	var best := NO_CELL
