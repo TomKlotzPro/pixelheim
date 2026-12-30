@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.515.0",
+      "date": "2026-12-30",
+      "codename": "The Crowning",
+      "notes": [
+        "Sleep a night in your castle, then walk out in the morning: the whole village is on the square with a crown. King or queen, you say which",
+        "The crown is yours to wear, on the map, in the book and in the corner of the screen: a spoon, a button, a bell and a bit of glass, and as good as the best helmet",
+        "Those who made it have a word to say about it, and the post carries the news to the other towns. The courier delivers it, naturally",
+        "The plate at your door says what you live in: a hut, a cottage, a manor or a castle"
+      ]
+    },
+    {
       "version": "0.514.0",
       "date": "2026-12-30",
       "codename": "A Castle",

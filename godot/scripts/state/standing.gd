@@ -25,6 +25,15 @@ static func told(seen: Array[String]) -> int:
 	return maxi(0, range(all().size()).rfind_custom(func(step: int) -> bool: return seen_id(step) in seen))
 
 
+## What the village calls the courier now, said mid-sentence; "" for the
+## courier they came as.
+static func called(seen: Array[String]) -> String:
+	var crown := Crowning.answer(seen)
+	if not crown.is_empty():
+		return crown["name"]
+	return all()[told(seen)]["name"] if told(seen) > 0 else ""
+
+
 static func seen_id(step: int) -> String:
 	return "standing:%d" % step
 

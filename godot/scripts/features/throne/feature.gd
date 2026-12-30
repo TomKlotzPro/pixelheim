@@ -36,6 +36,7 @@ static func _stands(world: World, cell: Vector2i) -> bool:
 static func _thoughts() -> Array[String]:
 	return [
 		Text.t("It's a chair. Taller than most, and yours."),
+		Text.t("The crown itches a little. That'll be the spoon.") if GameState.has_seen(Crowning.CROWNED) else Text.t("Something's missing. Best sleep on it."),
 		Text.t("Your feet don't touch the ground. Nobody needs to know."),
 		Text.t("From up here you can see everything. Even the cheese Bram hid behind a pillar."),
 		Text.t("The pigeon on the pillar is asleep. It has seen others come and go."),

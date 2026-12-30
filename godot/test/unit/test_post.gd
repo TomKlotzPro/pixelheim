@@ -85,7 +85,7 @@ func _home_of(entry: Dictionary) -> String:
 # ---- The data ---------------------------------------------------------------------
 
 func test_the_threads_run_four_to_six_pieces_each_name_who_writes_and_who_reads() -> void:
-	assert_eq(Post.threads().size(), 21, "twenty-one threads: the three of step 1 and nine more, Pip's loft once the post house stands (PIX-325), five after the story (PIX-326), two a side story's answer starts (PIX-623), and the first lamp")
+	assert_eq(Post.threads().size(), 22, "twenty-two threads: the three of step 1 and nine more, Pip's loft once the post house stands (PIX-325), five after the story (PIX-326), two a side story's answer starts (PIX-623), the first lamp, and the news of the crown")
 	var ids := {}
 	for thread: Dictionary in Post.threads():
 		var pieces: Array = thread["pieces"]

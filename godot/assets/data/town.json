@@ -363,7 +363,7 @@
       "standing": 4,
       "offer": "A great hall round the old house: pillars, stained glass, a throne. The whole village builds it, and all you have moves in.",
       "line": "Your castle.",
-      "detail": "They built it round the old house. The door is the same: it knows you."
+      "detail": "They built it round the old house. The door is the same: it knows you. Sleep here tonight: the village is up to something."
     }
   ],
   "homeImprovements": [
@@ -570,6 +570,35 @@
       "y": 15,
       "about": "PIX-338: Mirelle's counting table, its head here and a cell long below it, just below where she stands once settled (npcs.json's home): her ledger open on it, E there opens her bank. The City's flower beds on that side start below it."
     }
+  },
+  "crowning": {
+    "about": "The crown Pixelheim gives the boss it made (Crowning), the morning after their first night in the castle: `gather`, the mayor before everybody; `made`, who put what in the crown; `ask`, and `answers`, each with its button, the plate that follows it and the `name` the Stats page gives from then on; `item`, the crown.",
+    "item": "village_crown",
+    "gather": {
+      "line": "The whole village is on the square.",
+      "detail": "Mayor Aldric: \"A castle wants a king, or a queen. We voted in the night. The goat came second.\""
+    },
+    "made": {
+      "line": "Everybody put something in.",
+      "detail": "Hilda beat the hoop out of the inn's old pot. On it: Sela's spoon, Vex's glass, Bram's button, a bell of Wren's and your own wax seal. Odo gilded it, and kept the receipt."
+    },
+    "ask": "So, what do we shout?",
+    "answers": [
+      {
+        "id": "king",
+        "label": "Long live the king!",
+        "name": "king of Pixelheim",
+        "line": "Long live the king!",
+        "detail": "Pip: \"It's a bit big. You'll grow!\""
+      },
+      {
+        "id": "queen",
+        "label": "Long live the queen!",
+        "name": "queen of Pixelheim",
+        "line": "Long live the queen!",
+        "detail": "Pip: \"It's a bit big. You'll grow!\""
+      }
+    ]
   },
   "ashesCamp": {"tent": {"x": 44, "y": 27}, "wake": {"x": 43, "y": 27, "facing": "down"}},
   "homecomings": {

@@ -167,8 +167,25 @@ def cloth_royal():
     return hang(c, 5)
 
 
+def cushion():
+    """What the crown is brought on, held in two hands: red wool, a gilt tassel at each corner."""
+    c = Cel(18, 10)
+    c.map(1, 1, ['..RRRRRRRRRRRR..', '.RrrrrrrrrrrrrW.', 'gRrrrrrrrrrrrrWg', 'nRrrrrrrrrrrrWWn', '.wRrrrrrrrrrrWW.', '..wwWWWWWWWWWw..', '.g............n.'],
+          {'R': C('red', 3), 'r': C('red', 2), 'W': C('wine', 2), 'w': C('wine', 1), 'g': C('gilt', 3), 'n': C('gilt', 1)})
+    return stand(c, 1, 1)
+
+
+def crown():
+    """The village's, as the hero will wear it (hero.py's `village_crown`, from the front)."""
+    c = Cel(13, 9)
+    c.map(1, 1, ['s....y....g', 'tG..yGg..gn', 'yG..GRg..gn', 'yVGgGrgGBgn', 'nvnnnnnnbnm', 'yGGGGggggnm'],
+          {'y': C('gilt', 5), 'G': C('gilt', 4), 'g': C('gilt', 3), 'n': C('gilt', 2), 'm': C('gilt', 1), 'R': C('red', 4), 'r': C('red', 2), 'V': C('leaf', 5), 'v': C('leaf', 3),
+           'B': C('water', 4), 'b': C('water', 2), 's': C('iron', 5), 't': C('iron', 3)})
+    return stand(c, 1, 1)
+
+
 def royal():
     from furniture import stand as _stand, hang as _hang                       # late: furniture.py draws these with its own
     globals().update(stand=_stand, hang=_hang)
     return {'dais': dais(), 'rug_royal': rug_royal(), 'throne': throne(), 'pillar': pillar(), 'pillar_nest': pillar('pigeon'), 'window_royal': window_royal(), 'window_royal_2': window_royal(True),
-            'banner_letter': banner_letter(), 'cloth_royal': cloth_royal()}
+            'banner_letter': banner_letter(), 'cloth_royal': cloth_royal(), 'cushion': cushion(), 'crown': crown()}

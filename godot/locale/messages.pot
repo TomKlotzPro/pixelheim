@@ -2001,6 +2001,10 @@ msgid "The fifth of Maren's letters, the one she kept. Fifty years it said only 
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The inn's old pot, a spoon, a button, a bell, a bit of glass. It's worth nothing at all, and nobody could buy it."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The merchant swears by it."
 msgstr ""
 
@@ -2110,6 +2114,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Vex's finest: brings everything back, every wound and every spent breath. Drunk dry, it fills itself again while you sleep, at the inn or in your own bed."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Village Crown"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -7641,6 +7649,10 @@ msgid "Slaying one makes you a Boss slayer: +10% damage for 10 minutes, counting
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Sleep a night in your castle, then walk out in the morning: the whole village is on the square with a crown. King or queen, you say which"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Sleep till morning: face a bed at the inn (for the night's coin) or your own bed at home and press E; the screen goes dark and you wake at dawn, restored. Walking into the inn no longer takes a bed by itself"
 msgstr ""
 
@@ -8409,6 +8421,10 @@ msgid "The Courier's Hill"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Crowning"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Deep Hunt"
 msgstr ""
 
@@ -8985,6 +9001,10 @@ msgid "The craft stations finally introduce themselves: an anvil hangs over the 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The crown is yours to wear, on the map, in the book and in the corner of the screen: a spoon, a button, a bell and a bit of glass, and as good as the best helmet"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cutscenes' title cards and captions speak French, the doors keep their signs in French once you own a house, and switching language mid-game renames the Deep Hunt and the journal's leads at once"
 msgstr ""
 
@@ -9529,6 +9549,10 @@ msgid "The places you carry post to grow in three steps as their road fills, eac
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The plate at your door says what you live in: a hut, a cottage, a manor or a castle"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The playtest's lessons, and its shop, ledger and workbench presets fixed"
 msgstr ""
 
@@ -10038,6 +10062,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Those who made it have a word to say about it, and the post carries the news to the other towns. The courier delivers it, naturally"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14429,6 +14457,10 @@ msgid "(She doesn't look round.) Not now, whoever you are. There are still peopl
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "(She looks at the crown for a long time.) The solder's holding. ...It suits you."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "(She looks up at the mountain for a long time.) Rest. We'll talk at dawn."
 msgstr ""
 
@@ -14474,6 +14506,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "A cow stopped the road, they say. In my day that was the news for a week. It still is."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A crown. And I remember the soot on your nose. Come here, it's crooked."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14801,7 +14837,15 @@ msgid "Did you really fight {beast}? Was it bigger than the goose? Nothing's big
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Do I have to call you Majesty now? Even when we skip stones?"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Don't look at me like that. I'm the honest kind of smuggler. I only rob other smugglers."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Don't you fret about the spoon. We take turns with the soup."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15270,6 +15314,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Mabel the Sutler"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Majesty! About the gilding: I've had the receipt framed."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15757,6 +15805,10 @@ msgid "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Go
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "That green glass held a love potion once. I've rinsed it. Mostly."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "That lamp on the road has cost me a good dark night's work. I've written to complain."
 msgstr ""
 
@@ -15989,6 +16041,10 @@ msgid "The lighthouse on the point went dark years ago. A town that can't see th
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The mare's looking for her bell. She says it's all right, since it's you."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The marsh had you? Wring your socks out, child. No, into this jar. I pay full price."
 msgstr ""
 
@@ -16098,6 +16154,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "There's a form for crowns. I've filled it in. Under 'trade' I put 'courier'."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16361,6 +16421,10 @@ msgid "You've got a HOUSE? Is there a secret room? There's always a secret room.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Your Majesty! Is that my button? It looks better up there than on my trousers. They're on a string now."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Your first brew looked like a ditch, my child. Then you freed a dragon. I say it was the brew."
 msgstr ""
 
@@ -16538,6 +16602,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "%s's Turning"
+msgstr ""
+
+#: assets/data/post.json
+msgid "'Pixelheim has crowned its courier.' (She looks at the letter. She looks at the crown.) ...And you brought it yourself?"
 msgstr ""
 
 #: assets/data/post.json
@@ -16737,6 +16805,10 @@ msgid "...Don't tell her. She'll know. She always knows."
 msgstr ""
 
 #: assets/data/post.json
+msgid "...Hilda. Then it'll see the lot of us out. Wait, I've something to put in with the answer."
+msgstr ""
+
+#: assets/data/post.json
 msgid "...How much? Wait. I'll ask her myself."
 msgstr ""
 
@@ -16777,7 +16849,15 @@ msgid "A banner folded small, moth-eaten at the edges. A grey tower on it, still
 msgstr ""
 
 #: assets/data/post.json
+msgid "A boat! (He turns the page over.) A boat that leaks. It's the thought that floats."
+msgstr ""
+
+#: assets/data/post.json
 msgid "A bowl of Tam's stew under a cloth, a note pinned to the cloth. Still hot."
+msgstr ""
+
+#: assets/data/post.json
+msgid "A crown out of a stewpot? Who did the solder?"
 msgstr ""
 
 #: assets/data/post.json
@@ -16822,6 +16902,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "A new lamp by the bridge?"
+msgstr ""
+
+#: assets/data/post.json
+msgid "A rivet. (He opens a drawer marked 'Royal, general'. It holds one letter.) There. That's two."
 msgstr ""
 
 #: assets/data/post.json
@@ -16898,6 +16982,14 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "Aldric"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Aldric. Congratulations to the pot. This is a rivet, in case the spoon ever comes off. - Garrick"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Aldric. The harbour bows, as far as its back allows. We'll send a boat for the feast. It leaks. - Ola"
 msgstr ""
 
 #: assets/data/post.json
@@ -17321,6 +17413,10 @@ msgid "From Foreman Garrick. Written on the back of an ore ledger."
 msgstr ""
 
 #: assets/data/post.json
+msgid "From Garrick, at Blackiron. Small, square and much too heavy."
+msgstr ""
+
+#: assets/data/post.json
 msgid "From Gunnar's caravan, up on the Frostgate. Frost on the seal."
 msgstr ""
 
@@ -17350,6 +17446,14 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "From Loras the Bard. Written out fair, with the tune in the margin."
+msgstr ""
+
+#: assets/data/post.json
+msgid "From Mayor Aldric. Sealed twice, and tied with a ribbon."
+msgstr ""
+
+#: assets/data/post.json
+msgid "From Mayor Aldric. The ribbon is a little shorter this time."
 msgstr ""
 
 #: assets/data/post.json
@@ -17410,6 +17514,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "From Morvax. The ink is fresh, and so is the number."
+msgstr ""
+
+#: assets/data/post.json
+msgid "From Ola, at Saltmere. It smells of smoked fish and good manners."
 msgstr ""
 
 #: assets/data/post.json
@@ -17765,6 +17873,10 @@ msgid "Letter for Foreman Garrick"
 msgstr ""
 
 #: assets/data/post.json
+msgid "Letter for Garrick"
+msgstr ""
+
+#: assets/data/post.json
 msgid "Letter for Gunnar"
 msgstr ""
 
@@ -17806,6 +17918,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "Letter for Mister Dragon, care of Hilda's chimney"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Letter for Ola"
 msgstr ""
 
 #: assets/data/post.json
@@ -17985,6 +18101,10 @@ msgid "Never answer the first question, courier. Make them ask two."
 msgstr ""
 
 #: assets/data/post.json
+msgid "News of the crown"
+msgstr ""
+
+#: assets/data/post.json
 msgid "Nine coppers! Fifty years late!"
 msgstr ""
 
@@ -18081,6 +18201,10 @@ msgid "Parcel for Mabel the Sutler"
 msgstr ""
 
 #: assets/data/post.json
+msgid "Parcel for Mayor Aldric"
+msgstr ""
+
+#: assets/data/post.json
 msgid "Parcel for Merchant Odo"
 msgstr ""
 
@@ -18158,6 +18282,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "Reply for Hob"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Reply for Mayor Aldric"
 msgstr ""
 
 #: assets/data/post.json
@@ -18501,6 +18629,14 @@ msgid "To Old Pell, who had the canary. Maren's courier says you're still alive,
 msgstr ""
 
 #: assets/data/post.json
+msgid "To the harbour of Saltmere. Pixelheim has crowned its courier. Kneeling is not required. There is mud. - Aldric, still mayor"
+msgstr ""
+
+#: assets/data/post.json
+msgid "To the mines of Blackiron. The same news as the harbour, with less mud. - Aldric, still mayor"
+msgstr ""
+
+#: assets/data/post.json
 msgid "To the stablemaster. I need a horse that likes snow. - Gunnar"
 msgstr ""
 
@@ -18530,6 +18666,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "WRAPPED"
+msgstr ""
+
+#: assets/data/post.json
+msgid "Wait there, Majesty. I'll write back. You're going that way, aren't you?"
 msgstr ""
 
 #: assets/data/post.json
@@ -22381,6 +22521,10 @@ msgid "Drying Rack"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Everybody put something in."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Feather Bed"
 msgstr ""
 
@@ -22433,6 +22577,10 @@ msgid "Herbs hung to dry along the wall."
 msgstr ""
 
 #: assets/data/town.json
+msgid "Hilda beat the hoop out of the inn's old pot. On it: Sela's spoon, Vex's glass, Bram's button, a bell of Wren's and your own wax seal. Odo gilded it, and kept the receipt."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Hilda tempers your gear for a tenth less"
 msgstr ""
 
@@ -22481,6 +22629,14 @@ msgid "Light a lamp at the Mirefen Pass"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Long live the king!"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Long live the queen!"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Mana or stamina back a point faster, and a warm meal at dawn, a Hunter's Stew, when you wake at home without one."
 msgstr ""
 
@@ -22522,6 +22678,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Mayor Aldric wants a flagpole by the hall. Pixelheim has no flag yet. He has drawn eleven."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mayor Aldric: \"A castle wants a king, or a queen. We voted in the night. The goat came second.\""
 msgstr ""
 
 #: assets/data/town.json
@@ -22649,6 +22809,10 @@ msgid "Pip's swing goes up tonight by the well. He has promised to go no higher 
 msgstr ""
 
 #: assets/data/town.json
+msgid "Pip: \"It's a bit big. You'll grow!\""
+msgstr ""
+
+#: assets/data/town.json
 msgid "Planters of herbs under the drying rack."
 msgstr ""
 
@@ -22690,6 +22854,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families."
+msgstr ""
+
+#: assets/data/town.json
+msgid "So, what do we shout?"
 msgstr ""
 
 #: assets/data/town.json
@@ -22865,7 +23033,11 @@ msgid "The weapon rack"
 msgstr ""
 
 #: assets/data/town.json
-msgid "They built it round the old house. The door is the same: it knows you."
+msgid "The whole village is on the square."
+msgstr ""
+
+#: assets/data/town.json
+msgid "They built it round the old house. The door is the same: it knows you. Sleep here tonight: the village is up to something."
 msgstr ""
 
 #: assets/data/town.json
@@ -22989,6 +23161,10 @@ msgid "head of the council"
 msgstr ""
 
 #: assets/data/town.json
+msgid "king of Pixelheim"
+msgstr ""
+
+#: assets/data/town.json
 msgid "market stalls and street lamps dress the square"
 msgstr ""
 
@@ -22998,6 +23174,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "one of Pixelheim's own"
+msgstr ""
+
+#: assets/data/town.json
+msgid "queen of Pixelheim"
 msgstr ""
 
 #: assets/data/town.json
@@ -24662,6 +24842,14 @@ msgstr ""
 
 #: scripts/features/throne/feature.gd
 msgid "It's a chair. Taller than most, and yours."
+msgstr ""
+
+#: scripts/features/throne/feature.gd
+msgid "Something's missing. Best sleep on it."
+msgstr ""
+
+#: scripts/features/throne/feature.gd
+msgid "The crown itches a little. That'll be the spoon."
 msgstr ""
 
 #: scripts/features/throne/feature.gd
@@ -26658,6 +26846,10 @@ msgstr ""
 
 #: scripts/state/household.gd
 msgid "The nook bubbles: %s became %s."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "There are voices outside. A lot of them, for this hour."
 msgstr ""
 
 #: scripts/state/household.gd

@@ -17,12 +17,21 @@ extends Screen
 ## stood there for the tour ({id, sprite, x, y, face}), hero: where the hero
 ## stands to hear them (map pixels), by whoever is at `at`, crowd: where
 ## whoever is about the town comes to stand round them (map pixels), view:
-## where the camera looks, when it isn't `at`}]
+## where the camera looks, when it isn't `at`, called: who must be there and
+## where ({id: map pixels}), set: a node laid out in the town for the tour,
+## play: what happens there before the words, `seconds` long, hail: everybody
+## hops for joy, asks: the answers it waits for, [{label, then: the stop that
+## comes of it}]}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
 ## What it brings comes a breath after its name.
 const DETAIL_DELAY := 0.35
+## How high they hop for joy, and how often.
+const HOP := 5.0
+const HOPS := 4
+## Between two answers.
+const ANSWERS_APART := 24.0
 var world: World
 ## What comes after the last stop (the ending's credits).
 var on_done := Callable()
@@ -52,7 +61,7 @@ func _open() -> void:
 	add_child(note)
 	caption = _line(UiStyle.strong("", 24, UiStyle.INK))
 	detail = _line(UiStyle.label("", 18, UiStyle.INK))
-	add_child(UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, 34)))
+	_say_keys("{key:interact}  next      Esc  skip")
 	world.camera_rig.follows = false
 	# The camera answers to the tour while the world is held.
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -70,7 +79,17 @@ func _open() -> void:
 				_rises[i] = rise
 			for who: Dictionary in stops[i].get("folk", []):
 				_folk.append(_stand_in(who))
+			if stops[i].has("set"):
+				world.actors.add_child(stops[i]["set"])
 	_next()
+
+
+## What the keys do here, on the plate at the top.
+func _say_keys(text: String) -> void:
+	if _keys != null:
+		_keys.queue_free()
+	_keys = UiStyle.plated_footer(text, Vector2(1256, 34))
+	add_child(_keys)
 
 
 ## One of a stop's folk, stood there (Wenna and Maren at the inn's door:
@@ -104,16 +123,52 @@ func _gather(stop: Dictionary) -> void:
 	var about: Array = get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool:
 		return villager not in _folk and not villager.away and not villager.seated() and not villager.lying())
 	about.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.distance_squared_to(stop["at"]) < b.position.distance_squared_to(stop["at"]))
+	# Whoever must be there, out of their shop if they are in it.
+	for id: String in stop.get("called", {}):
+		var there := about.find_custom(func(villager: Npc) -> bool: return villager.data.get("id", "") == id)
+		var known := Npcs.by_id(id, GameState.settlement.settlers) if there < 0 else {}
+		if there >= 0:
+			_come.append(about.pop_at(there))
+			_listen(_come.back(), stop["called"][id], stop["hero"])
+		elif not known.is_empty():
+			_folk.append(_stand_in(known))
+			_listen(_folk.back(), stop["called"][id], stop["hero"])
 	for i in mini(about.size(), stop["crowd"].size()):
-		var villager: Npc = about[i]
-		_come.append(villager)
-		# Placed by hand, as a stand-in is.
-		villager.sync_to_physics = false
-		villager.position = stop["crowd"][i]
-		villager.reset_physics_interpolation()
-		villager.fete = true
-		villager.unmarked = true
-		villager.look_to(Vector2i((stop["hero"] - villager.position).sign()))
+		_come.append(about[i])
+		_listen(about[i], stop["crowd"][i], stop["hero"])
+
+
+## `villager` stood `at` a place round the hero, placed by hand as a stand-in is.
+func _listen(villager: Npc, at: Vector2, hero: Vector2) -> void:
+	villager.sync_to_physics = false
+	villager.position = at
+	villager.reset_physics_interpolation()
+	villager.fete = true
+	villager.unmarked = true
+	villager.look_to(Vector2i((hero - at).sign()))
+
+
+## Everybody hops for joy, no two together, and lands where they stood.
+func _hail() -> void:
+	for i in _come.size() + _folk.size():
+		var sprite: Node2D = (_come + _folk)[i].sprite
+		var stood := sprite.position.y
+		var hop := sprite.create_tween()
+		hop.tween_interval(i * 0.37 - floorf(i * 0.37))
+		for times in HOPS:
+			hop.tween_property(sprite, "position:y", stood - HOP, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			hop.tween_property(sprite, "position:y", stood, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+## The answers under a question, and the one lit.
+var _answers: Array[Button] = []
+var _lit := 0
+var _keys: Control
+
+
+## The answer lit, by its words ("" outside a question).
+func lit() -> String:
+	return "[%s]" % _answers[_lit].text if not _answers.is_empty() else ""
 
 
 ## How many came (the harness reports it).
@@ -143,9 +198,63 @@ func _is_scene() -> bool:
 
 
 func _command(event: InputEvent) -> Callable:
+	if stops[_index].has("asks"):
+		for step: Array in [["move_left", -1], ["move_right", 1]]:
+			if event.is_action_pressed(step[0]) and not _answers.is_empty():
+				return _light.bind(posmod(_lit + int(step[1]), _answers.size()))
+		if (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and not _answers.is_empty():
+			return _answer.bind(_lit)
+		# It waits: the one thing here that isn't skipped, nor answered before
+		# it is read.
+		return func() -> void: pass
+	var question := stops.find_custom(func(stop: Dictionary) -> bool: return stop.has("asks"))
+	if question > _index and _closes_on(event):
+		return _skip_to.bind(question)
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
 		return _next
 	return Callable()
+
+
+func _skip_to(index: int) -> void:
+	_index = index - 1
+	_next()
+
+
+## A question's answers, side by side under its words.
+func _ask(asks: Array) -> void:
+	var wide := 0.0
+	for i in asks.size():
+		var button := UiStyle.button(asks[i]["label"], _answer.bind(i))
+		add_child(button)
+		_answers.append(button)
+		button.reset_size()
+		wide += button.size.x + (ANSWERS_APART if i > 0 else 0.0)
+	var x := roundf(640 - wide / 2.0)
+	for button in _answers:
+		button.position = Vector2(x, CAPTION_FOOT - button.size.y)
+		x += button.size.x + ANSWERS_APART
+	caption.position.y = _answers[0].position.y - 14 - caption.get_minimum_size().y
+	wide = maxf(wide, Layout.words_width(caption))
+	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
+	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, CAPTION_FOOT + 20 - note.position.y)
+	_light(0)
+	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer")
+	Screen.hush()
+
+
+func _light(index: int) -> void:
+	_lit = index
+	for i in _answers.size():
+		UiStyle.focus(_answers[i], i == _lit)
+
+
+func _answer(index: int) -> void:
+	for button in _answers:
+		button.queue_free()
+	_answers.clear()
+	_say_keys("{key:interact}  next      Esc  skip")
+	stops.insert(_index + 1, stops[_index]["asks"][index]["then"].call())
+	_next()
 
 
 ## The next stop: the camera eases there, a building rises if one is
@@ -174,6 +283,9 @@ func _next() -> void:
 	if rise != null:
 		_tour.tween_callback(rise.play)
 		_tour.tween_interval(RebuildRise.seconds())
+	if stop.has("play"):
+		_tour.tween_callback(stop["play"])
+		_tour.tween_interval(stop["seconds"] if not GameState.settings.reduce_motion else 0.0)
 	_tour.tween_callback(func() -> void:
 		_show(caption, stop["line"])
 		_show(detail, stop.get("detail", ""))
@@ -193,7 +305,13 @@ func _next() -> void:
 			burst.process_mode = Node.PROCESS_MODE_ALWAYS
 			burst.finished.connect(burst.queue_free)
 			world.actors.add_child(burst)
+		if stop.get("hail", false) and not GameState.settings.reduce_motion:
+			_hail()
+		if stop.has("asks"):
+			_ask(stop["asks"])
 	)
+	if stop.has("asks"):
+		return
 	# Long enough to read the lines (the dawn's are long).
 	_tour.tween_interval(UiStyle.reading_seconds(stop["line"] + " " + stop.get("detail", "")))
 	_tour.tween_callback(_next)
@@ -235,6 +353,9 @@ func close() -> void:
 		_stand(index)
 	for figure in _folk:
 		figure.queue_free()
+	for stop in stops:
+		if stop.has("set"):
+			stop["set"].queue_free()
 	for villager in _come:
 		villager.fete = false
 		villager.unmarked = false

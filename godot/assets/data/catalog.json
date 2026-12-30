@@ -2122,6 +2122,18 @@
       "slot": "head",
       "quirk": "steadfast"
     },
+    "village_crown": {
+      "name": "Village Crown",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 1,
+      "value": 0,
+      "description": "The inn's old pot, a spoon, a button, a bell, a bit of glass. It's worth nothing at all, and nobody could buy it.",
+      "armor": 6,
+      "grants": {"endurance": 1, "strength": 1, "dexterity": 1, "intelligence": 1},
+      "slot": "head",
+      "quest": true
+    },
     "rolfs_nightcap": {
       "name": "Rolf's Nightcap",
       "category": "apparel",

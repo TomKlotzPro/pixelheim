@@ -1182,6 +1182,14 @@ msgid "Alchemist. Snow, mostly. And mittens: a yeti fur and a frost lily, worked
 msgstr "Alchemist. Snow, mostly. And mittens: a yeti fur and a frost lily, worked at a cauldron. Warm hands don't crush petals. Recipe enclosed. - Linnea"
 
 #: assets/data/post.json
+msgid "Aldric. Congratulations to the pot. This is a rivet, in case the spoon ever comes off. - Garrick"
+msgstr "Aldric. Congratulations to the pot. This is a rivet, in case the spoon ever comes off. - Garrick"
+
+#: assets/data/post.json
+msgid "Aldric. The harbour bows, as far as its back allows. We'll send a boat for the feast. It leaks. - Ola"
+msgstr "Aldric. The harbour bows, as far as its back allows. We'll send a boat for the feast. It leaks. - Ola"
+
+#: assets/data/post.json
 msgid "Banker. Insure me a wagon against yetis, wolves, avalanches and Bergit stopping dead. If you dare. - Gunnar"
 msgstr "Banker. Insure me a wagon against yetis, wolves, avalanches and Bergit stopping dead. If you dare. - Gunnar"
 
@@ -1488,6 +1496,14 @@ msgstr "Soldier woman. Hard cheese is not for throwing. It is for keeping under 
 #: assets/data/post.json
 msgid "To Old Pell, who had the canary. Maren's courier says you're still alive, and so is the bird. Tam wrote me once that she bit Morvax. Is it true? - Wenna, Tam's sister"
 msgstr "To Old Pell, who had the canary. Maren's courier says you're still alive, and so is the bird. Tam wrote me once that she bit Morvax. Is it true? - Wenna, Tam's sister"
+
+#: assets/data/post.json
+msgid "To the harbour of Saltmere. Pixelheim has crowned its courier. Kneeling is not required. There is mud. - Aldric, still mayor"
+msgstr "To the harbour of Saltmere. Pixelheim has crowned its courier. Kneeling is not required. There is mud. - Aldric, still mayor"
+
+#: assets/data/post.json
+msgid "To the mines of Blackiron. The same news as the harbour, with less mud. - Aldric, still mayor"
+msgstr "To the mines of Blackiron. The same news as the harbour, with less mud. - Aldric, still mayor"
 
 #: assets/data/post.json
 msgid "To the stablemaster. I need a horse that likes snow. - Gunnar"

@@ -1,0 +1,68 @@
+class_name Crowning
+extends RefCounted
+## areas: town story
+## The crown Pixelheim gives the boss it made (Tom: "that I become king, with
+## my court"). The morning after their first night in the castle everybody is
+## on the square, by the red carpet; the courier says whether it's a king or a
+## queen, and the crown is theirs to wear: town.json's `crowning`. The story
+## ledger keeps the night (NIGHT), that it's done (CROWNED) and which it was
+## ("crown:queen").
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+const NIGHT := "castle_night"
+const CROWNED := "crowned"
+## The house's size (town.json's houseTiers) that wants one.
+const CASTLE := 4
+
+
+## Whether the square is waiting for them: a night slept in the castle, and
+## no crown yet.
+static func due(settlement: SettlementState, seen: Array[String]) -> bool:
+	return NIGHT in seen and CROWNED not in seen and lives_in_castle(settlement)
+
+
+static func lives_in_castle(settlement: SettlementState) -> bool:
+	return Town.house_tier(settlement.house.get("owned", false), int(settlement.house.get("tier", 1))) >= CASTLE
+
+
+## The answer they gave, one of `answers`; {} before the crown.
+static func answer(seen: Array[String]) -> Dictionary:
+	for one: Dictionary in Town.crowning()["answers"]:
+		if "crown:" + String(one["id"]) in seen:
+			return one
+	return {}
+
+
+## Theirs from now on, and on their head.
+static func crown(state: GameStateScript, id: String) -> void:
+	state.mark_seen(CROWNED)
+	state.mark_seen("crown:" + id)
+	var item: String = Town.crowning()["item"]
+	var piece := InventoryState.create_gear(item)
+	state.pack.gear.append(piece)
+	state.upkeep.equip(piece["uid"])
+
+
+## Its stops on the town's tour (RevealScreen): everyone there, who put what
+## in the crown, the question, and, answered, the crown on.
+static func stops(state: GameStateScript, scene: CrownScene) -> Array[Dictionary]:
+	var said := Town.crowning()
+	var mayor := MapView.center(CrownScene.MAYOR)
+	var called := {}
+	for id: String in CrownScene.CALLED:
+		called[id] = MapView.center(CrownScene.CALLED[id])
+	var first := {
+		"at": mayor, "hero": MapView.center(CrownScene.HERO), "called": called, "crowd": CrownScene.CROWD.map(MapView.center),
+		"view": CrownScene.view(), "set": scene, "sound": "bell_ring", "line": String(said["gather"]["line"]), "detail": String(said["gather"]["detail"]),
+		"folk": [{"id": "mayor", "sprite": "mayor", "x": CrownScene.MAYOR.x, "y": CrownScene.MAYOR.y, "face": "down"}],
+	}
+	var made := {"at": mayor, "view": CrownScene.view(), "sound": "ui_page", "line": String(said["made"]["line"]), "detail": String(said["made"]["detail"])}
+	var asked := {"at": mayor, "view": CrownScene.view(), "sound": "ui_page", "line": String(said["ask"]), "asks": []}
+	for one: Dictionary in said["answers"]:
+		asked["asks"].append({"label": String(one["label"]), "then": func() -> Dictionary:
+			scene.owed = crown.bind(state, String(one["id"]))
+			return {
+				"at": mayor, "view": CrownScene.view(), "sound": "town_grows", "line": String(one["line"]), "detail": String(one["detail"]),
+				"play": scene.put_on, "seconds": CrownScene.FLIGHT_S, "hail": true,
+			}})
+	return [first, made, asked]

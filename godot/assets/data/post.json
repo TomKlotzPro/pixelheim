@@ -1657,6 +1657,66 @@
           ]
         }
       ]
+    },
+    {
+      "id": "crown_news",
+      "title": "News of the crown",
+      "pieces": [
+        {
+          "id": "crown_harbour",
+          "kind": "letter",
+          "from": "aldric",
+          "to": "ola",
+          "tip": 8,
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "addressed": "Letter for Ola",
+          "note": "From Mayor Aldric. Sealed twice, and tied with a ribbon.",
+          "words": ["To the harbour of Saltmere. Pixelheim has crowned its courier. Kneeling is not required. There is mud. - Aldric, still mayor"],
+          "said": [
+            "'Pixelheim has crowned its courier.' (She looks at the letter. She looks at the crown.) ...And you brought it yourself?",
+            "Wait there, Majesty. I'll write back. You're going that way, aren't you?"
+          ]
+        },
+        {
+          "id": "crown_harbour_reply",
+          "kind": "letter",
+          "reply": true,
+          "from": "ola",
+          "to": "aldric",
+          "tip": 5,
+          "addressed": "Reply for Mayor Aldric",
+          "note": "From Ola, at Saltmere. It smells of smoked fish and good manners.",
+          "words": ["Aldric. The harbour bows, as far as its back allows. We'll send a boat for the feast. It leaks. - Ola"],
+          "said": ["A boat! (He turns the page over.) A boat that leaks. It's the thought that floats."]
+        },
+        {
+          "id": "crown_mines",
+          "kind": "letter",
+          "from": "aldric",
+          "to": "garrick",
+          "tip": 10,
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "addressed": "Letter for Garrick",
+          "note": "From Mayor Aldric. The ribbon is a little shorter this time.",
+          "words": ["To the mines of Blackiron. The same news as the harbour, with less mud. - Aldric, still mayor"],
+          "said": [
+            "A crown out of a stewpot? Who did the solder?",
+            "...Hilda. Then it'll see the lot of us out. Wait, I've something to put in with the answer."
+          ]
+        },
+        {
+          "id": "crown_mines_reply",
+          "kind": "parcel",
+          "reply": true,
+          "from": "garrick",
+          "to": "aldric",
+          "tip": 5,
+          "addressed": "Parcel for Mayor Aldric",
+          "note": "From Garrick, at Blackiron. Small, square and much too heavy.",
+          "words": ["Aldric. Congratulations to the pot. This is a rivet, in case the spoon ever comes off. - Garrick"],
+          "said": ["A rivet. (He opens a drawer marked 'Royal, general'. It holds one letter.) There. That's two."]
+        }
+      ]
     }
   ]
 }
