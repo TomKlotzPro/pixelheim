@@ -48,7 +48,6 @@ QUARTER['perrine'] = dict(
                    ..hhjhjhhjJ..
                    ...hjhhjjJ...
                    ....jssjJ....'''))),
-    faces={'awake': [(3, 7, R('^fff^')), (3, 8, R('efffe'))]},
     over={0: (-4, 0, R('.WWffWw. ..WWWw.. .WWWWwv. .WWWWwv.')), 1: (-3, 0, R('...Wf.. ...WWw. ...WWww ...WWww')), 2: (-4, 0, R('..W..w.. ...Ww... ..W..w.. .wwWWwv.'))},
     low={0: (-4, 4, R('.WWWWwv. .WWWWwv. .WWWWWwv WWWWWWwv wwwwwwvv')), 1: (0, 4, R('WWww WWwv WWwv WWWwv wwwvv'))},
     rest={0: {'l': [(18, 29), (20, 32), (28, 31)], 'r': [(28, 29), (32, 32), (32, 28)]}, 1: {'l': [(23, 29), (27, 32), (31, 32)], 'r': [(21, 29), (26, 31), (31, 28)]}, 2: {'l': [(18, 29), (15, 31), (15, 28)]}},
@@ -96,7 +95,7 @@ QUARTER['auberon'] = dict(
                    ..hj.hjj.hj..'''))),
     over={0: (-5, 0, R('.WwWWwWWv. ..wWwWwv.. .Tt....... ..uTt..... ....uTt... ......uTt.')), 1: (-3, 0, R('.WwWw.. ..wWv.. ....tT. ...tTu. ..tTu.. ')), 2: (-5, 0, R('.WwWWwWWv. .......tT. .....tTu. ...tTu... .tTu......'))},
     low={0: (3, 5, R('.xXxz XXxxz XxYxz xxOzZ xzzzZ')), 1: (-2, 5, R('XXxxz XxYxz xxOzZ xzzzZ')), 2: (-8, 5, R('XXxxz Xxxxz xxxzZ xzzzZ'))},
-    faces={'sing': [(4, 9, R('444h4')), (5, 10, R('hmh')), (6, 9, R('m'))], 'grand': [(5, 10, R('.m.'))]},
+    faces={'grand': [(5, 10, R('.m.'))]},
     task=[{'r': [(29, 29), (33, 30), (37, 26)], 'front': 'r', 'face': 'grand'}, {'r': [(29, 29), (33, 29), (37, 24)], 'front': 'r', 'face': 'grand', 'head': (0, -1)}, {'r': [(29, 29), (33, 29), (37, 24)], 'front': 'r', 'face': 'shut'},
           {'l': [(17, 29), (15, 32), (21, 31)], 'front': 'l'}])
 

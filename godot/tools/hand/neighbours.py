@@ -1,12 +1,12 @@
 """What the people across the river leave out of doors (scripts/yards.gd): the baker's flour and who sleeps on it, the
-playhouse's bills and its cloud, the carpenter's planks, the bath-keeper's towels and his tub, the counting house's chest.
+playhouse's bills and its cloud, the carpenter's planks, the bath-keeper's towels and his tub.
 
 python -B neighbours.py [folder]: draws the family `neighbours` again from nothing."""
 import sys
 
 import things
 from things_shapes import *
-from things_village import LINEN, WORN, IRON, O, bag, box, cask, grain, head, hung, level, nail, tuft, upright, wheel
+from things_village import LINEN, O, bag, box, cask, grain, head, hung, level, nail, tuft, upright, wheel
 
 CAT = '''
 ...k..k..........
@@ -91,26 +91,26 @@ def cloud():
 
 
 def planks():
-    """Four, straight. The fifth is on the ground, and knows why."""
-    c, yy, xx = canvas(66, 38)
+    """Three, straight. The fourth is on the ground, and knows why."""
+    c, yy, xx = canvas(50, 38)
     g = 31
-    for x in (13, 47):
+    for x in (12, 35):
         for a, b in ((x + 1, x - 4), (x + 1, x + 6)):
             rod(c, [(a, 19), (b, g - 1)], 1, O, 2)
         c.rect(x - 2, 26, x + 4, 26, C(O, 1)); level(c, x - 5, 17, x + 7, 19, 3, x)
-    for i, (x0, x1, y, ramp, t) in enumerate(((4, 58, 14, 'hide', 4), (7, 61, 11, 'hide', 3), (5, 56, 8, 'hide', 4))):
+    for i, (x0, x1, y, ramp, t) in enumerate(((4, 42, 14, 'hide', 4), (7, 45, 11, 'hide', 3), (5, 40, 8, 'hide', 4))):
         lay(c, lambda n: (level(n, x0, y, x1, y + 2, t, i + 2, (), ramp), n.rect(x0, y, x0 + 1, y + 2, C(ramp, 5)), n.rect(x1, y, x1, y + 2, C(ramp, 2))), line=(O, 0))
     def saw(n):
-        n.fill(poly(38, 66, [(22, 6), (40, 6), (40, 10), (25, 8)]), 'stone', 4); n.rect(22, 6, 40, 6, C('stone', 5))
-        for x in range(26, 41, 2):
-            n.dot(x, 9 + (x > 32), C('stone', 2))
-        n.map(40, 3, ['.ooo.', 'oo.oo', 'o...o', 'oo.oo', '.ooo.'], {'o': C('madder', 2)})
+        n.fill(poly(38, 50, [(12, 6), (30, 6), (30, 10), (15, 8)]), 'stone', 4); n.rect(12, 6, 30, 6, C('stone', 5))
+        for x in range(16, 31, 2):
+            n.dot(x, 9 + (x > 22), C('stone', 2))
+        n.map(30, 3, ['.ooo.', 'oo.oo', 'o...o', 'oo.oo', '.ooo.'], {'o': C('madder', 2)})
     lay(c, saw)
-    lay(c, level, 24, g, 50, g + 2, 4, 9, (), 'hide')                           # and the one that isn't
-    for x, y in ((17, g + 1), (20, g), (9, g + 1), (55, g + 1), (57, g)):        # shavings
+    lay(c, level, 17, g, 38, g + 2, 4, 9, (), 'hide')                           # and the one that isn't
+    for x, y in ((13, g + 1), (15, g), (7, g + 1), (42, g + 1), (44, g)):        # shavings
         c.map(x, y, ['oO', 'O.'], {'o': C('hide', 5), 'O': C('hide', 3)})
-    ink(c); tuft(c, 4, g + 1, 2); tuft(c, 59, g + 1, 2)
-    return things.done(c, 32)
+    ink(c); tuft(c, 4, g + 1, 2); tuft(c, 45, g + 1, 2)
+    return things.done(c, 24)
 
 
 def towels():
@@ -155,22 +155,6 @@ def bathtub():
     return things.done(c, cx, mouths=[[cx - 5, y0 - 3], [cx + 4, y0 - 4]])
 
 
-def strongbox():
-    """Three locks, three keys, three people who don't have lunch together. One coin short."""
-    c, yy, xx = canvas(38, 34)
-    x0, x1, g = 6, 30, 28
-    m = box(c, x0, 12, x1, g)
-    c.fill(m, 'slate', 2); c.fill(m & (yy < 14), 'slate', 3); c.rect(x0, 12, x1, 12, C('slate', 4)); c.rect(x0, 18, x1, 18, C('slate', 0)); c.rect(x0, 19, x1, 19, C('slate', 3)); c.rect(x0, g, x1, g, C('slate', 0)); c.rect(x1, 12, x1, g, C('slate', 1))
-    for x in (x0 + 2, 17, x1 - 4):
-        c.rect(x, 12, x + 2, g, C(IRON, 3)); c.rect(x, 12, x, g, C(IRON, 4)); c.rect(x + 2, 12, x + 2, g, C(IRON, 1))
-        for y in (14, 26):
-            c.dot(x + 1, y, C('gilt', 3))
-        lay(c, lambda n: n.map(x - 1, 17, ['.sss.', '.s.s.', 'ggggg', 'gGkgo', 'ggkgo', '.ooo.'], {'s': C('stone', 4), 'g': C('gilt', 3), 'G': C('gilt', 4), 'o': C('gilt', 1), 'k': INK}))
-    lay(c, level, 4, g, 32, g + 2, 3, 4)
-    ink(c); tuft(c, 3, g + 2, 2)
-    return things.done(c, 18)
-
-
-PIECES = (flour, bills, cloud, planks, towels, bathtub, strongbox)
+PIECES = (flour, bills, cloud, planks, towels, bathtub)
 if __name__ == '__main__':
     pack('neighbours', {'neighbour_' + f.__name__: f() for f in PIECES}, *sys.argv[1:2])
