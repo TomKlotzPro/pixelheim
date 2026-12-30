@@ -79,9 +79,11 @@ static func about(state: GameStateScript) -> Array:
 	var next := waiting(state)
 	if not next.is_empty():
 		out.append(_stands(next["npc"], Town.court()["visitor"], "up", "", Town.court()["aside"]).merged({"waits": true}))
+	# Whoever the hero's leads wait on is in the village, where the arrow goes.
+	var waited := Evenings.waited_on(state.progression, state.settlement, state.pack.items, state.world.discovered, state.post)
 	for ruling in rulings(state.progression.story_seen):
 		var answer: Dictionary = answers()[ruling]
-		if answer["option"].has("post"):
+		if answer["option"].has("post") and answer["npc"] not in waited:
 			var post: Dictionary = answer["option"]["post"]
 			out.append(_stands(answer["npc"], post, "right" if int(post["x"]) < int(Town.court()["visitor"]["x"]) else "left", post["title"], post["says"]))
 	return out
