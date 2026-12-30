@@ -237,13 +237,13 @@ static func raise(view: MapView) -> void:
 		var way := WorldArt.sprite(FAMILY, WAYS[gate["piece"]])
 		# Sorted on its far end: whoever walks through stands before it.
 		way.position = HouseArt.foot_of(Rect2i(gate["cells"][0], Vector2i(gate["cells"].size(), 1))) + Vector2.UP * TILE
-		way.material = _goes_on()
+		way.material = goes_on()
 		way.add_to_group("decor")
 		view.actors.add_child(way)
 
 
 ## Seen through, with no edge of its own: neither rounded nor rimmed.
-static func _goes_on() -> ShaderMaterial:
+static func goes_on() -> ShaderMaterial:
 	if _unrimmed == null:
 		_unrimmed = MapLayer.see_through_material().duplicate() as ShaderMaterial
 		_unrimmed.set_shader_parameter("goes_on", true)
@@ -282,7 +282,7 @@ static func tileset() -> TileSet:
 			tile.texture_origin = Vector2i(0, (drawn.y - TILE) / 2)
 			tile.y_sort_origin = TILE / 2
 			if drawn.x > TILE:
-				tile.material = _goes_on()
+				tile.material = goes_on()
 			_sources[piece] = _tiles.add_source(source)
 	return _tiles
 

@@ -945,10 +945,18 @@
       {
         "id": "muster_yard",
         "name": "The Muster Yard",
-        "where": "On the south meadow",
+        "where": "By the kitchen garden",
         "cost": 5000,
-        "words": "Forty recruits, nine helmets. They take turns. The meadow is theirs by day, and the sheep have been told.",
+        "words": "Forty recruits, nine helmets. They take turns. The lawn by the kitchen garden is theirs by day, and the cabbages have been told.",
         "line": "The call went out at noon. By one there was a queue. By three it was a straight one."
+      },
+      {
+        "id": "royal_gardens",
+        "name": "The Royal Gardens",
+        "where": "On the lawn by the square",
+        "cost": 7000,
+        "words": "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn.",
+        "line": "The hedges are cut. The one by the way in is an eagle. The gardener was very firm about that."
       }
     ]
   },

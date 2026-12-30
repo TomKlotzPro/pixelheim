@@ -13633,6 +13633,10 @@ msgid "The stew's the same as yesterday's. The very same. It's had time to think
 msgstr ""
 
 #: assets/data/crowd.json
+msgid "There's nothing to read in here. I've come every day this week."
+msgstr ""
+
+#: assets/data/crowd.json
 msgid "We're not arguing. We're agreeing, loudly."
 msgstr ""
 
@@ -14985,6 +14989,10 @@ msgid "Every third day, Majesty. More rivals on my doorstep. (He rubs his hands.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Everybody says it's an eagle. I know geese. That's a goose."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Fafnyr came down off the mountain and the village burned in one night. We are what's left."
 msgstr ""
 
@@ -15022,6 +15030,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "First streetlights, now roses. My mother has stopped answering my letters."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15230,6 +15242,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I count the lights before I sleep. Candles, lamps, whatever there is. It's a good number tonight."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I cut the hedge by the gardens' way in. It's an eagle. (He looks at his hands.) It's resting."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16561,7 +16577,7 @@ msgid "The sea's in a better mood since you went down that cave. Three fish this
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "The sheep had this meadow before us. They moved out the day I came."
+msgid "The sheep came to watch, the first day. They've kept to the far side since."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16710,6 +16726,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "They sit. They chew. One of them said thank you, and I had to go and count spoons. The cat's kept the stool."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They tell me that one's an eagle. I've walked round it four times."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -23533,6 +23553,10 @@ msgid "By the castle's door"
 msgstr ""
 
 #: assets/data/town.json
+msgid "By the kitchen garden"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Canopy Bed"
 msgstr ""
 
@@ -23617,7 +23641,7 @@ msgid "Flowers around the square. Nobody needed them. Everybody loves them."
 msgstr ""
 
 #: assets/data/town.json
-msgid "Forty recruits, nine helmets. They take turns. The meadow is theirs by day, and the sheep have been told."
+msgid "Forty recruits, nine helmets. They take turns. The lawn by the kitchen garden is theirs by day, and the cabbages have been told."
 msgstr ""
 
 #: assets/data/town.json
@@ -24021,7 +24045,7 @@ msgid "On strings? They'd ring every time she struck. (She thinks.) ...Oh. I sho
 msgstr ""
 
 #: assets/data/town.json
-msgid "On the south meadow"
+msgid "On the lawn by the square"
 msgstr ""
 
 #: assets/data/town.json
@@ -24106,6 +24130,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Rebuilt from the ashes, roof by stubborn roof. Now it can grow."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn."
 msgstr ""
 
 #: assets/data/town.json
@@ -24206,6 +24234,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The Post wants a waystation on its roads first"
+msgstr ""
+
+#: assets/data/town.json
+msgid "The Royal Gardens"
 msgstr ""
 
 #: assets/data/town.json
@@ -24318,6 +24350,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The hearth"
+msgstr ""
+
+#: assets/data/town.json
+msgid "The hedges are cut. The one by the way in is an eagle. The gardener was very firm about that."
 msgstr ""
 
 #: assets/data/town.json
@@ -29165,7 +29201,15 @@ msgid "You have no need of that right now."
 msgstr ""
 
 #: scripts/state/upkeep.gd
+msgid "You sit a little longer. The kingdom seems to manage."
+msgstr ""
+
+#: scripts/state/upkeep.gd
 msgid "You sit a while on the bench by the ember lamp. Its warmth mends you."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You sit among the roses, and nobody asks you for anything."
 msgstr ""
 
 #: scripts/state/upkeep.gd

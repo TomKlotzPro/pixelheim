@@ -1,0 +1,4 @@
+# The Royal Gardens' report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_gardens(report)` in feature.gd.
+gardens | in the town once the crown's gardens stand (Royal.GARDENS): laid or missing, the bench's rest fresh or rested today, and awake (what flies), asleep (night or rain) or seated (the hero)

@@ -1,8 +1,8 @@
 extends GutTest
 ## areas: town night
-## The crown's muster yard (Royal.YARD): the sheep past the garden once it is
-## laid on their meadow (test_yards sees it laid whole), and three recruits at
-## their drill there by day, each with room and with what they aim at in reach.
+## The crown's muster yard (Royal.YARD), which test_yards sees laid whole: the
+## sheep out of the archer's way, and three recruits at their drill there by
+## day, each with room and with what they aim at in reach.
 
 const TownYards := preload("res://test/unit/test_yards.gd")
 const GameStateScript := preload("res://scripts/state/game_state.gd")
@@ -31,13 +31,13 @@ func _sheep(ordered: Array[String]) -> Array:
 	return FarmAnimals.plan_herd(town["map"], Town.MAX_TIER, kept).filter(func(animal: Dictionary) -> bool: return animal["kind"] == "sheep")
 
 
-func test_the_sheep_make_room() -> void:
+func test_no_sheep_before_the_archer() -> void:
 	var before := _sheep([])
-	var after := _sheep([Royal.YARD])
-	assert_eq(after.size(), before.size(), "every one of them")
-	assert_true(before.all(func(sheep: Dictionary) -> bool: return FarmAnimals.MEADOW.has_point(sheep["cell"])))
-	for sheep: Dictionary in after:
-		assert_true(sheep["area"].all(func(cell: Vector2i) -> bool: return FarmAnimals.FAR_MEADOW.has_point(cell)), "none before the archer")
+	for ordered: Array[String] in [[Royal.YARD] as Array[String], [Royal.YARD, Royal.GARDENS] as Array[String]]:
+		var after := _sheep(ordered)
+		assert_eq(after.size(), before.size(), "every one of them, with %s" % [ordered])
+		for sheep: Dictionary in after:
+			assert_false(sheep["area"].any(func(cell: Vector2i) -> bool: return cell.y == 32 and cell.x > 60), "none in the line of fire")
 
 
 func test_three_at_their_drill_by_day() -> void:

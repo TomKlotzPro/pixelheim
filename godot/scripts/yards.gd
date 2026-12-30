@@ -257,15 +257,42 @@ const RULINGS := [
 	{"art": "wish_chair", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:leave"},
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
-## yard, a dummy two cells from whoever hits it and the butt four from the
-## archer, who wants it nearer (npcs.json's recruits), the rack by the road
-## and the standard by the garden. The rows between are the way through.
+## yard round the kitchen garden, a dummy two cells from whoever hits it and
+## the butt four from the archer, who wants it nearer (npcs.json's recruits).
 const WORKS := [
-	{"art": "spear_rack", "cell": Vector2i(50, 32), "work": Royal.YARD},
-	{"art": "straw_dummy", "cell": Vector2i(53, 29), "work": Royal.YARD},
-	{"art": "straw_dummy", "cell": Vector2i(57, 29), "work": Royal.YARD},
-	{"art": "archery_butt", "cell": Vector2i(57, 32), "work": Royal.YARD},
-	{"art": "standard_crown", "cell": Vector2i(59, 29), "work": Royal.YARD},
+	{"art": "spear_rack", "cell": Vector2i(58, 32), "work": Royal.YARD},
+	{"art": "straw_dummy", "cell": Vector2i(61, 28), "work": Royal.YARD},
+	{"art": "straw_dummy", "cell": Vector2i(65, 28), "work": Royal.YARD},
+	{"art": "archery_butt", "cell": Vector2i(65, 32), "work": Royal.YARD},
+	{"art": "standard_crown", "cell": Vector2i(64, 30), "work": Royal.YARD},
+]
+## The Royal Gardens (Royal.GARDENS), on the lawn between the square and the
+## kitchen garden, where the sheep were (FarmAnimals sends them to the river):
+## a hedge all round with its way in from the lane, a rose bed down each side,
+## the basin in the middle and the bench under its arch at the end of the walk.
+const GARDENS := [
+	{"art": "garden_gravel", "cell": Vector2i(50, 32), "flat": true},
+	{"cell": Vector2i(51, 29), "wide": 6, "flat": true},
+	{"cell": Vector2i(51, 30), "wide": 6, "flat": true},
+	{"cell": Vector2i(51, 31), "wide": 6, "flat": true},
+	{"art": "garden_hedge_nw", "cell": Vector2i(50, 28), "hedge": true, "lit": true},
+	{"art": "garden_arch", "cell": Vector2i(53, 28), "hedge": true},
+	{"art": "garden_hedge_ne", "cell": Vector2i(55, 28), "hedge": true, "lit": true},
+	{"art": "garden_side_1", "cell": Vector2i(50, 29), "hedge": true},
+	{"art": "garden_side_2", "cell": Vector2i(50, 30), "hedge": true},
+	{"art": "garden_side_3", "cell": Vector2i(50, 31), "hedge": true},
+	{"art": "garden_side_2", "cell": Vector2i(57, 29), "hedge": true},
+	{"art": "garden_side_3", "cell": Vector2i(57, 30), "hedge": true},
+	{"art": "garden_side_1", "cell": Vector2i(57, 31), "hedge": true},
+	{"art": "garden_red_1", "cell": Vector2i(51, 29), "hedge": true},
+	{"art": "garden_red_2", "cell": Vector2i(51, 30), "hedge": true},
+	{"art": "garden_red_3", "cell": Vector2i(51, 31), "hedge": true},
+	{"art": "garden_white_1", "cell": Vector2i(56, 29), "hedge": true},
+	{"art": "garden_white_2", "cell": Vector2i(56, 30), "hedge": true},
+	{"art": "garden_white_3", "cell": Vector2i(56, 31), "hedge": true},
+	{"art": "garden_basin", "cell": Vector2i(53, 30)},
+	{"art": "garden_hedge_sw", "cell": Vector2i(50, 32), "hedge": true},
+	{"art": "garden_hedge_se", "cell": Vector2i(55, 32), "hedge": true},
 ]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
@@ -275,8 +302,8 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## `grown` entries. On market day (`market`, PIX-619) the
 ## visitors' stalls stand on the square too (MarketDay.pieces), on a
 ## `festival` on any other day its table and its fire, and the
-## `wishes` standing (PIX-642), the crown's rulings and its works among them
-## are laid last, so they never take a yard's place.
+## `wishes` standing (PIX-642), the crown's rulings and works among them, are laid
+## last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
@@ -288,6 +315,10 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 			out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != ruling["cell"])
 	out.append_array(RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes))
 	out.append_array(WORKS.filter(func(entry: Dictionary) -> bool: return entry["work"] in wishes))
+	if Royal.GARDENS in wishes:
+		# The cart of fish made room for the back of their arch.
+		out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != Vector2i(52, 27))
+		out.append_array(GARDENS)
 	return out
 
 

@@ -31,10 +31,10 @@ const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
-## Past the garden, where the sheep go once the crown's recruits have the
-## meadow (Yards.WORKS).
-const FAR_MEADOW := Rect2i(60, 28, 5, 5)
 const RIVER_FIELD := Rect2i(63, 21, 3, 9)
+## Where the sheep graze once the Royal Gardens have their meadow; with the
+## cows instead if the crown's recruits shoot there (Yards.WORKS).
+const RIVERSIDE := Rect2i(62, 28, 4, 6)
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [
@@ -107,13 +107,9 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		if int(entry["age"]) > age:
 			continue
 		var pen: Rect2i = entry["pen"]
-		if pen == MEADOW and kept.has(Yards.WORKS[0]["cell"]):
-			pen = FAR_MEADOW
-		var area: Array[Vector2i] = []
-		for y in range(pen.position.y, pen.end.y):
-			for x in range(pen.position.x, pen.end.x):
-				if grazes(map, kept, Vector2i(x, y)):
-					area.append(Vector2i(x, y))
+		var area := _grazing(map, kept, pen)
+		if area.is_empty() and pen == MEADOW:
+			area = _grazing(map, kept, RIVER_FIELD if kept.has(Yards.WORKS[1]["cell"]) else RIVERSIDE)
 		# Its first cell spread from its pen-mates': the first free one from
 		# a place of its own in the patch, with elbow room if there is any.
 		var kind: String = KINDS[entry["sheet"]]
@@ -127,6 +123,16 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 			var cell: Vector2i = (free if roomy.is_empty() else roomy)[0]
 			taken[cell] = true
 			out.append({"sheet": entry["sheet"], "kind": kind, "cell": cell, "area": area})
+	return out
+
+
+## The cells of `pen` an animal may stand on.
+static func _grazing(map: MapData, kept: Dictionary, pen: Rect2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in range(pen.position.y, pen.end.y):
+		for x in range(pen.position.x, pen.end.x):
+			if grazes(map, kept, Vector2i(x, y)):
+				out.append(Vector2i(x, y))
 	return out
 
 

@@ -126,10 +126,17 @@ def mess_table(p):
 def yard_stove(p):
     sky(p, '34407c', '4c5c9c', '7484b8', ground=('f4f8ff', 'c8d8f4'), at=15); p.put({(2, 3), (20, 2), (4, 9), (22, 8), (17, 6)}, 'ffffff'); p.veil(oval(12, 12, 10, 8), 'ffb850', .35); p.veil(oval(12, 12, 7, 6), 'ffd880', .35); p.put(oval(12, 18, 10, 2), '8c6c60')
     p.rows(6, 0, ['...KKK......', '..KKKKK.....', '...KHK......', '...KHK......', '...KHK.KK...', '...KHKKOOKO.', '...KHKKoOOK.', 'KKKKKKKKKKKK', 'KhHHHHHHHeeK', '.KHeeeeeexK.', 'KHeKKKKKeexK', 'KHKoKoKoKexK', 'KHKyKyKyKexK', 'KHKlKlKlKexK', 'KHeKKKKKeexK', '.KHeeeeexxK.', '..KKKKKKKK..', '..KK....KK..'], P)
+def royal_gardens(p):
+    sky(p, *DAY, ground=('f4e6c0', 'dcc898')); h = box(0, 8, 24, 16); p.put(near(h), K); p.put(h, '7cac4c'); p.put(box(0, 8, 24, 10), 'b4d870'); p.put(box(0, 14, 24, 16), '4c7c40'); p.put({(2, 11), (5, 12), (20, 11), (22, 12)}, 'a4cc64')
+    a = (oval(11.5, 8, 7.6, 7.6) & box(0, 0, 24, 9)) | box(4, 8, 20, 17); p.put(near(a), K); p.put(a, '5c9448'); d = (oval(11.5, 8, 4.4, 4.4) & box(0, 0, 24, 9)) | box(7, 8, 17, 17); p.put(near(d), K); p.put(d, '34543c')
+    p.put(box(8, 12, 16, 14), 'fffaf0'); p.put(box(8, 14, 16, 15), 'e2cdb0'); p.put(box(8, 15, 9, 17) | box(15, 15, 16, 17), 'fffaf0'); p.put(box(8, 9, 16, 10), 'fffaf0'); p.put({(x, y) for x in (9, 11, 13, 15) for y in (10, 11)}, 'e2cdb0')
+    for x, y in ((4, 14), (5, 10), (4, 6), (7, 3), (10, 1)): p.put(box(x, y, x + 2, y + 2), 'e0583e'); p.put({(x + 1, y + 1)}, '9c3038')
+    for x, y in ((18, 14), (17, 10), (18, 6), (15, 3), (12, 1)): p.put(box(x, y, x + 2, y + 2), 'fffaf0'); p.put({(x + 1, y + 1)}, 'e2cdb0')
+    p.put({(9, 18), (15, 18), (3, 18), (20, 17)}, 'dcc898')
 
 WORKS = [n for n in '''odos_store hildas_forge vexs_brewery the_inn street_lamps market_stalls thatch_cottage fountain slate_hall moss_cottage grand_avenue flower_beds
 river_bridge waystation_saltmere waystation_blackiron waystation_greyhold waystation_frostgate lamp_mirefen post_house wish_bram_fence wish_ana_kennel wish_cat_box
-wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls muster_yard fog_bell miners_bath ferry_bench mess_table yard_stove'''.split()]
+wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls muster_yard fog_bell miners_bath ferry_bench mess_table yard_stove royal_gardens'''.split()]
 
 def stamp(name):
     """The picture on its bit of gummed paper."""

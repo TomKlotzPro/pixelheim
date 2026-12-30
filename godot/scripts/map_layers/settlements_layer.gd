@@ -229,6 +229,8 @@ static func _decor_hamlet(view: MapView) -> void:
 						block(view, taken)
 					continue
 				var root := _stand_thing(view, art, cell, piece.get("shift", Vector2i.ZERO)) if HamletArt.ours(art) else _stand_piece(view, piece)
+				if HamletArt.goes_on(art):
+					(root.get_child(0) as Sprite2D).material = Rampart.goes_on()
 				if art == "lamp_post":
 					PropsLayer.lamp_shadow(view, cell, HamletArt.size(art).y)
 				if piece["kind"] == "stand":

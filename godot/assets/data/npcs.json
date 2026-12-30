@@ -698,6 +698,17 @@
       "deedLines": {
         "court:mother:carpet": "She walked beside it, so as not to wear it out. She's told everybody at home. It's longer, at home.",
         "court:mother:tea": "Mother says it's a lovely castle, but there's a draught, and are you eating enough."
+      },
+      "strolls": {
+        "project": "royal_gardens",
+        "as": {
+          "x": 55,
+          "y": 29,
+          "lines": [
+            "First streetlights, now roses. My mother has stopped answering my letters.",
+            "They tell me that one's an eagle. I've walked round it four times."
+          ]
+        }
       }
     },
     {
@@ -795,6 +806,7 @@
         "court:goose:ban": "I painted the sign. The goose looked at it. Then it ate the brush.",
         "guard:twins": "I can tell them apart! That one's Odd. ...No. That one.",
         "royal:royal_walls": "Your crown's on every flag now! So if you lose it, we've got spares.",
+        "royal:royal_gardens": "Everybody says it's an eagle. I know geese. That's a goose.",
         "court:goose:guard": "The goose has a helmet. I don't have a helmet. I'm not even jealous.",
         "wish:wish_pip_swing": "My swing! I went so high I saw the goose's pond. The goose saw me too. It's coming. I'm staying up here.",
         "wayside:pip_frog": "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are.",
@@ -1423,7 +1435,16 @@
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:john"},
       "minTownTier": 4,
-      "lines": ["They said: hold the gate. (He lifts it a little.) I'm holding it.", "It was heavier with the hinges on."]
+      "lines": ["They said: hold the gate. (He lifts it a little.) I'm holding it.", "It was heavier with the hinges on."],
+      "linesWhen": [
+        {
+          "when": {"kind": "project", "projectId": "royal_gardens"},
+          "lines": [
+            "I cut the hedge by the gardens' way in. It's an eagle. (He looks at his hands.) It's resting.",
+            "They said: hold the gate. (He lifts it a little.) I'm holding it."
+          ]
+        }
+      ]
     },
     {
       "id": "guard_wick",
@@ -1441,8 +1462,8 @@
     {
       "id": "recruit_spear",
       "mapId": "town",
-      "x": 51,
-      "y": 29,
+      "x": 59,
+      "y": 28,
       "sprite": "recruit_spear",
       "name": "Ned",
       "wander": false,
@@ -1467,8 +1488,8 @@
     {
       "id": "recruit_shield",
       "mapId": "town",
-      "x": 55,
-      "y": 29,
+      "x": 63,
+      "y": 28,
       "sprite": "recruit_shield",
       "name": "Bess",
       "wander": false,
@@ -1484,7 +1505,7 @@
     {
       "id": "recruit_bow",
       "mapId": "town",
-      "x": 53,
+      "x": 61,
       "y": 32,
       "sprite": "recruit_bow",
       "name": "Jem",
@@ -1493,7 +1514,7 @@
       "minTownTier": 4,
       "lines": [
         "One arrow in the wheel, eleven in the cabbages. The cabbages never saw it coming.",
-        "The sheep had this meadow before us. They moved out the day I came.",
+        "The sheep came to watch, the first day. They've kept to the far side since.",
         "My turn for the helmet is Thursday. Till then I'm to keep my head down."
       ],
       "hours": [7, 19]

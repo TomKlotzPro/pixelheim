@@ -16,6 +16,9 @@ const WALLS := "royal_walls"
 ## The recruits' yard on the south meadow (Yards.WORKS), and three of them at
 ## their drill there by day (npcs.json).
 const YARD := "muster_yard"
+## A garden on the lawn by the square (Yards.GARDENS, features/gardens), and an
+## hour on its bench a day (Upkeep.rest_in_gardens).
+const GARDENS := "royal_gardens"
 
 
 static func work(id: String) -> Dictionary:

@@ -13633,6 +13633,10 @@ msgid "The stew's the same as yesterday's. The very same. It's had time to think
 msgstr "Le ragoût est le même qu'hier. Exactement le même. Il a eu le temps de réfléchir."
 
 #: assets/data/crowd.json
+msgid "There's nothing to read in here. I've come every day this week."
+msgstr "Il n'y a rien à lire, ici. Je suis venu tous les jours de la semaine."
+
+#: assets/data/crowd.json
 msgid "We're not arguing. We're agreeing, loudly."
 msgstr "On ne se dispute pas. On est d'accord, mais fort."
 
@@ -14985,6 +14989,10 @@ msgid "Every third day, Majesty. More rivals on my doorstep. (He rubs his hands.
 msgstr "Tous les trois jours, Majesté. Plus de rivaux devant ma porte. (Il se frotte les mains.) Plus de clients aussi."
 
 #: assets/data/npcs.json
+msgid "Everybody says it's an eagle. I know geese. That's a goose."
+msgstr "Tout le monde dit que c'est un aigle. Moi, les oies, je connais. C'est une oie."
+
+#: assets/data/npcs.json
 msgid "Fafnyr came down off the mountain and the village burned in one night. We are what's left."
 msgstr "Fafnyr est descendu de la montagne et le village a brûlé en une nuit. Nous sommes ce qu'il en reste."
 
@@ -15023,6 +15031,10 @@ msgstr "Cinquante ans qu'il attendait qu'on lui donne l'ordre. Vous l'avez donn�
 #: assets/data/npcs.json
 msgid "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else."
 msgstr "Cinquante ans de garde d'affilée ! Mon père l'a montée une nuit, une seule, et il ne parle que de ça."
+
+#: assets/data/npcs.json
+msgid "First streetlights, now roses. My mother has stopped answering my letters."
+msgstr "D'abord les réverbères, maintenant des roses. Ma mère ne répond plus à mes lettres."
 
 #: assets/data/npcs.json
 msgid "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
@@ -15231,6 +15243,10 @@ msgstr "Je compte les pièces de caravanes qui ne s'arrêtent jamais là où une
 #: assets/data/npcs.json
 msgid "I count the lights before I sleep. Candles, lamps, whatever there is. It's a good number tonight."
 msgstr "Je compte les lumières avant de dormir. Bougies, lampes, tout ce qu'il y a. Ce soir, ça fait un joli compte."
+
+#: assets/data/npcs.json
+msgid "I cut the hedge by the gardens' way in. It's an eagle. (He looks at his hands.) It's resting."
+msgstr "La haie à l'entrée des jardins, c'est moi. C'est un aigle. (Il regarde ses mains.) Il se repose."
 
 #: assets/data/npcs.json
 msgid "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought."
@@ -16561,8 +16577,8 @@ msgid "The sea's in a better mood since you went down that cave. Three fish this
 msgstr "La mer est de meilleure humeur depuis votre passage dans la grotte. Trois poissons ce matin, et une seule botte."
 
 #: assets/data/npcs.json
-msgid "The sheep had this meadow before us. They moved out the day I came."
-msgstr "Les moutons avaient ce pré avant nous. Ils ont déménagé le jour de mon arrivée."
+msgid "The sheep came to watch, the first day. They've kept to the far side since."
+msgstr "Les moutons sont venus voir, le premier jour. Depuis, ils restent de l'autre côté."
 
 #: assets/data/npcs.json
 msgid "The shrine hums a little flat when it rains. I hum along. Neither of us is any good."
@@ -16711,6 +16727,10 @@ msgstr "On dit que vous avez tué {beast}. J'y croirai quand je verrai la tête.
 #: assets/data/npcs.json
 msgid "They sit. They chew. One of them said thank you, and I had to go and count spoons. The cat's kept the stool."
 msgstr "Ils s'assoient. Ils mâchent. L'un d'eux a dit merci, j'ai dû aller compter les cuillères. Le chat a gardé le tabouret."
+
+#: assets/data/npcs.json
+msgid "They tell me that one's an eagle. I've walked round it four times."
+msgstr "On me dit que celui-là est un aigle. J'en ai fait quatre fois le tour."
 
 #: assets/data/npcs.json
 msgid "They told me to watch the well. Nothing has happened to the well."
@@ -23533,6 +23553,10 @@ msgid "By the castle's door"
 msgstr "Près de la porte du château"
 
 #: assets/data/town.json
+msgid "By the kitchen garden"
+msgstr "Près du potager"
+
+#: assets/data/town.json
 msgid "Canopy Bed"
 msgstr "Lit à baldaquin"
 
@@ -23617,8 +23641,8 @@ msgid "Flowers around the square. Nobody needed them. Everybody loves them."
 msgstr "Des fleurs autour de la place. Personne n'en avait besoin. Tout le monde les adore."
 
 #: assets/data/town.json
-msgid "Forty recruits, nine helmets. They take turns. The meadow is theirs by day, and the sheep have been told."
-msgstr "Quarante recrues, neuf casques. Chacune son tour. Le pré est à elles le jour, et les moutons sont prévenus."
+msgid "Forty recruits, nine helmets. They take turns. The lawn by the kitchen garden is theirs by day, and the cabbages have been told."
+msgstr "Quarante recrues, neuf casques. Chacune son tour. La pelouse du potager est à elles le jour, et les choux sont prévenus."
 
 #: assets/data/town.json
 msgid "Four walls around the cauldron, and the smell kept mostly inside."
@@ -24021,8 +24045,8 @@ msgid "On strings? They'd ring every time she struck. (She thinks.) ...Oh. I sho
 msgstr "À des ficelles ? Elles tinteraient à chaque coup. (Elle y pense.) …Oh. Ça me plairait assez."
 
 #: assets/data/town.json
-msgid "On the south meadow"
-msgstr "Sur le pré du sud"
+msgid "On the lawn by the square"
+msgstr "Sur la pelouse, près de la place"
 
 #: assets/data/town.json
 msgid "On the square"
@@ -24107,6 +24131,10 @@ msgstr "Bâtir la halte de Saltmere"
 #: assets/data/town.json
 msgid "Rebuilt from the ashes, roof by stubborn roof. Now it can grow."
 msgstr "Rebâti sur les cendres, un toit obstiné après l'autre. Désormais, il peut grandir."
+
+#: assets/data/town.json
+msgid "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn."
+msgstr "Des roses à vos couleurs, un bassin, un banc sous une arche. Une fois par jour, il repose comme une nuit à l'auberge."
 
 #: assets/data/town.json
 msgid "Royal Cheese Taster"
@@ -24207,6 +24235,10 @@ msgstr "La Place d'armes"
 #: assets/data/town.json
 msgid "The Post wants a waystation on its roads first"
 msgstr "La Poste attend d'abord une halte sur ses routes"
+
+#: assets/data/town.json
+msgid "The Royal Gardens"
+msgstr "Les Jardins royaux"
 
 #: assets/data/town.json
 msgid "The Royal Road"
@@ -24319,6 +24351,10 @@ msgstr "La grande avenue et les parterres de fleurs attendent au panneau des cha
 #: assets/data/town.json
 msgid "The hearth"
 msgstr "L'âtre"
+
+#: assets/data/town.json
+msgid "The hedges are cut. The one by the way in is an eagle. The gardener was very firm about that."
+msgstr "Les haies sont taillées. Celle de l'entrée est un aigle. Le jardinier y tient beaucoup."
 
 #: assets/data/town.json
 msgid "The herb rack"
@@ -29165,8 +29201,16 @@ msgid "You have no need of that right now."
 msgstr "Vous n'en avez pas besoin pour l'instant."
 
 #: scripts/state/upkeep.gd
+msgid "You sit a little longer. The kingdom seems to manage."
+msgstr "Vous restez encore un peu. Le royaume a l'air de s'en sortir."
+
+#: scripts/state/upkeep.gd
 msgid "You sit a while on the bench by the ember lamp. Its warmth mends you."
 msgstr "Vous vous asseyez un moment sur le banc près de la lampe de braise. Sa chaleur vous remet d'aplomb."
+
+#: scripts/state/upkeep.gd
+msgid "You sit among the roses, and nobody asks you for anything."
+msgstr "Vous voilà parmi les roses, et personne ne vous demande rien."
 
 #: scripts/state/upkeep.gd
 msgid "You use %s."

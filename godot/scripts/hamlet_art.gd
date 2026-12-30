@@ -34,6 +34,7 @@ const WIDE := {
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2, "long_table": 3,
 	"charred_heap": 3, "saved": 3, "goose_guard": 2, "bard_stool": 2, "eggs": 2, "gifts": 2, "cheese_tax": 2,
 	"miners_bath": 3, "ferry_bench": 2, "mess_table": 3, "yard_stove": 2,
+	"garden_hedge_nw": 3, "garden_hedge_ne": 3, "garden_hedge_sw": 3, "garden_hedge_se": 3, "garden_arch": 2, "garden_basin": 2, "garden_gravel": 8,
 }
 
 static var _afloat := {}
@@ -76,6 +77,12 @@ static func size(name: String) -> Vector2i:
 ## (`_2`, `_3`); its foot is hers.
 static func plain(name: String) -> String:
 	return name.trim_suffix("_snow").trim_suffix("_shut").trim_suffix("_2").trim_suffix("_3")
+
+
+## Whether `art` is a length of something that runs on up the map, cell after
+## cell (the gardens' hedge and beds), so where it ends is no edge.
+static func goes_on(art: String) -> bool:
+	return art.begins_with("garden_side") or art.begins_with("garden_red") or art.begins_with("garden_white")
 
 
 ## How many cells across piece `name` stands: a tent (TentArt), two.
