@@ -791,17 +791,17 @@ func test_a_choice_keeps_the_ground_and_the_names_clear_of_the_tag() -> void:
 	assert_gt(turned, 0, "a choice on another page turned it")
 
 
-## PIX-670's review: under the waypoints, a busy legend's rows took the
-## list's, three cards left on the Reach's page in French. It stands in the
-## title's row past the pager, clear of the title, the pager and the frame;
-## never on the list, which keeps its cards whole and WHOLE_CARDS of them at
-## least (French's, two to four lines each at 208 px; six in English). In
-## English and in French, charted, opened from the village and from the
-## Ashenreach with a grudge, the week's legend and a quest to mark.
+## The page of the book round the land (map.json): the title and the pager
+## over it, the list and the legend down its side, each clear of the others
+## and on the paper, with whole cards in the list, four at least (three in
+## Large text). In English and in French, charted, opened from the village and
+## from the Ashenreach with a grudge, the week's legend and a quest to mark.
 const WHOLE_CARDS := 4
+## The open book's paper, canvas px.
+const PAPER := Rect2(36, 24, 1212, 612)
 
 
-func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
+func test_the_land_the_list_and_the_legend_keep_clear_of_each_other() -> void:
 	Atlas.walk_all(GameState.world.discovered)
 	var grudges := GameState.world.grudges.duplicate(true)
 	var fall := GameState.world.legend.duplicate()
@@ -810,45 +810,70 @@ func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
 	# Where it stands, not where it rises from (UiStyle.enter).
 	var motion: bool = GameState.settings.reduce_motion
 	GameState.settings.reduce_motion = true
-	for lang: String in ["en", "fr"]:
-		Text.apply(lang)
-		for from: String in ["town", "overworld"]:
-			var world := StandIn.new()
-			world.map = MapData.load_by_id(from)
-			add_child(world)
-			_worlds.append(world)
-			var sela := Giver.new()
-			sela.data = {"id": "innkeeper"}
-			sela.position = Vector2(20, 30) * 16.0
-			world.add_child(sela)
-			var screen := _open_on(world)
-			for turn in 2:
-				await wait_process_frames(3)
-				var at := "%s, from %s, %s's page" % [lang, from, screen.page]
-				var key: Rect2 = screen.legend.get_global_rect()
-				assert_eq(screen.legend.get_parent().get_parent(), screen.band, at)
-				assert_false(key.intersects(screen.title.get_global_rect()) or key.intersects(screen.pager.get_global_rect()), "%s: the legend clear of the title" % at)
-				assert_true(key.position.y >= 0.0 and key.end.y <= MapScreen.PAGE_AT.y, "%s: and over the frame, %s" % [at, key])
-				var rows := {}
-				for entry: Control in screen.legend.get_children():
-					rows[entry.position.y] = true
-				# Counted as laid out, a mark a row at the narrowest.
-				assert_eq(screen.legend.rows(screen.legend.size.x), rows.size(), "%s: its rows as counted" % at)
-				assert_eq(screen.legend.rows(1.0), screen.legend.get_child_count(), "%s: a mark a row" % at)
-				assert_false(key.intersects(screen.list.get_global_rect()), "%s: the legend clear of the list" % at)
-				assert_true(_whole(screen), "%s: the list's cards whole" % at)
-				var top := float(screen.list.scroll.scroll_vertical)
-				var shown := screen.list.cards.filter(func(entry: Dictionary) -> bool: return entry["card"].position.y >= top and entry["card"].position.y + entry["card"].size.y <= top + screen.list.scroll.size.y)
-				assert_gte(shown.size(), WHOLE_CARDS, "%s: cards in the list" % at)
-				if screen.page == Atlas.REACH and from == "overworld":
-					assert_gt(screen.legend.get_child_count(), 4, "%s: a busy legend" % at)
-				_key(screen, KEY_A)
-			screen.close()
-			await wait_process_frames(1)
+	for how: Array in [["en", "town", false], ["fr", "town", false], ["en", "overworld", false], ["fr", "overworld", false], ["fr", "overworld", true]]:
+		Text.apply(how[0])
+		GameState.settings.large_text = how[2]
+		var world := StandIn.new()
+		world.map = MapData.load_by_id(how[1])
+		add_child(world)
+		_worlds.append(world)
+		var sela := Giver.new()
+		sela.data = {"id": "innkeeper"}
+		sela.position = Vector2(20, 30) * 16.0
+		world.add_child(sela)
+		var screen := _open_on(world)
+		for turn in 2:
+			await wait_process_frames(3)
+			var at := "%s, on %s's page" % [how, screen.page]
+			var frame: Control = screen.legend.get_parent()
+			var boxes := {
+				"the title": Rect2(screen.title.get_global_rect().position, Vector2(Layout.words_width(screen.title), screen.title.size.y)),
+				"the pager": Rect2(screen.counter.get_global_rect()), "the list": screen.list.scroll.get_global_rect(),
+				"the legend": frame.get_global_rect(), "the land": Rect2(screen.painting.global_position, MapScreen.MAP_BOX),
+			}
+			for one: String in boxes:
+				assert_true(PAPER.encloses(boxes[one]), "%s: %s on the paper, %s" % [at, one, boxes[one]])
+				for other: String in boxes:
+					assert_false(one < other and (boxes[one] as Rect2).intersects(boxes[other]), "%s: %s clear of %s" % [at, one, other])
+			var edge := frame.get_global_rect()
+			for entry: Control in screen.legend.get_children():
+				assert_true(edge.encloses(entry.get_global_rect()), "%s: a mark's line in the frame, %s" % [at, entry.get_global_rect()])
+			assert_true(_whole(screen), "%s: the list's cards whole" % at)
+			var top := float(screen.list.scroll.scroll_vertical)
+			var shown := screen.list.cards.filter(func(entry: Dictionary) -> bool: return entry["card"].position.y >= top and entry["card"].position.y + entry["card"].size.y <= top + screen.list.scroll.size.y)
+			assert_gte(shown.size(), WHOLE_CARDS - int(how[2]), "%s: cards in the list" % at)
+			if screen.page == Atlas.REACH and how[1] == "overworld":
+				assert_gt(screen.legend.get_child_count(), 4, "%s: a busy legend" % at)
+			_key(screen, KEY_A)
+		screen.close()
+		await wait_process_frames(1)
 	Text.apply("en")
+	GameState.settings.large_text = false
 	GameState.settings.reduce_motion = motion
 	GameState.world.grudges = grudges
 	GameState.world.legend = fall
+
+
+## The red thread runs from the chosen waypoint's flag to its row, and hangs
+## nowhere on a page where none is chosen.
+func test_the_thread_ties_the_flag_to_its_row() -> void:
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var screen: MapScreen = _open("overworld")[0]
+	for turn in screen.usable.size():
+		await wait_process_frames(3)
+		var card: Rect2 = screen.list._chosen_card()["card"].get_global_rect()
+		var flag := screen.painting.position + screen.painting.flag_at(screen.usable[screen.selected])
+		assert_true(screen.thread.visible, "tied")
+		assert_almost_eq((screen.thread.from * Book.PX).distance_to(flag), screen.painting.ring_reach(0), 5.0, "from the ring")
+		assert_true(card.grow(3.0).has_point(screen.thread.to * Book.PX), "to the row")
+		_key(screen, KEY_S)
+	screen.page = "town"
+	screen.selected = -1
+	screen._show()
+	await wait_process_frames(3)
+	assert_false(screen.thread.visible, "none chosen, no thread")
+	GameState.settings.reduce_motion = motion
 
 
 ## Each region name `painting`'s page may write -> the page's cells of its

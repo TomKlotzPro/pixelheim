@@ -1,0 +1,89 @@
+{
+ "about": "The map (tools/map_page_art.py). `land`: the corner of what MapPainting draws; `count`: the middle of \u00ab Map 1 / 15 \u00bb, `turn` how far either side of it the pen's arrows stand; `side`: the waypoints' list and, at its foot, the key to the marks.",
+ "scale": 3,
+ "page": [
+  427,
+  240
+ ],
+ "places": {},
+ "stamps": {
+  "map/key.png": [
+   -1,
+   0
+  ],
+  "map/turn_back.png": [
+   3,
+   4
+  ],
+  "map/turn_on.png": [
+   3,
+   4
+  ],
+  "shared/heading_rule.png": [
+   0,
+   0
+  ]
+ },
+ "strips": {
+  "shared/row_loop.png": [
+   193,
+   18,
+   4
+  ]
+ },
+ "slices": {
+  "map/key.png": [
+   58,
+   14,
+   58,
+   10
+  ],
+  "shared/row_loop.png": [
+   8,
+   7,
+   8,
+   7
+  ],
+  "shared/row_light.png": [
+   8,
+   7,
+   8,
+   7
+  ],
+  "shared/label_on.png": [
+   3,
+   3,
+   4,
+   4
+  ],
+  "shared/heading_rule.png": [
+   1,
+   0,
+   1,
+   0
+  ]
+ },
+ "marks": {
+  "title": [
+   19,
+   11,
+   260,
+   14
+  ],
+  "land": [
+   19,
+   26
+  ],
+  "count": [
+   352,
+   16
+  ],
+  "turn": 31,
+  "side": [
+   292,
+   25,
+   120,
+   183
+  ]
+ }
+}

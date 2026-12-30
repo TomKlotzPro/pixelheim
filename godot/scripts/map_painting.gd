@@ -64,6 +64,8 @@ static var _shown_in := 0
 var _sheet: MapGround.Sheet
 var _paper: Texture2D
 var _bed: Control
+## Painted straight on the courier's open book, where it stands (MapScreen).
+var in_book := false
 ## Where the rose is drawn: a corner with nothing seen in it, or none.
 var rose := Rect2()
 ## The gates shut on this page whose ground was seen (MapPlaces.shut_gates).
@@ -130,6 +132,8 @@ func _lay_out() -> void:
 	if _sheet == null:
 		_sheet = MapGround.Sheet.new()
 		add_child(_sheet)
+		if in_book:
+			_sheet.bind(position)
 	chart = MapGround.chart(on_page(), cells, tile_px, village)
 	_seen = MapGround.known(chart, on_page(), discovered, village)
 	_sheet.show_page(chart, custom_minimum_size, _seen, _seen_before(discovered))
@@ -248,6 +252,17 @@ func _center(cell: Vector2i) -> Vector2:
 	return Waypoints.mark_at(cell, tile_px)
 
 
+## Where `waypoint`'s flag stands on the page shown (px).
+func flag_at(waypoint: Dictionary) -> Vector2:
+	return _center(Waypoints.cell(waypoint) + at_of(waypoint["mapId"]))
+
+
+## How far out the chosen waypoint's ring goes, bare paper round it and all:
+## grown by `grow`, at its widest by the whole pulse.
+func ring_reach(grow := Waypoints.PULSE_PX) -> float:
+	return Waypoints.ring_half(mark_px(), grow) + 2.0
+
+
 ## Whether `at`, on the page, is on `waypoint`'s flag.
 func flag_under(waypoint: Dictionary, at: Vector2) -> bool:
 	return places.waypoints().any(func(entry: Dictionary) -> bool:
@@ -306,7 +321,7 @@ func mark_boxes() -> Array[Rect2]:
 	if story != Bearing.NOWHERE:
 		boxes.append(Rect2(_diamond_at(story, mark + STORY_GROW), Vector2.ZERO).grow(floorf((mark + STORY_GROW) / 2.0) + 3.0))
 	if tag != null:
-		boxes.append(Rect2(_center(places.destination_cell()), Vector2.ZERO).grow(Waypoints.ring_half(mark, Waypoints.PULSE_PX) + 2.0))
+		boxes.append(Rect2(_center(places.destination_cell()), Vector2.ZERO).grow(ring_reach()))
 		boxes.append(Rect2(tag.position, tag.get_combined_minimum_size()))
 	return boxes
 
@@ -319,9 +334,9 @@ func village_box() -> Rect2:
 	return Rect2(box.position * tile_px, box.size * tile_px)
 
 
-## The chosen waypoint's tag: a card like the chosen one in the list, its
-## name and the region it sets you down in, over its ring, off the doors
-## of the ways the page names (`named`: Atlas.page_labels).
+## The chosen waypoint's tag: a slip of paper with its name in the red pen
+## and the region it sets you down in, over its ring, off the doors of the
+## ways the page names (`named`: Atlas.page_labels).
 func _name_destination(named: Array[Dictionary]) -> void:
 	if tag != null:
 		remove_child(tag)
@@ -331,15 +346,16 @@ func _name_destination(named: Array[Dictionary]) -> void:
 		return
 	tag = PanelContainer.new()
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var frame := UiStyle.box(UiStyle.CARD, UiStyle.LAMP, 6)
-	# A label on the map, not a choice: play.py's `focus` passes it over.
-	frame.set_meta("chosen", false)
-	tag.add_theme_stylebox_override("panel", frame)
+	tag.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var slip := BookSheet.of("map").under("shared/label_on")
+	for side: Array in [[SIDE_LEFT, 12], [SIDE_TOP, 4], [SIDE_RIGHT, 15], [SIDE_BOTTOM, 9]]:
+		slip.set_content_margin(side[0], side[1])
+	tag.add_theme_stylebox_override("panel", slip)
 	var lines := VBoxContainer.new()
 	lines.add_theme_constant_override("separation", 0)
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.add_child(lines)
-	lines.add_child(UiStyle.strong(destination["name"], 16, UiStyle.INK))
+	lines.add_child(UiStyle.strong(destination["name"], 16, UiStyle.LAMP))
 	var region := Waypoints.region_name(destination, _map_of(destination["mapId"]))
 	if region != "":
 		lines.add_child(UiStyle.label(region, 12, UiStyle.FADED))
@@ -349,7 +365,7 @@ func _name_destination(named: Array[Dictionary]) -> void:
 	# mark and of the framed lairs, and of the doors the page names (from the
 	# Blackiron Valley, the Miners' Camp's tag lay on the Shafts' door, so its
 	# name had no room by it).
-	var widest := Waypoints.ring_half(mark_px(), Waypoints.PULSE_PX) + 2.0
+	var widest := ring_reach()
 	var avoid: Array[Rect2] = []
 	if home:
 		avoid.append(_hero_box().grow(1.0))

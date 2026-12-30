@@ -1,15 +1,32 @@
 class_name MapLegend
 extends HFlowContainer
 ## areas: travel
-## What the marks on the map's page mean (MapScreen): each beside its word as
-## the page draws it (Swatch), those the page shows and no others, on as many
-## rows as they take. A new mark on the page (MapPainting) gets its line in
-## `fill`.
+## What the marks on the map's page mean (MapScreen), in a mapmaker's frame:
+## each beside its word as the page draws it (Swatch), those the page shows and
+## no others, two to a row where their words let them. A new mark on the page
+## (MapPainting) gets its line in `fill`.
+
+## The room between the frame's pen lines, and its half.
+const ROOM := 333.0
+const APART := 6
 
 
 func _init() -> void:
-	add_theme_constant_override("h_separation", 12)
-	add_theme_constant_override("v_separation", 4)
+	add_theme_constant_override("h_separation", APART)
+	add_theme_constant_override("v_separation", 0)
+
+
+## It in its frame, from the page's `art`.
+func framed(art: BookSheet) -> PanelContainer:
+	var frame := PanelContainer.new()
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var key := art.under("map/key")
+	for side: Array in [[SIDE_LEFT, 21], [SIDE_TOP, 33], [SIDE_RIGHT, 6], [SIDE_BOTTOM, 18]]:
+		key.set_content_margin(side[0], side[1])
+	frame.add_theme_stylebox_override("panel", key)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(self)
+	return frame
 
 
 ## The marks of `painting`'s page: "You" only where the hero is, the grey
@@ -52,36 +69,28 @@ func fill(painting: MapPainting) -> void:
 		marks.append(["Goal", Swatch.FILLED])
 	if places.story_cell() != Bearing.NOWHERE:
 		marks.append(["Story", Swatch.HOLLOW])
-	# Each mark beside its word, the marks a little further apart, on as
-	# many rows as they take.
+	# Each mark beside its word, in two columns, the first as wide as the
+	# longest word: one too long for the second opens a row.
+	var first := floorf((ROOM - APART) / 2.0)
 	for mark: Array in marks:
 		var entry := HBoxContainer.new()
-		entry.add_theme_constant_override("separation", 6)
+		entry.add_theme_constant_override("separation", 5)
 		var swatch := Swatch.new(mark[1])
 		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		entry.add_child(swatch)
-		# On the dark wherever the legend stands, so the dark's ink (ui.md).
-		entry.add_child(UiStyle.label(mark[0], 12, UiStyle.DUSK))
+		entry.add_child(Book.sized(UiStyle.label(mark[0], 16, UiStyle.INK), 21 if GameState.settings.large_text else 18))
 		add_child(entry)
+		first = maxf(first, entry.get_combined_minimum_size().x)
+	var second := ROOM - APART - first
+	var beside := false
+	for entry: Control in get_children().slice(-marks.size()):
+		beside = beside and entry.get_combined_minimum_size().x <= second
+		entry.custom_minimum_size.x = second if beside else first
+		beside = not beside
 
 
-## How many rows the marks take wrapped at `width`, as an HFlowContainer lays
-## them out.
-func rows(width: float) -> int:
-	var count := 1
-	var x := 0.0
-	for entry: Control in get_children():
-		var wide := entry.get_combined_minimum_size().x
-		if x > 0.0 and x + wide > width:
-			count += 1
-			x = 0.0
-		x += wide + get_theme_constant("h_separation")
-	return count
-
-
-## A mark in the legend, on a scrap of the map's paper: as the page draws it,
-## whatever the dark behind (the goal's diamond filled, the main story's
-## hollow).
+## A mark in the legend, as the page draws it (the goal's diamond filled, the
+## main story's hollow).
 class Swatch extends Control:
 	const FILLED := "filled"
 	const HOLLOW := "hollow"
@@ -102,7 +111,6 @@ class Swatch extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
-		draw_style_box(UiStyle.box(UiStyle.CARD, UiStyle.RIM, 0), Rect2(Vector2.ZERO, size))
 		var at := (size / 2.0).floor()
 		match shape:
 			ROAD:

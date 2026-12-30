@@ -657,6 +657,13 @@ class Sheet extends SubViewport:
 			on.position = Vector2.ONE * RIM
 			add_child(on)
 
+	## Painted on a page of the courier's book, its corner `at` there (canvas
+	## px), and not on a parchment of its own.
+	func bind(at: Vector2) -> void:
+		_tell("bound", true)
+		_tell("leaf", Book.texture("spread"))
+		_tell("leaf_at", at)
+
 	## `page`, `on` px big, as far as `seen` (MapGround.known), from what was
 	## seen `before`.
 	func show_page(page: Chart, on: Vector2i, seen: PackedByteArray, before: PackedByteArray) -> void:
