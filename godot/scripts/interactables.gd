@@ -93,7 +93,8 @@ static func waypoint_usable(
 	waypoint: Dictionary, discovered: Dictionary, settlers: Array
 ) -> bool:
 	if not waypoint_discovered(waypoint, discovered):
-		return false
+		# A waystation's lamp shows from the air.
+		return waypoint.has("route") and Pets.carries(GameState.settlement, GameState.world.map_id)
 	var required: String = waypoint.get("requiresSettler", "")
 	return required == "" or required in settlers
 

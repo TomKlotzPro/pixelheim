@@ -1720,7 +1720,7 @@ def wreath(name: str, leaf: str, hung: tuple, line: Color) -> None:
 
 def beside() -> None:
     x0, y0, x1, _ = CARD_BOX
-    lay(slip(CARD_BOX, ((x0 + 14, y0 + 58, x1 - 14),), ((-1, 1), (1, -1), (-1, -1)), 13), "card.png")
+    lay(slip(CARD_BOX, ((x0 + 14, y0 + 56, x1 - 14),), ((-1, 1), (1, -1), (-1, -1)), 13), "card.png")
     # A stain and a wreath, where the card's picture is.
     x, y = MX, MY
     img, rnd = sheet(), random.Random(3)
@@ -2143,7 +2143,7 @@ def marks() -> dict:
             "points": {"acorns": [24, 189], "step": [10, 0], "most": 5, "words": [19, 197, 50, 8]},
             "card": {"box": [x0, y0, x1 - x0 + 1, y1 - y0 + 1], "picture": [x0 + 28, y0 + 29], "name": [x0 + 56, y0 + 6, 86, 12],
                      "kind": [x0 + 56, y0 + 17, 86, 7], "words": [x0 + 56, y0 + 25, 86, 31], "numbers": [x0 + 56, y0 + 48, 86, 8],
-                     "button": [x0 + 14, y0 + 59, 117, 15]},
+                     "button": [x0 + 14, y0 + 57, 117, 17]},
             "camp_card": {"picture": [x0 + 28, y0 + 26], "words": [x0 + 56, y0 + 19, 86, 25], "signature": [x0 + 12, y0 + 48, 130, 10]},
             "pin": [270, 135], "keys": [0, 224, 427, 11],
         },

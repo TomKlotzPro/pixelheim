@@ -709,5 +709,50 @@
       "strongbox:2": [["strongbox", 2, 11], ["treasure", 3, 11]],
       "barrel:1": [["casks", 2, 9]]
     }
+  },
+  "pet_room": {
+    "shell": "pets",
+    "yard": {
+      "land": "grass",
+      "door": -20,
+      "things": [["bush_1", 0.2, 5.0], ["bush_2", 0.0, 10.4], ["bush_3", 30.2, 11.6], ["flowerbed_blue", 6.0, 14.4], ["flowerbed_yellow", 20.0, 14.4]]
+    },
+    "places": {
+      "dog": "basket_big",
+      "cat": "ledge_cat",
+      "griffin": "nest_great",
+      "ram": "straw_bed",
+      "fox": "den_cask",
+      "owl": "perch_oak",
+      "bear": "rug_wool",
+      "lion": "rug_best",
+      "dragonet": "slab_warm"
+    },
+    "up_at_night": ["owl"],
+    "pieces": [
+      ["window_stone", 2, 0, 8],
+      ["slates", 5, 0],
+      ["window_stone", 19, 0, 8],
+      ["ledge_cat", 22, 0],
+      ["hearth_great", 12, 2],
+      ["perch_oak", 2, 5],
+      ["den_cask", 9, 2],
+      ["slab_warm", 18, 2],
+      ["rug_wool", 12, 3, 0, 6],
+      ["rug_best", 11, 7, 8],
+      ["straw_bed", 21, 8],
+      ["basket_middling", 5, 4],
+      ["basket_small", 8, 4, -4],
+      ["armchair", 18, 4, 6],
+      ["log_basket", 11, 3, 4, -4],
+      ["post_clawed", 27, 3],
+      ["basket_big", 24, 4],
+      ["post_lamp", 10, 7, -6],
+      ["post_lamp_2", 19, 7, 6],
+      ["nest_great", 2, 9],
+      ["trough_oak", 22, 11],
+      ["bucket", 26, 11, -4],
+      ["sacks_in", 2, 2, 4]
+    ]
   }
 }

@@ -249,7 +249,7 @@ func test_he_walks_right_up_to_a_spot_by_a_wall() -> void:
 	var spot := Vector2(6.05, 2.5) * 16.0
 	assert_false(Packs.walks_straight(open, him.global_position, spot), "the wall's between")
 	for tick in 120:
-		him._walk_to(spot, Companion.PACE, 1.0 / 60.0)
+		him.walk_to(spot, Companion.PACE, 1.0 / 60.0)
 		assert_true(open.is_walkable(Packs.cell_of(him.global_position)), "never through it")
 	assert_almost_eq(him.global_position, spot, Vector2.ONE)
 

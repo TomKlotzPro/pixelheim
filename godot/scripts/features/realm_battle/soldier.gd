@@ -195,7 +195,7 @@ func _physics_process(delta: float) -> void:
 	var near := to_foe <= reach_of(foe) + 4.0
 	var strikes := near and GameClock.played() >= _next_blow and (kind != "bow" or Packs.walks_straight(world.map, global_position, foe.global_position))
 	if global_position.distance_to(spot) > 3.0 and not strikes:
-		_walk_to(spot, HURRY if to_foe > 5.0 * MapView.TILE else PACE, delta)
+		walk_to(spot, HURRY if to_foe > 5.0 * MapView.TILE else PACE, delta)
 		_make_room(delta)
 	elif gait.rest(delta) or not gait.walking:
 		facing = Gait.dir_of(foe.global_position - global_position)
@@ -213,7 +213,7 @@ func _go(delta: float) -> void:
 	if goal == NOWHERE:
 		_stand(delta)
 	elif global_position.distance_to(goal) > 3.0:
-		_walk_to(goal, HURRY, delta)
+		walk_to(goal, HURRY, delta)
 	else:
 		_arrived()
 

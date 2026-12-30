@@ -364,7 +364,7 @@ func _town_gate() -> Dictionary:
 func _guide_lines() -> Array[String]:
 	var here := _jobs_here()
 	if not here.is_empty():
-		var where: String = Text.t("your workbench") if GameState.world.map_id == "town_house" else Text.mid(Text.t(STATIONS[here[0]]))
+		var where: String = Text.t("your workbench") if RoomArt.at_home(GameState.world.map_id) else Text.mid(Text.t(STATIONS[here[0]]))
 		return [Text.t("At %s") % where, Text.t("E crafts any recipe below you have the makings for.")]
 	# Where each stands today: a stall on the square until its house is up.
 	var done := Town.done_projects(GameState.settlement)

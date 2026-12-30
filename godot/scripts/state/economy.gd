@@ -554,7 +554,7 @@ static func double_brew_chance(alchemy: int) -> float:
 ## Crafts happen at the trade's station, or anywhere in the house once its
 ## workbench is fitted (atJobStation).
 static func at_job_station(job: String, map_id: String, home_workbench: bool) -> bool:
-	return map_id == _data()["jobStations"][job]["mapId"] or (home_workbench and map_id == "town_house")
+	return map_id == _data()["jobStations"][job]["mapId"] or (home_workbench and RoomArt.at_home(map_id))
 
 
 ## The shop whose keeper runs a trade's station (smithing: Hilda's).

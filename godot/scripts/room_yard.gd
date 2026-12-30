@@ -99,7 +99,8 @@ func stand(thing: Node2D) -> void:
 
 
 ## Its door, in cells: every room's is in the middle of its front wall's
-## ninth, but the castle's (`door`).
+## ninth, but the castle's (`door`), and the animals', which has none: theirs
+## is said to be where nobody sees it.
 static func _door(size: Vector2i, plan: Dictionary) -> Vector2:
 	return Vector2(float(plan.get("door", 8)) + 0.5, size.y - 1.5)
 

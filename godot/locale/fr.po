@@ -5177,6 +5177,10 @@ msgid "Full Orchestra"
 msgstr "Grand orchestre"
 
 #: assets/data/changelog.json
+msgid "Fur, Feathers and Horns"
+msgstr "Poils, plumes et cornes"
+
+#: assets/data/changelog.json
 msgid "GATHERING TEACHES FORAGING: every patch you pick trains it, and a better forager often picks two"
 msgstr "LA RÉCOLTE ENSEIGNE LA CUEILLETTE : chaque point de récolte cueilli l'entraîne, et un cueilleur aguerri en ramasse souvent deux"
 
@@ -6523,6 +6527,10 @@ msgstr "Personne à la maison"
 #: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr "Les nœuds à votre portée brillent. Les apprendre semble toujours aussi définitif que ça l'est."
+
+#: assets/data/changelog.json
+msgid "None fights like another: one lowers its head and charges, one comes from behind, one falls on them without a sound, one stands in front of you, one hunts at your side. Five tricks each, learnt by growing up"
+msgstr "Aucun ne se bat comme un autre : l'un baisse la tête et charge, l'un arrive par-derrière, l'un leur tombe dessus sans un bruit, l'un se met devant vous, l'un chasse à vos côtés. Cinq tours chacun, qui s'apprennent en grandissant"
 
 #: assets/data/changelog.json
 msgid "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor"
@@ -7909,6 +7917,10 @@ msgid "Six errands that only repeated another are gone, and six more are worth t
 msgstr "Six quêtes qui en répétaient une autre ont disparu, et six autres valent le détour : une lentille de phare à prendre à marée basse, un lys à cueillir en pleine glissade, un chariot à mener au nez des trolls, une boîte à biscuits que les gobelins ont lavée"
 
 #: assets/data/changelog.json
+msgid "Six more little ones at Hortense's: a chick and a kid for the Village, a fox cub and an owlet for the Town, a bear cub and a lion cub for the City. Each comes in three coats and grows up through five ages"
+msgstr "Six petits de plus chez Hortense : un poussin et un chevreau pour le Village, un renardeau et un oisillon de hibou pour le Bourg, un ourson et un lionceau pour la Cité. Chacun a trois robes et grandit en cinq âges"
+
+#: assets/data/changelog.json
 msgid "Six new places to wear something: helmet, gloves, boots, collar, and TWO rings"
 msgstr "Six nouveaux emplacements d'équipement : casque, gants, bottes, collier et DEUX anneaux"
 
@@ -9289,12 +9301,20 @@ msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps
 msgstr "Les campements des terres sauvages sont habités : l'un s'assoit près du feu, l'autre guette la route, un troisième va de la bûche à la tente. Si l'un d'eux vous aperçoit, tout le camp se lève."
 
 #: assets/data/changelog.json
+msgid "The castle has a room for them, behind the door in the west wall of the hall: a place of its own for each, by the fire, on a perch or on the best rug. E asks one along; the others rest and go on learning"
+msgstr "Le château a une pièce pour eux, derrière la porte du mur ouest de la grande salle : chacun y a sa place, près du feu, sur un perchoir ou sur le meilleur tapis. E pour en emmener un ; les autres se reposent et continuent d'apprendre"
+
+#: assets/data/changelog.json
 msgid "The castle is for the boss of Pixelheim. Inside: a great hall between its pillars, stained glass that lays its colours on the floor, and a throne you can sit on"
 msgstr "Le château est réservé au chef de Pixelheim. Dedans : une grande salle entre ses piliers, des vitraux qui posent leurs couleurs sur les dalles, et un trône où vous asseoir"
 
 #: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr "La grotte au pied de la montagne mène en dessous, une fois le dragon tombé"
+
+#: assets/data/changelog.json
+msgid "The chick is a hen, surely. Hortense is almost certain"
+msgstr "Le poussin est une poule, sûrement. Hortense en est presque certaine"
 
 #: assets/data/changelog.json
 msgid "The choice happens INSIDE the ascension: the letterboxed scene holds, the fork appears as cards, and your hero changes clothes the moment you pick"
@@ -19117,12 +19137,44 @@ msgid "{title}. That's only a word. Your grip's better than it was. That's work.
 msgstr "{title}. Ce n'est qu'un mot. Votre prise est meilleure qu'avant. Ça, c'est du travail."
 
 #: assets/data/pets.json
+msgid "Ash grey"
+msgstr "Gris cendre"
+
+#: assets/data/pets.json
 msgid "Bark"
 msgstr "Aboyer"
 
 #: assets/data/pets.json
+msgid "Barley"
+msgstr "Épi"
+
+#: assets/data/pets.json
+msgid "Bear"
+msgstr "Ours"
+
+#: assets/data/pets.json
+msgid "Bear cub"
+msgstr "Ourson"
+
+#: assets/data/pets.json
+msgid "Big chick"
+msgstr "Gros poussin"
+
+#: assets/data/pets.json
 msgid "Big dog"
 msgstr "Grand chien"
+
+#: assets/data/pets.json
+msgid "Big paws"
+msgstr "Grosses pattes"
+
+#: assets/data/pets.json
+msgid "Bilberry"
+msgstr "Myrtille"
+
+#: assets/data/pets.json
+msgid "Billy goat"
+msgstr "Bouc"
 
 #: assets/data/pets.json
 msgid "Biscuit"
@@ -19133,16 +19185,56 @@ msgid "Breathe fire"
 msgstr "Cracher le feu"
 
 #: assets/data/pets.json
+msgid "Brown"
+msgstr "Brun"
+
+#: assets/data/pets.json
+msgid "Butt"
+msgstr "Coup de tête"
+
+#: assets/data/pets.json
+msgid "By night and under the ground, you see further."
+msgstr "La nuit et sous la terre, vous voyez plus loin."
+
+#: assets/data/pets.json
+msgid "By night, foes take longer to notice you."
+msgstr "La nuit, les ennemis vous remarquent plus tard."
+
+#: assets/data/pets.json
+msgid "Carry you off"
+msgstr "Vous emporter"
+
+#: assets/data/pets.json
 msgid "Cat"
 msgstr "Chat"
+
+#: assets/data/pets.json
+msgid "Chick"
+msgstr "Poussin"
 
 #: assets/data/pets.json
 msgid "Claws out"
 msgstr "Sortir les griffes"
 
 #: assets/data/pets.json
+msgid "Clinker"
+msgstr "Mâchefer"
+
+#: assets/data/pets.json
 msgid "Conker"
 msgstr "Marron"
+
+#: assets/data/pets.json
+msgid "Crumpet"
+msgstr "Brioche"
+
+#: assets/data/pets.json
+msgid "Dark mane"
+msgstr "Crinière noire"
+
+#: assets/data/pets.json
+msgid "Dive"
+msgstr "Tomber du ciel"
 
 #: assets/data/pets.json
 msgid "Dog"
@@ -19157,6 +19249,18 @@ msgid "Dragonet"
 msgstr "Dragonnet"
 
 #: assets/data/pets.json
+msgid "Drizzle"
+msgstr "Crachin"
+
+#: assets/data/pets.json
+msgid "Each bite comes back with a coin or two of theirs."
+msgstr "À chaque morsure, il leur prend une pièce ou deux."
+
+#: assets/data/pets.json
+msgid "Falls on them without a sound, and is gone."
+msgstr "Leur tombe dessus sans un bruit, et disparaît."
+
+#: assets/data/pets.json
 msgid "Fawn"
 msgstr "Fauve"
 
@@ -19165,24 +19269,96 @@ msgid "Fetch"
 msgstr "Rapporter"
 
 #: assets/data/pets.json
+msgid "Flap"
+msgstr "Battre des ailes"
+
+#: assets/data/pets.json
+msgid "Flour"
+msgstr "Farine"
+
+#: assets/data/pets.json
+msgid "Flurry"
+msgstr "Flocon"
+
+#: assets/data/pets.json
 msgid "Foes turn on it, and leave you be."
 msgstr "Les ennemis se tournent contre lui et vous laissent tranquille."
+
+#: assets/data/pets.json
+msgid "Fox"
+msgstr "Renard"
+
+#: assets/data/pets.json
+msgid "Fox cub"
+msgstr "Renardeau"
+
+#: assets/data/pets.json
+msgid "Fox fire"
+msgstr "Feu follet"
+
+#: assets/data/pets.json
+msgid "Fox of many tails"
+msgstr "Renard aux sept queues"
 
 #: assets/data/pets.json
 msgid "From the dark"
 msgstr "Surgir de l'ombre"
 
 #: assets/data/pets.json
+msgid "From the map, outdoors, it flies you to any waystation with its lamp lit."
+msgstr "Depuis la carte, en plein air, il vous porte jusqu'à toute halte dont la lampe est allumée."
+
+#: assets/data/pets.json
 msgid "Ginger"
 msgstr "Roux"
+
+#: assets/data/pets.json
+msgid "Goat"
+msgstr "Bouc"
+
+#: assets/data/pets.json
+msgid "Goes for whatever you go for, at your side."
+msgstr "S'en prend au même ennemi que vous, à vos côtés."
+
+#: assets/data/pets.json
+msgid "Gold"
+msgstr "Doré"
+
+#: assets/data/pets.json
+msgid "Golden horns"
+msgstr "Cornes d'or"
+
+#: assets/data/pets.json
+msgid "Great bear"
+msgstr "Grand ours"
 
 #: assets/data/pets.json
 msgid "Great cat"
 msgstr "Grand félin"
 
 #: assets/data/pets.json
+msgid "Great goat"
+msgstr "Grand bouc"
+
+#: assets/data/pets.json
+msgid "Great horned owl"
+msgstr "Grand-duc"
+
+#: assets/data/pets.json
+msgid "Great lion"
+msgstr "Grand lion"
+
+#: assets/data/pets.json
 msgid "Grey"
 msgstr "Gris"
+
+#: assets/data/pets.json
+msgid "Griffin"
+msgstr "Griffon"
+
+#: assets/data/pets.json
+msgid "Griffin cub"
+msgstr "Griffonneau"
 
 #: assets/data/pets.json
 msgid "Growl"
@@ -19197,16 +19373,72 @@ msgid "Hatchling"
 msgstr "Dragonnet éclos"
 
 #: assets/data/pets.json
+msgid "Hazel"
+msgstr "Noisette"
+
+#: assets/data/pets.json
 msgid "Hold on"
 msgstr "Ne plus lâcher"
+
+#: assets/data/pets.json
+msgid "Honey"
+msgstr "Miel"
+
+#: assets/data/pets.json
+msgid "Horned owl"
+msgstr "Moyen-duc"
+
+#: assets/data/pets.json
+msgid "Hunt together"
+msgstr "Chasser à deux"
 
 #: assets/data/pets.json
 msgid "In a fight it stays in the air, where no blow reaches it."
 msgstr "Au combat, il reste en l'air, là où aucun coup ne l'atteint."
 
 #: assets/data/pets.json
+msgid "In and out, light and often, and always from behind."
+msgstr "Un coup de dents, un pas de côté, et toujours dans le dos."
+
+#: assets/data/pets.json
+msgid "It feels half of any blow, and says so."
+msgstr "Il ne sent que la moitié des coups, et il le fait savoir."
+
+#: assets/data/pets.json
+msgid "It gets between their feet, and slows them down."
+msgstr "Il se fourre dans leurs pattes et les ralentit."
+
+#: assets/data/pets.json
 msgid "It glows by night, and under the ground."
 msgstr "Il luit la nuit, et sous la terre."
+
+#: assets/data/pets.json
+msgid "It goes through everybody on its line."
+msgstr "Il traverse tous ceux qui sont sur sa ligne."
+
+#: assets/data/pets.json
+msgid "It has a foe run after it, round and round, and leave you be."
+msgstr "Un ennemi lui court après, tourne en rond, et vous laisse tranquille."
+
+#: assets/data/pets.json
+msgid "It lands among them, and everybody there sees stars."
+msgstr "Il atterrit au milieu d'eux, et tout le monde voit des étoiles."
+
+#: assets/data/pets.json
+msgid "It marks the foe it has struck, and you hit that one harder."
+msgstr "Il marque l'ennemi qu'il a frappé, et vous frappez celui-là plus fort."
+
+#: assets/data/pets.json
+msgid "It rears, and two foes are knocked off their feet."
+msgstr "Il se dresse, et deux ennemis tombent à la renverse."
+
+#: assets/data/pets.json
+msgid "It strikes everyone who stands in front of it."
+msgstr "Il frappe tous ceux qui se tiennent devant lui."
+
+#: assets/data/pets.json
+msgid "It strikes three foes in one pass."
+msgstr "Il frappe trois ennemis en un seul passage."
 
 #: assets/data/pets.json
 msgid "It strikes whatever you have just struck."
@@ -19217,12 +19449,20 @@ msgid "It turns towards the chests you walked past."
 msgstr "Il se tourne vers les coffres que vous n'avez pas ouverts."
 
 #: assets/data/pets.json
+msgid "It wears the post's bags: you carry 15 more."
+msgstr "Il porte les sacs de la poste : vous pouvez porter 15 de plus."
+
+#: assets/data/pets.json
 msgid "Its fire goes through everybody in its way."
 msgstr "Son feu traverse tous ceux qui se trouvent devant."
 
 #: assets/data/pets.json
 msgid "Its first blow on a foe counts double."
 msgstr "Son premier coup sur un ennemi compte double."
+
+#: assets/data/pets.json
+msgid "Its wings throw back whoever crowds you."
+msgstr "D'un coup d'ailes, il repousse ceux qui vous serrent de trop près."
 
 #: assets/data/pets.json
 msgid "Jet black"
@@ -19237,36 +19477,132 @@ msgid "Keeps its distance, and breathes fire."
 msgstr "Garde ses distances, et crache le feu."
 
 #: assets/data/pets.json
+msgid "Kid"
+msgstr "Chevreau"
+
+#: assets/data/pets.json
+msgid "King of beasts"
+msgstr "Roi des animaux"
+
+#: assets/data/pets.json
 msgid "Kitten"
 msgstr "Chaton"
+
+#: assets/data/pets.json
+msgid "Light paws"
+msgstr "Pattes légères"
+
+#: assets/data/pets.json
+msgid "Lion"
+msgstr "Lion"
+
+#: assets/data/pets.json
+msgid "Lion cub"
+msgstr "Lionceau"
 
 #: assets/data/pets.json
 msgid "Liquorice"
 msgstr "Réglisse"
 
 #: assets/data/pets.json
+msgid "Lowers its head and goes straight through."
+msgstr "Baisse la tête, et passe tout droit."
+
+#: assets/data/pets.json
 msgid "Marmalade"
 msgstr "Marmelade"
+
+#: assets/data/pets.json
+msgid "Meringue"
+msgstr "Meringue"
+
+#: assets/data/pets.json
+msgid "Molasses"
+msgstr "Mélasse"
 
 #: assets/data/pets.json
 msgid "Nine lives"
 msgstr "Neuf vies"
 
 #: assets/data/pets.json
+msgid "No blow stops it on its way, and no raised guard either."
+msgstr "Aucun coup ne l'arrête en chemin, aucune garde levée non plus."
+
+#: assets/data/pets.json
 msgid "Now and then it finds one more of what a foe leaves."
 msgstr "De temps en temps, il trouve un butin de plus sur l'ennemi tombé."
+
+#: assets/data/pets.json
+msgid "Now and then it turns up a coin, or a herb of the place."
+msgstr "De temps en temps, il déterre une pièce ou une herbe du coin."
+
+#: assets/data/pets.json
+msgid "Nugget"
+msgstr "Pépite"
+
+#: assets/data/pets.json
+msgid "Nutmeg"
+msgstr "Muscade"
 
 #: assets/data/pets.json
 msgid "Once a day, it lends you one."
 msgstr "Une fois par jour, il vous en prête une."
 
 #: assets/data/pets.json
+msgid "Once a day, when you are hurt, it goes and finds you some."
+msgstr "Une fois par jour, quand vous êtes mal en point, il va vous en chercher."
+
+#: assets/data/pets.json
+msgid "Once a fight it strikes the ground: every foe around it is stunned."
+msgstr "Une fois par combat, il frappe le sol : tous les ennemis autour de lui sont étourdis."
+
+#: assets/data/pets.json
+msgid "Once a fight, nobody about you dares move for a while."
+msgstr "Une fois par combat, plus personne autour de vous n'ose bouger un moment."
+
+#: assets/data/pets.json
+msgid "Once a fight, two foxes of light come out of its tails to help."
+msgstr "Une fois par combat, deux renards de lumière sortent de ses queues pour l'aider."
+
+#: assets/data/pets.json
 msgid "Once a fight, when three foes are about you, it puts a ring of fire round you."
 msgstr "Une fois par combat, quand trois ennemis vous cernent, il trace un cercle de feu autour de vous."
 
 #: assets/data/pets.json
+msgid "One foe hesitates. It is very proud of it."
+msgstr "Un ennemi hésite. Il en est très fier."
+
+#: assets/data/pets.json
+msgid "Owl"
+msgstr "Hibou"
+
+#: assets/data/pets.json
+msgid "Owlet"
+msgstr "Oisillon"
+
+#: assets/data/pets.json
+msgid "Paprika"
+msgstr "Paprika"
+
+#: assets/data/pets.json
+msgid "Pecks at your foes. Later on, it lands on them."
+msgstr "Picore vos ennemis. Plus tard, il leur tombe dessus."
+
+#: assets/data/pets.json
+msgid "Play dead"
+msgstr "Faire le mort"
+
+#: assets/data/pets.json
+msgid "Point out"
+msgstr "Montrer du bec"
+
+#: assets/data/pets.json
 msgid "Pounce"
 msgstr "Bondir"
+
+#: assets/data/pets.json
+msgid "Pride"
+msgstr "Fierté"
 
 #: assets/data/pets.json
 msgid "Prowler"
@@ -19277,6 +19613,18 @@ msgid "Puppy"
 msgstr "Chiot"
 
 #: assets/data/pets.json
+msgid "Ram"
+msgstr "Charger"
+
+#: assets/data/pets.json
+msgid "Red"
+msgstr "Roux"
+
+#: assets/data/pets.json
+msgid "Royal griffin"
+msgstr "Griffon royal"
+
+#: assets/data/pets.json
 msgid "Royal lynx"
 msgstr "Lynx royal"
 
@@ -19285,8 +19633,52 @@ msgid "Royal mastiff"
 msgstr "Mâtin royal"
 
 #: assets/data/pets.json
+msgid "Run rings"
+msgstr "Tourner en bourrique"
+
+#: assets/data/pets.json
 msgid "Russet"
 msgstr "Roux"
+
+#: assets/data/pets.json
+msgid "Saddlebags"
+msgstr "Sacoches"
+
+#: assets/data/pets.json
+msgid "Sand"
+msgstr "Sable"
+
+#: assets/data/pets.json
+msgid "Scratch the dirt"
+msgstr "Gratter la terre"
+
+#: assets/data/pets.json
+msgid "See in the dark"
+msgstr "Voir dans le noir"
+
+#: assets/data/pets.json
+msgid "Several tails"
+msgstr "Plusieurs queues"
+
+#: assets/data/pets.json
+msgid "Silent wings"
+msgstr "Ailes muettes"
+
+#: assets/data/pets.json
+msgid "Silver-tipped"
+msgstr "Argenté"
+
+#: assets/data/pets.json
+msgid "Sixpence"
+msgstr "Quatre-sous"
+
+#: assets/data/pets.json
+msgid "Slow, and strikes like a falling tree."
+msgstr "Lent, et il frappe comme un arbre qui tombe."
+
+#: assets/data/pets.json
+msgid "Sly fox"
+msgstr "Vieux rusé"
 
 #: assets/data/pets.json
 msgid "Smell out treasure"
@@ -19297,20 +19689,68 @@ msgid "Sneeze"
 msgstr "Éternuer"
 
 #: assets/data/pets.json
+msgid "Snow"
+msgstr "Des neiges"
+
+#: assets/data/pets.json
+msgid "Snowy"
+msgstr "Des neiges"
+
+#: assets/data/pets.json
+msgid "Sorbet"
+msgstr "Sorbet"
+
+#: assets/data/pets.json
 msgid "Stand guard"
 msgstr "Faire rempart"
+
+#: assets/data/pets.json
+msgid "Stand up"
+msgstr "Se dresser"
 
 #: assets/data/pets.json
 msgid "Stands in front of you, and takes the blows."
 msgstr "Se met devant vous, et prend les coups."
 
 #: assets/data/pets.json
+msgid "Storm grey"
+msgstr "Gris orage"
+
+#: assets/data/pets.json
+msgid "Storm of feathers"
+msgstr "Tempête de plumes"
+
+#: assets/data/pets.json
+msgid "Strike the foe it has just struck, and your blow counts half as much again."
+msgstr "Frappez l'ennemi qu'il vient de frapper : votre coup compte moitié plus."
+
+#: assets/data/pets.json
 msgid "Strikes fast and hard, and smells out treasure."
 msgstr "Frappe vite et fort, et flaire les trésors."
 
 #: assets/data/pets.json
+msgid "Struck down, it sleeps a little and gets up whole. Once a fight."
+msgstr "À terre, il dort un peu et se relève en pleine forme. Une fois par combat."
+
+#: assets/data/pets.json
+msgid "Struck down, it was only pretending. Once a fight."
+msgstr "À terre, il faisait semblant. Une fois par combat."
+
+#: assets/data/pets.json
+msgid "Stubborn"
+msgstr "Têtu"
+
+#: assets/data/pets.json
 msgid "Take wing"
 msgstr "Prendre son envol"
+
+#: assets/data/pets.json
+msgid "The Grand Duke"
+msgstr "Le duc royal"
+
+#: assets/data/pets.json
+msgid "The crown's bear"
+msgstr "Ours de la couronne"
 
 #: assets/data/pets.json
 msgid "The crown's dragon"
@@ -19321,6 +19761,38 @@ msgid "The first time it bites a foe, that foe stays where it is."
 msgstr "À sa première morsure, l'ennemi reste cloué sur place."
 
 #: assets/data/pets.json
+msgid "The great roar"
+msgstr "Le grand rugissement"
+
+#: assets/data/pets.json
+msgid "The lion of the throne"
+msgstr "Lion du trône"
+
+#: assets/data/pets.json
+msgid "Thick coat"
+msgstr "Poil épais"
+
+#: assets/data/pets.json
+msgid "Thistle"
+msgstr "Chardon"
+
+#: assets/data/pets.json
+msgid "Truffle"
+msgstr "Truffe"
+
+#: assets/data/pets.json
+msgid "Try to roar"
+msgstr "Essayer de rugir"
+
+#: assets/data/pets.json
+msgid "Turnip"
+msgstr "Navet"
+
+#: assets/data/pets.json
+msgid "Underfoot"
+msgstr "Dans les pattes"
+
+#: assets/data/pets.json
 msgid "When it barks, whoever stands too close to you is thrown back."
 msgstr "Quand il aboie, qui vous serre de trop près est repoussé."
 
@@ -19329,12 +19801,48 @@ msgid "When you are badly hurt, it throws itself in front of you."
 msgstr "Quand vous êtes au plus mal, il se jette devant vous."
 
 #: assets/data/pets.json
+msgid "While it stands beside you, you hit a tenth harder."
+msgstr "Tant qu'il est debout à vos côtés, vous frappez un dixième plus fort."
+
+#: assets/data/pets.json
+msgid "White"
+msgstr "Blanc"
+
+#: assets/data/pets.json
+msgid "Whoever comes close enough to strike it burns. By night, it glows a little."
+msgstr "Qui s'approche assez pour le frapper se brûle. La nuit, il luit un peu."
+
+#: assets/data/pets.json
 msgid "Whoever it breathes on goes on burning."
 msgstr "Ceux sur qui il souffle continuent de brûler."
 
 #: assets/data/pets.json
+msgid "Whoever it runs into is thrown out of the way."
+msgstr "Ceux qu'il percute sont écartés du chemin."
+
+#: assets/data/pets.json
 msgid "Whoever it scratches goes on bleeding."
 msgstr "Qui se fait griffer saigne encore un moment."
+
+#: assets/data/pets.json
+msgid "Wild beasts leave you be, unless you start it."
+msgstr "Les bêtes sauvages vous laissent en paix, sauf si vous commencez."
+
+#: assets/data/pets.json
+msgid "Winter sleep"
+msgstr "Sommeil d'hiver"
+
+#: assets/data/pets.json
+msgid "Wisdom"
+msgstr "Sagesse"
+
+#: assets/data/pets.json
+msgid "You learn more from every fight. It knew already."
+msgstr "Chaque combat vous en apprend plus. Lui le savait déjà."
+
+#: assets/data/pets.json
+msgid "Young bear"
+msgstr "Jeune ours"
 
 #: assets/data/pets.json
 msgid "Young cat"
@@ -19351,6 +19859,22 @@ msgstr "Jeune dragon"
 #: assets/data/pets.json
 msgid "Young dragonet"
 msgstr "Jeune dragonnet"
+
+#: assets/data/pets.json
+msgid "Young fox"
+msgstr "Jeune renard"
+
+#: assets/data/pets.json
+msgid "Young goat"
+msgstr "Jeune bouc"
+
+#: assets/data/pets.json
+msgid "Young lion"
+msgstr "Jeune lion"
+
+#: assets/data/pets.json
+msgid "Young owl"
+msgstr "Petit-duc"
 
 #: assets/data/post.json
 msgid "\"An army marches on its stomach. Mine marches on my tent.\""
@@ -29381,10 +29905,6 @@ msgid "Black"
 msgstr "Noirs"
 
 #: scripts/create_screen.gd
-msgid "Brown"
-msgstr "Brun"
-
-#: scripts/create_screen.gd
 msgid "Chestnut"
 msgstr "Châtains"
 
@@ -29639,6 +30159,66 @@ msgstr "Nouveau tour : %s"
 #: scripts/features/pet/growth_screen.gd
 msgid "onward"
 msgstr "en route"
+
+#: scripts/features/pet/kinds/bear.gd
+msgid "%s hardly felt it"
+msgstr "%s n'a presque rien senti"
+
+#: scripts/features/pet/kinds/bear.gd
+msgid "%s has decided it is winter."
+msgstr "%s a décidé que c'était l'hiver."
+
+#: scripts/features/pet/kinds/bear.gd
+msgid "%s smells honey"
+msgstr "%s flaire du miel"
+
+#: scripts/features/pet/kinds/cat.gd
+msgid "%s smells something"
+msgstr "%s flaire quelque chose"
+
+#: scripts/features/pet/kinds/dog.gd
+msgid "%s steps in"
+msgstr "%s s'interpose"
+
+#: scripts/features/pet/kinds/fox.gd
+msgid "%s was only pretending"
+msgstr "%s faisait semblant"
+
+#: scripts/features/pet/kinds/lion.gd
+msgid "mrrow?"
+msgstr "mraou ?"
+
+#: scripts/features/pet/kinds/owl.gd
+msgid "%d XP"
+msgstr "%d XP"
+
+#: scripts/features/pet/kinds/owl.gd
+msgid "hush"
+msgstr "chut"
+
+#: scripts/features/pet/kinds/ram.gd
+msgid "Guard broken!"
+msgstr "Garde brisée !"
+
+#: scripts/features/pet_room/feature.gd
+msgid "Nine slates on nine nails, in Hortense's hand. So far: %s."
+msgstr "Neuf ardoises, neuf clous, l'écriture d'Hortense. Pour l'instant : %s."
+
+#: scripts/features/pet_room/lodger.gd
+msgid "Come along?"
+msgstr "Tu viens ?"
+
+#: scripts/features/pet_room/lodger.gd
+msgid "Come along? %s would stay here."
+msgstr "Tu viens ? %s resterait ici."
+
+#: scripts/features/pet_room/lodger.gd
+msgid "Come on, then"
+msgstr "Allez, viens"
+
+#: scripts/features/pet_room/lodger.gd
+msgid "Stay by the fire"
+msgstr "Reste près du feu"
 
 #: scripts/features/pet_shop/feature.gd
 msgid "A letter from Hortense: \"A new little one has come in. Hurry. It's eating the straw.\""
@@ -30393,10 +30973,6 @@ msgid "and %s"
 msgstr "et %s"
 
 #: scripts/journal_quests.gd
-msgid "%d XP"
-msgstr "%d XP"
-
-#: scripts/journal_quests.gd
 msgid "%d gold"
 msgstr "%d or"
 
@@ -30904,14 +31480,6 @@ msgstr "Nous écrire"
 msgid "%s has had enough. Carry on without."
 msgstr "%s en a assez. Continuez sans."
 
-#: scripts/pet.gd
-msgid "%s smells something"
-msgstr "%s flaire quelque chose"
-
-#: scripts/pet.gd
-msgid "%s steps in"
-msgstr "%s s'interpose"
-
 #: scripts/pets_screen.gd
 msgid "%s comes with you."
 msgstr "%s vient avec vous."
@@ -30981,6 +31549,10 @@ msgid "Not yet. It hasn't finished deciding what it is."
 msgstr "Pas encore. Il n'a pas fini de décider ce qu'il est."
 
 #: scripts/pets_screen.gd
+msgid "One at a time. Two of them argue. The others live at your castle now, by a bigger fire than mine. They still learn half as fast."
+msgstr "Un à la fois. À deux, ils se disputent. Les autres vivent dans votre château, maintenant, devant un plus grand feu que le mien. Ils apprennent toujours deux fois moins vite."
+
+#: scripts/pets_screen.gd
 msgid "One at a time. Two of them argue. The others wait here, eat, and learn half as fast."
 msgstr "Un à la fois. À deux, ils se disputent. Les autres attendent ici, mangent, et apprennent deux fois moins vite."
 
@@ -31005,12 +31577,20 @@ msgid "The little ones"
 msgstr "Les petits"
 
 #: scripts/pets_screen.gd
+msgid "They all stay at the castle"
+msgstr "Ils restent tous au château"
+
+#: scripts/pets_screen.gd
 msgid "They all wait here"
 msgstr "Ils attendent tous ici"
 
 #: scripts/pets_screen.gd
 msgid "They'll be here. They won't be sulking. That's what I'll tell you."
 msgstr "Ils seront là. Ils ne bouderont pas. C'est ce que je vous dirai."
+
+#: scripts/pets_screen.gd
+msgid "They'll be up there on the good rug. They won't miss you. That's what I'd say if you asked."
+msgstr "Ils seront là‑haut, sur le beau tapis. Vous ne leur manquerez pas. C'est ce que je dirais, si on me le demandait."
 
 #: scripts/pets_screen.gd
 msgid "Tricks: %s."
@@ -32272,6 +32852,14 @@ msgstr "une pièce d'équipement épique, avec son propre trait"
 msgid "Next: %s"
 msgstr "Objectif : %s"
 
+#: scripts/state/pet_home.gd
+msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""
+msgstr "Une lettre d'Hortense : « Il y a une grande salle à côté de votre hall, avec une cheminée. Vos animaux y vivent, maintenant. Chacun a choisi sa place. Ne discutez pas. »"
+
+#: scripts/state/pet_home.gd
+msgid "A letter from a Hortense you've never met: \"You have a dragon, and an empty room off your hall. Put one in the other. Regards.\""
+msgstr "Une lettre d'une Hortense que vous n'avez jamais rencontrée : « Vous avez un dragon, et une salle vide à côté de votre hall. Mettez l'un dans l'autre. Salutations. »"
+
 #: scripts/state/posting.gd
 msgid "A reply to carry back: %s."
 msgstr "Une réponse à rapporter : %s."
@@ -33149,12 +33737,20 @@ msgid "Arrows"
 msgstr "Flèches"
 
 #: scripts/waypoint_list.gd
+msgid "Its lamp is lit: %s will find it"
+msgstr "Sa lampe est allumée : %s la trouvera"
+
+#: scripts/waypoint_list.gd
 msgid "Not found yet"
 msgstr "Pas encore trouvé"
 
 #: scripts/waypoint_list.gd
 msgid "Unstaffed: no one keeps this post yet"
 msgstr "Inoccupé : personne ne tient encore ce poste"
+
+#: scripts/ways.gd
+msgid "A big room, a cold hearth, nine empty slates. It's waiting for somebody with four legs."
+msgstr "Une grande salle, une cheminée froide, neuf ardoises vides. Elle attend quelqu'un à quatre pattes."
 
 #: scripts/world_bells.gd
 msgid "Dong!"

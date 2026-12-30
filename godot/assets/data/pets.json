@@ -1,5 +1,5 @@
 {
-  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it waits for the hero's blow, strikes the same foe and is gone; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
+  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it strikes the foe the hero fights and is gone; `hunts`: it goes for that one too, and stays at it; `charges`: it steps back and runs through it; `dives`: it is in the air all through the fight, down on the foe the hero struck and up again; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
   "every": 5,
   "home": 0.5,
   "kinds": [
@@ -48,6 +48,35 @@
       ]
     },
     {
+      "id": "ram",
+      "name": "Goat",
+      "tier": 2,
+      "price": 180,
+      "coats": [
+        {"id": "white", "name": "White", "called": "Turnip"},
+        {"id": "brown", "name": "Brown", "called": "Nutmeg"},
+        {"id": "black", "name": "Jet black", "called": "Thistle"}
+      ],
+      "ages": ["Kid", "Young goat", "Billy goat", "Great goat", "Golden horns"],
+      "fights": {
+        "kind": "charges",
+        "health": [0.5, 0.65, 0.8, 1.0, 1.15],
+        "blow": [1.3, 1.6, 2.0, 2.2, 3.0],
+        "every": 4.0,
+        "draws": 0,
+        "voice": "animal_sheep",
+        "thud": "hit_blunt"
+      },
+      "does": "Lowers its head and goes straight through.",
+      "tricks": [
+        {"id": "butt", "name": "Butt", "does": "Whoever it runs into is thrown out of the way."},
+        {"id": "saddlebags", "name": "Saddlebags", "does": "It wears the post's bags: you carry 15 more."},
+        {"id": "stubborn", "name": "Stubborn", "does": "No blow stops it on its way, and no raised guard either."},
+        {"id": "ram", "name": "Ram", "does": "It goes through everybody on its line."},
+        {"id": "golden_horns", "name": "Golden horns", "does": "Once a fight it strikes the ground: every foe around it is stunned."}
+      ]
+    },
+    {
       "id": "dragonet",
       "name": "Dragonet",
       "tier": 9,
@@ -72,6 +101,146 @@
         {"id": "flame", "name": "Breathe fire", "does": "Its fire goes through everybody in its way."},
         {"id": "wing", "name": "Take wing", "does": "In a fight it stays in the air, where no blow reaches it."},
         {"id": "great_fire", "name": "Dragon fire", "does": "Once a fight, when three foes are about you, it puts a ring of fire round you."}
+      ]
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "tier": 4,
+      "price": 500,
+      "coats": [
+        {"id": "brown", "name": "Brown", "called": "Truffle"},
+        {"id": "black", "name": "Jet black", "called": "Bilberry"},
+        {"id": "honey", "name": "Honey", "called": "Crumpet"}
+      ],
+      "ages": ["Bear cub", "Young bear", "Bear", "Great bear", "The crown's bear"],
+      "fights": {
+        "kind": "guards",
+        "health": [0.7, 0.85, 0.9, 1.0, 1.2],
+        "blow": [1.8, 1.85, 1.9, 1.95, 2.0],
+        "every": 3.8,
+        "draws": [1, 1, 1, 1, 2],
+        "voice": "bigbeast_attack",
+        "thud": "hit_blunt"
+      },
+      "does": "Slow, and strikes like a falling tree.",
+      "tricks": [
+        {"id": "honey", "name": "Honey", "does": "Once a day, when you are hurt, it goes and finds you some."},
+        {"id": "big_paws", "name": "Big paws", "does": "It strikes everyone who stands in front of it."},
+        {"id": "thick_coat", "name": "Thick coat", "does": "It feels half of any blow, and says so."},
+        {"id": "stand_up", "name": "Stand up", "does": "It rears, and two foes are knocked off their feet."},
+        {"id": "winter_sleep", "name": "Winter sleep", "does": "Struck down, it sleeps a little and gets up whole. Once a fight."}
+      ]
+    },
+    {
+      "id": "griffin",
+      "name": "Griffin",
+      "tier": 2,
+      "price": 220,
+      "coats": [
+        {"id": "gold", "name": "Gold", "called": "Nugget"},
+        {"id": "white", "name": "White", "called": "Meringue"},
+        {"id": "storm", "name": "Storm grey", "called": "Drizzle"}
+      ],
+      "ages": ["Chick", "Big chick", "Griffin cub", "Griffin", "Royal griffin"],
+      "fights": {
+        "kind": ["guards", "guards", "dives", "dives", "dives"],
+        "health": [0.45, 0.55, 0.6, 0.7, 0.8],
+        "blow": [0.9, 1.0, 1.2, 1.4, 1.7],
+        "every": [1.7, 1.7, 2.4, 2.4, 2.4],
+        "draws": 0
+      },
+      "does": "Pecks at your foes. Later on, it lands on them.",
+      "tricks": [
+        {"id": "underfoot", "name": "Underfoot", "does": "It gets between their feet, and slows them down."},
+        {"id": "scratch", "name": "Scratch the dirt", "does": "Now and then it turns up a coin, or a herb of the place."},
+        {"id": "flap", "name": "Flap", "does": "Its wings throw back whoever crowds you."},
+        {"id": "dive", "name": "Dive", "does": "It lands among them, and everybody there sees stars."},
+        {"id": "carry", "name": "Carry you off", "does": "From the map, outdoors, it flies you to any waystation with its lamp lit."}
+      ]
+    },
+    {
+      "id": "owl",
+      "name": "Owl",
+      "tier": 3,
+      "price": 350,
+      "coats": [
+        {"id": "brown", "name": "Brown", "called": "Hazel"},
+        {"id": "snowy", "name": "Snowy", "called": "Flurry"},
+        {"id": "ash", "name": "Ash grey", "called": "Clinker"}
+      ],
+      "ages": ["Owlet", "Young owl", "Horned owl", "Great horned owl", "The Grand Duke"],
+      "fights": {
+        "kind": "dives",
+        "health": [0.4, 0.5, 0.6, 0.7, 0.85],
+        "blow": [1.2, 1.25, 1.3, 1.35, 1.4],
+        "every": [2.4, 2.4, 2.4, 2.6, 2.6],
+        "draws": 0,
+        "lands": "claw"
+      },
+      "does": "Falls on them without a sound, and is gone.",
+      "tricks": [
+        {"id": "night_eyes", "name": "See in the dark", "does": "By night and under the ground, you see further."},
+        {"id": "silent_wings", "name": "Silent wings", "does": "By night, foes take longer to notice you."},
+        {"id": "point_out", "name": "Point out", "does": "It marks the foe it has struck, and you hit that one harder."},
+        {"id": "feather_storm", "name": "Storm of feathers", "does": "It strikes three foes in one pass."},
+        {"id": "wisdom", "name": "Wisdom", "does": "You learn more from every fight. It knew already."}
+      ]
+    },
+    {
+      "id": "fox",
+      "name": "Fox",
+      "tier": 3,
+      "price": 350,
+      "coats": [
+        {"id": "red", "name": "Red", "called": "Paprika"},
+        {"id": "silver", "name": "Silver-tipped", "called": "Sixpence"},
+        {"id": "snow", "name": "Snow", "called": "Sorbet"}
+      ],
+      "ages": ["Fox cub", "Young fox", "Fox", "Sly fox", "Fox of many tails"],
+      "fights": {
+        "kind": "pounces",
+        "health": [0.4, 0.5, 0.6, 0.7, 0.8],
+        "blow": [0.6, 0.8, 1.15, 1.18, 1.2],
+        "every": 1.2,
+        "draws": [0, 1, 1, 1, 1],
+        "voice": "wolf_attack"
+      },
+      "does": "In and out, light and often, and always from behind.",
+      "tricks": [
+        {"id": "light_paws", "name": "Light paws", "does": "Each bite comes back with a coin or two of theirs."},
+        {"id": "play_dead", "name": "Play dead", "does": "Struck down, it was only pretending. Once a fight."},
+        {"id": "run_rings", "name": "Run rings", "does": "It has a foe run after it, round and round, and leave you be."},
+        {"id": "foxfire", "name": "Fox fire", "does": "Whoever comes close enough to strike it burns. By night, it glows a little."},
+        {"id": "several_tails", "name": "Several tails", "does": "Once a fight, two foxes of light come out of its tails to help."}
+      ]
+    },
+    {
+      "id": "lion",
+      "name": "Lion",
+      "tier": 4,
+      "price": 500,
+      "coats": [
+        {"id": "sand", "name": "Sand", "called": "Barley"},
+        {"id": "white", "name": "White", "called": "Flour"},
+        {"id": "dark", "name": "Dark mane", "called": "Molasses"}
+      ],
+      "ages": ["Lion cub", "Young lion", "Lion", "Great lion", "The lion of the throne"],
+      "fights": {
+        "kind": "hunts",
+        "health": [0.45, 0.6, 0.75, 0.9, 1.1],
+        "blow": [1.2, 1.2, 1.3, 1.6, 1.8],
+        "every": 2.0,
+        "draws": 0,
+        "voice": "bigbeast_attack"
+      },
+      "does": "Goes for whatever you go for, at your side.",
+      "tricks": [
+        {"id": "try_roar", "name": "Try to roar", "does": "One foe hesitates. It is very proud of it."},
+        {"id": "pride", "name": "Pride", "does": "While it stands beside you, you hit a tenth harder."},
+        {"id": "hunt", "name": "Hunt together", "does": "Strike the foe it has just struck, and your blow counts half as much again."},
+        {"id": "great_roar", "name": "The great roar", "does": "Once a fight, nobody about you dares move for a while."},
+        {"id": "king", "name": "King of beasts", "does": "Wild beasts leave you be, unless you start it."}
       ]
     }
   ]

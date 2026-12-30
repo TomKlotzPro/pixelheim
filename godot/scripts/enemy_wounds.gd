@@ -18,6 +18,8 @@ const KNOCK_TIME := 0.12
 const THORNS := Color(0.72, 0.9, 0.55)
 const SPREADS_PX := 3.0 * MapView.TILE
 const SPREADS_TURNS := 4
+## How many times over the hero's blows count on one their owl has pointed out.
+const POINTED := 1.15
 
 var foe: Enemy
 ## The shove of the last blow, and how long it has left.
@@ -25,6 +27,8 @@ var knock := Vector2.ZERO
 var knock_left := 0.0
 ## The walls it has run into down black ice (crash), for the report.
 var crashes := 0
+## Till when their owl has it pointed out to the hero (GameClock.played).
+var pointed_until := -INF
 
 
 func _init(of: Enemy) -> void:
@@ -43,6 +47,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	# Struck in its sleep: up, and its pack with it, even if the blow is its
 	# last.
 	foe.peace.wake()
+	damage = _backed(damage, true)
 	var whole := damage
 	damage = _turned(damage, from)
 	var blocked := foe.guarding or damage < whole
@@ -150,6 +155,15 @@ func _wince() -> void:
 		foe.play("hurt")
 
 
+## The hero's `damage`, with what those beside them add to it (Companion.backs),
+## and more while their owl has this one pointed out.
+func _backed(damage: int, by_hand: bool) -> int:
+	var harder := POINTED if GameClock.played() < pointed_until else 1.0
+	for friend in foe.world.friends():
+		harder *= friend.backs(foe, by_hand)
+	return roundi(damage * harder)
+
+
 ## What is left of a blow of `damage` from `from` past a raised guard, or a
 ## trick that turns it (a crab's shell, from the front).
 func _turned(damage: int, from: Vector2) -> int:
@@ -192,7 +206,7 @@ func seared(damage: int, infliction: Variant, crit: bool) -> void:
 		return
 	foe.attack.hero_struck = GameClock.played()
 	foe.peace.wake()
-	lose(damage, Color(1, 0.95, 0.85), crit)
+	lose(_backed(damage, false), Color(1, 0.95, 0.85), crit)
 	_boss_falls()
 	_answer()
 	afflict(infliction)

@@ -1,0 +1,18 @@
+# The castle's room for the hero's animals (features/pet_room, PetHome): its
+# flows, as in tools/flows.txt.
+# Shut while nobody would live in it; with one of them, through the hall's west door.
+petroom-shut | --map town_house --house-tier 4 --town-tier 4 --at 3,6 --day 3 --hour 11:00 --seen crowned,crown:king --walk l,l,l --wait 0.3 | map=town_house barred=pets | rooms town
+petroom-door | --map town_house --house-tier 4 --town-tier 4 --at 3,6 --day 3 --hour 11:00 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --walk l,l,l --wait 1.5 | map=pet_room petroom=cat.*beside.dog.* | rooms town
+# By night they sleep; E strokes one and it asks to come along; yes, and the other goes home.
+petroom-swap | --map pet_room --house-tier 4 --town-tier 4 --at 25,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e,wait,wait,wait,wait,1,wait,wait,wait,wait,wait,wait --wait 5 overflow --lang fr large | open=none overflow=0 pet=cat:0:up.* petroom=dog.sleep;.beside.cat | rooms town
+petroom-stays | --map pet_room --house-tier 4 --town-tier 4 --at 25,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e,wait,wait,wait,wait,esc,wait,wait --wait 1 | open=none petroom=cat.sleep;.beside.dog | rooms town
+# Their names on the slates.
+petroom-slates | --map pet_room --house-tier 4 --town-tier 4 --at 6,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e --wait 0.4 --lang en | open=none petroom=cat.sleep;.beside.dog plate=.*Nettle,.Biscuit.* | rooms town
+# One on something, its line at the hero's feet: E finds it all the same, and it asks in French as in English.
+petroom-slab | --map pet_room --house-tier 4 --town-tier 4 --at 19,3 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dragonet:4:ember:Cinder,dog:2:fawn:Biscuit --keys w,wait,e,wait,wait,wait,wait --wait 1 overflow --lang fr large | open=dialogue_box overflow=0 petroom=cat.sleep,.dragonet.sleep;.beside.dog | rooms town
+# Only one, and it is out with the hero: the room is there, and empty.
+petroom-empty | --map pet_room --house-tier 4 --town-tier 4 --at 20,6 --day 3 --hour 11:00 --seen crowned,crown:king --pet dog:0:fawn:Biscuit | map=pet_room petroom=nobody;.beside.dog | rooms town
+# The morning after, Hortense writes of the room, once the court has had its say.
+petroom-letter | --map town_house --house-tier 4 --town-tier 4 --at 19,10 --day 2 --hour 05:52 --seen crowned,crown:king,hortense_met --pet dog:0:fawn:Biscuit --walk u,u,u,u,l,l,l,l,r,r,r,r --wait 6 --lang en | map=town_house plate=A.letter.from.Hortense.*They've.each.picked.a.place.* | rooms town
+# Hortense keeps nobody of theirs any more, and her page says where they live, however long the words.
+petroom-shop | --map town --at 24,33 --town-tier 4 --house-tier 4 --built pet_shop --day 3 --hour 11:00 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e,wait,d,wait --wait 0.8 --pseudo large overflow | open=pets_screen overflow=0 petshop=window.((?!cat)[^;])*;.basket.nobody;.beside.dog | town trade lang

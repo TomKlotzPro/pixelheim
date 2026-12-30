@@ -994,9 +994,9 @@ func _foot(cell: Dictionary) -> void:
 		row.add_child(UiStyle.strong(does, 18, UiStyle.LAMP))
 		if cell["kind"] == "node" and Skills.FORGOT_SKILLS not in GameState.hero.forgot:
 			# Until the shrine has done it once.
-			row.position.y -= 7.0
+			row.position.y -= 9.0
 			var back := Text.t("Not for good: the shrine gives points back.")
-			card.add_child(Book.line(back, Vector2(room.get_center().x, room.end.y - 3.0) / Book.PX, Book.fitting(back, room.size.x - 40.0, [16, 15]), UiStyle.FADED, false, "center"))
+			card.add_child(Book.line(back, Vector2(room.get_center().x, room.end.y - 6.0) / Book.PX, Book.fitting(back, room.size.x - 40.0, [16, 15]), UiStyle.FADED, false, "center"))
 		return
 	var why := _stands(cell)
 	row.add_child(Book.ink(why, Book.fitting(why, room.size.x, [18, 17, 16]), UiStyle.FADED))

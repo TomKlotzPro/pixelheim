@@ -68,7 +68,7 @@ var rows: Dictionary[StringName, Dictionary] = {
 		"later": true,
 	},
 	&"fixture": {
-		"on": func(cell: Vector2i) -> bool: return world.map.id == "town_house" and _tile_in_hand(cell) in Household.FIXTURES,
+		"on": func(cell: Vector2i) -> bool: return RoomArt.at_home(world.map.id) and _tile_in_hand(cell) in Household.FIXTURES,
 		"use": _house_interact,
 	},
 	&"inn_bed": {

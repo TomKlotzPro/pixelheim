@@ -503,7 +503,8 @@ func wake_pack(spawn_id: String) -> void:
 func call_pack(caller: Enemy) -> void:
 	var breath := 0.0
 	for mate: Enemy in _standing().get(caller.spawn_id, []):
-		if mate != caller and mate.state == EnemyState.IDLE and mate.peace.camp != null and mate.peace.comes_in == INF:
+		if mate != caller and mate.state == EnemyState.IDLE and mate.peace.camp != null and mate.peace.comes_in == INF \
+				and not (caller.state == EnemyState.ALERT and _awed(mate)):
 			breath += EnemyPeace.BREATH
 			mate.peace.comes_in = breath
 			mate.peace.take("idle")
@@ -665,10 +666,21 @@ func can_notice(enemy: Node) -> bool:
 		return false
 	if not Packs.within_notice(at, world.player.global_position) or not world.camera_rig.in_view(at):
 		return false
+	if _awed(enemy as Enemy):
+		return false
 	# In the night watch's slippers, only from half as far.
 	if at.distance_to(world.player.global_position) > Packs.tiles("noticeTiles") / 2.0 and HeroRules.passives(GameState.hero, GameState.pack)["softStep"]:
 		return false
-	return Packs.can_see(world.map, Vector2i((at / MapView.TILE).floor()), Vector2i((world.player.position / MapView.TILE).floor()))
+	if not Packs.can_see(world.map, Vector2i((at / MapView.TILE).floor()), Vector2i((world.player.position / MapView.TILE).floor())):
+		return false
+	# Nor, by night, with an owl about, from as far as it would.
+	return world.pet == null or not world.pet.hushes(at)
+
+
+## Whether a beast lets the king of beasts by: nor does a mate's shout bring it,
+## only a blow (call_pack).
+func _awed(enemy: Enemy) -> bool:
+	return world.friends().any(func(friend: Companion) -> bool: return friend.awes(enemy))
 
 
 ## Whether a named foe sits its throne while its guards (its `guards`, a

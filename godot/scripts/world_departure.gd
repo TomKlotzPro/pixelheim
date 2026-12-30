@@ -18,7 +18,8 @@ const BARRED_S := 6.0
 
 var world: World
 ## The way the story kept shut that last stopped the hero (`barred`: true
-## for the mountain's gate, "vault" for the Kings' Vault's door), for the
+## for the mountain's gate, "vault" for the Kings' Vault's door, "pets" for the
+## animals' room), for the
 ## harness's report.
 var barred_said := ""
 ## When a boss last said it bars the way (GameClock.played).
@@ -57,7 +58,7 @@ func use_portal(target: Dictionary) -> void:
 	if Ways.barred(target, GameState.progression, GameState.settlement):
 		step_back()
 		world.messages.flash(Ways.barred_line(target))
-		barred_said = "vault" if str(target.get("barred", "")) == Vault.DUNGEON else "mountain"
+		barred_said = "mountain" if target["barred"] is bool else str(target["barred"])
 		return
 	var next := world.load_map(target["mapId"])
 	var arrival := Vector2i(int(target["x"]), int(target["y"]))
@@ -75,7 +76,8 @@ func use_portal(target: Dictionary) -> void:
 	var at: Variant = world.map.portals.find_key(target)
 	if at != null and Ways.kind_of(world.map, at) in ["stairs", "down", "cave"]:
 		Sound.play("stairs")
-	world.go(next, arrival, Passage.on_foot(world.map, next), turn)
+	if await world.go(next, arrival, Passage.on_foot(world.map, next), turn):
+		_show_new_corners()
 
 
 ## A boss on the hunt holds the way out: back a step, and told.
@@ -115,7 +117,9 @@ func travel_to(waypoint: Dictionary) -> void:
 	Sound.play("travel")
 	var arrival := Vector2i(int(waypoint["arrival"]["x"]), int(waypoint["arrival"]["y"]))
 	var next := world.map if waypoint["mapId"] == world.map.id else world.load_map(waypoint["mapId"])
-	world.go(next, arrival, Passage.through(world.map, next))
+	var there := world.go.bind(next, arrival, Passage.through(world.map, next))
+	if world.pet == null or not world.pet.carries_off(there):
+		there.call()
 
 
 ## Into the bought house, at its door (E on the door, or walking into it).
@@ -127,13 +131,15 @@ func enter_house() -> void:
 
 
 ## What the hero bought at Odo's since they were last home, shown once as
-## they walk in: a gold bloom over each corner redone, the sound of a thing
-## built, and their names on the plate.
+## they walk into the room it is laid in: a gold bloom over each corner redone,
+## the sound of a thing built, and their names on the plate.
 func _show_new_corners() -> void:
-	var fresh := GameState.household.unseen()
-	if fresh.is_empty() or world.map.id != RoomArt.HOME:
+	if not RoomArt.at_home(world.map.id):
 		return
 	var corners: Dictionary = world.view.room.get("corners", {})
+	var fresh := GameState.household.unseen().filter(func(id: String) -> bool: return corners.has(id))
+	if fresh.is_empty():
+		return
 	var names: Array[String] = []
 	for id: String in fresh:
 		names.append(String(Town.improvement_step(id, GameState.household.improved(id)).get("name", "")))
@@ -145,7 +151,7 @@ func _show_new_corners() -> void:
 			world.fx.skill_flash(middle / cells.size() + world.view.offset, UiStyle.GOLD, true, null, NEW_CORNER_S)
 	Sound.play("rebuild")
 	world.messages.flash(Text.t("New at home: %s.") % Text.listed(names))
-	GameState.household.seen_all()
+	GameState.household.have_seen(fresh)
 
 
 ## The hero has fallen: they wake at the inn, healed.

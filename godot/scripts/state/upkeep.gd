@@ -281,10 +281,11 @@ func needless(item: Dictionary, ailing: Array) -> String:
 	return Text.t("You're already at full health.") if item.has("restoreHp") else Text.t("Your %s is already full.") % Skills.resource_label(owner.hero.role_id)
 
 
-## 60 + 3 per point of strength (worn grants included) + carry passives.
+## 60 + 3 per point of strength (worn grants included) + carry passives + their
+## animal's bags.
 func carry_capacity() -> int:
 	var strength: int = owner.hero.stats.get("strength", 0) + owner.pack.granted_stat("strength")
-	return 60 + strength * 3 + int(HeroRules.passives(owner.hero, owner.pack)["carryBonus"])
+	return 60 + strength * 3 + int(HeroRules.passives(owner.hero, owner.pack)["carryBonus"]) + Pets.bags(owner.settlement)
 
 
 ## The hero as drawn on the map: plain clothes under whatever is worn

@@ -73,7 +73,7 @@ func _open() -> void:
 	# wider as the face takes: the words keep their width, so no line takes a
 	# row more for it.
 	var drawn := Faces.of(_speaker()) != null
-	var slot := PORTRAIT + APART if npc.has("sprite") else 0
+	var slot := PORTRAIT + APART if npc.has("sprite") or npc.has("head") else 0
 	var beside := FACE + APART if drawn else slot
 	var wider := Vector2(beside - slot, 0)
 
@@ -104,6 +104,8 @@ func _open() -> void:
 		frame.add_child(_face())
 	elif npc.has("sprite"):
 		row.add_child(_portrait(npc["sprite"]))
+	elif npc.has("head"):
+		row.add_child(_head(npc["head"]))
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 10)
@@ -203,6 +205,22 @@ func _portrait(sprite: String) -> Control:
 	# middle is the sprite's position.
 	figure.position = Vector2.ONE * floorf((inner - crop.size.x * zoom) / 2.0) - crop.position * zoom
 	stage.add_child(figure)
+	return slot
+
+
+## An animal's head in the same slot, a whole number of times life size.
+func _head(picture: Texture2D) -> Control:
+	var slot := PanelContainer.new()
+	slot.custom_minimum_size = Vector2(PORTRAIT, PORTRAIT)
+	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slot.add_theme_stylebox_override("panel", UiStyle.slot())
+	var head := TextureRect.new()
+	head.texture = picture
+	head.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	head.custom_minimum_size = picture.get_size() * floorf((PORTRAIT - UiStyle.slot().get_minimum_size().x) / maxf(picture.get_width(), picture.get_height()))
+	head.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	head.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slot.add_child(head)
 	return slot
 
 

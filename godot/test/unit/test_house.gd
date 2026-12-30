@@ -222,7 +222,7 @@ func test_odo_sells_each_step_in_order_a_bigger_house_first() -> void:
 	assert_eq(state.household.refusal("bed"), "Done: there's nothing more to add there.")
 	assert_eq(state.household.buy_improvement("bed"), "")
 	assert_eq(state.household.unseen(), ["bed"], "shown once, as the hero walks in")
-	state.household.seen_all()
+	state.household.have_seen(["bed"])
 	assert_eq(state.household.unseen(), [])
 	state.pack.gold = 10
 	assert_eq(state.household.buy_improvement("study"), "", "gold first")

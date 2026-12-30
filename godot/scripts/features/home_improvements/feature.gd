@@ -41,7 +41,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 ## cells), the canopy, the nook's cauldron, the weapons on the rack, what is
 ## still to show, and the bonuses (Household.home_buff).
 func field_improved(report: HarnessReport) -> String:
-	if report.world.map == null or report.world.map.id != RoomArt.HOME:
+	if report.world.map == null or not RoomArt.at_home(report.world.map.id):
 		return ""
 	var household := GameState.household
 	var steps: Array[String] = []

@@ -9,6 +9,8 @@ class_name Pets
 const AGES := 5
 ## How one fights whose row doesn't say (`fights`).
 const FIGHTS := {"kind": "guards", "health": 0.8, "blow": 0.75, "every": 2.0, "draws": 1}
+## `saddlebags`: how much more the hero carries.
+const BAGS := 15
 
 
 static func data() -> Dictionary:
@@ -45,6 +47,8 @@ static func price(town: SettlementState, id: String) -> int:
 
 ## The most letters a name has, theirs as the hero's.
 const NAME_MOST := 16
+## The share more XP a foe is worth beside a wise one (the owl's `wisdom`).
+const WISDOM := 0.1
 
 
 ## `called` as a name is kept: no longer than the hero's own may be, "" when
@@ -114,6 +118,11 @@ static func knows(town: SettlementState, trick: String) -> bool:
 	return with != "" and tricks(with, age(town, with)).any(func(one: Dictionary) -> bool: return one["id"] == trick)
 
 
+## What the hero's animal carries for them (`saddlebags`).
+static func bags(town: SettlementState) -> int:
+	return BAGS if knows(town, "saddlebags") else 0
+
+
 ## The XP the hero earned, learnt from: whole by the one beside them, a share
 ## by the others. Those who grew into their next age, by kind.
 static func earn(town: SettlementState, xp: int) -> Array[String]:
@@ -129,3 +138,9 @@ static func earn(town: SettlementState, xp: int) -> Array[String]:
 ## The sheet of `id` at `of_age` in `coat`, as Figures draws it.
 static func sheet(id: String, of_age: int, coat: String) -> Dictionary:
 	return {"sheet": "pets/%s_%d_%s" % [id, of_age, coat], "family": "ours"}
+
+
+## Whether the one beside the hero flies them off from the map while they stand on
+## `map_id`: only out under the sky.
+static func carries(town: SettlementState, map_id: String) -> bool:
+	return knows(town, "carry") and (map_id == "town" or ReachPlane.holds(map_id))

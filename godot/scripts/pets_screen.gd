@@ -78,6 +78,8 @@ func _info() -> String:
 	if tab == BESIDE:
 		if _own().is_empty():
 			return Text.t("Nobody walks with you yet. Whoever you adopt does, and those who stay wait here with me.")
+		if PetHome.open(town):
+			return Text.t("One at a time. Two of them argue. The others live at your castle now, by a bigger fire than mine. They still learn half as fast.")
 		return Text.t("One at a time. Two of them argue. The others wait here, eat, and learn half as fast.")
 	if Pets.on_sale(town).is_empty():
 		return Text.t("You have one of each. I've stopped counting the hairs on your cloak.")
@@ -153,6 +155,7 @@ func _named() -> Array[Dictionary]:
 func _beside() -> Array[Dictionary]:
 	var town := GameState.settlement
 	var with := Pets.beside(town)
+	var housed := PetHome.open(town)
 	var out: Array[Dictionary] = []
 	for id: String in _own():
 		var mine := Pets.kept(town, id)
@@ -164,8 +167,8 @@ func _beside() -> Array[Dictionary]:
 		})
 	if not out.is_empty():
 		out.append({
-			"label": Text.t("Nobody"), "note": Text.t("They all wait here"), "done": with == "", "enabled": with != "", "why": Text.t("Nobody is with you."),
-			"words": Text.t("They'll be here. They won't be sulking. That's what I'll tell you."), "verb": Text.t("go alone"), "action": _take.bind(""),
+			"label": Text.t("Nobody"), "note": Text.t("They all stay at the castle") if housed else Text.t("They all wait here"), "done": with == "", "enabled": with != "", "why": Text.t("Nobody is with you."),
+			"words": Text.t("They'll be up there on the good rug. They won't miss you. That's what I'd say if you asked.") if housed else Text.t("They'll be here. They won't be sulking. That's what I'll tell you."), "verb": Text.t("go alone"), "action": _take.bind(""),
 		})
 	return out
 

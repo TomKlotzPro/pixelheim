@@ -60,13 +60,14 @@ var _share := 1.0
 var _off_to := NOWHERE
 
 
-## One more called by `skill`, come up beside `hero`.
+## One more called by `skill`, come up beside `hero`: `who` of summons.json, or
+## the `row` it brings itself (the fox's tails).
 static func come(by: Dictionary, hero: Player) -> Summoned:
 	var one := Summoned.new()
 	one.world = hero.world
 	one.skill = by
 	one.key = String(by.get("key", ""))
-	one.row = Catalog.one(Text.doc("summons")["kinds"], by["summon"]["who"])
+	one.row = by["summon"]["row"] if by["summon"].has("row") else Catalog.one(Text.doc("summons")["kinds"], by["summon"]["who"])
 	one.lasts = Skills.summon_seconds(GameState.hero, GameState.pack, by)
 	one.until = GameClock.played() + one.lasts
 	while hero.lasting.called.any(func(other: Summoned) -> bool: return other.way == one.way):
@@ -180,7 +181,7 @@ func _way_off() -> Vector2:
 func _physics_process(delta: float) -> void:
 	if _leaves:
 		if _off_to != NOWHERE:
-			_walk_to(_off_to, HURRY, delta)
+			walk_to(_off_to, HURRY, delta)
 		return
 	if GameClock.played() >= until:
 		leave()
@@ -192,7 +193,7 @@ func _physics_process(delta: float) -> void:
 
 # --- Walking ------------------------------------------------------------------
 
-func _walk_to(to: Vector2, speed: float, delta: float) -> void:
+func walk_to(to: Vector2, speed: float, delta: float) -> void:
 	super(to, speed * float(row["pace"]), delta)
 
 

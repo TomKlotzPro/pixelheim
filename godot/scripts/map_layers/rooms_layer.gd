@@ -14,8 +14,8 @@ const BREW := Color(0.62, 1.0, 0.55)
 ## What burns by day too, its fire seen whatever the light: a hearth or a
 ## forge warms the whole room, a still's or a pot's fire the floor before it,
 ## this far.
-const HEARTHS := ["hearth", "hearth_home", "forge_hearth", "coal_bed"]
-const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE}
+const HEARTHS := ["hearth", "hearth_home", "hearth_great", "forge_hearth", "coal_bed"]
+const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
 const POT_REACH := 40.0
 ## What of them burns, to be let down for the night (SleepScene).
 const FIRES := &"fires"
@@ -54,8 +54,8 @@ static func _plan_room(view: MapView) -> void:
 		return
 	# The hero's house as its improvements have it (PIX-628): a fixture not
 	# yet bought is open floor.
-	var steps: Dictionary = GameState.household.improvements() if view.data.id == RoomArt.HOME else {}
-	if view.data.id == RoomArt.HOME:
+	var steps: Dictionary = GameState.household.improvements() if RoomArt.at_home(view.data.id) else {}
+	if RoomArt.at_home(view.data.id):
 		RoomArt.unbuilt(view.data.grid, steps)
 	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps, Letters.shut_on(view.data.id, GameState.progression))
 	for cell: Vector2i in view.room["blocked"]:

@@ -203,15 +203,19 @@ func buy_improvement(id: String) -> String:
 
 
 ## The improvements bought since the hero was last home, shown once as they
-## walk in (Departure.enter_house), then forgotten (`seen_all`).
+## walk into the room each is laid in (Departure._show_new_corners), then
+## forgotten (`have_seen`).
 func unseen() -> Array:
 	return owner.settlement.house.get("unseen", [])
 
 
-func seen_all() -> void:
-	if owner.settlement.house.has("unseen"):
+func have_seen(ids: Array) -> void:
+	var left := unseen().filter(func(id: String) -> bool: return id not in ids)
+	if left.is_empty():
 		owner.settlement.house.erase("unseen")
-		owner.mark_dirty()
+	else:
+		owner.settlement.house["unseen"] = left
+	owner.mark_dirty()
 
 
 ## What the improvements add to `kind` (PIX-179, PIX-628): each its step's
@@ -251,7 +255,7 @@ const FIXTURES: Array[String] = ["bed", "barrel", "shelf", "hearth", "counter", 
 ## What E does to a home tile (handleHouseInteract): returns {text, panel}.
 ## Every fixture answers.
 func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
-	if owner.world.map_id != "town_house":
+	if not RoomArt.at_home(owner.world.map_id):
 		return {}
 	match tile:
 		"bed":

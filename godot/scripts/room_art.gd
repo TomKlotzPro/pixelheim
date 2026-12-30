@@ -7,14 +7,17 @@ class_name RoomArt
 ## what it blocks; RoomsLayer draws it.
 
 ## Every room behind a door: the town's, Liane's over the ice cave and Captain
-## Hale's over the cellars (PIX-256), Morvax's at the top of the mountain road.
-const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "town_house", "observatory", "keep", "morvax_forge"]
+## Hale's over the cellars (PIX-256), Morvax's at the top of the mountain road, the
+## animals' off the castle's hall (PetHome).
+const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "town_house", "observatory", "keep", "morvax_forge", "pet_room"]
 ## Those with a floor of flags, for the feet on it (World.step_at).
 const STONE_ROOMS := ["town_smith", "keep", "morvax_forge"]
 ## Rooms with no window to the day: Morvax's forge is cut into the rock.
 const WINDOWLESS := ["morvax_forge"]
 ## The hero's house: its improvements are laid in it.
 const HOME := "town_house"
+## The castle's rooms off its hall, as much home as the hall is (`at_home`).
+const WINGS: Array[String] = ["castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury"]
 ## Fixtures an improvement brings (PIX-628): the manor's cauldron is the herb
 ## rack's last step, its cell open floor until then.
 const HOME_FIXTURES := {"cauldron": ["herbs", 3]}
@@ -29,7 +32,13 @@ static var _layouts := {}
 
 
 static func is_room(map_id: String) -> bool:
-	return map_id in ROOMS
+	return map_id in ROOMS or map_id in WINGS
+
+
+## Whether `map_id` is under the hero's own roof: E on its furniture, its
+## workbench and its improvements are the house's in every room of it.
+static func at_home(map_id: String) -> bool:
+	return map_id == HOME or map_id in WINGS
 
 
 ## interiors.json, a room by its key (a map's id and its variant, the house's
@@ -44,12 +53,12 @@ static func layouts() -> Dictionary:
 
 
 ## Where a room's furniture may not stand: the keepers and the cells about
-## them, the way in from each door and the spawn, a stairwell and the floor
+## them, the way in from each door, in the front wall or a side one, and the spawn, a stairwell and the floor
 ## round it.
 static func reserved(data: MapData) -> Dictionary:
 	var out := {data.spawn: true}
 	for cell: Vector2i in data.portals:
-		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.UP * 2]:
+		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.UP * 2, Vector2i.LEFT, Vector2i.RIGHT]:
 			out[cell + step] = true
 	for npc: Dictionary in Npcs.townsfolk():
 		if npc.get("mapId", "") == data.id:

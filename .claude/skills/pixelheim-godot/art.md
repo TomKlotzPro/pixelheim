@@ -95,7 +95,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 ## A room
 
-1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`, who lives there in `furniture_lived.py`, the castle in `furniture_royal.py`.
+1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`, who lives there in `furniture_lived.py`, the castle in `furniture_royal.py`, the animals' in `furniture_pets.py`. A door through a side wall is a row in `SIDE`; a yard's `door` far off the plan says there is none in front.
 2. Lay it out in `assets/data/interiors.json`, by map id: `shell`, then `pieces` as `[name, x, y, dx, dy]`. Names are looked up in the furniture, rooms and things.
 3. Name the map in `RoomArt.ROOMS`, and in `STONE_ROOMS` for a floor of flags or `WINDOWLESS` when no day comes in.
 4. `test_interiors` holds the sizes, the places, the windows, and every way open.
