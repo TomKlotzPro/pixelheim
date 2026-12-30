@@ -889,6 +889,304 @@
       "lines": ["Careful of that one. And of that one. The one behind you is all right. No, the other one."]
     },
     {
+      "id": "perrine",
+      "mapId": "town",
+      "x": 90,
+      "y": 30,
+      "sprite": "perrine",
+      "name": "Perrine the Baker",
+      "shop": "night_oven",
+      "about": "The bakery's (Town). Odette of market day is her sister. Asleep on her feet since three in the morning, and what she says asleep is sums, one short: the coin that runs through the quarter's six (`said:stage_leans`, then `stage_wedge`, `stage_under`, `coin_found`), after which they come out right. She keeps her counter all night (a counter has no evening), and Prudence reads her the accounts there.",
+      "once": [
+        {
+          "id": "first_perrine",
+          "when": [],
+          "line": "(One eye opens.) Up since three. Odette has the mornings, I've the nights. We're sisters. We've met twice."
+        },
+        {
+          "id": "crowned_perrine",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "Two loaves, one crown, carry the... (She curtsies. She doesn't wake.)"
+        }
+      ],
+      "wander": false,
+      "minTownTier": 3,
+      "lines": ["Seven and six, thirteen, carry the one... one short. (She's asleep on her feet. Her hands go on wrapping.)"],
+      "linesWhen": [{"when": {"kind": "seen", "sceneId": "said:coin_found"}, "lines": ["Seven and six, thirteen. (She smiles, and doesn't wake.) All there."]}],
+      "skyLines": {"night": "Shh. Prudence is reading me the day's accounts. I've never heard the end of one. They're lovely."},
+      "deedLines": {
+        "festival": "Eleven pies, nine plates back... somebody ate two plates. (She's asleep. She's right, too.)",
+        "house": "A house of your own? Put the bed by the oven. (She yawns.) And put me in it.",
+        "hunt": "{beast}, minus {beast}, leaves... (She nods in her sleep.) Nothing. Good."
+      }
+    },
+    {
+      "id": "auberon",
+      "mapId": "town",
+      "x": 105,
+      "y": 19,
+      "sprite": "auberon",
+      "name": "Master Auberon",
+      "about": "The playhouse's (Town). Rehearses a play about the courier in which only the bag is right. He told Gudrun her stage leaned; they haven't spoken since.",
+      "once": [
+        {
+          "id": "first_auberon",
+          "when": [],
+          "line": "Don't move! (He holds his bag up beside yours.) Same strap, same stain. The rest of you we'll put right in rehearsal."
+        },
+        {
+          "id": "crowned_auberon",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "Crowned? In act FIVE? But you die in act four! ...Leave it with me. We'll say you got better."
+        },
+        {"id": "stage_leans", "when": [], "line": "The stage leans. When I weep, I roll. Do tell the carpenter. We don't speak."}
+      ],
+      "evening": {
+        "mapId": "town_inn",
+        "x": 14,
+        "y": 7,
+        "face": "left",
+        "needs": "the_inn",
+        "lines": ["Sela gives me a bowl of soup for every scene I leave out. This is my third bowl."]
+      },
+      "wander": true,
+      "gathers": false,
+      "minTownTier": 3,
+      "lines": [
+        "Act one! You ride in on a white horse, singing. ...No horse? No singing? The bag's right. I measured the bag.",
+        "In act two you beat five hundred goblins with a flute. It's a true story. I've only changed what happens."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "lines": [
+            "Gudrun came to the rehearsal! She laughed in all the wrong places. I've moved the places.",
+            "In act two you beat five hundred goblins with a flute. It's a true story. I've only changed what happens."
+          ]
+        },
+        {
+          "when": {"kind": "chosen"},
+          "lines": [
+            "In act three you slay the dragon. He's read it. He'd like to know if he may die twice.",
+            "Act one! You ride in on a white horse, singing. ...No horse? No singing? The bag's right. I measured the bag."
+          ]
+        }
+      ],
+      "skyLines": {"rain": "The cloud on the cart is mine. That one isn't. I've asked it to wait for act two."},
+      "deedLines": {
+        "hunt": "You felled {beast}? How many legs? I've built it with two. One of them's me.",
+        "house": "A house? In the play you live in a cave. It's painted already. It's a lovely cave.",
+        "freed": "A whole camp, freed! I've four actors. I'll need one of them to be the camp."
+      }
+    },
+    {
+      "id": "gudrun",
+      "mapId": "town",
+      "x": 91,
+      "y": 19,
+      "sprite": "gudrun",
+      "name": "Gudrun the Carpenter",
+      "about": "The guildhall's (Town). Built half the village and hangs her plumb line beside everything, the hero first. The wedge she put under the playhouse's stage is the coin Prudence is short of.",
+      "once": [
+        {"id": "first_gudrun", "when": [], "line": "Stand still. (She hangs her string beside you.) You lean to the left. It's the bag."},
+        {
+          "id": "crowned_gudrun",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "Hold still, Majesty. (She hangs her string beside you.) The crown's level. It's you that isn't."
+        },
+        {
+          "id": "stage_wedge",
+          "when": [{"kind": "seen", "sceneId": "said:stage_leans"}],
+          "line": "It leans, does he say? I put a wedge under it myself, the first day. Something flat, off the floor. We don't speak."
+        }
+      ],
+      "evening": {
+        "mapId": "town",
+        "x": 101,
+        "y": 23,
+        "face": "up",
+        "lines": ["(She's holding her string up to the playhouse.) Straight as a die. ...You can hear him from here. I only came for the wall."]
+      },
+      "wander": true,
+      "gathers": false,
+      "minTownTier": 3,
+      "lines": [
+        "I built half this village. (She holds up her string.) The other half leans. Don't touch that wall.",
+        "Measure twice, cut once. Then go and see who's moved the wall."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "lines": [
+            "Front row, I was. He weeps very well, now he doesn't roll. ...I kept an eye on the left foot.",
+            "I built half this village. (She holds up her string.) The other half leans. Don't touch that wall."
+          ]
+        }
+      ],
+      "skyLines": {"rain": "Good, rain. It shows you where a roof's wrong. (She's looking at yours.) Ah."},
+      "deedLines": {
+        "project": "I've seen {project}. I went back at night to look again, so nobody'd see me being pleased.",
+        "house": "That house? It's leaned towards the road for years. It's been waiting for somebody.",
+        "house:improved": "{improvement}? Who put it up? No, don't tell me. (The string's out already.)"
+      }
+    },
+    {
+      "id": "tilly",
+      "mapId": "town",
+      "x": 92,
+      "y": 23,
+      "face": "right",
+      "sprite": "tilly",
+      "name": "Tilly the Lamplighter",
+      "hours": [17, 23.5],
+      "about": "A child's size and a very long pole, Old Tomas's: the new bank's lamps from the Town on, from dusk (`hours`), and the one Aske keeps for later. She fits under the stage, and finds the coin.",
+      "once": [
+        {"id": "first_tilly", "when": [], "line": "Mind your head! ...Sorry. They gave me the pole first. The legs are coming."},
+        {
+          "id": "crowned_tilly",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "Stand under the lamp? ...Oh! It does the whole wall! Move your head! Now the other way!"
+        },
+        {
+          "id": "stage_under",
+          "when": [{"kind": "seen", "sceneId": "said:stage_wedge"}],
+          "line": "I fit under the stage! There's a coin under the left foot, all flat. I didn't touch it. It's working."
+        }
+      ],
+      "wander": false,
+      "minTownTier": 3,
+      "lines": ["If I'm quick, the last lamp's lit before the first one's got lonely.", "The pole was Old Tomas's. He says it used to be shorter."],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "lines": [
+            "I did the moon in the play! It's a lamp. You only have to stand very still and not wave.",
+            "If I'm quick, the last lamp's lit before the first one's got lonely."
+          ]
+        },
+        {
+          "when": {"kind": "settler", "settlerId": "frost_aske"},
+          "lines": [
+            "Aske always leaves one lamp for later. I light it on my way home. He thinks it's the wind.",
+            "If I'm quick, the last lamp's lit before the first one's got lonely."
+          ]
+        }
+      ],
+      "skyLines": {"rain": "Two of them went out behind me. They waited till I'd turned round."},
+      "deedLines": {
+        "lamp": "You lit one on the post road? With no pole? Did you JUMP?",
+        "lantern": "Every lamp in the Reach, in one night? (She looks at her pole.) I need to sit down.",
+        "hunt": "Did {beast} come out of the dark? I'm not scared of the dark. It always leaves when I get there."
+      }
+    },
+    {
+      "id": "osmund",
+      "mapId": "town",
+      "x": 105,
+      "y": 10,
+      "sprite": "osmund",
+      "name": "Osmund the Bath-keeper",
+      "about": "The bathhouse's (City). Eyes shut, out of manners, and he has heard all that anybody ever sang: it is he who says why Auberon and Gudrun don't speak, and that they sing the same song, a day apart.",
+      "once": [
+        {"id": "first_osmund", "when": [], "line": "Don't tell me. (He listens.) The courier. You hum when you walk. It's always the same four notes."},
+        {
+          "id": "crowned_osmund",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "A crown? Steam's no good for it. Hang it on the hook with the others. ...There aren't any others. Any hook."
+        },
+        {
+          "id": "bath_quarrel",
+          "when": [{"kind": "seen", "sceneId": "said:stage_leans"}],
+          "line": "Auberon said her stage leaned. Gudrun said his play did. That was the first night. They've not spoken since."
+        },
+        {
+          "id": "bath_duet",
+          "when": [{"kind": "seen", "sceneId": "said:bath_quarrel"}],
+          "until": {"kind": "seen", "sceneId": "said:coin_found"},
+          "line": "She sings here on Tuesdays. He sings here on Wednesdays. It's the same song. It's a duet, as it happens."
+        }
+      ],
+      "evening": {
+        "mapId": "town",
+        "x": 71,
+        "y": 25,
+        "face": "left",
+        "lines": ["I come and listen to the river of an evening. It's the only water in town with nobody singing in it."]
+      },
+      "wander": true,
+      "gathers": false,
+      "minTownTier": 4,
+      "lines": [
+        "Everybody sings in the bath. I've heard it all, and I've seen nothing. I keep my eyes shut. It's only manners.",
+        "The hot one's on the left. The other hot one's on the right. Somebody asked for a cold one, once."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "lines": [
+            "They came on the same day. Thursday. Both halves of the song. (He's drying his eyes on your towel.)",
+            "Everybody sings in the bath. I've heard it all, and I've seen nothing. I keep my eyes shut. It's only manners."
+          ]
+        }
+      ],
+      "skyLines": {"rain": "(He turns his face up to it.) Cold, and no soap. But they've understood the idea."},
+      "deedLines": {
+        "fall:marsh": "That's marsh. (He holds out a towel, his eyes shut.) That's a lot of marsh. All of it, please.",
+        "hunt": "You felled {beast}? Then wash behind the ears. That's where it always stays.",
+        "freed": "They came straight here from that camp, all of them singing. It took four baths to get down to the tune."
+      }
+    },
+    {
+      "id": "prudence",
+      "mapId": "town",
+      "x": 91,
+      "y": 10,
+      "sprite": "prudence",
+      "name": "Prudence the Clerk",
+      "about": "The counting house's (City). Counts the crown's money for Mirelle, one coin short since the first day, and finds it (`coin_found`): it is under the playhouse's stage. Reads the day's accounts to Perrine in the evening.",
+      "once": [
+        {"id": "first_prudence", "when": [], "line": "Courier. (She writes.) In: one. Out: not yet. Thank you. It's restful when it balances."},
+        {
+          "id": "crowned_prudence",
+          "when": [{"kind": "seen", "sceneId": "crowned"}],
+          "line": "I was one coin short before you were crowned, Majesty. I've written it down, so nobody thinks it was you."
+        },
+        {
+          "id": "coin_found",
+          "when": [{"kind": "seen", "sceneId": "said:stage_under"}],
+          "line": "Under the STAGE? (She writes.) \"One coin, holding up a theatre.\" There. (She breathes out.) To the last coin."
+        }
+      ],
+      "evening": {
+        "mapId": "town",
+        "x": 92,
+        "y": 30,
+        "face": "left",
+        "lines": ["I read her the day's accounts. She answers in her sleep. Last week she found a mistake."]
+      },
+      "wander": true,
+      "gathers": false,
+      "minTownTier": 4,
+      "lines": [
+        "One coin short. Since the first day. (She looks at the one in your hand.) Not that one.",
+        "Mirelle says it's only a coin. It isn't only a coin. It's THE coin."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "lines": [
+            "It balances. I open the book just to look at it. I told Perrine. She said, \"Carry one.\"",
+            "They've asked whether I want the coin back. (She thinks.) No. It's found its work."
+          ]
+        }
+      ],
+      "deedLines": {
+        "project": "{project}, paid in full. (She closes her eyes.) In FULL.",
+        "court:tax:none": "No tax. (She looks at her pen.) ...I'd ruled all the columns.",
+        "court:tax:cheese": "The treasury's cheese now. I weigh it at night, and I weigh it in the morning. It's never the same cheese."
+      }
+    },
+    {
       "id": "saltmere_brin",
       "mapId": "saltmere",
       "x": 33,

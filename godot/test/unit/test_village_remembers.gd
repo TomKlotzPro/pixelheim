@@ -177,7 +177,9 @@ func test_the_valley_speaks_of_what_the_hero_did_after_the_ending_and_once() -> 
 	var ids := {}
 	var spoke := 0
 	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():
-		assert_true(Npcs.once_line(npc, before.progression.story_seen, _met(before)).is_empty(), "%s: nothing before" % npc["id"])
+		# But for the first word of somebody new, and what the others make of it.
+		var early := Npcs.once_line(npc, before.progression.story_seen, _met(before))
+		assert_true(early.is_empty() or early["when"].all(func(when: Dictionary) -> bool: return String(when.get("sceneId", "")).begins_with(Npcs.said_id(""))), "%s: nothing before" % npc["id"])
 		for entry: Dictionary in npc.get("once", []):
 			assert_false(ids.has(entry["id"]), "%s is one line's" % entry["id"])
 			ids[entry["id"]] = true
@@ -256,7 +258,7 @@ func test_a_few_villagers_are_out_after_dark_on_open_ground() -> void:
 		var state := _grown(age, true)
 		var out := _out(state, NIGHT)
 		if age == Town.MAX_TIER:
-			assert_between(out.size(), 4, 6)
+			assert_between(out.size(), 8, 10)
 		var town: Dictionary = TownYards._town(age)
 		var map: MapData = town["map"]
 		for cell: Vector2i in town["planned"]["blocks"]:
@@ -304,8 +306,9 @@ func test_they_walk_to_their_evening_from_the_square() -> void:
 		world.player_cell = Town.square() + Vector2i(0, 3)
 		var folk: Folk = autofree(Folk.new())
 		folk.world = world
-		for spot in Town.gathering_spots(world.map):
-			for to in Evenings.town_cells():
+		for npc: Dictionary in (Npcs.townsfolk() + Npcs.recruits()).filter(func(one: Dictionary) -> bool: return one.get("evening", {}).get("mapId", "") == "town" and int(one.get("minTownTier", 1)) <= age):
+			var to := Vector2i(int(npc["evening"]["x"]), int(npc["evening"]["y"]))
+			for spot: Vector2i in Town.gathering_spots(world.map) if npc.get("gathers", true) else [Vector2i(int(npc["x"]), int(npc["y"]))] as Array[Vector2i]:
 				var at := spot
 				for step in 60:
 					var next := folk.next_cell(at, to)

@@ -310,7 +310,8 @@ func keep_hours(arriving := false) -> void:
 				villager.place_at(evening)
 			continue
 		var free := spots.filter(func(spot: Vector2i) -> bool: return not taken.has(spot))
-		if gathering and villager.gather_at == villager.NOWHERE and not free.is_empty():
+		# (Not those from over the river, `gathers`: the square is full without them.)
+		if gathering and villager.data.get("gathers", true) and villager.gather_at == villager.NOWHERE and not free.is_empty():
 			var spot: Vector2i = free[0]
 			taken[spot] = true
 			villager.gather_at = spot
