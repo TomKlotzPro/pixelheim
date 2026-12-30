@@ -56,7 +56,8 @@ static func lies(id: String, half := 0.0) -> Dictionary:
 	return {"at": at, "on": piece["foot"].y + 0.5 if piece["way"] == "stands" else at.y}
 
 
-## The first open floor under `at`: where one gets down to from its place.
+## The first open floor from `at` down: where one gets down to from its place,
+## before what it lay on.
 static func floor_under(map: MapData, at: Vector2) -> Vector2:
 	var cell := Packs.cell_of(at)
 	if map.is_walkable(cell):

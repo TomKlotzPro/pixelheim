@@ -27,8 +27,10 @@ var pet: Pet
 var _place := {}
 var _down := Vector2.ZERO
 var _in := false
-## How far into a leap, 0..1, from where to where; -1 for none.
+## How far into a leap, 0..1, from where to where; -1 for none. And whether it
+## is into its place: on a rug that is the very floor it gets up onto.
 var _leap := -1.0
+var _into := false
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
 ## How far over its own line it is drawn, in its place.
@@ -56,7 +58,7 @@ static func _lead(one: Pet) -> Lodger:
 	var lodger := Lodger.new()
 	lodger.pet = one
 	lodger._place = PetHome.lies(one.id, one.half)
-	lodger._down = PetHome.floor_under(one.world.map, lodger._place["at"])
+	lodger._down = PetHome.floor_under(one.world.map, Vector2(lodger._place["at"].x, lodger._place["on"]))
 	lodger._goal = lodger._down
 	one.set_physics_process(false)
 	one.add_to_group("decor")
@@ -123,7 +125,7 @@ func _go_about(delta: float) -> void:
 	if pet.position.distance_to(_goal) > 2.0:
 		pet._walk_to(_goal, HOMEWARD if _homeward else STROLL, delta)
 	elif home:
-		_leap_to(_place["at"])
+		_leap_to(_place["at"], true)
 	elif pet.gait.rest(delta) or not pet.gait.walking:
 		_stops -= delta
 		pet.play("idle" if _stops > STOPS.x else "sit")
@@ -148,9 +150,10 @@ func _others() -> Array:
 	return get_tree().get_nodes_in_group(GROUP).filter(func(other: Lodger) -> bool: return other != self)
 
 
-func _leap_to(to: Vector2) -> void:
+func _leap_to(to: Vector2, into := false) -> void:
 	_from = pet.position + Vector2(0, _up)
 	_to = to
+	_into = into
 	_leap = 0.0
 	if absf(_to.x - _from.x) > 1.0:
 		pet.facing = "right" if _to.x > _from.x else "left"
@@ -165,7 +168,7 @@ func _fly(delta: float) -> void:
 	if _leap < 1.0:
 		return
 	_leap = -1.0
-	_in = _to == _place["at"]
+	_in = _into
 	_homeward = false
 	_stops = randf_range(STOPS.x, STOPS.y)
 	_stand_at(_to, _place["on"] if _in else _to.y)

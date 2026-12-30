@@ -51,7 +51,7 @@ func test_every_kind_has_its_own_place() -> void:
 	for id: String in places:
 		var place := PetHome.lies(id)
 		assert_true(Rect2(32, 0, map.size.x * 16 - 64, map.size.y * 16 - 32).has_point(place["at"]), "%s within the walls" % id)
-		assert_true(map.is_walkable(Packs.cell_of(PetHome.floor_under(map, place["at"]))), "%s can get down from it" % id)
+		assert_true(map.is_walkable(Packs.cell_of(PetHome.floor_under(map, Vector2(place["at"].x, place["on"])))), "%s can get down from it" % id)
 		assert_true(spots.all(func(other: Vector2) -> bool: return other.distance_to(place["at"]) > 40.0), "%s has it to itself" % id)
 		spots.append(place["at"])
 	for row: Dictionary in Pets.data()["kinds"]:
@@ -59,6 +59,35 @@ func test_every_kind_has_its_own_place() -> void:
 	var before := PetHome.lies("fox", 35.0)
 	assert_gt(before["at"].y, PetHome.lies("fox")["at"].y, "a fox too big for the cask lies before it")
 	assert_eq([PetHome.floor_under(map, before["at"]), before["on"]], [before["at"], before["at"].y], "on open floor, on its own line")
+
+
+## An hour of the day `id` is at `act`.
+func _when(id: String, act: String) -> void:
+	GameState.world.steps = range(0, DayNight.DAY_CYCLE_STEPS, 10).filter(func(steps: int) -> bool: return PetHome.doing(id, steps) == act)[0]
+
+
+## Out of every place there is, by the hour or asked along: on a rug the floor
+## it gets up onto is where it lay, and it lay down again for ever.
+func test_each_gets_up_from_its_place() -> void:
+	var one := _beside("dog")
+	_world.map = _room()
+	for id: String in RoomArt.layouts()[PetHome.ROOM]["places"]:
+		one.id = id
+		for asked: bool in [false, true]:
+			_when(id, PetHome.SLEEPS)
+			var lodger := Lodger._lead(one)
+			lodger._settle()
+			assert_eq(lodger.doing(), PetHome.SLEEPS, id)
+			if asked:
+				lodger._leaves = true
+			else:
+				_when(id, PetHome.ABOUT)
+			for tick in 60:
+				if not lodger.is_queued_for_deletion():
+					lodger._physics_process(TICK)
+			assert_true(lodger.is_queued_for_deletion() if asked else lodger.doing() == PetHome.ABOUT, "%s is up%s" % [id, ", asked along" if asked else ""])
+			assert_gte(one.position.y, float(PetHome.lies(id, one.half)["on"]), "%s, before what it lay on" % id)
+			lodger.free()
 
 
 ## Whoever it is and however big, E finds it from right under it, turned to it,
@@ -76,7 +105,7 @@ func test_e_finds_each_of_them_where_it_lies() -> void:
 			GameState.settlement.pets = {}
 			_castle([row["id"]])
 			Pets.kept(GameState.settlement, row["id"])["xp"] = _xp_of(age)
-			GameState.world.steps = range(0, DayNight.DAY_CYCLE_STEPS, 10).filter(func(steps: int) -> bool: return PetHome.doing(row["id"], steps) == PetHome.SLEEPS)[0]
+			_when(row["id"], PetHome.SLEEPS)
 			Lodger.house(_world)
 			var one: Lodger = get_tree().get_first_node_in_group(Lodger.GROUP)
 			var under := Packs.cell_of(PetHome.floor_under(_world.map, PetHome.lies(row["id"], one.pet.half)["at"] + Vector2(0, 14)))
