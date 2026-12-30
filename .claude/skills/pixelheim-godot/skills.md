@@ -18,6 +18,7 @@ Tom's words behind it: a tree that fits the level, the class and the path; a fir
 
 - `kind`: damage, heal or self. A strike names its `reach`: `storm` is all round the hero, `wave` a broad arc, `charge` and `step` move them. `area` strikes all it reaches, `chain` leaps on.
 - `field` goes on striking each second, `follows` the hero or stays. `over` spreads a mending out, `ward` takes blows in the hero's place, `boon` lends a passive for a while. A skill whose boon still runs is not worth casting again.
+- `inflicts` names an ailment, its odds, how long; a `chill` that isn't cold says what holds the feet (`by`: `brier`, `weight`) and shows a snail in place of the flake.
 - `upgrade` is a `patch` over the skill it `requires`; `betters` names the passive it deepens. A `passive` is a key of `HeroRules.NO_PASSIVES`: a new one is added there, read where it acts, and named in `Skills`.
 - Every number in a line is the data's. `blowPower` strengthens swings only.
 

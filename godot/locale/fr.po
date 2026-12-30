@@ -31486,7 +31486,7 @@ msgstr "Apprenez d'abord %s"
 
 #: scripts/skills_screen.gd
 msgid "Learned: %s, on key %d."
-msgstr "Compétence apprise : %s, touche %d."
+msgstr "Compétence apprise : %s, touche %d."
 
 #: scripts/skills_screen.gd
 msgid "Learned: %s."
