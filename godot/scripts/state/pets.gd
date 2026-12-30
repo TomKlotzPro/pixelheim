@@ -47,6 +47,8 @@ static func price(town: SettlementState, id: String) -> int:
 
 ## The most letters a name has, theirs as the hero's.
 const NAME_MOST := 16
+## The share more XP a foe is worth beside a wise one (the owl's `wisdom`).
+const WISDOM := 0.1
 
 
 ## `called` as a name is kept: no longer than the hero's own may be, "" when

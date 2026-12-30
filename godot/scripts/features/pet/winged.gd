@@ -44,9 +44,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _walk_to(to: Vector2, speed: float, delta: float) -> void:
-	if not _aloft:
+	if _aloft:
+		_fly_to(to, speed, delta)
+	else:
 		super(to, speed, delta)
-		return
+
+
+## Straight there, over whatever is between.
+func _fly_to(to: Vector2, speed: float, delta: float) -> void:
 	var was := global_position
 	global_position = was.move_toward(to, speed * delta)
 	facing = Gait.steer(facing, global_position - was)

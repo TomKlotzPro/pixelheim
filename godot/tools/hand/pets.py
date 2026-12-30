@@ -2,8 +2,8 @@
 `assets/world/pets/<kind>_<age>_<coat>.png`, and writes every one's measures in pets.json.
 
 A kind is a module `pet_<kind>.py`: CELLS, the side of its cell at each age (32, 48, 72 or 96); COATS, the names of its coats
-(the ids of pets.json's `coats`); STRIDES, the ground a frame of its walk covers at each age, in pixels; MORE, if it does more than ACTS (`fly`); and
-draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
+(the ids of pets.json's `coats`); STRIDES, the ground a frame of its walk covers at each age, in pixels; MORE, if it does more than ACTS (`fly`); FPS, those of
+its acts that go at another pace; and draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
 import glob
 import importlib
 import os
@@ -24,7 +24,7 @@ def draw(names=()):
     for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pet_*.py'))):
         kind = os.path.basename(path)[4:-3]
         of = importlib.import_module('pet_' + kind)
-        acts = ACTS + getattr(of, 'MORE', ())
+        acts = [(act, frames, getattr(of, 'FPS', {}).get(act, fps), loop) for act, frames, fps, loop in ACTS + getattr(of, 'MORE', ())]
         for age in range(AGES):
             n = of.CELLS[age]
             for coat in of.COATS:

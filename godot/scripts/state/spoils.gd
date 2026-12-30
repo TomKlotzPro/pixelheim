@@ -97,7 +97,8 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	var rested_xp := float(Town.rested_terms("xp")) if rested > 0 else 0.0
 	if rested > 0:
 		owner.settlement.house["rested"] = rested - 1
-	var xp := roundi(Bestiary.xp_for(fighter, owner.hero.level) * (1.0 + owner.holdings.commission_buff("xp") + owner.household.home_buff("xp") + rested_xp))
+	var wise := Pets.WISDOM if Pets.knows(owner.settlement, "wisdom") else 0.0
+	var xp := roundi(Bestiary.xp_for(fighter, owner.hero.level) * (1.0 + owner.holdings.commission_buff("xp") + owner.household.home_buff("xp") + rested_xp + wise))
 	gains["xp"] = xp
 	gains["gold"] = gold
 	owner.pack.gold += gold
