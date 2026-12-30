@@ -23,6 +23,9 @@ func nothing() -> String:
 func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for instance in GameState.pack.gear:
+		# Nothing was rolled on one of a kind.
+		if Catalog.is_unique(instance["itemId"]):
+			continue
 		var uid: String = instance["uid"]
 		var cost := Economy.reforge_cost(instance)
 		out.append({

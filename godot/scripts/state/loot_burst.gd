@@ -42,6 +42,8 @@ const BEAM_S := 1.3
 const KEPT_AFTER_S := 2.2
 const KEPT_UP_S := 0.8
 const KEPT_HANGS_S := 1.5
+## One of a kind hangs longer: its name and what it does are read under it.
+const UNIQUE_HANGS_S := 3.0
 
 
 ## How many coins a foe's `gold` springs out as: a few for a poor one, more

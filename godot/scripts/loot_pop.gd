@@ -147,19 +147,25 @@ func burst(gains: Dictionary, at: Vector2, feet: Vector2, grand := false) -> voi
 	set_process(not _bits.is_empty())
 
 
-## What a great foe sat on (a relic), once its coins are in: it comes up out
-## of the ground at `feet`, hangs there in its own light, then goes to the
-## hero, its name over them.
-func keepsake(item_id: String, feet: Vector2) -> void:
-	var born := _clock + LootBurst.KEPT_AFTER_S
+## What a great foe sat on (a relic, a piece of its own), `after` its coins
+## are in, or a unique out of its chest: it comes up out of the ground at
+## `feet`, hangs there in its own light, then goes to the hero, its name over
+## them; a unique's name and what it does are read while it hangs. With motion
+## reduced it only comes and goes where it hangs.
+func keepsake(item_id: String, feet: Vector2, after := LootBurst.KEPT_AFTER_S) -> void:
+	var born := _clock + after
+	var unique := Catalog.is_unique(item_id)
 	var bit := _bit(KEEPSAKE, born, feet)
 	bit["from"] = feet
 	bit["rest"] = feet + HANG
 	bit["out"] = LootBurst.KEPT_UP_S
-	bit["leave"] = born + LootBurst.KEPT_UP_S + LootBurst.KEPT_HANGS_S
+	bit["leave"] = born + LootBurst.KEPT_UP_S + (LootBurst.UNIQUE_HANGS_S if unique else LootBurst.KEPT_HANGS_S)
 	bit["lands"] = float(bit["leave"]) + LootBurst.FLY_S
 	bit["tone"] = KEPT_LIGHT
 	bit["item"] = item_id
+	bit["still"] = GameState.settings.reduce_motion
+	if unique:
+		fx.name_unique(item_id, bit["rest"], after + LootBurst.KEPT_UP_S / 2.0, float(bit["leave"]) - _clock)
 	kept = item_id
 	set_process(true)
 
@@ -259,7 +265,8 @@ func _land(bit: Dictionary, quiet := false) -> void:
 		if kind == KEEPSAKE:
 			strength = 1.0
 			Sound.play("pickup")
-			fx.float_text(Catalog.item_name(bit["item"]), _purse(bit["at"]) + WorldFx.OVER_FOE, UiStyle.GOLD, true)
+			if not Catalog.is_unique(bit["item"]):
+				fx.float_text(Catalog.item_name(bit["item"]), _purse(bit["at"]) + WorldFx.OVER_FOE, UiStyle.GOLD, true)
 	var flash := _bit(FLASH, _clock, bit["at"])
 	flash["lands"] = _clock + FLASH_S
 	flash["tone"] = tone
@@ -289,6 +296,8 @@ func _purse(otherwise: Vector2) -> Vector2:
 ## at rest, or on its sweep to the hero.
 func _where(bit: Dictionary, t: float) -> Vector2:
 	var rest: Vector2 = bit["rest"]
+	if bit.get("still", false):
+		return rest
 	if t >= float(bit["leave"]):
 		return LootBurst.sweep(rest, _purse(bit["at"]), (t - float(bit["leave"])) / LootBurst.FLY_S)
 	var age: float = t - float(bit["born"])
@@ -338,12 +347,14 @@ func _draw() -> void:
 			KEEPSAKE:
 				if age < 0.0:
 					continue
+				var still: bool = bit["still"]
 				var flies := _clock >= float(bit["leave"])
-				var art := ItemIcons.texture(bit["item"]) if flies else ItemIcons.large(bit["item"])
-				var over := Vector2.ZERO if flies else Vector2(0, DRIFT * sin(age * 2.6))
-				draw_texture(art, (at + over - art.get_size() / 2.0).round(), Color(1, 1, 1, clampf(age / 0.25, 0.0, 1.0)))
+				var art := ItemIcons.texture(bit["item"]) if flies and not still else ItemIcons.large(bit["item"])
+				var over := Vector2.ZERO if flies or still else Vector2(0, DRIFT * sin(age * 2.6))
+				var shown := clampf(age / 0.25, 0.0, 1.0) * (clampf((float(bit["lands"]) - _clock) / LootBurst.FLY_S, 0.0, 1.0) if still else 1.0)
+				draw_texture(art, (at + over - art.get_size() / 2.0).round(), Color(1, 1, 1, shown))
 				# A glint along it, now and then.
-				if not flies and fmod(age, 0.8) > 0.68:
+				if not flies and not still and fmod(age, 0.8) > 0.68:
 					_twinkle((at + over + Vector2(8, -8) * (1.0 if fmod(age, 1.6) < 0.8 else -0.7)).round(), UiStyle.KEY_LIGHT, 2)
 			FLASH:
 				var strength: float = bit["strength"]
@@ -365,7 +376,7 @@ func _draw_glows() -> void:
 				if age < 0.0:
 					continue
 				var lit := minf(clampf(age / LootBurst.KEPT_UP_S, 0.0, 1.0), clampf((float(bit["lands"]) - _clock) / LootBurst.FLY_S, 0.0, 1.0))
-				_halo(_wide(), _where(bit, _clock), Color(KEPT_LIGHT, (0.55 + 0.08 * sin(age * 3.0)) * lit))
+				_halo(wide(), _where(bit, _clock), Color(KEPT_LIGHT, (0.55 + 0.08 * sin(age * 3.0)) * lit))
 				_halo(_soft(), bit["from"], Color(KEPT_LIGHT, 0.45 * lit))
 			DROP:
 				var landed: float = float(bit["out"])
@@ -398,9 +409,10 @@ func _twinkle(at: Vector2, tone: Color, arm: int) -> void:
 
 ## What the harness reports (loot=): "coins 6 flying 3 sparks 4 drops
 ## 1:epic counted 5/8", " big" after a boss's or a named monster's burst,
-## " kept tams_ladle" after one that sat on a relic; "" before any burst.
+## " kept tams_ladle" after one that sat on a relic, or a unique out of its
+## chest; "" before any.
 func summary() -> String:
-	if coins + sparks + drops.size() == 0:
+	if coins + sparks + drops.size() == 0 and kept == "":
 		return ""
 	var flying := _bits.filter(func(bit: Dictionary) -> bool: return bit["kind"] not in [FLASH, KEEPSAKE]).size()
 	var fell := "%d:%s" % [drops.size(), "+".join(drops)] if not drops.is_empty() else "0"
@@ -462,8 +474,9 @@ static func _soft() -> Texture2D:
 	return _oval("soft", 23, 15)
 
 
-## A keepsake's light.
-static func _wide() -> Texture2D:
+## A keepsake's light, and what one of a kind gives off where it lies
+## (ChestsLayer.gleam).
+static func wide() -> Texture2D:
 	return _oval("wide", 57, 57, 9.0)
 
 

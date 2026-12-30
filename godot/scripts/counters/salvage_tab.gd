@@ -43,10 +43,16 @@ func rows() -> Array[Dictionary]:
 
 
 ## A piece broken down is gone for good: it asks first, but for junk, and
-## leaves nothing chosen, so the next E only chooses (E, E broke two).
+## leaves nothing chosen, so the next E only chooses (E, E broke two). One of a
+## kind is asked about twice.
 func _break_down(instance: Dictionary) -> void:
-	var question := Text.t("Break %s down for good? Do it again to go ahead.") % InventoryState.gear_name(instance)
-	if counter.status.text != question and not GameState.trade.junk_piece(instance):
+	var name := InventoryState.gear_name(instance)
+	var question := Text.t("Break %s down for good? Do it again to go ahead.") % name
+	var last := Text.t("Hilda lowers the hammer. \"%s? There's only the one. Tell me again.\"") % name
+	if Catalog.is_unique(instance["itemId"]) and counter.status.text == question:
+		counter.status.text = last
+		return
+	if counter.status.text not in [question, last] and not GameState.trade.junk_piece(instance):
 		counter.status.text = question
 		return
 	counter.status.text = GameState.trade.salvage_gear(instance["uid"])

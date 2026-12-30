@@ -289,7 +289,7 @@ func open_chest(chest: Dictionary) -> void:
 	ChestsLayer.spring_open(sprite)
 	Sound.play("chest_open")
 	# What it held rises out of it.
-	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)
+	world.fx.show_find(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))), WorldFx.OVER_THING, true)
 
 
 ## What a find says as it's opened, or why it stays shut: only while the
@@ -315,7 +315,7 @@ func collect_ground_treasure(cell: Vector2i, over := WorldFx.OVER_HERO) -> void:
 		if world.view.chest_sprites.has(chest["id"]):
 			world.view.chest_sprites[chest["id"]].queue_free()
 		world.view.chest_sprites.erase(chest["id"])
-		world.fx.show_gains(result["gains"], MapView.center(cell) + over)
+		world.fx.show_find(result["gains"], MapView.center(cell), over)
 
 
 ## Whether a patch ready to pick today grows on `cell`.

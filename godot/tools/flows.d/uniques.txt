@@ -1,0 +1,6 @@
+# One of a kind (Uniques): its flows, as in tools/flows.txt.
+# Out of its chest it rises as a keepsake, named, with what it does under its name.
+unique-chest | --map overworld --at 4,13 --day 3 --hour 11:00 --seen maren_tin --keys w,e --wait 1.6 --lang en | loot=.*kept supper_sword floats=Supper Sword.* | loot quest
+# At a counter it is sold on the second E alone.
+unique-sell-asks | --map town_smith --wear supper_sword,iron_sword shop --tab 1 --keys w,e overflow --lang fr | open=shop_screen gold=500 overflow=0 | rooms trade screen
+unique-sell | --map town_smith --wear supper_sword,iron_sword shop --tab 1 --keys w,e,e | open=shop_screen gold=728 | rooms trade screen

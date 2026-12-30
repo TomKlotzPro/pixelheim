@@ -321,12 +321,12 @@ static func same_scaling(piece: Dictionary, worn: Dictionary) -> bool:
 ## A piece the counter calls junk (PIX-336): worse for the hero in every
 ## way that matters, so selling it loses nothing (PIX-374: a mage's staff
 ## went, set against a great axe). Not worn, no set's, no quest's, no named
-## foe's prize, nothing gold or the deep went into (forged, reforged,
+## foe's prize, no unique, nothing gold or the deep went into (forged, reforged,
 ## quenched, deep-forged); and worse than what's worn in its slot (than
 ## both rings, for a ring), scaling with the same stat.
 func junk_piece(instance: Dictionary) -> bool:
 	var item := Catalog.item(instance["itemId"])
-	if owner.pack.is_equipped(instance["uid"]) or item.has("set") or item.get("quest", false):
+	if owner.pack.is_equipped(instance["uid"]) or item.has("set") or item.get("quest", false) or Catalog.is_unique(instance["itemId"]):
 		return false
 	if instance.get("forged", false) or instance.has("quenched") or int(instance.get("deep", 0)) > 0:
 		return false
@@ -389,7 +389,7 @@ func reforge_gear(uid: String) -> String:
 	var instance := owner.pack.gear_by_uid(uid)
 	var shop_id := active_shop()
 	var rules: Dictionary = Economy.forge_rules("reforge")
-	if instance.is_empty() or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
+	if instance.is_empty() or Catalog.is_unique(instance["itemId"]) or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
 		return ""
 	if int(owner.hero.jobs["smithing"]["level"]) < int(rules["smithing"]):
 		return ""

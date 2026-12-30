@@ -31,7 +31,7 @@ func _ready() -> void:
 ## epic), a common one cream like the words over the world.
 const GAIN_TONES := {
 	"xp": Color("7fe3d6"), "gold": UiStyle.GOLD, "common": UiStyle.CREAM,
-	"fine": Color("8cc4ff"), "epic": Color("d99bff"),
+	"fine": Color("8cc4ff"), "epic": Color("d99bff"), "unique": Color("ffb45a"),
 }
 ## Where the foot of a win's lowest words stands, from the spot it was won
 ## (PIX-245): over a foe, above where the damage numbers go (their words rise
@@ -706,6 +706,41 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := fals
 	_hold(win, tallied)
 
 
+## What a chest or a find on the ground at `feet` held: one of a kind comes up
+## out of it, named, and hangs there in its light (LootPop.keepsake); anything
+## else floats up `over` it as any win does.
+func show_find(gains: Dictionary, feet: Vector2, over: Vector2, at_once := false) -> void:
+	for item: Dictionary in gains["items"]:
+		if Catalog.is_unique(item["id"]):
+			Gains.merge(floated, gains)
+			loot.keepsake(item["id"], feet, 0.0)
+			return
+	show_gains(gains, feet + over, true, at_once)
+
+
+## A unique's name over where it hangs, `at` its middle, and what it does under
+## the name: in after `delay` seconds, gone after `life` of them, both kept
+## within the view.
+func name_unique(item_id: String, at: Vector2, delay: float, life: float) -> void:
+	var seen := _view()
+	var top := at.y - ItemIcons.LARGE / 2.0 - 2.0 * GAIN_ROW
+	for row: Array in [[Catalog.item_name(item_id), GAIN_TONES["unique"]], [InventoryState.quirk_line(item_id), UiStyle.CREAM]]:
+		var label := _floating(row[0], row[1])
+		var ink := _ink(label)
+		var left := Ink.centred(ink, at.x)
+		if seen.has_area():
+			left = clampf(left, seen.position.x + SIDE_AIR, maxf(seen.position.x + SIDE_AIR, seen.end.x - SIDE_AIR - ink.end.x))
+		label.position = Vector2(left, roundf(top))
+		label.z_index = Foes.OVER_TAGS
+		label.modulate.a = 0.0
+		add_child(label)
+		var tween := label.create_tween()
+		tween.tween_property(label, "modulate:a", 1.0, 0.25).set_delay(delay)
+		tween.tween_property(label, "modulate:a", 0.0, 0.4).set_delay(maxf(0.0, life - delay - 0.25))
+		tween.tween_callback(label.queue_free)
+		top += GAIN_ROW
+
+
 ## The world moved by `by` under the hero (HandOver, the village's gate): what
 ## floats now goes with the ground it rose from, and this layer stays at the
 ## world's origin, where whatever comes next is placed. Moved itself, it held
@@ -782,7 +817,7 @@ func _lay_out(win: Dictionary) -> void:
 				# stands, never a second entrance.
 				_bump(line)
 			else:
-				_come_in(line, delay, row["tone"] in ["fine", "epic"])
+				_come_in(line, delay, row["tone"] in ["fine", "epic", "unique"])
 				if not still:
 					delay += GAIN_STAGGER
 		elif (line.get_node("text") as Label).text != row["text"] or _then(line) != row.get("then", ""):
