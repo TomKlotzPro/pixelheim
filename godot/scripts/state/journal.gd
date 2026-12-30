@@ -19,6 +19,8 @@ const STORY := ""
 const MARKET := "market_day"
 ## The house's row (PIX-628): what Odo can do for it next, nothing to follow.
 const HOME := "home"
+## The crown's company's (Realm), while it is out: nothing to follow.
+const COMPANY := "company"
 
 
 ## The quests that carry the story (PIX-171): Maren's relics, her letters
@@ -57,6 +59,11 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 	var market := MarketDay.notice(progression, settlement, day)
 	if not market.is_empty():
 		var row := _row("people", MARKET, market["title"], Bearing.at_place(market["title"], market["step"], "town", Town.square()), market["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
+	var company := Realm.notice(settlement)
+	if not company.is_empty():
+		var row := _row("people", COMPANY, company["title"], Bearing.at_place(company["title"], company["step"], company.get("mapId", ""), company.get("cell", Bearing.NOWHERE)), company["detail"])
 		row["follows"] = false
 		by_group["people"].append(row)
 	# What the hero's house can have next at Odo's (PIX-628), nothing to follow.

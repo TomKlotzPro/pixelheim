@@ -161,6 +161,22 @@ static func back(state: GameStateScript) -> Dictionary:
 	return entry if entry.get("alone", false) else {}
 
 
+## What the journal says while the company is out: {title, step, detail}, and
+## at a great camp where to join it, {mapId, cell}; {} at home.
+static func notice(settlement: SettlementState) -> Dictionary:
+	var entry := camp(out(settlement).get("camp", ""))
+	if entry.is_empty():
+		return {}
+	var said := {"title": Text.t("The company"), "step": Text.t("Back in the morning: %s") % entry["land"], "detail": entry["sent"]}
+	if not entry["alone"]:
+		said["step"] = Text.t("Join the company: %s") % entry["land"]
+		said["mapId"] = entry["mapId"]
+		for spawn: Dictionary in Bestiary.spawns_on(entry["mapId"]):
+			if spawn["id"] == entry["spawn"]:
+				said["cell"] = Vector2i(int(spawn["x"]), int(spawn["y"]))
+	return said
+
+
 ## Free from now on, the company home, and the village's latest news.
 static func free_camp(id: String, state: GameStateScript) -> void:
 	var freed: Dictionary = state.settlement.realm.get_or_add("freed", {})

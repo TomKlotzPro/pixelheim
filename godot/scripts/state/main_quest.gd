@@ -113,6 +113,9 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 		"posted":
 			# Pieces of the Post, every one delivered.
 			return when["pieces"].all(func(id: String) -> bool: return id in progression.post.delivered)
+		"guards":
+			# That many names signed at the crown's council table (Guard).
+			return Guard.serving(progression.story_seen).size() >= int(when["count"])
 		"freed":
 			# A foe's camp the crown's troops have freed (Realm).
 			return Realm.is_free(when["campId"], settlement)

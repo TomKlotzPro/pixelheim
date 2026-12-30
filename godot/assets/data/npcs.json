@@ -1036,6 +1036,14 @@
           "reports": true,
           "name": "Captain Fenwick",
           "wander": false,
+          "once": [
+            {
+              "id": "realm_map",
+              "when": [{"kind": "guards", "count": 2}],
+              "until": {"kind": "seen", "sceneId": "realm_map"},
+              "line": "I've put pins in the great map, Majesty. It's in the hall, behind the council table. Every pin is somebody who ought to be elsewhere."
+            }
+          ],
           "linesWhen": [
             {
               "when": {"kind": "seen", "sceneId": "court:goose:guard"},

@@ -167,6 +167,43 @@ def cloth_royal():
     return hang(c, 5)
 
 
+def map_realm():
+    """The realm on a stand, hung from a rail as wide as three men: what the crown looks at before it sends anybody anywhere."""
+    c, yy, xx = canvas(48, 46)
+    y1 = c.h - 3
+    for x in (3, 42):                                                          # two posts, each on a foot, a gilt ball on top
+        c.rect(x, 5, x + 2, y1 - 3, C(OAK, 3)); c.rect(x, 5, x, y1 - 3, C(OAK, 4)); c.rect(x + 2, 5, x + 2, y1 - 3, C(OAK, 1)); c.rect(x - 2, y1 - 2, x + 4, y1, C(OAK, 2)); c.rect(x - 2, y1 - 2, x + 3, y1 - 2, C(OAK, 4)); c.rect(x - 2, y1, x + 4, y1, C(OAK, 0))
+        c.map(x - 1, 1, ['.98..', '98877', '88776', '.776.'], {'9': C('gilt', 3), '8': C('gilt', 2), '7': C('gilt', 1), '6': C('gilt', 0)})
+    c.rect(3, y1 - 7, 44, y1 - 5, C(OAK, 2)); c.rect(3, y1 - 7, 44, y1 - 7, C(OAK, 4)); c.rect(3, y1 - 5, 44, y1 - 5, C(OAK, 0))
+    c.rect(1, 6, 46, 8, C(OAK, 3)); c.rect(1, 6, 46, 6, C(OAK, 5)); c.rect(1, 8, 46, 8, C(OAK, 1)); c.rect(1, 6, 1, 8, C('gilt', 2)); c.rect(46, 6, 46, 8, C('gilt', 1))
+    x0, x1, y0, y2 = 5, 42, 10, 35
+    sheet = (xx >= x0) & (xx <= x1) & (yy >= y0) & (yy <= y2)
+    lay(c, lambda n: n.fill(sheet, 'ivory', 3))
+    for x in (8, 16, 24, 32, 39):                                              # the rings it hangs by
+        c.dot(x, 9, C('gilt', 2)); c.dot(x, 10, C('gilt', 1))
+    land = noise(c.h, c.w, 7, 33, 5)
+    c.fill(sheet & (land > .52) & (yy > 21), 'khaki', 4); c.fill(sheet & (yy < 21) & (yy > 15) & (land > .3), 'ivory', 2)
+    sea = sheet & (yy > 31 + 1.6 * np.sin(xx * .38 + 1))
+    c.fill(sea, 'water', 3); c.fill(sea & ~move(sea, 0, 1), 'water', 4)
+    river = [(41, 21), (33, 22), (24, 21), (14, 22), (10, 25), (9, 33)]
+    for a, b in zip(river, river[1:]):
+        c.line(*a, *b, C('water', 2))
+    for x, y, h in ((7, 18, 5), (12, 18, 6), (17, 18, 5), (33, 17, 5), (37, 18, 6), (23, 19, 9)):   # the mountains, the great one in the middle
+        for i in range(h):
+            c.rect(x - i // 2 - (i > 2), y - h + i + 1, x + i // 2 + (i > 2), y - h + i + 1, C('stone', 3)); c.rect(x + 1, y - h + i + 1, x + i // 2 + (i > 2), y - h + i + 1, C('stone', 1)) if i > 1 else None
+        c.dot(x, y - h + 1, C('ivory', 4)); c.dot(x, y - h + 2, C('ivory', 4))
+    for x, y in ((34, 25), (37, 24), (39, 27), (35, 28), (38, 30), (32, 27)):   # the woods
+        c.map(x, y, ['.m.', 'mmn'], {'m': C('leaf', 3), 'n': C('leaf', 2)})
+    c.rect(21, 25, 27, 28, C('stone', 2)); c.rect(21, 25, 27, 25, C('stone', 4)); c.map(21, 23, ['s.r.r.s', 's.rrr.s'], {'s': C('stone', 3), 'r': C('red', 2)})   # home, walls and roofs
+    for a, b in (((24, 24), (24, 19)), ((20, 27), (13, 27)), ((28, 27), (33, 24))):
+        c.line(*a, *b, C('hide', 2))
+    for x, y in ((13, 26), (34, 23), (29, 15), (15, 15), (31, 30)):             # its pins, a red head each
+        c.dot(x, y, C('red', 2)); c.dot(x, y - 1, C('red', 3)); c.dot(x + 1, y - 1, C('red', 1)); c.dot(x, y + 1, C('ink', 1))
+    c.fill(sheet & (xx == x1), 'ivory', 1); c.fill(sheet & (xx == x0), 'ivory', 4)
+    c.rect(x0 - 1, y2, x1 + 1, y2 + 2, C(OAK, 3)); c.rect(x0 - 1, y2, x1 + 1, y2, C(OAK, 5)); c.rect(x0 - 1, y2 + 2, x1 + 1, y2 + 2, C(OAK, 1)); c.rect(x0 - 2, y2, x0 - 2, y2 + 2, C('gilt', 2)); c.rect(x1 + 2, y2, x1 + 2, y2 + 2, C('gilt', 1))
+    return stand(c, 3, 1)
+
+
 def cushion():
     """What the crown is brought on, held in two hands: red wool, a gilt tassel at each corner."""
     c = Cel(18, 10)
@@ -188,4 +225,4 @@ def royal():
     from furniture import stand as _stand, hang as _hang                       # late: furniture.py draws these with its own
     globals().update(stand=_stand, hang=_hang)
     return {'dais': dais(), 'rug_royal': rug_royal(), 'throne': throne(), 'pillar': pillar(), 'pillar_nest': pillar('pigeon'), 'window_royal': window_royal(), 'window_royal_2': window_royal(True),
-            'banner_letter': banner_letter(), 'cloth_royal': cloth_royal(), 'cushion': cushion(), 'crown': crown()}
+            'banner_letter': banner_letter(), 'cloth_royal': cloth_royal(), 'map_realm': map_realm(), 'cushion': cushion(), 'crown': crown()}
