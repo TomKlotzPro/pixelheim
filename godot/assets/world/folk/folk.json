@@ -82,5 +82,8 @@
   "guard_even": {"build": "man", "task": 4, "fps": 4, "stride": 4},
   "guard_nan": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
   "guard_john": {"build": "huge", "task": 4, "fps": 4, "stride": 4},
-  "guard_wick": {"build": "man", "task": 4, "fps": 4, "stride": 4}
+  "guard_wick": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "recruit_spear": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "recruit_shield": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
+  "recruit_bow": {"build": "man", "task": 4, "fps": 4, "stride": 4}
 }
