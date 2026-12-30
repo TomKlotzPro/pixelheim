@@ -78,13 +78,13 @@ const PETS := Vector2i(22, 32)
 ## (PIX-524).
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
-	{"art": "crate", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
+	{"art": "crate", "cell": Vector2i(35, 9), "shift": Vector2i(4, 0), "by": ODO, "age": 1},
 	# Over a spot of the lawn whose two dark tufts looked back at you.
 	{"grows": "bush_2", "wall": true, "cell": Vector2i(34, 5), "by": ODO, "age": 1},
-	{"art": "chopping_block", "cell": Vector2i(62, 5), "by": UPPER, "age": 1},
-	{"art": "barrel", "cell": Vector2i(28, 18), "by": VEX, "age": 1},
+	{"art": "chopping_block", "cell": Vector2i(66, 8), "by": UPPER, "age": 1, "clearing": true},
+	{"art": "barrel", "cell": Vector2i(28, 18), "shift": Vector2i(2, 0), "by": VEX, "age": 1},
 	{"art": "barrel_open", "cell": Vector2i(62, 18), "by": FORGE, "age": 1},
-	{"art": "chopping_block", "cell": Vector2i(3, 23), "by": LANE_WEST, "age": 1},
+	{"art": "chopping_block", "cell": Vector2i(2, 23), "by": LANE_WEST, "age": 1},
 	{"art": "barrel_apples", "cell": Vector2i(20, 25), "by": LANE_EAST, "age": 1},
 	# The square's old oak: Fafnyr had its leaves, and they came back.
 	{"grows": "dead_3", "wide": 2, "cell": Vector2i(29, 25), "age": 0, "until": 0},
@@ -94,19 +94,19 @@ const PIECES := [
 	{"art": "oak_bench", "on": true, "cell": Vector2i(29, 25), "shift": Vector2i(8, 4), "age": 1},
 	{"art": "scarecrow", "cell": Vector2i(81, 14), "age": 1},
 	# The Village: washing out on the lawns, gardens dug, stock laid in.
-	{"art": "washing_1", "line": 3, "cell": Vector2i(13, 20), "by": HOME, "age": 2},
-	{"art": "washing_2", "line": 3, "cell": Vector2i(58, 5), "by": UPPER, "age": 2},
+	{"art": "washing_1", "line": 3, "cell": Vector2i(15, 16), "by": HOME, "age": 2},
+	{"art": "washing_2", "line": 3, "cell": Vector2i(71, 3), "by": FARM, "age": 2},
 	{"art": "kitchen_garden_1", "cell": Vector2i(20, 4), "flat": true, "by": MAREN, "age": 2},
 	{"art": "kitchen_garden_3", "cell": Vector2i(21, 4), "flat": true, "by": MAREN, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(22, 4), "flat": true, "by": MAREN, "age": 2},
-	{"art": "flowerbed_red", "cell": Vector2i(18, 8), "by": MAREN, "age": 2},
-	{"art": "sacks", "cell": Vector2i(36, 9), "by": ODO, "age": 2},
+	{"art": "flowerbed_red", "cell": Vector2i(18, 8), "shift": Vector2i(-4, 0), "by": MAREN, "age": 2},
+	{"art": "sacks", "cell": Vector2i(36, 9), "shift": Vector2i(8, 0), "by": ODO, "age": 2},
 	{"art": "crate", "cell": Vector2i(64, 9), "by": UPPER, "age": 2},
 	{"art": "barrel", "cell": Vector2i(29, 17), "by": VEX, "age": 2},
-	{"art": "woodpile", "cell": Vector2i(63, 14), "by": FORGE, "age": 2},
+	{"art": "woodpile", "cell": Vector2i(65, 14), "by": FORGE, "age": 2},
 	{"art": "barrel", "cell": Vector2i(3, 25), "by": LANE_WEST, "age": 2},
-	{"art": "chopping_block", "cell": Vector2i(21, 23), "by": LANE_EAST, "age": 2},
-	{"art": "chopping_block", "cell": Vector2i(4, 31), "by": THATCH, "age": 2},
+	{"art": "chopping_block", "cell": Vector2i(21, 21), "by": LANE_EAST, "age": 2},
+	{"art": "chopping_block", "cell": Vector2i(3, 31), "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(6, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_4", "cell": Vector2i(7, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_1", "cell": Vector2i(58, 30), "flat": true, "age": 2},
@@ -114,34 +114,34 @@ const PIECES := [
 	{"art": "kitchen_garden_2", "cell": Vector2i(60, 30), "flat": true, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(79, 9), "by": FARM, "age": 2},
 	# The Town: the square's rims kept, the lawns worked, the doors lit.
-	{"art": "washing_3", "line": 3, "cell": Vector2i(10, 28), "by": MOSS, "age": 3},
+	{"art": "washing_3", "line": 3, "cell": Vector2i(11, 28), "by": MOSS, "age": 3},
 	{"art": "kitchen_garden_1", "cell": Vector2i(8, 28), "flat": true, "by": THATCH, "age": 3},
 	{"art": "kitchen_garden_3", "cell": Vector2i(15, 28), "flat": true, "by": MOSS, "age": 3},
 	{"art": "kitchen_garden_1", "cell": Vector2i(16, 28), "flat": true, "by": MOSS, "age": 3},
-	{"art": "woodpile", "cell": Vector2i(12, 31), "by": MOSS, "age": 3},
+	{"art": "woodpile", "cell": Vector2i(12, 31), "shift": Vector2i(-3, 0), "by": MOSS, "age": 3},
 	{"art": "basket", "cell": Vector2i(36, 7), "by": ODO, "age": 3},
 	{"art": "cart", "cell": Vector2i(64, 16), "by": FORGE, "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
-	{"grows": "hay_rick", "cell": Vector2i(77, 31), "age": 3},
-	{"grows": "hay_bale", "cell": Vector2i(79, 31), "age": 3},
+	{"grows": "hay_rick", "cell": Vector2i(71, 28), "age": 3},
+	{"grows": "hay_bale", "cell": Vector2i(71, 25), "age": 3},
 	{"art": "bench_wide", "cell": Vector2i(38, 35), "age": 3},
 	{"art": "kitchen_garden_3", "cell": Vector2i(58, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(59, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(60, 31), "flat": true, "age": 3},
 	{"art": "scarecrow", "cell": Vector2i(61, 30), "age": 3},
-	{"grows": "hay_bale", "cell": Vector2i(73, 10), "by": FARM, "age": 3},
+	{"grows": "hay_bale", "cell": Vector2i(71, 10), "by": FARM, "age": 3},
 	{"art": "chopping_block", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
 	# A kite, where the wind left it: caught on the eave.
 	{"art": "kite", "cell": Vector2i(60, 25), "wall": true, "by": LAWN, "age": 3},
 	# The City: dressed for the whole Reach to see.
 	{"art": "kitchen_garden_4", "cell": Vector2i(17, 28), "flat": true, "by": MOSS, "age": 4},
-	{"art": "flowerbed_blue", "cell": Vector2i(18, 6), "by": MAREN, "age": 4},
-	{"art": "flowerbed_yellow", "cell": Vector2i(2, 21), "by": LANE_WEST, "age": 4},
+	{"art": "flowerbed_blue", "cell": Vector2i(18, 6), "shift": Vector2i(-4, 0), "by": MAREN, "age": 4},
+	{"art": "flowerbed_yellow", "cell": Vector2i(2, 21), "by": LANE_WEST, "age": 4, "clearing": true},
 	{"art": "barrel", "cell": Vector2i(62, 25), "by": LAWN, "age": 4},
-	{"art": "chopping_block", "cell": Vector2i(10, 15), "by": WEST, "age": 4},
-	{"art": "crate", "cell": Vector2i(10, 17), "by": WEST, "age": 4},
+	{"art": "chopping_block", "cell": Vector2i(10, 15), "shift": Vector2i(4, 0), "by": WEST, "age": 4},
+	{"art": "crate", "cell": Vector2i(10, 17), "shift": Vector2i(3, 0), "by": WEST, "age": 4},
 	{"grows": "hay_rick", "cell": Vector2i(73, 37), "by": STEAD, "age": 4},
-	{"art": "chopping_block", "cell": Vector2i(79, 37), "by": STEAD, "age": 4},
+	{"art": "chopping_block", "cell": Vector2i(79, 37), "by": STEAD, "age": 4, "clearing": true},
 	# Tied to the hall's balcony, over the lanes either side of it.
 	{"art": "garland_oak", "hung": Vector2i(508, 326), "cell": Vector2i(29, 25), "age": 4},
 	{"art": "garland_lamp", "hung": Vector2i(676, 277), "cell": Vector2i(51, 21), "age": 4},
@@ -164,7 +164,7 @@ const FESTIVAL: Array[Dictionary] = [
 const SQUARE_LAMPS: Array[Vector2i] = [Vector2i(49, 29)]
 const SQUARE_LAMPS_AGE := 3
 ## Flower borders along the foot of the wall: [first cell, last, age].
-const HEDGES := [[Vector2i(26, 3), Vector2i(36, 3), 2], [Vector2i(18, 3), Vector2i(25, 3), 3], [Vector2i(58, 3), Vector2i(63, 3), 3]]
+const HEDGES := [[Vector2i(26, 3), Vector2i(36, 3), 2], [Vector2i(20, 3), Vector2i(25, 3), 3], [Vector2i(58, 3), Vector2i(63, 3), 3]]
 ## A border's flower beds, three of a colour together (no two side by side
 ## alike), then the grass between.
 const HEDGE := ["flowerbed_red", "flowerbed_red_2", "flowerbed_red", "", "flowerbed_blue", "flowerbed_blue_2", "flowerbed_blue", "", "flowerbed_yellow", "flowerbed_yellow_2", "flowerbed_yellow", ""]
@@ -193,13 +193,13 @@ const STREET := [
 ## at the top of the square from the Town, more of them in the City.
 const GREEN := [
 	{"art": "planter_2", "cell": Vector2i(23, 13), "age": 3},
-	{"art": "planter_2", "cell": Vector2i(41, 13), "age": 3},
+	{"art": "planter_2", "cell": Vector2i(42, 13), "shift": Vector2i(-6, 0), "age": 3},
 	{"art": "planter", "cell": Vector2i(61, 13), "age": 3},
 	{"art": "tubs", "cell": Vector2i(35, 20), "paved": true, "age": 3},
 	{"art": "planter_3", "cell": Vector2i(49, 21), "paved": true, "age": 3},
-	{"art": "planter", "cell": Vector2i(20, 13), "age": 4},
-	{"art": "planter_3", "cell": Vector2i(26, 13), "age": 4},
-	{"art": "planter", "cell": Vector2i(35, 13), "age": 4},
+	{"art": "planter", "cell": Vector2i(21, 13), "age": 4},
+	{"art": "planter_3", "cell": Vector2i(30, 13), "age": 4},
+	{"art": "planter", "cell": Vector2i(36, 13), "age": 4},
 	{"art": "planter_3", "cell": Vector2i(46, 13), "age": 4},
 ]
 ## The townsfolk's wishes (PIX-642, town.json's works with a `wish`), each
@@ -209,21 +209,21 @@ const GREEN := [
 ## three long so it reads as a fence, not a log; the City's stalls stand
 ## either side of the avenue between), the dog's kennel on the same bank
 ## by his spot, Pip's swing west of the well, Nell's bell beyond the kennel,
-## the cat's window box under the window over its spot by the inn (`shift`:
-## that far east of its cell, where its house's window is), Mira's dye tubs by
-## her corner, Old Tomas's sundial across Upper Street from his beat (the "!"
-## over his head stood on its foot), Old Hessa's bird table at the shrine's
-## gate and the mayor's flagpole along the hall's west wall, its flag over the
-## grass, not the roof.
+## the cat's window box under the window by the inn that the forge's chimney
+## leaves in sight (`shift`: that far off its cell, where that window is),
+## Mira's dye tubs by her corner, Old Tomas's sundial across Upper Street from
+## his beat (the "!" over his head stood on its foot), Old Hessa's bird table
+## at the shrine's gate and the mayor's flagpole along the hall's west wall, its
+## flag over the grass, not the roof.
 const WISHES := [
 	{"art": "fence_2", "cell": Vector2i(35, 35), "wish": "wish_bram_fence"},
 	{"art": "fence_10", "cell": Vector2i(36, 35), "wish": "wish_bram_fence"},
 	{"art": "fence_8", "cell": Vector2i(37, 35), "wish": "wish_bram_fence"},
 	{"art": "kennel", "cell": Vector2i(47, 35), "wish": "wish_ana_kennel"},
-	{"art": "window_box_cat", "cell": Vector2i(58, 10), "wall": true, "shift": Vector2i(7, 0), "wish": "wish_cat_box"},
-	{"art": "swing", "cell": Vector2i(30, 31), "wish": "wish_pip_swing"},
+	{"art": "window_box_cat", "cell": Vector2i(62, 10), "wall": true, "shift": Vector2i(-1, 0), "wish": "wish_cat_box"},
+	{"art": "swing", "cell": Vector2i(30, 32), "wish": "wish_pip_swing"},
 	{"art": "tag_bell", "cell": Vector2i(49, 35), "wish": "wish_nell_bell"},
-	{"art": "dye_tubs", "cell": Vector2i(8, 19), "wish": "wish_mira_dye"},
+	{"art": "dye_tubs", "cell": Vector2i(13, 17), "wish": "wish_mira_dye"},
 	{"art": "sundial", "cell": Vector2i(43, 13), "wish": "wish_tomas_sundial"},
 	{"art": "bird_table", "cell": Vector2i(11, 10), "wish": "wish_hessa_birds"},
 	{"art": "flagpole", "cell": Vector2i(34, 16), "wish": "wish_aldric_flag"},
