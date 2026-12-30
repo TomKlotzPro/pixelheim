@@ -75,6 +75,7 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	var market := MarketDay.open(progression, settlement, day)
 	if map_id == "town" and market:
 		folk.append_array(MarketDay.keepers(clampi(settlement.town_tier, 0, Town.MAX_TIER)))
+		folk.append_array(MarketDay.guest_keepers(settlement, day))
 		if not festival:
 			folk.append(MarketDay.barker())
 	# And those an answer brought to the square for the day (PIX-623:
