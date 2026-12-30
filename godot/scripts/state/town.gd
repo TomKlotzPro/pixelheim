@@ -495,7 +495,9 @@ static func brings(project_id: String) -> Array[String]:
 		if npc.get("stall", {}).get("project", "") == project_id:
 			out.append(Text.t("%s is back at work indoors.") % npc["name"])
 	if entry.has("perk"):
-		out.append(String(entry["perk"]) + ".")
+		# A line of its own here, where the board says it mid-sentence.
+		var perk := String(entry["perk"])
+		out.append(perk.left(1).to_upper() + perk.substr(1) + ".")
 	if out.is_empty():
 		out.append(String(entry["blurb"]))
 	return out

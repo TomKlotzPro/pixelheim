@@ -103,6 +103,7 @@ func test_a_project_says_what_it_brings() -> void:
 	assert_string_contains(store[0], "Merchant Odo", "the keeper back indoors")
 	assert_eq(store[1], "Odo pays a tenth more for what you sell him.", "and the perk")
 	assert_string_contains(Town.brings("the_inn")[0], "Innkeeper Sela")
+	assert_eq(Town.brings("the_inn")[1][0], "A", "each line begins as a sentence does")
 	var lamps := Town.brings("street_lamps")
 	assert_eq(lamps.size(), 1)
 	assert_eq(lamps[0], String(Town.project("street_lamps")["blurb"]), "the builders' promise")
