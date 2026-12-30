@@ -219,6 +219,8 @@ FACES = (
 ....wvvuuuvww..
 .....wwwwwww...''', (7, 6))},
 )
+# A little one's eyes shut: one line each, and none of the light that was in them or under them.
+SHUT = {0: (('qq111qq', '1111111'), ('qu111qu', 'qq111qq')), 1: (('u110011v', '11100112'),)}
 EAR = {'near': ('.11.', '1332', '1343', '.23.'), 'far': ('.12.', '2343', '2443', '.33.'), 'near_back': ('.22.', '2334', '233.'), 'far_back': ('.23.', '2344', '.34.')}
 
 # The great mane's locks, outermost first: root, middle and tip, across and up from the middle of the skull, each with how thick it is there. All of them
@@ -400,6 +402,8 @@ class Lion:
         if self.row and self.age > 1:
             return
         rows, (ax, ay) = faces['back' if self.row else face]
+        for was, now in SHUT.get(self.age, ()) if shut else ():
+            rows = rows.replace(was, now)
         self.s.map(x - ax, y - ay, lines(rows), self.key(shut), 1)
 
     def cape(self, hip, sho, drift=(0, 0), low=0.):

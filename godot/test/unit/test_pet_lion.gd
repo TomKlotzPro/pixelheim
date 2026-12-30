@@ -104,6 +104,22 @@ func test_wild_beasts_lie_down_for_the_king_until_struck() -> void:
 	assert_false(king.awes(named), "nor one of a name")
 
 
+func test_a_mates_shout_does_not_bring_them_but_a_blow_does() -> void:
+	_lion(4)
+	var goblin := _at_home("goblin")
+	var wolf := _at_home("wolf")
+	wolf.peace.camp = CampLife.new()
+	_world.foes.world = _world
+	_world.foes.set_process(false)
+	add_child(_world.foes)
+	goblin._state = EnemyState.ALERT
+	_world.foes.call_pack(goblin)
+	assert_eq(wolf.peace.comes_in, INF, "it has seen the hero")
+	goblin._state = EnemyState.IDLE
+	_world.foes.call_pack(goblin)
+	assert_eq(wolf.peace.comes_in, EnemyPeace.BREATH, "it was struck")
+
+
 func test_they_get_up_once_the_hero_has_gone_by() -> void:
 	var pet := _lion(4)
 	var wolf := _at_home("wolf")
