@@ -192,3 +192,24 @@ func test_every_hero_starts_in_their_own_plain_clothes() -> void:
 		assert_eq(HeroArt.layers(Figures.clad(role_id, {"body": "mage_robe"}))["body"][0], "body_mage_robe", "%s in a robe looks like anyone in it" % role_id)
 	assert_eq([on_map.size(), in_book.size()], [7, 7], "no two alike")
 	assert_eq(Figures.plain("mage")["attack"], "staff", "the role still casts")
+
+
+func test_a_glow_stops_where_another_piece_covers_it() -> void:
+	assert_null(HeroArt.shining({"body": "leather_armor"}), "leather has none")
+	var worn := {"body": "emberforged_plate", "head": "emberforged_helm", "offhand": "emberforged_bulwark"}
+	var shines := HeroArt.shining(worn).get_image()
+	var glow := HeroArt._image("body_emberforged_plate_lit")
+	var layers := HeroArt.layers(worn)
+	layers.erase("body")
+	var over := layers.values().map(func(layer: Array) -> Image: return HeroArt._image(layer[0]))
+	var count := {"shown": 0, "covered": 0, "wrong": 0}
+	# The front row, where everything else lies over the plate.
+	for y in HeroArt.CELL:
+		for x in glow.get_width():
+			if glow.get_pixel(x, y).a > 0.0:
+				var covered: bool = over.any(func(piece: Image) -> bool: return piece.get_pixel(x, y).a > 0.0)
+				count["covered" if covered else "shown"] += 1
+				count["wrong"] += int(covered == (shines.get_pixel(x, y).a > 0.0))
+	assert_gt(count["shown"], 0, "the seams shine")
+	assert_gt(count["covered"], 0, "some lie under the helm, a hand or the shield")
+	assert_eq(count["wrong"], 0, "and none of those shine through")

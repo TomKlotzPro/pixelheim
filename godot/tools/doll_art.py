@@ -1239,7 +1239,7 @@ def leaves(p, m):
             tones = OCHRE if (row * 5 + x // 8 * 3) % 11 == 0 else FERN
             p.put(near(leaf) & m, tones[3])
             p.put(leaf, tones[1])
-            p.put({q for q in leaf if q[0] < x or q[0] < 84 - row * -1}, tones[2])
+            p.put({q for q in leaf if q[0] < x or q[0] < 84 + row}, tones[2])
             line(p, [(x + 1, y - 5), (x, y + 3)], tones[0] if x > 70 else tones[1], leaf)
 
 
