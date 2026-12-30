@@ -2477,6 +2477,10 @@ msgid "A Game's Face"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Good Nose"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A Grander Welcome"
 msgstr ""
 
@@ -2981,6 +2985,10 @@ msgid "A path is a permanent identity: an always-on passive theme and a SIGNATUR
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A pet shop to build in the village: choose the animal, its colour while it is little, and its name"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A phone starts with large text, which now reaches the shops' and ledgers' descriptions too"
 msgstr ""
 
@@ -3314,6 +3322,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "An Honest Bank"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "An animal of your own walks beside you, fights with you, learns from your fights and changes form every five levels: five forms, each bigger than the last, each with a trick"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4641,6 +4653,10 @@ msgid "Every skill has its own look now, from Shade's Puny Skills: fireballs fly
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every skill is drawn anew, on its card and in the world. A new one goes to a free key by itself, or asks which"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every skill reaches as its kind should: up close for a blow, from afar for a spell or an arrow, all around you for a burst, and the hero turns to the nearest foe in reach"
 msgstr ""
 
@@ -5597,6 +5613,10 @@ msgid "In a fight, a foe's level sits just over its own head, so you know whose 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In a game already begun, the points of what is gone are given back"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
 msgstr ""
 
@@ -5606,6 +5626,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In caves and rooms the hero never walks under the HUD: the view stops above it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In every class half the skills strike several foes at once, and one at least mends"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6110,6 +6134,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "MORVAX KNOWS YOU: the lich greets you by name, and his last words are for someone else"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Mages choose their school: fire, storm, frost or the forest, which is new. Nobody offers ice to a mage of fire any more"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6898,6 +6926,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "One Voice"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "One at a time beside you: the others wait at the shop and go on learning, half as fast"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8010,6 +8042,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Some evenings, before the lamps, hundreds of starlings come over Greyhold and turn as one. Look where they go down for the night."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Some paths call somebody to fight beside them: a wolf, a great bear, an old soldier of bones, a giant"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9317,7 +9353,15 @@ msgid "The dawn's words come once every fire is out and the survivors stand on a
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The day of your crowning brings a present that must be kept warm"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The decor got real carpentry too: lamp posts with glowing lanterns, a roofed well, rail fences that connect, market stalls under striped awnings, round barrels, plank crates - and real trees in the deep woods"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The dog takes blows for you and draws the foes; the cat strikes fast and smells out treasure"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9390,6 +9434,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first one costs nothing, if you find out who it belongs to. Nobody will tell you where to look. Look down"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10009,6 +10057,10 @@ msgid "The skill tree looks like a tree: three named paths, tier badges from I t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The skills of all seven classes are thought out again: a trunk common to the class, then two boughs that belong to the path you choose at level 5"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The skills screen fits on narrow and tall screens too"
 msgstr ""
 
@@ -10397,6 +10449,10 @@ msgid "Their rocks and ridges are scorched with dead trees instead of green mesa
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "There is always something to learn with a point, and the greatest spells come between levels 10 and 15: the sky falls, the world tree rises, the throne of bones is set down"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
 msgstr ""
 
@@ -10470,6 +10526,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "To Each Light Its Colour"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "To Each Their Path"
 msgstr ""
 
 #: assets/data/changelog.json

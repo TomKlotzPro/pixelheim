@@ -1,6 +1,33 @@
 {
   "releases": [
     {
+      "version": "0.525.0",
+      "date": "2026-12-30",
+      "codename": "To Each Their Path",
+      "notes": [
+        "The skills of all seven classes are thought out again: a trunk common to the class, then two boughs that belong to the path you choose at level 5",
+        "Mages choose their school: fire, storm, frost or the forest, which is new. Nobody offers ice to a mage of fire any more",
+        "There is always something to learn with a point, and the greatest spells come between levels 10 and 15: the sky falls, the world tree rises, the throne of bones is set down",
+        "In every class half the skills strike several foes at once, and one at least mends",
+        "Some paths call somebody to fight beside them: a wolf, a great bear, an old soldier of bones, a giant",
+        "Every skill is drawn anew, on its card and in the world. A new one goes to a free key by itself, or asks which",
+        "In a game already begun, the points of what is gone are given back"
+      ]
+    },
+    {
+      "version": "0.524.0",
+      "date": "2026-12-30",
+      "codename": "A Good Nose",
+      "notes": [
+        "An animal of your own walks beside you, fights with you, learns from your fights and changes form every five levels: five forms, each bigger than the last, each with a trick",
+        "A pet shop to build in the village: choose the animal, its colour while it is little, and its name",
+        "The dog takes blows for you and draws the foes; the cat strikes fast and smells out treasure",
+        "One at a time beside you: the others wait at the shop and go on learning, half as fast",
+        "The first one costs nothing, if you find out who it belongs to. Nobody will tell you where to look. Look down",
+        "The day of your crowning brings a present that must be kept warm"
+      ]
+    },
+    {
       "version": "0.523.0",
       "date": "2026-12-30",
       "codename": "One of a Kind",
