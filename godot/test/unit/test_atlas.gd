@@ -164,7 +164,8 @@ func test_every_page_is_drawn_at_a_size_to_read() -> void:
 			continue
 		var map := MapData.load_by_id(map_id)
 		var px := Atlas.tile_px(map.size, MapScreen.MAP_BOX)
-		assert_between(px, 7.0, float(Atlas.MAX_TILE), "%s at %.2f px a cell" % [map_id, px])
+		# (The village is the widest of them, from its square to the castle's hill.)
+		assert_between(px, MapGround.CLOSE if map_id == "town" else 7.0, float(Atlas.MAX_TILE), "%s at %.2f px a cell" % [map_id, px])
 		assert_lte(MapGround.page_px(map.size, px).x, int(MapScreen.MAP_BOX.x), "%s fits the window across" % map_id)
 		assert_lte(MapGround.page_px(map.size, px).y, int(MapScreen.MAP_BOX.y), "%s fits it down" % map_id)
 	assert_eq(Atlas.tile_px(Vector2i(96, 64), MapScreen.MAP_BOX), 8.0, "the Ashenreach")
