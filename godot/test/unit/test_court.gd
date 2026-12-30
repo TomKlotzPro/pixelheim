@@ -138,6 +138,8 @@ func test_who_sits_is_dressed_in_what_they_are_given() -> void:
 	add_child_autofree(seat)
 	var before := seat._halves[0].texture
 	Court.rule(GameState, "robe", "gown")
+	hero.drawing.dress()
+	assert_false(hero.drawing._shadow.visible, "who waits unseen before the throne casts none")
 	assert_not_same(seat._halves[0].texture, before)
 	assert_same(seat._halves[0].texture, HeroArt.texture(GameState.upkeep.hero_clad()))
 	GameState.new_game("Robin", "warrior")
