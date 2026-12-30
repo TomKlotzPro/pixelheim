@@ -98,6 +98,11 @@ func _letter(names: Array[Rect2]) -> void:
 			break
 		letter_px = size
 		for y in range(roundi(land.position.y) + size * 2, roundi(foot), 5):
+			# Only what a line there could lie on: the page's roads are some two hundred boxes.
+			var line := Rect2(land.position.x - 60.0, y - size, land.size.x + 120.0, size + 4.0)
+			var marked := marks.filter(line.intersects)
+			var named := names.filter(line.intersects)
+			var under_way := aside.filter(line.intersects)
 			for inset: float in [0.05, 0.08, 0.11, 0.14]:
 				var wide := minf(land.size.x * (1.0 - 2.0 * inset), said.length() * APART)
 				for shift: float in [0.0, -14.0, 14.0, -28.0, 28.0]:
@@ -107,7 +112,7 @@ func _letter(names: Array[Rect2]) -> void:
 					var cost := absf(y - size * 0.34 - land.get_center().y) + inset * 100.0 + absf(shift) + (LETTERS[0] - size) * 20.0
 					for box in boxes():
 						var under := box.grow(2.0)
-						cost += 4000.0 if marks.any(under.intersects) else 1000.0 if names.any(under.intersects) else 400.0 if aside.any(under.intersects) else 0.0
+						cost += 4000.0 if marked.any(under.intersects) else 1000.0 if named.any(under.intersects) else 400.0 if under_way.any(under.intersects) else 0.0
 						if cost >= best:
 							break
 					if cost < best:
