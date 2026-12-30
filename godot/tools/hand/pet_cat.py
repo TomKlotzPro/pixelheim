@@ -279,6 +279,15 @@ def letters(coat, shut):
     return k
 
 
+def reach(m, room):
+    """All of `room` that `m` can be walked to from."""
+    while True:
+        more = (m | grow(m)) & room
+        if (more == m).all():
+            return m
+        m = more
+
+
 class Cat:
     """One frame of one age: a stage, its build, and the way it goes."""
 
@@ -381,6 +390,16 @@ class Cat:
 
     def done(self):
         s, c, f = self.s, self.s.c, FUR[self.coat]
+        rim = np.zeros_like(c.a)
+        rim[[0, -1]] = rim[:, [0, -1]] = True
+        gap = ~c.a & ~reach(rim, ~c.a)
+        while gap.any():
+            one = np.zeros_like(gap)
+            one.flat[gap.argmax()] = True
+            one = reach(one, gap)
+            if shrink(one).sum() < 4:  # too thin to see through, between tail and thigh: a fold and not a hole
+                c.fill(one, HIDE, 0)
+            gap &= ~one
         s.c.c = np.where(c.a & ~s.hand & (c.glow < 0), tidy(c.c, c.a & ~s.hand & (c.glow < 0)), c.c)
         if self.coat == 'black':  # the light it has is a line along the top of it, a dimmer one down its left: over its bars too, and never a lone fleck
             hide = c.a & np.isin(c.c // 8, (RAMP[HIDE], RAMP[BAR]))
