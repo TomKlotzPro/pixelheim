@@ -10,7 +10,8 @@ class_name Tracks
 ## her shop is built (her row in npcs.json, its `until`). Pure rules; the words
 ## are story.json's `hortense`, what is drawn is TracksLayer's.
 
-const ID := "hortense"
+## Her row in npcs.json by the cart; at her counter she has her own, `hortense`.
+const ID := "reach_hortense"
 ## What the story ledger keeps: the prints followed, the sausage picked up,
 ## Sela overheard, the yaps heard, Hortense spoken to; and Hortense won over, which
 ## puts her shop on the projects board.

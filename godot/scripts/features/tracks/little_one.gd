@@ -22,6 +22,8 @@ var fed := false
 var sprite: AnimatedSprite2D
 var eyes: Sprite2D
 var _scared := false
+## Out for the first time, it says so once.
+var _glad := false
 
 
 func _init(of_kind := "dog") -> void:
@@ -72,7 +74,11 @@ func _physics_process(delta: float) -> void:
 	if position != to:
 		_play("walk", to.x - position.x)
 		position = position.move_toward(to, BOLTS * delta)
-	elif not hidden:
+		_glad = fed
+	elif _glad:
+		_glad = false
+		sprite.play("joy_right")
+	elif not hidden and not (sprite.is_playing() and sprite.animation == &"joy_right"):
 		var looks := hero.position.x - position.x if is_instance_valid(hero) else 1.0
 		_play("sleep" if fed and DayNight.is_night(GameState.world.steps) else "sit" if fed else "idle", looks)
 

@@ -3,11 +3,11 @@
 tracks-prints | --map town --at 42,12 --town-tier 1 --day 3 --hour 08:00 --wait 2 | map=town tracks=prints:drawn\.0 .* | town story
 tracks-prints-reach | --map overworld --at 48,39 --town-tier 1 --day 3 --hour 08:00 --wait 2 | map=overworld tracks=prints:drawn\.\d sausage:there cart:under\.under | travel story
 tracks-prints-noon | --map town --at 42,12 --town-tier 1 --day 3 --hour 12:30 --wait 2 | map=town tracks=prints:gone\.0 .* | town story
-tracks-prints-early | --map town --at 42,12 --town-tier 0 --day 3 --hour 08:00 --wait 2 | map=town tracks=prints:gone\.0 .* | town story
+tracks-prints-early | --map town --at 42,12 --town-tier 0 --day 3 --hour 08:00 --wait 2 | map=town tracks= | town story
 tracks-prints-followed | --map overworld --at 46,38 --town-tier 1 --day 3 --hour 08:00 --walk l,l,l,l,l,l,l,l,l,l,l,l --wait 0.5 --lang en | plate=Two sets of small prints\..* tracks=prints:drawn\.\d+ .* | town story travel
-tracks-prints-once | --map town --at 42,12 --town-tier 1 --day 4 --hour 08:00 --seen tracks_prints --wait 2 | map=town tracks=prints:gone\.0 .* | town story
+tracks-prints-once | --map town --at 42,12 --town-tier 1 --day 4 --hour 08:00 --seen tracks_prints --wait 2 | map=town tracks= | town story
 # The sausage on the path, picked up with E.
-tracks-sausage | --map overworld --at 35,36 --town-tier 1 --day 3 --hour 14:00 --keys s,e --wait 0.5 --lang en | plate=A sausage\..* tracks=.*sausage:gone.* | travel story
+tracks-sausage | --map overworld --at 32,37 --town-tier 1 --day 3 --hour 14:00 --keys s,e --wait 0.5 --lang en | plate=A sausage\..* tracks=.*sausage:gone.* | travel story
 # Sela to herself as the hero goes by, no mark for it; the yaps by the cart at night.
 tracks-grumble | --map town_inn --at 8,7 --town-tier 1 --day 3 --hour 14:00 --keys w,w,wait --wait 0.5 --lang en | map=town_inn tracks=.*said:Another sausage gone\. | town rooms story
 tracks-yaps | --map overworld --at 32,38 --town-tier 1 --day 3 --hour 22:00 --wait 3 --lang en | tracks=.*cart:.*said:\(.*\) | travel night story

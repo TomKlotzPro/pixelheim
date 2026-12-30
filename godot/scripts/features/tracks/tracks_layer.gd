@@ -17,13 +17,14 @@ const LIT := &"tracks_lit"
 ## The cells the cart blocks, its foot in the middle of their row; and its crates.
 const CART := Rect2i(26, 42, 4, 1)
 const CRATES := {Vector2i(26, 44): "crate_tipped", Vector2i(27, 45): "crate_empty"}
-## Where the sausage lies: on the path, in sight of the last prints and the cart.
-const DROPPED := Vector2i(35, 37)
+## Where the sausage lies: on the path at the corner of the wall, in sight of the
+## cart, and clear of the fields the village sows there as it grows.
+const DROPPED := Vector2i(32, 38)
 ## The way the prints go, in cells: by the inn's wall and out of the gate; then
 ## off the road onto the path, where they fade.
 const WAY := {
 	"town": [Vector2(42.7, 9.7), Vector2(42.4, 7.6), Vector2(41.3, 5.8), Vector2(40.5, 4.2), Vector2(40.3, 2.2)],
-	"overworld": [Vector2(48.3, 42.0), Vector2(47.9, 40.4), Vector2(46.6, 39.0), Vector2(44.6, 38.5), Vector2(41.6, 38.2), Vector2(39.4, 37.6)],
+	"overworld": [Vector2(48.3, 42.0), Vector2(47.9, 40.4), Vector2(46.6, 39.0), Vector2(44.6, 38.5), Vector2(41.6, 38.4), Vector2(38.4, 38.1)],
 }
 ## The ground a pair of prints covers, in pixels; how far each foot falls from the
 ## middle of its line; and the kitten's line from the puppy's. And how faint the
@@ -31,8 +32,8 @@ const WAY := {
 const STRIDE := {"paw_dog": 9.0, "paw_cat": 7.0}
 const FEET := {"paw_dog": 3.0, "paw_cat": 2.0}
 const APART := 9.0
-const INK := 0.62
-const FAINTEST := 0.3
+const INK := 0.64
+const FAINTEST := 0.4
 ## Where each of the two is, in pixels: under the cart, behind Hortense, and out
 ## in the open once they trust the hero.
 const KINDS := {"dog": "russet", "cat": "grey"}

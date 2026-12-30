@@ -131,15 +131,17 @@ func _won_over(world: World) -> void:
 
 # --- The report's field ---------------------------------------------------------
 
-## prints:<drawn or gone>.<cells walked over> sausage:<there or gone>
-## little:<where the puppy is>.<where the kitten is> cart:<standing or none> said:<the last words>
+## "" where nothing of it is, else prints:<drawn or gone>.<cells walked over> sausage:<there or gone>
+## cart:<where the puppy is>.<where the kitten is, or none for no cart> said:<the last words>
 func field_tracks(report: HarnessReport) -> String:
 	var tree := report.world.get_tree()
 	var out: PackedStringArray = []
 	var prints := tree.get_nodes_in_group(TracksLayer.PRINTS)
+	var little := tree.get_nodes_in_group(TracksLayer.LITTLE)
+	if prints.is_empty() and little.is_empty() and _said == "":
+		return ""
 	out.append("prints:%s.%d" % ["drawn" if prints.any(func(node: Node2D) -> bool: return node.visible) else "gone", _trodden.size()])
 	out.append("sausage:" + ("there" if not tree.get_nodes_in_group(TracksLayer.SAUSAGE).is_empty() else "gone"))
-	var little := tree.get_nodes_in_group(TracksLayer.LITTLE)
 	out.append("cart:" + ("none" if little.is_empty() else ".".join(little.map(func(one: LittleOne) -> String: return one.place()))))
 	if _said != "":
 		out.append("said:" + _said)

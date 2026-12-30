@@ -154,18 +154,20 @@ def crate_tipped():
 
 
 SAUSAGE = '''
-k............
-.kaa......kk.
-.waHaaaaabbck
-.wwbHHHabbbc.
-..wbbbbbbbcc.
-...ccbbbccc..
-.....cccc....'''.split()
+...........kk
+.........aabk
+.......aHHabb
+.....aHHabbbc
+...aHHabbbbc.
+..wHabbbbcc..
+.wwabbbcc....
+.wwbccc......
+..ww.........'''.split()
 
 
 def sausage():
     """One bite out of it, by somebody whose mouth was too small for the plan."""
-    c = Cel(17, 11)
+    c = Cel(17, 13)
     c.map(2, 2, SAUSAGE, {'a': C('ember', 4), 'H': C('ember', 5), 'b': C('ember', 3), 'c': C('ember', 2), 'k': C('ember', 1), 'w': C('petal', 3)})
     ink(c)
     return done(c, 8)
