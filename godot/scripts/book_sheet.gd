@@ -68,6 +68,47 @@ func stretch(on: Control, layer: String, at: Vector2, wide := 0.0, tall := 0.0) 
 	return node
 
 
+## `layer` as the paper under a panel's words (a StyleBox), as large as they
+## ask; of a strip, its frame `step`. The panel draws it by the nearest pixel.
+func under(layer: String, step := 0) -> Backing:
+	var out := Backing.new()
+	out.art = Book.texture(layer)
+	var strip: Array = _doc["strips"].get(layer + ".png", [out.art.get_width(), out.art.get_height(), 1])
+	out.part = Rect2(strip[0] * step, 0, strip[0], strip[1])
+	out.keeps = _doc["slices"][layer + ".png"]
+	return out
+
+
+## Its borders whole, what lies between them cut short or laid again.
+class Backing extends StyleBox:
+	var art: Texture2D
+	var part := Rect2()
+	## Its borders: left, top, right, bottom.
+	var keeps: Array = []
+	## What it is drawn on itself, or none.
+	var on: StyleBox
+
+	func _draw(item: RID, rect: Rect2) -> void:
+		if on != null:
+			on.draw(item, rect)
+		var room := (rect.size / PX).round()
+		for down: Array in _runs(part.size.y, room.y, keeps[1], keeps[3]):
+			for across: Array in _runs(part.size.x, room.x, keeps[0], keeps[2]):
+				var size := Vector2(across[2], down[2])
+				art.draw_rect_region(item, Rect2(rect.position + Vector2(across[0], down[0]) * PX, size * PX), Rect2(part.position + Vector2(across[1], down[1]), size))
+
+	## One way across it: [where it goes, where it is in the art, how long].
+	static func _runs(whole: float, room: float, first: float, last: float) -> Array:
+		var out := [[0.0, 0.0, first]]
+		var at := first
+		while at < room - last:
+			var long := minf(whole - first - last, room - last - at)
+			out.append([at, first, long])
+			at += long
+		out.append([room - last, whole - last, last])
+		return out
+
+
 static func _put(on: Control, node: TextureRect) -> TextureRect:
 	on.add_child(node)
 	return node

@@ -13,7 +13,7 @@ var _left: Array[Callable] = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for folder: String in ["", "shared/", "pack/", "journal/", "tree/%s/" % GameState.hero.role_id, "letters/", "ledger/", "shop/", "codex/"]:
+	for folder: String in ["", "shared/", "pack/", "journal/", "tree/%s/" % GameState.hero.role_id, "letters/", "ledger/", "shop/", "codex/", "map/"]:
 		for file in ResourceLoader.list_directory(Book.DIR + folder):
 			if file.ends_with(".png"):
 				_left.append(Book.texture.bind(folder + file.get_basename()))
