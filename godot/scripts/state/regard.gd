@@ -9,7 +9,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## A greeting each, then not again for so many seconds of play; and a word so
 ## many after the last one anybody said.
 const AGAIN_S := 300.0
-const WORD_S := 40.0
+const WORD_S := 60.0
 ## How near they pass, in pixels: a little over two cells, before E's plate
 ## (Folk.REACH) stands where the word would.
 const NEAR := 46.0

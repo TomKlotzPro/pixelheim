@@ -535,6 +535,8 @@ func _physics_process(delta: float) -> void:
 	var moved := (position - _was).length()
 	_was = position
 	if moved > 0.0:
+		if greeting:
+			_greets.kill()
 		gait.walk(_step_dir, moved, delta)
 		return
 	if greeting:
