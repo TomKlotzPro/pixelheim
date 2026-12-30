@@ -365,6 +365,16 @@ func _tell(next: MapData, arrival: Vector2i, how: int, changing: bool, first_vis
 		world.camera_rig.set_bounds(_bounds_of(next), Passage.does(how, Passage.PLACED))
 
 
+## What was built since, and a hub grown since the hero was last there: each has
+## its tour. Through the village's gate, once they have walked in: it holds the
+## world, and them under the arch with it.
+func _tell_news() -> void:
+	while world.crossing.passing:
+		await get_tree().process_frame
+	world.stage.play_reveals()
+	world.stage.play_hub_tour()
+
+
 ## What the camera is held in on `map`: a room is drawn a row over its cells,
 ## its back wall's coping, and its last row is the yard past its door; so it
 ## stands between the Next line and the dock, which cover neither its windows
@@ -379,9 +389,7 @@ func _wake(next: MapData, how: int, changing: bool, leaving: bool) -> void:
 	# What the hero's back brings (a frame's end from now: an arrival under
 	# cover is still on its way before this, and they would be dropped).
 	if Passage.does(how, Passage.NEWS):
-		world.stage.play_reveals.call_deferred()
-		# A hub grown since the hero was last there has its tour.
-		world.stage.play_hub_tour.call_deferred()
+		_tell_news.call_deferred()
 	# Not where a story's arrival has already set another place (staged, it
 	# had a frame to): the scene's end brings the foes back (Cutscene).
 	if leaving and world.map == next:

@@ -47,3 +47,17 @@ func test_going_under_the_ground_keeps_the_dark_and_coming_up_dissolves() -> voi
 	var cellars := MapData.load_by_id("cellars")
 	assert_true(Ways.goes_under(room, cellars), "Captain Hale's stair down to the cellars")
 	assert_false(Ways.goes_under(cellars, room), "and back up into his hall")
+
+
+func test_the_gate_s_picture_is_the_view_and_no_more() -> void:
+	# A dense screen's window (1500x900 at two pixels a point), its canvas kept 1280x720.
+	var screen: SubViewport = add_child_autofree(SubViewport.new())
+	screen.size = Vector2i(3000, 1688)
+	screen.size_2d_override = Vector2i(1280, 720)
+	screen.size_2d_override_stretch = true
+	assert_almost_eq(Vector2(PlaceLeft.pixels(screen)), Vector2(3000, 1688), Vector2.ONE)
+
+
+func test_the_place_left_melts_on_while_a_screen_holds_the_world() -> void:
+	var left: PlaceLeft = autofree(PlaceLeft.new())
+	assert_eq(left.process_mode, Node.PROCESS_MODE_ALWAYS)
