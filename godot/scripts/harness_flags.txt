@@ -32,7 +32,7 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --built | <ids> | those village projects built too, whatever the age (PIX-283: --town-tier 0 --built the_inn is the Ashes with only Sela's inn rebuilt)
 --prologue | <n> | the Night of Ash at its step n (harness runs skip it otherwise)
 --bells | <n> | the Night of Bells at its beat n (PIX-253 step 9: 1 the lanterns, 2 the embers and roofs, 3 Fafnyr on the square): the story set up to it in a Village building its Town, the night begun on the town map and moved on; the report adds bells=, lit=, burning= and jobs= | bells | 30
---house-tier | <n> | the hero's house at that tier
+--house-tier | <n> | a house of the hero's, at that tier
 --day | <n> | the world's clock on the morning of day n: that day's patches (PIX-250) and weather; the report adds day= and patches=
 --hour | <hh:mm> | the world's clock at that hour of the run's day (a day runs from six to six: 05:30 is its last half hour), set before the first map: its light, its mist, its lamps and windows and its folk as that hour has them, and the cell --at stands the hero on no walk that would turn the clock on (PIX-526) | hour | 121
 --folk-at | <villager@x,y> | that villager standing still on that cell of their own map all day, set before the first map (PIX-692: Ana beside the house door, Odile by a signpost, the E cap over what E takes and not over them)

@@ -31,7 +31,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | lamps, stalls, carts, fences, finds | `things.py`, which packs every `things_*.py` | `things` | `HamletArt`, `PropsLayer`, `MapProps` |
 | decks of piers and bridges | `things_harbour.py`, run by itself | `decks.png` | `PunyTerrain.deck` |
 | walls, gates, cave mouths, ship | `places.py`, which packs every `places_*.py` | `places` | `Rampart`, `GateArt`, `EntranceArt`, `HouseArt` |
-| houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py` | `houses_*` | `HouseArt` |
+| houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hero.py`, `houses_hubs.py`, `houses_sites.py` | `houses_*` | `HouseArt` |
 | the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
 | a story scene's props, the five keepsakes, Bram's beam | `story.py` | `story` | `Cutscene` (a `prop` step), `LampArt.five`, `Npc._pin` |

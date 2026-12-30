@@ -278,10 +278,7 @@ func step_rebuilt() -> void:
 
 
 func step_standing() -> void:
-	# A new name for the courier, told as they walk in by day; `--house-tier`
-	# is a house of theirs.
-	if flags.has("--house-tier"):
-		GameState.settlement.house["owned"] = true
+	# A new name for the courier, told as they walk in by day.
 	world.stage.note_standing()
 	world.stage.play_reveals()
 	await h.get_tree().create_timer(1.6).timeout
