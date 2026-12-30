@@ -249,11 +249,12 @@ func test_a_fire_put_out_goes_and_its_ruin_smoulders() -> void:
 
 
 ## The pail hangs from a hand in every frame of a hero who carries water, and
-## is flung: no two frames of the throw have it in the same place.
+## is flung: no two frames of the throw have it in the same place. A throw
+## faces one of the four ways.
 func test_the_pail_is_in_hand_and_flung() -> void:
 	var rig := FigureArt.table(FigureArt.RIG)
 	for way: String in HeroArt.FACINGS:
-		for action: String in ["idle", "walk", "throw"]:
+		for action: String in ["idle", "walk", "throw"] if way in Figures.DIRS else ["idle", "walk"]:
 			var seen := {}
 			for frame in int(rig[action]["frames"]):
 				var pail := HeroArt.pail(action + "_" + way, frame, true)
