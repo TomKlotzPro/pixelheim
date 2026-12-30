@@ -138,7 +138,8 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 1. Write its row in `quests` of `progression.json`: who gives it, `objective`, `reward`, and its words (`ask`, `accepted`, `completed`).
 2. `opensAfter` names the main step or the quest it waits for. A side quest waits until the hero can finish it.
 3. Its objective's kind (`kill`, `deliver`, `deliverTo`, `craft`, `hunt`, `relics`, `escort`) tells `Bearing` where the arrow, the map and the journal lead. A new kind needs its lead there.
-4. What it asks for must lie this side of the gates then open.
+4. What a taken delivery still lacks drops for sure (`Questing.still_asked`); a counter tags it and asks once before buying it (`SellTab._wanted`); a ware whose better twin waits in the pack goes on with E (`Trade.waiting`).
+5. What it asks for must lie this side of the gates then open.
 
 - The main story is `mainQuest`: chapters of steps, each met by what the save holds (`MainQuest`). A hero who ran ahead is never sent back. An errand among them is `optional`.
 - How its words are written, what its find says and what the village answers are in `story.md`.

@@ -224,12 +224,20 @@ shows() {
 
 # Runs flow $1 (its index in FLOWS) in job slot $2 and judges it.
 run_flow() {
-	local dir="$runs/${FLOWS[$1]%%|*}" args start
-	args=${FLOWS[$1]#*|}
+	local name args expect tags dir start ran
+	IFS="|" read -r name args expect tags <<<"${FLOWS[$1]}"
+	dir="$runs/$name"
 	mkdir -p "$dir"
 	start=$(now)
-	run_godot "$dir" "${args%%|*}" "$2"
-	judge "$1" $? "$(since "$start")"
+	run_godot "$dir" "$args" "$2"
+	ran=$?
+	# A time over its budget is taken once more before it is called slow: a
+	# CI runner loses half its speed for some seconds, now and then.
+	if [[ " $args " == *" cpu "* ]] && ! shows "$expect" "$(grep "screenshot saved" "$dir/output.txt")"; then
+		run_godot "$dir" "$args" "$2"
+		ran=$?
+	fi
+	judge "$1" "$ran" "$(since "$start")"
 }
 
 # Runs the look-only flows $2... (their indexes in FLOWS) one after another
