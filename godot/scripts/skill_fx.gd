@@ -41,7 +41,7 @@ const ROLL_PIECES := 11
 ## of the ground row after row, this far apart, px, and as thick along a row as
 ## this share of its width.
 const ROW := 20.0
-const ROW_THICK := 0.85
+const ROW_THICK := 0.75
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
@@ -128,7 +128,8 @@ func again(skill: Dictionary, centre: Vector2, wide: float, foes: Array) -> void
 	_note(look["field"])
 	if GameState.settings.reduce_motion:
 		return
-	var many := maxi(int(look["many"]) / 2, 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
+	# As thick a shower over a wide ground as over a foe's own.
+	var many := maxi(roundi(int(look["many"]) / 2.0 * maxf(wide / SHOWER_WIDE, 1.0)), 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
 	for nth in many:
 		var spot := centre + Vector2.from_angle((_struck + nth) * 2.4) * wide * sqrt((nth + 0.5) / many)
 		if not _open(spot):
@@ -150,6 +151,10 @@ static func looping(strip: String, who: Node2D) -> AnimatedSprite2D:
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
 	sprite.position = _on(who, strip) if who != null else ON_GROUND - Vector2(0, float(ItemIcons.spell(strip).get("ground", 0.0)))
+	# What comes up first goes round from its "rests" once it has.
+	var rests := int(ItemIcons.spell(strip).get("rests", 0))
+	if rests > 0:
+		sprite.animation_looped.connect(sprite.set_frame.bind(rests))
 	sprite.play()
 	return sprite
 

@@ -9,9 +9,9 @@ extends Node2D
 
 const COMES := 0.2
 const GOES := 0.35
-## The ring's edge, and the ground within it.
+## The ring's edge; the ground within it is lit as much as its look says
+## ("within").
 const EDGE := 0.7
-const WITHIN := 0.13
 
 static var _rings := {}
 
@@ -37,7 +37,7 @@ static func begin(skill: Dictionary, hero: Player, centre: Vector2, wide: float)
 	shown.global_position = centre.round()
 	if wide > 0.0:
 		var ring := Sprite2D.new()
-		ring.texture = _ring(roundi(wide))
+		ring.texture = _ring(roundi(wide), float(look["within"]))
 		ring.position.y = FigureArt.GROUND
 		ring.modulate = Color(String(look["light"])) if look["light"] != "" else UiStyle.GOLD
 		Lights.unshade(ring)
@@ -50,7 +50,8 @@ static func begin(skill: Dictionary, hero: Player, centre: Vector2, wide: float)
 	if look["stands"] != "" and not GameState.settings.reduce_motion:
 		shown._stands = SkillFx.looping(look["stands"], null)
 		hero.world.actors.add_child(shown._stands)
-		shown._stands.global_position = centre.round()
+		# Behind whoever cast it there.
+		shown._stands.global_position = centre.round() + Vector2.UP
 		shown.tree_exiting.connect(shown._stands.queue_free)
 	return shown
 
@@ -67,9 +68,10 @@ func _process(delta: float) -> void:
 
 
 ## A ring `wide` px round on whole pixels, white to be coloured: its edge in
-## short strokes, the ground within barely lit. One a width.
-static func _ring(wide: int) -> ImageTexture:
-	if not _rings.has(wide):
+## short strokes, the ground `within` barely lit, or darkened. One a width.
+static func _ring(wide: int, within: float) -> ImageTexture:
+	var key := [wide, within]
+	if not _rings.has(key):
 		var art := Image.create_empty(wide * 2 + 1, wide * 2 + 1, false, Image.FORMAT_RGBA8)
 		for y in art.get_height():
 			for x in art.get_width():
@@ -78,6 +80,6 @@ static func _ring(wide: int) -> ImageTexture:
 				if far > wide:
 					continue
 				var stroke := fposmod(off.angle() * wide / 11.0, 1.0) < 0.62
-				art.set_pixel(x, y, Color(1, 1, 1, EDGE if far > wide - 1.0 and stroke else WITHIN))
-		_rings[wide] = ImageTexture.create_from_image(art)
-	return _rings[wide]
+				art.set_pixel(x, y, Color(1, 1, 1, EDGE if far > wide - 1.0 and stroke else within))
+		_rings[key] = ImageTexture.create_from_image(art)
+	return _rings[key]
