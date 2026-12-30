@@ -1583,7 +1583,7 @@
       "slot": "offhand",
       "set": "dawnwatch",
       "grants": {"strength": 1},
-      "tint": [0.98, 0.86, 0.56],
+      "tint": [1.0, 0.95, 0.82],
       "shape": "kite"
     },
     "starweave_hat": {
@@ -2734,7 +2734,7 @@
       }
     },
     "crownsguard": {
-      "name": "The Crown's Own",
+      "name": "Crown's Own",
       "region": "town",
       "pieces": ["crownsguard_helm", "crownsguard_plate", "crownsguard_gauntlets", "crownsguard_boots", "crownsguard_shield"],
       "bonuses": {"3": {"grants": {"strength": 2, "dexterity": 1}}, "5": {"grants": {"strength": 3, "dexterity": 1}, "armor": 5, "quirk": "beside"}}
