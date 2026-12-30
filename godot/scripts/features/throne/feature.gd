@@ -46,6 +46,8 @@ func every_second(world: World) -> void:
 			villager.queue_free()
 		else:
 			villager.gather_at = door
+			# Heard already: no "!" on the way out.
+			villager.data.erase("waits")
 	for who: Dictionary in due.values():
 		# Not onto the hero, on the mat.
 		if world.player_cell != door:
