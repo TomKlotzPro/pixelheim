@@ -24,6 +24,13 @@
 # west and east walls are the fields outside, the road running on north out
 # of the gate, three wide, between its towers (Rampart), a torch either side
 # of it inside.
+# Past the old east wall (2026-12-30) the map runs on seventy-two columns: the
+# country as it lies before the Town, a cart track through a wood and its
+# glades, then a meadow, up to the old ruin on its hill, a pond below. What the
+# ages lay over it (the east gate opened, the avenue, the quarter's streets,
+# the esplanade) is town.json's `land` and `houses`; the castle stands on the
+# ruin's own cells (HouseArt draws the one or the other). The first eighty-four
+# columns moved nowhere: the game, its data and its flows know them by number.
 #   python3 godot/tools/mapgen.py town
 id town
 spawn 40 30
