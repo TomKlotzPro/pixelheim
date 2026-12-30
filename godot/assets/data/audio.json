@@ -278,6 +278,7 @@
   "voices": {
     "wolf": "wolf",
     "frost_wolf": "wolf",
+    "dog": "wolf",
     "slime": "slime",
     "king_slime": "slime",
     "yeti": "bigbeast",

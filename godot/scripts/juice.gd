@@ -111,6 +111,11 @@ static func flash(sprite: CanvasItem, seconds := FLASH_SECONDS) -> void:
 	sprite.create_tween().tween_method(_setter(material, "flash"), 1.0, 0.0, seconds)
 
 
+## How white `sprite` stands, its ink kept, 0 to 1, set on it (`flash`).
+static func shines(sprite: CanvasItem) -> Callable:
+	return _setter(sprite.material as ShaderMaterial, "flash")
+
+
 ## Dissolves `sprite` into embers of `color` over `seconds`; the tween, to
 ## chain what follows.
 static func dissolve(sprite: CanvasItem, color: Color, seconds := DISSOLVE_SECONDS) -> Tween:

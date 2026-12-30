@@ -1,8 +1,8 @@
 class_name EnemyAttack
 extends RefCounted
 ## areas: combat
-## Whom a foe fights, and its blows at them (Enemy.attack): the hero, their
-## companion or an escort's wagon; the bite, told by a crouch before it
+## Whom a foe fights, and its blows at them (Enemy.attack): the hero, who walks
+## with them or an escort's wagon; the bite, told by a crouch before it
 ## lands; a shooter's shot, told by a glow before it flies; and its blow
 ## drawn back while any move is told, its brains' among them.
 
@@ -15,13 +15,14 @@ const LEAN_SKEW := 0.22
 var foe: Enemy
 ## Whether it goes for the wagon now (Enemy.quarry), nearer than the hero.
 var _at_quarry := false
-## Whether it goes for the hero's companion now rather than the hero
+## The friend of the hero's it goes for now rather than the hero
 ## (Fought.goes_for_companion), until when it keeps to the one it picked, and
-## when each of them last struck it (EnemyWounds).
-var at_companion := false
+## when the hero and a friend last struck it, and which friend (EnemyWounds).
+var friend: Companion
 var _keeps_until := -100.0
 var hero_struck := -100.0
 var companion_struck := -100.0
+var struck_by: Companion
 ## Seconds until a told bite lands; negative while no bite is coming. It is
 ## told once the hero is within EnemyStance.bite_tell, and lands if they're
 ## still within bite_lands. Whether it may tell another yet
@@ -44,10 +45,15 @@ func _init(of: Enemy) -> void:
 	foe = of
 
 
-## Who it fights now: the hero, or the companion walking with them. Its
-## bite, its shot and its moves are all aimed at this one.
+## Who it fights now: the hero, or a friend walking with them. Its bite, its
+## shot and its moves are all aimed at this one.
 func target() -> Node2D:
-	return foe.world.companion if at_companion and Fought.up(foe.world.companion) else foe.world.player
+	return friend if at_friend() else foe.world.player
+
+
+## Whether it is on a friend of the hero's, there and on their feet.
+func at_friend() -> bool:
+	return is_instance_valid(friend) and Fought.up(friend)
 
 
 ## Looks again at who to fight: whoever struck it last, else the hero
@@ -56,16 +62,31 @@ func target() -> Node2D:
 ## off by the companion, Greymaw's wolves left a warrior who stood still to
 ## win one fight in seven.
 func pick() -> void:
-	if foe.called or not Fought.up(foe.world.companion):
-		at_companion = false
-		return
+	if foe.called or not at_friend():
+		friend = null
 	var now := GameClock.played()
-	if now < _keeps_until or tell_left >= 0.0 or aim_left >= 0.0 or (foe.trick != null and foe.trick.state != ""):
+	if foe.called or now < _keeps_until or _telling():
 		return
-	var on := Fought.goes_for_companion(now - hero_struck, now - companion_struck)
-	if on != at_companion:
-		at_companion = on
-		_keeps_until = now + (Fought.ON_COMPANION_SECONDS if on else Fought.ON_HERO_SECONDS)
+	var on: Companion = null
+	if is_instance_valid(struck_by) and Fought.up(struck_by) and Fought.goes_for_companion(now - hero_struck, now - companion_struck):
+		on = struck_by
+	if on != friend:
+		friend = on
+		_keeps_until = now + (Fought.ON_HERO_SECONDS if on == null else Fought.ON_COMPANION_SECONDS)
+
+
+func _telling() -> bool:
+	return tell_left >= 0.0 or aim_left >= 0.0 or (foe.trick != null and foe.trick.state != "")
+
+
+## Barked at by `by`, it goes for them so long; false in the middle of what it
+## tells, or for one that came for the hero.
+func turned_on(by: Companion, seconds: float) -> bool:
+	if foe.called or foe.boss_like or _telling():
+		return false
+	friend = by
+	_keeps_until = GameClock.played() + seconds
+	return true
 
 
 ## Where the chase goes: who it fights, or the wagon when that is nearer

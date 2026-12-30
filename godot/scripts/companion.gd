@@ -230,6 +230,16 @@ func most() -> int:
 	return int(GameState.hero.stats["maxHp"])
 
 
+## What their line on the HUD says, and the head before it, if any
+## (CompanionPlate).
+func title() -> String:
+	return called
+
+
+func head() -> Texture2D:
+	return null
+
+
 func down() -> bool:
 	return _down_left > 0.0
 
@@ -395,9 +405,18 @@ func plan(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 # --- Fighting -----------------------------------------------------------------
 
 ## The hero struck a foe for `took`: he is in it with them a while.
-func hero_fights(took: int) -> void:
+func hero_fights(took: int, _foe: Enemy = null) -> void:
 	_hero_fought = GameClock.played()
 	hero_dealt += took
+
+
+## Whether a foe he strikes turns on him, and what his blow sounds like.
+func minded() -> bool:
+	return true
+
+
+func thud() -> String:
+	return "cheese_thud"
 
 
 ## A last-instant roll (`foe` null: the nearest hunting them, a named one
@@ -600,7 +619,7 @@ func _strike(foe: Enemy) -> void:
 		Sound.play("strike")
 		world.fx.dust(foe.global_position)
 		world.camera_rig.hit_stop(Juice.STOP)
-	foe.wounds.take_help(Bestiary.through_armor(raw, int(foe.fighter["defense"])), global_position, _heavy)
+	foe.wounds.take_help(Bestiary.through_armor(raw, int(foe.fighter["defense"])), self, _heavy)
 	dealt += maxi(0, had - int(foe.fighter["hp"]))
 
 

@@ -5,7 +5,11 @@ extends Companion
 ## on every map but on a story's night. It walks a few steps behind them and to
 ## one side, over open ground by the companion's own ways, with no body either:
 ## it is in nobody's way. The hero stopped, it looks about, sits down, then
-## sleeps, at the foot of a bed where there is one.
+## sleeps, at the foot of a bed where there is one. It fights as pets.json
+## says (`fights`), once the hero does and as long as they do: one that guards
+## goes for the foe nearest them, its bark turning others on it; one that
+## pounces waits for their blow, strikes the same foe hard and is back at their
+## side. Struck too often it lies down till the fight is over: it never dies.
 
 ## How far from the hero it keeps, past half its own body; its place's share of
 ## that behind them and to their side; and how fast that place swings round as
@@ -31,6 +35,40 @@ const BED_NEAR := 5
 const BED_BESIDE := 2
 const NO_CELL := Vector2i(-1, -1)
 const FADES_S := 0.3
+## A blow drawn back so long, a pounce sooner; when it lands and how long its
+## picture is held; the leap it is thrown with, and how far past its own body
+## and half the foe's it reaches.
+const DRAWN := 0.34
+const DRAWN_POUNCE := 0.16
+const LANDS := 0.08
+const HELD := 0.32
+const LUNGE := 5.0
+const BITES := 2.0
+## A pounce's dash.
+const DASH := 260.0
+## Its bark: how far it is heard, how long who turned keeps to it, and how
+## long before the next.
+const BARK_NEAR := 5.0 * MapView.TILE
+const BARK_HOLDS := 4.0
+const BARK_EVERY := 8.0
+## What it says is quiet, and higher the smaller it is.
+const VOICE_DB := -7.0
+const VOICE := [1.5, 1.32, 1.15, 1.0, 0.88]
+## Nothing hunting them for so long, it gets up, or grows.
+const UP_AFTER := 1.5
+## Stroked: so far past its place the hero reaches it, and how long it is glad.
+const HAND_OUT := 14.0
+const GLAD_S := 0.9
+## Growing: it shakes itself, the light comes in, and it is the next one as
+## that goes; from no further than this off the hero.
+const SHAKES_S := 0.9
+const TURNS_S := 0.3
+const LIGHT_GOES_S := 0.8
+const GROWS_NEAR := 6.0 * MapView.TILE
+const GROWS_LIGHT := Color(1.0, 0.84, 0.52)
+
+## Its head's share of its height, for the HUD.
+const HEAD := 0.56
 
 ## Its kind (pets.json), and the age it is drawn at.
 var id := ""
@@ -46,7 +84,19 @@ var _getting_up := 0.0
 var _quiet := 0.0
 var _look_left := 0.0
 var _shadow: Sprite2D
+var _face: Texture2D
 var _by_bed := NO_CELL
+## How it fights at its age (Pets.fights).
+var fights := {}
+var _lies := false
+## The foe the hero struck last, by id, and whether that blow is still to be
+## followed by a pounce.
+var _struck := 0
+var _follows := false
+var _held := 0.0
+var _next_bark := 0.0
+## The moment it grows in, while it runs.
+var _growing: Tween
 
 
 ## The hero's animal beside them, and nobody where they have none or on a
@@ -70,6 +120,8 @@ static func keep(on: World, placed := false) -> void:
 		placed = true
 	if placed:
 		on.pet.come_up()
+	elif on.pet._may_grow():
+		on.pet.grow()
 
 
 func _ready() -> void:
@@ -89,11 +141,13 @@ func wear(at_age: int) -> void:
 	var mine := Pets.kept(GameState.settlement, id)
 	called = mine["name"]
 	var art := Pets.sheet(id, age, mine["coat"])
+	fights = Pets.fights(id, age)
 	half = FigureArt.width(art) / 2.0
 	near = OFF + half * 0.9
 	sprite.sprite_frames = Figures.frames(art)
 	sprite.position = Vector2(0, Figures.lift(art))
 	gait = Gait.new(sprite, art)
+	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
 	if _shadow != null:
 		_shadow.queue_free()
 	_shadow = EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y)
@@ -102,9 +156,29 @@ func wear(at_age: int) -> void:
 	play("idle")
 
 
+## Its head, out of its own drawing as it walks to the right: the far end of
+## it, from its highest ink down.
+func _portrait(frame: AtlasTexture) -> Texture2D:
+	var whole := Ink.used(frame)
+	var side := ceili(whole.size.y * HEAD)
+	var end := Rect2i(whole.end.x - side, whole.position.y, side, whole.size.y)
+	var top := whole.position.y + Ink.pixels(frame).get_region(end).get_used_rect().position.y
+	return Ink.part(frame.atlas, Rect2(frame.region.position + Vector2(end.position.x, top), Vector2(side, side)))
+
+
+func head() -> Texture2D:
+	return _face
+
+
+func title() -> String:
+	return "%s · %s" % [called, Text.t("Lv %d") % Pets.level(GameState.settlement, id)]
+
+
 ## At the hero's side, whatever is between; at the foot of the bed they have
 ## just slept in, asleep.
 func come_up() -> void:
+	if down():
+		get_up(UP_WITH)
 	var hero := world.player.global_position
 	_ahead = world.player.facing
 	_hero_was = hero
@@ -124,6 +198,8 @@ func come_up() -> void:
 
 ## A night slept: whole again, and found at the foot of the bed.
 func _rested() -> void:
+	if down():
+		get_up(1.0)
 	hp = most()
 	if is_inside_tree() and _bed_foot(BED_BESIDE) != NO_CELL:
 		come_up()
@@ -139,11 +215,26 @@ func _physics_process(delta: float) -> void:
 		_still_for = 0.0
 		_by_bed = NO_CELL
 		_ahead = Vector2.from_angle(rotate_toward(_ahead.angle(), went.angle(), SWINGS * delta))
-	_mend(delta)
+	if grows():
+		return
 	if global_position.distance_to(hero) > LOST:
 		come_up()
+	if down():
+		if not world.foes.in_fight(UP_AFTER) and not world.player.dead:
+			get_up(UP_WITH)
 		return
-	_follow(delta)
+	if _wind >= 0.0:
+		_bring_down(delta)
+		return
+	if _held > 0.0:
+		_held -= delta
+		return
+	_mend(delta)
+	var foe := _pick_foe()
+	if foe != null:
+		_fight(foe, delta)
+	else:
+		_follow(delta)
 
 
 # --- Walking ------------------------------------------------------------------
@@ -198,7 +289,10 @@ func _place(hero: Vector2) -> Vector2:
 func _stand(delta: float) -> void:
 	if not (gait.rest(delta) or not gait.walking):
 		return
-	_quiet = 0.0 if world.foes.in_fight(Foes.CALM_S) else _quiet + delta
+	if world.foes.in_fight(Foes.CALM_S):
+		_bristle()
+		return
+	_quiet += delta
 	if _quiet > SITS_AFTER and _by_bed == NO_CELL and _still_for > SITS_AFTER:
 		_by_bed = _bed_foot(BED_NEAR)
 	if _quiet > SLEEPS_AFTER or (_by_bed != NO_CELL and _quiet > LOOKS.x):
@@ -237,6 +331,287 @@ func play(anim: String) -> void:
 	var wanted := Figures.pick(sprite.sprite_frames, anim, FigureArt.side(sprite, facing))
 	if sprite.animation != wanted or (not sprite.is_playing() and sprite.sprite_frames.get_animation_loop(wanted)):
 		sprite.play(wanted)
+
+
+# --- Stroked, and grown -----------------------------------------------------------
+
+## Whether the hero stands near enough to stroke it, no foe about: E does, with
+## nothing else at hand (Interaction).
+func in_reach() -> bool:
+	return not down() and not grows() and not world.player.dead and not world.foes.in_fight(UP_AFTER) \
+			and global_position.distance_to(world.player.global_position) <= near + HAND_OUT
+
+
+## Whether they have turned to it, for the prompt over it: it is always by.
+func faced() -> bool:
+	return _still_for > 0.3 and not _going and world.player.facing.dot(world.player.global_position.direction_to(global_position)) > 0.7
+
+
+## The hero's hand on it: its joy, and a little light.
+func stroke() -> void:
+	var to := global_position - world.player.global_position
+	world.player.face(to)
+	world.player.drawing.reach()
+	facing = "left" if to.x > 0.0 else "right"
+	_going = false
+	_quiet = 0.0
+	_held = GLAD_S
+	play("joy")
+	PetLight.heart(self, Vector2(0, _top() - 9.0))
+	Sound.play("skill_docked", true, 1.0, VOICE_DB)
+
+
+## The top of its back as it stands, from its node.
+func _top() -> float:
+	return Ink.crown(sprite.sprite_frames, ["idle_down"], sprite.position)
+
+
+## Where it is drawn, for the E cap over it.
+func figure() -> Rect2:
+	return Rect2(global_position + Vector2(-half, _top()), Vector2(half * 2.0, FigureArt.GROUND - _top()))
+
+
+func grows() -> bool:
+	return _growing != null and _growing.is_valid()
+
+
+## Old enough for its next age, and the moment calm.
+func _may_grow() -> bool:
+	return not grows() and age < Pets.age(GameState.settlement, id) and not down() and is_visible_in_tree() and not world.player.dead \
+			and not world.foes.in_fight(UP_AFTER) and global_position.distance_to(world.player.global_position) < GROWS_NEAR
+
+
+## It stops, shakes itself, the light comes in to it, and it stands there the
+## next one. The world goes on round it; Esc has done with it.
+func grow() -> void:
+	var to := Pets.age(GameState.settlement, id)
+	_going = false
+	_wind = -1.0
+	play("idle")
+	_growing = create_tween()
+	if not GameState.settings.reduce_motion:
+		var rest := sprite.position
+		var flash := Juice.shines(sprite)
+		PetLight.gather(self, Vector2(0, _top() / 2.0), near + 14.0, SHAKES_S + TURNS_S)
+		for shake in 8:
+			_growing.tween_property(sprite, "position:x", rest.x + (1.5 if shake % 2 == 0 else -1.5), SHAKES_S / 9.0)
+		_growing.tween_property(sprite, "position:x", rest.x, SHAKES_S / 9.0)
+		_growing.parallel().tween_method(flash, 0.0, 1.0, TURNS_S)
+		_growing.tween_callback(_grown.bind(to))
+		_growing.tween_method(flash, 1.0, 0.0, LIGHT_GOES_S).set_ease(Tween.EASE_IN)
+	else:
+		_growing.tween_callback(_grown.bind(to))
+	_growing.tween_callback(play.bind("joy"))
+	_growing.tween_interval(GLAD_S)
+
+
+func _grown(to: int) -> void:
+	wear(to)
+	hp = most()
+	var middle := global_position + Vector2(0, _top() / 2.0)
+	world.fx.skill_flash(middle, GROWS_LIGHT, true, self, 0.2)
+	world.fx.float_text(Text.t("%s has grown") % called, global_position + Vector2(0, _top() - 16.0), UiStyle.GOLD, true, self)
+	Sound.play("ascend_flare")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if grows() and event.is_action_pressed("menu"):
+		_growing.custom_step(SHAKES_S + TURNS_S + LIGHT_GOES_S + GLAD_S)
+		get_viewport().set_input_as_handled()
+
+
+# --- Fighting -----------------------------------------------------------------
+
+func most() -> int:
+	return maxi(1, roundi(super() * float(fights["health"])))
+
+
+func pounces() -> bool:
+	return fights["kind"] == "pounces"
+
+
+func minded() -> bool:
+	return int(fights["draws"]) > 0
+
+
+func thud() -> String:
+	return "hit_blade"
+
+
+func hero_fights(took: int, foe: Enemy = null) -> void:
+	super(took, foe)
+	if foe != null:
+		_struck = foe.get_instance_id()
+		_follows = true
+
+
+## A foe about, and the hero not yet at it: it stands its hackles up, or
+## crouched, its eye on the nearest.
+func _bristle() -> void:
+	_quiet = 0.0
+	var foe := _nearest(global_position, _there)
+	if foe != null:
+		facing = Gait.dir_of(foe.global_position - global_position)
+	play("windup" if foe != null else "idle")
+
+
+## The one it is at till it has struck it, else the nearest to the hero, or for
+## one that pounces the one they struck; nobody once they have left off
+## fighting.
+func _pick_foe() -> Enemy:
+	if GameClock.played() - _hero_fought > HELPS_SECONDS or world.player.dead:
+		return null
+	var at := instance_from_id(_struck if pounces() else foe_id) as Enemy
+	if at == null or not _fights(at):
+		at = _nearest(world.player.global_position, _fights)
+	foe_id = at.get_instance_id() if at != null else 0
+	return at
+
+
+## Up to its side and at it; one that pounces keeps by the hero till they have
+## struck and it has its breath back.
+func _fight(foe: Enemy, delta: float) -> void:
+	var ready := GameClock.played() >= _next_blow
+	if pounces() and not (ready and _follows):
+		_follow(delta)
+		return
+	if _bark():
+		return
+	var at := foe.global_position
+	var reach := reach_of(foe)
+	if absf(at.x - global_position.x) > reach + 3.0 or absf(at.y - global_position.y) > 8.0:
+		_walk_to(_flank(at, reach), DASH if pounces() else HURRY, delta)
+	elif gait.rest(delta) or not gait.walking:
+		facing = _side_of(foe)
+		play("idle")
+	if ready and global_position.distance_to(at) <= reach + 6.0:
+		_raise(foe, false)
+
+
+func reach_of(foe: Enemy) -> float:
+	return Enemy.body_of(foe.fighter).x / 2.0 + half + BITES
+
+
+## The side of a foe at `at` it strikes from, as it is drawn: left or right of
+## it, the nearer one the hero isn't on, nor the companion.
+func _flank(at: Vector2, reach: float) -> Vector2:
+	var best := at
+	var least := INF
+	for spot: Vector2 in [at + Vector2(reach, 1), at + Vector2(-reach, 1)]:
+		var cost := global_position.distance_to(spot)
+		for other: Node2D in [world.player, world.companion]:
+			if other != null and other.global_position.distance_to(spot) < near:
+				cost += 4.0 * MapView.TILE
+		if cost < least and Packs.walks_straight(world.map, at, spot):
+			least = cost
+			best = spot
+	return best
+
+
+func _side_of(foe: Enemy) -> String:
+	return "right" if foe.global_position.x > global_position.x else "left"
+
+
+func _raise(foe: Enemy, _heavy_one: bool) -> void:
+	foe_id = foe.get_instance_id()
+	_next_blow = GameClock.played() + float(fights["every"]) * randf_range(0.9, 1.1)
+	_wind = DRAWN_POUNCE if pounces() else DRAWN
+	facing = _side_of(foe)
+	play("windup")
+
+
+## Held back, on its foe's heels, then thrown: it lands a breath after. A foe
+## gone meanwhile, it is at the next with its breath still in it.
+func _bring_down(delta: float) -> void:
+	_wind -= delta
+	var foe := instance_from_id(foe_id) as Enemy
+	if foe == null or not _fights(foe):
+		_wind = -1.0
+		_next_blow = 0.0
+		foe_id = 0
+		return
+	if _wind >= 0.0:
+		if global_position.distance_to(foe.global_position) > reach_of(foe):
+			global_position = global_position.move_toward(foe.global_position, PACE * delta)
+		return
+	_follows = false
+	_held = HELD
+	play("attack")
+	foe_id = 0
+	if global_position.distance_to(foe.global_position) > reach_of(foe) + 8.0:
+		return
+	if not GameState.settings.reduce_motion:
+		var rest := sprite.position
+		var lunge := sprite.create_tween()
+		lunge.tween_property(sprite, "position", rest + global_position.direction_to(foe.global_position) * LUNGE, LANDS)
+		lunge.tween_property(sprite, "position", rest, HELD - LANDS)
+	get_tree().create_timer(LANDS, false).timeout.connect(_land.bind(foe.get_instance_id()))
+
+
+func _land(on: int) -> void:
+	var foe := instance_from_id(on) as Enemy
+	if foe == null or not _there(foe):
+		return
+	var had := int(foe.fighter["hp"])
+	var raw := Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]), GameState.roll)
+	Juice.flash(foe.sprite)
+	world.fx.skills.impact(foe, global_position)
+	foe.wounds.take_help(Bestiary.through_armor(raw, int(foe.fighter["defense"])), self, false)
+	dealt += maxi(0, had - int(foe.fighter["hp"]))
+
+
+## At those hunting the hero, the nearest first, as many as it draws: they turn
+## on it. Never a named one. False with none to bark at yet.
+func _bark() -> bool:
+	if not minded() or GameClock.played() < _next_bark:
+		return false
+	_next_bark = GameClock.played() + 1.0
+	var foes: Array[Enemy] = []
+	for foe: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if _there(foe) and foe.attack.target() != self and foe.global_position.distance_to(global_position) <= BARK_NEAR:
+			foes.append(foe)
+	var hero := world.player.global_position
+	foes.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.global_position.distance_to(hero) < b.global_position.distance_to(hero))
+	var turned := 0
+	for foe in foes:
+		if turned < int(fights["draws"]) and foe.attack.turned_on(self, BARK_HOLDS):
+			foe.drawing.alert(0.3)
+			facing = _side_of(foe)
+			turned += 1
+	if turned == 0:
+		return false
+	_next_bark = GameClock.played() + BARK_EVERY
+	_held = HELD
+	play("attack")
+	Sound.play(Sound.voice_for(id, "attack", "whiff"), true, VOICE[age], VOICE_DB)
+	return true
+
+
+# --- Struck, lying down, up again -----------------------------------------------
+
+func down() -> bool:
+	return _lies
+
+
+func share() -> float:
+	return clampf(float(hp) / most(), 0.0, 1.0)
+
+
+func _sit_down() -> void:
+	falls += 1
+	_lies = true
+	_wind = -1.0
+	_held = 0.0
+	play("fallen")
+	world.fx.dust(global_position)
+	world.messages.log_now(Text.t("%s has had enough. Carry on without.") % called, down)
+
+
+func get_up(with: float) -> void:
+	_lies = false
+	hp = maxi(hp, roundi(most() * with))
+	_safe_until = GameClock.played() + GRACE
+	play("idle")
 
 
 ## What it does now, by the picture it plays (the harness).

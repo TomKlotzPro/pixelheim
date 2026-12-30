@@ -210,7 +210,9 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 		var column: Dictionary = said["columns"][action]
 		var played: Array = column.get("played", BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0])))
 		var seconds := float(SECONDS.get(action, 0.0))
-		if action == "attack" and ways == BEAST and size.x > WOLVES:
+		# The hero's animals (they alone have a joy) are drawn in their blow's own
+		# order at every size.
+		if action == "attack" and ways == BEAST and size.x > WOLVES and not said["columns"].has("joy"):
 			var named := int(column["frames"]) != LANDS.size()
 			played = FALLS if named else LANDS
 			seconds = FALLS_S if named else seconds

@@ -211,6 +211,7 @@ func test_a_foe_goes_for_whoever_struck_it_last() -> void:
 	for called: bool in [false, true]:
 		foe.called = called
 		foe.attack.companion_struck = GameClock.played()
+		foe.attack.struck_by = him
 		foe.attack._keeps_until = 0.0
 		foe.attack.pick()
 		assert_eq(foe.attack.target(), _hero as Node2D if called else him as Node2D, "one called up by another came for the hero")
