@@ -9,7 +9,7 @@
   "brazier_lit": {"at": [416, 160, 29, 58], "frames": 6, "cells": [1, 1], "foot": [14, 57], "flame": [14, 17]},
   "fountain_dry": {"at": [548, 0, 115, 81], "frames": 1, "foot": [57, 80], "cells": [7, 2]},
   "fountain_great": {"at": [88, 0, 115, 85], "frames": 4, "foot": [57, 84], "cells": [7, 2]},
-  "gate_east": {"at": [0, 0, 42, 160], "frames": 1, "foot": [22, 159], "flame": [5, 54], "cells": [1, 5]},
+  "gate_east": {"at": [0, 0, 42, 160], "frames": 1, "foot": [23, 159], "flame": [5, 54], "cells": [1, 5]},
   "gate_east_boarded": {"at": [42, 0, 46, 160], "frames": 1, "foot": [21, 159], "cells": [1, 5]},
   "gate_leaf": {"at": [977, 160, 24, 32], "frames": 1, "foot": [22, 31], "cells": [1, 1]},
   "griffin_left": {"at": [308, 160, 42, 61], "frames": 1, "foot": [24, 60], "cells": [2, 1]},
