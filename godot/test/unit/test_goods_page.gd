@@ -268,6 +268,25 @@ func test_the_mouse_reaches_the_shelves_and_the_pack() -> void:
 	assert_eq([counter.tabs[counter.tab], counter.selected], ["Sell", 1], "over the fold, on the row tapped")
 
 
+## Wren's pelt went for 20 gold with the first E: what a quest waits for is
+## marked, and asked about once.
+func test_what_a_quest_waits_for_is_asked_about_before_it_sells() -> void:
+	GameState.pack.items = {"wolf_pelt": 1}
+	GameState.pack.gold = 0
+	GameState.progression.quests["wren_leather"] = {"progress": 0, "done": false}
+	GameState.trade.stall_shop = "odo"
+	var counter := ShopScreen.new()
+	counter.start_tab = "Sell"
+	screen = counter
+	add_child(counter)
+	counter._select(0)
+	assert_eq(counter.rows[0]["tag"], "for a quest")
+	counter._act()
+	assert_eq(GameState.pack.gold, 0, "asked first")
+	counter._act()
+	assert_gt(GameState.pack.gold, 0, "the same again sells it")
+
+
 ## The wheel reads a card that runs long, by whole lines, over its words or
 ## anywhere on the page but the list, which it runs.
 func test_the_wheel_reads_a_long_card() -> void:
