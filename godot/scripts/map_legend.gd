@@ -70,7 +70,8 @@ func fill(painting: MapPainting) -> void:
 	if places.story_cell() != Bearing.NOWHERE:
 		marks.append(["Story", Swatch.HOLLOW])
 	# Each mark beside its word, in two columns, the first as wide as the
-	# longest word: one too long for the second opens a row.
+	# longest word; beside each, the next one short enough for the second.
+	var entries: Array[Control] = []
 	var first := floorf((ROOM - APART) / 2.0)
 	for mark: Array in marks:
 		var entry := HBoxContainer.new()
@@ -80,13 +81,19 @@ func fill(painting: MapPainting) -> void:
 		entry.add_child(swatch)
 		entry.add_child(Book.sized(UiStyle.label(mark[0], 16, UiStyle.INK), 21 if GameState.settings.large_text else 18))
 		add_child(entry)
+		entries.append(entry)
 		first = maxf(first, entry.get_combined_minimum_size().x)
 	var second := ROOM - APART - first
-	var beside := false
-	for entry: Control in get_children().slice(-marks.size()):
-		beside = beside and entry.get_combined_minimum_size().x <= second
-		entry.custom_minimum_size.x = second if beside else first
-		beside = not beside
+	while not entries.is_empty():
+		var row: Array[Control] = [entries.pop_front()]
+		for entry in entries:
+			if entry.get_combined_minimum_size().x <= second:
+				row.append(entry)
+				entries.erase(entry)
+				break
+		for i in row.size():
+			row[i].custom_minimum_size.x = [first, second][i]
+			move_child(row[i], -1)
 
 
 ## A mark in the legend, as the page draws it (the goal's diamond filled, the
