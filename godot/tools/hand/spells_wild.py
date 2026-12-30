@@ -2,7 +2,7 @@
 import numpy as np
 from kit import C, Cel, grow, move, noise, poly
 from spells_blows import line, shard, stroke
-from spells_fire import ARCANE, ARROW, COOLING, FIRE, LIGHT, SMOKE, STORM, WOOD, arc, ball, bands, burn, clean, curve, deep, disc, ease, lick, wave
+from spells_fire import ARCANE, ARROW, COOLING, FIRE, LIGHT, STORM, WOOD, arc, ball, bands, burn, clean, curve, deep, disc, ease, lick, wave
 from spells_great import thrown
 from spells_holy import motes, nova
 
@@ -201,71 +201,6 @@ def jagged(a, b, elbows, swing, seed):
     a, b = np.array(a, float), np.array(b, float)
     across = np.array([-(b - a)[1], (b - a)[0]]) / max(np.hypot(*(b - a)), 1)
     return [tuple(a + (b - a) * t + across * (0 if t in (0, 1) else swing * (1 if j % 2 else -1) * (.5 + .8 * dice.random()))) for j, t in enumerate(np.linspace(0, 1, elbows + 2))]
-
-
-def earthed(cel, x, ground, k, wide):
-    """A strike's light on the ground, and the arcs that run off over it."""
-    if k < 2:
-        bands(cel, np.maximum(ball(cel, x, ground - 2, 6 + k), deep(cel, curve((x - wide, ground), (x, ground + 1), (x + wide, ground)), [.7, 3.6, 4, 3.6, .7])), STORM, (0, .9, 1.7, 2.4))
-    if 0 < k < 5:
-        for s in (-1, 1):
-            near = wide * (.3 + .2 * k)
-            one = Cel(cel.w, cel.h)
-            for (x0, y0), (x1, y1) in zip(*(lambda w: (w, w[1:]))(jagged((x + s * near, ground), (x + s * (near + wide * .5), ground - 2), 3, 3.4, k + s))):
-                one.line(x0, y0, x1, y1, 0)
-            cel.fill(grow(one.a), *STORM[0])
-            cel.fill(one.a, *STORM[2 if k < 3 else 1])
-
-
-def heaven_bolt():
-    """The sky agrees: a trunk of lightning as wide as a door, its arms, a second one down the same way, the ground ringing with it."""
-    n, frames, x, ground = 10, [], 35.5, 126
-    trunk = [(28, -2), (46, 18), (33, 23), (50, 40), (30, 60), (43, 64), (24, 88), (39, 91), (35, 126)]
-    again = [(52, -2), (35, 16), (45, 22), (30, 40), (42, 58), (28, 70), (41, 90), (30, 102), (35, 126)]
-    arms = [jagged((42, 65), (66, 90), 3, 5, 1), jagged((25, 88), (4, 110), 3, 5, 2), jagged((33, 59), (10, 72), 2, 4, 3), jagged((38, 92), (60, 114), 2, 4, 4), jagged((48, 41), (68, 58), 2, 4, 5)]
-    for i in range(n):
-        cel = Cel(72, 136)
-        if i in (0, 1, 3):
-            for way in arms[:(2, 5, 0, 2)[i]]:
-                bolt(cel, way, 2.2, 1.2)
-            bolt(cel, trunk if i < 2 else again, (4.4, 6.2, 0, 4)[i], (5.4, 7.4, 0, 4.6)[i])
-        elif i == 2:
-            bolt(cel, trunk, 1.8, 1.5, STORM[:3])
-        elif i == 4:
-            bolt(cel, again, 1.6, 1.4, STORM[:3])
-        earthed(cel, x, ground, i if i < 3 else i - 3, 26)
-        if i > 4:
-            u = (i - 4) / 6
-            for dx, lag, high in ((0, 0, 30), (-11, .3, 20), (12, .5, 23)):
-                wisp = deep(cel, lick(x + dx, ground - 3 - 12 * u, high * (.45 + .55 * u), 4, .5 * u + lag, .05), np.array([.9, 2.7, 2.6, 1.8, .8]) * (1 - .5 * u))
-                bands(cel, wisp, SMOKE, (0, .8, 1.7))
-        thrown(cel, x, ground - 4, i, [(-24, 18, 8, 2), (22, 24, 8, 2), (-10, 30, 7, 1), (13, 14, 6, 1)], ground, [STORM[3], STORM[1], ('crown', 3), ('crown', 2)])
-        frames.append(cel)
-    return {'frames': frames, 'fps': 18, 'glow': False, 'at': [36, 112], 'ground': 14, 'strikes': 1}
-
-
-def storm_lash():
-    """The sky cracks its whip twice: once either side, and the ground between them jumps."""
-    n, frames, ground = 10, [], 114
-    ways = [(24, [(28, -2), (11, 17), (21, 22), (8, 39), (24, 58), (14, 64), (30, 86), (19, 90), (24, 114)]), (39, [(36, -2), (53, 17), (43, 23), (56, 40), (40, 60), (51, 67), (35, 88), (46, 93), (39, 114)])]
-    for i in range(n):
-        cel = Cel(64, 124)
-        for first, (x, way) in zip((0, 3), ways):
-            k = i - first
-            if k in (0, 1):
-                bolt(cel, way, (3, 4)[k], (3.6, 4.8)[k])
-                bolt(cel, jagged(way[6], (way[6][0] + (18 if x < 32 else -18), 102), 2, 4, x), 1.8, 1.2)
-            elif k == 2:
-                bolt(cel, way, 1.6, 1.4, STORM[:3])
-            if 0 <= k:
-                earthed(cel, x, ground, k, 17)
-        if i > 5:
-            u = (i - 5) / 5
-            for dx, lag in ((24, 0), (39, .4)):
-                wisp = deep(cel, lick(dx, ground - 3 - 9 * u, 11 + 12 * u, 3.6, .5 * u + lag, .05), np.array([.9, 2.3, 2.2, 1.5, .7]) * (1 - .5 * u))
-                bands(cel, wisp, SMOKE, (0, .8, 1.7))
-        frames.append(cel)
-    return {'frames': frames, 'fps': 18, 'glow': False, 'at': [32, 100], 'ground': 14, 'strikes': 1}
 
 
 def lash():
@@ -508,5 +443,5 @@ def lance_burst():
     return {'frames': frames, 'fps': 18, 'glow': False, 'at': [36, 32]}
 
 
-SPELLS = {f.__name__: f() for f in (ignite, inferno, supernova, noon, dawn, frost_nova, heaven_bolt, storm_lash, lash, knives, roar, shaken, barbed_arrow, steel_arrow, heart_arrow, dark_arrow, twin_arrows, age_arrow,
+SPELLS = {f.__name__: f() for f in (ignite, inferno, supernova, noon, dawn, frost_nova, lash, knives, roar, shaken, barbed_arrow, steel_arrow, heart_arrow, dark_arrow, twin_arrows, age_arrow,
                                     pierced_steel, pierced_heart, pierced_ages, lance, lance_burst)}

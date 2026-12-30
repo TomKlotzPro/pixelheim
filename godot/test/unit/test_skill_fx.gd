@@ -6,7 +6,7 @@ extends GutTest
 ## What reaches the foe, and goes round without an end while it does.
 const GOING := ["fly", "fall", "wave"]
 ## What plays once, where it is.
-const LANDING := ["hit", "land", "round", "self"]
+const LANDING := ["hit", "land", "round", "self", "arc"]
 
 
 ## Every skill a hero can cast: each role's actives, every path's signature.
@@ -81,7 +81,7 @@ func test_the_weapons_and_the_blows_have_theirs() -> void:
 ## unless its blow opens where they stand, from the sky or the ground; one up
 ## close does none of these. None does two at once.
 func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
-	const THERE := ["lash", "storm_lash", "heaven_bolt", "divine_sword", "bell", "light_hammer", "dawn", "noon", "ignite", "inferno", "supernova", "frost_nova", "soul_rend", "rot", "harvest", "tomb_spears", "bone_cage", "bloom"]
+	const THERE := ["lash", "storm_lash", "heaven_bolt", "divine_sword", "bell", "light_hammer", "dawn", "noon", "ignite", "inferno", "supernova", "frost_nova", "soul_rend", "rot", "harvest", "tomb_spears", "bone_cage", "bloom", "sky_bolt", "bramble", "root_grasp"]
 	for skill: Dictionary in _catalogue():
 		if skill["kind"] != "damage":
 			continue
@@ -89,7 +89,7 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 		var ways := GOING.filter(func(part: String) -> bool: return look[part] != "")
 		assert_lt(ways.size(), 2, "%s reaches its foe one way" % skill["name"])
 		if skill["reach"] == "ranged":
-			assert_true(ways.size() == 1 or look["hit"] in THERE, "%s crosses to its foe or opens where they stand" % skill["name"])
+			assert_true(ways.size() == 1 or look["arc"] != "" or look["hit"] in THERE, "%s crosses to its foe or opens where they stand" % skill["name"])
 		elif skill["reach"] in ["melee", "sweep"]:
 			assert_eq(ways, [], "%s is a blow up close" % skill["name"])
 
@@ -129,6 +129,31 @@ func test_a_blow_lands_when_its_picture_does() -> void:
 		assert_eq(waits.size(), 2, one[0])
 		for nth in waits.size():
 			assert_almost_eq(waits[nth], float(one[1][nth]), 0.0001, "%s, foe %d" % [one[0], nth])
+
+
+## A chain's bolt is laid from the hero to the first foe, and from each to the
+## next once it has struck: as long as the way between them, at any slope.
+func test_a_chain_is_seen_leaping() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foes: Array[Node2D] = []
+	for at: Vector2 in [Vector2(40, 0), Vector2(40, 48)]:
+		foes.append(add_child_autofree(Node2D.new()))
+		foes.back().position = at
+	var waits := fx.cast({"name": "Lash of Vines", "kind": "damage", "chain": 2}, add_child_autofree(preload("res://test/bare_hero.gd").new()), foes)
+	var strikes := func(strip: String) -> float: return float(ItemIcons.spell(strip)["strikes"]) / float(ItemIcons.spell(strip)["fps"])
+	assert_almost_eq(waits[0], strikes.call("vine_arc") + strikes.call("vine_bite"), 0.0001, "struck once the vine has grown to it")
+	assert_almost_eq(waits[1] - waits[0], SkillFx.FLIGHT, 0.0001, "then the next")
+	var laid := fx.get_children().filter(func(node: Node) -> bool: return node is SkillArc)
+	assert_eq(laid.size(), 1, "the next leap waits for the first")
+	assert_eq(laid[0]._to, Vector2(40, 0), "all the way to the foe")
+
+
+## A storm that strikes once comes up over all it reaches, and on its foes.
+func test_a_great_storm_sows_the_ground() -> void:
+	for storm: String in ["Heavenfall", "Wrath of the Forest"]:
+		var fx: SkillFx = add_child_autofree(SkillFx.new())
+		fx.cast({"name": storm, "kind": "damage", "reach": "storm"}, add_child_autofree(preload("res://test/bare_hero.gd").new()), [])
+		assert_true(ItemIcons.skill_look(storm)["field"] in fx.asked, "%s: the ground too" % storm)
 
 
 ## What falls on a foe gone before it lands still lands, where they stood.

@@ -40,6 +40,10 @@ const ROLL_PIECES := 11
 ## A field's strike: how many of its strips come up on its ground, and how
 ## faint its hit is on a foe, struck again every second.
 const FIELD_STRIPS := 6
+## A great skill's that strikes once ("field" on one that leaves none): how
+## many come up over all it reaches, and in how long, the nearest first.
+const SOWN := 14
+const SOWING := 0.45
 const FIELD_ALPHA := 0.7
 ## The impact sits under the blow's flash, knockback and stop.
 const IMPACT_ALPHA := 0.8
@@ -80,16 +84,23 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 		if play(look["self"], hero) != null:
 			waits.append(0.0)
 		return waits
-	for part: String in ["round", "fly", "fall", "wave", "hit"]:
+	for part: String in ["round", "fly", "fall", "wave", "arc", "hit"]:
 		_note(look[part])
+	var sown: bool = look["field"] != "" and not skill.has("field")
+	if sown:
+		_note(look["field"])
 	if GameState.settings.reduce_motion:
 		return waits
 	play(look["round"], hero)
 	var at := hero.global_position
+	if sown:
+		_sow(look, at, Reach.px(Reach.skill(skill)), SOWN, SOWING, _strikes(look["round"]))
 	if look["wave"] != "" and not targets.is_empty():
 		_roll(look["wave"], look["land"], at, targets)
-	# A chain goes on from each foe to the next, as long as a bolt flies.
+	# A chain goes on from each foe to the next, as long as a bolt flies, or
+	# what leaps ("arc") is laid from the one to the other.
 	var chain := skill.has("chain")
+	var hand := at + ON_BODY
 	var lag := 0.0
 	for foe: Node2D in targets:
 		var way := foe.global_position - at
@@ -101,11 +112,15 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 			wait = lag + FLIGHT
 			_later(lag, _fly_at.bind(look["fly"], at, _id(foe), foe.global_position, look["hit"]))
 		else:
+			if look["arc"] != "":
+				_later(wait, _leap.bind(look["arc"], hand, _id(foe), foe.global_position))
+				wait += _strikes(look["arc"])
 			wait += way.length() / ROLL if look["wave"] != "" else 0.0
 			_later(wait, _play_on.bind(look["hit"], _id(foe), foe.global_position, way))
 		waits.append(wait + _strikes(look["hit"]))
 		if chain:
 			at = foe.global_position
+			hand = at + _on(foe)
 			lag += FLIGHT
 	return waits
 
@@ -123,18 +138,28 @@ func again(skill: Dictionary, centre: Vector2, wide: float, foes: Array) -> void
 	_note(look["field"])
 	if GameState.settings.reduce_motion:
 		return
-	var many := maxi(int(look["many"]) / 2, 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0
-	for nth in many:
-		var spot := centre + Vector2.from_angle((_struck + nth) * 2.4) * wide * sqrt((nth + 0.5) / many)
-		if not _open(spot):
-			continue
-		if look["fall"] != "":
-			_later(PlayerLasting.EVERY * 0.7 * nth / many, _fall.bind(look["fall"], 0, spot, Vector2.RIGHT, look["land"]))
-		else:
-			_later(PlayerLasting.EVERY * 0.7 * nth / many, _play_on.bind(look["field"], 0, spot, Vector2.RIGHT))
-	_struck += 1
+	_sow(look, centre, wide, maxi(int(look["many"]) / 2, 2) if look["fall"] != "" else FIELD_STRIPS if look["field"] != "" else 0, PlayerLasting.EVERY * 0.7)
 	for foe: Node2D in foes:
 		play(look["hit"], foe, Vector2.ZERO, FIELD_ALPHA, foe.global_position - centre)
+
+
+## `many` things here and there on the ground `wide` px round `centre`, but on
+## no wall or water, one after the other over `seconds`, the nearest first:
+## what falls there, or its look's "field" coming up.
+func _sow(look: Dictionary, centre: Vector2, wide: float, many: int, seconds: float, late := 0.0) -> void:
+	for nth in many:
+		var spot := centre + Vector2.from_angle((_struck + nth) * 2.4) * wide * sqrt((nth + 0.5) / many)
+		if _open(spot):
+			_later(late + seconds * nth / many, _fall.bind(look["fall"], 0, spot, Vector2.RIGHT, look["land"]) if look["fall"] != "" else _play_on.bind(look["field"], 0, spot, Vector2.RIGHT))
+	_struck += 1
+
+
+## A strip laid from `from` to a foe known by its id, on its body: where it
+## stood, if it has gone since.
+func _leap(strip: String, from: Vector2, foe: int, end: Vector2) -> void:
+	var there := instance_from_id(foe) as Node2D
+	add_child(SkillArc.laid(strip, from, there.global_position + _on(there) if there != null else end + ON_BODY))
+	drawn += 1
 
 
 ## A strip going round for as long as whoever asks keeps it: on `who`, or
@@ -144,6 +169,7 @@ static func looping(strip: String, who: Node2D) -> AnimatedSprite2D:
 	sprite.sprite_frames = ItemIcons.effect(strip, true)
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
+	sprite.self_modulate.a = float(ItemIcons.spell(strip).get("sheer", 1.0))
 	sprite.position = _on(who, strip) if who != null else ON_GROUND - Vector2(0, float(ItemIcons.spell(strip).get("ground", 0.0)))
 	sprite.play()
 	return sprite

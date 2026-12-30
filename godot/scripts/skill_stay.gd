@@ -49,8 +49,12 @@ static func begin(skill: Dictionary, hero: Player, centre: Vector2, wide: float)
 		shown.add_child(round_them)
 	if look["stands"] != "" and not GameState.settings.reduce_motion:
 		shown._stands = SkillFx.looping(look["stands"], null)
+		var grown := int(ItemIcons.spell(look["stands"]).get("grown", 0))
+		shown._stands.animation_looped.connect(func() -> void: shown._stands.frame = grown)
 		hero.world.actors.add_child(shown._stands)
-		shown._stands.global_position = centre.round()
+		# Behind whoever stands on that very spot: the hero, more often than not.
+		shown._stands.global_position = centre.round() + Vector2.UP
+		shown._stands.offset += Vector2.DOWN
 		shown.tree_exiting.connect(shown._stands.queue_free)
 	return shown
 
