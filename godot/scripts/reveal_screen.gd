@@ -523,10 +523,13 @@ func close() -> void:
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
 	world.lights.process_mode = Node.PROCESS_MODE_INHERIT
 	# The camera eases back to the hero from the last thing it looked at.
-	var seen := world.camera_rig.camera.global_position
+	var camera := world.camera_rig.camera
+	var seen := camera.global_position
+	var stood := camera.zoom
 	world.camera_rig.cut()
 	if not GameState.settings.reduce_motion:
-		world.camera_rig.camera.global_position = seen
+		camera.global_position = seen
+		camera.zoom = stood
 	world.camera_rig.take_back()
 	super.close()
 	if on_done.is_valid():
