@@ -779,7 +779,9 @@ func _ring() -> void:
 	# under the name at the foot.
 	var mark: Array = _marks["pin"]
 	if cells[selected]["kind"] == "path":
-		mark = [_climbs()["start"][0] if ways.size() == 2 else _place(selected).x, _marks["card"]["box"][1] + 2]
+		var box: Array = _marks["card"]["box"]
+		# Off the card's gilt corners.
+		mark = [_climbs()["start"][0] if ways.size() == 2 else clampf(_place(selected).x, box[0] + 21, box[0] + box[2] - 21), box[1] + 2]
 	Layout.clear(_pin)
 	_pin.add_child(Book.stamp("pin", mark))
 	var pin := Vector2(mark[0], mark[1])
@@ -981,6 +983,11 @@ func _foot(cell: Dictionary) -> void:
 			cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			row.add_child(cap)
 		row.add_child(UiStyle.strong(does, 18, UiStyle.LAMP))
+		if cell["kind"] == "node" and Skills.FORGOT_SKILLS not in GameState.hero.forgot:
+			# Until the shrine has done it once.
+			row.position.y -= 7.0
+			var back := Text.t("Not for good: the shrine gives points back.")
+			card.add_child(Book.line(back, Vector2(room.get_center().x, room.end.y - 3.0) / Book.PX, Book.fitting(back, room.size.x - 40.0, [16, 15]), UiStyle.FADED, false, "center"))
 		return
 	var why := _stands(cell)
 	row.add_child(Book.ink(why, Book.fitting(why, room.size.x, [18, 17, 16]), UiStyle.FADED))

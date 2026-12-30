@@ -24,11 +24,17 @@ void fragment() {
 	int part = int(mark.r / 10.0 + 0.5);
 	float come = grown[part] * 256.0 - mark.g;
 	// Its edge still wet as it comes: a breath paler, then dry.
-	float wet = 0.6 * (1.0 - smoothstep(1.0, 26.0, come)) * step(mark.g, 247.0) * step(0.001, 1.0 - grown[part]);
+	float wet = 0.6 * (1.0 - smoothstep(1.0, 26.0, come)) * step(mark.g, 247.0) * step(0.001, 1.0 - grown[part]) * step(1.0, come);
 	float there = step(1.0, come);
 	if (part > 0 && (part < 7 || part > 12)) {
-		float along = (float((part - 1) % 6) + mark.g / 72.0) / 6.0;
-		there = max(there, mark.b > 128.0 ? step(along + 0.001, wood) : pale * step(mark.g, 247.0));
+		if (mark.b > 128.0) {
+			// From the trunk out: one stretch of the bough a skill, in their order.
+			float grows = wood * 6.6 - float((part - 1) % 6) - mark.g / 128.0;
+			wet = max(wet, there < 1.0 ? 0.6 * (1.0 - smoothstep(0.0, 0.5, grows)) * step(wood, 0.999) : 0.0);
+			there = max(there, step(0.0, grows) * step(0.001, wood));
+		} else {
+			there = max(there, pale * step(mark.g, 247.0));
+		}
 	}
 	COLOR = vec4(to_canvas(mix(to_display(COLOR.rgb), vec3(0.96, 0.90, 0.62), wet)), COLOR.a * there);
 }

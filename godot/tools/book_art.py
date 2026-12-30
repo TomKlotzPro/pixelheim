@@ -2124,7 +2124,8 @@ def marks() -> dict:
             else:
                 # Beside the way walked, over the ones that aren't.
                 left = key[-1] in "cd"
-                said[key] = {"box": [x - 64, y - 10, 48, 19] if left else [x + 17, y - 10, 48, 19], "align": "right" if left else "left"}
+                gap = 29 if key == "3,d" else 16  # clear of the great tree
+                said[key] = {"box": [x - gap - 48, y - 10, 48, 19] if left else [x + 17, y - 10, 48, 19], "align": "right" if left else "left"}
         climbs[ways] = {"camps": {key: list(at) for key, at in laid["camps"].items()}, "names": said, "start": list(laid["start"])}
     # Before one is walked the four are named at their feet, no camp above.
     climbs[4]["feet"] = {way: [CLIMBS[4]["camps"]["1," + way][0], 121] for way in "abcd"}

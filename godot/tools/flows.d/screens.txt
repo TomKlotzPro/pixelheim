@@ -77,6 +77,9 @@ fit-refusal | --map town_alchemist station --keys e overflow --lang fr | open=sh
 fit-craft-smith | --map town_smith shop --tab 4 overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 fit-craft-smith-en | --map town_smith shop --tab 4 overflow --lang en | open=shop_screen overflow=0 | screen lang trade
 fit-rankup | --map town rankup --rank-beat unlocks overflow --lang fr | open=rankup_screen overflow=0 | screen lang rank
+# A mage's four ways at the first fork, two by two, the skills each opens under it.
+fit-rankup-ways | --map town --role mage --level 4 --path none rankup --rank-beat unlocks overflow --lang fr | open=rankup_screen overflow=0 | screen lang rank
+fit-rankup-ways-large | --map town --role mage --level 4 --path none large rankup --rank-beat unlocks overflow --pseudo | open=rankup_screen overflow=0 | screen lang rank
 # The hall at the normal size holds its card whole (reading= empty, PIX-488:
 # the French one ran a line long and hid the chosen work's last words).
 fit-hall | --map town_hall talk --keys e,e,e overflow --lang fr | open=town_hall_screen overflow=0 reading= | screen lang town
@@ -168,6 +171,12 @@ fit-create-wide-en | create --name WWWWWWWWWWWWWWWW overflow --lang en | open=cr
 fit-skills-path | --map town skills --role mage --level 10 --path pyromancer overflow --lang fr | open=skills_screen overflow=0 | screen lang rank
 fit-skills-path-en | --map town skills --role mage --level 10 --path pyromancer overflow --lang en | open=skills_screen overflow=0 | screen lang rank
 fit-skills-path-pseudo | --map town skills --role rogue --level 20 --path trickster,phantom_jester overflow --pseudo | open=skills_screen overflow=0 | screen lang rank
+# A mage at the foot of the climb: four ways, the one looked at with its
+# twelve skills in pencil on the side boughs; then one of them walked, the
+# others behind its names.
+fit-skills-ways | --map town skills --role mage --level 5 --path none overflow --lang fr | open=skills_screen overflow=0 | screen lang rank
+fit-skills-ways-pseudo | --map town large skills --role mage --level 5 --path none overflow --pseudo | open=skills_screen overflow=0 | screen lang rank
+fit-skills-way | --map town skills --role mage --level 15 --path druid,archdruid overflow --pseudo | open=skills_screen overflow=0 | screen lang rank
 fit-stats-en | --map town --keys c overflow --lang en | open=stats_screen overflow=0 | screen lang
 # The seals past a whole tree (PIX-217), chosen from the star by the arrows,
 # and a rank taken.
