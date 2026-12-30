@@ -811,6 +811,11 @@ static func crowning() -> Dictionary:
 	return _data()["crowning"]
 
 
+## The dragon's egg brought with it (Brood).
+static func egg() -> Dictionary:
+	return _data()["egg"]
+
+
 ## Who the crown can hire, and what their rounds find (Guard).
 static func guard() -> Dictionary:
 	return _data()["guard"]

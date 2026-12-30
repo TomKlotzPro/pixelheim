@@ -583,6 +583,40 @@
       }
     ]
   },
+  "egg": {
+    "about": "The dragon's egg brought to whoever has just been crowned (Brood): `hush`, the shouting stopped; `comes`, who brings it, Fafnyr once he is free, else two miners; `taken`, the hero with it; `kept`, what one finds looking at it by the hearth, a list for each night slept there, a line a day; `hatches`, its last morning; `asks` its name, `name` the one it gets from whoever has none, `named` once it has it; `shell`, what is left in the basket.",
+    "hush": {
+      "fafnyr": {"line": "Then the shouting stops.", "detail": "The hens saw it first."},
+      "miners": {"line": "Then the shouting stops.", "detail": "Somebody is coming up the road, very, very slowly."}
+    },
+    "comes": {
+      "fafnyr": {"line": "Fafnyr, in person.", "detail": "He carried it all the way in his mouth. There isn't a scratch on it."},
+      "miners": {"line": "Two miners from Blackiron.", "detail": "\"Found it in the mountain. Still warm.\" Nobody else is allowed to push."}
+    },
+    "taken": {"line": "It weighs more than the crown.", "detail": "It's warm, and it wants a fire. There's a good one in the hall of the castle."},
+    "kept": [
+      [
+        "Warmer than the hearth. The hearth is taking it badly.",
+        "Like iron gone cold, to look at. It hasn't gone cold.",
+        "You put your hand on it. It feels like a loaf just out."
+      ],
+      ["It has moved. Nobody has been in.", "It was on its other side last night.", "Warmer than yesterday. The straw has been pushed about, from the inside."],
+      [
+        "You knock on it, for a laugh. It knocks back.",
+        "You knock twice. It knocks three times.",
+        "A crack, all the way down. Something in there is in a hurry."
+      ]
+    ],
+    "hatches": [
+      {"line": "Somebody is knocking.", "detail": "It isn't the door."},
+      {"line": "It sneezes a spark.", "detail": "Then it looks round for whoever did that."}
+    ],
+    "asks": "It has picked you. What is it called?",
+    "name": "Cinder",
+    "answer": "That's its name",
+    "named": "%s. It answers to it already, when it feels like it.",
+    "shell": "What's left of the shell. It still keeps your hands warm, so it stays."
+  },
   "court": {
     "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there), lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>) or `gives` the hero a thing made for them, worn at once (Mira's mantle, the first morning); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
     "from": 6,

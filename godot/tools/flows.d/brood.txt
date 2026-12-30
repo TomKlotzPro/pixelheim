@@ -1,0 +1,14 @@
+# The dragon's egg, brought on the day of the crowning: by Fafnyr once he is
+# free, by two miners till then; theirs seen or skipped, whole with Still. A
+# hero crowned before anybody thought of it has it on the castle's step, by
+# day alone. By the hearth it is looked at, cracks on its last day, hatches as
+# the hero is up, and has a name even from who gives it none.
+egg-fafnyr | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen maren_tin,standing:4,bells_collar crowning still --keys esc,wait,wait,wait,e,wait,wait,e,wait,e,wait --wait 1 --lang en | open=reveal_screen crowned=Fafnyr, in person\.; king of Pixelheim; worn | town story
+egg-miners | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 crowning overflow --keys esc,wait,wait,wait,e,wait,e,e,wait,wait,wait --wait 6 --lang en | open=reveal_screen crowned=Two miners from Blackiron\.; king of Pixelheim; worn overflow=0 | town story
+egg-hurried | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen maren_tin,standing:4,bells_collar crowning --keys esc,wait,wait,wait,e,wait,e,e,e,wait,wait,wait,e,wait --wait 1 --lang en | open=none crowned=over; king of Pixelheim; worn egg=0 nights; basket elsewhere | town story
+egg-skipped | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 crowning --keys esc,wait,wait,wait,e,esc --wait 1 --lang en | open=none egg=0 nights; basket elsewhere | town story save
+egg-step | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 08:00 --wear village_crown --seen maren_tin,standing:4,bells_collar,crowned,crown:queen brought --keys esc --wait 1 --lang en | open=none egg=0 nights; basket elsewhere | town story save
+egg-step-night | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 23:00 --wear village_crown --seen maren_tin,standing:4,crowned,crown:king brought --lang en | open=none egg!~nights | town story
+egg-look | --map town_house --at 6,5 --town-tier 4 --house-tier 4 --day 3 --hour 08:00 --wear village_crown --seen crowned,crown:king --egg 2 --keys w,e --wait 1 --lang en | plate=(You knock|A crack) egg=2 nights; basket egg_tapped | rooms town
+egg-hatches | --map town_house --at 9,6 --town-tier 4 --house-tier 4 --day 3 --hour 08:00 --wear village_crown --seen crowned,crown:king --egg 3 --keys wait,wait,wait,wait,wait,wait,e,wait,wait,wait,wait,wait,wait,e,wait --wait 1 --lang en | open=egg_name egg=3 nights | rooms town
+egg-named | --map town_house --at 9,6 --town-tier 4 --house-tier 4 --day 3 --hour 08:00 --wear village_crown --seen crowned,crown:king --egg 3 still --keys wait,wait,esc,wait,esc,wait --wait 1 --lang en | open=none egg=called Cinder; basket egg_open | rooms town save

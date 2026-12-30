@@ -438,6 +438,7 @@ func play_reveals() -> void:
 		note_standing()
 		note_crowning()
 		note_country()
+		note_egg()
 		if Country.supper_due(GameState):
 			_sit_down()
 			return
@@ -483,6 +484,9 @@ func play_reveals() -> void:
 				stops.append(Standing.stop(int(key)))
 			"crown":
 				stops.append_array(Crowning.stops(GameState, CrownScene.new(world)))
+				stops.append_array(Brood.stops(GameState, EggScene.new(world)))
+			"egg":
+				stops.append_array(Brood.stops(GameState, EggScene.new(world, true), true))
 			"country":
 				stops.append_array(Country.stops(GameState, CountryScene.new(world)))
 				done = _sit_down
@@ -515,7 +519,7 @@ func play_reveals() -> void:
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("lookbook")
+	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		return
 	var tour := preload("res://scripts/reveal_screen.gd").new()
@@ -546,6 +550,14 @@ func note_crowning() -> void:
 func note_country() -> void:
 	if Country.due(GameState) and _square_is_free():
 		GameState.reveals.append("country:")
+
+
+## A hero crowned before anybody thought of an egg (Brood) has it on their own
+## step as they come out of the castle, on a day with nothing else to tell.
+func note_egg() -> void:
+	var step := HouseArt.own_rect(world.view)
+	if GameState.reveals.is_empty() and Brood.due(GameState) and _square_is_free() and Vector2(world.player_cell).distance_to(Vector2(step.get_center().x, step.end.y)) < 3.0:
+		GameState.reveals.append("egg:")
 
 
 ## The country's flag chosen again, by the castle's council table.

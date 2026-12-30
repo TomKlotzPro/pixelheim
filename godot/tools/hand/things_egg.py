@@ -71,14 +71,15 @@ def stalks(c, cx, foot):
         c.line(cx + x0, foot + y0, cx + x1, foot + y1, C('straw', 1))
 
 
-def egg(beat=0, nest=False):
-    """Alone, in somebody's arms; or on the ground, as it came."""
+def egg(beat=0, nest=False, shelled=True):
+    """Alone, in somebody's arms; or on the ground, as it came, and its straw once it has been taken up (not `shelled`)."""
     c, yy, xx = canvas(40, 36)
     cx, foot = 18, 28
     if nest:
         stalks(c, cx, foot)
         c.fill(ellipse(36, 40, cx, foot - 1, 12, 3.4), 'straw', 1)
-    lay(c, shell, cx, foot, BEATS[beat], heart=9.5 if nest else 7.5)
+    if shelled:
+        lay(c, shell, cx, foot, BEATS[beat], heart=9.5 if nest else 7.5)
     if nest:
         lay(c, lambda n: n.map(cx - 14, foot - 8, NEST, STRAW), line=('straw', 0))
         c.fill(shape(c, cx, foot)[0] & (yy > foot - 5) & (c.c == C('straw', 2)) & (np.abs(xx - cx) < 2 + beat % 3), 'straw', 3)
@@ -173,6 +174,6 @@ def straw_cart():
 
 def pieces():
     beats = lambda draw, **k: ([draw(b, **k)[0] for b in range(4)], draw(0, **k)[1])
-    p = dict(egg=beats(egg), egg_nest=beats(egg, nest=True), egg_basket=beats(basket_iron), egg_tapped=beats(basket_iron, state='tapped'), egg_split=beats(basket_iron, state='split'),
+    p = dict(egg=beats(egg), egg_nest=beats(egg, nest=True), egg_straw=egg(nest=True, shelled=False), egg_basket=beats(basket_iron), egg_tapped=beats(basket_iron, state='tapped'), egg_split=beats(basket_iron, state='split'),
              egg_open=basket_iron(state='open'), egg_open_front=basket_iron(state='open', front=True), cart_straw=straw_cart())
     return p
