@@ -106,8 +106,10 @@ func test_every_way_between_maps_lands_on_open_ground_of_a_map_that_exists() -> 
 				fail_test("%s %s leads to %s, which is no map" % [file_id, cell, to_id])
 				continue
 			var landing := Vector2i(int(target["x"]), int(target["y"]))
+			# The house has rooms off it at its largest only.
+			var there := Bearing.CASTLE if to_id == RoomArt.HOME and RoomArt.is_room(map.id) else to_id
 			assert_true(
-				MapData.load_by_id(to_id).is_walkable(landing),
+				_load(there).is_walkable(landing),
 				"%s %s strands the hero at %s in %s" % [file_id, cell, landing, to_id]
 			)
 	assert_gt(ways, 80, "every map's ways were walked through")

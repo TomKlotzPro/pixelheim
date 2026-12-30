@@ -1,0 +1,26 @@
+# The castle's winter garden, off the hall by the last door in its east wall:
+# the herbs, and the brewer's corner once it is bought (RoomArt.unbuilt).
+id castle_garden
+spawn 2 7
+portal 1 6 map town_house 36 18
+portal 1 7 map town_house 36 18
+key # wall -
+key . floor -
+key D door -
+key g garden -
+key c cauldron -
+map
+##############################
+##############################
+##....................c.....##
+##..........................##
+##..........................##
+##..........................##
+#D...........gggg...........##
+#D...........gggg...........##
+##..........................##
+##..........................##
+##..........................##
+##..........................##
+##############################
+##############################

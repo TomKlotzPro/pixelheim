@@ -14,7 +14,7 @@ const MAPS := [
 	"overworld", "deepwood", "mirefen", "saltmere", "seacave", "blackiron", "shafts", "greyhold", "cellars",
 	"frostgate", "icecave", "town", "town@2", "town@3", "town@4", "town_shop", "town_inn", "town_smith",
 	"town_alchemist", "town_hall", "town_house", "town_house@2", "town_house@3", "town_house@4", "demo", "demo_hut",
-	"observatory", "keep", "pet_room",
+	"observatory", "keep", "pet_room", "castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury",
 ]
 ## The ages of the village a way into it may land in.
 const TOWNS := ["town", "town@2", "town@3", "town@4"]
@@ -188,6 +188,9 @@ func test_through_every_way_the_hero_lands_on_open_road_facing_into_the_map() ->
 			if target["kind"] != "map":
 				continue
 			var into: Array = TOWNS if target["mapId"] == "town" else [target["mapId"]]
+			# The house has rooms off it at its largest only.
+			if target["mapId"] == RoomArt.HOME and RoomArt.is_room(data.id):
+				into = [Bearing.CASTLE]
 			for next_id: String in into:
 				var next := _as_entered(next_id)
 				var arrival := Vector2i(int(target["x"]), int(target["y"]))
