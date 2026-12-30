@@ -754,7 +754,7 @@ def bathhouse():
     lamp = lantern(c, cx + 27, y - 36)
     c.c[p.y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
     c.outline()
-    return c, p.facts(d0, [[cx - 1, y - 123]], lamp)
+    return c, p.facts(d0, [[cx - 1, y - 123], [37, y - 75]], lamp)
 
 
 def coping(c, x0, x1, y):
