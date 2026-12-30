@@ -96,10 +96,47 @@ def with_scarf(c, cx, foot):
     lay(c, lambda n: n.map(cx - 6, foot - 35, SCARF, {'R': C('madder', 3), 'r': C('madder', 2), 'y': C('thatch', 4)}))
 
 
+def empty():
+    """The plinth he came off."""
+    c, yy, xx = canvas(48, 40)
+    foot = plinth(c, 23, 32, 16)
+    c.map(16, foot - 3, ['.342..231.', '34422.4431', '3331..3321'], key(stone='012345'))   # what stayed: the soles of two boots
+    ink(c)
+    for x, y, n in ((10, foot - 2, 7), (26, foot - 3, 8), (9, 25, 6), (14, foot + 3, 5)):
+        moss(c, x, y, n)
+    tuft(c, 9, 32, 4); tuft(c, 14, 32, 3); tuft(c, 33, 32, 4)
+    return done(c, 23)
+
+
+def fallen():
+    """Oskar, flat on his back since nobody remembers when. The grass has gone round him, out of respect."""
+    him = five.FIVE['oskar']()
+    n = Cel(him.h, him.w)                                     # head to the left: turned over its corner, the light stays where it was
+    n.c, n.glow = him.c.T.copy(), him.glow.T.copy()
+    y0, y1, x0, x1 = *np.nonzero(n.a.any(1))[0][[0, -1]], *np.nonzero(n.a.any(0))[0][[0, -1]]
+    c, yy, xx = canvas(x1 - x0 + 16, y1 - y0 + 16)
+    c.put(n, 8 - x0, 8 - y0)
+    g = 8 + y1 - y0
+    aged(c, 9, g, 6)
+    r = rng(5)
+    for x in range(c.w):                                      # sunk into it
+        col = np.nonzero(c.a[:, x])[0]
+        if len(col):
+            k = int(col.max()) - 1 - int(round(1.2 + np.sin(x / 3.1)))
+            c.c[k:, x] = -1
+    for x in range(9, c.w - 8, 5):
+        col = np.nonzero(c.a[:, x])[0]
+        if len(col):
+            tuft(c, x - 1, int(col.max()) + 1, 2 + int(r.integers(0, 3)))
+    for x, y in ((14, 14), (40, 30), (52, 12)):               # daisies, where he can't reach
+        lay(c, lambda q: q.map(x, y, ['.a.', 'aba', '.a.'], {'a': C(P, 5), 'b': C('amber', 4)}), line=('grass', 1))
+    return done(c, c.w // 2)
+
+
 def pieces():
     p = dict(statue_tam=statue('tam', seed=3), statue_oskar=statue('oskar', extra=with_pigeon, seed=4), statue_liane=statue('liane', extra=with_lamp, seed=5),
-             statue_morvax=statue('morvax', 19, seed=6), statue_maren=statue('maren', extra=with_scarf, seed=8))
-    return dict({name: (cel, dict(cells=[2, 1], **facts)) for name, (cel, facts) in p.items()}, **park.pieces(), **great.pieces())
+             statue_morvax=statue('morvax', 19, seed=6), statue_maren=statue('maren', extra=with_scarf, seed=8), plinth=empty())
+    return dict({name: (cel, dict(cells=[2, 1], **facts)) for name, (cel, facts) in p.items()}, statue_fallen=(lambda q: (q[0], dict(cells=[4, 2], **q[1])))(fallen()), **park.pieces(), **great.pieces())
 
 
 def sheet(p, path, wide=300, k=4, ground=(132, 185, 75, 255)):
