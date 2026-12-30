@@ -117,6 +117,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 
 ## Loot, shops and gathering
 
+- A quest thing is of the `category` `quest`, weighs 0 and has the pack's tab of that name; one left in the barrel comes back as a save loads (`game_state.gd`).
 - An item is a row in `items` of `catalog.json`, an icon small and large (`tools/hand/icons.py`), and somewhere to come from: a pool, a foe's `drops`, a chest, a shelf or a recipe.
 - What falls comes from `dropPools`, a region's `dropFloor`, `dropChance` and `gearShare`. `test_loot` refuses loot above its region's foes, `test_dressing` a chapter where a class finds nothing new to buy.
 - A chest is a row of `interactables.json`. The best pieces lie off the road and are found nowhere else (`test_worth_finding`).

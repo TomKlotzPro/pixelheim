@@ -54,6 +54,7 @@ Each flow ends on the areas it walks through, each script names those it touches
 - **After a talk, E does nothing for a moment.** `--keys e,wait,e` waits it out.
 - **It reads this machine's settings** (language, text size, reduced motion) and never writes them. A run judged on its words says `--lang en`. `FLOWS_EXTRA="--lang fr"` plays any flow in French.
 - A save to start from is a fixture: `--slots` or `--load` (`saves.md`).
+- **Flags without `--screenshot` are refused** (`HarnessFlags.astray`): that opened the real game on the player's own saves, and wrote over one. To try a real launch, give it a home of its own: `HOME=<a scratch folder> godot …`.
 
 ## Adding a flow
 
