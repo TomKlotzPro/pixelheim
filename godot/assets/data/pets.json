@@ -48,6 +48,33 @@
       ]
     },
     {
+      "id": "griffin",
+      "name": "Griffin",
+      "tier": 2,
+      "price": 220,
+      "coats": [
+        {"id": "gold", "name": "Gold", "called": "Nugget"},
+        {"id": "white", "name": "White", "called": "Meringue"},
+        {"id": "storm", "name": "Storm grey", "called": "Drizzle"}
+      ],
+      "ages": ["Chick", "Big chick", "Griffin cub", "Griffin", "Royal griffin"],
+      "fights": {
+        "kind": ["guards", "guards", "dives", "dives", "dives"],
+        "health": [0.45, 0.55, 0.6, 0.7, 0.8],
+        "blow": [1.1, 1.15, 1.3, 1.35, 1.4],
+        "every": [1.7, 1.7, 2.4, 2.4, 2.4],
+        "draws": 0
+      },
+      "does": "Pecks at your foes. Later on, it lands on them.",
+      "tricks": [
+        {"id": "underfoot", "name": "Underfoot", "does": "It gets between their feet, and slows them down."},
+        {"id": "scratch", "name": "Scratch the dirt", "does": "Now and then it turns up a coin, or a herb of the place."},
+        {"id": "flap", "name": "Flap", "does": "Its wings throw back whoever crowds you."},
+        {"id": "dive", "name": "Dive", "does": "It lands among them, and everybody there sees stars."},
+        {"id": "carry", "name": "Carry you off", "does": "From the map, outdoors, it flies you to any waystation with its lamp lit."}
+      ]
+    },
+    {
       "id": "dragonet",
       "name": "Dragonet",
       "tier": 9,
