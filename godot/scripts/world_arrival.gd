@@ -99,6 +99,18 @@ func look_ahead(cell: Vector2i) -> void:
 ## it to see (Passage.UNSEEN): whoever asks sees to it that what changed is out
 ## of sight. True once it has.
 func draw_again() -> bool:
+	if not draw_again_begun():
+		return false
+	if _ahead.view.data.id != world.map.id or not drawn_ahead():
+		return false
+	# They have walked on since it was begun.
+	_ahead.view.arrival = world.player_cell
+	world.go(_ahead.view.data, world.player_cell, Passage.UNSEEN)
+	return true
+
+
+## Whether the hero's own map is being drawn again: begun now if nothing is.
+func draw_again_begun() -> bool:
 	if world.crossing.passing:
 		return false
 	if _ahead == null:
@@ -106,12 +118,22 @@ func draw_again() -> bool:
 		draw_ahead(place, world.player_cell, true)
 		_ahead.budget = MapAhead.WALKING_MS
 		_ahead.drawn_from = [_as_it_stands(), place.grid.hash()]
-	if _ahead.view.data.id != world.map.id or not drawn_ahead():
-		return false
-	# They have walked on since it was begun.
-	_ahead.view.arrival = world.player_cell
-	world.go(_ahead.view.data, world.player_cell, Passage.UNSEEN)
 	return true
+
+
+## The hero's own map begun again with what has just been built on it, out of
+## sight, a little of each frame.
+func begin_grown() -> void:
+	# Begun for the gate near by, or before this was built.
+	drop_ahead()
+	if draw_again_begun():
+		_ahead.budget = MapAhead.BUDGET_MS
+
+
+## All that is left of the map being drawn ahead, at once.
+func finish_ahead() -> void:
+	if _ahead != null:
+		_ahead.finish()
 
 
 ## The hero's own map drawn again with what has just been built or has grown

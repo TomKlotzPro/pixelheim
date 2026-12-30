@@ -387,9 +387,15 @@ func after_board() -> void:
 	# the world has left already, and there is no town to draw.
 	if not world.is_inside_tree():
 		return
-	if GameState.reveals.is_empty() or world.map.id != "town" or not await world.arrival.draw_grown():
+	if GameState.reveals.is_empty() or world.map.id != "town":
 		return
-	play_reveals()
+	# The tour opens over the town as it was, and changes it stop by stop.
+	var first := GameState.reveals[0].get_slice(":", 0)
+	if first in ["project", "house"] and world.crossing.walks_on():
+		world.arrival.begin_grown()
+		play_reveals(true)
+	elif await world.arrival.draw_grown():
+		play_reveals()
 
 
 ## A piece of post handed over at a hub that it made grow (PIX-324): the
@@ -432,7 +438,7 @@ func play_hub_tour() -> void:
 ## the age it reached, a homecoming - the camera tours them, then hands back.
 ## A project's stop raises it out of its ruin (PIX-264) and says what it
 ## brings; an age's names who moved in with it.
-func play_reveals() -> void:
+func play_reveals(redraws := false) -> void:
 	if world.map.id != "town" or not world.is_inside_tree():
 		return
 	if not world.harness:
@@ -471,7 +477,7 @@ func play_reveals() -> void:
 					"at": MapView.center(Town.square()),
 					"line": Text.t("Pixelheim is a %s now.") % String(Town.tier(int(key))["name"]).to_lower(),
 					"detail": Text.t("New in town: %s.") % ", ".join(newcomers.map(Text.mid)) if not newcomers.is_empty() else "",
-					"sound": "town_grows", "dust": true,
+					"sound": "town_grows", "dust": true, "age": int(key),
 				})
 				if GameState.holdings.festival_on():
 					stops.append({
@@ -522,6 +528,7 @@ func play_reveals() -> void:
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
 	tour.stops = stops
+	tour.redraws = redraws
 	tour.on_done = done
 	world.add_child(tour)
 
