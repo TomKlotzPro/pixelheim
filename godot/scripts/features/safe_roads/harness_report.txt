@@ -1,0 +1,4 @@
+# The safe roads' report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_road(report)` in feature.gd.
+road | who is on this map's roads: each party's id, where its first walks, whether it walks, stands or is unseen, and its line while it says one (saltmere@16,40:stands "Herring...")

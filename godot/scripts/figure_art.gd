@@ -116,6 +116,8 @@ static func _person(line: Dictionary) -> Dictionary:
 			columns["sit"] = {"at": at + 6, "frames": line["sit"], "fps": 4, "loop": true, "played": SEATED}
 		if line.has("lies"):
 			columns["lies"] = {"at": at + 6 + int(line.get("sit", 0)), "frames": line["lies"], "fps": 1, "loop": true}
+		if line.has("salute"):
+			columns["salute"] = {"at": at + 6 + int(line.get("sit", 0)), "frames": 1, "fps": 1, "loop": true}
 	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns, "level": true}
 
 

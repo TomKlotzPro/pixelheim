@@ -81,6 +81,9 @@ def recruit(**who):
     return dict(dict(build='man', A=('red', 3), C=('soot', 3), sleeve='543', line='1', over={0: (-3, 2, R('Y.YY.Y YyYYyY oooooo')), 2: LETTERED[2]}), **who)
 
 
+# The free hand to the brow, towards us, to the side and from behind; whoever has none free, the blade up before the face.
+TO_BROW = {'r': {'r': [(29, 29), (34, 25), (30, 18)], 'front': 'r'}, 'l': {'l': [(17, 29), (12, 25), (16, 18)], 'front': 'l'}, 'side': {'l': [(23, 29), (30, 26), (32, 19)], 'front': 'l'}}
+
 # The hat was made for somebody else, and he goes in it up to the brows.
 BIG_HAT = R('....54443.... ...5544332... ..554433221.. ..544332211.. .55443322111. 5544433322211')
 LEVEL = (R('............................44... uuuuuuuuuuuuuuuuuuuuuuuRRu35554 ........................Rr.33...'), (13, 1))
@@ -88,7 +91,7 @@ GUARD['recruit_spear'] = recruit(skin='pale', H=('thatch', 4),
                                head=(BIG_HAT + R('..HsSSSSSsj.. ..hfefffefj.. ..jfefffefj.. ...pffFffp... ...fsmmssf... ....sfffs....'),
                                      BIG_HAT + R('..HhhjsSSSs.. ..HhhjsffeFF. ..hhjjsffff.. ...jj.sffmm.. .......sff...'),
                                      BIG_HAT + R('..HhhjhhjjJ.. ..HhjhhjhjJ.. ..hhjhhjhjJ.. ...hjjhjjJ... ....ssss.....')),
-                               **{**held_in('l'), 'props': {'spear': spear(), 'level': LEVEL}},
+                               **{**held_in('l'), 'props': {'spear': spear(), 'level': LEVEL}}, salute=(TO_BROW['r'], TO_BROW['side'], TO_BROW['l']),
                                task=[{}, *({'l': [(17, 29), (17 + by // 2, 33), (19 + by, 31)], 'r': [(29, 29), (31 + by // 2, 32), (27 + by, 31)], 'things': [('level', 'l', 0)], 'front': 'l', 'head': (by // 4, 0), 'face': 'shut' if by > 4 else None}
                                             for by in (-2, 6, 0))])
 # Hers fits the parting.
@@ -103,6 +106,7 @@ GUARD['recruit_shield'] = recruit(
     props={'shield': (SHIELD, (4, 4)), 'sword': SHORT, 'swung': SWUNG},
     rest={0: {'l': [(16, 30), (14, 32), (17, 32)], 'r': [(30, 30), (33, 33), (34, 31)]}, 1: {'l': [(24, 29), (29, 33), (34, 33)], 'r': [(21, 29), (22, 33), (26, 33)]}, 2: {'l': [(16, 30), (13, 33), (12, 31)], 'r': [(30, 30), (33, 32), (32, 33)]}},
     held={0: [('shield', 'l', 1), ('sword', 'r', 0)], 1: [('sword', 'l', 0), ('shield', 'r', 1)], 2: [('sword', 'l', 0), ('shield', 'r', 0)]}, give='r',
+    salute=({'r': [(30, 30), (34, 28), (31, 23)]}, {'l': [(24, 29), (30, 29), (31, 23)]}, {'l': [(16, 30), (12, 28), (14, 23)]}),
     task=[{}, {'r': [(30, 30), (34, 27), (33, 21)]}, {'r': [(30, 30), (33, 32), (36, 31)], 'things': [('shield', 'l', 1), ('swung', 'r', 0)], 'face': 'shut', 'head': (1, 0)}, {'r': [(30, 30), (33, 33), (35, 32)], 'things': [('shield', 'l', 1), ('swung', 'r', 0)], 'face': 'shut'}])
 # It is his turn for the helmet on Thursday. Till then, a hood.
 HOOD = {0: R('....XXx.... ..XXXxxzz.. .XXXxxxxzz. .XXxzzzzxz. .XzhHHhhjzZ .Xzf^fff^zZ .xzfefffezZ .xzsfFffszZ ..xzsmmsxz. ..XXxzzxxz. .XXxxxxxzzZ'),
@@ -115,6 +119,6 @@ QUIVER = R('R.W.R RrWvr uuuUU uuUUK uuUUK uuUUK uuUUK')
 GUARD['recruit_bow'] = recruit(skin='fair', H=('hair', 2), X=('ember', 3), drop=1, head=(HOOD[0], HOOD[1], HOOD[2]),
                              behind={0: (-9, -3, QUIVER), 1: (-8, -3, QUIVER)}, props={'bow': BOW, 'drawn': DRAWN},
                              rest={0: {'r': [(29, 29), (33, 32), (37, 31)]}, 1: {'r': [(21, 29), (28, 32), (36, 31)]}, 2: {'l': [(17, 29), (14, 32), (12, 31)]}},
-                             held={0: [('bow', 'r', 0)], 1: [('bow', 'r', 0)], 2: [('bow', 'l', 0)]}, give='l',
+                             held={0: [('bow', 'r', 0)], 1: [('bow', 'r', 0)], 2: [('bow', 'l', 0)]}, give='l', salute=(TO_BROW['l'], TO_BROW['side'], TO_BROW['r']),
                              task=[{'r': [(29, 29), (34, 28), (38, 27)]}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)]},
                                    {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)], 'face': 'shut'}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (18, 30), (22, 27)], 'front': 'l'}])

@@ -490,6 +490,8 @@ def person(who):
         rows[facing] += [draw(who, facing, {**p, 'face': 'shut', 'head': (0, 1)}) for p in breath[:2]]
         if 'sit' in who:
             rows[facing] += [draw(who, facing, seated(who, facing, f)) for f in range(4)]
+        if 'salute' in who:  # one of the crown's, to the crown
+            rows[facing].append(draw(who, facing, {**breath[0], **who['salute'][facing]}))
     if 'lies' in who:
         rows[0] += [laid(who, f) for f in range(2)]
     return rows
@@ -506,7 +508,7 @@ if __name__ == '__main__':
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
         grid(os.path.join(HERE, name), cels, worn())
-    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
+    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'salute': 1} if 'salute' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')
     print(len(named), 'people')
