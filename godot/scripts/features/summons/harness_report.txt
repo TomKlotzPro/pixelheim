@@ -1,0 +1,6 @@
+# The called ones' report fields: `field | says`, as the core's
+# (scripts/harness_fields/); each field's function is `field_<name>(report)`
+# in feature.gd, in the same order.
+behind | with --behind: whether the hero stood it, and for how long: `fell after 14s`
+summoned | who a skill has called and is there now: how many of each, how many seconds more they stay and what the first does: wolf:3:12.4s:attack,bear:1:18.0s:walk
+summonedhelped | once one of them or the hero beside them has struck: their share of what the two took off foes: 24%

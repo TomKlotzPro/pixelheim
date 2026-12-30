@@ -53,9 +53,9 @@ static func hold(world: World) -> PlaceLeft:
 
 
 func _unseen(layer: int) -> void:
-	for who: CanvasItem in [_world.player, _world.companion, _world.pet]:
-		if who != null:
-			who.visibility_layer = layer
+	_world.player.visibility_layer = layer
+	for who in _world.friends():
+		who.visibility_layer = layer
 
 
 ## Shown over the new map, `by` from where it was taken, `land` the pixels

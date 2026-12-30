@@ -75,12 +75,11 @@ func step_cast() -> void:
 	# A foe where the skill reaches - two steps away, a step for a blow
 	# (PIX-410) - then the first skill: the strike, the flash, the log.
 	# `--skill N` (PIX-396): the dock's Nth skill, or any the hero knows by its
-	# name (ice_armour), put on the first key; `--crowd N`, so many foes.
+	# name (ice_armour), put on the first key; `--crowd N`, so many foes, `--foe`
+	# of that kind.
 	var asked := flags.value("--skill", "1")
 	if not asked.is_valid_int():
-		for skill: Dictionary in Skills.hero_skills(GameState.hero):
-			if ItemIcons.english_skill(skill["name"]).to_snake_case().replace(" ", "_") == asked:
-				Skills.bind(GameState.hero, skill["key"], 0)
+		Skills.bind(GameState.hero, Harness.key_of(asked), 0)
 		asked = "1"
 	var index := int(asked) - 1
 	var docked: Array = Skills.docked(GameState.hero)
@@ -88,7 +87,7 @@ func step_cast() -> void:
 	world.player.health.invulnerable = true
 	for nth in int(flags.value("--crowd", "1")):
 		var cell: Vector2i = at + [Vector2i.ZERO, Vector2i(1, -1), Vector2i(1, 1), Vector2i(2, 0), Vector2i(0, 2), Vector2i(0, -2), Vector2i(3, 1), Vector2i(3, -1)][nth % 8]
-		world.foes.spawn_enemy("orc", cell, world.map.region_at(cell))
+		world.foes.spawn_enemy(flags.value("--foe", "orc"), cell, world.map.region_at(cell))
 	world.player.face(Vector2.RIGHT)
 	await h.get_tree().create_timer(0.2).timeout
 	world.player.skills.cast(index)
