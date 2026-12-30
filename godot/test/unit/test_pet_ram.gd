@@ -83,6 +83,16 @@ func test_the_hero_in_its_way_it_stops_short_of_them() -> void:
 	assert_lt(pet.global_position.x, _hero.global_position.x - Pet.TOES)
 
 
+func test_a_foe_that_steps_aside_as_it_runs_is_struck_all_the_same() -> void:
+	var both := _goat(0, Vector2(0, -40))
+	var pet: Pet = both[0]
+	var foe: Enemy = both[1]
+	_charge(pet, 6.0, func() -> void:
+		if pet._left > 0.0 and pet._met.is_empty():
+			foe.global_position += pet._way.orthogonal() * 2.0)
+	assert_lt(int(foe.fighter["hp"]), int(foe.fighter["maxHp"]))
+
+
 func test_never_out_by_a_door_nor_into_a_wall() -> void:
 	# Only a way out east of its foe: it runs the other way, or not at all.
 	var both := _goat(3, Vector2(0, -40))

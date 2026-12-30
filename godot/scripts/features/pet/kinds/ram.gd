@@ -8,13 +8,15 @@ extends Pet
 
 ## How far off its foe it starts from, past half of each, and how far past it it
 ## goes, the furthest that is open; of so many ways round it, the nearest: one
-## that leads down or up the screen, or sends its foe at the hero, is so much
-## further.
+## that leads down or up the screen, or by the hero, is so much further.
 const RUN_UP := Vector2(2.0, 4.5) * MapView.TILE
 const PAST: Array[float] = [2.2 * MapView.TILE, 1.0 * MapView.TILE]
 const WAYS := 12
 const STEEP := 40.0
-const AT_THEM := 30.0
+const BY_THEM := 30.0
+## The hero goes on at their foe: it comes from the side of the two, never from
+## behind them, where they would be on its line by the time it runs.
+const ACROSS := 0.6
 ## How long its head is low before it goes, pawing the ground, and how fast it
 ## steps back meanwhile; so near its end it skids, then stands so long.
 const LOWERS := 0.55
@@ -69,8 +71,9 @@ func _fight(foe: Enemy, delta: float) -> void:
 
 ## Whether it can run through `foe` from `spot`.
 func _well_placed(spot: Vector2, foe: Enemy) -> bool:
-	var off := spot.distance_to(foe.global_position) - reach_of(foe)
-	return off >= RUN_UP.x and off <= RUN_UP.y and _end(spot, foe) != Vector2.INF
+	var at := foe.global_position
+	var off := spot.distance_to(at) - reach_of(foe)
+	return off >= RUN_UP.x and off <= RUN_UP.y and spot.direction_to(at).dot(world.player.global_position.direction_to(at)) < ACROSS and _end(spot, foe) != Vector2.INF
 
 
 ## The best spot to run through `foe` from, INF for none.
@@ -83,20 +86,22 @@ func _mark(foe: Enemy) -> Vector2:
 		var way := Vector2.from_angle(TAU * nth / WAYS)
 		for off: float in [RUN_UP.y - MapView.TILE, RUN_UP.x + 2.0]:
 			var spot := at - way * (reach_of(foe) + off)
-			var cost := global_position.distance_to(spot) + absf(way.y) * STEEP - way.dot(hers) * AT_THEM
+			var cost := global_position.distance_to(spot) + absf(way.y) * STEEP + absf(way.dot(hers)) * BY_THEM
 			if cost < least and _well_placed(spot, foe):
 				least = cost
 				best = spot
 	return best
 
 
-## Where a run from `from` through `foe` ends, INF where it has no room for one.
+## Where a run from `from` through `foe` ends, INF where it has no room for one:
+## through the middle of it or, the hero too near that line, its far side.
 func _end(from: Vector2, foe: Enemy) -> Vector2:
-	var at := foe.global_position
-	for past in PAST:
-		var to := at + from.direction_to(at) * (reach_of(foe) + past)
-		if _clear(from, to):
-			return to
+	var off := world.player.global_position.direction_to(foe.global_position) * Enemy.body_of(foe.fighter).x / 2.0
+	for at: Vector2 in [foe.global_position, foe.global_position + off]:
+		for past in PAST:
+			var to := at + from.direction_to(at) * (reach_of(foe) + past)
+			if _clear(from, to):
+				return to
 	return Vector2.INF
 
 
@@ -172,17 +177,29 @@ func _go(foe: Enemy) -> void:
 		play("idle")
 		return
 	_wind = 0.0
-	_left = global_position.distance_to(to)
+	foe_id = foe.get_instance_id()
 	_met.clear()
+	_aim(to)
 	play("charge")
 	_say()
 	world.fx.skills.play("dust_out", null, global_position, 1.0, _way)
 
 
-## Straight on, through whoever is there; whatever comes in its way, a wall, a
-## door or the hero, it digs its hooves in short of it.
+func _aim(to: Vector2) -> void:
+	_way = global_position.direction_to(to)
+	_left = global_position.distance_to(to)
+
+
+## At its foe wherever they step meanwhile, then straight on, through whoever is
+## there; whatever comes in its way, a wall, a door or the hero, it digs its
+## hooves in short of it.
 func _run(delta: float) -> void:
 	var from := global_position
+	var foe := instance_from_id(foe_id) as Enemy
+	if _met.is_empty() and foe != null and _there(foe) and from.direction_to(foe.global_position).dot(_way) > 0.0:
+		var end := _end(from, foe)
+		if end != Vector2.INF:
+			_aim(end)
 	var fast := DASH if _left > SKIDS else maxf(AMBLE, DASH * sqrt(_left / SKIDS))
 	var to := from + _way * minf(fast * delta, _left)
 	if _clear(from, to):
