@@ -8,13 +8,9 @@ class_name Town
 const MAX_TIER := 4
 const TWO_32 := 4294967296
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/town.json")))
-	return _doc
+	return Text.doc("town")
 
 
 ## A town age by number, 0 (the Ashes, PIX-146) to MAX_TIER (the City).
@@ -146,10 +142,7 @@ static func works() -> Array:
 
 
 static func work(work_id: String) -> Dictionary:
-	for entry: Dictionary in works():
-		if entry["id"] == work_id:
-			return entry
-	return {}
+	return Catalog.one(works(), work_id)
 
 
 ## Whether a work is offered yet: its `needs` (a main quest step) met, and
@@ -601,10 +594,7 @@ static func commissions() -> Array:
 
 
 static func commission(commission_id: String) -> Dictionary:
-	for entry: Dictionary in commissions():
-		if entry["id"] == commission_id:
-			return entry
-	return {}
+	return Catalog.one(commissions(), commission_id)
 
 
 ## The day's owner's pick in a shop the hero owns (PIX-178).
@@ -722,10 +712,7 @@ static func arc(key: String) -> Variant:
 
 
 static func recruit(id: String) -> Dictionary:
-	for entry: Dictionary in Npcs.recruits():
-		if entry["id"] == id:
-			return entry
-	return {}
+	return Catalog.one(Npcs.recruits(), id)
 
 
 # ---- the growing house (house.ts) -----------------------------------------------

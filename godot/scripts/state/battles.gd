@@ -7,15 +7,10 @@ extends RefCounted
 ## before is Realm.waiting's to say; the fight itself is features/realm_battle.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-const DATA := "res://assets/data/battles.json"
-
-static var _doc := {}
 
 
 static func data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string(DATA)))
-	return _doc
+	return Text.doc("battles")
 
 
 ## The fight at a great camp by its id in realm.json, {} for a small one's.

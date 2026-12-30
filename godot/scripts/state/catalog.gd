@@ -4,13 +4,17 @@ class_name Catalog
 ## and weights, armour sets, role base stats, skill-tree roots, place names,
 ## the town's spawn and the inn's bed. Read-only at runtime.
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/catalog.json")))
-	return _doc
+	return Text.doc("catalog")
+
+
+## The first of `rows`, a table's, whose `by` is `id`; {} for none.
+static func one(rows: Array, id: String, by := "id") -> Dictionary:
+	for row: Dictionary in rows:
+		if row[by] == id:
+			return row
+	return {}
 
 
 static func item(item_id: String) -> Dictionary:

@@ -14,6 +14,7 @@ class_name Text
 ## Bumped each time the language changes, for caches kept outside these
 ## modules (the world's hints) to know they're stale.
 static var generation := 0
+static var _docs := {}
 ## The languages the game speaks, by code.
 const LANGUAGES := {"en": "English", "fr": "Français"}
 ## Keys whose strings are ids, file paths, colours or music, never words.
@@ -169,26 +170,22 @@ static func apply(choice: String) -> void:
 	forget()
 
 
+## The table assets/data/`name`.json, its words in the language spoken: read
+## once, then only looked at.
+static func doc(name: String) -> Dictionary:
+	if not _docs.has(name):
+		_docs[name] = localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/%s.json" % name)))
+	return _docs[name]
+
+
 ## Every cached data document, dropped (they reload translated).
 static func forget() -> void:
-	Catalog._doc = {}
+	_docs = {}
 	Quests._doc = {}
-	Npcs._doc = {}
 	Bestiary._doc = {}
-	Economy._doc = {}
-	Town._doc = {}
-	Story._doc = {}
 	Interactables._doc = {}
 	Depths._doc = {}
-	Ranks._doc = {}
-	Gates._doc = {}
 	Post._doc = {}
-	WaysideMoments._doc = {}
-	Company._doc = {}
-	Crowd._doc = {}
-	Realm._doc = {}
-	Battles._doc = {}
-	RoadFolk._doc = {}
 	Bestiary._found = {}
 	Bestiary._found_at_night = {}
 	generation += 1

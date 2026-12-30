@@ -164,7 +164,7 @@ static func plays(step: Dictionary, progression: ProgressionState, settlement: S
 ## The story's words in the player's language (PIX-208): translated as they
 ## load, so a title card upper-cases and a caption names the hero after.
 static func _story() -> Dictionary:
-	return Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/story.json")))
+	return Text.doc("story")
 
 
 func _open() -> void:

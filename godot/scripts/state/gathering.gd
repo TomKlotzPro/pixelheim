@@ -352,10 +352,7 @@ static func fished_at(item_id: String) -> Dictionary:
 
 ## A fishing spot by its id, empty if there is none.
 static func fishing_spot(spot_id: String) -> Dictionary:
-	for spot: Dictionary in Bestiary.fishing_spots():
-		if spot["id"] == spot_id:
-			return spot
-	return {}
+	return Catalog.one(Bestiary.fishing_spots(), spot_id)
 
 
 ## A spot bites again once enough steps have passed since its last catch.

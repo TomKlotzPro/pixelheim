@@ -239,10 +239,7 @@ static func drawn_on(map_id: String) -> Array[Dictionary]:
 ## The reading by its id in the story ledger (the main quest's step that
 ## waits on it), {} for none.
 static func reading(scene_id: String) -> Dictionary:
-	for entry: Dictionary in readings():
-		if entry["sceneId"] == scene_id:
-			return entry
-	return {}
+	return Catalog.one(readings(), scene_id, "sceneId")
 
 
 ## The maps a reading waits on (asked every frame by the prompt): map id ->

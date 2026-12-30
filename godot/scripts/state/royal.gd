@@ -22,10 +22,7 @@ const GARDENS := "royal_gardens"
 
 
 static func work(id: String) -> Dictionary:
-	for entry: Dictionary in Town.royal()["works"]:
-		if entry["id"] == id:
-			return entry
-	return {}
+	return Catalog.one(Town.royal()["works"], id)
 
 
 ## A country's flag is on the walls, ordered or not (Country).

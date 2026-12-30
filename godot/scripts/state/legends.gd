@@ -24,10 +24,7 @@ static func all() -> Array:
 
 
 static func by_id(legend_id: String) -> Dictionary:
-	for legend: Dictionary in all():
-		if legend["id"] == legend_id:
-			return legend
-	return {}
+	return Catalog.one(all(), legend_id)
 
 
 ## The week `steps` falls in: seven of Gathering's days, as Choices counts.

@@ -56,10 +56,7 @@ static func threads() -> Array:
 
 
 static func thread(thread_id: String) -> Dictionary:
-	for entry: Dictionary in threads():
-		if entry["id"] == thread_id:
-			return entry
-	return {}
+	return Catalog.one(threads(), thread_id)
 
 
 ## A piece by its id, {} for none.
@@ -409,10 +406,7 @@ static func book() -> Array:
 
 ## A page by its place, {} for none.
 static func page(place: String) -> Dictionary:
-	for entry: Dictionary in book():
-		if entry["place"] == place:
-			return entry
-	return {}
+	return Catalog.one(book(), place, "place")
 
 
 ## The page a map's post is stamped on: the map's own when the book has

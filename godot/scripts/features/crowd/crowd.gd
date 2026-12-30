@@ -24,14 +24,11 @@ const RING_CLEAR := 26.0
 const UNKEPT := {"hours": [7, 17]}
 const STALLS := &"stalls"
 
-static var _doc := {}
 static var _danced := 0.0
 
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/crowd.json")))
-	return _doc
+	return Text.doc("crowd")
 
 
 ## Every row of the table.

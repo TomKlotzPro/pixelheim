@@ -5,13 +5,9 @@ class_name Economy
 ## crafting and the trades' levels. Pure functions over the exported data
 ## (assets/data/economy.json); GameState applies them.
 
-static var _doc := {}
-
 
 static func _data() -> Dictionary:
-	if _doc.is_empty():
-		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/economy.json")))
-	return _doc
+	return Text.doc("economy")
 
 
 static func shop(shop_id: String) -> Dictionary:
@@ -626,10 +622,7 @@ static func twin_tag(entry: Dictionary, entries: Array) -> String:
 
 
 static func recipe(recipe_id: String) -> Dictionary:
-	for entry: Dictionary in recipes():
-		if entry["id"] == recipe_id:
-			return entry
-	return {}
+	return Catalog.one(recipes(), recipe_id)
 
 
 ## The job level and the full bill of materials (canCraft).
