@@ -253,6 +253,9 @@ func _process(delta: float) -> void:
 	# now, an arrival in them too.
 	Wading.tread(player, player.sprite, view.data.shallows.has(cell), view.data.shallows_lip)
 	if cell == player_cell:
+		# Turned to it from its own step, along the street.
+		if player.heading().y < 0 and not crossing.passing and _at_own_door(cell):
+			departure.enter_house()
 		return
 	# A gatehouse's door opens once the hero is in under its arch (PIX-425);
 	# the village's is walked through (Passage.GATE).
@@ -267,8 +270,7 @@ func _process(delta: float) -> void:
 	# Into a region of the Reach: its name, once (PIX-269).
 	hud.cards.name_place(map, cell)
 	arrival.look_ahead(cell)
-	# Walking into the bought house's shut door walks you in.
-	if map.id == "town" and cell + Vector2i(player.facing) == Town.house_door() and GameState.household.owns_house():
+	if _at_own_door(cell):
 		departure.enter_house()
 		return
 	interaction.step_on(cell)
@@ -281,6 +283,11 @@ func _process(delta: float) -> void:
 		# A road out to a map drawn beside this one walks on into it (the
 		# hand-over at the line, Neighbours); every other way is a door.
 		departure.use_portal(map.portals[cell])
+
+
+## Walking into the bought house's shut door walks you in.
+func _at_own_door(cell: Vector2i) -> bool:
+	return map.id == "town" and cell + Vector2i(player.facing) == Town.house_door() and GameState.household.owns_house()
 
 
 ## The step a foot makes on `cell`: by the ground under it and what's laid

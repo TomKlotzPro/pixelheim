@@ -39,16 +39,28 @@ func buy_house() -> String:
 	return Text.t("The deed is yours. Welcome home.")
 
 
-## BUY_HOUSE_UPGRADE at Odo's counter: Cottage, then Manor. The new interior
-## is served the next time the hero walks in, its improvements laid in it.
+## Why Odo keeps the next deed in his drawer, "" when he sells it: a castle
+## takes a whole village to build, and they'd do it for their boss (Standing).
+func deed_refusal() -> String:
+	var next := Town.next_house_tier(owns_house(), int(owner.settlement.house.get("tier", 1)))
+	if Standing.earned(owner.settlement) < int(next.get("standing", 0)):
+		return Text.t("A castle takes a whole village to build. They'd do it for the boss of Pixelheim.")
+	return ""
+
+
+## BUY_HOUSE_UPGRADE at Odo's counter: Cottage, then Manor, then Castle. The
+## new interior is served the next time the hero walks in, its improvements
+## laid in it.
 func buy_house_upgrade() -> String:
 	var next := Town.next_house_tier(owns_house(), int(owner.settlement.house.get("tier", 1)))
-	if next.is_empty() or owner.trade.active_shop() != "odo" or owner.pack.gold < int(next["cost"]):
+	if next.is_empty() or deed_refusal() != "" or owner.trade.active_shop() != "odo" or owner.pack.gold < int(next["cost"]):
 		return ""
 	owner.pack.gold -= int(next["cost"])
 	owner.settlement.house["tier"] = next["tier"]
+	# Seen from the street as they walk out (Stage.play_reveals).
+	owner.reveals.append("house:%d" % int(next["tier"]))
 	owner.pack_changed()
-	return Text.t("The %s deed is signed. Your house grew while you were out.") % String(next["name"])
+	return Text.t("The %s deed is signed. Go outside and look!") % String(next["name"])
 
 
 ## The storage barrel (STORE_ITEM / TAKE_ITEM): stacks move between pack and home.

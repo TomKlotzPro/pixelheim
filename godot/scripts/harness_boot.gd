@@ -218,6 +218,7 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		GameState.world.cell = Vector2i(int(spawn["x"]), int(spawn["y"]))
 		GameState.pack.remove_item("chancellors_letter")
 	if flags.has("--house-tier"):
+		GameState.settlement.house["owned"] = true
 		GameState.settlement.house["tier"] = int(flags.value("--house-tier"))
 	# `--day N`: the morning of day N, its patches grown (PIX-250).
 	if flags.has("--day"):

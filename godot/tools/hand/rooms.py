@@ -470,16 +470,62 @@ SHELLS = {
     'alchemist': ('home_mended', 20, 12, [150, 208, 240], [(9, 3), (13, 3), (4, 6)]), 'hall': ('hall', 30, 12, [272], [(9, 3), (17, 4), (22, 6)]),
     'observatory': ('observatory', 20, 12, [], [(6, 3), (12, 4), (15, 4)]), 'keep': ('stone', 20, 12, [], [(6, 5), (12, 5)]), 'morvax': ('stone', 18, 11, [88], [(7, 4), (2, 4), (12, 4)]),
     'home_bare': ('home_bare', 15, 12, [136], [(6, 4), (9, 3)]), 'home_mended': ('home_mended', 26, 12, [96], [(4, 4), (14, 4), (20, 4)]), 'home_fine': ('home_fine', 30, 12, [96], [(4, 4), (14, 4), (21, 6)]),
+    'castle': ('castle', 39, 14, [96], [(19, 6), (8, 5), (30, 8)], 19),
 }
+
+
+def castle_wall(c):
+    """Dressed stone, carried here one cart at a time; a painted band runs right round under the cornice."""
+    ashlar(c, 0, 5, c.w - 1, 31, 71, 3, 6, 17)
+    c.shade(grid_of(c)[0] > 27, -1)
+    c.rect(0, 9, c.w - 1, 12, C('wine', 1)); c.rect(0, 8, c.w - 1, 8, C('gilt', 1)); c.rect(0, 13, c.w - 1, 13, C('gilt', 0))
+    for x in range(3, c.w, 8):
+        c.map(x, 10, ['gg', 'gg'] if x % 16 == 3 else ['..', 'gg'], {'g': C('gilt', 1)})
+    c.rect(0, 0, c.w - 1, 4, C('stone', 3)); c.rect(0, 0, c.w - 1, 0, C('stone', 5)); c.rect(0, 3, c.w - 1, 4, C('stone', 2)); c.rect(0, 5, c.w - 1, 5, C('stone', 0)); c.rect(0, 6, c.w - 1, 6, C('stone', 2))
+    c.rect(0, 29, c.w - 1, 31, C('stone', 2)); c.rect(0, 29, c.w - 1, 29, C('stone', 4)); c.rect(0, 31, c.w - 1, 31, C('stone', 0))
+
+
+NAVE = (12, 11)                                                               # its first cell from the left wall's face, and how many
+
+
+def castle_floor(c, worn):
+    """Waxed boards down both sides, where one lives; between the pillars, two stones laid like a game board, dulled by boots."""
+    boards(c, 63, WAXED, (5, 7), (50, 120), worn, .08)
+    x0, n = NAVE[0] * 16, NAVE[1] * 16
+    s, g = Cel(n, c.h), rng(9)
+    for j in range(c.h // 16 + 1):
+        for i in range(NAVE[1]):
+            x, y, t = i * 16, j * 16, 2 + (i + j) % 2
+            s.rect(x, y, x + 15, y + 15, C('ash', t)); s.rect(x, y + 15, x + 15, y + 15, C('soot', 2)); s.rect(x + 15, y, x + 15, y + 15, C('soot', 2))
+            if g.random() < .6:
+                a = int(g.integers(1, 6)); s.rect(x + a, y, x + a + int(g.integers(3, 8)), y, C('ash', t + 1))
+            for _ in range(int(g.integers(0, 3))):
+                a, b = x + int(g.integers(2, 10)), y + int(g.integers(3, 13))
+                for k in range(int(g.integers(2, 5))):
+                    nudge(s, a + k, b, -1)
+            if g.random() < .12:                                              # a corner gone, a crack across
+                a, b = x + 4, y + 1
+                while b < y + 14:
+                    nudge(s, a, b, -1); b += 1; a += int(g.choice([0, 0, 1]))
+    if worn is not None:
+        s.shade((worn[:, x0:x0 + n] + (noise(c.h, n, 22, 12, 7) - .5) * .7 > .98) & (s.c // 8 != RAMP['soot']), 1)
+    for x in (0, n - 5):                                                      # the kerb the pillars stand by
+        s.rect(x, 0, x + 4, c.h - 1, C('stone', 2)); s.rect(x, 0, x, c.h - 1, C('stone', 3)); s.rect(x + 4, 0, x + 4, c.h - 1, C('stone', 0))
+        for y in range(9, c.h, 19):
+            s.rect(x, y, x + 4, y, C('stone', 1))
+    c.put(s, x0, 0)
+
+
+GREAT = {'castle': (castle_wall, castle_floor, 'stone')}                      # a look of one whole room, never cut into small pieces
 
 
 def shell(name):
     """An empty room, whole. The picture is the room's cells and one row over them; (0, 16) is the corner of cell (0, 0)."""
-    look, w, h, fires, ways = SHELLS[name]
-    wall, floor, ramp = LOOKS[look]
+    look, w, h, fires, ways, out = (*SHELLS[name], 8)[:6]                      # `out`: the door's cell
+    wall, floor, ramp = {**LOOKS, **GREAT}[look]
     seed = sum(map(ord, name))
     c = Cel(w * 16, h * 16 + 16)
-    inner, deep, door = (w - 4) * 16, (h - 4) * 16, 6.5 * 16
+    inner, deep, door = (w - 4) * 16, (h - 4) * 16, (out - 1.5) * 16
     face = Cel(inner, 32)
     wall(face)
     yy, xx = grid_of(face)
@@ -507,7 +553,7 @@ def shell(name):
         s = Cel(16, 16)
         corner(s, kind, ramp)
         c.put(s, x, y)
-    c.put(threshold(ramp), 8 * 16 - 9, (h - 1) * 16 - 1)
+    c.put(threshold(ramp), out * 16 - 9, (h - 1) * 16 - 1)
     return c, {'foot': [w * 8, h * 16 + 15], 'room': [w, h], 'look': look}
 
 

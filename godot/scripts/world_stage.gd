@@ -321,6 +321,8 @@ const PETALS: Array[Color] = [Color("f3e4d3"), Color("dfa09c"), Color("bd5d55"),
 ## A building's stop on the tour looks a little below its middle (PIX-264),
 ## so it stands above its name and what it brings rather than behind them.
 const BUILDING_FRAMING := Vector2(0, 24)
+## A tall house's top is this far over the middle of the view.
+const TOWERS_SEEN := 128.0
 
 
 ## How long a burst of confetti falls.
@@ -445,6 +447,16 @@ func play_reveals() -> void:
 					"at": MapView.center(Town.project_center(key)) + BUILDING_FRAMING,
 					"line": Text.t("%s: built.") % Town.project(key)["name"],
 					"detail": "\n".join(Town.brings(key)), "project": key,
+				})
+			"house":
+				var own := HouseArt.own_rect(world.view)
+				var size := Town.house_size(int(key))
+				var seen := Vector2(own.get_center() * MapView.TILE) + BUILDING_FRAMING
+				# As high as its towers want, its door still over the plate.
+				seen.y = minf(seen.y, HouseArt.foot_of(own).y - WorldArt.size("houses_hero", HouseArt.OWN[int(key)]).y + TOWERS_SEEN)
+				stops.append({
+					"at": seen, "line": String(size["line"]), "detail": String(size["detail"]),
+					"grown_from": HouseArt.OWN[int(key) - 1],
 				})
 			"age":
 				var newcomers := Npcs.newcomers(int(key))

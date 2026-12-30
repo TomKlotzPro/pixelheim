@@ -735,7 +735,7 @@ static func house_tier(owned: bool, tier: int) -> int:
 	return maxi(1, tier) if owned else 0
 
 
-## The next deed Odo can sell; {} without a house or at the Manor.
+## The next deed Odo can sell; {} without a house or at the Castle.
 static func next_house_tier(owned: bool, tier: int) -> Dictionary:
 	var current := house_tier(owned, tier)
 	if current == 0:
@@ -746,12 +746,17 @@ static func next_house_tier(owned: bool, tier: int) -> Dictionary:
 	return {}
 
 
-## A house tier's name ("Cottage"), "" for none.
-static func house_tier_name(tier: int) -> String:
+## A house tier's entry, {} for none.
+static func house_size(tier: int) -> Dictionary:
 	for entry: Dictionary in _data()["houseTiers"]:
 		if int(entry["tier"]) == tier:
-			return String(entry["name"])
-	return ""
+			return entry
+	return {}
+
+
+## A house tier's name ("Cottage"), "" for none.
+static func house_tier_name(tier: int) -> String:
+	return String(house_size(tier).get("name", ""))
 
 
 ## The home improvements Odo sells (PIX-628, town.json homeImprovements):

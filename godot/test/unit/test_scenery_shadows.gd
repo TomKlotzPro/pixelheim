@@ -48,7 +48,7 @@ func test_the_village_lays_its_shadows_on_the_ground() -> void:
 ## Cut from its roofs and not a box: its walls, then its roof narrowing to its
 ## ridge, then what stands on it (tools/hand/roofs.py measures them all).
 func test_a_house_casts_its_roof_and_what_stands_on_it() -> void:
-	for family: String in ["houses_town", "houses_homes", "houses_sites", "houses_hubs"]:
+	for family: String in ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero"]:
 		for piece: String in WorldArt.named(family):
 			var roofs: Array = HouseArt.about(piece).get("roofs", [])
 			assert_gt(roofs.size(), 0, "%s casts" % piece)

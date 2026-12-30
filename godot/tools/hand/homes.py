@@ -365,6 +365,11 @@ def home_tile_west():
     return c, p.facts(d, [smoke])
 
 
+def boot_bench(c, y):
+    c.rect(97, y - 8, 124, y - 7, C('timber', 4)); c.rect(97, y - 6, 124, y - 6, C('timber', 1)); c.rect(99, y - 5, 100, y, C('timber', 2)); c.rect(121, y - 5, 122, y, C('timber', 2))
+    standing(c, boots, 97, y - 9)
+
+
 def home_wide():
     """A big family: at each child, one more room. Their boots wait by the door, in order."""
     c, p = plot(9, 5)
@@ -395,8 +400,7 @@ def home_wide():
     lamp = lantern(c, 71, y - 32, left=True)
     d = door(c, p.door(4), y, 'madder')
     c.rect(79, y - 15, 88, y - 4, C('madder', 0)); c.rect(80, y - 14, 87, y - 4, C('madder', 3)); c.rect(83, y - 14, 83, y - 4, C('madder', 2)); c.rect(86, y - 14, 87, y - 4, C('madder', 1)); c.dot(86, y - 9, C('flame', 3))  # and a door in the door
-    c.rect(97, y - 8, 124, y - 7, C('timber', 4)); c.rect(97, y - 6, 124, y - 6, C('timber', 1)); c.rect(99, y - 5, 100, y, C('timber', 2)); c.rect(121, y - 5, 122, y, C('timber', 2))
-    standing(c, boots, 97, y - 9)
+    boot_bench(c, y)
     close(c, p, d)
     return c, p.facts(d, [smoke, top], lamp)
 

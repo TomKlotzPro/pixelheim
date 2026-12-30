@@ -13,7 +13,7 @@ extends GutTest
 const MAPS := [
 	"overworld", "deepwood", "mirefen", "saltmere", "seacave", "blackiron", "shafts", "greyhold", "cellars",
 	"frostgate", "icecave", "town", "town@2", "town@3", "town@4", "town_shop", "town_inn", "town_smith",
-	"town_alchemist", "town_hall", "town_house", "town_house@2", "town_house@3", "demo", "demo_hut",
+	"town_alchemist", "town_hall", "town_house", "town_house@2", "town_house@3", "town_house@4", "demo", "demo_hut",
 	"observatory", "keep",
 ]
 ## The ages of the village a way into it may land in.

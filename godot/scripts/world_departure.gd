@@ -115,7 +115,8 @@ func travel_to(waypoint: Dictionary) -> void:
 
 ## Into the bought house, at its door (E on the door, or walking into it).
 func enter_house() -> void:
-	if await world.go(world.load_map("town_house"), Vector2i(8, 8), Passage.DOOR):
+	var house := world.load_map("town_house")
+	if await world.go(house, house.spawn, Passage.DOOR):
 		world.hud.hint("house")
 		_show_new_corners()
 

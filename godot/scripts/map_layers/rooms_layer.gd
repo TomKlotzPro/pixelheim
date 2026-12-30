@@ -19,6 +19,8 @@ const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE
 const POT_REACH := 40.0
 ## How far the day through a window lies on the floor (Lights.shaft).
 const SUN_REACH := 64.0
+## Through the castle's stained glass, further: it is the picture of the glass.
+const STAINED_REACH := 104.0
 ## A fire gone out (PIX-543): what glowed of it, dark as the mouth round it.
 const COLD := Color(0.13, 0.1, 0.17)
 ## The short shade a piece throws on the floor, down and to its right, as the
@@ -258,7 +260,8 @@ static func _point(at: Array) -> Vector2:
 ## The day through a window (PIX-311): the sky in its panes, bright whatever
 ## the room's own light, and the sun lying slant on the floor below it.
 static func _let_the_day_in(view: MapView, root: Node2D, window: Dictionary, corner: Vector2) -> void:
-	var panes: Array = WorldArt.about(window["family"], window["name"])["panes"]
+	var said := WorldArt.about(window["family"], window["name"])
+	var panes: Array = said["panes"]
 	var glass := Sprite2D.new()
 	var whole := WorldArt.texture(window["family"], window["name"])
 	glass.texture = whole.atlas
@@ -269,7 +272,8 @@ static func _let_the_day_in(view: MapView, root: Node2D, window: Dictionary, cor
 	glass.material = Lights.unshaded()
 	root.add_child(glass)
 	view.day_glows.append(glass)
-	var beam := Lights.daylight(root.position, SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
+	var stained: bool = said.get("stained", false)
+	var beam := Lights.daylight(root.position, STAINED_REACH if stained else SUN_REACH, Lights.SUN, Lights.SUN_ENERGY * (1.3 if stained else 1.0), Lights.stained() if stained else Lights.shaft())
 	view.props.add_child(beam)
 	view.beams.append(beam)
 

@@ -32,12 +32,14 @@ func rows() -> Array[Dictionary]:
 	var gold := GameState.pack.gold
 	var bigger := Town.next_house_tier(house.owns_house(), int(GameState.settlement.house.get("tier", 1)))
 	if not bigger.is_empty():
+		var kept := house.deed_refusal()
 		out.append({
 			"key": "house",
 			"label": Text.t("Deed: %s") % bigger["name"], "icon": "deed", "cost": int(bigger["cost"]),
-			"detail": Text.t("A bigger house: its new rooms wait the next time you walk in, your improvements in them."),
-			"verb": Text.t("Sign the deed"), "enabled": gold >= int(bigger["cost"]),
-			"why_of": func() -> String: return Text.t("Not enough gold."),
+			"tag": Text.t("for the boss") if kept != "" else "",
+			"detail": String(bigger.get("offer", Text.t("A bigger house: its new rooms wait the next time you walk in, your improvements in them."))),
+			"verb": Text.t("Sign the deed"), "enabled": kept == "" and gold >= int(bigger["cost"]),
+			"why_of": func() -> String: return kept if kept != "" else Text.t("Not enough gold."),
 			"action": func() -> void:
 				var text := house.buy_house_upgrade()
 				counter.status.text = text if text != "" else "Not enough gold.",

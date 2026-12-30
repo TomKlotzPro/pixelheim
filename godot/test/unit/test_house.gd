@@ -36,16 +36,31 @@ func test_odo_sells_the_bigger_deeds_in_order_and_gated_on_gold() -> void:
 	assert_eq(int(state.settlement.house["tier"]), 2)
 	assert_string_contains(state.household.buy_house_upgrade(), "Manor")
 	assert_eq(state.pack.gold, 20000 - 5000 - 12000)
-	assert_eq(state.household.buy_house_upgrade(), "", "the Manor is the top")
+	assert_eq(state.reveals, ["house:2", "house:3"], "each seen from the street, walking out")
+
+
+func test_the_castle_is_for_the_boss_of_pixelheim() -> void:
+	_own_house(30000)
+	state.world.map_id = "town_shop"
+	state.settlement.house["tier"] = 3
+	state.settlement.town_tier = 3
+	assert_string_contains(state.household.deed_refusal(), "the boss of Pixelheim")
+	assert_eq(state.household.buy_house_upgrade(), "", "a town's head of the council isn't its boss")
+	state.settlement.town_tier = 4
+	assert_eq(state.household.deed_refusal(), "")
+	assert_string_contains(state.household.buy_house_upgrade(), "Castle")
+	assert_eq([int(state.settlement.house["tier"]), state.pack.gold, state.reveals], [4, 0, ["house:4"]])
+	assert_eq(state.household.buy_house_upgrade(), "", "the Castle is the top")
 
 
 func test_each_tier_has_its_own_interior() -> void:
-	var sizes := [1, 2, 3].map(func(tier: int) -> Vector2i: return MapData.load_tiered("town_house", [], tier).size)
+	var sizes := [1, 2, 3, 4].map(func(tier: int) -> Vector2i: return MapData.load_tiered("town_house", [], tier).size)
 	assert_eq(sizes[0], Vector2i(15, 12), "a cottage, small and homely (PIX-402)")
 	assert_eq(sizes[1], Vector2i(26, 12))
 	assert_eq(sizes[2], Vector2i(30, 12))
+	assert_eq(sizes[3], Vector2i(39, 14), "a hall, and one lives down both sides of it")
 	assert_true(MapData.load_tiered("town_house", [], 3).grid.values().has("cauldron"))
-	for tier in [1, 2, 3]:
+	for tier in [1, 2, 3, 4]:
 		assert_eq(MapData.load_tiered("town_house", [], tier).grid.values().count("bed"), 1, "one bed, one hero (PIX-628)")
 
 

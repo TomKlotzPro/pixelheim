@@ -110,6 +110,17 @@ func test_a_trade_hangs_its_board_on_its_own_bracket() -> void:
 				assert_not_null(HouseArt.about(house["piece"])["sign"], "%s has where to hang %s" % [house["piece"], sign_def["label"]])
 
 
+## The hero's own house on its plot at every size, its red door on the way in.
+func test_the_heros_house_stands_at_every_size() -> void:
+	var was: Dictionary = GameState.settlement.house.duplicate(true)
+	for size in HouseArt.OWN.size():
+		GameState.settlement.house.merge({"owned": size > 0, "tier": maxi(1, size)}, true)
+		var own: Dictionary = HouseArt.plan("town", _town(Town.MAX_TIER).grid).filter(func(house: Dictionary) -> bool: return house["door"] == Yards.HOME)[0]
+		assert_eq(own["piece"], HouseArt.OWN[size])
+		_stands(own["piece"], own["rect"], own["door"], "size %d" % size)
+	GameState.settlement.house = was
+
+
 ## Drawn: a picture on each house's foot, its shadow beside it, and on the
 ## Night of Ash the hall alone, dark and scorched, with nobody's smoke.
 func test_houses_drawn_stand_on_their_feet() -> void:

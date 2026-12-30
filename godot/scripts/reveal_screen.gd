@@ -61,10 +61,11 @@ func _open() -> void:
 	if world.map.id == "town":
 		var view: MapView = world.view
 		for i in stops.size():
-			if stops[i].has("project"):
+			if stops[i].has("project") or stops[i].has("grown_from"):
 				var rise := RebuildRise.new()
 				rise.world = world
-				rise.project_id = stops[i]["project"]
+				rise.project_id = stops[i].get("project", "")
+				rise.grown_from = stops[i].get("grown_from", "")
 				view.ground.add_child(rise)
 				_rises[i] = rise
 			for who: Dictionary in stops[i].get("folk", []):

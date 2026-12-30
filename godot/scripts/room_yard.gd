@@ -60,7 +60,7 @@ static func round_room(size: Vector2i, plan: Dictionary) -> RoomYard:
 	if plan["land"] == "rock":
 		land.set_shader_parameter("rock", load(ROCK))
 	land.set_shader_parameter("paved_life", plan.has("paving") or plan.has("court"))
-	GroundPlans.lay(land, {"meadow": _grown(size), "paved": _paved(size, plan)})
+	GroundPlans.lay(land, {"meadow": _grown(size, plan), "paved": _paved(size, plan)})
 	yard.add_child(_laid(corner, whole, land))
 	yard.dusk = ShaderMaterial.new()
 	yard.dusk.shader = preload("res://shaders/room_dusk.gdshader")
@@ -69,7 +69,7 @@ static func round_room(size: Vector2i, plan: Dictionary) -> RoomYard:
 	yard.dusk.set_shader_parameter("walls", Vector4(WALLS[0], WALLS[1], size.x * MapView.TILE - WALLS[2], size.y * MapView.TILE - WALLS[3]))
 	yard.dusk.set_shader_parameter("dark", Vector3(MapView.DARK.r, MapView.DARK.g, MapView.DARK.b))
 	yard.add_child(_laid(corner, whole, yard.dusk))
-	var step := Vector2(_door(size).x, size.y) * MapView.TILE - Vector2(0.0, WALLS[3])
+	var step := Vector2(_door(size, plan).x, size.y) * MapView.TILE - Vector2(0.0, WALLS[3])
 	yard.dusk.set_shader_parameter("door", Vector3(step.x, step.y, DOOR_REACH))
 	yard._fallen = Lights.make(step, DOOR_REACH, Lights.LAMP, Lights.LAMP_ENERGY, false, Lights.spill())
 	yard._fallen.range_item_cull_mask = Lights.YARD
@@ -99,16 +99,16 @@ func stand(thing: Node2D) -> void:
 
 
 ## Its door, in cells: every room's is in the middle of its front wall's
-## ninth.
-static func _door(size: Vector2i) -> Vector2:
-	return Vector2(8.5, size.y - 1.5)
+## ninth, but the castle's (`door`).
+static func _door(size: Vector2i, plan: Dictionary) -> Vector2:
+	return Vector2(float(plan.get("door", 8)) + 0.5, size.y - 1.5)
 
 
 ## How its grass stands (Meadow), worn along the way to the door.
-static func _grown(size: Vector2i) -> Image:
+static func _grown(size: Vector2i, plan: Dictionary) -> Image:
 	var image := Meadow.blank(size + Vector2i.ONE * REACH * 2)
 	Meadow.ease_out(image)
-	var door := (_door(size) + Vector2.ONE * REACH) * Meadow.FINE
+	var door := (_door(size, plan) + Vector2.ONE * REACH) * Meadow.FINE
 	Meadow.tread(image, [door, Vector2(door.x, image.get_height())], 1, TRODDEN, 0.6)
 	Meadow.tread(image, [door, door + Vector2(0.0, 5.0)], 1, STEP, 0.0)
 	return image
@@ -124,7 +124,7 @@ static func _paved(size: Vector2i, plan: Dictionary) -> Image:
 		image.fill_rect(Rect2i(int(over[1]) + REACH, int(over[2]) + REACH, int(over[3]), int(over[4])), Color8(Streets.LOOKS.find(over[0]) + 1, 0, joints))
 	var look := Streets.look_at({"from": plan.get("paving", {})}, GameState.town_tier())
 	if look != "":
-		var door := _door(size)
+		var door := _door(size, plan)
 		image.fill_rect(Rect2i(Vector2i(door.floor()) + Vector2i.ONE * REACH, Vector2i(1, REACH + 2)), Color8(Streets.LOOKS.find(look) + 1, 1, joints))
 	return image
 

@@ -97,7 +97,7 @@ if __name__ == '__main__':
     import sys
     from PIL import Image, ImageDraw
     cells = []
-    for family in ('houses_town', 'houses_homes', 'houses_sites', 'houses_hubs'):
+    for family in ('houses_town', 'houses_homes', 'houses_sites', 'houses_hubs', 'houses_hero'):
         sheet = Image.open('assets/world/%s.png' % family).convert('RGBA')
         for name, facts in json.load(open('assets/world/%s.json' % family)).items():
             x, y, w, h = facts['at']

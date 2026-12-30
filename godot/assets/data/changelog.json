@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.514.0",
+      "date": "2026-12-30",
+      "codename": "A Castle",
+      "notes": [
+        "Your house grows as seen from the street too: a cottage and its rose, a manor and its pigeon tower, then a castle. Sign the deed at Odo's, step outside, and it rises before your eyes",
+        "The castle is for the boss of Pixelheim. Inside: a great hall between its pillars, stained glass that lays its colours on the floor, and a throne you can sit on",
+        "Your own door opens to you whichever side of the street you come from"
+      ]
+    },
+    {
       "version": "0.513.0",
       "date": "2026-12-30",
       "codename": "One of Us",

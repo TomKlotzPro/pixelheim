@@ -130,7 +130,7 @@ var last_deed := {}:
 		last_deed = deed
 		deed_told.clear()
 ## What the town has to show the hero next time they're in it (PIX-147):
-## "project:<id>" built, "age:<tier>" reached, "home:<floor>" a boss's floor
+## "project:<id>" built, "house:<tier>" the hero's own grown, "age:<tier>" reached, "home:<floor>" a boss's floor
 ## cleared. Not saved: a reload simply skips the tour.
 var reveals: Array[String] = []
 
