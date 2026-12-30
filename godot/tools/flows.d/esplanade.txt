@@ -1,0 +1,11 @@
+# Before the castle (Esplanade): a feature's flows, read after tools/flows.txt as
+# its own (scripts/features/esplanade/), a line each as in flows.txt.
+# The City and the castle signed for: all of it; else what the old kings left.
+esplanade-whole | --map town --town-tier 4 --house-tier 4 --at 131,24 --day 3 --hour 11:00 | esplanade=whole:39:open | town
+esplanade-old | --map town --town-tier 3 --at 139,26 --day 3 --hour 11:00 | esplanade=old:4:open | town
+esplanade-boarded | --map town --town-tier 1 --at 79,21 --day 3 --hour 11:00 | esplanade=old:4:boarded | town
+# Under the arch, from the old village onto the avenue.
+esplanade-arch | --map town --town-tier 4 --house-tier 4 --at 80,21 --day 3 --hour 11:00 --walk r,r,r,r --wait 1 | cell=\(8[3-6], 21\) | town
+# E before a plinth.
+esplanade-read | --map town --town-tier 4 --house-tier 4 --at 119,25 --day 3 --hour 11:00 --keys w,e,wait --wait 0.6 | plate=Tam\..He.cooked.for.five.* | town
+esplanade-read-old | --map town --town-tier 2 --at 147,25 --day 3 --hour 11:00 --keys w,e,wait --wait 0.6 | plate=Oskar,.flat.on.his.back.* | town
