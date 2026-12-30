@@ -6,6 +6,7 @@ import arms
 import pail
 import rig
 from kit import *
+from things_shapes import lay
 
 HERE = os.path.join(WORLD, 'hero')
 WORN = worn('tan', 'cocoa', 'chestnut', 'hair', 'jet', 'straw', 'silver', 'boot', 'stone')  # but what its palette swaps look for
@@ -413,6 +414,7 @@ def wardrobe():
     gown_ = look('blue', 1, skirt='robe', belt=('gilt', 2))
     return {
         'plain': (PLAIN, wear(WAISTCOAT, *bag)),
+        'night': (look('plaster', 4, skirt='knee', belt=None, legs=('skin', 3), boots=('skin', 3)), wear(hem(PLAIN, ('plaster', 3)))),  # a long shirt, their feet bare
         'leather_armor': (leather, wear(  # laced; one patch of it was a cow's
             part('chest', 1, {'front': (19, ['....L.L...', '.....L....', '....L.L...', '..........', '......kwws', '......wwks', '......wkks']),
                               'side': (20, ['......L.', '.......L', '......L.', '........', '.....kws', '.....wks']),
@@ -1398,7 +1400,24 @@ def helm(name):
 
 
 def body(name, clothes, extra):
-    grid(os.path.join(HERE, 'body_' + name), arms.layer(lambda f, i: rig.body(f, i, clothes, extra=extra)), WORN)
+    sheet = arms.layer(lambda f, i: rig.body(f, i, clothes, extra=extra))
+    if name == 'night':  # where the ways between have no blow to strike
+        sheet[3][10:12] = stretched(clothes, (6, 2)), stretched(clothes, (5, 11))
+    grid(os.path.join(HERE, 'body_' + name), sheet, WORN)
+
+
+def stretched(clothes, hands):
+    """Waking, from the front: their arms up from their sides to `hands`, (out, up) from the shoulders, on their toes."""
+    c = rig.body('front', 0, clothes)
+    p = rig.pose('front', 0)
+    yy, xx = np.mgrid[0:rig.CELL, 0:rig.CELL]
+    c.c[(np.abs(xx - 23.5) > 5) & (yy < p['hip'] + 1) | (np.abs(xx - 23.5) > 6) & (yy < p['hip'] + 4)] = -1  # their arms as they hang
+    for side in (-1, 1):
+        shoulder = (23.5 + side * 4, p['top'] + 2)
+        hand = (shoulder[0] + side * hands[0], shoulder[1] - hands[1])
+        elbow = ((shoulder[0] + hand[0]) / 2 + side * 1.6, (shoulder[1] + hand[1]) / 2 + .6)
+        lay(c, lambda n: (n.fill(rig.limb([shoulder, elbow, hand], 3), 'plaster', 4 if side < 0 else 3), n.fill(rig.limb([hand, hand], 3), 'skin', 3)))
+    return c
 
 
 def blown(p, rows):

@@ -81,12 +81,48 @@ static func texture(worn: Dictionary) -> Texture2D:
 	return _sheets[name]
 
 
-## Their head on a pillow, bare and its eyes shut: the front's blink, down to
-## the chin.
-static func asleep(worn: Dictionary) -> Texture2D:
+## The cells of a night's sleep, seen from the front, in the order `abed` has
+## them: the shirt's (column, row) and the head's column. Standing, their eyes
+## shut, bent down, half up again, their arms out, and up in a stretch.
+const NIGHT := [[Vector2i(0, 0), 0], [Vector2i(3, 0), 3], [Vector2i(42, 0), 42], [Vector2i(43, 0), 43], [Vector2i(10, 3), 0], [Vector2i(11, 3), 3]]
+## Where in its sheet (column, row) each weapon stands on end.
+const ON_END := {
+	"sword": Vector2i(13, 2), "axe": Vector2i(13, 2), "hammer": Vector2i(35, 2), "dagger": Vector2i(12, 0),
+	"bow": Vector2i(20, 1), "staff": Vector2i(21, 0), "wand": Vector2i(21, 0),
+}
+
+
+## Bare-headed in their night's shirt: NIGHT's cells side by side.
+static func abed(worn: Dictionary) -> Texture2D:
 	var own := _own_dyes(worn)
-	var head := Figures.dyed(_image(layers(worn.merged({"head": ""}, true))["head"][0]), CELL, own["hair"].merged(own["skin"]))
-	return ImageTexture.create_from_image(head.get_region(Rect2i(FigureArt.drawn("idle", FigureArt.BREATHS.size() - 1) * CELL, 0, CELL, CHIN)))
+	var whole := Rect2i(0, 0, NIGHT.size() * CELL, CELL)
+	var out := Image.create(whole.size.x, CELL, false, Image.FORMAT_RGBA8)
+	var head: String = layers(worn.merged({"head": ""}, true))["head"][0]
+	for layer: Array in [["body_night", own["skin"]], [head, own["hair"].merged(own["skin"])]]:
+		var strip := Image.create(whole.size.x, CELL, false, Image.FORMAT_RGBA8)
+		for i in NIGHT.size():
+			var cell: Vector2i = NIGHT[i][0] if layer[0] != head else Vector2i(NIGHT[i][1], 0)
+			strip.blit_rect(_image(layer[0]), Rect2i(cell * CELL, Vector2i.ONE * CELL), Vector2i(i * CELL, 0))
+		out.blend_rect(Figures.dyed(strip, CELL, layer[1]), whole, Vector2i.ZERO)
+	return ImageTexture.create_from_image(out)
+
+
+## Their boots, side by side on the floor.
+static func boots(worn: Dictionary) -> Texture2D:
+	var pair := _image("body_plain").get_region(Rect2i(18, 35, 12, 5))
+	for x in pair.get_width():
+		pair.set_pixel(x, 0, pair.get_pixel(x, 4))
+	var item := Catalog.item(worn.get("feet", ""))
+	return ImageTexture.create_from_image(Figures.dyed(pair, 12, Figures.swap_of(BOOT, Figures.tint_of(item, Color.WHITE)) if item.has("tint") else {}))
+
+
+## Their weapon by itself, on end; null for one nobody drew.
+static func on_end(worn: Dictionary) -> Texture2D:
+	var weapon: Array = layers(worn).get("weapon", [])
+	if weapon.is_empty():
+		return null
+	var alone := _image(weapon[0]).get_region(Rect2i(ON_END[String(weapon[0]).trim_prefix("weapon_")] * CELL, Vector2i.ONE * CELL))
+	return ImageTexture.create_from_image(_dyed(weapon[0], weapon[1], alone.get_region(alone.get_used_rect())))
 
 
 static func _dress(worn: Dictionary) -> Image:
@@ -130,15 +166,16 @@ static func _image(name: String) -> Image:
 
 ## A layer in its item's colour: laid over its steel, a gem and a bow's limbs
 ## all of it; the gilt, a haft and the outline stay as drawn, as in the book.
-static func _dyed(name: String, tint: Color) -> Image:
+static func _dyed(name: String, tint: Color, of: Image = null) -> Image:
+	var image := of if of != null else _image(name)
 	if tint == Color.WHITE:
-		return _image(name)
+		return image
 	var swap := Figures.swap_of(GEM, tint)
 	if name == "weapon_bow":
 		swap.merge(Figures.swap_of(WOOD, tint))
 	for tone: String in STEEL:
 		swap[Color(tone).to_rgba32() >> 8] = (Color(tone) * tint).to_rgba32() >> 8
-	return Figures.dyed(_image(name), CELL, swap)
+	return Figures.dyed(image, CELL, swap)
 
 
 ## What the hair and the skin they are drawn with turn to: {"hair": tones,

@@ -185,4 +185,5 @@ static func add_hearth(view: MapView, at: Vector2) -> void:
 	var embers := _still(Motes.make_embers())
 	embers.position = at
 	embers.z_index = 6
+	embers.add_to_group(RoomsLayer.FIRES)
 	view.props.add_child(embers)
