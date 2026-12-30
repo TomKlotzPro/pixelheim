@@ -97,6 +97,9 @@ func inflict(infliction: Variant, roll: Callable, passives := {}) -> bool:
 	}
 	if infliction.has("still"):
 		refreshed["still"] = true
+	# What slows it when that isn't ice: "brier", or "weight" for the rest.
+	if infliction.has("by"):
+		refreshed["by"] = infliction["by"]
 	effects = effects.filter(func(effect: Dictionary) -> bool: return effect["kind"] != kind)
 	effects.append(refreshed)
 	return true

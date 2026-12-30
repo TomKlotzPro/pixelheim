@@ -1722,7 +1722,7 @@
           "kind": "damage",
           "multiplier": 2.4,
           "reach": "ranged",
-          "inflicts": {"kind": "chill", "chance": 0.7, "turns": 3, "power": 0},
+          "inflicts": {"kind": "chill", "chance": 0.7, "turns": 3, "power": 0, "by": "brier"},
           "stat": "intelligence",
           "unlockLevel": 1
         }
@@ -2094,7 +2094,7 @@
           "multiplier": 1.6,
           "reach": "burst",
           "area": true,
-          "inflicts": {"kind": "chill", "chance": 0.8, "turns": 3, "power": 0},
+          "inflicts": {"kind": "chill", "chance": 0.8, "turns": 3, "power": 0, "by": "weight"},
           "stat": "strength",
           "unlockLevel": 1
         }
@@ -2667,7 +2667,7 @@
           "multiplier": 1.2,
           "reach": "burst",
           "area": true,
-          "inflicts": {"kind": "chill", "chance": 1, "turns": 4, "power": 0},
+          "inflicts": {"kind": "chill", "chance": 1, "turns": 4, "power": 0, "by": "weight"},
           "boon": {"seconds": 5, "passive": {"moveSpeed": 0.25}},
           "stat": "dexterity",
           "unlockLevel": 1
@@ -3580,7 +3580,7 @@
           "multiplier": 3.0,
           "reach": "storm",
           "area": true,
-          "inflicts": {"kind": "chill", "chance": 1, "turns": 3, "power": 0},
+          "inflicts": {"kind": "chill", "chance": 1, "turns": 3, "power": 0, "by": "weight"},
           "stat": "dexterity",
           "unlockLevel": 1
         }
@@ -5108,7 +5108,7 @@
         "multiplier": 2.8,
         "reach": "burst",
         "area": true,
-        "inflicts": {"kind": "chill", "chance": 1, "turns": 3, "power": 0},
+        "inflicts": {"kind": "chill", "chance": 1, "turns": 3, "power": 0, "by": "brier"},
         "drain": 0.15,
         "stat": "intelligence",
         "unlockLevel": 1
