@@ -277,6 +277,22 @@ func test_puddles_gather_on_paths_and_less_on_grass_never_on_water_or_under_a_ro
 	assert_false(PuddlesLayer.GATHERS.has("ash"), "no rain on the Ash")
 
 
+func test_the_wet_reaches_as_far_as_the_ground_is_drawn() -> void:
+	# Its corner tiles run half a cell past the map: dry, that half cell was a
+	# pale band across the road into Saltmere.
+	var standing := Node2D.new()
+	add_child_autofree(standing)
+	var view := MapView.new(MapData.load_by_id("saltmere"), standing)
+	view.ground = Node2D.new()
+	standing.add_child(view.ground)
+	var slices := Slicer.new()
+	PuddlesLayer.new().build(view, slices)
+	slices.finish()
+	var sheet: Sprite2D = view.ground.get_child(0)
+	var laid := Rect2(Vector2.ZERO, view.data.size * MapView.TILE)
+	assert_eq(sheet.transform * sheet.get_rect(), laid.grow(MapView.TILE / 2.0))
+
+
 func test_nothing_wets_where_no_rain_falls() -> void:
 	var reach := MapData.load_by_id("overworld")
 	var mask := PuddlesLayer.mask(reach).get_image()
