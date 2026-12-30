@@ -215,3 +215,17 @@ func test_a_run_of_ticks_counts_only_the_heard_ones() -> void:
 		loot._clock = 1.0 + i * 0.025
 		loot._land({"kind": LootPop.COIN, "at": Vector2.ZERO})
 	assert_eq(loot._streak, 2, "three heard of six: the first, then two steps up")
+
+
+func test_a_great_foes_relic_is_looked_at_before_it_goes_to_the_hero() -> void:
+	var fx: WorldFx = add_child_autofree(WorldFx.new())
+	fx.loot.keepsake("tams_ladle", Vector2(100, 100))
+	var whole := LootBurst.KEPT_AFTER_S + LootBurst.KEPT_UP_S + LootBurst.KEPT_HANGS_S + LootBurst.FLY_S
+	assert_lt(whole, Delve.SETTLE_MOST_S, "the stair out can wait for it")
+	fx.loot._process(whole - 0.1)
+	assert_true(fx.loot.is_processing(), "and does: it is still hanging there")
+	assert_eq(fx.get_child_count(), 0, "unnamed as yet")
+	fx.loot._process(0.2)
+	assert_eq(fx.get_child_count(), 1, "its name over the hero as they have it")
+	fx.loot._process(LootPop.FLASH_S + 0.1)
+	assert_false(fx.loot.is_processing(), "and nothing left of its light")

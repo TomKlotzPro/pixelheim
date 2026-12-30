@@ -15,7 +15,7 @@ const WAY_OUT_CHIME_S := 1.2
 ## have risen (PIX-339), looked for this often, and at the latest this long
 ## after the fall.
 const SETTLE_STEP_S := 0.1
-const SETTLE_MOST_S := 4.0
+const SETTLE_MOST_S := 6.0
 ## The view's shake as its slabs give (none with Reduce motion).
 const SINK_SHAKE := 3.0
 const SINK_SHAKE_S := 0.3

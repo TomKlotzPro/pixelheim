@@ -879,6 +879,9 @@ func on_enemy_died(enemy: Node) -> void:
 		world.night.ember_fell(enemy)
 	if enemy.fighter.has("named"):
 		Sound.play("bounty_slain")
+		var relic := Relics.kept_by(String(enemy.fighter["named"]))
+		if relic != "" and not GameState.settings.reduce_motion:
+			world.fx.loot.keepsake(relic, enemy.global_position)
 		# A region dungeon's boss down: its shortcut out opens (PIX-255), and
 		# a way out where it fell when that's far from it (PIX-292), once it
 		# has finished falling (PIX-339).

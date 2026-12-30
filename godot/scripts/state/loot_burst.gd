@@ -37,6 +37,11 @@ const RISE_S := 0.28
 ## the pack; a piece with a beam a little longer.
 const LIE_S := 0.9
 const BEAM_S := 1.3
+## A great foe's keepsake comes up once the coins are in and the float over
+## them read, this long rising, this long hanging where it can be looked at.
+const KEPT_AFTER_S := 2.2
+const KEPT_UP_S := 0.8
+const KEPT_HANGS_S := 1.5
 
 
 ## How many coins a foe's `gold` springs out as: a few for a poor one, more
