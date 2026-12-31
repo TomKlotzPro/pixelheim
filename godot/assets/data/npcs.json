@@ -175,11 +175,6 @@
       "name": "Bram",
       "once": [
         {
-          "id": "shield_villager_bram",
-          "when": [{"kind": "seen", "sceneId": "maren_oskar"}],
-          "line": "Oskar's shield, over our gate. I salute it when nobody's looking. The cat was looking."
-        },
-        {
           "id": "crowned_villager_bram",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
           "line": "Your Majesty! Is that my button? It looks better up there than on my trousers. They're on a string now."
@@ -189,6 +184,11 @@
           "when": [{"kind": "chapterDone", "chapter": 1}],
           "until": {"kind": "seen", "sceneId": "bells_collar"},
           "line": "Keep this to yourself. That night, while I was under the beam, the dragon moved my best cheese out of the fire. With one claw. Gently. Who does that?"
+        },
+        {
+          "id": "shield_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "maren_oskar"}],
+          "line": "Oskar's shield, over our gate. I salute it when nobody's looking. The cat was looking."
         },
         {
           "id": "after_bram_wheel",

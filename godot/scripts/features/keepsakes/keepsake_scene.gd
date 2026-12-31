@@ -37,11 +37,12 @@ static func play(world: World, id: String) -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.data.get("id", "") == "elder":
 			elder = villager.global_position
+	var read := 1.5 if GameState.settings.large_text else 1.0
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
 	tour.stops.assign([
-		{"at": elder, "line": said[0], "play": _hand_over.bind(world, tour, id, elder), "seconds": GIVEN_S, "reads": READ_S[0], "sound": "pickup"},
-		{"at": KeepsakesLayer.stands(world.view, id) + SEEN[id], "line": said[1], "detail": said[2], "play": _put_up.bind(world, tour, id), "seconds": UP_S, "reads": READ_S[1], "sound": SOUNDS[id]}])
+		{"at": elder, "line": said[0], "play": _hand_over.bind(world, tour, id, elder), "seconds": GIVEN_S, "reads": READ_S[0] * read, "sound": "pickup"},
+		{"at": KeepsakesLayer.stands(world.view, id) + SEEN[id], "line": said[1], "detail": said[2], "play": _put_up.bind(world, tour, id), "seconds": UP_S, "reads": READ_S[1] * read, "sound": SOUNDS[id]}])
 	# Skipped, it is up all the same.
 	tour.on_done = func() -> void:
 		var up := KeepsakesLayer.put(world.view, id)

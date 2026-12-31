@@ -107,6 +107,7 @@ func test_every_spot_can_be_walked_to_and_no_camp_keeps_it() -> void:
 		for spot: Vector2i in Keepsakes.SPOTS[map_id]:
 			assert_true(seen.has(spot), "%s %s is walked to" % [map_id, spot])
 			assert_false(map.portals.has(spot), "%s %s is no way out" % [map_id, spot])
+			assert_true(seen.has(KeepsakesLayer.open_ground(map, spot)), "%s %s, and the open ground by it" % [map_id, spot])
 			for spawn: Dictionary in Bestiary.spawns_on(map_id):
 				assert_gt(Vector2(spot).distance_to(Vector2(spawn["x"], spawn["y"])), 6.0, "%s %s is no camp's" % [map_id, spot])
 
@@ -127,3 +128,16 @@ func test_what_is_put_up_leaves_the_satchel_and_still_counts() -> void:
 	assert_true(Quests.is_ready(errand, state.progression.quests, state.pack.items), "all four brought")
 	state.progression.quests.erase(Relics.quest_id())
 	assert_eq(Keepsakes.handed(state), 1, "asked for only now: the ladle counts")
+
+
+## Whoever sups at Tam's pot stands by it wherever it is, while it is served.
+func test_the_pots_people_come_with_the_ladle_and_stand_by_it() -> void:
+	for age in Town.MAX_TIER + 1:
+		for done: Array in [[], ["the_inn"]] if age == 0 else [["the_inn"]]:
+			var supping := func(told: Array) -> Array:
+				return Crowd.among([], "town", age, done + told, false, false).filter(func(npc: Dictionary) -> bool: return npc.get("needs", "") == Keepsakes.LADLE)
+			assert_eq(supping.call([]), [], "age %d: nobody before the ladle hangs there" % age)
+			for npc: Dictionary in supping.call([Keepsakes.LADLE]):
+				assert_lt(Vector2(npc["x"], npc["y"]).distance_to(Keepsakes.pot(done)), 4.0, "%s by the pot at age %d" % [npc["id"], age])
+				assert_eq(Vector2i(int(npc["hours"][0]), int(npc["hours"][1])), Keepsakes.SERVED, "%s while it is served" % npc["id"])
+			assert_true(age == 0 and done != [] or supping.call([Keepsakes.LADLE]).size() >= 2, "company at age %d" % age)

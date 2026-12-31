@@ -99,7 +99,7 @@ func step_bowl(h: Harness) -> void:
 	await h.get_tree().create_timer(0.3).timeout
 
 
-func field_keepsakes(report: HarnessReport) -> String:
+func field_athome(report: HarnessReport) -> String:
 	var view := report.world.view
 	var said: PackedStringArray = []
 	for id in Keepsakes.home(GameState.progression.story_seen):

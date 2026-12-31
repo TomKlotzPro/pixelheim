@@ -1,15 +1,17 @@
 # What Maren takes home (features/keepsakes): their flows, as in tools/flows.txt.
 # Heard out at the shrine, she sees each put up: the walk ends by itself, the piece stands, the hero has the keys again.
-keepsake-ladle | --map town --at 12,7 --town-tier 4 --day 3 --hour 11:00 --hunted tidecaller --seen maren_tin --talk-to elder --keys e,e,e,wait --wait 9 --lang en | open=none keepsakes=maren_tam:up.cold | town story
-keepsake-ingot | --map town --at 12,8 --town-tier 4 --day 3 --hour 11:00 --putup maren_ingot --seen maren_ingot --wait 9 | open=none keepsakes=maren_ingot:up | town story
+keepsake-ladle | --map town --at 12,7 --town-tier 4 --day 3 --hour 11:00 --hunted tidecaller --seen maren_tin --talk-to elder --keys e,e,e,wait --wait 9 --lang en | open=none athome=maren_tam:up.cold | town story
+keepsake-ingot | --map town --at 12,8 --town-tier 4 --day 3 --hour 11:00 --putup maren_ingot --seen maren_ingot --wait 9 | open=none athome=maren_ingot:up | town story
 # Skipped, it is up all the same.
-keepsake-shield | --map town --at 12,8 --town-tier 4 --day 3 --hour 11:00 --putup maren_oskar --seen maren_oskar --keys wait,esc,wait --wait 0.6 | open=none keepsakes=maren_oskar:up | town story
-keepsake-lantern | --map town --at 12,8 --town-tier 4 --day 3 --hour 21:00 --putup maren_liane --seen maren_liane --keys wait,esc,wait --wait 0.6 | open=none keepsakes=maren_liane:up.beam | town story night
+keepsake-shield | --map town --at 12,8 --town-tier 4 --day 3 --hour 11:00 --putup maren_oskar --seen maren_oskar --keys wait,esc,wait --wait 0.6 | open=none athome=maren_oskar:up | town story
+keepsake-lantern | --map town --at 12,8 --town-tier 4 --day 3 --hour 21:00 --putup maren_liane --seen maren_liane --keys wait,esc,wait --wait 0.6 | open=none athome=maren_liane:up.beam | town story night
 # An old save has them all in place, in the Ashes too, her tent and stall still there.
-keepsakes-old-save | --map town --at 46,16 --town-tier 4 --day 3 --hour 11:00 --seen maren_tam,maren_ingot,maren_oskar,maren_liane | keepsakes=maren_tam:up.maren_ingot:up.maren_oskar:up.maren_liane:up.cold | town story
-keepsakes-ashes | --map town --at 42,31 --town-tier 0 --day 3 --hour 19:00 --seen maren_tam,maren_ingot,maren_oskar,maren_liane | keepsakes=maren_tam:up.maren_ingot:up.maren_oskar:up.maren_liane:up.hot | town story
+keepsakes-old-save | --map town --at 46,16 --town-tier 4 --day 3 --hour 11:00 --seen maren_tam,maren_ingot,maren_oskar,maren_liane | athome=maren_tam:up.maren_ingot:up.maren_oskar:up.maren_liane:up.cold | town story
+keepsakes-ashes | --map town --at 42,31 --town-tier 0 --day 3 --hour 19:00 --seen maren_tam,maren_ingot,maren_oskar,maren_liane | athome=maren_tam:up.maren_ingot:up.maren_oskar:up.maren_liane:up.hot | town story
 # A bowl of an evening, and none by day.
-keepsake-bowl | --map town --town-tier 4 --day 3 --hour 19:00 --seen maren_tam bowl --lang en | keepsakes=maren_tam:up.hot.fed5 hp=47 | town
-keepsake-bowl-day | --map town --town-tier 4 --day 3 --hour 11:00 --seen maren_tam bowl --lang en | keepsakes=maren_tam:up.cold hp=42 | town
+keepsake-bowl | --map town --town-tier 4 --day 3 --hour 19:00 --seen maren_tam bowl --lang en | athome=maren_tam:up.hot.fed5 hp=47 | town
+keepsake-bowl-day | --map town --town-tier 4 --day 3 --hour 11:00 --seen maren_tam bowl --lang en | athome=maren_tam:up.cold hp=42 | town
 # The night's find is walked onto and picked up.
-keepsake-find | --map overworld --at 29,47 --town-tier 4 --day 3 --hour 21:30 --seen maren_liane --walk u,u,u,u --wait 0.3 | keepsakes=maren_liane | field night
+keepsake-find | --map overworld --at 29,47 --town-tier 4 --day 3 --hour 21:30 --seen maren_liane --walk u,u,u,u --wait 0.3 | athome=maren_liane | field night
+# Under Oskar's shield nobody loses a coin to a fall in the Reach.
+keepsake-purse | --map overworld --at 48,38 --purse 200 --seen maren_oskar die --lang en | map=town_inn gold=200 | field

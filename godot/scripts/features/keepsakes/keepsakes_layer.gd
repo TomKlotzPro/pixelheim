@@ -17,8 +17,9 @@ const BLUE_REACH := 74.0
 ## her stall for a basket of it, while the forge is a ruin.
 const HEARTH := [145, 122]
 const BASKET := Vector2i(48, 23)
-## The pot's own, under a lamp's: the inn's front has lights enough.
+## The pot's fire: its light by her tent, its glow on the ground by the inn.
 const POT_REACH := 62.0
+const POT_GLOW := 46
 ## Liane's light: its glass, how far it goes over the roofs, and the pale way it
 ## leaves in the air.
 const STAR := Color(0.74, 0.89, 1.0)
@@ -110,7 +111,8 @@ static func refresh(view: MapView) -> void:
 		pot.get_node("cold").visible = not hot
 		pot.get_node("hot").visible = hot
 		(pot.get_meta("steam") as Node2D).visible = hot
-		pot.get_node("light").set_meta("unlit", not hot)
+		if pot.has_node("light"):
+			pot.get_node("light").set_meta("unlit", not hot)
 	var lantern := piece(view, Keepsakes.LANTERN)
 	if lantern != null:
 		var beam: Beacon = lantern.get_node("beam")
@@ -166,9 +168,17 @@ static func _pot(view: MapView) -> Node2D:
 	ladle.name = "ladle"
 	ladle.position = NAIL
 	root.add_child(ladle)
-	var light := Lights.make(Vector2(0, -6), POT_REACH, Lights.FIRE, Lights.FIRE_ENERGY, true)
-	light.name = "light"
-	root.add_child(light)
+	if cell == Keepsakes.BY_TENT:
+		var light := Lights.make(Vector2(0, -6), POT_REACH, Lights.FIRE, Lights.FIRE_ENERGY, true)
+		light.name = "light"
+		root.add_child(light)
+	else:
+		# The avenue's lamps and the inn's are all its ground can take (Lights.PER_ITEM).
+		var glow := LightsLayer.halo_of(POT_GLOW, 0.4, Lights.FIRE)
+		glow.position = Vector2(0, -4)
+		glow.show_behind_parent = true
+		hot.add_child(glow)
+		view.night_glows.append(glow)
 	var steams: Array = WorldArt.about(FAMILY, "pot")["steams"]
 	root.set_meta("steam", SettlementsLayer.add_smoke_thread(view, root.position + Vector2(steams[0], steams[1]) - WorldArt.foot(FAMILY, "pot"), "steam"))
 	block(view, cell)
@@ -283,19 +293,21 @@ static func finds(view: MapView, cell: Vector2i) -> bool:
 ## The nearest place to `cell` where it can lie and be seen: a camp pitched
 ## since may stand on the spot. With open ground all round it, or open alone.
 static func open_ground(map: MapData, cell: Vector2i) -> Vector2i:
-	for apart: int in [1, 0]:
+	# Out from under a tree's crown, which stands up from its foot below; else
+	# with room round it; else as it is.
+	for room: Rect2i in [Rect2i(-1, -1, 3, 6), Rect2i(-1, -1, 3, 3), Rect2i(0, 0, 1, 1)]:
 		for reach in 5:
 			for y in range(-reach, reach + 1):
 				for x in range(-reach, reach + 1):
 					var at := cell + Vector2i(x, y)
-					if maxi(absi(x), absi(y)) == reach and _clear(map, at, apart):
+					if maxi(absi(x), absi(y)) == reach and _clear(map, Rect2i(at + room.position, room.size)):
 						return at
 	return cell
 
 
-static func _clear(map: MapData, at: Vector2i, apart: int) -> bool:
-	for y in range(-apart, apart + 1):
-		for x in range(-apart, apart + 1):
-			if not map.is_walkable(at + Vector2i(x, y)):
+static func _clear(map: MapData, room: Rect2i) -> bool:
+	for y in range(room.position.y, room.end.y):
+		for x in range(room.position.x, room.end.x):
+			if not map.is_walkable(Vector2i(x, y)):
 				return false
 	return true
