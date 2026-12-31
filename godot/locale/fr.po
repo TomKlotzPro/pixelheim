@@ -3313,6 +3313,10 @@ msgid "A burnt stead's door now shows a steady pale star while something waits i
 msgstr "La porte d'une ferme brûlée montre désormais une petite étoile pâle et fixe tant qu'un objet attend dans sa cendre"
 
 #: assets/data/changelog.json
+msgid "A camp won for the crown changes at once, the guard wears your flag's colours, what a great foe leaves suits your class, and a great battle lost costs no gold"
+msgstr "Un camp gagné pour la couronne change aussitôt, la garde porte les couleurs de votre drapeau, ce que laisse un grand ennemi va à votre classe, et une grande bataille perdue ne coûte pas d'or"
+
+#: assets/data/changelog.json
 msgid "A camp you free stays free, and the villages beyond it have something to ask you"
 msgstr "Un camp libéré le reste, et les villages d'à côté ont quelque chose à vous demander"
 
@@ -3919,6 +3923,10 @@ msgstr "DEMANDEZ À L'ANCIENNE : Maren l'Ancienne et le maire Aldric terminent
 #: assets/data/changelog.json
 msgid "ASKED BEFORE BIG BUYS: the house deed and the workbench ask before they take your gold - press again to buy. Furniture never blocks the doorway, an upgrade hands back what stood in its way, and new hints explain the house, deeds and the bank"
 msgstr "CONFIRMATION AVANT LES GROS ACHATS : le titre de propriété de la maison et l'établi demandent confirmation avant de prendre votre or - appuyez de nouveau pour acheter. Les meubles ne bloquent jamais l'entrée, une amélioration vous rend ce qui se trouvait sur son passage, et de nouvelles astuces expliquent la maison, les titres de propriété et la banque"
+
+#: assets/data/changelog.json
+msgid "After the Kings' Vault, the four errands are one evening, with everybody there"
+msgstr "Après le Caveau des rois, les quatre courses ne font plus qu'une soirée, avec tout le monde"
 
 #: assets/data/changelog.json
 msgid "After the Night of Bells, a door of black iron opens under the summit: the Kings' Vault, five floors of the hoard Fafnyr hated"
@@ -5755,6 +5763,10 @@ msgstr "Quatre d'entre nous ont traversé le nouveau monde de bout en bout, et c
 #: assets/data/changelog.json
 msgid "Four roles: Warrior, Mage, Rogue, Cleric"
 msgstr "Quatre rôles : Guerrier, Mage, Voleur, Clerc"
+
+#: assets/data/changelog.json
+msgid "Four seasons, a week each. The new one comes in place by place over its first day: blossom, dry summer grass, red woods, then snow on every roof and ice along the banks. The Frostgate keeps its winter"
+msgstr "Quatre saisons, d'une semaine chacune. La nouvelle arrive par endroits, au long de son premier jour : les fleurs, l'herbe sèche de l'été, les bois rouges, puis la neige sur tous les toits et la glace le long des berges. La Porte-Givre garde son hiver"
 
 #: assets/data/changelog.json
 msgid "Foxfire"
@@ -7765,6 +7777,10 @@ msgid "Owned businesses pay RENT: +2g each after every victory, straight into yo
 msgstr "Les commerces que vous possédez versent un LOYER : +2 or chacun après chaque victoire, droit dans votre bourse, avec une ligne dans le journal de combat"
 
 #: assets/data/changelog.json
+msgid "P makes a postcard of what you see: a border, the place's name in gilt letters, a stamp, the day's postmark and a line in your own hand. It is saved as a picture, yours to send: the game sends nothing by itself. The last twelve hang on a board in the journal"
+msgstr "P fait une carte postale de ce que vous voyez : un cadre, le nom du lieu en lettres d'or, un timbre, le cachet du jour et une ligne de votre main. Elle s'enregistre en image, à vous de l'envoyer : le jeu n'envoie rien tout seul. Les douze dernières sont épinglées dans le journal"
+
+#: assets/data/changelog.json
 msgid "PAGES THAT TURN: screens ease in as they open, with a swish of paper, a pen's tick as your choice moves and a soft close (Reduce motion makes them appear at once)"
 msgstr "DES PAGES QUI TOURNENT : les écrans s'ouvrent en douceur dans un froissement de papier, un petit coup de plume accompagne chaque changement de choix, et ils se referment sans bruit (Réduire les animations les fait apparaître d'un coup)"
 
@@ -8447,6 +8463,10 @@ msgstr "Saltmere, Fernoir et la Porte-Givre sont habités : pas deux maisons p
 #: assets/data/changelog.json
 msgid "Same Rules"
 msgstr "Mêmes règles"
+
+#: assets/data/changelog.json
+msgid "Sat on your throne, you are seen again: it was drawn over you"
+msgstr "Assis sur votre trône, on vous revoit : il se dessinait par-dessus vous"
 
 #: assets/data/changelog.json
 msgid "Save codes and delete-save moved into Options"
@@ -9521,6 +9541,10 @@ msgid "The Fork in the Path"
 msgstr "La Croisée des voies"
 
 #: assets/data/changelog.json
+msgid "The Four Seasons"
+msgstr "Les quatre saisons"
+
+#: assets/data/changelog.json
 msgid "The Frost Wolf wears an icy blue-grey coat instead of near-black, the empty bounty board says when the next notice goes up, the dock goes see-through behind a talk, and the Ring Toss's line sits clear of its frame"
 msgstr "Le Loup de givre porte un pelage gris-bleu glacé au lieu de presque noir, le tableau des primes vide dit quand le prochain avis sera affiché, la barre du bas devient transparente derrière une conversation, et la ligne du Lancer d'anneaux ne touche plus son cadre"
 
@@ -10449,6 +10473,10 @@ msgid "The log steps away while you talk, and you no longer stand over the villa
 msgstr "Le journal s'efface pendant une conversation, et vous ne vous tenez plus sur le villageois à qui vous parlez"
 
 #: assets/data/changelog.json
+msgid "The main quest no longer repeats itself. In the mine, no blade marks what lives at the bottom: it has to be made to run. At Greyhold the watch still stands, and each soldier has a name. The Frostgate is climbed in a storm, a flame in hand, from one fire to the next. And there is a sledge for the way down"
+msgstr "La quête principale ne se répète plus. Dans la mine, aucune lame n'entame ce qui vit au fond : il faut le faire courir. À Greyhold, la garde est toujours debout, et chaque soldat a un nom. La Porte-Givre se monte dans la tempête, une flamme à la main, d'un feu à l'autre. Et pour descendre, il y a une luge"
+
+#: assets/data/changelog.json
 msgid "The main story stands out: a gold ring around the \"!\" over a letter's recipient, the edge arrow in gold while it leads the story, and a hollow gold diamond on the map while you follow a side quest"
 msgstr "L'histoire principale se distingue : un anneau doré autour du « ! » au-dessus du destinataire d'une lettre, la flèche en bord d'écran dorée quand elle mène l'histoire, et un losange doré creux sur la carte quand vous suivez une quête secondaire"
 
@@ -10991,6 +11019,10 @@ msgstr "La fontaine du village repose de nouveau bien au milieu de sa place : 
 #: assets/data/changelog.json
 msgid "The village is twice as wide. Past the farm a gate opens on a new quarter of eight houses, which goes up with the Town and the City, and at the end of its avenue lies an esplanade with statues, a great fountain and a park by the water"
 msgstr "Le village est deux fois plus grand. Passé la ferme, une porte ouvre sur un nouveau quartier de huit maisons, qui se bâtit avec le Bourg et la Cité, et au bout de son avenue une esplanade, avec ses statues, sa grande fontaine et son parc au bord de l'eau"
+
+#: assets/data/changelog.json
+msgid "The village lives by them: somebody has a word for each first morning, there is a feast on the evening of the fourth day, a kite, a heap of leaves, a snowman, and what grows in one season hides in another"
+msgstr "Le village vit avec elles : quelqu'un a un mot pour chaque premier matin, il y a une fête le soir du quatrième jour, un cerf-volant, un tas de feuilles, un bonhomme de neige, et ce qui pousse en une saison se cache en une autre"
 
 #: assets/data/changelog.json
 msgid "The village remembers: after the ending more than twenty people have a word on what you did, and after dark a few leave their usual spot for Sela's bar or a favourite lamp"
@@ -11649,6 +11681,10 @@ msgid "What was dropped on the path by the wall glints now, and the journal says
 msgstr "Ce qui est tombé sur le chemin, près de la muraille, brille maintenant, et le journal dit où regarder une fois que vous avez parlé à celle qui l'a perdu"
 
 #: assets/data/changelog.json
+msgid "What you bring home to Maren finds its place in the village, where everybody sees it, and is of use there: a pot that feeds you, a fire that tempers steel, a shield over the gate, a light that points at something every night"
+msgstr "Ce que vous rapportez à Maren trouve sa place dans le village, aux yeux de tous, et y sert : une marmite qui vous nourrit, un feu qui trempe l'acier, un bouclier au-dessus de la porte, une lumière qui montre quelque chose chaque nuit"
+
+#: assets/data/changelog.json
 msgid "What you buy for the village rises in front of you, a place at a time: the ruin, the frame, the house"
 msgstr "Ce que vous achetez pour le village s'élève sous vos yeux, un lieu après l'autre : la ruine, la charpente, la maison"
 
@@ -12019,6 +12055,10 @@ msgstr "Votre héros, vos règles"
 #: assets/data/changelog.json
 msgid "Your blows count again on a foe your cat has made bleed"
 msgstr "Vos coups comptent de nouveau sur un ennemi que votre chat a fait saigner"
+
+#: assets/data/changelog.json
+msgid "Your dragon, come to its last age, carries you. E beside it, outdoors, and you are over the Reach: through the clouds to every land you have walked, fire for what hunts below, and down where the gold ring says"
+msgstr "Votre dragon, arrivé à son dernier âge, vous porte. E à côté de lui, dehors, et vous voilà au-dessus de la Marche : à travers les nuages vers toutes les terres que vous avez parcourues, du feu pour ce qui chasse en bas, et on se pose où le dit l'anneau d'or"
 
 #: assets/data/changelog.json
 msgid "Your feats' medals are shown large on their page, in pencil until you win them"
