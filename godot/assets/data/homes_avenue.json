@@ -62,7 +62,7 @@
         {
           "id": "home_guild_quorum",
           "sprite": "crowd_elder",
-          "hours": [4, 23.5],
+          "hours": [6, 23.5],
           "x": 18,
           "y": 5,
           "seat": [281, 103],
@@ -70,6 +70,18 @@
           "face": "left",
           "pose": "sit",
           "line": "I'm the quorum. (He hasn't moved.) If I get up, none of it counts."
+        },
+        {
+          "id": "home_guild_quorum_late",
+          "sprite": "crowd_elder",
+          "hours": [23.5, 6],
+          "x": 18,
+          "y": 5,
+          "seat": [281, 103],
+          "rise": 3,
+          "face": "left",
+          "pose": "sit",
+          "line": "The quorum's asleep with his eyes open. It's how he got the seat. By the rules, it counts as a yes."
         },
         {
           "id": "home_guild_fisher",

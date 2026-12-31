@@ -1,5 +1,5 @@
-"""Inside the two great houses of the avenue (assets/data/homes_avenue.json): the guildhall, where ten crafts sit on ten chairs of their
-own making and walk on ten floors of their own laying, and the playhouse. Each room's shell and what only that room has.
+"""Inside the guildhall, on the avenue (assets/data/homes_avenue.json): ten crafts sit on ten chairs of their own making and walk on ten
+floors of their own laying. The room's shell and what only that room has.
 
 python -B indoors_avenue.py: draws them all again from nothing: indoors_avenue.png, _lit.png and .json."""
 import rooms
