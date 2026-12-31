@@ -1,0 +1,5 @@
+# Blackiron's three houses from inside (assets/data/homes_blackiron.json): who is in them, by day and by night.
+# The lamp man's: in by the door; he is spoken to over his bench; of an evening he has the powder box, and abed he still counts.
+homes-blackiron-lamps-in | --map blackiron --at 7,17 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_lampman household=home_lampman_man | homes rooms
+homes-blackiron-lamps-said | --map home_lampman --at 8,6 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | plate=Forty.years.I've.counted.* | homes rooms
+homes-blackiron-lamps-night | --map home_lampman --at 8,7 --day 3 --hour 23:30 | household=home_lampman_abed:abed | homes rooms

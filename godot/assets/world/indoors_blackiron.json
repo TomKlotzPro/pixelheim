@@ -1,0 +1,17 @@
+{
+  "bed_lampman": {"at": [880, 0, 22, 43], "frames": 1, "foot": [11, 42], "cells": [1, 2]},
+  "bench_lamps": {"at": [136, 192, 70, 40], "frames": 4, "foot": [35, 39], "cells": [4, 1], "flame": [26, 15]},
+  "chair_canary": {"at": [0, 192, 34, 42], "frames": 4, "foot": [17, 41], "cells": [1, 1], "fps": 1.2},
+  "covers_lampman": {"at": [902, 0, 22, 43], "frames": 3, "foot": [11, 42], "cells": [1, 2], "chin": [11, 15], "inside": [4, 17, 34]},
+  "glass_crate": {"at": [960, 192, 22, 24], "frames": 1, "foot": [11, 23], "cells": [1, 1]},
+  "lampman": {"at": [0, 0, 256, 192], "frames": 1, "foot": [128, 191], "room": [16, 11], "look": "lampman"},
+  "lamps_left": {"at": [454, 192, 54, 34], "frames": 4, "foot": [27, 33], "cells": [3, 1], "flame": [33, 15], "burns": "fire", "fps": 5},
+  "lamps_right": {"at": [670, 192, 54, 34], "frames": 4, "foot": [27, 33], "cells": [3, 1], "flame": [21, 15], "burns": "fire", "fps": 5},
+  "lamps_wall": {"at": [256, 0, 118, 52], "frames": 4, "foot": [59, 51], "cells": [7, 1], "flame": [94, 14], "flame2": [38, 36], "burns": "fire", "fps": 5},
+  "oil_drum": {"at": [936, 192, 24, 32], "frames": 1, "foot": [12, 31], "cells": [1, 1]},
+  "powder_box": {"at": [0, 234, 22, 20], "frames": 1, "foot": [11, 19], "cells": [1, 1]},
+  "rug_canary": {"at": [886, 192, 50, 34], "frames": 1, "foot": [25, 33], "cells": [3, 2], "flat": true},
+  "scuttle": {"at": [982, 192, 24, 23], "frames": 1, "foot": [12, 22], "cells": [1, 1]},
+  "stove_lamps": {"at": [728, 0, 38, 50], "frames": 4, "foot": [19, 49], "cells": [2, 1], "flame": [17, 38], "burns": "fire", "steam": [11, 14], "fps": 5},
+  "window_soot": {"at": [416, 192, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true, "panes": [5, 9, 24, 13]}
+}
