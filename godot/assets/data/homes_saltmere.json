@@ -166,9 +166,9 @@
         ["bed_shawl", 2, 3, 4],
         ["bed_dinghy", 13, 3, -4],
         ["anchor_house", 11, 8, 7],
-        ["creel_crab", 3, 7, 2],
+        ["creel_crab", 2, 8, 6],
         ["door_mat", 8, 8],
-        ["rope_coil", 2, 8, 0]
+        ["log_basket", 9, 2, 3, 2]
       ],
       "folk": [
         {
