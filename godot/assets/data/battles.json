@@ -1,5 +1,5 @@
 {
-  "about": "The crown's great camps (Battles), by their id in realm.json: where its company waits for the hero, and the fight beside it. `stand`: the captain's cell, `facing` the way to the camp; `who`: the others, where each waits round him, in cells, and how (stands, sits, dozes). `ask`: his lines, the last the question. `foes`: who comes out, a wave after the other, the last with their leader first, said by `leader`; `gate`: the cell they come out by, where their camp has no room to fight in. `gold`: what the camp had put by.",
+  "about": "The realm's camps as they are fought (Battles), by their id in realm.json: where the crown's company is, and the fight beside it. `stand`: the cell of whoever leads it, `facing` the way to the camp; `who`: the others, where each is round them, in cells, and how one waits (stands, sits, dozes). `foes`: who comes out, a wave after the other, the last with their leader first, said by `leader`; `gate`: the cell they come out by, where their camp has no room to fight in. `gold`: what the camp had put by. At a great one the company waits: `ask`, the captain's lines, the last the question. At a small one (realm.json's `alone`) it is at blows before the hero comes: `captain`, who leads it, `met`, where each of the first wave is from the stand, `takes`, whose pack fights with them; `hail`, `more`, `won`: what is shouted as the hero comes, as the last of them come out and once it is won, each by the leader (0) or the first of `who` (1); `found` and `share`: what was in the camp for the hero besides the gold, and the line on it.",
   "yes": "With me!",
   "no": "In a moment.",
   "later": "Take your time, Majesty. They aren't going anywhere. That's the whole trouble.",
@@ -8,6 +8,7 @@
   "won": ["We won!", "Did we?", "They ran!", "Ha!", "My hat!", "Again!"],
   "down": ["Ow.", "My head.", "Stars..."],
   "more": "There's more of them!",
+  "short_cut": "We took the short cut.",
   "free": "Free. The road is yours again.",
   "blow": {
     "about": "A soldier's blow beside the hero's own plain one, how often one comes, in seconds, and how many of the foes' they take before they sit down.",
@@ -24,6 +25,36 @@
     "strikes": 0.85
   },
   "camps": {
+    "goblins": {
+      "captain": "odd",
+      "stand": [78, 45],
+      "facing": "right",
+      "who": [[3, 1, "even"], [9, -1, "spear"], [5, -3, "shield"], [-1, 2, "bow"]],
+      "met": [[1, 0], [4, 1], [8, -1], [6, -3]],
+      "foes": [["goblin", "goblin", "goblin", "goblin"], ["goblin", "goblin", "goblin", "goblin"]],
+      "hail": [[0, "Majesty! Yours is the one on the..."], [1, "...left! No. My left!"]],
+      "more": [[0, "I make it four more..."], [1, "...each!"]],
+      "won": [[1, "We won!"], [0, "...That was my half."]],
+      "leader": "The one with the sign comes out. He'd like everybody to pay first.",
+      "gold": 250,
+      "found": {"greater_potion": 1},
+      "share": "The toll box: a little gold, a potion, and four hundred buttons."
+    },
+    "bones": {
+      "captain": "nan",
+      "stand": [25, 44],
+      "facing": "left",
+      "who": [[-5, -2, "shield"], [-1, -3, "spear"], [-2, 2, "spear"], [3, -2, "bow"]],
+      "met": [[1, 0], [-4, -2], [0, -3], [-3, 2]],
+      "foes": [["skeleton", "skeleton", "skeleton", "skeleton"], ["skeleton", "skeleton", "skeleton", "skeleton"]],
+      "hail": [[0, "Stand up straight, Majesty! Now hit that one."]],
+      "more": [[0, "More of you? Wipe your feet!"]],
+      "won": [[0, "There. Bed. All of you."]],
+      "leader": "The tallest comes out, in slippers. We woke him.",
+      "gold": 300,
+      "found": {"hunters_stew": 2},
+      "share": "They had a stew on. It goes straight through them."
+    },
     "orcs": {
       "stand": [16, 20],
       "facing": "up",
@@ -39,6 +70,52 @@
       "foes": [["orc", "orc", "orc", "orc"], ["orc", "orc", "orc", "orc"], ["orc", "orc", "orc", "orc"]],
       "leader": "Their chief comes out of the cave. He was having a nap.",
       "gold": 900
+    },
+    "pirates": {
+      "captain": "odd",
+      "stand": [47, 5],
+      "facing": "right",
+      "takes": ["coast_captain"],
+      "who": [[-4, 3, "even"], [-6, 1, "spear"], [2, 3, "shield"], [-7, 3, "bow"]],
+      "met": [[1, 0], [-3, 3], [-5, 1], [3, 3]],
+      "foes": [["pirate", "pirate", "pirate", "pirate_gunner"], ["pirate_captain", "pirate", "pirate_gunner"]],
+      "hail": [[0, "Majesty! Keep them out of the..."], [1, "...water! We can't swim!"]],
+      "more": [[0, "That one's got a..."], [1, "...hat! He's in charge!"]],
+      "won": [[0, "And not a drop on..."], [1, "...either of us!"]],
+      "leader": "Their captain comes. He was packing.",
+      "gold": 450,
+      "found": {"caravan_cordial": 2},
+      "share": "Their sea chest, packed two years ago: gold, socks, and a cordial for the crossing."
+    },
+    "diggers": {
+      "captain": "john",
+      "stand": [41, 30],
+      "facing": "left",
+      "who": [[-5, 1, "spear"], [-8, 0, "shield"], [3, 0, "spear"], [-10, -1, "bow"]],
+      "met": [[-1, 0], [-4, 1], [-7, 0], [2, 0]],
+      "foes": [["goblin_spear", "goblin_digger", "goblin_digger", "goblin_spear"], ["goblin_spear", "goblin_digger", "goblin_digger"]],
+      "hail": [[0, "They said: hold them. I'm holding them."]],
+      "more": [[0, "There's more. I've only the two hands."]],
+      "won": [[0, "Can I put them down now?"]],
+      "leader": "Their foreman climbs out of the hole. It was a very good hole.",
+      "gold": 450,
+      "found": {"blackiron_ore": 4},
+      "share": "They'd dug up good ore, and left it on the side. It was in the way of the hole."
+    },
+    "fen": {
+      "captain": "wick",
+      "stand": [39, 22],
+      "facing": "left",
+      "who": [[3, -3, "shield"], [-4, -1, "shield"], [-1, -3, "spear"], [-6, -2, "bow"]],
+      "met": [[-1, 0], [4, -3], [-5, -1], [0, -3]],
+      "foes": [["skeleton", "skeleton", "skeleton", "skeleton"], ["skeleton", "skeleton", "skeleton", "skeleton"]],
+      "hail": [[0, "I'm not scared, Majesty! It's the lantern shaking!"]],
+      "more": [[0, "They've got friends! Nobody said they'd have friends!"]],
+      "won": [[0, "Are they gone? Can I look?"]],
+      "leader": "The eldest comes up out of the mud. He asks what year it is.",
+      "gold": 500,
+      "found": {"elixir": 2},
+      "share": "An elixir, for a long life. They'd been keeping it for later."
     },
     "trolls": {
       "stand": [6, 24],

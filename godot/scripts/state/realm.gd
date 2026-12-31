@@ -4,8 +4,9 @@ extends RefCounted
 ## The crown's realm (Tom: "send my armies to clean the map, free the
 ## villages, and become a country"), realm.json's: the foes' camps its troops
 ## can free and the places that then ask to join. One camp at a time: the
-## company marches under one of the guard (Guard), frees a small camp by
-## itself overnight, and at a great one waits for the hero to fight beside it.
+## company marches under one of the guard (Guard). At a small camp it falls to
+## at once, whoever comes lends a hand, and with nobody it is free overnight; at
+## a great one it waits for the hero to fight beside it.
 ## What is kept lies in the settlement's `realm`: the camps free and the
 ## places joined, each by the day, where the company is, and the country it
 ## all becomes (Country).
@@ -16,6 +17,10 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const MARCH := 60
 ## A small camp's report comes from this hour on, the morning after.
 const MORNING := 6
+## The fight at a small camp lasts till midnight, this many steps into the game's
+## day, and no less than so many whenever they left.
+const MIDNIGHT := 1080
+const FIGHTS := 240
 ## No pack of the night rises this near a fire the crown keeps, in cells: as
 ## far off as the fire is seen from (half the screen, corner to corner).
 const WATCH := 15
@@ -141,7 +146,7 @@ static func send(id: String, state: GameStateScript) -> String:
 	state.settlement.realm["out"] = {"camp": id, "since": state.world.steps}
 	state.pack_changed()
 	state.save_now()
-	return entry["sent"]
+	return off_to(entry)
 
 
 ## Home again with nothing done, their pay spent.
@@ -159,29 +164,56 @@ static func waiting(state: GameStateScript) -> Dictionary:
 	return {} if entry.get("alone", true) else entry
 
 
-## The small camp the company has come back from this morning, not yet told;
-## {} for none.
+## The small camp the company is fighting at now, there the moment it was sent
+## (it took the short cut); {} for none, or once it has done without the hero.
+static func fighting(state: GameStateScript) -> Dictionary:
+	var gone := out(state.settlement)
+	var entry := camp(gone.get("camp", ""))
+	return entry if entry.get("alone", false) and not _done_alone(gone, state.world.steps) else {}
+
+
+## Whether it was sent so lately that nobody can see how it got there first.
+static func just_left(state: GameStateScript) -> bool:
+	return state.world.steps - int(out(state.settlement).get("since", 0)) < FIGHTS
+
+
+## Whether the company sent as `gone` says has freed a small camp by itself.
+static func _done_alone(gone: Dictionary, steps: float) -> bool:
+	var left := int(gone["since"])
+	var today := Gathering.day_of(left)
+	return Gathering.day_of(steps) > today or steps >= maxi(today * DayNight.DAY_CYCLE_STEPS + MIDNIGHT, left + FIGHTS)
+
+
+## The small camp the company has freed by itself, not yet told: this morning,
+## or as soon as it is done for a hero on that camp's own land. {} for none.
 static func back(state: GameStateScript) -> Dictionary:
 	var gone := out(state.settlement)
-	if gone.is_empty() or Gathering.day_of(state.world.steps) <= Gathering.day_of(int(gone["since"])) or DayNight.minute_of(state.world.steps) < MORNING * 60:
+	var entry := camp(gone.get("camp", ""))
+	if not entry.get("alone", false) or not _done_alone(gone, state.world.steps):
 		return {}
-	var entry := camp(gone["camp"])
-	return entry if entry.get("alone", false) else {}
+	var morning := Gathering.day_of(state.world.steps) > Gathering.day_of(int(gone["since"])) and DayNight.minute_of(state.world.steps) >= MORNING * 60
+	return entry if morning or state.world.map_id == entry["mapId"] else {}
 
 
-## What the journal says while the company is out: {title, step, detail}, and
-## at a great camp where to join it, {mapId, cell}; {} at home.
+## What is said as the company leaves for `entry` and in the journal while it is
+## out: at a small camp, that they may be joined there.
+static func off_to(entry: Dictionary) -> String:
+	return "%s %s" % [entry["sent"], Text.t("Lend them a hand, or they'll bring the news in the morning.")] if entry["alone"] else entry["sent"]
+
+
+## What the journal says while the company is out: {title, step, detail} and
+## where to join it, {mapId, cell}; {} at home.
 static func notice(settlement: SettlementState) -> Dictionary:
 	var entry := camp(out(settlement).get("camp", ""))
 	if entry.is_empty():
 		return {}
-	var said := {"title": Text.t("The company"), "step": Text.t("Back in the morning: %s") % entry["land"], "detail": entry["sent"]}
-	if not entry["alone"]:
-		said["step"] = Text.t("Join the company: %s") % entry["land"]
-		said["mapId"] = entry["mapId"]
-		# To the captain: past him is the camp, awake.
-		said["cell"] = Battles.captains_cell(entry["id"])
-	return said
+	return {
+		"title": Text.t("The company"), "mapId": entry["mapId"],
+		"step": (Text.t("Lend them a hand: %s") if entry["alone"] else Text.t("Join the company: %s")) % entry["land"],
+		"detail": off_to(entry),
+		# To who leads them: past the captain is the camp, awake.
+		"cell": Battles.captains_cell(entry["id"]),
+	}
 
 
 ## Free from now on, the company home, and the village's latest news.
