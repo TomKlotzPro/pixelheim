@@ -59,6 +59,7 @@ static func round_room(size: Vector2i, plan: Dictionary) -> RoomYard:
 	land.set_shader_parameter("land", LANDS[plan["land"]])
 	if plan["land"] == "rock":
 		land.set_shader_parameter("rock", load(ROCK))
+	land.set_shader_parameter("year_life", plan["land"] == "grass")
 	land.set_shader_parameter("paved_life", plan.has("paving") or plan.has("court"))
 	GroundPlans.lay(land, {"meadow": _grown(size, plan), "paved": _paved(size, plan)})
 	yard.add_child(_laid(corner, whole, land))

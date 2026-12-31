@@ -10,8 +10,8 @@ python -B ground.py   writes godot/assets/world/land_*.png:
                bare (top row) to thick, green the ash's cracks, 128 px blocks, blue who crossed the snow, 64 px;
                its right half what lies on a road, red, 32 px blocks (EARTHLY: its earth's tones by how far off they are,
                stones, blades), where feet pass over where they don't, green what miners left on Blackiron's ground, 128 px,
-               blue what the fire left on the ash, 64 px; under them, on the same sheet (a browser's shader reads eight
-               pictures at most),
+               blue what the fire left on the ash, 64 px; right of that, 32 px blocks from one or two (top row)
+               to a drift, red autumn's leaves, green spring's new flowers; under them, on the same sheet (a browser's shader reads eight pictures at most),
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
                green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
@@ -535,6 +535,50 @@ def strewn():
     return whole
 
 
+# A leaf, a letter a pixel: a the side the light is on, b its body, c its shaded edge, d the shade it throws.
+LEAVES = ['aa./abb/.bc', '.aa/abb/bc.', 'ab/bc', '.a./abb/.c.', 'aab/.bc', 'ab./.bb/..c', '.ab/bbc', 'aa.b/.bb./.c..', 'ab/.c']
+FALLEN = [C('gold', 1), C('amber', 2), C('gold', 2), C('amber', 3), C('gold', 3), C('amber', 4), C('amber', 1), C('dry', 4)]
+TURNED = [(10, 8, 14), (11, 10, 8), (13, 11, 9), (13, 12, 9), (12, 11, 9), (15, 15, 9), (11, 9, 14)]  # russet to a last green one
+
+
+def fallen():
+    """Leaves, eight rows of eight blocks: strays, then families, then a drift whose under side is dark."""
+    whole = np.zeros((N, N), int)
+    for row, most in enumerate((2, 4, 7, 11, 18, 30, 52, 84)):
+        for col in range(8):
+            g = rng(1100 + row * 8 + col)
+            block = np.zeros((32, 32), int)
+            cx, cy, wide = g.integers(11, 21), g.integers(12, 20), (5, 6, 7, 7.5, 8, 9, 10, 12)[row]
+            spots = sorted((int(np.clip(cy + g.normal(0, wide * .62), 2, 29)), int(np.clip(cx + g.normal(0, wide), 2, 29))) for _ in range(most))
+            for y, x in spots:
+                a, b, c = TURNED[int(g.integers(len(TURNED)))]
+                stamp(block, x, y + 1, LEAVES[int(g.integers(len(LEAVES)))], {'a': a, 'b': b, 'c': c}, bool(g.integers(2)))
+            # What lies on them throws a shade a pixel under it.
+            under = (move(block > 7, 0, 1) | move(block > 7, 1, 1)) & (block == 0)
+            block[under] = 14 if row > 5 else 2
+            if row <= 5:
+                block[under & (g.random((32, 32)) < .45)] = 0
+            whole[row * 32:row * 32 + 32, col * 32:col * 32 + 32] = block
+    return whole
+
+
+def blown():
+    """Spring's new flowers, eight rows of eight blocks, from one or two to a drift, a kind a column."""
+    whole = np.zeros((N, N), int)
+    kinds = [['.w./wyw/.w./.s.', 'ww/wy/.s', 'w', 'w./.s'], ['.y./yoy/.y./.s.', 'yy/yo/.s', 'y/s'], ['l.l/lvl/.v./.s.', 'l/v/s', 'll/vv/.s'], ['w/w/s', '.w/ww/.s', 'w/s'],
+             ['v/v/s', 'vl/vv/.s', 'v'], ['yy/oy/.s', 'y', '.y./yoy/.s.'], ['.r./rrr/.r./.s.', 'r/s', 'rr/rr/.s'], ['.w./wyw/.w./.s.', 'yy/yo/.s', 'l/v/s', 'w']]
+    for row, most in enumerate((1, 2, 4, 6, 8, 11, 14, 18)):
+        for col, kind in enumerate(kinds):
+            g = rng(1300 + row * 8 + col)
+            block = np.zeros((32, 32), int)
+            cx, cy, wide = g.integers(11, 21), g.integers(12, 20), 4 + row
+            spots = sorted((int(np.clip(cy + g.normal(0, wide * .6), 5, 30)), int(np.clip(cx + g.normal(0, wide), 3, 28))) for _ in range(most))
+            for y, x in spots:
+                stamp(block, x, y, kind[int(g.integers(len(kind)))], TONE, False)
+            whole[row * 32:row * 32 + 32, col * 32:col * 32 + 32] = block
+    return whole
+
+
 P = 128
 
 
@@ -703,6 +747,7 @@ def stones():
 
 def inks():
     marks = (MARKS, STONES, BURNT, MINED)
+    year = [[C(ramp, t) for t in range(8)] for ramp in ('springing', 'turning', 'wintered')] + [FALLEN]
     out = np.zeros((len(LANDS) + len(marks) + len(LOOKS) + 3, 8, 3), np.uint8)
     for j, name in enumerate(LANDS):
         for tone in range(8):
@@ -713,13 +758,13 @@ def inks():
     out[-3] = [DAY[C('moss', t)] for t in range(8)]  # what grows in a court's joints
     out[-2] = [DAY[C('blackstraw', t)] for t in range(8)]  # a burnt lawn's stubble
     out[-1] = [DAY[C('ashfield', max(t - 2, 0))] for t in range(8)]  # and the black by the walls
-    return out
+    return np.vstack([out, [[DAY[c] for c in row] for row in year]]).astype(np.uint8)
 
 
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
-    marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([strewn(), worked(), left()])]) * CODE
-    sheet = np.vstack([marks.astype(np.uint8), stones(), np.pad(inks(), ((0, 0), (0, 2 * N - 8), (0, 0)))])
+    marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([strewn(), worked(), left()]), np.dstack([fallen(), blown(), np.zeros((N, N), int)])]) * CODE
+    sheet = np.vstack([marks.astype(np.uint8), *(np.pad(a, ((0, 0), (0, 3 * N - a.shape[1]), (0, 0))) for a in (stones(), inks()))])
     for name, a in (('shapes', shapes()), ('grain', grain()), ('sheet', sheet)):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))
 

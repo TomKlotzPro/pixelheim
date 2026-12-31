@@ -44,6 +44,10 @@ PAINTBOX = {
     'deep':    ['1f4a52', '2a6358', '3c7f5e', '579a66', '7db572', 'b5d693'],
     'deepish': ['265c51', '377752', '4f9154', '6eaa58', '93c263', 'cadf8e'],
     'peat':    ['2b3540', '434a45', '5d604a', '7a7753', '9a9264', 'c2b98a'],
+    # the grass through the year (ground.py): fresher in spring, turned in autumn, dead straw in winter
+    'springing': ['2a7050', '3f9049', '5fae48', '84c64c', 'aeda5b', 'e6f29a'],
+    'turning': ['4b5a48', '69744a', '8a8b4d', 'aba45a', 'c6ba70', 'e8dba4'],
+    'wintered': ['4c4a50', '686251', '88805c', 'a89d6f', 'c6b98a', 'e6dcb6'],
     'snowfield': ['5f6ea3', '8296c4', 'a9bfdf', 'cbdcee', 'e6eff5', 'fbfcf8'],
     'rime':    ['4b4a6b', '6c6c8a', '8b8ca6', 'a9abbf', 'c3c6d3', 'd9dbe2', 'ecedee'],
     'ashfield': ['2e2434', '493e4a', '665a62', '857a7c', 'a39a97', 'c4bcb4'],

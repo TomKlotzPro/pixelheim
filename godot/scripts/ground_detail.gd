@@ -26,6 +26,20 @@ const GROWS := {
 	"straw": ["straw_1", "straw_2", "straw_3"],
 	"snow_twig": ["twig_snow_1", "twig_snow_2"],
 }
+## What stands of a kind in autumn and in winter, picked by the cell ("" for
+## nothing, the snow over it); what isn't here stands the year round.
+const YEAR := {
+	"autumn": {
+		"flowers_white": ["", "straw", "flowers_white"], "flowers_yellow": ["", "straw", "tuft_small"], "flowers_red": ["", "straw", ""],
+		"flowers_blue": ["", "", "tuft_small"], "flowers_lilac": ["", "straw", "flowers_lilac"], "clover": ["clover", "", "tuft_small"],
+	},
+	"winter": {
+		"flowers_white": ["", "straw", ""], "flowers_yellow": ["", "straw", ""], "flowers_red": ["", "", "straw"], "flowers_blue": ["", "", ""],
+		"flowers_lilac": ["", "straw", ""], "clover": ["", "", "snow_twig"], "tuft": ["straw"], "tuft_small": ["straw", "", "straw"], "sedge": ["straw"],
+		"pebbles": ["snow_stone"], "twig": ["snow_twig"], "moss": [""], "roots": [""], "rootlet": [""], "puddle": [""], "bubbles": [""],
+		"burnt_tuft": ["burnt_tuft", ""], "charcoal": [""], "ash_stones": ["snow_stone"],
+	},
+}
 ## What lies in the mire, kept within its tile; a picture of the sheet has
 ## CLEAR empty pixels all round it.
 const CLEAR := 2
@@ -245,6 +259,16 @@ static func growing() -> TileSet:
 				source.create_tile(coords(kind, variant))
 				source.get_tile_data(coords(kind, variant), 0).texture_origin = CELL_IN + Vector2i.ONE * TILE / 2 - SPREAD / 2
 	return _growing
+
+
+## What of a detail's `tile` stands at `cell` in `season` (YEAR); (-1, -1) for
+## nothing.
+static func through(tile: Vector2i, cell: Vector2i, season: String) -> Vector2i:
+	var comes: Array = YEAR.get(season, {}).get(kinds()[tile.y], [])
+	if comes.is_empty():
+		return tile
+	var kind: String = comes[absi(hash(cell)) % comes.size()]
+	return Vector2i(-1, -1) if kind == "" else coords(kind, tile.x)
 
 
 ## Whether a detail's tile grows (GROWS), on `growing`'s layer.

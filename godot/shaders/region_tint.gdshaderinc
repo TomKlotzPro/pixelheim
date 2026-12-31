@@ -76,6 +76,12 @@ const bool waters_alone = false;
 #ifndef ground_life
 uniform bool ground_life = false;
 #endif
+// The year over the land (Seasons.look: spring, summer, autumn, winter), on
+// the maps that follow it.
+global uniform vec4 season;
+#ifndef year_life
+uniform bool year_life = false;
+#endif
 uniform sampler2D water_map : filter_linear, repeat_disable;
 // Bridges' planks (PIX-306): Shade drew his river showing between them,
 // which takes the water's own look under them.
@@ -467,6 +473,18 @@ void fragment() {
 	vec4 fine = land_fine(art);
 	// Snow and sand stand in no blades over an edge: they lie on it in soft lumps.
 	bool snowed_in = snow_edge && snow_lies(art);
+	// The year, where it has come (meadow.gdshaderinc). The winter's snow is
+	// from here on the land's own tone, as the Frostgate's is.
+	float slow = 0.0;
+	int year = SUMMER;
+	float drift = 0.0;
+	if (year_life && season.y < 1.0) {
+		slow = year_slow(art, fine);
+		year = year_at(slow);
+		drift = season.w > 0.0 ? snow_deep(art, fine.b, slow) : 0.0;
+	}
+	bool white = drift > 0.0;
+	snowed_in = snowed_in || white;
 	bool soft = snowed_in || (sand_ground && sand_between(art + 0.5 - map_origin).r > 0.0);
 	fine.a = soft ? floor(fine.b * 4.5) : fine.a;
 	// The woods' floor ends on a line of its own, not on its tiles', under
@@ -493,7 +511,7 @@ void fragment() {
 	vec3 level;
 	vec3 road = road_edge(art, broad.b, fine, soft, level);
 	bool on_road = road.x < 0.0;
-	vec4 tint = region_tone(art, broad, fine, road.yz, on_road);
+	vec4 tint = white && !on_road ? vec4(SNOW_TINT, 1.0) : region_tone(art, broad, fine, road.yz, on_road);
 	bool charred = canopy && tone_kind(tint.a) == KIND_TONE && tinted(tint.rgb, ASH_TINT);
 	if (charred) {
 		base.rgb = CLIFF_GRASS;  // drawn as the land is, darkened under its trunks below
@@ -557,7 +575,7 @@ void fragment() {
 		base.rgb = dry ? sand_at(floor(world_pos)) : base.rgb;
 	}
 	// A marsh patch's own shore (PIX-571), not its cells' stair.
-	float fen = mire_patches ? fen_depth(world_pos) : -1.0;
+	float fen = mire_patches && !white ? fen_depth(world_pos) : -1.0;
 	if (fen >= 0.0) {
 		float rim = (fine.b - 0.5) * 0.12;
 		if (fen > FEN_EDGE + rim) {
@@ -591,21 +609,38 @@ void fragment() {
 			land = land_burnt(art, land, broad, fine);
 		}
 		puddle = ground_life && land == LAND_MIRE && puddled(art);
-		vec3 laid;
+		vec3 laid = vec3(0.0);
 		bool stone = false;
+		bool set = !puddle && paved_ink(art, broad, fine, slow, laid);
+		if (laid.r < 0.0) {
+			// Stones under the winter's snow.
+			land = LAND_SNOW;
+			tint = vec4(SNOW_TINT, 1.0);
+			kind = KIND_TONE;
+			on_road = false;
+			road.x = ROAD_FAR;
+		}
 		if (puddle) {
 			base.rgb = puddle_color(art);
-		} else if (paved_ink(art, broad, fine, laid)) {
+		} else if (set) {
 			base.rgb = laid;
 			dirt = true;
 			stone = paved_life;  // before there is any, the square's floor is earth
 		} else if (on_road || (land >= LAND_EARTH && land < LAND_MINE)) {
-			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
+			base.rgb = road_at(art, land, broad, fine, slow, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
 			dirt = true;
 		} else {
 			// Damp grass along a marsh patch's shore, the mire further in.
 			bool damp = land == LAND_MIRE && fen >= 0.0 && fen < 1.0;
-			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, dirt);
+			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, year, dirt);
+			// The snow's near edge is as thick as it lies, and shades what is by it.
+			if (drift != 0.0 && abs(drift) < 0.09 && (snow_deep(art + (white ? 1.0 : -1.0) * vec2(1.0, 2.0), fine.b, slow) > 0.0) != white) {
+				base.rgb = white ? land_ink(LAND_SNOW, 3) : base.rgb * SNOW_BY;
+			}
+		}
+		if (year == AUTUMN && !puddle) {
+			int fell = fallen_at(art);
+			base.rgb = fell > 7 ? land_ink(LAND_LEAVES, fell - 8) : (fell > 0 ? base.rgb * LEAF_BY : base.rgb);
 		}
 		if ((dirt || land == LAND_STUBBLE) && !stone && kind != KIND_TONE) {
 			base.rgb = earth_lit(base.rgb);

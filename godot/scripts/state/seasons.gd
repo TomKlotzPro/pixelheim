@@ -68,6 +68,17 @@ static func look(steps: float) -> Vector4:
 	return looks
 
 
+## The season `cell` has come to while the look is `looks`: each at its own moment
+## of the turn, and the last to leave where it came first, as the ground's shader
+## has its patches (meadow.gdshaderinc's year_at).
+static func at(cell: Vector2i, looks: Vector4) -> String:
+	var slow := absi(hash(cell)) % 1000 / 1000.0
+	for i: int in [3, 2]:
+		if (looks[i] + (looks.w if i != 3 else 0.0)) * 1.3 > slow:
+			return NAMES[i]
+	return NAMES[0] if (looks.x + looks.w) * 1.3 > slow else NAMES[1]
+
+
 ## The look of the land in the game as it stands: the story's nights and the
 ## opening's village keep the one they were drawn in.
 static func now(state: GameStateScript) -> Vector4:
