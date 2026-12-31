@@ -401,7 +401,7 @@ func struck(world: World, finds: Callable) -> void:
 		post.man.position = post.at + (away * STEP).round()
 		Sound.play("hit_blocked", false, 0.8, -10.0)
 		if hits == 1:
-			world.messages.log_here(Text.t("He takes one step back, and looks at you."))
+			world.messages.log_now(Text.t("He takes one step back, and looks at you."))
 		create_tween().tween_property(post.man, "position", post.at, 0.4).set_delay(LOOKS_S)
 
 
