@@ -117,7 +117,7 @@ func _process(delta: float) -> void:
 		var want := 1.0 if kind == air else 0.0
 		weights[kind] = want if arrived else move_toward(weights[kind], want, AIR_EASE * delta)
 	rain = wet if arrived else move_toward(rain, wet, RAIN_EASE * delta)
-	snowing = weights["frost"] * (1.0 - NorthernLights.now())
+	snowing = weights["frost"] * (1.0 - NorthernLights.now()) * (1.0 - Blizzard.open_sky)
 	_shade()
 	_fall(arrived)
 
@@ -178,6 +178,8 @@ func _shade() -> void:
 	shader.set_shader_parameter("view_size", view[1])
 	for kind: String in Weather.DRAWN:
 		shader.set_shader_parameter(kind, weights[kind])
+	# In the storm up to the Frostgate frost on the view is the hero's own cold.
+	shader.set_shader_parameter("frost", weights["frost"] * (1.0 - Blizzard.blows))
 	shader.set_shader_parameter("rain", rain)
 	shader.set_shader_parameter("gale", lights.gale)
 	var shaft := world.lights.shaft

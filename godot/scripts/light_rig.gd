@@ -92,6 +92,10 @@ const CLOUD_SHADE := 0.85
 ## How much of the sky a snowfall covers: the sun and the moon come through
 ## it, and the trees lay blue shadows on the snow.
 const SNOW_CLOUD := 0.35
+## How far a whole flame lights the snow on the climb to the Frostgate, in pixels.
+const FLAME_REACH := 96.0
+## The day over the Frostgate the storm has just left, against any other's.
+const OPEN_SKY := Color(0.99, 1.01, 1.06)
 ## How far a storm takes a room from its day's light to its night's.
 const STORM_INDOORS := 0.6
 ## What is left of the night's light under fireworks: the lamps keep theirs.
@@ -335,10 +339,14 @@ func _tend_lantern() -> void:
 	if is_instance_valid(lantern):
 		# The lamp left on for the dead reaches further than any other.
 		var lamp: bool = HeroRules.passives(GameState.hero, GameState.pack)["deadKeepOff"]
-		var carried := Lights.held(GameState.pack)
+		var carried := Lights.held(GameState.pack) or Blizzard.flame > 0.0
 		var share := GameState.holdings.settler_share("lantern") + (GRAVE_LAMP_SHARE if lamp else 0.0)
 		Lights.reach(lantern, lantern_reach(share, _under) if carried or not _under else BARE_REACH)
 		lantern.set_meta("energy", lantern_energy(_under) if carried else BARE_ENERGY if _under else 0.0)
+		# The flame carried up to the Frostgate, as much of it as is left.
+		if Blizzard.flame >= 0.0:
+			Lights.reach(lantern, FLAME_REACH * lerpf(0.5, 1.0, Blizzard.flame))
+			lantern.set_meta("energy", lantern_energy(true) * lerpf(0.45, 1.3, Blizzard.flame) if Blizzard.flame > 0.0 else 0.0)
 
 
 ## A map was just drawn (Arrival._draw_map): its lit shaders warmed under
@@ -496,7 +504,11 @@ func _process(delta: float) -> void:
 		light = Lights.frosted(light, frost)
 	# A thunderstorm's wind blows harder (PIX-491): the trees lean further, the
 	# grass ripples more.
-	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
+	# The one on the way up to the Frostgate too (Blizzard); and when that drops,
+	# the light on the snow under a sky with nothing left in it.
+	gale = maxf(world.storm.storm, Blizzard.blows) if world.storm != null and Lights.under_sky(world.map) else 0.0
+	overcast = maxf(overcast, Blizzard.blows)
+	light = light.lerp(light * OPEN_SKY, Blizzard.open_sky * (1.0 - hour_dark))
 	light = clouded(light, rain, gale)
 	light = light.lerp(light * HUSHED, hush)
 	# Heard from a room, it darkens that too, the candles lit (Weather.lamps_lit).

@@ -43,7 +43,7 @@ func folk_of(data: MapData) -> Array:
 	folk.append_array(out_to_see)
 	# Someone by the road today (PIX-625), away from home while they wait,
 	# and those at the crown's court this morning.
-	return Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState)
+	return Climb.placed(Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState), data.id, GameState.progression)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -92,11 +92,13 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	return Realm.at_home(folk, settlement) + Realm.keepers(map_id, settlement)
 
 
-## The villager `npc` in by the map's door, for the place they have here.
-func walk_in(npc: Dictionary) -> void:
+## The villager `npc` in by the map's door, or out by one `at` a cell of it, for
+## the place they have here.
+func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
 	var villager := _stand(npc)
-	villager.place_at(world.map.portals.keys()[0] + Vector2i.UP)
+	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
+	return villager
 
 
 ## The villager `npc` (folk_of) made and stood at home.

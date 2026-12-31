@@ -252,7 +252,7 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		# ring or not, and never long down.
 		var legend := GameState.spoils.legend_at(id)
 		var owed := not GameState.spoils.grudge_at(id).is_empty() or not legend.is_empty()
-		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement)):
+		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement) or Climb.keeps_off(spawn, GameState.progression)):
 			if not members.is_empty() and hidden:
 				for member: Node in members:
 					member.queue_free()

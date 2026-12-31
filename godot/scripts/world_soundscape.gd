@@ -108,7 +108,12 @@ func refresh() -> void:
 		var windy: bool = world.map.style == "cave" or world.map.id in WINDY_MAPS
 		# The Kings' Vault breathes the deeper wind (PIX-257): a dungeon's own.
 		var bed := Depths.wind(world.map.id) if windy else ""
-		Sound.set_bed("rain" if raining() else bed, hushed)
+		# In the storm up to the Frostgate, nothing but wind; and when it has
+		# dropped, nothing (Blizzard).
+		if Blizzard.blows > 0.0 or Blizzard.open_sky > 0.0:
+			Sound.set_bed("deepwind" if Blizzard.open_sky == 0.0 else "", true)
+		else:
+			Sound.set_bed("rain" if raining() else bed, hushed)
 
 
 ## What else the hero hears here (PIX-158): birds by day and crickets by

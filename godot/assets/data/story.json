@@ -510,6 +510,17 @@
       {"kind": "caption", "text": "By noon there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling.", "hold": 4.8},
       {"kind": "fade", "to": "black", "seconds": 0.6}
     ],
+    "climb_top": [
+      {"kind": "stage", "stage": "world", "map": "frostgate", "hero": true, "zoom": 2, "camera": [25, 10]},
+      {"kind": "fade", "to": "clear", "seconds": 1.4},
+      {"kind": "caption", "text": "The wind stops, the way somebody stops talking.", "hold": 2.6, "t": 0.3},
+      {"kind": "camera", "to": [25, 35], "seconds": 8.0, "t": 1.6},
+      {"kind": "caption", "text": "Six fires, all the way down. You lit every one of them.", "hold": 3.6, "t": 5.2},
+      {"kind": "camera", "to": [26, 9], "seconds": 5.0, "t": 10.2},
+      {"kind": "sound", "event": "door", "t": 14.6},
+      {"kind": "show", "group": "climb_aske", "t": 14.7},
+      {"kind": "caption", "text": "Aske: \"Somebody was expected, then. Wipe your feet.\"", "hold": 3.4, "t": 15.0}
+    ],
     "first_lamp": [
       {"kind": "stage", "stage": "world", "map": "town", "hour": "21:30", "folk": false, "hero": true, "zoom": 4, "camera": [40, 5.2]},
       {"kind": "lamps", "lit": 0},
@@ -852,5 +863,24 @@
       "lion": "A lion cub. He thinks he's a cat. I'd leave it there."
     },
     "grown": "That's never the one you had off me. ...It is. It's still got the look."
+  },
+  "climb": {
+    "about": "The climb to the Frostgate in the storm (Climb, chapter 5). `gunnar`, what he says at the foot of the pass with a light in his hand, and `again` once it is given; `ask` and `cold`, E at a cairn with no flame, before his and after; `next`, the Next line; `lit`, the plate as each of the first five takes, from the foot of the pass up: the sixth says nothing. The scene at the top is `climb_top`.",
+    "gunnar": [
+      "Six cairns. Liane built them. Aske lights them when somebody's expected. Nobody's been expected.",
+      "Here, take a light off mine. Nobody climbs those drifts, so go round them, by the red rags.",
+      "When it whistles, get behind something. It only wants the flame, but it isn't careful."
+    ],
+    "again": ["Fire to fire, and never hurry past a good rock. I'd come, only somebody has to hold the wagon down."],
+    "ask": "A bowl on top, full of snow. It wants a light, and Gunnar has one.",
+    "cold": "You've nothing left to light it with. The last fire has plenty.",
+    "next": {"ask": "Ask Gunnar for a light", "light": "Carry the flame to the next cairn", "back": "Take another light from the last fire"},
+    "lit": [
+      "It takes. The snow stands back a little.",
+      "Two. The first one still burns, behind you.",
+      "Three. That's half a mountain.",
+      "Four. Something in the trees has seen it too.",
+      "Five. There's a door up there somewhere."
+    ]
   }
 }
