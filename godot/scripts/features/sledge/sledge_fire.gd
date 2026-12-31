@@ -11,15 +11,15 @@ extends Node2D
 const TILE := 16.0
 ## Where it lies (its foot), the cells it takes, its fire, and where the hero
 ## stands before it.
-const NEST := Vector2(540, 273)
-const BODY := Rect2i(31, 15, 6, 2)
-const FIRE := Vector2i(33, 17)
-const ARRIVES := Vector2i(33, 18)
+const NEST := Vector2(588, 273)
+const BODY := Rect2i(34, 15, 6, 2)
+const FIRE := Vector2i(36, 17)
+const ARRIVES := Vector2i(36, 18)
 ## The sledge's way in and the drift it ends in, and Rimefang's.
-const WAY_IN: Array[Vector2] = [Vector2(640, 90), Vector2(622, 168), Vector2(560, 246), Vector2(478, 306)]
+const WAY_IN: Array[Vector2] = [Vector2(640, 90), Vector2(622, 168), Vector2(556, 246), Vector2(490, 306)]
 const COMES_S := 2.6
 const FROM := Vector2(668, 70)
-const STOPS := Vector2(556, 236)
+const STOPS := Vector2(596, 236)
 const GALLOPS_S := 1.7
 ## Where the sledge is kept afterwards: by the observatory's forecourt.
 const TOP := Vector2i(35, 9)
@@ -29,7 +29,7 @@ const FOLLOWED := "rimefang_followed"
 const SNORE := Vector2(20, -44)
 const SCARES := 330.0
 ## And how near it a pack never makes its home again.
-const NEAR := 192.0
+const NEAR := 150.0
 
 var view: MapView
 ## "" with nobody there, "comes", "waits" for its fire, or "asleep".
