@@ -1496,7 +1496,10 @@
         },
         {
           "when": {"kind": "hunted", "named": "rimefang"},
-          "lines": ["Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."]
+          "lines": [
+            "Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang.",
+            "I've left Liane's sledge up by the observatory, if you fancy it. I'll hold the watch. No, I won't hold the sledge."
+          ]
         }
       ],
       "shop": "caravan",
@@ -1516,7 +1519,7 @@
       ],
       "deedLines": {
         "outfit:frostweave": "All five pieces of Frostweave! I knitted for a whole winter once and got one mitten.",
-        "hunt:rimefang": "You left Rimefang your candle! I take it a fresh one on Thursdays now. Don't tell Gunnar. He counts the candles."
+        "hunt:rimefang": "You lit Rimefang a fire! I take it a log on Thursdays now. Don't tell Gunnar. He counts the logs."
       },
       "linesWhen": [
         {
@@ -1530,7 +1533,7 @@
         {
           "when": {"kind": "hunted", "named": "rimefang"},
           "lines": [
-            "Last Thursday Rimefang had blown its candle out in its sleep, and looked very guilty about it. I left it a longer one.",
+            "Last Thursday Rimefang had sneezed its fire out in its sleep, and looked very guilty about it. I lit it again. We haven't discussed it.",
             "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
           ]
         },
@@ -2248,7 +2251,8 @@
       },
       "meetLines": [
         "Liane paid me to keep her lamp oil dry and her door shut. Fifty years on, I'm still doing it. Nobody told me to stop.",
-        "She built the observatory over the old ice cave. Said the cold kept her glass true."
+        "She built the observatory over the old ice cave. Said the cold kept her glass true.",
+        "Her sledge is still down there. The brakes were my idea. She took them off."
       ],
       "townLines": [
         "One lamp, fifty years. Forty lamps can't be harder.",
@@ -2288,9 +2292,9 @@
       "It had five picks in its back and it never minded. I had a splinter on Tuesday. I minded."
     ],
     "hunt:rimefang": [
-      "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven.",
+      "A dragon that's afraid of the dark! I slept with a candle till I was nine. ...Eleven.",
       "So nobody killed {beast}. It was COLD! My mother wants to knit it something. She's measuring the barn.",
-      "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you.",
+      "A dragon chased you down a mountain, and you stopped and lit it a fire. That's very like you.",
       "Asleep! And warm! Good. If you'd told me the other thing I'd have cried. I wasn't going to say so."
     ],
     "settled": [

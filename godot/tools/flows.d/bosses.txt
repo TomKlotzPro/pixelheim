@@ -17,7 +17,6 @@ king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 --zoom play | ma
 greymaw-stood-still | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --wait 1 --fps 30 | map=town_inn fought=.* fell | combat field
 greymaw-read | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --roll 0.1 --wait 1 --fps 30 | map=overworld fell=1 bossbar=none | combat field
 greymaw-half-read | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --roll 0.1 --reads 0.5 --wait 1 --fps 30 | map=overworld fell=1 bossbar=none | combat field
-rimefang-stood-still | --map icecave_glass --at 26,12 --level 13 alone fight hurt kill --foe rimefang --wait 1 --fps 30 | map=town_inn fought=.* fell | dungeon combat
 gulp-stood-still | --map mirefen --at 7,37 --level 14 alone fight hurt kill --foe gulp --wait 1 --fps 30 | map=town_inn fought=.* fell | combat field
 hollowmother-stood-still | --map vault_1 --at 56,8 --level 17 alone fight hurt kill --foe hollowmother --foe-distance 3 --zoom play --wait 1 --fps 30 | map=town_inn fought=.* fell | dungeon combat
 abbot-stood-still | --map vault_3 --level 18 alone fight hurt kill --foe bone_abbot --wait 1 --fps 30 | map=town_inn fought=.* fell | dungeon combat
@@ -80,6 +79,8 @@ boss-lost | --map overworld --at 92,46 fight --foe tidecaller --foe-at 92,61 --f
 # A named boss falls as a boss does, and holds the way out while it hunts (PIX-232).
 bossfell | --map seacave_grotto fight slay --foe tidecaller --wait 0.3 | map=seacave_grotto fell=1 | combat dungeon
 noescape | --map icecave_glass fight --foe rimefang flee | map=icecave_glass | combat dungeon
+bossfell | --map shafts_blackseam fight slay --foe seam_warden --wait 0.3 | map=shafts_blackseam fell=1 | combat dungeon
+noescape | --map shafts_blackseam fight --foe seam_warden flee | map=shafts_blackseam | combat dungeon
 # A named monster's bounty on the board (PIX-156).
 bounty | --map town --at 47,23 --hunted tidecaller,seam_warden --keys w,e | open=bounty_screen | town quest screen
 # The Tidecaller's end (Tom's second playtest): worn down first, so a
@@ -134,8 +135,3 @@ captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe
 captain-over | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r,r --wait 0.4 | map=cellars_hall open=none bossbar=none | dungeon travel combat
 captain-near | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.35 --keys e,e,e,e --wait 0.5 | map=cellars_hall stood=1 wayout=\(30, 3\) | dungeon combat
 captain-door | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk u,u,u --wait 0.4 | map=cellars cell=\(4, 2[67]\) | dungeon travel combat
-# Rimefang's end: its bar gone once it stands down (PIX-288), a way out
-# beside its bed, far from the ice slide, and straight back by it to the
-# foot of Liane's stair (PIX-292).
-rimefang-bar | --map icecave_glass --at 26,12 fight kill --foe rimefang --foe-left 0.11 --keys e,e,e,e --wait 7.5 | map=icecave_glass open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(2[78], 10\) | dungeon combat
-rimefang-out | --map icecave_glass --at 26,10 fight kill --foe rimefang --foe-left 0.11 --keys e,e,e,e --then-walk r,r,e --wait 0.4 | map=icecave cell=\([4-6], 2[45]\) bossbar=none | dungeon travel combat

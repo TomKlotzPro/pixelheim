@@ -77,7 +77,7 @@ func _physics_process(_delta: float) -> void:
 			mirror.visible = seen and figure.visible
 
 
-## As the floor has it now: Rimefang's hall turns under the fight (GlassHall).
+## As the floor has it now.
 func _follow_ground() -> void:
 	(material as ShaderMaterial).set_shader_parameter("glaze_map", view.frozen.get_shader_parameter("glaze_map"))
 

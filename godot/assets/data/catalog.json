@@ -2191,6 +2191,14 @@
       "value": 15,
       "description": "Warm. Snowball never missed it, being so warm."
     },
+    "gunnars_tooth": {
+      "name": "Gunnar's Gold Tooth",
+      "category": "misc",
+      "sprite": "gold",
+      "weight": 0,
+      "value": 15,
+      "description": "For the fastest sledge ever to come down the glass mountain. He says he chews on the other side anyway."
+    },
     "pebbles_pebble": {
       "name": "Pebble's Pebble",
       "category": "misc",
@@ -3189,6 +3197,7 @@
     "icecave": "The Ice Cave",
     "icecave_lake": "The Frozen Lake",
     "icecave_glass": "The Glass Hall",
+    "glass_slope": "The Glass Mountain",
     "mountain_road": "The Mountain Road",
     "morvax_forge": "Morvax's Forge",
     "vault_1": "The Gilded Stair",

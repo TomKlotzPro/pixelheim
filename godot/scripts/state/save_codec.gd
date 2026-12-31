@@ -72,7 +72,7 @@ const SHAPE := {
 		"position": {"mapId": TYPE_STRING, "x": NUMBER, "y": NUMBER, "facing": TYPE_STRING},
 		"discovered": {"*": {"x": NUMBER, "y": NUMBER, "w": NUMBER, "h": NUMBER}}, "openedChests": TEXTS, "slain": TEXTS, "slainAt": COUNTS, "gatheredAt": COUNTS,
 		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
-		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER,
+		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER, "sledgeBest": NUMBER,
 		"legend": {"+fell": NUMBER, "+slain": TYPE_STRING, "+next": TYPE_STRING},
 	},
 	"post": {
@@ -206,6 +206,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(world_out, "grudges", world.get("grudges"))
 	_put(world_out, "wayside", world.get("wayside"))
 	_put(world_out, "deepest", world.get("deepest"))
+	_put(world_out, "sledgeBest", world.get("sledgeBest"))
 	_put(world_out, "legend", world.get("legend"))
 
 	var doc := {
@@ -342,6 +343,7 @@ static func from_file(raw: Variant) -> Dictionary:
 		_put(state["world"], "grudges", world.get("grudges"))
 		_put(state["world"], "wayside", world.get("wayside"))
 		_put(state["world"], "deepest", world.get("deepest"))
+		_put(state["world"], "sledgeBest", world.get("sledgeBest"))
 		_put(state["world"], "legend", world.get("legend"))
 	# The Post (PIX-320): a file without the section has none yet.
 	_put(state, "post", doc.get("post") if doc.get("post") is Dictionary else null)

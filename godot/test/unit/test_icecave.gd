@@ -119,7 +119,7 @@ func test_each_floor_has_something_to_find() -> void:
 	var opened: Dictionary = state.spoils.open_chest(boots)
 	assert_string_contains(opened["message"], "barefoot")
 	assert_eq(Hunts.named("rimefang")["drop"], "lianes_lantern", "and Liane's lantern under Rimefang")
-	assert_string_contains(Hunts.named("rimefang")["seen"], "It was only ever cold.")
+	assert_string_contains(Hunts.named("rimefang")["seen"], "not to be in the dark")
 
 
 func test_the_lake_is_frozen_hard_enough_to_walk_on() -> void:

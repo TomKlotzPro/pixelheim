@@ -1129,12 +1129,12 @@ def foot(clay, at, way, n, skin, nail, shaggy=False):
 
 
 def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8, 9, 0), (17, 20, 0), (27, 25, 0)), nod=.12, look=0., jaw=0., eye='half', tail=((-14, -4, 0), (-31, -15, 0), (-46, -17, 3), (-57, -7, 6)),
-             paws=None, hind=((-19, 0, 11), (-15, 0, -11)), swing=0., shards=(), breath=0, bits=(), curl=None, thaw=10, lamp=None, free=False):
+             paws=None, hind=((-19, 0, 11), (-15, 0, -11)), swing=0., shards=(), breath=0, bits=(), curl=None, thaw=10, lamp=None, free=False, ears=0.):
     """`hip`: where it stands from; `pitch`: how far it has reared; `paws`: the right fore and the left, on the ground unless told; `shards`: the ice that breaks out where it lands (forward, side, height);
     `curl`: it has lain down round its lantern, breathing (0..1)."""
     clay.warm_wide = thaw
     if curl is not None:
-        return curled(clay, curl, eye, free)
+        return curled(clay, curl, eye, free, ears)
     hips, trunk, chest, pts, spine, elbows = prowler(clay, PELT, RUFF, NAIL, hip, pitch, roll, puff, neck, tail, paws, hind, 33, .9, .84, (7.4, 5.2, 3.4, 2.2, 1.2), (-7, 8), True)
     way = spine[-1] - spine[-2]
     way = way / np.linalg.norm(way)
@@ -1161,7 +1161,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
         crystal(clay, (f, u, s), way, 1.8)
 
 
-def curled(clay, b, eye, free=False):
+def curled(clay, b, eye, free=False, ears=0.):
     """Round the lantern, with its back to the cold: drawn as it lies on the screen, the same from both sides."""
     c, s = clay.view[0, 0], -clay.view[0, 2]
     on = lambda x, z, u: np.array((c * x + s * z, u, -s * x + c * z))  # right on the screen, towards us, up
@@ -1182,6 +1182,9 @@ def curled(clay, b, eye, free=False):
     clay.limb([h(0, -5.5, 0), h(9, -6, 0), h(17, -5.6, 0)], (4.4, 3.6, 2.6), pelt.like(group='rimejaw'))
     for k in (1, -1):
         clay.limb([h(-2, 5.6, 5 * k), h(5, 7, 5 * k), h(11, 4.6, 4.2 * k)], (2.6, 2.4, 1.2), pelt.like(group='rimebrow%d' % k))
+    if ears:  # it has heard something
+        for k in (1, -1):
+            clay.limb([h(-1, 6, 6 * k), h(-3, 8 + 5 * ears, 9 * k), h(-4, 9 + 9 * ears, 10 * k)], (2.8, 2.6, .8), pelt.like(group='rimeear%d' % k))
     for f, long in ((4, 5), (9, 6), (14, 5), (18, 3)):  # its beard
         icicle(clay, h(f, -6, -4.4), long)
     horns(clay, h, 1)

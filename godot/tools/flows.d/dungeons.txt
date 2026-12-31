@@ -82,14 +82,13 @@ icecave | --map observatory --at 13,7 --walk u,u --wait 0.4 | map=icecave cell=\
 observatory-up | --map icecave --at 4,26 --walk l --wait 0.4 | map=observatory | travel rooms
 # The ice cave in three floors (PIX-255, PIX-253 step 7): down the frosted
 # galleries' stair (going down keeps the dark) to the frozen
-# lake, down past it to the glass hall, and back up (it dissolves);
-# Rimefang gives Liane's lantern up and the ice slide opens, down to the
-# foot of Liane's stair; and Aske as Pixelheim's lamplighter once the
+# lake, down past it to the glass hall, and back up (it dissolves); the ice
+# slide behind the glass gate, open once Rimefang has been followed home
+# (sledge.txt); and Aske as Pixelheim's lamplighter once the
 # lantern is home, the town's tour stopping on the square.
 icecave-down | --map icecave --at 38,3 --walk u fades --wait 0.4 | map=icecave_lake cell=\(4, 16\) change=dark dark=0 floor=2/3 | dungeon travel
 icecave-deeper | --map icecave_lake --at 46,13 --walk u --wait 0.4 | map=icecave_glass cell=\(4, 1[78]\) floor=3/3 shortcut=shut | dungeon travel
 icecave-up | --map icecave_glass --at 4,18 --walk l fades --wait 0.4 | map=icecave_lake cell=\(4[5-7], 1[34]\) change=dissolve dark=0 | dungeon travel
-rimefang | --map icecave_glass fight slay --foe rimefang --keys e,e,e,e --wait 0.5 | map=icecave_glass open=none glasshall=asleep stood=1 shortcut=open next=gate home=aske | dungeon combat story
 iceslide | --map icecave_glass --hunted rimefang --at 30,4 --walk u --wait 0.4 | map=icecave cell=\([45], 2[45]\) | dungeon travel
 aske | --map town --hunted rimefang --talk-to frost_aske --keys e,e,e | map=town open=none home=aske | town story
 aske-home | --map town --hunted rimefang reveal | open=reveal_screen home=aske | town story

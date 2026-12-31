@@ -599,6 +599,7 @@
     "rattles_jawbone": {"label": "A legend, displayed with pride"},
     "smugs_bribes": {"label": "A legend, displayed with pride"},
     "snowball_tuft": {"label": "A legend, displayed with pride"},
+    "gunnars_tooth": {"label": "A feat, displayed with pride"},
     "pebbles_pebble": {"label": "A legend, displayed with pride"}
   },
   "nookCombines": [{"from": "potion_hp", "to": "greater_potion"}, {"from": "greater_potion", "to": "elixir"}, {"from": "potion_mp", "to": "elixir"}],
