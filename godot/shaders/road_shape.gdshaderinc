@@ -283,6 +283,22 @@ float road_worn_at(vec2 px, float down) {
 	return down > 0.0 ? mix(worn, 0.74 * land_broad(px.yx * vec2(2.0, 1.0)).g + 0.26 * land_fine(px.yx).g, down) : worn;
 }
 
+// A road of the green lands in winter at an art pixel: the snow that fell on it
+// banked along its sides and lying on between its wheels, slush where that meets
+// the earth feet have trodden bare. Under 0 for that earth, dark and wet. (`slow`
+// as year_slow has it, `trod` how trodden, the rest road_at's.)
+vec3 winter_road(vec2 px, vec4 fine, float slow, float deep, vec2 way, vec2 field, float trod) {
+	float edge = max(1.0 - deep / 9.0, 0.0);
+	float strip = field.y > 0.0 && field.x > TURF_NARROW ? 0.14 : 0.0;
+	float kept = min(0.44 + 0.4 * edge + strip + (TROD_HALF - trod) * 0.5, season.w * YEAR_OVER - slow);
+	float over = kept - (0.84 * land_broad(px * 2.1 + 19.0).r + 0.16 * fine.g);
+	if (over > 0.08) {
+		// The far bank's shade on it, blue.
+		return land_ink(LAND_SNOW, over < 0.11 ? 3 : (deep < 2.6 * max(way.y, 0.0) + 1.6 * max(way.x, 0.0) ? 3 : 4));
+	}
+	return over > 0.0 ? land_ink(LAND_RIME, fine.g > 0.5 ? 4 : 3) : vec3(-1.0);
+}
+
 int road_tone(float worn) {
 	return worn > ROAD_PALE ? 6 : (worn > ROAD_DIRT ? 5 : (worn > ROAD_DULL ? 4 : 3));
 }
@@ -290,9 +306,17 @@ int road_tone(float worn) {
 // A road at an art pixel, `deep` pixels in from its edge, `way` its middle's
 // side, `field` the road's field there and its slope; `land` its inks;
 // `wear` as road_wear has it.
-vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec3 field, vec3 wear) {
+vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float slow, float deep, vec2 way, vec3 field, vec3 wear) {
 	if (land == LAND_RIME) {
 		return snow_road_at(px, broad, fine, deep, way, field.xy);
+	}
+	bool wet = year_life && season.w > 0.0;
+	if (wet) {
+		vec3 lies = winter_road(px, fine, slow, deep, way, field.xy, wear.x);
+		if (lies.r >= 0.0) {
+			return lies;
+		}
+		land = land == LAND_EARTH && season.w * YEAR_OVER > slow ? LAND_SOIL : land;
 	}
 	// The far turf's shadow on it, and a thinner one from the west.
 	if (deep < 2.0 * max(way.y, 0.0) + 1.2 * max(way.x, 0.0)) {
@@ -300,6 +324,7 @@ vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec
 	}
 	float edge = max(1.0 - deep / WORN_EDGE, 0.0);
 	float told = (wear.x - TROD_HALF) * TROD_TELLS - edge * edge * (0.24 + 0.16 * max(way.x + way.y, 0.0));
+	told -= wet ? 0.12 * season.w : 0.0;
 	int tone = road_tone(road_worn_at(px, wear.y) + told);
 	// Its packed crust stands a little over the loose earth: a lip's shade.
 	if (road_tone(road_worn_at(px - vec2(0.0, 1.0), wear.y) + told) > tone) {
@@ -315,9 +340,9 @@ vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec
 		turf -= max(TURF_FROM - broad.r, 0.0) * 40.0 + (1.0 - wear.z) * 40.0 + (1.0 - field.z) * 9.0;
 		// In clumps along it, never a ruled band.
 		turf += turf > -4.0 ? (land_broad(px * 4.3 + 17.0).b - 0.5) * 11.0 : 0.0;
-		if (road_turf && !lane && land != LAND_CINDER && turf > 0.0) {
+		if (road_turf && !wet && !lane && land != LAND_CINDER && turf > 0.0) {
 			bool bare;
-			return land_at(px, land == LAND_SOIL ? LAND_MIRE : 0, broad, fine, turf, -way, bare);
+			return land_at(px, land == LAND_SOIL ? LAND_MIRE : 0, broad, fine, turf, -way, year_life && season.y < 1.0 ? year_at(slow) : SUMMER, bare);
 		}
 		// The ruts: a groove, darkest under its near lip, the light on its far
 		// side, thinning out where the next pair takes over and where the carts
