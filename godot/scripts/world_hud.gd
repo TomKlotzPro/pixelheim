@@ -186,8 +186,9 @@ func update_card() -> void:
 		return
 	var plate := cards.last_card.get_rect().grow(6.0)
 	# Off a foe's label too, but only out of a fight: in one the
-	# foes run about, and the card would be moved about by them.
-	var on_label := world.foes != null and not world.foes.in_fight() and (_foe_labels() + folk_marked()).any(func(label: Rect2) -> bool: return plate.intersects(label))
+	# foes run about, and the card would be moved about by them. A villager's
+	# mark counts where it is placed, not here: on the square it never stood still.
+	var on_label := world.foes != null and not world.foes.in_fight() and _foe_labels().any(func(label: Rect2) -> bool: return plate.intersects(label))
 	if on_label or (world.player != null and plate.intersects(hero_on_screen())) or _door_plate().intersects(plate) or _on_the_bar().intersects(plate):
 		stand_clear(cards.last_card)
 

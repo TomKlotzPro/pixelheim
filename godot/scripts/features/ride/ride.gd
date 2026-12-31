@@ -60,8 +60,8 @@ const CLOUDS := preload("res://shaders/flight_clouds.gdshader")
 const UNDER := [1.35, 0.55, -26.0]
 const OVER := [2.1, 0.4, -34.0]
 const DRAWN_OUT := Vector2(0.8, 2.6)
-const SHUTS_S := 0.32
-const OPENS_S := 0.45
+const SHUTS_S := 0.42
+const OPENS_S := 0.7
 const CLEAR := -64.0
 const SHUT := 72.0
 ## So near an edge the map past it begins to be drawn, in pixels.
@@ -211,7 +211,8 @@ func _cloud(z: int) -> ColorRect:
 	var look := ShaderMaterial.new()
 	look.shader = CLOUDS
 	look.set_shader_parameter("clouds", preload("res://assets/world/cloud_shapes.png"))
-	look.set_shader_parameter("drawn", Vector2.ONE if z > Z + 5 else DRAWN_OUT)
+	look.set_shader_parameter("drawn", DRAWN_OUT)
+	look.set_shader_parameter("bank", z > Z + 5)
 	sky.material = look
 	add_child(sky)
 	return sky
