@@ -330,6 +330,79 @@ ww.ww.ww.ww.k.''', gilt='..hgG', straw='.lr.L', gold='....R', woad='.B', ivory='
 ..BbmbbbmbmM..
 ..IIIIiiiijj..
 ...BmbbbmbM...''', ash='..rR', cinder='....lL', iron='.jiI', silver='..s.S', oak='.Mmbo', timber='....B', ivory='...vw'),
+    'medal_every_door': by_hand('''
+.LLbLL..llkll.
+..LLbLLllkll..
+...LLbLlkll...
+...33ssssss...
+..3sWwwwwwss..
+..sWwwGGwwks..
+.3sWwwgGwwks2.
+.3sWwGGggwks2.
+.3sWGGkkggks2.
+.3sWGGkkggks2.
+.3sWwGgggwks2.
+.3sWwwwwwwks2.
+.3sWwwwwwwks2.
+.3yYYYYYYYyy2.''', linen='...lL', water='.kbW', stone='.s23', tide='...w', gilt='..gG', flame='.yY'),
+    'medal_four_suppers': by_hand('''
+.RRyRR..rryrr.
+..RRyRRrryrr..
+...RRyRryrr...
+......gG......
+....443332....
+...43333322...
+..4433333221..
+..4333333221..
+..4333332221..
+..1111111111..
+44443333332222
+3pp33yy33oo3ww
+.222222222211.''', wine='..rR', straw='..y', gilt='..Gg', silver='.1234', petal='...p', flame='..y', ember='....o', snow='.....w'),
+    'medal_free_reach': by_hand('''
+.RRyRR..rryrr.
+..RRyRRrryrr..
+...RRyRryrr...
+....444433....
+..44pssss333..
+.4sspRRRssss3.
+.4sspRyRRRRs3.
+4ssspyyyRRrss2
+4ssspRRRRRrss2
+4ssspcRRRrccc2
+.3cchhhhhhhc2.
+.3hhhhhhhHHH2.
+..3hhhhHHHH2..
+....322222....''', red='.rR', gilt='..234', flame='..y', blue='...s', straw='....c', timber='....p', leaf='..Hh'),
+    'medal_how_they_grow': by_hand('''
+.LLgLL..llgll.
+..LLgLLllgll..
+...LLgLlgll...
+....rrrrrr....
+..rrr....rrr..
+.R..........r.
+4.4.........r.
+4.3........Rr.
+..RyRR44RRyr..
+...RR4433Rr...
+....444332....
+....443332....
+....3kkkk2....
+.....2kk1.....''', hide='....lL', leaf='...g', red='.r.R', gilt='k1234', flame='..y'),
+    'medal_whole_year': by_hand('''
+.IImII..iimii.
+..IImIIiimii..
+...IImIimii...
+....444433....
+..44gggsss33..
+.4ggpggssYss3.
+.4gpfpgsYYYs3.
+4gggpggssYsss2
+4bbbwbbooroooo
+.4bwwwborrro2.
+.3bbwbbootoo2.
+..3bbbboooo2..
+....332222....''', ivory='..iI', madder='...m', gilt='..234', leaf='....g', petal='...p', flame='..fY', blue='..s', snow='.b...w', straw='.o', ember='...r', timber='..t'),
 }
 
 
@@ -795,4 +868,99 @@ Ssssttewwwv..Oo.
         lay(c, lambda n: n.map(x, y, ['.44...', '3333..', '3322..', '3322..', '33222.', '333332', '222222'], {str(t): C('rust', t - deep) for t in (2, 3, 4)}))
 
 
-LARGE = {n: globals()[n] for n in ('gem', 'sea_glass', 'pearl', 'rattles_jawbone', 'black_ingot', 'old_steel', 'blackiron_ore', 'pebbles_pebble', 'dragon_scale', 'ember_shard', 'imp_horn', 'medal_every_bounty', 'medal_slayer', 'medal_dressed', 'medal_seen_all', 'medal_letters', 'medal_full_house', 'medal_threads', 'medal_postmaster', 'medal_reach_lit', 'medal_keepsakes')}
+def medal_every_door(c):
+    """A front door, its knocker worn bright by every hand that came: somebody is in, the light is on the step."""
+    ribbon(c, ('linen', 4), ('linen', 3), ('water', 2), ('water', 1))
+    arch = lambda x0, x1, top, r: (XX >= x0) & (XX <= x1) & (YY <= 26) & (((XX - 13.5) / ((x1 - x0 + 1) / 2)) ** 2 + ((YY - top - r) / r) ** 2 <= 1.02) | (XX >= x0) & (XX <= x1) & (YY >= top + r) & (YY <= 26)
+    frame, door = arch(3, 24, 8, 8), arch(6, 21, 11, 6)
+    c.fill(frame, 'stone', np.digitize((XX - 13.5) + (YY - 17), (-7, 6)) * -1 + 4)
+    for x, y in ((3, 20), (4, 20), (5, 20), (3, 24), (4, 24), (5, 24), (3, 16), (4, 16), (5, 16), (22, 20), (23, 20), (24, 20), (22, 24), (23, 24), (24, 24), (22, 16), (23, 16), (24, 16), (13, 8), (13, 9), (13, 10), (8, 11), (7, 10), (19, 11), (20, 10)):
+        c.dot(x, y, C('stone', 1))
+    c.fill(grow(door) & frame & ~door, 'stone', 0)
+    c.fill(door, 'water', np.where(XX < 10, 3, np.where(XX < 18, 2, 1)))
+    c.fill(door & np.isin(XX, (9, 13, 17)), 'water', 0)
+    c.fill(door & ~move(door, 1, 1), 'water', 4)
+    for y in (15, 24):
+        c.rect(6, y, 21, y, C('iron', 2)); c.dot(7, y, C('iron', 4)); c.dot(20, y, C('iron', 4))
+    ring = (np.abs(np.hypot((XX - 13.5) / 1.0, (YY - 19.5) / 1.0) - 3.2) < .75)
+    c.fill(move(ring, 1, 1) & door & ~ring, 'water', 0)
+    c.fill(ring, 'gilt', np.digitize((XX - 13.5) + (YY - 19.5), (-2.5, 1.5)) * -1 + 4)
+    c.map(12, 14, ['.44.', '4332', '4322', '.21.'], key(gilt='.1234'))
+    c.map(12, 22, ['4342', '.32.'], key(gilt='..234'))
+    c.rect(5, 26, 22, 26, C('flame', 2)); c.rect(9, 26, 18, 26, C('flame', 3))
+
+
+def medal_four_suppers(c):
+    """The dish's silver cover, not lifted yet; round it what each season sends to the table."""
+    ribbon(c, ('wine', 3), ('wine', 2), ('straw', 3), ('straw', 2))
+    dish = ellipse(28, 28, 13.5, 22.2, 12.2, 3.6)
+    c.fill(dish, 'silver', np.where(XX + YY < 32, 3, 2)); c.fill(dish & ~move(dish, 0, -1), 'silver', 1); c.fill(dish & ~move(dish, 0, 1), 'silver', 4)
+    dome = ellipse(28, 28, 13.5, 21, 9.4, 10) & (YY <= 21)
+    c.fill(grow(dome) & dish, 'silver', 0)
+    c.fill(dome, 'silver', np.digitize((XX - 13.5) + (YY - 16) * .6, (-6, 1, 6)) * -1 + 4)
+    c.fill(dome & (YY == 20), 'silver', 1); c.fill(dome & (YY == 21), 'silver', np.where(XX < 14, 4, 2))
+    c.map(7, 14, ['.W', 'W.', 'W.', 'W.'], key(silver='....W'))
+    c.map(12, 9, ['.43.', '4332', '.21.'], key(gilt='.1234'))
+    for x, y, rows in ((3, 22, ['.p.', 'pyp', '.p.']), (9, 23, ['yYy', 'YWY', 'yYy']), (16, 23, ['.oo', 'oro', 'oo.']), (22, 22, ['w.w', '.w.', 'w.w'])):
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch != '.':
+                    c.dot(x + i, y + j, {'p': C('petal', 3), 'y': C('flame', 2), 'Y': C('flame', 2), 'W': C('flame', 3), 'o': C('ember', 4), 'r': C('ember', 3), 'w': C('snow', 5)}[ch])
+
+
+def medal_free_reach(c):
+    """Our standard on a hill of theirs, the morning after."""
+    ribbon(c, ('red', 2), ('red', 1), ('gilt', 3), ('gilt', 2))
+    f = coin(c, 13.5, 17, 9.6, 'gilt', ('blue', 3))
+    c.fill(f & (YY < 13), 'blue', 2); c.fill(f & (YY > 17), 'straw', 4)
+    c.fill(f & ((XX - 5) ** 2 / 40 + (YY - 27) ** 2 / 40 < 1), 'leaf', 2)
+    hill = f & ((XX - 15) ** 2 / 100 + (YY - 28) ** 2 / 64 < 1)
+    c.fill(hill, 'leaf', 3); c.fill(hill & ~move(hill, 0, 1), 'leaf', 5); c.fill(hill & (XX > 17), 'leaf', 2)
+    c.rect(10, 9, 10, 23, C('timber', 4)); c.rect(11, 9, 11, 23, C('timber', 2)); c.dot(10, 8, C('gilt', 4)); c.dot(11, 8, C('gilt', 2))
+    c.map(12, 10, [
+        '33322......',
+        '3333333221.',
+        '3g3g3g33221',
+        '3ggggg32221',
+        '3GGGGG32221',
+        '23333332211',
+        '..333322211',
+        '.....22111.'], key(red='.123', gilt='...Gg'))
+    for x, y in ((6, 23), (19, 22), (15, 24)):
+        c.dot(x, y, C('leaf', 5)); c.dot(x, y + 1, C('leaf', 1))
+
+
+def medal_how_they_grow(c):
+    """A collar let out hole after hole, until it went round nothing of the shop's; and the bell of the first day."""
+    ribbon(c, ('hide', 5), ('hide', 4), ('leaf', 4), ('leaf', 3))
+    r = np.hypot((XX - 13.5) / 10.6, (YY - 15.5) / 7.2)
+    inner = np.hypot((XX - 13.5) / 8.6, (YY - 14.2) / 4.6)
+    m = (r <= 1) & (inner > 1)
+    c.fill(m, 'red', np.digitize((XX - 13.5) + (YY - 15.5), (-6, 5)) * -1 + 3)
+    c.fill(m & (YY < 13), 'red', 1)                                              # the far half, seen from inside
+    c.fill(m & (YY >= 13) & ~move(m & (YY >= 13), 0, 1), 'red', 4)
+    for x, y in ((5, 19), (9, 21), (18, 21), (22, 19)):
+        c.dot(x, y, C('gilt', 4)); c.dot(x + 1, y, C('gilt', 2))
+    c.map(1, 14, ['.44.', '4..3', '4gg3', '4..2', '.32.'], key(gilt='..234', timber='.....g'))
+    bell = ellipse(28, 28, 13.5, 22.6, 4.2, 3.9)
+    c.fill(grow(bell) & c.a, 'red', 0)
+    c.fill(bell, 'gilt', np.digitize((XX - 13.5) + (YY - 22.6), (-3, 1, 4)) * -1 + 4)
+    c.rect(10, 23, 17, 23, C('gilt', 1)); c.rect(13, 24, 14, 24, C('gilt', 0)); c.rect(13, 25, 14, 25, C('gilt', 0))
+    c.map(11, 20, ['.W', 'W.'], key(flame='....W'))
+
+
+def medal_whole_year(c):
+    """Four quarters, and no telling where one begins: the rim goes round."""
+    ribbon(c, ('ivory', 3), ('ivory', 2), ('madder', 3), ('madder', 2))
+    f = coin(c, 13.5, 17, 9.6, 'gilt', ('leaf', 4))
+    left, top = XX < 14, YY < 17
+    c.fill(f & left & top, 'leaf', 4); c.fill(f & ~left & top, 'blue', 2); c.fill(f & left & ~top, 'snow', 1); c.fill(f & ~left & ~top, 'straw', 1)
+    c.shade(f & ~move(f, 1, 1), -1)
+    c.fill(f & (np.isin(XX, (13, 14)) & (np.abs(YY - 17) < 9)), 'gilt', 2); c.fill(f & (YY == 17), 'gilt', 2); c.fill(f & (XX == 13), 'gilt', 3)
+    c.map(8, 11, ['.p.p.', 'pPyPp', '.yYy.', 'pPyPp', '.p.p.'], key(petal='..pP', flame='..yY'))
+    c.map(15, 11, ['..y.y', '.YYY.', 'yYWYy', '.YYY.', 'y.y..'], key(flame='.oyYW'))
+    c.map(8, 19, ['w.w.w', '.wWw.', 'wWWWw', '.wWw.', 'w.w.w'], key(snow='...w.W'))
+    c.map(16, 19, ['..r..', 'rrRr.', '.RRRr', '.rRr.', '..s..'], key(ember='...rR', timber='..s'))
+
+
+LARGE = {n: globals()[n] for n in ('gem', 'sea_glass', 'pearl', 'rattles_jawbone', 'black_ingot', 'old_steel', 'blackiron_ore', 'pebbles_pebble', 'dragon_scale', 'ember_shard', 'imp_horn', 'medal_every_bounty', 'medal_slayer', 'medal_dressed', 'medal_seen_all', 'medal_letters', 'medal_full_house', 'medal_threads', 'medal_postmaster', 'medal_reach_lit', 'medal_keepsakes', 'medal_every_door', 'medal_four_suppers', 'medal_free_reach', 'medal_how_they_grow', 'medal_whole_year')}

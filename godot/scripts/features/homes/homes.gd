@@ -12,6 +12,8 @@ const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "
 ## A room's size and the column of its door when its row says nothing.
 const SIZE := [20, 12]
 const WAY := 8
+## What the story's ledger keeps of a home the hero has been in.
+const BEEN := "home:%s"
 
 static var _rows := {}
 ## Who has a bed in one of them, id -> the map its door is on.

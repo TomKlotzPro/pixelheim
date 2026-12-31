@@ -17,6 +17,8 @@ const FROM := 19 * 60
 const TILL := 23 * 60
 const LATE := 17 * 60
 const LAID := LATE
+## What the story's ledger keeps of a season's, once given.
+const GIVEN := "banquet:%s"
 
 
 static func data() -> Dictionary:
@@ -111,6 +113,8 @@ static func hold(state: GameStateScript) -> void:
 	kept.erase("menu")
 	kept.erase("day")
 	kept["held"] = held(state) + 1
+	if now["menu"].has("season"):
+		state.mark_seen(GIVEN % now["menu"]["season"])
 	kept["last"] = {"menu": now["menu"]["id"], "day": today(state)}
 	state.save_now()
 

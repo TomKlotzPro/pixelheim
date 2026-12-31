@@ -9,6 +9,8 @@ class_name Almanac
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## The day of each season its feast is held on.
 const FEAST_DAY := 4
+## What the story's ledger keeps of a season's feast the hero had a bite at.
+const EATEN := "feast:%s"
 
 
 static func data() -> Dictionary:

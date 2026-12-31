@@ -1899,6 +1899,17 @@
       "line": "Carry home the five things the fire missed in the Ash's steads.",
       "kind": "keepsakes",
       "itemId": "medal_keepsakes"
+    },
+    {"id": "every_door", "name": "Knock, Knock", "line": "Go in by every front door in the Reach.", "kind": "homes", "itemId": "medal_every_door"},
+    {"id": "four_suppers", "name": "Four Suppers", "line": "Give a banquet in each of the four seasons.", "kind": "banquets", "itemId": "medal_four_suppers"},
+    {"id": "free_reach", "name": "The Reach, Free", "line": "Free every camp of the Reach.", "kind": "camps", "itemId": "medal_free_reach"},
+    {"id": "how_they_grow", "name": "How They Grow", "line": "See an animal of yours come to its last age.", "kind": "grown", "itemId": "medal_how_they_grow"},
+    {
+      "id": "whole_year",
+      "name": "All Year Round",
+      "line": "Eat at the square's feast in each of the four seasons.",
+      "kind": "feasts",
+      "itemId": "medal_whole_year"
     }
   ]
 }
