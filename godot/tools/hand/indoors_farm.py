@@ -807,7 +807,7 @@ def cow_milked(frame):
     c, yy, xx, cx, y1 = piece(3, 1, 18)
     c.put(farm.cow(0, 'idle', frame % 2), cx - 22, y1 - 41)
     lay(c, lambda n: (n.rect(cx - 13, y1 - 7, cx - 5, y1, C('ash', 2)), n.rect(cx - 13, y1 - 7, cx - 12, y1, C('ash', 4)), n.rect(cx - 5, y1 - 6, cx - 5, y1, C('ash', 1)), n.rect(cx - 13, y1 - 7, cx - 5, y1 - 7, C('ivory', 4)), n.rect(cx - 13, y1 - 3, cx - 5, y1 - 3, C('ash', 1))))
-    c.line(cx + 22, y1 - 22, cx + 25, y1 - 16, C('straw', 3)); 
+    c.line(cx + 22, y1 - 22, cx + 25, y1 - 16, C('straw', 3));
     return c
 
 
