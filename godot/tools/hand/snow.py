@@ -2,13 +2,22 @@
 there has its seasons without a line of its own. Winter lies on what each cel remembers looks up: the roofs (Cel.roof, laid by
 masonry's tiled and straw), the ledges (Cel.up), and the tops of whatever stands free; it never covers what shines at night.
 Autumn turns what climbs the walls. python -B snow.py <family> [piece...]: how they look, enlarged, in the temporary folder."""
+import re
+from bare import bare
 from kit import *
 from masonry import SUNNY
 
 OUTDOORS = ('houses_town', 'houses_homes', 'houses_quarter', 'houses_hero', 'houses_hubs', 'houses_castle', 'houses_sites', 'houses_pets', 'things', 'places', 'royal', 'steads', 'tents',
             'headframe', 'hill', 'neighbours', 'quarter_yard', 'pets_yard', 'signs', 'story')
 SNOW = RAMP['snow']
-GREEN = ('leaf', 'dry', 'dryish')
+# Left as they are: what hangs in the wind or lies flat, what burns, what is picked up.
+CLEAR = ('garland', 'find_', 'egg', 'leg', 'letter', 'hopscotch', 'garden_gravel', 'mother_carpet', 'washing', 'bridge_rope', 'nets', 'wall_net', 'coins', 'doorstep', 'cheese', 'camp', 'cook_', 'fire_bowl',
+         'brazier', 'wheel_', 'rope', 'pouch', 'bottle_line', 'window_box')
+# Where whatever is green grows: under snow in winter, over in autumn but for the EVERGREEN ones.
+GROWN = ('castle_ruin', 'raised_castle', 'ruin_', 'burnt_mill', 'gate_town', 'quarter_cherry', 'tower', 'wreck_cart')
+EVERGREEN = ('flowerbed', 'garden_', 'kitchen_garden', 'planter', 'pot_', 'bed_', 'quarter_flowers', 'cave_', 'lantern_tree', 'kite_tree', 'yew', 'orange', 'urn', 'spring', 'standing', 'shrine_road', 'statue_fallen')
+GREEN = [r for r in range(len(NAMES)) for red, green, blue in [DAY[r * 8 + 3].astype(int)[:3]] if green > red * 1.02 and green > blue * 1.2]
+BLOOM = [RAMP[n] for n in ('red', 'petal', 'blue', 'lilac', 'flame', 'amber', 'madder', 'plaster')]
 
 
 def reach(mask, side):
@@ -165,12 +174,12 @@ def ledges(c, was, seed):
 
 def caps(c, seed, off, sink=1, most=4):
     """On the tops of what stands free: a round cap on every ledge of its outline, thicker where it is wide. `off`: none here."""
-    a = c.a.copy()
+    a, before = c.a.copy(), c.c.copy()
     body = a & (c.c != INK)
     g = rng(seed)
     top = a & ~move(a, 0, 1) & ~off
     done = np.zeros_like(top)
-    for y, x in np.argwhere(top):
+    for x, y in np.argwhere(top.T):  # from the left, so that a slope is walked from its foot
         if done[y, x]:
             continue
         ledge = [(x, y)]
@@ -186,6 +195,7 @@ def caps(c, seed, off, sink=1, most=4):
         if n < 3:
             continue
         high, drip = min(most, 1 + n / 9), 0
+        deep = sink + min(3, n // 12)  # what is wide is a roof, or as good as one
         for i, (px, py) in enumerate(ledge):
             u = (2 * i + 1 - n) / (n + 1)
             ink = 1 if c.c[py, px] == INK or (c.c[py, px] < 0) else 0
@@ -197,7 +207,7 @@ def caps(c, seed, off, sink=1, most=4):
             drip = max(0, min(2, drip + int(g.integers(-1, 2)))) if n > 5 else 0
             rise = int(round(high * max(0, 1 - abs(u) ** 4)))
             y0 = max(2, py + ink - rise)
-            foot = py + ink + min(sink + drip // 2, max(0, run // 3))
+            foot = py + ink + min(deep + drip // 2, max(0, run // 3))
             if not 1 < px < c.w - 2:
                 continue
             for y_ in range(y0, foot):
@@ -205,45 +215,51 @@ def caps(c, seed, off, sink=1, most=4):
                 c.dot(px, y_, C('snow', max(1, (3 if y_ == foot - 1 and foot - y0 > 1 else t) - (u > .55) - (u > .8))))
             if not c.a[y0 - 1, px]:
                 c.dot(px, y0 - 1, INK)
-    white = c.c // 8 == SNOW
+    white = (c.c // 8 == SNOW) & (c.c != before)
     c.c = np.where(grow(white) & ~c.a, INK, c.c)
     c.c[0], c.c[-1], c.c[:, 0], c.c[:, -1] = -1, -1, -1, -1
 
 
 def foliage(c, all_):
     """What climbs or hangs, as the painter said; with `all_`, whatever is green (a door and a cloth can be, on a house)."""
-    return c.a & ((c.leafy >= 0) & (c.c // 8 == c.leafy // 8) | all_ & np.isin(c.c // 8, [RAMP[n] for n in GREEN]))
+    return c.a & ((c.leafy >= 0) & (c.c // 8 == c.leafy // 8) | all_ & np.isin(c.c // 8, GREEN))
 
 
 def frosted(c, was, roof, all_):
     """Leaves that stay: the lit ones are under snow, the rest go dark; no flower is out."""
     leaf = foliage(was, all_) & ~roof
     c.c = np.where(leaf & (c.c == was.c), np.where(was.c % 8 >= 5, C('snow', 5), np.where(was.c % 8 == 4, C('snow', 3), C('pine', 1) + np.minimum(was.c % 8, 3) - 1)), c.c)
-    petal = np.isin(was.c // 8, [RAMP['red'], RAMP['petal']]) & (move(leaf, 1, 0) | move(leaf, -1, 0) | move(leaf, 0, 1) | move(leaf, 0, -1))
-    c.c = np.where(petal & (c.c == was.c), C('snow', 5), c.c)
+    petal = np.isin(was.c // 8, BLOOM if all_ else BLOOM[:2]) & (grow(grow(grow(leaf))) if all_ else grow(leaf))
+    c.c = np.where(petal & (c.c == was.c), C('snow', 3) + np.minimum(was.c % 8, 2), c.c)
     grass = was.a & (was.c // 8 == RAMP['grass']) & ~roof  # what leans on a wall's foot is a little drift
     c.c = np.where(grass, C('snow', 0) + np.clip(was.c % 8 + 2, 3, 5), c.c)
 
 
-def overgrown(name):
-    return name in ('castle_ruin', 'raised_castle')
-
-
 def winter(name, was, facts):
-    if (was.c // 8 == SNOW).sum() > 40:  # it has had its snow from the painter
+    if (was.c // 8 == SNOW).sum() > 40 or name.startswith(CLEAR):  # it has had its snow from the painter, or wants none
         return was
-    c = again(was)
     seed = sum(map(ord, name))
+    if name == 'quarter_cherry':  # in flower most of the year, but not in this
+        full = again(was)
+        full.c = np.where(was.c // 8 == RAMP['petal'], np.where(np.arange(was.h)[:, None] < was.foot[1] - 12, C('leaf', 3), -1), was.c)
+        return bare(full, seed)
+    c = again(was)
     flues = [(int(q[0]), int(q[1])) for q in facts.get('chimneys', []) if q]
     warm = []
     for x, y in flues:  # where each goes through the roof
         on = np.nonzero((was.roof >= 0)[y:, min(x, c.w - 1)])[0]
         warm.append((x, y + int(on[-1]) if len(on) else y + 20))
-    frosted(c, was, was.roof >= 0, overgrown(name))
+    frosted(c, was, was.roof >= 0, name.startswith(GROWN + EVERGREEN))
+    if re.match(r'(rampart|fort)_\d', name):  # a wall's cells join: snow on their ledges alone
+        ledges(c, was, seed)
+        return c
     roof = coat(c, seed, warm)
     off = roof.copy()
     for x, y in flues:
         off[:y + 8, max(0, x - 11):x + 12] = True
+    sway = facts.get('sway') or []
+    for x, y, w, h in sway if sway and isinstance(sway[0], (list, tuple)) else [sway] if sway else []:  # a flag shakes it off
+        off[max(0, y - 1):y + h + 1, max(0, x - 1):x + w + 1] = True
     if roof.any():
         icicles(c, roof, seed + 1)
     caps(c, seed + 2, grow(grow(off)))
@@ -257,8 +273,8 @@ def autumn(name, was, facts):
     seed = sum(map(ord, name))
     grass = was.a & (was.c // 8 == RAMP['grass'])
     c.c = np.where(grass, C('dryish', 0) + np.minimum(was.c % 8, 5), c.c)
-    leaf = foliage(was, overgrown(name)) & (was.c // 8 == RAMP['leaf']) & ~(was.roof >= 0)
-    if leaf.sum() < 12:
+    leaf = foliage(was, name.startswith(GROWN)) & ~(was.roof >= 0)
+    if leaf.sum() < 12 or name.startswith(EVERGREEN):
         return c
     ways = ((('madder', (0, 1, 1, 2, 3, 3, 4)), ('tile', (1, 1, 2, 3, 4, 5, 5))), (('russet', (0, 1, 2, 3, 4, 5, 5)), ('amber', (0, 1, 2, 3, 4, 4, 5))), (('dry', (0, 0, 1, 2, 3, 4, 5)), ('amber', (0, 1, 2, 3, 4, 4, 5))))[seed % 3]
     spots = noise(c.h, c.w, 7, seed) > .55

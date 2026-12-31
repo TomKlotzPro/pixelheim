@@ -38,7 +38,9 @@ def done(cels, foot, cut=None, **facts):
     out = []
     for c in many:
         n = Cel(x1 - x0 + 3, y1 - y0 + 3)
-        n.c[1:-1, 1:-1], n.glow[1:-1, 1:-1] = c.c[y0:y1 + 1, x0:x1 + 1], c.glow[y0:y1 + 1, x0:x1 + 1]
+        for a, b in ((n.c, c.c), (n.glow, c.glow), (n.roof, c.roof), (n.slope, c.slope), (n.leafy, c.leafy)):
+            a[1:-1, 1:-1] = b[y0:y1 + 1, x0:x1 + 1]
+        n.ups = {(x + 1 - x0, y + 1 - y0): what for (x, y), what in c.ups.items()}
         out.append(n)
     about = {k: moved(v, 1 - x0, 1 - y0) for k, v in facts.items()}
     return (out if isinstance(cels, list) else out[0]), dict(foot=[int(foot + 1 - x0), int(y1 - y0 + 2)], **about)
