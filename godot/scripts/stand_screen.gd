@@ -387,4 +387,4 @@ func _tap_actions() -> Array[Dictionary]:
 
 func _set_footer() -> void:
 	var head := "{key:move_left}/{key:move_right}  stand or pack      {key:move_up}/{key:move_down}  choose      {key:interact}  "
-	say_keys(Layout.footer_for(reader, head + String(_chosen_card().get("verb", "choose")) + "      Esc  close"))
+	say_keys(Layout.footer_for(reader, head + String(_chosen_card().get("verb", "choose")) + "      " + "Esc  close"))

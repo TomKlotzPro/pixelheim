@@ -721,6 +721,10 @@ msgid "Swap, then."
 msgstr "On échange, alors."
 
 #: assets/data/banquet_evening.json
+msgid "THE LAMP! IS! LIT!"
+msgstr "LA LAMPE ! EST ! LÀ !"
+
+#: assets/data/banquet_evening.json
 msgid "Thank you for keeping me a chair."
 msgstr "Merci de m'avoir gardé une chaise."
 
@@ -759,6 +763,10 @@ msgstr "Les chevaux ont eu des pommes et un discours. Ils ont préféré les pom
 #: assets/data/banquet_evening.json
 msgid "The long stew. The spoon stands up in it by itself."
 msgstr "Le ragoût du long feu. La cuillère y tient debout toute seule."
+
+#: assets/data/banquet_evening.json
+msgid "The road is long, the lamp is lit..."
+msgstr "La route est longue, la lampe est là…"
 
 #: assets/data/banquet_evening.json
 msgid "The roast!"
@@ -827,14 +835,6 @@ msgstr "Tu en as déjà fait trois."
 #: assets/data/banquet_evening.json
 msgid "Yours is bigger."
 msgstr "La tienne est plus grosse."
-
-#: assets/data/banquet_evening.json
-msgid "♪ THE LAMP! IS! LIT! ♪"
-msgstr "♪ LA LAMPE ! EST ! LÀ ! ♪"
-
-#: assets/data/banquet_evening.json
-msgid "♪ The road is long, the lamp is lit... ♪"
-msgstr "♪ La route est longue, la lampe est là… ♪"
 
 #: assets/data/battles.json
 msgid "...That was my half."
@@ -33812,10 +33812,6 @@ msgstr "%s : « %s »"
 msgid "%s: all clear"
 msgstr "%s : la voie est libre"
 
-#: scripts/features/realm_battle/battle.gd
-msgid "goes on without them"
-msgstr ""
-
 #: scripts/features/realm_map/feature.gd
 msgid "There are pins in the great map, behind the council table."
 msgstr "Il y a des épingles sur la grande carte, derrière la table du conseil."
@@ -36167,10 +36163,6 @@ msgstr "Général"
 #: scripts/sound.gd
 msgid "Music"
 msgstr "Musique"
-
-#: scripts/stand_screen.gd
-msgid "      Esc  close"
-msgstr ""
 
 #: scripts/stand_screen.gd
 msgid "All of it into your pack, and the stand is bare."

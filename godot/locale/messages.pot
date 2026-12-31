@@ -721,6 +721,10 @@ msgid "Swap, then."
 msgstr ""
 
 #: assets/data/banquet_evening.json
+msgid "THE LAMP! IS! LIT!"
+msgstr ""
+
+#: assets/data/banquet_evening.json
 msgid "Thank you for keeping me a chair."
 msgstr ""
 
@@ -758,6 +762,10 @@ msgstr ""
 
 #: assets/data/banquet_evening.json
 msgid "The long stew. The spoon stands up in it by itself."
+msgstr ""
+
+#: assets/data/banquet_evening.json
+msgid "The road is long, the lamp is lit..."
 msgstr ""
 
 #: assets/data/banquet_evening.json
@@ -826,14 +834,6 @@ msgstr ""
 
 #: assets/data/banquet_evening.json
 msgid "Yours is bigger."
-msgstr ""
-
-#: assets/data/banquet_evening.json
-msgid "♪ THE LAMP! IS! LIT! ♪"
-msgstr ""
-
-#: assets/data/banquet_evening.json
-msgid "♪ The road is long, the lamp is lit... ♪"
 msgstr ""
 
 #: assets/data/battles.json
@@ -33812,10 +33812,6 @@ msgstr ""
 msgid "%s: all clear"
 msgstr ""
 
-#: scripts/features/realm_battle/battle.gd
-msgid "goes on without them"
-msgstr ""
-
 #: scripts/features/realm_map/feature.gd
 msgid "There are pins in the great map, behind the council table."
 msgstr ""
@@ -36166,10 +36162,6 @@ msgstr ""
 
 #: scripts/sound.gd
 msgid "Music"
-msgstr ""
-
-#: scripts/stand_screen.gd
-msgid "      Esc  close"
 msgstr ""
 
 #: scripts/stand_screen.gd

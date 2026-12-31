@@ -121,8 +121,8 @@
       "id": "song",
       "who": ["settler_loras", "smith"],
       "beats": [
-        ["settler_loras", "talk", "♪ The road is long, the lamp is lit... ♪"],
-        ["smith", "toast", "♪ THE LAMP! IS! LIT! ♪"],
+        ["settler_loras", "talk", "The road is long, the lamp is lit..."],
+        ["smith", "toast", "THE LAMP! IS! LIT!"],
         ["settler_loras", "rest", "In your own key, Hilda."],
         ["*all", "laugh", ""]
       ]

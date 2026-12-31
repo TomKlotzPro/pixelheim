@@ -756,4 +756,4 @@ func told() -> bool:
 func says() -> String:
 	if doing == WAITING:
 		return "%s waits; %d there" % [entry["id"], company().size()]
-	return "%s %s; wave %d; foes %d; up %d; ran %d; sat %d" % [entry["id"], "goes on without them" if not joined else "fights" if doing == FIGHTING else "cheers" if doing == CHEERING else "won", wave, standing().size(), company().filter(func(one: Soldier) -> bool: return not one.done).size(), ran, company().reduce(func(all: int, one: Soldier) -> int: return all + one.falls, 0)]
+	return "%s %s; wave %d; foes %d; up %d; ran %d; sat %d" % [entry["id"], "alone" if not joined else "fights" if doing == FIGHTING else "cheers" if doing == CHEERING else "won", wave, standing().size(), company().filter(func(one: Soldier) -> bool: return not one.done).size(), ran, company().reduce(func(all: int, one: Soldier) -> int: return all + one.falls, 0)]

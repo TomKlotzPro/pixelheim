@@ -72,7 +72,7 @@ static func _change_hands(world: World) -> void:
 			next.remove_at(at)
 		elif String(villager.data["id"]).begins_with("kitchen_"):
 			villager.gather_at = door
-			world.get_tree().create_timer(LEAVES_S).timeout.connect(villager.queue_free)
+			world.get_tree().create_timer(LEAVES_S, false).timeout.connect(villager.queue_free)
 	for hand: Dictionary in next:
 		world.folk.walk_in(hand, door)
 
