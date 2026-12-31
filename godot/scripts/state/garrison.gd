@@ -38,6 +38,21 @@ static func over(progression: ProgressionState, map_id := "") -> bool:
 	return count(progression, map_id) == soldiers(map_id).size()
 
 
+## Whether the captain `named` calls a watch that has nobody left in it.
+static func unanswered(named: String, progression: ProgressionState) -> bool:
+	return named == String(doc()["named"]) and over(progression)
+
+
+## What the captain does as he stands down: what `lines` say, and before he is
+## given Maren's, his register, where all of it has been answered.
+static func signed(named: String, lines: Array, progression: ProgressionState) -> Array:
+	if not unanswered(named, progression):
+		return lines
+	var out := lines.duplicate()
+	out.insert(1, doc()["signs"])
+	return out
+
+
 ## What is written in the ledger as `id` is relieved.
 static func tell(id: String, progression: ProgressionState) -> PackedStringArray:
 	var out: PackedStringArray = [LEDGER + id]

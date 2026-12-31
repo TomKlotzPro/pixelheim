@@ -2,8 +2,8 @@ extends Feature
 ## areas: dungeon story screen +cellars* +greyhold*
 ## Greyhold's garrison in the game: its map layers (GarrisonLayer), E at a
 ## post, a blow on one, the Next line down there, the captain's call that
-## nobody answers; and in the harness `--call` and the report's garrison=,
-## their rows beside this script and their flows in tools/flows.d/garrison.txt.
+## nobody answers; and in the harness `--call`, `register` and the
+## report's garrison=, their rows beside this script and their flows in tools/flows.d/garrison.txt.
 ## The rule is Garrison's (scripts/state/garrison.gd), the posts are
 ## GarrisonPosts', the register's page RegisterScreen's.
 
@@ -54,6 +54,12 @@ func step_call(h: Harness) -> void:
 	var called: String = {"right": post.who["id"], "wrong": men[(men.find(post.who) + 1) % men.size()]["id"]}.get(said, said)
 	posts.answer(h.world, post, called)
 	await h.get_tree().process_frame
+
+
+## `register`: Captain Hale's register, to read.
+func step_register(h: Harness) -> void:
+	h.world.add_child(RegisterScreen.new())
+	await h.get_tree().create_timer(0.4).timeout
 
 
 func field_garrison(report: HarnessReport) -> String:

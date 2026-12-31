@@ -21,7 +21,7 @@ CROP = rows('''...bccb...
 class Post(Hollow):
     """One of the seven: the Hollow Guard's body, neither spear nor shield, and a warmer light in the eyes."""
     stage, both = IDLE, 0
-    key = dict(Hollow.key, **{'@': (C('flame', 3), C('flame', 4)), '(': C('flame', 2)})
+    key = dict(Hollow.key, **{'@': (C('flame', 2), C('flame', 3))})
     at_ease = (-.62, 1.02), (.62, 1.02)
 
     def held(self, x, y, turn, p):
@@ -98,19 +98,21 @@ class Dunn(Post):
         self.paste(PEG, hip[0] + 3, hip[1] + len(PEG) - (self.stage == IDLE and p.i == 3))
 
 
-POT = rows('''....ii....
-              ...iIIi...
-              .JJJJJJJJ.
-              JiiiIIiijJ
-              .lJJJJJJl.
-              liIIJJJJJl
-              liIJJJJJll
-              lJJJJJJJll
-              .lJJJJJll.
-              ..llllll..
-              .l.l..l.l.
-              l..l..l..l''')
-STEAM = [['..v...', '.v..v.', '..v..v'], ['.v..v.', '..v..v', '.v..v.'], ['..v..v', '.v..v.', '..v...'], ['.v....', '..v.v.', '.v..v.']]
+POT = rows('''..iIIIIIIIi..
+              .IttssssttsJ.
+              JJJjjiiijjJJJ
+              J.JiIIiJJJl.J
+              .JiIIiJJJJJl.
+              .JiIiJJJJJJl.
+              .JiiJJJJJJll.
+              .lJJJJJJJJll.
+              ..lJJJJJJll..
+              ...llllllk...
+              ..ll.ll..ll..
+              .ll..ll...ll.'''.replace('t', 'y').replace('s', 'g'))
+CLEAN_POT = [r.replace('y', 'l').replace('g', 'l') for r in POT]
+STEAM = [['..V....', '.V..V..', '..V..V.', '.V..V..'], ['...V...', '..V..V.', '.V..V..', '..V..V.'], ['..V..V.', '.V..V..', '..V..V.', '...V...'],
+         ['.V..V..', '..V..V.', '...V...', '..V..V.']]
 
 
 class Cobb(Post):
@@ -121,12 +123,14 @@ class Cobb(Post):
         p.head = (1, 0)
 
     def thing(self, p):
-        x = 12
-        self.paste(POT[2:], x, 0)
-        if self.stage == IDLE:
-            self.limb([self.off, (x + (-1, 0, 1, 0)[p.i], -10)], 1, ('timber', 4), 0)
-        for j, r in enumerate(STEAM[p.i % 4]):
-            self.paste([r.replace('v', 'V')], x + (p.i % 2), -13 - 2 * (2 - j), ring=0)
+        x = 13
+        self.paste(POT, x, 0)
+        if self.stage == IDLE:  # round it goes, its bowl in the broth
+            dip = (x + (-2, 0, 2, 0)[p.i], -11 + (0, 1, 0, -1)[p.i])
+            self.limb([self.off, (self.off[0] + 1, self.off[1] - 3), dip], 2, ('timber', 4), 0)
+        else:
+            self.limb([(x + 2, -12), (x + 6, -18)], 2, ('timber', 4), 0)
+        self.paste(STEAM[p.i % 4], x + 1, -14, ring=0)
 
 
 BIG = '''..AABBBBBBEE..
@@ -227,17 +231,19 @@ class Ness(Post):
 
 
 GLOVE = {'a': C('copper', 4), 'b': C('copper', 3), 'c': C('copper', 2), 'd': C('copper', 1), 'e': C('flame', 3), 'f': C('flame', 2)}
-MITT = rows('''.a.a.a....
-               .b.b.b.a..
-               .b.b.b.b..
-               .bbbbbbb.a
-               .abbbbbbab
-               .bbbbbbbbc
-               ..bbbbbcc.
-               ..cbbbcd..
-               .eeeeeef..
-               .abbbbcd..
-               .cccccdd..''')
+MITT = rows('''..a..a.....
+               .ab.ab.a...
+               .ab.ab.ab..
+               .ab.ab.ab..
+               .abbbbbbb.a
+               .abbbbbbbab
+               .abbbbbbbbc
+               .bbbbbbbbc.
+               ..bbbbbcc..
+               ..cbbbcd...
+               .eeeeeef...
+               .efffffff..
+               .abbbbbcd..'''.replace('efffffff', 'cccccccd'))
 
 
 class Orrin(Post):
@@ -246,7 +252,7 @@ class Orrin(Post):
     fist = None
 
     def doing(self, p, i):
-        p.hand, p.off = (-1.05, (-.02, -.02, .06, .06)[i]), (1.05, (.06, .06, -.02, -.02)[i])
+        p.hand, p.off = (-1.15, (.2, .2, .34, .34)[i]), (1.25, (.34, .34, .2, .2)[i])
 
     def thing(self, p):
         for x, y in (self.hand, self.off):
@@ -254,7 +260,7 @@ class Orrin(Post):
             px, py = self.px(x, y)
             low = 0 if self.stage == IDLE or (self.stage == PRESENT and (x, y) == tuple(self.hand)) else 1
             art = MITT[::-1] if low else MITT
-            part.map(round(px) - 5, round(py) - (2 if low else 8), art, GLOVE)
+            part.map(round(px) - 5, round(py) - (2 if low else 9), art, GLOVE)
             self.lay(part)
 
 
@@ -359,9 +365,9 @@ def left_ness():
 
 
 def left_orrin():
-    c = Cel(22, 12)
+    c = Cel(26, 15)
     flat = [''.join(r) for r in zip(*MITT)]
-    c.map(2, 1, [r[::-1] for r in flat][:8], GLOVE)
+    c.map(2, 1, [r[::-1] for r in flat][:9], GLOVE)
     c.map(8, 3, [r[::-1] for r in flat][:7], GLOVE)
     c.outline()
     return c
@@ -379,7 +385,7 @@ def left_tully():
 
 
 def cobbs_left():
-    return still(14, 14, (2, 1, POT, KEY))
+    return still(17, 16, (2, 2, CLEAN_POT, KEY))
 
 
 def hasks_left():
@@ -399,10 +405,11 @@ LEFT = {'dunn': left_dunn, 'cobb': cobbs_left, 'hask': hasks_left, 'ness': left_
 
 
 # ---- the way down
-def portcullis(w, h):
-    """Iron over a stair's mouth, `w` wide and `h` high: flat bars riveted where they cross, spikes let into the sill, rust where the damp sits."""
+def portcullis(w, h, round_=0):
+    """Iron over a stair's mouth, `w` wide and `h` high, its head `round_` under an arch: flat bars riveted where they cross, spikes let into
+    the sill, rust where the damp sits."""
     c = Cel(w + 4, h + 4)
-    up, over = range(2, w, 4), range(5, h - 4, 6)
+    up, over = range(2, w + 1, 4), range(5, h - 4, 6)
     for x in up:
         c.rect(x, 2, x, h - 1, C('stone', 3)); c.rect(x + 1, 2, x + 1, h - 1, C('stone', 1))
         c.dot(x, h, C('stone', 4)); c.dot(x + 1, h, C('stone', 2)); c.dot(x, h + 1, C('stone', 2))
@@ -414,6 +421,12 @@ def portcullis(w, h):
         x, y = 2 + (k * 7) % w, 3 + (k * 11) % (h - 4)
         if c.a[y, x]:
             c.dot(x, y, C('rust', 2))
+    if round_:
+        yy, xx = np.mgrid[0:c.h, 0:c.w]
+        head = ellipse(c.h, c.w, w / 2 + 1.5, 2 + round_, w / 2, round_)
+        c.c = np.where((yy < 2 + round_) & ~head, -1, c.c)
+        rim = head & (yy < 2 + round_) & ~move(head, 0, 1)
+        c.fill(rim, 'stone', 3)
     c.outline()
     return cropped([c], (w // 2 + 2, h + 2))
 
@@ -457,7 +470,7 @@ def pieces():
         got[name] = cropped(man.frames(), (man.cell // 2, man.ground))
         thing = LEFT[name]()
         got[name + '_left'] = cropped([thing], (thing.w // 2, int(np.nonzero(thing.a.any(1))[0][-1])))
-    got.update(portcullis_arch=portcullis(22, 36), portcullis_well=portcullis(22, 27), lamp_out=lamp(False), lamp_lit=lamp(True),
+    got.update(portcullis_arch=portcullis(22, 36, 10), portcullis_well=portcullis(22, 27), lamp_out=lamp(False), lamp_lit=lamp(True),
                wick=cropped([wick(i) for i in range(3)], (5, 12)))
     return got
 

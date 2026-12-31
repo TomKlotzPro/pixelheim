@@ -20,6 +20,7 @@ var resting := true
 var marks: Dictionary
 var art: BookSheet
 var men: Array = []
+var _choice: Control
 
 
 func _open() -> void:
@@ -31,8 +32,8 @@ func _open() -> void:
 	var head := sheet("head")
 	art.stamp(head, "register/keep", marks["keep"])
 	BookSheet.write(head, Text.t("Greyhold, the last watch"), marks["title"], [28, 26, 24, 22], UiStyle.INK, true, "center")
-	sheet("rows")
-	sheet("choice")
+	var rows := sheet("rows")
+	_choice = sheet("choice")
 	if calling != "":
 		_ask()
 	else:
@@ -46,7 +47,7 @@ func _open() -> void:
 		book.add_child(room)
 		UiStyle.clicks(room, _touched.bind(i))
 	selected = maxi(0, men.find_custom(func(one: Dictionary) -> bool: return not _relieved(one)))
-	_fill()
+	_fill(rows)
 	_choose(selected)
 	_set_footer()
 
@@ -55,16 +56,14 @@ func _open() -> void:
 func _ask() -> void:
 	var on := sheet("said")
 	art.lay(on, "register/slip")
-	BookSheet.write(on, "\"%s\"" % Garrison.soldier(calling)["says"], marks["asks"], [20, 19, 18, 17], UiStyle.INK, false, "center", 2)
+	BookSheet.write(on, "\"%s\"" % Garrison.soldier(calling)["says"], marks["asks"], [20, 19, 18, 17, 16], UiStyle.INK, false, "center")
 
 
 func _relieved(one: Dictionary) -> bool:
 	return Garrison.relieved(one["id"], GameState.progression)
 
 
-func _fill() -> void:
-	var on := sheet("rows")
-	Layout.clear(on)
+func _fill(on: Control) -> void:
 	for i in men.size():
 		var one: Dictionary = men[i]
 		var mark: Dictionary = marks["rows"][i]
@@ -93,13 +92,12 @@ func _strike(on: Control, index: int) -> void:
 
 func _choose(index: int) -> void:
 	selected = wrapi(index, 0, men.size())
-	var on := sheet("choice")
-	Layout.clear(on)
+	Layout.clear(_choice)
 	if calling == "" or resting:
 		return
 	# Its point just past the name.
 	var at: Array = marks["rows"][selected]["name"]
-	art.stamp(on, "register/pencil", [roundi(float(at[0]) + Book.wide(men[selected]["name"], 24, true) / Book.PX + 3.0), int(at[1]) + 7])
+	art.stamp(_choice, "register/pencil", [roundi(float(at[0]) + Book.wide(men[selected]["name"], 24, true) / Book.PX + 3.0), int(at[1]) + 7])
 
 
 func _move(by: int) -> void:
@@ -142,7 +140,7 @@ func _call() -> void:
 
 func _set_footer() -> void:
 	if calling == "":
-		say_keys("Esc  close")
+		say_keys("{key:register} / Esc  close")
 	else:
 		say_keys("{key:move_up}/{key:move_down}  choose      {key:interact}  %s      Esc  close" % Text.t("call this name"))
 
@@ -153,7 +151,7 @@ func _hands_changed() -> void:
 
 func _command(event: InputEvent) -> Callable:
 	if calling == "":
-		return Callable()
+		return close if Controls.own_pressed(event, "register") else Callable()
 	if event.is_action_pressed("move_up", true):
 		return _move.bind(-1)
 	if event.is_action_pressed("move_down", true):

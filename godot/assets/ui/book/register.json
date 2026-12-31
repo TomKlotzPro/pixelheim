@@ -2,7 +2,7 @@
  "scale": 3,
  "page": [427, 240],
  "places": {
-  "register/ruled.png": [0, 0],
+  "register/ruled.png": [12, 7],
   "register/slip.png": [224, 11]
  },
  "stamps": {
@@ -15,10 +15,10 @@
   "register/pen.png": [5, 15],
   "register/stroke.png": [0, 1],
   "register/dunn.png": [7, 6],
-  "register/cobb.png": [9, 7],
+  "register/cobb.png": [10, 7],
   "register/hask.png": [8, 3],
   "register/ness.png": [12, 7],
-  "register/orrin.png": [12, 5],
+  "register/orrin.png": [13, 5],
   "register/fitch.png": [14, 5],
   "register/tully.png": [13, 5]
  },
@@ -27,10 +27,10 @@
  },
  "slices": {},
  "marks": {
-  "title": [30, 13, 164, 14],
+  "title": [66, 14, 136, 14],
   "said": [222, 15, 184, 10],
-  "asks": [228, 13, 172, 14],
-  "keep": [36, 29],
+  "asks": [228, 16, 172, 8],
+  "keep": [44, 30],
   "rows": [
    {
     "touch": [18, 35, 186, 41],

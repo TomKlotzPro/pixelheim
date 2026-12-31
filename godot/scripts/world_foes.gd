@@ -992,7 +992,7 @@ func stood_down(enemy: Node) -> void:
 			foe.queue_free()
 		else:
 			foe.wounds.lie_down()
-	var lines: Array = said.get("lines", [])
+	var lines: Array = Garrison.signed(String(enemy.fighter.get("named", "")), said.get("lines", []), GameState.progression)
 	if lines.is_empty():
 		heard.call("")
 		return

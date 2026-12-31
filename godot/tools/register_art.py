@@ -42,7 +42,7 @@ def keep(img, x, y, ink=INK):
 
 def ruled(img):
     """The spread as he ruled it: a double line under the head, one under each man, the margin in red; a mug stood here, damp got in there."""
-    wash(img, AND(over(noise(26, 41), 150), OR(disc(20, 206, 46, 30), disc(404, 14, 40, 26))), DAMP, 0.35)
+    wash(img, AND(AND(over(noise(26, 41), 150), journal_art.PAGES), OR(disc(20, 206, 46, 30), disc(404, 14, 40, 26))), DAMP, 0.35)
     for r, k in ((15, 0.42), (14, 0.2), (12.6, 0.3)):
         m = blank()
         dots(m, ring(188, 196, r), 255)
@@ -52,7 +52,7 @@ def ruled(img):
             stroke(img, [(x0 - 2, y), (x0 + 184, y)], hx("a88656") if y == 34 else RULE)
         for i in range(4):
             y = ROW_Y + ROW_H * (i + 1) - 3
-            stroke(img, [(x0, y), (x0 + 60, y + (i % 2)), (x0 + 182, y)], RULE)
+            stroke(img, [(x0, y), (x0 + 182, y)], RULE)
         stroke(img, [(x0 + 15, 34), (x0 + 15, 206)], MARGIN)
         stroke(img, [(x0 + 145, 34), (x0 + 145, 206 if x0 == PAGES_X[0] else ROW_Y + ROW_H * 3 - 3)], RULE)
     # A blot where the pen rested, and three that flew off it.
@@ -87,7 +87,7 @@ def struck(img, y, seed):
     for way in (there, back):
         stroke(m, way, 255)
         stroke(m, [(a, b + 1) for a, b in way], 255)
-    grain = over(noise(1.6, seed), 78)
+    grain = over(noise(1.4, seed), 46)
     wash(img, AND(m, grain), RED_LT, 0.9)
     wash(img, AND(AND(m, grain), over(noise(3, seed + 5), 150)), RED_DK, 0.7)
 
@@ -170,7 +170,7 @@ def register(out):
         rows_.append({"touch": [x - 2, y - 1, 186, ROW_H - 2], "lamp": [x + 6, y + 14], "name": [x + 20, y + 3, 78, 11], "relieved": [x + 98, y + 4, 44, 9],
                       "remark": [x + 20, y + 16, 122, 22], "thing": [x + 165, y + 19]})
     x, y = PAGES_X[1], ROW_Y + ROW_H * 3
-    page.save({"title": [30, 13, 164, 14], "said": [222, 15, 184, 10], "asks": [228, 13, 172, 14], "keep": [36, 29], "rows": rows_,
+    page.save({"title": [66, 14, 136, 14], "said": [222, 15, 184, 10], "asks": [228, 16, 172, 8], "keep": [44, 30], "rows": rows_,
                "closing": [x + 20, y + 3, 160, 9], "scrawl": [x + 30, y + 27], "seal": [x + 160, y + 18], "pen": [x + 122, y + 32]})
 
 
