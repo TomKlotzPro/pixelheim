@@ -80,17 +80,15 @@ def lamp(img, x, y, lit):
 
 
 def struck(img, y, seed):
-    """A red pencil drawn through a name, there and most of the way back, no harder than it takes: two soft lines that lean on each other."""
+    """A red pencil drawn once through a name, leant on where the hand is surest."""
     rnd = random.Random(seed)
-    lean = rnd.choice((-1, 1))
-    there = [(3, y + 4), (34, y + 4 + (lean > 0)), (72, y + 4), (112, y + 3 + (lean < 0))]
-    back = [(112, y + 3 + (lean < 0)), (80, y + 6), (40, y + 7), (16 + seed % 9, y + 6)]
-    m = blank()
-    for way in (there, back):
-        stroke(m, way, 255)
-    wash(img, OR(m, shift(m, 0, 1)), RED_LT, 0.5)
-    wash(img, m, RED_DK, 0.85)
-    wash(img, AND(m, over(noise(4, seed), 140)), RED_LT, 0.8)
+    at = [(3 + i * 27, y + rnd.choice((0, 0, 1))) for i in range(5)]
+    firm = 26 + seed % 13
+    m, under_ = blank(), blank()
+    stroke(m, at, 255, n=40)
+    stroke(under_, [(a, b + 1) for a, b in at], 255, n=40)
+    put(img, m, RED_LT)
+    put(img, AND(under_, poly([(firm, 0), (firm + 52, 0), (firm + 52, H), (firm, H)])), RED_DK)
 
 
 def pencil(img, x, y):
@@ -139,9 +137,9 @@ def scrawl(img, x, y):
     """How a captain signs: fast, once, with a tail."""
     pts = [(x, y + 2), (x + 5, y - 9), (x + 7, y - 1), (x + 3, y + 4), (x + 12, y - 4), (x + 17, y - 5), (x + 15, y + 1), (x + 21, y - 3), (x + 25, y + 1),
            (x + 31, y - 10), (x + 30, y + 1), (x + 37, y - 3), (x + 41, y + 1), (x + 58, y - 2), (x + 70, y - 6)]
-    stroke(img, pts, INK)
-    stroke(img, [(a + 1, b) for a, b in pts[:12]], INK)
-    stroke(img, [(x + 66, y + 4), (x + 30, y + 7), (x + 2, y + 6), (x + 14, y + 9), (x + 52, y + 8)], INK)
+    stroke(img, pts, INK, n=40)
+    stroke(img, [(a + 1, b) for a, b in pts[:12]], INK, n=40)
+    stroke(img, [(x + 66, y + 4), (x + 30, y + 7), (x + 2, y + 6), (x + 14, y + 9), (x + 52, y + 8)], INK, n=40)
 
 
 def dry_pen(img, x, y):
@@ -162,7 +160,7 @@ def register(out):
     page.stamp("register/seal", lambda i: seal(i, 60, 60), (60, 60))
     page.stamp("register/scrawl", lambda i: scrawl(i, 60, 60), (60, 60))
     page.stamp("register/pen", lambda i: dry_pen(i, 60, 60), (60, 60))
-    page.strip("register/stroke", [lambda i, k=k: struck(i, 40, 11 + k * 7) for k in range(3)], (3, 44))
+    page.strip("register/stroke", [lambda i, k=k: struck(i, 44, 11 + k * 7) for k in range(3)], (3, 44))
     for name in MEN:
         page.stamp("register/" + name, lambda i: thing(i, name, 60, 60), (60, 60))
     page.lay("register/slip", lambda i: paper(i, 224, 11, 404, 28))

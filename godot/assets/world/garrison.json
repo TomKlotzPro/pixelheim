@@ -1,11 +1,11 @@
 {
   "cobb": {"at": [0, 39, 32, 33], "frames": 6, "foot": [10, 32]},
   "cobb_left": {"at": [416, 39, 17, 16], "frames": 1, "foot": [8, 14]},
-  "dunn": {"at": [212, 0, 24, 35], "frames": 6, "foot": [10, 34]},
+  "dunn": {"at": [374, 0, 24, 35], "frames": 6, "foot": [10, 34]},
   "dunn_left": {"at": [454, 39, 11, 15], "frames": 1, "foot": [7, 13]},
   "fitch": {"at": [192, 39, 33, 33], "frames": 6, "foot": [12, 32]},
   "fitch_left": {"at": [520, 39, 25, 12], "frames": 1, "foot": [12, 10]},
-  "hask": {"at": [356, 0, 27, 35], "frames": 6, "foot": [14, 34]},
+  "hask": {"at": [212, 0, 27, 36], "frames": 6, "foot": [14, 35]},
   "hask_left": {"at": [586, 39, 12, 9], "frames": 1, "foot": [6, 7]},
   "lamp_lit": {"at": [545, 39, 9, 12], "frames": 1, "foot": [4, 2]},
   "lamp_out": {"at": [554, 39, 9, 12], "frames": 1, "foot": [4, 2]},

@@ -6,6 +6,7 @@ from foes import *
 from foes_who import Hollow
 
 IDLE, PRESENT, BARE = 'idle', 'present', 'bare'
+COPPER = {q: C('copper', i + 1) for i, q in enumerate('nphT')}
 HELM = Hollow.heads[FRONT][:6]
 # Under the helmet: a man, cropped short, and a small light still in him.
 CROP = rows('''...bccb...
@@ -21,7 +22,7 @@ CROP = rows('''...bccb...
 class Post(Hollow):
     """One of the seven: the Hollow Guard's body, neither spear nor shield, and a warmer light in the eyes."""
     stage, both = IDLE, 0
-    key = dict(Hollow.key, **{'@': (C('flame', 2), C('flame', 3)), '^': (C('plaster', 3), C('plaster', 4))})
+    key = dict(Hollow.key, **{'@': (C('flame', 2), C('flame', 3)), '^': (C('cinders', 5), C('cinders', 4))}, **COPPER)
     at_ease = (-.62, 1.02), (.62, 1.02)
 
     def held(self, x, y, turn, p):
@@ -98,22 +99,22 @@ class Dunn(Post):
         self.paste(PEG, hip[0] + 3, hip[1] + len(PEG) - (self.stage == IDLE and p.i == 3))
 
 
-POT = rows('''..iIIIIIIIi..
-              .IttssssttsJ.
-              JJJjjiiijjJJJ
-              J.JiIIiJJJl.J
-              .JiIIiJJJJJl.
-              .JiIiJJJJJJl.
-              .JiiJJJJJJll.
-              .lJJJJJJJJll.
-              ..lJJJJJJll..
-              ...llllllk...
-              ..ll.ll..ll..
-              .ll..ll...ll.'''.replace('t', '-').replace('s', '*'))
-CLEAN_POT = [r.replace('-', 'l').replace('*', 'l') for r in POT]
+POT = rows('''..hTTTTTTh..
+              .h-**---**-p.
+              ppppphhhppppp
+              p.phTThpppn.p
+              .phTThpppppn.
+              .phThppppppn.
+              .phhpppppppn.
+              .nppppppppnn.
+              ..npppppppnn.
+              ...nnnnnnn...
+              ..nn.nn..nn..
+              .nn..nn...nn.''')
+CLEAN_POT = [r.replace('-', 'n').replace('*', 'n') for r in POT]
 # It shines a little, as his eyes do: warm for fifty years.
-STEAM = [['..^....', '.^..^..', '..^..^.', '.^..^..'], ['...^...', '..^..^.', '.^..^..', '..^..^.'], ['..^..^.', '.^..^..', '..^..^.', '...^...'],
-         ['.^..^..', '..^..^.', '...^...', '..^..^.']]
+STEAM = [['.^.....', '^......', '^....^.', '.^..^..', '.^..^..'], ['^......', '^......', '.^..^..', '..^.^..', '.^...^.'],
+         ['^......', '.^.....', '..^..^.', '..^...^', '.^...^.'], ['.^.....', '..^....', '..^.^..', '.^...^.', '^....^.']]
 
 
 class Cobb(Post):
@@ -131,7 +132,11 @@ class Cobb(Post):
             self.limb([self.off, (self.off[0] + 1, self.off[1] - 3), dip], 2, ('timber', 4), 0)
         else:
             self.limb([(x + 2, -12), (x + 6, -18)], 2, ('timber', 4), 0)
-        self.paste(STEAM[p.i % 4], x + 1, -14, ring=0)
+
+    def flourish(self, f, p):  # the steam, that no line goes round
+        part = self.paste(STEAM[p.i % 4], 14, -15, lay=False)
+        free = part.a & ~self.cel.a
+        self.cel.c, self.cel.glow = np.where(free, part.c, self.cel.c), np.where(free, part.glow, self.cel.glow)
 
 
 BIG = '''..AABBBBBBEE..
@@ -145,16 +150,18 @@ BIG = '''..AABBBBBBEE..
               .333332222111.
               .333332222111.
               ..3323.2211...'''
-TINY = rows('''..44..
-               .4332.
-               333221''')
-FACE = rows('''...34433...
-               ..3444332..
-               .334444322.
-               .33@33@322.
-               .333333322.
-               .233222321.
-               ..2333221..
+TINY = rows('''..444..
+               .43332.
+               .43322.
+               3333211''')
+# The strap has never done up, and he has never undone it.
+FACE = rows('''...32222...
+               ..c22221c..
+               .3c22221c1.
+               .3c@22@2c1.
+               .2c22221c1.
+               .22c222c11.
+               ..22ccc11..
                ...11111...''')
 
 
@@ -175,7 +182,7 @@ class Hask(Post):
         p.head = ((0, 0, 1, 0)[i], 0)
 
     def head(self, f, p, x, y):
-        self.paste([r.replace('@', '1') for r in FACE] if self.stage == BARE else FACE, x, y)
+        self.paste([r.replace('@', '1').replace('c', '2') for r in FACE] if self.stage == BARE else FACE, x, y)
         if self.stage != BARE:
             self.paste(TINY, x + (0, 0, 1, 0)[p.i if self.stage == IDLE else 0], y - 7)
 
@@ -386,7 +393,7 @@ def left_tully():
 
 
 def cobbs_left():
-    return still(17, 16, (2, 2, CLEAN_POT, KEY))
+    return still(17, 16, (2, 2, CLEAN_POT, COPPER))
 
 
 def hasks_left():

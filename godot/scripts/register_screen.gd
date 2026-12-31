@@ -84,10 +84,11 @@ func _fill(on: Control) -> void:
 
 ## A red pencil through a name, as long as it is.
 func _strike(on: Control, index: int) -> void:
-	var mark: Dictionary = marks["rows"][index]
-	var strokes := art.picture("register/stroke", index)
-	var wide := minf(Book.wide(men[index]["name"], 24, true) / Book.PX + 8.0, strokes.get_width())
-	on.add_child(Book.drawn(Ink.part(strokes, Rect2(0, 0, wide, strokes.get_height())), Vector2(float(mark["name"][0]) - 4.0, float(mark["name"][1]) + 1.0)))
+	var name_at: Array = marks["rows"][index]["name"]
+	var line := art.stamp(on, "register/stroke", [int(name_at[0]) - 4, int(name_at[1]) + 4], index)
+	var wide := minf(Book.wide(men[index]["name"], 24, true) / Book.PX + 9.0, line.texture.get_width())
+	line.texture = Ink.part(line.texture, Rect2(0, 0, wide, line.texture.get_height()))
+	line.size = line.texture.get_size() * Book.PX
 
 
 func _choose(index: int) -> void:

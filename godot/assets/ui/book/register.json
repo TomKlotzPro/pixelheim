@@ -13,7 +13,7 @@
   "register/seal.png": [11, 10],
   "register/scrawl.png": [0, 10],
   "register/pen.png": [5, 15],
-  "register/stroke.png": [0, 1],
+  "register/stroke.png": [0, 0],
   "register/dunn.png": [7, 6],
   "register/cobb.png": [10, 7],
   "register/hask.png": [8, 3],
@@ -23,7 +23,7 @@
   "register/tully.png": [13, 5]
  },
  "strips": {
-  "register/stroke.png": [110, 6, 3]
+  "register/stroke.png": [109, 3, 3]
  },
  "slices": {},
  "marks": {

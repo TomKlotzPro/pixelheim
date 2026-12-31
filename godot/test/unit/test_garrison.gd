@@ -89,6 +89,23 @@ func test_an_old_save_that_beat_the_captain_finds_the_watch_over() -> void:
 	assert_false(Garrison.owes_register(progression, {}))
 
 
+func test_the_captain_calls_in_vain_and_signs_once_all_are_told() -> void:
+	var none := _progression()
+	var all := _progression([Garrison.ALL] + Garrison.soldiers().map(func(one: Dictionary) -> String: return Garrison.LEDGER + String(one["id"])))
+	assert_false(Garrison.unanswered("hollow_captain", none))
+	assert_true(Garrison.unanswered("hollow_captain", all))
+	assert_false(Garrison.unanswered("greymaw", all), "nobody else's call")
+	var said := ["he staggers", "stand down", "my watch is over"]
+	assert_eq(Garrison.signed("hollow_captain", said, none), said)
+	assert_eq(Garrison.signed("hollow_captain", said, all), [said[0], Garrison.doc()["signs"], said[1], said[2]])
+	assert_eq(said.size(), 3, "his own words are left as they were")
+
+
+func test_the_keep_has_a_window_and_the_hall_a_light_for_each() -> void:
+	assert_eq(GarrisonLayer.windows().size(), Garrison.soldiers().size())
+	assert_eq(Garrison.doc()["lights"].size(), Garrison.soldiers().size())
+
+
 func test_the_register_comes_with_the_order_book() -> void:
 	assert_false(Garrison.owes_register(_progression(), {}))
 	assert_true(Garrison.owes_register(_progression(["hale_order_book"]), {}))
