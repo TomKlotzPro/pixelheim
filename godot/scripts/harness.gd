@@ -83,7 +83,7 @@ func keys(flags: HarnessFlags) -> void:
 		"e": KEY_E, "esc": KEY_ESCAPE, "space": KEY_SPACE, "enter": KEY_ENTER, "s": KEY_S, "w": KEY_W,
 		"i": KEY_I, "q": KEY_Q, "k": KEY_K, "c": KEY_C, "m": KEY_M, "b": KEY_B, "shift": KEY_SHIFT,
 		"r": KEY_R, "g": KEY_G, "a": KEY_A, "d": KEY_D, "z": KEY_Z, "x": KEY_X, "f": KEY_F, "tab": KEY_TAB,
-		"n": KEY_N, "pgup": KEY_PAGEUP, "pgdn": KEY_PAGEDOWN, "1": KEY_1, "j": KEY_J, "h": KEY_H,
+		"n": KEY_N, "pgup": KEY_PAGEUP, "pgdn": KEY_PAGEDOWN, "1": KEY_1, "j": KEY_J, "h": KEY_H, "p": KEY_P, "t": KEY_T,
 		"up": KEY_UP, "down": KEY_DOWN, "left": KEY_LEFT, "right": KEY_RIGHT,
 	}
 	# A pad's buttons by name (PIX-388: Back opens the dock's menu, the D-pad steers it).

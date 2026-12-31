@@ -35,6 +35,8 @@ var seen_version := ""
 var drawn_version := ""
 ## How the pack lists what it holds (InventoryState.SORTS).
 var pack_sort := "kind"
+## The frame the last postcard was put in (Postcards.FRAMES).
+var postcard_frame := "plain"
 ## Accessibility (PIX-160): what's read in the big type, attack marks in
 ## hazard stripes, and the first-time hints (with the ones already given).
 var large_text := false
@@ -92,6 +94,7 @@ func load_file() -> void:
 	seen_version = str(config.get_value(SECTION, "seen_version", seen_version))
 	drawn_version = str(config.get_value(SECTION, "drawn_version", drawn_version))
 	pack_sort = str(config.get_value(SECTION, "pack_sort", pack_sort))
+	postcard_frame = str(config.get_value(SECTION, "postcard_frame", postcard_frame))
 	large_text = config.get_value(SECTION, "large_text", large_text)
 	clear_warnings = config.get_value(SECTION, "clear_warnings", clear_warnings)
 	glow = config.get_value(SECTION, "glow", glow)
@@ -134,6 +137,7 @@ func save_file() -> void:
 	config.set_value(SECTION, "seen_version", seen_version)
 	config.set_value(SECTION, "drawn_version", drawn_version)
 	config.set_value(SECTION, "pack_sort", pack_sort)
+	config.set_value(SECTION, "postcard_frame", postcard_frame)
 	config.set_value(SECTION, "large_text", large_text)
 	config.set_value(SECTION, "clear_warnings", clear_warnings)
 	config.set_value(SECTION, "glow", glow)

@@ -1,0 +1,6 @@
+# The postcards' harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt).
+--postcards | <folder> | where the postcards of this run are kept and sent, in place of the player's own folders; without it none is written anywhere
+--card-frame | <name> | the frame the last postcard was put in, so the next one's: plain, greetings, night, crown or sepia
+--card-line | <words> | with a card on the table (--keys p,e): its line written by hand | card_line | 713
+card-sent |  | with a card on the table: E on it, the picture made in --postcards' folder; the report's postcard= then reads the file | card_sent | 714
