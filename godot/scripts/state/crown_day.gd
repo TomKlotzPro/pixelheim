@@ -3,7 +3,8 @@ extends RefCounted
 ## areas: quest town story rooms +town_house*
 ## What the castle has waiting for the hero, told where they look for what to
 ## do, as market day is (MarketDay.notice), after the evening of the four gifts
-## (FourGifts), which needs no castle: the night to spend in it and the
+## (FourGifts), which needs no castle: the banquet signed for or the plate kept
+## from it (Banquet), the night to spend in it and the
 ## crown before its door (Crowning), who stands before the throne this morning
 ## (Court), the captain's report (Guard), the country about to be born
 ## (Country), the crown's word still owed to a place and the camp to send the
@@ -22,6 +23,13 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	var out := FourGifts.waiting(state)
 	if not Crowning.lives_in_castle(state.settlement):
 		return out
+	var feast := Banquet.coming(state)
+	if not feast.is_empty():
+		var open := Banquet.due(state)
+		var step := Text.t("The great hall is open, and they're waiting for you") if open else Text.t("%s: a banquet in the great hall") % Banquet.when(feast["day"], state)
+		out.append(_told("banquet", feast["menu"]["name"], step, feast["menu"]["words"], "throne").merged({"due": feast["day"] == Banquet.today(state)}, true))
+	elif not Banquet.plate(state).is_empty():
+		out.append(_told("plate", Text.t("A plate kept for you"), Text.t("Take it from the castle's kitchen table"), Text.t("They ate without you, and very well. Somebody put a plate under a cover."), "counter_long"))
 	var seen := state.progression.story_seen
 	if Crowning.CROWNED not in seen:
 		var slept := Crowning.NIGHT in seen
