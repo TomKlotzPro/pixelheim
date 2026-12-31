@@ -81,11 +81,20 @@
         {
           "id": "home_doves_mother",
           "sprite": "crowd_draper",
-          "hours": [7, 22.5],
+          "hours": [7, 19],
           "x": 18,
           "y": 5,
           "face": "left",
           "line": "Pip? Out with the post. His other boot's here, so he'll be back for supper."
+        },
+        {
+          "id": "home_doves_mother",
+          "sprite": "crowd_draper",
+          "hours": [19, 22.5],
+          "x": 18,
+          "y": 5,
+          "face": "left",
+          "line": "He's had his supper, and I've got the boots. Nobody's sailing tonight."
         }
       ],
       "size": [22, 11],
@@ -93,7 +102,7 @@
       "sheet": "indoors_lane",
       "tucked": [["helm", "window_stern"]],
       "reads": {
-        "helm": "The house has a wheel. It's set for the harbour, and has been for thirty years.",
+        "helm": "The house has a wheel. It's set for the harbour, and has been for forty years.",
         "pigeonholes": "The post's pigeonholes: letters to the left, pigeons to the right. The pigeons weren't told.",
         "bin_flour": "One small boot, in the flour. He'd never look anywhere near the baking.",
         "table_chart": "A chart of the lane, every puddle sounded. The pond is ringed in red. Here be goose."

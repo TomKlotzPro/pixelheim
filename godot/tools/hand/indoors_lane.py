@@ -4,17 +4,11 @@ A sailor's house rigged as a ship, a meadow's underside, a weaver's hive, a join
 python -B indoors_lane.py: draws them all again from nothing: indoors_lane.png, _lit.png and .json."""
 import rooms
 from furniture import *
-from furniture import T, S
 from masonry import grid_of, rubble as from_masonry
-from rooms import boards, end_of, flags, plate, rail, skirting
+from rooms import boards, flags, plate, skirting
 
 TWINE = {q: C('hide', int(q)) for q in '12345'}
 WHITE = {'5': C('pallor', 5), '4': C('pallor', 4), '3': C('pallor', 3), '2': C('pallor', 2), 'k': INK}
-
-
-def around(c, m, ramp, dark):
-    """The line a thing has round it where it lies on another of the same family."""
-    c.fill(grow(m) & ~m & c.a, ramp, dark)
 
 
 def rope(c, pts, thick=2, t=4):
@@ -379,7 +373,7 @@ def doves_deck(frame):
 
 
 def rug_compass():
-    """Sailcloth, five coats of paint, and the winds on it as he had them by heart. North is the stove."""
+    """Sailcloth, five coats of paint, and the winds on it as he had them by heart. The red point is the helm's."""
     w, h = 80, 64
     c = Cel(w + 2, h + 2)
     yy, xx = grid_of(c)
@@ -537,7 +531,7 @@ def loom_great(frame):
     u, v = xx - x0, base - yy
     fell = np.select([u < 7, u < 13, u < 22, u < 30, u < 39, u < 46, u < 53], [25, 29, 33, 31, 35, 28, 24], 21)   # how high it is woven, in steps, colour by colour
     cloth = warp & (v < fell)
-    knee = 17 + np.abs((u - 26) * -.62 + 11) * 0 + np.maximum(0, 17 - np.abs(u - 28) * .74)
+    knee = 17 + np.maximum(0, 17 - np.abs(u - 28) * .74)
     c.fill(cloth, 'glacier', 3)                                               # what there is of the sky
     c.fill(cloth & (v < knee), 'slate', 3); c.fill(cloth & (v < knee) & (u > 28 + (v - 17) * .4), 'slate', 2); c.fill(cloth & (v < knee - 9), 'slate', 2)
     c.fill(cloth & (v > 28) & (v < knee) & (np.abs(u - 28) < 5 + (v % 3)), 'pallor', 4)
@@ -1020,7 +1014,7 @@ def window_round():
     glass = r < 6.7
     for m, day, night in ((glass, ('ice', 4), ('blue', 0)), (glass & (yy > 12), ('ice', 3), ('blue', 0)), (glass & (yy > 15 + np.round(np.sin(xx / 3.))), ('leaf', 4), ('blue', 1)), (glass & (yy > 18), ('leaf', 3), ('ink', 2))):
         c.fill(m, *day); c.glow = np.where(m, C(*night), c.glow)
-    bars = glass & ((xx == 12) | (yy == 14)); c.fill(bars, 'timber', 1); c.glow = np.where(bars, -1, c.glow)
+    bars = glass & ((xx == 10) | (xx == 15) | (yy == 14)); c.fill(bars, 'timber', 1); c.glow = np.where(bars, -1, c.glow)
     c.map(8, 9, ['..w', '.w.', 'w..'], rooms.GLASS_IN); c.glow[10, 16] = C('ivory', 4)
     cel, facts = hang(c, 1)
     return cel, dict(facts, panes=[8, 10, 12, 12])
@@ -1136,7 +1130,7 @@ def log_wall(c):
         for _ in range(8):                                                    # moss, where the draught used to be
             a = int(g.integers(8, c.w - 16)); c.rect(a, y + 7, a + int(g.integers(4, 13)), y + 7, C('moss', 2)); c.rect(a + 2, y + 6, a + 4, y + 6, C('moss', 3))
         for x in (0, c.w - 9):                                                # the ends of the side walls' logs, halved into these
-            c.map(x, y - (y == 5) * 0, ['.555555..', '55444443.', '54433443.', '54344343.', '54344343.', '54433443.', '.4333332.', '..00000..'], {q: C('pale' if q in '54' else 'oak', {'5': 4, '4': 3, '3': 3, '2': 1, '0': 0}[q]) for q in '54320'})
+            c.map(x, y, ['.555555..', '55444443.', '54433443.', '54344343.', '54344343.', '54433443.', '.4333332.', '..00000..'], {q: C('pale' if q in '54' else 'oak', {'5': 4, '4': 3, '3': 3, '2': 1, '0': 0}[q]) for q in '54320'})
     c.shade(grid_of(c)[0] == 5, -1)
     skirting(c, 'oak', 2); plate(c, 19, 'oak', 3)
 
