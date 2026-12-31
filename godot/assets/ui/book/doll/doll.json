@@ -1,5 +1,5 @@
 {
- "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone of the heads, the bare hands and the blink turns to in another skin or hair.",
+ "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone of the heads, the bare hands and the blink turns to in another skin or hair. `stand`: the `order` and the `at` of the same clothes on an armour stand, nobody in them (tools/doll_stand.py).",
  "order": [
   {
    "layer": "body/{body}_wind"
@@ -1389,6 +1389,507 @@
     "ae8862": "bea286",
     "523b38": "564343"
    }
+  }
+ },
+ "stand": {
+  "order": [
+   {
+    "layer": "stand/body/{body}_behind"
+   },
+   {
+    "layer": "stand/post"
+   },
+   {
+    "layer": "stand/weapon/{weapon}_rest"
+   },
+   {
+    "layer": "stand/weapon/{weapon}_metal",
+    "tint": "weapon",
+    "lighten": 0.18
+   },
+   {
+    "layer": "stand/{feet}",
+    "tint": "feet",
+    "lighten": 0.22
+   },
+   {
+    "layer": "stand/body/{body}"
+   },
+   {
+    "layer": "stand/{hands}",
+    "tint": "hands",
+    "lighten": 0.22
+   },
+   {
+    "layer": "stand/head/{head}"
+   },
+   {
+    "layer": "shield/{shield}_held",
+    "tint": "offhand",
+    "lighten": 0.2
+   },
+   {
+    "layer": "shield/{shield}",
+    "tint": "offhand",
+    "lighten": 0.2
+   },
+   {
+    "layer": "shield/{shield}_mark"
+   }
+  ],
+  "at": {
+   "stand/post": [
+    85,
+    13
+   ],
+   "stand/boot": [
+    87,
+    121
+   ],
+   "stand/glove": [
+    97,
+    79
+   ],
+   "stand/head/Archer-Leather": [
+    68,
+    6
+   ],
+   "stand/head/Guard-Iron": [
+    80,
+    6
+   ],
+   "stand/head/Warrior-Wyrm": [
+    82,
+    7
+   ],
+   "stand/head/Archer-Greymaw": [
+    92,
+    6
+   ],
+   "stand/head/Archer-Oilskin": [
+    81,
+    5
+   ],
+   "stand/head/Warrior-Blackiron": [
+    82,
+    7
+   ],
+   "stand/head/Guard-Warden": [
+    80,
+    6
+   ],
+   "stand/head/Mage-Frost": [
+    76,
+    6
+   ],
+   "stand/head/Mage-Star": [
+    75,
+    5
+   ],
+   "stand/head/Guard-Dawn": [
+    78,
+    2
+   ],
+   "stand/head/Warrior-Dragon": [
+    70,
+    2
+   ],
+   "stand/head/Guard-Crown": [
+    67,
+    5
+   ],
+   "stand/head/Archer-Brakeman": [
+    95,
+    9
+   ],
+   "stand/head/Archer-Purple": [
+    83,
+    7
+   ],
+   "stand/head/Archer-Airy": [
+    62,
+    5
+   ],
+   "stand/head/Wild-Stag": [
+    79,
+    6
+   ],
+   "stand/head/Wild-Ember": [
+    82,
+    2
+   ],
+   "stand/head/Wild-Bird": [
+    73,
+    7
+   ],
+   "stand/head/Wild-Fen": [
+    68,
+    1
+   ],
+   "stand/head/Own-Crown": [
+    96,
+    4
+   ],
+   "stand/body/Archer-Leather": [
+    82,
+    46
+   ],
+   "stand/body/Archer-Traveler_behind": [
+    74,
+    48
+   ],
+   "stand/body/Archer-Traveler": [
+    82,
+    46
+   ],
+   "stand/body/Archer-Shadow_behind": [
+    74,
+    48
+   ],
+   "stand/body/Archer-Shadow": [
+    80,
+    46
+   ],
+   "stand/body/Archer-Oilskin": [
+    81,
+    46
+   ],
+   "stand/body/Archer-Ranger_behind": [
+    74,
+    48
+   ],
+   "stand/body/Archer-Ranger": [
+    80,
+    46
+   ],
+   "stand/body/Mage-Midnight": [
+    75,
+    46
+   ],
+   "stand/body/Mage-Star": [
+    75,
+    46
+   ],
+   "stand/body/Mage-Frost": [
+    75,
+    46
+   ],
+   "stand/body/Mage-Silk": [
+    75,
+    46
+   ],
+   "stand/body/Mage-Cyan_behind": [
+    74,
+    48
+   ],
+   "stand/body/Mage-Cyan": [
+    82,
+    46
+   ],
+   "stand/body/Soldier-Iron": [
+    82,
+    46
+   ],
+   "stand/body/Soldier-Blue_behind": [
+    74,
+    48
+   ],
+   "stand/body/Soldier-Blue": [
+    82,
+    46
+   ],
+   "stand/body/Warrior-Scaled_behind": [
+    74,
+    48
+   ],
+   "stand/body/Warrior-Scaled": [
+    81,
+    46
+   ],
+   "stand/body/Warrior-Gilded_behind": [
+    74,
+    48
+   ],
+   "stand/body/Warrior-Gilded": [
+    81,
+    46
+   ],
+   "stand/body/Guard-Dawn_behind": [
+    74,
+    48
+   ],
+   "stand/body/Guard-Dawn": [
+    81,
+    46
+   ],
+   "stand/body/Guard-Crown_behind": [
+    74,
+    48
+   ],
+   "stand/body/Guard-Crown": [
+    81,
+    46
+   ],
+   "stand/body/Warrior-Blackiron_behind": [
+    74,
+    48
+   ],
+   "stand/body/Warrior-Blackiron": [
+    81,
+    46
+   ],
+   "stand/body/Guard-Runic_behind": [
+    74,
+    48
+   ],
+   "stand/body/Guard-Runic": [
+    81,
+    42
+   ],
+   "stand/body/Guard-Warden_behind": [
+    74,
+    48
+   ],
+   "stand/body/Guard-Warden": [
+    81,
+    42
+   ],
+   "stand/body/Wild-Stag_behind": [
+    74,
+    48
+   ],
+   "stand/body/Wild-Stag": [
+    82,
+    42
+   ],
+   "stand/body/Wild-Ember": [
+    74,
+    41
+   ],
+   "stand/body/Wild-Bird": [
+    70,
+    43
+   ],
+   "stand/body/Wild-Fen": [
+    73,
+    23
+   ],
+   "stand/body/Own-Mantle_behind": [
+    69,
+    48
+   ],
+   "stand/body/Own-Mantle": [
+    71,
+    45
+   ],
+   "stand/body/Own-Gown_behind": [
+    69,
+    48
+   ],
+   "stand/body/Own-Gown": [
+    71,
+    45
+   ],
+   "stand/body/Guard-Knight_behind": [
+    74,
+    48
+   ],
+   "stand/body/Guard-Knight": [
+    81,
+    42
+   ],
+   "stand/weapon/sword_metal": [
+    52,
+    101
+   ],
+   "stand/weapon/sword_rest": [
+    44,
+    73
+   ],
+   "stand/weapon/axe_metal": [
+    33,
+    72
+   ],
+   "stand/weapon/axe_rest": [
+    32,
+    71
+   ],
+   "stand/weapon/hammer_metal": [
+    39,
+    72
+   ],
+   "stand/weapon/hammer_rest": [
+    38,
+    71
+   ],
+   "stand/weapon/dagger_metal": [
+    53,
+    101
+   ],
+   "stand/weapon/dagger_rest": [
+    47,
+    77
+   ],
+   "stand/weapon/bow_metal": [
+    52,
+    43
+   ],
+   "stand/weapon/bow_rest": [
+    47,
+    42
+   ],
+   "stand/weapon/staff_metal": [
+    52,
+    9
+   ],
+   "stand/weapon/staff_rest": [
+    45,
+    8
+   ],
+   "stand/weapon/wand_metal": [
+    32,
+    64
+   ],
+   "stand/weapon/wand_rest": [
+    31,
+    63
+   ],
+   "stand/weapon/greatsword_metal": [
+    52,
+    72
+   ],
+   "stand/weapon/greatsword_rest": [
+    39,
+    35
+   ],
+   "stand/weapon/spear_metal": [
+    52,
+    9
+   ],
+   "stand/weapon/spear_rest": [
+    47,
+    8
+   ],
+   "stand/weapon/mace_metal": [
+    39,
+    73
+   ],
+   "stand/weapon/mace_rest": [
+    38,
+    72
+   ],
+   "stand/weapon/rapier_metal": [
+    56,
+    104
+   ],
+   "stand/weapon/rapier_rest": [
+    44,
+    72
+   ],
+   "stand/weapon/scythe_metal": [
+    60,
+    9
+   ],
+   "stand/weapon/scythe_rest": [
+    47,
+    8
+   ],
+   "stand/weapon/crossbow_metal": [
+    33,
+    90
+   ],
+   "stand/weapon/crossbow_rest": [
+    32,
+    74
+   ],
+   "shield/buckler": [
+    145,
+    119
+   ],
+   "shield/buckler_mark": [
+    144,
+    118
+   ],
+   "shield/kite": [
+    142,
+    96
+   ],
+   "shield/kite_mark": [
+    141,
+    95
+   ],
+   "shield/tower": [
+    141,
+    83
+   ],
+   "shield/tower_mark": [
+    140,
+    82
+   ],
+   "shield/round": [
+    141,
+    113
+   ],
+   "shield/round_mark": [
+    140,
+    112
+   ],
+   "shield/heater": [
+    143,
+    99
+   ],
+   "shield/heater_mark": [
+    142,
+    98
+   ],
+   "shield/tome": [
+    137,
+    116
+   ],
+   "shield/tome_mark": [
+    136,
+    107
+   ],
+   "shield/door": [
+    141,
+    87
+   ],
+   "shield/door_mark": [
+    140,
+    86
+   ],
+   "shield/mantle": [
+    116,
+    63
+   ],
+   "shield/mantle_mark": [
+    113,
+    52
+   ],
+   "shield/orb_held": [
+    150,
+    134
+   ],
+   "shield/orb_mark": [
+    145,
+    128
+   ],
+   "shield/lamp_held": [
+    149,
+    117
+   ],
+   "shield/lamp_mark": [
+    155,
+    135
+   ],
+   "shield/jar_held": [
+    146,
+    112
+   ],
+   "shield/jar_mark": [
+    151,
+    136
+   ]
   }
  }
 }
