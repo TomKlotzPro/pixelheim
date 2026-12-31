@@ -33,6 +33,8 @@ const CARVES := 0.55
 const CARVES_S := 0.26
 const BAR := Vector2(26, 3)
 const BAR_S := 2.2
+## How long the first run says its keys.
+const KEYS_S := 7.0
 
 var world: World
 var view: MapView
@@ -148,6 +150,23 @@ func set_off(in_world: World, company: String) -> void:
 	rig.camera.limit_bottom = 100000
 	going = true
 	_frame(1.0, 0.0)
+	if GameState.world.sledge_best == 0.0:
+		_say_keys()
+
+
+## What steers it, on a plate, while the first stretch goes by: the HUD that
+## gives hints is down.
+func _say_keys() -> void:
+	var over := CanvasLayer.new()
+	over.layer = 3
+	add_child(over)
+	var keys := UiStyle.plated_footer("{key:move_left}/{key:move_right}  steer      {key:move_down}  go faster      {key:move_up}  hold back", Vector2(1256, 34))
+	keys.resized.connect(func() -> void: keys.position = Vector2(roundf(640.0 - keys.size.x / 2.0), 640.0))
+	over.add_child(keys)
+	var goes := over.create_tween()
+	goes.tween_interval(KEYS_S)
+	goes.tween_property(keys, "modulate:a", 0.0, 0.5)
+	goes.tween_callback(over.queue_free)
 
 
 func _wake_beast() -> void:

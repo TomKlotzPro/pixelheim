@@ -32724,6 +32724,18 @@ msgstr ""
 msgid "Liane's sledge. It had brakes, once. Now it has two holes."
 msgstr ""
 
+#: scripts/features/sledge/sledge_slope.gd
+msgid "go faster"
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "hold back"
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "steer"
+msgstr ""
+
 #: scripts/features/sledge/sledge_way.gd
 msgid "%s! That's your best yet. My hat came off, and I was only watching."
 msgstr ""

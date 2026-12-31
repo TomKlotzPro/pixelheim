@@ -32724,6 +32724,18 @@ msgstr "Il soupire dans son sommeil, et vous glissez jusqu'au bout de la salle. 
 msgid "Liane's sledge. It had brakes, once. Now it has two holes."
 msgstr "La luge de Liane. Elle a eu des freins, autrefois. Maintenant, elle a deux trous."
 
+#: scripts/features/sledge/sledge_slope.gd
+msgid "go faster"
+msgstr "accélérer"
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "hold back"
+msgstr "freiner"
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "steer"
+msgstr "diriger"
+
 #: scripts/features/sledge/sledge_way.gd
 msgid "%s! That's your best yet. My hat came off, and I was only watching."
 msgstr "%s ! Votre record. J'en ai perdu mon bonnet, et je ne faisais que regarder."
