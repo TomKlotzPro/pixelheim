@@ -1,30 +1,35 @@
 class_name CouncilScreen
 extends LedgerScreen
 ## areas: town rooms +town_house*
-## The council table in the castle's hall, for whoever wears the crown, under
-## three ribbons: the guard to sign for (Guard), who each is and the post they
-## take; the great works to order (Royal); and the realm (Realm), its places,
-## the promises still owed to them and, once there is a country, its flag
-## (Country). It opens where something waits. Under each ribbon what the purse
-## can do now comes first and what is done last, and a ribbon tells it without
-## being turned to: a coin while something there can be paid for, a tick once
-## all of it is done.
+## The council table in the castle's hall, under four ribbons: the banquets its
+## owner can sign for (Banquet), and for whoever wears the crown the guard to sign
+## for (Guard), who each is and the post they take; the great works to order
+## (Royal); and the realm (Realm), its places, the promises still owed to them
+## and, once there is a country, its flag (Country). It opens where something
+## waits. Under each ribbon what the purse can do now comes first and what is
+## done last, and a ribbon tells it without being turned to: a coin while
+## something there can be paid for, a tick once all of it is done.
 
-const GUARD := 0
-const WORKS := 1
-const REALM := 2
-const RIBBONS := ["The guard", "The great works", "The realm"]
+const TABLE := 0
+const GUARD := 1
+const WORKS := 2
+const REALM := 3
+const RIBBONS := ["The table", "The guard", "The great works", "The realm"]
+## The strokes of the banquets' tally.
+const STROKES := 5
 
 ## What lies under the open ribbon, in the order it lay as it was turned to:
 ## what is signed for stays where it was signed.
 var _lie: Array = []
 ## Whose things the picture shows: what somebody new puts there comes up slowly.
 var _left_there: Array = []
+## The ribbons this hero has: the banquets' alone before the crown.
+var _ribbons := RIBBONS if GameState.has_seen(Crowning.CROWNED) else RIBBONS.slice(0, 1)
 
 
 func _open() -> void:
 	tab = _waits()
-	_left_there = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return hire["id"])
+	_left_there = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return "council_" + String(hire["id"]))
 	super()
 
 
@@ -38,22 +43,28 @@ func _words_at() -> String:
 
 
 func _view() -> String:
-	return "council"
+	return "banquet" if tab == TABLE else "council"
 
 
 ## On it, what each of the guard who serves has left there (tools/ledgers/
 ## council.py): the watchman's lantern first, its light falls under the rest.
+## Under the banquets' ribbon, the hall's table with the chosen one's dishes on it
+## (tools/ledgers/banquet.py).
 func _show_view() -> void:
 	super()
-	var serving := Guard.serving(GameState.progression.story_seen).map(func(hire: Dictionary) -> String: return hire["id"])
-	serving.reverse()
-	for id: String in serving:
-		var left := Book.drawn(art("ledger/council_" + id), Vector2(marks["view"][0], marks["view"][1]))
+	var there: Array = Guard.serving(GameState.progression.story_seen).map(func(hire: Dictionary) -> String: return "council_" + String(hire["id"]))
+	there.reverse()
+	if tab == TABLE:
+		var next := Banquet.coming(GameState)
+		var on := String(rows[selected]["id"]) if not resting else "" if next.is_empty() else String(next["menu"]["id"])
+		there = [] if on == "" else ["banquet_" + on]
+	for id: String in there:
+		var left := Book.drawn(art("ledger/" + id), Vector2(marks["view"][0], marks["view"][1]))
 		sheet("view").add_child(left)
 		if id not in _left_there and not GameState.settings.reduce_motion:
 			left.modulate.a = 0.0
 			left.create_tween().tween_property(left, "modulate:a", 1.0, 0.4)
-	_left_there = serving
+	_left_there = there
 
 
 func _verb() -> String:
@@ -62,12 +73,19 @@ func _verb() -> String:
 
 ## The ribbons' keys before the one that leaves.
 func _footer() -> String:
-	return super().replace("Esc  close", "{key:move_left}/{key:move_right}  tabs      Esc  close")
+	return super() if _ribbons.size() == 1 else super().replace("Esc  close", "{key:move_left}/{key:move_right}  tabs      Esc  close")
 
 
 func _info() -> String:
 	var state := GameState.settlement
 	match tab:
+		TABLE:
+			var next := Banquet.coming(GameState)
+			if not next.is_empty():
+				return Text.t("%s: %s. The cook would like to be left alone until then.") % [_when(next["day"]), next["menu"]["name"]]
+			if Banquet.rests(GameState) > 0:
+				return Text.t("The cook is asleep, with her shoes on. Nobody has the heart to wake her before her three days are up.")
+			return Text.t("%s, if you sign now: the whole village at one table, hungry since noon.") % _when(Banquet.evening(GameState))
 		GUARD:
 			if Guard.serving(GameState.progression.story_seen).is_empty():
 				return Text.t("Two suits of armour stand by the throne. There's nobody in them.")
@@ -84,13 +102,14 @@ func _info() -> String:
 func _refresh() -> void:
 	super()
 	var signs := {}
-	for at in RIBBONS.size():
+	for at in _ribbons.size():
 		var left := _left(at)
 		if left.is_empty():
 			signs[at] = "shared/can"
 		elif left.any(func(row: Dictionary) -> bool: return row["enabled"]):
 			signs[at] = "shared/coin_small"
-	show_ribbons(marks["options"]["tabs"], RIBBONS, _switch, signs)
+	if _ribbons.size() > 1:
+		show_ribbons(marks["options"]["tabs"], _ribbons, _switch, signs)
 	_count()
 
 
@@ -103,16 +122,20 @@ func _count() -> void:
 	var with := all - _left(tab).size()
 	if tab == REALM:
 		with = Realm.joined(GameState.settlement).size()
+	elif tab == TABLE:
+		all = STROKES
+		with = Banquet.held(GameState)
 	var m: Dictionary = marks["council"]
 	for one in all:
 		BookSheet.of("journal").stamp(on, "journal/tally_ink" if one < with else "journal/tally_pencil", [m["tally"][0] + one * int(m["step"]), m["tally"][1]], one)
-	word(on, m["count"], Text.t(["%d of %d serving", "%d of %d done", "%d of %d with the crown"][tab]) % [with, all], UiStyle.FADED)
+	var says := Text.t("%d given so far") % with if tab == TABLE else Text.t(["", "%d of %d serving", "%d of %d done", "%d of %d with the crown"][tab]) % [with, all]
+	word(on, m["count"], says, UiStyle.FADED)
 
 
 func _command(event: InputEvent) -> Callable:
 	for by: int in [-1, 1]:
 		if event.is_action_pressed("move_left" if by < 0 else "move_right"):
-			return _switch.bind(wrapi(tab + by, 0, RIBBONS.size()))
+			return _switch.bind(wrapi(tab + by, 0, _ribbons.size()))
 	return super(event)
 
 
@@ -133,13 +156,14 @@ func _switch(index: int) -> void:
 
 
 ## The ribbon the table opens on: where the purse can do something now, a
-## word given before a name to sign, or else where something is left to pay.
+## word given before a name to sign and a banquet last, or else where something
+## is left to pay.
 func _waits() -> int:
 	for now: bool in [true, false]:
-		for at: int in [REALM, GUARD, WORKS]:
-			if _left(at).any(func(row: Dictionary) -> bool: return row["enabled"] if now else row.has("cost")):
+		for at: int in [REALM, GUARD, WORKS, TABLE]:
+			if at < _ribbons.size() and _left(at).any(func(row: Dictionary) -> bool: return row["enabled"] if now else row.has("cost")):
 				return at
-	return GUARD
+	return TABLE
 
 
 ## What is still to do under the ribbon `at`: the flag can change for ever.
@@ -186,7 +210,30 @@ func _rows() -> Array[Dictionary]:
 
 ## All that lies under the ribbon `at`, each with its `id`.
 func _of(at: int) -> Array[Dictionary]:
-	return _guard() if at == GUARD else _works() if at == WORKS else _realm()
+	return _table() if at == TABLE else _guard() if at == GUARD else _works() if at == WORKS else _realm()
+
+
+## The banquets of the season, the one signed for with its evening.
+func _table() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var next := Banquet.coming(GameState)
+	for entry: Dictionary in Banquet.menus(GameState):
+		var id: String = entry["id"]
+		var signed: bool = not next.is_empty() and next["menu"]["id"] == id
+		var blocker := Banquet.blocker(entry, GameState)
+		out.append({
+			"id": id, "picture": picture_of("feast_" + id), "label": entry["name"], "note": _when(next["day"]).to_upper() if signed else "", "done": signed,
+			"cost": {"gold": entry["cost"]}, "enabled": blocker == "", "why": blocker,
+			"line": Text.t("The day after: %s") % Text.mid(entry["gives"]["words"]), "words": entry["words"],
+			"action": _paid.bind(Banquet.order.bind(id, GameState)),
+		})
+	return out
+
+
+## "Tonight at seven", for the evening of `day`.
+static func _when(day: int) -> String:
+	var off := day - Gathering.day_of(GameState.world.steps)
+	return Text.t("Tonight at seven") if off == 0 else Text.t("Tomorrow at seven") if off == 1 else Text.t("In %d days, at seven") % off
 
 
 func _guard() -> Array[Dictionary]:

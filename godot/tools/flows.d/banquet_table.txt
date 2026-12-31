@@ -1,0 +1,7 @@
+# The banquets signed for at the council table (features/banquet_table, Banquet): their flows, as in tools/flows.txt.
+# The season's three menus under the table's ribbon, in large type and long words: nothing over anything.
+banquet-page | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --season winter --seen standing:4,crowned,crown:king,guard:captain --purse 9500 --keys s,e,wait,a,wait,s,wait --wait 0.4 overflow --pseudo large | open=council_screen gold=9500 overflow=0 | rooms town
+# Signed for before five: that evening, paid, and only one at a time.
+banquet-signed | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4 --purse 900 --keys s,e,wait,e,e,wait,s,e,e,wait --wait 0.4 | open=council_screen gold=700 banquet=coming.supper.day.3 | rooms town
+# After five it is for the next free evening: the fourth is Seed Day.
+banquet-late | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 18:00 --season spring --seen standing:4 --purse 900 --keys s,e,wait,s,s,e,wait --wait 0.4 | open=council_screen gold=100 banquet=coming.spring.day.5 | rooms town
