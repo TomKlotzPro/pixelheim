@@ -132,7 +132,7 @@
         ["table_bram", 11, 5],
         ["stool", 10, 6, -4],
         ["stool", 13, 6, 4],
-        ["post_training", 2, 8],
+        ["post_training", 2, 8, 5],
         ["box_feet", 2, 4, 0, 8],
         ["crate_greens", 14, 8, -6],
         ["boots", 7, 8, -4]
@@ -260,38 +260,81 @@
     },
     {
       "id": "town_shingles",
-      "bare": true,
       "mapId": "town",
       "door": [16, 32],
       "name": "Old Tomas's house",
-      "shell": "alchemist",
+      "shell": "logs",
       "yard": {
+        "door": 6,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["chopping_block", 9.4, 12.2],
+          ["woodpile", 22.0, 3.8],
+          ["log_1", -1.6, 4.4],
+          ["crates_stack", 21.6, 7.2],
+          ["ladder", -1.0, 8.2],
+          ["bush_2", 21.4, 11.0],
+          ["flowerbed_blue", 2.6, 12.1],
+          ["planter", 14.8, 12.1]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["board_tools", 9, 0, 2],
+        ["window_hearts", 13, 0, 6],
+        ["shavings", 2, 8],
+        ["stove_belly", 2, 2, 8],
+        ["stairs_nowhere", 5, 2],
+        ["bench_joiner", 9, 3, 0, 6],
+        ["doors_leaning", 15, 2, 12],
+        ["cradle", 2, 5, 2],
+        ["chair_three", 13, 6],
+        ["bed_logs", 17, 4],
+        ["pole_lamps", 17, 8],
+        ["bed_shavings", 2, 8, 2],
+        ["desk_bills", 13, 9],
+        ["stool", 12, 9, -2]
       ],
-      "folk": [{"who": "settler_tomas", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {"who": "settler_tomas", "hours": [19, 22.5], "x": 14, "y": 6, "face": "left", "lines": ["In my day a chair had four legs. That one's modern."]},
+        {"who": "settler_tomas", "hours": [22.5, 6], "bed": [17, 4], "line": "Old Tomas is asleep. In his day they slept louder, he says."},
+        {
+          "id": "home_shingles_joiner",
+          "sprite": "home_joiner",
+          "hours": [6, 19],
+          "x": 13,
+          "y": 4,
+          "face": "left",
+          "line": "Grandad's teaching me the trade. So far the trade is sweeping. I've sent myself the bill."
+        },
+        {
+          "id": "home_shingles_joiner",
+          "sprite": "home_joiner",
+          "hours": [19, 22.5],
+          "x": 11,
+          "y": 9,
+          "face": "right",
+          "pose": "sit",
+          "seat": [198, 160],
+          "line": "Third reminder. I don't like doing it, but I know where I live."
+        },
+        {
+          "id": "home_shingles_joiner",
+          "sprite": "home_joiner",
+          "hours": [22.5, 6],
+          "bed": [2, 8],
+          "line": "He has a house of his own now. The shavings are softer."
+        }
+      ],
+      "size": [20, 12],
+      "way": 6,
+      "sheet": "indoors_lane",
+      "reads": {
+        "stairs_nowhere": "A fine staircase. It goes up, stops, and thinks. The upstairs is planned for spring.",
+        "chair_three": "Three legs and an opinion. So far it has thrown everybody but Tomas.",
+        "cradle": "A cradle, and nobody has ordered it. The grandson says it's to practise corners.",
+        "desk_bills": "A bill for sweeping, from himself to himself. Under it, a reminder. Under that, a firm one."
+      }
     }
   ]
 }
