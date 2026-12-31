@@ -99,7 +99,7 @@ func test_the_hero_hits_whom_it_points_out_harder_for_a_while() -> void:
 	for age: int in [1, 2]:
 		var pet := _owl(age)
 		var foe := _foe()
-		pet._land(foe.get_instance_id())
+		pet.land(foe.get_instance_id())
 		var had := int(foe.fighter["hp"])
 		foe.wounds.seared(100, null, false)
 		assert_eq(had - int(foe.fighter["hp"]), 115 if age == 2 else 100, "at %d" % age)

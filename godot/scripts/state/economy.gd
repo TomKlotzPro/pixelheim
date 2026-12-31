@@ -306,7 +306,7 @@ const KIND_ORDER := ["shop", "forage", "chest", "fishing", "quest", "drop", "loo
 static var _maps := {}
 
 
-static func _map(map_id: String) -> MapData:
+static func map_of(map_id: String) -> MapData:
 	if not _maps.has(map_id):
 		_maps[map_id] = MapData.load_by_id(map_id)
 	return _maps[map_id]
@@ -350,11 +350,11 @@ static func grows_at(item_id: String) -> Dictionary:
 	for region_id: String in homes:
 		for map_id: String in maps:
 			# No map but its own holds a region: look no further than a cell of it.
-			if region_id not in _map(map_id).regions.values():
+			if region_id not in map_of(map_id).regions.values():
 				continue
 			# A map's decks worked out once, whatever is asked for (14 ms each).
 			if not _decks.has(map_id):
-				_decks[map_id] = Gathering.decks(_map(map_id))
+				_decks[map_id] = Gathering.decks(map_of(map_id))
 			var cells: Array = _decks[map_id].get(region_id, [])
 			if cells.is_empty():
 				continue
@@ -385,7 +385,7 @@ static func grown_name(item_id: String) -> String:
 ## The name of the region `home` lies in ({mapId, region}), as the map writes
 ## it today; "" for {}.
 static func region_name(home: Dictionary) -> String:
-	return "" if home.is_empty() else Atlas.region_title(home["region"], _map(home["mapId"]))
+	return "" if home.is_empty() else Atlas.region_title(home["region"], map_of(home["mapId"]))
 
 
 static func _lead(kind: String, text: String, stage: float) -> Dictionary:
@@ -404,7 +404,7 @@ static func _quest_stage(quest: Dictionary) -> float:
 			var named := Hunts.named(objective["named"])
 			if named.has("mapId"):
 				var lair: Dictionary = named.get("lair", {"x": 0, "y": 0})
-				stage = maxf(stage, place_stage(named["mapId"], _map(named["mapId"]).region_at(Vector2i(lair["x"], lair["y"]))))
+				stage = maxf(stage, place_stage(named["mapId"], map_of(named["mapId"]).region_at(Vector2i(lair["x"], lair["y"]))))
 		"deliver":
 			var leads := material_sources(objective["itemId"], 4, 99, false)
 			if not leads.is_empty():
@@ -442,7 +442,7 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 		if chest.get("loot", {}).get("itemId", "") == item_id:
 			# A planned floor's find is in its dungeon's region (the Kings'
 			# Vault's, PIX-257): its cell is the plan's.
-			var region_id: String = _map(chest["mapId"]).region_at(Vector2i(chest["x"], chest["y"]))
+			var region_id: String = map_of(chest["mapId"]).region_at(Vector2i(chest["x"], chest["y"]))
 			if Depths.is_planned(chest["mapId"]):
 				region_id = String(Depths.dungeon(Depths.floor_of(chest["mapId"])["dungeon"])["region"])
 			var where := Lamps.said(region_id)
@@ -496,7 +496,7 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 static func _region_loots(region_id: String, item_id: String) -> bool:
 	var found: Array = Bestiary.region(region_id).get("monsters", []).map(func(entry: Dictionary) -> Array: return [entry["monsterId"], 0])
 	for spawn: Dictionary in Bestiary.all_spawns():
-		if _map(spawn["mapId"]).region_at(Vector2i(spawn["x"], spawn["y"])) == region_id:
+		if map_of(spawn["mapId"]).region_at(Vector2i(spawn["x"], spawn["y"])) == region_id:
 			found.append([Bestiary.species_of(spawn, region_id), Depths.lift(spawn["mapId"])])
 	for pair: Array in found:
 		var fighter := {"id": pair[0], "level": int(Bestiary.monster(pair[0]).get("level", 1)) + int(pair[1])}
@@ -509,7 +509,7 @@ static func _region_loots(region_id: String, item_id: String) -> bool:
 static func _monster_stage(monster_id: String) -> float:
 	var nearest := 99.0
 	for spawn: Dictionary in Bestiary.all_spawns():
-		var region_id: String = _map(spawn["mapId"]).region_at(Vector2i(spawn["x"], spawn["y"]))
+		var region_id: String = map_of(spawn["mapId"]).region_at(Vector2i(spawn["x"], spawn["y"]))
 		if Bestiary.species_of(spawn, region_id) == monster_id:
 			nearest = minf(nearest, place_stage(spawn["mapId"], region_id))
 	return nearest

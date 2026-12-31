@@ -45,7 +45,7 @@ static func stands(view: MapView, id: String) -> Vector2:
 		Keepsakes.LADLE:
 			return Vector2(Keepsakes.pot(Town.done_projects(GameState.settlement)) * TILE) + Vector2(TILE / 2.0, TILE)
 		Keepsakes.INGOT:
-			var forge := Remembers._forge(view)
+			var forge := Remembers.forge_of(view)
 			return HouseArt.point("smith", forge.position, HEARTH) if forge != null else Vector2(BASKET * TILE) + Vector2(TILE / 2.0, TILE)
 		Keepsakes.SHIELD:
 			var cells: Array = view.rampart["gates"][0]["cells"]
@@ -188,7 +188,7 @@ static func _pot(view: MapView) -> Node2D:
 ## Over her own hearth, and five marks on her door; while the forge is a ruin,
 ## in a basket beside her stall.
 static func _fire(view: MapView) -> Node2D:
-	var forge := Remembers._forge(view)
+	var forge := Remembers.forge_of(view)
 	var at := Vector2.ZERO
 	var root: Node2D
 	if forge == null:

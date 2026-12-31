@@ -226,7 +226,7 @@ func test_he_lies_over_the_forge_and_all_of_him_on_it() -> void:
 	view.build(root)
 	Remembers.show_dragon(view, true)
 	var dragon := Remembers.dragon_of(view)
-	var forge := Remembers._forge(view)
+	var forge := Remembers.forge_of(view)
 	assert_not_null(forge, "Hilda has her forge")
 	assert_eq(dragon.get_parent(), forge, "drawn with it, wherever the hero stands")
 	assert_gt(dragon.get_index(), 0, "and over its picture")

@@ -201,7 +201,7 @@ func _throw(foe: Enemy) -> void:
 		return
 	for one in foes_within(half + SWEEPS, global_position):
 		if one != foe and _side_of(one) == facing:
-			_after(LANDS, _land.bind(one.get_instance_id(), SWEPT))
+			_after(LANDS, land.bind(one.get_instance_id(), SWEPT))
 
 
 ## Its growl: up, its jaws open.

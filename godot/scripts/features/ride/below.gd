@@ -167,7 +167,7 @@ func _flame(nth: int, burnt: Dictionary) -> void:
 		for foe in ride.pet.foes_within(BURNS, at):
 			if not burnt.has(foe.get_instance_id()):
 				burnt[foe.get_instance_id()] = true
-				ride.pet._land(foe.get_instance_id()))
+				ride.pet.land(foe.get_instance_id()))
 
 
 ## Burnt stalks and cinders where grass grew, till the place is drawn again.

@@ -171,7 +171,7 @@ static func way(state: GameStateScript) -> Vector2:
 
 ## Where tonight's find lies, as the map writes it.
 static func place(spot: Dictionary) -> String:
-	var map := Economy._map(spot["map"])
+	var map := Economy.map_of(spot["map"])
 	var region := map.region_at(spot["cell"])
 	return Atlas.region_title(region, map) if region != "" else Catalog.place_name(spot["map"])
 

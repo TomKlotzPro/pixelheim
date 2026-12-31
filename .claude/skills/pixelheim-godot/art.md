@@ -150,7 +150,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 4. Its plate for the bestiary (`tools/beasts/`), then `hud_art.py`, where `FACES` says where its face is. A trick's callout is in `PARTS` of `codex_art.py`.
 
 - The rules' times win over the painter's (`FigureArt.SECONDS`). `windup` is held on its last frame while the blow is told, and `attack` plays as it lands: draw its reach out on the first frame. A named one's four show the sweep, the landing, its weight held there (`FALLS`), and it rises.
-- The hero stands before a great foe, never in it: its `foot` is drawn left of its cell's middle, a giant's a step, a beast's by half its body, so that its head and paws land on them. Its shadow and glow turn with it (`EnemyDrawing.turned`). What lies where it sleeps moves too (`GlassHall.CANDLE`).
+- The hero stands before a great foe, never in it: its `foot` is drawn left of its cell's middle, a giant's a step, a beast's by half its body, so that its head and paws land on them. Its shadow and glow turn with it (`EnemyDrawing.turned`). What lies where it sleeps moves too (`SledgeHall.LANTERN_AT`).
 - Its `body` is the box a blade hits, and sizes its shadow and a boss's glow. It is mostly typed beside its painter: correct it when the figure changes size (`test_boss_scale`).
 - What shines on it is its `_lit` sheet. The lamp a named foe holds is `lamp` in the json, a place a frame, and lights what stands by it.
 - In the world, walk frames follow the ground covered (`Gait`), the sprite's own clock paused. Any other animation goes through `Enemy.play` or the hero's `_play`, which stop the gait first.

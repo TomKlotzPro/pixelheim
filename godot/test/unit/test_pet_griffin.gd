@@ -87,4 +87,4 @@ func test_grown_it_finds_any_lit_waystation_from_the_air() -> void:
 ## Its blow on `foe`, from the side of them it strikes from.
 func _strikes(pet: Pet, foe: Enemy) -> void:
 	pet.global_position = foe.global_position - Vector2(pet.reach_of(foe), 0)
-	pet._land(foe.get_instance_id())
+	pet.land(foe.get_instance_id())

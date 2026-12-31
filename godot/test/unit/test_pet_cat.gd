@@ -11,7 +11,7 @@ func test_its_claws_leave_a_foe_bleeding_and_its_first_blow_counts_double() -> v
 		var foe := _foe()
 		for blow in 2:
 			var had := int(foe.fighter["hp"])
-			pet._land(foe.get_instance_id())
+			pet.land(foe.get_instance_id())
 			took.append(had - int(foe.fighter["hp"]))
 		assert_eq(foe.ailments.kinds(), ["bleed"] as Array[String])
 		assert_gt(int(foe.ailments.effects[0]["power"]), 0)
