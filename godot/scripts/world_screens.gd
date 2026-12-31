@@ -56,6 +56,10 @@ func open_screen(screen: String) -> void:
 			var chart := preload("res://scripts/map_screen.gd").new()
 			chart.world = world
 			world.add_child(chart)
+		"photo":
+			var finder := PhotoScreen.new()
+			finder.world = world
+			world.add_child(finder)
 		"menu":
 			open_pause()
 		_:

@@ -118,6 +118,8 @@ func _command(event: InputEvent) -> Callable:
 			return quests.follow.bind(selected)
 		if tab == "letters" and leaves() > 1:
 			return turn.bind(1)
+		if tab == "post" and not Postcards.kept().is_empty():
+			return post.show_cards
 	return Callable()
 
 
@@ -234,6 +236,8 @@ func set_footer() -> void:
 		_:
 			if tab == "letters" and leaves() > 1:
 				line = "{key:interact}  turn      " + line
+			if tab == "post" and not Postcards.kept().is_empty():
+				line = "{key:interact}  your postcards      " + line
 			if count() > 1:
 				line = "{key:move_up}/{key:move_down}  choose      " + line
 	# The chosen one's words page when they run long.

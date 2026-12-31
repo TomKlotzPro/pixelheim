@@ -300,6 +300,20 @@ func cut() -> void:
 		camera.reset_smoothing()
 
 
+## A picture framed (PhotoScreen): `at` in the middle of the view, on a whole
+## pixel of the world, as near to it as keeps `size` of them round it on the
+## map. Where it stands.
+func frame(at: Vector2, size: Vector2, zoom: Vector2) -> Vector2:
+	camera.zoom = zoom
+	for side: String in ["limit_left", "limit_top", "limit_right", "limit_bottom"]:
+		camera.set(side, -10000000 if side in ["limit_left", "limit_top"] else 10000000)
+	camera.global_position = Vector2(
+		held(at.x, _held.position.x, _held.end.x, size.x / 2.0),
+		held(at.y, _held.position.y, _held.end.y, size.y / 2.0)).round()
+	camera.reset_smoothing()
+	return camera.global_position
+
+
 ## The camera the hero's again after something else framed the shot: it eases
 ## back to them from where it stands.
 func take_back() -> void:

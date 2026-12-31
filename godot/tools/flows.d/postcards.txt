@@ -1,0 +1,24 @@
+# The courier's postcards (features/postcards): their flows, as in tools/flows.txt. Their files go into flows/cards,
+# never the player's own Pictures.
+# P holds the world still under a viewfinder; R draws it back, H takes the hero out of it; Esc puts the world as it was.
+postcard-finder | --map town --at 75,20 --day 3 --hour 14:00 --keys p --wait 0.4 --postcards res://flows/cards/finder | open=photo_screen postcard=finder near with the hero | town screen
+postcard-finder-far | --map town_inn --day 3 --hour 21:00 --keys p,r,h,d,s --wait 0.4 overflow --lang fr large --postcards res://flows/cards/finder | open=photo_screen postcard=finder far alone overflow=0 | rooms screen lang
+postcard-finder-closed | --map town --at 75,20 --day 3 --hour 14:00 --keys p,r,h,esc --wait 0.4 --postcards res://flows/cards/finder | open=none postcard= | town screen
+# Not in a talk, in a story that plays, nor under another page.
+postcard-not-in-a-talk | --map town --talk-to elder --keys p --wait 0.4 --postcards res://flows/cards/finder | open=dialogue_box postcard= | town screen
+postcard-not-in-a-story | --map town --at 131,18 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --seen crowned,crown:king country --keys p --wait 0.4 --postcards res://flows/cards/finder | open=reveal_screen postcard= | town screen story
+postcard-not-under-a-page | --map town inventory --keys p --wait 0.4 --postcards res://flows/cards/finder | open=inventory_screen postcard= | town screen
+# E takes it: a card with a line of its own, and E again its picture, 1800 by 1200, a small one of it kept.
+postcard-plain | --map town --at 75,20 --day 3 --hour 14:00 --keys p,e,wait card-sent --postcards res://flows/cards/plain | open=postcard_screen postcard=plain of Pixelheim, .+; pixelheim-town-4(-\d+)?\.png 1800x1200, \d+ kept | town screen
+postcard-greetings | --map saltmere --day 3 --hour 18:30 --keys p,r,e,wait --card-frame greetings card-sent --postcards res://flows/cards/greetings | postcard=greetings of Saltmere, .+; pixelheim-saltmere-4(-\d+)?\.png 1800x1200, \d+ kept | field screen
+postcard-night | --map town --at 75,20 --day 3 --hour 23:00 --keys p,h,e,wait --card-frame night card-sent --postcards res://flows/cards/night | postcard=night of Pixelheim, .+; pixelheim-town-4(-\d+)?\.png 1800x1200, \d+ kept | town night screen
+postcard-sepia | --map seacave --day 3 --hour 12:00 --keys p,e,wait --card-frame sepia card-sent --postcards res://flows/cards/sepia | postcard=sepia of .+; pixelheim-seacave-4(-\d+)?\.png 1800x1200, \d+ kept | dungeon screen
+# The crown's red and gold is the crown's: before it, the card is plain.
+postcard-crown | --map town --at 75,20 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --keys p,e,wait --card-frame crown --postcards res://flows/cards/crown | postcard=crown of Pixelheim, .+ | town screen
+postcard-crown-too-soon | --map town --at 75,20 --day 3 --hour 14:00 --keys p,e,wait --card-frame crown --postcards res://flows/cards/crown | postcard=plain of Pixelheim, .+ | town screen
+# A frame turned, a line written by hand.
+postcard-written | --map town --at 75,20 --day 3 --hour 14:00 --keys p,e,wait,d --card-line My_boots_are_wet. overflow --lang fr large --postcards res://flows/cards/written | open=postcard_screen postcard=greetings of Pixelheim, My boots are wet\. overflow=0 | town screen lang
+# The fifth of the five places: the Post says thank you as the table is left, the once.
+postcard-thanks | --map frostgate --day 9 --hour 12:00 --seen card:saltmere,card:blackiron,card:mirefen,card:greyhold --keys p,e,wait,e,wait,wait,esc,wait --postcards res://flows/cards/thanks | open=postcard_screen postcard=plain of Thank you, Five places, five cards\. We are out of wall\. | field screen quest
+# The cards kept, on the cork board from the journal's Post, one of them looked at closer.
+postcard-board | --map town --post open --day 3 --hour 18:30 --keys p,e,wait,e,wait,wait,esc,wait,q,wait,d,d,e,wait,e --wait 0.4 overflow --lang fr large --postcards res://flows/cards/board | open=journal_screen top=postcards_screen overflow=0 | quest screen lang

@@ -23,6 +23,7 @@ const BINDABLE := {
 	"stats": ["Stats", KEY_C],
 	"skills": ["Skills", KEY_K],
 	"codex": ["Codex", KEY_B],
+	"photo": ["Postcard", KEY_P],
 }
 ## Keys that always work beside the primary one.
 const ALTERNATES := {
@@ -59,7 +60,7 @@ const PAD_NAMES := {
 	"interact": "A", "attack": "X", "inventory": "Y", "menu": "Start", "dodge": "RB",
 	"heal": "R3", "quick_2": "L3", "quick_3": "Back", "skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back",
 	"move_up": "↑", "move_down": "↓", "move_left": "←", "move_right": "→",
-	"map": "Back", "journal": "Back", "stats": "Back", "skills": "Back", "codex": "Back",
+	"map": "Back", "journal": "Back", "stats": "Back", "skills": "Back", "codex": "Back", "photo": "Back",
 	"skill_4": "Back", "skill_5": "Back", "skill_6": "Back",
 	"page_up": "R↑", "page_down": "R↓",
 }
@@ -141,12 +142,15 @@ const SAVES_ACTIONS := ["move_up", "move_down", "interact"]
 ## The captain's register opens in the field (GarrisonPosts), where every
 ## bindable key is in use.
 const FIELD_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "attack", "dodge", "heal", "quick_2", "quick_3", "interact", "inventory", "map",
-	"journal", "stats", "skills", "codex"]
+	"journal", "stats", "skills", "codex", "photo"]
+const PHOTO_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "photo"]
+const CARD_ACTIONS := ["move_left", "move_right", "interact"]
 const OWN := {
 	"sort": [KEY_R, PACK_ACTIONS], "forget": [KEY_F, SKILLS_ACTIONS],
 	"duplicate": [KEY_D, SAVES_ACTIONS], "restore": [KEY_R, SAVES_ACTIONS],
 	"copy": [KEY_C, SAVES_ACTIONS], "paste": [KEY_V, SAVES_ACTIONS],
 	"register": [KEY_R, FIELD_ACTIONS],
+	"stand_back": [KEY_R, PHOTO_ACTIONS], "step_out": [KEY_H, PHOTO_ACTIONS], "write": [KEY_T, CARD_ACTIONS],
 }
 
 
@@ -182,6 +186,8 @@ static func own_moves(before: Dictionary, after: Dictionary) -> PackedStringArra
 		"duplicate": Text.t("The Saves' duplicate moves to %s."), "restore": Text.t("The Saves' bring back moves to %s."),
 		"copy": Text.t("The Saves' copy moves to %s."), "paste": Text.t("The Saves' paste moves to %s."),
 		"register": Text.t("The captain's register moves to %s."),
+		"stand_back": Text.t("The postcard's near and far moves to %s."), "step_out": Text.t("The postcard's hero in or out moves to %s."),
+		"write": Text.t("The postcard's writing moves to %s."),
 	}
 	var out: PackedStringArray = []
 	for name: String in OWN:

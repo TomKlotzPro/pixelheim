@@ -1,0 +1,66 @@
+{
+  "lines": [
+    {"say": "The cheese is fine. So am I.", "at": ["town"]},
+    {"say": "The cat sat on the first card. This is the second.", "at": ["town"]},
+    {"say": "Hilda says hello. She says it with a hammer.", "at": ["town"]},
+    {"say": "Maren asks if you are eating. I said yes for you.", "at": ["town"]},
+    {"say": "The sea is large. So was the chowder.", "at": ["saltmere"]},
+    {"say": "It smells of fish. One stops noticing, I am told.", "at": ["saltmere"]},
+    {"say": "The wheel turns, the ears ring, the tea is black.", "at": ["blackiron", "shafts", "shafts_gallery", "shafts_blackseam"]},
+    {"say": "Went down with clean boots. Do not ask.", "at": ["blackiron", "shafts", "shafts_gallery", "shafts_blackseam"]},
+    {"say": "It is wetter than it looks, and it looks wet.", "at": ["mirefen"]},
+    {"say": "Lost a boot. The marsh sends its thanks.", "at": ["mirefen"]},
+    {"say": "The walls are thick. So is the soup.", "at": ["greyhold", "keep"]},
+    {"say": "They saluted. I was only asking the way.", "at": ["greyhold", "keep"]},
+    {"say": "The ink froze twice. Please read quickly.", "at": ["frostgate", "icecave", "icecave_lake", "icecave_glass"]},
+    {"say": "The view is worth it. My nose disagrees.", "at": ["frostgate"]},
+    {"say": "The road is long. That is rather the job.", "at": ["overworld", "deepwood"]},
+    {"say": "Trees on the left, trees on the right. Not lost.", "at": ["overworld", "deepwood"]},
+    {
+      "say": "Dark, damp, and something is breathing.",
+      "at": [
+        "seacave",
+        "seacave_galleries",
+        "seacave_grotto",
+        "cellars",
+        "cellars_crypt",
+        "cellars_hall",
+        "vault_1",
+        "vault_2",
+        "vault_3",
+        "vault_4",
+        "vault_5"
+      ]
+    },
+    {
+      "say": "I was told to touch nothing. I touched one thing.",
+      "at": [
+        "seacave",
+        "seacave_galleries",
+        "seacave_grotto",
+        "cellars",
+        "cellars_crypt",
+        "cellars_hall",
+        "vault_1",
+        "vault_2",
+        "vault_3",
+        "vault_4",
+        "vault_5"
+      ]
+    },
+    {"say": "Warm for the season. It is always the season.", "at": ["mountain_road", "morvax_forge"]},
+    {"say": "Up before the bread. I regret it.", "when": "morning"},
+    {"say": "The cockerel and I are no longer speaking.", "when": "morning"},
+    {"say": "It does this every evening, and nobody charges.", "when": "evening"},
+    {"say": "Should be asleep. The stars had other plans.", "when": "night"},
+    {"say": "If this is crooked, blame the lantern.", "when": "night"},
+    {"say": "Lunch was good. It is why I am late.", "when": "day"},
+    {"say": "All is well. My feet disagree."},
+    {"say": "Wish you were here. You could carry something."},
+    {"say": "Weather: some. Health: yes."},
+    {"say": "I will be home before this is. Keep it anyway."},
+    {"say": "Nothing to report, which took all day."},
+    {"say": "Eat something green for me."}
+  ],
+  "thanks": {"name": "Thank you", "from": "The Pixelheim Post", "say": "Five places, five cards. We are out of wall."}
+}

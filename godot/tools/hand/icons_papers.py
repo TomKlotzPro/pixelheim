@@ -396,6 +396,21 @@ MARKS = {
         .ccccccrRcccc.
         .......rR.....
         .......r.R....''', ivory='.n234', chestnut='..c', red='.Rr'),
+    'screens/photo': by_hand('''
+        .4444444444444
+        4bbbbbbbbbbbb3
+        4bcccbbbbrrrb3
+        4bbccccbbrgrb3
+        4bbbbbbbbrrrb3
+        4bbbbmbbbbbbb3
+        4bbbmmmbbbbbb3
+        4bbmmmmmbbmmb3
+        4mmmmmnnnmmmm3
+        4mmmnnnnnnnnm3
+        4nnnnnnnnnnnn3
+        44444444444443
+        4322244443322.
+        .333333333333.''', ivory='..234c', woad='...b', moss='..nm', red='...r', crown='...g'),
     'screens/menu': by_hand('''
         ....3322....
         ...3....2...
