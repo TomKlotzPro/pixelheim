@@ -1056,13 +1056,13 @@ def post_training():
     c.fill(body, 'canvas', np.where(f < -.6, 5, np.where(f < .3, 4, np.where(f < .7, 3, 2)))); c.fill(body & (yy == 31), 'canvas', 2)
     for y in (18, 27):
         c.fill(body & (yy == y), 'hide', 3); c.fill(body & (yy == y + 1), 'canvas', 2)
-    c.map(7, 21, ['.11.', '1331', '1331', '.11.'], {'1': C('hide', 2), '3': C('woad', 3)}); c.map(13, 22, ['1.1', '.1.', '1.1'], {'1': C('hide', 2)})   # a patch, a seam
+    c.map(7, 21, ['.11.', '1331', '1331', '.11.'], {'1': C('hide', 2), '3': C('woad', 3)}); c.map(12, 22, ['1.1.1', '1.1.1'], {'1': C('hide', 2)})   # a patch, a seam
     head = np.hypot(xx - 11.5, (yy - 7) * 1.04) < 5.2
     c.fill(head, 'canvas', np.where((xx - 11.5) + (yy - 7) < -3, 5, np.where((xx - 11.5) + (yy - 7) < 3, 4, 3)))
     c.rect(8, 6, 15, 6, C('canvas', 3)); c.map(6, 1, ['..uuuuuu..', '.uUUUUUuu.', 'uuuuuuuuuu'], {'u': C('hide', 2), 'U': C('hide', 3)})                              # a straw head under his second-best hat; no face, he asked it
     lay(c, lambda n: (n.rect(6, 12, 17, 14, C('madder', 2)), n.rect(6, 12, 17, 12, C('madder', 3)), [n.rect(x, 12, x, 14, C('ivory', 3)) for x in (8, 12, 16)], n.map(14, 14, ['rrw', 'www', 'rrr', 'www', 'rrr', 'w.w'], {'r': C('madder', 2), 'w': C('ivory', 3)})), line=('madder', 0))
     lay(c, lambda n: (n.rect(17, 19, 21, 20, C('timber', 3)), n.rect(17, 19, 21, 19, C('timber', 4)), n.line(21, 21, 21, 8, C('drift', 4))), line=('soil', 0))   # its one arm, with a lath for a sword
-    lay(c, lambda n: n.map(0 + 1, y1 - 5, ['4443.', '34432', '3443.', '.222.'], {q: C('woad', int(q)) for q in '234'}), line=('soil', 0))
+    lay(c, lambda n: n.map(1, y1 - 5, ['4443.', '34432', '3443.', '.222.'], {q: C('woad', int(q)) for q in '234'}), line=('soil', 0))
     return stand(c, 1, 1)
 
 
@@ -1263,12 +1263,26 @@ def doors_leaning():
 
 
 def chair_three():
-    """Three legs, and it leans on the fourth all the same."""
+    """Three legs, and it leans on the fourth all the same: that one is in the vice."""
     c, yy, xx, cx, y1 = piece(1, 1, 13, 1)
-    k = {q: C('tan', int(q)) for q in '12345'}
-    c.map(3, 2, ['44........44.', '45........453', '455555555553.', '.4444444443..', '.43......43..', '.43......43..', '.45555555553.', '.44444444432.', '.43......43..', '.43......43..', '.43......43..', '.4555555555..', '455544455553.', '4555544555532', '3444444444432', '2333333333322', '.42.......42.', '.42.......32.', '.42.......32.', '.42.......32.', '.4333333333..', '.42..........', '.42......2...', '.42......2...', '.42..........', '.31..........'], k)
-    c.map(12, 24, ['2', '1', '1', '1'], {'2': C('cocoa', 2), '1': C('cocoa', 1)})   # the back one
-    c.map(6, 14, ['3.3', '333', '.3.'], {'3': C('tan', 2)})                  # a heart, sat on
+    def col(n, x, a, b, t):                                                   # it all tips towards where the leg isn't
+        d = (x - 3) // 5
+        n.rect(x, a + d, x, b + d, C('pale', t))
+    def chair(n):
+        for x, y in ((7, 23), (12, 24)):                                      # the two at the back
+            n.rect(x, 19, x, y, C('pale', 2)); n.rect(x + 1, 19, x + 1, y, C('pale', 1))
+        n.rect(3, 19, 4, y1, C('pale', 4)); n.rect(4, 19, 4, y1, C('pale', 2))                            # and the one at the front
+        for x in range(4, 16):
+            if x in (4, 5, 14, 15):
+                col(n, x, 1, 11, 5 if x in (4, 14) else 3)
+            else:
+                for y, t in ((2, 5), (3, 4), (4, 4), (5, 4), (6, 2)):
+                    col(n, x, y, y, t)
+        for x in range(3, 17):
+            for y, t in ((12, 3), (13, 4), (14, 4), (15, 4), (16, 5), (17, 3), (18, 2)):
+                col(n, x, y, y, t - (x == 16 and y > 12))
+        n.map(8, 4, ['k.k', 'kkk', '.k.'], {'k': C('cocoa', 1)})
+    lay(c, chair, line=('cocoa', 0))
     return stand(c, 1, 1)
 
 
@@ -1321,10 +1335,10 @@ def stove_belly(frame):
 
 
 def bed_logs():
-    """Four posts with the bark on, and a headboard he began to carve the year they married. She said the left half was plenty."""
+    """Four posts with the bark on, and a heart he began to carve the year they married. She said the left half was plenty."""
     c, y1, x1 = bed_frame(12, 0, 'oak')
     c.rect(3, 4, 16, 14, C('oak', 4)); c.rect(3, 4, 16, 4, C('oak', 5)); c.rect(3, 14, 16, 14, C('oak', 1))
-    c.map(4, 6, ['..4..', '.444.', '4.4.4', '.444.', '4.4..', '.44..', '..4..'], {'4': C('oak', 1)}); c.line(11, 7, 14, 10, C('oak', 3))
+    c.map(5, 5, ['.44...33.', '4444.3..3', '44444...3', '44444...3', '.4444..3.', '..444.3..', '...443...', '....4....'], {'4': C('oak', 1), '3': C('oak', 3)})
     for x in (2, x1 - 1):
         c.rect(x, 1, x + 1, y1, C('cocoa', 2)); c.rect(x, 1, x, y1, C('cocoa', 4)); c.rect(x, 1, x + 1, 1, C('pale', 4))
         for y in range(6, y1, 7):
@@ -1407,7 +1421,7 @@ def pole_lamps():
     """A lamplighter's pole, with its hook and its wick. He was the boy. It is kept oiled, and nobody has asked him why."""
     c, yy, xx, cx, y1 = piece(1, 1, 28, 1)
     def pole(n):
-        n.line(15, 6, 7, y1 - 1, C('tan', 4)); n.line(16, 6, 8, y1 - 1, C('tan', 2))
+        n.line(15, 6, 7, y1 - 1, C('tan', 4)); n.line(16, 6, 8, y1 - 1, C('tan', 3))
         n.map(13, 1, ['.99..', '9..8.', '...8.', '..98.', '..98.', '..98.'], K); n.map(12, 5, ['+', '-'], {'+': C('amber', 4), '-': C('amber', 2)})
         for y in (17, 30):
             x = round(15 - (y - 6) * 8 / (y1 - 7.)); n.rect(x, y, x + 1, y + 1, C('gilt', 3)); n.dot(x + 1, y + 1, C('gilt', 1))
