@@ -3,73 +3,154 @@
   "homes": [
     {
       "id": "town_bakery",
-      "bare": true,
       "mapId": "town",
       "door": [88, 29],
       "name": "The bakery",
-      "shell": "alchemist",
+      "size": [20, 12],
+      "floor": "stone",
+      "sheet": "indoors_quarter",
+      "shell": "bakery",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_1", 0.2, 5.2],
+          ["woodpile", 3.4, 12.9],
+          ["sacks", 5.6, 12.7],
+          ["handcart", 13.6, 13.1],
+          ["bush_2", 20.5, 5.0],
+          ["barrel", 20.3, 8.3],
+          ["bush_3", 0.1, 10.2]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["rack_loaves", 2, 2],
+        ["notes_sisters", 7, 0],
+        ["oven_back", 9, 2, -3],
+        ["wall_lamp", 14, 0, 1],
+        ["bed_flour", 14, 2, 4],
+        ["window_bakery", 15, 0, 2],
+        ["table_two", 16, 2, 0, 4],
+        ["trough_dough", 2, 5],
+        ["sacks_flour", 2, 8],
+        ["table_flour", 9, 5],
+        ["sack_cat", 15, 5, -8],
+        ["peel_long", 11, 9],
+        ["door_mat", 8, 9]
       ],
-      "folk": [{"who": "perrine", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {"who": "perrine", "hours": [19, 2], "bed": [14, 2], "line": "Eleven pies, nine plates... (She turns over. The sum turns over with her.)"},
+        {
+          "who": "perrine",
+          "hours": [2, 6],
+          "x": 11,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "lines": ["Four hundred by five o'clock. (She kneads. She snores, in time.)"]
+        },
+        {
+          "id": "home_bakery_odette",
+          "sprite": "odette",
+          "hours": [4.5, 7],
+          "x": 5,
+          "y": 6,
+          "face": "left",
+          "line": "She's gone when I come in. Her bowl's still warm. It's nearly company."
+        },
+        {
+          "id": "home_bakery_day",
+          "sprite": "crowd_baker",
+          "hours": [7, 19],
+          "x": 11,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "line": "She bakes asleep and I bake awake. People can taste it. They prefer hers."
+        },
+        {
+          "id": "home_bakery_cat",
+          "sprite": "cat",
+          "hours": [0, 24],
+          "x": 15,
+          "y": 5,
+          "face": "left",
+          "line": "(It looks at the flour. It looks at you. It was the dog.)"
+        }
+      ],
+      "reads": {
+        "rack_loaves": "One loaf's out on loan. There's a slip in the gap, with the name. Nobody expects it back.",
+        "notes_sisters": "\"Come to supper.\" \"I came. You were asleep.\" It goes on like that, in two hands, for nine notes.",
+        "table_flour": "Flour from end to end, and one cat straight across it. It didn't hurry.",
+        "peel_long": "The peel's longer than the room. The room has a hole in it now."
+      }
     },
     {
       "id": "town_tall_red",
-      "bare": true,
       "mapId": "town",
       "door": [102, 29],
       "name": "The red house",
-      "shell": "alchemist",
+      "size": [20, 13],
+      "floor": "stone",
+      "sheet": "indoors_quarter",
+      "shell": "red",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_1", 0.2, 4.8],
+          ["washing_2", 20.6, 6.0],
+          ["flowerbed_blue", 5.6, 13.7],
+          ["planter_2", 11.6, 13.6],
+          ["bush_3", 20.5, 10.6],
+          ["tubs", 0.3, 9.4]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["stairs_red", 2, 2],
+        ["bells_five", 7, 0],
+        ["window_red", 9, 0],
+        ["wall_lamp", 12, 0],
+        ["stove_soup", 13, 2],
+        ["bed_straw", 4, 3],
+        ["ladder_tilly", 2, 5],
+        ["shoes_five", 6, 3],
+        ["basket_linen", 16, 2, 0, 3],
+        ["washing", 9, 6, -4],
+        ["chair_right", 10, 8, 5, 2],
+        ["table_soup", 11, 8],
+        ["chair_left", 15, 8, -5, 2],
+        ["bed_good", 2, 8],
+        ["nightstand", 3, 8],
+        ["door_mat", 8, 10]
       ],
-      "folk": [{"who": "tilly", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {"who": "tilly", "hours": [23.5, 12], "bed": [4, 3], "line": "(Asleep. There's a lot of cot left over. It's for when the legs come.)"},
+        {
+          "who": "tilly",
+          "hours": [12, 17],
+          "x": 4,
+          "y": 6,
+          "face": "down",
+          "lines": ["I dreamt I was late, so I ran. I'm four hours early. What do people DO with early?"]
+        },
+        {
+          "id": "home_red_widow",
+          "sprite": "widow_red",
+          "hours": [5.5, 22],
+          "x": 12,
+          "y": 3,
+          "face": "down",
+          "line": "You'll have some soup. That wasn't a question, and this isn't the small bowl."
+        },
+        {"id": "home_red_widow_abed", "sprite": "widow_red", "hours": [22, 5.5], "bed": [2, 8], "line": "(Asleep, with her sleeves up, in case.)"}
+      ],
+      "reads": {
+        "washing": "Everybody's, by its colour. The mayor's is behind the sheet. The sheet was his idea.",
+        "bells_five": "Five bells for three floors. The widow answers all of them. It's quicker than explaining.",
+        "stairs_red": "Letters for upstairs, one on each step, as far as her knees go. After that it's Tilly.",
+        "table_soup": "Five bowls, six spoons. Nobody's asked who the sixth is for. She's noticed, and they get seconds."
+      }
     },
     {
       "id": "town_tall_blue",
@@ -108,38 +189,75 @@
     },
     {
       "id": "town_tall_green",
-      "bare": true,
       "mapId": "town",
       "door": [102, 38],
       "name": "The lute-maker's",
-      "shell": "alchemist",
+      "size": [22, 12],
+      "sheet": "indoors_quarter",
+      "shell": "luthier",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_2", 0.2, 5.0],
+          ["pile_1", 3.6, 12.9],
+          ["flowerbed_red", 5.8, 12.7],
+          ["bush_1", 22.6, 4.6],
+          ["log_1", 22.4, 8.6],
+          ["bush_3", 0.1, 10.0]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
+        ["lutes_wall", 2, 0],
+        ["drum_hers", 9, 2, -6],
+        ["bass_great", 10, 3],
+        ["window_strings", 14, 0],
+        ["stove_glue", 18, 2],
+        ["bench_luthier", 14, 5],
+        ["planks_tone", 18, 7],
+        ["bed_plain", 2, 5],
+        ["crate_loras", 3, 5],
+        ["papers_loras", 4, 6],
         ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["crate_broken", 2, 8],
+        ["case_open", 12, 9, 0, -4]
       ],
-      "folk": [{"who": "settler_loras", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "settler_loras",
+          "hours": [19, 23],
+          "x": 5,
+          "y": 5,
+          "face": "down",
+          "lines": ["My landlord makes lutes and I break them. We've neither of us been out of work since."]
+        },
+        {"who": "settler_loras", "hours": [23, 6], "bed": [2, 5], "line": "(Asleep. He's humming. It rhymes.)"},
+        {
+          "id": "home_lute_maker",
+          "sprite": "crowd_elder",
+          "hours": [4.5, 0.5],
+          "x": 15,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "line": "The bass won't go through the door. I told it myself. It's been in better voice since."
+        },
+        {
+          "id": "home_lute_dog",
+          "sprite": "dog",
+          "hours": [0, 24],
+          "x": 11,
+          "y": 5,
+          "face": "left",
+          "line": "(It's heard every lute in here. One ear goes up for the bass, and it isn't even awake.)"
+        }
+      ],
+      "reads": {
+        "lutes_wall": "One for each of her birthdays, a size up every time. They stop at eight. She'd found the drum.",
+        "bass_great": "The last one left by the window, on the hoist. This one's wider than the window.",
+        "planks_tone": "Spruce, forty years drying. He knocks on each one in the morning. One of them's started knocking back.",
+        "papers_loras": "Cheese. Breeze. Disease, crossed out. Chimpanzees, crossed out twice, then put back."
+      }
     }
   ]
 }
