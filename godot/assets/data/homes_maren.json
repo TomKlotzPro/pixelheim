@@ -17,7 +17,7 @@
           ["flowerbed_red", 5.8, 12.2],
           ["planter", 18.6, 7.4],
           ["bush_3", 19.0, 4.2],
-          ["pile_1", 14.2, 12.4]
+          ["woodpile", 14.2, 13.6]
         ]
       },
       "pieces": [
@@ -69,38 +69,71 @@
     },
     {
       "id": "town_star",
-      "bare": true,
       "mapId": "town",
       "door": [6, 18],
       "name": "Aske's house",
-      "shell": "alchemist",
+      "shell": "star",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [["birch_2", -1.8, 6.4], ["bush_2", -1.0, 12.6], ["lamp_post", 18.8, 12.4], ["rock_2", 19.0, 8.2], ["bush_1", 18.4, 3.4]]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["stars_wall", 2, 5],
+        ["window_moon", 5, 0, -6, -3],
+        ["rug_sun", 11, 4, -5, 11],
+        ["trunk_pass", 3, 4, 2],
+        ["bed_aske", 2, 5],
+        ["loft_glass", 7, 2, -3, -2],
+        ["clock_sky", 10, 2, 5, -2],
+        ["stove_aske", 12, 3],
+        ["table_cups", 12, 7, 0, -8],
+        ["chair_right", 11, 7, 2, -10],
+        ["chair_left", 13, 7, -2, -10],
+        ["stool", 5, 6, -4, -1],
+        ["desk_charts", 4, 7, -5],
+        ["sphere_brass", 4, 9, 2, 2],
+        ["bench_lamps", 11, 9]
       ],
-      "folk": [{"who": "frost_aske", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "frost_aske",
+          "hours": [19, 22.5],
+          "x": 10,
+          "y": 6,
+          "face": "down",
+          "lines": ["Have the chair by the stove. Not that cup, if you don't mind. She'll want something hot when she's in with the wood."]
+        },
+        {"who": "frost_aske", "hours": [22.5, 6], "bed": [2, 5], "line": "Aske sleeps with the shutters open, so that the stars needn't knock."},
+        {
+          "id": "home_star_pupil",
+          "sprite": "crowd_kid",
+          "hours": [19, 23],
+          "x": 6,
+          "y": 3,
+          "face": "up",
+          "line": "He said I could go home once I'd counted them all. I count very slowly."
+        },
+        {
+          "id": "home_star_dog",
+          "sprite": "dog",
+          "x": 12,
+          "y": 5,
+          "face": "down",
+          "line": "An old dog, down from the pass with him. It still sleeps facing north."
+        }
+      ],
+      "size": [17, 13],
+      "corners": 3,
+      "floor": "stone",
+      "sheet": "indoors_maren",
+      "reads": {
+        "table_cups": "Two cups. One is brown with fifty years of tea. The other is rinsed every morning and set out again.",
+        "loft_glass": "The finest glass in the Reach, and a whole sky to choose from. It points at one lamp in the pass.",
+        "clock_sky": "A clock that keeps the time of the stars. It has never been wrong, nor told anybody when supper is.",
+        "bench_lamps": "Forty-one wicks, trimmed and combed straight. One is out of line: it is being kept for later."
+      },
+      "tucked": [["desk_charts", "stool"]]
     },
     {
       "id": "town_school",

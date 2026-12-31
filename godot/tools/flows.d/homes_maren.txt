@@ -1,2 +1,5 @@
 # Maren's side of the village (assets/data/homes_maren.json): what each house has to say.
 homes-maren-letters | --map town_maren --at 13,4 --town-tier 1 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | household=home_maren_cat plate=Fifty.years.of.the.village's.letters.* | homes rooms
+# The star-gazer's tower is round: its corners are walls, its table is read across the floor's curve.
+homes-maren-cups | --map town_star --at 12,8 --town-tier 4 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | household=home_star_dog plate=Two.cups.* | homes rooms
+homes-maren-round | --map town_star --at 4,3 --town-tier 4 --day 3 --hour 11:00 --walk l,l,u | cell=\(4,.3\) | homes rooms
