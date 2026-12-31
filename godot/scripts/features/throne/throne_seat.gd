@@ -26,11 +26,6 @@ static func taken(world: World) -> ThroneSeat:
 	return null
 
 
-## The foot of what stands on `cell`.
-static func foot(cell: Vector2i) -> Vector2:
-	return Vector2(MapView.center(cell).x, (cell.y + 1) * MapView.TILE)
-
-
 func _ready() -> void:
 	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])
 	for half: Vector2i in [Vector2i(0, HIPS), Vector2i(HIPS + THIGHS, HeroArt.CELL)]:
