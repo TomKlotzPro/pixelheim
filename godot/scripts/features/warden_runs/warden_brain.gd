@@ -297,10 +297,9 @@ func _meets_rock() -> void:
 ## to see: after the hero, wherever they go, and under its feet.
 func _company(cells: Array[Vector2i]) -> void:
 	var told: Dictionary = numbers["company"]
-	var level := int(enemy.fighter["level"]) - 2
 	for i in int(told["count"]):
 		var at := cells[i * (cells.size() - 1) / (int(told["count"]) - 1)]
-		var digger := world.foes.spawn_enemy(told["monsterId"], at, enemy.region, "", false, true, at, Bestiary.lift_to(told["monsterId"], level)) as Enemy
+		var digger := world.foes.spawn_enemy(told["monsterId"], at, enemy.region, "", false, true, at, Bestiary.lift_to(told["monsterId"], int(told["level"]))) as Enemy
 		digger.route.bound_until = INF
 		digger.notice()
 
