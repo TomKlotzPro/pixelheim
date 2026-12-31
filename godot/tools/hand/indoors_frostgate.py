@@ -681,18 +681,33 @@ def window_robin():
 def chair_barrel():
     """A herring cask with a side sawn out and a fleece dropped in: he has never got up from it in one go."""
     c, yy, xx, cx, y1 = piece(1, 1, 12)
-    tub_ = (xx >= 1) & (xx <= 16) & (yy >= 3) & (yy <= y1) & ~((yy < 5) & ((xx < 3) | (xx > 14))) & ~((yy > y1 - 2) & ((xx < 3) | (xx > 14)))
-    c.fill(tub_, 'hide', 2)
-    for x, t in ((1, 3), (2, 4), (5, 1), (9, 1), (12, 1), (13, 1), (14, 1), (15, 1), (16, 0)):
-        c.fill(tub_ & (xx == x), 'hide', t)
-    c.fill(tub_ & (yy == 3), 'hide', 5); c.fill(tub_ & (yy == 4), 'hide', 4)
-    inside = (xx >= 4) & (xx <= 13) & (yy >= 6) & (yy <= 17)
-    c.fill(inside, 'russet', 0)
-    fleece = (xx >= 3) & (xx <= 14) & (yy >= 7 + (xx % 5 == 0)) & (yy <= 20 + (xx % 3 > 0))
-    curls = noise(c.h, c.w, 3, 441)
-    c.fill(fleece, 'ivory', 3); c.fill(fleece & (curls > .6), 'ivory', 4); c.fill(fleece & (curls < .36), 'ivory', 2); c.fill(fleece & (yy == 15), 'ivory', 1); c.fill(fleece & (xx > 12), 'ivory', 1); c.fill(fleece & (yy > 19), 'ivory', 1)
-    for y in (22, y1 - 2):
-        c.fill(tub_ & (yy == y), IRON, 2); c.fill(tub_ & (yy == y) & (xx < 7), IRON, 4)
+    c.map(1, y1 - 24, [
+        '...hhhhhhhhhh...',
+        '.hhtttttttttsss.',
+        'ht000000000000su',
+        'ht005555444300su',
+        'ht055545544330su',
+        'ht055455454430su',
+        'ii054554444330iu',
+        'ht045444544330su',
+        'ht044545434330su',
+        'ht044443443320su',
+        'ht033433322220su',
+        'ht555555554444su',
+        'h55545555454443u',
+        'h54555454544433u',
+        'h44544545434433u',
+        'h43443444343332u',
+        'ht3.43.4.33.3ssu',
+        'httsttstttsttssu',
+        'iIIiiiiiiiiiiiiu',
+        'httsttstttsttssu',
+        'httsttstttsttssu',
+        'httsttstttsttssu',
+        'iIIiiiiiiiiiiiiu',
+        '.ttsttstttsttsu.',
+        '..uuuuuuuuuuuu..'],
+        {'5': C('ivory', 3), '4': C('ivory', 2), '3': C('ivory', 1), '2': C('ivory', 0), '0': C('russet', 0), 'h': C('hide', 4), 't': C('hide', 2), 's': C('hide', 1), 'u': C('hide', 0), 'i': C(IRON, 2), 'I': C(IRON, 4)})
     return stand(c, 1, 1)
 
 
