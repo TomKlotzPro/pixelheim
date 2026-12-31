@@ -17376,6 +17376,174 @@ msgstr ""
 msgid "{skill}: tap its button to use it."
 msgstr ""
 
+#: assets/data/homes_avenue.json
+msgid "Asleep."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "The guildhall"
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "The playhouse"
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "The baths"
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "The counting house"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Dagny's house"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The lamp man's"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The miners' house"
+msgstr ""
+
+#: assets/data/homes_farm.json
+msgid "Serra's house"
+msgstr ""
+
+#: assets/data/homes_farm.json
+msgid "The barn"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Ana's house"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Fenn's house"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "The cat's house"
+msgstr ""
+
+#: assets/data/homes_frostgate.json
+msgid "Gunnar's lodge"
+msgstr ""
+
+#: assets/data/homes_frostgate.json
+msgid "Linnea's house"
+msgstr ""
+
+#: assets/data/homes_frostgate.json
+msgid "The hut with the robin"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The cook's house"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The east watch"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The sergeant's house"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The west watch"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Bram's house"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Mira's house"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Old Tomas's house"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Pip's house"
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "A cat that isn't hers, in the chair that isn't its."
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Aske's house"
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Maren is asleep, a letter still in her hand. It is addressed to you, and it is a shopping list."
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Maren's house"
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Sit, sit. The kettle has been thinking about it since noon."
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "The Reach, drawn from memory. The coffee stain is where the Mirefen is, and she says it is about right."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Hortense's shop"
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "The post house"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The bakery"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The blue house"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The lute-maker's"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The red house"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The boat house"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The harbour house"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The lighthouse"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The net-mender's"
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Old Pike's hut"
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The hut on the mire"
+msgstr ""
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr ""
@@ -29005,10 +29173,6 @@ msgid "A wooden bed and a wool blanket, off the floor at last."
 msgstr ""
 
 #: assets/data/town.json
-msgid "A wooden figure just your height, for an outfit to hang on."
-msgstr ""
-
-#: assets/data/town.json
 msgid "A word's good. We've run a whole harbour on less. We'll join on that, and Ola can go on shouting."
 msgstr ""
 
@@ -29042,6 +29206,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "An iron-banded chest by the barrel."
+msgstr ""
+
+#: assets/data/town.json
+msgid "An oak stand just your height, for an outfit to hang on."
 msgstr ""
 
 #: assets/data/town.json
@@ -32393,15 +32561,7 @@ msgid "A stone base, and nobody on it. The armour stands are at Odo's, with the 
 msgstr ""
 
 #: scripts/features/armoury/feature.gd
-msgid "A wooden figure, just your height. Come back wearing something, and it'll keep it for you."
-msgstr ""
-
-#: scripts/features/armoury/feature.gd
 msgid "Straw, and full of holes. Every one of them was going to be the last."
-msgstr ""
-
-#: scripts/features/armoury/feature.gd
-msgid "The whole outfit, hung up. You feel lighter, and a little underdressed."
 msgstr ""
 
 #: scripts/features/ash_fields/feature.gd
@@ -32973,23 +33133,7 @@ msgid "All my spare gear"
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "All of it into your pack, and the stand is bare."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "All you're wearing but your jewels. What a quest gave you stays on you."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "An outfit kept ready, weightless till you wear it."
-msgstr ""
-
-#: scripts/home_screen.gd
 msgid "Armour %d"
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "Armour stand"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -32998,10 +33142,6 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Both trades, at home: forge and brew without walking to town."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "Changed, from head to foot."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -33026,18 +33166,6 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Everything but your potions, your food and what a quest is waiting for."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "Hang mine here"
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "Hung up. It suits the wood."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "In your pack, all of it."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -33069,19 +33197,11 @@ msgid "Nothing yet. Trophies come from the toughest foes."
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "Nothing. It doesn't seem to mind."
-msgstr ""
-
-#: scripts/home_screen.gd
 msgid "On the shelf."
 msgstr ""
 
 #: scripts/home_screen.gd
 msgid "On the shelf:"
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "On the stand:"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -33133,19 +33253,7 @@ msgid "Take down %s"
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "Take it down"
-msgstr ""
-
-#: scripts/home_screen.gd
 msgid "Taken."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "The whole of it at once, and what you have on hangs here in its place."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "The whole of it at once."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -33157,19 +33265,11 @@ msgid "Two of a brew distill into one better one."
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "Wear it"
-msgstr ""
-
-#: scripts/home_screen.gd
 msgid "What the house keeps, safe and weightless."
 msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Workbench"
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "You're down to your shirt. There's nothing to hang."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -33186,10 +33286,6 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "distil"
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "hang it up"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -33210,10 +33306,6 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "take out"
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "wear it"
 msgstr ""
 
 #: scripts/hud_corner.gd
@@ -35158,6 +35250,94 @@ msgstr ""
 
 #: scripts/sound.gd
 msgid "Music"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "      Esc  close"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "All of it into your pack, and the stand is bare."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "All you're wearing but your jewels. What a quest gave you stays on you."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "An outfit kept ready, weightless till you wear it."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Arms and clothes in your pack"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Change with mine"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Changed, from head to foot."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Drag pieces on and off."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Hang all I'm wearing"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Hung up. It suits the wood."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "In your pack, all of it."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "No arms and no clothes in your pack."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "On the stand:"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Outfit"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Take it all down"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "The whole of it at once, and what you have on hangs here in its place."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "The whole of it at once."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "Wear it"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "You're down to your shirt. There's nothing to hang."
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "hang it up"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "stand or pack"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "wear it"
 msgstr ""
 
 #: scripts/state/ailments.gd

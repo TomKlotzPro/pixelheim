@@ -17376,6 +17376,174 @@ msgstr "{skill} : appuyez sur {slot} pour l'utiliser."
 msgid "{skill}: tap its button to use it."
 msgstr "{skill} : touchez son bouton pour l'utiliser."
 
+#: assets/data/homes_avenue.json
+msgid "Asleep."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "The guildhall"
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "The playhouse"
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "The baths"
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "The counting house"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Dagny's house"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The lamp man's"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The miners' house"
+msgstr ""
+
+#: assets/data/homes_farm.json
+msgid "Serra's house"
+msgstr ""
+
+#: assets/data/homes_farm.json
+msgid "The barn"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Ana's house"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Fenn's house"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "The cat's house"
+msgstr ""
+
+#: assets/data/homes_frostgate.json
+msgid "Gunnar's lodge"
+msgstr ""
+
+#: assets/data/homes_frostgate.json
+msgid "Linnea's house"
+msgstr ""
+
+#: assets/data/homes_frostgate.json
+msgid "The hut with the robin"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The cook's house"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The east watch"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The sergeant's house"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The west watch"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Bram's house"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Mira's house"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Old Tomas's house"
+msgstr ""
+
+#: assets/data/homes_lane.json
+msgid "Pip's house"
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "A cat that isn't hers, in the chair that isn't its."
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Aske's house"
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Maren is asleep, a letter still in her hand. It is addressed to you, and it is a shopping list."
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Maren's house"
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "Sit, sit. The kettle has been thinking about it since noon."
+msgstr ""
+
+#: assets/data/homes_maren.json
+msgid "The Reach, drawn from memory. The coffee stain is where the Mirefen is, and she says it is about right."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Hortense's shop"
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "The post house"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The bakery"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The blue house"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The lute-maker's"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The red house"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The boat house"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The harbour house"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The lighthouse"
+msgstr ""
+
+#: assets/data/homes_saltmere.json
+msgid "The net-mender's"
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Old Pike's hut"
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The hut on the mire"
+msgstr ""
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr "« Elle sonne un peu faux. La garnison aussi chantait faux. Ils se seraient plu ici. »"
@@ -29005,10 +29173,6 @@ msgid "A wooden bed and a wool blanket, off the floor at last."
 msgstr "Un lit de bois, une couverture de laine : fini de dormir par terre."
 
 #: assets/data/town.json
-msgid "A wooden figure just your height, for an outfit to hang on."
-msgstr "Un mannequin de bois juste à votre taille, pour y accrocher une tenue."
-
-#: assets/data/town.json
 msgid "A word's good. We've run a whole harbour on less. We'll join on that, and Ola can go on shouting."
 msgstr "Une parole, c'est bien. On fait tourner un port entier avec moins que ça. On vous rejoint sur parole, et Ola continue de crier."
 
@@ -29043,6 +29207,10 @@ msgstr "Une lampe de braise là où la route des Marais de Fange quitte la March
 #: assets/data/town.json
 msgid "An iron-banded chest by the barrel."
 msgstr "Un coffre cerclé de fer près du tonneau."
+
+#: assets/data/town.json
+msgid "An oak stand just your height, for an outfit to hang on."
+msgstr "Un porte-armure de chêne, juste à votre taille, pour y accrocher une tenue."
 
 #: assets/data/town.json
 msgid "Ana's wish: the dog sleeps across the road and folk trip over him. A kennel on the green, out of everyone's way."
@@ -32393,16 +32561,8 @@ msgid "A stone base, and nobody on it. The armour stands are at Odo's, with the 
 msgstr "Un socle de pierre, et personne dessus. Les porte-armures sont chez Odo, avec les affaires pour la maison."
 
 #: scripts/features/armoury/feature.gd
-msgid "A wooden figure, just your height. Come back wearing something, and it'll keep it for you."
-msgstr "Un mannequin de bois, juste à votre taille. Revenez avec quelque chose sur le dos, et il vous le gardera."
-
-#: scripts/features/armoury/feature.gd
 msgid "Straw, and full of holes. Every one of them was going to be the last."
 msgstr "De la paille, et beaucoup de trous. Chacun devait être le dernier."
-
-#: scripts/features/armoury/feature.gd
-msgid "The whole outfit, hung up. You feel lighter, and a little underdressed."
-msgstr "Toute la tenue est accrochée. Quelques kilos de moins sur le dos, et comme un courant d'air."
 
 #: scripts/features/ash_fields/feature.gd
 msgid "In the ash: %s. Carry it home to %s."
@@ -32973,24 +33133,8 @@ msgid "All my spare gear"
 msgstr "Tout mon équipement de rechange"
 
 #: scripts/home_screen.gd
-msgid "All of it into your pack, and the stand is bare."
-msgstr "Tout va dans votre sac, et le porte-armure reste nu."
-
-#: scripts/home_screen.gd
-msgid "All you're wearing but your jewels. What a quest gave you stays on you."
-msgstr "Tout ce que vous portez, sauf vos bijoux. Ce qu'une quête vous a donné reste sur vous."
-
-#: scripts/home_screen.gd
-msgid "An outfit kept ready, weightless till you wear it."
-msgstr "Une tenue toute prête, qui ne pèse rien ici."
-
-#: scripts/home_screen.gd
 msgid "Armour %d"
 msgstr "Armure %d"
-
-#: scripts/home_screen.gd
-msgid "Armour stand"
-msgstr "Porte-armure"
 
 #: scripts/home_screen.gd
 msgid "Back in the pack."
@@ -32999,10 +33143,6 @@ msgstr "De retour dans le sac."
 #: scripts/home_screen.gd
 msgid "Both trades, at home: forge and brew without walking to town."
 msgstr "Les deux métiers, chez vous : forgez et concoctez sans aller au village."
-
-#: scripts/home_screen.gd
-msgid "Changed, from head to foot."
-msgstr "C'est changé, de la tête aux pieds."
 
 #: scripts/home_screen.gd
 msgid "Craft %s"
@@ -33027,18 +33167,6 @@ msgstr "Toutes les armes et les pièces d'armure que vous ne portez pas. Elles r
 #: scripts/home_screen.gd
 msgid "Everything but your potions, your food and what a quest is waiting for."
 msgstr "Tout, sauf vos potions, vos vivres et ce qu'une quête attend."
-
-#: scripts/home_screen.gd
-msgid "Hang mine here"
-msgstr "Accrocher ma tenue ici"
-
-#: scripts/home_screen.gd
-msgid "Hung up. It suits the wood."
-msgstr "C'est accroché. Ça va très bien au bois."
-
-#: scripts/home_screen.gd
-msgid "In your pack, all of it."
-msgstr "Tout est dans votre sac."
 
 #: scripts/home_screen.gd
 msgid "In your pack:"
@@ -33069,20 +33197,12 @@ msgid "Nothing yet. Trophies come from the toughest foes."
 msgstr "Rien pour l'instant. Les trophées viennent des ennemis les plus coriaces."
 
 #: scripts/home_screen.gd
-msgid "Nothing. It doesn't seem to mind."
-msgstr "Rien. Il n'a pas l'air de s'en plaindre."
-
-#: scripts/home_screen.gd
 msgid "On the shelf."
 msgstr "Sur l'étagère."
 
 #: scripts/home_screen.gd
 msgid "On the shelf:"
 msgstr "Sur l'étagère :"
-
-#: scripts/home_screen.gd
-msgid "On the stand:"
-msgstr "Sur le porte-armure :"
 
 #: scripts/home_screen.gd
 msgid "Put it all away"
@@ -33133,20 +33253,8 @@ msgid "Take down %s"
 msgstr "Décrocher %s"
 
 #: scripts/home_screen.gd
-msgid "Take it down"
-msgstr "Décrocher la tenue"
-
-#: scripts/home_screen.gd
 msgid "Taken."
 msgstr "Pris."
-
-#: scripts/home_screen.gd
-msgid "The whole of it at once, and what you have on hangs here in its place."
-msgstr "Tout d'un coup, et ce que vous portez prend sa place ici."
-
-#: scripts/home_screen.gd
-msgid "The whole of it at once."
-msgstr "Tout d'un coup."
 
 #: scripts/home_screen.gd
 msgid "Trophy shelf"
@@ -33157,20 +33265,12 @@ msgid "Two of a brew distill into one better one."
 msgstr "Deux potions pareilles se distillent en une meilleure."
 
 #: scripts/home_screen.gd
-msgid "Wear it"
-msgstr "Porter cette tenue"
-
-#: scripts/home_screen.gd
 msgid "What the house keeps, safe and weightless."
 msgstr "Ce que garde la maison, à l'abri et sans poids."
 
 #: scripts/home_screen.gd
 msgid "Workbench"
 msgstr "Établi"
-
-#: scripts/home_screen.gd
-msgid "You're down to your shirt. There's nothing to hang."
-msgstr "Vous voilà en chemise. Il n'y a rien à accrocher."
 
 #: scripts/home_screen.gd
 msgid "You: %s"
@@ -33187,10 +33287,6 @@ msgstr "exposer"
 #: scripts/home_screen.gd
 msgid "distil"
 msgstr "distiller"
-
-#: scripts/home_screen.gd
-msgid "hang it up"
-msgstr "accrocher"
 
 #: scripts/home_screen.gd
 msgid "have %d"
@@ -33211,10 +33307,6 @@ msgstr "décrocher"
 #: scripts/home_screen.gd
 msgid "take out"
 msgstr "reprendre"
-
-#: scripts/home_screen.gd
-msgid "wear it"
-msgstr "porter"
 
 #: scripts/hud_corner.gd
 msgid "Too heavy"
@@ -35159,6 +35251,94 @@ msgstr "Général"
 #: scripts/sound.gd
 msgid "Music"
 msgstr "Musique"
+
+#: scripts/stand_screen.gd
+msgid "      Esc  close"
+msgstr ""
+
+#: scripts/stand_screen.gd
+msgid "All of it into your pack, and the stand is bare."
+msgstr "Tout va dans votre sac, et le porte-armure reste nu."
+
+#: scripts/stand_screen.gd
+msgid "All you're wearing but your jewels. What a quest gave you stays on you."
+msgstr "Tout ce que vous portez, sauf vos bijoux. Ce qu'une quête vous a donné reste sur vous."
+
+#: scripts/stand_screen.gd
+msgid "An outfit kept ready, weightless till you wear it."
+msgstr "Une tenue toute prête, qui ne pèse rien ici."
+
+#: scripts/stand_screen.gd
+msgid "Arms and clothes in your pack"
+msgstr "Les armes et les vêtements de votre sac"
+
+#: scripts/stand_screen.gd
+msgid "Change with mine"
+msgstr "Échanger avec ma tenue"
+
+#: scripts/stand_screen.gd
+msgid "Changed, from head to foot."
+msgstr "C'est changé, de la tête aux pieds."
+
+#: scripts/stand_screen.gd
+msgid "Drag pieces on and off."
+msgstr "Faites-y glisser une pièce, ou reprenez-la."
+
+#: scripts/stand_screen.gd
+msgid "Hang all I'm wearing"
+msgstr "Accrocher toute ma tenue"
+
+#: scripts/stand_screen.gd
+msgid "Hung up. It suits the wood."
+msgstr "C'est accroché. Ça va très bien au bois."
+
+#: scripts/stand_screen.gd
+msgid "In your pack, all of it."
+msgstr "Tout est dans votre sac."
+
+#: scripts/stand_screen.gd
+msgid "No arms and no clothes in your pack."
+msgstr "Ni armes ni vêtements dans votre sac."
+
+#: scripts/stand_screen.gd
+msgid "On the stand:"
+msgstr "Sur le porte-armure :"
+
+#: scripts/stand_screen.gd
+msgid "Outfit"
+msgstr "Tenue"
+
+#: scripts/stand_screen.gd
+msgid "Take it all down"
+msgstr "Tout décrocher"
+
+#: scripts/stand_screen.gd
+msgid "The whole of it at once, and what you have on hangs here in its place."
+msgstr "Tout d'un coup, et ce que vous portez prend sa place ici."
+
+#: scripts/stand_screen.gd
+msgid "The whole of it at once."
+msgstr "Tout d'un coup."
+
+#: scripts/stand_screen.gd
+msgid "Wear it"
+msgstr "Porter cette tenue"
+
+#: scripts/stand_screen.gd
+msgid "You're down to your shirt. There's nothing to hang."
+msgstr "Vous voilà en chemise. Il n'y a rien à accrocher."
+
+#: scripts/stand_screen.gd
+msgid "hang it up"
+msgstr "accrocher"
+
+#: scripts/stand_screen.gd
+msgid "stand or pack"
+msgstr "porte-armure ou sac"
+
+#: scripts/stand_screen.gd
+msgid "wear it"
+msgstr "porter"
 
 #: scripts/state/ailments.gd
 msgid "%s is bleeding!"
