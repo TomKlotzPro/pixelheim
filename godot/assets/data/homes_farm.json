@@ -137,7 +137,7 @@
         ["stall_horse", 4, 2],
         ["bay_loft", 9, 2],
         ["stall_sow", 16, 2],
-        ["dog_nest", 18, 8],
+        ["dog_nest", 18, 8, -6],
         ["nave_lamp", 8, 6],
         ["nave_post", 16, 6],
         ["nave_post", 8, 9],
