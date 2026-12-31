@@ -624,6 +624,11 @@
           "when": [{"kind": "seen", "sceneId": "maren_tam"}],
           "line": "I stir it with his ladle. It's too long for the pot and too long for me. It was just right for Tam."
         },
+        {
+          "id": "banquet_innkeeper",
+          "when": [{"kind": "seen", "sceneId": "castle_night"}],
+          "line": "That hall of yours seats the whole village. Sign at the table by your throne before five, and they'll all be fed by seven."
+        },
         {"id": "crowned_innkeeper", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Don't you fret about the spoon. We take turns with the soup."},
         {
           "id": "after_sela",

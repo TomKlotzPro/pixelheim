@@ -35,7 +35,7 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 		var slept := Crowning.NIGHT in seen
 		var step := Text.t("Go and see who is whispering outside") if slept else Text.t("Sleep in your castle tonight")
 		out.append(_told("crowning", Text.t("Your castle"), step, Text.t("The village is up to something. Nobody will say what. Pip nearly did."), "" if slept else "bed_straw", CrownScene.HERO))
-		return out
+		return out + _first_banquet(state)
 	if Country.due(state):
 		out.append(_told("country", Text.t("Five villages, one crown"), Text.t("Go and see who has come to the square"), Text.t("The mayor has a list of names. He won't say for what."), ""))
 	var hearing := Court.waiting(state)
@@ -65,7 +65,14 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 		var leaderless := camp.is_empty() and Realm.out(state.settlement).is_empty() and state.pack.gold >= int(next["cost"]) \
 			and Realm.camps().any(func(entry: Dictionary) -> bool: return not Realm.is_free(entry["id"], state.settlement))
 		out.append(_told("table", Text.t("The council table"), step, Text.t("To the right of the throne: people to hire, great works to order."), "table_council").merged({"due": Guard.serving(seen).is_empty() or leaderless}, true))
-	return out
+	return out + _first_banquet(state)
+
+
+## The great hall, until its first banquet is signed for.
+static func _first_banquet(state: GameStateScript) -> Array[Dictionary]:
+	if not (Banquet.coming(state).is_empty() and Banquet.last(state).is_empty()):
+		return []
+	return [_told("banquet", Text.t("The great hall"), Text.t("Sign for a banquet at the council table"), Text.t("It seats the whole village. Nobody has asked it to yet."), "table_council").merged({"due": false}, true)]
 
 
 ## Where the Next line leads for the crown, {} for nowhere.

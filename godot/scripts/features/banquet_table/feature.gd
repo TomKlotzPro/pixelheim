@@ -90,7 +90,8 @@ func field_kitchen(report: HarnessReport) -> String:
 	var there := report.world.get_tree().get_nodes_in_group("npcs").map(func(villager: Npc) -> String: return villager.data["id"])
 	there.sort()
 	var at := BanquetDay.work(GameState)
-	return "%s; dishes %s; hands %s" % [at if at != "" else "quiet", ".".join(BanquetDay.dishes(GameState)), ".".join(there)]
+	var ready := BanquetDay.dishes(GameState)
+	return "%s; dishes %s; hands %s" % [at if at != "" else "quiet", ".".join(ready) if not ready.is_empty() else "none", ".".join(there) if not there.is_empty() else "none"]
 
 
 ## Where the banquet signed for stands, how many were held, and whose good is in

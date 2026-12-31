@@ -8,8 +8,10 @@ banquet-late | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 -
 # The castle's kitchen from the signing until seven: whoever has a hand in it, and the dishes one by one.
 kitchen-cooking | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,8 --day 3 --hour 13:00 --seen standing:4 --banquet supper --keys w --wait 0.6 | kitchen=cooking;.dishes.pot.bread;.hands.kitchen_kid_pip.kitchen_perrine.kitchen_villager_bram | rooms town
 # Seven o'clock while the hero is in there: they go out by the door, to the table.
-kitchen-seven | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,10 --day 3 --hour 18:59 --seen standing:4 --banquet supper:laid --walk l,l,l --wait 11 | kitchen=quiet;.dishes.;.hands. banquet=due.supper.day.3;.held.0;.good.none | rooms town
+kitchen-seven | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,10 --day 3 --hour 18:59 --seen standing:4 --banquet supper:laid --walk l,l,l --wait 11 | kitchen=quiet;.dishes.none;.hands.none banquet=due.supper.day.3;.held.0;.good.none | rooms town
 # The morning after: the washing-up.
-kitchen-washing | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,8 --day 3 --hour 08:00 --seen standing:4 --banquet supper:after --wait 0.6 | kitchen=washing;.dishes.;.hands.kitchen_villager_ana.kitchen_villager_bram banquet=held.1;.good.supper | rooms town
+kitchen-washing | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,8 --day 3 --hour 08:00 --seen standing:4 --banquet supper:after --wait 0.6 | kitchen=washing;.dishes.none;.hands.kitchen_villager_ana.kitchen_villager_bram banquet=held.1;.good.supper | rooms town
 # After one the hero never came to: told so, and the plate off the table.
 kitchen-plate | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,8 --day 3 --hour 08:00 --seen standing:4 --banquet supper:missed --keys w,e,wait --wait 0.6 --lang en | banquet=held.0;.good.none plate=.*They.kept.you.a.plate.* | rooms town
+# Up from the table and out of the hall: what the meal does, and until when.
+banquet-risen | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,10 --day 3 --hour 20:00 --seen standing:4 --banquet supper:on --wait 1.5 --lang en | banquet=on.supper;.held.1;.good.supper log=.*Three.helpings.* | rooms town

@@ -106,8 +106,11 @@ func test_a_few_of_the_village_speak_of_it_and_only_then() -> void:
 
 
 func test_the_journal_leads_to_it_and_to_the_plate() -> void:
+	var row: Dictionary = CrownDay.waiting(state).back()
+	assert_eq([row["row"], row["step"], row["map_id"], row["due"]], ["banquet", "Sign for a banquet at the council table", RoomArt.HOME, false], "until the first")
 	Banquet.order("supper", state)
-	var row: Dictionary = CrownDay.waiting(state)[0]
+	assert_eq(_who_rows().count("banquet"), 1)
+	row = CrownDay.waiting(state)[0]
 	assert_eq([row["row"], row["step"], row["map_id"], row["due"]], ["banquet", "Tonight at seven: a banquet in the great hall", RoomArt.HOME, true], "without a crown")
 	_at(10, 20)
 	assert_eq(CrownDay.waiting(state)[0]["step"], "The great hall is open, and they're waiting for you")
@@ -116,7 +119,11 @@ func test_the_journal_leads_to_it_and_to_the_plate() -> void:
 	assert_eq([row["row"], row["map_id"]], ["plate", BanquetDay.KITCHEN], "they ate without the hero")
 	state.world.map_id = BanquetDay.KITCHEN
 	assert_string_contains(state.household.house_interact(Vector2i.ZERO, "counter")["text"], "They kept you a plate")
-	assert_ne(CrownDay.waiting(state)[0]["row"], "plate", "eaten, or on its way to be")
+	assert_false("plate" in _who_rows() or "banquet" in _who_rows(), "taken")
+
+
+func _who_rows() -> Array:
+	return CrownDay.waiting(state).map(func(row: Dictionary) -> String: return row["row"])
 
 
 func test_the_four_gifts_wait_for_the_end_of_a_banquet() -> void:
