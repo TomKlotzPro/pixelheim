@@ -1,0 +1,14 @@
+{
+	"about": "The crown's dragon in the air (tools/hand/dragon_flight.py): the cell's side, the ground under its middle once it is down; a way a row, first what the rider sits before, then what passes before them, then the shadow; which columns are what; where the rider sits in each.",
+	"cell": 160,
+	"foot": [78, 104],
+	"ways": ["side", "quarter", "front", "away", "back"],
+	"columns": {"beat": {"at": 0, "frames": 6, "fps": 9, "loop": true}, "glide": {"at": 6, "frames": 2, "fps": 2, "loop": true}, "leans_right": {"at": 8, "frames": 1, "fps": 1, "loop": true}, "leans_left": {"at": 9, "frames": 1, "fps": 1, "loop": true}, "kneel": {"at": 10, "frames": 2, "fps": 5, "loop": false}},
+	"seats": {
+		"side": [[80, 88], [81, 87], [81, 85], [81, 84], [81, 85], [80, 87], [81, 87], [81, 86], [80, 90], [81, 86], [81, 87], [81, 87]],
+		"quarter": [[80, 89], [80, 88], [80, 86], [80, 85], [80, 86], [80, 88], [80, 88], [80, 87], [77, 90], [82, 87], [80, 88], [80, 88]],
+		"front": [[79, 89], [79, 88], [79, 87], [79, 85], [79, 87], [79, 88], [79, 88], [79, 88], [75, 89], [82, 88], [79, 88], [79, 88]],
+		"away": [[80, 87], [80, 86], [80, 84], [80, 83], [80, 84], [80, 86], [80, 86], [80, 85], [83, 88], [78, 85], [80, 86], [80, 86]],
+		"back": [[79, 87], [79, 86], [79, 84], [80, 83], [79, 84], [79, 86], [79, 85], [79, 85], [83, 87], [76, 85], [79, 85], [79, 85]]
+	}
+}

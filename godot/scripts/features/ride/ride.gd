@@ -39,6 +39,22 @@ const SHADOW_Z := 30
 const Z := 60
 ## Where one steps off, from under its middle.
 const BESIDE := Vector2(0, 14)
+## Its own drawings (tools/hand/dragon_flight.py): a row for each way it goes, and
+## the way of the hero's sheet that sits on it; the left is the right, mirrored.
+const DRAWN := "res://assets/world/pets/flight.png"
+const SAID := "pets/flight.json"
+const ROWS := {
+	"right": ["side", false], "left": ["side", true], "down_right": ["quarter", false], "down_left": ["quarter", true],
+	"down": ["front", false], "up": ["back", false], "up_right": ["away", false], "up_left": ["away", true],
+}
+## Wing beats a second as it climbs or gathers speed, and hovering; between two
+## pairs of beats at full speed it glides so long.
+const BEATS_FAST := 1.7
+const BEATS_SLOW := 1.25
+const GLIDES_S := 1.5
+## It leans while it turns faster than this, in radians a second.
+const LEANS := 1.3
+const FADES_S := 0.14
 
 ## The one in the air now, null for none.
 static var now: Ride
@@ -60,9 +76,17 @@ var _ground := {}
 var _cell := Flight.NOWHERE
 var _beats := 0
 var _air := Node2D.new()
-var _dragon := AnimatedSprite2D.new()
+## What the rider sits before, and what passes before the rider.
+var _behind := Sprite2D.new()
+var _before := Sprite2D.new()
 var _rider: Array[Sprite2D] = []
 var _shadow := Sprite2D.new()
+## Where its wings are in their beat (six pictures a beat), the beats still to
+## come before it glides, how long it has, and how fast it turns.
+var _stroke := 0.0
+var _strokes := 0
+var _glided := 0.0
+var _turning := 0.0
 var _layer := 0
 
 
@@ -90,21 +114,19 @@ func _ready() -> void:
 	_from = world.player.global_position
 	way = "left" if _from.x > position.x else "right"
 	add_child(_shadow)
-	_shadow.z_index = SHADOW_Z
-	_shadow.texture = EnemyDrawing.shadow_texture(48)
-	_air.z_index = Z
 	add_child(_air)
-	_dragon.sprite_frames = pet.sprite.sprite_frames
-	_dragon.position = pet.sprite.position
-	_dragon.material = pet.sprite.material
-	_air.add_child(_dragon)
+	var parts: Array[Sprite2D] = [_shadow, _behind, _before]
 	for half in 2:
-		var part := Sprite2D.new()
+		_rider.append(Sprite2D.new())
+	for part: Sprite2D in [_behind, _rider[1], _rider[0], _before]:
+		_air.add_child(part)
+		part.material = Npc.rim_material()
+	_shadow.material = EnemyDrawing.foot_shade()
+	for part: Sprite2D in parts + _rider:
 		part.region_enabled = true
 		part.centered = false
-		part.material = Npc.rim_material()
-		_air.add_child(part)
-		_rider.append(part)
+	for part in parts:
+		part.texture = load(DRAWN)
 	_ground = _ground_here()
 	_hold(true)
 	_pose()
@@ -168,8 +190,10 @@ func _begin(next: int) -> void:
 ## Two beats, each lifting them half the way.
 func _rise() -> void:
 	var by := clampf(_since / RISES_S, 0.0, 1.0)
-	height = HIGH * (smoothstep(0.08, 0.5, by) * 0.45 + smoothstep(0.52, 1.0, by) * 0.55)
-	if _beats < 2 and by >= 0.08 + 0.44 * _beats:
+	height = HIGH * (smoothstep(0.12, 0.52, by) * 0.45 + smoothstep(0.56, 1.0, by) * 0.55)
+	# Raised, down, raised, down: a beat to each half of the way.
+	_stroke = fmod(by * 12.0, 6.0)
+	if _beats < 2 and by >= 0.12 + 0.44 * _beats:
 		_beats += 1
 		_blow_down()
 	if by >= 1.0:
@@ -189,9 +213,31 @@ func _blow_down() -> void:
 func _fly(delta: float) -> void:
 	var asked := world.player.heading() if Screen.holds() == 0 else Vector2.ZERO
 	var wanted := _kept_in(asked * SPEED)
+	var was := velocity
 	velocity = velocity.move_toward(wanted, (GAINS if wanted != Vector2.ZERO else COASTS) * delta)
 	position += velocity * delta
 	height = HIGH + BOBS * sin(_since * 2.2)
+	_turning = lerpf(_turning, was.angle_to(velocity) / delta if was.length() > HOVERS else 0.0, 1.0 - exp(-9.0 * delta))
+	var full := velocity.length() > SPEED * 0.8
+	_glided = _glided + delta if full else 0.0
+	if not full:
+		_strokes = 2
+	elif _glided > GLIDES_S and _strokes == 0:
+		_glided = 0.0
+		_strokes = 2
+	_beat((BEATS_FAST if wanted != Vector2.ZERO else BEATS_SLOW) * delta)
+
+
+## Its wings go on by so much of a beat, each as it comes down heard.
+func _beat(by: float) -> void:
+	var was := int(_stroke)
+	_stroke = fmod(_stroke + by * 6.0, 6.0)
+	if int(_stroke) == was:
+		return
+	if int(_stroke) == 2 and _strokes > 0:
+		Sound.play("whiff", true, 0.55, -9.0)
+	elif int(_stroke) == 0:
+		_strokes = maxi(0, _strokes - 1)
 
 
 ## Turned back by itself where there is nothing to fly to: the sea, the wall of
@@ -232,6 +278,7 @@ func _come_down() -> void:
 	position = _from.bezier_interpolate(_from + _pushed * _takes / 3.0, _to, _to, by)
 	velocity = (position - was) * Engine.physics_ticks_per_second
 	height = HIGH * (1.0 - smoothstep(0.35, 1.0, by))
+	_beat(BEATS_FAST * (0.6 + by) / Engine.physics_ticks_per_second)
 	if _beats == 0 and by > 0.8:
 		_beats = 1
 		_blow_down()
@@ -271,7 +318,7 @@ func _go_with() -> void:
 	hero.position = position
 	if velocity.length() > HOVERS:
 		hero.turn(velocity)
-	world.camera_rig.ahead = Vector2(0, -height * 0.55) + velocity * (LOOKS_AHEAD if phase == FLIES else 0.0)
+	world.camera_rig.ahead = Vector2(0, -height * 0.7) + velocity * (LOOKS_AHEAD if phase == FLIES else 0.0)
 	var cell := Packs.cell_of(position)
 	if cell == _cell:
 		return
@@ -285,29 +332,66 @@ func _go_with() -> void:
 
 func _pose() -> void:
 	if velocity.length() > HOVERS:
-		way = Gait.steer(way, velocity)
+		way = Gait.steer_eight(way, velocity)
 	_air.position.y = roundf(-height)
-	_shadow.modulate.a = remap(height, 0.0, HIGH, 1.0, 0.8)
-	var act := "sit" if phase in [MOUNTS, STEPS_OFF] else "fly"
-	var anim := Figures.pick(_dragon.sprite_frames, act, FigureArt.side(_dragon, way))
-	if _dragon.animation != anim or not _dragon.is_playing():
-		_dragon.play(anim)
-	var row: Array = FigureArt.HERO[way]
-	var column := FigureArt.drawn("idle", int(_since * 4.0) % 3)
-	var seat := Vector2(0, -30)
+	# Up in the air it is over all there is; on the ground it stands among it.
+	_air.z_index = Z if height > 10.0 else 0
+	_shadow.z_index = SHADOW_Z if height > 10.0 else 0
+	if phase == MOUNTS:
+		_air.modulate.a = clampf(_since / FADES_S, 0.0, 1.0)
+		pet.visible = _since < FADES_S
+	var said := FigureArt.table(SAID)
+	var cell := int(said["cell"])
+	var row: String = ROWS[way][0]
+	var mirrored: bool = ROWS[way][1]
+	var column := _column(said["columns"], mirrored)
+	var foot := Vector2(said["foot"][0], said["foot"][1])
+	var at := Vector2(foot.x - cell if mirrored else -foot.x, -foot.y)
+	for layer in 3:
+		var part: Sprite2D = [_behind, _before, _shadow][layer]
+		part.region_rect = Rect2(column * cell, ((said["ways"] as Array).find(row) + layer * (said["ways"] as Array).size()) * cell, cell, cell)
+		part.flip_h = mirrored
+		part.position = at
+	var seat := Vector2(said["seats"][row][column][0], said["seats"][row][column][1]) - foot
+	if mirrored:
+		seat.x = -1.0 - seat.x
+	_seat(seat)
+
+
+## Which of its pictures it shows: down on the ground with a wing held out;
+## beating, to climb, to gather speed and to hover; leaning as it turns; gliding,
+## and two beats now and then.
+func _column(columns: Dictionary, mirrored: bool) -> int:
+	var of := func(act: String, frame: int) -> int: return int(columns[act]["at"]) + frame
+	if phase == MOUNTS or phase == STEPS_OFF:
+		return of.call("kneel", 1)
+	if phase == FLIES and _strokes == 0 and velocity.length() > SPEED * 0.8:
+		if absf(_turning) > LEANS and not GameState.settings.reduce_motion:
+			return of.call("leans_right" if (_turning > 0.0) != mirrored else "leans_left", 0)
+		return of.call("glide", int(_since * 2.0) % 2)
+	return of.call("beat", int(_stroke) % 6)
+
+
+## The hero's own two halves (ThroneSeat's), sitting at `seat` over the ground
+## under it; on the way up to it, and off it, in one hop.
+func _seat(seat: Vector2) -> void:
+	seat.y += 3.0
 	if phase == MOUNTS:
 		var by := smoothstep(0.35, 1.0, _since / MOUNTS_S)
-		seat = (_from - position).lerp(seat, by) + Vector2(0, -18.0 * sin(PI * by))
+		seat = (_from - position).lerp(seat, by) + Vector2(0, -16.0 * sin(PI * by))
 	elif phase == STEPS_OFF:
 		var by := smoothstep(0.0, 1.0, _since / STEPS_OFF_S)
 		seat = seat.lerp(BESIDE, by) + Vector2(0, -10.0 * sin(PI * by))
+	var row: Array = FigureArt.HERO[way]
 	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])
+	# Their cape in the wind, their legs still.
+	var column := FigureArt.drawn("walk", int(_since * 7.0) % 6) if velocity.length() > HOVERS else FigureArt.drawn("idle", int(_since * 4.0) % 3)
 	for i in 2:
 		var rows: Vector2i = [Vector2i(0, ThroneSeat.HIPS), Vector2i(ThroneSeat.HIPS + ThroneSeat.THIGHS, HeroArt.CELL)][i]
 		var part := _rider[i]
 		part.texture = HeroArt.texture(GameState.upkeep.hero_clad())
 		part.flip_h = row[1]
-		part.region_rect = Rect2(column * HeroArt.CELL, int(row[0]) * HeroArt.CELL + rows.x, HeroArt.CELL, rows.y - rows.x)
+		part.region_rect = Rect2((column if i == 0 else 0) * HeroArt.CELL, int(row[0]) * HeroArt.CELL + rows.x, HeroArt.CELL, rows.y - rows.x)
 		part.position = (seat + Vector2(-HeroArt.CELL / 2.0, rows.x - ground + FigureArt.GROUND + (ThroneSeat.THIGHS if i == 0 else 0))).round()
 
 
