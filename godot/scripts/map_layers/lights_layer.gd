@@ -67,12 +67,13 @@ static func light_evening(view: MapView, night: bool) -> void:
 	for pane in view.panes + view.hut_glows:
 		if is_instance_valid(pane):
 			_show(view, pane, not pane.get_meta("dark", false) and pane.get_meta("spawn", "") not in GameState.world.slain and (night or DayNight.lit_before_night(GameState.world.steps, pane.get_meta("cell", Vector2i(pane.position / TILE)))))
-	# Then the street lamps, one by one (DayNight.lamp_lit_before_night); a
-	# lamp put out stays out.
+	# Then the street lamps, one by one (DayNight.lamp_lit_before_night), or as
+	# somebody comes to them (`lit`, features/lamplighter); a lamp put out stays
+	# out.
 	if not night:
 		for lamp: Dictionary in view.lamps:
 			if is_instance_valid(lamp["flame"]) and not lamp.get("out", false):
-				var on := DayNight.lamp_lit_before_night(GameState.world.steps, lamp["cell"])
+				var on: bool = lamp.get("lit", DayNight.lamp_lit_before_night(GameState.world.steps, lamp["cell"]))
 				lamp["flame"].visible = on
 				_show(view, lamp["glow"], on)
 

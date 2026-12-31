@@ -24,6 +24,13 @@
 # west and east walls are the fields outside, the road running on north out
 # of the gate, three wide, between its towers (Rampart), a torch either side
 # of it inside.
+# Past the old east wall (2026-12-30) the map runs on seventy-two columns: the
+# country as it lies before the Town, a cart track through a wood and its
+# glades, then a meadow, up to the old ruin on its hill, a pond below. What the
+# ages lay over it (the east gate opened, the avenue, the quarter's streets,
+# the esplanade) is town.json's `land` and `houses`; the castle stands on the
+# ruin's own cells (HouseArt draws the one or the other). The first eighty-four
+# columns moved nowhere: the game, its data and its flows know them by number.
 #   python3 godot/tools/mapgen.py town
 id town
 spawn 40 30
@@ -62,47 +69,47 @@ key i sign_inn -
 key s sign_smith -
 key p sign_potion -
 map
-..FFF.....FF........"""""""""""".......===..""""""""""""....FF.....~~~~.....FFF.....
-.FFF..........FF...."""""""""""".......===..""""""""""""......F....~~~~......FF.....
-.######################################DDD#########################~~~~############.
-.#^^^^^^**^**^^^FF.....................===..TTTTTTTTTTTTT.......FF.~~~~..FFFFFFFF.#.
-.#^^^^FF======FFFF....................l===l.TTTTTTTTTTTTT.......FF~~~~~..F*F*F*FF.#.
-.#^^^^====h=====FF........RRRRRRRRR....===..TTTTTTTTTTTTT.......FF~~~~~..FFFFFFFF.#.
-.#^^^^==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF~~~~~..F*F*F*FF.#.
-.#^^^.==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..FFFFFFFF.#.
-.#^^^.==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..F*F*F*FF.#.
-.#^^..F========FFF.MMMMMM.RAAAAAAAR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..FFFFFFFF.#.
-.#^^FFFFF.=.FFFFFF.MMdMMMcRRgRDRRRR....===.cTTTTiTDTTTTTTbRRdRRR**.~~~~.....=.....#.
-.#^^.=============================================================.~~~~~....="""".#.
-.#^..=============================================================.~~~~~....="""".#.
-.#^............................===.............===.SSSSSSSSSS......~~~~~....="""".#.
-.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#.
-.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#.
-.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#.
-.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSSc.....~~~~.....=+++++#.
-.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSsSDSSSSSb.....~~~~.....=+....#.
-.#^.........++++++.TTpTDTTTT...===lSSSSSDSSSSSl====================HHHH======+....#.
-.#^................=========...====================================HHHH======++.++#.
-.#..RRRRRR.RRRRRRRRR...........===================.................~~~~.=========b#.
-.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.................~~~~.=========c#.
-.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.....FF....FF....~~~~.++++=+++++#.
-.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.....FFF....F....~~~~.."""""""".#.
-.#..RRdRRR.RRRRdRRRR..MMdMMM...===================.......*FF*......~~~~.."""""""".#.
-.#..==============================================........FFF......~~~~.."""""""".#.
-.#..==============================================......*....*.....~~~~.."""""""".#.
-.#..............................==================....FF...........~~~~.."""""""".#.
-.#....................FFFFFFF..l==..=============l.................~~~~~."""""""".#.
-.#....................FF***FF...==..==============................~~~~~~+++++++++.#.
-.#....................FF***FF..*==w.==============................~~~~~~..........#.
-.#....................FFF*FFF...==================................~~~~~FFFFFFFFFFF#.
-.#....========================================================..~~~~~~~FFFFFFFFFFF#.
-.#....========================================================..~~~~~~~FFFFFFFFFFF#.
-.#..............................................................~~~~~~~FFFFFFFFFFF#.
-.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#.
-.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#.
-.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
-.##################################################################################.
+..FFF.....FF........"""""""""""".......===..""""""""""""....FF.....~~~~.....FFF................FFFFFFFFFFFF.........F.......F..........FFF............FFFF..
+.FFF..........FF...."""""""""""".......===..""""""""""""......F....~~~~......FF................FFFFFFFFFFFF.................F..........FFF.............FFF..
+.######################################DDD#########################~~~~####################################################################################.
+.#^^^^^^**^**^^^FF.....................===..TTTTTTTTTTTTT.......FF.~~~~..FFFFFFFF.#F.....FFF.....FFFFFFF......FFFFFFF......FFFFFFFFFF....FFFFFFFFFFFFF^^^^#.
+.#^^^^FF======FFFF....................l===l.TTTTTTTTTTTTT.......FF~~~~~..F*F*F*FF.#F..........FFFFFFFF........FFFFFF..........FFFFFF......FFFFF.FFF...^^^^#.
+.#^^^^====h=====FF........RRRRRRRRR....===..TTTTTTTTTTTTT.......FF~~~~~..FFFFFFFF.#F..........FFFFFFFF........F................FF..........FFF.........^^^#.
+.#^^^^==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF~~~~~..F*F*F*FF.#F..........FFFFFFFF...........SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.^^^#.
+.#^^^.==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..FFFFFFFF.#FFF....F..FF.FFFFFF...........SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..^^#.
+.#^^^.==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..F*F*F*FF.#FFFF..FFFFFF.FFFFFF...........SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..^^#.
+.#^^..F========FFF.MMMMMM.RAAAAAAAR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..FFFFFFFF.#FFFF..FFF..FFFFFFFF........F..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..F^#.
+.#^^FFFFF.=.FFFFFF.MMdMMMcRRgRDRRRR....===.cTTTTiTDTTTTTTbRRdRRR**.~~~~.....=.....#FFFF..FFF..FFF.FFFF......FFF..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS...F#.
+.#^^.=============================================================.~~~~~....="""".#FF....FFF..FFF...F.......FFF..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..FF#.
+.#^..=============================================================.~~~~~....="""".#F.........................FF..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..FF#.
+.#^............................===.............===.SSSSSSSSSS......~~~~~....="""".#.............F.............F..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..FF#.
+.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#............FF................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....#.
+.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#............FFF...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....#.
+.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#............FFF...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....#.
+.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSSc.....~~~~.....=+++++#F...........FFF...............SSSSSSSSSSSSSSSSSSdSSSSSSSSSSSSSSSSSS..FF#.
+.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSsSDSSSSSb.....~~~~.....=+....#F...........FFF................................===..................FFF#.
+.#^.........++++++.TTpTDTTTT...===lSSSSSDSSSSSl====================HHHH======+....#..............FF...............................==...................FFF#.
+.#^................=========...====================================HHHH======++.+++..........================............========.==......................#.
+.#..RRRRRR.RRRRRRRRR...........===================.................~~~~.=========b+=================================================......................#.
+.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.................~~~~.=========c+===========..............==============................................#.
+.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.....FF....FF....~~~~.++++=+++++#.......................................................................#.
+.#..RRRRRR.RRRRRRRRR..MMMMMM...===================.....FFF....F....~~~~.."""""""".#..................................................FFFFFF...............#.
+.#..RRdRRR.RRRRdRRRR..MMdMMM...===================.......*FF*......~~~~.."""""""".#........................FF.......................FFFFFFFFFF............#.
+.#..==============================================........FFF......~~~~.."""""""".#........................FF........................FFFFFF...............#.
+.#..==============================================......*....*.....~~~~.."""""""".#F.......................FFF.........................FF.................#.
+.#..............................==================....FF...........~~~~.."""""""".#FF............F.........FFFF........................F..................#.
+.#....................FFFFFFF..l==..=============l.................~~~~~."""""""".#FF............F.........FFFF....F...................F..................#.
+.#....................FF***FF...==..==============................~~~~~~+++++++++.#FFF............FFF.....FFFFF...FFF.....................................#.
+.#....................FF***FF..*==w.==============................~~~~~~..........#FFFF......F....FFFFFFFFFFFFFFFFFFFF................FFF.................#.
+.#....................FFF*FFF...==================................~~~~~FFFFFFFFFFF#FFFFFFFFFFF....FFFFFFFFFFFFFFFF........................................#.
+.#....========================================================..~~~~~~~FFFFFFFFFFF#FFFFFF...FF....FFFFFFFFF.FFF...........................................#.
+.#....========================================================..~~~~~~~FFFFFFFFFFF#FFFF..............FFFFF...FF...........................................#.
+.#..............................................................~~~~~~~FFFFFFFFFFF#FF.................FFFF...FF..............~~~~~~~~~~~~~~...............#.
+.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#FFF...............FFFFF...FF........~~~~~~~~~~~~~~~~~~~~~~~............#.
+.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#.FFF.............FFFF...FF..........~~~~~~~~~~~~~~~~~~~~~~~~~..........#.
+.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#.FFF............FFFFF...FF..........~~~~~~~~~~~~~~~~~~~~~~~~~..........#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.FFF............FFFFFF..................~~~~~~~~~~~~~~~~~~~~~..........#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#...............FFFFFFFF......FFFFFFF..........................FFFFFFFFF#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFF..........FFFFFF........FFFFFFFFFFF...FFFFFF........FFFFFFFFFFFFFF#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFF..........FFFF.....FFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFF..FFFFFFF#.
+.##########################################################################################################################################################.

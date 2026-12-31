@@ -83,7 +83,7 @@ func test_without_the_buildings_a_keeper_waits_for_the_age_as_before() -> void:
 
 func test_vex_stands_where_the_buildings_put_her() -> void:
 	var at_stall := Npcs.by_id(VEX, [], [])
-	assert_eq([at_stall["mapId"], int(at_stall["x"]), int(at_stall["y"])], ["town", 34, 27], "her stall on the square")
+	assert_eq([at_stall["mapId"], int(at_stall["x"]), int(at_stall["y"])], ["town", 33, 21], "her stall on the square")
 	var inside := Npcs.by_id(VEX, [], ["vexs_brewery"])
 	assert_eq([inside["mapId"], int(inside["x"]), int(inside["y"])], ["town_alchemist", 8, 2], "her room")
 	assert_eq(Npcs.by_id(VEX, [])["mapId"], "town_alchemist", "without the buildings, where she lives")
@@ -102,7 +102,7 @@ func test_the_first_brew_leads_to_vex_where_she_works() -> void:
 	assert_eq([lead["map_id"], lead["gather"], lead["place"]], ["overworld", "forest_herb", "The Whispering Forest"], "the herb first")
 	state.pack.items.merge({"forest_herb": 1, "marsh_reed": 1})
 	lead = Bearing.active(state.progression, state.settlement, state.pack.items)
-	assert_eq([lead["map_id"], lead["cell"], lead["who"]], ["town", Vector2i(34, 27), VEX], "brewed at her stall")
+	assert_eq([lead["map_id"], lead["cell"], lead["who"]], ["town", Vector2i(33, 21), VEX], "brewed at her stall")
 	state.settlement.projects.assign(["vexs_brewery"])
 	lead = Bearing.active(state.progression, state.settlement, state.pack.items)
 	assert_eq([lead["map_id"], lead["cell"]], ["town_alchemist", Bearing.NOWHERE], "at her cauldron once it stands")
@@ -112,7 +112,7 @@ func test_the_first_brew_leads_to_vex_where_she_works() -> void:
 	assert_eq([lead["map_id"], lead["cell"]], ["town_alchemist", Vector2i(8, 2)], "to Vex in her room")
 	state.settlement.projects.clear()
 	lead = Bearing.active(state.progression, state.settlement, state.pack.items)
-	assert_eq([lead["map_id"], lead["cell"]], ["town", Vector2i(34, 27)], "to Vex at her stall")
+	assert_eq([lead["map_id"], lead["cell"]], ["town", Vector2i(33, 21)], "to Vex at her stall")
 
 
 ## And it brews at every stage: at her stall's counter while the house is

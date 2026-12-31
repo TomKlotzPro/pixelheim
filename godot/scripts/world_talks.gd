@@ -42,6 +42,9 @@ func meet(beside: Dictionary) -> void:
 		# or else a choice made stays with them there (Brann's goblin,
 		# till his camp's awning, the later news, takes the counter).
 		var said: String = Npcs.lines_when(npc.get("linesWhen", []), [""], Folk.beats())[0]
+		# The town's own (Perrine) has a word for the day first, as its keepers do.
+		var word := counter_word(npc) if world.map.id == "town" else ""
+		said = word if word != "" else said
 		_open_stall(trader, said if said != "" else Quests.after_choice(id, GameState.progression.quests, Gathering.day_of(GameState.world.steps)))
 	elif at_stall and not quest_word:
 		# A keeper on the burnt square: Sela's tent takes a

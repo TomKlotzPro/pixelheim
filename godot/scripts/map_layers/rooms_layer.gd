@@ -14,8 +14,8 @@ const BREW := Color(0.62, 1.0, 0.55)
 ## What burns by day too, its fire seen whatever the light: a hearth or a
 ## forge warms the whole room, a still's or a pot's fire the floor before it,
 ## this far.
-const HEARTHS := ["hearth", "hearth_home", "hearth_great", "forge_hearth", "coal_bed"]
-const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
+const HEARTHS := ["hearth", "hearth_home", "hearth_great", "hearth_hall", "hearth_chamber", "hearth_kitchen_0", "hearth_kitchen_1", "hearth_kitchen_2", "forge_hearth", "coal_bed"]
+const POTS := {"cauldron": BREW, "cauldron_arbour": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
 const POT_REACH := 40.0
 ## What of them burns, to be let down for the night (SleepScene).
 const FIRES := &"fires"
@@ -23,6 +23,7 @@ const FIRES := &"fires"
 const SUN_REACH := 64.0
 ## Through the castle's stained glass, further: it is the picture of the glass.
 const STAINED_REACH := 104.0
+const MOON_ENERGY := 0.5
 ## A fire gone out (PIX-543): what glowed of it, dark as the mouth round it.
 const COLD := Color(0.13, 0.1, 0.17)
 ## The short shade a piece throws on the floor, down and to its right, as the
@@ -58,6 +59,7 @@ static func _plan_room(view: MapView) -> void:
 	if RoomArt.at_home(view.data.id):
 		RoomArt.unbuilt(view.data.grid, steps)
 	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps, Letters.shut_on(view.data.id, GameState.progression))
+	LetterFrames.fill(view.room["pieces"], GameState.progression)
 	for cell: Vector2i in view.room["blocked"]:
 		view.data.grid[cell] = "wall"
 
@@ -222,7 +224,8 @@ static func untended(view: MapView) -> bool:
 static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D) -> void:
 	var said := WorldArt.about(piece["family"], piece["name"])
 	var window := said.has("panes")
-	if not said.has("flame") and not window:
+	# The winter garden's glass has the sky's own hour in it (Glasshouse).
+	if not said.has("flame") and not window or said.has("glasshouse"):
 		return
 	var at: Vector2 = still.position if still != null else Vector2.ZERO
 	var corner := at - WorldArt.foot(piece["family"], piece["name"])
@@ -240,6 +243,8 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 				(fire as AnimatedSprite2D).frame = 0
 		return
 	lit.material = Lights.unshaded()
+	# How far its candles reach, where many stand close (the castle's hall).
+	var reach: float = said.get("reach", LightsLayer.CANDLE_REACH)
 	if always:
 		lit.add_to_group(FIRES)
 	else:
@@ -250,11 +255,13 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 	elif piece["name"] in HEARTHS:
 		LightsLayer.add_hearth(view, root.position + corner + _point(said["flame"]))
 		for candle: Array in said.get("candles", []):
-			LightsLayer.add_candle(view, root.position + corner + _point(candle))
+			LightsLayer.add_candle(view, root.position + corner + _point(candle), Lights.CANDLE, reach)
+		if said.has("steam"):
+			SettlementsLayer.add_smoke_thread(view, root.position + corner + _point(said["steam"]), "steam")
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):
-				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else LightsLayer.CANDLE_REACH)
+				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else reach)
 
 
 static func _point(at: Array) -> Vector2:
@@ -277,9 +284,16 @@ static func _let_the_day_in(view: MapView, root: Node2D, window: Dictionary, cor
 	root.add_child(glass)
 	view.day_glows.append(glass)
 	var stained: bool = said.get("stained", false)
-	var beam := Lights.daylight(root.position, STAINED_REACH if stained else SUN_REACH, Lights.SUN, Lights.SUN_ENERGY * (1.3 if stained else 1.0), Lights.stained() if stained else Lights.shaft())
-	view.props.add_child(beam)
-	view.beams.append(beam)
+	var reach := float(said.get("reach", STAINED_REACH if stained else SUN_REACH))
+	# A bay of windows throws a shaft for each of its lights (`shafts`: where, across the picture).
+	for x: float in said.get("shafts", [-corner.x]):
+		var foot := root.position + Vector2(corner.x + x, 0)
+		var beam := Lights.daylight(foot, reach, Lights.SUN, Lights.SUN_ENERGY * (1.3 if stained else 1.0), Lights.stained() if stained else Lights.shaft())
+		view.props.add_child(beam)
+		view.beams.append(beam)
+		# The window the moon stands in lays it on the floor by night.
+		if said.get("moon", false):
+			view.props.add_child(Lights.make(foot, reach, SleepScene.MOONLIGHT, MOON_ENERGY, false, Lights.shaft()))
 
 
 ## The trophy shelf, hung again as a trophy goes up or comes down

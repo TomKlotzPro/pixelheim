@@ -382,13 +382,17 @@ func _bed_foot(within: int) -> Vector2i:
 	if not RoomArt.is_room(world.map.id):
 		return NO_CELL
 	var here := Packs.cell_of(world.player.global_position)
+	var over: Dictionary = world.view.room.get("over", {}) if world.view != null else {}
+	# A bed nobody walks over, whole: only its last row has a foot.
+	var solid := func(cell: Vector2i) -> bool: return over.get(cell, "") == "bed" and not world.map.is_walkable(cell)
 	var best := NO_CELL
 	for y in range(here.y - within, here.y + within + 1):
 		for x in range(here.x - within, here.x + within + 1):
-			if world.map.tile_at(Vector2i(x, y)) != "bed":
+			var cell := Vector2i(x, y)
+			if (world.map.tile_at(cell) != "bed" and not solid.call(cell)) or solid.call(cell + Vector2i.DOWN):
 				continue
 			for off: Vector2i in [Vector2i.DOWN, Vector2i(-1, 1), Vector2i.ONE, Vector2i.LEFT, Vector2i.RIGHT]:
-				var foot := Vector2i(x, y) + off
+				var foot := cell + off
 				if foot == here or not world.map.is_walkable(foot) or world.map.portals.has(foot):
 					continue
 				if best == NO_CELL or foot.distance_squared_to(here) < best.distance_squared_to(here):
@@ -643,7 +647,7 @@ func _show_hit(foe: Enemy) -> void:
 
 ## What a blow of its takes from `foe`.
 func blow_on(foe: Enemy) -> int:
-	return Bestiary.through_armor(Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]), GameState.roll), int(foe.fighter["defense"]))
+	return HeroRules.beside(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]), int(foe.fighter["defense"]), GameState.hero, GameState.pack, GameState.roll)
 
 
 ## At those hunting the hero, the nearest first, as many as it draws: they turn

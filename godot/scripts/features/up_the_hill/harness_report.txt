@@ -1,0 +1,4 @@
+# Up the hill: `field | says`, as the core's (scripts/harness_fields/), which it
+# joins after its head, by name; its function is `field_<name>(report)` in feature.gd.
+school | once the hero lives in the castle, who is at lessons before their old house (or empty)
+vista | before the castle, the camera stood back to have its towers (stands), or on its way (moves)

@@ -323,6 +323,8 @@ const PETALS: Array[Color] = [Color("f3e4d3"), Color("dfa09c"), Color("bd5d55"),
 const BUILDING_FRAMING := Vector2(0, 24)
 ## A tall house's top is this far over the middle of the view.
 const TOWERS_SEEN := 128.0
+## The castle's foot is this far under the middle of the view, seen from far.
+const CASTLE_OVER := 112.0
 
 
 ## How long a burst of confetti falls.
@@ -471,12 +473,15 @@ func play_reveals(redraws := false) -> void:
 				var own := HouseArt.own_rect(world.view)
 				var size := Town.house_size(int(key))
 				var seen := Vector2(own.get_center() * MapView.TILE) + BUILDING_FRAMING
-				# As high as its towers want, its door still over the plate.
-				seen.y = minf(seen.y, HouseArt.foot_of(own).y - WorldArt.size("houses_hero", HouseArt.OWN[int(key)]).y + TOWERS_SEEN)
-				stops.append({
-					"at": seen, "line": String(size["line"]), "detail": String(size["detail"]),
-					"grown_from": HouseArt.OWN[int(String(deeds.front()).get_slice(":", 1)) - 1],
-				})
+				var stop := {"at": seen, "line": String(size["line"]), "detail": String(size["detail"])}
+				if int(key) == Crowning.CASTLE:
+					# Up the hill, whole, whatever stood on Hearth Lane.
+					stop.merge({"at": HouseArt.foot_of(own) - Vector2(0, CASTLE_OVER), "far": true, "grown_from": RebuildRise.CASTLE_RUIN, "sound": "town_grows"}, true)
+				else:
+					# As high as its towers want, its door still over the plate.
+					stop["at"].y = minf(seen.y, HouseArt.foot_of(own).y - WorldArt.size("houses_hero", HouseArt.OWN[int(key)]).y + TOWERS_SEEN)
+					stop["grown_from"] = HouseArt.OWN[int(String(deeds.front()).get_slice(":", 1)) - 1]
+				stops.append(stop)
 			"age":
 				var newcomers := Npcs.newcomers(int(key))
 				stops.append({
@@ -500,7 +505,7 @@ func play_reveals(redraws := false) -> void:
 				egg.after = crown.settle
 				stops.append_array(Crowning.stops(GameState, crown) + Brood.stops(GameState, egg))
 			"egg":
-				stops.append_array(Brood.stops(GameState, EggScene.new(world, true), true))
+				stops.append_array(Brood.stops(GameState, EggScene.new(world), true))
 			"country":
 				stops.append_array(Country.stops(GameState, CountryScene.new(world)))
 				done = _sit_down
@@ -558,7 +563,8 @@ func note_standing() -> void:
 	GameState.reveals.append("standing:%d" % earned)
 
 
-## The square waits for them with a crown (Crowning), last on the tour too.
+## Everybody waits before their door with a crown (Crowning), last on the tour
+## too.
 func note_crowning() -> void:
 	if Crowning.due(GameState.settlement, GameState.progression.story_seen) and _square_is_free():
 		GameState.reveals.append("crown:")
@@ -575,7 +581,7 @@ func note_country() -> void:
 func note_egg() -> void:
 	if not GameState.reveals.is_empty() or not Brood.due(GameState) or not _square_is_free():
 		return
-	if world.player.position.distance_to(HouseArt.foot_of(HouseArt.own_rect(world.view))) < 3 * MapView.TILE:
+	if world.player.position.distance_to(MapView.center(CrownScene.HERO)) < 3 * MapView.TILE:
 		GameState.reveals.append("egg:")
 
 

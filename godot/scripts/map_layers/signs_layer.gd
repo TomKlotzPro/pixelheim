@@ -25,7 +25,7 @@ static func _read_doors(view: MapView) -> void:
 	var ruins: Array[Dictionary] = []
 	if view.data.id == "town":
 		ruins = Town.ruins(Town.done_projects(GameState.settlement))
-	for sign_def: Dictionary in ShopSign.standing(Interactables.signs_on(view.data.id, GameState.household.owns_house()), ruins):
+	for sign_def: Dictionary in ShopSign.standing(Interactables.signs_on(view.data.id, GameState.household.owns_house(), Crowning.lives_in_castle(GameState.settlement)), ruins):
 		var door := Vector2i(int(sign_def["x"]), int(sign_def["y"]))
 		var target: Dictionary = view.data.portals.get(door, {})
 		var told := ShopSign.about(sign_def["label"], String(target.get("mapId", "")), GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))

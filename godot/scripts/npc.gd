@@ -132,8 +132,7 @@ func _ready() -> void:
 	body = shape
 	# One of the crowd stays at what they do: no pace, no mark, no clock.
 	if data.has("line"):
-		set_process(false)
-		set_physics_process(data["pose"] == "dance")
+		_stay_put()
 	# Laid down after the body is sized from their standing head (body_of).
 	if Prologue.pinned(data, GameState.progression.prologue):
 		_pin()
@@ -506,6 +505,19 @@ static func mark_spot(size: Vector2, frames: SpriteFrames, anim: String, at: Vec
 ## A step a beat toward their spot on the square, by the shortest way (Folk);
 ## they wait while there is none, or the hero stands in it.
 func _walk_to_square() -> void:
+	if _heads_back and (cell == gather_at or not (_seen(position) or _seen(place_of(home if _back_to == NOWHERE else _back_to)))):
+		_heads_back = false
+		gather_at = _back_to
+		if _back_to != NOWHERE:
+			place_at(_back_to)
+		elif cell != home:
+			set_away(false)
+		if data.has("line"):
+			_stay_put()
+		return
+	# Not all on one frame: each looks for their way over the whole village.
+	if _heads_back and (Engine.get_process_frames() + get_index()) % 8 != 0:
+		return
 	var beat := _beat()
 	if beat == _last_beat or cell == gather_at:
 		return
@@ -513,6 +525,35 @@ func _walk_to_square() -> void:
 	var next := world.folk.next_cell(cell, gather_at)
 	if next != cell and next != world.player_cell and not _would_shove(next):
 		_step_to(next)
+
+
+func _stay_put() -> void:
+	set_process(false)
+	set_physics_process(data["pose"] == "dance")
+
+
+func _seen(at: Vector2) -> bool:
+	return world.camera_rig.in_view(at, world.TILE)
+
+
+## Whoever was called further than one sees (RevealScreen) goes back to where
+## they were on foot, for as long as anybody sees them; as far as the old gate
+## if they stand somewhere no way leads to.
+var _heads_back := false
+var _back_to := NOWHERE
+
+
+func head_back() -> void:
+	_back_to = gather_at
+	place_at(Packs.cell_of(position))
+	if gather_at == NOWHERE:
+		gather_at = home
+	if world.folk.next_cell(cell, gather_at) == cell:
+		gather_at = Esplanade.GATE + Vector2i(0, -3)
+	_heads_back = true
+	# Whoever stays put all day (the crowd's) has no walk of their own.
+	set_process(true)
+	set_physics_process(true)
 
 
 func _step_to(next: Vector2i) -> void:
@@ -541,6 +582,16 @@ func led(to: Vector2, delta: float) -> void:
 		gait.walk(_step_dir, by.length(), delta)
 	elif gait.rest(delta) and not greeting:
 		_idle(_facing)
+
+
+## Walked `to` by a scene while the world is held (TourScene), by the ground
+## they cover.
+func walked(to: Vector2) -> void:
+	var by := to - position
+	position = to
+	reset_physics_interpolation()
+	if by.length() > 0.01:
+		gait.walk(Gait.dir_of(by), by.length(), get_process_delta_time())
 
 
 ## The walk on physics ticks, beside the step's tween (PIX-243): frames by

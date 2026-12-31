@@ -129,7 +129,8 @@ func _footer() -> String:
 ## stamp) or an `icon` (a Texture2D) before the label, a `note` under it or
 ## what it takes (`cost`: {gold, items}, in ink while the pack has it), whether
 ## it is `done` (ticked), the `gold` it takes where its label says so, and what its card says (`name`,
-## its label without one, `line`, `words`, `kind`, and the `verb` E is).
+## its label without one, `line`, `words`, `kind`, a piece of gear's `rarity`,
+## and the `verb` E is).
 func _rows() -> Array[Dictionary]:
 	return []
 
@@ -145,7 +146,7 @@ func _card(row: Dictionary) -> Dictionary:
 	var says := {
 		"name": _called(row, row.get("name", row["label"])), "line": String(row.get("line", "")), "words": String(row.get("words", "")),
 		"picture": row.get("picture"), "icon": row.get("icon"), "kind": String(row.get("kind", "misc")),
-		"verb": _verb(), "enabled": row["enabled"],
+		"rarity": String(row.get("rarity", "")), "verb": _verb(), "enabled": row["enabled"],
 	}
 	# What is left in the purse, as a counter says it (PIX-336).
 	var gold := int(row.get("gold", (row.get("cost", {}) as Dictionary).get("gold", 0)))
@@ -287,7 +288,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 		# In colour once it is theirs, a sketch while it is out of reach.
 		row.add_child(icon(thing if enabled or one.get("done", false) else SkillsScreen.pencilled(thing, "far"), at.x, at.y))
 	var note := Text.t(String(one.get("note", "")))
-	var ink := UiStyle.LAMP if chosen else UiStyle.INK if enabled else UiStyle.FADED
+	var ink := UiStyle.LAMP if chosen else tone(String(one.get("rarity", ""))) if enabled else UiStyle.FADED
 	word(row, m["name_alone" if note == "" and (one.get("cost", {}) as Dictionary).is_empty() else "name"], _called(one, one["label"]), ink, true)
 	if note != "":
 		word(row, m["note"], note, UiStyle.FADED)

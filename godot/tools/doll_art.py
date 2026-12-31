@@ -430,7 +430,8 @@ def head_guard(p, shell, plume, gem=None):
     f = face(p)
     shaded(p, {q for q in f if q[1] < 34})
     eyes(p, "e4cdb8")
-    crest(p, plume)
+    if plume:
+        crest(p, plume)
     for i in (2, 1, 0):  # the nape's lames, one under the other
         m = cel(p, poly((98 - i, 29 + i * 4.4), (108, 29 + i * 4.4), (108, 35.4 + i * 4.4), (103, 36.4 + i * 4.4), (95 - i, 35.4 + i * 4.4)), shell[1:] + shell[3:], turn=1)
         p.put({q for q in m if (q[0], q[1] + 2) not in m}, shell[1])
@@ -553,6 +554,136 @@ def head_oilskin(p, tones):
     p.cel(oval(120, 21.6, 2.6, 2.6), BRASS, (1, -1), 1, INK)
 
 
+def antler(p, beam, tines, tones):
+    """A young stag's: a beam, and what points up from it."""
+    m = brush(beam, 5, 4.4, 1.6).union(*(brush(t, 3.4, 2.8, 1.2) for t in tines))
+    cel(p, m, tones, turn=1)
+
+
+def head_stag(p, tones, bone):
+    """A deep hood, its edge cut as leaves are, and the antlers a stag had done with."""
+    f = face(p)
+    antler(p, [(120, 15), (129, 15), (137, 12.6), (141, 7.6)], [[(130, 15), (131.6, 7.6)]], bone[1:] + bone[3:])
+    hood = fill([(123, 19, 1), (118, 12.6), (110, 9.6), (102, 13), (97, 21), (95.6, 32), (95, 42), (89, 51, 1), (95, 51), (92, 58, 1), (99, 56), (101, 62, 1), (106, 57), (111, 62, 1), (115, 57), (122, 60, 1), (123, 55), (118, 50), (111.6, 44), (109, 36), (111, 28.6), (117, 24.4), (126, 25.6, 1)])
+    shaded(p, {q for q in f if q[1] < 31 or q[0] < 112})
+    m = cel(p, hood, tones, (1, -.8), 4)
+    folds(p, m, tones, (2, 5, (103, 17), (99, 32), (101, 48)), (3, 1.6, (109, 11), (104, 20), (103, 30)), (0, 2, (120, 17), (112, 13.6), (106, 14)))
+    for x, y, d in ((99, 20, 9), (105, 25, 9), (97, 31, 9), (103, 36, 9), (98, 42, 8), (105, 46, 8), (112, 50, 6)):  # its leaves, each with its vein
+        leaf = fill([(x - 3.4, y), (x, y - 2.4), (x + 3.4, y), (x + 2.6, y + d * .6), (x, y + d, 1), (x - 2.6, y + d * .6)]) & m
+        p.put(near(leaf) & m, tones[3])
+        p.put(leaf, tones[1])
+        p.put({q for q in leaf if q[0] < x}, tones[2])
+        line(p, [(x + 1, y - 1), (x + 1, y + d * .6)], tones[0], leaf)
+    rim = cel(p, brush([(125, 22.6), (114, 24.6), (108.6, 34), (111, 43), (119, 50.6)], 3.4, 3.4, 3), tones, turn=1)
+    p.put({q for q in rim if (q[0] + 1, q[1]) not in rim}, tones[3])
+    antler(p, [(105, 18), (95, 18), (86, 14), (81, 7.6)], [[(95, 17), (95.6, 7.6)]], bone)
+
+
+REED = ramp("e6d68c b3a052 6f6a3a 3c3f34")
+FROG = ramp("c8e07a 7cae48 41743c 244636")
+
+
+def bulrush(p, foot, head, wide=4.4):
+    """A reed and its brown head, the tip bare."""
+    cel(p, brush([foot, head], 1.8, 1.8, 1.4), REED, turn=1)
+    x, y = head
+    way = math.atan2(y - foot[1], x - foot[0])
+    cel(p, brush([(x - math.cos(way) * 9, y - math.sin(way) * 9), (x - math.cos(way) * 2, y - math.sin(way) * 2)], wide, wide, wide - 1), ramp("a8704a 6f4436 48293a 2c1c2c"), turn=1)
+
+
+def head_fen(p, tones):
+    """Soft felt gone to moss, its brim given up on both sides; a bulrush in the band, and a frog with seniority."""
+    nape(p)
+    f = face(p)
+    ear(p)
+    locks(p)
+    shaded(p, {q for q in f if q[1] < 32})
+    bulrush(p, (104, 26), (91, 3))
+    crown = cel(p, fill([(99, 30), (98, 22), (94, 19), (89, 21.6), (85, 17), (90, 10), (100, 5), (111, 4), (121, 7), (127, 15), (129, 27), (114, 32)]), tones, (1, -.8), 4)
+    folds(p, crown, tones, (3, 1.8, (91, 17), (98, 14), (107, 15)), (2, 3, (101, 18), (102, 24), (105, 29)), (0, 1.8, (108, 7), (118, 10), (124, 18)), (3, 1.4, (112, 12), (118, 16), (121, 22)))
+    band = {q for q in crown if 22 < q[1] + (q[0] - 99) * .05 < 27 and q[0] > 97}
+    p.put(near(band) & crown, tones[3])
+    for x, y in band:  # plaited
+        p.put({(x, y)}, REED[(x + y) // 2 % 3])
+    b = cel(p, fill([(69, 52, 1), (70, 42), (78, 33), (92, 26.6), (108, 25), (124, 22.8), (140, 24), (152, 32), (158, 44, 1), (150, 39), (139, 32.6), (126, 28.8), (112, 31), (98, 34), (87, 40), (78, 48)]), tones, (1, -.6), 4)
+    folds(p, b, tones, (0, 1.8, (112, 27), (128, 25.2), (142, 28), (152, 36)), (2, 3, (76, 43), (86, 34), (100, 29.6)), (3, 1.4, (84, 39), (96, 32.6), (110, 30)))
+    for x, y in ((89, 33), (97, 30), (146, 30)):  # where the moss has it
+        p.put(oval(x, y, 3, 1.4), ramp("8fa858 5c7a44 3a5a3e 243c34")[1], b)
+    for x, y, rx, ry in ((133.4, 25.4, 2.6, 2), (137, 22.6, 5.4, 3.8), (142, 19.8, 3.8, 3.2)):  # who lives there
+        cel(p, oval(x, y, rx, ry), FROG, turn=1)
+    p.put(oval(136, 24.4, 3, 1.4), FROG[1])
+    p.put(oval(143, 17.4, 1.5, 1.5), FROG[0])
+    p.put(box(143, 17, 2, 1), INK)
+
+
+PLUMES = ramp("e2cdb0 a48a7e 6c5663 41324a")
+
+
+def plume(p, foot, tip, wide, on=None):
+    """One feather, barred, its end pale."""
+    m = brush([foot, ((foot[0] + tip[0]) / 2, (foot[1] + tip[1]) / 2), tip], wide * .7, wide, wide * .24)
+    cel(p, m, PLUMES[1:] + PLUMES[3:], turn=1)
+    (x0, y0), (x1, y1) = foot, tip
+    for at in (.45, .7):
+        bar = oval(x0 + (x1 - x0) * at, y0 + (y1 - y0) * at, wide * .8, 1)
+        p.put(bar & m, PLUMES[3])
+    p.put({q for q in m if math.dist(q, tip) < wide * .5}, PLUMES[0])
+    line(p, [foot, (x0 + (x1 - x0) * .85, y0 + (y1 - y0) * .85)], PLUMES[0], m)
+
+
+def head_nightjar(p, tones):
+    """A hood whose brim comes down like a beak, two feathers behind the ear, a cloth tied over the mouth."""
+    f = face(p)
+    for foot, tip in (((100, 26), (78, 9)), ((99, 30), (74, 20)), ((99, 34), (77, 31))):
+        plume(p, foot, tip, 5)
+    shaded(p, {q for q in f if q[1] < 32 or q[0] < 112})
+    wine = ramp("c45a68 8c3350 5e2440 3a1830")
+    cloth = cel(p, fill([(107, 37), (117, 39), (127, 37.4), (130.6, 42), (127, 49), (120, 55), (110, 54), (105, 46)]), wine, (1, -.6), 3)
+    folds(p, cloth, wine, (3, 1.4, (107, 42), (112, 46), (114, 53)), (3, 1.4, (116, 41), (118, 47), (118, 54)), (0, 1.4, (121, 40), (123, 46), (122, 51)))
+    hood = fill([(134, 33, 1), (132, 25), (127, 17), (118, 10.6), (108, 9), (99, 13), (94, 22), (94, 34), (93, 44), (87, 54, 1), (94, 57), (103, 60), (113, 60, 1), (113, 55), (107, 48), (106, 38), (109, 30), (117, 27), (126, 28.4)])
+    m = cel(p, hood, tones, (1, -.8), 4)
+    folds(p, m, tones, (2, 5, (100, 20), (97, 33), (98, 48)), (3, 1.6, (107, 11), (101, 20), (100, 31)), (3, 1.4, (102, 38), (101, 47), (104, 57)), (0, 2.2, (110, 11.6), (121, 15.6), (129, 25)), (3, 1.4, (108, 24), (119, 21), (130, 29)))
+
+
+FORGED = ramp("e98a58 b04a3c 74303c 432038")
+HOT = ramp("ffe9a0 fbb440 ea7a2e a8402e")
+
+
+def seam(p, way, on=None):
+    """Where the forge still shows between two plates."""
+    p.put(brush(way, 2.6, 2.6, 2.6), HOT[2], on)
+    p.put(brush(way, 1.2, 1.2, 1.2), HOT[1], on)
+    p.put({q for q in stroke(way) if q[0] % 5 == 0}, HOT[0], on)
+
+
+def head_forged(p, shell):
+    """Shut to the chin, and down the middle of it a comb of thin plates that is still hot."""
+    face(p, False)
+    comb = fill([(126, 20), (128, 11, 1), (122, 7), (121, 4, 1), (113, 2.6), (111, 4.6, 1), (106, 2.6), (97, 5), (95.6, 7.6, 1), (89, 9), (85, 17), (86, 19.6, 1), (83, 26), (87, 34, 1), (94, 34), (98, 24), (104, 16), (112, 12.6), (120, 14)])
+    m = cel(p, comb, HOT[1:] + HOT[3:], (1, -1), 3)
+    for a, b in (((121, 14), (122, 4)), ((114, 12), (113, 1)), ((107, 14), (103, 2)), ((102, 18), (94, 6)), ((98, 24), (86, 13)), ((95, 30), (83, 24))):  # one plate over the next
+        line(p, [a, b], HOT[3], m)
+        line(p, [(a[0] + 1, a[1]), (b[0] + 1, b[1])], HOT[1], m)
+    p.put({q for q in m if (q[0], q[1] - 1) not in m or (q[0], q[1] - 2) not in m}, HOT[0])
+    nape = cel(p, fill([(98, 27), (108, 28), (108, 42), (104, 47), (96, 52, 1), (92, 50, 1), (96, 42), (98, 36)]), shell[1:] + shell[3:], turn=2)
+    seam(p, [(97, 41), (102, 42.6), (108, 41)], nape)
+    dome = cel(p, fill([(98, 30), (98, 22), (102.6, 15), (110, 11.6), (118, 12.6), (124.6, 17.4), (127.6, 25), (113, 32)]), shell, (1, -.8), 4)
+    folds(p, dome, shell, (3, 1.4, (113, 12), (112, 20), (112, 30)), (0, 2, (119, 15), (122, 20), (122, 26)), (2, 2.4, (105, 14), (102, 21), (103, 28)))
+    chin = cel(p, fill([(104.6, 34, 1), (116, 38), (130, 34, 1), (130, 43), (125, 51, 1), (114, 52), (106, 46)]), shell, (1, -.4), 3)
+    folds(p, chin, shell, (2, 3, (107, 40), (111, 46), (117, 49)))
+    line(p, [(124, 38), (123.6, 50)], shell[0], chin)
+    line(p, [(123, 38), (122.6, 50)], shell[3], chin)
+    for x, y in ((111, 42), (114, 43), (117, 44)):
+        p.put(box(x, y, 1, 3), shell[3], chin)
+    v = cel(p, fill([(102, 28, 1), (113, 28), (126, 24.6, 1), (134, 28, 1), (131, 38.6, 1), (122, 40, 1), (117, 38.6), (110, 41, 1), (104, 38)]), shell, turn=2)
+    p.put(fill([(110, 33, 1), (118, 31.6), (128, 31, 1), (128, 35, 1), (118, 36.4), (110.6, 36, 1)]), "1e1622", v)
+    eyes(p, "cdb8a8")
+    p.put([(113, 34), (114, 33), (122, 33)], "1e1622")
+    folds(p, v, shell, (0, 1.6, (104, 30), (114, 30), (126, 27), (133, 29)))
+    for x, y in ((105, 33), (106, 37)):
+        p.put([(x, y)], shell[0], v)
+
+
 def head_brakeman(p, tones):
     """A railwayman's cap, its wheel in brass."""
     nape(p)
@@ -594,6 +725,68 @@ def head_airy(p, tones):
     p.put({q for q in band if (q[0], q[1] - 1) not in band}, RED[0])
     b = cel(p, fill([(85, 28.6), (97, 25.6), (112, 26.4), (128, 23.8), (144, 24.6), (139, 29), (126, 31), (112, 33.6), (96, 33)]), tones, turn=2)
     folds(p, b, tones, (0, 1.6, (112, 27.8), (126, 26), (138, 26)), (3, 1.5, (91, 30), (106, 31.4), (122, 29.4)))
+
+
+def head_plumed(p, shell, plume):
+    """The guard's open helm in the crown's colours: a gold brow, and a plume that has room behind it."""
+    m = p.part(fill([(119, 13), (116, 7.4), (104, 6.6), (90, 8), (79, 14), (72, 24), (68, 39, 1), (75, 32), (75, 43, 1), (82, 33), (83, 40, 1), (90, 28), (99, 19), (108, 15)]), plume[1], INK)
+    folds(p, m, plume, (2, 4, (110, 13), (92, 16), (81, 27), (76, 38)), (0, 2.6, (114, 8.6), (98, 8), (84, 13), (74, 25)), (3, 1.4, (108, 11.6), (92, 13), (80, 22), (73, 34)), (3, 1.4, (104, 15), (91, 20), (83, 31)), (0, 1.3, (106, 10), (92, 11), (80, 19)))
+    kept = dict(p.px)
+    head_guard(p, shell, plume)
+    p.px.update({q: c for q, c in kept.items() if q[0] < 97})
+    b = cel(p, brush([(97.6, 30), (111, 31.6), (128.6, 28.6)], 4, 4.6, 4), BRASS, turn=1)
+    p.put([(104, 30), (122, 29)], BRASS[3], b)
+    ridge = brush([(114, 12), (117, 20), (116.6, 28)], 2, 2.6, 2.6)
+    p.put(ridge, BRASS[1], set(p.px))
+    p.put({q for q in ridge if (q[0] - 1, q[1]) not in ridge}, BRASS[0])
+
+
+def head_circlet(p, down):
+    """A hoop of gold with the sun on it, a wing laid back from each temple; their own hair stands in it."""
+    for pts, w in (([(121, 21), (125, 13), (124, 4)], (4, 5, 1.4)), ([(123, 22), (129, 16), (131, 8)], (4, 4.4, 1.4))):
+        cel(p, brush(pts, *w), down[1:] + down[3:], turn=1)
+    head_bare(p)
+    b = cel(p, brush([(97.6, 24), (111, 27), (129, 22.6)], 3, 3.4, 3), BRASS, turn=1)
+    p.put([(104, 25), (110, 26)], BRASS[0], b)
+    gem = p.part(oval(125, 23, 3, 3.4), "f4cc50", INK)
+    p.put(oval(124.4, 22, 1.4, 1.6), "fff6c0", gem)
+    for pts, w in (([(108, 29), (98, 28), (88, 27)], (6, 5.4, 1.6)), ([(108, 26), (95, 22), (82, 19)], (7, 6.4, 1.6)), ([(109, 23), (96, 14), (80, 7)], (8, 7.4, 1.6))):  # its feathers, the longest over the rest
+        m = cel(p, brush(pts, *w), down, turn=2)
+        (x0, y0), (x1, y1), (x2, y2) = pts
+        line(p, [(x0 - 4, y0 + .6), (x1, y1 + 1), (x2 + 5, y2 + 1.6)], down[2], m)
+    p.put(oval(108, 25.6, 2.2, 2.4), BRASS[1])
+    p.put([(107, 24), (108, 24), (107, 25)], BRASS[0])
+
+
+def head_swept(p, shell, band, bone):
+    """Open like the guard's, every piece of it a scale of his; two horns laid back out of the wind."""
+    horn(p, [(119, 16), (112, 10), (101, 5.6), (89, 6)], (6, 5, 1.4), bone)
+    head_guard(p, shell, None)
+    dome = fill([(98.6, 30), (98, 22), (102.6, 14.6), (110, 11), (118, 12), (124.6, 17), (127, 24), (127, 29), (113, 32)])
+    p.put(scales(dome, 61), shell[3])
+    p.put(shift(scales(dome, 61), 0, -1) & {q for q in dome if q[0] > 111}, shell[0])
+    b = cel(p, brush([(97.6, 30), (111, 31.6), (128.6, 28.6)], 4, 4.6, 4), band, turn=1)
+    p.put([(104, 30), (122, 29)], band[3], b)
+    horn(p, [(111, 25), (98, 24), (84, 18), (72, 7)], (10, 7.4, 1.4), bone)
+
+
+def head_star(p, tones):
+    """Tall, soft, and nothing in it: it fell back over, and a star has gone with the tip."""
+    nape(p)
+    f = face(p)
+    ear(p)
+    locks(p)
+    shaded(p, {q for q in f if q[1] < 33})
+    crown = cel(p, fill([(100, 29), (102, 21), (99.6, 15.4), (93, 13.4), (86, 16), (81, 23), (76.6, 28, 1), (76, 19), (81, 11), (91, 7), (105, 7), (116, 11), (124, 19), (128, 26), (114, 30)]), tones, (1, -.8), 4)
+    folds(p, crown, tones, (3, 1.8, (104, 10), (110, 17), (111, 24)), (2, 2.6, (98, 9), (106, 14), (105, 25)), (3, 1.6, (92, 8), (87, 12), (81, 20)), (0, 1.8, (112, 11), (119, 17), (123, 23)), (0, 1.3, (98, 8), (89, 9), (82, 14)))
+    band = {q for q in crown if q[1] > 23 - (q[0] - 100) * .06 and q[0] > 96}
+    p.put(band, BRASS[1])
+    p.put({q for q in band if (q[0], q[1] - 1) not in band}, BRASS[0])
+    b = cel(p, fill([(83, 28), (96, 25.6), (112, 26.6), (129, 23.6), (146, 25), (140, 29.4), (127, 31), (112, 33.6), (95, 33)]), tones, turn=2)
+    folds(p, b, tones, (0, 1.6, (112, 28), (127, 26), (140, 26.4)), (3, 1.5, (90, 30), (105, 31.6), (122, 29.4)))
+    star(p, 117, 17, BRASS[0], 2)
+    star(p, 77, 28, BRASS[0])
+    p.put({(108, 12), (92, 11), (103, 20)}, BRASS[0], crown)
 
 
 def head_nightcap(p, tones):
@@ -1006,8 +1199,8 @@ def mourner():
     return four(back, body, arm)
 
 
-def cloak(p, tones, torn=False):
-    """Off the shoulders and out on the wind, over the scarf's ends."""
+def cloak(p, tones, torn=False, sewn=None):
+    """Off the shoulders and out on the wind, over the scarf's ends. `sewn(p, m)`: what is sewn on it."""
     pts = [(102, 50), (92, 58), (84, 74), (74, 96), (62, 116), (49, 131, 1), (57, 136), (62, 144, 1), (74, 141), (82, 149, 1), (95, 145), (106, 150, 1), (120, 145), (134, 149, 1), (138, 122), (135, 90), (130, 62), (124, 50)]
     m = fill(pts)
     if torn:
@@ -1022,6 +1215,8 @@ def cloak(p, tones, torn=False):
     elif tones is OCHRE:  # a patch, sewn by someone in a hurry
         patch = p.part(poly((76, 118), (85, 116), (87, 126), (78, 128)) & m, tones[2], tones[3])
         p.put({q for q in near(patch) if sum(q) % 3 == 0}, PAGE[1], m)
+    if sewn:
+        sewn(p, m)
     tail(p)
 
 
@@ -1096,6 +1291,156 @@ def jerkin(hide, cloth=None, linen=LINEN, trousers=EARTH, torn=False, points=Fal
     return four(lambda p: legs(p, trousers), body, arm, (lambda p: cloak(p, cloth, torn)) if cloth else tail)
 
 
+FERN = ramp("8aac5e 4a7845 2d553e 1c3530")
+
+
+def leaves(p, m):
+    """Sewn in rows from the hem up, one or two of them turned."""
+    for row, y in enumerate(range(142, 52, -8)):
+        for x in range(44 + row % 2 * 4, 142, 8):
+            leaf = fill([(x - 4, y - 5), (x, y - 7), (x + 4, y - 5), (x + 3.4, y + 1), (x - 1, y + 7, 1), (x - 4, y + 1)]) & m
+            tones = OCHRE if (row * 5 + x // 8 * 3) % 11 == 0 else FERN
+            p.put(near(leaf) & m, tones[3])
+            p.put(leaf, tones[1])
+            p.put({q for q in leaf if q[0] < x or q[0] < 84 + row}, tones[2])
+            line(p, [(x + 1, y - 5), (x, y + 3)], tones[0] if x > 70 else tones[1], leaf)
+
+
+def bark(p, far=False):
+    """A slab of it on a shoulder, broken off above."""
+    tones = ramp("c09a72 8a6248 5d4038 3a2a30")
+    pts = [(121, 58, 1), (121, 51, 1), (124, 47, 1), (127, 50, 1), (131, 45, 1), (133, 52, 1), (137, 51, 1), (139, 60), (137, 68, 1), (130, 66), (123, 64, 1)] if far else \
+        [(110, 52, 1), (107, 49, 1), (103, 44, 1), (101, 48, 1), (96, 43, 1), (94, 50, 1), (88, 49, 1), (86, 60), (84, 73, 1), (91, 71), (97, 74, 1), (103, 69), (109, 67, 1)]
+    m = cel(p, fill(pts), tones, turn=3)
+    grain = [[(126, 51), (127, 58), (126, 64)], [(131, 49), (132, 58), (131, 66)]] if far else [[(90, 51), (90, 60), (88, 71)], [(96, 47), (96, 58), (94, 72)], [(102, 48), (102, 58), (100, 70)], [(106, 52), (106, 60), (105, 67)]]
+    for way in grain:
+        line(p, way, tones[3], m)
+        line(p, moved(way, 1, 0), tones[0], m)
+    moss = {q for q in m if (q[0], q[1] + 3) not in m and (q[0] * 7) % 5 < 3}
+    p.put(moss, FERN[1])
+
+
+def stalker():
+    """The deep wood's: soft hide, a cloak sewn of leaves, bark on the shoulders."""
+    hide = ramp("b08a62 7c5a44 553c38 362830")
+
+    def body(p):
+        far_arm(p, hide)
+        bracer(p, hide, True)
+        chest = trunk(p, FERN)
+        shirt(p, chest, hide, FERN[3])
+        for y in (62, 67):  # a peg through a loop
+            line(p, [(114, y), (122, y)], PAGE[2], chest)
+        for x, y, d in ((104, 87, 13), (111, 88, 14), (118, 87, 13), (125, 85, 13)):  # big ones at the belt
+            leaf = p.part(fill([(x - 4, y), (x + 4, y - 1), (x + 4, y + d * .5), (x, y + d, 1), (x - 4, y + d * .5)]), FERN[1], INK)
+            p.put({q for q in leaf if q[0] < x}, FERN[2])
+            line(p, [(x + 1, y), (x, y + d - 4)], FERN[0], leaf)
+        belt(p)
+        bark(p, True)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, hide)
+        bracer(p, hide)
+        bark(p)
+    return four(lambda p: legs(p, EARTH), body, arm, lambda p: cloak(p, FERN, sewn=leaves))
+
+
+def reeds(p):
+    """Standing round the neck like rays, a bulrush among them here and there."""
+    for i, turn in enumerate(range(176, 372, 7)):
+        far = (31, 40, 35)[i % 3] - (6 if turn > 300 else 0)
+        dx, dy = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        foot, tip = (114 + dx * 10, 57 + dy * 6), (114 + dx * far, 57 + dy * far * .82)
+        if i % 5 == 2:
+            bulrush(p, foot, tip, 4)
+        else:
+            cel(p, brush([foot, tip], 3.4, 3, .8), REED if i % 2 else REED[1:] + REED[3:], turn=1)
+
+
+def touch_fen(p):
+    """The reeds' feet, bound; and lights in the hem that nobody sewed there."""
+    band = brush([(101, 55), (109, 61), (120, 62), (131, 56)], 4.6, 5, 4.6)
+    cel(p, band, REED[1:] + REED[3:], turn=1)
+    for x in range(100, 134, 3):
+        line(p, [(x, 52), (x + 1, 66)], REED[3], band)
+    for x, y, r in ((97, 138, 1.8), (105, 128, 1.2), (110, 143, 1.6), (131, 141, 1.8), (135, 130, 1.2), (128, 121, 1)):
+        p.put(oval(x, y, r + 1.4, r + 1.4), "5f8a4a")
+        p.put(oval(x, y, r, r), "dff0a0")
+
+
+def nightjar():
+    """Midnight leather, strapped across, and a wing of barred feathers over the near shoulder."""
+    hide = ramp("667ca6 384774 252d54 181b38")
+    jet = ramp("565070 383450 262238 181526")
+
+    def body(p):
+        far_arm(p, jet)
+        bracer(p, hide, True)
+        chest = trunk(p, hide)
+        shirt(p, chest, jet, hide[3])
+        for way in ([(101, 60), (113, 74), (128, 90)], [(131, 62), (118, 76), (104, 92)]):  # its straps
+            strap = cel(p, brush(way, 4, 4, 4) & chest, jet, turn=1)
+            p.put({q for q in stroke(way) if q[0] % 4 == 0}, IRON[0], strap)
+        clasp(p, 116.6, 77, IRON, 3)
+        belt(p)
+        pauldron(p, hide, jet, far=True)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, jet)
+        bracer(p, hide)
+        for foot, tip in (((108, 60), (106, 84)), ((104, 60), (99, 94)), ((99, 60), (91, 103)), ((94, 60), (83, 108)), ((90, 58), (76, 104)), ((87, 56), (72, 92))):
+            plume(p, foot, tip, 7.4)
+        for foot, tip in (((109, 52), (107, 71)), ((103, 50), (99, 76)), ((97, 50), (90, 78)), ((92, 52), (81, 76)), ((89, 54), (76, 68))):
+            plume(p, foot, tip, 7.4)
+        for foot, tip in (((108, 48), (107, 58)), ((103, 46), (100, 61)), ((97, 46), (91, 62)), ((93, 49), (84, 60))):
+            plume(p, foot, tip, 6.6)
+    return four(lambda p: legs(p, jet), body, arm)
+
+
+def broad(p, far=False):
+    """A shoulder of two plates, half as broad again as whoever is under it."""
+    upper = [(120, 50), (126, 45), (135, 45), (142, 51), (144, 60, 1), (133, 62), (122, 59)] if far else [(112, 51), (105, 44), (94, 42), (84, 46), (77.6, 55), (76, 66, 1), (88, 69), (101, 67), (111, 61, 1)]
+    lower = [(122, 58), (133, 60), (144, 59), (143, 70, 1), (133, 72), (124, 68, 1)] if far else [(77, 64), (89, 67), (101, 65), (110, 60), (107, 72), (98, 78), (86, 80), (77, 77, 1)]
+    cel(p, fill(lower), FORGED, turn=2)
+    m = cel(p, fill(upper), FORGED, (1, -.8), 4)
+    if far:
+        folds(p, m, FORGED, (0, 2, (127, 48), (135, 49), (140, 55)), (2, 2.4, (122, 53), (124, 58)))
+        seam(p, [(122, 60), (133, 62.4), (144, 61)])
+    else:
+        folds(p, m, FORGED, (0, 2.4, (92, 46), (101, 47), (108, 54)), (2, 5, (81, 56), (80, 64)), (3, 1.4, (99, 43), (94, 53), (92, 68)))
+        seam(p, [(76.6, 67), (88, 70), (101, 68), (110, 62)])
+
+
+def forged():
+    """Copper-red plate with the forge still in its seams, and shoulders one has to turn at a door."""
+    def body(p):
+        far_arm(p, FORGED, (11.6, 11, 8))
+        bracer(p, FORGED, True)
+        skirt = cel(p, fill([(101, 78), (99, 90), (96, 104, 1), (106, 107), (118, 106), (133, 102, 1), (129, 89), (126, 78)]), FORGED, (1, -.6), 4)
+        line(p, [(114, 86), (114, 106)], FORGED[3], skirt)
+        for way in ([(98, 92), (112, 95), (129, 91)], [(97, 99), (112, 102), (131, 97)]):  # tassets
+            line(p, way, FORGED[3], skirt)
+            line(p, moved(way, 0, 1), FORGED[0], skirt)
+        chest = cel(p, fill([(102, 50), (97.6, 57), (98, 67), (102, 79, 1), (113, 82), (126, 79, 1), (131.6, 67), (130.6, 57), (124, 50), (113, 48)]), FORGED, (1, -.7), 5)
+        folds(p, chest, FORGED, (2, 5, (101, 56), (103, 67), (107, 77)), (0, 3.4, (126, 60), (127, 67), (123, 74)))
+        line(p, [(119, 62), (120, 70), (117, 80)], FORGED[3], chest)
+        line(p, [(120, 62), (121, 70), (118, 80)], FORGED[0], chest)
+        p.put(brush([(101, 56), (110, 63), (120, 64), (131, 57)], 3, 4.4, 3), HOT[3], chest)  # at the throat, where the neck piece meets the breast
+        p.put(brush([(101, 56), (110, 63), (120, 64), (131, 57)], 1.6, 2.8, 1.6), HOT[2], chest)
+        p.put(brush([(106, 60), (111, 63), (120, 63.6), (127, 60)], 1, 1.4, 1), HOT[0], chest)
+        belt(p)
+        broad(p, True)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, FORGED, (12.8, 11.8, 8.4))
+        bracer(p, FORGED)
+        broad(p)
+    return four(lambda p: greaves(p, FORGED, FORGED[1:] + FORGED[3:]), body, arm)
+
+
 def touch_cow(p):
     """It smells of adventure: one patch still has the cow's own coat."""
     patch = p.part(poly((118, 88), (127, 86), (128.4, 96), (119, 98)), PAGE[1], DEER[3])
@@ -1149,13 +1494,15 @@ def oilcoat(tones):
     return four(back, body, arm)
 
 
-def robe(tones, trim, sash, touch, fur=False):
-    """To the ground, wide sleeves, a band down the front."""
+def robe(tones, trim, sash, touch, fur=False, behind=None):
+    """To the ground, wide sleeves, a band down the front. `behind`: what stands up at its back."""
     gown = [(102, 50), (98, 58), (99, 68), (102, 78), (98, 98), (92, 122), (86, 148, 1), (98, 152), (112, 150), (128, 153), (143, 149, 1), (138, 124), (131, 98), (126, 78), (130.6, 67), (130, 57), (124, 50), (113, 48)]
 
     def back(p):
         m = cel(p, fill([(100, 70), (90, 104), (74, 138), (70, 149, 1), (84, 150), (100, 148), (120, 100), (124, 70)]), tones[2:] + tones[3:] * 2, turn=3)
         folds(p, m, tones, (3, 1.8, (94, 104), (86, 126), (78, 148)))
+        if behind:
+            behind(p)
 
     def body(p):
         s = cel(p, fill([(122, 52), (131, 56), (137, 68), (147, 72), (147, 84), (142, 97), (134, 102, 1), (130, 88), (124, 74)]), tones, (1, -.6), 4)
@@ -1286,6 +1633,16 @@ def touch_stars(p):
     p.put(oval(126.6, 66, 3, 3) - oval(128, 65, 2.8, 2.8), BRASS[0])
 
 
+def touch_night(p):
+    """Paler towards the foot, as the sky is, and more in it than one first counts."""
+    for x, y in ((102, 112), (133, 130), (113, 96), (139, 84)):
+        star(p, x, y, BRASS[0], 2)
+    for x, y in ((98, 136), (110, 128), (129, 106), (104, 143), (136, 142), (131, 68)):
+        star(p, x, y, BRASS[1])
+    p.put({(106, 104), (114, 118), (96, 122), (127, 118), (132, 94), (115, 140), (142, 92), (128, 140)}, BRASS[0])
+    clasp(p, 126, 57)
+
+
 def touch_frost(p):
     for x, y in ((102, 114), (110, 134), (133, 132), (128, 106), (98, 136), (127, 68)):
         flake(p, x, y, ICE[1])
@@ -1398,6 +1755,20 @@ def touch_gilded(p):
     m = p.part(fill([(119, 62, 1), (127, 61, 1), (127, 67), (123, 73.6, 1), (119, 68)]), "4a62a4", INK)
     p.put({q for q in m if q[0] > 122}, "6f8cd0")
     star(p, 123, 66, BRASS[0])
+
+
+def touch_crown(p):
+    """The crown's own, small and plain on the breast."""
+    m = p.part(poly((117, 60), (120, 65), (122.6, 58.6), (125.6, 64.6), (128, 59.4), (127.6, 71), (118, 71.6)), BRASS[1], INK)
+    p.put({q for q in m if (q[0] - 1, q[1]) not in m or (q[0], q[1] - 1) not in m}, BRASS[0])
+    p.put(box(118, 69, 10, 2), BRASS[2], m)
+
+
+def touch_dawn(p):
+    """Half a sun, coming up over the breast."""
+    m = p.part({q for q in oval(122.6, 70, 6.4, 7.4) if q[1] < 70}, BRASS[1], INK)
+    p.put({q for q in oval(121, 69, 4, 5) if q[1] < 70}, BRASS[0], m)
+    line(p, [(115, 71), (130, 70)], BRASS[2])
 
 
 def touch_ember(p):
@@ -1544,6 +1915,92 @@ def wand(p):
     cel(p, brush([(74, 67), (72.4, 64)], 3.4, 3.4, 3.4), BRASS, turn=1)
 
 
+def greatsword(p):
+    """Up on the shoulder: on the ground it would come to their chin."""
+    rod(p, [(93.6, 113), (87, 93), (84, 84)], (3.4, 3.4, 3.4), LEATHER)
+    for y in (99, 104, 109):
+        line(p, [(86, y), (94, y - 2)], LEATHER[3], brush([(93.6, 113), (87, 93)], 3.4, 3.4, 3.4))
+    cel(p, oval(94.4, 115.4, 3.6, 3.6), BRASS, turn=1)
+    m = p.part(poly((80, 84), (88.6, 81), (68, 14), (59.6, 3), (59.4, 17)), METAL[1], INK)
+    p.put(poly((80, 84), (84.4, 82.6), (63.6, 15.6), (59.6, 3), (59.4, 17)) & m, METAL[2])
+    p.put(edge(m, 1, 0), METAL[0])
+    line(p, [(83.6, 79), (67.6, 28)], METAL[3], m)
+    line(p, [(84.6, 79), (68.6, 28)], METAL[0], m)
+    cel(p, brush([(71, 88.6), (84, 84), (97, 79.6)], 3, 4.4, 3), BRASS, turn=1)
+    for q in ((71, 88.6), (97, 79.6)):
+        cel(p, oval(*q, 2.2, 2.2), BRASS, turn=1)
+    p.put(oval(84.4, 83.6, 1.6, 1.4), BRASS[0])
+
+
+def spear(p):
+    m = rod(p, [(93, 157), (88, 100), (81, 30)], (3.4, 3.4, 3.2))
+    line(p, [(90, 128), (88.6, 112)], WOOD[3], m)
+    cel(p, brush([(93, 151), (93.4, 157)], 3.6, 3.8, 3), METAL, turn=1)
+    for x, y in ((77, 47), (81, 50), (85, 48)):  # its tassel
+        p.part(brush([(82.4, 38), (x + 1, 42), (x, y)], 2.4, 3.4, 1), RED[1], INK)
+        line(p, [(82.4, 39), (x + 1, 45)], RED[0])
+    cel(p, brush([(79.6, 37.4), (85.4, 36.4)], 3.4, 3.4, 3.4), BRASS, turn=1)
+    c = p.part(fill([(81, 34, 1), (75.4, 23), (76, 17), (78.4, 3, 1), (84.6, 16), (85.4, 22), (84, 33.6, 1)]), METAL[1], INK)
+    p.put(poly((82, 35), (74, 23), (75, 16), (78.4, 3)) & c, METAL[2])
+    p.put(edge(c, 1, 0), METAL[0])
+    line(p, [(78.8, 7), (82, 33)], METAL[3], c)
+
+
+def mace(p):
+    """Its head on the ground: a plate to each side, two seen aslant, and the front one by its edge."""
+    rod(p, [(88.6, 80), (86, 112), (84.4, 127)], (3.4, 3.4, 3.6))
+    cel(p, oval(88.8, 79.6, 2.6, 2.6), BRASS, turn=1)
+    for y in (102, 107, 112):
+        line(p, [(84, y), (90, y - 1.4)], WOOD[3])
+    for tone, *pts in ((2, (81, 128), (75, 131), (67.4, 140), (69, 145.6), (75.6, 147.6), (78, 153), (82, 155)), (1, (86, 128), (92.4, 130), (100, 139), (98.8, 144), (92, 146.4), (90, 152), (86, 155)),
+                       (3, (82, 129), (78, 132), (73.4, 140), (74.4, 144), (79, 147), (80, 153), (83, 155)), (2, (86, 129), (90, 131), (94.6, 139), (93.6, 143), (89.4, 146), (88, 152), (85, 155))):
+        m = p.part(poly(*pts), METAL[tone], INK)
+        p.put(edge(m, 0, -1), METAL[tone - 1])
+    m = p.part(poly((81.4, 128), (86.4, 127.6), (87, 147), (84.4, 158), (82, 147)), METAL[1], INK)
+    p.put(edge(m, 1, 0), METAL[0])
+    p.put(edge(m, -1, 0), METAL[2])
+    cel(p, brush([(79.4, 127), (90, 126)], 3.6, 4, 3.6), BRASS, turn=1)
+
+
+def rapier(p):
+    m = p.part(poly((85, 103), (88.6, 103), (82.6, 157), (81.4, 157)), METAL[1], INK)
+    p.put(edge(m, 1, 0), METAL[0])
+    p.put(edge(m, -1, 0), METAL[2])
+    cel(p, brush([(76, 97.6), (86, 101), (97, 99.6)], 2, 2.8, 2), BRASS, turn=1)
+    for pts in ([(97, 99.6), (99, 91), (95.6, 83), (89, 80)], [(94, 100), (94.6, 92), (90, 87)]):  # the basket round the knuckles
+        cel(p, brush(pts, 1.8, 2, 1.8), BRASS, turn=1)
+    cel(p, fill([(80, 101, 1), (86.6, 99.6), (93.6, 101, 1), (91, 105.6), (87, 107, 1), (82.6, 105.6)]), BRASS, turn=2)
+    rod(p, [(88, 83), (87, 98)], (2.8, 3, 3), RED)
+    cel(p, oval(88.4, 80.4, 2.8, 2.8), BRASS, turn=1)
+
+
+def scythe(p):
+    m = rod(p, [(94, 157), (88, 100), (84, 58), (84, 17)], (3.4, 3.6, 3.4))
+    line(p, [(90.4, 128), (88.6, 112)], WOOD[3], m)
+    cel(p, brush([(93.4, 152), (94, 157)], 3.8, 3.8, 3.4), METAL, turn=1)
+    rod(p, [(86, 76), (79, 74.6)], (3, 3, 3))
+    c = p.part(fill([(86, 14, 1), (75, 8), (61, 8.4), (50, 16), (43, 30, 1), (53, 22.6), (63, 18.6), (74, 18.4), (86, 23, 1)]), METAL[1], INK)
+    p.put({q for q in c if (q[0], q[1] - 4) not in c}, METAL[2])
+    p.put({q for q in c if (q[0], q[1] + 2) not in c}, METAL[0])
+    line(p, [(84, 17), (74, 13), (62, 13), (53, 18.6)], METAL[3], c)
+    cel(p, brush([(83.6, 11), (84, 25)], 4.6, 4.6, 4.6), BRASS, turn=1)
+
+
+def crossbow(p):
+    """Its nose to the ground, unspanned: the string lies home."""
+    line(p, [(65, 122), (84.6, 124), (103, 119)], PAGE[2])
+    rod(p, [(89.6, 78), (87.4, 92), (86, 112), (84.4, 142)], (5.4, 4, 4.4))
+    line(p, [(86.8, 104), (85.4, 134)], WOOD[3])
+    c = p.part(brush([(84.4, 142), (84, 149)], 7, 7, 7) - brush([(84.4, 143), (84.2, 148)], 3.4, 3.4, 3.4), IRON[2], INK)  # the stirrup, for a foot
+    p.put(edge(c, 1, 0), IRON[1])
+    m = cel(p, brush([(64, 121), (71, 131), (84.8, 137)], 2.6, 4.4, 5.4) | brush([(84.8, 137), (98, 128), (104, 118)], 5.4, 4.4, 2.6), METAL, turn=2)
+    p.put({q for q in m if (q[0], q[1] + 1) not in m}, METAL[0])
+    cel(p, box(82, 132, 6, 8), BRASS, turn=1)
+    cel(p, box(84, 114, 4, 5), IRON, turn=1)
+    p.part(brush([(88, 86), (87, 99)], 5, 5, 5), LEATHER[1], INK)
+    p.part(brush([(91, 107), (89.4, 114)], 1.8, 1.8, 1.6), IRON[2], INK)
+
+
 def sparks(p):
     for a, b, r in ((57, 45, 2), (81, 48, 1), (56, 63, 1), (75, 42, 1)):
         star(p, a, b, METAL[0], r)
@@ -1615,6 +2072,59 @@ def buckler(p):
     p.put({q for q in stroke([(148, 83), (151.6, 87), (155.6, 82)])}, RED[3], b)
 
 
+def round_shield(p):
+    """Planks in an iron hoop, and a boss over the fist."""
+    outer = oval(151, 86, 20, 21)
+    m = faced(p, outer, 3)
+    p.put(m, WOOD[1])
+    p.put({q for q in m if (q[0] - 6, q[1] + 3) not in m}, WOOD[2])
+    for x in (138, 145, 151, 158, 164):
+        line(p, [(x, 62), (x, 110)], WOOD[3], m)
+        line(p, [(x + 1, 62), (x + 1, 110)], WOOD[0], m)
+    for c in ([(141, 78), (141, 84)], [(161, 92), (161, 99)], [(148, 101), (148, 104)], [(155, 68), (155, 72)]):
+        line(p, c, WOOD[3], m)
+    rivets(p, [(round(151 + 18.2 * math.cos(math.radians(a))), round(86 + 19.2 * math.sin(math.radians(a)))) for a in range(22, 382, 45)])
+    cel(p, oval(151.6, 86, 8, 8.6), METAL, turn=3)
+    cel(p, oval(152, 85.4, 4.6, 5), METAL, turn=2)
+
+
+def heater(p):
+    """A knight's, its chief painted in somebody's colours."""
+    m = faced(p, fill([(133, 65, 1), (151, 63.6), (169, 65, 1), (169, 85), (164, 102), (151.4, 120, 1), (138, 102), (133, 85)]), 2)
+    p.put({q for q in m if q[0] < 151}, METAL[2])
+    p.put({q for q in m if (q[0] - 3, q[1]) not in m}, METAL[3])
+    for c in ([(143, 96), (147, 102)], [(158, 92), (161, 87)]):
+        line(p, c, METAL[3], m)
+    chief = {q for q in m if q[1] < 81}
+    p.put(chief, RED[1])
+    p.put({q for q in chief if q[0] < 151}, RED[2])
+    p.put({q for q in chief if q[1] < 68 and q[0] >= 151}, RED[0])
+    bar = {q for q in m if 81 <= q[1] < 85}
+    p.put(near(bar) & m, INK)
+    p.put(bar, BRASS[1])
+    p.put({q for q in bar if q[1] == 81}, BRASS[0])
+    p.put({q for q in bar if q[0] < 151 and q[1] > 82}, BRASS[2])
+    rivets(p, ((135, 67), (151, 65), (167, 67), (134, 84), (168, 84), (142, 107), (160, 107), (151, 118)))
+
+
+def tome(p):
+    """Open on their hand, its boards worn at the corners."""
+    b = cel(p, fill([(127, 66, 1), (140, 64), (150, 68, 1), (161, 62), (175, 61, 1), (177, 88, 1), (164, 90), (152, 96, 1), (141, 92), (128, 93, 1)]), METAL, turn=2)
+    for q in (((127, 66), (133, 65), (127.4, 72)), ((175, 61), (169, 61.4), (175.6, 67)), ((128, 93), (128, 87), (134, 92.4)), ((177, 88), (176.6, 82), (171, 88.6))):
+        p.put(poly(*q) & b, BRASS[1])
+    for pts, tone in (([(130, 62, 1), (141, 60.4), (150, 65, 1), (151, 91.6, 1), (142, 87.6), (131, 88.6, 1)], 2), ([(150, 65, 1), (160, 58.6), (172, 57.6, 1), (173.6, 84, 1), (162, 85.6), (151, 91.6, 1)], 1)):
+        m = p.part(fill(pts), PAGE[tone - 1], INK)
+        p.put({q for q in m if (q[0], q[1] + 2) not in m}, PAGE[2])
+        p.put({q for q in m if abs(q[0] - 150.5) < 2}, PAGE[2])
+    for y in range(4):  # what is written: lines, and a drawing nobody should try at home
+        line(p, [(133, 67 + 5 * y), (141, 65.6 + 5 * y), (147, 68.4 + 5 * y)], PAGE[3])
+    for y in (3, 4):
+        line(p, [(154, 68.4 + 5 * y), (161, 64.4 + 5 * y), (170, 63.4 + 5 * y)], PAGE[3])
+    p.put(oval(162.4, 70, 5, 5) - oval(162.4, 70, 3.8, 3.8), PAGE[3])
+    p.put(oval(162.4, 70, 1.4, 1.4), PAGE[3])
+    p.part(brush([(151, 90), (152.4, 97), (151, 104)], 2.4, 2.6, 2.2), RED[1], INK)
+
+
 def mantle(p):
     """Moss and scale, thrown over the arm that turns the blow aside."""
     m = cel(p, fill([(131, 74, 1), (140, 70), (150, 69), (159, 74, 1), (162, 92), (166, 110), (171, 125, 1), (163, 121), (160, 131, 1), (153, 123), (147, 134, 1), (141, 123), (133, 129, 1), (132, 108), (129, 90)]), METAL, (1, -.5), 4)
@@ -1651,6 +2161,24 @@ def lamp(p):
     p.put(box(143, 96, 2, 15) | box(156, 96, 2, 15), METAL[1])
 
 
+def jar(p):
+    """A pickling jar by a loop of string, a cloth tied over its mouth."""
+    cel(p, brush([(144, 92), (146, 82), (151, 79), (156, 82), (158, 92)], 1.8, 1.8, 1.8), METAL, turn=1)
+    cel(p, fill([(141, 97), (138, 102), (138, 114), (142, 119), (160, 119), (164, 114), (164, 102), (161, 97)]), METAL[1:] + METAL[3:], turn=2)
+    p.put(brush([(141, 102), (141, 113)], 1.6, 1.8, 1.4), METAL[0])
+    cel(p, fill([(139, 99, 1), (141, 91), (151, 88.6), (161, 91), (163, 99, 1), (157, 97), (151, 99), (145, 97)]), METAL, turn=2)
+    p.put(brush([(141, 93.6), (151, 95), (161, 93.6)], 1.4, 1.4, 1.4), METAL[3])
+
+
+def jar_mark(p):
+    """What moved into it."""
+    p.put(fill([(144, 101), (141, 104), (141, 113), (144, 117), (158, 117), (161, 113), (161, 104), (158, 101)]), "16323a")
+    for r, tone in ((7.4, "1f5049"), (5.4, "39785a"), (4, "a8ca74"), (2.4, "f4fad8")):
+        p.put(oval(151, 109, r, r * .94), tone)
+    for x, y in ((144.4, 104), (157.6, 113.6), (158, 104.6)):
+        p.put(oval(x, y, .9, .9), "a8ca74")
+
+
 def lamp_mark(p):
     """Its flame, which nobody lit, blue behind the glass."""
     glass = box(145, 96, 11, 15)
@@ -1668,11 +2196,34 @@ def letter(p):
     p.put(edge(m, 0, 1) | edge(m, -1, 0), PAGE[2])
 
 
-WEAPONS = {"sword": sword, "axe": axe, "hammer": hammer, "dagger": dagger, "bow": bow, "staff": staff, "wand": wand}
-SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "mantle": mantle}
+def door(p):
+    """The door of a furnace, with the fire still behind its two slits."""
+    m = faced(p, fill([(131.6, 65, 1), (141, 63), (150, 62.4), (160, 63), (168.4, 65, 1), (169, 96), (168.4, 128, 1), (150, 130), (131.6, 128, 1), (131, 96)]))
+    p.put({q for q in m if (q[0] - 6, q[1]) not in m}, METAL[2])
+    p.put({q for q in m if (q[0] + 4, q[1]) not in m}, METAL[3])
+    for y in (75, 91):
+        p.put(box(137, y - 1, 26, 1) | box(137, y - 1, 1, 11), METAL[3], m)
+        p.put(box(137, y + 10, 27, 1) | box(163, y, 1, 11), METAL[0], m)
+        p.put(box(138, y, 25, 10), INK)
+        p.put(box(140, y + 2, 21, 6), HOT[3])
+        p.put(box(140, y + 3, 20, 4), HOT[2])
+        p.put(box(141, y + 4, 15, 2), HOT[1])
+        p.put(box(142 + y // 20, y + 4, 6, 1), HOT[0])
+    p.part(box(143, 111, 17, 5), METAL[1], INK)  # the latch
+    p.put(box(143, 115, 17, 1), METAL[3])
+    p.part(oval(146, 113, 3.4, 4), METAL[0], INK)
+    rivets(p, ((135, 69), (150, 67), (165, 69), (135, 122), (150, 125), (165, 122)))
+
+
+WEAPONS = {"sword": sword, "axe": axe, "hammer": hammer, "dagger": dagger, "bow": bow, "staff": staff, "wand": wand,
+           "greatsword": greatsword, "spear": spear, "mace": mace, "rapier": rapier, "scythe": scythe, "crossbow": crossbow}
+SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "round": round_shield, "heater": heater, "tome": tome, "door": door, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
+ENAMEL = ramp("fffcf2 f0e2cc c2ac9e 84707a")
+BRIGHT = ramp("fefcfa dcdce8 a6a8bc 6a6c86")
+STARRY = ramp("7d8fd6 39488f 272f68 191b46")
 SAIL, DEER = ramp("98bcd8 5482aa 3a5c82 283c5c"), ramp("cf9a5c 96653e 694434 42292c")
 HEADS = {
     "Human-Worker-Red": (head_bare,),
@@ -1684,9 +2235,17 @@ HEADS = {
     "Warrior-Blackiron": (head_horned, BLACK, ramp("b2b6c4 7a7e92 545668 383a4c"), ramp("d08a5c 8a4e38 5c3230 3a2028"), False, ("ffe08a", "f09040")),
     "Guard-Warden": (head_guard, STEEL, TEAL, ramp("d8fff6 62c8c4 34888e 1f5a66")),
     "Mage-Frost": (head_fur, FROST, ICE),
+    "Mage-Star": (head_star, STARRY),
+    "Guard-Dawn": (head_circlet, ENAMEL),
+    "Warrior-Dragon": (head_swept, JADE, COPPER, ramp("fff0c4 dcb878 a47c58 684a48")),
+    "Guard-Crown": (head_plumed, BRIGHT, ramp("f8906a cc3c3c 922a3a 561b32")),
     "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
+    "Wild-Stag": (head_stag, FERN, ramp("fff4d8 dcc7a0 a58c78 685260")),
+    "Wild-Ember": (head_forged, FORGED),
+    "Wild-Bird": (head_nightjar, ramp("6c82ac 3c4c7c 283158 1a1d3c")),
+    "Wild-Fen": (head_fen, ramp("b9b07c 8a8458 5d5d48 383c3c")),
     "Own-Crown": (head_crown,),
 }
 BODIES = {
@@ -1704,6 +2263,7 @@ BODIES = {
     "Archer-Oilskin": (oilcoat, SAIL),
     "Archer-Ranger": (jerkin, ramp("bd9a68 86683f 5c4736 3a2d30"), GREEN, ramp("ece4c4 c4b896 968a7c 675e62"), EARTH, False, True, touch_ranger),
     "Mage-Midnight": (robe, NIGHT, BRASS, BRASS, touch_stars),
+    "Mage-Star": (robe, STARRY, BRASS, VIOLET, touch_night),
     "Mage-Frost": (robe, FROST, ICE, ICE, touch_frost, True),
     "Mage-Silk": (robe, SILK, ramp("ffffff e2e4ee b0b4ca 777c98"), ramp("a596cc 74649c 524674 362e52"), touch_silk),
     "Mage-Cyan": (jerkin, SLATE, ramp("90d4c4 46a096 2c6c70 1f4552"), ramp("86c4c4 3f8389 2b5a66 1f3a48"), EARTH, False, False, touch_nobody),
@@ -1711,9 +2271,15 @@ BODIES = {
     "Soldier-Blue": (hauberk, ramp("86aae0 4668b4 304788 212c5c"), badge_resigned, ramp("6c8cc8 38549a 283a74 1c2450")),
     "Warrior-Scaled": (plate, JADE, ramp("f0c698 bf8656 865840 563634"), COPPER, touch_none, True),
     "Warrior-Gilded": (plate, ramp("fbf8f2 d2d0da 9c98ac 646079"), BRASS, NIGHT, touch_gilded),
+    "Guard-Dawn": (plate, ENAMEL, BRASS, ramp("fdec94 f0c24a c88a34 885030"), touch_dawn),
+    "Guard-Crown": (plate, BRIGHT, BRASS, ramp("e8705a bc3640 84263a 501a30"), touch_crown),
     "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
+    "Wild-Stag": (stalker,),
+    "Wild-Ember": (forged,),
+    "Wild-Bird": (nightjar,),
+    "Wild-Fen": (robe, ramp("6f8f5c 45664c 2c4a42 1b3036"), REED[1:] + REED[3:], REED, touch_fen, False, reeds),
     "Own-Mantle": (royal, False),
     "Own-Gown": (royal, True),
     "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), ramp("dc6a6c a03040 722238 481830"), badge_crown),
@@ -1747,7 +2313,7 @@ def bare(paint, *args):
 
 
 # The hats that let hair out; from under the others only a braid finds its way.
-HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Own-Crown"]
+HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple", "Archer-Airy", "Mage-Star", "Wild-Fen", "Guard-Dawn", "Own-Crown"]
 
 
 def heads():
@@ -1803,7 +2369,8 @@ def paired(pictures):
 def layers():
     out = {**bare_skin(), **heads(), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
            "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark),
-           "shield/lamp_held": held(lamp).image(), "shield/lamp_mark": bare(lamp_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
+           "shield/lamp_held": held(lamp).image(), "shield/lamp_mark": bare(lamp_mark),
+           "shield/jar_held": held(jar).image(), "shield/jar_mark": bare(jar_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
            "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
     for name, (make, *look) in BODIES.items():
         for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
@@ -1852,7 +2419,7 @@ def leads(art):
     attack = {n: nearest(art["weapon/%s_rest" % n], 40, 100) for n in WEAPONS}
     armour = {n: nearest(art["shield/%s_mark" % n], 176, 84) for n in SHIELDS}
     attack["none"], armour["none"] = nearest(art["hands/bare"], 40, 80), nearest(art["hands/bare"], 180, 100)
-    for n in ("orb", "lamp"):
+    for n in ("orb", "lamp", "jar"):
         armour[n] = nearest(art["shield/%s_held" % n], 176, 84)
     return {"attack": attack, "armour": armour, "load": nearest(art["satchel"], 58, 131)}
 

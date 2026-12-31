@@ -325,7 +325,7 @@ static func ruins(done: Array) -> Array[Dictionary]:
 		for ruin: Dictionary in project_entry.get("ruins", []):
 			var door: Array = ruin.get("door", [-1, -1])
 			out.append({
-				"rect": _rect(ruin["rect"]),
+				"rect": rect_of(ruin["rect"]),
 				"door": Vector2i(int(door[0]), int(door[1])),
 				"project": project_entry["id"],
 				"home": String(ruin.get("home", "")),
@@ -334,7 +334,7 @@ static func ruins(done: Array) -> Array[Dictionary]:
 
 
 ## town.json's [x0, y0, x1, y1] (corners included) as a rect of cells.
-static func _rect(corners: Array) -> Rect2i:
+static func rect_of(corners: Array) -> Rect2i:
 	return Rect2i(int(corners[0]), int(corners[1]), int(corners[2]) - int(corners[0]) + 1, int(corners[3]) - int(corners[1]) + 1)
 
 
@@ -397,7 +397,7 @@ static func sites(done: Array) -> Array[Dictionary]:
 	for candidate: Dictionary in age(building_age(done)).get("projects", []):
 		if candidate["id"] in done or not candidate.has("site"):
 			continue
-		out.append({"project": candidate["id"], "rect": _rect(candidate["site"])})
+		out.append({"project": candidate["id"], "rect": rect_of(candidate["site"])})
 	return out
 
 
@@ -448,11 +448,11 @@ const SEEN := Vector2i(9, 4)
 static func project_center(project_id: String) -> Vector2i:
 	var entry := built(project_id)
 	if entry.has("house"):
-		var stands := _rect(entry["house"]["rect"])
+		var stands := rect_of(entry["house"]["rect"])
 		return stands.position + (stands.size - Vector2i.ONE) / 2
 	var ruins: Array = entry.get("ruins", [])
 	if not ruins.is_empty():
-		var main := _rect(ruins[0]["rect"])
+		var main := rect_of(ruins[0]["rect"])
 		return main.position + (main.size - Vector2i.ONE) / 2
 	var cells: Array[Vector2i] = []
 	for cell: Array in entry["tiles"]:
@@ -477,11 +477,11 @@ static func footprint(project_id: String) -> Array[Rect2i]:
 	var entry := built(project_id)
 	var out: Array[Rect2i] = []
 	if entry.has("house"):
-		out.append(_rect(entry["house"]["rect"]))
+		out.append(rect_of(entry["house"]["rect"]))
 	for ruin: Dictionary in entry.get("ruins", []):
-		out.append(_rect(ruin["rect"]))
+		out.append(rect_of(ruin["rect"]))
 	if entry.has("site"):
-		out.append(_rect(entry["site"]))
+		out.append(rect_of(entry["site"]))
 	for cell: Array in entry.get("tiles", []):
 		var at := Vector2i(int(cell[0]), int(cell[1]))
 		if not out.any(func(rect: Rect2i) -> bool: return rect.has_point(at)):
@@ -512,11 +512,11 @@ static func brings(project_id: String) -> Array[String]:
 ## the ruins of what isn't rebuilt yet, the sites of what's planned and the
 ## houses each finished age raises included.
 static func town_patches(done: Array) -> Dictionary:
-	var out := {}
+	var out := land(done)
 	for ruin: Dictionary in ruins(done):
 		out.merge(ruin_tiles(ruin), true)
 	out.merge(stall_crates(done), true)
-	for site: Dictionary in sites(done):
+	for site: Dictionary in sites(done) + plots(done):
 		out.merge(site_tiles(site), true)
 	for entry: Dictionary in ages():
 		for candidate: Dictionary in entry["projects"]:
@@ -539,11 +539,40 @@ static func town_patches(done: Array) -> Dictionary:
 ## tile, for each age every one of whose projects is `done`.
 static func age_houses(done: Array) -> Dictionary:
 	var out := {}
-	for entry: Dictionary in ages():
-		if not (entry["projects"] as Array).all(func(candidate: Dictionary) -> bool: return candidate["id"] in done):
-			continue
+	for entry in _finished(done):
 		for house: Dictionary in entry.get("houses", []):
 			out.merge(house_tiles(house), true)
+	return out
+
+
+## The ages every one of whose projects is `done`, in order.
+static func _finished(done: Array) -> Array:
+	return ages().filter(func(entry: Dictionary) -> bool:
+		return (entry["projects"] as Array).all(func(candidate: Dictionary) -> bool: return candidate["id"] in done))
+
+
+## The ground each finished age lays (its `land`: every cell of a `rect` its
+## `tile`, a later one over an earlier): the Village opens the east gate, and the
+## Town clears the country past it for the avenue, its streets and the
+## esplanade before the castle's hill. The map's own cells are that country.
+static func land(done: Array) -> Dictionary:
+	var out := {}
+	for entry in _finished(done):
+		for patch: Dictionary in entry.get("land", []):
+			var rect := rect_of(patch["rect"])
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					out[Vector2i(x, y)] = patch["tile"]
+	return out
+
+
+## The plots of the houses the building age raises that are staked out until it
+## is done (`plot`), as `sites` has the projects': the new quarter's.
+static func plots(done: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for house: Dictionary in age(building_age(done)).get("houses", []):
+		if house.get("plot", false):
+			out.append({"rect": rect_of(house["rect"])})
 	return out
 
 
@@ -551,11 +580,11 @@ static func age_houses(done: Array) -> Dictionary:
 static func house_tiles(house: Dictionary) -> Dictionary:
 	var out := {}
 	if house.has("yard"):
-		var yard := _rect(house["yard"])
+		var yard := rect_of(house["yard"])
 		for y in range(yard.position.y, yard.end.y):
 			for x in range(yard.position.x, yard.end.x):
 				out[Vector2i(x, y)] = "grass"
-	var rect := _rect(house["rect"])
+	var rect := rect_of(house["rect"])
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			out[Vector2i(x, y)] = house["roof"]
@@ -878,6 +907,7 @@ static func garden_yield(harvests: int) -> String:
 	return String(crops[harvests % crops.size()])
 
 
-static func house_door() -> Vector2i:
-	var door: Dictionary = _data()["houseDoor"]
-	return Vector2i(door["x"], door["y"])
+## The door a hero whose house is of `tier` goes home by: the one on their plot,
+## and from the castle on the same one, carried up the hill.
+static func house_door(tier: int) -> Vector2i:
+	return Yards.CASTLE if tier >= Crowning.CASTLE else Yards.HOME

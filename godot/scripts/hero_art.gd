@@ -89,6 +89,7 @@ const NIGHT := [[Vector2i(0, 0), 0], [Vector2i(3, 0), 3], [Vector2i(42, 0), 42],
 const ON_END := {
 	"sword": Vector2i(13, 2), "axe": Vector2i(13, 2), "hammer": Vector2i(35, 2), "dagger": Vector2i(12, 0),
 	"bow": Vector2i(20, 1), "staff": Vector2i(21, 0), "wand": Vector2i(21, 0),
+	"greatsword": Vector2i(0, 0), "spear": Vector2i(0, 0), "mace": Vector2i(35, 2), "rapier": Vector2i(12, 0), "scythe": Vector2i(21, 0), "crossbow": Vector2i(0, 1),
 }
 
 
@@ -125,7 +126,56 @@ static func on_end(worn: Dictionary) -> Texture2D:
 	return ImageTexture.create_from_image(_dyed(weapon[0], weapon[1], alone.get_region(alone.get_used_rect())))
 
 
-static func _dress(worn: Dictionary) -> Image:
+## The middle of the weapon beside an armour stand, in the figure's cell, the
+## row it stands on, and how far a hat rises over the bare wood.
+const BESIDE := 8
+const STANDS_AT := 41
+const HAT := 8
+
+
+## An outfit (slot -> item id) as it hangs on an armour stand: a cell of the
+## rig from the front, on wood in place of them, with no face, no bag and no
+## scarf (tools/hand/stands.py), its weapon on end beside it.
+static func on_stand(worn: Dictionary) -> Texture2D:
+	var name := "stand_%s" % [worn]
+	if _sheets.has(name):
+		return _sheets[name]
+	var said := FigureArt.table("hero/stands.json")
+	var dyes := _gear_dyes(worn)
+	for part: Array in [["hands", SKIN], ["feet", BOOT]]:
+		for i in (part[1] as Array).size() if not worn.has(part[0]) else 0:
+			dyes[Color(part[1][i]).to_rgba32() >> 8] = Color(said["wood"][i]).to_rgba32() >> 8
+	var cell := Rect2i(0, 0, CELL, CELL)
+	var out := Image.create(CELL, CELL, false, Image.FORMAT_RGBA8)
+	var weapon := on_end(worn)
+	if weapon != null:
+		var alone := weapon.get_image()
+		out.blend_rect(alone, Rect2i(Vector2i.ZERO, alone.get_size()), Vector2i(BESIDE - alone.get_width() / 2, STANDS_AT - alone.get_height()))
+	for row: String in ["body", "head"]:
+		var at := Vector2i(maxi(0, (said[row] as Array).find(worn.get(row, ""))), 0 if row == "body" else 1)
+		out.blend_rect(Figures.dyed(_image("stands").get_region(Rect2i(at * CELL, cell.size)), CELL, dyes), cell, Vector2i.ZERO)
+	var shield: Array = layers(worn).get("shield", [])
+	if not shield.is_empty():
+		out.blend_rect(_dyed(shield[0], shield[1], _image(shield[0]).get_region(cell)), cell, Vector2i.ZERO)
+	_sheets[name] = ImageTexture.create_from_image(out)
+	return _sheets[name]
+
+
+## What shines of them in the dark (their pieces' "_lit" sheets); null where
+## nothing they wear does.
+static func shining(worn: Dictionary) -> Texture2D:
+	var glows := {}
+	var wanted := layers(worn)
+	for layer: String in wanted:
+		var sheet := String(wanted[layer][0]) + "_lit"
+		if ResourceLoader.exists(FOLDER + sheet + ".png"):
+			glows[layer] = _dyed(sheet, wanted[layer][1])
+	return null if glows.is_empty() else ImageTexture.create_from_image(_dress(worn, glows))
+
+
+## Every piece laid over the ones under it, cell by cell; or only what shines of
+## them (`glows`, by layer), hidden where another piece lies over it.
+static func _dress(worn: Dictionary, glows := {}) -> Image:
 	var pieces := {}
 	var wanted := layers(worn)
 	for layer: String in wanted:
@@ -137,6 +187,7 @@ static func _dress(worn: Dictionary) -> Image:
 			pieces[dyes[0]] = Figures.dyed(pieces[dyes[0]], CELL, dyes[1])
 	var size: Vector2i = pieces["body"].get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	var dark := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var said := FigureArt.table("hero/hero.json")
 	var weapon := String(wanted.get("weapon", ["weapon_"])[0]).trim_prefix("weapon_")
 	var behind: Dictionary = said["weapon_first"].get(weapon, {})
@@ -151,8 +202,14 @@ static func _dress(worn: Dictionary) -> Image:
 				order = order.filter(func(layer: String) -> bool: return layer != "shield")
 			var cell := Rect2i(column * CELL, row * CELL, CELL, CELL)
 			for layer: String in order:
-				if pieces.has(layer):
+				if not pieces.has(layer):
+					continue
+				if glows.is_empty():
 					out.blend_rect(pieces[layer], cell, cell.position)
+					continue
+				out.blit_rect_mask(dark, pieces[layer], cell, cell.position)
+				if glows.has(layer):
+					out.blend_rect(glows[layer], cell, cell.position)
 	return out
 
 

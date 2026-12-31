@@ -1,30 +1,45 @@
+# The castle's hall, the house's fourth size: a room to be received in. One lives
+# in the six rooms off its side walls (RoomArt.WINGS, PetHome).
 id town_house
-spawn 19 10
-portal 19 12 map town 15 27
+spawn 19 18
+portal 19 20 map town 131 19
 portal 1 6 map pet_room 27 7 barred pets
 portal 1 7 map pet_room 27 7 barred pets
+portal 37 6 map castle_library 2 7
+portal 37 7 map castle_library 2 7
+portal 1 12 map castle_chamber 27 7
+portal 1 13 map castle_chamber 27 7
+portal 37 12 map castle_armoury 2 7
+portal 37 13 map castle_armoury 2 7
+portal 1 17 map castle_kitchen 27 7
+portal 1 18 map castle_kitchen 27 7
+portal 37 17 map castle_garden 2 7
+portal 37 18 map castle_garden 2 7
 key # wall -
-key b bed -
 key . floor -
 key h hearth -
 key t trophy_shelf -
-key c cauldron -
-key g garden -
-key o counter -
-key a barrel -
 key D door -
 map
 #######################################
 #######################################
-##b....h......................tttc...##
+##.....h......................ttt....##
 ##...................................##
 ##...................................##
-##...........................gggg....##
-#D...........................gggg....##
-#D...................................##
 ##...................................##
-##.........................ooo.......##
-##a..................................##
+#D...................................D#
+#D...................................D#
+##...................................##
+##...................................##
+##...................................##
+##...................................##
+#D...................................D#
+#D...................................D#
+##...................................##
+##...................................##
+##...................................##
+#D...................................D#
+#D...................................D#
 ##...................................##
 ###################D###################
 #######################################

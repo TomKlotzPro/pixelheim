@@ -39,6 +39,9 @@ func test_the_village_lays_its_shadows_on_the_ground() -> void:
 	var group: CanvasGroup = view.layers["shadows"]
 	assert_eq(group.get_parent(), view.ground, "on the ground, under every actor")
 	assert_lt(group.get_index(), view.rim_layer.get_index(), "under the cliffs and the forest's crowns")
+	# (Until the castle's own picture is there, what stands in for it casts its own size.)
+	if HouseArt.family_of("castle_ruin") == "":
+		view.houses.erase(Rect2i(113, 6, 37, 12))
 	for rect: Rect2i in view.houses:
 		assert_has(view.house_shadows, Rect2(rect.position * MapView.TILE, rect.size * MapView.TILE), "the house at %s casts its own" % rect)
 	for child: Node in view.ground.get_children().slice(group.get_index() + 1):
@@ -48,7 +51,7 @@ func test_the_village_lays_its_shadows_on_the_ground() -> void:
 ## Cut from its roofs and not a box: its walls, then its roof narrowing to its
 ## ridge, then what stands on it (tools/hand/roofs.py measures them all).
 func test_a_house_casts_its_roof_and_what_stands_on_it() -> void:
-	for family: String in ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero"]:
+	for family: String in ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_castle", "houses_quarter"]:
 		for piece: String in WorldArt.named(family):
 			var roofs: Array = HouseArt.about(piece).get("roofs", [])
 			assert_gt(roofs.size(), 0, "%s casts" % piece)

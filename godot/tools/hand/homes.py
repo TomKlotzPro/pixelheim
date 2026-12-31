@@ -82,7 +82,7 @@ def edge_boards(c, cx, x0, x1, front, ramp='timber', t=5):
             c.dot(x, front[x] + j, C(ramp, t - (0, 1, 2, 4)[max(j, 0)] - (x > cx) * (2 if j < 3 else 1)))
 
 
-def bricks(c, m, seed, t=3):
+def bricks(c, m, seed, t=3, ramp='tile'):
     """Most asleep in one warm tone, some fired darker; joints only where they are awake."""
     g = rng(seed)
     yy, xx = grid_of(c)
@@ -91,10 +91,10 @@ def bricks(c, m, seed, t=3):
     kind = g.random((c.h // 4 + 2, c.w // 8 + 14))[r, u // 8]
     clump = noise(c.h, c.w, 15, seed + 1, 9)
     tone = t + (kind > .86) - (kind < .22) - (clump < .3)
-    c.fill(m, 'tile', tone)
+    c.fill(m, ramp, tone)
     joint = m & ((yy % 4 == 3) | (u % 8 == 7)) & (kind + clump * .7 > .62)
-    c.fill(joint, 'tile', tone - 1)
-    c.fill(m & (yy % 4 == 0) & (u % 8 < 4) & (kind > .72), 'tile', tone + 1)
+    c.fill(joint, ramp, tone - 1)
+    c.fill(m & (yy % 4 == 0) & (u % 8 < 4) & (kind > .72), ramp, tone + 1)
 
 
 def logs(c, x0, y0, x1, y1, t=3):
@@ -187,9 +187,9 @@ BOOT = {7: ['ww..', 'aab.', 'aab.', 'aab.', 'aabb', 'aaab', 'cccc'], 6: ['ww..',
 BROOD = ('red', 'blue', 'thatch', 'leaf', 'petal')  # one colour a child, on the boots and on the bed
 
 
-def boots(c, x, y):
+def boots(c, x, y, sizes=(7, 6, 5, 4, 3)):
     """The family's boots, from the biggest to the last, `y` the row they stand on."""
-    for h, cloth in zip((7, 6, 5, 4, 3), BROOD):
+    for h, cloth in zip(sizes, tuple(BROOD) * 2):
         for _ in range(2):
             c.map(x, y - h + 1, BOOT[h], {'w': C(cloth, 3), 'a': C('timber', 3), 'b': C('timber', 1), 'c': C('timber', 0)})
             x += len(BOOT[h][0]) - (_ == 0)

@@ -12,6 +12,8 @@ extends RefCounted
 const NOWHERE := Vector2i(-1, -1)
 ## How many levels over the hero's a lead's foes stand before `line` says it.
 const OVER := 2
+## The house's fourth drawing (MapData.load_tiered).
+const CASTLE := RoomArt.HOME + "@4"
 
 
 ## The active lead: {title, step, place, map_id, cell, who, progress,
@@ -474,15 +476,15 @@ static var _doors := {}
 static func way_out(from_map: String, to_map: String) -> Vector2i:
 	if from_map == to_map or to_map == "":
 		return NOWHERE
-	_learn_doors()
 	var first := {from_map: NOWHERE}
 	var queue: Array[String] = [from_map]
 	while not queue.is_empty():
 		var here: String = queue.pop_front()
-		for next: String in _doors.get(here, {}):
+		var doors := _doors_of(here)
+		for next: String in doors:
 			if first.has(next):
 				continue
-			first[next] = _doors[here][next] if here == from_map else first[here]
+			first[next] = doors[next] if here == from_map else first[here]
 			if next == to_map:
 				return first[next]
 			queue.append(next)
@@ -493,19 +495,27 @@ static func way_out(from_map: String, to_map: String) -> Vector2i:
 ## a cell that isn't one (the map screen follows a way across the maps on
 ## one page, PIX-269 step 7).
 static func through(map_id: String, door: Vector2i) -> String:
-	_learn_doors()
-	var doors: Dictionary = _doors.get(map_id, {})
+	var doors := _doors_of(map_id)
 	for next: String in doors:
 		if doors[next] == door:
 			return next
 	return ""
 
 
-## Each named map's doors to other maps: map id -> {its target: a door cell}.
+## The doors of `map_id` to other maps, {its target: a door cell}: a castle's
+## hall opens on rooms no smaller house has.
+static func _doors_of(map_id: String) -> Dictionary:
+	_learn_doors()
+	# The hero's own opens by a deed: no way of the map's.
+	_doors["town"][RoomArt.HOME] = GameState.household.door()
+	return _doors.get(CASTLE if map_id == RoomArt.HOME and Crowning.lives_in_castle(GameState.settlement) else map_id, {})
+
+
+## Each named map's doors, the castle's by its own name.
 static func _learn_doors() -> void:
 	if not _doors.is_empty():
 		return
-	for map_id: String in Catalog._data()["places"]:
+	for map_id: String in Catalog._data()["places"].keys() + [CASTLE]:
 		var doors := {}
 		var data := MapData.load_by_id(map_id)
 		if data == null:

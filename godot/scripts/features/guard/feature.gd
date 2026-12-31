@@ -6,10 +6,12 @@ extends Feature
 ## with a lantern.
 
 const WATCHMAN := "guard_wick"
-## The night's round: past the castle, the square, the market and the gate's
-## road, corner after corner.
+## The night's round: the old castle, the square and the market, over the bridge
+## and up the avenue, round the great fountain, then back by the gate's road,
+## corner after corner.
 const ROUND: Array[Vector2i] = [
-	Vector2i(20, 27), Vector2i(33, 27), Vector2i(40, 27), Vector2i(49, 26), Vector2i(49, 12), Vector2i(40, 12), Vector2i(33, 12), Vector2i(20, 12), Vector2i(20, 20),
+	Vector2i(20, 27), Vector2i(33, 27), Vector2i(40, 27), Vector2i(49, 26), Vector2i(75, 21), Vector2i(96, 21), Vector2i(122, 28), Vector2i(140, 28), Vector2i(140, 21),
+	Vector2i(96, 21), Vector2i(75, 21), Vector2i(49, 12), Vector2i(40, 12), Vector2i(33, 12), Vector2i(20, 12), Vector2i(20, 20),
 ]
 ## His lantern's light: its height over his feet, its reach.
 const LANTERN := Vector2(-12, -10)

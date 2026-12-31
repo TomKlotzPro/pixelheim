@@ -202,7 +202,8 @@ static func shine_on(sprite: AnimatedSprite2D, frames: SpriteFrames) -> Animated
 	Lights.unshade(shining)
 	sprite.add_child(shining)
 	var along := func() -> void:
-		shining.visible = frames.has_animation(sprite.animation)
+		# Its own: a hero changes clothes.
+		shining.visible = shining.sprite_frames.has_animation(sprite.animation)
 		if shining.visible:
 			shining.animation = sprite.animation
 			shining.frame = sprite.frame

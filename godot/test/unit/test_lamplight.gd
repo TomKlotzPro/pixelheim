@@ -156,7 +156,7 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 		shining += panes.size()
 		for pane: Sprite2D in panes:
 			assert_true(pane.texture is AtlasTexture, "a window's own glass, of its house's night picture")
-			assert_lt(pane.texture.get_size().x, rect.size.x * MapView.TILE / 2.0, "a window, not the house")
+			assert_lt(pane.texture.get_size().x, rect.size.x * MapView.TILE * 0.75, "a window or a row of them, not the house")
 			if pane.has_meta("light"):
 				var light: PointLight2D = pane.get_meta("light")
 				assert_eq(light.texture, Lights.spill(), "its light thrown on the ground below it")
@@ -167,6 +167,8 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 	# The map's lamps and what hangs among the hamlet's pieces (PIX-524).
 	var hung: Array = view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lamp", false))
 	assert_eq(view.lamps.size(), view.outdoor_props["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").size() + hung.size(), "every lamp a lamp")
+	# On a wall, that is: a yard over the river has its street lamp on a post.
+	hung = hung.filter(func(piece: Dictionary) -> bool: return piece.get("wall", false))
 	var looks := {}
 	for lamp: Dictionary in view.lamps:
 		for look: String in LampArt.LOOKS:

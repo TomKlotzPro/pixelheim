@@ -282,9 +282,9 @@ static func village_rains() -> bool:
 
 ## Whether `map` is a village house whose roof hears the village's weather
 ## (PIX-414): its rain, and a storm's thunder and flashes at its windows
-## (PIX-491).
+## (PIX-491). The castle's rooms are off its hall.
 static func under_roof(map: MapData) -> bool:
-	return map != null and map.id.begins_with("town_") and village_rains()
+	return map != null and (map.id.begins_with("town_") or map.id in RoomArt.WINGS) and village_rains()
 
 
 ## Whether `map`'s lamps and windows are lit at `steps`, its sparrows gone to

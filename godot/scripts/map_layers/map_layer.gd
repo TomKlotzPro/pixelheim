@@ -89,13 +89,14 @@ static func hides_material() -> ShaderMaterial:
 ## top of each (a third box and more go with the second), a hero behind it
 ## seen through it - but for a garland's: a string and a few flags hide
 ## nobody. `lit`: what shines of it at night.
-static func sway_thing(item: CanvasItem, art: String, lit := false) -> void:
-	var said := WorldArt.about("things", art)
+static func sway_thing(item: CanvasItem, art: String, lit := false, family := "things") -> void:
+	var said := WorldArt.about(family, art)
 	var boxes: Array = said["sway"]
 	if not boxes[0] is Array:
 		boxes = [boxes]
 	var parts: Array = boxes.map(func(box: Array) -> Rect2: return Rect2(box[0], box[1], box[2], box[3]))
-	var look := {"hung": true, "see": not said.has("tied"), "reach": 1.5, "span": (parts[0] as Rect2).size.y, "part": parts[0]}
+	# A tree's crown is held from its foot (`rooted`).
+	var look := {"hung": not said.has("rooted"), "see": not said.has("tied"), "reach": 1.5, "span": (parts[0] as Rect2).size.y, "part": parts[0]}
 	if lit:
 		look["lit"] = true
 	for part: Rect2 in parts.slice(1):

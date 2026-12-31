@@ -58,10 +58,14 @@ func test_each_tier_has_its_own_interior() -> void:
 	assert_eq(sizes[0], Vector2i(15, 12), "a cottage, small and homely (PIX-402)")
 	assert_eq(sizes[1], Vector2i(26, 12))
 	assert_eq(sizes[2], Vector2i(30, 12))
-	assert_eq(sizes[3], Vector2i(39, 14), "a hall, and one lives down both sides of it")
+	assert_eq(sizes[3], Vector2i(39, 22), "a hall, and one lives in the rooms off it")
 	assert_true(MapData.load_tiered("town_house", [], 3).grid.values().has("cauldron"))
-	for tier in [1, 2, 3, 4]:
+	for tier in [1, 2, 3]:
 		assert_eq(MapData.load_tiered("town_house", [], tier).grid.values().count("bed"), 1, "one bed, one hero (PIX-628)")
+	var castle: Array[MapData] = [MapData.load_tiered("town_house", [], Crowning.CASTLE)]
+	castle.append_array(RoomArt.WINGS.map(MapData.load_by_id))
+	for fixture: String in ["bed", "barrel", "cauldron"]:
+		assert_eq(castle.filter(func(room: MapData) -> bool: return room.grid.values().has(fixture)).size(), 1, "one %s in the whole castle" % fixture)
 
 
 ## "Put it all away" takes materials and odd things, and leaves the hero what
@@ -239,8 +243,8 @@ func test_every_improvement_says_what_it_changes_and_gives() -> void:
 			assert_true(String(step["changes"]) != "" and String(step["gives"]) != "" and int(step["cost"]) > 0, "%s: %s" % [entry["id"], step["name"]])
 		assert_eq(int(entry["steps"][0]["tier"]), 1, "%s: its first step fits the hut" % entry["id"])
 		assert_not_null(ItemIcons.texture("home_" + String(entry["id"])), "%s has its icon at the counter" % entry["id"])
-	assert_eq(Town.improvements_for(1), {"bed": 1, "hearth": 1, "study": 1, "rack": 1, "herbs": 1, "strongbox": 1, "barrel": 1})
-	assert_eq(Town.improvements_for(3), {"bed": 3, "hearth": 2, "study": 2, "rack": 2, "herbs": 3, "strongbox": 2, "barrel": 1})
+	assert_eq(Town.improvements_for(1), {"bed": 1, "hearth": 1, "study": 1, "rack": 1, "herbs": 1, "strongbox": 1, "barrel": 1, "stands": 1})
+	assert_eq(Town.improvements_for(3), {"bed": 3, "hearth": 2, "study": 2, "rack": 2, "herbs": 3, "strongbox": 2, "barrel": 1, "stands": 3})
 
 
 ## PIX-179, PIX-628: a home worth having, each improvement its step's bonus,

@@ -5,6 +5,7 @@ are cut from strips closed on themselves, for a room of any other size.
 python -B rooms.py [folder]: draws them all again from nothing: rooms and shells, .png, _lit.png and .json."""
 import sys
 from masonry import *
+from rooms_kitchen import garden_floor, garden_wall, kitchen_floor, kitchen_wall
 
 
 class Strip(Cel):
@@ -470,9 +471,18 @@ SHELLS = {
     'alchemist': ('home_mended', 20, 12, [150, 208, 240], [(9, 3), (13, 3), (4, 6)]), 'hall': ('hall', 30, 12, [272], [(9, 3), (17, 4), (22, 6)]),
     'observatory': ('observatory', 20, 12, [], [(6, 3), (12, 4), (15, 4)]), 'keep': ('stone', 20, 12, [], [(6, 5), (12, 5)]), 'morvax': ('stone', 18, 11, [88], [(7, 4), (2, 4), (12, 4)]),
     'home_bare': ('home_bare', 15, 12, [136], [(6, 4), (9, 3)]), 'home_mended': ('home_mended', 26, 12, [96], [(4, 4), (14, 4), (20, 4)]), 'home_fine': ('home_fine', 30, 12, [96], [(4, 4), (14, 4), (21, 6)]),
-    'castle': ('castle', 39, 14, [96], [(19, 6), (8, 5), (30, 8), (2, 7)], 19), 'pets': ('pets', 30, 14, [208], [(14, 6), (6, 5), (6, 9), (22, 10)], None),
+    'castle': ('castle', 39, 22, [96], [(19, 6), (8, 5), (30, 8), (2, 7), (2, 13), (2, 18), (36, 7), (36, 13), (36, 18)], 19),
+    'pets': ('pets', 30, 14, [208], [(14, 6), (6, 5), (6, 9), (22, 10)], None),
+    'chamber': ('chamber', 30, 14, [80], [(22, 7), (12, 6)], None),
+    'library': ('library', 30, 14, [], [(5, 7), (21, 7)], None),
+    'kitchen': ('kitchen', 30, 14, [240], [(13, 4), (6, 6), (21, 6)], None),
+    'garden': ('garden', 30, 14, [], [(9, 7), (14, 9), (21, 7)], None),
+    'armoury': ('armoury', 30, 14, [], [(14, 6), (24, 6)], None),
 }
-SIDE = {'castle': 'left', 'pets': 'right'}                                    # a door through a side wall, on rows 6 and 7 of the map: the hall's and the animals' room's give on one passage
+SIDE = {  # the doors through side walls: which wall, and the upper of the two rows of the map it opens on. A room's and the hall's give on one passage
+    'castle': (('left', 6), ('left', 12), ('left', 17), ('right', 6), ('right', 12), ('right', 17)), 'pets': (('right', 6),),
+    'chamber': (('right', 6),), 'kitchen': (('right', 6),), 'library': (('left', 6),), 'garden': (('left', 6),), 'armoury': (('left', 6),),
+}
 
 
 def castle_wall(c):
@@ -487,27 +497,55 @@ def castle_wall(c):
 
 
 NAVE = (12, 11)                                                               # its first cell from the left wall's face, and how many
+CLOTH = (16, 17)                                                              # the red cloth: its first cell from the left wall's face, and the row it stops short of
+
+
+def carpet(c, x0, x1, y0, y1, first):
+    """The red cloth of the way up: gilt down both sides, a stamp of gold every two paces, trodden dull in the middle. `first`: the row of
+    the first stamp, so that what lies on the dais goes on with the same."""
+    c.rect(x0, y0, x1, y1, C('wine', 1))
+    for a, b in ((x0, 1), (x1, -1)):
+        for i, (ramp, t) in enumerate((('wine', 0), ('gilt', 1), ('gilt', 2), ('wine', 0), ('wine', 2), ('wine', 0))):
+            c.rect(a + i * b, y0, a + i * b, y1, C(ramp, t))
+    mid, g = (x0 + x1) // 2, rng(29)
+    for k, y in enumerate(range(first, y1 - 2, 12)):
+        rows = ['....g....', '...grg...', '..gr.rg..', '.gr.g.rg.', '..gr.rg..', '...grg...', '....g....'] if k % 2 == 0 else ['...', '.g.', 'grg', '.g.', '...']
+        for j, row in enumerate(rows):
+            for i, q in enumerate(row):
+                if q != '.' and y0 <= y + j <= y1:
+                    c.dot(mid - len(row) // 2 + i + 1, y + j, C('gilt', 1) if q == 'g' else C('wine', 2))
+    for _ in range((y1 - y0) // 9):                                           # what boots have done to it
+        a, b, n = mid + int(g.integers(-11, 6)), int(g.integers(y0 + 2, y1 - 1)), int(g.integers(4, 10))
+        for i in range(n):
+            if c.c[b, a + i] == C('wine', 1):
+                c.dot(a + i, b, C('wine', 2))
 
 
 def castle_floor(c, worn):
-    """Waxed boards down both sides, where one lives; between the pillars, two stones laid like a game board, dulled by boots."""
+    """Waxed boards down both sides, where one lives; between the pillars, two pale stones in slabs of two paces, a dark one let in where four
+    meet; and from the dais to the door the red cloth, in one length."""
     boards(c, 63, WAXED, (5, 7), (50, 120), worn, .08)
     x0, n = NAVE[0] * 16, NAVE[1] * 16
     s, g = Cel(n, c.h), rng(9)
-    for j in range(c.h // 16 + 1):
-        for i in range(NAVE[1]):
-            x, y, t = i * 16, j * 16, 2 + (i + j) % 2
-            s.rect(x, y, x + 15, y + 15, C('ash', t)); s.rect(x, y + 15, x + 15, y + 15, C('soot', 2)); s.rect(x + 15, y, x + 15, y + 15, C('soot', 2))
-            if g.random() < .6:
-                a = int(g.integers(1, 6)); s.rect(x + a, y, x + a + int(g.integers(3, 8)), y, C('ash', t + 1))
-            for _ in range(int(g.integers(0, 3))):
-                a, b = x + int(g.integers(2, 10)), y + int(g.integers(3, 13))
-                for k in range(int(g.integers(2, 5))):
-                    nudge(s, a + k, b, -1)
-            if g.random() < .12:                                              # a corner gone, a crack across
-                a, b = x + 4, y + 1
-                while b < y + 14:
-                    nudge(s, a, b, -1); b += 1; a += int(g.choice([0, 0, 1]))
+    for j in range(c.h // 32 + 1):
+        for i in range(-1, NAVE[1] // 2 + 1):
+            x, y, t = n // 2 - 64 + i * 32, j * 32, 2 + (i + j) % 2
+            s.rect(x, y, x + 31, y + 31, C('ash', t)); s.rect(x, y + 31, x + 31, y + 31, C('soot', 2)); s.rect(x + 31, y, x + 31, y + 31, C('soot', 2))
+            a = int(g.integers(5, 12)); s.rect(x + a, y, x + a + int(g.integers(5, 13)), y, C('ash', t + 1))
+            for _ in range(int(g.integers(1, 4))):                            # a scratch, a vein in the stone
+                a, b = x + int(g.integers(6, 20)), y + int(g.integers(5, 27))
+                for k in range(int(g.integers(3, 8))):
+                    nudge(s, a + k, b - k // 3, -1)
+            if g.random() < .16:                                              # a crack across
+                a, b = x + int(g.integers(6, 20)), y + 1
+                while b < y + 30:
+                    nudge(s, a, b, -1); b += 1; a += int(g.choice([0, 0, 0, 1, -1]))
+    for j in range(1, c.h // 32 + 1):
+        for i in range(NAVE[1] // 2 + 2):
+            x, y = n // 2 - 64 + (i - 1) * 32 + 31, j * 32 - 1
+            for k in range(-4, 5):
+                s.rect(x - 4 + abs(k), y + k, x + 4 - abs(k), y + k, C('basalt', 2 if k > -3 else 3))
+            s.rect(x, y + 4, x, y + 4, C('basalt', 0))
     if worn is not None:
         s.shade((worn[:, x0:x0 + n] + (noise(c.h, n, 22, 12, 7) - .5) * .7 > .98) & (s.c // 8 != RAMP['soot']), 1)
     for x in (0, n - 5):                                                      # the kerb the pillars stand by
@@ -515,6 +553,12 @@ def castle_floor(c, worn):
         for y in range(9, c.h, 19):
             s.rect(x, y, x + 4, y, C('stone', 1))
     c.put(s, x0, 0)
+    a, foot = CLOTH[0] * 16 + 2, CLOTH[1] * 16
+    c.shade((grid_of(c)[1] > a) & (grid_of(c)[1] < a + 46) & (grid_of(c)[0] > 56) & (grid_of(c)[0] < foot + 1), -1)      # it has a thickness
+    carpet(c, a, a + 43, 56, foot - 5, 65)
+    c.rect(a, foot - 7, a + 43, foot - 6, C('gilt', 2)); c.rect(a, foot - 5, a + 43, foot - 5, C('wine', 0))
+    for x in range(a, a + 44, 2):
+        c.rect(x, foot - 4, x, foot - 3 + (x % 6 == 1), C('hide', 4))
 
 
 def pets_floor(c, worn):
@@ -536,15 +580,91 @@ def pets_floor(c, worn):
                     nudge(c, x + k * 3 + lean * (i // 3), y + i + k, -1)
 
 
-GREAT = {'castle': (castle_wall, castle_floor, 'stone'), 'pets': (castle_wall, pets_floor, 'stone')}   # a look of one whole room, never cut into small pieces
+def chamber_floor(c, worn):
+    """Walnut laid in herringbone, a straight border along the walls: a floor for bare feet, polished by somebody who sang."""
+    yy, xx = grid_of(c)
+    g = rng(101)
+    c.fill(yy >= 0, 'cocoa', 3)
+    long, high = 24, 8                                                        # a chevron's half, and how far down the next one lies
+    col = xx // long
+    up = np.where(col % 2 == 0, xx % long, long - 1 - xx % long) // 2
+    row = (yy + up) // high
+    tone = np.array([[int(g.choice([0, 0, 0, 0, 1, -1])) for _ in range(c.w // long + 2)] for _ in range(c.h // high + 4)])
+    pick = tone[row, col]
+    c.fill(pick == 1, 'umber', 2); c.fill(pick == -1, 'chestnut', 2)
+    c.fill((yy + up) % high == high - 1, 'cocoa', 2)
+    c.shade((xx % long == long - 1) & (yy % 2 == 0), -1)
+    x0, x1, y1 = 13, c.w - 14, c.h - 14
+    edge = (xx < x0) | (xx > x1) | (yy < 9) | (yy > y1)
+    c.fill(edge, 'cocoa', 2); c.fill(edge & ((xx == x0 - 1) | (xx == x1 + 1) | (yy == 8) | (yy == y1 + 1)), 'cocoa', 1)
+    c.fill(edge & (((xx == x0 - 4) | (xx == x1 + 4)) & (yy >= 5) & (yy <= y1 + 4) | ((yy == 5) | (yy == y1 + 4)) & (xx >= x0 - 4) & (xx <= x1 + 4)), 'hide', 3)   # a thread of pale wood in it
+    strokes(c, 14, 10, x1 - 1, y1 - 1, 103, 420, (4, 9), .5)
+    if worn is not None:
+        c.shade((worn + (noise(c.h, c.w, 23, 104, 1.6) - .5) * .9 > .86) & ~edge, 1)
 
 
-def passage(c, right, seed):
-    """A way through a side wall, two cells wide, into a covered passage: its back wall, its worn flags, going off into the dark."""
+def library_floor(c, worn):
+    """Pale oak in great squares, a dark key at each corner: whoever laid it counted, and it comes out right."""
+    yy, xx = grid_of(c)
+    g = rng(103)
+    wide, high = 32, 24
+    ax, ay = (c.w - 13 * wide) // 2, 8
+    u, v = (xx - ax) % wide, (yy - ay) % high
+    col, row = (xx - ax) // wide, (yy - ay) // high
+    tone = np.array([[int(g.choice([0, 0, 0, 0, 0, 1])) for _ in range(20)] for _ in range(20)])[row % 20, col % 20]
+    c.fill(yy >= 0, 'oak', 3); c.fill(tone == 1, 'hide', 3)
+    across = (col + row) % 2 == 0                                             # boards one way, then the other
+    c.shade(across & (v % 6 == 5), -1); c.shade(~across & (u % 8 == 7), -1)
+    c.shade((u == 0) | (v == 0), -1); c.shade((u == 1) | (v == 1), 1)
+    strokes(c, 2, 2, c.w - 3, c.h - 3, 107, 380, (4, 10), .5)
+    du, dv = np.minimum(u, wide - u), np.minimum(v, high - v)
+    c.fill(du / 5 + dv / 4 < 1, 'cocoa', 2); c.fill((du / 5 + dv / 4 < 1) & (du / 5 + dv / 4 >= .75), 'cocoa', 1)
+    if worn is not None:
+        c.shade(worn + (noise(c.h, c.w, 23, 108, 1.6) - .5) * .9 > .86, 1)
+
+
+def armoury_floor(c, worn):
+    """Broad boards that have had things dropped on them."""
+    boards(c, 127, OLD, (6, 9), (46, 118), worn, .14)
+
+
+GREAT = {  # a look of one whole room, never cut into small pieces
+    'castle': (castle_wall, castle_floor, 'stone'), 'pets': (castle_wall, pets_floor, 'stone'),
+    'chamber': (castle_wall, chamber_floor, 'stone'), 'library': (castle_wall, library_floor, 'stone'),
+    'kitchen': (kitchen_wall, kitchen_floor, 'stone'), 'garden': (garden_wall, garden_floor, 'stone'),
+    'armoury': (castle_wall, armoury_floor, 'stone'),
+}
+
+
+SIGNS = {  # on the back wall of each way out of the hall, a cloth that says what is behind: its dye, its gold figure
+    ('left', 6): (('boot', 3), ['...gg..gg...', '...gg..gg...', '.gg.gg.gg.gg', '.gg......GG.', '....gggg....', '...gggggg...', '...ggggGG...', '....g..G....']),
+    ('left', 12): (('tar', 2), ['g...........', 'g...........', 'gww.........', 'gwwGGGGGGGgg', 'ggggggggggGg', 'g..........g', 'g..........g']),
+    ('left', 17): (('rust', 2), ['....gggg....', '...g....g...', '..g......g..', '.gggggggggg.', '..GGGGGGGG..', '..ggggggGG..', '..ggggggGG..', '..ggggggGG..', '...ggggGG...', '...g....g...']),
+    ('right', 6): (('hex', 1), ['.gggg.gggg..', 'gwwwwgwwwwg.', 'gwGGwgwGGwg.', 'gwwwwgwwwwg.', 'gwGGwgwGGwg.', 'gwwwwgwwwwg.', 'ggggwgwgggg.', '....ggg.....']),
+    ('right', 12): (('wine', 2), ['.ggggggggg..', '.gGGGgwwwg..', '.gGGGgwwwg..', '.gGGGgwwwg..', '.ggggggggg..', '.gwwwgGGGg..', '..gwwgGGg...', '...gwgGg....', '....ggg.....', '.....g......']),
+    ('right', 17): (('leaf', 1), ['........ggg.', '......ggGgg.', '....ggggGgg.', '...ggggGggg.', '..ggggGggg..', '..gggGgggg..', '..ggGgggg...', '..gGgggg....', '..G.........', '.G..........']),
+}
+
+
+def sign(c, x, y, cloth, figure):
+    """That cloth, 16 x 24, from a gilt rod at `y`."""
+    yy, xx = grid_of(c)
+    m = (xx >= x + 1) & (xx <= x + 14) & (yy >= y + 2) & (yy <= y + 23 - np.abs(xx - x - 7.5) * .45)
+    c.fill(grow(m) & (yy > y + 1), 'ink', 1)
+    ramp, t = cloth
+    c.fill(m, ramp, t); c.fill(m & (xx == x + 1), ramp, t + 1); c.fill(m & (xx > x + 11), ramp, t - 1); c.fill(m & (yy == y + 2), ramp, t - 1)
+    c.fill(m & ~move(m, 0, -1), 'gilt', 1); c.fill(m & move(~move(m, 0, -1), 0, -1) & m, ramp, t - 1)
+    c.rect(x, y, x + 15, y + 1, C('gilt', 1)); c.rect(x, y, x + 13, y, C('gilt', 3))
+    c.map(x + 2, y + 5 + (10 - len(figure)) // 2, figure, {'g': C('gilt', 3), 'G': C('gilt', 1), 'w': C('plaster', 5)})
+
+
+def passage(c, right, row, seed, says=None):
+    """A way through a side wall at `row` and the one under it, into a covered passage: its back wall, its worn flags, going off into the dark.
+    `says`: its sign, one of SIGNS."""
     face, ground = Cel(32, 32), Cel(32, 32)
     ashlar(face, 0, 0, 31, 31, seed, 3, 6, 15); face.rect(0, 29, 31, 31, C('stone', 2)); face.rect(0, 29, 31, 29, C('stone', 4)); face.rect(0, 31, 31, 31, C('stone', 0))
     flags(ground, seed + 1, [('ash', 3), ('ash', 3), ('ash', 2)], (9, 12), (12, 20))
-    x0, y0 = (c.w - 32 if right else 0), 16 + 6 * 16
+    x0, y0 = (c.w - 32 if right else 0), 16 + row * 16
     far = np.arange(32)[None, :] if right else 31 - np.arange(32)[None, :]    # how deep into the passage, from the room
     for cel, y in ((face, 0), (ground, 5)):
         rag = (noise(32, 32, 7, seed + y, 5) - .5) * 5
@@ -552,6 +672,8 @@ def passage(c, right, seed):
             cel.shade(far + rag > deep, -1)
         cel.fill(far + rag > 28, 'ink', 2)
     c.put(face, x0, y0 - 32); c.put(ground, x0, y0)
+    if says:
+        sign(c, x0 + (11 if right else 5), y0 - 31, *says)
     wall_x = c.w - 32 if right else 24                                        # the wall itself, cut through: its thickness is one hollowed stone
     c.rect(wall_x, y0 - 40, wall_x + 7, y0 - 1, C('stone', 0))
     for y, n, kind in ((y0 - 40, 24, 'top'), (y0 + 32, 24, 'front')):
@@ -578,7 +700,7 @@ def shell(name):
     seed = sum(map(ord, name))
     c = Cel(w * 16, h * 16 + 16)
     inner, deep = (w - 4) * 16, (h - 4) * 16
-    way = ((out - 1.5) * 16, deep) if out else (inner, 80)
+    way = ((out - 1.5) * 16, deep) if out else (inner if SIDE[name][0][0] == 'right' else 0, 80)
     face = Cel(inner, 32)
     wall(face)
     yy, xx = grid_of(face)
@@ -608,8 +730,8 @@ def shell(name):
         c.put(s, x, y)
     if out:
         c.put(threshold(ramp), out * 16 - 9, (h - 1) * 16 - 1)
-    if name in SIDE:
-        passage(c, SIDE[name] == 'right', seed)
+    for side, row in SIDE.get(name, ()):
+        passage(c, side == 'right', row, seed + row - 6, SIGNS[side, row] if name == 'castle' else None)
     return c, {'foot': [w * 8, h * 16 + 15], 'room': [w, h], 'look': look}
 
 

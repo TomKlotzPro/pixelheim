@@ -74,7 +74,10 @@ const SIGNS := {"town_inn": 0, "town_smith": 1, "town_shop": 2, "town_alchemist"
 const RANGES := ["titan", "giant", "mount", "peak", "crag"]
 ## Pixels a cell from which a page is drawn close up: its ranges opened out,
 ## its fields, fences and shop boards drawn.
-const CLOSE := 6.0
+const CLOSE := 5.0
+## Wider than this many cells, a roof is no house: the castle on the village's
+## hill (the Reach's own Pixelheim is 29).
+const CASTLE := 30
 ## What is scattered over a ground: tile -> [stamp, px between two across
 ## and down, how many of them stand].
 const SCATTER := {
@@ -178,7 +181,7 @@ static func wash_of(tile: String, region: String) -> Color:
 ## The page of `sheets` (Atlas.sheets, each with its map), `cells` big at
 ## `px` pixels a cell, with the `village`'s block on it.
 static func chart(sheets: Array[Dictionary], cells: Vector2i, px: float, village: Dictionary) -> Chart:
-	var key := "%s %s %s %d" % [sheets.map(func(sheet: Dictionary) -> Array: return [sheet["at"], (sheet["map"] as MapData).grid.hash()]), cells, px, village.hash()]
+	var key := "%s %s %s %d %d" % [sheets.map(func(sheet: Dictionary) -> Array: return [sheet["at"], (sheet["map"] as MapData).grid.hash()]), cells, px, village.hash(), _doors(sheets).hash()]
 	if not _charts.has(key):
 		_charts[key] = _drawn(sheets, cells, px, village)
 	return _charts[key]
@@ -291,6 +294,9 @@ static func _doors(sheets: Array[Dictionary]) -> Dictionary:
 		for cell: Vector2i in portals:
 			if portals[cell]["kind"] == "map":
 				out[cell + sheet["at"]] = String(portals[cell]["mapId"])
+		# The hero's own opens by a deed.
+		if sheet["id"] == "town" and GameState.household.owns_house():
+			out[GameState.household.door() + sheet["at"]] = RoomArt.HOME
 	return out
 
 
@@ -535,6 +541,11 @@ static func _build(page: Chart, built: Dictionary, doors: Dictionary, housed: Di
 				continue
 			var under := _run_of(built, cell, housed)
 			page.houses.append(_cells_of(page, under))
+			if under.size.x > CASTLE:
+				var stood := Vector2(under.get_center().x, under.end.y) * px
+				page.sights.append(Rect2(_stamp_box("keep", stood)))
+				found.append([1, stood, "keep", _stamp_box("keep", stood), Color.WHITE, index, 0])
+				continue
 			var at := page_px(under.position, px)
 			var whole := Rect2i(at, page_px(under.end, px) - at)
 			# No house so small it can't be told for one.

@@ -1,0 +1,4 @@
+# The esplanade's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_esplanade(report)` in feature.gd.
+esplanade | in the town, before the castle: whole (the City, the castle signed for) or old (what the old kings left), how many things stand there, and the east gate open or boarded

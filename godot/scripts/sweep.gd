@@ -32,7 +32,10 @@ const TURNS: Dictionary[String, Dictionary] = {
 const LANDS := {"slam": 0.82}
 ## How far each kind of weapon's tip goes from the chest, and how broad a
 ## crescent it leaves; a bare hand's.
-const TIPS := {"sword": Vector2(24, 9), "axe": Vector2(23, 11), "hammer": Vector2(23, 12), "dagger": Vector2(17, 6), "staff": Vector2(18, 7), "wand": Vector2(15, 6)}
+const TIPS := {
+	"sword": Vector2(24, 9), "axe": Vector2(23, 11), "hammer": Vector2(23, 12), "dagger": Vector2(17, 6), "staff": Vector2(18, 7), "wand": Vector2(15, 6),
+	"greatsword": Vector2(29, 14), "spear": Vector2(29, 6), "mace": Vector2(22, 12), "rapier": Vector2(25, 4), "scythe": Vector2(24, 12),
+}
 const HAND := Vector2(12, 4)
 ## The crescent's paint, light to dark, by its weapon's rarity, and a caster's
 ## (PIX-226).

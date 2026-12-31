@@ -13,10 +13,12 @@ const ROLE_ATTACKS := {
 }
 ## The attack a worn weapon swings (PIX-172), by its catalog sprite: blades,
 ## daggers and heads swing (a throw draws no weapon, so a dagger
-## slashes), bows draw, staves and wands cast. Bare hands keep the role's own.
+## slashes), bows draw, staves and wands cast, and so does a scythe, a caster's
+## own. Bare hands keep the role's own.
 const WEAPON_ATTACKS := {
 	"sword": "sword", "axe": "sword", "hammer": "sword", "dagger": "sword",
 	"bow": "bow", "staff": "staff", "wand": "staff",
+	"greatsword": "sword", "spear": "sword", "mace": "sword", "rapier": "sword", "scythe": "staff", "crossbow": "bow",
 }
 ## A head is measured on the figure's top rows, whatever it holds out at its
 ## side (Ink).

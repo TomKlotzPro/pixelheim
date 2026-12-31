@@ -95,5 +95,11 @@
   "recruit_shield_plum": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "salute": 1},
   "recruit_bow_blue": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
   "recruit_bow_green": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
-  "recruit_bow_plum": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1}
+  "recruit_bow_plum": {"build": "man", "task": 4, "fps": 4, "stride": 4, "salute": 1},
+  "perrine": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
+  "auberon": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "gudrun": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
+  "osmund": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4},
+  "prudence": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
+  "tilly": {"build": "child", "task": 4, "fps": 4, "stride": 4}
 }

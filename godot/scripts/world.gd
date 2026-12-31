@@ -288,7 +288,7 @@ func _process(delta: float) -> void:
 
 ## Walking into the bought house's shut door walks you in.
 func _at_own_door(cell: Vector2i) -> bool:
-	return map.id == "town" and cell + Vector2i(player.facing) == Town.house_door() and GameState.household.owns_house()
+	return map.id == "town" and cell + Vector2i(player.facing) == GameState.household.door() and GameState.household.owns_house()
 
 
 ## The step a foot makes on `cell`: by the ground under it and what's laid

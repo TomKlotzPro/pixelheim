@@ -110,4 +110,13 @@ func test_the_journal_has_a_row_and_the_next_line_leads_once_nothing_else_is_ask
 
 func test_what_it_leads_to_is_there() -> void:
 	for piece: String in ["bed_straw", "throne", "table_council", "map_realm"]:
-		assert_true(RoomArt.placed("%s@%d" % [RoomArt.HOME, Crowning.CASTLE], piece).has_area(), piece)
+		assert_eq(([Bearing.CASTLE] + RoomArt.WINGS).filter(func(room: String) -> bool: return RoomArt.placed(room, piece).has_area()).size(), 1, piece)
+	state.progression.story_seen.erase(Crowning.CROWNED)
+	var bed := CrownDay.lead(state)
+	assert_eq([bed["map_id"], bed["place"]], ["castle_chamber", "Your castle"], "one sleeps in the chamber")
+	assert_eq(MapData.load_by_id("castle_chamber").tile_at(bed["cell"] + Vector2i.UP * 2), "bed", "at the foot of the bed")
+	GameState.settlement.house = {"owned": true, "tier": Crowning.CASTLE}
+	assert_eq(Bearing.way_out(RoomArt.HOME, "castle_chamber"), Vector2i(1, 12), "through the hall's own door")
+	assert_eq(Bearing.way_out(RoomArt.HOME, "town"), Vector2i(19, 20))
+	GameState.settlement.house = {"owned": true, "tier": 1}
+	assert_eq(Bearing.way_out(RoomArt.HOME, "town"), Vector2i(8, 10))

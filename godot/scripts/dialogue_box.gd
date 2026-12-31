@@ -67,6 +67,8 @@ var _docked := false
 func _open() -> void:
 	layer = 4
 	_put_dock_aside()
+	if get_parent() is World and (get_parent() as World).camera_rig != null:
+		(get_parent() as World).camera_rig.come_down()
 
 	# Beside the words stands the speaker's face, the slot while they have
 	# none, or nothing for a narrator (the victory). The window is as much

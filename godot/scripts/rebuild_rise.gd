@@ -23,7 +23,9 @@ extends Node2D
 ## actors, the new houses among them.
 ##
 ## The hero's own house grows the same way, out of the one it was
-## (`grown_from`) in place of a ruin.
+## (`grown_from`) in place of a ruin; and their castle out of the king's, at
+## its own pace: the ruin, then everybody's works, then the walls going up from
+## the gate to both ends, and its flags last of all.
 
 const TILE := MapView.TILE
 ## Where the harness and the look book find one.
@@ -48,6 +50,23 @@ const SQUASH := Vector2(1.04, 0.9)
 const SQUASH_SECONDS := 0.22
 ## Reduce motion: the ruin stands this long, then the building does.
 const STILL_BEAT := 0.6
+## What the castle rises out of (houses_castle), the works in between, and all
+## that takes: the ruin looked at, giving way, the works looked at, the walls,
+## then the flags one after another.
+const CASTLE_RUIN := "castle_ruin"
+const CASTLE_WORKS := "raised_castle"
+const CASTLE_HOLD := 0.7
+const CASTLE_GIVE := 0.8
+const CASTLE_FROM := 2.2
+const CASTLE_RISE := 2.4
+const CASTLE_CHIMNEYS := 112
+const FLAGS_APART := 0.13
+const FLAGS_SECONDS := 1.3
+## Its walls go up in strips so wide, each so many pixels a second, those at the
+## ends so long after the gate's.
+const STRIP := 22
+const CLIMB := 190.0
+const WINGS_LATE := 0.9
 
 var world: World
 var project_id := ""
@@ -67,6 +86,9 @@ var gone: Array[Node2D] = []
 var fresh: Array[Node2D] = []
 ## An age's own house, raised at a stop of its own.
 var raises := Rect2i()
+
+## The house as it was, over what rises in its place (`grown_from`).
+var _old: Node2D
 
 var _view: MapView
 var _footprint: Array[Rect2i] = []
@@ -123,6 +145,12 @@ func _take_over() -> void:
 	else:
 		_dissolves(left)
 	_rubble.assign(gone)
+	if castle() and not _footprint.is_empty():
+		# It melts too, and doesn't sink: a hill's width of wall.
+		_stand_old()
+		for piece in gone:
+			if piece.position == _old.position:
+				piece.hide()
 	# A house goes up as a house, whoever's it is.
 	for rect: Rect2i in _view.houses:
 		if _view.houses[rect] in fresh and rect not in _footprint:
@@ -137,8 +165,14 @@ func _take_over() -> void:
 
 
 ## From play() until it stands: when its name shows.
-static func seconds() -> float:
-	return STILL_BEAT if GameState.settings.reduce_motion else RISE_FROM + RISE_SECONDS
+static func seconds(of_castle := false) -> float:
+	if GameState.settings.reduce_motion:
+		return STILL_BEAT
+	return CASTLE_FROM + CASTLE_RISE + FLAGS_SECONDS if of_castle else RISE_FROM + RISE_SECONDS
+
+
+func castle() -> bool:
+	return grown_from == CASTLE_RUIN
 
 
 ## The stop has come: the ruin gives way and the building goes up (or,
@@ -156,11 +190,15 @@ func play() -> void:
 			finish())
 		return
 	for building: Dictionary in _buildings:
-		_raise(building)
+		if castle():
+			_raise_castle(building)
+		else:
+			_raise(building)
 	_spring_up()
-	timeline.tween_interval(HOLD)
+	var hold := CASTLE_HOLD if castle() else HOLD
+	timeline.tween_interval(hold)
 	timeline.tween_callback(_give_way)
-	timeline.tween_interval(seconds() - HOLD)
+	timeline.tween_interval(seconds(castle()) - hold)
 	timeline.tween_callback(_land)
 
 
@@ -190,6 +228,9 @@ func finish() -> void:
 			(prop as Node2D).physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 			(prop as Node2D).reset_physics_interpolation()
 	_past.queue_free()
+	if _old != null:
+		_old.queue_free()
+		world.camera_rig.camera.offset = Vector2.ZERO
 	if left != null:
 		left.stand.queue_free()
 	for building: Dictionary in _buildings:
@@ -206,12 +247,9 @@ func finish() -> void:
 ## props standing in it.
 func _draw_past() -> void:
 	if grown_from != "":
-		_past = _among_actors(HouseArt.foot_of(_footprint[0]))
-		var old := WorldArt.sprite(HouseArt.family_of(grown_from), grown_from)
-		old.material = _view.ground_tint.duplicate()
-		(old.material as ShaderMaterial).set_shader_parameter("strength", 0.0)
-		_past_materials.append(old.material)
-		_past.add_child(old)
+		_past = Node2D.new()
+		add_child(_past)
+		_stand_old()
 		return
 	var done := Town.done_projects(GameState.settlement)
 	done.erase(project_id)
@@ -239,6 +277,16 @@ func _draw_past() -> void:
 	for part in burnt:
 		_past.add_child(part)
 	_dissolves(past)
+
+
+## The house as it was, on its foot, to melt into the ground's own blocks.
+func _stand_old() -> void:
+	_old = _among_actors(HouseArt.foot_of(_footprint[0]))
+	var old := WorldArt.sprite(HouseArt.family_of(grown_from), grown_from)
+	old.material = _view.ground_tint.duplicate()
+	(old.material as ShaderMaterial).set_shader_parameter("strength", 0.0)
+	_past_materials.append(old.material)
+	_old.add_child(old)
 
 
 ## What `past` draws untoned (houses, spans, the rubble) takes the ground's
@@ -283,7 +331,7 @@ func _lift_houses() -> void:
 		_hide(stood)
 		var root := _among_actors(stood.position)
 		root.visible = false
-		var timber := HouseArt.sized("raised", rect, 0)
+		var timber := CASTLE_WORKS if castle() else HouseArt.sized("raised", rect, 0)
 		var frame: Sprite2D = null
 		if timber != "":
 			frame = WorldArt.sprite(HouseArt.family_of(timber), timber)
@@ -292,6 +340,9 @@ func _lift_houses() -> void:
 		house.texture = house.texture.duplicate()
 		root.add_child(house)
 		_buildings.append({"root": root, "house": house, "whole": (house.texture as AtlasTexture).region, "offset": house.offset, "frame": frame})
+	if _old != null:
+		# What it was melts over what it will be.
+		_view.actors.move_child(_old, -1)
 
 
 ## A node on its foot `at`, sorted with what stands before and behind it (a line
@@ -359,8 +410,10 @@ func _hold_back() -> void:
 
 
 func _hold_lights() -> void:
+	# The castle's chimneys stand well over the ground it takes.
+	var over := Vector2(0, CASTLE_CHIMNEYS if castle() else 0)
 	for node: Node in _view.props.get_children():
-		if node is Node2D and _inside(Vector2i(((node as Node2D).position / TILE).floor())):
+		if node is Node2D and (_inside(Vector2i(((node as Node2D).position / TILE).floor())) or _inside(Vector2i((((node as Node2D).position + over) / TILE).floor()))):
 			_hide(node as Node2D)
 
 
@@ -374,13 +427,17 @@ func _hide(node: CanvasItem) -> void:
 ## as it stood dissolving into the town as it stands.
 func _give_way() -> void:
 	Sound.play("ruin_falls" if left != null or not zone.has_area() else "rebuild")
+	if castle():
+		Sound.play("rumble")
+		_shake(4.0, CASTLE_GIVE * 1.5)
+	var give := CASTLE_GIVE if castle() else GIVE_SECONDS
 	var dissolve := func(at: float) -> void:
 		for material in _past_materials:
 			material.set_shader_parameter("dissolve", at)
 	# Not a tween of theirs: a town that was on the screen is held with the world.
 	var melt := create_tween()
 	_tweens.append(melt)
-	melt.tween_method(dissolve, 0.0, 1.0, GIVE_SECONDS)
+	melt.tween_method(dissolve, 0.0, 1.0, give)
 	if left != null:
 		# Its smoke with it, which doesn't melt.
 		melt.tween_callback(left.under.hide)
@@ -391,7 +448,7 @@ func _give_way() -> void:
 			continue
 		var sink := create_tween()
 		_tweens.append(sink)
-		sink.tween_property(piece, "scale:y", 0.05, GIVE_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		sink.tween_property(piece, "scale:y", 0.05, give).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var fx: WorldFx = world.fx
 	for rect in _footprint:
 		_dust_cloud(rect)
@@ -406,10 +463,7 @@ func _raise(building: Dictionary) -> void:
 	var house: Sprite2D = building["house"]
 	var whole: Rect2 = building["whole"]
 	var fx: WorldFx = world.fx
-	var up := func(high: float) -> void:
-		var shown := roundf(high)
-		(house.texture as AtlasTexture).region = Rect2(whole.position + Vector2(0, whole.size.y - shown), Vector2(whole.size.x, shown))
-		house.offset = (building["offset"] as Vector2) + Vector2(0, whole.size.y - shown)
+	var up := _from_foot(house, whole, building["offset"])
 	up.call(1.0)
 	house.visible = false
 	var rise := create_tween()
@@ -431,12 +485,117 @@ func _raise(building: Dictionary) -> void:
 				fx.dust(root.position + Vector2(side * (whole.size.x / 2.0 - 14.0), -i * COURSE), true))
 
 
+## What shows `sprite` up to so many pixels from its foot; `whole`: all of it on
+## its sheet, held by `offset`.
+static func _from_foot(sprite: Sprite2D, whole: Rect2, offset: Vector2) -> Callable:
+	return func(high: float) -> void:
+		var shown := roundf(high)
+		(sprite.texture as AtlasTexture).region = Rect2(whole.position + Vector2(0, whole.size.y - shown), Vector2(whole.size.x, shown))
+		sprite.offset = offset + Vector2(0, whole.size.y - shown)
+
+
+## The castle's walls go up over the works from the gate to both ends, the tall
+## towers still climbing when the wings stand; then its flags, from the lowest
+## to the king's.
+func _raise_castle(building: Dictionary) -> void:
+	var root: Node2D = building["root"]
+	var house: Sprite2D = building["house"]
+	var offset: Vector2 = building["offset"]
+	var cloth := (house.texture as AtlasTexture).atlas.get_image().get_region(Rect2i(building["whole"]))
+	var flags: Array = HouseArt.about("castle_great")["sway"].map(func(box: Array) -> Rect2i: return Rect2i(box[0], box[1], box[2], box[3]))
+	flags.sort_custom(func(a: Rect2i, b: Rect2i) -> bool: return a.position.y > b.position.y)
+	var bare := cloth.duplicate() as Image
+	for flag: Rect2i in flags:
+		# The wall behind a banner, from under it; the sky by a pennant, from over it.
+		var plain := flag.end.y + 2 if flag.size.y > flag.size.x else maxi(0, flag.position.y - 3)
+		for y in range(flag.position.y, flag.end.y):
+			bare.blit_rect(cloth, Rect2i(flag.position.x, plain, flag.size.x, 1), Vector2i(flag.position.x, y))
+	var walls := ImageTexture.create_from_image(bare)
+	house.hide()
+	var works := create_tween()
+	_tweens.append(works)
+	works.tween_interval(CASTLE_HOLD)
+	works.tween_callback(root.show)
+	works.tween_interval(CASTLE_FROM - CASTLE_HOLD)
+	for i in 3:
+		works.tween_callback(Sound.play.bind("rebuild"))
+		works.tween_interval(CASTLE_RISE / 3.0)
+	if building["frame"] != null:
+		works.tween_callback((building["frame"] as Sprite2D).hide)
+	var puffs: Array[Array] = []
+	for x in range(0, bare.get_width(), STRIP):
+		var whole := Rect2(x, 0, mini(STRIP, bare.get_width() - x), bare.get_height())
+		var drawn := bare.get_region(whole).get_used_rect()
+		if not drawn.has_area():
+			continue
+		var strip := house.duplicate() as Sprite2D
+		strip.texture = Ink.part(walls, whole)
+		var up := _from_foot(strip, whole, offset + Vector2(x, 0))
+		up.call(1.0)
+		strip.show()
+		root.add_child(strip)
+		var tall := whole.size.y - drawn.position.y
+		var middle := whole.get_center().x + offset.x
+		var late := CASTLE_FROM + WINGS_LATE * absf(middle) / -offset.x
+		var climb := create_tween()
+		_tweens.append(climb)
+		climb.tween_interval(late)
+		climb.tween_method(up, 1.0, tall, tall / CLIMB)
+		# The ruin comes down in dust, and it flies off the masons' hammers.
+		for i in 4:
+			puffs.append([CASTLE_HOLD + 0.12 * i + randf() * 0.12, Vector2(middle, -randf_range(4.0, 120.0) if i > 0 else -6.0)])
+		for high in range(COURSE, int(tall), COURSE * 2):
+			puffs.append([late + high / CLIMB, Vector2(middle, -high)])
+	for i in flags.size():
+		var flag: Rect2i = flags[i]
+		var flies := Sprite2D.new()
+		flies.texture = Ink.part(ImageTexture.create_from_image(cloth.get_region(flag)), Rect2(Vector2.ZERO, flag.size))
+		flies.centered = false
+		flies.position = offset + Vector2(flag.position)
+		# A banner falls open from its rod, a pennant from its pole.
+		flies.scale = Vector2(1.0, 0.05) if flag.size.y > flag.size.x else Vector2(0.05, 1.0)
+		flies.hide()
+		root.add_child(flies)
+		var unfurl := create_tween()
+		_tweens.append(unfurl)
+		unfurl.tween_interval(CASTLE_FROM + CASTLE_RISE + i * FLAGS_APART)
+		unfurl.tween_callback(flies.show)
+		unfurl.tween_property(flies, "scale", Vector2.ONE, POP_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for puff in puffs:
+		_puff(root, puff[0], puff[1])
+
+
+## A puff of dust on `root`, `at` from its foot, `after` seconds into the stop.
+func _puff(root: Node2D, after: float, at: Vector2) -> void:
+	var cloud := AnimatedSprite2D.new()
+	cloud.sprite_frames = ItemIcons.effect("smoke", false)
+	cloud.position = at.round()
+	cloud.flip_h = randf() < 0.5
+	cloud.hide()
+	cloud.animation_finished.connect(cloud.queue_free)
+	root.add_child(cloud)
+	var blown := create_tween()
+	_tweens.append(blown)
+	blown.tween_interval(after)
+	blown.tween_callback(cloud.show)
+	blown.tween_callback(cloud.play.bind(&"default", randf_range(0.5, 0.9)))
+
+
+## The ground shakes under it: the camera's own shake waits with the world.
+func _shake(strength: float, lasts: float) -> void:
+	var camera := world.camera_rig.camera
+	var rattle := create_tween()
+	_tweens.append(rattle)
+	rattle.tween_method(func(at: float) -> void: camera.offset = CameraRig.shake_offset(strength, at, lasts, Vector2.ZERO) / camera.zoom.x, 0.0, lasts, lasts)
+
+
 ## The props and flowers spring up out of the ground one after another.
 func _spring_up() -> void:
 	var popping: Array[Node2D] = []
 	popping.append_array(_props)
 	popping.append_array(_blooms)
-	var step := (RISE_SECONDS - POP_SECONDS) / maxf(1.0, popping.size() - 1)
+	var from := CASTLE_FROM if castle() else RISE_FROM
+	var step := ((CASTLE_RISE if castle() else RISE_SECONDS) - POP_SECONDS) / maxf(1.0, popping.size() - 1)
 	var fx: WorldFx = world.fx
 	for i in popping.size():
 		var node := popping[i]
@@ -444,7 +603,7 @@ func _spring_up() -> void:
 		# a tween of theirs would wait for the tour to end. This one runs.
 		var pop := create_tween()
 		_tweens.append(pop)
-		pop.tween_interval(RISE_FROM + i * step)
+		pop.tween_interval(from + i * step)
 		pop.tween_callback(func() -> void:
 			node.scale = Vector2(1.0, 0.05)
 			node.visible = true
@@ -456,12 +615,16 @@ func _spring_up() -> void:
 func _land() -> void:
 	if phase == "built":
 		return
-	for building: Dictionary in _buildings:
+	for building: Dictionary in _buildings if not castle() else []:
 		var root: Node2D = building["root"]
 		root.scale = SQUASH
 		root.create_tween().tween_property(root, "scale", Vector2.ONE, SQUASH_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for rect in _footprint:
-		add_child(Stage.confetti_over(Rect2(Vector2(rect.position) * TILE, Vector2(rect.size) * TILE)))
+		var over := Rect2(Vector2(rect.position) * TILE, Vector2(rect.size) * TILE)
+		# One burst is a house wide.
+		var bursts := ceili(rect.size.x / 14.0)
+		for i in bursts:
+			add_child(Stage.confetti_over(Rect2(over.position + Vector2(over.size.x / bursts * i, 0), over.size / Vector2(bursts, 1))))
 	var settle := create_tween()
 	settle.tween_interval(SQUASH_SECONDS)
 	settle.tween_callback(finish)

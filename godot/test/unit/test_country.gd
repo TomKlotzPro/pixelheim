@@ -92,7 +92,7 @@ func test_its_tents_and_its_recruits_wear_the_cloth() -> void:
 func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
 	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1)
 	var poles := Yards.COUNTRY.map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
-	var table: Array = [Vector2i(35, 27), Vector2i(36, 27), Vector2i(37, 27)]
+	var table: Array = [Vector2i(33, 27), Vector2i(34, 27), Vector2i(35, 27)]
 	for places: Array in [
 		[CountryScene.MAYOR, CountryScene.HERO] + CountryScene.called().values() + CountryScene.CROWD + poles,
 		[CountryScene.HEAD, CountryScene.FOOT] + CountryScene.SEATS.values() + CountryScene.ROUND + table + poles,

@@ -11,7 +11,7 @@ class_name RoomArt
 ## animals' off the castle's hall (PetHome).
 const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "town_house", "observatory", "keep", "morvax_forge", "pet_room"]
 ## Those with a floor of flags, for the feet on it (World.step_at).
-const STONE_ROOMS := ["town_smith", "keep", "morvax_forge"]
+const STONE_ROOMS := ["town_smith", "keep", "morvax_forge", "castle_kitchen", "castle_garden"]
 ## Rooms with no window to the day: Morvax's forge is cut into the rock.
 const WINDOWLESS := ["morvax_forge"]
 ## The hero's house: its improvements are laid in it.
@@ -182,7 +182,8 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 				continue
 			if fixture != "":
 				out["over"][cell] = fixture
-			# A bed's foot stays walkable: the inn wakes its guests there.
-			if fixture != "bed":
+			# A bed's foot stays walkable: the inn wakes its guests there. The
+			# chamber's great bed is as wide as a room, one goes round it.
+			if fixture != "bed" or set_down["cells"].size.x > 1:
 				out["blocked"].append(cell)
 	return out

@@ -1,0 +1,12 @@
+# What E reads in the castle's bedchamber and its library, and the night slept in
+# the great bed (features/castle_reads): its flows, as in tools/flows.txt.
+castleread-wardrobe | --map castle_chamber --house-tier 4 --town-tier 4 --at 22,3 --day 3 --hour 11:00 --seen crowned,crown:king --keys w,e --wait 0.4 --lang en | open=none plate=Eleven.hangers.* | rooms town
+castleread-bath | --map castle_chamber --house-tier 4 --town-tier 4 --at 6,9 --day 3 --hour 11:00 --seen crowned,crown:king --keys a,e --wait 0.4 --lang en | open=none plate=Still.hot.* | rooms town
+castleread-book | --map castle_library --house-tier 4 --town-tier 4 --at 11,7 --day 3 --hour 11:00 --seen crowned,crown:king --keys d,e --wait 0.4 --lang en | open=none plate=The.book.lies.open.* | rooms town
+castleread-globe | --map castle_library --house-tier 4 --town-tier 4 --at 6,10 --day 3 --hour 11:00 --seen crowned,crown:king --keys a,e --wait 0.4 --lang en | open=none plate=The.world,.as.far.* | rooms town
+# Maren's letters in their frames: none yet, and all five; E opens the journal at the one it is before.
+castleread-frame | --map castle_library --house-tier 4 --town-tier 4 --at 8,2 --day 3 --hour 11:00 --seen crowned,crown:king --keys w,e --wait 0.4 --lang en | open=none letterframes=0.of.5 plate=An.empty.frame.* | rooms town
+castleread-letter | --map castle_library --house-tier 4 --town-tier 4 --at 9,2 --day 3 --hour 11:00 --seen crowned,crown:king,maren_tin --delivered letter_wenna,letter_pell,letter_hale,letter_aske,letter_morvax --keys w,e --wait 0.6 --lang fr large overflow | open=journal_screen letterframes=5.of.5 overflow=0 | rooms town
+# The great bed is gone round, not over; slept in, the hero's dog is at its foot on the carpet.
+castleread-bed | --map castle_chamber --house-tier 4 --town-tier 4 --at 15,6 --day 3 --hour 11:00 --seen crowned,crown:king --improved bed:3 --walk u,u,u,u --wait 0.3 | cell=.15,.5. improved=bed:3.laid.bed[0-9]+.canopy.* | rooms town
+castleread-sleep | --map castle_chamber --house-tier 4 --town-tier 4 --day 3 --hour 22:30 --seen crowned,crown:king --improved bed:3 --pet dog:2:fawn:Biscuit --sleep-at 1.3 sleep | nap=seen clock=06:00 pet=dog:2:up.*sleep | rooms town

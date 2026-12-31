@@ -115,17 +115,17 @@ func test_the_keepers_have_their_say_on_deeds() -> void:
 
 func test_rain_and_night_lines_only_while_theyre_true() -> void:
 	var speakers := _folk().filter(func(npc: Dictionary) -> bool: return npc.has("skyLines"))
-	assert_between(speakers.size(), 9, 12, "about ten")
+	assert_between(speakers.size(), 9, 16, "about fifteen")
 	for npc: Dictionary in speakers:
-		var own: Dictionary = npc["skyLines"]
-		assert_eq(own.keys(), ["rain", "night"], npc["id"])
-		assert_lte(String(own["rain"]).length(), 125)
-		assert_lte(String(own["night"]).length(), 125)
+		var rain: String = npc["skyLines"].get("rain", "")
+		var night: String = npc["skyLines"].get("night", "")
+		assert_ne(rain + night, "", "%s has a word on one or the other" % npc["id"])
+		assert_lte(maxi(rain.length(), night.length()), 125)
 		assert_eq(Npcs.sky_line(npc, false, false, 3), "", "a dry day")
-		assert_eq(Npcs.sky_line(npc, true, false, 3), own["rain"])
-		assert_eq(Npcs.sky_line(npc, true, true, 3), own["rain"], "a wet night is wet first")
+		assert_eq(Npcs.sky_line(npc, true, false, 3), rain)
+		assert_eq(Npcs.sky_line(npc, true, true, 3), rain, "a wet night is wet first")
 		var nights := [Npcs.sky_line(npc, false, true, 3), Npcs.sky_line(npc, false, true, 4)]
 		nights.sort()
-		assert_eq(nights, ["", own["night"]], "%s: every other night" % npc["id"])
+		assert_eq(nights, ["", night], "%s: every other night" % npc["id"])
 	assert_eq(Npcs.sky_line(Npcs.by_id("town_dog", []), true, true, 3), "", "the dog keeps it to himself")
 	assert_eq(Npcs.by_id("settler_iva", [])["skyLines"], {}, "Iva's are for her tent in town")

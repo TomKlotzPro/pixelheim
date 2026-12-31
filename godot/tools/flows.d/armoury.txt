@@ -1,0 +1,13 @@
+# The hero's gear at home (features/armoury): its flows, as in tools/flows.txt.
+# At the barrel, the second row takes every piece nobody wears, and what is
+# worn stays on; then up to the last row, and that piece is back in the pack.
+barrel-gear | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e overflow --lang en | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield,leather_cap; spare 0 | rooms
+barrel-gear-back | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e,w,w,e overflow --lang fr large | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield; spare 1 | rooms lang
+# E on a bare stand: all one wears goes up there.
+stand-hang | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear iron_helm,iron_armor,iron_sword,steel_shield --at 7,8 --walk d --keys e --lang en | open=none plate=The whole outfit, hung up. You feel lighter, and a little underdressed. stands=iron_helm,iron_armor,steel_shield,iron_sword; 1 dressed | rooms
+# On a dressed one, its page; the first line changes the two outfits at once,
+# in the castle's armoury as in the hut, and the second takes it down.
+stand-swap | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12:00 --improved stands:4 --seen crowned,crown:king --wear leather_cap,ranger_jerkin --hung iron_helm,iron_armor,iron_sword,steel_shield --at 8,6 --walk u --keys e,s,wait,e overflow --lang en | open=home_screen overflow=0 stands=leather_cap,ranger_jerkin,rusty_sword bare bare bare bare bare bare bare; 1 dressed | rooms
+stand-down | --map town_house --house-tier 2 --day 3 --hour 12:00 --improved stands:2 --hung iron_helm,iron_armor/mage_robe --at 10,8 --walk d --keys e,s,s,e overflow --lang fr large | open=home_screen overflow=0 stands=iron_helm,iron_armor bare; 1 dressed | rooms lang
+# The straw dummy has a word said of it, and only that.
+stand-dummy | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12:00 --improved none --seen crowned,crown:king --at 25,6 --walk r --keys e --lang en | open=none plate=Straw, and full of holes. Every one of them was going to be the last. | rooms

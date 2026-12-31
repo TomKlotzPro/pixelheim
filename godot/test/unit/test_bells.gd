@@ -172,7 +172,7 @@ func test_the_roofs_that_burn_are_homes_and_a_well_is_near() -> void:
 	var houses: Array[Rect2i] = []
 	for project: Dictionary in Town.age(1)["projects"]:
 		for ruin: Dictionary in project.get("ruins", []):
-			houses.append(Town._rect(ruin["rect"]))
+			houses.append(Town.rect_of(ruin["rect"]))
 	for roof in Bells.roofs():
 		assert_has(houses, roof, "%s is one of the village's houses" % roof)
 	var map := _town()

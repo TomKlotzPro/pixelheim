@@ -92,7 +92,7 @@ static func _plan_hamlet(view: MapView) -> void:
 	# is, with the townsfolk's wishes built.
 	var day := Gathering.day_of(GameState.world.steps)
 	var market := MarketDay.open(GameState.progression, GameState.settlement, day)
-	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement) + School.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if view.data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))
@@ -246,7 +246,7 @@ static func _decor_hamlet(view: MapView) -> void:
 						PropsLayer.burn(view, root, root.get_child(0), art)
 					if piece.has("smokes"):
 						# Out of its pipe, or off its water: where its picture says.
-						for mouth: Array in WorldArt.about("things", art)["mouths"]:
+						for mouth: Array in WorldArt.about(HamletArt.family(art), art)["mouths"]:
 							add_smoke_thread(view, Vector2(cell * TILE) + HamletArt.corner(art) + Vector2(mouth[0], mouth[1]), piece["smokes"])
 					if piece.has("fire"):
 						var at: Vector2 = Vector2(cell * TILE) + piece["fire"] - root.position

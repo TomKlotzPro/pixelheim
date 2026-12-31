@@ -104,6 +104,8 @@ static func gather(view: MapView, stop: Dictionary) -> void:
 	for at: Vector2 in stop.get("called", {}).values():
 		ground.take(at)
 	ground.take(stop["hero"], FACE)
+	if stop.has("kept"):
+		ground.take(Vector2.ZERO, stop["kept"])
 	var spots: Array[Vector2] = []
 	for wished: Vector2 in stop["crowd"]:
 		var at := ground.nearest(wished + moved)

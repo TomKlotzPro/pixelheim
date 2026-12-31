@@ -148,6 +148,54 @@
    76,
    6
   ],
+  "head/Mage-Star": [
+   75,
+   5
+  ],
+  "head/Mage-Star_braid": [
+   75,
+   5
+  ],
+  "head/Mage-Star_curls": [
+   75,
+   5
+  ],
+  "head/Mage-Star_bun": [
+   75,
+   5
+  ],
+  "head/Guard-Dawn": [
+   78,
+   2
+  ],
+  "head/Guard-Dawn_braid": [
+   78,
+   2
+  ],
+  "head/Guard-Dawn_curls": [
+   78,
+   2
+  ],
+  "head/Guard-Dawn_bun": [
+   78,
+   2
+  ],
+  "head/Warrior-Dragon": [
+   70,
+   2
+  ],
+  "head/Warrior-Dragon_braid": [
+   70,
+   2
+  ],
+  "head/Guard-Crown": [
+   67,
+   5
+  ],
+  "head/Guard-Crown_braid": [
+   67,
+   5
+  ],
   "head/Archer-Brakeman": [
    93,
    9
@@ -196,6 +244,46 @@
    62,
    5
   ],
+  "head/Wild-Stag": [
+   79,
+   6
+  ],
+  "head/Wild-Stag_braid": [
+   79,
+   6
+  ],
+  "head/Wild-Ember": [
+   82,
+   2
+  ],
+  "head/Wild-Ember_braid": [
+   82,
+   2
+  ],
+  "head/Wild-Bird": [
+   73,
+   7
+  ],
+  "head/Wild-Bird_braid": [
+   73,
+   7
+  ],
+  "head/Wild-Fen": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_braid": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_curls": [
+   68,
+   1
+  ],
+  "head/Wild-Fen_bun": [
+   68,
+   1
+  ],
   "head/Own-Crown": [
    92,
    4
@@ -235,6 +323,14 @@
   "shield/lamp_mark": [
    145,
    96
+  ],
+  "shield/jar_held": [
+   136,
+   77
+  ],
+  "shield/jar_mark": [
+   141,
+   101
   ],
   "hands/glove": [
    81,
@@ -472,6 +568,22 @@
    75,
    49
   ],
+  "body/Mage-Star_wind": [
+   54,
+   30
+  ],
+  "body/Mage-Star_back": [
+   69,
+   65
+  ],
+  "body/Mage-Star": [
+   85,
+   39
+  ],
+  "body/Mage-Star_arm": [
+   75,
+   49
+  ],
   "body/Mage-Frost_wind": [
    54,
    30
@@ -584,6 +696,38 @@
    81,
    48
   ],
+  "body/Guard-Dawn_wind": [
+   48,
+   30
+  ],
+  "body/Guard-Dawn_back": [
+   96,
+   87
+  ],
+  "body/Guard-Dawn": [
+   95,
+   39
+  ],
+  "body/Guard-Dawn_arm": [
+   81,
+   48
+  ],
+  "body/Guard-Crown_wind": [
+   48,
+   30
+  ],
+  "body/Guard-Crown_back": [
+   96,
+   87
+  ],
+  "body/Guard-Crown": [
+   95,
+   39
+  ],
+  "body/Guard-Crown_arm": [
+   81,
+   48
+  ],
   "body/Warrior-Blackiron_wind": [
    48,
    30
@@ -631,6 +775,70 @@
   "body/Guard-Warden_arm": [
    81,
    48
+  ],
+  "body/Wild-Stag_wind": [
+   48,
+   30
+  ],
+  "body/Wild-Stag_back": [
+   96,
+   87
+  ],
+  "body/Wild-Stag": [
+   96,
+   39
+  ],
+  "body/Wild-Stag_arm": [
+   82,
+   42
+  ],
+  "body/Wild-Ember_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Ember_back": [
+   96,
+   87
+  ],
+  "body/Wild-Ember": [
+   95,
+   39
+  ],
+  "body/Wild-Ember_arm": [
+   74,
+   41
+  ],
+  "body/Wild-Bird_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Bird_back": [
+   96,
+   87
+  ],
+  "body/Wild-Bird": [
+   96,
+   39
+  ],
+  "body/Wild-Bird_arm": [
+   70,
+   43
+  ],
+  "body/Wild-Fen_wind": [
+   54,
+   30
+  ],
+  "body/Wild-Fen_back": [
+   69,
+   23
+  ],
+  "body/Wild-Fen": [
+   85,
+   39
+  ],
+  "body/Wild-Fen_arm": [
+   75,
+   49
   ],
   "body/Own-Mantle_wind": [
    41,
@@ -736,6 +944,54 @@
    59,
    47
   ],
+  "weapon/greatsword_metal": [
+   59,
+   4
+  ],
+  "weapon/greatsword_rest": [
+   58,
+   3
+  ],
+  "weapon/spear_metal": [
+   75,
+   3
+  ],
+  "weapon/spear_rest": [
+   74,
+   2
+  ],
+  "weapon/mace_metal": [
+   68,
+   129
+  ],
+  "weapon/mace_rest": [
+   67,
+   76
+  ],
+  "weapon/rapier_metal": [
+   81,
+   108
+  ],
+  "weapon/rapier_rest": [
+   74,
+   77
+  ],
+  "weapon/scythe_metal": [
+   43,
+   7
+  ],
+  "weapon/scythe_rest": [
+   42,
+   6
+  ],
+  "weapon/crossbow_metal": [
+   63,
+   117
+  ],
+  "weapon/crossbow_rest": [
+   62,
+   74
+  ],
   "shield/buckler": [
    135,
    67
@@ -759,6 +1015,38 @@
   "shield/tower_mark": [
    130,
    59
+  ],
+  "shield/round": [
+   131,
+   65
+  ],
+  "shield/round_mark": [
+   130,
+   64
+  ],
+  "shield/heater": [
+   133,
+   64
+  ],
+  "shield/heater_mark": [
+   132,
+   63
+  ],
+  "shield/tome": [
+   127,
+   66
+  ],
+  "shield/tome_mark": [
+   126,
+   57
+  ],
+  "shield/door": [
+   131,
+   62
+  ],
+  "shield/door_mark": [
+   130,
+   61
   ],
   "shield/mantle": [
    129,
@@ -799,6 +1087,30 @@
     77,
     78
    ],
+   "greatsword": [
+    68,
+    89
+   ],
+   "spear": [
+    84,
+    91
+   ],
+   "mace": [
+    83,
+    102
+   ],
+   "rapier": [
+    74,
+    98
+   ],
+   "scythe": [
+    76,
+    74
+   ],
+   "crossbow": [
+    62,
+    120
+   ],
    "none": [
     81,
     89
@@ -817,6 +1129,22 @@
     169,
     84
    ],
+   "round": [
+    171,
+    84
+   ],
+   "heater": [
+    169,
+    84
+   ],
+   "tome": [
+    176,
+    84
+   ],
+   "door": [
+    169,
+    84
+   ],
    "mantle": [
     163,
     77
@@ -832,6 +1160,10 @@
    "lamp": [
     160,
     94
+   ],
+   "jar": [
+    162,
+    91
    ]
   },
   "load": [
@@ -877,6 +1209,7 @@
     "5c3639": "563234",
     "ae8862": "aa8660",
     "523b38": "503a37",
+    "aa8a8a": "987c7c",
     "b5765a": "985e44",
     "eadcca": "e3cab0",
     "c9a294": "b18e81",
@@ -918,6 +1251,7 @@
     "5c3639": "4d2e31",
     "ae8862": "a6845e",
     "523b38": "4f3a37",
+    "aa8a8a": "847075",
     "b5765a": "7a4838",
     "eadcca": "cfb198",
     "c9a294": "997d7a",
@@ -959,6 +1293,7 @@
     "5c3639": "472b2d",
     "ae8862": "a3825c",
     "523b38": "4e3936",
+    "aa8a8a": "72656f",
     "b5765a": "56352c",
     "eadcca": "b39787",
     "c9a294": "816e72",

@@ -27,7 +27,7 @@ func every_second(world: World) -> void:
 	ShopPets.keep(world.view)
 	# From the second after, with nothing else being said: the court speaks of
 	# its own morning in the same one, and cut the letter short.
-	if _letter != "" and not world.messages.up() and world.map.id in ["town", RoomArt.HOME]:
+	if _letter != "" and not world.messages.up() and (world.map.id == "town" or RoomArt.at_home(world.map.id)):
 		_read_out(world)
 	var day := Gathering.day_of(GameState.world.steps)
 	if _day == day - 1:

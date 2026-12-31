@@ -124,6 +124,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - A shop is a row in `shops` of `economy.json`. An item's number in `stock` is the stage that brings it, by relics won (`stockByRelics`), and in `ageStock` the village's age.
 - `test_economy` keeps a shop to its trade, and whatever it sells from being sold back at a gain.
 - What grows is `gathering` in `combat.json`. `Gathering` deals each morning's patches from the day. A reed in a camp's sight is never dealt: a new hero is sent there first.
+- A new outfit: five pieces, a row in `sets`, its painter in `hero_wilds.py` and `icons_wilds.py`. What glows on it is a `_lit` sheet (`HeroArt.shining`). A new kind of weapon: `BLOWS` and its painter in `arms.py`, `WEAPONS` in `doll_art.py`; `test_weapon_shapes` names what is missing.
 - What a piece of gear changes in play is a quirk (`quirks` in `economy.json`), added up with the skills in `HeroRules`.
 - One of a kind has a `riddle`: a bare name, its numbers all in its own row. `Uniques.from` reads where it is found, and the journal's Finds page keeps the riddle till then.
 

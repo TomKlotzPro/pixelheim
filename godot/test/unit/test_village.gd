@@ -92,7 +92,7 @@ func test_the_river_is_crossed_only_by_the_bridge() -> void:
 func test_the_squares_boards_and_lanterns_stand_on_it() -> void:
 	var square := Town.square()
 	for spot: Vector2i in [Town.project_board(), Town.bounty_board()] + Town.lanterns():
-		assert_lt(Vector2(spot).distance_to(Vector2(square)), 6.0, "%s by the square's heart" % spot)
+		assert_lt(Vector2(spot).distance_to(Vector2(square)), 7.5, "%s round the square's heart, the bounties the furthest" % spot)
 		assert_eq(MapData.load_by_id("town").tile_at(spot), "path", "%s on the square's ground" % spot)
 	assert_eq(Town.lanterns().size(), 5)
 
@@ -121,7 +121,8 @@ func test_each_age_stands_more_houses_and_keeps_the_last() -> void:
 
 
 ## PIX-525: the Town's and the City's new houses wear the roof colours the
-## town never had, one each; no house before them wears one.
+## town never had, one each; no house before them wears one. (The quarter past
+## the east gate, on its `plot`s, has its own streets.)
 func test_the_new_houses_wear_the_new_roof_colours() -> void:
 	var fresh := ["roof_blue", "roof_crimson", "roof_teal"]
 	var worn: Array = []
@@ -136,7 +137,7 @@ func test_the_new_houses_wear_the_new_roof_colours() -> void:
 	var raised: Array = []
 	for entry: Dictionary in Town.ages():
 		for house: Dictionary in entry.get("houses", []):
-			if int(entry["tier"]) >= 3:
+			if int(entry["tier"]) >= 3 and not house.get("plot", false):
 				raised.append(house["roof"])
 	raised.sort()
 	assert_eq(raised, fresh, "one new colour on each house the Town and the City raise")

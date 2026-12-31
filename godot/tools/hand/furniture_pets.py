@@ -31,8 +31,8 @@ def _wicker(c, m, x0, x1, ramp='hide'):
     c.fill(m & ~move(m, 0, -1), ramp, 0)
 
 
-def hearth_great(frame):
-    """Dressed stone, the arms of nobody over it; three logs, two irons, and on its warm lip the hollow so many have lain in."""
+def hearth_great(frame, hall=False):
+    """Dressed stone, the arms of nobody over it; three logs, two irons, and on its warm lip the hollow so many have lain in. In the castle's `hall`, the sealed letter over it."""
     from furniture import fire, coals, candle, worn, HEARTH
     c, yy, xx = canvas(98, 66)
     foot, cx = 63, 48.5
@@ -68,12 +68,19 @@ def hearth_great(frame):
         c.rect(x, 28, x + 5, 33, C('gilt', 1)); c.rect(x, 28, x + 5, 28, C('gilt', 3)); c.rect(x + 1, 29, x + 1, 33, C('gilt', 2)); c.rect(x + 1, 31, x + 4, 31, C('gilt', 0))
     a = candle(c, 19, 27, 5, frame); b = candle(c, 77, 27, 4, frame + 2)
     # what the mantel keeps: a horseshoe, a collar outgrown, a jug of bristles, a ball with teeth in it
-    c.map(28, 27, ['.dd.dd.', 'dc...cb', 'dc...cb', 'dc...cb', '.dc.cb.', '..dcb..', '.......'][:6], key(blackiron='abcde'))
-    c.map(60, 28, ['.334432.', '3......1', '3......1', '.322g21.', '...gG...', '....g...'], {'4': C('wine', 4), '3': C('wine', 3), '2': C('wine', 2), '1': C('wine', 1), 'g': C('gilt', 3), 'G': C('gilt', 1)})
-    c.map(68, 29, ['.443.', '43432', '34322', '43221', '.211.'], {'4': C('rust', 4), '3': C('rust', 3), '2': C('rust', 2), '1': C('rust', 1)})
+    if hall:                                                                  # a bundle of letters nobody has claimed, a mug
+        c.map(27, 28, ['wwwwwwww', 'vvwrwwvv', 'wwwrwwww', 'vvvrvvvv', 'wwwrwwwu', 'vvvrvvvu'], {'w': C('ivory', 4), 'v': C('ivory', 3), 'u': C('ivory', 2), 'r': C('red', 2)})
+        c.map(64, 28, ['.4433...', '4333244.', '433322.4', '433322.4', '43332244', '3322211.'], {q: C('rust', int(q)) for q in '1234'})
+    else:
+        c.map(28, 27, ['.dd.dd.', 'dc...cb', 'dc...cb', 'dc...cb', '.dc.cb.', '..dcb..', '.......'][:6], key(blackiron='abcde'))
+        c.map(60, 28, ['.334432.', '3......1', '3......1', '.322g21.', '...gG...', '....g...'], {'4': C('wine', 4), '3': C('wine', 3), '2': C('wine', 2), '1': C('wine', 1), 'g': C('gilt', 3), 'G': C('gilt', 1)})
+        c.map(68, 29, ['.443.', '43432', '34322', '43221', '.211.'], {'4': C('rust', 4), '3': C('rust', 3), '2': C('rust', 2), '1': C('rust', 1)})
     shield = (np.abs(xx - cx) <= 9) & (yy >= 9) & (yy <= 19) | ellipse(c.h, c.w, cx, 19, 9, 9) & (yy >= 19)   # red and gold, and the print of whoever trod on it wet
     c.fill(grow(shield), 'gilt', 1); c.fill(grow(shield) & ~move(grow(shield), 1, 1), 'gilt', 3); c.fill(shield, 'wine', 2); c.fill(shield & (xx > cx + 3), 'wine', 1); c.fill(shield & (yy == 9), 'wine', 0)
-    c.map(43, 12, ['...gg..gg...', '...gg..gg...', '.gg.gg.gg.gg', '.gg......GG.', '....gggg....', '...gggggg...', '...ggggGG...', '....g..G....'], {'g': C('gilt', 2), 'G': C('gilt', 1)})
+    if hall:
+        c.rect(42, 13, 54, 21, C('gilt', 1)); c.map(43, 14, ['eeeeeeeeeee', 'elwwwwwwwle', 'ewlwwwwwlwe', 'ewwlwwwlwwe', 'ewwwrrrwwwe', 'ewwwrrrwwwe', 'eeeeeeeeeee'], {'e': C('hair', 2), 'w': C('plaster', 5), 'l': C('plaster', 1), 'r': C('red', 1)})
+    else:
+        c.map(43, 12, ['...gg..gg...', '...gg..gg...', '.gg.gg.gg.gg', '.gg......GG.', '....gggg....', '...gggggg...', '...ggggGG...', '....g..G....'], {'g': C('gilt', 2), 'G': C('gilt', 1)})
     c.rect(0, foot - 2, 97, foot, C(S, 3)); c.rect(0, foot - 2, 97, foot - 2, C(S, 5)); c.rect(0, foot, 97, foot, C(S, 1)); worn(c, 0, 97, foot - 2, 12)
     for x in (16, 34, 64, 82):
         c.rect(x, foot - 1, x, foot, C(S, 1))

@@ -106,9 +106,11 @@ func test_level_ups_climb_the_curve_and_heal_half() -> void:
 
 
 func test_drops_match_the_web() -> void:
+	var pool: Array = Bestiary.drop_pool(7)["gearIds"]
+	var middle: String = pool[floori(0.5 * pool.size())]  # the pool grows with each new piece
 	var gear := Bestiary.roll_drop(7, "elite", _dice([0.1, 0.2, 0.5, 0.05, 0.9]))
 	assert_eq(gear["kind"], "gear")
-	assert_eq([gear["gear"]["itemId"], gear["gear"]["rarity"], gear["gear"]["bonus"]], ["iron_armor", "epic", 5])
+	assert_eq([gear["gear"]["itemId"], gear["gear"]["rarity"], gear["gear"]["bonus"]], [middle, "epic", 5])
 	assert_eq(Bestiary.roll_drop(1, "normal", _dice([0.1, 0.9, 0.5])), {"kind": "stack", "itemId": "apple"})
 	assert_eq(Bestiary.roll_drop(1, "normal", _dice([0.3])), {}, "no drop")
 

@@ -227,6 +227,37 @@ bccbbb..4BBwwwwQQ2..bbbaaa
 .....bbbbbabbbbabbbba.....
 ''', 'iron', 'gilt', B=('blue', 2), Q=('blue', 1), w=('plaster', 5))
 
+worn('dawnwatch_mail', '''
+....deddcb....
+.545dNNNNc443.
+55544dNNc44433
+55444444444333
+ddcc44ed43ccbb
+443.4eedd3.332
+ddc.ccccbb.ccb
+.vw.444433.wx.
+vvw5444433xwx.
+vvw5444333xwxy
+vvwdddcccbxwxy
+wwx........xyy
+''', 'plaster', 'gilt', 'amber', N=('jet', 1))
+
+worn('crownsguard_plate', '''
+....deddcb....
+.543d0000yxw..
+55433d00cyxxw.
+54433ddccyxxwv
+ddccf4e4eyxxwv
+4331feeedyxxwv
+432.ddddcxxwwv
+dcc.4333bxxwwv
+...544332xxwwv
+...ddddcbxwwwv
+..55444332wwv.
+..5444333ddd..
+..ddddccb.....
+''', 'silver', 'gilt', 'red')
+
 worn('blackiron_plate', '''
 4............3
 433..2222..322
@@ -638,6 +669,22 @@ eddccbb2122bbbb1100dccbbbb
 ...bccccccccbbbbbbbbbaa...
 ''', 'blue', 'gilt', W=('plaster', 5), V=('plaster', 2))
 
+worn('starweave_robe', '''
+....d0000c....
+..333d00c221..
+.33332dc22211.
+33332233222111
+33e3x2332w2211
+3333xdedcw2211
+3332x2332w2e11
+3322x23e2w2211
+3e32x3332w2211
+3332x3333w2111
+3322x4433we211
+3322x4443w2111
+dddddeddcccccc
+''', 'midnight', 'gilt', 'lilac')
+
 worn('frostweave_robe', '''
 ...fff00eed...
 ..ffff00eeed..
@@ -913,4 +960,66 @@ def royal(gown):
     return draw
 
 
-LARGE.update(royal_mantle=royal(False), royal_gown=royal(True))
+def dawnwatch_mail(c):
+    """White enamel over mail, half a sun on the breast, and the short cape shows either side of it."""
+    LARGE['city_plate'](c)
+    was = c.c.copy()
+    for ramp, tone, now in [('iron', t, min(t + 1, 5)) for t in range(6)] + [('blue', 2, 4), ('blue', 1, 3), ('plaster', 5, 5)]:
+        c.c[was == C(ramp, tone)] = C('plaster', now)
+    c.c[(was == C('iron', 0)) & (np.mgrid[0:c.h, 0:c.w][0] < 7)] = C('jet', 1)
+    for pts, tone in (([(4, 14), (9, 13), (9, 26), (1, 25), (2, 19)], 4), ([(18, 13), (22, 14), (25, 19), (26, 25), (18, 26)], 3)):
+        m = poly(c.h, c.w, pts) & ~c.a
+        c.fill(m, 'amber', tone)
+        c.fill(m & ~move(m, 1, 0), 'amber', tone + 1)
+        c.fill(m & ~move(m, -1, 0), 'amber', tone - 1)
+        c.fill(m & ~move(m, 0, -1), 'amber', tone - 1)
+    c.map(7, 9, ['....y....', '.y..G..g.', '..yyyyG..', '.yyyyyGG.', 'yyyyyyGGg', 'nnnnnnnnn'], {'y': C('gilt', 4), 'G': C('gilt', 3), 'g': C('gilt', 2), 'n': C('gilt', 1)})
+
+
+def crownsguard_plate(c):
+    """The city's cut, polished until it answers, and red cloth off one shoulder."""
+    LARGE['city_plate'](c)
+    was = c.c.copy()
+    for ramp, tone, now in [('iron', t, t) for t in range(6)] + [('blue', 2, 4), ('blue', 1, 3), ('plaster', 5, 4)]:
+        c.c[was == C(ramp, tone)] = C('silver', now)
+    m = poly(c.h, c.w, [(17, 3), (22, 4), (25, 8), (26, 14), (26, 26), (17, 26), (18, 16), (15, 9)])
+    c.c[m] = C('red', 2)
+    c.fill(m & ~move(m, 2, 0), 'red', 3)
+    c.fill(m & ~move(m, -2, 0), 'red', 1)
+    for a, b, t in (((19, 9), (20, 24), 1), ((20, 11), (21, 22), 3), ((23, 8), (23, 24), 1), ((18, 6), (22, 6), 4)):
+        c.line(*a, *b, C('red', t))
+    low = m & ~move(m, 0, -2)
+    c.fill(low, 'gilt', 3 - (low & ~move(m, 0, -1)))
+    gold = {'y': C('gilt', 4), 'G': C('gilt', 3), 'g': C('gilt', 2), 'n': C('gilt', 1)}
+    c.map(16, 6, ['.yG.', 'yGgn', 'Ggnn', '.nn.'], gold)
+    c.map(7, 10, ['y...y...G', 'yG.yGg.Gg', 'yGyGGgGGg', 'yGGGGGGgn', 'GGGGggggn', 'nnnnnnnnn'], gold)
+
+
+def starweave_robe(c):
+    """It pales towards the foot, as the sky does; what glints is thread."""
+    area = lambda *pts: poly(c.h, c.w, pts)
+    x, y = np.arange(c.w), np.arange(c.h)[:, None]
+    c.fill(area((9, 3), (18, 3), (18, 10), (9, 10)), 'midnight', 0)
+    gown = area((10, 8), (17, 8), (17, 13), (20, 26), (7, 26), (10, 13))
+    wave = np.array([0, 0, 1, 1, 1, 0, 0])[x % 7]
+    c.fill(gown, 'midnight', 2 + (y + wave > 17) + (y + wave > 21) - (x > 15))
+    c.rect(10, 13, 17, 14, C('gilt', 3)); c.rect(10, 14, 17, 14, C('gilt', 2)); c.rect(16, 13, 17, 14, C('gilt', 1))
+    for pts, side in (((8, 2), (12, 9), (8, 26), (1, 26), (2, 9), (4, 4)), 1), (((19, 2), (15, 9), (19, 26), (26, 26), (25, 9), (23, 4)), -1):
+        m = area(*pts)
+        lining = m & ~move(m, -side, 0) & (y > 9)
+        c.fill(m, 'midnight', (2 if side > 0 else 1) + (m & ~move(m, 1, 0)))
+        for x0, x1, tone in ((5, 3, 1), (7, 5, 3)) if side > 0 else ((22, 24, 0), (20, 21, 2)):
+            c.line(x0, 9, x1, 24, C('midnight', tone))
+        c.fill(lining | move(lining, -side, 0) & m, 'lilac', 3 if side > 0 else 2)
+    foot = c.a & ~move(c.a, 0, -2)
+    c.fill(foot, 'gilt', np.where(x < 11, 4, np.where(x < 19, 3, 2)) - (foot & ~move(c.a, 0, -1)))
+    c.map(8, 2, ['ee........dc', '.ee......dc.', '..ee....dc..', '...ee..dc...', '....eddc....', '.....dc.....'], {'e': C('gilt', 4), 'd': C('gilt', 3), 'c': C('gilt', 1)})
+    star = {'y': C('gilt', 4), 'G': C('gilt', 3)}
+    c.map(2, 11, ['..y..', '..G..', 'yGyGy', '..G..', '..y..'], star)
+    c.map(21, 16, ['.y.', 'yGy', '.y.'], star)
+    c.map(12, 18, ['.y.', 'yGy', '.y.'], star)
+    for a, b in ((5, 7), (3, 19), (6, 22), (22, 8), (24, 12), (23, 22), (15, 16), (11, 16), (16, 22)):
+        c.dot(a, b, star['y'])
+
+
+LARGE.update(royal_mantle=royal(False), royal_gown=royal(True), starweave_robe=starweave_robe, crownsguard_plate=crownsguard_plate, dawnwatch_mail=dawnwatch_mail)

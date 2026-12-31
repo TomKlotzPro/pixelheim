@@ -170,6 +170,56 @@ FFHFFGHHJJ
 jjjjjjjjjj
 j.j.j..j.j''', (4, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', jet='k')
 
+# white enamel, and a small wing at the heel that has never been any help
+pair('dawnwatch_boots', '''
+...yGGgn..
+..5544433.
+..5444433.
+...444332.
+...yGGgn..
+...544332.
+55.544332.
+.552444332
+...444332.
+...yGGgn..
+..5544332.
+.554443322
+5544433322
+uuuu..uuuu''', (4, 0), plaster='..2345', gilt='.ngGy', umber='..u')
+
+# the parade's: bright as the rest, a cuff of the crown's red
+pair('crownsguard_boots', '''
+...HHhhj..
+..HHhhhjj.
+...yGGgn..
+..5544332.
+..5444332.
+..544y332.
+..5444332.
+...444332.
+...yGGgn..
+..5544332.
+.555443322
+5544433322
+1111111111
+pppp..pppp''', (4, 0), silver='.12345', red='..jhH', gilt='.ngGy', soot='.p')
+
+# soft, for floors and rooftops: the toe looks up too
+pair('starweave_boots', '''
+....yGGn..
+...ykkkkn.
+...yyGGnn.
+...443322.
+...44y322.
+...443322.
+...443322.
+4...44322.
+44.444322.
+4444433222
+.443333222
+..pppppppp
+..pppp.ppp''', (4, 1), midnight='.12345', gilt='..nGy', tar='.p')
+
 # the woodcutter's: still tied, his socks still standing in them, and he a mile off
 pair('appointment_boots', '''
 ....WWWw...
@@ -535,6 +585,82 @@ Iiiijjj333333322211
 nnnnnnnnnnnnnnnnnnn
 Nnnnnnnnnnnn.nnnnnn
 .NNNNNNNNNNN.NNNNN.''', (7, 1), slate='.12345', tide='.UuTt', iron='..jiI', soot='.Nn')
+
+pair('dawnwatch_boots', '''
+......yyGGGGGggnn..
+.....yykkkkkkkkgn..
+.....yyGGGGGGgggnn.
+......55544443332..
+......55444433332..
+......54444333322..
+5.....54444333322..
+555...54444333322..
+.5555.yyGGGGGggnn..
+..555525444433322..
+55.55552544433322..
+.5555525444333322..
+...5552yGGGGGggnn..
+......55444433322..
+......55444433322..
+.....555444333322..
+....5555444333322..
+..5555544443333322.
+.55555444443333322.
+5555544444333333222
+5544444443333332222
+GGGGGGGGGGGGGGggggg
+uuuuuuuuuuuu.uuuuuu''', (7, 1), plaster='..2345', gilt='.ngGy', umber='..u', soot='k')
+
+pair('crownsguard_boots', '''
+......HHHHhhhhhjj..
+.....HHkkkkkkkkhj..
+.....HHhhhhhhhhjjj.
+......HHhhhhhhjjj..
+......yyGGGGGggnn..
+......55544443332..
+......55444433332..
+......5444y433332..
+......544yGy33322..
+......5444y433322..
+......54444333322..
+.......5444333322..
+......yyGGGGGggnn..
+......55444433322..
+......55444433322..
+.....555444333322..
+....5555444333322..
+..5555544443333322.
+.55555444443333322.
+5555544444333333222
+5544444443333332222
+1111111111111111111
+pppppppppppp.pppppp''', (7, 1), silver='.12345', red='..jhH', gilt='.ngGy', soot='.p')
+
+pair('starweave_boots', '''
+.........yyyGGG....
+.......yykkkkkkGn..
+......ykkkkkkkkkkn.
+......yGkkkkkkkkgn.
+......yyyyGGGGGgnn.
+......GGGGGgggggnn.
+.......5444333221..
+......55444333221..
+......54443333221..
+......544433y3221..
+......54443yGy221..
+......544433y3221..
+......54443333221..
+.......4443333221..
+.55....4443333221..
+5544..54443333221..
+544...54443333221..
+544455544433332221.
+.54445544433332222.
+.44444444333333222.
+..4444433333332222.
+...222222222222111.
+...pppppppppppppp..
+...pppppppp..pppp..''', (7, 1), midnight='.12345', gilt='.ngGy', tar='.p')
 
 # yeti fur and lily-woven cloth; one spike short, hence the "mostly"
 pair('frost_boots', '''

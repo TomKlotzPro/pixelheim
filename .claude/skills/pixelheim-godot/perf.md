@@ -18,7 +18,7 @@ What a player feels is never the mean. It is the one long frame.
 | Lamps casting shadows at once | 3 | `NightShadows.LAMPS` |
 | Pictures of ours one shader reads | 8 | `test_everything_loads` |
 | A picture's width or height | 4096 px | `test_everything_loads` |
-| The Reach's ground kept in memory | 2.5 MB | `test_kept_ground` |
+| The Reach's ground kept in memory | 3 MB | `test_kept_ground` |
 
 ## Measuring
 
@@ -31,6 +31,7 @@ What a player feels is never the mean. It is the one long frame.
 | What does walking over a line cost? | `web_perf.py --only line,reach,shore --out out.json` | the `CROSSING` lines: the busy frames, the units over 3 ms |
 | What does coming into a map cost? | a headless harness run with `reentry` | `REENTRY` and `BESIDE` lines, part by part |
 
+- **A harness run draws a new map whole, in one frame**, unless it is given `ahead`: without it a door shows a freeze nobody meets. As a player lives it: `crossing fades ahead --walk u,u`.
 - **Headless draws nothing.** Sprites, shaders, lights and shadows never show in `cpu=`: ask the browser. For the same reason `perf` answers `-` and `crossing` counts no frame headless.
 - **`web_perf.py` runs without a window**, on the export and the Playwright of `playtest.md`'s set-up. A folder as its argument measures another export: keep main's beside yours. Run it here: CI has no graphics card.
 - **`paced=` compares machines, `cpu=` only a machine with itself.** The pace is a fixed piece of work timed between the frames, and CI's runners are up to twice apart.

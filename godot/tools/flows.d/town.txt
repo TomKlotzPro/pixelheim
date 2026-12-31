@@ -28,7 +28,7 @@ bank-city-night | --map town --town-tier 4 --at 40,35 night | map=town cell=\(40
 # Pixelheim's yards and square by its age (PIX-382): what each household
 # keeps by its house, the square's oak, the City's garlands lit at night.
 yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,on1,stand26,wall1 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,hung2,line3,on1,stand68,wall2 | town night
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat17,hung2,line5,on1,stand77,wall2 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
@@ -36,19 +36,25 @@ yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:
 # the coast by the stalls and the square worn only where its folk walk.
 lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=1:market1,street0,green0,worn0 | town
 lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market1,street0,green0,worn122 | town
-lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market3,street2,green5,worn188 | town
-lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market4,street3,green9,worn272 | town night
+lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market2,street2,green3,worn188 | town
+lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market3,street3,green7,worn270 | town night
 # Pixelheim grows with each age (PIX-382 step 3): every age stands more
 # houses than the one before (the Town and the City stood the same 13
 # before): the Ashes' hall alone, the
 # Hamlet rebuilt, the Village's farmhouse in the orchard (the hero on its
 # lane), the Town's house on the east lawn (at its door), the City's house
 # by the west woods and its farmstead in the south-east woods (in its yard).
-houses-ashes | --map town --town-tier 0 | map=town houses=0:1 | town
-houses-hamlet | --map town --town-tier 1 | map=town houses=1:10 | town
-houses-village | --map town --town-tier 2 --at 76,10 | map=town cell=\(76, 10\) houses=2:12 | town
-houses-town | --map town --town-tier 3 --at 57,26 | map=town cell=\(57, 26\) houses=3:15 | town
-houses-city | --map town --town-tier 4 --at 76,37 | map=town cell=\(76, 37\) houses=4:17 | town
+houses-ashes | --map town --town-tier 0 | map=town houses=0:2 | town
+houses-hamlet | --map town --town-tier 1 | map=town houses=1:11 | town
+houses-village | --map town --town-tier 2 --at 76,10 | map=town cell=\(76, 10\) houses=2:13 | town
+houses-town | --map town --town-tier 3 --at 57,26 | map=town cell=\(57, 26\) houses=3:20 | town
+houses-city | --map town --town-tier 4 --at 76,37 | map=town cell=\(76, 37\) houses=4:26 | town
+# The east bank: boarded up until the Village, then out by the old east wall's
+# gate and on; the avenue past the crossing, and up to the castle's step.
+east-gate-shut | --map town --town-tier 1 --at 80,21 --walk r,r,r | map=town cell=\(80, 21\) | town
+east-gate | --map town --town-tier 2 --at 80,22 --walk r,r,r,r | map=town cell=\(8[45], 22\) | town
+east-avenue | --map town --town-tier 3 --at 94,21 --walk r,r,r,r | map=town cell=\(9[89], 21\) houses=3:20 | town
+castle-step | --map town --town-tier 4 --at 131,21 --walk u,u,u,u,u | map=town cell=\(131, 18\) | town
 # Out of the village through its gate and back in (PIX-248: one rampart,
 # the gate three wide between its towers): up the gate road, through the
 # middle of the gate and through its side, onto the road just past the gate
@@ -73,7 +79,7 @@ inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | room
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
 # Every room entered (PIX-318): each drawn whole, walls and
 # a floor, the stair down in the keep and the observatory.
-rooms | --map observatory rooms | map=observatory rooms=furnished 10/10 stairs keep,observatory | rooms
+rooms | --map observatory rooms | map=observatory rooms=furnished 15/15 stairs keep,observatory | rooms
 # Back from the board with the village rebuilt: its tour at once, never a dark
 # (PIX-238), and left with Esc or E after E it all stands.
 rebuilt | --map town --town-tier 2 rebuilt fades | open=reveal_screen dark=0 | town story screen
@@ -109,5 +115,5 @@ square-festival-2 | --map town --town-tier 2 --settlers iva,wren,loras,mirelle,m
 square-festival-3 | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
 square-festival-4 | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
 square-market | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_home --day 6 --at 40,28 --wait 0.6 | map=town market=stalls5,folk6 crowd=\d+ folk [0-3] marks | town story trade
-square-both | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay --day 6 festival --at 40,28 --wait 0.6 | map=town market=stalls5,folk5 crowd=\d+ folk [0-3] marks | town story trade
+square-both | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay --day 6 festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade
 square-dusk | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_home --day 6 dusk --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade

@@ -49,14 +49,28 @@ func test_the_crown_and_the_answer_are_kept() -> void:
 	after.free()
 
 
-func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:
-	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1)
-	var places: Array = [CrownScene.MAYOR, CrownScene.HERO] + CrownScene.CALLED.values() + CrownScene.CROWD
+## Before the castle: on open ground, and nobody's picture on anybody else's, on
+## what stands on the esplanade, nor on the carpet, but the hero and whoever
+## brings the crown.
+func test_everybody_stands_on_open_ground_and_nobody_on_another() -> void:
+	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE)
+	var places: Array = [CrownScene.MAYOR, CrownScene.HERO, CrownScene.BRINGS] + CrownScene.CALLED.values() + CrownScene.CROWD
+	var things := Esplanade.laid(true).filter(func(one: Dictionary) -> bool: return not Esplanade.blocks(one).is_empty())
 	for at: Vector2i in places:
 		assert_true(map.is_walkable(at), str(at))
-		assert_eq(places.count(at), 1, str(at))
-	for id: String in CrownScene.CALLED:
-		assert_false(Npcs.by_id(id, []).is_empty(), id)
+		var figure := _figure(at)
+		assert_eq(places.filter(func(other: Vector2i) -> bool: return figure.intersects(_figure(other))).size(), 1, str(at))
+		assert_eq(figure.intersects(CrownScene.CARPET), at in [CrownScene.HERO, CrownScene.BRINGS], str(at))
+		for one: Dictionary in things:
+			var piece := Esplanade.drawn(one["piece"])
+			var picture := Rect2(Esplanade.foot(one) - WorldArt.foot(Esplanade.FAMILY, piece), WorldArt.size(Esplanade.FAMILY, piece))
+			assert_false(figure.intersects(picture), "%s on the %s" % [at, piece])
+	for id: String in CrownScene.CALLED.keys() + CrownScene.CHILDREN:
+		assert_true(not Npcs.by_id(id, []).is_empty() or id.begins_with("crowd_"), id)
+
+
+func _figure(at: Vector2i) -> Rect2:
+	return Rect2(MapView.center(at) + OpenGround.FIGURE.position, OpenGround.FIGURE.size)
 
 
 ## Those who put something in the crown speak of it once it is on, before

@@ -13,8 +13,9 @@ func _craft(role := "warrior", weapon := "sword") -> WeaponCraft:
 
 ## Every class with the weapons its own stat drives.
 const OWN := {
-	"warrior": ["sword", "axe", "hammer"], "paladin": ["sword", "axe", "hammer"], "rogue": ["dagger"], "ranger": ["bow"],
-	"mage": ["staff", "wand"], "cleric": ["staff", "wand"], "necromancer": ["staff", "wand"],
+	"warrior": ["sword", "axe", "hammer", "greatsword", "spear", "mace"], "paladin": ["sword", "axe", "hammer", "greatsword", "spear", "mace"],
+	"rogue": ["dagger", "rapier"], "ranger": ["bow", "crossbow"], "mage": ["staff", "wand", "scythe", "rapier"],
+	"cleric": ["staff", "wand", "spear", "mace"], "necromancer": ["staff", "wand", "scythe"],
 }
 
 
@@ -101,7 +102,7 @@ func test_the_daggers_chain_goes_on_through_a_roll_and_no_other_does() -> void:
 			craft.blow(1.0)
 			craft.blow(1.4)
 			craft.rolled(1.5, Vector2.ZERO)
-			assert_eq(craft.step, 2 if weapon == "dagger" else 0, "%s, %s" % [role, weapon])
+			assert_eq(craft.step, 2 if weapon in ["dagger", "rapier"] else 0, "%s, %s" % [role, weapon])
 	var craft := _craft("rogue", "dagger")
 	craft.blow(1.0)
 	craft.rolled(5.0, Vector2.ZERO)
@@ -163,7 +164,7 @@ func test_every_class_has_the_roll_and_a_rhythm() -> void:
 	for role: String in OWN:
 		assert_true(Bestiary.craft(role, "").has("timing"), "%s, bare hands" % role)
 		assert_false(Bestiary.craft(role, "").has("chain"), "%s, bare hands: a plain swing" % role)
-		for weapon: String in ["sword", "axe", "hammer", "dagger", "bow", "staff", "wand"]:
+		for weapon: String in Figures.WEAPON_ATTACKS.keys():
 			var rules := Bestiary.craft(role, weapon)
 			assert_true(rules.has("timing"), "%s, %s" % [role, weapon])
 			assert_true(rules.has("chain") != rules.has("draw"), "%s, %s" % [role, weapon])

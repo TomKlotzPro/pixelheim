@@ -274,7 +274,7 @@
     "cave_drip": {"family": "sprinkle", "takes": []},
     "cave_stones": {"family": "sprinkle", "takes": []}
   },
-  "swings": {"bow": "shoot", "staff": "bolt", "wand": "bolt"},
+  "swings": {"bow": "shoot", "staff": "bolt", "wand": "bolt", "crossbow": "shoot", "scythe": "bolt"},
   "voices": {
     "wolf": "wolf",
     "frost_wolf": "wolf",
@@ -332,7 +332,15 @@
     "rain_inside": {"sprinkle": "indoor", "bed": "amb_rain_inside"},
     "indoor": {"sprinkle": "indoor"}
   },
-  "blows": {"bow": "hit_arrow", "staff": "hit_spell", "wand": "hit_spell", "hammer": "hit_blunt"},
+  "blows": {
+    "bow": "hit_arrow",
+    "staff": "hit_spell",
+    "wand": "hit_spell",
+    "hammer": "hit_blunt",
+    "crossbow": "hit_arrow",
+    "scythe": "hit_spell",
+    "mace": "hit_blunt"
+  },
   "casts": {
     "Melee": "cast_melee",
     "Martial-Arts": "cast_martial",

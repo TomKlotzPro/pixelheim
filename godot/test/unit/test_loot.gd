@@ -127,7 +127,7 @@ func test_fine_and_epic_gear_carry_affixes_that_count() -> void:
 ## new piece in the plural adds its word here; one in -x (« Anneaux ») needs
 ## gear_name to read it first.
 func test_a_french_pieces_adjective_agrees_in_number() -> void:
-	const PLURAL := ["Gants", "Gantelets", "Mitaines", "Bottes", "Grèves", "Solerets", "Plates"]
+	const PLURAL := ["Gants", "Gantelets", "Mitaines", "Bottes", "Grèves", "Solerets", "Plates", "Cuissardes", "Cuirs"]
 	Text.apply("fr")
 	var wrong: Array[String] = []
 	var pieces := 0

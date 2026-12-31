@@ -63,7 +63,7 @@ var rows: Dictionary[StringName, Dictionary] = {
 		"use": func(cell: Vector2i) -> void: world.messages.flash(String(world.map.notes[cell])),
 	},
 	&"house_door": {
-		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == Town.house_door(),
+		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == GameState.household.door(),
 		"use": _house_door,
 		"later": true,
 	},

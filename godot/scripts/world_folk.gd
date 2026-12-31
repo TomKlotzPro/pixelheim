@@ -74,7 +74,7 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	# festival has him (PIX-619).
 	var market := MarketDay.open(progression, settlement, day)
 	if map_id == "town" and market:
-		folk.append_array(MarketDay.keepers(clampi(settlement.town_tier, 0, Town.MAX_TIER)))
+		folk.append_array(MarketDay.keepers(clampi(settlement.town_tier, 0, Town.MAX_TIER), settlement.projects))
 		folk.append_array(MarketDay.guest_keepers(settlement, day))
 		if not festival:
 			folk.append(MarketDay.barker())
@@ -296,7 +296,8 @@ func keep_hours(arriving := false) -> void:
 		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
-		var evening := Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps)
+		var lesson := School.lesson(id, GameState.settlement, minute) if map.id == "town" and not night and not gathering else {}
+		var evening: Vector2i = lesson.get("cell", Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
 		var gone := night and evening == Npc.NOWHERE \
 			and (id not in waited or Evenings.out(villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
 		if villager.away != gone and (arriving or (not rig.in_view(villager.position, tile) and (gone or not home_seen))):
@@ -305,12 +306,13 @@ func keep_hours(arriving := false) -> void:
 			continue
 		if evening != Npc.NOWHERE:
 			villager.gather_at = evening
-			villager.rest_face = String(villager.data["evening"]["face"])
+			villager.rest_face = String(lesson.get("face", villager.data.get("evening", {}).get("face", "down")))
 			if villager.cell != evening and (arriving or (not rig.in_view(villager.position, tile) and not rig.in_view(MapView.center(evening), tile))):
 				villager.place_at(evening)
 			continue
 		var free := spots.filter(func(spot: Vector2i) -> bool: return not taken.has(spot))
-		if gathering and villager.gather_at == villager.NOWHERE and not free.is_empty():
+		# (Not those from over the river, `gathers`: the square is full without them.)
+		if gathering and villager.data.get("gathers", true) and villager.gather_at == villager.NOWHERE and not free.is_empty():
 			var spot: Vector2i = free[0]
 			taken[spot] = true
 			villager.gather_at = spot

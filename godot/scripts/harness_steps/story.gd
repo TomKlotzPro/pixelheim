@@ -310,8 +310,9 @@ func step_rise() -> void:
 	# `--rise odos_store`: back from the board with that project built
 	# (PIX-264), whatever age the run's town stands at: the town redrawn,
 	# then its stop on the tour, the building rising out of its ruin.
-	# `--rise house`: out of Odo's with the deed of `--house-tier`;
-	# `--rise houses`: with every deed up to it, signed at once.
+	# `--rise house`: out of Odo's with the deed of `--house-tier`, the town
+	# drawn with it already; `--rise houses`: with every deed up to it, signed
+	# at once, the town still on the screen as it was.
 	# The run waits for the camera to get there, so `--wait` counts from
 	# the rise (the fight step's 0.2 s comes first).
 	var project_id := flags.value("--rise")
@@ -320,7 +321,13 @@ func step_rise() -> void:
 	else:
 		if project_id in ["house", "houses"]:
 			var tier := int(GameState.settlement.house["tier"])
-			GameState.reveals.assign(range(tier if project_id == "house" else 2, tier + 1).map(func(deed: int) -> String: return "house:%d" % deed))
+			var first := tier if project_id == "house" else 2
+			if project_id == "houses":
+				# The town as it stood before the first of them.
+				GameState.settlement.house["tier"] = first - 1
+				world.go(world.load_map("town"), world.player_cell, Passage.UNSEEN)
+				GameState.settlement.house["tier"] = tier
+			GameState.reveals.assign(range(first, tier + 1).map(func(deed: int) -> String: return "house:%d" % deed))
 		else:
 			# The town as it stood before it, its age with it if it is the last.
 			var age := Town.age_of(project_id)
@@ -334,7 +341,10 @@ func step_rise() -> void:
 			GameState.settlement.town_tier = maxi(stood, age)
 			GameState.settlement.projects.assign(done)
 			GameState.reveals.assign(["project:" + project_id, "age:%d" % age])
-		world.stage.after_board()
+		if project_id == "house":
+			world.stage.play_reveals()
+		else:
+			world.stage.after_board()
 		for frame in 300:
 			var rise: RebuildRise = h.rise()
 			if rise != null and rise.phase != "ruin":

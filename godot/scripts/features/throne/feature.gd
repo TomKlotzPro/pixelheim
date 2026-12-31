@@ -14,16 +14,18 @@ var _said := ""
 var _joined := {}
 
 
-## Whoever waits is told of, in the village as in the hall. There the court
+## Whoever waits is told of, in the village as in every room of the castle, for
+## the hero wakes in one. In the hall the court
 ## comes in by the door as its morning begins, goes to its places, and out
 ## again once heard or once it's noon.
 func every_second(world: World) -> void:
-	if world.map.id not in ["town", RoomArt.HOME] or Screen.holds() > 0:
+	if not (world.map.id == "town" or RoomArt.at_home(world.map.id)) or Screen.holds() > 0:
 		return
 	if not _joined.is_empty():
 		_welcome(world)
 	var hearing := Court.waiting(GameState)
-	if not hearing.is_empty() and _said != hearing["id"]:
+	# Once nothing else is being said: the night's own words, as one gets up.
+	if not hearing.is_empty() and _said != hearing["id"] and not world.messages.up():
 		_said = hearing["id"]
 		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
 	if world.map.id != RoomArt.HOME:

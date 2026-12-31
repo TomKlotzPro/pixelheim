@@ -104,6 +104,13 @@
       "houses": [
         {"rect": [73, 5, 78, 9], "roof": "roof_thatch", "door": [76, 9], "about": "the farmhouse at the head of the east field's lane, in the orchard"}
       ],
+      "land": [
+        {"tile": "path", "rect": [82, 20, 82, 22]},
+        {"tile": "path", "rect": [81, 21, 81, 22]},
+        {"tile": "path", "rect": [72, 23, 81, 23]},
+        {"tile": "fence", "rect": [72, 24, 81, 24]},
+        {"tile": "path", "rect": [76, 24, 76, 24]}
+      ],
       "requires": [
         {"kind": "relics", "count": 2, "short": "two relics", "line": "Hope comes home - bring two of the relics back to Pixelheim"},
         {"kind": "settlers", "count": 1, "short": "a settler", "line": "Someone has chosen to live here - bring one settler home"}
@@ -128,7 +135,7 @@
           "said": "the market stalls",
           "blurb": "Two stalls on the square, and somewhere to haggle.",
           "cost": {"gold": 250, "items": {"wolf_pelt": 2}},
-          "tiles": [[33, 24, "counter"], [34, 24, "crate"], [46, 23, "counter"], [47, 23, "barrel"]]
+          "tiles": [[47, 26, "counter"], [48, 26, "barrel"], [50, 26, "counter"], [51, 26, "crate"]]
         },
         {
           "id": "thatch_cottage",
@@ -176,7 +183,24 @@
           "door": [57, 25],
           "yard": [53, 22, 62, 26],
           "about": "a gabled house on the east lawn, a verge between its back and Forge Lane (where the forge sends the hero out, facing south); its yard clears the two trees east of it that hid its woodpile and its roof's corner"
-        }
+        },
+        {"rect": [85, 13, 93, 18], "roof": "roof_slate", "door": [89, 18], "plot": true, "about": "the guildhall, on the avenue"},
+        {"rect": [99, 13, 107, 18], "roof": "roof", "door": [103, 18], "plot": true, "about": "the playhouse across the street from it"},
+        {"rect": [86, 25, 91, 29], "roof": "roof_thatch", "door": [88, 29], "plot": true, "about": "the bakery"},
+        {"rect": [100, 25, 105, 29], "roof": "roof", "door": [102, 29], "plot": true, "about": "the tall red house"}
+      ],
+      "land": [
+        {"tile": "grass", "rect": [83, 3, 106, 41]},
+        {"tile": "grass", "rect": [107, 3, 107, 9]},
+        {"tile": "grass", "rect": [107, 13, 110, 25]},
+        {"tile": "grass", "rect": [111, 18, 152, 32]},
+        {"tile": "path", "rect": [83, 20, 110, 22]},
+        {"tile": "path", "rect": [95, 10, 97, 40]},
+        {"tile": "path", "rect": [87, 10, 105, 11]},
+        {"tile": "path", "rect": [87, 30, 103, 31]},
+        {"tile": "path", "rect": [87, 39, 103, 40]},
+        {"tile": "path", "rect": [111, 20, 151, 30]},
+        {"tile": "path", "rect": [127, 18, 135, 19]}
       ],
       "requires": [
         {
@@ -292,7 +316,11 @@
           "door": [76, 36],
           "yard": [72, 37, 80, 38],
           "about": "a farmstead where the south-east woods meet the field"
-        }
+        },
+        {"rect": [85, 4, 93, 9], "roof": "roof_slate", "door": [89, 9], "plot": true, "about": "the counting house"},
+        {"rect": [99, 4, 107, 9], "roof": "roof_moss", "door": [103, 9], "plot": true, "about": "the bathhouse"},
+        {"rect": [86, 34, 91, 38], "roof": "roof_slate", "door": [88, 38], "plot": true, "about": "the tall blue house"},
+        {"rect": [100, 34, 105, 38], "roof": "roof_moss", "door": [102, 38], "plot": true, "about": "the tall green house"}
       ],
       "requires": [{"kind": "freed", "short": "a dragon, free", "line": "The dragon comes back - hold the square till dawn and set him free"}],
       "opens": {
@@ -328,7 +356,7 @@
       ]
     }
   ],
-  "projectBoard": {"x": 37, "y": 21},
+  "projectBoard": {"x": 35, "y": 21},
   "properties": {
     "town_shop": {"name": "Odo's Emporium", "cost": 2500},
     "town_smith": {"name": "Hilda's Smithy", "cost": 4000},
@@ -344,9 +372,9 @@
       "name": "Castle",
       "cost": 30000,
       "standing": 4,
-      "offer": "A great hall round the old house: pillars, stained glass, a throne. The whole village builds it, and all you have moves in.",
+      "offer": "The old king's ruin on the hill, whole again: towers, stained glass, a throne. The whole village builds it, and all you have moves in.",
       "line": "Your castle.",
-      "detail": "They built it round the old house. The door is the same: it knows you. Sleep here tonight: the village is up to something."
+      "detail": "They carried your old door up the hill. It knows you. Sleep here tonight: the village is up to something."
     }
   ],
   "homeImprovements": [
@@ -512,9 +540,46 @@
           "buff": {}
         }
       ]
+    },
+    {
+      "id": "stands",
+      "name": "The armour stands",
+      "steps": [
+        {
+          "name": "Armour Stand",
+          "cost": 350,
+          "tier": 1,
+          "changes": "A wooden figure just your height, for an outfit to hang on.",
+          "gives": "A whole outfit kept ready at home, weighing nothing, and changed into in one go.",
+          "buff": {}
+        },
+        {
+          "name": "Pair of Stands",
+          "cost": 900,
+          "tier": 2,
+          "changes": "A second figure. Neither of them says much.",
+          "gives": "Two outfits kept ready at home: one for the fire, say, and one for the road.",
+          "buff": {}
+        },
+        {
+          "name": "Three Stands",
+          "cost": 2000,
+          "tier": 3,
+          "changes": "A third figure. They're starting to look like company.",
+          "gives": "Three outfits kept ready at home.",
+          "buff": {}
+        },
+        {
+          "name": "Guard of Honour",
+          "cost": 4500,
+          "tier": 4,
+          "changes": "Eight figures in the armoury, in two rows, like a guard of honour that never blinks.",
+          "gives": "Eight outfits kept ready at home.",
+          "buff": {}
+        }
+      ]
     }
   ],
-  "houseDoor": {"mapId": "town", "x": 15, "y": 25},
   "trophyBuffs": {
     "dragon_scale": {"label": "+2 DEF while displayed"},
     "lich_crown": {"label": "+2 to every stat while displayed"},
@@ -558,7 +623,7 @@
     "about": "The crown Pixelheim gives the boss it made (Crowning), the morning after their first night in the castle: `gather`, the mayor before everybody; `made`, who put what in the crown; `ask`, and `answers`, each with its button, the plate that follows it and the `name` the Stats page gives from then on; `item`, the crown.",
     "item": "village_crown",
     "gather": {
-      "line": "The whole village is on the square.",
+      "line": "The whole village is at your door.",
       "detail": "Mayor Aldric: \"A castle wants a king, or a queen. We voted in the night. The goat came second.\""
     },
     "made": {
@@ -1120,7 +1185,7 @@
     "10": "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew.",
     "15": "The square is full and nobody is working. Tonight Pixelheim drinks to the hero who went all the way down."
   },
-  "bountyBoard": {"x": 43, "y": 21},
+  "bountyBoard": {"x": 47, "y": 22},
   "settlerArcs": {"ivaPotions": 3, "lorasCrit": 0.2, "wrenWalk": 0.1, "mirelleRate": 0.0075},
   "market": {
     "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before. `guests`: who keeps a stall there for each place that joined the realm (realm.json's id), what is on it (things.json's) and their `line`.",
@@ -1161,24 +1226,25 @@
     "prizeGold": 30,
     "prizeItem": "festival_pie",
     "prizeCount": 3,
-    "stalls": [{"x": 37, "y": 32, "art": "fair_red"}, {"x": 47, "y": 32, "art": "fair_teal"}],
+    "stalls": [{"x": 42, "y": 32, "art": "fair_red"}, {"x": 46, "y": 32, "art": "fair_teal"}],
     "barker": {"x": 40, "y": 27},
     "handcart": {"x": 40, "y": 35}
   },
   "square": {"x": 40, "y": 24},
   "gathering": {
-    "about": "PIX-627: where the town stands about on the square at dusk and all a festival day, in twos and threes, each taking the next free spot in this order, facing its group's middle (Town.gathering_face) and drawn in toward it (Town.gathering_lean): round the festival's table, round its fire, before the oak's bench, on the children's hopscotch, halfway down to the south street, below the hall's left windows, at the mouth of the lane east. No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right behind a thing set out; one right below a thing (a head over a table read as standing in it), under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square).",
+    "about": "PIX-627: where the town stands about on the square at dusk and all a festival day, in twos and threes, each taking the next free spot in this order, facing its group's middle (Town.gathering_face) and drawn in toward it (Town.gathering_lean): at the two ends of the festival's table, either side of the fountain, before the oak's bench, halfway down to the south street, by each of the two boards, at the mouth of the lane east. No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right behind a thing set out; one right below a thing (a head over a table read as standing in it), under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square).",
     "groups": [
-      [[34, 27], [38, 27], [36, 28]],
-      [[42, 28], [46, 28], [43, 26]],
+      [[32, 27], [36, 27]],
+      [[43, 25], [43, 27]],
       [[28, 27], [30, 27], [26, 26]],
-      [[46, 25], [48, 25]],
-      [[41, 30], [42, 32]],
-      [[33, 21], [35, 22]],
-      [[48, 21], [50, 20], [48, 19]]
+      [[36, 23], [37, 25]],
+      [[38, 29], [39, 31]],
+      [[43, 22], [45, 22]],
+      [[33, 21], [32, 23]],
+      [[48, 21], [50, 20], [48, 19], [50, 23]]
     ]
   },
-  "lanterns": [{"x": 36, "y": 23}, {"x": 38, "y": 22}, {"x": 42, "y": 22}, {"x": 44, "y": 23}, {"x": 40, "y": 26}],
+  "lanterns": [{"x": 35, "y": 24}, {"x": 38, "y": 20}, {"x": 42, "y": 20}, {"x": 45, "y": 24}, {"x": 37, "y": 29}],
   "rent": {
     "about": "PIX-178: each property's rent fills its till by the in-game day (dailyShare of the deed, a tenth more from the Village, expansionBoost more expanded), up to tillDays of it; you collect at the keeper's counter. An owner pays ownerDiscount less in their own shop and gets the day's owner's pick.",
     "dailyShare": 0.04,
