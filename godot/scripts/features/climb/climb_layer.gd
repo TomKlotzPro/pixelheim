@@ -1,0 +1,171 @@
+class_name ClimbLayer
+extends MapLayer
+## areas: field travel story night +frostgate*
+## What stands on the way up to the Frostgate (Climb), drawn by
+## tools/hand/climb.py: Liane's six cairns, cold or with their fires; and while
+## the storm is on, the banks of snow it has thrown across the pass, the wands
+## with a red rag that say where the road went, and the storm itself (Blizzard).
+
+const ART := "climb"
+## The group the cairns are in, each with its number from the foot of the pass
+## up ("n").
+const CAIRNS := &"climb_cairns"
+## What the storm brought and takes with it when it goes.
+const LEFT := &"climb_storm"
+## The view's meta: its fires burn whatever the hour, the storm on in it or
+## over since.
+const BURNS := &"climb_burns"
+## The ground a cairn holds, in pixels, up from the foot of its cell.
+const FOOT := Vector2(30, 11)
+## The coals over that foot, the fire's light and its glow.
+const COALS := Vector2(0, -44)
+const POOL := 118.0
+const GLOW := 92.0
+const GLOW_PEAK := 0.34
+## How far apart the wands stand along the way, in cells.
+const WANDS := 5
+
+
+func plan(view: MapView, slices: Slicer) -> void:
+	if view.data.id != Climb.MAP:
+		return
+	slices.add("plan_climb", func() -> void:
+		for cell in Climb.CAIRNS:
+			view.data.covered[cell] = true
+		if Climb.on(GameState.progression):
+			for cell in Climb.banked():
+				if view.data.is_walkable(cell):
+					view.data.shut[cell] = true)
+
+
+func build(view: MapView, slices: Slicer) -> void:
+	if view.data.id != Climb.MAP:
+		return
+	slices.add("decor_climb", func() -> void:
+		for i in Climb.CAIRNS.size():
+			_cairn(view, i))
+	if not Climb.on(GameState.progression):
+		return
+	view.set_meta(BURNS, true)
+	slices.add("decor_climb_storm", func() -> void:
+		for cell in Climb.banked():
+			if view.data.shut.has(cell):
+				_bank(view, cell)
+		_wands(view)
+		var storm := Blizzard.new()
+		storm.view = view
+		view.actors.add_child(storm))
+
+
+## The fires by night, and by day while the storm's own still burn.
+func set_night(view: MapView, night: bool) -> void:
+	for root in cairns(view):
+		var fire := root.get_node_or_null("fire") as Node2D
+		if fire != null:
+			fire.visible = night or view.has_meta(BURNS)
+
+
+## The cairns of `view`.
+static func cairns(view: MapView) -> Array[Node2D]:
+	var out: Array[Node2D] = []
+	for node in view.actors.get_children():
+		if node.is_in_group(CAIRNS) and not node.is_queued_for_deletion():
+			out.append(node)
+	return out
+
+
+static func _cairn(view: MapView, i: int) -> void:
+	var root := StaticBody2D.new()
+	root.position = foot(i)
+	root.set_meta(&"n", i)
+	root.add_to_group("decor")
+	root.add_to_group(CAIRNS)
+	var shape := CollisionShape2D.new()
+	var box := RectangleShape2D.new()
+	box.size = FOOT
+	shape.shape = box
+	shape.position.y = -FOOT.y / 2.0
+	root.add_child(shape)
+	view.actors.add_child(root)
+	cast(view, root.position, 26.0, 40.0)
+	show_lit(root, i < Climb.lit(GameState.progression))
+
+
+## Where cairn `i` stands: the middle of its foot, in pixels.
+static func foot(i: int) -> Vector2:
+	return Vector2(Climb.CAIRNS[i] * TILE) + Vector2(TILE / 2.0, TILE)
+
+
+## A cairn's stones cold, or black with their fire over them.
+static func show_lit(root: Node2D, lit: bool) -> void:
+	for old in ["stones", "fire"]:
+		if root.has_node(old):
+			var gone := root.get_node(old)
+			gone.name = "gone_" + old
+			gone.queue_free()
+	var stones := WorldArt.sprite(ART, "cairn_lit" if lit else "cairn")
+	stones.name = "stones"
+	stones.material = see_through_material()
+	root.add_child(stones)
+	if not lit:
+		return
+	var fire := Node2D.new()
+	fire.name = "fire"
+	root.add_child(fire)
+	var coals := WorldArt.sprite(ART, "cairn_lit", true)
+	coals.material = Lights.unshaded()
+	fire.add_child(coals)
+	var flame := AnimatedSprite2D.new()
+	flame.sprite_frames = FireArt.frames("tongue", int(root.get_meta(&"n")) % FireArt.VARIANTS)
+	flame.centered = false
+	flame.offset = -Vector2(FireArt.KINDS["tongue"].x / 2.0, FireArt.KINDS["tongue"].y - 2)
+	flame.position = COALS + Vector2(0, 2)
+	flame.material = Lights.unshaded()
+	flame.speed_scale = FireArt.STILL_FPS / FireArt.FPS if GameState.settings.reduce_motion else 1.0
+	flame.play("default")
+	fire.add_child(flame)
+	var halo := LightsLayer.halo_of(int(GLOW), GLOW_PEAK)
+	halo.position = COALS + Vector2(0, -10)
+	halo.z_index = 5
+	fire.add_child(halo)
+	fire.add_child(Lights.make(Vector2(0, -12), POOL, Lights.BLAZE, Lights.BLAZE_ENERGY, true))
+
+
+## The snow on `cell`: a cell's body, and its drawing over its neighbours'.
+static func _bank(view: MapView, cell: Vector2i) -> void:
+	var root := StaticBody2D.new()
+	root.position = Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE)
+	root.add_to_group("decor")
+	root.add_to_group(LEFT)
+	var shape := CollisionShape2D.new()
+	var box := RectangleShape2D.new()
+	box.size = Vector2(TILE, TILE)
+	shape.shape = box
+	shape.position.y = -TILE / 2.0
+	root.add_child(shape)
+	# One drawing is three cells wide: every other cell has one, and the ends.
+	var data := view.data
+	var west := data.shut.has(cell + Vector2i.LEFT) or data.shut.has(cell + Vector2i(-1, 1)) or data.shut.has(cell + Vector2i(-1, -1))
+	var east := data.shut.has(cell + Vector2i.RIGHT) or data.shut.has(cell + Vector2i(1, 1)) or data.shut.has(cell + Vector2i(1, -1))
+	var art := "bank_%d" % (absi(hash(cell)) % 4)
+	if cell.x % 2 == 0 or not west or not east:
+		var snow := WorldArt.sprite(ART, art)
+		snow.position = Vector2(absi(hash(cell.x * 31)) % 5 - 2, 1)
+		root.add_child(snow)
+	view.actors.add_child(root)
+
+
+## The wands along the way from each cairn to the next, a step off it.
+static func _wands(view: MapView) -> void:
+	var ground := Climb.ground(view.data)
+	for i in range(Climb.CAIRNS.size() - 1):
+		var way := ground.get_id_path(Climb.CAIRNS[i] + Vector2i.DOWN, Climb.CAIRNS[i + 1] + Vector2i.DOWN)
+		for n in range(WANDS, way.size() - 3, WANDS):
+			for off: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT]:
+				var cell: Vector2i = way[n] + off
+				if cell not in way and view.data.is_walkable(cell) and view.data.tile_at(cell) != "forest":
+					var wand := WorldArt.sprite(ART, "wand")
+					sway_thing(wand, "wand", false, ART)
+					var root := stand_on(view, wand, cell, Vector2(TILE / 2.0, TILE - 2))
+					root.add_to_group(LEFT)
+					break

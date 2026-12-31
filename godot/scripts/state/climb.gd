@@ -141,6 +141,21 @@ static func keeps_off(spawn: Dictionary, progression: ProgressionState) -> bool:
 	return spawn.get("mapId", "") == MAP and spawn["id"] != PACK and on(progression)
 
 
+## `folk` (Folk.on) of `map_id` while the storm is on: Gunnar at the foot of the
+## pass with a light to give, and no shop in this; Aske behind his door.
+static func placed(folk: Array, map_id: String, progression: ProgressionState) -> Array:
+	if map_id != MAP or not on(progression):
+		return folk
+	var out := []
+	for who: Dictionary in folk:
+		if who["id"] == "frost_gunnar":
+			who = who.merged({"x": GUNNAR.x, "y": GUNNAR.y}, true)
+			who.erase("shop")
+		if who["id"] != "frost_aske":
+			out.append(who)
+	return out
+
+
 ## Where a hero who fell in the storm comes to: under the last fire they lit,
 ## or by Gunnar's.
 static func waking(progression: ProgressionState) -> Vector2i:

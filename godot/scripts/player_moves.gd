@@ -93,7 +93,7 @@ func _pace_now() -> float:
 	if hero.carrying != null:
 		pace *= hero.carry_pace
 	var on := Packs.cell_of(hero.global_position)
-	pace *= float(hero.world.map.drag.get(on, 1.0))
+	pace *= float(hero.world.map.drag.get(on, 1.0)) * Blizzard.pace
 	# The crown's road is quicker to walk (Royal).
 	if hero.world.map.id == "overworld" and hero.world.view.streets.has(on) and Royal.stands(Royal.ROAD, GameState.settlement):
 		pace *= float(Royal.work(Royal.ROAD)["pace"])

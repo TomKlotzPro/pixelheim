@@ -117,7 +117,7 @@ func _process(delta: float) -> void:
 		var want := 1.0 if kind == air else 0.0
 		weights[kind] = want if arrived else move_toward(weights[kind], want, AIR_EASE * delta)
 	rain = wet if arrived else move_toward(rain, wet, RAIN_EASE * delta)
-	snowing = weights["frost"] * (1.0 - NorthernLights.now())
+	snowing = weights["frost"] * (1.0 - NorthernLights.now()) * (1.0 - Blizzard.open_sky)
 	_shade()
 	_fall(arrived)
 

@@ -1,0 +1,149 @@
+shader_type canvas_item;
+// The storm on the way up to the Frostgate (Climb, Blizzard), a pass over the
+// drawn world of its own: the sight closed to a round about the hero, billows
+// of white crossing it, snow driven sideways in sheets near and far, a gust
+// coming in from one side of the view; the storm standing back from the
+// cairns' fires, which are seen through it from afar; and the frost that comes
+// in from the edges of the picture as the cold does. Whole art pixels, the
+// white in flat tones dithered two pixels at a time, as the air's.
+
+#include "res://shaders/linear.gdshaderinc"
+
+uniform sampler2D screen : hint_screen_texture, filter_nearest;
+uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
+// The world under the screen: its top-left corner and size, in pixels.
+uniform vec2 view_origin;
+uniform vec2 view_size = vec2(426.0, 240.0);
+uniform vec2 hero;
+// The storm's own clock, and how hard it blows, 0..1.
+uniform float now = 0.0;
+uniform float strength = 0.0;
+// The gust: told, blowing, and the side it comes from (-1 the west).
+uniform float told = 0.0;
+uniform float gust = 0.0;
+uniform float side = -1.0;
+// The hero out of the wind, how far they see, and how cold they are.
+uniform float calm = 0.0;
+uniform float sight = 104.0;
+uniform float cold = 0.0;
+// The hour's light, and how many sheets of snow (fewer with Reduce motion).
+uniform vec3 light = vec3(1.0);
+uniform float sheets = 3.0;
+// The cairns' fires: x, y, how lit, how much the storm stands back from it.
+uniform vec4 fires[6];
+
+const vec3 WHITE = vec3(0.86, 0.91, 0.97);
+const vec3 FLAKE = vec3(1.0, 1.0, 0.98);
+const vec3 AMBER = vec3(1.0, 0.56, 0.18);
+const vec3 RIME = vec3(0.84, 0.93, 1.0);
+const float TONES = 9.0;
+// How far a fire holds the storm off, whole and at all, in pixels.
+const vec2 HOLDS = vec2(30.0, 96.0);
+const float FROST_REACH = 118.0;
+
+const float BAYER[16] = float[16](
+	0.0, 8.0, 2.0, 10.0,
+	12.0, 4.0, 14.0, 6.0,
+	3.0, 11.0, 1.0, 9.0,
+	15.0, 7.0, 13.0, 5.0
+);
+
+float toned(float amount, float tones, vec2 px) {
+	ivec2 block = ivec2(floor(px / 2.0)) & ivec2(3);
+	float threshold = 0.25 + 0.5 * (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
+	return floor(clamp(amount, 0.0, 1.0) * tones + threshold) / tones;
+}
+
+float dice(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+// Whether a sheet of snow driven to the east (`way` 1) or the west passes
+// `px`: one streak at most to a box `box`, `dash` long and tall, falling
+// `slope` pixels to each across, `share` of the boxes with one. The rows
+// snake, as snow does over uneven ground.
+float driven(vec2 px, vec2 box, vec2 dash, float speed, float slope, float way, float share, float own) {
+	px.y += floor(3.0 * sin(px.x * 0.019 + now * 1.7 * way + own));
+	px.x *= way;
+	float across = floor(px.y - px.x * slope);
+	float row = floor(across / box.y);
+	float chance = dice(vec2(row, own));
+	float along = px.x - floor(now * speed * (0.8 + 0.4 * chance)) + floor(chance * 977.0);
+	float at = floor(along / box.x);
+	float die = dice(vec2(at, row) + own * 17.3);
+	if (die >= share) {
+		return 0.0;
+	}
+	die /= share;
+	float down = across - row * box.y - floor(fract(die * 57.0) * (box.y - dash.y + 1.0));
+	float in_box = along - at * box.x - floor(fract(die * 91.0) * (box.x - dash.x));
+	return step(0.0, down) * step(down, dash.y - 1.0) * step(0.0, in_box) * step(in_box, floor(dash.x * (0.5 + 0.5 * fract(die * 23.0))) - 1.0);
+}
+
+void fragment() {
+	vec2 px = floor(view_origin + UV * view_size);
+	vec2 on_screen = floor(UV * view_size);
+	vec3 c = to_display(texture(screen, SCREEN_UV).rgb);
+	float far = length((px - hero) * vec2(1.0, 1.1));
+
+	// The white: thin near the hero, whole past their sight, in billows.
+	vec2 blown = vec2(now * 130.0, now * 34.0);
+	float puff = texture(noise, (px - blown) / vec2(430.0, 170.0)).r;
+	float wisp = texture(noise, (px - blown * 1.9) / vec2(210.0, 74.0)).g;
+	float closes = sight * (0.72 + 0.62 * puff);
+	float white = smoothstep(closes * 0.42, closes * 1.2, far);
+	white = max(white, (0.34 + 0.3 * max(told, gust)) * smoothstep(0.5, 0.86, 0.45 * puff + 0.62 * wisp) * (1.0 - 0.75 * calm * (1.0 - smoothstep(16.0, 60.0, far))));
+	white *= strength;
+
+	// The fires, and the storm standing back from them.
+	float glow = 0.0;
+	for (int i = 0; i < 6; i++) {
+		if (fires[i].z > 0.0) {
+			float d = length((px - fires[i].xy) * vec2(1.0, 1.15));
+			white *= 1.0 - fires[i].w * (1.0 - smoothstep(HOLDS.x, HOLDS.y, d));
+			float halo = max(1.0 - d / 104.0, 0.0);
+			float heart = max(1.0 - d / 26.0, 0.0);
+			glow += fires[i].z * (0.42 * halo * halo * halo + 0.75 * heart * heart) * white;
+		}
+	}
+	white = toned(white, TONES, px);
+	glow = toned(glow, 8.0, px);
+	vec3 snow = WHITE * max(light, vec3(0.2));
+	c = mix(c, snow * (0.93 + 0.1 * puff), min(white, 0.97));
+
+	// The snow itself.
+	float flakes = 0.55 * driven(px, vec2(52.0, 5.0), vec2(8.0, 1.0), 190.0, 0.17, 1.0, 0.62, 3.0);
+	if (sheets > 1.5) {
+		flakes = max(flakes, 0.8 * driven(px, vec2(104.0, 9.0), vec2(17.0, 1.0), 330.0, 0.2, 1.0, 0.6, 7.0));
+	}
+	if (sheets > 2.5) {
+		flakes = max(flakes, driven(px, vec2(260.0, 26.0), vec2(34.0, 2.0), 560.0, 0.23, 1.0, 0.55, 13.0));
+	}
+	// The gust's, coming in over the view from its side.
+	float rush = max(gust, told);
+	if (rush > 0.0) {
+		float from = (side < 0.0 ? on_screen.x : view_size.x - on_screen.x) / view_size.x;
+		float in_yet = max(gust, 1.0 - smoothstep(told * 1.3 - 0.25, told * 1.3, from));
+		if (in_yet > 0.0) {
+			float share = in_yet * mix(0.4, 0.85, gust);
+			flakes = max(flakes, 0.85 * driven(px, vec2(64.0, 5.0), vec2(20.0, 1.0), 620.0, 0.34, -side, share, 21.0));
+			if (sheets > 1.5) {
+				flakes = max(flakes, driven(px, vec2(170.0, 14.0), vec2(46.0, 2.0), 900.0, 0.34, -side, share, 29.0));
+			}
+		}
+	}
+	flakes *= strength * (1.0 - 0.85 * calm * (1.0 - smoothstep(14.0, 46.0, far)));
+	c = mix(c, FLAKE * max(light, vec3(0.34)) + AMBER * glow * 0.6, flakes * 0.85);
+	c += AMBER * glow * (1.0 - 0.6 * c);
+
+	// The cold, from the edges in: ferns of it, whole at the rim.
+	if (cold > 0.0) {
+		float edge = min(min(on_screen.x, view_size.x - on_screen.x), min(on_screen.y, view_size.y - on_screen.y));
+		float fern = 0.62 * texture(noise, on_screen / 88.0).r + 0.5 * texture(noise, on_screen.yx / 21.0).g;
+		float rim = cold * (0.55 + 0.9 * fern) - edge / FROST_REACH;
+		c = mix(c, RIME * max(light, vec3(0.42)), 0.92 * toned(rim * 2.6, 4.0, px));
+	}
+	COLOR = vec4(to_canvas(c), 1.0);
+}

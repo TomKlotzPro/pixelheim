@@ -239,12 +239,12 @@ func hold_lantern() -> void:
 	var sunk := Vector2(0, Wading.sunk(hero.sprite))
 	shine.position = sunk
 	var ring: Variant = HeroArt.ring(hero.sprite.animation, hero.sprite.frame)
-	held.visible = ring != null and hero.carrying == null and Lights.carried(GameState.pack.items)
+	held.visible = ring != null and hero.carrying == null and (Lights.carried(GameState.pack.items) or Blizzard.flame >= 0.0)
 	if held.visible:
 		held.show_behind_parent = HeroArt.ring_behind(hero.sprite.animation)
 		held.position = ring - HeroArt.LANTERN_RING + sunk
 		var lights: LightRig = hero.world.lights if hero.world != null else null
-		held_glass.visible = lights != null and is_instance_valid(lights.lantern) and lights.lantern.visible
+		held_glass.visible = lights != null and is_instance_valid(lights.lantern) and lights.lantern.visible and Blizzard.flame < 0.0
 		# Fading in and out with its light.
 		if held_glass.visible:
 			held_glass.modulate.a = lights.lantern_lit
