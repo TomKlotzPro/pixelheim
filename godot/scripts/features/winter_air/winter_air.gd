@@ -16,9 +16,10 @@ const BETWEEN := Vector2i(60, 95)
 ## How often somebody breathes out, in seconds, and how many of three show it.
 const EVERY := 6
 const SHOW := 2
-## How long a wisp lasts, and how far it goes: along with the face, and up.
+## How long a wisp lasts, and how far it goes: ahead of the face (past the cheek
+## of whoever looks at us, never over their eyes), and up.
 const LIFE := 1.5
-const DRIFT := Vector2(7.0, 5.0)
+const DRIFT := Vector2(9.0, 4.0)
 ## Small, then wide, then thin, in whole pixels.
 const LOOKS := [
 	[Rect2(0, 0, 2, 1)],
@@ -97,7 +98,7 @@ func _breathe(who: Node2D) -> void:
 	if side.y < 0.0:  # seen from the back
 		return
 	var crown: Variant = who.get("_crown")
-	_wisps.append({"at": who.position + Vector2(side.x * 5.0, float(crown if crown != null else -22.0) + MOUTH), "side": side.x if side.x != 0.0 else 0.3, "age": 0.0})
+	_wisps.append({"at": who.position + Vector2(side.x * 5.0, float(crown if crown != null else -22.0) + MOUTH), "side": side.x if side.x != 0.0 else 0.8, "age": 0.0})
 	set_process(true)
 
 
@@ -107,9 +108,9 @@ func _fall(from: Vector2, land: float, wide: float) -> void:
 	waited = 0
 	falls += 1
 	var time := sqrt(2.0 * maxf(land - from.y, 8.0) / 260.0)
-	var load := Motes.burst(26, time, 6.0, Vector2(0, 6), Vector2(0, 260))
+	var heap := Motes.burst(26, time, 6.0, Vector2(0, 6), Vector2(0, 260))
 	var dust := Motes.burst(18, 1.1, 70.0, Vector2(7, 22), Vector2(0, 12))
-	for one: CPUParticles2D in [load, dust]:
+	for one: CPUParticles2D in [heap, dust]:
 		one.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 		one.emission_rect_extents = Vector2(wide, 2.0)
 		one.color = WHITE
@@ -117,11 +118,11 @@ func _fall(from: Vector2, land: float, wide: float) -> void:
 		one.scale_amount_max = 3.0
 		add_child(one)
 		one.finished.connect(one.queue_free)
-	load.position = from
-	load.explosiveness = 0.7
+	heap.position = from
+	heap.explosiveness = 0.7
 	dust.position = Vector2(from.x, land)
 	dust.color_ramp = Motes.fading(Color(WHITE, 0.85))
-	load.emitting = true
+	heap.emitting = true
 	get_tree().create_timer(time).timeout.connect(func() -> void:
 		if is_instance_valid(dust):
 			dust.emitting = true)
@@ -140,6 +141,7 @@ func _draw() -> void:
 		var gone: float = wisp["age"] / LIFE
 		var at := ((wisp["at"] as Vector2) + Vector2(DRIFT.x * wisp["side"], -DRIFT.y) * (1.0 - (1.0 - gone) ** 2)).round()
 		var look: Array = LOOKS[0 if gone < 0.25 else (1 if gone < 0.6 else 2)]
-		for ink: Color in [Color(SHADE, snappedf(0.5 * (1.0 - gone), 0.1)), Color(WHITE, snappedf(0.9 * (1.0 - gone), 0.15))]:
-			for bit: Rect2 in look:
-				draw_rect(Rect2(at + bit.position + (Vector2.DOWN if ink.b < 0.9 else Vector2.ZERO), bit.size), ink)
+		for bit: Rect2 in look:
+			draw_rect(Rect2(at + bit.position + Vector2.DOWN, bit.size), Color(SHADE, snappedf(0.8 * (1.0 - gone), 0.1)))
+		for bit: Rect2 in look:
+			draw_rect(Rect2(at + bit.position, bit.size), Color(WHITE, snappedf(1.0 - gone, 0.1)))

@@ -2,6 +2,6 @@
 # scripts/features/winter_air/), a line each as in flows.txt: a roof's snow
 # comes down in the village, breath hangs before the folk; in summer, and with
 # Reduce motion, nothing is there.
-winter-air | --map town --town-tier 4 --at 30,24 --day 3 --hour 11:00 --season winter --snow-slides --wait 7 | map=town winter_air=breath\.\d+\.falls\.1 | travel town
-winter-air-summer | --map town --town-tier 4 --at 30,24 --day 3 --hour 11:00 --wait 3 | map=town winter_air= | travel town
-winter-air-still | --map town --town-tier 4 --at 30,24 --day 3 --hour 11:00 --season winter still --wait 3 | map=town winter_air= | travel town
+winter-air | --map town --town-tier 4 --at 30,24 --day 3 --hour 11:00 --season winter --snow-slides --wait 7 | map=town cold=breath\.\d+\.falls\.1 | travel town
+winter-air-summer | --map town --town-tier 4 --at 30,24 --day 3 --hour 11:00 --wait 3 | map=town cold= | travel town
+winter-air-still | --map town --town-tier 4 --at 30,24 --day 3 --hour 11:00 --season winter still --wait 3 | map=town cold= | travel town

@@ -2,7 +2,7 @@ extends Feature
 ## areas: travel field town night
 ## Winter (Seasons) in the air round whoever is out in it (WinterAir): a wisp of
 ## breath now and then, a roof's snow that slides, a bough that lets go of its
-## load over the hero. The report's winter_air= says what has gone by.
+## load over the hero. The report's cold= says what has gone by.
 
 
 func every_second(world: World) -> void:
@@ -24,6 +24,6 @@ func step_winter_air(h: Harness) -> void:
 	every_second(h.world)
 
 
-func field_winter_air(report: HarnessReport) -> String:
+func field_cold(report: HarnessReport) -> String:
 	var here := WinterAir.of(report.world.view)
 	return here.describe() if here != null else ""
