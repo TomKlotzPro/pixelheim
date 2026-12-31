@@ -820,7 +820,6 @@ def bed_fur():
     """Gunnar's: four trunks and what he had from when he still hunted. He says thank you to it, out loud, every night."""
     c, yy, xx, cx, y1 = piece(2, 2, 14)
     c.rect(4, 5, 29, 22, C('oak', 2)); c.rect(4, 5, 29, 5, C('oak', 4)); c.rect(4, 6, 29, 6, C('oak', 3)); c.rect(4, 11, 29, 11, C('oak', 1)); c.rect(4, 12, 29, 12, C('oak', 3)); c.rect(4, 16, 29, 16, C('oak', 0))
-    c.map(11, 7, ['.....w......', '....www.w...', '...wwllwww..', '..wllllllww.'], {'w': C('ivory', 3), 'l': C('oak', 4)})              # the pass, cut in it
     c.rect(5, 16, 28, y1 - 6, C('oak', 0))
     pillow(c, 7, 14, 26, 21)
     c.rect(6, 22, 27, 25, C('wine', 2)); c.rect(6, 22, 27, 22, C('wine', 3)); c.rect(6, 25, 27, 25, C('wine', 1))
@@ -828,6 +827,7 @@ def bed_fur():
     curls = noise(c.h, c.w, 4, 533, 7)
     c.fill(fur, 'pelt', 3); c.fill(fur & (curls > .62), 'pelt', 4); c.fill(fur & (curls < .36), 'pelt', 2); c.fill(fur & (xx > 24), 'pelt', 2); c.fill(fur & ~move(fur, 0, 1), 'pelt', 5); c.fill(fur & (np.abs(xx - 15 - (yy - 25) * .2) < 1), 'pelt', 2)
     c.rect(3, y1 - 8, 30, y1 - 1, C('oak', 2)); c.rect(3, y1 - 8, 30, y1 - 8, C('oak', 4)); c.rect(3, y1 - 7, 30, y1 - 7, C('oak', 3)); c.rect(3, y1 - 4, 30, y1 - 4, C('oak', 1)); c.rect(3, y1 - 1, 30, y1 - 1, C('oak', 0)); worn(c, 3, 30, y1 - 8, 5, 7)
+    c.map(11, y1 - 7, ['.....w......', '....www.w...', '...wwllwww..', '..wllllllww.'], {'w': C('ivory', 3), 'l': C('oak', 4)})              # the pass, cut in it
     for x in (2, 28):
         c.rect(x, 3, x + 3, y1, C('oak', 2)); c.rect(x, 3, x, y1, C('oak', 3)); c.rect(x + 3, 3, x + 3, y1, C('oak', 0)); c.map(x, 2, ['.44.', '4543', '3432'], {q: C('hide', int(q)) for q in '2345'})
         c.rect(x, y1, x + 3, y1, C('oak', 0))
