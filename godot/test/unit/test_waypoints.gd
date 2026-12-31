@@ -248,5 +248,5 @@ func test_the_castle_is_a_waypoint_once_it_stands() -> void:
 	settlement.house = {"owned": true, "tier": Crowning.CASTLE}
 	var castle: Dictionary = Routes.every_waypoint(settlement).filter(func(waypoint: Dictionary) -> bool: return waypoint["id"] == "castle")[0]
 	var town := MapData.load_tiered("town", Town.projects_through(4), Crowning.CASTLE)
-	assert_true(town.portals.has(Waypoints.cell(castle)), "its flag on the door")
+	assert_true(town.tile_at(Waypoints.cell(castle)).begins_with("door"), "its flag on the door")
 	assert_true(town.is_walkable(Waypoints.landing(castle)), "set down on the esplanade")
