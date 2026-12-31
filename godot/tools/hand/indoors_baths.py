@@ -351,7 +351,7 @@ def window_dome():
     c.fill(bars_, 'woad', 1)
     c.rect(1, 21, 18, 22, C(P, 4)); c.rect(1, 21, 18, 21, C(P, 5)); c.rect(1, 22, 18, 22, C(P, 1))
     c, facts = hang(c, 1)
-    return c, {**facts, 'panes': [6, 8, 12, 14]}
+    return c, {**facts, 'panes': [6, 8, 12, 14], 'shafts': [35]}                # the sun lands past the basin under it: on the marble it would burn white
 
 
 def robes():
