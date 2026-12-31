@@ -81,30 +81,36 @@ def hill():
 
 
 def crack(long, ramp, seed, gapes):
-    """A crack across the rock, seen from above, `long` pixels from the hall (its right) to what is behind: black where it is
-    shut, its light where it gapes, thin ones running off it."""
+    """A crack across the rock, seen from above, `long` pixels from the hall (its right) to what is behind: a black gash that
+    goes from side to side, thin ones running off it, its lower lip catching the light, and what shines behind it a thread
+    in the deep of it, wider where it goes all the way through."""
     g = rng(seed)
     c = Cel(long + 8, 34)
-    ways = [([(long + 3 - i * 6, 17 + (g.uniform(-3.4, 3.4) if 0 < i else 0)) for i in range(long // 6 + 1)], gapes)]
-    trunk = ways[0][0]
-    for at, up in ((1, -1), (3, 1), (len(trunk) - 3, -1)):
+    trunk = [(long + 3 - i * 8, 17 + (g.uniform(1.6, 4.6) * (1 if i % 2 else -1) if 0 < i else 0)) for i in range(long // 8 + 1)]
+    ways = [(trunk, gapes)]
+    for at, up in ((1, -1), (2, 1), (len(trunk) - 2, -1)):
         x, y = trunk[at]
-        ways.append(([(x, y), (x - 4, y + up * 5), (x - 5 - g.uniform(0, 4), y + up * 9), (x - 10, y + up * 13)], 1.1))
+        ways.append(([(x, y), (x - 3, y + up * 5), (x - 9 - g.uniform(0, 3), y + up * 8), (x - 11, y + up * 13)], 1.2))
     yy, xx = np.mgrid[0:c.h, 0:c.w].astype(float)
-    wide = np.full((c.h, c.w), -9.)
+    wide, shines = np.full((2, c.h, c.w), -9.)
     for way, most in ways:
         run = 0
         for (x0, y0), (x1, y1) in zip(way, way[1:]):
             span = np.hypot(x1 - x0, y1 - y0)
             t = np.clip(((xx - x0) * (x1 - x0) + (yy - y0) * (y1 - y0)) / span ** 2, 0, 1)
             off = np.hypot(xx - x0 - t * (x1 - x0), yy - y0 - t * (y1 - y0))
-            half = most * (1 - .62 * (run + t) / (len(way) - 1))
-            wide = np.maximum(wide, half - off)
+            along = (run + t) / (len(way) - 1)
+            wide = np.maximum(wide, most * (1 - .6 * along) - off)
+            slit = np.clip(1.7 * np.abs(np.sin(np.pi * (3.4 * along + .35))) - .55, 0, 1) if way is trunk else 1 - along
+            shines = np.maximum(shines, most * .58 * (1 - .5 * along) * (.4 + .6 * slit) - off)
             run += 1
-    wide[[0, -1]] = wide[:, [0, -1]] = -9
-    c.fill(wide > -1.7, 'jet', 0)
-    lit = wide > 0
-    tone = np.clip(1 + (wide * 1.1).astype(int), 1, len(PAINTBOX[ramp]) - 1)
+    wide[[0, 1, -2, -1]] = wide[:, [0, 1, -2, -1]] = -9
+    gash = wide > 0
+    lip = ~gash & (np.roll(gash, 1, 0) | np.roll(np.roll(gash, 1, 0), 1, 1))
+    c.fill(lip, 'pit', 3)
+    c.fill(gash, 'jet', 0)
+    lit = (shines > 0) & gash
+    tone = np.clip(1 + (shines * 1.5).astype(int), 1, len(PAINTBOX[ramp]) - 1)
     c.fill(lit, ramp, tone)
     c.glow = np.where(lit, C(ramp, 0) + tone, c.glow)
     return c
