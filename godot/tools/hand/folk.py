@@ -510,6 +510,8 @@ def person(who):
             rows[facing].append(draw(who, facing, {**breath[0], **who['salute'][facing]}))
     if 'lies' in who:
         rows[0] += [laid(who, f) for f in range(2)]
+    if 'blow' in who:  # one who leads the company into a camp
+        rows[0] += [draw(who, 0, {**poses(who)[0][0], **p}) for p in who['blow']]
     if 'dye' in who:  # the crown's cloth, when it isn't red
         for cel in sum(rows, []):
             dyed(cel, 'red', who['dye'])
@@ -532,7 +534,7 @@ if __name__ == '__main__':
     heads = [[pillowed(w), pillowed(w, 'shut')] for w in WHO.values()]
     heads += [[Cel(*PILLOW)] * 2] * (-len(heads) % ABED)
     grid(os.path.join(HERE, 'abed'), [sum(heads[i:i + ABED], []) for i in range(0, len(heads), ABED)], worn())
-    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'salute': 1} if 'salute' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
+    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'salute': 1} if 'salute' in w else {}), **({'blow': 2} if 'blow' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')
     print(len(named), 'people')

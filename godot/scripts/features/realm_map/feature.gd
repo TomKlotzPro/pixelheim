@@ -2,9 +2,10 @@ extends Feature
 ## areas: town rooms travel story +town_house*
 ## The great map of the realm, on its stand behind the castle's council table
 ## (Realm): E opens it for whoever wears the crown (RealmScreen). The company
-## sent to a small camp is back in the morning, and the camp is free from the
-## moment the hero is told, wherever they are, in the words of whoever led it;
-## at a great camp it waits for them, and the Next line leads there.
+## sent to a small camp is at blows there already (features/realm_battle); with
+## nobody to lend a hand it is back in the morning, and the camp is free from the
+## moment the hero is told, wherever they are, in the words of whoever led it.
+## At a great camp it waits for them. The Next line leads to either.
 
 const MAP := "map_realm"
 ## Whether the hall has pointed at the map on this visit to the game.
@@ -18,12 +19,12 @@ func every_second(world: World) -> void:
 		_pointed = true
 		world.messages.log_here(Text.t("There are pins in the great map, behind the council table."))
 	var entry := Realm.back(GameState)
-	if entry.is_empty():
+	# Never out from under a hero who is in it.
+	if entry.is_empty() or world.foes.fought == entry["spawn"]:
 		return
 	Realm.free_camp(entry["id"], GameState)
 	Sound.play("quest_done")
-	var words := Text.t("%s: \"%s\"") % [Guard.one(entry["lead"])["name"], entry["report"]]
-	world.hud.cards.title_card(Text.t("%s: all clear") % entry["land"], HudCards.in_two(words), UiStyle.reading_seconds(words))
+	RealmBattle.news(world, entry)
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:

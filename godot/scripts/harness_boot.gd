@@ -201,12 +201,13 @@ static func before_first_map(flags: HarnessFlags) -> void:
 			if project_id not in done:
 				done.append(project_id)
 		GameState.settlement.projects.assign(done)
-	# The crown's realm (Realm): camps free, the company sent out an hour and
-	# more ago, places joined (`saltmere:owed` for a promise not yet kept).
+	# The crown's realm (Realm): camps free, the company sent out on the first day
+	# (`goblins:today`: just now), places joined (`saltmere:owed` for a promise
+	# not yet kept).
 	for id: String in flags.list("--freed"):
 		(GameState.settlement.realm.get_or_add("freed", {}) as Dictionary)[id] = 1
 	if flags.has("--sent"):
-		GameState.settlement.realm["out"] = {"camp": flags.value("--sent"), "since": 0}
+		GameState.settlement.realm["out"] = {"camp": flags.value("--sent").get_slice(":", 0), "since": 0}
 	for said: String in flags.list("--joined"):
 		(GameState.settlement.realm.get_or_add("joined", {}) as Dictionary)[said.get_slice(":", 0)] = {"day": 1, "kept": not said.ends_with(":owed")}
 	if flags.has("--purse"):
@@ -251,6 +252,8 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		var minute := int(hour[0]) * 60 + int(hour[1])
 		GameState.world.steps = Gathering.day_of(GameState.world.steps) * DayNight.DAY_CYCLE_STEPS \
 			+ fposmod(float(minute - DayNight.MORNING_MINUTE), float(DayNight.DAY_CYCLE_STEPS))
+	if flags.value("--sent").ends_with(":today"):
+		GameState.settlement.realm["out"]["since"] = int(GameState.world.steps)
 	# `--folk-at villager_ana@16,26` (PIX-692): that villager still on that
 	# cell, so a flow has someone beside what it faces (no one stands by the
 	# house door).

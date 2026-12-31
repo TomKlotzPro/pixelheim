@@ -79,6 +79,11 @@ const TITLE_WAIT_S := 3.5
 const VARY_PITCH := 0.06
 const VARY_DB := 1.5
 const SAME_GAP_MS := 40
+## What is heard from further off (play_off): whole within the screen, so many
+## db fainter and lost from so many pixels.
+const OFF_WHOLE := 7.0 * MapView.TILE
+const OFF_LOST := 24.0 * MapView.TILE
+const OFF_DB := -26.0
 ## The whole game this much over its renders, on every bus so the balance
 ## holds (PIX-383). Through the mixer at the default volumes the music came
 ## out at -37.6 LUFS (the mono renders play on both channels: 3 LU over the
@@ -611,6 +616,14 @@ func _input(event: InputEvent) -> void:
 func _tick_unless_heard(asked_then: int) -> void:
 	if asked == asked_then:
 		play("ui_tick")
+
+
+## `event` from `away` pixels off: whole within the screen, fainter past it, and
+## from OFF_LOST on not at all.
+func play_off(event: String, away: float) -> void:
+	var faint := clampf((away - OFF_WHOLE) / (OFF_LOST - OFF_WHOLE), 0.0, 1.0)
+	if faint < 1.0:
+		play(event, true, 1.0, OFF_DB * faint)
 
 
 ## A moment's sound by its event (audio.json's "events": "hit_blade",

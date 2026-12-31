@@ -1,8 +1,9 @@
 extends Feature
 ## areas: combat field story
-## The crown's great camps, fought beside its soldiers (RealmBattle): the
-## company stands before the one Realm.waiting says, once the hero is on its
-## map; E on the captain asks whether to go in. The soldiers in the fight are
+## The realm's camps, fought beside the crown's soldiers (RealmBattle): the
+## company stands before the great one Realm.waiting says, once the hero is on
+## its map, and E on the captain asks whether to go in; at the small one
+## Realm.fighting says it is at blows already. The soldiers in the fight are
 ## Soldier's, its numbers and words battles.json's (Battles).
 
 ## How near the hero stands to the captain for E to be his: past the soldiers
@@ -15,16 +16,19 @@ var battle: RealmBattle
 
 func every_second(world: World) -> void:
 	if is_instance_valid(battle):
-		if battle.world != world or battle.entry["mapId"] != world.map.id:
+		if battle.world != world or battle.entry["mapId"] != world.map.id or battle.done_alone():
 			battle.queue_free()
 			battle = null
 		return
 	battle = null
 	var camp := Realm.waiting(GameState)
+	if camp.is_empty():
+		camp = Realm.fighting(GameState)
 	if not camp.is_empty() and camp["mapId"] == world.map.id and world.view != null and not world.player.dead and not Battles.of(camp["id"]).is_empty():
 		battle = RealmBattle.at(world, camp)
-		# Cleared lately or not, they are at home to it.
-		GameState.spoils.revive_pack(camp["spawn"])
+		if not camp["alone"]:
+			# Cleared lately or not, they are at home to it.
+			GameState.spoils.revive_pack(camp["spawn"])
 
 
 ## The captain, waiting or with his report told.

@@ -118,6 +118,9 @@ static func _person(line: Dictionary) -> Dictionary:
 			columns["lies"] = {"at": at + 6 + int(line.get("sit", 0)), "frames": line["lies"], "fps": 1, "loop": true}
 		if line.has("salute"):
 			columns["salute"] = {"at": at + 6 + int(line.get("sit", 0)), "frames": 1, "fps": 1, "loop": true}
+		# Drawn back and landing, by whoever leads the crown's company into a camp (Soldier).
+		if line.has("blow"):
+			columns["blow"] = {"at": at + 6 + int(line.get("sit", 0)) + int(line.get("salute", 0)), "frames": line["blow"], "fps": 1, "loop": false}
 	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns, "level": true}
 
 

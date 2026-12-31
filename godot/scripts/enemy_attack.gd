@@ -145,7 +145,7 @@ func bite(to_player: Vector2) -> void:
 			foe.trick.bit(false)
 		return
 	can_bite = false
-	Sound.play(Sound.voice_for(String(foe.fighter["id"]), "attack", "foe_bite"))
+	Sound.play_off(Sound.voice_for(String(foe.fighter["id"]), "attack", "foe_bite"), foe.global_position.distance_to(foe.world.player.global_position))
 	foe.play("attack" if foe.sprite.sprite_frames.has_animation("attack_" + foe.facing) else "sword")
 	# At the wagon the bite lands on it (the escort counts it); one of the
 	# crown's soldiers feels it as the companion does (RealmBattle).

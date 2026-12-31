@@ -161,7 +161,7 @@ func _show_new_corners() -> void:
 func on_player_died() -> void:
 	# Who did it, while it still stands there (it keeps the toll).
 	var by := world.foes.feller()
-	var among_ours := world.foes.fought != ""
+	var among_ours := world.foes.fought != "" and not get_tree().get_nodes_in_group(&"company").is_empty()
 	# The web's music hushed under the inn's build (Sound.hush). Both timers
 	# wait out a screen: running through a pause, they built the inn under
 	# the Night of Bells' dawn or a foe's last words and freed the foe those
