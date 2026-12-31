@@ -414,7 +414,7 @@ def rug_rag():
     return c, {'foot': [c.w // 2, c.h - 1], 'cells': [4, 3], 'flat': True}
 
 
-def rug_fleece(w=3, h=2, ramp='ivory', t=3, seed=371):
+def rug_fleece(w=3, h=2, ramp='ivory', t=3, seed=371, grain=4):
     """A fleece, whole, its curls gone flat where somebody sits and thinks."""
     c = Cel(w * 16 + 2, h * 16 + 2)
     yy, xx = rooms.grid_of(c)
@@ -424,7 +424,7 @@ def rug_fleece(w=3, h=2, ramp='ivory', t=3, seed=371):
     edge = .72 + .34 * np.abs(np.sin(a * 2)) ** 2 + .16 * (np.cos(a) < -.93) + .12 * (np.cos(a) > .97) - .05 * np.abs(np.sin(a * 11)) - .04 * np.abs(np.sin(a * 5 + 1))
     m = r < edge
     m[0], m[-1], m[:, 0], m[:, -1] = 0, 0, 0, 0
-    curls = noise(c.h, c.w, 4, seed, 3)
+    curls = noise(c.h, c.w, grain, seed, 3)
     c.fill(m, ramp, t); c.fill(m & (curls > .62), ramp, t + 1); c.fill(m & (curls < .32), ramp, t - 1)
     c.fill(m & (r > edge - .16) & (curls < .55), ramp, t - 1); c.fill(m & (np.hypot((xx - cx - 3) / (w * 4), (yy - cy) / (h * 4)) < 1) & (curls > .4), ramp, t - 1 + (curls > .62))
     c.fill(m & ~move(m, 0, -1), ramp, t - 2); c.fill(m & ~move(m, -1, 0), ramp, t - 2)
@@ -722,12 +722,304 @@ def hut():
             'bench_carving': stand([c for c, _ in benches], 2, 1, flame=benches[0][1]), 'window_robin': window_robin(), 'chair_barrel': chair_barrel(), 'wood_wall': wood_wall(), 'rug_braid': rug_braid(), 'tracks_robin': tracks_robin()}
 
 
-LOOKS = {'skis': (skis_wall, skis_floor, 'timber'), 'hut': (hut_wall, hut_floor, 'russet')}
+# ---- the lodge: whole pines on a stone foot, a fire in the middle that has not been out since the first snow, and a bed for whoever it finds
+
+
+def lodge_wall(c):
+    """Two pines to a wall, too big to be brought down now; the stones under them came with the river."""
+    trunks(c, 5, (10, 10), 'oak', 2, 501, ('soil', 2), (170, 260))
+    rubble(c, 0, 25, c.w - 1, 31, 503, 2, 7, (10, 18)); c.rect(0, 25, c.w - 1, 25, C(S, 0)); c.rect(0, 31, c.w - 1, 31, C(S, 0))
+    plate(c, 505, 'oak', 2)
+
+
+FIRESIDE = (96, 38, 208, 94)  # where its floor is stone, in the ground's own pixels
+
+
+def lodge_floor(c, w):
+    """Planks as wide as a sledge; and slabs round the fire, because it spits."""
+    rooms.boards(c, 511, [('oak', 2), ('oak', 2), ('hide', 2), ('soil', 2)], (12, 16), (100, 190), w, .1)
+    x0, y0, x1, y1 = FIRESIDE
+    yy, xx = rooms.grid_of(c)
+    laid = Cel(c.w, c.h)
+    rooms.flags(laid, 513, [('stone', 1), ('soot', 3), ('ash', 2)], (11, 15), (17, 30), w)
+    step = (noise(c.h, c.w, 13, 515) - .5) * 9
+    m = (xx >= x0 + np.round(step)) & (xx <= x1 + np.round(step)) & (yy >= y0 + np.round(step * .5)) & (yy <= y1 + np.round(step * .5)) & (np.hypot(np.clip(np.abs(xx - (x0 + x1) / 2) - 44, 0, 99) / 12, np.clip(np.abs(yy - (y0 + y1) / 2) - 16, 0, 99) / 12) < 1.05)
+    c.fill(grow(m), 'soil', 0); c.c = np.where(m, laid.c, c.c)
+
+
+def hearth_open(frame):
+    """A fire one walks round. The pot over it has been going since the first snow, and by now it is mostly itself."""
+    c, yy, xx, cx, y1 = piece(5, 2, 36)
+    I = IRON
+    mid = 40.5
+    outer = (np.abs(xx - mid) <= 38) & (yy >= 39) & (yy <= 59) & (np.abs(xx - mid) + np.abs(yy - 49) * 1.0 <= 43)
+    inner = (np.abs(xx - mid) <= 31) & (yy >= 43) & (yy <= 54) & (np.abs(xx - mid) + np.abs(yy - 48.5) * 1.0 <= 34)
+    front = np.zeros_like(outer)
+    for k in range(1, 9):
+        front |= move(outer, 0, k)
+    front &= ~outer & (yy <= y1)
+    stone_ = Cel(c.w, c.h)
+    rubble(stone_, 0, 36, c.w - 1, y1, 521, 3, 8, (9, 15))
+    c.c = np.where(front, stone_.c, c.c); c.shade(front, -1); c.shade(front & (yy >= y1 - 1), -1); c.shade(front & (xx > 66), -1)
+    c.fill(outer, S, 2)
+    for a in range(0, 360, 24):                                                                                                       # the kerb, stone by stone
+        dx, dy = np.cos(np.radians(a)), np.sin(np.radians(a))
+        c.fill(outer & ~inner & (np.abs((xx - mid) * dy * .42 - (yy - 49) * dx) < .55) & ((xx - mid) * dx + (yy - 49) * dy * 2 > 0), S, 1)
+    c.fill(outer & ~move(outer, 0, 1), S, 3); c.fill(outer & ~move(outer, 0, -1), S, 3); c.fill(outer & (yy > 54) & (np.abs(xx - mid) < 20) & (noise(c.h, c.w, 9, 525) > .4), S, 3); c.fill(outer & (xx > 72), S, 1)
+    c.fill(grow(inner) & ~inner, S, 1); c.fill(inner, 'ash', 1); c.fill(inner & (yy < 45), 'ink', 0)
+    coals(c, 14, 67, 44, 54, frame, 9, 1.2)
+    for a, b, r, ramp in (((15, 49), (36, 46), 2.0, OAK), ((66, 49), (45, 46), 2.0, OAK), ((20, 53), (59, 51), 2.2, 'boot')):          # pine from the pile, laid to meet in the middle
+        lay(c, lambda n: rod(n, [a, b], r, ramp, 1), line=('ink', 0))
+    fire(c, 27, 51, (frame + 2) % 6, 1.05); fire(c, 54, 51, (frame + 4) % 6, 1.0); fire(c, 40, 52, frame, 1.3, HEARTH)
+    def pole(n, x0, y0, x1, y1_):
+        n.line(x0, y0, x1, y1_, C(I, 3)); n.line(x0 + 1, y0, x1 + 1, y1_, C(I, 1))
+    lay(c, lambda n: pole(n, 41, 4, 41, 22), line=('ink', 0))                                                                          # the hook
+    lay(c, lambda n: (pole(n, 40, 3, 11, 55), pole(n, 42, 3, 70, 55)), line=('ink', 0))                                                # three legs, one behind the fire
+    lay(c, lambda n: (n.rect(38, 2, 44, 4, C(I, 3)), n.rect(38, 2, 42, 2, C(I, 4)), n.rect(38, 5, 44, 5, C(I, 0))), line=('ink', 0))
+    belly = (np.hypot((xx - 41) / 13.4, (yy - 28) / 10.6) <= 1) & (yy >= 24)
+    pot = Cel(c.w, c.h)
+    far = np.hypot((xx - 37) / 13.4, (yy - 26) / 10.6)
+    pot.fill(belly, I, 2); pot.fill(belly & (far < .62), I, 3); pot.fill(belly & (far > 1.12), I, 1); pot.fill(belly & ~move(belly, 0, -1), 'ember', 2); pot.fill(belly & move(belly, 0, -1) & ~move(belly, 0, -2) & (np.abs(xx - 41) < 8), I, 1)
+    rim = np.hypot((xx - 41) / 14, (yy - 22.5) / 3.6) <= 1
+    pot.fill(rim, I, 3); pot.fill(rim & (yy < 22) & (xx < 44), I, 4); soup = np.hypot((xx - 41) / 11.6, (yy - 22.6) / 2.4) <= 1
+    pot.fill(soup, 'amber', 2); pot.fill(soup & (yy > 23), 'amber', 3)
+    for i, (x, y) in enumerate(((35, 22), (39, 24), (44, 22), (47, 23), (41, 22))):                                                    # carrot, leek, something with an opinion
+        pot.dot(x + (frame // 2 + i) % 2, y, C(('ember', 'moss', 'amber', 'ember', 'moss')[i], (4, 4, 4, 4, 3)[i]))
+    pot.line(48, 22, 55, 12, C(T, 4)); pot.line(49, 22, 56, 12, C(T, 2))
+    pot.ink() if hasattr(pot, 'ink') else ink(pot)
+    c.put(pot, 0, 0); c.glow = np.where(pot.c >= 0, -1, c.glow)
+    for x, ramp in ((14, 'ash'), (22, 'ash'), (60, 'tan')):                                                                            # bowls kept warm on the kerb
+        lay(c, lambda n: n.map(x, 54, ['.3443.', '3wwww3', '233332', '.2222.'], {**{q: C(ramp, int(q)) for q in '234'}, 'w': C('amber', 2)}), line=(S, 0))
+    return c
+
+
+def bed_fur():
+    """Gunnar's: four trunks and what he had from when he still hunted. He says thank you to it, out loud, every night."""
+    c, yy, xx, cx, y1 = piece(2, 2, 14)
+    c.rect(4, 5, 29, 22, C('oak', 2)); c.rect(4, 5, 29, 5, C('oak', 4)); c.rect(4, 6, 29, 6, C('oak', 3)); c.rect(4, 11, 29, 11, C('oak', 1)); c.rect(4, 12, 29, 12, C('oak', 3)); c.rect(4, 16, 29, 16, C('oak', 0))
+    c.map(11, 7, ['.....w......', '....www.w...', '...wwllwww..', '..wllllllww.'], {'w': C('ivory', 3), 'l': C('oak', 4)})              # the pass, cut in it
+    c.rect(5, 16, 28, y1 - 6, C('oak', 0))
+    pillow(c, 7, 14, 26, 21)
+    c.rect(6, 22, 27, 25, C('wine', 2)); c.rect(6, 22, 27, 22, C('wine', 3)); c.rect(6, 25, 27, 25, C('wine', 1))
+    fur = (xx >= 5) & (xx <= 28) & (yy >= 25 + (noise(c.h, c.w, 4, 531, 60) * 3).astype(int)) & (yy <= y1 - 7)
+    curls = noise(c.h, c.w, 4, 533, 7)
+    c.fill(fur, 'pelt', 3); c.fill(fur & (curls > .62), 'pelt', 4); c.fill(fur & (curls < .36), 'pelt', 2); c.fill(fur & (xx > 24), 'pelt', 2); c.fill(fur & ~move(fur, 0, 1), 'pelt', 5); c.fill(fur & (np.abs(xx - 15 - (yy - 25) * .2) < 1), 'pelt', 2)
+    c.rect(3, y1 - 8, 30, y1 - 1, C('oak', 2)); c.rect(3, y1 - 8, 30, y1 - 8, C('oak', 4)); c.rect(3, y1 - 7, 30, y1 - 7, C('oak', 3)); c.rect(3, y1 - 4, 30, y1 - 4, C('oak', 1)); c.rect(3, y1 - 1, 30, y1 - 1, C('oak', 0)); worn(c, 3, 30, y1 - 8, 5, 7)
+    for x in (2, 28):
+        c.rect(x, 3, x + 3, y1, C('oak', 2)); c.rect(x, 3, x, y1, C('oak', 3)); c.rect(x + 3, 3, x + 3, y1, C('oak', 0)); c.map(x, 2, ['.44.', '4543', '3432'], {q: C('hide', int(q)) for q in '2345'})
+        c.rect(x, y1, x + 3, y1, C('oak', 0))
+    return stand(c, 2, 2)
+
+
+def bunk(ramp, t, seed, made=False):
+    """A cot for whoever the pass gives back: every one of them has been slept in by somebody who hadn't expected to."""
+    c, y1, x1 = bed_frame(6, 0, 'oak')
+    pillow(c, 4, 8, x1 - 2, 13)
+    if made:                                                                                                                          # waiting: the blanket folded, socks on the pillow
+        c.rect(4, 14, x1 - 2, y1 - 6, C('ivory', 2)); c.rect(4, 14, 10, 14, C('ivory', 3)); c.rect(x1 - 3, 15, x1 - 2, y1 - 6, C('ivory', 1))
+        c.rect(3, 23, x1 - 1, y1 - 6, C(ramp, t)); c.rect(3, 23, x1 - 1, 23, C(ramp, t + 1)); c.rect(3, 26, x1 - 1, 26, C(ramp, t - 1)); c.rect(3, 28, x1 - 1, 28, C('ivory', 2))
+    else:
+        c.rect(3, 14, x1 - 1, 17, C('plaster', 3)); c.rect(3, 17, x1 - 1, 17, C('ivory', 1)); c.rect(3, 14, 10, 14, C('plaster', 4))
+        blanket(c, 3, 18, x1 - 1, y1 - 6, ramp, t, seed, 3, ('ivory', 2))
+    footboard(c, y1, x1, 'oak')
+    return stand(c, 1, 2)
+
+
+def bed_bunk():
+    return bunk('madder', 2, 541)
+
+
+def antlers(c, x, y, big=0):
+    """A pair, 17 wide, on their bit of board, a paper tag on a string."""
+    a = {'a': C('ivory', 4), 'b': C('ivory', 2), 'c': C('tan', 2), 'o': C('oak', 4), 'p': C('oak', 1), 't': C('plaster', 4), 'r': C('madder', 3)}
+    c.map(x, y, ['a..a.........a..b', 'a..a.a.....a.a..b', '.a.a.a.....a.a.b.', '.aaaab.....aaabb.', '...aab.....aab...', '....aab...aab....', '.....aabbabb.....', '......ooooo......', '......opppo......'], a)
+    c.map(x + 13, y + 6, ['r..', 'ttt', 'tbt'], a)
+
+
+def coat(c, x, y, w, h, ramp, t, trim=None):
+    """Hung by its loop, still in the shape of who was in it."""
+    yy, xx = rooms.grid_of(c)
+    m = (yy >= y) & (yy < y + h) & (np.abs(xx - x) <= np.clip(w / 2 * (.55 + (yy - y) * .22), 0, w / 2))
+    c.fill(m, ramp, t); c.fill(m & (xx < x - w / 4), ramp, t + 1); c.fill(m & (xx > x + w / 4), ramp, t - 1); c.fill(m & (np.abs(xx - x) < .6) & (yy > y + 2), ramp, t - 1)
+    c.fill(m & ((xx == x - w // 2 + 2) | (xx == x + w // 2 - 2)) & (yy > y + h // 3), ramp, max(0, t - 2)); c.fill(m & (yy == y + h - 1), ramp, max(0, t - 2))
+    if trim:
+        c.fill(m & (yy < y + 3), *trim); c.fill(m & (yy == y + h - 2), *trim)
+
+
+def antlers_coats():
+    """Three pairs over the bench, each with a tag that says where it lay; and what the evening's guests came in under."""
+    c = Cel(66, 34)
+    lay(c, lambda n: coat(n, 11, 14, 13, 17, 'pine', 2, ('ivory', 3)), line=('oak', 0))
+    lay(c, lambda n: coat(n, 33, 14, 14, 18, 'hide', 3, ('pelt', 4)), line=('oak', 0))
+    lay(c, lambda n: (n.rect(52, 14, 55, 28, C('madder', 2)), n.rect(52, 14, 52, 28, C('madder', 3)), [n.rect(52, y, 55, y, C('ivory', 3)) for y in (22, 26)], n.map(52, 29, ['r.rr', 'r..r'], {'r': C('madder', 2)}), n.rect(56, 14, 59, 23, C('madder', 1)), n.rect(56, 20, 59, 20, C('ivory', 2))), line=('oak', 0))
+    for x in (3, 25, 47):
+        lay(c, lambda n: antlers(n, x, 5), line=('oak', 0))
+    return hang(c, 4)
+
+
+def ropes_wall():
+    """Forty fathoms, coiled the way his mother did; an axe for the ice, snow glasses, and a lamp he takes down every time the wind changes."""
+    c = Cel(50, 34)
+    yy, xx = rooms.grid_of(c)
+    c.rect(2, 6, 47, 8, C('oak', 3)); c.rect(2, 6, 47, 6, C('oak', 4)); c.rect(2, 8, 47, 8, C('oak', 0))
+    for x, ramp, t, deep in ((9, 'thatch', 3, 7.6), (21, 'madder', 2, 6.4)):
+        def coil(n):
+            for r, d in ((5.4, 0), (4.2, -1), (3.0, 0)):
+                m = np.hypot((xx - x) / r, (yy - 10 - deep) / (deep * r / 5.4)) <= 1
+                n.fill(m, ramp, t + d); n.fill(m & (xx < x - 1) & (yy < 10 + deep), ramp, t + d + 1)
+            hollow = np.hypot((xx - x) / 1.9, (yy - 10 - deep) / (deep * .42)) <= 1
+            n.c = np.where(hollow, -1, n.c); n.rect(x - 2, 10, x + 2, 12, C(ramp, t - 1)); n.rect(x - 2, 10, x + 2, 10, C(ramp, t + 1)); n.rect(x, 7, x, 9, C(IRON, 4))
+        lay(c, coil, line=('oak', 0))
+    lay(c, lambda n: (n.line(32, 9, 30, 27, C(T, 4)), n.line(33, 9, 31, 27, C(T, 2)), n.map(28, 8, ['..ee....', '.eddddd.', 'ed....ce', 'd.......'], {'e': C('ash', 5), 'd': C('ash', 4), 'c': C('ash', 3)})), line=('oak', 0))
+    c.rect(41, 8, 41, 10, C(IRON, 4)); lay(c, lambda n: lantern(n, 38, 11), line=('oak', 0))
+    return c, {'foot': [25, 33], 'hung': True, 'flame': [41, 17]}
+
+
+def window_lodge():
+    """Snow to half way up it. On the sill inside, a lamp for whoever is still out; it has never once been for nobody."""
+    c = Cel(26, 34)
+    P = 'oak'
+    c.rect(1, 4, 24, 21, C(P, 3)); c.rect(1, 4, 24, 4, C(P, 5)); c.rect(1, 4, 1, 21, C(P, 4)); c.rect(24, 5, 24, 21, C(P, 1)); c.rect(3, 6, 22, 20, C(P, 0))
+    drift_ = lambda x: 13 + int(round(1.6 * np.sin(x / 3.1) - x * .14))
+    for y in range(7, 20):
+        for x in range(4, 22):
+            if y >= drift_(x):
+                c.dot(x, y, C('snow' if y == drift_(x) else 'ice', 5 if y == drift_(x) else 4 if y < drift_(x) + 3 else 3)); c.glow[y, x] = C('hoar', 3 if y == drift_(x) else 1)
+            else:
+                c.dot(x, y, C('ice', 3 if x + y < 19 else 2)); c.glow[y, x] = C('blue', 1 if x + y < 20 else 0)
+    c.map(4, 7, ['iii.i', 'ii.i.', 'i.i..', 'i....'], {'i': (C('ice', 5), C('hoar', 2))}); c.map(17, 7, ['i.iii', '.i.ii', '...ii', '....i'], {'i': (C('ice', 5), C('hoar', 2))})
+    for x in (9, 16):
+        c.rect(x, 6, x, 20, C(P, 3)); c.rect(x + 1, 7, x + 1, 20, C(P, 0))
+    c.rect(1, 21, 24, 22, C(P, 3)); c.rect(1, 21, 24, 21, C(P, 5)); c.rect(2, 23, 23, 23, C(P, 0))
+    c.rect(11, 20, 14, 21, C('gilt', 1)); c.rect(11, 20, 13, 20, C('gilt', 3)); candle(c, 12, 19, 4)
+    return c, {'foot': [13, 33], 'hung': True, 'panes': [4, 7, 18, 13]}
+
+
+def pegs_lost():
+    """A peg each, a name under it. The last has no name yet, only dry socks."""
+    c = Cel(82, 34)
+    c.rect(2, 6, 79, 8, C('oak', 3)); c.rect(2, 6, 79, 6, C('oak', 5)); c.rect(2, 8, 79, 8, C('oak', 0)); worn(c, 2, 79, 6, 551, 14)
+    for x, name in ((9, True), (41, True), (73, False)):
+        c.rect(x - 1, 9, x, 11, C('oak', 5)); c.dot(x, 11, C('oak', 2))
+        c.rect(x - 6, 6, x - 2, 8, C('plaster', 4)); c.rect(x - 6, 8, x - 2, 8, C('ivory', 1))
+        if name:
+            c.rect(x - 5, 7, x - 3, 7, C('slate', 2))
+    lay(c, lambda n: (n.map(3, 11, ['...5555...', '..544443..', '.54444433.', 'wwwwwwwwww', 'wvwwvwwvwv'], {**{q: C('russet', int(q)) for q in '345'}, 'w': C('ivory', 4), 'v': C('ivory', 2)}), n.rect(10, 16, 12, 22, C('madder', 2)), n.rect(10, 16, 10, 22, C('madder', 3)), n.rect(10, 20, 12, 20, C('ivory', 3))), line=('oak', 0))
+    lay(c, lambda n: n.map(35, 11, ['.....b.....', '...bb.bb...', '..b.....b..', '.b.......b.', '.444444443.', '4333333332.', '4333yy3332.', '4333yy3332.', '.33333332..', '.22222222..'], {**{q: C('tan', int(q)) for q in '234'}, 'b': C('boot', 2), 'y': C('gilt', 3)}), line=('oak', 0))
+    lay(c, lambda n: n.map(68, 12, ['rrr..rrr', 'www..www', 'rrr..rrr', 'www..www', 'wwv..wwv', 'wwwv.wwwv', '.wwv..wwv'], {'r': C('madder', 3), 'w': C('ivory', 4), 'v': C('ivory', 2)}), line=('oak', 0))
+    return hang(c, 5)
+
+
+def lectern_book(frame):
+    """A stump with a slope cut in it, and the book: one line each, in whatever hand could still hold a pen."""
+    c, yy, xx, cx, y1 = piece(1, 1, 18)
+    trunk = (np.abs(xx - 8.5) <= 4.2 + np.clip(yy - 25, 0, 9) * .55) & (yy >= 15) & (yy <= y1)
+    c.fill(trunk, 'oak', 2); c.fill(trunk & (xx < 7), 'oak', 3); c.fill(trunk & (xx < 5), 'oak', 4); c.fill(trunk & (xx > 11), 'oak', 1); c.fill(trunk & (xx == 9) & (yy > 18), 'oak', 1); c.fill(trunk & (yy == y1), 'oak', 0)
+    lay(c, lambda n: (n.rect(1, 8, 16, 14, C('oak', 3)), n.rect(1, 8, 16, 8, C('oak', 5)), n.rect(1, 15, 16, 16, C('oak', 1))), line=('oak', 0))
+    c.map(2, 6, ['.www..www..w', 'wwwwvwwwwww.', 'wkkwvwkkkww.', 'wwwwvwwwwww.', 'wkkkvwkkwww.', 'wwwwvwwwwww.', 'wkwwvwwwwww.', 'vvvvvvvvvvv.'], {'w': C('plaster', 5), 'v': C('ivory', 1), 'k': C('slate', 3)})
+    c.map(11, 1, ['...i', '..ii', '..i.', '.ii.', '.i..', 'b...', 'b...'], {'i': C('ice', 4), 'b': C('slate', 2)})
+    c.rect(14, 9, 16, 11, C('gilt', 1)); c.rect(14, 9, 15, 9, C('gilt', 3)); f = candle(c, 14, 8, 3, frame)
+    return c, f
+
+
+def sledge_rescue(frame):
+    """Ash runners, a bed of blankets, a bell. It goes out empty and in a hurry; it comes home slow."""
+    c, yy, xx, cx, y1 = piece(4, 1, 16)
+    H = 'hide'
+    rod(c, [(12, y1 - 1), (60, y1 - 1)], .9, H, 3); rod(c, [(12, y1 - 1), (6, y1 - 4), (3, y1 - 10), (6, y1 - 15), (10, y1 - 13)], .9, H, 3)                       # a runner, steamed and bent
+    c.rect(12, y1, 61, y1, C(IRON, 3)); c.rect(12, y1, 30, y1, C(IRON, 4))
+    for x in (17, 31, 45, 57):
+        c.rect(x, y1 - 8, x + 1, y1 - 2, C(H, 3)); c.rect(x + 1, y1 - 8, x + 1, y1 - 2, C(H, 1))
+    c.rect(10, y1 - 11, 62, y1 - 8, C(H, 3)); c.rect(10, y1 - 11, 62, y1 - 11, C(H, 5)); c.rect(10, y1 - 8, 62, y1 - 8, C(H, 1))
+    for x in (22, 36, 50):
+        c.rect(x, y1 - 10, x, y1 - 9, C(H, 1))
+    def roll(n, x, w, ramp, t, bands):
+        n.rect(x, y1 - 19, x + w, y1 - 12, C(ramp, t)); n.rect(x, y1 - 19, x + w, y1 - 18, C(ramp, t + 1)); n.rect(x, y1 - 12, x + w, y1 - 12, C(ramp, t - 1))
+        for b in bands:
+            n.rect(x + b, y1 - 19, x + b + 1, y1 - 12, C('ivory', 3)); n.rect(x + b, y1 - 12, x + b + 1, y1 - 12, C('ivory', 1))
+    lay(c, lambda n: roll(n, 24, 23, 'madder', 2, (4, 17)), line=('oak', 0))
+    lay(c, lambda n: n.map(22, y1 - 20, ['..ppppp', '.pqqpqq', 'pqqqqqq', 'pqqrqqr', 'pqrqqrr', 'pqqqrqr', '.qrqqrr', '..rrrr.'], {'p': C('pelt', 5), 'q': C('pelt', 4), 'r': C('pelt', 2)}), line=('oak', 0))       # a fur, rolled
+    lay(c, lambda n: (n.rect(51, y1 - 21, 59, y1 - 12, C('oak', 3)), n.rect(51, y1 - 21, 52, y1 - 12, C('oak', 4)), n.rect(58, y1 - 21, 59, y1 - 12, C('oak', 1)), [n.rect(51, y, 59, y, C(IRON, 4 if y < y1 - 15 else 3)) for y in (y1 - 19, y1 - 14)], n.rect(54, y1 - 23, 56, y1 - 22, C('boot', 3))), line=('oak', 0))     # the small cask
+    c.line(47, y1 - 13, 62, y1 - 21, C('thatch', 3))
+    lay(c, lambda n: (n.rect(12, y1 - 22, 12, y1 - 12, C(IRON, 3)), n.rect(12, y1 - 22, 17, y1 - 22, C(IRON, 4)), lantern(n, 14, y1 - 21, frame)), line=('oak', 0))
+    for x, y in ((61, y1 - 2), (55, y1 - 3), (20, y1 - 3)):                                                                             # it has not all melted
+        c.map(x - 2, y, ['.w.', 'www'], {'w': C('ice', 5)})
+    return c, [17, y1 - 15]
+
+
+def tub_toes():
+    """Hot water, a fistful of pine needles, and room for ten."""
+    c, yy, xx, cx, y1 = piece(1, 1, 0)
+    tub(c, 2, 15, 3, y1, 561)
+    c.rect(4, 4, 13, 6, C('blue', 3)); c.rect(4, 4, 13, 4, C('blue', 1)); c.rect(6, 6, 10, 6, C('ice', 3)); c.dot(11, 5, C('moss', 4)); c.dot(6, 5, C('moss', 3))
+    return stand(c, 1, 1, steam=[9, 3])
+
+
+def seat_fur():
+    """A round of trunk with a back left on it, and the fleece one is told to sit on before one is told anything else."""
+    c, yy, xx, cx, y1 = piece(1, 1, 12)
+    c.rect(3, 3, 14, y1, C('oak', 2)); c.rect(3, 3, 4, y1, C('oak', 4)); c.rect(13, 3, 14, y1, C('oak', 1)); c.rect(3, 3, 14, 3, C('hide', 4)); c.rect(4, 4, 13, 4, C('hide', 3)); c.rect(3, y1, 14, y1, C('oak', 0))
+    for x, y in ((6, 21), (10, 23), (8, 25)):
+        c.rect(x, y, x, y + 2, C('oak', 1))
+    fleece = (xx >= 2) & (xx <= 15) & (yy >= 6 + (xx % 4 == 0)) & (yy <= 19 + (xx % 3 > 0) * 2)
+    curls = noise(c.h, c.w, 3, 571)
+    c.fill(fleece, 'pelt', 4); c.fill(fleece & (curls > .6), 'pelt', 5); c.fill(fleece & (curls < .36), 'pelt', 3); c.fill(fleece & (yy == 14), 'pelt', 2); c.fill(fleece & (xx > 13), 'pelt', 2); c.fill(fleece & (yy > 18), 'pelt', 2)
+    return stand(c, 1, 1)
+
+
+def table_pass():
+    """The pass, drawn on a hide and corrected every spring: red for where he found somebody, and one blue, where somebody found him."""
+    c, yy, xx, cx, y1 = piece(3, 2, 6)
+    for x in (4, 42):
+        leg(c, x, 22, y1, 4, 'oak', 2)
+    c.rect(6, 24, 43, 26, C('oak', 1)); c.rect(6, 26, 43, 26, C('oak', 0))
+    top(c, 2, 5, 47, 22, 581, 4, 'oak', 3, (24,))
+    m = (xx >= 7 + (yy % 7 == 2)) & (xx <= 38 - (yy % 5 == 1)) & (yy >= 6) & (yy <= 19)
+    lay(c, lambda n: (n.fill(m, 'tan', 4), n.fill(m & (yy == 19), 'tan', 3), n.fill(m & (xx > 36), 'tan', 3)), line=('oak', 0))
+    c.map(10, 7, ['......i........i.....', '.....iki......iki....', '....ik.ki..i.ik.ki...', '...ik...kiiki.k..ki..', '..ik.....k...k....ki.', '.k..................k'], {'i': C('tan', 2), 'k': C('boot', 2)})
+    for i, (x, y) in enumerate(((10, 17), (12, 16), (14, 16), (16, 15), (18, 15), (20, 14), (22, 15), (24, 16), (26, 15), (28, 14), (30, 13), (32, 13), (34, 12))):
+        c.dot(x, y, C('slate', 2))
+    for x, y in ((14, 14), (20, 12), (27, 13), (31, 11)):
+        c.map(x, y, ['R', 'k'], {'R': C('ember', 3), 'k': C('boot', 1)})
+    c.map(24, 13, ['B', 'k'], {'B': C('woad', 2), 'k': C('boot', 1)})
+    lay(c, lambda n: n.map(40, 7, ['.899.', '8www7', '9wRw8', '8wkw7', '.777.'], {**{q: C('gilt', int(q) - 6) for q in '789'}, 'w': C('plaster', 4), 'R': C('ember', 3), 'k': C('slate', 1)}), line=('oak', 0))   # his compass
+    lay(c, lambda n: n.map(41, 14, ['.ihg.', 'hFFFg', 'ihhgf', 'ihhgf', '.hgf.'], K), line=('oak', 0))
+    return stand(c, 3, 2)
+
+
+def logs_great():
+    """Next week, the week after, and the one after that."""
+    c, yy, xx, cx, y1 = piece(3, 1, 22)
+    g = rng(591)
+    for j, (y, n, x0) in enumerate(((y1 - 4, 5, 6), (y1 - 12, 4, 10), (y1 - 20, 3, 15), (y1 - 27, 2, 20))):
+        for i in range(n):
+            x, r = x0 + i * 9 + int(g.integers(0, 2)), 4.4
+            t = int(g.random() < .4)
+            def end(q):
+                far = np.hypot(xx - x, yy - y)
+                q.fill(far <= r, 'hide', 3 - t); q.fill((far <= r) & (far > r - 1.1), 'oak', 1); q.fill((far <= r) & (far > r - 1.1) & (xx + yy < x + y - 1), 'oak', 3)
+                q.fill((np.abs(far - 1.9) < .5) & (xx + yy > x + y - 2), 'hide', 2 - t); q.dot(x, y, C('hide', 1)); q.fill((far < r - 1.2) & (xx + yy < x + y - 3), 'hide', 4 - t)
+            lay(c, end, line=('oak', 0))
+    c.rect(2, y1 - 1, 47, y1, C('oak', 0))
+    lay(c, lambda n: (n.line(43, y1 - 26, 39, y1 - 9, C(T, 4)), n.line(44, y1 - 26, 40, y1 - 9, C(T, 2)), n.map(35, y1 - 11, ['.eeed', 'eeddd', 'edddc', '.dcc.'], {'e': C('ash', 5), 'd': C('ash', 4), 'c': C('ash', 3)})), line=('oak', 0))
+    return stand(c, 3, 1)
+
+
+def lodge():
+    books_, sledges = [lectern_book(i) for i in range(4)], [sledge_rescue(i % len(FLAMES)) for i in range(4)]
+    return {'hearth_open': stand([hearth_open(i) for i in range(6)], 5, 2, flame=[41, 46], burns='hearth', steam=[43, 21]), 'bed_fur': bed_fur(), 'covers_fur': bedclothes(bed_fur, 8, 29, 25, 39, ('wine', 2)),
+            'bed_bunk': bed_bunk(), 'covers_bunk': bedclothes(bed_bunk, 5, 16, 17, 32, ('plaster', 3)), 'bunk_blue': bunk('woad', 1, 543), 'bunk_made': bunk('moss', 2, 545, True),
+            'antlers_coats': antlers_coats(), 'ropes_wall': ropes_wall(), 'window_lodge': window_lodge(), 'pegs_lost': pegs_lost(), 'lectern_book': stand([c for c, _ in books_], 1, 1, flame=books_[0][1]),
+            'sledge_rescue': stand([c for c, _ in sledges], 4, 1, flame=sledges[0][1]), 'tub_toes': tub_toes(), 'seat_fur': seat_fur(), 'table_pass': table_pass(), 'logs_great': logs_great(), 'rug_fur': rug_fleece(5, 2, 'pelt', 3, 595, 9)}
+
+
+LOOKS = {'skis': (skis_wall, skis_floor, 'timber'), 'hut': (hut_wall, hut_floor, 'russet'), 'lodge': (lodge_wall, lodge_floor, 'oak')}
 SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to
     'skis': ('skis', 20, 12, [20], [(6, 4), (12, 6), (15, 4)]),
     'hut': ('hut', 13, 10, [48], [(4, 4), (8, 5), (9, 3)], 6),
+    'lodge': ('lodge', 24, 13, [], [(7, 5), (16, 8), (15, 4), (5, 4)], 11),
 }
-CROSSED = {'skis': ('timber', 2)}
+CROSSED = {'skis': ('timber', 2), 'lodge': ('oak', 2)}
 
 
 def everything():
@@ -740,6 +1032,7 @@ def everything():
             ends(out[name][0], *SHELLS[name][1:3], *CROSSED[name])
     out.update(skis())
     out.update(hut())
+    out.update(lodge())
     return out
 
 
