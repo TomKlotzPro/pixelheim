@@ -449,7 +449,7 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 		"counter":
 			if owner.world.map_id in RoomArt.WINGS:
 				return {"text": Text.t("Flour from one end to the other. The dough is resting. Somebody should.")}
-			return {"text": Text.t("Your kitchen counter. Clean, empty, hopeful.")}
+			return {"text": Text.t("Your joiner's bench. Every tool on its hook, every job for tomorrow.")}
 		"trophy_shelf":
 			return {"panel": "trophies"}
 		"garden":
