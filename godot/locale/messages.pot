@@ -32844,6 +32844,10 @@ msgstr ""
 msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still warm."
 msgstr ""
 
+#: scripts/features/warden_runs/feature.gd
+msgid "Get it to charge the cracked rock"
+msgstr ""
+
 #: scripts/features/warden_runs/warden_brain.gd
 msgid "It can't turn. It can't stop."
 msgstr ""

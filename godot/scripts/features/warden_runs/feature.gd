@@ -14,7 +14,26 @@ func every_second(world: World) -> void:
 	var hall := WardenHall.of(world.view)
 	if hall != null:
 		hall.keep_hour()
+		if warden(world) != null and warden(world).helps():
+			world.hud.next.look_again()
 	WardenOutside.keep_hours(world)
+
+
+## What its runs are for, once they have led nowhere (WardenBrain.helps): the
+## nearest cracked rock that would give now.
+func lead(world: World) -> Dictionary:
+	var brain := warden(world)
+	if brain == null or not brain.helps():
+		return {}
+	var hero := world.player_cell
+	var best := Bearing.NOWHERE
+	for wall: Dictionary in WardenRun.standing(world.map.id):
+		var cell := WardenRun.rect_of(wall["crack"]).get_center()
+		if WardenRun.gives(world.map.id, wall) and (best == Bearing.NOWHERE or hero.distance_squared_to(cell) < hero.distance_squared_to(best)):
+			best = cell
+	var out := Bearing.at_place("", Text.t("Get it to charge the cracked rock"), world.map.id, best)
+	out.merge({"place": "", "progress": "%d/%d" % [brain.through(), WardenRun.walls(world.map.id).size()], "fight": true, "over": 40.0}, true)
+	return out
 
 
 static func warden(world: World) -> WardenBrain:

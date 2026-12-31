@@ -33,6 +33,8 @@ const FLUNG_S := 0.55
 ## the hero remembers what Pell said.
 const CLANG_S := 0.12
 const THINKS_AT := 3
+## After so many runs into whole rock the Next line says what they are for.
+const TOLD_AT := 2
 
 var doing := WAITS
 ## Runs begun, blows that rang on it, whom it ran over: the hero, the others.
@@ -74,6 +76,12 @@ func _lie_down() -> void:
 ## Walls down so far: how far on the meeting is.
 func through() -> int:
 	return WardenRun.walls(world.map.id).size() - WardenRun.standing(world.map.id).size()
+
+
+## Whether the hero is to be told how it goes: it has run and nothing gave, or
+## it has rung and rung; and from the first wall down.
+func helps() -> bool:
+	return doing != LEAVES and enemy.state != EnemyState.IDLE and (through() > 0 or runs > TOLD_AT or runs == TOLD_AT and doing != RUNS or rang >= THINKS_AT)
 
 
 ## The props its plate shows (BossBar): the walls between it and the day.

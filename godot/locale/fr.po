@@ -32844,6 +32844,10 @@ msgstr "Des planches en travers. Le dernier roi a laissé la garde à une chèvr
 msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still warm."
 msgstr "Le bois de Maren, empilé par Fafnyr. Toutes les bûches sont rondes. Celle du dessus est encore tiède."
 
+#: scripts/features/warden_runs/feature.gd
+msgid "Get it to charge the cracked rock"
+msgstr "Le faire charger la roche fissurée"
+
 #: scripts/features/warden_runs/warden_brain.gd
 msgid "It can't turn. It can't stop."
 msgstr "Il ne sait pas tourner. Il ne sait pas s'arrêter."

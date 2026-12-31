@@ -9,6 +9,8 @@ warden-catches | --map shafts_blackseam --at 28,14 --level 9 --warden stand | wa
 # Led onto its cracks it goes through them: the rest room, the crystals and the diggers behind it, out.
 warden-rest | --map shafts_blackseam --at 28,14 --level 9 --warden 1 --wait 1 | warden=stunned walls 1 runs 1 .* bossbar=props 2 | dungeon combat
 warden-gallery | --map shafts_blackseam --at 28,14 --level 9 --warden 2 --wait 1 | warden=stunned walls 2 runs 2 .* bossbar=props 1 | dungeon combat
+# From the first wall down (or two runs into whole rock) the Next line says what they are for.
+warden-told | --map shafts_blackseam --at 28,14 --level 9 --warden 1 --wait 2 --lang en | nextsays=Get it to charge the cracked rock .1/3. warden=\w+ walls 1 .* | dungeon combat lang
 warden-out | --map shafts_blackseam --at 28,14 --level 9 --warden 3 --wait 1 | warden=leaves walls 2 runs 3 .* | dungeon combat
 warden-gone | still --map shafts_blackseam --at 28,14 --level 9 --warden 3 --wait 15 | stood=1 warden=gone leaves walls 3 runs 3 .* | dungeon combat
 # A save that had beaten it finds the hall open, and the way over the grass to
