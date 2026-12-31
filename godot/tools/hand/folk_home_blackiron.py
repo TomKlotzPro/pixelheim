@@ -1,0 +1,55 @@
+"""Who lives in Blackiron's houses and is met nowhere else (indoors_blackiron.py draws the rooms)."""
+from folk_looks import FLAME, HANGS, PIT_LAMP, R
+from kit import C
+
+HOMES = {}
+
+# The lamp man. Forty years of counting them down and up again: his glasses are on his forehead, and he is looking for them.
+OIL_CAN = (R('.......6 ......6. ..6..6.. .6.66... .6677... 667778.. 677778.. 677788.. .7888...'), (2, 0))
+HOMES['home_lampman'] = dict(
+    build='bent', skin='fair', H=('mist', 5), A=('canvas', 3), C=('timber', 2), X=('soot', 3), bare=.5, sit='mug', bowed=1,
+    key={**FLAME, '6': C('gilt', 4), '7': C('gilt', 2), '8': C('gilt', 1), '5': C('mist', 5), '9': (C('flame', 4), C('flame', 4))},
+    props={'can': OIL_CAN, 'lamp': PIT_LAMP, 'rag': (R('.Ww. WWwv wWvv .wv.'), (2, 1))},
+    head=((-1, R('''....FFFff....
+                    ..FFfffffss..
+                    .FfffffffffS.
+                    .uuuuuuuuuuu.
+                    HU565uU565uUj
+                    HhU6uuuU6uUhj
+                    HhWWWffWWWshj
+                    .hf^fff^fsjj.
+                    ..fefffefss..
+                    ..pffFffps...
+                    ..HHHHHhhj...
+                    ..HhmmmHhj...
+                    ...hhhhj.....''')),
+          (-1, R('''....FFff....
+                    ...FFfffff..
+                    ..Ffffffff..
+                    .uuuuuuuuu..
+                    HHhhUuuU565.
+                    HhhhhfffU6..
+                    .Hhhfff^WWf.
+                    .hhjsffefff.
+                    ..jssfpfffFf
+                    ...jssHHHhf.
+                    ....jHhhmm..
+                    .....hhhj...''')),
+          (0, R('''...FFFffff...
+                   ..FFffffffs..
+                   .FFfffffffss.
+                   .uuuuuuuuuuu.
+                   HHhUUUUUUUhhj
+                   HhHhhhhhhhhhj
+                   .HhhHhHhhjjj.
+                   ..fhhjhjhjs..
+                   ...jhhhjjj...
+                   ...ssssssS...
+                   ....sssss....'''))),
+    over={0: (-4, 0, R('..X..x.. ..XXxx.. .XXxxxz. .Xxxxxz. .Xx77xz.')), 1: (-3, 0, R('...X... ...Xxx. ...Xxxz ...Xxxz .zzxxxz')), 2: (-4, 0, R('..X..z.. ...Xx... ..X..z.. ........ .zzxxzz.'))},
+    low={0: (-4, 4, R('.Xxxxxz. .Xxxxxz. .Xxxxxzz XXxxxxxz')), 1: (0, 4, R('Xxxz Xxxz Xxxz Xxxxz'))},
+    rest=HANGS, held={0: [('can', 'l', 0)], 1: [('can', 'r', 0)], 2: [('can', 'r', 0)]}, give='r',
+    task=[{'l': [(18, 30), (18, 34), (22, 34)], 'r': [(28, 30), (31, 33), (28, 30)], 'front': 'r', 'things': [('lamp', 'r', 0)]},
+          {'l': [(18, 30), (18, 34), (24, 33)], 'r': [(28, 30), (31, 33), (28, 30)], 'front': 'l', 'things': [('lamp', 'r', 0), ('rag', 'l', 1)]},
+          {'l': [(18, 30), (18, 34), (25, 32)], 'r': [(28, 30), (31, 33), (28, 30)], 'front': 'l', 'things': [('lamp', 'r', 0), ('rag', 'l', 1)]},
+          {'l': [(18, 30), (18, 34), (22, 34)], 'r': [(28, 30), (32, 32), (29, 26)], 'front': 'r', 'things': [('lamp', 'r', 0)], 'head': (1, 0)}])

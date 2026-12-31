@@ -3,65 +3,244 @@
   "homes": [
     {
       "id": "home_lampman",
-      "bare": true,
       "mapId": "blackiron",
       "door": [7, 15],
       "name": "The lamp man's",
-      "shell": "alchemist",
-      "yard": {"land": "mine", "things": []},
+      "shell": "lampman",
+      "yard": {
+        "land": "mine",
+        "things": [
+          ["crates_stack", 1.0, 11.6],
+          ["barrel", -0.5, 10.4],
+          ["ash_stone_1", -1.6, 6.2],
+          ["dead_small_1", -2.6, 3.6],
+          ["rock_burnt_1", -2.4, 12.4],
+          ["cart", 16.9, 4.6],
+          ["stall_coal", 17.8, 10.6],
+          ["ash_stone_2", 14.4, 12.0],
+          ["dead_2", 19.6, 7.4],
+          ["rock_burnt_2", 11.2, 12.6]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_soot", 2, 0, 2, 4],
+        ["lamps_wall", 5, 2, -5, 0],
+        ["stove_lamps", 12, 2, 2, 0],
+        ["rug_canary", 2, 3, 0, 2],
+        ["chair_canary", 3, 3, 0, 0],
+        ["bench_lamps", 6, 5, 0, 0],
+        ["bed_lampman", 2, 6, 2, 0],
+        ["oil_drum", 13, 4, 1, 1],
+        ["glass_crate", 13, 5, 2, 6],
+        ["powder_box", 10, 4, 8, 2],
+        ["lamps_left", 11, 7, 0, 6],
+        ["scuttle", 12, 4, -1, 2],
+        ["door_mat", 8, 8]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_lampman_man",
+          "sprite": "home_lampman",
+          "hours": [6, 13],
+          "x": 8,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "counter": [[8, 5]],
+          "line": "Forty years I've counted them down and counted them up. It has always come out even. I still count."
+        },
+        {
+          "id": "home_lampman_man",
+          "sprite": "home_lampman",
+          "hours": [13, 19],
+          "x": 8,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "counter": [[8, 5]],
+          "line": "I work by a candle end. Lamps are for the men, and what's left of the candle is for the canary."
+        },
+        {
+          "id": "home_lampman_eve",
+          "sprite": "home_lampman",
+          "hours": [19, 23],
+          "x": 10,
+          "y": 5,
+          "face": "left",
+          "seat": [178, 76],
+          "pose": "sit",
+          "line": "Three still down. No, sit, sit. Not there. That's the canary's."
+        },
+        {
+          "id": "home_lampman_abed",
+          "sprite": "home_lampman",
+          "hours": [23, 6],
+          "bed": [2, 6],
+          "line": "Asleep, and still counting. He gets to ninety-seven, and waits."
+        }
+      ],
+      "size": [16, 11],
+      "floor": "stone",
+      "sheet": "indoors_blackiron",
+      "reads": {
+        "lamps_wall": "Where a lamp is out, he hangs a lit one in its place. It's for the count, he says.",
+        "lamps_left": "Ninety-seven lamps in, three out. He knows which three, and what they took down for lunch.",
+        "chair_canary": "The canary, retired with full honours. The other seat in the house is a powder box.",
+        "oil_drum": "Chalked on the drum: the lamp man owes the mine half a pint. Signed, the lamp man.",
+        "stove_lamps": "Soup for three, and three bowls put to warm. None of the three is his."
+      }
     },
     {
       "id": "home_shift",
-      "bare": true,
       "mapId": "blackiron",
       "door": [19, 15],
       "name": "The miners' house",
-      "shell": "alchemist",
-      "yard": {"land": "mine", "things": []},
+      "shell": "shift",
+      "yard": {
+        "land": "mine",
+        "door": 11,
+        "things": [
+          ["handcart", 0.0, 5.0],
+          ["barrel", -1.4, 8.6],
+          ["rock_burnt_2", -2.6, 11.4],
+          ["ash_stone_3", 2.6, 13.4],
+          ["washing_2", -3.4, 3.2],
+          ["miners_bath", 18.6, 14.2],
+          ["sacks", 23.0, 4.2],
+          ["crate", 24.2, 4.8],
+          ["trough", 23.6, 9.6],
+          ["dead_small_2", 25.6, 7.2],
+          ["ash_stone_1", 7.0, 14.0]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_grate", 2, 0, 2, 0],
+        ["line_smalls", 5, 0, 2, 0],
+        ["hooks_shift", 12, 0, 2, -1],
+        ["window_grate_2", 17, 0, 2, 0],
+        ["bed_tall", 2, 2, 2, 6],
+        ["bed_lass", 4, 2, 4, 6],
+        ["bed_big", 6, 2, 6, 6],
+        ["crate_feet", 6, 4, 6, 5],
+        ["stove_shift", 10, 2, -2, 2],
+        ["pipe_boots", 12, 2, -1, 0],
+        ["bed_snikt", 18, 2, 6, 8],
+        ["bed_lad", 2, 7, 2, 0],
+        ["bed_fore", 4, 7, 4, 0],
+        ["bed_spare", 6, 7, 6, 0],
+        ["stool", 12, 5, 2, 4],
+        ["table_draughts", 13, 5, 4, 6],
+        ["keg_seat", 15, 5, 6, 4],
+        ["basin_tin", 15, 8, 6, 4],
+        ["door_mat", 11, 9]
       ],
-      "folk": [{"who": "mines_snikt", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "id": "home_shift_tall",
+          "sprite": "pit_tall",
+          "hours": [6, 17],
+          "bed": [2, 2],
+          "line": "Asleep. He came off the night shift at six, and the bed was still warm from the last one in it."
+        },
+        {
+          "id": "home_shift_lass",
+          "sprite": "pit_lass",
+          "hours": [6, 15],
+          "bed": [4, 2],
+          "line": "Asleep, scarf on. She has two blankets. Nobody has been able to prove whose."
+        },
+        {
+          "id": "home_shift_big",
+          "sprite": "pit_big",
+          "hours": [6, 18],
+          "bed": [6, 2],
+          "line": "Asleep, as far as the crate. Whoever built the bed had been told he was tall, and hadn't believed it."
+        },
+        {
+          "id": "home_shift_old",
+          "sprite": "pit_old",
+          "hours": [6, 19],
+          "x": 15,
+          "y": 6,
+          "face": "left",
+          "seat": [254, 102],
+          "pose": "sit",
+          "line": "It's my move. It has been since Thursday."
+        },
+        {
+          "id": "home_shift_old",
+          "sprite": "pit_old",
+          "hours": [19, 22.5],
+          "x": 15,
+          "y": 6,
+          "face": "left",
+          "seat": [254, 102],
+          "pose": "sit",
+          "line": "He thinks I've forgotten it's my move. I've let him think so since the winter."
+        },
+        {
+          "id": "home_shift_fore",
+          "sprite": "pit_fore",
+          "hours": [19, 22.5],
+          "x": 12,
+          "y": 6,
+          "face": "right",
+          "seat": [202, 102],
+          "pose": "sit",
+          "line": "Coal against chalk. If he ever loses, he'll burn the board. So I'm being careful."
+        },
+        {
+          "id": "home_shift_lad",
+          "sprite": "pit_lad",
+          "hours": [15, 19],
+          "x": 16,
+          "y": 7,
+          "face": "down",
+          "pose": "task",
+          "line": "I've washed. This is what washed looks like."
+        },
+        {
+          "id": "home_shift_lad",
+          "sprite": "pit_lad",
+          "hours": [19, 6],
+          "bed": [2, 7],
+          "line": "Asleep, says the blanket. The blanket is lit from inside, and has just turned a page."
+        },
+        {
+          "id": "home_shift_old",
+          "sprite": "pit_old",
+          "hours": [22.5, 6],
+          "bed": [2, 2],
+          "line": "Asleep. One finger still moves now and then, two squares forward and one across."
+        },
+        {
+          "id": "home_shift_fore",
+          "sprite": "pit_fore",
+          "hours": [22.5, 6],
+          "bed": [6, 2],
+          "line": "Asleep. In a bed this long he has learned to sleep in the near end of it."
+        },
+        {
+          "who": "mines_snikt",
+          "hours": [19, 22.5],
+          "x": 17,
+          "y": 4,
+          "face": "left",
+          "lines": ["Snikt builds own bed. Is four crates and one wheel. Wheel is for style.", "Others say, take real bed. Snikt says, real bed has no wheel."]
+        },
+        {"who": "mines_snikt", "hours": [22.5, 6], "bed": [18, 2], "line": "Asleep, hat on. The biscuit under the pillow is for emergencies."}
+      ],
+      "size": [22, 12],
+      "way": 11,
+      "sheet": "indoors_blackiron",
+      "reads": {
+        "table_draughts": "Coal against chalk, since the winter. Twice, on a cold night, somebody has had to be stopped.",
+        "basin_tin": "The water goes in clear at one end. What comes out at the other, you could write home with.",
+        "pipe_boots": "Six pairs on the hot pipe, and one very small one. Nobody has laughed at it twice.",
+        "bed_snikt": "Four crates, one cart wheel, no plan. It has never once creaked.",
+        "crate_feet": "The bed, continued. Somebody has darned the cushion.",
+        "bed_lad": "The fourth lamp is under this blanket, with a book and some crumbs. Chapter nine."
+      }
     },
     {
       "id": "home_wheel",
