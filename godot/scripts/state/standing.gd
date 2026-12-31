@@ -42,11 +42,13 @@ static func seen_id(step: int) -> String:
 ## the hero before him, and whoever is about round them.
 static func stop(step: int) -> Dictionary:
 	var square: Dictionary = Town.standings()["square"]
+	var name: Dictionary = all()[step]
 	var at := func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))
 	return {
 		"at": at.call(square["mayor"]), "hero": at.call(square["hero"]), "crowd": square["crowd"].map(at),
 		# Low enough that the plate stands under the last of them.
 		"view": at.call(square["hero"]) + Vector2(0, MapView.TILE),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": square["mayor"][0], "y": square["mayor"][1], "face": "down"}],
-		"line": String(all()[step]["said"]), "detail": String(all()[step]["word"]), "sound": "town_grows",
+		"line": String(name["said"]), "sound": "town_grows",
+		"detail": String(name["housed"] if name.has("housed") and Crowning.lives_in_castle(GameState.settlement) else name["word"]),
 	}

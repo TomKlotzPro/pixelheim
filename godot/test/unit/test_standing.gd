@@ -34,6 +34,19 @@ func test_it_is_told_on_open_ground_at_every_age() -> void:
 				assert_true(map.is_walkable(Vector2i(at / MapView.TILE)), "age %d, %s" % [age, Vector2i(at / MapView.TILE)])
 
 
+## A full purse signs the manor's deed and the castle's in one go: the mayor
+## sent its owner to Odo's all the same, for a plan with towers on it.
+func test_the_mayor_sends_nobody_to_a_plan_already_built() -> void:
+	var kept := GameState.settlement
+	GameState.settlement = _settlement(4, 3)
+	assert_string_contains(Standing.stop(4)["detail"], "Odo")
+	GameState.settlement = _settlement(4, Crowning.CASTLE)
+	var word: String = Standing.stop(4)["detail"]
+	assert_string_contains(word, "castle")
+	assert_false("Odo" in word, word)
+	GameState.settlement = kept
+
+
 ## The village is drawn at each of its four ages, on an ordinary day and on a
 ## festival's: whoever comes stands on ground with nothing on it, beside each
 ## other, and leaves the hero's face free. (Tom, the village's first age just

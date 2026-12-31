@@ -223,11 +223,15 @@ func test_a_quests_piece_never_hangs() -> void:
 	assert_eq(_wears(), {"head": "village_crown", "body": "iron_armor"})
 	_worn("iron_helm")
 	assert_true(state.household.hang_outfit(0))
-	state.upkeep.equip(state.pack.gear.filter(func(piece: Dictionary) -> bool: return piece["itemId"] == "village_crown")[0]["uid"])
+	assert_eq(_wears(), {"head": "village_crown"}, "the helmet hung up, the crown is back on")
 	assert_true(state.household.swap_outfit(0))
 	assert_eq(_wears()["head"], "iron_helm")
 	assert_true(state.pack.gear.any(func(piece: Dictionary) -> bool: return piece["itemId"] == "village_crown"), "the crown is in the pack")
 	assert_false(state.household.stands().any(func(hung: Dictionary) -> bool: return hung.has("head") and hung["head"]["itemId"] == "village_crown"))
+	var told := HeroRules.total_armor(state.household.changed(0))
+	assert_true(state.household.hang_outfit(0))
+	assert_eq(_wears(), {"head": "village_crown"}, "and back on again")
+	assert_eq(HeroRules.total_armor(state.pack), told, "as the stand's page counted it")
 
 
 func test_a_stand_refuses_what_it_cannot_do() -> void:

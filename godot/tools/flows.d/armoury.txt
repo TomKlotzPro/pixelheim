@@ -11,3 +11,5 @@ stand-swap | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12
 stand-down | --map town_house --house-tier 2 --day 3 --hour 12:00 --improved stands:2 --hung iron_helm,iron_armor/mage_robe --at 10,8 --walk d --keys e,s,s,e overflow --lang fr large | open=home_screen overflow=0 stands=iron_helm,iron_armor bare; 1 dressed | rooms lang
 # The straw dummy has a word said of it, and only that.
 stand-dummy | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12:00 --improved none --seen crowned,crown:king --at 25,6 --walk r --keys e --lang en | open=none plate=Straw, and full of holes. Every one of them was going to be the last. | rooms
+# A bare base of the armoury's says where its stand is to be had.
+stand-base | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12:00 --improved none --seen crowned,crown:king --at 8,6 --walk u --keys e overflow --lang en | open=none overflow=0 plate=A stone base, and nobody on it. The armour stands are at Odo's, with the things for your home. | rooms
