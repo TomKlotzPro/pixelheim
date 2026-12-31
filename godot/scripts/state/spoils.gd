@@ -43,6 +43,31 @@ func damage_scale() -> float:
 	return 1.0 + SLAYER_DAMAGE if slayer_left > 0.0 else 1.0
 
 
+## `fighter` down, for the quests in hand that ask for it: each counts one
+## more, and what the log says of it. One of Greyhold's garrison called by his
+## name counts as a hollow guard here, though nobody struck him (Garrison).
+func count_for_quests(fighter: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	# Accepted bounties tick on every matching kill; a hunt (PIX-165) only on
+	# the one named monster it names.
+	for quest: Dictionary in Quests.all():
+		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
+		var objective: Dictionary = quest["objective"]
+		if entry.is_empty() or entry["done"]:
+			continue
+		# A slime's small ones (PIX-489) don't count: a bounty would go three times as fast.
+		# `also`: the others of the same people (a smuggler with a gun is one).
+		var wanted: bool = fighter["id"] == objective.get("monsterId", "") or fighter["id"] in objective.get("also", [])
+		var counts: bool = (objective["kind"] == "kill" and wanted and not fighter.has("named") and not fighter.get("small", false)) \
+			or (objective["kind"] == "hunt" and objective["named"] == fighter.get("named", ""))
+		if not counts:
+			continue
+		if entry["progress"] < objective["count"]:
+			entry["progress"] += 1
+			lines.append(Text.t("%s: %d/%d.") % [quest["name"], entry["progress"], objective["count"]])
+	return lines
+
+
 ## A monster falls (onMonsterDefeated): mastery, bounties, rent, the garden,
 ## xp and gold with level-ups, a drop, and for wild kills the slain ledger and
 ## foraging. The bard's song fades with the fight. Returns {lines, gains}:
@@ -60,23 +85,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	owner.progression.met[fighter["id"]] = maxi(int(owner.progression.met.get(fighter["id"], 0)), Bestiary.level_of(fighter))
 	if mastery_line != "":
 		log.append(mastery_line)
-	# Accepted bounties tick on every matching kill; a hunt (PIX-165) only on
-	# the one named monster it names.
-	for quest: Dictionary in Quests.all():
-		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
-		var objective: Dictionary = quest["objective"]
-		if entry.is_empty() or entry["done"]:
-			continue
-		# A slime's small ones (PIX-489) don't count: a bounty would go three times as fast.
-		# `also`: the others of the same people (a smuggler with a gun is one).
-		var wanted: bool = fighter["id"] == objective.get("monsterId", "") or fighter["id"] in objective.get("also", [])
-		var counts: bool = (objective["kind"] == "kill" and wanted and not fighter.has("named") and not fighter.get("small", false)) \
-			or (objective["kind"] == "hunt" and objective["named"] == fighter.get("named", ""))
-		if not counts:
-			continue
-		if entry["progress"] < objective["count"]:
-			entry["progress"] += 1
-			log.append(Text.t("%s: %d/%d.") % [quest["name"], entry["progress"], objective["count"]])
+	log.append_array(count_for_quests(fighter))
 	owner.monster_slain.emit(fighter["id"])
 	if Town.house_tier(owner.household.owns_house(), int(owner.settlement.house.get("tier", 1))) >= 3:
 		var wins: int = owner.settlement.house.get("gardenWins", 0) + 1

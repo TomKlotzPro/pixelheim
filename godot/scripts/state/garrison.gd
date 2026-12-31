@@ -7,6 +7,8 @@ class_name Garrison
 ## floor's portcullis is up once each of its own is.
 
 const LEDGER := "relieved:"
+## What they are among the monsters: the rest of the watch, who can be fought.
+const GUARD := "hollow_guard"
 
 
 static func doc() -> Dictionary:
