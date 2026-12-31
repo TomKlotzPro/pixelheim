@@ -82,9 +82,9 @@
           "id": "home_doves_mother",
           "sprite": "crowd_draper",
           "hours": [7, 22.5],
-          "x": 16,
-          "y": 4,
-          "face": "down",
+          "x": 18,
+          "y": 5,
+          "face": "left",
           "line": "Pip? Out with the post. His other boot's here, so he'll be back for supper."
         }
       ],
@@ -136,38 +136,92 @@
     },
     {
       "id": "town_bees",
-      "bare": true,
       "mapId": "town",
       "door": [7, 32],
       "name": "Mira's house",
-      "shell": "alchemist",
+      "shell": "bees",
       "yard": {
+        "door": 11,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["beehive", -1.4, 4.2],
+          ["flowerbed_yellow", -0.4, 6.6],
+          ["washing_2", 24.2, 6.0],
+          ["dye_tubs", 23.4, 9.4],
+          ["flowerbed_red", 7.2, 12.1],
+          ["planter", 15.4, 12.1],
+          ["bush_2", -0.6, 10.6]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_mira", 5, 0],
+        ["hive_glass", 7, 0, -6],
+        ["skeins", 14, 0, 10],
+        ["pheasant", 19, 0, -2],
+        ["rug_rags", 8, 4, 8],
+        ["hearth_skep", 2, 2, 2],
+        ["loom_great", 9, 2],
+        ["vats", 15, 3],
+        ["banners", 19, 4],
+        ["bed_weaver", 19, 7],
+        ["basket_wool", 2, 5, 2],
+        ["wheel_spinning", 4, 5],
+        ["stool", 6, 5, 4],
+        ["table_wax", 2, 8]
       ],
-      "folk": [{"who": "settler_mira", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "settler_mira",
+          "hours": [19, 22.5],
+          "x": 12,
+          "y": 4,
+          "face": "up",
+          "lines": ["Stand still. No, stiller. You're only two threads wide, I can't afford a wobble."]
+        },
+        {"who": "settler_mira", "hours": [22.5, 6], "bed": [19, 7], "line": "Mira is asleep, under the ends of everything she ever sold."},
+        {
+          "id": "home_bees_apprentice",
+          "sprite": "crowd_kid",
+          "hours": [6, 19],
+          "x": 7,
+          "y": 5,
+          "face": "left",
+          "pose": "sit",
+          "seat": [108, 96],
+          "line": "She does the weaving, and the bees do the honey. I do the being stung."
+        },
+        {
+          "id": "home_bees_apprentice",
+          "sprite": "crowd_kid",
+          "hours": [19, 22.5],
+          "x": 7,
+          "y": 5,
+          "face": "left",
+          "pose": "sit",
+          "seat": [108, 96],
+          "line": "Evenings I do the grey. Somebody has to. There's a lot of mountain."
+        },
+        {
+          "id": "home_bees_cat",
+          "sprite": "cat",
+          "hours": [0, 24],
+          "x": 5,
+          "y": 3,
+          "face": "left",
+          "line": "The cat sleeps in the madder basket. It went in white."
+        }
+      ],
+      "size": [22, 12],
+      "way": 11,
+      "sheet": "indoors_lane",
+      "tucked": [["loom_great", "hive_glass"]],
+      "reads": {
+        "loom_great": "The village, up to the mountain's knees. You're by the gate, two threads wide. One of them is red.",
+        "hive_glass": "The bees work behind glass. She keeps them for the wax. The honey is their idea.",
+        "skeins": "Every colour the valley gives. One peg is empty, with an onion under it. The onion has been tried.",
+        "vats": "Woad comes out yellow, goes green, then blue. The air does it, and has never sent a bill."
+      }
     },
     {
       "id": "town_shingles",
