@@ -1,6 +1,11 @@
 {
   "about": "The year as people live it (Almanac). `seasons`: each one's name, who has a word for its first morning (`turn`), and its feast, held on its fourth evening. `grows`: the season each thing one gathers is twice as common in (`plenty`) and the one it is rare in (`lean`: half, never none); summer is every thing's plain season.",
-  "seasons": {"spring": {"name": "Spring"}, "summer": {"name": "Summer"}, "autumn": {"name": "Autumn"}, "winter": {"name": "Winter"}},
+  "seasons": {
+    "spring": {"name": "Spring", "turn": {"who": "shrine_keeper", "line": "Spring. Something's coming up behind the shrine. I'm almost sure I planted it."}},
+    "summer": {"name": "Summer", "turn": {"who": "villager_bram", "line": "Summer. The wall's warm on both sides. I don't know where to begin."}},
+    "autumn": {"name": "Autumn", "turn": {"who": "elder", "line": "There's always one tree that goes first, to see if it's safe."}},
+    "winter": {"name": "Winter", "turn": {"who": "villager_ana", "line": "Snow. Bram has already lost a boot in it."}}
+  },
   "grows": {
     "forest_herb": {"plenty": "spring", "lean": "winter"},
     "marsh_reed": {"plenty": "autumn", "lean": "winter"},

@@ -3,7 +3,7 @@ class_name FireflyNights
 ## The Mirefen's fireflies that light together (FireflySwarm draws them):
 ## which nights they do and how many are out at what hour, from the world's
 ## clock alone. They come out over an hour from nine and are gone by three;
-## none while a shower crosses the Reach. On the other nights the marsh has
+## none while a shower crosses the Reach, nor in winter. On the other nights the marsh has
 ## the few of anywhere else (Motes).
 
 const MAP := "mirefen"
@@ -28,7 +28,8 @@ static func on_night(day: int, stamped: int) -> bool:
 static func at(steps: float, stamped: int) -> float:
 	var minute := fposmod(steps + DayNight.MORNING_MINUTE, float(DayNight.DAY_CYCLE_STEPS))
 	var out := smoothstep(FROM, WHOLE, minute) if minute > GONE else 1.0 - smoothstep(GOING, GONE, minute)
-	return out * (1.0 - Weather.rain_at(steps)) if out > 0.0 and on_night(Gathering.day_of(steps), stamped) else 0.0
+	var day := Gathering.day_of(steps)
+	return out * (1.0 - Weather.rain_at(steps)) if out > 0.0 and Seasons.on(MAP, day) != "winter" and on_night(day, stamped) else 0.0
 
 
 ## How many are out now.

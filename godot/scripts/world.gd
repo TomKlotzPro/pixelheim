@@ -299,7 +299,7 @@ func _at_own_door(cell: Vector2i) -> bool:
 func step_at(cell: Vector2i) -> String:
 	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
 	var over: String = view.streets.get(cell, "stone" if map.id in RoomArt.STONE_ROOMS else map.style)
-	return Sound.step_for(under, over)
+	return soundscape.step_on(under, over)
 
 ## Maps as the town has grown: the village and the house redraw per tier.
 func load_map(map_id: String) -> MapData:

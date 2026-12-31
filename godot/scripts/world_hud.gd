@@ -408,7 +408,7 @@ func update_clock(steps := -1.0) -> void:
 		clock_plate = SkyClock.new()
 		root.add_child(clock_plate)
 		_place_top()
-	clock_plate.show_hour(DayNight.clock(steps), DayNight.is_night(steps))
+	clock_plate.show_hour(DayNight.clock(steps), DayNight.is_night(steps), Seasons.now(GameState))
 
 
 func on_hp_changed(hp: int, max_hp: int) -> void:

@@ -1,0 +1,4 @@
+# The year's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), which they join after its head, by name; each
+# field's function is `field_<name>(report)` in feature.gd.
+date | in a run with --calendar or --season: the season and its day, Autumn,_day_3, and `looking` while a season's first morning has the view

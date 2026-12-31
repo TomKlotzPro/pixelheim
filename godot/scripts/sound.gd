@@ -1413,6 +1413,12 @@ static func ambience_for(map_id: String, region := "", night := false, rain := f
 	return "cave"
 
 
+## `place` as it is heard in `season` (audio.json's "seasons"): the wind over the
+## land in autumn, and a winter's hush.
+func in_season(place_key: String, season: String) -> String:
+	return String(_doc["seasons"].get(season, {}).get(place_key, place_key))
+
+
 ## Places a shower is (ambience_for): their bed is the rain's.
 const RAIN_PLACES: Array[String] = ["rain", "rain_forest", "rain_inside"]
 ## How near running water is heard, in cells either way (PIX-414): on a

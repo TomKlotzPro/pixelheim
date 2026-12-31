@@ -438,8 +438,11 @@ func light_for(map: MapData) -> Color:
 	if RoomArt.is_room(map.id):
 		# A room cut into the rock lets no day in (PIX-582: Morvax's forge
 		# was lit flat by a day it has no window for): its candles light it.
-		return Lights.INDOOR_NIGHT if map.id in RoomArt.WINDOWLESS else Lights.indoor(steps())
-	return Lights.outdoor(steps()).lerp(Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn), ash_night(map))
+		return Lights.INDOOR_NIGHT if map.id in RoomArt.WINDOWLESS else Lights.indoor(sky_steps())
+	var open := Lights.outdoor(sky_steps())
+	if map.id in Seasons.LANDS:
+		open = Lights.in_season(open, Seasons.now(GameState))
+	return open.lerp(Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn), ash_night(map))
 
 
 ## `light` under the rain's cloud, none of a low sun's warmth coming through
@@ -452,7 +455,7 @@ static func clouded(under: Color, rain: float, storm: float) -> Color:
 ## The hour and the weather on the ground round a room: the village's on the
 ## Night of Ash red with its fires.
 func _light_yard(yard: RoomYard, storm: float) -> void:
-	var now := steps()
+	var now := sky_steps()
 	var village := world.map.id.begins_with("town_")
 	var under := Lights.outdoor(now)
 	var burning := village and GameState.progression.prologue != Prologue.DONE
@@ -460,9 +463,10 @@ func _light_yard(yard: RoomYard, storm: float) -> void:
 		under = Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn)
 	elif world.map.id in RoomArt.WINDOWLESS:
 		under = RoomYard.ROCK_LIGHT
-	var rain := Weather.rain_at(now) if Weather.under_roof(world.map) else 0.0
-	yard.shine(clouded(under, rain, storm), light, {
-		"rain": rain, "gale": storm, "snow": 1.0 if world.map.id == "observatory" else 0.0,
+	var rain := Weather.rain_at(steps()) if Weather.under_roof(world.map) else 0.0
+	var snow := Weather.snow_at(steps()) if Weather.under_roof(world.map) else 0.0
+	yard.shine(clouded(under, maxf(rain, SNOW_CLOUD * snow), storm), light, {
+		"rain": rain, "gale": storm, "snow": 1.0 if world.map.id == "observatory" else snow,
 		"fireflies": Motes.fireflies_at(Lights.darkness(under), rain) if village and Weather.village_rains() else 0.0,
 		"shade": RoomYard.BURNING if burning else RoomYard.BLUE,
 	})
@@ -471,6 +475,11 @@ func _light_yard(yard: RoomYard, storm: float) -> void:
 ## The steps the light is of: the game's own, or the hour a night asleep shows.
 func steps() -> float:
 	return hour if hour >= 0.0 else GameState.world.steps
+
+
+## Where they have the sun in the season's sky: a winter's evening falls sooner.
+func sky_steps() -> float:
+	return DayNight.by_season(steps(), Seasons.now(GameState))
 
 
 func _process(delta: float) -> void:
@@ -493,7 +502,9 @@ func _process(delta: float) -> void:
 		rain = world.atmosphere.rain
 		var frost: float = world.atmosphere.weights.get("frost", 0.0)
 		overcast = maxf(rain, maxf(world.atmosphere.weights.get("mire", 0.0), SNOW_CLOUD * world.atmosphere.snowing))
+		overcast = maxf(overcast, world.atmosphere.snowfall)
 		light = Lights.frosted(light, frost)
+		light = clouded(light, SNOW_CLOUD * world.atmosphere.snowfall, 0.0)
 	# A thunderstorm's wind blows harder (PIX-491): the trees lean further, the
 	# grass ripples more.
 	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
@@ -515,7 +526,7 @@ func _process(delta: float) -> void:
 	# own dim day its sunlit windows would glow into the dark round it.
 	var glowing := dark
 	if world.map != null and RoomArt.is_room(world.map.id):
-		glowing = ROOM_GLOW * Lights.darkness(Lights.outdoor(steps()))
+		glowing = ROOM_GLOW * Lights.darkness(Lights.outdoor(sky_steps()))
 	if bloom.visible:
 		(bloom.material as ShaderMaterial).set_shader_parameter("strength", lerpf(GLOW_DAY, GLOW_NIGHT, glowing))
 		(bloom.material as ShaderMaterial).set_shader_parameter("threshold", lerpf(GLOWS_FROM.x, GLOWS_FROM.y, glowing))
@@ -534,7 +545,7 @@ func _process(delta: float) -> void:
 	# night's dark under the sky (the roofs' rim, PIX-523): none through
 	# cloud, nor through the Night of Ash's smoke.
 	var outside := Lights.under_sky(world.map)
-	var sun := DayNight.sun(steps()) if outside else Vector3.ZERO
+	var sun := DayNight.sun(sky_steps()) if outside else Vector3.ZERO
 	var moonlight := moon(world.map, dark, overcast)
 	var cast := sun if sun.z > 0.0 else DayNight.moon_cast(moon(world.map, dark, 0.0))
 	RenderingServer.global_shader_parameter_set("sun", Vector4(cast.x, cast.y, cast.z * (1.0 - overcast), moonlight))
@@ -554,7 +565,7 @@ func _process(delta: float) -> void:
 	var t := GameClock.seconds()
 	# The day through a room's window follows the sky, not the room's dark
 	# (PIX-311), and dims under rain.
-	var day := (1.0 - Lights.darkness(Lights.outdoor(steps()))) * (1.0 - 0.5 * rain) * (1.0 - STORM_INDOORS * indoors)
+	var day := (1.0 - Lights.darkness(Lights.outdoor(sky_steps()))) * (1.0 - 0.5 * rain) * (1.0 - STORM_INDOORS * indoors)
 	var flames: Array[PointLight2D] = []
 	for node in get_tree().get_nodes_in_group("lights"):
 		var lamp := node as PointLight2D
@@ -641,7 +652,7 @@ func tick(delta: float) -> void:
 	var still: bool = GameState.settings.reduce_motion
 	if not still:
 		time += delta
-	wind = 0.0 if still else 1.0 + Weather.STORM_WIND * gale
+	wind = 0.0 if still else 1.0 + Weather.STORM_WIND * gale + Weather.season_wind(world.map)
 	RenderingServer.global_shader_parameter_set("world_time", time)
 	RenderingServer.global_shader_parameter_set("world_wind", wind)
 

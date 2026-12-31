@@ -60,3 +60,38 @@ func test_every_thing_one_gathers_has_its_season() -> void:
 func test_nothing_said_on_a_run_held_to_the_plain_season() -> void:
 	Seasons.held = Seasons.PLAIN
 	assert_eq(Almanac.word(Npcs.by_id("elder", []), 3, 2), {})
+
+
+func test_winter_snows_where_it_would_have_rained_and_summer_has_its_storm() -> void:
+	var day := float(DayNight.DAY_CYCLE_STEPS)
+	var fell := {"rain": {}, "storm": {}, "snow": {}}
+	for steps in range(DayNight.DAY_CYCLE_STEPS, int(29 * day), 10):
+		var season := Almanac.season(Gathering.day_of(steps))
+		for kind: Array in [["rain", Weather.rain_at(steps)], ["storm", Weather.storm_at(steps)], ["snow", Weather.snow_at(steps)]]:
+			if kind[1] > 0.0:
+				fell[kind[0]][season] = maxf(fell[kind[0]].get(season, 0.0), kind[1])
+	assert_false(fell["rain"].has("winter"), "no rain in winter but autumn's last")
+	assert_eq(fell["snow"], {"winter": 1.0}, "snow only then, and once thick")
+	assert_false(fell["storm"].has("spring"), "spring's showers are without thunder")
+	assert_eq(Weather.storm_at(13 * day + 13 * 60), 1.0, "summer's evening storm, at seven on its sixth")
+	assert_gt(Weather.snow_at(22 * day), 0.0, "winter wakes to its first flakes")
+	assert_eq([Weather.wet_at(26.6 * day), Weather.puddles_at(26.6 * day)], [0.0, 0.0], "and leaves no puddle")
+	Seasons.held = Seasons.PLAIN
+	assert_eq(Weather.snow_at(26.6 * day), 0.0, "none in a run held to the plain season")
+
+
+func test_the_light_goes_by_the_season_and_never_backwards() -> void:
+	var summer := Vector4(0.0, 1.0, 0.0, 0.0)
+	for at in Seasons.NAMES.size():
+		var looks := Vector4.ZERO
+		looks[at] = 1.0
+		var last := -INF
+		for steps in range(0, DayNight.DAY_CYCLE_STEPS * 2, 7):
+			var seen := DayNight.by_season(steps, looks)
+			assert_gt(seen, last, "%s at %d" % [Seasons.NAMES[at], steps])
+			assert_between(seen - steps, -46.0, 91.0, "an hour and a half at the most")
+			last = seen
+			if looks == summer:
+				assert_eq(seen, float(steps), "summer's is today's")
+	var winter := Vector4(0.0, 0.0, 0.0, 1.0)
+	assert_gt(Lights.darkness(Lights.outdoor(DayNight.by_season(12.6 * 60, winter))), Lights.darkness(Lights.outdoor(12.6 * 60)) + 0.2, "dusk already before seven")

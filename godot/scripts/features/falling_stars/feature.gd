@@ -36,7 +36,7 @@ static func may_fall(world: World) -> bool:
 	var steps := GameState.world.steps
 	var story := GameState.progression
 	return world.view != null and world.view.has_ground_layers() and Lights.under_sky(world.map) and not world.foes.in_fight() \
-			and DayNight.is_night(steps) and Weather.rain_at(steps) == 0.0 and story.prologue == Prologue.DONE and story.bells == Bells.NONE
+			and DayNight.is_night(steps) and not Weather.shut(steps) and story.prologue == Prologue.DONE and story.bells == Bells.NONE
 
 
 func step_falling_star(h: Harness) -> void:

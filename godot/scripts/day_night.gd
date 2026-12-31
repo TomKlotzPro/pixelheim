@@ -82,6 +82,31 @@ static func lamp_lit_before_night(steps: float, cell: Vector2i) -> bool:
 	return t >= lerpf(LAMPS_FIRST, LAMPS_LAST, float(absi(hash(Vector2(cell) + Vector2(0.5, 0.5))) % 1000) / 1000.0)
 
 
+## How much sooner the evening falls and how much later the morning breaks, in
+## hours, in spring, summer, autumn and winter. Only the light goes by it: the
+## clock, the night's own things (is_night) and everybody's hours stay.
+const SOONER := Vector4(0.5, 0.0, 0.5, 1.5)
+const LATER := Vector4(0.25, 0.0, 0.25, 0.75)
+
+
+## The steps whose light `steps` has when the land is so much of each season
+## (`looks`, Seasons.now): by summer's day, those very steps.
+static func by_season(steps: float, looks: Vector4) -> float:
+	var hour := fposmod(steps, float(DAY_CYCLE_STEPS)) * 24.0 / DAY_CYCLE_STEPS
+	var later := LATER.dot(looks)
+	var falls := 14.0 - SOONER.dot(looks)
+	var seen := hour
+	if hour < 5.0:
+		seen = hour - later * (1.0 - hour / 5.0)
+	elif hour > 20.5:
+		seen = hour - later * (hour - 20.5) / 3.5
+	elif hour > 6.0 and hour < falls:
+		seen = remap(hour, 6.0, falls, 6.0, 14.0)
+	elif hour >= falls and hour < 15.25:
+		seen = remap(hour, falls, 15.25, 14.0, 15.25)
+	return steps + (seen - hour) * DAY_CYCLE_STEPS / 24.0
+
+
 ## The clock's hour and minute at `steps` (PIX-246): the cycle's start is
 ## six in the morning, dusk about seven in the evening, dawn about five.
 static func clock(steps: float) -> Vector2i:
