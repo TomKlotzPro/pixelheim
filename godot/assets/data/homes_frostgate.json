@@ -249,13 +249,7 @@
           "face": "right",
           "line": "Eight. Nine. I can feel nine of them. Don't talk to me, I'll lose my place."
         },
-        {
-          "id": "home_lodge_traveller_abed",
-          "sprite": "crowd_grey",
-          "hours": [19.5, 6],
-          "bed": [16, 2],
-          "line": "The traveller is asleep, and smiling. All ten came back."
-        },
+        {"id": "home_lodge_traveller_abed", "sprite": "crowd_grey", "hours": [19.5, 6], "bed": [16, 2], "line": "The traveller is asleep. All ten came back."},
         {
           "id": "home_lodge_dog",
           "sprite": "dog",

@@ -975,19 +975,40 @@ def tub_toes():
     """Hot water, a fistful of pine needles, and room for ten."""
     c, yy, xx, cx, y1 = piece(1, 1, 0)
     tub(c, 2, 15, 3, y1, 561)
-    c.rect(4, 4, 13, 6, C('blue', 3)); c.rect(4, 4, 13, 4, C('blue', 1)); c.rect(6, 6, 10, 6, C('ice', 3)); c.dot(11, 5, C('moss', 4)); c.dot(6, 5, C('moss', 3))
+    c.rect(4, 4, 13, 6, C('blue', 3)); c.rect(4, 4, 13, 4, C('blue', 1)); c.rect(4, 6, 8, 6, C('ice', 3)); c.rect(10, 5, 12, 5, C('moss', 3)); c.dot(11, 6, C('moss', 3))
     return stand(c, 1, 1, steam=[9, 3])
 
 
 def seat_fur():
-    """A round of trunk with a back left on it, and the fleece one is told to sit on before one is told anything else."""
+    """A trunk with a back left on it, and over it the fleece one is told to sit on before one is told anything else."""
     c, yy, xx, cx, y1 = piece(1, 1, 12)
-    c.rect(3, 3, 14, y1, C('oak', 2)); c.rect(3, 3, 4, y1, C('oak', 4)); c.rect(13, 3, 14, y1, C('oak', 1)); c.rect(3, 3, 14, 3, C('hide', 4)); c.rect(4, 4, 13, 4, C('hide', 3)); c.rect(3, y1, 14, y1, C('oak', 0))
-    for x, y in ((6, 21), (10, 23), (8, 25)):
-        c.rect(x, y, x, y + 2, C('oak', 1))
-    fleece = (xx >= 2) & (xx <= 15) & (yy >= 6 + (xx % 4 == 0)) & (yy <= 19 + (xx % 3 > 0) * 2)
-    curls = noise(c.h, c.w, 3, 571)
-    c.fill(fleece, 'pelt', 4); c.fill(fleece & (curls > .6), 'pelt', 5); c.fill(fleece & (curls < .36), 'pelt', 3); c.fill(fleece & (yy == 14), 'pelt', 2); c.fill(fleece & (xx > 13), 'pelt', 2); c.fill(fleece & (yy > 18), 'pelt', 2)
+    c.map(1, y1 - 24, [
+        '....tttttttt....',
+        '..tthhhhhhhhss..',
+        '.tth55544443hss.',
+        '.ts5555444433su.',
+        '.ts5545544343su.',
+        '.ts5444554433su.',
+        '.ts5544445433su.',
+        '.ts4454444343su.',
+        '.ts4445443433su.',
+        '.ts4434434332su.',
+        '.ts3444333422su.',
+        '.ts2333332222su.',
+        '.t455555545444u.',
+        't55554555544443u',
+        't55455554445443u',
+        't45544444544433u',
+        't43444344434332u',
+        '.t3.434.433.32u.',
+        '.trr3r3rr3rr3uu.',
+        '.trrrorrrrorruu.',
+        '.trrrorrorrrruu.',
+        '.trrrrrrorrrruu.',
+        '.trrorrrrrrrruu.',
+        '.trrorrrrrrrruu.',
+        '..uuuuuuuuuuuu..'],
+        {**{q: C('pelt', int(q)) for q in '2345'}, 't': C('oak', 4), 'h': C('hide', 4), 's': C('oak', 1), 'r': C('oak', 2), 'o': C('oak', 1), 'u': C('oak', 1)})
     return stand(c, 1, 1)
 
 
