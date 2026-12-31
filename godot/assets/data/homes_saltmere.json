@@ -165,7 +165,7 @@
         ["bench_thwart", 6, 6, 0, -6],
         ["bed_shawl", 2, 3, 4],
         ["bed_dinghy", 13, 3, -4],
-        ["anchor_house", 11, 8, 10],
+        ["anchor_house", 11, 8, 7],
         ["creel_crab", 3, 7, 2],
         ["door_mat", 8, 8],
         ["rope_coil", 2, 8, 0]
@@ -207,6 +207,7 @@
       "reads": {
         "anchor_house": "The house is at anchor: good rope, proper knot. It was a boat for sixty years. You never know.",
         "ladles_three": "Three ladles on their hooks: one for soup, one for sons, one for best.",
+        "bench_thwart": "Six places. One bowl has a plate over it, for whoever comes in late.",
         "table_bowls": "Six places. One bowl has a plate over it, for whoever comes in late."
       },
       "tucked": [["bench_thwart", "table_bowls"]]
