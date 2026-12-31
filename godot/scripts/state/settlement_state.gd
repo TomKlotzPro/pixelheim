@@ -35,6 +35,9 @@ var pets := {}
 ## how many were `held`, and the `last` ({menu, day, plate: the hero never
 ## came}); saved only once there is one.
 var banquet := {}
+## Where the hero's boat lies on the Offing ({x, y, way}: the cell and the way she
+## points), none of it when she is at Saltmere's jetty (Boat); saved only then.
+var boat := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -54,6 +57,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.realm = data.get("realm", {}).duplicate(true)
 	town.pets = data.get("pets", {}).duplicate(true)
 	town.banquet = data.get("banquet", {}).duplicate(true)
+	town.boat = data.get("boat", {}).duplicate()
 	return town
 
 
@@ -78,3 +82,5 @@ func write_into(state: Dictionary) -> void:
 		state["pets"] = pets.duplicate(true)
 	if not banquet.is_empty():
 		state["banquet"] = banquet.duplicate(true)
+	if not boat.is_empty():
+		state["boat"] = boat.duplicate()

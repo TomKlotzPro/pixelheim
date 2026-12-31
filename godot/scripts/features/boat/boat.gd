@@ -1,0 +1,430 @@
+class_name Boat
+extends Node2D
+## areas: travel
+## The courier's own boat, Return to Sender: a small clinker boat that sails out of
+## Saltmere's bay over the Offing. Moored, she lies on the water with her rope out and
+## E gets in. Under way the hero sits at her tiller, their node going with her
+## (`Player.aloft`, as on a dragon's back: nothing touches them and nothing is
+## underfoot), and the save stays on the shore they left. The keys point where to go:
+## she comes round with some weight, gathers way in a second and glides on when let
+## go; Shift lets the sail right out, and the wind, always the game's own out of the
+## west, helps or hinders a little.
+
+enum { MOORED, BOARDS, SAILS, LANDS }
+
+## Pixels a second: under sail, and with it right out.
+const SPEED := 158.0
+const FULL := 205.0
+## With the wind a third more, against it a fifth less.
+const WITH := 0.33
+const AGAINST := 0.2
+## How fast she gathers way and how slowly she loses it, how fast she comes round
+## (radians a second), and how soon she goes where she points: the rest is drift.
+const GAINS := 185.0
+const COASTS := 62.0
+const TURNS := 2.9
+const GRIPS := 4.2
+const STILL := 12.0
+## Her hull on the water, from its middle: what may not touch rock or sand.
+const HULL := Vector2(13, 7)
+## What a bump leaves her of her way.
+const BUMPS := 0.35
+const BOARDS_S := 0.45
+const LANDS_S := 0.6
+const REACH := 46.0
+const DRAWN := "res://assets/world/boat/boat.png"
+const SAID := "boat/boat.json"
+## The view stands off (Player.aloft) and looks on ahead by so much of a second.
+const LOOKS_AHEAD := 0.42
+## The hours the sea takes, of what it would cost on foot.
+const HOURS := 0.25
+
+## The one in the world, moored or under way; null where there is none.
+static var here: Boat
+
+var world: World
+var velocity := Vector2.ZERO
+## The way she points, in radians, and the picture that shows it.
+var heading := 0.0
+var way := 0
+var phase := MOORED
+## Under sail with it right out, and what of her own speed she makes.
+var full := false
+var _since := 0.0
+var _from := Vector2.ZERO
+var _to := Vector2.ZERO
+var _layer := 0
+var _bumped := 0.0
+var _swell := Node2D.new()
+var _shade := Sprite2D.new()
+var _hull := Sprite2D.new()
+var _before := Sprite2D.new()
+var _rider: Array[Sprite2D] = []
+var _mark := Sprite2D.new()
+var _ashore := Offing.NOWHERE
+
+
+## Whether the hero has a boat: once the Tidecaller is beaten, and the sea with it.
+## The one place that says so.
+static func owned(state: Node) -> bool:
+	return MainQuest.holds({"kind": "hunted", "named": "tidecaller"}, state.progression, state.settlement)
+
+
+## Whether the hero is out in her.
+static func under_way() -> bool:
+	return is_instance_valid(here) and here.phase != MOORED
+
+
+## Brought to where the save has her on the hero's map, or taken away. She lies at
+## Saltmere's jetty unless she was left at a shore of the Offing by a hero still
+## there: gone home any other way, they find her back.
+static func keep(world: World) -> void:
+	if under_way() or world.crossing.passing:
+		return
+	if ReachPlane.holds(world.map.id) and world.map.id != Offing.MAP and not GameState.settlement.boat.is_empty():
+		GameState.settlement.boat = {}
+	var at := lies(world.map.id)
+	if at == Offing.NOWHERE:
+		if is_instance_valid(here):
+			here.queue_free()
+			here = null
+		return
+	if is_instance_valid(here) and here.world == world and here.get_meta("map") == world.map.id and not here.is_queued_for_deletion():
+		return
+	var boat := Boat.new()
+	boat.world = world
+	boat.position = Packs.middle(at)
+	boat.heading = float(GameState.settlement.boat.get("way", 0)) * TAU / 16.0
+	boat.set_meta("map", world.map.id)
+	world.actors.add_child(boat)
+
+
+## The cell she lies at on `map_id`, NOWHERE when she is not there.
+static func lies(map_id: String) -> Vector2i:
+	if not owned(GameState):
+		return Offing.NOWHERE
+	var left: Dictionary = GameState.settlement.boat
+	if map_id == Offing.BAY and left.is_empty():
+		return Offing.MOORED
+	return Vector2i(int(left["x"]), int(left["y"])) if map_id == Offing.MAP and not left.is_empty() else Offing.NOWHERE
+
+
+func _ready() -> void:
+	here = self
+	add_child(_shade)
+	add_child(_swell)
+	for half in 2:
+		_rider.append(Sprite2D.new())
+	_mark.texture = Ride.ring()
+	_mark.modulate.a = 0.0
+	_mark.z_index = -1
+	_mark.top_level = true
+	add_child(_mark)
+	for part: Sprite2D in [_hull, _rider[1], _rider[0], _before]:
+		_swell.add_child(part)
+	for part: Sprite2D in [_shade, _hull, _before, _rider[0], _rider[1]]:
+		part.region_enabled = true
+		part.centered = false
+	for part: Sprite2D in [_shade, _hull, _before]:
+		part.texture = load(DRAWN)
+	for part: Sprite2D in [_hull, _before, _rider[0], _rider[1]]:
+		part.material = Npc.rim_material()
+	_shade.modulate.a = 0.3
+	_shade.z_index = -1
+	way = _way_of(heading)
+	_pose()
+
+
+func _exit_tree() -> void:
+	if here == self:
+		here = null
+
+
+static func _way_of(angle: float) -> int:
+	return posmod(roundi(angle / (TAU / 16.0)), 16)
+
+
+## Whether E, by the hero, gets in: she is within a step and a half of them.
+func in_reach() -> bool:
+	return phase == MOORED and world.player.global_position.distance_to(global_position) <= REACH and not world.player.aloft
+
+
+## The pixels she is drawn in, for the prompt to stand over.
+func figure() -> Rect2:
+	return Rect2(position + Vector2(-22, -30), Vector2(44, 34))
+
+
+## The hero in, and off from the shore.
+func board() -> void:
+	if not in_reach() or world.foes.in_fight(Pet.UP_AFTER):
+		return
+	var hero := world.player
+	_from = hero.global_position
+	hero.aloft = true
+	hero.visible = false
+	_layer = hero.collision_layer
+	hero.collision_layer = 0
+	hero.gait.halt()
+	_hold_friends(true)
+	Sound.play("whiff", true, 0.7)
+	_begin(BOARDS)
+	_go_with()
+
+
+func _begin(next: int) -> void:
+	phase = next
+	_since = 0.0
+
+
+## Those who walk with the hero wait out of the world, or are back.
+func _hold_friends(held: bool) -> void:
+	for friend in world.friends():
+		friend.visible = not held
+		friend.process_mode = Node.PROCESS_MODE_DISABLED if held else Node.PROCESS_MODE_INHERIT
+		if not held:
+			friend.come_up()
+
+
+func _physics_process(delta: float) -> void:
+	if phase == MOORED:
+		# The hero gone elsewhere: she is on their map no more.
+		if get_meta("map") != world.map.id:
+			queue_free()
+	elif not world.player.position.is_equal_approx(position):
+		_left()
+		return
+	_since += delta
+	match phase:
+		BOARDS:
+			if _since >= BOARDS_S:
+				_begin(SAILS)
+		SAILS:
+			_sail(delta)
+		LANDS:
+			position = _from.lerp(_to, smoothstep(0.0, 1.0, clampf(_since / LANDS_S, 0.0, 1.0)))
+			if _since >= LANDS_S:
+				_step_out()
+	if phase != MOORED:
+		_go_with()
+	_pose()
+
+
+## On by the keys: round to where they point, up to her speed there, and what way
+## she has carries her on.
+func _sail(delta: float) -> void:
+	var asked := world.player.heading() if Screen.holds() == 0 else Vector2.ZERO
+	full = Input.is_action_pressed("dodge") or full_asked
+	var speed := velocity.dot(Vector2.from_angle(heading))
+	if asked != Vector2.ZERO:
+		var off := angle_difference(heading, asked.angle())
+		heading += clampf(off, -TURNS * delta, TURNS * delta) * clampf(0.55 + speed / SPEED * 0.45, 0.0, 1.0)
+		# Coming right round she loses way, so she turns where she is.
+		var wanted := pace(Vector2.from_angle(heading), full) * clampf(0.35 + 0.65 * cos(off), 0.2, 1.0)
+		speed = move_toward(speed, wanted, (GAINS if wanted > speed else COASTS * 2.0) * delta)
+	else:
+		speed = move_toward(speed, 0.0, COASTS * delta)
+	# She goes where she points, but for the drift a turn leaves her.
+	var ahead := Vector2.from_angle(heading)
+	velocity = ahead * speed + (velocity - ahead * velocity.dot(ahead)) * exp(-GRIPS * delta)
+	if asked == Vector2.ZERO and velocity.length() < STILL * 0.25:
+		velocity = Vector2.ZERO
+	_bumped = maxf(0.0, _bumped - delta)
+	_move(velocity * delta)
+
+
+## What she makes heading `to`: her speed, the wind's help in it.
+static func pace(to: Vector2, let_out := false) -> float:
+	return (FULL if let_out else SPEED) * (1.0 + (to.x * WITH if to.x > 0.0 else to.x * AGAINST))
+
+
+## The harness's Shift.
+var full_asked := false
+
+
+## On by `by`, or along what is in the way, with a soft bump.
+func _move(by: Vector2) -> void:
+	var hit := false
+	for step: Vector2 in [Vector2(by.x, 0), Vector2(0, by.y)]:
+		if step == Vector2.ZERO:
+			continue
+		if _clear(position + step):
+			position += step
+		else:
+			hit = true
+			if step.x != 0.0:
+				velocity.x *= -BUMPS * 0.5
+			else:
+				velocity.y *= -BUMPS * 0.5
+	if hit and _bumped <= 0.0 and by.length() > 0.6:
+		Sound.play("whiff", true, 0.5, -8.0)
+		world.camera_rig.shake(1.0, 0.12)
+	if hit:
+		_bumped = 0.5
+
+
+## Whether she floats at `at`: water all round her hull, on this map or on the one
+## past the line, once it is drawn there.
+func _clear(at: Vector2) -> bool:
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2.ZERO]:
+		var cell := Packs.cell_of(at + corner * HULL)
+		if Rect2i(Vector2i.ZERO, world.map.size).has_point(cell):
+			if not Offing.floats(world.map, cell):
+				return false
+			continue
+		var there := Seam.across(world.map.id, cell)
+		if there.is_empty() or not Offing.floats(_beside(there["map"]), there["cell"]):
+			return false
+	return true
+
+
+## The water past the line, whole and to be sailed onto; an empty map until then.
+func _beside(map_id: String) -> MapData:
+	if world.harness and not world.neighbours.unstreamed:
+		world.neighbours.draw_now(map_id)
+	var beside: Dictionary = world.neighbours.drawn.get(map_id, {})
+	return beside["data"] if beside.get("state", "") == "ready" else MapData.new()
+
+
+## The world goes with her: the hero's node, the view ahead, the plate of the
+## waters they are on. The save stays where they last stood.
+func _go_with() -> void:
+	var hero := world.player
+	hero.position = position
+	hero.turn(Vector2.from_angle(heading))
+	world.camera_rig.ahead = velocity * LOOKS_AHEAD if phase == SAILS else Vector2.ZERO
+	if get_meta("map") != world.map.id:
+		set_meta("map", world.map.id)
+		_hold_friends(true)
+
+
+## Taken off her by other means (the map's travel, a door): on foot where they are,
+## and she goes home by herself.
+func _left() -> void:
+	_on_foot()
+	GameState.settlement.boat = {}
+	queue_free()
+
+
+## The hero is in the world again, and those who walk with them.
+func _on_foot() -> void:
+	var hero := world.player
+	hero.aloft = false
+	hero.visible = true
+	hero.collision_layer = _layer
+	world.camera_rig.ahead = Vector2.ZERO
+	_hold_friends(false)
+
+
+## Where E would put them ashore from here, NOWHERE on open water.
+func landing() -> Vector2i:
+	if phase != SAILS:
+		return Offing.NOWHERE
+	var cell := Packs.cell_of(position)
+	if world.map.id == Offing.BAY:
+		return Offing.ashore(world.map, Offing.MOORED, Vector2.LEFT) if Vector2(cell - Offing.MOORED).length() <= 6.0 else Offing.NOWHERE
+	return Offing.ashore(world.map, cell, Vector2.from_angle(heading)) if world.map.id == Offing.MAP else Offing.NOWHERE
+
+
+## E at a shore: she runs in and the hero is out, and she lies there on her rope.
+func land() -> void:
+	_ashore = landing()
+	if _ashore == Offing.NOWHERE:
+		return
+	_from = position
+	_to = Packs.middle(Offing.MOORED) if world.map.id == Offing.BAY else position
+	velocity = Vector2.ZERO
+	_begin(LANDS)
+
+
+func _step_out() -> void:
+	var hero := world.player
+	position = _to
+	_begin(MOORED)
+	hero.position = Packs.middle(_ashore)
+	hero.face(hero.position - position)
+	hero.reset_physics_interpolation()
+	world.player_cell = _ashore
+	world.last_player_position = hero.position
+	_on_foot()
+	var cell := Packs.cell_of(position)
+	GameState.settlement.boat = {"x": cell.x, "y": cell.y, "way": way} if world.map.id == Offing.MAP else {}
+	GameState.move_to(world.map, _ashore, hero.facing)
+	var isle := Offing.isle_at(_ashore) if world.map.id == Offing.MAP else ""
+	if isle != "":
+		GameState.mark_seen(Offing.landed_mark(isle))
+	GameState.save_now()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if phase != SAILS or Screen.holds() > 0:
+		return
+	if event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		land()
+
+
+# --- Drawn ---------------------------------------------------------------------
+
+func _pose() -> void:
+	var calm: bool = GameState.settings.reduce_motion
+	# A picture is kept until she has turned well past it, or she would shiver
+	# between two.
+	if absf(angle_difference(way * TAU / 16.0, heading)) > TAU / 16.0 * 0.62:
+		way = _way_of(heading)
+	var said := FigureArt.table(SAID)
+	var cell := int(said["cell"])
+	var foot := Vector2(said["foot"][0], said["foot"][1])
+	var sail := 0 if phase != SAILS or velocity.length() < 40.0 else 2 if full else 1
+	var time := GameClock.played()
+	var bob := 0 if calm else int(time * 2.4) % int(said["bobs"])
+	var i := (sail * int(said["bobs"]) + bob) * int(said["ways"]) + way
+	var columns := int(said["columns"])
+	var lines := int(said["lines"])
+	for layer in 3:
+		var part: Sprite2D = [_hull, _before, _shade][layer]
+		var row: int = [0, 1, 3][layer]
+		part.region_rect = Rect2(i % columns * cell, (i / columns + row * lines) * cell, cell, cell)
+		part.position = -foot
+	_swell.position.y = 0.0 if calm else roundf(sin(time * 1.6) * 1.2)
+	_before.visible = phase != MOORED
+	for half in _rider:
+		half.visible = phase != MOORED
+	if phase != MOORED:
+		_seat(Vector2(said["seats"][i][0], said["seats"][i][1]) - foot)
+	_show_mark()
+
+
+## The hero's own two halves (ThroneSeat's), sat at the tiller; in and out of her in
+## one hop.
+func _seat(seat: Vector2) -> void:
+	seat.y += 3.0
+	if phase == BOARDS:
+		var by := smoothstep(0.0, 1.0, _since / BOARDS_S)
+		seat = (_from - position).lerp(seat, by) + Vector2(0, -12.0 * sin(PI * by))
+	elif phase == LANDS:
+		var by := smoothstep(0.3, 1.0, _since / LANDS_S)
+		seat = seat.lerp(Packs.middle(_ashore) - position, by) + Vector2(0, -12.0 * sin(PI * by))
+	var row: Array = FigureArt.HERO[Gait.steer_eight("", Vector2.from_angle(heading))]
+	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])
+	var column := FigureArt.drawn("walk", int(GameClock.played() * 6.0) % 6) if velocity.length() > 70.0 and not GameState.settings.reduce_motion else FigureArt.drawn("idle", int(GameClock.played() * 3.0) % 3)
+	for i in 2:
+		var rows: Vector2i = [Vector2i(0, ThroneSeat.HIPS), Vector2i(ThroneSeat.HIPS + ThroneSeat.THIGHS, HeroArt.CELL)][i]
+		var part := _rider[i]
+		part.texture = HeroArt.texture(GameState.upkeep.hero_clad())
+		part.flip_h = row[1]
+		part.region_rect = Rect2((column if i == 0 else 0) * HeroArt.CELL, int(row[0]) * HeroArt.CELL + rows.x, HeroArt.CELL, rows.y - rows.x)
+		part.position = (seat + Vector2(-HeroArt.CELL / 2.0, rows.x - ground + FigureArt.GROUND + (ThroneSeat.THIGHS if i == 0 else 0))).round()
+
+
+## The ring where E puts them ashore.
+func _show_mark() -> void:
+	var at := landing() if velocity.length() < SPEED * 0.75 else Offing.NOWHERE
+	if at != Offing.NOWHERE:
+		_mark.position = Packs.middle(at)
+	_mark.modulate.a = move_toward(_mark.modulate.a, 0.9 if at != Offing.NOWHERE else 0.0, 0.08)
+
+
+## The pixels of what E does aboard, for the prompt: the shore it would step out on.
+func ashore() -> Rect2:
+	var at := landing() if velocity.length() < SPEED * 0.75 else Offing.NOWHERE
+	return Rect2(Vector2(at * MapView.TILE), Vector2.ONE * MapView.TILE) if at != Offing.NOWHERE else Rect2()

@@ -104,7 +104,12 @@ func look_again() -> void:
 func update_prompt(beat := 1.0 / 60.0) -> void:
 	_beat = beat
 	if world.player.aloft:
-		prompt_label.visible = false
+		var shore := Boat.here.ashore() if Boat.under_way() else Rect2()
+		if shore.has_area():
+			_fresh_key(" " + Text.t("Go ashore"))
+			_show_at(spot_over(shore, prompt_label.size))
+		else:
+			prompt_label.visible = false
 		return
 	var water := interaction.water_beside()
 	# The well with the bucket full has no more to give (its prompt stayed).

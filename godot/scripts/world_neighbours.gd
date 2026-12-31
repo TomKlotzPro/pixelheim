@@ -134,7 +134,7 @@ func _want(cell: Vector2i) -> void:
 	var map: MapData = world.map
 	if _roads_of != map:
 		_roads_of = map
-		_roads = Seam.roads_out(map)
+		_roads = _roads_out(map)
 	var near := {}
 	var keep := {}
 	for road: Dictionary in _roads:
@@ -150,6 +150,11 @@ func _want(cell: Vector2i) -> void:
 		if beside["state"] == "dropping" or near.has(id) or keep.has(id) or _seen(beside):
 			continue
 		_drop(id)
+
+
+## The roads out of `map`, and for a hero with a boat the sea lane.
+static func _roads_out(map: MapData) -> Array[Dictionary]:
+	return Seam.roads_out(map) + (Offing.lanes(map.id) if Boat.owned(GameState) else [] as Array[Dictionary])
 
 
 ## Whether the camera shows any of a map drawn beside the hero's.
@@ -496,15 +501,15 @@ func seamless(cell: Vector2i) -> bool:
 		return false
 	var to := String(map.portals[cell].get("mapId", ""))
 	if world.harness and not (drawn.has(to) and drawn[to]["state"] == "dropping"):
-		_draw_now(to)
+		draw_now(to)
 	return drawn.has(to) and drawn[to]["state"] == "ready"
 
 
 ## Map `id` drawn and stitched beside the hero's at once: begun if it wasn't,
 ## its units all run.
-func _draw_now(id: String) -> void:
+func draw_now(id: String) -> void:
 	if not drawn.has(id):
-		for road: Dictionary in Seam.roads_out(world.map):
+		for road: Dictionary in _roads_out(world.map):
 			if road["to"] == id:
 				_draw(id, road)
 	if not drawn.has(id):
@@ -552,7 +557,7 @@ func handed_over(beside: Dictionary, left: MapData, left_view: MapView) -> void:
 	beside["view"].offset = Vector2.ZERO
 	left_view.offset = Vector2(-offset * MapView.TILE)
 	var road := {}
-	for out: Dictionary in Seam.roads_out(beside["data"]):
+	for out: Dictionary in _roads_out(beside["data"]):
 		if out["to"] == left.id:
 			road = out
 	drawn[left.id] = {"id": left.id, "data": left, "view": left_view, "offset": -offset, "state": "ready", "road": road, "slices": _slicer()}
@@ -638,13 +643,14 @@ static func plane_units(slices: Slicer) -> void:
 
 
 ## The next map of the Reach to work out ahead: those beside the hero's
-## map first, then the rest; "" when all are.
+## map first, then the rest; "" when all are. The Offing, the widest of them,
+## only from beside it.
 func _next_to_warm() -> String:
 	_warmed[world.map.id] = true
 	var order: Array[String] = [PLANE]
-	for road: Dictionary in Seam.roads_out(world.map):
+	for road: Dictionary in _roads_out(world.map):
 		order.append(road["to"])
-	order.append_array(ReachPlane.maps())
+	order.append_array(ReachPlane.maps().filter(func(id: String) -> bool: return id != Offing.MAP))
 	for id: String in order:
 		if not _warmed.has(id) and not drawn.has(id):
 			return id

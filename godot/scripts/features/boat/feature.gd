@@ -1,0 +1,96 @@
+extends Feature
+## areas: travel
+## The courier's boat (Boat) and the sea it sails (Offing), plugged in: she is brought
+## to where she lies, E beside her gets in, and the harness's `--boat` and boat=.
+
+const WAYS := {
+	"l": Vector2(-1, 0), "r": Vector2(1, 0), "u": Vector2(0, -1), "d": Vector2(0, 1),
+	"dl": Vector2(-1, 1), "dr": Vector2(1, 1), "ul": Vector2(-1, -1), "ur": Vector2(1, -1), "rest": Vector2.ZERO,
+}
+
+
+func every_second(world: World) -> void:
+	Boat.keep(world)
+
+
+func prompt_at(_world: World, _cell: Vector2i) -> Variant:
+	return Boat.here.figure() if is_instance_valid(Boat.here) and Boat.here.in_reach() else null
+
+
+func interact(_world: World, _cell: Vector2i) -> bool:
+	if not is_instance_valid(Boat.here) or not Boat.here.in_reach():
+		return false
+	Boat.here.board()
+	return true
+
+
+# --- The harness ----------------------------------------------------------------
+
+## `--boat`: the hero has her, as after the Tidecaller.
+func before_first_map(flags: HarnessFlags) -> void:
+	if flags.has("--boat") and "tidecaller" not in GameState.progression.hunted:
+		GameState.progression.hunted.append("tidecaller")
+
+
+## `--boat at:86,4`: aboard her there, on the hero's map; `sail:r,r,d`: those keys, a
+## second each (`dr:3` for three, `full` before one lets the sail out, `rest` lets go);
+## `land`: ashore by E. One after the other: `at:86,4,sail:d:3,land`.
+func step_boat(h: Harness) -> void:
+	var world := h.world
+	var said := h.flags.list("--boat")
+	var i := 0
+	while i < said.size():
+		var leg := said[i].trim_prefix("sail:")
+		i += 1
+		if leg.begins_with("at:"):
+			await _aboard(h, Vector2i(int(leg.trim_prefix("at:")), int(said[i])))
+			i += 1
+			continue
+		if not Boat.under_way():
+			await _aboard(h, Offing.NOWHERE)
+		if leg == "full":
+			Boat.here.full_asked = true
+		elif leg == "land":
+			world.player.scripted_dir = Vector2.ZERO
+			Boat.here.land()
+			await _till(h, func() -> bool: return Boat.here.phase == Boat.MOORED)
+		else:
+			world.player.scripted_dir = (WAYS[leg.get_slice(":", 0)] as Vector2).normalized()
+			for _tick in int(60.0 * (float(leg.get_slice(":", 1)) if ":" in leg else 1.0)):
+				await h.get_tree().physics_frame
+	world.player.scripted_dir = Vector2.ZERO
+
+
+func _aboard(h: Harness, cell: Vector2i) -> void:
+	var world := h.world
+	Boat.keep(world)
+	if not is_instance_valid(Boat.here):
+		var boat := Boat.new()
+		boat.world = world
+		boat.set_meta("map", world.map.id)
+		boat.position = Packs.middle(cell)
+		world.actors.add_child(boat)
+	if cell != Offing.NOWHERE:
+		Boat.here.position = Packs.middle(cell)
+	Boat.here.reset_physics_interpolation()
+	world.player.position = Boat.here.position
+	Boat.here.board()
+	await _till(h, func() -> bool: return Boat.here.phase == Boat.SAILS)
+
+
+func _till(h: Harness, there: Callable) -> void:
+	for _tick in 600:
+		if there.call():
+			return
+		await h.get_tree().physics_frame
+
+
+## Where she is, what she does, the way she points (0 right, 4 down, of 16), her
+## speed and what the wind gives her: offing:86,12:sails:4:158:1.00.
+func field_boat(report: HarnessReport) -> String:
+	if not is_instance_valid(Boat.here):
+		return ""
+	var boat := Boat.here
+	var cell := Packs.cell_of(boat.position)
+	return "%s:%d,%d:%s:%d:%d:%.2f" % [report.world.map.id, cell.x, cell.y, ["moored", "boards", "sails", "lands"][boat.phase], boat.way,
+			roundi(boat.velocity.length()), Boat.pace(Vector2.from_angle(boat.heading)) / Boat.SPEED]
