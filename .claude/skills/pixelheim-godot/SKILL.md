@@ -114,6 +114,8 @@ Any change a player sees also needs:
 - `skills.md`: the hero's skills, their paths, how they look, how they are balanced.
 - `pets.md`: the hero's animals, their growth and tricks, Hortense's shop, the dragon's egg.
 - `story.md`: scenes, letters, the two story nights, the regions' chapters.
+- `chapters.md`: the main quest's set pieces: the Warden, the garrison, the climb, the sledge, the four gifts, the keepsakes.
+- `year.md`: the four seasons, on what is drawn, what grows and what is held.
 - `perf.md`: what a frame, a door, a save and a boot may cost, and how to measure it.
 - `release.md`: cutting a release, French house style, the changelog.
 - `playtest.md`: playing the web build unseen with `tools/play.py`.

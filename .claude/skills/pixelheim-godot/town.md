@@ -19,6 +19,7 @@ The castle is its hall (`Bearing.CASTLE`, the house's map at its fourth tier) an
 
 - A side door is a line in `SIDE` and the cloth over it one in `SIGNS`, both in `rooms.py`.
 - Each room has its painter: `furniture_hall.py`, `furniture_chamber.py`, `furniture_garden.py`, `furniture_kitchen.py` with `rooms_kitchen.py`, `furniture_armoury.py`, `furniture_pets.py`. `furniture.py` packs them all.
+- Whoever sits on a room's piece or stands by it is sorted by the piece's `foot` (`RoomArt.standing`), never by its cell.
 - A room is laid in `interiors.json`, a piece a row: name, cell, then a nudge in pixels. Nothing covers anything but a seat its table: `test_interiors` lists the pairs allowed (`TUCKED`), and the one behind keeps two thirds in sight.
 - A shelf behind a counter stands 9 px up its wall. The inn's seats are also `seat` in `crowd.json`: move both.
 - A window may say `reach`, `shafts` (a beam for each light of a bay) and `moon`. The hall's sun and moon are `NaveLight`, the light through the garden's glass `Glasshouse`. A hearth with a `steam` fact smokes.
