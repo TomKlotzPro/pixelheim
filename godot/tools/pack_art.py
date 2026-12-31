@@ -1031,10 +1031,10 @@ def pack_marks() -> dict:
                  "words": words(116, 197, 40, 18), "number": words(116, 205, 40, 22), "words_light": words(206, 197, 40, 18, "right"), "number_light": words(206, 205, 40, 22, "right")},
         "news": {"words": words(112, 148, 120, [18, 16], "center", 2, 19), "strip": {"top": 143, "tall": [11, 18], "wider": 8}},
         "order": {"key": [249, 31], "words": words(262, 36, 106, 16), "touch": [246, 28, 122, 15]}, "heads": {"weight": [373, 37], "worth": [401, 37]},
-        "list": {"at": [219, 43], "step": 17, "rows": 6, "wide": 190, "icon": [11, 8], "name": words(22, 4.6, 94, 19), "name_free": words(22, 4.6, 104, 19), "many": words(24, 4.6, 14, 18), "line": words(22, 11.6, 100, [17, 16]), "needs": words(22, 11.6, 140, [17, 16]), "alone": third(3.8), "mark": [128, 8], "can": [180, 8],
+        "list": {"at": [219, 43], "step": 17, "rows": 6, "wide": 190, "icon": [11, 8], "name": words(22, 4.6, 94, 19), "name_free": words(22, 4.6, 104, 19), "many": words(24, 4.6, 14, 18), "line": words(22, 11.6, 94, [17, 16]), "needs": words(22, 11.6, 140, [17, 16]), "alone": third(3.8), "mark": [128, 8], "can": [180, 8],
                  "weight": words(158, 8.4, 18, 18, "right"), "worth": words(186, 8.4, 28, 19, "right"), "rule": [3, 16]},
         "large": {
-            "list": {"at": [219, 43], "step": 20, "rows": 5, "wide": 190, "icon": [11, 10], "name": words(22, 5.6, 94, [26, 23, 20]), "name_free": words(22, 5.6, 104, [26, 23, 20]), "many": words(24, 5.6, 14, 24), "line": words(22, 14, 100, [23, 20, 17]), "needs": words(22, 14, 140, [23, 20, 17]), "alone": third(4.4), "mark": [128, 10], "can": [180, 10],
+            "list": {"at": [219, 43], "step": 20, "rows": 5, "wide": 190, "icon": [11, 10], "name": words(22, 5.6, 94, [26, 23, 20]), "name_free": words(22, 5.6, 104, [26, 23, 20]), "many": words(24, 5.6, 14, 24), "line": words(22, 14, 94, [23, 20, 17]), "needs": words(22, 14, 140, [23, 20, 17]), "alone": third(4.4), "mark": [128, 10], "can": [180, 10],
                      "weight": words(158, 10, 18, 24, "right"), "worth": words(186, 10, 28, [26, 22], "right"), "rule": [3, 19]},
             "nothing": words(314, 130, 160, [26, 23, 20], "center", 2, 28),
             "news": {"words": words(112, 148, 124, [24, 21], "center", 2, 24), "strip": {"top": 141, "tall": [12, 20], "wider": 8}},
