@@ -70,7 +70,8 @@ def lamp(img, x, y, lit):
     pen(img, glass)
     put(img, glass, hx("f5b840") if lit else hx("e2d0a0"))
     if lit:
-        dots(img, [(x, y - 1), (x, y), (x - 1, y + 1), (x, y + 1), (x + 1, y + 1), (x, y + 2)], hx("fffbe0"))
+        dots(img, [(x + 1, y - 1), (x, y), (x + 1, y), (x - 1, y + 1), (x, y + 1), (x + 1, y + 1), (x - 1, y + 2), (x, y + 2), (x + 1, y + 2)], hx("fdeeb0"))
+        dots(img, [(x, y + 1), (x, y + 2)], hx("fffdf0"))
     else:
         stroke(img, [(x + 1, y - 2), (x + 1, y + 3)], hx("c4aa74"))
     stroke(img, [(x - 3, y + 5), (x + 3, y + 5)], INK)
@@ -79,17 +80,17 @@ def lamp(img, x, y, lit):
 
 
 def struck(img, y, seed):
-    """A red pencil drawn through a name, there and most of the way back: soft, dry where the paper is rough."""
+    """A red pencil drawn through a name, there and most of the way back, no harder than it takes: two soft lines that lean on each other."""
     rnd = random.Random(seed)
-    there = [(3 + i * 12, y + 4 + rnd.choice((-1, 0, 0, 1))) for i in range(10)]
-    back = [(118 - i * 12, y + 6 + rnd.choice((-1, 0, 0, 1)) - (i > 6)) for i in range(9)]
+    lean = rnd.choice((-1, 1))
+    there = [(3, y + 4), (34, y + 4 + (lean > 0)), (72, y + 4), (112, y + 3 + (lean < 0))]
+    back = [(112, y + 3 + (lean < 0)), (80, y + 6), (40, y + 7), (16 + seed % 9, y + 6)]
     m = blank()
     for way in (there, back):
         stroke(m, way, 255)
-        stroke(m, [(a, b + 1) for a, b in way], 255)
-    grain = over(noise(1.4, seed), 46)
-    wash(img, AND(m, grain), RED_LT, 0.9)
-    wash(img, AND(AND(m, grain), over(noise(3, seed + 5), 150)), RED_DK, 0.7)
+    wash(img, OR(m, shift(m, 0, 1)), RED_LT, 0.5)
+    wash(img, m, RED_DK, 0.85)
+    wash(img, AND(m, over(noise(4, seed), 140)), RED_LT, 0.8)
 
 
 def pencil(img, x, y):

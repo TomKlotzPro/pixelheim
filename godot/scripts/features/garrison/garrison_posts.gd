@@ -62,6 +62,7 @@ var _bars: StaticBody2D
 var _grille: Sprite2D
 var _lamps: Array[Sprite2D] = []
 var _stair := Bearing.NOWHERE
+var _greeted := false
 
 
 func _init(of_view: MapView) -> void:
@@ -93,7 +94,7 @@ func _post(who: Dictionary) -> Station:
 	post.shine = WorldArt.sprite(FAMILY, who["id"], true)
 	post.shine.material = Lights.unshaded()
 	post.man.add_child(post.shine)
-	var glow := Lights.make(Vector2(0, -20), 34.0, AMBER, 0.45)
+	var glow := Lights.make(Vector2(2, -14), 42.0, AMBER, 0.7)
 	glow.name = "glow"
 	post.man.add_child(glow)
 	return post
@@ -259,8 +260,8 @@ func interact(world: World) -> bool:
 
 func _gate_says() -> String:
 	var lit := Garrison.count(GameState.progression, view.data.id)
-	var said := Text.t("%d of the %d lamps are lit. The watch lets nobody down till it's relieved.") % [lit, posts.size()]
-	return said if lit > 0 else Text.t("%d small lamps, none lit. The watch lets nobody down till it's relieved.") % posts.size()
+	var said := Text.t("%d of %d lamps lit. The watch lets nobody down till it's relieved.") % [lit, posts.size()]
+	return said if lit > 0 else Text.t("%d small lamps, none of them lit. The watch lets nobody down till it's relieved.") % posts.size()
 
 
 func _say(world: World, who: String, lines: Array, then: Callable) -> void:
@@ -386,6 +387,16 @@ func struck(world: World, finds: Callable) -> void:
 
 # --- What the rest is told -------------------------------------------------------------
 
+## The hero come into the captain's hall with nobody left to answer him: what
+## stands along the aisle, said once.
+func greet(world: World) -> void:
+	var named := String(Garrison.doc()["named"])
+	if _greeted or lights == 0 or named in GameState.progression.hunted or not Garrison.unanswered(named, GameState.progression):
+		return
+	_greeted = true
+	world.messages.log_here(Garrison.doc()["hall"])
+
+
 ## The captain's register, from under the order book the hero has just read;
 ## to one who read it before there was one, as they come down.
 static func hand_register(world: World) -> void:
@@ -397,21 +408,21 @@ static func hand_register(world: World) -> void:
 	world.messages.flash(Controls.say(Text.t("Under the order book lay the captain's register: seven names. {key:register} reads it down in the cellars.")))
 
 
-## The Next line down here while posts are kept: to the nearest one the hero
-## has yet to call.
+## The Next line down here till the seven are told: to the nearest on this
+## floor, else to the first on another.
 func lead() -> Dictionary:
-	if up or not GameState.pack.items.has(Garrison.doc()["item"]):
+	if not GameState.pack.items.has(Garrison.doc()["item"]) or Garrison.over(GameState.progression):
 		return {}
 	var world := get_tree().current_scene as World
 	if world == null or world.player == null:
 		return {}
 	var hero := world.player.global_position
-	var left := posts.filter(func(post: Station) -> bool: return post.man != null and not post.going)
-	if left.is_empty():
-		return {}
-	left.sort_custom(func(a: Station, b: Station) -> bool: return a.at.distance_squared_to(hero) < b.at.distance_squared_to(hero))
-	return Bearing.at_place("", Text.t("Tell the watch it's over: call each by his name"), view.data.id, Packs.cell_of(left[0].at)).merged(
-		{"place": "", "progress": "%d/%d" % [posts.size() - left.size(), posts.size()]}, true)
+	var left := Garrison.soldiers().filter(func(one: Dictionary) -> bool: return not Garrison.relieved(one["id"], GameState.progression))
+	var rank := func(one: Dictionary) -> float: return hero.distance_to(MapView.center(Vector2i(int(one["x"]), int(one["y"])))) if one["mapId"] == view.data.id else INF
+	left.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank.call(a) < rank.call(b))
+	var seven := Garrison.soldiers().size()
+	return Bearing.at_place("", Text.t("Tell the watch it's over: call each by his name"), left[0]["mapId"], Vector2i(int(left[0]["x"]), int(left[0]["y"]))).merged(
+		{"place": "", "progress": "%d/%d" % [seven - left.size(), seven]}, true)
 
 
 func describe() -> String:

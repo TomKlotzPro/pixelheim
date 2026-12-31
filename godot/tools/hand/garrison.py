@@ -21,7 +21,7 @@ CROP = rows('''...bccb...
 class Post(Hollow):
     """One of the seven: the Hollow Guard's body, neither spear nor shield, and a warmer light in the eyes."""
     stage, both = IDLE, 0
-    key = dict(Hollow.key, **{'@': (C('flame', 2), C('flame', 3))})
+    key = dict(Hollow.key, **{'@': (C('flame', 2), C('flame', 3)), '^': (C('plaster', 3), C('plaster', 4))})
     at_ease = (-.62, 1.02), (.62, 1.02)
 
     def held(self, x, y, turn, p):
@@ -109,10 +109,11 @@ POT = rows('''..iIIIIIIIi..
               ..lJJJJJJll..
               ...llllllk...
               ..ll.ll..ll..
-              .ll..ll...ll.'''.replace('t', 'y').replace('s', 'g'))
-CLEAN_POT = [r.replace('y', 'l').replace('g', 'l') for r in POT]
-STEAM = [['..V....', '.V..V..', '..V..V.', '.V..V..'], ['...V...', '..V..V.', '.V..V..', '..V..V.'], ['..V..V.', '.V..V..', '..V..V.', '...V...'],
-         ['.V..V..', '..V..V.', '...V...', '..V..V.']]
+              .ll..ll...ll.'''.replace('t', '-').replace('s', '*'))
+CLEAN_POT = [r.replace('-', 'l').replace('*', 'l') for r in POT]
+# It shines a little, as his eyes do: warm for fifty years.
+STEAM = [['..^....', '.^..^..', '..^..^.', '.^..^..'], ['...^...', '..^..^.', '.^..^..', '..^..^.'], ['..^..^.', '.^..^..', '..^..^.', '...^...'],
+         ['.^..^..', '..^..^.', '...^...', '..^..^.']]
 
 
 class Cobb(Post):

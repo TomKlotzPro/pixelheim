@@ -35,6 +35,9 @@ func struck(world: World, finds: Callable) -> void:
 
 func every_second(world: World) -> void:
 	GarrisonPosts.hand_register(world)
+	var posts := of(world.view)
+	if posts != null:
+		posts.greet(world)
 
 
 func lead(world: World) -> Dictionary:
@@ -64,4 +67,7 @@ func step_register(h: Harness) -> void:
 
 func field_garrison(report: HarnessReport) -> String:
 	var posts := of(report.world.view)
-	return posts.describe() if posts != null else ""
+	if posts != null:
+		return posts.describe()
+	var glass := GarrisonLayer.keep_panes(report.world.view)
+	return "windows %d of %d" % [glass.filter(func(pane: Sprite2D) -> bool: return pane.visible).size(), glass.size()] if not glass.is_empty() else ""

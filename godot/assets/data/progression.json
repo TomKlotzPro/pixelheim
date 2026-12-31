@@ -1250,6 +1250,14 @@
             "hint": "Captain Hale's hall is behind the keep's door at Greyhold. Ulla says his order book is still on his table."
           },
           {
+            "id": "garrison",
+            "when": {"kind": "seen", "sceneId": "relieved:all"},
+            "mapId": "cellars",
+            "at": [3, 23],
+            "text": "Tell Greyhold's last watch it's over",
+            "hint": "Seven of Hale's men still stand in the cellars under his hall, and his register has a remark for each. Hear one out, look at what he has with him, and call him by his name. A guess costs you a fight, never the way."
+          },
+          {
             "id": "shield",
             "when": {"kind": "hunted", "named": "hollow_captain"},
             "text": "Best the Hollow Captain in his hall",
