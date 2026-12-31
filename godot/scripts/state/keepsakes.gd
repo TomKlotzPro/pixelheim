@@ -17,7 +17,10 @@ const SHIELD := "maren_oskar"
 const LANTERN := "maren_liane"
 const ALL: Array[String] = [LADLE, INGOT, SHIELD, LANTERN]
 
-## The pot is served from the first of these hours to the second.
+## The pot stands before the inn; beside Sela's tent while there is no inn.
+const BY_INN := Vector2i(46, 13)
+const BY_TENT := Vector2i(42, 28)
+## It is served from the first of these hours to the second.
 const SERVED := Vector2i(18, 22)
 ## The share of health a bowl lends until the pot is served again.
 const STEW := 0.1
@@ -26,8 +29,10 @@ const STEW := 0.1
 const BOWL := "tams_stew"
 const FIND := "lantern_find"
 
-## Whoever falls here keeps their purse: the Ashenreach, the Ash Fields with it.
+## Whoever falls here keeps their purse: the Ashenreach, the Ash Fields with it;
+## and where the village's gate is on it.
 const SAFE := "overworld"
+const GATE := Vector2i(48, 42)
 
 const SEED := 529
 ## Where the lantern may point, a map each, on open ground clear of the roads,
@@ -53,6 +58,10 @@ static func is_home(state: GameStateScript, id: String) -> bool:
 
 
 # --- The pot --------------------------------------------------------------------
+
+static func pot(done: Array) -> Vector2i:
+	return BY_TENT if Town.ashes_tent(done).x >= 0 else BY_INN
+
 
 static func served(steps: float) -> bool:
 	var hour := DayNight.clock(steps).x
@@ -123,6 +132,28 @@ static func tonight(state: GameStateScript) -> Dictionary:
 	var map_id: String = SAFE if day % 2 == 0 and SAFE in known else known[0]
 	var spots: Array = SPOTS[map_id]
 	return {"map": map_id, "cell": spots[absi(hash([SEED, day])) % spots.size()], "loot": loot(state, day)}
+
+
+## Whether the lantern's light goes round: from nightfall to midnight.
+static func turning(steps: float) -> bool:
+	return DayNight.is_night(steps) and DayNight.minute_of(steps) >= 12 * 60
+
+
+## The way from the village to tonight's find, as the crow flies: where the
+## light lingers; none, and it only goes round.
+static func way(state: GameStateScript) -> Vector2:
+	var spot := tonight(state)
+	if spot.is_empty():
+		return Vector2.ZERO
+	var at: Vector2i = spot["cell"] if spot["map"] == SAFE else Atlas.way_off([SAFE], SAFE, spot["map"]).get("cell", GATE)
+	return Vector2(at - GATE)
+
+
+## Where tonight's find lies, as the map writes it.
+static func place(spot: Dictionary) -> String:
+	var map := Economy._map(spot["map"])
+	var region := map.region_at(spot["cell"])
+	return Atlas.region_title(region, map) if region != "" else Catalog.place_name(spot["map"])
 
 
 ## The night's find: what an open quest is short of, else by turns a purse that

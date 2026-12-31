@@ -252,7 +252,12 @@ func _relic_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	if not due.is_empty():
 		npc["lines"] = Array(told["lines"]) + [due["completed"]]
 		GameState.questing.thanked = due["id"]
-	once_heard(GameState.mark_seen.bind(told["id"]))
+	once_heard(func() -> void:
+		GameState.mark_seen(told["id"])
+		# Then she sees it put up, once the talk's own ending is said.
+		(func() -> void:
+			if is_instance_valid(world):
+				KeepsakeScene.play(world, told["id"])).call_deferred())
 	_open(box, npc)
 	return true
 

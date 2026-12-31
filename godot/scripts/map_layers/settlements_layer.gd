@@ -92,7 +92,7 @@ static func _plan_hamlet(view: MapView) -> void:
 	# is, with the townsfolk's wishes built.
 	var day := Gathering.day_of(GameState.world.steps)
 	var market := MarketDay.open(GameState.progression, GameState.settlement, day)
-	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement) + School.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + Keepsakes.home(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement) + School.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if view.data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))
@@ -146,11 +146,11 @@ static func _plan_routes(view: MapView) -> void:
 ## puffs (shaders/fire_smoke.gdshader, PIX-523; a cottage's were a few pale
 ## specks, PIX-313) leaning with the wind, gold with the sun low and pale blue
 ## under the moon. Held still with the clock under Reduce motion.
-static func add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> void:
+static func add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> Sprite2D:
 	var own: Dictionary = SMOKE[look]
 	var climb := float(own["climb"]) + SMOKE_HEAD
 	var rect := Rect2(at - Vector2(SMOKE_LEFT, climb), Vector2(SMOKE_LEFT + SMOKE_RIGHT, climb + 2))
-	CampsLayer._fire_air(view, "", rect, preload("res://shaders/fire_smoke.gdshader"), 6, {
+	return CampsLayer._fire_air(view, "", rect, preload("res://shaders/fire_smoke.gdshader"), 6, {
 		"source": Vector2(SMOKE_LEFT, climb), "head": SMOKE_HEAD, "seed": fposmod(at.x * 0.37 + at.y * 0.11, 9.7),
 		"swell": own["swell"], "soot": own["soot"],
 	})

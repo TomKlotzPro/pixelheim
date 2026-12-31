@@ -528,3 +528,10 @@ func set_night(night: bool) -> void:
 		for layer: MapLayer in _layers.values():
 			layer.set_night(self, night)
 	LightsLayer.light_evening(self, night)
+
+
+## The same again, for what was stood on it since (KeepsakeScene).
+func relight() -> void:
+	if _night >= 0:
+		for layer: MapLayer in _layers.values():
+			layer.set_night(self, _night == 1)
