@@ -84,7 +84,8 @@ const OWN := {
 }
 const PLAIN := "Human-Worker-Red"
 
-## Worn by a stand, not by the hero (StandScreen).
+## Set before `wear`: their clothes on an armour stand, nobody in them. It
+## neither breathes nor blinks.
 var on_stand := false
 
 static var _doc := {}

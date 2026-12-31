@@ -89,7 +89,7 @@ func took(event: InputEvent, corner: Vector2, finds: Callable) -> bool:
 	return not _thing.is_empty() and _follow()
 
 
-## Put back where it was, let go of or not (Esc, or the page closing).
+## Put back where it was, let go of or not (Esc).
 func put_back() -> void:
 	_going = false
 	_thing = {}
@@ -102,7 +102,6 @@ func put_back() -> void:
 func _lift() -> void:
 	aloft = _thing
 	landing = false
-	_grip = (aloft["at"] as Vector2) - _pressed
 	_picture = Control.new()
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var high := OVER_FINGER if Touch.enabled() else LIFTED
@@ -111,7 +110,7 @@ func _lift() -> void:
 	_picture.add_child(shadow)
 	_picture.add_child(GoodsPage.icon(aloft["picture"], 0, -high))
 	add_child(_picture)
-	_lay()
+	_lay((aloft["at"] as Vector2) - _pressed)
 	changed.emit()
 
 
@@ -125,39 +124,36 @@ func _follow() -> bool:
 		if GameState.settings.reduce_motion:
 			_grip = Vector2.ZERO
 		else:
-			_picture.create_tween().tween_property(self, "_grip", Vector2.ZERO, LANDS_S)
-	if not _going:
+			_glide = create_tween()
+			_glide.tween_method(_lay, _grip, Vector2.ZERO, LANDS_S)
+	var starts := not _going
+	if starts:
 		if by.length() < STARTS:
 			return true
 		_going = true
 		(aloft["lifted"] as Callable).call()
-	_lay()
+	_lay(_grip)
 	var was := over
 	over = (aloft["over"] as Rect2).has_point(_hand)
-	if over != was:
+	if starts or over != was:
 		changed.emit()
 	return true
 
 
-func _process(_delta: float) -> void:
-	if _going:
-		_lay()
-
-
-func _lay() -> void:
-	if is_instance_valid(_picture):
-		_picture.position = (_hand + _grip).round() * Book.PX
+## The picture where the hand has it, its middle `grip` away.
+func _lay(grip: Vector2) -> void:
+	_grip = grip
+	_picture.position = (_hand + _grip).round() * Book.PX
 
 
 func _let_go() -> bool:
-	var went := _going
-	if not went or not over:
-		if went:
-			put_back()
-		else:
-			_thing = {}
-			_settle()
-		return went
+	if not _going:
+		_thing = {}
+		_settle()
+		return false
+	if not over:
+		put_back()
+		return true
 	_going = false
 	_thing = {}
 	over = false
@@ -167,9 +163,11 @@ func _let_go() -> bool:
 
 
 func _glide_to(to: Vector2, seconds: float) -> void:
-	if GameState.settings.reduce_motion or not is_instance_valid(_picture):
+	if GameState.settings.reduce_motion:
 		_settle()
 		return
+	if _glide != null:
+		_glide.kill()
 	var from := _picture.position / Book.PX
 	_glide = create_tween()
 	_glide.tween_method(func(share: float) -> void: _picture.position = from.lerp(to, share).round() * Book.PX, 0.0, 1.0, seconds).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)

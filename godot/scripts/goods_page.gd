@@ -385,7 +385,7 @@ func show_rows(things: Array[Dictionary], on_row: int) -> void:
 		if chosen:
 			row.add_child(stamp("shared/row_light" + tall, 0, 0))
 		_fill_row(row, listed[index], chosen)
-		if carry.holds(String(_lifts(index).get("id", "-"))):
+		if not carry.aloft.is_empty() and carry.holds(_lifts(index).get("id", "-")):
 			row.modulate.a = Carry.PALE
 		if chosen:
 			loop(row, "shared/row_loop" + tall, 0, 0)

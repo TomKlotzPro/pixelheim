@@ -10,6 +10,9 @@ extends InventoryScreen
 ## over with E. A/D cross the fold, W/S choose, Esc closes; the room behind
 ## changes at once.
 
+## What is done with the whole outfit.
+const WHOLE: Array[String] = ["change", "down"]
+
 ## Which stand, the first 0.
 var stand := 0
 ## What is chosen on the stand's side of the fold: a place, or one of WHOLE;
@@ -17,9 +20,10 @@ var stand := 0
 ## first E only chooses (LedgerScreen).
 var spot := "change"
 var resting := true
-
-## What is done with the whole outfit.
-const WHOLE: Array[String] = ["change", "down"]
+## What was chosen on the stand's side when the list was last gone to.
+var _crossed := "change"
+## What the big stand is drawn in.
+var _shows := {}
 
 
 func _open() -> void:
@@ -97,11 +101,10 @@ func _dress() -> void:
 	var held: Dictionary = carry.aloft.get("piece", {})
 	if carry.over and _row_of(held) >= 0:
 		outfit[Household.hangs_at(held)] = held
-	var worn := ArmourStands.worn(outfit)
-	var layers := HeroDoll.layers(worn)
-	if layers != _wears or doll.get_child_count() == 0:
-		_wears = layers
-		doll.wear(worn)
+	var shows := ArmourStands.worn(outfit)
+	if shows != _shows or doll.get_child_count() == 0:
+		_shows = shows
+		doll.wear(shows)
 
 
 ## The two slips under the stand, the chosen one lit, or a pen's ring round the
@@ -231,11 +234,12 @@ func _worn_at(_at: Vector2, slot: String) -> Dictionary:
 func _hang_up(piece: Dictionary) -> Vector2:
 	var slot := Household.hangs_at(piece)
 	var was := _in_place(slot)
-	if GameState.household.hang(stand, piece["uid"]):
-		Sound.play("equip")
-		_done("%s %s" % [Text.t("On the stand:"), InventoryState.gear_name(piece)])
-		if not was.is_empty():
-			fly(ItemIcons.texture(was["itemId"]), _place(slot), row_icon(clampi(_row_of(was), first, first + int(marks["list"]["rows"]) - 1)))
+	if not GameState.household.hang(stand, piece["uid"]):
+		return row_icon(_row_of(piece))
+	Sound.play("equip")
+	_done("%s %s" % [Text.t("On the stand:"), InventoryState.gear_name(piece)])
+	if not was.is_empty():
+		fly(ItemIcons.texture(was["itemId"]), _place(slot), row_icon(clampi(_row_of(was), first, first + int(marks["list"]["rows"]) - 1)))
 	return _place(slot)
 
 
@@ -294,10 +298,6 @@ func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("interact"):
 		return _primary
 	return _sort if Controls.own_pressed(event, "sort") else Callable()
-
-
-## What was chosen on the stand's side when the list was last gone to.
-var _crossed := "change"
 
 
 func _step(by: int) -> void:
@@ -374,9 +374,8 @@ func _primary() -> void:
 
 
 func _sort() -> void:
-	super()
 	first = 0
-	_refresh()
+	super()
 
 
 func _tap_actions() -> Array[Dictionary]:

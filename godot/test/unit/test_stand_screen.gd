@@ -170,10 +170,10 @@ func test_a_piece_is_carried_onto_the_stand() -> void:
 	_mouse(from + Vector2(-10, 0))
 	assert_eq([page.carry.going(), page.carry.over], [true, false])
 	assert_eq(page.carry._picture.position, (from + Vector2(-13, 2)).round() * Book.PX, "by the point it was taken by")
-	var before: Array = page._wears
+	assert_eq(page._shows, {"head": "leather_cap"})
 	_mouse(CHEST)
 	assert_true(page.carry.over, "anywhere on the stand")
-	assert_ne(page._wears, before, "which tries it on")
+	assert_eq(page._shows, {"head": "iron_helm"}, "which tries it on")
 	assert_eq(_hung(), ["leather_cap"], "nothing changed yet")
 	_mouse(CHEST, MOUSE_BUTTON_LEFT, false)
 	assert_eq(_hung(), ["iron_helm"])
