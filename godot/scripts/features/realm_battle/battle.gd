@@ -43,10 +43,8 @@ const CHEERS_S := 2.2
 ## the card gone before the captain speaks.
 const SEEN_S := 1.4
 const CARD_S := 3.4
-## Where the company stands once the camp is theirs, from its fire, and where
-## the standard is planted by it.
+## Where the company stands once the camp is theirs, from its fire.
 const ROUND_THE_FIRE: Array[Vector2] = [Vector2(-34, 6), Vector2(34, 6), Vector2(-22, 26), Vector2(22, 26), Vector2(-50, 20), Vector2(50, 20)]
-const PLANTED := Vector2(-20, -8)
 ## The standard from whoever carries it, and how long that takes at most.
 const ON_SHOULDER := Vector2(-4, -3)
 const CARRIED_BY := 16.0
@@ -76,6 +74,8 @@ var _few_for := 0.0
 ## Whether the camp has seen them coming.
 var _met := false
 var _told := false
+## Whether the camp is still to be drawn as the crown keeps it (_settle).
+var _settling := false
 
 
 ## The company before `camp` on the world's map, waiting.
@@ -483,6 +483,9 @@ func _won(left: Array[Enemy]) -> void:
 	GameState.pack.gold += int(numbers["gold"])
 	GameState.spoils.clear_pack(entry["spawn"])
 	Realm.free_camp(entry["id"], GameState)
+	# As the crown keeps it, drawn a little of each frame while they cheer.
+	world.arrival.drop_ahead()
+	world.arrival.draw_again_begun()
 	for foe in left:
 		drive_off(foe)
 	for one in company():
@@ -500,14 +503,20 @@ func _won(left: Array[Enemy]) -> void:
 ## and the others round.
 func _to_the_fire() -> void:
 	var fire: Vector2 = _camp["fire"]
-	var six := soldiers.duplicate()
-	six.sort_custom(func(a: Soldier, b: Soldier) -> bool: return a.global_position.distance_squared_to(_standard.global_position) < b.global_position.distance_squared_to(_standard.global_position))
-	var first: Soldier = six[0]
+	var six := _nearest(soldiers, _standard.global_position)
+	var first := six[0]
 	first.go_to(_standard.position - ON_SHOULDER, func() -> void:
 		_bearer = first
-		first.go_to(_open_spot(fire + PLANTED), _plant))
+		first.go_to(_mast(), _plant))
 	for i in range(1, six.size()):
-		(six[i] as Soldier).go_to(_open_spot(fire + ROUND_THE_FIRE[i - 1]))
+		six[i].go_to(_open_spot(fire + ROUND_THE_FIRE[i - 1]))
+
+
+## `some` of them, whoever is nearest `spot` first.
+static func _nearest(some: Array[Soldier], spot: Vector2) -> Array[Soldier]:
+	var out := some.duplicate()
+	out.sort_custom(func(a: Soldier, b: Soldier) -> bool: return a.global_position.distance_squared_to(spot) < b.global_position.distance_squared_to(spot))
+	return out
 
 
 ## `spot`, or the middle of the open cell nearest it.
@@ -521,11 +530,16 @@ func _carry() -> void:
 	if _bearer != null:
 		_standard.position = _bearer.position + ON_SHOULDER
 	if _since > CARRIED_BY:
-		_standard.position = _open_spot(_camp["fire"] + PLANTED) + ON_SHOULDER
+		_standard.position = _mast() + ON_SHOULDER
 		_plant()
 
 
-## Planted by the fire, once.
+## Where the standard is planted: where the camp has the crown's own.
+func _mast() -> Vector2:
+	return _open_spot(MapView.center(Vector2i(int(entry["post"][0]["x"]), int(entry["post"][0]["y"]))))
+
+
+## Planted there, once.
 func _plant() -> void:
 	if doing == OVER:
 		return
@@ -541,11 +555,45 @@ func _plant() -> void:
 	for one in soldiers:
 		one.cheer()
 	get_tree().create_timer(SEEN_S, false).timeout.connect(func() -> void:
+		_settling = true
 		world.hud.cards.title_card(entry["land"], Battles.data()["free"])
 		world.messages.make_way())
 	get_tree().create_timer(SEEN_S + CARD_S, false).timeout.connect(func() -> void:
 		var hero := world.player.global_position
 		captain.go_to(_open_spot(hero + hero.direction_to(captain.global_position) * 22.0), _report))
+
+
+## The camp as the crown keeps it from now on, before their eyes: what the
+## company brought is put down in dust, and those who stay to keep it walk to
+## their post from where they stood by the fire.
+func _settle() -> void:
+	# The place goes, and the company with it only when the hero leaves.
+	remove_from_group("decor")
+	var drawn := world.arrival.draw_again()
+	add_to_group("decor")
+	if not drawn:
+		return
+	_settling = false
+	world.foes.fought = ""
+	_standard.queue_free()
+	for piece in Realm.laid(world.map.id, GameState.settlement):
+		if piece["camp"] == entry["id"] and piece["art"] != STANDARD:
+			world.fx.dust(MapView.center(piece["cell"]))
+	Sound.play("rebuild")
+	for keeper: Npc in get_tree().get_nodes_in_group("npcs"):
+		for one in _nearest(soldiers, keeper.global_position):
+			if keeper.data.get("camp", "") == entry["id"] and keeper.data["sprite"] == Soldier.SHEETS[one.kind]:
+				var post := keeper.cell
+				keeper.place_at(Packs.cell_of(one.global_position))
+				keeper.gather_at = post
+				soldiers.erase(one)
+				one.queue_free()
+				break
+
+
+func _process(_delta: float) -> void:
+	if _settling:
+		_settle()
 
 
 ## The captain's word on it.
