@@ -22,5 +22,5 @@ static func lay(view: MapView) -> FeastTable:
 	else:
 		table.serve()
 		table.linen("served")
-		table.burn(minute)
+		table.wear(minute)
 	return table

@@ -10,9 +10,11 @@ extends Node2D
 ## The five places along a long table where a dish or a light stands, its foot.
 const ROWS := [165, 191, 217, 243, 269]
 const MIDDLES := {"left": 265, "right": 359}
-## Where the high table's front turns over, and where on it dishes stand.
+## Where the high table's front turns over, how far down it is sorted (its
+## furniture's `far` over its foot: the hero stands right against it), and where
+## on it dishes stand.
 const EDGE := 113.0
-const FRONT := 134.0
+const SORTED := 126.0
 const HIGH := [262, 362]
 ## The menu's dishes go to these in their turn, the high table's first.
 const SLOTS := ["h0", "h1", "left2", "right2", "left0", "right0", "left4", "right4"]
@@ -26,6 +28,8 @@ const GLOW_PEAK := 0.2
 const EVERY := 7
 ## The candles are a third shorter from then on, and shorter still.
 const BURNT := [21 * 60, 22 * 60 + 15]
+## From this hour on the plates are empty.
+const LEFT := 21 * 60 + 30
 
 static var _glow: ImageTexture
 
@@ -59,9 +63,9 @@ func _ready() -> void:
 		if String(piece["name"]).begins_with("pillar_cloth"):
 			_put("garland_" + season, piece["foot"] + Vector2(0, 0.5), -41.0)
 	for i in 5:
-		_put("swag_" + season, Vector2(251 + i * 30.5, FRONT + 0.4), EDGE + 12.0 - FRONT)
+		_put("swag_" + season, Vector2(251 + i * 30.5, SORTED + 0.4), EDGE + 12.0 - SORTED)
 	for x in [239, 385]:
-		_put("posy_" + season, Vector2(x, FRONT + 0.6), EDGE - FRONT)
+		_put("posy_" + season, Vector2(x, SORTED + 0.6), EDGE - SORTED)
 
 
 ## `name` of the furniture's sheet with its foot `up` over where it is sorted.
@@ -93,7 +97,8 @@ func set_on(slot: String, name: String) -> void:
 	if name == "":
 		return
 	var at := spot(slot)
-	stands[slot] = _put(name, Vector2(at.x, FRONT + 0.7 if slot.begins_with("h") else at.y), at.y - FRONT if slot.begins_with("h") else 0.0)
+	var high := slot.begins_with("h")
+	stands[slot] = _put(name, Vector2(at.x, SORTED + 0.7 if high else at.y), at.y - SORTED if high else 0.0)
 	if name == "cloche":
 		(stands[slot] as Node2D).set_meta("cover", true)
 
@@ -164,8 +169,28 @@ func serve() -> void:
 			light(slot)
 
 
+## The evening as far gone as it is by `minute`: the candles down, then half the
+## dishes eaten and the plates left as they are.
+func wear(minute: int) -> void:
+	_burn(minute)
+	if minute >= LEFT:
+		linen("left")
+		eat([1, 2, 5, 6])
+
+
+## Nothing is left of what stands on those of SLOTS.
+func eat(which: Array) -> void:
+	for i: int in which:
+		if stands.has(SLOTS[i]):
+			var dish: Node2D = stands[SLOTS[i]]
+			stands.erase(SLOTS[i])
+			var goes := dish.create_tween()
+			goes.tween_property(dish, "modulate:a", 0.0, TourScene.seconds(0.6))
+			goes.tween_callback(dish.queue_free)
+
+
 ## The candles as they are by `minute`.
-func burn(minute: int) -> void:
+func _burn(minute: int) -> void:
 	var stage := 1 + BURNT.filter(func(at: int) -> bool: return minute >= at).size()
 	if stage == _burnt:
 		return

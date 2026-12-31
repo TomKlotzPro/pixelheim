@@ -16,10 +16,8 @@ const DANCERS := {
 const DOES := ["eat", "cup", "eat", "talk", "laugh", "rest"]
 const BUSY := 3
 const BUSY_S := 4
-## The dancers get up from this hour on, one after the other; from the other the
-## plates are empty.
+## The dancers get up from this hour on, one after the other.
 const DANCING := 19 * 60 + 30
-const LEFT := 21 * 60 + 30
 ## An hour after its doors opened, the kitchen says so.
 const LATE := 20 * 60
 
@@ -142,9 +140,7 @@ func _party(world: World) -> void:
 	var minute := DayNight.minute_of(GameState.world.steps)
 	var table := FeastTable.of(world.view)
 	if table != null:
-		table.burn(minute)
-		if minute >= LEFT:
-			table.linen("left")
+		table.wear(minute)
 	if GameState.settings.reduce_motion:
 		return
 	var sitting: Array = []
@@ -194,6 +190,8 @@ func _see_out(world: World) -> void:
 	if _said != day:
 		_said = day
 		world.messages.flash(BanquetHall.words()["over"])
+	if FeastTable.of(world.view) != null:
+		FeastTable.of(world.view).eat(range(FeastTable.SLOTS.size()))
 	staying.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.distance_squared_to(MapView.center(door)) < b.position.distance_squared_to(MapView.center(door)))
 	if staying.size() == 2:
 		world.fx.say(BanquetHall.words()["last"], (staying[1] as Npc).position + Vector2(0, -34))

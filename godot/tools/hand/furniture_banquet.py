@@ -634,6 +634,9 @@ def banquet():
         for n in out:
             if n.startswith(name):
                 out[n][1].update(cells=[w, d], far=out[n][0].h - 4)
+    for n in out:  # its foot is before its cells: whoever stands against it is before it
+        if n.startswith('table_high'):
+            out[n][1].update(far=8)
     for _, about in out.values():
         about.setdefault('cells', [1, 1])
     return out
