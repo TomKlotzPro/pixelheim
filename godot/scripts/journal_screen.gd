@@ -381,5 +381,5 @@ func _medals() -> void:
 		var ends := LEFT_ENDS if spot < in_column else RIGHT_ENDS
 		BookSheet.write(listed, Text.t("Done") if done else "%d/%d" % [counted[0], counted[1]], [ends - counts[2], y + counts[1], counts[2], counts[3]], sizes([18, 17, 16]) if not large else [24, 22, 20, 18], UiStyle.GAIN if done else UiStyle.FADED, done, "right")
 		var wide: float = ends - x - mark["line"][0]
-		var next := BookSheet.write(listed, Text.t(deed["line"]), [x + mark["line"][0], y + (12.0 if large else 10.5), wide, 0], sizes([18, 17, 16]), UiStyle.INK, false, "left", 2, 0.0 if large else 6.8)
+		var next := BookSheet.write(listed, Deeds.line(deed, state.progression), [x + mark["line"][0], y + (12.0 if large else 10.5), wide, 0], sizes([18, 17, 16]), UiStyle.INK, false, "left", 2, 0.0 if large else 6.8)
 		BookSheet.write(listed, Text.t("Brings home: %s") % Catalog.item_name(deed["itemId"]), [x + mark["line"][0], next, wide, 0], sizes([18, 17, 16]), UiStyle.FADED, false, "left", 1, 0.0 if large else 6.8)

@@ -37200,6 +37200,14 @@ msgstr ""
 msgid "Your castle"
 msgstr ""
 
+#: scripts/state/deeds.gd
+msgid "Doors left: %s %d, elsewhere %d."
+msgstr ""
+
+#: scripts/state/deeds.gd
+msgid "Doors left: %s %d."
+msgstr ""
+
 #: scripts/state/depths.gd
 msgid "%s, floor %d"
 msgstr ""

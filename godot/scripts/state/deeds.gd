@@ -102,3 +102,17 @@ static func count(deed: Dictionary, hero: HeroState, pack: InventoryState, progr
 ## How many of `ids` the story's ledger holds, each written there as `mark`.
 static func _had(ids: Array, mark: String, progression: ProgressionState) -> Array:
 	return [ids.filter(func(id: String) -> bool: return mark % id in progression.story_seen).size(), ids.size()]
+
+
+## What the journal says under `deed`: what it asks, or, once some of the homes
+## have been in, where the next doors are and how many wait elsewhere.
+static func line(deed: Dictionary, progression: ProgressionState) -> String:
+	var homes: Array = Homes.all().keys() if deed["kind"] == "homes" else []
+	var left := homes.filter(func(id: String) -> bool: return Homes.BEEN % id not in progression.story_seen)
+	if left.is_empty() or left.size() == homes.size():
+		return Text.t(deed["line"])
+	var place := Catalog.place_name(left[0])
+	var here := left.filter(func(id: String) -> bool: return Catalog.place_name(id) == place).size()
+	if here == left.size():
+		return Text.t("Doors left: %s %d.") % [place, here]
+	return Text.t("Doors left: %s %d, elsewhere %d.") % [place, here, left.size() - here]

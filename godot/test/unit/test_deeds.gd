@@ -166,9 +166,11 @@ func test_knock_knock() -> void:
 	var deed := _deed("every_door")
 	var homes: Array = Homes.all().keys()
 	assert_eq(Deeds.count(deed, state.hero, state.pack, state.progression), [0, homes.size()])
+	assert_eq(Deeds.line(deed, state.progression), deed["line"])
 	for home: String in homes.slice(1):
 		state.mark_seen(Homes.BEEN % home)
 	assert_false(Deeds.met(deed, state.hero, state.pack, state.progression), "one door still to knock at")
+	assert_eq(Deeds.line(deed, state.progression), "Doors left: %s 1." % Catalog.place_name(homes[0]))
 	state.mark_seen(Homes.BEEN % homes[0])
 	state.questing.note_deeds()
 	assert_has(state.progression.deeds, "every_door")

@@ -18298,11 +18298,11 @@ msgstr ""
 
 #: assets/data/homes_avenue.json
 msgid "The guildhall"
-msgstr ""
+msgstr "La maison des métiers"
 
 #: assets/data/homes_avenue.json
 msgid "The playhouse"
-msgstr ""
+msgstr "Le théâtre"
 
 #: assets/data/homes_baths.json
 msgid "(His eyes are shut.) That's the courier. Your left boot has been wet since the Mirefen. Towels are on the right."
@@ -18390,15 +18390,15 @@ msgstr "Mardi, elle chante. Mercredi, il chante. Jeudi reste libre, et personne 
 
 #: assets/data/homes_blackiron.json
 msgid "Dagny's house"
-msgstr ""
+msgstr "Chez Dagny"
 
 #: assets/data/homes_blackiron.json
 msgid "The lamp man's"
-msgstr ""
+msgstr "Chez le lampiste"
 
 #: assets/data/homes_blackiron.json
 msgid "The miners' house"
-msgstr ""
+msgstr "La maison des mineurs"
 
 #: assets/data/homes_farm.json
 msgid "\"Dear Mother, I am writing to you from the gallery.\" There is hay in the envelope."
@@ -18482,15 +18482,15 @@ msgstr "Trois noms sont gravés sur le manche de la charrue, l'un sous l'autre. 
 
 #: assets/data/homes_fields.json
 msgid "Ana's house"
-msgstr ""
+msgstr "Chez Ana"
 
 #: assets/data/homes_fields.json
 msgid "Fenn's house"
-msgstr ""
+msgstr "Chez Fenn"
 
 #: assets/data/homes_fields.json
 msgid "The cat's house"
-msgstr ""
+msgstr "Chez le chat"
 
 #: assets/data/homes_frostgate.json
 msgid "A peg over every bunk, with a name on it. The last one has no name yet, only dry socks."
@@ -18526,7 +18526,7 @@ msgstr "Gunnar dort, une ficelle au gros orteil. L'autre bout part dans la neige
 
 #: assets/data/homes_frostgate.json
 msgid "Gunnar's lodge"
-msgstr ""
+msgstr "Le refuge de Gunnar"
 
 #: assets/data/homes_frostgate.json
 msgid "His good hat, lined with moss and down. In it, a letter asking the robin, very politely, to leave."
@@ -18558,7 +18558,7 @@ msgstr "Le frère de Linnea. La nuit, il passe le courrier par le col. Le jour, 
 
 #: assets/data/homes_frostgate.json
 msgid "Linnea's house"
-msgstr ""
+msgstr "Chez Linnea"
 
 #: assets/data/homes_frostgate.json
 msgid "Mittens of every size, in order. The last pair would fit a door, and somebody has darned them in red."
@@ -18590,7 +18590,7 @@ msgstr "L'ermite dort. Le rouge-gorge, non. Il vient de penser à quelque chose 
 
 #: assets/data/homes_frostgate.json
 msgid "The hut with the robin"
-msgstr ""
+msgstr "La cabane au rouge-gorge"
 
 #: assets/data/homes_frostgate.json
 msgid "The pot has been on since the first snow. He never empties it, he only adds. By now it has opinions."
@@ -18610,19 +18610,19 @@ msgstr "Deux bols d'une même marmite. L'un est son petit déjeuner à elle, l'a
 
 #: assets/data/homes_greyhold.json
 msgid "The cook's house"
-msgstr ""
+msgstr "Chez le cuistot"
 
 #: assets/data/homes_greyhold.json
 msgid "The east watch"
-msgstr ""
+msgstr "Le poste de l'est"
 
 #: assets/data/homes_greyhold.json
 msgid "The sergeant's house"
-msgstr ""
+msgstr "Chez la sergente"
 
 #: assets/data/homes_greyhold.json
 msgid "The west watch"
-msgstr ""
+msgstr "Le poste de l'ouest"
 
 #: assets/data/homes_lane.json
 msgid "A bill for sweeping, from himself to himself. Under it, a reminder. Under that, a firm one."
@@ -18646,7 +18646,7 @@ msgstr "Bram dort. Le lit s'arrête à ses genoux. Lui, non."
 
 #: assets/data/homes_lane.json
 msgid "Bram's house"
-msgstr ""
+msgstr "Chez Bram"
 
 #: assets/data/homes_lane.json
 msgid "Evenings I do the grey. Somebody has to. There's a lot of mountain."
@@ -18698,7 +18698,7 @@ msgstr "Mira dort, sous les chutes de tout ce qu'elle a vendu."
 
 #: assets/data/homes_lane.json
 msgid "Mira's house"
-msgstr ""
+msgstr "Chez Mira"
 
 #: assets/data/homes_lane.json
 msgid "Old Tomas is asleep. In his day they slept louder, he says."
@@ -18706,7 +18706,7 @@ msgstr "Le vieux Tomas dort. De son temps, on dormait plus fort, à l'entendre."
 
 #: assets/data/homes_lane.json
 msgid "Old Tomas's house"
-msgstr ""
+msgstr "Chez le vieux Tomas"
 
 #: assets/data/homes_lane.json
 msgid "One small boot, in the flour. He'd never look anywhere near the baking."
@@ -18718,7 +18718,7 @@ msgstr "Pip dort avec une botte au pied. Il préfère ne rien laisser au hasard.
 
 #: assets/data/homes_lane.json
 msgid "Pip's house"
-msgstr ""
+msgstr "Chez Pip"
 
 #: assets/data/homes_lane.json
 msgid "Pip? Out with the post. His other boot's here, so he'll be back for supper."
@@ -18878,27 +18878,27 @@ msgstr "Deux tasses. L'une est brunie par cinquante ans de thé. L'autre est rin
 
 #: assets/data/homes_pets.json
 msgid "Hortense's shop"
-msgstr ""
+msgstr "Chez Hortense"
 
 #: assets/data/homes_pets.json
 msgid "The post house"
-msgstr ""
+msgstr "La maison de poste"
 
 #: assets/data/homes_quarter.json
 msgid "The bakery"
-msgstr ""
+msgstr "La boulangerie"
 
 #: assets/data/homes_quarter.json
 msgid "The blue house"
-msgstr ""
+msgstr "La maison bleue"
 
 #: assets/data/homes_quarter.json
 msgid "The lute-maker's"
-msgstr ""
+msgstr "Chez le luthier"
 
 #: assets/data/homes_quarter.json
 msgid "The red house"
-msgstr ""
+msgstr "La maison rouge"
 
 #: assets/data/homes_saltmere.json
 msgid "\"Fish, 1 to 40,000.\" The next volume is called \"Fish, continued\"."
@@ -18930,7 +18930,7 @@ msgstr "(Elle dort. Même ça, on l'entend depuis la jetée.)"
 
 #: assets/data/homes_saltmere.json
 msgid "(At full voice.) COME IN! ...Sorry. (Quietly.) Come in. I forget there are walls."
-msgstr "(À pleins poumons.) ENTREZ ! … Pardon. (Tout bas.) Entrez. J'oublie toujours qu'il y a des murs."
+msgstr "(À pleins poumons.) ENTREZ ! …Pardon. (Tout bas.) Entrez. J'oublie toujours qu'il y a des murs."
 
 #: assets/data/homes_saltmere.json
 msgid "(He looks at your boots, then at the ledger. You've been entered.)"
@@ -19050,11 +19050,11 @@ msgstr "Vous n'avez que la peau sur les os. À table. D'habitude je tape d'abord
 
 #: assets/data/homes_wilds.json
 msgid "Old Pike's hut"
-msgstr ""
+msgstr "La cabane du vieux Pike"
 
 #: assets/data/homes_wilds.json
 msgid "The hut on the mire"
-msgstr ""
+msgstr "La cabane des marais"
 
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
@@ -37199,6 +37199,14 @@ msgstr "À droite du trône : des gens à engager, de grands travaux à comman
 #: scripts/state/crown_day.gd
 msgid "Your castle"
 msgstr "Votre château"
+
+#: scripts/state/deeds.gd
+msgid "Doors left: %s %d, elsewhere %d."
+msgstr "Portes restantes : %s %d, ailleurs %d."
+
+#: scripts/state/deeds.gd
+msgid "Doors left: %s %d."
+msgstr "Portes restantes : %s %d."
 
 #: scripts/state/depths.gd
 msgid "%s, floor %d"
