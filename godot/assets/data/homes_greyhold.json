@@ -65,34 +65,67 @@
     },
     {
       "id": "home_cook",
-      "bare": true,
       "mapId": "greyhold",
       "door": [40, 22],
       "name": "The cook's house",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "cook",
+      "yard": {
+        "land": "grass",
+        "dusk": 0.66,
+        "court": ["setts", -9, -9, 40, 31],
+        "paving": {"0": "setts"},
+        "things": [
+          ["barrel", 0.3, 5.4],
+          ["crates_stack", -0.9, 8.2],
+          ["sacks", -0.4, 11.4],
+          ["bucket", 22.9, 4.4],
+          ["woodpile", 23.4, 7.0],
+          ["barrel_open", 23.0, 9.4],
+          ["crate", 24.2, 10.4],
+          ["cart", 25.0, 4.0],
+          ["rack_spears", 3.6, 14.4],
+          ["lamp_post_off", 11.9, 14.7],
+          ["tubs", 17.0, 14.6]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_geranium", 2, 0, 4],
+        ["geranium_sink", 2, 2, 8],
+        ["geranium_floor", 3, 3, 0, -4],
+        ["hearth_cobb", 7, 2],
+        ["slate_menu", 13, 0, -1],
+        ["bowls_eighty", 15, 2, -2],
+        ["bowl_dog", 9, 3, 6, 4],
+        ["table_cook", 11, 6],
+        ["old_stool", 17, 6, 4],
+        ["old_casks", 2, 10],
+        ["old_sacks", 4, 10, 2],
+        ["mouse_stores", 14, 10],
+        ["old_barrel", 19, 10, -2]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_cook_dog",
+          "sprite": "dog",
+          "hours": [0, 24],
+          "x": 8,
+          "y": 4,
+          "face": "up",
+          "line": "It was promised soup for tomorrow. So was its great-grandmother."
+        }
+      ],
+      "sheet": "indoors_greyhold",
+      "floor": "stone",
+      "size": [22, 13],
+      "tucked": [["geranium_sink", "window_geranium"]],
+      "reads": {
+        "hearth_cobb": "Soup for eighty, still warm. Nobody ever told it to stop.",
+        "bowls_eighty": "Seventy-nine bowls, all alike. The eightieth says Hask, and holds twice as much.",
+        "slate_menu": "Tomorrow: barley soup, with a surprise. The surprise has been struck out.",
+        "geranium_sink": "The geraniums came in by the window, in the end. Nobody else had thought of it.",
+        "mouse_stores": "The barley is in three heaps: whole, broken, and for guests. The mouse does not look up.",
+        "table_cook": "The board, the knife, the apron folded for the morning. The salt is still dry. He would want that known."
+      }
     },
     {
       "id": "home_sergeant",
@@ -179,7 +212,6 @@
       "sheet": "indoors_greyhold",
       "floor": "stone",
       "size": [20, 12],
-      "tucked": [["chair_front", "table_three"]],
       "reads": {
         "desk_roll": "Today's report: Water, fetched. Recruit, present. Leeks, five, upright. Soup, postponed.",
         "leek_parade": "The tallest has been made a corporal, which puts it out of reach of the soup.",
