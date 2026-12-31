@@ -1,3 +1,3 @@
 # The flight's report field: `field | says`, as the core's
 # (scripts/harness_fields/); its function is `field_ride(report)` in feature.gd.
-ride | in the air on the hero's dragon: the moment, the way it is drawn, how high, how fast and the cell under it: flies:right:64:380:44,37
+ride | on the hero's dragon: the moment, the way it is drawn, how high, how fast and the cell under it: flies:right:64:380:44,37; `no` with the dragon by them and nobody on it
