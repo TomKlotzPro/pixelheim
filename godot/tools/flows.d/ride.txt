@@ -9,3 +9,4 @@ ride-fire | --map overworld --at 70,46 --level 21 --pet dragonet:4:ember:Braise 
 ride-lands-past-water | --map overworld --at 46,36 --level 21 --pet dragonet:4:ember:Braise ride --fly u:9,land | map=overworld save=overworld\(4\d, 3[3-9]\) | travel
 ride-village | --map overworld --at 46,37 --level 21 --pet dragonet:4:ember:Braise charted ride --fly d:18 | map=town ride=flies:down:.* save=town.* | travel town
 ride-no | --map overworld --at 44,37 --level 21 --pet dragonet:2:ember:Braise --keys e --wait 0.4 | map=overworld pet=dragonet:2:.* | travel
+ride-map-travel | --map town --at 40,24 --level 21 --routes saltmere:6 --built waystation_saltmere --pet dragonet:4:ember:Braise waypoints ride --fly d:3 worldmap --choose waystation_saltmere --keys e --wait 3.2 | map=overworld cell=\(19, 49\) open=none pet=dragonet:4:up:.* | travel
