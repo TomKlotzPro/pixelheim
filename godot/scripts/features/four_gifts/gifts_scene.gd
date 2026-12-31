@@ -55,10 +55,10 @@ func _ready() -> void:
 
 ## Its stops on the tour: who comes in, then for each of the four the usher's
 ## call, the gift (asked for with E, or in their hand already for whoever had it
-## from the Post) and what they give back; and the dance.
+## from the Post) and what they give back.
 func stops() -> Array[Dictionary]:
 	var said := FourGifts.data()
-	var stop := {"at": (_spots["view"] as Vector2) * MapView.TILE, "travel": 0.2, "low": true, "sound": "ui_page"}
+	var stop := {"at": (_spots["view"] as Vector2) * MapView.TILE, "travel": 0.0, "low": true, "sound": "ui_page"}
 	var out: Array[Dictionary] = [stop.merged(said["opens"]).merged({"set": self, "hero": middle, "stays": true, "sound": "bell_ring", "play": come_in, "seconds": 0.4}, true)]
 	for i in FourGifts.places().size():
 		var place: Dictionary = FourGifts.places()[i]
@@ -71,7 +71,6 @@ func stops() -> Array[Dictionary]:
 		if had:
 			out.append(takes)
 		out.append(stop.merged({"line": place["back"], "sound": "fund", "play": give_back.bind(i), "seconds": 0.0}, true))
-	out.append(stop.merged(said["closes"]).merged({"play": _finish_walks, "seconds": 0.2}))
 	return out
 
 
@@ -161,6 +160,7 @@ func finish() -> void:
 		# Their body told at once: else it brings whoever just moved back to the throne.
 		guest.force_update_transform()
 		guest.sync_to_physics = true
+	world.messages.flash(FourGifts.data()["closes"])
 
 
 ## Everybody in their place and what the first `given` of the four brought set

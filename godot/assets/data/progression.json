@@ -1727,7 +1727,7 @@
     }
   },
   "gifts": {
-    "about": "What the kings took from the four other places, home in one evening with everybody in one room (FourGifts). `places`, in the order they are called: each by its thing (`item`: what its guardian in the Vault had, and the Post's old piece of the same id: a save in the middle of those errands finishes either way), its map, who takes it (`who`), what is shouted as they come up (`call`), the button that gives it (`give`), what they say with it in their hands (`takes`: the funny one, then the true one) and what they give the hall (`back`; the piece itself is interiors.json's `gifts:1`, in the same order). `row`: the journal's. `asks`: who sets the evening with the hero, and what they say. `opens`, `closes`: the evening's first words and its last. `over`: at eleven. `guests`: everybody there, in the order they come in, and what each says for the rest of the evening.",
+    "about": "What the kings took from the four other places, home in one evening with everybody in one room (FourGifts). `places`, in the order they are called: each by its thing (`item`: what its guardian in the Vault had, and the Post's old piece of the same id: a save in the middle of those errands finishes either way), its map, who takes it (`who`), what is shouted as they come up (`call`), the button that gives it (`give`), what they say with it in their hands (`takes`: the funny one, then the true one) and what they give the hall (`back`; the piece itself is interiors.json's `gifts:1`, in the same order). `row`: the journal's. `asks`: who sets the evening with the hero, and what they say. `opens`: the evening's first words; `closes`: said once the four have given and the hero is free again. `over`: at eleven. `guests`: everybody there, in the order they come in, and what each says for the rest of the evening.",
     "row": {
       "title": "Four invitations",
       "ready": "Set the evening with the mayor",
@@ -1798,7 +1798,7 @@
       }
     ],
     "opens": {"line": "The whole Reach is at the door, and it's hungry.", "detail": "Marta: \"I shut the shop for this. Somebody will want rope.\""},
-    "closes": {"line": "The evening goes on till eleven. Nobody is in a hurry."},
+    "closes": "The evening goes on till eleven. Nobody is in a hurry.",
     "over": "Eleven. They go home in twos and threes, and nobody has the right hat.",
     "guests": [
       {"who": "saltmere_marta", "says": "I shut the shop for this. (She has had three helpings.) Somebody will be wanting rope."},
