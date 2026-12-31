@@ -465,7 +465,6 @@
     {"id": "shafts_3", "mapId": "shafts", "x": 20, "y": 14, "species": "golem"},
     {"id": "shafts_4", "mapId": "shafts", "x": 37, "y": 24, "species": "goblin_spear"},
     {"id": "shafts_blackseam_1", "mapId": "shafts_blackseam", "x": 14, "y": 16, "species": "goblin_spear", "size": 2},
-    {"id": "shafts_blackseam_2", "mapId": "shafts_blackseam", "x": 19, "y": 20, "species": "golem", "size": 2},
     {"id": "greyhold_1", "mapId": "greyhold", "x": 27, "y": 10, "species": "turncoat"},
     {"id": "greyhold_2", "mapId": "greyhold", "x": 45, "y": 12, "species": "turncoat_bowman", "hours": "day"},
     {"id": "greyhold_3", "mapId": "greyhold", "x": 30, "y": 22, "species": "cutthroat"},
@@ -6177,37 +6176,19 @@
       "scale": 2,
       "tint": [0.72, 0.72, 0.82],
       "bites": false,
-      "also": [
-        {
-          "move": "stamp",
-          "every": 2.4,
-          "tell": 0.75,
-          "spent": 0.9,
-          "range": [0, 1.7999999999999998],
-          "radius": 1.9,
-          "power": 0.75,
-          "swings": true,
-          "sound": "golem_attack"
-        }
-      ],
-      "move": {"move": "boulder", "every": 5.0, "spent": 1.0, "tell": 0.9, "range": [1.5, 7.0], "radius": 1.6, "power": 1.14},
-      "entrance": {"sound": "golem_attack", "does": ["unfold", "roar", "shake"]},
-      "act": {
-        "roar": "The Seam Warden strikes the pillars - the roof is coming down!",
-        "cart": {"crush": 0.1, "open": 2.8},
-        "move": {
-          "move": "rain",
-          "every": 6.5,
-          "spent": 1.0,
-          "tell": 1.1,
-          "range": [0, 7.0],
-          "count": 3,
-          "radius": 1.5,
-          "spread": 2.5,
-          "power": 0.83,
-          "sound": "rumble"
-        }
+      "runs": {
+        "about": "No blow counts on it. It paws the ground `tell` seconds, its whole way marked, and runs at `speed` (cells of 16 px a second; one a wall down) till rock stops it: whoever it meets loses `crush` of their health, once a run. Whole rock stuns it `stun` seconds, a cracked wall it goes through, and lies there `lies`; `breath` before it paws again. Each time the `roof` lets go of `stones` (one number a wall down), each a circle told first that costs `crush`. Behind wall number `at` the `company` was digging, and comes out to see.",
+        "tell": 0.9,
+        "breath": 0.7,
+        "speed": [235, 275, 320],
+        "crush": 0.34,
+        "stun": 1.5,
+        "lies": 2.6,
+        "stones": [2, 4, 6],
+        "roof": {"tell": 1.1, "radius": 1.0, "spread": 4.5, "crush": 0.12},
+        "company": {"at": 2, "monsterId": "goblin_digger", "count": 3}
       },
+      "entrance": {"sound": "golem_attack", "does": ["unfold", "roar", "shake"]},
       "where": "the Black Seam, three floors down the Blackiron Shafts",
       "notice": "",
       "seen": "The Seam Warden heaves itself up off a black ingot stamped with five marks. It has been keeping it warm since spring."

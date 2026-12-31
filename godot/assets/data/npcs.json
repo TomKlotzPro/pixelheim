@@ -258,6 +258,7 @@
         "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat.",
         "hunt": "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up.",
         "with": "We felled {beast}, you and me. I've told the wall twice. It wants to hear it from you.",
+        "with:seam_warden": "It went through three walls, you and me watching. I've told mine it's nothing personal.",
         "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
         "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle.",
@@ -1370,7 +1371,7 @@
         {"when": {"kind": "owed", "placeId": "blackiron"}, "lines": ["The lads have voted on who goes first in the bath. It took all morning. No hurry, now."]},
         {
           "when": {"kind": "hunted", "named": "seam_warden"},
-          "lines": ["Something worse below, I said. Turns out you were worse. The lads have named a cart after you."]
+          "lines": ["Something worse below, I said. It only wanted the door. It sleeps on the hill now, and nobody's asked for the picks back."]
         },
         {
           "when": {"kind": "delivered", "questId": "letter_pell"},
@@ -1392,7 +1393,7 @@
       ],
       "deedLines": {
         "choice:brann_goblin:hire": "Snikt borrowed my good pick and brought it back sharper. I don't know how I feel about that.",
-        "hunt:seam_warden": "The Seam Warden's down and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
+        "hunt:seam_warden": "The Seam Warden's gone up the hill and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
       },
       "linesWhen": [
         {"when": {"kind": "kept", "placeId": "blackiron"}, "lines": ["Brann had his bath. Nobody knew who he was. We had to be introduced."]},
@@ -2115,7 +2116,8 @@
       ],
       "townLines": [
         "Hilda lets me work her bellows. The canary supervises. Loudly.",
-        "The cat sits on the anvil to watch the canary. The canary sits on Hilda's head to watch the cat. Hilda has opinions."
+        "The cat sits on the anvil to watch the canary. The canary sits on Hilda's head to watch the cat. Hilda has opinions.",
+        "That big lad from the seam sleeps on the hill now. My canary flies all the way up there to sit on it. She's never once sat on me."
       ],
       "perk": "Pell works Hilda's bellows: she tempers your gear for a tenth less again",
       "perkValues": {"forge": 0.1},
@@ -2273,6 +2275,12 @@
       "So {beast} has gone off watch at last. My mother cried. She doesn't even like soldiers.",
       "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else.",
       "You got a dead man to lie down and rest. Could you have a word with my goat?"
+    ],
+    "hunt:seam_warden": [
+      "They say {beast} only wanted out. Fifty years, and nobody thought to hold the door.",
+      "So {beast} is asleep on a hill! In the sun! My mother says that's all she ever asked for.",
+      "You let a thing that size go through three walls? And Garrick THANKED you? I broke one window.",
+      "It had five picks in its back and it never minded. I had a splinter on Tuesday. I minded."
     ],
     "hunt:rimefang": [
       "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven.",

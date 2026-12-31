@@ -229,10 +229,6 @@ func test_the_wardens_hall_is_open_wherever_its_cart_stands() -> void:
 	GameState.progression.hunted.assign(hunted)
 
 
-## The roof is told as long as any change of the ground is, and a cart costs
-## the Warden a breath, not the fight.
-func test_what_the_wardens_cart_costs_him() -> void:
-	var costs: Dictionary = Hunts.named("seam_warden")["act"]["cart"]
-	assert_between(float(costs["crush"]), 0.05, 0.12, "three or four in a fight, not one")
-	assert_gte(float(costs["open"]), 2.0, "time to come over and strike")
+## The roof is told as long as any change of the ground is.
+func test_the_wardens_roof_is_told() -> void:
 	assert_gte(MineCarts.TOLD_S, 1.2, "the roof, and the cart rolling back, told on the ground first")

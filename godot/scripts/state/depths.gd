@@ -501,6 +501,9 @@ static func open_shortcut(map: MapData, hunted: Array) -> bool:
 ## stair two cells wide (a boulder below it hid its foot).
 static func way_out_cell(map: MapData, fell: Vector2i, avoid := NOWHERE) -> Vector2i:
 	var door := shortcut_on(map.id)
+	# The Seam Warden didn't fall: it left, and the hole it left by is the way.
+	if floor_of(map.id).has("walls"):
+		return NOWHERE
 	if door.is_empty() or fell == NOWHERE or Vector2(fell).distance_to(Vector2(door["cell"])) <= WAY_OUT_NEAR:
 		return NOWHERE
 	var best := NOWHERE

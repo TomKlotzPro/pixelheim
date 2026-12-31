@@ -11,6 +11,8 @@ extends Control
 ## there: empty is the end of the fight, always. With a quarter still on it,
 ## the Hollow Captain's and Fafnyr's ends read as a fault.
 ## It fades once the foe falls or gives up.
+## The Seam Warden has no health to show, no blow counting on it: a beam in the
+## tube's place on three pit props, one breaking with each wall it goes through.
 
 ## The medallion's room and the tube's corner in the plate, the tube's end
 ## under the medallion's rim.
@@ -24,6 +26,11 @@ const GHOST_DRAIN := 0.6
 ## And what is left on the bar of one that gives up before it is empty (Fafnyr
 ## as the day breaks): run out and gone before its words.
 const SPENT_DRAIN := 3.0
+## The Seam Warden's beam in the plate, and its props under it, one from the
+## next.
+const BEAM := Vector2(118, 38)
+const PROP := Vector2(26, 16)
+const PROP_APART := 91.0
 
 var target: Node = null
 var plate: Control
@@ -32,6 +39,10 @@ var tube: HudArt.Tube
 var ghost: TextureRect
 var notches: Array[ColorRect] = []
 var _face: TextureRect
+var beam: Control
+var props: Array[TextureRect] = []
+## The props still standing, -1 for a foe with health to show.
+var standing := -1
 ## The health shown, its ghost, and how long the ghost still holds.
 var share := 1.0
 var ghost_share := 1.0
@@ -63,6 +74,16 @@ func _ready() -> void:
 		notch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tube.add_child(notch)
 		notches.append(notch)
+	beam = Control.new()
+	beam.position = BEAM
+	beam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	beam.visible = false
+	plate.add_child(beam)
+	for i in 3:
+		props.append(HudArt.piece("prop", PROP + Vector2(PROP_APART * i, 0)))
+		props[i].pivot_offset = props[i].size / 2.0
+		beam.add_child(props[i])
+	beam.add_child(HudArt.piece("prop_beam"))
 	plate.add_child(HudArt.piece("window_hurt"))
 	_face = HudArt.piece("foe/wolf")
 	plate.add_child(_face)
@@ -98,7 +119,7 @@ func showing() -> bool:
 ## What the bar reads (the report's `bossbar`): its foe's share of health,
 ## `fading` once that foe is out of the fight.
 func reading() -> String:
-	var shown := "%d%%" % percent(maxf(share, ghost_share))
+	var shown := "%d%%" % percent(maxf(share, ghost_share)) if standing < 0 else "props " + str(standing)
 	return shown if _live() else "fading " + shown
 
 
@@ -113,9 +134,28 @@ func follow(enemy: Node) -> void:
 	for i in notches.size():
 		notches[i].visible = phased if i < BossBrain.PHASES.size() else acts
 		notches[i].position.x = tube.room.position.x + _width(_shown(notches[i].get_meta("at")))
+	standing = -1
+	_show_props()
 	share = _health()
 	ghost_share = share
 	hold = 0.0
+
+
+## The Seam Warden's props as its walls stand, the tube for any other foe.
+func _show_props() -> void:
+	var brain := target.get("brain") as WardenBrain if is_instance_valid(target) else null
+	var left := brain.props() if brain != null else -1
+	if left == standing and beam.visible == (left >= 0):
+		return
+	beam.visible = left >= 0
+	tube.visible = left < 0
+	for i in props.size():
+		props[i].texture = HudArt.texture("prop" if i >= props.size() - left else "prop_broken")
+	if standing > left and left >= 0 and not GameState.settings.reduce_motion:
+		var gives := create_tween()
+		gives.tween_property(beam, "position", BEAM + Vector2(0, 6), 0.05)
+		gives.tween_property(beam, "position", BEAM, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	standing = left
 
 
 ## Off the screen at once, whatever it followed (PIX-288): the hero has
@@ -157,6 +197,8 @@ func _process(delta: float) -> void:
 	var foe: Enemy = target as Enemy if is_instance_valid(target) else null
 	if foe != null and foe.drawing != null and foe.drawing.name_plate != null:
 		foe.drawing.name_plate.visible = not _live() and not foe.dying
+	if foe != null:
+		_show_props()
 	var now := _health()
 	if now < share:
 		hold = GHOST_HOLD

@@ -502,6 +502,54 @@ def title() -> None:
     save(img, "title_tail")
 
 
+def props() -> None:
+    """What the Seam Warden's plate has in place of a tube (BossBar): a beam,
+    and the pit prop under it, sound and broken."""
+    wood = ramp("e9bd80 c98f5c a26a4a 7b4a42 55303e")
+
+    def timber(img: Image.Image, x: int, y: int, w: int, h: int, upright: bool) -> None:
+        across = w if upright else h
+        for i in range(w):
+            for j in range(h):
+                at = (i if upright else j) / max(1, across - 1)
+                grain = (i * 7 + j * 3 if upright else i * 3 + j * 7) % 23 == 0
+                img.putpixel((x + i, y + j), wood[min(4, int(at * 3.4) + grain)])
+
+    def inked(img: Image.Image) -> Image.Image:
+        mask = img.getchannel("A").point(lambda v: 255 if v else 0)
+        out = sheet(*img.size)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            shade = none(*img.size)
+            shade.paste(mask, (dx, dy))
+            put(out, shade, INK)
+        out.alpha_composite(img)
+        return out
+
+    beam = sheet(134, 9)
+    timber(beam, 1, 1, 132, 7, False)
+    for x in (22, 66, 110):
+        for y in (3, 5):
+            beam.putpixel((x, y), wood[4])
+    save(inked(beam), "prop_beam")
+    whole = sheet(17, 24)
+    timber(whole, 1, 1, 15, 4, False)
+    timber(whole, 4, 5, 9, 15, True)
+    timber(whole, 2, 20, 13, 3, False)
+    for x in range(4, 13):
+        whole.putpixel((x, 5), wood[4])
+        whole.putpixel((x, 12), hx("625f78") if x < 9 else hx("46435c"))
+    save(inked(whole), "prop")
+    broken = sheet(17, 24)
+    timber(broken, 1, 1, 15, 4, False)
+    timber(broken, 2, 20, 13, 3, False)
+    for i, (down, up) in enumerate(((4, 5), (2, 3), (5, 6), (3, 7), (1, 4), (3, 5), (2, 2), (4, 1), (1, 3))):
+        for j in range(down):
+            broken.putpixel((4 + i, 5 + j), wood[min(4, 1 + i // 3)])
+        for j in range(up):
+            broken.putpixel((4 + i, 19 - j), wood[min(4, i // 3)])
+    save(inked(broken), "prop_broken")
+
+
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     medallion()
@@ -519,6 +567,7 @@ def main() -> None:
     book()
     sky()
     title()
+    props()
     with open(os.path.join(OUT, "hud.json"), "w", encoding="utf-8") as f:
         json.dump(DOC, f, separators=(",", ":"))
         f.write("\n")

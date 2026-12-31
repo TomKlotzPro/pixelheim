@@ -84,7 +84,9 @@
       "answer": [
         "\"Sorry about the cage.\" Ha! She sat on my canary's cage, fifty years ago. Flat as a griddle. The bird never forgave her.",
         "Tell her this back. Morvax came down this road. Forty years ago, again ten years ago, and last spring. Thin as a rake, asking for iron. I sold him all we had.",
-        "Last spring we had none. Something moved into the deep seam, right on top of the ingot the five of them stamped and forgot. He's alive, courier. Or he was in spring."
+        "Last spring we had none. Something moved into the deep seam, right on top of the ingot the five of them stamped and forgot. He's alive, courier. Or he was in spring.",
+        "That thing down there, now. Blades ring on it. We left five picks in its back.",
+        "But it can't turn, and it can't stop. Mind that, when it looks at you."
       ],
       "addressed": "Letter to Old Pell, Blackiron",
       "letter": [
@@ -609,7 +611,7 @@
       "accepted": "Four of the diggers, and the crew can get out. The shaft mouth's at the north end of the valley.",
       "completed": "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it.",
       "hunted": {
-        "seam_warden": "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
+        "seam_warden": "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, three walls went, and it was gone. That'd be you."
       }
     },
     {
@@ -617,7 +619,7 @@
       "giver": "mines_garrick",
       "name": "The Black Seam",
       "brief": "Something guards the seam the Ember Seal's iron came from.",
-      "objective": {"kind": "hunt", "named": "seam_warden", "count": 1, "label": "Seam Warden laid low"},
+      "objective": {"kind": "hunt", "named": "seam_warden", "count": 1, "label": "Seam Warden out of the mine"},
       "reward": {"gold": 150, "xp": 35},
       "accepted": "Three floors down, past the cart hall and the west gallery: the Black Seam. Whatever's down there moved in last spring, and it isn't paying rent.",
       "completed": "Black iron, stamped with five marks - the same seam the Ember Seal was poured from. That ingot's theirs as much as ours. Keep it."
@@ -1204,7 +1206,7 @@
             "id": "ingot",
             "when": {"kind": "hunted", "named": "seam_warden"},
             "text": "Fetch the last ingot from the Black Seam",
-            "hint": "The Blackiron shafts run three floors down under the valley. At the bottom, in the Black Seam, something sits on the ingot the five stamped and forgot.",
+            "hint": "Three floors down the Blackiron shafts, in the Black Seam, something sits on the ingot the five stamped and forgot. Blades ring on it. But it can't turn, and it can't stop.",
             "elderHint": "The last ingot. We stamped our five marks on it and left it in the seam for luck. Luck's run out, by the sound of it."
           },
           {

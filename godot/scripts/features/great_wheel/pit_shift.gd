@@ -1,7 +1,7 @@
 class_name PitShift
 extends MapLayer
 ## areas: travel field night +blackiron*
-## Blackiron at work once the Seam Warden is down: when its great wheel turns
+## Blackiron at work once the Seam Warden is out: when its great wheel turns
 ## (GreatWheel), when the shift walks home and back (PitCrew), and the ore that
 ## comes up (PitCart). Nothing is saved: the warden's name among those hunted, and
 ## the clock, say it all.

@@ -10,6 +10,12 @@
 # hall, at the Warden's feet, a rail half buried (t), its cart (C) under the
 # rocks at its west end till the Warden brings the roof down
 # (features/mine_carts).
+# All of it as the Warden leaves it (features/warden_runs): the three walls it
+# went through are open, west onto the miners' rest room, south onto a gallery
+# of crystals, east onto the hillside. Until each has given way, its cells and
+# the place behind are rock (`walls` in depths.json, WardenRun.shut). What
+# stands in those places is WardenHall's, and the way off over the grass, to the
+# hill above the pithead, WardenOutside's.
 id shafts_blackseam
 style cave
 spawn 4 18
@@ -26,27 +32,37 @@ key h wreck -
 key t track shafts
 key C cart shafts
 map
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXLXXXXXXXXXXXXXXXXLXXXXLXXDXXLXXXXX
-XXX......XXXXXXXXXXXXXX.hhhh..w.....XXXX
-XXX.......XXXXXXXXXXX.r.hhhh.........XXX
-XXX.......XXXXXXXXXX....hhhh.....r...XXX
-XXXb......XXXXXXXXX.....hhhh..........XX
-XXX......kXXXXXXXXX.r.................XX
-XXXX......XXXXXXXX.....................X
-XXXXX..XXXXXXXXXX.............r........X
-XXXX...XXXXXXXXXX....Cttttttttt........X
-XXXX..XXXXXXXXXXX..r..................XX
-XXXX...XXLXXXXXXX...................r.XX
-XXXXX.......XLXXXX.......r...........XXX
-XXXX...........XLX...................XXX
-XXX..............................r...XXX
-XXXc...............................XXXXX
-XXX.......b.XXXXX...................XXXX
-XXX........XXXXXX...........b.....XXXXXX
-XXXXk..XXXXXXXXXXX.........XXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXk........XXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXLXXXXXLXXLXXXXXXXLXXXXLXXDXXLXXXXXXXXXXXXXXXXXXXXXXXXX
+XXX.....XX.......XXXXXX.hhhh..w.....XXXXXXXXXXXXXXXXXXXXXXXX
+XXX.....XX.......XXXX.r.hhhh.........XXXXXXXXXX.............
+XXX.....XX..............hhhh.....r...XXXXXXXX...............
+XXXb....XX..............hhhh..........XXXXXX................
+XXX....kXX............................XXXXX.................
+XXXX....XX..................................................
+XXXXX..XXXX.....X.............r.............................
+XXXX...XXXXXXXXXX....Cttttttttt.............................
+XXXX..XXXXXXXXXXX..r........................................
+XXXX...XXLXXXXXXX...................r.XXXXX.................
+XXXXX.......XLXXXX.......r...........XXXXXXX................
+XXXX...........XLX...................XXXXXXXXX..............
+XXX..............................r...XXXXXXXXXXXX...........
+XXXc...............................XXXXXXXXXXXXXXXXXXXXXXXXX
+XXX.......b.XXXXX...................XXXXXXXXXXXXXXXXXXXXXXXX
+XXX........XXXXXX...........b.....XXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXk..XXXXXXXXXXX.........XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXk........XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXX....XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXX....XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXX...........XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXX.................XXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXX....................XXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXX......................XXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXX......................XXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXX...................XXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXX............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

@@ -109,7 +109,10 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 		elif plan["stands"].get(cell, "") != "":
 			var covers_next: bool = plan["stands"].get(cell + Vector2i.RIGHT) == ""
 			view.prop_nodes[cell] = stand(view, plan["stands"][cell], foot_of(cell) + Vector2(TILE / 2.0 if covers_next else 0.0, 0))
-	_light_lamps(view, root)
+	light_lamps(view, root, view.wall_torches)
+	# A hall whose walls give way is painted again as they do (WardenHall).
+	if not WardenRun.standing(data.id).is_empty():
+		root.set_meta(&"painted", painted)
 	# What is set before the rock is before its lamps too: the King asleep by
 	# one had its flame on his crown.
 	root.move_child(view.dungeon_objects, -1)
@@ -239,10 +242,10 @@ static func set_piece(view: MapView, cell: Vector2i) -> void:
 	view.prop_nodes[cell] = stood
 
 
-## The lamps on the walls' faces (PIX-291): their fires flickering, each one's
+## The `lamps` on the walls' faces (PIX-291): their fires flickering, each one's
 ## light on the floor before it (PIX-221), its glow on the wall round it, and
 ## dust in that light (PIX-310), but for Reduce motion.
-static func _light_lamps(view: MapView, root: Node2D) -> void:
+static func light_lamps(view: MapView, root: Node2D, lamps: Array[Vector2i]) -> void:
 	var look := String(view.dressing["look"])
 	var art := DungeonArt.family(look)
 	var flame: Array = WorldArt.about(art, "lamp")["flame"]
@@ -250,11 +253,11 @@ static func _light_lamps(view: MapView, root: Node2D) -> void:
 	var burns := Depths.lamps(view.data.id)
 	var tone := lamp_tone(view.data.id)
 	var flames := PackedVector2Array()
-	for cell in view.wall_torches:
+	for cell in lamps:
 		# Its picture lies a pixel out of its cell, from the one above it down.
 		flames.append(Vector2(cell * TILE) + Vector2(float(flame[0]) - 1.0, float(flame[1]) - TILE - 1.0))
 		root.add_child(Lights.make(Vector2(flames[-1].x, cell.y * TILE + TORCH_BEFORE), TORCH_REACH, burns, float(TORCH_ENERGY.get(look, Lights.TORCH_ENERGY)), true))
-	var fires := _fires(art, view.wall_torches, still)
+	var fires := _fires(art, lamps, still)
 	fires.modulate = tone
 	root.add_child(fires)
 	# Added onto the dark, never darkened by it, under the dungeon's own dark

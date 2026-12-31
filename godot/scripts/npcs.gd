@@ -167,6 +167,7 @@ static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	# Who was beside the hero for it was there (Bram: "I'd have come along").
 	if deed.get("with", "") == npc["id"]:
 		tried.push_front("with")
+		tried.push_front("with:%s" % deed.get("of", ""))
 	for told in tried:
 		if line == "":
 			line = own.get(told, _gossip(npc, told))
