@@ -49,6 +49,7 @@
           "face": "down",
           "seat": [212, 97],
           "pose": "sit",
+          "counter": [[12, 6], [13, 6]],
           "line": "I'm trusted with the twos. If the year goes well, I may be shown a three."
         },
         {
@@ -64,7 +65,7 @@
           "id": "home_counting_dog",
           "sprite": "dog",
           "hours": [18.5, 7],
-          "x": 9,
+          "x": 10,
           "y": 4,
           "face": "down",
           "line": "The night watchman. He's in the accounts under Staff, and his bone is under Expenses."
@@ -91,7 +92,7 @@
         "coin_box": "A velvet box, made to measure for one coin. It's empty, and somebody dusts it every morning.",
         "table_counting": "Eleven piles of five, and one of four. She leaves it the same room as the others.",
         "drawers": "One drawer in the hundred is yours. The slip in it says: \"Courier. In: one. Out: not yet.\"",
-        "stove_coal": "One coal at a time, signed for. One night last winter she lent herself a second. It has been paid back."
+        "vault": "The strongroom made one loan last winter: a piece of coal, from Prudence to Prudence. It has been paid back."
       }
     },
     {
@@ -199,7 +200,8 @@
         "clogs": "Six pairs of clogs. Hers are at one end and his at the other, as far apart as the rack allows.",
         "slate_days": "Tuesday, she sings. Wednesday, he sings. Thursday is kept free, and nobody has asked him why.",
         "boiler": "It hums in the mornings, four notes, always the same. So do you, lately. It sounds like half of something.",
-        "robes": "One hook is kept free. The card on it says: crowns. He likes to be ready for anybody."
+        "pool": "It holds twelve. On Tuesdays it holds one, and on Wednesdays one other.",
+        "pool_far": "It holds twelve. On Tuesdays it holds one, and on Wednesdays one other."
       }
     }
   ]

@@ -451,22 +451,23 @@ def lemon_tree():
     return stand(c, 1, 1)
 
 
-CLOG = ['.443......', '43k433....', '4333344332', '3333333321', '22222222..', '.11...11..']
+CLOG = ['.332.', '3kkk1', '3kkk1', '34k21', '44332', '43322', '33321', '.321.', '..1..']
 
 
 def clogs():
     """Six pairs, on their rack by the door: hers at one end, his at the other."""
-    c, yy, xx, cx, y1 = piece(3, 1, 8)
-    for x in (3, 45):
-        leg(c, x, 6, y1, 2, 'oak', 2)
-    for y in (11, 21):
+    c, yy, xx, cx, y1 = piece(3, 1, 11)
+    c.rect(4, 13, 45, y1 - 3, C('oak', 0))
+    for x in (2, 46):
+        leg(c, x, 9, y1, 2, 'oak', 2)
+    for y in (12, 24):
         c.rect(2, y, 47, y + 2, C('oak', 3)); c.rect(2, y, 47, y, C('oak', 5)); c.rect(2, y + 2, 47, y + 2, C('oak', 1)); worn(c, 2, 47, y, 40 + y, 7)
     for i in range(6):
-        x, y = 4 + i % 3 * 15, (11, 21)[i // 3]
+        x, y = 5 + i % 3 * 14, (11, 23)[i // 3]
         ramp = ('madder', 'hide', 'tan', 'hide', 'boot', 'woad')[i]
         tone_ = {q: C(ramp, int(q) - (ramp not in ('hide',))) for q in '1234'}
-        for dx, dy in ((3, -2), (0, 0)):
-            lay(c, lambda n: n.map(x + dx, y - 5 + dy, CLOG, {**tone_, 'k': C('cocoa', 0)}), line=(ramp, 0))
+        for dx in (0, 6):
+            lay(c, lambda n: n.map(x + dx, y - 8, CLOG, {**tone_, 'k': C('ink', 0)}), line=(ramp, 0))
     return stand(c, 3, 1)
 
 
@@ -476,7 +477,7 @@ def counter_linen():
     slats(c, 3, 17, 30, y1 - 1, 77, 'oak', 3, (5, 7)); c.rect(3, 17, 30, 18, C('oak', 1)); c.rect(3, y1 - 1, 30, y1, C('oak', 1)); c.rect(3, y1, 30, y1, C('oak', 0))
     c.rect(2, 10, 31, 14, C(P, 4)); c.rect(2, 10, 31, 10, C(P, 5)); c.rect(2, 14, 31, 14, C(P, 5)); c.rect(2, 15, 31, 16, C(P, 2)); c.rect(12, 12, 19, 12, C(P, 3))
     linen(c, 4, 12, 9, 'wbww'); linen(c, 14, 13, 8, 'tw')
-    c.map(24, 8, ['...g...', '..ggG..', '.gYgGG.', '.ggGGG.', 'GGGGGGo'], {'g': C('gilt', 3), 'Y': C('gilt', 4), 'G': C('gilt', 2), 'o': C('gilt', 0)})
+    c.map(23, 7, ['...o...', '..ggG..', '.gYggG.', 'ggYggGG', 'gggggGG', 'ooooooo'], {'g': C('gilt', 3), 'Y': C('gilt', 4), 'G': C('gilt', 2), 'o': C('gilt', 0)})
     return stand(c, 2, 1)
 
 
