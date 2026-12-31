@@ -1,0 +1,15 @@
+{
+  "about": "The year as people live it (Almanac). `seasons`: each one's name, who has a word for its first morning (`turn`), and its feast, held on its fourth evening. `grows`: the season each thing one gathers is twice as common in (`plenty`) and the one it is rare in (`lean`: half, never none); summer is every thing's plain season.",
+  "seasons": {"spring": {"name": "Spring"}, "summer": {"name": "Summer"}, "autumn": {"name": "Autumn"}, "winter": {"name": "Winter"}},
+  "grows": {
+    "forest_herb": {"plenty": "spring", "lean": "winter"},
+    "marsh_reed": {"plenty": "autumn", "lean": "winter"},
+    "deep_root": {"plenty": "autumn", "lean": "spring"},
+    "ember_shard": {"plenty": "winter", "lean": "spring"},
+    "grave_moss": {"plenty": "spring", "lean": "winter"},
+    "sea_glass": {"plenty": "autumn", "lean": "spring"},
+    "frost_lily": {"plenty": "winter", "lean": "spring"},
+    "blackiron_ore": {"plenty": "winter", "lean": "autumn"},
+    "old_steel": {"plenty": "spring", "lean": "winter"}
+  }
+}

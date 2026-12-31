@@ -282,5 +282,7 @@ func _longest_word(shop: Dictionary) -> String:
 		said.append_array(npc.get("once", []).map(func(once: Dictionary) -> String: return once["line"]))
 		for lines: String in ["deedLines", "skyLines", "knows"]:
 			said.append_array(npc.get(lines, {}).values())
+		for season: Array in npc.get("seasonLines", {}).values():
+			said.append_array(season)
 	said.sort_custom(func(a: String, b: String) -> bool: return Text.t(a).length() > Text.t(b).length())
 	return said[0]

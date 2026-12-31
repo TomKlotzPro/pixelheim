@@ -355,7 +355,7 @@ func _todays(npc: Dictionary) -> Dictionary:
 ## the hero's pack was, what they say once (Npcs.once_line), the name the
 ## crown has been given (Epithet), a word on the
 ## hero's latest deed, the rain
-## or the night. {"line", "heard"}: `heard` marks it said, called only once
+## or the night, the season (Almanac). {"line", "heard"}: `heard` marks it said, called only once
 ## it is; {} for none, nor on the two nights whose lines are the story's.
 func _word_of(npc: Dictionary) -> Dictionary:
 	if GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
@@ -379,6 +379,9 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var sky := Npcs.sky_line(npc, raining, DayNight.is_night(GameState.world.steps), day)
 	if sky != "" and int(GameState.sky_told.get(id, -1)) != day:
 		return {"line": sky, "heard": func() -> void: GameState.sky_told[id] = day}
+	var season := Almanac.word(npc, day, GameState.town_tier())
+	if not season.is_empty() and season["key"] not in GameState.sky_told:
+		return {"line": season["line"], "heard": func() -> void: GameState.sky_told[season["key"]] = day}
 	return {}
 
 

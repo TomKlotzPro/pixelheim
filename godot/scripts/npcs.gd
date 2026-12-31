@@ -310,6 +310,7 @@ static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Var
 		"deedLines": recruit.get("deedLines", {}),
 		"knows": recruit.get("knows", {}),
 		"skyLines": recruit.get("skyLines", {}) if settled else {},
+		"seasonLines": recruit.get("seasonLines", {}) if settled else {},
 		"once": recruit.get("once", []) if settled else [],
 		"evening": recruit.get("evening", {}) if settled else {},
 	}
