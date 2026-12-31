@@ -1,4 +1,4 @@
 # The Seam Warden: `field | says`, as the core's (scripts/harness_fields/),
 # which it joins after its head, by name; its function is
 # `field_warden(report)` in feature.gd.
-warden | in the Seam Warden's hall: what it does (waits, turns, paws, runs, stunned, back, leaves), its walls down, runs, blows that rang on it, times the hero and the others were run over, its health; `gone` once it has left
+warden | in the Seam Warden's hall: what it does (waits, turns, paws, runs, stunned, back, leaves), its walls down, runs, blows that rang on it, times the hero and the others were run over, its health; `gone` once it has left; above Blackiron afterwards, `asleep on the hill` or `off the hill`

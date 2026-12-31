@@ -7,13 +7,14 @@ extends Feature
 
 
 func layers() -> Dictionary[String, MapLayer]:
-	return {"warden_hall": WardenHallLayer.new()}
+	return {"warden_hall": WardenHallLayer.new(), "warden_outside": WardenOutside.new()}
 
 
 func every_second(world: World) -> void:
 	var hall := WardenHall.of(world.view)
 	if hall != null:
 		hall.keep_hour()
+	WardenOutside.keep_hours(world)
 
 
 static func warden(world: World) -> WardenBrain:
@@ -27,7 +28,10 @@ func field_warden(report: HarnessReport) -> String:
 	var brain := warden(report.world)
 	if brain != null:
 		return brain.describe()
-	return "gone" if not WardenRun.walls(report.world.map.id).is_empty() else ""
+	if WardenOutside.of(report.world.view) != null:
+		return "asleep on the hill" if WardenOutside.of(report.world.view).visible else "off the hill"
+	var hall := WardenHall.of(report.world.view)
+	return ("gone " + hall.told).strip_edges() if hall != null else ""
 
 
 ## `--warden 2`: woken, and led through that many walls as one who understood

@@ -84,6 +84,7 @@ func _pay() -> void:
 	world.foes.stood += 1
 	world.foes.on_enemy_died(enemy)
 	WardenHall.lead_out(world)
+	WardenHall.of(world.view).told = brain.describe()
 	world.hud.cards.title_card(Text.t("Out at last"), Text.t("The Seam Warden has gone up the hill."))
 	world.messages.make_way()
 	Sound.play("stood_down")

@@ -135,6 +135,60 @@ def crumbs(seed, n):
     return framed(c)
 
 
+def hole():
+    """The way it left by, seen from Blackiron: the rock broken outward, black behind, grass at its lip."""
+    c, yy, xx = canvas(78, 54)
+    g = rng(5)
+    rim = np.hypot((xx - 39) / 31, (yy - 46) / 38)
+    wave = .07 * np.sin(np.arctan2(46 - yy, xx - 39) * 7 + 1) + .05 * np.sin(np.arctan2(46 - yy, xx - 39) * 13)
+    down = yy < 47
+    c.fill((rim + wave < 1.02) & down, 'pit', np.where(xx + yy < 62, 3, np.where(xx > 52, 1, 2)))
+    c.fill((rim + wave < .93) & (rim + wave > .84) & down, 'pit', np.where(xx < 39, 1, 3))
+    inside = (rim + wave < .84) & down
+    c.fill(inside, 'jet', np.where(yy > 41, 1, 0))
+    c.fill(inside & (np.abs(xx - 39 - (yy - 47) * .3) < 5 + (yy - 30) * .5) & (yy > 38), 'pit', np.where(yy > 43, 1, 0))
+    for _ in range(9):  # what it pushed out before it
+        x, r = g.uniform(10, 68), g.uniform(2.4, 5)
+        y = 47 + g.uniform(-2, 2) - (r > 4)
+        m = ((xx - x) / r) ** 2 + ((yy - y) / (r * .76)) ** 2 < 1
+        if abs(x - 39) > 15 or r < 3:
+            c.fill(m, 'pit', np.where(yy - y < -r * .25, 4, np.where(xx - x < r * .3, 3, 2)))
+    for x, h in ((9, 5), (12, 7), (15, 4), (61, 5), (64, 8), (67, 5), (70, 4)):
+        for k in (-1, 0, 1):
+            c.line(x + k, 50, x + k * 2, 50 - h + abs(k) * 2, C('dryish', 2 + (k < 1)))
+    return framed(c)
+
+
+def picks():
+    """The five in its back, by their handles."""
+    c, yy, xx = canvas(60, 40)
+    for x, y, lean, long in ((14, 30, -.55, 15), (23, 25, -.2, 18), (31, 23, .12, 20), (39, 25, .4, 17), (46, 31, .7, 14)):
+        top = (x + lean * long, y - long)
+        c.line(x, y, *top, C('timber', 4)); c.line(x + 1, y, top[0] + 1, top[1], C('timber', 2))
+        c.line(x - 2, y - 1, x + 3, y - 1, C('stone', 3)); c.line(x - 2, y, x + 3, y, C('blackiron', 2))
+    return framed(c)
+
+
+def bird(ramp, pecks):
+    """No bigger than a thumb on it, looking left."""
+    c, yy, xx = canvas(12, 11)
+    y = 1 if pecks else 0
+    c.fill(((xx - 6) / 3) ** 2 + ((yy - 6) / 2.2) ** 2 < 1, ramp, np.where(yy < 6, 4, 3))
+    c.fill(((xx - 3.6) / 1.7) ** 2 + ((yy - 4 - y * 2) / 1.6) ** 2 < 1, ramp, 4)
+    c.dot(8, 5, C(ramp, 2)); c.dot(9, 5, C(ramp, 2)); c.dot(9, 4, C(ramp, 2)); c.dot(7, 6, C(ramp, 2))
+    c.dot(1, 4 + y * 3, C('flame', 1)); c.dot(3, 4 + y * 2, INK)
+    c.dot(5, 8, C('flame', 1)); c.dot(7, 8, C('flame', 1))
+    return framed(c)
+
+
+def dent():
+    """Where it lies, when it doesn't."""
+    c, yy, xx = canvas(84, 30)
+    off = np.hypot((xx - 42) / 38, (yy - 15) / 11) + .05 * np.sin(np.arctan2(yy - 15, xx - 42) * 5)
+    c.fill(off < 1, 'pit', np.where(off > .86, 3, np.where((off > .6) & (yy < 14), 1, 2)))
+    return c
+
+
 if __name__ == '__main__':
     down = crack(44, 'soul', 8, 4.6)
     turned = Cel(down.h, down.w)
@@ -145,6 +199,11 @@ if __name__ == '__main__':
         'crack_out': (crack(56, 'pale', 11, 5.4), {'foot': [32, 17]}),
         'prop_left': (leaning(34, 46, (27, 40), (8, 6)), {'foot': [27, 42]}),
         'prop_right': (leaning(34, 46, (7, 40), (25, 6)), {'foot': [7, 42]}),
+        'hole': (hole(), {'foot': [39, 49]}),
+        'picks': (picks(), {'foot': [30, 32]}),
+        'bird': ([bird('chestnut', False), bird('chestnut', True)], {'foot': [6, 9]}),
+        'canary': ([bird('amber', False), bird('amber', True)], {'foot': [6, 9]}),
+        'dent': (dent(), {'foot': [42, 15]}),
         'crumbs_1': (crumbs(3, 9), {'foot': [19, 12]}),
         'crumbs_2': (crumbs(9, 7), {'foot': [19, 12]}),
     })

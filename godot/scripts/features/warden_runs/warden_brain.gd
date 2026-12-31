@@ -12,6 +12,8 @@ extends EliteBrain
 ## What it is doing: `doing`, by name in the report.
 enum { WAITS, TURNS, PAWS, RUNS, STUNNED, BACK, LEAVES }
 const NAMES: Array[String] = ["waits", "turns", "paws", "runs", "stunned", "back", "leaves"]
+## How near a step wakes it.
+const WAKES := 6.0 * MapView.TILE
 ## How wide it is to the rock and to whoever stands in its way, in pixels.
 const WIDE := 26.0
 const CATCHES := 34.0
@@ -54,11 +56,29 @@ func _ready() -> void:
 	enemy = get_parent() as Enemy
 	world = enemy.world
 	numbers = enemy.named["runs"]
+	# Once its enemy has its bars and its tag to lie down with.
+	_lie_down.call_deferred()
+
+
+## Asleep till somebody comes near, or strikes it: the last picture of a
+## fighter's fall, for one that never falls.
+func _lie_down() -> void:
+	var drawn: SpriteFrames = enemy.sprite.sprite_frames
+	for fall in drawn.get_animation_names():
+		if fall.begins_with("death_") and not drawn.has_animation(fall.replace("death_", "lie_")):
+			drawn.add_animation(fall.replace("death_", "lie_"))
+			drawn.add_frame(fall.replace("death_", "lie_"), drawn.get_frame_texture(fall, drawn.get_frame_count(fall) - 1))
+	enemy.peace.set_asleep(true)
 
 
 ## Walls down so far: how far on the meeting is.
 func through() -> int:
 	return WardenRun.walls(world.map.id).size() - WardenRun.standing(world.map.id).size()
+
+
+## The props its plate shows (BossBar): the walls between it and the day.
+func props() -> int:
+	return 0 if doing == LEAVES else WardenRun.standing(world.map.id).size()
 
 
 ## One of its numbers that grows with every wall down.
@@ -78,6 +98,8 @@ func _physics_process(delta: float) -> void:
 		return
 	match doing:
 		WAITS:
+			if enemy.state == EnemyState.IDLE and GameClock.played() - world.foes.arrived_at > float(Packs.rules()["graceSeconds"]) and enemy.global_position.distance_to(world.player.global_position) < WAKES:
+				enemy.notice()
 			if enemy.state == EnemyState.CHASE:
 				enemy.begin_cast()
 				_turn(float(numbers["breath"]))
@@ -259,6 +281,8 @@ func _meets_rock() -> void:
 		_roof_down = true
 		for feature in Features.all():
 			feature.act_began(world, enemy)
+	if through() == int(numbers["company"]["at"]):
+		_company(WardenRun.cell_of(wall["into"]))
 	# On through the hole, and it lands in the room behind.
 	_met.clear()
 	_to = Packs.middle(WardenRun.cell_of(wall["into"]))
@@ -267,6 +291,17 @@ func _meets_rock() -> void:
 	_stun(float(numbers["lies"]))
 	_to = Packs.middle(WardenRun.cell_of(wall["mouth"]))
 	_shake_roof()
+
+
+## The goblins who were digging behind the wall come out to see: after the
+## hero, and under its feet.
+func _company(cell: Vector2i) -> void:
+	var told: Dictionary = numbers["company"]
+	var level := int(enemy.fighter["level"]) - 2
+	for i in int(told["count"]):
+		var at := cell + Vector2i(i * 2 - 2, 1)
+		var digger := world.foes.spawn_enemy(told["monsterId"], at, enemy.region, "", false, true, at, Bestiary.lift_to(told["monsterId"], level)) as Enemy
+		digger.notice()
 
 
 func _stun(seconds: float) -> void:

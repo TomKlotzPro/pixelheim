@@ -54,6 +54,8 @@ var open_work := {}
 ## What each standing wall shows, by its id; what takes the hour's light.
 var _shown := {}
 var _hill: Node2D
+## How the meeting went, for the report, once the Warden is gone.
+var told := ""
 var _days: Array[PointLight2D] = []
 
 

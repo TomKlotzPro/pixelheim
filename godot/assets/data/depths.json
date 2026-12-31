@@ -234,7 +234,6 @@
         "look": "cage",
         "to": {"kind": "map", "mapId": "blackiron", "x": 27, "y": 5},
         "opened": "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air.",
-        "fell": "Where the Seam Warden fell, an old miners' stair shows under the rubble: straight up to the pithead.",
         "sign": "Up to the pithead"
       }
     },

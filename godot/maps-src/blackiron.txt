@@ -2,11 +2,14 @@
 # camp on the road, the shaft mouth in the northern cliff. The road east leads
 # back to the Ash Fields, out low on the east edge (One Reach, PIX-269): in
 # the Reach's one plane the valley lies north of the Mirefen, its road meeting
-# the Ash Fields' cell for cell (assets/data/plane.json).
+# the Ash Fields' cell for cell (assets/data/plane.json). The way through the
+# rock on the hill (44, 4) is the hole the Seam Warden leaves by, there once
+# it has (features/warden_runs).
 id blackiron
 spawn 53 30
 portal 55 30 map overworld 2 20
 portal 26 4 map shafts 4 28
+portal 44 4 map shafts_blackseam 44 11
 portal 55 29 map overworld 2 20
 portal 55 31 map overworld 2 20
 key ^ mountain -
