@@ -88,11 +88,17 @@ func _folk(now: float) -> void:
 	for who: Npc in ride.get_tree().get_nodes_in_group("npcs"):
 		var to := ride.position - who.global_position
 		var id := who.get_instance_id()
-		if to.length() > WAVED_AT or now - float(_waved.get(id, -AGAIN_S)) < AGAIN_S or not who.at_leisure():
+		if to.length() > WAVED_AT or now - float(_waved.get(id, -AGAIN_S)) < AGAIN_S or not _free_to_wave(who):
 			continue
 		_waved[id] = now
 		_waving[id] = now + WAVES_S
 		who.hold_out(Vector2i(signi(int(to.x)), 0) if absf(to.x) > absf(to.y) else Vector2i(0, signi(int(to.y))))
+
+
+## Up, with nothing in hand that has them: the nameless of the square too, who
+## greet nobody on foot (Npc.at_leisure).
+func _free_to_wave(who: Npc) -> bool:
+	return not (who.away or who.greeting or who.lying() or who.seated() or who.gait.walking or who.data.get("pose", "") in ["dance", "grave"])
 
 
 ## The one nearest under it steps out of the way, crying out; the next at the

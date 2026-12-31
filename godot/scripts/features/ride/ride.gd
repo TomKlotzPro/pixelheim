@@ -164,7 +164,7 @@ func _ready() -> void:
 	way = "left" if _from.x > position.x else "right"
 	_mark.texture = ring()
 	_mark.modulate.a = 0.0
-	_mark.z_index = SHADOW_Z - 1
+	_mark.z_index = SHADOW_Z + 6
 	_mark.top_level = true
 	add_child(_mark)
 	add_child(_shadow)
@@ -447,7 +447,8 @@ func _shut_clouds(shut: bool) -> void:
 func _process(delta: float) -> void:
 	_flown += velocity * delta + Vector2(7.0, 2.0) * delta
 	var calm: bool = GameState.settings.reduce_motion
-	var up := clampf((height - 20.0) / 30.0, 0.0, 1.0)
+	# Thin where it hovers: the ground is to be seen by whoever looks for a place.
+	var up := clampf((height - 20.0) / 30.0, 0.0, 1.0) * lerpf(0.2, 1.0, clampf(velocity.length() / SPEED, 0.0, 1.0))
 	for i in 3:
 		var look := _clouds[i].material as ShaderMaterial
 		var said: Array = [UNDER, OVER, OVER][i]

@@ -28,6 +28,10 @@ float away(vec2 art) {
 void fragment() {
 	vec2 art = floor(FRAGCOORD.xy / pixel) + floor(at) + 0.5;
 	float here = away(art);
+	if (here >= reach) {
+		// Clear sky, most of it: read once.
+		discard;
+	}
 	// What turns up and to the left is in the light.
 	float slope = away(art + vec2(4.0, 6.0) / drawn) - here;
 	vec3 tone = vec3(0.90, 0.94, 0.95);
@@ -39,5 +43,5 @@ void fragment() {
 		tone = vec3(0.80, 0.88, 0.94);
 	}
 	// Thin at their edge, in one step.
-	COLOR = vec4(tone, here < reach - 7.0 ? thick : here < reach ? thick * 0.5 : 0.0);
+	COLOR = vec4(tone, here < reach - 7.0 ? thick : thick * 0.5);
 }
