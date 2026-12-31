@@ -1,6 +1,6 @@
 # The six houses out in the wild country: in from the road or the deck by E, and
 # who is there at that hour.
-homes-wilds-saltmere | --map home_hut_saltmere --at 6,5 --house-tier 4 --town-tier 4 --day 3 --hour 13:00 --walk u --keys e,wait,wait,wait,wait | map=home_hut_saltmere household=wilds_salt_pedlar:abed reading=stove_salt | homes rooms
+homes-wilds-saltmere | --map overworld --at 19,49 --built waystation_saltmere --day 3 --hour 13:00 --walk u --keys e,wait,wait,wait,wait | map=home_hut_saltmere household=wilds_salt_pedlar:abed | homes rooms
 homes-wilds-blackiron | --map overworld --at 24,19 --built waystation_blackiron --day 3 --hour 11:00 --walk u --keys e,wait,wait,wait,wait | map=home_hut_blackiron household=wilds_black_old | homes rooms
 homes-wilds-greyhold | --map overworld --at 65,14 --built waystation_greyhold --day 3 --hour 11:00 --walk u --keys e,wait,wait,wait,wait | map=home_hut_greyhold household=wilds_grey_white | homes rooms
 homes-wilds-frostgate | --map overworld --at 57,9 --built waystation_frostgate --day 3 --hour 23:30 --walk u --keys e,wait,wait,wait,wait | map=home_hut_frostgate household=wilds_frost_dog_abed,wilds_frost_sleeper:abed | homes rooms
