@@ -28493,6 +28493,10 @@ msgid "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we
 msgstr "Le maire Aldric : « Il me fallait un bras droit. Le mien est occupé à écrire. Le jour où nous serons un bourg, le conseil voudra une tête. Avec une maisonnette, tout de même. »"
 
 #: assets/data/town.json
+msgid "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. And now a castle. I'm going to need a longer form.\""
+msgstr "Le maire Aldric : « Je reste maire. À moi les formulaires, à vous tout le reste. Et maintenant, un château. Il va me falloir un formulaire plus long. »"
+
+#: assets/data/town.json
 msgid "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\""
 msgstr "Le maire Aldric : « Je reste maire. À moi les formulaires, à vous tout le reste. Passez donc voir Odo : il a dessiné un plan. Il y a des tours dessus. »"
 
@@ -31259,6 +31263,10 @@ msgstr "Interrompu !"
 #: scripts/enemy_wounds.gd
 msgid "blocked"
 msgstr "paré"
+
+#: scripts/features/armoury/feature.gd
+msgid "A stone base, and nobody on it. The armour stands are at Odo's, with the things for your home."
+msgstr "Un socle de pierre, et personne dessus. Les porte-armures sont chez Odo, avec les affaires pour la maison."
 
 #: scripts/features/armoury/feature.gd
 msgid "A wooden figure, just your height. Come back wearing something, and it'll keep it for you."
