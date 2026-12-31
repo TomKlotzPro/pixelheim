@@ -121,6 +121,7 @@
   "prudence": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
   "tilly": {"build": "child", "task": 4, "fps": 4, "stride": 4},
   "home_lampman": {"build": "bent", "task": 4, "fps": 4, "stride": 4, "sit": 4},
+  "home_winder": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "home_farm_wife": {"build": "woman", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "home_farm_farmer": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "valet": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4},
