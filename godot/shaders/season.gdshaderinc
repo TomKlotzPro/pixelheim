@@ -12,7 +12,9 @@
 #include "res://shaders/wind.gdshaderinc"
 
 // How much of spring, summer, autumn and winter there is (Seasons.now), and
-// whether the hero's map has any (Seasons.LANDS); LightRig sets both.
+// whether the hero is under the sky: the Frostgate too, whose own things are
+// drawn under their snow in every season, and past whose line stand others'.
+// LightRig sets both.
 global uniform vec4 season;
 global uniform float seasoned;
 

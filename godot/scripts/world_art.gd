@@ -11,6 +11,10 @@ class_name WorldArt
 const SHEET := "res://assets/world/%s.png"
 const LIT := "res://assets/world/%s_lit.png"
 const FACTS := "res://assets/world/%s.json"
+## A sheet drawn once a season holds its looks this far apart, side by side:
+## summer's, autumn's, winter's and, for what grows, spring's
+## (season.gdshaderinc).
+const SEASON_BAND := 1024.0
 
 static var _facts := {}
 static var _cuts := {}
@@ -84,6 +88,26 @@ static func size(name: String, piece: String) -> Vector2i:
 static func foot(name: String, piece: String) -> Vector2:
 	var at: Array = about(name, piece)["foot"]
 	return Vector2(float(at[0]), float(at[1]))
+
+
+## How far right of summer's lies the look on `sheet` of what stands `at`, in the
+## plane's pixels, while the year is `looks` (Seasons.now): season.gdshaderinc's
+## season_px, for what draws it by hand (a mirror, what a room's door gives on).
+static func season_px(sheet: Texture2D, at: Vector2, looks: Vector4) -> float:
+	var bands := sheet.get_width() / SEASON_BAND
+	if bands != 3.0 and bands != 4.0:
+		return 0.0
+	var cell := (at / 16.0).floor() * 0.1031
+	var p := Vector3(fposmod(cell.x, 1.0), fposmod(cell.y, 1.0), fposmod(cell.x, 1.0))
+	p += Vector3.ONE * p.dot(Vector3(p.y, p.z, p.x) + Vector3.ONE * 33.33)
+	var turns := fposmod((p.x + p.y) * p.z, 1.0)
+	if turns < looks.x:
+		return 3.0 * SEASON_BAND if bands == 4.0 else 0.0
+	if turns < looks.x + looks.y:
+		return 0.0
+	if turns < looks.x + looks.y + looks.z:
+		return 0.0 if bands == 4.0 and fposmod(turns * 37.0, 1.0) < 0.1 else SEASON_BAND
+	return 2.0 * SEASON_BAND
 
 
 ## `piece` with its foot at its origin, so a root on the ground line sorts it

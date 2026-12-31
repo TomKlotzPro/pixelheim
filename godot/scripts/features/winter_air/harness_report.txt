@@ -1,0 +1,4 @@
+# Winter's breath and falls of snow: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+winter_air | winter in the air where the hero is: how many wisps of breath hang in it, how many loads of snow have come down: breath.2.falls.1
