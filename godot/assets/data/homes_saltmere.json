@@ -3,130 +3,296 @@
   "homes": [
     {
       "id": "home_harbour",
-      "bare": true,
       "mapId": "saltmere",
       "door": [37, 14],
       "name": "The harbour house",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "harbour",
+      "yard": {
+        "land": "grass",
+        "things": [["bollard_gull", 5.8, 13.3], ["creels", 14.8, 13.2], ["barrel", 0.3, 9.4], ["tuft_3", 0.2, 4.2], ["bollard", 7.4, 13.7]],
+        "door": 10
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["rug_rope", 6, 3, 0, 6],
+        ["window_harbour", 2, 0, 8],
+        ["tide_dial", 6, 0, 2],
+        ["keys_boats", 9, 0, 0],
+        ["hearth_tiles", 13, 2, -2],
+        ["ledgers_fish", 16, 2, -4],
+        ["telescope_harbour", 4, 3, -2, 2],
+        ["desk_harbour", 8, 4, 8],
+        ["locker_flags", 2, 8, 2, -2],
+        ["barrel_charts", 4, 8, 4],
+        ["bed_berth", 16, 6, 6, 4],
+        ["chest_sea", 15, 9, 4, -2],
+        ["door_mat", 10, 9]
       ],
-      "folk": [{"who": "saltmere_brin", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "saltmere_brin",
+          "hours": [19, 22.5],
+          "x": 10,
+          "y": 3,
+          "face": "down",
+          "lines": [
+            "Still at it? So am I. Tonight's catch: two crabs and a boot. The boot is under \"Sundries\".",
+            "Not a word to Ola about the telescope. It's for weather. She is weather."
+          ]
+        },
+        {
+          "who": "saltmere_brin",
+          "hours": [22.5, 6],
+          "bed": [16, 6],
+          "line": "(Asleep, straight as a ruler. The ledger is open on the blanket. It says \"Asleep\".)"
+        },
+        {
+          "id": "home_harbour_dog",
+          "sprite": "dog",
+          "hours": [0, 24],
+          "x": 13,
+          "y": 4,
+          "face": "down",
+          "line": "(He looks at your boots, then at the ledger. You've been entered.)"
+        },
+        {
+          "id": "home_harbour_kid",
+          "sprite": "crowd_kid",
+          "hours": [6, 19],
+          "x": 6,
+          "y": 5,
+          "face": "left",
+          "line": "I'm harbourmaster till four. That's a gull. That's a gull. That's Ola."
+        }
+      ],
+      "size": [20, 12],
+      "way": 10,
+      "sheet": "indoors_saltmere",
+      "floor": "wood",
+      "reads": {
+        "keys_boats": "A key for every boat in Saltmere. The ones hung below the blue line are below the blue line.",
+        "telescope_harbour": "It isn't on the sea. It's on a window over the water, where a slate says: \"I can see you too.\"",
+        "ledgers_fish": "\"Fish, 1 to 40,000.\" The next volume is called \"Fish, continued\".",
+        "tide_dial": "High water at six. Under it, in pencil: \"Eleven minutes late. Have spoken to it.\""
+      }
     },
     {
       "id": "home_nets",
-      "bare": true,
       "mapId": "saltmere",
       "door": [22, 14],
       "name": "The net-mender's",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "nets",
+      "yard": {
+        "land": "grass",
+        "things": [["fish_rack", 3.6, 13.1], ["creels", 12.8, 12.5], ["nets", 19.3, 8.6], ["boat_pots", -0.9, 7.4], ["tuft_2", -0.4, 10.2]]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["rug_sail", 6, 5, -8, 2],
+        ["hearth_drift", 2, 2, 8],
+        ["floats_glass", 5, 0, -2],
+        ["fish_line", 7, 0, 8],
+        ["window_slate", 11, 0, 12],
+        ["net_great", 6, 4, 8],
+        ["bed_quilt", 14, 4, 4],
+        ["bench_carver", 2, 7, 2],
+        ["basket_corks", 11, 5, 4],
+        ["oars_corner", 15, 2, 0],
+        ["door_mat", 8, 8],
+        ["stool", 5, 5, 2],
+        ["rope_coil", 14, 8, 4]
       ],
-      "folk": [{"who": "saltmere_ola", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "saltmere_ola",
+          "hours": [19, 22],
+          "x": 10,
+          "y": 6,
+          "face": "down",
+          "lines": [
+            "(At full voice.) COME IN! ...Sorry. (Quietly.) Come in. I forget there are walls.",
+            "Brin has a telescope, you know. For the weather. I wave at the weather every evening."
+          ]
+        },
+        {"who": "saltmere_ola", "hours": [22, 6], "bed": [14, 4], "line": "(Asleep. Even that can be heard from the jetty.)"},
+        {
+          "id": "home_nets_cat",
+          "sprite": "cat",
+          "hours": [0, 24],
+          "x": 11,
+          "y": 3,
+          "face": "down",
+          "line": "(She looks at the fish, then at you. One is missing. She'd like to hear your side of it.)"
+        },
+        {
+          "id": "home_nets_mender",
+          "sprite": "crowd_grey",
+          "hours": [6, 19],
+          "x": 5,
+          "y": 6,
+          "face": "right",
+          "seat": [90, 97],
+          "pose": "sit",
+          "line": "Ola's out on the jetty. If you can't see her, listen."
+        }
+      ],
+      "size": [18, 11],
+      "way": 8,
+      "sheet": "indoors_saltmere",
+      "floor": "wood",
+      "reads": {
+        "fish_line": "Nine fish on the line, a claw mark under each. Under the tenth mark there's no fish, and no comment.",
+        "window_slate": "A slate in the window, turned to the harbour house. One side says \"I can see you too\". The other says \"Supper\".",
+        "bench_carver": "A gull, half out of its block of driftwood. It's already looking at your pockets.",
+        "net_great": "A net mended in every colour of twine there is. By now there's more mending than net."
+      }
     },
     {
       "id": "home_boat",
-      "bare": true,
       "mapId": "saltmere",
       "door": [44, 14],
-      "name": "The boat house",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "name": "The upturned boat",
+      "shell": "boat",
+      "yard": {
+        "land": "grass",
+        "things": [["boat", 12.4, 12.4], ["barrel", -0.1, 5.6], ["crates_stack", 16.9, 7.6], ["tuft_3", -0.5, 9.8], ["bollard", 4.4, 12.6]]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["rug_rag", 4, 3, 8, 8],
+        ["window_ports", 2, 0, 4],
+        ["range_pot", 6, 2, 0],
+        ["ladles_three", 9, 0, 5],
+        ["shelf_thwart", 12, 0, -4],
+        ["table_bowls", 6, 4, 0],
+        ["bench_thwart", 6, 6, 0, -6],
+        ["bed_shawl", 2, 3, 4],
+        ["bed_dinghy", 13, 3, -4],
+        ["anchor_house", 11, 8, 7],
+        ["creel_crab", 2, 8, 6],
+        ["door_mat", 8, 8],
+        ["log_basket", 9, 2, 3, 2]
       ],
-      "folk": [{"who": "saltmere_hob", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "saltmere_hob",
+          "hours": [19, 22],
+          "x": 10,
+          "y": 5,
+          "face": "left",
+          "lines": [
+            "She's only hit me the once this week. I think she's getting old.",
+            "Dad sailed her for thirty years. Mum turned her over in an afternoon."
+          ]
+        },
+        {"who": "saltmere_hob", "hours": [22, 6], "bed": [13, 3], "line": "(Asleep in a bed a hand too short. He hasn't complained once.)"},
+        {
+          "id": "home_boat_mother",
+          "sprite": "home_saltmere_mother",
+          "hours": [5.5, 22],
+          "x": 5,
+          "y": 4,
+          "face": "down",
+          "line": "You're thin. Sit. I hit them first and feed them after, but you're company."
+        },
+        {
+          "id": "home_boat_mother_abed",
+          "sprite": "home_saltmere_mother",
+          "hours": [22, 5.5],
+          "bed": [2, 3],
+          "line": "(Asleep, the ladle under her pillow. Don't.)"
+        }
+      ],
+      "size": [16, 11],
+      "way": 8,
+      "sheet": "indoors_saltmere",
+      "floor": "wood",
+      "reads": {
+        "anchor_house": "The house is at anchor: good rope, proper knot. It was a boat for sixty years. You never know.",
+        "ladles_three": "Three ladles on their hooks: one for soup, one for sons, one for best.",
+        "bench_thwart": "Six places. One bowl has a plate over it, for whoever comes in late.",
+        "table_bowls": "Six places. One bowl has a plate over it, for whoever comes in late."
+      },
+      "tucked": [["bench_thwart", "table_bowls"]]
     },
     {
       "id": "home_lighthouse",
-      "bare": true,
       "mapId": "saltmere",
       "door": [35, 29],
       "enter": ["lighthouse_dark", "lighthouse_mended", "lighthouse_lit"],
       "across": 2,
       "out": [35, 30],
       "name": "The lighthouse",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "light",
+      "yard": {
+        "land": "grass",
+        "things": [
+          ["boulder", -0.8, 4.4],
+          ["rock_2", 21.6, 3.4],
+          ["tuft_2", 19.8, 12.4],
+          ["bush_3", -0.2, 11.4],
+          ["flower_white_1", 2.2, 12.9],
+          ["creels", 18.4, 13.7],
+          ["bollard_gull", 7.6, 14.1]
+        ],
+        "door": 10
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_sea", 6, 0, 4],
+        ["letter_relief", 8, 0, 9],
+        ["bell_rope", 10, 0, 11],
+        ["window_sea_2", 12, 0, 2],
+        ["stove_light", 5, 3, -1, -1],
+        ["chest_sea", 6, 2, 4, -1],
+        ["bed_bunk", 2, 5, 2],
+        ["desk_log", 12, 3, 2, -4],
+        ["lens", 9, 5],
+        ["table_two", 15, 7, -4],
+        ["chair_right", 14, 7],
+        ["chair_left", 17, 7, -8],
+        ["can_1", 3, 8, 1, -1],
+        ["can_2", 4, 9, 0, -1],
+        ["can_3", 5, 10, -3, -2],
+        ["can_4", 6, 10, -2, 3],
+        ["rope_coil", 16, 9, 2, 2]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_lighthouse_keeper_abed",
+          "sprite": "home_saltmere_keeper",
+          "hours": [5, 10.5],
+          "bed": [2, 5],
+          "line": "(Asleep, boots on. In case of fog, or of a Tuesday.)"
+        },
+        {
+          "id": "home_lighthouse_keeper_table",
+          "sprite": "home_saltmere_keeper",
+          "hours": [10.5, 17],
+          "x": 14,
+          "y": 8,
+          "face": "right",
+          "seat": [234, 129],
+          "pose": "sit",
+          "line": "I had a sentence ready. ...It was for somebody else. ...You have it. \"Welcome.\""
+        },
+        {
+          "id": "home_lighthouse_keeper",
+          "sprite": "home_saltmere_keeper",
+          "hours": [17, 5],
+          "x": 8,
+          "y": 6,
+          "face": "right",
+          "line": "You're not the relief. (A long pause.) ...Tea. That was the word. ...Tea?"
+        }
+      ],
+      "size": [21, 13],
+      "corners": 4,
+      "way": 10,
+      "floor": "stone",
+      "sheet": "indoors_saltmere",
+      "reads": {
+        "lens": "The spare, polished every day in case it's wanted. You're in it eleven times, and once upside down.",
+        "desk_log": "Nine years of evenings, a line each. \"Dark.\" \"Dark.\" \"Dark, with gulls.\"",
+        "letter_relief": "\"Your relief arrives on Tuesday.\" It doesn't say which. The letter is nine years old.",
+        "table_two": "Two cups. One is worn thin. The other has been washed every day, and never drunk from."
+      }
     }
   ]
 }

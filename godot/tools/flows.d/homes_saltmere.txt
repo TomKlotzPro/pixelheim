@@ -1,0 +1,13 @@
+# Saltmere's rooms (assets/data/homes_saltmere.json), as homes.txt has Maren's: who is in them, by day and by night.
+homes-saltmere-light-in | --map saltmere --at 35,30 --routes saltmere:7 --day 3 --hour 11:00 --walk u --keys e,wait,wait,wait,wait | map=home_lighthouse household=home_lighthouse_keeper_table | homes rooms
+homes-saltmere-light-night | --map home_lighthouse --at 10,8 --day 3 --hour 23:30 | household=home_lighthouse_keeper | homes rooms
+homes-saltmere-light-abed | --map home_lighthouse --at 10,8 --day 3 --hour 09:00 | household=home_lighthouse_keeper_abed:abed | homes rooms
+homes-saltmere-harbour-in | --map saltmere --at 37,16 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_harbour household=home_harbour_dog,home_harbour_kid | homes rooms
+homes-saltmere-harbour-evening | --map home_harbour --at 10,8 --day 3 --hour 20:30 | household=home_harbour_dog,saltmere_brin | homes rooms
+homes-saltmere-harbour-abed | --map home_harbour --at 10,8 --day 3 --hour 23:30 | household=home_harbour_dog,saltmere_brin:abed | homes rooms
+homes-saltmere-nets-in | --map saltmere --at 22,15 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_nets household=home_nets_cat,home_nets_mender | homes rooms
+homes-saltmere-nets-evening | --map home_nets --at 8,7 --day 3 --hour 20:30 | household=home_nets_cat,saltmere_ola | homes rooms
+homes-saltmere-nets-abed | --map home_nets --at 8,7 --day 3 --hour 23:30 | household=home_nets_cat,saltmere_ola:abed | homes rooms
+homes-saltmere-boat-in | --map saltmere --at 44,15 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_boat household=home_boat_mother | homes rooms
+homes-saltmere-boat-evening | --map home_boat --chose fenwick_locket:spare --at 8,7 --day 3 --hour 20:30 | household=home_boat_mother,saltmere_hob | homes rooms
+homes-saltmere-boat-abed | --map home_boat --chose fenwick_locket:spare --at 8,7 --day 3 --hour 23:30 | household=home_boat_mother_abed:abed,saltmere_hob:abed | homes rooms

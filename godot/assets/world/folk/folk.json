@@ -125,5 +125,7 @@
   "home_frost_hermit": {"build": "bent", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "home_frost_brother": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "home_sailor": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
-  "home_joiner": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true}
+  "home_joiner": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "home_saltmere_keeper": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4},
+  "home_saltmere_mother": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4, "sit": 4}
 }
