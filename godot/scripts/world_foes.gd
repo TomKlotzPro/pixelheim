@@ -922,7 +922,10 @@ func on_enemy_died(enemy: Node) -> void:
 		Sound.play("bounty_slain")
 		var relic := Relics.kept_by(String(enemy.fighter["named"]))
 		var own := String(Hunts.named(String(enemy.fighter["named"])).get("drop", ""))
-		if Catalog.is_unique(own):
+		var had := FourGifts.had_by(String(enemy.fighter["named"]))
+		if had != "":
+			world.fx.loot.keepsake(had, enemy.global_position)
+		elif Catalog.is_unique(own):
 			world.fx.loot.keepsake(own, enemy.global_position)
 		elif relic != "" and not GameState.settings.reduce_motion:
 			world.fx.loot.keepsake(relic, enemy.global_position)

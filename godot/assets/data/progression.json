@@ -1398,9 +1398,9 @@
             "id": "heirlooms",
             "when": {"kind": "posted", "pieces": ["heir_cup", "heir_pick", "heir_banner", "heir_bell"]},
             "optional": true,
-            "text": "Carry home what the kings took from the four other places",
-            "hint": "Each of the Vault's guardians sits on something taken from somebody. Once one is down, a parcel from Fafnyr turns up in the morning's post. No hurry: the lamp is at the bottom either way.",
-            "elderHint": "They took from everybody, the kings. A cup here, a bell there. If it turns up in the post, take it home. It's waited long enough."
+            "text": "Find what the kings took from the four other places",
+            "hint": "Each of the Vault's guardians sits on something taken from somebody. Find all four, and everybody they were taken from comes to Pixelheim for one evening. No hurry: the lamp is at the bottom either way.",
+            "elderHint": "They took from everybody, the kings. A cup here, a bell there. Bring it all up, and have them all to supper. It's waited long enough."
           },
           {
             "id": "hollow_king",
@@ -1725,6 +1725,47 @@
       "home": "Morvax read it twice, and came home.",
       "stay": "Morvax read it, and keeps the three company now, at peace. He comes down on festival days."
     }
+  },
+  "gifts": {
+    "about": "What the kings took from the four other places, home in one evening (FourGifts). `places`: each by its thing (`item`: what its guardian in the Vault had, and the Post's old piece of the same id: a save in the middle of those errands finishes either way), its map, who takes it (`who`). `row`: the journal's. `asks`: who sets the evening with the hero, and what they say.",
+    "row": {
+      "title": "Four invitations",
+      "find": "Find what the kings took from the four places",
+      "ready": "Set the evening with the mayor",
+      "detail": "Each one you find sends a letter out by itself: come for the evening, come hungry. Nobody knows who writes them. They smell of smoke."
+    },
+    "found": "You have %s now. A letter goes out to %s by itself.",
+    "all": "That's all four of them. The mayor will want to set an evening.",
+    "places": [
+      {"item": "heir_cup", "mapId": "saltmere", "who": "saltmere_ola"},
+      {"item": "heir_pick", "mapId": "blackiron", "who": "mines_garrick"},
+      {"item": "heir_banner", "mapId": "greyhold", "who": "greyhold_fenwick"},
+      {"item": "heir_bell", "mapId": "frostgate", "who": "frost_gunnar"}
+    ],
+    "asks": [
+      {
+        "id": "mayor",
+        "lines": [
+          "Four letters out, four answers in. \"We're coming.\" \"Is there food?\" \"Is there food?\" \"Is there food?\"",
+          "Say the word, and it's tonight at seven. I've counted the chairs. I'll borrow chairs."
+        ],
+        "yes": "Tonight",
+        "no": "Not yet",
+        "yesLine": "Tonight! (He's already looking under the desk for more chairs.)",
+        "noLine": "Whenever you like. They've waited a hundred years. One of them has already packed."
+      },
+      {
+        "id": "auberon",
+        "lines": [
+          "An evening! Four places, four gifts, one door. Somebody has to stand by it and shout the names.",
+          "Tonight, at seven? I've been practising. The pigeon knows its own name now."
+        ],
+        "yes": "Tonight",
+        "no": "Not yet",
+        "yesLine": "Tonight! (He clears his throat. It takes a while.)",
+        "noLine": "As you wish. I'll go on announcing the pigeon."
+      }
+    ]
   },
   "relics": {
     "questId": "maren_relics",

@@ -1476,6 +1476,7 @@
     },
     {
       "id": "heirlooms",
+      "about": "What the kings took from the four other places. Each goes home in one evening now (FourGifts), straight from its guardian's floor and never by the box (`found`): these are the parcels of a save made before, still handed over one by one if they are in the satchel.",
       "title": "Home from the hoard",
       "pieces": [
         {
@@ -1485,6 +1486,7 @@
           "to": "ola",
           "tip": 10,
           "mark": "fish",
+          "found": true,
           "when": [{"kind": "hunted", "named": "hollowmother"}],
           "addressed": "Parcel for Ola the Fisher, from the hoard",
           "note": "A silver cup, black with age, a fish worked into its handle. There's a dent in it the shape of a dragon.",
@@ -1503,13 +1505,14 @@
           "to": "garrick",
           "tip": 10,
           "mark": "pick",
+          "found": true,
           "when": [{"kind": "hunted", "named": "grimshade"}],
           "addressed": "Parcel for Foreman Garrick, from the hoard",
-          "note": "A miner's lamp of solid gold, far too heavy to take down a shaft. A pick is stamped on its foot.",
-          "words": ["Miner man. A lamp with a pick on it. Gold is a stupid metal for a lamp. Kings are stupid. It is yours. - F."],
+          "note": "A miner's pick, gold from one end to the other. Blackiron's mark is stamped on its head.",
+          "words": ["Miner man. A pick made of gold. Gold is a stupid metal for a pick. Kings are stupid. It is yours. - F."],
           "said": [
-            "Blackiron's pick! The kings taxed us in lamps?",
-            "(He hefts it and laughs.) Too heavy to carry and too pretty to melt. It'll hang over the shaft head, and the lads can polish it on feast days."
+            "Blackiron's pick! The kings taxed us in tools?",
+            "(He weighs it in one hand, and laughs.) That's never gold. That's painted iron. We robbed them back!"
           ]
         },
         {
@@ -1519,6 +1522,7 @@
           "to": "fenwick",
           "tip": 11,
           "mark": "tower",
+          "found": true,
           "when": [{"kind": "hunted", "named": "bone_abbot"}],
           "addressed": "Parcel for Fenwick, from the hoard",
           "note": "A banner folded small, moth-eaten at the edges. A grey tower on it, still bright.",
@@ -1537,6 +1541,7 @@
           "to": "gunnar",
           "tip": 12,
           "mark": "flake",
+          "found": true,
           "when": [{"kind": "hunted", "named": "ironheart"}],
           "addressed": "Parcel for Gunnar, from the hoard",
           "note": "A silver sled bell on a rotted strap. A snowflake is cut right through it.",

@@ -1814,6 +1814,42 @@
       "quest": true,
       "description": "A pickling jar with a will-o'-the-wisp inside, bumping the glass and glaring. It's fading. Hurry."
     },
+    "heir_cup": {
+      "name": "The Silver Cup",
+      "category": "quest",
+      "sprite": "chalice",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A silver cup, black with age, its handle a fish. There's a dent in it the shape of a dragon. The kings took it from Saltmere."
+    },
+    "heir_pick": {
+      "name": "The Golden Pick",
+      "category": "quest",
+      "sprite": "pickaxe",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A miner's pick, gold from one end to the other, with Blackiron's mark on it. It's lighter than it looks. The kings took it from Blackiron."
+    },
+    "heir_banner": {
+      "name": "The Grey Tower's Banner",
+      "category": "quest",
+      "sprite": "banner",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A banner folded small, moth-eaten at the edges, a grey tower on it. Something in it moves. The kings took it from Greyhold."
+    },
+    "heir_bell": {
+      "name": "The Sled Bell",
+      "category": "quest",
+      "sprite": "bell",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A silver sled bell on a rotted strap, a snowflake cut right through it. The kings took it from the Frostgate."
+    },
     "kings_signet": {
       "name": "King's Signet",
       "category": "apparel",
