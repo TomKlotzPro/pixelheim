@@ -206,6 +206,7 @@ func _cloud(z: int) -> ColorRect:
 	sky.size = Vector2.ONE * (1 << 17)
 	sky.position = -sky.size / 2.0
 	sky.z_index = z
+	sky.light_mask = 0
 	sky.visible = false
 	var look := ShaderMaterial.new()
 	look.shader = CLOUDS

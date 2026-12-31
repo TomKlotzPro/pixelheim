@@ -185,7 +185,7 @@ def forge():
         out.append(c)
     ys, xs = np.nonzero(np.any([c.a for c in out], axis=0))
     cut, facts = done(out, foot[0])
-    return cut, dict(facts, foot=[int(foot[0] + 1 - xs.min()), int(foot[1] + 1 - ys.min())])
+    return cut, dict(facts, foot=[int(foot[0] + 1 - xs.min()), int(foot[1] + 1 - ys.min())], over=True)
 
 
 def hearth():

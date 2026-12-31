@@ -28,7 +28,8 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 			for frame in int(about["frames"]):
 				var box := Rect2i(WorldArt.texture(name, piece, frame).region)
 				var said := _wrong(sheet, night, box)
-				if not Rect2i(Vector2i.ZERO, box.size + Vector2i.ONE).has_point(Vector2i(WorldArt.foot(name, piece))):
+				# `over`: laid over another piece, from that one's foot (Hilda's blue fire on her house).
+				if not about.get("over", false) and not Rect2i(Vector2i.ZERO, box.size + Vector2i.ONE).has_point(Vector2i(WorldArt.foot(name, piece))):
 					said = "stands outside its picture"
 				# A trodden way's cell, or a lost rail's, may have nothing left on it.
 				if said == "empty" and (piece.begins_with("worn_") or piece.begins_with("sleepers_")):

@@ -123,7 +123,7 @@ func _fall(from: Vector2, land: float, wide: float) -> void:
 	dust.position = Vector2(from.x, land)
 	dust.color_ramp = Motes.fading(Color(WHITE, 0.85))
 	heap.emitting = true
-	get_tree().create_timer(time).timeout.connect(func() -> void:
+	get_tree().create_timer(time, false).timeout.connect(func() -> void:
 		if is_instance_valid(dust):
 			dust.emitting = true)
 

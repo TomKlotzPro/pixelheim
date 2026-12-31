@@ -44,11 +44,11 @@ func _till(h: Harness, there: Callable) -> void:
 
 
 ## In the air: the moment, the way it is drawn, how high, how fast, and the cell
-## under it: flies:right:64:380:44,37.
+## under it: flies:right:64:380:44,37 breaths 3.0.
 ## `no` with their dragon by them and nobody on it.
 func field_ride(report: HarnessReport) -> String:
 	var ride := Ride.now
 	if ride == null:
 		return "no" if report.world.pet != null and report.world.pet.id == "dragonet" else ""
 	var cell := Packs.cell_of(ride.position)
-	return "%s:%s:%d:%d:%d,%d breaths=%.1f" % [["mounts", "rises", "flies", "lands", "steps_off"][ride.phase], ride.way, roundi(ride.height), roundi(ride.velocity.length()), cell.x, cell.y, ride.below.breaths]
+	return "%s:%s:%d:%d:%d,%d breaths %.1f" % [["mounts", "rises", "flies", "lands", "steps_off"][ride.phase], ride.way, roundi(ride.height), roundi(ride.velocity.length()), cell.x, cell.y, ride.below.breaths]

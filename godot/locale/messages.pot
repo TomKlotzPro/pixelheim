@@ -17229,6 +17229,10 @@ msgid "Press {key:dodge} to roll out of the way."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Press {key:interact} to come down, {key:attack} to breathe fire."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Press {key:journal} to open your journal."
 msgstr ""
 
@@ -17253,11 +17257,11 @@ msgid "Tap the arrow to roll out of the way."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+msgid "Tap the hand to come down, the sword to breathe fire."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "The hand to come down, the sword to breathe fire: three breaths, then wait."
+msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
 msgstr ""
 
 #: assets/data/hints.json
@@ -17286,10 +17290,6 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
-msgstr ""
-
-#: assets/data/hints.json
-msgid "{key:interact} to come down, {key:attack} to breathe fire: three breaths, then wait."
 msgstr ""
 
 #: assets/data/hints.json

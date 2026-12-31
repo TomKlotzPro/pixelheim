@@ -17229,6 +17229,10 @@ msgid "Press {key:dodge} to roll out of the way."
 msgstr "Appuyez sur {key:dodge} pour rouler hors de portée."
 
 #: assets/data/hints.json
+msgid "Press {key:interact} to come down, {key:attack} to breathe fire."
+msgstr "Appuyez sur {key:interact} pour descendre, sur {key:attack} pour cracher le feu."
+
+#: assets/data/hints.json
 msgid "Press {key:journal} to open your journal."
 msgstr "Appuyez sur {key:journal} pour ouvrir votre journal."
 
@@ -17253,12 +17257,12 @@ msgid "Tap the arrow to roll out of the way."
 msgstr "Touchez la flèche pour rouler hors de portée."
 
 #: assets/data/hints.json
-msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
-msgstr "Touchez la main pour pousser un wagonnet : il renverse tout. Vous aussi."
+msgid "Tap the hand to come down, the sword to breathe fire."
+msgstr "Touchez la main pour descendre, l'épée pour cracher le feu."
 
 #: assets/data/hints.json
-msgid "The hand to come down, the sword to breathe fire: three breaths, then wait."
-msgstr "La main pour descendre, l'épée pour cracher le feu : trois souffles, puis il faut attendre."
+msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+msgstr "Touchez la main pour pousser un wagonnet : il renverse tout. Vous aussi."
 
 #: assets/data/hints.json
 msgid "The sea comes and goes here: wait a little and the way opens."
@@ -17287,10 +17291,6 @@ msgstr "Deux coups lourds : le second est le plus fort."
 #: assets/data/hints.json
 msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
 msgstr "Pour marcher : {key:move_up} {key:move_left} {key:move_down} {key:move_right}, ou les flèches."
-
-#: assets/data/hints.json
-msgid "{key:interact} to come down, {key:attack} to breathe fire: three breaths, then wait."
-msgstr "{key:interact} pour descendre, {key:attack} pour cracher le feu : trois souffles, puis il faut attendre."
 
 #: assets/data/hints.json
 msgid "{skill}: press {slot} to use it."

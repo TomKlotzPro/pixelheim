@@ -434,7 +434,7 @@
     {"id": "mire_4", "mapId": "mirefen", "x": 56, "y": 44, "species": "skeleton"},
     {"id": "mire_night_1", "mapId": "mirefen", "x": 56, "y": 17, "species": "boneknight", "hours": "night"},
     {"id": "mire_night_2", "mapId": "mirefen", "x": 30, "y": 6, "species": "shade", "hours": "night"},
-    {"id": "coast_1", "mapId": "saltmere", "x": 10, "y": 12, "species": "crab"},
+    {"id": "coast_1", "mapId": "saltmere", "x": 5, "y": 13, "species": "crab"},
     {"id": "coast_2", "mapId": "saltmere", "x": 44, "y": 5, "species": "pirate"},
     {"id": "coast_3", "mapId": "saltmere", "x": 46, "y": 24, "species": "crab"},
     {"id": "coast_4", "mapId": "saltmere", "x": 7, "y": 5, "species": "pirate_gunner", "sleeps": "night"},

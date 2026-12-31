@@ -6,6 +6,8 @@ shader_type canvas_item;
 // art pixels in four flat tones, lit from the upper left. The night darkens them
 // with everything else.
 
+#include "res://shaders/linear.gdshaderinc"
+
 uniform sampler2D clouds : filter_linear, repeat_enable;
 // Where the view stands in that sky, in art pixels, and how many of the screen's
 // go to one.
@@ -43,5 +45,5 @@ void fragment() {
 		tone = vec3(0.80, 0.88, 0.94);
 	}
 	// Thin at their edge, in one step.
-	COLOR = vec4(tone, here < reach - 7.0 ? thick : thick * 0.5);
+	COLOR = vec4(to_canvas(tone), here < reach - 7.0 ? thick : thick * 0.5);
 }

@@ -5,7 +5,7 @@ ride-lands | --map overworld --at 44,37 --role mage --level 21 --pet dragonet:4:
 ride-crosses|--map overworld --at 28,45 --level 21 --pet dragonet:4:ember:Braise charted ride --fly l:28|map=mirefen ride=flies:left:.* save=mirefen.*|travel
 ride-turns-back|--map overworld --at 44,37 --level 21 --pet dragonet:4:ember:Braise ride --fly u:40|map=overworld ride=flies:.* save=overworld\(4\d, 3[3-9]\)|travel
 ride-turns | --map overworld --at 60,36 --level 21 --pet dragonet:4:ember:Braise ride --fly r:6,d:12 | map=overworld ride=flies:down:.* | travel
-ride-fire | --map overworld --at 70,46 --level 21 --pet dragonet:4:ember:Braise ride --fly r:6,fire,r:5 | map=overworld ride=flies:right:.* breaths=2\.\d | travel
+ride-fire | --map overworld --at 70,46 --level 21 --pet dragonet:4:ember:Braise ride --fly r:6,fire,r:5 | map=overworld ride=flies:right:.*.breaths.2\.\d | travel
 ride-lands-past-water | --map overworld --at 46,36 --level 21 --pet dragonet:4:ember:Braise ride --fly u:9,land | map=overworld ride=no save=overworld\(4\d, 3[3-9]\) | travel
 ride-village | --map overworld --at 46,37 --level 21 --pet dragonet:4:ember:Braise charted ride --fly d:18 | map=town ride=flies:down:.* save=town.* | travel town
 ride-no | --map overworld --at 44,37 --level 21 --pet dragonet:2:ember:Braise --keys e --wait 0.4 | map=overworld ride=no pet=dragonet:2:.* | travel
