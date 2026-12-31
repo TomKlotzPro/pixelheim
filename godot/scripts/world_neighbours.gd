@@ -154,7 +154,10 @@ func _want(cell: Vector2i) -> void:
 
 ## The roads out of `map`, and for a hero with a boat the sea lane.
 static func _roads_out(map: MapData) -> Array[Dictionary]:
-	return Seam.roads_out(map) + (Offing.lanes(map.id) if Boat.owned(GameState) else [] as Array[Dictionary])
+	var out := Seam.roads_out(map)
+	if Boat.owned(GameState):
+		out.append_array(Offing.lanes(map.id))
+	return out
 
 
 ## Whether the camera shows any of a map drawn beside the hero's.
