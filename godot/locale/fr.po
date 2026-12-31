@@ -32493,8 +32493,8 @@ msgid "Two of the others heard that, and they don't know you."
 msgstr "Deux des autres ont entendu, et ils ne vous connaissent pas."
 
 #: scripts/features/garrison/garrison_posts.gd
-msgid "Under the order book lay the captain's register: seven names. Open it down in the cellars with {key:register}."
-msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept noms. Ouvrez-le en bas, dans les caves, avec {key:register}."
+msgid "Under the order book lay the captain's register: seven names, all of them down in the cellars. Open it with {key:register}."
+msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept noms, tous en bas, dans les caves. Ouvrez-le avec {key:register}."
 
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."

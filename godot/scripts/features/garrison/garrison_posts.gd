@@ -204,7 +204,7 @@ func _show(post: Station, frame: int) -> void:
 
 # --- The hero's hand ----------------------------------------------------------------
 
-## The register's own key, down here.
+## The register's own key, in the keep and down here.
 func _unhandled_input(event: InputEvent) -> void:
 	if not Controls.own_pressed(event, "register") or not GameState.pack.items.has(Garrison.doc()["item"]):
 		return
@@ -401,7 +401,7 @@ func struck(world: World, finds: Callable) -> void:
 		post.man.position = post.at + (away * STEP).round()
 		Sound.play("hit_blocked", false, 0.8, -10.0)
 		if hits == 1:
-			world.messages.log_now(Text.t("He takes one step back, and looks at you."))
+			world.messages.flash(Text.t("He takes one step back, and looks at you."))
 		create_tween().tween_property(post.man, "position", post.at, 0.4).set_delay(LOOKS_S)
 
 
@@ -425,7 +425,7 @@ static func hand_register(world: World) -> void:
 	GameState.pack.add_item(Garrison.doc()["item"])
 	GameState.mark_dirty()
 	Sound.play("pickup")
-	world.messages.flash(Controls.say(Text.t("Under the order book lay the captain's register: seven names. Open it down in the cellars with {key:register}.")))
+	world.messages.flash(Controls.say(Text.t("Under the order book lay the captain's register: seven names, all of them down in the cellars. Open it with {key:register}.")))
 
 
 ## The Next line down here till the seven are told: to the nearest on this

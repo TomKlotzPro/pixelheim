@@ -2,6 +2,8 @@
 # tools/flows.txt.
 # The captain's order book read, his register is in the pack.
 register-found | --map keep --at 7,6 --seen hale_order_book --wait 2.5 | map=keep plate=Under the order book lay the captain.* | dungeon story
+# And its key opens it right there, no need to be down the stair.
+register-key | --map keep --at 7,6 --seen hale_order_book --wait 2.5 --keys r | map=keep open=register_screen | dungeon story screen
 # At his post, the right name: he goes, his lamp lights over the stair.
 watch-right | --map cellars --at 3,24 --seen hale_order_book --wait 2 --call right --keys e,e,e --wait 4 | map=cellars open=none garrison=1/3 down price 0 struck 0 | dungeon story
 # A side quest followed keeps the Next line down here, as it does everywhere.
@@ -21,7 +23,7 @@ watch-old | --map cellars --at 40,3 --hunted hollow_captain --walk u fades | map
 watch-page | --map cellars --at 3,24 --walk u --seen hale_order_book --wait 2 --keys e,e,s,wait,e,wait,wait,e,wait,wait,e --wait 4 | map=cellars open=none garrison=1/3 down price 0 struck 0 | dungeon story screen
 watch-page-wrong | --map cellars --at 3,24 --walk u --seen hale_order_book --wait 2 --keys e,e,s,s,e,e --wait 1.5 | map=cellars open=none garrison=0/3 down price 2 struck 0 | dungeon story screen
 # Struck, he takes a step back and looks, which is said next: no more comes of it.
-watch-struck | --map cellars --at 3,24 --walk u --keys j --wait 0.5 | map=cellars garrison=0/3 down price 0 struck 1 mobs=18 log=.*He takes one step back.* | dungeon combat
+watch-struck | --map cellars --at 3,24 --walk u --keys j --wait 0.5 | map=cellars garrison=0/3 down price 0 struck 1 mobs=18 plate=.*He takes one step back.* | dungeon combat
 # The captain calls a watch that nobody is left in; and, down, he signs for the seven.
 hall-silence | --map cellars_hall --at 28,8 --level 14 fight --foe hollow_captain --foe-left 0.45 --seen relieved:dunn,relieved:cobb,relieved:hask,relieved:ness,relieved:orrin,relieved:fitch,relieved:tully --wait 4 | map=cellars_hall mobs=5 log=.*Nobody comes.* | dungeon combat story
 hall-signed | --map cellars_hall fight slay --foe hollow_captain --seen relieved:dunn,relieved:cobb,relieved:hask,relieved:ness,relieved:orrin,relieved:fitch,relieved:tully --keys e,e,e,e,e --wait 0.5 | map=cellars_hall open=none stood=1 | dungeon combat story

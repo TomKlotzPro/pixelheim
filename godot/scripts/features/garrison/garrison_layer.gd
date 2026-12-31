@@ -2,9 +2,10 @@ class_name GarrisonLayer
 extends MapLayer
 ## areas: dungeon story +cellars* +greyhold*
 ## The garrison's posts, their portcullis and the hall's lights, on the floors
-## of the Greyhold cellars (GarrisonPosts); and over them the keep's seven
-## windows, dark these fifty years, one more lit every night for each man who
-## has been told that the watch is over.
+## of the Greyhold cellars (GarrisonPosts), and the register's key in the keep
+## too, where it is found; and over them the keep's seven windows, dark these
+## fifty years, one more lit every night for each man who has been told that
+## the watch is over.
 
 const FORT := "greyhold"
 const KEEP := "keep"
@@ -16,6 +17,8 @@ const HALO_PEAK := 0.5
 func build(view: MapView, slices: Slicer) -> void:
 	if String(Depths.floor_of(view.data.id).get("dungeon", "")) == "cellars":
 		slices.add("garrison", func() -> void: view.dungeon_objects.add_child(GarrisonPosts.new(view)))
+	elif view.data.id == KEEP:
+		slices.add("garrison", func() -> void: view.under.add_child(GarrisonPosts.new(view)))
 	elif view.data.id == FORT:
 		slices.add("garrison", _light_the_keep.bind(view))
 

@@ -32493,7 +32493,7 @@ msgid "Two of the others heard that, and they don't know you."
 msgstr ""
 
 #: scripts/features/garrison/garrison_posts.gd
-msgid "Under the order book lay the captain's register: seven names. Open it down in the cellars with {key:register}."
+msgid "Under the order book lay the captain's register: seven names, all of them down in the cellars. Open it with {key:register}."
 msgstr ""
 
 #: scripts/features/hill/hill_screen.gd
