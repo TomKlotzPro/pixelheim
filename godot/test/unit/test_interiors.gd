@@ -212,14 +212,16 @@ func _nearness(piece: Dictionary) -> float:
 
 ## The pixels `piece` draws, read once.
 func _mask(masks: Dictionary, piece: Dictionary) -> BitMap:
-	if not masks.has(piece["name"]):
+	# Two groups of homes may each have a chair of the same name.
+	var key := [piece["family"], piece["name"]]
+	if not masks.has(key):
 		var picture := WorldArt.texture(piece["family"], piece["name"])
 		if not masks.has(piece["family"]):
 			masks[piece["family"]] = picture.atlas.get_image()
 		var mask := BitMap.new()
 		mask.create_from_image_alpha((masks[piece["family"]] as Image).get_region(Rect2i(picture.region)))
-		masks[piece["name"]] = mask
-	return masks[piece["name"]]
+		masks[key] = mask
+	return masks[key]
 
 
 ## Something stands on every fixture's cell, and what the hero uses by facing
