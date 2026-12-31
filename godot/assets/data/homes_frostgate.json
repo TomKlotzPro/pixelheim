@@ -66,10 +66,12 @@
           "id": "home_skis_brother_up",
           "sprite": "home_frost_brother",
           "hours": [18, 19],
-          "x": 9,
-          "y": 7,
-          "face": "down",
-          "line": "Supper. Or breakfast. It comes out of the same pot, so nobody has ever had to decide."
+          "x": 11,
+          "y": 6,
+          "face": "right",
+          "line": "Supper. Or breakfast. It comes out of the same pot, so nobody has ever had to decide.",
+          "seat": [189, 100],
+          "pose": "sit"
         },
         {
           "id": "home_skis_cat",

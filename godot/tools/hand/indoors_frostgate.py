@@ -4,9 +4,6 @@ python -B indoors_frostgate.py: draws them all again from nothing: indoors_frost
 import rooms
 from furniture import *
 
-FUR = key(ivory='01234')
-WOAD = key(woad='abcde', madder='ABCDE', ivory='pqrst', straw='uvwxy')
-
 
 # ---- walls of whole trunks
 
@@ -316,8 +313,8 @@ def frost(c, x, y, rows, lamp, flip=False):
                 c.dot(x + i, y + j, C('ice', 5)); c.glow[y + j, x + i] = C('flame', 3) if far < 3.4 else C('amber', 4) if far < 5 else C('copper', 4) if far < 6.4 else C('hoar', 2 if j > 1 else 1)
 
 
-def window_frost(kind):
-    """Small panes, frost grown up them in ferns; the sill has a candle for whoever is still on the pass, or a lily that likes the draught."""
+def window_vigil():
+    """Small panes, frost grown up them in ferns, and a candle on the sill for whoever is still on the pass."""
     c = Cel(22, 34)
     paint = 'madder'
     c.rect(1, 4, 20, 21, C(paint, 2)); c.rect(1, 4, 20, 4, C(paint, 4)); c.rect(1, 4, 1, 21, C(paint, 3)); c.rect(20, 5, 20, 21, C(paint, 0)); c.rect(3, 6, 18, 20, C(OAK, 0))
@@ -326,19 +323,15 @@ def window_frost(kind):
         for x in range(4, 18):
             q = 'a' if x + y < 17 else 'b' if x + y < 27 else 'c'
             c.dot(x, y, day[q]); c.glow[y, x] = C('blue', 1 if x + y < 26 else 0)
-    lamp = (14, 14) if kind == 'candle' else (40, 14)
     for x, y, rows, flip in ((4, 13, FERN, False), (10, 13, FERN, True), (4, 7, FERN[::-1][2:5], False), (10, 7, FERN[::-1][3:6], True)):
-        frost(c, x, y, rows, lamp, flip)
+        frost(c, x, y, rows, (14, 14), flip)
     c.rect(10, 6, 11, 20, C(paint, 2)); c.rect(10, 6, 10, 20, C(paint, 3)); c.rect(11, 7, 11, 20, C(paint, 0)); c.rect(4, 13, 17, 13, C(paint, 1))
     c.rect(1, 21, 20, 22, C(T, 3)); c.rect(1, 21, 20, 21, C(T, 5)); c.rect(2, 23, 19, 23, C(T, 0))
-    if kind == 'candle':
-        c.rect(13, 20, 16, 21, C('gilt', 1)); c.rect(13, 20, 15, 20, C('gilt', 3)); candle(c, 14, 19, 4)
-    else:
-        c.map(12, 10, ['..w.w...', '.wiyiw..', '..wyw.w.', '...m.wyw', '.m.m..w.', '.mmm.m..', '..mmmm..', '.rrrrrr.', '.rqqqqp.', '..rqqp..', '..rqpp..'], {'w': (C('ice', 5), C('hoar', 4)), 'i': (C('ice', 3), C('hoar', 3)), 'y': (C('straw', 3), C('straw', 2)), 'm': C('moss', 2), 'r': C('tan', 3), 'q': C('tan', 2), 'p': C('tan', 1)})
+    c.rect(13, 20, 16, 21, C('gilt', 1)); c.rect(13, 20, 15, 20, C('gilt', 3)); candle(c, 14, 19, 4)
     return c, {'foot': [11, 33], 'hung': True, 'panes': [4, 7, 14, 13]}
 
 
-def dresser_painted():
+def dresser_painted(frame):
     """Blue, then red, then flowers on the red: it was a plain cupboard until the winter of the long snow. Salves above, everybody's scarves below."""
     c, yy, xx, cx, y1 = piece(2, 1, 32)
     B, R_ = 'woad', 'madder'
@@ -347,8 +340,8 @@ def dresser_painted():
         c.rect(6, y, 27, y, C(B, 3)); c.rect(6, y + 1, 27, y + 1, C(B, 0))
     for x, ramp, t in ((8, 'ash', 4), (13, 'tan', 3), (18, 'ash', 3), (23, 'moss', 3)):                                      # salves, a rag tied over each
         jar(c, x, 14, ramp, t, 4, 5); c.rect(x, 9, x + 3, 9, C((R_, B, 'ivory', R_)[x % 4], 3))
-    for k, x in enumerate((7, 14, 21)):                                                                                    # plates on their rims
-        lay(c, lambda n: n.map(x, 17, ['.4554.', '45aa53', '4aaaa3', '45aa53', '.3332.'], {**{q: C('plaster', int(q)) for q in '2345'}, 'a': C((B, R_, B)[k], 2)}), line=(OAK, 0))
+    for k, x in enumerate((7, 14)):                                                                                    # plates on their rims
+        lay(c, lambda n: n.map(x, 17, ['.4554.', '45aa53', '4aaaa3', '45aa53', '.3332.'], {**{q: C('plaster', int(q)) for q in '2345'}, 'a': C((B, R_)[k], 2)}), line=(OAK, 0))
     c.rect(4, 26, 29, 28, C(B, 2)); c.rect(3, 26, 30, 26, C(B, 4)); c.rect(3, 27, 30, 27, C(B, 3)); c.rect(3, 28, 30, 28, C(B, 0)); worn(c, 3, 30, 26, 9, 5)
     for x in (6, 17):
         c.rect(x, 31, x + 9, y1 - 4, C(R_, 2)); c.rect(x, 31, x + 9, 31, C(R_, 0)); c.rect(x, 31, x, y1 - 4, C(R_, 0)); c.rect(x + 1, y1 - 4, x + 9, y1 - 4, C(R_, 3)); c.rect(x + 9, 32, x + 9, y1 - 4, C(R_, 3))
@@ -361,7 +354,8 @@ def dresser_painted():
         c.dot(x, 5, C('straw', 2)); c.dot(x + 2, 5, C(R_, 3))
     lay(c, lambda n: n.map(6, 0, ['...22222....', '..2333332...', '.233443331..', '.222222222..'], {q: C('hide', int(q)) for q in '1234'}))   # a hatbox, a basket
     lay(c, lambda n: n.map(20, 1, ['.w.a.w..', 'wwaaaww.', '34343432'], {'w': C('ivory', 3), 'a': C('madder', 3), **{q: C('thatch', int(q)) for q in '234'}}))
-    return stand(c, 2, 1)
+    c.rect(22, 24, 26, 25, C('gilt', 1)); c.rect(22, 24, 25, 24, C('gilt', 3)); f = candle(c, 24, 23, 3, frame)
+    return c, f
 
 
 def poles_snow():
@@ -470,11 +464,11 @@ def painted(piece, ramp):
 
 
 def skis():
-    stoves, tables, trestles = [stove_tiled(i) for i in range(6)], [table_two(i) for i in range(4)], [skis_trestles(i) for i in range(4)]
+    dressers, stoves, tables, trestles = [dresser_painted(i) for i in range(4)], [stove_tiled(i) for i in range(6)], [table_two(i) for i in range(4)], [skis_trestles(i) for i in range(4)]
     return {'stove_tiled': stand(stoves, 5, 1, flame=[23, 40], burns='hearth', steam=[29, 12]), 'bed_box': bed_box(), 'covers_box': bedclothes(bed_box, 10, 27, 37, 50, ('plaster', 3)),
             'skis_trestles': stand([c for c, _ in trestles], 4, 1, flame=trestles[0][1]), 'table_two': stand([c for c, _ in tables], 2, 2, flame=tables[0][1], steam=[10, 10]),
-            'wheel_wool': wheel_wool(), 'mittens_line': mittens_line(), 'slate_notes': slate_notes(), 'window_frost': window_frost('lily'), 'window_vigil': window_frost('candle'),
-            'dresser_painted': dresser_painted(), 'poles_snow': poles_snow(), 'trough_lilies': trough_lilies(), 'boots_row': boots_row(), 'rug_rag': rug_rag(), 'rug_fleece': rug_fleece(),
+            'wheel_wool': wheel_wool(), 'mittens_line': mittens_line(), 'slate_notes': slate_notes(), 'window_vigil': window_vigil(),
+            'dresser_painted': stand([c for c, _ in dressers], 2, 1, flame=dressers[0][1]), 'poles_snow': poles_snow(), 'trough_lilies': trough_lilies(), 'boots_row': boots_row(), 'rug_rag': rug_rag(), 'rug_fleece': rug_fleece(),
             'chair_right_painted': painted(chair('right'), 'madder'), 'chair_left_painted': painted(chair('left'), 'woad')}
 
 
@@ -815,7 +809,7 @@ def hearth_open(frame):
     for i, (x, y) in enumerate(((35, 22), (39, 24), (44, 22), (47, 23), (41, 22))):                                                    # carrot, leek, something with an opinion
         pot.dot(x + (frame // 2 + i) % 2, y, C(('ember', 'moss', 'amber', 'ember', 'moss')[i], (4, 4, 4, 4, 3)[i]))
     pot.line(48, 22, 55, 12, C(T, 4)); pot.line(49, 22, 56, 12, C(T, 2))
-    pot.ink() if hasattr(pot, 'ink') else ink(pot)
+    ink(pot)
     c.put(pot, 0, 0); c.glow = np.where(pot.c >= 0, -1, c.glow)
     for x, ramp in ((14, 'ash'), (22, 'ash'), (60, 'tan')):                                                                            # bowls kept warm on the kerb
         lay(c, lambda n: n.map(x, 54, ['.3443.', '3wwww3', '233332', '.2222.'], {**{q: C(ramp, int(q)) for q in '234'}, 'w': C('amber', 2)}), line=(S, 0))
@@ -997,7 +991,7 @@ def seat_fur():
     return stand(c, 1, 1)
 
 
-def table_pass():
+def table_pass(frame):
     """The pass, drawn on a hide and corrected every spring: red for where he found somebody, and one blue, where somebody found him."""
     c, yy, xx, cx, y1 = piece(3, 2, 6)
     for x in (4, 42):
@@ -1012,9 +1006,9 @@ def table_pass():
     for x, y in ((14, 14), (20, 12), (27, 13), (31, 11)):
         c.map(x, y, ['R', 'k'], {'R': C('ember', 3), 'k': C('boot', 1)})
     c.map(24, 13, ['B', 'k'], {'B': C('woad', 2), 'k': C('boot', 1)})
-    lay(c, lambda n: n.map(40, 7, ['.899.', '8www7', '9wRw8', '8wkw7', '.777.'], {**{q: C('gilt', int(q) - 6) for q in '789'}, 'w': C('plaster', 4), 'R': C('ember', 3), 'k': C('slate', 1)}), line=('oak', 0))   # his compass
-    lay(c, lambda n: n.map(41, 14, ['.ihg.', 'hFFFg', 'ihhgf', 'ihhgf', '.hgf.'], K), line=('oak', 0))
-    return stand(c, 3, 2)
+    lay(c, lambda n: n.map(41, 14, ['.899.', '8www7', '9wRw8', '8wkw7', '.777.'], {**{q: C('gilt', int(q) - 6) for q in '789'}, 'w': C('plaster', 4), 'R': C('ember', 3), 'k': C('slate', 1)}), line=('oak', 0))   # his compass
+    c.rect(41, 11, 45, 12, C('gilt', 1)); c.rect(41, 11, 44, 11, C('gilt', 3)); f = candle(c, 43, 10, 3, frame)
+    return c, f
 
 
 def logs_great():
@@ -1050,11 +1044,11 @@ def string_toe():
 
 
 def lodge():
-    books_, sledges = [lectern_book(i) for i in range(4)], [sledge_rescue(i % len(FLAMES)) for i in range(4)]
+    maps_, books_, sledges = [table_pass(i) for i in range(4)], [lectern_book(i) for i in range(4)], [sledge_rescue(i % len(FLAMES)) for i in range(4)]
     return {'hearth_open': stand([hearth_open(i) for i in range(6)], 5, 2, flame=[41, 46], burns='hearth', steam=[43, 21]), 'bed_fur': bed_fur(), 'covers_fur': bedclothes(bed_fur, 8, 29, 25, 39, ('wine', 2)),
             'bed_bunk': bed_bunk(), 'covers_bunk': bedclothes(bed_bunk, 5, 16, 17, 32, ('plaster', 3)), 'bunk_blue': bunk('woad', 1, 543), 'bunk_made': bunk('moss', 2, 545, True),
             'antlers_coats': antlers_coats(), 'ropes_wall': ropes_wall(), 'window_lodge': window_lodge(), 'pegs_lost': pegs_lost(), 'lectern_book': stand([c for c, _ in books_], 1, 1, flame=books_[0][1]),
-            'sledge_rescue': stand([c for c, _ in sledges], 4, 1, flame=sledges[0][1]), 'tub_toes': tub_toes(), 'seat_fur': seat_fur(), 'table_pass': table_pass(), 'logs_great': logs_great(), 'rug_fur': rug_fleece(5, 2, 'pelt', 3, 595, 9), 'string_toe': string_toe()}
+            'sledge_rescue': stand([c for c, _ in sledges], 4, 1, flame=sledges[0][1]), 'tub_toes': tub_toes(), 'seat_fur': seat_fur(), 'table_pass': stand([c for c, _ in maps_], 3, 2, flame=maps_[0][1]), 'logs_great': logs_great(), 'rug_fur': rug_fleece(5, 2, 'pelt', 3, 595, 9), 'string_toe': string_toe()}
 
 
 LOOKS = {'skis': (skis_wall, skis_floor, 'timber'), 'hut': (hut_wall, hut_floor, 'russet'), 'lodge': (lodge_wall, lodge_floor, 'oak')}
