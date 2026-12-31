@@ -22,12 +22,12 @@ static func of(sprite: String, line := "", smiles := [], grave := []) -> Texture
 
 ## The drawing of `sprite` as they are today, their face and their figure: Old
 ## Pell without his canary while she is lost. His thanks for her are said with
-## her back, before the quest closes with the talk. The crown's recruits, in the
-## cloth of the country's flag.
+## her back, before the quest closes with the talk. The crown's guard and its
+## recruits, in the cloth of the country's flag.
 static func drawn_as(sprite: String) -> String:
 	if sprite == "pell" and GameState.questing.thanked != "pell_canary" and not GameState.progression.quests.get("pell_canary", {}).get("done", false):
 		return "pell-alone"
-	return Realm.clothed(sprite, FigureArt.table("folk/folk.json"), GameState.settlement) if sprite.begins_with("recruit_") else sprite
+	return Realm.clothed(sprite, FigureArt.table("folk/folk.json"), GameState.settlement)
 
 
 ## The same face to put on a screen, `px` canvas pixels to an art pixel: a
