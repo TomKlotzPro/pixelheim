@@ -245,6 +245,9 @@ def tidy(idx, mask, times=1):
     return idx
 
 
+SLOPES = 0
+
+
 class Cel:
     """A piece on its own clear canvas. `glow`: codes shown as they are at night (a flame, a lit pane)."""
 
@@ -252,6 +255,22 @@ class Cel:
         self.w, self.h = w, h
         self.c = np.full((h, w), -1, int)
         self.glow = np.full((h, w), -1, int)
+        # what the seasons ask of it (snow.py), each as it was laid, so what is painted over it since has it no more: a roof's
+        # covering and which of its slopes it is, and what climbs a wall
+        self.roof, self.slope, self.leafy = (np.full((h, w), -1, int) for _ in range(3))
+        self.ups = {}  # and on what else looks up: {(x, y): (its code, how deep snow lies there)}
+
+    def roofed(self, mask):
+        """A slope of a roof, just covered."""
+        global SLOPES
+        SLOPES += 1
+        self.roof, self.slope = np.where(mask, self.c, self.roof), np.where(mask, SLOPES, self.slope)
+
+    def up(self, x0, x1, y, deep=1):
+        """A ledge just painted, both ends in: snow lies on it wherever nothing is painted over it afterwards."""
+        for x in range(max(0, int(x0)), min(self.w, int(x1) + 1)):
+            if 0 <= y < self.h:
+                self.ups[x, int(y)] = int(self.c[int(y), x]), deep
 
     @property
     def a(self):
@@ -303,6 +322,9 @@ class Cel:
         g = other.glow[y0 - y:y1 - y, x0 - x:x1 - x]
         self.glow[y0:y1, x0:x1] = np.where(o >= 0, g, self.glow[y0:y1, x0:x1])
         self.c[y0:y1, x0:x1] = np.where(o >= 0, o, self.c[y0:y1, x0:x1])
+        for mine, its in ((self.roof, other.roof), (self.slope, other.slope), (self.leafy, other.leafy)):
+            mine[y0:y1, x0:x1] = np.where(o >= 0, its[y0 - y:y1 - y, x0 - x:x1 - x], mine[y0:y1, x0:x1])
+        self.ups.update({(a + x, b + y): how for (a, b), how in other.ups.items()})
 
     def outline(self, code=INK):
         """The plum line round what stands (one pixel outside the shape)."""
@@ -384,6 +406,9 @@ def pack(family, pieces, folder=WORLD, wide=BAND, year=()):
     `facts` are in the piece's own pixels, at least "foot": [x, y], the middle of its base on the ground line.
     `year`: the same pieces once more for each other season, {name: cel or [cel]}, side by side in the one sheet: autumn's a
     BAND to the right of summer's, then winter's, and spring's where it has one of its own. The json tells where summer's are."""
+    if not year:
+        from snow import year as seasons
+        year = seasons(family, pieces)
     os.makedirs(folder, exist_ok=True)
     x = y = row = 0
     placed, about = [], {}

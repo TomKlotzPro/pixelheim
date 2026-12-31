@@ -54,6 +54,7 @@ def rubble(cel, x0, y0, x1, y1, seed, base=3, course=5, wide=(5, 11), mortar=Non
     """Field stones in dark mortar: no two alike, each lit on its top left, some asleep in one tone."""
     g = rng(seed)
     cel.rect(x0, y0, x1, y1, C('stone', max(0, base - 2) if mortar is None else mortar))
+    cel.roof[max(0, int(y0)):int(y1) + 1, max(0, int(x0)):int(x1) + 1] = -2  # stone on slates is a stack, not more roof
     y = y0
     while y <= y1:
         h = min(course + int(g.integers(-1, 2)), y1 - y + 1)
@@ -202,6 +203,7 @@ def unlit(key):
 def window(cel, x, y, rows=CASEMENT, lit=True, key=GLASS):
     """`x`, `y`: its frame's top left. CASEMENT 16 x 13, ATTIC 11 x 9, SLIT 8 x 12, OPEN 21 x 11."""
     cel.map(x, y, rows, key if lit else unlit(key))
+    cel.up(x, x + len(rows[0]) - 1, y + len(rows) - 2)
 
 
 def shutter(cel, x, y, h, w=5, lit=True, ramp='water'):
@@ -224,11 +226,13 @@ def door(cel, cx, y, ramp='blue', w=18, h=30, step=True, stone=False):
     y0 = y1 - h + 1
     if stone:
         cel.rect(x0 - 3, y0 - 4, x1 + 3, y1, C('stone', 2)); cel.rect(x0 - 3, y0 - 4, x1 + 3, y0 - 3, C('stone', 4)); cel.rect(x0 - 3, y0 - 4, x0 - 2, y1, C('stone', 4))
+        cel.up(x0 - 3, x1 + 3, y0 - 4)
         for k in range(y0 + 3, y1, 7):
             cel.rect(x0 - 3, k, x0 - 1, k, C('stone', 2)); cel.rect(x1 + 1, k, x1 + 3, k, C('stone', 1))
     else:
         cel.rect(x0 - 3, y0 - 3, x1 + 3, y1, C('timber', 2)); cel.rect(x0 - 3, y0 - 3, x1 + 3, y0 - 2, C('timber', 4))
         cel.rect(x0 - 3, y0 - 3, x0 - 2, y1, C('timber', 4)); cel.rect(x1 + 3, y0 - 2, x1 + 3, y1, C('timber', 0))
+        cel.up(x0 - 3, x1 + 3, y0 - 3)
     cel.rect(x0, y0, x1, y1, C(ramp, 2))
     n = w / 5
     for i in range(5):
@@ -265,7 +269,7 @@ def lantern(cel, x, y, left=False):
     Returns the flame's place, for "lamp"."""
     s = -1 if left else 1
     cel.line(x, y, x + 5 * s, y, C('stone', 1)); cel.dot(x, y + 1, C('stone', 1)); cel.dot(x + 5 * s, y + 1, C('stone', 1))
-    one = Cel(9, 11); one.map(1, 1, LANTERN, LANTERN_KEY); one.outline()
+    one = Cel(9, 11); one.map(1, 1, LANTERN, LANTERN_KEY); one.up(2, 6, 2); one.outline()
     x0 = x + 5 * s - 4
     cel.put(one, x0, y + 1)
     return [x0 + 4, y + 6]
@@ -274,7 +278,7 @@ def lantern(cel, x, y, left=False):
 def bracket(cel, x, y, left=False):
     """An iron arm to hang a board 18 x 14 from; `x`: the wall it leaves. Returns the board's top middle, for "sign"."""
     s = -1 if left else 1
-    cel.line(x, y, x + 20 * s, y, INK); cel.line(x + s, y - 1, x + 18 * s, y - 1, C('stone', 2)); cel.dot(x + 4 * s, y - 1, C('stone', 4))
+    cel.line(x, y, x + 20 * s, y, INK); cel.line(x + s, y - 1, x + 18 * s, y - 1, C('stone', 2)); cel.up(min(x, x + 18 * s) + 1, max(x, x + 18 * s) - 1, y - 1); cel.dot(x + 4 * s, y - 1, C('stone', 4))
     cel.dot(x + 21 * s, y - 1, INK); cel.dot(x + 21 * s, y - 2, C('stone', 2))  # its curl
     cel.line(x, y + 5, x + 5 * s, y + 1, INK)
     return [x + 11 * s, y + 1]
@@ -282,7 +286,7 @@ def bracket(cel, x, y, left=False):
 
 def leafy(cel, spots, seed, tones=(3, 4, 5), flowers=None, ramp='leaf'):
     """Climbers and small bushes: overlapping leaves of three pixels, dark ones first. `spots`: (x, y, radius, how many)."""
-    g = rng(seed)
+    g, was = rng(seed), cel.c.copy()
     shape = [((0, 0), (1, 0), (0, 1)), ((0, 0), (1, 0), (1, 1)), ((0, 0), (0, 1), (1, 1)), ((0, 0), (1, 0), (2, 0), (1, 1))]
     for k, t in enumerate(tones):
         for x, y, r, n in spots:
@@ -291,6 +295,7 @@ def leafy(cel, spots, seed, tones=(3, 4, 5), flowers=None, ramp='leaf'):
                 px, py = x + d * np.cos(a) - k * .5, y + d * np.sin(a) - k * .6
                 for dx, dy in shape[g.integers(4)]:
                     cel.dot(px + dx, py + dy, C(ramp, t))
+    cel.leafy = np.where(cel.c != was, cel.c, cel.leafy)
     for x, y in flowers or []:
         cel.dot(x, y, C('red', 4)); cel.dot(x + 1, y, C('red', 3)); cel.dot(x, y + 1, C('red', 3)); cel.dot(x + 1, y + 1, C('red', 2))
 
@@ -343,6 +348,7 @@ def tiled(cel, mask, down, across, base, seed, ramp='tile', busy=None, lip=LIP):
     t = np.where(~gap & (u == 6) & (v > 0) & d, t - 1, t)
     t = np.where(~gap & (v == lip[u]) & d & (u < 5), t + 1, t)
     cel.fill(mask, ramp, t)
+    cel.roofed(mask)
     return rr, cc, t
 
 
@@ -440,6 +446,7 @@ def straw(cel, x0, x1, top, foot, seed, brows=(), hip=15, sun=.25, ramp='thatch'
         near = m & (np.exp(-((xx - bx) / (bw * 1.2)) ** 4) > .3) & (yy > edge - 13) & (yy < edge - 4)
         cel.shade(near & (xx < bx) & (noise(h, w, 2, seed + 3, 6) > .35), 1)
         cel.shade(near & (xx > bx + 8) & (noise(h, w, 2, seed + 4, 6) > .3), -1)
+    cel.roofed(m)
     lip = m & (yy > edge - 6)
     ends = noise(h, w, 1.3, seed + 5, 4)
     cel.fill(lip, ramp, np.where(yy > edge - 1, 0, np.where(yy > edge - 5, np.where(ends > .62, 2, 1), np.where(ends > .4, 5, 4))))
@@ -465,6 +472,7 @@ def chimney(cel, x, top, foot, seed, w=14):
     cel.fill((yy >= foot - 2) & (yy <= foot) & (xx >= x - 1) & (xx <= x1 + 1), 'stone', np.where(yy == foot - 2, 3, 1))
     cel.rect(x - 2, top, x1 + 2, top + 5, C('stone', 2)); cel.rect(x - 2, top, x1 + 2, top + 2, C('stone', 4))
     cel.rect(x + 1, top, x1 - 1, top + 1, INK)
+    cel.up(x - 2, x, top, 2); cel.up(x1, x1 + 2, top, 2)
     cel.rect(x - 2, top + 6, x1 + 2, top + 6, C('stone', 0))
     return [x + w // 2, top]
 

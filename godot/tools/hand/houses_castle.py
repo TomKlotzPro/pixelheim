@@ -313,6 +313,7 @@ def bell_tower(c, Y, cx=437):
     streak = noise(c.h, c.w, 2.2, 52, 26)
     one.fill(spire, 'tide', np.select([u < -.62, u < -.1, u < .42, u < .78], [5, 4, 4, 3], 2) - (streak > .66) * 1 - seam * 1)
     one.fill(spire & (streak < .2) & (f > .35) & (u < .5), 'copper', 2)
+    one.roofed(spire)
     one.shade(spire & (yy > foot - 2), -1)
     one.fill((yy == foot + 1) & (np.abs(xx - cx) < 20), 'ink', 0)
     one.rect(cx, tip - 7, cx, tip + 2, C('amber', 3)); one.map(cx - 4, tip - 11, ['..a......', '.aab...bb', 'aaaabbbb.', '..aabbb..', '....b....'], {'a': C('amber', 4), 'b': C('amber', 2)})  # a cock, that turns with the wind when it feels like it
