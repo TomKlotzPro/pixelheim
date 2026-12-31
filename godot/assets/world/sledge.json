@@ -1,0 +1,12 @@
+{
+  "pole": {"at": [1008, 300, 30, 58], "frames": 2, "foot": [10, 52], "lamp": [10, 7]},
+  "ramp": {"at": [868, 450, 58, 30], "frames": 1, "foot": [29, 23]},
+  "rimefang_breath": {"at": [0, 0, 168, 150], "frames": 2, "foot": [84, 116]},
+  "rimefang_leap": {"at": [336, 0, 168, 150], "frames": 4, "foot": [84, 116]},
+  "rimefang_look": {"at": [0, 150, 168, 150], "frames": 2, "foot": [84, 116]},
+  "rimefang_pant": {"at": [336, 150, 168, 150], "frames": 4, "foot": [84, 116]},
+  "rimefang_run": {"at": [0, 300, 168, 150], "frames": 6, "foot": [84, 116]},
+  "sledge_back": {"at": [0, 450, 62, 54], "frames": 7, "foot": [31, 36]},
+  "sledge_front": {"at": [434, 450, 62, 54], "frames": 7, "foot": [31, 36]},
+  "stub": {"at": [926, 450, 30, 20], "frames": 3, "foot": [15, 16]}
+}

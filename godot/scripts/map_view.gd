@@ -49,6 +49,9 @@ const DARK_PAD := 32
 const AWAY := 100000
 ## The dark beyond a room's walls and a dungeon's rock.
 const DARK := Color("0b0a0e")
+## The style of the glass mountain, twenty thousand cells its own layer draws
+## under the view as it goes by (SledgeSlope), and no other layer.
+const SLOPE := "slope"
 
 var data: MapData
 ## What stands among the actors goes here: this drawing's own y-sorted layer
@@ -344,6 +347,8 @@ func plan(arrival_at: Vector2i) -> Vector2i:
 ## gate, the props, the blocking scatter.
 func planning(arrival_at: Vector2i, slices: Slicer) -> void:
 	arrival = arrival_at
+	if data.style == SLOPE:
+		return
 	if data.id in PunyTerrain.SKYLINE_MAPS:
 		KeptGround.skyline_working(data, slices)
 	slices.add("plan_houses", SettlementsLayer.plan_houses.bind(self))
@@ -384,6 +389,10 @@ static func parts_of(slices: Slicer) -> Dictionary:
 ## at all and no map grew a tree.
 func building(root: Node, slices: Slicer) -> void:
 	slices.add("ground_setup", _setup.bind(root))
+	if data.style == SLOPE:
+		_layers["lights"].build(self, slices)
+		_feature_layers["sledge"].build(self, slices)
+		return
 	# The ground's slot is a dungeon's, a room's or the open air's, each layer
 	# adding its units only on its own kind of map.
 	for part: String in ["dungeon", "rooms", "ground", "blockers", "signs"]:

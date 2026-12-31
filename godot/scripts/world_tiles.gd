@@ -42,6 +42,10 @@ const TILE_INFO := {
 	# where a cart stands on one, and rocks fallen on one (MineCarts); the
 	# Greyhold cellars' watch bells (WatchBells).
 	"glaze": true, "ford": true, "raft": true, "track": true, "cart": true, "rubble": true, "bell": false,
+	# The slope down from the glass hall (SledgeRun): snow that holds a
+	# sledge back, a jump over a crevasse, a column of ice that breaks, a
+	# pine, and a gate's pole.
+	"powder": true, "ramp": true, "ice_column": false, "pine": false, "ski_pole": true,
 }
 
 ## Terrain the Puny World ground draws (PunyTerrain, PIX-130).

@@ -1,0 +1,82 @@
+extends GutTest
+## The run down the glass mountain on Aske's old sledge (SledgeRun): a way
+## through every stretch of it at full speed, the same steering at any number
+## of ticks, a knock that costs and never ends it, and a gate to come back to.
+
+var _map: MapData
+
+
+func before_all() -> void:
+	_map = MapData.load_by_id(SledgeRun.MAP)
+
+
+## A run driven by one who knows the slope, at `ticks` a second, pushing
+## `push`: how it went.
+func _driven(ticks: int, push: float, company := "") -> SledgeRun:
+	var run := SledgeRun.new(_map, company)
+	run.met.connect(func(what: String, _where: Vector2, _how: String) -> void:
+		if what == "lost":
+			run.again())
+	var ways := SledgeRun.ways_down(_map)
+	while not run.done and run.seconds < 200.0:
+		run.step(1.0 / ticks, run.steered(ways), push)
+	return run
+
+
+func test_every_stretch_has_a_way_through() -> void:
+	var ways := SledgeRun.ways_down(_map)
+	for y in range(_map.spawn.y, ways.size()):
+		var open := 0
+		for i in ways[y]:
+			open += i
+		if open < 2:
+			fail_test("row %d: no way down from there" % y)
+			return
+	assert_eq(ways[_map.spawn.y][_map.spawn.x * 2], 1, "and one from the top")
+
+
+func test_it_comes_down_at_every_pace_in_about_a_minute() -> void:
+	for push: float in [-1.0, 0.0, 1.0]:
+		var run := _driven(60, push)
+		assert_true(run.done, "down, pushed %s" % push)
+		assert_eq(run.falls, 0, "without once going out of life, pushed %s" % push)
+		assert_lt(run.knocks, 6, "few knocks for who knows the slope, pushed %s" % push)
+	assert_between(_driven(60, 0.0).seconds, 55.0, 85.0, "a minute or so by itself")
+
+
+func test_the_chase_is_got_through() -> void:
+	var run := _driven(60, 0.0, "chase")
+	assert_true(run.done)
+	assert_eq(run.falls, 0, "Rimefang doesn't stop who steers")
+
+
+## Held left, then right, then let go, at 30 ticks and at 60: the same line.
+func test_it_steers_the_same_at_any_number_of_ticks() -> void:
+	var ends: Array[Vector2] = []
+	for ticks: int in [30, 60]:
+		var run := SledgeRun.new(_map, "")
+		for i in ticks * 3:
+			var t := float(i) / ticks
+			run.step(1.0 / ticks, -1.0 if t < 0.6 else (1.0 if t < 1.4 else 0.0), 0.0)
+		ends.append(run.at)
+	assert_lt(ends[0].distance_to(ends[1]), 2.0, "%s and %s" % ends)
+
+
+func test_a_knock_costs_life_and_speed_and_never_the_run() -> void:
+	var run := SledgeRun.new(_map, "")
+	run.speed = SledgeRun.CRUISE
+	run.knock("rock", run.at)
+	assert_almost_eq(run.life, 1.0 - float(SledgeRun.KNOCKS["rock"]), 0.001)
+	assert_lt(run.speed, SledgeRun.CRUISE * 0.5)
+	run.knock("rock", run.at)
+	assert_eq(run.knocks, 1, "not twice at once")
+	watch_signals(run)
+	run.life = 0.05
+	run._grace = 0.0
+	run.gate = 1
+	run.knock("rimefang", run.at)
+	assert_signal_emitted(run, "met")
+	run.again()
+	assert_gt(run.life, 0.5)
+	assert_almost_eq(run.at.y, (run.gates[1] + 1.5) * SledgeRun.CELL, 0.1, "back at the last gate")
+	assert_eq(run.gates.size(), 3)
