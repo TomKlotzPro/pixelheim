@@ -43,6 +43,15 @@ func _flies() -> bool:
 	return _knows("wing")
 
 
+## Grown, and out of doors, it is there to be ridden (Ride): the hero's hand on it
+## is for indoors.
+func stroke() -> void:
+	if Ride.carries(self):
+		Ride.on(self)
+	else:
+		super()
+
+
 ## A few cells off its foe, and at it from there: on them all at once where they
 ## are many about the hero.
 func _fight(foe: Enemy, delta: float) -> void:

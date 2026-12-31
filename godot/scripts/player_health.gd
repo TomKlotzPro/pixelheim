@@ -75,7 +75,7 @@ func _slip() -> void:
 ## count once, like any pack's.
 func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool, shot: bool) -> void:
 	blow = 0
-	if invulnerable or hero.dead or (not grace and GameClock.played() < _nipped_until):
+	if invulnerable or hero.dead or hero.aloft or (not grace and GameClock.played() < _nipped_until):
 		return
 	var world := hero.world
 	if hero.moves.dodge_iframes or hero.stepping:

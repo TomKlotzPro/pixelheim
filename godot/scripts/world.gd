@@ -227,7 +227,7 @@ func _process(delta: float) -> void:
 	hud.update_edge()
 	hud.update_companion()
 	stage.tend_escort()
-	GameState.walk(player.position.distance_to(last_player_position) / TILE)
+	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft else 1.0))
 	last_player_position = player.position
 	# The dark is the world's own now (PIX-221: the LightRig), not a veil
 	# over it; the veil is left for the dawn's own fades.
@@ -249,6 +249,10 @@ func _process(delta: float) -> void:
 	hud.update_card()
 	hud.arrow.update_arrow(delta)
 	hud.update_clock()
+	# In the air nothing is underfoot, and no chapter begins (Ride).
+	if player.aloft:
+		player_cell = Packs.cell_of(player.position)
+		return
 	stage.watch_chapters(delta)
 	var cell := Ways.underfoot(map, player.position)
 	# In a feature's shallows the hero wades (PIX-548): by where they stand
