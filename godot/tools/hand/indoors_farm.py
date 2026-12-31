@@ -226,7 +226,7 @@ def gallery():
         n = int(g.integers(4, 10))
         for i in range(n):
             c.dot(x + (i > n // 2) * (1 if x % 2 else -1), 13 + i, C(STRAW, 5 if i < 3 else 4 if i < 6 else 3))
-    return windowed(hang(c, 6), 62, 2, 22, 10, reach=128, shafts=[66, 80])
+    return windowed(hang(c, 6), 62, 2, 22, 10, reach=128)
 
 
 def ladder_hay():
@@ -553,12 +553,12 @@ def threshing(c, worn):
         while y < c.h:
             n = int(g.integers(56, 104))
             t = 4 if abs(x + w / 2 - mid) < 34 or g.random() > .8 else 3
-            c.rect(x, y, x + w - 1, y + n - 1, C('hide', t)); c.rect(x, y, x, y + n - 1, C('hide', t + 1)); c.rect(x + w - 1, y, x + w - 1, y + n - 1, C('hide', t - 2)); c.rect(x, y + n - 1, x + w - 1, y + n - 1, C('hide', t - 2))
+            c.rect(x, y, x + w - 1, y + n - 1, C('oak', t)); c.rect(x, y, x, y + n - 1, C('oak', t + 1)); c.rect(x + w - 1, y, x + w - 1, y + n - 1, C('oak', t - 2)); c.rect(x, y + n - 1, x + w - 1, y + n - 1, C('oak', t - 2))
             for k in range(2):
                 sx, sy = x + 2 + int(g.integers(0, max(1, w - 5))), y + int(g.integers(4, n - 12))
-                c.rect(sx, sy, sx, sy + int(g.integers(6, 18)), C('hide', t - 1))
+                c.rect(sx, sy, sx, sy + int(g.integers(6, 18)), C('oak', t - 1))
             for sy in (y + 3, y + n - 5):
-                c.dot(x + 3, sy, C('hide', t - 2)); c.dot(x + w - 4, sy, C('hide', t - 2))
+                c.dot(x + 3, sy, C('oak', t - 2)); c.dot(x + w - 4, sy, C('oak', t - 2))
             y += n
         x += w
     nave = (xx >= x0) & (xx <= x1)
@@ -738,7 +738,7 @@ def grain_heap():
     top_ = y1 - 31 + np.sqrt(dx ** 2 + 20) * .76 + (noise(c.h, c.w, 6, 451, 60) - .5) * 2.2
     m = (yy >= top_) & (yy <= y1 - 8.5 * (dx / 32) ** 2 + (noise(c.h, c.w, 4, 453, 60) - .5) * 2)
     side = dx / (yy - y1 + 38) + (fine - .5) * .5                             # it falls away from its top on every side
-    c.fill(m, 'straw', np.select([side < -.42, side < .3], [3, 2], 1)); c.fill(m & (side < -.2) & (side > -.9) & (yy < y1 - 14), 'straw', np.where(fine > .4, 4, 3))
+    c.fill(m, 'straw', np.select([side < -.42, side < .3], [np.where(fine > .45, 3, 2), 2], 1)); c.fill(m & (side < -.2) & (side > -.9) & (yy < y1 - 14), 'straw', np.where(fine > .62, 4, np.where(fine > .3, 3, 2)))     # a tone kept back: the sun of the loft falls on it
     for a, b in ((-15, 9), (-5, 12), (7, 12), (16, 8)):                       # where it has slid
         x, y = cx - 3 + a * .35, y1 - 24 + abs(a) * .3
         for k in range(b):
@@ -918,9 +918,9 @@ def everything():
     out['hen_visit'] = stand([hen_visit(i) for i in range(2)], 1, 1, fps=1.2)
     out['lamb_basket'] = stand([lamb_basket(i) for i in range(2)], 2, 1, fps=1.5)
     out.update({f.__name__: f() for f in (bed_quilt, gallery, ladder_hay, desk_serra, trunk_letters, table_farm, beam_farm, dresser_farm, window_farm, rug_rag, boots_row, harvest, settle_farm, spinning_wheel, dairy, sheaves)})
-    out['stall_horse'] = windowed(stand([stall_horse(i) for i in (0, 0, 0, 1)], 5, 2, fps=1.5), 24, 8, 35, 25, reach=112, shafts=[26, 43, 60])
-    out['bay_loft'] = windowed(stand([bay_loft(i) for i in range(8)], 7, 2, fps=3), 38, 8, 38, 26, reach=160, shafts=[44, 58, 58, 72], moon=True)
-    out['stall_sow'] = windowed(stand([stall_sow(i) for i in range(4)], 5, 2, fps=1.5), 22, 8, 35, 25, reach=112, shafts=[24, 41, 58])
+    out['stall_horse'] = windowed(stand([stall_horse(i) for i in (0, 0, 0, 1)], 5, 2, fps=1.5), 24, 8, 35, 25, reach=104, shafts=[36])
+    out['bay_loft'] = windowed(stand([bay_loft(i) for i in range(8)], 7, 2, fps=3), 38, 8, 38, 26, reach=160, shafts=[46, 70], moon=True)
+    out['stall_sow'] = windowed(stand([stall_sow(i) for i in range(4)], 5, 2, fps=1.5), 22, 8, 35, 25, reach=104, shafts=[48])
     out['cart_hens'] = stand([cart_hens(i) for i in range(4)], 4, 2, fps=1.5)
     out['cow_milked'] = stand([cow_milked(i) for i in range(2)], 3, 1, fps=1.5)
     out['nave_post'], out['nave_lamp'] = nave_post(False), nave_post(True)
