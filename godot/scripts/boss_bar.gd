@@ -119,7 +119,7 @@ func showing() -> bool:
 ## What the bar reads (the report's `bossbar`): its foe's share of health,
 ## `fading` once that foe is out of the fight.
 func reading() -> String:
-	var shown := "%d%%" % percent(maxf(share, ghost_share)) if standing < 0 else "props %d" % standing
+	var shown := "%d%%" % percent(maxf(share, ghost_share)) if standing < 0 else "props " + str(standing)
 	return shown if _live() else "fading " + shown
 
 
