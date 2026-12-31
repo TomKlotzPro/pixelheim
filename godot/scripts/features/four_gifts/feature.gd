@@ -42,12 +42,15 @@ func every_second(world: World) -> void:
 		return
 	if world.map.id != FourGifts.hall(GameState.settlement):
 		return
-	var here := world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return FourGifts.is_guest(villager.data) and not villager.is_queued_for_deletion())
-	for guest: Npc in here:
-		if FourGifts.on(GameState):
+	if FourGifts.on(GameState):
+		for guest: Npc in _guests(world):
 			_dance(guest)
-		elif FourGifts.question(FourGifts.USHER, GameState).is_empty():
-			_see_out(world, guest, guest == here[0])
+	elif GameState.has_seen(FourGifts.HELD):
+		_see_out(world)
+
+
+static func _guests(world: World) -> Array:
+	return world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return FourGifts.is_guest(villager.data) and not villager.is_queued_for_deletion())
 
 
 ## Seven o'clock: the hall, lit, and the hero before the throne.
@@ -75,7 +78,6 @@ func _open_the_doors(world: World) -> void:
 static func _dance(guest: Npc) -> void:
 	if guest.has_meta("dances") or GameState.settings.reduce_motion:
 		return
-	guest.fete = true
 	var stood := guest.sprite.position
 	var side := 1 if (guest.home.x + guest.home.y) % 2 == 0 else -1
 	var dance := guest.sprite.create_tween().set_loops()
@@ -87,36 +89,48 @@ static func _dance(guest: Npc) -> void:
 	guest.set_meta("stood", stood)
 
 
-## Eleven: out by the door, and the mayor of the Town Hall back to his desk.
-func _see_out(world: World, guest: Npc, first: bool) -> void:
+## Eleven: out by the door, the nearest to it first and one after the other, or
+## two from either side of the carpet would come to it as one; the mayor of the
+## Town Hall back to his desk.
+func _see_out(world: World) -> void:
 	var door := FourGifts.door(world.map)
-	if guest.has_meta("dances"):
-		(guest.get_meta("dances") as Tween).kill()
-		guest.remove_meta("dances")
-		guest.sprite.position = guest.get_meta("stood")
-		guest.fete = false
-		if first:
-			world.messages.flash(FourGifts.data()["over"])
-	if world.map.id == FourGifts.TOWN_HALL and guest.data["who"] == "mayor":
-		var desk := Npcs.by_id("mayor", [])
-		guest.data = desk
-		guest.home = Vector2i(int(desk["x"]), int(desk["y"]))
-		guest.rest_face = "down"
-		guest.gather_at = guest.home
-	elif guest.cell == door:
-		guest.queue_free()
-	else:
-		guest.gather_at = door
+	var staying: Array = []
+	for guest: Npc in _guests(world):
+		if guest.cell == door:
+			guest.queue_free()
+		elif guest.gather_at == Npc.NOWHERE:
+			staying.append(guest)
+	if staying.is_empty():
+		return
+	if staying.size() == FourGifts.guests(GameState).size():
+		world.messages.flash(FourGifts.data()["over"])
+	var far := func(guest: Npc) -> int: return FourGifts.way(world.map, guest.cell, door, []).size()
+	staying.sort_custom(func(a: Npc, b: Npc) -> bool: return far.call(a) < far.call(b))
+	var first: Npc = staying[0]
+	if first.has_meta("dances"):
+		(first.get_meta("dances") as Tween).kill()
+		first.sprite.position = first.get_meta("stood")
+	first.gather_at = door
+	if world.map.id == FourGifts.TOWN_HALL and first.data["who"] == "mayor":
+		first.data = Npcs.by_id("mayor", [])
+		first.home = Vector2i(int(first.data["x"]), int(first.data["y"]))
+		first.rest_face = "down"
+		first.gather_at = first.home
 
 
 # --- The report's field ---------------------------------------------------------
 
-## How far it is, who is in this room for it, and which of the four things.
+## How far it is, how many cells those in this room for it stand on (two on one
+## are one short), and how many of the four things are drawn there.
 func field_gifts(report: HarnessReport) -> String:
 	var seen := GameState.progression
 	var lit := FourGifts.places().filter(func(place: Dictionary) -> bool: return FourGifts.found(place, seen)).size()
 	if lit == 0:
 		return ""
-	var here := report.world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return FourGifts.is_guest(villager.data) and not villager.is_queued_for_deletion())
-	var there: Array = report.world.view.room.get("pieces", []).filter(func(piece: Dictionary) -> bool: return piece.get("of", "") == FourGifts.GIVEN and not FourGifts.still_to_come(piece, GameState))
-	return "%s; here %d; there %d" % ["held" if FourGifts.HELD in seen.story_seen else "due" if FourGifts.due(GameState) else "found %d" % lit, here.size(), there.size()]
+	var stood := {}
+	for guest: Npc in _guests(report.world):
+		stood[Packs.cell_of(guest.position)] = true
+	var view := report.world.view
+	var drawn := (view.actors.get_children() + view.under.get_children() + view.ground.get_children()).map(func(node: Node) -> Variant: return node.get("position"))
+	var there: Array = view.room.get("pieces", []).filter(func(piece: Dictionary) -> bool: return piece.get("of", "") == FourGifts.GIVEN and piece["foot"] in drawn)
+	return "%s; here %d; there %d" % ["held" if FourGifts.HELD in seen.story_seen else "due" if FourGifts.due(GameState) else "found %d" % lit, stood.size(), there.size()]

@@ -11,7 +11,7 @@ extends TourScene
 ## How fast they walk, in the world's pixels a second, and how long after the one
 ## before each comes in.
 const PACE := 96.0
-const APART_S := 0.42
+const APART_S := 0.36
 ## From the hero's hands to theirs, over an arc so high.
 const FLIGHT_S := 0.55
 const RISE := 20.0
@@ -58,22 +58,19 @@ func _ready() -> void:
 ## from the Post) and what they give back; and the dance.
 func stops() -> Array[Dictionary]:
 	var said := FourGifts.data()
-	var stop := {"at": (_spots["view"] as Vector2) * MapView.TILE, "low": true, "sound": "ui_page"}
-	var out: Array[Dictionary] = []
-	for words: Dictionary in said["opens"]:
-		out.append(stop.merged(words))
-	out[0].merge({"set": self, "hero": middle, "stays": true, "sound": "bell_ring", "play": come_in, "seconds": 0.8}, true)
+	var stop := {"at": (_spots["view"] as Vector2) * MapView.TILE, "travel": 0.2, "low": true, "sound": "ui_page"}
+	var out: Array[Dictionary] = [stop.merged(said["opens"]).merged({"set": self, "hero": middle, "stays": true, "sound": "bell_ring", "play": come_in, "seconds": 0.4}, true)]
 	for i in FourGifts.places().size():
 		var place: Dictionary = FourGifts.places()[i]
 		var had := FourGifts.home(place, GameState.progression)
 		var takes := stop.merged({"line": place["takes"][0], "detail": place["takes"][1], "sound": "pickup", "play": hand_over.bind(i, had), "seconds": 0.0 if had else FLIGHT_S}, true)
-		var called := stop.merged({"line": place["call"], "play": call_up.bind(i, had), "seconds": 1.3})
+		var called := stop.merged({"line": place["call"], "play": call_up.bind(i, had), "seconds": 0.0})
 		if not had:
 			called["asks"] = [{"label": place["give"], "then": func() -> Dictionary: return takes}]
 		out.append(called)
 		if had:
 			out.append(takes)
-		out.append(stop.merged({"line": place["back"], "sound": "fund", "play": give_back.bind(i), "seconds": 0.4}, true))
+		out.append(stop.merged({"line": place["back"], "sound": "fund", "play": give_back.bind(i), "seconds": 0.0}, true))
 	out.append(stop.merged(said["closes"]).merged({"play": _finish_walks, "seconds": 0.2}))
 	return out
 
@@ -92,7 +89,7 @@ func come_in() -> void:
 
 ## `index` of the four up to the throne.
 func call_up(index: int, had: bool) -> void:
-	_finish_walks()
+	_settle(index)
 	var who := _who(index)
 	if who == null:
 		return
@@ -159,13 +156,21 @@ func give_back(index: int) -> void:
 ## Everything as the scene leaves it, however much of it was seen: as the tour
 ## goes (RevealScreen.on_done).
 func finish() -> void:
+	_settle(_to_come.size())
+	for guest in _guests:
+		guest.sync_to_physics = true
+
+
+## Everybody in their place and what the first `given` of the four brought set
+## down: Esc goes from name to name, over their way back.
+func _settle(given: int) -> void:
 	_finish_walks()
-	for i in _to_come.size():
+	_thing.hide()
+	for i in given:
 		_put_down(i)
 	for guest in _guests:
 		guest.show()
 		guest.place_at(guest.home)
-		guest.sync_to_physics = true
 
 
 func _put_down(index: int) -> void:

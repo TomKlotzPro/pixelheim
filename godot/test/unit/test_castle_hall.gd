@@ -23,14 +23,19 @@ func test_the_sun_walks_from_one_side_to_the_other() -> void:
 ## Godot lights a canvas item with the first Lights.PER_ITEM lights that reach
 ## it (test_night_light, which counts them at one hour): one left out of a block
 ## of the hall's shell stopped at its edge. The sun's walk, and at dusk the
-## candles are lit before it is out: room is kept for the hero's lantern.
+## candles are lit before it is out: room is kept for the hero's lantern. With
+## what the evening of the four gifts leaves there: two of them glow.
 func test_no_block_of_the_floor_is_lit_by_too_many() -> void:
 	var root: Node2D = add_child_autofree(Node2D.new())
 	var actors := Node2D.new()
 	root.add_child(actors)
 	var view := MapView.new(MapData.load_tiered(RoomArt.HOME, [], Crowning.CASTLE), actors)
+	var house: Dictionary = GameState.settlement.house
+	GameState.settlement.house = {"owned": true, "tier": Crowning.CASTLE, FourGifts.GIVEN: 1}
 	view.plan(view.data.spawn)
 	view.build(root)
+	GameState.settlement.house = house
+	assert_eq(view.room["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("of", "") == FourGifts.GIVEN).size(), 4, "the four gifts")
 	assert_eq(NaveLight.on(view).size(), NaveLight.ROWS.size(), "the high windows")
 	var lights := root.find_children("*", "PointLight2D", true, false)
 	var block := MapView.LIGHT_BLOCK * MapView.TILE

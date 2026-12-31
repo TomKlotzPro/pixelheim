@@ -1740,13 +1740,10 @@
         "item": "heir_cup",
         "mapId": "saltmere",
         "who": "saltmere_ola",
-        "call": "Saltmere! Ola the Fisher. I asked about the smell. It's the good coat.",
+        "call": "Saltmere! Ola the Fisher. The smell is her good coat.",
         "give": "Give the Silver Cup",
-        "takes": [
-          "(She fills it and drinks before anybody can say a word.) Tastes of dragon.",
-          "My gran told me about this cup every winter. I thought she'd made it up."
-        ],
-        "back": "And this is for your hall. It floats. We tried it in the soup."
+        "takes": ["(She fills it and drinks.) Tastes of dragon.", "My gran always said it was real."],
+        "back": "For your hall. It floats. We tried it in the soup."
       },
       {
         "item": "heir_pick",
@@ -1754,11 +1751,8 @@
         "who": "mines_garrick",
         "call": "Blackiron! Foreman Garrick. He has wiped his feet. Twice.",
         "give": "Give the Golden Pick",
-        "takes": [
-          "(He weighs it in one hand.) That's never gold. That's iron with gold paint on. We robbed them back!",
-          "My grandfather winked whenever he told that story. Forty years I've wondered why."
-        ],
-        "back": "And a lump of the deep seam, for you. It glows. We've stopped asking."
+        "takes": ["(He weighs it.) Painted iron! We robbed them back!", "So that's why Grandad always winked."],
+        "back": "A lump of the deep seam. It glows. We don't ask."
       },
       {
         "item": "heir_banner",
@@ -1766,11 +1760,8 @@
         "who": "greyhold_fenwick",
         "call": "Greyhold! Fenwick, marching. All of him in step.",
         "give": "Give the banner",
-        "takes": [
-          "(He unfolds it. A moth flies out, has a look at the room, and goes back in.)",
-          "This flew before the red cloaks. It never gave an order. It only said: you're home."
-        ],
-        "back": "And a shield for your wall. The dent's mine. I was asleep on it."
+        "takes": ["(He unfolds it. A moth flies out, looks round, and goes back in.)", "It never gave an order. It only said: you're home."],
+        "back": "For your wall. The dent's mine. I was asleep on it."
       },
       {
         "item": "heir_bell",
@@ -1778,11 +1769,8 @@
         "who": "frost_gunnar",
         "call": "The Frostgate! Gunnar, and a good deal of snow.",
         "give": "Give the Sled Bell",
-        "takes": [
-          "(He rings it, once. A long way off, a dog answers.) That's Greyhold's dog. Good ears.",
-          "Grandfather rang it in the snow so the wagons could find each other. (He looks round the hall.) Still works."
-        ],
-        "back": "And a lamp of ice. It doesn't melt. I carried it here in my hat, to be sure."
+        "takes": ["(He rings it. Far off, a dog answers.) Greyhold's. Good ears.", "It brought the wagons home in the snow. It still works."],
+        "back": "A lamp of ice. It won't melt. It came in my hat."
       }
     ],
     "asks": [
@@ -1809,14 +1797,8 @@
         "noLine": "As you wish. I'll go on announcing the pigeon."
       }
     ],
-    "opens": [
-      {
-        "line": "The whole Reach is at the door, and it's hungry.",
-        "detail": "Marta: \"I shut the shop for this. Somebody will want rope tonight, you'll see.\""
-      },
-      {"line": "Everybody wipes their feet. Nearly everybody.", "detail": "Dagny: \"I washed for this. I'd like it written down somewhere.\""}
-    ],
-    "closes": {"line": "The evening goes on till eleven. Nobody is in a hurry.", "detail": "There is one dance. It goes left, then right."},
+    "opens": {"line": "The whole Reach is at the door, and it's hungry.", "detail": "Marta: \"I shut the shop for this. Somebody will want rope.\""},
+    "closes": {"line": "The evening goes on till eleven. Nobody is in a hurry."},
     "over": "Eleven. They go home in twos and threes, and nobody has the right hat.",
     "guests": [
       {"who": "saltmere_marta", "says": "I shut the shop for this. (She has had three helpings.) Somebody will be wanting rope."},

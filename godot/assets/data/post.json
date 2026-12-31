@@ -60,7 +60,7 @@
     {"place": "morvax_forge", "ink": "lamp", "emblem": "anvil"}
   ],
   "dragon": {
-    "about": "PIX-326, the Post's step 7: the Dragon Post. Once the story is over (`opens`, a main quest step's kind of condition: Morvax's answer given), Fafnyr takes one piece of each day's post as the courier takes it from a box, the one going furthest (the latest page of the courier's book where its addressee stands; never one for the village, which is a walk), and flies it there: delivered as a word with its addressee would (the tip, a thing to keep, the book stamped, the roads counted, a reply into the satchel to carry back), said in the log (`flown`, with the place's name), and one day in three, by the day and the seed, a little on fire (`fire`, a line by the day). Nothing of it is saved: it happens as the box is emptied, once a day. After the story the threads go on too: Maren writes to the families once a week (a thread's `every`: it posts only on those mornings), Morvax from his bench or from his forge (a thread's `ending`: told only after that answer), Fafnyr on cheese, and the Kings' Vault's heirlooms go home as each floor's guardian falls, each to the family whose mark it carries (`mark`: the emblem of the page where its addressee stands).",
+    "about": "PIX-326, the Post's step 7: the Dragon Post. Once the story is over (`opens`, a main quest step's kind of condition: Morvax's answer given), Fafnyr takes one piece of each day's post as the courier takes it from a box, the one going furthest (the latest page of the courier's book where its addressee stands; never one for the village, which is a walk), and flies it there: delivered as a word with its addressee would (the tip, a thing to keep, the book stamped, the roads counted, a reply into the satchel to carry back), said in the log (`flown`, with the place's name), and one day in three, by the day and the seed, a little on fire (`fire`, a line by the day). Nothing of it is saved: it happens as the box is emptied, once a day. After the story the threads go on too: Maren writes to the families once a week (a thread's `every`: it posts only on those mornings), Morvax from his bench or from his forge (a thread's `ending`: told only after that answer), and Fafnyr on cheese. What the old kings took goes home in one evening, not by the post (FourGifts); a save made before may still have one in the satchel, with the emblem of its addressee's page on it (`mark`).",
     "opens": {"kind": "chosen"},
     "flown": "Dragon Post: Fafnyr takes the post for %s in his teeth and is gone over the roofs.",
     "fire": [
@@ -1510,10 +1510,7 @@
           "addressed": "Parcel for Foreman Garrick, from the hoard",
           "note": "A miner's pick, gold from one end to the other. Blackiron's mark is stamped on its head.",
           "words": ["Miner man. A pick made of gold. Gold is a stupid metal for a pick. Kings are stupid. It is yours. - F."],
-          "said": [
-            "Blackiron's pick! The kings taxed us in tools?",
-            "(He weighs it in one hand.) That's never gold. That's iron with gold paint on. We robbed them back!"
-          ]
+          "said": ["Blackiron's pick! The kings taxed us in tools?", "(He weighs it.) Painted iron! We robbed them back!"]
         },
         {
           "id": "heir_banner",

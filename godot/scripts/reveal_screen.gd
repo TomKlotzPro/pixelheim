@@ -24,9 +24,9 @@ extends Screen
 ## the town for the tour, low: whether its words are where the dock was,
 ## play: what happens there before the words, `seconds` long, hail: everybody
 ## hops for joy, far: whether the camera stands back to have it whole, the words
-## lower under it, asks: the answers it waits for, [{label, shows: what changes
-## in the world while it is the one lit, then: the stop that comes of it}],
-## lit: which of them first}]
+## lower under it, travel: how long it takes there at least, asks: the answers
+## it waits for, [{label, shows: what changes in the world while it is the one
+## lit, then: the stop that comes of it}], lit: which of them first}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
@@ -419,7 +419,7 @@ func _next() -> void:
 		_gather(stop)
 	var camera := world.camera_rig.camera
 	var to: Vector2 = stop.get("view", stop["at"])
-	var takes := 0.0 if GameState.settings.reduce_motion else maxf(TRAVEL, camera.global_position.distance_to(to) / PACE)
+	var takes := 0.0 if GameState.settings.reduce_motion else maxf(stop.get("travel", TRAVEL), camera.global_position.distance_to(to) / PACE)
 	_tour = camera.create_tween()
 	_tour.tween_property(camera, "global_position", to, takes).set_trans(Tween.TRANS_SINE)
 	_tour.parallel().tween_property(camera, "zoom", world.camera_rig.far() if stop.get("far", false) else world.camera_rig.near(), takes).set_trans(Tween.TRANS_SINE)

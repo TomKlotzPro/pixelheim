@@ -261,7 +261,7 @@ func keep_hours(arriving := false) -> void:
 		if villager.is_queued_for_deletion():
 			continue
 		folk.append(villager)
-		villager.fete = fete
+		villager.fete = fete or (FourGifts.is_guest(villager.data) and FourGifts.on(GameState))
 		# The crowd by the hour, never coming nor going in sight, nor onto the
 		# hero (a save made where one of them sits); the festival's own with it.
 		if villager.data.has("hours"):
