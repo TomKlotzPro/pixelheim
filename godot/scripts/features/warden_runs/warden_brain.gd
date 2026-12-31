@@ -350,11 +350,22 @@ func _leave() -> void:
 	telling = ""
 	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
 		if mob != enemy and not mob.dying and mob.hunting:
-			mob.route.bound_until = 0.0
-			mob.hunting = false
-			mob.run_off()
+			lets_be(mob)
 	_way_out = WardenLeaves.new(self)
 	add_child(_way_out)
+
+
+## `mob` off, whatever it was at dropped. One under the ground goes on digging,
+## and nobody sees it again: it came up behind the hero who watched.
+static func lets_be(mob: Enemy) -> void:
+	mob.route.bound_until = 0.0
+	mob.hunting = false
+	mob.wounds.interrupt(false)
+	if mob.faded and mob.trick != null:
+		mob.trick.died()
+		mob.queue_free()
+	elif EnemyState.allowed(mob.state, EnemyState.FLEE):
+		mob.run_off()
 
 
 ## For the report: what it does, the walls down, its runs, the blows that rang
