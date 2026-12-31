@@ -466,14 +466,40 @@ PILLOW = 24, 18  # a head on a pillow (abed.png): its cell, the middle of it MID
 ABED = 8         # how many of them a line, their eyes open, then shut
 
 
+def asleep(rows):
+    """Their eyes shut, each lid a line: a dot would still look at you."""
+    out = [list(r) for r in shut(rows)]
+    for j, r in enumerate(out):
+        eyes = [i for i, ch in enumerate(r) if ch == 'e']
+        for i in eyes:
+            for side in (-1, 1):
+                if r[i + side] == 'W' and out[j - 1][i + side] in 'Wf':  # a goblin's, with their whites
+                    r[i + side], out[j - 1][i + side] = 'e', 'f'
+            side = -1 if i < sum(eyes) / len(eyes) else 1
+            if r[i + side] in 'FfsSpP' and r[i - side] != 'e':
+                r[i + side] = 'e'
+    return [''.join(r) for r in out]
+
+
+NIGHTCAP = ['....cc3cd.....', '..cc33cd2dd...', '.cc33cd22ddv..', '.c33cd22ddvvv.', 'c33cd22ddv1vv.', '3333222222.1vv', '.222211111..1v', '............33']  # striped, its end hanging, a tuft on it
+
+
 def pillowed(who, eyes=None):
-    """Their head by itself, from the front; what of a beard hangs under the chin goes under the covers."""
+    """Their head by itself, from the front; what of a beard hangs under the chin goes under the covers. What they take off for
+    the night is patched out (`abed`), and who wears a hat has a `nightcap`: the row its band is on, the hat gone from there up."""
     k, c = key(who), Cel(*PILLOW)
     dx, rows = who['head'][0] if isinstance(who['head'][0], tuple) else (0, who['head'][0])
-    rows = patched(who.get('heads', {}).get(eyes, rows), who.get('faces', {}).get(eyes, ()))
-    head = shape(shut(rows) if eyes == 'shut' else rows, MID - (wide(rows) + 1) // 2 + dx, 0, k)
+    rows = patched(patched(who.get('heads', {}).get(eyes, rows), who.get('faces', {}).get(eyes, ())), who.get('abed', ()))
+    band, ramp = who.get('nightcap', (-1, 'ivory'))
+    head = shape(['.' * wide(rows) if j <= band else r for j, r in enumerate(asleep(rows) if eyes == 'shut' else rows)], MID - (wide(rows) + 1) // 2 + dx, 0, k)
     head.c = tidy(head.c, head.a & (head.c // 8 == k['h'] // 8))
-    c.put(head, PILLOW[0] // 2 - MID, PILLOW[1] - len(rows) + who.get('drop', 0))
+    x, y = PILLOW[0] // 2 - MID, PILLOW[1] - len(rows) + who.get('drop', 0)
+    c.put(head, x, y)
+    if band >= 0:
+        under = np.nonzero(head.a[band + 1])[0]
+        cap = Cel(*PILLOW)
+        cap.map((under.min() + under.max()) // 2 - 5 + x, band - 6 + y, NIGHTCAP, {'c': C('ivory', 4), 'd': C('ivory', 3), 'v': C('ivory', 2), **{str(t): C(ramp, t) for t in range(1, 4)}})
+        part(c, cap, C(ramp, 0))
     c.outline()
     return c
 

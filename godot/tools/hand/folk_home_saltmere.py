@@ -4,7 +4,7 @@ from folk_looks import APRON, HEM, R
 HOMES = {
     # nine years of evenings alone: a jersey against the cold, and a beard there has been time to plait
     'home_saltmere_keeper': dict(
-        build='man', skin='fair', H=('silver', 4), A=('tide', 3), C=('soot', 1), X=('amber', 3), sit='mug',
+        build='man', skin='fair', H=('silver', 4), A=('tide', 3), C=('soot', 1), X=('amber', 3), sit='mug', nightcap=(3, 'blue'),
         props={'mug': (R('wwv.. wvvV. wvv.V wvvV.'), (2, 2))},
         head=(R('''...XXxx....
                    ..XXXxxxz..

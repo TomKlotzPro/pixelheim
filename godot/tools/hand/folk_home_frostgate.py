@@ -5,6 +5,7 @@ HOMES = {}
 
 # A brown cap, a grey beard, a coat the colour of the weather: he came here not to be noticed. The feather was a present.
 HOMES['home_frost_hermit'] = dict(
+    nightcap=(5, 'glacier'),
     build='bent', skin='tan', H=('ash', 5), A=('slate', 3), C=('umber', 2), X=('hide', 3), drop=4, sit='talk',
     head=(R('''........R....
                ....XXxxR....

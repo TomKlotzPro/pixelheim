@@ -1,7 +1,7 @@
 # The baths and the counting house, over the river, from inside (Homes): who is in by day, and by night.
 homes-baths-in | --map town --at 103,11 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_baths cell=\(11,.[89]\) household=home_baths_elder,home_baths_grocer,home_baths_shawl | homes rooms
-homes-baths-night | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 3 --hour 23:30 | household=home_baths_cat | homes rooms
+homes-baths-night | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 3 --hour 23:30 | household=home_baths_cat,osmund:abed | homes rooms
 homes-counting-in | --map town --at 89,11 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_counting cell=\(8,.[89]\) household=home_counting_clerk,home_counting_visitor | homes rooms
-homes-counting-coin | --map town_counting --at 4,5 --town-tier 4 --house-tier 4 --day 3 --hour 23:30 --walk l --keys e --wait 0.6 --lang en | household=home_counting_dog plate=A.velvet.box.* | homes rooms
+homes-counting-coin | --map town_counting --at 4,5 --town-tier 4 --house-tier 4 --day 3 --hour 23:30 --walk l --keys e --wait 0.6 --lang en | household=home_counting_dog,prudence:abed plate=A.velvet.box.* | homes rooms
 homes-counting-clerk | --map town_counting --at 13,8 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | plate=I'm.trusted.with.the.twos.* | homes rooms
 homes-baths-pool | --map town_baths --at 9,10 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | plate=It.holds.twelve.* | homes rooms
