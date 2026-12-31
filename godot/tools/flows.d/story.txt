@@ -53,7 +53,7 @@ morvax-forge | --map morvax_forge --seen ending_stay --wait 0.3 | map=morvax_for
 morvax-festival | --map town --seen ending_stay festival --wait 0.3 | map=town ending=stay morvax=\(32, 25\) bench | story town
 # Captain Hale's order book on his table, read once Maren's letter is
 # delivered: the Next line moves on to the Hollow Captain (PIX-255).
-order-book | --map keep --delivered letter_hale --at 7,6 --walk u --keys e,e,e --wait 0.3 | map=keep open=none next=shield | rooms story quest
+order-book | --map keep --delivered letter_hale --at 7,6 --walk u --keys e,e,e --wait 0.3 | map=keep open=none next=garrison | rooms story quest
 # The order book drawn shut on Hale's table while its line says it's shut,
 # and open once the letter is delivered (PIX-348).
 order-book-shut | --map keep --at 7,6 --walk u --keys e --wait 0.3 | map=keep book=shut | rooms story

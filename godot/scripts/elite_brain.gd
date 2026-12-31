@@ -644,7 +644,7 @@ func _howl(move: Dictionary) -> void:
 	if Garrison.unanswered(String(enemy.fighter.get("named", "")), GameState.progression):
 		moves.assign(moves.filter(func(slot: Dictionary) -> bool: return slot["move"] != move))
 		world.messages.log_now(String(Garrison.doc()["silence"]), func() -> bool: return not enemy.dying)
-		world.fx.float_text(String(Garrison.doc()["listens"]), enemy.global_position + Vector2(0, -44), Color("ffc873"), true, enemy)
+		world.fx.float_text(String(Garrison.doc()["listens"]), enemy.global_position + Vector2(0, -66), Color("ffc873"), true, enemy)
 		stagger.call_deferred(SILENCE)
 		return
 	world.camera_rig.shake(3.0, 0.3)
