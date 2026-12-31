@@ -42,8 +42,10 @@ const LEFT := 0.42
 const JUMP := 0.62
 const JUMP_ROW := 0.13
 const HIGH := 26.0
-## Back at a gate with at least so much life.
+## Back at a gate with at least so much life, every knock from then on costing
+## this share of what it did: whoever falls twice gets down the third time.
 const AGAIN := 0.65
+const SPARES := 0.7
 ## Rimefang: how far behind it keeps, how long its leap is told, how wide it
 ## lands; how long its breath is told, and the strip it leaves.
 const BEHIND := 92.0
@@ -245,7 +247,7 @@ func knock(how: String, where: Vector2) -> void:
 		return
 	_grace = GRACE
 	knocks += 1
-	life = maxf(0.0, life - float(KNOCKS[how]))
+	life = maxf(0.0, life - float(KNOCKS[how]) * pow(SPARES, falls))
 	speed *= LEFT
 	met.emit("knock", where, how)
 	if life <= 0.0:

@@ -80,6 +80,10 @@ func test_a_knock_costs_life_and_speed_and_never_the_run() -> void:
 	assert_gt(run.life, 0.5)
 	assert_almost_eq(run.at.y, (run.gates[1] + 1.5) * SledgeRun.CELL, 0.1, "back at the last gate")
 	assert_eq(run.gates.size(), 3)
+	run.life = 1.0
+	run._grace = 0.0
+	run.knock("rock", run.at)
+	assert_almost_eq(run.life, 1.0 - float(SledgeRun.KNOCKS["rock"]) * SledgeRun.SPARES, 0.001, "kinder to whoever has fallen")
 
 
 ## Gunnar's medals: the tin one for whoever lets it go by itself, the gold one
