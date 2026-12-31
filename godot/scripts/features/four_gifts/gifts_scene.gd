@@ -158,6 +158,8 @@ func give_back(index: int) -> void:
 func finish() -> void:
 	_settle(_to_come.size())
 	for guest in _guests:
+		# Their body told at once: else it brings whoever just moved back to the throne.
+		guest.force_update_transform()
 		guest.sync_to_physics = true
 
 

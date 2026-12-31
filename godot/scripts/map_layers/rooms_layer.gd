@@ -96,11 +96,14 @@ static func set_down(view: MapView, piece: Dictionary) -> void:
 	if piece["way"] == "stands":
 		_shade(view.under, piece, {})
 		_furnish(view, piece)
-		return
-	var hung := Node2D.new()
-	hung.position = piece["foot"]
-	view.under.add_child(hung)
-	_draw(hung, piece)
+	else:
+		var hung := Node2D.new()
+		hung.position = piece["foot"]
+		view.under.add_child(hung)
+		_draw(hung, piece)
+	# As MapView dresses its whole drawing: the lamps leave a bare piece near black.
+	Relief.dress(view.under, false)
+	Relief.dress(view.stand)
 
 
 ## The ground round the room (RoomYard), its things standing there by their feet,

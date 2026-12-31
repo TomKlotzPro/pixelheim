@@ -120,17 +120,15 @@ func _see_out(world: World) -> void:
 
 # --- The report's field ---------------------------------------------------------
 
-## How far it is, how many cells those in this room for it stand on (two on one
-## are one short), and how many of the four things are drawn there.
+## How far it is, how many of those in this room for it stand in their place, and
+## how many of the four things are drawn there.
 func field_gifts(report: HarnessReport) -> String:
 	var seen := GameState.progression
 	var lit := FourGifts.places().filter(func(place: Dictionary) -> bool: return FourGifts.found(place, seen)).size()
 	if lit == 0:
 		return ""
-	var stood := {}
-	for guest: Npc in _guests(report.world):
-		stood[Packs.cell_of(guest.position)] = true
+	var placed := _guests(report.world).filter(func(guest: Npc) -> bool: return Packs.cell_of(guest.position) == guest.home)
 	var view := report.world.view
 	var drawn := (view.actors.get_children() + view.under.get_children() + view.ground.get_children()).map(func(node: Node) -> Variant: return node.get("position"))
 	var there: Array = view.room.get("pieces", []).filter(func(piece: Dictionary) -> bool: return piece.get("of", "") == FourGifts.GIVEN and piece["foot"] in drawn)
-	return "%s; here %d; there %d" % ["held" if FourGifts.HELD in seen.story_seen else "due" if FourGifts.due(GameState) else "found %d" % lit, stood.size(), there.size()]
+	return "%s; here %d; there %d" % ["held" if FourGifts.HELD in seen.story_seen else "due" if FourGifts.due(GameState) else "found %d" % lit, placed.size(), there.size()]

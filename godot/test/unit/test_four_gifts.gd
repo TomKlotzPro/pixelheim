@@ -182,3 +182,31 @@ func test_what_they_give_back_stays() -> void:
 		var pieces: Array = RoomArt.plan(map.id + map.variant, map.grid, FourGifts.laid(room, state))["pieces"].filter(func(piece: Dictionary) -> bool: return piece["of"] == FourGifts.GIVEN)
 		assert_eq(pieces.map(func(piece: Dictionary) -> String: return piece["name"]), ["gift_boat", "gift_ore", "gift_shield", "gift_ice"])
 		assert_true(pieces.all(func(piece: Dictionary) -> bool: return not FourGifts.still_to_come(piece, state)))
+
+
+## Set down while one looks, they are lit as in a hall that has had them for a
+## week: without the light relief's material the lamps left them near black.
+func test_what_is_set_down_is_drawn_as_the_rest() -> void:
+	var house: Dictionary = GameState.settlement.house
+	var steps := GameState.world.steps
+	GameState.world.steps = FourGifts.FROM - DayNight.MORNING_MINUTE
+	var worn: Array[int] = []
+	for given: bool in [true, false]:
+		GameState.settlement.house = {"owned": true, "tier": Crowning.CASTLE, FourGifts.EVENING: 0}
+		if given:
+			GameState.settlement.house[FourGifts.GIVEN] = 0
+		var root: Node2D = add_child_autofree(Node2D.new())
+		var actors := Node2D.new()
+		root.add_child(actors)
+		var view := MapView.new(MapData.load_tiered(RoomArt.HOME, [], Crowning.CASTLE), actors)
+		view.plan(view.data.spawn)
+		view.build(root)
+		var to_come: Array = view.room["pieces"].filter(func(piece: Dictionary) -> bool: return FourGifts.still_to_come(piece, GameState))
+		assert_eq(to_come.size(), 0 if given else 4)
+		for piece: Dictionary in to_come:
+			RoomsLayer.set_down(view, piece)
+		worn.append(Relief.worn(view.under) + Relief.worn(view.stand))
+	GameState.settlement.house = house
+	GameState.world.steps = steps
+	assert_gt(worn[0], 0)
+	assert_eq(worn[1], worn[0], "every piece in the relief's material")
