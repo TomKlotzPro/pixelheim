@@ -18293,7 +18293,35 @@ msgid "{skill}: tap its button to use it."
 msgstr ""
 
 #: assets/data/homes_avenue.json
+msgid "An eleventh chair, half made. All ten have worked on it, so it has four kinds of leg. There's a hook on it, for a bag."
+msgstr ""
+
+#: assets/data/homes_avenue.json
 msgid "Asleep."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "Every craft laid its own bit of floor. I'm the sweep. I'm only allowed on six of them."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "Gudrun's saw, her square, her spare string. Under the plane, very flat: eleven tickets to the playhouse. Front row."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "Gudrun, asleep. The string's in her hand. It hangs straight. She doesn't."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "I'm the quorum. (He hasn't moved.) If I get up, none of it counts."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "Nine crafts, they said. I came to every meeting till it was ten. I brought the catch."
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "Ten locks, ten keys, ten crafts. The locksmith has lost his. Nobody remembers what's in it. They're all sure it's theirs."
 msgstr ""
 
 #: assets/data/homes_avenue.json
@@ -18301,7 +18329,15 @@ msgid "The guildhall"
 msgstr ""
 
 #: assets/data/homes_avenue.json
+msgid "The minutes of the last meeting: four hours, on the subject of the next one. Also carried, ten to none: an eleventh chair."
+msgstr ""
+
+#: assets/data/homes_avenue.json
 msgid "The playhouse"
+msgstr ""
+
+#: assets/data/homes_avenue.json
+msgid "The quorum's asleep with his eyes open. It's how he got the seat. By the rules, it counts as a yes."
 msgstr ""
 
 #: assets/data/homes_baths.json

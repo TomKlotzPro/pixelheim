@@ -18293,16 +18293,52 @@ msgid "{skill}: tap its button to use it."
 msgstr "{skill} : touchez son bouton pour l'utiliser."
 
 #: assets/data/homes_avenue.json
+msgid "An eleventh chair, half made. All ten have worked on it, so it has four kinds of leg. There's a hook on it, for a bag."
+msgstr "Une onzième chaise, à moitié faite. Les dix s'y sont mis : elle a quatre sortes de pieds. Et un crochet, pour un sac."
+
+#: assets/data/homes_avenue.json
 msgid "Asleep."
-msgstr ""
+msgstr "Dort à poings fermés."
+
+#: assets/data/homes_avenue.json
+msgid "Every craft laid its own bit of floor. I'm the sweep. I'm only allowed on six of them."
+msgstr "Chaque métier a posé son bout de sol. Moi, je balaie. Je n'ai le droit d'aller que sur six."
+
+#: assets/data/homes_avenue.json
+msgid "Gudrun's saw, her square, her spare string. Under the plane, very flat: eleven tickets to the playhouse. Front row."
+msgstr "La scie de Gudrun, son équerre, son fil de rechange. Sous le rabot, bien à plat : onze billets de théâtre. Premier rang."
+
+#: assets/data/homes_avenue.json
+msgid "Gudrun, asleep. The string's in her hand. It hangs straight. She doesn't."
+msgstr "Gudrun dort, son fil à plomb à la main. Lui pend bien droit. Pas elle."
+
+#: assets/data/homes_avenue.json
+msgid "I'm the quorum. (He hasn't moved.) If I get up, none of it counts."
+msgstr "Le quorum, c'est moi. (Il n'a pas bougé.) Si je me lève, plus rien ne compte."
+
+#: assets/data/homes_avenue.json
+msgid "Nine crafts, they said. I came to every meeting till it was ten. I brought the catch."
+msgstr "Neuf métiers, qu'ils disaient. J'ai fait toutes les réunions jusqu'à ce qu'il y en ait dix. J'apportais ma pêche."
+
+#: assets/data/homes_avenue.json
+msgid "Ten locks, ten keys, ten crafts. The locksmith has lost his. Nobody remembers what's in it. They're all sure it's theirs."
+msgstr "Dix serrures, dix clés. Le serrurier a perdu la sienne. Nul ne sait plus ce qu'il y a dedans. Chacun jure que c'est à lui."
 
 #: assets/data/homes_avenue.json
 msgid "The guildhall"
 msgstr "La maison des métiers"
 
 #: assets/data/homes_avenue.json
+msgid "The minutes of the last meeting: four hours, on the subject of the next one. Also carried, ten to none: an eleventh chair."
+msgstr "Dernier procès-verbal : quatre heures, au sujet de la prochaine réunion. Votée aussi, dix voix à zéro : une onzième chaise."
+
+#: assets/data/homes_avenue.json
 msgid "The playhouse"
 msgstr "Le théâtre"
+
+#: assets/data/homes_avenue.json
+msgid "The quorum's asleep with his eyes open. It's how he got the seat. By the rules, it counts as a yes."
+msgstr "Le quorum dort les yeux ouverts. C'est ce qui lui a valu sa place. D'après le règlement, ça vaut un oui."
 
 #: assets/data/homes_baths.json
 msgid "(His eyes are shut.) That's the courier. Your left boot has been wet since the Mirefen. Towels are on the right."

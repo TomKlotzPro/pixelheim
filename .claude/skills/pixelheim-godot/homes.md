@@ -14,5 +14,7 @@ Forty-two doors, in the village and in the towns beyond it, each with a room of 
 - Somebody is there at every half hour of the day (`test_homes`): one nameless person or beast by day, one more for the evenings the owner is out.
 - What a piece's facts may say: `burns` (`hearth`, `fire`, `brew`, `ice`: its light, day and night), `steam`, `fps` for its frames, `flame`, `panes`, `far`.
 - A room looks like no other: its own size, wall and floor, the hearth elsewhere, one lit centre, half its floor walkable. The front outside already says who lives there: the inside carries it on.
+- An evening out ends at eleven (`Evenings.TILL`). In bed, a look's `abed` patches take spectacles off, its `nightcap` stands for a hat (`folk.py`).
+- A `reads` on a bench wins over whoever stands behind it: give their row `counter` instead.
 - More doors cost nothing in the street: a room is built during its door's fade (`MapAhead`).
 - To look: `--map town_maren --at 8,7 --town-tier 4 --house-tier 4 --hour 20:30`; the word `rooms` enters every one of them; report field `household`. Flows: `homes.txt` and one file a group.
