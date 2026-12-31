@@ -159,7 +159,7 @@ float snow_deep(vec2 px, float fray, float slow) {
 	// (Read off its cells by a slow bend, or it ends on their straight sides.)
 	float push = meadow_life && !canopy ? land_push(px + (land_broad(px * 2.3 + 90.0).rg - 0.5) * SNOW_BEND) : 0.0;
 	float thin = push < 0.0 ? -push * SNOW_THIN.x : max(push - 0.1, 0.0) * SNOW_THIN.y;
-	float lies = 0.92 - thin - (0.88 * land_broad(px * 1.7 + 19.0).r + 0.12 * fray);
+	float lies = 0.92 - thin - (0.72 * land_broad(px * 1.7 + 19.0).r + 0.28 * fray);
 	return min(lies, season.w * YEAR_OVER - slow + max(push, 0.0) * 0.3);
 }
 
@@ -281,10 +281,12 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 	float push = (grown.r - 0.5) * 2.0;
 	bool grass = land < LAND_MIRE;
 	bare = false;
-	if (grass && push < WORN_BARE + 0.3) {
+	// (In winter a road's whole verge is its mud, where no snow lies on it.)
+	float trod = WORN_BARE + (year == WINTER ? 0.42 : 0.0);
+	if (grass && push < trod + 0.3) {
 		// Trodden to the earth, its edges the road's: the turf's shadow on the
 		// far side, its blades up over the near one.
-		float edge = WORN_BARE + (fine.b - 0.5) * 0.16 + (broad.b - 0.5) * 0.2;
+		float edge = trod + (fine.b - 0.5) * 0.16 + (broad.b - 0.5) * 0.2;
 		float below = land_push(px + vec2(0.0, 1.0 + fine.a));
 		if (push < edge && below < edge) {
 			bare = true;
@@ -352,7 +354,8 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 	float pick = ground_hash(block.xy + 0.5);
 	// In families: rich where the ground's broad green is, bare elsewhere.
 	vec2 middle = px - block.zw + 16.0;
-	float thick = land == LAND_STUBBLE ? 2.6 : land_grown(middle).g * 2.0 * (0.4 + 1.2 * land_broad(middle + 300.0).g);
+	// (What the snow leaves bare is full of dry blades, by a road as well.)
+	float thick = land == LAND_STUBBLE ? 2.6 : (year == WINTER ? 0.65 : land_grown(middle).g) * 2.0 * (0.4 + 1.2 * land_broad(middle + 300.0).g);
 	float row = clamp(floor(thick * 3.2 + fract(pick * 13.7) * 3.0 - 1.0), 0.0, 7.0);
 	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), row), pick, 0);
 	if ((land == LAND_MIRE || land == LAND_STUBBLE || year >= AUTUMN) && code > 7) {
