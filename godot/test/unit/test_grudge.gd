@@ -36,6 +36,9 @@ func test_a_fall_to_nobody_or_for_nothing_makes_none() -> void:
 	state.pack.gold = 0
 	state.upkeep.wake_at_inn("forest", {"spawn": "forest_1", "kind": "slime"})
 	assert_true(state.spoils.grudge().is_empty(), "nothing lost, nothing kept")
+	state.pack.gold = 200
+	state.upkeep.wake_at_inn("forest", {"spawn": "forest_1", "kind": "slime"}, true)
+	assert_eq([state.pack.gold, state.spoils.grudge()], [200, {}], "nor beside the crown's soldiers")
 
 
 func test_the_same_foe_again_holds_more_and_climbs_no_higher() -> void:

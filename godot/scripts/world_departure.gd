@@ -158,6 +158,7 @@ func _show_new_corners() -> void:
 func on_player_died() -> void:
 	# Who did it, while it still stands there (it keeps the toll).
 	var by := world.foes.feller()
+	var among_ours := world.foes.fought != ""
 	# The web's music hushed under the inn's build (Sound.hush). Both timers
 	# wait out a screen: running through a pause, they built the inn under
 	# the Night of Bells' dawn or a foe's last words and freed the foe those
@@ -189,7 +190,7 @@ func on_player_died() -> void:
 		return
 	await fall.close()
 	# Defeat is forgiving: wake at the inn, healed, purse intact.
-	var inn: Dictionary = GameState.upkeep.wake_at_inn(world.map.region_at(world.player_cell), by)
+	var inn: Dictionary = GameState.upkeep.wake_at_inn(world.map.region_at(world.player_cell), by, among_ours)
 	var bed := Vector2i(inn["x"], inn["y"])
 	# Elsewhere than was drawn ahead (the story moved on meanwhile): built now.
 	if place == null or inn["mapId"] != ahead["mapId"] or bed != Vector2i(ahead["x"], ahead["y"]):
