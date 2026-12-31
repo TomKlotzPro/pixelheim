@@ -2,12 +2,17 @@ class_name WardenOutside
 extends MapLayer
 ## areas: travel field night +blackiron*
 ## The hill above Blackiron once the Seam Warden has gone up it: the hole it
-## left by, a way back down into its hall (`shut` keeps it from the map till
-## then), and the Warden itself, asleep in the sun by day with the small birds
+## left by, a way back down into its hall that no map has before then (`lead`:
+## the story's arrow would send one through a rock), and the Warden itself, asleep in the sun by day with the small birds
 ## on its back and the five picks still in it. At night there is only the dent.
 
 const MAP := "blackiron"
 const HOLE := Vector2i(44, 4)
+## Where one comes out on either side of it, and the rows of the hall's grass one
+## walks off by, at its east edge.
+const OUT := Vector2i(46, 5)
+const IN := Vector2i(44, 11)
+const GRASS := Vector2i(6, 17)
 ## Where it lies: its feet, in cells, and what of the ground it takes.
 const LIES := Vector2(46.2, 7.6)
 const TAKES := Rect2(-30, -20, 60, 22)
@@ -76,6 +81,18 @@ static func gone_up() -> bool:
 static func lies_out(steps: float) -> bool:
 	var minute := DayNight.minute_of(steps)
 	return minute >= SUN.x and minute < SUN.y
+
+
+## The way between the hall's grass and the hill, on whichever of the two `map`
+## is: walked, no stair.
+static func lead(map: MapData) -> void:
+	if map.id == MAP:
+		map.portals[HOLE] = {"kind": "map", "mapId": "shafts_blackseam", "x": IN.x, "y": IN.y}
+	elif not WardenRun.walls(map.id).is_empty():
+		for y in range(GRASS.x, GRASS.y + 1):
+			var edge := Vector2i(map.size.x - 1, y)
+			map.portals[edge] = {"kind": "map", "mapId": MAP, "x": OUT.x, "y": OUT.y}
+			map.pieces[edge] = ""
 
 
 static func of(view: MapView) -> Sleeper:

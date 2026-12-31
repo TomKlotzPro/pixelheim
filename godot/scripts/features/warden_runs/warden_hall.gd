@@ -29,6 +29,11 @@ const REST := [
 	["furniture", "stool", Vector2(11.9, 9.9)], ["furniture", "stool", Vector2(13.8, 9.9)], ["furniture", "table_long", Vector2(13.0, 12.0)],
 	["furniture", "stool", Vector2(10.4, 11.4)], ["furniture", "stool", Vector2(15.8, 11.6)], ["furniture", "stool", Vector2(16.3, 10.3)],
 ]
+## The cells those take, and the crystals after them, as [x, y, wide, high].
+const TAKES := {
+	"rest": [[10, 5, 7, 2], [11, 10, 4, 2]],
+	"gallery": [[16, 27, 3, 1], [29, 27, 3, 1], [15, 29, 1, 1], [32, 28, 2, 1], [20, 31, 1, 1], [28, 31, 1, 1]],
+}
 const REST_LAMPS: Array[Vector2i] = [Vector2i(12, 4), Vector2i(15, 4)]
 ## The gallery's crystals, in cells: [piece, where, its light's reach].
 const CRYSTALS := [
@@ -144,6 +149,9 @@ func _dress(wall: Dictionary) -> void:
 	for chest: Dictionary in Interactables.chests_on(view.data.id):
 		if view.chest_sprites.has(chest["id"]) and _behind(wall).has_point(Vector2i(int(chest["x"]), int(chest["y"]))):
 			view.chest_sprites[chest["id"]].visible = true
+	for cell in WardenRun.cells_of(TAKES.get(wall["id"], [])):
+		view.data.covered[cell] = true
+		BlockersLayer.lay(view.tile_layer, view.data, cell, true)
 	match String(wall["id"]):
 		"rest":
 			for told: Array in REST:
@@ -310,12 +318,3 @@ static func stone_falls(world: World, shape: PackedVector2Array, share: float) -
 	Sound.play("strike")
 	for who in Fought.caught(world, Fought.inside(shape)):
 		WardenBrain.crush(world, who, share, mid)
-
-
-## The way out onto the hill open to the hero too, once the Warden has gone by
-## it.
-static func lead_out(world: World) -> void:
-	var whole := MapData.load_by_id(world.map.id)
-	for cell: Vector2i in whole.portals:
-		if whole.portals[cell].get("mapId", "") == "blackiron":
-			world.map.portals[cell] = whole.portals[cell]

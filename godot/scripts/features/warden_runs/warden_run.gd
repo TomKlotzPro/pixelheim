@@ -67,14 +67,8 @@ static func shut(map: MapData) -> void:
 			map.grid[cell] = "wall"
 			for told: Dictionary in [map.regions, map.portals, map.pieces, map.notes]:
 				told.erase(cell)
-	# One walks out onto the hill, down no stair.
-	if not walls(map.id).is_empty():
-		for cell: Vector2i in map.portals:
-			if cell.x == map.size.x - 1:
-				map.pieces[cell] = ""
-	# Nor is there a hole on the hill before it has gone out by it.
-	if map.id == WardenOutside.MAP and not WardenOutside.gone_up():
-		map.portals.erase(WardenOutside.HOLE)
+	if WardenOutside.gone_up():
+		WardenOutside.lead(map)
 
 
 ## The standing wall whose cracks take in `cell`, {} for whole rock.

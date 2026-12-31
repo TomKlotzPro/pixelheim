@@ -6,7 +6,6 @@
   "portals": [
     {"x": 55, "y": 30, "to": {"kind": "map", "mapId": "overworld", "x": 2, "y": 20}},
     {"x": 26, "y": 4, "to": {"kind": "map", "mapId": "shafts", "x": 4, "y": 28}},
-    {"x": 44, "y": 4, "to": {"kind": "map", "mapId": "shafts_blackseam", "x": 44, "y": 11}},
     {"x": 55, "y": 29, "to": {"kind": "map", "mapId": "overworld", "x": 2, "y": 20}},
     {"x": 55, "y": 31, "to": {"kind": "map", "mapId": "overworld", "x": 2, "y": 20}}
   ],

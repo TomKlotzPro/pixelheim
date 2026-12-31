@@ -15,6 +15,10 @@ const GOES := 40.0
 ## How low it goes under the edge, for how far.
 const DUCKS := 0.82
 const EDGE := 52.0
+## The view goes over to it, that share of the way from the hero, and home as
+## it is out from under the rock.
+const LOOKS := 0.55
+const LOOKS_EASE := 2.2
 
 var brain: WardenBrain
 var enemy: Enemy
@@ -43,6 +47,7 @@ func _ready() -> void:
 	enemy.play("idle")
 	Sound.stop_music()
 	world.soundscape.hush(Foes.BOSS_HUSH_S)
+	world.camera_rig.follows = GameState.settings.reduce_motion
 
 
 func _physics_process(delta: float) -> void:
@@ -75,6 +80,23 @@ func _physics_process(delta: float) -> void:
 		_pay()
 
 
+func _process(delta: float) -> void:
+	var rig := world.camera_rig
+	if rig.follows:
+		return
+	if _gone > EDGE * 2.5 or world.player.dead:
+		rig.take_back()
+		return
+	var mid := world.player.global_position.lerp(enemy.global_position, LOOKS) + Vector2(0, rig.frame_lift())
+	rig.camera.global_position = rig.camera.global_position.lerp(mid, 1.0 - exp(-LOOKS_EASE * delta))
+
+
+## The hero off elsewhere in the middle of it: the view is theirs again.
+func _exit_tree() -> void:
+	if not world.camera_rig.follows and world.camera_rig.is_inside_tree():
+		world.camera_rig.take_back()
+
+
 ## Gone: what the fight always gave, from where it slept.
 func _pay() -> void:
 	enemy.dying = true
@@ -83,7 +105,7 @@ func _pay() -> void:
 	enemy.fighter["spared"] = true
 	world.foes.stood += 1
 	world.foes.on_enemy_died(enemy)
-	WardenHall.lead_out(world)
+	WardenOutside.lead(world.map)
 	WardenHall.of(world.view).told = brain.describe()
 	world.hud.cards.title_card(Text.t("Out at last"), Text.t("The Seam Warden has gone up the hill."))
 	world.messages.make_way()

@@ -73,6 +73,34 @@ func test_a_hall_it_has_left_stands_open() -> void:
 		assert_true(map.is_walkable(WardenRun.cell_of(wall["into"])), wall["id"])
 
 
+## The hole on the hill is no way for anyone, nor for the story's arrow, before
+## the Warden has gone by it; then one walks through, both ways.
+func test_the_way_over_the_hill_is_there_once_it_has_gone_by_it() -> void:
+	var ways := func(map: MapData, to: String) -> Array: return map.portals.keys().filter(func(cell: Vector2i) -> bool: return map.portals[cell]["mapId"] == to)
+	for map_id: String in [HALL, WardenOutside.MAP]:
+		var other: String = WardenOutside.MAP if map_id == HALL else HALL
+		GameState.progression.hunted.erase("seam_warden")
+		var map := MapData.load_by_id(map_id)
+		WardenRun.shut(map)
+		assert_eq(ways.call(map, other), [], map_id + ": no way yet")
+		GameState.progression.hunted.append("seam_warden")
+		map = MapData.load_by_id(map_id)
+		WardenRun.shut(map)
+		var cells: Array = ways.call(map, other)
+		assert_false(cells.is_empty(), map_id + ": a way now")
+		var there := MapData.load_by_id(other)
+		for cell: Vector2i in cells:
+			assert_true(map.is_walkable(cell), "%s: %s is walked onto" % [map_id, cell])
+			var to: Dictionary = map.portals[cell]
+			assert_true(there.is_walkable(Vector2i(to["x"], to["y"])), "%s: and comes out on open ground" % map_id)
+
+
+## By day it sleeps in the sun on the hill, by night it is off.
+func test_it_is_out_in_the_sun_and_gone_at_night() -> void:
+	assert_true(WardenOutside.lies_out(DayNight.DAY_CYCLE_STEPS * 5.0 / 24.0), "at eleven")
+	assert_false(WardenOutside.lies_out(DayNight.DAY_CYCLE_STEPS * 17.0 / 24.0), "at eleven at night")
+
+
 func test_no_blow_counts_on_it() -> void:
 	var world: Stubs.StubWorld = add_child_autofree(Stubs.StubWorld.new())
 	var foe := Enemy.new()

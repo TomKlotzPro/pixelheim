@@ -20,13 +20,13 @@ func after_each() -> void:
 
 
 ## PIX-567: the giver's progress line lower-cased the whole objective, so a
-## named foe and a place lost their capitals ("seam warden laid low",
+## named foe and a place lost their capitals ("seam warden out of the mine",
 ## « heaumes de fernoir forgés »). The label stands as written, after the
 ## colon, the count last.
 func test_a_progress_line_keeps_the_objectives_capitals() -> void:
 	var done := {"progress": 0, "done": true}
 	state.progression.quests = {"garrick_crew": done, "garrick_seam": {"progress": 0, "done": false}}
-	assert_eq(state.questing.resolve_quests("mines_garrick"), "The Black Seam: Seam Warden laid low, 0/1.")
+	assert_eq(state.questing.resolve_quests("mines_garrick"), "The Black Seam: Seam Warden out of the mine, 0/1.")
 	state.progression.quests = {"garrick_crew": done, "garrick_seam": done, "garrick_helm": {"progress": 0, "done": false}}
 	assert_string_ends_with(state.questing.resolve_quests("mines_garrick"), "Blackiron helms forged, 0/1.")
 	Text.apply("fr")

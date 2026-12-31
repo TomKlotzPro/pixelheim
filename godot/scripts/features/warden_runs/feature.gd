@@ -36,7 +36,7 @@ func field_warden(report: HarnessReport) -> String:
 
 ## `--warden 2`: woken, and led through that many walls as one who understood
 ## it does: stood on its way to the next cracks as it turns, and a step aside
-## once it paws. `stand` stays there and is run over.
+## once it paws. `stand` stays there and is run over; `ring` strikes it thrice.
 func step_warden(h: Harness) -> void:
 	var told := h.flags.value("--warden")
 	var world: World = h.world
@@ -45,6 +45,11 @@ func step_warden(h: Harness) -> void:
 		return
 	if brain.enemy.state == EnemyState.IDLE:
 		brain.enemy.notice()
+	if told == "ring":
+		for i in WardenBrain.THINKS_AT:
+			brain.enemy.wounds.take_hit(999, world.player.global_position)
+			await h.get_tree().create_timer(0.3, false).timeout
+		return
 	if told == "stand":
 		await _led(h, brain, brain.enemy.global_position + Vector2(0, 80), false)
 		while brain.doing != WardenBrain.BACK:
@@ -54,7 +59,7 @@ func step_warden(h: Harness) -> void:
 		var crack := WardenRun.rect_of(wall["crack"])
 		while is_instance_valid(brain) and brain.doing != WardenBrain.LEAVES and not WardenRun.is_down(world.map.id, wall):
 			await _led(h, brain, (Vector2(crack.position) + Vector2(crack.size) / 2.0) * MapView.TILE, true)
-	while is_instance_valid(brain) and brain.doing not in [WardenBrain.TURNS, WardenBrain.STUNNED]:
+	while is_instance_valid(brain) and brain.doing not in [WardenBrain.TURNS, WardenBrain.STUNNED, WardenBrain.LEAVES]:
 		await h.get_tree().physics_frame
 
 
