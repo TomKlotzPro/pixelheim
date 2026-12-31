@@ -4,6 +4,8 @@ extends GutTest
 ## its neighbours, on its foot, and shines at night within its own outline.
 
 const FOLDER := "res://assets/world"
+## How wide a sheet is that has its autumn and its winter beside its summer, or its spring too (kit.py's BAND).
+const YEARS := [3 * 1024, 4 * 1024]
 
 
 func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
@@ -17,7 +19,9 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 		families += 1
 		var sheet := _image(WorldArt.SHEET % name)
 		var night: Image = _image(WorldArt.LIT % name) if ResourceLoader.exists(WorldArt.LIT % name) else null
-		if night != null:
+		# A sheet with its year in it (shaders/season.gdshaderinc) shines alike in
+		# every season, so its night is as wide as summer's part alone.
+		if night != null and sheet.get_width() not in YEARS:
 			assert_eq(night.get_size(), sheet.get_size(), "%s: its night is as large as its day" % name)
 		for piece: String in WorldArt.named(name):
 			var about := WorldArt.about(name, piece)

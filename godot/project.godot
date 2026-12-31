@@ -188,6 +188,13 @@ season={
 "type": "vec4",
 "value": Vector4(0, 1, 0, 0)
 }
+; Whether the map the hero stands on has seasons (Seasons.LANDS), 1 or 0:
+; what stands there is drawn in its season's look (shaders/season.gdshaderinc);
+; set each frame by scripts/light_rig.gd.
+seasoned={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 

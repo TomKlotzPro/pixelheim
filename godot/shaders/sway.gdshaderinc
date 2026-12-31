@@ -15,6 +15,7 @@
 // it at night.
 
 #include "res://shaders/wind.gdshaderinc"
+#include "res://shaders/season.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
 #include "res://shaders/relief.gdshaderinc"
@@ -45,6 +46,8 @@ varying float lean;
 varying float beat;
 varying vec2 canvas_pos;
 varying float foot;
+// How far right in the sheet its season lies (season.gdshaderinc).
+varying flat float season_at;
 
 bool inside(vec2 at, vec4 rect) {
 	return all(greaterThanEqual(at, rect.xy)) && all(lessThan(at, rect.xy + rect.zw));
@@ -59,6 +62,7 @@ void vertex() {
 	tint = COLOR;
 	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	foot = origin.y;
+	season_at = season_px(origin, TEXTURE_PIXEL_SIZE);
 }
 
 void fragment() {
@@ -66,6 +70,7 @@ void fragment() {
 	vec2 corner = round(REGION_RECT.xy / TEXTURE_PIXEL_SIZE);
 	vec2 size = round(abs(REGION_RECT.zw) / TEXTURE_PIXEL_SIZE);
 	vec2 at = floor(UV / TEXTURE_PIXEL_SIZE) - corner;
+	corner.x += season_at;
 	vec4 moving = part.z > 0.0 ? part : vec4(0.0, 0.0, size);
 	if (part_too.z > 0.0 && inside(at, part_too)) {
 		moving = part_too;

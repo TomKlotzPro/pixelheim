@@ -12,6 +12,10 @@ shader_type canvas_item;
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/light_pool.gdshaderinc"
+#include "res://shaders/season.gdshaderinc"
+// How far right in the sheet its season lies.
+varying flat float season_at;
+#define PIECE_RECT (REGION_RECT + vec4(season_at * TEXTURE_PIXEL_SIZE.x, 0.0, 0.0, 0.0))
 #define RELIEF_RIM
 #include "res://shaders/relief.gdshaderinc"
 
@@ -23,6 +27,8 @@ uniform bool relief_rimmed = true;
 
 void vertex() {
 	POOL_VERTEX;
+	season_at = season_px(MODEL_MATRIX[3].xy, TEXTURE_PIXEL_SIZE);
+	UV.x += season_at * TEXTURE_PIXEL_SIZE.x;
 }
 
 void fragment() {

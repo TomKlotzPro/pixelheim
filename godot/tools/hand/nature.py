@@ -633,6 +633,8 @@ def pieces():
 
 
 if __name__ == '__main__':
+    from seasons import year
     everything = pieces()
-    pack('nature', everything, sys.argv[1] if len(sys.argv) > 1 else WORLD)
+    looks = {name: [year(name, one, everything) for one in (cels if isinstance(cels, list) else [cels])] for name, (cels, _) in everything.items()}
+    pack('nature', everything, sys.argv[1] if len(sys.argv) > 1 else WORLD, year=[{name: [one[k] for one in frames] for name, frames in looks.items()} for k in range(3)])
     print(len(everything), 'pieces')
