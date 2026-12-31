@@ -137,7 +137,7 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 		# the cap over it, not over the cell.
 		_show_prompt(target, cell if kind != &"" or target.intersects(pixels(Rect2i(cell, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
 	elif world.pet != null and world.pet.faced() and world.pet.in_reach():
-		_fresh_key()
+		_fresh_key(" " + Text.t("Ride") if Ride.carries(world.pet) else "")
 		_show_at(spot_over(world.pet.figure(), prompt_label.size, _hero_drawn()))
 	else:
 		prompt_label.visible = false
@@ -217,9 +217,14 @@ func _show_prompt(target: Rect2, cell: Vector2i, well := false) -> void:
 	_show_at(spot)
 
 
-func _fresh_key() -> void:
-	if prompt_label is PromptTag and not prompt_label.visible:
-		(prompt_label as PromptTag).show_key(_interact_key())
+## The key, and a word after it for what is no plain matter (getting on a dragon).
+var _word := ""
+
+
+func _fresh_key(word := "") -> void:
+	if prompt_label is PromptTag and (not prompt_label.visible or word != _word):
+		_word = word
+		(prompt_label as PromptTag).show_key(_interact_key() + word)
 
 
 ## The prompt at `spot`, and still there: what E meets next has it in a short

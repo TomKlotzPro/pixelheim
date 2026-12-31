@@ -13,6 +13,7 @@ from pet_dragonet import BEFORE, BEHIND, CLAW, GOLD, HIDE, KEY, LEG, PLATE, SPIK
 
 N, K = 160, .56
 FOOT = (78, 94)  # where the middle of its trunk is drawn
+MOUTH = {'side': (11, 2), 'quarter': (11, 3), 'front': (0, 6), 'away': (11, 1), 'back': (0, -6)}  # from the end of its neck
 LYING = 10  # how far under that the ground is, once it lies on it
 ABOVE = .52
 WAYS = {'side': .1, 'quarter': .72, 'front': 1.28, 'away': -.72, 'back': -1.06}
@@ -219,18 +220,20 @@ def drawn(way, act, i):
     low, _, _ = modelled(way, act, i, .98)
     dark = (low.part >= 0) | (low.hand >= 0)
     seat = clay.see(trunk(5, 15, 0))
-    return whole, before, dark, (round(seat[0]), round(seat[1]))
+    mouth = np.array(clay.see(end))[:2] + MOUTH[way]
+    return whole, before, dark, (round(seat[0]), round(seat[1])), (round(mouth[0]), round(mouth[1]))
 
 
 if __name__ == '__main__':
     frames = [(act, i) for act, n, _, _ in ACTS for i in range(n)]
     sheet = Image.new('RGBA', (len(frames) * N, 3 * len(WAYS) * N))
-    seats = {}
+    seats, mouths = {}, {}
     for y, way in enumerate(WAYS):
         seats[way] = []
         for x, (act, i) in enumerate(frames):
-            whole, before, dark, seat = drawn(way, act, i)
+            whole, before, dark, seat, mouth = drawn(way, act, i)
             seats[way].append(seat)
+            mouths.setdefault(way, mouth)
             sheet.paste(whole.image(), (x * N, y * N))
             sheet.paste(before.image(), (x * N, (len(WAYS) + y) * N))
             sheet.paste(Image.fromarray(np.dstack([np.zeros((N, N, 3), np.uint8), dark.astype(np.uint8) * 185])), (x * N, (2 * len(WAYS) + y) * N))
@@ -245,6 +248,6 @@ if __name__ == '__main__':
             columns[act] = {'at': at, 'frames': n, 'fps': fps, 'loop': loop}
             at += n
         with open('../../assets/world/pets/flight.json', 'w') as f:
-            f.write('{\n\t"about": "The crown\'s dragon in the air (tools/hand/dragon_flight.py): the cell\'s side, the ground under its middle once it is down; a way a row, first what the rider sits before, then what passes before them, then the shadow; which columns are what; where the rider sits in each.",\n'
-                    + ''.join(f'\t{json.dumps(k)}: {json.dumps(v)},\n' for k, v in (('cell', N), ('foot', [FOOT[0], FOOT[1] + LYING]), ('ways', list(WAYS)), ('columns', columns)))
+            f.write('{\n\t"about": "The crown\'s dragon in the air (tools/hand/dragon_flight.py): the cell\'s side, the ground under its middle once it is down; a way a row, first what the rider sits before, then what passes before them, then the shadow; which columns are what; where the rider sits in each; where its mouth is.",\n'
+                    + ''.join(f'\t{json.dumps(k)}: {json.dumps(v)},\n' for k, v in (('cell', N), ('foot', [FOOT[0], FOOT[1] + LYING]), ('ways', list(WAYS)), ('columns', columns), ('mouths', mouths)))
                     + '\t"seats": {\n' + ',\n'.join(f'\t\t{json.dumps(k)}: {json.dumps(v)}' for k, v in seats.items()) + '\n\t}\n}\n')

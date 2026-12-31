@@ -70,6 +70,14 @@ const LOOKS_ON := 420.0
 const LEANS := 1.3
 const FADES_S := 0.14
 
+## The first time, once kept, it waits with its wing out so much longer.
+const SEEN := "dragon_ride"
+const OFFERS_S := 1.1
+## Where one steps on, and off again: the ring on the ground, and how slow it goes
+## for it to show.
+const MARK := Vector2i(54, 30)
+const SLOW := 150.0
+
 ## The one in the air now, null for none.
 static var now: Ride
 
@@ -108,7 +116,17 @@ var _clouds: Array[ColorRect] = []
 ## being drawn.
 var _leaves := Vector2i.ZERO
 var _next: MapData
+## The map it flies over.
+var _over := ""
 var _layer := 0
+var below := RideBelow.new(self)
+## Where it would come down, looked for once it is slow over a new cell, and the
+## ring that shows it.
+var _spot := Flight.NOWHERE
+var _looked := Flight.NOWHERE
+var _mark := Sprite2D.new()
+## Their first time: it holds its wing out longer, for them to take it in.
+var _first := false
 
 
 ## Whether `animal` carries the hero from where they stand: the crown's dragon,
@@ -117,11 +135,21 @@ static func carries(animal: Pet) -> bool:
 	return animal.id == "dragonet" and animal.age == Pets.AGES - 1 and Flight.under_the_sky(animal.world.map.id)
 
 
-## Off with them, if it will: not in a fight, nor a battle of the realm.
+## Whether it is asked and will not: in a fight, or a battle of the realm.
+static func refuses(animal: Pet) -> bool:
+	var here := animal.world
+	return carries(animal) and not animal.down() \
+			and (here.foes.in_fight(Pet.UP_AFTER) or here.foes.boss_hunting() != null or not here.get_tree().get_nodes_in_group(&"company").is_empty()) \
+			and animal.global_position.distance_to(here.player.global_position) <= animal.near + Pet.HAND_OUT
+
+
+## Off with them, if it will.
 static func on(animal: Pet) -> void:
 	var here := animal.world
-	if now != null or here.foes.in_fight(Pet.UP_AFTER) or here.foes.boss_hunting() != null or not here.get_tree().get_nodes_in_group(&"company").is_empty():
+	if now != null or refuses(animal):
+		# A snort, and smoke out of its nose.
 		animal.speak()
+		here.fx.dust(animal.global_position + Vector2(10.0 if animal.facing == "right" else -10.0, -12.0))
 		return
 	var ride := Ride.new()
 	ride.world = here
@@ -134,6 +162,11 @@ func _ready() -> void:
 	position = pet.global_position
 	_from = world.player.global_position
 	way = "left" if _from.x > position.x else "right"
+	_mark.texture = ring()
+	_mark.modulate.a = 0.0
+	_mark.z_index = SHADOW_Z - 1
+	_mark.top_level = true
+	add_child(_mark)
 	add_child(_shadow)
 	add_child(_air)
 	var parts: Array[Sprite2D] = [_shadow, _behind, _before]
@@ -151,6 +184,11 @@ func _ready() -> void:
 	for z: int in [SHADOW_Z + 5, Z + 5, Z + 10]:
 		_clouds.append(_cloud(z))
 	_ground = _ground_of(world.map)
+	_over = world.map.id
+	_first = not GameState.has_seen(SEEN)
+	if _first:
+		GameState.mark_seen(SEEN)
+		world.messages.flash(Text.t("It holds a wing out. You have climbed worse stairs."))
 	var hero := world.player
 	hero.aloft = true
 	hero.visible = false
@@ -198,10 +236,14 @@ func _ground_of(map: MapData) -> Dictionary:
 
 
 func _physics_process(delta: float) -> void:
+	if world.map.id != _over and _leaves == Vector2i.ZERO:
+		# Taken elsewhere by other means (the map's travel): they are on foot there.
+		_get_off()
+		return
 	_since += delta
 	match phase:
 		MOUNTS:
-			if _since >= MOUNTS_S:
+			if _since >= MOUNTS_S + _offers():
 				_begin(RISES)
 		RISES:
 			_rise()
@@ -214,6 +256,9 @@ func _physics_process(delta: float) -> void:
 				_done()
 				return
 	_go_with()
+	if phase != MOUNTS and phase != STEPS_OFF:
+		below.tick(delta)
+	_show_mark(delta)
 	_pose()
 
 
@@ -221,6 +266,13 @@ func _begin(next: int) -> void:
 	phase = next
 	_since = 0.0
 	_beats = 0
+	if next == FLIES and _first:
+		world.hud.hint("ride")
+
+
+## How long it holds its wing out before the hero dares.
+func _offers() -> float:
+	return OFFERS_S if _first else 0.0
 
 
 ## Two beats, each lifting them half the way.
@@ -344,6 +396,7 @@ func _cross(there: Dictionary, side: Vector2i) -> void:
 	var stands := Flight.nearest(place, ground, Packs.cell_of(over))
 	if stands != Flight.NOWHERE and await world.go(place, stands, Passage.FLOWN):
 		_ground = ground
+		_over = place.id
 		position = over
 		_cell = Flight.NOWHERE
 		_hold_friends(true)
@@ -411,7 +464,8 @@ func _process(delta: float) -> void:
 func land() -> void:
 	if phase != FLIES or _leaves != Vector2i.ZERO:
 		return
-	var spot := Flight.nearest(world.map, _ground, Packs.cell_of(position))
+	var spot := Flight.nearest(world.map, _free(), Packs.cell_of(position))
+	_spot = spot
 	if spot == Flight.NOWHERE:
 		pet.speak()
 		return
@@ -420,6 +474,14 @@ func land() -> void:
 	_pushed = velocity
 	_takes = clampf(_from.distance_to(_to) / GLIDES_AT, LANDS_S.x, LANDS_S.y)
 	_begin(LANDS)
+
+
+## Its ground, with nobody standing on it.
+func _free() -> Dictionary:
+	var out := _ground.duplicate()
+	for who: Node2D in get_tree().get_nodes_in_group("npcs"):
+		out.erase(Packs.cell_of(who.global_position))
+	return out
 
 
 ## The way it was going, bent round to the place it comes down on.
@@ -452,11 +514,7 @@ func _done() -> void:
 	var beside := position + BESIDE
 	hero.position = beside
 	hero.face(Vector2.DOWN)
-	hero.aloft = false
-	hero.visible = true
-	hero.collision_layer = _layer
-	_hold_friends(false)
-	world.camera_rig.ahead = Vector2.ZERO
+	_get_off()
 	# Begun for a map they never flew on to.
 	world.arrival.drop_ahead()
 	pet.global_position = position
@@ -465,6 +523,16 @@ func _done() -> void:
 	world.player_cell = Packs.cell_of(beside)
 	world.last_player_position = beside
 	GameState.move_to(world.map, world.player_cell, hero.facing)
+
+
+## The hero is in the world again, and those who walk with them.
+func _get_off() -> void:
+	var hero := world.player
+	hero.aloft = false
+	hero.visible = true
+	hero.collision_layer = _layer
+	_hold_friends(false)
+	world.camera_rig.ahead = Vector2.ZERO
 	queue_free()
 
 
@@ -534,7 +602,7 @@ func _column(columns: Dictionary, mirrored: bool) -> int:
 func _seat(seat: Vector2) -> void:
 	seat.y += 3.0
 	if phase == MOUNTS:
-		var by := smoothstep(0.35, 1.0, _since / MOUNTS_S)
+		var by := smoothstep(0.35, 1.0, (_since - _offers()) / MOUNTS_S)
 		seat = (_from - position).lerp(seat, by) + Vector2(0, -16.0 * sin(PI * by))
 	elif phase == STEPS_OFF:
 		var by := smoothstep(0.0, 1.0, _since / STEPS_OFF_S)
@@ -552,7 +620,53 @@ func _seat(seat: Vector2) -> void:
 		part.position = (seat + Vector2(-HeroArt.CELL / 2.0, rows.x - ground + FigureArt.GROUND + (ThroneSeat.THIGHS if i == 0 else 0))).round()
 
 
+## Where its mouth is, in the world.
+func mouth() -> Vector2:
+	var said := FigureArt.table(SAID)
+	var at := Vector2(said["mouths"][ROWS[way][0]][0], said["mouths"][ROWS[way][0]][1]) - Vector2(said["foot"][0], said["foot"][1])
+	return position + _air.position + Vector2(-at.x if ROWS[way][1] else at.x, at.y)
+
+
+## The way it heads, or looks, hovering.
+func ahead() -> Vector2:
+	return velocity.normalized() if velocity.length() > HOVERS else Gait.eight_vector(Gait.EIGHT.find(way))
+
+
+## A soft ring on the ground in the crown's gold, on whole pixels: broken into
+## eight, so it reads as laid there and not as a thing.
+static func ring() -> ImageTexture:
+	var image := Image.create(MARK.x, MARK.y, false, Image.FORMAT_RGBA8)
+	for y in MARK.y:
+		for x in MARK.x:
+			var at := (Vector2(x, y) + Vector2(0.5, 0.5)) / Vector2(MARK) * 2.0 - Vector2.ONE
+			var off := (1.0 - at.length()) * MARK.y / 2.0
+			if off < 0.0 or off > 3.0 or fposmod(at.angle() / TAU * 8.0, 1.0) < 0.22:
+				continue
+			image.set_pixel(x, y, Color("fff0b0") if off < 1.0 else Color("f0b93c") if off < 2.0 else Color("8a5a22", 0.7))
+	return ImageTexture.create_from_image(image)
+
+
+## The ring where it would come down, once it is slow or on its way there.
+func _show_mark(delta: float) -> void:
+	var cell := Packs.cell_of(position)
+	var slow := phase == FLIES and velocity.length() < SLOW and _leaves == Vector2i.ZERO
+	if slow and cell != _looked:
+		_looked = cell
+		_spot = Flight.nearest(world.map, _free(), cell)
+	var shown := _spot != Flight.NOWHERE and (slow or phase == LANDS)
+	if shown:
+		_mark.position = Packs.middle(_spot)
+	var pulse := 1.0 if GameState.settings.reduce_motion else 0.85 + 0.15 * sin(_since * 5.0)
+	_mark.modulate.a = move_toward(_mark.modulate.a, pulse if shown else 0.0, delta * 5.0)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and Screen.holds() == 0:
+	if Screen.holds() > 0:
+		return
+	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		land()
+	elif event.is_action_pressed("attack"):
+		get_viewport().set_input_as_handled()
+		if phase == FLIES and _leaves == Vector2i.ZERO:
+			below.breathe()

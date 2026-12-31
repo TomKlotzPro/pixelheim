@@ -178,6 +178,8 @@ func hint_there(seen_id: String) -> bool:
 			return _in_sight(Town.bounty_board())
 		"post":
 			return _in_sight(Post.box_cell())
+		"ride":
+			return hud.world.player.aloft
 		"way_back":
 			return hud.world.map.id in ["town", "town_inn"]
 		"tide":

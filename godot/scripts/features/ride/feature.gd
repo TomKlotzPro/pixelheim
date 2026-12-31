@@ -13,19 +13,22 @@ const WAYS := {
 ## `ride`: beside their grown dragon (`--pet dragonet:4:ember:Braise`), on its
 ## back, and up.
 func step_ride(h: Harness) -> void:
-	Pet.keep(h.world)
+	Pet.keep(h.world, true)
 	Ride.on(h.world.pet)
 	await _till(h, func() -> bool: return Ride.now == null or Ride.now.phase == Ride.FLIES)
 
 
 ## `--fly dr:12`: that way so many tenths of a second; several, a comma between.
-## `land` comes down, `hover` lets go of the keys.
+## `land` comes down, `hover` lets go of the keys, `fire` is a breath.
 func step_fly(h: Harness) -> void:
 	for leg in h.flags.list("--fly"):
 		var said := leg.split(":")
 		if said[0] == "land":
 			Ride.now.land()
 			await _till(h, func() -> bool: return Ride.now == null)
+			continue
+		if said[0] == "fire":
+			Ride.now.below.breathe()
 			continue
 		h.world.player.scripted_dir = (WAYS[said[0]] as Vector2).normalized()
 		for _tick in int(said[1]) * 6:
@@ -47,4 +50,4 @@ func field_ride(_report: HarnessReport) -> String:
 	if ride == null:
 		return ""
 	var cell := Packs.cell_of(ride.position)
-	return "%s:%s:%d:%d:%d,%d" % [["mounts", "rises", "flies", "lands", "steps_off"][ride.phase], ride.way, roundi(ride.height), roundi(ride.velocity.length()), cell.x, cell.y]
+	return "%s:%s:%d:%d:%d,%d breaths=%.1f" % [["mounts", "rises", "flies", "lands", "steps_off"][ride.phase], ride.way, roundi(ride.height), roundi(ride.velocity.length()), cell.x, cell.y, ride.below.breaths]
