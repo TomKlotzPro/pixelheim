@@ -15,7 +15,7 @@ const FIRE_GIVEN := "climb_fire"
 
 ## The cairns, from the foot of the pass up.
 const CAIRNS: Array[Vector2i] = [
-	Vector2i(26, 43), Vector2i(25, 34), Vector2i(21, 27), Vector2i(25, 21), Vector2i(32, 15), Vector2i(23, 9),
+	Vector2i(26, 43), Vector2i(25, 34), Vector2i(21, 27), Vector2i(25, 21), Vector2i(32, 15), Vector2i(34, 9),
 ]
 ## Where Gunnar waits with it.
 const GUNNAR := Vector2i(30, 43)

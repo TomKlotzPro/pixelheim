@@ -22,7 +22,7 @@ const FROM := Vector2(668, 70)
 const STOPS := Vector2(596, 236)
 const GALLOPS_S := 1.7
 ## Where the sledge is kept afterwards: by the observatory's forecourt.
-const TOP := Vector2i(35, 9)
+const TOP := Vector2i(38, 9)
 ## Told once it has come down after the hero: a save made before its fire is
 ## lit finds it there, waiting.
 const FOLLOWED := "rimefang_followed"

@@ -11,7 +11,7 @@ climb-lee | --screenshot alone --map frostgate --climb 1 --flame 1 --at 33,35 --
 climb-out | --screenshot alone --map frostgate --climb 2 --flame 0.02 --at 38,26 --day 3 --hour 14:00 --wait 2 | climb=2/6.flame.0.00.* next=.* | field
 climb-again | --screenshot alone --map frostgate --climb 2 --flame 0 --chill 0.9 --at 25,36 --day 3 --hour 14:00 --wait 2 | climb=2/6.flame.1.00.cold.0.00.* | field
 # The sixth: the wind falls, the way is open, and Aske comes to the door.
-climb-top | --screenshot alone --map frostgate --climb 5 --flame 1 --at 23,10 --day 3 --hour 14:00 --keys w,e,wait --wait 4 | climb=over.6/6.* | story field
+climb-top | --screenshot alone --map frostgate --climb 5 --flame 1 --at 34,10 --day 3 --hour 14:00 --keys w,e,wait --wait 4 | climb=over.6/6.* | story field
 # A hero the letter to Aske is behind finds the six lit, and no storm.
 climb-old | --screenshot alone --map frostgate --climb 6 --at 27,30 --day 3 --hour 21:00 | climb=over.6 | field save
 # Whoever the cold has had for too long falls, and wakes by the last fire with everything they carried.
