@@ -85,6 +85,20 @@ func test_everybody_in_the_kitchen_stands_somewhere() -> void:
 			assert_eq(left.size(), village.filter(func(npc: Dictionary) -> bool: return not here.any(func(who: Dictionary) -> bool: return who["who"] == npc["id"])).size())
 
 
+func test_nobody_is_before_the_throne_and_in_the_kitchen() -> void:
+	state.mark_seen(Crowning.CROWNED)
+	var met := 0
+	for day in range(10, 60):
+		for entry: Dictionary in Banquet.data()["menus"]:
+			state.settlement.banquet = {"menu": entry["id"], "day": day}
+			_at(day, 9)
+			var court := Court.about(state).map(func(who: Dictionary) -> String: return who["who"])
+			met += court.size()
+			for who: Dictionary in BanquetDay.hands(state):
+				assert_false(who["who"] in court, "%s, day %d" % [who["who"], day])
+	assert_gt(met, 0, "the court sits")
+
+
 func test_whoever_lays_the_hall_is_out_of_the_kitchen_from_five() -> void:
 	Banquet.order("supper", state)
 	_at(10, 16)

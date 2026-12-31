@@ -39,14 +39,15 @@ static func dishes(state: GameStateScript) -> Array:
 
 
 ## Who has a hand in it now, as Folk stands a villager: those who live in the
-## village by now, whom no lead of the hero's waits on, and who aren't laying the
-## hall (`laying`, BanquetHall.HANDS).
+## village by now, whom no lead of the hero's waits on, and who aren't before the
+## throne (Court) nor laying the hall (`laying`, BanquetHall.HANDS).
 static func hands(state: GameStateScript) -> Array:
 	var now := work(state)
 	if now == "":
 		return []
 	var asked: Array = Banquet.data()["washing"] if now == WASHING else Banquet.coming(state)["menu"]["hands"] + [Banquet.data()["taster"]]
 	var away := Evenings.waited_on(state.progression, state.settlement, state.pack.items, state.world.discovered, state.post)
+	away.append_array(Court.about(state).map(func(one: Dictionary) -> String: return one["who"]))
 	if not Banquet.laid(state).is_empty():
 		away.append_array(Banquet.data()["laying"])
 	return asked.filter(func(hand: Dictionary) -> bool: return Banquet.lives_here(hand["who"], state) and hand["who"] not in away).map(func(hand: Dictionary) -> Dictionary:
@@ -63,8 +64,9 @@ static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array
 	var here := hands(state)
 	if here.is_empty() or map_id.begins_with("town_"):
 		return folk
-	var gone := here.map(func(who: Dictionary) -> String: return who["who"])
-	return folk.filter(func(who: Dictionary) -> bool: return who["id"] not in gone) + (here if map_id == KITCHEN else [])
+	# By name too, as WaysideMoments.placed: a healed lamp's visitor has another id.
+	var gone := here.map(func(who: Dictionary) -> String: return who["who"]) + here.map(func(who: Dictionary) -> String: return who["name"])
+	return folk.filter(func(who: Dictionary) -> bool: return who["id"] not in gone and who.get("name", "") not in gone) + (here if map_id == KITCHEN else [])
 
 
 ## What the villager `id` has to say of the one signed for, or of last night's:
