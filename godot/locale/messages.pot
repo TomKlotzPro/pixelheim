@@ -18389,7 +18389,107 @@ msgid "Tuesday, she sings. Wednesday, he sings. Thursday is kept free, and nobod
 msgstr ""
 
 #: assets/data/homes_blackiron.json
+msgid "Asleep, and still counting. He gets to ninety-seven, and waits."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, as far as the crate. Whoever built the bed had been told he was tall, and hadn't believed it."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, hat on. The biscuit under the pillow is for emergencies."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, says the blanket. The blanket is lit from inside, and has just turned a page."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, scarf on. She has two blankets. Nobody has been able to prove whose."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep. He came off the night shift at six, and the bed was still warm from the last one in it."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep. In a bed this long he has learned to sleep in the near end of it."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep. One finger still moves now and then, two squares forward and one across."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Chalked on the drum: the lamp man owes the mine half a pint. Signed, the lamp man."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Coal against chalk, since the winter. Twice, on a cold night, somebody has had to be stopped."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Coal against chalk. If he ever loses, he'll burn the board. So I'm being careful."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
 msgid "Dagny's house"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Forty years I've counted them down and counted them up. It has always come out even. I still count."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Four crates, one cart wheel, no plan. It has never once creaked."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "He thinks I've forgotten it's my move. I've let him think so since the winter."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "I work by a candle end. Lamps are for the men, and what's left of the candle is for the canary."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "I've washed. This is what washed looks like."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "It's my move. It has been since Thursday."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Ninety-seven lamps in, three out. He knows which three, and what they took down for lunch."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Others say, take real bed. Snikt says, real bed has no wheel."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Six pairs on the hot pipe, and one very small one. Nobody has laughed at it twice."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Snikt builds own bed. Is four crates and one wheel. Wheel is for style."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Soup for three, and three bowls put to warm. None of the three is his."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The bed, continued. Somebody has darned the cushion."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The canary, retired with full honours. The other seat in the house is a powder box."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The fourth lamp is under this blanket, with a book and some crumbs. Chapter nine."
 msgstr ""
 
 #: assets/data/homes_blackiron.json
@@ -18398,6 +18498,18 @@ msgstr ""
 
 #: assets/data/homes_blackiron.json
 msgid "The miners' house"
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "The water goes in clear at one end. What comes out at the other, you could write home with."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Three still down. No, sit, sit. Not there. That's the canary's."
+msgstr ""
+
+#: assets/data/homes_blackiron.json
+msgid "Where a lamp is out, he hangs a lit one in its place. It's for the count, he says."
 msgstr ""
 
 #: assets/data/homes_farm.json
@@ -18609,6 +18721,58 @@ msgid "Two bowls off one pot. One is her breakfast and the other his supper. The
 msgstr ""
 
 #: assets/data/homes_greyhold.json
+msgid "Asleep on his back, arms at his sides. Dismissed, but only just."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Asleep, helmet and all. It's the first thing he was ever issued."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Don't mind the buckets. I put them down to sleep and to salute."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Forty hooks and two tags. The thirty-eight with nothing on them are polished all the same."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "I read out all forty names every evening. The lad answers to each of them, and I've stopped correcting him."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "I'm to water them and salute them. He didn't say which first, so I do both and get wet."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "It was promised soup for tomorrow. So was its great-grandmother."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Laid for three. The third bowl is for whoever comes up the road cold."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Seventy-nine bowls, all alike. The eightieth says Hask, and holds twice as much."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Soup for eighty, still warm. Nobody ever told it to stop."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The barley is in three heaps: whole, broken, and for guests. The mouse does not look up."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The bell was sold. This is rung at six, a little flat, and nobody has ever slept through it."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "The board, the knife, the apron folded for the morning. The salt is still dry. He would want that known."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
 msgid "The cook's house"
 msgstr ""
 
@@ -18617,11 +18781,31 @@ msgid "The east watch"
 msgstr ""
 
 #: assets/data/homes_greyhold.json
+msgid "The geraniums came in by the window, in the end. Nobody else had thought of it."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
 msgid "The sergeant's house"
 msgstr ""
 
 #: assets/data/homes_greyhold.json
+msgid "The tallest has been made a corporal, which puts it out of reach of the soup."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
 msgid "The west watch"
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "There's a helmet on the fire, and turnip in it. There was talk of leeks."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Today's report: Water, fetched. Recruit, present. Leeks, five, upright. Soup, postponed."
+msgstr ""
+
+#: assets/data/homes_greyhold.json
+msgid "Tomorrow: barley soup, with a surprise. The surprise has been struck out."
 msgstr ""
 
 #: assets/data/homes_lane.json
@@ -18877,11 +19061,175 @@ msgid "Two cups. One is brown with fifty years of tea. The other is rinsed every
 msgstr ""
 
 #: assets/data/homes_pets.json
+msgid "A bucket, kept full. The wall beside it is scorched, at the height of a very small sneeze."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "A hole for every door from the sea to the pass. A dove has had Greyhold's since spring. It gets more post than they did."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Blue, blue, black, white, blue... and now I've lost count. No, no, it's all right. It was going badly."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Every one of those doves is called Steve. It saves time. They all come, mind. That's the drawback."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Everybody here has had supper, been brushed and been told a story. I'm next. I'm always next."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "He was for sale, years ago. Nobody has found the right moment to tell him he isn't any more."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "He's bluffing. He's always bluffing. He has one button left, and it's holding his trousers."
+msgstr ""
+
+#: assets/data/homes_pets.json
 msgid "Hortense's shop"
 msgstr ""
 
 #: assets/data/homes_pets.json
+msgid "I only came in to look. That was Tuesday. I live on the bale now."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Letters nobody has dared deliver. The top one is for the dragon: a bill, for one roof."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Letters with no address, and guesses in pencil: \"The mill?\" \"His mother?\" \"Is it for us?\""
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "She has the edge of the bed. The others voted."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Shh. I've just got the last one down. No, that one's awake. So is that one."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Six leads, each under its name. The seventh is a ship's cable, and its label only says \"later\"."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "The big basket is the bear's. The bear is in the smallest one, and nobody has the heart to say so."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "The clock is ten minutes slow. Every rider knows it, and they've all agreed not to tell Wren."
+msgstr ""
+
+#: assets/data/homes_pets.json
 msgid "The post house"
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "The post's cat. It has given its word about the doves. They have asked for it in writing."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Turnip's eaten the rota again, so nobody knows who rides at dawn. Tea?"
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "We play for buttons. I came in with a coat."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "What the fox has had to give back: four left gloves, a spoon, somebody's cellar key, and a letter to you, licked."
+msgstr ""
+
+#: assets/data/homes_pets.json
+msgid "Wren sleeps like somebody who's up at four. One boot is already on."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "\"Come to supper.\" \"I came. You were asleep.\" It goes on like that, in two hands, for nine notes."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "(Asleep, with her sleeves up, in case.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "(Asleep. He's humming. It rhymes.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "(Asleep. There's a lot of cot left over. It's for when the legs come.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "(It looks at the flour. It looks at you. It was the dog.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "(It's heard every lute in here. One ear goes up for the bass, and it isn't even awake.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Cheese. Breeze. Disease, crossed out. Chimpanzees, crossed out twice, then put back."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Eleven pies, nine plates... (She turns over. The sum turns over with her.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Everybody's, by its colour. The mayor's is behind the sheet. The sheet was his idea."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Five bells for three floors. The widow answers all of them. It's quicker than explaining."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Five bowls, six spoons. Nobody's asked who the sixth is for. She's noticed, and they get seconds."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Flour from end to end, and one cat straight across it. It didn't hurry."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Four hundred by five o'clock. (She kneads. She snores, in time.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "I dreamt I was late, so I ran. I'm four hours early. What do people DO with early?"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Letters for upstairs, one on each step, as far as her knees go. After that it's Tilly."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "My landlord makes lutes and I break them. We've neither of us been out of work since."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "One for each of her birthdays, a size up every time. They stop at eight. She'd found the drum."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "One loaf's out on loan. There's a slip in the gap, with the name. Nobody expects it back."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "She bakes asleep and I bake awake. People can taste it. They prefer hers."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "She's gone when I come in. Her bowl's still warm. It's nearly company."
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "Spruce, forty years drying. He knocks on each one in the morning. One of them's started knocking back."
 msgstr ""
 
 #: assets/data/homes_quarter.json
@@ -18889,7 +19237,15 @@ msgid "The bakery"
 msgstr ""
 
 #: assets/data/homes_quarter.json
+msgid "The bass won't go through the door. I told it myself. It's been in better voice since."
+msgstr ""
+
+#: assets/data/homes_quarter.json
 msgid "The blue house"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "The last one left by the window, on the hoist. This one's wider than the window."
 msgstr ""
 
 #: assets/data/homes_quarter.json
@@ -18897,7 +19253,15 @@ msgid "The lute-maker's"
 msgstr ""
 
 #: assets/data/homes_quarter.json
+msgid "The peel's longer than the room. The room has a hole in it now."
+msgstr ""
+
+#: assets/data/homes_quarter.json
 msgid "The red house"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "You'll have some soup. That wasn't a question, and this isn't the small bowl."
 msgstr ""
 
 #: assets/data/homes_saltmere.json

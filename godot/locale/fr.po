@@ -18389,8 +18389,108 @@ msgid "Tuesday, she sings. Wednesday, he sings. Thursday is kept free, and nobod
 msgstr "Mardi, elle chante. Mercredi, il chante. Jeudi reste libre, et personne n'a demandé pourquoi à Osmund."
 
 #: assets/data/homes_blackiron.json
+msgid "Asleep, and still counting. He gets to ninety-seven, and waits."
+msgstr "Il dort, et il compte encore. Il arrive à quatre-vingt-dix-sept, et il attend."
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, as far as the crate. Whoever built the bed had been told he was tall, and hadn't believed it."
+msgstr "Il dort, jusqu'à la caisse comprise. On avait dit au menuisier qu'il était grand. Le menuisier n'y avait pas cru."
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, hat on. The biscuit under the pillow is for emergencies."
+msgstr "Il dort, chapeau sur la tête. Le biscuit sous l'oreiller est pour les urgences."
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, says the blanket. The blanket is lit from inside, and has just turned a page."
+msgstr "Il dort, affirme la couverture. Elle est éclairée de l'intérieur, et vient de tourner une page."
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep, scarf on. She has two blankets. Nobody has been able to prove whose."
+msgstr "Elle dort, son foulard sur la tête. Elle a deux couvertures. Personne n'a pu prouver à qui était la seconde."
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep. He came off the night shift at six, and the bed was still warm from the last one in it."
+msgstr "Il dort. Il a quitté l'équipe de nuit à six heures, et le lit était encore tiède du précédent."
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep. In a bed this long he has learned to sleep in the near end of it."
+msgstr "Il dort. Dans un lit aussi long, il a appris à n'en habiter qu'un bout."
+
+#: assets/data/homes_blackiron.json
+msgid "Asleep. One finger still moves now and then, two squares forward and one across."
+msgstr "Il dort. Un doigt bouge encore de temps en temps : deux cases devant, une de côté."
+
+#: assets/data/homes_blackiron.json
+msgid "Chalked on the drum: the lamp man owes the mine half a pint. Signed, the lamp man."
+msgstr "À la craie, sur le fût : le lampiste doit une demi-pinte à la mine. Signé : le lampiste."
+
+#: assets/data/homes_blackiron.json
+msgid "Coal against chalk, since the winter. Twice, on a cold night, somebody has had to be stopped."
+msgstr "Le charbon contre la craie, depuis cet hiver. Deux fois, par une nuit de grand froid, il a fallu retenir quelqu'un."
+
+#: assets/data/homes_blackiron.json
+msgid "Coal against chalk. If he ever loses, he'll burn the board. So I'm being careful."
+msgstr "Le charbon contre la craie. S'il perd un jour, il brûlera le damier. Alors je fais attention."
+
+#: assets/data/homes_blackiron.json
 msgid "Dagny's house"
 msgstr "Chez Dagny"
+
+#: assets/data/homes_blackiron.json
+msgid "Forty years I've counted them down and counted them up. It has always come out even. I still count."
+msgstr "Quarante ans que je les compte à la descente et à la remontée. Le compte a toujours été bon. Je compte quand même."
+
+#: assets/data/homes_blackiron.json
+msgid "Four crates, one cart wheel, no plan. It has never once creaked."
+msgstr "Quatre caisses, une roue de charrette, aucun plan. Il n'a jamais grincé une seule fois."
+
+#: assets/data/homes_blackiron.json
+msgid "He thinks I've forgotten it's my move. I've let him think so since the winter."
+msgstr "Il croit que j'ai oublié que c'est à moi de jouer. Je le laisse croire depuis cet hiver."
+
+#: assets/data/homes_blackiron.json
+msgid "I work by a candle end. Lamps are for the men, and what's left of the candle is for the canary."
+msgstr "Je travaille au bout de chandelle. Les lampes, c'est pour ceux du fond. Et le reste de chandelle, c'est pour le canari."
+
+#: assets/data/homes_blackiron.json
+msgid "I've washed. This is what washed looks like."
+msgstr "Je me suis lavé. Lavé, ça ressemble à ça."
+
+#: assets/data/homes_blackiron.json
+msgid "It's my move. It has been since Thursday."
+msgstr "C'est à moi de jouer. Depuis jeudi."
+
+#: assets/data/homes_blackiron.json
+msgid "Ninety-seven lamps in, three out. He knows which three, and what they took down for lunch."
+msgstr "Quatre-vingt-dix-sept lampes rentrées, trois en bas. Il sait à qui elles sont, et ce qu'ils ont pris pour midi."
+
+#: assets/data/homes_blackiron.json
+msgid "Others say, take real bed. Snikt says, real bed has no wheel."
+msgstr "Autres disent : prends vrai lit. Snikt dit : vrai lit a pas de roue."
+
+#: assets/data/homes_blackiron.json
+msgid "Six pairs on the hot pipe, and one very small one. Nobody has laughed at it twice."
+msgstr "Six paires sur le tuyau chaud, et une toute petite. Personne n'en a ri deux fois."
+
+#: assets/data/homes_blackiron.json
+msgid "Snikt builds own bed. Is four crates and one wheel. Wheel is for style."
+msgstr "Snikt fait lit lui-même. Est quatre caisses et une roue. Roue est pour le style."
+
+#: assets/data/homes_blackiron.json
+msgid "Soup for three, and three bowls put to warm. None of the three is his."
+msgstr "De la soupe pour trois, et trois bols mis à chauffer. Aucun des trois n'est le sien."
+
+#: assets/data/homes_blackiron.json
+msgid "The bed, continued. Somebody has darned the cushion."
+msgstr "Le lit, suite. Quelqu'un a reprisé le coussin."
+
+#: assets/data/homes_blackiron.json
+msgid "The canary, retired with full honours. The other seat in the house is a powder box."
+msgstr "Le canari, retraité avec les honneurs. L'autre siège de la maison est une caisse à poudre."
+
+#: assets/data/homes_blackiron.json
+msgid "The fourth lamp is under this blanket, with a book and some crumbs. Chapter nine."
+msgstr "La quatrième lampe est sous cette couverture, avec un livre et des miettes. Chapitre neuf."
 
 #: assets/data/homes_blackiron.json
 msgid "The lamp man's"
@@ -18399,6 +18499,18 @@ msgstr "Chez le lampiste"
 #: assets/data/homes_blackiron.json
 msgid "The miners' house"
 msgstr "La maison des mineurs"
+
+#: assets/data/homes_blackiron.json
+msgid "The water goes in clear at one end. What comes out at the other, you could write home with."
+msgstr "L'eau entre claire d'un côté. Avec ce qui sort de l'autre, on pourrait écrire à la maison."
+
+#: assets/data/homes_blackiron.json
+msgid "Three still down. No, sit, sit. Not there. That's the canary's."
+msgstr "Encore trois en bas. Mais asseyez-vous, asseyez-vous. Pas là. C'est la place du canari."
+
+#: assets/data/homes_blackiron.json
+msgid "Where a lamp is out, he hangs a lit one in its place. It's for the count, he says."
+msgstr "Là où il manque une lampe, il en accroche une allumée. C'est pour le compte, dit-il."
 
 #: assets/data/homes_farm.json
 msgid "\"Dear Mother, I am writing to you from the gallery.\" There is hay in the envelope."
@@ -18609,6 +18721,58 @@ msgid "Two bowls off one pot. One is her breakfast and the other his supper. The
 msgstr "Deux bols d'une même marmite. L'un est son petit déjeuner à elle, l'autre son souper à lui. Ils appellent ça manger ensemble."
 
 #: assets/data/homes_greyhold.json
+msgid "Asleep on his back, arms at his sides. Dismissed, but only just."
+msgstr "Il dort sur le dos, les bras le long du corps. Il a rompu les rangs, mais de justesse."
+
+#: assets/data/homes_greyhold.json
+msgid "Asleep, helmet and all. It's the first thing he was ever issued."
+msgstr "Il dort avec son casque. C'est la première chose qu'on lui ait jamais remise."
+
+#: assets/data/homes_greyhold.json
+msgid "Don't mind the buckets. I put them down to sleep and to salute."
+msgstr "Ne faites pas attention aux seaux. Je les pose pour dormir et pour saluer."
+
+#: assets/data/homes_greyhold.json
+msgid "Forty hooks and two tags. The thirty-eight with nothing on them are polished all the same."
+msgstr "Quarante crochets et deux plaques. Les trente-huit où rien ne pend sont astiqués quand même."
+
+#: assets/data/homes_greyhold.json
+msgid "I read out all forty names every evening. The lad answers to each of them, and I've stopped correcting him."
+msgstr "Je lis les quarante noms tous les soirs. Le petit répond à chacun, et j'ai cessé de le reprendre."
+
+#: assets/data/homes_greyhold.json
+msgid "I'm to water them and salute them. He didn't say which first, so I do both and get wet."
+msgstr "Je dois les arroser et les saluer. Il n'a pas dit dans quel ordre, alors je fais les deux et je me mouille."
+
+#: assets/data/homes_greyhold.json
+msgid "It was promised soup for tomorrow. So was its great-grandmother."
+msgstr "On lui a promis de la soupe pour demain. À son arrière-grand-mère aussi."
+
+#: assets/data/homes_greyhold.json
+msgid "Laid for three. The third bowl is for whoever comes up the road cold."
+msgstr "Trois couverts. Le troisième bol est pour qui arriverait par la route avec le froid."
+
+#: assets/data/homes_greyhold.json
+msgid "Seventy-nine bowls, all alike. The eightieth says Hask, and holds twice as much."
+msgstr "Soixante-dix-neuf bols, tous pareils. Le quatre-vingtième est au nom de Hask, et contient le double."
+
+#: assets/data/homes_greyhold.json
+msgid "Soup for eighty, still warm. Nobody ever told it to stop."
+msgstr "De la soupe pour quatre-vingts, encore chaude. Personne ne lui a jamais dit d'arrêter."
+
+#: assets/data/homes_greyhold.json
+msgid "The barley is in three heaps: whole, broken, and for guests. The mouse does not look up."
+msgstr "L'orge est en trois tas : entière, cassée, et pour les invités. La souris ne lève pas la tête."
+
+#: assets/data/homes_greyhold.json
+msgid "The bell was sold. This is rung at six, a little flat, and nobody has ever slept through it."
+msgstr "La cloche a été vendue. C'est lui qu'on sonne à six heures, un peu faux, et personne n'a jamais dormi au travers."
+
+#: assets/data/homes_greyhold.json
+msgid "The board, the knife, the apron folded for the morning. The salt is still dry. He would want that known."
+msgstr "La planche, le couteau, le tablier plié pour le lendemain. Le sel est encore sec. Il aurait tenu à ce qu'on le sache."
+
+#: assets/data/homes_greyhold.json
 msgid "The cook's house"
 msgstr "Chez le cuistot"
 
@@ -18617,12 +18781,32 @@ msgid "The east watch"
 msgstr "Le poste de l'est"
 
 #: assets/data/homes_greyhold.json
+msgid "The geraniums came in by the window, in the end. Nobody else had thought of it."
+msgstr "Les géraniums ont fini par entrer par la fenêtre. Personne d'autre n'y avait pensé."
+
+#: assets/data/homes_greyhold.json
 msgid "The sergeant's house"
 msgstr "Chez le sergent"
 
 #: assets/data/homes_greyhold.json
+msgid "The tallest has been made a corporal, which puts it out of reach of the soup."
+msgstr "Le plus grand est passé caporal, ce qui le met à l'abri de la soupe."
+
+#: assets/data/homes_greyhold.json
 msgid "The west watch"
 msgstr "Le poste de l'ouest"
+
+#: assets/data/homes_greyhold.json
+msgid "There's a helmet on the fire, and turnip in it. There was talk of leeks."
+msgstr "Il y a un casque sur le feu, et du navet dedans. Il avait été question de poireaux."
+
+#: assets/data/homes_greyhold.json
+msgid "Today's report: Water, fetched. Recruit, present. Leeks, five, upright. Soup, postponed."
+msgstr "Rapport du jour. Eau : tirée. Recrue : présente. Poireaux : cinq, debout. Soupe : reportée."
+
+#: assets/data/homes_greyhold.json
+msgid "Tomorrow: barley soup, with a surprise. The surprise has been struck out."
+msgstr "Demain : soupe à l'orge, avec une surprise. La surprise est rayée."
 
 #: assets/data/homes_lane.json
 msgid "A bill for sweeping, from himself to himself. Under it, a reminder. Under that, a firm one."
@@ -18877,28 +19061,208 @@ msgid "Two cups. One is brown with fifty years of tea. The other is rinsed every
 msgstr "Deux tasses. L'une est brunie par cinquante ans de thé. L'autre est rincée chaque matin, puis remise à sa place."
 
 #: assets/data/homes_pets.json
+msgid "A bucket, kept full. The wall beside it is scorched, at the height of a very small sneeze."
+msgstr "Un seau, toujours plein. À côté, le mur est roussi, à hauteur d'un tout petit éternuement."
+
+#: assets/data/homes_pets.json
+msgid "A hole for every door from the sea to the pass. A dove has had Greyhold's since spring. It gets more post than they did."
+msgstr "Une case pour chaque porte, de la mer au col. Une colombe occupe celle de Greyhold depuis le printemps. Elle reçoit plus de courrier qu'eux."
+
+#: assets/data/homes_pets.json
+msgid "Blue, blue, black, white, blue... and now I've lost count. No, no, it's all right. It was going badly."
+msgstr "Bleu, bleu, noir, blanc, bleu… et voilà, j'ai perdu le compte. Non, non, ce n'est rien. C'était mal parti."
+
+#: assets/data/homes_pets.json
+msgid "Every one of those doves is called Steve. It saves time. They all come, mind. That's the drawback."
+msgstr "Toutes ces colombes s'appellent Steve. Ça fait gagner du temps. Le défaut, c'est qu'elles viennent toutes."
+
+#: assets/data/homes_pets.json
+msgid "Everybody here has had supper, been brushed and been told a story. I'm next. I'm always next."
+msgstr "Tout le monde ici a eu son souper, son coup de brosse et son histoire. Après, c'est mon tour. C'est toujours après."
+
+#: assets/data/homes_pets.json
+msgid "He was for sale, years ago. Nobody has found the right moment to tell him he isn't any more."
+msgstr "Il était à vendre, il y a des années. Personne n'a trouvé le bon moment pour lui dire qu'il ne l'est plus."
+
+#: assets/data/homes_pets.json
+msgid "He's bluffing. He's always bluffing. He has one button left, and it's holding his trousers."
+msgstr "Il bluffe. Il bluffe toujours. Il ne lui reste qu'un bouton, et c'est celui qui tient son pantalon."
+
+#: assets/data/homes_pets.json
 msgid "Hortense's shop"
-msgstr "Chez Hortense"
+msgstr "La boutique d'Hortense"
+
+#: assets/data/homes_pets.json
+msgid "I only came in to look. That was Tuesday. I live on the bale now."
+msgstr "Je venais juste regarder. C'était mardi. Maintenant, j'habite sur la botte de paille."
+
+#: assets/data/homes_pets.json
+msgid "Letters nobody has dared deliver. The top one is for the dragon: a bill, for one roof."
+msgstr "Les lettres que personne n'a osé porter. Celle du dessus est pour le dragon : une facture, pour un toit."
+
+#: assets/data/homes_pets.json
+msgid "Letters with no address, and guesses in pencil: \"The mill?\" \"His mother?\" \"Is it for us?\""
+msgstr "Des lettres sans adresse, et des idées au crayon : « Le moulin ? » « Sa mère ? » « C'est pour nous ? »"
+
+#: assets/data/homes_pets.json
+msgid "She has the edge of the bed. The others voted."
+msgstr "Il lui reste le bord du lit. Les autres ont voté."
+
+#: assets/data/homes_pets.json
+msgid "Shh. I've just got the last one down. No, that one's awake. So is that one."
+msgstr "Chut. Je viens d'endormir le dernier. Non, celui-là est réveillé. Celui-là aussi."
+
+#: assets/data/homes_pets.json
+msgid "Six leads, each under its name. The seventh is a ship's cable, and its label only says \"later\"."
+msgstr "Six laisses, chacune sous son nom. La septième est une amarre de navire, et son étiquette dit seulement « plus tard »."
+
+#: assets/data/homes_pets.json
+msgid "The big basket is the bear's. The bear is in the smallest one, and nobody has the heart to say so."
+msgstr "Le grand panier est celui de l'ours. L'ours est dans le plus petit, et personne n'a le cœur de le lui dire."
+
+#: assets/data/homes_pets.json
+msgid "The clock is ten minutes slow. Every rider knows it, and they've all agreed not to tell Wren."
+msgstr "L'horloge retarde de dix minutes. Tous les cavaliers le savent, et ils ont décidé de ne rien dire à Wren."
 
 #: assets/data/homes_pets.json
 msgid "The post house"
-msgstr "La maison de poste"
+msgstr "Le relais de poste"
+
+#: assets/data/homes_pets.json
+msgid "The post's cat. It has given its word about the doves. They have asked for it in writing."
+msgstr "Le chat de la poste. Pour les colombes, il a donné sa parole. Elles l'ont demandée par écrit."
+
+#: assets/data/homes_pets.json
+msgid "Turnip's eaten the rota again, so nobody knows who rides at dawn. Tea?"
+msgstr "Navet a encore mangé le tableau de service, alors personne ne sait qui part à l'aube. Un thé ?"
+
+#: assets/data/homes_pets.json
+msgid "We play for buttons. I came in with a coat."
+msgstr "On joue des boutons. En arrivant, j'avais un manteau."
+
+#: assets/data/homes_pets.json
+msgid "What the fox has had to give back: four left gloves, a spoon, somebody's cellar key, and a letter to you, licked."
+msgstr "Ce que le renard a dû rendre : quatre gants gauches, une cuillère, la clé d'une cave et une lettre pour vous, léchée."
+
+#: assets/data/homes_pets.json
+msgid "Wren sleeps like somebody who's up at four. One boot is already on."
+msgstr "Wren dort comme quelqu'un qui se lève à quatre heures. Elle a déjà mis une botte."
+
+#: assets/data/homes_quarter.json
+msgid "\"Come to supper.\" \"I came. You were asleep.\" It goes on like that, in two hands, for nine notes."
+msgstr "« Viens souper. » « Je suis venue. Tu dormais. » Et ainsi de suite, de deux écritures, sur neuf billets."
+
+#: assets/data/homes_quarter.json
+msgid "(Asleep, with her sleeves up, in case.)"
+msgstr "(Elle dort, les manches retroussées, au cas où.)"
+
+#: assets/data/homes_quarter.json
+msgid "(Asleep. He's humming. It rhymes.)"
+msgstr "(Il dort. Il fredonne. Ça rime.)"
+
+#: assets/data/homes_quarter.json
+msgid "(Asleep. There's a lot of cot left over. It's for when the legs come.)"
+msgstr "(Elle dort. Il reste beaucoup de lit au bout. C'est pour quand les jambes suivront.)"
+
+#: assets/data/homes_quarter.json
+msgid "(It looks at the flour. It looks at you. It was the dog.)"
+msgstr "(Il regarde la farine. Il vous regarde. C'était le chien.)"
+
+#: assets/data/homes_quarter.json
+msgid "(It's heard every lute in here. One ear goes up for the bass, and it isn't even awake.)"
+msgstr "(Il a entendu tous les luths de la maison. Une oreille se lève pour la contrebasse, et il dort encore.)"
+
+#: assets/data/homes_quarter.json
+msgid "Cheese. Breeze. Disease, crossed out. Chimpanzees, crossed out twice, then put back."
+msgstr "Fromage. Nuage. Naufrage, barré. Sarcophage, barré deux fois, puis remis."
+
+#: assets/data/homes_quarter.json
+msgid "Eleven pies, nine plates... (She turns over. The sum turns over with her.)"
+msgstr "Onze tourtes, neuf assiettes… (Elle se retourne. Le compte se retourne avec elle.)"
+
+#: assets/data/homes_quarter.json
+msgid "Everybody's, by its colour. The mayor's is behind the sheet. The sheet was his idea."
+msgstr "Le linge de tout le monde, chacun à sa couleur. Celui du maire est derrière le drap. Le drap, c'était son idée."
+
+#: assets/data/homes_quarter.json
+msgid "Five bells for three floors. The widow answers all of them. It's quicker than explaining."
+msgstr "Cinq sonnettes pour trois étages. La veuve répond à toutes. Ça va plus vite que d'expliquer."
+
+#: assets/data/homes_quarter.json
+msgid "Five bowls, six spoons. Nobody's asked who the sixth is for. She's noticed, and they get seconds."
+msgstr "Cinq bols, six cuillères. Personne ne demande pour qui est la sixième. Elle l'a remarqué, et elle ressert."
+
+#: assets/data/homes_quarter.json
+msgid "Flour from end to end, and one cat straight across it. It didn't hurry."
+msgstr "De la farine d'un bout à l'autre, et un chat tout droit au travers. Il ne s'est pas pressé."
+
+#: assets/data/homes_quarter.json
+msgid "Four hundred by five o'clock. (She kneads. She snores, in time.)"
+msgstr "Quatre cents avant cinq heures. (Elle pétrit. Elle ronfle, en mesure.)"
+
+#: assets/data/homes_quarter.json
+msgid "I dreamt I was late, so I ran. I'm four hours early. What do people DO with early?"
+msgstr "J'ai rêvé que j'étais en retard, alors j'ai couru. J'ai quatre heures d'avance. Ça sert à QUOI, l'avance ?"
+
+#: assets/data/homes_quarter.json
+msgid "Letters for upstairs, one on each step, as far as her knees go. After that it's Tilly."
+msgstr "Le courrier des étages, une lettre par marche, jusqu'où vont ses genoux. Après, c'est Tilly."
+
+#: assets/data/homes_quarter.json
+msgid "My landlord makes lutes and I break them. We've neither of us been out of work since."
+msgstr "Mon logeur fabrique des luths et moi, je les casse. Depuis, on ne manque de travail ni l'un ni l'autre."
+
+#: assets/data/homes_quarter.json
+msgid "One for each of her birthdays, a size up every time. They stop at eight. She'd found the drum."
+msgstr "Un pour chacun de ses anniversaires, une taille au-dessus à chaque fois. Ça s'arrête à huit ans. Elle avait trouvé le tambour."
+
+#: assets/data/homes_quarter.json
+msgid "One loaf's out on loan. There's a slip in the gap, with the name. Nobody expects it back."
+msgstr "Un pain est sorti, en prêt. À sa place, une fiche, avec le nom. Personne ne compte le revoir."
+
+#: assets/data/homes_quarter.json
+msgid "She bakes asleep and I bake awake. People can taste it. They prefer hers."
+msgstr "Elle fait le pain en dormant, moi bien réveillé. Ça se sent au goût. Les gens préfèrent le sien."
+
+#: assets/data/homes_quarter.json
+msgid "She's gone when I come in. Her bowl's still warm. It's nearly company."
+msgstr "Quand j'arrive, elle est partie. Son bol est encore tiède. C'est presque de la compagnie."
+
+#: assets/data/homes_quarter.json
+msgid "Spruce, forty years drying. He knocks on each one in the morning. One of them's started knocking back."
+msgstr "De l'épicéa, quarante ans de séchage. Chaque matin, il toque à chaque planche. Depuis peu, l'une d'elles répond."
 
 #: assets/data/homes_quarter.json
 msgid "The bakery"
 msgstr "La boulangerie"
 
 #: assets/data/homes_quarter.json
+msgid "The bass won't go through the door. I told it myself. It's been in better voice since."
+msgstr "La contrebasse ne passe pas la porte. C'est moi qui le lui ai annoncé. Depuis, elle n'a jamais si bien chanté."
+
+#: assets/data/homes_quarter.json
 msgid "The blue house"
 msgstr "La maison bleue"
+
+#: assets/data/homes_quarter.json
+msgid "The last one left by the window, on the hoist. This one's wider than the window."
+msgstr "La dernière est sortie par la fenêtre, au palan. Celle-ci est plus large que la fenêtre."
 
 #: assets/data/homes_quarter.json
 msgid "The lute-maker's"
 msgstr "Chez le luthier"
 
 #: assets/data/homes_quarter.json
+msgid "The peel's longer than the room. The room has a hole in it now."
+msgstr "La pelle est plus longue que la pièce. Depuis, la pièce a un trou."
+
+#: assets/data/homes_quarter.json
 msgid "The red house"
 msgstr "La maison rouge"
+
+#: assets/data/homes_quarter.json
+msgid "You'll have some soup. That wasn't a question, and this isn't the small bowl."
+msgstr "Vous allez prendre de la soupe. Ce n'était pas une question, et ça, ce n'est pas le petit bol."
 
 #: assets/data/homes_saltmere.json
 msgid "\"Fish, 1 to 40,000.\" The next volume is called \"Fish, continued\"."
