@@ -1,6 +1,6 @@
-"""What stands in a room where armour is kept: the figure that wears it (stands.py), and the place one will stand in.
+"""What stands in a room where armour is kept: the stand it hangs on (stands.py), and the place one will stand in.
 
-Drawn with the rest of the furniture (furniture.py). `wears`: where the upper left of the figure's cell lies, on the picture; the
+Drawn with the rest of the furniture (furniture.py). `wears`: where the upper left of the stand's cell lies, on the picture; the
 game lays the outfit there (HeroArt.on_stand)."""
 from things_shapes import *
 
@@ -24,15 +24,12 @@ def _bare(cel):
 
 
 def outfit_stand():
-    """A figure of turned limewood on a round foot, the height of whoever it was made for. It never complains of the weight."""
+    """An oak post on a turned foot, a bust of linen, a knob for a hat: the height of whoever it was made for."""
     from furniture import piece, stand
-    import rig
     import stands
-    c, yy, xx, cx, y1 = piece(1, 1, 19, 4)
-    _foot(c, cx - .5, y1, OAK, (2, 3, 1, 0))
-    x, y = cx - rig.CELL // 2, y1 - 44
-    for cel in (stands.figure(('timber', 3), ('timber', 3)), stands.hat()):
-        lay(c, lambda n: n.put(_bare(cel), x, y))
+    c, yy, xx, cx, y1 = piece(1, 1, 15, 4)
+    x, y = cx - 24, y1 - 43
+    c.put(_bare(stands.bust()), x, y)
     return stand(c, 1, 1, wears=[x, y])
 
 

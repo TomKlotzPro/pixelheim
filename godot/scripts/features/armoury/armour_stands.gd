@@ -1,8 +1,8 @@
 class_name ArmourStands
 extends MapLayer
 ## areas: rooms +town_house*
-## The armour stands of the hero's home (Odo's `stands`): figures of wood,
-## each in the outfit hung on it, its weapon beside it (HeroArt.on_stand).
+## The armour stands of the hero's home (Odo's `stands`), each with the outfit
+## hung on it, its weapon and its shield beside it (HeroArt.on_stand).
 ## What hangs there is Household's (`on_stand`), stand by stand in the order
 ## the room lays them.
 

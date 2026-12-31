@@ -129,39 +129,42 @@ static func on_end(worn: Dictionary) -> Texture2D:
 	return ImageTexture.create_from_image(_dyed(weapon[0], weapon[1], alone.get_region(alone.get_used_rect())))
 
 
-## The middle of the weapon beside an armour stand, in the figure's cell, the
-## row it stands on, and how far a hat rises over the bare wood.
-const BESIDE := 8
+## The row whoever stands on the ground has their feet on, in a cell, and how
+## far a hat rises over an armour stand's bare knob.
 const STANDS_AT := 41
 const HAT := 8
 
 
-## An outfit (slot -> item id) as it hangs on an armour stand: a cell of the
-## rig from the front, on wood in place of them, with no face, no bag and no
-## scarf (tools/hand/stands.py), its weapon on end beside it.
+## An outfit (slot -> item id) as it hangs on an armour stand, with nobody in
+## it: a cell from the front to lay over the stand's own picture, the weapon in
+## its holder on one side, the shield leant on the other (tools/hand/stands.py).
 static func on_stand(worn: Dictionary) -> Texture2D:
 	var name := "stand_%s" % [worn]
-	if _sheets.has(name):
-		return _sheets[name]
-	var said := FigureArt.table("hero/stands.json")
-	var dyes := _gear_dyes(worn)
-	for part: Array in [["hands", SKIN], ["feet", BOOT]]:
-		for i in (part[1] as Array).size() if not worn.has(part[0]) else 0:
-			dyes[Color(part[1][i]).to_rgba32() >> 8] = Color(said["wood"][i]).to_rgba32() >> 8
-	var cell := Rect2i(0, 0, CELL, CELL)
-	var out := Image.create(CELL, CELL, false, Image.FORMAT_RGBA8)
-	var weapon := on_end(worn)
-	if weapon != null:
-		var alone := weapon.get_image()
-		out.blend_rect(alone, Rect2i(Vector2i.ZERO, alone.get_size()), Vector2i(BESIDE - alone.get_width() / 2, STANDS_AT - alone.get_height()))
-	for row: String in ["body", "head"]:
-		var at := Vector2i(maxi(0, (said[row] as Array).find(worn.get(row, ""))), 0 if row == "body" else 1)
-		out.blend_rect(Figures.dyed(_image("stands").get_region(Rect2i(at * CELL, cell.size)), CELL, dyes), cell, Vector2i.ZERO)
-	var shield: Array = layers(worn).get("shield", [])
-	if not shield.is_empty():
-		out.blend_rect(_dyed(shield[0], shield[1], _image(shield[0]).get_region(cell)), cell, Vector2i.ZERO)
-	_sheets[name] = ImageTexture.create_from_image(out)
+	if not _sheets.has(name):
+		var out := Image.create(CELL, CELL, false, Image.FORMAT_RGBA8)
+		var weapon := Catalog.item(worn.get("weapon", ""))
+		var shield := Catalog.item(worn.get("offhand", ""))
+		var gear := _gear_dyes(worn)
+		_hang(out, "weapon", weapon.get("sprite", ""), Figures.tint_of(weapon, Color.WHITE))
+		_hang(out, "pair", "feet" if worn.has("feet") else "", Color.WHITE, gear)
+		_hang(out, "body", worn.get("body", ""))
+		_hang(out, "pair", "hands" if worn.has("hands") else "", Color.WHITE, gear)
+		_hang(out, "head", worn.get("head", ""))
+		_hang(out, "shield", shield.get("shape", ""), Figures.tint_of(shield, Color.WHITE))
+		_sheets[name] = ImageTexture.create_from_image(out)
 	return _sheets[name]
+
+
+## `piece` of a `row` of the stands' sheets (stands.json), laid on `out` in its
+## item's colour; nothing for one nobody drew.
+static func _hang(out: Image, row: String, piece: String, tint := Color.WHITE, dyes := {}) -> void:
+	var said := FigureArt.table("hero/stands.json")
+	var column := (said[row] as Array).find(piece)
+	if column < 0:
+		return
+	var at: Array = said["at"][row]
+	var alone := _dyed("%s_%s" % [row, piece], tint, _image(at[0]).get_region(Rect2i(Vector2i(column, at[1]) * CELL, Vector2i.ONE * CELL)))
+	out.blend_rect(alone if dyes.is_empty() else Figures.dyed(alone, CELL, dyes), Rect2i(Vector2i.ZERO, Vector2i.ONE * CELL), Vector2i.ZERO)
 
 
 ## What shines of them in the dark (their pieces' "_lit" sheets); null where
