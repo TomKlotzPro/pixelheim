@@ -296,9 +296,10 @@ func test_every_outfit_is_drawn_on_the_wood() -> void:
 			if not id.begins_with("plain") and id not in ["night", "bare"]:
 				assert_has(said[kind], id, "%s: run tools/hand/stands.py" % name)
 	for id: String in Catalog._data()["items"]:
-		for kind: Array in [["weapon", "sprite"], ["shield", "shape"]]:
-			if Catalog.item(id).has(kind[1]):
-				assert_has(said[kind[0]], Catalog.item(id)[kind[1]], "%s: run tools/hand/stands.py" % id)
+		var item := Catalog.item(id)
+		if item.get("slot", "") in ["weapon", "offhand"]:
+			var hung: Array = [said["weapon"], item["sprite"]] if item["slot"] == "weapon" else [said["shield"], item["shape"]]
+			assert_has(hung[0], hung[1], "%s: run tools/hand/stands.py" % id)
 	for id: String in ["iron_armor", "mage_robe", "leather_armor"]:
 		assert_ne(HeroArt.on_stand({"body": id}), HeroArt.on_stand({"body": "scaled_mail"}), "%s is not the next one's" % id)
 
