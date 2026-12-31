@@ -3,7 +3,7 @@
 python -B indoors_maren.py: draws them all again from nothing: indoors_maren.png, _lit.png and .json."""
 import rooms
 from masonry import grid_of
-from rooms import GLASS_IN, coping, lime, plate, skirting, stones, stud, threshold
+from rooms import GLASS_IN, boards, coping, lime, plate, skirting, stones, stud, threshold
 from furniture import *
 
 PAPER = {q: C('ivory', int(q)) for q in '01234'}
@@ -881,11 +881,375 @@ def rug_sun():
     return done(c, 26, cells=[3, 2], flat=True)
 
 
+# ---- the school: the hero's old house, scrubbed, limed the yellow of a yolk, and as far up as a child can reach painted for chalk
+
+CHALK = {'w': C('ivory', 3), 'y': C('straw', 3), 'p': C('petal', 2), 'b': C('blue', 3), 'g': C('mire', 4), 'r': C('tan', 3)}
+DOODLES = [  # where along the wall, how high, what: between the first window and the string
+    (74, 20, ['....r.....', '...rrr....', '..rrrrr...', '.wwwwwww..', '.w.w.w.w..', '.w.www.w..', '.w.w.w.w..', 'gggggggggg']),
+    (87, 22, ['..ww.....', '.wwww.w..', 'wwwwwwww.', '.wwww.w..', '.w..w....']),
+    (99, 21, ['.b.....b', 'bbb...bb', '.bbbbbb.', 'bwbbbb..', '.bbbbbb.', 'bb...bbb']),
+    (192, 20, ['.p.p.', 'ppppp', '.pyp.', 'ppppp', '.pgp.', '..g..', 'g.g.g', '.ggg.']),
+]
+
+
+def school_wall(c):
+    yy, xx = grid_of(c)
+    c.fill(yy >= 0, 'pale', 4); c.fill((noise(c.h, c.w, 29, 411, 8) > .56) | (yy < 9), 'pale', 3); c.fill((yy < 7) | (yy < 11) & (noise(c.h, c.w, 17, 413, 3) > .7), 'pale', 2)
+    c.fill((noise(c.h, c.w, 21, 415, 6) < .27) & (yy > 8), 'pale', 5)
+    plate(c, 417)
+    low = (yy > 17) & (yy < 30)
+    c.fill(low, 'deep', 0)
+    for x, y, r in ((30, 41, 21), (118, 45, 26), (222, 40, 20), (281, 43, 23)):          # where it was wiped, each time in one sweep of an arm
+        c.fill(low & (np.abs(np.hypot((xx - x) / 1.7, yy - y) - r) < 2.2) & (noise(c.h, c.w, 13, 419, 3) > .34), 'deep', 1)
+    for x, y, rows in DOODLES:
+        c.map(x, y, rows, CHALK)
+    c.rect(0, 15, c.w - 1, 15, C(T, 5)); c.rect(0, 16, c.w - 1, 16, C(T, 4)); c.rect(0, 17, c.w - 1, 17, C(T, 1)); worn(c, 0, c.w - 1, 15, 423, 13)
+    skirting(c, T, 3)
+    for x, n in ((62, 1), (184, 2)):
+        stud(c, x, 4, 31, 425 + n)
+
+
+def school_floor(c, w):
+    boards(c, 431, [('sand', 2), ('sand', 2), ('hide', 4)], (8, 11), (70, 160), w, .1)
+    yy, xx = grid_of(c)
+    for x, y, r in ((186, 76, 2.7), (229, 42, 2.4)):   # ink, once; no amount of sand has moved it
+        m = np.hypot((xx - x) / 1.7, (yy - y) / .85) + (noise(c.h, c.w, 4, 433 + x) - .5) * 1.8 < r
+        for a, b in ((-7, 3), (8, 1), (10, 5), (5, -5)):
+            m |= np.hypot((xx - x - a * r / 4), yy - y - b * r / 4) < 1
+        c.fill(m, 'slate', 1); c.fill(m & (noise(c.h, c.w, 5, 437) > .55), 'slate', 0)
+
+
+def pinned(c, x, y, w, h, rows, key_, lean=0, tone=4):
+    """A child's drawing pegged on the string by its top edge; `rows` are drawn two px in from its edge."""
+    s = Cel(c.w, c.h)
+    s.rect(x, y, x + w - 1, y + h - 1, C('ivory', tone)); s.rect(x + w - 1, y + 1, x + w - 1, y + h - 1, C('ivory', tone - 2)); s.rect(x, y + h - 1, x + w - 1, y + h - 1, C('ivory', tone - 2))
+    s.map(x + 1, y + 2, rows, key_)
+    out = Cel(c.w, c.h)
+    sheared(out, s, np.round((np.arange(c.h) - y) * lean).astype(int))
+    lay(c, lambda n: n.put(out, 0, 0), line=('hide', 0))
+    a = x + w // 2 - 1
+    c.rect(a, y - 2, a, y + 1, C(T, 5)); c.rect(a + 1, y - 2, a + 1, y + 1, C(T, 2))
+
+
+CRAYON = {'r': C('red', 2), 'R': C('red', 1), 'b': C('blue', 2), 'B': C('blue', 1), 'g': C('grass', 3), 'G': C('grass', 1), 'y': C('straw', 3), 'Y': C('straw', 2), 'h': C('hide', 1), 'H': C('hide', 3), 't': C('tan', 3), 'n': C(OAK, 1),
+          'o': C('tan', 2), 'w': C(P, 5), 'k': C('ink', 2), 'p': C('lilac', 2), 'P': C('lilac', 1), 's': C('mist', 2), 'S': C('mist', 0), 'q': C('ivory', 2)}
+
+
+def wall_drawings():
+    """Pegged on a string, the best in the middle: the courier, with a crown the size of a tooth and a bag the size of a cow."""
+    c = Cel(82, 34)
+    pinned(c, 3, 8, 14, 14, ['.....ss.....', '....skskyy..', '.....sss....', '.....ss.....', '.ssssss.....', 'sSsSsss.....', '.sssss......', '..y.y.......', 'gggggggggg..', '.g..gg..g...'], CRAYON, -.05)
+    pinned(c, 19, 9, 13, 12, ['...s.......', '..s........', '...r.......', '..rrr......', '.rrrrr..g..', 'rrrrrrrggg.', '.bybyb..g..', '.bbnbb..n..'], CRAYON, .04)
+    pinned(c, 34, 8, 20, 21, ['.....yy...........', '....nnnn..........', '...nnnnnn.........', '...ntktkn.........', '....tttt..HHHHHHH.', '....trrt.HhhhhhhhH', '..rrrrrrHHHHHHHHHH', '.rr.rrrrHHwwwwwHHH', 'tr..rrrrHHwrrrwHHH', '....rrrrHHwwrwwHHH', '...rrrrrHHwwwwwHHH', '...rrbbrHHHHHHHHHH', '....b..b.HHHHHHHH.', '....b..b...hhhh...', '...nn.nn..........', 'ggggggggggggggggg.'], CRAYON)
+    pinned(c, 56, 9, 12, 13, ['..r.r.....', '.rrrrr....', '.rkrkr....', '.rrrrr..r.', '.rkkkrr.r.', '..rrrrrrr.', '.r.rrrrr..', '...r..r...', '...r..r...'], CRAYON, .05)
+    pinned(c, 69, 8, 12, 16, ['....nn....', '...ntkt...', '.HHHHHHHH.', 'HHHHHHHHHH', 'HHwwwwwwHH', 'HHwwrrwwHH', 'HHwwwwwwHH', 'HHHHHHHHHH', 'HHHHHHHHHH', '.HHHHHHHH.', '...b..b...', '...n..n...'], CRAYON, -.04)
+    out, facts = stand(c, 5, 0, hung=True)
+    for x in range(2, 84):                                                    # the string: a line, not a rope
+        y = 7 + round(2.2 * np.sin((x - 2) / 81 * np.pi))
+        if out.c[y, x] == -1:
+            out.dot(x, y, C('hide', 0)); out.dot(x, y + 1, C('pale', 1)) if out.c[y + 1, x] == -1 else None
+    return out, facts
+
+
+def map_reach():
+    """The Reach, by the whole class, each the part they knew."""
+    c = Cel(50, 34)
+    yy, xx = grid_of(c)
+    c.rect(2, 4, 47, 28, C('ivory', 3)); c.rect(2, 4, 47, 4, C('ivory', 4)); c.rect(47, 5, 47, 28, C('ivory', 1)); c.rect(2, 28, 47, 28, C('ivory', 1))
+    q = noise(34, 50, 9, 441)
+    land = (xx > 5) & (xx < 38 + q * 7) & (yy > 9 + q * 3) & (yy < 26) & ~((xx < 9) & (yy > 21))
+    sea = (xx >= 34 + q * 9) & (yy > 11) & (xx < 46) & (yy < 27) & ~land
+    c.fill(land, 'grass', 3); c.fill(land & ((xx + 2 * yy) % 5 == 0), 'grass', 4); c.fill(sea, 'blue', 3); c.fill(sea & ((yy + (xx // 3) % 2) % 4 == 0), 'blue', 2)
+    c.map(4, 5, ['yyy..y', 'yyyy..', 'yyy.y.', '.y.y..', 'y..y..'], CRAYON)
+    c.map(13, 6, ['..........P..........', '........PPPPP........', '.......PPwwwPP.......', '......PPwwwwwPP......', '.....PPPPPPPPPPP.....', '...PPPPpPPPPPpPPPP...', '..PPPPPPPPPPPPPPPPP..'], {'P': C('lilac', 1), 'p': C('lilac', 2), 'w': C(P, 5)})
+    lay(c, lambda n: n.map(17, 5, ['.r.r......r..', '.rrrr...rrr..', '.rkrkrrrrrrr.', '.rrrrrrrrrrrr', '.rkrrkrrrr..r', '..kkkrrr.r...'], CRAYON), line=('red', 1))
+    for x, y, r, w in ((9, 17, 'r', 'b'), (14, 19, 'B', 'y'), (10, 22, 'o', 'r')):
+        c.map(x, y, ['..1..', '.111.', '11111', '.222.', '.2n2.'], {'1': CRAYON[r], '2': CRAYON[w], 'n': CRAYON['n']})
+    lay(c, lambda n: n.map(21, 16, ['.HHH..', 'HHHHH.', 'HkHkHH', 'HHHHHH', 'yHHHHy', 'HyyyyH', '.HHHH.', '.k..k.'], CRAYON), line=('hide', 1))
+    for x, y in ((29, 22), (31, 21), (33, 20), (32, 17), (30, 15), (28, 14), (18, 23), (26, 24), (22, 25), (19, 25)):
+        c.dot(x, y, C('red', 1))
+    c.map(38, 16, ['..w...', '.www..', '..n...', 'nnnnn.', '.nnn..'], CRAYON)
+    for x, y in ((3, 5), (46, 5), (3, 27), (46, 27)):
+        c.dot(x, y, C('red', 2)); c.dot(x, y + 1, C('red', 0))
+    return stand(c, 3, 0, hung=True)
+
+
+FROG = ['w...w', 'ggggg', '.ggg.', 'g...g']
+
+
+def board_frogs():
+    """A dozen frogs, all the same. They begin well."""
+    c, yy, xx, cx, y1 = piece(2, 1, 20)
+    for x0, x1 in ((7, 3), (26, 30)):
+        lay(c, lambda n: rod(n, [(x0, 4), (x1, y1 - 1.4)], 1, T, 3), line=('ink', 0))
+    lay(c, lambda n: (n.rect(2, 3, 31, 28, C(T, 3)), n.rect(2, 3, 31, 3, C(T, 5)), n.rect(2, 3, 2, 28, C(T, 4)), n.rect(31, 4, 31, 28, C(T, 1)), n.rect(4, 5, 29, 25, C('deep', 0)), n.rect(4, 5, 29, 5, C('ink', 2))))
+    c.fill((xx > 4) & (xx < 29) & (yy > 5) & (yy < 25) & (noise(c.h, c.w, 8, 451, 5) > .6), 'deep', 1)
+    k = {'g': C('mire', 4), 'w': C(P, 5), 'r': C('petal', 2)}
+    for i in range(11):
+        x, y = 5 + i % 4 * 6, 7 + i // 4 * 6
+        if i < 6:
+            c.map(x, y, FROG, k)
+        elif i < 10:                                                          # its mouth has turned up, its legs have gone dancing
+            c.map(x, y - i % 2, [['w...w', 'grrrg', '.ggg.', '.g..g'], ['w...w', 'rgggr', 'grrrg', 'g..g.'], ['.w.w.', 'ggggg', 'grrg.', 'g..gg']][i % 3], k)
+        else:
+            c.map(x, y, ['w...w', 'ggg'], k)
+    c.rect(1, 26, 32, 28, C(T, 3)); c.rect(1, 26, 32, 26, C(T, 5)); c.rect(1, 28, 32, 28, C(T, 1))
+    c.rect(20, 25, 23, 25, C(P, 5)); c.rect(9, 24, 13, 25, C('slate', 3)); c.rect(9, 25, 13, 25, C('slate', 2))
+    return stand(c, 2, 1)
+
+
+def desk_teacher(frame):
+    """Everything on it has been taken from somebody. The frog is only till four o'clock."""
+    c, yy, xx, cx, y1 = piece(2, 1, 13)
+    c.rect(3, 19, 30, y1 - 1, C(OAK, 1)); c.rect(3, 19, 13, y1 - 1, C(OAK, 2)); c.rect(20, 19, 30, y1 - 1, C(OAK, 2)); c.rect(3, 19, 3, y1 - 1, C(OAK, 3))
+    for x0, x1 in ((5, 12), (21, 28)):
+        for y in (20, 25):
+            c.rect(x0, y, x1, y + 3, C(OAK, 3)); c.rect(x0, y, x1, y, C(OAK, 4)); c.rect(x0, y + 3, x1, y + 3, C(OAK, 1)); c.rect((x0 + x1) // 2, y + 1, (x0 + x1) // 2 + 1, y + 1, C('gilt', 3))
+    c.rect(14, 20, 19, y1, C('ink', 0)); c.rect(3, y1, 5, y1, C(OAK, 1)); c.rect(28, y1, 30, y1, C(OAK, 0))
+    top(c, 1, 10, 32, 17, 461, 2, OAK, 3, (13,))
+    glass = {'i': C('ice', 3), 'I': C('ice', 5), 'j': C('mist', 2), 'g': C('grass', 3), 'G': C('grass', 1), 'k': INK, 'c': C('tan', 3), 'C': C('tan', 1), 'w': C('water', 4)}
+    lay(c, lambda n: n.map(4, 3, ['.cccCC.', '.jjjjj.', 'jImmmij', 'jImmmij', 'jgkgkij', 'jgggggj', 'jGgggGj', 'jwwwwwj', '.jjjjj.'], {**glass, 'm': C('mist', 4)}), line=('ink', 0))
+    lay(c, lambda n: n.map(13, 11, ['o...o', 'oo.oo', '.ooo.', '..o..', '..o..'], {'o': C(T, 5)}), line=(OAK, 1)); c.line(13, 10, 17, 10, C('wine', 2))
+    lay(c, lambda n: n.map(19, 12, ['..k..', 'rrrrr', 'yyyyy', '.rrr.', '..k..'], {'k': C('hide', 1), 'r': C('red', 2), 'y': C('straw', 3)}), line=(OAK, 1))
+    c.rect(26, 14, 31, 15, C('gilt', 1)); c.rect(26, 14, 30, 14, C('gilt', 3))
+    return c, candle(c, 28, 13, 6, frame)
+
+
+def form(high, seed, slates):
+    """A desk and its bench for three, seen from behind whoever sits there; `high` px off the ground."""
+    c, yy, xx, cx, y1 = piece(3, 1, high)
+    for x in (4, 24, 43):
+        c.rect(x, 7, x + 2, y1 - 5, C(T, 1)); c.rect(x, 7, x, y1 - 5, C(T, 2))
+    c.rect(5, y1 - 9 - high // 2, 44, y1 - 8 - high // 2, C(T, 1))
+    top(c, 2, 1, 47, 6, seed, 2, T, 4)
+    c.rect(2, 1, 47, 1, C(T, 2)); c.rect(3, 2, 46, 2, C(T, 3))                # the groove that keeps the chalk
+    for i, what in enumerate(slates):
+        x = 6 + i * 14
+        if what == '-':
+            continue
+        lay(c, lambda n: (n.rect(x, 2, x + 9, 6, C('hide', 3)), n.rect(x + 1, 3, x + 8, 5, C('slate', 1))), line=(T, 1))
+        c.map(x + 2, 3, {'s': ['w.w.w', '.....', 'w.w..'], 'f': ['.ww.w', 'wwww.', '.ww.w'], 'o': ['.ww..', 'w..w.', '.ww..'], 'z': ['wwww.', '.ww..', 'ww...'], '0': ['.....']}[what], {'w': C('ivory', 3)})
+    for x in (15, 45):
+        c.rect(x, 3, x + 1, 4, C('ink', 0)); c.dot(x, 3, C('slate', 3))       # an inkwell sunk in it
+    by = y1 - 5 - high // 3
+    c.rect(6, by + 3, 8, y1, C(T, 1)); c.rect(41, by + 3, 43, y1, C(T, 1)); c.rect(6, by + 3, 6, y1, C(T, 2)); c.rect(41, by + 3, 41, y1, C(T, 2))
+    c.rect(3, by, 46, by + 2, C(T, 3)); c.rect(3, by, 46, by, C(T, 5)); c.rect(3, by + 3, 46, by + 3, C(T, 0)); worn(c, 3, 46, by, seed + 3, 9)
+    for i in range(3):
+        c.rect(8 + i * 14, by + 1, 14 + i * 14, by + 1, C(T, 4))              # sat smooth
+    return stand(c, 3, 1)
+
+
+def stove_tiles(frame):
+    """Blue and white, from the coast, and never the same ship twice. The mittens belong to whoever they fit."""
+    c, yy, xx, cx, y1 = piece(2, 1, 34)
+    w = lambda t: C('ash', t)
+    c.rect(18, 1, 23, 12, C(IRON, 2)); c.rect(18, 1, 18, 12, C(IRON, 4)); c.rect(23, 1, 23, 12, C(IRON, 0)); c.rect(17, 4, 24, 5, C(IRON, 3)); c.rect(17, 5, 24, 5, C(IRON, 1))
+    c.rect(3, 13, 30, y1 - 2, w(4)); c.rect(3, 13, 3, y1 - 2, w(5)); c.rect(28, 13, 30, y1 - 2, w(3)); c.rect(30, 13, 30, y1 - 2, w(2))
+    c.rect(1, 11, 32, 14, w(4)); c.rect(1, 11, 32, 11, w(5)); c.rect(1, 14, 32, 14, w(1)); c.rect(3, 15, 30, 15, w(2))
+    b, l = C('blue', 1), C('blue', 2)
+    ships = [['..b..', '.bb..', 'lllll', '.lll.'], ['.b.b.', '.bbb.', 'bbbbb', '..b..'], ['..b..', '.b.b.', '..b..', '..l..'], ['b...b', 'bb.bb', '.bbb.', '..l..'], ['..bb.', '.b...', 'lllll', '.lll.'], ['.bbb.', 'b.b.b', '.bbb.', '.b.b.']]
+    k = 0
+    for j, y in enumerate((17, 25, 33, 41)):
+        for i, x in enumerate((4, 13, 22)):
+            c.rect(x + 8, y - 1, x + 8, y + 6, w(2)); c.rect(x, y + 7 - 1, x + 7, y + 7 - 1, w(2)); c.rect(x, y - 1, x + 7, y - 1, w(5)) if j < 3 else None
+            if not (i == 1 and j > 1) and not (j == 3):
+                c.map(x + 1, y + 1, ships[k % 6], {'b': b, 'l': l}); k += 1
+    m = (np.hypot((xx - 16.5) / 7, (yy - 39) / 6) < 1) & (yy <= 39) | (np.abs(xx - 16.5) < 7) & (yy > 39) & (yy < y1 - 3)
+    c.fill(grow(m), IRON, 2); c.fill(m, 'ink', 0); q = m & (np.hypot((xx - 16.5) / 7, (yy - y1 + 3) / 11) < 1)
+    c.fill(q, 'ember', 0); c.glow = np.where(q, C('ember', 1), c.glow)
+    coals(c, 11, 22, y1 - 6, y1 - 4, frame, 471)
+    fire(c, 16, y1 - 5, frame, .5, HEARTH)
+    c.rect(1, y1 - 2, 32, y1, C('stone', 2)); c.rect(1, y1 - 2, 32, y1 - 2, C('stone', 4)); c.rect(1, y1, 32, y1, C('stone', 0)); c.rect(12, y1 - 2, 21, y1 - 2, C('ash', 3))
+    c.line(2, 19, 31, 19, C('hide', 1))
+    for x, r, n in ((6, 'madder', 0), (11, 'madder', 0), (23, 'woad', 1), (27, 'moss', 1)):
+        lay(c, lambda s: s.map(x, 19, ['333.', '3222', '3222', '222.'], {q_: C(r, int(q_)) for q_ in '123'}), line=(('ash', 1)))
+    return c
+
+
+def globe_bitten():
+    """The world as far as anybody has been. South of that, teeth."""
+    c, yy, xx, cx, y1 = piece(1, 1, 16, 3)
+    lay(c, lambda n: (rod(n, [(11, 23), (11, y1 - 3)], 1.2, T, 3), n.map(5, y1 - 3, ['....43322....', '..44.33.221..', '44...33...211', '4....3.....11'], {q: C(T, int(q)) for q in '1234'})), line=('ink', 0))
+    r = np.hypot(xx - 11, yy - 11.5)
+    ball(c, 11, 11.5, 8.4, 8.4, 'blue', (1, 2, 3, 3))
+    land = (noise(c.h, c.w, 5, 487) > .52) & (r < 8.3)
+    c.fill(land, 'grass', 3); c.fill(land & (xx + yy > 27), 'grass', 1); c.fill(land & (xx + yy < 17), 'grass', 4)
+    bite = (r < 9) & ((np.hypot(xx - 18.8, yy - 13.4) < 2.5) | (np.hypot(xx - 16.4, yy - 16.6) < 2.9) | (np.hypot(xx - 12.9, yy - 18.9) < 2.5) | (xx + yy > 34))
+    c.fill(grow(bite) & (r < 8.7), 'ivory', 4); c.fill(bite, 'hide', 1); c.fill(bite & (np.hypot(xx - 15.4, yy - 15.6) < 3.4), 'soil', 0); c.c = np.where(bite & (r > 7.2), -1, c.c)
+    arm = (r > 9.2) & (r < 10.4) & ((yy < 12) | (xx > 11))                    # its brass arm
+    c.fill(arm, 'gilt', 2); c.fill(arm & (xx + yy < 18), 'gilt', 3); c.fill(arm & (xx + yy > 28), 'gilt', 1)
+    c.rect(10, 0, 12, 1, C('gilt', 3))
+    return stand(c, 1, 1)
+
+
+def bucket_leak(frame):
+    """It came with the house."""
+    c, yy, xx, cx, y1 = piece(1, 1, 40, 2)
+    c.fill(ellipse(c.h, c.w, 11, y1 - 2, 9.4, 2.4) & (yy <= y1), 'sand', 0)
+    b = poly(c.h, c.w, [(4, y1 - 13), (17, y1 - 13), (16, y1), (6, y1)])
+    solid(c, b, T, 3, 1)
+    for x in (7, 10, 13):
+        c.rect(x, y1 - 11, x, y1, C(T, 1))
+    for y in (y1 - 9, y1 - 3):
+        c.fill(b & (yy == y), IRON, 3); c.fill(b & (yy == y + 1), IRON, 1)
+    rim = ellipse(c.h, c.w, 10.5, y1 - 13, 7, 2.6)
+    c.fill(rim, T, 4); water = ellipse(c.h, c.w, 10.5, y1 - 12.6, 5.6, 1.8)
+    c.fill(water, 'water', 2); c.fill(water & (yy < y1 - 12), 'water', 3)
+    if frame in (4, 5):
+        c.fill(ellipse(c.h, c.w, 10.5, y1 - 12.6, (2.4, 4.4)[frame - 4], (1, 1.6)[frame - 4]) & ~ellipse(c.h, c.w, 10.5, y1 - 12.6, (1, 3.2)[frame - 4], (.4, 1)[frame - 4]) & water, 'water', 5)
+    if frame == 4:
+        c.dot(8, y1 - 17, C('water', 5)); c.dot(13, y1 - 16, C('water', 5))
+    lay(c, lambda n: n.map(2, y1 - 14, ['4', '3', '3', '2'], {q: C(IRON, int(q)) for q in '234'}), line=('ink', 0))
+    fell = (0, 0, 12, 27)
+    if frame < 4:
+        y = 2 + fell[frame]
+        c.rect(10, y, 10, y + (1, 2, 4, 4)[frame], C('water', 4)); c.dot(10, y + (1, 2, 4, 4)[frame], C('water', 5))
+    return c
+
+
+def pegs_low():
+    """A peg each, at the height of whoever it belongs to. One coat has not gone out."""
+    c = Cel(34, 34)
+    c.rect(2, 12, 31, 14, C(T, 3)); c.rect(2, 12, 31, 12, C(T, 5)); c.rect(2, 14, 31, 14, C(T, 1))
+    for x in range(5, 31, 5):
+        c.rect(x, 13, x, 15, C('gilt', 2)); c.dot(x, 13, C('gilt', 3))
+    lay(c, lambda n: n.map(11, 14, ['....45....', '...5443...', '.55444433.', '5544444332', '54.4444.32', '54.44k4.32', '53.4444.32', '43.44k4.22', '...4443...', '..444432..', '..433332..'], {**{q: C('straw', int(q) - 1) for q in '2345'}, 'k': C('hide', 0)}), line=('hide', 0))
+    lay(c, lambda n: n.map(24, 15, ['..3..', '.3.2.', '.3.2.', '33332', '3g222', '32222'], {'3': C('rust', 3), '2': C('rust', 2), 'g': C('gilt', 3)}), line=('hide', 0))
+    lay(c, lambda n: n.map(3, 15, ['.332', '3322', '3.22', 'yy2.', '33yy', '3322', '3322', 'yy22', '33yy', '33.2', 'yy.2', '3.y.'], {'3': C('madder', 3), '2': C('madder', 2), 'y': C('straw', 2)}), line=('hide', 0))
+    return stand(c, 2, 0, hung=True)
+
+
+def shoes_row():
+    """The indoor shoes, toes to the wall. The boots have gone out; so has one shoe."""
+    c, yy, xx, cx, y1 = piece(2, 1, -2)
+    c.rect(1, 6, 32, y1, C(T, 2)); c.rect(1, y1 - 1, 32, y1, C(T, 1)); c.rect(1, y1 - 3, 32, y1 - 3, C(T, 3)); c.rect(1, y1 - 2, 32, y1 - 2, C(T, 4)); c.rect(1, 6, 1, y1 - 3, C(T, 4))
+    shoe = ['.33.', '3322', '3322', '3kk2', '2kk2', '.22.']
+    for i, ramp in enumerate(('madder', 'woad', 'hide', 'moss')):
+        x = 2 + i * 8
+        for k in (0, 1):
+            if (i, k) == (3, 1):
+                continue
+            key_ = {'3': C(ramp, 3), '2': C(ramp, 2), 'k': C('ink', 0)}
+            lay(c, lambda n: n.map(x + k * 4 - (k and 1), 3 + (i == 2 and k), shoe, key_), line=('ink', 0))
+    return stand(c, 2, 1)
+
+
+def window_school(beans):
+    """The tallest windows in the village. On the first one's sill six beans in six cups, and one is winning; on the other's what the class has found."""
+    c = Cel(34, 34)
+    c.rect(2, 3, 31, 24, C(T, 4)); c.rect(2, 3, 31, 3, C(T, 5)); c.rect(31, 4, 31, 24, C(T, 2)); c.rect(4, 5, 29, 22, C(OAK, 0))
+    rows = ['aaabaaba', 'aababaab', 'ababbbab', 'bbbcbbcb', 'cggcccgg', 'gGgggGgG']
+    glass = {**GLASS_IN, 'g': (C('grass', 4), C('blue', 0)), 'G': (C('grass', 3), C('ink', 2))}
+    for j, row in enumerate(rows):
+        for i, q in enumerate(row):
+            for dy in range(3):
+                for dx in range(3):
+                    c.map(5 + i * 3 + dx + (i > 3), 5 + j * 3 + dy, [q], glass)
+    for x in (16, 17):
+        c.rect(x, 4, x, 22, C(T, 4 if x == 16 else 2))
+    for y in (11, 17):
+        c.rect(5, y, 15, y, C(T, 3)); c.rect(18, y, 28, y, C(T, 3))
+    for x in (10, 23):
+        c.rect(x, 5, x, 22, C(T, 3))
+    c.rect(1, 23, 32, 24, C(T, 4)); c.rect(1, 23, 32, 23, C(P, 4)); c.rect(2, 25, 31, 25, C(T, 0))
+    for i, h in enumerate((3, 4, 2, 9, 3, 1) if beans else ()):
+        x = 4 + i * 5
+        c.rect(x, 20, x + 2, 22, C('tan', 3)); c.rect(x + 2, 20, x + 2, 22, C('tan', 1)); c.rect(x + 1, 20 - h, x + 1, 19, C('grass', 2)); c.dot(x, 20 - h, C('grass', 4)); c.dot(x + 2, 20 - h + (h > 2), C('grass', 4))
+        if h > 5:
+            c.dot(x + 2, 14, C('grass', 4)); c.dot(x, 16, C('grass', 4)); c.dot(x + 2, 18, C('grass', 3))
+    if not beans:                                                             # a paper boat, a shell, a good stone
+        c.map(6, 18, ['...5...', '..554..', '..554..', '4444333', '.44333.'], {q: C('ivory', int(q) - 1) for q in '345'}); c.map(20, 20, ['.pP.', 'pPpq', '.pq.'], {'p': C('petal', 2), 'P': C('petal', 3), 'q': C('petal', 1)}); c.map(26, 20, ['.43', '4332', '.22'], {q: C('slate', int(q)) for q in '234'})
+    return (lambda cels, facts: (cels, dict(facts, panes=[7, 7, 24, 18])))(*stand(c, 2, 0, hung=True))
+
+
+def shelf_slates():
+    """Slates by size, chalk by colour, and a clay animal which its maker says is you."""
+    c, yy, xx, cx, y1 = piece(2, 1, 12)
+    c.rect(2, 9, 31, y1, C(T, 2)); c.rect(4, 11, 29, y1 - 2, C('ink', 0)); c.rect(2, 9, 2, y1, C(T, 4)); c.rect(31, 9, 31, y1, C(T, 0))
+    c.rect(3, 19, 30, 20, C(T, 3)); c.rect(3, 19, 30, 19, C(T, 5)); c.rect(3, 20, 30, 20, C(T, 1))
+    for i in range(7):
+        x = 5 + i * 2 + (i > 3)
+        c.rect(x, 12 + i % 3 % 2, x, 18, C('hide', 3)); c.rect(x + 1, 13 + i % 3 % 2, x + 1, 18, C('slate', 2))
+    books(c, 21, 18, (2, 3, 2), 491, 6)
+    for x, r in ((5, 'red'), (11, 'blue'), (17, 'straw'), (23, 'petal')):
+        c.rect(x, 24, x + 4, y1 - 3, C('hide', 3)); c.rect(x, 24, x + 4, 24, C('hide', 4)); c.rect(x + 4, 25, x + 4, y1 - 3, C('hide', 1)); c.rect(x + 1, 22, x + 1, 23, C(r, 3)); c.rect(x + 3, 21, x + 3, 23, C(r, 2))
+    c.rect(1, 8, 32, 10, C(T, 3)); c.rect(1, 8, 32, 8, C(T, 5)); c.rect(1, 10, 32, 10, C(T, 1))
+    lay(c, lambda n: n.map(4, 1, ['.33....3', '3333..3.', '.k33333.', '..33332.', '..32232.', '..3..2..'], {'3': C('tan', 3), '2': C('tan', 1), 'k': INK}), line=('ink', 0))
+    lay(c, lambda n: (n.map(23, 3, ['5444', '4333', '4332', '4332', '.22.'], {q: C('ash', int(q)) for q in '2345'}), n.line(24, 2, 23, -1, C(T, 4)), n.line(25, 2, 27, 0, C(T, 5))), line=('ink', 0))
+    c.dot(23, 0, C('red', 2)); c.dot(27, 0, C('blue', 2))
+    return stand(c, 2, 1)
+
+
+def cushion_cat():
+    """The cat's place in class. It has a dent in it, a patch and hairs."""
+    c, yy, xx = canvas(26, 17)
+    r = np.hypot((xx - 12.5) / 11.4, (yy - 7) / 5.5)
+    c.fill(move(r < 1, 0, 2), 'madder', 0); c.fill(move(r < 1, 0, 1), 'madder', 1); c.fill(r < 1, 'madder', 2)
+    c.fill((r < 1) & ~move(r < 1, 0, 1), 'madder', 3); c.fill((r < .72) & ~move(r < .72, 0, 1), 'madder', 1); c.fill((r < .72) & ~move(r < .72, 0, -1), 'madder', 3)
+    c.rect(16, 6, 20, 9, C('woad', 2)); c.rect(16, 9, 20, 9, C('woad', 1))
+    for x, y in ((16, 6), (20, 6), (18, 5), (16, 9), (20, 9), (18, 10), (15, 8), (21, 8)):
+        c.dot(x, y, C('ivory', 3))
+    for x, y in ((9, 7), (11, 9), (13, 6), (7, 8)):
+        c.dot(x, y, C('tan', 3))
+    return done(c, 13, cells=[1, 1], flat=True)
+
+
+def dragon_play():
+    """For the play. It is three sacks, a curtain and a soap box, takes four to walk, and has been told to look fierce."""
+    c, yy, xx, cx, y1 = piece(3, 1, 16)
+    for i, (x, r, ramp, t) in enumerate(((42, 5, 'woad', 2), (34, 8, 'moss', 3), (23, 10, 'madder', 2))):
+        hump = (np.hypot((xx - x) / (r + 1.5), (yy - y1 + 1) / (r * 1.75)) < 1) & (yy <= y1 - 1)
+        body = Cel(c.w, c.h)
+        body.fill(hump, ramp, t); body.fill(hump & (np.hypot((xx - x + 2) / (r + 1.5), (yy - y1 + 2) / (r * 1.75)) < .72), ramp, t + 1 if t < 3 else t); body.fill(hump & (xx > x + r * .55), ramp, t - 1)
+        for a, b in ((-.4, .5), (.2, .8), (.35, .35)):                        # patches, and the stitches that hold them
+            u, v = int(x + a * r), int(y1 - b * r * 1.5)
+            body.fill(hump & (np.abs(xx - u) < 2.4) & (np.abs(yy - v) < 2), 'hide', 3); body.dot(u - 3, v, C('ivory', 3)); body.dot(u + 3, v, C('ivory', 3))
+        lay(c, lambda n: n.put(body, 0, 0), line=('ink', 0))
+        top_ = y1 - 1 - int(r * 1.75)
+        lay(c, lambda n: n.map(x - 2, top_ - 2, ['..5..', '.554.', '55443'], {q: C('ivory', int(q) - 1) for q in '345'}), line=('ink', 0))
+    lay(c, lambda n: (n.rect(3, 13, 18, 22, C('madder', 3)), n.rect(3, 13, 18, 13, C('madder', 4)), n.rect(17, 14, 18, 22, C('madder', 1)), n.rect(2, 26, 17, 29, C('madder', 2)), n.rect(2, 29, 17, 29, C('madder', 1)), n.rect(3, 23, 17, 25, C('ink', 0))), line=('ink', 0))
+    for x in (4, 8, 12):
+        c.map(x, 23, ['555', '.5.'], {'5': C(P, 5)}); c.dot(x + 2, 25, C(P, 4)); c.dot(x + 3, 25, C(P, 4))
+    c.map(3, 26, ['.w.w.w.w'], {'w': C('petal', 2)})
+    for x, big in ((6, 2.6), (13, 2.2)):                                      # two buttons, not from one coat
+        c.fill(np.hypot(xx - x, yy - 17) < big, 'gilt' if big > 2.4 else 'ivory', 3); c.rect(x, 17, x + (big > 2.4) * 0, 17, INK)
+    for x in (4, 14):
+        lay(c, lambda n: n.map(x, 7, ['..4', '.43', '.43', '443', '433'] if x < 9 else ['4..', '34.', '34.', '344', '334'], {q: C('ivory', int(q)) for q in '34'}), line=('ink', 0))
+    for x in (6, 13, 27, 38):                                                 # whoever was in it left their shoes
+        c.rect(x, y1 - 1, x + 2, y1, C('hide', 1)); c.rect(x, y1 - 1, x + 1, y1 - 1, C('hide', 3))
+    return stand(c, 3, 1)
+
+
+def hopscotch_floor():
+    """Chalk, and forbidden indoors. It is redrawn every morning before Ana is in."""
+    c, yy, xx = canvas(26, 58)
+    k = C('ivory', 3)
+    def box(x, y, w, h):
+        for a in range(x, x + w):
+            for b in (y, y + h - 1):
+                c.dot(a, b, k if (a * 7 + b * 3) % 5 else -1)
+        for b in range(y, y + h):
+            for a in (x, x + w - 1):
+                c.dot(a, b, k if (a * 3 + b * 5) % 6 else -1)
+    for x, y in ((8, 46), (8, 36), (3, 26), (13, 26), (8, 16)):
+        box(x, y, 10, 10)
+    arc_ = np.abs(np.hypot((xx - 12.5) / 1.1, yy - 15) - 9) < .7
+    c.fill(arc_ & (yy < 16), 'ivory', 3)
+    c.map(10, 9, ['.y.y.', '.....', 'y...y', '.yyy.'], {'y': C('straw', 3)})
+    for n, (x, y) in enumerate(((12, 50), (11, 40), (6, 30), (16, 30), (11, 20))):
+        for i in range(n + 1):
+            c.dot(x + i % 3 * 2 - 1, y + i // 3 * 2, C('straw', 3))
+    c.map(15, 50, ['.32', '321'], {q: C('ash', int(q)) for q in '123'})
+    return done(c, 13, cells=[2, 3], flat=True)
+
+
 LOOKS = {
     'maren': (maren_wall, lambda c, w: tomettes(c, 161, w), 'timber'),
+    'school': (school_wall, school_floor, 'timber'),
 }
 SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to, the door's column
     'maren': ('maren', 18, 12, [104], [(8, 4), (12, 6), (4, 5)], 8),
+    'school': ('school', 24, 13, [304], [(9, 4), (15, 5), (4, 4)], 8),
 }
 
 
@@ -906,6 +1270,12 @@ PIECES = {
     'stove_aske': lambda: stand([stove_aske(i) for i in range(6)], 1, 1, flame=[12, 41], burns='hearth', steam=[5, 19]), 'table_cups': lambda: burning(table_cups, 4, 1, 1),
     'bed_aske': bed_aske, 'covers_aske': lambda: bedclothes(bed_aske, 2, 15, 22, 39, ('plaster', 4)), 'desk_charts': lambda: burning(desk_charts, 4, 3, 1),
     'sphere_brass': lambda: stand([sphere_brass(i) for i in range(6)], 1, 1, fps=2), 'bench_lamps': lambda: burning(bench_lamps, 4, 2, 1), 'trunk_pass': trunk_pass, 'rug_sun': rug_sun,
+    # the school's
+    'wall_drawings': wall_drawings, 'map_reach': map_reach, 'board_frogs': board_frogs, 'desk_teacher': lambda: burning(desk_teacher, 4, 2, 1),
+    'form_small': lambda: form(2, 501, 'fs0'), 'form_middle': lambda: form(6, 511, 'o-z'), 'form_tall': lambda: form(11, 521, '-s-'),
+    'stove_tiles': lambda: stand([stove_tiles(i) for i in range(6)], 2, 1, flame=[16, 44], burns='hearth'), 'globe_bitten': globe_bitten,
+    'bucket_leak': lambda: stand([bucket_leak(i) for i in (0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 6)], 1, 1, fps=9), 'pegs_low': pegs_low, 'shoes_row': shoes_row, 'window_beans': lambda: window_school(True), 'window_finds': lambda: window_school(False), 'cushion_cat': cushion_cat, 'dragon_play': dragon_play,
+    'shelf_slates': shelf_slates, 'hopscotch_floor': hopscotch_floor,
 }
 
 

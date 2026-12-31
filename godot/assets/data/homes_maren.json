@@ -137,38 +137,73 @@
     },
     {
       "id": "town_school",
-      "bare": true,
       "mapId": "town",
       "door": [15, 25],
       "houseTier": 4,
-      "shell": "alchemist",
+      "shell": "school",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_2", -1.6, 3.6],
+          ["hopscotch", 4.6, 14.6],
+          ["bench", 26.0, 8.2],
+          ["birch_1", 26.2, 4.6],
+          ["flowerbed_yellow", 14.6, 14.6],
+          ["bush_1", -1.4, 10.4]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["pegs_low", 2, 0],
+        ["window_beans", 4, 0, 6],
+        ["wall_lamp", 7, 0, 2],
+        ["wall_drawings", 9, 0],
+        ["window_finds", 14, 0, 6],
+        ["map_reach", 17, 0, -2],
+        ["hopscotch_floor", 4, 5],
+        ["door_mat", 8, 10],
+        ["cushion_cat", 18, 4, 8, 3],
+        ["shoes_row", 2, 2],
+        ["stove_tiles", 20, 2],
+        ["board_frogs", 10, 3, 5],
+        ["chair_front", 15, 2, 5, 5],
+        ["desk_teacher", 15, 3, 0, 4],
+        ["form_small", 10, 5],
+        ["form_middle", 10, 7],
+        ["form_tall", 10, 9],
+        ["globe_bitten", 20, 6],
+        ["bucket_leak", 5, 9],
+        ["shelf_slates", 2, 10],
+        ["dragon_play", 19, 10]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_school_kid",
+          "sprite": "crowd_kid",
+          "hours": [6, 19],
+          "x": 9,
+          "y": 3,
+          "face": "right",
+          "line": "I'm kept in. I can't say what for. It was a very good throw."
+        },
+        {
+          "id": "home_school_cat",
+          "sprite": "cat",
+          "hours": [19, 6],
+          "x": 18,
+          "y": 4,
+          "face": "down",
+          "line": "The school's cat. Top of the class, in sitting still."
+        }
+      ],
+      "size": [24, 13],
+      "sheet": "indoors_maren",
+      "reads": {
+        "wall_drawings": "The class has drawn you eleven times. Each time the crown gets smaller and the bag gets bigger.",
+        "map_reach": "The Reach, by the whole class. The dragon smiles and the mayor is a potato; Ana says neither is a mistake.",
+        "board_frogs": "Ten and a half frogs in chalk, by way of saying sorry. From the seventh on they are smiling.",
+        "bucket_leak": "The bucket is the school's. The leak is still yours, from when you lived here."
+      }
     }
   ]
 }
