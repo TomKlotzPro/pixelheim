@@ -16021,8 +16021,20 @@ msgid "Feel that. That's a whole winter of somebody's evenings."
 msgstr "Touchez-moi ça. C'est tout un hiver de veillées."
 
 #: assets/data/crowd.json
+msgid "First hot supper since the fire. Nobody's talking. That's how you know."
+msgstr "Premier souper chaud depuis l'incendie. Personne ne parle. C'est à ça qu'on le sait."
+
+#: assets/data/crowd.json
 msgid "Fresh? It was swimming yesterday. It wasn't keen on coming, either."
 msgstr "Frais ? Hier encore, il nageait. Et il n'avait aucune envie de venir."
+
+#: assets/data/crowd.json
+msgid "I asked for seconds. She looked at me until I'd had enough."
+msgstr "J'ai voulu en reprendre. Elle m'a regardé jusqu'à ce que je n'aie plus faim."
+
+#: assets/data/crowd.json
+msgid "I bring my own bowl. It's bigger. Nobody's said anything yet."
+msgstr "J'apporte mon bol à moi. Il est plus grand. Personne n'a encore rien dit."
 
 #: assets/data/crowd.json
 msgid "I know four tunes. After dark there are nine."
@@ -16059,6 +16071,10 @@ msgstr "Celle-là, je l'ai racontée deux fois aujourd'hui. Elle était meilleur
 #: assets/data/crowd.json
 msgid "It was two aprons. Then it was a kite. Mum knows about one of the aprons."
 msgstr "C'était deux tabliers. Puis c'était un cerf-volant. Maman est au courant pour un des deux tabliers."
+
+#: assets/data/crowd.json
+msgid "It's the pepper. It doesn't cure a cold. It frightens it."
+msgstr "C'est le poivre. Ça ne soigne pas le rhume. Ça lui fait peur."
 
 #: assets/data/crowd.json
 msgid "It's you. The bag's real, so mind what you say in front of it."
@@ -16119,6 +16135,10 @@ msgstr "Les pains bruns sont au seigle. Les très bruns sont une erreur, et à m
 #: assets/data/crowd.json
 msgid "The stew's the same as yesterday's. The very same. It's had time to think."
 msgstr "Le ragoût est le même qu'hier. Exactement le même. Il a eu le temps de réfléchir."
+
+#: assets/data/crowd.json
+msgid "There's ash in it. There's ash in everything. First time I haven't minded."
+msgstr "Il y a de la cendre dedans. Il y en a dans tout. C'est la première fois que ça m'est égal."
 
 #: assets/data/crowd.json
 msgid "There's nobody in there. Don't look at the boot."
@@ -17237,6 +17257,10 @@ msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too.
 msgstr "Touchez la main pour pousser un wagonnet : il renverse tout. Vous aussi."
 
 #: assets/data/hints.json
+msgid "The hand to come down, the sword to breathe fire: three breaths, then wait."
+msgstr "La main pour descendre, l'épée pour cracher le feu : trois souffles, puis il faut attendre."
+
+#: assets/data/hints.json
 msgid "The sea comes and goes here: wait a little and the way opens."
 msgstr "Ici, la mer va et vient : attendez un peu, et le passage s'ouvre."
 
@@ -17263,6 +17287,10 @@ msgstr "Deux coups lourds : le second est le plus fort."
 #: assets/data/hints.json
 msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
 msgstr "Pour marcher : {key:move_up} {key:move_left} {key:move_down} {key:move_right}, ou les flèches."
+
+#: assets/data/hints.json
+msgid "{key:interact} to come down, {key:attack} to breathe fire: three breaths, then wait."
+msgstr "{key:interact} pour descendre, {key:attack} pour cracher le feu : trois souffles, puis il faut attendre."
 
 #: assets/data/hints.json
 msgid "{skill}: press {slot} to use it."
@@ -17303,6 +17331,10 @@ msgstr "(Un homme est coincé sous une poutre en flammes. Vous y mettez l'épaul
 #: assets/data/npcs.json
 msgid "(He doesn't look up from the cold anvil.) If Maren wants something, Maren can climb. ...She won't. Neither will I."
 msgstr "(Il ne lève pas les yeux de l'enclume froide.) Si Maren veut quelque chose, Maren n'a qu'à monter. …Elle ne montera pas. Et je ne descendrai pas."
+
+#: assets/data/npcs.json
+msgid "(He is standing very straight.) That's Oskar's shield over my head. You try slouching."
+msgstr "(Il se tient très droit.) C'est le bouclier d'Oskar, au-dessus de ma tête. Essayez de vous avachir, vous."
 
 #: assets/data/npcs.json
 msgid "(He turns his face up to it.) Cold, and no soap. But they've understood the idea."
@@ -18417,6 +18449,10 @@ msgid "I still sit up nights. Not for the mermaid. For the singing. Not a word t
 msgstr "Je veille encore, la nuit. Pas pour la sirène. Pour le chant. Ne lui en dites pas un mot."
 
 #: assets/data/npcs.json
+msgid "I stir it with his ladle. It's too long for the pot and too long for me. It was just right for Tam."
+msgstr "Je le remue avec sa louche. Trop longue pour la marmite, trop longue pour moi. Pile à la taille de Tam."
+
+#: assets/data/npcs.json
 msgid "I strike, and it rings over there. I've started doing tunes. Tell no one."
 msgstr "Je frappe, ça tinte chez Vex. Je me suis mise à faire des airs. Pas un mot."
 
@@ -18795,6 +18831,10 @@ msgstr "Liane m'a payé pour garder son huile à lampe au sec et sa porte fermé
 #: assets/data/npcs.json
 msgid "Liane said she'd blow her lantern out when they all came home. You brought it down to the others, so I blew it out for her. Then I lit it again. It's a good lamp."
 msgstr "Liane disait qu'elle soufflerait sa lanterne quand ils seraient tous rentrés. Vous l'avez descendue auprès des autres, alors je l'ai soufflée pour elle. Et puis je l'ai rallumée. C'est une bonne lampe."
+
+#: assets/data/npcs.json
+msgid "Liane's light goes round till midnight, and stops wherever somebody has dropped something. She never could walk past a mess."
+msgstr "La lumière de Liane tourne jusqu'à minuit, et s'arrête là où quelqu'un a laissé tomber quelque chose. Elle n'a jamais pu passer devant du désordre."
 
 #: assets/data/npcs.json
 msgid "Linnea"
@@ -19201,6 +19241,10 @@ msgid "One verse and the whole inn was asleep. Him too. I put a blanket on the l
 msgstr "Un couplet, et toute l'auberge dormait. Lui aussi. J'ai bordé le luth."
 
 #: assets/data/npcs.json
+msgid "Oskar's shield, over our gate. I salute it when nobody's looking. The cat was looking."
+msgstr "Le bouclier d'Oskar, sur notre porte. Je le salue quand personne ne regarde. Le chat regardait."
+
+#: assets/data/npcs.json
 msgid "Osmund the Bath-keeper"
 msgstr "Osmund des bains"
 
@@ -19219,6 +19263,10 @@ msgstr "Des rues pavées ! Ma charrette n'a jamais roulé aussi bien."
 #: assets/data/npcs.json
 msgid "Pell works Hilda's bellows: she tempers your gear for a tenth less again"
 msgstr "Pell tire le soufflet de Hilda : elle améliore votre équipement pour encore un dixième de moins"
+
+#: assets/data/npcs.json
+msgid "Pelts! I pay half what Vex pays. Who do you think sells her mine?"
+msgstr "Des peaux ! Je les paie moitié moins que Vex. À votre avis, qui lui revend les miennes ?"
 
 #: assets/data/npcs.json
 msgid "People arrive with clean boots now. I'd started to think mud came with the guests."
@@ -20695,6 +20743,10 @@ msgstr "Ta couronne est sur tous les drapeaux, maintenant ! Comme ça, si tu l
 #: assets/data/npcs.json
 msgid "Your first brew looked like a ditch, my child. Then you freed a dragon. I say it was the brew."
 msgstr "Une première potion couleur fossé, et après, un dragon libéré. Tout vient de la potion, mon enfant."
+
+#: assets/data/npcs.json
+msgid "Your ingot's in the fire. It burns blue, and it sulks at bad steel. The first temper on any piece is free. I'm enjoying myself."
+msgstr "Votre lingot est dans le feu. Il brûle bleu, et il boude le mauvais acier. Le premier coup de marteau est offert, sur chaque pièce. Je m'amuse."
 
 #: assets/data/npcs.json
 msgid "Your night watchman found a ladder under my window. It's mine. I like to look at my house from it."
@@ -29605,6 +29657,10 @@ msgid "Strongbox"
 msgstr "Coffre-fort"
 
 #: assets/data/town.json
+msgid "That comes off first: %s. It goes in your satchel, for the next time it rains."
+msgstr "D'abord, on enlève ça : %s. Je le range dans votre sacoche, pour la prochaine fois qu'il pleuvra."
+
+#: assets/data/town.json
 msgid "That'll do me. I've fed soldiers on promises for years. They aren't filling, but they keep."
 msgstr "Ça me va. Des années que je nourris des soldats avec des promesses. Ça ne cale pas, mais ça se conserve."
 
@@ -31685,6 +31741,10 @@ msgid "forge"
 msgstr "forger"
 
 #: scripts/counters/forge_tab.gd
+msgid "free"
+msgstr "offert"
+
+#: scripts/counters/forge_tab.gd
 msgid "max"
 msgstr "max"
 
@@ -32200,6 +32260,62 @@ msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept nom
 msgid "Stay a while. The letters will keep."
 msgstr "Restez un peu. Les lettres attendront."
 
+#: scripts/features/keepsakes/feature.gd
+msgid "+%d max HP"
+msgstr "+%d PV max"
+
+#: scripts/features/keepsakes/feature.gd
+msgid "Liane's light has stopped over %s."
+msgstr "La lumière de Liane s'est arrêtée : %s."
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"By Sela's pot. Where else?\""
+msgstr "« Près de la marmite de Sela. Où d'autre ? »"
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"Over the gate. Facing out.\""
+msgstr "« Sur la porte. Face au dehors. »"
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"The roof. She liked heights.\""
+msgstr "« Sur le toit. Elle aimait les hauteurs. »"
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"To Hilda. Her fire's hungry.\""
+msgstr "« Chez Hilda. Son feu a faim. »"
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Blue fire. Every first tempering is free."
+msgstr "Un feu bleu. Le premier coup de marteau est offert."
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Its light finds something, every night."
+msgstr "Sa lumière trouve quelque chose, chaque nuit."
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Liane's lantern"
+msgstr "La lanterne de Liane"
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Nobody comes home with an empty purse."
+msgstr "Personne ne rentre la bourse vide."
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Oskar's shield"
+msgstr "Le bouclier d'Oskar"
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Stew from six to ten. One bowl each."
+msgstr "Du ragoût de six à dix. Un bol chacun."
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Tam's ladle"
+msgstr "La louche de Tam"
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "The last ingot"
+msgstr "Le dernier lingot"
+
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
 msgstr "Lâché !"
@@ -32343,6 +32459,10 @@ msgstr "%s : la voie est libre"
 #: scripts/features/realm_map/feature.gd
 msgid "There are pins in the great map, behind the council table."
 msgstr "Il y a des épingles sur la grande carte, derrière la table du conseil."
+
+#: scripts/features/ride/ride.gd
+msgid "It holds a wing out. You have climbed worse stairs."
+msgstr "Il tend une aile. Vous avez connu de pires escaliers."
 
 #: scripts/features/river_lanterns/feature.gd
 msgid "Lanterns are going down the river."
@@ -33435,6 +33555,10 @@ msgstr "Sanctuaire de Hessa"
 #: scripts/map_legend.gd
 msgid "Lair"
 msgstr "Repaire"
+
+#: scripts/map_legend.gd
+msgid "Liane's light"
+msgstr "Lumière de Liane"
 
 #: scripts/map_legend.gd
 msgid "Not yet open"
@@ -35197,8 +35321,8 @@ msgid "You sleep in your own bed till dawn. Fully restored, and well rested: +%d
 msgstr "Vous dormez dans votre lit jusqu'à l'aube. Pleine forme, et un bon repos : +%d %% d'XP pour vos %d prochains combats."
 
 #: scripts/state/household.gd
-msgid "Your kitchen counter. Clean, empty, hopeful."
-msgstr "Votre plan de travail. Propre, vide, plein d'espoir."
+msgid "Your joiner's bench. Every tool on its hook, every job for tomorrow."
+msgstr "Votre établi. Chaque outil à son clou, et le travail à demain."
 
 #: scripts/state/hunts.gd
 msgid "Bounty %dg, and %s"
@@ -35251,6 +35375,18 @@ msgstr "Pixelheim et ses gens"
 #: scripts/state/journal.gd
 msgid "a bigger house (%s)"
 msgstr "une maison plus grande (%s)"
+
+#: scripts/state/keepsakes.gd
+msgid "One bowl a night. Sela counts, and the ladle is longer than your arm."
+msgstr "Un bol par soir. Sela compte, et la louche est plus longue que votre bras."
+
+#: scripts/state/keepsakes.gd
+msgid "Tam's pot. Sela lights it at six, and stirs it with his ladle."
+msgstr "La marmite de Tam. Sela l'allume à six heures, et la remue avec sa louche."
+
+#: scripts/state/keepsakes.gd
+msgid "Tam's stew. Too much pepper. Everybody has seconds."
+msgstr "Le ragoût de Tam. Trop de poivre. Tout le monde en reprend."
 
 #: scripts/state/legends.gd
 msgid "%s, a trophy for your shelf"
@@ -35917,6 +36053,10 @@ msgid "No coin, no bed: a night costs %d gold."
 msgstr "Pas assez de sous, pas de lit : la nuit coûte %d pièces d'or."
 
 #: scripts/state/upkeep.gd
+msgid "Nobody goes home from here with an empty purse."
+msgstr "Personne ne rentre d'ici la bourse vide."
+
+#: scripts/state/upkeep.gd
 msgid "Rested: more XP for %d fights."
 msgstr "Un vrai repos : XP en prime pendant %d combats."
 
@@ -35957,6 +36097,10 @@ msgid "You wake at the inn, %d gold lighter. What isn't banked is a fallen hero'
 msgstr "Vous vous réveillez à l'auberge, avec %d or en moins. Ce qui n'est pas à la banque, un héros à terre le perd."
 
 #: scripts/state/upkeep.gd
+msgid "You wake at the inn, every coin still yours."
+msgstr "Vous vous réveillez à l'auberge, sans une pièce de moins."
+
+#: scripts/state/upkeep.gd
 msgid "You wake at the inn, whole again. -%d gold."
 msgstr "Réveil à l'auberge, en pleine forme. -%d or."
 
@@ -35971,6 +36115,10 @@ msgstr "Vous vous réveillez près de la tente de Sela, avec %d or en moins. %s
 #: scripts/state/upkeep.gd
 msgid "You wake beside Sela's tent, %d gold lighter. What isn't banked is a fallen hero's to lose."
 msgstr "Vous vous réveillez près de la tente de Sela, avec %d or en moins. Ce qui n'est pas à la banque, un héros à terre le perd."
+
+#: scripts/state/upkeep.gd
+msgid "You wake beside Sela's tent, every coin still yours."
+msgstr "Vous vous réveillez près de la tente de Sela, sans une pièce de moins."
 
 #: scripts/state/upkeep.gd
 msgid "You wake beside Sela's tent, your cuts bound. She has patched up worse."
@@ -36236,6 +36384,10 @@ msgstr "Quête acceptée"
 msgid "Quest complete"
 msgstr "Quête terminée"
 
+#: scripts/world_prompt.gd
+msgid "Ride"
+msgstr "Monter"
+
 #: scripts/world_stage.gd
 msgid "%s  %d:%02d"
 msgstr "%s  %d:%02d"
@@ -36315,10 +36467,6 @@ msgstr "Aucune compétence à oublier pour l'instant."
 #: scripts/world_talks.gd
 msgid "Sela's tent"
 msgstr "La tente de Sela"
-
-#: scripts/world_talks.gd
-msgid "free"
-msgstr "gratuit"
 
 #: scripts/world_things.gd
 msgid "A night here costs %d gold."

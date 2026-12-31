@@ -16021,7 +16021,19 @@ msgid "Feel that. That's a whole winter of somebody's evenings."
 msgstr ""
 
 #: assets/data/crowd.json
+msgid "First hot supper since the fire. Nobody's talking. That's how you know."
+msgstr ""
+
+#: assets/data/crowd.json
 msgid "Fresh? It was swimming yesterday. It wasn't keen on coming, either."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I asked for seconds. She looked at me until I'd had enough."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I bring my own bowl. It's bigger. Nobody's said anything yet."
 msgstr ""
 
 #: assets/data/crowd.json
@@ -16058,6 +16070,10 @@ msgstr ""
 
 #: assets/data/crowd.json
 msgid "It was two aprons. Then it was a kite. Mum knows about one of the aprons."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "It's the pepper. It doesn't cure a cold. It frightens it."
 msgstr ""
 
 #: assets/data/crowd.json
@@ -16118,6 +16134,10 @@ msgstr ""
 
 #: assets/data/crowd.json
 msgid "The stew's the same as yesterday's. The very same. It's had time to think."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "There's ash in it. There's ash in everything. First time I haven't minded."
 msgstr ""
 
 #: assets/data/crowd.json
@@ -17237,6 +17257,10 @@ msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too.
 msgstr ""
 
 #: assets/data/hints.json
+msgid "The hand to come down, the sword to breathe fire: three breaths, then wait."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "The sea comes and goes here: wait a little and the way opens."
 msgstr ""
 
@@ -17262,6 +17286,10 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "{key:interact} to come down, {key:attack} to breathe fire: three breaths, then wait."
 msgstr ""
 
 #: assets/data/hints.json
@@ -17302,6 +17330,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "(He doesn't look up from the cold anvil.) If Maren wants something, Maren can climb. ...She won't. Neither will I."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "(He is standing very straight.) That's Oskar's shield over my head. You try slouching."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18417,6 +18449,10 @@ msgid "I still sit up nights. Not for the mermaid. For the singing. Not a word t
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I stir it with his ladle. It's too long for the pot and too long for me. It was just right for Tam."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I strike, and it rings over there. I've started doing tunes. Tell no one."
 msgstr ""
 
@@ -18794,6 +18830,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Liane said she'd blow her lantern out when they all came home. You brought it down to the others, so I blew it out for her. Then I lit it again. It's a good lamp."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Liane's light goes round till midnight, and stops wherever somebody has dropped something. She never could walk past a mess."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -19201,6 +19241,10 @@ msgid "One verse and the whole inn was asleep. Him too. I put a blanket on the l
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Oskar's shield, over our gate. I salute it when nobody's looking. The cat was looking."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Osmund the Bath-keeper"
 msgstr ""
 
@@ -19218,6 +19262,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Pell works Hilda's bellows: she tempers your gear for a tenth less again"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Pelts! I pay half what Vex pays. Who do you think sells her mine?"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -20694,6 +20742,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Your first brew looked like a ditch, my child. Then you freed a dragon. I say it was the brew."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Your ingot's in the fire. It burns blue, and it sulks at bad steel. The first temper on any piece is free. I'm enjoying myself."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -29605,6 +29657,10 @@ msgid "Strongbox"
 msgstr ""
 
 #: assets/data/town.json
+msgid "That comes off first: %s. It goes in your satchel, for the next time it rains."
+msgstr ""
+
+#: assets/data/town.json
 msgid "That'll do me. I've fed soldiers on promises for years. They aren't filling, but they keep."
 msgstr ""
 
@@ -31685,6 +31741,10 @@ msgid "forge"
 msgstr ""
 
 #: scripts/counters/forge_tab.gd
+msgid "free"
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
 msgid "max"
 msgstr ""
 
@@ -32200,6 +32260,62 @@ msgstr ""
 msgid "Stay a while. The letters will keep."
 msgstr ""
 
+#: scripts/features/keepsakes/feature.gd
+msgid "+%d max HP"
+msgstr ""
+
+#: scripts/features/keepsakes/feature.gd
+msgid "Liane's light has stopped over %s."
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"By Sela's pot. Where else?\""
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"Over the gate. Facing out.\""
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"The roof. She liked heights.\""
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "\"To Hilda. Her fire's hungry.\""
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Blue fire. Every first tempering is free."
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Its light finds something, every night."
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Liane's lantern"
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Nobody comes home with an empty purse."
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Oskar's shield"
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Stew from six to ten. One bowl each."
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "Tam's ladle"
+msgstr ""
+
+#: scripts/features/keepsakes/keepsake_scene.gd
+msgid "The last ingot"
+msgstr ""
+
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
 msgstr ""
@@ -32342,6 +32458,10 @@ msgstr ""
 
 #: scripts/features/realm_map/feature.gd
 msgid "There are pins in the great map, behind the council table."
+msgstr ""
+
+#: scripts/features/ride/ride.gd
+msgid "It holds a wing out. You have climbed worse stairs."
 msgstr ""
 
 #: scripts/features/river_lanterns/feature.gd
@@ -33434,6 +33554,10 @@ msgstr ""
 
 #: scripts/map_legend.gd
 msgid "Lair"
+msgstr ""
+
+#: scripts/map_legend.gd
+msgid "Liane's light"
 msgstr ""
 
 #: scripts/map_legend.gd
@@ -35197,7 +35321,7 @@ msgid "You sleep in your own bed till dawn. Fully restored, and well rested: +%d
 msgstr ""
 
 #: scripts/state/household.gd
-msgid "Your kitchen counter. Clean, empty, hopeful."
+msgid "Your joiner's bench. Every tool on its hook, every job for tomorrow."
 msgstr ""
 
 #: scripts/state/hunts.gd
@@ -35250,6 +35374,18 @@ msgstr ""
 
 #: scripts/state/journal.gd
 msgid "a bigger house (%s)"
+msgstr ""
+
+#: scripts/state/keepsakes.gd
+msgid "One bowl a night. Sela counts, and the ladle is longer than your arm."
+msgstr ""
+
+#: scripts/state/keepsakes.gd
+msgid "Tam's pot. Sela lights it at six, and stirs it with his ladle."
+msgstr ""
+
+#: scripts/state/keepsakes.gd
+msgid "Tam's stew. Too much pepper. Everybody has seconds."
 msgstr ""
 
 #: scripts/state/legends.gd
@@ -35917,6 +36053,10 @@ msgid "No coin, no bed: a night costs %d gold."
 msgstr ""
 
 #: scripts/state/upkeep.gd
+msgid "Nobody goes home from here with an empty purse."
+msgstr ""
+
+#: scripts/state/upkeep.gd
 msgid "Rested: more XP for %d fights."
 msgstr ""
 
@@ -35957,6 +36097,10 @@ msgid "You wake at the inn, %d gold lighter. What isn't banked is a fallen hero'
 msgstr ""
 
 #: scripts/state/upkeep.gd
+msgid "You wake at the inn, every coin still yours."
+msgstr ""
+
+#: scripts/state/upkeep.gd
 msgid "You wake at the inn, whole again. -%d gold."
 msgstr ""
 
@@ -35970,6 +36114,10 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "You wake beside Sela's tent, %d gold lighter. What isn't banked is a fallen hero's to lose."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake beside Sela's tent, every coin still yours."
 msgstr ""
 
 #: scripts/state/upkeep.gd
@@ -36236,6 +36384,10 @@ msgstr ""
 msgid "Quest complete"
 msgstr ""
 
+#: scripts/world_prompt.gd
+msgid "Ride"
+msgstr ""
+
 #: scripts/world_stage.gd
 msgid "%s  %d:%02d"
 msgstr ""
@@ -36314,10 +36466,6 @@ msgstr ""
 
 #: scripts/world_talks.gd
 msgid "Sela's tent"
-msgstr ""
-
-#: scripts/world_talks.gd
-msgid "free"
 msgstr ""
 
 #: scripts/world_things.gd
