@@ -31,7 +31,7 @@ func _open() -> void:
 	doll.position = HeroDoll.ROOM.position * Book.PX
 	book.add_child(doll)
 	book.move_child(book.get_node("title"), -1)
-	_lay_places(marks["places"].keys())
+	_lay_places()
 	sheet("whole")
 	for what in WHOLE:
 		press(Rect2(), _reach.bind(what)).name = what
@@ -92,10 +92,11 @@ func _spots() -> Array[String]:
 func _dress() -> void:
 	var outfit := {}
 	for slot: String in _hung():
-		if not carry.holds(_hung()[slot]["uid"]):
+		if carry.landing or not carry.holds(_hung()[slot]["uid"]):
 			outfit[slot] = _hung()[slot]
-	if carry.over and carry.aloft.has("piece"):
-		outfit[Household.hangs_at(carry.aloft["piece"])] = carry.aloft["piece"]
+	var held: Dictionary = carry.aloft.get("piece", {})
+	if carry.over and _row_of(held) >= 0:
+		outfit[Household.hangs_at(held)] = held
 	var worn := ArmourStands.worn(outfit)
 	var layers := HeroDoll.layers(worn)
 	if layers != _wears or doll.get_child_count() == 0:
@@ -103,8 +104,8 @@ func _dress() -> void:
 		doll.wear(worn)
 
 
-## The two slips under the stand, the chosen thing of this side in the pen's
-## ring, and the place what is carried goes to.
+## The two slips under the stand, the chosen one lit, or a pen's ring round the
+## chosen place.
 func _whole() -> void:
 	var on := sheet("whole")
 	Layout.clear(on)
@@ -134,25 +135,8 @@ func _whole() -> void:
 		hand.position = room.position * Book.PX
 		hand.size = room.size * Book.PX
 		x += wide + float(m["apart"])
-	if carry.going():
-		on.add_child(_lit(carry.aloft["lights"], carry.over))
-	elif marks["places"].has(spot) and not resting:
-		on.add_child(ring(_place_room(spot)))
-
-
-## The place something carried goes to, in lamplight, brighter once it's over
-## it.
-static func _lit(room: Rect2, bright: bool) -> Panel:
-	var out := ring(room)
-	var light := out.get_theme_stylebox("panel") as StyleBoxFlat
-	light.draw_center = true
-	light.bg_color = Color("f6dc8a", 0.5 if bright else 0.2)
-	return out
-
-
-func _place_room(slot: String) -> Rect2:
-	var at: Array = marks["places"][slot]
-	return Rect2(int(at[0]) - 13, int(at[1]) - 13, 26, 26)
+	if marks["places"].has(spot) and not resting and not carry.going():
+		on.add_child(ring(_place_room(spot).grow(-1)))
 
 
 func _change_label() -> String:
@@ -230,45 +214,14 @@ static func _number(label: String, now: int, then: int) -> Dictionary:
 
 func _lifts(index: int) -> Dictionary:
 	var piece: Dictionary = listed[index]["piece"]
-	var over: Array = marks["over"]["stand"]
-	return {
-		"id": piece["uid"], "piece": piece, "picture": ItemIcons.texture(piece["itemId"]),
-		"over": Rect2(over[0], over[1], over[2], over[3]), "lights": _place_room(Household.hangs_at(piece)),
-		"lifted": _taken.bind(_find.bind(piece["uid"])), "lands": _hang_up.bind(piece),
-	}
+	return _carried(piece, "figure", _place_room(Household.hangs_at(piece)), _select.bind(index), _hang_up.bind(piece))
 
 
 func _worn_at(_at: Vector2, slot: String) -> Dictionary:
 	var piece := _in_place(slot)
 	if piece.is_empty():
 		return {}
-	var at: Array = marks["places"][slot]
-	var over: Array = marks["over"]["list"]
-	var m: Dictionary = marks["list"]
-	return {
-		"id": piece["uid"], "picture": ItemIcons.texture(piece["itemId"]), "at": Vector2(at[0], at[1]),
-		"over": Rect2(over[0], over[1], over[2], over[3]), "lights": Rect2(m["at"][0], m["at"][1], m["wide"], int(m["step"]) * int(m["rows"])),
-		"lifted": _taken.bind(_choose.bind(slot)), "lands": _take_off.bind(slot),
-	}
-
-
-## Carried off its place: chosen, so its card says what it is.
-func _taken(choose: Callable) -> void:
-	_clicked = []
-	Sound.play("ui_tick")
-	choose.call()
-
-
-func _aloft() -> void:
-	_places()
-	_show_choice()
-
-
-## The row of the piece `uid` chosen, brought into sight.
-func _find(uid: String) -> void:
-	var index := rows.find_custom(func(row: Dictionary) -> bool: return row["piece"]["uid"] == uid)
-	if index >= 0:
-		_select(index)
+	return _carried(piece, "list", _list_room(), _choose.bind(slot), _take_off.bind(slot)).merged({"at": _place(slot)})
 
 
 # ---- what is done ----------------------------------------------------------------------
@@ -278,26 +231,22 @@ func _find(uid: String) -> void:
 func _hang_up(piece: Dictionary) -> Vector2:
 	var slot := Household.hangs_at(piece)
 	var was := _in_place(slot)
-	var at: Array = marks["places"][slot]
-	var place := Vector2(at[0], at[1])
 	if GameState.household.hang(stand, piece["uid"]):
 		Sound.play("equip")
-		_done(Text.t("Hung up: %s.") % InventoryState.gear_name(piece))
+		_done("%s %s" % [Text.t("On the stand:"), InventoryState.gear_name(piece)])
 		if not was.is_empty():
-			var index := rows.find_custom(func(row: Dictionary) -> bool: return row["piece"]["uid"] == was["uid"])
-			fly(ItemIcons.texture(was["itemId"]), place, row_icon(clampi(index, first, first + int(marks["list"]["rows"]) - 1)))
-	return place
+			fly(ItemIcons.texture(was["itemId"]), _place(slot), row_icon(clampi(_row_of(was), first, first + int(marks["list"]["rows"]) - 1)))
+	return _place(slot)
 
 
 ## What hangs in the place `slot` into the pack, its row brought into sight.
 func _take_off(slot: String) -> Vector2:
 	var piece := _in_place(slot)
 	if not GameState.household.unhang(stand, slot):
-		var at: Array = marks["places"][slot]
-		return Vector2(at[0], at[1])
+		return _place(slot)
 	Sound.play("unequip")
 	_done(Text.t("%s goes back in the pack.") % InventoryState.gear_name(piece))
-	var index := rows.find_custom(func(row: Dictionary) -> bool: return row["piece"]["uid"] == piece["uid"])
+	var index := _row_of(piece)
 	first = clampi(first, index - int(marks["list"]["rows"]) + 1, index)
 	_show_choice()
 	return row_icon(index)
@@ -331,9 +280,6 @@ func _done(says: String) -> void:
 # ---- the hands -------------------------------------------------------------------------
 
 func _command(event: InputEvent) -> Callable:
-	# With something in the hand the keys wait, but Esc puts it back.
-	if carry.going():
-		return carry.put_back if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu") else func() -> void: pass
 	var command := Layout.paging(reader, event)
 	if command.is_valid():
 		return command
@@ -424,8 +370,7 @@ func _primary() -> void:
 		_all(spot)
 	else:
 		var piece := _in_place(spot)
-		var at: Array = marks["places"][spot]
-		fly(ItemIcons.texture(piece["itemId"]), Vector2(at[0], at[1]), _take_off(spot))
+		fly(ItemIcons.texture(piece["itemId"]), _place(spot), _take_off(spot))
 
 
 func _sort() -> void:

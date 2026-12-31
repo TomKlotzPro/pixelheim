@@ -34,6 +34,8 @@ const SHADOW := Color(0, 0, 0, 0.28)
 ## would land if let go now.
 var aloft := {}
 var over := false
+## Whether it was let go where it goes, its picture on its way there.
+var landing := false
 ## What the press took hold of, where, and how far the picture's middle is
 ## from the hand.
 var _thing := {}
@@ -99,6 +101,7 @@ func put_back() -> void:
 
 func _lift() -> void:
 	aloft = _thing
+	landing = false
 	_grip = (aloft["at"] as Vector2) - _pressed
 	_picture = Control.new()
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -158,6 +161,7 @@ func _let_go() -> bool:
 	_going = false
 	_thing = {}
 	over = false
+	landing = true
 	_glide_to((aloft["lands"] as Callable).call(), LANDS_S)
 	return true
 

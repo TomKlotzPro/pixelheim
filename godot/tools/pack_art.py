@@ -1110,6 +1110,8 @@ def pack_marks() -> dict:
     marks.update({
         "title": words(19, 19, 90, 30), "purse": {"number": words(206, 19, 66, 24, "right"), "bag": [-11, 19]}, "level": words(53.6, 36.6, 30, 24),
         "places": {slot: [28 if i < 5 else 197, rows[i % 5]] for i, slot in enumerate(("head", "neck", "body", "hands", "feet", "weapon", "offhand", "ring1", "ring2"))},
+        # Where what is carried off the list may be let go, and off the figure.
+        "over": {"figure": [14, 24, 196, 138], "list": [216, 10, 198, 202]},
         "attack": {"icon": [26, 171], "words": words(37, 165.6, 24, 18), "number": words(37, 174, 24, 30)},
         "armor": {"icon": [70, 171], "words": words(81, 165.6, 32, 18), "number": words(81, 174, 24, 30)},
         "stats": {stat: {"words": words(x, 189, 28, 17), "number": words(x, 197, 28, 22), "plus": words(x, 197, 14, 18)} for stat, x in (("strength", 19), ("intelligence", 50), ("dexterity", 79))},
@@ -1141,8 +1143,6 @@ def stand_marks() -> dict:
         "title": words(19, 19, 186, [30, 26, 22]),
         "places": {slot: [28 if i < 4 else 197, rows[i % 4 + (1 if i > 3 else 0)]] for i, slot in enumerate(("head", "body", "hands", "feet", "weapon", "offhand"))},
         "head": words(222, 19, 184, [20, 18]),
-        # Where what is lifted off the list may be let go, and off the stand.
-        "over": {"stand": [14, 24, 196, 138], "list": [216, 10, 198, 202]},
         "whole": {"top": 176, "tall": 17, "words": words(0, 184.4, 120, [20, 18, 16]), "pad": 6, "apart": 6, "middle": 112, "room": 194},
     })
     marks["large"]["head"] = words(222, 19, 184, [25, 22, 20])
@@ -1186,8 +1186,8 @@ down. `large`: what changes with Large reading text (the card has no stamp then,
 ABOUT = {
     "pack": "The Pack (tools/pack_art.py). " + WORDS_ABOUT + """`purse.bag` and `card.coin`: so far left of their number's left end. `stats`' plus: 1.5 past its number. load.`run`: where the runner hangs \
 with nothing and with a full load; `fullness`: up to which share satchel_1 to 4 hang, `satchel` under the runner; over it, beam_over, satchel_5 and the runner at `over`; under half a load the words go \
-to the right (`_light`), clear of the satchel. list.`needs`: what a recipe takes, in the Craft tab.""",
-    "stand": "An armour stand (tools/pack_art.py): the pack's marks but for the left-hand page. " + WORDS_ABOUT + """`over`: where what is carried from the list, or off the stand, may be let go. whole: \
+to the right (`_light`), clear of the satchel. list.`needs`: what a recipe takes, in the Craft tab. `over`: where what is carried off the list, or off the figure, may be let go.""",
+    "stand": "An armour stand (tools/pack_art.py): the pack's marks but for the left-hand page. " + WORDS_ABOUT + """whole: \
 what is done with the whole outfit, slips side by side round `middle`, `pad` each side of their words and `apart`, in no more than `room`.""",
     "shop": "The Shop (tools/pack_art.py). " + WORDS_ABOUT + """card.`sell`: how many: an arrow's key, the `picker`'s words, the other key, `apart`, and on the words' last line what the purse holds `after`. \
 shelves: `goods` things to a page, a row of `columns` on each of the `boards`, and the cat in the last places. good: counted from the middle of its board's top. Its icon's lowest pixel stands on the board, whatever its height \

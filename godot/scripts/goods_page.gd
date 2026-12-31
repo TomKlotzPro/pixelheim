@@ -450,6 +450,16 @@ func flutter(node: TextureRect, layer: String, seconds: float) -> void:
 		tween.tween_interval(seconds)
 
 
+## With something in the hand the keys wait, but Esc puts it back.
+func _unhandled_input(event: InputEvent) -> void:
+	if not carry.going() or not on_top():
+		super(event)
+		return
+	get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
+		carry.put_back()
+
+
 ## What of row `index` can be carried off the list (Carry), {} for nothing.
 func _lifts(_index: int) -> Dictionary:
 	return {}

@@ -8,7 +8,8 @@ extends GoodsPage
 ## by category, a piece of gear marked worn, better, worse or mixed
 ## (Trade.verdict). E equips, takes off, drinks or places; X drops one, Z the
 ## whole stack. A/D switch tabs, W/S choose, I or Esc closes, and every row
-## and place takes the mouse or a finger. The world holds still.
+## and place takes the mouse or a finger, which carry a piece onto the hero or
+## off them (Carry). The world holds still.
 ## The Craft tab is the guide to crafting (the web's craft tab): every recipe
 ## with its bill of materials and its station, crafted here with E at the
 ## forge, the cauldron or the home workbench, and away from them a first row
@@ -42,6 +43,8 @@ var world: World
 var doll: HeroDoll
 var _wears: Array[Dictionary] = []
 var _share := -1.0
+## The piece just carried off the hero: not tried on again until it's chosen.
+var _off := ""
 
 
 func _open() -> void:
@@ -56,7 +59,7 @@ func _open() -> void:
 	# The title over the horns' tips, not under them.
 	book.move_child(book.get_node("title"), -1)
 	sheet("purse")
-	_lay_places(PLACES.keys())
+	_lay_places()
 	sheet("numbers")
 	_tips()
 	sheet("beam")
@@ -156,10 +159,11 @@ func _show_choice() -> void:
 func _dress() -> void:
 	var trying := {}
 	var row: Dictionary = rows[selected] if not rows.is_empty() else {}
-	if row.has("piece"):
+	if row.has("piece") and row["piece"]["uid"] != _off:
 		var slot := String(Catalog.item(row["item_id"]).get("slot", ""))
+		# Lifted off them, they are without it.
 		if slot != "":
-			trying[slot] = row["item_id"]
+			trying[slot] = "" if carry.holds(row["piece"]["uid"]) and GameState.pack.is_equipped(row["piece"]["uid"]) else row["item_id"]
 	var worn := GameState.upkeep.hero_clad(trying)
 	var layers := HeroDoll.layers(worn)
 	if layers != _wears:
@@ -175,12 +179,14 @@ func _purse() -> void:
 	on.add_child(stamp("shared/purse", span(sum).x + float(mark["bag"][0]), mark["bag"][1]))
 
 
-## The places round the figure, `slots`, each to be pressed or carried from.
-func _lay_places(slots: Array) -> void:
+## The places round the figure, each to be pressed or carried from, and under
+## them what lights up while something is carried.
+func _lay_places() -> void:
+	sheet("light")
 	sheet("places")
-	for slot: String in slots:
-		var at: Array = marks["places"][slot]
-		var place := press(Rect2(int(at[0]) - 12, int(at[1]) - 12, 24, 24), Callable())
+	for slot: String in marks["places"]:
+		var at := _place(slot)
+		var place := press(Rect2(at - Vector2(12, 12), Vector2(24, 24)), Callable())
 		place.name = slot
 		place.gui_input.connect(_on_place.bind(slot))
 
@@ -193,9 +199,13 @@ func _on_place(event: InputEvent, slot: String) -> void:
 		_reach(slot)
 
 
-## What of the place `slot` can be carried off it (Carry), {} for nothing.
-func _worn_at(_at: Vector2, _slot: String) -> Dictionary:
-	return {}
+## The middle of the place `slot`, in the art's pixels, and the room of it.
+func _place(slot: String) -> Vector2:
+	return Vector2(marks["places"][slot][0], marks["places"][slot][1])
+
+
+func _place_room(slot: String) -> Rect2:
+	return Rect2(_place(slot) - Vector2(14, 14), Vector2(28, 28))
 
 
 ## What is in the place `slot`, {} for nothing.
@@ -232,19 +242,97 @@ func _places() -> void:
 		on.add_child(icon(ItemIcons.texture(worn["itemId"]), at[0], at[1]))
 
 
+# ---- by the hand -----------------------------------------------------------------------
+
+## A piece as Carry takes it: let go on the "figure" or on the "list" it lands,
+## and `lights` is where; carried off its place it is chosen, so its card says
+## what it is.
+func _carried(piece: Dictionary, onto: String, lights: Rect2, choose: Callable, lands: Callable) -> Dictionary:
+	var over: Array = marks["over"][onto]
+	return {
+		"id": piece["uid"], "piece": piece, "picture": ItemIcons.texture(piece["itemId"]),
+		"over": Rect2(over[0], over[1], over[2], over[3]), "lights": lights, "lands": lands,
+		"lifted": func() -> void:
+			_clicked = []
+			Sound.play("ui_tick")
+			choose.call(),
+	}
+
+
+## A piece nobody wears, from its row onto the hero.
+func _lifts(index: int) -> Dictionary:
+	var piece: Dictionary = listed[index].get("piece", {})
+	if piece.is_empty() or GameState.pack.is_equipped(piece["uid"]):
+		return {}
+	var slot := String(Catalog.item(piece["itemId"])["slot"])
+	if slot == "ring":
+		slot = "ring2" if GameState.pack.equipped.has("ring1") and not GameState.pack.equipped.has("ring2") else "ring1"
+	return _carried(piece, "figure", _place_room(slot), _select.bind(index), _changed_by_hand.bind(piece, slot))
+
+
+## What the hero wears in the place `slot`, off them.
+func _worn_at(_at: Vector2, slot: String) -> Dictionary:
+	var piece := _in_place(slot)
+	if piece.is_empty():
+		return {}
+	return _carried(piece, "list", _list_room(), _show_piece.bind(piece), _changed_by_hand.bind(piece, "")).merged({"at": _place(slot)})
+
+
+## Let go where it goes, the carried piece, which is the chosen one, does what
+## E does; where its picture comes to rest: the place `slot`, or its row.
+func _changed_by_hand(piece: Dictionary, slot: String) -> Vector2:
+	_off = String(piece["uid"]) if slot == "" else ""
+	_primary()
+	return _place(slot) if slot != "" else row_icon(_row_of(piece))
+
+
+## Where `piece` is in the list, -1 for not there.
+func _row_of(piece: Dictionary) -> int:
+	return rows.find_custom(func(row: Dictionary) -> bool: return row.get("piece", {}).get("uid", "") == piece["uid"])
+
+
+func _list_room() -> Rect2:
+	var m: Dictionary = marks["list"]
+	return Rect2(m["at"][0], m["at"][1], m["wide"], int(m["step"]) * int(m["rows"]))
+
+
+func _aloft() -> void:
+	_places()
+	_show_choice()
+	_light()
+
+
+## Where what is carried goes, in lamplight, brighter once it is over it.
+func _light() -> void:
+	var on := sheet("light")
+	Layout.clear(on)
+	if not carry.going():
+		return
+	var room: Rect2 = carry.aloft["lights"]
+	var out := ring(room)
+	var light := out.get_theme_stylebox("panel") as StyleBoxFlat
+	light.draw_center = true
+	# Softer over the whole of the list, for its words to be read.
+	light.bg_color = Color("f6dc8a", (0.9 if carry.over else 0.45) * (0.4 if room == _list_room() else 1.0))
+	on.add_child(out)
+
+
 ## A place pressed: what is worn there chosen, and taken off by a second.
 func _reach(slot: String) -> void:
-	var uid := String(GameState.pack.equipped.get(slot, ""))
-	if uid == "":
+	var piece := _in_place(slot)
+	if piece.is_empty():
 		return
-	if not rows.is_empty() and rows[selected].get("piece", {}).get("uid", "") == uid:
+	if not rows.is_empty() and rows[selected].get("piece", {}).get("uid", "") == piece["uid"]:
 		_primary()
-		return
+	else:
+		_show_piece(piece)
+
+
+## `piece` chosen in the list of everything.
+func _show_piece(piece: Dictionary) -> void:
 	if TABS[tab][0] != "all":
 		_switch(0)
-	for index in rows.size():
-		if rows[index].get("piece", {}).get("uid", "") == uid:
-			_select(index)
+	_select(_row_of(piece))
 
 
 ## Attack, armour and the three stats gear adds to, the gear's share in
@@ -710,6 +798,7 @@ func _select(index: int) -> void:
 	# A line said of one row isn't left under the next (PIX-472's refusals).
 	if to != selected and status.text != "":
 		_tell("")
+	_off = ""
 	selected = to
 	_show_choice()
 	if TABS[tab][0] == "craft":

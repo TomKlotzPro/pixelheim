@@ -1,5 +1,5 @@
 {
- "about": "An armour stand (tools/pack_art.py): the pack's marks but for the left-hand page. A word's mark: the `box` Book.write fills (its top in thirds, a pixel of the canvas), its `size` on the canvas (a list: the first that fits), its `align`; with `lines`, as many at the most, `pitch` apart on the canvas (less the font's own height, the Label's line_spacing), and past them the card pages; without, one line. An `icon` is 16 by 16 round its mark. What stands in a tab or a row is counted from its corner (`at`). tabs.`icon`, `count`: by the count's digits, none, one or two; `on`: how much higher the chosen tab's words and icon stand. list.`name`: beside a mark or a note, `name_free` without; `many` 2 past its end; `alone`: how far down the name stands in a row without its line or note; `can`: the tick of what can be made. card.`long`: how far a name on two lines (`name_long`) pushes the line and the words down, for a line less of them; `to`: from a number's end to the arrow, and its height; `then`: from the same end to what the number becomes; `gap`: to the next number; `key`: E's, so far left of the button's words; `touch`: a finger's box round both (round the other keys, 3 on each side). A `strip` is label or label_on, so much `wider` than its words, `tall` with one line or two, its middle on theirs. shared/thread is shown from the chosen row's middle down. `large`: what changes with Large reading text (the card has no stamp then, nor card_line). `over`: where what is carried from the list, or off the stand, may be let go. whole: what is done with the whole outfit, slips side by side round `middle`, `pad` each side of their words and `apart`, in no more than `room`.",
+ "about": "An armour stand (tools/pack_art.py): the pack's marks but for the left-hand page. A word's mark: the `box` Book.write fills (its top in thirds, a pixel of the canvas), its `size` on the canvas (a list: the first that fits), its `align`; with `lines`, as many at the most, `pitch` apart on the canvas (less the font's own height, the Label's line_spacing), and past them the card pages; without, one line. An `icon` is 16 by 16 round its mark. What stands in a tab or a row is counted from its corner (`at`). tabs.`icon`, `count`: by the count's digits, none, one or two; `on`: how much higher the chosen tab's words and icon stand. list.`name`: beside a mark or a note, `name_free` without; `many` 2 past its end; `alone`: how far down the name stands in a row without its line or note; `can`: the tick of what can be made. card.`long`: how far a name on two lines (`name_long`) pushes the line and the words down, for a line less of them; `to`: from a number's end to the arrow, and its height; `then`: from the same end to what the number becomes; `gap`: to the next number; `key`: E's, so far left of the button's words; `touch`: a finger's box round both (round the other keys, 3 on each side). A `strip` is label or label_on, so much `wider` than its words, `tall` with one line or two, its middle on theirs. shared/thread is shown from the chosen row's middle down. `large`: what changes with Large reading text (the card has no stamp then, nor card_line). whole: what is done with the whole outfit, slips side by side round `middle`, `pad` each side of their words and `apart`, in no more than `room`.",
  "scale": 3,
  "page": [
   427,
@@ -505,6 +505,20 @@
     109
    ]
   },
+  "over": {
+   "figure": [
+    14,
+    24,
+    196,
+    138
+   ],
+   "list": [
+    216,
+    10,
+    198,
+    202
+   ]
+  },
   "news": {
    "words": {
     "box": [
@@ -963,20 +977,6 @@
     18
    ],
    "align": "left"
-  },
-  "over": {
-   "stand": [
-    14,
-    24,
-    196,
-    138
-   ],
-   "list": [
-    216,
-    10,
-    198,
-    202
-   ]
   },
   "whole": {
    "top": 176,

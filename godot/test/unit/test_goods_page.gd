@@ -341,6 +341,62 @@ func test_the_wheel_reads_a_long_card() -> void:
 	assert_eq(counter.reader.scroll_vertical, line, "and back")
 
 
+## The pack's rows and the places round the hero, carried across the fold: a
+## piece goes on where it belongs, and comes off onto the list.
+func test_the_mouse_dresses_the_hero_from_the_pack() -> void:
+	GameState.pack.gear.clear()
+	GameState.pack.equipped.clear()
+	for id: String in ["iron_helm", _any("ring"), _any("ring"), "iron_sword"]:
+		GameState.pack.gear.append(InventoryState.create_gear(id))
+	GameState.settings.reduce_motion = true
+	var view := SubViewport.new()
+	view.size = Vector2i(Touch.DESIGN)
+	add_child_autofree(view)
+	var pack := InventoryScreen.new()
+	screen = pack
+	view.add_child(pack)
+	await get_tree().process_frame
+	var hero := Vector2(112, 90)
+	for step in GameState.pack.gear.size():
+		var piece: Dictionary = GameState.pack.gear[step]
+		_carry(pack.row_icon(pack._row_of(piece)), hero)
+		assert_true(GameState.pack.is_equipped(piece["uid"]), "%s, on" % piece["itemId"])
+	assert_eq(GameState.pack.equipped.size(), 4, "a ring on each hand")
+	var helm: Dictionary = GameState.pack.gear[0]
+	_carry(pack._place("head"), Vector2(112, 200))
+	assert_true(GameState.pack.is_equipped(helm["uid"]), "let go beside the hero it stays on")
+	_carry(pack._place("head"), Vector2(300, 100))
+	assert_false(GameState.pack.is_equipped(helm["uid"]), "and over the list it comes off")
+	_carry(pack._place("weapon"), Vector2(300, 100))
+	assert_eq([GameState.pack.equipped.keys(), GameState.pack.gear.size()], [["ring1", "ring2"], 4], "nothing lost")
+	# What is worn, and what nobody wears, stay on their rows.
+	GameState.pack.items = {"potion_hp": 2}
+	pack._refresh()
+	for index in pack.rows.size():
+		assert_eq(pack._lifts(index).is_empty(), pack.rows[index]["kind"] != "gear" or GameState.pack.is_equipped(pack.rows[index]["piece"]["uid"]))
+	GameState.settings.reduce_motion = false
+
+
+func _any(slot: String) -> String:
+	for item_id: String in Catalog._data()["items"]:
+		if Catalog.item(item_id).get("slot", "") == slot:
+			return item_id
+	return ""
+
+
+## Pressed at `from`, in the art's pixels, moved to `to` and let go.
+func _carry(from: Vector2, to: Vector2) -> void:
+	for step in 5:
+		var event: InputEventMouse = InputEventMouseButton.new() if step in [0, 4] else InputEventMouseMotion.new()
+		event.position = from.lerp(to, minf(step / 3.0, 1.0)) * Book.PX
+		event.global_position = event.position
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if step < 4 else 0
+		if event is InputEventMouseButton:
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = step == 0
+		screen.get_viewport().push_input(event, true)
+
+
 func _tap(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 	for down: bool in [true, false]:
 		var click := InputEventMouseButton.new()
