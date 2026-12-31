@@ -32,7 +32,7 @@ const WIDE := {
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "dye_tubs": 2, "washing_1": 3, "washing": 3,
 	"wardrobe": 2, "wardrobe_home": 2, "cat_debt": 2, "cat_cushion": 2, "bottle_line": 3, "tea_table": 2,
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2, "long_table": 3,
-	"stall_salt": 2, "stall_coal": 2, "stall_reeds": 2, "stall_loaves": 2, "stall_wool": 2,
+	"year_leaves": 2, "stall_salt": 2, "stall_coal": 2, "stall_reeds": 2, "stall_loaves": 2, "stall_wool": 2,
 	"charred_heap": 3, "saved": 3, "goose_guard": 2, "bard_stool": 2, "eggs": 2, "gifts": 2, "cheese_tax": 2,
 	"miners_bath": 3, "ferry_bench": 2, "mess_table": 3, "yard_stove": 2,
 	"quarter_cherry": 3, "quarter_costumes": 3, "quarter_bread_cart": 3, "quarter_flowers": 3, "quarter_planks": 2,
@@ -51,7 +51,7 @@ const CAMP := ["camp_fire", "bedroll", "camp_log", "cook_pot", "cook_spit", "coo
 
 ## The sheet one of our own things is on (WorldArt).
 static func family(name: String) -> String:
-	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "quarter_yard" if name.begins_with("quarter_") else "neighbours" if name.begins_with("neighbour_") else "things"
+	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "quarter_yard" if name.begins_with("quarter_") else "neighbours" if name.begins_with("neighbour_") else "year" if name.begins_with("year_") else "things"
 
 
 ## Whether `name` is one of our own things.
@@ -108,12 +108,12 @@ static func inked(name: String) -> Rect2i:
 ## What burns in a lit piece at night (PIX-324: the stall's lantern): its
 ## flame's pixels alone, drawn over it unshaded.
 static func shine(name: String) -> Texture2D:
-	return WorldArt.texture("things", name, 0, true)
+	return WorldArt.texture(family(name), name, 0, true)
 
 
 ## Where a lit piece's light stands, in its pixels: the middle of its flame.
 static func shine_at(name: String) -> Vector2:
-	var flame: Array = WorldArt.about("things", name)["flame"]
+	var flame: Array = WorldArt.about(family(name), name)["flame"]
 	return Vector2(flame[0], flame[1])
 
 

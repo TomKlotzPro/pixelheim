@@ -17,6 +17,7 @@ const GROUP_NAMES := {"story": "Main story", "people": "Town and people", "bount
 const STORY := ""
 ## Market day's row (PIX-619): no quest's, and nothing to follow.
 const MARKET := "market_day"
+const FEAST := "feast"
 ## The house's row (PIX-628): what Odo can do for it next, nothing to follow.
 const HOME := "home"
 ## The crown's company's (Realm), while it is out: nothing to follow.
@@ -59,6 +60,12 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 	var market := MarketDay.notice(progression, settlement, day)
 	if not market.is_empty():
 		var row := _row("people", MARKET, market["title"], Bearing.at_place(market["title"], market["step"], "town", Town.square()), market["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
+	# And a season's feast on its day.
+	var feast := Almanac.notice(progression, settlement, day)
+	if not feast.is_empty():
+		var row := _row("people", FEAST, feast["title"], Bearing.at_place(feast["title"], feast["step"], "town", Town.square()), feast["detail"])
 		row["follows"] = false
 		by_group["people"].append(row)
 	var company := Realm.notice(settlement)

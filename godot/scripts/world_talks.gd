@@ -344,8 +344,10 @@ func _todays(npc: Dictionary) -> Dictionary:
 		var next := MainQuest.hint(GameState.progression, GameState.settlement, npc["id"])
 		if next != "":
 			npc = _saying(npc, npc["lines"] + [next])
-	# The mayor says when market day is coming, and when it has.
+	# The mayor says when market day is coming, or a feast, and when it has.
 	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, day) if npc["id"] == "mayor" else ""
+	if market == "" and npc["id"] == "mayor":
+		market = Almanac.mayor_word(GameState.progression, GameState.settlement, day)
 	if market != "":
 		npc = _saying(npc, [market] + npc["lines"])
 	return npc

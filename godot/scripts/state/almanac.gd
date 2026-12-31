@@ -40,6 +40,22 @@ static func date(day: int) -> String:
 	return Text.t("%s, day %d") % [data()["seasons"][season(day)]["name"], day_in(day)]
 
 
+## Whether the village lives by the seasons: it has roofs again, and it is none
+## of the story's nights.
+static func out(progression: ProgressionState, settlement: SettlementState) -> bool:
+	return runs() and settlement.town_tier > 0 and progression.prologue == Prologue.DONE and progression.bells == Bells.NONE
+
+
+## The season whose feast is held on Pixelheim's square on `day`, "" on any
+## other: it makes way for the story's nights and the realm's own days.
+static func feast(progression: ProgressionState, settlement: SettlementState, day: int) -> String:
+	if not out(progression, settlement) or day_in(day) != FEAST_DAY \
+			or Crowning.due(settlement, progression.story_seen) or Country.has_square(settlement, day) \
+			or LanternNight.tonight(progression, settlement, day) or day * DayNight.DAY_CYCLE_STEPS < int(settlement.festival.get("until", 0)):
+		return ""
+	return season(day)
+
+
 ## What `npc` says of the season on `day` (npcs.json `seasonLines`): {"line",
 ## "key"}, the key one for each time a line comes round, so that it is said
 ## once (Talks._word_of); {} for nothing, and before the village has a roof.
@@ -49,6 +65,23 @@ static func word(npc: Dictionary, day: int, age: int) -> Dictionary:
 		return {}
 	var at := mini((day_in(day) - 1) * lines.size() / FEAST_DAY, lines.size() - 1)
 	return {"line": lines[at], "key": "%s:%d:%d" % [npc["id"], turns(day), at]}
+
+
+## The mayor's word on the day of a feast and the day before it, "" any other.
+static func mayor_word(progression: ProgressionState, settlement: SettlementState, day: int) -> String:
+	for when: String in ["today", "eve"]:
+		var held := feast(progression, settlement, day + int(when == "eve"))
+		if held != "":
+			return data()["seasons"][held]["feast"][when]
+	return ""
+
+
+## The journal's row on the day of a feast: {title, step, detail}, {} any other.
+static func notice(progression: ProgressionState, settlement: SettlementState, day: int) -> Dictionary:
+	var held := feast(progression, settlement, day)
+	if held == "":
+		return {}
+	return {"title": data()["seasons"][held]["feast"]["name"], "step": Text.t("Come to the square this evening"), "detail": data()["seasons"][held]["feast"]["about"]}
 
 
 ## How many of the `dealt` patches of `material` grow on `day`: twice as many

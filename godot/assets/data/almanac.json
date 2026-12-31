@@ -1,10 +1,50 @@
 {
   "about": "The year as people live it (Almanac). `seasons`: each one's name, who has a word for its first morning (`turn`), and its feast, held on its fourth evening. `grows`: the season each thing one gathers is twice as common in (`plenty`) and the one it is rare in (`lean`: half, never none); summer is every thing's plain season.",
   "seasons": {
-    "spring": {"name": "Spring", "turn": {"who": "shrine_keeper", "line": "Spring. Something's coming up behind the shrine. I'm almost sure I planted it."}},
-    "summer": {"name": "Summer", "turn": {"who": "villager_bram", "line": "Summer. The wall's warm on both sides. I don't know where to begin."}},
-    "autumn": {"name": "Autumn", "turn": {"who": "elder", "line": "There's always one tree that goes first, to see if it's safe."}},
-    "winter": {"name": "Winter", "turn": {"who": "villager_ana", "line": "Snow. Bram has already lost a boot in it."}}
+    "spring": {
+      "name": "Spring",
+      "turn": {"who": "shrine_keeper", "line": "Spring. Something's coming up behind the shrine. I'm almost sure I planted it."},
+      "feast": {
+        "name": "The first flowers",
+        "eve": "Tomorrow evening, the first flowers. We dance round a bean pole. I've asked why. Nobody knows.",
+        "today": "It's the first flowers this evening. Bring a dance. If you haven't got one, there's food.",
+        "about": "The first flowers of the year, and everybody's ribbons on a bean pole. There is a table, and your share is on it.",
+        "treat": "cheese_twist"
+      }
+    },
+    "summer": {
+      "name": "Summer",
+      "turn": {"who": "villager_bram", "line": "Summer. The wall's warm on both sides. I don't know where to begin."},
+      "feast": {
+        "name": "The long evening",
+        "eve": "Tomorrow's the long evening. The sun stays late, and so does everybody else.",
+        "today": "The long evening, tonight. Odo's cask has been in cold water since noon. It's being watched.",
+        "about": "The longest evening of the year, a cask in cold water, and nobody in a hurry. There is a table, and your share is on it.",
+        "treat": "apple_turnover"
+      }
+    },
+    "autumn": {
+      "name": "Autumn",
+      "turn": {"who": "elder", "line": "There's always one tree that goes first, to see if it's safe."},
+      "feast": {
+        "name": "The harvest supper",
+        "eve": "Tomorrow evening, the harvest supper. The big pumpkin has a name, so please don't say soup near it.",
+        "today": "The harvest supper is tonight. Everything on the table grew here. I counted it twice.",
+        "about": "What the fields and the gardens gave, on one table. Your share is on it. The big pumpkin isn't.",
+        "treat": "hunters_stew"
+      }
+    },
+    "winter": {
+      "name": "Winter",
+      "turn": {"who": "villager_ana", "line": "Snow. Bram has already lost a boot in it."},
+      "feast": {
+        "name": "The night of lamps",
+        "eve": "Tomorrow night is the night of lamps. The children are building one out of snow. I've stopped asking how.",
+        "today": "The night of lamps, tonight. It gets dark early, so we start early.",
+        "about": "The dark comes early, so the village lights what it has, snow included. There is a table, and your share is on it.",
+        "treat": "warm_roll"
+      }
+    }
   },
   "grows": {
     "forest_herb": {"plenty": "spring", "lean": "winter"},

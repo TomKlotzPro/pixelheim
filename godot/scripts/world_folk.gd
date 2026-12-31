@@ -83,7 +83,7 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	folk = Choices.seated(folk, map_id, progression, market)
 	# The nameless ones, who keep the stalls, sit, talk and dance.
 	if progression.prologue == Prologue.DONE and progression.bells == Bells.NONE:
-		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement), market, festival)
+		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement), market, festival, Almanac.season(day) if Almanac.out(progression, settlement) else "", Almanac.feast(progression, settlement, day) != "")
 	# And those who come to this room of the town's for the evening.
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
 		folk.append_array(Evenings.guests(map_id, Npcs.on_map("town", settlement.town_tier, settlers, Town.done_projects(settlement)), progression, settlement, day))
@@ -241,8 +241,10 @@ func beside() -> Dictionary:
 func keep_hours(arriving := false) -> void:
 	var map: MapData = world.map
 	var minute := DayNight.minute_of(GameState.world.steps)
-	# A festival goes on after dark: nobody goes home before one.
-	var fete: bool = map.id == "town" and GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE
+	# A festival goes on after dark: nobody goes home before one. A season's
+	# feast is one from its table's hour to midnight.
+	var fete: bool = map.id == "town" and GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE \
+		or map.id == "town" and minute >= YearSquare.SERVED and Almanac.feast(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)) != ""
 	var night := DayNight.is_night(GameState.world.steps) and not (fete and Crowd.up_late(minute))
 	world.view.set_night(Weather.lamps_lit(world.map, GameState.world.steps))
 	var rig: CameraRig = world.camera_rig
