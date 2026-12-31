@@ -2,7 +2,7 @@
 # Aske's old sledge, and its fire by the lake.
 # Walked straight up to, it sighs, and the hero slides back; the lantern
 # taken, the hall goes dark, it is up, and nothing there can be fought.
-sledge-heard | --map icecave_glass --level 13 --at 26,21 --walk u,u,u,u,u,u,u,u --wait 0.6 --lang en | map=icecave_glass bossbar=none log=.*It sighs in its sleep.* sledge=asleep .* | dungeon story lang
+sledge-heard | --map icecave_glass --level 13 --at 26,21 --walk u,u,u,u,u,u,u,u --wait 0.6 --lang en | map=icecave_glass bossbar=none plate=It sighs in its sleep.* sledge=asleep .* | dungeon story lang
 sledge-taken | --map icecave_glass --level 13 --at 26,16 --keys e --wait 6.5 | map=icecave_glass bossbar=none sledge=up | dungeon story
 # Out through the glass gate, and down, Rimefang behind.
 sledge-off | --map icecave_glass --level 13 --at 26,16 --sledge off --wait 2 | map=glass_slope sledge=\d+/\d+ gate 0 .* chase .* | dungeon story

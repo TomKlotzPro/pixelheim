@@ -175,9 +175,8 @@ func comes_home(world: World, run: SledgeRun) -> void:
 	hero.reset_physics_interpolation()
 	hero.show()
 	hero.drawing.show_shadow(true)
-	var lantern: Node2D
 	if first:
-		lantern = SledgeWay.holds(hero)
+		SledgeWay.holds(hero)
 		await _curls(world)
 	rig.take_back()
 	SledgeSlope.aside(world, false)

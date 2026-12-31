@@ -261,6 +261,7 @@ func _wait(seconds: float) -> void:
 ## Up, and after the light, no faster than somebody very stiff: near enough,
 ## it breathes.
 func _come(hero: Vector2, delta: float) -> void:
+	SledgeWay.hunted(world)
 	var way := hero - _beast.position
 	_beast.turn(way.x < 0.0)
 	_breath += delta

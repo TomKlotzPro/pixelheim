@@ -68,9 +68,9 @@ func test_it_hears_a_walk_and_forgets_whoever_stands_still() -> void:
 	_walked(hall, 1.0, 0.5)
 	hall._listen(SledgeHall.NEST + Vector2(0, 200), 1.0, 0.5)
 	assert_lt(hall.heard, SledgeHall.STIRS, "nor from the hall's other end")
-	_walked(hall, 1.0, 1.2)
-	assert_true(hall._busy, "straight up to it, it sighs")
-	assert_eq(hall.stage, "asleep", "and sleeps on")
+	_walked(hall, 1.0, 0.7)
+	assert_between(hall.heard, SledgeHall.LOOKS, 0.99, "an eye, walked straight up to")
+	assert_eq(hall.stage, "asleep", "and it sleeps on")
 
 
 func test_the_lantern_is_in_reach_and_the_sledge_waits_by_the_way_in() -> void:

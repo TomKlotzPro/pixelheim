@@ -38,11 +38,9 @@ func _ready() -> void:
 		_halves.append(part)
 		_stood.append(Vector2(-HeroArt.CELL / 2.0, half.x - ground - SEAT + (ThroneSeat.THIGHS if half.x == 0 else 0)))
 	_wood.append(_part("sledge_front"))
-	var lantern := Sprite2D.new()
-	lantern.texture = ItemIcons.texture(LANTERN)
+	var lantern := SledgeWay.lantern(6.0, Lights.LANTERN_ENERGY)
 	lantern.position = LANTERN_AT
 	_seat.add_child(lantern)
-	_seat.add_child(Lights.make(LANTERN_AT, 104.0, Lights.LANTERN, Lights.LANTERN_ENERGY, true))
 	pose(0.0, 0.0, 0.0)
 
 

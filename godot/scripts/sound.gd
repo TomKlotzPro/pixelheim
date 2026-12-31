@@ -1353,7 +1353,7 @@ static func track_for(map_id: String, fight: String, ash_night := false) -> Stri
 const PLACE_TRACKS := {
 	"town": "town", "deepwood": "deepwood", "mirefen": "mirefen", "overworld": "world", "demo": "world",
 	"saltmere": "coast", "frostgate": "frost", "greyhold": "greyhold", "blackiron": "fernoir",
-	"mountain_road": "mountain", "town_inn": "inn",
+	"mountain_road": "mountain", "town_inn": "inn", "glass_slope": "frost",
 }
 ## A dungeon's floors' track where it isn't the way down's (PIX-416).
 const DUNGEON_TRACKS := {"cellars": "crypt", "vault": "crypt", "icecave": "icecave"}
@@ -1381,7 +1381,7 @@ static func ambience_for(map_id: String, region := "", night := false, rain := f
 			return "coast"
 		"blackiron", "mountain_road":
 			return "ash"
-		"frostgate":
+		"frostgate", "glass_slope":
 			return "frost"
 		"deepwood":
 			return "deepforest_night" if night else "deepforest"

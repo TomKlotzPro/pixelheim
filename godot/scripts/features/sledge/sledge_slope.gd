@@ -28,6 +28,9 @@ const PAST := Vector2i(2, 6)
 ## The beast's leap, at its highest.
 const LEAPS := 46.0
 const RUN_FPS := 12.0
+## Leaning how far it is heard, and how often at the most.
+const CARVES := 0.55
+const CARVES_S := 0.26
 const BAR := Vector2(26, 3)
 const BAR_S := 2.2
 
@@ -54,6 +57,7 @@ var _was := Vector2.ZERO
 var _beast_was := Vector2.ZERO
 var _camera := Vector2.INF
 var _bar_left := 0.0
+var _carved := 0.0
 static var _frames := {}
 
 
@@ -204,6 +208,15 @@ func tick(delta: float, steer: float, push: float) -> void:
 	_beast_was = run.beast
 	run.step(delta, steer, push)
 	_snow.tick(delta, run)
+	if driven:
+		return
+	if run.with == "chase":
+		SledgeWay.hunted(world)
+	# The runners biting as it carves.
+	_carved += delta
+	if absf(run.lean) > CARVES and run.height() == 0.0 and _carved > CARVES_S:
+		_carved = 0.0
+		Sound.play("step_ice" if run.ground(run.at) in ["ice", "glaze"] else "step_snow")
 
 
 func _process(delta: float) -> void:

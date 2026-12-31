@@ -22,6 +22,13 @@ static func over() -> bool:
 	return WHO in GameState.progression.hunted
 
 
+## Rimefang is after the hero: a great foe's music plays for it, and nothing
+## is said meanwhile.
+static func hunted(world: World) -> void:
+	world.foes.hunted_at = GameClock.played()
+	world.foes.hunted_by_boss = true
+
+
 ## Down the glass mountain with `company` behind (SledgeRun.with).
 static func down(world: World, company: String) -> void:
 	var veil := veiled(world, true)
@@ -35,6 +42,12 @@ static func down(world: World, company: String) -> void:
 ## The slope runs out by the lake.
 static func arrives(world: World, run: SledgeRun) -> void:
 	var veil := veiled(world, false)
+	if world.foes.hunted_by_boss:
+		# Nothing but the wind down there, while it gets its breath back.
+		world.foes.hunted_by_boss = false
+		world.foes.hunted_at = -INF
+		Sound.stop_music()
+		world.soundscape.hush(Foes.BOSS_HUSH_S * 3.0)
 	await world.get_tree().create_timer(0.5, false).timeout
 	if await world.hushed_build(true):
 		await world.go(world.load_map(FOOT), SledgeFire.ARRIVES, Passage.CUT)
@@ -43,20 +56,25 @@ static func arrives(world: World, run: SledgeRun) -> void:
 
 
 ## Liane's lantern, held up over the hero and lighting what is round them.
-static func holds(hero: Player) -> Node2D:
-	var held := Sprite2D.new()
+static func holds(hero: Player) -> void:
+	var held := lantern(24.0, 0.6)
 	held.name = "lianes_light"
-	held.texture = ItemIcons.texture(SledgeRider.LANTERN)
 	held.position = Vector2(0, -38)
 	held.z_index = 2
-	held.material = Lights.unshaded()
-	var glow := Sprite2D.new()
-	glow.texture = Lights.glow_texture(30, Lights.LANTERN, 0.5, 6, true)
-	glow.material = Lights.glow()
-	held.add_child(glow)
-	held.add_child(Lights.make(Vector2(0, 24), 118.0, Lights.LANTERN, 0.6, true))
 	hero.add_child(held)
-	return held
+
+
+## The lantern alight, its light on the ground `down` below it.
+static func lantern(down: float, energy: float) -> Sprite2D:
+	var out := Sprite2D.new()
+	out.texture = ItemIcons.texture(SledgeRider.LANTERN)
+	out.material = Lights.unshaded()
+	var glow := Sprite2D.new()
+	glow.texture = Lights.glow_texture(26, Lights.LANTERN, 0.4, 6, true)
+	glow.material = Lights.glow()
+	out.add_child(glow)
+	out.add_child(Lights.make(Vector2(0, down), 118.0, Lights.LANTERN, energy, true))
+	return out
 
 
 static func puts_down(hero: Player) -> void:
@@ -111,7 +129,7 @@ static func told(world: World, run: SledgeRun) -> void:
 	if run.knocks == 0:
 		lines.append(Text.t("And you never touched a rock. The rocks are a bit hurt."))
 	if better:
-		GameState.world.sledge_best = snappedf(run.seconds, 0.1)
+		GameState.world.sledge_best = roundf(run.seconds * 10.0) / 10.0
 		GameState.mark_dirty()
 	var won := medal(run.seconds)
 	if won > medal(before):

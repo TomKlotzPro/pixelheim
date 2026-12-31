@@ -185,7 +185,7 @@ func write_into(state: Dictionary) -> void:
 	if deepest > 0:
 		state["world"]["deepest"] = deepest
 	if sledge_best > 0.0:
-		state["world"]["sledgeBest"] = snappedf(sledge_best, 0.1)
+		state["world"]["sledgeBest"] = sledge_best
 	if not legend.is_empty():
 		state["world"]["legend"] = legend.duplicate()
 	state["worldSteps"] = int(steps)
