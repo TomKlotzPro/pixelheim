@@ -14,7 +14,7 @@ const SIZE := [20, 12]
 const WAY := 8
 
 static var _rows := {}
-## Who has a bed in one of them, id -> true.
+## Who has a bed in one of them, id -> the map its door is on.
 static var _beds := {}
 
 
@@ -26,7 +26,7 @@ static func all() -> Dictionary:
 				_rows[row["id"]] = row
 				for who: Dictionary in row.get("folk", []):
 					if who.has("bed"):
-						_beds[who.get("who", "")] = true
+						_beds[who.get("who", "")] = row["mapId"]
 	return _rows
 
 
@@ -100,10 +100,10 @@ static func open_doors(map: MapData, house_tier := 1) -> MapData:
 	return map
 
 
-## Whether villager `id`, who stands where they are all day, has a bed to go to
-## at night; the others go in at dark whether we know their house or not (Folk).
-static func has_bed(id: String) -> bool:
-	return not all().is_empty() and _beds.has(id)
+## Whether `id` has a bed in a home whose door is on `map_id`: whoever is on
+## another map now (Fenwick, hired for the castle's gate) isn't expected there.
+static func has_bed(id: String, map_id: String) -> bool:
+	return not all().is_empty() and _beds.get(id, "") == map_id
 
 
 ## Who is in the home `map_id` at `minute` of the day: those of `gone_in` (the

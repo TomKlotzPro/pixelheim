@@ -176,7 +176,8 @@ func test_who_is_in_for_the_night() -> void:
 	GameState.world.steps = 13 * 60.0
 	assert_false(Folk.gone_in(maren, "town"), "out by day")
 	GameState.world.steps = 15 * 60.0
-	assert_true(Homes.has_bed("elder"))
+	assert_true(Homes.has_bed("elder", "town"))
+	assert_false(Homes.has_bed("greyhold_fenwick", "town"), "hired for the castle's gate, the sergeant doesn't go home to Greyhold")
 	assert_eq(Folk.gone_in(maren, "town"), "elder" not in Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post), "in by night, unless somebody waits on her")
 	assert_false(Folk.gone_in(_known("shopkeeper"), "town"), "a keeper keeps their counter")
 	var abed: Array = Homes.folk("town_maren", [maren], 23 * 60).filter(func(who: Dictionary) -> bool: return who["id"] == "elder")

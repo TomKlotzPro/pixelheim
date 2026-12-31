@@ -77,12 +77,12 @@ static func feasting(map_id: String) -> bool:
 static func gone_in(npc: Dictionary, map_id: String) -> bool:
 	if npc.has("hours"):
 		return not Crowd.about(npc, DayNight.minute_of(GameState.world.steps))
-	return bedtime(map_id) and _has_home(npc) and not Evenings.out(npc, GameState.progression, GameState.settlement, GameState.world.steps) \
+	return bedtime(map_id) and _has_home(npc, map_id) and not Evenings.out(npc, GameState.progression, GameState.settlement, GameState.world.steps) \
 		and npc["id"] not in Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 
 
-static func _has_home(npc: Dictionary) -> bool:
-	return npc.get("wander", false) or Homes.has_bed(npc["id"]) and not npc.has("hours")
+static func _has_home(npc: Dictionary, map_id: String) -> bool:
+	return npc.get("wander", false) or Homes.has_bed(npc["id"], map_id) and not npc.has("hours")
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -337,7 +337,7 @@ func keep_hours(arriving := false) -> void:
 				villager.set_away(false, villager.cell)
 				villager.gather_at = villager.home
 			continue
-		if not _has_home(villager.data) and not id.begins_with("worker_"):
+		if not _has_home(villager.data, map.id) and not id.begins_with("worker_"):
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
 		var lesson := School.lesson(id, GameState.settlement, minute) if map.id == "town" and not night and not gathering else {}
