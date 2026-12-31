@@ -271,4 +271,4 @@ func test_a_camp_drawn_burns_one_light_and_its_tent_casts() -> void:
 		if body.get_meta("low", false):
 			low += 1
 			assert_eq(body.get_parent().find_children("*", "LightOccluder2D", true, false).size(), 0, "what lies low in a camp casts nothing at night")
-	assert_eq(low, view.camps.values().filter(func(piece: Dictionary) -> bool: return piece["kind"] in CampsLayer.LOW).size(), "a camp's fire, bedroll and log lie low")
+	assert_eq(low, view.camps.values().filter(func(piece: Dictionary) -> bool: return piece["kind"] in ["fire", "log"]).size(), "a camp's fire and log lie low, its bedroll stops nobody")

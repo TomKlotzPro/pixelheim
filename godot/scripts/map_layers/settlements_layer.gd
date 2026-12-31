@@ -238,7 +238,8 @@ static func _decor_hamlet(view: MapView) -> void:
 				if art == "lamp_post":
 					PropsLayer.lamp_shadow(view, cell, HamletArt.size(art).y)
 				if piece["kind"] == "stand":
-					for taken: Vector2i in piece["cells"]:
+					# Flowers don't stop a step.
+					for taken: Vector2i in ([] if art.begins_with("flowerbed") else piece["cells"]):
 						block(view, taken)
 					if piece.get("lit", false):
 						_add_shine(view, root, cell, art)
