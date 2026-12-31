@@ -1,0 +1,3 @@
+# The guildhall on the City's avenue (Homes): in by the door, and its quorum still sitting in the middle of the night.
+homes-avenue-guild | --map town --at 89,20 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_guildhall household=.*home_guild_quorum | homes rooms
+homes-avenue-guild-night | --map town_guildhall --at 12,9 --town-tier 4 --day 3 --hour 2:00 | household=.*home_guild_quorum_late | homes rooms
