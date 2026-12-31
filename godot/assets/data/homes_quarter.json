@@ -157,38 +157,75 @@
     },
     {
       "id": "town_tall_green",
-      "bare": true,
       "mapId": "town",
       "door": [102, 38],
       "name": "The lute-maker's",
-      "shell": "alchemist",
+      "size": [22, 12],
+      "sheet": "indoors_quarter",
+      "shell": "luthier",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_2", 0.2, 5.0],
+          ["pile_1", 3.6, 12.9],
+          ["flowerbed_red", 5.8, 12.7],
+          ["bush_1", 22.6, 4.6],
+          ["log_1", 22.4, 8.6],
+          ["bush_3", 0.1, 10.0]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
+        ["lutes_wall", 2, 0],
+        ["drum_hers", 9, 2, -6],
+        ["bass_great", 10, 3],
+        ["window_strings", 14, 0],
+        ["stove_glue", 18, 2],
+        ["bench_luthier", 14, 5],
+        ["planks_tone", 18, 7],
+        ["bed_plain", 2, 5],
+        ["crate_loras", 3, 5],
+        ["papers_loras", 4, 6],
         ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["crate_broken", 2, 8],
+        ["case_open", 12, 9, 0, -4]
       ],
-      "folk": [{"who": "settler_loras", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "settler_loras",
+          "hours": [19, 23],
+          "x": 5,
+          "y": 5,
+          "face": "down",
+          "lines": ["My landlord makes lutes and I break them. We've neither of us been out of work since."]
+        },
+        {"who": "settler_loras", "hours": [23, 6], "bed": [2, 5], "line": "(Asleep. He's humming. It rhymes.)"},
+        {
+          "id": "home_lute_maker",
+          "sprite": "crowd_elder",
+          "hours": [4.5, 0.5],
+          "x": 15,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "line": "The bass won't go through the door. I told it myself. It's been in better voice since."
+        },
+        {
+          "id": "home_lute_dog",
+          "sprite": "dog",
+          "hours": [0, 24],
+          "x": 11,
+          "y": 5,
+          "face": "left",
+          "line": "(It's heard every lute in here. One ear goes up for the bass, and it isn't even awake.)"
+        }
+      ],
+      "reads": {
+        "lutes_wall": "One for each of her birthdays, a size up every time. They stop at eight. She'd found the drum.",
+        "bass_great": "The last one left by the window, on the hoist. This one's wider than the window.",
+        "planks_tone": "Spruce, forty years drying. He knocks on each one in the morning. One of them's started knocking back.",
+        "papers_loras": "Cheese. Breeze. Disease, crossed out. Chimpanzees, crossed out twice, then put back."
+      }
     }
   ]
 }
