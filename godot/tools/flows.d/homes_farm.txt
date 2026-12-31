@@ -1,0 +1,3 @@
+# The farmhouse of an evening: supper on the table, the farmer in his settle, Serra at her two casks and a door; then the night, Serra under the hay and the cat on the warm rug.
+homes-farm-evening | --map town_farm --at 8,7 --town-tier 4 --day 3 --hour 20:30 | household=home_farm_farmer,home_farm_wife,settler_serra | homes rooms
+homes-farm-night | --map town_farm --at 8,7 --town-tier 4 --day 3 --hour 23:30 | household=home_farm_cat,settler_serra:abed | homes rooms

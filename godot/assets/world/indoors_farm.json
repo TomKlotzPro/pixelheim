@@ -1,0 +1,23 @@
+{
+  "beam_farm": {"at": [0, 296, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
+  "bed_quilt": {"at": [880, 224, 22, 43], "frames": 1, "foot": [11, 42], "cells": [1, 2]},
+  "boots_row": {"at": [712, 296, 38, 20], "frames": 1, "foot": [19, 19], "cells": [2, 1]},
+  "covers_quilt": {"at": [902, 224, 22, 43], "frames": 3, "foot": [11, 42], "cells": [1, 2], "chin": [11, 18], "inside": [5, 16, 33]},
+  "dairy": {"at": [858, 224, 22, 44], "frames": 1, "foot": [11, 43], "cells": [1, 2]},
+  "desk_serra": {"at": [476, 296, 38, 29], "frames": 1, "foot": [19, 28], "cells": [2, 1], "flame": [11, 2]},
+  "dresser_farm": {"at": [648, 224, 54, 50], "frames": 1, "foot": [27, 49], "cells": [3, 1]},
+  "farmhouse": {"at": [0, 0, 384, 224], "frames": 1, "foot": [192, 223], "room": [24, 13], "look": "farmhouse"},
+  "gallery": {"at": [38, 296, 102, 36], "frames": 1, "foot": [51, 35], "cells": [6, 0], "hung": true, "panes": [64, 4, 22, 10], "reach": 112},
+  "harvest": {"at": [422, 296, 54, 30], "frames": 1, "foot": [27, 29], "cells": [3, 1]},
+  "hen_visit": {"at": [536, 296, 22, 24], "frames": 8, "foot": [11, 23], "cells": [1, 1], "fps": 2},
+  "ladder_hay": {"at": [702, 224, 22, 50], "frames": 1, "foot": [11, 49], "cells": [1, 1]},
+  "lamb_basket": {"at": [338, 296, 42, 33], "frames": 2, "foot": [21, 32], "cells": [2, 1], "fps": 1.5},
+  "range_farm": {"at": [0, 224, 108, 72], "frames": 6, "foot": [54, 71], "cells": [6, 1], "burns": "hearth", "flame": [45, 62], "candles": [[14, 23]], "smoke": [53, 6], "steam": [30, 46]},
+  "rug_rag": {"at": [140, 296, 98, 36], "frames": 1, "foot": [49, 35], "cells": [6, 2], "flat": true},
+  "settle_farm": {"at": [238, 296, 24, 36], "frames": 1, "foot": [12, 35], "cells": [1, 1]},
+  "sheaves": {"at": [968, 224, 38, 42], "frames": 1, "foot": [19, 41], "cells": [2, 2]},
+  "spinning_wheel": {"at": [300, 296, 38, 34], "frames": 1, "foot": [19, 33], "cells": [2, 1]},
+  "table_farm": {"at": [724, 224, 134, 46], "frames": 1, "foot": [67, 45], "cells": [8, 2], "flame": [35, 7], "flame2": [106, 6], "steam": [70, 10]},
+  "trunk_letters": {"at": [514, 296, 22, 26], "frames": 1, "foot": [11, 25], "cells": [1, 1]},
+  "window_farm": {"at": [262, 296, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true, "panes": [8, 8, 22, 12], "reach": 88}
+}

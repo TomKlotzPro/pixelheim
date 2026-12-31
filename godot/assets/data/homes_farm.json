@@ -3,38 +3,112 @@
   "homes": [
     {
       "id": "town_farm",
-      "bare": true,
       "mapId": "town",
       "door": [76, 9],
       "name": "Serra's house",
-      "shell": "alchemist",
+      "shell": "farmhouse",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["beehive", 0.3, 4.6],
+          ["bush_1", 0.2, 7.6],
+          ["kitchen_garden_1_e", 2.6, 14.4],
+          ["bush_2", 24.0, 4.4],
+          ["wheelbarrow", 24.3, 7.2],
+          ["washing_1", 15.4, 14.9],
+          ["pot_2", 6.7, 13.9],
+          ["bush_3", 0.2, 12.0],
+          ["woodpile", 24.4, 11.6]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["gallery", 2, 0],
+        ["range_farm", 9, 2],
+        ["window_farm", 15, 0, 3],
+        ["beam_farm", 17, 0, 1],
+        ["rug_rag", 9, 3, 0, 8],
+        ["door_mat", 8, 10],
+        ["bed_quilt", 2, 2],
+        ["trunk_letters", 3, 2, 3],
+        ["ladder_hay", 4, 2, 6],
+        ["desk_serra", 6, 2, -4],
+        ["settle_farm", 15, 4, 4, 2],
+        ["lamb_basket", 15, 2, 6],
+        ["dresser_farm", 19, 2],
+        ["dairy", 2, 5],
+        ["table_farm", 10, 6],
+        ["chair_left", 18, 6, -2, 4],
+        ["spinning_wheel", 20, 6],
+        ["sheaves", 2, 9],
+        ["boots_row", 5, 10],
+        ["hen_visit", 13, 9, 4],
+        ["harvest", 19, 10]
       ],
-      "folk": [{"who": "settler_serra", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "id": "home_farm_wife",
+          "sprite": "home_farm_wife",
+          "hours": [4.5, 21],
+          "x": 13,
+          "y": 5,
+          "face": "down",
+          "line": "Sit. You're thin. Everybody's thin till they've sat down here."
+        },
+        {
+          "id": "home_farm_farmer",
+          "sprite": "home_farm_farmer",
+          "hours": [19, 21.5],
+          "x": 15,
+          "y": 5,
+          "seat": [252, 82],
+          "rise": 2,
+          "face": "down",
+          "pose": "sit",
+          "line": "Boots off at eight. It's the only thing on this farm that happens on time."
+        },
+        {
+          "id": "home_farm_farmer_early",
+          "sprite": "home_farm_farmer",
+          "hours": [4, 6],
+          "x": 9,
+          "y": 7,
+          "face": "right",
+          "line": "Morning. Well. My morning. Yours is in two hours."
+        },
+        {
+          "who": "settler_serra",
+          "hours": [19, 22.5],
+          "x": 7,
+          "y": 3,
+          "face": "down",
+          "lines": ["I run the fields' business from here. Mostly the fields run it back.", "Mother asks how many servants we keep. I've written: one lamb."]
+        },
+        {
+          "who": "settler_serra",
+          "hours": [22.5, 6],
+          "bed": [2, 2],
+          "line": "Serra is asleep under the gallery, with hay in her hair. She will call it a fashion."
+        },
+        {
+          "id": "home_farm_cat",
+          "sprite": "cat",
+          "hours": [21, 5],
+          "x": 11,
+          "y": 4,
+          "face": "down",
+          "line": "The cat has the warm stone, the lamb has the basket. It was settled long ago, and loudly."
+        }
+      ],
+      "size": [24, 13],
+      "sheet": "indoors_farm",
+      "tucked": [["ladder_hay", "gallery"]],
+      "reads": {
+        "desk_serra": "\"Dear Mother, I am writing to you from the gallery.\" There is hay in the envelope.",
+        "ladder_hay": "Forty bales of hay, and somebody has nailed a rail in front of them. There: a gallery.",
+        "lamb_basket": "It is only staying till it's stronger. It has been stronger since the spring before last.",
+        "table_farm": "Three live here, and four places are laid. The fourth bowl is turned down against the dust. It is for whoever knocks."
+      }
     },
     {
       "id": "town_barn",
