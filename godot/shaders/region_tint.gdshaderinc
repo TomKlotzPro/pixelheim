@@ -82,6 +82,8 @@ global uniform vec4 season;
 #ifndef year_life
 uniform bool year_life = false;
 #endif
+// A beach's salt keeps it bare of snow but where that lies deeper than this.
+const float SAND_BARE = 0.2;
 uniform sampler2D water_map : filter_linear, repeat_disable;
 // Bridges' planks (PIX-306): Shade drew his river showing between them,
 // which takes the water's own look under them.
@@ -578,9 +580,15 @@ void fragment() {
 	}
 	if (ground_life && !water && !turf) {
 		bool dry = distance(base.rgb, SAND_INKS[3]) < 0.03;
-		turf = dry || distance(base.rgb, INK_SAND[2]) < 0.005 || distance(base.rgb, INK_GRASS[1]) < 0.005;
+		bool blade = distance(base.rgb, INK_GRASS[1]) < 0.005;
+		turf = dry || blade || distance(base.rgb, INK_SAND[2]) < 0.005;
 		base.rgb = dry ? sand_at(floor(world_pos)) : base.rgb;
+		if (white && turf && (blade || drift > SAND_BARE)) {
+			base.rgb = land_ink(LAND_SNOW, blade || drift < SAND_BARE + 0.03 ? 3 : 4);
+		}
+		tint = white && turf ? vec4(0.0) : tint;
 	}
+	tint = white && sea == SEA_BEACH ? vec4(0.0) : tint;
 	// A marsh patch's own shore (PIX-571), not its cells' stair.
 	float fen = mire_patches && !white ? fen_depth(world_pos) : -1.0;
 	if (fen >= 0.0) {
@@ -645,7 +653,8 @@ void fragment() {
 				base.rgb = white ? land_ink(LAND_SNOW, 3) : base.rgb * SNOW_BY;
 			}
 		}
-		if (year == AUTUMN && !puddle) {
+		// (No leaf on the ash, whose trees are burnt, nor in the mines' country.)
+		if (year == AUTUMN && !puddle && kind != KIND_TONE) {
 			int fell = fallen_at(art);
 			base.rgb = fell > 7 ? land_ink(LAND_LEAVES, fell - 8) : (fell > 0 ? base.rgb * LEAF_BY : base.rgb);
 		}

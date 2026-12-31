@@ -92,6 +92,15 @@ func test_the_small_things_turn_with_the_year_and_back() -> void:
 	var kinds := GroundDetail.kinds()
 	assert_true(winter.values().all(func(tile: Vector2i) -> bool: return kinds[tile.y] not in ["clover", "tuft", "flowers_white", "flowers_red"]), "the snow over them")
 	assert_true(winter.values().any(func(tile: Vector2i) -> bool: return kinds[tile.y] == "straw"), "what stands dry out of it")
+	# A season's first day moves the look between two calls: all are looked at even so.
+	Seasons.held = "spring"
+	var calls := 0
+	while calls < 400 and (calls == 0 or not view.turning.is_empty()):
+		Seasons.held_share = 0.5 + calls * 0.001
+		GroundLayer.turn_year(view)
+		calls += 1
+	assert_lt(calls, 400, "the list runs out though the look moves")
+	Seasons.held_share = 1.0
 	Seasons.held = "summer"
 	_turn(view)
 	assert_eq(_strewn(view), summer, "and all back where it grew")
