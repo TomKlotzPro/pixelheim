@@ -18618,7 +18618,7 @@ msgstr "Le poste de l'est"
 
 #: assets/data/homes_greyhold.json
 msgid "The sergeant's house"
-msgstr "Chez la sergente"
+msgstr "Chez le sergent"
 
 #: assets/data/homes_greyhold.json
 msgid "The west watch"
@@ -18970,7 +18970,7 @@ msgstr "Pleine mer à six heures. Dessous, au crayon : « Onze minutes de re
 
 #: assets/data/homes_saltmere.json
 msgid "I had a sentence ready. ...It was for somebody else. ...You have it. \"Welcome.\""
-msgstr "J'avais une phrase toute prête. … Elle était pour quelqu'un d'autre. … Prenez-la. « Bienvenue. »"
+msgstr "J'avais une phrase toute prête. …Elle était pour quelqu'un d'autre. …Prenez-la. « Bienvenue. »"
 
 #: assets/data/homes_saltmere.json
 msgid "I'm harbourmaster till four. That's a gull. That's a gull. That's Ola."
@@ -19042,7 +19042,7 @@ msgstr "Deux tasses. L'une est usée jusqu'à la transparence. L'autre a été l
 
 #: assets/data/homes_saltmere.json
 msgid "You're not the relief. (A long pause.) ...Tea. That was the word. ...Tea?"
-msgstr "Vous n'êtes pas la relève. (Un long silence.) … Du thé. C'était ça, le mot. … Du thé ?"
+msgstr "Vous n'êtes pas la relève. (Un long silence.) …Du thé. C'était ça, le mot. …Du thé ?"
 
 #: assets/data/homes_saltmere.json
 msgid "You're thin. Sit. I hit them first and feed them after, but you're company."
