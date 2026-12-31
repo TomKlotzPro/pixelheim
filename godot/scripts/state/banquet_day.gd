@@ -52,7 +52,7 @@ static func hands(state: GameStateScript) -> Array:
 	return asked.filter(func(hand: Dictionary) -> bool: return Banquet.lives_here(hand["who"], state) and hand["who"] not in away).map(func(hand: Dictionary) -> Dictionary:
 		var known := Npcs.by_id(hand["who"], state.settlement.settlers)
 		return {
-			"id": "kitchen_" + String(hand["who"]), "who": hand["who"], "mapId": KITCHEN, "x": int(hand["x"]), "y": int(hand["y"]), "face": hand["face"],
+			"id": "kitchen_" + String(hand["who"]), "who": hand["who"], "mapId": KITCHEN, "x": int(hand["x"]), "y": int(hand["y"]), "face": hand["face"], "counter": hand.get("counter", []),
 			"wander": false, "name": known["name"], "sprite": known["sprite"], "lines": [hand["says"]],
 		})
 
