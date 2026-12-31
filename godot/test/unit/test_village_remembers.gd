@@ -9,6 +9,8 @@ const TownYards := preload("res://test/unit/test_yards.gd")
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
 const NOON := 360.0
 const NIGHT := 960.0
+## Eleven at night.
+const LATE := 1020.0
 
 var _steps := 0.0
 
@@ -286,6 +288,14 @@ func test_a_few_villagers_are_out_after_dark_on_open_ground() -> void:
 				if other != id and out[other]["mapId"] == npc["mapId"]:
 					assert_false(Npcs.near(cell, {Vector2i(int(out[other]["x"]), int(out[other]["y"])): true}), "%s and %s" % [id, other])
 		assert_eq(_out(state, NOON), {}, "age %d: nobody by day" % age)
+		assert_eq(_out(state, LATE), {}, "age %d: nor past eleven" % age)
+
+
+## Whoever is out of an evening has a bed to go home to (Homes).
+func test_whoever_is_out_has_a_bed_at_home() -> void:
+	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():
+		if npc.has("evening"):
+			assert_true(Homes.has_bed(npc["id"], "town"), npc["id"])
 
 
 func test_no_evening_takes_a_shop_or_anyone_off_a_night_of_the_storys() -> void:

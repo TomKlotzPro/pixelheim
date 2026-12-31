@@ -5,7 +5,7 @@
       "id": "town_farm",
       "mapId": "town",
       "door": [76, 9],
-      "name": "Serra's house",
+      "name": "The farmhouse",
       "shell": "farmhouse",
       "yard": {
         "land": "grass",

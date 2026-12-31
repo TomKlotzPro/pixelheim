@@ -157,7 +157,7 @@ func _stand(npc: Dictionary) -> Npc:
 	villager.add_to_group("npcs")
 	world.actors.add_child(villager)
 	# Here for the evening, and it isn't.
-	if npc.get("guest", false) and not DayNight.is_night(GameState.world.steps):
+	if npc.get("guest", false) and not Evenings.hour(GameState.world.steps):
 		_send_out(villager)
 	return villager
 
@@ -326,11 +326,12 @@ func keep_hours(arriving := false) -> void:
 		var id := String(villager.data["id"])
 		if villager.data.get("guest", false):
 			var seen := not arriving and rig.in_view(MapView.center(villager.home), tile)
-			if not night and not villager.away and not seen:
+			var out := Evenings.hour(GameState.world.steps)
+			if not out and not villager.away and not seen:
 				_send_out(villager)
-			elif night and villager.away and not seen:
+			elif out and villager.away and not seen:
 				villager.set_away(false)
-			elif night and villager.away and not let_in:
+			elif out and villager.away and not let_in:
 				# The hero is in the room as it falls dark: in by its door,
 				# one at a time.
 				let_in = true
