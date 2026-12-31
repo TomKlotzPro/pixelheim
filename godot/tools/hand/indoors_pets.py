@@ -306,7 +306,8 @@ def aviary(i):
     c.map(15, 9, ['.33.', '3..3', '3..2', '.32.', '.33.', '.22.'], {q: C(IRON, int(q)) for q in '23'})
     little(c, 11, 18, 'owl', 'sleep', i // 2, 0, 'brown')
     laid(c, farm.sparrow(0, 'idle', (0, 1, 0, 0)[i]), 23, 18, True)
-    return c
+    c.rect(2, 32, 5, 32, C(IRON, 3)); c.rect(5, 33, 5, 33, C(IRON, 1)); lantern(c, 2, 34, i)
+    return c, [5, 40]
 
 
 def tub_pond(i):
@@ -370,6 +371,30 @@ def post_climb(i):
     c.rect(2, 19, c.w - 4, 22, C(T, 3)); c.rect(2, 19, c.w - 4, 19, C(T, 5)); c.rect(2, 22, c.w - 4, 22, C(T, 1)); c.rect(4, 23, c.w - 6, 23, C(T, 0))
     little(c, cx - 1, 20, 'lion', 'sit', i, 0, 'sand')
     c.rect(c.w - 7, 23, c.w - 7, 30, C('hide', 4)); c.map(c.w - 9, 30, ['.43.', '4332', '3321', '.21.'], {q: C('madder', int(q)) for q in '1234'})   # a ball on a string
+    return c
+
+
+def bowls_row():
+    """In order of appetite. The last is a thimble, and it is licked cleaner than any."""
+    c, yy, xx, cx, y1 = piece(3, 1, 0)
+    for x, w, h, r, t, inside in ((1, 15, 7, 'madder', 2, ('soil', 2)), (18, 11, 6, 'woad', 2, ('plaster', 5)), (31, 8, 5, 'hide', 3, ('soil', 2)), (40, 5, 4, 'moss', 2, ('plaster', 5)), (46, 2, 3, 'gilt', 2, None)):
+        def one(n):
+            side = (yy > y1 - h) & (yy <= y1) & (np.abs(xx - x - (w - 1) / 2) <= w / 2 - np.maximum(0, yy - y1 + h - 3) * .55)
+            n.fill(side, r, t); n.fill(side & (xx < x + w * .3), r, t + 1); n.fill(side & (xx > x + w * .75), r, t - 1)
+            rim = ellipse(c.h, c.w, x + (w - 1) / 2, y1 - h + 1, w / 2, max(1.1, w / 6)); n.fill(rim, r, t + 1)
+            if inside:
+                n.fill(ellipse(c.h, c.w, x + (w - 1) / 2, y1 - h + 1, w / 2 - 1.4, max(.8, w / 6 - 1)), *inside)
+        lay(c, one)
+    c.map(4, y1 - 8, ['.33.', '3223'], {'3': C('soil', 3), '2': C('soil', 1)})
+    return stand(c, 3, 1)
+
+
+def dragonet_sorry(i):
+    """The one who sneezed."""
+    c, yy, xx, cx, y1 = piece(1, 1, 8, 3)
+    little(c, cx, y1, 'dragonet', 'sleep', i // 2, 0)
+    if i:                                                                     # and will again
+        c.map(3 - i // 2, 14 - i * 3, ['gg', 'gf'] if i < 3 else ['.f', 'f.'], {'g': C('ash', 4), 'f': C('ash', 3)})
     return c
 
 
@@ -541,7 +566,7 @@ def runner_post():
 
 
 def letter(c, x, y, t=4, seal='madder', w=6):
-    lay(c, lambda n: (n.rect(x, y, x + w, y + 3, C('ivory', t)), n.rect(x, y + 3, x + w, y + 3, C('ivory', t - 2)), n.dot(x + 1, y + 1, C('ivory', t - 1)), n.dot(x + w - 1, y + 1, C('ivory', t - 1)), n.map(x + w // 2, y + 1, ['ab'], {'a': C(seal, 3), 'b': C(seal, 1)})), line=('cocoa', 1))
+    lay(c, lambda n: (n.rect(x, y, x + w, y + 3, C('ivory', t)), n.rect(x, y + 3, x + w, y + 3, C('ivory', t - 2)), n.dot(x + 1, y + 1, C('ivory', t - 1)), n.dot(x + w - 1, y + 1, C('ivory', t - 1)), n.map(x + w // 2, y + 1, ['ab'], {'a': C(seal, 3), 'b': C(seal, 1)})), line=('ivory', 0))
 
 
 FLAMES = [['..-..', '.-+..', '.+*-.', '-+*+.', '.+*+.'], ['.....', '..-..', '.-+-.', '.+*+.', '-+*+.'], ['..-..', '..+-.', '.-*+.', '.+*+-', '.+*+.'], ['.....', '.-...', '.-+..', '-+*+.', '.+*+.']]
@@ -707,38 +732,39 @@ def stove_post(i):
 
 def bed_wren(breath):
     """Four crates and a door. She says it's the best bed in the valley; she has only ever compared it with stables."""
-    c, yy, xx, cx, y1 = piece(2, 2, 8)
-    slats(c, 3, 3, 31, 12, 91, 'hide', 2, (6, 9)); c.rect(2, 2, 32, 4, C('hide', 3)); c.rect(2, 2, 32, 2, C('hide', 5)); c.rect(4, 5, 30, 5, C('hide', 0))
-    c.map(14, 5, ['32..32', '3....2', '3....1', '32..21', '.3221.'], {q: C(IRON, int(q) + 1) for q in '123'})
+    c, yy, xx, cx, y1 = piece(2, 2, 13)
+    slats(c, 3, 3, 31, 17, 91, 'hide', 2, (6, 9)); c.rect(2, 2, 32, 4, C('hide', 3)); c.rect(2, 2, 32, 2, C('hide', 5)); c.rect(4, 5, 30, 5, C('hide', 0))
+    c.map(14, 6, ['.43..32.', '43....21', '43....21', '43....21', '.43..21.', '..3221..'], {q: C(IRON, int(q)) for q in '1234'})       # it has hung the right way up since the fire
     for x in (2, 31):
         leg(c, x, 1, y1, 2, 'hide', 2)
-    pillow(c, 8, 8, 25, 14)
-    m = (xx >= 4) & (xx <= 30) & (yy >= 15) & (yy <= y1 - 3)
+    pillow(c, 8, 13, 25, 19)
+    m = (xx >= 4) & (xx <= 30) & (yy >= 20) & (yy <= y1 - 3)
     c.fill(m, 'moss', 1)                                                      # a horse's blanket, and it still thinks so
-    c.fill(m & ((xx - 4) % 9 < 2), 'hide', 4); c.fill(m & ((yy - 17) % 8 < 2), 'hide', 4); c.fill(m & ((xx - 4) % 9 < 2) & ((yy - 17) % 8 < 2), 'ivory', 4); c.fill(m & (((xx - 4) % 9 == 4) | ((yy - 17) % 8 == 5)), 'moss', 2)
-    c.rect(4, 15, 30, 16, C('plaster', 4)); c.shade(m & (xx > 28), -1); c.shade(m & (np.abs(xx - 20 + (yy - 20) * .4) < 1) & (yy > 18), -1)
+    c.fill(m & ((xx - 4) % 9 < 2), 'hide', 4); c.fill(m & ((yy - 22) % 8 < 2), 'hide', 4); c.fill(m & ((xx - 4) % 9 < 2) & ((yy - 22) % 8 < 2), 'ivory', 4); c.fill(m & (((xx - 4) % 9 == 4) | ((yy - 22) % 8 == 5)), 'moss', 2)
+    c.rect(4, 20, 30, 21, C('plaster', 4)); c.shade(m & (xx > 28), -1); c.shade(m & (np.abs(xx - 20 + (yy - 25) * .4) < 1) & (yy > 23), -1)
     footboard(c, y1, 32)
     c.map(26, y1 - 12, ['bb', 'bb', 'aa'], {'a': C('hide', 1), 'b': C('moss', 0)})                                            # where Turnip had a taste
     return stand(c, 2, 2)
 
 
-SADDLE = ['................44..', '..44...........4433.', '.4433.........44332.', '.44333.......443332.', '..443333...4433332..', '..4433333333333332..', '...33333333333322...', '...2233333333221....',
-          '...1224444433211....', '....24433333321.....', '....24433333321.....', '....24333333221.....', '....23333333221.....', '....23333332221.....', '.....2333332211.....', '.....223332211......', '......2222111.......']
+SADDLE = ['...................33...', '..................3443..', '.................34443..', '...33...........344432..', '..3443.........344332...', '..34443......3444332....', '..2344443333444433322...', '...234444444444333221...',
+          '...12333333333333221....', '....1122222222222211....', '...2333333332111........', '..23444333332211........', '..23443333332221........', '..23433333332221........', '..23333333332221........', '...2333333322221........',
+          '...2333333222211........', '....22233222211.........', '.....111222111..........']
 
 
 def rail_saddle(i):
     """Her saddle, soaped every night. A nosebag that has been eaten along with what was in it."""
-    c, yy, xx, cx, y1 = piece(2, 1, 18)
+    c, yy, xx, cx, y1 = piece(2, 1, 19)
     for a, b in ((3, 7), (30, 26)):
-        rod(c, [(a, y1), (b, 15)], .9, T, 3)
-    c.rect(2, 14, 31, 16, C(T, 3)); c.rect(2, 14, 31, 14, C(T, 5)); c.rect(2, 16, 31, 16, C(T, 1))
-    pad = (xx >= 6) & (xx <= 25) & (yy >= 9) & (yy <= 25) & ~((yy > 23) & ((xx < 8) | (xx > 23)))
-    lay(c, lambda n: (n.fill(pad, 'moss', 2), n.fill(pad & ((yy > 22) | (xx < 8) | (xx > 23)), 'hide', 4), n.fill(pad & (yy > 22) & (xx > 18), 'hide', 3)))
-    lay(c, lambda n: n.map(6, 3, SADDLE, {q: C('rust', int(q)) for q in '1234'}), line=('cocoa', 0))
-    c.rect(14, 19, 14, 25, C('hide', 1)); lay(c, lambda n: n.map(12, 25, ['.dd..', 'd..c.', 'd..c.', 'ddddc'], K))
-    lay(c, lambda n: (n.rect(1, 18, 6, 26, C('hide', 4)), n.rect(5, 18, 6, 26, C('hide', 3)), n.map(1, 18, ['x..x..', 'xx.x..'], {'x': -1}), n.rect(1, 23, 6, 23, C('woad', 2))))
-    lantern(c, 26, 17, i)
-    return c, [29, 23]
+        rod(c, [(a, y1), (b, 16)], .9, T, 3)
+    c.rect(2, 15, 31, 17, C(T, 3)); c.rect(2, 15, 31, 15, C(T, 5)); c.rect(2, 17, 31, 17, C(T, 1))
+    pad = (xx >= 4) & (xx <= 25) & (yy >= 9) & (yy <= 26) & ~((yy > 24) & ((xx < 6) | (xx > 23)))
+    lay(c, lambda n: (n.fill(pad, 'moss', 2), n.fill(pad & (xx > 19), 'moss', 1), n.fill(pad & ((yy > 23) | (xx < 6) | (xx > 23)), 'ivory', 3), n.fill(pad & (yy > 23) & (xx > 17), 'ivory', 2)))
+    lay(c, lambda n: n.map(5, 2, SADDLE, {q: C('hide', int(q)) for q in '1234'}), line=('cocoa', 0))
+    c.rect(13, 13, 14, 22, C('cocoa', 2)); c.rect(13, 13, 13, 22, C('cocoa', 4)); lay(c, lambda n: n.map(11, 22, ['.dd..', 'd..c.', 'd..c.', 'ddddc'], K))
+    lay(c, lambda n: (n.rect(27, 6, 32, 13, C('ivory', 3)), n.rect(31, 6, 32, 13, C('ivory', 2)), n.map(27, 6, ['x..x..', 'xx.x..'], {'x': -1}), n.rect(27, 11, 32, 11, C('madder', 2))))
+    lantern(c, 26, 18, i)
+    return c, [29, 24]
 
 
 def mailbag(c, x0, y0, ramp, t, n, tied=False):
@@ -812,18 +838,21 @@ def window_post(i):
     return c
 
 
-def table_cards():
+def table_cards(i):
     """A hand nobody has finished, on a wheel nobody has mended. They play for buttons."""
-    c, yy, xx, cx, y1 = piece(2, 1, 7)
-    c.rect(cx - 3, 12, cx + 2, y1 - 2, C(T, 2)); c.rect(cx - 3, 12, cx - 2, y1 - 2, C(T, 4)); c.rect(cx - 7, y1 - 2, cx + 6, y1, C(T, 2)); c.rect(cx - 7, y1 - 2, cx + 6, y1 - 2, C(T, 4))
-    under = ellipse(c.h, c.w, cx, 10, 15.6, 7); lid = ellipse(c.h, c.w, cx, 8, 15.6, 7)
-    c.fill(under, T, 1); c.fill(lid, T, 3); c.fill(lid & ~move(lid, 0, 1), T, 5); c.fill(lid & (np.hypot((xx - cx) / 11, (yy - 8) / 4.6) < 1), T, 4); c.fill(lid & (np.abs(yy - 8 - (xx - cx) * .1) < .5), T, 2)
-    for x, y, t in ((5, 6, 'madder'), (8, 5, 'madder'), (11, 5, 'madder'), (23, 9, 'woad'), (26, 8, 'woad')):    # one's laid down, the other's holding
+    c, yy, xx, cx, y1 = piece(2, 1, 14)
+    d = 7
+    c.rect(cx - 3, d + 12, cx + 2, y1 - 2, C(T, 2)); c.rect(cx - 3, d + 12, cx - 2, y1 - 2, C(T, 4)); c.rect(cx - 7, y1 - 2, cx + 6, y1, C(T, 2)); c.rect(cx - 7, y1 - 2, cx + 6, y1 - 2, C(T, 4))
+    under = ellipse(c.h, c.w, cx, d + 10, 15.6, 7); lid = ellipse(c.h, c.w, cx, d + 8, 15.6, 7)
+    c.fill(under, T, 1); c.fill(lid, T, 3); c.fill(lid & ~move(lid, 0, 1), T, 5); c.fill(lid & (np.hypot((xx - cx) / 11, (yy - d - 8) / 4.6) < 1), T, 4); c.fill(lid & (np.abs(yy - d - 8 - (xx - cx) * .1) < .5), T, 2)
+    for x, y, t in ((5, 7, 'madder'), (8, 8, 'madder'), (11, 9, 'madder'), (23, 9, 'woad'), (26, 8, 'woad')):    # one's laid down, the other's holding
+        y += d
         c.rect(x, y, x + 2, y + 3, C('ivory', 4)); c.rect(x + 1, y + 1, x + 1, y + 2, C(t, 2)); c.rect(x, y + 4, x + 2, y + 4, C(T, 1))
-    for x, y, r in ((15, 8, 'gilt'), (17, 9, 'woad'), (16, 11, 'madder'), (19, 8, 'ivory'), (18, 11, 'gilt')):
-        c.dot(x, y, C(r, 3)); c.dot(x + 1, y, C(r, 1))
-    lay(c, lambda n: n.map(20, 2, TANKARD if isinstance(TANKARD, list) else TANKARD[0], K))
-    return stand(c, 2, 1)
+    for x, y, r in ((17, 11, 'woad'), (15, 12, 'madder'), (20, 11, 'ivory'), (18, 13, 'gilt')):
+        c.dot(x, y + d, C(r, 3)); c.dot(x + 1, y + d, C(r, 1))
+    lay(c, lambda n: n.map(21, d - 1, TANKARD if isinstance(TANKARD, list) else TANKARD[0], K))
+    f = candle(c, 15, d + 7, 5, i); lay(c, lambda n: n.map(13, d + 7, ['877776', '.6766.'], K), line=('hide', 0))
+    return c, f
 
 
 # ==== both
@@ -841,21 +870,21 @@ def everything():
     rooms.SHELLS.update(SHELLS)
     out = {name: rooms.shell(name) for name in SHELLS}
     burning = [stove_hortense(i) for i in range(6)]
-    out.update({f.__name__: f() for f in (wall_leads, shelf_fox, window_hortense, bucket_ready, rug_rag, bale_seat, runner_post, map_roads, drawer_undared, parcels_heap, table_cards)})
+    out.update({f.__name__: f() for f in (wall_leads, shelf_fox, window_hortense, bucket_ready, bowls_row, rug_rag, bale_seat, runner_post, map_roads, drawer_undared, parcels_heap)})
     out.update(baskets())
     sorting, saddle, sacks, cots = [table_sorting(i) for i in range(4)], [rail_saddle(i) for i in range(4)], [sacks_roads(i) for i in range(4)], [bed_wren(i) for i in (0, 1)]
-    lost = [drawer_nowhere(i) for i in range(4)]
-    warm, tucked = bedclothes(lambda: cots[0], 5, 17 + 12, 17, 35, ('plaster', 3))
+    lost, cards = [drawer_nowhere(i) for i in range(4)], [table_cards(i) for i in range(4)]
+    warm, tucked = bedclothes(lambda: cots[0], 5, 29, 22, 40, ('plaster', 3))
     beds = [bed_hortense(i) for i in (0, 1)]
     covers, facts = bedclothes(lambda: beds[0], 5, 17, 20, 38, ('plaster', 3))
     out.update({
         'stove_hortense': stand([c for c, _ in burning], 4, 1, flame=[30, 54], candles=[burning[0][1]], smoke=[31, 3], burns='hearth'),
         'bed_hortense': ([c for c, _ in beds], dict(beds[0][1], fps=1.2)), 'covers_hortense': (covers, dict(facts, chin=[12, 20])),
         'wall_sorting': stand([wall_sorting(i) for i in range(4)], 7, 1, fps=1.3), 'table_sorting': stand([c for c, _ in sorting], 5, 1, flame=sorting[0][1], reach=110), 'clock_slow': stand([clock_slow(i) for i in range(4)], 1, 1, fps=2),
-        'drawer_nowhere': stand([c for c, _ in lost], 2, 1, flame=lost[0][1]), 'rail_saddle': stand([c for c, _ in saddle], 2, 1, flame=saddle[0][1]), 'sacks_roads': stand([c for c, _ in sacks], 4, 1, flame=sacks[0][1]),
+        'table_cards': stand([c for c, _ in cards], 2, 1, flame=cards[0][1]), 'drawer_nowhere': stand([c for c, _ in lost], 2, 1, flame=lost[0][1]), 'rail_saddle': stand([c for c, _ in saddle], 2, 1, flame=saddle[0][1]), 'sacks_roads': stand([c for c, _ in sacks], 4, 1, flame=sacks[0][1]),
         'bench_rider': stand([bench_rider(i) for i in (0, 1)], 2, 1, fps=.9), 'stove_post': stand([stove_post(i) for i in range(4)], 2, 1, flame=[16, 40], steam=[6, 17], burns='hearth'), 'window_post': ([window_post(i) for i in range(4)], {'foot': [18, 33], 'hung': True, 'cells': [2, 0], 'panes': [5, 8, 14, 11], 'fps': 1.2}),
         'bed_wren': cots[0], 'covers_wren': (warm, tucked),
-        'fox_waiting': stand([fox_waiting(i) for i in range(4)], 1, 1, fps=1.5), 'aviary': stand([aviary(i) for i in range(4)], 2, 1, fps=1.5), 'tub_pond': stand([tub_pond(i) for i in range(4)], 3, 1, fps=2),
+        'fox_waiting': stand([fox_waiting(i) for i in range(4)], 1, 1, fps=1.5), 'aviary': stand([aviary(i)[0] for i in range(4)], 2, 1, fps=1.5, flame=[5, 40]), 'dragonet_sorry': stand([dragonet_sorry(i) for i in range(4)], 1, 1, fps=1.2), 'tub_pond': stand([tub_pond(i) for i in range(4)], 3, 1, fps=2),
         'rack_washing': stand([rack_washing(i) for i in range(4)], 3, 1, fps=3), 'post_climb': stand([post_climb(i) for i in range(4)], 1, 1, fps=1.5)})
     return out
 

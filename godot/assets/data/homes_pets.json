@@ -39,7 +39,9 @@
         ["post_climb", 14, 7, 0],
         ["aviary", 18, 8, 4],
         ["rack_washing", 2, 6, 2],
-        ["tub_pond", 3, 8, 0]
+        ["tub_pond", 3, 8, 0],
+        ["dragonet_sorry", 19, 2, -3],
+        ["bowls_row", 10, 9, 4]
       ],
       "folk": [
         {
@@ -77,10 +79,10 @@
       "size": [22, 12],
       "sheet": "indoors_pets",
       "reads": {
-        "shelf_fox": "Things the fox has had to give back. Four gloves, all left. A spoon. A letter to you, licked, not opened.",
-        "wall_leads": "Six leads, each with a name over it. The seventh is a ship's cable. Its label only says: when he's bigger.",
-        "bucket_ready": "A bucket, always full. The wall behind it is scorched, at the height of a sneeze.",
-        "basket_great": "The big basket is for the bear. The bear is in the small one. Nobody has had the heart, or the strength."
+        "shelf_fox": "What the fox has had to give back: four left gloves, a spoon, somebody's cellar key, and a letter to you, licked.",
+        "wall_leads": "Six leads, each under its name. The seventh is a ship's cable, and its label only says \"later\".",
+        "bucket_ready": "A bucket, kept full. The wall beside it is scorched, at the height of a very small sneeze.",
+        "basket_great": "The big basket is the bear's. The bear is in the smallest one, and nobody has the heart to say so."
       }
     },
     {
@@ -175,7 +177,7 @@
           "x": 15,
           "y": 4,
           "face": "left",
-          "line": "The post's cat. It has given its word about the pigeons. They have asked for it in writing."
+          "line": "The post's cat. It has given its word about the doves. They have asked for it in writing."
         }
       ],
       "size": [24, 13],
@@ -183,10 +185,10 @@
       "floor": "stone",
       "sheet": "indoors_pets",
       "reads": {
-        "wall_sorting": "A hole for every door from the sea to the pass. A pigeon has had Greyhold's since spring. She gets more post than they do.",
-        "drawer_nowhere": "Letters with no address. Somebody has pencilled guesses on them. \"The mill?\" \"His mother?\" \"Is this even ours?\"",
-        "drawer_undared": "Letters nobody has dared deliver. The top one is for the dragon. It's a bill, for one roof.",
-        "clock_slow": "The clock is ten minutes slow. Every rider knows it. They've agreed that nobody tells Wren."
+        "wall_sorting": "A hole for every door from the sea to the pass. A dove has had Greyhold's since spring. It gets more post than they did.",
+        "drawer_nowhere": "Letters with no address, and guesses in pencil: \"The mill?\" \"His mother?\" \"Is it for us?\"",
+        "drawer_undared": "Letters nobody has dared deliver. The top one is for the dragon: a bill, for one roof.",
+        "clock_slow": "The clock is ten minutes slow. Every rider knows it, and they've all agreed not to tell Wren."
       }
     }
   ]

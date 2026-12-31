@@ -1,0 +1,8 @@
+# The insides of Hortense's shop and of the post house (assets/data/homes_pets.json, Homes): in by the door, or by E where one
+# asks for it; who is up and who is abed. In the evening Hortense still sells, from her own rug: the same page as at her counter.
+homes-pets-shop | --map town --at 22,34 --town-tier 4 --built pet_shop --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_pets cell=\(8,.[78]\) household=home_pets_child,home_pets_dog | homes rooms pets
+homes-pets-sells | --map town_pets --at 8,5 --town-tier 4 --built pet_shop --day 3 --hour 20:30 --purse 400 --walk u --keys e,wait,e,wait,e,wait --wait 0.4 overflow | map=town_pets open=pets_screen overflow=0 | homes rooms trade pets
+homes-pets-abed | --map town_pets --at 8,7 --town-tier 4 --built pet_shop --day 3 --hour 23:30 | household=home_pets_dog,hortense:abed | homes rooms pets
+homes-pets-post | --map town --at 45,21 --town-tier 4 --post open --built waystation_saltmere,post_house --settlers wren --day 3 --hour 20:00 --walk u --keys e,wait,wait,wait,wait | map=town_post cell=\(11,.[89]\) household=home_post_cat,home_post_rider,home_post_rider_2,settler_wren | homes rooms post
+homes-pets-wren-abed | --map town_post --at 11,8 --town-tier 4 --built waystation_saltmere,post_house --settlers wren --day 3 --hour 23:45 | household=home_post_cat,settler_wren:abed | homes rooms post
+homes-pets-post-out | --map town_post --at 11,9 --town-tier 4 --built waystation_saltmere,post_house --day 3 --hour 11:00 --walk d,d --keys wait,wait,wait,wait | map=town cell=\(4[456],.2[0-2]\) | homes rooms post
