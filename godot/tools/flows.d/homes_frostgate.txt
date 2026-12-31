@@ -1,0 +1,4 @@
+# Inside the Frostgate's houses (assets/data/homes_frostgate.json): their flows, as in tools/flows.txt.
+# He sleeps by day, she by night: one bed, and it is never cold.
+homes-frostgate-skis | --map frostgate --at 10,40 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_skis household=home_skis_brother:abed,home_skis_cat | homes rooms
+homes-frostgate-skis-night | --map home_skis --at 8,7 --day 3 --hour 23:30 --town-tier 4 --house-tier 4 | household=frost_linnea:abed,home_skis_cat | homes rooms

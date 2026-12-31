@@ -1,0 +1,20 @@
+{
+  "bed_box": {"at": [320, 0, 38, 62], "frames": 1, "foot": [19, 61], "cells": [2, 2]},
+  "boots_row": {"at": [858, 208, 38, 22], "frames": 1, "foot": [19, 21], "cells": [2, 1]},
+  "chair_left_painted": {"at": [814, 208, 22, 28], "frames": 1, "foot": [11, 27], "cells": [1, 1]},
+  "chair_right_painted": {"at": [836, 208, 22, 28], "frames": 1, "foot": [11, 27], "cells": [1, 1]},
+  "covers_box": {"at": [358, 0, 38, 62], "frames": 3, "foot": [19, 61], "cells": [2, 2], "chin": [19, 37], "inside": [10, 27, 50]},
+  "dresser_painted": {"at": [0, 208, 38, 52], "frames": 1, "foot": [19, 51], "cells": [2, 1]},
+  "mittens_line": {"at": [278, 208, 86, 36], "frames": 1, "foot": [43, 35], "cells": [5, 0], "hung": true},
+  "poles_snow": {"at": [256, 208, 22, 42], "frames": 1, "foot": [11, 41], "cells": [1, 1]},
+  "rug_fleece": {"at": [402, 208, 50, 34], "frames": 1, "foot": [25, 33], "cells": [3, 2], "flat": true},
+  "rug_rag": {"at": [38, 208, 66, 50], "frames": 1, "foot": [33, 49], "cells": [4, 3], "flat": true},
+  "skis": {"at": [0, 0, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "skis"},
+  "skis_trestles": {"at": [534, 208, 70, 32], "frames": 4, "foot": [35, 31], "cells": [4, 1], "flame": [56, 2]},
+  "slate_notes": {"at": [364, 208, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
+  "stove_tiled": {"at": [472, 0, 86, 62], "frames": 6, "foot": [43, 61], "cells": [5, 1], "flame": [25, 42], "burns": "hearth", "steam": [31, 14]},
+  "table_two": {"at": [104, 208, 38, 44], "frames": 4, "foot": [19, 43], "cells": [2, 2], "flame": [16, 7], "steam": [12, 12]},
+  "wheel_wool": {"at": [452, 208, 38, 34], "frames": 1, "foot": [19, 33], "cells": [2, 1]},
+  "window_frost": {"at": [490, 208, 22, 34], "frames": 1, "foot": [11, 33], "hung": true, "panes": [4, 7, 14, 13]},
+  "window_vigil": {"at": [512, 208, 22, 34], "frames": 1, "foot": [11, 33], "hung": true, "panes": [4, 7, 14, 13]}
+}

@@ -3,34 +3,92 @@
   "homes": [
     {
       "id": "home_skis",
-      "bare": true,
       "mapId": "frostgate",
       "door": [10, 38],
       "name": "Linnea's house",
-      "shell": "alchemist",
-      "yard": {"land": "snow", "things": []},
+      "shell": "skis",
+      "yard": {
+        "land": "snow",
+        "dusk": 0.6,
+        "things": [
+          ["woodpile_snow", -0.6, 4.2],
+          ["snow_small_1", -2.4, 6.8],
+          ["chopping_block_snow", -1.0, 8.0],
+          ["snow_3", -3.0, 11.2],
+          ["barrel_snow", 20.2, 3.6],
+          ["crate_snow", 21.4, 4.1],
+          ["snow_small_2", 21.8, 7.0],
+          ["snow_4", 22.4, 11.0],
+          ["bush_snow", 14.6, 13.2],
+          ["bush_snow_2", 4.6, 13.0],
+          ["rock_snow_1", 11.6, 13.0]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
+        ["mittens_line", 5, 0, -4],
+        ["window_vigil", 10, 0, 11],
+        ["slate_notes", 14, 0],
+        ["wall_lamp", 9, 0, 11],
+        ["rug_fleece", 3, 3, 2, -2],
+        ["rug_rag", 11, 5],
         ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["stove_tiled", 2, 2],
+        ["boots_row", 7, 2],
+        ["dresser_painted", 12, 2],
+        ["bed_box", 16, 2],
+        ["wheel_wool", 6, 5],
+        ["chair_right_painted", 11, 5, 5, 2],
+        ["table_two", 12, 5],
+        ["chair_left_painted", 14, 5, -5, 2],
+        ["skis_trestles", 2, 8],
+        ["poles_snow", 10, 9],
+        ["plant_2", 17, 9],
+        ["log_basket", 16, 9]
       ],
-      "folk": [{"who": "frost_linnea", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "frost_linnea",
+          "hours": [19, 22.5],
+          "x": 8,
+          "y": 5,
+          "face": "left",
+          "pose": "task",
+          "lines": ["My brother has the bed by day, I have it by night. We're very close. We haven't met since the first snow."]
+        },
+        {"who": "frost_linnea", "hours": [22.5, 6], "bed": [16, 2], "line": "Linnea is asleep. The bed was warm when she got in. It always is."},
+        {
+          "id": "home_skis_brother",
+          "sprite": "crowd_reader",
+          "hours": [6, 18],
+          "bed": [16, 2],
+          "line": "Linnea's brother. He takes the post over the pass by night, and snores it all the way back by day."
+        },
+        {
+          "id": "home_skis_brother_up",
+          "sprite": "crowd_reader",
+          "hours": [18, 19],
+          "x": 9,
+          "y": 7,
+          "face": "down",
+          "line": "Supper. Or breakfast. It comes out of the same pot, so nobody has ever had to decide."
+        },
+        {
+          "id": "home_skis_cat",
+          "sprite": "cat",
+          "x": 4,
+          "y": 4,
+          "face": "down",
+          "line": "The cat has them both, and the stove. It is the only one who has understood this house."
+        }
+      ],
+      "size": [20, 12],
+      "sheet": "indoors_frostgate",
+      "reads": {
+        "mittens_line": "Mittens of every size, in order. The last pair would fit a door, and somebody has darned the thumb.",
+        "slate_notes": "The slate between them. 'Your turn for the wood.' 'No, yours.' 'Look behind you.' 'Oh. Thank you.'",
+        "table_two": "Two bowls off one pot. One is her breakfast and the other his supper. They call it eating together.",
+        "skis_trestles": "His skis, waxed for tonight. Under the left one she has written 'slowly'. Under the right, 'I said slowly'."
+      }
     },
     {
       "id": "home_robin",
