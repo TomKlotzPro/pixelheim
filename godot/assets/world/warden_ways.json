@@ -1,0 +1,9 @@
+{
+  "crack_gallery": {"at": [0, 0, 34, 52], "frames": 1, "foot": [17, 26]},
+  "crack_out": {"at": [102, 0, 64, 34], "frames": 1, "foot": [32, 17]},
+  "crack_rest": {"at": [166, 0, 52, 34], "frames": 1, "foot": [26, 17]},
+  "crumbs_1": {"at": [218, 0, 38, 22], "frames": 1, "foot": [19, 12]},
+  "crumbs_2": {"at": [256, 0, 38, 22], "frames": 1, "foot": [19, 12]},
+  "prop_left": {"at": [34, 0, 34, 46], "frames": 1, "foot": [27, 42]},
+  "prop_right": {"at": [68, 0, 34, 46], "frames": 1, "foot": [7, 42]}
+}

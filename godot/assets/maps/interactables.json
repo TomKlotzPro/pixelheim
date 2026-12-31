@@ -470,6 +470,18 @@
       "said": "Behind the Tidecaller's rock, a smuggler's strongbox, and in it a duellist's ring nobody came back for."
     },
     {
+      "id": "seam_five",
+      "mapId": "shafts_blackseam",
+      "x": 10,
+      "y": 8,
+      "look": "chest",
+      "loot": {
+        "kind": "gold",
+        "amount": 75
+      },
+      "said": "Five names scratched inside the lid, and what the five had put by."
+    },
+    {
       "id": "seam_hoard",
       "mapId": "shafts_blackseam",
       "x": 37,

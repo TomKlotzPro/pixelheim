@@ -10,6 +10,12 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"warden_hall": WardenHallLayer.new()}
 
 
+func every_second(world: World) -> void:
+	var hall := WardenHall.of(world.view)
+	if hall != null:
+		hall.keep_hour()
+
+
 static func warden(world: World) -> WardenBrain:
 	for mob: Enemy in world.get_tree().get_nodes_in_group("mobs"):
 		if mob.brain is WardenBrain and not mob.dying:

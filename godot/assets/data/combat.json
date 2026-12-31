@@ -6175,6 +6175,7 @@
       "drop": "black_ingot",
       "scale": 2,
       "tint": [0.72, 0.72, 0.82],
+      "bites": false,
       "runs": {
         "about": "No blow counts on it. It paws the ground `tell` seconds, its whole way marked, and runs at `speed` (cells of 16 px a second; one a wall down) till rock stops it: whoever it meets loses `crush` of their health, once a run. Whole rock stuns it `stun` seconds, a cracked wall it goes through, and lies there `lies`; `breath` before it paws again. Each time the `roof` lets go of `stones` (one number a wall down), each a circle told first that costs `crush`.",
         "tell": 0.9,
