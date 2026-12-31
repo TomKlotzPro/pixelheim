@@ -3,3 +3,7 @@
 homes-blackiron-lamps-in | --map blackiron --at 7,17 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_lampman household=home_lampman_man | homes rooms
 homes-blackiron-lamps-said | --map home_lampman --at 8,6 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | plate=Forty.years.I've.counted.* | homes rooms
 homes-blackiron-lamps-night | --map home_lampman --at 8,7 --day 3 --hour 23:30 | household=home_lampman_abed:abed | homes rooms
+# The shift's: the night's three asleep by day and the draughts being minded; of an evening the game, Snikt if he was hired, and a lamp under a blanket.
+homes-blackiron-shift-in | --map blackiron --at 19,17 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_shift household=home_shift_big:abed,home_shift_lass:abed,home_shift_old,home_shift_tall:abed | homes rooms
+homes-blackiron-shift-evening | --map home_shift --at 11,8 --day 3 --hour 20:30 --chose brann_goblin:hire | household=home_shift_fore,home_shift_lad:abed,home_shift_old,mines_snikt | homes rooms
+homes-blackiron-shift-read | --map home_shift --at 13,7 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | plate=Coal.against.chalk.* | homes rooms
