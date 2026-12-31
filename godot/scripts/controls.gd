@@ -138,10 +138,15 @@ static func rebind(bindings: Dictionary, action: String, key: int) -> Dictionary
 const PACK_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "inventory", "heal", "quick_2", "quick_3"]
 const SKILLS_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "skills"]
 const SAVES_ACTIONS := ["move_up", "move_down", "interact"]
+## The captain's register opens in the field (GarrisonPosts), where every
+## bindable key is in use.
+const FIELD_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "attack", "dodge", "heal", "quick_2", "quick_3", "interact", "inventory", "map",
+	"journal", "stats", "skills", "codex"]
 const OWN := {
 	"sort": [KEY_R, PACK_ACTIONS], "forget": [KEY_F, SKILLS_ACTIONS],
 	"duplicate": [KEY_D, SAVES_ACTIONS], "restore": [KEY_R, SAVES_ACTIONS],
 	"copy": [KEY_C, SAVES_ACTIONS], "paste": [KEY_V, SAVES_ACTIONS],
+	"register": [KEY_R, FIELD_ACTIONS],
 }
 
 
@@ -176,6 +181,7 @@ static func own_moves(before: Dictionary, after: Dictionary) -> PackedStringArra
 		"sort": Text.t("The pack's sort moves to %s."), "forget": Text.t("The Skills' forget moves to %s."),
 		"duplicate": Text.t("The Saves' duplicate moves to %s."), "restore": Text.t("The Saves' bring back moves to %s."),
 		"copy": Text.t("The Saves' copy moves to %s."), "paste": Text.t("The Saves' paste moves to %s."),
+		"register": Text.t("The captain's register moves to %s."),
 	}
 	var out: PackedStringArray = []
 	for name: String in OWN:

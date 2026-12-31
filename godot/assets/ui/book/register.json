@@ -1,0 +1,97 @@
+{
+ "scale": 3,
+ "page": [427, 240],
+ "places": {
+  "register/ruled.png": [0, 0],
+  "register/slip.png": [224, 11]
+ },
+ "stamps": {
+  "register/keep.png": [28, 28],
+  "register/lamp.png": [3, 7],
+  "register/lamp_lit.png": [7, 7],
+  "register/pencil.png": [1, 20],
+  "register/seal.png": [11, 10],
+  "register/scrawl.png": [0, 10],
+  "register/pen.png": [5, 15],
+  "register/stroke.png": [0, 1],
+  "register/dunn.png": [7, 6],
+  "register/cobb.png": [9, 7],
+  "register/hask.png": [8, 3],
+  "register/ness.png": [12, 7],
+  "register/orrin.png": [12, 5],
+  "register/fitch.png": [14, 5],
+  "register/tully.png": [13, 5]
+ },
+ "strips": {
+  "register/stroke.png": [116, 6, 3]
+ },
+ "slices": {},
+ "marks": {
+  "title": [30, 13, 164, 14],
+  "said": [222, 15, 184, 10],
+  "asks": [228, 13, 172, 14],
+  "keep": [36, 29],
+  "rows": [
+   {
+    "touch": [18, 35, 186, 41],
+    "lamp": [26, 50],
+    "name": [40, 39, 78, 11],
+    "relieved": [118, 40, 44, 9],
+    "remark": [40, 52, 122, 22],
+    "thing": [185, 55]
+   },
+   {
+    "touch": [18, 78, 186, 41],
+    "lamp": [26, 93],
+    "name": [40, 82, 78, 11],
+    "relieved": [118, 83, 44, 9],
+    "remark": [40, 95, 122, 22],
+    "thing": [185, 98]
+   },
+   {
+    "touch": [18, 121, 186, 41],
+    "lamp": [26, 136],
+    "name": [40, 125, 78, 11],
+    "relieved": [118, 126, 44, 9],
+    "remark": [40, 138, 122, 22],
+    "thing": [185, 141]
+   },
+   {
+    "touch": [18, 164, 186, 41],
+    "lamp": [26, 179],
+    "name": [40, 168, 78, 11],
+    "relieved": [118, 169, 44, 9],
+    "remark": [40, 181, 122, 22],
+    "thing": [185, 184]
+   },
+   {
+    "touch": [220, 35, 186, 41],
+    "lamp": [228, 50],
+    "name": [242, 39, 78, 11],
+    "relieved": [320, 40, 44, 9],
+    "remark": [242, 52, 122, 22],
+    "thing": [387, 55]
+   },
+   {
+    "touch": [220, 78, 186, 41],
+    "lamp": [228, 93],
+    "name": [242, 82, 78, 11],
+    "relieved": [320, 83, 44, 9],
+    "remark": [242, 95, 122, 22],
+    "thing": [387, 98]
+   },
+   {
+    "touch": [220, 121, 186, 41],
+    "lamp": [228, 136],
+    "name": [242, 125, 78, 11],
+    "relieved": [320, 126, 44, 9],
+    "remark": [242, 138, 122, 22],
+    "thing": [387, 141]
+   }
+  ],
+  "closing": [242, 168, 160, 9],
+  "scrawl": [252, 192],
+  "seal": [382, 183],
+  "pen": [344, 197]
+ }
+}

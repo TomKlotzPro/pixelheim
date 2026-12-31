@@ -633,6 +633,8 @@ func _verb(row: Dictionary) -> String:
 			return Text.t("craft it") if String(entry["job"]["id"]) in _jobs_here() and Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs) else ""
 		"gear":
 			return Text.t("take it off") if GameState.pack.is_equipped(row["piece"]["uid"]) else Text.t("put it on")
+	if row.get("item_id", "") == Garrison.doc()["item"]:
+		return Text.t("read it")
 	return Text.t("use") if _drinks(row) else ""
 
 
@@ -726,6 +728,10 @@ func _primary() -> void:
 			status.text = "That can't be worn."
 	else:
 		var item_id: String = row["item_id"]
+		if item_id == Garrison.doc()["item"]:
+			(world if world != null else get_parent()).add_child(RegisterScreen.new())
+			close()
+			return
 		# In a fight a drink that mends takes its moment out there, on the
 		# heal key's cooldown (PIX-694): opening the pack is no quicker.
 		if world != null and world.foes.in_fight() and Upkeep.is_mending(Catalog.item(item_id)) and GameState.hero.hp < int(GameState.hero.stats["maxHp"]):

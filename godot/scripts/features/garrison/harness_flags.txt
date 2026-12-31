@@ -1,0 +1,3 @@
+# The garrison's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--call | <right, wrong or a soldier's id> | the garrison's soldier in reach called by that name, as the register's page does it | call | 134
