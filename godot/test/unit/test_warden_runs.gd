@@ -34,10 +34,10 @@ func _wall(id: String) -> Dictionary:
 	return WardenRun.walls(HALL).filter(func(wall: Dictionary) -> bool: return wall["id"] == id)[0]
 
 
-## Its run from where it sleeps at the middle of `wall`'s cracks.
-func _run_at(map: MapData, wall: Dictionary) -> Dictionary:
+## Its run from where it sleeps, or `from`, at the middle of `wall`'s cracks.
+func _run_at(map: MapData, wall: Dictionary, from := LAIR) -> Dictionary:
 	var crack := WardenRun.rect_of(wall["crack"])
-	return WardenRun.path(map, LAIR, LAIR.direction_to((Vector2(crack.position) + Vector2(crack.size) / 2.0) * MapView.TILE), WardenBrain.WIDE)
+	return WardenRun.path(map, from, from.direction_to((Vector2(crack.position) + Vector2(crack.size) / 2.0) * MapView.TILE), WardenBrain.WIDE)
 
 
 func test_a_charge_goes_through_cracks_and_stops_at_whole_rock() -> void:
@@ -65,6 +65,19 @@ func test_the_way_out_holds_till_the_other_two_are_down() -> void:
 
 
 ## An old save that beat it: every place open, and nothing left to run at.
+## Back from the miners' rest room it set off right behind its own heap: every
+## run at a hero to the east stopped on it after a step, and brought the roof down.
+func test_the_next_wall_is_a_run_away_from_where_it_comes_back_to() -> void:
+	for ids: Array in [["rest", "gallery"], ["gallery", "rest"]]:
+		var back := Packs.middle(WardenRun.cell_of(_wall(ids[0])["mouth"]))
+		GameState.progression.story_seen.append("wall_" + ids[0])
+		assert_eq(_run_at(_hall(), _wall(ids[1]), back)["wall"].get("id", ""), ids[1], "%s down first" % ids[0])
+		GameState.progression.story_seen.append("wall_" + ids[1])
+		assert_eq(_run_at(_hall(), _wall("out"), back)["wall"].get("id", ""), "out", "%s down last" % ids[0])
+		for id: String in ids:
+			GameState.progression.story_seen.erase("wall_" + id)
+
+
 func test_a_hall_it_has_left_stands_open() -> void:
 	GameState.progression.hunted.append("seam_warden")
 	assert_eq(WardenRun.standing(HALL), [])
