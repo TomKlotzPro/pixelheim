@@ -41,6 +41,9 @@ const PAIL_WAYS := 10
 
 static var _sheets := {}
 static var _layers := {}
+## The dyed pieces of the outfit last drawn: a crown put on dyes a head again,
+## never the whole hero (a tenth of a second in a browser).
+static var _kept := {}
 
 
 ## What `worn` (slot -> item id, their "role" and their look: Figures.clad) is
@@ -178,13 +181,19 @@ static func shining(worn: Dictionary) -> Texture2D:
 static func _dress(worn: Dictionary, glows := {}) -> Image:
 	var pieces := {}
 	var wanted := layers(worn)
-	for layer: String in wanted:
-		pieces[layer] = _dyed(wanted[layer][0], wanted[layer][1])
 	var own := _own_dyes(worn)
 	var gear := _gear_dyes(worn).merged(own["skin"])
-	for dyes: Array in [["body", gear], ["hand", gear], ["head", own["hair"].merged(own["skin"])]]:
-		if not dyes[1].is_empty():
-			pieces[dyes[0]] = Figures.dyed(pieces[dyes[0]], CELL, dyes[1])
+	var over := {"body": gear, "hand": gear, "head": own["hair"].merged(own["skin"])}
+	var kept := {}
+	for layer: String in wanted:
+		var dyes: Dictionary = over.get(layer, {})
+		var made := str(wanted[layer], dyes)
+		if not _kept.has(made):
+			var piece := _dyed(wanted[layer][0], wanted[layer][1])
+			_kept[made] = piece if dyes.is_empty() else Figures.dyed(piece, CELL, dyes)
+		kept[made] = _kept[made]
+		pieces[layer] = kept[made]
+	_kept = kept
 	var size: Vector2i = pieces["body"].get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var dark := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
