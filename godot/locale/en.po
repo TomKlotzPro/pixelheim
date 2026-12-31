@@ -1398,8 +1398,8 @@ msgid "Merchant. Ten coils, dry-ish. The cask is a present. Don't open it near a
 msgstr "Merchant. Ten coils, dry-ish. The cask is a present. Don't open it near a candle. Pleasure doing honest business. - Rook"
 
 #: assets/data/post.json
-msgid "Miner man. A lamp with a pick on it. Gold is a stupid metal for a lamp. Kings are stupid. It is yours. - F."
-msgstr "Miner man. A lamp with a pick on it. Gold is a stupid metal for a lamp. Kings are stupid. It is yours. - F."
+msgid "Miner man. A pick made of gold. Gold is a stupid metal for a pick. Kings are stupid. It is yours. - F."
+msgstr "Miner man. A pick made of gold. Gold is a stupid metal for a pick. Kings are stupid. It is yours. - F."
 
 #: assets/data/post.json
 msgid "Mister Pell. A pot with no salt in it at all, tonight at six. Bring the bird. She can say it to my face. - W."

@@ -50,6 +50,9 @@ func test_a_feast_is_the_fourth_day_and_makes_way() -> void:
 	state.settlement.festival["until"] = 5 * DayNight.DAY_CYCLE_STEPS
 	assert_eq(feast.call(4), "", "the festival has the square")
 	state.settlement.festival.clear()
+	state.settlement.house[FourGifts.EVENING] = 4
+	assert_eq(feast.call(4), "", "everybody is at the castle")
+	state.settlement.house.erase(FourGifts.EVENING)
 	assert_eq(_feast_of(0, 4), "", "not in the Ashes")
 	state.progression.bells = Bells.LANTERNS
 	assert_eq(feast.call(18), "", "nor on the Night of Bells")
