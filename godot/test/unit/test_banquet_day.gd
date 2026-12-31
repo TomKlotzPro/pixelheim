@@ -85,6 +85,18 @@ func test_everybody_in_the_kitchen_stands_somewhere() -> void:
 			assert_eq(left.size(), village.filter(func(npc: Dictionary) -> bool: return not here.any(func(who: Dictionary) -> bool: return who["who"] == npc["id"])).size())
 
 
+func test_whoever_lays_the_hall_is_out_of_the_kitchen_from_five() -> void:
+	Banquet.order("supper", state)
+	_at(10, 16)
+	assert_true("kitchen_perrine" in _who(BanquetDay.hands(state)))
+	for entry: Dictionary in Banquet.data()["menus"]:
+		state.settlement.banquet["menu"] = entry["id"]
+		_at(10, 17)
+		var there := BanquetDay.hands(state).map(func(who: Dictionary) -> String: return who["who"])
+		assert_true("kid_pip" in there, "somebody tastes")
+		assert_false(there.any(func(who: String) -> bool: return who in Banquet.data()["laying"]), entry["id"])
+
+
 func test_a_few_of_the_village_speak_of_it_and_only_then() -> void:
 	assert_eq(BanquetDay.word("elder", state), {}, "nothing to speak of")
 	Banquet.order("supper", state)

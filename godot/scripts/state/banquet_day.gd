@@ -39,14 +39,17 @@ static func dishes(state: GameStateScript) -> Array:
 
 
 ## Who has a hand in it now, as Folk stands a villager: those who live in the
-## village by now, whom no lead of the hero's waits on.
+## village by now, whom no lead of the hero's waits on, and who aren't laying the
+## hall (`laying`, BanquetHall.HANDS).
 static func hands(state: GameStateScript) -> Array:
 	var now := work(state)
 	if now == "":
 		return []
 	var asked: Array = Banquet.data()["washing"] if now == WASHING else Banquet.coming(state)["menu"]["hands"] + [Banquet.data()["taster"]]
-	var waited := Evenings.waited_on(state.progression, state.settlement, state.pack.items, state.world.discovered, state.post)
-	return asked.filter(func(hand: Dictionary) -> bool: return Banquet.lives_here(hand["who"], state) and hand["who"] not in waited).map(func(hand: Dictionary) -> Dictionary:
+	var away := Evenings.waited_on(state.progression, state.settlement, state.pack.items, state.world.discovered, state.post)
+	if not Banquet.laid(state).is_empty():
+		away.append_array(Banquet.data()["laying"])
+	return asked.filter(func(hand: Dictionary) -> bool: return Banquet.lives_here(hand["who"], state) and hand["who"] not in away).map(func(hand: Dictionary) -> Dictionary:
 		var known := Npcs.by_id(hand["who"], state.settlement.settlers)
 		return {
 			"id": "kitchen_" + String(hand["who"]), "who": hand["who"], "mapId": KITCHEN, "x": int(hand["x"]), "y": int(hand["y"]), "face": hand["face"],
