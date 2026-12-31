@@ -92,34 +92,85 @@
     },
     {
       "id": "home_robin",
-      "bare": true,
       "mapId": "frostgate",
       "door": [17, 38],
       "name": "The hut with the robin",
-      "shell": "alchemist",
-      "yard": {"land": "snow", "things": []},
+      "shell": "hut",
+      "yard": {
+        "land": "snow",
+        "dusk": 0.6,
+        "things": [
+          ["woodpile_snow", -0.6, 3.6],
+          ["snow_4", -2.6, 7.2],
+          ["snow_small_1", -0.6, 10.4],
+          ["snow_small_2", -4.6, 4.6],
+          ["stump_1_snow", 14.0, 4.4],
+          ["snow_3", 15.8, 7.6],
+          ["snow_small_1", 13.6, 11.0],
+          ["bush_snow", 17.6, 4.0],
+          ["rock_snow_1", 3.0, 11.2],
+          ["snow_4", -5.0, 10.4],
+          ["rock_snow_2", 17.8, 10.2]
+        ],
+        "door": 6
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["hat_nest", 10, 0, -1],
+        ["tally_silence", 3, 0, 2],
+        ["window_robin", 6, 0, 4],
+        ["shelf_birds", 8, 0, -2],
+        ["wall_lamp", 2, 0, 3],
+        ["tracks_robin", 5, 3],
+        ["rug_braid", 7, 4, -2, -6],
+        ["door_mat", 6, 7],
+        ["bed_log", 2, 2],
+        ["stove_pot", 4, 2],
+        ["bench_carving", 8, 2],
+        ["basket_small", 10, 7],
+        ["table_robin", 7, 4],
+        ["chair_barrel", 9, 4],
+        ["wood_wall", 2, 7]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_robin_hermit",
+          "sprite": "crowd_elder",
+          "hours": [6, 18],
+          "x": 9,
+          "y": 5,
+          "seat": [152, 82],
+          "pose": "sit",
+          "face": "left",
+          "line": "I came up here for the silence. It was lovely. Then the robin heard about it."
+        },
+        {
+          "id": "home_robin_hermit_late",
+          "sprite": "crowd_elder",
+          "hours": [18, 22.5],
+          "x": 9,
+          "y": 5,
+          "seat": [152, 82],
+          "pose": "sit",
+          "face": "left",
+          "line": "It sings at five. I'd asked for seven. We talked it over, and it sings at five."
+        },
+        {
+          "id": "home_robin_hermit_abed",
+          "sprite": "crowd_elder",
+          "hours": [22.5, 6],
+          "bed": [2, 2],
+          "line": "The hermit is asleep. The robin isn't. It has thought of something, and is wondering whether to wake him."
+        }
+      ],
+      "size": [13, 10],
+      "way": 6,
+      "sheet": "indoors_frostgate",
+      "reads": {
+        "hat_nest": "His good hat, lined with moss and down. In it, a letter asking the robin, very politely, to leave.",
+        "tally_silence": "Days of perfect silence, in chalk. There is one stroke, and a small footprint next to it.",
+        "table_robin": "One cup and one thimble, both of them hot. The thimble was filled first.",
+        "bench_carving": "A very small chair, nearly finished. He'll tell you it is the model for a bigger one."
+      }
     },
     {
       "id": "home_lodge",

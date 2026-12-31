@@ -77,13 +77,6 @@ def skis_floor(c, w):
 
 plate = rooms.plate
 
-LOOKS = {'skis': (skis_wall, skis_floor, 'timber')}
-SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to
-    'skis': ('skis', 20, 12, [20], [(6, 4), (12, 6), (15, 4)]),
-}
-CROSSED = {'skis': ('timber', 2)}
-
-
 TILES = [  # what the potter painted from memory: a fir, a sprig, a ring of berries, a bird going away
     ['..b..', '.bab.', '..b..', '.bab.', 'bbabb', '..b..'], ['.b.b.', 'bab.b', '..bb.', '.b.ab', '..b..', '..b..'],
     ['..a..', '.b.b.', 'a...a', '.b.b.', '..a..', '.....'], ['.....', 'b...b', 'ab.ba', '.bab.', '..b..', '.....']]
@@ -455,14 +448,298 @@ def skis():
             'chair_right_painted': painted(chair('right'), 'madder'), 'chair_left_painted': painted(chair('left'), 'woad')}
 
 
+# ---- the hut: split pine on end, moss in every gap, rounds of the same trees underfoot; room for one, and one
+
+
+def hut_wall(c):
+    """Trunks split and stood on end, their flat side in. The moss was put in to stop the wind, and has moved in."""
+    g = rng(401)
+    x = -4
+    while x < c.w:
+        n, t = int(g.integers(9, 15)), 2 + int(g.random() < .35)
+        for i in range(n - 1):
+            c.rect(x + i, 4, x + i, 31, C('russet', max(0, t + (1 if i == 0 else 0 if i < n * .62 else -1 if i < n - 2 else -2))))
+        for _ in range(int(g.integers(1, 4))):                                # the wedge went crooked here and there
+            y, m = int(g.integers(6, 20)), int(g.integers(5, 11)); a = x + int(g.integers(2, n - 3))
+            c.rect(a, y, a, y + m, C('russet', max(0, t - 1))); c.rect(a + 1, y + 2, a + 1, y + m - 1, C('russet', t + 1 if g.random() < .5 else t))
+        if g.random() < .4:
+            c.map(x + 2, int(g.integers(9, 23)), ['.dd.', 'dkkd', 'dkkd', '.dd.'], {'d': C('russet', t - 1), 'k': C('russet', 0)})
+        a = x + n - 1
+        c.rect(a, 4, a, 31, C('moss', 0))
+        y = 4 + int(g.integers(0, 5))
+        while y < 31:
+            m = int(g.integers(3, 9))
+            for j in range(y, min(31, y + m)):
+                c.dot(a, j, C('moss', 2 if j < y + 2 else 1))
+            if m > 5:                                                         # and swells where it is happy
+                c.rect(a - 1, y + 1, a - 1, y + m - 3, C('moss', 2)); c.dot(a - 1, y + 1, C('moss', 3)); c.rect(a + 1, y + 2, a + 1, y + m - 3, C('moss', 1))
+            y += m + int(g.integers(0, 4))
+        x += n
+    yy, xx = rooms.grid_of(c)
+    low = yy > 29.5 - 2.6 * noise(c.h, c.w, 7, 403, 60)
+    c.fill(low, 'moss', 1); c.fill(low & ~move(low, 0, 1) & (noise(c.h, c.w, 4, 405) > .42), 'moss', 2); c.rect(0, 31, c.w - 1, 31, C('moss', 0))
+    plate(c, 407, 'russet', 2)
+
+
+def hut_floor(c, w):
+    """Rounds sawn off the same pines, set in earth and trodden level; the rings are still counting."""
+    yy, xx = rooms.grid_of(c)
+    c.fill(xx >= 0, 'soil', 1); c.fill(noise(c.h, c.w, 9, 411) > .7, 'moss', 1)
+    g = rng(413)
+    discs = []
+    for r in (9.5, 8, 6.6, 5.4, 4.4, 3.4, 2.5):
+        for _ in range(2600):
+            x, y = g.uniform(-3, c.w + 3), g.uniform(-2, c.h + 2)
+            if all(np.hypot(x - a, (y - b) * 1.14) > r + q + .3 for a, b, q in discs):
+                discs.append((x, y, r))
+    for x, y, r in discs:
+        far = np.hypot(xx - x, (yy - y) * 1.14)
+        m = far <= r
+        lived = w[int(np.clip(y, 0, c.h - 1)), int(np.clip(x, 0, c.w - 1))] > .3
+        ramp = ('hide', 'hide', 'soil')[int(g.integers(3))]; t = 2 + int(lived and ramp == 'hide')
+        c.fill(m, ramp, t); c.fill(m & (far > r - 1) & (xx + yy > x + y - r * .4), 'soil', 1 if r > 3 else 2)
+        if r > 5:
+            turn = np.arctan2(yy - y, xx - x) + g.uniform(0, 6.28)
+            c.fill(m & (np.abs(far - r * .55) < .5) & (np.sin(turn) > -.2), 'soil', 2 if t > 2 else 1)
+            if g.random() < .4:                                               # dried, and split to the heart
+                a = g.uniform(0, 6.28); c.line(x, y, x + np.cos(a) * (r - 2), y + np.sin(a) * (r - 2) * .85, C('soil', 1))
+
+
+ROBIN = {  # one bird, a hand high on a good day: how it stands, and what it is thinking about
+    'left': ['..nnnn...', '.nnnnnn..', 'rrknnnnn.', 'yrrrnnnnm', '.rrrrnnmm', '.rrrwbmmm', '..rwwbm..', '...www...', '...l.l...'],
+    'up': ['yrknnn...', '.rrnnnn..', 'rrrrnnnn.', 'rrrrnnnnm', '.rrrrnnmm', '.rrrwbmmm', '..rwwbm..', '...www...', '...l.l...'],
+    'peck': ['.........', '.....nnm.', '....nnnmm', '..nnnnmmm', '.nnnnbmm.', 'rknrrwb..', 'rrrrwww..', 'y.rrww...', '...l.l...'],
+    'round': ['...nnnn..', '..nnnnnn.', '.nnnnnkrr', 'mnnnnrrry', 'mmnnrrrr.', 'mmmbwrrr.', '..mbwwr..', '...www...', '...l.l...']}
+FEATHERS = {'n': C('hide', 2), 'm': C('hide', 1), 'b': C('ash', 3), 'k': C('ink', 0), 'r': C('ember', 4), 'w': C('ivory', 4), 'y': C('straw', 2), 'l': C('russet', 0)}
+
+
+def table_robin(frame):
+    """A slab off the biggest one that fell. A cup at one end, a thimble at the other, and between them the owner of the house."""
+    c, yy, xx, cx, y1 = piece(2, 1, 14)
+    for x in (6, 24):
+        leg(c, x, 19, y1, 4, 'russet', 2)
+    c.rect(8, 23, 25, 24, C('russet', 1))
+    m = (yy >= 13) & (yy <= 21) & (xx >= 2 + np.abs(yy - 16) // 3) & (xx <= 31 - np.abs(yy - 17) // 2)
+    c.fill(m, 'hide', 3); c.fill(m & (yy == 13), 'hide', 4); c.fill(m & (yy >= 19), 'russet', 1); c.fill(m & (yy == 19), 'russet', 2); c.fill(m & (yy == 21), 'russet', 0)
+    for y, a, b in ((15, 5, 17), (17, 12, 27), (16, 22, 28)):
+        c.rect(a, y, b, y, C('hide', 2))
+    lay(c, lambda n: n.map(4, 10, ['.4554..', '4rrrr4.', '35443.3', '354433.', '.3322..'], {**{q: C('moss', int(q) - 1) for q in '2345'}, 'r': C('cocoa', 1)}), line=('russet', 0))     # his cup
+    lay(c, lambda n: n.map(27, 13, ['454', '343', '232'], {q: C('gilt', int(q) - 1) for q in '2345'}), line=('russet', 0))                                                            # and the thimble
+    for x, y in ((13, 18), (17, 17), (20, 18), (22, 16), (15, 16)):
+        c.dot(x, y, C('straw', 3))
+    how = ('round', 'round', 'round', 'round', 'left', 'left', 'up', 'left', 'peck', 'left', 'peck', 'left', 'left', 'round')[frame]
+    lay(c, lambda n: n.map(15, 7, ROBIN[how], FEATHERS), line=('russet', 0))
+    return c
+
+
+def stove_pot(frame):
+    """An iron pot of a stove on three feet, its pipe out through the roof, where somebody warms both feet on it before breakfast."""
+    c, yy, xx, cx, y1 = piece(2, 1, 44)
+    I = IRON
+    rubble(c, 2, y1 - 4, 31, y1, 421, 2, 5, (9, 14)); c.rect(1, y1 - 9, 32, y1 - 4, C(S, 2)); c.rect(1, y1 - 9, 32, y1 - 9, C(S, 3)); c.rect(1, y1 - 4, 32, y1 - 4, C(S, 0)); c.rect(12, y1 - 9, 12, y1 - 5, C(S, 1)); c.rect(23, y1 - 7, 23, y1 - 5, C(S, 1)); c.rect(14, y1 - 7, 21, y1 - 6, C('ash', 2))
+    c.rect(18, 1, 23, 24, C('rust', 2)); c.rect(18, 1, 19, 24, C('rust', 3)); c.rect(18, 1, 18, 24, C('rust', 4)); c.rect(23, 1, 23, 24, C('rust', 1)); c.rect(22, 1, 22, 24, C('rust', 1))      # the pipe, gone the colour of the bird
+    for y in (6, 16):
+        c.rect(17, y, 24, y + 1, C(I, 3)); c.rect(17, y, 21, y, C(I, 4)); c.rect(17, y + 2, 24, y + 2, C(I, 0))
+    for x0, x1_ in ((9, 7), (24, 26), (16, 16)):
+        c.rect(min(x0, x1_), 46, max(x0, x1_) + 1, 47, C(I, 1)); c.rect(x1_, 47, x1_ + 1, y1 - 7, C(I, 2)); c.rect(x1_, 47, x1_, y1 - 7, C(I, 3))
+    pot = (np.hypot((xx - 16.5) / 11.4, (yy - 36) / 11.6) <= 1) & (yy >= 26)
+    c.fill(pot, I, 2)
+    lit = np.hypot((xx - 12) / 11.4, (yy - 32) / 11.6)
+    c.fill(pot & (lit < .8), I, 3); c.fill(pot & (np.hypot((xx - 9) / 2.2, (yy - 31.5) / 3.4) < 1), I, 4); c.fill(pot & (lit > 1.16), I, 1); c.fill(pot & (lit > 1.42), I, 0); c.fill(pot & ~move(pot, 0, -1), I, 0)
+    c.rect(5, 34, 28, 35, C(I, 3)); c.rect(5, 34, 17, 34, C(I, 4)); c.rect(5, 36, 28, 36, C(I, 1))
+    c.rect(6, 24, 27, 26, C(I, 2)); c.rect(6, 24, 27, 24, C(I, 4)); c.rect(6, 26, 27, 26, C(I, 0)); c.rect(24, 25, 27, 25, C(I, 1))
+    mouth = (np.abs(xx - 16.5) <= 6.5) & (yy >= 29) & (yy <= 41) & ~((np.abs(xx - 16.5) > 5.5) & ((yy == 29) | (yy == 41)))          # its door, on the latch
+    c.fill(grow(mouth), I, 0); c.fill(mouth, 'ember', 1); c.glow = np.where(mouth, C('ember', 1), c.glow)
+    q = np.hypot((xx - 16.5) / 7, (yy - 41) / 9) + (noise(c.h, c.w, 3, 423) - .5) * .2
+    m = mouth & (q < .8); c.fill(m, 'ember', 2); c.glow = np.where(m, C('ember', 2), c.glow)
+    coals(c, 11, 22, 38, 41, frame, 7); fire(c, 16, 40, frame, .52)
+    for x in (13, 17, 21):
+        c.rect(x, 29, x, 41, C(I, 1)); c.glow[29:42, x] = -1
+    c.rect(24, 34, 26, 35, C('gilt', 3)); c.dot(26, 35, C('gilt', 1))
+    for x in (10, 13):                                                                                                                # breath holes
+        c.rect(x, 27, x + 1, 27, C('ember', 4)); c.glow[27, x:x + 2] = C('ember', 4)
+    lay(c, lambda n: n.map(5, 15, ['....cc....', '...c..c...', '..c....c..', '..3322....', '.4333221.2', '43332221.1', '433222111.', '.3222211..'], {**{q: C('copper', int(q)) for q in '1234'}, 'c': C(I, 3)}))
+    lay(c, lambda n: (n.rect(24, 8, 28, 8, C(I, 4)), n.map(25, 9, ['srs', 'rsr', 'srs', 'rsr', 'srs', 'q.q'], {'r': C('madder', 3), 's': C('madder', 2), 'q': C('ivory', 3)})), line=('russet', 0))   # a scarf, drying; it would go round a thumb
+    return c
+
+
+def bed_log():
+    """Four posts he felled, one blanket he knitted, and across the foot a second one, a hand wide, for a guest who sleeps standing up."""
+    c, y1, x1 = bed_frame(6, 0, 'russet')
+    for x in (2, x1 - 1):
+        c.map(x, 0, ['44', '43'], {q: C('hide', int(q)) for q in '34'})
+    pillow(c, 4, 8, x1 - 2, 13)
+    c.rect(3, 14, x1 - 1, 17, C('ivory', 2)); c.rect(3, 17, x1 - 1, 17, C('ivory', 1)); c.rect(3, 14, 10, 14, C('ivory', 3))
+    blanket(c, 3, 18, x1 - 1, y1 - 6, 'moss', 2, 431, 3, ('moss', 3))
+    footboard(c, y1, x1, 'russet')
+    c.rect(10, y1 - 9, 15, y1 - 4, C('madder', 2)); c.rect(10, y1 - 9, 15, y1 - 9, C('madder', 3)); c.rect(10, y1 - 7, 15, y1 - 7, C('ivory', 3)); c.rect(10, y1 - 4, 15, y1 - 4, C('madder', 1)); c.dot(11, y1 - 3, C('ivory', 2)); c.dot(13, y1 - 3, C('ivory', 2)); c.dot(15, y1 - 3, C('ivory', 2))
+    return stand(c, 1, 2)
+
+
+def hat_nest():
+    """His good hat, on its peg, brim up: moss, down, a hair or two of his own, and post."""
+    c = Cel(20, 34)
+    c.rect(9, 5, 10, 7, C('hide', 4)); c.dot(10, 7, C('hide', 2))
+    for i in range(6):
+        c.dot(9 - i, 8 + i, C('hide', 3)); c.dot(10 + i, 8 + i, C('hide', 2))
+    c.map(3, 12, ['....w....h.h..', '..mM.wmMm.h...', '.mMMmmMMwMmMt.', 'tMmmMMmwmMMmmt'], {'m': C('moss', 2), 'M': C('moss', 3), 'w': C('ivory', 4), 't': C('straw', 1), 'h': C('straw', 2)})
+    c.map(1, 16, ['444444443333333322', '.3333333322222221.', '....bbbbbbbbbb....', '....RRrrrrrrqq....', '....RRrrrrrrqq....', '....4333322221....', '....4333322211....', '.....43322221.....', '.....33311221.....', '......22..21......'], {**{q: C('slate', int(q)) for q in '1234'}, 'b': C('slate', 0), 'R': C('madder', 3), 'r': C('madder', 2), 'q': C('madder', 1)})
+    c.map(11, 11, ['iiiii', 'ihhii', 'iimmi', 'iimmi'], {'i': C('ivory', 4), 'h': C('ivory', 2), 'm': C('madder', 3)})
+    return hang(c, 1)
+
+
+def tally_silence():
+    """A board ruled for a whole winter."""
+    c = Cel(18, 34)
+    c.rect(2, 6, 15, 26, C('russet', 3)); c.rect(2, 6, 15, 6, C('russet', 4)); c.rect(2, 26, 15, 26, C('russet', 1)); c.rect(15, 7, 15, 26, C('russet', 1)); c.rect(4, 8, 13, 24, C('ink', 1)); c.rect(4, 8, 13, 8, C('ink', 0))
+    for i in range(4, 14):
+        c.dot(i, 10 + (i % 4 < 2), C('slate', 4))
+    for y in (17, 22):
+        for x in (6, 8, 10, 12):
+            c.dot(x, y, C('slate', 1))
+    c.rect(5, 13, 5, 16, C('ivory', 4)); c.map(7, 12, ['..i..', 'i.i.i', '.iii.', '..i..', '..i..'], {'i': C('ivory', 3)})
+    return hang(c, 1)
+
+
+def shelf_birds():
+    """Every robin he has carved: the first might be a potato. They get better, and then there is one that looks at you."""
+    c = Cel(34, 34)
+    c.rect(2, 21, 31, 22, C('russet', 3)); c.rect(2, 21, 31, 21, C('russet', 4)); c.rect(2, 23, 31, 23, C('russet', 0))
+    for x in (6, 26):
+        c.map(x, 23, ['22', '21', '1.'], {q: C('russet', int(q)) for q in '12'})
+    wood = {'a': C('hide', 5), 'b': C('hide', 4), 'c': C('hide', 3), 'd': C('hide', 2), 'r': C('ember', 4), 'k': C('ink', 0), 'y': C('straw', 1), 'R': C('ember', 3)}
+    for x, rows in ((3, ['..ab..', '.aabb.', 'aabbbc', 'abbbcc', '.bccc.']), (10, ['.ab...', 'yabb.c', '.abbcc', '.bbcc.', '..cc..']), (17, ['.abb..', 'yabbb.c', '.aabbcc', '.abbcc.', '..bcc..', '..d.d..']), (25, ['.bbb..', 'ykbbb..', '.rrbbcd', '.rrrbcc', '..aac..', '..d.d..'])):
+        lay(c, lambda n: n.map(x, 21 - len(rows), rows, wood), line=('russet', 0))
+    for x, ramp in ((7, 'straw'), (13, 'thatch'), (24, 'straw')):                                                                      # millet and a sunflower, for the long nights
+        c.rect(x, 5, x, 8, C('hide', 3)); c.map(x - 2, 8, ['.3443', '34433', '34332', '.332.', '..2..'] if x != 13 else ['.434.', '4ddd3', '3dDd4', '4ddd3', '.343.'], {**{q: C(ramp, int(q) - (ramp == 'straw')) for q in '234'}, 'd': C('cocoa', 1), 'D': C('cocoa', 2)})
+    return hang(c, 2)
+
+
+def bench_carving(frame):
+    """Half a log on four pegs, and on it a very small chair with nothing wrong with it. He says he is practising."""
+    c, yy, xx, cx, y1 = piece(2, 1, 12)
+    for x in (5, 26):
+        leg(c, x, 18, y1, 3, 'russet', 2)
+    m = (xx >= 2) & (xx <= 31) & (yy >= 13) & (yy <= 21)
+    c.fill(m, 'hide', 3); c.fill(m & (yy == 13), 'hide', 4); c.fill(m & (yy > 17), 'russet', 1); c.fill(m & (yy == 18), 'russet', 2); c.fill(m & (yy == 21), 'russet', 0)
+    c.rect(6, 15, 13, 15, C('hide', 2)); c.rect(18, 16, 27, 16, C('hide', 2))
+    lay(c, lambda n: n.map(12, 4, ['5..5...', '5555...', '5..4...', '5444...', '555554.', '5444443', '4....3.', '4.4..3.', '..4..3.'], {q: C('hide', int(q)) for q in '345'}), line=('russet', 0))
+    for x, y in ((8, 16), (21, 15), (24, 17), (10, 14)):                                                                               # shavings, up here and all over his boots
+        c.map(x, y, ['.5', '54'], {q: C('hide', int(q)) for q in '45'})
+    for x, y in ((9, y1), (14, y1 - 2), (17, y1), (21, y1 - 1)):
+        c.map(x, y - 1, ['.5', '54'], {q: C('hide', int(q)) for q in '45'})
+    c.map(20, 13, ['ggh...', '...rrr'], {'g': C('ash', 5), 'h': C('ash', 4), 'r': C('madder', 2)})
+    c.rect(4, 13, 7, 14, C('gilt', 1)); c.rect(4, 13, 6, 13, C('gilt', 3)); f = candle(c, 5, 12, 3, frame)
+    return c, f
+
+
+def window_robin():
+    """One pane rubbed clear from the inside, one from the outside, and a small round door, because it used to knock."""
+    c = Cel(24, 34)
+    P = 'pine'
+    c.rect(1, 4, 22, 21, C(P, 2)); c.rect(1, 4, 22, 4, C(P, 4)); c.rect(1, 4, 1, 21, C(P, 3)); c.rect(22, 5, 22, 21, C(P, 0)); c.rect(3, 6, 20, 20, C('russet', 0))
+    for y in range(7, 20):
+        for x in range(4, 20):
+            c.dot(x, y, C('ice', 4 if x + y < 18 else 3 if x + y < 29 else 2)); c.glow[y, x] = C('blue', 1 if x + y < 28 else 0)
+    ice, rime = (C('ice', 5), C('hoar', 3)), (C('hoar', 4), C('hoar', 2))
+    for x, y, rows, flip in ((4, 13, FERN, False), (12, 13, FERN, True), (12, 7, FERN[::-1][:5], True), (4, 7, FERN[::-1][:3], False)):
+        c.map(x, y, rows, {'i': ice if y > 7 else rime}, flip)
+    yy, xx = rooms.grid_of(c)
+    clear = np.hypot(xx - 7.5, (yy - 12.5) * 1.05) < 3.1
+    c.fill(clear, 'ice', 3); c.glow = np.where(clear, C('blue', 1), c.glow); c.fill(clear & (xx + yy < 19), 'ice', 4)
+    c.rect(11, 6, 12, 20, C(P, 2)); c.rect(11, 6, 11, 20, C(P, 3)); c.rect(12, 7, 12, 20, C(P, 0))
+    flap = np.hypot(xx - 16.5, (yy - 16.5)) < 3.6
+    c.fill(flap, P, 3); c.glow = np.where(flap, -1, c.glow); c.fill(np.hypot(xx - 16.5, yy - 16.5) < 2.3, 'ink', 0); c.fill(flap & (yy == 13), P, 4); c.rect(14, 20, 19, 20, C('russet', 4))
+    c.rect(1, 21, 22, 22, C('russet', 3)); c.rect(1, 21, 22, 21, C('russet', 5)); c.rect(2, 23, 21, 23, C('russet', 0))
+    lay(c, lambda n: n.map(4, 19, ['.ss.s.', '455553', '.4433.'], {'s': C('straw', 2), **{q: C('plaster', int(q) - 1) for q in '345'}}), line=('russet', 0))
+    return c, {'foot': [12, 33], 'hung': True, 'panes': [4, 7, 16, 13]}
+
+
+def chair_barrel():
+    """A herring cask with a side sawn out and a fleece dropped in: he has never got up from it in one go."""
+    c, yy, xx, cx, y1 = piece(1, 1, 12)
+    tub_ = (xx >= 1) & (xx <= 16) & (yy >= 3) & (yy <= y1) & ~((yy < 5) & ((xx < 3) | (xx > 14))) & ~((yy > y1 - 2) & ((xx < 3) | (xx > 14)))
+    c.fill(tub_, 'hide', 2)
+    for x, t in ((1, 3), (2, 4), (5, 1), (9, 1), (12, 1), (13, 1), (14, 1), (15, 1), (16, 0)):
+        c.fill(tub_ & (xx == x), 'hide', t)
+    c.fill(tub_ & (yy == 3), 'hide', 5); c.fill(tub_ & (yy == 4), 'hide', 4)
+    inside = (xx >= 4) & (xx <= 13) & (yy >= 6) & (yy <= 17)
+    c.fill(inside, 'russet', 0)
+    fleece = (xx >= 3) & (xx <= 14) & (yy >= 7 + (xx % 5 == 0)) & (yy <= 20 + (xx % 3 > 0))
+    curls = noise(c.h, c.w, 3, 441)
+    c.fill(fleece, 'ivory', 3); c.fill(fleece & (curls > .6), 'ivory', 4); c.fill(fleece & (curls < .36), 'ivory', 2); c.fill(fleece & (yy == 15), 'ivory', 1); c.fill(fleece & (xx > 12), 'ivory', 1); c.fill(fleece & (yy > 19), 'ivory', 1)
+    for y in (22, y1 - 2):
+        c.fill(tub_ & (yy == y), IRON, 2); c.fill(tub_ & (yy == y) & (xx < 7), IRON, 4)
+    return stand(c, 1, 1)
+
+
+def wood_wall():
+    """Split birch to the shoulder; it is how he counts what is left of winter."""
+    c, yy, xx, cx, y1 = piece(2, 1, 16)
+    c.rect(3, 6, 30, y1, C('ink', 0))
+    g = rng(451)
+    y, j = y1 - 5, 0
+    while y > 2:
+        x = 2 + (j % 2) * 3
+        while x < 27:
+            k = int(g.integers(4)); t = int(g.random() < .4)
+            rows = [['.3443.', '344443', '343343', '344433', '.3332.'], ['444443', '343433', '.34333', '..332.'], ['..443.', '.34443', '344333', '333322'], ['.3443.', '344333', '343332', '.3322.']][k]
+            c.map(x, y + (5 - len(rows)), rows, {q: C('hide', int(q) - t) for q in '234'}); c.rect(x + 1, y + 4, x + 4, y + 4, C('russet', 0))
+            x += 6
+        y -= 4; j += 1
+    for x in (1, 30):
+        leg(c, x, 3, y1, 3, 'russet', 2)
+    return stand(c, 2, 1)
+
+
+def rug_braid():
+    """Plaited out of rags and sewn round and round until the rags ran out, or the winter."""
+    w, h = 4 * 16, 3 * 16
+    c = Cel(w + 2, h + 2)
+    yy, xx = rooms.grid_of(c)
+    far = np.hypot((xx - c.w / 2 + .5) / (w / 2 - 1.5), (yy - c.h / 2 + .5) / (h / 2 - 2))
+    turn = np.arctan2(yy - c.h / 2, xx - c.w / 2) / np.pi + 1
+    for k, (ramp, t) in enumerate((('madder', 2), ('ivory', 1), ('moss', 1), ('madder', 1), ('ivory', 1), ('moss', 2), ('moss', 1))):
+        m = (far <= 1) & (np.clip((far * 7).astype(int), 0, 6) == k)
+        c.fill(m, ramp, t); c.fill(m & ((turn * (5 + 5 * k) + far * 7) % 1 < .16), ramp, max(0, t - 1)); c.fill(m & (far * 7 % 1 > .74), ramp, max(0, t - 1)); c.fill(m & (far * 7 % 1 < .3) & (xx + yy < c.w / 2 + c.h / 2), ramp, t + 1)
+    c.fill((far <= 1) & (far > .965), 'moss', 0)
+    return c, {'foot': [c.w // 2, c.h - 1], 'cells': [4, 3], 'flat': True}
+
+
+def tracks_robin():
+    """Ash, and who has been through it."""
+    c = Cel(50, 18)
+    foot = {'i': C('ash', 2)}
+    for x, y, flip in ((3, 3, 0), (9, 7, 1), (15, 4, 0), (21, 8, 1), (28, 6, 0), (34, 10, 1), (41, 9, 0)):
+        c.map(x, y, ['i.i', '.i.', '.i.'] if not flip else ['.i.', '.i.', 'i.i'], foot)
+    return c, {'foot': [25, 17], 'cells': [3, 1], 'flat': True}
+
+
+def hut():
+    tables, stoves, benches = [table_robin(i) for i in range(14)], [stove_pot(i) for i in range(6)], [bench_carving(i) for i in range(4)]
+    return {'table_robin': stand(tables, 2, 1, steam=[7, 11], fps=2.5), 'stove_pot': stand(stoves, 2, 1, flame=[16, 36], burns='hearth', steam=[14, 18]),
+            'bed_log': bed_log(), 'covers_log': bedclothes(bed_log, 5, 16, 17, 32, ('ivory', 2)), 'hat_nest': hat_nest(), 'tally_silence': tally_silence(), 'shelf_birds': shelf_birds(),
+            'bench_carving': stand([c for c, _ in benches], 2, 1, flame=benches[0][1]), 'window_robin': window_robin(), 'chair_barrel': chair_barrel(), 'wood_wall': wood_wall(), 'rug_braid': rug_braid(), 'tracks_robin': tracks_robin()}
+
+
+LOOKS = {'skis': (skis_wall, skis_floor, 'timber'), 'hut': (hut_wall, hut_floor, 'russet')}
+SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to
+    'skis': ('skis', 20, 12, [20], [(6, 4), (12, 6), (15, 4)]),
+    'hut': ('hut', 13, 10, [48], [(4, 4), (8, 5), (9, 3)], 6),
+}
+CROSSED = {'skis': ('timber', 2)}
+
+
 def everything():
     rooms.LOOKS.update(LOOKS)
     rooms.SHELLS.update(SHELLS)
     out = {}
     for name in SHELLS:
         out[name] = rooms.shell(name)
-        ends(out[name][0], *SHELLS[name][1:3], *CROSSED[name])
+        if name in CROSSED:
+            ends(out[name][0], *SHELLS[name][1:3], *CROSSED[name])
     out.update(skis())
+    out.update(hut())
     return out
 
 

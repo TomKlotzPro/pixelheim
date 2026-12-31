@@ -2,3 +2,6 @@
 # He sleeps by day, she by night: one bed, and it is never cold.
 homes-frostgate-skis | --map frostgate --at 10,40 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_skis household=home_skis_brother:abed,home_skis_cat | homes rooms
 homes-frostgate-skis-night | --map home_skis --at 8,7 --day 3 --hour 23:30 --town-tier 4 --house-tier 4 | household=frost_linnea:abed,home_skis_cat | homes rooms
+# The hermit at his table, and in his bed; the robin has the table at any hour.
+homes-frostgate-robin | --map frostgate --at 17,40 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_robin household=home_robin_hermit | homes rooms
+homes-frostgate-robin-night | --map home_robin --at 6,6 --day 3 --hour 23:30 --town-tier 4 --house-tier 4 | household=home_robin_hermit_abed:abed | homes rooms
