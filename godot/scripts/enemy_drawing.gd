@@ -970,10 +970,9 @@ func lain() -> void:
 		_sleep_mark.position = Vector2(roundf(maxf(head, 2.0) if head >= 0.0 else minf(head, -14.0)), -lifted)
 
 
-## A named foe asleep for good in its room (the Hollow King on his gold,
-## Rimefang round its candle): the `lies`th picture of its fall, still, its
-## feet where it is put, in the light it fought in: without, the white wyrm
-## lay down a brown boulder.
+## A named foe asleep for good in its room (the Hollow King on his gold): the
+## `lies`th picture of its fall, still, its feet where it is put, in the light
+## it fought in.
 static func sleeper(named_id: String, faces: String, lies: int, sheet := "") -> AnimatedSprite2D:
 	var fighter := Hunts.fighter(named_id)
 	var art := Figures.fighter(fighter)

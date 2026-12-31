@@ -29,11 +29,39 @@ BEAST = {
                   puff=(0, 1.2, 2, 1)[i], swing=(0, .6, 0, -.6)[i], tail=((-14, -4, 0), (-31, -15, 0), (-46, -17, 3), (-57, -7, 6))) for i in range(4)],
     'look': [dict(hip=(-17, 26, 0), pitch=.04, neck=((9, 5, 0), (19, 10, 0), (30, 9, 0)), nod=.34 + .05 * i, jaw=0, eye=('open', 'half')[i], puff=i,
                   tail=((-14, -4, 0), (-31, -15, 0), (-46, -17, 3), (-57, -7, 6))) for i in range(2)]}
+# Lying round its light: two breaths of its sleep, its ears up, an eye, both. With Liane's lantern, then (`rests`) round whatever is there.
+LIES = [dict(curl=0, eye='shut'), dict(curl=1, eye='shut'), dict(curl=.6, eye='shut', ears=1), dict(curl=.8, eye='half', ears=1), dict(curl=1, eye='open', ears=1)]
+
+
+def lies(job):
+    name, i = job
+    clay = Clay(*CELL, (STANDS[0] - 1, STANDS[1] - 2), -.6)
+    rimefang(clay, False, free=name == 'rests', **LIES[i])
+    return clay.paint()
+
+
+def snowed(cel):
+    """What has settled on its back by the lake, between the spines."""
+    out = Cel(cel.h, cel.w)
+    solid = cel.c >= 0
+    first = np.where(solid.any(0), solid.argmax(0), cel.h)
+    for x in range(cel.w):
+        near = first[max(0, x - 8):x + 9]
+        if first[x] == cel.h or (near == cel.h).any():
+            continue
+        top = int(np.sort(near)[len(near) * 3 // 4]) + 1
+        deep = 4 + round(1.6 * np.sin(x * .5) + 1.1 * np.sin(x * .23 + 2))
+        for y in range(top, top + max(2, deep)):
+            if y < cel.h and solid[y, x]:
+                out.dot(x, y, C('snow', 5 if y < top + deep - 2 else 3))
+    return out
 
 
 def beast(job):
     """The lantern has gone: it hangs far under the picture, and warms nothing of it."""
     name, i = job
+    if name in ('sleeps', 'rests'):
+        return lies(job)
     clay = Clay(*CELL, (STANDS[0] - 1, STANDS[1] - 2), FACES)
     rimefang(clay, False, lamp=(0, -999, 0), **dict({'neck': RUNS, 'nod': .24, 'eye': 'open', 'tail': STREAM}, **BEAST[name][i]))
     cel = clay.paint()
@@ -161,11 +189,24 @@ def stub(seed):
     return cel
 
 
+def drift():
+    """The snow a sledge has pushed up before it, and stopped in."""
+    cel = Cel(84, 30)
+    yy, xx = np.mgrid[0:30, 0:84]
+    top = 25 - 14 * np.exp(-((xx - 34) / 17.) ** 2) - 9 * np.exp(-((xx - 60) / 12.) ** 2) + 1.2 * np.sin(xx * .33)
+    m = (yy >= top) & (yy < 27 - 3 * ((xx - 42) / 42.) ** 4)
+    cel.fill(m, 'snow', np.select([yy < top + 2.4, yy < top + 7, yy < top + 12], [5, 4, 3], 2))
+    return cel
+
+
 if __name__ == '__main__':
+    BEAST.update(sleeps=LIES, rests=LIES)
     jobs = [(name, i) for name, poses in BEAST.items() for i in range(len(poses))]
     with Pool(4) as pool:
         drawn = dict(zip(jobs, pool.map(beast, jobs)))
     pieces = {'rimefang_' + name: ([drawn[(name, i)] for i in range(len(poses))], {'foot': list(STANDS)}) for name, poses in BEAST.items()}
+    pieces['rimefang_snow'] = snowed(drawn[('rests', 0)]), {'foot': list(STANDS)}
+    pieces['drift'] = drift(), {'foot': [42, 26]}
     pieces['sledge_back'] = [sledge_back(k) for k in range(-3, 4)], {'foot': list(SITS)}
     pieces['sledge_front'] = [sledge_front(k) for k in range(-3, 4)], {'foot': list(SITS)}
     pieces['pole'] = [pole(0), pole(1)], {'foot': [10, 52], 'lamp': [10, 7]}

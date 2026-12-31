@@ -80,3 +80,15 @@ func test_a_knock_costs_life_and_speed_and_never_the_run() -> void:
 	assert_gt(run.life, 0.5)
 	assert_almost_eq(run.at.y, (run.gates[1] + 1.5) * SledgeRun.CELL, 0.1, "back at the last gate")
 	assert_eq(run.gates.size(), 3)
+
+
+## Gunnar's medals: the tin one for whoever lets it go by itself, the gold one
+## for whoever pushes all the way and knows the slope.
+func test_every_medal_is_in_reach() -> void:
+	var calm := _driven(60, 0.0).seconds
+	var fast := _driven(60, 1.0).seconds
+	assert_gte(SledgeWay.medal(calm), 0, "%.1f s by itself" % calm)
+	assert_lt(SledgeWay.medal(calm), 2, "%.1f s by itself" % calm)
+	assert_eq(SledgeWay.medal(fast), 2, "%.1f s pushed" % fast)
+	assert_eq(SledgeWay.medal(0.0), -1, "none before the first")
+	assert_eq(SledgeWay.watch(71.4), "1:11.4")

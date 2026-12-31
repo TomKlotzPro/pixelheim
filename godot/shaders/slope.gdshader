@@ -166,10 +166,19 @@ void fragment() {
 		c = SNOW[light_side.r > 0.5 ? 2 : 5];
 	}
 	c = moonlit_land(c, MOONLIT_SHARE * world_tone.w);
+	// So much snow in a low sun went the colour of custard: it keeps some blue.
+	c *= mix(vec3(1.0), vec3(0.93, 0.99, 1.1), clamp((world_tone.r - world_tone.b) * 3.0, 0.0, 1.0));
 	COLOR = vec4(to_canvas(c), 1.0);
 }
 
+// A lamp takes the snow back towards its own colour in that light (as
+// relief.gdshaderinc has it), and never past it: added, it burned out white.
 void light() {
+	vec3 by_night = COLOR.rgb * to_canvas(world_tone.rgb);
 	LIGHT = vec4(LIGHT_COLOR.rgb * COLOR.rgb * LIGHT_ENERGY, LIGHT_IS_DIRECTIONAL ? 1.0 : LIGHT_COLOR.a);
-	LAMP_SHOWS(COLOR.rgb * to_canvas(world_tone.rgb));
+	if (!LIGHT_IS_DIRECTIONAL) {
+		vec3 flame = LIGHT_COLOR.rgb / max(max(LIGHT_COLOR.r, LIGHT_COLOR.g), max(LIGHT_COLOR.b, 0.01));
+		LIGHT.rgb = (COLOR.rgb * flame - by_night) * min(LIGHT_ENERGY * 1.1, 0.5);
+	}
+	LAMP_SHOWS(by_night);
 }

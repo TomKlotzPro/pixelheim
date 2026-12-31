@@ -193,7 +193,8 @@ func spawn_lairs(unseen := false) -> void:
 		if not enemy.is_queued_for_deletion():
 			out.append(enemy.fighter.get("named", ""))
 	for entry in Hunts.living_on(world.map.id, GameState.questing.board_floors(), GameState.progression.hunted):
-		if entry["id"] in out:
+		# One that is met and never fought is its room's to play (SledgeHall).
+		if entry["id"] in out or entry.get("unfought", false):
 			continue
 		if unseen and world.camera_rig.in_view(MapView.center(Hunts.lair(Hunts.named(entry["id"]))), 2 * MapView.TILE):
 			continue
@@ -987,7 +988,7 @@ func stood_down(enemy: Node) -> void:
 		world.hud.cards.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
 		world.messages.make_way()
 		Sound.play("stood_down")
-		# One that sleeps there from now on is its room's to draw (GlassHall).
+		# One that sleeps there from now on is its room's to draw.
 		if said.get("sleeps", false):
 			foe.queue_free()
 		else:

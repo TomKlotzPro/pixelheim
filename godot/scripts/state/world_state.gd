@@ -33,6 +33,9 @@ var wayside := {}
 ## The deepest floor of the Kings' Deep reached (PIX-643, Depths): all a
 ## day's floors leave in the save. Saved only once there is one.
 var deepest := 0
+## The hero's best time down the glass mountain (SledgeWay), in seconds. Saved
+## only once there is one.
+var sledge_best := 0.0
 ## The local legend's last fall (PIX-641, Legends): {fell (its week), slain,
 ## next (the one dealt for the week after)}. The rest is dealt from the week.
 var legend := {}
@@ -152,6 +155,7 @@ static func from_dict(data: Dictionary) -> WorldState:
 	for moment_id: String in done:
 		world.wayside[moment_id] = int(done[moment_id])
 	world.deepest = int(world_data.get("deepest", 0))
+	world.sledge_best = float(world_data.get("sledgeBest", 0.0))
 	var fall: Dictionary = world_data.get("legend", {})
 	if not fall.is_empty():
 		world.legend = {"fell": int(fall["fell"]), "slain": String(fall["slain"]), "next": String(fall["next"])}
@@ -180,6 +184,8 @@ func write_into(state: Dictionary) -> void:
 		state["world"]["wayside"] = wayside.duplicate()
 	if deepest > 0:
 		state["world"]["deepest"] = deepest
+	if sledge_best > 0.0:
+		state["world"]["sledgeBest"] = snappedf(sledge_best, 0.1)
 	if not legend.is_empty():
 		state["world"]["legend"] = legend.duplicate()
 	state["worldSteps"] = int(steps)

@@ -744,7 +744,7 @@
       "reward": {"gold": 90, "xp": 40},
       "accepted": "Four of the wolves, and the caravan can breathe again. They den up at the Frostgate, west of the frozen lake.",
       "completed": "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in.",
-      "hunted": {"rimefang": "Good. That leaves one thing up there with teeth, and it's asleep round your candle."}
+      "hunted": {"rimefang": "Good. That leaves one thing up there with teeth, and it's asleep by your fire."}
     },
     {
       "id": "aske_rimefang",
@@ -753,7 +753,7 @@
       "brief": "Something white sleeps on Liane's lantern under the observatory.",
       "objective": {"kind": "hunt", "named": "rimefang", "count": 1, "label": "Lantern brought up"},
       "reward": {"gold": 200, "xp": 80},
-      "accepted": "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Mind the cold it breathes.",
+      "accepted": "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Walk softly. It hears better than I do.",
       "completed": "Her lantern. She said she'd blow it out herself when they all came home. Take it up the mountain, courier. Let it see the way she went."
     },
     {

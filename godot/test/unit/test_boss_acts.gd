@@ -801,23 +801,6 @@ func test_a_bosses_own_room_leaves_the_fighting_floor_open() -> void:
 		assert_true(not lights.is_empty() or map_id == "icecave_glass" and not view.ice_lights.is_empty(), map_id + ": a light of its own")
 
 
-## The lantern Rimefang sleeps round is on its horn in the fight, and the
-## hero's once it falls.
-func test_rimefangs_lantern_goes_with_who_won_it() -> void:
-	var hunted := GameState.progression.hunted.duplicate()
-	GameState.progression.hunted.erase("rimefang")
-	var map := MapData.load_by_id("icecave_glass")
-	var view := _drawn(map)
-	var lantern := _room_of(view).get_node(BossRooms.LANTERN)
-	BossRooms.put_out(view, false)
-	assert_false(lantern.is_queued_for_deletion(), "in its nest while it sleeps")
-	BossRooms.put_out(view, true)
-	assert_true(lantern.is_queued_for_deletion(), "on its horn alone once it is up")
-	GameState.progression.hunted.append("rimefang")
-	assert_null(_room_of(_drawn(map)).get_node_or_null(BossRooms.LANTERN))
-	GameState.progression.hunted.assign(hunted)
-
-
 ## Rimefang's charge runs on past the hero down the ice: a column in its way
 ## lays it out, unless the hero it struck is what stopped it; the rim's firm
 ## stone only stops it.

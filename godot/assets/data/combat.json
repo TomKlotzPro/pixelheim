@@ -6328,19 +6328,12 @@
           "sound": "cast_ice"
         }
       },
+      "unfought": true,
       "where": "the Glass Hall, three floors down the Ice Cave",
       "notice": "",
-      "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold.",
+      "seen": "Fifty years curled round a brass lantern, the only light down there. It was never guarding it. It only wanted not to be in the dark.",
       "yieldsAt": 0.1,
-      "yields": {
-        "lines": [
-          "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)",
-          "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
-        ],
-        "card": "Warm at last",
-        "line": "Rimefang sleeps round your candle, breathing very carefully.",
-        "sleeps": true
-      }
+      "yields": {"card": "Warm at last", "line": "It only wanted not to be in the dark.", "sleeps": true}
     },
     "grimshade": {
       "name": "Grimshade",

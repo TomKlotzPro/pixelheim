@@ -8,30 +8,52 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"sledge": SledgeLayer.new()}
 
 
-## The slope the hero is on, null anywhere else.
-static func of(view: MapView) -> SledgeSlope:
-	return view.under.get_node_or_null("sledge_slope") as SledgeSlope if view != null and is_instance_valid(view.under) else null
-
-
-## A slope nobody has sent the hero down (`--map glass_slope`): they go.
+## A slope nobody has sent the hero down (a save made on it, `--map
+## glass_slope`): they go.
 func every_second(world: World) -> void:
-	var slope := of(world.view)
-	if slope != null and slope.run == null:
-		slope.set_off(world, "chase")
+	var slope := SledgeWay.of(world.view)
+	if slope != null and slope.run == null and not world.crossing.passing:
+		slope.set_off(world, "race" if SledgeWay.over() else "chase")
 
 
-## `--sledge <row>`: the run driven by one who knows the slope, at once, as
-## far as that row (`end`: to the lake). `--sledge-with race` or `alone`.
+func prompt_at(world: World, cell: Vector2i) -> Variant:
+	var hall := SledgeHall.on(world.view)
+	var fire := SledgeFire.on(world.view)
+	return hall.prompt() if hall != null else fire.prompt(world, cell) if fire != null else null
+
+
+func interact(world: World, cell: Vector2i) -> bool:
+	var hall := SledgeHall.on(world.view)
+	var fire := SledgeFire.on(world.view)
+	return hall.use() if hall != null else fire != null and fire.use(world, cell)
+
+
+## `--sledge`: on the slope, the run driven by one who knows it, at once, as
+## far as that row (`end`: to the lake), `--sledge-with race` or `alone`; in
+## the glass hall the lantern taken (`taken`) and the way out too (`off`); by
+## the lake the sledge come down (`home`) and the fire lit (`lit`).
 func step_sledge(h: Harness) -> void:
-	var slope := of(h.world.view)
+	var asked := h.flags.value("--sledge")
+	var hall := SledgeHall.on(h.world.view)
+	var fire := SledgeFire.on(h.world.view)
+	if hall != null:
+		await hall.take()
+		if asked == "off":
+			await hall.leave()
+		return
+	if fire != null:
+		await fire.comes_home(h.world, SledgeRun.new(h.world.load_map(SledgeRun.MAP), h.flags.value("--sledge-with", "chase")))
+		if asked == "lit":
+			fire.light(h.world)
+		return
+	var slope := SledgeWay.of(h.world.view)
 	if slope == null:
 		return
 	var company := h.flags.value("--sledge-with")
 	slope.driven = true
 	if slope.run == null:
 		slope.set_off(h.world, {"": "chase", "alone": ""}.get(company, company))
-	var row := h.flags.value("--sledge")
-	var until := INF if row == "end" else float(row) * SledgeRun.CELL
+	var until := INF if asked == "end" else float(asked) * SledgeRun.CELL
 	var ways := SledgeRun.ways_down(slope.view.data)
 	while not slope.run.done and slope.run.at.y < until and slope.run.seconds < 240.0:
 		slope.tick(1.0 / 60.0, slope.run.steered(ways), 0.0)
@@ -40,5 +62,8 @@ func step_sledge(h: Harness) -> void:
 
 
 func field_sledge(report: HarnessReport) -> String:
-	var slope := of(report.world.view)
-	return slope.describe() if slope != null and slope.run != null else ""
+	var view := report.world.view
+	var slope := SledgeWay.of(view)
+	var hall := SledgeHall.on(view)
+	var fire := SledgeFire.on(view)
+	return slope.describe() if slope != null else hall.describe() if hall != null else fire.describe() if fire != null else ""

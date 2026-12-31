@@ -25,10 +25,6 @@ const STANDS := {
 }
 ## How many rows past the view's edges what stands there is drawn from.
 const PAST := Vector2i(2, 6)
-## The seat, over the snow, and where the animal sits behind the hero.
-const SEAT := 9.0
-const PERCH := Vector2(11, -13)
-const LANTERN_AT := Vector2(-15, -14)
 ## The beast's leap, at its highest.
 const LEAPS := 46.0
 const RUN_FPS := 12.0
@@ -46,17 +42,9 @@ var _ground: Polygon2D
 var _look: ShaderMaterial
 var _flat: Node2D
 var _snow: SledgeSnow
-var _rider: Node2D
-var _seat: Node2D
-var _shade: Sprite2D
-var _back: Sprite2D
-var _front: Sprite2D
-var _halves: Array[Sprite2D] = []
-var _beast: Node2D
-var _beast_body: Sprite2D
-var _beast_lit: Sprite2D
+var _rider: SledgeRider
+var _beast: SledgeBeast
 var _beast_shade: Sprite2D
-var _lamp: PointLight2D
 ## What stands, a row of [foot, family, piece, cell] each, down the slope, and
 ## the sprites of those in view by their place in it.
 var _stands: Array = []
@@ -66,7 +54,6 @@ var _was := Vector2.ZERO
 var _beast_was := Vector2.ZERO
 var _camera := Vector2.INF
 var _bar_left := 0.0
-var _hint_left := 0.0
 static var _frames := {}
 
 
@@ -143,15 +130,9 @@ func set_off(in_world: World, company: String) -> void:
 	run.met.connect(_met)
 	_was = run.at
 	_beast_was = run.beast
-	hero.set_physics_process(false)
-	hero.hide()
-	hero.drawing.show_shadow(false)
-	for along: Node2D in [world.companion, world.pet]:
-		if is_instance_valid(along):
-			along.hide()
-			along.process_mode = Node.PROCESS_MODE_DISABLED
-	world.hud.root.hide()
-	_board()
+	aside(world, true)
+	_rider = SledgeRider.new()
+	view.actors.add_child(_rider)
 	if company != "":
 		_wake_beast()
 	var rig := world.camera_rig
@@ -165,77 +146,16 @@ func set_off(in_world: World, company: String) -> void:
 	_frame(1.0, 0.0)
 
 
-## The sledge with everyone on it.
-func _board() -> void:
-	_rider = Node2D.new()
-	_shade = _shadow(Vector2(30, 11))
-	_rider.add_child(_shade)
-	_seat = Node2D.new()
-	_rider.add_child(_seat)
-	_back = _part("sledge_back")
-	_seat.add_child(_back)
-	_take_pet()
-	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])
-	for half: Vector2i in [Vector2i(0, ThroneSeat.HIPS), Vector2i(ThroneSeat.HIPS + ThroneSeat.THIGHS, HeroArt.CELL)]:
-		var part := Sprite2D.new()
-		part.region_enabled = true
-		part.region_rect = Rect2(FigureArt.drawn("idle", 0) * HeroArt.CELL, half.x, HeroArt.CELL, half.y - half.x)
-		part.centered = false
-		part.texture = HeroArt.texture(GameState.upkeep.hero_clad())
-		part.set_meta("at", Vector2(-HeroArt.CELL / 2.0, half.x - ground - SEAT + (ThroneSeat.THIGHS if half.x == 0 else 0) + 8.0))
-		part.material = Npc.rim_material()
-		_seat.add_child(part)
-		_halves.append(part)
-	_front = _part("sledge_front")
-	_seat.add_child(_front)
-	var lantern := WorldArt.sprite("things", "lianes_lantern") if WorldArt.has("things", "lianes_lantern") else Sprite2D.new()
-	lantern.position = LANTERN_AT
-	_seat.add_child(lantern)
-	_lamp = Lights.make(LANTERN_AT, 120.0, Lights.LANTERN, 0.5, true)
-	_seat.add_child(_lamp)
-	view.actors.add_child(_rider)
-
-
-## Their animal behind them, its ears in the wind.
-func _take_pet() -> void:
-	var id := Pets.beside(GameState.settlement)
-	if id == "":
-		return
-	var art := Pets.sheet(id, Pets.age(GameState.settlement, id), Pets.kept(GameState.settlement, id)["coat"])
-	var pet := AnimatedSprite2D.new()
-	pet.sprite_frames = Figures.frames(art)
-	pet.material = Juice.fighter_material()
-	pet.position = PERCH + Vector2(0, Figures.lift(art))
-	pet.play(Figures.pick(pet.sprite_frames, "sit", "down"))
-	_seat.add_child(pet)
-
-
 func _wake_beast() -> void:
-	_beast = Node2D.new()
-	_beast_shade = _shadow(Vector2(66, 24))
+	_beast = SledgeBeast.new()
+	_beast_shade = shadow_of(Vector2(66, 24))
 	_beast.add_child(_beast_shade)
-	_beast_body = Sprite2D.new()
-	_beast_body.centered = false
-	_beast_body.offset = -WorldArt.foot(ART, "rimefang_run")
-	_beast_body.material = Juice.fighter_material()
-	_beast.add_child(_beast_body)
-	_beast_lit = Sprite2D.new()
-	_beast_lit.centered = false
-	_beast_lit.offset = _beast_body.offset
-	_beast_lit.material = Lights.unshaded()
-	_beast.add_child(_beast_lit)
+	_beast.move_child(_beast_shade, 0)
 	view.actors.add_child(_beast)
 
 
-func _part(piece: String) -> Sprite2D:
-	var out := Sprite2D.new()
-	out.centered = false
-	out.offset = -WorldArt.foot(ART, piece)
-	out.set_meta("piece", piece)
-	return out
-
-
-static func _shadow(size: Vector2) -> Sprite2D:
+## A soft-edged nothing: the dark a thing in the air leaves on the snow.
+static func shadow_of(size: Vector2) -> Sprite2D:
 	var out := Sprite2D.new()
 	var image := Image.create_empty(int(size.x), int(size.y), false, Image.FORMAT_RGBA8)
 	for y in int(size.y):
@@ -245,6 +165,20 @@ static func _shadow(size: Vector2) -> Sprite2D:
 	out.texture = ImageTexture.create_from_image(image)
 	out.set_meta("dressed", true)
 	return out
+
+
+## The hero, who walks, and whoever walks with them out of the picture while
+## the sledge has it, or back in it.
+static func aside(world: World, away: bool) -> void:
+	var hero := world.player
+	hero.set_physics_process(not away)
+	hero.visible = not away
+	hero.drawing.show_shadow(not away)
+	for along: Node2D in [world.companion, world.pet]:
+		if is_instance_valid(along):
+			along.visible = not away
+			along.process_mode = Node.PROCESS_MODE_DISABLED if away else Node.PROCESS_MODE_INHERIT
+	world.hud.root.visible = not away
 
 
 ## A piece's frame, each cut once.
@@ -282,14 +216,7 @@ func _process(delta: float) -> void:
 func _frame(share: float, delta: float) -> void:
 	var at := (_was.lerp(run.at, share) * 2.0).round() / 2.0
 	_rider.position = at
-	var up := roundf(run.height())
-	_seat.position.y = -up
-	_shade.scale = Vector2.ONE * clampf(1.0 - up / 90.0, 0.6, 1.0)
-	var turn := clampi(roundi(run.lean * 3.4), -3, 3)
-	for part: Sprite2D in [_back, _front]:
-		part.texture = frame_of(String(part.get_meta("piece")), turn + 3)
-	for i in _halves.size():
-		_halves[i].position = (_halves[i].get_meta("at") as Vector2) + Vector2(turn * (2 - i), absf(turn) * 0.5 + (1.0 if fmod(run.seconds * 9.0, 2.0) < 1.0 and up == 0.0 else 0.0)).round()
+	_rider.pose(run.lean, roundf(run.height()), run.seconds)
 	if _beast != null:
 		_frame_beast((_beast_was.lerp(run.beast, share) * 2.0).round() / 2.0)
 	_aim(at, delta)
@@ -305,29 +232,24 @@ func _frame(share: float, delta: float) -> void:
 
 func _frame_beast(at: Vector2) -> void:
 	_beast.position = at
-	var piece := "rimefang_run"
+	var piece := "run"
 	var frame := int(run.seconds * RUN_FPS) % 6
 	var up := 0.0
 	match run.does:
 		"leap":
 			var flown := inverse_lerp(SledgeRun.TOLD * 0.42, SledgeRun.TOLD, run.into)
-			piece = "rimefang_leap"
+			piece = "leap"
 			frame = 0 if flown < 0.0 else (1 if flown < 0.55 else 2)
 			up = LEAPS * 4.0 * clampf(flown, 0.0, 1.0) * (1.0 - clampf(flown, 0.0, 1.0))
 		"landed":
-			piece = "rimefang_leap"
+			piece = "leap"
 			frame = 3
 		"breath":
 			if run.into > SledgeRun.TOLD * 0.55:
-				piece = "rimefang_breath"
+				piece = "breath"
 				frame = int(run.seconds * 8.0) % 2
-	_beast_body.texture = frame_of(piece, frame)
-	_beast_lit.texture = frame_of(piece, frame, true)
-	var flips := run.at.x < at.x - 6.0 if absf(run.at.x - at.x) > 6.0 else _beast_body.flip_h
-	_beast_body.flip_h = flips
-	_beast_lit.flip_h = flips
-	_beast_body.position.y = -roundf(up)
-	_beast_lit.position.y = -roundf(up)
+	_beast.pose(piece, frame)
+	_beast.turn(run.at.x < at.x - 6.0 if absf(run.at.x - at.x) > 6.0 else _beast.turned(), up)
 	_beast_shade.scale = Vector2.ONE * clampf(1.0 - up / 140.0, 0.6, 1.0)
 
 
@@ -463,6 +385,9 @@ func _met(what: String, where: Vector2, how: String) -> void:
 				Sound.play("ruin_falls")
 		"lost":
 			_up_again()
+		"down":
+			if not driven:
+				SledgeWay.arrives(world, run)
 
 
 func _hurt() -> void:
