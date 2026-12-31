@@ -3,7 +3,9 @@
 # Walked straight up to, it sighs, and the hero slides back; the lantern
 # taken, the hall goes dark, it is up, and nothing there can be fought.
 sledge-heard | --map icecave_glass --level 13 --at 26,21 --walk u,u,u,u,u,u,u,u --wait 0.6 --lang en | map=icecave_glass bossbar=none plate=It sighs in its sleep.* sledge=asleep .* | dungeon story lang
-sledge-taken | --map icecave_glass --level 13 --at 26,16 --keys e --wait 6.5 | map=icecave_glass bossbar=none sledge=up | dungeon story
+sledge-taken | --map icecave_glass --level 13 --at 26,16 --keys e --wait 6.5 --lang en | map=icecave_glass bossbar=none nextsays=Get on Liane's sledge.* sledge=up | dungeon story lang
+# Awake, it keeps off the one way out: whoever has waited by the sledge still gets on.
+sledge-reached | --map icecave_glass --level 13 --at 18,15 --sledge taken --keys wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e --wait 4 | map=glass_slope sledge=.* chase .* | dungeon story
 # Out through the glass gate, and down, Rimefang behind.
 sledge-off | --map icecave_glass --level 13 --at 26,16 --sledge off --wait 2 | map=glass_slope sledge=\d+/\d+ gate 0 .* chase .* | dungeon story
 # Nobody steering, it runs into things, and goes on.

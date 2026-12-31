@@ -32712,6 +32712,10 @@ msgstr "Des lanternes descendent la rivière."
 msgid "You set a lantern on the river. It catches up with the others."
 msgstr "Vous posez une lanterne sur la rivière. Elle rattrape les autres."
 
+#: scripts/features/sledge/feature.gd
+msgid "Get on Liane's sledge"
+msgstr "Monter sur la luge de Liane"
+
 #: scripts/features/sledge/sledge_hall.gd
 msgid "It sighs in its sleep, and you slide back across the hall. Softly, then."
 msgstr "Il soupire dans son sommeil, et vous glissez jusqu'au bout de la salle. En douceur, alors."

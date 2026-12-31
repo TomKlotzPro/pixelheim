@@ -28,6 +28,17 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return hall.use() if hall != null else fire != null and fire.use(world, cell)
 
 
+## The gallery down behind them and Rimefang up: the one way out, on the Next
+## line and under its arrow, in a hall gone dark.
+func lead(world: World) -> Dictionary:
+	var hall := SledgeHall.on(world.view)
+	if hall == null or hall.stage != "up":
+		return {}
+	var out := Bearing.at_place("", Text.t("Get on Liane's sledge"), world.map.id, Vector2i(SledgeHall.SLEDGE / SledgeHall.TILE))
+	out.merge({"place": "", "fight": true, "over": 34.0}, true)
+	return out
+
+
 ## `--sledge`: on the slope, the run driven by one who knows it, at once, as
 ## far as that row (`end`: to the lake), `--sledge-with race` or `alone`; in
 ## the glass hall the lantern taken (`taken`) and the way out too (`off`); by

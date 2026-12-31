@@ -18,7 +18,10 @@ const REACH := 34.0
 ## The sledge, leaning by the way in, how near it is in reach, and its way over
 ## the ice and out.
 const SLEDGE := Vector2(18.6, 14.3) * TILE
-const SLEDGE_REACH := 30.0
+const SLEDGE_REACH := 36.0
+## How far off it Rimefang keeps, whoever it is after: standing over the one way
+## out it blew them off it each time they came.
+const KEEPS_OFF := 98.0
 const WAY_OUT: Array[Vector2] = [Vector2(18.6, 14.8) * TILE, Vector2(22.5, 14.0) * TILE, Vector2(27.6, 9.6) * TILE, Vector2(30.3, 6.4) * TILE, Vector2(30.5, 3.4) * TILE]
 const LEAVES_S := 1.9
 ## The gallery's cells the ice comes down on.
@@ -255,6 +258,7 @@ func take() -> void:
 	hero.set_physics_process(true)
 	_was = Vector2.INF
 	stage = "up"
+	world.hud.next.look_again()
 
 
 func _wait(seconds: float) -> void:
@@ -269,7 +273,8 @@ func _come(hero: Vector2, delta: float) -> void:
 	_beast.turn(way.x < 0.0)
 	_breath += delta
 	if way.length() > 58.0:
-		_beast.position += way.normalized() * 30.0 * delta
+		var to := _beast.position + way.normalized() * 30.0 * delta
+		_beast.position = SLEDGE + SLEDGE.direction_to(to) * maxf(KEEPS_OFF, SLEDGE.distance_to(to))
 		_beast.pose("run", int(_breath * 5.0) % 6)
 	else:
 		_beast.pose("breath", int(_breath * 6.0) % 2)

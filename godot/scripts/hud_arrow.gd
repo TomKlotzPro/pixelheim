@@ -113,11 +113,13 @@ func _point(beat: float) -> void:
 	# On the Night of Ash the well too, one prop among many, and the home its
 	# pail is for, one fire among a village's: till E's cap is there.
 	var watering: bool = GameState.progression.prologue == Prologue.FIRES and bearing.get("map_id", "") == world.map.id and world.interaction.water_beside().is_empty()
+	# And whatever a lead wants it over, so many pixels up (`over`: a sledge in the dark).
+	var asked: bool = bearing.has("over") and bearing["map_id"] == world.map.id
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
 	var was := visible and pointing and not arrow_over
 	# In sight past a pack's ground it isn't there yet: on it leads, round them.
 	var seen := area.grow(-SEEN if was else 0.0).has_point(on_screen) and not behind and not _past_a_pack(target)
-	arrow_over = target != Vector2.INF and seen and (watering or gathering and maxi(absi(off.x), absi(off.y)) > 1)
+	arrow_over = target != Vector2.INF and seen and (watering or asked or gathering and maxi(absi(off.x), absi(off.y)) > 1)
 	pointing = target != Vector2.INF and (arrow_over or not seen)
 	if not pointing:
 		return
@@ -133,7 +135,7 @@ func _point(beat: float) -> void:
 	var heading := Vector2.UP
 	if arrow_over:
 		heading = Vector2.DOWN
-		var top := target - Vector2(0, MapView.TILE)
+		var top := target - Vector2(0, bearing.get("over", MapView.TILE))
 		if watering and bearing["cell"] == Prologue.well():
 			var foot := world.interaction.well_cells()
 			top = Vector2(foot.get_center().x + (foot.size.x % 2) / 2.0, foot.end.y) * MapView.TILE - Vector2(0, WELL_TALL)
