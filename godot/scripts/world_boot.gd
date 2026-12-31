@@ -68,6 +68,7 @@ static func wake(world: World, flags: HarnessFlags) -> void:
 		HarnessBoot.boot(flags, GameState)
 	else:
 		GameState.boot(int(flags.value("--slot", "-1")))
+		Seasons.held = ""
 	Sound.set_soundtrack(GameState.settings.soundtrack)
 	Sound.apply_volumes()
 	# The keys, as the player bound them.
