@@ -350,7 +350,9 @@ func _beat(beat: Array, first: Npc, near: Array) -> void:
 			_tour.tween_interval(TourScene.seconds(2.6))
 		"*pet":
 			_tour.tween_callback(_pet_comes.bind(first))
-			_tour.tween_interval(TourScene.seconds(1.4))
+			_tour.tween_property(world.pet, "position:x", first.position.x, TourScene.seconds(1.1))
+			_tour.tween_callback(_pet_does.bind("sit", "down"))
+			_tour.tween_interval(TourScene.seconds(1.2))
 		"*all", "*near":
 			var some := _guests.values() if who == "*all" else near
 			_tour.tween_callback(func() -> void:
@@ -435,14 +437,19 @@ func _dog_takes() -> void:
 		_lead(_way(to, BanquetHall.DOORSTEP), trots, dog.hide, 0.0, 1.8), 0.0, 1.8)
 
 
-## The hero's own, out from under the table to look at who feeds it.
+## The hero's own, round the table's end to look at who feeds it; seen at once,
+## for it may have come in with them and still be fading up.
 func _pet_comes(to: Npc) -> void:
-	if world.pet == null:
-		return
 	_pet_was = world.pet.position
-	world.pet.position = to.position + Vector2(0, 34)
+	world.pet.position = to.position + Vector2(-56, 34)
 	world.pet.reset_physics_interpolation()
-	world.pet.sprite.play(Figures.pick(world.pet.sprite.sprite_frames, "sit", "down"))
+	world.pet.modulate.a = 1.0
+	world.pet.sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	_pet_does("walk", "right")
+
+
+func _pet_does(act: String, way: String) -> void:
+	world.pet.sprite.play(Figures.pick(world.pet.sprite.sprite_frames, act, way))
 
 
 # --- Small things -------------------------------------------------------------------
@@ -574,6 +581,7 @@ func close() -> void:
 			flame.process_mode = Node.PROCESS_MODE_INHERIT
 	if world.pet != null and _pet_was != Vector2.INF:
 		world.pet.position = _pet_was
+		world.pet.sprite.process_mode = Node.PROCESS_MODE_INHERIT
 	_table.process_mode = Node.PROCESS_MODE_INHERIT
 	_table.serve()
 	_table.linen("served")
