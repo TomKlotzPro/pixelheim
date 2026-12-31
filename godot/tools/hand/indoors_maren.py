@@ -1138,13 +1138,12 @@ def window_school(beans):
     """The tallest windows in the village. On the first one's sill six beans in six cups, and one is winning; on the other's what the class has found."""
     c = Cel(34, 34)
     c.rect(2, 3, 31, 24, C(T, 4)); c.rect(2, 3, 31, 3, C(T, 5)); c.rect(31, 4, 31, 24, C(T, 2)); c.rect(4, 5, 29, 22, C(OAK, 0))
-    rows = ['aaabaaba', 'aababaab', 'ababbbab', 'bbbcbbcb', 'cggcccgg', 'gGgggGgG']
-    glass = {**GLASS_IN, 'g': (C('grass', 4), C('blue', 0)), 'G': (C('grass', 3), C('ink', 2))}
+    rows = ['aaabaaba', 'aababaab', 'ababbbab', 'bbbcbbcb', 'cddcccdd', 'dedddede']
     for j, row in enumerate(rows):
         for i, q in enumerate(row):
             for dy in range(3):
                 for dx in range(3):
-                    c.map(5 + i * 3 + dx + (i > 3), 5 + j * 3 + dy, [q], glass)
+                    c.map(5 + i * 3 + dx + (i > 3), 5 + j * 3 + dy, [q], GLASS_IN)
     for x in (16, 17):
         c.rect(x, 4, x, 22, C(T, 4 if x == 16 else 2))
     for y in (11, 17):
