@@ -59,7 +59,7 @@ const STORES := {
 const DRESSING := {
 	"saltmere": [
 		{"art": "boat_sail", "cell": Vector2i(28, 26), "moored": true},
-		{"art": "boat", "cell": Vector2i(33, 30), "moored": true},
+		{"art": "boat", "cell": Vector2i(28, 30), "moored": true},
 		{"art": "nets", "cell": Vector2i(35, 20)},
 		{"art": "fish_rack", "cell": Vector2i(39, 21)},
 		{"art": "creels", "cell": Vector2i(44, 18)},
@@ -79,7 +79,7 @@ const DRESSING := {
 		# The mail ship lying off in deep water, a bell on the shoal before her,
 		# and the anchor she lost here once.
 		{"art": "ship", "cell": Vector2i(20, 31), "moored": true},
-		{"art": "buoy", "cell": Vector2i(36, 31), "moored": true},
+		{"art": "buoy", "cell": Vector2i(40, 31), "moored": true},
 		{"art": "anchor", "cell": Vector2i(39, 25)},
 	],
 	"greyhold": [

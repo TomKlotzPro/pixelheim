@@ -77,7 +77,7 @@ func path() -> Array:
 ## Whether the place `--map` names is there (none named: the hero's own).
 func has_place() -> bool:
 	var map := value("--map")
-	return map == "" or Depths.is_planned(map) or FileAccess.file_exists("res://assets/maps/%s.json" % map)
+	return map == "" or Homes.has(map) or Depths.is_planned(map) or FileAccess.file_exists("res://assets/maps/%s.json" % map)
 
 
 ## Whether these were meant for the harness and `--screenshot` is missing: the

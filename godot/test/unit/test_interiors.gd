@@ -5,7 +5,7 @@ extends GutTest
 ## nothing stands on another thing, and the way in, the keepers, whoever comes
 ## in of an evening and every fixture stay within reach.
 
-const ROOMS := {
+const OURS := {
 	"town_inn": ["town_inn", 1], "town_shop": ["town_shop", 1], "town_smith": ["town_smith", 1],
 	"town_alchemist": ["town_alchemist", 1], "town_hall": ["town_hall", 1],
 	"town_house": ["town_house", 1], "town_house@2": ["town_house", 2], "town_house@3": ["town_house", 3],
@@ -48,6 +48,15 @@ const TUCKED := [
 	["throne", "cloth_royal", "under its own canopy"],
 ]
 const STEPS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+## Every room, the folk's homes with ours (Homes; who lives in them and their
+## doors are test_homes').
+var ROOMS := {}
+
+
+func before_all() -> void:
+	ROOMS = OURS.duplicate()
+	for id: String in Homes.all():
+		ROOMS[id] = [id, 1]
 
 
 func _map(key: String) -> MapData:
@@ -93,9 +102,12 @@ func _beside(reach: Dictionary, cell: Vector2i) -> bool:
 
 
 ## The cells folk are given in a room: a keeper's, a settler's home, where one
-## comes of an evening.
+## comes of an evening, and where whoever lives there stands.
 func _folk(map_id: String) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
+	for row: Dictionary in Homes.of(map_id).get("folk", []):
+		if not row.has("bed"):
+			out.append(Homes.at([row["x"], row["y"]]))
 	for who: Dictionary in Npcs.townsfolk() + Npcs.recruits():
 		for at: Dictionary in [who, who.get("evening", {}), who.get("home", {})]:
 			if at.get("mapId", "") == map_id:
@@ -109,8 +121,9 @@ func test_every_shell_is_as_large_as_its_room() -> void:
 	for key: String in ROOMS:
 		var map := _map(key)
 		var shell: String = RoomArt.layouts()[key]["shell"]
-		assert_true(WorldArt.has("shells", shell), "%s's shell %s" % [key, shell])
-		assert_eq(WorldArt.size("shells", shell), (map.size + Vector2i.DOWN) * RoomArt.TILE, "%s: its cells and a row over them" % key)
+		var sheet := RoomArt.shells(RoomArt.layouts()[key])
+		assert_true(WorldArt.has(sheet, shell), "%s's shell %s" % [key, shell])
+		assert_eq(WorldArt.size(sheet, shell), (map.size + Vector2i.DOWN) * RoomArt.TILE, "%s: its cells and a row over them" % key)
 		var inside := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] != "wall" and not map.grid[cell].begins_with("door"))
 		assert_eq(inside.size(), (map.size.x - 4) * (map.size.y - 4), "%s: a stub or a notch inside its walls" % key)
 		# Whole between the HUD's lines; the castle's hall is taller, and there

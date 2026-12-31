@@ -1,5 +1,5 @@
 """The people of the game: a body to breathe and walk with, for heads and clothes of their own (folk_looks.py).
-`python folk.py [names]` draws <look>.png (and _lit) and folk.json in assets/world/folk/: 48 x 48 cells, the ground line at y 40,
+`python folk.py [names]` draws <look>.png (and _lit), abed.png (their heads on a pillow) and folk.json in assets/world/folk/: 48 x 48 cells, the ground line at y 40,
 a row a facing (front, side to the right, back); idle 0-3, walk 4-9, give 10-11, the task 12-15 (the front's, or all three rows'),
 glad 16-19 and grave 20-21 (the breath again, with another face), for whoever has a `sit`, seated 22-25, and for whoever has a `lies`, on the ground, two more."""
 import json, os, sys
@@ -462,6 +462,22 @@ def giving(who, facing):
     return who.get('give', first[1] if first[0] in busy else first[0]) if facing == 0 else (first[1] if first[0] in busy else first[0])
 
 
+PILLOW = 24, 18  # a head on a pillow (abed.png): its cell, the middle of it MID's, its chin on the last row
+ABED = 8         # how many of them a line, their eyes open, then shut
+
+
+def pillowed(who, eyes=None):
+    """Their head by itself, from the front; what of a beard hangs under the chin goes under the covers."""
+    k, c = key(who), Cel(*PILLOW)
+    dx, rows = who['head'][0] if isinstance(who['head'][0], tuple) else (0, who['head'][0])
+    rows = patched(who.get('heads', {}).get(eyes, rows), who.get('faces', {}).get(eyes, ()))
+    head = shape(shut(rows) if eyes == 'shut' else rows, MID - (wide(rows) + 1) // 2 + dx, 0, k)
+    head.c = tidy(head.c, head.a & (head.c // 8 == k['h'] // 8))
+    c.put(head, PILLOW[0] // 2 - MID, PILLOW[1] - len(rows) + who.get('drop', 0))
+    c.outline()
+    return c
+
+
 def laid(who, f):
     """Flat on the ground under what fell on them, their head up (a look's `lies`): the far arm out, the body, the head, the arm they lean on."""
     k, c = key(who), Cel(CELL, CELL)
@@ -513,6 +529,9 @@ if __name__ == '__main__':
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
         grid(os.path.join(HERE, name), cels, worn())
+    heads = [[pillowed(w), pillowed(w, 'shut')] for w in WHO.values()]
+    heads += [[Cel(*PILLOW)] * 2] * (-len(heads) % ABED)
+    grid(os.path.join(HERE, 'abed'), [sum(heads[i:i + ABED], []) for i in range(0, len(heads), ABED)], worn())
     facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'salute': 1} if 'salute' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')

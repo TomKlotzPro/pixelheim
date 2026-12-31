@@ -30,13 +30,21 @@ static func still(folk: Array) -> Dictionary:
 	return out
 
 
-## Who lives on this map now: tier-gated townsfolk and recruits.
+## Who lives on this map now: tier-gated townsfolk and recruits; in somebody's
+## home (Homes), who of them has gone in, and its own.
 func folk_of(data: MapData) -> Array:
+	if Homes.has(data.id):
+		var street := Homes.outside(data.id)
+		return Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
+	return _living(data.id)
+
+
+func _living(map_id: String) -> Array:
 	var day := Gathering.day_of(GameState.world.steps)
-	var folk := on(data.id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day)
+	var folk := on(map_id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day)
 	# Someone out from the village to see a healed lamp (PIX-324).
-	var out_to_see := Lamps.visitors(Lamps.now(data.id), day)
-	if Company.walks_on(data.id, GameState.progression):
+	var out_to_see := Lamps.visitors(Lamps.now(map_id), day)
+	if Company.walks_on(map_id, GameState.progression):
 		# Not Bram by a lamp while he walks behind the hero.
 		var him: String = Npcs.by_id(String(Company.data()["npc"]), [])["name"]
 		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
@@ -44,8 +52,35 @@ func folk_of(data: MapData) -> Array:
 	# Someone by the road today (PIX-625), away from home while they wait,
 	# those at the crown's court this morning, by the Frostgate's fires, and at
 	# the evening of the four gifts.
-	folk = Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState)
-	return FourGifts.placed(Climb.placed(folk, data.id, GameState.progression), data.id, GameState)
+	folk = Court.placed(WaysideMoments.placed(folk, map_id, WaysideMoments.today()), map_id, GameState)
+	return FourGifts.placed(Climb.placed(folk, map_id, GameState.progression), map_id, GameState)
+
+
+## Whether folk of map `map_id` are home for the night: after dark, but a festival
+## goes on: nobody goes home before one. A season's feast is one from its table's
+## hour to midnight.
+static func bedtime(map_id: String) -> bool:
+	return DayNight.is_night(GameState.world.steps) and not (feasting(map_id) and Crowd.up_late(DayNight.minute_of(GameState.world.steps)))
+
+
+static func feasting(map_id: String) -> bool:
+	return map_id == "town" and (GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE \
+		or DayNight.minute_of(GameState.world.steps) >= YearSquare.SERVED and Almanac.feast(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)) != "")
+
+
+## Whether the villager `npc` of map `map_id` has gone in for the night: whoever
+## wanders by day, or has a bed we know of (Homes); not one out for the evening,
+## nor one the hero's leads and letters wait on, who stays up wherever they live.
+## Who keeps hours of their own is in outside them.
+static func gone_in(npc: Dictionary, map_id: String) -> bool:
+	if npc.has("hours"):
+		return not Crowd.about(npc, DayNight.minute_of(GameState.world.steps))
+	return bedtime(map_id) and _has_home(npc) and not Evenings.out(npc, GameState.progression, GameState.settlement, GameState.world.steps) \
+		and npc["id"] not in Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
+
+
+static func _has_home(npc: Dictionary) -> bool:
+	return npc.get("wander", false) or Homes.has_bed(npc["id"]) and not npc.has("hours")
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -246,12 +281,13 @@ func beside() -> Dictionary:
 func keep_hours(arriving := false) -> void:
 	var map: MapData = world.map
 	var minute := DayNight.minute_of(GameState.world.steps)
-	# A festival goes on after dark: nobody goes home before one. A season's
-	# feast is one from its table's hour to midnight.
-	var fete: bool = map.id == "town" and GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE \
-		or map.id == "town" and minute >= YearSquare.SERVED and Almanac.feast(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)) != ""
-	var night := DayNight.is_night(GameState.world.steps) and not (fete and Crowd.up_late(minute))
+	var fete := feasting(map.id)
+	var night := bedtime(map.id)
 	world.view.set_night(Weather.lamps_lit(world.map, GameState.world.steps))
+	# In somebody's home they are who was in as the hero came (Homes.folk).
+	if Homes.has(map.id):
+		GameState.world.evenings.clear()
+		return
 	var rig: CameraRig = world.camera_rig
 	var tile: float = world.TILE
 	# At dusk, and all day on a festival, the town's folk walk to the square
@@ -259,7 +295,6 @@ func keep_hours(arriving := false) -> void:
 	# who stand put there (PIX-627: one stood between Morvax and the barker).
 	var gathering: bool = map.id == "town" and not night and GameState.progression.prologue == Prologue.DONE \
 		and (DayNight.is_dusk(GameState.world.steps) or fete)
-	# Whoever the hero's leads and letters wait on stays up, wherever they live.
 	var waited := Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post) if night else ([] as Array[String])
 	var folk: Array[Npc] = []
 	var standing := {}
@@ -300,7 +335,7 @@ func keep_hours(arriving := false) -> void:
 				villager.set_away(false, villager.cell)
 				villager.gather_at = villager.home
 			continue
-		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
+		if not _has_home(villager.data) and not id.begins_with("worker_"):
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
 		var lesson := School.lesson(id, GameState.settlement, minute) if map.id == "town" and not night and not gathering else {}

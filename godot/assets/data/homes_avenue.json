@@ -1,0 +1,75 @@
+{
+  "about": "The homes of the folk (Homes): the guildhall and the playhouse, over the river.",
+  "homes": [
+    {
+      "id": "town_guildhall",
+      "bare": true,
+      "mapId": "town",
+      "door": [89, 18],
+      "name": "The guildhall",
+      "shell": "alchemist",
+      "yard": {
+        "land": "grass",
+        "paving": {"2": "gravel"},
+        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+      },
+      "pieces": [
+        ["window", 3, 0, 6],
+        ["wall_lamp", 5, 0, 2],
+        ["wall_lamp", 10, 0, -4],
+        ["window", 14, 0, 12],
+        ["rug_green", 5, 3, 8],
+        ["door_mat", 8, 9],
+        ["bed_straw", 2, 2],
+        ["books_pile", 3, 2, 3],
+        ["hearth_home", 7, 2],
+        ["log_basket", 9, 2, 6],
+        ["armchair", 9, 4, 2, 4],
+        ["shelf_books", 16, 2, 3],
+        ["plant_1", 17, 8],
+        ["chair_right", 11, 7, 5, 2],
+        ["table_round_2", 12, 7],
+        ["chair_left", 14, 7, -5, 2],
+        ["barrel", 2, 9],
+        ["crate", 3, 9, 3],
+        ["shelf_jars", 15, 5]
+      ],
+      "folk": [{"who": "gudrun", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+    },
+    {
+      "id": "town_playhouse",
+      "bare": true,
+      "mapId": "town",
+      "door": [103, 18],
+      "name": "The playhouse",
+      "shell": "alchemist",
+      "yard": {
+        "land": "grass",
+        "paving": {"2": "gravel"},
+        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+      },
+      "pieces": [
+        ["window", 3, 0, 6],
+        ["wall_lamp", 5, 0, 2],
+        ["wall_lamp", 10, 0, -4],
+        ["window", 14, 0, 12],
+        ["rug_green", 5, 3, 8],
+        ["door_mat", 8, 9],
+        ["bed_straw", 2, 2],
+        ["books_pile", 3, 2, 3],
+        ["hearth_home", 7, 2],
+        ["log_basket", 9, 2, 6],
+        ["armchair", 9, 4, 2, 4],
+        ["shelf_books", 16, 2, 3],
+        ["plant_1", 17, 8],
+        ["chair_right", 11, 7, 5, 2],
+        ["table_round_2", 12, 7],
+        ["chair_left", 14, 7, -5, 2],
+        ["barrel", 2, 9],
+        ["crate", 3, 9, 3],
+        ["shelf_jars", 15, 5]
+      ],
+      "folk": [{"who": "auberon", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+    }
+  ]
+}

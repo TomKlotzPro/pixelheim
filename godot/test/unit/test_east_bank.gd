@@ -49,14 +49,14 @@ func test_the_avenue_and_the_esplanade_are_open_ground() -> void:
 
 
 ## Each house stands once its age is built, on the plot staked out all through
-## that age, its shut door onto ground one walks to.
+## that age, its door onto ground one walks to (what is behind it: test_homes).
 func test_the_quarter_comes_with_its_ages() -> void:
 	for age in Town.MAX_TIER + 1:
 		var map := _town(age)
 		var reached := _reached(map, map.spawn)
 		var plots := Town.plots(Town.projects_through(age))
 		for door: Vector2i in QUARTER:
-			assert_eq(map.tile_at(door) == "door_shut", age >= QUARTER[door], "age %d: the house at %s" % [age, door])
+			assert_eq(map.tile_at(door).begins_with("door"), age >= QUARTER[door], "age %d: the house at %s" % [age, door])
 			assert_eq(plots.any(func(plot: Dictionary) -> bool: return plot["rect"].has_point(door)), age == QUARTER[door] - 1, "age %d: %s staked out" % [age, door])
 			if age >= QUARTER[door]:
 				assert_true(reached.has(door + Vector2i.DOWN), "age %d: up to the door at %s" % [age, door])

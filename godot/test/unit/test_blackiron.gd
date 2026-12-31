@@ -78,5 +78,5 @@ func test_the_huts_stand_on_the_valleys_ash() -> void:
 	var map := MapData.load_by_id("blackiron")
 	for cell: Vector2i in map.grid:
 		var tile: String = map.grid[cell]
-		if tile.begins_with("roof") or tile == "door_shut":
+		if tile.begins_with("roof") or tile.begins_with("door"):
 			assert_eq(PunyTerrain.toned_as(tile, map.region_at(cell)), "ash", "%s: %s" % [cell, tile])

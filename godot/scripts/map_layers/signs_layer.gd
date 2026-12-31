@@ -19,7 +19,8 @@ func build(view: MapView, slices: Slicer) -> void:
 			DungeonLayer.light_way_out(view, cell))
 
 
-## What each signed door says: the place's name and who keeps it.
+## What each signed door says: the place's name and who keeps it; and at a home's,
+## whose it is.
 static func _read_doors(view: MapView) -> void:
 	view.door_signs = []
 	var ruins: Array[Dictionary] = []
@@ -30,6 +31,11 @@ static func _read_doors(view: MapView) -> void:
 		var target: Dictionary = view.data.portals.get(door, {})
 		var told := ShopSign.about(sign_def["label"], String(target.get("mapId", "")), GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
 		view.door_signs.append({"door": door, "name": told["name"], "about": told["about"], "label": sign_def["label"], "node": null})
+	for id: String in Homes.all():
+		var home := Homes.of(id)
+		var door := Homes.at(home["door"])
+		if home["mapId"] == view.data.id and home.has("name") and (view.data.portals.has(door) or Homes.entered_by(view, door) != ""):
+			view.door_signs.append({"door": door, "name": home["name"], "about": home.get("says", ""), "label": "", "node": null, "over": float(home.get("over", TILE))})
 
 
 ## What the story leaves on a wall to be read (Letters.drawn_on): Morvax's

@@ -12,7 +12,7 @@ extends Node2D
 
 ## The lands a yard may lie in, by their rows of the ground's inks
 ## (meadow.gdshaderinc's LAND_*); and the rock Morvax's forge is cut in.
-const LANDS := {"grass": 0, "snow": 6, "rock": -1}
+const LANDS := {"grass": 0, "mire": 5, "snow": 6, "ash": 7, "mine": 13, "wood": 14, "rock": -1}
 const ROCK := "res://assets/world/forge_rock.png"
 ## The light on that rock, at every hour the same: no day comes down there.
 const ROCK_LIGHT := Color(0.72, 0.65, 0.62)

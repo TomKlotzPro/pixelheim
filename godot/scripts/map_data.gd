@@ -42,12 +42,15 @@ var pieces := {}
 var notes := {}
 
 
-## A map by its id: its JSON, or a region dungeon's planned floor laid out
-## (PIX-255); a floor of a dungeon dressed with its stairs (Depths).
+## A map by its id: its JSON with the doors of its homes open, a home's room
+## (Homes), or a region dungeon's planned floor laid out (PIX-255); a floor of a
+## dungeon dressed with its stairs (Depths).
 static func load_by_id(map_id: String) -> MapData:
+	if Homes.has(map_id):
+		return Homes.room(map_id)
 	if Depths.is_planned(map_id):
 		return Depths.dress(Depths.generate(map_id))
-	return Depths.dress(load_from("res://assets/maps/%s.json" % map_id))
+	return Homes.open_doors(Depths.dress(load_from("res://assets/maps/%s.json" % map_id)))
 
 
 ## The map as the town has grown: the village is its base map with every
@@ -59,6 +62,7 @@ static func load_tiered(map_id: String, projects: Array, house_tier: int) -> Map
 		var patches := Town.town_patches(projects)
 		for cell: Vector2i in patches:
 			town.grid[cell] = patches[cell]
+		Homes.open_doors(town, house_tier)
 		# A burnt house has no way in (PIX-146).
 		for ruin: Dictionary in Town.ruins(projects):
 			town.portals.erase(ruin["door"])

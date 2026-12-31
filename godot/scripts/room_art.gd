@@ -32,7 +32,18 @@ static var _layouts := {}
 
 
 static func is_room(map_id: String) -> bool:
-	return map_id in ROOMS or map_id in WINGS
+	return map_id in ROOMS or map_id in WINGS or Homes.has(map_id)
+
+
+## Whether `map_id` is a room under the village's sky, its rain on the roof and its
+## hour at the windows.
+static func in_village(map_id: String) -> bool:
+	return map_id.begins_with("town_") or map_id == PetHome.ROOM or map_id in WINGS
+
+
+## Whether a foot in the room `map_id` finds flags under it, not boards.
+static func is_stone(map_id: String) -> bool:
+	return map_id in STONE_ROOMS or Homes.of(map_id).get("floor", "") == "stone"
 
 
 ## Whether `map_id` is under the hero's own roof: E on its furniture, its
@@ -45,10 +56,12 @@ static func at_home(map_id: String) -> bool:
 ## tier): its `shell`, its `pieces` ([name, x, y, dx, dy]: the upper left of
 ## its cells and how many pixels it stands off them; a hung one's y is the
 ## wall's), and what each improvement of the house stands there (`improved`,
-## "<id>:<step>").
+## "<id>:<step>"). The folk's homes are laid out in their own rows (Homes), out
+## of pictures of their own besides (`sheet`).
 static func layouts() -> Dictionary:
 	if _layouts.is_empty():
 		_layouts = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/interiors.json"))
+		_layouts.merge(Homes.all())
 	return _layouts
 
 
@@ -106,8 +119,13 @@ static func placed(room_key: String, name: String) -> Rect2i:
 static func standing(room_key: String, name: String) -> Dictionary:
 	for laid: Array in layouts().get(room_key, {}).get("pieces", []):
 		if laid[0] == name:
-			return piece(laid)
+			return piece(laid, layouts()[room_key].get("sheet", ""))
 	return {}
+
+
+## The sheet the shell of `room` (a layout, a plan) is drawn on.
+static func shells(room: Dictionary) -> String:
+	return room["sheet"] if room.get("sheet", "") != "" and WorldArt.has(room["sheet"], room["shell"]) else "shells"
 
 
 ## Where `name` stands in the castle's hall as the hero has it; empty on any
@@ -116,12 +134,12 @@ static func in_hall(world: World, name: String) -> Rect2i:
 	return placed(HOME + world.map.variant, name) if world.map != null and world.map.id == HOME else Rect2i()
 
 
-## A layout's line as a piece: its name and family, how it is there ("stands",
-## "hung" or "flat"), the cells it takes and its foot, in the room's pixels. A
-## hung one's foot is the wall's, where it meets the floor.
-static func piece(laid: Array) -> Dictionary:
+## A layout's line as a piece: its name and family (the room's `own` sheet first),
+## how it is there ("stands", "hung" or "flat"), the cells it takes and its foot,
+## in the room's pixels. A hung one's foot is the wall's, where it meets the floor.
+static func piece(laid: Array, own := "") -> Dictionary:
 	var name: String = laid[0]
-	var family: String = FAMILIES.filter(func(sheet: String) -> bool: return WorldArt.has(sheet, name))[0]
+	var family: String = own if own != "" and WorldArt.has(own, name) else FAMILIES.filter(func(sheet: String) -> bool: return WorldArt.has(sheet, name))[0]
 	var said := WorldArt.about(family, name)
 	var cells: Array = said.get("cells", [1, 1])
 	var size := Vector2i(int(cells[0]), maxi(1, int(cells[1])))
@@ -146,7 +164,8 @@ static func piece(laid: Array) -> Dictionary:
 ## [the cells it took]}, "shows": how many arms the weapon rack holds}.
 static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Rect2i] = []) -> Dictionary:
 	var layout: Dictionary = layouts()[room_key]
-	var out := {"shell": layout["shell"], "yard": layout.get("yard", {}), "pieces": [], "blocked": [], "over": {}, "corners": {}, "shows": 0}
+	var own: String = layout.get("sheet", "")
+	var out := {"shell": layout["shell"], "sheet": own, "yard": layout.get("yard", {}), "pieces": [], "blocked": [], "over": {}, "corners": {}, "shows": 0}
 	var bought := improved(room_key, steps)
 	var laid: Array = []
 	for id: String in bought:
@@ -155,7 +174,7 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 	laid.append_array((layout["pieces"] as Array).map(func(line: Array) -> Array: return [line, ""]))
 	var taken := {}
 	for one: Array in laid:
-		var set_down := piece(one[0])
+		var set_down := piece(one[0], own)
 		var id: String = one[1]
 		set_down["of"] = id
 		var cells: Array[Vector2i] = []

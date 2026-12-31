@@ -71,7 +71,7 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 	root.add_child(MapView.dark_beyond(data))
 	root.add_child(_yard(view, data))
 	var frost := _stair_frost(view, data, root)
-	_lay_shell(root, view.room["shell"], frost)
+	_lay_shell(root, view.room, frost)
 	for way: String in ["flat", "hung"]:
 		for piece: Dictionary in view.room["pieces"]:
 			if piece["way"] != way or FourGifts.still_to_come(piece, GameState):
@@ -144,9 +144,10 @@ static func _iced(frost: ShaderMaterial) -> ShaderMaterial:
 ## The room's shell, a row above its cells (the back wall's coping), in blocks
 ## no wider than a tile layer's: a canvas item takes only so many lights
 ## (Lights.PER_ITEM), and a room's candles are many.
-static func _lay_shell(root: Node2D, shell: String, frost: ShaderMaterial) -> void:
-	var whole := WorldArt.texture("shells", shell)
-	var size := WorldArt.size("shells", shell)
+static func _lay_shell(root: Node2D, room: Dictionary, frost: ShaderMaterial) -> void:
+	var family := RoomArt.shells(room)
+	var whole := WorldArt.texture(family, room["shell"])
+	var size := WorldArt.size(family, room["shell"])
 	var block := MapView.LIGHT_BLOCK * TILE
 	for y in range(0, size.y, block):
 		for x in range(0, size.x, block):

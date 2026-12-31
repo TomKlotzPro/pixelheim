@@ -1,0 +1,10 @@
+# The folk's homes (Homes): in by the door, the hours of whoever lives there,
+# out again onto the step.
+homes-in | --map town --at 21,12 --town-tier 1 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_maren cell=\(8,.8\) household=home_maren_cat | homes rooms
+homes-evening | --map town_maren --at 8,7 --town-tier 1 --day 3 --hour 20:30 | household=elder | homes rooms
+homes-abed | --map town_maren --at 8,7 --town-tier 1 --day 3 --hour 23:30 | household=elder:abed | homes rooms
+homes-out | --map town_maren --at 8,8 --town-tier 1 --day 3 --hour 11:00 --walk d,d --keys wait,wait,wait,wait | map=town cell=\(21,.1[1-3]\) | homes rooms
+# A house on a road's edge has no door to walk through: E takes one in.
+homes-hut | --map overworld --at 19,49 --built waystation_saltmere --day 3 --hour 11:00 --walk u --keys e,wait,wait,wait,wait | map=home_hut_saltmere | homes rooms
+# Half a house has no way in.
+homes-no-hut | --map overworld --at 19,49 --day 3 --hour 11:00 --walk u --keys e,wait,wait | map=overworld | homes rooms

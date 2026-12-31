@@ -136,8 +136,32 @@ func _ready() -> void:
 	# Laid down after the body is sized from their standing head (body_of).
 	if Prologue.pinned(data, GameState.progression.prologue):
 		_pin()
+	if data.has("lies_in"):
+		_lie()
 	# Their mark's rank from the start, for Folk to let it show (few_marks).
 	_refresh_mark()
+
+
+## One breath in, or out, of somebody asleep.
+const BREATH_S := 1.6
+
+
+## Asleep in their bed (Homes), a piece of the room's plan: their head on its
+## pillow, the covers up to the chin and breathing; still with Reduce motion.
+func _lie() -> void:
+	sprite.hide()
+	body.disabled = true
+	unmarked = true
+	var bed := SleepScene.Lying.new(data["lies_in"], Figures.pillowed(Faces.drawn_as(data["sprite"])))
+	bed.position = Vector2.ZERO
+	add_child(bed)
+	if GameState.settings.reduce_motion:
+		return
+	var breath := create_tween().set_loops()
+	for drawn: int in [1, 0]:
+		breath.tween_callback(bed.lie.bind(1.0, 1.0, true, drawn)).set_delay(BREATH_S)
+	# Two in two beds don't breathe as one.
+	breath.custom_step(Npcs.id_hash(data["id"]) % 8 * BREATH_S / 4.0)
 
 
 ## Lying pinned under a burning beam on the Night of Ash (PIX-515: Bram
@@ -529,7 +553,7 @@ func _walk_to_square() -> void:
 
 func _stay_put() -> void:
 	set_process(false)
-	set_physics_process(data["pose"] == "dance")
+	set_physics_process(data.get("pose", "") == "dance")
 
 
 func _seen(at: Vector2) -> bool:

@@ -161,7 +161,8 @@ func test_each_project_changes_the_town_at_once() -> void:
 	for tier in range(1, 5):
 		var map := MapData.load_tiered("town", Town.projects_through(tier), 1)
 		assert_eq(map.id, "town")
-		assert_eq(map.portals.keys().size(), base.portals.keys().size(), "age %d keeps every door" % tier)
+		for door: Vector2i in base.portals:
+			assert_true(map.portals.has(door), "age %d keeps the door at %s" % [tier, door])
 		for cell: Vector2i in map.portals:
 			assert_true(map.is_walkable(cell), "age %d door %s blocked" % [tier, cell])
 	for tier in range(1, 4):

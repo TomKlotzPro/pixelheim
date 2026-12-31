@@ -1373,7 +1373,7 @@ static func ambience_for(map_id: String, region := "", night := false, rain := f
 	if map_id == "town_smith":
 		return "smithy"
 	if rain:
-		if map_id.begins_with("town_") or map_id == PetHome.ROOM or map_id in RoomArt.WINGS:
+		if RoomArt.in_village(map_id):
 			return "rain_inside"
 		return "rain_forest" if map_id == "deepwood" or region == "forest" else "rain"
 	match map_id:

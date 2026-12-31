@@ -34,19 +34,20 @@ func _load(file_id: String) -> MapData:
 	return MapData.load_by_id(file_id)
 
 
-## Every map a hero can stand on: each file, and each dungeon floor the
-## depths plan rather than draw.
+## Every map a hero can stand on: each file, each dungeon floor the depths
+## plan rather than draw, and each home made from its row.
 func _every_map() -> Array[String]:
 	var out := _files()
 	for dungeon_id: String in Depths.dungeons():
 		for floor_def: Dictionary in Depths.floors(dungeon_id):
 			if Depths.is_planned(String(floor_def["mapId"])):
 				out.append(String(floor_def["mapId"]))
+	out.append_array(Homes.all().keys())
 	return out
 
 
 func _exists(map_id: String) -> bool:
-	return FileAccess.file_exists("%s/%s.json" % [MAPS_DIR, map_id]) or Depths.is_planned(map_id)
+	return FileAccess.file_exists("%s/%s.json" % [MAPS_DIR, map_id]) or Depths.is_planned(map_id) or Homes.has(map_id)
 
 
 func test_the_maps_folder_holds_every_map() -> void:
