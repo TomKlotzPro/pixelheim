@@ -138,9 +138,13 @@ func step_fight() -> void:
 	# `pack` (PIX-340): the rest of its pack round it, all on the hunt.
 	var pack: Array[Node] = [opponent]
 	if flags.has("pack"):
-		# `--pack-size N` (PIX-492): that many, a second pair a cell on.
-		for i in int(flags.value("--pack-size", str(Foes.PACK_SIZE))) - 1:
-			pack.append(world.foes.spawn_enemy(foe, at + [Vector2i.DOWN, Vector2i.UP][i % 2] + Vector2i(i / 2, 0), world.map.region_at(at)))
+		# `--pack-size N` (PIX-492): that many, a second pair a cell on, each
+		# where it walks straight from the first (by the village's wall two
+		# stood behind it), so back past the first where a wall stops them.
+		for i in range(0, 16):
+			var cell: Vector2i = at + [Vector2i.DOWN, Vector2i.UP][i % 2] + Vector2i([0, 1, 2, 3, -1, -2, -3, -4][i / 2], 0)
+			if pack.size() < int(flags.value("--pack-size", str(Foes.PACK_SIZE))) and Packs.walks_straight(world.map, MapView.center(at), MapView.center(cell)):
+				pack.append(world.foes.spawn_enemy(foe, cell, world.map.region_at(at)))
 		for member in pack:
 			member.notice()
 	# `--foe-left S` (PIX-288): the fight already on, the foe hunting the
