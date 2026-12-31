@@ -142,7 +142,20 @@ func test_the_keys_hang_one_piece_and_take_one_down() -> void:
 	_key("interact")
 	assert_eq(_hung(), [])
 	assert_has(_in_pack(), "mage_robe")
-	assert_eq(page.spot, "change", "and what's chosen is there to be chosen")
+	assert_true(page.resting, "and nothing is chosen on a bare stand")
+
+
+func test_piece_after_piece_comes_down_and_an_e_too_many_undresses_nobody() -> void:
+	_give("leather_cap", true)
+	_hang("iron_helm")
+	_hang("iron_armor")
+	await _open()
+	page._choose("head")
+	_key("interact")
+	assert_eq([_hung(), page.spot], [["iron_armor"], "body"], "the next one chosen")
+	_key("interact")
+	_key("interact")
+	assert_eq([_hung(), _worn("head"), page.spot, page.resting], [[], "leather_cap", "change", false], "chosen, no more")
 
 
 func test_all_of_it_comes_down() -> void:

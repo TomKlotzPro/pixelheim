@@ -53,7 +53,10 @@ func _refresh() -> void:
 	rows = _rows()
 	selected = clampi(selected, 0, maxi(0, rows.size() - 1))
 	if not spot in _spots() and (spot != "" or rows.is_empty()):
-		spot = "change"
+		# Down: the next piece is chosen, or nothing once the stand is bare,
+		# where an E too many would undress the hero.
+		spot = _spots()[0]
+		resting = spot == "change"
 	_places()
 	_order()
 	_tell(status.text)
