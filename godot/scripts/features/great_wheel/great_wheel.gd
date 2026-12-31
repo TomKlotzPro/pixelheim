@@ -4,8 +4,8 @@ extends Node2D
 ## The great wheel over Blackiron's mine, the one the title shows afar, on the
 ## rock beside the gate: its tower, the wheel between the two sides of it, the
 ## winding house and the rope (tools/hand/headframe.py). While something lives
-## below it stands, its rope slack and a crow on its rim; once the Seam Warden is
-## down it turns by day, slow and heavy, runs down as the shift ends and stands
+## below it stands, its rope slack and a crow on its rim; once the Seam Warden has
+## left it turns by day, slow and heavy, runs down as the shift ends and stands
 ## the night under its lamp (PitShift has the hours). A picture a step of its
 ## turn, never a turned picture. It blocks nothing.
 
