@@ -266,11 +266,11 @@ def mitten(c, x, y, h, ramp, t, left):
 def mittens_line():
     """Every size there is, smallest first; and one pair over that nobody on the pass will own up to."""
     c = Cel(82, 34)
-    sag = lambda x: 8 + int(round(1.6 * np.sin((x - 3) / 75 * np.pi)))
+    sag = lambda x: 10 + int(round(1.6 * np.sin((x - 3) / 75 * np.pi)))
     for x in range(3, 79):
         c.dot(x, sag(x), C('hide', 4)); c.dot(x, sag(x) + 1, C(T, 0))
     for x in (3, 78):
-        c.dot(x, 7, C(IRON, 4)); c.dot(x, 8, C(IRON, 1))
+        c.dot(x, 9, C(IRON, 4)); c.dot(x, 10, C(IRON, 1))
     x = 7
     for h, ramp, t in ((5, 'madder', 2), (6, 'woad', 2), (7, 'straw', 1), (8, 'moss', 2), (15, 'pelt', 3)):
         w = max(3, round(h * .62)); thumb = max(1, w // 4)

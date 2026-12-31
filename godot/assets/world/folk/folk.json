@@ -119,5 +119,7 @@
   "gudrun": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
   "osmund": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4},
   "prudence": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
-  "tilly": {"build": "child", "task": 4, "fps": 4, "stride": 4}
+  "tilly": {"build": "child", "task": 4, "fps": 4, "stride": 4},
+  "home_frost_hermit": {"build": "bent", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "home_frost_brother": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true}
 }

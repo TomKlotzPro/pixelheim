@@ -57,14 +57,14 @@
         {"who": "frost_linnea", "hours": [22.5, 6], "bed": [16, 2], "line": "Linnea is asleep. The bed was warm when she got in. It always is."},
         {
           "id": "home_skis_brother",
-          "sprite": "crowd_reader",
+          "sprite": "home_frost_brother",
           "hours": [6, 18],
           "bed": [16, 2],
           "line": "Linnea's brother. He takes the post over the pass by night, and snores it all the way back by day."
         },
         {
           "id": "home_skis_brother_up",
-          "sprite": "crowd_reader",
+          "sprite": "home_frost_brother",
           "hours": [18, 19],
           "x": 9,
           "y": 7,
@@ -133,7 +133,7 @@
       "folk": [
         {
           "id": "home_robin_hermit",
-          "sprite": "crowd_elder",
+          "sprite": "home_frost_hermit",
           "hours": [6, 18],
           "x": 9,
           "y": 5,
@@ -144,7 +144,7 @@
         },
         {
           "id": "home_robin_hermit_late",
-          "sprite": "crowd_elder",
+          "sprite": "home_frost_hermit",
           "hours": [18, 22.5],
           "x": 9,
           "y": 5,
@@ -155,7 +155,7 @@
         },
         {
           "id": "home_robin_hermit_abed",
-          "sprite": "crowd_elder",
+          "sprite": "home_frost_hermit",
           "hours": [22.5, 6],
           "bed": [2, 2],
           "line": "The hermit is asleep. The robin isn't. It has thought of something, and is wondering whether to wake him."
@@ -209,7 +209,7 @@
         ["bunk_blue", 18, 2],
         ["bunk_made", 20, 2],
         ["hearth_open", 9, 5],
-        ["tub_toes", 8, 6],
+        ["tub_toes", 8, 6, -4, 5],
         ["seat_fur", 7, 6],
         ["table_pass", 18, 6],
         ["stool", 18, 8],
@@ -271,7 +271,8 @@
         "antlers_coats": "Antlers for coat hooks. Each has a tag saying where it was found and, underlined, that it was found.",
         "hearth_open": "The pot has been on since the first snow. He never empties it, he only adds. By now it has opinions.",
         "pegs_lost": "A peg over every bunk, with a name on it. The last one has no name yet, only dry socks."
-      }
+      },
+      "tucked": [["seat_fur", "tub_toes"], ["tub_toes", "seat_fur"]]
     }
   ]
 }
