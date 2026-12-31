@@ -161,3 +161,10 @@ func test_the_hero_is_with_them_once_near_and_no_longer_once_gone() -> void:
 	var foes := battle.standing()
 	battle.free()
 	assert_true(foes.all(func(foe: Enemy) -> bool: return foe.is_queued_for_deletion()), "with the company go its foes")
+
+
+func test_one_who_shouts_alone_is_let_finish_and_two_are_quick() -> void:
+	for id: String in ["goblins", "bones"]:
+		var battle := _battle(id, Vector2i(1, 1))
+		assert_almost_eq(battle._shout("hail"), 0.1 + (RealmBattle.ANSWERS_S if id == "goblins" else RealmBattle.GOES_ON_S), 0.01, id)
+		battle.free()

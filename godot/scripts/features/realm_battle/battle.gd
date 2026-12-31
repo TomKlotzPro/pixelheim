@@ -21,8 +21,10 @@ const MUSIC_FROM := 13.0 * MapView.TILE
 ## How far off, across and down, whoever leads them hails the hero: well within the
 ## screen, for all of it to be read.
 const HAILS := Vector2(8.5, 6.0) * MapView.TILE
-## The second half of what two of them shout, after the first.
+## The second half of what two of them shout, after the first; and of what one
+## says alone, once the first is gone from over their head.
 const ANSWERS_S := 1.3
+const GOES_ON_S := 2.1
 ## The camp hears them coming from so far, or after so long.
 const HEARD := 5.5 * MapView.TILE
 const HEARD_AFTER := 6.0
@@ -262,18 +264,24 @@ func _with_them(left: Array[Enemy], away: bool) -> bool:
 	var off := (captain.global_position - hero.global_position).abs()
 	if not _hailed and not away and off.x < HAILS.x and off.y < HAILS.y:
 		_hailed = true
-		_shout("hail")
+		var said := _shout("hail")
 		if Realm.just_left(GameState):
-			get_tree().create_timer(ANSWERS_S * numbers["hail"].size() + 0.6, false).timeout.connect(soldiers[-1].say.bind(Battles.data()["short_cut"], true))
+			get_tree().create_timer(said + GOES_ON_S, false).timeout.connect(soldiers[-1].say.bind(Battles.data()["short_cut"], true))
 	return joined
 
 
 ## What is shouted at a small camp: each piece by whoever leads it (0) or by the
-## first of the others (1), one after the other.
-func _shout(which: String) -> void:
-	for i: int in numbers[which].size():
-		var who := captain if int(numbers[which][i][0]) == 0 else soldiers[0]
-		get_tree().create_timer(0.1 + ANSWERS_S * i, false).timeout.connect(who.say.bind(numbers[which][i][1], true))
+## first of the others (1), one after the other. When the last is, in seconds.
+func _shout(which: String) -> float:
+	var at_s := 0.1
+	var before: Soldier = null
+	for piece: Array in numbers[which]:
+		var who := captain if int(piece[0]) == 0 else soldiers[0]
+		if before != null:
+			at_s += GOES_ON_S if who == before else ANSWERS_S
+		before = who
+		get_tree().create_timer(at_s, false).timeout.connect(who.say.bind(piece[1], true))
+	return at_s
 
 
 # --- The foes -----------------------------------------------------------------
