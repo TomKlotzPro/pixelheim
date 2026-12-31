@@ -64,7 +64,7 @@ def bath_floor(c, worn):
     p, q = xx - mid + yy - 8, xx - mid - yy + 8
     n = 32
     slab = (p // n) * 31 + (q // n)
-    tone = {int(k): int(g.choice([0, 0, 0, 0, -1])) for k in np.unique(slab)}
+    tone = {int(k): int(g.choice([0] * 11 + [-1])) for k in np.unique(slab)}
     lay = np.vectorize(lambda k: tone[int(k)])(slab)
     c.fill(yy >= 0, P, 4); c.fill(lay < 0, 'pale', 4)
     c.fill(yy >= 0, 'ash', 5); c.fill(lay < 0, 'ash', 4)
@@ -548,8 +548,328 @@ def baths():
     }
 
 
+# ---- the counting house: everything in its square
+
+
+BI = 'blackiron'
+
+
+def count_wall(c):
+    """Sage plaster over green panels, a brass line between the two that anybody may lay a level on; a stone arch for the strongroom."""
+    yy, xx = grid_of(c)
+    w = c.w
+    c.rect(0, 0, w - 1, 31, C('tar', 5)); c.rect(0, 0, w - 1, 1, C(S, 5)); c.rect(0, 2, w - 1, 2, C(S, 3)); c.rect(0, 3, w - 1, 6, C(S, 2))
+    for x in range(1, w, 6):
+        c.rect(x, 3, x + 3, 5, C(S, 5)); c.rect(x + 3, 3, x + 3, 5, C(S, 3)); c.rect(x, 5, x + 3, 5, C(S, 3))
+    c.rect(0, 7, w - 1, 7, C('tar', 4))
+    c.rect(0, 15, w - 1, 28, C('pine', 1)); c.rect(0, 15, w - 1, 15, C('gilt', 3)); c.rect(0, 16, w - 1, 16, C('gilt', 1)); c.rect(0, 17, w - 1, 17, C('pine', 3)); c.rect(0, 18, w - 1, 18, C('pine', 2))
+    for x in range(0, w, 16):                                                 # a panel to a square of the floor
+        c.rect(x, 18, x + 15, 28, C('pine', 2)); c.rect(x + 3, 20, x + 12, 26, C('pine', 1)); c.rect(x + 3, 20, x + 12, 20, C('pine', 0)); c.rect(x + 3, 20, x + 3, 26, C('pine', 0)); c.rect(x + 4, 26, x + 12, 26, C('pine', 3)); c.rect(x + 12, 21, x + 12, 26, C('pine', 3)); c.rect(x, 18, x, 28, C('pine', 1))
+    c.rect(0, 29, w - 1, 31, C('tar', 1)); c.rect(0, 29, w - 1, 29, C('tar', 3)); c.rect(0, 31, w - 1, 31, C('tar', 0))
+    mid = w // 2
+    r = np.hypot(xx - mid + .5, yy - 30)
+    arch = (r < 27.5) & (r >= 20) & (yy > 1)
+    turn = np.floor(np.arctan2(30 - yy, xx - mid + .5) / (np.pi / 11)).astype(int)
+    c.fill(arch, S, 4); c.fill(arch & (r > 26.4), S, 2); c.fill(arch & (r <= 26.4) & (r > 25.2), S, 5); c.fill(arch & (turn != move(turn, 1, 0)), S, 3); c.fill(arch & (xx > mid + 14) & (r < 25), S, 3)
+    c.rect(mid - 4, 1, mid + 3, 9, C(S, 5)); c.rect(mid + 3, 1, mid + 3, 9, C(S, 2)); c.rect(mid - 4, 9, mid + 3, 9, C(S, 2)); c.map(mid - 2, 3, ['.gg.', 'gGGo', 'gGGo', '.oo.'], {'g': C('gilt', 4), 'G': C('gilt', 3), 'o': C('gilt', 1)})   # its keystone, a coin on it
+
+
+def square_of(x, y):
+    """Which of the floor's two stones the pixel x, y of the map lies on: its squares are the map's own."""
+    return (x // 16 + y // 16) % 2
+
+
+def count_floor(c, worn):
+    """Two greys, square by square: money was first counted on such a floor, and it is where the word comes from. A green line keeps it off the walls."""
+    yy, xx = grid_of(c)
+    dark = square_of(xx, yy) == 1
+    c.fill(yy >= 0, S, 4); c.fill(dark, 'tar', 3)
+    a, b = xx % 16, yy % 16
+    c.fill(~dark & ((a == 0) | (b == 0)), S, 5); c.fill(~dark & ((a == 15) | (b == 15)), S, 3)
+    c.fill(dark & ((a == 0) | (b == 0)), 'tar', 4); c.fill(dark & ((a == 15) | (b == 15)), 'tar', 2)
+    g = rng(31)
+    for i in range(0, c.w, 16):                                               # a vein in one stone out of three
+        for j in range(0, c.h, 16):
+            if g.random() < .34:
+                x, y, d = i + int(g.integers(2, 6)), j + int(g.integers(3, 9)), square_of(i, j)
+                for k in range(int(g.integers(5, 9))):
+                    c.dot(x + k, y + k // 2, C('tar', 4) if d else C(S, 3))
+    k = np.minimum(np.minimum(xx, c.w - 1 - xx), np.minimum(yy, c.h - 1 - yy))
+    c.fill(k < 6, 'pine', 1); c.fill(k == 5, 'gilt', 1); c.fill((k == 5) & ((yy > c.h // 2) | (xx > c.w - 9)), 'gilt', 2); c.fill(k == 0, 'pine', 0); c.fill((k == 2) & ((xx + yy) % 4 < 2), 'pine', 2)
+
+
+def window_barred():
+    """Two of these: they let the light in, once it has been through the bars."""
+    c = Cel(25, 34)
+    yy, xx = grid_of(c)
+    c.rect(1, 3, 23, 22, C(S, 4)); c.rect(1, 3, 23, 3, C(S, 5)); c.rect(1, 3, 1, 22, C(S, 5)); c.rect(22, 4, 23, 22, C(S, 2)); c.rect(3, 5, 21, 19, C(S, 2))
+    glass = (xx >= 4) & (xx <= 20) & (yy >= 6) & (yy <= 18)
+    c.c = np.where(glass, np.select([xx + yy * 1.2 < 20, xx + yy * 1.2 < 28], [C('ice', 5), C('ice', 4)], C('ice', 3)), c.c); c.glow = np.where(glass, np.where(xx + yy * 1.2 < 20, C('blue', 1), C('blue', 0)), c.glow)
+    for x in (8, 12, 16):
+        c.rect(x, 5, x, 19, C(BI, 1)); c.dot(x, 5, C(BI, 3))
+    c.rect(4, 12, 20, 12, C(BI, 1)); c.rect(4, 11, 20, 11, C(BI, 3))
+    c.rect(0, 20, 24, 22, C(S, 4)); c.rect(0, 20, 24, 20, C(S, 5)); c.rect(0, 22, 24, 22, C(S, 1))
+    c, facts = hang(c, 2)
+    return c, {**facts, 'panes': [6, 8, 17, 13], 'shafts': []}
+
+
+def sun_barred(x, y):
+    """The window again, lying on the floor at cell x, y with its bars: warm on the squares by day, the moon's by night."""
+    c = Cel(3 * 16 + 2, 2 * 16 + 2)
+    yy, xx = grid_of(c)
+    mx, my = xx + x * 16 - 1, yy + y * 16 - 1
+    at_ = xx - 3 - (yy - 3) * .55
+    m = (yy >= 3) & (yy <= 30) & (at_ >= 0) & (at_ < 25) & (at_.astype(int) % 5 != 4) & (np.abs(yy - 16.5) > .6)
+    dark = square_of(mx, my) == 1
+    c.fill(m & ~dark, P, 5); c.fill(m & dark, P, 3)
+    c.glow = np.where(m, np.where(dark, C('slate', 2), C('slate', 3)), c.glow)
+    ys, xs = np.nonzero(c.a)
+    return c, {'foot': [c.w // 2, c.h - 1], 'cells': [3, 2], 'flat': True, 'panes': [int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)], 'shafts': []}
+
+
+def vault(frame):
+    """The strongroom, its door open for airing: a lamp, a shelf, four sacks, and a broom on a hook that has a number."""
+    c, yy, xx, cx, y1 = piece(3, 1, 34, 10)
+    my = 32
+    r, q = np.hypot(xx - cx + .5, yy - my), ((xx - cx) + (yy - my)) / 21
+    ring, hole = (r <= 21.5) & (yy <= y1), (r <= 15.5) & (yy <= y1)
+    c.fill(ring, BI, np.select([q < -.75, q < .2, q < .85], [4, 3, 2], 1)); c.fill(ring & (r > 20.4), BI, np.where(q < -.3, 3, 1)); c.fill(ring & (r < 17), BI, 1)
+    for k in range(16):
+        a = 2 * np.pi * k / 16 + .2
+        x, y = int(round(cx + 18.6 * np.cos(a))), int(round(my + 18.6 * np.sin(a)))
+        if y < y1 - 1:
+            c.dot(x, y, C('gilt', 3)); c.dot(x + 1, y, C('gilt', 1)); c.dot(x, y + 1, C('gilt', 0))
+    near = np.hypot((xx - cx) / 1.25, yy - 27)                                # inside: the lamp's light on lime, in three steps
+    c.fill(hole, 'tar', 2); c.fill(hole & (near < 13), 'ivory', 1); c.fill(hole & (near < 9.5), 'ivory', 2); c.fill(hole & (near < 6), 'ivory', 3)
+    c.fill(hole & (yy >= y1 - 5), 'tar', 3); c.fill(hole & (yy >= y1 - 5) & (np.abs(xx - cx) < 9), 'tar', 4); c.fill(hole & (yy == y1 - 6), 'tar', 1)
+    c.rect(cx - 11, 37, cx + 1, 38, C('oak', 3)); c.rect(cx - 11, 37, cx + 1, 37, C('oak', 5)); c.rect(cx - 11, 39, cx + 1, 39, C('oak', 0))
+    for x in (cx - 11, cx - 8, cx - 5, cx - 2):
+        c.map(x, 33, ['.k.', 'bcd', 'bcc', 'abb'], {'k': C('madder', 2), 'a': C('hide', 2), 'b': C('hide', 3), 'c': C('hide', 4), 'd': C('hide', 3)})
+    c.rect(cx + 7, 25, cx + 7, 36, C('oak', 3)); c.dot(cx + 7, 24, C('gilt', 3)); c.map(cx + 5, 37, ['.bbb.', 'bcbcb', 'bcbcb', 'acaca'], {q: C('straw', int(t)) for q, t in zip('abc', '345')}); c.map(cx + 9, 26, ['WW', 'Wk'], {'W': C(P, 5), 'k': C('soot', 1)})
+    c.glow = np.where(hole, c.c, c.glow)
+    c.rect(cx, 17, cx, 20, C(BI, 1)); c.map(cx - 2, 20, ['.ggG.', 'gFFfG', 'gFYFG', '.gGG.'], {'g': C('gilt', 3), 'G': C('gilt', 1), 'F': C('flame', 3), 'Y': C('flame', 4 - frame % 2), 'f': C('flame', 2)})
+    for y in range(21, 24):
+        for x in range(cx - 1, cx + 2):
+            c.glow[y, x] = C('flame', 4 if x == cx else 3)
+    # ---- the door itself, as thick as a loaf is long
+    ex, ry = cx + 27, 20
+    leaf = lambda x, rx=5.6, tall=ry: ellipse(c.h, c.w, x, my, rx, tall) & (yy <= y1)
+    for k in range(6):
+        c.fill(leaf(ex - 6 + k), BI, (1, 2, 3, 3, 2, 1)[k])
+    c.fill(leaf(ex), BI, 3); c.fill(leaf(ex) & ~move(leaf(ex), 1, 1), BI, 4); c.fill(leaf(ex) & ~move(leaf(ex), -1, 0), BI, 1); c.fill(leaf(ex, 3.6, 16), BI, 2)
+    for y in (my - 13, my - 7, my, my + 7, my + 13):                          # its bolts, drawn back, polished on Mondays
+        x = ex - 6 - int(5.6 * np.sqrt(max(0, 1 - ((y - my) / ry) ** 2)))
+        c.rect(x - 2, y - 1, x + 1, y + 1, C('gilt', 2)); c.rect(x - 2, y - 1, x + 1, y - 1, C('gilt', 4)); c.rect(x - 2, y + 1, x + 1, y + 1, C('gilt', 0))
+    wheel = leaf(ex, 3.2, 8) & ~leaf(ex, 1.8, 6)
+    c.fill(wheel, 'gilt', 2); c.fill(wheel & ~move(wheel, 1, 1), 'gilt', 4); c.rect(ex - 2, my, ex + 2, my, C('gilt', 2)); c.rect(ex, my - 6, ex, my + 6, C('gilt', 2)); c.rect(ex - 1, my - 1, ex + 1, my + 1, C('gilt', 3)); c.dot(ex, my, C('gilt', 1))
+    return c
+
+
+def strongroom():
+    """The ring and its door leaning to the right: the empty columns on the left are cut, or the picture would lie over the window beside it."""
+    cels, facts = stand([vault(i) for i in range(2)], 3, 1, fps=3, flame=[34, 22])
+    n, out = 12, []
+    for c in cels:
+        o = Cel(c.w - n, c.h)
+        o.c[:], o.glow[:] = c.c[:, n:], c.glow[:, n:]
+        out.append(o)
+    return out, {**facts, 'foot': [facts['foot'][0] - n, facts['foot'][1]], 'flame': [facts['flame'][0] - n, facts['flame'][1]]}
+
+
+def drawers():
+    """A hundred drawers, ten by ten; one of them is being thought about."""
+    c, yy, xx, cx, y1 = piece(3, 1, 34)
+    c.rect(3, 4, 46, y1, C('cocoa', 2)); c.rect(3, 4, 3, y1, C('cocoa', 4)); c.rect(46, 4, 46, y1, C('cocoa', 0)); c.rect(4, 5, 45, 46, C('cocoa', 0))
+    for i in range(10):
+        for j in range(10):
+            x, y = 5 + i * 4, 6 + j * 4
+            c.rect(x, y, x + 2, y + 2, C('cocoa', 3)); c.rect(x, y, x + 2, y, C('cocoa', 4)); c.rect(x, y + 2, x + 2, y + 2, C('cocoa', 2)); c.dot(x + 1, y + 1, C('gilt', 3 if i + j < 9 else 2))
+    x, y = 5 + 6 * 4, 6 + 5 * 4
+    c.rect(x - 1, y + 1, x + 3, y + 4, C('cocoa', 4)); c.rect(x - 1, y + 4, x + 3, y + 4, C('cocoa', 1)); c.rect(x, y + 1, x + 2, y + 1, C('cocoa', 0)); c.rect(x, y - 1, x + 1, y, C(P, 5)); c.dot(x + 2, y, C(P, 3)); c.dot(x + 1, y + 3, C('gilt', 4)); c.rect(x, y + 5, x + 3, y + 5, C('cocoa', 0))
+    c.dot(5 + 36, 6 + 37, C(P, 5)); c.dot(5 + 38, 6 + 37, C(P, 5))
+    c.rect(1, 1, 48, 4, C('cocoa', 3)); c.rect(1, 1, 48, 1, C('cocoa', 4)); c.rect(1, 4, 48, 4, C('cocoa', 1)); c.rect(2, 2, 47, 2, C('gilt', 2)); c.rect(3, 5, 46, 5, C('cocoa', 0))
+    c.rect(2, y1 - 2, 47, y1, C('cocoa', 2)); c.rect(2, y1 - 2, 47, y1 - 2, C('cocoa', 4)); c.rect(2, y1, 47, y1, C('cocoa', 0))
+    return stand(c, 3, 1)
+
+
+def abacus():
+    """As tall as a harp, and played by two: they have to agree."""
+    c, yy, xx, cx, y1 = piece(2, 1, 34)
+    c.rect(5, 5, 28, y1 - 5, C('tar', 5)); c.rect(5, 5, 28, 6, C('tar', 4))   # the wall seen through it
+    c.rect(5, 15, 28, y1 - 5, C('pine', 1)); c.rect(5, 15, 28, 15, C('gilt', 2))
+    looks = (('madder', 2), ('gilt', 3), ('woad', 3), (P, 4), ('madder', 2), ('gilt', 3), ('woad', 3))
+    for j, ((ramp, t), left) in enumerate(zip(looks, (6, 2, 4, 5, 1, 3, 6))):
+        y = 9 + j * 5
+        c.rect(5, y, 28, y, C(BI, 3))
+        for k in range(7):
+            x = 5 + k * 3 + (3 if k >= left else 0)
+            c.rect(x, y - 1, x + 2, y + 1, C(ramp, t)); c.dot(x, y - 1, C(ramp, t + 1)); c.dot(x + 1, y - 1, C(ramp, t + 1)); c.rect(x, y + 1, x + 2, y + 1, C(ramp, t - 1)); c.rect(x + 2, y, x + 2, y + 1, C(ramp, t - 2 if t > 2 else t - 1))
+    for x in (2, 28):
+        c.rect(x, 3, x + 3, y1, C('oak', 3)); c.rect(x, 3, x, y1, C('oak', 5)); c.rect(x + 3, 3, x + 3, y1, C('oak', 1)); c.rect(x + 1, 0, x + 2, 2, C('gilt', 3)); c.dot(x + 2, 2, C('gilt', 1))
+    for y in (3, y1 - 5):
+        c.rect(2, y, 31, y + 2, C('oak', 3)); c.rect(2, y, 31, y, C('oak', 5)); c.rect(2, y + 2, 31, y + 2, C('oak', 1))
+    for x in (0, 26):
+        c.rect(x, y1 - 1, x + 7, y1, C('oak', 2)); c.rect(x, y1 - 1, x + 7, y1 - 1, C('oak', 4))
+    return stand(c, 2, 1)
+
+
+def coins(c, x, y, n, ramp, t=3):
+    """`n` coins, one on the other, their lowest on row `y`, and the shadow that is theirs."""
+    c.rect(x + 1, y + 1, x + 5, y + 1, C('pine', 0)); c.dot(x + 5, y, C('pine', 0))
+    for i in range(n):
+        c.rect(x, y - i, x + 4, y - i, C(ramp, t - 1 + (i % 2))); c.dot(x, y - i, C(ramp, t + (i % 2))); c.dot(x + 4, y - i, C(ramp, t - 2))
+    c.rect(x + 1, y - n, x + 3, y - n, C(ramp, t + 1)); c.rect(x, y - n + 1, x + 4, y - n + 1, C(ramp, t + 1)); c.dot(x + 4, y - n + 1, C(ramp, t))
+
+
+def table_counting(frame):
+    """Green baize, a ruled line to a column; every pile is five high, and the last of the second row is four."""
+    c, yy, xx, cx, y1 = piece(5, 2, 14)
+    c.rect(2, 16, 79, 36, C('pine', 2)); c.rect(2, 16, 79, 16, C('pine', 3)); c.rect(2, 16, 2, 36, C('pine', 3)); c.rect(4, 18, 77, 34, C('gilt', 1)); c.rect(5, 19, 76, 33, C('pine', 2))
+    for x in (13, 21, 29, 51, 59, 67):
+        c.rect(x, 19, x, 33, C('pine', 1))
+    c.rect(2, 36, 79, 39, C('pine', 1)); c.rect(2, 36, 79, 36, C('pine', 3))
+    for x in range(3, 79, 2):
+        c.dot(x, 40, C('gilt', 2)); c.dot(x, 39, C('gilt', 1))
+    c.rect(4, 41, 77, y1 - 1, C('cocoa', 1)); c.rect(4, 41, 77, 41, C('ink', 0))
+    for x in (2, 39, 76):
+        c.rect(x, 40, x + 3, y1, C('cocoa', 2)); c.rect(x, 40, x, y1, C('cocoa', 4)); c.rect(x + 3, 40, x + 3, y1, C('cocoa', 0))
+    for j, y in enumerate((23, 31)):
+        for i, (x, ramp) in enumerate(((7, CU), (15, CU), (23, CU), (53, 'mist'), (61, 'gilt'), (69, 'gilt'))):
+            coins(c, x, y, 4 if (i, j) == (5, 1) else 5, ramp, 2 if ramp == CU else 3)
+    # ---- the scales, level: they are always level
+    c.rect(37, 25, 44, 26, C('gilt', 2)); c.rect(37, 25, 44, 25, C('gilt', 4)); c.rect(38, 27, 45, 27, C('pine', 0)); c.rect(40, 6, 41, 24, C('gilt', 3)); c.rect(41, 6, 41, 24, C('gilt', 1)); c.map(39, 3, ['.gG.', 'gggG', '.GG.'], {'g': C('gilt', 4), 'G': C('gilt', 2)})
+    c.rect(32, 8, 49, 8, C('gilt', 3)); c.rect(33, 9, 48, 9, C('gilt', 1))
+    for x in (32, 49):
+        for y in range(10, 17):
+            c.dot(x - (y - 9) // 2, y, C('gilt', 1)); c.dot(x + (y - 9) // 2, y, C('gilt', 1))
+        c.rect(x - 4, 17, x + 4, 17, C('gilt', 4)); c.rect(x - 3, 18, x + 3, 18, C('gilt', 2)); c.rect(x - 2, 19, x + 2, 19, C('gilt', 0))
+    # ---- the book, open at today
+    c.rect(33, 28, 48, 34, C('madder', 1)); c.rect(34, 28, 40, 33, C(P, 5)); c.rect(41, 28, 47, 33, C(P, 4)); c.rect(41, 28, 41, 33, C(P, 2))
+    for y in (29, 31):
+        c.rect(35, y, 39, y, C('soot', 4)); c.rect(43, y, 46, y, C('soot', 4))
+    c.rect(43, 33, 44, 36, C('madder', 3))
+    flames = []
+    for k, x in enumerate((9, 72)):
+        c.rect(x - 2, 17, x + 3, 17, C('gilt', 1)); c.rect(x - 2, 16, x + 3, 16, C('gilt', 3)); c.rect(x, 11, x + 1, 15, C('gilt', 3)); c.rect(x + 1, 11, x + 1, 15, C('gilt', 1)); c.rect(x - 1, 10, x + 2, 10, C('gilt', 4))
+        flames.append(candle(c, x, 9, 4, frame + 2 * k))
+    return c, flames
+
+
+def desk_clerk(frame):
+    """Sloped, so that nothing may be put down on it. The inkwell is on a chain, and the chain is on another."""
+    c, yy, xx, cx, y1 = piece(2, 1, 16)
+    c.rect(3, 21, 30, y1, C('cocoa', 2)); c.rect(3, 21, 3, y1, C('cocoa', 4)); c.rect(30, 21, 30, y1, C('cocoa', 0))
+    for x in (5, 18):
+        c.rect(x, 23, x + 10, y1 - 2, C('cocoa', 1)); c.rect(x, 23, x + 10, 23, C('cocoa', 0)); c.rect(x, 23, x, y1 - 2, C('cocoa', 0)); c.rect(x + 1, y1 - 2, x + 10, y1 - 2, C('cocoa', 3)); c.rect(x + 10, 24, x + 10, y1 - 2, C('cocoa', 3)); c.dot(x + 5, 26, C('gilt', 3)); c.dot(x + 5, 27, C('gilt', 1))
+    c.rect(3, y1, 30, y1, C('cocoa', 0))
+    c.rect(2, 11, 31, 19, C('cocoa', 3)); c.rect(2, 11, 31, 11, C('cocoa', 4)); c.rect(2, 19, 31, 19, C('cocoa', 4)); c.rect(2, 20, 31, 20, C('cocoa', 1)); c.rect(5, 12, 28, 18, C('pine', 2)); c.rect(5, 12, 28, 12, C('pine', 1))
+    c.rect(12, 12, 17, 17, C(P, 5)); c.rect(18, 12, 23, 17, C(P, 4)); c.rect(18, 12, 18, 17, C(P, 2)); c.rect(12, 18, 23, 18, C('madder', 1))
+    for y in (13, 15):
+        c.rect(13, y, 16, y, C('soot', 4)); c.rect(20, y, 22, y, C('soot', 4))
+    c.map(26, 9, ['.w.', '.w.', 'aba', 'abb'], {'w': C(P, 5), 'a': C('tar', 3), 'b': C('tar', 1)})
+    for x, y in ((29, 12), (30, 13), (30, 15), (31, 16), (31, 18), (30, 20), (31, 22), (30, 24)):
+        c.dot(x, y, C(BI, 4))
+    c.rect(5, 13, 10, 14, C('gilt', 2)); c.rect(5, 13, 10, 13, C('gilt', 4)); c.rect(7, 6, 8, 12, C('gilt', 3)); c.rect(8, 6, 8, 12, C('gilt', 1))   # the lamp under its green glass
+    c.rect(5, 6, 10, 6, C('flame', 3 + frame % 2)); c.glow[6, 5:11] = C('flame', 4 - frame % 2)
+    shade_ = [(4, 2, 11, 3), (3, 4, 12, 5)]
+    for a, (x0, y0, x1, y1_) in enumerate(shade_):
+        c.rect(x0, y0, x1, y1_, C('pine', 3)); c.rect(x0, y0, x0 + 3, y1_, C('pine', 4)); c.rect(x1 - 1, y0, x1, y1_, C('pine', 2))
+        c.glow[y0:y1_ + 1, x0:x1 + 1] = C('pine', 4); c.glow[y0:y1_ + 1, x0 + 2:x1 - 2] = C('pine', 5)
+    c.rect(6, 1, 9, 1, C('gilt', 3))
+    return c
+
+
+def coin_box():
+    """A box made for one coin, in velvet, open. It is empty, and there is no dust in it."""
+    c, yy, xx, cx, y1 = piece(1, 1, 10)
+    leg(c, 8, 15, y1 - 1, 2, 'cocoa', 2); c.rect(5, y1 - 1, 12, y1, C('cocoa', 2)); c.rect(5, y1 - 1, 12, y1 - 1, C('cocoa', 4)); c.rect(5, y1, 12, y1, C('cocoa', 0))
+    t = ellipse(c.h, c.w, 8.5, 13, 7.4, 3.6)
+    c.fill(move(t, 0, 2), 'cocoa', 1); c.fill(move(t, 0, 1), 'cocoa', 2); c.fill(t, 'cocoa', 3); c.fill(t & ~move(t, 1, 1), 'cocoa', 4)
+    c.rect(4, 3, 13, 8, C('madder', 1)); c.rect(4, 3, 13, 3, C('gilt', 3)); c.rect(4, 3, 4, 8, C('gilt', 3)); c.rect(13, 3, 13, 8, C('gilt', 1)); c.rect(5, 4, 12, 4, C('madder', 0))
+    c.rect(4, 9, 13, 13, C('madder', 2)); c.rect(4, 9, 13, 9, C('madder', 3)); c.rect(4, 14, 13, 14, C('gilt', 2)); c.rect(4, 9, 4, 14, C('gilt', 3)); c.rect(13, 9, 13, 14, C('gilt', 1)); c.map(7, 10, ['.kk.', 'kkkk', '.gg.'], {'k': C('madder', 0), 'g': C('madder', 4)})
+    return stand(c, 1, 1)
+
+
+def stove_coal(frame):
+    """It is given one coal at a time, against a signature. The next one is waiting on top, with its label."""
+    c, yy, xx, cx, y1 = piece(1, 1, 26)
+    c.rect(7, 3, 10, 18, C(BI, 2)); c.rect(7, 3, 7, 18, C(BI, 4)); c.rect(10, 3, 10, 18, C(BI, 1)); c.rect(7, 3, 17, 6, C(BI, 2)); c.rect(7, 3, 17, 3, C(BI, 4)); c.rect(8, 6, 17, 6, C(BI, 1)); c.rect(6, 12, 11, 13, C('gilt', 2)); c.rect(6, 12, 8, 12, C('gilt', 4))
+    c.rect(3, 20, 14, y1 - 2, C(BI, 2)); c.rect(3, 20, 3, y1 - 2, C(BI, 4)); c.rect(13, 20, 14, y1 - 2, C(BI, 1)); c.rect(2, 18, 15, 20, C(BI, 3)); c.rect(2, 18, 15, 18, C(BI, 4)); c.rect(2, 20, 15, 20, C(BI, 1))
+    for x in (4, 12):
+        c.rect(x, y1 - 1, x + 1, y1, C(BI, 1))
+    c.rect(5, 24, 12, 32, C(BI, 1)); c.rect(6, 25, 11, 31, C('ember', 0)); c.rect(5, 23, 12, 23, C('gilt', 2)); c.rect(5, 33, 12, 33, C(BI, 3))
+    for y in range(25, 32):
+        c.glow[y, 6:12] = C('ember', 0)
+    n = [['.oo.', 'oYOo', 'rOor'], ['.oo.', 'oOYo', 'roOr'], ['.ro.', 'oOOo', 'rOYr'], ['.or.', 'oYOo', 'roor']][frame % 4]
+    c.map(7, 29, n, {'o': (C('ember', 2), C('ember', 2)), 'O': (C('ember', 3), C('ember', 3)), 'Y': (C('flame', 3), C('flame', 3)), 'r': (C('ember', 1), C('ember', 1))})
+    for x in (8, 10):
+        c.rect(x, 25, x, 31, C(BI, 0)); c.glow[25:32, x] = C(BI, 0)
+    c.map(12, 15, ['.a.', 'aba', 'bbb'], {'a': C(BI, 3), 'b': C(BI, 0)}); c.map(3, 15, ['WWW', 'WkW', 'www'], {'W': C(P, 5), 'k': C('soot', 1), 'w': C(P, 2)})
+    return c
+
+
+def rope_brass():
+    """For the queue. There has been one, once: two people, and one of them was lost."""
+    c, yy, xx, cx, y1 = piece(2, 1, 4)
+    for x in range(6, 29):
+        y = 6 + int(round(5 * (1 - ((x - 17) / 11.5) ** 2)))
+        c.rect(x, y, x, y + 1, C('madder', 2)); c.dot(x, y, C('madder', 3)) if x % 3 else None; c.dot(x, y + 2, C('madder', 0))
+    for x in (4, 29):
+        c.rect(x, 4, x + 1, y1 - 2, C('gilt', 3)); c.rect(x + 1, 4, x + 1, y1 - 2, C('gilt', 1)); c.map(x - 1, 0, ['.gg.', 'gYgG', 'gggG', '.GG.'], {'Y': C('gilt', 4), 'g': C('gilt', 3), 'G': C('gilt', 1)})
+        c.rect(x - 2, y1 - 1, x + 3, y1, C('gilt', 2)); c.rect(x - 1, y1 - 2, x + 2, y1 - 2, C('gilt', 3)); c.rect(x - 2, y1, x + 3, y1, C('gilt', 0))
+    return stand(c, 2, 1)
+
+
+def ledgers():
+    """Every year since the first, bound alike; the red one is this year."""
+    c, yy, xx, cx, y1 = piece(2, 1, 10)
+    c.rect(2, 4, 31, y1, C('cocoa', 2)); c.rect(2, 4, 2, y1, C('cocoa', 4)); c.rect(31, 4, 31, y1, C('cocoa', 0)); c.rect(4, 6, 29, y1 - 3, C('cocoa', 0))
+    for i in range(8):
+        x, ramp = 5 + i * 3, 'madder' if i == 7 else 'pine'
+        c.rect(x, 9, x + 2, y1 - 3, C(ramp, 2)); c.rect(x, 9, x, y1 - 3, C(ramp, 3)); c.rect(x + 2, 9, x + 2, y1 - 3, C(ramp, 1)); c.rect(x, 9, x + 2, 9, C(ramp, 3)); c.rect(x, 12, x + 2, 12, C('gilt', 2)); c.rect(x, 19, x + 2, 19, C('gilt', 2)); c.dot(x + 1, 15, C(P, 5))
+    c.rect(1, 1, 32, 4, C('cocoa', 3)); c.rect(1, 1, 32, 1, C('cocoa', 4)); c.rect(1, 4, 32, 4, C('cocoa', 1)); c.rect(2, 5, 31, 5, C('cocoa', 0)); c.rect(2, y1 - 2, 31, y1 - 2, C('cocoa', 4)); c.rect(2, y1, 31, y1, C('cocoa', 0))
+    return stand(c, 2, 1)
+
+
+def geranium_chained():
+    """It has a chain, like the one outside. Nobody knows which of the two began."""
+    from houses_quarter import POTTED
+    c, yy, xx, cx, y1 = piece(1, 1, 12)
+    c.rect(4, y1 - 10, 13, y1, C(S, 4)); c.rect(4, y1 - 10, 4, y1, C(S, 5)); c.rect(12, y1 - 10, 13, y1, C(S, 2)); c.rect(3, y1 - 12, 14, y1 - 10, C(S, 4)); c.rect(3, y1 - 12, 14, y1 - 12, C(S, 5)); c.rect(3, y1 - 10, 14, y1 - 10, C(S, 2)); c.rect(4, y1, 13, y1, C(S, 1))
+    lay(c, lambda n: n.map(4, y1 - 23, POTTED, {'r': C('red', 3), 'R': C('red', 4), 'g': C('leaf', 3), 'a': C('tile', 4), 'b': C('tile', 3), 'c': C('tile', 1)}), line=('cocoa', 0))
+    for i, y in enumerate(range(y1 - 17, y1 - 3, 2)):
+        c.dot(14 + (i % 2), y, C(BI, 4)); c.dot(14 + (i % 2), y + 1, C(BI, 1))
+    return stand(c, 1, 1)
+
+
+def bed_ruled():
+    """Narrow and exact, under a blanket ruled like a page, with its margin."""
+    c, y1, x1 = bed_frame(8, 3, 'cocoa')
+    pillow(c, 5, 9, x1 - 3, 15, 5)
+    c.rect(3, 16, x1 - 1, 18, C(P, 5)); c.rect(3, 18, x1 - 1, 18, C(P, 2))
+    yy, xx = grid_of(c)
+    m = (xx >= 3) & (xx <= x1 - 1) & (yy >= 19) & (yy <= y1 - 6)
+    c.fill(m, P, 4); c.fill(m & (xx >= x1 - 2), P, 2); c.fill(m & (yy % 3 == 0), 'woad', 4); c.fill(m & (yy % 3 == 0) & (xx >= x1 - 2), 'woad', 3); c.fill(m & (xx == 8), 'madder', 3); c.fill(m & (yy >= y1 - 8), P, 2)
+    footboard(c, y1, x1, 'cocoa')
+    return stand(c, 1, 2)
+
+
+def counting():
+    rooms.LOOKS['counting'] = (count_wall, count_floor, S)
+    rooms.SHELLS['counting'] = ('counting', 17, 13, [], [(8, 5)], 8)
+    table = [table_counting(i) for i in range(4)]
+    far, near = table[0][1]
+    return {
+        'counting': rooms.shell('counting'), 'vault': strongroom(), 'window_barred': window_barred(),
+        'table_counting': stand([c for c, _ in table], 5, 2, fps=5, flame=far, flame2=near), 'desk_clerk': stand([desk_clerk(i) for i in range(2)], 2, 1, fps=3, flame=[8, 7]),
+        'sun_left': sun_barred(5, 3), 'sun_right': sun_barred(11, 3), 'drawers': drawers(), 'abacus': abacus(), 'coin_box': coin_box(), 'stove_coal': stand([stove_coal(i) for i in range(4)], 1, 1, fps=4, flame=[9, 30], burns='fire'),
+        'rope_brass': rope_brass(), 'ledgers': ledgers(), 'geranium_chained': geranium_chained(),
+        'bed_ruled': bed_ruled(), 'covers_ruled': bedclothes(bed_ruled, 5, 22, 18, 34, (P, 3)),
+    }
+
+
 def everything():
-    return {**baths()}
+    return {**baths(), **counting()}
 
 
 if __name__ == '__main__':

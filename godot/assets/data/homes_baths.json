@@ -3,38 +3,90 @@
   "homes": [
     {
       "id": "town_counting",
-      "bare": true,
       "mapId": "town",
       "door": [89, 9],
       "name": "The counting house",
-      "shell": "alchemist",
+      "shell": "counting",
       "yard": {
         "land": "grass",
-        "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "paving": {"2": "gravel", "4": "setts"},
+        "things": [
+          ["planter", -1.2, 4.4],
+          ["planter", 18.2, 4.4],
+          ["bush_1", -1.4, 9.6],
+          ["bush_2", 18.4, 9.8],
+          ["flowerbed_red", 3.6, 13.8],
+          ["flowerbed_red", 13.0, 13.8]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_barred", 5, 0, 2],
+        ["window_barred", 10, 0, 10],
+        ["sun_left", 5, 3],
+        ["sun_right", 11, 3],
+        ["drawers", 2, 2],
+        ["vault", 7, 2],
+        ["geranium_chained", 5, 2],
+        ["abacus", 13, 2],
+        ["bed_ruled", 2, 5],
+        ["coin_box", 3, 5, 3],
+        ["table_counting", 6, 6],
+        ["desk_clerk", 12, 6],
+        ["stove_coal", 14, 8],
+        ["rope_brass", 5, 9],
+        ["rope_brass", 10, 9],
+        ["bench", 2, 10],
+        ["ledgers", 13, 10]
       ],
-      "folk": [{"who": "prudence", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "id": "home_counting_clerk",
+          "sprite": "crowd_reader",
+          "hours": [7, 21],
+          "x": 13,
+          "y": 5,
+          "face": "down",
+          "seat": [212, 97],
+          "pose": "sit",
+          "line": "I'm trusted with the twos. If the year goes well, I may be shown a three."
+        },
+        {
+          "id": "home_counting_visitor",
+          "sprite": "crowd_carrier",
+          "hours": [9, 18.5],
+          "x": 4,
+          "y": 3,
+          "face": "up",
+          "line": "I'm only visiting my money. (He nods at a drawer.) It's looking well. It's put on a little."
+        },
+        {
+          "id": "home_counting_dog",
+          "sprite": "dog",
+          "hours": [18.5, 7],
+          "x": 9,
+          "y": 4,
+          "face": "down",
+          "line": "The night watchman. He's in the accounts under Staff, and his bone is under Expenses."
+        },
+        {
+          "who": "prudence",
+          "hours": [19, 22.5],
+          "x": 8,
+          "y": 5,
+          "face": "down",
+          "lines": ["In: one courier. (She writes.) It's after hours, so I shall have to put you under Sundries."]
+        },
+        {"who": "prudence", "hours": [22.5, 6], "bed": [2, 5], "line": "Prudence counts in her sleep. She stops at one short, turns over, and starts again."}
+      ],
+      "size": [17, 13],
+      "floor": "stone",
+      "sheet": "indoors_baths",
+      "reads": {
+        "coin_box": "A velvet box, made to measure for one coin. It's empty, and somebody dusts it every morning.",
+        "table_counting": "Twelve piles of five. The last one is four, and nobody has pushed the others closer.",
+        "drawers": "A hundred drawers, and a label on each. The last is for spare labels. It has two.",
+        "stove_coal": "One coal is burning. The next is waiting on top, signed for."
+      }
     },
     {
       "id": "town_baths",
