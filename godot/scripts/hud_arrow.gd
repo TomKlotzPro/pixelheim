@@ -153,6 +153,8 @@ func _point(beat: float) -> void:
 	for piece: Control in [hud.clock_plate, hud.quill, hud.next.objective_box, hud.edge_plate]:
 		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.0:
 			plates.append(piece.get_rect().grow(4.0))
+	if hud.boss_bar != null and hud.boss_bar.showing():
+		plates.append(hud.boss_bar.plate.get_rect().grow(4.0))
 	if not arrow_over and not behind:
 		spot = edge_point(area, area.get_center(), Vector2.from_angle(_turn), plates)
 	# Drawn for the nearest of its ways, never turned: its pixels stay square.
@@ -161,7 +163,7 @@ func _point(beat: float) -> void:
 	if beat == INF or absf(angle_difference(way * step, _turn)) > step * 0.7:
 		way = Marks.way_of(Vector2.from_angle(_turn))
 	# Never on the clock or its quill (it stood on the clock's
-	# plate), nor on the Next line or the plate under it.
+	# plate), nor on the Next line, the plate under it or a boss's bar.
 	var stands := Rect2(spot - Marks.arrow_middle(), rect().size)
 	for plate in plates:
 		stands.position += clear_of(stands, plate)
@@ -200,7 +202,11 @@ func goal() -> Vector2:
 				return villager.global_position
 	var here: String = world.map.id
 	if bearing["map_id"] == here:
-		return MapView.center(bearing["cell"]) if bearing["cell"] != Bearing.NOWHERE else Vector2.INF
+		# Nor to a lair whose sleeper is up and hunts the hero: nobody is there
+		# (it led away from the Seam Warden's charges, to the heap it had left).
+		var great := world.foes.boss_hunting() as Enemy
+		var left: bool = great != null and great.named.has("lair") and Hunts.lair(great.named) == bearing["cell"]
+		return MapView.center(bearing["cell"]) if bearing["cell"] != Bearing.NOWHERE and not left else Vector2.INF
 	# A dungeon's boss down: out by the nearest way straight out,
 	# not back up its floors' stairs.
 	var out := Depths.way_out_toward(world.map, String(bearing["map_id"]), world.player_cell)

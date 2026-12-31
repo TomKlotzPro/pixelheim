@@ -687,6 +687,28 @@ func test_the_arrow_points_at_a_goal_behind_the_next_line() -> void:
 	assert_false(hud.arrow.visible, "the line gone for a fight: nothing hides it")
 
 
+## The Seam Warden up and charging, the arrow led to the heap it had left, and
+## stood on its name on the bar.
+func test_the_arrow_leads_to_no_empty_lair_and_keeps_off_a_bosss_bar() -> void:
+	_give_arrow()
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	world.player.position = Vector2(640, 400)
+	var great: Enemy = autofree(Enemy.new())
+	great.named = Hunts.named("seam_warden")
+	var lair := Hunts.lair(great.named)
+	hud.next.bearing = {"map_id": "town", "cell": lair, "who": ""}
+	assert_eq(hud.arrow.goal(), MapView.center(lair), "asleep there")
+	world.foes.boss = great
+	assert_eq(hud.arrow.goal(), Vector2.INF, "up, and after the hero")
+	hud.next.bearing["cell"] = Vector2i(13, -40)
+	hud.arrow.update_arrow()
+	var bar := hud.boss_bar.plate.get_rect()
+	assert_true(hud.arrow.visible and hud.arrow.rect().intersects(bar), "elsewhere it leads on, up where the bar comes")
+	hud.boss_bar.modulate.a = 1.0
+	hud.arrow.update_arrow()
+	assert_true(hud.arrow.visible and not hud.arrow.rect().intersects(bar), "and stands clear of it: %s" % hud.arrow.rect())
+
+
 ## Outdoors the arrow leads the way one walks: at the village's gate, off to
 ## Blackiron, it pointed along the river and past the one bridge.
 func test_the_arrow_leads_over_the_bridge() -> void:
