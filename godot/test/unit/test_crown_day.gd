@@ -12,6 +12,7 @@ func before_each() -> void:
 	state.new_game("Tom", "warrior")
 	state.settlement.town_tier = Town.MAX_TIER
 	state.settlement.house.merge({"owned": true, "tier": Crowning.CASTLE}, true)
+	state.settlement.banquet = {"held": 1, "last": {"menu": "supper", "day": 0}}
 	_at(3, 8)
 
 

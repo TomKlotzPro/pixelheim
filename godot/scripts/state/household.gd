@@ -424,7 +424,7 @@ func home_buff(kind: String) -> float:
 	var total := 0.0
 	for id: String in improvements():
 		total += float(Town.improvement_step(id, improved(id)).get("buff", {}).get(kind, 0.0))
-	return total
+	return total + Banquet.buff(kind, owner)
 
 
 ## The weapons the hero owns, best first by damage, each kind once (the
@@ -506,7 +506,9 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 			)}
 		"counter":
 			if owner.world.map_id in RoomArt.WINGS:
-				return {"text": Text.t("Flour from one end to the other. The dough is resting. Somebody should.")}
+				# The plate kept from a banquet the hero never came to.
+				var kept := Banquet.take_plate(owner)
+				return {"text": kept if kept != "" else Text.t("Flour from one end to the other. The dough is resting. Somebody should.")}
 			return {"text": Text.t("Your joiner's bench. Every tool on its hook, every job for tomorrow.")}
 		"trophy_shelf":
 			return {"panel": "trophies"}

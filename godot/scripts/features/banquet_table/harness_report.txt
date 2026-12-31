@@ -1,0 +1,4 @@
+# The banquet's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name.
+banquet | how far the banquet signed for is (coming, laid, due, on, a plate kept), how many were held and whose good is in the hero
+kitchen | in the castle's kitchen: whether it is quiet, cooking or washing, the dishes ready on its table, and who is there

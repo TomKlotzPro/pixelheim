@@ -1,0 +1,3 @@
+# The banquet's table (features/banquet_table): `flag | takes | does`, as the
+# core's (scripts/harness_flags.txt).
+--banquet | <menu>[:laid|due|on|missed|after] | a banquet of banquet.json's signed for, for the evening the rules give it; today's and its hall laid (from 17:00), its doors open (from 19:00) or begun; one whose evening went by yesterday without the hero; or one held yesterday. Needs --town-tier 4 --house-tier 4

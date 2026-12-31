@@ -25,6 +25,48 @@
     104
    ]
   },
+  "banquet": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "banquet_autumn": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "banquet_crown": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "banquet_spring": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "banquet_summer": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "banquet_supper": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "banquet_winter": {
+   "size": [
+    188,
+    134
+   ]
+  },
   "bead": {
    "size": [
     9,
@@ -99,6 +141,42 @@
    "size": [
     188,
     134
+   ]
+  },
+  "feast_autumn": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "feast_crown": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "feast_spring": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "feast_summer": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "feast_supper": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "feast_winter": {
+   "size": [
+    30,
+    26
    ]
   },
   "ferry_bench": {

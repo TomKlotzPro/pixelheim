@@ -135,7 +135,8 @@ static func question(id: String, state: GameStateScript) -> Dictionary:
 
 ## Set, and it is seven o'clock.
 static func call_everybody(state: GameStateScript) -> void:
-	var day := Gathering.day_of(state.world.steps) + (1 if DayNight.minute_of(state.world.steps) >= LATE or DayNight.minute_of(state.world.steps) < DayNight.MORNING_MINUTE else 0)
+	var late := DayNight.minute_of(state.world.steps) >= LATE or DayNight.minute_of(state.world.steps) < DayNight.MORNING_MINUTE or not Banquet.on(state).is_empty()
+	var day := Gathering.day_of(state.world.steps) + int(late)
 	state.world.steps = maxf(state.world.steps, day * DayNight.DAY_CYCLE_STEPS + FROM - DayNight.MORNING_MINUTE)
 	state.settlement.house[EVENING] = day
 	state.save_now()

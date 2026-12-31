@@ -103,6 +103,8 @@ func test_no_words_run_into_others_on_the_ledgers() -> void:
 					GameState.progression.hunted = ["tidecaller", "seam_warden", "greymaw", "cinderjaw"]
 				if at in ["storage", "trophies"]:
 					_sixty()
+				if at == "council":
+					GameState.mark_seen(Crowning.CROWNED)
 				Text.apply(language)
 				GameState.settings.large_text = large
 				var page := _ledger(at)

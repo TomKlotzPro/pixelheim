@@ -49,11 +49,13 @@ func _living(map_id: String) -> Array:
 		var him: String = Npcs.by_id(String(Company.data()["npc"]), [])["name"]
 		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
 	folk.append_array(out_to_see)
+	# Those a banquet has in the castle's kitchen today.
+	folk = BanquetDay.placed(folk, map_id, GameState)
 	# Someone by the road today (PIX-625), away from home while they wait,
-	# those at the crown's court this morning, by the Frostgate's fires, and at
-	# the evening of the four gifts.
+	# those at the crown's court this morning, by the Frostgate's fires, at the
+	# evening of the four gifts and at the castle's banquet.
 	folk = Court.placed(WaysideMoments.placed(folk, map_id, WaysideMoments.today()), map_id, GameState)
-	return FourGifts.placed(Climb.placed(folk, map_id, GameState.progression), map_id, GameState)
+	return BanquetHall.placed(FourGifts.placed(Climb.placed(folk, map_id, GameState.progression), map_id, GameState), map_id, GameState)
 
 
 ## Whether folk of map `map_id` are home for the night: after dark, but a festival
@@ -303,7 +305,7 @@ func keep_hours(arriving := false) -> void:
 		if villager.is_queued_for_deletion():
 			continue
 		folk.append(villager)
-		villager.fete = fete or (FourGifts.is_guest(villager.data) and FourGifts.on(GameState))
+		villager.fete = fete or (FourGifts.is_guest(villager.data) and FourGifts.on(GameState)) or BanquetHall.is_guest(villager.data)
 		# The crowd by the hour, never coming nor going in sight, nor onto the
 		# hero (a save made where one of them sits); the festival's own with it.
 		if villager.data.has("hours"):

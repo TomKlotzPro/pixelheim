@@ -670,7 +670,28 @@
     ],
     "improved": {
       "evening:1": [["table_feast", 14, 8], ["table_feast_2", 22, 8], ["table_feast_2", 14, 12], ["table_feast", 22, 12]],
-      "gifts:1": [["gift_boat", 15, 4], ["gift_ore", 23, 4], ["gift_shield", 13, 0, 6], ["gift_ice", 27, 3]]
+      "gifts:1": [["gift_boat", 15, 4], ["gift_ore", 23, 4], ["gift_shield", 13, 0, 6], ["gift_ice", 27, 3]],
+      "banquet:1": [
+        ["", 15, 19, 3, 1],
+        ["", 21, 19, 3, 1],
+        ["chair_high", 15, 6, 1, -8],
+        ["chair_high", 16, 6, 6, -8],
+        ["chair_high", 18, 6, -5, -8],
+        ["chair_high", 20, 6, 5, -8],
+        ["chair_high", 22, 6, -6, -8],
+        ["chair_high", 23, 6, -1, -8],
+        ["chair_high_hero", 19, 6, 0, -8],
+        ["table_long_1_laid", 15, 9, 9, 9],
+        ["table_long_2_laid", 22, 9, -9, 9],
+        ["bench_long", 14, 9, 9, 2],
+        ["bench_long", 17, 9, 6, 2],
+        ["bench_long", 21, 9, -6, 2],
+        ["bench_long", 24, 9, -9, 2],
+        ["boards_players", 3, 8],
+        ["boards_drinks", 28, 13]
+      ],
+      "banquet_table:1": [["table_high_laid", 15, 7, 0, 6]],
+      "banquet_table:2": [["table_high_crown_laid", 15, 7, 0, 6]]
     }
   },
   "pet_room": {
