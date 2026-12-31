@@ -370,7 +370,7 @@ func _ask(asks: Array, first: int) -> void:
 	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
 	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, _foot() + 20 - note.position.y)
 	_light(first)
-	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer")
+	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer" if asks.size() > 1 else "{key:interact}  give")
 	Screen.hush()
 
 

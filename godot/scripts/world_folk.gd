@@ -42,8 +42,8 @@ func folk_of(data: MapData) -> Array:
 		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
 	folk.append_array(out_to_see)
 	# Someone by the road today (PIX-625), away from home while they wait,
-	# and those at the crown's court this morning.
-	return Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState)
+	# those at the crown's court this morning, and at the evening of the four gifts.
+	return FourGifts.placed(Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState), data.id, GameState)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the

@@ -1,0 +1,3 @@
+# The evening of the four gifts' report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name.
+gifts | how far it is (found N, due, held), how many are in this room for it, and how many of the four things given to the hall stand there

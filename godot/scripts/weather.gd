@@ -289,10 +289,10 @@ static func under_roof(map: MapData) -> bool:
 
 ## Whether `map`'s lamps and windows are lit at `steps`, its sparrows gone to
 ## roost and its herd asleep (MapView.set_night): at night, under a storm as
-## dark as one, and at every hour in a room with no window, as its light is
+## dark as one, on the evening of the four gifts, and at every hour in a room with no window, as its light is
 ## (LightRig, PIX-582: Morvax's candles burned by day with no halo).
 static func lamps_lit(map: MapData, steps: float) -> bool:
-	return DayNight.is_night(steps) or map.id in RoomArt.WINDOWLESS \
+	return DayNight.is_night(steps) or map.id in RoomArt.WINDOWLESS or FourGifts.on_in(map.id, GameState) \
 		or (storm_at(steps) >= Storm.STRIKES_FROM and (rains_in(map, air_at(map, map.spawn)) or under_roof(map)))
 
 

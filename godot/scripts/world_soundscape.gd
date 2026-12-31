@@ -96,7 +96,8 @@ func refresh() -> void:
 		world.foes.boss_raised = false
 	# A fallen boss's silence holds a moment before the place's music.
 	if now >= hushed_until and (Sound.track != "victory" or fight != ""):
-		Sound.play_track(Sound.track_for(world.map.id, fight, GameState.progression.prologue != Prologue.DONE))
+		# The hall has the inn's own, the feast's, on the evening of the four gifts.
+		Sound.play_track(Sound.track_for("town_inn" if FourGifts.on_in(world.map.id, GameState) else world.map.id, fight, GameState.progression.prologue != Prologue.DONE))
 	# The soundscape changes slowly: twice a second is plenty.
 	soundscape_left -= get_process_delta_time()
 	if soundscape_left <= 0.0:

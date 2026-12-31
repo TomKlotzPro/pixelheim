@@ -15,7 +15,7 @@ const BREW := Color(0.62, 1.0, 0.55)
 ## forge warms the whole room, a still's or a pot's fire the floor before it,
 ## this far.
 const HEARTHS := ["hearth", "hearth_home", "hearth_great", "hearth_hall", "hearth_chamber", "hearth_kitchen_0", "hearth_kitchen_1", "hearth_kitchen_2", "forge_hearth", "coal_bed"]
-const POTS := {"cauldron": BREW, "cauldron_arbour": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE}
+const POTS := {"cauldron": BREW, "cauldron_arbour": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE, "gift_ore": Lights.FIRE, "gift_ice": Lights.ICE}
 const POT_REACH := 40.0
 ## What of them burns, to be let down for the night (SleepScene).
 const FIRES := &"fires"
@@ -58,7 +58,7 @@ static func _plan_room(view: MapView) -> void:
 	var steps: Dictionary = GameState.household.improvements() if RoomArt.at_home(view.data.id) else {}
 	if RoomArt.at_home(view.data.id):
 		RoomArt.unbuilt(view.data.grid, steps)
-	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps, Letters.shut_on(view.data.id, GameState.progression))
+	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps.merged(FourGifts.laid(view.data.id, GameState)), Letters.shut_on(view.data.id, GameState.progression))
 	LetterFrames.fill(view.room["pieces"], GameState.progression)
 	for cell: Vector2i in view.room["blocked"]:
 		view.data.grid[cell] = "wall"
@@ -74,7 +74,7 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 	_lay_shell(root, view.room["shell"], frost)
 	for way: String in ["flat", "hung"]:
 		for piece: Dictionary in view.room["pieces"]:
-			if piece["way"] != way:
+			if piece["way"] != way or FourGifts.still_to_come(piece, GameState):
 				continue
 			var set_down := Node2D.new()
 			set_down.position = piece["foot"]
@@ -85,9 +85,22 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 			_hang(set_down, piece)
 	var sheets := {}
 	for piece: Dictionary in view.room["pieces"]:
-		if piece["way"] == "stands":
+		if piece["way"] == "stands" and not FourGifts.still_to_come(piece, GameState):
 			_shade(root, piece, sheets)
 	return root
+
+
+## `piece` of the room's plan that was still to come (FourGifts), put in its
+## place while one looks: on the wall, or on the floor with its shade and light.
+static func set_down(view: MapView, piece: Dictionary) -> void:
+	if piece["way"] == "stands":
+		_shade(view.under, piece, {})
+		_furnish(view, piece)
+		return
+	var hung := Node2D.new()
+	hung.position = piece["foot"]
+	view.under.add_child(hung)
+	_draw(hung, piece)
 
 
 ## The ground round the room (RoomYard), its things standing there by their feet,
@@ -192,22 +205,27 @@ static func _shade(root: Node2D, piece: Dictionary, sheets: Dictionary) -> void:
 ## and its lantern does hang in the air.
 static func furnish(view: MapView) -> void:
 	for piece: Dictionary in view.room["pieces"]:
-		var root := Node2D.new()
-		root.position = piece["foot"]
-		var still: Node2D = null
-		if piece["way"] == "stands":
-			root.add_to_group("decor")
-			view.actors.add_child(root)
-			still = _draw(root, piece)
-			if String(piece["name"]).begins_with("bed_"):
-				root.position.y -= TILE
-				still.position.y += TILE
-			elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
-				still.material = see_through_material()
-			_hang(root, piece)
-		else:
-			view.props.add_child(root)
-		_burn(view, root, piece, still)
+		if not FourGifts.still_to_come(piece, GameState):
+			_furnish(view, piece)
+
+
+static func _furnish(view: MapView, piece: Dictionary) -> void:
+	var root := Node2D.new()
+	root.position = piece["foot"]
+	var still: Node2D = null
+	if piece["way"] == "stands":
+		root.add_to_group("decor")
+		view.actors.add_child(root)
+		still = _draw(root, piece)
+		if String(piece["name"]).begins_with("bed_"):
+			root.position.y -= TILE
+			still.position.y += TILE
+		elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
+			still.material = see_through_material()
+		_hang(root, piece)
+	else:
+		view.props.add_child(root)
+	_burn(view, root, piece, still)
 
 
 ## Whether nobody tends this room's fires: the hall on the Night of Ash,
