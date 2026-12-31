@@ -258,7 +258,8 @@ func test_the_next_line_reads_through_chapter_four() -> void:
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Tell Greyhold's last watch it's over")
 	lead = Bearing.main(state.progression, state.settlement, state.pack.items)
 	assert_eq(lead["map_id"], "cellars", "to the first of the seven")
-	state.mark_seen(Garrison.ALL)
+	for one: Dictionary in Garrison.soldiers():
+		state.mark_seen(Garrison.LEDGER + String(one["id"]))
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Best the Hollow Captain in his hall")
 	lead = Bearing.main(state.progression, state.settlement, state.pack.items)
 	assert_eq([lead["map_id"], lead["cell"]], ["cellars_hall", Hunts.lair(Hunts.named("hollow_captain"))], "three floors down")

@@ -1251,7 +1251,7 @@
           },
           {
             "id": "garrison",
-            "when": {"kind": "seen", "sceneId": "relieved:all"},
+            "when": {"kind": "relieved"},
             "mapId": "cellars",
             "at": [3, 23],
             "text": "Tell Greyhold's last watch it's over",

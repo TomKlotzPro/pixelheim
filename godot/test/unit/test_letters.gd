@@ -289,7 +289,8 @@ func test_the_story_runs_letter_by_letter() -> void:
 	assert_eq(_next(), "order_book", "Ulla sends the courier to the captain's order book (PIX-255)")
 	state.mark_seen("hale_order_book")
 	assert_eq(_next(), "garrison", "the seven of his register first")
-	state.mark_seen(Garrison.ALL)
+	for one: Dictionary in Garrison.soldiers():
+		state.mark_seen(Garrison.LEDGER + String(one["id"]))
 	assert_eq(_next(), "shield")
 	_win("hollow_captain")
 	assert_eq(_next(), "shield_home", "and the road is never shut without her")

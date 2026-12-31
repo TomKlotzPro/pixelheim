@@ -283,8 +283,7 @@ func answer(world: World, post: Station, id: String) -> void:
 ## His own name: heels together, a line to the living, the helmet off; and he
 ## goes out like a lamp. It is so in the ledger from his name on.
 func _relieve(world: World, post: Station) -> void:
-	for told in Garrison.tell(post.who["id"], GameState.progression):
-		GameState.mark_seen(told)
+	GameState.mark_seen(Garrison.LEDGER + String(post.who["id"]))
 	post.going = true
 	_show(post, PRESENT)
 	Sound.play("guard_raise", false, 0.9, -6.0)

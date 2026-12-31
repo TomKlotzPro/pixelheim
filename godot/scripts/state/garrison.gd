@@ -7,8 +7,6 @@ class_name Garrison
 ## floor's portcullis is up once each of its own is.
 
 const LEDGER := "relieved:"
-## In the ledger once the last of them is, for the main quest's step.
-const ALL := "relieved:all"
 
 
 static func doc() -> Dictionary:
@@ -50,15 +48,6 @@ static func signed(named: String, lines: Array, progression: ProgressionState) -
 		return lines
 	var out := lines.duplicate()
 	out.insert(1, doc()["signs"])
-	return out
-
-
-## What is written in the ledger as `id` is relieved.
-static func tell(id: String, progression: ProgressionState) -> PackedStringArray:
-	var out: PackedStringArray = [LEDGER + id]
-	var left := soldiers().filter(func(one: Dictionary) -> bool: return one["id"] != id and not relieved(one["id"], progression))
-	if left.is_empty():
-		out.append(ALL)
 	return out
 
 

@@ -61,9 +61,8 @@ func _names_something_real(step: Dictionary) -> void:
 			stories.append(Letters.scene_id())
 			# A letter's answer read where it waits (PIX-255: Hale's order book).
 			stories.append_array(Letters.readings().map(func(entry: Dictionary) -> String: return entry["sceneId"]))
-			# Or a scene of the last chapter: the Vault's door, the gate at
-			# night; or the last of Greyhold's seven told the watch is over.
-			stories.append_array([Vault.FIRST_WORD, FirstLamp.SCENE, Garrison.ALL])
+			# Or a scene of the last chapter: the Vault's door, the gate at night.
+			stories.append_array([Vault.FIRST_WORD, FirstLamp.SCENE])
 			assert_has(stories, when["sceneId"], "%s: one of Maren's stories, her tin, or a letter's answer" % step["id"])
 		"posted":
 			for piece_id: String in when["pieces"]:
@@ -75,6 +74,8 @@ func _names_something_real(step: Dictionary) -> void:
 			assert_eq(relic.size(), 1, "%s: a relic's chapter boss" % step["id"])
 			# Since the letters (PIX-253) the relics come in the story's order.
 			assert_false(step.get("optional", false), "%s: the relics are the story" % step["id"])
+		"relieved":
+			assert_false(Garrison.soldiers(step["mapId"]).is_empty(), "%s: somebody there to tell" % step["id"])
 		"delivered":
 			assert_true(Letters.is_letter(Quests.by_id(when["questId"])), "%s: one of Maren's letters" % step["id"])
 		_:

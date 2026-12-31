@@ -64,9 +64,7 @@ func test_each_told_stays_told_and_the_last_ends_the_watch() -> void:
 	for i in men.size():
 		assert_eq(Garrison.count(progression), i)
 		assert_false(Garrison.over(progression))
-		var told := Garrison.tell(men[i]["id"], progression)
-		assert_eq(told.has(Garrison.ALL), i == men.size() - 1)
-		progression.story_seen.append_array(told)
+		progression.story_seen.append(Garrison.LEDGER + String(men[i]["id"]))
 	assert_true(Garrison.over(progression))
 
 
@@ -87,11 +85,13 @@ func test_an_old_save_that_beat_the_captain_finds_the_watch_over() -> void:
 	var progression := _progression([], ["hollow_captain"])
 	assert_true(Garrison.over(progression) and Garrison.over(progression, "cellars") and Garrison.over(progression, "cellars_crypt"))
 	assert_false(Garrison.owes_register(progression, {}))
+	# And the story's step with it, or its chapter would never be done.
+	assert_true(MainQuest.is_met(MainQuest.step("garrison"), progression, SettlementState.new()))
 
 
 func test_the_captain_calls_in_vain_and_signs_once_all_are_told() -> void:
 	var none := _progression()
-	var all := _progression([Garrison.ALL] + Garrison.soldiers().map(func(one: Dictionary) -> String: return Garrison.LEDGER + String(one["id"])))
+	var all := _progression(Garrison.soldiers().map(func(one: Dictionary) -> String: return Garrison.LEDGER + String(one["id"])))
 	assert_false(Garrison.unanswered("hollow_captain", none))
 	assert_true(Garrison.unanswered("hollow_captain", all))
 	assert_false(Garrison.unanswered("greymaw", all), "nobody else's call")

@@ -90,6 +90,10 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 		"hunted":
 			# A relic's chapter boss laid low (PIX-170).
 			return when["named"] in progression.hunted
+		"relieved":
+			# Greyhold's last watch told that it's over; or its captain
+			# beaten in a save from before anybody could be told.
+			return Garrison.over(progression)
 		"delivered":
 			# One of Maren's letters handed over, or its keepsake already
 			# won: a hero who ran ahead is never sent back with it (PIX-253).
