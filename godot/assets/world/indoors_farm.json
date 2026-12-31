@@ -1,6 +1,6 @@
 {
   "bales": {"at": [724, 392, 54, 48], "frames": 1, "foot": [27, 47], "cells": [3, 2]},
-  "bay_loft": {"at": [0, 224, 118, 84], "frames": 8, "foot": [59, 83], "cells": [7, 2], "fps": 3, "panes": [40, 10, 38, 26], "reach": 160, "shafts": [46, 70], "moon": true},
+  "bay_loft": {"at": [0, 224, 118, 84], "frames": 8, "foot": [59, 83], "cells": [7, 2], "fps": 3, "panes": [40, 10, 38, 26], "reach": 176, "shafts": [56], "moon": true},
   "beam_farm": {"at": [756, 464, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
   "bed_quilt": {"at": [452, 464, 22, 43], "frames": 1, "foot": [11, 42], "cells": [1, 2]},
   "boots_row": {"at": [486, 510, 38, 20], "frames": 1, "foot": [19, 19], "cells": [2, 1]},
