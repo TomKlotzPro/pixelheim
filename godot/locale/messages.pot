@@ -18593,7 +18593,51 @@ msgid "Three names are cut in the plough's handle, one under the other. There's 
 msgstr ""
 
 #: assets/data/homes_fields.json
+msgid "\"Dear Clara, the house is finished. There are two of everything.\" He has written it out twice."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "A child's clay bird, in the very middle, chipped. No twin and no ticket. \"Not that,\" says a small card."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "A game for two. White moved in the spring. It's still the other side's turn."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "A mug with Greyhold's tower on it. Nothing else in the room has been dusted this week."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "A very small door in the skirting, and a card: \"Kindly ring and wait.\" Nobody has ever rung twice."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Ana is asleep with the string round her wrist. It isn't getting away this time."
+msgstr ""
+
+#: assets/data/homes_fields.json
 msgid "Ana's house"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Ana's house. Mind the tail."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Ana's out on the road with the lantern, for the dog. Why? The dog's at the barn. ...But why, then?"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Dinner was at seven. We do not discuss what it was."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Do sit down, friend. Not there, that one's for sale. Not there either. That one's mine."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Fenn is asleep, on the left. The pillow on the right has a price on it."
 msgstr ""
 
 #: assets/data/homes_fields.json
@@ -18601,7 +18645,83 @@ msgid "Fenn's house"
 msgstr ""
 
 #: assets/data/homes_fields.json
+msgid "Fenn's house. Everything in it is for sale, or half of it."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Four generations. The likeness is mostly in the way they look at your boots."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Hold that corner. No, the other one. A kite has four, I've counted. Nell has checked."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "I dust them both the same, the left and the right. He can always tell."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "I watch the left half. My brother has the right half. He's late. He's been late since June."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "I'm minding the fire, the child and the kite. The kite's the least trouble. Ask me again when there's wind."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Laid for one. The fork has its own cushion. It has never been used. Neither has the fork."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "My wages are left on the doormat every morning, in mice. I have drawn my conclusions."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Nell at five. Nell at six. Nell at seven, on two books. Nell at seven, without the books."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Nell is asleep. She checked."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Not that cat, another one. It would rather you didn't bring it up."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "One ginger hair on the velvet. The valet leaves that one where it is. He's had the others framed."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Shh! I'm hiding from Nell. Since breakfast. ...Is anybody looking?"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "The cat opens one eye. You may stay. You may not sit."
+msgstr ""
+
+#: assets/data/homes_fields.json
 msgid "The cat's house"
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "The cat's house. One wipes one's feet."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "The household is on the square, in the sun, and is not to be disturbed. One may leave a card."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "The kite on the roof has been up there since spring. This one is being built to go and fetch it."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "The valet is asleep, at attention."
+msgstr ""
+
+#: assets/data/homes_fields.json
+msgid "Two armchairs, the same to a thread. One has taken his shape. The other's waiting to see whose it'll be."
 msgstr ""
 
 #: assets/data/homes_frostgate.json
@@ -19413,11 +19533,191 @@ msgid "You're thin. Sit. I hit them first and feed them after, but you're compan
 msgstr ""
 
 #: assets/data/homes_wilds.json
+msgid "A canary, retired. She still goes quiet when somebody takes their boots off."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "A hat on a nail, up where nobody reaches. It was thrown. It's a very good throw."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "A jar with a light in it. It isn't a candle. It turned round when you came in."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "A shield, used as a tray. It has stopped more soup than arrows."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Asleep at attention. There isn't a crease in the blanket."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Asleep at noon, with his boots on. He has told the crab to wake him."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Asleep, one hand on her bag. Down in the pot, something is awake."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Asleep. By morning there will be a head on the pillow, and also a drawing of one."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Asleep. He snores the way one poles a ferry: a long pull, and a rest."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Asleep. There is still snow in the beard. It is in no hurry either."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Black to move, and it has been since the autumn. The black queen is a button. They all salute her."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Boots, toes to the line. The last one is a slipper, also to the line."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Don't stamp. It's coming round again. It always does, about now."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Driftwood. It burns blue, for the salt. Nobody has ever complained of the colour."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Everybody off the shift leaves a hand. The small one is there four times, higher each time."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Everybody the tide kept in has cut a mark. The lowest was done with something like a claw."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Fares: a person, a penny. A cow, two. A heron, one fish. Only the heron has a tick."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Frost ferns, corner to corner, and a hole in them the size of a nose. Not a person's."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "He has the fur. One ear is still outside, on the road."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "He's waiting at the window for somebody. He is very polite about it not being you."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "How high the snow came, year by year. The top mark was cut from above."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "I came about the rent. He looked at me. I've decided to come back another year."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "I came in to get dry. That was yesterday. One shouldn't rush these things."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "I'm White. Black was posted south. He sends his moves by letter. You wouldn't have one for me?"
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "I'm waiting for the ferry. He says it's running. He hasn't said where."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "If your helmet's lit, you're going down. If it isn't, you're home. Mind which one you take."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Laid for two, and nobody sat. In the dust, two pairs of feet, round the table and out by the door."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Mind the hatch. It isn't the falling in. It's what you'd interrupt."
+msgstr ""
+
+#: assets/data/homes_wilds.json
 msgid "Old Pike's hut"
 msgstr ""
 
 #: assets/data/homes_wilds.json
+msgid "One boot, a left. Wherever the other one is, it's dancing."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Sit, if the chair lets you. It keeps its own hours."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Six small fish, sorted by size. That isn't the last tenant's work."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Something slow goes by under the hatch. It has right of way."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "Take one, leave one. Somebody has left a crab's shell, one size smaller than the crab."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The cat and the heron have an understanding. It was the heron's idea."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The chair rocks by itself. He says it's the tide. The mire has no tide."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The double six went home in somebody's pocket. We play round it."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The duty slate. Eighteen days, and then a cow. It's rather a good cow. Nobody counted after that."
+msgstr ""
+
+#: assets/data/homes_wilds.json
 msgid "The hut on the mire"
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The label says: for the cold. Below, in another hand: and for Thursdays."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The pot is open at the top. The crab has looked at the weather, and stayed."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The rails go out under the wall. The tub is full every morning, and nobody has asked."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The soap. It has gone over to the other side."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The soup's in the helmet. Don't ask whose. He came back for seconds."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "The winter post's sledge. One harness, a dog's size. Nobody is allowed to tidy it."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "You left an hour before me, dear. I stopped for soup, and to look at a view."
+msgstr ""
+
+#: assets/data/homes_wilds.json
+msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr ""
 
 #: assets/data/npcs.json

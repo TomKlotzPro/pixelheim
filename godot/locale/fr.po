@@ -18593,16 +18593,136 @@ msgid "Three names are cut in the plough's handle, one under the other. There's 
 msgstr "Trois noms sont gravés sur le manche de la charrue, l'un sous l'autre. Il reste de la place pour un quatrième."
 
 #: assets/data/homes_fields.json
+msgid "\"Dear Clara, the house is finished. There are two of everything.\" He has written it out twice."
+msgstr "« Chère Clara, la maison est finie. Tout y est en double. » Il l'a écrite deux fois."
+
+#: assets/data/homes_fields.json
+msgid "A child's clay bird, in the very middle, chipped. No twin and no ticket. \"Not that,\" says a small card."
+msgstr "Au beau milieu, un oiseau d'argile d'enfant, ébréché. Ni jumeau, ni étiquette. Une petite carte : « Pas celui-là. »"
+
+#: assets/data/homes_fields.json
+msgid "A game for two. White moved in the spring. It's still the other side's turn."
+msgstr "Une partie à deux. Les blancs ont joué au printemps. C'est toujours à l'autre de jouer."
+
+#: assets/data/homes_fields.json
+msgid "A mug with Greyhold's tower on it. Nothing else in the room has been dusted this week."
+msgstr "Une chope à la tour de Greyhold. Rien d'autre, dans la pièce, n'a été épousseté cette semaine."
+
+#: assets/data/homes_fields.json
+msgid "A very small door in the skirting, and a card: \"Kindly ring and wait.\" Nobody has ever rung twice."
+msgstr "Une toute petite porte dans la plinthe, et une carte : « Prière de sonner et d'attendre. » Personne n'a jamais sonné deux fois."
+
+#: assets/data/homes_fields.json
+msgid "Ana is asleep with the string round her wrist. It isn't getting away this time."
+msgstr "Ana dort, la ficelle nouée au poignet. Cette fois, il ne s'échappera pas."
+
+#: assets/data/homes_fields.json
 msgid "Ana's house"
 msgstr "Chez Ana"
+
+#: assets/data/homes_fields.json
+msgid "Ana's house. Mind the tail."
+msgstr "Chez Ana. Ne marchez pas sur la queue."
+
+#: assets/data/homes_fields.json
+msgid "Ana's out on the road with the lantern, for the dog. Why? The dog's at the barn. ...But why, then?"
+msgstr "Ana est sur la route avec la lanterne, à cause du chien. Pourquoi ? Il est à la grange, le chien. …Mais alors, pourquoi ?"
+
+#: assets/data/homes_fields.json
+msgid "Dinner was at seven. We do not discuss what it was."
+msgstr "Le dîner était à sept heures. On ne parle pas de ce que c'était."
+
+#: assets/data/homes_fields.json
+msgid "Do sit down, friend. Not there, that one's for sale. Not there either. That one's mine."
+msgstr "Asseyez-vous donc. Pas là, celui-ci est à vendre. Là non plus. Celui-là, c'est le mien."
+
+#: assets/data/homes_fields.json
+msgid "Fenn is asleep, on the left. The pillow on the right has a price on it."
+msgstr "Fenn dort, à gauche. L'oreiller de droite porte un prix."
 
 #: assets/data/homes_fields.json
 msgid "Fenn's house"
 msgstr "Chez Fenn"
 
 #: assets/data/homes_fields.json
+msgid "Fenn's house. Everything in it is for sale, or half of it."
+msgstr "Chez Fenn. Tout y est à vendre, ou du moins la moitié."
+
+#: assets/data/homes_fields.json
+msgid "Four generations. The likeness is mostly in the way they look at your boots."
+msgstr "Quatre générations. La ressemblance tient surtout à la façon de regarder vos bottes."
+
+#: assets/data/homes_fields.json
+msgid "Hold that corner. No, the other one. A kite has four, I've counted. Nell has checked."
+msgstr "Tenez ce coin-là. Non, l'autre. Un cerf-volant en a quatre, j'ai compté. Nell a vérifié."
+
+#: assets/data/homes_fields.json
+msgid "I dust them both the same, the left and the right. He can always tell."
+msgstr "J'époussette les deux pareil, le gauche et le droit. Il voit toujours la différence."
+
+#: assets/data/homes_fields.json
+msgid "I watch the left half. My brother has the right half. He's late. He's been late since June."
+msgstr "Je garde la moitié gauche. Mon frère a la droite. Il est en retard. Depuis juin."
+
+#: assets/data/homes_fields.json
+msgid "I'm minding the fire, the child and the kite. The kite's the least trouble. Ask me again when there's wind."
+msgstr "Je garde le feu, la petite et le cerf-volant. C'est lui le plus sage. On en reparlera quand il y aura du vent."
+
+#: assets/data/homes_fields.json
+msgid "Laid for one. The fork has its own cushion. It has never been used. Neither has the fork."
+msgstr "Un seul couvert. La fourchette a son propre coussin. Il n'a jamais servi. La fourchette non plus."
+
+#: assets/data/homes_fields.json
+msgid "My wages are left on the doormat every morning, in mice. I have drawn my conclusions."
+msgstr "Mes gages sont déposés chaque matin sur le paillasson, en souris. J'en ai tiré mes conclusions."
+
+#: assets/data/homes_fields.json
+msgid "Nell at five. Nell at six. Nell at seven, on two books. Nell at seven, without the books."
+msgstr "Nell à cinq ans. Nell à six ans. Nell à sept ans, sur deux livres. Nell à sept ans, sans les livres."
+
+#: assets/data/homes_fields.json
+msgid "Nell is asleep. She checked."
+msgstr "Nell dort. Elle a vérifié."
+
+#: assets/data/homes_fields.json
+msgid "Not that cat, another one. It would rather you didn't bring it up."
+msgstr "Pas ce chat-là, un autre. Il préfère qu'on n'en parle pas."
+
+#: assets/data/homes_fields.json
+msgid "One ginger hair on the velvet. The valet leaves that one where it is. He's had the others framed."
+msgstr "Un poil roux sur le velours. Celui-là, le valet le laisse. Il a fait encadrer les autres."
+
+#: assets/data/homes_fields.json
+msgid "Shh! I'm hiding from Nell. Since breakfast. ...Is anybody looking?"
+msgstr "Chut ! Je me cache de Nell. Depuis le petit déjeuner. …On me cherche, au moins ?"
+
+#: assets/data/homes_fields.json
+msgid "The cat opens one eye. You may stay. You may not sit."
+msgstr "Le chat ouvre un œil. Vous pouvez rester. Vous ne pouvez pas vous asseoir."
+
+#: assets/data/homes_fields.json
 msgid "The cat's house"
 msgstr "Chez le chat"
+
+#: assets/data/homes_fields.json
+msgid "The cat's house. One wipes one's feet."
+msgstr "Chez le chat. On s'essuie les pieds."
+
+#: assets/data/homes_fields.json
+msgid "The household is on the square, in the sun, and is not to be disturbed. One may leave a card."
+msgstr "On est sur la place, au soleil, et on ne reçoit pas. Vous pouvez laisser une carte."
+
+#: assets/data/homes_fields.json
+msgid "The kite on the roof has been up there since spring. This one is being built to go and fetch it."
+msgstr "Le cerf-volant du toit est là‑haut depuis le printemps. On fabrique celui-ci pour aller le chercher."
+
+#: assets/data/homes_fields.json
+msgid "The valet is asleep, at attention."
+msgstr "Le valet dort, au garde-à-vous."
+
+#: assets/data/homes_fields.json
+msgid "Two armchairs, the same to a thread. One has taken his shape. The other's waiting to see whose it'll be."
+msgstr "Deux fauteuils, identiques au fil près. L'un a pris sa forme. L'autre attend de savoir laquelle il prendra."
 
 #: assets/data/homes_frostgate.json
 msgid "A peg over every bunk, with a name on it. The last one has no name yet, only dry socks."
@@ -19413,12 +19533,192 @@ msgid "You're thin. Sit. I hit them first and feed them after, but you're compan
 msgstr "Vous n'avez que la peau sur les os. À table. D'habitude je tape d'abord et je nourris après, mais vous, vous êtes de la visite."
 
 #: assets/data/homes_wilds.json
+msgid "A canary, retired. She still goes quiet when somebody takes their boots off."
+msgstr "Un canari à la retraite. Il se tait encore quand quelqu'un enlève ses bottes."
+
+#: assets/data/homes_wilds.json
+msgid "A hat on a nail, up where nobody reaches. It was thrown. It's a very good throw."
+msgstr "Un chapeau à un clou, trop haut pour tout le monde. On l'a lancé. C'est un très beau lancer."
+
+#: assets/data/homes_wilds.json
+msgid "A jar with a light in it. It isn't a candle. It turned round when you came in."
+msgstr "Un bocal avec une lumière dedans. Ce n'est pas une bougie. Elle s'est retournée à votre arrivée."
+
+#: assets/data/homes_wilds.json
+msgid "A shield, used as a tray. It has stopped more soup than arrows."
+msgstr "Un bouclier qui sert de plateau. Il a arrêté plus de soupe que de flèches."
+
+#: assets/data/homes_wilds.json
+msgid "Asleep at attention. There isn't a crease in the blanket."
+msgstr "Il dort au garde-à-vous. Pas un pli à la couverture."
+
+#: assets/data/homes_wilds.json
+msgid "Asleep at noon, with his boots on. He has told the crab to wake him."
+msgstr "Il dort à midi, les bottes aux pieds. Il a demandé au crabe de le réveiller."
+
+#: assets/data/homes_wilds.json
+msgid "Asleep, one hand on her bag. Down in the pot, something is awake."
+msgstr "Elle dort, une main sur son sac. Au fond du casier, quelqu'un veille."
+
+#: assets/data/homes_wilds.json
+msgid "Asleep. By morning there will be a head on the pillow, and also a drawing of one."
+msgstr "Il dort. Demain matin, il y aura une tête sur l'oreiller, et aussi son dessin."
+
+#: assets/data/homes_wilds.json
+msgid "Asleep. He snores the way one poles a ferry: a long pull, and a rest."
+msgstr "Il dort. Il ronfle comme on mène un bac à la perche : un long effort, puis un repos."
+
+#: assets/data/homes_wilds.json
+msgid "Asleep. There is still snow in the beard. It is in no hurry either."
+msgstr "Il dort. Il reste de la neige dans la barbe. Elle non plus n'est pas pressée."
+
+#: assets/data/homes_wilds.json
+msgid "Black to move, and it has been since the autumn. The black queen is a button. They all salute her."
+msgstr "Aux noirs de jouer, et ce depuis l'automne. La dame noire est un bouton. Tout le monde la salue."
+
+#: assets/data/homes_wilds.json
+msgid "Boots, toes to the line. The last one is a slipper, also to the line."
+msgstr "Des bottes, la pointe sur la ligne. La dernière est une pantoufle, sur la ligne elle aussi."
+
+#: assets/data/homes_wilds.json
+msgid "Don't stamp. It's coming round again. It always does, about now."
+msgstr "Ne tapez pas du pied. Ça va repasser. Ça repasse toujours vers cette heure-ci."
+
+#: assets/data/homes_wilds.json
+msgid "Driftwood. It burns blue, for the salt. Nobody has ever complained of the colour."
+msgstr "Du bois flotté. Il brûle bleu, à cause du sel. Personne ne s'est jamais plaint de la couleur."
+
+#: assets/data/homes_wilds.json
+msgid "Everybody off the shift leaves a hand. The small one is there four times, higher each time."
+msgstr "Chacun, en remontant, laisse une main. La petite y est quatre fois, plus haut à chaque fois."
+
+#: assets/data/homes_wilds.json
+msgid "Everybody the tide kept in has cut a mark. The lowest was done with something like a claw."
+msgstr "Tous ceux que la marée a retenus ont gravé une marque. La plus basse, on dirait une pince."
+
+#: assets/data/homes_wilds.json
+msgid "Fares: a person, a penny. A cow, two. A heron, one fish. Only the heron has a tick."
+msgstr "Tarifs : une personne, un sou. Une vache, deux. Un héron, un poisson. Seul le héron est coché."
+
+#: assets/data/homes_wilds.json
+msgid "Frost ferns, corner to corner, and a hole in them the size of a nose. Not a person's."
+msgstr "Des fougères de givre d'un coin à l'autre, et un trou de la taille d'un nez. Pas un nez humain."
+
+#: assets/data/homes_wilds.json
+msgid "He has the fur. One ear is still outside, on the road."
+msgstr "Il a pris la fourrure. Une oreille est restée dehors, sur la route."
+
+#: assets/data/homes_wilds.json
+msgid "He's waiting at the window for somebody. He is very polite about it not being you."
+msgstr "Il attend quelqu'un à la fenêtre. Ce n'est pas vous, et il a la politesse de ne pas le montrer."
+
+#: assets/data/homes_wilds.json
+msgid "How high the snow came, year by year. The top mark was cut from above."
+msgstr "La hauteur de la neige, année après année. La plus haute marque a été taillée d'en haut."
+
+#: assets/data/homes_wilds.json
+msgid "I came about the rent. He looked at me. I've decided to come back another year."
+msgstr "Je venais pour le loyer. Il m'a regardé. J'ai décidé de revenir une autre année."
+
+#: assets/data/homes_wilds.json
+msgid "I came in to get dry. That was yesterday. One shouldn't rush these things."
+msgstr "Je suis entré pour me sécher. C'était hier. Ces choses-là ne se brusquent pas."
+
+#: assets/data/homes_wilds.json
+msgid "I'm White. Black was posted south. He sends his moves by letter. You wouldn't have one for me?"
+msgstr "J'ai les blancs. Les noirs ont été mutés au sud. Ils jouent par lettre. Vous n'en auriez pas une pour moi ?"
+
+#: assets/data/homes_wilds.json
+msgid "I'm waiting for the ferry. He says it's running. He hasn't said where."
+msgstr "J'attends le bac. Il dit qu'il marche. Il n'a pas dit où."
+
+#: assets/data/homes_wilds.json
+msgid "If your helmet's lit, you're going down. If it isn't, you're home. Mind which one you take."
+msgstr "Casque allumé, on descend. Casque éteint, on est rentré. Attention à celui que vous prenez."
+
+#: assets/data/homes_wilds.json
+msgid "Laid for two, and nobody sat. In the dust, two pairs of feet, round the table and out by the door."
+msgstr "Une table mise pour deux, et personne assis. Dans la poussière, des pas à deux, autour, puis dehors."
+
+#: assets/data/homes_wilds.json
+msgid "Mind the hatch. It isn't the falling in. It's what you'd interrupt."
+msgstr "Attention à la trappe. Ce n'est pas la chute. C'est ce que vous dérangeriez."
+
+#: assets/data/homes_wilds.json
 msgid "Old Pike's hut"
 msgstr "La cabane du vieux Pike"
 
 #: assets/data/homes_wilds.json
+msgid "One boot, a left. Wherever the other one is, it's dancing."
+msgstr "Une botte, la gauche. Où que soit l'autre, elle danse."
+
+#: assets/data/homes_wilds.json
+msgid "Sit, if the chair lets you. It keeps its own hours."
+msgstr "Asseyez-vous, si le fauteuil veut bien. Il a ses heures."
+
+#: assets/data/homes_wilds.json
+msgid "Six small fish, sorted by size. That isn't the last tenant's work."
+msgstr "Six petits poissons, rangés par taille. Ce n'est pas l'œuvre du dernier locataire."
+
+#: assets/data/homes_wilds.json
+msgid "Something slow goes by under the hatch. It has right of way."
+msgstr "Quelque chose de lent passe sous la trappe. Ça a la priorité."
+
+#: assets/data/homes_wilds.json
+msgid "Take one, leave one. Somebody has left a crab's shell, one size smaller than the crab."
+msgstr "Prenez une chose, laissez-en une. Quelqu'un a laissé une carapace, une taille au-dessous du crabe."
+
+#: assets/data/homes_wilds.json
+msgid "The cat and the heron have an understanding. It was the heron's idea."
+msgstr "Le chat et le héron ont un arrangement. C'était l'idée du héron."
+
+#: assets/data/homes_wilds.json
+msgid "The chair rocks by itself. He says it's the tide. The mire has no tide."
+msgstr "Le fauteuil se balance tout seul. Il dit que c'est la marée. Le marais n'a pas de marée."
+
+#: assets/data/homes_wilds.json
+msgid "The double six went home in somebody's pocket. We play round it."
+msgstr "Le double six est rentré dans la poche de quelqu'un. On joue autour."
+
+#: assets/data/homes_wilds.json
+msgid "The duty slate. Eighteen days, and then a cow. It's rather a good cow. Nobody counted after that."
+msgstr "L'ardoise de service. Dix-huit jours, puis une vache. Une assez belle vache. Après, on n'a plus compté."
+
+#: assets/data/homes_wilds.json
 msgid "The hut on the mire"
 msgstr "La cabane des marais"
+
+#: assets/data/homes_wilds.json
+msgid "The label says: for the cold. Below, in another hand: and for Thursdays."
+msgstr "L'étiquette dit : contre le froid. Dessous, d'une autre main : et pour les jeudis."
+
+#: assets/data/homes_wilds.json
+msgid "The pot is open at the top. The crab has looked at the weather, and stayed."
+msgstr "Le casier est ouvert par le haut. Le crabe a regardé le temps qu'il faisait, et il est resté."
+
+#: assets/data/homes_wilds.json
+msgid "The rails go out under the wall. The tub is full every morning, and nobody has asked."
+msgstr "Les rails sortent sous le mur. Le wagonnet est plein tous les matins, et personne n'a posé la question."
+
+#: assets/data/homes_wilds.json
+msgid "The soap. It has gone over to the other side."
+msgstr "Le savon. Il est passé à l'ennemi."
+
+#: assets/data/homes_wilds.json
+msgid "The soup's in the helmet. Don't ask whose. He came back for seconds."
+msgstr "La soupe est dans le casque. Ne demandez pas à qui il est. Il est revenu se resservir."
+
+#: assets/data/homes_wilds.json
+msgid "The winter post's sledge. One harness, a dog's size. Nobody is allowed to tidy it."
+msgstr "Le traîneau de la poste d'hiver. Un seul harnais, à la taille d'un chien. Défense de le ranger."
+
+#: assets/data/homes_wilds.json
+msgid "You left an hour before me, dear. I stopped for soup, and to look at a view."
+msgstr "Vous aviez une heure d'avance sur moi. J'ai pris une soupe en route, et regardé le paysage."
+
+#: assets/data/homes_wilds.json
+msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
+msgstr "C'est vous, la poste ? Je marche dans vos pas depuis ce matin. Vous prenez les flaques bien droit."
 
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
