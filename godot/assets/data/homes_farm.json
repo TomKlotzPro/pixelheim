@@ -112,38 +112,75 @@
     },
     {
       "id": "town_barn",
-      "bare": true,
       "mapId": "town",
       "door": [74, 17],
       "name": "The barn",
-      "shell": "alchemist",
+      "shell": "great_barn",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "door": 12,
+        "things": [
+          ["cart_straw", -0.6, 6.2],
+          ["bush_1", 0.0, 9.8],
+          ["bush_2", 25.4, 4.4],
+          ["trough", 25.6, 7.8],
+          ["woodpile", 25.4, 11.2],
+          ["bush_3", 4.2, 14.6],
+          ["pot_1", 9.6, 13.9],
+          ["wheelbarrow", 18.0, 14.8]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["tack_wall", 2, 0],
+        ["tools_wall", 21, 0],
+        ["stall_horse", 4, 2],
+        ["bay_loft", 9, 2],
+        ["stall_sow", 16, 2],
+        ["dog_nest", 18, 8],
+        ["nave_lamp", 8, 6],
+        ["nave_post", 16, 6],
+        ["nave_post", 8, 9],
+        ["nave_lamp", 16, 9],
+        ["grain_heap", 10, 5, 4],
+        ["cow_milked", 3, 6],
+        ["stool", 4, 7],
+        ["churns", 2, 2],
+        ["bed_straw", 2, 9],
+        ["bales", 4, 9],
+        ["cart_hens", 18, 5],
+        ["plough_names", 19, 10]
       ],
-      "folk": [{"who": "town_dog", "hours": [19, 6], "x": 8, "y": 5, "face": "down"}]
+      "folk": [
+        {
+          "id": "home_barn_farmer",
+          "sprite": "home_farm_farmer",
+          "hours": [6, 19],
+          "x": 4,
+          "y": 8,
+          "face": "up",
+          "line": "She kicks on the left, so I milk on the right. She knows. We're both very patient.",
+          "seat": [72, 128],
+          "pose": "sit"
+        },
+        {
+          "id": "home_barn_hand",
+          "sprite": "crowd_reader",
+          "hours": [19, 6],
+          "bed": [2, 9],
+          "line": "The hand is asleep. He has a bed in the house. He says the cow snores less than his brother."
+        },
+        {"who": "town_dog", "hours": [19, 6], "x": 18, "y": 8, "face": "down", "line": "The dog guards the barn with his eyes shut, so as to hear better."}
+      ],
+      "size": [25, 13],
+      "way": 12,
+      "sheet": "indoors_farm",
+      "reads": {
+        "bay_loft": "The swing is nobody's. Everyone on the farm has said so, one at a time, without being asked.",
+        "cart_hens": "The cart hasn't moved since the hens moved in. The farmer walks to market now, and calls it exercise.",
+        "plough_names": "Three names are cut in the plough's handle, one under the other. There's room left for a fourth.",
+        "stall_sow": "The third box from the left was let to a cat. She lays nothing, but she keeps the others warm."
+      }
     }
   ]
 }

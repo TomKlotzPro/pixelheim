@@ -500,12 +500,408 @@ def hen_visit(frame):
     return c
 
 
-FARMHOUSE = 'farmhouse'
+# ---- the barn: one frame of oak from end to end, and everybody under it
+
+OLD = 'drift'                                                                 # boards nobody has painted on the inside
+
+
+def barn_wall(c):
+    """Upright boards, each a tree's own width, the day through the joints; a plank nailed over the worst."""
+    yy, xx = rooms.grid_of(c)
+    old_boards(c, 0, c.w, 0, 31, 411, 2)
+    c.rect(0, 14, c.w - 1, 17, C(T, 2)); c.rect(0, 14, c.w - 1, 14, C(T, 4)); c.rect(0, 17, c.w - 1, 17, C(T, 0)); worn(c, 0, c.w - 1, 14, 13, 12)
+    c.rect(0, 28, c.w - 1, 31, C(T, 1)); c.rect(0, 28, c.w - 1, 28, C(T, 3)); c.rect(0, 31, c.w - 1, 31, C(T, 0))
+    c.shade(yy < 4, -1)
+
+
+def old_boards(c, x0, x1, y0, y1, seed, t):
+    g, x = rng(seed), x0
+    while x < x1:
+        w = int(g.integers(5, 9)); e = min(x + w, x1) - 1
+        k = t + int(g.choice([0, 0, 0, -1, 1]))
+        c.rect(x, y0, e, y1, C(OLD, max(0, k))); c.rect(x, y0, x, y1, C(OLD, max(0, k) + 1)); c.rect(e, y0, e, y1, C('ink', 0))
+        for _ in range(int(g.integers(1, 3))):
+            sx, sy = int(g.integers(x + 1, max(x + 2, e))), int(g.integers(y0, max(y0 + 1, y1 - 8)))
+            c.rect(sx, sy, sx, min(sy + int(g.integers(5, 12)), y1), C(OLD, max(0, k - 1)))
+        x = e + 1
+
+
+def threshing(c, worn):
+    """Down the middle the floor they beat the corn on: oak, end to end, swept pale. Beaten earth either side, and the straw finds its own way about."""
+    yy, xx = rooms.grid_of(c)
+    g, mid = rng(401), 168
+    c.fill(yy >= 0, 'slag', 2)
+    c.fill(noise(c.h, c.w, 26, 403, 10) > .64, 'oak', 3); c.fill(noise(c.h, c.w, 22, 407, 9) > .72, 'mould', 3)
+    litter = noise(c.h, c.w, 17, 405, 8) + np.clip((18 - yy) / 60, 0, .3) + np.clip((np.abs(xx - mid) - 92) / 260, 0, .3)
+    fine = noise(c.h, c.w, 2, 409)
+    c.fill((litter > .7) & (fine > .3), STRAW, 2); c.fill((litter > .84) & (fine > .42), STRAW, 3)
+    for _ in range(260):
+        x, y = int(g.integers(2, c.w - 6)), int(g.integers(2, c.h - 3))
+        if litter[y, x] > .52:
+            n, up = int(g.integers(3, 7)), int(g.integers(-2, 3))
+            c.line(x, y + 1, x + n, y + 1 + up, C('mould', 3)); c.line(x, y, x + n, y + up, C(STRAW, int(g.choice([3, 4, 4]))))
+    x0, x1 = mid - 64, mid + 63
+    x = x0
+    while x <= x1:                                                            # the boards run the way one walks
+        w = min(int(g.integers(10, 15)), x1 - x + 1)
+        w = w if x1 - x - w > 6 else x1 - x + 1
+        y = -int(g.integers(0, 50))
+        while y < c.h:
+            n = int(g.integers(56, 104))
+            t = 4 if abs(x + w / 2 - mid) < 34 or g.random() > .8 else 3
+            c.rect(x, y, x + w - 1, y + n - 1, C('hide', t)); c.rect(x, y, x, y + n - 1, C('hide', t + 1)); c.rect(x + w - 1, y, x + w - 1, y + n - 1, C('hide', t - 2)); c.rect(x, y + n - 1, x + w - 1, y + n - 1, C('hide', t - 2))
+            for k in range(2):
+                sx, sy = x + 2 + int(g.integers(0, max(1, w - 5))), y + int(g.integers(4, n - 12))
+                c.rect(sx, sy, sx, sy + int(g.integers(6, 18)), C('hide', t - 1))
+            for sy in (y + 3, y + n - 5):
+                c.dot(x + 3, sy, C('hide', t - 2)); c.dot(x + w - 4, sy, C('hide', t - 2))
+            y += n
+        x += w
+    nave = (xx >= x0) & (xx <= x1)
+    for _ in range(240):                                                      # and the grain that rolled
+        a, r = g.uniform(0, 6.3), 26 + abs(g.normal(0, 15))
+        x, y = round(mid - 4 + np.cos(a) * r * 1.25), round(70 + np.sin(a) * r * .55)
+        if x0 < x < x1 and 0 < y < c.h - 2:
+            c.dot(x, y, C('straw', 3 if g.random() > .4 else 2)); c.dot(x + 1, y + 1, C('hide', 2)) if g.random() > .6 else None
+    c.fill(nave & (litter > .74) & (np.abs(xx - mid) > 40) & (fine > .5), STRAW, 3)
+    for x, s in ((x0 - 4, 1), (x1 + 1, -1)):                                  # the sills that keep the corn in
+        c.rect(x, 0, x + 3, c.h - 1, C(T, 2)); c.rect(x, 0, x, c.h - 1, C(T, 4)); c.rect(x + 3, 0, x + 3, c.h - 1, C(T, 0)); strokes(c, x + 1, 0, x + 2, c.h - 1, 43, 40, (3, 9), .3)
+
+
+FOOT, LOFT = 79, 34                                                           # the frame's own heights: its foot, and the loft's floor
+
+
+def hay(c, x0, x1, crest, seed, base=LOFT + 1):
+    """A mow of hay from its crest (a row a column) down to `base`: three forkfuls deep, the nearest the brightest."""
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    st = noise(c.h, c.w, 1.5, seed, 5)
+    for off, t in ((0, 2), (4.5, 3), (9, 3)):
+        top_ = crest + off + (noise(c.h, c.w, 10, seed + int(off), 60) - .5) * 5
+        m = (yy >= top_) & (yy <= base) & (xx >= x0) & (xx <= x1)
+        c.fill(m, STRAW, np.where((yy < top_ + 1.4) & (noise(c.h, c.w, 5, seed + 7, 30) > .42), t + 1, np.where(st > .66, t + 1, np.where(st < .3, t - 1, t))))
+
+
+def beam_(c, x0, x1, y0, y1, seed, ramp=T, t=2):
+    c.rect(x0, y0, x1, y1, C(ramp, t)); c.rect(x0, y0, x1, y0, C(ramp, t + 2)); c.rect(x0, y0 + 1, x1, y0 + 1, C(ramp, t + 1)); c.rect(x0, y1, x1, y1, C(ramp, 0))
+    strokes(c, x0 + 1, y0 + 2, x1 - 1, y1 - 1, seed, max(6, (x1 - x0) // 4), (8, 22), .3); worn(c, x0, x1, y0, seed + 1, 13)
+
+
+def post_(c, x0, x1, y0, y1, seed):
+    c.rect(x0, y0, x1, y1, C(T, 2)); c.rect(x0, y0, x0, y1, C(T, 4)); c.rect(x0 + 1, y0, x0 + 1, y1, C(T, 3)); c.rect(x1, y0, x1, y1, C(T, 0))
+    g = rng(seed)
+    for _ in range((y1 - y0) // 7):
+        x, y = int(g.integers(x0 + 1, x1)), int(g.integers(y0, y1 - 6)); c.rect(x, y, x, y + int(g.integers(4, 10)), C(T, 1))
+
+
+def frame_(w, seed, left, right, gaps):
+    """One bay of the barn: old boards behind, dark under the loft, its posts where `left` and `right` ask; the day comes in by the `gaps` between the boards."""
+    c, yy, xx = canvas(w * 16 + 2, FOOT + 3)
+    x0, x1 = 2, w * 16 - 1
+    old_boards(c, x0, x1 + 1, 4, 66, seed, 1)
+    c.shade((yy > LOFT + 7) & (yy < LOFT + 17) & (xx >= x0) & (xx <= x1), -1)
+    for x in gaps:
+        for a, b in ((8, LOFT - 1), (LOFT + 10, 62)):
+            c.rect(x, a, x, b, C('gold', 5)); c.glow[a:b + 1, x] = C('blue', 1)
+            c.rect(x - 1, a, x - 1, b, C(OLD, 3))
+    return c, yy, xx, x0, x1
+
+
+def closed_(c, x0, x1, left, right, seed):
+    """What stands before it all: the plate, the loft's beam, the posts and their braces."""
+    beam_(c, x0, x1, 2, 6, seed + 3)
+    beam_(c, x0, x1, LOFT, LOFT + 7, seed)
+    for x in range(x0 + 14, x1 - 8, 18):                                      # joists' ends
+        c.rect(x, LOFT + 8, x + 4, LOFT + 9, C(T, 1)); c.rect(x, LOFT + 8, x, LOFT + 9, C(T, 3))
+    for on, a, s in ((left, x0, 1), (right, x1 - 6, -1)):
+        if on:
+            post_(c, a, a + 6, 7, FOOT, seed + a)
+            for k in range(13):                                               # a knee, grown to the shape
+                x = a + 7 + k if s > 0 else a - 1 - k
+                c.rect(x, LOFT + 8, x, LOFT + 8 + max(0, 12 - k), C(T, 0)); c.rect(x, LOFT + 8 + max(0, 9 - k), x, LOFT + 8 + max(0, 12 - k), C(T, 3 if s > 0 else 2))
+            for y in (LOFT + 2, LOFT + 5):
+                c.dot(a + 2, y, C(T, 0)); c.dot(a + 4, y, C(T, 5))
+
+
+def straw_floor(c, x0, x1, y0, seed):
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    st = noise(c.h, c.w, 2, seed, 1.4)
+    m = (yy >= y0 + (noise(c.h, c.w, 9, seed + 1, 40) - .5) * 5) & (yy <= FOOT) & (xx >= x0) & (xx <= x1)
+    c.fill(m, STRAW, np.where(st > .64, 3, np.where(st < .34, 1, 2)))
+    g = rng(seed)
+    for _ in range((x1 - x0) // 3):
+        x, y = int(g.integers(x0, x1 - 6)), int(g.integers(y0, FOOT)); c.line(x, y, x + int(g.integers(3, 7)), y + int(g.integers(-1, 2)), C(STRAW, 4))
+
+
+def gate(c, x0, x1, seed):
+    """Two rails and a slant, rubbed pale by chins."""
+    for y in (FOOT - 14, FOOT - 6):
+        c.rect(x0, y, x1, y + 2, C('oak', 3)); c.rect(x0, y, x1, y, C('oak', 5)); c.rect(x0, y + 2, x1, y + 2, C('oak', 1)); c.rect(x0, y + 3, x1, y + 3, C(OAK, 0)); worn(c, x0, x1, y, seed + y, 9)
+
+
+def mirror(cel):
+    cel.c, cel.glow = cel.c[:, ::-1].copy(), cel.glow[:, ::-1].copy()
+    return cel
+
+
+def stall_horse(frame):
+    """He pulled the cart till the hens had it. He is said to be relieved."""
+    c, yy, xx, x0, x1 = frame_(5, 421, True, False, (24, 41, 58))
+    hay(c, x0, x1, 25 - 14 * np.exp(-((xx - 72) / 22.) ** 2) - 3 * np.exp(-((xx - 12) / 9.) ** 2), 423)
+    straw_floor(c, x0, x1, 63, 425)
+    for x in range(12, 34, 3):                                                # the rack, and what he has left of it
+        c.line(x, 46, x + 1, 56, C('oak', 3))
+    c.fill((xx >= 11) & (xx <= 35) & (yy >= 47) & (yy <= 54) & (noise(c.h, c.w, 2, 5) > .45), STRAW, 3); c.rect(10, 45, 36, 46, C('oak', 4)); c.rect(10, 56, 36, 57, C('oak', 3)); c.rect(10, 57, 36, 57, C('oak', 1))
+    c.put(mirror(farm.horse(0, 'idle', frame % 2)), 30, FOOT - 6 - 40)
+    closed_(c, x0, x1, True, False, 427)
+    gate(c, x0 + 7, x1, 429)
+    return c
+
+
+def bay_loft(frame):
+    """The great door of the loft, open on the sky from hay to hay. Under it a swing nobody owns up to, and by night the lady of the house upstairs."""
+    c, yy, xx, x0, x1 = frame_(7, 431, True, True, (28, 58, 72))
+    door = (xx >= 38) & (xx <= 75) & (yy <= LOFT) & (yy >= 8 + 5 * (np.abs(xx - 56.5) / 19) ** 3)
+    rim = grow(grow(door)) & ~door & (yy <= LOFT)
+    c.fill(rim, T, 3); c.fill(rim & (xx > 56), T, 1); c.fill(rim & (yy < 9), T, 4)
+    c.fill(door, 'mist', np.where(yy < 13 + (xx - 56) * .12, 3, np.where(yy < 20 + (xx - 56) * .12, 4, 5)))
+    cloud = door & (np.hypot((xx - 66) / 7, (yy - 15) / 2.2) < 1) | door & (np.hypot((xx - 63) / 3.4, (yy - 13.4) / 2.4) < 1); c.fill(cloud, 'mist', 5)
+    hill = door & (yy > 25 - 4 * np.exp(-((xx - 48) / 9.) ** 2) - 2 * np.sin(xx / 7.))
+    c.fill(hill, 'moss', 4); c.fill(hill & (yy > 25.5 - 1.6 * np.sin(xx / 6.)), 'straw', 3)      # the fields, and further off the wood
+    c.glow = np.where(door, np.where(yy < 20, C('blue', 1), C('blue', 0)), c.glow)
+    c.glow = np.where(hill, C('ink', 2), c.glow)
+    for x, y in ((46, 13), (53, 17), (68, 10), (71, 19), (42, 20)):
+        c.glow[y, x] = C('blue', 4)
+    moon = ellipse(c.h, c.w, 63, 17, 3.2, 3.2); c.glow = np.where(moon, C('plaster', 4), c.glow); c.glow = np.where(moon & (xx < 62) & (yy > 17), C('plaster', 3), c.glow)
+    hay(c, x0, x1, np.where(np.abs(xx - 56.5) < 19, LOFT - 2.5, np.clip(22 - np.abs(xx - 56.5) * .16, 6, 40)) - 4 * np.exp(-((xx - 97) / 9.) ** 2) - 3 * np.exp(-((xx - 26) / 6.) ** 2), 433)
+    # her box, and the beam she keeps an eye on it from
+    c.rect(9, 12, 34, 14, C(T, 1)); c.rect(9, 12, 34, 12, C(T, 3))
+    lay(c, lambda n: (n.rect(11, 14, 23, 25, C(T, 3)), n.rect(11, 14, 23, 14, C(T, 5)), n.rect(11, 14, 11, 25, C(T, 4)), n.rect(23, 15, 23, 25, C(T, 1)), n.rect(10, 12, 24, 13, C(T, 4)), n.fill(ellipse(n.h, n.w, 17, 19.4, 3.2, 3.6), 'ink', 0), n.rect(14, 24, 20, 24, C(T, 1))))
+    bird = ['...hHHHt...', '..HHHHHHt..', '.HH44H44Ht.', '.H4444444t.', '.H4k444k4t.', '.H4k444k4t.', '.HH44b44Ht.', '..HH4b4Ht..', '.hHH434HHt.', 'hHH44344Htt', 'hHH4q434Htt', 'hhH434q4Htt', 'thhH434Hhtt', '.thhh4hhtt.', '..t.y.y.t..']
+    ink_ = {'3': C('ivory', 2), '4': C('ivory', 3), 'k': C('ink', 0), 'b': C('hide', 3), 'h': C('hide', 3), 'H': C('hide', 4), 't': C('hide', 2), 'q': C('hide', 3), 'y': C('gold', 2)}
+    c.rect(80, 21, 108, 23, C(T, 1)); c.rect(80, 21, 108, 21, C(T, 3))
+    for j, row in enumerate(bird):
+        for i, ch in enumerate(row):
+            if ch != '.':
+                c.glow[6 + j, 88 + i] = ink_[ch]
+    straw_floor(c, x0, x1, 66, 435)
+    # what waits in the dark under it
+    lay(c, lambda n: bag(n, 82, 53, 97, 68, 3)); lay(c, lambda n: bag(n, 93, 56, 106, 70, 5))
+    closed_(c, x0, x1, True, True, 437)
+    # the ladder, its top through the trap
+    for y in range(LOFT + 3, FOOT - 2, 6):
+        c.rect(19, y, 29, y, C('oak', 4)); c.rect(19, y + 1, 29, y + 1, C('oak', 1))
+    for x in (18, 29):
+        c.rect(x, 24, x, FOOT, C('oak', 5)); c.rect(x + 1, 24, x + 1, FOOT, C('oak', 3)); c.rect(x + 2, 26, x + 2, FOOT, C('ink', 0))
+    # the swing
+    s = [0, 1, 2, 1, 0, -1, -2, -1][frame % 8]
+    for x in (50, 62):
+        for y in range(LOFT + 6, 68):
+            k = round(s * (y - LOFT - 6) / 27.)
+            c.dot(x + k, y, C('straw', 3 if y % 3 else 2)); c.dot(x + k + 1, y, C('ink', 0))
+        c.map(x - 1, LOFT + 2, ['444', '323', '433'], {q: C('straw', int(q)) for q in '234'})
+    lay(c, lambda n: (n.rect(46 + s, 67, 66 + s, 69, C('oak', 3)), n.rect(46 + s, 67, 66 + s, 67, C('oak', 5)), n.rect(46 + s, 69, 66 + s, 69, C('oak', 1)), n.rect(53 + s, 67, 59 + s, 67, C('hide', 5))))
+    return c
+
+
+def stall_sow(frame):
+    """Eleven, she had, and counts them by leaning. Over her the hens' boxes, let by the night."""
+    c, yy, xx, x0, x1 = frame_(5, 441, False, True, (22, 39, 56))
+    hay(c, x0, x1, 25 - 15 * np.exp(-((xx - 14) / 20.) ** 2) - 4 * np.exp(-((xx - 66) / 8.) ** 2), 443)
+    straw_floor(c, x0, x1, 62, 445)
+    c.rect(8, 45, 67, 60, C('oak', 2)); c.rect(8, 45, 67, 45, C('oak', 4)); c.rect(8, 60, 67, 60, C('oak', 1))
+    for i, x in enumerate((10, 24, 38, 52)):                                  # the boxes
+        c.rect(x, 47, x + 12, 58, C(OAK, 0)); c.rect(x, 55, x + 12, 58, C(STRAW, 2)); c.rect(x, 54, x + 11, 55, C(STRAW, 3)); c.rect(x + 2, 54, x + 8, 54, C(STRAW, 4))
+    lay(c, lambda n: n.map(12, 48, ['.rr......', 'yKrh...hh', '.hhhh.hHh', '.hHhhhhh.', '.hhHHhhh.', '..hhhhh..'], {'r': C('red', 3), 'y': C('gilt', 3), 'K': INK, 'h': C('russet', 3), 'H': C('russet', 4)}), line=(OAK, 0))
+    for x in (27, 31, 29):
+        c.map(x, 53 - (x == 29), ['45', '34'], {'3': C('ivory', 2), '4': C('ivory', 3), '5': C('ivory', 4)})
+    breath = frame % 4 in (1, 2)
+    lay(c, lambda n: n.map(40, 50 - breath + 1, ['.o......', 'oOo.oooo', 'OoooOoOo', '.oOoooOo'] if breath else ['.o......', 'oOo.....', 'OooOoOoo', '.oOooOoo'], {'o': C('hair', 3), 'O': C('hair', 2)}), line=(OAK, 0))     # who keeps them warm
+    c.map(56, 53, ['45', '34'], {'3': C('ivory', 2), '4': C('ivory', 3), '5': C('ivory', 4)})
+    c.put(mirror(farm.pig(0, 'sleep', (frame // 2) % 2)), 36, FOOT - 5 - 28)
+    pink = {'p': C('petal', 3), 'P': C('petal', 4), 'd': C('petal', 2), 'e': C('petal', 1), 'k': INK}
+    for i, (x, y) in enumerate(((27, 63), (13, 62), (20, 67), (31, 68), (9, 68))):                                                          # each with its nose toward her
+        up = (frame + i) % 4 == 0
+        lay(c, lambda n: n.map(x, y - up, ['......e..', '..pPPPPp.', 'dpPPPPkPp', '.ppppppPP', '.ddpppdd.', '..d.d.d..'], pink))
+    closed_(c, x0, x1, False, True, 447)
+    beam_(c, x0, x1 - 7, FOOT - 6, FOOT, 449, 'oak', 3)
+    return c
+
+
+def grain_heap():
+    """This year's, threshed and thrown for the wind to clean. Everybody who passes puts a hand in it."""
+    c, yy, xx, cx, y1 = piece(4, 2, 6)
+    dx, fine = xx - cx + 3, noise(c.h, c.w, 1.2, 455)
+    top_ = y1 - 31 + np.sqrt(dx ** 2 + 20) * .76 + (noise(c.h, c.w, 6, 451, 60) - .5) * 2.2
+    m = (yy >= top_) & (yy <= y1 - 8.5 * (dx / 32) ** 2 + (noise(c.h, c.w, 4, 453, 60) - .5) * 2)
+    side = dx / (yy - y1 + 38) + (fine - .5) * .5                             # it falls away from its top on every side
+    c.fill(m, 'straw', np.select([side < -.42, side < .3], [3, 2], 1)); c.fill(m & (side < -.2) & (side > -.9) & (yy < y1 - 14), 'straw', np.where(fine > .4, 4, 3))
+    for a, b in ((-15, 9), (-5, 12), (7, 12), (16, 8)):                       # where it has slid
+        x, y = cx - 3 + a * .35, y1 - 24 + abs(a) * .3
+        for k in range(b):
+            c.dot(x + a * k / 13, y + k * 1.5, C('straw', 1 if a > 0 else 2)); c.dot(x + a * k / 13 + 1, y + k * 1.5, C('straw', 2 if a > 0 else 4))
+    lay(c, lambda n: (n.line(cx + 9, 19, cx + 24, 2, C('oak', 5)), n.line(cx + 10, 19, cx + 25, 2, C('oak', 3)), n.map(cx + 3, 16, ['....4443', '..444433', '.4444332', '44443322', '4443322.'], {q: C('oak', int(q)) for q in '234'})), line=('straw', 0))
+    tub_ = (np.abs(xx - 13) < 8.4 - (yy - y1 + 9) * .1) & (yy >= y1 - 8) & (yy <= y1)
+    lay(c, lambda n: (n.fill(tub_, 'oak', np.where((xx - 5) % 4 == 0, 1, np.where(xx < 11, 4, np.where(xx < 17, 3, 2)))), n.rect(5, y1 - 5, 21, y1 - 5, C(IRON, 3)), n.fill(ellipse(n.h, n.w, 13, y1 - 8.5, 8, 2.8), 'oak', 4), n.fill(ellipse(n.h, n.w, 13, y1 - 9, 6.6, 2.6), 'straw', 3), n.rect(9, y1 - 11, 14, y1 - 10, C('straw', 4))))
+    return stand(c, 4, 2)
+
+
+def nave_post(lamp):
+    """An oak that was old when it was felled; it stands on a stone so as not to know it is dead."""
+    c, yy, xx, cx, y1 = piece(1, 1, 28, 6)
+    c.rect(cx - 6, y1 - 5, cx + 5, y1, C(S, 3)); c.rect(cx - 6, y1 - 5, cx + 5, y1 - 5, C(S, 5)); c.rect(cx - 6, y1, cx + 5, y1, C(S, 1)); c.rect(cx + 5, y1 - 5, cx + 5, y1, C(S, 1))
+    post_(c, cx - 4, cx + 3, 2, y1 - 6, 461); c.rect(cx - 4, y1 - 6, cx + 3, y1 - 6, C(T, 0))
+    for s in (-1, 1):                                                         # its knees, sawn where the roof would be
+        for k in range(8):
+            x = cx - 5 - k if s < 0 else cx + 4 + k
+            c.rect(x, 2, x, 2 + max(0, 9 - k), C(T, 1)); c.rect(x, 2 + max(0, 6 - k), x, 2 + max(0, 9 - k), C(T, 3 if s < 0 else 2))
+    c.rect(cx - 12, 1, cx + 11, 3, C(T, 3)); c.rect(cx - 12, 1, cx + 11, 1, C(T, 5)); c.rect(cx - 12, 3, cx + 11, 3, C(T, 0))
+    if not lamp:
+        lay(c, lambda n: (n.line(cx + 3, 20, cx + 5, 22, C('straw', 2)), n.map(cx - 5, 20, ['2323232323', '3434343434', '2323232323', '...43.....', '...32.....', '...43.....', '....3.....'], {q: C('straw', int(q)) for q in '234'})), line=(OAK, 0))
+        return stand(c, 1, 1)
+    frames = []
+    for i in range(4):
+        n = Cel(c.w, c.h); n.c, n.glow = c.c.copy(), c.glow.copy()
+        n.line(cx + 3, 15, cx + 7, 14, C(IRON, 3)); lantern(n, cx + 4, 15, i, True)
+        frames.append(n)
+    return stand(frames, 1, 1, flame=[cx + 7, 21], reach=84)
+
+
+def cart_hens(frame):
+    """It has not been anywhere since they moved in. One of them faces the road, in case."""
+    c, yy, xx, cx, y1 = piece(4, 2, 8, 2)
+    for x in (cx - 18, cx + 18):                                              # the far wheels' tops, then the bed
+        c.fill(ellipse(c.h, c.w, x, y1 - 14, 9, 11) & (yy < y1 - 12), T, 0)
+    c.rect(5, 14, 62, 26, C(OAK, 1)); straw_top = 14 + (noise(c.h, c.w, 8, 471, 40) - .5) * 6
+    st = noise(c.h, c.w, 1.5, 473, 4)
+    nest = (yy >= straw_top - 3) & (yy <= 26) & (xx >= 6) & (xx <= 61)
+    c.fill(nest, STRAW, np.where(yy < straw_top - 1, 4, np.where(st > .62, 4, np.where(st < .3, 2, 3))))
+    for i, (kind, x, y, act, flip) in enumerate((('hen_brown', 17, 21, 'sleep', False), ('hen_white', 34, 20, 'sleep', True), ('hen_brown', 51, 21, 'idle', False))):
+        bird = farm.hen(kind)(0, act, (frame + i) // 2 % 2)
+        c.put(mirror(bird) if flip else bird, x - 16, y - 27)
+    front = (yy >= 22) & (yy <= 33) & (xx >= 3) & (xx <= 64)
+    c.fill(front, 'madder', 2); c.fill(front & (yy == 22), 'madder', 4); c.fill(front & (yy == 23), 'madder', 3); c.fill(front & (yy == 27), 'madder', 1); c.fill(front & (yy == 28), 'madder', 3); c.fill(front & (yy >= 33), 'madder', 0)
+    c.fill(front & (noise(c.h, c.w, 7, 475, 2) > .74), OLD, 3)               # red once
+    for x in (3, 33, 62):
+        c.rect(x, 19, x + 2, 34, C(T, 3)); c.rect(x, 19, x, 34, C(T, 5)); c.rect(x + 2, 20, x + 2, 34, C(T, 1))
+    c.line(64, 30, 68, 34, C(T, 3)); c.rect(4, 35, 63, 36, C(T, 1))
+    for x in (cx - 17, cx + 17):                                              # and the near ones, wedged with a loaf-shaped stone
+        r = np.hypot(xx - x, yy - y1 + 9.5)
+        c.fill(r < 10.8, 'ink', 0); c.fill((r < 9.9) & (r > 7), T, 3); c.fill((r < 9.9) & (r > 8.8) & (xx - x + yy - y1 + 9.5 > 3), T, 1); c.fill((r < 9.9) & (r > 8.8) & (xx - x + yy - y1 + 9.5 < -5), T, 5); c.fill((r <= 7) & (r > 6), OAK, 1)
+        for k in range(8):
+            a = k * np.pi / 4 + .39
+            c.line(x + 2 * np.cos(a), y1 - 9.5 + 2 * np.sin(a), x + 7 * np.cos(a), y1 - 9.5 + 7 * np.sin(a), C(T, 4 if k % 3 else 3))
+        ball(c, x, y1 - 9.5, 2.6, 2.6, 'blackiron', (4, 3, 2, 1))
+    for i, (x, h) in enumerate(((12, 5), (25, 8), (44, 6), (57, 7))):
+        for k in range(h):
+            c.dot(x + (k > h // 2), 21 + k, C(STRAW, 4 if k < 3 else 3))
+    lay(c, lambda n: ball(n, cx + 30, y1 - 2.4, 4, 2.6, S, (5, 4, 3, 2)))
+    return c
+
+
+def cow_milked(frame):
+    """Chewing. She kicks on the left, so he sits on the right, and the bucket has learnt to be quick."""
+    c, yy, xx, cx, y1 = piece(3, 1, 18)
+    c.put(farm.cow(0, 'idle', frame % 2), cx - 22, y1 - 41)
+    lay(c, lambda n: (n.rect(cx - 13, y1 - 7, cx - 5, y1, C('ash', 2)), n.rect(cx - 13, y1 - 7, cx - 12, y1, C('ash', 4)), n.rect(cx - 5, y1 - 6, cx - 5, y1, C('ash', 1)), n.rect(cx - 13, y1 - 7, cx - 5, y1 - 7, C('ivory', 4)), n.rect(cx - 13, y1 - 3, cx - 5, y1 - 3, C('ash', 1))))
+    c.line(cx + 22, y1 - 22, cx + 25, y1 - 16, C('straw', 3)); 
+    return c
+
+
+def bales():
+    """Six, squared and tied, and the fork somebody was told not to leave there."""
+    c, yy, xx, cx, y1 = piece(3, 2, 12)
+    def bale(x, y, w, h, seed):
+        def one(n):
+            st = noise(n.h, n.w, 1.4, seed, 5)
+            m = (xx >= x) & (xx < x + w) & (yy >= y) & (yy < y + h)
+            n.fill(m, STRAW, np.where(st > .62, 4, np.where(st < .32, 2, 3))); n.fill(m & (yy < y + 4), STRAW, np.where(st > .4, 5, 4)); n.fill(m & (yy == y + 4), STRAW, 2)
+            n.shade(m & (xx > x + w - 3), -1); n.shade(m & (yy > y + h - 3), -1)
+            for k in (x + 5, x + w - 6):
+                n.rect(k, y, k, y + h - 1, C('madder', 2)); n.rect(k, y, k, y + 3, C('madder', 3))
+        lay(c, one, line=(OAK, 0))
+    bale(3, 14, 22, 15, 481); bale(26, 13, 22, 15, 483); bale(12, 3, 23, 13, 485)
+    bale(2, 28, 23, 15, 487); bale(26, 27, 22, 16, 489)
+    lay(c, lambda n: (n.line(45, 1, 40, 17, C('oak', 5)), n.line(46, 1, 41, 17, C('oak', 3)), n.map(37, 17, ['.ccc.', 'c.c.c', 'c.c.c', 'b.b.b'], K)), line=(OAK, 0))
+    return stand(c, 3, 2)
+
+
+def plough_names():
+    """Three hands have worn its handles, and each cut himself in under the last."""
+    c, yy, xx, cx, y1 = piece(3, 1, 8)
+    lay(c, lambda n: rod(n, [(14, 2), (24, 8), (33, 14)], 1.3, 'oak', 3))
+    lay(c, lambda n: (n.rect(20, 14, 46, 16, C('oak', 3)), n.rect(20, 14, 46, 14, C('oak', 5)), n.rect(20, 16, 46, 16, C('oak', 1))))
+    lay(c, lambda n: (n.fill(poly(n.h, n.w, [(19, 14), (31, 14), (37, y1), (23, y1), (17, 19)]), IRON, np.where(xx + yy < 40, 4, np.where(xx + yy < 48, 3, 2))), n.line(24, y1, 37, y1, C(IRON, 5)), n.line(20, 14, 30, 14, C(IRON, 5))))
+    lay(c, lambda n: rod(n, [(4, 5), (14, 10), (25, 17)], 1.5, 'oak', 4))
+    for k, x in enumerate((8, 12, 16)):                                       # the names, each a few strokes
+        c.dot(x, 6 + k * 2, C('oak', 0)); c.dot(x + 1, 7 + k * 2, C('oak', 0))
+    for x, y in ((2, 4), (12, 1)):
+        c.rect(x + 1, y, x + 3, y + 1, C('hide', 4))
+    def wheel(n):
+        r = np.hypot(xx - 41.5, yy - y1 + 4.5)
+        n.fill(r < 5.2, T, 3); n.fill((r < 5.2) & (xx + yy < 41.5 + y1 - 7), T, 5); n.fill((r < 5.2) & (xx + yy > 41.5 + y1 - 1), T, 1); n.fill(r < 3.2, OAK, 0)
+        n.rect(41, y1 - 7, 42, y1 - 2, C(T, 3)); n.rect(39, y1 - 5, 44, y1 - 4, C(T, 3)); n.rect(40, y1 - 6, 43, y1 - 3, C(IRON, 3)); n.rect(40, y1 - 6, 41, y1 - 6, C(IRON, 5))
+    lay(c, wheel)
+    return stand(c, 3, 1)
+
+
+def tack_wall():
+    """His collar, for Sundays; the bridle; a scythe that is older than the wall."""
+    c = Cel(34, 34)
+    yy, xx = np.mgrid[0:34, 0:34]
+    c.rect(1, 4, 32, 6, C(T, 3)); c.rect(1, 4, 32, 4, C(T, 5)); c.rect(1, 6, 32, 6, C(T, 1))
+    for x in (6, 17, 27):
+        c.rect(x, 6, x + 1, 8, C(IRON, 3))
+    ring = ellipse(34, 34, 8, 16, 6, 8.4) & ~ellipse(34, 34, 8, 16.6, 2.8, 5.2)
+    lay(c, lambda n: (n.fill(ring, 'boot', 3), n.fill(ring & (xx + yy < 20), 'boot', 5), n.fill(ring & (xx > 10), 'boot', 2), n.map(6, 6, ['9889', '.99.'], K), n.map(2, 14, ['98', '87'], K), n.map(13, 14, ['98', '87'], K)))
+    lay(c, lambda n: (n.arc(18, 14, 4, 6, 0, 360, C('hide', 3)) if hasattr(n, 'arc') else n.fill(ellipse(34, 34, 18, 14, 4.4, 6.4) & ~ellipse(34, 34, 18, 14, 3.2, 5.2), 'hide', 3), n.rect(17, 19, 18, 24, C('hide', 3)), n.map(20, 18, ['98', '87'], K)))
+    lay(c, lambda n: (n.line(28, 6, 30, 25, C('oak', 5)), n.line(29, 6, 31, 25, C('oak', 3)), n.rect(26, 15, 30, 16, C('oak', 4))))
+    lay(c, lambda n: n.map(12, 5, ['.....5555444433.', '..54444333322222', '.443332.........', '432.............'], {q: C(IRON, int(q)) for q in '2345'}))
+    return hang(c, 2)
+
+
+def tools_wall():
+    """A rake with its last three teeth, a sieve, a flail; and a gap in the boards the sun has kept for itself."""
+    c = Cel(34, 34)
+    yy, xx = np.mgrid[0:34, 0:34]
+    slit = (xx >= 24) & (xx <= 28) & (yy >= 5) & (yy <= 26)
+    c.rect(22, 3, 30, 28, C(T, 2)); c.rect(22, 3, 22, 28, C(T, 4)); c.rect(22, 3, 30, 3, C(T, 4)); c.rect(30, 3, 30, 28, C(T, 0)); c.fill(slit, 'mist', np.where(yy < 16, 5, 4)); c.glow = np.where(slit, C('blue', 1), c.glow); c.glow[9, 26] = C('blue', 4)
+    c.rect(1, 4, 19, 6, C(T, 3)); c.rect(1, 4, 19, 4, C(T, 5)); c.rect(1, 6, 19, 6, C(T, 1))
+    sieve = ellipse(34, 34, 7, 14, 5.8, 5.8)
+    lay(c, lambda n: (n.fill(sieve, 'oak', 4), n.fill(sieve & (np.hypot(xx - 7, yy - 14) < 4.4), 'straw', np.where((xx + yy) % 2 == 0, 2, 1))))
+    lay(c, lambda n: (n.rect(16, 5, 17, 29, C('oak', 4)), n.rect(17, 5, 17, 29, C('oak', 2)), n.rect(12, 27, 21, 28, C('oak', 3)), n.map(12, 29, ['4..4....4'], {'4': C('oak', 4)})))
+    return windowed(hang(c, 2), 24, 5, 5, 22, reach=104)
+
+
+def dog_nest():
+    """A coat that was the farmer's, till one January."""
+    c = Cel(34, 18)
+    yy, xx = np.mgrid[0:18, 0:34]
+    st = noise(18, 34, 1.5, 491, 3)
+    m = np.hypot((xx - 16.5) / 14.6, (yy - 7.6) / 6.6) + (noise(18, 34, 4, 493) - .5) * .12 < 1
+    c.fill(m, STRAW, np.where(st > .6, 4, np.where(st < .3, 2, 3)))
+    c.map(6, 3, ['...rrrrrrrrrrrrrr....', '..rrRrrrrrrrrrrRrrr..', '.rrrRrrrrrrrrrrRrrrr.', 'rrrRRrrrr9rrrrrRRrrrr', 'rrRRrrrrrrrrrrrrRRrrd', 'rRRddrrrr9rrrrrddRRrd', '.dd..drrrrrrrrrd..dd.', '.....ddddddddddd.....'], {'r': C('russet', 3), 'R': C('russet', 1), 'd': C('russet', 2), '9': C('gilt', 3)})
+    return stand(c, 2, 1, flat=True)
+
+
+def churns():
+    """Two full, one that rings when it is knocked."""
+    c, yy, xx, cx, y1 = piece(2, 1, 2)
+    for x, y, h in ((8, y1 - 2, 15), (25, y1 - 1, 15), (16, y1, 16)):
+        def can(n):
+            drum(n, x, y - h + 6, y, 5, .1, hoops=(), ramp='ash')
+            n.rect(x - 5, y - 4, x + 4, y - 4, C('ash', 1)); n.rect(x - 5, y - h + 9, x + 4, y - h + 9, C('ash', 1)); n.rect(x - 3, y - h + 1, x + 2, y - h + 6, C('ash', 2)); n.rect(x - 3, y - h + 1, x - 2, y - h + 6, C('ash', 4)); n.rect(x - 4, y - h, x + 3, y - h + 1, C('ash', 4)); n.rect(x - 4, y - h + 1, x + 3, y - h + 1, C('ash', 2))
+        lay(c, can)
+    return stand(c, 2, 1)
+
+
+FARMHOUSE, BARN = 'farmhouse', 'great_barn'
 LOOKS = {
     FARMHOUSE: (farm_wall, tomettes, 'timber'),
+    BARN: (barn_wall, threshing, 'timber'),
 }
 SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to
     FARMHOUSE: (FARMHOUSE, 24, 13, [142, 190], [(8, 4), (5, 4), (12, 4), (18, 5), (9, 8)]),
+    BARN: (BARN, 25, 13, [], [(12, 4), (6, 7), (19, 8)], 12),
 }
 
 
@@ -518,6 +914,13 @@ def everything():
     out['hen_visit'] = stand([hen_visit(i) for i in (0, 0, 0, 1, 0, 1, 1, 0)], 1, 1, fps=2)
     out['lamb_basket'] = stand([lamb_basket(i) for i in range(2)], 2, 1, fps=1.5)
     out.update({f.__name__: f() for f in (bed_quilt, gallery, ladder_hay, desk_serra, trunk_letters, table_farm, beam_farm, dresser_farm, window_farm, rug_rag, boots_row, harvest, settle_farm, spinning_wheel, dairy, sheaves)})
+    out['stall_horse'] = windowed(stand([stall_horse(i) for i in (0, 0, 0, 1)], 5, 2, fps=1.5), 24, 8, 35, 25, reach=112, shafts=[26, 43, 60])
+    out['bay_loft'] = windowed(stand([bay_loft(i) for i in range(8)], 7, 2, fps=3), 38, 8, 38, 26, reach=160, shafts=[44, 58, 58, 72], moon=True)
+    out['stall_sow'] = windowed(stand([stall_sow(i) for i in range(4)], 5, 2, fps=1.5), 22, 8, 35, 25, reach=112, shafts=[24, 41, 58])
+    out['cart_hens'] = stand([cart_hens(i) for i in range(4)], 4, 2, fps=1.5)
+    out['cow_milked'] = stand([cow_milked(i) for i in range(2)], 3, 1, fps=1.5)
+    out['nave_post'], out['nave_lamp'] = nave_post(False), nave_post(True)
+    out.update({f.__name__: f() for f in (grain_heap, bales, plough_names, tack_wall, tools_wall, dog_nest, churns)})
     out['covers_quilt'] = bedclothes(bed_quilt, 5, 16, 18, 33, ('plaster', 3))
     return out
 
