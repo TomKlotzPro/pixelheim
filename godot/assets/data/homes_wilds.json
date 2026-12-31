@@ -137,67 +137,136 @@
     },
     {
       "id": "home_hut_greyhold",
-      "bare": true,
       "mapId": "overworld",
       "door": [65, 13],
       "enter": true,
       "out": [65, 14],
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "hut_grey",
+      "yard": {"land": "grass", "door": 9, "things": []},
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["spear_rail", 4, 0, 1],
+        ["window_slit", 9, 0, 7],
+        ["slate_cow", 11, 0, 8],
+        ["rug_camp", 3, 5, 0, 12],
+        ["door_mat", 9, 8],
+        ["shelf_left_grey", 2, 2],
+        ["hearth_guard", 6, 2, 2],
+        ["boots_line", 10, 2, 2],
+        ["bed_grey", 12, 5],
+        ["stool", 3, 6],
+        ["table_war", 4, 5, 0, 2],
+        ["drum_seat", 6, 6],
+        ["bench_shield", 2, 8],
+        ["armour_stand", 12, 8]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "wilds_grey_white",
+          "sprite": "guard_wick",
+          "hours": [5, 13],
+          "x": 6,
+          "y": 5,
+          "face": "left",
+          "line": "I'm White. Black was posted south. He sends his moves by letter. You wouldn't have one for me?"
+        },
+        {
+          "id": "wilds_grey_cook",
+          "sprite": "crowd_elder",
+          "hours": [13, 20.5],
+          "x": 7,
+          "y": 4,
+          "face": "up",
+          "line": "The soup's in the helmet. Don't ask whose. He came back for seconds."
+        },
+        {
+          "id": "wilds_grey_sleeper",
+          "sprite": "pit_tall",
+          "hours": [20.5, 5],
+          "bed": [12, 5],
+          "line": "Asleep at attention. There isn't a crease in the blanket."
+        }
+      ],
+      "size": [15, 11],
+      "way": 9,
+      "sheet": "indoors_wilds",
+      "floor": "stone",
+      "reads": {
+        "table_war": "Black to move, and it has been since the autumn. The black queen is a button. They all salute her.",
+        "slate_cow": "The duty slate. Eighteen days, and then a cow. It's rather a good cow. Nobody counted after that.",
+        "boots_line": "Boots, toes to the line. The last one is a slipper, also to the line.",
+        "bench_shield": "A shield, used as a tray. It has stopped more soup than arrows."
+      },
+      "tucked": []
     },
     {
       "id": "home_hut_frostgate",
-      "bare": true,
       "mapId": "overworld",
       "door": [57, 8],
       "enter": true,
       "out": [57, 9],
-      "shell": "alchemist",
+      "shell": "hut_frost",
       "yard": {"land": "grass", "things": []},
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_frost", 3, 0, 5],
+        ["snow_marks", 7, 0, 13],
+        ["fur_big", 4, 3, 12, 8],
+        ["bed_frost", 2, 2],
+        ["box_dog", 4, 2, -3],
+        ["stove_tiles", 5, 2, 12],
+        ["skis", 8, 2, 14],
+        ["shelf_left_frost", 10, 2],
+        ["log_seat", 9, 5],
+        ["table_frost", 10, 5, 2, 2],
+        ["birch_logs", 2, 7],
+        ["sledge", 9, 7],
+        ["broom", 4, 7, 4]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "wilds_frost_dog",
+          "sprite": "dog",
+          "hours": [6, 20],
+          "x": 4,
+          "y": 3,
+          "face": "up",
+          "line": "He's waiting at the window for somebody. He is very polite about it not being you."
+        },
+        {
+          "id": "wilds_frost_dog_abed",
+          "sprite": "dog",
+          "hours": [20, 6],
+          "x": 5,
+          "y": 4,
+          "face": "down",
+          "line": "He has the fur. One ear is still outside, on the road."
+        },
+        {
+          "id": "wilds_frost_walker",
+          "sprite": "crowd_shawl",
+          "hours": [15, 22],
+          "x": 7,
+          "y": 4,
+          "face": "left",
+          "line": "You left an hour before me, dear. I stopped for soup, and to look at a view."
+        },
+        {
+          "id": "wilds_frost_sleeper",
+          "sprite": "crowd_grey",
+          "hours": [22, 6],
+          "bed": [2, 2],
+          "line": "Asleep. There is still snow in the beard. It is in no hurry either."
+        }
+      ],
+      "size": [14, 10],
+      "way": 8,
+      "sheet": "indoors_wilds",
+      "reads": {
+        "window_frost": "Frost ferns, corner to corner, and a hole in them the size of a nose. Not a person's.",
+        "snow_marks": "How high the snow came, year by year. The top mark was cut from above.",
+        "table_frost": "The label says: for the cold. Below, in another hand: and for Thursdays.",
+        "sledge": "The winter post's sledge. One harness, a dog's size. Nobody is allowed to tidy it."
+      },
+      "tucked": []
     },
     {
       "id": "home_stilts_west",
