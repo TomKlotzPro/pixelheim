@@ -150,6 +150,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.progression.bells_lit.assign([0, 1, 2, 3, 4])
 	game.progression.bells_doused.assign([2])
 	game.progression.bells_embers = 3
+	game.progression.cairns = 4
 	game.world.slain_at = {"ash_1": 12}
 	game.world.gathered_at = {"herb_1": 13}
 	game.world.fish_records = {"town_bridge": {"item": "bridge_trout", "size": 41}}
@@ -165,6 +166,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	assert_eq(doc["town"]["invested"], {"keepsake": 9}, "the rest of the purse rides along")
 	assert_eq(doc["story"]["seen"], ["chapter_1", "ending_home"])
 	assert_eq(doc["story"]["night"], {"beat": Bells.EMBERS, "lit": [0, 1, 2, 3, 4], "doused": [2], "embers": 3}, "the Night of Bells as it stands (PIX-302 step 4)")
+	assert_eq(doc["story"]["cairns"], 4, "the cairns lit on the way up to the Frostgate")
 	assert_eq(doc["quests"]["named"], ["cinderjaw"])
 	assert_eq(doc["quests"]["deeds"], ["full_set"])
 	assert_eq(doc["playSeconds"], 4321)

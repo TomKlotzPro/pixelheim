@@ -26,6 +26,9 @@ var bells := 0
 var bells_lit: Array[int] = []
 var bells_doused: Array[int] = []
 var bells_embers := 0
+## How many of the Frostgate's six cairns the hero has lit (Climb), from the
+## foot of the pass up; saved once there is one.
+var cairns := 0
 ## The named monsters killed (Hunts, PIX-156): they stay dead. Saved only
 ## once there is one.
 var hunted: Array[String] = []
@@ -65,6 +68,7 @@ static func from_dict(data: Dictionary) -> ProgressionState:
 	progress.story_seen.assign(data.get("storySeen", []))
 	progress.prologue = int(data.get("prologue", 0))
 	progress.prologue_doused.assign(data.get("prologueDoused", []))
+	progress.cairns = clampi(int(data.get("cairns", 0)), 0, Climb.CAIRNS.size())
 	progress.hunted.assign(data.get("hunted", []))
 	progress.deeds.assign(data.get("deeds", []))
 	progress.firsts.assign(data.get("firsts", []))
@@ -92,6 +96,8 @@ func write_into(state: Dictionary) -> void:
 		state["prologue"] = prologue
 		if not prologue_doused.is_empty():
 			state["prologueDoused"] = prologue_doused.duplicate()
+	if cairns > 0:
+		state["cairns"] = cairns
 	if not hunted.is_empty():
 		state["hunted"] = hunted.duplicate()
 	if not firsts.is_empty():
