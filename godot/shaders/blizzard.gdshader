@@ -40,7 +40,8 @@ const vec3 RIME = vec3(0.84, 0.93, 1.0);
 const float TONES = 24.0;
 // How far a fire holds the storm off, whole and at all, in pixels.
 const vec2 HOLDS = vec2(30.0, 96.0);
-const float FROST_REACH = 118.0;
+// How far in from the edge of the view the tallest fern of frost stands.
+const float FROST_REACH = 84.0;
 
 const float BAYER[16] = float[16](
 	0.0, 8.0, 2.0, 10.0,
@@ -77,10 +78,21 @@ float driven(vec2 px, vec2 box, vec2 dash, float speed, float slope, float way, 
 	if (die >= share) {
 		return 0.0;
 	}
-	die /= share;
 	float down = across - row * box.y - floor(fract(die * 57.0) * (box.y - dash.y + 1.0));
 	float in_box = along - at * box.x - floor(fract(die * 91.0) * (box.x - dash.x));
 	return step(0.0, down) * step(down, dash.y - 1.0) * step(0.0, in_box) * step(in_box, floor(dash.x * (0.5 + 0.5 * fract(die * 23.0))) - 1.0);
+}
+
+// A row of ferns of frost along an edge, `wide` pixels each and `high` at most:
+// a spine, and barbs off it that shorten to the tip.
+float fern(float edge, float along, float wide, float high, float own) {
+	float u = along / wide + own;
+	float id = floor(u);
+	float off = abs(fract(u) - 0.5) * 2.0;
+	float up = edge / max(high * (0.4 + 0.6 * dice(vec2(id, own * 31.0))), 1.0);
+	float barb = (edge - off * wide * 0.3) / 4.0;
+	float reach = (1.0 - up) * (0.45 + 0.65 * dice(vec2(floor(barb) + 64.0, id + own)));
+	return step(up, 1.0) * max(step(off * wide, 1.6), step(off, reach) * step(fract(barb), 0.5));
 }
 
 void fragment() {
@@ -142,12 +154,19 @@ void fragment() {
 	c = mix(c, FLAKE * clamp(lit * 1.75, vec3(0.42), vec3(1.0)) + AMBER * glow * 0.6, flakes * 0.85);
 	c += AMBER * glow * (1.0 - 0.6 * c);
 
-	// The cold, from the edges in: ferns of it, whole at the rim.
+	// The cold, from the edges in: the colour goes out of things, and frost
+	// grows along the glass, never over the middle.
 	if (cold > 0.0) {
-		float edge = min(min(on_screen.x, view_size.x - on_screen.x), min(on_screen.y, view_size.y - on_screen.y));
-		float fern = 0.62 * texture(noise, on_screen / 88.0).r + 0.5 * texture(noise, on_screen.yx / 21.0).g;
-		float rim = cold * (0.55 + 0.9 * fern) - edge / FROST_REACH;
-		c = mix(c, RIME * max(light, vec3(0.42)), 0.92 * toned(rim * 2.6, 4.0, px));
+		c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))) * vec3(0.94, 1.0, 1.08), 0.4 * cold);
+		vec2 in_from = min(on_screen, view_size - 1.0 - on_screen);
+		bool upright = in_from.y < in_from.x;
+		float edge = upright ? in_from.y : in_from.x;
+		float along = (upright ? on_screen.x : on_screen.y + 571.0) + (on_screen.x + on_screen.y > view_size.x ? 213.0 : 0.0);
+		along += 5.0 * sin(edge * 0.06 + along * 0.021);
+		float ferns = max(fern(edge, along, 37.0, cold * FROST_REACH, 3.0), 0.75 * fern(edge, along, 23.0, cold * FROST_REACH * 0.62, 11.0));
+		float whole = toned((cold * 30.0 - edge) / 22.0, 4.0, px);
+		vec3 ice = RIME * clamp(lit * 1.6, vec3(0.5), vec3(1.0)) * mix(0.88, 1.0, ferns);
+		c = mix(c, ice, max(0.82 * whole, 0.78 * ferns));
 	}
 	COLOR = vec4(to_canvas(c), 1.0);
 }
