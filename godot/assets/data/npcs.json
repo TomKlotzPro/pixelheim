@@ -2134,6 +2134,11 @@
       "name": "Sergeant Ulla",
       "once": [
         {
+          "id": "watch_ulla",
+          "when": [{"kind": "hunted", "named": "hollow_captain"}],
+          "line": "My wardens write that seven lamps burn in the keep, every night. Nobody lives there. I had them count twice. Then I had them salute."
+        },
+        {
           "id": "guard_ulla",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
           "until": {"kind": "seen", "sceneId": "guard:captain"},

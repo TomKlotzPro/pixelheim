@@ -31,6 +31,8 @@ const ACT_AT := 0.5
 const ACT_BURN := 1.4
 ## The steel a raised guard is edged in (Juice.sheens), and rimmed.
 const GUARD_RIM := Color(0.55, 0.8, 1.0)
+## How long a captain listens for a watch that doesn't answer him.
+const SILENCE := 2.0
 ## Spent (_end_move): greyed, and leaning on its blade.
 const SPENT := Color(0.62, 0.6, 0.72)
 const SPENT_LEAN := 0.14
@@ -637,6 +639,14 @@ func _bolt(move: Dictionary, heading: Vector2) -> void:
 ## (the move's `says`, PIX-609: the Tidecaller's slimes in the sea cave came
 ## as « the forest answers! », Greymaw's line).
 func _howl(move: Dictionary) -> void:
+	# Every soldier of his has been told the watch is over (Garrison): nobody
+	# comes. He listens for it, open, and never calls again.
+	if Garrison.unanswered(String(enemy.fighter.get("named", "")), GameState.progression):
+		moves.assign(moves.filter(func(slot: Dictionary) -> bool: return slot["move"] != move))
+		world.messages.log_now(String(Garrison.doc()["silence"]), func() -> bool: return not enemy.dying)
+		world.fx.float_text(String(Garrison.doc()["listens"]), enemy.global_position + Vector2(0, -66), Color("ffc873"), true, enemy)
+		stagger.call_deferred(SILENCE)
+		return
 	world.camera_rig.shake(3.0, 0.3)
 	var cell := Vector2i((enemy.global_position / TILE).floor())
 	var offsets: Array[Vector2i] = [Vector2i(-2, 1), Vector2i(2, 1), Vector2i(0, 2), Vector2i(0, -2)]

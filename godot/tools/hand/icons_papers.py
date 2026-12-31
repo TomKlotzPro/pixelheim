@@ -128,6 +128,22 @@ SMALL = {
         .555rrrrrrr54.
         55555.5554.44.
         .54....44.....''', moult='...n45', tar='.k', red='.r'),
+    'greyhold_register': by_hand('''
+        .33333333...
+        3222222224..
+        32q2q2q2242.
+        32qqqqqq242.
+        322qqqY2242.
+        322qYYY2242.
+        322qYYY2242.
+        32qqYYYY242.
+        rrrrrrrrRZ2.
+        31111111242.
+        14444444442.
+        .2222222222.
+        .......rR...
+        .......r....'''.replace('3', 'c').replace('1', 'a').replace('22', 'bb').replace('c2', 'cb').replace('2q', 'bq').replace('q2', 'qb').replace('Y2', 'Yb'),
+        umber='.abc', ivory='..2.4', crown='..Yq', red='..rRZ'),
 }
 
 
@@ -812,6 +828,29 @@ def watchword(c):
     ink(c, C('moult', 3), (4, 6, 2, 0), (10, 7, 3, 0), (18, 7, 4, 0), (4, 9, 2, 0), (10, 10, 9, 1))
     c.map(4, 13, ['kkkkkkkkkk........', 'kkkkkkkkkkkkkkkkkk', '.........kkkkkkkkk'], key(tar='.k'))
     ink(c, C('red', 1), (4, 18, 17, 1), (4, 21, 12, 1))
+
+
+def greyhold_register(c):
+    """The same seven names for fifty years: its corners are soft, the keep is pressed in the leather, and his red pencil has never left it."""
+    c.rect(21, 4, 22, 24, C('ivory', 4)); c.rect(23, 5, 23, 25, C('ivory', 2))
+    c.rect(5, 23, 22, 24, C('ivory', 3)); c.rect(6, 25, 23, 25, C('ivory', 1))
+    c.rect(4, 3, 20, 22, C('umber', 2))
+    c.rect(4, 3, 20, 3, C('umber', 4)); c.rect(20, 4, 20, 22, C('umber', 1)); c.rect(7, 22, 20, 22, C('umber', 1))
+    c.rect(4, 4, 6, 23, C('umber', 1)); c.rect(4, 4, 4, 23, C('umber', 3))
+    for y in (7, 17):
+        c.rect(4, y, 6, y, C('umber', 4))
+    c.map(9, 6, '''
+        qq.qqq.qq
+        qqqqqqqYY
+        .qqqqqqY.
+        .qqqqqqY.
+        .qqqaaqY.
+        .qqaaaYY.
+        qqqaaaYYY'''.split(), key(crown='..Yq', umber='a'))
+    c.line(8, 20, 20, 16, C('umber', 1))
+    for dy, tone in ((0, 1), (-1, 2), (-2, 3)):
+        c.line(9, 18 + dy, 22, 14 + dy, C('red', tone))
+    c.map(6, 16, ['..w', '.ww', 'kw.'], key(ivory='...w', soot='k'))
 
 
 LARGE = {n: globals()[n] for n in SMALL}  # each its own function, by its name

@@ -1,0 +1,29 @@
+# The garrison of the Greyhold cellars (features/garrison): its flows, as in
+# tools/flows.txt.
+# The captain's order book read, his register is in the pack.
+register-found | --map keep --at 7,6 --seen hale_order_book --wait 2.5 | map=keep plate=Under the order book lay the captain.* | dungeon story
+# At his post, the right name: he goes, his lamp lights over the stair.
+watch-right | --map cellars --at 3,24 --seen hale_order_book --wait 2 --call right --keys e,e,e --wait 4 | map=cellars open=none garrison=1/3 down price 0 struck 0 | dungeon story
+# The wrong one: an answer that helps, and two of the Hollow Guard.
+watch-wrong | --map cellars --at 3,24 --seen hale_order_book --wait 2 --call wrong --keys e,e --wait 1 | map=cellars garrison=0/3 down price 2 struck 0 | dungeon combat
+# The portcullis: down till each of the floor's posts is relieved, on both floors.
+watch-shut | --map cellars --at 40,3 --walk u | map=cellars garrison=0/3 down price 0 struck 0 | dungeon
+watch-last | --map cellars --at 45,23 --seen hale_order_book,relieved:dunn,relieved:cobb --wait 2 --call right --keys e,e,e --wait 5 | map=cellars open=none garrison=3/3 up price 0 struck 0 | dungeon story
+watch-down | --map cellars --at 40,3 --seen relieved:dunn,relieved:cobb,relieved:hask --walk u fades | map=cellars_crypt garrison=0/4 down.* | dungeon
+crypt-shut | --map cellars_crypt --at 68,12 --walk r | map=cellars_crypt garrison=0/4 down.* | dungeon
+crypt-down | --map cellars_crypt --at 68,12 --seen relieved:ness,relieved:orrin,relieved:fitch,relieved:tully --walk r fades | map=cellars_hall garrison=lights 4 | dungeon
+# The hall with its seven lights, and an old save: all of it done.
+watch-hall | --map cellars_hall --at 14,8 --seen relieved:dunn,relieved:cobb,relieved:hask,relieved:ness,relieved:orrin,relieved:fitch,relieved:tully | map=cellars_hall garrison=lights 7 | dungeon
+watch-old | --map cellars --at 40,3 --hunted hollow_captain --walk u fades | map=cellars_crypt garrison=4/4 up.* | dungeon
+# By hand from E to the pencil: his line, the page, the name; and the wrong one.
+watch-page | --map cellars --at 3,24 --walk u --seen hale_order_book --wait 2 --keys e,e,s,wait,e,wait,wait,e,wait,wait,e --wait 4 | map=cellars open=none garrison=1/3 down price 0 struck 0 | dungeon story screen
+watch-page-wrong | --map cellars --at 3,24 --walk u --seen hale_order_book --wait 2 --keys e,e,s,s,e,e --wait 1.5 | map=cellars open=none garrison=0/3 down price 2 struck 0 | dungeon story screen
+# Struck, he takes a step back and looks: no more comes of it.
+watch-struck | --map cellars --at 3,24 --walk u --keys j --wait 0.5 | map=cellars garrison=0/3 down price 0 struck 1 mobs=18 | dungeon combat
+# The captain calls a watch that nobody is left in; and, down, he signs for the seven.
+hall-silence | --map cellars_hall --at 28,8 --level 14 fight --foe hollow_captain --foe-left 0.45 --seen relieved:dunn,relieved:cobb,relieved:hask,relieved:ness,relieved:orrin,relieved:fitch,relieved:tully --wait 4 | map=cellars_hall mobs=5 log=.*Nobody comes.* | dungeon combat story
+hall-signed | --map cellars_hall fight slay --foe hollow_captain --seen relieved:dunn,relieved:cobb,relieved:hask,relieved:ness,relieved:orrin,relieved:fitch,relieved:tully --keys e,e,e,e,e --wait 0.5 | map=cellars_hall open=none stood=1 | dungeon combat story
+# Above, a window of the keep for each of them, every night; none before.
+keep-dark | --map greyhold --at 37,17 --hour 23:00 | map=greyhold garrison=windows 0 of 7 | dungeon travel night
+keep-three | --map greyhold --at 37,17 --hour 23:00 --seen relieved:dunn,relieved:cobb,relieved:hask | map=greyhold garrison=windows 3 of 7 | dungeon travel night
+keep-seven | --map greyhold --at 37,17 --hour 23:00 --hunted hollow_captain | map=greyhold garrison=windows 7 of 7 | dungeon travel night

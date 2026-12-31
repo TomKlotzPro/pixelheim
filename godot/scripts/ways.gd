@@ -167,9 +167,9 @@ static func goes_under(from: MapData, to: MapData) -> bool:
 
 
 ## Whether `cell` is a way down from a room (a stairwell that leads
-## somewhere): walked onto, or E facing it.
+## somewhere): walked onto, or E facing it. Not one a portcullis is over.
 static func goes_down(map: MapData, cell: Vector2i) -> bool:
-	return map.portals.has(cell) and kind_of(map, cell) == "down"
+	return map.portals.has(cell) and not map.shut.has(cell) and kind_of(map, cell) == "down"
 
 
 ## Half the width of a stairwell as it is drawn, to its rim: more than its

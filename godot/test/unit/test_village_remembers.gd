@@ -174,6 +174,8 @@ func test_the_valley_speaks_of_what_the_hero_did_after_the_ending_and_once() -> 
 	var before := _through(7)
 	var after := _through(8)
 	before.progression.story_seen.append(Npcs.said_id("bram_wheel"))
+	# Ulla's word for the seven lamps in the keep comes with the captain's rest.
+	before.progression.story_seen.append(Npcs.said_id("watch_ulla"))
 	var ids := {}
 	var spoke := 0
 	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():

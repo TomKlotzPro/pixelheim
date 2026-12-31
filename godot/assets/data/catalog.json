@@ -731,6 +731,15 @@
       "quest": true,
       "description": "Sealed with the Crown's red wax, addressed to Elder Maren of Pixelheim. You were paid to carry it, not to read it."
     },
+    "greyhold_register": {
+      "name": "Greyhold's Register",
+      "category": "quest",
+      "sprite": "letter",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "The last watch of Greyhold, seven names in Captain Hale's hand. Beside each, one dry remark."
+    },
     "letter_wenna": {
       "name": "Letter to Old Wenna",
       "category": "quest",
