@@ -41,6 +41,8 @@ func folk_of(data: MapData) -> Array:
 		var him: String = Npcs.by_id(String(Company.data()["npc"]), [])["name"]
 		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
 	folk.append_array(out_to_see)
+	# Those a banquet has in the castle's kitchen today.
+	folk = BanquetDay.placed(folk, data.id, GameState)
 	# Someone by the road today (PIX-625), away from home while they wait,
 	# those at the crown's court this morning, by the Frostgate's fires, at the
 	# evening of the four gifts and at the castle's banquet.

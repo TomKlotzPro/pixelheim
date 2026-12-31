@@ -36,16 +36,17 @@ def steam(p, x, y, s, n=2):
 def sprig(p, x, y, r, seed=1):
     for i in range(5): a = i * 1.26 + seed; m = oval(x + math.cos(a) * r, y + math.sin(a) * r * .5, max(1.2, r * .5), max(1, r * .34)); p.put(m, LEAF[1 + i % 3]); p.put(rim(m, -1, -1), LEAF[0])
 
-def pot(p, x, y, s, cold=False):
+BREWS = {'stew': (['f6b45c', 'd8843c', 'a85a34'], ['ffe0a0', 'ec5c40', LEAF[1]]), 'cold': (['e8f0b0', 'bcd484', '94b468'], ['fffbe6', 'e4f0c0', LEAF[2]]), 'wine': (['d85c64', 'a03044', '6c1e34'], ['ffc868', 'f09438', '4a1a2c'])}
+def pot(p, x, y, s, brew='stew'):
     """Sela's: it has fed forty, and been a bucket once."""
     rx, h = 15 * s, 13 * s; top = y - h; shade(p, x, y, rx, 4 * s)
     for k in (-1, 1): g = oval(x + k * (rx + 1.5 * s), top + 4.5 * s, 3.2 * s, 3 * s) - oval(x + k * (rx + 1.5 * s), top + 4.5 * s, 1.7 * s, 1.5 * s); p.put(near(g), K); p.put(g, COPPER[3])
     body = fill([(x - rx, top, 1), (x + rx, top, 1), (x + rx * .98, top + h * .62), (x + rx * .6, y + 2 * s), (x, y + 3 * s), (x - rx * .6, y + 2 * s), (x - rx * .98, top + h * .62)]); p.swell(body, COPPER, K)
     lip = oval(x, top, rx + 1, 4.6 * s); p.put(near(lip), K); p.put(lip, COPPER[1]); p.put(rim(lip, 0, -1), COPPER[0]); inn = oval(x, top + .4, rx - 1.6, 3.4 * s); p.put(near(inn) & lip, COPPER[3])
-    B = ['e8f0b0', 'bcd484', '94b468'] if cold else ['f6b45c', 'd8843c', 'a85a34']; p.put(inn, B[1]); p.put(rim(inn, 0, -1), B[2])
-    for i in range(9): q = (round(x + (rnd(i, 2) - .5) * rx * 1.5), round(top + (rnd(i, 3) - .5) * 4 * s)); p.put({q, (q[0] + 1, q[1])} & inn, (['fffbe6', 'e4f0c0', LEAF[2]] if cold else ['ffe0a0', 'ec5c40', LEAF[1]])[i % 3])
+    B, floats = BREWS[brew]; p.put(inn, B[1]); p.put(rim(inn, 0, -1), B[2])
+    for i in range(9): q = (round(x + (rnd(i, 2) - .5) * rx * 1.5), round(top + (rnd(i, 3) - .5) * 4 * s)); p.put({q, (q[0] + 1, q[1])} & inn, floats[i % 3])
     ld = brush([(x + 4 * s, top), (x + 9 * s, top - 9 * s), (x + 12 * s, top - 15 * s)], 1.6, 1.4, 2); p.put(near(ld) - inn, K); p.put(ld, SILVER[2]); p.put(rim(ld, -1, 0), SILVER[0])
-    if cold: sprig(p, x - 4 * s, top - .5, 2.6 * s)
+    if brew == 'cold': sprig(p, x - 4 * s, top - .5, 2.6 * s)
     else: steam(p, x - 2 * s, top - 2, s)
 
 def loaf(p, x, y, rx, ry, cuts=3):
@@ -145,13 +146,14 @@ def swan(p, x, y, s):
 
 # Each menu's dishes, the furthest first: which, where, how large.
 FAR, LEFT, RIGHT, NEAR = (94, 78, .62), (62, 97, .84), (127, 97, .84), (94, 117, 1.05)
-COLD = lambda p, x, y, s: pot(p, x, y, s, True)
+COLD = lambda p, x, y, s: pot(p, x, y, s, 'cold')
+WINE = lambda p, x, y, s: pot(p, x, y, s, 'wine')
 MENUS = {
     'supper': ((bread, 94, 79, .66), (greens, *LEFT), (wheel, *RIGHT), (pot, 94, 115, 1.15)),
     'spring': ((bread, 94, 79, .66), (greens, *LEFT), (strawberries, *RIGHT), (roast, 94, 117, 1.1)),
     'summer': ((bread, 94, 79, .66), (melons, *LEFT), (COLD, 127, 97, .8), (fish, 94, 117, 1.15)),
     'autumn': ((wheel, 94, 79, .66), (roast, 61, 97, .8), (pies, 127, 97, .86), (pumpkins, 95, 119, 1.15)),
-    'winter': ((pies, 94, 79, .62), (oranges, *LEFT), (roast, 128, 97, .8), (pot, 94, 115, 1.15)),
+    'winter': ((WINE, 94, 80, .56), (oranges, *LEFT), (roast, 128, 97, .8), (pot, 94, 115, 1.15)),
     'crown': ((wheel, 122, 78, .52), (roast, 60, 96, .74), (fish, 129, 97, .76), (swan, 97, 84, .9), (wheel_pie, 94, 118, .98)),
 }
 

@@ -40,7 +40,7 @@ static func menus(state: GameStateScript) -> Array:
 ## The day one signed for now is held on.
 static func evening(state: GameStateScript) -> int:
 	var minute := DayNight.minute_of(state.world.steps)
-	return _free(_today(state) + int(minute >= LATE or minute < DayNight.MORNING_MINUTE), state)
+	return _free(today(state) + int(minute >= LATE or minute < DayNight.MORNING_MINUTE), state)
 
 
 ## What keeps the hero from signing for `entry`, "" for nothing.
@@ -58,7 +58,7 @@ static func blocker(entry: Dictionary, state: GameStateScript) -> String:
 
 ## How many days the cook still sleeps after the last one.
 static func rests(state: GameStateScript) -> int:
-	var last := _last(state)
+	var last := last(state)
 	return 0 if last.is_empty() else maxi(0, int(last["day"]) + int(data()["rest"]) - evening(state))
 
 
@@ -80,7 +80,7 @@ static func order(id: String, state: GameStateScript) -> String:
 ## with its evening gone by.
 static func coming(state: GameStateScript) -> Dictionary:
 	var out := _signed(state)
-	return {} if out.is_empty() or _over(out["day"], state) else out
+	return {} if out.is_empty() or over(out["day"], state) else out
 
 
 # --- The evening ----------------------------------------------------------------
@@ -91,7 +91,7 @@ static func laid(state: GameStateScript) -> Dictionary:
 	if minute < LAID or minute >= TILL:
 		return {}
 	var next := _signed(state)
-	if not next.is_empty() and next["day"] == _today(state):
+	if not next.is_empty() and next["day"] == today(state):
 		return next["menu"]
 	return _held_today(state)
 
@@ -99,7 +99,7 @@ static func laid(state: GameStateScript) -> Dictionary:
 ## Whether its doors are open and it waits for the hero to walk in.
 static func due(state: GameStateScript) -> bool:
 	var next := coming(state)
-	return not next.is_empty() and next["day"] == _today(state) and DayNight.minute_of(state.world.steps) >= FROM
+	return not next.is_empty() and next["day"] == today(state) and DayNight.minute_of(state.world.steps) >= FROM
 
 
 ## Begun: held, counted, and the meal's good is theirs.
@@ -111,7 +111,7 @@ static func hold(state: GameStateScript) -> void:
 	kept.erase("menu")
 	kept.erase("day")
 	kept["held"] = held(state) + 1
-	kept["last"] = {"menu": now["menu"]["id"], "day": _today(state)}
+	kept["last"] = {"menu": now["menu"]["id"], "day": today(state)}
 	state.save_now()
 
 
@@ -129,15 +129,19 @@ static func on(state: GameStateScript) -> Dictionary:
 ## The villagers who come, by id, those who matter most first: who lives in the
 ## village by now and isn't out with the company.
 static func guests(state: GameStateScript) -> Array:
-	var out: Array = data()["guests"].filter(func(id: String) -> bool:
-		var known := Npcs.by_id(id, state.settlement.settlers)
-		if Npcs.recruits().any(func(recruit: Dictionary) -> bool: return recruit["id"] == id):
-			return id in state.settlement.settlers
-		if known.has("hired") and not state.has_seen(Guard.key(known["hired"]["id"])):
-			return false
-		return int(known.get("minTownTier", 1)) <= state.settlement.town_tier and (not known.has("when") or Npcs.beat_met(known["when"], state.progression, state.settlement, state.post)))
+	var out: Array = data()["guests"].filter(func(id: String) -> bool: return lives_here(id, state))
 	out = Realm.at_home(out.map(func(id: String) -> Dictionary: return {"id": id}), state.settlement).map(func(who: Dictionary) -> String: return who["id"])
 	return out.slice(0, int(data()["seats"]))
+
+
+## Whether the villager `id` is one of the village's by now.
+static func lives_here(id: String, state: GameStateScript) -> bool:
+	var known := Npcs.by_id(id, state.settlement.settlers)
+	if Npcs.recruits().any(func(recruit: Dictionary) -> bool: return recruit["id"] == id):
+		return id in state.settlement.settlers
+	if known.has("hired") and not state.has_seen(Guard.key(known["hired"]["id"])):
+		return false
+	return int(known.get("minTownTier", 1)) <= state.settlement.town_tier and (not known.has("when") or Npcs.beat_met(known["when"], state.progression, state.settlement, state.post))
 
 
 # --- What is left of it ---------------------------------------------------------
@@ -145,8 +149,8 @@ static func guests(state: GameStateScript) -> Array:
 ## The menu whose good is in the hero, from the evening until the next one is
 ## over; {} for none.
 static func good(state: GameStateScript) -> Dictionary:
-	var last := _last(state)
-	if last.is_empty() or last.has("plate") or _over(int(last["day"]) + 1, state):
+	var last := last(state)
+	if last.is_empty() or last.has("plate") or over(int(last["day"]) + 1, state):
 		return {}
 	return menu(last["menu"])
 
@@ -161,7 +165,7 @@ static func buff(kind: String, state: GameStateScript) -> float:
 ## from the next morning; {} for none.
 static func plate(state: GameStateScript) -> Dictionary:
 	var missed := _signed(state)
-	if missed.is_empty() or _today(state) <= int(missed["day"]):
+	if missed.is_empty() or today(state) <= int(missed["day"]):
 		return {}
 	return missed["menu"]
 
@@ -172,7 +176,7 @@ static func take_plate(state: GameStateScript) -> String:
 	if missed.is_empty():
 		return ""
 	var kept := state.settlement.banquet
-	kept["last"] = _last(state)
+	kept["last"] = last(state)
 	kept.erase("menu")
 	kept.erase("day")
 	state.pack.add_item(missed["plate"])
@@ -183,12 +187,18 @@ static func take_plate(state: GameStateScript) -> String:
 
 # --- Its days -------------------------------------------------------------------
 
-static func _today(state: GameStateScript) -> int:
+static func today(state: GameStateScript) -> int:
 	return Gathering.day_of(state.world.steps)
 
 
+## "Tonight at seven", for the evening of `day`.
+static func when(day: int, state: GameStateScript) -> String:
+	var off := day - today(state)
+	return Text.t("Tonight at seven") if off == 0 else Text.t("Tomorrow at seven") if off == 1 else Text.t("In %d days, at seven") % off
+
+
 ## Whether eleven o'clock is past on `day`.
-static func _over(day: int, state: GameStateScript) -> bool:
+static func over(day: int, state: GameStateScript) -> bool:
 	return state.world.steps >= day * DayNight.DAY_CYCLE_STEPS + TILL - DayNight.MORNING_MINUTE
 
 
@@ -202,16 +212,16 @@ static func _signed(state: GameStateScript) -> Dictionary:
 
 ## The last one, held or gone by without the hero (its `plate`): the cook sleeps
 ## all the same.
-static func _last(state: GameStateScript) -> Dictionary:
+static func last(state: GameStateScript) -> Dictionary:
 	var next := _signed(state)
-	if not next.is_empty() and _over(next["day"], state):
+	if not next.is_empty() and over(next["day"], state):
 		return {"menu": next["menu"]["id"], "day": next["day"], "plate": true}
 	return state.settlement.banquet.get("last", {})
 
 
 static func _held_today(state: GameStateScript) -> Dictionary:
-	var last := _last(state)
-	return {} if last.is_empty() or last.has("plate") or int(last["day"]) != _today(state) else menu(last["menu"])
+	var last := last(state)
+	return {} if last.is_empty() or last.has("plate") or int(last["day"]) != today(state) else menu(last["menu"])
 
 
 ## The first evening from `day` on that nothing else has: the four gifts, a

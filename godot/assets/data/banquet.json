@@ -1,6 +1,37 @@
 {
-  "about": "The banquets of the castle's great hall (Banquet), signed for at the council table: `season` for whoever only comes to table then, `crown` for the one that wants a crowned head. `words` sell it, `line` is said as it is signed, `toast` is the mayor's. `dishes` are the pictures dish_<name> carried in. `gives` is the meal's good: `buff` as a home improvement's (town.json), one more, `speed`, its share of a walk; `line` as they rise from the table. `plate` is what is kept for whoever never came. `rest` days go by between two. `guests` come in this order, those who live in the village by then.",
+  "about": "The banquets of the castle's great hall (Banquet), signed for at the council table: `season` for whoever only comes to table then, `crown` for the one that wants a crowned head. `words` sell it, `line` is said as it is signed, `toast` is the mayor's. `dishes` are the pictures dish_<name> carried in. `gives` is the meal's good: `buff` as a home improvement's (town.json), one more, `speed`, its share of a walk; `line` as they rise from the table. `plate` is what is kept for whoever never came. `rest` days go by between two. In the castle's kitchen (BanquetDay): each menu's `hands` and the `taster` on its day (those `laying` the hall are out of there from five), those at the `washing` after it, each at a cell with a word. `talk` is the village's, a line each: from the signing, the day after, and the day after one the hero missed. `guests` come in this order, those who live in the village by then.",
   "rest": 3,
+  "taster": {
+    "who": "kid_pip",
+    "x": 17,
+    "y": 5,
+    "face": "down",
+    "counter": [[17, 7]],
+    "says": "I'm the taster. It's dangerous work. I've tasted everything four times."
+  },
+  "laying": ["innkeeper", "guard_john", "perrine", "villager_ana"],
+  "washing": [
+    {"who": "villager_ana", "x": 4, "y": 3, "face": "down", "says": "You never know what's at the bottom of a pot. I do, now. I've put the lid back."},
+    {"who": "villager_bram", "x": 17, "y": 5, "face": "down", "says": "I dry. Drying's only leaning, with a cloth."}
+  ],
+  "talk": {
+    "before": {
+      "villager_ana": "A banquet? I've nothing to wear. I've had nothing to wear since the dragon.",
+      "villager_bram": "I've been invited! I'll stand by the wall. I know a good one up there.",
+      "kid_pip": "Will there be pudding? If there's pudding, I'll wash. BOTH hands!",
+      "elder": "Don't seat me next to Loras. I know how his ballad ends. It doesn't."
+    },
+    "after": {
+      "villager_ana": "I walked home in the dark, singing. Me! The wolves kept well away. It was the singing.",
+      "villager_bram": "I danced last night! With the wall, to begin with.",
+      "kid_pip": "I fell asleep under the table! It was the best night of my LIFE. I missed half of it.",
+      "elder": "Loras sang. All of it. Now we know."
+    },
+    "missed": {
+      "elder": "We kept your chair. The dog sat in it. He had lovely manners.",
+      "villager_bram": "You weren't there! I leaned on your side of the table as well, so it wouldn't show."
+    }
+  },
   "seats": 26,
   "menus": [
     {
@@ -10,6 +41,17 @@
       "dishes": ["pot", "bread", "cheese", "greens"],
       "plate": "hunters_stew",
       "words": "Sela's pot, bread, cheese. The pot has fed forty before. It has also put out a fire.",
+      "hands": [
+        {
+          "who": "perrine",
+          "x": 14,
+          "y": 5,
+          "face": "down",
+          "counter": [[14, 7]],
+          "says": "Forty bowls, thirty-nine spoons... (She's asleep. Her hands go on slicing the bread.)"
+        },
+        {"who": "villager_bram", "x": 24, "y": 3, "face": "down", "says": "I'm only leaning. The cheese was like that when I got here."}
+      ],
       "line": "Sela has gone to find her biggest ladle.",
       "gives": {"buff": {"regen": 3}, "words": "Mana or stamina back faster", "line": "Three helpings. You could walk all night without getting tired."},
       "toast": ["I had written four pages.", "Sela has just lit the fire with them. To the table, then!"]
@@ -19,9 +61,13 @@
       "season": "spring",
       "name": "The Spring Table",
       "cost": 800,
-      "dishes": ["greens", "roast", "strawberries", "bread"],
+      "dishes": ["greens", "lamb", "strawberries", "bread"],
       "plate": "fountain_roast",
       "words": "Greens, lamb, and the year's first strawberries. There are nineteen. They've been counted twice.",
+      "hands": [
+        {"who": "perrine", "x": 14, "y": 5, "face": "down", "counter": [[14, 7]], "says": "Shh. The dough's resting. (So is she, standing up.)"},
+        {"who": "kid_nell", "x": 21, "y": 9, "face": "left", "says": "I'm the one who counted the strawberries. Twice. There were twenty the first time."}
+      ],
       "line": "The strawberries are under guard. The guard has asked for a guard.",
       "gives": {"buff": {"speed": 0.08}, "words": "8% quicker on your feet", "line": "Greens and strawberries: your boots weigh nothing at all."},
       "toast": ["Winter is over.", "I had eleven more pages on that. You're welcome."]
@@ -31,9 +77,13 @@
       "season": "summer",
       "name": "The Summer Board",
       "cost": 800,
-      "dishes": ["fish", "melons", "pot", "bread"],
+      "dishes": ["fish", "melons", "soup", "bread"],
       "plate": "sunfin",
       "words": "Fish from Saltmere, melons, and a cold soup. It's cold on purpose. Sela has asked us to say so.",
+      "hands": [
+        {"who": "perrine", "x": 14, "y": 5, "face": "down", "counter": [[14, 7]], "says": "Cold soup. I've put it on the fire out of habit. Twice."},
+        {"who": "saltmere_ola", "x": 21, "y": 9, "face": "left", "says": "Fresh? He was still arguing at noon."}
+      ],
       "line": "A cart has left for Saltmere, with ice, and a list of fish by name.",
       "gives": {"buff": {"gold": 0.15}, "words": "15% more gold from every fight", "line": "Ola says fish brings luck with money. She sells fish."},
       "toast": ["To the sea, which sent the fish.", "Nobody has asked the fish."]
@@ -41,11 +91,22 @@
     {
       "id": "autumn",
       "season": "autumn",
-      "name": "The Harvest Feast",
+      "name": "The Twelve Pies",
       "cost": 800,
-      "dishes": ["pies", "roast", "pumpkins", "cheese"],
+      "dishes": ["pies", "game", "pumpkins", "cheese"],
       "plate": "festival_pie",
       "words": "Pies, game, pumpkins. One of the pumpkins is so big that people walk round it to say good morning.",
+      "hands": [
+        {
+          "who": "perrine",
+          "x": 14,
+          "y": 5,
+          "face": "down",
+          "counter": [[14, 7]],
+          "says": "Eleven pies, twelve pies... (One eye opens.) Who's had the twelfth?"
+        },
+        {"who": "villager_bram", "x": 21, "y": 9, "face": "left", "says": "It took six of us to bring the pumpkin in. Five pushed. I leaned."}
+      ],
       "line": "Perrine has started on the pies. She's asleep, which is when she's quickest.",
       "gives": {"buff": {"potion": 0.2}, "words": "Potions heal 20% more", "line": "After the fourth pie, everything does you good."},
       "toast": ["To the harvest, and to whoever carried in the big pumpkin!", "There were six of them. They're sitting down."]
@@ -55,9 +116,13 @@
       "season": "winter",
       "name": "The Long Stew",
       "cost": 800,
-      "dishes": ["pot", "roast", "oranges", "pies"],
+      "dishes": ["stew", "roast", "oranges", "wine"],
       "plate": "lamplighters_supper",
       "words": "A stew that's been on since yesterday, a roast, oranges from very far away, spiced wine. Nobody goes home early.",
+      "hands": [
+        {"who": "perrine", "x": 14, "y": 5, "face": "down", "counter": [[14, 7]], "says": "It's been on the fire since yesterday. So have I, nearly."},
+        {"who": "villager_ana", "x": 13, "y": 3, "face": "down", "says": "I'm not lifting the lid. I'm keeping my hands warm. On the lid."}
+      ],
       "line": "The stew is on. Nobody may lift the lid. Everybody has.",
       "gives": {"buff": {"crit": 0.05}, "words": "+5% chance of a critical blow", "line": "Spiced wine: warm to the toes, and very sure of yourself."},
       "toast": ["It's dark by five, and the road is under snow.", "I can't think of a better reason to stay here."]
@@ -70,6 +135,10 @@
       "dishes": ["wheel_pie", "swan", "roast", "fish", "cheese"],
       "plate": "city_banquet",
       "words": "A pie as big as a cartwheel, and a swan made of sugar that nobody will dare to cut.",
+      "hands": [
+        {"who": "perrine", "x": 14, "y": 5, "face": "down", "counter": [[14, 7]], "says": "The swan's all sugar. If anybody sneezes, we serve sugar."},
+        {"who": "gudrun", "x": 26, "y": 9, "face": "left", "says": "The pie's four feet across. The door's three. Somebody measured once."}
+      ],
       "line": "The pie won't go through the kitchen door. Gudrun has gone to look at the door.",
       "gives": {"buff": {"xp": 0.15}, "words": "+15% XP from every fight", "line": "You've eaten like a legend. It might be catching."},
       "toast": ["To the crown! Long may it pay the cook.", "That was the short one."]
