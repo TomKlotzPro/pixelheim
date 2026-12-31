@@ -107,6 +107,34 @@ def dry(c, table, ramps):
     return out
 
 
+def stood(c, other):
+    """`other`, a piece of the same kind, on the canvas and the foot of `c`."""
+    out = Cel(c.w, c.h)
+    out.foot = c.foot
+    out.put(other, round(c.foot[0] - other.foot[0]), round(c.foot[1] - other.foot[1]))
+    out.c[[0, -1]] = -1  # nothing on the border: pack leaves none between two pieces
+    out.c[:, [0, -1]] = -1
+    return out
+
+
+def reaped(c, seed):
+    """A field after the scythe, under the snow: two rows of short stalks, some with a cap of it, on the foot of what stood there."""
+    from fields import STRAW
+    g, out = rng(seed), Cel(c.w, c.h)
+    out.foot = c.foot
+    at = np.nonzero(c.a.any(0))[0]
+    for row, y in enumerate((round(c.foot[1]) - 7, round(c.foot[1]))):
+        for x in range(at.min() + 3 + row, at.max() - 2, 2):
+            tall = int(g.integers(2, 5))
+            if g.random() < .3:
+                continue
+            for j in range(tall):
+                out.dot(x, y - j, STRAW['yot'[min(tall - 1 - j, 2)] if j else 'd'])
+            if g.random() < .3:
+                out.dot(x, y - tall, C('snow', 5))
+    return out
+
+
 SNOWED = {'stump_1': 'stump_1_snow', 'stump_2': 'stump_2_snow', 'log_1': 'log_1_snow', 'log_2': 'log_2_snow', 'boulder': 'boulder_snow', 'rock_2': 'rock_snow_1', 'rock_3': 'rock_snow_2',
           **{'pine_' + n: 'snow_' + n for n in ('1', '2', '3', '4', 'small_1', 'small_2')}}
 ROUND = ('oak', 'birch', 'autumn', 'apple', 'orchard', 'sapling')
@@ -133,6 +161,13 @@ def year(name, c, every):
         new = dry(c, 'fresh', ('leaf',))
     elif name.startswith(('flower', 'heather')):  # gone to seed: brown heads on dry stalks
         cold = laid(dry(c, 'dead', [n for n in RAMP if n != 'ink']), seed, 1, .5)
+    elif name.startswith(('wheat_gold', 'wheat_green')):  # sown in spring, cut before the snow
+        cold = reaped(c, seed)
+        new = stood(c, every[name.replace('gold', 'green')][0])
+    elif name.startswith(('wheat_cut', 'wheat_trodden')):
+        cold = laid(c, seed, 1, .4, sink=False)
+    elif name.startswith(('carrot', 'beet', 'leek', 'bean', 'sprout')):
+        cold = laid(dry(c, 'dead', ('leaf', 'grass')), seed, 1, .4)
     elif name.startswith('mushroom'):
         cold = laid(c, seed, 2, .15)
     elif name.startswith(('dead', 'mire', 'rock', 'stone', 'hay', 'stook', 'cabbage', 'pumpkin', 'bush_burnt')) and 'snow' not in name:
