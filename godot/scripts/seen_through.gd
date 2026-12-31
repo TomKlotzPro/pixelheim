@@ -97,6 +97,13 @@ func figures() -> Array[Array]:
 	return great
 
 
+## Drawn once more as a screen holds the world: who has just sat down on the
+## throne no longer stands behind it, however long the screen stays.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		_process(0.0)
+
+
 func _physics_process(_delta: float) -> void:
 	var stood := {}
 	for one: Array in _laid:

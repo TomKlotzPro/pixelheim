@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.531.0",
+      "date": "2026-12-31",
+      "codename": "Well Seated",
+      "notes": [
+        "On the throne, the pale outline that stayed standing beside you while a visitor spoke is gone"
+      ]
+    },
+    {
       "version": "0.530.0",
       "date": "2026-12-31",
       "codename": "Knock, Knock",
