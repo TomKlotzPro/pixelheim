@@ -393,6 +393,9 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 		out.append_array(GARDENS)
 	if "country" in wishes:
 		out.append_array(COUNTRY)
+	if Keepsakes.LADLE in wishes:
+		# Sela's tub made room for the pot (KeepsakesLayer).
+		out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != Keepsakes.BY_INN)
 	if "school" in wishes:
 		out.append_array(SCHOOL)
 	return out

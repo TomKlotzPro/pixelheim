@@ -188,7 +188,7 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			# A hunt whose quarry already fell counts at once (PIX-165).
 			var asked: Dictionary = quest["objective"]
 			var already: bool = asked["kind"] == "hunt" and asked["named"] in owner.progression.hunted
-			var progress := int(asked["count"]) if already else 0
+			var progress := int(asked["count"]) if already else Keepsakes.handed(owner) if asked["kind"] == "relics" else 0
 			# What the hero already made counts toward a crafting quest
 			# (PIX-231): a potion brewed before Vex was asked.
 			if asked["kind"] == "craft":
@@ -281,7 +281,7 @@ func open_tin() -> String:
 		owner.pack.add_item(quest["objective"]["itemId"])
 		given.append(quest["objective"]["itemId"])
 	if tin_gives_relics():
-		owner.progression.quests[Relics.quest_id()] = {"progress": 0, "done": false}
+		owner.progression.quests[Relics.quest_id()] = {"progress": Keepsakes.handed(owner), "done": false}
 	owner.pack_changed()
 	owner.save_now()
 	# The satchel is the journal's main story (PIX-253 step 2): its key.

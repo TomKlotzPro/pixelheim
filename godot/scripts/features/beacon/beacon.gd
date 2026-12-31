@@ -12,7 +12,8 @@ extends Node2D
 ## no beam) and many more of them catch the light, warm (region_tint).
 ## With Reduce motion nothing turns: a steady round glow in its place.
 ## SettlementsLayer adds one at a lit lighthouse's lantern, shown with the
-## night's other glows.
+## night's other glows; and Liane's lantern on the village's shrine is one,
+## which lingers each turn over the way to the night's find (`rests`).
 
 ## How far the beam reaches, in pixels, and half its width, in radians
 ## (region_tint's BEACON_HALF).
@@ -35,14 +36,19 @@ static var _wedge: Texture2D
 var light: PointLight2D
 ## How long it has turned, in seconds of play.
 var turned := 0.0
+## How far this one reaches, and the way it lingers over as it comes round (none:
+## it turns evenly).
+var reach := REACH
+var rests := Vector2.ZERO
 var _still := -1
 
 
 ## A beacon at `at` (the lantern's middle, in the drawing's pixels).
-static func make(at: Vector2) -> Beacon:
+static func make(at: Vector2, far := REACH, tint := TINT) -> Beacon:
 	var beacon := Beacon.new()
 	beacon.position = at
-	beacon.light = Lights.make(Vector2.ZERO, REACH, TINT, ENERGY, false, wedge())
+	beacon.reach = far
+	beacon.light = Lights.make(Vector2.ZERO, far, tint, ENERGY, false, wedge())
 	beacon.add_child(beacon.light)
 	beacon.add_to_group("decor")
 	# Shown with the night's glows, its light with it (LightsLayer._show).
@@ -56,14 +62,14 @@ func _process(delta: float) -> void:
 	if int(still) != _still:
 		_still = int(still)
 		light.texture = Lights.soft() if still else wedge()
-		light.texture_scale = (GLOW_REACH if still else REACH) * 2.0 / Lights.TEXTURE_PX
+		light.texture_scale = (GLOW_REACH if still else reach) * 2.0 / Lights.TEXTURE_PX
 		light.set_meta("energy", GLOW_ENERGY if still else ENERGY)
 		rotation = 0.0
 	if not still:
 		turned += delta
-		rotation = angle_at(turned)
+		rotation = angle_at(turned) if rests == Vector2.ZERO else rests.angle() + lingering(angle_at(turned))
 	var shown := is_visible_in_tree() and not still
-	RenderingServer.global_shader_parameter_set(GLOBAL, Vector4(global_position.x, global_position.y, rotation, REACH if shown else 0.0))
+	RenderingServer.global_shader_parameter_set(GLOBAL, Vector4(global_position.x, global_position.y, rotation, reach if shown else 0.0))
 
 
 func _exit_tree() -> void:
@@ -74,6 +80,11 @@ func _exit_tree() -> void:
 ## round, the same way.
 static func angle_at(seconds: float) -> float:
 	return fposmod(seconds / TURN, 1.0) * TAU
+
+
+## The same turn, all but still as it passes nought and quick on the far side.
+static func lingering(angle: float) -> float:
+	return angle - sin(angle) * 0.93
 
 
 ## The beam's shape: a wedge from the texture's middle toward its right

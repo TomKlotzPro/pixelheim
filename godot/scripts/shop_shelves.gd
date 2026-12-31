@@ -52,7 +52,7 @@ func lay() -> void:
 		var one := wares[shelf * goods + place]
 		var at := place_of(place)
 		var chosen := buying and not page.resting and shelf * goods + place == page.selected
-		var free := not one.has("cost")
+		var free := int(one.get("cost", 0)) == 0
 		var lines := _good(on, {
 			"icon": one["icon"], "label": String(one["label"]) + (" \u00d7%d" % one["count"] if int(one.get("count", 1)) > 1 else ""),
 			"words": String(one.get("price", "")) if free else Text.thousands(int(one["cost"])), "coin": not free,

@@ -522,9 +522,9 @@ func saw_trick(monster_id: String) -> void:
 ## The gold a fall costs now: a tenth of what's carried (economy.json
 ## deathGoldShare), but never less than a night at the inn (PIX-206: a fall
 ## is no cheaper heal than a bed), as far as the purse goes; nothing on the
-## night of the fire.
+## night of the fire, nor under Oskar's shield (Keepsakes).
 func death_toll() -> int:
-	if owner.progression.prologue != Prologue.DONE:
+	if owner.progression.prologue != Prologue.DONE or Keepsakes.purse_safe(owner):
 		return 0
 	var share := floori(owner.pack.gold * Economy.death_gold_share())
 	return mini(owner.pack.gold, maxi(Town.rest_cost_for(owner.town_tier()), share))

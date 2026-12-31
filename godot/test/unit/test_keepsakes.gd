@@ -1,10 +1,11 @@
 extends GutTest
-## The burnt steads' keepsakes (PIX-448): one at each stead's door in the
-## Ash, for a villager of Pixelheim there from the first morning; searched
-## once, carried home as a letter is for a little gold and their word, and
-## counted on the journal's Feats.
+## What the four keepsakes are good for once they are home (Keepsakes): one
+## bowl a night, Hilda's first temper, the purse kept in the Reach alone, and
+## a find in the lantern's light that can always be walked to.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
+const EVENING := 12.5 * 60.0
+const NIGHT := 15.0 * 60.0
 
 var state: Node
 
@@ -12,110 +13,131 @@ var state: Node
 func before_each() -> void:
 	state = autofree(GameStateScript.new())
 	state.new_game("Robin", "warrior")
+	state.settlement.town_tier = 1
+	state.progression.prologue = Prologue.DONE
+	state.pack.gold = 200
 
 
-func _deed() -> Dictionary:
-	return Deeds.all().filter(func(deed: Dictionary) -> bool: return deed["kind"] == "keepsakes")[0]
+func test_one_bowl_a_night_and_its_health_till_the_next() -> void:
+	var most: int = state.hero.stats["maxHp"]
+	state.hero.hp = 1
+	state.world.steps = 60.0
+	Keepsakes.eat(state)
+	assert_eq(state.hero.hp, 1, "nothing in the pot in the morning")
+	state.world.steps = EVENING
+	Keepsakes.eat(state)
+	var fed: int = most + ceili(most * Keepsakes.STEW)
+	assert_eq([state.hero.hp, state.hero.stats["maxHp"]], [fed, fed], "whole, and a tenth more")
+	state.hero.hp = 1
+	Keepsakes.eat(state)
+	assert_eq([state.hero.hp, state.hero.stats["maxHp"]], [1, fed], "one bowl a night")
+	var later: Node = autofree(GameStateScript.new())
+	later.apply(JSON.parse_string(JSON.stringify(state.to_dict())))
+	for one: Node in [state, later]:
+		one.world.steps = DayNight.DAY_CYCLE_STEPS + 719.0
+		Keepsakes.digest(one)
+		assert_eq(one.hero.stats["maxHp"], fed, "it lasts the next day")
+		one.hero.hp = fed
+		one.world.steps += 1.0
+		Keepsakes.digest(one)
+		assert_eq([one.hero.hp, one.hero.stats["maxHp"]], [most, most], "until the pot is served again")
+	Keepsakes.eat(state)
+	state.world.steps = DayNight.DAY_CYCLE_STEPS + EVENING + 5.0
+	Keepsakes.eat(state)
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	Keepsakes.eat(state)
+	assert_eq(state.hero.stats["maxHp"], fed, "bowl after bowl, never more than a tenth")
 
 
-func test_each_stead_keeps_one_keepsake_for_someone_of_pixelheim() -> void:
-	var map := MapData.load_by_id(AshRuins.MAP)
-	var laid := AshRuins.lay(map, Hamlet.kept_on(map, {}), {})
-	var doors := AshRuins.STEADS.map(func(stead: Dictionary) -> Vector2i: return stead["door"])
-	var owners := {}
-	assert_eq(Quests.keepsakes().size(), AshRuins.STEADS.size(), "one a stead")
-	for quest: Dictionary in Quests.keepsakes():
-		var found: Dictionary = quest["found"]
-		var door := Vector2i(int(found["x"]), int(found["y"]))
-		assert_eq(String(found["mapId"]), AshRuins.MAP, quest["id"])
-		assert_has(doors, door, "%s waits at a stead's door" % quest["id"])
-		doors.erase(door)
-		# Faced from the open ground below it.
-		for cell: Vector2i in [door, door + Vector2i.DOWN]:
-			assert_true(map.is_walkable(cell) and cell not in laid["blocks"], "%s: %s is open" % [quest["id"], cell])
-		var objective: Dictionary = quest["objective"]
-		assert_eq(objective["kind"], "deliverTo")
-		var to := Npcs.by_id(objective["to"], [])
-		assert_true(String(to.get("mapId", "")).begins_with("town"), "%s goes home to Pixelheim" % quest["id"])
-		assert_eq(int(to.get("minTownTier", 0)), 0, "%s's owner is there from the first morning" % quest["id"])
-		assert_false(owners.has(objective["to"]), "one each")
-		owners[objective["to"]] = true
-		assert_true(Catalog.item(objective["itemId"]).get("quest", false), "a keepsake isn't for sale")
-		assert_eq(quest["answer"].size(), 1, "one line back")
-		assert_eq(int(quest["reward"].get("xp", 0)), 0, "nothing that moves the pacing")
-		assert_between(int(quest["reward"]["gold"]), 1, 25, "a little gold")
-		assert_false(Letters.is_letter(quest))
+func test_the_purse_is_kept_in_the_reach_and_lost_elsewhere() -> void:
+	state.world.map_id = "overworld"
+	assert_gt(state.spoils.death_toll(), 0, "before the shield")
+	state.mark_seen(Keepsakes.SHIELD)
+	assert_eq(state.spoils.death_toll(), 0, "under it")
+	state.upkeep.wake_at_inn("ash", {"spawn": "ash_1", "kind": "orc"})
+	assert_eq(state.pack.gold, 200, "every coin")
+	assert_true(state.spoils.grudge().is_empty(), "and nobody holds any of it")
+	state.world.map_id = "deepwood"
+	state.upkeep.wake_at_inn("deepwood")
+	assert_lt(state.pack.gold, 200, "past the Reach a fall costs what it did")
 
 
-func test_a_keepsake_is_found_once_and_carried_home() -> void:
-	var quest: Dictionary = Quests.keepsakes()[0]
-	var door := Vector2i(int(quest["found"]["x"]), int(quest["found"]["y"]))
-	var to: String = quest["objective"]["to"]
-	var item: String = quest["objective"]["itemId"]
-	assert_eq(Quests.keepsake_at(AshRuins.MAP, door, state.progression.quests), quest)
-	assert_true(Quests.keepsake_at(AshRuins.MAP, door + Vector2i.DOWN, state.progression.quests).is_empty(), "only at the door")
-	var gains: Dictionary = state.questing.salvage(quest)
-	assert_false(Gains.is_empty(gains), "it rises out of the ash")
-	assert_eq(int(state.pack.items.get(item, 0)), 1)
-	assert_true(Quests.keepsake_at(AshRuins.MAP, door, state.progression.quests).is_empty(), "found: nothing more there")
-	assert_true(Gains.is_empty(state.questing.salvage(quest)), "and never twice")
-	assert_eq(int(state.pack.items.get(item, 0)), 1)
-	assert_eq(Quests.mark_for(to, state.progression.quests, state.pack.items), "ready", "a side quest's hand-in over its owner")
-	assert_false(Quests.mark_tells_story(to, state.progression.quests, state.pack.items), "not the story's gold")
-	assert_eq(state.questing.letter_for(to), quest, "handed over at the end of a word with them")
-	var gold: int = state.pack.gold
-	var said: String = state.questing.deliver(to)
-	assert_string_contains(said, quest["name"])
-	assert_eq(state.pack.gold, gold + int(quest["reward"]["gold"]))
-	assert_eq(int(state.pack.items.get(item, 0)), 0, "theirs again")
-	assert_true(state.progression.quests[quest["id"]]["done"])
-	assert_eq(Deeds.count(_deed(), state.hero, state.pack, state.progression), [1, Quests.keepsakes().size()])
+func test_hildas_first_temper_is_free_and_only_the_first() -> void:
+	var sword := InventoryState.create_gear("iron_sword")
+	assert_gt(state.trade.forge_price(sword, 1, false), 0, "before the ingot")
+	state.mark_seen(Keepsakes.INGOT)
+	assert_eq(state.trade.forge_price(sword, 1, false), 0, "with it in her fire")
+	assert_gt(state.trade.forge_price(sword.merged({"bonus": 9}, true), 8, true), 0, "a masterwork is never free")
+	sword["forged"] = true
+	assert_gt(state.trade.forge_price(sword, 1, false), 0, "the second is paid for")
 
 
-func test_what_the_fire_missed_is_a_feat() -> void:
-	for quest: Dictionary in Quests.keepsakes().slice(1):
-		state.progression.quests[quest["id"]] = {"progress": 1, "done": true}
-	state.pack_changed()
-	assert_does_not_have(state.progression.deeds, _deed()["id"], "one still in the ash")
-	state.progression.quests[Quests.keepsakes()[0]["id"]] = {"progress": 1, "done": true}
-	state.pack_changed()
-	assert_has(state.progression.deeds, _deed()["id"])
-	assert_eq(int(state.pack.items.get(_deed()["itemId"], 0)), 1)
+func test_the_lantern_shows_one_find_a_night_on_a_map_the_hero_knows() -> void:
+	state.world.discovered = {"overworld": {}, "deepwood": {}}
+	state.world.steps = NIGHT
+	assert_eq(Keepsakes.tonight(state), {}, "no lantern, no light")
+	state.mark_seen(Keepsakes.LANTERN)
+	var found := {}
+	for day in 40:
+		state.world.steps = day * DayNight.DAY_CYCLE_STEPS + EVENING - 60.0
+		assert_eq(Keepsakes.tonight(state), {}, "nothing by day")
+		state.world.steps = day * DayNight.DAY_CYCLE_STEPS + NIGHT
+		var spot := Keepsakes.tonight(state)
+		found[spot["map"]] = true
+		state.world.steps += 180.0
+		assert_eq(Keepsakes.tonight(state), spot, "the same all night")
+		var had: int = state.pack.gold + int(state.pack.items.get("gem", 0))
+		assert_true(Keepsakes.take(state)["opened"])
+		assert_gt(state.pack.gold + int(state.pack.items.get("gem", 0)), had, "worth the walk")
+		assert_eq(Keepsakes.tonight(state), {}, "and gone till tomorrow")
+	assert_eq_deep(found, {"overworld": true, "deepwood": true})
+	assert_false(Keepsakes.FIND in state.world.opened_chests, "a hundred nights leave no hundred chests in the save")
 
 
-## A ring round the lamp on the road to `place`, `mornings` old.
-func _ring(place: String, mornings: int) -> Dictionary:
-	return {"place": place, "cell": Routes.lamp_of(place)["cell"], "kind": "ember", "reach": Lamps.REACH, "mornings": mornings}
+func test_every_spot_can_be_walked_to_and_no_camp_keeps_it() -> void:
+	for map_id: String in Keepsakes.SPOTS:
+		var map := MapData.load_by_id(map_id)
+		var seen := {map.spawn: true}
+		var way: Array[Vector2i] = [map.spawn]
+		for at: Vector2i in way:
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if not seen.has(at + step) and map.is_walkable(at + step):
+					seen[at + step] = true
+					way.append(at + step)
+		for spot: Vector2i in Keepsakes.SPOTS[map_id]:
+			assert_true(seen.has(spot), "%s %s is walked to" % [map_id, spot])
+			assert_false(map.portals.has(spot), "%s %s is no way out" % [map_id, spot])
+			assert_true(seen.has(KeepsakesLayer.open_ground(map, spot)), "%s %s, and the open ground by it" % [map_id, spot])
+			for spawn: Dictionary in Bestiary.spawns_on(map_id):
+				assert_gt(Vector2(spot).distance_to(Vector2(spawn["x"], spawn["y"])), 6.0, "%s %s is no camp's" % [map_id, spot])
 
 
-## PIX-466: a stead has one line to say, only once its keepsake is home
-## and the ground round its lamp has healed.
-func test_a_stead_remembers_once_its_keepsake_is_home_and_its_lamp_has_healed() -> void:
-	var lines := {}
-	for quest: Dictionary in Quests.keepsakes():
-		var lamp: String = quest["found"]["lamp"]
-		var whole: Array[Dictionary] = [_ring(lamp, Lamps.REACH)]
-		var growing: Array[Dictionary] = [_ring(lamp, Lamps.REACH - 1)]
-		var door := Vector2i(int(quest["found"]["x"]), int(quest["found"]["y"]))
-		assert_false(Routes.lamp_of(lamp).is_empty(), "%s: a lamp can stand on the road to %s" % [quest["id"], lamp])
-		assert_eq(Quests.keepsake_of(AshRuins.MAP, door), quest)
-		assert_eq(Quests.remembered(quest, state.progression.quests, whole), "", "%s: nothing before it's found" % quest["id"])
-		state.questing.salvage(quest)
-		assert_eq(Quests.remembered(quest, state.progression.quests, whole), "", "%s: nothing while it's carried" % quest["id"])
-		state.questing.deliver(quest["objective"]["to"])
-		assert_eq(Quests.remembered(quest, state.progression.quests, []), "", "%s: nothing with its lamp unlit" % quest["id"])
-		assert_eq(Quests.remembered(quest, state.progression.quests, growing), "", "%s: nothing while its ring grows" % quest["id"])
-		var others: Array[Dictionary] = []
-		for place: String in Routes.places():
-			if place != lamp and not Routes.lamp_of(place).is_empty():
-				others.append(_ring(place, Lamps.REACH))
-		assert_eq(Quests.remembered(quest, state.progression.quests, others), "", "%s: nothing by another lamp" % quest["id"])
-		var said := Quests.remembered(quest, state.progression.quests, whole)
-		assert_eq(said, String(quest["remembers"]))
-		# One row of the plate (it wraps past some 83 letters), and it names
-		# whose stead it is.
-		assert_between(said.length(), 20, 80, "%s: one row of the plate" % quest["id"])
-		assert_false("\n" in said)
-		assert_string_contains(said, String(quest["name"]).split("'")[0])
-		lines[said] = true
-	assert_eq(lines.size(), AshRuins.STEADS.size(), "a line of its own each")
+## What Maren has put up leaves the satchel, a save from before included, and
+## her errand for all four still counts it.
+func test_what_is_put_up_leaves_the_satchel_and_still_counts() -> void:
+	var errand := Quests.by_id(Relics.quest_id())
+	state.progression.quests[Relics.quest_id()] = {"progress": 0, "done": false}
+	for item: String in Keepsakes.ITEMS.values():
+		state.pack.add_item(item)
+	assert_eq(Keepsakes.ITEMS.values(), Array(errand["objective"]["items"]), "the four she asks for")
+	state.mark_seen(Keepsakes.LADLE)
+	for time in 2:
+		Keepsakes.hand_over(state)
+	assert_eq(int(state.pack.items.get("tams_ladle", 0)), 0, "the ladle hangs by the pot, not in the satchel too")
+	assert_eq(int(state.pack.items.get("black_ingot", 0)), 1, "the others wait for their talk")
+	assert_true(Quests.is_ready(errand, state.progression.quests, state.pack.items), "all four brought")
+	state.progression.quests.erase(Relics.quest_id())
+	assert_eq(Keepsakes.handed(state), 1, "asked for only now: the ladle counts")
+
+
+## Whoever sups at Tam's pot stands by it wherever it is, while it is served.
+func test_the_pots_people_come_with_the_ladle_and_stand_by_it() -> void:
+	for age in Town.MAX_TIER + 1:
+		for done: Array in [[], ["the_inn"]] if age == 0 else [["the_inn"]]:
+			var supping := func(told: Array) -> Array:
+				return Crowd.among([], "town", age, done + told, false, false).filter(func(npc: Dictionary) -> bool: return npc.get("needs", "") == Keepsakes.LADLE)
+			assert_eq(supping.call([]), [], "age %d: nobody before the ladle hangs there" % age)
+			for npc: Dictionary in supping.call([Keepsakes.LADLE]):
+				assert_lt(Vector2(npc["x"], npc["y"]).distance_to(Keepsakes.pot(done)), 4.0, "%s by the pot at age %d" % [npc["id"], age])
+				assert_eq(Vector2i(int(npc["hours"][0]), int(npc["hours"][1])), Keepsakes.SERVED, "%s while it is served" % npc["id"])
+			assert_true(age == 0 and done != [] or supping.call([Keepsakes.LADLE]).size() >= 2, "company at age %d" % age)

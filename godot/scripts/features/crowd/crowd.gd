@@ -54,7 +54,7 @@ static func among(folk: Array, map_id: String, age: int, done: Array, market: bo
 			row = row.merged({"hours": row["feast"]}, true)
 		elif day not in row.get("days", ["plain", "market"]) or feast and map_id == "town_inn":
 			continue
-		if row.has("needs") and row["needs"] not in done:
+		if row.has("needs") and row["needs"] not in done or row.get("till", "") in done:
 			continue
 		if row.has("who"):
 			var at := ids.find(row["who"])

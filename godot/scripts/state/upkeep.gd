@@ -478,7 +478,11 @@ func wake_at_inn(region := "", by := {}) -> Dictionary:
 	var inn := fall()
 	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
-	owner.message.emit(wake_line(inn["woke"], inn["lost"], "" if keeper.is_empty() else Grudge.called(keeper)))
+	var said := wake_line(inn["woke"], inn["lost"], "" if keeper.is_empty() else Grudge.called(keeper))
+	if Keepsakes.purse_safe(owner) and owner.pack.gold > 0:
+		said = (Text.t("You wake at the inn, every coin still yours.") if inn["woke"] == "inn" else Text.t("You wake beside Sela's tent, every coin still yours.")) \
+				+ " " + Text.t("Nobody goes home from here with an empty purse.")
+	owner.message.emit(said)
 	return inn
 
 

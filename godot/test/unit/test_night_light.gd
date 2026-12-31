@@ -154,10 +154,11 @@ func test_the_town_with_its_castle() -> void:
 	GameState.settlement.house = before
 
 
-## The same once the story is told, the five lanterns left on the square.
+## The same once the story is told, the five lanterns left on the square and the
+## four keepsakes up: Tam's pot, the blue fire, Liane's lantern on the shrine.
 func test_the_town_at_night_with_the_five_lanterns() -> void:
 	GameState.progression.prologue = Prologue.DONE
-	GameState.progression.story_seen.append_array(["ending_home", FirstLamp.SCENE])
+	GameState.progression.story_seen.append_array(["ending_home", FirstLamp.SCENE] + Keepsakes.ALL)
 	for tier in range(1, Town.MAX_TIER + 1):
 		GameState.settlement.town_tier = tier
 		var projects := Town.projects_through(tier)
@@ -169,6 +170,8 @@ func test_the_town_at_night_with_the_five_lanterns() -> void:
 		_check("the town at age %d, its lanterns left and its first lamp lit" % tier, root)
 	GameState.progression.story_seen.erase("ending_home")
 	GameState.progression.story_seen.erase(FirstLamp.SCENE)
+	for id in Keepsakes.ALL:
+		GameState.progression.story_seen.erase(id)
 
 
 ## A festival's night, its tents, its fire and its garlands on the square.

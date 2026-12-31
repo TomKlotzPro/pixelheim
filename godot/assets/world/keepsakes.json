@@ -1,0 +1,12 @@
+{
+  "basket": {"at": [771, 0, 23, 33], "frames": 6, "foot": [11, 32], "flame": [11, 8]},
+  "bowl": {"at": [0, 58, 12, 9], "frames": 1, "foot": [6, 8]},
+  "forge_blue": {"at": [429, 0, 57, 34], "frames": 6, "foot": [-21, 34]},
+  "hearth_blue": {"at": [0, 0, 56, 58], "frames": 4, "foot": [28, 57], "cells": [3, 1], "flame": [26, 33], "smoke": [26, 6]},
+  "ladle": {"at": [961, 0, 11, 24], "frames": 1, "foot": [4, 3]},
+  "lantern": {"at": [909, 0, 13, 32], "frames": 4, "foot": [7, 31], "flame": [7, 12]},
+  "marks": {"at": [995, 0, 21, 11], "frames": 1, "foot": [10, 10]},
+  "pot": {"at": [224, 0, 41, 50], "frames": 4, "foot": [20, 49], "steams": [20, 22]},
+  "pot_cold": {"at": [388, 0, 41, 50], "frames": 1, "foot": [20, 49]},
+  "shield": {"at": [972, 0, 23, 23], "frames": 1, "foot": [11, 11]}
+}

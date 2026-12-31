@@ -24,7 +24,8 @@ extends Screen
 ## the town for the tour, low: whether its words are where the dock was,
 ## play: what happens there before the words, `seconds` long, hail: everybody
 ## hops for joy, far: whether the camera stands back to have it whole, the words
-## lower under it, asks: the answers it waits for, [{label, shows: what changes
+## lower under it, reads: how long short words stand, asks: the answers it
+## waits for, [{label, shows: what changes
 ## in the world while it is the one lit, then: the stop that comes of it}],
 ## lit: which of them first}]
 var stops: Array[Dictionary] = []
@@ -476,7 +477,7 @@ func _play(stop: Dictionary) -> void:
 	if stop.has("asks"):
 		return
 	# Long enough to read the lines (the dawn's are long).
-	_tour.tween_interval(UiStyle.reading_seconds(stop["line"] + " " + stop.get("detail", "")) if stop["line"] != "" else 0.4)
+	_tour.tween_interval(stop.get("reads", UiStyle.reading_seconds(stop["line"] + " " + stop.get("detail", ""))) if stop["line"] != "" else 0.4)
 	_tour.tween_callback(_next)
 
 
