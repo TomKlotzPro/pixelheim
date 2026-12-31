@@ -252,7 +252,7 @@ func _change(index: int) -> bool:
 	return true
 
 
-## The pack as that change would leave it, for its numbers (HomeScreen).
+## The pack as that change would leave it, for its numbers (StandScreen).
 func changed(index: int) -> InventoryState:
 	var after := InventoryState.new()
 	var coming := on_stand(index)

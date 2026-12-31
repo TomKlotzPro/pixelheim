@@ -1,5 +1,5 @@
 {
- "about": "The pictures of the last pages (tools/ledgers/). All in the art's pixels, three to the screen's one. `size` of each piece, and what the game lays on it, counted from its corner: poster.`window` (x, y, wide, high) the beast's drawing, its feet on the window's foot; `name` and `price` the words' boxes under it; `paid` and `claw` the corners those two are laid at. line.`track` where the bead's middle stands at nothing and at the full, and its height; `ticks` as many steps; bead.`middle`. trophies.`places` the middle of each trophy's foot on its board, the first shown first. stand.`places` where the armour stand and the hero have their feet. realm.`camps` the foot of each camp's mark, `names` the middle of each place's name.",
+ "about": "The pictures of the last pages (tools/ledgers/). All in the art's pixels, three to the screen's one. `size` of each piece, and what the game lays on it, counted from its corner: poster.`window` (x, y, wide, high) the beast's drawing, its feet on the window's foot; `name` and `price` the words' boxes under it; `paid` and `claw` the corners those two are laid at. line.`track` where the bead's middle stands at nothing and at the full, and its height; `ticks` as many steps; bead.`middle`. trophies.`places` the middle of each trophy's foot on its board, the first shown first. realm.`camps` the foot of each camp's mark, `names` the middle of each place's name.",
  "pieces": {
   "bank_0": {
    "size": [
@@ -463,22 +463,6 @@
    "size": [
     30,
     26
-   ]
-  },
-  "stand": {
-   "size": [
-    188,
-    104
-   ],
-   "places": [
-    [
-     52,
-     96
-    ],
-    [
-     136,
-     96
-    ]
    ]
   },
   "statue_of_the_five": {

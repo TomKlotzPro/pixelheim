@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i13ak3ju0hxh"
-path="res://.godot/imported/stand.png-a5e99a22709e6c53adb077d117e7aa87.ctex"
+uid="uid://b68elu6igxd1n"
+path="res://.godot/imported/armoury.png-7392e77a941eb71ae6dc4fef76ca17a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/book/ledger/stand.png"
-dest_files=["res://.godot/imported/stand.png-a5e99a22709e6c53adb077d117e7aa87.ctex"]
+source_file="res://assets/ui/book/stand/armoury.png"
+dest_files=["res://.godot/imported/armoury.png-7392e77a941eb71ae6dc4fef76ca17a4.ctex"]
 
 [params]
 

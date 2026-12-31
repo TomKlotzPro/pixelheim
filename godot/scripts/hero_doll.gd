@@ -84,6 +84,9 @@ const OWN := {
 }
 const PLAIN := "Human-Worker-Red"
 
+## Worn by a stand, not by the hero (StandScreen).
+var on_stand := false
+
 static var _doc := {}
 static var _own := {}
 var _sinks: Array[Control] = []

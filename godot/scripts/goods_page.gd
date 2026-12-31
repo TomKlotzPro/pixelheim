@@ -46,6 +46,8 @@ var _loop_layer := ""
 var _moving: Tween
 var _held_at := 0.0
 var _rolled := false
+## What is lifted off the page by its picture, over everything (`_lifts`).
+var carry := Carry.new()
 
 
 ## The book open at the page `of`, `title` its keeper's name or its own.
@@ -87,6 +89,8 @@ func open_list() -> void:
 	sheet("thread")
 	sheet("flying")
 	book.add_child(Book.piece("fold"))
+	book.add_child(carry)
+	carry.changed.connect(_aloft)
 
 
 # ---- laying things ---------------------------------------------------------------------
@@ -379,6 +383,8 @@ func show_rows(things: Array[Dictionary], on_row: int) -> void:
 		if chosen:
 			row.add_child(stamp("shared/row_light" + tall, 0, 0))
 		_fill_row(row, listed[index], chosen)
+		if carry.holds(String(_lifts(index).get("id", "-"))):
+			row.modulate.a = Carry.PALE
 		if chosen:
 			loop(row, "shared/row_loop" + tall, 0, 0)
 		elif index + 1 < last and index + 1 != lit:
@@ -444,11 +450,36 @@ func flutter(node: TextureRect, layer: String, seconds: float) -> void:
 		tween.tween_interval(seconds)
 
 
+## What of row `index` can be carried off the list (Carry), {} for nothing.
+func _lifts(_index: int) -> Dictionary:
+	return {}
+
+
+## Something was lifted, or is back on the page: the page's own to show.
+func _aloft() -> void:
+	pass
+
+
+## What lies on the list at `at`, to be carried off it.
+func _row_at(at: Vector2) -> Dictionary:
+	var index := first + floori((at.y - float(marks["list"]["at"][1])) / float(marks["list"]["step"]))
+	var thing := _lifts(index) if index >= 0 and index < listed.size() else {}
+	return thing if thing.is_empty() else thing.merged({"at": row_icon(index)})
+
+
+## The middle of a row's picture, on the page.
+func row_icon(index: int) -> Vector2:
+	var m: Dictionary = marks["list"]
+	return Vector2(m["at"][0] + m["icon"][0], m["at"][1] + (index - first) * m["step"] + m["icon"][1])
+
+
 ## The list under the mouse or a finger: a tap chooses, another does what E
 ## does; a drag and the wheel run it, the choice kept in sight.
 func _on_list(event: InputEvent) -> void:
 	var step := float(marks["list"]["step"]) * Book.PX
 	var click := event as InputEventMouseButton
+	if (click != null or not _rolled) and carry.took(event, (book.get_node("hand") as Control).position, _row_at):
+		return
 	if click != null:
 		if click.button_index == MOUSE_BUTTON_LEFT and click.pressed:
 			_held_at = click.position.y

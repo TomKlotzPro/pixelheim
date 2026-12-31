@@ -93,7 +93,7 @@ func test_no_words_run_into_others() -> void:
 func test_no_words_run_into_others_on_the_ledgers() -> void:
 	for language: String in ["fr", "en"]:
 		for large: bool in [false, true]:
-			for at: String in ["hall", "city", "bank", "bounty", "storage", "workbench", "trophies", "nook", "stand", "throne", "council", "options"]:
+			for at: String in ["hall", "city", "bank", "bounty", "storage", "workbench", "trophies", "nook", "throne", "council", "options"]:
 				GameState.new_game("Tester", "warrior")
 				GameState.pack.gold = 98765
 				GameState.settlement.town_tier = 4 if at == "city" else 1
@@ -130,6 +130,34 @@ func _ledger(at: String) -> GoodsPage:
 	screen = page
 	add_child(page)
 	return page
+
+
+## The same of an armour stand's, bare and dressed: on each of the things to
+## choose on either side.
+func test_no_words_run_into_others_on_an_armour_stand() -> void:
+	for language: String in ["fr", "en"]:
+		for large: bool in [false, true]:
+			for hung: Array in [[], ["warden_helm", "crownsguard_plate", "crownsguard_gauntlets", "crownsguard_boots", "steel_shield", "steel_axe"]]:
+				GameState.new_game("Tester", "warrior")
+				_sixty()
+				GameState.settlement.house = {"owned": true, "storage": {}, "stands": [{}]}
+				for id: String in hung:
+					var made := InventoryState.create_gear(id)
+					GameState.settlement.house["stands"][0][Catalog.item(id)["slot"]] = made
+				Text.apply(language)
+				GameState.settings.large_text = large
+				var page := StandScreen.new()
+				screen = page
+				add_child(page)
+				var where := "stand %s%s, %d hung" % [language, " large" if large else "", hung.size()]
+				_apart(where)
+				for spot in page._spots():
+					page._choose(spot)
+					_apart("%s, %s" % [where, spot])
+				for step in 4:
+					page._select(page.rows.size() * step / 4)
+					_apart("%s, row %d" % [where, page.selected])
+				page.free()
 
 
 ## A list longer than its page shows whole rows, the chosen one among them,
@@ -179,7 +207,7 @@ func test_every_work_is_told_whole() -> void:
 
 
 func _apart(where: String) -> void:
-	for name: String in ["tabs", "list", "card", "head", "gold", "shelves", "order", "purse", "question", "letters", "view", "board", "rows"]:
+	for name: String in ["tabs", "list", "card", "head", "scene", "whole", "gold", "shelves", "order", "purse", "question", "letters", "view", "board", "rows"]:
 		if not screen._sheets.has(name):
 			continue
 		var words: Array[Rect2] = []

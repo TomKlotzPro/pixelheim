@@ -56,10 +56,7 @@ func _open() -> void:
 	# The title over the horns' tips, not under them.
 	book.move_child(book.get_node("title"), -1)
 	sheet("purse")
-	sheet("places")
-	for slot: String in PLACES:
-		var at: Array = marks["places"][slot]
-		press(Rect2(int(at[0]) - 12, int(at[1]) - 12, 24, 24), _reach.bind(slot)).name = slot
+	_lay_places(PLACES.keys())
 	sheet("numbers")
 	_tips()
 	sheet("beam")
@@ -178,16 +175,44 @@ func _purse() -> void:
 	on.add_child(stamp("shared/purse", span(sum).x + float(mark["bag"][0]), mark["bag"][1]))
 
 
+## The places round the figure, `slots`, each to be pressed or carried from.
+func _lay_places(slots: Array) -> void:
+	sheet("places")
+	for slot: String in slots:
+		var at: Array = marks["places"][slot]
+		var place := press(Rect2(int(at[0]) - 12, int(at[1]) - 12, 24, 24), Callable())
+		place.name = slot
+		place.gui_input.connect(_on_place.bind(slot))
+
+
+func _on_place(event: InputEvent, slot: String) -> void:
+	if carry.took(event, (book.get_node(slot) as Control).position, _worn_at.bind(slot)):
+		return
+	var click := event as InputEventMouseButton
+	if click != null and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
+		_reach(slot)
+
+
+## What of the place `slot` can be carried off it (Carry), {} for nothing.
+func _worn_at(_at: Vector2, _slot: String) -> Dictionary:
+	return {}
+
+
+## What is in the place `slot`, {} for nothing.
+func _in_place(slot: String) -> Dictionary:
+	return GameState.pack.gear_by_uid(GameState.pack.equipped.get(slot, ""))
+
+
 ## The nine places: what is worn there on its stamp, its rim the piece's
 ## rarity (PIX-385), or a pencilled one of what goes there.
 func _places() -> void:
 	var on := sheet("places")
 	Layout.clear(on)
-	for slot: String in PLACES:
+	for slot: String in marks["places"]:
 		var at: Array = marks["places"][slot]
-		var worn := GameState.pack.gear_by_uid(GameState.pack.equipped.get(slot, ""))
+		var worn := _in_place(slot)
 		(book.get_node(slot) as Control).tooltip_text = Text.t(PLACES[slot]) if worn.is_empty() else InventoryState.gear_name(worn)
-		if worn.is_empty():
+		if worn.is_empty() or carry.holds(worn["uid"]):
 			on.add_child(stamp("pack/bare_" + slot.rstrip("12"), at[0], at[1]))
 			continue
 		on.add_child(stamp("pack/place_" + ("weapons" if slot == "weapon" else "apparel"), at[0], at[1]))

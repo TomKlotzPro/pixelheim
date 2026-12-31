@@ -328,43 +328,6 @@ func test_a_stand_refuses_what_it_cannot_do() -> void:
 	assert_false(state.household.take_down(0))
 
 
-## Its page: on a bare stand what one wears goes up, on a dressed one it comes
-## down, on the hero or in the pack.
-func test_the_stands_page_has_a_line_for_each_thing_it_can_do() -> void:
-	GameState.new_game("Tester", "warrior")
-	GameState.settlement.house = {"owned": true, "storage": {}}
-	for id: String in ["iron_helm", "iron_armor"]:
-		var piece := InventoryState.create_gear(id)
-		GameState.pack.gear.append(piece)
-		GameState.upkeep.equip(piece["uid"])
-	var page: HomeScreen = HomeScreen.new()
-	page.mode = "stand"
-	autofree(page)
-	add_child(page)
-	var labels := func() -> Array: return page.rows.map(func(row: Dictionary) -> String: return row["label"])
-	assert_eq(labels.call(), ["Hang mine here"])
-	page._select(0)
-	page._act()
-	assert_eq(labels.call(), ["Wear it", "Take it down"])
-	assert_string_contains(page.info.text, "Iron Helm")
-	page._select(0)
-	var says: Array = page._card(page.rows[0])["numbers"]
-	page._act()
-	assert_eq(_worn_in_game("body"), "iron_armor")
-	assert_eq(says.map(func(number: Dictionary) -> String: return number["then"]), [str(HeroRules.attack(GameState.hero, GameState.pack)), str(HeroRules.total_defense(GameState.hero, GameState.pack))], "the numbers its card foretold")
-	assert_eq(labels.call(), ["Hang mine here"], "nothing was worn, so it is bare again")
-	page._select(0)
-	page._act()
-	page._select(1)
-	page._act()
-	assert_eq(_worn_in_game("body"), "")
-	assert_true(GameState.pack.gear.any(func(piece: Dictionary) -> bool: return piece["itemId"] == "iron_armor"))
-
-
-func _worn_in_game(slot: String) -> String:
-	return String(GameState.pack.gear_by_uid(String(GameState.pack.equipped.get(slot, ""))).get("itemId", ""))
-
-
 ## Every outfit and hat the hero may wear has its drawing on the wood: a new
 ## one in hero.py wants tools/hand/stands.py run after it.
 func test_every_outfit_is_drawn_on_the_wood() -> void:
