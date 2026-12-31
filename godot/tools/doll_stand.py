@@ -235,6 +235,7 @@ LEANS = {"sword": ((88, 80), (85.4, 156), False), "dagger": ((88, 84), (86.8, 13
          "bow": ((77, 41), (74.4, 145), False), "staff": ((82, 34), (93, 157), False), "spear": ((79, 10), (93, 157), False), "scythe": ((84, 17), (94, 157), False), "wand": ((69, 56), (91.8, 105), False)}
 HOLDER = 61  # the column it stands in
 RAISED = {"dagger": 26, "wand": 20}  # short ones, held higher
+LEVEL = ("hammer", "crossbow")  # their head is drawn level whatever the haft leans, and would tip if it were turned with it
 
 
 def straight(name):
@@ -244,7 +245,11 @@ def straight(name):
 
     def at(x, y):
         dx, dy = x - cx, y - cy
-        x, y = dx * math.cos(turn) - dy * math.sin(turn), dx * math.sin(turn) + dy * math.cos(turn)
+        if name in LEVEL:
+            x = dx - dy * math.tan(turn)
+            y = dy + x * .08
+        else:
+            x, y = dx * math.cos(turn) - dy * math.sin(turn), dx * math.sin(turn) + dy * math.cos(turn)
         return cx + (-x if name == "scythe" else x), cy + (-y if over else y)
     to = lambda pts: [(*at(*q[:2]), *q[2:]) for q in pts]
 
