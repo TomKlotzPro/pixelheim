@@ -53,6 +53,9 @@ def tomettes(c, worn):
     c.shade(move(edge, 1, 1) & ~edge & (look > .7) & (look < .8), 1)
     c.fill(edge, 'slag', 2); c.fill(edge & (soft > .72), 'hide', 3)
     c.fill(edge & (noise(c.h, c.w, 9, 309) > .7), 'hide', 2)                  # a joint that has opened
+    for k, (x, y) in enumerate(((124, 103), (131, 107), (137, 105), (143, 110), (150, 109), (156, 114), (163, 113), (169, 118), (176, 118))):
+        for dx, dy in ((0, 0), (2, -1), (2, 1), (1, 0)):                      # the hen came by way of the flour
+            c.dot(x + dx, y + dy, C('ivory', 4 if k < 4 else 3))
     x0, x1, deep = 7 * 16 - 6, 13 * 16 + 5, 22                                # before the fire: brick laid on edge, where the sparks fall
     s = Cel(x1 - x0 + 1, deep)
     for x in range(0, s.w, 5):
@@ -160,6 +163,7 @@ def lamb_basket(frame):
     back = ellipse(c.h, c.w, cx, y1 - 9, 15, 4.6)
     c.fill(back, STRAW, 1); c.fill(back & ellipse(c.h, c.w, cx, y1 - 8, 13, 3.6), 'soil', 1)
     beast = farm.sheep(0, 'sleep', frame % 2)
+    beast.shade((beast.c // 8 == RAMP['plaster']) & (beast.c % 8 > 3), -1)     # she lies in the window's sun: a tone kept back for it
     c.put(beast, cx - 16, y1 - 32)
     wall = (np.abs(xx - cx) < 14.5 - np.clip(yy - y1 + 7, 0, 9) * .35) & (yy >= y1 - 6 + ((xx - cx) / 14) ** 2 * -2) & (yy <= y1)
     c.fill(grow(wall) & (yy <= y1), 'ink', 0)
@@ -167,7 +171,7 @@ def lamb_basket(frame):
     c.fill(wall, STRAW, np.where(weave, 3, 2)); c.shade(wall & (xx > cx + 8), -1); c.shade(wall & (yy == y1), -1)
     rim = wall & ~move(wall, 0, 1); c.fill(rim, STRAW, 4); c.fill(move(rim, 0, 1) & wall, STRAW, 1)
     for x, y, n in ((cx - 9, y1 - 7, 5), (cx - 2, y1 - 6, 4)):               # the wool comes over the edge wherever it can
-        c.map(x, y, ['wwwww', 'wwwwv', '.vvv.'], {'w': C('plaster', 5), 'v': C('plaster', 3)})
+        c.map(x, y, ['wwwww', 'wwwwv', '.vvv.'], {'w': C('plaster', 4), 'v': C('plaster', 2)})
     c.map(cx + 6, y1 - 9, ['bbbb', '.BB.'], {'b': C('madder', 2), 'B': C('madder', 1)})     # a ribbon, for the visitors
     lay(c, lambda n: n.map(cx + 13, y1 - 7, ['.3.', '.4.', 'iih', 'iih', 'iih', 'iih', 'iig', 'hhg'], {**K, '3': C('hide', 3), '4': C('hide', 4)}))      # and the bottle, still
     return c
@@ -222,7 +226,7 @@ def gallery():
         n = int(g.integers(4, 10))
         for i in range(n):
             c.dot(x + (i > n // 2) * (1 if x % 2 else -1), 13 + i, C(STRAW, 5 if i < 3 else 4 if i < 6 else 3))
-    return windowed(hang(c, 6), 62, 2, 22, 10, reach=112)
+    return windowed(hang(c, 6), 62, 2, 22, 10, reach=128, shafts=[66, 80])
 
 
 def ladder_hay():
@@ -296,7 +300,7 @@ def table_farm():
     lay(c, lambda n: (ball(n, 68, y0 + 6, 8.4, 5.6, 'russet', (4, 3, 3, 2), within=yy > y0 + 2), n.fill(ellipse(c.h, c.w, 68, y0 + 2.6, 8, 2.6), 'russet', 4), n.fill(ellipse(c.h, c.w, 68, y0 + 2.8, 6.8, 1.8), 'gold', 3), n.map(64, y0 + 2, ['.g...o.', '...o.g.'], {'g': C('moss', 3), 'o': C('gold', 1)}),
                       n.rect(58, y0 + 4, 59, y0 + 6, C('russet', 3)), n.rect(77, y0 + 4, 78, y0 + 6, C('russet', 1)))); c.line(74, y0 + 1, 79, y0 - 5, C(T, 4)); c.line(75, y0 + 1, 80, y0 - 5, C(T, 2))
     # bowls round it, spoons; a jug of milk; the cheese
-    for x, y in ((56, y0 + 14), (80, y0 + 14)):
+    for x, y in ((50, y0 + 15), (73, y0 + 15), (96, y0 + 15)):
         lay(c, lambda n: n.map(x, y - 2, ['.xYYYYx.', 'xYyyyyYx', 'wxxxxxxw', '.vwwwwv.', '..vvvv..'], {'Y': C('ivory', 4), 'y': C('ivory', 2), 'x': C('ivory', 3), 'w': C('woad', 3), 'v': C('woad', 2)}), line=(PALE, 1)); c.map(x + 10, y - 2, ['.4', '44', '3.', '3.', '2.'], {q: C(T, int(q)) for q in '234'})
     lay(c, lambda n: n.map(85, y0 - 2, ['.444..', '44443.', '.443.4', '44433.4', '444433.4', '4444334.', '444333.', '.3333..'], {'4': C('ivory', 4), '3': C('ivory', 2)}), line=(PALE, 1))
     c.map(86, y0 + 3, ['bbbbb'], {'b': C('woad', 2)})
@@ -379,7 +383,7 @@ def window_farm():
         c.rect(3 if side == 0 else 27, 11, 6 if side == 0 else 30, 11, C('madder', 1))
     c.rect(3, 19, 30, 21, C(T, 4)); c.rect(3, 19, 30, 19, C(T, 5)); c.rect(3, 21, 30, 21, C(T, 1)); c.rect(5, 22, 28, 22, C(T, 0))
     lay(c, lambda n: n.map(10, 13, ['....s..s.....', '...4444443...', '..44344r443..', '.4444r444433.', '4343434343432', '.iiihhhhhhgg.', '..ihhhhhhg...'], {**K, '4': C('straw', 3), '3': C('straw', 2), '2': C('umber', 2), 'r': C('wine', 2), 's': C('ivory', 4)}), line=(OAK, 0))
-    return windowed(hang(c, 2), 6, 6, 22, 12, reach=88)
+    return windowed(hang(c, 2), 6, 6, 22, 12, reach=104)
 
 
 def rug_rag():
@@ -433,8 +437,8 @@ def settle_farm():
         c.rect(x, 5, x + 1, 22, C(T, 3)); c.rect(x + 1, 5, x + 1, 22, C(T, 1))
     fleece = (xx >= 5) & (xx <= 13) & (yy >= 3) & (yy <= 21 - (np.abs(xx - 9) > 3))
     puff = noise(c.h, c.w, 3, 7)
-    c.fill(fleece, 'ivory', np.where(puff > .5, 4, 3)); c.fill(fleece & (xx > 11), 'ivory', 2); c.fill(fleece & (yy > 19), 'ivory', 2)
-    c.rect(2, 2, 16, 4, C(T, 3)); c.rect(2, 2, 16, 2, C(T, 5)); c.rect(2, 4, 16, 4, C(T, 1)); c.fill((xx >= 6) & (xx <= 12) & (yy >= 1) & (yy <= 4), 'ivory', np.where(yy < 3, 4, 3))
+    c.fill(fleece, 'ivory', np.where(puff > .42, 3, 2)); c.fill(fleece & (xx > 11), 'ivory', 1); c.fill(fleece & (yy > 19), 'ivory', 1); c.fill(fleece & (xx < 8) & (yy < 9), 'ivory', 4)
+    c.rect(2, 2, 16, 4, C(T, 3)); c.rect(2, 2, 16, 2, C(T, 5)); c.rect(2, 4, 16, 4, C(T, 1)); c.fill((xx >= 6) & (xx <= 12) & (yy >= 1) & (yy <= 4), 'ivory', np.where(yy < 3, 4, np.where(xx < 11, 3, 2)))
     rush(c, 4, 22, 14, 25)
     for x in (2, 15):                                                         # its arms
         c.rect(x, 3, x + 1, y1, C(T, 3)); c.rect(x + 1, 4, x + 1, y1, C(T, 1)); c.rect(x - 1, 16, x + 2, 17, C(T, 4)); c.rect(x - 1, 18, x + 2, 18, C(T, 1))
@@ -461,11 +465,11 @@ def spinning_wheel():
 
 
 def dairy():
-    """The churn, the pails scalded and turned over, a pan set for the cream; and a saucer put down where somebody can find it."""
+    """The churn, a pan set for the cream, a cheese somebody has begun: the cool end of the kitchen, and nobody may sit there."""
     c, yy, xx, cx, y1 = piece(1, 2, 8, 0)
     c.rect(2, 13, 15, 29, C(S, 3)); c.rect(2, 13, 15, 13, C(S, 4)); c.rect(2, 13, 2, 29, C(S, 4)); c.rect(2, 29, 15, 30, C(S, 4)); c.rect(2, 31, 15, y1, C(S, 2)); c.rect(9, 31, 9, y1, C(S, 1)); c.rect(2, 36, 15, 36, C(S, 1)); c.rect(2, y1, 15, y1, C(S, 0))
     lay(c, lambda n: (n.fill(ellipse(n.h, n.w, 8.5, 19, 5.8, 3.2), 'russet', 3), n.fill(ellipse(n.h, n.w, 8.5, 18.4, 4.8, 2.3), 'ivory', 4), n.rect(5, 18, 9, 18, C('ivory', 3))), line=(S, 1))
-    lay(c, lambda n: drum(n, 8.5, 21, 29, 3.6, .3, hoops=(22, 27), ramp='oak', lift=1), line=(S, 0))
+    lay(c, lambda n: n.map(4, 24, ['..33333..', '.3444443.', '344444552', '344455552', '233355522', '122255221', '.1111111.'], {'1': C('straw', 1), '2': C('straw', 2), '3': C('straw', 2), '4': C('straw', 3), '5': C('ivory', 4)}), line=(S, 0))      # a cheese, begun
     lay(c, lambda n: (drum(n, 8.5, 5, 14, 3.4, .2, hoops=(7, 12), ramp='oak'), n.rect(8, 1, 8, 5, C(T, 4)), n.rect(5, 4, 12, 5, C('oak', 4))), line=(OAK, 0))
     return stand(c, 1, 2)
 
@@ -494,9 +498,9 @@ def sheaves():
 
 
 def hen_visit(frame):
-    """Not allowed in. Eleven years old, and on her fourth broom."""
+    """Not allowed in, and settled. The broom has been tried."""
     c, yy, xx, cx, y1 = piece(1, 1, 4)
-    c.put(farm.hen('hen_white')(0, 'idle', frame % 2), cx - 16, y1 - 28)
+    c.put(farm.hen('hen_white')(0, 'sleep', frame % 2), cx - 16, y1 - 28)
     return c
 
 
@@ -667,7 +671,7 @@ def bay_loft(frame):
     cloud = door & (np.hypot((xx - 66) / 7, (yy - 15) / 2.2) < 1) | door & (np.hypot((xx - 63) / 3.4, (yy - 13.4) / 2.4) < 1); c.fill(cloud, 'mist', 5)
     hill = door & (yy > 25 - 4 * np.exp(-((xx - 48) / 9.) ** 2) - 2 * np.sin(xx / 7.))
     c.fill(hill, 'moss', 4); c.fill(hill & (yy > 25.5 - 1.6 * np.sin(xx / 6.)), 'straw', 3)      # the fields, and further off the wood
-    c.glow = np.where(door, np.where(yy < 20, C('blue', 1), C('blue', 0)), c.glow)
+    c.glow = np.where(door, np.where(yy < 19 + 3 * np.sin((xx - 40) / 11.), C('blue', 1), C('blue', 0)), c.glow)
     c.glow = np.where(hill, C('ink', 2), c.glow)
     for x, y in ((46, 13), (53, 17), (68, 10), (71, 19), (42, 20)):
         c.glow[y, x] = C('blue', 4)
@@ -837,9 +841,9 @@ def plough_names():
     for x, y in ((2, 4), (12, 1)):
         c.rect(x + 1, y, x + 3, y + 1, C('hide', 4))
     def wheel(n):
-        r = np.hypot(xx - 41.5, yy - y1 + 4.5)
-        n.fill(r < 5.2, T, 3); n.fill((r < 5.2) & (xx + yy < 41.5 + y1 - 7), T, 5); n.fill((r < 5.2) & (xx + yy > 41.5 + y1 - 1), T, 1); n.fill(r < 3.2, OAK, 0)
-        n.rect(41, y1 - 7, 42, y1 - 2, C(T, 3)); n.rect(39, y1 - 5, 44, y1 - 4, C(T, 3)); n.rect(40, y1 - 6, 43, y1 - 3, C(IRON, 3)); n.rect(40, y1 - 6, 41, y1 - 6, C(IRON, 5))
+        r, low = np.hypot(xx - 40.5, yy - y1 + 6), xx - 40.5 + yy - y1 + 6
+        n.fill(r < 6.9, T, 3); n.fill((r < 6.9) & (low < -4), T, 5); n.fill((r < 6.9) & (low > 4), T, 1); n.fill(r < 4.9, OAK, 0)
+        n.line(37, y1 - 9, 44, y1 - 2, C(T, 3)); n.line(37, y1 - 3, 44, y1 - 10, C(T, 4)); n.rect(39, y1 - 8, 42, y1 - 5, C(IRON, 3)); n.rect(39, y1 - 8, 40, y1 - 7, C(IRON, 5))
     lay(c, wheel)
     return stand(c, 3, 1)
 
@@ -911,7 +915,7 @@ def everything():
     out = {name: rooms.shell(name) for name in SHELLS}
     burning = [range_farm(i) for i in range(6)]
     out['range_farm'] = stand([c for c, _ in burning], 6, 1, burns='hearth', flame=[43, 60], candles=[burning[0][1]], smoke=[51, 4], steam=[28, 44])
-    out['hen_visit'] = stand([hen_visit(i) for i in (0, 0, 0, 1, 0, 1, 1, 0)], 1, 1, fps=2)
+    out['hen_visit'] = stand([hen_visit(i) for i in range(2)], 1, 1, fps=1.2)
     out['lamb_basket'] = stand([lamb_basket(i) for i in range(2)], 2, 1, fps=1.5)
     out.update({f.__name__: f() for f in (bed_quilt, gallery, ladder_hay, desk_serra, trunk_letters, table_farm, beam_farm, dresser_farm, window_farm, rug_rag, boots_row, harvest, settle_farm, spinning_wheel, dairy, sheaves)})
     out['stall_horse'] = windowed(stand([stall_horse(i) for i in (0, 0, 0, 1)], 5, 2, fps=1.5), 24, 8, 35, 25, reach=112, shafts=[26, 43, 60])

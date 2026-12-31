@@ -97,7 +97,7 @@
           "x": 11,
           "y": 4,
           "face": "down",
-          "line": "The cat has the warm stone, the lamb has the basket. It was settled long ago, and loudly."
+          "line": "The cat has the rug, the lamb has the basket. It was settled long ago, and loudly."
         }
       ],
       "size": [24, 13],
@@ -179,7 +179,7 @@
         "bay_loft": "The swing is nobody's. Everyone on the farm has said so, one at a time, without being asked.",
         "cart_hens": "The cart hasn't moved since the hens moved in. The farmer walks to market now, and calls it exercise.",
         "plough_names": "Three names are cut in the plough's handle, one under the other. There's room left for a fourth.",
-        "stall_sow": "The third box from the left was let to a cat. She lays nothing, but she keeps the others warm."
+        "stall_horse": "He pulled the cart until the hens had it. He is said to have taken the news very well."
       }
     }
   ]
