@@ -679,6 +679,7 @@ func _place(step: Dictionary) -> void:
 			"zoom": camera.zoom, "modes": {}, "limits": [camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom],
 			"hidden": [],
 		}
+		Seasons.scene_steps = GameState.world.steps
 		world.camera_rig.follows = false
 		camera.limit_left = -10000000
 		camera.limit_top = -10000000
@@ -753,6 +754,7 @@ func _alive() -> void:
 ## again as the scene drew its places; a hero's come to as a story's place
 ## is), its hour, its light, its camera and its hero.
 func _give_back() -> void:
+	Seasons.scene_steps = -1.0
 	if _took.is_empty() or world == null or not is_instance_valid(world):
 		return
 	for node: Node in get_tree().get_nodes_in_group(STAGED):

@@ -26,6 +26,9 @@ const WAKES := 0.12
 ## plain look unless it asks (`--season`, `--calendar`).
 static var held := PLAIN
 static var held_share := 1.0
+## The steps the season is told by while a scene has an hour of its own
+## (Cutscene plays them all on one dry day of spring); under 0, the world's.
+static var scene_steps := -1.0
 
 
 ## The season `day` falls in.
@@ -84,4 +87,4 @@ static func at(cell: Vector2i, looks: Vector4) -> String:
 static func now(state: GameStateScript) -> Vector4:
 	if state.staged() or state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return Vector4(0.0, 1.0, 0.0, 0.0)
-	return look(state.world.steps)
+	return look(scene_steps if scene_steps >= 0.0 else state.world.steps)

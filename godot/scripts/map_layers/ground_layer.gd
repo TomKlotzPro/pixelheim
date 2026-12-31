@@ -237,6 +237,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# The river Shade drew between a bridge's planks takes the water's own
 	# look (PIX-306): the mire's murk under its bridges, not his cyan.
 	var planks := _toning(view, preload("res://shaders/planks.gdshader"))
+	planks.set_shader_parameter("year_life", false)
 	planks.set_shader_parameter("strength", 0.0)
 	view.objects_layer.material = planks
 	root.add_child(view.objects_layer)
