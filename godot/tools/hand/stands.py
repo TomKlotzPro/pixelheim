@@ -2,9 +2,10 @@
 one, with nobody in it: every outfit, hat and helm of the courier's (hero.py), their gloves over the belt, their boots on the foot,
 their shield leant on it and their weapon upright beside it, in an iron holder.
 
-python -B stands.py, once hero.py or arms.py has something new: assets/world/hero/stands.png, stands_arms.png and stands.json."""
+python -B stands.py, once hero.py or arms.py has something new: assets/world/hero/stands.png, stands_gear.png and stands.json."""
 import json
 import os
+from unittest import mock
 import arms
 import hero
 import rig
@@ -19,6 +20,7 @@ LOW, POST = 32, ['3321', '.32.', '3321', '.32.', '.32.']  # of the post, under t
 # what one looks into: the matter of its inside, and whether the post is seen there, where it is open below too
 HOLLOW = {'iron_helm': ('iron', True), 'crownsguard_helm': ('iron', True), 'dragonscale_helm': ('pine', True), 'greymaw_hood': ('stone', True), 'warden_helm': ('slate', True),
           'oilskin_hood': ('woad', False), 'frost_hood': ('blue', False), 'nightjar_hood': ('slate', False), 'greenwood_hood': ('underwood', False)}
+HOOPS = ('village_crown', 'dawnwatch_circlet')  # a cushion under them
 PLATED = ('iron_armor', 'crownsguard_plate', 'dawnwatch_mail', 'emberforged_plate')  # mail falls under the plates, down to the foot of the stand
 
 
@@ -55,28 +57,20 @@ def sleeve(c, p, which, clothes, _):
     c.rect(x + (which == 'o'), end, x + (which == 'o'), end, DARK)
 
 
-class Unworn:
+pose, paint, nothing = rig.pose, rig.paint, lambda *_: None
+
+
+def longer(*which):
+    """A sleeve ends where a hand would."""
+    p = pose(*which)
+    return dict(p, **{n: [p[n][0], p[n][1] + 2] for n in ('hand', 'off_hand')})
+
+
+def unworn():
     """hero.py's own drawing with the courier taken out of it: no legs, no hands, no bag, no scarf."""
-
-    def __enter__(self):
-        self.was = rig.leg, rig.arm, rig.paint, rig.pose
-        self.own = {n: getattr(hero, n) for n in ('satchel', 'scarf', 'collar', 'in_hand')}
-        paint, pose = rig.paint, rig.pose
-
-        def longer(*which):
-            p = pose(*which)
-            for n in ('hand', 'off_hand'):  # a sleeve ends where a hand would
-                p[n] = [p[n][0], p[n][1] + 2]
-            return p
-        rig.leg, rig.arm, rig.pose = lambda *_: None, sleeve, longer
-        rig.paint = lambda c, m, stuff, edge=True: None if stuff[0] == 'skin' else paint(c, m, stuff, edge)
-        for n in self.own:
-            setattr(hero, n, lambda *_: None)
-
-    def __exit__(self, *_):
-        rig.leg, rig.arm, rig.paint, rig.pose = self.was
-        for n, was in self.own.items():
-            setattr(hero, n, was)
+    with mock.patch.multiple(rig, leg=nothing, arm=sleeve, pose=longer, paint=lambda c, m, stuff, edge=True: None if stuff[0] == 'skin' else paint(c, m, stuff, edge)), \
+            mock.patch.multiple(hero, satchel=nothing, scarf=nothing, collar=nothing, in_hand=nothing):
+        return {n: hung(n, *worn) for n, worn in hero.wardrobe().items() if n != 'night' and not n.startswith('plain')}
 
 
 def hung(name, clothes, extra):
@@ -103,7 +97,11 @@ def hung(name, clothes, extra):
 
 def hat(name):
     """A hat on the knob; a helm or a hood is empty, and one sees the far side of it."""
-    c = rig.seat(EMPTY, ['.'], {}, (0, 0), over=hero.helm(name)(EMPTY))
+    c = Cel(rig.CELL, rig.CELL)
+    if name in HOOPS:
+        c.map(19, 13 if name == 'village_crown' else 14, ['..3332..', '.333322.', '33332222', '.222211.'], {str(t): C('wine', t - 1) for t in range(1, 5)})
+        c.outline()
+    c.put(rig.seat(EMPTY, ['.'], {}, (0, 0), over=hero.helm(name)(EMPTY)), 0, 0)
     if name in HOLLOW:
         ramp, post = HOLLOW[name]
         body, inside = c.a & (c.c != INK), np.zeros_like(c.a)
@@ -183,9 +181,7 @@ def leant(shape):
 
 
 if __name__ == '__main__':
-    with Unworn():
-        bodies = {n: hung(n, *worn) for n, worn in hero.wardrobe().items() if n != 'night' and not n.startswith('plain')}
-    sheets = {'stands': ({'body': bodies, 'head': {n: hat(n) for n in hero.HELMS}}, hero.WORN),
+    sheets = {'stands': ({'body': unworn(), 'head': {n: hat(n) for n in hero.HELMS}}, hero.WORN),
               # as arms.py has them, tone for tone: the game dyes them
               'stands_gear': ({'weapon': {n: upright(n) for n in arms.BLOWS}, 'shield': {n: leant(n) for n in arms.SHIELDS}, 'pair': {n: pair(n) for n in ('hands', 'feet')}}, None)}
     told = {'at': {}}  # the sheet and the row of each, then what is in it, column by column

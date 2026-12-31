@@ -24,8 +24,11 @@ def dense(pts):
     return out
 
 
+folds_ = d.folds
+
+
 def folds(p, m, tones, *lines):
-    d.folds(p, m, tones, *((tone, w, *dense(pts)) for tone, w, *pts in lines))
+    folds_(p, m, tones, *((tone, w, *dense(pts)) for tone, w, *pts in lines))
 
 
 def ring(p, y, rx, ry, h, tones=OAK, x=X):
@@ -201,7 +204,7 @@ def hung(back, body, arm, wind=None):
 
 
 nothing = lambda *_, **__: set()
-NOBODY = dict(legs=nothing, greaves=skirt, scarf=nothing, tail=nothing, train=nothing, face=nothing, eyes=nothing, shaded=nothing, nape=nothing, ear=nothing, locks=nothing, head_bare=pad,
+NOBODY = dict(folds=folds, legs=nothing, greaves=skirt, scarf=nothing, tail=nothing, train=nothing, face=nothing, eyes=nothing, shaded=nothing, nape=nothing, ear=nothing, locks=nothing, head_bare=pad,
               far_arm=far_arm, near_arm=near_arm, bracer=bracer, far_sleeve=far_sleeve, sleeve_end=sleeve_end, cloak=cloak, four=hung,
               MANTLE=[(103, 50), (93, 58), (86, 78), (80, 104), (74, 130), (70, 146, 1), (84, 150), (100, 152), (114, 151), (128, 152), (144, 150), (158, 146, 1), (154, 130), (148, 104), (142, 78), (135, 58), (125, 50)],
               OVER_ARM=[(107, 52), (98, 51), (90, 57), (84, 73), (80, 94), (76, 120), (72, 144, 1), (82, 148), (92, 149, 1), (94, 122), (96, 98), (99, 80), (105, 66)])
@@ -230,7 +233,7 @@ def gloves(p):
 LEANS = {"sword": ((88, 80), (85.4, 156), False), "dagger": ((88, 84), (86.8, 131), False), "rapier": ((88.4, 80), (82, 157), False), "greatsword": ((59.6, 3), (94.4, 115), True),
          "axe": ((88.8, 80), (83, 154), True), "hammer": ((88.8, 80), (83, 150), True), "mace": ((88.8, 80), (84.4, 154), True), "crossbow": ((89.6, 78), (84.2, 148), True),
          "bow": ((77, 41), (74.4, 145), False), "staff": ((82, 34), (93, 157), False), "spear": ((79, 10), (93, 157), False), "scythe": ((84, 17), (94, 157), False), "wand": ((69, 56), (91.8, 105), False)}
-HOLDER = 57  # the column it stands in
+HOLDER = 61  # the column it stands in
 RAISED = {"dagger": 26, "wand": 20}  # short ones, held higher
 
 
