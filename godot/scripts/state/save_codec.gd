@@ -63,7 +63,7 @@ const SHAPE := {
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": PIECES,
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "gear": PIECES, "stands": [{"*": PIECES[0]}], "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
-	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER}}, "with": TYPE_STRING}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
+	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER}}, "with": TYPE_STRING}, "banquet": {"menu": TYPE_STRING, "day": NUMBER, "held": NUMBER, "last": {"+menu": TYPE_STRING, "+day": NUMBER, "plate": TYPE_BOOL}}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER}, "cairns": NUMBER,
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "felled": COUNTS, "worldSteps": NUMBER,
@@ -166,6 +166,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(town, "wishes", state.get("wishes"))
 	_put(town, "realm", state.get("realm"))
 	_put(town, "pets", state.get("pets"))
+	_put(town, "banquet", state.get("banquet"))
 	var invested: Variant = state.get("investments")
 	if invested is Dictionary:
 		var rest: Dictionary = invested.duplicate()
@@ -302,6 +303,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	_put(state, "wishes", town.get("wishes"))
 	_put(state, "realm", town.get("realm"))
 	_put(state, "pets", town.get("pets"))
+	_put(state, "banquet", town.get("banquet"))
 	if town.has("invested") or INVESTED.values().any(func(key: String) -> bool: return town.has(key)):
 		var held: Variant = town.get("invested", {})
 		# A hand-edited file's other type is well_typed's to call damaged, not a crash here.

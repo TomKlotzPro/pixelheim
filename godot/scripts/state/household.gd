@@ -383,7 +383,7 @@ func home_buff(kind: String) -> float:
 	var total := 0.0
 	for id: String in improvements():
 		total += float(Town.improvement_step(id, improved(id)).get("buff", {}).get(kind, 0.0))
-	return total
+	return total + Banquet.buff(kind, owner)
 
 
 ## The weapons the hero owns, best first by damage, each kind once (the
