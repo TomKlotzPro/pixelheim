@@ -5,7 +5,7 @@ warden-wakes | --map shafts_blackseam --at 27,15 --level 9 --wait 3 | warden=[tp
 # Every blow rings on it and none counts; at the third, what Pell said.
 warden-rings | --map shafts_blackseam --at 24,11 --level 9 --warden ring --wait 0.3 --lang en | warden=[tprsb]\w+ walls 0 runs \d rang 3 caught \d 0 hp 2223 plate=It can't turn\. It can't stop\. | dungeon combat
 # One who stands there is run over once a run: a third of their health.
-warden-catches | --map shafts_blackseam --at 28,14 --level 9 --warden stand | warden=back walls 0 runs 1 rang 0 caught 1 0 hp 2223 | dungeon combat
+warden-catches | --map shafts_blackseam --at 28,14 --level 9 --warden stand | warden=back walls [01] runs 1 rang 0 caught 1 0 hp 2223 | dungeon combat
 # Led onto its cracks it goes through them: the rest room, the crystals and the diggers behind it, out.
 warden-rest | --map shafts_blackseam --at 28,14 --level 9 --warden 1 --wait 1 | warden=stunned walls 1 runs 1 .* bossbar=props 2 | dungeon combat
 warden-gallery | --map shafts_blackseam --at 28,14 --level 9 --warden 2 --wait 1 | warden=stunned walls 2 runs 2 .* bossbar=props 1 | dungeon combat

@@ -14,6 +14,9 @@ class_name WardenRun
 const STEP := 4.0
 const SHORT := 10.0
 const MOST := 60.0 * MapView.TILE
+## How far beside its cracks a wall still gives, in cells: aimed by dodging, a
+## run at one who stood right before it met whole rock three times in five.
+const NEAR := 1
 ## What lies on a hall's floor and doesn't stop it.
 const LOOSE: Array[String] = ["rock", "barrel", "crate"]
 
@@ -71,10 +74,11 @@ static func shut(map: MapData) -> void:
 		WardenOutside.lead(map)
 
 
-## The standing wall whose cracks take in `cell`, {} for whole rock.
+## The standing wall whose cracks take in `cell`, or nearly (NEAR), {} for
+## whole rock.
 static func cracked(map_id: String, cell: Vector2i) -> Dictionary:
 	for wall: Dictionary in standing(map_id):
-		if rect_of(wall["crack"]).has_point(cell):
+		if rect_of(wall["crack"]).grow(NEAR).has_point(cell):
 			return wall
 	return {}
 
