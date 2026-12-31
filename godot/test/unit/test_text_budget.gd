@@ -94,6 +94,7 @@ func test_a_word_stays_under_the_plates_over_it() -> void:
 	var bar := Rect2(0, 0, 100, 20)
 	assert_eq(TextBudget.room_under([bar] as Array[Rect2], Rect2(10, 30, 20, 8), 1.0), 9.0, "up until its top is a pixel under the bar")
 	assert_eq(TextBudget.room_under([bar] as Array[Rect2], Rect2(10, 15, 20, 8), 1.0), -6.0, "in it: down under it")
+	assert_eq(TextBudget.room_under([bar] as Array[Rect2], Rect2(10, 8, 20, 8), 1.0, true), -13.0, "all behind it: down under it too")
 	assert_eq(TextBudget.room_under([bar] as Array[Rect2], Rect2(200, 30, 20, 8), 1.0), INF, "beside it: nothing over it")
 	var card := Rect2(0, 100, 100, 40)
 	assert_eq(TextBudget.room_under([card] as Array[Rect2], Rect2(10, 30, 20, 8), 1.0), INF, "a plate under it isn't over it")
