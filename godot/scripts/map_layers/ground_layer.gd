@@ -13,6 +13,10 @@ extends MapLayer
 const TONE := 0.85
 ## The small things looked at a call while a season comes (turn_year).
 const TURNS := 60
+## The trees that shed their leaves (Woods), and how far round one they lie, in
+## the land's plan's texels.
+const SHEDS := ["oak", "birch", "apple", "orchard", "autumn", "mire"]
+const SHED_ROUND := 7
 
 
 ## The open air's ground in the ground's slot: neither a dungeon's nor a
@@ -287,6 +291,24 @@ static func _small(view: MapView, cell: Vector2i, tile: Vector2i) -> void:
 	GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else (view.growing_layer if GroundDetail.grows(tile) else view.detail_layer), cell, tile)
 
 
+## Autumn's leaves under the broad trees that stand by themselves
+## (WoodsLayer.add_wood says where), on the land's plan: the woods' and the
+## walls' are there already (Meadow.PUSH).
+static func _shed(view: MapView) -> void:
+	var plan := view.kept.meadow_image.duplicate() as Image
+	var origin: Vector2 = (view.ground_layer.material as ShaderMaterial).get_shader_parameter("meadow_origin")
+	for foot in view.sheds:
+		var at := Vector2i((foot - origin) / TILE * Meadow.FINE)
+		var under := Rect2i(at, Vector2i.ONE).grow(SHED_ROUND).intersection(Rect2i(Vector2i.ZERO, plan.get_size()))
+		for y in range(under.position.y, under.end.y):
+			for x in range(under.position.x, under.end.x):
+				var was := plan.get_pixel(x, y)
+				plan.set_pixel(x, y, Color(was.r, was.g, maxf(was.b, 1.2 - Vector2(x - at.x, y - at.y).length() / SHED_ROUND)))
+	view.sheds.clear()
+	view.ground_plans["meadow"] = plan
+	_lay_plans(view)
+
+
 ## Has the small things follow the season as it comes, a cell at its own moment
 ## (Seasons.at): TURNS of them looked at a call, once a second or so
 ## (MapView.set_night), so that no frame of a turn does more than a few.
@@ -294,6 +316,8 @@ static func turn_year(view: MapView) -> void:
 	if view.small_things.is_empty() or view.growing_layer == null:
 		return
 	var looks := Seasons.now(GameState)
+	if looks.z > 0.0 and not view.sheds.is_empty():
+		_shed(view)
 	if looks != view.turned_to:
 		view.turned_to = looks
 		view.turning = view.small_things.keys()
@@ -339,6 +363,12 @@ static func _plan_streets(view: MapView) -> void:
 	if view.burnt_lawns != null:
 		ground.set_shader_parameter("burnt_life", true)
 		view.ground_plans["burnt"] = view.burnt_lawns
+	_lay_plans(view)
+
+
+## The land's plans, as the ground and the waters over it read them.
+static func _lay_plans(view: MapView) -> void:
+	var ground := view.ground_layer.material as ShaderMaterial
 	GroundPlans.lay(ground, view.ground_plans)
 	for plan: String in ["plans", "rock_plan", "bed_plan"]:
 		(view.water_layer.material as ShaderMaterial).set_shader_parameter(plan, ground.get_shader_parameter(plan))
