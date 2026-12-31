@@ -21,7 +21,7 @@ var frames: Array[String] = []
 var words := ""
 var field: LineEdit
 var status: Label
-## The file it was last handed over as.
+## The file it was handed over as, "" until then and once it is changed.
 var sent := ""
 var map_id := ""
 var day := 0
@@ -88,6 +88,8 @@ func _open() -> void:
 
 
 func _redraw() -> void:
+	sent = ""
+	status.text = ""
 	card.restyle()
 	_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 
@@ -231,10 +233,14 @@ func _whole() -> Image:
 	return whole
 
 
-## E: a picture in the player's hands, and kept on the board.
+## E: a picture in the player's hands, and kept on the board; pressed again on the same card, nothing more.
 func send() -> void:
+	if sent != "":
+		return
+	var file := "pixelheim-the-post.png" if thanks else Postcards.file_name(map_id, day)
+	sent = file
 	var whole := await _whole()
-	sent = Postcards.send(whole, "pixelheim-the-post.png" if thanks else Postcards.file_name(map_id, day))
+	sent = Postcards.send(whole, file)
 	if sent == "":
 		status.text = Text.t("It couldn't be saved here.")
 	elif OS.has_feature("web"):

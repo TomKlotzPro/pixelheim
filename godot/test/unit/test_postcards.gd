@@ -63,6 +63,24 @@ func test_nothing_is_written_over() -> void:
 	assert_eq(Postcards.send(card, "pixelheim-town-3.png"), "", "a run with no folder writes nothing")
 
 
+func test_the_same_card_is_saved_once() -> void:
+	var frame: String = GameState.settings.postcard_frame
+	var saved := func() -> int: return DirAccess.get_files_at(ALBUM.path_join("sent")).size()
+	var table := PostcardScreen.new()
+	table.picture = Image.create_empty(280, 172, false, Image.FORMAT_RGB8)
+	add_child(table)
+	await wait_process_frames(2)
+	await table.send()
+	await table.send()
+	assert_eq([saved.call(), Postcards.kept().size()], [1, 1])
+	table.turn(1)
+	await table.send()
+	assert_eq([saved.call(), Postcards.kept().size()], [2, 2], "in another frame it is another card")
+	table.close()
+	await wait_process_frames(1)
+	GameState.settings.postcard_frame = frame
+
+
 func test_the_last_twelve_are_kept() -> void:
 	var card := Image.create_empty(Postcards.SIZE.x, Postcards.SIZE.y, false, Image.FORMAT_RGB8)
 	for i in Postcards.KEPT + 3:
