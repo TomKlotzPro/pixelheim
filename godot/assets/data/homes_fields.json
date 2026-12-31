@@ -106,38 +106,84 @@
     },
     {
       "id": "town_pairs",
-      "bare": true,
       "mapId": "town",
       "door": [57, 25],
       "name": "Fenn's house",
-      "shell": "alchemist",
+      "says": "Fenn's house. Everything in it is for sale, or half of it.",
+      "size": [23, 12],
+      "way": 11,
+      "floor": "wood",
+      "sheet": "indoors_fields",
+      "shell": "pairs",
       "yard": {
         "land": "grass",
-        "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "door": 11,
+        "paving": {"2": "flags"},
+        "things": [
+          ["planter_2", 9.5, 12.9],
+          ["planter_2", 13.5, 12.9],
+          ["bush_2", -1.0, 5.0],
+          ["bush_2", 24.0, 5.0],
+          ["flowerbed_yellow", 4.6, 12.9],
+          ["flowerbed_yellow", 18.4, 12.9],
+          ["bush_1", -1.0, 10.2],
+          ["bush_1", 24.0, 10.2]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_pairs", 4, 0],
+        ["window_pairs_new", 16, 0],
+        ["rug_pairs", 7, 4],
+        ["bed_pairs", 2, 2],
+        ["bed_new", 20, 2],
+        ["console", 7, 2, 4],
+        ["hearth_pairs", 10, 2],
+        ["console_new", 14, 2, -4],
+        ["torchere", 6, 4],
+        ["torchere_new", 16, 4],
+        ["armchair_pairs", 8, 5],
+        ["table_chess", 11, 5],
+        ["armchair_pairs_new", 14, 5],
+        ["desk_pairs", 2, 6],
+        ["desk_new", 19, 6],
+        ["box_tree", 8, 9],
+        ["box_tree_new", 14, 9]
       ],
-      "folk": [{"who": "settler_fenn", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "settler_fenn",
+          "hours": [19, 22.5],
+          "x": 9,
+          "y": 6,
+          "face": "down",
+          "lines": ["Do sit down, friend. Not there, that one's for sale. Not there either. That one's mine."]
+        },
+        {"who": "settler_fenn", "hours": [22.5, 6], "bed": [2, 2], "line": "Fenn is asleep, on the left. The pillow on the right has a price on it."},
+        {
+          "id": "home_pairs_maid",
+          "sprite": "crowd_draper",
+          "hours": [6, 19],
+          "x": 15,
+          "y": 3,
+          "face": "left",
+          "line": "I dust them both the same, the left and the right. He can always tell."
+        },
+        {
+          "id": "home_pairs_watch",
+          "sprite": "crowd_elder",
+          "hours": [19, 6],
+          "x": 5,
+          "y": 8,
+          "face": "right",
+          "line": "I watch the left half. My brother has the right half. He's late. He's been late since June."
+        }
+      ],
+      "reads": {
+        "armchair_pairs": "Two armchairs, the same to a thread. One has taken his shape. The other's waiting to see whose it'll be.",
+        "desk_pairs": "\"Dear Clara, the house is finished. There are two of everything.\" He has written it out twice.",
+        "table_chess": "A game for two. White moved in the spring. It's still the other side's turn.",
+        "hearth_pairs": "A child's clay bird, in the very middle, chipped. No twin and no ticket. \"Not that,\" says a small card."
+      }
     },
     {
       "id": "town_crimson",
