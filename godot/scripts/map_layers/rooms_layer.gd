@@ -58,7 +58,7 @@ static func _plan_room(view: MapView) -> void:
 	var steps: Dictionary = GameState.household.improvements() if RoomArt.at_home(view.data.id) else {}
 	if RoomArt.at_home(view.data.id):
 		RoomArt.unbuilt(view.data.grid, steps)
-	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps.merged(FourGifts.laid(view.data.id, GameState)), Letters.shut_on(view.data.id, GameState.progression))
+	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps.merged(FourGifts.laid(view.data.id, GameState)).merged(BanquetHall.laid(view.data.id, GameState)), Letters.shut_on(view.data.id, GameState.progression))
 	LetterFrames.fill(view.room["pieces"], GameState.progression)
 	for cell: Vector2i in view.room["blocked"]:
 		view.data.grid[cell] = "wall"
@@ -228,6 +228,10 @@ static func _furnish(view: MapView, piece: Dictionary) -> void:
 		if String(piece["name"]).begins_with("bed_"):
 			root.position.y -= TILE
 			still.position.y += TILE
+		# A long table and its benches by their far end: everybody at them is before them.
+		elif WorldArt.about(piece["family"], piece["name"]).has("far"):
+			root.position.y -= float(WorldArt.about(piece["family"], piece["name"])["far"])
+			still.position.y += float(WorldArt.about(piece["family"], piece["name"])["far"])
 		elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
 			still.material = see_through_material()
 		_hang(root, piece)

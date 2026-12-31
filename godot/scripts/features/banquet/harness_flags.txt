@@ -1,0 +1,3 @@
+# The evening of a banquet (features/banquet): `flag | takes | does`, as the
+# core's (scripts/harness_flags.txt).
+--feast | free|late|<scene>[+<scene>] | with --banquet <menu>:on, everybody at table (free) or three minutes to eleven (late); with --banquet <menu>:due, which of banquet_evening.json's small scenes are played, by id, instead of any three

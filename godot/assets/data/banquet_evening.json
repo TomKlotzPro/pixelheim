@@ -1,0 +1,217 @@
+{
+  "about": "The evening of a banquet in the castle's hall (BanquetHall, BanquetScene): what is said of its doors (`doors`, `late` an hour on, `over` at eleven), the three `answers` to the mayor's toast (what the hero `says`, what the hall `does` and who has a word back), the small `scenes` at table, a few each time (`who` must be there, `needs` a dish of the menu's; a beat is who, what they do, what they say: *near are the three nearest, *all everybody, the dog and the hero's own animal come in by themselves), what each dish tastes of (`tastes`), what everybody has to say of the meal (`guests`), and what else each season's kitchen sends out (`extras`).",
+  "doors": "The great hall's doors are open. They're only waiting for you.",
+  "late": "Sela, from the kitchen door: it's keeping warm, but it isn't keeping for ever.",
+  "over": "Eleven o'clock. They go home, some of them straighter than others.",
+  "answers": [
+    {
+      "id": "kind",
+      "says": "Thank you for keeping me a chair.",
+      "does": "clap",
+      "back": [["guard_nan", "Somebody's cutting onions."], ["innkeeper", "It's your chair."]]
+    },
+    {"id": "funny", "says": "I only came for the pie.", "does": "laugh", "back": [["villager_bram", "So did we!"], ["kid_pip", "Me too!"]]},
+    {"id": "solemn", "says": "To those who should be sitting here.", "does": "toast", "back": [["elder", "To them."]]}
+  ],
+  "scenes": [
+    {
+      "id": "twins",
+      "who": ["guard_odd", "guard_even"],
+      "beats": [
+        ["guard_odd", "talk", "One piece left, two of us. I cut..."],
+        ["guard_even", "talk", "...and I choose."],
+        ["guard_odd", "talk", "Yours is bigger."],
+        ["guard_even", "rest", "Swap, then."],
+        ["guard_odd", "laugh", "Now yours is bigger."]
+      ]
+    },
+    {
+      "id": "nan",
+      "who": ["guard_nan", "guard_john"],
+      "beats": [
+        ["guard_nan", "talk", "You're all elbows. Eat."],
+        ["guard_john", "rest", "That's my fourth, Nan."],
+        ["guard_nan", "talk", "Then you know how it goes."],
+        ["guard_john", "eat", ""]
+      ]
+    },
+    {
+      "id": "pell",
+      "who": ["mines_pell"],
+      "beats": [
+        ["mines_pell", "talk", "Four days in the dark, and all I had was..."],
+        ["*near", "talk", "...one candle and a canary!"],
+        ["mines_pell", "rest", "Ah. I've told that one."],
+        ["*near", "laugh", ""]
+      ]
+    },
+    {
+      "id": "pip",
+      "who": ["kid_pip", "innkeeper"],
+      "beats": [
+        ["kid_pip", "eat", "I'm only resting my eyes."],
+        ["kid_pip", "nap", ""],
+        ["kid_nell", "talk", "He's in the pudding."],
+        ["innkeeper", "rest", "Leave him. It's the warm one."]
+      ]
+    },
+    {
+      "id": "bram",
+      "who": ["villager_bram"],
+      "beats": [
+        ["villager_bram", "cup", "A good chair, you can lean on it like th..."],
+        ["villager_bram", "falls", ""],
+        ["smith", "talk", "That was oak!"],
+        ["villager_bram", "toast", "The cup's all right!"]
+      ]
+    },
+    {
+      "id": "dog",
+      "who": ["innkeeper"],
+      "needs": "roast",
+      "beats": [
+        ["*dog", "takes", ""],
+        ["*near", "talk", "The roast!"],
+        ["innkeeper", "rest", "He's been planning that since five o'clock."],
+        ["*near", "laugh", ""]
+      ]
+    },
+    {
+      "id": "pet",
+      "who": ["*pet", "elder"],
+      "beats": [
+        ["elder", "rest", "Somebody's sitting on my feet."],
+        ["*pet", "comes", ""],
+        ["mayor", "talk", "Have you been feeding it?"],
+        ["elder", "laugh", "Once. A course."]
+      ]
+    },
+    {
+      "id": "place",
+      "who": ["elder", "mayor"],
+      "beats": [
+        ["elder", "cup", "I always have one place too many laid."],
+        ["mayor", "rest", "Who for?"],
+        ["elder", "toast", "Whoever's late. There's always one."]
+      ]
+    },
+    {
+      "id": "arms",
+      "who": ["smith", "gudrun"],
+      "beats": [["smith", "talk", "Best of three."], ["gudrun", "talk", "You've had three."], ["*near", "clap", ""], ["smith", "laugh", "Best of nine."]]
+    },
+    {
+      "id": "knees",
+      "who": ["settler_tomas", "saltmere_wenna"],
+      "beats": [
+        ["settler_tomas", "talk", "Do you dance?"],
+        ["saltmere_wenna", "rest", "One of my knees does."],
+        ["settler_tomas", "talk", "Which one?"],
+        ["saltmere_wenna", "laugh", "It won't say."]
+      ]
+    },
+    {
+      "id": "water",
+      "who": ["villager_ana", "shopkeeper"],
+      "beats": [["villager_ana", "cup", "This wine is half water."], ["shopkeeper", "talk", "It's the good half!"], ["villager_ana", "laugh", ""]]
+    },
+    {
+      "id": "cheese",
+      "who": ["auberon"],
+      "needs": "cheese",
+      "beats": [["auberon", "talk", "Silence! Act two..."], ["auberon", "toast", "...the cheese!"], ["*all", "clap", ""]]
+    },
+    {
+      "id": "swan",
+      "who": ["mayor", "elder"],
+      "needs": "swan",
+      "beats": [
+        ["mayor", "talk", "After you."],
+        ["elder", "rest", "Oh no. After you."],
+        ["auberon", "talk", "Nobody? Then the swan lives!"],
+        ["*all", "clap", ""]
+      ]
+    },
+    {
+      "id": "grace",
+      "who": ["greyhold_teo"],
+      "beats": [["greyhold_teo", "nap", ""], ["*near", "eat", ""], ["greyhold_teo", "rest", "Amen."], ["greyhold_teo", "talk", "...Who took my bread?"]]
+    },
+    {
+      "id": "song",
+      "who": ["settler_loras", "smith"],
+      "beats": [
+        ["settler_loras", "talk", "♪ The road is long, the lamp is lit... ♪"],
+        ["smith", "toast", "♪ THE LAMP! IS! LIT! ♪"],
+        ["settler_loras", "rest", "In your own key, Hilda."],
+        ["*all", "laugh", ""]
+      ]
+    },
+    {
+      "id": "coin",
+      "who": ["prudence", "osmund"],
+      "beats": [["prudence", "talk", "Forty-one spoons went out."], ["osmund", "rest", "And?"], ["prudence", "talk", "Forty-three came back."]]
+    }
+  ],
+  "tastes": {
+    "pot": "Sela's pot: onions, beef, and one thing she won't discuss.",
+    "bread": "Still warm. You burn your fingers, and you'd do it again.",
+    "cheese": "The cheese has been somewhere, and it came back wiser.",
+    "greens": "Greens. Somebody has been through them and taken every radish.",
+    "roast": "It comes off the bone by itself. It wanted to be here.",
+    "strawberries": "A strawberry! The guard has seen you. The guard looks away.",
+    "fish": "Salt, lemon, smoke: the sea, sitting down.",
+    "melons": "Cold, sweet, and all the way down your sleeve.",
+    "pies": "Butter crust, hot gravy. You've lost count. So has everybody.",
+    "pumpkins": "Pumpkin, honey, pepper. The big one is watching you.",
+    "oranges": "It smells of somewhere where it isn't winter.",
+    "wheel_pie": "You start on the great pie. Three slices later, you still can't see the other side.",
+    "swan": "You reach for the swan. The whole hall stops breathing. You take your hand back.",
+    "lamb": "Lamb and rosemary. Nobody says a word until the bone.",
+    "soup": "Cold soup. It's cold on purpose, and it's very good at it.",
+    "game": "Pheasant. It still has its tail on, for the look of the thing.",
+    "stew": "The long stew. The spoon stands up in it by itself.",
+    "wine": "Spiced wine: orange, clove, and suddenly everybody is your friend."
+  },
+  "extras": {"spring": ["lamb"], "summer": ["soup"], "autumn": ["game"], "winter": ["stew", "wine"], "crown": ["wine"]},
+  "guests": {
+    "mayor": "I'd written eleven pages. Sela lit the stove with them. They burned very well.",
+    "innkeeper": "Eat. I counted what went out, and I'll count what comes back.",
+    "kid_pip": "I've had pudding four times. The goose isn't invited. I checked under the table.",
+    "elder": "One winter we were nine at this table, with one loaf. (She looks down the hall.) Look at it now.",
+    "villager_bram": "I've leant on every chair in this hall. That one gave way. Don't tell the others.",
+    "mines_pell": "Did I ever tell you about the mine? Sit down. The others know it by heart.",
+    "settler_loras": "That ballad has thirty verses. They've asked me to pick five.",
+    "guard_nan": "They told me to watch the roast. Nothing has happened to the roast. (There is no roast.)",
+    "guard_odd": "It's a lovely evening, and Even...",
+    "guard_even": "...has had the last slice. It was him. I'm Even.",
+    "perrine": "Nine pies, ten pies... (She's asleep sitting up. Her fork isn't.)",
+    "greyhold_fenwick": "In the cells it was turnip. (He looks at his plate for a while.) Two years of turnip.",
+    "villager_ana": "Odo poured the wine, so I had it tasted. By me. Twice. It's honest. I'm as surprised as you are.",
+    "kid_nell": "I'm guarding Pip's pudding. From Pip.",
+    "shopkeeper": "Finest candles this side of the mountain. I lent them. The bill's under your plate.",
+    "smith": "Good knives, aren't they? Mine. Nothing on this table had a chance.",
+    "alchemist_vex": "I know exactly what's in the sauce. I've written it down, and I'm having some more anyway.",
+    "settler_tomas": "Forty years I hauled water. Tonight somebody pours for me, and it isn't water.",
+    "settler_mira": "That's my tablecloth. Four stains already. I know the names of three.",
+    "settler_wren": "The horses had apples and a speech. They preferred the apples.",
+    "guard_john": "They said: hold the table. (He lifts it a little, with everything on it.) I'm holding it.",
+    "settler_iva": "Nobody's hurt so far. I brought bandages, for after the dancing.",
+    "saltmere_wenna": "I've been in storms with less noise in them. Pass the bread.",
+    "greyhold_teo": "Grace takes me one breath. They say that's cheating.",
+    "gudrun": "The table's level, I measured it. (She holds up her string.) It's the guests who lean.",
+    "auberon": "Act three: the pudding! (He dabs at one eye.) I always cry at the pudding.",
+    "hortense": "Careful of that glass. And of that one. Drink from the jug, it's safer.",
+    "greyhold_ulla": "At ease! (Nobody had been anything else.) Best mess hall I've stood guard in.",
+    "osmund": "Everybody sings at table as well. It's the same songs, with more clothes on.",
+    "settler_mirelle": "I've added up tonight. It cost a great deal. It was worth more.",
+    "prudence": "One spoon short. (She looks at your sleeve.) No. Not you.",
+    "frost_aske": "I stopped eating with people years ago. I'd forgotten they pass the salt.",
+    "shrine_keeper": "I blessed the table. Then the plates, one at a time. It took a while.",
+    "settler_serra": "My mother won't believe this either. I'm keeping the menu to show her.",
+    "settler_fenn": "I carted the barrels up myself. They were full when I left. Nearly.",
+    "recruit_spear": "I kept the helmet on to begin with. That's how I met the soup.",
+    "recruit_shield": "I could carry this table on my own. I've offered twice.",
+    "recruit_bow": "I hit Ned with a bread roll at twelve paces. He never saw it coming."
+  }
+}

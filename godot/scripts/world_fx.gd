@@ -190,6 +190,17 @@ func say(text: String, at: Vector2) -> void:
 	_rise(label, label.create_tween().set_parallel(), SAID_RISES, SAID_S)
 
 
+## `text` over a head whose top is `at`, there till whoever asked takes it away
+## (a scene's words, read while the world is held).
+func over(text: String, at: Vector2) -> Label:
+	var label := _floating(text, UiStyle.CREAM)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.position = (at - Vector2(label.size.x / 2.0, label.size.y) * CameraRig.LABEL_SCALE).round()
+	label.z_index = Foes.OVER_TAGS
+	add_child(label)
+	return label
+
+
 ## Up `by` pixels in `life` seconds on `tween`, fading at the end, then gone.
 func _rise(label: Label, tween: Tween, by: float, life: float) -> void:
 	label.set_meta("came", label.position.y)

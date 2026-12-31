@@ -83,10 +83,10 @@ def long_table(kind, state):
                 for _ in range(4):
                     c.dot(px + int(g.integers(-1, 8)), py + int(g.integers(-3, 8)), C('tan', int(g.integers(2, 4))))
     c.c[:, :2] = -1
-    return pieced(c, 16, 9)
+    return pieced(c, 16)
 
 
-def pieced(cels, foot, cells, **facts):
+def pieced(cels, foot, **facts):
     """Its line and an empty pixel round it. Sorted by its far end (`foot` on the first row): everybody at it is in front."""
     many = cels if isinstance(cels, list) else [cels]
     out = []
@@ -96,7 +96,7 @@ def pieced(cels, foot, cells, **facts):
         ink(n)
         out.append(n)
     ys, xs = np.nonzero(np.any([c.a for c in out], axis=0))
-    return done(out if isinstance(cels, list) else out[0], foot + 2, cells=[2, cells], **{k: [v[0] + 2, v[1] + 2] for k, v in facts.items()})
+    return done(out if isinstance(cels, list) else out[0], foot + 2, **{k: [v[0] + 2, v[1] + 2] for k, v in facts.items()})
 
 
 def bench_long():
@@ -110,7 +110,7 @@ def bench_long():
         x, y, n = int(g.integers(3, 8)), int(g.integers(3, LONG - 14)), int(g.integers(5, 13))
         c.rect(x, y, x, y + n, C('oak', 2 if g.random() < .7 else 4))
     c.rect(1, LONG, 9, LONG + 2, C('oak', 2)); c.rect(1, LONG, 9, LONG, C('oak', 5)); c.rect(1, LONG + 2, 9, LONG + 2, C('oak', 0))
-    return pieced(c, 5, 9)
+    return pieced(c, 5)
 
 
 CROWN = ['..8...8...8..', '..7...8...7..', '.878.878.878.', '.888888888887', '.877777777776', '..R7.7R7.7R..', '.87777777776.']
@@ -122,8 +122,8 @@ HIGH = [14, 35, 56, 77, 98, 119, 140]                                     # its 
 def table_high(crowned, state):
     """The high table, across the foot of the throne: white linen, and the crown's red cloth down to the floor (the courier's, before there
     was a crown), hung in swags between gold cords."""
-    c, yy, xx = canvas(156, 40)
-    y0, y1, ym = 3, 36, 18                                                # its far edge, the floor, where the cloth turns over
+    c, yy, xx = canvas(156, 37)
+    y0, y1, ym = 3, 33, 17                                                # its far edge, the floor, where the cloth turns over
     c.rect(2, y0, 153, ym, C(LINEN, 4)); c.rect(2, y0, 153, y0, C(LINEN, 3)); c.rect(152, y0, 153, ym, C(LINEN, 3))
     for x in (38, 74, 117):
         c.rect(x, y0 + 1, x, ym - 1, C(LINEN, 3))
@@ -134,13 +134,13 @@ def table_high(crowned, state):
     c.fill(body & (yy >= y1 - 2), 'gilt', np.where(fold > 0, 2, 1)); c.fill(body & (yy == y1 - 2), 'gilt', np.where(fold > 0, 3, 2)); c.fill(body & (yy == y1), 'gilt', np.where(fold > 0, 1, 0))
     for x0 in SWAGS:                                                      # the linen's own hem over it, in swags
         x = np.arange(x0, min(154, x0 + 31))
-        deep = ym + 2 + (np.sin((x - x0) / 30 * np.pi) * 4.4).astype(int)
+        deep = ym + 2 + (np.sin((x - x0) / 30 * np.pi) * 3.4).astype(int)
         for a, b in zip(x, deep):
             c.rect(a, ym + 1, a, b, C(LINEN, 3 if (a - x0) % 9 > 1 else 2)); c.dot(a, b, C(LINEN, 2)); c.dot(a, b + 1, C('red', 0)); c.dot(a, ym + 1, C(LINEN, 4))
     for x in SWAGS[1:]:                                                   # and a gold cord with its tassel where two meet
         c.map(x - 2, ym, ['.898.', '.797.', '..8..', '.787.', '.787.', '.676.'], F)
     mark = CROWN if crowned else SEAL
-    c.map(78 - len(mark[0]) // 2, ym + 8, mark, F)
+    c.map(78 - len(mark[0]) // 2, ym + 6, mark, F)
     for i, x in enumerate(HIGH):
         if i == 3:                                                        # the hero's: gilt, and a glass
             lay(c, lambda n: n.map(x - 3, y0 + 5, ['.9988..', '9877787', '8777776', '.87666.'], F), line=(LINEN, 1))
@@ -183,13 +183,13 @@ def chair_high(hero=False):
         lay(c, lambda n: n.map(w // 2 - 4, 0, ['8..8..8', '87.8.87', '8878887', '7777776'], F))
     c.rect(a, h - 9, b, h - 7, C('wine', 3)); c.rect(a, h - 7, b, h - 7, C('wine', 1)); c.rect(a, h - 6, b, h - 5, C(ramp, t - 1))
     n = Cel(w + 4, h + 4); n.put(c, 2, 2); ink(n)
-    return done(n, w // 2 + 2, cells=[1, 1])
+    return done(n, w // 2 + 2)
 
 
 # ---------------------------------------------------------------- lights
 
-def candles_three(frame):
-    """Three candles on one gilt stem, one a finger shorter."""
+def candles_three(frame, left=(5, 6, 4)):
+    """Three candles on one gilt stem, one a finger shorter; `left`: how much there is of each by now."""
     from furniture import candle
     c, yy, xx = canvas(19, 30)
     y1 = 26
@@ -197,7 +197,7 @@ def candles_three(frame):
     c.rect(8, y1 - 13, 9, y1 - 3, C('gilt', 2)); c.rect(8, y1 - 13, 8, y1 - 3, C('gilt', 3)); c.map(7, y1 - 9, ['8876', '7766'], F)
     c.map(2, y1 - 15, ['7............7', '87..........87', '.87..8887..77.', '..8778..7787..'], F)
     c.map(1, y1 - 16, ['8877......8877'], F); c.map(6, y1 - 15, ['.8877.'], F)
-    at = [candle(c, x, y, n, frame + i) for i, (x, y, n) in enumerate(((2, y1 - 17, 5), (8, y1 - 16, 6), (12, y1 - 17, 4)))]
+    at = [candle(c, x, y, n, frame + i) for i, (x, y, n) in enumerate(((2, y1 - 17, left[0]), (8, y1 - 16, left[1]), (12, y1 - 17, left[2])))]
     return c, at[1]
 
 
@@ -250,14 +250,14 @@ def garland(season):
     seed = {'spring': 3, 'summer': 8, 'autumn': 12, 'winter': 21}[season]
     tied(c, [(6, 8 + i) for i in range(17)], season, seed + 1, 1, 3); tied(c, [(27, 8 + i) for i in range(14)], season, seed + 2, 1, 2)
     tied(c, ring, season, seed, 2, 5)
-    return done(c, 16, cells=[1, 1])
+    return done(c, 16)
 
 
 def swag(season):
     """One of the five that hang along the high table's front."""
     c = Cel(40, 18)
     tied(c, [(5 + i, 5 + round(np.sin(i / 30 * np.pi) * 5)) for i in range(31)], season, {'spring': 5, 'summer': 2, 'autumn': 9, 'winter': 14}[season], 2, 6)
-    return done(c, 20, cells=[1, 1])
+    return done(c, 20)
 
 
 def posy(season):
@@ -276,7 +276,7 @@ def posy(season):
         n.map(x - 1, y - 1, rows, k)
     ink(n); c.put(n, 0, 0)
     lay(c, lambda n_: n_.map(6, 13, ['tssrrrrq', 'ssrrrrqp', '.srrrrq.', '.ssrrqq.', 'ssrrrrqp', 'ssrrrrqp', '.srrrqp.'], F))
-    return done(c, 10, cells=[1, 1])
+    return done(c, 10)
 
 
 # ---------------------------------------------------------------- what is eaten. Each stands on its dish, whose foot is the table
@@ -295,7 +295,7 @@ def platter(c, cx, y, rx, ry=2.8, ramp=PEWTER, t=4):
 
 def served(c, cx):
     n = Cel(c.w + 2, c.h + 2); n.put(c, 1, 1); ink(n)
-    return done(n, cx + 1, cells=[1, 1])
+    return done(n, cx + 1)
 
 
 def dish_greens():
@@ -613,11 +613,10 @@ def cup_up():
     c = Cel(9, 10)
     c.map(2, 2, ['8GG7', '9887', '8877', '.77.'], F)
     ink(c)
-    return done(c, 4, cells=[1, 1])
+    return done(c, 4)
 
 
 def banquet():
-    from furniture import stand
     out = {'bench_long': bench_long(), 'chair_high': chair_high(), 'chair_high_hero': chair_high(True), 'cloche': cloche(), 'cup_up': cup_up(),
            'boards_players': boards_players(), 'boards_drinks': boards_drinks()}
     for state in ('laid', 'served', 'left'):
@@ -628,7 +627,13 @@ def banquet():
         out['garland_' + season], out['swag_' + season], out['posy_' + season] = garland(season), swag(season), posy(season)
     for one in (dish_greens, dish_lamb, dish_strawberries, dish_fish, dish_melons, dish_soup, dish_pies, dish_game, dish_pumpkins, dish_stew, dish_pot, dish_roast, dish_oranges, dish_wine, dish_bread, dish_cheese, dish_wheel_pie, dish_swan):
         out[one.__name__] = one()
-    for name, draw, w in (('candles_three', candles_three, 9), ('candle_low', candle_low, 6)):
+    for name, draw, w in (('candles_three', candles_three, 9), ('candles_three_2', lambda i: candles_three(i, (3, 4, 2)), 9), ('candles_three_3', lambda i: candles_three(i, (1, 2, 1)), 9), ('candle_low', candle_low, 6)):
         lit = [draw(i) for i in range(4)]
-        out[name] = pieced([c for c, _ in lit], w, 1, flame=lit[0][1])
+        out[name] = pieced([c for c, _ in lit], w, flame=lit[0][1])
+    for name, (w, d) in {'table_long': (2, 9), 'bench_long': (1, 9), 'boards_players': (4, 2)}.items():  # the cells they take, and how far over their foot they are sorted
+        for n in out:
+            if n.startswith(name):
+                out[n][1].update(cells=[w, d], far=out[n][0].h - 4)
+    for _, about in out.values():
+        about.setdefault('cells', [1, 1])
     return out

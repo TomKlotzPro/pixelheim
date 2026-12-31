@@ -155,6 +155,12 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 	laid.append_array((layout["pieces"] as Array).map(func(line: Array) -> Array: return [line, ""]))
 	var taken := {}
 	for one: Array in laid:
+		# A line with no name is floor an evening wants clear: whatever of the room's own stands there is put away.
+		if one[0][0] == "":
+			for y in range(int(one[0][2]), int(one[0][2]) + int(one[0][4])):
+				for x in range(int(one[0][1]), int(one[0][1]) + int(one[0][3])):
+					taken[["stands", Vector2i(x, y)]] = true
+			continue
 		var set_down := piece(one[0])
 		var id: String = one[1]
 		set_down["of"] = id

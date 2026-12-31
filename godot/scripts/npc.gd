@@ -671,7 +671,7 @@ func hold_out(side: Vector2i) -> void:
 ## Turned to the hero on `side` of them, who has a word with them. Lying under
 ## a beam they can't: the drawing laid on its back showed the back of a head.
 func look_to(side: Vector2i) -> void:
-	if beam != null or seated():
+	if beam != null or (seated() and not data.get("up", false)):
 		return
 	if greeting:
 		_greets.kill()
@@ -739,6 +739,31 @@ func _idle(dir: String) -> void:
 		sprite.stop()
 
 
+## At table (BanquetHall): sat down, or `up`, and doing this from now on
+## (FeastArt's poses).
+func at_table(does: String, up := false) -> void:
+	data["does"] = does
+	data["up"] = up
+	_idle(rest_face)
+
+
+## Sat down for good where `place` says (BanquetHall.at_place).
+func take_seat(place: Dictionary) -> void:
+	data.merge(place, true)
+	home = Vector2i(data["x"], data["y"])
+	rest_face = data["face"]
+	place_at(home)
+	body.position = MapView.center(home) - position
+
+
+## Up from the table for good, and a step away from it, onto the cell `to`.
+func leave_table(to: Vector2i) -> void:
+	for key: String in ["seat", "pose", "up", "counter"]:
+		data.erase(key)
+	body.position = body_of(_crown).get_center()
+	_step_to(to)
+
+
 ## Whether there's a fête on around them (Folk.keep_hours): glad, all of them.
 var fete := false:
 	set(value):
@@ -753,6 +778,8 @@ var fete := false:
 func _resting(dir: String) -> String:
 	# At what one of the crowd is there for, till the hero is beside them.
 	var pose := String(data.get("pose", ""))
+	if pose == "feast" and not data.get("up", false):
+		return FeastArt.at_table(sprite.sprite_frames, data["sprite"], data.get("does", "rest"), dir)
 	if pose == "sit" or (pose in ["task", "grave"] and not prompted):
 		return Figures.pick(sprite.sprite_frames, pose, dir)
 	var mood := "idle"

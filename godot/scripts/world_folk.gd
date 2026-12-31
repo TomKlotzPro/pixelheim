@@ -42,10 +42,10 @@ func folk_of(data: MapData) -> Array:
 		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
 	folk.append_array(out_to_see)
 	# Someone by the road today (PIX-625), away from home while they wait,
-	# those at the crown's court this morning, by the Frostgate's fires, and at
-	# the evening of the four gifts.
+	# those at the crown's court this morning, by the Frostgate's fires, at the
+	# evening of the four gifts and at the castle's banquet.
 	folk = Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState)
-	return FourGifts.placed(Climb.placed(folk, data.id, GameState.progression), data.id, GameState)
+	return BanquetHall.placed(FourGifts.placed(Climb.placed(folk, data.id, GameState.progression), data.id, GameState), data.id, GameState)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -268,7 +268,7 @@ func keep_hours(arriving := false) -> void:
 		if villager.is_queued_for_deletion():
 			continue
 		folk.append(villager)
-		villager.fete = fete or (FourGifts.is_guest(villager.data) and FourGifts.on(GameState))
+		villager.fete = fete or (FourGifts.is_guest(villager.data) and FourGifts.on(GameState)) or BanquetHall.is_guest(villager.data)
 		# The crowd by the hour, never coming nor going in sight, nor onto the
 		# hero (a save made where one of them sits); the festival's own with it.
 		if villager.data.has("hours"):
