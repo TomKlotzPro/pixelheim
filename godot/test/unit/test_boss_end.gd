@@ -14,9 +14,10 @@ extends GutTest
 
 const BossBarScript := preload("res://scripts/boss_bar.gd")
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-## Each region dungeon's bottom floor and its boss.
+## Each region dungeon's bottom floor and its boss. Not the Blackiron Shafts':
+## the Seam Warden leaves by a hole of its own (test_warden_runs).
 const BOTTOMS := {
-	"seacave_grotto": "tidecaller", "shafts_blackseam": "seam_warden",
+	"seacave_grotto": "tidecaller",
 	"cellars_hall": "hollow_captain", "icecave_glass": "rimefang",
 }
 

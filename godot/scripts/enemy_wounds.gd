@@ -40,7 +40,7 @@ func _init(of: Enemy) -> void:
 ## if any; `blow` what it sounds like (the weapon's, a spell's); `heavy` a
 ## finisher or a counter-blow (a crit's weight, crit or not).
 func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := false, blow := "hit_blade", heavy := false) -> void:
-	if foe.dying or foe.faded:
+	if foe.dying or foe.faded or _rings(from):
 		return
 	foe.attack.hero_struck = GameClock.played()
 	var had := int(foe.fighter["hp"])
@@ -72,10 +72,21 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	_wince()
 
 
+## Whether a blow from `from` falls on the one no blow counts on (the Seam
+## Warden): it rings there, and nothing comes of it.
+func _rings(from: Vector2) -> bool:
+	if not foe.named.has("runs"):
+		return false
+	(foe.brain as WardenBrain).ring(from)
+	return true
+
+
 ## Shoved by a blow of `weight` (Juice.shove) from `from`; the one that fells
 ## it carries its body instead (_drop). Not while its trick plants it: a
 ## charge's winded moment, a swoop's landing, a mend.
 func push(from: Vector2, weight: float) -> void:
+	if _rings(from):
+		return
 	knock = (foe.global_position - from).normalized() * knock_push(foe.fighter, not foe.named.is_empty()) * weight
 	knock_left = 0.0 if foe.trick != null and foe.trick.planted() else KNOCK_TIME
 
@@ -132,6 +143,8 @@ func _answer() -> void:
 ## The hero's afflicting passive takes hold, or their cat's claws, or not. Nothing ails a pile of
 ## bones: poison would end it unseen.
 func afflict(infliction: Variant) -> void:
+	if foe.named.has("runs"):
+		return
 	if not foe.dying and foe.state != EnemyState.PILE and foe.ailments.inflict(infliction, GameState.roll):
 		Sound.play("foe_afflicted")
 		# Said as it lands and only while this foe stands: the line may outlive
@@ -177,7 +190,7 @@ func _turned(damage: int, from: Vector2) -> int:
 ## and shoves as a finisher does, a plain one takes health and no more, so it
 ## never breaks up the hero's own fight.
 func take_help(damage: int, by: Companion, heavy: bool) -> void:
-	if foe.dying or foe.faded or foe.state == EnemyState.PILE:
+	if foe.dying or foe.faded or foe.state == EnemyState.PILE or _rings(by.global_position):
 		return
 	var from := by.global_position
 	if by.minded():
@@ -202,7 +215,7 @@ func _boss_falls() -> void:
 ## A skill's field struck it (PlayerLasting): the health, the number and the
 ## ailment, but none of a blow's weight - no shove, no stop, no cry.
 func seared(damage: int, infliction: Variant, crit: bool) -> void:
-	if foe.dying or foe.faded or foe.state == EnemyState.PILE:
+	if foe.dying or foe.faded or foe.state == EnemyState.PILE or _rings(foe.global_position):
 		return
 	foe.attack.hero_struck = GameClock.played()
 	foe.peace.wake()
@@ -214,7 +227,7 @@ func seared(damage: int, infliction: Variant, crit: bool) -> void:
 
 ## Its own bite given back by the hero's thorns.
 func pricked(cost: int) -> void:
-	if cost <= 0 or foe.dying or foe.faded:
+	if cost <= 0 or foe.dying or foe.faded or _rings(foe.global_position):
 		return
 	chip(cost, THORNS)
 	_boss_falls()
@@ -240,7 +253,7 @@ func _passes_on() -> void:
 ## at, but none of the hero's hit - no flash, no shove, no stop. It never
 ## turns a foe on anyone.
 func chip(damage: int, color: Color, blow := "hit_blunt") -> void:
-	if foe.dying:
+	if foe.dying or _rings(foe.global_position):
 		return
 	Sound.play(blow)
 	lose(damage, color)
@@ -291,6 +304,8 @@ func open_from(spot: Vector2) -> bool:
 ## stands dazed for its turns, then chases again. The guard on stuns
 ## (Ailments.stun_guard) keeps this to one a window on a boss or an elite.
 func interrupt(told := true) -> void:
+	if foe.named.has("runs"):
+		return
 	var broke := foe.attack.drop_tell()
 	if foe.brain != null and foe.brain.interrupt():
 		broke = true
@@ -307,6 +322,8 @@ func interrupt(told := true) -> void:
 ## (EliteBrain): what the ice says it costs, one of a name half of it, as a
 ## blow shoves it half as hard; and that one lies there dazed.
 func crash() -> void:
+	if _rings(foe.global_position):
+		return
 	crashes += 1
 	var cost := BlackIce.slam(foe.world.map, int(foe.fighter["maxHp"]))
 	chip(ceili(cost / 2.0) if foe.boss_like else cost, Color(0.75, 0.9, 1.0))
@@ -320,6 +337,8 @@ func crash() -> void:
 
 ## Laid out by the ground itself for `seconds`, what it was telling let go.
 func daze(seconds: int) -> void:
+	if _rings(foe.global_position):
+		return
 	foe.attack.drop_tell()
 	if foe.brain != null:
 		foe.brain.interrupt()

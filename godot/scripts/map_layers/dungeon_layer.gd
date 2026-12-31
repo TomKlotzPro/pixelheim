@@ -110,6 +110,9 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 			var covers_next: bool = plan["stands"].get(cell + Vector2i.RIGHT) == ""
 			view.prop_nodes[cell] = stand(view, plan["stands"][cell], foot_of(cell) + Vector2(TILE / 2.0 if covers_next else 0.0, 0))
 	_light_lamps(view, root)
+	# A hall whose walls give way is painted again as they do (WardenHall).
+	if not WardenRun.standing(data.id).is_empty():
+		root.set_meta(&"painted", painted)
 	# What is set before the rock is before its lamps too: the King asleep by
 	# one had its flame on his crown.
 	root.move_child(view.dungeon_objects, -1)

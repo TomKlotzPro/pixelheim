@@ -192,7 +192,40 @@
             "touch": "It hums, very low. So do your teeth."
           }
         },
-        {"mapId": "shafts_blackseam", "lift": 2, "boss": "seam_warden", "light": [0.4, 0.34, 0.37], "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}}
+        {
+          "mapId": "shafts_blackseam",
+          "lift": 2,
+          "boss": "seam_warden",
+          "light": [0.4, 0.34, 0.37],
+          "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}},
+          "walls": [
+            {
+              "id": "rest",
+              "plug": [[17, 7, 3, 1], [17, 8, 2, 2], [17, 10, 1, 1]],
+              "room": [[10, 4, 7, 8]],
+              "crack": [16, 6, 5, 5],
+              "into": {"x": 13, "y": 9},
+              "mouth": {"x": 22, "y": 9}
+            },
+            {
+              "id": "gallery",
+              "plug": [[22, 23, 4, 2]],
+              "room": [[13, 25, 22, 7]],
+              "crack": [21, 22, 6, 3],
+              "into": {"x": 24, "y": 28},
+              "mouth": {"x": 23, "y": 19}
+            },
+            {
+              "id": "out",
+              "after": ["rest", "gallery"],
+              "plug": [[39, 10, 3, 3], [38, 13, 4, 1]],
+              "room": [[42, 6, 18, 12]],
+              "crack": [38, 9, 4, 6],
+              "into": {"x": 40, "y": 11},
+              "mouth": {"x": 34, "y": 11}
+            }
+          ]
+        }
       ],
       "shortcut": {
         "mapId": "shafts_blackseam",

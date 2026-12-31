@@ -193,6 +193,12 @@ func _quick(move: Dictionary) -> Dictionary:
 	return quick
 
 
+## Every named monster that is fought: the Seam Warden isn't, it is made to
+## run (test_warden_runs).
+func _fighters() -> Array:
+	return Hunts.all().filter(func(entry: Dictionary) -> bool: return not entry.has("runs"))
+
+
 ## The moves a named monster makes new (PIX-624): its act's, and a Vault
 ## guardian's own.
 func _new_moves(named_id: String) -> Array[Dictionary]:
@@ -257,7 +263,7 @@ func test_every_named_monster_has_an_act_that_fits_it() -> void:
 	var vault_moves: Array[String] = []
 	for named_id: String in VAULT:
 		vault_moves.append(String(Hunts.named(named_id)["move"]["move"]))
-	for entry in Hunts.all():
+	for entry in _fighters():
 		var act: Dictionary = entry.get("act", {})
 		assert_false(act.is_empty(), "%s has a second act" % entry["id"])
 		assert_string_contains(String(act["roar"]), String(entry["name"]), "%s roars its own name" % entry["id"])
@@ -280,7 +286,7 @@ func test_every_named_monster_has_an_act_that_fits_it() -> void:
 
 
 func test_at_half_its_health_each_roars_once_and_adds_its_move() -> void:
-	for entry in Hunts.all():
+	for entry in _fighters():
 		var foe := _named(entry["id"])
 		var brain := _brain(foe)
 		var before := brain.moves.size()
@@ -301,7 +307,7 @@ func test_at_half_its_health_each_roars_once_and_adds_its_move() -> void:
 
 func test_under_reduce_motion_the_act_comes_with_no_shake() -> void:
 	GameState.settings.reduce_motion = true
-	for entry in Hunts.all():
+	for entry in _fighters():
 		var foe := _named(entry["id"])
 		_share(foe, EliteBrain.ACT_AT - 0.1)
 		_brain(foe)._check_act()
@@ -310,8 +316,8 @@ func test_under_reduce_motion_the_act_comes_with_no_shake() -> void:
 		assert_eq((_world.camera_rig as CameraRig)._shake_left, 0.0, "%s: the view holds still" % entry["id"])
 		foe.free()
 	# Nor do the marks that land shake it.
-	var foe := _named("seam_warden")
-	assert_true(_tell(foe, _quick(Hunts.named("seam_warden")["act"]["move"])))
+	var foe := _named("hollow_king")
+	assert_true(_tell(foe, _quick(Hunts.named("hollow_king")["act"]["move"])))
 	await wait_seconds(STRUCK_BY)
 	assert_gt((_world.player as StubHero).hits, 0, "the roof came down")
 	assert_eq((_world.camera_rig as CameraRig)._shake_left, 0.0, "and the view held still")
@@ -325,7 +331,7 @@ func test_each_new_move_is_told_and_answered() -> void:
 	var stood: Array[Array] = []
 	var stepped: Array[Array] = []
 	var stunned: Array[Array] = []
-	for entry in Hunts.all():
+	for entry in _fighters():
 		for move in _new_moves(entry["id"]):
 			var who := "%s's %s" % [entry["id"], move["move"]]
 			var quick := _quick(move)
@@ -494,7 +500,7 @@ func test_the_boss_bar_is_notched_where_the_act_begins() -> void:
 func test_a_wanted_notice_says_what_comes_at_half() -> void:
 	var board: BountyScreen = add_child_autofree(BountyScreen.new())
 	var hunted := GameState.progression.hunted.duplicate()
-	for entry in Hunts.all():
+	for entry in _fighters():
 		if not Hunts.on_board(entry):
 			continue
 		var act: Dictionary = entry["act"]
@@ -512,7 +518,7 @@ func test_a_wanted_notice_says_what_comes_at_half() -> void:
 ## No unmarked blow: a bite had no tell to roll under, and a long fight
 ## read well was lost to them.
 func test_a_named_foes_every_blow_is_told_and_leaves_an_opening() -> void:
-	for named_id in Bestiary.named_foes():
+	for named_id in Bestiary.named_foes().keys().filter(func(id: String) -> bool: return not Hunts.named(id).has("runs")):
 		var entry := Hunts.named(named_id)
 		var moves: Array = [entry["move"], entry["act"]["move"]] + (entry["also"] as Array)
 		assert_false(entry.get("bites", true), "%s: no bite without a mark" % named_id)
@@ -539,7 +545,7 @@ func test_a_blow_that_misses_leaves_an_opening_and_one_that_lands_presses_on() -
 ## A mine cart (features/mine_carts) stops whatever a boss was at: its marks
 ## taken back, its kept guard down, and it stands open as long as it is said.
 func test_a_cart_stops_a_boss_and_leaves_it_open() -> void:
-	for named_id: String in ["seam_warden", "hollow_king"]:
+	for named_id: String in ["tidecaller", "hollow_king"]:
 		var foe := _named(named_id)
 		var brain := _brain(foe)
 		if brain.keeps_guard:
