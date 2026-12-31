@@ -86,7 +86,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 func _hear(world: World, hearing: Dictionary) -> void:
 	var options := Court.offered(hearing, GameState)
 	var box := DialogueBox.new()
-	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": hearing["lines"]}, true)
+	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": Court.told(hearing, GameState)}, true)
 	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void:

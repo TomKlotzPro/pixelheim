@@ -683,7 +683,7 @@
     "shell": "What's left of the shell. It still keeps your hands warm, so it stays."
   },
   "court": {
-    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there), lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>) or `gives` the hero a thing made for them, worn at once (Mira's mantle, the first morning); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
+    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there), lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>) or `gives` the hero a thing made for them, worn at once (Mira's mantle, the first morning; `off`, said before, names what that takes off them); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
     "from": 6,
     "to": 12,
     "visitor": {"x": 19, "y": 7},
@@ -781,6 +781,7 @@
           "(Through a mouthful of pins.) Arms up, Majesty. The whole Reach bows to you now, and you're dressed for rain.",
           "Red wool, gold thread, winter fur. And a loop for the satchel, because I know you. How long shall I cut it in front?"
         ],
+        "off": "That comes off first: %s. It goes in your satchel, for the next time it rains.",
         "options": [
           {
             "id": "mantle",
