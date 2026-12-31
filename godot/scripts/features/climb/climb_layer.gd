@@ -167,7 +167,8 @@ static func _bank(view: MapView, i: int) -> void:
 		from = n + 1
 
 
-## The wands along the way from each cairn to the next, a step off it.
+## The wands along the way from each cairn to the next, a step off it, and none
+## in a cairn's fire.
 static func _wands(view: MapView) -> void:
 	var ground := Climb.ground(view.data)
 	var stand: Array[Vector2i] = []
@@ -176,7 +177,8 @@ static func _wands(view: MapView) -> void:
 		for n in range(WANDS, way.size() - 3, WANDS):
 			for off: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT]:
 				var cell: Vector2i = way[n] + off
-				if cell not in way and view.data.is_walkable(cell) and view.data.tile_at(cell) != "forest":
+				var behind := Climb.CAIRNS.any(func(one: Vector2i) -> bool: return absi(cell.x - one.x) < 2 and cell.y <= one.y and cell.y > one.y - 5)
+				if cell not in way and view.data.is_walkable(cell) and view.data.tile_at(cell) != "forest" and not behind:
 					# Where two legs share the ground, one row of them.
 					if stand.any(func(other: Vector2i) -> bool: return cell.distance_squared_to(other) < WANDS * WANDS - 4):
 						break
