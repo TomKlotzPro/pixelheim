@@ -42,8 +42,7 @@
         ["chair_left_painted", 14, 5, -5, 2],
         ["skis_trestles", 2, 8],
         ["poles_snow", 10, 9],
-        ["plant_2", 17, 9],
-        ["log_basket", 16, 9]
+        ["trough_lilies", 16, 9]
       ],
       "folk": [
         {
@@ -84,7 +83,7 @@
       "size": [20, 12],
       "sheet": "indoors_frostgate",
       "reads": {
-        "mittens_line": "Mittens of every size, in order. The last pair would fit a door, and somebody has darned the thumb.",
+        "mittens_line": "Mittens of every size, in order. The last pair would fit a door, and somebody has darned them in red.",
         "slate_notes": "The slate between them. 'Your turn for the wood.' 'No, yours.' 'Look behind you.' 'Oh. Thank you.'",
         "table_two": "Two bowls off one pot. One is her breakfast and the other his supper. They call it eating together.",
         "skis_trestles": "His skis, waxed for tonight. Under the left one she has written 'slowly'. Under the right, 'I said slowly'."
@@ -202,6 +201,7 @@
         ["ropes_wall", 11, 0, 12],
         ["window_lodge", 14, 0, 7],
         ["pegs_lost", 16, 0],
+        ["string_toe", 3, 4],
         ["rug_fur", 9, 7],
         ["door_mat", 11, 10],
         ["bed_fur", 2, 2],
