@@ -5101,6 +5101,10 @@ msgid "Banks curve like real shores instead of ruler-straight steps, and rivers 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Banquets are signed for at the council table: six menus, one of them for each season. The kitchen starts in the morning, the hall is laid at five, and at seven the whole village sits down. There are toasts, somebody sings, and what you ate does you good until the next evening"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Barker Jory's market cry keeps clear of the villagers beside him, and his two long cries are shorter"
 msgstr ""
 
@@ -6129,6 +6133,10 @@ msgid "Every foe now has its own voice when it bites, takes a blow and falls, an
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every front door opens: forty-two houses, in the village and in the towns beyond it, nearly all with a room made for whoever lives there (a few are still unpacking). By day somebody is usually in; at night they come home, sit down to eat and sleep in their own bed. E reads what lies about"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every hero starts as a survivor of the Night of Ash: plain worker's clothes in the colour you chose, whatever the role; hero creation still shows the role's full kit, what you'll become, and gear shows on you as you put it on"
 msgstr ""
 
@@ -6534,6 +6542,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Five families keep the ledger readable: Beasts, Greenskins, the Undead, Constructs, the Fireborn"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Five feats more in the journal, each with its medal: go in by every door in the Reach, give a banquet in each season, eat at each season's feast on the square, free every camp, see an animal all the way grown"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10853,6 +10865,10 @@ msgid "The app shell slimmed from four hundred lines to a router: the soundscape
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The armour stands are drawn again: an oak post, a linen bust, the shield leaning on the base. On their page, you drag a piece from the pack to the stand, and back"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The arrow at the screen's edge is a brass arrow in the game's own style: gold for the main story, cream for anything else"
 msgstr ""
 
@@ -11026,6 +11042,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The day of your crowning brings a present that must be kept warm"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The day you send your company to a small camp, go there: they're already at it. One blow and you're with them, the camp is freed on the spot, and part of what was in it is yours. Stay away and they settle it in the night, as before"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12734,6 +12754,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whoever is struck keeps their face: a blow lights them up instead of turning them into a white shape"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whoever spends the evening out goes home to bed at eleven"
 msgstr ""
 
 #: assets/data/changelog.json

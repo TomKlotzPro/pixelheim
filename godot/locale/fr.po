@@ -5101,6 +5101,10 @@ msgid "Banks curve like real shores instead of ruler-straight steps, and rivers 
 msgstr "Les berges ondulent comme de vrais rivages au lieu de marches tirées à la règle, et les rivières moussent contre les piles des ponts"
 
 #: assets/data/changelog.json
+msgid "Banquets are signed for at the council table: six menus, one of them for each season. The kitchen starts in the morning, the hall is laid at five, and at seven the whole village sits down. There are toasts, somebody sings, and what you ate does you good until the next evening"
+msgstr "On commande un banquet à la table du conseil : six menus, dont un par saison. La cuisine s'y met dès le matin, la salle est dressée à dix-sept heures, et à dix-neuf heures tout le village passe à table. On porte des toasts, quelqu'un chante, et ce que vous avez mangé vous fait du bien jusqu'au lendemain soir"
+
+#: assets/data/changelog.json
 msgid "Barker Jory's market cry keeps clear of the villagers beside him, and his two long cries are shorter"
 msgstr "Le cri du marché de Jory le bonimenteur reste à l'écart des villageois voisins, et ses deux cris les plus longs sont plus courts"
 
@@ -6129,6 +6133,10 @@ msgid "Every foe now has its own voice when it bites, takes a blow and falls, an
 msgstr "Chaque ennemi a désormais sa propre voix quand il mord, encaisse un coup et tombe, et il grogne quand il vous repère ; les compétences frappent avec le son de leur élément, arcs et bâtons ont leur propre tir, et on entend le dragon cracher le feu"
 
 #: assets/data/changelog.json
+msgid "Every front door opens: forty-two houses, in the village and in the towns beyond it, nearly all with a room made for whoever lives there (a few are still unpacking). By day somebody is usually in; at night they come home, sit down to eat and sleep in their own bed. E reads what lies about"
+msgstr "Toutes les portes s'ouvrent : quarante-deux maisons, au village et dans les villes au-delà, presque toutes avec une pièce faite pour qui y vit (quelques-unes finissent de déballer). Le jour, il y a presque toujours quelqu'un ; la nuit, chacun rentre, se met à table et dort dans son lit. E lit ce qui traîne"
+
+#: assets/data/changelog.json
 msgid "Every hero starts as a survivor of the Night of Ash: plain worker's clothes in the colour you chose, whatever the role; hero creation still shows the role's full kit, what you'll become, and gear shows on you as you put it on"
 msgstr "Chaque héros commence en rescapé de la Nuit des Cendres : des habits d'ouvrier dans la couleur choisie, quel que soit le rôle ; la création du héros montre toujours l'équipement complet du rôle, ce que vous deviendrez, et l'équipement apparaît sur vous à mesure que vous l'enfilez"
 
@@ -6535,6 +6543,10 @@ msgstr "Cinq demeures"
 #: assets/data/changelog.json
 msgid "Five families keep the ledger readable: Beasts, Greenskins, the Undead, Constructs, the Fireborn"
 msgstr "Cinq familles gardent le registre lisible : Bêtes, Peaux-vertes, Morts-vivants, Créations, Nés-du-feu"
+
+#: assets/data/changelog.json
+msgid "Five feats more in the journal, each with its medal: go in by every door in the Reach, give a banquet in each season, eat at each season's feast on the square, free every camp, see an animal all the way grown"
+msgstr "Cinq hauts faits de plus au journal, chacun avec sa médaille : passer toutes les portes de la Marche, donner un banquet à chaque saison, manger à chaque fête de la place, libérer tous les camps, voir un animal devenir grand"
 
 #: assets/data/changelog.json
 msgid "Five new floors beneath the mountain, for those who beat the dragon"
@@ -10853,6 +10865,10 @@ msgid "The app shell slimmed from four hundred lines to a router: the soundscape
 msgstr "La coquille de l'appli passe de quatre cents lignes à un simple routeur : l'ambiance sonore, la scène d'ascension et le clavier ont désormais chacun leur pièce"
 
 #: assets/data/changelog.json
+msgid "The armour stands are drawn again: an oak post, a linen bust, the shield leaning on the base. On their page, you drag a piece from the pack to the stand, and back"
+msgstr "Les porte-armures sont refaits : un pied de chêne, un buste de lin, le bouclier appuyé contre le socle. Sur leur page, on fait glisser une pièce du sac au porte-armure, et retour"
+
+#: assets/data/changelog.json
 msgid "The arrow at the screen's edge is a brass arrow in the game's own style: gold for the main story, cream for anything else"
 msgstr "La flèche au bord de l'écran est une flèche de laiton dans le style du jeu : dorée pour l'histoire principale, crème pour le reste"
 
@@ -11027,6 +11043,10 @@ msgstr "Les mots de l'aube arrivent une fois tous les feux éteints et les survi
 #: assets/data/changelog.json
 msgid "The day of your crowning brings a present that must be kept warm"
 msgstr "Le jour du couronnement apporte un cadeau à garder au chaud"
+
+#: assets/data/changelog.json
+msgid "The day you send your company to a small camp, go there: they're already at it. One blow and you're with them, the camp is freed on the spot, and part of what was in it is yours. Stay away and they settle it in the night, as before"
+msgstr "Le jour où vous envoyez votre troupe à un petit camp, allez-y : ils sont déjà en plein combat. Un coup, et vous voilà avec eux ; le camp est libéré sur-le-champ, et une part de ce qu'il y avait est à vous. Si vous n'y allez pas, ils règlent ça dans la nuit, comme avant"
 
 #: assets/data/changelog.json
 msgid "The decor got real carpentry too: lamp posts with glowing lanterns, a roofed well, rail fences that connect, market stalls under striped awnings, round barrels, plank crates - and real trees in the deep woods"
@@ -12735,6 +12755,10 @@ msgstr "Qui a du travail"
 #: assets/data/changelog.json
 msgid "Whoever is struck keeps their face: a blow lights them up instead of turning them into a white shape"
 msgstr "Quand un coup porte, on garde son visage : il s'éclaire, au lieu de devenir une forme blanche"
+
+#: assets/data/changelog.json
+msgid "Whoever spends the evening out goes home to bed at eleven"
+msgstr "Ceux qui passent la soirée dehors rentrent se coucher à onze heures"
 
 #: assets/data/changelog.json
 msgid "Whoever stands behind a wall, a tent or a tree keeps a thin line of light you can make out at any hour, in the rain and by firelight too."
