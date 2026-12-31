@@ -584,6 +584,8 @@ func _won(left: Array[Enemy]) -> void:
 	for id: String in found:
 		GameState.pack.add_item(id, int(found[id]))
 	GameState.spoils.clear_pack(entry["spawn"])
+	if entry["alone"]:
+		GameState.mark_seen(Realm.LENT + entry["id"])
 	Realm.free_camp(entry["id"], GameState)
 	# As the crown keeps it, drawn a little of each frame while they cheer.
 	world.arrival.drop_ahead()

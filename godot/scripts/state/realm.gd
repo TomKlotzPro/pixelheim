@@ -17,6 +17,9 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const MARCH := 60
 ## A small camp's report comes from this hour on, the morning after.
 const MORNING := 6
+## Seen once the hero has won a small camp beside the company, by the camp's id:
+## the reign's page says so (JournalReign).
+const LENT := "lent_a_hand:"
 ## The fight at a small camp lasts till midnight, this many steps into the game's
 ## day, and no less than so many whenever they left.
 const MIDNIGHT := 1080
