@@ -85,40 +85,109 @@
     },
     {
       "id": "town_post",
-      "bare": true,
       "mapId": "town",
       "door": [45, 20],
       "enter": true,
       "out": [45, 21],
       "name": "The post house",
-      "shell": "alchemist",
+      "shell": "post",
       "yard": {
         "land": "grass",
+        "door": 11,
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_1", -0.6, 5.4],
+          ["post_box", 13.4, 15.0],
+          ["bush_2", 25.2, 5.0],
+          ["flowerbed_red", 5.6, 14.2],
+          ["dovecote", 16.2, 16.5],
+          ["bush_3", -0.7, 10.4],
+          ["handcart", 20.0, 14.9]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["map_roads", 2, 0, 2],
+        ["window_post", 18, 0, -1],
+        ["runner_post", 10, 6],
+        ["drawer_nowhere", 6, 2, -1],
+        ["wall_sorting", 8, 2],
+        ["drawer_undared", 15, 2, 4],
+        ["clock_slow", 16, 2, 10],
+        ["stove_post", 20, 2],
+        ["bench_rider", 3, 3, 0],
+        ["table_sorting", 9, 5],
+        ["parcels_heap", 2, 6, 5],
+        ["sacks_roads", 2, 9, 2],
+        ["bed_wren", 20, 5],
+        ["rail_saddle", 20, 9, -4],
+        ["table_cards", 16, 8, -4],
+        ["stool", 15, 8, -6],
+        ["stool", 18, 8, -2]
       ],
-      "folk": [{"who": "settler_wren", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "id": "home_post_sorter",
+          "sprite": "crowd_reader",
+          "hours": [5.5, 19.5],
+          "x": 9,
+          "y": 3,
+          "face": "up",
+          "pose": "task",
+          "line": "Blue, blue, black, white, blue... and now I've lost count. No, no, it's all right. It was going badly."
+        },
+        {
+          "who": "settler_wren",
+          "hours": [19, 22.5],
+          "x": 18,
+          "y": 3,
+          "face": "down",
+          "lines": [
+            "Turnip's eaten the rota again, so nobody knows who rides at dawn. Tea?",
+            "Every one of those doves is called Steve. It saves time. They all come, mind. That's the drawback."
+          ]
+        },
+        {"who": "settler_wren", "hours": [22.5, 6], "bed": [20, 5], "line": "Wren sleeps like somebody who's up at four. One boot is already on."},
+        {
+          "id": "home_post_rider",
+          "sprite": "crowd_carrier",
+          "hours": [18.5, 23.5],
+          "x": 15,
+          "y": 9,
+          "seat": [242, 144],
+          "face": "right",
+          "pose": "sit",
+          "line": "We play for buttons. I came in with a coat."
+        },
+        {
+          "id": "home_post_rider_2",
+          "sprite": "pit_lass",
+          "hours": [18.5, 23.5],
+          "x": 18,
+          "y": 9,
+          "seat": [294, 144],
+          "face": "left",
+          "pose": "sit",
+          "line": "He's bluffing. He's always bluffing. He has one button left, and it's holding his trousers."
+        },
+        {
+          "id": "home_post_cat",
+          "sprite": "cat",
+          "x": 15,
+          "y": 4,
+          "face": "left",
+          "line": "The post's cat. It has given its word about the pigeons. They have asked for it in writing."
+        }
+      ],
+      "size": [24, 13],
+      "way": 11,
+      "floor": "stone",
+      "sheet": "indoors_pets",
+      "reads": {
+        "wall_sorting": "A hole for every door from the sea to the pass. A pigeon has had Greyhold's since spring. She gets more post than they do.",
+        "drawer_nowhere": "Letters with no address. Somebody has pencilled guesses on them. \"The mill?\" \"His mother?\" \"Is this even ours?\"",
+        "drawer_undared": "Letters nobody has dared deliver. The top one is for the dragon. It's a bill, for one roof.",
+        "clock_slow": "The clock is ten minutes slow. Every rider knows it. They've agreed that nobody tells Wren."
+      }
     }
   ]
 }
