@@ -1,0 +1,18 @@
+{
+  "bed_ana": {"at": [280, 208, 22, 45], "frames": 1, "foot": [11, 44], "cells": [1, 2]},
+  "bed_nell": {"at": [368, 208, 22, 43], "frames": 1, "foot": [11, 42], "cells": [1, 2]},
+  "boots_kite": {"at": [684, 208, 22, 20], "frames": 1, "foot": [11, 19], "cells": [1, 1]},
+  "covers_ana": {"at": [302, 208, 22, 45], "frames": 3, "foot": [11, 44], "cells": [1, 2], "chin": [11, 19], "inside": [5, 16, 35]},
+  "covers_nell": {"at": [390, 208, 22, 43], "frames": 3, "foot": [11, 42], "cells": [1, 2], "chin": [11, 17], "inside": [5, 16, 33]},
+  "door_kite": {"at": [516, 208, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
+  "drawings": {"at": [554, 208, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 0], "hung": true},
+  "hearth_kite": {"at": [446, 0, 50, 60], "frames": 6, "foot": [25, 59], "cells": [2, 1], "flame": [24, 49], "candles": [[28, 22]], "smoke": [24, 7]},
+  "kite": {"at": [0, 0, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "kite"},
+  "rug_kite": {"at": [320, 0, 126, 78], "frames": 1, "foot": [63, 77], "cells": [7, 4], "flat": true},
+  "scraps": {"at": [456, 208, 22, 40], "frames": 1, "foot": [11, 39], "cells": [1, 1]},
+  "shelf_kite": {"at": [478, 208, 38, 40], "frames": 1, "foot": [19, 39], "cells": [2, 1]},
+  "shelf_mug": {"at": [608, 208, 22, 36], "frames": 1, "foot": [11, 35], "cells": [1, 0], "hung": true},
+  "table_kite": {"at": [0, 208, 70, 50], "frames": 4, "foot": [35, 49], "cells": [4, 2], "flame": [58, 7]},
+  "trunk_kite": {"at": [706, 208, 22, 20], "frames": 1, "foot": [11, 19], "cells": [1, 1]},
+  "window_kite": {"at": [630, 208, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 0], "hung": true, "panes": [7, 8, 40, 14]}
+}

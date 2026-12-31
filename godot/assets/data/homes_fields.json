@@ -3,38 +3,106 @@
   "homes": [
     {
       "id": "town_kite",
-      "bare": true,
       "mapId": "town",
       "door": [60, 10],
       "name": "Ana's house",
-      "shell": "alchemist",
+      "says": "Ana's house. Mind the tail.",
+      "size": [20, 12],
+      "floor": "wood",
+      "sheet": "indoors_fields",
+      "shell": "kite",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["apple", -1.6, 5.2],
+          ["swing", -1.2, 9.4],
+          ["flowerbed_red", 3.4, 12.9],
+          ["flowerbed_yellow", 11.6, 12.9],
+          ["bush_3", 21.0, 4.4],
+          ["washing_1", 22.6, 7.6],
+          ["bush_1", 20.6, 11.2],
+          ["flowerbed_red_2", 14.6, 12.9]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
+        ["window_kite", 2, 0, 2],
+        ["door_kite", 6, 0, -2],
+        ["shelf_mug", 8, 0, 6],
+        ["drawings", 13, 0, -2],
+        ["rug_kite", 9, 4, -8, 2],
         ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["bed_nell", 2, 2],
+        ["nightstand", 3, 2],
+        ["bed_ana", 4, 2],
+        ["hearth_kite", 10, 2, 2],
+        ["shelf_kite", 16, 2],
+        ["log_basket", 13, 2, -2],
+        ["table_kite", 10, 5],
+        ["stool", 11, 7, 4],
+        ["chair_left", 14, 5, -2, 2],
+        ["scraps", 15, 4, 0],
+        ["armchair", 17, 4, -2],
+        ["trunk_kite", 4, 4],
+        ["boots_kite", 10, 9],
+        ["plant_1", 17, 9]
       ],
-      "folk": [{"who": "villager_ana", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "villager_ana",
+          "hours": [19, 22.5],
+          "x": 13,
+          "y": 4,
+          "face": "down",
+          "lines": ["Hold that corner. No, the other one. A kite has four, I've counted. Nell has checked."]
+        },
+        {"who": "villager_ana", "hours": [22.5, 6], "bed": [4, 2], "line": "Ana is asleep with the string round her wrist. It isn't getting away this time."},
+        {
+          "who": "kid_nell",
+          "hours": [19, 21.5],
+          "x": 13,
+          "y": 7,
+          "face": "left",
+          "lines": ["Ana's out on the road with the lantern, for the dog. Why? The dog's at the barn. ...But why, then?"]
+        },
+        {"who": "kid_nell", "hours": [21.5, 6], "bed": [2, 2], "line": "Nell is asleep. She checked."},
+        {
+          "id": "home_kite_hider",
+          "sprite": "crowd_kid",
+          "hours": [6, 19],
+          "x": 6,
+          "y": 3,
+          "face": "down",
+          "line": "Shh! I'm hiding from Nell. Since breakfast. ...Is anybody looking?"
+        },
+        {
+          "id": "home_kite_aunt",
+          "sprite": "crowd_shawl",
+          "hours": [19, 6],
+          "x": 16,
+          "y": 5,
+          "face": "left",
+          "seat": [278, 79],
+          "rise": 0,
+          "pose": "sit",
+          "line": "I'm minding the fire, the child and the kite. The kite's the least trouble. Ask me again when there's wind."
+        },
+        {
+          "id": "home_kite_cat",
+          "sprite": "cat",
+          "hours": [19, 6],
+          "x": 9,
+          "y": 4,
+          "face": "down",
+          "line": "Not that cat, another one. It would rather you didn't bring it up."
+        }
+      ],
+      "tucked": [["bed_ana", "window_kite"], ["bed_nell", "window_kite"], ["nightstand", "window_kite"]],
+      "reads": {
+        "table_kite": "The kite on the roof has been up there since spring. This one is being built to go and fetch it.",
+        "door_kite": "Nell at five. Nell at six. Nell at seven, on two books. Nell at seven, without the books.",
+        "shelf_mug": "A mug with Greyhold's tower on it. Nothing else in the room has been dusted this week."
+      }
     },
     {
       "id": "town_pairs",
