@@ -42,7 +42,7 @@ static func fireflies(map: MapData, air: String, dark: float, rain: float) -> fl
 	# Not the night the village burns, nor the night it holds (PIX-253 step 9).
 	if map.id == "town" and (GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE):
 		return 0.0
-	return fireflies_at(dark, rain)
+	return fireflies_at(dark, rain) * (1.0 - Weather.of_season(map, "winter") - 0.6 * Weather.of_season(map, "autumn"))
 
 
 ## How many are out by the hour's dark and the rain alone.
@@ -57,6 +57,8 @@ const MIST_FROM := 260
 const MIST_FULL := 300
 const MIST_THINS := 380
 const MIST_GONE := 460
+## An autumn morning keeps it this much longer.
+const MIST_LATE := 140
 ## The airs it never lies in: the Ash too hot, the Frostgate's snow, the
 ## coast with its own sea mist.
 const NO_MIST := ["ash", "frost", "coast"]
@@ -86,7 +88,8 @@ static func mist(map: MapData, steps: float, rain: float) -> float:
 	if map.id == "town" and not Weather.village_rains():
 		return 0.0
 	var minute := DayNight.minute_of(steps)
-	return clampf(minf(inverse_lerp(MIST_FROM, MIST_FULL, minute), inverse_lerp(MIST_GONE, MIST_THINS, minute)), 0.0, 1.0) * (1.0 - rain)
+	var late := MIST_LATE * Weather.of_season(map, "autumn")
+	return clampf(minf(inverse_lerp(MIST_FROM, MIST_FULL, minute), inverse_lerp(MIST_GONE + late, MIST_THINS + late, minute)), 0.0, 1.0) * (1.0 - rain)
 
 
 ## Where the mist's banks rise on a map drawn at `origin` (its cell (0, 0)
@@ -307,6 +310,31 @@ static func make_leaves() -> CPUParticles2D:
 	hues.add_point(0.5, Color(0.62, 0.68, 0.26))
 	node.color_initial_ramp = hues
 	return node
+
+
+## The leaves of autumn, coming down everywhere there are trees, on the wind.
+static func make_fallen_leaves() -> CPUParticles2D:
+	var node := over_view(110, 6.0, Vector2(0.9, 1.0), 26.0, Vector2(12, 28), Vector2(4, 3))
+	tumble(node, LEAF, 4, Vector2(2.4, 4.6))
+	node.color_initial_ramp = _hues([Color(0.86, 0.62, 0.2), Color(0.8, 0.42, 0.16), Color(0.6, 0.2, 0.14), Color(0.55, 0.36, 0.2)])
+	return node
+
+
+## Spring's petals off the orchards, nearly white, carried more than falling.
+static func make_petals() -> CPUParticles2D:
+	var node := over_view(110, 7.0, Vector2(1.0, 0.6), 24.0, Vector2(8, 20), Vector2(3, 1.5))
+	tumble(node, SCRAP, 2, Vector2(2.0, 4.4))
+	node.color_initial_ramp = _hues([Color(1.0, 0.98, 0.95), Color(0.97, 0.9, 0.89), Color(0.95, 0.82, 0.82)])
+	return node
+
+
+## The motes of a kind each of one of `hues`.
+static func _hues(hues: Array[Color]) -> Gradient:
+	var ramp := Gradient.new()
+	ramp.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	ramp.colors = PackedColorArray(hues)
+	ramp.offsets = PackedFloat32Array(range(hues.size()).map(func(i: int) -> float: return float(i) / hues.size()))
+	return ramp
 
 
 ## A petal or a flake of ash as it turns over: open to the eye, on its edge,

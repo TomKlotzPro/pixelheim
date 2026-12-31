@@ -28,7 +28,7 @@ static func on_night(day: int, stamped: int) -> bool:
 static func at(steps: float, stamped: int) -> float:
 	var minute := fposmod(steps + DayNight.MORNING_MINUTE, float(DayNight.DAY_CYCLE_STEPS))
 	var up := smoothstep(FROM, WHOLE, minute) if minute > GONE else 1.0 - smoothstep(GOING, GONE, minute)
-	return up * (1.0 - Weather.rain_at(steps)) if up > 0.0 and on_night(Gathering.day_of(steps), stamped) else 0.0
+	return up * (1.0 - maxf(Weather.rain_at(steps), Weather.snow_at(steps))) if up > 0.0 and on_night(Gathering.day_of(steps), stamped) else 0.0
 
 
 ## How strong they are now.

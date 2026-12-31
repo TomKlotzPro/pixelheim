@@ -29,6 +29,20 @@ const SONGLESS := ["coast", "ash", "frost"]
 var hushed := false
 ## How hard it must rain before the rain is heard over the birds.
 const RAIN_HEARD := 0.3
+## A snowfall this thick hushes even the square.
+const SNOW_HEARD := 0.6
+## Geese go over now and then of an autumn day: how likely at one look at the
+## sky (two a second), how many calls they are heard by, how much under a duck's
+## and how much lower.
+const GEESE_CHANCE := 0.012
+const GEESE_CALLS := 5
+const GEESE_DB := -9.0
+const GEESE_PITCH := 0.72
+## The calls still to come, and dice of its own: a sound never moves a fight's.
+var _geese := 0
+var _dice := RandomNumberGenerator.new()
+## What a winter's snow lies on underfoot.
+const SNOWY := ["grass", "forest", "flowers", "crops", "marsh"]
 
 
 ## Hears gold and health change from here on, starting from what they are.
@@ -107,7 +121,8 @@ func refresh() -> void:
 		Sound.set_extras(_soundscape())
 		var windy: bool = world.map.style == "cave" or world.map.id in WINDY_MAPS
 		# The Kings' Vault breathes the deeper wind (PIX-257): a dungeon's own.
-		var bed := Depths.wind(world.map.id) if windy else ""
+		var bed := Depths.wind(world.map.id) if windy or Sound.place == "autumn" or snowed_in() else ""
+		_hear_geese()
 		# In the storm up to the Frostgate, nothing but wind; and when it has
 		# dropped, nothing (Blizzard).
 		if Blizzard.blows > 0.0 or Blizzard.open_sky > 0.0:
@@ -131,13 +146,58 @@ func _soundscape() -> Array[String]:
 	hushed = world.map.id == "town" and (burning or bells != Bells.NONE or GameState.town_tier() < 1)
 	# The birds keep quiet in the rain.
 	if outdoors and not burning and bells == Bells.NONE and Sound.place not in SONGLESS and not raining():
-		out.append("crickets" if DayNight.is_night(GameState.world.steps) else "birds")
+		out.append_array(_singers())
 		# The packs' crowd bed is the square's talk where they're installed.
 		if world.map.id == "town" and GameState.town_tier() >= 1 and not DayNight.is_night(GameState.world.steps) and Sound.takes_of("amb_town").is_empty():
 			out.append("chatter")
 	if burning or world.map.id == "town_smith" or _near_camp_fire():
 		out.append("fire")
 	return out
+
+
+## Who sings at this hour: birds by day, crickets by night; in spring the birds
+## alone, in high summer the crickets from the afternoon on, in autumn the last
+## of both, and nobody in winter.
+func _singers() -> Array[String]:
+	var out: Array[String] = []
+	var night := DayNight.is_night(GameState.world.steps)
+	var now := season()
+	if not night and now != "winter":
+		out.append("birds")
+	if now not in ["winter", "spring"] and (night or (now == "summer" and DayNight.minute_of(GameState.world.steps) >= 14 * 60)):
+		out.append("crickets")
+	return out
+
+
+## The season heard on the hero's map: "" where there is none, on the story's
+## nights and in a run held to the plain one.
+func season() -> String:
+	for name: String in Seasons.NAMES:
+		if Weather.of_season(world.map, name) >= 0.5:
+			return name
+	return ""
+
+
+## Whether it snows here so thickly that nothing else is heard.
+func snowed_in() -> bool:
+	return world.atmosphere != null and world.atmosphere.snowfall > SNOW_HEARD
+
+
+## Geese going over, high up, now and then of an autumn day.
+func _hear_geese() -> void:
+	if season() != "autumn" or DayNight.is_night(GameState.world.steps) or raining():
+		_geese = 0
+	elif _geese > 0:
+		_geese -= 1
+		Sound.play("goose", false, GEESE_PITCH, GEESE_DB)
+	elif _dice.randf() < GEESE_CHANCE:
+		_geese = GEESE_CALLS
+
+
+## The step a foot makes on `tile`, under `over`: in winter, the snow that lies
+## on the grass.
+func step_on(tile: String, over: String) -> String:
+	return Sound.step_for("snow") if tile in SNOWY and season() == "winter" else Sound.step_for(tile, over)
 
 
 ## A shower falling here now, enough to hear (PIX-224).
@@ -149,7 +209,8 @@ func raining() -> bool:
 ## the hero's own, or the map past a line, its sounds made ready ahead
 ## (Sound.warm_place, PIX-615).
 func place_at(map: MapData, cell: Vector2i) -> String:
-	return Sound.ambience_for(map.id, map.region_at(cell), DayNight.is_night(GameState.world.steps), raining() or rain_on_roof(map), Sound.near_river(map, cell))
+	var place := Sound.ambience_for(map.id, map.region_at(cell), DayNight.is_night(GameState.world.steps), raining() or rain_on_roof(map), Sound.near_river(map, cell))
+	return "winter" if map == world.map and snowed_in() else Sound.in_season(place, season())
 
 
 ## A shower on the roof of a village house (PIX-414): the inn on a rainy

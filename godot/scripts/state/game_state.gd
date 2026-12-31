@@ -119,7 +119,7 @@ var slot_note := ""
 ## then their own lines again. Not saved, as the deed isn't.
 var deed_told: Array[String] = []
 ## The day each villager last spoke of the rain or the night: once a day
-## each. Not saved.
+## each; and what each has said of the season (Almanac.word's key). Not saved.
 var sky_told := {}
 ## The hero's latest deed, for the village's talk (PIX-149, PIX-618): {kind:
 ## hunt | project | settler | choice | lamp | fall | lantern | festival | grudge | wayside

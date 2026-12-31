@@ -61,19 +61,22 @@ func set_night(view: MapView, night: bool) -> void:
 ## Every second (MapView.set_night), the evening's windows lit one by one
 ## before the lamps (DayNight.lit_before_night), then the street lamps.
 static func light_evening(view: MapView, night: bool) -> void:
+	# The hour as the season's sky has it: a winter's lamps are lit sooner.
+	var seen := DayNight.by_season(GameState.world.steps, Seasons.now(GameState))
+	var dark := night or (DayNight.is_night(seen) and not DayNight.is_night(GameState.world.steps))
 	# A pane a layer keeps dark (`dark`: the hall on the Night of Ash) stays so
 	# as the evening lights the rest one by one, and a wild camp's tent is dark
 	# while its pack is down (`spawn`, TentArt.pitch).
 	for pane in view.panes + view.hut_glows:
 		if is_instance_valid(pane):
-			_show(view, pane, not pane.get_meta("dark", false) and pane.get_meta("spawn", "") not in GameState.world.slain and (night or DayNight.lit_before_night(GameState.world.steps, pane.get_meta("cell", Vector2i(pane.position / TILE)))))
+			_show(view, pane, not pane.get_meta("dark", false) and pane.get_meta("spawn", "") not in GameState.world.slain and (dark or DayNight.lit_before_night(seen, pane.get_meta("cell", Vector2i(pane.position / TILE)))))
 	# Then the street lamps, one by one (DayNight.lamp_lit_before_night), or as
 	# somebody comes to them (`lit`, features/lamplighter); a lamp put out stays
 	# out.
 	if not night:
 		for lamp: Dictionary in view.lamps:
 			if is_instance_valid(lamp["flame"]) and not lamp.get("out", false):
-				var on: bool = lamp.get("lit", DayNight.lamp_lit_before_night(GameState.world.steps, lamp["cell"]))
+				var on: bool = lamp.get("lit", dark or DayNight.lamp_lit_before_night(seen, lamp["cell"]))
 				lamp["flame"].visible = on
 				_show(view, lamp["glow"], on)
 

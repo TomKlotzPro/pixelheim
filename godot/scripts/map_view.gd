@@ -174,6 +174,11 @@ var bare := {}
 ## And those round a camp's pieces (CampsLayer.clearing) or worn bare by its
 ## pack (Meadow.camped), where the workings and the patches may still lie.
 var clearing := {}
+## The small things on its ground (GroundLayer._small), each as it grows in
+## summer; the season they were last laid for, and the cells still to look at.
+var small_things := {}
+var turned_to := Vector4(0.0, 1.0, 0.0, 0.0)
+var turning: Array = []
 ## Field decor that blocks: cell -> Puny World tile.
 var solid_scatter := {}
 ## The field decor the drawing grew, cell -> what (Scatter.choice): the wheat,
@@ -537,3 +542,4 @@ func set_night(night: bool) -> void:
 		for layer: MapLayer in _layers.values():
 			layer.set_night(self, night)
 	LightsLayer.light_evening(self, night)
+	GroundLayer.turn_year(self)

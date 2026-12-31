@@ -7,6 +7,7 @@ shader_type canvas_item;
 #define water_life false
 #define waters_over false
 #define ground_life false
+#define year_life false
 #define ice_life false
 #define mire_patches false
 #define meadow_life false

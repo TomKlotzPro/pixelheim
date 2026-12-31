@@ -40,8 +40,8 @@ func test_the_trails_are_worn_from_end_to_end() -> void:
 
 
 ## The land's sheets (tools/hand/ground.py) hold what the shader counts on: a
-## row of inks a country, then the marks', the stones', each paving's and the
-## moss's.
+## row of inks a country, then the marks', the stones', each paving's, the
+## moss's, what burnt, and the year's grass and leaves.
 func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
 	var shader := FileAccess.get_file_as_string("res://shaders/meadow.gdshaderinc")
 	for sheet: String in Meadow.SHEETS:
@@ -49,10 +49,9 @@ func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
 	var rows := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_height() - Meadow.INKS_ROW
 	assert_string_contains(shader, "const int STONES_ROW = %d;" % Meadow.STONES_ROW)
 	assert_string_contains(shader, "const int INKS_ROW = %d;" % Meadow.INKS_ROW)
-	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 3 - Streets.LOOKS.size()))
-	assert_string_contains(shader, "const int LAND_MOSS = %d;" % (rows - 3))
-	assert_string_contains(shader, "const int LAND_STUBBLE = %d;" % (rows - 2))
-	assert_string_contains(shader, "const int LAND_CHAR = %d;" % (rows - 1))
+	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 7 - Streets.LOOKS.size()))
+	for i in 7:
+		assert_string_contains(shader, "const int LAND_%s = %d;" % [["MOSS", "STUBBLE", "CHAR", "SPRING", "AUTUMN", "WINTERED", "LEAVES"][i], rows - 7 + i])
 	assert_string_contains(shader, "const int SOIL_LOOK = %d;" % (Streets.LOOKS.find("soil") + 1))
 
 

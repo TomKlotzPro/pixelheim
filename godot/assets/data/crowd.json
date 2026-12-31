@@ -1,5 +1,5 @@
 {
-  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands: `needs`), on which days (plain, market or fete; when unsaid, every day but a festival's) and between which hours they are about, the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them.",
+  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands: `needs`), on which days (plain, market or fete; when unsaid, every day but a festival's) in which `seasons` (the calendar's; \"\" for a run without one) and between which hours they are about (`feast`: their hours on a season's feast, which has the festival's table and ring), the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them.",
   "folk": [
     {
       "id": "crowd_grocer",
@@ -90,7 +90,8 @@
       "pose": "sit",
       "ages": [3, 4],
       "hours": [12.5, 16.5],
-      "line": "That was the last bucket. It's always the last one until somebody has a bath."
+      "line": "That was the last bucket. It's always the last one until somebody has a bath.",
+      "seasons": ["", "spring", "autumn", "winter"]
     },
     {
       "id": "crowd_elder",
@@ -199,7 +200,77 @@
       "ages": [3, 4],
       "days": ["plain"],
       "hours": [10, 17],
-      "line": "Seven's lava. It was only hot until yesterday."
+      "line": "Seven's lava. It was only hot until yesterday.",
+      "seasons": [""]
+    },
+    {
+      "id": "crowd_kid_kite",
+      "sprite": "crowd_kid",
+      "mapId": "town",
+      "x": 52,
+      "y": 30,
+      "face": "right",
+      "pose": "task",
+      "ages": [1, 4],
+      "hours": [9, 18],
+      "line": "It was two aprons. Then it was a kite. Mum knows about one of the aprons.",
+      "seasons": ["spring"]
+    },
+    {
+      "id": "crowd_feet",
+      "sprite": "crowd_carrier",
+      "mapId": "town",
+      "x": 38,
+      "y": 27,
+      "face": "up",
+      "pose": "sit",
+      "ages": [1, 4],
+      "days": ["plain"],
+      "hours": [12.5, 16.5],
+      "line": "My feet have carried water all their lives. It's only fair it goes the other way.",
+      "seasons": ["summer"],
+      "seat": [634, 418],
+      "rise": -2
+    },
+    {
+      "id": "crowd_kid",
+      "sprite": "crowd_kid",
+      "mapId": "town",
+      "x": 45,
+      "y": 26,
+      "face": "down",
+      "pose": "task",
+      "ages": [3, 4],
+      "days": ["plain"],
+      "hours": [10, 17],
+      "line": "Seven's lava. It was only hot until yesterday.",
+      "seasons": ["summer"]
+    },
+    {
+      "id": "crowd_kid_leaves",
+      "sprite": "crowd_kid",
+      "mapId": "town",
+      "x": 53,
+      "y": 31,
+      "face": "left",
+      "pose": "task",
+      "ages": [1, 4],
+      "hours": [9, 17],
+      "line": "There's nobody in there. Don't look at the boot.",
+      "seasons": ["autumn"]
+    },
+    {
+      "id": "crowd_kid_snow",
+      "sprite": "crowd_kid",
+      "mapId": "town",
+      "x": 53,
+      "y": 31,
+      "face": "left",
+      "pose": "task",
+      "ages": [1, 4],
+      "hours": [9, 16.5],
+      "line": "It's you. The bag's real, so mind what you say in front of it.",
+      "seasons": ["winter"]
     },
     {
       "id": "crowd_busker",
@@ -226,7 +297,8 @@
       "ages": [1, 4],
       "days": ["fete"],
       "hours": [9, 1],
-      "line": "Everything on this table is hot, sweet or both."
+      "line": "Everything on this table is hot, sweet or both.",
+      "feast": [16.5, 23.5]
     },
     {
       "id": "crowd_tent_red",
@@ -267,7 +339,8 @@
       "ages": [1, 4],
       "days": ["fete"],
       "hours": [11, 1],
-      "line": "Mind your feet. Mine have stopped listening."
+      "line": "Mind your feet. Mine have stopped listening.",
+      "feast": [17.5, 23.5]
     },
     {
       "id": "crowd_ring_1",
@@ -281,7 +354,8 @@
       "ages": [1, 4],
       "days": ["fete"],
       "hours": [11, 1],
-      "line": "Mind your feet. Mine have stopped listening."
+      "line": "Mind your feet. Mine have stopped listening.",
+      "feast": [17.5, 23.5]
     },
     {
       "id": "crowd_ring_2",
@@ -295,7 +369,8 @@
       "ages": [1, 4],
       "days": ["fete"],
       "hours": [11, 1],
-      "line": "No buckets today. I hardly know what to do with my arms."
+      "line": "No buckets today. I hardly know what to do with my arms.",
+      "feast": [17.5, 23.5]
     },
     {
       "id": "crowd_ring_3",
@@ -309,7 +384,8 @@
       "ages": [1, 4],
       "days": ["fete"],
       "hours": [11, 1],
-      "line": "Mind your feet. Mine have stopped listening."
+      "line": "Mind your feet. Mine have stopped listening.",
+      "feast": [17.5, 23.5]
     },
     {
       "id": "settler_loras",
@@ -321,7 +397,8 @@
       "pose": "task",
       "ages": [1, 4],
       "days": ["fete"],
-      "hours": [6, 1]
+      "hours": [6, 1],
+      "feast": [6, 1]
     },
     {
       "id": "crowd_player",
@@ -335,7 +412,8 @@
       "ages": [1, 4],
       "days": ["fete"],
       "hours": [11, 1],
-      "line": "I know four tunes. After dark there are nine."
+      "line": "I know four tunes. After dark there are nine.",
+      "feast": [17, 23.5]
     },
     {
       "id": "crowd_river_elder",

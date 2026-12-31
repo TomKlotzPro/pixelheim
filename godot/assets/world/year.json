@@ -1,0 +1,9 @@
+{
+  "year_cask": {"at": [338, 0, 32, 30], "frames": 1, "foot": [16, 29]},
+  "year_flowers": {"at": [140, 0, 41, 67], "frames": 1, "foot": [20, 66]},
+  "year_harvest": {"at": [231, 0, 40, 40], "frames": 1, "foot": [21, 39]},
+  "year_kite": {"at": [0, 0, 35, 90], "frames": 4, "foot": [1, 89]},
+  "year_lantern": {"at": [301, 0, 37, 33], "frames": 1, "foot": [18, 32], "flame": [18, 21]},
+  "year_leaves": {"at": [181, 0, 50, 41], "frames": 1, "foot": [22, 40]},
+  "year_snowman": {"at": [271, 0, 30, 38], "frames": 1, "foot": [14, 37]}
+}

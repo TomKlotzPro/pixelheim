@@ -99,6 +99,8 @@ static func _plan_hamlet(view: MapView) -> void:
 	# And, of a market day, the stalls of the places that joined.
 	if view.data.id == "town" and market:
 		yards.append_array(MarketDay.guest_pieces(GameState.settlement, day))
+	# What the season has set out, and its feast.
+	yards.append_array(YearSquare.pieces(view.data.id, GameState.progression, GameState.settlement, day))
 	# What the crown has set down in a place of its realm.
 	yards.append_array(Realm.dressing(view.data.id, GameState.settlement))
 	# The farmland round its walls on the Reach, laid the same way.

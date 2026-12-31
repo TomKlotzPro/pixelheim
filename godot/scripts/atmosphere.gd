@@ -9,21 +9,31 @@ extends Node
 ## rain's veil and the colour mood); and what falls or drifts over the view, in the world - rain and its
 ## splashes, snow, the Ash's embers, the coast's salt spray - and the small
 ## life of the world (PIX-225, Motes): fireflies, dawn's mist (PIX-526),
-## falling leaves, a room's dust, and the bursts the world asks for (dust
+## falling leaves, a room's dust, the season's own (petals, autumn's leaves,
+## winter's snow), and the bursts the world asks for (dust
 ## and splashes underfoot, sparks off armour). With reduced motion nothing
 ## falls, rises or blows; the dawn's mist still lies there, still.
 
 var world: World
-## How much of each air (Weather.KINDS), 0..1, and of the rain; and how much
-## snow falls: none under the northern lights, whose nights are clear.
+## How much of each air (Weather.KINDS), 0..1, and of the rain; how much snow
+## falls at the Frostgate: none under the northern lights, whose nights are
+## clear; and how much of winter's anywhere else (Weather.snow_at).
 var weights := {}
 var rain := 0.0
 var snowing := 0.0
+var snowfall := 0.0
 var air := ""
 var _map_of: MapData
 ## What falls or drifts, by name: "splashes", "snow", "embers", "ash", "spray",
-## "fireflies", "leaves", "room_dust". The rain's drops are the air's pass's.
+## "fireflies", "leaves", "room_dust"; and LATER's, once they have fallen. The
+## rain's drops are the air's pass's.
 var particles := {}
+## What is made the first time it falls: a particle system draws from the game's
+## dice as it's made, and one made up front shifted every seeded harness fight
+## after it (PIX-308).
+var _later: Dictionary[String, Callable] = {
+	"ash": _ash, "petals": Motes.make_petals, "fallen_leaves": Motes.make_fallen_leaves, "flakes": snow.bind(150), "big_flakes": _big_flakes,
+}
 ## Dawn's mist (PIX-526): how thick it lies, how many misty cells round the
 ## view its banks rise from (Motes.mist_points) and whether they lie still
 ## (Reduce motion); drawn bank by bank, every other one on the ground under
@@ -117,6 +127,8 @@ func _process(delta: float) -> void:
 		var want := 1.0 if kind == air else 0.0
 		weights[kind] = want if arrived else move_toward(weights[kind], want, AIR_EASE * delta)
 	rain = wet if arrived else move_toward(rain, wet, RAIN_EASE * delta)
+	var snows := Weather.snow_at(GameState.world.steps) if Weather.snows_in(map) else 0.0
+	snowfall = snows if arrived else move_toward(snowfall, snows, RAIN_EASE * delta)
 	snowing = weights["frost"] * (1.0 - NorthernLights.now()) * (1.0 - Blizzard.open_sky)
 	_shade()
 	_fall(arrived)
@@ -167,7 +179,7 @@ func _shade() -> void:
 	var mood := Weather.mood(weights, lights.dark)
 	var air_pass: ColorRect = lights.air
 	var well: Dictionary = world.view.well if world.view != null else {}
-	var calm := well.is_empty() and rain < 0.001 and weights.values().all(func(w: float) -> bool: return w < 0.001) and absf(float(mood[1]) - 1.0) < 0.005
+	var calm := well.is_empty() and rain < 0.001 and not Weather.heat(world.map, air, GameState.world.steps) and weights.values().all(func(w: float) -> bool: return w < 0.001) and absf(float(mood[1]) - 1.0) < 0.005
 	air_pass.visible = not calm
 	if calm:
 		return
@@ -180,6 +192,8 @@ func _shade() -> void:
 		shader.set_shader_parameter(kind, weights[kind])
 	# In the storm up to the Frostgate frost on the view is the hero's own cold.
 	shader.set_shader_parameter("frost", weights["frost"] * (1.0 - Blizzard.blows))
+	if Weather.heat(world.map, air, GameState.world.steps):
+		shader.set_shader_parameter("ash", 1.0)
 	shader.set_shader_parameter("rain", rain)
 	shader.set_shader_parameter("gale", lights.gale)
 	var shaft := world.lights.shaft
@@ -201,8 +215,15 @@ func _fall(arrived: bool) -> void:
 	var view: Array[Vector2] = world.lights.world_view()
 	var still: bool = GameState.settings.reduce_motion
 	var map: MapData = world.map
+	# A season just begun already shows what it lets fall.
+	var drifts := float(Weather.DRIFTS.get(air, 0.0)) * (1.0 - 0.5 * rain)
+	var begun := func(season: String) -> float: return drifts * pow(Weather.of_season(map, season), 0.4)
+	var thick := maxf(0.0, inverse_lerp(Weather.LIGHT_SNOW, 1.0, snowfall))
 	var amounts := {
-		"splashes": rain, "snow": snowing,
+		"splashes": rain,
+		# Thick, it falls in all three; light, in the few alone.
+		"snow": maxf(snowing, thick), "flakes": minf(snowfall / Weather.LIGHT_SNOW, 1.0), "big_flakes": thick,
+		"petals": begun.call("spring"), "fallen_leaves": begun.call("autumn"),
 		"embers": weights["ash"], "ash": weights["ash"], "spray": weights["coast"],
 		"fireflies": Motes.fireflies(map, air, world.lights.dark, rain) * (1.0 - FireflyNights.now() if map != null and map.id == FireflyNights.MAP else 1.0),
 		"leaves": weights["woods"] * (1.0 - 0.5 * rain),
@@ -215,16 +236,14 @@ func _fall(arrived: bool) -> void:
 	# The mist rises anew on a new map only, not as the ash comes late (below):
 	# the first step into the Ash by the river at dawn made it jump.
 	var new_map := arrived
-	# The Ash's ash (PIX-308) made the first time it's breathed: a particle
-	# system draws from the game's dice as it's made, and one made up front
-	# shifted every seeded harness fight after it.
-	if amounts["ash"] > 0.05 and not particles.has("ash"):
-		var ash := _ash()
-		ash.emitting = false
-		ash.z_index = Z
-		world.add_child(ash)
-		particles["ash"] = ash
-		arrived = true
+	for name: String in _later:
+		if amounts[name] > 0.05 and not particles.has(name):
+			var made: CPUParticles2D = _later[name].call()
+			made.emitting = false
+			made.z_index = Z
+			world.add_child(made)
+			particles[name] = made
+			arrived = true
 	for name: String in particles:
 		var node: CPUParticles2D = particles[name]
 		var amount: float = amounts[name]
@@ -449,14 +468,26 @@ static func _splashes() -> CPUParticles2D:
 
 ## Snow: big and small flakes drifting down on the wind, each white over a
 ## cold blue pixel, so it shows against the snow on the ground too.
-static func snow() -> CPUParticles2D:
-	var node := Motes.over_view(340, 6.0, Vector2(0.3, 1.0), 25.0, Vector2(10, 22), Vector2(3, 4))
+static func snow(flakes := 340) -> CPUParticles2D:
+	var node := Motes.over_view(flakes, 6.0, Vector2(0.3, 1.0), 25.0, Vector2(10, 22), Vector2(3, 4))
 	var flake := Image.create(1, 2, false, Image.FORMAT_RGBA8)
 	flake.set_pixel(0, 0, Color.WHITE)
 	flake.set_pixel(0, 1, Color(0.55, 0.65, 0.82, 0.85))
 	node.texture = ImageTexture.create_from_image(flake)
 	node.scale_amount_min = 1.0
 	node.scale_amount_max = 2.0
+	return node
+
+
+## The near flakes of a thick snow: big, quick, and slanting on its wind.
+static func _big_flakes() -> CPUParticles2D:
+	var node := snow(190)
+	node.lifetime = 4.0
+	node.direction = Vector2(0.7, 1.0)
+	node.initial_velocity_min = 34.0
+	node.initial_velocity_max = 58.0
+	node.scale_amount_min = 2.0
+	node.scale_amount_max = 3.0
 	return node
 
 

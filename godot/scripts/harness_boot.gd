@@ -45,6 +45,14 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 	# stepped frames (tools/flows.sh), a flow is the same run each time.
 	# `--dice N` throws others: a balance pass measures a fight over several.
 	seed(GameState.HARNESS_SEED + int(flags.value("--dice", "0")))
+	# `--season winter:0.4`, or the day's own with `--calendar`; else the summer
+	# every flow was written for.
+	var season := flags.value("--season", "" if flags.has("--calendar") else Seasons.PLAIN)
+	Seasons.held = season.get_slice(":", 0)
+	Seasons.held_share = float(season.get_slice(":", 1)) if ":" in season else 1.0
+	if Seasons.held != "" and Seasons.held not in Seasons.NAMES:
+		push_error("--season: no season %s" % Seasons.held)
+		Seasons.held = Seasons.PLAIN
 	var own := flags.has("--slot")
 	if not own:
 		state.settings.path = "user://no-settings.cfg"

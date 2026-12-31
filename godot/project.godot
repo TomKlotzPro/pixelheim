@@ -181,6 +181,13 @@ ground_wet={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+; How much of spring's, summer's, autumn's and winter's look the land has now,
+; adding up to 1 (Seasons.now); set each frame by scripts/light_rig.gd. What
+; has no seasons (the Frostgate, a room, a cave) must not read it.
+season={
+"type": "vec4",
+"value": Vector4(0, 1, 0, 0)
+}
 
 [rendering]
 

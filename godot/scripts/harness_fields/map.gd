@@ -98,6 +98,13 @@ func field_scorch() -> String:
 	return ",".join(parts)
 
 
+func field_season() -> String:
+	if not (flags.has("--season") or flags.has("--calendar")):
+		return ""
+	var day := Gathering.day_of(GameState.world.steps)
+	return "%s %.2f" % [Seasons.on(world.map.id, day), Seasons.share(day, fposmod(GameState.world.steps, DayNight.DAY_CYCLE_STEPS))]
+
+
 func field_shadows() -> String:
 	var view: MapView = world.view
 	if view == null or not view.layers.has("shadows"):
