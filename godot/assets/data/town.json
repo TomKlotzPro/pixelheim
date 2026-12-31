@@ -550,7 +550,7 @@
           "name": "Armour Stand",
           "cost": 350,
           "tier": 1,
-          "changes": "A wooden figure just your height, for an outfit to hang on.",
+          "changes": "An oak stand just your height, for an outfit to hang on.",
           "gives": "A whole outfit kept ready at home, weighing nothing, and changed into in one go.",
           "buff": {}
         },
