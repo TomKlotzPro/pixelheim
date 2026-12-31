@@ -187,38 +187,96 @@
     },
     {
       "id": "town_crimson",
-      "bare": true,
       "mapId": "town",
       "door": [76, 36],
       "name": "The cat's house",
-      "shell": "alchemist",
+      "says": "The cat's house. One wipes one's feet.",
+      "size": [24, 13],
+      "floor": "stone",
+      "sheet": "indoors_fields",
+      "shell": "crimson",
       "yard": {
         "land": "grass",
-        "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "paving": {"2": "setts"},
+        "things": [
+          ["flowerbed_red", 5.4, 13.9],
+          ["flowerbed_red_2", 11.4, 13.9],
+          ["bush_2", -1.0, 5.2],
+          ["bush_1", 25.0, 5.6],
+          ["planter_3", -0.4, 10.4],
+          ["planter_3", 24.6, 10.8],
+          ["flowerbed_red", 18.2, 13.9]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_crimson", 4, 0],
+        ["gallery", 7, 0, 4],
+        ["mouse_door", 13, 0, 8],
+        ["window_balcony", 18, 0, 8],
+        ["rug_crimson", 11, 4, 8],
+        ["mat_wages", 7, 10, 8],
+        ["bed_valet", 2, 2],
+        ["screen_crimson", 3, 3, 1],
+        ["hearth_crimson", 15, 2],
+        ["dais_cushion", 15, 5],
+        ["lamp_lace", 13, 4],
+        ["lamp_lace", 19, 4],
+        ["cover_right", 12, 5, 0, -5],
+        ["cover_slipped", 12, 7, 1, 3],
+        ["cover_left", 20, 5, 0, -5],
+        ["cover_left", 20, 7, -1, 3],
+        ["cover_back", 14, 8],
+        ["cover_back", 18, 8, 3, 1],
+        ["table_laid", 5, 6],
+        ["vitrine", 2, 8]
       ],
-      "folk": [{"who": "town_cat", "hours": [19, 6], "x": 8, "y": 5, "face": "down"}]
+      "folk": [
+        {
+          "who": "town_cat",
+          "hours": [19, 6],
+          "x": 14,
+          "y": 6,
+          "face": "down",
+          "seat": [264, 112],
+          "rise": 20,
+          "lines": ["The cat opens one eye. You may stay. You may not sit."]
+        },
+        {
+          "id": "home_crimson_valet",
+          "sprite": "valet",
+          "hours": [6, 13],
+          "x": 10,
+          "y": 4,
+          "face": "down",
+          "line": "The household is on the square, in the sun, and is not to be disturbed. One may leave a card."
+        },
+        {
+          "id": "home_crimson_valet_noon",
+          "sprite": "valet",
+          "hours": [13, 19],
+          "x": 10,
+          "y": 9,
+          "face": "left",
+          "line": "My wages are left on the doormat every morning, in mice. I have drawn my conclusions."
+        },
+        {
+          "id": "home_crimson_valet_evening",
+          "sprite": "valet",
+          "hours": [19, 22.5],
+          "x": 7,
+          "y": 7,
+          "face": "down",
+          "line": "Dinner was at seven. We do not discuss what it was."
+        },
+        {"id": "home_crimson_valet_abed", "sprite": "valet", "hours": [22.5, 6], "bed": [2, 2], "line": "The valet is asleep, at attention."}
+      ],
+      "tucked": [["screen_crimson", "window_crimson"], ["screen_crimson", "bed_valet"]],
+      "reads": {
+        "gallery": "Four generations. The likeness is mostly in the way they look at your boots.",
+        "mouse_door": "A very small door in the skirting, and a card: \"Kindly ring and wait.\" Nobody has ever rung twice.",
+        "table_laid": "Laid for one. The fork has its own cushion. It has never been used. Neither has the fork.",
+        "dais_cushion": "One ginger hair on the velvet. The valet leaves that one where it is. He's had the others framed."
+      }
     }
   ]
 }

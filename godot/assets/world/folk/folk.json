@@ -119,5 +119,6 @@
   "gudrun": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
   "osmund": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4},
   "prudence": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
-  "tilly": {"build": "child", "task": 4, "fps": 4, "stride": 4}
+  "tilly": {"build": "child", "task": 4, "fps": 4, "stride": 4},
+  "valet": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4}
 }

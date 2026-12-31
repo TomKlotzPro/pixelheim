@@ -4,3 +4,5 @@ homes-fields-kite-evening | --map town_kite --at 8,7 --town-tier 4 --day 4 --hou
 homes-fields-kite-abed | --map town_kite --at 8,7 --town-tier 4 --day 4 --hour 23:30 | household=home_kite_aunt,home_kite_cat,kid_nell:abed | homes rooms
 homes-fields-pairs | --map town --at 57,27 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_pairs cell=\(11,.[78]\) household=home_pairs_maid | homes rooms
 homes-fields-pairs-evening | --map town_pairs --at 11,7 --town-tier 4 --settlers fenn --day 4 --hour 20:30 | household=home_pairs_watch,settler_fenn | homes rooms
+homes-fields-crimson | --map town --at 76,38 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_crimson cell=\(8,.[89]\) household=home_crimson_valet | homes rooms
+homes-fields-crimson-evening | --map town_crimson --at 9,8 --town-tier 4 --day 4 --hour 20:30 | household=home_crimson_valet_evening,town_cat | homes rooms

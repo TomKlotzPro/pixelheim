@@ -6,6 +6,8 @@ from furniture import *
 from kit import grow, move, noise, poly, rng
 from rooms import GLASS_IN, grid_of
 
+RAMP_JET = C('jet', 0) // 8
+
 LINEN = {q: C('plaster', int(q)) for q in '12345'}
 
 
@@ -594,7 +596,7 @@ def rug_pairs():
     for x in range(12, w // 2 + 4, 12):
         for y in (4, h - 5):
             for a in (x, w - x - 1):
-                c.map(a - 1, y - 1, ['.3.', '323', '.3.'] if x % 24 else ['m.m', '.m.', 'm.m'], {'3': C('madder', 3), '2': C('gilt', 3), 'm': C('leaf', 2)})
+                c.map(a - 1, y - 1, ['.3.', '323', '.3.'] if x % 24 else ['.m.', 'm.m', '.m.'], {'3': C('madder', 3), '2': C('gilt', 3), 'm': C('leaf', 2)})
     for y in range(16, h - 12, 11):
         for a in (3, w - 6):
             c.map(a, y, ['.3.', '323', '.3.'], {'3': C('madder', 3), '2': C('gilt', 3)})
@@ -610,13 +612,346 @@ def rug_pairs():
     return c, {'foot': [c.w // 2, c.h - 1], 'cells': [9, 4], 'flat': True}
 
 
+# ---- the crimson house, which is the cat's
+
+DAMASK = ['....33....', '...3333..3', '.33333333.', '...3333..3', '....33....']   # a leaf, till one looks: it swims
+
+
+def crimson_wall(c):
+    """Crimson silk in broad stripes over black lacquer, every line of it gilt. The small figure in the silk is a fish."""
+    yy, xx = grid_of(c)
+    c.fill(yy >= 0, 'wine', 1); c.fill(xx % 40 >= 20, 'wine', 2)
+    for i, x in enumerate(range(5, c.w - 8, 20)):
+        for y in (7, 14) if i % 2 else (11,):
+            c.map(x, y, DAMASK, {'3': C('wine', 3 if i % 2 else 2)}, i % 4 == 1)
+    c.rect(0, 0, c.w - 1, 3, C('jet', 1)); c.rect(0, 0, c.w - 1, 0, C('gilt', 3)); c.rect(0, 3, c.w - 1, 3, C('gilt', 2)); c.rect(0, 4, c.w - 1, 4, C('gilt', 0)); c.rect(0, 5, c.w - 1, 5, C('wine', 0))
+    for x in range(2, c.w, 6):
+        c.rect(x, 1, x + 2, 1, C('gilt', 1))
+    c.rect(0, 20, c.w - 1, 20, C('gilt', 3)); c.rect(0, 21, c.w - 1, 21, C('gilt', 1)); c.rect(0, 22, c.w - 1, 31, C('jet', 1)); c.rect(0, 22, c.w - 1, 22, C('jet', 0))
+    for x in range(4, c.w - 10, 40):
+        c.rect(x, 24, x + 31, 28, C('gilt', 1)); c.rect(x + 1, 25, x + 30, 27, C('jet', 1)); c.rect(x, 24, x + 11, 24, C('gilt', 3)); c.rect(x + 2, 25, x + 8, 25, C('jet', 3))
+    c.rect(0, 30, c.w - 1, 30, C('jet', 3)); c.rect(0, 31, c.w - 1, 31, C('jet', 0))
+
+
+def crimson_floor(c, worn):
+    """Pale marble in great squares, a crimson stone let in at every corner, polished each morning by somebody who then walks round it."""
+    yy, xx = grid_of(c)
+    w, h = 40, 28
+    x, y = xx + 20, yy + 12
+    c.fill(yy >= 0, 'stone', 4); c.fill((x // w + y // h) % 2 == 0, 'ash', 4)
+    g = rng(88)
+    for _ in range(26):                                                        # veins
+        a, b = int(g.integers(4, c.w - 30)), int(g.integers(4, c.h - 12))
+        n, up = int(g.integers(9, 24)), int(g.choice([-1, 1]))
+        c.line(a, b, a + n, max(1, b + up * n // 3), C('stone', 3) if g.random() < .6 else C('ash', 3)); c.line(a + n, max(1, b + up * n // 3), a + n + 5, max(1, b + up * n // 3 + 1), C('ash', 3))
+    c.fill((x % w == 0) | (y % h == 0), 'stone', 3)
+    c.fill(((x % w == 1) | (y % h == 1)) & (x % w != 0) & (y % h != 0), 'stone', 5)
+    dx, dy = np.minimum(x % w, w - x % w), np.minimum(y % h, h - y % h)
+    c.fill(dx + 1.35 * dy <= 6.8, 'stone', 3); c.fill(dx + 1.35 * dy <= 5.6, 'wine', 1); c.fill((dx + 1.35 * dy <= 5.6) & (y % h > h / 2), 'wine', 2)
+    shine = ((xx + yy * 1.5) % 176 < 15) | (np.abs((xx + yy * 1.5) % 176 - 22) < 2)
+    c.shade(shine & (dx + 1.35 * dy > 6.8) & (x % w != 0) & (y % h != 0), 1)
+
+
+VELVET = {**coloured('red', -1), 'g': C('gilt', 3), 'h': C('gilt', 2), 'i': C('gilt', 1)}
+
+
+def window_crimson(balcony):
+    """Crimson velvet, lined, corded and fringed. In the one that gives on the balcony, iron lace; and a curtain that has met the owner."""
+    c = Cel(50, 34)
+    low = 29 if balcony else 24
+    c.rect(6, 5, 43, low + 1, C('jet', 1)); c.rect(6, 5, 6, low + 1, C('gilt', 2)); c.rect(43, 5, 43, low + 1, C('gilt', 1))
+    glass(c, 8, 7, 23, low - 1, 91, (8, 7)); glass(c, 26, 7, 41, low - 1, 92, (8, 7))
+    c.rect(24, 6, 25, low, C('jet', 2)); c.rect(24, 6, 24, low, C('gilt', 2))
+    if balcony:                                                                # the lace, black on the sky
+        for x in range(8, 42, 6):
+            c.map(x, 20, ['kkkkkk', 'k.kk.k', '.k..k.', 'k.kk.k', 'k.kk.k', '.k..k.', 'kkkkkk'], {'k': (C('blackiron', 1), C('ink', 0))})
+        c.rect(24, 6, 25, low, C('jet', 2)); c.rect(24, 6, 24, low, C('gilt', 2)); c.dot(23, 18, C('gilt', 3)); c.dot(26, 18, C('gilt', 3))
+    else:
+        c.rect(4, 25, 45, 27, C('jet', 2)); c.rect(4, 25, 45, 25, C('gilt', 3)); c.rect(4, 27, 45, 27, C('jet', 0))
+    fall = ['3323323323', '3233233232', '3233232322', '323323232.', '323232322.', '32332322..', '32323222..', '3233232...', '323232....', '32323.....', '3232......', '3232......', 'ghgh......', 'hihi......', '3322......', '32322.....', '32332.....', '323232....', '323232....', '323232....', '323232....', '323232....', 'ghghgh....']
+    torn = fall[:16] + ['3233.2....', '323.32....', '32.23.....', '3.2.3.....', '3.2..2....', '2..2......', '....2.....']
+    c.map(3, 7, fall, VELVET); c.map(37, 7, torn if balcony else fall, VELVET, True)
+    c.rect(2, 2, 47, 6, C('red', 1)); c.rect(2, 2, 47, 2, C('gilt', 4)); c.rect(2, 3, 47, 3, C('gilt', 2)); c.rect(2, 6, 47, 6, C('red', 0))
+    for x in range(4, 46, 14):                                                 # the swag
+        for i in range(13):
+            y = 6 + int(round(4 * np.sin(np.pi * (i + .5) / 13)))
+            c.rect(x + i, 5, x + i, y, C('red', 2 if 1 < i < 5 else 1)); c.dot(x + i, y + 1, C('gilt', 3 if i < 7 else 2))
+    c, said = hang(c, 3)
+    return c, dict(said, panes=[10, 8, 34, low - 7])
+
+
+CATS = {  # in profile, as one is painted for the family: an ear for the wind, a ruff, a sash, pearls
+    'ruff': ['...4..3...', '..444433..', '.44444433.', '.444k4433.', '444444333.', '.44443332.', '..443332..', '.wWwWwWw..', 'WwWwWwWwW.', '.44443333.', '444433333.', '4444333332'],
+    'sash': ['..3...3...', '..44.443..', '.44444443.', '44k4444433', '.444444433', '..44444433', '...4444433', '..44444333', '.4r4443333', '.44rr43332', '444o4r3332', '44444rr322'],
+    'pearls': ['...3..4...', '..334444..', '.33444444.', '.3344k444.', '.334444444', '..3344444.', '...33444..', '..wWwWw...', '..3w4W4w..', '.3344w444.', '3334444444', '3334444444'],
+    'plain': ['.4....4...', '.44..444..', '.44444444.', '444k44444.', '444444443.', '.44444433.', '..444433..', '...4443...', '..44443...', '.4444433..', '.4444433..', '444444333.']}
+
+
+def sitter(c, x0, y0, x1, y1, name, ramp, by=0, oval=False, flip=False):
+    """An ancestor in oils: a gilt frame, dark varnish, and a look."""
+    yy, xx = grid_of(c)
+    if oval:
+        r = np.hypot((xx - (x0 + x1) / 2) / ((x1 - x0 + 1) / 2), (yy - (y0 + y1) / 2) / ((y1 - y0 + 1) / 2))
+        out, inner = r <= 1, r <= .74
+    else:
+        out = (xx >= x0) & (xx <= x1) & (yy >= y0) & (yy <= y1); inner = (xx >= x0 + 3) & (xx <= x1 - 3) & (yy >= y0 + 3) & (yy <= y1 - 3)
+    c.fill(out, 'gilt', 2); c.fill(out & ~move(out, 1, 1), 'gilt', 4); c.fill(out & ~move(out, -1, -1), 'gilt', 1)
+    c.fill(grow(inner) & ~inner, 'gilt', 1); c.fill(inner, 'cocoa', 0); c.fill(inner & (yy < (y0 + y1) / 2 + 2) & (np.abs(xx - (x0 + x1) / 2) < 5), 'umber', 0)
+    rows = CATS[name]
+    x, y = (x0 + x1 + 1) // 2 - 5, y1 - 2 - len(rows)
+    n = Cel(c.w, c.h)
+    n.map(x, y, rows, {**coloured(ramp, by), 'k': C('gilt', 4), 'w': C('ivory', 2), 'W': C('plaster', 4), 'r': C('red', 2), 'o': C('gilt', 3)}, flip)
+    c.c = np.where(n.a & inner, n.c, c.c)
+    if not oval:
+        c.map((x0 + x1) // 2 - 1, y0 - 1, ['.44.', '4332'], coloured('gilt'))
+
+
+def gallery():
+    """Four generations. The founder in the middle, in her sash; her son in a ruff; the aunt who married well; and the present one, unfinished: they left."""
+    c = Cel(98, 34)
+    sitter(c, 3, 9, 20, 26, 'ruff', 'chestnut')
+    sitter(c, 25, 5, 46, 27, 'sash', 'soot', -1)
+    sitter(c, 51, 6, 70, 27, 'pearls', 'silver', -1, True)
+    sitter(c, 75, 9, 92, 26, 'plain', 'amber', -1, False, True)
+    return hang(c, 6)
+
+
+def mouse_door():
+    """In the skirting, a door for somebody four inches high: panelled, painted, a brass knob, a bell-pull, a step to wipe one's feet on. A card."""
+    c = Cel(18, 34)
+    c.map(3, 20, ['..ghhi..', '.gjjjji.', 'gjrrrrji', 'gjr1r1ji', 'gjr1r1ji', 'gjrrrrji', 'gjr1rgji', 'gjr1r1ji', 'gjr1r1ji', 'gjrrrrji', '55555554', '44444444'],
+          {'g': C('gilt', 4), 'h': C('gilt', 3), 'i': C('gilt', 1), 'j': C('jet', 0), 'r': C('red', 1), '1': C('red', 0), '5': C('stone', 5), '4': C('stone', 3)})
+    c.map(12, 21, ['.555', '5kk5', '55k5', '5555'], {'5': C('plaster', 5), 'k': C('ivory', 1)}); c.map(13, 26, ['g', 'g', 'h', 'r', 'r'], VELVET | {'r': C('red', 2)})
+    return hang(c, 1)
+
+
+def hearth_crimson(frame):
+    """Black marble and gilt, and a glass over it so that whoever is on the cushion may watch the door without turning round."""
+    c, yy, xx = canvas(58, 68)
+    foot, mid = 65, 28.5
+    frame_ = (np.abs(xx - mid) <= 18) & (yy >= 8) & (yy <= 36) | (np.hypot((xx - mid) / 18.4, (yy - 11) / 9.5) <= 1) & (yy <= 11)
+    pane = move(frame_, 3, 0) & move(frame_, -3, 0) & move(frame_, 0, 3)
+    c.fill(frame_, 'gilt', 2); c.fill(frame_ & ~move(frame_, 1, 1), 'gilt', 4); c.fill(frame_ & ~move(frame_, -1, 0), 'gilt', 1); c.fill(grow(pane) & ~pane & (yy < 36), 'gilt', 1)
+    c.fill(pane, 'slate', 2); c.fill(pane & (yy > 20), 'wine', 1); c.fill(pane & (yy > 29), 'wine', 0)
+    c.fill(pane & (np.abs((xx - 22) + (yy - 14) * .9) < 3), 'mist', 3); c.fill(pane & (np.abs((xx - 29) + (yy - 14) * .9) < 1.1), 'mist', 2)
+    c.map(22, 0 + 1, ['.....44.....', '..4.4334.3..', '.43443323322', '4334433223221', '.33323322221.'], coloured('gilt'))
+    c.rect(4, 41, 53, foot, C('jet', 1)); c.rect(4, 41, 4, foot, C('jet', 3)); c.rect(52, 41, 53, foot, C('jet', 0))
+    for a, b, n in ((6, 58, 7), (45, 46, 6), (22, 43, 9), (8, 47, 4)):
+        c.line(a, b, a + n, b - 2, C('jet', 3)); c.dot(a + n + 1, b - 2, C('ash', 2))
+    for x in (7, 45):                                                          # gilt sheaves down its sides
+        c.map(x, 44, ['.43..32.', '4332.322', '.33232..', '..332...', '..32....', '..32....', '..22....', '..32....', '..32....', '..21....', '.4322...', '.3221...'], coloured('gilt'), x > 30)
+    mouth = (xx >= 16) & (xx <= 41) & (yy <= foot - 2) & (yy > 45) & ~((yy < 49) & (np.abs(xx - mid) > 8 + (yy - 45) * 1.4))
+    c.fill(grow(grow(mouth)) & ~mouth & (yy > 43), 'gilt', 2); c.fill(grow(grow(mouth)) & ~grow(mouth) & (yy > 43) & (xx < mid), 'gilt', 4); c.fill(mouth, 'ink', 0)
+    q = np.hypot((xx - mid) / 16, (yy - 63) / 17) + (noise(68, 58, 5, 27) - .5) * .2
+    for r, t in ((1.0, 0), (.76, 1), (.5, 2)):
+        m = mouth & (q < r)
+        c.fill(m, 'ember', t); c.glow = np.where(m, C('ember', t), c.glow)
+    brick = mouth & (q < .95) & ((yy % 4 == 1) | ((xx + yy // 4 * 4) % 8 == 0))
+    c.c = np.where(brick, shift(c.c, -1), c.c)
+    coals(c, 19, 38, foot - 5, foot - 3, frame, 43)
+    for x, k in ((-4, 1), (5, 4)):
+        fire(c, mid + x, foot - 6, frame + k, .8, HEARTH)
+    lay(c, lambda n: (rod(n, [(20, foot - 6), (37, foot - 4)], 1.2, OAK, 2), rod(n, [(24, foot - 4), (38, foot - 7)], 1.1, OAK, 1)), line=(OAK, 0))
+    for x in (18, 39):                                                         # the firedogs sit very straight
+        c.map(x - 1, foot - 13, ['4.3', '443', '432', '.32', '432', '432', '432', '432', '4321', '3221'], coloured('gilt'), x > 30)
+    c.rect(2, 37, 55, 41, C('jet', 2)); c.rect(2, 37, 55, 37, C('jet', 4)); c.rect(2, 40, 55, 40, C('gilt', 2)); c.rect(2, 41, 55, 41, C('jet', 0)); c.rect(2, 38, 2, 40, C('jet', 3)); c.line(24, 38, 33, 39, C('ash', 2))
+    vase = ['.43.', '..3.', '3221', '3221', '2211', '.21.', '.32.']
+    for x in (5, 48):
+        lay(c, lambda n: n.map(x, 30, vase, coloured('red')), line=('jet', 0)); c.rect(x, 32, x + 3, 32, C('gilt', 3))
+    f, g = candle(c, 13, 36, 6, frame), candle(c, 43, 36, 4, frame + 2)
+    lay(c, lambda n: n.map(24, 31, ['..4444..', '.455553.', '4555k552', '4555k552', '455kk552', '.355552.', '33333332'], coloured('gilt') | {'5': C('plaster', 5), 'k': C('jet', 1)}), line=('jet', 0))   # it strikes at mealtimes only
+    c.rect(1, foot - 2, 56, foot, C('jet', 2)); c.rect(1, foot - 2, 56, foot - 2, C('jet', 4)); c.rect(1, foot, 56, foot, C('jet', 0))
+    return c, f, g
+
+
+def dais_cushion():
+    """The only seat in the house. Goose down, crimson velvet, gold cord, four tassels, a step to be looked at from; and one ginger hair."""
+    c, yy, xx, cx, y1 = piece(3, 2, 2)
+    mid = c.w / 2 - .5
+    for ry, dy, t in ((11, 0, 3), (11, -4, 5)):                                 # the step, round, in white marble
+        m = ellipse(c.h, c.w, mid, y1 - 11 + dy, 23.4, ry)
+        c.fill(m, 'plaster', t); c.fill(m & (xx > mid + 14), 'ivory', 2 if dy == 0 else 3)
+        if dy:
+            c.fill(m & ~move(m, 0, -1), 'gilt', 2); c.fill(m & move(m, 0, -1) & ~move(m, 0, 1) & (xx < mid), 'plaster', 5)
+    c.fill(ellipse(c.h, c.w, mid, y1 - 15, 19.5, 7.6), 'ivory', 2); c.fill(ellipse(c.h, c.w, mid, y1 - 15, 18.6, 7), 'plaster', 4)
+    for x in (12, c.w - 15):                                                   # the stand's feet
+        c.map(x, y1 - 16, ['43', '43', '32', '21'], coloured('gilt'))
+    c.rect(11, y1 - 18, c.w - 12, y1 - 16, C('gilt', 2)); c.rect(11, y1 - 18, c.w - 12, y1 - 18, C('gilt', 4)); c.rect(11, y1 - 16, c.w - 12, y1 - 16, C('gilt', 1))
+    puff = np.abs((xx - mid) / 17.5) ** 3 + np.abs((yy - (y1 - 23)) / 7.4) ** 3 <= 1
+
+    def down(n):
+        n.fill(puff, 'red', 1); n.fill(puff & (yy < y1 - 21), 'red', 2); n.fill(puff & ~move(puff, 1, 1) & (yy < y1 - 22), 'red', 3); n.fill(puff & (yy > y1 - 18), 'red', 0)
+        n.fill(np.hypot((xx - mid) / 10.5, (yy - (y1 - 24.5)) / 3.3) <= 1, 'red', 1); n.fill(np.hypot((xx - mid + 1) / 7, (yy - (y1 - 25.2)) / 1.8) <= 1, 'wine', 1)
+        n.fill(puff & (np.abs(yy - (y1 - 20) - ((xx - mid) / 12) ** 2 * -1.2) < .7), 'gilt', 3)
+        n.line(int(mid) + 5, y1 - 25, int(mid) + 8, y1 - 26, C('amber', 3))
+    lay(c, down)
+    for x, way in ((4, False), (c.w - 8, True)):
+        for y in (y1 - 28, y1 - 19):
+            lay(c, lambda n: n.map(x, y, ['.44.', '4332', '.33.', '4332', '4.32'], coloured('gilt'), way), line=('wine', 0))
+    return stand(c, 3, 2)
+
+
+def chair_cover(kind):
+    """A chair under its cover. One knows it is gilt by its feet, and crimson because one cover has slipped, and nobody has been told."""
+    c, yy, xx, cx, y1 = piece(1, 1, 21, 4)
+    w = c.w
+    if kind == 'back':                                                         # seen from behind, tied in a bow
+        body = poly(c.h, w, [(6, 5), (9, 2), (16, 2), (19, 5), (20, 20), (22, y1 - 2), (3, y1 - 2), (5, 20)])
+        c.fill(body, 'plaster', 4); c.fill(body & (xx < 7), 'plaster', 5); c.fill(body & (xx > 17), 'plaster', 3); c.fill(body & ~move(body, 0, 1), 'plaster', 5)
+        for x, a in ((8, 23), (12, 25), (16, 22), (5, 27), (19, 26)):
+            c.line(x, a, x + (x > 12) - (x < 9), y1 - 3, C('ivory', 2)); c.line(x + 1, a + 2, x + 1, y1 - 3, C('plaster', 5))
+        c.fill(body & (yy >= y1 - 3), 'ivory', 2)
+        c.rect(5, 19, 20, 19, C('ivory', 2))
+        lay(c, lambda n: n.map(7, 16, ['.43....43.', '4333..3332', '4322443322', '.32.32.32.', '...43.3...', '..43..32..', '..32...32.', '.32....32.'], coloured('red', -1)), line=('ivory', 1))
+        feet = (5, 19)
+    else:
+        at = lambda x: w - 1 - x if kind == 'left' else x                      # typed looking right
+        m = lambda *pts: poly(c.h, w, [(at(x), y) for x, y in pts])
+        back = m((4, 5), (6, 2), (10, 1), (12, 4), (13, 22), (13, y1 - 2), (3, y1 - 2), (3, 20))
+        skirt = m((9, 19), (21, 18), (23, 21), (24, y1 - 2), (8, y1 - 2), (9, 24))
+        seat = m((11, 18), (21, 17), (23, 21), (11, 22))
+        c.fill(back, 'plaster', 4); c.fill(back & ~move(back, 1, 1), 'plaster', 5); c.fill(back & ~move(back, -1, 0), 'plaster', 3)
+        c.fill(skirt, 'plaster', 3 if kind == 'left' else 4); c.fill(skirt & (yy > 23) & (((xx + 1) // 2) % 3 == 0), 'ivory', 2); c.fill(skirt & (yy > 24) & (((xx + 1) // 2) % 3 == 1), 'plaster', 5)
+        c.fill(seat, 'plaster', 5); c.fill(seat & ~move(seat, 0, -1), 'ivory', 2)
+        c.fill((back | skirt) & (yy >= y1 - 3), 'ivory', 2)
+        if kind == 'slipped':
+            bare = m((4, 5), (6, 2), (10, 1), (12, 4), (12, 12), (3, 16))
+            c.fill(bare, 'gilt', 3); c.fill(bare & ~move(bare, 1, 1), 'gilt', 4); c.fill(bare & ~move(bare, -1, 0), 'gilt', 1)
+            c.fill(m((6, 6), (8, 4), (10, 5), (10, 12), (6, 14)), 'red', 1); c.fill(m((6, 6), (8, 4), (8, 12), (6, 13)), 'red', 2)
+            c.line(3, 16, 12, 12, C('plaster', 5)); c.line(3, 17, 12, 13, C('ivory', 2))
+        else:
+            lay(c, lambda n: n.map(min(at(3), at(8)) - 1, 18, ['43..43.', '4333322', '.32.32.', '.3...3.'], coloured('red', -1)), line=('ivory', 1))
+        feet = sorted((at(5), at(22)))
+    for x in feet:
+        c.rect(x, y1 - 1, x + 1, y1, C('gilt', 2)); c.dot(x, y1 - 1, C('gilt', 4))
+    return stand(c, 1, 1)
+
+
+def table_laid(frame):
+    """Laid for one, and low: a cover, a crystal bowl of cream, a napkin folded into something with ears. The fork has its own cushion."""
+    c, yy, xx, cx, y1 = piece(2, 1, 14)
+    cloth = poly(c.h, c.w, [(3, 14), (30, 14), (31, y1 - 3), (2, y1 - 3)])
+    c.fill(cloth, 'plaster', 4); c.fill(cloth & (yy < 21), 'plaster', 5); c.rect(3, 20, 30, 20, C('plaster', 4)); c.rect(3, 21, 30, 21, C('ivory', 2))
+    for x in (6, 11, 17, 22, 27):
+        c.line(x, 22, x - 1 + (x > 16), y1 - 3, C('ivory', 2)); c.line(x + 1, 23, x + 1 + (x > 16), y1 - 3, C('plaster', 5))
+    c.rect(12, 14, 21, y1 - 5, C('red', 1)); c.rect(12, 14, 12, y1 - 5, C('red', 2)); c.rect(21, 14, 21, y1 - 5, C('red', 0)); c.rect(12, 20, 21, 20, C('red', 2)); c.rect(12, 21, 21, 21, C('red', 0)); c.rect(12, y1 - 5, 21, y1 - 5, C('gilt', 3))
+    for x in (4, 28):
+        c.rect(x, y1 - 2, x + 1, y1, C('jet', 2)); c.dot(x, y1, C('gilt', 3))
+    lay(c, lambda n: n.map(9, 7, ['......44......', '......32......', '....444432....', '...44554332...', '..4455433321..', '..4454333321..', '.445433332221.', '44444444444332', '.223333333221.'], coloured('silver') | {'5': C('plaster', 5)}), line=('jet', 1))
+    lay(c, lambda n: n.map(24, 11, ['5.55.5', '455554', '.4554.', '..33..', '.4433.'], coloured('ice')), line=('ivory', 1))
+    lay(c, lambda n: n.map(3, 10, ['4..4..', '44.54.', '45554.', '455543', '444433'], coloured('plaster', 0)), line=('ivory', 1))
+    c.rect(7, 17, 7, 19, C('silver', 3)); c.map(6, 15, ['3.3', '333'], coloured('silver')); c.rect(24, 17, 24, 19, C('silver', 3)); c.rect(25, 16, 25, 19, C('silver', 4))
+    c.rect(27, 18, 30, 19, C('gilt', 2)); c.rect(27, 18, 28, 18, C('gilt', 4)); f = candle(c, 28, 17, 4, frame)
+    return c, f
+
+
+def vitrine():
+    """The family jewels, under glass, on velvet: three balls of wool, in order of succession, and the feather they are governed with."""
+    c, yy, xx, cx, y1 = piece(2, 1, 17)
+    for x in (4, 28):
+        c.rect(x, 24, x + 1, y1, C('gilt', 3)); c.rect(x + 1, 24, x + 1, y1, C('gilt', 1)); c.rect(x - 1, y1 - 1, x + 2, y1, C('gilt', 2))
+    c.rect(4, y1 - 4, 28, y1 - 4, C('gilt', 1))
+    c.rect(2, 3, 31, 25, C('gilt', 2)); c.rect(2, 3, 31, 3, C('gilt', 4)); c.rect(2, 3, 2, 25, C('gilt', 3)); c.rect(31, 4, 31, 25, C('gilt', 1)); c.rect(2, 25, 31, 25, C('gilt', 0))
+    c.rect(4, 5, 29, 21, C('jet', 1)); c.rect(4, 16, 29, 21, C('wine', 1)); c.rect(4, 16, 29, 16, C('wine', 2)); c.rect(4, 22, 29, 22, C('gilt', 1)); c.rect(12, 23, 21, 24, C('gilt', 4))
+    for cx_, cy, r, ramp, t in ((9.5, 14.5, 4.4, 'red', 2), (17.5, 15.6, 3.4, 'woad', 2), (24, 16.6, 2.5, 'gilt', 3)):
+        ball_ = np.hypot(xx - cx_, yy - cy) <= r
+        c.fill(grow(ball_) & ~ball_, 'jet', 0); c.fill(ball_, ramp, t); c.fill(ball_ & (xx + yy < cx_ + cy - r * .5), ramp, min(4, t + 1)); c.fill(ball_ & (xx + yy > cx_ + cy + r * .8), ramp, t - 1)
+        c.fill(ball_ & (np.abs((xx - cx_) - (yy - cy) * .8 - 1) < .6), ramp, t - 1); c.fill(ball_ & (np.abs((xx - cx_) * .8 + (yy - cy) + 1) < .6), ramp, t - 1)
+    c.map(14, 5, ['......43', '....4433', '..443332', '.433322.', '5.332...', '........'], coloured('leaf') | {'5': C('gilt', 3)}); c.line(6, 10, 14, 9, C('gilt', 3))
+    for a in range(9):
+        for x in (6 + a // 2, 20 + a // 2):
+            if a < 8 and c.c[14 - a, x + a // 3] // 8 == RAMP_JET:
+                c.dot(x + a // 3, 14 - a, C('jet', 3))
+    return stand(c, 2, 1)
+
+
+def screen_crimson():
+    """Two leaves of black lacquer: reeds, a heron who has seen something, a carp. Behind it is where the household keeps its valet."""
+    c, yy, xx, cx, y1 = piece(1, 1, 26, 2)
+    for k, x0 in enumerate((1, 11)):
+        for i in range(10):
+            by = round((i if k else 9 - i) * .35)
+            t = 1 - k
+            c.rect(x0 + i, 2 + by, x0 + i, y1 - 4 + by, C('jet', 1 + (t and i == 0))); c.dot(x0 + i, 2 + by, C('gilt', 3 - k)); c.dot(x0 + i, 3 + by, C('gilt', 1)); c.dot(x0 + i, y1 - 4 + by, C('gilt', 1)); c.dot(x0 + i, y1 - 9 + by, C('gilt', 2 - k))
+        c.rect(x0, 3 + (3 if not k else 0), x0, y1 - 2 + (3 if not k else 0) - 2, C('gilt', 2 - k))
+    c.map(3, 9, ['..44..', '.4433.', '.4..32', '4.....', '44....', '4433..', '44333.', '.4333.', '..333.', '..3.3.', '..3.3.', '..3.3.'], coloured('gilt'))
+    for x, h in ((13, 12), (15, 17), (18, 9)):
+        c.rect(x, 26 - h, x, 27, C('gilt', 1)); c.rect(x, 24 - h, x, 26 - h, C('gilt', 3))
+    c.map(13, 25, ['.443.2', '444332', '.332.1'], coloured('red'))
+    return stand(c, 1, 1)
+
+
+def bed_valet():
+    """Iron, narrow, made so tight that one could bounce a coin on it. He has, to check."""
+    c, y1, x1 = bed_frame(7, 0, 'blackiron')
+    c.rect(4, 3, x1 - 2, 8, C('jet', 0))
+    for x in range(5, x1 - 1, 3):
+        c.rect(x, 3, x, 8, C('blackiron', 3))
+    pillow(c, 4, 9, x1 - 2, 13, 5)
+    c.rect(3, 14, x1 - 1, 17, C('plaster', 5)); c.rect(3, 17, x1 - 1, 17, C('ivory', 1))
+    c.rect(3, 18, x1 - 1, y1 - 6, C('slate', 1)); c.rect(3, 18, 3, y1 - 6, C('slate', 2)); c.rect(x1 - 1, 18, x1 - 1, y1 - 6, C('slate', 0)); c.rect(7, 18, 8, y1 - 6, C('red', 1)); c.rect(x1 - 6, 18, x1 - 5, y1 - 6, C('red', 1)); c.rect(3, y1 - 9, x1 - 1, y1 - 6, C('slate', 0)); c.rect(3, y1 - 10, x1 - 1, y1 - 10, C('slate', 2))
+    footboard(c, y1, x1, 'blackiron')
+    return stand(c, 1, 2)
+
+
+def lamp_lace(frame):
+    """Iron lace from the balcony's own smith, as high as a footman, with crimson candles in it."""
+    c, yy, xx, cx, y1 = piece(1, 1, 28, 2)
+    x = c.w // 2 - 1
+    c.rect(x, 12, x + 1, y1 - 3, C('blackiron', 3)); c.rect(x + 1, 12, x + 1, y1 - 3, C('blackiron', 1))
+    for y in (17, 27):
+        c.map(x - 3, y, ['.32..32.', '3..22..2', '3.2332.2', '.3.22.2.', '..2..2..'], coloured('blackiron')); c.dot(x, y + 2, C('gilt', 3))
+    c.map(x - 4, y1 - 3, ['....32....', '..332211..', '.33.32.21.', '33......21'], coloured('blackiron'))
+    c.map(x - 7, 9, ['43............32', '33....43.....322', '.33...33....322.', '..333.33..3322..', '....33333322....'], coloured('blackiron'))
+    f = None
+    for k, (a, b, high) in enumerate(((x - 6, 8, 4), (x, 9, 6), (x + 7, 8, 3))):
+        p = candle(c, a, b, high, frame + k)
+        c.rect(a, b - high + 1, a, b, C('red', 2)); c.rect(a + 1, b - high + 1, a + 1, b, C('red', 0))
+        c.rect(a - 1, b + 1, a + 2, b + 1, C('gilt', 2)); f = p if k == 1 else f
+    return c, f
+
+
+def rug_crimson():
+    """Crimson, gold and black, a yard thicker than it need be. The bones in its corners are heraldic."""
+    w, h = 160, 80
+    c = Cel(w + 2, h + 2)
+    yy, xx = grid_of(c)
+    e = np.minimum(np.minimum(xx - 1, w - xx), np.minimum(yy - 1, h - yy))
+    m = e >= 0
+    c.fill(m, 'wine', 1)
+    for a, b, ramp, t in ((0, 0, 'gilt', 1), (1, 6, 'jet', 1), (7, 7, 'gilt', 2), (8, 9, 'wine', 2), (10, 10, 'gilt', 1)):
+        c.fill(m & (e >= a) & (e <= b), ramp, t)
+    for x in range(14, w - 10, 12):
+        for y in (4, h - 5):
+            c.map(x - 2, y - 1, ['.3.', '3.3', '.3.'] if x % 24 == 2 else ['.2.', '...', '.2.'], coloured('gilt'))
+    for y in range(16, h - 12, 12):
+        for x in (3, w - 6):
+            c.map(x, y, ['.3.', '3.3', '.3.'], coloured('gilt'))
+    bone = ['......3.3.3....', '33...33.3.33...', '.33.333333333.3', '..3333333333333', '.33.333333333.3', '33...33.3.33...', '......3.3.3....']
+    for x, y, flip in ((18, 16, False), (w - 32, 16, True), (18, h - 22, False), (w - 32, h - 22, True)):
+        c.map(x, y, bone, {'3': C('gilt', 2)}, flip)
+    r = np.hypot((xx - w / 2 - .5) / 50, (yy - h / 2 - .5) / 26)
+    c.fill(m & (r <= 1), 'gilt', 1); c.fill(m & (r <= .975), 'wine', 2); c.fill(m & (r <= .9), 'gilt', 1); c.fill(m & (r <= .885), 'wine', 1)
+    return c, {'foot': [c.w // 2, c.h - 1], 'cells': [10, 5], 'flat': True}
+
+
+def mat_wages():
+    """The doormat, and on it this morning's wages, tail to the left, as always."""
+    c = Cel(32, 14)
+    c.rect(1, 1, 30, 12, C('wine', 0)); c.rect(2, 2, 29, 11, C('red', 1)); c.rect(2, 2, 29, 2, C('red', 2)); c.rect(4, 4, 27, 9, C('gilt', 2)); c.rect(5, 5, 26, 8, C('wine', 1))
+    c.map(18, 5, ['...443.', '..44443', '2243333', '2.3.3..'], {'4': C('stone', 3), '3': C('stone', 2), '2': C('petal', 1)})
+    return c, {'foot': [16, 13], 'cells': [2, 1], 'flat': True}
+
+
 LOOKS = {
+    'crimson': (crimson_wall, crimson_floor, 'cocoa'),
     'pairs': (pairs_wall, pairs_floor, 'cocoa'),
     'kite': (kite_wall, kite_floor, 'timber'),
 }
 SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to
     'kite': ('kite', 20, 12, [146], [(7, 3), (12, 7), (4, 5)]),
     'pairs': ('pairs', 23, 12, [152], [(8, 6), (4, 6), (3, 5)], 11),
+    'crimson': ('crimson', 24, 13, [232], [(15, 8)]),
 }
 
 
@@ -624,7 +959,7 @@ def everything():
     rooms.LOOKS.update(LOOKS)
     rooms.SHELLS.update(SHELLS)
     fires = lambda draw, w, d, n, **more: (lambda all_: stand([c for c, _ in all_], w, d, flame=all_[0][1], **more))([draw(i) for i in range(n)])
-    lit, white = [hearth_kite(i) for i in range(6)], [hearth_pairs(i) for i in range(6)]
+    lit, white, black = ([draw(i) for i in range(6)] for draw in (hearth_kite, hearth_pairs, hearth_crimson))
     return {**{name: rooms.shell(name) for name in SHELLS},
             'hearth_kite': stand([c for c, _ in lit], 2, 1, flame=[22, 47], candles=[lit[0][1]], smoke=[22, 5]),
             'table_kite': fires(table_kite, 4, 2, 4),
@@ -635,6 +970,11 @@ def everything():
             **{name + end: draw(new) for name, draw in (('window_pairs', window_pairs), ('console', console), ('armchair_pairs', armchair_pairs), ('box_tree', box_tree)) for end, new in (('', False), ('_new', True))},
             'bed_new': bed_pair(True), 'covers_pairs': bedclothes(bed_pairs, 5, 16, 22, 38, ('plaster', 5)),
             **{f.__name__: f() for f in (table_chess, bed_pairs, rug_pairs)},
+            'hearth_crimson': stand([c for c, *_ in black], 3, 1, flame=[28, 57], candles=[black[0][1], black[0][2]], smoke=[28, 5]),
+            'window_crimson': window_crimson(False), 'window_balcony': window_crimson(True), 'covers_valet': bedclothes(bed_valet, 5, 16, 17, 33, ('plaster', 5)),
+            'table_laid': fires(table_laid, 2, 1, 4), 'lamp_lace': fires(lamp_lace, 1, 1, 4, reach=70),
+            **{'cover_' + kind: chair_cover(kind) for kind in ('right', 'left', 'back', 'slipped')},
+            **{f.__name__: f() for f in (gallery, mouse_door, dais_cushion, vitrine, screen_crimson, bed_valet, rug_crimson, mat_wages)},
             **{f.__name__: f() for f in (window_kite, door_kite, shelf_mug, drawings, bed_nell, bed_ana, rug_kite, shelf_kite, scraps, trunk_kite, boots_kite)}}
 
 
