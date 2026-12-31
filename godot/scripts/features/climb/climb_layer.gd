@@ -60,6 +60,8 @@ func build(view: MapView, slices: Slicer) -> void:
 
 ## The fires by night, and by day while the storm's own still burn.
 func set_night(view: MapView, night: bool) -> void:
+	if view.data.id != Climb.MAP:
+		return
 	for root in cairns(view):
 		var fire := root.get_node_or_null("fire") as Node2D
 		if fire != null:
@@ -159,6 +161,7 @@ static func _bank(view: MapView, i: int) -> void:
 		snow.texture = Ink.part(sheet, Rect2(float(at[0]) + from * TILE, float(at[1]), wide, float(at[3])))
 		snow.centered = false
 		snow.position.y = corner.y * TILE - float(said["foot"][1]) - root.position.y
+		snow.material = see_through_material()
 		root.add_child(snow)
 		view.actors.add_child(root)
 		from = n + 1
@@ -167,12 +170,17 @@ static func _bank(view: MapView, i: int) -> void:
 ## The wands along the way from each cairn to the next, a step off it.
 static func _wands(view: MapView) -> void:
 	var ground := Climb.ground(view.data)
+	var stand: Array[Vector2i] = []
 	for i in range(Climb.CAIRNS.size() - 1):
 		var way := ground.get_id_path(Climb.CAIRNS[i] + Vector2i.DOWN, Climb.CAIRNS[i + 1] + Vector2i.DOWN)
 		for n in range(WANDS, way.size() - 3, WANDS):
 			for off: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT]:
 				var cell: Vector2i = way[n] + off
 				if cell not in way and view.data.is_walkable(cell) and view.data.tile_at(cell) != "forest":
+					# Where two legs share the ground, one row of them.
+					if stand.any(func(other: Vector2i) -> bool: return cell.distance_squared_to(other) < WANDS * WANDS - 4):
+						break
+					stand.append(cell)
 					var wand := WorldArt.sprite(ART, "wand")
 					sway_thing(wand, "wand", false, ART)
 					var root := stand_on(view, wand, cell, Vector2(TILE / 2.0, TILE - 2))

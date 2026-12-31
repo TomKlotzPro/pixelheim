@@ -63,7 +63,7 @@ def lines():
     return [[(int(x), int(y)) for x, y in re.findall(r'Vector2i\((\d+), (\d+)\)', line)] for line in text.strip().split('\n')]
 
 
-UP = 34                                                       # how high over the first row of its cells a bank's picture goes
+UP = 42                                                       # how high over the first row of its cells a bank's picture goes
 
 
 def bank(corners, seed):
@@ -80,19 +80,21 @@ def bank(corners, seed):
     n = noise(8, c.w, 21, seed, 9)[3]; fine = noise(8, c.w, 7, seed + 5, 9)[3]
     ends = np.clip(np.minimum(x - 1, c.w - 2 - x) / 26, 0, 1) ** .55
     foot = np.round(line + 1 + 3 * (fine - .5))
-    tall = (15 + 15 * n + 3 * fine) * ends
+    tall = (19 + 11 * n + 3 * fine) * ends
     top = np.round(foot - tall)
     d, up = yy - top[None, :], foot[None, :] - yy
     m = (d >= 0) & (up >= 0) & (tall[None, :] > 2)
-    lip = np.round(4 + 4 * n + 2 * fine)[None, :]             # the crest, curling over what it has hollowed out
-    under = lip + np.round(2 + 3 * fine)[None, :]
-    c.fill(m, 'snow', 3)
-    c.fill(m & (d <= lip), 'snow', 4); c.fill(m & (d <= 1), 'snow', 5)
-    c.fill(m & (d > lip) & (d <= under), 'snow', 2)
-    c.fill(m & (d > lip) & (d <= lip + 1) & ((xx + yy) % 7 > 1), 'snow', 1)
-    ribs = (np.round(yy * 2 + 3 * np.sin(xx / 9 + seed) + xx * .32) % 13 < 3) & (d > under + 1) & (up > 2)
-    c.fill(m & ribs, 'snow', 4)
-    c.fill(m & (up <= 1) & (fine[None, :] > .4), 'snow', 4)   # and where it runs out over the road
+    lip = np.round(5 + 4 * n + 2 * fine)[None, :]             # the crest, curling over what it has hollowed out
+    hollow = lip + np.round(3 + 4 * fine)[None, :]
+    c.fill(m, 'snow', 2)                                      # a wall in its own shade: chest high, and it has to be read as one
+    c.fill(m & (up <= np.round(4 + 5 * n)[None, :]), 'snow', 3)
+    c.fill(m & (d <= lip), 'snow', 4); c.fill(m & (d <= 2), 'snow', 5)
+    c.fill(m & (d > lip) & (d <= hollow), 'snow', 1)
+    c.fill(m & (d > lip) & (d <= lip + 1) & ((xx + yy) % 9 > 1), 'snow', 0)
+    ribs = (np.round(yy * 2 + 3 * np.sin(xx / 9 + seed) + xx * .32) % 13 < 3) & (d > hollow + 1) & (up > 1)
+    c.fill(m & ribs & (up > 6), 'snow', 3); c.fill(m & ribs & (up <= 6), 'snow', 4)
+    c.fill(m & (up == 0) & ((xx * 5 + seed) % 11 > 2), 'snow', 1)
+    c.fill(m & (up <= 1) & (fine[None, :] > .55), 'snow', 4)  # and where it runs out over the road
     for k in range(c.w // 23):
         a, wide_ = int(9 + k * 23 + 13 * fine[(k * 23) % c.w]), 5 + k % 4 * 2
         if a + wide_ < c.w - 12:

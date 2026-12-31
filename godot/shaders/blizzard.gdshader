@@ -1,4 +1,5 @@
 shader_type canvas_item;
+render_mode unshaded;
 // The storm on the way up to the Frostgate (Climb, Blizzard), a pass over the
 // drawn world of its own: the sight closed to a round about the hero, billows
 // of white crossing it, snow driven sideways in sheets near and far, a gust
@@ -36,7 +37,7 @@ const vec3 WHITE = vec3(0.86, 0.91, 0.97);
 const vec3 FLAKE = vec3(1.0, 1.0, 0.98);
 const vec3 AMBER = vec3(1.0, 0.56, 0.18);
 const vec3 RIME = vec3(0.84, 0.93, 1.0);
-const float TONES = 14.0;
+const float TONES = 24.0;
 // How far a fire holds the storm off, whole and at all, in pixels.
 const vec2 HOLDS = vec2(30.0, 96.0);
 const float FROST_REACH = 118.0;
@@ -109,7 +110,7 @@ void fragment() {
 		}
 	}
 	white = toned(white, TONES, px);
-	glow = toned(glow, 8.0, px);
+	glow = toned(glow, 20.0, px);
 	// Pale whatever the hour's colour: a storm is grey before it is blue.
 	vec3 lit = mix(vec3(dot(light, vec3(0.299, 0.587, 0.114))), light, 0.5);
 	vec3 snow = WHITE * max(lit * 1.08, vec3(0.2));

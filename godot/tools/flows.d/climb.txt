@@ -1,6 +1,6 @@
 # The climb to the Frostgate in the storm (features/climb): its flows, as in tools/flows.txt.
 # Gunnar at the foot of the pass gives a light, and the first cairn takes it.
-climb-gunnar | --map frostgate --climb 0 --at 29,43 --day 3 --hour 14:00 --keys d,e,wait,e,wait,e,wait --wait 0.5 | climb=0/6.flame.1.00.cold.0.00.* open=none | story travel
+climb-gunnar | --map frostgate --climb 0 --at 29,43 --day 3 --hour 14:00 --keys d,e,wait,e,wait,e,wait,e,wait --wait 0.5 | climb=0/6.flame.1.00.cold.0.00.* open=none | story travel
 climb-first | --map frostgate --climb 0 --flame 1 --at 26,44 --day 3 --hour 14:00 --keys w,e,wait --wait 0.5 | climb=1/6.flame.1.00.* open=none | story field
 # With no flame in the lantern a cairn stays cold, and E says why.
 climb-cold | --map frostgate --climb 1 --flame 0 --at 25,35 --day 3 --hour 14:00 --keys w,e,wait --wait 0.3 | climb=1/6.flame.0.00.* open=none | story field
