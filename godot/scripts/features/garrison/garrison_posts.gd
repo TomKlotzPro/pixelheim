@@ -35,7 +35,6 @@ const GRILLES := {"cellars": ["portcullis_arch", Vector2(0, -3)], "cellars_crypt
 const LAMPS_APART := 7.0
 const RISE_S := 1.6
 ## What a wrong name brings, how many, and how far round the corner from.
-const GUARD := "hollow_guard"
 const PRICE := 2
 const NEAREST := 5
 const FURTHEST := 11
@@ -271,7 +270,7 @@ func _gate_says() -> String:
 
 func _say(world: World, who: String, lines: Array, then: Callable) -> void:
 	var box := preload("res://scripts/dialogue_box.gd").new()
-	box.npc = {"id": GUARD, "name": who, "lines": lines}
+	box.npc = {"id": Garrison.GUARD, "name": who, "lines": lines}
 	box.must_hear = true
 	GameState.dialogue_closed.connect(func(_who: String) -> void: then.call_deferred(), CONNECT_ONE_SHOT)
 	world.add_child(box)
@@ -288,7 +287,7 @@ func answer(world: World, post: Station, id: String) -> void:
 ## His own name: heels together, a line to the living, the helmet off; and he
 ## goes out like a lamp. It is so in the ledger from his name on.
 func _relieve(world: World, post: Station) -> void:
-	GameState.mark_seen(Garrison.LEDGER + String(post.who["id"]))
+	GameState.questing.relieve(post.who["id"])
 	post.going = true
 	await _give_room(world.player, post.at)
 	_show(post, PRESENT)
@@ -359,7 +358,7 @@ func _light_next(world: World) -> void:
 
 func _bring_guards(world: World, post: Station) -> void:
 	for cell in round_the_corner(view.data, post.at, world.player.global_position, PRICE):
-		var guard: Enemy = world.foes.spawn_enemy(GUARD, cell, view.data.region_at(cell))
+		var guard: Enemy = world.foes.spawn_enemy(Garrison.GUARD, cell, view.data.region_at(cell))
 		# The price of a wrong name, not a purse to call names at.
 		guard.fighter["xp"] = 0
 		guard.fighter["gold"] = 0
@@ -402,7 +401,7 @@ func struck(world: World, finds: Callable) -> void:
 		post.man.position = post.at + (away * STEP).round()
 		Sound.play("hit_blocked", false, 0.8, -10.0)
 		if hits == 1:
-			world.messages.log_here(Text.t("He takes one step back, and looks at you."))
+			world.messages.log_now(Text.t("He takes one step back, and looks at you."))
 		create_tween().tween_property(post.man, "position", post.at, 0.4).set_delay(LOOKS_S)
 
 
@@ -430,15 +429,19 @@ static func hand_register(world: World) -> void:
 
 
 ## The Next line down here till the seven are told: to the nearest on this
-## floor, else to the first on another.
+## floor, else to the first on another. A quest or a bounty the hero follows
+## instead keeps it.
 func lead() -> Dictionary:
+	var followed := GameState.progression.tracked
+	if followed != "" and (Quests.by_id(followed).is_empty() or not Journal.is_main_line(Quests.by_id(followed))):
+		return {}
 	if not GameState.pack.items.has(Garrison.doc()["item"]) or Garrison.over(GameState.progression):
 		return {}
 	var world := get_tree().current_scene as World
 	if world == null or world.player == null:
 		return {}
 	var hero := world.player.global_position
-	var left := Garrison.soldiers().filter(func(one: Dictionary) -> bool: return not Garrison.relieved(one["id"], GameState.progression))
+	var left := Garrison.left(GameState.progression)
 	var rank := func(one: Dictionary) -> float: return hero.distance_to(MapView.center(Vector2i(int(one["x"]), int(one["y"])))) if one["mapId"] == view.data.id else INF
 	left.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank.call(a) < rank.call(b))
 	var seven := Garrison.soldiers().size()

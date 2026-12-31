@@ -74,6 +74,22 @@ func test_the_captain_is_no_guard_to_stand_down() -> void:
 	assert_string_contains(state.questing.resolve_quests("greyhold_teo"), "Quest complete")
 
 
+func test_a_soldier_told_by_his_name_counts_for_teo_once() -> void:
+	state.questing.resolve_quests("greyhold_teo")
+	for id: String in ["dunn", "dunn", "cobb"]:
+		state.questing.relieve(id)
+	assert_eq(int(state.progression.quests["teo_rest"]["progress"]), 2, "each of them once")
+	state.spoils.defeat_monster(Bestiary.spawn("hollow_guard"), "cellars", "", 11)
+	assert_string_contains(state.questing.resolve_quests("greyhold_teo"), "Quest complete")
+
+
+func test_whoever_was_told_before_teo_asked_counts() -> void:
+	for one: Dictionary in Garrison.soldiers():
+		state.questing.relieve(one["id"])
+	assert_string_contains(state.questing.resolve_quests("greyhold_teo"), "Quest accepted")
+	assert_string_contains(state.questing.resolve_quests("greyhold_teo"), "Quest complete", "nobody is sent back down for it")
+
+
 func test_fenwicks_locket_waits_in_the_end_cell() -> void:
 	var chest: Array = Interactables.chests_on("cellars").filter(func(c: Dictionary) -> bool: return c["id"] == "cellars_locket")
 	assert_eq(chest.size(), 1)

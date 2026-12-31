@@ -196,6 +196,13 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 				var reading := Letters.reading(String(when["sceneId"]))
 				if not reading.is_empty():
 					_at(lead, String(reading["mapId"]), Letters.reading_rect(reading).get_center())
+		"relieved":
+			# The next of Greyhold's watch to tell, on whichever floor he stands.
+			var left := Garrison.left(progression)
+			var seven := Garrison.soldiers().size()
+			lead["progress"] = "%d/%d" % [seven - left.size(), seven]
+			if not left.is_empty():
+				_at(lead, left[0]["mapId"], Vector2i(int(left[0]["x"]), int(left[0]["y"])))
 		"delivered":
 			# A letter (PIX-253): its recipient once it's in hand; Maren
 			# while the tin still waits, or for one she has yet to give.

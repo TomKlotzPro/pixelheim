@@ -7,6 +7,8 @@ class_name Garrison
 ## floor's portcullis is up once each of its own is.
 
 const LEDGER := "relieved:"
+## What they are among the monsters: the rest of the watch, who can be fought.
+const GUARD := "hollow_guard"
 
 
 static func doc() -> Dictionary:
@@ -24,6 +26,11 @@ static func soldier(id: String) -> Dictionary:
 
 static func relieved(id: String, progression: ProgressionState) -> bool:
 	return LEDGER + id in progression.story_seen or String(doc()["named"]) in progression.hunted
+
+
+## Whoever is still at his post, in the register's order.
+static func left(progression: ProgressionState) -> Array:
+	return soldiers().filter(func(one: Dictionary) -> bool: return not relieved(one["id"], progression))
 
 
 ## How many of `map_id`'s are relieved, of all seven for "".

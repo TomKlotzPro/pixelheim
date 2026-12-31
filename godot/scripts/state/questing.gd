@@ -195,6 +195,11 @@ func resolve_quests(giver_id: String, take := true) -> String:
 				progress = mini(int(asked["count"]), int(owner.progression.crafted.get(asked["itemId"], 0)))
 				if progress >= int(asked["count"]):
 					owner.noted.emit([progress_line(quest, progress)])
+			# So does whoever of Greyhold's garrison was told already.
+			elif asked.get("monsterId", "") == Garrison.GUARD:
+				progress = mini(int(asked["count"]), Garrison.count(owner.progression))
+				if progress > 0:
+					owner.noted.emit([progress_line(quest, progress)])
 			var in_hand := _found_first(quest)
 			entry = {"progress": progress, "done": false}
 			entries[quest["id"]] = entry
@@ -547,6 +552,17 @@ func progress_line(quest: Dictionary, have: int) -> String:
 	if have >= count:
 		return Text.t("%s: ready to hand in to %s.") % [quest["name"], Text.mid(String(Npcs.by_id(quest["giver"], owner.settlement.settlers).get("name", quest["giver"])))]
 	return Text.t("%s: %d/%d.") % [quest["name"], have, count]
+
+
+## The soldier `id` of Greyhold's garrison told that the watch is over: kept in
+## the story ledger, and counted for whoever asked for the old guard's rest.
+func relieve(id: String) -> void:
+	if Garrison.relieved(id, owner.progression):
+		return
+	owner.mark_seen(Garrison.LEDGER + id)
+	var lines := owner.spoils.count_for_quests({"id": Garrison.GUARD})
+	if not lines.is_empty():
+		owner.noted.emit(lines)
 
 
 ## Deliveries' progress as their items come and go: "Reeds: 2/3." in the

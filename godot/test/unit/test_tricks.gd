@@ -1292,6 +1292,25 @@ func test_a_digger_digs_in_and_comes_up_behind_the_hero() -> void:
 	assert_eq(_world.foes.tricks_shown, {"burrow": 1})
 
 
+## The Seam Warden on its way out sends them all off: one under the ground had
+## no way from there to flight, and came up behind the hero who watched it go.
+func test_a_digger_let_be_under_the_ground_goes_on_digging() -> void:
+	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
+	_run(digger, 0.8 + float(Bestiary.trick("goblin_digger")["dig"]) + 2.0 * TICK)
+	assert_eq([digger.trick.state, _marks().size()], ["under", 1])
+	WardenBrain.lets_be(digger)
+	assert_true(digger.is_queued_for_deletion(), "nobody sees it again")
+	assert_eq(_marks().size(), 0, "nor its ring")
+
+
+func test_a_digger_let_be_as_it_digs_in_runs() -> void:
+	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
+	_run(digger, 0.8 + TICK)
+	assert_eq(digger.trick.state, "dig")
+	WardenBrain.lets_be(digger)
+	assert_eq([digger.mode, digger.trick.state, digger.hunting], ["flee", "", false])
+
+
 func test_a_hero_who_rolls_or_steps_off_the_ring_is_not_bitten() -> void:
 	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
 	var trick: Dictionary = Bestiary.trick("goblin_digger")

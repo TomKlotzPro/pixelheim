@@ -297,10 +297,9 @@ func _meets_rock() -> void:
 ## to see: after the hero, wherever they go, and under its feet.
 func _company(cells: Array[Vector2i]) -> void:
 	var told: Dictionary = numbers["company"]
-	var level := int(enemy.fighter["level"]) - 2
 	for i in int(told["count"]):
 		var at := cells[i * (cells.size() - 1) / (int(told["count"]) - 1)]
-		var digger := world.foes.spawn_enemy(told["monsterId"], at, enemy.region, "", false, true, at, Bestiary.lift_to(told["monsterId"], level)) as Enemy
+		var digger := world.foes.spawn_enemy(told["monsterId"], at, enemy.region, "", false, true, at, Bestiary.lift_to(told["monsterId"], int(told["level"]))) as Enemy
 		digger.route.bound_until = INF
 		digger.notice()
 
@@ -350,11 +349,22 @@ func _leave() -> void:
 	telling = ""
 	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
 		if mob != enemy and not mob.dying and mob.hunting:
-			mob.route.bound_until = 0.0
-			mob.hunting = false
-			mob.run_off()
+			lets_be(mob)
 	_way_out = WardenLeaves.new(self)
 	add_child(_way_out)
+
+
+## `mob` off, whatever it was at dropped. One under the ground goes on digging,
+## and nobody sees it again: it came up behind the hero who watched.
+static func lets_be(mob: Enemy) -> void:
+	mob.route.bound_until = 0.0
+	mob.hunting = false
+	mob.wounds.interrupt(false)
+	if mob.faded and mob.trick != null:
+		mob.trick.died()
+		mob.queue_free()
+	elif EnemyState.allowed(mob.state, EnemyState.FLEE):
+		mob.run_off()
 
 
 ## For the report: what it does, the walls down, its runs, the blows that rang
