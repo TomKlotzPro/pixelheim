@@ -1,0 +1,3 @@
+# Winter's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--snow-slides |  | in winter, snow comes down now: off the bough the hero stands under, else off a roof in view | winter_air | 129

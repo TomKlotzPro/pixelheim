@@ -19,6 +19,7 @@ const ROWS := {
 	Passage.REDRAW: "news fade",
 	Passage.GATE: "foes ailments save name arrival news",
 	Passage.UNSEEN: "",
+	Passage.FLOWN: "foes placed name arrival hush",
 }
 const HERE := Vector2i(3, 3)
 const THERE := Vector2i(7, 5)
@@ -450,7 +451,7 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 				assert_eq(world.hud.cards.named, [true], "redraw: the place only noted")
 			elif built:
 				assert_eq(world.player.position, MapView.center(at), "%s: the hero on the arrival" % name)
-				assert_eq(_saves, [GameState.MOMENT], "%s: a moment kept" % name)
+				assert_eq(_saves, [] if how == Passage.FLOWN else [GameState.MOMENT], "%s: a moment kept, but in the air" % name)
 			world.free()
 
 

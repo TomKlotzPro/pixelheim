@@ -66,8 +66,8 @@ func test_a_screens_own_key_moves_when_a_rebind_takes_it() -> void:
 	assert_eq(Controls.own_key("duplicate", Controls.rebind({}, "interact", KEY_D)), KEY_E)
 	assert_eq(Controls.own_key("copy", Controls.rebind({}, "move_down", KEY_C)), KEY_S)
 	# Options say so in their swap line.
-	assert_eq(Array(Controls.own_moves({}, bound)), ["The pack's sort moves to E.", "The Saves' bring back moves to E."])
-	assert_eq(Array(Controls.own_moves(bound, {})), ["The pack's sort moves to R.", "The Saves' bring back moves to R."])
+	assert_eq(Array(Controls.own_moves({}, bound)), ["The pack's sort moves to E.", "The Saves' bring back moves to E.", "The captain's register moves to E.", "The postcard's near and far moves to E."])
+	assert_eq(Array(Controls.own_moves(bound, {})), ["The pack's sort moves to R.", "The Saves' bring back moves to R.", "The captain's register moves to R.", "The postcard's near and far moves to R."])
 	assert_eq(Controls.own_moves({}, Controls.rebind({}, "attack", KEY_L)).size(), 0, "an ordinary rebind moves none")
 
 

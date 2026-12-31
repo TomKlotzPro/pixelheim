@@ -12,10 +12,9 @@ extends Node2D
 ## depths.json's (the dungeon's `idea`).
 ##
 ## In its boss's hall (the Seam Warden's) the rail lies half buried, its cart
-## under the rocks, till the roof he brings down at half his health throws
-## them off it (his `act`). Sent from there it rolls back by itself, so it is
-## there to be sent again; met, it costs him his `cart`: the share `crush` of
-## his health, whatever he was at, and `open` seconds before he is up again.
+## under the rocks, till the first wall it runs through brings the roof down
+## and throws them off it, or it runs over them. Sent from there it rolls back
+## by itself; met, it rings on the Warden as any blow does.
 ##
 ## A cart only ever comes to rest at an end of its rail and can be sent from
 ## there again, so where everything may stand is a matter of cells alone,
@@ -275,7 +274,7 @@ func _uncover(shape: PackedVector2Array, cart: Cart, foe_id: int) -> void:
 	var foe := instance_from_id(foe_id) as Enemy
 	if foe != null and not foe.dying:
 		for who in Fought.caught(world, Fought.inside(shape), [get_instance_id()]):
-			Fought.hurt(world, who, foe.fighter, float(foe.named["act"]["move"]["power"]), Packs.middle(cart.cells[cart.at]))
+			WardenBrain.crush(world, who, float(foe.named["runs"]["roof"]["crush"]), Packs.middle(cart.cells[cart.at]))
 	clear(cart)
 	Sound.play("ruin_falls")
 	world.camera_rig.shake(5.0, 0.4)
@@ -339,7 +338,7 @@ func _struck(hero: Player, cart: Cart) -> bool:
 		return false
 	var at := Packs.middle(cart.cells[cart.at])
 	var from := hero.global_position
-	var swing := Reach.swing(hero.art["attack"])
+	var swing := hero.swing.reach()
 	return Reach.lands(from, hero.facing, at, RADIUS, swing) \
 		and Packs.can_see(view.data, Packs.cell_of(from), cart.cells[cart.at]) \
 		and not (swing.get("shot", false) and hero.swing.struck().any(func(foe: Enemy) -> bool: return from.distance_to(foe.global_position) < from.distance_to(at)))
@@ -398,8 +397,8 @@ func _standing_in(world: World, room: Rect2) -> Array[Node2D]:
 
 ## One blow a run for whoever stands in the way, hero, companion or foe: the
 ## same share of their health and as long on the floor. A roll or a ward that
-## takes the blow keeps them on their feet. A boss it costs what his act says
-## (`cart`), and it stops whatever he was at.
+## takes the blow keeps them on their feet. On the Seam Warden it rings, and
+## the cart goes on by.
 func _meet(cart: Cart, who: Node2D, here: Vector2) -> void:
 	if who.get_instance_id() in cart.met:
 		return
@@ -418,14 +417,7 @@ func _meet(cart: Cart, who: Node2D, here: Vector2) -> void:
 	else:
 		var foe := who as Enemy
 		var had := int(foe.fighter["hp"])
-		var costs: Dictionary = foe.named.get("act", {}).get("cart", {})
-		if costs.is_empty():
-			foe.take_hit(ceili(int(foe.fighter["maxHp"]) * crush), here, dazed, false, "hit_blunt", true)
-		else:
-			var brain := foe.brain as EliteBrain
-			brain.interrupt()
-			foe.take_hit(ceili(int(foe.fighter["maxHp"]) * float(costs["crush"])), here, null, false, "hit_blunt", true)
-			brain.stagger(float(costs["open"]))
+		foe.take_hit(ceili(int(foe.fighter["maxHp"]) * crush), here, dazed, false, "hit_blunt", true)
 		took = had - int(foe.fighter["hp"])
 		bowled[1] += int(took > 0)
 	if took > 0 and not (who is Player and (who as Player).dead or who is Enemy and (who as Enemy).dying):

@@ -15,6 +15,8 @@ One walks beside the hero, learns from their fights and changes form every five 
 | How one finds her (`Tracks`) | `hortense` in `story.json` | prints in the morning, a sausage, a cart on the Reach; an `npcs.json` row may have an `until` beside its `when` |
 | The dragon's egg (`Brood`, `EggScene`, `Hatching`) | `egg` in `town.json` | laid at the crowning, by the castle's hearth, hatched after three nights slept there. A sprite added later under a scene's own node needs `Relief.dress`, or a lamp turns it near black |
 
+Riding the grown dragon is `features/ride`: where it may go and land is `Flight`, read from `Gates` and `ReachPlane`. Harness: `--map overworld --at 60,36 --pet dragonet:4:ember:Braise charted ride --fly r:8,fire,hover:6,land`; report field `ride`.
+
 A trick's reach is counted from the foe struck, never from the animal's middle: a grown one strikes from 45 px off. To call others to its side (the fox's tails), `Summoned.come` takes a `row` of its own.
 
 A new kind: its row in `pets.json`, its `pet_<kind>.py`, its script in `scripts/features/pet/kinds/` with the tricks, its test on `test/pet_case.gd`, her words for it (`each` in `story.json`), its place in the castle's room, the French of all that. `test_pets.gd` holds the row to its shape.

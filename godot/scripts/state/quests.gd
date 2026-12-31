@@ -107,8 +107,9 @@ static func progress(quest: Dictionary, entries: Dictionary, items: Dictionary) 
 		"deliver", "deliverTo":
 			have = Catalog.held(items, objective["itemId"])
 		"relics":
-			# Maren's ask (PIX-170): one of each relic, in any order.
-			have = objective["items"].filter(func(item_id: String) -> bool: return int(items.get(item_id, 0)) > 0).size()
+			# Maren's ask (PIX-170): one of each relic, in any order, those she has
+			# put up in the village already (Keepsakes.hand_over) with those carried.
+			have += objective["items"].filter(func(item_id: String) -> bool: return int(items.get(item_id, 0)) > 0).size()
 	return mini(int(objective["count"]), have)
 
 

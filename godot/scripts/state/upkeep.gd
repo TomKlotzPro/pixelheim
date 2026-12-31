@@ -473,18 +473,24 @@ func sleep_till_morning() -> void:
 ## the village's news (PIX-618), by the `region` it was in (MapData's).
 ## The foe that did it keeps the toll (PIX-622: `by`, Foes.feller's {spawn,
 ## kind}), and the waking line names it, with its kind (Grudge.called).
-func wake_at_inn(region := "", by := {}) -> Dictionary:
+## Fallen `among_ours`, in a battle of the realm's, they lose none: the
+## soldiers who bring them back don't go through pockets.
+func wake_at_inn(region := "", by := {}, among_ours := false) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
-	var inn := fall()
+	var inn := fall(among_ours)
 	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
-	owner.message.emit(wake_line(inn["woke"], inn["lost"], "" if keeper.is_empty() else Grudge.called(keeper)))
+	var said := wake_line(inn["woke"], inn["lost"], "" if keeper.is_empty() else Grudge.called(keeper))
+	if Keepsakes.purse_safe(owner) and owner.pack.gold > 0:
+		said = (Text.t("You wake at the inn, every coin still yours.") if inn["woke"] == "inn" else Text.t("You wake beside Sela's tent, every coin still yours.")) \
+				+ " " + Text.t("Nobody goes home from here with an empty purse.")
+	owner.message.emit(said)
 	return inn
 
 
 ## What a fall does to the hero, unsaved and unsaid (a save loaded at 0 HP
 ## falls so too, PIX-504): where to wake (`waking`) and the gold `lost`.
-func fall() -> Dictionary:
+func fall(among_ours := false) -> Dictionary:
 	owner.settlement.bard_song = false
 	var inn := waking(owner.progression.prologue, Town.done_projects(owner.settlement))
 	owner.make_whole()
@@ -492,7 +498,7 @@ func fall() -> Dictionary:
 	# and what was not is still out there. A night's rest wakes them.
 	# It costs a tenth of the gold carried (PIX-192), never what's banked;
 	# the night of the fire is a lesson, not a toll.
-	var lost := owner.spoils.death_toll()
+	var lost := 0 if among_ours else owner.spoils.death_toll()
 	owner.pack.gold -= lost
 	owner.pack_changed()
 	return inn.merged({"lost": lost})

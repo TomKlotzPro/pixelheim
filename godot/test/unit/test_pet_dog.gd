@@ -36,10 +36,10 @@ func test_its_growl_throws_back_whoever_is_too_near_the_hero() -> void:
 func test_its_first_bite_holds_a_foe_and_no_other() -> void:
 	var pet := _beside("dog", 3)
 	var foe := _foe()
-	pet._land(foe.get_instance_id())
+	pet.land(foe.get_instance_id())
 	assert_true(foe.ailments.is_stunned())
 	foe.ailments.effects.clear()
-	pet._land(foe.get_instance_id())
+	pet.land(foe.get_instance_id())
 	assert_false(foe.ailments.is_stunned())
 
 

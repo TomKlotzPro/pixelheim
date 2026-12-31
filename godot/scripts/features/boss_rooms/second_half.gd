@@ -1,7 +1,7 @@
 class_name SecondHalf
 extends Node2D
 ## areas: dungeon combat +seacave* +icecave*
-## What a story boss's roar does to its room (GlassHall, Flood): begun as the
+## What a story boss's roar does to its room (Flood): begun as the
 ## second act of its fight is (EliteBrain.acted), over as it falls, stands
 ## down or goes home, the hero down or gone. The room is then as it was, and
 ## nothing of it is saved.

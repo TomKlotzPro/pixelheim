@@ -89,6 +89,9 @@ func test_mira_is_first_and_her_mantle_is_worn() -> void:
 	state.progression.story_seen.erase(Court.key("robe", "mantle"))
 	var hearing := Court.waiting(state)
 	assert_eq(hearing["npc"], "settler_mira")
+	assert_eq(Court.told(hearing, state), hearing["lines"], "nothing on, nothing comes off")
+	Crowning.put_on(state, "iron_armor")
+	assert_string_contains(Court.told(hearing, state)[1], Catalog.item_name("iron_armor"), "what comes off for it, said before")
 	for option: Dictionary in hearing["options"]:
 		Court.rule(state, "robe", option["id"])
 		var after := GameStateScript.new()
@@ -143,6 +146,15 @@ func test_who_sits_is_dressed_in_what_they_are_given() -> void:
 	assert_not_same(seat._halves[0].texture, before)
 	assert_same(seat._halves[0].texture, HeroArt.texture(GameState.upkeep.hero_clad()))
 	GameState.new_game("Robin", "warrior")
+
+
+## The hall sorts what stands in it by its foot, and lays the throne two pixels
+## below its cells: whoever sits there was drawn behind it, unseen.
+func test_who_sits_is_seen_before_the_throne() -> void:
+	var world: World = autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.load_tiered(RoomArt.HOME, [], Crowning.CASTLE)
+	var throne := RoomArt.standing(Bearing.CASTLE, "throne")
+	assert_eq(preload("res://scripts/features/throne/feature.gd").seat_foot(world), throne["foot"] + Vector2.DOWN)
 
 
 ## Sat down while still turning to the throne, drawn a moment on the way

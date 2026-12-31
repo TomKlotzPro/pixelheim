@@ -71,6 +71,8 @@ var slip: PanelContainer
 var note: Label
 var said := ""
 var logo: Control
+## The opening has been told over this title, to its end or skipped.
+var _opened := false
 ## The name white hot over its gold as the forge leaves it, and the fire's
 ## glow round its letters (PIX-392).
 var heat: TextureRect
@@ -423,6 +425,10 @@ func _new_game() -> void:
 		return
 	if said == "ask":
 		_unsay()
+	# Told once: Esc at the hero's making, then New Game, goes back to the making.
+	if _opened:
+		_create_hero()
+		return
 	# The opening is played in the world's own places (PIX-575), so the
 	# world is built now, the first time it is asked for.
 	if world != null and world.view == null:
@@ -448,6 +454,7 @@ func _build_world() -> void:
 
 ## The opening over (played or skipped): hero creation, over the title.
 func _after_opening() -> void:
+	_opened = true
 	visible = true
 	_create_hero()
 

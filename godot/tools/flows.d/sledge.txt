@@ -1,0 +1,27 @@
+# The glass mountain (features/sledge): Rimefang's hall, the way down on
+# Aske's old sledge, and its fire by the lake.
+# Walked straight up to, it sighs, and the hero slides back; the lantern
+# taken, the hall goes dark, it is up, and nothing there can be fought.
+sledge-heard | --map icecave_glass --level 13 --at 26,21 --walk u,u,u,u,u,u,u,u --wait 0.6 --lang en | map=icecave_glass bossbar=none plate=It sighs in its sleep.* sledge=asleep .* | dungeon story lang
+sledge-taken | --map icecave_glass --level 13 --at 26,16 --keys e --wait 6.5 --lang en | map=icecave_glass bossbar=none nextsays=Get on Liane's sledge.* sledge=up | dungeon story lang
+# Awake, it keeps off the one way out: whoever has waited by the sledge still gets on.
+sledge-reached | --map icecave_glass --level 13 --at 18,15 --sledge taken --keys wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e --wait 4 | map=glass_slope sledge=.* chase .* | dungeon story
+# Out through the glass gate, and down, Rimefang behind.
+sledge-off | --map icecave_glass --level 13 --at 26,16 --sledge off --wait 2 | map=glass_slope sledge=\d+/\d+ gate 0 .* chase .* | dungeon story
+# Nobody steering, it runs into things, and goes on.
+sledge-knock | --map glass_slope --level 13 --wait 14 | map=glass_slope sledge=\d+/\d+ gate \d knocks [1-9]\d* falls \d+ .* | dungeon travel
+# Past the second gate for who knows the slope; and all the way to the lake.
+sledge-gate | --map glass_slope --level 13 --sledge 320 | sledge=\d+/\d+ gate 2 knocks \d falls 0 .* | dungeon travel
+sledge-end | --map glass_slope --level 13 --sledge end | sledge=\d+/\d+ gate 3 knocks \d falls 0 .* down | dungeon travel
+# By the lake: its fire lit, all its fight gave is paid, and Aske goes home.
+sledge-fire | --map frostgate --level 13 --delivered letter_aske --sledge lit --wait 2 | map=frostgate gold=160 stood=1 sledge=home asleep | travel story
+# A save from before the sledge: it sleeps there already, its hall is empty.
+sledge-old-save | --map frostgate --hunted rimefang --at 36,19 --wait 0.4 | map=frostgate sledge=home asleep | travel story
+# Nor does any of the night's packs rise by its fire.
+sledge-night | --map frostgate --hunted rimefang --at 36,19 --hour 22:00 --wait 2 | map=frostgate packs=frost_wolf,frost_wolf,yeti:asleep,wendigo sledge=home asleep | travel story
+sledge-medals | --map frostgate --hunted rimefang --at 38,11 --sledge 55 --wait 0.4 | map=frostgate sledge=home asleep | travel story
+sledge-empty | --map icecave_glass --hunted rimefang --at 26,14 --wait 0.4 | map=icecave_glass bossbar=none sledge=empty | dungeon story
+# Again, for the pleasure: E at the top of the pass, and with whom; then
+# Gunnar's watch.
+sledge-again | --map frostgate --hunted rimefang --at 38,10 --keys w,e,1 --wait 5 | map=glass_slope sledge=\d+/\d+ gate 0 .* race .* | travel story
+sledge-watch | --map frostgate --hunted rimefang --sledge home --sledge-with race --wait 1 --lang en | map=frostgate open=dialogue_box said=.*by my watch.* | travel story lang

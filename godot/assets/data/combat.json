@@ -434,7 +434,7 @@
     {"id": "mire_4", "mapId": "mirefen", "x": 56, "y": 44, "species": "skeleton"},
     {"id": "mire_night_1", "mapId": "mirefen", "x": 56, "y": 17, "species": "boneknight", "hours": "night"},
     {"id": "mire_night_2", "mapId": "mirefen", "x": 30, "y": 6, "species": "shade", "hours": "night"},
-    {"id": "coast_1", "mapId": "saltmere", "x": 6, "y": 10, "species": "crab"},
+    {"id": "coast_1", "mapId": "saltmere", "x": 6, "y": 14, "species": "crab"},
     {"id": "coast_2", "mapId": "saltmere", "x": 44, "y": 5, "species": "pirate"},
     {"id": "coast_3", "mapId": "saltmere", "x": 46, "y": 24, "species": "crab"},
     {"id": "coast_4", "mapId": "saltmere", "x": 7, "y": 5, "species": "pirate_gunner", "sleeps": "night"},
@@ -465,7 +465,6 @@
     {"id": "shafts_3", "mapId": "shafts", "x": 20, "y": 14, "species": "golem"},
     {"id": "shafts_4", "mapId": "shafts", "x": 37, "y": 24, "species": "goblin_spear"},
     {"id": "shafts_blackseam_1", "mapId": "shafts_blackseam", "x": 14, "y": 16, "species": "goblin_spear", "size": 2},
-    {"id": "shafts_blackseam_2", "mapId": "shafts_blackseam", "x": 19, "y": 20, "species": "golem", "size": 2},
     {"id": "greyhold_1", "mapId": "greyhold", "x": 27, "y": 10, "species": "turncoat"},
     {"id": "greyhold_2", "mapId": "greyhold", "x": 45, "y": 12, "species": "turncoat_bowman", "hours": "day"},
     {"id": "greyhold_3", "mapId": "greyhold", "x": 30, "y": 22, "species": "cutthroat"},
@@ -720,8 +719,10 @@
   "reach": {
     "about": "PIX-410 (Tom: « je peux toucher les ennemis de loin mais ça fait pas sens si je suis un guerrier »): how far every blow reaches, in cells (16 px) on the ground, read by Reach. The hero's reach runs from their feet to the near edge of a foe's body (a common foe's is half a cell either side of its feet, an elite's or a boss's wider), within `arc` degrees about the way they face (widened by the body's own breadth: a body half in the arc is in it). Melee is contact, the cell in front and its corners, never two cells off; a bow, a staff, a spell or a foe's shot reaches from afar and is seen flying there. A reach with `front` (a melee skill, a sweep) also lands on a foe standing anywhere in the cell in front of the hero's, the way they face (PIX-484: the hero at the foot of their cell, a gunner at the top of the next); the blade's swing has none, so it misses a pack's waiting foes (PIX-377); a `sweep` takes them.",
     "swings": {
-      "about": "The hero's swing by the swing drawn (Figures.WEAPON_ATTACKS: a sword, an axe, a hammer, a dagger and a bare hand swing the sword's; the bow; the staff and the wand the staff's). A blade lands on every foe it reaches; a shot (the bow's arrow, the staff's bolt) on the nearest it reaches, flying to it, a little further than a foe's shot.",
+      "about": "The hero's swing by the swing drawn (Figures.WEAPON_ATTACKS: a sword, an axe, a hammer, a dagger and a bare hand swing the sword's; the bow; the staff and the wand the staff's), or by the weapon's own kind where it is drawn longer: a spear reaches past a sword but only what is straight ahead, a greatsword cuts wider. A blade lands on every foe it reaches; a shot (the bow's arrow, the staff's bolt) on the nearest it reaches, flying to it, a little further than a foe's shot.",
       "sword": {"cells": 1.0, "arc": 90},
+      "spear": {"cells": 1.4, "arc": 40},
+      "greatsword": {"cells": 1.2, "arc": 110},
       "bow": {"cells": 3.0, "arc": 90, "shot": true},
       "staff": {"cells": 3.0, "arc": 90, "shot": true}
     },
@@ -6177,37 +6178,19 @@
       "scale": 2,
       "tint": [0.72, 0.72, 0.82],
       "bites": false,
-      "also": [
-        {
-          "move": "stamp",
-          "every": 2.4,
-          "tell": 0.75,
-          "spent": 0.9,
-          "range": [0, 1.7999999999999998],
-          "radius": 1.9,
-          "power": 0.75,
-          "swings": true,
-          "sound": "golem_attack"
-        }
-      ],
-      "move": {"move": "boulder", "every": 5.0, "spent": 1.0, "tell": 0.9, "range": [1.5, 7.0], "radius": 1.6, "power": 1.14},
-      "entrance": {"sound": "golem_attack", "does": ["unfold", "roar", "shake"]},
-      "act": {
-        "roar": "The Seam Warden strikes the pillars - the roof is coming down!",
-        "cart": {"crush": 0.1, "open": 2.8},
-        "move": {
-          "move": "rain",
-          "every": 6.5,
-          "spent": 1.0,
-          "tell": 1.1,
-          "range": [0, 7.0],
-          "count": 3,
-          "radius": 1.5,
-          "spread": 2.5,
-          "power": 0.83,
-          "sound": "rumble"
-        }
+      "runs": {
+        "about": "No blow counts on it. It paws the ground `tell` seconds, its whole way marked, and runs at `speed` (cells of 16 px a second; one a wall down) till rock stops it: whoever it meets loses `crush` of their health, once a run. Whole rock stuns it `stun` seconds, a cracked wall it goes through, and lies there `lies`; `breath` before it paws again. Each time the `roof` lets go of `stones` (one number a wall down), each a circle told first that costs `crush`. Behind wall number `at` the `company` was digging, and comes out to see: weak enough to be run over, never the fight.",
+        "tell": 0.9,
+        "breath": 0.7,
+        "speed": [235, 275, 320],
+        "crush": 0.34,
+        "stun": 1.5,
+        "lies": 2.6,
+        "stones": [2, 4, 6],
+        "roof": {"tell": 1.1, "radius": 1.0, "spread": 4.5, "crush": 0.12},
+        "company": {"at": 2, "monsterId": "goblin_digger", "count": 3, "level": 5}
       },
+      "entrance": {"sound": "golem_attack", "does": ["unfold", "roar", "shake"]},
       "where": "the Black Seam, three floors down the Blackiron Shafts",
       "notice": "",
       "seen": "The Seam Warden heaves itself up off a black ingot stamped with five marks. It has been keeping it warm since spring."
@@ -6328,19 +6311,12 @@
           "sound": "cast_ice"
         }
       },
+      "unfought": true,
       "where": "the Glass Hall, three floors down the Ice Cave",
       "notice": "",
-      "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold.",
+      "seen": "Fifty years curled round a brass lantern, the only light down there. It was never guarding it. It only wanted not to be in the dark.",
       "yieldsAt": 0.1,
-      "yields": {
-        "lines": [
-          "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)",
-          "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
-        ],
-        "card": "Warm at last",
-        "line": "Rimefang sleeps round your candle, breathing very carefully.",
-        "sleeps": true
-      }
+      "yields": {"card": "Warm at last", "line": "It only wanted not to be in the dark.", "sleeps": true}
     },
     "grimshade": {
       "name": "Grimshade",
@@ -6405,7 +6381,7 @@
       "where": "the Kings' Strongroom, two floors down the Kings' Vault",
       "notice": "",
       "seen": "Grimshade peels itself off the wall!",
-      "fallen": "Behind it: a miner's lamp of solid gold.",
+      "fallen": "Behind it: a miner's pick, gold from one end to the other.",
       "homecoming": "Grimshade is gone from the Kings' Strongroom. Odo swears the shadows in his cellar are smaller now."
     },
     "bone_abbot": {

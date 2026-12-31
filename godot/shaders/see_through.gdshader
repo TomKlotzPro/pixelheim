@@ -8,6 +8,10 @@ shader_type canvas_item;
 
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
+#include "res://shaders/season.gdshaderinc"
+// How far right in the sheet its season lies.
+varying flat float season_at;
+#define PIECE_RECT (REGION_RECT + vec4(season_at * TEXTURE_PIXEL_SIZE.x, 0.0, 0.0, 0.0))
 #define RELIEF_RIM
 #include "res://shaders/relief.gdshaderinc"
 
@@ -24,6 +28,8 @@ varying float foot;
 void vertex() {
 	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	foot = MODEL_MATRIX[3].y;
+	season_at = season_px(MODEL_MATRIX[3].xy, TEXTURE_PIXEL_SIZE);
+	UV.x += season_at * TEXTURE_PIXEL_SIZE.x;
 }
 
 void fragment() {

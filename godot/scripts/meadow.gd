@@ -11,12 +11,14 @@ class_name Meadow
 ## The push's texels a side of a cell.
 const FINE := 4
 ## What a cell's tile does to the grass round it: [how much taller (under 0,
-## shorter), how thick its tufts grow (1: as anywhere)].
+## shorter), how thick its tufts grow (1: as anywhere), how thick autumn's
+## leaves lie there (LEAVES where not told)].
 const PUSH := {
-	"forest": [0.36, 1.8], "mountain": [0.2, 1.5], "water": [0.3, 1.9], "marsh": [0.24, 1.8],
-	"wall": [0.2, 1.7], "fence": [0.3, 2.0], "roof": [0.1, 1.4], "flowers": [0.06, 1.3],
-	"path": [-0.3, 0.25], "bridge": [-0.3, 0.2], "door": [-0.4, 0.0], "ash": [-0.3, 0.5], "sand": [-0.22, 0.9],
+	"forest": [0.36, 1.8, 1.0], "mountain": [0.2, 1.5, 0.4], "water": [0.3, 1.9], "marsh": [0.24, 1.8],
+	"wall": [0.2, 1.7, 0.6], "fence": [0.3, 2.0, 0.6], "roof": [0.1, 1.4, 0.4], "flowers": [0.06, 1.3],
+	"path": [-0.3, 0.25], "bridge": [-0.3, 0.2], "door": [-0.4, 0.0], "ash": [-0.3, 0.5, 0.0], "sand": [-0.22, 0.9, 0.0],
 }
+const LEAVES := 0.2
 ## A pack's home and round it, trodden.
 const CAMP := [-0.55, 0.0]
 const CAMP_REACH := 2.3
@@ -64,15 +66,16 @@ const STONES_ROW := 256
 const INKS_ROW := 512
 
 
-## A push's colour: red how much taller than a half, green how thick.
+## A push's colour: red how much taller than a half, green how thick, blue the
+## leaves.
 static func ink(push: Array) -> Color:
-	return Color(0.5 + float(push[0]) * 0.5, float(push[1]) * 0.5, 0.0)
+	return Color(0.5 + float(push[0]) * 0.5, float(push[1]) * 0.5, float(push[2]) if push.size() > 2 else LEAVES)
 
 
 ## The push of a map of `size` cells with `ring` more round it, a texel a
 ## cell, for its tiles to be laid on (KeptGround._meadow_rows).
 static func blank(size: Vector2i) -> Image:
-	var image := Image.create(size.x, size.y, false, Image.FORMAT_RG8)
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGB8)
 	image.fill(ink([0.0, 1.0]))
 	return image
 
@@ -131,4 +134,4 @@ static func tread(image: Image, bends: Array, i: int, wide: float, off := WANDER
 					var worn := 1.0 - smoothstep(0.5, 1.0, Vector2(x, y).distance_to(at) / wide)
 					if worn > 0.0:
 						var was := image.get_pixel(x, y)
-						image.set_pixel(x, y, Color(minf(was.r, 0.5 + TRAIL * 0.5 * worn), minf(was.g, 1.0 - worn), 0.0))
+						image.set_pixel(x, y, Color(minf(was.r, 0.5 + TRAIL * 0.5 * worn), minf(was.g, 1.0 - worn), was.b))

@@ -55,7 +55,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
-## The Seam Warden brings the roof down: his hall's cart comes free.
+## The Seam Warden's first wall brings the roof down: its hall's cart comes free.
 func act_began(world: World, foe: Enemy) -> void:
 	var carts := of(world.view)
 	if carts != null:

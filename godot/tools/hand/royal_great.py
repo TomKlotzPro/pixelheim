@@ -336,7 +336,7 @@ def gate_east(boarded=False):
 def stand_(c, x, g, flame=None):
     y0, y1, x0, x1 = *np.nonzero(c.a.any(1))[0][[0, -1]], *np.nonzero(c.a.any(0))[0][[0, -1]]
     n = Cel(int(x1 - x0) + 3, int(y1 - y0) + 3)
-    n.c[1:-1, 1:-1], n.glow[1:-1, 1:-1] = c.c[y0:y1 + 1, x0:x1 + 1], c.glow[y0:y1 + 1, x0:x1 + 1]
+    n.put(c, 1 - int(x0), 1 - int(y0))
     return n, dict(foot=[int(x - x0 + 1), int(g - 1 - y0 + 1)], **(dict(flame=[int(flame[0] - x0 + 1), int(flame[1] - y0 + 1)]) if flame else {}))
 
 

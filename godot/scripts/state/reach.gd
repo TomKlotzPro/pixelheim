@@ -21,10 +21,11 @@ static func rules() -> Dictionary:
 
 
 ## The hero's swing with `attack` in hand, by the swing Figures draws
-## (sword, bow or staff): {cells, arc, shot}.
-static func swing(attack: String) -> Dictionary:
+## (sword, bow or staff), or by the weapon's own `kind` where it reaches
+## otherwise (a spear): {cells, arc, shot}.
+static func swing(attack: String, kind := "") -> Dictionary:
 	var swings: Dictionary = rules()["swings"]
-	return swings.get(attack, swings["sword"])
+	return swings.get(kind, swings.get(attack, swings["sword"]))
 
 
 ## A damage skill's reach, by the kind it names (combat.json's reach.skills

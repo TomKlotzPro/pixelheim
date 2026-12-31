@@ -96,8 +96,11 @@ func trophy_sell_multiplier() -> float:
 
 
 ## Hilda's price for a +1 (PIX-206): a tenth less once her forge stands, a
-## tenth less again with Old Pell at her bellows (PIX-255).
+## tenth less again with Old Pell at her bellows (PIX-255); nothing for her
+## first on a piece, with the five's last ingot in her fire (Keepsakes).
 func forge_price(instance: Dictionary, smithing: int, masterwork: bool) -> int:
+	if not masterwork and Keepsakes.first_temper_free(owner, instance):
+		return 0
 	var cost := Economy.masterwork_cost(instance["itemId"], instance["bonus"], smithing) if masterwork else Economy.forge_cost_for(instance["itemId"], instance["bonus"], smithing)
 	if owner.holdings.project_built("hildas_forge"):
 		cost = roundi(cost * (1.0 - Town.project_perk("hildas_forge", "forge") - owner.holdings.settler_share("forge")))
@@ -472,7 +475,9 @@ func upgrade_gear(uid: String) -> bool:
 	instance["bonus"] += 1
 	# Gold went into it: never junk (PIX-374).
 	instance["forged"] = true
-	Economy.grant_job_xp(owner.hero.jobs, "smithing", 10)
+	# A free one is her work alone: no trade learned a hundred daggers at a time.
+	if cost > 0:
+		Economy.grant_job_xp(owner.hero.jobs, "smithing", 10)
 	owner.pack_changed()
 	return true
 
@@ -491,8 +496,11 @@ func craft(recipe_id: String) -> Dictionary:
 	var count := 1
 	if Catalog.item(entry["itemId"]).has("slot"):
 		# Mastery shows in the work (PIX-182): Fine or Epic the more levels
-		# above the recipe, a level more at the home workbench.
+		# above the recipe, a level more at the home workbench, and at the forge
+		# with the last ingot in its fire (Keepsakes).
 		var bench := 1 if RoomArt.at_home(owner.world.map_id) and owner.settlement.house.get("workbench", false) else 0
+		if job == "smithing" and not RoomArt.at_home(owner.world.map_id) and Keepsakes.is_home(owner, Keepsakes.INGOT):
+			bench = 1
 		var rarity := Economy.craft_rarity(int(owner.hero.jobs[job]["level"]), int(entry["job"]["level"]), owner.roll, bench)
 		if rarity == "common" and job == "smithing" and Economy.forges_fine(owner.hero.jobs["smithing"]["level"]):
 			rarity = "fine"

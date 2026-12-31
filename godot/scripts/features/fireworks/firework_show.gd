@@ -15,8 +15,11 @@ const HIGH := Vector2(0.42, 0.24)
 ## How far below that they are lit, and the bank it is at most.
 const CLIMB := 175.0
 const BANK := 640.0
-## Their light on the village: how wide, how strong and how far below them.
+## Their light on the village: how wide, at least and as a share of what is seen
+## (before the castle one sees twice as far, and half its front stayed dark), how
+## strong and how far below them.
 const REACH := 230.0
+const REACH_SEEN := 0.6
 const ENERGY := 0.85
 const UNDER := 46.0
 ## Seconds the night takes to go down for them, and to come back.
@@ -120,6 +123,7 @@ func light(shot: Dictionary) -> Firework:
 	var middle := seen[0].x + seen[1].x / 2.0
 	var at := Vector2(middle + shot["x"] * seen[1].x * WIDE, seen[0].y + lerpf(HIGH.x, HIGH.y, shot["y"]) * seen[1].y)
 	var from := Vector2(at.x - shot["x"] * 26.0, minf(at.y + CLIMB, BANK))
+	Lights.reach(_light, maxf(REACH, seen[1].x * REACH_SEEN))
 	var still: bool = GameState.settings.reduce_motion
 	var one := Firework.new(shot, at, from, still)
 	add_child(one)

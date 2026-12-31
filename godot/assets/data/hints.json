@@ -28,6 +28,7 @@
   "post": {"text": "Face the post box and press {key:interact} for the post.", "touch": "Face the post box and tap the hand for the post."},
   "turn": {"text": "Turn your phone sideways for more room."},
   "heal": {"text": "Hurt? Press {key:heal} to drink a potion.", "touch": "Hurt? Tap the potion to drink it."},
+  "ride": {"text": "Press {key:interact} to come down, {key:attack} to breathe fire.", "touch": "Tap the hand to come down, the sword to breathe fire."},
   "house": {"text": "Home: the barrel keeps your things, the bed gives more XP."},
   "tide": {"text": "The sea comes and goes here: wait a little and the way opens."},
   "way_back": {

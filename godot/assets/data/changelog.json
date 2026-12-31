@@ -1,6 +1,23 @@
 {
   "releases": [
     {
+      "version": "0.529.0",
+      "date": "2026-12-31",
+      "codename": "The Four Seasons",
+      "notes": [
+        "The main quest no longer repeats itself. In the mine, no blade marks what lives at the bottom: it has to be made to run. At Greyhold the watch still stands, and each soldier has a name. The Frostgate is climbed in a storm, a flame in hand, from one fire to the next. And there is a sledge for the way down",
+        "What you bring home to Maren finds its place in the village, where everybody sees it, and is of use there: a pot that feeds you, a fire that tempers steel, a shield over the gate, a light that points at something every night",
+        "After the Kings' Vault, the four errands are one evening, with everybody there",
+        "Four seasons, a week each. The new one comes in place by place over its first day: blossom, dry summer grass, red woods, then snow on every roof and ice along the banks. The Frostgate keeps its winter",
+        "The village lives by them: somebody has a word for each first morning, there is a feast on the evening of the fourth day, a kite, a heap of leaves, a snowman, and what grows in one season hides in another",
+        "Your dragon, come to its last age, carries you. E beside it, outdoors, and you are over the Reach: through the clouds to every land you have walked, fire for what hunts below, and down where the gold ring says",
+        "P makes a postcard of what you see: a border, the place's name in gilt letters, a stamp, the day's postmark and a line in your own hand. It is saved as a picture, yours to send: the game sends nothing by itself. The last twelve hang on a board in the journal",
+        "A camp won for the crown changes at once, the guard wears your flag's colours, what a great foe leaves suits your class, and a great battle lost costs no gold",
+        "Sat on your throne, you are seen again: it was drawn over you",
+        "No waypoint takes you out of a dungeon any more: you walk out. And your castle has a waypoint of its own on the map"
+      ]
+    },
+    {
       "version": "0.528.0",
       "date": "2026-12-31",
       "codename": "Room for a Crown",

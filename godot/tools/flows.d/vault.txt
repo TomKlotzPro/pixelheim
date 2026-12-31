@@ -20,7 +20,7 @@ vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1
 # its blow stood beside the hero for as long as they did.
 vault-heap-knight | --map vault_5 --at 42,13 alone fight hurt --foe boneknight --foe-at 43,12 --foe-left 1 --level 20 --wait 9 | hp=1[0-9]{2} | dungeon combat
 # Before the king himself, the line sends nobody back up for the families' things.
-vault-next | --map vault_1 --at 6,12 --level 20 --seen maren_tin,ending_home,fafnyr_lamp,vault_door --hunted tidecaller,seam_warden,hollow_captain,rimefang --delivered letter_wenna,letter_pell,letter_hale,letter_aske --lang en | nextsays=Carry home what the kings took.*floor 1 of 5 | dungeon story lang
+vault-next | --map vault_1 --at 6,12 --level 20 --seen maren_tin,ending_home,fafnyr_lamp,vault_door --hunted tidecaller,seam_warden,hollow_captain,rimefang --delivered letter_wenna,letter_pell,letter_hale,letter_aske --lang en | nextsays=Find what the kings took.*floor 1 of 5 | dungeon story lang
 vault-next-king | --map vault_5 --at 30,8 --level 20 --seen maren_tin,ending_home,fafnyr_lamp,vault_door --hunted tidecaller,seam_warden,hollow_captain,rimefang --delivered letter_wenna,letter_pell,letter_hale,letter_aske --lang en | nextsays=Settle with the Hollow King.*floor 5 of 5 | dungeon story lang
 # The Vault's lower stair (PIX-643, after the story's Vault): none while the
 # Hollow King keeps the hoard; it opens under his throne as he falls, and

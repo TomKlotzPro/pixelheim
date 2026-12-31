@@ -11,6 +11,12 @@ extends MapLayer
 
 ## How strongly a region tones the ground (region_tint.gdshaderinc's strength).
 const TONE := 0.85
+## The small things looked at a call while a season comes (turn_year).
+const TURNS := 60
+## The trees that shed their leaves (Woods), and how far round one they lie, in
+## the land's plan's texels.
+const SHEDS := ["oak", "birch", "apple", "orchard", "autumn", "mire"]
+const SHED_ROUND := 7
 
 
 ## The open air's ground in the ground's slot: neither a dungeon's nor a
@@ -138,6 +144,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.ground_tint.set_shader_parameter("river_swing", PunyTerrain.RIVER_SWING.get(view.data.id, 0.0))
 	# The snow's edge frayed only where its masks hold snow (PIX-681).
 	view.ground_tint.set_shader_parameter("snow_edge", view.kept.snowy)
+	# The year over it (Seasons), where the map follows it.
+	view.ground_tint.set_shader_parameter("year_life", view.data.id in Seasons.LANDS)
 	view.toned.append(view.ground_tint)
 	var land := _toning(view, preload("res://shaders/ground.gdshader"))
 	# Saltmere's sand meets its grass on a wandering edge (PIX-551).
@@ -233,6 +241,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# The river Shade drew between a bridge's planks takes the water's own
 	# look (PIX-306): the mire's murk under its bridges, not his cyan.
 	var planks := _toning(view, preload("res://shaders/planks.gdshader"))
+	planks.set_shader_parameter("year_life", false)
 	planks.set_shader_parameter("strength", 0.0)
 	view.objects_layer.material = planks
 	root.add_child(view.objects_layer)
@@ -270,12 +279,58 @@ static func _detail_rows(view: MapView, i: int) -> void:
 		view.ember_layer.update_internals()
 
 
-## One small thing (GroundDetail's `tile`), on the layer of its kind. Nothing
-## grows in a camp: a toadstool stood before a seated pirate.
+## One small thing (GroundDetail's `tile`), on the layer of its kind, as the
+## season has it. Nothing grows in a camp: a toadstool stood before a seated
+## pirate.
 static func _small(view: MapView, cell: Vector2i, tile: Vector2i) -> void:
-	if view.clearing.has(cell) and GroundDetail.grows(tile):
+	if view.data.id in Seasons.LANDS:
+		view.small_things[cell] = tile
+		tile = GroundDetail.through(tile, cell, Seasons.at(cell, Seasons.now(GameState)))
+	if tile.x < 0 or view.clearing.has(cell) and GroundDetail.grows(tile):
 		return
 	GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else (view.growing_layer if GroundDetail.grows(tile) else view.detail_layer), cell, tile)
+
+
+## Autumn's leaves under the broad trees that stand by themselves
+## (WoodsLayer.add_wood says where), on the land's plan: the woods' and the
+## walls' are there already (Meadow.PUSH).
+static func _shed(view: MapView) -> void:
+	var plan := (view.ground_plans["meadow"] as Image).duplicate() as Image
+	var origin: Vector2 = (view.ground_layer.material as ShaderMaterial).get_shader_parameter("meadow_origin")
+	for foot in view.sheds:
+		var at := Vector2i((foot - origin) / TILE * Meadow.FINE)
+		var under := Rect2i(at, Vector2i.ONE).grow(SHED_ROUND).intersection(Rect2i(Vector2i.ZERO, plan.get_size()))
+		for y in range(under.position.y, under.end.y):
+			for x in range(under.position.x, under.end.x):
+				var was := plan.get_pixel(x, y)
+				plan.set_pixel(x, y, Color(was.r, was.g, maxf(was.b, 1.2 - Vector2(x - at.x, y - at.y).length() / SHED_ROUND)))
+	view.sheds.clear()
+	view.ground_plans["meadow"] = plan
+	_lay_plans(view)
+
+
+## Has the small things follow the season as it comes, a cell at its own moment
+## (Seasons.at): TURNS of them looked at a call, once a second or so
+## (MapView.set_night), so that no frame of a turn does more than a few.
+static func turn_year(view: MapView) -> void:
+	if view.small_things.is_empty() or view.growing_layer == null:
+		return
+	var looks := Seasons.now(GameState)
+	if looks.z > 0.0 and not view.sheds.is_empty():
+		_shed(view)
+	# (Run out before it starts again: a season's first day moves the look at every call.)
+	if view.turning.is_empty() and looks != view.turned_to:
+		view.turned_to = looks
+		view.turning = view.small_things.keys()
+	for i in mini(TURNS, view.turning.size()):
+		var cell: Vector2i = view.turning.pop_back()
+		var tile := GroundDetail.through(view.small_things[cell], cell, Seasons.at(cell, looks))
+		var layers: Array[TileMapLayer] = [view.growing_layer, view.detail_layer, view.ember_layer]
+		if layers.any(func(layer: TileMapLayer) -> bool: return layer.get_cell_atlas_coords(cell) != Vector2i(-1, -1) and layer.get_cell_atlas_coords(cell) != tile) \
+				or tile.x >= 0 and layers.all(func(layer: TileMapLayer) -> bool: return layer.get_cell_source_id(cell) < 0):
+			for layer in layers:
+				layer.erase_cell(cell)
+			_small(view, cell, view.small_things[cell])
 
 
 ## The streets this visit paves (PIX-307): each cell's look at the town's age
@@ -309,6 +364,12 @@ static func _plan_streets(view: MapView) -> void:
 	if view.burnt_lawns != null:
 		ground.set_shader_parameter("burnt_life", true)
 		view.ground_plans["burnt"] = view.burnt_lawns
+	_lay_plans(view)
+
+
+## The land's plans, as the ground and the waters over it read them.
+static func _lay_plans(view: MapView) -> void:
+	var ground := view.ground_layer.material as ShaderMaterial
 	GroundPlans.lay(ground, view.ground_plans)
 	for plan: String in ["plans", "rock_plan", "bed_plan"]:
 		(view.water_layer.material as ShaderMaterial).set_shader_parameter(plan, ground.get_shader_parameter(plan))
@@ -346,6 +407,7 @@ static func _canopy_shade(view: MapView) -> Sprite2D:
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://shaders/canopy_shade.gdshader")
 	material.set_shader_parameter("snowy", view.kept.snowy)
+	material.set_shader_parameter("year_life", view.data.id in Seasons.LANDS)
 	shade.material = material
 	return shade
 

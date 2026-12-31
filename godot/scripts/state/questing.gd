@@ -188,12 +188,17 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			# A hunt whose quarry already fell counts at once (PIX-165).
 			var asked: Dictionary = quest["objective"]
 			var already: bool = asked["kind"] == "hunt" and asked["named"] in owner.progression.hunted
-			var progress := int(asked["count"]) if already else 0
+			var progress := int(asked["count"]) if already else Keepsakes.handed(owner) if asked["kind"] == "relics" else 0
 			# What the hero already made counts toward a crafting quest
 			# (PIX-231): a potion brewed before Vex was asked.
 			if asked["kind"] == "craft":
 				progress = mini(int(asked["count"]), int(owner.progression.crafted.get(asked["itemId"], 0)))
 				if progress >= int(asked["count"]):
+					owner.noted.emit([progress_line(quest, progress)])
+			# So does whoever of Greyhold's garrison was told already.
+			elif asked.get("monsterId", "") == Garrison.GUARD:
+				progress = mini(int(asked["count"]), Garrison.count(owner.progression))
+				if progress > 0:
 					owner.noted.emit([progress_line(quest, progress)])
 			var in_hand := _found_first(quest)
 			entry = {"progress": progress, "done": false}
@@ -276,7 +281,7 @@ func open_tin() -> String:
 		owner.pack.add_item(quest["objective"]["itemId"])
 		given.append(quest["objective"]["itemId"])
 	if tin_gives_relics():
-		owner.progression.quests[Relics.quest_id()] = {"progress": 0, "done": false}
+		owner.progression.quests[Relics.quest_id()] = {"progress": Keepsakes.handed(owner), "done": false}
 	owner.pack_changed()
 	owner.save_now()
 	# The satchel is the journal's main story (PIX-253 step 2): its key.
@@ -547,6 +552,17 @@ func progress_line(quest: Dictionary, have: int) -> String:
 	if have >= count:
 		return Text.t("%s: ready to hand in to %s.") % [quest["name"], Text.mid(String(Npcs.by_id(quest["giver"], owner.settlement.settlers).get("name", quest["giver"])))]
 	return Text.t("%s: %d/%d.") % [quest["name"], have, count]
+
+
+## The soldier `id` of Greyhold's garrison told that the watch is over: kept in
+## the story ledger, and counted for whoever asked for the old guard's rest.
+func relieve(id: String) -> void:
+	if Garrison.relieved(id, owner.progression):
+		return
+	owner.mark_seen(Garrison.LEDGER + id)
+	var lines := owner.spoils.count_for_quests({"id": Garrison.GUARD})
+	if not lines.is_empty():
+		owner.noted.emit(lines)
 
 
 ## Deliveries' progress as their items come and go: "Reeds: 2/3." in the

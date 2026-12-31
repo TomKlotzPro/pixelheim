@@ -38,17 +38,23 @@ static func rows() -> Array:
 
 ## `folk`, who live on `map_id` that day, with the crowd among them at the
 ## town's `age`, its works `done`. A market that falls on a festival stays home
-## (MarketDay.open), so a day is one or the other.
-static func among(folk: Array, map_id: String, age: int, done: Array, market: bool, festival: bool) -> Array:
+## (MarketDay.open), so a day is one or the other. Rows with `seasons` are there
+## in those alone ("" a run without any), and on its `feast`'s evening the festival's (their `feast`
+## hours), while the inn is empty.
+static func among(folk: Array, map_id: String, age: int, done: Array, market: bool, festival: bool, season := "", feast := false) -> Array:
 	var day := "market" if market else "fete" if festival else "plain"
 	if day == "fete":
 		# The masons at the fountain have the day off: the dance passes there.
 		folk = folk.filter(func(npc: Dictionary) -> bool: return not String(npc["id"]).begins_with("worker_"))
 	var ids := folk.map(func(npc: Dictionary) -> String: return npc["id"])
 	for row: Dictionary in rows():
-		if row["mapId"] != map_id or age < int(row["ages"][0]) or age > int(row["ages"][1]) or day not in row.get("days", ["plain", "market"]):
+		if row["mapId"] != map_id or age < int(row["ages"][0]) or age > int(row["ages"][1]) or season not in row.get("seasons", [season]):
 			continue
-		if row.has("needs") and row["needs"] not in done:
+		if feast and row.has("feast"):
+			row = row.merged({"hours": row["feast"]}, true)
+		elif day not in row.get("days", ["plain", "market"]) or feast and map_id == "town_inn":
+			continue
+		if row.has("needs") and row["needs"] not in done or row.get("till", "") in done:
 			continue
 		if row.has("who"):
 			var at := ids.find(row["who"])

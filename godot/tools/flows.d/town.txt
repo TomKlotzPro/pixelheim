@@ -117,3 +117,4 @@ square-festival-4 | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,m
 square-market | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_home --day 6 --at 40,28 --wait 0.6 | map=town market=stalls5,folk6 crowd=\d+ folk [0-3] marks | town story trade
 square-both | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay --day 6 festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade
 square-dusk | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_home --day 6 dusk --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade
+flowerbed-through | --map town --town-tier 4 --at 17,8 --walk r | map=town cell=\(18, 8\) | town

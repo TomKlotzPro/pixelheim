@@ -69,6 +69,11 @@ func fill() -> void:
 	var px := Book.fitting(title, room * Book.PX, [18, 17, 16], true)
 	_paper(journal.content, Rect2(box[0] - 2, box[1], minf(box[2], Book.wide(title, px, true) / Book.PX + 4.0), box[3]))
 	BookSheet.write(journal.content, title, box, [px], UiStyle.INK, true, "left", 1, box[3])
+	# And the date over it, once there are days to count.
+	if Almanac.out(GameState.progression, GameState.settlement):
+		var date := Almanac.date(Gathering.day_of(GameState.world.steps))
+		_paper(journal.content, Rect2(box[0] - 2, box[1] - box[3], Book.wide(date, 16) / Book.PX + 4.0, box[3]))
+		BookSheet.write(journal.content, date, [box[0], box[1] - box[3], box[2], box[3]], [16], UiStyle.INK, false, "left", 1, box[3])
 
 
 func _paper(on: Control, room: Rect2) -> void:

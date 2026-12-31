@@ -10,7 +10,10 @@ class_name Weather
 ## Some showers are thunderstorms (PIX-491): heavier rain, a darker sky, a
 ## harder wind, lightning and the thunder after it; and any rain leaves the
 ## ground wet and its puddles full, drying after, all read off the same
-## clock. Pure: the Atmosphere and Storm nodes do the per-frame work.
+## clock. The seasons (Seasons) change what the same dice bring: showers without
+## thunder in spring, snow for rain in winter, and one evening's storm each
+## summer and one great snow each winter that no dice throws. Pure: the
+## Atmosphere and Storm nodes do the per-frame work.
 
 ## A region's air: region -> air. The woods have theirs too (PIX-225: the
 ## leaves falling, a deeper green).
@@ -63,6 +66,24 @@ const STORM_CHANCE := 35
 ## blows this much harder (the trees' lean, the grass's ripples).
 const STORM_LIGHT := Color(0.56, 0.68, 0.84)
 const STORM_WIND := 0.9
+## The year's own, whatever the dice: summer's evening storm, the first flakes a
+## winter wakes to and its great snow. The season, its day, the minutes after that
+## day's six o'clock it begins at, how many it lasts, and whether it falls hard.
+const OWN: Array[Dictionary] = [
+	{"season": "summer", "day": 6, "from": 690, "for": 210, "hard": true},
+	{"season": "winter", "day": 1, "from": -60, "for": 420, "hard": false},
+	{"season": "winter", "day": 5, "from": 210, "for": 1080, "hard": true},
+]
+## How thick it snows where it isn't thick: what would have been a storm.
+const LIGHT_SNOW := 0.45
+## The wind an autumn day has over the everyday one, and the still cold of a
+## winter's.
+const SEASON_WIND := {"autumn": 0.4, "winter": -0.25}
+## How much falls from the trees and drifts over the land in its season, by the
+## air it crosses: none over the Ash, little by the sea.
+const DRIFTS := {"": 1.0, "woods": 1.0, "mire": 0.5, "coast": 0.35}
+## The noon heat of high summer: the minutes it shimmers from and to.
+const HEAT := Vector2i(720, 870)
 ## The ground is wet as soon as it rains and dries over an hour of the
 ## day once the rain has gone; the puddles fill over the first part of a
 ## shower (fuller under a storm) and take half as long again to dry.
@@ -115,24 +136,34 @@ static func _by_pools(map: MapData, cell: Vector2i) -> bool:
 
 
 ## How hard it rains at `steps`, 0..1: a shower on some days, coming and
-## going.
+## going; none in winter, when it snows.
 static func rain_at(steps: float) -> float:
-	return _falling(steps, false)
+	return _falling(steps, ["shower", "storm"])
 
 
 ## How hard a thunderstorm blows at `steps`, 0..1 (PIX-491): the rain of a
 ## shower that is one, nothing under any other.
 static func storm_at(steps: float) -> float:
-	return _falling(steps, true)
+	return _falling(steps, ["storm"])
 
 
-static func _falling(steps: float, storms_only: bool) -> float:
+## How hard it snows at `steps` over the lands that have a winter, 0..1.
+static func snow_at(steps: float) -> float:
+	return maxf(_falling(steps, ["snow"]) * LIGHT_SNOW, _falling(steps, ["thick"]))
+
+
+## Whether the sky is shut at `steps`, by rain or by snow: no star, no rocket.
+static func shut(steps: float) -> bool:
+	return rain_at(steps) > 0.0 or snow_at(steps) > 0.0
+
+
+static func _falling(steps: float, kinds: Array) -> float:
 	var day := floori(steps / DayNight.DAY_CYCLE_STEPS)
 	var most := 0.0
 	# Yesterday's shower may run on past midnight.
 	for d: int in [day - 1, day]:
 		var shower := _shower(d)
-		if shower.is_empty() or (storms_only and not storms(d)):
+		if shower.is_empty() or falls(d) not in kinds:
 			continue
 		var into: float = steps - shower[0]
 		var length: float = shower[1]
@@ -141,9 +172,38 @@ static func _falling(steps: float, storms_only: bool) -> float:
 	return most
 
 
+## What day `day`'s shower is: "shower" or "storm"; in winter "snow", or
+## "thick" for what would have been a storm; "" for a dry day.
+static func falls(day: int) -> String:
+	if _shower(day).is_empty():
+		return ""
+	# On its own throw of the day's dice, so the showers fall when they always
+	# did (PIX-491).
+	var hard: bool = _own(day).get("hard", absi(hash(day * 6151 + 31337)) % 100 < STORM_CHANCE)
+	match Almanac.season(day) if Almanac.runs() else "":
+		"winter":
+			return "thick" if hard else "snow"
+		"spring":
+			return "shower"
+	return "storm" if hard else "shower"
+
+
+## The year's own shower on `day` (OWN), {} for none.
+static func _own(day: int) -> Dictionary:
+	if not Almanac.runs():
+		return {}
+	for one: Dictionary in OWN:
+		if one["season"] == Almanac.season(day) and one["day"] == Almanac.day_in(day):
+			return one
+	return {}
+
+
 ## Day `day`'s shower: [the step it starts, how long it lasts], or []. Day
 ## 0 ends with the first dawn, which is fair.
 static func _shower(day: int) -> Array:
+	var own := _own(day)
+	if not own.is_empty():
+		return [float(day * DayNight.DAY_CYCLE_STEPS + int(own["from"])), float(own["for"])]
 	var h := absi(hash(day * 7919 + 104729))
 	if day == 0 or h % 100 >= RAIN_CHANCE:
 		return []
@@ -152,10 +212,9 @@ static func _shower(day: int) -> Array:
 	return [start, lerpf(SHOWER_MIN, SHOWER_MAX, (h >> 17) % 1000 / 1000.0)]
 
 
-## Whether day `day`'s shower is a thunderstorm (PIX-491): on its own
-## throw of the day's dice, so the showers fall when they always did.
+## Whether day `day`'s shower is a thunderstorm (PIX-491).
 static func storms(day: int) -> bool:
-	return not _shower(day).is_empty() and absi(hash(day * 6151 + 31337)) % 100 < STORM_CHANCE
+	return falls(day) == "storm"
 
 
 ## Where the harness stands to see a thunderstorm at its height, from
@@ -204,7 +263,7 @@ static func _left(steps: float, fill: float, dry: float, by_kind: bool) -> float
 	var most := 0.0
 	for d: int in [day - 1, day]:
 		var shower := _shower(d)
-		if shower.is_empty():
+		if falls(d) not in ["shower", "storm"]:
 			continue
 		var into: float = steps - shower[0]
 		var length: float = shower[1]
@@ -274,6 +333,35 @@ static func rains_in(map: MapData, air: String) -> bool:
 	return map.id != "town" or village_rains()
 
 
+## Whether it snows on `map` in winter: wherever the seasons go but the
+## Frostgate, whose snow is its own, and the village on the story's nights.
+static func snows_in(map: MapData) -> bool:
+	return map != null and map.id in Seasons.LANDS and (map.id != "town" or village_rains())
+
+
+## How much of `season` is in the air over `map` now, 0..1: as much of it as has
+## come, none on the story's nights or in a run held to the plain season.
+static func of_season(map: MapData, season: String) -> float:
+	if map == null or not Almanac.runs() or map.id not in Seasons.LANDS or not village_rains():
+		return 0.0
+	return Seasons.look(GameState.world.steps)[Seasons.NAMES.find(season)]
+
+
+## How hard the wind of the season blows over the everyday one on `map`.
+static func season_wind(map: MapData) -> float:
+	var more := 0.0
+	for season: String in SEASON_WIND:
+		more += float(SEASON_WIND[season]) * of_season(map, season)
+	return more
+
+
+## How much the noon heat of summer shimmers over the open land where the air is
+## `air`: the whole of it or none.
+static func heat(map: MapData, air: String, steps: float) -> bool:
+	var minute := DayNight.minute_of(steps)
+	return air == "" and minute >= HEAT.x and minute < HEAT.y and not shut(steps) and of_season(map, "summer") >= 1.0
+
+
 ## Whether it may rain on the village: not the night it burns, nor the
 ## night it holds (PIX-253 step 9); its houses' roofs hear it (PIX-414).
 static func village_rains() -> bool:
@@ -289,10 +377,10 @@ static func under_roof(map: MapData) -> bool:
 
 ## Whether `map`'s lamps and windows are lit at `steps`, its sparrows gone to
 ## roost and its herd asleep (MapView.set_night): at night, under a storm as
-## dark as one, and at every hour in a room with no window, as its light is
+## dark as one, on the evening of the four gifts, and at every hour in a room with no window, as its light is
 ## (LightRig, PIX-582: Morvax's candles burned by day with no halo).
 static func lamps_lit(map: MapData, steps: float) -> bool:
-	return DayNight.is_night(steps) or map.id in RoomArt.WINDOWLESS \
+	return DayNight.is_night(steps) or map.id in RoomArt.WINDOWLESS or FourGifts.on_in(map.id, GameState) \
 		or (storm_at(steps) >= Storm.STRIKES_FROM and (rains_in(map, air_at(map, map.spawn)) or under_roof(map)))
 
 

@@ -8,9 +8,8 @@ extends MapLayer
 ## - the Seam Warden's: a heart of black ore kept warm on a bed of embers;
 ## - the Hollow Captain's: the garrison's long table, laid and never sat at,
 ##   his chair at its head under their standards;
-## - Rimefang's: a mammoth it dragged in, Liane's lantern in its ribs, a ring
-##   of ice (the hall's six columns), and what its fight makes of the floor
-##   (GlassHall);
+## - Rimefang's: a mammoth it dragged in, and a ring of ice (the hall's six
+##   columns) round its bed (SledgeHall);
 ## - the Hollow King's: his throne between two heaps of gold.
 ## What stands here has its foot on cells the map itself blocks (`wreck` in
 ## three of the maps, the ice hall's columns, the hoard's set piece in the
@@ -30,7 +29,6 @@ const GOLD := Color(1.0, 0.88, 0.6)
 const LEFT := {Vector2i(30, 11): "starfish", Vector2i(31, 11): "shells", Vector2i(33, 11): "starfish", Vector2i(30, 8): "shells"}
 ## Where the garrison's standards hang in its hall, on the north wall's face.
 const STANDARDS: Array[Vector2i] = [Vector2i(16, 3), Vector2i(20, 3), Vector2i(26, 3), Vector2i(28, 3)]
-const LANTERN := "lianes_lantern"
 const ROOMS := ["seacave_grotto", "shafts_blackseam", "cellars_hall", "icecave_glass", "vault_5"]
 
 
@@ -106,20 +104,6 @@ static func _nest(view: MapView, room: Node2D) -> void:
 		if DungeonLook.is_pillar(view.data.grid, cell):
 			_instead(view, cell, "crystal")
 			view.ice_lights.append((view.prop_nodes[cell] as Node).get_child(-1))
-	if _still_there(view.data.id):
-		var lantern := Sprite2D.new()
-		lantern.name = LANTERN
-		lantern.texture = ItemIcons.texture(LANTERN)
-		lantern.position = Vector2(28.5, 12.5) * TILE
-		room.add_child(lantern)
-		_light(lantern, Vector2.ZERO, 80.0, Lights.FIRE, 0.4)
-		# The only warm thing down there, and ice turns any light on it white:
-		# the lantern glows for itself too.
-		var glow := Sprite2D.new()
-		glow.texture = Lights.glow_texture(34, Lights.FIRE, 0.4, 6, true)
-		glow.material = Lights.glow()
-		lantern.add_child(glow)
-	room.add_child(GlassHall.new(view))
 
 
 ## The King's throne where the hoard's set piece has a king in stone, its urns
@@ -140,20 +124,6 @@ static func _hoard(view: MapView, room: Node2D) -> void:
 static func _instead(view: MapView, cell: Vector2i, piece: String) -> void:
 	(view.prop_nodes[cell] as Node).queue_free()
 	view.prop_nodes[cell] = DungeonLayer.stand(view, piece, DungeonLayer.foot_of(cell))
-
-
-## Rimefang's lantern leaves its nest once it is `up`, the lantern on its horn
-## (two of them shone in the fight), and goes with the hero who won it.
-static func put_out(view: MapView, up: bool) -> void:
-	if view == null or view.data.id not in ROOMS or not up and _still_there(view.data.id):
-		return
-	var lantern := view.dungeon_objects.get_parent().get_node_or_null("boss_room/" + LANTERN) as Node
-	if lantern != null:
-		lantern.queue_free()
-
-
-static func _still_there(map_id: String) -> bool:
-	return not Hunts.living_on(map_id, [], GameState.progression.hunted).is_empty()
 
 
 ## `piece` of `art` under everyone, the middle of its foot `at` (in cells): lit

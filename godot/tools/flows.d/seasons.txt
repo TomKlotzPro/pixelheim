@@ -1,0 +1,5 @@
+# The year over the land (Seasons): --season holds one, --calendar has the day's, and what has none keeps summer.
+season-winter | --map town --at 30,24 --town-tier 4 --day 3 --hour 11:00 --season winter --wait 1 | map=town season=winter 1\.00 | town
+season-turn | --map overworld --at 30,32 --day 22 --hour 12:00 --calendar --wait 1 | map=overworld season=winter 0\.\d+ | travel
+season-pond | --map deepwood --at 24,14 --day 16 --hour 11:00 --calendar --wait 1 | map=deepwood season=autumn 1\.00 | travel
+season-none | --map frostgate --day 16 --hour 11:00 --calendar --wait 1 | map=frostgate season=summer 1\.00 | travel

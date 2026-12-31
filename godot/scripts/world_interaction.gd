@@ -48,7 +48,7 @@ func interact() -> void:
 		things.use(things.takes(by), by)
 		return
 	# Nobody and nothing at hand but their own animal.
-	if beside.is_empty() and world.pet != null and world.pet.in_reach():
+	if beside.is_empty() and world.pet != null and (world.pet.in_reach() or Ride.refuses(world.pet)):
 		world.pet.stroke()
 		return
 	talks.meet(beside)

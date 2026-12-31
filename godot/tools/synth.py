@@ -187,6 +187,16 @@ def duck():
     return mix(int(0.42 * FX_RATE), *parts)
 
 
+def shutter():
+    """A postcard taken (PhotoScreen): a small wooden shutter, open and shut, and the plate settling behind it."""
+    rng = random.Random(7)
+    parts = []
+    for at, f, loud in [(0.0, 900, 0.8), (0.075, 620, 1.0)]:
+        leaf = tone(0.045, "noise", f * 4, f * 1.6, loud, FX_RATE, attack=0.002, release=0.9, rng=rng)
+        parts += [(at, through(leaf, f, 500), FX_RATE), (at, tone(0.05, "triangle", f * 0.5, f * 0.3, 0.3 * loud, FX_RATE, attack=0.002), FX_RATE)]
+    return mix(int(0.2 * FX_RATE), *parts)
+
+
 def stair_rise():
     """A way out opening where a boss fell (PIX-339), timed to StairRise: a
     rumble as the floor cracks, stone grinding as the slabs sink into steps
@@ -398,6 +408,7 @@ def main():
     write(os.path.join(AUDIO, "sfx", "stairRise.wav"), stair_rise(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "crystal.wav"), crystal(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "duck.wav"), duck(), FX_RATE, 1500)
+    write(os.path.join(AUDIO, "sfx", "shutter.wav"), shutter(), FX_RATE, 1500)
     makers = {"birds": (birds, 650), "crickets": (crickets, 420), "chatter": (chatter, 520), "fire": (fire, 760)}
     for name, extra in doc["ambienceExtras"].items():
         make, peak = makers[name]

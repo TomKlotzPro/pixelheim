@@ -161,7 +161,8 @@ func test_a_deliver_to_quest_goes_to_its_recipient_not_its_giver() -> void:
 		assert_false(Npcs.by_id(objective["to"], []).is_empty(), "%s is someone" % objective["to"])
 		assert_true(Catalog.item(objective["itemId"]).get("quest", false), "a letter isn't for sale")
 		assert_eq(Catalog.item(objective["itemId"])["sprite"], "letter")
-		assert_between(quest["answer"].size(), 2, 3, "two or three lines of answer")
+		# Pell has two more, the way past what sits on the ingot (features/warden_runs).
+		assert_between(quest["answer"].size(), 2, 5 if quest["id"] == "letter_pell" else 3, "two or three lines of answer")
 		assert_false(Relics.all().filter(func(relic: Dictionary) -> bool: return relic["itemId"] == quest["keepsake"]).is_empty(), "its keepsake is a relic")
 		assert_eq(Quests.for_recipient(objective["to"]), [quest])
 	var maren := Quests.for_giver("elder").map(func(quest: Dictionary) -> String: return quest["id"])
@@ -288,6 +289,9 @@ func test_the_story_runs_letter_by_letter() -> void:
 	state.questing.finish_dialogue("greyhold_ulla")
 	assert_eq(_next(), "order_book", "Ulla sends the courier to the captain's order book (PIX-255)")
 	state.mark_seen("hale_order_book")
+	assert_eq(_next(), "garrison", "the seven of his register first")
+	for one: Dictionary in Garrison.soldiers():
+		state.mark_seen(Garrison.LEDGER + String(one["id"]))
 	assert_eq(_next(), "shield")
 	_win("hollow_captain")
 	assert_eq(_next(), "shield_home", "and the road is never shut without her")

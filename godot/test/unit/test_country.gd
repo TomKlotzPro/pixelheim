@@ -65,8 +65,8 @@ func test_every_flag_is_drawn_for_the_walls_and_to_stand() -> void:
 			assert_true(WorldArt.has("things", dressed), dressed)
 
 
-## And so do its tents and its recruits, their faces with them (Faces), each in
-## a picture of its own.
+## And so do its tents, its guard and its recruits, their faces with them
+## (Faces), each in a picture of its own.
 func test_its_tents_and_its_recruits_wear_the_cloth() -> void:
 	var worn := {}
 	for cloth: Dictionary in Realm.birth()["cloths"]:
@@ -76,7 +76,7 @@ func test_its_tents_and_its_recruits_wear_the_cloth() -> void:
 		assert_eq(shown[0], shown[1], "%s: by night the same tent" % cloth["id"])
 		assert_eq(TentArt.about(Realm.clothed("crown", WorldArt.family(TentArt.FAMILY), state.settlement)).merged({"at": 0}, true), TentArt.about("crown").merged({"at": 0}, true), "%s: pitched as the red one" % cloth["id"])
 		var pictures := [shown[0]]
-		for sprite: String in ["recruit_spear", "recruit_shield", "recruit_bow"]:
+		for sprite: String in ["captain", "guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick", "recruit_spear", "recruit_shield", "recruit_bow"]:
 			var look := Faces.drawn_as(sprite)
 			assert_true(Figures.drawn(look), look)
 			assert_eq(FigureArt.about("folk/" + look), FigureArt.about("folk/" + sprite), "%s moves as in red" % look)
@@ -86,7 +86,7 @@ func test_its_tents_and_its_recruits_wear_the_cloth() -> void:
 			assert_false(worn.has(picture), "%s: %s is another cloth's" % [cloth["id"], picture])
 			worn[picture] = true
 	GameState.settlement.realm = {}
-	assert_eq([Faces.drawn_as("recruit_bow"), Faces.drawn_as("captain")], ["recruit_bow", "captain"], "red until then, and nobody else's")
+	assert_eq([Faces.drawn_as("recruit_bow"), Faces.drawn_as("captain")], ["recruit_bow", "captain"], "red until then")
 
 
 func test_everybody_stands_on_open_ground_and_nobody_twice() -> void:

@@ -192,7 +192,40 @@
             "touch": "It hums, very low. So do your teeth."
           }
         },
-        {"mapId": "shafts_blackseam", "lift": 2, "boss": "seam_warden", "light": [0.4, 0.34, 0.37], "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}}
+        {
+          "mapId": "shafts_blackseam",
+          "lift": 2,
+          "boss": "seam_warden",
+          "light": [0.4, 0.34, 0.37],
+          "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}},
+          "walls": [
+            {
+              "id": "rest",
+              "plug": [[17, 7, 3, 1], [17, 8, 2, 2], [17, 10, 1, 1]],
+              "room": [[10, 4, 7, 8]],
+              "crack": [16, 6, 5, 5],
+              "into": {"x": 13, "y": 8},
+              "mouth": {"x": 22, "y": 13}
+            },
+            {
+              "id": "gallery",
+              "plug": [[22, 23, 4, 2]],
+              "room": [[13, 25, 22, 7]],
+              "crack": [21, 22, 6, 3],
+              "into": {"x": 24, "y": 28},
+              "mouth": {"x": 23, "y": 19}
+            },
+            {
+              "id": "out",
+              "after": ["rest", "gallery"],
+              "plug": [[39, 10, 3, 3], [38, 13, 4, 1]],
+              "room": [[42, 6, 18, 12]],
+              "crack": [38, 9, 4, 6],
+              "into": {"x": 40, "y": 11},
+              "mouth": {"x": 34, "y": 11}
+            }
+          ]
+        }
       ],
       "shortcut": {
         "mapId": "shafts_blackseam",
@@ -201,7 +234,6 @@
         "look": "cage",
         "to": {"kind": "map", "mapId": "blackiron", "x": 27, "y": 5},
         "opened": "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air.",
-        "fell": "Where the Seam Warden fell, an old miners' stair shows under the rubble: straight up to the pithead.",
         "sign": "Up to the pithead"
       }
     },
@@ -283,7 +315,7 @@
       "name": "The Ice Cave",
       "region": "icecave",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe; one of a name half of it, but it lies dazed `daze` seconds. The glass hall's `bands` turn to it in the second half of Rimefang's fight (GlassHall), told `bandsTell` seconds first; `bed` is where it sleeps ever after, the ribs behind it.",
+        "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe; one of a name half of it, but it lies dazed `daze` seconds. The glass hall's `bed` is where Rimefang sleeps, the ribs behind it (SledgeHall); its shortcut is the glass gate the sledge went out by.",
         "kind": "ice",
         "speed": 165.0,
         "slam": 0.1,
@@ -313,13 +345,6 @@
           "mapId": "icecave_glass",
           "lift": 2,
           "boss": "rimefang",
-          "bands": [
-            {"x": 24, "y": 7, "w": 8, "h": 1},
-            {"x": 24, "y": 11, "w": 8, "h": 1},
-            {"x": 24, "y": 15, "w": 8, "h": 1},
-            {"x": 27, "y": 6, "w": 2, "h": 13}
-          ],
-          "bandsTell": 1.5,
           "bed": {"x": 26, "y": 11, "w": 5, "h": 5},
           "light": [0.34, 0.4, 0.52],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}

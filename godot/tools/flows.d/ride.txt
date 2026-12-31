@@ -1,0 +1,13 @@
+# The hero flies on their own dragon (features/ride): up, over the land and down
+# again; the save stands them on the last ground they could have walked to.
+ride-up | --map overworld --at 44,37 --role mage --level 21 --pet dragonet:4:ember:Braise ride | map=overworld ride=flies:\w+:6\d:0:4\d,3\d.breaths.3\.0 | travel
+ride-lands | --map overworld --at 44,37 --role mage --level 21 --pet dragonet:4:ember:Braise ride --fly l:6,land | map=overworld ride=no pet=dragonet:4:up:100%:\S+ | travel
+ride-crosses|--map overworld --at 28,45 --level 21 --pet dragonet:4:ember:Braise charted ride --fly l:28|map=mirefen ride=flies:left:.* save=mirefen.*|travel
+ride-turns-back|--map overworld --at 44,37 --level 21 --pet dragonet:4:ember:Braise ride --fly u:40|map=overworld ride=flies:.* save=overworld\(4\d, 3[3-9]\)|travel
+ride-turns | --map overworld --at 60,36 --level 21 --pet dragonet:4:ember:Braise ride --fly r:6,d:12 | map=overworld ride=flies:down:.* | travel
+ride-fire | --map overworld --at 70,46 --level 21 --pet dragonet:4:ember:Braise ride --fly r:6,fire,r:5 | map=overworld ride=flies:right:.*.breaths.2\.\d | travel
+ride-lands-past-water | --map overworld --at 46,36 --level 21 --pet dragonet:4:ember:Braise ride --fly u:9,land | map=overworld ride=no save=overworld\(4\d, 3[3-9]\) | travel
+ride-village | --map overworld --at 46,37 --level 21 --pet dragonet:4:ember:Braise charted ride --fly d:18 | map=town ride=flies:down:.* save=town.* | travel town
+ride-no | --map overworld --at 44,37 --level 21 --pet dragonet:2:ember:Braise --keys e --wait 0.4 | map=overworld ride=no pet=dragonet:2:.* | travel
+ride-map-travel | --map town --at 40,24 --level 21 --routes saltmere:6 --built waystation_saltmere --pet dragonet:4:ember:Braise waypoints ride --fly d:3 worldmap --choose waystation_saltmere --keys e --wait 3.2 | map=overworld cell=\(19, 49\) open=none ride=no pet=dragonet:4:up:.* | travel
+ride-in-a-fight | --map overworld --at 44,37 --role warrior --level 21 --pet dragonet:4:ember:Braise fight --foe troll --keys e --wait 0.4 | map=overworld ride=no pet=dragonet:4:up:.* | travel combat

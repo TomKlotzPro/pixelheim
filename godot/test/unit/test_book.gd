@@ -46,7 +46,13 @@ func test_a_long_line_of_keys_keeps_off_the_quill_and_the_letter() -> void:
 	assert_lt(page.footer.position.x, BookPage.KEYS, "longer than the desk: over the quill")
 	assert_lt(page.footer.get_rect().end.x, Touch.DESIGN.x, "but never off the screen")
 	page.say_keys("Esc  close")
-	assert_false((page.get_node(^"desk/bare") as Control).visible, "and back after")
+	await get_tree().process_frame
+	assert_false((page.get_node(^"desk/bare") as Control).visible, "and back after, by itself")
+	# The pack's keys were laid three times at each opening.
+	var laid := page.footer
+	page.say_keys("E  take it")
+	page.say_keys("Esc  close")
+	assert_same(page.footer, laid, "said again in one frame, the last alone is laid")
 	page.close()
 	await get_tree().process_frame
 

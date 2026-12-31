@@ -43,6 +43,15 @@ func _flies() -> bool:
 	return _knows("wing")
 
 
+## Grown, and out of doors, it is there to be ridden (Ride): the hero's hand on it
+## is for indoors.
+func stroke() -> void:
+	if Ride.carries(self):
+		Ride.on(self)
+	else:
+		super()
+
+
 ## A few cells off its foe, and at it from there: on them all at once where they
 ## are many about the hero.
 func _fight(foe: Enemy, delta: float) -> void:
@@ -124,7 +133,7 @@ func _breathe(foe: Enemy) -> void:
 	for nth in FLAMES if through else 1:
 		_after(nth * FLAME_EVERY, world.fx.skills.fly.bind(fights["shot"], mouth, null, to, from.distance_to(to) / FLIES))
 	for one: Enemy in on:
-		_after(from.distance_to(one.global_position) / FLIES, _land.bind(one.get_instance_id()))
+		_after(from.distance_to(one.global_position) / FLIES, land.bind(one.get_instance_id()))
 
 
 ## Where its breath comes out: the far end of its head as it strikes.
@@ -146,7 +155,7 @@ func _great_fire() -> void:
 	world.fx.skills.ring("fire_crest", "fire_crest_out", at, RING)
 	world.camera_rig.shake(2.5, 0.2)
 	for foe in foes_within(RING, at):
-		_after(at.distance_to(foe.global_position) / SkillFx.ROLL, _land.bind(foe.get_instance_id(), GREAT_BLOW))
+		_after(at.distance_to(foe.global_position) / SkillFx.ROLL, land.bind(foe.get_instance_id(), GREAT_BLOW))
 
 
 func _show_hit(foe: Enemy) -> void:

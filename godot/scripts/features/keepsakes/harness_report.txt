@@ -1,0 +1,4 @@
+# The keepsakes' report field (v0.529): `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_athome(report)` in feature.gd.
+athome | with one of Maren's four talks told (--seen maren_tam): each keepsake brought home, `:up` where it stands on this map, the pot hot or cold, `beam` while the lantern's light turns, `fedN` with a bowl's N health, and tonight's find, its map and cell: maren_tam:up.hot.spot=overworld@52,20

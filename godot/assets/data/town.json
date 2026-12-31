@@ -7,7 +7,7 @@
     {"tier": 4, "name": "City", "blurb": "A city, with full houses and flowers nobody asked for.", "brings": "flowers, and 20% more for all you sell"}
   ],
   "standings": {
-    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `name` is said mid-sentence, on the Stats page.",
+    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page.",
     "square": {
       "mayor": [40, 26],
       "hero": [40, 28],
@@ -41,7 +41,8 @@
         "house": 3,
         "name": "the boss of Pixelheim",
         "said": "You're the boss of Pixelheim now.",
-        "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\""
+        "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\"",
+        "housed": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. And now a castle. I'm going to need a longer form.\""
       }
     ]
   },
@@ -598,6 +599,7 @@
     "rattles_jawbone": {"label": "A legend, displayed with pride"},
     "smugs_bribes": {"label": "A legend, displayed with pride"},
     "snowball_tuft": {"label": "A legend, displayed with pride"},
+    "gunnars_tooth": {"label": "A feat, displayed with pride"},
     "pebbles_pebble": {"label": "A legend, displayed with pride"}
   },
   "nookCombines": [{"from": "potion_hp", "to": "greater_potion"}, {"from": "greater_potion", "to": "elixir"}, {"from": "potion_mp", "to": "elixir"}],
@@ -683,7 +685,7 @@
     "shell": "What's left of the shell. It still keeps your hands warm, so it stays."
   },
   "court": {
-    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there), lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>) or `gives` the hero a thing made for them, worn at once (Mira's mantle, the first morning); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
+    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there), lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>) or `gives` the hero a thing made for them, worn at once (Mira's mantle, the first morning; `off`, said before, names what that takes off them); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
     "from": 6,
     "to": 12,
     "visitor": {"x": 19, "y": 7},
@@ -781,6 +783,7 @@
           "(Through a mouthful of pins.) Arms up, Majesty. The whole Reach bows to you now, and you're dressed for rain.",
           "Red wool, gold thread, winter fur. And a loop for the satchel, because I know you. How long shall I cut it in front?"
         ],
+        "off": "That comes off first: %s. It goes in your satchel, for the next time it rains.",
         "options": [
           {
             "id": "mantle",

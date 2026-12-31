@@ -28,12 +28,18 @@ static func on_night(day: int, stamped: int) -> bool:
 static func at(steps: float, stamped: int) -> float:
 	var minute := fposmod(steps + DayNight.MORNING_MINUTE, float(DayNight.DAY_CYCLE_STEPS))
 	var up := smoothstep(FROM, WHOLE, minute) if minute > GONE else 1.0 - smoothstep(GOING, GONE, minute)
-	return up * (1.0 - Weather.rain_at(steps)) if up > 0.0 and on_night(Gathering.day_of(steps), stamped) else 0.0
+	return up * (1.0 - maxf(Weather.rain_at(steps), Weather.snow_at(steps))) if up > 0.0 and on_night(Gathering.day_of(steps), stamped) else 0.0
 
 
 ## How strong they are now.
 static func now() -> float:
-	return at(GameState.world.steps, stamped())
+	return maxf(at(GameState.world.steps, stamped()), opened(GameState.world.steps) * Blizzard.open_sky)
+
+
+## The sky the storm leaves to whoever lit the sixth cairn (Climb): the lights
+## are out for them whatever the hour, once it is dark enough to see them.
+static func opened(steps: float) -> float:
+	return Lights.darkness(Lights.outdoor(steps))
 
 
 ## The day the book was first stamped out there, -1 before.

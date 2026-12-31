@@ -99,10 +99,15 @@ static func improved(room_key: String, steps: Dictionary) -> Dictionary:
 ## The cells the layout of `room_key` gives `name` (PIX-338: E reads the
 ## village's ledger on its desk in the hall); empty when the room has none.
 static func placed(room_key: String, name: String) -> Rect2i:
+	return standing(room_key, name).get("cells", Rect2i())
+
+
+## The piece (piece's) `name` is in the layout of `room_key`; empty when it has none.
+static func standing(room_key: String, name: String) -> Dictionary:
 	for laid: Array in layouts().get(room_key, {}).get("pieces", []):
 		if laid[0] == name:
-			return piece(laid)["cells"]
-	return Rect2i()
+			return piece(laid)
+	return {}
 
 
 ## Where `name` stands in the castle's hall as the hero has it; empty on any
@@ -152,6 +157,7 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 	for one: Array in laid:
 		var set_down := piece(one[0])
 		var id: String = one[1]
+		set_down["of"] = id
 		var cells: Array[Vector2i] = []
 		for y in range(set_down["cells"].position.y, set_down["cells"].end.y):
 			for x in range(set_down["cells"].position.x, set_down["cells"].end.x):

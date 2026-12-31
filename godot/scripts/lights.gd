@@ -45,6 +45,9 @@ const DAY_LIGHT := [
 	[12.0 / 24.0, PEACH], [13.0 / 24.0, AMBER], [14.0 / 24.0, VIOLET], [15.25 / 24.0, NIGHT],
 	[0.86, NIGHT], [0.93, DAWN], [1.0, MORNING],
 ]
+## What spring's, autumn's and winter's air does to the day's light, a shade:
+## washed clear, a low gold, and cold.
+const SEASON_TINTS := {"spring": Color(0.985, 1.0, 1.0), "autumn": Color(1.02, 0.985, 0.93), "winter": Color(0.95, 0.985, 1.04)}
 ## The shapes' colours: warm flame, a window's candle, cold magic.
 const FIRE := Color(1.0, 0.62, 0.3)
 ## A burning house's: amber on ash, whose grey is near pink (it came out salmon).
@@ -155,6 +158,13 @@ static func outdoor(steps: float) -> Color:
 static func frosted(light: Color, share: float) -> Color:
 	var low := maxf(light.r - light.b, 0.0) * share
 	return Color(light.r, light.g - low * 0.12, light.b + low * 0.5)
+
+
+## `light` in the air of a land that is so much of each season (Seasons.now).
+static func in_season(light: Color, looks: Vector4) -> Color:
+	for season: String in SEASON_TINTS:
+		light = light.lerp(light * (SEASON_TINTS[season] as Color), looks[Seasons.NAMES.find(season)])
+	return light
 
 
 ## A room's light: as dark as the night outside is, but kinder.

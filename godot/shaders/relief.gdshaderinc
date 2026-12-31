@@ -214,14 +214,19 @@ vec3 relief_domed(vec4 c, vec4 l, vec4 r, vec4 u, vec4 d, vec3 la, vec3 ra, vec3
 	return relief_slope(rim * RELIEF_DOME + relief_tone(relief_h(l), relief_h(r), relief_h(u), relief_h(d)), region);
 }
 
+// Where the piece lies in its sheet: its region, or what a shader whose pieces
+// have their seasons says before its include (season.gdshaderinc).
+#ifndef PIECE_RECT
+#define PIECE_RECT REGION_RECT
+#endif
 // TEXTURE is read here, in the fragment() the macro is written in, never in a
 // function of our own (land.md). `keep` as relief_texel's.
-#define RELIEF_TAP(dx, dy, keep) texelFetch(TEXTURE, relief_texel(UV, TEXTURE_PIXEL_SIZE, REGION_RECT, vec2(dx, dy), keep), 0)
+#define RELIEF_TAP(dx, dy, keep) texelFetch(TEXTURE, relief_texel(UV, TEXTURE_PIXEL_SIZE, PIECE_RECT, vec2(dx, dy), keep), 0)
 #define RELIEF_H(dx, dy, keep) relief_h(RELIEF_TAP(dx, dy, keep))
 #define RELIEF_RUN(dx, dy, keep) vec3(RELIEF_H(dx, dy, keep), RELIEF_H(2.0 * (dx), 2.0 * (dy), keep), RELIEF_H(3.0 * (dx), 3.0 * (dy), keep))
 #define RELIEF_ALPHAS(dx, dy, keep) vec3(RELIEF_TAP(2.0 * (dx), 2.0 * (dy), keep).a, RELIEF_TAP(4.0 * (dx), 4.0 * (dy), keep).a, RELIEF_TAP(6.0 * (dx), 6.0 * (dy), keep).a)
-#define RELIEF_CARVE_NORMAL(tiles) relief_carved(RELIEF_H(0.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(-1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, -1.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, 1.0, (tiles) ? 2 : 0), RELIEF_OTHER_JOINT, REGION_RECT)
-#define RELIEF_DOME_NORMAL(tiles) relief_domed(RELIEF_TAP(0.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, 1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, 1.0, (tiles) ? 1 : 0), REGION_RECT)
+#define RELIEF_CARVE_NORMAL(tiles) relief_carved(RELIEF_H(0.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(-1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, -1.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, 1.0, (tiles) ? 2 : 0), RELIEF_OTHER_JOINT, PIECE_RECT)
+#define RELIEF_DOME_NORMAL(tiles) relief_domed(RELIEF_TAP(0.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, 1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, 1.0, (tiles) ? 1 : 0), PIECE_RECT)
 // The normal for `form` (`tiles`: a tile layer), carved only where the sheet
 // has a joint step there; only the branch taken is read.
 #define RELIEF_SHAPE(form, tiles) ((form) == RELIEF_DOMED ? RELIEF_DOME_NORMAL(tiles) : ((form) == RELIEF_CARVED && RELIEF_OTHER_JOINT > 0.0 ? RELIEF_CARVE_NORMAL(tiles) : RELIEF_FLAT))
@@ -342,7 +347,7 @@ vec3 rim_bend(vec4 near, vec4 corners, vec4 next, vec4 far, vec4 far_corners, ve
 }
 
 // Where light() reads this piece's air.
-#define RIM_PLACE(keep) rim_at = floor(UV / TEXTURE_PIXEL_SIZE); rim_piece = rim_bounds(rim_at, TEXTURE_PIXEL_SIZE, REGION_RECT, keep); rim_turned = (keep) == 0 ? sign(REGION_RECT.zw) : vec2(1.0)
+#define RIM_PLACE(keep) rim_at = floor(UV / TEXTURE_PIXEL_SIZE); rim_piece = rim_bounds(rim_at, TEXTURE_PIXEL_SIZE, PIECE_RECT, keep); rim_turned = (keep) == 0 ? sign(PIECE_RECT.zw) : vec2(1.0)
 
 vec4 rim_bounds(vec2 texel, vec2 px, vec4 region, int keep) {
 	vec2 lo = keep == 0 ? round(region.xy / px) : floor(texel / RELIEF_PITCH) * RELIEF_PITCH + 1.0;
@@ -351,7 +356,7 @@ vec4 rim_bounds(vec2 texel, vec2 px, vec4 region, int keep) {
 
 // In fragment(): `rim_out` for this texel; inside, four sides and corners
 // three off say so and no more is read.
-#define RIM_FIND(keep) rim_out = vec3(0.0); rim_body = vec3(0.0); RIM_PLACE(keep); if (light_rim + sun_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5) { vec4 rim_far = RIM_SIDES(3.0, keep); vec4 rim_corners = RIM_CORNERS(2.0, keep); if (dot(rim_far + rim_corners, vec4(1.0)) > 0.0) { rim_out = rim_bend(RIM_SIDES(1.0, keep), RIM_CORNERS(1.0, keep), RIM_SIDES(2.0, keep), rim_far, rim_corners, REGION_RECT); vec2 rim_in = -round(RIM_IN * rim_out.xy * sign(REGION_RECT.zw)); rim_body = to_display(RELIEF_TAP(rim_in.x, rim_in.y, keep).rgb); } }
+#define RIM_FIND(keep) rim_out = vec3(0.0); rim_body = vec3(0.0); RIM_PLACE(keep); if (light_rim + sun_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5) { vec4 rim_far = RIM_SIDES(3.0, keep); vec4 rim_corners = RIM_CORNERS(2.0, keep); if (dot(rim_far + rim_corners, vec4(1.0)) > 0.0) { rim_out = rim_bend(RIM_SIDES(1.0, keep), RIM_CORNERS(1.0, keep), RIM_SIDES(2.0, keep), rim_far, rim_corners, PIECE_RECT); vec2 rim_in = -round(RIM_IN * rim_out.xy * sign(PIECE_RECT.zw)); rim_body = to_display(RELIEF_TAP(rim_in.x, rim_in.y, keep).rgb); } }
 
 // From texel to texel towards a light.
 vec2 rim_step(vec2 way) {

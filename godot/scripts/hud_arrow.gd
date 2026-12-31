@@ -113,11 +113,13 @@ func _point(beat: float) -> void:
 	# On the Night of Ash the well too, one prop among many, and the home its
 	# pail is for, one fire among a village's: till E's cap is there.
 	var watering: bool = GameState.progression.prologue == Prologue.FIRES and bearing.get("map_id", "") == world.map.id and world.interaction.water_beside().is_empty()
+	# And whatever a lead wants it over, so many pixels up (`over`: a sledge in the dark).
+	var asked: bool = bearing.has("over") and bearing["map_id"] == world.map.id
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
 	var was := visible and pointing and not arrow_over
 	# In sight past a pack's ground it isn't there yet: on it leads, round them.
 	var seen := area.grow(-SEEN if was else 0.0).has_point(on_screen) and not behind and not _past_a_pack(target)
-	arrow_over = target != Vector2.INF and seen and (watering or gathering and maxi(absi(off.x), absi(off.y)) > 1)
+	arrow_over = target != Vector2.INF and seen and (watering or asked or gathering and maxi(absi(off.x), absi(off.y)) > 1)
 	pointing = target != Vector2.INF and (arrow_over or not seen)
 	if not pointing:
 		return
@@ -133,7 +135,7 @@ func _point(beat: float) -> void:
 	var heading := Vector2.UP
 	if arrow_over:
 		heading = Vector2.DOWN
-		var top := target - Vector2(0, MapView.TILE)
+		var top := target - Vector2(0, bearing.get("over", MapView.TILE))
 		if watering and bearing["cell"] == Prologue.well():
 			var foot := world.interaction.well_cells()
 			top = Vector2(foot.get_center().x + (foot.size.x % 2) / 2.0, foot.end.y) * MapView.TILE - Vector2(0, WELL_TALL)
@@ -153,6 +155,8 @@ func _point(beat: float) -> void:
 	for piece: Control in [hud.clock_plate, hud.quill, hud.next.objective_box, hud.edge_plate]:
 		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.0:
 			plates.append(piece.get_rect().grow(4.0))
+	if hud.boss_bar != null and hud.boss_bar.showing():
+		plates.append(hud.boss_bar.plate.get_rect().grow(4.0))
 	if not arrow_over and not behind:
 		spot = edge_point(area, area.get_center(), Vector2.from_angle(_turn), plates)
 	# Drawn for the nearest of its ways, never turned: its pixels stay square.
@@ -161,7 +165,7 @@ func _point(beat: float) -> void:
 	if beat == INF or absf(angle_difference(way * step, _turn)) > step * 0.7:
 		way = Marks.way_of(Vector2.from_angle(_turn))
 	# Never on the clock or its quill (it stood on the clock's
-	# plate), nor on the Next line or the plate under it.
+	# plate), nor on the Next line, the plate under it or a boss's bar.
 	var stands := Rect2(spot - Marks.arrow_middle(), rect().size)
 	for plate in plates:
 		stands.position += clear_of(stands, plate)
@@ -200,7 +204,11 @@ func goal() -> Vector2:
 				return villager.global_position
 	var here: String = world.map.id
 	if bearing["map_id"] == here:
-		return MapView.center(bearing["cell"]) if bearing["cell"] != Bearing.NOWHERE else Vector2.INF
+		# Nor to a lair whose sleeper is up and hunts the hero: nobody is there
+		# (it led away from the Seam Warden's charges, to the heap it had left).
+		var great := world.foes.boss_hunting() as Enemy
+		var left: bool = great != null and great.named.has("lair") and Hunts.lair(great.named) == bearing["cell"]
+		return MapView.center(bearing["cell"]) if bearing["cell"] != Bearing.NOWHERE and not left else Vector2.INF
 	# A dungeon's boss down: out by the nearest way straight out,
 	# not back up its floors' stairs.
 	var out := Depths.way_out_toward(world.map, String(bearing["map_id"]), world.player_cell)

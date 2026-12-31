@@ -21,9 +21,10 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 ## The first night under the sky with none carried (never on a story
 ## night, the Ash's or the Bells', never in a cave): Odo sells them. The
-## rule is the HUD's (hint_there), asked again as the hint shows.
+## rule is the HUD's (hint_there), asked again as the hint shows. Nor to who
+## carries a flame up to the Frostgate (Blizzard).
 func every_second(world: World) -> void:
-	if world.hud.hints.hint_there("lantern"):
+	if Blizzard.flame < 0.0 and world.hud.hints.hint_there("lantern"):
 		world.hud.hint("lantern")
 
 

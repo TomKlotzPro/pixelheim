@@ -26,6 +26,7 @@ uniform vec4 meadow_plan;
 uniform vec4 paved_plan;
 const vec4 floor_plan = vec4(0.0);
 const bool mire_patches = false;
+const bool canopy = false;
 // Its snow's crests throw noon's short shade, whatever the hour.
 const vec4 sun = vec4(0.0);
 const float FEN_POOL = 1.0;
@@ -38,6 +39,10 @@ float fen_depth(vec2 at) {
 vec4 plan_read(vec4 at, vec2 uv) {
 	return texture(plans, (at.xy + clamp(uv, vec2(0.0), vec2(1.0)) * at.zw) / vec2(textureSize(plans, 0)));
 }
+
+// The year over its grass (Seasons), as over the country's.
+global uniform vec4 season;
+uniform bool year_life = false;
 
 // The yard's own corner, in the room's pixels.
 uniform vec2 map_origin = vec2(0.0);
@@ -65,6 +70,14 @@ void fragment() {
 	vec4 fine = land_fine(px);
 	vec3 ink;
 	bool bare;
+	float slow = 0.0;
+	int year = SUMMER;
+	int lies = land;
+	if (year_life && season.y < 1.0) {
+		slow = year_slow(px, fine);
+		year = year_at(slow);
+		lies = season.w > 0.0 && snow_deep(px, fine.b, slow) > 0.0 ? LAND_SNOW : land;
+	}
 	if (land < 0) {
 		ink = texture(rock, (px + 0.5) / vec2(textureSize(rock, 0))).rgb;
 		if (ink.r > ink.b * 1.6) {
@@ -73,8 +86,12 @@ void fragment() {
 			float hot = smoothstep(0.4, 0.56, ground_noise(px / 41.0 + 5.0));
 			ink = mix(COLD, ink * (1.7 + 0.4 * sin(world_time * 0.9 + ground_noise(px / 17.0) * 9.0)), hot);
 		}
-	} else if (!paved_ink(px, broad, fine, ink)) {
-		ink = land_at(px, land, broad, fine, 99.0, vec2(0.0), bare);
+	} else if (!paved_ink(px, broad, fine, slow, ink)) {
+		ink = land_at(px, ink.r < 0.0 ? LAND_SNOW : lies, broad, fine, 99.0, vec2(0.0), year, bare);
+	}
+	if (year == AUTUMN) {
+		int fell = fallen_at(px);
+		ink = fell > 7 ? land_ink(LAND_LEAVES, fell - 8) : (fell > 0 ? ink * LEAF_BY : ink);
 	}
 	COLOR.rgb *= to_canvas(ink);
 	POOL_FRAGMENT(ink, to_display(COLOR.rgb * to_canvas(world_tone.rgb)));

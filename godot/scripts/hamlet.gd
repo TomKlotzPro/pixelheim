@@ -120,10 +120,9 @@ const DRESSING := {
 		{"art": "ski_rack", "cell": Vector2i(20, 36)},
 		{"art": "snowman", "cell": Vector2i(14, 42)},
 		{"art": "fur_rack", "cell": Vector2i(38, 44)},
-		# Ice cut by the lake for the summer, and a way mark: the next is the
-		# gate itself (Landmarks).
+		# Ice cut by the lake for the summer. The way marks are Liane's cairns
+		# (Climb) and the gate (Landmarks).
 		{"art": "ice_block", "cell": Vector2i(31, 24)},
-		{"art": "cairn", "cell": Vector2i(25, 26)},
 	],
 	"blackiron": [
 		{"art": "ore_heap", "cell": Vector2i(16, 14)},

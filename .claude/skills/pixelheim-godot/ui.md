@@ -124,7 +124,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 
 ### The line of keys at the foot
 
-- `say_keys(line)` on a page of the book, `UiStyle.screen_footer(line)` elsewhere: `"{key:interact}  buy    {key:sort}  sort    Esc  close"`. Two spaces between a key and its word, four between commands, leaving last and always « close » (`test_ui_language`).
+- `say_keys(line)` on a page of the book (laid at the frame's end, or when `footer` is read), `UiStyle.screen_footer(line)` elsewhere: `"{key:interact}  buy    {key:sort}  sort    Esc  close"`. Two spaces between a key and its word, four between commands, leaving last and always « close » (`test_ui_language`).
 - Name only the keys that do something on what is chosen now (`test_menus_keys`).
 - A line in pieces is joined with `+`, never filled into a format: the catalogue finds each piece as it is written.
 
@@ -180,6 +180,10 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 - A new cave's floor goes in `FLOORS`, a door told from afar in `LANDMARKS`, a shop in `SIGNS`.
 - A new stamp: draw it in `tools/map_ink.py`, run it, paste the `STAMPS` it prints (`test_map_ground`).
 - The pages, the names of regions and the ways out are `Atlas`'s. A place is spelt everywhere as the map spells it (`test_a_place_is_spelt_as_the_map_spells_it`).
+
+## The postcards
+
+P in play: `PhotoScreen` frames the world with the real camera (`CameraRig.frame`), `PostcardScreen` is the card on the table (its border, its line, the picture saved), `PostcardsScreen` the board of the last twelve. The card itself is `Postcard`, its rules `Postcards`, its art `tools/postcard/draw.py`. In a harness run always give `--postcards <scratch folder>`: without it nothing is written.
 
 ## The title and the loading picture
 

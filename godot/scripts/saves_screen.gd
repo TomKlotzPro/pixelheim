@@ -509,6 +509,14 @@ func _say(kind: String, text: String) -> void:
 		Sound.play("ui_deny")
 
 
+## Under the slip the picture stops at its middle: the tree's foot came out below.
+func tell(text: String) -> void:
+	super(text)
+	var note := _slip.get_child(0) as Control
+	_own.clip_contents = text != ""
+	_own.size = Vector2(note.position.x * 2.0 + note.size.x, note.position.y + note.size.y / 2.0)
+
+
 ## Every slot read again, then drawn.
 func _refresh() -> void:
 	_slots.clear()

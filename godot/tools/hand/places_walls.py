@@ -124,8 +124,9 @@ def stones(c, x0, y0, x1, y1, seed, courses, base=3, awake=.4, wide=(7, 12), wit
 
 def recode(c, old, new):
     """The same picture in another matter."""
-    for a in (c.c, c.glow):
+    for a in (c.c, c.glow, c.roof):
         a[(a >= 0) & (a // 8 == RAMP[old])] += (RAMP[new] - RAMP[old]) * 8
+    c.ups = {at: (code + (RAMP[new] - RAMP[old]) * 8 if code // 8 == RAMP[old] else code, deep) for at, (code, deep) in c.ups.items()}
 
 
 WALK = 23  # the row of the rampart's walk at its outer edge, 26 above the ground
@@ -245,6 +246,7 @@ def rampart(n, seed=0, tiled=True, kind=None):
         c.fill(inside & ~cap & (yy == foot - 4), 'ink', 0)
         c.fill(((xx == 6) | (xx == 11)) & inside & (yy >= y) & (yy < foot - 3), 'ink', 0)
         c.fill(((xx == 5) | (xx == 12)) & inside & (yy >= y + 3) & (yy < foot - 3), 'ink', 0)
+        c.up(a, 5, y + 1, 2); c.up(12, b, y + 1, 2); c.up(6, 11, foot - 3)
 
     if not north:
         parapet(2, 9, True)
@@ -256,6 +258,8 @@ def rampart(n, seed=0, tiled=True, kind=None):
         c.fill(side, S, np.where(r < 9, 2, 5) - dim)
         c.fill(side & ((r < 5) | (r >= 11)), roof, np.where(xx == x0, 4, np.where(xx == x1, 2, 3)) - dim - (r == 4))
         c.fill((side & (r == 10)), 'ink', 0)
+        for y in range(1 + (not north), 17):
+            c.up(x0, x1, y)
         if x0 == 2:
             c.shade((xx >= 5) & (xx <= 6) & (yy >= 9 + (not north)) & (yy <= WALK), -1)
     if not south:
@@ -292,6 +296,8 @@ def raised(c, x0, foot, high, top, face, what, end=False):
             row, below = foot - (deep - 1 - d) - high[d, x], min(high[d + 1, x], high[d, x]) if d + 1 < deep else 0 if end else high[d, x]
             for h in range(high[d, x], below - 1, -1) if top[d, x] >= 0 else ():
                 c.dot(x0 + x, row, top[d, x] if h == high[d, x] else face(x, h)); seen[row, x0 + x] = what[d, x]
+                if h == high[d, x] and what[d, x] in (2, 3):
+                    c.up(x0 + x, x0 + x, row)
                 row += 1
     return seen
 
@@ -803,9 +809,11 @@ def fort_tower():
     for k in range(17):                                       # a low hat of slate behind the teeth
         half = 1 + k * .85
         c.rect(int(24.5 - half), 24 + k, int(24.5 + half), 24 + k, C(S, 2 if k % 5 == 4 else 3)); c.rect(int(24.5 + half * .3), 24 + k, int(24.5 + half), 24 + k, C(S, 1 if k % 5 == 4 else 2))
+    c.roofed(c.a)
     square(c, x0 + 1, x1 - 1, 50, g, 5)
     corbels(c, x0 - 1, x1 + 1, 45)
     merlons(c, x0 - 1, x1 + 1, 38, 45, 7, 2)
+    c.roof[38:] = -2                                          # the teeth stand before it
     c.rect(x0 + 1, g - 26, x1 - 1, g - 26, C(S, 5)); c.rect(x0 + 1, g - 25, x1 - 1, g - 25, C(S, 4)); c.rect(x0 + 1, g - 24, x1 - 1, g - 24, C(S, 1))
     for x in (17, 30):
         slit(c, x, 57)

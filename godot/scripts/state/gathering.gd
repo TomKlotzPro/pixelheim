@@ -19,7 +19,8 @@ class_name Gathering
 ## marsh reed four, what the inn and the first brew ask on day one; deep
 ## root, ember shard, grave moss and sea glass (9-12g) two; frost lily,
 ## blackiron ore and old steel (16-20g) one, their two homes taking turns
-## day by day. A patch picked stays picked until the next morning. There is
+## day by day. Each has a season it grows twice as thick in and one it is rare
+## in (Almanac.grown). A patch picked stays picked until the next morning. There is
 ## no tool or level to pick one, as before: the foraging job only makes a
 ## second one likelier.
 
@@ -165,8 +166,12 @@ static func patches_on(decks: Dictionary, day: int, map_id: String) -> Dictionar
 		var beat := _beat(region)
 		var dealt := floori(day * rate + beat)
 		var today := floori((day + 1) * rate + beat) - dealt
-		for k in mini(today, deck.size()):
-			out[_card_apart(deck, dealt + k, out)] = {"id": "%s_patch_%d" % [region, k + 1], "item": Bestiary.region_materials()[region]}
+		var material: String = Bestiary.region_materials()[region]
+		for k in mini(Almanac.grown(material, today, day), deck.size()):
+			# What the season adds comes from the far half of the deck, clear of
+			# the days before and after.
+			var card := dealt + k + (deck.size() / 2 if k >= today else 0)
+			out[_card_apart(deck, card, out)] = {"id": "%s_patch_%d" % [region, k + 1], "item": material}
 	return out
 
 

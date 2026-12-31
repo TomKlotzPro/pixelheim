@@ -75,7 +75,22 @@
         "Pixelheim stands again, and the mountain doesn't care. Its gate stays barred until what the five left behind comes home.",
         "Saltmere, Blackiron, Greyhold, the Frostgate. The five scattered their keepsakes across the Reach before they climbed.",
         "Rebuild us, bring the relics home, and then we talk about the mountain. In that order, courier."
-      ]
+      ],
+      "seasonLines": {
+        "spring": [
+          "There's a daisy come up through my doorstep. I walk round it. It says it was here first.",
+          "Fifty springs I've seen from this step. This one's the noisiest. Good."
+        ],
+        "summer": ["The evenings are long enough to forgive somebody in. I've got as far as the rain.", "Too hot to be wise. Ask me again at dusk."],
+        "autumn": [
+          "The leaves all go at once, like guests who've remembered something. I stay and sweep.",
+          "I used to count the leaves on this step. Now I count who comes to help. It's a better number."
+        ],
+        "winter": [
+          "Snow makes the village look as if nothing ever happened to it. It's wrong, but it means well.",
+          "I've put a candle in the window. It isn't for anybody. ...It's for anybody."
+        ]
+      }
     },
     {
       "id": "shrine_keeper",
@@ -86,6 +101,11 @@
       "sprite": "keeper",
       "name": "Old Hessa",
       "once": [
+        {
+          "id": "lantern_shrine_keeper",
+          "when": [{"kind": "seen", "sceneId": "maren_liane"}],
+          "line": "Liane's light goes round till midnight, and stops wherever somebody has dropped something. She never could walk past a mess."
+        },
         {
           "id": "after_shrine_keeper",
           "when": [{"kind": "chosen"}],
@@ -110,7 +130,25 @@
         "hunt": "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later.",
         "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
       },
-      "forgetting": {"ask": "What would you put down, courier?", "askFree": "What would you put down, courier? The first time is on the shrine."}
+      "forgetting": {"ask": "What would you put down, courier?", "askFree": "What would you put down, courier? The first time is on the shrine."},
+      "seasonLines": {
+        "spring": [
+          "Something's coming up behind the shrine. Either I planted it or I buried it. We'll see.",
+          "Folk put down their winter coats up here. I keep telling them: only grudges."
+        ],
+        "summer": [
+          "The stone's warm by noon. I lie down on it and think holy things. Mostly plums.",
+          "The shrine hums lower in the heat. We've both slowed down."
+        ],
+        "autumn": [
+          "I sweep the leaves off the steps and the wind sweeps them on again. We've an understanding.",
+          "I came out to do something about the leaves. I forget what. They look all right to me."
+        ],
+        "winter": [
+          "I swept off the snow and found the steps. There are five. I'd always said four.",
+          "Nobody climbs up here in the snow. They put it all down where they slip. I go round with a basket."
+        ]
+      }
     },
     {
       "id": "villager_ana",
@@ -159,6 +197,21 @@
         "lamp": "A lamp on the post road. Now you can see the wolves coming. I'd rather not, but it's a start.",
         "fall:marsh": "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone.",
         "festival": "You won the ring toss? Good. The barker owes me three throws from last year. And a pie."
+      },
+      "seasonLines": {
+        "spring": [
+          "The dog's dug up last year's bones. He's astonished. He was astonished last year.",
+          "Mud to the knee on the east road. It isn't a road in spring. It's an opinion."
+        ],
+        "summer": ["There's one patch of shade on this street. The dog's in it, and he won't discuss it.", "Carry water. If you're wondering how much, more."],
+        "autumn": [
+          "Leaves over the ruts. It's the prettiest way there is to turn an ankle.",
+          "The dog's been barking at the leaves since dawn. He thinks he's winning."
+        ],
+        "winter": [
+          "If you can't see the road, walk where the dog walks. If you can't see the dog, listen.",
+          "I knitted the dog a coat. He's buried it. I know where. I'm knitting another."
+        ]
       }
     },
     {
@@ -179,6 +232,11 @@
           "when": [{"kind": "chapterDone", "chapter": 1}],
           "until": {"kind": "seen", "sceneId": "bells_collar"},
           "line": "Keep this to yourself. That night, while I was under the beam, the dragon moved my best cheese out of the fire. With one claw. Gently. Who does that?"
+        },
+        {
+          "id": "shield_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "maren_oskar"}],
+          "line": "Oskar's shield, over our gate. I salute it when nobody's looking. The cat was looking."
         },
         {
           "id": "after_bram_wheel",
@@ -258,6 +316,7 @@
         "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat.",
         "hunt": "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up.",
         "with": "We felled {beast}, you and me. I've told the wall twice. It wants to hear it from you.",
+        "with:seam_warden": "It went through three walls, you and me watching. I've told mine it's nothing personal.",
         "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
         "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle.",
@@ -287,6 +346,24 @@
         ],
         "before": ["(A man lies pinned under a burning beam. You can't lift it with hounds snapping at your heels.)"],
         "after": ["Go on, go on. I'll follow when my legs remember how. They're thinking about it."]
+      },
+      "seasonLines": {
+        "spring": [
+          "The wall's warm on this side from today. I'd write it down, but the wall knows.",
+          "They've painted the gate. I found out with my shoulder."
+        ],
+        "summer": [
+          "There's a right side of a wall in summer, and it moves. People think I'm doing nothing.",
+          "The cheese is sweating. So am I. We don't mention it."
+        ],
+        "autumn": [
+          "I leant on a rake this morning. Somebody said: while you're there. I've gone back to walls.",
+          "Leaves. They only had one thing to hold on to."
+        ],
+        "winter": [
+          "I'm not cold. I'm stuck. Don't tell anyone, they'll want to help.",
+          "There's snow on every fence. I have to wipe them first. It's very nearly work."
+        ]
       }
     },
     {
@@ -326,6 +403,11 @@
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
           "line": "The boss, in person! For you, half price on the smile.",
           "until": {"kind": "seen", "sceneId": "crowned"}
+        },
+        {
+          "id": "pelts_shopkeeper",
+          "when": [{"kind": "carries", "itemId": "wolf_pelt"}],
+          "line": "Pelts! I pay half what Vex pays. Who do you think sells her mine?"
         }
       ],
       "wander": false,
@@ -353,7 +435,19 @@
         "rain": "Rain! Nobody hurries away from a counter in the rain. Browse. Drip. Take your time.",
         "night": "Am I open late? I'm always open late. I can't sleep with all this cheese unsold."
       },
-      "stall": {"x": 34, "y": 24, "project": "odos_store"}
+      "stall": {"x": 34, "y": 24, "project": "odos_store"},
+      "seasonLines": {
+        "spring": [
+          "Seeds, friend! They're mostly packet. It's my best margin of the year.",
+          "In spring everybody turns out the attic and sells it to me. By autumn they want it back."
+        ],
+        "summer": ["Straw hats, while the sun lasts! When it rains, they're baskets.", "Cool cellar, cool cheese, cool head. Two of those are for sale."],
+        "autumn": [
+          "Apples by the barrel! The ones at the bottom are cider. I don't charge extra.",
+          "Buy your lamp oil now. In winter I'll be sorry, and so will the price."
+        ],
+        "winter": ["Come in, come in, and shut the door. The cold never buys anything.", "Gloves! One size. Well. One size each."]
+      }
     },
     {
       "id": "smith",
@@ -363,6 +457,11 @@
       "sprite": "smith",
       "name": "Smith Hilda",
       "once": [
+        {
+          "id": "ingot_smith",
+          "when": [{"kind": "seen", "sceneId": "maren_ingot"}],
+          "line": "Your ingot's in the fire. It burns blue, and it sulks at bad steel. The first temper on any piece is free. I'm enjoying myself."
+        },
         {
           "id": "crowned_smith",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
@@ -424,7 +523,25 @@
         "rain": "Rain. Good for the bucket, bad for steel. Dry yours. With a rag. Not your sleeve.",
         "night": "The hammer doesn't mind the hour. The neighbours do. I'm using the small hammer."
       },
-      "stall": {"x": 46, "y": 24, "project": "hildas_forge"}
+      "stall": {"x": 46, "y": 24, "project": "hildas_forge"},
+      "seasonLines": {
+        "spring": [
+          "In spring it's hinges. The doors swell and the tempers with them. I only mend the doors.",
+          "The swallows are back in my chimney. I've lit the fire a brick lower. You never heard it."
+        ],
+        "summer": [
+          "It's hotter in the street than at my forge. They come in to cool off. I charge them for nails.",
+          "I quench at dawn. By noon the bucket's soup."
+        ],
+        "autumn": [
+          "Scythes, sickles, scythes. The whole field comes through my door to be sharpened.",
+          "Bring me the blade before the damp gets it. Rust doesn't take holidays."
+        ],
+        "winter": [
+          "Warmest room in the village, and suddenly everybody's interested in iron.",
+          "Cold steel rings truer. I've stopped people saying the same of me."
+        ]
+      }
     },
     {
       "id": "alchemist_vex",
@@ -449,6 +566,11 @@
           "when": [{"kind": "seen", "sceneId": "standing:3"}],
           "until": {"kind": "seen", "sceneId": "standing:4"},
           "line": "Head of the council. I've brewed you something for the meetings. It keeps you awake. Mostly."
+        },
+        {
+          "id": "alchemist_vex_seasons",
+          "when": [{"kind": "seen", "sceneId": "season"}],
+          "line": "Things keep their season, child. Herbs run wild in spring, reeds in autumn, and the lilies wait for snow. Out of season there's less. Never none."
         }
       ],
       "wander": false,
@@ -475,7 +597,19 @@
         "night": "Some brews only work at night. Shy ones. Keep your voice down."
       },
       "knows": {"quitters_staff": "That's Tansy's staff! \"The frogs are nicer\", she wrote. I was very nice, child. ...I was quite nice."},
-      "stall": {"x": 33, "y": 21, "project": "vexs_brewery"}
+      "stall": {"x": 33, "y": 21, "project": "vexs_brewery"},
+      "seasonLines": {
+        "spring": [
+          "Everything's coming up at once, child. Even the things I buried.",
+          "I sneeze from the first bud to the last. That's how I know it's a good year."
+        ],
+        "summer": ["Leave a jar in the sun a week and it's an elixir. Leave it two and it's a neighbour.", "Nothing brews in this heat, child. It plots."],
+        "autumn": [
+          "Mushrooms, child! Only eat the brown ones. They're all brown. That's the difficulty.",
+          "The herbs are hung up to dry. The whole house smells clever."
+        ],
+        "winter": ["It's all asleep under the snow, child, and dreaming of being picked.", "The jars have frozen. Two are better for it. One's singing."]
+      }
     },
     {
       "id": "innkeeper",
@@ -485,6 +619,11 @@
       "sprite": "sela",
       "name": "Innkeeper Sela",
       "once": [
+        {
+          "id": "ladle_innkeeper",
+          "when": [{"kind": "seen", "sceneId": "maren_tam"}],
+          "line": "I stir it with his ladle. It's too long for the pot and too long for me. It was just right for Tam."
+        },
         {"id": "crowned_innkeeper", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Don't you fret about the spoon. We take turns with the soup."},
         {
           "id": "after_sela",
@@ -559,6 +698,21 @@
         ],
         "before": ["Not me - I've more cuts than cloth already. Somebody's still out there calling. Go!"],
         "after": ["Keep that cap on. Embers like the top of a head best."]
+      },
+      "seasonLines": {
+        "spring": [
+          "Nettles in the stew. They stop stinging once they've met me.",
+          "I opened every window. The winter went out by the kitchen, and took a pie."
+        ],
+        "summer": ["Cold soup. They complain, then they ask what's in it, then they ask for more.", "It's too hot to cook, so I've only made six things."],
+        "autumn": [
+          "Pumpkin. Soup, pie, bread, and that stool. There were a lot of pumpkins.",
+          "The stew's thicker of an evening now. Same pot. It knows what month it is."
+        ],
+        "winter": [
+          "Nobody goes out in the snow without a second bowl. I've hidden the boots.",
+          "The pot hasn't left the fire since the first frost. Nor has the cat."
+        ]
       }
     },
     {
@@ -611,7 +765,22 @@
       "ashesLines": [
         "The hall stood. Stone does that. Everything else is cinders and stubbornness.",
         "Bring coin to my ledger, and a little from the wilds. We'll do the rest - we're very good at the rest."
-      ]
+      ],
+      "seasonLines": {
+        "spring": [
+          "I declared the spring open. It had already started. That's in the minutes too.",
+          "The river's up and the taxes are down. I prefer the river."
+        ],
+        "summer": [
+          "The hall's the coolest room in the village. The council has never been so well attended.",
+          "I put a nap to the vote. It passed. Nobody was awake to vote against."
+        ],
+        "autumn": [
+          "I've counted the harvest twice. It's good. I'm counting it again, for pleasure.",
+          "The leaves are to be raked, by order of the council. The council has a bad back."
+        ],
+        "winter": ["The snow's on the agenda. The agenda's under the snow.", "I asked everybody to clear their own doorstep. Now nobody can find mine."]
+      }
     },
     {
       "id": "settler_mira",
@@ -696,7 +865,22 @@
         "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick.",
         "joined:mirefen": "The Mirefen's joined. They held a vote. One man, and the rest was frogs."
       },
-      "linesByTier": {"4": ["Lamps to the mountain gate! I walked it last night just to see. Twice.", "My grandson has a trade AND a house. A house!"]}
+      "linesByTier": {"4": ["Lamps to the mountain gate! I walked it last night just to see. Twice.", "My grandson has a trade AND a house. A house!"]},
+      "seasonLines": {
+        "spring": ["My knees said spring a week ago. They're never late, and they're never kind.", "The grandson's oiled the pump. Professionally."],
+        "summer": [
+          "I sit in the sun till I'm done on one side. Then I turn over.",
+          "Forty summers I carried water up this street. I still flinch when it's hot."
+        ],
+        "autumn": [
+          "The leaves were bigger in my day. Fewer, mind. You had to wait your turn for one.",
+          "The grandson swept the whole street, then sent himself a bill. For practice."
+        ],
+        "winter": [
+          "I've seen worse winters. I say so every winter. One of these days it'll be a lie.",
+          "The buckets used to freeze to my hands. Terrible days. I miss them."
+        ]
+      }
     },
     {
       "id": "settler_serra",
@@ -843,6 +1027,21 @@
         "wish": "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to.",
         "joined:frostgate": "The Frostgate's ours! Does that mean the snow's ours? Can we have some down here?",
         "freed": "Did you win? Did they run? Did anybody fall in anything?"
+      },
+      "seasonLines": {
+        "spring": [
+          "The goose has goslings! Seven! That's seven more I have to fight. They're really soft.",
+          "I've jumped in every puddle from here to the gate. There's one left. I'm saving it."
+        ],
+        "summer": ["The mayor said no feet in the fountain. Then he took his boots off.", "It's too hot for monsters. I checked. They're all lying down."],
+        "autumn": [
+          "Nell says there's a hedgehog in the leaves, so nobody's allowed to jump. It's the worst day.",
+          "I hid in the leaves for an hour. Nobody was looking for me. I won, though."
+        ],
+        "winter": [
+          "He's got my hat. Mum's looking for my hat. You haven't seen anything.",
+          "If you stand still with your mouth open you can eat the sky. Nell got a leaf."
+        ]
       }
     },
     {
@@ -878,6 +1077,24 @@
         "court:wishes:leave": "Forty-two coins in the fountain. I count them every day. Pip's isn't one of them. Pip's was a button.",
         "settler": "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first.",
         "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
+      },
+      "seasonLines": {
+        "spring": [
+          "You can't be sad and hold a kite. I tried it. It pulls.",
+          "If the string breaks it belongs to the wind. That's the rule. I made it up last year."
+        ],
+        "summer": [
+          "Last one in the fountain's it! ...You have to take the sword off first.",
+          "If you lie in the grass you can hear it growing. Pip says that's his stomach."
+        ],
+        "autumn": [
+          "I've found the best leaf. No, you can't see it. ...All right. It's this one.",
+          "The heap's home. If you're on the heap you can't be it. Pip lives there now."
+        ],
+        "winter": [
+          "I threw one snowball. One. There are eleven grown-ups behind the well now.",
+          "He's facing the hall so he can see the mayor. The mayor's gone round the other way all week."
+        ]
       }
     },
     {
@@ -923,6 +1140,12 @@
         "festival": "Eleven pies, nine plates back... somebody ate two plates. (She's asleep. She's right, too.)",
         "house": "A house of your own? Put the bed by the oven. (She yawns.) And put me in it.",
         "hunt": "Take {beast}, take away {beast}, that leaves... (She nods in her sleep.) Nothing. Good."
+      },
+      "seasonLines": {
+        "spring": ["Buns with petals on. (She yawns.) They fell on. I'm calling it a recipe."],
+        "summer": ["I bake at night now. It's the only cool there is. (She's asleep before the end of it.)"],
+        "autumn": ["It's the new flour. It tastes of August. Mind, it's hot."],
+        "winter": ["People come in to warm their hands and go out with a loaf. I don't mind the hands."]
       }
     },
     {
@@ -1033,6 +1256,12 @@
         "project": "I've seen {project}. I went back at night to look again, so nobody'd see me being pleased.",
         "house": "That house? It's leaned towards the road for years. It's been waiting for somebody.",
         "house:improved": "{improvement}? Who put it up? No, don't tell me. (The string's out already.)"
+      },
+      "seasonLines": {
+        "spring": ["Wood moves in spring. I've measured every door in this street twice. They've all moved."],
+        "summer": ["Dry planks at last! That creak isn't me. ...Some of it's me."],
+        "autumn": ["Everybody wants a roof the day before it rains. I'm fond of you all. I've two hands."],
+        "winter": ["Snow's honest. It lies level where a roof's level. (She looks at yours.) Hm."]
       }
     },
     {
@@ -1082,6 +1311,12 @@
         "lamp": "You lit one on the post road? With no pole? Did you JUMP?",
         "lantern": "Every lamp in the Reach, in one night? (She looks at her pole.) I need to sit down.",
         "hunt": "Did {beast} come out of the dark? I'm not scared of the dark. It always leaves when I get there."
+      },
+      "seasonLines": {
+        "spring": ["The evenings get longer. I'm being put out of work a minute at a time."],
+        "summer": ["Nothing to light till late. I've polished the pole. It's never been so ready."],
+        "autumn": ["It gets dark earlier. I've had to start running. The last lamp's begun to worry."],
+        "winter": ["With the snow, one lamp does the whole street. I'm thinking of giving it a share."]
       }
     },
     {
@@ -1370,7 +1605,7 @@
         {"when": {"kind": "owed", "placeId": "blackiron"}, "lines": ["The lads have voted on who goes first in the bath. It took all morning. No hurry, now."]},
         {
           "when": {"kind": "hunted", "named": "seam_warden"},
-          "lines": ["Something worse below, I said. Turns out you were worse. The lads have named a cart after you."]
+          "lines": ["Something worse below, I said. It only wanted the door. It sleeps on the hill now, and nobody's asked for the picks back."]
         },
         {
           "when": {"kind": "delivered", "questId": "letter_pell"},
@@ -1392,7 +1627,7 @@
       ],
       "deedLines": {
         "choice:brann_goblin:hire": "Snikt borrowed my good pick and brought it back sharper. I don't know how I feel about that.",
-        "hunt:seam_warden": "The Seam Warden's down and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
+        "hunt:seam_warden": "The Seam Warden's gone up the hill and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
       },
       "linesWhen": [
         {"when": {"kind": "kept", "placeId": "blackiron"}, "lines": ["Brann had his bath. Nobody knew who he was. We had to be introduced."]},
@@ -1495,7 +1730,10 @@
         },
         {
           "when": {"kind": "hunted", "named": "rimefang"},
-          "lines": ["Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."]
+          "lines": [
+            "Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang.",
+            "I've left Liane's sledge up by the observatory, if you fancy it. I'll hold the watch. No, I won't hold the sledge."
+          ]
         }
       ],
       "shop": "caravan",
@@ -1515,7 +1753,7 @@
       ],
       "deedLines": {
         "outfit:frostweave": "All five pieces of Frostweave! I knitted for a whole winter once and got one mitten.",
-        "hunt:rimefang": "You left Rimefang your candle! I take it a fresh one on Thursdays now. Don't tell Gunnar. He counts the candles."
+        "hunt:rimefang": "You lit Rimefang a fire! I take it a log on Thursdays now. Don't tell Gunnar. He counts the logs."
       },
       "linesWhen": [
         {
@@ -1529,7 +1767,7 @@
         {
           "when": {"kind": "hunted", "named": "rimefang"},
           "lines": [
-            "Last Thursday Rimefang had blown its candle out in its sleep, and looked very guilty about it. I left it a longer one.",
+            "Thursday, Rimefang sneezed its fire out in its sleep. It looked very guilty. I lit it again. We haven't discussed it.",
             "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
           ]
         },
@@ -1603,9 +1841,9 @@
     },
     {
       "id": "reach_odile",
-      "about": "PIX-584: the Reach's side story (odile_letters), by the river road above the village's fields (clear of every age's farmland and of the packs' camps).",
+      "about": "PIX-584: the Reach's side story (odile_letters), by the river road above the village's fields (clear of every age's farmland, its scarecrow and the packs' camps).",
       "mapId": "overworld",
-      "x": 40,
+      "x": 38,
       "y": 34,
       "sprite": "odile",
       "name": "Odile the Goose-girl",
@@ -1790,6 +2028,13 @@
       "y": 4,
       "sprite": "guard_john",
       "name": "Little John",
+      "once": [
+        {
+          "id": "shield_guard_john",
+          "when": [{"kind": "seen", "sceneId": "maren_oskar"}],
+          "line": "(He is standing very straight.) That's Oskar's shield over my head. You try slouching."
+        }
+      ],
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:john"},
       "minTownTier": 4,
@@ -2115,7 +2360,8 @@
       ],
       "townLines": [
         "Hilda lets me work her bellows. The canary supervises. Loudly.",
-        "The cat sits on the anvil to watch the canary. The canary sits on Hilda's head to watch the cat. Hilda has opinions."
+        "The cat sits on the anvil to watch the canary. The canary sits on Hilda's head to watch the cat. Hilda has opinions.",
+        "That big lad from the seam sleeps on the hill now. My canary flies all the way up there to sit on it. She's never once sat on me."
       ],
       "perk": "Pell works Hilda's bellows: she tempers your gear for a tenth less again",
       "perkValues": {"forge": 0.1},
@@ -2131,6 +2377,11 @@
       "about": "PIX-255 (story chapter 4): Captain Hale's sergeant, who took Maren's letter for him. Once it's delivered (`comesHome.letter`) and the Hollow Captain has stood down (`comesHome.named`), she brings the old guard to keep Pixelheim's gate (`home`: just inside it, beside its east torch, off the tower PIX-248 raised where she stood), and her wardens dig out the Frostgate road (the avalanche, gates.json, opens on the same step). The town's tour stops at the gate (`homecoming`).",
       "name": "Sergeant Ulla",
       "once": [
+        {
+          "id": "watch_ulla",
+          "when": [{"kind": "hunted", "named": "hollow_captain"}],
+          "line": "My wardens write that seven lamps burn in the keep, every night. Nobody lives there. I had them count twice. Then I had them salute."
+        },
         {
           "id": "guard_ulla",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
@@ -2241,7 +2492,8 @@
       },
       "meetLines": [
         "Liane paid me to keep her lamp oil dry and her door shut. Fifty years on, I'm still doing it. Nobody told me to stop.",
-        "She built the observatory over the old ice cave. Said the cold kept her glass true."
+        "She built the observatory over the old ice cave. Said the cold kept her glass true.",
+        "Her sledge is still down there. The brakes were my idea. She took them off."
       ],
       "townLines": [
         "One lamp, fifty years. Forty lamps can't be harder.",
@@ -2274,10 +2526,16 @@
       "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else.",
       "You got a dead man to lie down and rest. Could you have a word with my goat?"
     ],
+    "hunt:seam_warden": [
+      "They say {beast} only wanted out. Fifty years, and nobody thought to hold the door.",
+      "So {beast} is asleep on a hill! In the sun! My mother says that's all she ever asked for.",
+      "You let a thing that size go through three walls? And Garrick THANKED you? I broke one window.",
+      "It had five picks in its back and it never minded. I had a splinter on Tuesday. I minded."
+    ],
     "hunt:rimefang": [
-      "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven.",
+      "A dragon that's afraid of the dark! I slept with a candle till I was nine. ...Eleven.",
       "So nobody killed {beast}. It was COLD! My mother wants to knit it something. She's measuring the barn.",
-      "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you.",
+      "A dragon chased you down a mountain, and you stopped and lit it a fire. That's very like you.",
       "Asleep! And warm! Good. If you'd told me the other thing I'd have cried. I wasn't going to say so."
     ],
     "settled": [

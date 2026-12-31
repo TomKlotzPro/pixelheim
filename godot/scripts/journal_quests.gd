@@ -219,6 +219,12 @@ func show_card() -> void:
 			y = BookSheet.write(layer, row["from"], [x, y, wide, 0], journal.sizes([18, 17, 16]), UiStyle.FADED, false, "left", 1)
 		if step != "":
 			y = BookSheet.write(layer, step, [x, y, wide, 0], [mini(px, 24)], UiStyle.INK, true, "left", 1)
+		# Two a line, those found lit.
+		var names: Array = row.get("names", [])
+		for i in names.size():
+			var lit: bool = names[i][1]
+			var below := BookSheet.write(layer, names[i][0], [x + i % 2 * wide / 2.0, y, wide / 2.0 - 2, 0], journal.sizes([18, 17, 16]), UiStyle.LAMP if lit else UiStyle.FADED, lit, "left", 1)
+			y = below if i % 2 == 1 or i == names.size() - 1 else y
 		var said := BookSheet.wrapped(asked, wide * Book.PX, px)
 		var after := y + BookSheet.leading(px) * said.size()
 		# What it pays under the words, or on E's line where that has room.

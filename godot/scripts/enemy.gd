@@ -219,6 +219,9 @@ func _ready() -> void:
 	if not Bestiary.boss_pattern(fighter["id"]).is_empty():
 		brain = BossBrain.new()
 		add_child(brain)
+	elif named.has("runs"):
+		brain = WardenBrain.new()
+		add_child(brain)
 	elif not named.is_empty() or (fighter["elite"] and not Bestiary.elite_moves(Bestiary.family_of(fighter["id"])).is_empty()):
 		brain = EliteBrain.new()
 		add_child(brain)

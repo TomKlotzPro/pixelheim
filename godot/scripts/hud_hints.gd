@@ -164,8 +164,13 @@ func hints_wait() -> bool:
 ## A hint shows while it is, or not at all, left unseen for the next time.
 func hint_there(seen_id: String) -> bool:
 	match seen_id:
-		"dodge", "fright", "chain", "smite", "daggers", "draw", "burst", "leap", "pierce", "last_instant":
+		"dodge", "fright":
 			return hud.world.foes.about()
+		"chain", "smite", "daggers", "draw", "burst", "leap", "pierce", "last_instant":
+			# How to strike harder, but never while the one no blow counts on
+			# hunts the hero: it sent them back to striking the Seam Warden.
+			var great := hud.world.foes.boss_hunting() as Enemy
+			return hud.world.foes.about() and (great == null or not great.named.has("runs"))
 		"walk":
 			var start := Prologue.start()
 			return GameState.progression.prologue == Prologue.SCAVENGER and hud.world.player_cell == Vector2i(start["x"], start["y"])
@@ -178,6 +183,8 @@ func hint_there(seen_id: String) -> bool:
 			return _in_sight(Town.bounty_board())
 		"post":
 			return _in_sight(Post.box_cell())
+		"ride":
+			return hud.world.player.aloft
 		"way_back":
 			return hud.world.map.id in ["town", "town_inn"]
 		"tide":

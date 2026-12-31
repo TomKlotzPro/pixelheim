@@ -13,6 +13,8 @@ const HOURS := [
 	[17.0, "6cb4d4 8accdc a8dce0 c8ece4", "68a050"], [19.4, "6470a4 a87c9c e88c6c f8b868", "5c7044"],
 	[21.0, "28305e 40406e 5c4c78 7c5c7c", "2e3e4c"], [22.5, "141a3c 1b2450 243064 304078", "26364e"], [24.0, "141a3c 1b2450 243064 304078", "26364e"],
 ]
+## What the season makes of the hills by day; summer's are the hour's own.
+const SEASON_HILLS := {"spring": Color("8ec05c"), "autumn": Color("c4813c"), "winter": Color("dfe9f2")}
 ## The middle of its sill and how far from it the sun goes.
 const SILL := Vector2(40, 44)
 const RUN := Vector2(21, 23)
@@ -20,6 +22,8 @@ const RISES := 5.5
 const SETS := 20.5
 var night := false
 var text := ""
+## How much of each season is on them (Seasons.now).
+var looks := Vector4(0.0, 1.0, 0.0, 0.0)
 var _hour := 0.0
 var _time: Label
 
@@ -38,11 +42,12 @@ func _init() -> void:
 	tag.add_child(_time)
 
 
-func show_hour(time: Vector2i, at_night: bool) -> void:
+func show_hour(time: Vector2i, at_night: bool, seasons := Vector4(0.0, 1.0, 0.0, 0.0)) -> void:
 	var said := "%02d:%02d" % [time.x, time.y]
-	if said == text:
+	if said == text and seasons == looks:
 		return
 	text = said
+	looks = seasons
 	night = at_night
 	_time.text = said
 	_hour = time.x + time.y / 60.0
@@ -70,8 +75,17 @@ func _draw() -> void:
 	var light := HudArt.texture("sun" if up else "moon")
 	var spot := SILL + Vector2(-cos(way * PI), -sin(way * PI)) * RUN - light.get_size() / 2.0
 	draw_texture(light, (spot / 2.0).round() * 2.0)
-	draw_texture(HudArt.texture("sky_hills"), Vector2.ZERO, Color(before[2]).lerp(Color(next[2]), along))
+	draw_texture(HudArt.texture("sky_hills"), Vector2.ZERO, _hills(Color(before[2]).lerp(Color(next[2]), along)))
 	draw_texture(HudArt.texture("sky_frame"), Vector2.ZERO)
+
+
+## The hills in the season's colour, as dark as the hour has them.
+func _hills(hour: Color) -> Color:
+	var out := hour
+	for season: String in SEASON_HILLS:
+		var tone: Color = SEASON_HILLS[season]
+		out = out.lerp(tone * Color(hour.r / 0.41, hour.g / 0.63, hour.b / 0.31).clamp(Color.BLACK, Color.WHITE), looks[Seasons.NAMES.find(season)])
+	return Color(out, 1.0)
 
 
 ## The quill by the clock: after a save that keeps a

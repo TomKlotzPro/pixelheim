@@ -208,6 +208,33 @@ func test_a_hint_past_its_moment_is_not_shown_and_stays_unseen() -> void:
 	assert_true("dodge" in GameState.settings.hints_seen)
 
 
+## The Seam Warden can't be hurt: « your next strike hits much harder » came up
+## in the middle of its charges, and said to go on striking.
+func test_no_hint_of_a_harder_blow_while_nothing_counts() -> void:
+	var great: Enemy = autofree(Enemy.new())
+	great.named = Hunts.named("seam_warden")
+	world.foes.boss = great
+	hud.hint("last_instant")
+	hud.hint("dodge")
+	assert_eq(_up(), "dodge", "how to roll is what it takes")
+	assert_false("last_instant" in GameState.settings.hints_seen, "left for a foe that can be hurt")
+	great.named = Hunts.named("greymaw")
+	assert_true(hud.hints.hint_there("last_instant"))
+
+
+## The roll's tip, cut short by a level's plate, came back over the road's slime,
+## dead since. Nothing fallen, it still comes back in full.
+func test_the_rolls_tip_does_not_come_back_over_the_fallen() -> void:
+	for fell: int in [0, 1]:
+		world.messages.clear()
+		GameState.settings.hints_seen.erase("dodge")
+		hud.hint("dodge")
+		world.messages.flash("The slime was carrying a traveller's pouch.")
+		world.foes.kills += fell
+		world.messages.message_fade.custom_step(30.0)
+		assert_eq(_up(), "" if fell else "dodge", "%d fallen since" % fell)
+
+
 ## PIX-462: the board's tip, up as the hero walked past to the hall door,
 ## came back after the hall's card, inside, where there is no board.
 func test_the_board_tip_stays_by_the_board() -> void:
@@ -671,6 +698,28 @@ func test_the_arrow_points_at_a_goal_behind_the_next_line() -> void:
 	hud.next.bearing["cell"] = Vector2i(10, 2)
 	hud.arrow.update_arrow()
 	assert_false(hud.arrow.visible, "the line gone for a fight: nothing hides it")
+
+
+## The Seam Warden up and charging, the arrow led to the heap it had left, and
+## stood on its name on the bar.
+func test_the_arrow_leads_to_no_empty_lair_and_keeps_off_a_bosss_bar() -> void:
+	_give_arrow()
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	world.player.position = Vector2(640, 400)
+	var great: Enemy = autofree(Enemy.new())
+	great.named = Hunts.named("seam_warden")
+	var lair := Hunts.lair(great.named)
+	hud.next.bearing = {"map_id": "town", "cell": lair, "who": ""}
+	assert_eq(hud.arrow.goal(), MapView.center(lair), "asleep there")
+	world.foes.boss = great
+	assert_eq(hud.arrow.goal(), Vector2.INF, "up, and after the hero")
+	hud.next.bearing["cell"] = Vector2i(13, -40)
+	hud.arrow.update_arrow()
+	var bar := hud.boss_bar.plate.get_rect()
+	assert_true(hud.arrow.visible and hud.arrow.rect().intersects(bar), "elsewhere it leads on, up where the bar comes")
+	hud.boss_bar.modulate.a = 1.0
+	hud.arrow.update_arrow()
+	assert_true(hud.arrow.visible and not hud.arrow.rect().intersects(bar), "and stands clear of it: %s" % hud.arrow.rect())
 
 
 ## Outdoors the arrow leads the way one walks: at the village's gate, off to

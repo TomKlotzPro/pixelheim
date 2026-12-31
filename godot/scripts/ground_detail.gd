@@ -21,10 +21,30 @@ const GROWS := {
 	"flowers_blue": ["flower_blue_1", "flower_blue_2"],
 	"flowers_lilac": ["flower_lilac_1", "flower_lilac_2"],
 	"reeds": ["reed_1", "reed_2", "reed_4", "reed_3"],
+	"reeds_autumn": ["reed_1", "reed_2", "reed_4", "reed_3"],
+	"reeds_winter": ["reed_1", "reed_2", "reed_4", "reed_3"],
 	"sedge": ["grass_tall_1", "grass_tall_2", "grass_tall_3"],
 	"sapling": ["sapling_1", "sapling_2"],
 	"straw": ["straw_1", "straw_2", "straw_3"],
 	"snow_twig": ["twig_snow_1", "twig_snow_2"],
+}
+## The kinds drawn as they stand in autumn and in winter: how many of the
+## sheet's years to the right their pictures lie (shaders/season.gdshaderinc).
+const TURNED := {"reeds_autumn": 1, "reeds_winter": 2}
+## What stands of a kind in autumn and in winter, picked by the cell ("" for
+## nothing, the snow over it); what isn't here stands the year round.
+const YEAR := {
+	"autumn": {
+		"flowers_white": ["", "tuft_small", "flowers_white"], "flowers_yellow": ["", "tuft", "tuft_small"], "flowers_red": ["", "tuft_small", ""],
+		"flowers_blue": ["", "", "tuft_small"], "flowers_lilac": ["", "tuft_small", "flowers_lilac"], "clover": ["clover", "", "tuft_small"],
+		"reeds": ["reeds_autumn"],
+	},
+	"winter": {
+		"flowers_white": ["", "straw", ""], "flowers_yellow": ["", "straw", ""], "flowers_red": ["", "", "straw"], "flowers_blue": ["", "", ""],
+		"flowers_lilac": ["", "straw", ""], "clover": ["", "", "snow_twig"], "tuft": ["straw"], "tuft_small": ["straw", "", "straw"], "sedge": ["straw"], "reeds": ["reeds_winter"],
+		"pebbles": ["snow_stone"], "twig": ["snow_twig"], "moss": [""], "roots": [""], "rootlet": [""], "puddle": [""], "bubbles": [""],
+		"burnt_tuft": ["burnt_tuft", ""], "charcoal": [""], "ash_stones": ["snow_stone"],
+	},
 }
 ## What lies in the mire, kept within its tile; a picture of the sheet has
 ## CLEAR empty pixels all round it.
@@ -234,9 +254,10 @@ static func growing() -> TileSet:
 			for variant in spots():
 				var comes: Array = GROWS[kind]
 				var piece: String = comes[(variant + variant / 4) % comes.size()]
-				if kind == "reeds" and in_water(variant):
+				if kind.begins_with("reeds") and in_water(variant):
 					piece += "_wet"
 				var from := Rect2i(WorldArt.texture(Woods.FAMILY, piece).region)
+				from.position.x += TURNED.get(kind, 0) * int(WorldArt.SEASON_BAND)
 				image.blit_rect(family, from, Vector2i(variant, row) * SPREAD + CELL_IN + spot(variant) + STANDS - Vector2i(WorldArt.foot(Woods.FAMILY, piece)))
 		source.texture = ImageTexture.create_from_image(image)
 		_growing.add_source(source, 0)
@@ -245,6 +266,16 @@ static func growing() -> TileSet:
 				source.create_tile(coords(kind, variant))
 				source.get_tile_data(coords(kind, variant), 0).texture_origin = CELL_IN + Vector2i.ONE * TILE / 2 - SPREAD / 2
 	return _growing
+
+
+## What of a detail's `tile` stands at `cell` in `season` (YEAR); (-1, -1) for
+## nothing.
+static func through(tile: Vector2i, cell: Vector2i, season: String) -> Vector2i:
+	var comes: Array = YEAR.get(season, {}).get(kinds()[tile.y], [])
+	if comes.is_empty():
+		return tile
+	var kind: String = comes[absi(hash(cell)) % comes.size()]
+	return Vector2i(-1, -1) if kind == "" else coords(kind, tile.x)
 
 
 ## Whether a detail's tile grows (GROWS), on `growing`'s layer.

@@ -287,7 +287,7 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 			var risen := float(word.get_meta("born")) - word.position.y
 			var came := Rect2(wide.position + Vector2(0, risen), wide.size)
 			up = maxf(minf(up, TextBudget.room_under(reserved, came, margin) - risen), -risen)
-		var ceiling := TextBudget.room_under(over, rect, SLOT_MARGIN)
+		var ceiling := TextBudget.room_under(over, rect, SLOT_MARGIN, true)
 		# A foe's word under the foes over where it came up, its rise and all.
 		if not others.is_empty():
 			var risen := float(word.get_meta("came", word.position.y)) - word.position.y
@@ -449,7 +449,7 @@ func _lift_win(win: Dictionary, reserved: Array[Rect2], over: Array[Rect2]) -> A
 		whole = whole.merge(rect)
 	# Where it would be drawn unlifted.
 	whole.position.y += lifted
-	var step := minf(TextBudget.rise(reserved, whole, SLOT_MARGIN, lifted, MOST_LIFT), TextBudget.room_under(over, whole, SLOT_MARGIN)) - lifted
+	var step := minf(TextBudget.rise(reserved, whole, SLOT_MARGIN, lifted, MOST_LIFT), TextBudget.room_under(over, whole, SLOT_MARGIN, true)) - lifted
 	if step != 0.0:
 		win["lift"] = lifted + step
 		for line: Node2D in lines:

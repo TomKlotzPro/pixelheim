@@ -87,6 +87,9 @@ func test_each_is_its_kind_grown_with_a_move_and_a_drop_of_its_own() -> void:
 func test_each_caller_calls_in_words_of_its_own() -> void:
 	var said := {}
 	for entry in Hunts.all():
+		# The Seam Warden calls nobody: it runs.
+		if entry.has("runs"):
+			continue
 		for move: Dictionary in [entry["move"], entry["act"]["move"]]:
 			if move["move"] != "howl":
 				continue

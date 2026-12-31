@@ -56,6 +56,16 @@ static func waiting(state: GameStateScript) -> Dictionary:
 	return {}
 
 
+## What `hearing` says, and, before what it gives is put on them, what that
+## takes off (`off`).
+static func told(hearing: Dictionary, state: GameStateScript) -> Array:
+	var lines: Array = hearing["lines"].duplicate()
+	var worn := state.trade.worn_against(hearing["options"][0]["gives"]) if hearing.has("off") else {}
+	if not worn.is_empty():
+		lines.insert(1, String(hearing["off"]) % InventoryState.gear_name(worn))
+	return lines
+
+
 ## The answers the throne can give `hearing`, each with what its button `says`:
 ## what a place asks for has a price, and isn't offered to a purse without it.
 static func offered(hearing: Dictionary, state: GameStateScript) -> Array:

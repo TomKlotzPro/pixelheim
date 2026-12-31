@@ -1,0 +1,4 @@
+# The garrison's: `field | says`, as the core's (scripts/harness_fields/),
+# which it joins after its head, by name; its function is
+# `field_garrison(report)` in feature.gd.
+garrison | in the Greyhold cellars: how many of the floor's soldiers are relieved, its portcullis (up or down), how many guards a wrong name brought, how often one was struck, and the lights in the captain's hall (1/3 down price 2 struck 1 lights 0)

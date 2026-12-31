@@ -56,6 +56,22 @@ func step_hour() -> void:
 	world.last_player_position = world.player.position
 
 
+func step_year() -> void:
+	# The same place through the year (Seasons), each season in the morning, at
+	# dusk and by night, its lamps lit: a picture of each beside --shot's.
+	for season in Seasons.NAMES:
+		Seasons.held = season
+		GroundLayer.turn_year(world.view)
+		while not world.view.turning.is_empty():
+			GroundLayer.turn_year(world.view)
+		for hour: String in ["11:00", "19:30", "23:00"]:
+			GameState.world.steps = Cutscene.steps_at(hour)
+			world.last_player_position = world.player.position
+			world.folk.keep_hours(true)
+			await h.get_tree().create_timer(1.2).timeout
+			(await DesktopLook.snapshot(h)).save_png("%s_%s_%s.png" % [String(flags.value("--shot", "res://screenshot.png")).get_basename(), season, hour.left(2)])
+
+
 func step_dusk() -> void:
 	# Evening (PIX-159): the town's folk on the square.
 	GameState.world.steps = (Gathering.day_of(GameState.world.steps) + 0.5) * DayNight.DAY_CYCLE_STEPS

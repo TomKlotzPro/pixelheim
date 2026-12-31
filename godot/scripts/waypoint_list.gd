@@ -68,19 +68,21 @@ func _init(of: MapScreen) -> void:
 func fill() -> void:
 	var list := scroll.get_child(0)
 	var group := ""
+	var shut := Waypoints.shut(screen.world.map.id)
+	if shut:
+		list.add_child(Layout.wrapped(Book.ink(_unbroken(Waypoints.shut_line()), sizes[1], UiStyle.INK), wide))
 	for waypoint: Dictionary in Atlas.listed(Routes.every_waypoint(GameState.settlement)):
 		var place_heading: Label = null
 		if waypoint["mapId"] != group:
 			group = waypoint["mapId"]
-			place_heading = _heading(Catalog.place_name(group), not cards.is_empty())
+			place_heading = _heading(Catalog.place_name(group), shut or not cards.is_empty())
 			list.add_child(place_heading)
 			# A place of the crown's realm says so, and what it is owed.
 			var realm := Realm.said_of(group, GameState.settlement)
 			if realm != "":
 				list.add_child(Layout.wrapped(Book.ink(_unbroken(realm), sizes[1], UiStyle.FADED), wide))
-		var open := Interactables.waypoint_usable(
-			waypoint, GameState.world.discovered, GameState.settlement.settlers
-		)
+		var kept := MapPlaces.is_open(waypoint)
+		var open := kept and not shut
 		var card := PanelContainer.new()
 		card.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		var lines := VBoxContainer.new()
@@ -91,7 +93,7 @@ func fill() -> void:
 		# running off it, between words.
 		var room: float = wide - INSET[SIDE_LEFT] - INSET[SIDE_RIGHT]
 		lines.add_child(Layout.wrapped(Book.ink(_unbroken(waypoint["name"]), sizes[0], UiStyle.INK if open else UiStyle.FADED, open), room))
-		var note := _note(waypoint, open)
+		var note := _note(waypoint, kept)
 		if note != "":
 			lines.add_child(Layout.wrapped(Book.ink(_unbroken(note), sizes[1], UiStyle.FADED), room))
 		list.add_child(card)
@@ -168,7 +170,11 @@ func highlight() -> void:
 			usable_index += 1
 		_dress(3 if chosen else -1, entry["card"])
 		if entry["usable"]:
-			(entry["card"].get_child(0).get_child(0) as Label).add_theme_color_override("font_color", UiStyle.LAMP if chosen else UiStyle.INK)
+			var lines: Control = entry["card"].get_child(0)
+			(lines.get_child(0) as Label).add_theme_color_override("font_color", UiStyle.LAMP if chosen else UiStyle.INK)
+			# In Large three rows filled the page: the chosen one alone says its region.
+			if GameState.settings.large_text and lines.get_child_count() > 1:
+				(lines.get_child(1) as Control).visible = chosen
 	if _moving != null:
 		_moving.kill()
 	_pulled = 1.0

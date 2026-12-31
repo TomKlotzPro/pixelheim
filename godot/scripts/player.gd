@@ -44,6 +44,8 @@ var casting := false
 var dodging := false
 ## Shadowstep carrying the hero to the far side of its foe.
 var stepping := false
+## In the air on their own dragon (Ride): nothing on the ground touches them.
+var aloft := false
 ## What the hero drinks now, an item id, "" for nothing: they walk slowly and
 ## can't swing, roll or cast till it is down.
 var drinking := ""
@@ -118,6 +120,9 @@ func _physics_process(delta: float) -> void:
 		return
 	# Before the blow's check, so a roll that cuts a swing has already ended it.
 	_fire_kept()
+	# On their dragon's back (Ride), which carries them.
+	if aloft:
+		return
 	if stepping:
 		# Its tween carries the hero; the roll's trail behind them.
 		drawing.trail()
@@ -137,7 +142,7 @@ func _physics_process(delta: float) -> void:
 ## walk holds the sprite, so its animation never finishes). Nor
 ## mid-Shadowstep: its blow is still to come.
 func can_act() -> bool:
-	return not dead and not dodging and not stepping and drinking == "" and not ailments.is_stunned()
+	return not dead and not dodging and not stepping and not aloft and drinking == "" and not ailments.is_stunned()
 
 
 ## The swing and the skills answer key events, so a key that closed a
@@ -145,7 +150,7 @@ func can_act() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("attack"):
 		swing.holding = false
-	if dead:
+	if dead or aloft:
 		return
 	if event.is_action_pressed("attack"):
 		swing.holding = true

@@ -17,6 +17,7 @@ const GROUP_NAMES := {"story": "Main story", "people": "Town and people", "bount
 const STORY := ""
 ## Market day's row (PIX-619): no quest's, and nothing to follow.
 const MARKET := "market_day"
+const FEAST := "feast"
 ## The house's row (PIX-628): what Odo can do for it next, nothing to follow.
 const HOME := "home"
 ## The crown's company's (Realm), while it is out: nothing to follow.
@@ -40,7 +41,7 @@ static func is_main_line(quest: Dictionary) -> bool:
 ## pay (what a quest pays, Quests.pay; "" for the story's chapter and a
 ## bounty: PIX-446), letter (one of Maren's, in the satchel), follows
 ## (whether E can follow it), who and from (whose errand it is: their id,
-## and their name and place)}. The main story is its chapter, then the
+## and their name and place), names (of a row that has some: [name, lit])}. The main story is its chapter, then the
 ## courier's satchel (PIX-253 step 2: Maren's letters still to deliver),
 ## then the other quests that carry it. A thread whose place lies past a
 ## gate still shut leads to what opens it (PIX-254, Gates.detour;
@@ -53,12 +54,19 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 	for waiting in crown:
 		var row := _row("people", waiting["row"], waiting["title"], waiting, waiting["detail"])
 		row["follows"] = false
+		row["names"] = waiting.get("names", [])
 		by_group["people"].append(row)
 	# Market day and the day before it (PIX-619, `day`: the world's): named
 	# at the head of the people's threads, with nothing to follow.
 	var market := MarketDay.notice(progression, settlement, day)
 	if not market.is_empty():
 		var row := _row("people", MARKET, market["title"], Bearing.at_place(market["title"], market["step"], "town", Town.square()), market["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
+	# And a season's feast on its day.
+	var feast := Almanac.notice(progression, settlement, day)
+	if not feast.is_empty():
+		var row := _row("people", FEAST, feast["title"], Bearing.at_place(feast["title"], feast["step"], "town", Town.square()), feast["detail"])
 		row["follows"] = false
 		by_group["people"].append(row)
 	var company := Realm.notice(settlement)
@@ -179,9 +187,10 @@ static func _whose(quest: Dictionary) -> String:
 	return quest["objective"]["to"] if quest["objective"]["kind"] == "deliverTo" else quest["giver"]
 
 
+## Them and where they live, or where the crown's company has them meanwhile.
 static func _named(who: String, settlement: SettlementState) -> String:
 	var npc: Dictionary = Npcs.by_id(who, settlement.settlers)
-	return "%s, %s" % [npc.get("name", ""), Catalog.place_name(npc.get("mapId", ""))]
+	return "%s, %s" % [npc.get("name", ""), Realm.afield(who, settlement).get("afield", Catalog.place_name(npc.get("mapId", "")))]
 
 
 ## A thread's row whose lead was sent round a shut gate (Gates.detour) keeps

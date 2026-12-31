@@ -613,7 +613,7 @@ func _throw(foe: Enemy) -> void:
 		return
 	if not GameState.settings.reduce_motion:
 		_lunge(foe, sprite.create_tween(), sprite.position)
-	_after(LANDS, _land.bind(foe.get_instance_id()))
+	_after(LANDS, land.bind(foe.get_instance_id()))
 
 
 func _lunge(foe: Enemy, leap: Tween, rest: Vector2) -> void:
@@ -625,7 +625,7 @@ func _after(seconds: float, what: Callable) -> void:
 	get_tree().create_timer(seconds, false).timeout.connect(what)
 
 
-func _land(on: int, counts := 1.0) -> void:
+func land(on: int, counts := 1.0) -> void:
 	var foe := instance_from_id(on) as Enemy
 	if foe == null or not _there(foe):
 		return

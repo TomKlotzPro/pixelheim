@@ -127,7 +127,7 @@ func talk(npc: Dictionary) -> void:
 			return
 		if _ask_along(npc, box, true):
 			return
-	if not _ask_choice(npc, box):
+	if not _ask_evening(npc, box) and not _ask_choice(npc, box):
 		_own_talk(npc, box)
 
 
@@ -252,7 +252,12 @@ func _relic_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	if not due.is_empty():
 		npc["lines"] = Array(told["lines"]) + [due["completed"]]
 		GameState.questing.thanked = due["id"]
-	once_heard(GameState.mark_seen.bind(told["id"]))
+	once_heard(func() -> void:
+		GameState.mark_seen(told["id"])
+		# Then she sees it put up, once the talk's own ending is said.
+		(func() -> void:
+			if is_instance_valid(world):
+				KeepsakeScene.play(world, told["id"])).call_deferred())
 	_open(box, npc)
 	return true
 
@@ -344,8 +349,10 @@ func _todays(npc: Dictionary) -> Dictionary:
 		var next := MainQuest.hint(GameState.progression, GameState.settlement, npc["id"])
 		if next != "":
 			npc = _saying(npc, npc["lines"] + [next])
-	# The mayor says when market day is coming, and when it has.
+	# The mayor says when market day is coming, or a feast, and when it has.
 	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, day) if npc["id"] == "mayor" else ""
+	if market == "" and npc["id"] == "mayor":
+		market = Almanac.mayor_word(GameState.progression, GameState.settlement, day)
 	if market != "":
 		npc = _saying(npc, [market] + npc["lines"])
 	return npc
@@ -355,7 +362,7 @@ func _todays(npc: Dictionary) -> Dictionary:
 ## the hero's pack was, what they say once (Npcs.once_line), the name the
 ## crown has been given (Epithet), a word on the
 ## hero's latest deed, the rain
-## or the night. {"line", "heard"}: `heard` marks it said, called only once
+## or the night, the season (Almanac). {"line", "heard"}: `heard` marks it said, called only once
 ## it is; {} for none, nor on the two nights whose lines are the story's.
 func _word_of(npc: Dictionary) -> Dictionary:
 	if GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
@@ -379,6 +386,9 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var sky := Npcs.sky_line(npc, raining, DayNight.is_night(GameState.world.steps), day)
 	if sky != "" and int(GameState.sky_told.get(id, -1)) != day:
 		return {"line": sky, "heard": func() -> void: GameState.sky_told[id] = day}
+	var season := Almanac.word(npc, day, GameState.town_tier())
+	if not season.is_empty() and season["key"] not in GameState.sky_told:
+		return {"line": season["line"], "heard": func() -> void: GameState.sky_told[season["key"]] = day}
 	return {}
 
 
@@ -420,6 +430,25 @@ func _ask_along(npc: Dictionary, box: DialogueBox, first: bool) -> bool:
 	box.on_choice = func(index: int) -> void:
 		GameState.progression.companion = Company.WITH if index == 0 else Company.ALONE
 		GameState.save_now()
+	world.add_child(box)
+	return true
+
+
+## The evening of the four gifts, set with the mayor or the usher (FourGifts):
+## false when they have nothing to ask. A no is no answer for good: the mayor
+## opens his ledger as on any other day. Not under their own id, as Bram.
+func _ask_evening(npc: Dictionary, box: DialogueBox) -> bool:
+	var question := FourGifts.question(String(npc.get("who", npc["id"])), GameState)
+	if question.is_empty():
+		return false
+	box.npc = {"id": "evening", "name": npc["name"], "sprite": npc["sprite"], "lines": question["lines"]}
+	box.choices = [question["yes"], question["no"]]
+	box.replies = [question["yesLine"], question["noLine"]]
+	box.on_choice = func(index: int) -> void:
+		if index == 0:
+			FourGifts.call_everybody(GameState)
+		elif npc["id"] == "mayor":
+			once_heard(func() -> void: world.add_child(preload("res://scripts/town_hall_screen.gd").new()))
 	world.add_child(box)
 	return true
 

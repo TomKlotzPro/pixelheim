@@ -163,6 +163,9 @@ static func kept_on(map: MapData, decks: Variant, pieces: Array) -> Dictionary:
 	for piece: Dictionary in pieces:
 		for cell: Vector2i in piece["cells"]:
 			out[cell] = true
+			# The children's thing of the season (YearSquare), and the child by it.
+			for i in 25 if piece.has("year") else 0:
+				out[cell + Vector2i(i % 5 - 2, i / 5 - 2)] = true
 	return out
 
 

@@ -55,7 +55,7 @@ func _draw_first(arrival: Vector2i) -> void:
 
 
 ## One way to change place: the hero comes to `place` at `arrival` the way
-## `how` says (Passage: DOOR, DARK, CUT, SEAMLESS, REDRAW, GATE, UNSEEN), and that
+## `how` says (Passage: DOOR, DARK, CUT, SEAMLESS, REDRAW, GATE, UNSEEN, FLOWN), and that
 ## way decides what arriving does (Passage.DOES) - so a map drawn again round
 ## the hero is no door. `place` is a map read as the town has grown
 ## (World.load_map); a hand-over's is the map drawn beside the hero's
@@ -102,6 +102,12 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 		Passage.GATE:
 			world.arrival.draw_ahead(place, arrival, true)
 			await _through_gate(arrive, place, arrival)
+		Passage.FLOWN:
+			# The flight's own clouds are shut over it (Ride).
+			world.arrival.draw_ahead(place, arrival)
+			if await _hushed(true):
+				scene_change = "clouds"
+				await _under_cover(arrive)
 		_:
 			# At once, but for a world started over under Loading's dark.
 			await arrive.call()

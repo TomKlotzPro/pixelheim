@@ -213,3 +213,16 @@ func test_a_glow_stops_where_another_piece_covers_it() -> void:
 	assert_gt(count["shown"], 0, "the seams shine")
 	assert_gt(count["covered"], 0, "some lie under the helm, a hand or the shield")
 	assert_eq(count["wrong"], 0, "and none of those shine through")
+
+
+## Only what changes is dyed again: whatever was drawn before it, an outfit
+## comes out the same.
+func test_a_piece_kept_is_the_piece_drawn() -> void:
+	var plain := {"hair": "jet", "skin": "umber", "body": "iron_armor", "feet": "leather_boots"}
+	var crowned := plain.merged({"head": "village_crown"})
+	HeroArt._kept = {}
+	var fresh := HeroArt._dress(crowned).get_data()
+	HeroArt._dress(plain.merged({"skin": "cocoa"}, true))
+	HeroArt._dress(plain)
+	assert_eq(hash(HeroArt._dress(crowned).get_data()), hash(fresh))
+	assert_ne(hash(HeroArt._dress(plain).get_data()), hash(fresh))

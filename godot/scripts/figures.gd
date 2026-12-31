@@ -82,7 +82,7 @@ static func dressed(role_id: String, worn: Dictionary, look := {}) -> Dictionary
 	var all := clad(role_id, worn, look)
 	return {
 		"sheet": "hero/" + HeroArt.key(all), "family": FigureArt.FAMILY, "worn": all,
-		"attack": WEAPON_ATTACKS.get(weapon.get("sprite", ""), ROLE_ATTACKS.get(role_id, "sword")),
+		"attack": WEAPON_ATTACKS.get(weapon.get("sprite", ""), ROLE_ATTACKS.get(role_id, "sword")), "kind": weapon.get("sprite", ""),
 	}
 
 

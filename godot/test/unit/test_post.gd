@@ -646,15 +646,9 @@ func test_heirlooms_go_home_to_the_families_whose_marks_they_carry() -> void:
 		var home := Post.place_for(Post.addressee(entry), state.progression, state.settlement)
 		assert_eq(Post.page(home).get("emblem", ""), entry["mark"], "%s carries %s's mark home" % [entry["id"], home])
 	assert_eq(guardians.size(), floors.size() - 1, "a piece from every floor but the King's: his is the first lamp")
-	assert_does_not_have(_offered(), "heir_cup", "the hoard keeps it while its floor is held")
-	state.progression.hunted.append(guardians[0])
-	assert_has(_offered(), "heir_cup", "the stair's guardian down: Ola's cup goes home")
-	state.post.threads["heirlooms"] = 1
-	assert_does_not_have(_offered(), "heir_pick", "the strongroom's still held")
-	state.progression.hunted.append(guardians[1])
-	assert_has(_offered(), "heir_pick")
-	state.progression.hunted.append(Depths.boss(Vault.DUNGEON))
-	assert_does_not_have(_offered(), FirstLamp.PIECE, "the lamp never comes by the box")
+	state.progression.hunted.append_array(guardians + [Depths.boss(Vault.DUNGEON)])
+	for piece: String in ["heir_cup", FirstLamp.PIECE]:
+		assert_does_not_have(_offered(), piece, "%s never comes by the box" % piece)
 
 
 # ---- What is kept ------------------------------------------------------------------

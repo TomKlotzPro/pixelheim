@@ -2,7 +2,8 @@ class_name CrownDay
 extends RefCounted
 ## areas: quest town story rooms +town_house*
 ## What the castle has waiting for the hero, told where they look for what to
-## do, as market day is (MarketDay.notice): the night to spend in it and the
+## do, as market day is (MarketDay.notice), after the evening of the four gifts
+## (FourGifts), which needs no castle: the night to spend in it and the
 ## crown before its door (Crowning), who stands before the throne this morning
 ## (Court), the captain's report (Guard), the country about to be born
 ## (Country), the crown's word still owed to a place and the camp to send the
@@ -18,7 +19,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## wait, and so can the table, once the hero has signed at it and while there
 ## is somebody to lead the company.
 static func waiting(state: GameStateScript) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
+	var out := FourGifts.waiting(state)
 	if not Crowning.lives_in_castle(state.settlement):
 		return out
 	var seen := state.progression.story_seen

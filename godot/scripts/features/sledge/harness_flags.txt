@@ -1,0 +1,4 @@
+# The sledge's harness flags: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--sledge | <row> | on the map glass_slope: the run down driven at once by one who knows the slope, as far as that row of it, or `end` for the lake at its foot (from where --at puts the hero, or the top); on icecave_glass `taken` (Liane's lantern taken from Rimefang) or `off` (and out on the sledge); on frostgate `home` (come down by the lake) or `lit` (and its fire lit), or with Rimefang followed home a best time in seconds, its medals on the sledge at the top of the pass | sledge | 138
+--sledge-with | <who> | who comes down with the hero in that run: chase (Rimefang behind, the story's), race (beside, for the pleasure) or alone

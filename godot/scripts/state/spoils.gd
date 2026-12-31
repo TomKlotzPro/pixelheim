@@ -43,6 +43,31 @@ func damage_scale() -> float:
 	return 1.0 + SLAYER_DAMAGE if slayer_left > 0.0 else 1.0
 
 
+## `fighter` down, for the quests in hand that ask for it: each counts one
+## more, and what the log says of it. One of Greyhold's garrison called by his
+## name counts as a hollow guard here, though nobody struck him (Garrison).
+func count_for_quests(fighter: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	# Accepted bounties tick on every matching kill; a hunt (PIX-165) only on
+	# the one named monster it names.
+	for quest: Dictionary in Quests.all():
+		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
+		var objective: Dictionary = quest["objective"]
+		if entry.is_empty() or entry["done"]:
+			continue
+		# A slime's small ones (PIX-489) don't count: a bounty would go three times as fast.
+		# `also`: the others of the same people (a smuggler with a gun is one).
+		var wanted: bool = fighter["id"] == objective.get("monsterId", "") or fighter["id"] in objective.get("also", [])
+		var counts: bool = (objective["kind"] == "kill" and wanted and not fighter.has("named") and not fighter.get("small", false)) \
+			or (objective["kind"] == "hunt" and objective["named"] == fighter.get("named", ""))
+		if not counts:
+			continue
+		if entry["progress"] < objective["count"]:
+			entry["progress"] += 1
+			lines.append(Text.t("%s: %d/%d.") % [quest["name"], entry["progress"], objective["count"]])
+	return lines
+
+
 ## A monster falls (onMonsterDefeated): mastery, bounties, rent, the garden,
 ## xp and gold with level-ups, a drop, and for wild kills the slain ledger and
 ## foraging. The bard's song fades with the fight. Returns {lines, gains}:
@@ -60,23 +85,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	owner.progression.met[fighter["id"]] = maxi(int(owner.progression.met.get(fighter["id"], 0)), Bestiary.level_of(fighter))
 	if mastery_line != "":
 		log.append(mastery_line)
-	# Accepted bounties tick on every matching kill; a hunt (PIX-165) only on
-	# the one named monster it names.
-	for quest: Dictionary in Quests.all():
-		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
-		var objective: Dictionary = quest["objective"]
-		if entry.is_empty() or entry["done"]:
-			continue
-		# A slime's small ones (PIX-489) don't count: a bounty would go three times as fast.
-		# `also`: the others of the same people (a smuggler with a gun is one).
-		var wanted: bool = fighter["id"] == objective.get("monsterId", "") or fighter["id"] in objective.get("also", [])
-		var counts: bool = (objective["kind"] == "kill" and wanted and not fighter.has("named") and not fighter.get("small", false)) \
-			or (objective["kind"] == "hunt" and objective["named"] == fighter.get("named", ""))
-		if not counts:
-			continue
-		if entry["progress"] < objective["count"]:
-			entry["progress"] += 1
-			log.append(Text.t("%s: %d/%d.") % [quest["name"], entry["progress"], objective["count"]])
+	log.append_array(count_for_quests(fighter))
 	owner.monster_slain.emit(fighter["id"])
 	if Town.house_tier(owner.household.owns_house(), int(owner.settlement.house.get("tier", 1))) >= 3:
 		var wins: int = owner.settlement.house.get("gardenWins", 0) + 1
@@ -135,7 +144,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	var great := Bestiary.is_boss(fighter["id"]) or Relics.kept_by(String(fighter.get("named", ""))) != ""
 	var kind := "boss" if great else ("elite" if fighter["elite"] else "normal")
 	# A pack that comes out only after dark drops more often (PIX-252).
-	var drop := Bestiary.roll_drop(floor_level, kind, owner.roll, forged, Packs.night_luck(fighter))
+	var drop := Bestiary.roll_drop(floor_level, kind, owner.roll, forged, Packs.night_luck(fighter), owner.hero.role_id)
 	if drop.get("kind") == "gear":
 		owner.pack.gear.append(drop["gear"])
 		Gains.add_piece(gains, drop["gear"])
@@ -210,6 +219,8 @@ func hunted(named_id: String) -> Array[String]:
 	# A relic is named on the Victory card (Foes.boss_fell).
 	if Relics.kept_by(named_id) == "":
 		lines.append(Text.t("%s leaves you %s!") % [entry["name"], prize_name])
+	FourGifts.hand_over(owner)
+	lines.append_array(FourGifts.found_lines(named_id, owner.progression))
 	if entry.has("homecoming"):
 		owner.reveals.append("hunt:%s" % named_id)
 	# A keepsake home brings its family with it (PIX-255: Wenna, with the ladle).
@@ -513,9 +524,9 @@ func saw_trick(monster_id: String) -> void:
 ## The gold a fall costs now: a tenth of what's carried (economy.json
 ## deathGoldShare), but never less than a night at the inn (PIX-206: a fall
 ## is no cheaper heal than a bed), as far as the purse goes; nothing on the
-## night of the fire.
+## night of the fire, nor under Oskar's shield (Keepsakes).
 func death_toll() -> int:
-	if owner.progression.prologue != Prologue.DONE:
+	if owner.progression.prologue != Prologue.DONE or Keepsakes.purse_safe(owner):
 		return 0
 	var share := floori(owner.pack.gold * Economy.death_gold_share())
 	return mini(owner.pack.gold, maxi(Town.rest_cost_for(owner.town_tier()), share))

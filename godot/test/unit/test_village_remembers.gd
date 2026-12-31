@@ -101,7 +101,7 @@ func test_bram_tells_what_he_saw_after_the_first_chapter_and_before_the_collar()
 		if told in range(1, 7):
 			assert_eq(line.get("id", ""), "bram_wheel", "chapter %d told" % told)
 			state.progression.story_seen.append(Npcs.said_id("bram_wheel"))
-			assert_true(Npcs.once_line(bram, state.progression.story_seen, _met(state)).is_empty(), "once")
+			assert_ne(Npcs.once_line(bram, state.progression.story_seen, _met(state)).get("id", ""), "bram_wheel", "once")
 		else:
 			assert_ne(line.get("id", ""), "bram_wheel", "chapter %d told" % told)
 
@@ -174,12 +174,18 @@ func test_the_valley_speaks_of_what_the_hero_did_after_the_ending_and_once() -> 
 	var before := _through(7)
 	var after := _through(8)
 	before.progression.story_seen.append(Npcs.said_id("bram_wheel"))
+	# Ulla's word for the seven lamps in the keep comes with the captain's rest.
+	before.progression.story_seen.append(Npcs.said_id("watch_ulla"))
 	var ids := {}
 	var spoke := 0
 	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():
-		# But for the first word of somebody new, and what the others make of it.
+		# But for the first word of somebody new, what the others make of it, and
+		# the four keepsakes put up in the village (Keepsakes).
 		var early := Npcs.once_line(npc, before.progression.story_seen, _met(before))
-		assert_true(early.is_empty() or early["when"].all(func(when: Dictionary) -> bool: return String(when.get("sceneId", "")).begins_with(Npcs.said_id(""))), "%s: nothing before" % npc["id"])
+		var told := func(when: Dictionary) -> bool:
+			var scene := String(when.get("sceneId", ""))
+			return scene.begins_with(Npcs.said_id("")) or scene in Keepsakes.ALL
+		assert_true(early.is_empty() or early["when"].all(told), "%s: nothing before" % npc["id"])
 		for entry: Dictionary in npc.get("once", []):
 			assert_false(ids.has(entry["id"]), "%s is one line's" % entry["id"])
 			ids[entry["id"]] = true
@@ -220,7 +226,7 @@ func test_he_lies_over_the_forge_and_all_of_him_on_it() -> void:
 	view.build(root)
 	Remembers.show_dragon(view, true)
 	var dragon := Remembers.dragon_of(view)
-	var forge := Remembers._forge(view)
+	var forge := Remembers.forge_of(view)
 	assert_not_null(forge, "Hilda has her forge")
 	assert_eq(dragon.get_parent(), forge, "drawn with it, wherever the hero stands")
 	assert_gt(dragon.get_index(), 0, "and over its picture")

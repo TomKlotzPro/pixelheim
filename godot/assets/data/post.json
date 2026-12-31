@@ -60,7 +60,7 @@
     {"place": "morvax_forge", "ink": "lamp", "emblem": "anvil"}
   ],
   "dragon": {
-    "about": "PIX-326, the Post's step 7: the Dragon Post. Once the story is over (`opens`, a main quest step's kind of condition: Morvax's answer given), Fafnyr takes one piece of each day's post as the courier takes it from a box, the one going furthest (the latest page of the courier's book where its addressee stands; never one for the village, which is a walk), and flies it there: delivered as a word with its addressee would (the tip, a thing to keep, the book stamped, the roads counted, a reply into the satchel to carry back), said in the log (`flown`, with the place's name), and one day in three, by the day and the seed, a little on fire (`fire`, a line by the day). Nothing of it is saved: it happens as the box is emptied, once a day. After the story the threads go on too: Maren writes to the families once a week (a thread's `every`: it posts only on those mornings), Morvax from his bench or from his forge (a thread's `ending`: told only after that answer), Fafnyr on cheese, and the Kings' Vault's heirlooms go home as each floor's guardian falls, each to the family whose mark it carries (`mark`: the emblem of the page where its addressee stands).",
+    "about": "PIX-326, the Post's step 7: the Dragon Post. Once the story is over (`opens`, a main quest step's kind of condition: Morvax's answer given), Fafnyr takes one piece of each day's post as the courier takes it from a box, the one going furthest (the latest page of the courier's book where its addressee stands; never one for the village, which is a walk), and flies it there: delivered as a word with its addressee would (the tip, a thing to keep, the book stamped, the roads counted, a reply into the satchel to carry back), said in the log (`flown`, with the place's name), and one day in three, by the day and the seed, a little on fire (`fire`, a line by the day). Nothing of it is saved: it happens as the box is emptied, once a day. After the story the threads go on too: Maren writes to the families once a week (a thread's `every`: it posts only on those mornings), Morvax from his bench or from his forge (a thread's `ending`: told only after that answer), and Fafnyr on cheese. What the old kings took goes home in one evening, not by the post (FourGifts); a save made before may still have one in the satchel, with the emblem of its addressee's page on it (`mark`).",
     "opens": {"kind": "chosen"},
     "flown": "Dragon Post: Fafnyr takes the post for %s in his teeth and is gone over the roofs.",
     "fire": [
@@ -1476,6 +1476,7 @@
     },
     {
       "id": "heirlooms",
+      "about": "What the kings took from the four other places. Each goes home in one evening now (FourGifts), straight from its guardian's floor and never by the box (`found`): these are the parcels of a save made before, still handed over one by one if they are in the satchel.",
       "title": "Home from the hoard",
       "pieces": [
         {
@@ -1485,6 +1486,7 @@
           "to": "ola",
           "tip": 10,
           "mark": "fish",
+          "found": true,
           "when": [{"kind": "hunted", "named": "hollowmother"}],
           "addressed": "Parcel for Ola the Fisher, from the hoard",
           "note": "A silver cup, black with age, a fish worked into its handle. There's a dent in it the shape of a dragon.",
@@ -1503,14 +1505,12 @@
           "to": "garrick",
           "tip": 10,
           "mark": "pick",
+          "found": true,
           "when": [{"kind": "hunted", "named": "grimshade"}],
           "addressed": "Parcel for Foreman Garrick, from the hoard",
-          "note": "A miner's lamp of solid gold, far too heavy to take down a shaft. A pick is stamped on its foot.",
-          "words": ["Miner man. A lamp with a pick on it. Gold is a stupid metal for a lamp. Kings are stupid. It is yours. - F."],
-          "said": [
-            "Blackiron's pick! The kings taxed us in lamps?",
-            "(He hefts it and laughs.) Too heavy to carry and too pretty to melt. It'll hang over the shaft head, and the lads can polish it on feast days."
-          ]
+          "note": "A miner's pick, gold from one end to the other. Blackiron's mark is stamped on its head.",
+          "words": ["Miner man. A pick made of gold. Gold is a stupid metal for a pick. Kings are stupid. It is yours. - F."],
+          "said": ["Blackiron's pick! The kings taxed us in tools?", "(He weighs it.) Painted iron! We robbed them back!"]
         },
         {
           "id": "heir_banner",
@@ -1519,6 +1519,7 @@
           "to": "fenwick",
           "tip": 11,
           "mark": "tower",
+          "found": true,
           "when": [{"kind": "hunted", "named": "bone_abbot"}],
           "addressed": "Parcel for Fenwick, from the hoard",
           "note": "A banner folded small, moth-eaten at the edges. A grey tower on it, still bright.",
@@ -1537,6 +1538,7 @@
           "to": "gunnar",
           "tip": 12,
           "mark": "flake",
+          "found": true,
           "when": [{"kind": "hunted", "named": "ironheart"}],
           "addressed": "Parcel for Gunnar, from the hoard",
           "note": "A silver sled bell on a rotted strap. A snowflake is cut right through it.",

@@ -52,11 +52,11 @@ func test_each_bite_comes_back_with_a_coin_till_the_foe_has_no_more() -> void:
 	foe.fighter["gold"] = 3
 	var had := GameState.pack.gold
 	GameState.roll = func() -> float: return 0.9
-	pet._land(foe.get_instance_id())
+	pet.land(foe.get_instance_id())
 	assert_eq(GameState.pack.gold, had + 2)
 	assert_eq((_world.fx as QuietFx).given.size(), 1, "seen")
 	for bite in 3:
-		pet._land(foe.get_instance_id())
+		pet.land(foe.get_instance_id())
 	assert_eq(GameState.pack.gold, had + 3, "no more than it had on it")
 
 
@@ -124,14 +124,14 @@ func test_two_foxes_of_light_come_once_a_fight() -> void:
 	var pet := _fox(4)
 	var foe := _foe()
 	var called := _hero.lasting.called
-	pet._land(foe.get_instance_id())
+	pet.land(foe.get_instance_id())
 	assert_eq(called.size(), 2)
 	for one in called:
 		one.set_physics_process(false)
 		var had := int(foe.fighter["hp"])
-		one._land(foe.get_instance_id())
+		one.land(foe.get_instance_id())
 		assert_lt(int(foe.fighter["hp"]), had, "they bite")
-	pet._land(foe.get_instance_id())
+	pet.land(foe.get_instance_id())
 	assert_eq(called.size(), 2, "once")
 	called[0].until = 0.0
 	called[0]._physics_process(TICK)

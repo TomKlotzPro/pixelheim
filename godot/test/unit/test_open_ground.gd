@@ -268,7 +268,7 @@ func test_a_marsh_patch_on_the_reach_has_a_shore_and_reeds_of_its_own() -> void:
 	var tint: Color = PunyTerrain.TINTS["marsh"]
 	assert_string_contains(shader, "const vec3 MIRE_TINT = vec3(%.2f, %.2f, %.2f);" % [tint.r, tint.g, tint.b])
 	assert_string_contains(shader, "const float MIRE_ALPHA = %.2f;" % PunyTerrain.KIND_MIRE)
-	assert_string_contains(shader, "float fen = mire_patches ? fen_depth(world_pos) : -1.0;")
+	assert_string_contains(shader, "float fen = mire_patches && !white ? fen_depth(world_pos) : -1.0;")
 	assert_has(PunyTerrain.MIRE_PATCHES, "overworld")
 	assert_does_not_have(PunyTerrain.MIRE_PATCHES, "mirefen", "the Mirefen is mire from end to end")
 	var reach := MapData.load_by_id("overworld")

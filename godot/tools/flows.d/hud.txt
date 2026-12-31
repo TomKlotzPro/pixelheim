@@ -30,7 +30,7 @@ talk-left | --map town_alchemist talk --keys esc,wait,e | open=dialogue_box | ro
 # (PIX-462: hudclash counts the hero under the arrow). At the play zoom, as a
 # window has it.
 boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play --lang en | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
-warden-fall-words | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.05 --wait 0.6 --zoom play | map=shafts_blackseam fell=1 bossbar=none hudclash=none | dungeon combat
+warden-fall-words | --map shafts_blackseam --at 28,14 --level 9 --warden 3 --wait 12.4 --zoom play | map=shafts_blackseam stood=1 bossbar=none hudclash=none | dungeon combat
 place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,e --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
 # A fight begun under a place's card takes it down (PIX-601: « The Whispering
 # Forest » opened a step before Old Greymaw rose, and his name showed
@@ -55,9 +55,9 @@ king-fall-plate | --map vault_5 --at 45,9 --level 20 fight slay --foe hollow_kin
 # name and a key each, on the canvas above the dock; a pad's Back opens it on its first line and the D-pad steers
 # it, up from the first round to the last line shown, past the skills' lines
 # a pad has nothing on yet.
-dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
-dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
-dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,codex,journal,menu,skill4,\[skill5\],skill6 fits | screen
+dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal,photo,menu fits | screen lang
+dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal,photo,menu fits | screen lang
+dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,codex,journal,photo,menu,skill4,\[skill5\],skill6 fits | screen
 # The quiet HUD: in calm play the skills and the potions beside the Menu fade
 # away (HudSlots.rests); a fight or a wound keeps them up, and so does Options'
 # HUD always shown, turned on from its row, which keeps the Next line through

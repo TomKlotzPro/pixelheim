@@ -20,8 +20,8 @@ static func on_evening(day: int, stamped: int) -> bool:
 
 
 ## The day whose flock `steps` has over the city, -1 for none: never in the
-## rain.
+## rain nor the snow.
 static func day_at(steps: float, stamped: int) -> int:
 	var minute := DayNight.minute_of(steps)
 	var day := Gathering.day_of(steps)
-	return day if minute >= FROM and minute < TO and Weather.rain_at(steps) == 0.0 and on_evening(day, stamped) else -1
+	return day if minute >= FROM and minute < TO and not Weather.shut(steps) and on_evening(day, stamped) else -1

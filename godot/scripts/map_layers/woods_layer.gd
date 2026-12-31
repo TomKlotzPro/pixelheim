@@ -147,6 +147,9 @@ static func add_wood(view: MapView, piece: String, foot: Vector2, beside := "", 
 		view.rim_rows.stand(sprite, Vector2i((foot / TILE).floor()), Woods.is_tree(piece) and not NightShadowsLayer.footless(view, foot))
 	else:
 		view.actors.add_child(sprite)
+		if beside == "" and view.data.grid.get(Vector2i((foot / TILE).floor())) != Woods.FOREST \
+				and GroundLayer.SHEDS.any(func(kind: String) -> bool: return piece.begins_with(kind)):
+			view.sheds.append(foot)
 	if beside != "":
 		(view.beside_nodes.get_or_add(beside, []) as Array).append(sprite)
 	var size := Woods.size(piece) * CROWN_SHADOW

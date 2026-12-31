@@ -1,0 +1,22 @@
+# The evening of the four gifts (scripts/features/four_gifts/): its flows, read
+# after tools/flows.txt as its own, a line each as in flows.txt.
+#
+# The mayor asks once all four are found, and in the castle the usher by the
+# throne.
+gifts-mayor | --gifts found --map town_hall --town-tier 4 --at 10,5 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home --keys w,e --wait 1 --lang en | map=town_hall open=dialogue_box said=Four letters out, four answers in\..* gifts=found 4; here 0; there 0 | town story rooms
+gifts-usher | --gifts found --map town_house --house-tier 4 --town-tier 4 --at 21,6 --day 3 --hour 14:00 --seen maren_tin,bells_collar,vault_door,ending_home,crowned,crown:king --keys w,e --wait 1 --lang en | map=town_house open=dialogue_box said=An evening! Four places, four gifts, one door\..* gifts=found 4; here 1; there 0 | story rooms
+# The evening in the castle: the first gift waits for E, whoever skips; given
+# and skipped to the second, the first is back in their place and what they
+# brought is there; all four given, everybody stays on.
+gifts-castle | --gifts tonight --map town_house --house-tier 4 --town-tier 4 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home,crowned,crown:king --keys wait,wait,wait,esc,wait,wait,wait --wait 2 overflow --lang en | map=town_house open=reveal_screen gifts=held; here 12; there 0 tour=Saltmere! Ola the Fisher\..* overflow=0 | story rooms
+gifts-castle-through | --gifts tonight --map town_house --house-tier 4 --town-tier 4 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home,crowned,crown:king still --keys wait,wait,wait,esc,wait,e,esc,wait,e,esc,wait,e,esc,wait,e,esc,wait --wait 2 --lang en | map=town_house open=none cell=\(19, 4\) gifts=held; here 13; there 4 next=hollow_king | story rooms
+gifts-castle-fr | --gifts tonight --map town_house --house-tier 4 --town-tier 4 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home,crowned,crown:king --keys wait,wait,wait,esc,wait,wait,e,wait,esc,wait,wait,wait --wait 1 large overflow --lang fr | map=town_house open=reveal_screen gifts=held; here 12; there 1 overflow=0 | story rooms lang
+# With no castle, from the mayor's question to the last gift, in the Town Hall:
+# what the journal leads to has moved on.
+gifts-town-hall | --gifts found --map town_hall --town-tier 4 --at 10,5 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home still --keys w,e,e,1,wait,e,wait,wait,wait,wait,wait,wait,esc,wait,wait,e,esc,wait,wait,e,esc,wait,wait,e,esc,wait,wait,e,esc,wait --wait 2 --lang en | map=town_hall open=none cell=\(24, 6\) gifts=held; here 13; there 4 next=hollow_king nextsays=Settle with the Hollow King.* | town story rooms
+# A save in the middle of the old errands, two delivered and one in the satchel:
+# only the other two wait for E.
+gifts-old-save | --gifts old --map town_house --house-tier 4 --town-tier 4 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home,crowned,crown:king --post open still --keys wait,wait,wait,esc,wait,e,esc,wait,e,esc,wait --wait 2 --lang en | map=town_house open=none gifts=held; here 13; there 4 next=hollow_king | story rooms saves
+# Then as long as the hero likes: a word with each, and out by the door at eleven.
+gifts-after | --gifts held --map town_house --house-tier 4 --town-tier 4 --at 19,7 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home,crowned,crown:king --keys a,e --wait 1 --lang en | map=town_house open=dialogue_box said=I've drunk the tea, the cider and something green\..* gifts=held; here 13; there 4 | story rooms
+gifts-eleven | --gifts late --map town_house --house-tier 4 --town-tier 4 --at 9,10 --day 3 --hour 11:00 --seen maren_tin,bells_collar,vault_door,ending_home,crowned,crown:king --walk l,l,l,l,l,l,l,l --wait 24 --lang en | map=town_house open=none gifts=held; here 0; there 4 | story rooms

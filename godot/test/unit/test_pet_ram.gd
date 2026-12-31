@@ -168,7 +168,7 @@ func test_a_raised_guard_is_no_use_against_a_stubborn_one() -> void:
 		var both := _goat(age)
 		var foe: Enemy = both[1]
 		foe.set_guarding(true)
-		both[0]._land(foe.get_instance_id())
+		both[0].land(foe.get_instance_id())
 		assert_eq(foe.ailments.is_stunned(), age == 2, "at %d" % age)
 		foe.remove_from_group("mobs")
 

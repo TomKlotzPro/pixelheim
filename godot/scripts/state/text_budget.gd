@@ -149,11 +149,12 @@ static func rise(taken: Array[Rect2], rect: Rect2, margin: float, lifted := 0.0,
 ## (PIX-345: LEVEL UP rose into the boss bar and was cut): the HUD's plates
 ## at the top, the boss bar, a title card, a hint. A plate is over the word
 ## when the plate's foot is above the word's and they share a column; below
-## zero, the word steps down under it. INF with none over it.
-static func room_under(over: Array[Rect2], rect: Rect2, margin: float) -> float:
+## zero, the word steps down under it. INF with none over it. `behind`: a word
+## that is all behind the plate steps down too, as one won at a map's top edge.
+static func room_under(over: Array[Rect2], rect: Rect2, margin: float, behind := false) -> float:
 	var room := INF
 	for plate in over:
-		if plate.end.y < rect.end.y and plate.position.x < rect.end.x and rect.position.x < plate.end.x:
+		if (plate.position.y if behind else plate.end.y) < rect.end.y and plate.position.x < rect.end.x and rect.position.x < plate.end.x:
 			room = minf(room, floorf(rect.position.y - plate.end.y - margin))
 	return room
 

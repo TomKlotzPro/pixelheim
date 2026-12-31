@@ -9,6 +9,7 @@ extends PanelContainer
 const SCREENS := [
 	["inventory", "Pack"], ["map", "Map"], ["stats", "Stats"],
 	["skills", "Skills"], ["codex", "Codex"], ["journal", "Journal"],
+	["photo", "Postcard"],
 	# Options and the saves, for a finger: it had no way to them.
 	["menu", "Pause"],
 ]

@@ -193,7 +193,8 @@ func spawn_lairs(unseen := false) -> void:
 		if not enemy.is_queued_for_deletion():
 			out.append(enemy.fighter.get("named", ""))
 	for entry in Hunts.living_on(world.map.id, GameState.questing.board_floors(), GameState.progression.hunted):
-		if entry["id"] in out:
+		# One that is met and never fought is its room's to play (SledgeHall).
+		if entry["id"] in out or entry.get("unfought", false):
 			continue
 		if unseen and world.camera_rig.in_view(MapView.center(Hunts.lair(Hunts.named(entry["id"]))), 2 * MapView.TILE):
 			continue
@@ -236,7 +237,7 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 	var night := DayNight.night_at(minute)
 	var standing := _standing()
 	# No night pack rises inside a lit lamp's ring (PIX-323), nor near a camp
-	# the crown keeps (Realm).
+	# the crown keeps (Realm), nor any by Rimefang's fire.
 	var rings := Lamps.now(world.map.id)
 	# Where the map as it stands puts them (PIX-646: the hoard's guards move
 	# off the lower stair once it opens).
@@ -252,7 +253,8 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		# ring or not, and never long down.
 		var legend := GameState.spoils.legend_at(id)
 		var owed := not GameState.spoils.grudge_at(id).is_empty() or not legend.is_empty()
-		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement)):
+		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement) \
+				or Climb.keeps_off(spawn, GameState.progression) or SledgeFire.keeps_off(world.view, home)):
 			if not members.is_empty() and hidden:
 				for member: Node in members:
 					member.queue_free()
@@ -659,6 +661,9 @@ func can_notice(enemy: Node) -> bool:
 	if GameClock.played() - arrived_at < float(Packs.rules()["graceSeconds"]):
 		return false
 	var at: Vector2 = enemy.global_position
+	# Nor one in the air, on their dragon.
+	if world.player.aloft:
+		return false
 	# At its meal or asleep by its fire (PIX-252), only a hero at arm's length.
 	if (enemy.peace.feeding or enemy.peace.asleep) and at.distance_to(world.player.global_position) > MapView.TILE * 1.5:
 		return false
@@ -922,7 +927,10 @@ func on_enemy_died(enemy: Node) -> void:
 		Sound.play("bounty_slain")
 		var relic := Relics.kept_by(String(enemy.fighter["named"]))
 		var own := String(Hunts.named(String(enemy.fighter["named"])).get("drop", ""))
-		if Catalog.is_unique(own):
+		var had := FourGifts.had_by(String(enemy.fighter["named"]))
+		if had != "":
+			world.fx.loot.keepsake(had, enemy.global_position)
+		elif Catalog.is_unique(own):
 			world.fx.loot.keepsake(own, enemy.global_position)
 		elif relic != "" and not GameState.settings.reduce_motion:
 			world.fx.loot.keepsake(relic, enemy.global_position)
@@ -987,12 +995,12 @@ func stood_down(enemy: Node) -> void:
 		world.hud.cards.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
 		world.messages.make_way()
 		Sound.play("stood_down")
-		# One that sleeps there from now on is its room's to draw (GlassHall).
+		# One that sleeps there from now on is its room's to draw.
 		if said.get("sleeps", false):
 			foe.queue_free()
 		else:
 			foe.wounds.lie_down()
-	var lines: Array = said.get("lines", [])
+	var lines: Array = Garrison.signed(String(enemy.fighter.get("named", "")), said.get("lines", []), GameState.progression)
 	if lines.is_empty():
 		heard.call("")
 		return

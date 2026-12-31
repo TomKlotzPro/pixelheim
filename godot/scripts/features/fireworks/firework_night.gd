@@ -28,7 +28,7 @@ const LAST := 3.4
 ## Whether they may go up now over `world`.
 static func due(world: World) -> bool:
 	return world.map != null and world.map.id == MAP and GameState.holdings.festival_on() and dark(GameState.world.steps) \
-			and Weather.rain_at(GameState.world.steps) == 0.0 and GameState.progression.bells == Bells.NONE
+			and not Weather.shut(GameState.world.steps) and GameState.progression.bells == Bells.NONE
 
 
 static func dark(steps: float) -> bool:

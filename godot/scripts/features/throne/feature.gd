@@ -59,7 +59,7 @@ func every_second(world: World) -> void:
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not RoomArt.in_hall(world, "throne").has_point(cell) or ThroneSeat.taken(world) != null:
 		return null
-	return Rect2(ThroneSeat.foot(_seat(world)) - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
+	return Rect2(seat_foot(world) + Vector2.UP - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
 
 
 func interact(world: World, cell: Vector2i) -> bool:
@@ -68,7 +68,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if ThroneSeat.taken(world) == null:
 		var seat := ThroneSeat.new()
 		seat.hero = world.player
-		seat.position = ThroneSeat.foot(_seat(world)) + Vector2.DOWN
+		seat.position = seat_foot(world)
 		world.view.actors.add_child(seat)
 	var hearing := Court.waiting(GameState)
 	if not hearing.is_empty():
@@ -86,7 +86,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 func _hear(world: World, hearing: Dictionary) -> void:
 	var options := Court.offered(hearing, GameState)
 	var box := DialogueBox.new()
-	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": hearing["lines"]}, true)
+	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": Court.told(hearing, GameState)}, true)
 	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void:
@@ -110,10 +110,9 @@ func _welcome(world: World) -> void:
 	_joined = {}
 
 
-## Of the cells the throne stands on, the one its seat is over.
-static func _seat(world: World) -> Vector2i:
-	var stands := RoomArt.in_hall(world, "throne")
-	return Vector2i(stands.get_center().x, stands.end.y - 1)
+## Where whoever sits is sorted: just before the throne's own foot, its nudge with it.
+static func seat_foot(world: World) -> Vector2:
+	return RoomArt.standing(RoomArt.HOME + world.map.variant, "throne")["foot"] + Vector2.DOWN
 
 
 static func _thoughts() -> Array[String]:

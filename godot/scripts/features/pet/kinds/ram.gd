@@ -228,11 +228,11 @@ func _meet(from: Vector2) -> void:
 				or absf(off.cross(_way)) > CATCHES + Enemy.body_of(foe.fighter).x / 2.0:
 			continue
 		_met.append(id)
-		_land(id)
+		land(id)
 
 
 ## A raised guard is no use against it (`stubborn`).
-func _land(on: int, counts := 1.0) -> void:
+func land(on: int, counts := 1.0) -> void:
 	var foe := instance_from_id(on) as Enemy
 	if foe != null and _there(foe) and foe.guarding and _knows("stubborn"):
 		foe.wounds.interrupt(false)

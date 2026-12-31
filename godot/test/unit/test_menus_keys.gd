@@ -390,7 +390,7 @@ func test_every_tab_says_how_to_reach_the_others() -> void:
 	var counter := _counter("Buy", "town_smith")
 	for name in counter.tabs:
 		counter.switch(counter.tabs.find(name))
-		assert_has(_says(counter), "tabs, at a row's end" if name == "Buy" else "tabs", name)
+		assert_has(_says(counter.footer), "tabs, at a row's end" if name == "Buy" else "tabs", name)
 
 
 ## At Hilda's Salvage: E, E broke two pieces for good. A piece asks first,
@@ -1211,7 +1211,7 @@ func test_the_right_button_leaves_a_page_wherever_it_is_pressed() -> void:
 
 func test_a_footers_words_do_as_the_key_beside_them() -> void:
 	_open(InventoryScreen.new())
-	var keys: Array = _screen.find_children("*", "Control", true, false).filter(func(thing: Control) -> bool: return thing.has_meta(&"presses"))
+	var keys: Array = (_screen as InventoryScreen).footer.find_children("*", "Control", true, false).filter(func(thing: Control) -> bool: return thing.has_meta(&"presses"))
 	var words: Array = keys.filter(func(thing: Control) -> bool: return thing is Label and thing.get_meta(&"presses") == KEY_ESCAPE)
 	assert_eq(words.size(), 1, "« close »: %s" % [keys.map(func(thing: Control) -> int: return thing.get_meta(&"presses"))])
 	await _press_at((words[0] as Control).get_global_rect().get_center())

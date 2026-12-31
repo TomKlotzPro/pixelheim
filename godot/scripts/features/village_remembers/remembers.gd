@@ -175,7 +175,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 		dragon.animation = "death_left"
 		dragon.frame = dragon.sprite_frames.get_frame_count(dragon.animation) - 1
 		dragon.add_to_group("decor")
-		var forge := _forge(view)
+		var forge := forge_of(view)
 		if forge != null:
 			var slates := HouseArt.point("smith", Vector2.ZERO, HouseArt.about("smith")["roof"])
 			dragon.position.x = slates.x
@@ -192,7 +192,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 
 
 ## Hilda's forge as it stands, null while it is a ruin.
-static func _forge(view: MapView) -> Node2D:
+static func forge_of(view: MapView) -> Node2D:
 	for rect: Rect2i in view.houses:
 		if rect.has_point(Homecoming.dragon_cell()):
 			return view.houses[rect]

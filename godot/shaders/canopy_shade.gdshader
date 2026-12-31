@@ -26,6 +26,9 @@ const vec3 DEEP = vec3(0.64, 0.75, 0.8);
 const vec3 UNDER_SNOW = vec3(0.77, 0.83, 0.93);
 const vec3 DEEP_SNOW = vec3(0.62, 0.7, 0.88);
 uniform bool snowy = false;
+// Whether the map follows the year (Seasons): in winter its snow's blue too.
+uniform bool year_life = false;
+global uniform vec4 season;
 // How much of the forest a pixel must have round it for each step (the
 // mask reads 1 inside, a half on its edge), and how far the noise bends it.
 const float UNDER_AT = 0.42;
@@ -61,6 +64,7 @@ void fragment() {
 	vec2 px = floor(world_pos);
 	float cover = texture(TEXTURE, UV + (px + 0.5 - world_pos) / CELL * TEXTURE_PIXEL_SIZE).r;
 	cover += (value_noise(px / BENDS) - 0.5) * 2.0 * BEND + (value_noise(px / LEAF) - 0.5) * 2.0 * LEAVES;
-	vec3 shade = cover > UNDER_AT ? sky_shade(cover > DEEP_AT ? (snowy ? DEEP_SNOW : DEEP) : (snowy ? UNDER_SNOW : UNDER)) : vec3(1.0);
+	float white = snowy ? 1.0 : (year_life ? season.w : 0.0);
+	vec3 shade = cover > UNDER_AT ? sky_shade(cover > DEEP_AT ? mix(DEEP, DEEP_SNOW, white) : mix(UNDER, UNDER_SNOW, white)) : vec3(1.0);
 	COLOR = vec4(to_canvas(shade), 1.0);
 }

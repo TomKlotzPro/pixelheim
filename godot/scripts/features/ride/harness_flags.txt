@@ -1,0 +1,4 @@
+# The flight's harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), at the end of its table.
+ride |  | on the back of the hero's grown dragon (--pet dragonet:4:ember:Braise) from where --at stands them, and up in the air; the report adds ride= | ride | 251
+--fly | <way:tenths,...> | with ride: the way flown (l, dr, ...) and for how many tenths of a second, a comma between legs; `hover:n` lets go of the keys, `land` comes down, `fire` is a breath | fly | 252

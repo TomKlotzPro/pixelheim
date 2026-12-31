@@ -190,6 +190,8 @@ func _state(age: int) -> GameStateScript:
 	state.settlement.settlers.assign(Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"]))
 	state.progression.prologue = Prologue.DONE
 	state.progression.story_seen.append("ending_home")
+	# The four keepsakes up, and whoever comes to Tam's pot with a bowl.
+	state.progression.story_seen.append_array(Keepsakes.ALL)
 	state.progression.quests["odile_letters"] = {"progress": 1, "done": true, "choice": "tell"}
 	assert_eq(Homecoming.chosen(state.progression), Homecoming.HOME)
 	return state
@@ -214,6 +216,9 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 	# The camps first, as CampsLayer plans them before the yards are laid.
 	var camps: Array[Vector2i] = [Town.project_board(), Town.bounty_board(), Post.box_cell(), Town.bank_desk().position, Town.bank_desk().end - Vector2i.ONE]
 	camps.append_array(Post.house_cells())
+	camps.append(Keepsakes.pot(Town.projects_through(age)))
+	if "hildas_forge" not in Town.projects_through(age):
+		camps.append(KeepsakesLayer.BASKET)
 	var tent := Town.ashes_tent(Town.projects_through(age))
 	if tent.x >= 0:
 		camps.append_array([tent, tent + Vector2i.RIGHT])
@@ -221,7 +226,7 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 		camps.append_array(_tent(stall))
 	for cell in camps:
 		map.covered[cell] = true
-	var dressing := Yards.plan(map, age, market, TownYards.wishes_through(age) + _ordered(age), festival)
+	var dressing := Yards.plan(map, age, market, TownYards.wishes_through(age) + Keepsakes.ALL + _ordered(age), festival)
 	var laid: Dictionary = Hamlet.plan(map, town["kept"], dressing)
 	# None left out for the boards, the post and the tents (the tubs by the hall
 	# were, and nothing said so).

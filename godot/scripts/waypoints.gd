@@ -30,6 +30,17 @@ const TAG_GAP := 4.0
 const BY_RING := 28.0
 
 
+## Whether no waypoint takes anyone off `map_id`: a dungeon is left as it was
+## come into, on foot, and the slope on the sledge.
+static func shut(map_id: String) -> bool:
+	return not Depths.floor_of(map_id).is_empty() or map_id == SledgeRun.MAP
+
+
+## What is said of it, over the list and to whoever tries all the same.
+static func shut_line() -> String:
+	return Text.t("Waypoints don't work inside a dungeon: walk out first.")
+
+
 ## The cell a waypoint's marker stands on, where the map draws it.
 static func cell(waypoint: Dictionary) -> Vector2i:
 	return Vector2i(int(waypoint["at"]["x"]), int(waypoint["at"]["y"]))

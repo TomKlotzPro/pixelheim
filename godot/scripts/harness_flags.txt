@@ -40,6 +40,8 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --house-tier | <n> | a house of the hero's, at that tier
 --day | <n> | the world's clock on the morning of day n: that day's patches (PIX-250) and weather; the report adds day= and patches=
 --hour | <hh:mm> | the world's clock at that hour of the run's day (a day runs from six to six: 05:30 is its last half hour), set before the first map: its light, its mist, its lamps and windows and its folk as that hour has them, and the cell --at stands the hero on no walk that would turn the clock on (PIX-526) | hour | 121
+--season | <name[:share]> | the land in spring, summer, autumn or winter whatever the day, and how much of it has come (winter:0.4); without it or `--calendar` a run keeps the summer its flows were written for; the report adds season=
+--calendar |  | the season the run's day falls in (Seasons), as a player has it: spring on days 1 to 7, summer to 14, autumn to 21, winter to 28; the report adds season=
 --folk-at | <villager@x,y> | that villager standing still on that cell of their own map all day, set before the first map (PIX-692: Ana beside the house door, Odile by a signpost, the E cap over what E takes and not over them)
 --map | <id> | boot at that map's spawn, not where the save stands
 title |  | the title, as a launch shows it: its painting and no world behind it, so the report says the title's own fields only (with --keys, its menu walked; --wait lets its evening fall) | title | 320
@@ -78,6 +80,7 @@ overview |  | the camera frames the whole map | overview | 210
 --settlers | <ids> | recruits already living in town before the first map is drawn (iva,wren; PIX-338: mirelle and her counting table)
 festival |  | a festival day: stalls, barker, confetti, everyone on the square (PIX-159) | festival | 220
 noon |  | midday: the sun at its height, the scenery's shadows at their shortest and darkest (PIX-449) | noon | 225
+year |  | the place in the four seasons (Seasons), at 11:00, at 19:30 and at 23:00, a picture of each beside --shot's: <shot>_winter_23.png | year | 671
 dusk |  | evening: the town's folk on the square (PIX-159) | dusk | 230
 waypoints |  | every waypoint found: the map's list at its longest | waypoints | 240
 charted |  | every map of the Reach walked end to end: the map screen's pages drawn whole, every waypoint found (PIX-266) | charted | 250

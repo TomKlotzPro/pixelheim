@@ -304,9 +304,17 @@ float foam_up(float beat_sine, float quiet_under, float ease) {
 	return smoothstep(quiet_under - ease, quiet_under + ease, beat_sine);
 }
 
+// In winter water takes ice along its banks: how far out it goes, at the least
+// and by how much more; never so far that one would walk it.
+const vec2 ICE_SHELF = vec2(1.5, 7.0);
+// Of the squares a leaf may float in, how many have none: on the Deepwood's
+// lake, and on any water in autumn.
+const vec2 LEAFLESS = vec2(0.86, 0.6);
+
 // Draws inland water and its bank over the ground's pixel at `at` (plane
-// pixels), `base` its colour as shown; says what it made of it.
-int inland_water(vec2 at, inout vec3 base) {
+// pixels), `base` its colour as shown, `year` the season there; says what it
+// made of it.
+int inland_water(vec2 at, int year, inout vec3 base) {
 	vec2 px = floor(at) + 0.5;
 	// Where the pixel lies in the mask (a texel a cell), as the sea's reads.
 	vec2 local_px = px - map_origin - mask_origin;
@@ -382,7 +390,7 @@ int inland_water(vec2 at, inout vec3 base) {
 			}
 			// How far up from the bank, where it runs aslant.
 			float over = in_water / -turned;
-			if (texture(water_map, (local_px + vec2(0.0, over + 8.0)) / map_pixels).r > 0.5) {
+			if (year == WINTER || texture(water_map, (local_px + vec2(0.0, over + 8.0)) / map_pixels).r > 0.5) {
 				blade = 0.0;
 			}
 			if (over < blade) {
@@ -425,6 +433,17 @@ int inland_water(vec2 at, inout vec3 base) {
 	}
 	vec3 water = water_ink(tone, ink);
 	int made = INLAND_WATER;
+	if (year == WINTER && tone != TONE_ICE) {
+		float grown = season.w * (ICE_SHELF.x + ICE_SHELF.y * value_noise(floor(px) / vec2(17.0, 9.0) + 3.3));
+		if (out_px < grown) {
+			// White where it is oldest, by the bank; its broken edge in the light.
+			float plate = value_noise(floor(px) / vec2(7.0, 3.0) + 12.9);
+			bool crack = abs(value_noise(floor(px) / vec2(13.0, 8.0) + 44.1) - 0.5) < 0.025;
+			base = INK_ICE[out_px > grown - 1.0 ? 5 : (crack ? 2 : (out_px < 2.0 || plate > 0.62 ? 4 : 3))];
+			return INLAND_THING;
+		}
+		water = out_px < grown + 1.5 ? water_ink(tone, 1) : water;
+	}
 	if (shallows) {
 		// Ankle-deep: the mud showing through in patches, silt in others.
 		float bed = value_noise(floor(px) / vec2(9.0, 4.0) + 23.7);
@@ -522,7 +541,7 @@ int inland_water(vec2 at, inout vec3 base) {
 	// What floats and stands in it: lily pads in families where it lies still
 	// or by the bank, the mire's duckweed and reeds, a leaf or two drifting on
 	// the Deepwood's lake.
-	if (!shallows && tone != TONE_ICE && (still || in_water < 22.0)) {
+	if (!shallows && tone != TONE_ICE && year != WINTER && (still || in_water < 22.0)) {
 		vec4 pad = lily_pad(px, out_px, still ? 0.62 : 0.4);
 		if (pad.a > 0.0) {
 			base = pad.rgb;
@@ -541,13 +560,13 @@ int inland_water(vec2 at, inout vec3 base) {
 				made = INLAND_THING;
 			}
 		}
-	} else if (tone == TONE_DEEP && in_water > 6.0) {
-		vec2 drifting = floor(px + vec2(world_time * 0.6, sin(world_time * 0.3) * 1.5));
+	} else if ((tone == TONE_DEEP || year == AUTUMN) && in_water > 6.0) {
+		vec2 drifting = still ? floor(px + vec2(world_time * 0.6, sin(world_time * 0.3) * 1.5)) : w;
 		vec2 leaf = floor(drifting / 19.0);
-		if (hash(leaf + 0.9) > 0.86) {
+		if (hash(leaf + 0.9) > (year == AUTUMN ? LEAFLESS.y : LEAFLESS.x)) {
 			vec2 spot = leaf * 19.0 + floor(vec2(hash(leaf + 2.2), hash(leaf + 4.9)) * 15.0) + 2.0;
 			if (drifting == spot || drifting == spot + vec2(1.0, 0.0)) {
-				water = hash(leaf + 6.6) > 0.5 ? INK_EARTH[4] : INK_GRASS[4];
+				water = year == AUTUMN ? INK_FLAME[hash(leaf + 6.6) > 0.5 ? 2 : 1] : (hash(leaf + 6.6) > 0.5 ? INK_EARTH[4] : INK_GRASS[4]);
 				made = INLAND_THING;
 			}
 		}

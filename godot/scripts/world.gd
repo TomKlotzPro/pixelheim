@@ -196,7 +196,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		command = interaction.interact
 	else:
-		for screen: String in ["journal", "stats", "skills", "codex", "inventory", "map"]:
+		for screen: String in ["journal", "stats", "skills", "codex", "inventory", "map", "photo"]:
 			if event.is_action_pressed(screen):
 				command = screens.open_screen.bind(screen)
 				break
@@ -227,7 +227,7 @@ func _process(delta: float) -> void:
 	hud.update_edge()
 	hud.update_companion()
 	stage.tend_escort()
-	GameState.walk(player.position.distance_to(last_player_position) / TILE)
+	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft else 1.0))
 	last_player_position = player.position
 	# The dark is the world's own now (PIX-221: the LightRig), not a veil
 	# over it; the veil is left for the dawn's own fades.
@@ -249,6 +249,10 @@ func _process(delta: float) -> void:
 	hud.update_card()
 	hud.arrow.update_arrow(delta)
 	hud.update_clock()
+	# In the air nothing is underfoot, and no chapter begins (Ride).
+	if player.aloft:
+		player_cell = Packs.cell_of(player.position)
+		return
 	stage.watch_chapters(delta)
 	var cell := Ways.underfoot(map, player.position)
 	# In a feature's shallows the hero wades (PIX-548): by where they stand
@@ -299,11 +303,13 @@ func _at_own_door(cell: Vector2i) -> bool:
 func step_at(cell: Vector2i) -> String:
 	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
 	var over: String = view.streets.get(cell, "stone" if map.id in RoomArt.STONE_ROOMS else map.style)
-	return Sound.step_for(under, over)
+	return soundscape.step_on(under, over)
 
 ## Maps as the town has grown: the village and the house redraw per tier.
 func load_map(map_id: String) -> MapData:
 	var loaded := MapData.load_tiered(map_id, Town.done_projects(GameState.settlement), int(GameState.settlement.house.get("tier", 1)))
+	# Rock still over what the Seam Warden has yet to run through.
+	WardenRun.shut(loaded)
 	# A region dungeon's shortcut stands open once its boss is down (PIX-255),
 	# and under the Hollow King the lower stair to today's deep (PIX-643).
 	if Depths.open_shortcut(loaded, GameState.progression.hunted):

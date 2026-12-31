@@ -167,6 +167,7 @@ static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	# Who was beside the hero for it was there (Bram: "I'd have come along").
 	if deed.get("with", "") == npc["id"]:
 		tried.push_front("with")
+		tried.push_front("with:%s" % deed.get("of", ""))
 	for told in tried:
 		if line == "":
 			line = own.get(told, _gossip(npc, told))
@@ -248,8 +249,11 @@ static func lines_when(entries: Array, fallback: Array, met: Callable) -> Array:
 
 
 ## Whether a `linesWhen` condition holds: a main quest step's kinds
-## (MainQuest.holds), or `hub`, a place grown to `step` (Hubs.step).
+## (MainQuest.holds), `hub`, a place grown to `step` (Hubs.step), or `carries`,
+## an `itemId` in the hero's pack.
 static func beat_met(when: Dictionary, progression: ProgressionState, settlement: SettlementState, post: PostState) -> bool:
+	if when["kind"] == "carries":
+		return GameState.pack.items.has(when["itemId"])
 	if when["kind"] == "hub":
 		return Hubs.step(post, String(when["place"])) >= int(when["step"])
 	return MainQuest.holds(when, progression, settlement)
@@ -310,6 +314,7 @@ static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Var
 		"deedLines": recruit.get("deedLines", {}),
 		"knows": recruit.get("knows", {}),
 		"skyLines": recruit.get("skyLines", {}) if settled else {},
+		"seasonLines": recruit.get("seasonLines", {}) if settled else {},
 		"once": recruit.get("once", []) if settled else [],
 		"evening": recruit.get("evening", {}) if settled else {},
 	}

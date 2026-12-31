@@ -23,6 +23,8 @@ const DEEP := 56.0
 ## How many cells down from each cell the first water under it lies, for the
 ## cells that have some within REACH; 0 on the water.
 var over_water := {}
+## The year its pictures were last drawn in (Seasons.now).
+var _looks := Vector4(0.0, 1.0, 0.0, 0.0)
 
 
 ## `over_water` for `view`, as its ground is drawn.
@@ -67,6 +69,23 @@ func _shown_of(i: int, at: Vector2) -> float:
 
 func _follow_ground() -> void:
 	pass
+
+
+## The trees and the houses on its banks turn with the year, and so do these.
+func _process(delta: float) -> void:
+	super(delta)
+	var looks := Seasons.now(GameState)
+	if looks != _looks:
+		_looks = looks
+		for figure: Node2D in shown:
+			(shown[figure] as Node2D).queue_redraw()
+
+
+func _season_px(picture: Texture2D, sprite: Node2D) -> float:
+	var world := get_tree().current_scene as World
+	if world == null or not picture is AtlasTexture or not Lights.under_sky(world.map):
+		return 0.0
+	return WorldArt.season_px((picture as AtlasTexture).atlas, sprite.global_position + world.plane_px(), _looks)
 
 
 ## A bird of the water has its foot in it, or as far over it as its picture is

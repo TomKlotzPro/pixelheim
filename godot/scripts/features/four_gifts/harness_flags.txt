@@ -1,0 +1,3 @@
+# The evening of the four gifts: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt).
+--gifts | <found|tonight|old|held|late> | what the kings took from the four places: all found and the evening to be set; the evening set, so it opens at once; the same in a save made in the middle of the old errands (two delivered, one in the satchel); held already, that same evening; or held, at three minutes to eleven. Without it a run is never stopped by it. Needs --seen ending_home

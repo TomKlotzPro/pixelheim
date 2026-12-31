@@ -99,6 +99,21 @@ func test_a_boss_always_drops_gear() -> void:
 		assert_eq(drop["kind"], "gear", "whatever the dice (%s)" % roll)
 
 
+## A mage's boss left great axe after great axe: every other time at least it is
+## something the hero's class has a use for, in every band and for every class.
+func test_a_boss_leaves_what_the_hero_can_use() -> void:
+	for role_id: String in Catalog._data()["roles"]:
+		for pool: Dictionary in Bestiary._data()["dropPools"]:
+			var theirs := 0
+			for i in 100:
+				var thrown := func() -> float: return i / 100.0
+				if Uniques.serves(Bestiary.roll_drop(int(pool["floor"]), "boss", thrown, 0, 0.0, role_id)["gear"]["itemId"], role_id):
+					theirs += 1
+			assert_gte(theirs, 50, "%s, the band from %d" % [role_id, pool["floor"]])
+	assert_true(Uniques.serves("apprentice_staff", "mage") and Uniques.serves("leather_cap", "mage"))
+	assert_false(Uniques.serves("steel_axe", "mage") or Uniques.serves("duelists_ring", "mage"))
+
+
 func test_fine_and_epic_gear_carry_affixes_that_count() -> void:
 	assert_false(InventoryState.create_gear("iron_sword").has("affixes"), "common gear is plain")
 	var fine := InventoryState.create_gear("iron_sword", "fine", _dice([0.0, 0.0, 0.0]))

@@ -226,7 +226,7 @@ func _throw(foe: Enemy) -> void:
 		_pass.tween_callback(_strike_at.bind("right" if at.x > from.x else "left"))
 		_pass.tween_property(self, "global_position", global_position if still else at, FALLS_S)
 		_pass.parallel().tween_property(self, "_high", _high if still else CLAWS, FALLS_S).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-		_pass.tween_callback(_land.bind(on[nth].get_instance_id(), 1.0 if nth == 0 else STORM_BLOW))
+		_pass.tween_callback(land.bind(on[nth].get_instance_id(), 1.0 if nth == 0 else STORM_BLOW))
 		if on.size() > 1:
 			_pass.tween_callback(_moult.bind(at))
 		if nth == on.size() - 1 and not still:

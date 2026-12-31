@@ -181,6 +181,20 @@ ground_wet={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+; How much of spring's, summer's, autumn's and winter's look the land has now,
+; adding up to 1 (Seasons.now); set each frame by scripts/light_rig.gd. What
+; has no seasons (the Frostgate, a room, a cave) must not read it.
+season={
+"type": "vec4",
+"value": Vector4(0, 1, 0, 0)
+}
+; Whether the map the hero stands on has seasons (Seasons.LANDS), 1 or 0:
+; what stands there is drawn in its season's look (shaders/season.gdshaderinc);
+; set each frame by scripts/light_rig.gd.
+seasoned={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 

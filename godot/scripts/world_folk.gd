@@ -42,8 +42,10 @@ func folk_of(data: MapData) -> Array:
 		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
 	folk.append_array(out_to_see)
 	# Someone by the road today (PIX-625), away from home while they wait,
-	# and those at the crown's court this morning.
-	return Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState)
+	# those at the crown's court this morning, by the Frostgate's fires, and at
+	# the evening of the four gifts.
+	folk = Court.placed(WaysideMoments.placed(folk, data.id, WaysideMoments.today()), data.id, GameState)
+	return FourGifts.placed(Climb.placed(folk, data.id, GameState.progression), data.id, GameState)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -83,7 +85,8 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	folk = Choices.seated(folk, map_id, progression, market)
 	# The nameless ones, who keep the stalls, sit, talk and dance.
 	if progression.prologue == Prologue.DONE and progression.bells == Bells.NONE:
-		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement), market, festival)
+		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement) + Keepsakes.home(progression.story_seen), market, festival,
+			Almanac.season(day) if Almanac.out(progression, settlement) else "", Almanac.feast(progression, settlement, day) != "")
 	# And those who come to this room of the town's for the evening.
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
 		folk.append_array(Evenings.guests(map_id, Npcs.on_map("town", settlement.town_tier, settlers, Town.done_projects(settlement)), progression, settlement, day))
@@ -92,11 +95,13 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	return Realm.at_home(folk, settlement) + Realm.keepers(map_id, settlement)
 
 
-## The villager `npc` in by the map's door, for the place they have here.
-func walk_in(npc: Dictionary) -> void:
+## The villager `npc` in by the map's door, or out by one `at` a cell of it, for
+## the place they have here.
+func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
 	var villager := _stand(npc)
-	villager.place_at(world.map.portals.keys()[0] + Vector2i.UP)
+	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
+	return villager
 
 
 ## The villager `npc` (folk_of) made and stood at home.
@@ -241,8 +246,10 @@ func beside() -> Dictionary:
 func keep_hours(arriving := false) -> void:
 	var map: MapData = world.map
 	var minute := DayNight.minute_of(GameState.world.steps)
-	# A festival goes on after dark: nobody goes home before one.
-	var fete: bool = map.id == "town" and GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE
+	# A festival goes on after dark: nobody goes home before one. A season's
+	# feast is one from its table's hour to midnight.
+	var fete: bool = map.id == "town" and GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE \
+		or map.id == "town" and minute >= YearSquare.SERVED and Almanac.feast(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)) != ""
 	var night := DayNight.is_night(GameState.world.steps) and not (fete and Crowd.up_late(minute))
 	world.view.set_night(Weather.lamps_lit(world.map, GameState.world.steps))
 	var rig: CameraRig = world.camera_rig
@@ -261,7 +268,7 @@ func keep_hours(arriving := false) -> void:
 		if villager.is_queued_for_deletion():
 			continue
 		folk.append(villager)
-		villager.fete = fete
+		villager.fete = fete or (FourGifts.is_guest(villager.data) and FourGifts.on(GameState))
 		# The crowd by the hour, never coming nor going in sight, nor onto the
 		# hero (a save made where one of them sits); the festival's own with it.
 		if villager.data.has("hours"):

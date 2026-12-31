@@ -64,6 +64,8 @@ func fill(painting: MapPainting) -> void:
 		marks.append(["Post", "post"])
 	if places.forgetter_cell() != Bearing.NOWHERE:
 		marks.append(["Hessa's shrine", "shrine"])
+	if places.lantern_cell() != Bearing.NOWHERE:
+		marks.append(["Liane's light", Swatch.STAR])
 	# The goal and the main story behind it as the page draws them, diamonds.
 	if places.goal_cell() != Bearing.NOWHERE:
 		marks.append(["Goal", Swatch.FILLED])
@@ -105,6 +107,7 @@ class Swatch extends Control:
 	const ROAD := "road"
 	const SAFE := "safe"
 	const CAMP := "camp"
+	const STAR := "star"
 	## The legend's lair and the grudge's, each in its ring.
 	const LEGEND := "legend"
 	const GRUDGE := "grudge"
@@ -126,6 +129,8 @@ class Swatch extends Control:
 				MapPainting.draw_road(self, [[at - Vector2(6, 0), at + Vector2(7, 0)]])
 			CAMP:
 				MapCountry.tent_on(self, at)
+			STAR:
+				MapPainting.star_on(self, at)
 			FILLED, HOLLOW:
 				draw_colored_polygon(MapPainting.diamond_points(at, 8.0), UiStyle.NIGHT)
 				draw_colored_polygon(MapPainting.diamond_points(at, 6.0), MapPainting.GOAL)

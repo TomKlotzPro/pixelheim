@@ -731,6 +731,15 @@
       "quest": true,
       "description": "Sealed with the Crown's red wax, addressed to Elder Maren of Pixelheim. You were paid to carry it, not to read it."
     },
+    "greyhold_register": {
+      "name": "Greyhold's Register",
+      "category": "quest",
+      "sprite": "letter",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "The last watch of Greyhold, seven names in Captain Hale's hand. Beside each, one dry remark."
+    },
     "letter_wenna": {
       "name": "Letter to Old Wenna",
       "category": "quest",
@@ -1814,6 +1823,42 @@
       "quest": true,
       "description": "A pickling jar with a will-o'-the-wisp inside, bumping the glass and glaring. It's fading. Hurry."
     },
+    "heir_cup": {
+      "name": "The Silver Cup",
+      "category": "quest",
+      "sprite": "chalice",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A silver cup, black with age, its handle a fish. There's a dent in it the shape of a dragon. The kings took it from Saltmere."
+    },
+    "heir_pick": {
+      "name": "The Golden Pick",
+      "category": "quest",
+      "sprite": "pickaxe",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A miner's pick, gold from one end to the other, with Blackiron's mark on it. It's lighter than it looks. The kings took it from Blackiron."
+    },
+    "heir_banner": {
+      "name": "The Grey Tower's Banner",
+      "category": "quest",
+      "sprite": "banner",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A banner folded small, moth-eaten at the edges, a grey tower on it. Something in it moves. The kings took it from Greyhold."
+    },
+    "heir_bell": {
+      "name": "The Sled Bell",
+      "category": "quest",
+      "sprite": "bell",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A silver sled bell on a rotted strap, a snowflake cut right through it. The kings took it from the Frostgate."
+    },
     "kings_signet": {
       "name": "King's Signet",
       "category": "apparel",
@@ -2181,6 +2226,14 @@
       "weight": 0,
       "value": 15,
       "description": "Warm. Snowball never missed it, being so warm."
+    },
+    "gunnars_tooth": {
+      "name": "Gunnar's Gold Tooth",
+      "category": "misc",
+      "sprite": "gold",
+      "weight": 0,
+      "value": 15,
+      "description": "For the fastest sledge ever to come down the glass mountain. He says he chews on the other side anyway."
     },
     "pebbles_pebble": {
       "name": "Pebble's Pebble",
@@ -3180,6 +3233,7 @@
     "icecave": "The Ice Cave",
     "icecave_lake": "The Frozen Lake",
     "icecave_glass": "The Glass Hall",
+    "glass_slope": "The Glass Mountain",
     "mountain_road": "The Mountain Road",
     "morvax_forge": "Morvax's Forge",
     "vault_1": "The Gilded Stair",

@@ -12,6 +12,7 @@ shader_type canvas_item;
 // Light relief leaves it flat.
 
 #include "res://shaders/wind.gdshaderinc"
+#include "res://shaders/season.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
 #define RELIEF_RIM
@@ -46,12 +47,15 @@ const float SPRIG = 4.0;
 varying vec2 canvas_pos;
 varying float foot;
 varying float lean;
+// How far right in the sheet its season lies (season.gdshaderinc).
+varying flat float season_at;
 varying vec4 tint;
 
 void vertex() {
 	vec2 at = MODEL_MATRIX[3].xy;
 	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	foot = at.y;
+	season_at = season_px(at, TEXTURE_PIXEL_SIZE);
 	lean = wind_lean(at, at.x * 0.37 + at.y * 0.11);
 	tint = COLOR;
 }
@@ -62,6 +66,7 @@ void fragment() {
 	vec2 corner = round(REGION_RECT.xy / TEXTURE_PIXEL_SIZE);
 	vec2 size = round(REGION_RECT.zw / TEXTURE_PIXEL_SIZE);
 	vec2 at = floor(UV / TEXTURE_PIXEL_SIZE) - corner;
+	corner.x += season_at;
 	float leans = still ? 0.0 : lean;
 	if (strewn) {
 		vec2 lies = round(canvas_pos - at - 0.5);

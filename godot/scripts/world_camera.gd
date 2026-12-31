@@ -56,8 +56,13 @@ const PUNCH_EASE := 16.0
 const LOOK_UP := 30.0
 const LOOK_EASE := 2.5
 var _look_up := 0.0
-## How far back it stands: 0 at the play view, 1 at FAR.
+## How far back it stands: 0 at the play view, 1 at FAR; and how much of that
+## is the castle's, which it looks up at.
 var back := 0.0
+var _leans := 0.0
+## How far from the hero it stands while they fly (Ride): up to where they are
+## drawn, and on the way they go.
+var ahead := Vector2.ZERO
 ## The top of something tall that is worth looking up at (Blackiron's great
 ## wheel), INF for none: the view goes up for it too, at most so far, whole
 ## within SIGHT_NEAR pixels of it and no more past SIGHT_FAR.
@@ -247,8 +252,11 @@ func _physics_process(_delta: float) -> void:
 func update(delta: float) -> void:
 	_ease_bounds(delta)
 	_hold()
-	if follows and camera != null and back != float(before_castle()):
-		_stand_back(float(before_castle()) if GameState.settings.reduce_motion else move_toward(back, float(before_castle()), delta / VISTA_SECONDS))
+	if follows and camera != null:
+		var step := INF if GameState.settings.reduce_motion else delta / VISTA_SECONDS
+		_leans = move_toward(_leans, float(before_castle() and not world.player.aloft), step)
+		if back != _wanted():
+			_stand_back(move_toward(back, _wanted(), step))
 	_follow_hero(delta)
 	apply_shake(delta)
 
@@ -256,6 +264,12 @@ func update(delta: float) -> void:
 func before_castle() -> bool:
 	var edge := VISTA_EDGE if back > 0.0 else 0.0
 	return world.map != null and world.map.id == "town" and Rect2(VISTA.position * MapView.TILE, VISTA.size * MapView.TILE).grow(edge).has_point(world.player.position)
+
+
+## How far back it should stand: before the castle, and over the land from the
+## air, but with motion reduced.
+func _wanted() -> float:
+	return float(before_castle() or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
 
 
 func _stand_back(by: float) -> void:
@@ -278,7 +292,7 @@ func come_down() -> void:
 ## map without: up to the map's top, the hero clear of the dock.
 func _lean(at: float) -> float:
 	var most := ((720.0 + dock_top()) / 2.0 - VISTA_LOW - 360.0) / camera.zoom.y
-	return clampf(at - 360.0 / camera.zoom.y, 0.0, most) * smoothstep(0.0, 1.0, back)
+	return clampf(at - 360.0 / camera.zoom.y, 0.0, most) * smoothstep(0.0, 1.0, minf(back, _leans))
 
 
 ## The hero was placed, not walked: no interpolating from the old spot, and
@@ -293,11 +307,27 @@ func cut() -> void:
 	_lag_shown = Vector2.INF
 	_pace = INF
 	if camera != null:
-		if back > 0.0 or before_castle():
-			_stand_back(float(before_castle()))
-		_camera_at = player.position + Vector2(0, frame_lift())
+		var wanted := _wanted()
+		_leans = float(before_castle() and not player.aloft)
+		if back != wanted:
+			_stand_back(wanted)
+		_camera_at = player.position + Vector2(0, frame_lift()) + ahead
 		camera.global_position = _camera_at
 		camera.reset_smoothing()
+
+
+## A picture framed (PhotoScreen): `at` in the middle of the view, on a whole
+## pixel of the world, as near to it as keeps `size` of them round it on the
+## map. Where it stands.
+func frame(at: Vector2, size: Vector2, zoom: Vector2) -> Vector2:
+	camera.zoom = zoom
+	for side: String in ["limit_left", "limit_top", "limit_right", "limit_bottom"]:
+		camera.set(side, -10000000 if side in ["limit_left", "limit_top"] else 10000000)
+	camera.global_position = Vector2(
+		held(at.x, _held.position.x, _held.end.x, size.x / 2.0),
+		held(at.y, _held.position.y, _held.end.y, size.y / 2.0)).round()
+	camera.reset_smoothing()
+	return camera.global_position
 
 
 ## The camera the hero's again after something else framed the shot: it eases
@@ -308,6 +338,7 @@ func take_back() -> void:
 	_lag_shown = Vector2.INF
 	# Closer again, if that shot stood back, as it goes home.
 	back = clampf(inverse_lerp(near().x, far().x, camera.zoom.x), 0.0, 1.0)
+	_leans = back
 	if _camera_at.distance_to(world.player.position) > FAR_OFF:
 		_pace = FLIGHT
 
@@ -329,7 +360,7 @@ func _follow_hero(delta: float) -> void:
 	var drawn := _hero_tick_from.lerp(_hero_tick_to, Engine.get_physics_interpolation_fraction())
 	drawn.y += frame_lift()
 	_punch = _punch.lerp(Vector2.ZERO, 1.0 - exp(-PUNCH_EASE * delta))
-	var closer := (drawn - _camera_at) * (1.0 - exp(-CAMERA_EASE * delta))
+	var closer := (drawn + ahead - _camera_at) * (1.0 - exp(-CAMERA_EASE * delta))
 	if closer.length() <= _pace * delta:
 		_pace = INF
 	_camera_at += closer.limit_length(_pace * delta)
@@ -337,7 +368,7 @@ func _follow_hero(delta: float) -> void:
 	var pixels_per_unit := camera.zoom.x * stretch()
 	var hero_px := (drawn * pixels_per_unit).round()
 	var lag := ((drawn - _camera_at) * pixels_per_unit).round()
-	if _lag_shown != Vector2.INF:
+	if _lag_shown != Vector2.INF and ahead == Vector2.ZERO:
 		var moved := hero_px - _hero_px
 		lag = Vector2(lag_step(lag.x, _lag_shown.x, moved.x), lag_step(lag.y, _lag_shown.y, moved.y))
 	_lag_shown = lag

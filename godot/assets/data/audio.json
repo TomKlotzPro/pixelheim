@@ -219,6 +219,7 @@
     "forge_ring": {"family": "world", "takes": ["sfx/bell"]},
     "crystal": {"family": "world", "takes": ["sfx/crystal"]},
     "duck": {"family": "world", "takes": ["sfx/duck"]},
+    "shutter": {"family": "ui", "takes": ["sfx/shutter"]},
     "bucket_fill": {"family": "world", "takes": ["sfx/drop"]},
     "fish_cast": {"family": "world", "takes": ["sfx/drop"]},
     "fish_bite": {"family": "world", "takes": ["sfx/drop"]},
@@ -272,7 +273,8 @@
     "amb_wheel": {"family": "ambience", "takes": []},
     "amb_cart": {"family": "ambience", "takes": []},
     "cave_drip": {"family": "sprinkle", "takes": []},
-    "cave_stones": {"family": "sprinkle", "takes": []}
+    "cave_stones": {"family": "sprinkle", "takes": []},
+    "goose": {"family": "world", "takes": ["sfx/duck"]}
   },
   "swings": {"bow": "shoot", "staff": "bolt", "wand": "bolt", "crossbow": "shoot", "scythe": "bolt"},
   "voices": {
@@ -330,7 +332,9 @@
     "rain": {"bed": "amb_rain"},
     "rain_forest": {"bed": "amb_rain_forest"},
     "rain_inside": {"sprinkle": "indoor", "bed": "amb_rain_inside"},
-    "indoor": {"sprinkle": "indoor"}
+    "indoor": {"sprinkle": "indoor"},
+    "autumn": {"sprinkle": "greenwood"},
+    "winter": {}
   },
   "blows": {
     "bow": "hit_arrow",
@@ -377,6 +381,9 @@
     "floor": "step_wood",
     "door": "step_wood",
     "snow": "step_snow",
+    "powder": "step_snow",
+    "ramp": "step_snow",
+    "ski_pole": "step_snow",
     "ice": "step_ice",
     "glaze": "step_ice",
     "ford": "step_mud",
@@ -569,6 +576,7 @@
     "sfx/stairRise": 0,
     "sfx/crystal": 0,
     "sfx/duck": 0,
+    "sfx/shutter": 0,
     "music/title": -1,
     "music/town": 1,
     "music/world": -0.5,
@@ -607,5 +615,16 @@
     "ambience/crickets": 0,
     "ambience/chatter": 0,
     "ambience/fire": 0
+  },
+  "seasons": {
+    "autumn": {"forest_day": "autumn", "forest_night": "autumn", "deepforest": "autumn", "deepforest_night": "autumn"},
+    "winter": {
+      "forest_day": "winter",
+      "forest_night": "winter",
+      "deepforest": "winter",
+      "deepforest_night": "winter",
+      "marsh": "winter",
+      "marsh_night": "winter"
+    }
   }
 }

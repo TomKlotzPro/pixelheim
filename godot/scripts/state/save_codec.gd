@@ -64,7 +64,7 @@ const SHAPE := {
 	"gear": PIECES,
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "gear": PIECES, "stands": [{"*": PIECES[0]}], "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
 	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER}}, "with": TYPE_STRING}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
-	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
+	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER}, "cairns": NUMBER,
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "felled": COUNTS, "worldSteps": NUMBER,
 	"investments": {"savings": TYPE_DICTIONARY, "tills": {"*": TYPE_DICTIONARY}, "expansions": TEXTS},
@@ -72,7 +72,7 @@ const SHAPE := {
 		"position": {"mapId": TYPE_STRING, "x": NUMBER, "y": NUMBER, "facing": TYPE_STRING},
 		"discovered": {"*": {"x": NUMBER, "y": NUMBER, "w": NUMBER, "h": NUMBER}}, "openedChests": TEXTS, "slain": TEXTS, "slainAt": COUNTS, "gatheredAt": COUNTS,
 		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
-		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER,
+		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER, "sledgeBest": NUMBER,
 		"legend": {"+fell": NUMBER, "+slain": TYPE_STRING, "+next": TYPE_STRING},
 	},
 	"post": {
@@ -185,6 +185,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	# The Night of Bells while it runs (PIX-302 step 4): its beat, the
 	# lanterns lit, the roofs doused, the embers left.
 	_put(story, "night", state.get("bells"))
+	_put(story, "cairns", state.get("cairns"))
 
 	var quests := {"ledger": state["quests"]}
 	for key: String in RECORDS:
@@ -205,6 +206,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(world_out, "grudges", world.get("grudges"))
 	_put(world_out, "wayside", world.get("wayside"))
 	_put(world_out, "deepest", world.get("deepest"))
+	_put(world_out, "sledgeBest", world.get("sledgeBest"))
 	_put(world_out, "legend", world.get("legend"))
 
 	var doc := {
@@ -317,6 +319,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	_put(state, "prologue", story.get("prologue"))
 	_put(state, "prologueDoused", story.get("doused"))
 	_put(state, "bells", story.get("night") if story.get("night") is Dictionary else null)
+	_put(state, "cairns", story.get("cairns"))
 
 	var quests := _section(doc, "quests")
 	state["quests"] = quests.get("ledger", {})
@@ -340,6 +343,7 @@ static func from_file(raw: Variant) -> Dictionary:
 		_put(state["world"], "grudges", world.get("grudges"))
 		_put(state["world"], "wayside", world.get("wayside"))
 		_put(state["world"], "deepest", world.get("deepest"))
+		_put(state["world"], "sledgeBest", world.get("sledgeBest"))
 		_put(state["world"], "legend", world.get("legend"))
 	# The Post (PIX-320): a file without the section has none yet.
 	_put(state, "post", doc.get("post") if doc.get("post") is Dictionary else null)
