@@ -14,15 +14,23 @@ const BANNER_S := 1.5
 ## The last day the banner was up for, and the last the square was drawn for.
 var _day := -1
 var _redrawn := -1
+## The map the hero was last on, a second ago.
+var _on := ""
 
 
 func every_second(world: World) -> void:
 	var day := Gathering.day_of(GameState.world.steps)
 	var out := YearSquare.pieces(world.map.id, GameState.progression, GameState.settlement, day)
-	if _redrawn != day and Screen.holds() == 0 and not GameState.staged() and YearSquare.said(world.view.hamlet.get("pieces", [])) != YearSquare.said(out):
+	if world.map.id == "town" and _redrawn != day and Screen.holds() == 0 and not GameState.staged() and YearSquare.said(world.view.hamlet.get("pieces", [])) != YearSquare.said(out):
 		_redrawn = day
 		if await world.hushed_build():
 			world.go(world.load_map(world.map.id), world.player_cell, Passage.REDRAW)
+		return
+	# A second after the hero has come, never in the frame a map is built in: a
+	# card's tween ignores the time scale, so it is handed the whole of the
+	# build's time and would be over before it showed.
+	if _on != world.map.id:
+		_on = world.map.id
 		return
 	if Seasons.held != "" or GameState.staged() or not Weather.village_rains() or not world.camera_rig.follows \
 			or Screen.holds() > 0 or world.foes.in_fight() or world.hud.cards.card_up():
@@ -52,7 +60,7 @@ func every_second(world: World) -> void:
 func _served(world: World, cell: Vector2i) -> bool:
 	var day := Gathering.day_of(GameState.world.steps)
 	return world.map.id == "town" and YearSquare.TABLE.has_point(cell) and Almanac.feast(GameState.progression, GameState.settlement, day) != "" \
-		and posmod(int(GameState.world.steps), DayNight.DAY_CYCLE_STEPS) >= YearSquare.SERVED and int(GameState.settlement.house.get("feast", -1)) != day
+		and DayNight.minute_of(GameState.world.steps) >= YearSquare.SERVED and int(GameState.settlement.house.get("feast", -1)) != day
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:

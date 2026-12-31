@@ -5,7 +5,7 @@ class_name YearSquare
 ## with one new thing in the middle of the ring; by the fields and the doors,
 ## the harvest and the winter's wood. Pieces as Yards', laid by
 ## SettlementsLayer and left out where they don't fit; who is about by them
-## are the crowd's rows of a `season` or a `feast` (crowd.json). Pure.
+## are the crowd's rows with `seasons` or a `feast` (crowd.json). Pure.
 
 ## By season, the piece, its map, and the season's day it comes with
 ## (`from`): a snowman wants a night's snow.
@@ -36,10 +36,11 @@ const FEASTS := {
 	"winter": [
 		{"art": "year_lantern", "cell": RING, "candle": true},
 		{"art": "year_lantern", "cell": Vector2i(37, 30), "candle": true},
-		{"art": "year_lantern", "cell": Vector2i(43, 30), "candle": true},
+		{"art": "year_lantern", "cell": Vector2i(42, 30), "candle": true},
 	],
 }
-## The table everybody has brought something to, and from when it is served.
+## The table everybody has brought something to, and the minute of the day it
+## is served from, until midnight.
 const TABLE := Rect2i(33, 27, 3, 1)
 const SERVED := 990
 

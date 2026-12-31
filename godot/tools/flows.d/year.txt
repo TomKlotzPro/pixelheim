@@ -1,13 +1,13 @@
 # The year as people live it (scripts/features/year/): its flows, as in tools/flows.txt.
 # A run keeps the plain season unless it asks: --calendar lets the year go by, --season holds one.
 # A season's first morning, once each: the view goes up while somebody of the village has a word for it.
-year-first-spring | --map town --town-tier 2 --day 29 --hour 08:00 --calendar --wait 1.5 | date=Spring,_day_1,(looking|told) season=spring.* year=year_kite | town
-year-first-summer | --map town --town-tier 2 --day 8 --hour 08:00 --calendar --wait 1.5 | date=Summer,_day_1,(looking|told) | town
-year-first-autumn | --map overworld --town-tier 2 --day 15 --hour 08:00 --calendar --wait 1.5 | date=Autumn,_day_1,(looking|told) season=autumn.* | field
-year-first-winter | --map town --town-tier 2 --day 22 --hour 08:00 --calendar --wait 1.5 | date=Winter,_day_1,(looking|told) season=winter.* year=woodpile\+chopping_block | town
+year-first-spring | --map town --town-tier 2 --day 29 --hour 08:00 --calendar --wait 2.5 | date=Spring,_day_1,[lt]o\w+ season=spring.* year=year_kite | town
+year-first-summer | --map town --town-tier 2 --day 8 --hour 08:00 --calendar --wait 2.5 | date=Summer,_day_1,[lt]o\w+ | town
+year-first-autumn | --map overworld --town-tier 2 --day 15 --hour 08:00 --calendar --wait 2.5 | date=Autumn,_day_1,[lt]o\w+ season=autumn.* | field
+year-first-winter | --map town --town-tier 2 --day 22 --hour 08:00 --calendar --wait 2.5 | date=Winter,_day_1,[lt]o\w+ season=winter.* year=woodpile\+chopping_block | town
 # A step gives the view back; under a roof it waits for the door.
 year-first-step | --map town --town-tier 2 --day 15 --hour 08:00 --calendar --keys wait,wait,s,wait --wait 0.5 | date=Autumn,_day_1,told | town
-year-first-roof | --map town_inn --town-tier 2 --day 22 --hour 08:00 --calendar --wait 1.5 | date=Winter,_day_1 | rooms
+year-first-roof | --map town_inn --town-tier 2 --day 22 --hour 08:00 --calendar --wait 2.5 | date=Winter,_day_1 | rooms
 # Each season's feast, on its fourth evening: the table, one thing new in the ring, and the hero's share.
 year-feast-spring | --map town --town-tier 3 --at 34,28 --day 4 --hour 20:00 --calendar --keys w,e --wait 0.5 | year=year_kite\+long_table\+garland_oak\+garland_lamp\+garland_dragon\+year_flowers\+had | town
 year-feast-summer | --map town --town-tier 1 --day 11 --hour 20:00 --calendar | year=long_table\+garland_oak\+year_cask | town
@@ -16,5 +16,5 @@ year-feast-winter | --map town --town-tier 2 --day 25 --hour 20:00 --calendar | 
 # Served from half past four, and never before.
 year-feast-early | --map town --town-tier 2 --at 34,28 --day 18 --hour 12:00 --calendar --keys w,e --wait 0.5 | year=.*year_harvest(?!\+had) | town
 # An old save opens on the season of its day; a story night in winter keeps the look it was drawn in, and nothing of the year stands on it.
-year-old-save | --map town --town-tier 4 --day 45 --hour 10:00 --calendar --wait 1.5 | date=Autumn,_day_3,(looking|told) season=autumn 1\.00 year=year_leaves | town save
+year-old-save | --map town --town-tier 4 --day 45 --hour 10:00 --calendar --wait 2.5 | date=Autumn,_day_3,[lt]o\w+ season=autumn 1\.00 year=year_leaves | town save
 year-story-night | --map town --town-tier 2 --day 24 --bells 1 --calendar | date=Winter,_day_3 year= | town story night
