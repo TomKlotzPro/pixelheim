@@ -15,6 +15,8 @@ render_mode unshaded;
 // The room's outer edge, in its own pixels: its corner and its end; and this
 // picture's own corner.
 uniform vec4 walls;
+// How round its corners are, in pixels: a tower's.
+uniform float bend = 0.0;
 uniform vec2 corner;
 // The dark it goes into; and the dusk over it by the walls, how thick, its
 // colour (redder under a burning sky).
@@ -58,13 +60,14 @@ void vertex() {
 
 void fragment() {
 	vec2 px = floor(room_pos) + 0.5;
-	vec2 out_by = max(max(walls.xy - px, px - walls.zw), vec2(0.0));
-	float off = length(out_by);
+	vec2 reach = (walls.zw - walls.xy) * 0.5 - bend;
+	vec2 from = px - (walls.xy + walls.zw) * 0.5;
+	float off = max(length(max(abs(from) - reach, vec2(0.0))) - bend, 0.0);
 	float far = off / CELL + (value_noise(px / 27.0) - 0.5) * 2.2 + (value_noise(px / 5.0 + 9.0) - 0.5) * 0.5;
 	float gone = floor(clamp((far - SEEN_TO) / (GONE_BY - SEEN_TO), 0.0, 1.0) * STEPS + 0.5) / STEPS;
 	// Its edge is the grass's: two pixels here, four there.
 	float ragged = value_noise(px / 3.0 + 31.0) * 3.0;
-	vec2 thrown = step(walls.zw, px) * THROWN;
+	vec2 thrown = step(reach, from) * THROWN;
 	float over = mix(dusk + (off < FOOT + max(thrown.x, thrown.y) + ragged ? FOOT_SHADE : 0.0), 1.0, gone);
 	over *= 1.0 - DOOR_CLEARS * door_lit * light_pool(px - door.xy, -door.z, floor(px));
 	vec3 seen = mix(shade, dark, gone);

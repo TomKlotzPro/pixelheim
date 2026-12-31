@@ -112,7 +112,7 @@ static func set_down(view: MapView, piece: Dictionary) -> void:
 ## each with its shade on it.
 static func _yard(view: MapView, data: MapData) -> RoomYard:
 	var plan: Dictionary = view.room["yard"]
-	view.yard = RoomYard.round_room(data.size, plan)
+	view.yard = RoomYard.round_room(data.size, plan, int(Homes.of(data.id).get("corners", 0)))
 	var things := Node2D.new()
 	var sheets := {}
 	var pieces: Array = (plan.get("things", []) as Array).map(func(line: Array) -> Dictionary:

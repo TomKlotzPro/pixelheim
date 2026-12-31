@@ -23,7 +23,7 @@ func test_its_things_stand_clear_of_the_walls_and_of_the_door() -> void:
 	for key: String in RoomArt.layouts():
 		var size := _size(key)
 		var walls := Rect2(RoomYard.WALLS[0], RoomYard.WALLS[1], size.x * 16 - RoomYard.WALLS[0] - RoomYard.WALLS[2], size.y * 16 - RoomYard.WALLS[1] - RoomYard.WALLS[3])
-		var way := Rect2(8 * 16, walls.end.y, 16, RoomYard.REACH * 16)
+		var way := Rect2(int(RoomArt.layouts()[key].get("way", Homes.WAY)) * 16, walls.end.y, 16, RoomYard.REACH * 16)
 		for line: Array in _plan(key)["things"]:
 			var family := RoomYard.family(line[0])
 			assert_true(WorldArt.has(family, line[0]), "%s: %s is drawn" % [key, line[0]])
