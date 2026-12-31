@@ -323,6 +323,20 @@ ddccccbb433222
 dcccccbb332222
 .ccccbbb22222.
 ..bbbbb.......''', hide='012345', moss='.bcd', red='.rR', gilt='...y', ink='k'),
+    'gunnars_tooth': by_hand('''
+..44...43..
+.4554.4443.
+4555444443.
+45544444332
+45444443332
+.4444443322
+.4443333322
+.443333322.
+.443.22322.
+.433..2221.
+.43...221..
+.33....21..
+.3.........''', gilt='012345'),
     'guard_badge': by_hand('''
 ...sSSSss...
 ...sSSSss...
@@ -954,6 +968,17 @@ def smugs_bribes(c):
 4...34444443
 4...32222322
 .332.....3.2""".split(), key(iron='.12345')), line=own)
+
+
+def gunnars_tooth(c):
+    """He wasn't using it."""
+    m = ellipse(28, 28, 13.5, 11, 9, 7.4) | (np.abs(XX - 13.5) < 8.2) & (YY > 9) & (YY < 17)
+    for side, foot in ((-1, 25), (1, 23)):
+        m |= (np.abs(XX - 13.5 - side * 4.6) < 3.6 - (YY - 15) * .28) & (YY > 14) & (YY < foot)
+    m &= ~((np.abs(XX - 14) < 3 - (YY - 3) * .8) & (YY < 7))
+    c.fill(m, 'gilt', 4 - lit(XX, YY, 13.5, 12, -1, 7))
+    c.fill(m & ~move(m, 1, 1), 'gilt', 5); c.fill(m & ~move(m, -1, -1), 'gilt', 1)
+    c.rect(8, 8, 9, 8, C('crown', 5)); c.rect(8, 9, 8, 10, C('crown', 5))
 
 
 def guard_badge(c):

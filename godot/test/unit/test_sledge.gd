@@ -92,3 +92,16 @@ func test_every_medal_is_in_reach() -> void:
 	assert_eq(SledgeWay.medal(fast), 2, "%.1f s pushed" % fast)
 	assert_eq(SledgeWay.medal(0.0), -1, "none before the first")
 	assert_eq(SledgeWay.watch(71.4), "1:11.4")
+
+
+func test_the_first_gold_wins_a_tooth_and_a_slower_run_changes_nothing() -> void:
+	GameState.new_game("Tester", "warrior")
+	assert_true(Gains.is_empty(SledgeWay.keeps(70.0)), "tin wins its medal and nothing else")
+	assert_false(Gains.is_empty(SledgeWay.keeps(55.0)))
+	assert_eq(GameState.pack.items.get(SledgeWay.PRIZE, 0), 1)
+	SledgeWay.keeps(54.0)
+	SledgeWay.keeps(90.0)
+	assert_eq(GameState.pack.items.get(SledgeWay.PRIZE, 0), 1, "he has the one gold tooth")
+	assert_eq(GameState.world.sledge_best, 54.0)
+	GameState.new_game("Tester", "warrior")
+	GameState.dirty = false

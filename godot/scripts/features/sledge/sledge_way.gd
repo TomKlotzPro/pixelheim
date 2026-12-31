@@ -8,7 +8,9 @@ const WHO := "rimefang"
 const HALL := "icecave_glass"
 const FOOT := "frostgate"
 const WHITE := Color(0.9, 0.94, 0.97)
-## Under how many seconds each of Gunnar's medals is won, and what he says.
+## Under how many seconds each of Gunnar's medals is won, what he says, and
+## what goes with the best, for the hero's shelf.
+const PRIZE := "gunnars_tooth"
 const MEDALS: Array[float] = [80.0, 66.0, 56.0]
 const MEDAL_WORDS: Array[String] = [
 	"That's a medal. It's tin. It was a tin.",
@@ -121,23 +123,39 @@ static func asks(world: World) -> void:
 ## Down again: Gunnar has held the watch.
 static func told(world: World, run: SledgeRun) -> void:
 	var before := GameState.world.sledge_best
-	var better := before == 0.0 or run.seconds < before
-	var lines := [Text.t("%s, by my watch. The wagon takes two days.") % watch(run.seconds)]
+	# What the watch shows is what counts.
+	var seconds := roundf(run.seconds * 10.0) / 10.0
+	var better := before == 0.0 or seconds < before
+	var lines := [Text.t("%s, by my watch. The wagon takes two days.") % watch(seconds)]
 	if before > 0.0:
-		lines = [Text.t("%s! That's your best yet. My hat came off, and I was only watching.") % watch(run.seconds) if better
-			else Text.t("%s. You've done it in %s. I wrote it down. Sorry.") % [watch(run.seconds), watch(before)]]
+		lines = [Text.t("%s! That's your best yet. My hat came off, and I was only watching.") % watch(seconds) if better
+			else Text.t("%s. You've done it in %s. I wrote it down. Sorry.") % [watch(seconds), watch(before)]]
 	if run.knocks == 0:
 		lines.append(Text.t("And you never touched a rock. The rocks are a bit hurt."))
-	if better:
-		GameState.world.sledge_best = roundf(run.seconds * 10.0) / 10.0
-		GameState.mark_dirty()
-	var won := medal(run.seconds)
+	var won := medal(seconds)
 	if won > medal(before):
 		lines.append(Text.t(MEDAL_WORDS[won]))
+	world.fx.burst_gains(keeps(seconds), world.player.global_position)
+	SledgeFire.on(world.view).pins()
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	box.npc = (Npcs.by_id("frost_gunnar", []) as Dictionary).merged({"lines": lines}, true)
 	world.add_child(box)
 	Sound.play("quest_done" if won > medal(before) else "stood_down")
+
+
+## Down in `seconds`: the best time kept, and what the first gold wins (Gains).
+static func keeps(seconds: float) -> Dictionary:
+	var before := GameState.world.sledge_best
+	var won := Gains.none()
+	if before > 0.0 and seconds >= before:
+		return won
+	GameState.world.sledge_best = seconds
+	if medal(seconds) == MEDALS.size() - 1 and medal(before) < medal(seconds):
+		GameState.pack.add_item(PRIZE)
+		Gains.add_item(won, PRIZE)
+		GameState.pack_changed()
+	GameState.mark_dirty()
+	return won
 
 
 ## Which medal `seconds` win: -1 for none, then tin, silver and gold.

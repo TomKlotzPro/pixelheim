@@ -28,10 +28,14 @@ const TOP := Vector2i(35, 9)
 const FOLLOWED := "rimefang_followed"
 const SNORE := Vector2(20, -44)
 const SCARES := 330.0
+## And how near it a pack never makes its home again.
+const NEAR := 192.0
 
 var view: MapView
 ## "" with nobody there, "comes", "waits" for its fire, or "asleep".
 var stage := ""
+var _kept: Node2D
+var _pinned := 0
 var _beast: SledgeBeast
 var _breath := 0.0
 
@@ -39,6 +43,12 @@ var _breath := 0.0
 func _init(of_view: MapView) -> void:
 	view = of_view
 	name = "sledge_fire"
+
+
+## Whether a pack at home at `home` stays away from it.
+static func keeps_off(at: MapView, home: Vector2) -> bool:
+	var fire := on(at)
+	return fire != null and fire.stage != "" and home.distance_to(NEST) < NEAR
 
 
 ## The one of `at`, null on any other map.
@@ -104,8 +114,20 @@ func _kindle() -> void:
 
 ## Aske's old sledge at the top of the pass.
 func _keep_sledge() -> void:
-	MapLayer.stand_on(view, _empty_sledge(), TOP, Vector2(8, 14))
+	_kept = _empty_sledge()
+	pins()
+	MapLayer.stand_on(view, _kept, TOP, Vector2(8, 14))
 	_shut(TOP)
+
+
+## The medals won, pinned along its seat.
+func pins() -> void:
+	while _pinned <= SledgeWay.medal(GameState.world.sledge_best):
+		var medal := WorldArt.sprite(SledgeSlope.ART, "medal")
+		medal.texture = SledgeSlope.frame_of("medal", _pinned)
+		medal.position = Vector2(-9 + _pinned * 9, -13)
+		_kept.add_child(medal)
+		_pinned += 1
 
 
 static func _empty_sledge() -> Node2D:

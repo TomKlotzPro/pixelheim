@@ -231,6 +231,9 @@ func take() -> void:
 		if is_instance_valid(glow) and not glow.is_queued_for_deletion():
 			out.tween_property(glow, "modulate:a", 0.0, 1.2)
 	await _wait(2.3)
+	# Whatever else was about down there has thought better of it, in the dark.
+	for mob in get_tree().get_nodes_in_group("mobs"):
+		mob.queue_free()
 	_beast.eye_opens(EYE, 40.0)
 	await _wait(0.45)
 	_beast.eye_opens(EYE + Vector2(9, 1), 70.0)

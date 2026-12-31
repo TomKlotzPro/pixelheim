@@ -199,6 +199,20 @@ def drift():
     return cel
 
 
+def medal(i):
+    """Gunnar's: a tin's lid, a spoon's bowl, a tooth, each on its bit of red ribbon."""
+    cel = Cel(11, 16)
+    ramp, tones = (('iron', (3, 2, 1)), ('iron', (5, 4, 3)), ('gilt', (5, 4, 2)))[i]
+    cel.rect(3, 2, 7, 6, C('red', 2)); cel.rect(3, 2, 4, 6, C('red', 3))
+    for y in range(16):
+        for x in range(11):
+            far = (x - 5) ** 2 + (y - 9) ** 2
+            if far <= 13:
+                cel.dot(x, y, C(ramp, tones[0] if x + y < 12 else tones[1] if x + y < 16 else tones[2]))
+    cel.outline()
+    return cel
+
+
 if __name__ == '__main__':
     BEAST.update(sleeps=LIES, rests=LIES)
     jobs = [(name, i) for name, poses in BEAST.items() for i in range(len(poses))]
@@ -206,6 +220,7 @@ if __name__ == '__main__':
         drawn = dict(zip(jobs, pool.map(beast, jobs)))
     pieces = {'rimefang_' + name: ([drawn[(name, i)] for i in range(len(poses))], {'foot': list(STANDS)}) for name, poses in BEAST.items()}
     pieces['rimefang_snow'] = snowed(drawn[('rests', 0)]), {'foot': list(STANDS)}
+    pieces['medal'] = [medal(i) for i in range(3)], {'foot': [5, 1]}
     pieces['drift'] = drift(), {'foot': [42, 26]}
     pieces['sledge_back'] = [sledge_back(k) for k in range(-3, 4)], {'foot': list(SITS)}
     pieces['sledge_front'] = [sledge_front(k) for k in range(-3, 4)], {'foot': list(SITS)}

@@ -31,7 +31,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 ## `--sledge`: on the slope, the run driven by one who knows it, at once, as
 ## far as that row (`end`: to the lake), `--sledge-with race` or `alone`; in
 ## the glass hall the lantern taken (`taken`) and the way out too (`off`); by
-## the lake the sledge come down (`home`) and the fire lit (`lit`).
+## the lake the sledge come down (`home`), the fire lit (`lit`), or a best
+## time in seconds and its medals on the sledge at the top of the pass.
 func step_sledge(h: Harness) -> void:
 	var asked := h.flags.value("--sledge")
 	var hall := SledgeHall.on(h.world.view)
@@ -40,6 +41,10 @@ func step_sledge(h: Harness) -> void:
 		await hall.take()
 		if asked == "off":
 			await hall.leave()
+		return
+	if fire != null and asked.is_valid_float():
+		SledgeWay.keeps(float(asked))
+		fire.pins()
 		return
 	if fire != null:
 		await fire.comes_home(h.world, SledgeRun.new(h.world.load_map(SledgeRun.MAP), h.flags.value("--sledge-with", "chase")))

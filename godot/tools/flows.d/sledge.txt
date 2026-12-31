@@ -15,6 +15,9 @@ sledge-end | --map glass_slope --level 13 --sledge end | sledge=\d+/\d+ gate 3 k
 sledge-fire | --map frostgate --level 13 --delivered letter_aske --sledge lit --wait 2 | map=frostgate gold=160 stood=1 sledge=home asleep | travel story
 # A save from before the sledge: it sleeps there already, its hall is empty.
 sledge-old-save | --map frostgate --hunted rimefang --at 33,19 --wait 0.4 | map=frostgate sledge=home asleep | travel story
+# Nor does any of the night's packs rise by its fire.
+sledge-night | --map frostgate --hunted rimefang --at 33,19 --hour 22:00 --wait 2 | map=frostgate packs=frost_wolf,frost_wolf,yeti:asleep,wendigo sledge=home asleep | travel story
+sledge-medals | --map frostgate --hunted rimefang --at 35,11 --sledge 55 --wait 0.4 | map=frostgate sledge=home asleep | travel story
 sledge-empty | --map icecave_glass --hunted rimefang --at 26,14 --wait 0.4 | map=icecave_glass bossbar=none sledge=empty | dungeon story
 # Again, for the pleasure: E at the top of the pass, and with whom; then
 # Gunnar's watch.

@@ -237,7 +237,7 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 	var night := DayNight.night_at(minute)
 	var standing := _standing()
 	# No night pack rises inside a lit lamp's ring (PIX-323), nor near a camp
-	# the crown keeps (Realm).
+	# the crown keeps (Realm), nor any by Rimefang's fire.
 	var rings := Lamps.now(world.map.id)
 	# Where the map as it stands puts them (PIX-646: the hoard's guards move
 	# off the lower stair once it opens).
@@ -253,7 +253,7 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		# ring or not, and never long down.
 		var legend := GameState.spoils.legend_at(id)
 		var owed := not GameState.spoils.grudge_at(id).is_empty() or not legend.is_empty()
-		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement)):
+		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement) or SledgeFire.keeps_off(world.view, home)):
 			if not members.is_empty() and hidden:
 				for member: Node in members:
 					member.queue_free()
