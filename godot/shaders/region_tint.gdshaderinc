@@ -536,7 +536,7 @@ void fragment() {
 	// a second call is all its code again in the shader, 0.5 ms a frame.)
 	bool gap = planks && distance(base.rgb, PLANK_GAP) < 0.03;
 	vec3 shown = base.rgb;
-	int inland = (water_life || gap) && rock == CLIFF_NONE ? inland_water(world_pos, shown) : INLAND_NONE;
+	int inland = (water_life || gap) && rock == CLIFF_NONE ? inland_water(world_pos, year, shown) : INLAND_NONE;
 	base.rgb = shown;
 	if (waters_over && rock == CLIFF_NONE && land_under(world_pos, TEXTURE_PIXEL_SIZE, base.xy)) {
 		inland = INLAND_LAND;
@@ -559,6 +559,13 @@ void fragment() {
 	bool turf = inland == INLAND_BANK || rock == CLIFF_ROCK || rock == CLIFF_TURF || sea == SEA_BEACH;
 	if (turf) {
 		inland = INLAND_BANK;
+		// Its grass is the season's.
+		for (int i = 0; i < 6 && year != SUMMER; i++) {
+			if (distance(base.rgb, INK_GRASS[i]) < 0.005) {
+				base.rgb = land_ink(LAND_SPRING - 1 + year, i);
+				break;
+			}
+		}
 	}
 	if (drawn_back) {
 		base.rgb = to_display(texture(TEXTURE, base.xy * TEXTURE_PIXEL_SIZE).rgb);

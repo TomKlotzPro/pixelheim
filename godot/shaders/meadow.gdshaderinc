@@ -126,6 +126,7 @@ float land_push(vec2 px) {
 // patches a few cells wide, the last to leave where it came first: how late an
 // art pixel is in that (year_slow, 0 to 1 and a little), and which season it
 // has come to.
+// (In the order of its grass's inks, from LAND_SPRING.)
 const int SUMMER = 0;
 const int SPRING = 1;
 const int AUTUMN = 2;
@@ -150,11 +151,13 @@ int year_at(float slow) {
 // How deep the winter's snow lies at an art pixel, none under 0: thin where
 // feet pass and by what stands (the land's plan), where the grass comes through
 // it in patches.
-const vec2 SNOW_THIN = vec2(1.9, 0.9);
+const vec2 SNOW_THIN = vec2(1.35, 0.9);
+const float SNOW_BEND = 20.0;
 const vec3 SNOW_BY = vec3(0.72, 0.75, 0.86);
 
 float snow_deep(vec2 px, float fray, float slow) {
-	float push = meadow_life ? land_push(px) : 0.0;
+	// (Read off its cells by a slow bend, or it ends on their straight sides.)
+	float push = meadow_life && !canopy ? land_push(px + (land_broad(px * 2.3 + 90.0).rg - 0.5) * SNOW_BEND) : 0.0;
 	float thin = push < 0.0 ? -push * SNOW_THIN.x : max(push - 0.1, 0.0) * SNOW_THIN.y;
 	float lies = 0.92 - thin - (0.88 * land_broad(px * 1.7 + 19.0).r + 0.12 * fray);
 	return min(lies, season.w * YEAR_OVER - slow + max(push, 0.0) * 0.3);
@@ -294,7 +297,7 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 			} else if (land_push(px - vec2(0.0, 2.0)) >= edge) {
 				tone = 3;
 			}
-			return land_ink(LAND_EARTH, tone);
+			return land_ink(year == WINTER ? LAND_SOIL : LAND_EARTH, tone);
 		}
 		if (push < edge) {
 			out_px = land_push(px + vec2(0.0, fine.a)) < edge ? 0.5 : out_px;
@@ -309,7 +312,7 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 		if (year == WINTER) {
 			land = LAND_WINTERED;
 		} else if (year == AUTUMN) {
-			land = land < 3 && 0.7 * land_broad(px * 0.9 + 33.0).r + 0.3 * fine.r > 0.47 ? LAND_AUTUMN : max(land - 1, 0);
+			land = 0.7 * land_broad(px * 0.9 + 33.0).r + 0.3 * fine.r > 0.47 + 0.05 * float(max(land - 2, 0)) ? LAND_AUTUMN : max(land - (land > 2 ? 2 : 1), 0);
 		} else if (year == SPRING) {
 			land = land == 2 ? LAND_SPRING : min(land + 1, 4);
 		}
@@ -326,7 +329,8 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 				return land_ink(LAND_WINTERED, tuft - 1);
 			}
 		}
-		return snow_at(px, broad, fine, out_px, way);
+		// (The season's lies over a road's verge too: no lip at its edge.)
+		return snow_at(px, broad, fine, year == WINTER ? 99.0 : out_px, way);
 	}
 	if (land == LAND_ASH || land == LAND_MINE || land == LAND_CHAR) {
 		return ash_at(px, land, broad, fine, out_px);
@@ -575,14 +579,14 @@ ivec3 stone_at(ivec2 p, int look) {
 // with the snow in its joints and the shade of the snow beside it. `stands` how
 // far up it has come through (more where folk walk), `code` what the pixel is
 // of its stone.
-const float JOINT_DEEP = 0.3;
-const float FLOOR_STANDS = 0.52;
-const float STREET_STANDS[4] = float[4](0.46, 0.54, 0.62, 0.42);
+const float JOINT_DEEP = 0.4;
+const float FLOOR_STANDS = 0.54;
+const float STREET_STANDS[4] = float[4](0.46, 0.54, 0.6, 0.42);
 
 bool snowed_under(vec2 px, float stands, int code, float slow, inout vec3 ink) {
 	vec2 p = px - map_origin;
 	stands = max(stands, 1.0 - (season.w * YEAR_OVER - slow));
-	bool joint = code == 1 || (code == 0 && ink.g > ink.r);
+	bool joint = code == 1 || (code == 0 && ink.g > max(ink.r, ink.b));
 	float over = snowed(p) - stands + (joint ? JOINT_DEEP : (code == 2 ? 0.06 : 0.0));
 	if (over > 0.0) {
 		ink = joint && over < JOINT_DEEP ? land_ink(LAND_SNOW, over < 0.14 ? 3 : 4) : vec3(-1.0);
