@@ -234,6 +234,86 @@ func test_a_quests_piece_never_hangs() -> void:
 	assert_eq(HeroRules.total_armor(state.pack), told, "as the stand's page counted it")
 
 
+## One piece at a time: a spare one or one off the hero's back onto the stand,
+## what hung there back in the pack, and down again, each whole.
+func test_a_stand_is_dressed_a_piece_at_a_time() -> void:
+	_undressed()
+	var house: Household = state.household
+	var axe := _storied()
+	state.pack.gear.append(axe)
+	var helm := _worn("iron_helm")
+	var spare := _piece("leather_cap")
+	var ring := _piece("band_of_grit")
+	var all := _all()
+	var weight: int = state.pack.carried_weight()
+	assert_true(house.hang(0, axe["uid"]))
+	assert_eq(state.pack.carried_weight(), weight - int(Catalog.item("steel_axe")["weight"]), "on a stand it weighs nothing")
+	assert_true(house.hang(0, helm["uid"]), "straight off the hero")
+	assert_eq(_wears(), {})
+	assert_true(house.hang(0, spare["uid"]), "over the one that hung there")
+	assert_eq(ArmourStands.worn(house.on_stand(0)), {"weapon": "steel_axe", "head": "leather_cap"})
+	assert_eq(state.pack.gear_by_uid(helm["uid"]), helm, "which is in the pack, and not on the hero")
+	assert_eq(_wears(), {})
+	assert_eq(_all(), all)
+	_reread()
+	assert_eq(_all(), all, "and after a save")
+	assert_eq_deep(house.on_stand(0)["weapon"], axe)
+	assert_true(house.unhang(0, "weapon"))
+	assert_false(house.unhang(0, "weapon"), "down already")
+	assert_eq_deep(state.pack.gear_by_uid(axe["uid"]), axe)
+	assert_false(house.hang(0, ring["uid"]), "jewels stay on the hero")
+	assert_false(house.hang(0, spare["uid"]), "it hangs there, it is in no pack")
+	assert_false(house.hang(0, "nothing"))
+	state.settlement.house["owned"] = false
+	assert_false(house.hang(0, axe["uid"]), "no house, no stand")
+	assert_false(house.unhang(0, "head"))
+	assert_eq(_all(), all)
+
+
+## The crown never hangs, and is back on a head whose helmet went up.
+func test_the_crown_comes_back_when_the_helmet_goes_up() -> void:
+	_undressed()
+	var crown := _worn("village_crown")
+	assert_false(state.household.hang(0, crown["uid"]), "a quest's")
+	var helm := _worn("iron_helm")
+	var spare := _piece("leather_cap")
+	assert_true(state.household.hang(0, spare["uid"]))
+	assert_eq(_wears(), {"head": "iron_helm"}, "a spare hat hung up changes nothing on the hero")
+	assert_true(state.household.hang(0, helm["uid"]))
+	assert_eq(_wears(), {"head": "village_crown"})
+
+
+## Whatever is done, in whatever order, across two stands and the barrel, with
+## a save now and then: as many pieces as there were, each once.
+func test_no_order_of_things_loses_or_doubles_a_piece() -> void:
+	seed(530)
+	_undressed()
+	for id: String in ["iron_sword", "iron_sword", "steel_axe", "iron_helm", "leather_cap", "iron_armor", "mage_robe", "steel_shield", "village_crown", "band_of_grit"]:
+		_piece(id)
+	var all := _all()
+	var house: Household = state.household
+	for step in 600:
+		var uid: String = all.pick_random()
+		var stand := randi() % 2
+		match randi() % 9:
+			0, 1: house.hang(stand, uid)
+			2: house.unhang(stand, Household.HUNG.pick_random())
+			3: house.hang_outfit(stand)
+			4: house.swap_outfit(stand)
+			5: house.take_down(stand)
+			6: state.upkeep.equip(uid)
+			7: house.store_gear(uid)
+			8: house.take_gear(uid)
+		if step % 100 == 0:
+			_reread()
+		assert_eq(_all(), all, "step %d" % step)
+		for slot: String in state.pack.equipped:
+			assert_false(state.pack.gear_by_uid(state.pack.equipped[slot]).is_empty(), "step %d: what the hero wears is theirs" % step)
+		for outfit: Dictionary in house.stands():
+			for slot: String in outfit:
+				assert_eq(Household.hangs_at(outfit[slot]), slot, "step %d: each in its place" % step)
+
+
 func test_a_stand_refuses_what_it_cannot_do() -> void:
 	_undressed()
 	assert_false(state.household.hang_outfit(0), "nothing worn")
