@@ -1,4 +1,4 @@
 # The keepsakes' harness flags (v0.529): `flag | takes | does`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
-putup | <scene> | the walk that ends one of Maren's four talks (maren_tam, maren_ingot, maren_oskar, maren_liane), as if she had just been heard out; with --seen the others stand already | putup | 536
+--putup | <scene> | the walk that ends one of Maren's four talks (maren_tam, maren_ingot, maren_oskar, maren_liane), as if she had just been heard out; with --seen the others stand already | putup | 536
 bowl |  | the hero before Tam's pot, E pressed: a bowl when it is served (--hour 19:00) | bowl | 537

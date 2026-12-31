@@ -155,10 +155,10 @@ def lantern_high(frame):
 
 def bowl():
     """A wooden bowl of Sela's, full."""
-    c, yy, xx = canvas(12, 8)
-    c.map(2, 2, ['.uvUvu.', 'dcccccb', '.dccbb.', '..cbb..'], key(oak='.bcd', umber='..uvU'))
+    c, yy, xx = canvas(13, 9)
+    c.map(2, 2, ['.vUUvUv.', 'eeeeeeed', 'dccccccb', '.dcccbb.', '..cbbb..'], key(oak='.bcde', umber='..uvU'))
     ink(c)
-    return done(c, 5)
+    return done(c, 6)
 
 
 def forge():

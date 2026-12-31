@@ -27,6 +27,8 @@ const HAZE := 0.13
 ## The shrine, and its top over its foot.
 const SHRINE := Vector2i(10, 5)
 const SHRINE_TOP := 25.0
+## How much lower the First Lamp hangs from the gate under Oskar's shield.
+const LAMP_DROP := Vector2(0, 5)
 ## Where the ladle hangs on the pot's near pole, from the pot's foot.
 const NAIL := Vector2(-11, -21)
 
@@ -213,7 +215,7 @@ static func _shield(view: MapView) -> Node2D:
 	var hook := HouseArt.point(gate["piece"], root.position, HouseArt.about(gate["piece"])["hook"]) - root.position
 	var hung := Node2D.new()
 	hung.name = "hung"
-	hung.position = hook - Vector2(0, 4)
+	hung.position = hook + Vector2(0, 1)
 	root.add_child(hung)
 	hung.add_child(WorldArt.sprite(FAMILY, "shield"))
 	var lit := WorldArt.sprite(FAMILY, "shield", true)
@@ -255,7 +257,7 @@ static func _find(view: MapView) -> void:
 	var lying: Node2D = view.get_meta("lantern_find", null) if view.has_meta("lantern_find") else null
 	var here: bool = spot.get("map", "") == view.data.id
 	if here and not is_instance_valid(lying):
-		var cell: Vector2i = spot["cell"]
+		var cell := open_ground(view.data, spot["cell"])
 		var loot: Dictionary = spot["loot"]
 		var ours := HamletArt.ours("find_" + String(loot.get("itemId", "")))
 		lying = PatchesLayer.find(loot["itemId"], cell) if ours else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0)
@@ -264,8 +266,36 @@ static func _find(view: MapView) -> void:
 		lying.add_child(halo)
 		lying.add_child(Lights.make(Vector2.ZERO, 58.0, STAR, 0.8))
 		lying.add_child(ChestsLayer.glint())
+		lying.set_meta("cell", cell)
 		view.actors.add_child(lying)
 		view.set_meta("lantern_find", lying)
 	elif not here and is_instance_valid(lying):
 		lying.queue_free()
 		view.remove_meta("lantern_find")
+
+
+## Whether the find lies on `cell` of the map.
+static func finds(view: MapView, cell: Vector2i) -> bool:
+	var lying: Variant = view.get_meta("lantern_find") if view.has_meta("lantern_find") else null
+	return is_instance_valid(lying) and (lying as Node2D).get_meta("cell") == cell
+
+
+## The nearest place to `cell` where it can lie and be seen: a camp pitched
+## since may stand on the spot. With open ground all round it, or open alone.
+static func open_ground(map: MapData, cell: Vector2i) -> Vector2i:
+	for apart: int in [1, 0]:
+		for reach in 5:
+			for y in range(-reach, reach + 1):
+				for x in range(-reach, reach + 1):
+					var at := cell + Vector2i(x, y)
+					if maxi(absi(x), absi(y)) == reach and _clear(map, at, apart):
+						return at
+	return cell
+
+
+static func _clear(map: MapData, at: Vector2i, apart: int) -> bool:
+	for y in range(-apart, apart + 1):
+		for x in range(-apart, apart + 1):
+			if not map.is_walkable(at + Vector2i(x, y)):
+				return false
+	return true

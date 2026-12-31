@@ -29,6 +29,7 @@ static func _towns() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for age in Town.MAX_TIER + 1:
 		out.append(_town(age))
+	out.append(_town(Town.MAX_TIER, Keepsakes.ALL))
 	for nth in 2:
 		var given: Array[String] = [Royal.GARDENS]
 		for hearing: Dictionary in Town.court()["hearings"]:

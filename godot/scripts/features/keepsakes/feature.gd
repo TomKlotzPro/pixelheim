@@ -5,8 +5,9 @@ extends Feature
 ## bowls in people's hands, and the lantern's find picked up by walking over it.
 ## The rules are Keepsakes'.
 
-## Where a bowl is held, from its eater's feet.
-const HANDS := Vector2(0, -6)
+## Where a bowl is held, from its eater's feet: before them, whichever way they
+## look.
+const HANDS := {"down": Vector2(0, -2), "left": Vector2(-5, -2), "right": Vector2(5, -2)}
 
 ## The night the lantern's light was last spoken of.
 var _told := -1
@@ -28,7 +29,7 @@ func every_second(world: World) -> void:
 			if villager.data.get("needs", "") == Keepsakes.LADLE and not villager.has_node("bowl"):
 				var bowl := WorldArt.sprite(KeepsakesLayer.FAMILY, "bowl")
 				bowl.name = "bowl"
-				bowl.position = HANDS
+				bowl.position = HANDS[villager.data["face"]]
 				villager.add_child(bowl)
 	_tell(world)
 
@@ -46,8 +47,7 @@ func _tell(world: World) -> void:
 
 
 func stepped(world: World) -> void:
-	var spot := Keepsakes.tonight(GameState)
-	if spot.get("map", "") != world.map.id or spot["cell"] != world.player_cell:
+	if not KeepsakesLayer.finds(world.view, world.player_cell):
 		return
 	var out := Keepsakes.take(GameState)
 	if not out["opened"]:
@@ -81,10 +81,10 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 # --- The harness ----------------------------------------------------------------
 
-## `putup`: the walk that ends one of Maren's four talks, by the keepsake's
+## `--putup`: the walk that ends one of Maren's four talks, by the keepsake's
 ## scene, as if she had just been heard out.
 func step_putup(h: Harness) -> void:
-	KeepsakeScene.play(h.world, String(h.flags.value("putup")))
+	KeepsakeScene.play(h.world, String(h.flags.value("--putup")))
 
 
 ## `bowl`: the hero before Tam's pot, E pressed.
@@ -113,5 +113,6 @@ func field_keepsakes(report: HarnessReport) -> String:
 		said.append("fed%d" % int(GameState.settlement.house["stew"]["hp"]))
 	var spot := Keepsakes.tonight(GameState)
 	if not spot.is_empty():
-		said.append("spot=%s@%d,%d" % [spot["map"], spot["cell"].x, spot["cell"].y])
+		var cell: Vector2i = KeepsakesLayer.open_ground(report.world.map, spot["cell"]) if spot["map"] == report.world.map.id else spot["cell"]
+		said.append("spot=%s@%d,%d" % [spot["map"], cell.x, cell.y])
 	return ".".join(said)

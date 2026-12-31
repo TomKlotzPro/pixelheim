@@ -426,7 +426,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var name := word(row, mark, String(one["label"]), tone(InventoryState.rank(one.get("piece", {})), UiStyle.LAMP if chosen else UiStyle.INK) if able else UiStyle.LAMP if chosen else UiStyle.FADED, chosen or one.has("lot"), down)
 	if int(one.get("count", 1)) > 1:
 		word(row, m["many"], "\u00d7%d" % one["count"], UiStyle.FADED, true, down + Vector2(span(name).y + 2.0 - float(m["many"]["box"][0]), 0))
-	if one.has("cost"):
+	if int(one.get("cost", 0)) > 0:
 		word(row, m["worth"], Text.thousands(int(one["cost"])), UiStyle.INK if able else UiStyle.FADED, true)
 	elif one.has("recipe"):
 		row.add_child(stamp("shared/can" if able else "shared/cannot", m["can"][0], m["can"][1]))

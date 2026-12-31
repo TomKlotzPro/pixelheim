@@ -97,6 +97,8 @@ static func _hang(view: MapView, lit: bool) -> void:
 	root.add_to_group("decor")
 	view.actors.add_child(root)
 	var hook := HouseArt.point(gate["piece"], root.position, HouseArt.about(gate["piece"])["hook"]) - root.position
+	if Keepsakes.is_home(GameState, Keepsakes.SHIELD):
+		hook += KeepsakesLayer.LAMP_DROP
 	var lamp := WorldArt.sprite(Rampart.FAMILY, LAMP)
 	lamp.position = hook
 	root.add_child(lamp)

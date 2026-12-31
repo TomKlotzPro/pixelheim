@@ -1,6 +1,6 @@
 {
   "basket": {"at": [771, 0, 23, 33], "frames": 6, "foot": [11, 32], "flame": [11, 8]},
-  "bowl": {"at": [0, 58, 11, 8], "frames": 1, "foot": [5, 7]},
+  "bowl": {"at": [0, 58, 12, 9], "frames": 1, "foot": [6, 8]},
   "forge_blue": {"at": [429, 0, 57, 34], "frames": 6, "foot": [-21, 34]},
   "hearth_blue": {"at": [0, 0, 56, 58], "frames": 4, "foot": [28, 57], "cells": [3, 1], "flame": [26, 33], "smoke": [26, 6]},
   "ladle": {"at": [961, 0, 11, 24], "frames": 1, "foot": [4, 3]},

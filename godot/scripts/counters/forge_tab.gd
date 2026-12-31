@@ -34,7 +34,7 @@ func rows() -> Array[Dictionary]:
 			"key": uid,
 			"label": gear_label(instance), "tag": worn_tag(uid), "icon": instance["itemId"], "verb": Text.t("Temper +1"),
 			"enabled": not maxed and GameState.pack.gold >= cost,
-			"action": func() -> void: _after(trade.upgrade_gear(uid), "Hilda tempers it: +1.", "Not enough gold, or it can take no more."),
+			"action": func() -> void: _temper(uid),
 		}
 		if maxed:
 			row["price"] = Text.t("max")
@@ -45,9 +45,20 @@ func rows() -> Array[Dictionary]:
 			row["why_of"] = func() -> String: return said % int(instance["bonus"])
 		else:
 			row["cost"] = cost
+			if cost == 0:
+				# Her first work on a piece, since the last ingot (Keepsakes).
+				row["price"] = Text.t("free")
 			row["note"] = Text.t("+ gem") if past else ""
 		out.append(row)
 	return out
+
+
+## Her hammer on it: it rings clear over the blue fire.
+func _temper(uid: String) -> void:
+	var done := GameState.trade.upgrade_gear(uid)
+	_after(done, "Hilda tempers it: +1.", "Not enough gold, or it can take no more.")
+	if done and Keepsakes.is_home(GameState, Keepsakes.INGOT):
+		Sound.play("forge_ring")
 
 
 ## The numbers a tempering raises, each before and after.

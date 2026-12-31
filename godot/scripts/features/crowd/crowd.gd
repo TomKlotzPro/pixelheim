@@ -48,7 +48,7 @@ static func among(folk: Array, map_id: String, age: int, done: Array, market: bo
 	for row: Dictionary in rows():
 		if row["mapId"] != map_id or age < int(row["ages"][0]) or age > int(row["ages"][1]) or day not in row.get("days", ["plain", "market"]):
 			continue
-		if row.has("needs") and row["needs"] not in done:
+		if row.has("needs") and row["needs"] not in done or row.get("till", "") in done:
 			continue
 		if row.has("who"):
 			var at := ids.find(row["who"])

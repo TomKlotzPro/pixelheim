@@ -13,6 +13,7 @@ const GOAL := Color("f2c14e")
 ## goal's is 6): a hole that shows the page.
 const STORY_GROW := 10.0
 ## The sheet's marks (tools/map_ink.py's MARKS), in its order.
+const STAR := Color("58b6ee")
 const MARKS := ["you", "open", "closed", "lair", "quest", "post", "shrine", "shut"]
 ## The share of a page seen under which it looks blank.
 const BARE := 0.05
@@ -447,6 +448,9 @@ func _draw() -> void:
 	var keeper := places.forgetter_cell()
 	if keeper != Bearing.NOWHERE:
 		_stamp(_center(keeper), "shrine")
+	var light := places.lantern_cell()
+	if light != Bearing.NOWHERE:
+		star_on(self, _center(light))
 	# The gates the story keeps shut, a red cross named beside it.
 	for gate: Dictionary in gates:
 		_stamp(_center(gate["cell"]), "shut")
@@ -524,6 +528,20 @@ func diamond(center: Vector2, size: float, hollow := false) -> void:
 
 
 ## A diamond's four points, `reach` px from `at`: top, right, bottom, left.
+static func star_points(at: Vector2, reach: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i in 8:
+		out.append(at + Vector2.from_angle(i * TAU / 8.0 - PI / 2.0) * reach * (1.0 if i % 2 == 0 else 0.42))
+	return out
+
+
+## The lantern's find of the night: a small star, inked, its middle bright.
+static func star_on(on: CanvasItem, at: Vector2) -> void:
+	on.draw_colored_polygon(star_points(at, 11.0), UiStyle.NIGHT)
+	on.draw_colored_polygon(star_points(at, 8.0), STAR)
+	on.draw_colored_polygon(star_points(at, 3.5), Color.WHITE)
+
+
 static func diamond_points(at: Vector2, reach: float) -> PackedVector2Array:
 	return PackedVector2Array([at + Vector2(0, -reach), at + Vector2(reach, 0), at + Vector2(0, reach), at + Vector2(-reach, 0)])
 

@@ -126,6 +126,15 @@ func shut_gates() -> Array[Dictionary]:
 	return out
 
 
+## Where Liane's light has stopped tonight (Keepsakes), on the page, or NOWHERE.
+func lantern_cell() -> Vector2i:
+	var spot := Keepsakes.tonight(GameState)
+	for sheet: Dictionary in painting.on_page():
+		if spot.get("map", "") == sheet["id"]:
+			return Vector2i(spot["cell"]) + sheet["at"]
+	return Bearing.NOWHERE
+
+
 # --- The crown's ---------------------------------------------------------------
 
 ## The camps the crown keeps on the page's maps (Realm), each where its

@@ -87,6 +87,11 @@
       "name": "Old Hessa",
       "once": [
         {
+          "id": "lantern_shrine_keeper",
+          "when": [{"kind": "seen", "sceneId": "maren_liane"}],
+          "line": "Liane's light goes round till midnight, and stops wherever somebody has dropped something. She never could walk past a mess."
+        },
+        {
           "id": "after_shrine_keeper",
           "when": [{"kind": "chosen"}],
           "line": "Somebody put down fifty years of waiting here, the morning after your bells. It took me two days to sweep. I never ask whose."
@@ -169,6 +174,11 @@
       "sprite": "bram",
       "name": "Bram",
       "once": [
+        {
+          "id": "shield_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "maren_oskar"}],
+          "line": "Oskar's shield, over our gate. I salute it when nobody's looking. The cat was looking."
+        },
         {
           "id": "crowned_villager_bram",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
@@ -364,6 +374,11 @@
       "name": "Smith Hilda",
       "once": [
         {
+          "id": "ingot_smith",
+          "when": [{"kind": "seen", "sceneId": "maren_ingot"}],
+          "line": "Your ingot's in the fire. It burns blue, and it sulks at bad steel. The first temper on any piece is free. I'm enjoying myself."
+        },
+        {
           "id": "crowned_smith",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
           "line": "(She looks at the crown for a long time.) The solder's holding. ...It suits you."
@@ -485,6 +500,11 @@
       "sprite": "sela",
       "name": "Innkeeper Sela",
       "once": [
+        {
+          "id": "ladle_innkeeper",
+          "when": [{"kind": "seen", "sceneId": "maren_tam"}],
+          "line": "I stir it with his ladle. It's too long for the pot and too long for me. It was just right for Tam."
+        },
         {"id": "crowned_innkeeper", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Don't you fret about the spoon. We take turns with the soup."},
         {
           "id": "after_sela",
@@ -1790,6 +1810,13 @@
       "y": 4,
       "sprite": "guard_john",
       "name": "Little John",
+      "once": [
+        {
+          "id": "shield_guard_john",
+          "when": [{"kind": "seen", "sceneId": "maren_oskar"}],
+          "line": "(He is standing very straight.) That's Oskar's shield over my head. You try slouching."
+        }
+      ],
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:john"},
       "minTownTier": 4,

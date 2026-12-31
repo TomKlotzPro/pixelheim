@@ -1,5 +1,5 @@
 {
-  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands: `needs`), on which days (plain, market or fete; when unsaid, every day but a festival's) and between which hours they are about, the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them.",
+  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands, or which keepsake is home: `needs`; `till` another does), on which days (plain, market or fete; when unsaid, every day but a festival's) and between which hours they are about, the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them.",
   "folk": [
     {
       "id": "crowd_grocer",
@@ -468,6 +468,78 @@
       "ages": [1, 4],
       "hours": [18, 2],
       "line": "I'm not asleep. I'm listening to the fire, and it's a long story."
+    },
+    {
+      "id": "crowd_pot_grey",
+      "sprite": "crowd_grey",
+      "mapId": "town",
+      "x": 43,
+      "y": 12,
+      "face": "right",
+      "pose": "glad",
+      "ages": [1, 4],
+      "needs": "maren_tam",
+      "days": ["plain", "market", "fete"],
+      "hours": [18, 22],
+      "line": "I asked for seconds. She looked at me until I'd had enough."
+    },
+    {
+      "id": "crowd_pot_shawl",
+      "sprite": "crowd_shawl",
+      "mapId": "town",
+      "x": 48,
+      "y": 14,
+      "face": "left",
+      "pose": "glad",
+      "ages": [1, 4],
+      "needs": "maren_tam",
+      "days": ["plain", "market", "fete"],
+      "hours": [18, 22],
+      "line": "It's the pepper. It doesn't cure a cold. It frightens it."
+    },
+    {
+      "id": "crowd_pot_carrier",
+      "sprite": "crowd_carrier",
+      "mapId": "town",
+      "x": 48,
+      "y": 12,
+      "face": "left",
+      "pose": "glad",
+      "ages": [2, 4],
+      "needs": "maren_tam",
+      "days": ["plain", "market", "fete"],
+      "hours": [18, 22],
+      "line": "I bring my own bowl. It's bigger. Nobody's said anything yet."
+    },
+    {
+      "id": "crowd_pot_ash_grey",
+      "sprite": "crowd_grey",
+      "mapId": "town",
+      "x": 40,
+      "y": 28,
+      "face": "right",
+      "pose": "glad",
+      "ages": [0, 0],
+      "needs": "maren_tam",
+      "till": "the_inn",
+      "days": ["plain", "market", "fete"],
+      "hours": [18, 22],
+      "line": "First hot supper since the fire. Nobody's talking. That's how you know."
+    },
+    {
+      "id": "crowd_pot_ash_shawl",
+      "sprite": "crowd_shawl",
+      "mapId": "town",
+      "x": 44,
+      "y": 30,
+      "face": "left",
+      "pose": "glad",
+      "ages": [0, 0],
+      "needs": "maren_tam",
+      "till": "the_inn",
+      "days": ["plain", "market", "fete"],
+      "hours": [18, 22],
+      "line": "There's ash in it. There's ash in everything. First time I haven't minded."
     }
   ]
 }
