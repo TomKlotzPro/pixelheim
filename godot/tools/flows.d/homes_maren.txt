@@ -1,0 +1,2 @@
+# Maren's side of the village (assets/data/homes_maren.json): what each house has to say.
+homes-maren-letters | --map town_maren --at 13,4 --town-tier 1 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | household=home_maren_cat plate=Fifty.years.of.the.village's.letters.* | homes rooms

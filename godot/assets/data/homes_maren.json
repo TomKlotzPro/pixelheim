@@ -6,37 +6,41 @@
       "mapId": "town",
       "door": [21, 10],
       "name": "Maren's house",
-      "size": [20, 12],
+      "size": [18, 12],
       "shell": "maren",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["birch_1", -1.2, 5.2],
+          ["bush_1", 0.2, 9.4],
+          ["flowerbed_red", 5.8, 12.2],
+          ["planter", 18.6, 7.4],
+          ["bush_3", 19.0, 4.2],
+          ["pile_1", 14.2, 12.4]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["wall_map", 11, 0, 4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
+        ["slate_lights", 4, 0, 0],
+        ["window_maren", 5, 0, -1],
+        ["wall_lamp", 11, 0, -6],
+        ["hearthstone", 7, 3],
+        ["rug_rag", 6, 4, 0, 6],
         ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["bed_quilt", 2, 2],
+        ["hearth_maren", 7, 2],
+        ["log_basket", 10, 2, 4],
+        ["letters_wall", 12, 2],
+        ["chair_other", 5, 4, 1],
+        ["chair_hers", 10, 4, 5],
+        ["basket_squares", 2, 5, 2],
+        ["table_letter", 13, 7],
+        ["stool", 12, 7, -2, 4],
+        ["dresser_maren", 2, 9],
+        ["birch_pot", 15, 9]
       ],
       "folk": [
-        {"who": "elder", "hours": [19, 22.5], "x": 8, "y": 5, "face": "up", "lines": ["Sit, sit. The kettle has been thinking about it since noon."]},
+        {"who": "elder", "hours": [19, 22.5], "x": 8, "y": 4, "face": "down", "lines": ["Sit, sit. The kettle has been thinking about it since noon."]},
         {
           "who": "elder",
           "hours": [22.5, 6],
@@ -46,15 +50,21 @@
         {
           "id": "home_maren_cat",
           "sprite": "cat",
-          "hours": [6, 19],
-          "x": 8,
-          "y": 4,
+          "hours": [4, 20],
+          "x": 5,
+          "y": 5,
+          "seat": [90, 81],
+          "rise": 2,
           "face": "down",
           "line": "A cat that isn't hers, in the chair that isn't its."
         }
       ],
-      "reads": {"wall_map": "The Reach, drawn from memory. The coffee stain is where the Mirefen is, and she says it is about right."},
-      "bare": true,
+      "reads": {
+        "letters_wall": "Fifty years of the village's letters, a pigeonhole a year. The last is the fullest, and she says that is your doing.",
+        "hearthstone": "The hearthstone sits a little crooked. She has stepped round it for fifty years, and says it was the floor that moved.",
+        "chair_other": "The other chair, its cushion plumped every morning. So far only the cat has come.",
+        "slate_lights": "A stroke for every light she counted from this window, a row a night. The first night has one."
+      },
       "sheet": "indoors_maren"
     },
     {
