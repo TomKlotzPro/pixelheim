@@ -1,0 +1,195 @@
+{
+  "about": "The homes of the folk (Homes): Hortense's shop and the post house.",
+  "homes": [
+    {
+      "id": "town_pets",
+      "mapId": "town",
+      "door": [22, 32],
+      "name": "Hortense's shop",
+      "shell": "hortense",
+      "yard": {
+        "land": "grass",
+        "paving": {"2": "gravel"},
+        "things": [
+          ["bush_1", -0.6, 5.4],
+          ["bush_2", 23.2, 5.0],
+          ["flowerbed_red", 6.4, 13.0],
+          ["planter", 22.9, 9.4],
+          ["bush_3", -0.7, 10.4],
+          ["kennel", 12.6, 13.6],
+          ["trough", 16.8, 13.3]
+        ]
+      },
+      "pieces": [
+        ["window_hortense", 2, 0, 4],
+        ["wall_leads", 4, 0, 8],
+        ["shelf_fox", 13, 0, 3],
+        ["window_hortense", 16, 0, 2],
+        ["rug_rag", 9, 4, -4, -2],
+        ["door_mat", 8, 9],
+        ["bed_hortense", 2, 2],
+        ["nightstand", 4, 2, 2],
+        ["stove_hortense", 9, 2],
+        ["fox_waiting", 16, 2, -2],
+        ["bucket_ready", 18, 2, -9],
+        ["bale_seat", 9, 5, -4],
+        ["basket_great", 16, 4, 0],
+        ["basket_middling", 15, 6, 8],
+        ["basket_little", 16, 8, -4],
+        ["post_climb", 14, 7, 0],
+        ["aviary", 18, 8, 4],
+        ["rack_washing", 2, 6, 2],
+        ["tub_pond", 3, 8, 0],
+        ["dragonet_sorry", 19, 2, -3],
+        ["bowls_row", 10, 9, 4]
+      ],
+      "folk": [
+        {
+          "who": "hortense",
+          "hours": [19, 22.5],
+          "x": 8,
+          "y": 4,
+          "face": "down",
+          "opens": "pets",
+          "lines": [
+            "Shh. I've just got the last one down. No, that one's awake. So is that one.",
+            "Everybody here has had supper, been brushed and been told a story. I'm next. I'm always next."
+          ]
+        },
+        {"who": "hortense", "hours": [22.5, 6], "bed": [2, 2], "line": "She has the edge of the bed. The others voted."},
+        {
+          "id": "home_pets_child",
+          "sprite": "crowd_kid",
+          "hours": [7.5, 19],
+          "x": 9,
+          "y": 6,
+          "seat": [148, 96],
+          "face": "right",
+          "line": "I only came in to look. That was Tuesday. I live on the bale now."
+        },
+        {
+          "id": "home_pets_dog",
+          "sprite": "dog",
+          "x": 11,
+          "y": 5,
+          "face": "left",
+          "line": "He was for sale, years ago. Nobody has found the right moment to tell him he isn't any more."
+        }
+      ],
+      "size": [22, 12],
+      "sheet": "indoors_pets",
+      "reads": {
+        "shelf_fox": "What the fox has had to give back: four left gloves, a spoon, somebody's cellar key, and a letter to you, licked.",
+        "wall_leads": "Six leads, each under its name. The seventh is a ship's cable, and its label only says \"later\".",
+        "bucket_ready": "A bucket, kept full. The wall beside it is scorched, at the height of a very small sneeze.",
+        "basket_great": "The big basket is the bear's. The bear is in the smallest one, and nobody has the heart to say so."
+      }
+    },
+    {
+      "id": "town_post",
+      "mapId": "town",
+      "door": [45, 20],
+      "enter": true,
+      "out": [45, 21],
+      "name": "The post house",
+      "shell": "post",
+      "yard": {
+        "land": "grass",
+        "door": 11,
+        "paving": {"2": "gravel"},
+        "things": [
+          ["bush_1", -0.6, 5.4],
+          ["post_box", 13.4, 15.0],
+          ["bush_2", 25.2, 5.0],
+          ["flowerbed_red", 5.6, 14.2],
+          ["dovecote", 16.2, 16.5],
+          ["bush_3", -0.7, 10.4],
+          ["handcart", 20.0, 14.9]
+        ]
+      },
+      "pieces": [
+        ["map_roads", 2, 0, 2],
+        ["window_post", 18, 0, -1],
+        ["runner_post", 10, 6],
+        ["drawer_nowhere", 6, 2, -1],
+        ["wall_sorting", 8, 2],
+        ["drawer_undared", 15, 2, 4],
+        ["clock_slow", 16, 2, 10],
+        ["stove_post", 20, 2],
+        ["bench_rider", 3, 3, 0],
+        ["table_sorting", 9, 5],
+        ["parcels_heap", 2, 6, 5],
+        ["sacks_roads", 2, 9, 2],
+        ["bed_wren", 20, 5],
+        ["rail_saddle", 20, 9, -4],
+        ["table_cards", 16, 8, -4],
+        ["stool", 15, 8, -6],
+        ["stool", 18, 8, -2]
+      ],
+      "folk": [
+        {
+          "id": "home_post_sorter",
+          "sprite": "crowd_reader",
+          "hours": [5.5, 19.5],
+          "x": 9,
+          "y": 3,
+          "face": "up",
+          "pose": "task",
+          "line": "Blue, blue, black, white, blue... and now I've lost count. No, no, it's all right. It was going badly."
+        },
+        {
+          "who": "settler_wren",
+          "hours": [19, 22.5],
+          "x": 18,
+          "y": 3,
+          "face": "down",
+          "lines": [
+            "Turnip's eaten the rota again, so nobody knows who rides at dawn. Tea?",
+            "Every one of those doves is called Steve. It saves time. They all come, mind. That's the drawback."
+          ]
+        },
+        {"who": "settler_wren", "hours": [22.5, 6], "bed": [20, 5], "line": "Wren sleeps like somebody who's up at four. One boot is already on."},
+        {
+          "id": "home_post_rider",
+          "sprite": "crowd_carrier",
+          "hours": [18.5, 23.5],
+          "x": 15,
+          "y": 9,
+          "seat": [242, 144],
+          "face": "right",
+          "pose": "sit",
+          "line": "We play for buttons. I came in with a coat."
+        },
+        {
+          "id": "home_post_rider_2",
+          "sprite": "pit_lass",
+          "hours": [18.5, 23.5],
+          "x": 18,
+          "y": 9,
+          "seat": [294, 144],
+          "face": "left",
+          "pose": "sit",
+          "line": "He's bluffing. He's always bluffing. He has one button left, and it's holding his trousers."
+        },
+        {
+          "id": "home_post_cat",
+          "sprite": "cat",
+          "x": 15,
+          "y": 4,
+          "face": "left",
+          "line": "The post's cat. It has given its word about the doves. They have asked for it in writing."
+        }
+      ],
+      "size": [24, 13],
+      "way": 11,
+      "floor": "stone",
+      "sheet": "indoors_pets",
+      "reads": {
+        "wall_sorting": "A hole for every door from the sea to the pass. A dove has had Greyhold's since spring. It gets more post than they did.",
+        "drawer_nowhere": "Letters with no address, and guesses in pencil: \"The mill?\" \"His mother?\" \"Is it for us?\"",
+        "drawer_undared": "Letters nobody has dared deliver. The top one is for the dragon: a bill, for one roof.",
+        "clock_slow": "The clock is ten minutes slow. Every rider knows it, and they've all agreed not to tell Wren."
+      }
+    }
+  ]
+}

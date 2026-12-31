@@ -297,12 +297,12 @@ func _at_own_door(cell: Vector2i) -> bool:
 
 ## The step a foot makes on `cell`: by the ground under it and what's laid
 ## over it, a street's paving or a cave's rock (PIX-411). A stone room's
-## floor is its flags (RoomArt.STONE_ROOMS), not boards. The ground as
+## floor is its flags (RoomArt.is_stone), not boards. The ground as
 ## a feature draws it first: the Mirefen's walks are planks, its shallows
 ## water (MapView.drawn_as, PIX-519).
 func step_at(cell: Vector2i) -> String:
 	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
-	var over: String = view.streets.get(cell, "stone" if map.id in RoomArt.STONE_ROOMS else map.style)
+	var over: String = view.streets.get(cell, "stone" if RoomArt.is_stone(map.id) else map.style)
 	return soundscape.step_on(under, over)
 
 ## Maps as the town has grown: the village and the house redraw per tier.

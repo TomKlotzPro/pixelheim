@@ -2195,6 +2195,46 @@
       "value": 10,
       "description": "Five things the fire missed in the Ash's steads, every one home. Bram has polished his pail twice."
     },
+    "medal_every_door": {
+      "name": "Medal of the Open Doors",
+      "category": "misc",
+      "sprite": "gem",
+      "weight": 0,
+      "value": 10,
+      "description": "Every front door in the Reach, and not one of them was locked. Somebody always asks if you've eaten."
+    },
+    "medal_four_suppers": {
+      "name": "Medal of the Full Table",
+      "category": "misc",
+      "sprite": "gem",
+      "weight": 0,
+      "value": 10,
+      "description": "A dish cover of silver. What's under it depends on the month. Everybody has had seconds."
+    },
+    "medal_free_reach": {
+      "name": "Medal of the Free Reach",
+      "category": "misc",
+      "sprite": "gem",
+      "weight": 0,
+      "value": 10,
+      "description": "Every camp of the Reach, and a fire of ours in each. The soldiers say you were mostly in the way."
+    },
+    "medal_how_they_grow": {
+      "name": "Medal of the Let-Out Collar",
+      "category": "misc",
+      "sprite": "gem",
+      "weight": 0,
+      "value": 10,
+      "description": "The first collar from the shop, with its bell. It has been let out until there were no holes left."
+    },
+    "medal_whole_year": {
+      "name": "Medal of the Whole Year",
+      "category": "misc",
+      "sprite": "gem",
+      "weight": 0,
+      "value": 10,
+      "description": "Blossom, sun, leaf, snow. The mayor says it goes round. He has tried it on the table."
+    },
     "last_biscuit": {
       "name": "The Last Biscuit",
       "category": "misc",

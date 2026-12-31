@@ -133,11 +133,37 @@ func _ready() -> void:
 	# One of the crowd stays at what they do: no pace, no mark, no clock.
 	if data.has("line"):
 		_stay_put()
+	if data.get("pose", "") == "feast":
+		_stir(data.get("up", false))
 	# Laid down after the body is sized from their standing head (body_of).
 	if Prologue.pinned(data, GameState.progression.prologue):
 		_pin()
+	if data.has("lies_in"):
+		_lie()
 	# Their mark's rank from the start, for Folk to let it show (few_marks).
 	_refresh_mark()
+
+
+## One breath in, or out, of somebody asleep.
+const BREATH_S := 1.6
+
+
+## Asleep in their bed (Homes), a piece of the room's plan: their head on its
+## pillow, the covers up to the chin and breathing; still with Reduce motion.
+func _lie() -> void:
+	sprite.hide()
+	body.disabled = true
+	unmarked = true
+	var bed := SleepScene.Lying.new(data["lies_in"], Figures.pillowed(Faces.drawn_as(data["sprite"])))
+	bed.position = Vector2.ZERO
+	add_child(bed)
+	if GameState.settings.reduce_motion:
+		return
+	var breath := create_tween().set_loops()
+	for drawn: int in [1, 0]:
+		breath.tween_callback(bed.lie.bind(1.0, 1.0, true, drawn)).set_delay(BREATH_S)
+	# Two in two beds don't breathe as one.
+	breath.custom_step(Npcs.id_hash(data["id"]) % 8 * BREATH_S / 4.0)
 
 
 ## Lying pinned under a burning beam on the Night of Ash (PIX-515: Bram
@@ -529,7 +555,7 @@ func _walk_to_square() -> void:
 
 func _stay_put() -> void:
 	set_process(false)
-	set_physics_process(data["pose"] == "dance")
+	set_physics_process(data.get("pose", "") == "dance")
 
 
 func _seen(at: Vector2) -> bool:
@@ -671,7 +697,7 @@ func hold_out(side: Vector2i) -> void:
 ## Turned to the hero on `side` of them, who has a word with them. Lying under
 ## a beam they can't: the drawing laid on its back showed the back of a head.
 func look_to(side: Vector2i) -> void:
-	if beam != null or seated():
+	if beam != null or (seated() and not data.get("up", false)):
 		return
 	if greeting:
 		_greets.kill()
@@ -739,6 +765,41 @@ func _idle(dir: String) -> void:
 		sprite.stop()
 
 
+## At table (BanquetHall): sat down, or `up`, and doing this from now on
+## (FeastArt's poses).
+func at_table(does: String, up := false) -> void:
+	data["does"] = does
+	data["up"] = up
+	_stir(up)
+	_idle(rest_face)
+
+
+## At table there is no walk nor mark to look after: thirty of them were a third
+## of the hall's frame.
+func _stir(on: bool) -> void:
+	set_process(on)
+	set_physics_process(on)
+	sync_to_physics = on
+
+
+## Sat down for good where `place` says (BanquetHall.at_place).
+func take_seat(place: Dictionary) -> void:
+	data.merge(place, true)
+	home = Vector2i(data["x"], data["y"])
+	rest_face = data["face"]
+	place_at(home)
+	body.position = MapView.center(home) - position
+
+
+## Up from the table for good, and a step away from it, onto the cell `to`.
+func leave_table(to: Vector2i) -> void:
+	for key: String in ["seat", "pose", "up", "counter"]:
+		data.erase(key)
+	body.position = body_of(_crown).get_center()
+	_stir(true)
+	_step_to(to)
+
+
 ## Whether there's a fête on around them (Folk.keep_hours): glad, all of them.
 var fete := false:
 	set(value):
@@ -753,6 +814,8 @@ var fete := false:
 func _resting(dir: String) -> String:
 	# At what one of the crowd is there for, till the hero is beside them.
 	var pose := String(data.get("pose", ""))
+	if pose == "feast" and not data.get("up", false):
+		return FeastArt.at_table(sprite.sprite_frames, data["sprite"], data.get("does", "rest"), dir)
 	if pose == "sit" or (pose in ["task", "grave"] and not prompted):
 		return Figures.pick(sprite.sprite_frames, pose, dir)
 	var mood := "idle"

@@ -1,0 +1,6 @@
+{
+  "pans_dirty": {"at": [0, 0, 46, 44], "frames": 1, "foot": [19, 42], "cells": [1, 1]},
+  "plates_pile": {"at": [78, 0, 32, 30], "frames": 1, "foot": [15, 28], "cells": [1, 1]},
+  "plates_tower": {"at": [46, 0, 32, 42], "frames": 1, "foot": [15, 40], "cells": [1, 1]},
+  "suds": {"at": [110, 0, 34, 20], "frames": 1, "foot": [16, 18], "cells": [1, 1]}
+}

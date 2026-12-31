@@ -13,6 +13,7 @@ def plumb(n):
 # Up since three. She is asleep, standing, on the peel; what she says then is sums.
 PEEL = R('TTTTTTTTu TTTTTTTTu TWWtTTTtu TWWtTTTtu TTWtTTTtu TTTtTWTtu TTTtTWTtu TTTtTTTtu .TTtTTtu. ..tttuu..') + ['...tu....'] * 24
 QUARTER['perrine'] = dict(
+    nightcap=(4, 'blue'),
     build='woman', skin='fair', H=('timber', 3), A=('slate', 3), C=('slate', 3), sleeve='Wwv', line='V', bare=.55, props={'peel': (PEEL, (3, 18))},
     head=((1, R('''...WWWWww....
                    .WWWWWWWwwv..
@@ -242,6 +243,7 @@ QUARTER['prudence'] = dict(
 # A child's size, and Old Tomas's pole, which he says used to be shorter.
 POLE = R('.y. yY. yYy .o. 454 .3.') + ['.t.'] * 26
 QUARTER['tilly'] = dict(
+    nightcap=(3, 'leaf'),
     build='child', skin='fair', H=('hair', 2), A=('moss', 3), C=('umber', 2), X=('wine', 3), drop=1, props={'pole': (POLE, (1, 21))},
     head=((0, R('''....XXXxxz....
                    ..XXXxxxxxzz..

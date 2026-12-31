@@ -1,0 +1,10 @@
+# Inside the Frostgate's houses (assets/data/homes_frostgate.json): their flows, as in tools/flows.txt.
+# He sleeps by day, she by night: one bed, and it is never cold.
+homes-frostgate-skis | --map frostgate --at 10,40 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_skis household=home_skis_brother:abed,home_skis_cat | homes rooms
+homes-frostgate-skis-night | --map home_skis --at 8,7 --day 3 --hour 23:30 --town-tier 4 --house-tier 4 | household=frost_linnea:abed,home_skis_cat | homes rooms
+# The hermit at his table, and in his bed; the robin has the table at any hour.
+homes-frostgate-robin | --map frostgate --at 17,40 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=home_robin household=home_robin_hermit | homes rooms
+homes-frostgate-robin-night | --map home_robin --at 6,6 --day 3 --hour 23:30 --town-tier 4 --house-tier 4 | household=home_robin_hermit_abed:abed | homes rooms
+# The lodge is gone into by E, once its door stands (Hamlets: the road's seventh piece); its owner is home after dark, whoever he found at any hour.
+homes-frostgate-lodge | --map frostgate --at 38,39 --routes frostgate:7 --day 3 --hour 11:00 --walk u --keys e,wait,wait,wait,wait | map=home_lodge household=home_lodge_dog,home_lodge_traveller | homes rooms
+homes-frostgate-lodge-night | --map home_lodge --at 11,9 --day 3 --hour 23:30 --town-tier 4 --house-tier 4 | household=frost_gunnar:abed,home_lodge_dog,home_lodge_traveller_abed:abed | homes rooms

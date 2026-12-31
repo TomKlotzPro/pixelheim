@@ -64,7 +64,7 @@ func _info() -> String:
 	if gone.is_empty():
 		lines.append(Text.t("The company is home. It has polished everything twice."))
 	elif gone["alone"]:
-		lines.append(Text.t("The company is out: %s. News in the morning.") % gone["land"])
+		lines.append(Text.t("The company is out: %s. Go and lend a hand.") % gone["land"])
 	else:
 		lines.append(Text.t("The company is out: %s. It won't start without you.") % gone["land"])
 	return "\n".join(lines)
@@ -95,7 +95,7 @@ func _card(row: Dictionary) -> Dictionary:
 	return super(row).merged({
 		"line": led % Guard.one(entry["lead"])["name"], "picture": null,
 		"face": Ink.part(art("beasts/" + String(entry["foe"])), Rect2(FACES[entry["foe"]], Vector2(50, 56))),
-		"words": entry["report"] if row["done"] else entry["sent"] if row["camp"] == _away() else entry["words"],
+		"words": entry["report"] if row["done"] else Realm.off_to(entry) if row["camp"] == _away() else entry["words"],
 	}, true)
 
 

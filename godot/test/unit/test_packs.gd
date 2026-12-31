@@ -469,7 +469,8 @@ func _arrivals(map_ids: Array) -> Dictionary:
 	for map_id: String in map_ids:
 		var map := MapData.load_by_id(map_id)
 		var cells: Array[Vector2i] = [map.spawn]
-		cells.append_array(map.portals.keys())
+		# (Not a home's door: whoever steps out of it went in past them.)
+		cells.append_array(map.portals.keys().filter(func(door: Vector2i) -> bool: return not Homes.has(map.portals[door].get("mapId", ""))))
 		out[map_id] = cells
 	var dir := DirAccess.open("res://assets/maps")
 	for file in dir.get_files():

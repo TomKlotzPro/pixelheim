@@ -196,7 +196,7 @@ func test_every_camp_and_cave_mouth_is_a_short_walk_from_a_waypoint() -> void:
 			assert_lte(_nearest(map, at), REACH, "%s: %s's post near a waypoint" % [map_id, villager["id"]])
 		for door: Vector2i in map.portals:
 			var to: Dictionary = map.portals[door]
-			if to["kind"] == "map" and to["mapId"] != "overworld":
+			if to["kind"] == "map" and to["mapId"] != "overworld" and not Homes.has(to["mapId"]):
 				assert_lte(_nearest(map, door), REACH, "%s: the way down to %s near a waypoint" % [map_id, to["mapId"]])
 
 

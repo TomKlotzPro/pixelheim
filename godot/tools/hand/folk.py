@@ -1,5 +1,5 @@
 """The people of the game: a body to breathe and walk with, for heads and clothes of their own (folk_looks.py).
-`python folk.py [names]` draws <look>.png (and _lit) and folk.json in assets/world/folk/: 48 x 48 cells, the ground line at y 40,
+`python folk.py [names]` draws <look>.png (and _lit), abed.png (their heads on a pillow) and folk.json in assets/world/folk/: 48 x 48 cells, the ground line at y 40,
 a row a facing (front, side to the right, back); idle 0-3, walk 4-9, give 10-11, the task 12-15 (the front's, or all three rows'),
 glad 16-19 and grave 20-21 (the breath again, with another face), for whoever has a `sit`, seated 22-25, and for whoever has a `lies`, on the ground, two more."""
 import json, os, sys
@@ -462,6 +462,48 @@ def giving(who, facing):
     return who.get('give', first[1] if first[0] in busy else first[0]) if facing == 0 else (first[1] if first[0] in busy else first[0])
 
 
+PILLOW = 24, 18  # a head on a pillow (abed.png): its cell, the middle of it MID's, its chin on the last row
+ABED = 8         # how many of them a line, their eyes open, then shut
+
+
+def asleep(rows):
+    """Their eyes shut, each lid a line: a dot would still look at you."""
+    out = [list(r) for r in shut(rows)]
+    for j, r in enumerate(out):
+        eyes = [i for i, ch in enumerate(r) if ch == 'e']
+        for i in eyes:
+            for side in (-1, 1):
+                if r[i + side] == 'W' and out[j - 1][i + side] in 'Wf':  # a goblin's, with their whites
+                    r[i + side], out[j - 1][i + side] = 'e', 'f'
+            side = -1 if i < sum(eyes) / len(eyes) else 1
+            if r[i + side] in 'FfsSpP' and r[i - side] != 'e':
+                r[i + side] = 'e'
+    return [''.join(r) for r in out]
+
+
+NIGHTCAP = ['....cc3cd.....', '..cc33cd2dd...', '.cc33cd22ddv..', '.c33cd22ddvvv.', 'c33cd22ddv1vv.', '3333222222.1vv', '.222211111..1v', '............33']  # striped, its end hanging, a tuft on it
+
+
+def pillowed(who, eyes=None):
+    """Their head by itself, from the front; what of a beard hangs under the chin goes under the covers. What they take off for
+    the night is patched out (`abed`), and who wears a hat has a `nightcap`: the row its band is on, the hat gone from there up."""
+    k, c = key(who), Cel(*PILLOW)
+    dx, rows = who['head'][0] if isinstance(who['head'][0], tuple) else (0, who['head'][0])
+    rows = patched(patched(who.get('heads', {}).get(eyes, rows), who.get('faces', {}).get(eyes, ())), who.get('abed', ()))
+    band, ramp = who.get('nightcap', (-1, 'ivory'))
+    head = shape(['.' * wide(rows) if j <= band else r for j, r in enumerate(asleep(rows) if eyes == 'shut' else rows)], MID - (wide(rows) + 1) // 2 + dx, 0, k)
+    head.c = tidy(head.c, head.a & (head.c // 8 == k['h'] // 8))
+    x, y = PILLOW[0] // 2 - MID, PILLOW[1] - len(rows) + who.get('drop', 0)
+    c.put(head, x, y)
+    if band >= 0:
+        under = np.nonzero(head.a[band + 1])[0]
+        cap = Cel(*PILLOW)
+        cap.map((under.min() + under.max()) // 2 - 5 + x, band - 6 + y, NIGHTCAP, {'c': C('ivory', 4), 'd': C('ivory', 3), 'v': C('ivory', 2), **{str(t): C(ramp, t) for t in range(1, 4)}})
+        part(c, cap, C(ramp, 0))
+    c.outline()
+    return c
+
+
 def laid(who, f):
     """Flat on the ground under what fell on them, their head up (a look's `lies`): the far arm out, the body, the head, the arm they lean on."""
     k, c = key(who), Cel(CELL, CELL)
@@ -494,6 +536,8 @@ def person(who):
             rows[facing].append(draw(who, facing, {**breath[0], **who['salute'][facing]}))
     if 'lies' in who:
         rows[0] += [laid(who, f) for f in range(2)]
+    if 'blow' in who:  # one who leads the company into a camp
+        rows[0] += [draw(who, 0, {**poses(who)[0][0], **p}) for p in who['blow']]
     if 'dye' in who:  # the crown's cloth, when it isn't red
         for cel in sum(rows, []):
             dyed(cel, 'red', who['dye'])
@@ -506,6 +550,8 @@ if __name__ == '__main__':
     from folk_quarter import QUARTER
     WHO.update(GUARD)
     WHO.update(QUARTER)
+    for name in sorted(n[:-3] for n in os.listdir(os.path.dirname(os.path.abspath(__file__))) if n.startswith('folk_home_')):  # those of the homes, a file a group of houses
+        WHO.update(__import__(name).HOMES)
     named = [n for n in sys.argv[1:] if n in WHO] or list(WHO)
     for name in named:
         cels = person(WHO[name])
@@ -513,7 +559,10 @@ if __name__ == '__main__':
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
         grid(os.path.join(HERE, name), cels, worn())
-    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'salute': 1} if 'salute' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
+    heads = [[pillowed(w), pillowed(w, 'shut')] for w in WHO.values()]
+    heads += [[Cel(*PILLOW)] * 2] * (-len(heads) % ABED)
+    grid(os.path.join(HERE, 'abed'), [sum(heads[i:i + ABED], []) for i in range(0, len(heads), ABED)], worn())
+    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'salute': 1} if 'salute' in w else {}), **({'blow': 2} if 'blow' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')
     print(len(named), 'people')

@@ -21,6 +21,7 @@ WHO = {}
 STICK = (R('.tu .Tu ..u ..u ..u ..u ..u ..u ..u ..U ..U ..U ..U'), (2, 6))
 LETTER = R('WWWWWWWW WvWWWWvw WWvRRvWw WWWrrWWw wwwwwwwv')
 WHO['maren'] = dict(
+    abed=[(3, 6, ['f.f.f.f']), (4, 7, ['fff'])],
     build='bent_robe', skin='pale', H=('lilac', 4), A=('lilac', 3), X=('lilac', 4), drop=3, props={'stick': STICK, 'letter': (LETTER, (0, 3))},
     head=(
         (-1, R('''Tu...........
@@ -1123,6 +1124,7 @@ WHO['pell'] = dict(
 WHO['pell-alone'] = {**WHO['pell'], 'head': tuple((dx, [''.join('.' if ch in 'XxOkz' else ch for ch in row) for row in rows]) for dx, rows in WHO['pell']['head'])}
 
 WHO['snikt'] = dict(
+    nightcap=(3, 'red'),
     build='child', skin='goblin', H=('leaf', 3), A=('red', 2), C=('timber', 2), key={'Y': (C('flame', 3), C('flame', 4)), 'y': (C('flame', 2), C('flame', 3))},
     head=((0, R('''....TtYtuu....
                    ...TttWtttuU..
@@ -1981,6 +1983,7 @@ WHO['ilka'] = dict(
 LUTE = R('.............WWw ............uUw. ...........uU... ..YYYY....uU.... .YYYYYYy.uU..... YYYyyyyyuU...... YYyKKyyuU....... YYyKKyooo....... .YyyyFfoo....... .oyyyffo........ ..ooooo.........')
 LUTE_UP = R('.............WWw ............uUw. ...........uU... ..YYYY....uU.... .YYYYYYy.uU..... YYYyyFfyuU...... YYyKKffuU....... YYyKKyooo....... .Yyyyyyoo....... .oyyyyyo........ ..ooooo.........')
 WHO['loras'] = dict(
+    nightcap=(4, 'wine'),
     build='man', skin='fair', H=('timber', 3), A=('wine', 2), C=('lilac', 0), X=('wine', 2), props={'lute': (LUTE, (11, 4)), 'side': (LUTE, (6, 7)), 'up': (LUTE_UP, (11, 4))},
     head=((0, R('''.WWw..Xxx.....
                    ..WWwXxxxxzz..

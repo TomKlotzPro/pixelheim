@@ -46,6 +46,8 @@ var _loop_layer := ""
 var _moving: Tween
 var _held_at := 0.0
 var _rolled := false
+## What is lifted off the page by its picture, over everything (`_lifts`).
+var carry: Carry
 
 
 ## The book open at the page `of`, `title` its keeper's name or its own.
@@ -62,6 +64,9 @@ func open_goods(of: String, title: String) -> void:
 	var mark: Dictionary = marks["title"]
 	var box: Array = mark["box"]
 	open_book(title, box)
+	carry = Carry.new()
+	carry.changed.connect(_aloft)
+	book.add_child(carry)
 	var heading := book.get_node("title") as Label
 	if Layout.words_width(heading) > float(box[2]) * Book.PX:
 		Book.sized(heading, Book.fitting(heading.text, float(box[2]) * Book.PX, mark["size"], true), true)
@@ -87,6 +92,7 @@ func open_list() -> void:
 	sheet("thread")
 	sheet("flying")
 	book.add_child(Book.piece("fold"))
+	book.move_child(carry, -1)
 
 
 # ---- laying things ---------------------------------------------------------------------
@@ -379,6 +385,8 @@ func show_rows(things: Array[Dictionary], on_row: int) -> void:
 		if chosen:
 			row.add_child(stamp("shared/row_light" + tall, 0, 0))
 		_fill_row(row, listed[index], chosen)
+		if not carry.aloft.is_empty() and carry.holds(_lifts(index).get("id", "-")):
+			row.modulate.a = Carry.PALE
 		if chosen:
 			loop(row, "shared/row_loop" + tall, 0, 0)
 		elif index + 1 < last and index + 1 != lit:
@@ -444,11 +452,46 @@ func flutter(node: TextureRect, layer: String, seconds: float) -> void:
 		tween.tween_interval(seconds)
 
 
+## With something in the hand the keys wait, but Esc puts it back.
+func _unhandled_input(event: InputEvent) -> void:
+	if not carry.going() or not on_top():
+		super(event)
+		return
+	get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
+		carry.put_back()
+
+
+## What of row `index` can be carried off the list (Carry), {} for nothing.
+func _lifts(_index: int) -> Dictionary:
+	return {}
+
+
+## Something was lifted, or is back on the page: the page's own to show.
+func _aloft() -> void:
+	pass
+
+
+## What lies on the list at `at`, to be carried off it.
+func _row_at(at: Vector2) -> Dictionary:
+	var index := first + floori((at.y - float(marks["list"]["at"][1])) / float(marks["list"]["step"]))
+	var thing := _lifts(index) if index >= 0 and index < listed.size() else {}
+	return thing if thing.is_empty() else thing.merged({"at": row_icon(index)})
+
+
+## The middle of a row's picture, on the page.
+func row_icon(index: int) -> Vector2:
+	var m: Dictionary = marks["list"]
+	return Vector2(m["at"][0] + m["icon"][0], m["at"][1] + (index - first) * m["step"] + m["icon"][1])
+
+
 ## The list under the mouse or a finger: a tap chooses, another does what E
 ## does; a drag and the wheel run it, the choice kept in sight.
 func _on_list(event: InputEvent) -> void:
 	var step := float(marks["list"]["step"]) * Book.PX
 	var click := event as InputEventMouseButton
+	if (click != null or not _rolled) and carry.took(event, (book.get_node("hand") as Control).position, _row_at):
+		return
 	if click != null:
 		if click.button_index == MOUSE_BUTTON_LEFT and click.pressed:
 			_held_at = click.position.y

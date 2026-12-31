@@ -1,7 +1,8 @@
 class_name Soldier
 extends Companion
 ## areas: combat field
-## One of the crown's company at a great camp (RealmBattle): on their feet,
+## One of the crown's company at one of the realm's camps (RealmBattle), or one of
+## the guard who leads it at a small one: on their feet,
 ## seated or asleep standing up while it waits, then at the foe the battle
 ## gives them, a blow every couple of seconds. They walk as the companion does
 ## (Companion), have no body in a fight, and a foe strikes them as it strikes
@@ -12,8 +13,11 @@ enum { WAITS, FIGHTS, GOES, SITS_IT_OUT }
 
 ## A figure each (folk.json), and in the drill of its own ("task": it faces
 ## us, the weapon out to its right) the picture of a blow drawn back and the
-## one of it landing.
-const SHEETS := {"captain": "captain", "spear": "recruit_spear", "shield": "recruit_shield", "bow": "recruit_bow"}
+## one of it landing; the guard's have those two apart ("blow").
+const SHEETS := {
+	"captain": "captain", "spear": "recruit_spear", "shield": "recruit_shield", "bow": "recruit_bow",
+	"odd": "guard_odd", "even": "guard_even", "nan": "guard_nan", "john": "guard_john", "wick": "guard_wick",
+}
 const BACK_FRAME := 1
 const LANDS := {"captain": 2, "spear": 2, "shield": 2, "bow": 3}
 ## How far a blade and a bow reach past half the foe's body, and how long a
@@ -80,7 +84,8 @@ func _ready() -> void:
 	_wheel = Sprite2D.new()
 	add_child(_wheel)
 	hp = most()
-	add_to_group(&"company")
+	if battle.joined:
+		add_to_group(&"company")
 	_wait()
 
 
@@ -246,7 +251,7 @@ func draws(foe: Enemy) -> bool:
 func _draw_back(foe: Enemy) -> void:
 	foe_id = foe.get_instance_id()
 	_wind = DRAWN
-	_pose(foe, BACK_FRAME)
+	_pose(foe, false)
 
 
 func _land() -> void:
@@ -255,12 +260,12 @@ func _land() -> void:
 	if foe == null or foe.dying or foe.faded:
 		_unposed()
 		return
-	_pose(foe, LANDS[kind])
+	_pose(foe, true)
 	_held = HELD
 	blows += 1
 	if kind == "bow":
 		world.fx.skills.swing("bow", global_position + Vector2(0, -6), foe, foe.global_position, FLIES)
-		Sound.play("shoot")
+		Sound.play_off("shoot", _off_hero())
 		get_tree().create_timer(FLIES, false).timeout.connect(_strike_it.bind(foe_id))
 		return
 	if not GameState.settings.reduce_motion:
@@ -271,7 +276,13 @@ func _land() -> void:
 		_strike_it(foe_id)
 
 
-## Theirs to hurt and to drive off, the hero's to fell (Battles.blow).
+## How far off the hero hears them.
+func _off_hero() -> float:
+	return global_position.distance_to(world.player.global_position)
+
+
+## Theirs to hurt and to drive off, the hero's to fell (Battles.blow); with no
+## hero there, nobody the better for it.
 func _strike_it(id: int) -> void:
 	var foe := instance_from_id(id) as Enemy
 	if foe == null or foe.dying or foe.faded or foe.state == EnemyState.PILE:
@@ -279,6 +290,9 @@ func _strike_it(id: int) -> void:
 	Juice.flash(foe.sprite)
 	world.fx.skills.impact(foe, global_position, SkillFx.IMPACT_ALPHA)
 	_struck = GameClock.played()
+	if not battle.joined:
+		Sound.play_off("hit_blunt" if kind == "shield" else "hit_blade", _off_hero())
+		return
 	var took := Battles.blow(GameState, foe.fighter)
 	dealt += took
 	# No number of theirs: seven of them hid the hero's.
@@ -287,19 +301,19 @@ func _strike_it(id: int) -> void:
 		battle.drive_off(foe)
 
 
-## The drill's picture `frame` at `foe`, mirrored for one on their left; a foe
-## straight above has their back and their arm.
-func _pose(foe: Enemy, frame: int) -> void:
+## The drill's picture of a blow at `foe`, drawn back or landing, mirrored for one
+## on their left; a foe straight above has their back and their arm.
+func _pose(foe: Enemy, landing: bool) -> void:
 	gait.halt()
 	var to := foe.global_position - global_position
 	facing = Gait.dir_of(to)
-	if facing == "up" or not sprite.sprite_frames.has_animation("task_down"):
+	if facing == "up":
 		sprite.play(Figures.pick(sprite.sprite_frames, "give", facing))
 		return
 	sprite.flip_h = to.x < 0.0
-	sprite.animation = "task_down"
+	sprite.animation = "task_down" if LANDS.has(kind) else "blow_down"
 	sprite.pause()
-	sprite.frame = frame
+	sprite.frame = LANDS.get(kind, 1) if landing else BACK_FRAME if LANDS.has(kind) else 0
 
 
 func _unposed() -> void:
@@ -317,10 +331,12 @@ func take_hit(_damage: int) -> int:
 	if doing != FIGHTS or now < _safe_until:
 		return 0
 	_safe_until = now + GRACE
-	hp -= 1
 	Juice.flash(sprite)
 	world.fx.skills.impact(self, global_position + Vector2.UP, SkillFx.IMPACT_ALPHA)
-	Sound.play("hit_blunt")
+	Sound.play_off("hit_blunt", _off_hero())
+	if not battle.joined:
+		return 0
+	hp -= 1
 	if hp <= 0:
 		_sit_down()
 	return 1

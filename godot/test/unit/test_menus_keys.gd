@@ -518,7 +518,7 @@ func test_the_barrel_takes_a_stack_or_everything_at_once() -> void:
 ## of the house has its page.
 func test_every_fixture_has_a_page_beside_its_list() -> void:
 	GameState.settlement.house = {"owned": true, "storage": {}}
-	for mode: String in ["storage", "workbench", "trophies", "nook", "stand"]:
+	for mode: String in ["storage", "workbench", "trophies", "nook"]:
 		var fixture := HomeScreen.new()
 		fixture.mode = mode
 		_open(fixture)

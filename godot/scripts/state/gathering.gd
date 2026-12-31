@@ -290,6 +290,11 @@ static func _kept_clear(map: MapData) -> Dictionary:
 	for portal: Vector2i in map.portals:
 		_mark(out, portal, DOOR_REACH)
 	_mark(out, map.spawn, DOOR_REACH)
+	# Where a hut or a lighthouse gone into may stand one day (Homes).
+	for id: String in Homes.all():
+		if Homes.of(id)["mapId"] == map.id and Homes.of(id).has("enter"):
+			for x in Homes.doorway(id).size.x:
+				_mark(out, Homes.doorway(id).position + Vector2i(x, 0), 0)
 	for waypoint: Dictionary in Interactables.waypoints():
 		if waypoint["mapId"] == map.id:
 			_mark(out, Vector2i(int(waypoint["arrival"]["x"]), int(waypoint["arrival"]["y"])), DOOR_REACH)

@@ -68,7 +68,7 @@ var rows: Dictionary[StringName, Dictionary] = {
 		"later": true,
 	},
 	&"fixture": {
-		"on": func(cell: Vector2i) -> bool: return RoomArt.at_home(world.map.id) and _tile_in_hand(cell) in Household.FIXTURES,
+		"on": func(cell: Vector2i) -> bool: return RoomArt.at_home(world.map.id) and _tile_in_hand(cell) in Household.FIXTURES and not _served_over(cell),
 		"use": _house_interact,
 	},
 	&"inn_bed": {
@@ -151,6 +151,12 @@ func takes(cell: Vector2i) -> StringName:
 		if rows[kind]["on"].call(cell):
 			return kind
 	return &""
+
+
+## Whether somebody behind the table on `cell` is spoken to over it: they come
+## before what lies on it (the castle's cook at work).
+func _served_over(cell: Vector2i) -> bool:
+	return is_inside_tree() and get_tree().get_nodes_in_group("npcs").any(func(villager: Npc) -> bool: return not villager.away and cell in Crowd.reached_on(villager.data))
 
 
 ## The cell of what lies at the hero's hand on another side than they face (a

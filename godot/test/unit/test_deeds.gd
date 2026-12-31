@@ -159,3 +159,47 @@ func test_the_reach_lit() -> void:
 	state.pack_changed()
 	assert_has(state.progression.deeds, "reach_lit")
 	assert_eq(int(state.pack.items.get("medal_reach_lit", 0)), 1)
+
+
+## Knock, Knock: every home of the Reach been in.
+func test_knock_knock() -> void:
+	var deed := _deed("every_door")
+	var homes: Array = Homes.all().keys()
+	assert_eq(Deeds.count(deed, state.hero, state.pack, state.progression), [0, homes.size()])
+	assert_eq(Deeds.line(deed, state.progression), deed["line"])
+	for home: String in homes.slice(1):
+		state.mark_seen(Homes.BEEN % home)
+	assert_false(Deeds.met(deed, state.hero, state.pack, state.progression), "one door still to knock at")
+	assert_eq(Deeds.line(deed, state.progression), "Doors left: %s 1." % Catalog.place_name(homes[0]))
+	state.mark_seen(Homes.BEEN % homes[0])
+	state.questing.note_deeds()
+	assert_has(state.progression.deeds, "every_door")
+	assert_eq(int(state.pack.items.get("medal_every_door", 0)), 1)
+
+
+## Four Suppers and All Year Round: one in each season; the village's own
+## supper counts for none.
+func test_a_banquet_and_a_feast_in_every_season() -> void:
+	for id: String in ["four_suppers", "whole_year"]:
+		var mark: String = {"four_suppers": Banquet.GIVEN, "whole_year": Almanac.EATEN}[id]
+		assert_eq(Deeds.count(_deed(id), state.hero, state.pack, state.progression), [0, 4], id)
+		for season: String in ["spring", "summer", "autumn"]:
+			state.mark_seen(mark % season)
+		assert_eq(Deeds.count(_deed(id), state.hero, state.pack, state.progression), [3, 4], id)
+		state.mark_seen(mark % "winter")
+		assert_true(Deeds.met(_deed(id), state.hero, state.pack, state.progression), id)
+
+
+## The Reach, Free: every camp freed; How They Grow: the last of five ages.
+func test_the_camps_and_the_animals() -> void:
+	var camps := _deed("free_reach")
+	for camp: Dictionary in Realm.camps():
+		assert_false(Deeds.met(camps, state.hero, state.pack, state.progression, state.settlement), camp["id"])
+		Realm.free_camp(camp["id"], state)
+	assert_true(Deeds.met(camps, state.hero, state.pack, state.progression, state.settlement))
+	var grown := _deed("how_they_grow")
+	assert_eq(Deeds.count(grown, state.hero, state.pack, state.progression, state.settlement), [0, Pets.AGES], "no animal yet")
+	Pets.adopt(state.settlement, "dog", "Biscuit", "russet")
+	assert_eq(Deeds.count(grown, state.hero, state.pack, state.progression, state.settlement), [1, Pets.AGES], "a puppy")
+	Pets.earn(state.settlement, 10000000)
+	assert_true(Deeds.met(grown, state.hero, state.pack, state.progression, state.settlement), "as big as they get")

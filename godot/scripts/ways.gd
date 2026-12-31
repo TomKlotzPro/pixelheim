@@ -124,7 +124,8 @@ static func place_of(target: Dictionary) -> String:
 ## Which way the hero faces arriving on `arrival` from `from_map`: away
 ## from the way back (the nearest portal there that leads to `from_map`),
 ## along the longer of the two ways first, onto open ground; else the way
-## they walked in (`facing`), else any way that's open.
+## they walked in (`facing`), else any way that's open, back out last of all
+## (a pool or a table stands right before some doors).
 static func arrival_facing(map: MapData, arrival: Vector2i, from_map: String, facing: Vector2) -> Vector2:
 	var back := NOWHERE
 	var best := INF
@@ -143,7 +144,8 @@ static func arrival_facing(map: MapData, arrival: Vector2i, from_map: String, fa
 		order.append_array([across, down] if absi(away.x) > absi(away.y) else [down, across])
 	order.append(Vector2i(facing))
 	order.append_array(STEPS)
-	for step: Vector2i in order:
+	var out := Vector2i.ZERO if back == NOWHERE else (back - arrival).sign()
+	for step: Vector2i in order.filter(func(one: Vector2i) -> bool: return one != out) + [out]:
 		if step != Vector2i.ZERO and open_ground(map, arrival + step):
 			return Vector2(step)
 	return facing

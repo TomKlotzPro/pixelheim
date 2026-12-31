@@ -172,22 +172,23 @@ func test_the_houses_the_ages_raise_stand_clear_of_everything_in_use() -> void:
 		var map := MapData.load_tiered("town", done, 1)
 		var kept := Hamlet.kept_on(map)
 		kept.merge(Yards.kept())
+		for home: String in Homes.all():
+			kept.erase(Homes.at(Homes.of(home)["door"]))
 		for house: Dictionary in entry.get("houses", []):
 			raised += 1
 			var corners: Array = house["rect"]
 			var rect := Rect2i(int(corners[0]), int(corners[1]), int(corners[2]) - int(corners[0]) + 1, int(corners[3]) - int(corners[1]) + 1)
 			var door := Vector2i(int(house["door"][0]), int(house["door"][1]))
-			assert_eq(map.tile_at(door), "door_shut", "age %d: the house at %s stands once the age is built" % [tier, rect])
+			assert_true(map.tile_at(door).begins_with("door"), "age %d: the house at %s stands once the age is built" % [tier, rect])
 			assert_false(Town.age_houses(done.slice(0, done.size() - 1)).has(door), "age %d: %s waits for the age's last project" % [tier, rect])
 			assert_eq(door.y, rect.end.y - 1, "age %d: %s's door on its bottom row, facing south" % [tier, rect])
-			assert_false(map.portals.has(door), "age %d: %s's door leads nowhere" % [tier, rect])
 			assert_true(map.is_walkable(door + Vector2i.DOWN), "age %d: %s's door opens onto open ground" % [tier, rect])
 			for cell in _cells(rect.grow(1)):
 				var tile := map.tile_at(cell)
 				if not rect.has_point(cell):
 					assert_false(tile.begins_with("roof") or tile.begins_with("door") or tile.begins_with("sign_"), "age %d: %s stands apart, not at %s" % [tier, rect, cell])
 					continue
-				assert_false(WorldTiles.is_walkable(tile), "age %d: %s blocks at %s" % [tier, rect, cell])
+				assert_eq(WorldTiles.is_walkable(tile), cell == door, "age %d: %s blocks at %s, but at its door" % [tier, rect, cell])
 				var ground := base.tile_at(cell)
 				assert_true(WorldTiles.is_walkable(ground) and ground not in Hamlet.WAYS, "age %d: %s on open ground, not %s at %s" % [tier, rect, ground, cell])
 				assert_false(base.tile_at(cell + Vector2i.UP).begins_with("door") or base.portals.has(cell), "age %d: %s on no door nor its step (%s)" % [tier, rect, cell])

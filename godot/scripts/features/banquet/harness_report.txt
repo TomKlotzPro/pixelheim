@@ -1,0 +1,3 @@
+# The evening of a banquet's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name.
+feast | who is in the castle's hall for the banquet, how many of them are seated, up by their places and dancing, how many things stand on the tables, whether the hero sits, and what is being said in the scene (`asks` at the question, `none` outside it)

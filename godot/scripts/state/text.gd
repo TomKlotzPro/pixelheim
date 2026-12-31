@@ -185,6 +185,8 @@ static func forget() -> void:
 	Interactables._doc = {}
 	Depths._floors = {}
 	Post._pieces = {}
+	Homes._rows = {}
+	Homes._beds = {}
 	Bestiary._found = {}
 	Bestiary._found_at_night = {}
 	generation += 1

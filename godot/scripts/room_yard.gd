@@ -12,7 +12,7 @@ extends Node2D
 
 ## The lands a yard may lie in, by their rows of the ground's inks
 ## (meadow.gdshaderinc's LAND_*); and the rock Morvax's forge is cut in.
-const LANDS := {"grass": 0, "snow": 6, "rock": -1}
+const LANDS := {"grass": 0, "mire": 5, "snow": 6, "ash": 7, "mine": 13, "wood": 14, "rock": -1}
 const ROCK := "res://assets/world/forge_rock.png"
 ## The light on that rock, at every hour the same: no day comes down there.
 const ROCK_LIGHT := Color(0.72, 0.65, 0.62)
@@ -31,6 +31,8 @@ const BLUE := Vector3(0.065, 0.095, 0.225)
 const BURNING := Vector3(0.24, 0.075, 0.07)
 ## The light that falls from its door at night, how far.
 const DOOR_REACH := 72.0
+## The radius of a corner that cuts one cell off a room's floor.
+const CUT := MapView.TILE / 0.586
 ## How the way to a door wears the grass, and round its step.
 const TRODDEN := 3.2
 const STEP := 5.0
@@ -45,8 +47,9 @@ var _hour := Color.WHITE
 var _within := Color.WHITE
 
 
-## The yard of a room `size` cells large, as its layout has it (`plan`).
-static func round_room(size: Vector2i, plan: Dictionary) -> RoomYard:
+## The yard of a room `size` cells large, as its layout has it (`plan`), its
+## `corners` cut by so many cells (Homes): the shade at its foot goes round them.
+static func round_room(size: Vector2i, plan: Dictionary, corners := 0) -> RoomYard:
 	var yard := RoomYard.new()
 	var corner := -Vector2.ONE * REACH * MapView.TILE
 	var whole := Vector2(size * MapView.TILE) - corner * 2.0
@@ -68,6 +71,8 @@ static func round_room(size: Vector2i, plan: Dictionary) -> RoomYard:
 	yard.dusk.set_shader_parameter("corner", corner)
 	yard.dusk.set_shader_parameter("dusk", float(plan.get("dusk", DUSK)))
 	yard.dusk.set_shader_parameter("walls", Vector4(WALLS[0], WALLS[1], size.x * MapView.TILE - WALLS[2], size.y * MapView.TILE - WALLS[3]))
+	if corners > 0:
+		yard.dusk.set_shader_parameter("bend", minf(corners * CUT + WALLS[0], (size.y * MapView.TILE - WALLS[1] - WALLS[3]) / 2.0))
 	yard.dusk.set_shader_parameter("dark", Vector3(MapView.DARK.r, MapView.DARK.g, MapView.DARK.b))
 	yard.add_child(_laid(corner, whole, yard.dusk))
 	var step := Vector2(_door(size, plan).x, size.y) * MapView.TILE - Vector2(0.0, WALLS[3])

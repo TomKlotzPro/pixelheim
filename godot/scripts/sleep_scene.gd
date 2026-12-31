@@ -132,6 +132,7 @@ class Lying extends Node2D:
 	## The last row of their head, in the world.
 	var chin := Vector2.ZERO
 	var _name := ""
+	var _family := ""
 	var _corner := Vector2.ZERO
 	var _rows := Vector2i.ZERO
 	var _open := Sprite2D.new()
@@ -141,8 +142,9 @@ class Lying extends Node2D:
 
 	func _init(bed: Dictionary, shirt: Texture2D) -> void:
 		_name = "covers_" + String(bed["name"]).trim_prefix("bed_")
-		var said := WorldArt.about(bed["family"], _name)
-		var foot := WorldArt.foot(bed["family"], _name)
+		_family = bed["family"]
+		var said := WorldArt.about(_family, _name)
+		var foot := WorldArt.foot(_family, _name)
 		var x := int(said["chin"][0])
 		_rows = Vector2i(int(said["chin"][1]), int(said["inside"][2]))
 		# Just over the bed, which sorts by its head (RoomsLayer.furnish), and
@@ -153,7 +155,7 @@ class Lying extends Node2D:
 		for part: Sprite2D in [_open, _body, _head, _covers]:
 			part.centered = false
 			part.region_enabled = true
-			part.texture = shirt if part in [_body, _head] else WorldArt.texture(bed["family"], _name).atlas
+			part.texture = shirt if part in [_body, _head] else WorldArt.texture(_family, _name).atlas
 			if part in [_body, _head]:
 				part.material = Npc.rim_material()
 			else:
@@ -178,7 +180,7 @@ class Lying extends Node2D:
 	## `sprite` shows that frame's rows under the chin, from `down` of them on, as
 	## if slid down by as many.
 	func _part(sprite: Sprite2D, frame: int, down: int, tall: int) -> void:
-		var whole := WorldArt.texture("furniture", _name, frame).region
+		var whole := WorldArt.texture(_family, _name, frame).region
 		sprite.visible = tall > down
 		sprite.region_rect = Rect2(whole.position + Vector2(0, _rows.x), Vector2(whole.size.x, tall - down))
 		sprite.position = _corner + Vector2(0, _rows.x + down)

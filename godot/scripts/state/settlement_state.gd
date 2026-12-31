@@ -31,6 +31,10 @@ var realm := {}
 ## The hero's animals (Pets): {own: {kind: {name, coat, xp}}, with: kind};
 ## saved only once there is one.
 var pets := {}
+## The banquets of the castle's hall (Banquet): the one signed for ({menu, day}),
+## how many were `held`, and the `last` ({menu, day, plate: the hero never
+## came}); saved only once there is one.
+var banquet := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -49,6 +53,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.wishes = data.get("wishes", {}).duplicate()
 	town.realm = data.get("realm", {}).duplicate(true)
 	town.pets = data.get("pets", {}).duplicate(true)
+	town.banquet = data.get("banquet", {}).duplicate(true)
 	return town
 
 
@@ -71,3 +76,5 @@ func write_into(state: Dictionary) -> void:
 		state["realm"] = realm.duplicate(true)
 	if not pets.is_empty():
 		state["pets"] = pets.duplicate(true)
+	if not banquet.is_empty():
+		state["banquet"] = banquet.duplicate(true)

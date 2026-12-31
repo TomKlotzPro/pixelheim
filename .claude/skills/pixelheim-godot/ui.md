@@ -107,6 +107,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 ## A list that scrolls, a card that pages
 
 - A `GoodsPage` and a ledger do both by themselves.
+- What is dragged on a page of the book is a `Carry`: `_lifts` says what a row gives, `_worn_at` what a place on the figure takes. Every drag has a button or a key that does the same.
 - Elsewhere: `Layout.reader(label, width)` makes the window and `Layout.read` fills it, `Layout.lined(scroll)` ends it on a whole line, `Layout.paging(scroll, event)` comes first in `_command` (the page keys, a pad's right stick, the wheel), and `Layout.footer_for` names the key only when there is more to read.
 - Page Up, Page Down and the right stick page (`Controls.paged`). The shoulder buttons are the fight's.
 - Up from the first row is the last, down from the last the first.

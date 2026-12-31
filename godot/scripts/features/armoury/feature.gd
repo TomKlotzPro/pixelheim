@@ -1,13 +1,11 @@
 extends Feature
 ## areas: rooms +town_house*
-## The hero's gear at home: E on an armour stand (ArmourStands) hangs there all
-## one wears, or opens its page once it is dressed; E on the armoury's straw
-## dummy, or on a base with no stand on it yet, what there is to say of it. In
-## the harness, `--spare`
-## puts pieces in the pack that nobody wears, `--hung` outfits on the stands,
-## and the report says what is where (kept=, stands=). The rules are
-## Household's, the page HomeScreen's; its flows are in
-## tools/flows.d/armoury.txt.
+## The hero's gear at home: E on an armour stand (ArmourStands) opens its page,
+## dressed or bare; E on the armoury's straw dummy, or on a base with no stand
+## on it yet, says what there is to say of it. In the harness, `--spare` puts
+## pieces in the pack that nobody wears, `--hung` outfits on the stands, and the
+## report says what is where (kept=, stands=). The rules are Household's, the
+## page StandScreen; its flows are in tools/flows.d/armoury.txt.
 
 
 ## The straw dummy at the end of the armoury's red cloth, and the stone bases
@@ -44,15 +42,9 @@ func interact(world: World, cell: Vector2i) -> bool:
 			DUMMY: world.messages.flash(Text.t("Straw, and full of holes. Every one of them was going to be the last."))
 			BASE: world.messages.flash(Text.t("A stone base, and nobody on it. The armour stands are at Odo's, with the things for your home."))
 			_: return false
-	elif GameState.household.hang_outfit(index):
-		Sound.play("unequip")
-		ArmourStands.dress(world.view)
-		world.messages.flash(Text.t("The whole outfit, hung up. You feel lighter, and a little underdressed."))
-	elif GameState.household.on_stand(index).is_empty():
-		world.messages.flash(Text.t("A wooden figure, just your height. Come back wearing something, and it'll keep it for you."))
 	else:
-		var page := HomeScreen.new()
-		page.mode = "stand"
+		var page := StandScreen.new()
+		page.world = world
 		page.stand = index
 		world.add_child(page)
 	return true

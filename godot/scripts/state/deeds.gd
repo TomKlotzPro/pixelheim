@@ -5,7 +5,8 @@ class_name Deeds
 ## whole set worn, the whole bestiary met, every letter delivered, every
 ## settler home; and the Post's (PIX-326): every thread tied, fifty pieces
 ## delivered, every waystation's lamp lit; and the burnt steads' five
-## keepsakes carried home (PIX-448). Each one done stays done
+## keepsakes carried home (PIX-448); every home been in, a banquet and a feast
+## in each season, every camp freed, an animal grown up. Each one done stays done
 ## (ProgressionState.deeds) and brings a medal home for the trophy shelf.
 ## (Ten Below and Thirty Below,
 ## the Deep Hunt's, left with the old saves that could hold them, PIX-319.)
@@ -78,4 +79,40 @@ static func count(deed: Dictionary, hero: HeroState, pack: InventoryState, progr
 			# What the Fire Missed (PIX-448): the burnt steads' keepsakes home.
 			var keepsakes := Quests.keepsakes()
 			return [keepsakes.filter(func(quest: Dictionary) -> bool: return progression.quests.get(quest["id"], {}).get("done", false)).size(), keepsakes.size()]
+		"homes":
+			# Knock, Knock: every home been in (Homes).
+			return _had(Homes.all().keys(), Homes.BEEN, progression)
+		"banquets":
+			# Four Suppers: a banquet given in each season.
+			return _had(Banquet.data()["menus"].filter(func(menu: Dictionary) -> bool: return menu.has("season")).map(func(menu: Dictionary) -> String: return menu["season"]), Banquet.GIVEN, progression)
+		"feasts":
+			# All Year Round: a bite at the square's feast of each season.
+			return _had(Almanac.data()["seasons"].keys(), Almanac.EATEN, progression)
+		"camps":
+			# The Reach, Free: every camp of the realm freed.
+			var reach := SettlementState.new() if settlement == null else settlement
+			return [Realm.camps().filter(func(camp: Dictionary) -> bool: return Realm.is_free(camp["id"], reach)).size(), Realm.camps().size()]
+		"grown":
+			# How They Grow: the age of the hero's oldest animal, of the five.
+			var ages: Array = [] if settlement == null else Pets.data()["kinds"].filter(func(kind: Dictionary) -> bool: return Pets.owns(settlement, kind["id"])).map(func(kind: Dictionary) -> int: return Pets.age(settlement, kind["id"]) + 1)
+			return [0 if ages.is_empty() else ages.max(), Pets.AGES]
 	return [0, 1]
+
+
+## How many of `ids` the story's ledger holds, each written there as `mark`.
+static func _had(ids: Array, mark: String, progression: ProgressionState) -> Array:
+	return [ids.filter(func(id: String) -> bool: return mark % id in progression.story_seen).size(), ids.size()]
+
+
+## What the journal says under `deed`: what it asks, or, once some of the homes
+## have been in, where the next doors are and how many wait elsewhere.
+static func line(deed: Dictionary, progression: ProgressionState) -> String:
+	var homes: Array = Homes.all().keys() if deed["kind"] == "homes" else []
+	var left := homes.filter(func(id: String) -> bool: return Homes.BEEN % id not in progression.story_seen)
+	if left.is_empty() or left.size() == homes.size():
+		return Text.t(deed["line"])
+	var place := Catalog.place_name(left[0])
+	var here := left.filter(func(id: String) -> bool: return Catalog.place_name(id) == place).size()
+	if here == left.size():
+		return Text.t("Doors left: %s %d.") % [place, here]
+	return Text.t("Doors left: %s %d, elsewhere %d.") % [place, here, left.size() - here]

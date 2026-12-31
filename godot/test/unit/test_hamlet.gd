@@ -293,8 +293,8 @@ func test_boats_ride_still_with_reduce_motion() -> void:
 			assert_ne(map.tile_at(Vector2i(floori(x / 16.0), floori((at.y + 8.0) / 16.0))), "dock", "a boat at %s clear of the jetty at x %d" % [at, x])
 
 
-## Greyhold's fort lived in (PIX-399): its barracks, stable and smithy stand
-## with their doors shut, its keep's door still opens on the keep, and
+## Greyhold's fort lived in (PIX-399): its keep's door opens on the keep (the
+## others' on their homes: test_homes), and
 ## whoever holds it (the turncoats, the garrison once Ulla's "The
 ## Turncoats" is handed in) lays all its dressing where it says, in no
 ## one's way, no way closed, the banners in their colours, off the windows
@@ -304,8 +304,6 @@ func test_greyhold_fort_lived_in() -> void:
 	var map := MapData.load_by_id("greyhold")
 	var houses := MapHouses.houses(map.grid)
 	assert_eq(houses.size(), 5, "the keep, the cottage, the barracks, the stable and the smithy")
-	for door: Vector2i in [Vector2i(30, 7), Vector2i(45, 7), Vector2i(40, 22)]:
-		assert_eq(map.tile_at(door), "door_shut", "%s shut: no room behind it" % door)
 	assert_eq(map.tile_at(Vector2i(37, 12)), "door", "the keep's door opens")
 	assert_true(map.portals.has(Vector2i(37, 12)))
 	var kept := Hamlet.kept_on(map)

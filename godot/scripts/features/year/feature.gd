@@ -71,7 +71,9 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if not _served(world, cell):
 		return false
 	var day := Gathering.day_of(GameState.world.steps)
-	var treat: String = Almanac.data()["seasons"][Almanac.season(day)]["feast"]["treat"]
+	var season := Almanac.season(day)
+	var treat: String = Almanac.data()["seasons"][season]["feast"]["treat"]
+	GameState.mark_seen(Almanac.EATEN % season)
 	GameState.settlement.house["feast"] = day
 	GameState.pack.add_item(treat)
 	var gains := Gains.none()

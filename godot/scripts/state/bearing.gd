@@ -523,11 +523,11 @@ static func _doors_of(map_id: String) -> Dictionary:
 	return _doors.get(CASTLE if map_id == RoomArt.HOME and Crowning.lives_in_castle(GameState.settlement) else map_id, {})
 
 
-## Each named map's doors, the castle's by its own name.
+## Each named map's doors and each home's, the castle's by its own name.
 static func _learn_doors() -> void:
 	if not _doors.is_empty():
 		return
-	for map_id: String in Catalog._data()["places"].keys() + [CASTLE]:
+	for map_id: String in Catalog._data()["places"].keys() + [CASTLE] + Homes.all().keys():
 		var doors := {}
 		var data := MapData.load_by_id(map_id)
 		if data == null:

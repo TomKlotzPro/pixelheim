@@ -187,6 +187,12 @@ static func tent_on(on: CanvasItem, center: Vector2) -> void:
 	stamp(on, "camp", colours()[0], Rect2((center - size / 2.0).ceil(), size))
 
 
+## Its company out in the field: its standard planted, the middle on `center`.
+static func company_on(on: CanvasItem, center: Vector2) -> void:
+	var shape: Array = MapGround.STAMPS["standard"]
+	standard_on(on, (center - Vector2(shape[1], shape[2]) / 2.0).ceil())
+
+
 ## Its standard, the top left corner on `corner`.
 static func standard_on(on: CanvasItem, corner: Vector2) -> void:
 	var shape: Array = MapGround.STAMPS["standard"]

@@ -127,6 +127,26 @@ static func drawn(sprite: String) -> bool:
 	return PETS.has(sprite) or FigureArt.table("folk/folk.json").has(sprite)
 
 
+## A head on a pillow in the sheet of them all (tools/hand/folk.py's abed.png), so
+## many looks a line, each with its eyes open, then shut.
+const PILLOW := Vector2i(24, 18)
+const ABED := 8
+static var _pillowed := {}
+
+
+## `sprite`'s head on a pillow, as SleepScene.Lying takes one: its eyes open, then
+## shut, each in a cell of the hero's size, its chin where the hero's is.
+static func pillowed(sprite: String) -> Texture2D:
+	if not _pillowed.has(sprite):
+		var at := FigureArt.table("folk/folk.json").keys().find(sprite)
+		var heads := Ink.sheet(preload("res://assets/world/folk/abed.png"))
+		var strip := Image.create(2 * HeroArt.CELL, HeroArt.CELL, false, Image.FORMAT_RGBA8)
+		for eyes in 2:
+			strip.blit_rect(heads, Rect2i(Vector2i(at % ABED * 2 + eyes, at / ABED) * PILLOW, PILLOW), Vector2i(eyes * HeroArt.CELL + (HeroArt.CELL - PILLOW.x) / 2, HeroArt.CHIN - PILLOW.y))
+		_pillowed[sprite] = ImageTexture.create_from_image(strip)
+	return _pillowed[sprite]
+
+
 ## What a spec looks like, as one string: two looks are the same only where
 ## they draw the same.
 static func look_of(spec: Dictionary) -> String:

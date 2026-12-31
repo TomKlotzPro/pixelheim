@@ -225,9 +225,15 @@ func step_shop() -> void:
 
 
 func step_home() -> void:
-	# Pair with `--map town_house`; `--mode storage|workbench|trophies|nook`.
+	# Pair with `--map town_house`; `--mode storage|workbench|trophies|nook|stand`.
 	GameState.settlement.house["owned"] = true
 	var mode: String = flags.value("--mode", "storage")
+	if mode == "stand":
+		var page := StandScreen.new()
+		page.world = world
+		world.add_child(page)
+		await h.get_tree().create_timer(0.3).timeout
+		return
 	# The workbench fitted, as the shelf's E does: without it a craft is refused (trade.at_station).
 	if mode == "workbench":
 		GameState.settlement.house["workbench"] = true
@@ -236,6 +242,38 @@ func step_home() -> void:
 	screen.mode = mode
 	world.add_child(screen)
 	await h.get_tree().create_timer(0.3).timeout
+
+
+## The mouse, as a hand moves it: pressed, a few steps to each point, let go.
+func step_drag() -> void:
+	var path := Array(flags.value("--drag").split("/", false))
+	var at := Vector2.ZERO
+	for index in path.size():
+		if path[index] == "hold":
+			return
+		var pair := String(path[index]).split_floats(",")
+		var to := Vector2(pair[0], pair[1])
+		if index == 0:
+			at = to
+			_mouse(at, true)
+		for step in 6 if index > 0 else 0:
+			_mouse(at.lerp(to, (step + 1) / 6.0))
+			await h.get_tree().process_frame
+		at = to
+	_mouse(at, false)
+	await h.get_tree().create_timer(0.4).timeout
+
+
+func _mouse(at: Vector2, down: Variant = null) -> void:
+	var event: InputEventMouse = InputEventMouseMotion.new() if down == null else InputEventMouseButton.new()
+	event.device = h.DEVICE
+	event.position = at
+	event.global_position = at
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if down != false else 0
+	if event is InputEventMouseButton:
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+	h.get_viewport().push_input(event, true)
 
 
 func step_hall() -> void:

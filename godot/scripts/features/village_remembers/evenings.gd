@@ -5,7 +5,8 @@ class_name Evenings
 ## says who they are: Bram leans on Sela's bar, Loras tries his ballad on her
 ## regulars, Ana is out with the dog, Old Tomas visits his favourite lamp,
 ## Mira looks at the colours, Aske keeps a last lamp for later. They used to
-## go indoors at dark like everyone, and couldn't be found till morning. A
+## go indoors at dark like everyone, and couldn't be found till morning. At
+## eleven they go home to bed, like the rest (Homes). A
 ## place that `needs` a building waits for it. Folk stands them there,
 ## Bearing and the map point there once they are (`at`), and whoever the
 ## hero's lead or a letter in the satchel waits on stays up too
@@ -14,13 +15,21 @@ class_name Evenings
 
 ## The steps from six in the morning to well after dark.
 const FALLEN := 900
+## The minute of the night an evening is over.
+const TILL := 23 * 60
+
+
+## Whether `steps` is an hour to be out: from dark to eleven.
+static func hour(steps: float) -> bool:
+	var minute := DayNight.minute_of(steps)
+	return DayNight.is_night(steps) and minute >= 12 * 60 and minute < TILL
 
 
 ## Whether `npc` (the villagers' data) is out this evening, at `steps`: dark,
 ## on no night of the story's own, and not on the square for the day an
 ## answer brought them there (Choices.seated).
 static func out(npc: Dictionary, progression: ProgressionState, settlement: SettlementState, steps: float) -> bool:
-	return DayNight.is_night(steps) and goes(npc, progression, settlement, Gathering.day_of(steps))
+	return hour(steps) and goes(npc, progression, settlement, Gathering.day_of(steps))
 
 
 ## The same whatever the hour: whether they go out on the evening of `day`.
@@ -60,7 +69,7 @@ static func moved(npc: Dictionary) -> Dictionary:
 
 
 ## Those of the town who come to the room `map_id` for the evening, each a
-## `guest`: Folk shows them after dark alone. `living` is the town's own
+## `guest`: Folk shows them at that `hour` alone. `living` is the town's own
 ## folk today (Npcs.on_map).
 static func guests(map_id: String, living: Array, progression: ProgressionState, settlement: SettlementState, day: int) -> Array:
 	return living.filter(func(npc: Dictionary) -> bool:

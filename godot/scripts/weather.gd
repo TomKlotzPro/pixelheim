@@ -370,17 +370,17 @@ static func village_rains() -> bool:
 
 ## Whether `map` is a village house whose roof hears the village's weather
 ## (PIX-414): its rain, and a storm's thunder and flashes at its windows
-## (PIX-491). The castle's rooms are off its hall.
+## (PIX-491).
 static func under_roof(map: MapData) -> bool:
-	return map != null and (map.id.begins_with("town_") or map.id in RoomArt.WINGS) and village_rains()
+	return map != null and RoomArt.in_village(map.id) and village_rains()
 
 
 ## Whether `map`'s lamps and windows are lit at `steps`, its sparrows gone to
 ## roost and its herd asleep (MapView.set_night): at night, under a storm as
-## dark as one, on the evening of the four gifts, and at every hour in a room with no window, as its light is
+## dark as one, on the evening of the four gifts and at a banquet, and at every hour in a room with no window, as its light is
 ## (LightRig, PIX-582: Morvax's candles burned by day with no halo).
 static func lamps_lit(map: MapData, steps: float) -> bool:
-	return DayNight.is_night(steps) or map.id in RoomArt.WINDOWLESS or FourGifts.on_in(map.id, GameState) \
+	return DayNight.is_night(steps) or map.id in RoomArt.WINDOWLESS or FourGifts.on_in(map.id, GameState) or BanquetHall.on_in(map.id, GameState) \
 		or (storm_at(steps) >= Storm.STRIKES_FROM and (rains_in(map, air_at(map, map.spawn)) or under_roof(map)))
 
 

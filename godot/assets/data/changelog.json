@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.530.0",
+      "date": "2026-12-31",
+      "codename": "Knock, Knock",
+      "notes": [
+        "Every front door opens: forty-two houses, in the village and in the towns beyond it, nearly all with a room made for whoever lives there (a few are still unpacking). By day somebody is usually in; at night they come home, sit down to eat and sleep in their own bed. E reads what lies about",
+        "The day you send your company to a small camp, go there: they're already at it. One blow and you're with them, the camp is freed on the spot, and part of what was in it is yours. Stay away and they settle it in the night, as before",
+        "Banquets are signed for at the council table: six menus, one of them for each season. The kitchen starts in the morning, the hall is laid at five, and at seven the whole village sits down. There are toasts, somebody sings, and what you ate does you good until the next evening",
+        "The armour stands are drawn again: an oak post, a linen bust, the shield leaning on the base. On their page, you drag a piece from the pack to the stand, and back",
+        "Five feats more in the journal, each with its medal: go in by every door in the Reach, give a banquet in each season, eat at each season's feast on the square, free every camp, see an animal all the way grown",
+        "Whoever spends the evening out goes home to bed at eleven"
+      ]
+    },
+    {
       "version": "0.529.0",
       "date": "2026-12-31",
       "codename": "The Four Seasons",

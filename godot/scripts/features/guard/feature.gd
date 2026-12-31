@@ -59,9 +59,10 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
-## Whether `cell` is the castle's council table, and theirs to sit at.
+## Whether `cell` is the castle's council table: before the crown, for its
+## banquets alone.
 static func _table(world: World, cell: Vector2i) -> bool:
-	return GameState.has_seen(Crowning.CROWNED) and RoomArt.in_hall(world, "table_council").has_point(cell)
+	return RoomArt.in_hall(world, "table_council").has_point(cell)
 
 
 # --- The report's fields, by name ---------------------------------------------

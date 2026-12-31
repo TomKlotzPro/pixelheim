@@ -11,6 +11,7 @@ func before_each() -> void:
 	Controls.apply({})
 	GameState.new_game("Tester", "warrior")
 	GameState.settlement.town_tier = 4
+	GameState.mark_seen(Crowning.CROWNED)
 
 
 func after_each() -> void:
@@ -92,7 +93,7 @@ func test_a_click_and_the_pad_turn_the_ribbons() -> void:
 	pad.button_index = JOY_BUTTON_DPAD_RIGHT
 	pad.pressed = true
 	screen._command(pad).call()
-	assert_eq(screen.tab, CouncilScreen.GUARD, "round to the first")
+	assert_eq(screen.tab, CouncilScreen.TABLE, "round to the first")
 	pad.button_index = JOY_BUTTON_DPAD_LEFT
 	screen._command(pad).call()
 	assert_eq(screen.tab, CouncilScreen.REALM, "and back")
@@ -108,3 +109,22 @@ func test_every_ribbon_shows_all_it_has() -> void:
 		screen._switch(ribbon)
 		assert_true(screen.rows.slice(int(screen.marks["list"]["rows"])).all(func(row: Dictionary) -> bool: return row.get("done", false)), CouncilScreen.RIBBONS[ribbon])
 	assert_eq(_ids()[0], "flag")
+
+
+## A castle's owner without the crown signs for banquets, and has no other ribbon;
+## the one signed for keeps its place, with its evening.
+func test_a_banquet_is_signed_for_before_the_crown_too() -> void:
+	GameState.new_game("Tester", "warrior")
+	GameState.settlement.town_tier = 4
+	GameState.settlement.house = {"owned": true, "tier": 4, "storage": {}}
+	_table(900)
+	assert_eq(screen.tab, CouncilScreen.TABLE)
+	assert_eq(screen.sheet("tabs").get_child_count(), 0, "nothing to turn to")
+	assert_eq(_ids(), ["supper", "summer"], "the crown's own is for a crowned head")
+	_press(&"interact")
+	_press(&"interact")
+	assert_eq(GameState.pack.gold, 700)
+	assert_eq([screen.rows[0]["note"], screen.rows[0]["done"]], ["TONIGHT AT SEVEN", true])
+	assert_true(screen._info().begins_with("Tonight at seven: the Village Supper."), screen._info())
+	_press(&"move_right")
+	assert_eq(screen.tab, CouncilScreen.TABLE)

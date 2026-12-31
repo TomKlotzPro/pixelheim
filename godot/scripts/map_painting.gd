@@ -294,8 +294,15 @@ func _framed_box(framed: Dictionary) -> Rect2:
 	return Rect2(_center(framed["cell"]), Vector2.ZERO).grow(floorf((mark_px() + float(framed["frame"])) / 2.0) + 2.0)
 
 
+## Where the company's standard goes: beside the goal's diamond, where that leads
+## to them.
+func _company_at() -> Vector2:
+	var cell := places.company_cell()
+	return _center(cell) + (Vector2(mark_px() + 4.0, -2.0) if cell == places.goal_cell() else Vector2.ZERO)
+
+
 ## Every mark drawn on the page as the box it covers: the waypoints', the shut
-## gates', the lairs', the crown's tents, the post's, the forgetter's, the
+## gates', the lairs', the crown's tents, its company's, the post's, the forgetter's, the
 ## hero's and the quest givers', the goal's and the story's diamonds, and the
 ## chosen waypoint's ring at its widest and its tag.
 func mark_boxes() -> Array[Rect2]:
@@ -313,6 +320,8 @@ func mark_boxes() -> Array[Rect2]:
 	var boxes: Array[Rect2] = []
 	if home:
 		boxes.append(_hero_box().grow(1.0))
+	if places.company_cell() != Bearing.NOWHERE:
+		boxes.append(Rect2(_company_at(), Vector2.ZERO).grow(floorf(mark / 2.0) + 2.0))
 	if sees_folk():
 		for villager in MapPlaces.givers(world):
 			marked.append(Vector2i((villager.position / 16.0).floor()) + at_of(world.map.id))
@@ -433,6 +442,8 @@ func _draw() -> void:
 	var mark := mark_px()
 	for cell in places.camps():
 		MapCountry.tent_on(self, _center(cell))
+	if places.company_cell() != Bearing.NOWHERE:
+		MapCountry.company_on(self, _company_at())
 	# Every waypoint where it stands, greyed until it's open.
 	for entry: Dictionary in places.waypoints():
 		_stamp(_center(entry["cell"]), "open" if MapPlaces.is_open(entry["waypoint"]) else "closed")

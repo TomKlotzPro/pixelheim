@@ -246,7 +246,7 @@ func _reentry() -> void:
 ## the report's rooms= sums them up: furnished 15/15 stairs keep,observatory.
 func _rooms() -> void:
 	var start: String = world.map.id
-	var order: Array = (RoomArt.ROOMS + RoomArt.WINGS).filter(func(id: String) -> bool: return id != start)
+	var order: Array = (RoomArt.ROOMS + RoomArt.WINGS + Homes.all().keys()).filter(func(id: String) -> bool: return id != start)
 	if RoomArt.is_room(start):
 		order.append(start)
 	var furnished := 0
