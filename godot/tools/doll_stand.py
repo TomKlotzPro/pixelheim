@@ -233,7 +233,8 @@ def gloves(p):
 LEANS = {"sword": ((88, 80), (85.4, 156), False), "dagger": ((88, 84), (86.8, 131), False), "rapier": ((88.4, 80), (82, 157), False), "greatsword": ((59.6, 3), (94.4, 115), True),
          "axe": ((88.8, 80), (83, 154), True), "hammer": ((88.8, 80), (83, 150), True), "mace": ((88.8, 80), (84.4, 154), True), "crossbow": ((89.6, 78), (84.2, 148), True),
          "bow": ((77, 41), (74.4, 145), False), "staff": ((82, 34), (93, 157), False), "spear": ((79, 10), (93, 157), False), "scythe": ((84, 17), (94, 157), False), "wand": ((69, 56), (91.8, 105), False)}
-HOLDER = 61  # the column it stands in
+HOLDER = 61  # the column it stands in, or a little nearer the stand for a wide one
+LEFT, TOP, RIGHT = 42, 26, 185  # of the room beside the stand: what it wears is told to the left and the right of it, and its title above (StandScreen)
 RAISED = {"dagger": 26, "wand": 20}  # short ones, held higher
 LEVEL = ("hammer", "crossbow")  # their head is drawn level whatever the haft leans, and would tip if it were turned with it
 
@@ -252,15 +253,12 @@ def straight(name):
             x, y = dx * math.cos(turn) - dy * math.sin(turn), dx * math.sin(turn) + dy * math.cos(turn)
         return cx + (-x if name == "scythe" else x), cy + (-y if over else y)
     to = lambda pts: [(*at(*q[:2]), *q[2:]) for q in pts]
-
-    def swept(pts, *w):  # a haft: no bend left in it
-        pts = [(cx if abs(x - cx) < 3.2 else x, y) for x, y in to(pts)]
-        return brush(dense(pts), *w)
+    plumb = lambda pts, near: [(cx if abs(x - cx) < near else x, y) for x, y in to(pts)]  # no bend left in a haft, nor in a bow's string
 
     def boxed(x, y, w, h):
         a, b = at(x + w / 2, y + h / 2)
         return box(round(a - w / 2), round(b - h / 2), w, h)
-    turned = dict(poly=lambda *pts: poly(*to(pts)), fill=lambda pts: fill(to(pts)), brush=swept, stroke=lambda pts: stroke(to(pts)),
+    turned = dict(poly=lambda *pts: poly(*to(pts)), fill=lambda pts: fill(to(pts)), brush=lambda pts, *w: brush(dense(plumb(pts, 3.2)), *w), stroke=lambda pts: stroke(plumb(pts, 1.2 if name == "bow" else 0)),
                   oval=lambda x, y, *r: oval(*at(x, y), *r), box=boxed)
     p = d.sheet()
     with mock.patch.multiple(d, **turned):
@@ -275,11 +273,12 @@ def in_holder(name):
     def paint(p):
         px, middle = straight(name)
         foot = FLOOR - 4 - RAISED.get(name, 0)
-        down = max(foot - max(y for _, y in px), 9 - min(y for _, y in px))  # a long haft is cut to the page
-        ring(p, FLOOR - 4, 9.4, 2.6, 2, d.BLACK, HOLDER)
-        cel(p, box(HOLDER - 2, foot - 4, 4, FLOOR - foot), d.BLACK, turn=1)
-        p.px.update({(x + HOLDER - middle, y + down): c for (x, y), c in px.items() if y + down < foot})
-        s = cel(p, fill([(HOLDER - 5, foot - 11, 1), (HOLDER + 5, foot - 11, 1), (HOLDER + 3.6, foot, 1), (HOLDER - 3.6, foot, 1)]), d.BLACK, turn=2)
+        down = max(foot - max(y for _, y in px), TOP - min(y for _, y in px))  # a long haft is cut to the page
+        column = max(HOLDER, LEFT + middle - min(x for x, _ in px))
+        ring(p, FLOOR - 4, 9.4, 2.6, 2, d.BLACK, column)
+        cel(p, box(column - 2, foot - 4, 4, FLOOR - foot), d.BLACK, turn=1)
+        p.px.update({(x + column - middle, y + down): c for (x, y), c in px.items() if y + down < foot})
+        s = cel(p, fill([(column - 5, foot - 11, 1), (column + 5, foot - 11, 1), (column + 3.6, foot, 1), (column - 3.6, foot, 1)]), d.BLACK, turn=2)
         p.put({q for q in s if q[1] == min(r[1] for r in s)}, d.BLACK[0])
     return paint
 
@@ -321,6 +320,7 @@ def leant(at, art):
     out = {}
     for shape in [*d.SHIELDS, "orb", "lamp", "jar"]:
         mine = [name for name in at if name.split("_")[0] == "shield/" + shape]
-        dx, dy = (-13, -12) if shape == "mantle" else (10, FLOOR - max(art[name].getbbox()[3] for name in mine))
+        right, low = (max(art[name].getbbox()[i] for name in mine) for i in (2, 3))
+        dx, dy = (-13, -12) if shape == "mantle" else (min(10, RIGHT - right), FLOOR - low)
         out.update({name: [at[name][0] + dx, at[name][1] + dy] for name in mine})
     return out

@@ -1707,11 +1707,11 @@
     73
    ],
    "stand/weapon/axe_metal": [
-    37,
+    42,
     72
    ],
    "stand/weapon/axe_rest": [
-    36,
+    41,
     71
    ],
    "stand/weapon/hammer_metal": [
@@ -1740,18 +1740,18 @@
    ],
    "stand/weapon/staff_metal": [
     56,
-    9
+    26
    ],
    "stand/weapon/staff_rest": [
     49,
-    8
+    25
    ],
    "stand/weapon/wand_metal": [
-    36,
+    42,
     64
    ],
    "stand/weapon/wand_rest": [
-    35,
+    41,
     63
    ],
    "stand/weapon/greatsword_metal": [
@@ -1764,11 +1764,11 @@
    ],
    "stand/weapon/spear_metal": [
     56,
-    9
+    26
    ],
    "stand/weapon/spear_rest": [
     51,
-    8
+    25
    ],
    "stand/weapon/mace_metal": [
     43,
@@ -1788,18 +1788,18 @@
    ],
    "stand/weapon/scythe_metal": [
     64,
-    9
+    26
    ],
    "stand/weapon/scythe_rest": [
     51,
-    8
+    25
    ],
    "stand/weapon/crossbow_metal": [
-    37,
+    42,
     90
    ],
    "stand/weapon/crossbow_rest": [
-    36,
+    41,
     74
    ],
    "shield/buckler": [
@@ -1843,11 +1843,11 @@
     98
    ],
    "shield/tome": [
-    137,
+    134,
     116
    ],
    "shield/tome_mark": [
-    136,
+    133,
     107
    ],
    "shield/door": [
