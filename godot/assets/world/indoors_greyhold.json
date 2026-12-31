@@ -1,0 +1,17 @@
+{
+  "bed_lad": {"at": [942, 0, 22, 42], "frames": 1, "foot": [11, 41], "cells": [1, 2]},
+  "bed_sergeant": {"at": [854, 0, 22, 44], "frames": 1, "foot": [11, 43], "cells": [1, 2]},
+  "bell_helmet": {"at": [304, 208, 22, 35], "frames": 1, "foot": [11, 34], "cells": [1, 1]},
+  "broom_corner": {"at": [66, 208, 38, 40], "frames": 1, "foot": [19, 39], "cells": [2, 1]},
+  "covers_lad": {"at": [0, 208, 22, 42], "frames": 3, "foot": [11, 41], "cells": [1, 2], "chin": [11, 17], "inside": [5, 16, 32]},
+  "covers_sergeant": {"at": [876, 0, 22, 44], "frames": 3, "foot": [11, 43], "cells": [1, 2], "chin": [11, 19], "inside": [5, 16, 34]},
+  "desk_roll": {"at": [326, 208, 54, 34], "frames": 4, "foot": [27, 33], "cells": [3, 1], "flame": [43, 8]},
+  "hearth_sergeant": {"at": [320, 0, 58, 66], "frames": 6, "foot": [29, 65], "cells": [3, 1], "flame": [28, 54], "candles": [[48, 23]], "smoke": [28, 6], "burns": "hearth"},
+  "leek_parade": {"at": [668, 0, 86, 52], "frames": 1, "foot": [43, 51], "cells": [5, 1]},
+  "pegs_two": {"at": [158, 208, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 0], "hung": true},
+  "roll_board": {"at": [212, 208, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 0], "hung": true},
+  "rug_rags": {"at": [754, 0, 100, 46], "frames": 1, "foot": [50, 45], "cells": [6, 3], "flat": true},
+  "sergeant": {"at": [0, 0, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "sergeant"},
+  "table_three": {"at": [104, 208, 54, 38], "frames": 1, "foot": [27, 37], "cells": [3, 2]},
+  "window_sill": {"at": [266, 208, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true, "panes": [8, 10, 22, 8]}
+}

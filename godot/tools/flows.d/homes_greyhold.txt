@@ -1,0 +1,3 @@
+# Greyhold's houses (homes_greyhold.json): the sergeant calls the roll, and somebody is left there when he isn't.
+homes-greyhold-roll | --map home_sergeant --at 14,4 --town-tier 4 --house-tier 4 --day 3 --hour 20:00 --walk u --keys wait | map=home_sergeant household=greyhold_fenwick,home_sergeant_recruit | homes rooms
+homes-greyhold-recruit | --map home_sergeant --at 8,7 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 | household=home_sergeant_recruit | homes rooms

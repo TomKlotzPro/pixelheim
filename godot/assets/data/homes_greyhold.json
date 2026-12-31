@@ -96,34 +96,98 @@
     },
     {
       "id": "home_sergeant",
-      "bare": true,
       "mapId": "greyhold",
       "door": [12, 23],
       "name": "The sergeant's house",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "sergeant",
+      "yard": {
+        "land": "grass",
+        "things": [
+          ["woodpile", -0.2, 3.9],
+          ["chopping_block", -1.6, 6.4],
+          ["dummy", -0.6, 9.8],
+          ["archery_butt", -3.4, 9.4],
+          ["kitchen_garden_2", 21.0, 3.8],
+          ["kitchen_garden_4", 22.2, 3.8],
+          ["kitchen_garden_2_w", 21.0, 5.1],
+          ["kitchen_garden_2", 22.2, 5.1],
+          ["barrel", 20.4, 7.4],
+          ["handcart", 22.6, 9.8],
+          ["bench_wide", 4.4, 12.3],
+          ["tubs", 12.4, 13.6],
+          ["bush_2", -3.6, 12.6],
+          ["well_small", 16.6, 13.4]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["bed_sergeant", 2, 2],
+        ["nightstand", 3, 2],
+        ["bed_lad", 4, 2],
+        ["pegs_two", 5, 0, 2],
+        ["log_basket", 8, 2, -4],
+        ["hearth_sergeant", 9, 2],
+        ["window_sill", 12, 0, 8],
+        ["roll_board", 14, 0, 13],
+        ["desk_roll", 14, 3],
+        ["rug_rags", 7, 4, 8, 0],
+        ["chair_right", 3, 6, 5, 2],
+        ["chair_front", 5, 5, -8, 4],
+        ["table_three", 4, 6],
+        ["chair_left", 7, 6, -5, 2],
+        ["leek_parade", 12, 7, 8],
+        ["broom_corner", 2, 9],
+        ["bell_helmet", 11, 9],
+        ["barrel", 17, 9]
       ],
-      "folk": [{"who": "greyhold_fenwick", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "greyhold_fenwick",
+          "sprite": "home_fenwick",
+          "hours": [19, 22.5],
+          "x": 15,
+          "y": 2,
+          "face": "down",
+          "lines": [
+            "I read out all forty names every evening. The lad answers to each of them, and I've stopped correcting him.",
+            "Don't mind the buckets. I put them down to sleep and to salute."
+          ]
+        },
+        {
+          "who": "greyhold_fenwick",
+          "sprite": "home_fenwick",
+          "hours": [22.5, 6],
+          "bed": [2, 2],
+          "line": "Asleep on his back, arms at his sides. Dismissed, but only just."
+        },
+        {
+          "id": "home_sergeant_recruit",
+          "sprite": "home_recruit",
+          "hours": [6, 20.5],
+          "x": 11,
+          "y": 7,
+          "face": "right",
+          "line": "I'm to water them and salute them. He didn't say which first, so I do both and get wet."
+        },
+        {
+          "id": "home_sergeant_recruit",
+          "sprite": "home_recruit",
+          "hours": [20.5, 6],
+          "bed": [4, 2],
+          "line": "Asleep, helmet and all. It's the first thing he was ever issued."
+        }
+      ],
+      "sheet": "indoors_greyhold",
+      "floor": "stone",
+      "size": [20, 12],
+      "tucked": [["chair_front", "table_three"]],
+      "reads": {
+        "desk_roll": "Today's report: Water, fetched. Recruit, present. Leeks, five, upright. Soup, postponed.",
+        "leek_parade": "The tallest has been made a corporal, which puts it out of reach of the soup.",
+        "hearth_sergeant": "There's a helmet on the fire, and turnip in it. There was talk of leeks.",
+        "roll_board": "Forty hooks and two tags. The thirty-eight with nothing on them are polished all the same.",
+        "bell_helmet": "The bell was sold. This is rung at six, a little flat, and nobody has ever slept through it.",
+        "table_three": "Laid for three. The third bowl is for whoever comes up the road cold."
+      }
     }
   ]
 }
