@@ -1,0 +1,8 @@
+# The lane's four houses (Homes, homes_lane.json): in by each door by day, and
+# who is in once it is dark.
+homes-lane-doves | --map town --at 6,27 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_doves cell=\(10,.[67]\) household=home_doves_mother,home_doves_sailor | homes rooms
+homes-lane-doves-night | --map town_doves --at 10,6 --town-tier 4 --day 3 --hour 23:30 | household=home_doves_sailor:abed,kid_pip:abed | homes rooms
+homes-lane-meadow | --map town --at 24,27 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_meadow_roof cell=\(9,.[67]\) household=home_meadow_dog | homes rooms
+homes-lane-bees | --map town --at 7,34 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_bees cell=\(11,.[78]\) household=home_bees_apprentice,home_bees_cat | homes rooms
+homes-lane-shingles | --map town --at 16,34 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_shingles cell=\(6,.[78]\) household=home_shingles_joiner | homes rooms
+homes-lane-shingles-night | --map town_shingles --at 7,7 --town-tier 4 --day 3 --hour 23:30 | household=home_shingles_joiner:abed | homes rooms

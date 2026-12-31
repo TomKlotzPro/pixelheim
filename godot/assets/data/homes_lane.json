@@ -3,143 +3,347 @@
   "homes": [
     {
       "id": "town_doves",
-      "bare": true,
       "mapId": "town",
       "door": [6, 25],
       "name": "Pip's house",
-      "shell": "alchemist",
+      "shell": "doves",
       "yard": {
+        "door": 10,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_1", 0.0, 4.4],
+          ["washing_1", 24.4, 5.2],
+          ["barrel", 22.8, 7.6],
+          ["flowerbed_blue", 6.6, 11.2],
+          ["dovecote", -1.2, 9.4],
+          ["planter", 14.6, 11.1],
+          ["bush_3", 23.0, 10.4]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_stern", 8, 0, 8],
+        ["pigeonholes", 5, 0, -1],
+        ["porthole", 16, 0, 0],
+        ["cabin_door", 18, 0, 10],
+        ["rug_compass", 8, 3],
+        ["doves_deck", 5, 3, 2, 4],
+        ["bed_wardrobe", 2, 2],
+        ["helm", 9, 2, 8, 10],
+        ["stove_galley", 13, 2, 2],
+        ["bin_flour", 15, 2, 6],
+        ["bed_hammock", 17, 2, 5],
+        ["table_roped", 13, 5],
+        ["stool", 16, 6, 2],
+        ["table_chart", 2, 5],
+        ["chest_sea", 2, 8],
+        ["rope_coil", 19, 8],
+        ["stool", 12, 6, -2],
+        ["crate", 17, 8, 10]
       ],
-      "folk": [{"who": "kid_pip", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "kid_pip",
+          "hours": [19, 21],
+          "x": 6,
+          "y": 5,
+          "face": "down",
+          "lines": ["I said I lived in a wardrobe on the green. It's on top of a green one. People don't listen."]
+        },
+        {"who": "kid_pip", "hours": [21, 6], "bed": [2, 2], "line": "Pip is asleep with one boot on. He's taking no chances."},
+        {
+          "id": "home_doves_sailor",
+          "sprite": "home_sailor",
+          "hours": [6, 19],
+          "x": 12,
+          "y": 3,
+          "face": "left",
+          "line": "Steady as she goes. Forty years ashore, and she hasn't drifted once."
+        },
+        {
+          "id": "home_doves_sailor",
+          "sprite": "home_sailor",
+          "hours": [19, 22.5],
+          "x": 17,
+          "y": 6,
+          "face": "left",
+          "pose": "sit",
+          "seat": [266, 112],
+          "line": "I built her to float. The hill's only holding her till the water comes."
+        },
+        {
+          "id": "home_doves_sailor",
+          "sprite": "home_sailor",
+          "hours": [22.5, 6],
+          "bed": [17, 2],
+          "line": "He sleeps in the hammock. A bed that stays still keeps him awake."
+        },
+        {
+          "id": "home_doves_mother",
+          "sprite": "crowd_draper",
+          "hours": [7, 19],
+          "x": 18,
+          "y": 5,
+          "face": "left",
+          "line": "Pip? Out with the post. His other boot's here, so he'll be back for supper."
+        },
+        {
+          "id": "home_doves_mother",
+          "sprite": "crowd_draper",
+          "hours": [19, 22.5],
+          "x": 18,
+          "y": 5,
+          "face": "left",
+          "line": "He's had his supper, and I've got the boots. Nobody's sailing tonight."
+        }
+      ],
+      "size": [22, 11],
+      "way": 10,
+      "sheet": "indoors_lane",
+      "tucked": [["helm", "window_stern"]],
+      "reads": {
+        "helm": "The house has a wheel. It's set for the harbour, and has been for forty years.",
+        "pigeonholes": "The post's pigeonholes: letters to the left, pigeons to the right. The pigeons weren't told.",
+        "bin_flour": "One small boot, in the flour. He'd never look anywhere near the baking.",
+        "table_chart": "A chart of the lane, every puddle sounded. The pond is ringed in red. Here be goose."
+      }
     },
     {
       "id": "town_meadow_roof",
-      "bare": true,
       "mapId": "town",
       "door": [24, 25],
       "name": "Bram's house",
-      "shell": "alchemist",
+      "shell": "meadow",
       "yard": {
+        "door": 9,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["flowerbed_red", 4.8, 11.1],
+          ["chopping_block", -1.2, 4.6],
+          ["woodpile", 20.0, 4.4],
+          ["grass_tall_1", -0.6, 7.2],
+          ["bush_1", -1.4, 10.0],
+          ["bush_3", 19.4, 9.8],
+          ["flowerbed_red_2", 13.4, 11.1]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_round", 3, 0, 6],
+        ["roots_mugs", 8, 0, 8],
+        ["hatch_goat", 11, 0, 10],
+        ["cushion_lean", 14, 0, 6],
+        ["mat_rush", 5, 3, -8, 4],
+        ["bed_bram", 2, 2],
+        ["hearth_bram", 5, 2],
+        ["log_basket", 8, 2, 4],
+        ["ladder_scythe", 12, 3, 2],
+        ["table_bram", 11, 5],
+        ["stool", 10, 6, -4],
+        ["stool", 13, 6, 4],
+        ["post_training", 2, 8, 5],
+        ["box_feet", 2, 4, 0, 8],
+        ["crate_greens", 14, 8, -6],
+        ["boots", 7, 8, -4]
       ],
-      "folk": [{"who": "villager_bram", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "villager_bram",
+          "hours": [19, 22.5],
+          "x": 14,
+          "y": 3,
+          "face": "left",
+          "lines": ["Make yourself at home. This wall's mine, but the other three are good too."]
+        },
+        {"who": "villager_bram", "hours": [22.5, 6], "bed": [2, 2], "line": "Bram is asleep. The bed stops at his knees. He doesn't."},
+        {
+          "id": "home_meadow_dog",
+          "sprite": "dog",
+          "hours": [0, 24],
+          "x": 6,
+          "y": 4,
+          "face": "right",
+          "line": "The dog is called Sergeant. He outranks Bram, and they both know it."
+        }
+      ],
+      "size": [18, 11],
+      "way": 9,
+      "sheet": "indoors_lane",
+      "floor": "stone",
+      "tucked": [["ladder_scythe", "hatch_goat"]],
+      "reads": {
+        "hearth_bram": "The shape of a sword, clean in the soot. Uncle Perrin took it down for one afternoon.",
+        "table_bram": "Laid for two, in case Uncle Perrin makes it back by supper. Bram's helmet does the peas now.",
+        "post_training": "The post he trains on. He hits it on Mondays, and on Tuesdays he brings it something hot.",
+        "hatch_goat": "The goat mows the left half of the roof and Bram the right. They don't discuss the middle."
+      }
     },
     {
       "id": "town_bees",
-      "bare": true,
       "mapId": "town",
       "door": [7, 32],
       "name": "Mira's house",
-      "shell": "alchemist",
+      "shell": "bees",
       "yard": {
+        "door": 11,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["beehive", -1.4, 4.2],
+          ["flowerbed_yellow", -0.4, 6.6],
+          ["washing_2", 24.2, 6.0],
+          ["dye_tubs", 23.4, 9.4],
+          ["flowerbed_red", 7.2, 12.1],
+          ["planter", 15.4, 12.1],
+          ["bush_2", -0.6, 10.6]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_mira", 5, 0],
+        ["hive_glass", 7, 0, -6],
+        ["skeins", 14, 0, 10],
+        ["pheasant", 19, 0, -2],
+        ["rug_rags", 8, 4, 8],
+        ["hearth_skep", 2, 2, 2],
+        ["loom_great", 9, 2],
+        ["vats", 15, 3],
+        ["banners", 19, 4],
+        ["bed_weaver", 19, 7],
+        ["basket_wool", 2, 5, 2],
+        ["wheel_spinning", 4, 5],
+        ["stool", 6, 5, 4],
+        ["table_wax", 2, 8]
       ],
-      "folk": [{"who": "settler_mira", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "settler_mira",
+          "hours": [19, 22.5],
+          "x": 12,
+          "y": 4,
+          "face": "up",
+          "lines": ["Stand still. No, stiller. You're only two threads wide, I can't afford a wobble."]
+        },
+        {"who": "settler_mira", "hours": [22.5, 6], "bed": [19, 7], "line": "Mira is asleep, under the ends of everything she ever sold."},
+        {
+          "id": "home_bees_apprentice",
+          "sprite": "crowd_kid",
+          "hours": [6, 19],
+          "x": 7,
+          "y": 5,
+          "face": "left",
+          "pose": "sit",
+          "seat": [108, 96],
+          "line": "She does the weaving, and the bees do the honey. I do the being stung."
+        },
+        {
+          "id": "home_bees_apprentice",
+          "sprite": "crowd_kid",
+          "hours": [19, 22.5],
+          "x": 7,
+          "y": 5,
+          "face": "left",
+          "pose": "sit",
+          "seat": [108, 96],
+          "line": "Evenings I do the grey. Somebody has to. There's a lot of mountain."
+        },
+        {
+          "id": "home_bees_cat",
+          "sprite": "cat",
+          "hours": [0, 24],
+          "x": 5,
+          "y": 3,
+          "face": "left",
+          "line": "The cat sleeps in the madder basket. It went in white."
+        }
+      ],
+      "size": [22, 12],
+      "way": 11,
+      "sheet": "indoors_lane",
+      "tucked": [["loom_great", "hive_glass"]],
+      "reads": {
+        "loom_great": "The village, up to the mountain's knees. You're by the gate, two threads wide. One of them is red.",
+        "hive_glass": "The bees work behind glass. She keeps them for the wax. The honey is their idea.",
+        "skeins": "Every colour the valley gives. One peg is empty, with an onion under it. The onion has been tried.",
+        "vats": "Woad comes out yellow, goes green, then blue. The air does it, and has never sent a bill."
+      }
     },
     {
       "id": "town_shingles",
-      "bare": true,
       "mapId": "town",
       "door": [16, 32],
       "name": "Old Tomas's house",
-      "shell": "alchemist",
+      "shell": "logs",
       "yard": {
+        "door": 6,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["chopping_block", 9.4, 12.2],
+          ["woodpile", 22.0, 3.8],
+          ["log_1", -1.6, 4.4],
+          ["crates_stack", 21.6, 7.2],
+          ["ladder", -1.0, 8.2],
+          ["bush_2", 21.4, 11.0],
+          ["flowerbed_blue", 2.6, 12.1],
+          ["planter", 14.8, 12.1]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["board_tools", 9, 0, 2],
+        ["window_hearts", 13, 0, 6],
+        ["shavings", 2, 8],
+        ["stove_belly", 2, 2, 8],
+        ["stairs_nowhere", 5, 2],
+        ["bench_joiner", 9, 3, 0, 6],
+        ["doors_leaning", 15, 2, 12],
+        ["cradle", 2, 5, 2],
+        ["chair_three", 13, 6],
+        ["bed_logs", 17, 4],
+        ["pole_lamps", 17, 8],
+        ["bed_shavings", 2, 8, 2],
+        ["desk_bills", 13, 9],
+        ["stool", 12, 9, -2]
       ],
-      "folk": [{"who": "settler_tomas", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {"who": "settler_tomas", "hours": [19, 22.5], "x": 14, "y": 6, "face": "left", "lines": ["In my day a chair had four legs. That one's modern."]},
+        {"who": "settler_tomas", "hours": [22.5, 6], "bed": [17, 4], "line": "Old Tomas is asleep. In his day they slept louder, he says."},
+        {
+          "id": "home_shingles_joiner",
+          "sprite": "home_joiner",
+          "hours": [6, 19],
+          "x": 13,
+          "y": 4,
+          "face": "left",
+          "line": "Grandad's teaching me the trade. So far the trade is sweeping. I've sent myself the bill."
+        },
+        {
+          "id": "home_shingles_joiner",
+          "sprite": "home_joiner",
+          "hours": [19, 22.5],
+          "x": 11,
+          "y": 9,
+          "face": "right",
+          "pose": "sit",
+          "seat": [198, 160],
+          "line": "Third reminder. I don't like doing it, but I know where I live."
+        },
+        {
+          "id": "home_shingles_joiner",
+          "sprite": "home_joiner",
+          "hours": [22.5, 6],
+          "bed": [2, 8],
+          "line": "He has a house of his own now. The shavings are softer."
+        }
+      ],
+      "size": [20, 12],
+      "way": 6,
+      "sheet": "indoors_lane",
+      "reads": {
+        "stairs_nowhere": "A fine staircase. It goes up, stops, and thinks. The upstairs is planned for spring.",
+        "chair_three": "Three legs and an opinion. So far it has thrown everybody but Tomas.",
+        "cradle": "A cradle, and nobody has ordered it. The grandson says it's to practise corners.",
+        "desk_bills": "A bill for sweeping, from himself to himself. Under it, a reminder. Under that, a firm one."
+      }
     }
   ]
 }
