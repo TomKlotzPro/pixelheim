@@ -38,38 +38,111 @@
     },
     {
       "id": "town_baths",
-      "bare": true,
       "mapId": "town",
       "door": [103, 9],
       "name": "The baths",
-      "shell": "alchemist",
+      "shell": "baths",
       "yard": {
         "land": "grass",
-        "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "door": 11,
+        "paving": {"2": "gravel", "4": "flags"},
+        "things": [
+          ["bush_1", -0.8, 4.6],
+          ["trough", 3.2, 14.2],
+          ["washing_1", 23.6, 7.6],
+          ["bush_2", 24.2, 3.4],
+          ["flowerbed_blue", 16.4, 13.6],
+          ["woodpile", -0.6, 8.4],
+          ["bush_3", -0.4, 12.4]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_dome", 7, 0, 8],
+        ["window_dome", 14, 0, 8],
+        ["robes", 4, 0],
+        ["slate_days", 13, 0],
+        ["stars_1", 3, 6, -2, 12],
+        ["stars_2", 16, 4, 2, 12],
+        ["mat_slats", 10, 10, 8],
+        ["boiler", 10, 2],
+        ["basin_hot", 7, 2],
+        ["basin_hot_too", 14, 2],
+        ["towels", 17, 2],
+        ["pool_far", 7, 4],
+        ["pool", 7, 5],
+        ["bench_warm", 2, 5],
+        ["bed_linen", 20, 5, -6],
+        ["lemon_tree", 19, 9],
+        ["clogs", 6, 10],
+        ["counter_linen", 14, 10],
+        ["lantern_star", 5, 10, -4],
+        ["lantern_star", 18, 10]
       ],
-      "folk": [{"who": "osmund", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "id": "home_baths_elder",
+          "sprite": "crowd_elder",
+          "hours": [6, 19],
+          "x": 9,
+          "y": 3,
+          "face": "down",
+          "seat": [149, 85],
+          "pose": "sit",
+          "line": "I came in for five minutes. (He looks at his toes.) I've stopped recognising them."
+        },
+        {
+          "id": "home_baths_shawl",
+          "sprite": "crowd_shawl",
+          "hours": [6, 22],
+          "x": 13,
+          "y": 3,
+          "face": "down",
+          "seat": [219, 85],
+          "pose": "sit",
+          "line": "One doesn't talk in the baths. One listens to who's singing, and saves it for the square."
+        },
+        {
+          "id": "home_baths_grocer",
+          "sprite": "crowd_grocer",
+          "hours": [8, 22.5],
+          "x": 3,
+          "y": 6,
+          "face": "down",
+          "seat": [56, 97],
+          "rise": 6,
+          "pose": "sit",
+          "line": "The first hour is for my knees. The second is for what my brother-in-law said."
+        },
+        {
+          "id": "home_baths_cat",
+          "sprite": "cat",
+          "hours": [22.5, 6],
+          "x": 9,
+          "y": 3,
+          "face": "down",
+          "line": "The cat keeps the boiler company until morning. It has never once been near the water."
+        },
+        {
+          "who": "osmund",
+          "hours": [19, 22.5],
+          "x": 16,
+          "y": 9,
+          "face": "left",
+          "lines": ["(His eyes are shut.) That's the courier. Your left boot has been wet since the Mirefen. Towels are on the right."]
+        },
+        {"who": "osmund", "hours": [22.5, 6], "bed": [20, 5], "line": "Osmund is asleep with his eyes shut. It's the same face. He's folding something."}
+      ],
+      "size": [23, 13],
+      "way": 11,
+      "corners": 2,
+      "floor": "stone",
+      "sheet": "indoors_baths",
+      "reads": {
+        "clogs": "Six pairs of clogs, and five people in. It's the same every evening. He oils the sixth like the others.",
+        "slate_days": "Tuesday, she sings. Wednesday, he sings. Thursday is kept free, and nobody has asked him why.",
+        "boiler": "It sings in the mornings, four notes, always the same four. You've been humming them for weeks.",
+        "lemon_tree": "One lemon, the first in nine years. People lower their voices when they pass it."
+      }
     }
   ]
 }

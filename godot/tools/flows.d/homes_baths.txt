@@ -1,0 +1,3 @@
+# The baths and the counting house, over the river, from inside (Homes): who is in by day, and by night.
+homes-baths-in | --map town --at 103,11 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_baths cell=\(11,.[89]\) household=home_baths_elder,home_baths_grocer,home_baths_shawl | homes rooms
+homes-baths-night | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 3 --hour 23:30 | household=home_baths_cat | homes rooms
