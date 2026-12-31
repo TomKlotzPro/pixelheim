@@ -81,7 +81,10 @@
       "door": [22, 14],
       "name": "The net-mender's",
       "shell": "nets",
-      "yard": {"land": "grass", "things": [["fish_rack", 3.6, 13.1], ["creels", 12.8, 12.5], ["nets", 19.3, 8.6], ["tubs", -0.3, 6.6], ["tuft_2", -0.4, 10.2]]},
+      "yard": {
+        "land": "grass",
+        "things": [["fish_rack", 3.6, 13.1], ["creels", 12.8, 12.5], ["nets", 19.3, 8.6], ["boat_pots", -0.9, 7.4], ["tuft_2", -0.4, 10.2]]
+      },
       "pieces": [
         ["rug_sail", 6, 5, -8, 2],
         ["hearth_drift", 2, 2, 8],
@@ -117,7 +120,7 @@
           "x": 11,
           "y": 3,
           "face": "down",
-          "line": "(She looks at the fish, then at you. One of you is short.)"
+          "line": "(She looks at the fish, then at you. One is missing. She'd like to hear your side of it.)"
         },
         {
           "id": "home_nets_mender",
@@ -162,7 +165,7 @@
         ["bench_thwart", 6, 6, 0, -6],
         ["bed_shawl", 2, 3, 4],
         ["bed_dinghy", 13, 3, -4],
-        ["anchor_house", 11, 8, 3],
+        ["anchor_house", 11, 8, 10],
         ["creel_crab", 3, 7, 2],
         ["door_mat", 8, 8],
         ["rope_coil", 2, 8, 0]

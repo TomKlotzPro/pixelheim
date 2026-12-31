@@ -413,7 +413,7 @@ def chest_sea():
     c.rect(4, 8, 29, y1, C('slate', 1)); c.rect(4, 8, 29, 8, C('slate', 0)); c.rect(4, 9, 4, y1, C('slate', 2)); c.rect(4, y1, 29, y1, C('slate', 0))
     for x in (7, 24):
         c.rect(x, 2, x + 2, y1, C(IRON, 2)); c.rect(x, 2, x, y1, C(IRON, 4))
-    c.map(13, 10, ['...4...', '..444..', '...4...', '3333333', '.33333.'], {'4': C('slate', 4), '3': C('slate', 3)})
+    c.map(13, 10, ['..4....', '..44...', '..444..', '3333333', '.33333.'], {'4': C('slate', 4), '3': C('slate', 3)})
     c.rect(15, 6, 18, 9, C(B, 2)); c.rect(15, 6, 18, 6, C(B, 4)); c.dot(16, 8, INK)
     for x in (1, 30):
         c.map(x, 10, ['.3', '3.', '3.', '.3'] if x == 1 else ['3.', '.3', '.3', '3.'], {'3': C('hide', 3)})
@@ -631,7 +631,7 @@ def hearth_tiles(frame):
     c.rect(0, 26, 33, 30, C(OAK, 2)); c.rect(0, 26, 33, 26, C(OAK, 4)); c.rect(0, 30, 33, 30, C(OAK, 0)); c.rect(0, 27, 33, 27, C(OAK, 3))
     # the last record in ink: stuffed, varnished, and hung where a pike would be
     c.map(9, 5, ['...33333333...', '..3322222221..', '.332222222221.', '33222222222211', '32222222222211', '32222222222211', '32222222222211', '32222222222211', '32222222222211', '32222222222211', '33222222222211', '.332222222211.', '...11111111...'], {q: C('tide', int(q)) for q in '123'})
-    lay(c, lambda n: n.map(11, 7, ['..4443...', '..4332...', '..4332...', '..4332...', '.44332...', '44333333.', '433332232', '222222222', '1.1111111'], {q: C('tan', int(q)) for q in '1234'}), line=('tide', 0))
+    lay(c, lambda n: n.map(11, 7, ['..5555...', '..4332...', '..4332...', '..4332...', '..4332...', '..433333.', '..4333323', '..2222222', '..11.1111'], {'5': C('canvas', 4), '4': C('tan', 3), '3': C('tan', 2), '2': C('tan', 1), '1': C('umber', 0)}), line=('tide', 0))
     c.rect(12, 20, 20, 22, C(B, 3)); c.rect(12, 20, 20, 20, C(B, 4)); c.rect(12, 22, 20, 22, C(B, 1))
     return c, candle(c, 28, 25, 5, frame)
 
@@ -728,7 +728,7 @@ def nets_wall(c):
     matchboard(c, 18, 31, 'tar', 1, 13, 6)
     sag = 5 + 8 * np.abs(np.sin(np.pi * (xx + 12) / 62)) + 1.5 * np.sin(xx / 9)   # nets, looped along under the beam
     net = (yy > 3) & (yy < sag + 3)
-    c.fill(net & mesh(xx, yy), 'tide', 3); c.fill(net & (yy >= sag + 2), 'hide', 2)
+    c.fill(net & mesh(xx, yy, 6), 'tide', 2); c.fill(net & (yy >= sag + 2), 'hide', 2)
     for x in range(4, c.w, 9):
         y = int(sag[0, min(x, c.w - 1)] + 2)
         c.rect(x, y, x + 2, y + 1, C('amber', 3)); c.rect(x, y + 1, x + 2, y + 1, C('amber', 2)); c.dot(x, y, C('amber', 4))
@@ -745,12 +745,6 @@ def sanded(c, worn_, seed=23, much=1.0):
     sand = (far < edge) & (worn_ < .62)
     c.fill(sand, 'sand', 3); c.fill(sand & ~move(sand, 0, -1), 'sand', 2); c.fill(sand & ~move(sand, 1, 1), 'sand', 4)
     c.fill(sand & ((yy + (xx // 9) % 3 * 2) % 7 == 0) & (noise(c.h, c.w, 9, seed + 2, 4) > .62), 'sand', 2)
-
-
-def paws(c, x, y, n, dx, dy, code):
-    for i in range(n):
-        a, b = round(x + dx * i), round(y + dy * i + i % 2 * 3)
-        c.rect(a, b, a + 1, b, code); c.dot(a + 2, b - 1, code)
 
 
 def net_great(frame):
@@ -847,11 +841,11 @@ def window_slate(frame):
     """Six small panes with salt in their corners, red shutters, and a slate, for talking across the harbour without raising one's voice."""
     c = Cel(50, 34)
     yy, xx = grid(c)
-    for a, b in ((1, 9), (40, 48)):
+    for a, b, fish in ((1, 9, ['.ww.w', 'wwwww', '.ww.w']), (40, 48, ['w.ww.', 'wwwww', 'w.ww.'])):
         c.rect(a, 2, b, 25, C('tile', 3)); c.rect(a, 2, b, 2, C('tile', 5)); c.rect(a, 2, a, 25, C('tile', 4)); c.rect(b, 3, b, 25, C('tile', 2)); c.rect(a, 25, b, 25, C('tile', 1))
         for y in range(6, 24, 3):
             c.rect(a + 2, y, b - 2, y, C('tile', 2))
-        c.map(a + 3, 12, ['.w.', 'www', '.w.'], {'w': C('tile', 5)})
+        c.map(a + 2, 12, fish, {'w': C('tile', 5)})
     c.rect(11, 1, 38, 25, C('plaster', 4)); c.rect(11, 1, 38, 1, C('plaster', 5)); c.rect(38, 2, 38, 25, C('plaster', 2))
     glass = (xx >= 13) & (xx <= 36) & (yy >= 3) & (yy <= 23)
     c.fill(glass, 'blue', 4); c.fill(glass & (yy < 8), 'blue', 3); c.fill(glass & (np.hypot((xx - 20) / 6, (yy - 9) / 2) < 1), 'snow', 4)
@@ -944,7 +938,7 @@ def rug_sail():
         for k in range(x0 + 1, x1, 3):
             c.dot(k, y0, C('ivory', 4)); c.dot(k, y1, C('ivory', 3))
     for x, y in ((12, 6), (88, 7), (95, 38), (7, 36)):
-        c.fill(np.hypot(xx - x, yy - y) < 2.4, B, 2); c.fill(np.hypot(xx - x, yy - y) < 1.2, 'ink', 0)
+        c.fill(np.hypot(xx - x - .5, yy - y - .5) < 2.3, B, 2); c.rect(x, y, x + 1, y + 1, C('ink', 0))
     return stand(c, 6, 3, flat=True)
 
 
@@ -959,7 +953,6 @@ def nets():
 
 def nets_floor(c, worn_):
     sanded(c, worn_)
-    paws(c, 128, 107, 6, 9, -.6, C('sand', 1))
 
 
 # ---- the house that was a boat: her hull for a roof, her thwarts for shelves, and the beach for a floor
@@ -1027,9 +1020,9 @@ def range_pot(frame):
     # the pot
     ball(c, 16.5, 21, 13, 10.6, 'copper', (4, 3, 2, 1), within=(yy > 14) & (yy < 30))
     lip = ellipse(c.h, c.w, 16.5, 14.5, 12.6, 3.6)
-    c.fill(lip, 'copper', 4); c.fill(ellipse(c.h, c.w, 16.5, 14.9, 10.6, 2.5), 'umber', 1); c.fill(ellipse(c.h, c.w, 16.5, 15.3, 10, 1.9), 'tan', 2)
+    c.fill(lip, 'copper', 5); c.fill(ellipse(c.h, c.w, 16.5, 14.9, 10.8, 2.7), 'ink', 0); c.fill(ellipse(c.h, c.w, 16.5, 15.5, 9.8, 2.1), 'amber', 2)
     x = (11, 19, 14, 22, 9, 17)[frame % 6]
-    c.map(x, 14, ['.4.', '434'], {'4': C('tan', 4), '3': C('tan', 3)}); c.map((21, 12)[frame % 2], 15, ['oo'], {'o': C('madder', 3)})
+    c.map(x, 14, ['.4.', '434'], {'4': C('ivory', 4), '3': C('amber', 4)}); c.map((21, 12)[frame // 3 % 2], 15, ['oo'], {'o': C('moss', 4)})
     c.rect(4, 22, 29, 22, C('copper', 1)); c.map(1, 17, ['.b', 'b.', 'b.', '.b'], K); c.map(31, 17, ['b.', '.b', '.b', 'b.'], K); c.map(8, 24, ['55', '5.'], {'5': C('copper', 5)})
     lay(c, lambda n: rod(n, [(24, 15), (29, 5)], .8, 'hide', 4), line=('copper', 0))
     c.map(44, 25, ['.99.', '9987', '9877', '.77.'], K)
