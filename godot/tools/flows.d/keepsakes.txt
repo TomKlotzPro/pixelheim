@@ -12,6 +12,6 @@ keepsakes-ashes | --map town --at 42,31 --town-tier 0 --day 3 --hour 19:00 --see
 keepsake-bowl | --map town --town-tier 4 --day 3 --hour 19:00 --seen maren_tam bowl --lang en | athome=maren_tam:up.hot.fed5 hp=47 | town
 keepsake-bowl-day | --map town --town-tier 4 --day 3 --hour 11:00 --seen maren_tam bowl --lang en | athome=maren_tam:up.cold hp=42 | town
 # The night's find is walked onto and picked up.
-keepsake-find | --map overworld --at 29,47 --town-tier 4 --day 3 --hour 21:30 --seen maren_liane --walk u,u,u,u --wait 0.3 | athome=maren_liane | field night
+keepsake-find | --map overworld --at 31,45 --town-tier 4 --day 3 --hour 21:30 --seen maren_liane --walk u,u,u,u --wait 0.3 | athome=maren_liane | field night
 # Under Oskar's shield nobody loses a coin to a fall in the Reach.
 keepsake-purse | --map overworld --at 48,38 --purse 200 --seen maren_oskar die --lang en | map=town_inn gold=200 | field
