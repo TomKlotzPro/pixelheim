@@ -188,3 +188,19 @@ func test_a_melee_skill_reaches_anywhere_in_the_cell_in_front() -> void:
 	assert_eq(Reach.targets(hero, Vector2.RIGHT, close, radii, melee), [0], "at contact, whichever way they face, as before")
 	for kind: String in ["ranged", "burst", "step"]:
 		assert_false(Reach.skill({"reach": kind}).has("front"), "%s: its own cells, no cell in front" % kind)
+
+
+## A weapon drawn longer reaches further: the spear past the sword's tip but
+## only what is straight ahead, and never a pack's waiting foes.
+func test_a_spear_reaches_past_a_sword_and_straight_ahead() -> void:
+	var spear := Reach.swing("sword", "spear")
+	var sword := Reach.swing("sword", "axe")
+	assert_eq(sword, Reach.swing("sword"), "an axe swings the sword's")
+	var ahead := Vector2(Reach.px(sword) + BODY + 4.0, 0.0)
+	assert_true(Reach.lands(Vector2.ZERO, Vector2.RIGHT, ahead, BODY, spear))
+	assert_false(Reach.lands(Vector2.ZERO, Vector2.RIGHT, ahead, BODY, sword))
+	var beside := Vector2.from_angle(deg_to_rad(55.0)) * (Reach.px(sword) + BODY - 1.0)
+	assert_false(Reach.lands(Vector2.ZERO, Vector2.RIGHT, beside, BODY, spear))
+	assert_true(Reach.lands(Vector2.ZERO, Vector2.RIGHT, beside, BODY, sword))
+	assert_lt(Reach.px(spear) + BODY, float(Bestiary.pack_rules()["ring"]["far"]), "a waiting foe waits")
+	assert_eq(Figures.dressed("warrior", {"weapon": "long_watch"})["kind"], "spear")

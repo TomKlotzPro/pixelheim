@@ -338,7 +338,7 @@ func _struck(hero: Player, cart: Cart) -> bool:
 		return false
 	var at := Packs.middle(cart.cells[cart.at])
 	var from := hero.global_position
-	var swing := Reach.swing(hero.art["attack"])
+	var swing := hero.swing.reach()
 	return Reach.lands(from, hero.facing, at, RADIUS, swing) \
 		and Packs.can_see(view.data, Packs.cell_of(from), cart.cells[cart.at]) \
 		and not (swing.get("shot", false) and hero.swing.struck().any(func(foe: Enemy) -> bool: return from.distance_to(foe.global_position) < from.distance_to(at)))

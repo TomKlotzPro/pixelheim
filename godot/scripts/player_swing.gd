@@ -55,6 +55,11 @@ func _init(of: Player) -> void:
 	hero = of
 
 
+## How far the weapon in hand reaches.
+func reach() -> Dictionary:
+	return Reach.swing(hero.art["attack"], hero.art["kind"])
+
+
 func can_attack() -> bool:
 	return hero.can_act() and attack_ready and not hero.attacking and hero.carrying == null
 
@@ -91,7 +96,7 @@ func attack() -> void:
 ## the player's own choice, and stays.
 func _turn_to_foe() -> void:
 	var foes := living_foes()
-	var way := Reach.turned(hero.global_position, hero.facing, spots_of(foes), radii_of(foes), Reach.swing(hero.art["attack"]))
+	var way := Reach.turned(hero.global_position, hero.facing, spots_of(foes), radii_of(foes), reach())
 	if way != hero.facing and hero.heading() == Vector2.ZERO:
 		hero.face(way)
 
@@ -103,7 +108,7 @@ func tick() -> void:
 		_hold_draw()
 	if not striking:
 		return
-	if Reach.swing(hero.art["attack"]).get("shot", false) and not hit_this_swing.is_empty():
+	if reach().get("shot", false) and not hit_this_swing.is_empty():
 		return
 	for body: Enemy in struck():
 		if body not in hit_this_swing:
@@ -161,7 +166,7 @@ func on_frame_changed() -> void:
 	if frame == strike[0] - 1:
 		_loose()
 	if frame == strike[0]:
-		strikes(Reach.struck.bind(Reach.swing(hero.art["attack"])))
+		strikes(Reach.struck.bind(reach()))
 		if hero.art["attack"] != "bow" and not _loosed:
 			_sweep()
 
@@ -211,7 +216,7 @@ func _loose() -> void:
 	var frame_seconds := sprite.sprite_frames.get_frame_duration(sprite.animation, sprite.frame) / (sprite.sprite_frames.get_animation_speed(sprite.animation) * maxf(absf(sprite.get_playing_speed()), 0.01))
 	var in_reach := struck()
 	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
-	var miss := at + HANDS + hero.facing * Reach.px(Reach.swing(weapon))
+	var miss := at + HANDS + hero.facing * Reach.px(reach())
 	var own := String(blow.get("fly", ""))
 	# A piercing bolt flies on through its foe as far as it reaches.
 	if (blow.get("spread", {}) as Dictionary).get("kind", "") == "pierce":
@@ -358,7 +363,7 @@ func steal_life(damage: int) -> void:
 func struck() -> Array:
 	var foes := living_foes()
 	var hit: Array = []
-	for index in Reach.struck(hero.global_position, hero.facing, spots_of(foes), radii_of(foes), Reach.swing(hero.art["attack"])):
+	for index in Reach.struck(hero.global_position, hero.facing, spots_of(foes), radii_of(foes), reach()):
 		hit.append(foes[index])
 	return hit
 
