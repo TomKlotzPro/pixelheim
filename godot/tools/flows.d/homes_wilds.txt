@@ -1,0 +1,2 @@
+homes-wilds-saltmere | --map home_hut_saltmere --at 6,5 --house-tier 4 --town-tier 4 --day 3 --hour 13:00 --walk u --keys e,wait,wait,wait,wait | map=home_hut_saltmere household=wilds_salt_pedlar:abed reading=stove_salt | homes rooms
+homes-wilds-blackiron | --map overworld --at 24,19 --built waystation_blackiron --day 3 --hour 11:00 --walk u --keys e,wait,wait,wait,wait | map=home_hut_blackiron household=wilds_black_old | homes rooms
