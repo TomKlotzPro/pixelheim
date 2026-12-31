@@ -524,6 +524,8 @@ if __name__ == '__main__':
     from folk_quarter import QUARTER
     WHO.update(GUARD)
     WHO.update(QUARTER)
+    for name in sorted(n[:-3] for n in os.listdir(os.path.dirname(os.path.abspath(__file__))) if n.startswith('folk_home_')):  # those of the homes, a file a group of houses
+        WHO.update(__import__(name).HOMES)
     named = [n for n in sys.argv[1:] if n in WHO] or list(WHO)
     for name in named:
         cels = person(WHO[name])

@@ -125,7 +125,8 @@ func test_every_shell_is_as_large_as_its_room() -> void:
 		assert_true(WorldArt.has(sheet, shell), "%s's shell %s" % [key, shell])
 		assert_eq(WorldArt.size(sheet, shell), (map.size + Vector2i.DOWN) * RoomArt.TILE, "%s: its cells and a row over them" % key)
 		var inside := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] != "wall" and not map.grid[cell].begins_with("door"))
-		assert_eq(inside.size(), (map.size.x - 4) * (map.size.y - 4), "%s: a stub or a notch inside its walls" % key)
+		var cut := int(Homes.of(key).get("corners", 0))  # a round house's four, each a staircase of cells
+		assert_eq(inside.size(), (map.size.x - 4) * (map.size.y - 4) - 2 * cut * (cut + 1), "%s: a stub or a notch inside its walls" % key)
 		# Whole between the HUD's lines; the castle's hall is taller, and there
 		# the view goes down with the hero (test_camera_rig: its doorstep, over
 		# the dock).
@@ -186,7 +187,7 @@ func test_no_picture_covers_another() -> void:
 							if front.get_bitv(at - Vector2i(_drawn(pieces[i]).position)) and behind.get_bitv(at - Vector2i(_drawn(pieces[j]).position)):
 								hidden += 1
 					var said := "%s %s: the %s at %s over the %s at %s" % [key, steps, pieces[i]["name"], pieces[i]["foot"], pieces[j]["name"], pieces[j]["foot"]]
-					if TUCKED.any(func(pair: Array) -> bool: return pieces[i]["name"].begins_with(pair[0]) and pieces[j]["name"].begins_with(pair[1])):
+					if (TUCKED + Homes.of(key).get("tucked", [])).any(func(pair: Array) -> bool: return pieces[i]["name"].begins_with(pair[0]) and pieces[j]["name"].begins_with(pair[1])):
 						assert_lt(hidden, behind.get_true_bit_count() / 3, said)
 					elif hidden > 0:
 						assert_lt(hidden, mini(front.get_true_bit_count(), behind.get_true_bit_count()) * TOUCH, said)

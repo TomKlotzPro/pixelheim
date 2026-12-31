@@ -17,6 +17,8 @@ const BREW := Color(0.62, 1.0, 0.55)
 const HEARTHS := ["hearth", "hearth_home", "hearth_great", "hearth_hall", "hearth_chamber", "hearth_kitchen_0", "hearth_kitchen_1", "hearth_kitchen_2", "forge_hearth", "coal_bed"]
 const POTS := {"cauldron": BREW, "cauldron_arbour": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE, "slab_warm": Lights.FIRE, "gift_ore": Lights.FIRE, "gift_ice": Lights.ICE}
 const POT_REACH := 40.0
+## The same for a piece whose picture says it `burns`: as a hearth, or as a pot by the colour of its light.
+const BURNS := {"hearth": Lights.FIRE, "fire": Lights.FIRE, "brew": BREW, "ice": Lights.ICE}
 ## What of them burns, to be let down for the night (SleepScene).
 const FIRES := &"fires"
 ## How far the day through a window lies on the floor (Lights.shaft).
@@ -170,7 +172,7 @@ static func _draw(root: Node2D, piece: Dictionary, lit := false) -> Node2D:
 		root.add_child(still)
 		return still
 	var moving := AnimatedSprite2D.new()
-	moving.sprite_frames = WorldArt.frames(family, name, FIRE_FPS, lit)
+	moving.sprite_frames = WorldArt.frames(family, name, float(WorldArt.about(family, name).get("fps", FIRE_FPS)), lit)
 	moving.centered = false
 	moving.offset = -WorldArt.foot(family, name)
 	# Each on its own beat, its glow on the same; still with Reduce motion.
@@ -255,13 +257,16 @@ static func untended(view: MapView) -> bool:
 static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D) -> void:
 	var said := WorldArt.about(piece["family"], piece["name"])
 	var window := said.has("panes")
+	var at: Vector2 = still.position if still != null else Vector2.ZERO
+	var corner := at - WorldArt.foot(piece["family"], piece["name"])
+	var hearth: bool = piece["name"] in HEARTHS or said.get("burns", "") == "hearth"
+	var out: bool = not window and (untended(view) or (view.data.id == "morvax_forge" and hearth))
+	if said.has("steam") and not out:
+		SettlementsLayer.add_smoke_thread(view, root.position + corner + _point(said["steam"]), "steam")
 	# The winter garden's glass has the sky's own hour in it (Glasshouse).
 	if not said.has("flame") and not window or said.has("glasshouse"):
 		return
-	var at: Vector2 = still.position if still != null else Vector2.ZERO
-	var corner := at - WorldArt.foot(piece["family"], piece["name"])
-	var out: bool = not window and (untended(view) or (view.data.id == "morvax_forge" and piece["name"] in HEARTHS))
-	var always: bool = piece["name"] in HEARTHS or POTS.has(piece["name"])
+	var always: bool = hearth or POTS.has(piece["name"]) or said.has("burns")
 	var lit := _draw(root, piece, true)
 	lit.position = at
 	if still is AnimatedSprite2D:
@@ -283,16 +288,14 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 		view.night_glows.append(lit)
 	if window:
 		_let_the_day_in(view, root, piece, corner)
-	elif piece["name"] in HEARTHS:
+	elif hearth:
 		LightsLayer.add_hearth(view, root.position + corner + _point(said["flame"]))
 		for candle: Array in said.get("candles", []):
 			LightsLayer.add_candle(view, root.position + corner + _point(candle), Lights.CANDLE, reach)
-		if said.has("steam"):
-			SettlementsLayer.add_smoke_thread(view, root.position + corner + _point(said["steam"]), "steam")
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):
-				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else reach)
+				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], BURNS.get(said.get("burns", ""), Lights.CANDLE)), POT_REACH if always else reach)
 
 
 static func _point(at: Array) -> Vector2:

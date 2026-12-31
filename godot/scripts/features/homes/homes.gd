@@ -71,9 +71,11 @@ static func room(map_id: String) -> MapData:
 	map.id = map_id
 	map.size = at(home.get("size", SIZE))
 	var inside := Rect2i(Vector2i.ZERO, map.size).grow(-2)
+	var cut := int(home.get("corners", 0))
 	for y in map.size.y:
 		for x in map.size.x:
-			map.grid[Vector2i(x, y)] = "floor" if inside.has_point(Vector2i(x, y)) else "wall"
+			var deep := mini(x - 2, map.size.x - 3 - x) + mini(y - 2, map.size.y - 3 - y)
+			map.grid[Vector2i(x, y)] = "floor" if inside.has_point(Vector2i(x, y)) and deep >= cut else "wall"
 	var way := Vector2i(int(home.get("way", WAY)), map.size.y - 2)
 	map.grid[way] = "door"
 	map.spawn = way + Vector2i.UP * 2
