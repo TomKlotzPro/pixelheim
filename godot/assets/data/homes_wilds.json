@@ -270,36 +270,59 @@
     },
     {
       "id": "home_stilts_west",
-      "bare": true,
       "mapId": "mirefen",
       "door": [5, 23],
       "enter": true,
       "out": [5, 24],
       "name": "The hut on the mire",
-      "shell": "alchemist",
-      "yard": {"land": "mire", "things": []},
+      "shell": "stilts_mire",
+      "yard": {"land": "mire", "door": 5, "things": []},
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_mire", 2, 0, 10],
+        ["garland_party", 7, 0, -10],
+        ["hat_nail", 10, 0, 13],
+        ["pot_lily", 3, 2, 0, 2],
+        ["nest_heron", 5, 2],
+        ["fiddle_case", 9, 2, 6],
+        ["reeds_in_2", 11, 3],
+        ["fish_six", 3, 4],
+        ["chair_left", 7, 6, 4],
+        ["table_two", 8, 5, 0, 2],
+        ["chair_fallen", 11, 6, -6],
+        ["reeds_in_1", 2, 7],
+        ["reeds_in_3", 3, 7, 3],
+        ["boot_one", 9, 7, 4]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "wilds_mire_rent",
+          "sprite": "crowd_reader",
+          "hours": [8, 18],
+          "x": 6,
+          "y": 4,
+          "face": "up",
+          "line": "I came about the rent. He looked at me. I've decided to come back another year."
+        },
+        {
+          "id": "wilds_mire_cat",
+          "sprite": "cat",
+          "hours": [18, 8],
+          "x": 4,
+          "y": 5,
+          "face": "up",
+          "line": "The cat and the heron have an understanding. It was the heron's idea."
+        }
+      ],
+      "size": [14, 10],
+      "way": 5,
+      "sheet": "indoors_wilds",
+      "reads": {
+        "table_two": "Laid for two, and nobody sat. In the dust, two pairs of feet, round the table and out by the door.",
+        "hat_nail": "A hat on a nail, up where nobody reaches. It was thrown. It's a very good throw.",
+        "boot_one": "One boot, a left. Wherever the other one is, it's dancing.",
+        "fish_six": "Six small fish, sorted by size. That isn't the last tenant's work."
+      },
+      "tucked": []
     },
     {
       "id": "home_stilts_east",
@@ -340,7 +363,7 @@
         {
           "id": "wilds_pike_passenger",
           "sprite": "crowd_elder",
-          "hours": [5, 13],
+          "hours": [4, 13],
           "x": 11,
           "y": 5,
           "seat": [192, 80],
