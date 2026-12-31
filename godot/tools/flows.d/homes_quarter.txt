@@ -1,0 +1,2 @@
+# The quarter over the river (homes_quarter.json): who keeps each house, and when.
+homes-quarter-bakery | --map town_bakery --at 8,7 --town-tier 3 --day 3 --hour 23:30 | household=home_bakery_cat,perrine:abed | homes rooms

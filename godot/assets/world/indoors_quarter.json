@@ -1,0 +1,16 @@
+{
+  "bakery": {"at": [0, 0, 320, 208], "frames": 1, "foot": [160, 207], "room": [20, 12], "look": "bakery"},
+  "bed_flour": {"at": [86, 208, 22, 42], "frames": 1, "foot": [11, 41], "cells": [1, 2]},
+  "covers_flour": {"at": [108, 208, 22, 42], "frames": 3, "foot": [11, 41], "cells": [1, 2], "chin": [11, 17], "inside": [5, 16, 32]},
+  "notes_sisters": {"at": [230, 208, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
+  "oven_back": {"at": [320, 0, 92, 76], "frames": 6, "foot": [46, 75], "cells": [5, 2], "flame": [45, 43], "candles": [[48, 9]], "burns": "hearth"},
+  "peel_long": {"at": [452, 208, 230, 22], "frames": 1, "foot": [115, 21], "cells": [7, 1]},
+  "rack_loaves": {"at": [872, 0, 86, 47], "frames": 1, "foot": [43, 46], "cells": [5, 1], "flame": [72, 16]},
+  "sack_cat": {"at": [682, 208, 38, 20], "frames": 1, "foot": [19, 19], "cells": [2, 1], "flat": true},
+  "sacks_flour": {"at": [174, 208, 56, 38], "frames": 1, "foot": [28, 37], "cells": [3, 1]},
+  "slate_sums": {"at": [268, 208, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
+  "table_flour": {"at": [0, 208, 86, 44], "frames": 1, "foot": [43, 43], "cells": [5, 2], "flame": [76, 7]},
+  "table_two": {"at": [414, 208, 38, 29], "frames": 1, "foot": [19, 28], "cells": [2, 1], "flame": [18, 3]},
+  "trough_dough": {"at": [360, 208, 54, 34], "frames": 1, "foot": [27, 33], "cells": [3, 1]},
+  "window_bakery": {"at": [306, 208, 54, 36], "frames": 1, "foot": [27, 35], "cells": [3, 0], "hung": true, "panes": [9, 10, 34, 12]}
+}

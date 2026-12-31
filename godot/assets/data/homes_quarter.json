@@ -3,38 +3,87 @@
   "homes": [
     {
       "id": "town_bakery",
-      "bare": true,
       "mapId": "town",
       "door": [88, 29],
       "name": "The bakery",
-      "shell": "alchemist",
+      "size": [20, 12],
+      "floor": "stone",
+      "sheet": "indoors_quarter",
+      "shell": "bakery",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_1", 0.2, 5.2],
+          ["woodpile", 3.4, 12.9],
+          ["sacks", 5.6, 12.7],
+          ["handcart", 13.6, 13.1],
+          ["bush_2", 20.5, 5.0],
+          ["barrel", 20.3, 8.3],
+          ["bush_3", 0.1, 10.2]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["rack_loaves", 2, 2],
+        ["notes_sisters", 7, 0],
+        ["oven_back", 9, 2, -3],
+        ["wall_lamp", 14, 0, 1],
+        ["bed_flour", 14, 2, 4],
+        ["window_bakery", 15, 0, 2],
+        ["table_two", 16, 2, 0, 4],
+        ["trough_dough", 2, 5],
+        ["sacks_flour", 2, 8],
+        ["table_flour", 9, 5],
+        ["sack_cat", 15, 5, -8],
+        ["peel_long", 11, 9],
+        ["door_mat", 8, 9]
       ],
-      "folk": [{"who": "perrine", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {"who": "perrine", "hours": [19, 2], "bed": [14, 2], "line": "Eleven pies, nine plates... (She turns over. The sum turns over with her.)"},
+        {
+          "who": "perrine",
+          "hours": [2, 6],
+          "x": 11,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "lines": ["Four hundred by five o'clock. (She kneads. She snores, in time.)"]
+        },
+        {
+          "id": "home_bakery_odette",
+          "sprite": "odette",
+          "hours": [4.5, 7],
+          "x": 5,
+          "y": 6,
+          "face": "left",
+          "line": "She's gone when I come in. Her bowl's still warm. It's nearly company."
+        },
+        {
+          "id": "home_bakery_day",
+          "sprite": "crowd_baker",
+          "hours": [7, 19],
+          "x": 11,
+          "y": 4,
+          "face": "down",
+          "pose": "task",
+          "line": "She bakes asleep and I bake awake. People can taste it. They prefer hers."
+        },
+        {
+          "id": "home_bakery_cat",
+          "sprite": "cat",
+          "hours": [0, 24],
+          "x": 15,
+          "y": 5,
+          "face": "left",
+          "line": "(It looks at the flour. It looks at you. It was the dog.)"
+        }
+      ],
+      "reads": {
+        "rack_loaves": "One loaf's out on loan. There's a slip in the gap, with the name. Nobody expects it back.",
+        "notes_sisters": "\"Come to supper.\" \"I came. You were asleep.\" It goes on like that, in two hands, for nine notes.",
+        "table_flour": "Flour from end to end, and one cat straight across it. It didn't hurry.",
+        "peel_long": "The peel's longer than the room. The room has a hole in it now."
+      }
     },
     {
       "id": "town_tall_red",
