@@ -109,3 +109,21 @@ func test_every_spot_can_be_walked_to_and_no_camp_keeps_it() -> void:
 			assert_false(map.portals.has(spot), "%s %s is no way out" % [map_id, spot])
 			for spawn: Dictionary in Bestiary.spawns_on(map_id):
 				assert_gt(Vector2(spot).distance_to(Vector2(spawn["x"], spawn["y"])), 6.0, "%s %s is no camp's" % [map_id, spot])
+
+
+## What Maren has put up leaves the satchel, a save from before included, and
+## her errand for all four still counts it.
+func test_what_is_put_up_leaves_the_satchel_and_still_counts() -> void:
+	var errand := Quests.by_id(Relics.quest_id())
+	state.progression.quests[Relics.quest_id()] = {"progress": 0, "done": false}
+	for item: String in Keepsakes.ITEMS.values():
+		state.pack.add_item(item)
+	assert_eq(Keepsakes.ITEMS.values(), Array(errand["objective"]["items"]), "the four she asks for")
+	state.mark_seen(Keepsakes.LADLE)
+	for time in 2:
+		Keepsakes.hand_over(state)
+	assert_eq(int(state.pack.items.get("tams_ladle", 0)), 0, "the ladle hangs by the pot, not in the satchel too")
+	assert_eq(int(state.pack.items.get("black_ingot", 0)), 1, "the others wait for their talk")
+	assert_true(Quests.is_ready(errand, state.progression.quests, state.pack.items), "all four brought")
+	state.progression.quests.erase(Relics.quest_id())
+	assert_eq(Keepsakes.handed(state), 1, "asked for only now: the ladle counts")

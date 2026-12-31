@@ -22,6 +22,7 @@ func layers() -> Dictionary[String, MapLayer]:
 
 
 func every_second(world: World) -> void:
+	Keepsakes.hand_over(GameState)
 	Keepsakes.digest(GameState)
 	KeepsakesLayer.refresh(world.view)
 	if world.map.id == "town":

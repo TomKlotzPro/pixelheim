@@ -10,8 +10,6 @@ class_name KeepsakeScene
 const GIVEN_S := 0.4
 const UP_S := 0.9
 const READ_S: Array[float] = [1.5, 3.0]
-## What she takes, by the talk: the keepsake as the hero carried it.
-const ITEMS := {Keepsakes.LADLE: "tams_ladle", Keepsakes.INGOT: "black_ingot", Keepsakes.SHIELD: "oskars_shield", Keepsakes.LANTERN: "lianes_lantern"}
 ## What is heard as it goes up.
 const SOUNDS := {Keepsakes.LADLE: "equip", Keepsakes.INGOT: "forge_glow", Keepsakes.SHIELD: "guard_raise", Keepsakes.LANTERN: "lantern_lit"}
 ## Where the camera looks, from a piece's own place.
@@ -32,7 +30,7 @@ static func words(id: String) -> Array[String]:
 
 ## Once her talk about `id` is heard out, in the village alone.
 static func play(world: World, id: String) -> void:
-	if world == null or not world.is_inside_tree() or world.map == null or world.map.id != "town" or not ITEMS.has(id):
+	if world == null or not world.is_inside_tree() or world.map == null or world.map.id != "town" or id not in Keepsakes.ALL:
 		return
 	var said := words(id)
 	var elder := world.player.global_position
@@ -61,7 +59,7 @@ static func _settle(world: World) -> void:
 ## Out of the hero's hands and into hers.
 static func _hand_over(world: World, tour: Node, id: String, elder: Vector2) -> void:
 	var thing := Sprite2D.new()
-	thing.texture = ItemIcons.texture(ITEMS[id])
+	thing.texture = ItemIcons.texture(Keepsakes.ITEMS[id])
 	thing.position = world.player.position - Vector2(0, 14)
 	thing.z_index = 8
 	world.actors.add_child(thing)

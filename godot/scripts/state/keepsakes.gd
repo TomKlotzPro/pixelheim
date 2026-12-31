@@ -17,6 +17,9 @@ const SHIELD := "maren_oskar"
 const LANTERN := "maren_liane"
 const ALL: Array[String] = [LADLE, INGOT, SHIELD, LANTERN]
 
+## What each is in the satchel, till Maren has it.
+const ITEMS := {LADLE: "tams_ladle", INGOT: "black_ingot", SHIELD: "oskars_shield", LANTERN: "lianes_lantern"}
+
 ## The pot stands before the inn; beside Sela's tent while there is no inn.
 const BY_INN := Vector2i(46, 13)
 const BY_TENT := Vector2i(42, 28)
@@ -55,6 +58,23 @@ static func home(story_seen: Array) -> Array[String]:
 
 static func is_home(state: GameStateScript, id: String) -> bool:
 	return id in state.progression.story_seen
+
+
+## What is put up is not in the satchel any more, a save from before included;
+## her errand (Relics) counts it as brought (Quests.progress).
+static func hand_over(state: GameStateScript) -> void:
+	for id in home(state.progression.story_seen):
+		if int(state.pack.items.get(ITEMS[id], 0)) > 0:
+			state.pack.remove_item(ITEMS[id])
+			var errand: Dictionary = state.progression.quests.get(Relics.quest_id(), {})
+			if not errand.is_empty():
+				errand["progress"] = int(errand["progress"]) + 1
+			state.mark_dirty()
+
+
+## How many Maren had before she asked for them all.
+static func handed(state: GameStateScript) -> int:
+	return home(state.progression.story_seen).filter(func(id: String) -> bool: return int(state.pack.items.get(ITEMS[id], 0)) == 0).size()
 
 
 # --- The pot --------------------------------------------------------------------
