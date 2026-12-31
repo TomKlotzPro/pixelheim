@@ -129,9 +129,7 @@ static func on_end(worn: Dictionary) -> Texture2D:
 	return ImageTexture.create_from_image(_dyed(weapon[0], weapon[1], alone.get_region(alone.get_used_rect())))
 
 
-## The row whoever stands on the ground has their feet on, in a cell, and how
-## far a hat rises over an armour stand's bare knob.
-const STANDS_AT := 41
+## How far a hat rises over an armour stand's bare knob.
 const HAT := 8
 
 

@@ -38,7 +38,6 @@ var menu: Dictionary
 var season: String
 ## Slot -> what stands there.
 var stands := {}
-var _candles: Array[Node2D] = []
 var _burnt := 1
 
 
@@ -80,7 +79,7 @@ func _put(name: String, at: Vector2, up := 0.0) -> Node2D:
 ## `name` of the furniture's sheet under `root`, by its foot; as MapView dresses
 ## its own, for the lamps leave a bare piece near black.
 static func draw(root: Node2D, name: String, lit := false) -> Node2D:
-	var drawn := RoomsLayer._draw(root, {"family": "furniture", "name": name}, lit)
+	var drawn := RoomsLayer.draw_piece(root, {"family": "furniture", "name": name}, lit)
 	if lit:
 		drawn.material = Lights.unshaded()
 	else:

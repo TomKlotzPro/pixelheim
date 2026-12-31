@@ -81,7 +81,7 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 			var set_down := Node2D.new()
 			set_down.position = piece["foot"]
 			root.add_child(set_down)
-			var still := _draw(set_down, piece)
+			var still := draw_piece(set_down, piece)
 			if way == "flat" and frost != null:
 				still.material = frost if piece["name"] != "stairwell" else _iced(frost)
 			_hang(set_down, piece)
@@ -102,7 +102,7 @@ static func set_down(view: MapView, piece: Dictionary) -> void:
 		var hung := Node2D.new()
 		hung.position = piece["foot"]
 		view.under.add_child(hung)
-		_draw(hung, piece)
+		draw_piece(hung, piece)
 	# As MapView dresses its whole drawing: the lamps leave a bare piece near black.
 	Relief.dress(view.under, false)
 	Relief.dress(view.stand)
@@ -124,7 +124,7 @@ static func _yard(view: MapView, data: MapData) -> RoomYard:
 		var root := Node2D.new()
 		root.position = piece["foot"]
 		things.add_child(root)
-		var drawn := _draw(root, piece)
+		var drawn := draw_piece(root, piece)
 		drawn.light_mask = Lights.YARD
 		if drawn is Sprite2D and plan["land"] == "grass":  # it lies in the year, which stops at the room's walls
 			var look := (drawn as Sprite2D).texture.duplicate() as AtlasTexture
@@ -164,7 +164,7 @@ static func _lay_shell(root: Node2D, room: Dictionary, frost: ShaderMaterial) ->
 
 
 ## `piece`'s picture on `root`, which is at its foot, its fire playing.
-static func _draw(root: Node2D, piece: Dictionary, lit := false) -> Node2D:
+static func draw_piece(root: Node2D, piece: Dictionary, lit := false) -> Node2D:
 	var family: String = piece["family"]
 	var name: String = piece["name"]
 	if int(WorldArt.about(family, name)["frames"]) == 1:
@@ -227,7 +227,7 @@ static func _furnish(view: MapView, piece: Dictionary) -> void:
 	if piece["way"] == "stands":
 		root.add_to_group("decor")
 		view.actors.add_child(root)
-		still = _draw(root, piece)
+		still = draw_piece(root, piece)
 		if String(piece["name"]).begins_with("bed_"):
 			root.position.y -= TILE
 			still.position.y += TILE
@@ -267,7 +267,7 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 	if not said.has("flame") and not window or said.has("glasshouse"):
 		return
 	var always: bool = hearth or POTS.has(piece["name"]) or said.has("burns")
-	var lit := _draw(root, piece, true)
+	var lit := draw_piece(root, piece, true)
 	lit.position = at
 	if still is AnimatedSprite2D:
 		(lit as AnimatedSprite2D).frame = (still as AnimatedSprite2D).frame

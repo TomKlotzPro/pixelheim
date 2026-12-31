@@ -315,7 +315,7 @@ func _hear() -> void:
 	_say_at(BanquetHall.CHAIR, answer["says"])
 	_tour.tween_callback(func() -> void:
 		_all(answer["does"])
-		Sound.play("crowd_cheer" if answer["does"] != "toast" else "pickup", false, 1.0, -6.0))
+		Sound.play("pickup", false, 1.0, -6.0))
 	for back: Array in answer["back"]:
 		if _guests.has(back[0]):
 			_words(_guests[back[0]], back[1])
@@ -358,9 +358,7 @@ func _beat(beat: Array, first: Npc, near: Array) -> void:
 			_tour.tween_callback(func() -> void:
 				for guest: Npc in some:
 					if guest.seated():
-						guest.at_table(does)
-				if does in ["laugh", "clap"]:
-					Sound.play("crowd_cheer", false, 1.0, -10.0))
+						guest.at_table(does))
 			if beat[2] != "":
 				_say_at(some[0].position, beat[2], some[0])
 			else:
