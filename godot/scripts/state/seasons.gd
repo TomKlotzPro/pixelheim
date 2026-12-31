@@ -26,6 +26,9 @@ const WAKES := 0.12
 ## plain look unless it asks (`--season`, `--calendar`).
 static var held := PLAIN
 static var held_share := 1.0
+## The steps the season is told by while a scene has an hour of its own
+## (Cutscene plays them all on one dry day of spring); under 0, the world's.
+static var scene_steps := -1.0
 
 
 ## The season `day` falls in.
@@ -68,9 +71,20 @@ static func look(steps: float) -> Vector4:
 	return looks
 
 
+## The season `cell` has come to while the look is `looks`: each at its own moment
+## of the turn, and the last to leave where it came first, as the ground's shader
+## has its patches (meadow.gdshaderinc's year_at).
+static func at(cell: Vector2i, looks: Vector4) -> String:
+	var slow := absi(hash(cell)) % 1000 / 1000.0
+	for i: int in [3, 2]:
+		if (looks[i] + (looks.w if i != 3 else 0.0)) * 1.3 > slow:
+			return NAMES[i]
+	return NAMES[0] if (looks.x + looks.w) * 1.3 > slow else NAMES[1]
+
+
 ## The look of the land in the game as it stands: the story's nights and the
 ## opening's village keep the one they were drawn in.
 static func now(state: GameStateScript) -> Vector4:
 	if state.staged() or state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return Vector4(0.0, 1.0, 0.0, 0.0)
-	return look(state.world.steps)
+	return look(scene_steps if scene_steps >= 0.0 else state.world.steps)

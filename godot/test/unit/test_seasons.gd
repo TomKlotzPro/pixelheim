@@ -10,6 +10,7 @@ func before_each() -> void:
 func after_each() -> void:
 	Seasons.held = Seasons.PLAIN
 	Seasons.held_share = 1.0
+	Seasons.scene_steps = -1.0
 
 
 func test_a_year_is_four_seasons_of_seven_days() -> void:
@@ -51,3 +52,62 @@ func test_a_held_season_holds_whatever_the_day() -> void:
 	var turn := Seasons.look(0.0)
 	assert_almost_eq(turn.w, 0.4, 0.001)
 	assert_almost_eq(turn.z, 0.6, 0.001)
+
+
+func test_a_scene_keeps_the_season_it_began_in() -> void:
+	# It plays on a dry day of spring, for its hour.
+	var state := preload("res://scripts/state/game_state.gd").new()
+	autofree(state)
+	state.progression.prologue = Prologue.DONE
+	state.world.steps = Cutscene.steps_at("17:45")
+	assert_eq(Seasons.now(state).x, 1.0)
+	Seasons.scene_steps = 25.5 * DayNight.DAY_CYCLE_STEPS
+	assert_eq(Seasons.now(state).w, 1.0)
+
+
+func test_what_stands_in_the_grass_has_a_picture_in_every_season() -> void:
+	for season: String in GroundDetail.YEAR:
+		assert_has(Seasons.NAMES, season)
+		for kind: String in GroundDetail.YEAR[season]:
+			assert_has(GroundDetail.kinds(), kind)
+			for comes: String in GroundDetail.YEAR[season][kind]:
+				assert_true(comes == "" or comes in GroundDetail.kinds(), "%s in %s: %s" % [kind, season, comes])
+
+
+func test_the_small_things_turn_with_the_year_and_back() -> void:
+	Seasons.held = "summer"
+	GameState.progression.prologue = Prologue.DONE
+	var root := Node2D.new()
+	add_child_autofree(root)
+	var actors := Node2D.new()
+	root.add_child(actors)
+	var view := MapView.new(MapData.load_by_id("saltmere"), actors)
+	view.plan(view.data.spawn)
+	view.build(root)
+	var summer := _strewn(view)
+	assert_gt(summer.size(), 40)
+	Seasons.held = "winter"
+	_turn(view)
+	var winter := _strewn(view)
+	var kinds := GroundDetail.kinds()
+	assert_true(winter.values().all(func(tile: Vector2i) -> bool: return kinds[tile.y] not in ["clover", "tuft", "flowers_white", "flowers_red"]), "the snow over them")
+	assert_true(winter.values().any(func(tile: Vector2i) -> bool: return kinds[tile.y] == "straw"), "what stands dry out of it")
+	Seasons.held = "summer"
+	_turn(view)
+	assert_eq(_strewn(view), summer, "and all back where it grew")
+
+
+## Has all of `view`'s small things looked at, a call at a time as the game does.
+func _turn(view: MapView) -> void:
+	GroundLayer.turn_year(view)
+	while not view.turning.is_empty():
+		GroundLayer.turn_year(view)
+
+
+## The small things that stand on `view`, cell -> tile.
+func _strewn(view: MapView) -> Dictionary:
+	var out := {}
+	for layer: TileMapLayer in [view.growing_layer, view.detail_layer, view.ember_layer]:
+		for cell in layer.get_used_cells():
+			out[cell] = layer.get_cell_atlas_coords(cell)
+	return out

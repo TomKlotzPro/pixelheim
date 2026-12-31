@@ -169,7 +169,7 @@ func test_greyhold_and_the_frostgate_are_paved_at_any_age() -> void:
 ## them, and each cell says its look, its wear and what lies in its joints.
 func test_the_stones_are_drawn_and_the_map_says_where_they_lie() -> void:
 	var sheet := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_image()
-	assert_eq(sheet.get_size().x, 4 * 128)
+	assert_eq(sheet.get_size().x, 6 * 128)
 	for look in Streets.LOOKS.size():
 		var stones := 0
 		for y in 128:
