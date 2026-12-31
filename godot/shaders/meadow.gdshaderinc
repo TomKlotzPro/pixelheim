@@ -195,9 +195,7 @@ const vec3 LEAF_BY = vec3(0.74, 0.7, 0.8);
 int fallen_at(vec2 px) {
 	vec4 block = land_block(px + 11.0, 32.0);
 	float pick = ground_hash(block.xy + 3.5);
-	vec2 middle = px - block.zw + 16.0;
-	float thick = land_grown(middle).b * (0.3 + 1.9 * land_broad(middle * 1.3 + 140.0).g);
-	float row = floor(thick * 8.0 + fract(pick * 13.7) - 0.6);
+	float row = floor(land_grown(px).b * (0.1 + 1.6 * land_broad(px * 1.3 + 140.0).g) * 9.5 - 0.5);
 	return row < 0.0 ? 0 : land_mark(block, 32.0, vec2(16.0 + floor(pick * 8.0), min(row, 7.0)), pick, 0);
 }
 

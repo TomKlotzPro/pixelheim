@@ -542,22 +542,20 @@ TURNED = [(10, 8, 14), (11, 10, 8), (13, 11, 9), (13, 12, 9), (12, 11, 9), (15, 
 
 
 def fallen():
-    """Leaves, eight rows of eight blocks: strays, then families, then a drift whose under side is dark."""
+    """Leaves, eight rows of eight blocks from two strays to a drift, a row holding all the row over it has: a drift
+    may end anywhere, and no block shows. The thickest are dark between their leaves."""
     whole = np.zeros((N, N), int)
-    for row, most in enumerate((2, 4, 7, 11, 18, 30, 52, 84)):
-        for col in range(8):
-            g = rng(1100 + row * 8 + col)
+    for col in range(8):
+        g = rng(1100 + col)
+        lie = [(int(g.integers(2, 30)), int(g.integers(2, 29)), LEAVES[int(g.integers(len(LEAVES)))], TURNED[int(g.integers(len(TURNED)))], bool(g.integers(2)))
+               for _ in range(96)]
+        for row, most in enumerate((2, 4, 7, 12, 21, 36, 60, 96)):
             block = np.zeros((32, 32), int)
-            cx, cy, wide = g.integers(11, 21), g.integers(12, 20), (5, 6, 7, 7.5, 8, 9, 10, 12)[row]
-            spots = sorted((int(np.clip(cy + g.normal(0, wide * .62), 2, 29)), int(np.clip(cx + g.normal(0, wide), 2, 29))) for _ in range(most))
-            for y, x in spots:
-                a, b, c = TURNED[int(g.integers(len(TURNED)))]
-                stamp(block, x, y + 1, LEAVES[int(g.integers(len(LEAVES)))], {'a': a, 'b': b, 'c': c}, bool(g.integers(2)))
+            for x, y, leaf, (a, b, c), flip in reversed(lie[:most]):
+                stamp(block, x, y + 1, leaf, {'a': a, 'b': b, 'c': c}, flip)
             # What lies on them throws a shade a pixel under it.
             under = (move(block > 7, 0, 1) | move(block > 7, 1, 1)) & (block == 0)
             block[under] = 14 if row > 5 else 2
-            if row <= 5:
-                block[under & (g.random((32, 32)) < .45)] = 0
             whole[row * 32:row * 32 + 32, col * 32:col * 32 + 32] = block
     return whole
 

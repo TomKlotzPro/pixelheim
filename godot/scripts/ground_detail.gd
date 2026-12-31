@@ -35,8 +35,8 @@ const TURNED := {"reeds_autumn": 1, "reeds_winter": 2}
 ## nothing, the snow over it); what isn't here stands the year round.
 const YEAR := {
 	"autumn": {
-		"flowers_white": ["", "straw", "flowers_white"], "flowers_yellow": ["", "straw", "tuft_small"], "flowers_red": ["", "straw", ""],
-		"flowers_blue": ["", "", "tuft_small"], "flowers_lilac": ["", "straw", "flowers_lilac"], "clover": ["clover", "", "tuft_small"],
+		"flowers_white": ["", "tuft_small", "flowers_white"], "flowers_yellow": ["", "tuft", "tuft_small"], "flowers_red": ["", "tuft_small", ""],
+		"flowers_blue": ["", "", "tuft_small"], "flowers_lilac": ["", "tuft_small", "flowers_lilac"], "clover": ["clover", "", "tuft_small"],
 		"reeds": ["reeds_autumn"],
 	},
 	"winter": {
