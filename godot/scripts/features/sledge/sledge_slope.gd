@@ -358,7 +358,8 @@ func _met(what: String, where: Vector2, how: String) -> void:
 			_hurt()
 			_snow.burst(where, 22, 90.0)
 			if not driven:
-				Sound.play("bigbeast_attack" if how == "rimefang" else "hit_blunt")
+				var hits := "bigbeast_attack" if how == "rimefang" else "hit_blunt"
+				Sound.play(hits)
 				world.camera_rig.shake(5.0, 0.3)
 		"scrape":
 			_snow.burst(where, 6, 50.0)

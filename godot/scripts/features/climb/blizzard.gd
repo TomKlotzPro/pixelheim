@@ -135,7 +135,7 @@ func _process(delta: float) -> void:
 	open_sky = 1.0 - strength if dropped else 0.0
 	_now += delta * (CALMER if GameState.settings.reduce_motion else 1.0)
 	if not dropped:
-		sheltered = Climb.sheltered(view.data, world.player_cell)
+		sheltered = by_fire() or Climb.sheltered(view.data, world.player_cell)
 		_blow(delta)
 		_keep(delta)
 	else:

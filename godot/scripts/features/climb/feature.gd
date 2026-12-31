@@ -35,12 +35,14 @@ func _cold_cairn(world: World) -> int:
 	return next if world.player.global_position.distance_to(ClimbLayer.foot(next) + Vector2(0, -4)) < REACH * MapView.TILE else -1
 
 
+## Him, near enough or the one E is said over: his own lines wait till he has
+## given his light.
 func _gunnar(world: World) -> Npc:
 	var storm := Blizzard.here(world)
 	if storm == null or storm.dropped:
 		return null
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
-		if villager.data["id"] == "frost_gunnar" and villager.global_position.distance_to(world.player.global_position) < REACH * MapView.TILE:
+		if villager.data["id"] == "frost_gunnar" and (villager.global_position.distance_to(world.player.global_position) < REACH * MapView.TILE or world.folk.beside().get("who") == villager):
 			return villager
 	return null
 
