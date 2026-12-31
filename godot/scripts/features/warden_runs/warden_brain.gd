@@ -282,7 +282,7 @@ func _meets_rock() -> void:
 		for feature in Features.all():
 			feature.act_began(world, enemy)
 	if through() == int(numbers["company"]["at"]):
-		_company(WardenRun.cell_of(wall["into"]))
+		_company(WardenRun.cells_of(wall["plug"]))
 	# On through the hole, and it lands in the room behind.
 	_met.clear()
 	_to = Packs.middle(WardenRun.cell_of(wall["into"]))
@@ -293,14 +293,15 @@ func _meets_rock() -> void:
 	_shake_roof()
 
 
-## The goblins who were digging behind the wall come out to see: after the
-## hero, and under its feet.
-func _company(cell: Vector2i) -> void:
+## The goblins who were digging behind the wall come out by its hole (`cells`)
+## to see: after the hero, wherever they go, and under its feet.
+func _company(cells: Array[Vector2i]) -> void:
 	var told: Dictionary = numbers["company"]
 	var level := int(enemy.fighter["level"]) - 2
 	for i in int(told["count"]):
-		var at := cell + Vector2i(i * 2 - 2, 1)
+		var at := cells[i * (cells.size() - 1) / (int(told["count"]) - 1)]
 		var digger := world.foes.spawn_enemy(told["monsterId"], at, enemy.region, "", false, true, at, Bestiary.lift_to(told["monsterId"], level)) as Enemy
+		digger.route.bound_until = INF
 		digger.notice()
 
 
@@ -342,10 +343,16 @@ func _shake_roof() -> void:
 		Telegraph.mark(world, told[0], float(told[1]), func(shape: PackedVector2Array) -> void: WardenHall.stone_falls(world, shape, float(roof["crush"])))
 
 
-## Through the last wall: it has stopped by itself, for once.
+## Through the last wall: it has stopped by itself, for once. The goblins have
+## seen enough, and run: nobody fights while it goes.
 func _leave() -> void:
 	doing = LEAVES
 	telling = ""
+	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if mob != enemy and not mob.dying and mob.hunting:
+			mob.route.bound_until = 0.0
+			mob.hunting = false
+			mob.run_off()
 	_way_out = WardenLeaves.new(self)
 	add_child(_way_out)
 
