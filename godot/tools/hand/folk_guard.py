@@ -26,8 +26,16 @@ def held_in(hand):
                 held={0: [('spear', hand, 0)], 1: [('spear', 'r', 0)], 2: [('spear', other, 0)]}, give=other)
 
 
+LEVEL = (R('............................44... uuuuuuuuuuuuuuuuuuuuuuuRRu35554 ........................Rr.33...'), (13, 1))
+
+
+def levelled(by):
+    """The spear brought down to the right and put `by` pixels further, both hands on it."""
+    return {'l': [(17, 29), (17 + by // 2, 33), (19 + by, 31)], 'r': [(29, 29), (31 + by // 2, 32), (27 + by, 31)], 'things': [('level', 'l', 0)], 'front': 'l', 'head': (by // 4, 0), 'face': 'shut' if by > 4 else None}
+
+
 GUARD = {}
-# The captain is Fenwick, dry-eyed; he carries the hat, and wears it when it rains.
+# `blow`: at a camp of the realm's, drawn back and landing (Soldier). The captain is Fenwick, dry-eyed; he carries the hat, and wears it when it rains.
 CAPTAIN = dict(WHO['fenwick'])
 GUARD['captain'] = dict(
     build='man', skin='pale', H=CAPTAIN['H'], A=('red', 3), C=('soot', 3), X=('red', 2), sleeve='543', line='1',
@@ -42,7 +50,7 @@ TWIN = ('.HsSSSSSsj. .Hf^fff^fj. .hfefffefj. ..fffFfsf.. ..fsmmssf.. ...sfffs...
         '.HhhjsSSSs.. .HhhjsffeFF. .hhjjsffff.. ..jj.sffmm.. ......sff...',
         '.HhhjhhjjJ. .HhjhhjhjJ. .hhjhhjhjJ. ..hjjhjjJ.. ...ssss....')
 for name, hand in (('odd', 'l'), ('even', 'r')):
-    GUARD['guard_' + name] = guard(*TWIN, skin='tan', H=('thatch', 3), **held_in(hand),
+    GUARD['guard_' + name] = guard(*TWIN, skin='tan', H=('thatch', 3), props={'spear': spear(), 'level': LEVEL}, **held_in(hand), blow=[levelled(-2), levelled(6)],
                                    task=[{}, {'head': (0, 0)}, {'head': (1 if name == 'odd' else -1, 0)}, {'head': (1 if name == 'odd' else -1, 0)}])
 # Seventy-one, and the scarf is for whoever complains first.
 KNIT, KNIT_2 = R('4....4. .4..4.. ..44... RRRRRR. RrRrRr. .RRRRr. ..RRr.. ..rRr.. ...Rr..'), R('.4..4.. .4..4.. ..44... RRRRRR. RrRrRr. .RRRRr. ..RRr.. ..rRr.. ..rRr..')
@@ -50,7 +58,9 @@ GUARD['guard_nan'] = guard('.WsSSSSSsw. WWf^fff^fwW .wffefeffw. .wpfffffpw. ..ss
                            '.WWwvsSSSs.. WWWwvsffeFF. WwwvvsfffF.. .wv..sffmm.. ......sff...',
                            '.WWwwvwwvv. WWwwvwwvwvV WwwvwWWwvvV .wvwWWwwvV. ...wwwwv...',
                            build='woman', C=('wine', 2), skin='pale', behind={0: (-12, -11, spear()[0][:26]), 2: (8, -11, spear()[0][:26])},
-                           props={'knit': (KNIT, (3, 1)), 'knit_2': (KNIT_2, (3, 1))},
+                           props={'knit': (KNIT, (3, 1)), 'knit_2': (KNIT_2, (3, 1)), 'jab': (R('...444455 RRRR..... RrRrR.... .RrRr.... ..RRr.... ...Rr....'), (2, 1))},
+                           # With the needles, without dropping a stitch.
+                           blow=[{'r': [(28, 29), (33, 27), (31, 22)], 'l': [(18, 29), (17, 33), (20, 33)]}, {'r': [(28, 29), (33, 31), (37, 30)], 'l': [(18, 29), (17, 33), (20, 33)], 'things': [('jab', 'r', 0)], 'face': 'shut', 'head': (1, 0)}],
                            rest={0: {'l': [(18, 29), (17, 33), (21, 32)], 'r': [(28, 29), (29, 33), (25, 32)]}, 1: {'r': [(21, 29), (24, 33), (28, 32)]}},
                            held={0: [('knit', 'r', 0)], 1: [('knit', 'r', 0)]}, give='l',
                            task=[{}, {'things': [('knit_2', 'r', 0)]}, {'face': 'shut'}, {'things': [('knit_2', 'r', 0)], 'face': 'shut'}])
@@ -62,7 +72,10 @@ GUARD['guard_john'] = dict(
     head=(JOHN,
           R('....54443.... ...5443322... ..554433221.. .HHhhhhhfff.. .Hhhhhjfff^F. .HhhhhjsffeFF .hhhhjjsffff. .hhhhjhhhHHh. ..hhjhhhhmmh. ...jjhhhhhh.. .....hhhhh...'),
           R('....54443.... ...5443322... ..554433221.. ..HHhhhhhjj.. .HhhhhhhhhjJ. .HhhjhhhjhjJ. .HhhjhhhjhjJ. .hhhjhhhjhjJ. .hhjhhjhhjjJ. ..hjhhjhjjJ.. ...ssssssS...')),
-    props={'gate': (GATE, (4, 8))}, rest={0: {'l': [(15, 28), (12, 32), (14, 33)]}, 1: {'r': [(20, 27), (24, 31), (29, 32)]}, 2: {'r': [(31, 28), (34, 32), (33, 33)]}},
+    props={'gate': (GATE, (4, 8)), 'felled': ([''.join(row[i] for row in reversed(GATE)) for i in range(12)], (1, 6))},
+    # Up by his ear, and down flat.
+    blow=[{'l': [(15, 28), (11, 26), (12, 21)], 'r': [(31, 28), (33, 32), (30, 33)], 'things': [('gate', 'l', 1)], 'head': (1, 0)}, {'l': [(15, 28), (18, 33), (26, 33)], 'r': [(31, 28), (34, 31), (31, 33)], 'things': [('felled', 'r', 1)], 'front': 'l', 'head': (1, 1), 'face': 'shut'}],
+    rest={0: {'l': [(15, 28), (12, 32), (14, 33)]}, 1: {'r': [(20, 27), (24, 31), (29, 32)]}, 2: {'r': [(31, 28), (34, 32), (33, 33)]}},
     held={0: [('gate', 'l', 1)], 1: [('gate', 'r', 1)], 2: [('gate', 'r', 0)]}, give='r',
     task=[{}, {'r': [(31, 28), (35, 26), (32, 19)]}, {'r': [(31, 28), (35, 26), (31, 19)]}, {}])
 # Never once on time of a morning: so they gave him the night, and its lantern.
@@ -73,6 +86,8 @@ GUARD['guard_wick'] = guard('.LsSSSSSsj. LLf^fff^fj. Llfefffefj. LlpfffffpJ. WWf
                             H=('flame', 1), skin='pale', props={'lantern': LANTERN},
                             rest={0: {'l': [(17, 29), (13, 31), (11, 29)]}, 1: {'r': [(21, 29), (26, 31), (30, 28)]}, 2: {'r': [(29, 29), (33, 31), (35, 29)]}},
                             held={0: [('lantern', 'l', 0)], 1: [('lantern', 'r', 0)], 2: [('lantern', 'r', 0)]}, give='r',
+                            # At arm's length, and not looking.
+                            blow=[{'l': [(17, 29), (15, 32), (18, 34)], 'r': [(29, 29), (33, 26), (31, 19)], 'things': [('lantern', 'r', 0)], 'face': 'shut'}, {'l': [(17, 29), (13, 27), (13, 21)], 'r': [(29, 29), (34, 29), (38, 25)], 'things': [('lantern', 'r', 0)], 'face': 'shut', 'head': (-1, 0)}],
                             faces={'yawn': [(3, 7, R('SSfffSS')), (5, 9, R('hmh')), (5, 10, R('.m.'))], 'yawn2': [(3, 7, R('SSfffSS'))]},
                             task=[{}, {'face': 'yawn2'}, {'face': 'yawn', 'head': (0, -1), 'r': [(29, 29), (31, 27), (28, 24)]}, {'face': 'yawn2'}])
 
@@ -87,14 +102,12 @@ TO_BROW = {'r': {'r': [(29, 29), (34, 25), (30, 18)], 'front': 'r'}, 'l': {'l': 
 
 # The hat was made for somebody else, and he goes in it up to the brows.
 BIG_HAT = R('....54443.... ...5544332... ..554433221.. ..544332211.. .55443322111. 5544433322211')
-LEVEL = (R('............................44... uuuuuuuuuuuuuuuuuuuuuuuRRu35554 ........................Rr.33...'), (13, 1))
 GUARD['recruit_spear'] = recruit(skin='pale', H=('thatch', 4),
                                head=(BIG_HAT + R('..HsSSSSSsj.. ..hfefffefj.. ..jfefffefj.. ...pffFffp... ...fsmmssf... ....sfffs....'),
                                      BIG_HAT + R('..HhhjsSSSs.. ..HhhjsffeFF. ..hhjjsffff.. ...jj.sffmm.. .......sff...'),
                                      BIG_HAT + R('..HhhjhhjjJ.. ..HhjhhjhjJ.. ..hhjhhjhjJ.. ...hjjhjjJ... ....ssss.....')),
                                **{**held_in('l'), 'props': {'spear': spear(), 'level': LEVEL}}, salute=(TO_BROW['r'], TO_BROW['side'], TO_BROW['l']),
-                               task=[{}, *({'l': [(17, 29), (17 + by // 2, 33), (19 + by, 31)], 'r': [(29, 29), (31 + by // 2, 32), (27 + by, 31)], 'things': [('level', 'l', 0)], 'front': 'l', 'head': (by // 4, 0), 'face': 'shut' if by > 4 else None}
-                                            for by in (-2, 6, 0))])
+                               task=[{}, *map(levelled, (-2, 6, 0))])
 # Hers fits the parting.
 PLAITS = {0: R('...54443... ..5443322.. .554433221. .HHhhhhhjj. HHhsffshhjj Hhf^fff^fjj hhfefffefjj hjffFffsfjj Hhfsmmssfhj hj.sfffs.hj Hh.sfffs.Hh hj.......hj .r.......r.'),
           1: R('....54443... ...5443322.. ..554433221. .HHHhhhhj... HHhhhhjhff.. Hhhhhjjff^F. HhhhhjsffeFF hhHhjjsffff. .hHhj.sffmm. ..Hhj..sff.. ..hhj....... ..rr........'),

@@ -90,3 +90,74 @@ func test_each_small_camp_has_whoever_leads_it_two_waves_and_a_share_nobody_farm
 		for which: String in ["hail", "more", "won"]:
 			for said: Array in fight[which]:
 				assert_lt(String(said[1]).length(), 56, "%s: short enough to shout" % said[1])
+
+
+# --- The fight, on its own ground ----------------------------------------------
+
+## The company at `id` on that camp's map, the old pack at home when it comes, the
+## hero at `cell`; its steps are the test's.
+func _battle(id: String, cell: Vector2i) -> RealmBattle:
+	var camp := Realm.camp(id)
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.load_by_id(camp["mapId"])
+	world.view = MapView.new(world.map, null)
+	world.view.plan(world.map.spawn)
+	world.actors = Node2D.new()
+	world.add_child(world.actors)
+	world.foes = Foes.new()
+	world.foes.set_process(false)
+	world.foes.world = world
+	world.add_child(world.foes)
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	world.player.position = MapView.center(cell)
+	for spawn: Dictionary in Bestiary.spawns_on(camp["mapId"]):
+		if spawn["id"] in [camp["spawn"]] + Battles.of(id).get("takes", []):
+			world.foes._spawn_pack(world.map, spawn, false)
+	var battle := RealmBattle.at(world, camp)
+	battle._hailed = true
+	battle.set_physics_process(false)
+	for one: Node in battle.company() + battle.standing():
+		one.set_physics_process(false)
+	return battle
+
+
+func test_the_old_pack_is_gone_and_everybody_is_on_open_ground_with_one_before_them() -> void:
+	for camp: Dictionary in _camps():
+		var battle := _battle(camp["id"], Vector2i(1, 1))
+		var fight := Battles.of(camp["id"])
+		assert_eq(battle.doing, RealmBattle.FIGHTING, "%s: nobody waits to be asked" % camp["id"])
+		assert_eq(battle.standing().size(), fight["foes"][0].size(), camp["id"])
+		var idle := get_tree().get_nodes_in_group("mobs").filter(func(mob: Enemy) -> bool: return mob.world == battle.world and mob.spawn_id != "" and not mob.is_queued_for_deletion())
+		assert_eq(idle, [], "%s: none of the old pack about" % camp["id"])
+		var stood := {}
+		for one: Node2D in battle.company() + battle.standing():
+			var cell := Packs.cell_of(one.global_position)
+			assert_true(battle.world.map.is_walkable(cell) and not stood.has(cell), "%s: %s is open, and one's own" % [camp["id"], cell])
+			stood[cell] = true
+		battle._pair_off(battle.standing())
+		for foe in battle.standing():
+			assert_true(foe.quarry is Soldier and foe.state == EnemyState.CHASE, "%s: each has one of ours to deal with" % camp["id"])
+		battle.free()
+
+
+func test_the_hero_is_with_them_once_near_and_no_longer_once_gone() -> void:
+	var battle := _battle("goblins", Vector2i(40, 46))
+	var ours := func() -> int: return get_tree().get_nodes_in_group(&"company").size()
+	assert_false(battle._with_them(battle.standing(), false))
+	assert_eq([ours.call(), battle.standing().any(func(foe: Enemy) -> bool: return foe.hunting)], [0, false], "far off, no battle of theirs")
+	var hero := battle.world.player
+	hero.position = battle.standing()[0].global_position - Vector2(10.0 * MapView.TILE, 0)
+	assert_false(battle._with_them(battle.standing(), false))
+	assert_true(battle.standing().all(func(foe: Enemy) -> bool: return foe.hunting), "near, the battle is heard")
+	hero.position = battle.standing()[0].global_position - Vector2(3.0 * MapView.TILE, 0)
+	hero.aloft = true
+	assert_false(battle._with_them(battle.standing(), false), "flown over, not joined")
+	hero.aloft = false
+	assert_true(battle._with_them(battle.standing(), false))
+	assert_eq(ours.call(), battle.company().size())
+	assert_false(battle._with_them(battle.standing(), true), "fallen, or gone")
+	assert_eq([ours.call(), battle.standing().any(func(foe: Enemy) -> bool: return foe.hunting)], [0, false])
+	assert_eq(battle.world.foes.fought, "forest_2")
+	var foes := battle.standing()
+	battle.free()
+	assert_true(foes.all(func(foe: Enemy) -> bool: return foe.is_queued_for_deletion()), "with the company go its foes")

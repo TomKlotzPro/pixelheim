@@ -57,6 +57,8 @@ func fill(painting: MapPainting) -> void:
 		marks.append(["Safe roads", Swatch.SAFE])
 	if not places.camps().is_empty():
 		marks.append(["Our camps", Swatch.CAMP])
+	if places.company_cell() != Bearing.NOWHERE:
+		marks.append(["The company", Swatch.COMPANY])
 	if painting.sees_folk() and not MapPlaces.givers(painting.world).is_empty():
 		marks.append(["Quest", "quest"])
 	# Whom the satchel's post is for.
@@ -107,6 +109,7 @@ class Swatch extends Control:
 	const ROAD := "road"
 	const SAFE := "safe"
 	const CAMP := "camp"
+	const COMPANY := "company"
 	const STAR := "star"
 	## The legend's lair and the grudge's, each in its ring.
 	const LEGEND := "legend"
@@ -129,6 +132,8 @@ class Swatch extends Control:
 				MapPainting.draw_road(self, [[at - Vector2(6, 0), at + Vector2(7, 0)]])
 			CAMP:
 				MapCountry.tent_on(self, at)
+			COMPANY:
+				MapCountry.company_on(self, at)
 			STAR:
 				MapPainting.star_on(self, at)
 			FILLED, HOLLOW:

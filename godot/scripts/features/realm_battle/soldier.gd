@@ -13,7 +13,7 @@ enum { WAITS, FIGHTS, GOES, SITS_IT_OUT }
 
 ## A figure each (folk.json), and in the drill of its own ("task": it faces
 ## us, the weapon out to its right) the picture of a blow drawn back and the
-## one of it landing.
+## one of it landing; the guard's have those two apart ("blow").
 const SHEETS := {
 	"captain": "captain", "spear": "recruit_spear", "shield": "recruit_shield", "bow": "recruit_bow",
 	"odd": "guard_odd", "even": "guard_even", "nan": "guard_nan", "john": "guard_john", "wick": "guard_wick",
@@ -251,7 +251,7 @@ func draws(foe: Enemy) -> bool:
 func _draw_back(foe: Enemy) -> void:
 	foe_id = foe.get_instance_id()
 	_wind = DRAWN
-	_pose(foe, BACK_FRAME)
+	_pose(foe, false)
 
 
 func _land() -> void:
@@ -260,7 +260,7 @@ func _land() -> void:
 	if foe == null or foe.dying or foe.faded:
 		_unposed()
 		return
-	_pose(foe, LANDS.get(kind, 0))
+	_pose(foe, true)
 	_held = HELD
 	blows += 1
 	if kind == "bow":
@@ -301,19 +301,19 @@ func _strike_it(id: int) -> void:
 		battle.drive_off(foe)
 
 
-## The drill's picture `frame` at `foe`, mirrored for one on their left; a foe
-## straight above has their back and their arm.
-func _pose(foe: Enemy, frame: int) -> void:
+## The drill's picture of a blow at `foe`, drawn back or landing, mirrored for one
+## on their left; a foe straight above has their back and their arm.
+func _pose(foe: Enemy, landing: bool) -> void:
 	gait.halt()
 	var to := foe.global_position - global_position
 	facing = Gait.dir_of(to)
-	if facing == "up" or not LANDS.has(kind) or not sprite.sprite_frames.has_animation("task_down"):
+	if facing == "up":
 		sprite.play(Figures.pick(sprite.sprite_frames, "give", facing))
 		return
 	sprite.flip_h = to.x < 0.0
-	sprite.animation = "task_down"
+	sprite.animation = "task_down" if LANDS.has(kind) else "blow_down"
 	sprite.pause()
-	sprite.frame = frame
+	sprite.frame = LANDS.get(kind, 1) if landing else BACK_FRAME if LANDS.has(kind) else 0
 
 
 func _unposed() -> void:

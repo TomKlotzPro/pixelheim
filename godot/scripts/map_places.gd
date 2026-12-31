@@ -147,6 +147,15 @@ func camps() -> Array[Vector2i]:
 	return out
 
 
+## Where the crown's company is out on this page (Realm), or NOWHERE.
+func company_cell() -> Vector2i:
+	var out := Realm.notice(GameState.settlement)
+	for sheet: Dictionary in painting.on_page():
+		if out.get("mapId", "") == sheet["id"]:
+			return Vector2i(out["cell"]) + sheet["at"]
+	return Bearing.NOWHERE
+
+
 ## The post roads its camps have made safe, where the Ashenreach is drawn.
 func safe_roads() -> Array[String]:
 	return Routes.places().filter(func(place: String) -> bool: return painting.holds(Routes.MAP) and Realm.road_safe(place, GameState.settlement))

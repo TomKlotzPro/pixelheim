@@ -1227,5 +1227,11 @@ func test_the_crowns_camps_and_safe_roads_are_on_the_page() -> void:
 	assert_lt(screen.painting.places.safe_roads().size(), screen.painting.safe.size(), "a camp by a road is the foes' again")
 	assert_eq(Realm.said_of("saltmere", GameState.settlement), "With the crown. Still owed: a bell for the fog.")
 	assert_eq([Realm.said_of("blackiron", GameState.settlement), Realm.said_of("overworld", GameState.settlement)], ["With the crown.", ""])
+	assert_eq([screen.painting.places.company_cell(), "The company" in said], [Bearing.NOWHERE, false], "at home")
+	screen.close()
+	GameState.settlement.realm["out"] = {"camp": "goblins", "since": 0}
+	screen = _open("overworld")[0]
+	assert_ne(screen.painting.places.company_cell(), Bearing.NOWHERE, "out in the field")
+	assert_true("The company" in words.call(screen))
 	screen.close()
 	GameState.settlement.realm = {}

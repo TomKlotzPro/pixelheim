@@ -18,6 +18,9 @@ const LEFT_BEHIND := 26.0 * MapView.TILE
 ## blow, and the battle's music comes in from so near.
 const JOINS := 6.0 * MapView.TILE
 const MUSIC_FROM := 13.0 * MapView.TILE
+## How far off, across and down, whoever leads them hails the hero: well within the
+## screen, for all of it to be read.
+const HAILS := Vector2(8.5, 6.0) * MapView.TILE
 ## The second half of what two of them shout, after the first.
 const ANSWERS_S := 1.3
 ## The camp hears them coming from so far, or after so long.
@@ -122,7 +125,7 @@ func _ready() -> void:
 		var looks: String = numbers["facing"] if int(each[1]) == 0 else "right" if int(each[0]) < 0 else "left"
 		soldiers.append(_post(each[2], stand + Vector2i(int(each[0]), int(each[1])), each[3] if each.size() > 3 else "stands", looks))
 	_standard = Node2D.new()
-	_standard.position = captain.position + Vector2(-15, -3)
+	_standard.position = captain.position + Vector2(15 if numbers["facing"] == "left" else -15, -3)
 	_standard.add_child(WorldArt.sprite("things", STANDARD))
 	add_child(_standard)
 	if entry["alone"]:
@@ -256,7 +259,8 @@ func _with_them(left: Array[Enemy], away: bool) -> bool:
 		_join(not away)
 	for foe in left:
 		foe.hunting = joined or (not away and near < MUSIC_FROM)
-	if not _hailed and not away and world.camera_rig.in_view(captain.global_position, -2.0 * MapView.TILE):
+	var off := (captain.global_position - hero.global_position).abs()
+	if not _hailed and not away and off.x < HAILS.x and off.y < HAILS.y:
 		_hailed = true
 		_shout("hail")
 		if Realm.just_left(GameState):
