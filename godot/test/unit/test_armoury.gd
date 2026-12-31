@@ -285,8 +285,8 @@ func _worn_in_game(slot: String) -> String:
 	return String(GameState.pack.gear_by_uid(String(GameState.pack.equipped.get(slot, ""))).get("itemId", ""))
 
 
-## Every outfit and hat the hero may wear has its drawing on the wood: a new
-## one in hero.py wants tools/hand/stands.py run after it.
+## Every outfit, hat, weapon and shield the hero may have hangs on a stand: a
+## new one in hero.py or arms.py wants tools/hand/stands.py run after it.
 func test_every_outfit_is_drawn_on_the_wood() -> void:
 	var hero := FigureArt.table("hero/hero.json")
 	var said := FigureArt.table("hero/stands.json")
@@ -295,6 +295,11 @@ func test_every_outfit_is_drawn_on_the_wood() -> void:
 			var id := name.trim_prefix(kind + "_")
 			if not id.begins_with("plain") and id not in ["night", "bare"]:
 				assert_has(said[kind], id, "%s: run tools/hand/stands.py" % name)
+	for id: String in Catalog._data()["items"]:
+		var item := Catalog.item(id)
+		if item.get("slot", "") in ["weapon", "offhand"]:
+			var hung: Array = [said["weapon"], item["sprite"]] if item["slot"] == "weapon" else [said["shield"], item["shape"]]
+			assert_has(hung[0], hung[1], "%s: run tools/hand/stands.py" % id)
 	for id: String in ["iron_armor", "mage_robe", "leather_armor"]:
 		assert_ne(HeroArt.on_stand({"body": id}), HeroArt.on_stand({"body": "scaled_mail"}), "%s is not the next one's" % id)
 

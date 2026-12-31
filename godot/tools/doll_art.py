@@ -1494,20 +1494,34 @@ def oilcoat(tones):
     return four(back, body, arm)
 
 
+def train(p, tones):
+    """The back of a robe, trailing."""
+    m = cel(p, fill([(100, 70), (90, 104), (74, 138), (70, 149, 1), (84, 150), (100, 148), (120, 100), (124, 70)]), tones[2:] + tones[3:] * 2, turn=3)
+    folds(p, m, tones, (3, 1.8, (94, 104), (86, 126), (78, 148)))
+
+
+def far_sleeve(p, tones, trim):
+    s = cel(p, fill([(122, 52), (131, 56), (137, 68), (147, 72), (147, 84), (142, 97), (134, 102, 1), (130, 88), (124, 74)]), tones, (1, -.6), 4)
+    folds(p, s, tones, (2, 3, (128, 66), (133, 80), (134, 96)), (3, 1.5, (132, 68), (138, 80), (138, 94)), (0, 1.6, (133, 60), (139, 70), (145, 75)))
+    p.put({q for q in s if (q[0] + 2, q[1] + 1) not in s and q[1] > 72}, trim[1])
+
+
+def sleeve_end(p, s, tones):
+    """The near sleeve is wide: one sees into it, round their wrist."""
+    p.part(fill([(82, 86), (93, 86), (95, 92), (92, 99), (84, 101), (80, 95)]) & s, tones[3], INK)
+
+
 def robe(tones, trim, sash, touch, fur=False, behind=None):
     """To the ground, wide sleeves, a band down the front. `behind`: what stands up at its back."""
     gown = [(102, 50), (98, 58), (99, 68), (102, 78), (98, 98), (92, 122), (86, 148, 1), (98, 152), (112, 150), (128, 153), (143, 149, 1), (138, 124), (131, 98), (126, 78), (130.6, 67), (130, 57), (124, 50), (113, 48)]
 
     def back(p):
-        m = cel(p, fill([(100, 70), (90, 104), (74, 138), (70, 149, 1), (84, 150), (100, 148), (120, 100), (124, 70)]), tones[2:] + tones[3:] * 2, turn=3)
-        folds(p, m, tones, (3, 1.8, (94, 104), (86, 126), (78, 148)))
+        train(p, tones)
         if behind:
             behind(p)
 
     def body(p):
-        s = cel(p, fill([(122, 52), (131, 56), (137, 68), (147, 72), (147, 84), (142, 97), (134, 102, 1), (130, 88), (124, 74)]), tones, (1, -.6), 4)
-        folds(p, s, tones, (2, 3, (128, 66), (133, 80), (134, 96)), (3, 1.5, (132, 68), (138, 80), (138, 94)), (0, 1.6, (133, 60), (139, 70), (145, 75)))
-        p.put({q for q in s if (q[0] + 2, q[1] + 1) not in s and q[1] > 72}, trim[1])
+        far_sleeve(p, tones, trim)
         g = cel(p, fill(gown), tones, (1, -.6), 5)
         p.put(fill([(97, 57), (106, 55), (107, 78), (103, 104), (98, 130), (96, 152, 1), (82, 150, 1), (92, 116), (99, 84), (96, 68)]), tones[2], g)
         folds(p, g, tones, (3, 2, (106, 88), (102, 118), (97, 150)), (3, 2, (113, 90), (111, 122), (109, 150)), (2, 5, (109, 92), (106, 122), (103, 150)), (0, 2, (116, 90), (116, 122), (115, 148)), (3, 2, (123, 88), (129, 118), (132, 151)),
@@ -1538,7 +1552,7 @@ def robe(tones, trim, sash, touch, fur=False, behind=None):
         p.put(cuff, trim[1])
         p.put({q for q in cuff if q[0] < 84}, trim[2])
         p.put({q for q in s - cuff if (q[0], q[1] + 1) in cuff}, tones[3])
-        p.part(fill([(82, 86), (93, 86), (95, 92), (92, 99), (84, 101), (80, 95)]) & s, tones[3], INK)
+        sleeve_end(p, s, tones)
         if fur:
             ruff(p, [(107, 54), (100, 54), (95, 59), (92, 66)])
     return four(back, body, arm)
@@ -1555,6 +1569,11 @@ def ermine(p, pts, tails):
         line(p, [(x + 3, y - 4), (x + 2, y - 2)], WOOL[0], m)
     for x, y in tails:
         p.put(brush([(x + .4, y - 3), (x, y), (x - .6, y + 3)], 1, 2.4, 0), "33293c")
+
+
+# The crown's mantle: what of it is behind them, and what falls over the near arm.
+MANTLE = [(102, 50), (90, 58), (80, 76), (69, 100), (56, 122), (42, 138, 1), (52, 142), (64, 146), (78, 149), (94, 151), (110, 152), (126, 152), (142, 149, 1), (143, 122), (139, 90), (132, 62), (124, 50)]
+OVER_ARM = [(107, 52), (98, 51), (89, 57), (80, 73), (73, 94), (66, 118), (57, 143, 1), (68, 147), (81, 149, 1), (83, 122), (87, 96), (95, 78), (104, 66)]
 
 
 def royal(gown):
@@ -1576,7 +1595,7 @@ def royal(gown):
             p.put(oval(x, y, r, r * .7), "6e4a3c", gold)
 
     def wind(p):
-        m = fill([(102, 50), (90, 58), (80, 76), (69, 100), (56, 122), (42, 138, 1), (52, 142), (64, 146), (78, 149), (94, 151), (110, 152), (126, 152), (142, 149, 1), (143, 122), (139, 90), (132, 62), (124, 50)])
+        m = fill(MANTLE)
         cel(p, m, cloth, (1, -.6), 5)
         folds(p, m, cloth, (2, 8, (96, 62), (84, 94), (66, 138)), (3, 2.2, (97, 62), (84, 104), (60, 166)), (3, 2.2, (93, 82), (88, 118), (80, 172)), (0, 2.6, (90, 64), (75, 96), (46, 152)),
               (3, 2, (82, 84), (69, 112), (44, 158)), (0, 2.2, (95, 94), (92, 130), (92, 172)), (2, 5, (112, 100), (114, 124), (114, 150)))
@@ -1607,7 +1626,7 @@ def royal(gown):
     def arm(p):
         near_arm(p, blue)
         bracer(p, BRASS)
-        m = cel(p, fill([(107, 52), (98, 51), (89, 57), (80, 73), (73, 94), (66, 118), (57, 143, 1), (68, 147), (81, 149, 1), (83, 122), (87, 96), (95, 78), (104, 66)]), cloth, (1, -.6), 5)
+        m = cel(p, fill(OVER_ARM), cloth, (1, -.6), 5)
         line(p, [(94, 74), (84, 96), (78, 120), (75, 150)], cloth[3], m)
         folds(p, m, cloth, (2, 4, (95, 58), (84, 80), (74, 112), (68, 144)), (0, 2.2, (103, 60), (92, 78), (84, 100), (81, 128)), (3, 2, (88, 68), (76, 98), (56, 160)))
         muddy(p, trimmed(p, m), (62, 146, 2.4))
@@ -2389,7 +2408,8 @@ ABOUT = ("The hero of the Stats page (tools/doll_art.py). `order`: the layers fr
          "`leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, "
          "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. "
          "A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone "
-         "of the heads, the bare hands and the blink turns to in another skin or hair.")
+         "of the heads, the bare hands and the blink turns to in another skin or hair. `stand`: the `order` and the `at` of the "
+         "same clothes on an armour stand, nobody in them (tools/doll_stand.py).")
 ORDER = [
     {"layer": "body/{body}_wind"},
     {"layer": "body/{body}_back"},
@@ -2432,21 +2452,26 @@ def undrawn(art):
     text = open(source, encoding="utf-8").read()
     table = lambda name: re.findall(r'"([A-Z][\w-]+)"', text.split("const %s := " % name)[1].split("\n}" if name != "PLAIN" else "\n")[0])
     wanted = ["head/" + n for n in table("HEADS") + table("PLAIN")] + ["body/" + n for n in table("BODIES") + table("OWN") + table("PLAIN")]
+    wanted += ["stand/head/" + n for n in table("HEADS")] + ["stand/body/" + n for n in table("BODIES")]
     return [n for n in wanted if n not in art]
 
 
 def main(folder):
-    at, art = {}, layers()
-    if undrawn(art):
-        sys.exit("no drawing for " + ", ".join(undrawn(art)))
-    for name, img in art.items():
-        corner = img.getbbox()
-        path = os.path.join(folder, name + ".png")
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        img.crop(corner).save(path)
-        at[name] = list(corner[:2])
+    import doll_stand  # it paints with this file's brushes
+    art, stand = layers(), doll_stand.layers()
+    if undrawn({**art, **stand}):
+        sys.exit("no drawing for " + ", ".join(undrawn({**art, **stand})))
+    at, on_stand = {}, {}
+    for places, pictures in ((at, art), (on_stand, stand)):
+        for name, img in pictures.items():
+            corner = img.getbbox()
+            path = os.path.join(folder, name + ".png")
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            img.crop(corner).save(path)
+            places[name] = list(corner[:2])
+    on_stand.update(doll_stand.leant(at, art))
     with open(os.path.join(folder, "doll.json"), "w") as out:
-        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art), "dyes": dyes(art)}, out, indent=1)
+        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art), "dyes": dyes(art), "stand": {"order": doll_stand.ORDER, "at": on_stand}}, out, indent=1)
 
 
 if __name__ == "__main__":

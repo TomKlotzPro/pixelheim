@@ -3,8 +3,8 @@ extends GutTest
 ## layers, chosen as the small hero of the world is dressed.
 
 
-func _names(worn: Dictionary) -> Array:
-	return HeroDoll.layers(worn).map(func(layer: Dictionary) -> String: return layer["name"])
+func _names(worn: Dictionary, hung := false) -> Array:
+	return HeroDoll.layers(worn, hung).map(func(layer: Dictionary) -> String: return layer["name"])
 
 
 func test_every_layer_that_is_named_is_drawn() -> void:
@@ -62,6 +62,26 @@ func test_bare_hands_hold_nothing_and_gloves_take_their_colour() -> void:
 			assert_ne(layer["tint"], Color.WHITE, "dyed by the item")
 			return
 	fail_test("no glove drawn")
+
+
+## On an armour stand all of the catalogue's gear is drawn too, and nothing of
+## whoever wore it: no hair, no hands, no class's clothes, no eyelids, no breath.
+func test_a_stand_wears_everything_and_is_nobody() -> void:
+	for name: String in HeroDoll.doc()["stand"]["at"]:
+		assert_true(ResourceLoader.exists(Book.DIR + HeroDoll.DIR + name + ".png"), name)
+	var whose := {"role": "warrior", "cut": "braid", "skin": "tan", "hair": "straw"}
+	assert_eq(_names(whose, true), ["stand/post"])
+	for id: String in Catalog._data()["items"]:
+		var slot := String(Catalog.item(id).get("slot", ""))
+		if slot in ["head", "body", "hands", "feet", "weapon", "offhand"]:
+			assert_gt(_names(whose.merged({slot: id}), true).size(), 1, "%s is hung up" % id)
+	var doll := HeroDoll.new()
+	doll.on_stand = true
+	add_child_autofree(doll)
+	doll.wear(whose)
+	doll.breathe()
+	assert_eq(doll.get_child_count(), 1, "the stand alone, no eyelids")
+	assert_null(doll._breath)
 
 
 ## A breath leaves every piece where it was: nothing drifts off the page.

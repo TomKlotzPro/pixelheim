@@ -84,6 +84,10 @@ const OWN := {
 }
 const PLAIN := "Human-Worker-Red"
 
+## Set before `wear`: their clothes on an armour stand, nobody in them. It
+## neither breathes nor blinks.
+var on_stand := false
+
 static var _doc := {}
 static var _own := {}
 var _sinks: Array[Control] = []
@@ -105,13 +109,18 @@ static func doc() -> Dictionary:
 	return _doc
 
 
+## The part of doll.json for the hero, or for a stand.
+static func _said(hung: bool) -> Dictionary:
+	return doc()["stand"] if hung else doc()
+
+
 ## Dressed in `worn` (slot -> item id, and whose: Figures.clad).
 func wear(worn: Dictionary) -> void:
 	Layout.clear(self)
 	_sinks.clear()
 	_head.clear()
 	_wind.clear()
-	for layer in layers(worn):
+	for layer in layers(worn, on_stand):
 		var piece := _piece(layer["name"], worn)
 		piece.modulate = layer["tint"]
 		var name: String = layer["name"]
@@ -121,6 +130,8 @@ func wear(worn: Dictionary) -> void:
 			_head.append(piece)
 		elif not name.begins_with("feet/"):
 			_sinks.append(piece)
+	if on_stand:
+		return
 	_lids = _piece("blink", worn)
 	_lids.visible = false
 	_head.append(_lids)
@@ -130,7 +141,7 @@ func wear(worn: Dictionary) -> void:
 
 
 func _piece(layer: String, worn: Dictionary) -> TextureRect:
-	var at: Array = doc()["at"][layer]
+	var at: Array = _said(on_stand)["at"][layer]
 	var piece := Book.drawn(own(Book.texture(DIR + layer), layer, worn), Vector2(at[0], at[1]) - ROOM.position)
 	add_child(piece)
 	return piece
@@ -172,11 +183,13 @@ static func shapes(worn: Dictionary) -> Dictionary:
 
 ## The layers `worn` asks for, back to front: {"name", "tint"}. One that
 ## has no drawing (bare hands hold no weapon) is left out, as doll.json says.
-static func layers(worn: Dictionary) -> Array[Dictionary]:
+## `hung`: on an armour stand, where a hat has no hair under it.
+static func layers(worn: Dictionary, hung := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry: Dictionary in doc()["order"]:
-		var name := String(entry["layer"]).format(shapes(worn))
-		if doc()["at"].has(name):
+	var by := shapes(worn.merged({"cut": ""}, true) if hung else worn)
+	for entry: Dictionary in _said(hung)["order"]:
+		var name := String(entry["layer"]).format(by)
+		if _said(hung)["at"].has(name):
 			var tint := Color.WHITE
 			if entry.has("tint"):
 				tint = Figures.tint_of(Catalog.item(worn.get(entry["tint"], "")), Color.WHITE).lightened(float(entry["lighten"]))
@@ -189,7 +202,7 @@ static func layers(worn: Dictionary) -> Array[Dictionary]:
 func breathe() -> void:
 	if _breath != null:
 		_breath.kill()
-	if GameState.settings.reduce_motion:
+	if on_stand or GameState.settings.reduce_motion:
 		return
 	var tween := create_tween().set_loops()
 	_breath = tween
