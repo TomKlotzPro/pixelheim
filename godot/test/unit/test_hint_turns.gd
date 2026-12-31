@@ -222,6 +222,19 @@ func test_no_hint_of_a_harder_blow_while_nothing_counts() -> void:
 	assert_true(hud.hints.hint_there("last_instant"))
 
 
+## The roll's tip, cut short by a level's plate, came back over the road's slime,
+## dead since. Nothing fallen, it still comes back in full.
+func test_the_rolls_tip_does_not_come_back_over_the_fallen() -> void:
+	for fell: int in [0, 1]:
+		world.messages.clear()
+		GameState.settings.hints_seen.erase("dodge")
+		hud.hint("dodge")
+		world.messages.flash("The slime was carrying a traveller's pouch.")
+		world.foes.kills += fell
+		world.messages.message_fade.custom_step(30.0)
+		assert_eq(_up(), "" if fell else "dodge", "%d fallen since" % fell)
+
+
 ## PIX-462: the board's tip, up as the hero walked past to the hall door,
 ## came back after the hall's card, inside, where there is no board.
 func test_the_board_tip_stays_by_the_board() -> void:

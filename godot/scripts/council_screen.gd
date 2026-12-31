@@ -156,7 +156,7 @@ func _card(row: Dictionary) -> Dictionary:
 ## Whose picture somebody the crown can hire goes by.
 static func sprite_of(hire: Dictionary) -> String:
 	var who := Npcs.by_id(String(hire["who"][0]), [])
-	return String((who.get("hired", {"as": who})["as"] as Dictionary)["sprite"])
+	return Faces.drawn_as(String((who.get("hired", {"as": who})["as"] as Dictionary)["sprite"]))
 
 
 ## Their portrait, cut to a stamp's window.

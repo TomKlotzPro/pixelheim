@@ -109,6 +109,8 @@ func test_the_captain_out_with_the_company_is_found_there() -> void:
 		for lead: Dictionary in leads.call():
 			assert_eq([lead["map_id"], lead["cell"]], [camp["mapId"], Battles.captains_cell(camp["id"])], lead["title"])
 			assert_string_contains(lead["step"], "is out with the company: %s" % camp["land"])
+		var row: Dictionary = Journal.rows(state.progression, state.settlement, {"fenwicks_locket": 1}).filter(func(one: Dictionary) -> bool: return one["id"] == "fenwick_locket")[0]
+		assert_string_ends_with(row["from"], ", " + camp["land"], "nor does the journal's card send them home")
 	Realm.recall(state)
 	assert_eq(leads.call().map(func(lead: Dictionary) -> Array: return [lead["map_id"], lead["cell"], lead["step"]]), home)
 

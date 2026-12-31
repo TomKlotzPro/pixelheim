@@ -168,7 +168,11 @@ func highlight() -> void:
 			usable_index += 1
 		_dress(3 if chosen else -1, entry["card"])
 		if entry["usable"]:
-			(entry["card"].get_child(0).get_child(0) as Label).add_theme_color_override("font_color", UiStyle.LAMP if chosen else UiStyle.INK)
+			var lines: Control = entry["card"].get_child(0)
+			(lines.get_child(0) as Label).add_theme_color_override("font_color", UiStyle.LAMP if chosen else UiStyle.INK)
+			# In Large three rows filled the page: the chosen one alone says its region.
+			if GameState.settings.large_text and lines.get_child_count() > 1:
+				(lines.get_child(1) as Control).visible = chosen
 	if _moving != null:
 		_moving.kill()
 	_pulled = 1.0

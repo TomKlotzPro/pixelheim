@@ -343,6 +343,9 @@ func _say(entry: Dictionary) -> void:
 			GameState.settings.hints_seen.append(entry["hint"])
 			GameState.settings.save_file()
 		entry["since"] = GameClock.seconds()
+		# How many foes had fallen when the roll's tip was first said (_drop_past).
+		if entry.get("hint", "") == "dodge" and not entry.has("fallen"):
+			entry["fallen"] = _fallen()
 		chip = PanelContainer.new()
 		chip.add_theme_stylebox_override("panel", UiStyle.plate())
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -675,6 +678,8 @@ func _drop_past() -> void:
 		var past := false
 		if entry.has("hint"):
 			past = world != null and world.hud != null and not world.hud.hints.hint_there(entry["hint"])
+			# The roll's, cut short, came back over the slime it was about, dead.
+			past = past or (not entry.has("chip") and entry.get("fallen", _fallen()) < _fallen())
 		elif entry.has("map"):
 			past = world.map.id != entry["map"] or (entry.has("fight") and world.player != null and world.player.dead)
 		elif entry.has("at"):
@@ -682,6 +687,10 @@ func _drop_past() -> void:
 				or (not entry.has("chip") and GameClock.seconds() - float(entry["at"]) > float(entry["wait"]))
 		if past:
 			_drop(entry)
+
+
+func _fallen() -> int:
+	return world.foes.kills if world != null and world.foes != null else 0
 
 
 ## Whether a line of the moment's moment lasts, or a refusal still stands

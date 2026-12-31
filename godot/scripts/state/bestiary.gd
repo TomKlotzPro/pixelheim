@@ -565,13 +565,21 @@ static func monster_attack_damage(fighter: Dictionary, hero: HeroState, pack: In
 ## Kills roll dropPools by the foe's level (`floor_level`, never above its
 ## region's cap); a floor that forges (`forged`: the Kings' Vault's, PIX-257)
 ## forges its gear that deep (InventoryState.deepen, PIX-191).
+## A boss's is one a hero of `role_id` has a use for (Uniques.serves) every other
+## time at least: the throw's low half picks among those, its high half among all.
 ## Returns {kind: "gear"|"stack", ...}.
-static func roll_drop(floor_level: int, kind: String, roll: Callable, forged := 0, luck := 0.0) -> Dictionary:
+static func roll_drop(floor_level: int, kind: String, roll: Callable, forged := 0, luck := 0.0, role_id := "") -> Dictionary:
 	if roll.call() >= float(_data()["dropChance"][kind]) + luck:
 		return {}
 	var pool := drop_pool(floor_level)
 	if roll.call() < float(_data()["gearShare"][kind]):
-		var item_id: String = _pick(pool["gearIds"], roll)
+		var picks: Array = pool["gearIds"]
+		var thrown: float = roll.call()
+		if kind == "boss" and role_id != "":
+			if thrown < 0.5:
+				picks = picks.filter(func(id: String) -> bool: return Uniques.serves(id, role_id))
+			thrown = fmod(thrown * 2.0, 1.0)
+		var item_id: String = picks[floori(thrown * picks.size())]
 		var rarity := _roll_rarity(_data()["rarityWeights"][kind], roll)
 		var gear := InventoryState.create_gear(item_id, rarity, roll)
 		if forged > 0:

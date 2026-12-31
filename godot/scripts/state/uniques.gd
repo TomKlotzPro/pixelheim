@@ -54,7 +54,18 @@ static func suits(item_id: String) -> String:
 		return Text.t("Suits anyone.")
 	var names: PackedStringArray = []
 	for role: Dictionary in Text.doc("catalog")["roles"].values():
-		var stats: Dictionary = role["baseStats"]
-		if HIT_WITH.all(func(stat: String) -> bool: return int(stats[stat]) <= int(stats[scaling])):
+		if _lives_by(role, scaling):
 			names.append(role["name"])
 	return Text.t("Suits: %s.") % ", ".join(names)
+
+
+## Whether a hero of `role_id` has a use for `item_id`: a weapon that asks what
+## they have most of, a piece that grants nothing or some of that.
+static func serves(item_id: String, role_id: String) -> bool:
+	var item := Catalog.item(item_id)
+	var gives: Array = [item["scaling"]] if item.has("scaling") else item.get("grants", {}).keys()
+	return gives.is_empty() or gives.any(func(stat: String) -> bool: return stat not in HIT_WITH or _lives_by(Catalog.role(role_id), stat))
+
+
+static func _lives_by(role: Dictionary, stat: String) -> bool:
+	return HIT_WITH.all(func(other: String) -> bool: return int(role["baseStats"][other]) <= int(role["baseStats"][stat]))

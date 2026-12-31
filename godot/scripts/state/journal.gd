@@ -186,9 +186,10 @@ static func _whose(quest: Dictionary) -> String:
 	return quest["objective"]["to"] if quest["objective"]["kind"] == "deliverTo" else quest["giver"]
 
 
+## Them and where they live, or where the crown's company has them meanwhile.
 static func _named(who: String, settlement: SettlementState) -> String:
 	var npc: Dictionary = Npcs.by_id(who, settlement.settlers)
-	return "%s, %s" % [npc.get("name", ""), Catalog.place_name(npc.get("mapId", ""))]
+	return "%s, %s" % [npc.get("name", ""), Realm.afield(who, settlement).get("afield", Catalog.place_name(npc.get("mapId", "")))]
 
 
 ## A thread's row whose lead was sent round a shut gate (Gates.detour) keeps

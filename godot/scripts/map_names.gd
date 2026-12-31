@@ -219,8 +219,9 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 		# between the village's wall and the Deepwood).
 		if label.has("within"):
 			tries.append_array([[stacks[0], true, Vector2.DOWN], [words, true, Vector2.DOWN]])
-		# Off the houses and the landmarks where there's room, over them
-		# where there's none.
+		# Off the houses and the landmarks where there's room (a way's on its
+		# map's edge if need be: « The Greyhold Cellars » hid the keep's
+		# towers), over them where there's none.
 		for each: Array in tries:
 			var lines: PackedStringArray = each[0]
 			var size := Vector2(0, font.get_height(UiStyle.TEXT) * lines.size())
@@ -231,6 +232,9 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 			if at != Atlas.NOWHERE:
 				if sights.any(func(sight: Rect2) -> bool: return sight.intersects(Rect2(at, plate))):
 					var aside := Atlas.label_at(spot, plate, bounds, label["way"], painting.mark_px(), clear + sights, within, each[1], marks, others, nearest)
+					if aside == Atlas.NOWHERE and label["way"]:
+						var next := grounds.filter(func(ground: Rect2) -> bool: return not ground.has_point(spot))
+						aside = Atlas.label_at(spot, plate, bounds, true, painting.mark_px(), clear + sights + next, within.grow(plate.y / 2.0), true, marks, others, nearest)
 					at = aside if aside != Atlas.NOWHERE else at
 				taken.append(Rect2(at, plate))
 				if label["way"]:

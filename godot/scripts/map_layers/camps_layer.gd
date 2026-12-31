@@ -1015,7 +1015,7 @@ static func _tent(camps: Dictionary, cell: Vector2i, art: String) -> Dictionary:
 ## A piece of a camp, or of the town (its boards, stalls and tent, the post
 ## box and its house): sorted among the actors at its foot, which blocks.
 ## Ours stand on the bottom of their cells (HamletArt); a camp's bedroll
-## lies flat on the ground over its block, and its tent's other cell
+## lies flat on the ground and stops nobody, and its tent's other cell
 ## (`beside`) is the tent's.
 static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) -> void:
 	if piece["kind"] == "beside":
@@ -1030,6 +1030,10 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 		view.post_house = HouseArt.stand_on_row(view, "post_house", cell, 2)
 	else:
 		_draw_piece(view, root, cell, piece, foot)
+	view.actors.add_child(root)
+	# A bedroll is flat on the ground: one steps over it.
+	if piece["kind"] == "bedroll":
+		return
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -1040,7 +1044,6 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 	if piece["kind"] in LOW:
 		body.set_meta("low", true)
 	root.add_child(body)
-	view.actors.add_child(root)
 
 
 ## What `piece` looks like (_add_camp_piece), on its `root`, but a tent.

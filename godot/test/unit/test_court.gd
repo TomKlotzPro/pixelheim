@@ -89,6 +89,9 @@ func test_mira_is_first_and_her_mantle_is_worn() -> void:
 	state.progression.story_seen.erase(Court.key("robe", "mantle"))
 	var hearing := Court.waiting(state)
 	assert_eq(hearing["npc"], "settler_mira")
+	assert_eq(Court.told(hearing, state), hearing["lines"], "nothing on, nothing comes off")
+	Crowning.put_on(state, "iron_armor")
+	assert_string_contains(Court.told(hearing, state)[1], Catalog.item_name("iron_armor"), "what comes off for it, said before")
 	for option: Dictionary in hearing["options"]:
 		Court.rule(state, "robe", option["id"])
 		var after := GameStateScript.new()

@@ -29,6 +29,8 @@ title-told | title told --title-clock 9 | open=title_screen titlescene=dawn 3.00
 # creation; Esc there comes back to the title.
 title-newgame | title --keys e,wait,wait,wait,esc,wait | map=town open=title_screen top=create_screen | title story
 title-newgame-back | title --keys e,wait,wait,wait,esc,wait,esc,wait | map=town open=title_screen top= | title story
+# And New Game once more: straight to the hero's making, the opening told once.
+title-newgame-again | title --keys e,wait,wait,wait,esc,wait,esc,wait,e,wait | map=town open=title_screen top=create_screen | title story
 fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen lang title
 # Its English twin (PIX-228): the first night's two words and the ribbon
 # laid out in the other words.

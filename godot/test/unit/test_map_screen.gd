@@ -615,7 +615,12 @@ func test_every_region_is_named_wherever_the_hero_stands() -> void:
 			for i in plates.size():
 				var text: String = painting.names._labels[i]["text"]
 				var over: bool = maps.get(text, []).any(func(box: Rect2) -> bool: return box.has_point(plates[i].get_center()) or plates[i].intersection(box).get_area() * 2.0 >= plates[i].get_area())
-				assert_true(over or not maps.has(text), "%s, the hero in %s: %s over its own map" % [lang, id, text])
+				# A way's may stand on its map's ridge, clear of the landmark it names.
+				var next: bool = maps.keys().any(func(other: String) -> bool: return other != text and maps[other].any(func(box: Rect2) -> bool: return not maps.get(text, []).has(box) and box.has_point(plates[i].get_center())))
+				assert_true(over or not maps.has(text) or (painting.names._labels[i]["way"] and not next), "%s, the hero in %s: %s over its own map" % [lang, id, text])
+				if id == "greyhold" and text == Catalog.place_name("cellars"):
+					for sight: Rect2 in painting.chart.sights:
+						assert_false(sight.intersects(plates[i]), "%s: the keep's towers clear of its cellars' name" % lang)
 			screen.close()
 			await wait_process_frames(1)
 	Text.apply("en")

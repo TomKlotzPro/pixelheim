@@ -249,8 +249,11 @@ static func lines_when(entries: Array, fallback: Array, met: Callable) -> Array:
 
 
 ## Whether a `linesWhen` condition holds: a main quest step's kinds
-## (MainQuest.holds), or `hub`, a place grown to `step` (Hubs.step).
+## (MainQuest.holds), `hub`, a place grown to `step` (Hubs.step), or `carries`,
+## an `itemId` in the hero's pack.
 static func beat_met(when: Dictionary, progression: ProgressionState, settlement: SettlementState, post: PostState) -> bool:
+	if when["kind"] == "carries":
+		return GameState.pack.items.has(when["itemId"])
 	if when["kind"] == "hub":
 		return Hubs.step(post, String(when["place"])) >= int(when["step"])
 	return MainQuest.holds(when, progression, settlement)

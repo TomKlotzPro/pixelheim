@@ -124,4 +124,4 @@ GUARD['recruit_bow'] = recruit(skin='fair', H=('hair', 2), X=('ember', 3), drop=
                              task=[{'r': [(29, 29), (34, 28), (38, 27)]}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)]},
                                    {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)], 'face': 'shut'}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (18, 30), (22, 27)], 'front': 'l'}])
 # And in the country's cloth, whichever it has chosen (Realm.flag).
-GUARD.update({'%s_%s' % (name, cloth): dict(GUARD[name], dye=cloth) for name in ('recruit_spear', 'recruit_shield', 'recruit_bow') for cloth in DYES})
+GUARD.update({'%s_%s' % (name, cloth): dict(GUARD[name], dye=cloth) for name in tuple(GUARD) for cloth in DYES})
