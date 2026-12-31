@@ -196,6 +196,7 @@ func _change(index: int) -> bool:
 		return false
 	var coming := on_stand(index)
 	var going := hangable()
+	var crown := _crown_back(coming)
 	for slot: String in going:
 		owner.pack.equipped.erase(slot)
 		owner.pack.gear.erase(going[slot])
@@ -204,6 +205,8 @@ func _change(index: int) -> bool:
 	owner.pack_changed()
 	for slot: String in coming:
 		owner.upkeep.equip(coming[slot]["uid"])
+	if crown != "":
+		owner.upkeep.equip(crown)
 	owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
 	return true
 
@@ -218,7 +221,21 @@ func changed(index: int) -> InventoryState:
 		after.equipped.erase(slot)
 	for slot: String in coming:
 		after.equipped[slot] = coming[slot]["uid"]
+	var crown := _crown_back(coming)
+	if crown != "":
+		after.equipped["head"] = crown
 	return after
+
+
+## The crown a change puts back on: a helmet going, and none `coming`; "" for
+## none. It had made way for that helmet, and a king walked home bareheaded.
+func _crown_back(coming: Dictionary) -> String:
+	if coming.has("head") or not hangable().has("head"):
+		return ""
+	for piece in owner.pack.gear:
+		if piece["itemId"] == Town.crowning()["item"]:
+			return piece["uid"]
+	return ""
 
 
 func _hang(index: int, outfit: Dictionary) -> void:
