@@ -82,7 +82,7 @@ func _info() -> String:
 		TABLE:
 			var next := Banquet.coming(GameState)
 			if not next.is_empty():
-				return Text.t("%s: %s. The cook would like to be left alone until then.") % [Banquet.when(next["day"], GameState), next["menu"]["name"]]
+				return Text.t("%s: %s. The cook would like to be left alone until then.") % [Banquet.when(next["day"], GameState), Text.mid(next["menu"]["name"])]
 			if Banquet.rests(GameState) > 0:
 				return Text.t("The cook is asleep, with her shoes on. Nobody has the heart to wake her before her three days are up.")
 			return Text.t("%s, if you sign now: the whole village at one table, hungry since noon.") % Banquet.when(Banquet.evening(GameState), GameState)
@@ -221,10 +221,11 @@ func _table() -> Array[Dictionary]:
 		var id: String = entry["id"]
 		var signed: bool = not next.is_empty() and next["menu"]["id"] == id
 		var blocker := Banquet.blocker(entry, GameState)
+		var good: String = entry["gives"]["words"]
 		out.append({
 			"id": id, "picture": picture_of("feast_" + id), "label": entry["name"], "note": Banquet.when(next["day"], GameState).to_upper() if signed else "", "done": signed,
 			"cost": {"gold": entry["cost"]}, "enabled": blocker == "", "why": blocker,
-			"line": Text.t("The day after: %s") % Text.mid(entry["gives"]["words"]), "words": entry["words"],
+			"line": Text.t("The day after: %s") % (good.left(1).to_lower() + good.substr(1)), "words": entry["words"],
 			"action": _paid.bind(Banquet.order.bind(id, GameState)),
 		})
 	return out

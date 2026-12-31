@@ -76,7 +76,7 @@
     {
       "id": "autumn",
       "season": "autumn",
-      "name": "The Harvest Feast",
+      "name": "The Twelve Pies",
       "cost": 800,
       "dishes": ["pies", "game", "pumpkins", "cheese"],
       "plate": "festival_pie",

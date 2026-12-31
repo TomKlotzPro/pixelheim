@@ -15,3 +15,6 @@ kitchen-washing | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,8 --
 kitchen-plate | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,8 --day 3 --hour 08:00 --seen standing:4 --banquet supper:missed --keys w,e,wait --wait 0.6 --lang en | banquet=held.0;.good.none plate=.*They.kept.you.a.plate.* | rooms town
 # Up from the table and out of the hall: what the meal does, and until when.
 banquet-risen | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,10 --day 3 --hour 20:00 --seen standing:4 --banquet supper:on --wait 1.5 --lang en | banquet=on.supper;.held.1;.good.supper log=.*Three.helpings.* | rooms town
+# What the village says of it: from the signing, and the day after.
+banquet-before | --map town --house-tier 4 --town-tier 4 --at 12,7 --day 3 --hour 11:00 --seen maren_tin,said:after_elder --banquet supper --talk-to elder --wait 0.4 --lang en | open=dialogue_box said=Don't.seat.me.next.to.Loras.* | town story
+banquet-after | --map town --house-tier 4 --town-tier 4 --at 12,7 --day 3 --hour 11:00 --seen maren_tin,said:after_elder --banquet supper:after --talk-to elder --wait 0.4 --lang en | open=dialogue_box said=Loras.sang.* | town story

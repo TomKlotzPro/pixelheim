@@ -125,6 +125,6 @@ func test_a_banquet_is_signed_for_before_the_crown_too() -> void:
 	_press(&"interact")
 	assert_eq(GameState.pack.gold, 700)
 	assert_eq([screen.rows[0]["note"], screen.rows[0]["done"]], ["TONIGHT AT SEVEN", true])
-	assert_true(screen._info().begins_with("Tonight at seven: The Village Supper."), screen._info())
+	assert_true(screen._info().begins_with("Tonight at seven: the Village Supper."), screen._info())
 	_press(&"move_right")
 	assert_eq(screen.tab, CouncilScreen.TABLE)
