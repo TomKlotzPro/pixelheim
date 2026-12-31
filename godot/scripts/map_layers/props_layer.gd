@@ -188,17 +188,18 @@ static func _light_fountain(view: MapView, root: Node2D, basin: Node2D, cell: Ve
 ## light of their own. Lit of an evening as the huts' windows are, all of a
 ## garland's at once.
 static func burn(view: MapView, root: Node2D, still: Node2D, art: String) -> void:
-	var lit := WorldArt.sprite("things", art, true)
+	var family := HamletArt.family(art)
+	var lit := WorldArt.sprite(family, art, true)
 	lit.position = still.position
 	lit.material = Lights.unshaded()
 	lit.visible = false
 	root.add_child(lit)
 	var glows: Array[Node2D] = [lit]
-	var said := WorldArt.about("things", art)
+	var said := WorldArt.about(family, art)
 	if said.has("sway"):
-		sway_thing(lit, art, true)
+		sway_thing(lit, art, true, family)
 	for flame: Array in said.get("flames", [said.get("flame")]):
-		glows.append(LightsLayer.add_halo(view, root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, LightsLayer.LAMP_HALO_PEAK))
+		glows.append(LightsLayer.add_halo(view, root.position + still.position - WorldArt.foot(family, art) + Vector2(flame[0], flame[1]), CANDLE_HALO, LightsLayer.LAMP_HALO_PEAK))
 	for glow in glows:
 		glow.set_meta("cell", Vector2i(root.position / TILE))
 		glow.set_meta("candle", true)

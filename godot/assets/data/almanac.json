@@ -1,5 +1,5 @@
 {
-  "about": "The year as people live it (Almanac). `seasons`: each one's name, who has a word for its first morning (`turn`), and its feast, held on its fourth evening. `grows`: the season each thing one gathers is twice as common in (`plenty`) and the one it is rare in (`lean`: half, never none); summer is every thing's plain season.",
+  "about": "The year as people live it (Almanac; its dates are Seasons'). `seasons`: each one's name, its first morning's word (`turn`: who and what), and its feast on its fourth evening (`feast`: its name, the mayor's word the day before and the day itself, the journal's `about`, the `treat` on the table). `grows`: the season each patch material is twice as common in (`plenty`) and half as (`lean`).",
   "seasons": {
     "spring": {
       "name": "Spring",

@@ -12,7 +12,7 @@ year-first-roof | --map town_inn --town-tier 2 --day 22 --hour 08:00 --calendar 
 year-feast-spring | --map town --town-tier 3 --at 34,28 --day 4 --hour 20:00 --calendar --keys w,e --wait 0.5 | year=year_kite\+long_table\+garland_oak\+garland_lamp\+garland_dragon\+year_flowers\+had | town
 year-feast-summer | --map town --town-tier 1 --day 11 --hour 20:00 --calendar | year=long_table\+garland_oak\+year_cask | town
 year-feast-autumn | --map town --town-tier 4 --at 34,28 --day 18 --hour 20:00 --calendar --keys w,e --wait 0.5 | year=year_leaves\+long_table\+garland_dragon\+year_harvest\+had | town
-year-feast-winter | --map town --town-tier 2 --day 25 --hour 20:00 --calendar | year=year_snowman\+woodpile\+chopping_block\+long_table\+garland_oak\+garland_lamp\+year_lantern | town night
+year-feast-winter | --map town --town-tier 2 --day 25 --hour 20:00 --calendar | year=year_snowman\+woodpile\+chopping_block\+long_table\+garland_oak\+garland_lamp\+year_lantern\+year_lantern\+year_lantern | town night
 # Served from half past four, and never before.
 year-feast-early | --map town --town-tier 2 --at 34,28 --day 18 --hour 12:00 --calendar --keys w,e --wait 0.5 | year=.*year_harvest(?!\+had) | town
 # An old save opens on the season of its day; a story night in winter keeps the look it was drawn in, and nothing of the year stands on it.

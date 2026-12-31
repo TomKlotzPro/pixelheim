@@ -26,15 +26,19 @@ const THINGS := {
 		{"map": "town", "art": "chopping_block", "cell": Vector2i(28, 28)},
 	],
 }
-## What stands in the middle of the ring at each feast, where a festival has
-## its fire.
-const FEASTS := {
-	"spring": {"art": "year_flowers"},
-	"summer": {"art": "year_cask"},
-	"autumn": {"art": "year_harvest"},
-	"winter": {"art": "year_lantern", "lit": true},
-}
+## The one new thing at each feast: in the middle of the ring, where a
+## festival has its fire. Snow lanterns are easily made, so there are three.
 const RING := Vector2i(46, 28)
+const FEASTS := {
+	"spring": [{"art": "year_flowers", "cell": RING}],
+	"summer": [{"art": "year_cask", "cell": RING}],
+	"autumn": [{"art": "year_harvest", "cell": RING}],
+	"winter": [
+		{"art": "year_lantern", "cell": RING, "candle": true},
+		{"art": "year_lantern", "cell": Vector2i(37, 30), "candle": true},
+		{"art": "year_lantern", "cell": Vector2i(43, 30), "candle": true},
+	],
+}
 ## The table everybody has brought something to, and from when it is served.
 const TABLE := Rect2i(33, 27, 3, 1)
 const SERVED := 990
@@ -54,7 +58,8 @@ static func pieces(map_id: String, progression: ProgressionState, settlement: Se
 		for entry: Dictionary in Yards.FESTIVAL:
 			if entry["cell"] != RING and int(entry["age"]) <= settlement.town_tier and int(entry.get("until", 9)) >= settlement.town_tier:
 				out.append(entry.merged({"year": "feast"}))
-		out.append((FEASTS[season] as Dictionary).merged({"cell": RING, "paved": true, "year": "feast"}))
+		for entry: Dictionary in FEASTS[season]:
+			out.append(entry.merged({"paved": true, "year": "feast"}))
 	return out
 
 
