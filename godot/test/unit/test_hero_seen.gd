@@ -205,6 +205,27 @@ func test_the_picture_holds_the_hero_and_every_foe_in_the_fight() -> void:
 	assert_eq(picture.figures(), [] as Array[Array], "nobody while the hero is out of sight")
 
 
+## The hearing opens the moment they sit down, and holds the world: their shape,
+## drawn a frame before, stood on behind the throne all through it.
+func test_who_sits_down_as_a_screen_opens_is_not_left_standing() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	world.camera_rig = CameraRig.new()
+	world.camera_rig.world = world
+	world.camera_rig.camera = autofree(Camera2D.new())
+	var picture := SeenThrough.new(world)
+	world.add_child(picture)
+	await get_tree().process_frame
+	var laid: Array[bool] = []
+	picture._pen.draw.connect(func() -> void: laid.append(world.player.sprite.visible))
+	world.player.sprite.hide()
+	get_tree().paused = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().paused = false
+	assert_eq(laid, [false] as Array[bool], "drawn once more, without them")
+
+
 ## A great foe leans and hops before a blow, and the line it hides the hero by
 ## stays at its feet: carried with its body, a hero beside it was lost.
 func test_a_great_foe_that_leans_still_shows_the_hero_from_its_feet() -> void:

@@ -8437,6 +8437,10 @@ msgid "On the river, the duck turns in a curve with her young still in line behi
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On the throne, the pale outline that stayed standing beside you while a visitor spoke is gone"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On the title, the painting behind the menu holds still while you choose"
 msgstr ""
 
@@ -12602,6 +12606,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Welcome Home"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Well Seated"
 msgstr ""
 
 #: assets/data/changelog.json

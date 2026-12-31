@@ -8437,6 +8437,10 @@ msgid "On the river, the duck turns in a curve with her young still in line behi
 msgstr "Sur la rivière, la cane tourne en courbe, ses petits toujours en file derrière elle. Près du héron, on entend son bec prendre un poisson, puis ses ailes quand il s'en va."
 
 #: assets/data/changelog.json
+msgid "On the throne, the pale outline that stayed standing beside you while a visitor spoke is gone"
+msgstr "Sur le trône, le contour pâle qui restait debout à côté de vous pendant une audience a disparu"
+
+#: assets/data/changelog.json
 msgid "On the title, the painting behind the menu holds still while you choose"
 msgstr "Sur l'écran titre, le tableau derrière le menu ne bouge plus pendant que vous choisissez"
 
@@ -12603,6 +12607,10 @@ msgstr "Météo"
 #: assets/data/changelog.json
 msgid "Welcome Home"
 msgstr "Bienvenue chez vous"
+
+#: assets/data/changelog.json
+msgid "Well Seated"
+msgstr "Bien assis"
 
 #: assets/data/changelog.json
 msgid "What grows on the ground moves from day to day: each morning a region grows its few patches in new spots, on bare ground away from villages, camps and roads"
