@@ -101,38 +101,73 @@
     },
     {
       "id": "town_meadow_roof",
-      "bare": true,
       "mapId": "town",
       "door": [24, 25],
       "name": "Bram's house",
-      "shell": "alchemist",
+      "shell": "meadow",
       "yard": {
+        "door": 9,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["flowerbed_red", 4.8, 11.1],
+          ["chopping_block", -1.2, 4.6],
+          ["woodpile", 20.0, 4.4],
+          ["grass_tall_1", -0.6, 7.2],
+          ["bush_1", -1.4, 10.0],
+          ["bush_3", 19.4, 9.8],
+          ["flowerbed_red_2", 13.4, 11.1]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_round", 3, 0, 6],
+        ["roots_mugs", 8, 0, 8],
+        ["hatch_goat", 11, 0, 10],
+        ["cushion_lean", 14, 0, 6],
+        ["mat_rush", 5, 3, -8, 4],
+        ["bed_bram", 2, 2],
+        ["hearth_bram", 5, 2],
+        ["log_basket", 8, 2, 4],
+        ["ladder_scythe", 12, 3, 2],
+        ["table_bram", 11, 5],
+        ["stool", 10, 6, -4],
+        ["stool", 13, 6, 4],
+        ["post_training", 2, 8],
+        ["box_feet", 2, 4, 0, 8],
+        ["crate_greens", 14, 8, -6],
+        ["boots", 7, 8, -4]
       ],
-      "folk": [{"who": "villager_bram", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "villager_bram",
+          "hours": [19, 22.5],
+          "x": 14,
+          "y": 3,
+          "face": "left",
+          "lines": ["Make yourself at home. This wall's mine, but the other three are good too."]
+        },
+        {"who": "villager_bram", "hours": [22.5, 6], "bed": [2, 2], "line": "Bram is asleep. The bed stops at his knees. He doesn't."},
+        {
+          "id": "home_meadow_dog",
+          "sprite": "dog",
+          "hours": [0, 24],
+          "x": 6,
+          "y": 4,
+          "face": "right",
+          "line": "The dog is called Sergeant. He outranks Bram, and they both know it."
+        }
+      ],
+      "size": [18, 11],
+      "way": 9,
+      "sheet": "indoors_lane",
+      "floor": "stone",
+      "tucked": [["ladder_scythe", "hatch_goat"]],
+      "reads": {
+        "hearth_bram": "The shape of a sword, clean in the soot. Uncle Perrin took it down for one afternoon.",
+        "table_bram": "Laid for two, in case Uncle Perrin makes it back by supper. Bram's helmet does the peas now.",
+        "post_training": "The post he trains on. He hits it on Mondays, and on Tuesdays he brings it something hot.",
+        "hatch_goat": "The goat mows the left half of the roof and Bram the right. They don't discuss the middle."
+      }
     },
     {
       "id": "town_bees",
