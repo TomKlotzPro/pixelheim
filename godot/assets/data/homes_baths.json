@@ -24,6 +24,7 @@
         ["window_barred", 10, 0, 10],
         ["sun_left", 5, 3],
         ["sun_right", 11, 3],
+        ["runner", 7, 8, 8, -1],
         ["drawers", 2, 2],
         ["vault", 7, 2],
         ["geranium_chained", 5, 2],
@@ -76,16 +77,21 @@
           "face": "down",
           "lines": ["In: one courier. (She writes.) It's after hours, so I shall have to put you under Sundries."]
         },
-        {"who": "prudence", "hours": [22.5, 6], "bed": [2, 5], "line": "Prudence counts in her sleep. She stops at one short, turns over, and starts again."}
+        {
+          "who": "prudence",
+          "hours": [22.5, 6],
+          "bed": [2, 5],
+          "line": "Prudence counts in her sleep. She gets to the end, frowns, and goes back to make sure."
+        }
       ],
       "size": [17, 13],
       "floor": "stone",
       "sheet": "indoors_baths",
       "reads": {
         "coin_box": "A velvet box, made to measure for one coin. It's empty, and somebody dusts it every morning.",
-        "table_counting": "Twelve piles of five. The last one is four, and nobody has pushed the others closer.",
-        "drawers": "A hundred drawers, and a label on each. The last is for spare labels. It has two.",
-        "stove_coal": "One coal is burning. The next is waiting on top, signed for."
+        "table_counting": "Eleven piles of five, and one of four. She leaves it the same room as the others.",
+        "drawers": "One drawer in the hundred is yours. The slip in it says: \"Courier. In: one. Out: not yet.\"",
+        "stove_coal": "One coal at a time, signed for. One night last winter she lent herself a second. It has been paid back."
       }
     },
     {
@@ -190,10 +196,10 @@
       "floor": "stone",
       "sheet": "indoors_baths",
       "reads": {
-        "clogs": "Six pairs of clogs, and five people in. It's the same every evening. He oils the sixth like the others.",
+        "clogs": "Six pairs of clogs. Hers are at one end and his at the other, as far apart as the rack allows.",
         "slate_days": "Tuesday, she sings. Wednesday, he sings. Thursday is kept free, and nobody has asked him why.",
-        "boiler": "It sings in the mornings, four notes, always the same four. You've been humming them for weeks.",
-        "lemon_tree": "One lemon, the first in nine years. People lower their voices when they pass it."
+        "boiler": "It hums in the mornings, four notes, always the same. So do you, lately. It sounds like half of something.",
+        "robes": "One hook is kept free. The card on it says: crowns. He likes to be ready for anybody."
       }
     }
   ]

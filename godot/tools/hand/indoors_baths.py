@@ -63,14 +63,9 @@ def bath_floor(c, worn):
     g = rng(23)
     p, q = xx - mid + yy - 8, xx - mid - yy + 8
     n = 32
-    slab = (p // n) * 31 + (q // n)
-    tone = {int(k): int(g.choice([0] * 11 + [-1])) for k in np.unique(slab)}
-    lay = np.vectorize(lambda k: tone[int(k)])(slab)
-    c.fill(yy >= 0, P, 4); c.fill(lay < 0, 'pale', 4)
-    c.fill(yy >= 0, 'ash', 5); c.fill(lay < 0, 'ash', 4)
+    c.fill(yy >= 0, 'ash', 5)
     a, b = p % n, q % n
     c.shade((a == 0) | (b == 0), -1)
-    c.shade(((a == 1) | (b == n - 1)) & (noise(c.h, c.w, 17, 9) > .52) & (lay == 0), 0)
     for _ in range(26):                                                       # a vein in the stone, slantwise like the slabs
         x, y, long = int(g.integers(8, c.w - 20)), int(g.integers(6, c.h - 14)), int(g.integers(5, 13))
         for i in range(long):
@@ -161,7 +156,7 @@ def eight_star(c, cx, cy, r):
     return (np.maximum(dx, dy) <= r) | (dx + dy <= r * 1.42)
 
 
-BOWLS = ((34, 40), (112, 58), (97, 31))                                       # the candles afloat, each in its copper bowl
+BOWLS = ((54, 61), (117, 60), (90, 30))                                       # the candles afloat, each in its copper bowl
 
 
 def pool(frame, frames=8):
@@ -174,7 +169,7 @@ def pool(frame, frames=8):
     lip = depth(c, x0, y0, x1, y1, 24)
     R = lip >= 0
     side = (move(R, 0, 4) | move(R, 0, 2)) & ~R
-    c.fill(side, P, 2); c.fill(side & move(R, 0, 1), P, 1); c.fill(side & (xx > c.w * .7), P, 1)
+    c.fill(side, P, 2); c.fill(side & (xx < x0 + 24), P, 3); c.fill(side & (xx > x1 - 24), P, 1); c.shade(side & move(R, 0, 1), -1)
     c.fill(R, P, 4); c.fill(R & ~move(R, 1, 1), P, 5); c.fill(R & (lip > 6.6), P, 3)
     along = np.where((lip < 9) & (np.abs(yy - (y0 + y1) / 2) < 26), yy, xx)
     band = (lip >= 3) & (lip < 6)
@@ -193,31 +188,36 @@ def pool(frame, frames=8):
     wx = xx + wave
     d2 = np.minimum(np.minimum(wx - 10, c.w - 11 - wx), np.minimum(yy - 21, y1 - 8 - yy))
     d2 = np.minimum(d2, (np.minimum(wx - 10, c.w - 11 - wx) + np.minimum(yy - 21, y1 - 8 - yy) - 18) / 1.414)
-    c.fill(water, 'water', 4); c.fill(water & (d2 >= 6), 'water', 3); c.fill(water & (d2 >= 13), 'water', 2)
-    for lo in (6, 13):                                                        # the edge of each step, and its riser on the far side
-        c.fill(water & (d2 >= lo) & (d2 < lo + 1), 'water', 5 if lo == 6 else 4)
-        c.fill(water & (d2 >= lo + 1) & (d2 < lo + 4) & (yy < 40), 'water', 2 if lo == 6 else 1)
-    cx, cy = c.w // 2, 21 + (y1 - 8 - 21) // 2 + 2
+    c.fill(water, 'water', 4); c.fill(water & (d2 >= 5), 'water', 3); c.fill(water & (d2 >= 10), 'water', 2)
+    for lo in (5, 10):                                                        # the edge of each step, and its riser on the far side
+        c.fill(water & (d2 >= lo) & (d2 < lo + 1), 'water', 5 if lo == 5 else 4)
+        c.fill(water & (d2 >= lo + 1) & (d2 < lo + 3) & (yy < 40), 'water', 2 if lo == 5 else 1)
+    cx, cy = c.w // 2, 21 + (y1 - 8 - 21) // 2
     w = Cel(c.w, c.h)
-    for x, r in ((cx, 11), (cx - 32, 5), (cx + 32, 5)):
+    for x, r in ((cx, 10), (cx - 32, 5), (cx + 32, 5)):
         for k, (ramp, t) in ((0, ('water', 5)), (1, ('woad', 1)), (3, ('woad', 2)), (5, ('water', 4)), (6, ('woad', 1)), (8, ('water', 5))):
             if r - k > 0:
                 w.fill(eight_star(w, x, cy, r - k), ramp, t)
-    w.fill((np.abs(yy - cy) < 1) & (np.abs(xx - cx) > 17) & (np.abs(xx - cx) < 25), 'water', 4)
+    w.fill((np.abs(yy - cy) < 1) & (np.abs(xx - cx) > 15) & (np.abs(xx - cx) < 23), 'water', 4)
     sunk = np.take_along_axis(w.c, np.clip(wx, 0, c.w - 1), 1)
-    c.c = np.where(water & (sunk >= 0) & (d2 >= 13), sunk, c.c)
+    c.c = np.where(water & (sunk >= 0) & (d2 >= 11), sunk, c.c)
     # ---- what lies on it
     shade = water & (~move(water, 3, 0) | ~move(water, 0, 3) | ~move(water, 2, 2))
     c.shade(shade, -1)
-    a, b = noise(c.h, c.w, 13, 301, 3.4), noise(c.h, c.w, 13, 302, 3.4)
-    swell = (a - .5) * np.cos(turn) + (b - .5) * np.sin(turn)
-    gleam = tidy((swell > .235).astype(int), water, 2) > 0
-    c.shade(water & gleam & ~shade, 1)
-    for k, (x, y) in enumerate(((52, 30), (84, 26), (116, 36), (60, 52), (90, 60), (124, 48), (22, 52))):
-        dx = int(np.round(1.2 * np.sin(y * .47 + turn)))
-        c.map(x + dx, y, (KHATAM_SMALL, STARLET)[k % 2], {'W': C(P, 5)})
-    # by night the lamps on it keep it blue
-    c.glow = np.where(water, np.where(c.c // 8 == RAMP['water'], C('water', 0) + np.clip(c.c % 8 - 1, 0, 3), np.where(c.c // 8 == RAMP[P], C('water', 3), C('water', 0))), c.glow)
+    for k, (x, y, n) in enumerate(((52, 24, 14), (94, 26, 9), (27, 33, 7), (126, 45, 8), (66, 33, 8), (84, 58, 9), (33, 58, 10), (72, 66, 17), (117, 67, 9), (47, 70, 12))):
+        n = int(np.round(n * (.75 + .3 * np.sin(turn + k * 1.7))))            # the light on its skin, in long flakes that open and close
+        x += int(np.round(1.5 * np.sin(turn + k)))
+        for dy, m in ((0, n), (1, n // 2)):
+            line = water & (yy == y + dy) & (np.abs(xx - x - dy * 2) <= m // 2)
+            c.shade(line & ~shade, 1)
+    for k in (0, 1, 3, 4, 5, 7):                                              # and what the dome lets through: its ring, about the great star
+        a = np.pi * k / 4
+        x, y = cx + round(50 * np.cos(a)), cy + round(17 * np.sin(a))
+        c.map(x - 3 + (k % 2) + int(np.round(1.2 * np.sin(y * .47 + turn))), y - 3 + (k % 2), (KHATAM_SMALL, STARLET)[k % 2], {'W': C(P, 5)})
+    # its own colours whatever the hour: the room takes its light from it
+    c.glow = np.where(water, np.where(c.c // 8 == RAMP[P], C('water', 5), c.c), c.glow)
+    for k, t in ((5, 1), (3, 2)):                                             # and the tiles over it too
+        c.glow = np.where(wall_ & (move(water, 0, -k) | move(water, k, -1) | move(water, -k, -1)), C('water', t), c.glow)
     flames = []
     for k, (x, y) in enumerate(BOWLS):
         bob = int(np.round(.7 * np.sin(turn + k * 2.1)))
@@ -250,7 +250,7 @@ def pool_pieces():
     near = [parts(c, (split, c.h - 2)) for c, _ in whole]
     flames = whole[0][1]
     return {'pool_far': (far, {'foot': [far.w // 2, far.h - 1], 'cells': [POOL[2], 1]}),
-            'pool': (near, {'foot': [near[0].w // 2, near[0].h - 1], 'cells': [POOL[2], POOL[3] - 1], 'fps': 4, 'flame': [flames[0][0], flames[0][1] - split + 1], 'flame2': [flames[1][0], flames[1][1] - split + 1], 'steam': [60, 8]})}
+            'pool': (near, {'foot': [near[0].w // 2, near[0].h - 1], 'cells': [POOL[2], POOL[3] - 1], 'fps': 4, 'burns': 'candle', 'flame': [flames[0][0], flames[0][1] - split + 1], 'flame2': [flames[1][0], flames[1][1] - split + 1], 'steam': [60, 8]})}
 
 
 def boiler(frame):
@@ -375,13 +375,11 @@ def robes():
 def slate_days():
     """The bookings, in chalk: a tune, the same tune, and a day with nothing on it, underlined twice."""
     c = Cel(18, 34)
-    c.rect(2, 6, 15, 20, C('oak', 3)); c.rect(2, 6, 15, 6, C('oak', 5)); c.rect(2, 6, 2, 20, C('oak', 4)); c.rect(15, 7, 15, 20, C('oak', 1)); c.rect(3, 20, 15, 20, C('oak', 1))
-    c.rect(4, 8, 13, 18, C('tar', 1)); c.rect(4, 8, 13, 8, C('tar', 0))
-    chalk = {'w': C(P, 4), 'v': C('tar', 4)}
-    for y in (9, 13):
-        c.map(5, y, ['.w..w...', '.w.ww.vv', 'ww......'], chalk)
-    c.rect(6, 16, 12, 16, C(P, 4)); c.rect(5, 18, 11, 18, C(P, 4))
-    c.rect(8, 4, 8, 6, C('blackiron', 2)); c.dot(8, 3, C('blackiron', 3))
+    c.rect(2, 4, 15, 21, C('oak', 3)); c.rect(2, 4, 15, 4, C('oak', 5)); c.rect(2, 4, 2, 21, C('oak', 4)); c.rect(15, 5, 15, 21, C('oak', 1)); c.rect(3, 21, 15, 21, C('oak', 1))
+    c.rect(4, 6, 13, 19, C('tar', 1)); c.rect(4, 6, 13, 6, C('tar', 0))
+    for x, y in ((5, 7), (8, 12)):
+        c.map(x, y, ['.wwww', '.w..w', '.w..w', 'ww.ww'], {'w': C(P, 4)})
+    c.rect(6, 17, 12, 17, C(P, 4)); c.rect(5, 19, 11, 19, C(P, 3)); c.rect(11, 8, 12, 8, C('tar', 3)); c.rect(5, 14, 6, 14, C('tar', 3))
     return hang(c, 1)
 
 
@@ -457,7 +455,7 @@ CLOG = ['.443......', '43k433....', '4333344332', '3333333321', '22222222..', '.
 
 
 def clogs():
-    """Six pairs, on their rack by the door. There are never six people in."""
+    """Six pairs, on their rack by the door: hers at one end, his at the other."""
     c, yy, xx, cx, y1 = piece(3, 1, 8)
     for x in (3, 45):
         leg(c, x, 6, y1, 2, 'oak', 2)
@@ -465,8 +463,8 @@ def clogs():
         c.rect(2, y, 47, y + 2, C('oak', 3)); c.rect(2, y, 47, y, C('oak', 5)); c.rect(2, y + 2, 47, y + 2, C('oak', 1)); worn(c, 2, 47, y, 40 + y, 7)
     for i in range(6):
         x, y = 4 + i % 3 * 15, (11, 21)[i // 3]
-        ramp = 'woad' if i == 5 else ('hide', 'tan', 'hide', 'boot', 'hide')[i]
-        tone_ = {q: C(ramp, int(q) - (ramp in ('tan', 'boot')) - (ramp == 'woad')) for q in '1234'}
+        ramp = ('madder', 'hide', 'tan', 'hide', 'boot', 'woad')[i]
+        tone_ = {q: C(ramp, int(q) - (ramp not in ('hide',))) for q in '1234'}
         for dx, dy in ((3, -2), (0, 0)):
             lay(c, lambda n: n.map(x + dx, y - 5 + dy, CLOG, {**tone_, 'k': C('cocoa', 0)}), line=(ramp, 0))
     return stand(c, 3, 1)
@@ -820,6 +818,19 @@ def rope_brass():
     return stand(c, 2, 1)
 
 
+def runner():
+    """Green, from the door to the table, so that one walks up to it at the right speed."""
+    c = Cel(30, 49)
+    yy, xx = grid_of(c)
+    c.rect(2, 2, 27, 45, C('pine', 1)); c.rect(3, 2, 3, 45, C('gilt', 1)); c.rect(26, 2, 26, 45, C('gilt', 1)); c.rect(2, 2, 2, 45, C('pine', 0)); c.rect(27, 2, 27, 45, C('pine', 0)); c.rect(5, 4, 24, 43, C('pine', 2)); c.rect(6, 5, 23, 42, C('pine', 1))
+    for y in range(9, 42, 10):                                                # a coin in a lozenge, a pace apart
+        d = np.abs(xx - 14.5) * .8 + np.abs(yy - y + .5)
+        c.fill(d < 4.6, 'pine', 2); c.map(13, y - 2, ['.gg.', 'gGGo', 'gGGo', '.oo.'], {'g': C('gilt', 3), 'G': C('gilt', 2), 'o': C('gilt', 1)})
+    for x in range(3, 27, 2):
+        c.dot(x, 1, C('gilt', 1)); c.dot(x, 46, C('gilt', 1))
+    return stand(c, 2, 3, flat=True)
+
+
 def ledgers():
     """Every year since the first, bound alike; the red one is this year."""
     c, yy, xx, cx, y1 = piece(2, 1, 10)
@@ -863,7 +874,7 @@ def counting():
         'counting': rooms.shell('counting'), 'vault': strongroom(), 'window_barred': window_barred(),
         'table_counting': stand([c for c, _ in table], 5, 2, fps=5, flame=far, flame2=near), 'desk_clerk': stand([desk_clerk(i) for i in range(2)], 2, 1, fps=3, flame=[8, 7]),
         'sun_left': sun_barred(5, 3), 'sun_right': sun_barred(11, 3), 'drawers': drawers(), 'abacus': abacus(), 'coin_box': coin_box(), 'stove_coal': stand([stove_coal(i) for i in range(4)], 1, 1, fps=4, flame=[9, 30], burns='fire'),
-        'rope_brass': rope_brass(), 'ledgers': ledgers(), 'geranium_chained': geranium_chained(),
+        'rope_brass': rope_brass(), 'runner': runner(), 'ledgers': ledgers(), 'geranium_chained': geranium_chained(),
         'bed_ruled': bed_ruled(), 'covers_ruled': bedclothes(bed_ruled, 5, 22, 18, 34, (P, 3)),
     }
 
