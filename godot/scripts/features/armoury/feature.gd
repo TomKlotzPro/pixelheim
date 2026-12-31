@@ -2,15 +2,18 @@ extends Feature
 ## areas: rooms +town_house*
 ## The hero's gear at home: E on an armour stand (ArmourStands) hangs there all
 ## one wears, or opens its page once it is dressed; E on the armoury's straw
-## dummy, what there is to say of it. In the harness, `--spare`
+## dummy, or on a base with no stand on it yet, what there is to say of it. In
+## the harness, `--spare`
 ## puts pieces in the pack that nobody wears, `--hung` outfits on the stands,
 ## and the report says what is where (kept=, stands=). The rules are
 ## Household's, the page HomeScreen's; its flows are in
 ## tools/flows.d/armoury.txt.
 
 
-## The straw dummy at the end of the armoury's red cloth.
+## The straw dummy at the end of the armoury's red cloth, and the stone bases
+## along it that wait for a stand.
 const DUMMY := "dummy"
+const BASE := "outfit_place"
 
 
 func layers() -> Dictionary[String, MapLayer]:
@@ -21,15 +24,15 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var index := ArmourStands.at(world.view, cell)
 	if index >= 0:
 		return ArmourStands.seen(world.view, index)
-	var dummy := _dummy(world.view, cell)
-	return null if dummy.is_empty() else ArmourStands.picture(dummy)
+	var other := _other(world.view, cell)
+	return null if other.is_empty() else ArmourStands.picture(other)
 
 
-## The home's straw dummy if it stands on `cell`, {} if not.
-func _dummy(view: MapView, cell: Vector2i) -> Dictionary:
+## The home's straw dummy or bare base if one stands on `cell`, {} if not.
+func _other(view: MapView, cell: Vector2i) -> Dictionary:
 	if RoomArt.at_home(view.data.id):
 		for piece: Dictionary in view.room["pieces"]:
-			if piece["name"] == DUMMY and (piece["cells"] as Rect2i).has_point(cell):
+			if piece["name"] in [DUMMY, BASE] and (piece["cells"] as Rect2i).has_point(cell):
 				return piece
 	return {}
 
@@ -37,9 +40,10 @@ func _dummy(view: MapView, cell: Vector2i) -> Dictionary:
 func interact(world: World, cell: Vector2i) -> bool:
 	var index := ArmourStands.at(world.view, cell)
 	if index < 0:
-		if _dummy(world.view, cell).is_empty():
-			return false
-		world.messages.flash(Text.t("Straw, and full of holes. Every one of them was going to be the last."))
+		match _other(world.view, cell).get("name", ""):
+			DUMMY: world.messages.flash(Text.t("Straw, and full of holes. Every one of them was going to be the last."))
+			BASE: world.messages.flash(Text.t("A stone base, and nobody on it. The armour stands are at Odo's, with the things for your home."))
+			_: return false
 	elif GameState.household.hang_outfit(index):
 		Sound.play("unequip")
 		ArmourStands.dress(world.view)

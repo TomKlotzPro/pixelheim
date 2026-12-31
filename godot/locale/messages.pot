@@ -28493,6 +28493,10 @@ msgid "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we
 msgstr ""
 
 #: assets/data/town.json
+msgid "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. And now a castle. I'm going to need a longer form.\""
+msgstr ""
+
+#: assets/data/town.json
 msgid "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\""
 msgstr ""
 
@@ -31258,6 +31262,10 @@ msgstr ""
 
 #: scripts/enemy_wounds.gd
 msgid "blocked"
+msgstr ""
+
+#: scripts/features/armoury/feature.gd
+msgid "A stone base, and nobody on it. The armour stands are at Odo's, with the things for your home."
 msgstr ""
 
 #: scripts/features/armoury/feature.gd

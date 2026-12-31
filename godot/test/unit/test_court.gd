@@ -145,6 +145,15 @@ func test_who_sits_is_dressed_in_what_they_are_given() -> void:
 	GameState.new_game("Robin", "warrior")
 
 
+## The hall sorts what stands in it by its foot, and lays the throne two pixels
+## below its cells: whoever sits there was drawn behind it, unseen.
+func test_who_sits_is_seen_before_the_throne() -> void:
+	var world: World = autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.load_tiered(RoomArt.HOME, [], Crowning.CASTLE)
+	var throne := RoomArt.standing(Bearing.CASTLE, "throne")
+	assert_eq(preload("res://scripts/features/throne/feature.gd").seat_foot(world), throne["foot"] + Vector2.DOWN)
+
+
 ## Sat down while still turning to the throne, drawn a moment on the way
 ## between: the turn done, they sit on; a step another way gets them up.
 func test_the_throne_keeps_who_sits_down_mid_turn() -> void:
