@@ -1325,6 +1325,10 @@ msgid "Greyhold Warden"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Greyhold's Register"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Greyhold's dawn watch, never late because never up. It sleeps right through the first blow."
 msgstr ""
 
@@ -2594,6 +2598,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "The inn's old pot, a spoon, a button, a bell, a bit of glass. It's worth nothing at all, and nobody could buy it."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The last watch of Greyhold, seven names in Captain Hale's hand. Beside each, one dry remark."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -14881,10 +14889,6 @@ msgid "The Seam Warden heaves itself up off a black ingot stamped with five mark
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The Seam Warden strikes the pillars - the roof is coming down!"
-msgstr ""
-
-#: assets/data/combat.json
 msgid "The Stopped Hour"
 msgstr ""
 
@@ -16313,10 +16317,6 @@ msgid "Where the Hollow King stood, the gold slides off an old stair: straight u
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Where the Seam Warden fell, an old miners' stair shows under the rubble: straight up to the pithead."
-msgstr ""
-
-#: assets/data/depths.json
 msgid "Where the Tidecaller fell, a stair shows in the rock, salt wind blowing down it: straight up to the beach."
 msgstr ""
 
@@ -16726,6 +16726,250 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "of the Wall"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(A left glove waves it away.)"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(A note nobody hears goes sour.)"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(He doesn't look up from the pot.)"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(He rubs his ears.) Fifty years I've wanted to do that."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(He shifts his weight off the leg.)"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(The helmet shakes. It nearly falls.)"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(The lead goes slack.)"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(The pen stops.)"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "(You hand him the register. He reads it to the end, and signs under the seventh name.) All seven. Then I was the last one up."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "...Dunn? ...Hask?"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "...It's stopped aching. That's fine weather, that is."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "...That's him. That's his bark. Coming, lad."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "A dog's lead, coiled up. The collar end is chewed."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "A hollow guard"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "A pot, scrubbed. The ladle's behind the door, as promised."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "A very small helmet, set down with great relief."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "A wooden leg, leaning where he stood. It says fine weather."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Any requests? It's a quiet sort of fiddle."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Cobb"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Cobb? Follow your nose. Everybody does."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Cook Cobb"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Corporal Dunn"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Don't look at the hat. Everybody looks at the hat."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Dunn"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Dunn owes me four coppers. You'll hear him coming: one boot, one knock."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Excused marching. Says the leg predicts rain."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Fitch"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Fitch? Hum something. That one always joins in."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Halt. I'd point, but it's the wrong hand."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Hask"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Hask? You'd have had to look up."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Have you eaten? Nobody passes on an empty stomach."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "I had the strings taken off the fiddle. It hasn't helped."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "In charge of the dog. The dog disagrees."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Largest recruit I ever signed. Helmets come in one size."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Late. Always late. Writes home instead."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Leave the door, would you? He's only gone after a rat."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Listen. ...There. You hear it too, don't you?"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Ness"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Ness? Not finished writing, I expect."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "On time, for once. Would you post this? ...No. I'll take it myself."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "One moment. I've got as far as \"Dear Mother\"."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Orrin"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Orrin? Shake hands with him and you'll know."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Private Fitch"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Private Hask"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Private Ness"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Private Orrin"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Private Tully"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Rain tomorrow. The leg says so."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Seven small lights stand at the knights' feet."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Somewhere there's a fellow with two right ones. I'll go and find him."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "The Hollow Captain calls his watch. Nobody comes."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "The fiddle, laid down on its back. You catch yourself humming."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "The ladle's behind the door. Scrape the bottom, it's the best part."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "The pen and the ink. The letter is gone."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Told twice: no fires below. The pot stays warm regardless."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Tully"
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Tully? Whistle. Something always comes, and Tully after it."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Two left gloves, folded one in the other."
+msgstr ""
+
+#: assets/data/garrison.json
+msgid "Two left gloves. Blames the quartermaster. So do I."
 msgstr ""
 
 #: assets/data/gates.json
@@ -18105,6 +18349,10 @@ msgid "It bounces. (She shows you. The hammer comes back.) ...My shoulder hasn't
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "It had five picks in its back and it never minded. I had a splinter on Tuesday. I minded."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "It hasn't touched it since! Not ONCE! The finest cushion in the Reach, and it wants the box!"
 msgstr ""
 
@@ -18118,6 +18366,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "It was the stew or the poultice. Probably the stew."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "It went through three walls, you and me watching. I've told mine it's nothing personal."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18370,6 +18622,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "My wardens asked what rank you hold. I said courier. They saluted anyway. I let them."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "My wardens write that seven lamps burn in the keep, every night. Nobody lives there. I had them count twice. Then I had them salute."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18873,6 +19129,10 @@ msgid "So {beast} is asleep at last, and nobody had to hit him. My mother won't 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "So {beast} is asleep on a hill! In the sun! My mother says that's all she ever asked for."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "So {beast} is down. Show me what you used. ...Hm. That wants an hour on the stone. So do you."
 msgstr ""
 
@@ -18917,7 +19177,7 @@ msgid "Somebody took my comb off the south-west point. The seals miss me, I'll h
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Something worse below, I said. Turns out you were worse. The lads have named a cart after you."
+msgid "Something worse below, I said. It only wanted the door. It sleeps on the hill now, and nobody's asked for the picks back."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18966,6 +19226,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "That big lad from the seam sleeps on the hill now. My canary flies all the way up there to sit on it. She's never once sat on me."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -19021,7 +19285,7 @@ msgid "The Mirefen's joined. They held a vote. One man, and the rest was frogs."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "The Seam Warden's down and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
+msgid "The Seam Warden's gone up the hill and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -19549,6 +19813,10 @@ msgid "They say you killed {beast}. I'll believe it when I see the head. ...Oh. 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "They say {beast} only wanted out. Fifty years, and nobody thought to hold the door."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "They sit. They chew. One of them said thank you, and I had to go and count spoons. The cat's kept the stool."
 msgstr ""
 
@@ -19802,6 +20070,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You let a thing that size go through three walls? And Garrick THANKED you? I broke one window."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -23409,6 +23681,10 @@ msgid "Business is good. Don't ask which business."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "But it can't turn, and it can't stop. Mind that, when it looks at you."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Canary found"
 msgstr ""
 
@@ -24925,7 +25201,7 @@ msgid "Sea glass and pelts, sewn tight at a forge. Make me an oilskin coat and I
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Seam Warden laid low"
+msgid "Seam Warden out of the mine"
 msgstr ""
 
 #: assets/data/progression.json
@@ -24974,6 +25250,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Settle with the Hollow King, at the bottom of the Vault"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Seven of Hale's men still stand in the cellars under his hall, and his register has a remark for each. Hear one out, look at what he has with him, and call him by his name. A guess costs you a fight, never the way."
 msgstr ""
 
 #: assets/data/progression.json
@@ -25181,6 +25461,10 @@ msgid "Tam, the iron, Oskar, Liane. All four, home. ...Sit with me a while, cour
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Tell Greyhold's last watch it's over"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Tell Ulla"
 msgstr ""
 
@@ -25217,6 +25501,10 @@ msgid "That one's lit."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "That thing down there, now. Blades ring on it. We left five picks in its back."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "That was Fafnyr. A dragon always comes back for the rest. Unless someone climbs."
 msgstr ""
 
@@ -25246,10 +25534,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "The Blackiron miners age a cheese down their shafts."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "The Blackiron shafts run three floors down under the valley. At the bottom, in the Black Seam, something sits on the ingot the five stamped and forgot."
 msgstr ""
 
 #: assets/data/progression.json
@@ -25709,7 +25993,7 @@ msgid "They're at rest. I heard the bell, though there's been no bell here for f
 msgstr ""
 
 #: assets/data/progression.json
-msgid "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
+msgid "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, three walls went, and it was gone. That'd be you."
 msgstr ""
 
 #: assets/data/progression.json
@@ -25730,6 +26014,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Three fewer slimes in the world and there's coin in it for you."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Three floors down the Blackiron shafts, in the Black Seam, something sits on the ingot the five stamped and forgot. Blades ring on it. But it can't turn, and it can't stop."
 msgstr ""
 
 #: assets/data/progression.json
@@ -29713,6 +30001,10 @@ msgid "FORGE"
 msgstr ""
 
 #: assets/maps/interactables.json
+msgid "Five names scratched inside the lid, and what the five had put by."
+msgstr ""
+
+#: assets/maps/interactables.json
 msgid "GOODS"
 msgstr ""
 
@@ -30342,6 +30634,10 @@ msgstr ""
 
 #: scripts/controls.gd
 msgid "The Skills' forget moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The captain's register moves to %s."
 msgstr ""
 
 #: scripts/controls.gd
@@ -31068,6 +31364,42 @@ msgstr ""
 msgid "Stand still, and the whole wood lights up. One step, and it goes out."
 msgstr ""
 
+#: scripts/features/garrison/garrison_posts.gd
+msgid "%d of %d lamps lit. The watch lets nobody down till it's relieved."
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "%d small lamps, none of them lit. The watch lets nobody down till it's relieved."
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "(He waits, for a name perhaps. The captain must have kept a list.)"
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "He takes one step back, and looks at you."
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "Present."
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "Tell the watch it's over: call each by his name"
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "The last lamp catches. Somewhere a chain runs, and the portcullis goes up."
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "Two of the others heard that, and they don't know you."
+msgstr ""
+
+#: scripts/features/garrison/garrison_posts.gd
+msgid "Under the order book lay the captain's register: seven names. Open it down in the cellars with {key:register}."
+msgstr ""
+
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
 msgstr ""
@@ -31278,6 +31610,22 @@ msgstr ""
 
 #: scripts/features/village_remembers/feature.gd
 msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still warm."
+msgstr ""
+
+#: scripts/features/warden_runs/warden_brain.gd
+msgid "It can't turn. It can't stop."
+msgstr ""
+
+#: scripts/features/warden_runs/warden_hall.gd
+msgid "The rock shifts, and holds. There is weight on it yet, west and south."
+msgstr ""
+
+#: scripts/features/warden_runs/warden_leaves.gd
+msgid "Out at last"
+msgstr ""
+
+#: scripts/features/warden_runs/warden_leaves.gd
+msgid "The Seam Warden has gone up the hill."
 msgstr ""
 
 #: scripts/features/watch_bells/feature.gd
@@ -31866,6 +32214,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "name"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "read it"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -32878,6 +33230,30 @@ msgstr ""
 
 #: scripts/realm_screen.gd
 msgid "call home"
+msgstr ""
+
+#: scripts/register_screen.gd
+msgid "All relieved."
+msgstr ""
+
+#: scripts/register_screen.gd
+msgid "Greyhold, the last watch"
+msgstr ""
+
+#: scripts/register_screen.gd
+msgid "In Captain Hale's hand"
+msgstr ""
+
+#: scripts/register_screen.gd
+msgid "To be signed when all are relieved."
+msgstr ""
+
+#: scripts/register_screen.gd
+msgid "call this name"
+msgstr ""
+
+#: scripts/register_screen.gd
+msgid "relieved"
 msgstr ""
 
 #: scripts/report_screen.gd

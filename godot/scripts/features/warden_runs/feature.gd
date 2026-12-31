@@ -29,7 +29,7 @@ func field_warden(report: HarnessReport) -> String:
 	if brain != null:
 		return brain.describe()
 	if WardenOutside.of(report.world.view) != null:
-		return "asleep on the hill" if WardenOutside.of(report.world.view).visible else "off the hill"
+		return "hill_asleep" if WardenOutside.of(report.world.view).visible else "hill_empty"
 	var hall := WardenHall.of(report.world.view)
 	return ("gone " + hall.told).strip_edges() if hall != null else ""
 

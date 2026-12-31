@@ -13,9 +13,9 @@ warden-out | --map shafts_blackseam --at 28,14 --level 9 --warden 3 --wait 1 | w
 warden-gone | still --map shafts_blackseam --at 28,14 --level 9 --warden 3 --wait 15 | stood=1 warden=gone leaves walls 3 runs 3 .* | dungeon combat
 # A save that had beaten it finds the hall open, and the way over the grass to
 # the hill and back; without it there is no hole.
-warden-left | --map shafts_blackseam --at 57,11 --hunted seam_warden --walk r,r --wait 1 | map=blackiron cell=\(4\d, 5\) warden=.* the hill | dungeon travel
+warden-left | --map shafts_blackseam --at 57,11 --hunted seam_warden --walk r,r --wait 1 | map=blackiron cell=\(4\d, 5\) warden=hill_\w+ | dungeon travel
 warden-back-in | --map blackiron --at 44,6 --hunted seam_warden --walk u,u --wait 1 | map=shafts_blackseam cell=\(44, 1[01]\) warden=gone | dungeon travel
 warden-no-hole | --map blackiron --at 44,6 --walk u,u --wait 1 | map=blackiron | dungeon travel
 # By day it sleeps on the hill in the sun, at night it is off.
-warden-hill-day | --map blackiron --at 42,8 --hunted seam_warden --day 3 --hour 11:00 | warden=asleep on the hill | travel field
-warden-hill-night | --map blackiron --at 42,8 --hunted seam_warden --day 3 --hour 23:00 | warden=off the hill | travel field
+warden-hill-day | --map blackiron --at 42,8 --hunted seam_warden --day 3 --hour 11:00 | warden=hill_asleep | travel field
+warden-hill-night | --map blackiron --at 42,8 --hunted seam_warden --day 3 --hour 23:00 | warden=hill_empty | travel field

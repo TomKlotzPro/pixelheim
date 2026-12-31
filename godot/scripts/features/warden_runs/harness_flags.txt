@@ -1,3 +1,3 @@
 # The Seam Warden's harness flag: `flag | takes | does`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
---warden | <n|stand|ring> | the Seam Warden woken and led through that many of its hall's cracked walls (rest room, gallery, out), the hero stood on its way and a step aside each time; `stand`: run over once; `ring`: struck three times | warden | 136
+--warden | <n|stand|ring> | the Seam Warden woken and led through that many of its hall's cracked walls (rest room, gallery, out), the hero stood on its way and a step aside each time; `stand`: run over once; `ring`: struck three times | warden | 137

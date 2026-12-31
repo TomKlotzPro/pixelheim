@@ -404,7 +404,7 @@ static func hand_register(world: World) -> void:
 	GameState.pack.add_item(Garrison.doc()["item"])
 	GameState.mark_dirty()
 	Sound.play("pickup")
-	world.messages.flash(Controls.say(Text.t("Under the order book lay the captain's register: seven names. {key:register} reads it down in the cellars.")))
+	world.messages.flash(Controls.say(Text.t("Under the order book lay the captain's register: seven names. Open it down in the cellars with {key:register}.")))
 
 
 ## The Next line down here till the seven are told: to the nearest on this

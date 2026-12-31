@@ -1046,10 +1046,6 @@ msgid "The Hollow King flings his hoard - it's raining gold!"
 msgstr "The Hollow King flings his hoard - it's raining gold!"
 
 #: assets/data/combat.json
-msgid "The Seam Warden strikes the pillars - the roof is coming down!"
-msgstr "The Seam Warden strikes the pillars - the roof is coming down!"
-
-#: assets/data/combat.json
 msgid "The Tidecaller swells - the tide floods the grotto!"
 msgstr "The Tidecaller swells - the tide floods the grotto!"
 
@@ -1738,8 +1734,8 @@ msgid "There's something else. Five of my old crew still hide in the low cells. 
 msgstr "There's something else. Five of my old crew still hide in the low cells. They sold nothing - they only ran. If Ulla finds them, they hang. Will you tell her?"
 
 #: assets/data/progression.json
-msgid "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
-msgstr "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
+msgid "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, three walls went, and it was gone. That'd be you."
+msgstr "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, three walls went, and it was gone. That'd be you."
 
 #: assets/data/progression.json
 msgid "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it."
