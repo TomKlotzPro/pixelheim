@@ -30,8 +30,7 @@ const WIDE := 32
 ## Over a head, seated and up.
 const OVER := -36.0
 const OVER_UP := -46.0
-## How many of the small scenes, and how many sit near enough to join in one.
-const HOW_MANY := 3
+## How many sit near enough to join in a small scene.
 const NEAR := 3
 ## The answers' foot, over the dock's place, and how far apart they stand.
 const FOOT := 690.0
@@ -47,8 +46,9 @@ const FALLS := 15.0
 var world: World
 ## The small scenes a run asked for, by id.
 var asked: Array = []
-## The answer lit, and the one given.
+## The answer given, by its id.
 var given := ""
+var _said := ""
 var _guests := {}
 var _table: FeastTable
 var _acts: Array[Callable] = []
@@ -94,21 +94,24 @@ func _open() -> void:
 	_next()
 
 
+## What is being said, or `asks` at the question (the harness reports it).
+func now() -> String:
+	return "asks" if not _answers.is_empty() else _said
+
+
 func _is_scene() -> bool:
 	return true
 
 
-## The small scenes of this banquet: those asked for, or a few with whoever
-## came, none of them the last one's.
+## The small scenes of this banquet, or those a run asked for.
 func _scenes(held: int) -> Array:
 	var here := _guests.keys()
 	if world.pet != null:
 		here.append("*pet")
-	var dishes := BanquetHall.dishes(_table.menu, _table.season)
+	var on_table := BanquetHall.dishes(_table.menu, _table.season)
 	if not asked.is_empty():
-		return BanquetHall.chosen(here, dishes, [], 99, 0).filter(func(scene: Dictionary) -> bool: return scene["id"] in asked)
-	var last := BanquetHall.chosen(here, dishes, [], HOW_MANY, held - 1).map(func(scene: Dictionary) -> String: return scene["id"])
-	return BanquetHall.chosen(here, dishes, last if held > 0 else [], HOW_MANY, held)
+		return BanquetHall.words()["scenes"].filter(func(scene: Dictionary) -> bool: return scene["id"] in asked and BanquetHall.plays(scene, here, on_table))
+	return BanquetHall.chosen(here, on_table, held)
 
 
 func _dish(slot: int) -> String:
@@ -475,6 +478,7 @@ func _say_at(at: Vector2, line: String, who: Npc = null) -> void:
 		var up: bool = who != null and who.data.get("up", false)
 		var label := world.fx.over(in_lines(line), at + Vector2(0, OVER_UP if up else OVER))
 		label.process_mode = Node.PROCESS_MODE_ALWAYS
+		_said = line
 		_shown_now.append(label)
 		var fades := label.create_tween()
 		fades.tween_interval(takes - 0.2)
@@ -556,16 +560,15 @@ func close() -> void:
 		if held != null:
 			held.queue_free()
 		_stand_up_again(guest)
+		guest.gait.halt()
+		guest.process_mode = Node.PROCESS_MODE_INHERIT
+		guest.unmarked = false
 		if guest.data.has("bears"):
 			_take_place(guest, BanquetHall.places()[guest.data["place"]])
 		elif guest.seated():
 			guest.at_table("rest")
-		guest.gait.halt()
-		guest.process_mode = Node.PROCESS_MODE_INHERIT
-		guest.unmarked = false
 		# Their body told at once: else it brings whoever just moved back.
 		guest.force_update_transform()
-		guest.sync_to_physics = true
 	for flame in _flames:
 		if is_instance_valid(flame):
 			flame.process_mode = Node.PROCESS_MODE_INHERIT

@@ -16,13 +16,17 @@ const DANCERS := {
 const DOES := ["eat", "cup", "eat", "talk", "laugh", "rest"]
 const BUSY := 3
 const BUSY_S := 4
-## From this hour on the plates are empty.
+## The dancers get up from this hour on, one after the other; from the other the
+## plates are empty.
+const DANCING := 19 * 60 + 30
 const LEFT := 21 * 60 + 30
 ## An hour after its doors opened, the kitchen says so.
 const LATE := 20 * 60
 
-## The small scenes a run asked for (`--feast`), by id.
+## The small scenes a run asked for (`--feast`), by id, and whether it asked for
+## the evening's end.
 static var asked: Array = []
+static var _late := false
 ## What was said last of the doors, and of the evening's end.
 var _said := ""
 var _tasted := 0
@@ -34,17 +38,14 @@ func layers() -> Dictionary[String, MapLayer]:
 
 
 func before_first_map(flags: HarnessFlags) -> void:
-	asked = []
-	if not flags.has("--feast"):
-		return
-	var how := flags.value("--feast")
-	if how == "late":
-		GameState.world.steps += Banquet.TILL - DayNight.minute_of(GameState.world.steps) - 3
-	elif how != "free":
-		asked = Array(how.split("+"))
+	asked = flags.list("--feast") if flags.has("--feast") else []
+	_late = "late" in asked
 
 
 func every_second(world: World) -> void:
+	if _late:
+		_late = false
+		GameState.world.steps += Banquet.TILL - DayNight.minute_of(GameState.world.steps) - 3
 	if Screen.holds() > 0 or world.has_meta("gathering"):
 		return
 	_call(world)
@@ -147,10 +148,12 @@ func _party(world: World) -> void:
 	if GameState.settings.reduce_motion:
 		return
 	var sitting: Array = []
+	var rises := minute >= DANCING
 	for guest: Npc in guests(world):
 		if guest.seated():
 			var id: String = guest.data["who"]
-			if DANCERS.has(id):
+			if DANCERS.has(id) and rises:
+				rises = false
 				guest.leave_table(BanquetHall.beside(guest.data["place"]))
 				guest.home = DANCERS[id]
 				guest.rest_face = "down"
@@ -176,7 +179,7 @@ const FourGiftsFeature := preload("res://scripts/features/four_gifts/feature.gd"
 
 
 ## Eleven: home by the door, the nearest to it first and one after the other;
-## the last one says they can walk.
+## the last two together, for one of them needs an arm.
 func _see_out(world: World) -> void:
 	var door := FourGifts.door(world.map)
 	var staying: Array = []
@@ -192,19 +195,20 @@ func _see_out(world: World) -> void:
 		_said = day
 		world.messages.flash(BanquetHall.words()["over"])
 	staying.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.distance_squared_to(MapView.center(door)) < b.position.distance_squared_to(MapView.center(door)))
-	var first: Npc = staying[0]
-	if first.has_meta("dances"):
-		(first.get_meta("dances") as Tween).kill()
-		first.sprite.position = first.get_meta("stood")
-	if first.seated():
-		first.leave_table(BanquetHall.beside(first.data["place"]))
-	elif first.data.has("pose"):
-		first.data.erase("pose")
-		first.data.erase("lean")
-		first.place_at(Vector2i(7, 10))
-	if staying.size() == 1:
-		world.fx.say(Text.t("I'm walking. It's the floor that isn't."), first.position + Vector2(0, -34))
-	first.gather_at = door
+	if staying.size() == 2:
+		world.fx.say(BanquetHall.words()["last"], (staying[1] as Npc).position + Vector2(0, -34))
+	for one: Npc in staying if staying.size() == 2 else staying.slice(0, 1):
+		if one.has_meta("dances"):
+			(one.get_meta("dances") as Tween).kill()
+			one.sprite.position = one.get_meta("stood")
+		if one.seated():
+			one.leave_table(BanquetHall.beside(one.data["place"]))
+		elif one.data.has("pose"):
+			# Off the boards, a step before them.
+			one.data.erase("pose")
+			one.data.erase("lean")
+			one.place_at(Vector2i(7, 10))
+		one.gather_at = door
 
 
 # --- E --------------------------------------------------------------------------
@@ -247,7 +251,8 @@ static func _at_table(world: World) -> bool:
 # --- The report's field ---------------------------------------------------------
 
 ## Who is there, how many of them seated, up by their places, dancing or going
-## home, what stands on the tables and whether the hero sits.
+## home, what stands on the tables, whether the hero sits, and what is being said
+## in the scene, or that it asks.
 func field_feast(report: HarnessReport) -> String:
 	var world := report.world
 	var table := FeastTable.of(world.view) if world.view != null and world.map.id == RoomArt.HOME else null
@@ -255,6 +260,8 @@ func field_feast(report: HarnessReport) -> String:
 		return ""
 	var there := guests(world)
 	var count := func(test: Callable) -> int: return there.filter(test).size()
-	return "there %d; seated %d; up %d; dancing %d; dishes %d; hero %s" % [
+	var scenes := world.get_children().filter(func(node: Node) -> bool: return node is BanquetScene)
+	return "there %d; seated %d; up %d; dancing %d; dishes %d; hero %s; scene %s" % [
 		there.size(), count.call(func(one: Npc) -> bool: return one.seated() and not one.data.get("up", false)), count.call(func(one: Npc) -> bool: return one.data.get("up", false)),
-		count.call(func(one: Npc) -> bool: return one.has_meta("dances")), table.stands.size(), "sits" if ThroneSeat.taken(world) != null else "stands"]
+		count.call(func(one: Npc) -> bool: return one.has_meta("dances")), table.stands.size(), "sits" if ThroneSeat.taken(world) != null else "stands",
+		scenes[0].now() if not scenes.is_empty() else "none"]

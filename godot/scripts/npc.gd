@@ -133,6 +133,8 @@ func _ready() -> void:
 	# One of the crowd stays at what they do: no pace, no mark, no clock.
 	if data.has("line"):
 		_stay_put()
+	if data.get("pose", "") == "feast":
+		_stir(data.get("up", false))
 	# Laid down after the body is sized from their standing head (body_of).
 	if Prologue.pinned(data, GameState.progression.prologue):
 		_pin()
@@ -744,7 +746,16 @@ func _idle(dir: String) -> void:
 func at_table(does: String, up := false) -> void:
 	data["does"] = does
 	data["up"] = up
+	_stir(up)
 	_idle(rest_face)
+
+
+## At table there is no walk nor mark to look after: thirty of them were a third
+## of the hall's frame.
+func _stir(on: bool) -> void:
+	set_process(on)
+	set_physics_process(on)
+	sync_to_physics = on
 
 
 ## Sat down for good where `place` says (BanquetHall.at_place).
@@ -761,6 +772,7 @@ func leave_table(to: Vector2i) -> void:
 	for key: String in ["seat", "pose", "up", "counter"]:
 		data.erase(key)
 	body.position = body_of(_crown).get_center()
+	_stir(true)
 	_step_to(to)
 
 

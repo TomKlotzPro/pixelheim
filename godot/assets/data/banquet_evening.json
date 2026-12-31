@@ -1,8 +1,10 @@
 {
-  "about": "The evening of a banquet in the castle's hall (BanquetHall, BanquetScene): what is said of its doors (`doors`, `late` an hour on, `over` at eleven), the three `answers` to the mayor's toast (what the hero `says`, what the hall `does` and who has a word back), the small `scenes` at table, a few each time (`who` must be there, `needs` a dish of the menu's; a beat is who, what they do, what they say: *near are the three nearest, *all everybody, the dog and the hero's own animal come in by themselves), what each dish tastes of (`tastes`), what everybody has to say of the meal (`guests`), and what else each season's kitchen sends out (`extras`).",
+  "about": "The evening of a banquet in the castle's hall (BanquetHall, BanquetScene): what is said of its doors (`doors`, `late` an hour on, `over` at eleven, `last` by whoever leaves last), the three `answers` to the mayor's toast (what the hero `says`, what the hall `does` and who has a word back), the small `scenes` at table, in five lots by their rank, a lot each time (`who` must be there, `needs` a dish of the menu's; a beat is who, what they do, what they say: *near are the three nearest, *all everybody, the dog and the hero's own animal come in by themselves), what each dish tastes of (`tastes`), what everybody has to say of the meal (`guests`), and what else each season's kitchen sends out (`extras`).",
   "doors": "The great hall's doors are open. They're only waiting for you.",
   "late": "Sela, from the kitchen door: it's keeping warm, but it isn't keeping for ever.",
   "over": "Eleven o'clock. They go home, some of them straighter than others.",
+  "last": "I'm walking. It's the floor that isn't.",
+  "player": {"name": "Banjo player", "line": "We know nine tunes. The ninth is mostly shouting."},
   "answers": [
     {
       "id": "kind",
@@ -14,6 +16,16 @@
     {"id": "solemn", "says": "To those who should be sitting here.", "does": "toast", "back": [["elder", "To them."]]}
   ],
   "scenes": [
+    {
+      "id": "bram",
+      "who": ["villager_bram"],
+      "beats": [
+        ["villager_bram", "cup", "A good chair, you can lean on it like th..."],
+        ["villager_bram", "falls", ""],
+        ["smith", "talk", "That was oak!"],
+        ["villager_bram", "toast", "The cup's all right!"]
+      ]
+    },
     {
       "id": "twins",
       "who": ["guard_odd", "guard_even"],
@@ -36,14 +48,18 @@
       ]
     },
     {
-      "id": "pell",
-      "who": ["mines_pell"],
+      "id": "place",
+      "who": ["elder", "mayor"],
       "beats": [
-        ["mines_pell", "talk", "Four days in the dark, and all I had was..."],
-        ["*near", "talk", "...one candle and a canary!"],
-        ["mines_pell", "rest", "Ah. I've told that one."],
-        ["*near", "laugh", ""]
+        ["elder", "cup", "I always have one place too many laid."],
+        ["mayor", "rest", "Who for?"],
+        ["elder", "toast", "Whoever's late. There's always one."]
       ]
+    },
+    {
+      "id": "arms",
+      "who": ["smith", "gudrun"],
+      "beats": [["smith", "talk", "Best of three."], ["gudrun", "talk", "You've had three."], ["*near", "clap", ""], ["smith", "laugh", "Best of nine."]]
     },
     {
       "id": "pip",
@@ -53,16 +69,6 @@
         ["kid_pip", "nap", ""],
         ["kid_nell", "talk", "He's in the pudding."],
         ["innkeeper", "rest", "Leave him. It's the warm one."]
-      ]
-    },
-    {
-      "id": "bram",
-      "who": ["villager_bram"],
-      "beats": [
-        ["villager_bram", "cup", "A good chair, you can lean on it like th..."],
-        ["villager_bram", "falls", ""],
-        ["smith", "talk", "That was oak!"],
-        ["villager_bram", "toast", "The cup's all right!"]
       ]
     },
     {
@@ -87,20 +93,6 @@
       ]
     },
     {
-      "id": "place",
-      "who": ["elder", "mayor"],
-      "beats": [
-        ["elder", "cup", "I always have one place too many laid."],
-        ["mayor", "rest", "Who for?"],
-        ["elder", "toast", "Whoever's late. There's always one."]
-      ]
-    },
-    {
-      "id": "arms",
-      "who": ["smith", "gudrun"],
-      "beats": [["smith", "talk", "Best of three."], ["gudrun", "talk", "You've had three."], ["*near", "clap", ""], ["smith", "laugh", "Best of nine."]]
-    },
-    {
       "id": "knees",
       "who": ["settler_tomas", "saltmere_wenna"],
       "beats": [
@@ -111,9 +103,29 @@
       ]
     },
     {
-      "id": "water",
-      "who": ["villager_ana", "shopkeeper"],
-      "beats": [["villager_ana", "cup", "This wine is half water."], ["shopkeeper", "talk", "It's the good half!"], ["villager_ana", "laugh", ""]]
+      "id": "grace",
+      "who": ["greyhold_teo"],
+      "beats": [["greyhold_teo", "nap", ""], ["*near", "eat", ""], ["greyhold_teo", "rest", "Amen."], ["greyhold_teo", "talk", "...Who took my bread?"]]
+    },
+    {
+      "id": "pell",
+      "who": ["mines_pell"],
+      "beats": [
+        ["mines_pell", "talk", "Four days in the dark, and all I had was..."],
+        ["*near", "talk", "...one candle and a canary!"],
+        ["mines_pell", "rest", "Ah. I've told that one."],
+        ["*near", "laugh", ""]
+      ]
+    },
+    {
+      "id": "song",
+      "who": ["settler_loras", "smith"],
+      "beats": [
+        ["settler_loras", "talk", "♪ The road is long, the lamp is lit... ♪"],
+        ["smith", "toast", "♪ THE LAMP! IS! LIT! ♪"],
+        ["settler_loras", "rest", "In your own key, Hilda."],
+        ["*all", "laugh", ""]
+      ]
     },
     {
       "id": "cheese",
@@ -133,19 +145,9 @@
       ]
     },
     {
-      "id": "grace",
-      "who": ["greyhold_teo"],
-      "beats": [["greyhold_teo", "nap", ""], ["*near", "eat", ""], ["greyhold_teo", "rest", "Amen."], ["greyhold_teo", "talk", "...Who took my bread?"]]
-    },
-    {
-      "id": "song",
-      "who": ["settler_loras", "smith"],
-      "beats": [
-        ["settler_loras", "talk", "♪ The road is long, the lamp is lit... ♪"],
-        ["smith", "toast", "♪ THE LAMP! IS! LIT! ♪"],
-        ["settler_loras", "rest", "In your own key, Hilda."],
-        ["*all", "laugh", ""]
-      ]
+      "id": "water",
+      "who": ["villager_ana", "shopkeeper"],
+      "beats": [["villager_ana", "cup", "This wine is half water."], ["shopkeeper", "talk", "It's the good half!"], ["villager_ana", "laugh", ""]]
     },
     {
       "id": "coin",

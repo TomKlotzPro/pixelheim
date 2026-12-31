@@ -37,6 +37,9 @@ const SITS := {
 ## side as the doors open: the first of these who are there.
 const BEARERS := ["innkeeper", "perrine", "guard_john", "villager_ana", "osmund", "gudrun", "settler_tomas", "settler_mira", "hortense", "settler_wren", "smith", "settler_iva"]
 const QUEUE := Vector2i(10, 17)
+## How many of the small scenes are played, and in how many lots they go round.
+const SCENES := 3
+const ROUND := 5
 ## Those who carry things in before the doors open, where each begins.
 const HANDS := {"innkeeper": Vector2i(4, 17), "guard_john": Vector2i(9, 17), "perrine": Vector2i(18, 12), "villager_ana": Vector2i(20, 15)}
 ## Who plays, on the boards by the hearth: two of the town's own, and the bard
@@ -98,6 +101,11 @@ static func bearers(ids: Array) -> Array:
 	return BEARERS.filter(func(id: String) -> bool: return id in ids).slice(0, FeastTable.SLOTS.size())
 
 
+## Where the one who brings the `turn`th dish stands with it till it is time.
+static func waits(turn: int) -> Vector2i:
+	return QUEUE - Vector2i(turn, turn % 2)
+
+
 ## What Folk is told of whoever sits at `place` (places).
 static func at_place(place: Dictionary) -> Dictionary:
 	return {"x": place["cell"].x, "y": place["cell"].y, "face": place["face"], "counter": place["counter"], "seat": [place["at"].x, place["at"].y - 1], "rise": -Npc.SEATED_RISE, "pose": "feast"}
@@ -130,13 +138,13 @@ static func guests(state: GameStateScript) -> Array:
 		var one := _one(id, state).merged({"place": sit[id]})
 		if id in bring:
 			var turn := bring.find(id)
-			out.append(one.merged({"x": QUEUE.x - turn, "y": QUEUE.y - turn % 2, "face": "right", "bears": turn}))
+			out.append(one.merged({"x": waits(turn).x, "y": waits(turn).y, "face": "right", "bears": turn}))
 		else:
 			out.append(one.merged(at_place(places()[sit[id]])).merged({"up": due}))
 	for i in PLAYERS.size():
 		out.append({
 			"id": "%splayer_%d" % [GUEST, i], "who": "", "mapId": RoomArt.HOME, "x": PLAYERS[i][1].x, "y": PLAYERS[i][1].y, "lean": [PLAYERS[i][2].x, PLAYERS[i][2].y],
-			"face": "down", "wander": false, "name": Text.t("Fiddler"), "sprite": PLAYERS[i][0], "pose": "task", "lines": [Text.t("We know nine tunes. The ninth is mostly shouting.")],
+			"face": "down", "wander": false, "name": words()["player"]["name"], "sprite": PLAYERS[i][0], "pose": "task", "lines": [words()["player"]["line"]],
 		})
 	return out
 
@@ -191,17 +199,19 @@ static func dishes(menu: Dictionary, season: String) -> Array:
 	return menu["dishes"] + (more.get("crown", []) if menu.has("crown") else more.get(season, []) if menu.has("season") else [])
 
 
-## Which of the small scenes are played, `how_many` of those that can be with
-## `here` (the ids of who came) and `menu`'s dishes: never one of `before`'s,
-## those of the last banquet.
-static func chosen(here: Array, dishes_: Array, before: Array, how_many: int, seed_: int) -> Array:
-	var can: Array = words()["scenes"].filter(func(scene: Dictionary) -> bool:
-		return scene["who"].all(func(id: String) -> bool: return id in here) and (not scene.has("needs") or scene["needs"] in dishes_))
-	var fresh := can.filter(func(scene: Dictionary) -> bool: return scene["id"] not in before)
-	var dice := RandomNumberGenerator.new()
-	dice.seed = seed_
+## Which of the small scenes are played at the banquet that comes after `held`
+## others, with `here` (the ids of who came) and the dishes on the tables. They go
+## round in ROUND lots, a lot a banquet, and the next lot but one makes up for
+## whoever isn't there: rather fewer than one of the last banquet's again.
+static func chosen(here: Array, on_table: Array, held: int) -> Array:
+	var all: Array = words()["scenes"]
 	var out: Array = []
-	for from: Array in [fresh, can.filter(func(scene: Dictionary) -> bool: return scene["id"] in before)]:
-		while out.size() < how_many and not from.is_empty():
-			out.append(from.pop_at(dice.randi() % from.size()))
+	for turn in 2:
+		for i in all.size():
+			if out.size() < SCENES and i % ROUND == (held + turn * 2) % ROUND and plays(all[i], here, on_table):
+				out.append(all[i])
 	return out
+
+
+static func plays(scene: Dictionary, here: Array, on_table: Array) -> bool:
+	return scene["who"].all(func(id: String) -> bool: return id in here) and (not scene.has("needs") or scene["needs"] in on_table)
