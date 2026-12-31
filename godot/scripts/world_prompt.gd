@@ -103,6 +103,9 @@ func look_again() -> void:
 ## hand on another side of them (Things.at_hand) with nobody there.
 func update_prompt(beat := 1.0 / 60.0) -> void:
 	_beat = beat
+	if world.player.aloft:
+		prompt_label.visible = false
+		return
 	var water := interaction.water_beside()
 	# The well with the bucket full has no more to give (its prompt stayed).
 	if not water.is_empty() and not (water["ruin"] < 0 and interaction.bucket_full()):

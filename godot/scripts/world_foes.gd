@@ -659,6 +659,9 @@ func can_notice(enemy: Node) -> bool:
 	if GameClock.played() - arrived_at < float(Packs.rules()["graceSeconds"]):
 		return false
 	var at: Vector2 = enemy.global_position
+	# Nor one in the air, on their dragon.
+	if world.player.aloft:
+		return false
 	# At its meal or asleep by its fire (PIX-252), only a hero at arm's length.
 	if (enemy.peace.feeding or enemy.peace.asleep) and at.distance_to(world.player.global_position) > MapView.TILE * 1.5:
 		return false
