@@ -162,7 +162,7 @@ func verdict_mark(row: Dictionary) -> String:
 
 func _chosen_card() -> Dictionary:
 	if resting:
-		return {"words": "%s %s" % [Text.t("An outfit kept ready, weightless till you wear it."), Text.t("Drag pieces onto the stand and off it.")]}
+		return {"words": "%s %s" % [Text.t("An outfit kept ready, weightless till you wear it."), Text.t("Drag pieces on and off.")]}
 	if spot == "":
 		var row := rows[selected]
 		var there := _in_place(Household.hangs_at(row["piece"]))
@@ -384,6 +384,5 @@ func _tap_actions() -> Array[Dictionary]:
 
 
 func _set_footer() -> void:
-	var says := _chosen_card()
-	var acts := "{key:interact}  %s      " % (says["verb"] if says.has("verb") else "choose")
-	say_keys(Layout.footer_for(reader, "{key:move_left}/{key:move_right}  stand or pack      {key:move_up}/{key:move_down}  choose      " + acts + "Esc  close"))
+	var head := "{key:move_left}/{key:move_right}  stand or pack      {key:move_up}/{key:move_down}  choose      {key:interact}  "
+	say_keys(Layout.footer_for(reader, head + String(_chosen_card().get("verb", "choose")) + "      Esc  close"))

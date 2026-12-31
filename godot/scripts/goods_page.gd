@@ -47,7 +47,7 @@ var _moving: Tween
 var _held_at := 0.0
 var _rolled := false
 ## What is lifted off the page by its picture, over everything (`_lifts`).
-var carry := Carry.new()
+var carry: Carry
 
 
 ## The book open at the page `of`, `title` its keeper's name or its own.
@@ -64,6 +64,9 @@ func open_goods(of: String, title: String) -> void:
 	var mark: Dictionary = marks["title"]
 	var box: Array = mark["box"]
 	open_book(title, box)
+	carry = Carry.new()
+	carry.changed.connect(_aloft)
+	book.add_child(carry)
 	var heading := book.get_node("title") as Label
 	if Layout.words_width(heading) > float(box[2]) * Book.PX:
 		Book.sized(heading, Book.fitting(heading.text, float(box[2]) * Book.PX, mark["size"], true), true)
@@ -89,8 +92,7 @@ func open_list() -> void:
 	sheet("thread")
 	sheet("flying")
 	book.add_child(Book.piece("fold"))
-	book.add_child(carry)
-	carry.changed.connect(_aloft)
+	book.move_child(carry, -1)
 
 
 # ---- laying things ---------------------------------------------------------------------
