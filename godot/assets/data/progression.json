@@ -1406,9 +1406,9 @@
             "id": "heirlooms",
             "when": {"kind": "posted", "pieces": ["heir_cup", "heir_pick", "heir_banner", "heir_bell"]},
             "optional": true,
-            "text": "Carry home what the kings took from the four other places",
-            "hint": "Each of the Vault's guardians sits on something taken from somebody. Once one is down, a parcel from Fafnyr turns up in the morning's post. No hurry: the lamp is at the bottom either way.",
-            "elderHint": "They took from everybody, the kings. A cup here, a bell there. If it turns up in the post, take it home. It's waited long enough."
+            "text": "Find what the kings took from the four other places",
+            "hint": "Each of the Vault's guardians sits on something taken from somebody. Find all four, and everybody they were taken from comes to Pixelheim for one evening. No hurry: the lamp is at the bottom either way.",
+            "elderHint": "They took from everybody, the kings. A cup here, a bell there. Bring it all up, and have them all to supper. It's waited long enough."
           },
           {
             "id": "hollow_king",
@@ -1733,6 +1733,97 @@
       "home": "Morvax read it twice, and came home.",
       "stay": "Morvax read it, and keeps the three company now, at peace. He comes down on festival days."
     }
+  },
+  "gifts": {
+    "about": "What the kings took from the four other places, home in one evening with everybody in one room (FourGifts). `places`, in the order they are called: each by its thing (`item`: what its guardian in the Vault had, and the Post's old piece of the same id: a save in the middle of those errands finishes either way), its map, who takes it (`who`), what is shouted as they come up (`call`), the button that gives it (`give`), what they say with it in their hands (`takes`: the funny one, then the true one) and what they give the hall (`back`; the piece itself is interiors.json's `gifts:1`, in the same order). `row`: the journal's. `asks`: who sets the evening with the hero, and what they say. `opens`: the evening's first words; `closes`: said once the four have given and the hero is free again. `over`: at eleven. `guests`: everybody there, in the order they come in, and what each says for the rest of the evening.",
+    "row": {
+      "title": "Four invitations",
+      "ready": "Set the evening with the mayor",
+      "detail": "Each one you find sends a letter out by itself: come for the evening, come hungry. Nobody knows who writes them. They smell of smoke."
+    },
+    "found": "You have %s now. A letter goes out to %s by itself.",
+    "all": "That's all four of them. The mayor will want to set an evening.",
+    "places": [
+      {
+        "item": "heir_cup",
+        "mapId": "saltmere",
+        "who": "saltmere_ola",
+        "call": "Saltmere! Ola the Fisher. The smell is her good coat.",
+        "give": "Give the Silver Cup",
+        "takes": ["(She fills it and drinks.) Tastes of dragon.", "My gran always said it was real."],
+        "back": "For your hall. It floats. We tried it in the soup."
+      },
+      {
+        "item": "heir_pick",
+        "mapId": "blackiron",
+        "who": "mines_garrick",
+        "call": "Blackiron! Foreman Garrick. He has wiped his feet. Twice.",
+        "give": "Give the Golden Pick",
+        "takes": ["(He weighs it.) Painted iron! We robbed them back!", "So that's why Grandad always winked."],
+        "back": "A lump of the deep seam. It glows. We don't ask."
+      },
+      {
+        "item": "heir_banner",
+        "mapId": "greyhold",
+        "who": "greyhold_fenwick",
+        "call": "Greyhold! Fenwick, marching. All of him in step.",
+        "give": "Give the banner",
+        "takes": ["(He unfolds it. A moth flies out, looks round, and goes back in.)", "It never gave an order. It only said: you're home."],
+        "back": "For your wall. The dent's mine. I was asleep on it."
+      },
+      {
+        "item": "heir_bell",
+        "mapId": "frostgate",
+        "who": "frost_gunnar",
+        "call": "The Frostgate! Gunnar, and a good deal of snow.",
+        "give": "Give the Sled Bell",
+        "takes": ["(He rings it. Far off, a dog answers.) Greyhold's. Good ears.", "It brought the wagons home in the snow. It still works."],
+        "back": "A lamp of ice. It won't melt. It came in my hat."
+      }
+    ],
+    "asks": [
+      {
+        "id": "mayor",
+        "lines": [
+          "Four letters out, four answers in. \"We're coming.\" \"Is there food?\" \"Is there food?\" \"Is there food?\"",
+          "Say the word, and it's tonight at seven. I've counted the chairs. I'll borrow chairs."
+        ],
+        "yes": "Tonight",
+        "no": "Not yet",
+        "yesLine": "Tonight! (He's already looking under the desk for more chairs.)",
+        "noLine": "Whenever you like. They've waited a hundred years. One of them has already packed."
+      },
+      {
+        "id": "auberon",
+        "lines": [
+          "An evening! Four places, four gifts, one door. Somebody has to stand by it and shout the names.",
+          "Tonight, at seven? I've been practising. The pigeon knows its own name now."
+        ],
+        "yes": "Tonight",
+        "no": "Not yet",
+        "yesLine": "Tonight! (He clears his throat. It takes a while.)",
+        "noLine": "As you wish. I'll go on announcing the pigeon."
+      }
+    ],
+    "opens": {"line": "The whole Reach is at the door, and it's hungry.", "detail": "Marta: \"I shut the shop for this. Somebody will want rope.\""},
+    "closes": "The evening goes on till eleven. Nobody is in a hurry.",
+    "over": "Eleven. They go home in twos and threes, and nobody has the right hat.",
+    "guests": [
+      {"who": "saltmere_marta", "says": "I shut the shop for this. (She has had three helpings.) Somebody will be wanting rope."},
+      {"who": "mines_dagny", "says": "I washed. Have you told anybody? You could tell somebody."},
+      {"who": "greyhold_mabel", "says": "They're eating sitting down. (She wipes one eye.) It's the onions."},
+      {"who": "frost_linnea", "says": "Far too warm in here. I've opened a window. Somebody shut it. I've opened it again."},
+      {"who": "auberon", "says": "I announced four places, one mayor and a cat. (He has lost his voice.) Best night of my life."},
+      {"who": "mayor", "says": "Everybody's here, and nobody's asked me for money. I'd like it to stay like this."},
+      {"who": "saltmere_ola", "says": "I've drunk the tea, the cider and something green. It's a good cup."},
+      {"who": "mines_garrick", "says": "Painted iron! I'm going to tell the lads. I'm going to tell them every morning."},
+      {"who": "greyhold_fenwick", "says": "The moth stays. It's served longer than I have."},
+      {"who": "frost_gunnar", "says": "I keep ringing it. The dog keeps answering. One of us has to stop, and it won't be him."},
+      {"who": "elder", "says": "I've waited fifty years to hear this much noise indoors."},
+      {"who": "villager_bram", "says": "I've tasted everything twice. The second time was for pleasure."},
+      {"who": "settler_loras", "says": "I know one dance. It goes left, then right."},
+      {"who": "kid_pip", "says": "It's past my bedtime. Don't tell anybody. Everybody knows."}
+    ]
   },
   "relics": {
     "questId": "maren_relics",

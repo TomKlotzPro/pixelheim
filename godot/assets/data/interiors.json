@@ -258,7 +258,11 @@
       ["plant_1", 2, 5],
       ["plant_2", 16, 2, -4],
       ["plant_1", 27, 9]
-    ]
+    ],
+    "improved": {
+      "evening:1": [["table_feast", 9, 7], ["table_feast_2", 12, 7]],
+      "gifts:1": [["gift_boat", 6, 3], ["gift_ore", 16, 2], ["gift_shield", 26, 0], ["gift_ice", 27, 7]]
+    }
   },
   "observatory": {
     "shell": "observatory",
@@ -664,7 +668,10 @@
       ["plant_1", 12, 19],
       ["plant_2", 26, 19]
     ],
-    "improved": {}
+    "improved": {
+      "evening:1": [["table_feast", 14, 8], ["table_feast_2", 22, 8], ["table_feast_2", 14, 12], ["table_feast", 22, 12]],
+      "gifts:1": [["gift_boat", 15, 4], ["gift_ore", 23, 4], ["gift_shield", 13, 0, 6], ["gift_ice", 27, 3]]
+    }
   },
   "pet_room": {
     "shell": "pets",

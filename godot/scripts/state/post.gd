@@ -29,10 +29,9 @@ class_name Post
 ## house (PIX-325): built, the box holds a bigger bag, and Pip's loft
 ## writes a thread of its own. After the story (PIX-326) the Reach keeps writing:
 ## Maren to the families once a week, Morvax from his bench or his forge
-## (a thread for each answer: `ending`), Fafnyr on cheese, and the Kings'
-## Vault's heirlooms going home to the families whose marks they carry;
-## and Fafnyr flies the furthest piece of each day's post himself (the
-## Dragon Post).
+## (a thread for each answer: `ending`) and Fafnyr on cheese; and Fafnyr
+## flies the furthest piece of each day's post himself (the Dragon Post).
+## What the old kings took goes home in one evening instead (FourGifts).
 
 ## Piece id -> {piece, thread (its id), index (its place in the thread)}.
 static var _pieces := {}

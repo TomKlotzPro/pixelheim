@@ -483,6 +483,8 @@ func apply(state: Dictionary) -> void:
 	for item_id: String in stored.keys():
 		if Catalog.item(item_id).get("quest", false):
 			household.take_item(item_id, int(stored[item_id]))
+	# What the kings took came by the post until v0.529.
+	FourGifts.hand_over(self)
 	# One made while the dawn's scenes played finds the fountain built.
 	if Bells.over(progression):
 		holdings.scale_in_fountain()

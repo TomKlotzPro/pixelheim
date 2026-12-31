@@ -149,12 +149,110 @@ def table_chess():
     return stand(c, 2, 1)
 
 
+FOOD = {**key(rust='.UVWXY', gilt='56789=', wine='FGHIJ', moss='KLMNO', tar='uvwxyz', ivory='abcde'), **{q: C(*tone) for q, tone in zip('rstu', (('rust', 1), ('timber', 3), ('timber', 4), ('gilt', 3)))}}
+
+
+def table_feast(kind=0):
+    """Three cells of the evening's table: linen, a red runner, and more than anybody can eat. `kind` 0 the roast, 1 the pies."""
+    from furniture import piece, stand, leg
+    c, yy, xx, cx, y1 = piece(3, 1, 12)
+    for x in (4, 43):
+        leg(c, x, 20, y1, 3, OAK, 2)
+    c.rect(2, 10, 48, 19, C('ivory', 4)); c.rect(2, 10, 2, 19, C('ivory', 4)); c.rect(3, 19, 47, 19, C('ivory', 4))   # the top, then what hangs of it
+    c.rect(2, 20, 48, 25, C('ivory', 3)); c.rect(2, 20, 48, 20, C('ivory', 2))
+    for x, w in ((7, 1), (15, 2), (24, 1), (32, 2), (41, 1)):
+        c.rect(x, 21, x + w, 25, C('ivory', 2))
+    for x in range(2, 49):                                                    # its hem, a point a palm
+        n = 26 + (abs((x - 2) % 8 - 4) < 2)
+        c.rect(x, 26, x, n, C('ivory', 2)); c.dot(x, 25, C('wine', 2))
+    c.rect(2, 13, 48, 16, C('wine', 2)); c.rect(2, 13, 48, 13, C('wine', 3)); c.rect(2, 16, 48, 16, C('gilt', 2))
+    plate = ['.zyyyyx.', 'zyxxxxyx', '.xwwwwx.']
+    if kind == 0:
+        lay(c, lambda n: n.map(17, 5, ['......VWW.......', '...VWXXXXWV.ee..', '..VWXYYXXXWVede.', '.UVWXYXXXWWVUc..', '.UVVWWWWWVVUU...', 'zyyyyyyyyyyyyyx.', '.xxxxxxxxxxxxw..'], FOOD))   # the roast on its dish
+        lay(c, lambda n: n.map(4, 11, ['..tuut...', '.tuttuts.', 'sttstttsr', '.rrrrrrr.'], FOOD))                                                                                          # a loaf, cut
+        lay(c, lambda n: n.map(35, 4, ['.zyx.', '.yxw.', 'zyxxwx', 'yyxwwx', 'yyxxwx', 'yxxwx.', '.wwv..'], FOOD))                                                                          # the pewter jug
+        lay(c, lambda n: n.map(41, 11, ['..NO..', '.IJOJ.', 'IJIHJI', 'zyyyyx', '.xxxx.'], FOOD))                                                                                          # apples
+        lay(c, lambda n: (n.map(13, 9, ['=98', '876', '.7.', '887'], FOOD), n.map(33, 15, ['=98', '876', '.7.', '887'], FOOD)))
+    else:
+        lay(c, lambda n: n.map(6, 7, ['....tuut....', '..tutsttut..', '.tusttstsut.', 'sttsttsttstr', '.zyyyyyyyyx.', '..xxxxxxxx..'], FOOD))                                               # one pie whole
+        lay(c, lambda n: n.map(21, 9, ['....tuut..', '..tutstt..', '.tustt.HI.', 'sttst.HGHr', 'zyyyyyyyyx', '.xxxxxxxx.'], FOOD))                                                           # one begun
+        lay(c, lambda n: n.map(34, 6, ['....==9...', '..==9988..', '=998.8887.', '9888888776', '8877777766', '.zyyyyyx..'], FOOD))                                                         # a cheese that will not see tomorrow
+        lay(c, lambda n: (n.map(18, 14, ['=98', '876', '.7.', '887'], FOOD), n.map(44, 12, ['=98', '876', '.7.', '887'], FOOD), n.map(3, 14, ['=98', '876', '.7.', '887'], FOOD)))
+    return stand(c, 3, 1)
+
+
+def gift_boat():
+    """Saltmere's: one of their own boats, a hand and a half long, on two cradles. It floats. They tried it in the soup."""
+    from furniture import piece, stand, leg, top
+    c, yy, xx, cx, y1 = piece(1, 1, 26, 5)
+    for x in (7, 18):
+        leg(c, x, y1 - 11, y1, 3, OAK, 2)
+    c.rect(9, y1 - 4, 18, y1 - 3, C(OAK, 1))
+    top(c, 5, y1 - 17, 22, y1 - 12, 23, 3, OAK, 3)
+    cradle = ['5..5', '4335', '4224']
+    lay(c, lambda n: (n.map(7, y1 - 18, cradle, key(timber='012345')), n.map(17, y1 - 18, cradle, key(timber='012345'))))
+    hull = np.zeros((c.h, c.w), bool)
+    for i, (a, b) in enumerate(((1, 26), (2, 25), (4, 24), (6, 22), (8, 20))):
+        hull[y1 - 23 + i, a:b + 1] = True
+    def boat(n):
+        n.rect(12, 3, 13, y1 - 23, C('hide', 3)); n.rect(13, 3, 13, y1 - 23, C('hide', 1))
+        for i in range(13):                                                   # the big sail to starboard, the small one before the mast
+            n.rect(14, 5 + i, 15 + int(i * .62), 5 + i, C('ivory', 4)); n.rect(14 + int(i * .62), 5 + i, 15 + int(i * .62), 5 + i, C('ivory', 2))
+            if i > 3:
+                n.rect(11 - int((i - 3) * .7), 5 + i, 11, 5 + i, C('ivory', 3)); n.dot(11 - int((i - 3) * .7), 5 + i, C('ivory', 4))
+        n.rect(14, 11, 18, 12, C('red', 3)); n.rect(14, 15, 20, 15, C('red', 2))
+        n.map(14, 1, ['rrs.', 'rss.'], {'r': C('red', 3), 's': C('red', 2)})
+    lay(c, boat)
+    lay(c, lambda n: (n.fill(hull, 'blue', 2), n.fill(hull & (yy == y1 - 23), 'timber', 5), n.fill(hull & (yy == y1 - 22), 'blue', 3), n.fill(hull & (yy >= y1 - 20), 'red', 2), n.fill(hull & (xx > 19) & (yy > y1 - 23), 'blue', 1), n.fill(hull & (xx > 17) & (yy >= y1 - 20), 'red', 1)))
+    return stand(c, 1, 1)
+
+
+def gift_ore():
+    """Blackiron's: a lump of the deep seam, on a block of the same mountain. It glows. They have stopped asking."""
+    from furniture import piece, stand
+    c, yy, xx, cx, y1 = piece(1, 1, 20, 1)
+    c.rect(3, y1 - 12, 16, y1, C(S, 2)); c.rect(3, y1 - 12, 4, y1, C(S, 3)); c.rect(15, y1 - 12, 16, y1, C(S, 1)); c.rect(3, y1 - 7, 16, y1 - 7, C(S, 1))
+    c.rect(2, y1 - 15, 17, y1 - 12, C(S, 4)); c.rect(2, y1 - 15, 17, y1 - 15, C(S, 5)); c.rect(16, y1 - 14, 17, y1 - 12, C(S, 2)); c.rect(2, y1 - 1, 17, y1, C(S, 1)); c.rect(2, y1 - 1, 12, y1 - 1, C(S, 3))
+    rock = ['......abb.....', '....abbcba....', '...bbc*bcbb...', '..bcb*+bbcba..', '..bb*++*bbbba.', '.bcb*+-bb*bba.', '.bbcb-bb*+*ba.', 'bbbb*bbb*+-baa', 'bcb*+*bbb-bbaa', 'abb*+-bbbbbbaa', '.aabbbbbaaaaa.']
+    lay(c, lambda n: n.map(3, y1 - 25, rock, {**{q: C('soot', t) for q, t in zip('abc', (0, 1, 3))}, **{q: (C('flame', t), C('flame', t)) for q, t in zip('-+*', (1, 3, 4))}}))
+    return stand(c, 1, 1, flame=[10, y1 - 19], reach=44)
+
+
+def gift_ice():
+    """The Frostgate's: a lantern cut out of one piece of ice, hung on an iron crook. It doesn't melt. It came all the way in a hat."""
+    from furniture import piece, stand
+    c, yy, xx, cx, y1 = piece(1, 1, 27, 3)
+    c.rect(5, 6, 6, y1 - 2, C(IRON, 3)); c.rect(5, 6, 5, y1 - 2, C(IRON, 5))
+    c.map(6, 2, ['..45543....', '.44...32...', '43.....32..', '4.......2..', '........2..'], {q: C(IRON, int(q)) for q in '2345'})
+    for x, w in ((1, 4), (7, 4)):
+        c.rect(x, y1 - 1, x + w, y1, C(IRON, 2)); c.rect(x, y1 - 1, x + w, y1 - 1, C(IRON, 4))
+    c.rect(4, y1 - 3, 7, y1 - 2, C(IRON, 3))
+    ice = ['....ii....', '...eedd...', '..eeddcc..', '.eeeddccc.', 'eedddddccb', '.dc----cb.', '.ec-++-cb.', '.ec+**+cb.', '.ec+**+cb.', '.ec+**+cb.', '.ec-++-cb.', '.dc----cb.', 'eedddddccb', '.e.dc.cb..', '.e.d..c...', '...d......']
+    lay(c, lambda n: n.map(10, 7, ice, {**{q: (C('ice', t), C('ice', t)) for q, t in zip('bcde', (1, 2, 3, 4))}, 'i': C(IRON, 3), '-': (C('mist', 4),) * 2, '+': (C('mist', 5),) * 2, '*': (C('ivory', 4),) * 2}))
+    return stand(c, 1, 1, flame=[15, 16], reach=44)
+
+
+def gift_shield():
+    """Greyhold's: grey, with their tower on it. The dent is Fenwick's. He was asleep on it."""
+    from furniture import hang
+    c = Cel(18, 32)
+    yy, xx = grid_of(c)
+    m = (np.abs(xx - 8.5) <= 7) & (yy >= 5) & (yy <= 14) | ellipse(c.h, c.w, 8.5, 14, 7, 11) & (yy >= 14)
+    c.fill(m, IRON, 3); c.fill(m & ~move(m, 1, 1), IRON, 5); c.fill(m & ~move(m, -1, -1), IRON, 1)
+    field = m & move(m, 2, 0) & move(m, -2, 0) & move(m, 0, 2) & move(m, 0, -2)
+    c.fill(field, 'slate', 3); c.fill(field & (xx > 11), 'slate', 2); c.fill(field & (yy == 7), 'slate', 4)
+    c.map(5, 9, ['w.ww.w.', 'wwwwwv.', '.wwwv..', '.wkwv..', '.wwwv..', '.wwwv..', 'wwwwvv.'], {'w': C('mist', 5), 'v': C('mist', 3), 'k': C('ink', 1)})
+    c.map(11, 15, ['.kj', 'kjl', 'jl.'], {'k': C('slate', 0), 'j': C('slate', 1), 'l': C('slate', 5)})                # the dent
+    return hang(c, 1)
+
+
 def hall():
     from furniture import stand
     from furniture_pets import hearth_great
     out = {'window_tall': window_tall(), 'window_tall_2': window_tall(True), 'window_leaded': window_tall(clear=True), 'guard_stand': guard_stand(), 'guard_stand_2': guard_stand(True),
            'bench_waiting': bench_waiting(), 'bench_waiting_2': bench_waiting(1), 'table_chess': table_chess(),
-           'armchair_2': armchair_turned()}
+           'armchair_2': armchair_turned(), 'table_feast': table_feast(), 'table_feast_2': table_feast(1),
+           'gift_boat': gift_boat(), 'gift_ore': gift_ore(), 'gift_ice': gift_ice(), 'gift_shield': gift_shield()}
     for name, side, nest in (('pillar_cloth', 1, False), ('pillar_cloth_2', -1, False), ('pillar_cloth_nest', -1, True)):
         lit = [pillar_cloth(i, side, nest) for i in range(4)]
         out[name] = stand([c for c, _ in lit], 1, 1, flame=lit[0][1], reach=58)

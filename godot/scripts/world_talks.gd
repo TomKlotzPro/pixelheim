@@ -127,7 +127,7 @@ func talk(npc: Dictionary) -> void:
 			return
 		if _ask_along(npc, box, true):
 			return
-	if not _ask_choice(npc, box):
+	if not _ask_evening(npc, box) and not _ask_choice(npc, box):
 		_own_talk(npc, box)
 
 
@@ -430,6 +430,25 @@ func _ask_along(npc: Dictionary, box: DialogueBox, first: bool) -> bool:
 	box.on_choice = func(index: int) -> void:
 		GameState.progression.companion = Company.WITH if index == 0 else Company.ALONE
 		GameState.save_now()
+	world.add_child(box)
+	return true
+
+
+## The evening of the four gifts, set with the mayor or the usher (FourGifts):
+## false when they have nothing to ask. A no is no answer for good: the mayor
+## opens his ledger as on any other day. Not under their own id, as Bram.
+func _ask_evening(npc: Dictionary, box: DialogueBox) -> bool:
+	var question := FourGifts.question(String(npc.get("who", npc["id"])), GameState)
+	if question.is_empty():
+		return false
+	box.npc = {"id": "evening", "name": npc["name"], "sprite": npc["sprite"], "lines": question["lines"]}
+	box.choices = [question["yes"], question["no"]]
+	box.replies = [question["yesLine"], question["noLine"]]
+	box.on_choice = func(index: int) -> void:
+		if index == 0:
+			FourGifts.call_everybody(GameState)
+		elif npc["id"] == "mayor":
+			once_heard(func() -> void: world.add_child(preload("res://scripts/town_hall_screen.gd").new()))
 	world.add_child(box)
 	return true
 

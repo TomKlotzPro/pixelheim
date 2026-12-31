@@ -240,8 +240,9 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 
 
 ## Pieces of the Post to deliver: one in the satchel, to whom it's for; else
-## the lair of the first one's keeper still to beat (the kings' heirlooms);
-## else down to the Hollow King, while the box brings the rest in its time.
+## the lair of the first one's keeper still to beat (the kings' heirlooms),
+## and those all found, to who sets their evening (FourGifts); else down to
+## the Hollow King.
 static func _at_posted(lead: Dictionary, pieces: Array, progression: ProgressionState, settlement: SettlementState) -> void:
 	for id: String in pieces:
 		if id in progression.post.bag:
@@ -254,11 +255,15 @@ static func _at_posted(lead: Dictionary, pieces: Array, progression: Progression
 		if id not in progression.post.delivered and keeper not in progression.hunted:
 			_at_lair(lead, Hunts.named(keeper))
 			return
+	if FirstLamp.PIECE not in pieces:
+		lead["step"] = FourGifts.data()["row"]["ready"]
+		_at_npc(lead, "mayor", progression, settlement)
+		return
 	var king := Hunts.named(Depths.boss(Vault.DUNGEON))
 	_at_lair(lead, king)
 	# His done, and the lamp still where it stands: "Carry it home" named a
 	# thing nobody had shown.
-	if FirstLamp.PIECE in pieces and king["id"] in progression.hunted:
+	if king["id"] in progression.hunted:
 		lead["step"] = Text.t("Take the first lamp from beside the throne")
 		lead["cell"] = FirstLamp.BESIDE
 

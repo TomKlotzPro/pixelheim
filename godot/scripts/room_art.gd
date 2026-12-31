@@ -157,6 +157,7 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 	for one: Array in laid:
 		var set_down := piece(one[0])
 		var id: String = one[1]
+		set_down["of"] = id
 		var cells: Array[Vector2i] = []
 		for y in range(set_down["cells"].position.y, set_down["cells"].end.y):
 			for x in range(set_down["cells"].position.x, set_down["cells"].end.x):

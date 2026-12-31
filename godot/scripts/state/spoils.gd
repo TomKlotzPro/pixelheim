@@ -219,6 +219,8 @@ func hunted(named_id: String) -> Array[String]:
 	# A relic is named on the Victory card (Foes.boss_fell).
 	if Relics.kept_by(named_id) == "":
 		lines.append(Text.t("%s leaves you %s!") % [entry["name"], prize_name])
+	FourGifts.hand_over(owner)
+	lines.append_array(FourGifts.found_lines(named_id, owner.progression))
 	if entry.has("homecoming"):
 		owner.reveals.append("hunt:%s" % named_id)
 	# A keepsake home brings its family with it (PIX-255: Wenna, with the ladle).

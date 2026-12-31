@@ -51,7 +51,7 @@ static func out(progression: ProgressionState, settlement: SettlementState) -> b
 static func feast(progression: ProgressionState, settlement: SettlementState, day: int) -> String:
 	if not out(progression, settlement) or day_in(day) != FEAST_DAY \
 			or Crowning.due(settlement, progression.story_seen) or Country.has_square(settlement, day) \
-			or LanternNight.tonight(progression, settlement, day) or day * DayNight.DAY_CYCLE_STEPS < int(settlement.festival.get("until", 0)):
+			or LanternNight.tonight(progression, settlement, day) or int(settlement.house.get(FourGifts.EVENING, -1)) == day or day * DayNight.DAY_CYCLE_STEPS < int(settlement.festival.get("until", 0)):
 		return ""
 	return season(day)
 
