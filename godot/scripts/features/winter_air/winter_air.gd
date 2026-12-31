@@ -8,6 +8,8 @@ extends Node2D
 
 const NAME := "winter_air"
 const WHITE := Color("f4f8ff")
+## The shade under a wisp, for it to be seen before snow.
+const SHADE := Color("8f9cc8")
 ## Seconds between two falls: a bough may go after the first, a roof after the
 ## second.
 const BETWEEN := Vector2i(60, 95)
@@ -17,6 +19,12 @@ const SHOW := 2
 ## How long a wisp lasts, and how far it goes: along with the face, and up.
 const LIFE := 1.5
 const DRIFT := Vector2(7.0, 5.0)
+## Small, then wide, then thin, in whole pixels.
+const LOOKS := [
+	[Rect2(0, 0, 2, 1)],
+	[Rect2(-1, 0, 4, 2), Rect2(0, -1, 2, 1)],
+	[Rect2(-2, 0, 3, 1), Rect2(1, -1, 3, 1), Rect2(0, -3, 2, 1)],
+]
 ## From a head's top down to its mouth.
 const MOUTH := 10.0
 ## How far up a crown or an eave its snow starts, and how close under a tree the
@@ -127,18 +135,11 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
-## Small, then wide and thin: three looks, in whole pixels, never a blur.
 func _draw() -> void:
 	for wisp in _wisps:
 		var gone: float = wisp["age"] / LIFE
 		var at := ((wisp["at"] as Vector2) + Vector2(DRIFT.x * wisp["side"], -DRIFT.y) * (1.0 - (1.0 - gone) ** 2)).round()
-		var tone := Color(WHITE, snappedf(0.75 * (1.0 - gone), 0.15))
-		if gone < 0.25:
-			draw_rect(Rect2(at, Vector2(2, 1)), tone)
-		elif gone < 0.6:
-			draw_rect(Rect2(at + Vector2(-1, 0), Vector2(4, 2)), tone)
-			draw_rect(Rect2(at + Vector2(0, -1), Vector2(2, 1)), tone)
-		else:
-			draw_rect(Rect2(at + Vector2(-2, 0), Vector2(3, 1)), tone)
-			draw_rect(Rect2(at + Vector2(1, -1), Vector2(3, 1)), tone)
-			draw_rect(Rect2(at + Vector2(0, -3), Vector2(2, 1)), tone)
+		var look: Array = LOOKS[0 if gone < 0.25 else (1 if gone < 0.6 else 2)]
+		for ink: Color in [Color(SHADE, snappedf(0.5 * (1.0 - gone), 0.1)), Color(WHITE, snappedf(0.9 * (1.0 - gone), 0.15))]:
+			for bit: Rect2 in look:
+				draw_rect(Rect2(at + bit.position + (Vector2.DOWN if ink.b < 0.9 else Vector2.ZERO), bit.size), ink)
