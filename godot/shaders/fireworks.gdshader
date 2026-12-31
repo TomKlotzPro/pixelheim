@@ -23,6 +23,8 @@ uniform float drag = 2.0;
 uniform float fall = 5.0;
 uniform float trail = 0.4;
 uniform float lasts = 2.4;
+// How wide its head is while it is hot.
+uniform float head_wide = 2.0;
 // Where it was lit, from where it opens.
 uniform vec2 lit_at = vec2(0.0, 160.0);
 // Drawn over the village, never added to it: on pale stone a glow goes white.
@@ -104,7 +106,7 @@ void vertex() {
 			float was = clamp(up - far * 0.42, 0.0, 1.0);
 			at = lit_at * pow(1.0 - was, 1.7) + vec2(sin(was * 9.0 + seed), 0.0) * (1.0 - was);
 			gone = up > 1.0 || up < far * 0.42 ? 9.0 : far * 3.4 + 0.4;
-			wide = far == 0.0 ? 2.0 : 1.0;
+			wide = far == 0.0 ? head_wide : 1.0;
 		} else if (n < 16.0 && back == 0.0) {
 			// What falls off it on the way.
 			float born = (n - 2.0) / 15.0;
@@ -121,7 +123,7 @@ void vertex() {
 		float age = (still ? seconds : t) / (lasts * (0.8 + 0.2 * die));
 		gone = back * 1.9 + 3.0 * age * age + (t < 0.14 ? 0.0 : (back == 0.0 ? 0.7 : 1.1));
 		second = (kind == DOUBLE && mod(n, 5.0) < 2.0) || (kind == CROSSETTE && t > BREAKS) || (kind == RING && mod(n, 5.0) == 0.0);
-		wide = back == 0.0 && gone < 1.7 ? 2.0 : 1.0;
+		wide = back == 0.0 && gone < 1.7 ? head_wide : 1.0;
 		if (kind == GLITTER && !still && age > 0.42) {
 			// Its tails let go, each spark winks as it falls.
 			gone = back > 0.0 || hash(vec2(n, floor(seconds * 7.0 + die * 7.0))) < 0.55 ? 9.0 : 3.6 * (age - 0.42);

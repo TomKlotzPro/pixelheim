@@ -191,7 +191,8 @@ func field_titlescene() -> String:
 		if title != null:
 			var turn := title.picture.between()
 			var hour := lerpf(turn.x, turn.y, turn.z)
-			return "%s %.2f lamps %d/%d" % [TitlePicture.HOURS[roundi(hour)], hour, title.picture.lit(), title.picture.places["lamps"].size()]
+			var rockets := title.picture.rockets
+			return "%s %.2f lamps %d/%d%s" % [TitlePicture.HOURS[roundi(hour)], hour, title.picture.lit(), title.picture.places["lamps"].size(), " rockets %d" % rockets.seen() if rockets != null else ""]
 	return ""
 
 
