@@ -15,17 +15,20 @@ What the hero becomes once the village is a City: ranks, a castle, a crown, a co
 | The great map in the hall | `realm_screen.gd`, `features/realm_map/` | painted by `tools/ledgers/realm.py`, then `facts.py`; the company goes to one camp at a time |
 | A camp the crown freed | `realm.json`: `away`, `post` (the standard first), `keepers` (the first keeps the fire) | where a pack lives now: `Depths.spawns_by`, `Bestiary.home_of`, `Grudge.home`; `Bestiary.spawns_on` stays the data's |
 | The four great camps' fights (`Battles`) | `battles.json`: where the company waits, its words, three waves, the gold | `features/realm_battle/`: `RealmBattle` the fight, `Soldier` each of ours. Won in three waves; what is won is saved, and the camp laid, when it is won, the show comes after |
+| The five small camps' fights | the same file: `captain`, `met`, `takes`, `hail`, `more`, `won`, `share` | the same `RealmBattle`, already under way when the hero comes the day the company is sent (`Realm.fighting`): one blow and they have `joined`. Nobody comes: it is settled in the night |
 | A place that joins | `places` in `realm.json` (`standards`, `promise`), its hearing in `town.json` under the same id | conditions `joined`, `owed` (with `days`), `kept`; what it hangs out: `Realm.dressing` |
 | The country | `Country` (rules), `country_scene.gd` (its morning) | name, cloth and device in `settlement.realm`; every banner asks `Realm.flag` |
 | What wears the flag's cloth | `<piece>_<cloth>`, `DYES` in `kit.py` | drawn once a cloth, picked by `Realm.clothed`; a map changed out of sight is drawn again with `Arrival.draw_again` |
 | What people call the ruler (`Epithet`) | `leans` on an answer, `epithets`, both in `town.json` | greetings and bows: `features/regard/` |
 | The crown's mantle | the hearing `robe` in `town.json` | an answer's `gives` is an item worn at once (`Crowning.put_on`). A new thing for the body: `hero.py`, `icons_coats.py`, `doll_art.py`, then `hud_art.py`, `first_art.py`, a row in `catalog.json` and in `HeroDoll.BODIES` |
-| The council table | `council_screen.gd`, `tools/ledgers/council.py` then `facts.py` | three ribbons (`GoodsPage.show_ribbons`): a coin on one with something to pay for now, a tick once all is done |
+| The council table | `council_screen.gd`, `tools/ledgers/council.py` then `facts.py` | four ribbons (`GoodsPage.show_ribbons`), the banquets first: a coin on one with something to pay for now, a tick once all is done |
 | Safe roads | `roads.json` (`RoadFolk`), `features/safe_roads/` | a freed camp's road has its patrol and travellers; the places' stalls on market days: `market.guests` in `town.json` |
+| The castle's banquets (`Banquet`, `BanquetDay`) | `banquet.json`: menus, the kitchen's `hands`, the village's `talk` | signed for on the council table, laid at 17:00, open from 19:00 to 23:00, three days between two. Pictures: `tools/ledgers/banquet.py` then `facts.py`, `tools/hand/kitchen_day.py` |
+| A banquet's evening | `features/banquet/`: `BanquetHall` seats them, `FeastTable` lays the tables, `BanquetScene` plays it; words in `banquet_evening.json` | drawn by `furniture_banquet.py` and `folk_feast.py`; who is at table isn't at home nor on the square |
 | The realm on the map and in the journal | `MapCountry`, `JournalReign.entries` | a new kind of line in the Reign needs its `reign_<id>` stamp in `tools/journal_art.py` |
 
-Balance of a great camp: `--sent <camp> battle hurt kill skilled --roll 0.12 --reads 0.5 --drink key --potions greater_potion:3 --dice n` prints `[battle]`: aim at 8 or 9 wins in 10, 45 to 90 s, soldiers near a quarter.
+Balance of a great camp: `--sent <camp> battle hurt kill skilled --roll 0.12 --reads 0.5 --drink key --potions greater_potion:3 --dice n` prints `[battle]`: aim at 8 or 9 wins in 10, 45 to 90 s, soldiers near a quarter. A small one, `--sent <id>:today battle`: 9 in 10, 30 to 60 s.
 
 A scene on the square needs `MarketDay.open` to give way to it, and gathers only villagers who pass `RevealScreen.comes`: a town redrawn that frame still holds the old ones.
 
-Harness: `--freed`, `--sent`, `--joined`, `battle`, `country`, `--country name:cloth:device`, `--epithet`, `--purse`, all with `--town-tier 4 --house-tier 4 --seen crowned,crown:king`. `--road <id>` brings a patrol. Report fields: `realm`, `posts`, `epithet`, `regard`, `road`.
+Harness: `--freed`, `--sent`, `--joined`, `battle`, `country`, `--country name:cloth:device`, `--epithet`, `--purse`, all with `--town-tier 4 --house-tier 4 --seen crowned,crown:king`. `--road <id>` brings a patrol, `--banquet <menu>:due` an evening at table. Report fields: `realm`, `posts`, `epithet`, `regard`, `road`.

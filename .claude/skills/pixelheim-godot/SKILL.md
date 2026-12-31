@@ -116,6 +116,7 @@ Any change a player sees also needs:
 - `story.md`: scenes, letters, the two story nights, the regions' chapters.
 - `chapters.md`: the main quest's set pieces: the Warden, the garrison, the climb, the sledge, the four gifts, the keepsakes.
 - `year.md`: the four seasons, on what is drawn, what grows and what is held.
+- `homes.md`: the forty-two homes one can walk into, their rooms and who is in them.
 - `perf.md`: what a frame, a door, a save and a boot may cost, and how to measure it.
 - `release.md`: cutting a release, French house style, the changelog.
 - `playtest.md`: playing the web build unseen with `tools/play.py`.
