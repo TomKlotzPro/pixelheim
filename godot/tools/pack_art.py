@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""The courier's field book: every layer of the Pack (an album of stamps) and
-of the Shop (a stall set up across the book), drawn in code with book_art.py's
-pen. Our own art, CC0 like the rest of the repo's code: things' icons, faces
-and the hero are laid on by the game.
+"""The courier's field book: every layer of the Pack (an album of stamps), of
+an armour stand (the same album, open at the armoury's) and of the Shop (a
+stall set up across the book), drawn in code with book_art.py's pen. Our own
+art, CC0 like the rest of the repo's code: things' icons, faces, the hero and
+what hangs on the stand are laid on by the game.
 
-A layer is a PNG cropped to what is drawn on it, in pack/, shop/ or, what both
-pages lay, shared/. pack.json and shop.json say where they go: "places" the top
+A layer is a PNG cropped to what is drawn on it, in pack/, stand/, shop/ or, what
+all of them lay, shared/. Each page's json says where they go: "places" the top
 left corner of what has one place, "stamps" the pixel of a layer that stands on
 the mark it is stamped on, "strips" the size and number of the frames that lie
 side by side in one picture, "slices" the edges (left, top, right, bottom) of a
@@ -542,15 +543,20 @@ o-....oo....-o
 """}
 
 
-def country(img) -> None:
-    """The courier's own stamp, the largest of the album, with the country
-    they walk on it: the hero stands on its grass, and out of it."""
+def largest(img) -> tuple:
+    """The album's largest stamp, its paper: where what is printed on it goes."""
     x, y, w, h = 47, 26, 130, 133
     m = teeth(x, y, w, h, 7, 2.3)
     put(img, shift(grow(m), 2, 2), hx("cdb27c"))
     pen(img, m, SOFT)
     put(img, m, hx("fffaea"))
-    pane = box_of(x + 5, y + 5, x + w - 6, y + h - 6)
+    return x + 5, y + 5, x + w - 6, y + h - 6
+
+
+def country(img) -> None:
+    """The courier's own stamp, with the country they walk on it: the hero
+    stands on its grass, and out of it."""
+    pane = box_of(*largest(img))
     put(img, pane, hx("c9dcd4"))
     put(img, AND(pane, over(Image.blend(noise(30, 61), noise(9, 62), 0.3), 134)), hx("b7d0c9"))
     cx, cy = 112, 64
@@ -657,18 +663,98 @@ def runner(img) -> None:
 FULLNESS = (0.1, 0.35, 0.63, 0.9, 1.2)
 
 
-def pack() -> None:
-    lay("pack/country", country)
+def places() -> None:
+    """What goes round the hero, and round an armour stand."""
     for kind in ("weapons", "apparel"):
         lay("pack/place_" + kind, lambda img: place(img, kind), AT)
     for slot in SLOTS:
         lay("pack/bare_" + slot, lambda img: bare(img, slot), AT)
+
+
+def pack() -> None:
+    lay("pack/country", country)
+    places()
     lay("pack/beam", lambda img: beam(img, False))
     lay("pack/beam_full", lambda img: beam(img, True))
     lay("pack/beam_over", tipped)
     lay("pack/runner", runner, AT)
     for i, fat in enumerate(FULLNESS):
         lay("pack/satchel_%d" % (i + 1), lambda img: satchel(img, *AT, fat), AT)
+
+
+# An armour stand.
+STONE = ramp("fbe7b4 ecca94 cfa680 a98474 80676c 5b4c5f 3f3650")
+BOARDS = ramp("d9a06a b07a52 855846 5c3e40 3d2c3a")
+CLOTH = ramp("c9523a a03a30 75282c 4e1c28")
+IRON = ramp("8d8fa6 555a74 343650 211f34")
+FLAMES = ((66, 59), (158, 59))
+
+
+def candle(img, x: int, y: int, way: int) -> None:
+    """On an iron arm out of the wall, `y` where its flame stands."""
+    part(img, box_of(x - way * 9 - 1, y + 12, x - way * 9 + 1, y + 23), IRON, 1, NIGHT)
+    for dy, color in ((1, NIGHT), (0, IRON[1])):
+        stroke(img, [(x - way * 8, y + 20 + dy), (x - way * 4, y + 21 + dy), (x, y + 18 + dy), (x, y + 15 + dy)], color)
+    part(img, box_of(x - 4, y + 13, x + 4, y + 14), IRON, 1, NIGHT)
+    part(img, box_of(x - 2, y + 5, x + 2, y + 12), [hx("fff6df"), hx("f6e2b4"), hx("d9b684"), hx("b48c64")], 1, hx("6a4636"))
+    dots(img, [(x - 3, y + 7), (x - 3, y + 8), (x - 3, y + 9)], hx("f6e2b4"))
+    for dy, row in enumerate(("..o..", "..o..", ".oo..", ".oyo.", "oyyo.", "oywyo", "oywyo", ".owo.")):
+        for dx, letter in enumerate(row):
+            if letter != ".":
+                dots(img, [(x + dx - 2, y - 4 + dy)], {"o": hx("f0943a"), "y": hx("ffdc82"), "w": hx("fffbe6")}[letter])
+
+
+def armoury(img) -> None:
+    """The stand's own stamp: the castle's stone by candlelight, and the red
+    cloth its armour is shown on."""
+    x0, y0, x1, y1 = largest(img)
+    pane, foot, grain = box_of(x0, y0, x1, y1), 131, noise(17, 73).load()
+    rnd, px = random.Random(12), img.load()
+    # How far from the light: the two flames', and what they throw together.
+    def dusk(x: int, y: int) -> float:
+        near = min(math.hypot(x - fx, y - fy) / 13 for fx, fy in FLAMES)
+        return min(near, 0.9 + math.hypot((x - 112) / 1.25, y - 76) / 24) + (grain[x, y] - 128) / 210
+    y, course = y0 - 4, 0
+    while y <= foot:
+        x, tall = x0 - rnd.randrange(4, 20), 13
+        while x <= x1:
+            wide, tone = rnd.randrange(17, 30), rnd.choice((-0.25, 0, 0, 0.3))
+            for j in range(max(y, y0), min(y + tall, foot + 1)):
+                for i in range(max(x, x0), min(x + wide, x1 + 1)):
+                    corner = (i - x, j - y) in ((1, 1), (wide - 1, 1), (1, tall - 1), (wide - 1, tall - 1))
+                    joint = i == x or j == y or corner
+                    lit = -0.5 if j == y + 1 or i == x + 1 else 0.45 if j == y + tall - 1 else 0
+                    step = dusk(i, j) + tone + (1.5 if joint else lit)
+                    px[i, j] = STONE[max(0, min(6, int(step)))] + (255,)
+            x += wide
+        y, course = y + tall, course + 1
+    # The floor's boards, and the cloth on them.
+    floor = box_of(x0, foot, x1, y1)
+    for j in range(foot, y1 + 1):
+        row = (j - foot - 2) // 5
+        for i in range(x0, x1 + 1):
+            joint = (j - foot - 2) % 5 == 0 or (i + row * 37) % 41 == 0
+            step = 0.6 + math.hypot((i - 112) / 1.5, (j - 143) * 1.4) / 18 + (grain[i, j] - 128) / 260 + (1.2 if joint else 0)
+            px[i, j] = BOARDS[max(0, min(4, int(step)))] + (255,)
+    put(img, box_of(x0, foot - 3, x1, foot), STONE[4])
+    put(img, box_of(x0, foot - 3, x1, foot - 3), STONE[2])
+    put(img, box_of(x0, foot + 1, x1, foot + 1), BOARDS[4])
+    cloth = AND(poly([(66, 140), (158, 140), (170, y1 + 1), (54, y1 + 1)]), pane)
+    put(img, AND(shift(grow(cloth), 0, 1), floor), BOARDS[4])
+    put(img, cloth, CLOTH[1])
+    put(img, AND(cloth, disc(112, 143, 42, 8)), CLOTH[0])
+    put(img, AND(cloth, box_of(x0, y1 - 1, x1, y1)), CLOTH[2])
+    for a, b in (((68, 142), (57, y1)), ((156, 142), (167, y1)), ((68, 142), (156, 142))):
+        dots(img, line_of([a, b]), BRASS[1])
+    put(img, AND(cloth, disc(112, 153, 36.5, 6.5)), CLOTH[2])
+    for (x, y), way in zip(FLAMES, (1, -1)):
+        candle(img, x, y, way)
+    frame(img, pane, hx("5a4650"))
+
+
+def stand() -> None:
+    lay("stand/armoury", armoury)
+    places()
 
 
 # The shop.
@@ -1024,6 +1110,8 @@ def pack_marks() -> dict:
     marks.update({
         "title": words(19, 19, 90, 30), "purse": {"number": words(206, 19, 66, 24, "right"), "bag": [-11, 19]}, "level": words(53.6, 36.6, 30, 24),
         "places": {slot: [28 if i < 5 else 197, rows[i % 5]] for i, slot in enumerate(("head", "neck", "body", "hands", "feet", "weapon", "offhand", "ring1", "ring2"))},
+        # Where what is carried off the list may be let go, and off the figure.
+        "over": {"figure": [14, 24, 196, 138], "list": [216, 10, 198, 202]},
         "attack": {"icon": [26, 171], "words": words(37, 165.6, 24, 18), "number": words(37, 174, 24, 30)},
         "armor": {"icon": [70, 171], "words": words(81, 165.6, 32, 18), "number": words(81, 174, 24, 30)},
         "stats": {stat: {"words": words(x, 189, 28, 17), "number": words(x, 197, 28, 22), "plus": words(x, 197, 14, 18)} for stat, x in (("strength", 19), ("intelligence", 50), ("dexterity", 79))},
@@ -1041,6 +1129,24 @@ def pack_marks() -> dict:
             "card": large_card(),
         },
     })
+    return marks
+
+
+def stand_marks() -> dict:
+    """The pack's, but for the left-hand page: six places, and what is done
+    with the whole outfit."""
+    marks = pack_marks()
+    for name in ("tabs", "purse", "level", "attack", "armor", "stats", "load"):
+        del marks[name]
+    rows = [42, 75, 109, 142]
+    marks.update({
+        "title": words(19, 19, 186, [30, 26, 22]),
+        "places": {slot: [28 if i < 4 else 197, rows[i % 4 + (1 if i > 3 else 0)]] for i, slot in enumerate(("head", "body", "hands", "feet", "weapon", "offhand"))},
+        "head": words(222, 19, 184, [20, 18]),
+        "whole": {"top": 176, "tall": 17, "words": words(0, 184.4, 120, [20, 18, 16]), "pad": 6, "apart": 6, "middle": 112, "room": 194},
+    })
+    marks["large"]["head"] = words(222, 19, 184, [25, 22, 20])
+    marks["large"]["whole"] = {"words": words(0, 184.4, 140, [25, 22, 20, 18])}
     return marks
 
 
@@ -1080,7 +1186,9 @@ down. `large`: what changes with Large reading text (the card has no stamp then,
 ABOUT = {
     "pack": "The Pack (tools/pack_art.py). " + WORDS_ABOUT + """`purse.bag` and `card.coin`: so far left of their number's left end. `stats`' plus: 1.5 past its number. load.`run`: where the runner hangs \
 with nothing and with a full load; `fullness`: up to which share satchel_1 to 4 hang, `satchel` under the runner; over it, beam_over, satchel_5 and the runner at `over`; under half a load the words go \
-to the right (`_light`), clear of the satchel. list.`needs`: what a recipe takes, in the Craft tab.""",
+to the right (`_light`), clear of the satchel. list.`needs`: what a recipe takes, in the Craft tab. `over`: where what is carried off the list, or off the figure, may be let go.""",
+    "stand": "An armour stand (tools/pack_art.py): the pack's marks but for the left-hand page. " + WORDS_ABOUT + """whole: \
+what is done with the whole outfit, slips side by side round `middle`, `pad` each side of their words and `apart`, in no more than `room`.""",
     "shop": "The Shop (tools/pack_art.py). " + WORDS_ABOUT + """card.`sell`: how many: an arrow's key, the `picker`'s words, the other key, `apart`, and on the words' last line what the purse holds `after`. \
 shelves: `goods` things to a page, a row of `columns` on each of the `boards`, and the cat in the last places. good: counted from the middle of its board's top. Its icon's lowest pixel stands on the board, whatever its height \
 (`pile`: a second one behind, for loaves and such; drawn on sketch, the icon's top is at `sketch`); after a `gap` comes the tag's paper, `paper` wider than its words (with a coin, without), its picture \
@@ -1106,7 +1214,7 @@ def write(page: str, marks: dict) -> None:
 
 
 def main() -> None:
-    for page, paint, marks in (("pack", pack, pack_marks), ("shop", shop, shop_marks)):
+    for page, paint, marks in (("pack", pack, pack_marks), ("stand", stand, stand_marks), ("shop", shop, shop_marks)):
         for kept in (PLACES, STAMPS, STRIPS, SLICES):
             kept.clear()
         shared()

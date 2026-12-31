@@ -168,6 +168,47 @@ func hangable() -> Dictionary:
 	return out
 
 
+## The place `piece` hangs in on a stand, "" for one that never does.
+static func hangs_at(piece: Dictionary) -> String:
+	var slot := String(Catalog.item(String(piece.get("itemId", ""))).get("slot", ""))
+	return slot if slot in HUNG and stays_home(piece) else ""
+
+
+## One piece of the pack onto stand `index`, off the hero's back if it was on
+## it; what hung in its place comes back to the pack.
+func hang(index: int, uid: String) -> bool:
+	var piece := owner.pack.gear_by_uid(uid)
+	var slot := hangs_at(piece)
+	if not owns_house() or slot == "":
+		return false
+	var worn := owner.pack.is_equipped(uid)
+	var crown := _crown_back({}, {slot: piece}) if worn else ""
+	if worn:
+		owner.pack.equipped.erase(slot)
+	owner.pack.gear.erase(piece)
+	var hung := on_stand(index).duplicate()
+	if hung.has(slot):
+		owner.pack.gear.append(hung[slot])
+	hung[slot] = piece
+	_hang(index, hung)
+	owner.pack_changed()
+	if crown != "":
+		owner.upkeep.equip(crown)
+	return true
+
+
+## The piece in the place `slot` of stand `index`, back into the pack.
+func unhang(index: int, slot: String) -> bool:
+	var hung := on_stand(index).duplicate()
+	if not owns_house() or not hung.has(slot):
+		return false
+	owner.pack.gear.append(hung[slot])
+	hung.erase(slot)
+	_hang(index, hung)
+	owner.pack_changed()
+	return true
+
+
 ## All of it onto stand `index`, a bare one.
 func hang_outfit(index: int) -> bool:
 	return on_stand(index).is_empty() and not hangable().is_empty() and _change(index)
@@ -211,7 +252,7 @@ func _change(index: int) -> bool:
 	return true
 
 
-## The pack as that change would leave it, for its numbers (HomeScreen).
+## The pack as that change would leave it, for its numbers (StandScreen).
 func changed(index: int) -> InventoryState:
 	var after := InventoryState.new()
 	var coming := on_stand(index)
@@ -227,10 +268,10 @@ func changed(index: int) -> InventoryState:
 	return after
 
 
-## The crown a change puts back on: a helmet going, and none `coming`; "" for
+## The crown a change puts back on: a helmet `going`, and none `coming`; "" for
 ## none. It had made way for that helmet, and a king walked home bareheaded.
-func _crown_back(coming: Dictionary) -> String:
-	if coming.has("head") or not hangable().has("head"):
+func _crown_back(coming: Dictionary, going := hangable()) -> String:
+	if coming.has("head") or not going.has("head"):
 		return ""
 	for piece in owner.pack.gear:
 		if piece["itemId"] == Town.crowning()["item"]:
