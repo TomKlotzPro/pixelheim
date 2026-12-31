@@ -1,0 +1,4 @@
+# Saltmere's rooms (assets/data/homes_saltmere.json), as homes.txt has Maren's: who is in them, by day and by night.
+homes-saltmere-light-in | --map saltmere --at 35,30 --routes saltmere:7 --day 3 --hour 11:00 --walk u --keys e,wait,wait,wait,wait | map=home_lighthouse household=home_lighthouse_keeper_table | homes rooms
+homes-saltmere-light-night | --map home_lighthouse --at 10,8 --day 3 --hour 23:30 | household=home_lighthouse_keeper | homes rooms
+homes-saltmere-light-abed | --map home_lighthouse --at 10,8 --day 3 --hour 09:00 | household=home_lighthouse_keeper_abed:abed | homes rooms

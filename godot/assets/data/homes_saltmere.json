@@ -96,37 +96,85 @@
     },
     {
       "id": "home_lighthouse",
-      "bare": true,
       "mapId": "saltmere",
       "door": [35, 29],
       "enter": ["lighthouse_dark", "lighthouse_mended", "lighthouse_lit"],
       "across": 2,
       "out": [35, 30],
       "name": "The lighthouse",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "light",
+      "yard": {
+        "land": "grass",
+        "things": [
+          ["boulder", -0.8, 4.4],
+          ["rock_2", 21.6, 3.4],
+          ["tuft_2", 19.8, 12.4],
+          ["bush_3", -0.2, 11.4],
+          ["flower_white_1", 2.2, 12.9],
+          ["creels", 18.4, 13.7],
+          ["bollard_gull", 7.6, 14.1]
+        ],
+        "door": 10
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_sea", 6, 0, 4],
+        ["letter_relief", 8, 0, 9],
+        ["bell_rope", 10, 0, 11],
+        ["window_sea_2", 12, 0, 2],
+        ["stove_light", 5, 3, -1, -1],
+        ["chest_sea", 6, 2, 4, -1],
+        ["bed_bunk", 2, 5, 2],
+        ["desk_log", 12, 3, 2, -4],
+        ["lens", 9, 5],
+        ["table_two", 15, 7, -4],
+        ["chair_right", 14, 7],
+        ["chair_left", 17, 7, -8],
+        ["can_1", 3, 8, 1, -1],
+        ["can_2", 4, 9, 0, -1],
+        ["can_3", 5, 10, -3, -2],
+        ["can_4", 6, 10, -2, 3],
+        ["rope_coil", 16, 9, 2, 2]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_lighthouse_keeper_abed",
+          "sprite": "home_saltmere_keeper",
+          "hours": [5, 10.5],
+          "bed": [2, 5],
+          "line": "(Asleep, boots on. In case of fog, or of a Tuesday.)"
+        },
+        {
+          "id": "home_lighthouse_keeper_table",
+          "sprite": "home_saltmere_keeper",
+          "hours": [10.5, 17],
+          "x": 14,
+          "y": 8,
+          "face": "right",
+          "seat": [234, 129],
+          "pose": "sit",
+          "line": "I had a sentence ready. ...It was for somebody else. ...You have it. \"Welcome.\""
+        },
+        {
+          "id": "home_lighthouse_keeper",
+          "sprite": "home_saltmere_keeper",
+          "hours": [17, 5],
+          "x": 8,
+          "y": 6,
+          "face": "right",
+          "line": "You're not the relief. (A long pause.) ...Tea. That was the word. ...Tea?"
+        }
+      ],
+      "size": [21, 13],
+      "corners": 4,
+      "way": 10,
+      "floor": "stone",
+      "sheet": "indoors_saltmere",
+      "reads": {
+        "lens": "The spare, polished every day in case it's wanted. You're in it eleven times, and once upside down.",
+        "desk_log": "Nine years of evenings, a line each. \"Dark.\" \"Dark.\" \"Dark, with gulls.\"",
+        "letter_relief": "\"Your relief arrives on Tuesday.\" It doesn't say which. The letter is nine years old.",
+        "table_two": "Two cups. One is worn thin. The other has been washed every day, and never drunk from."
+      }
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "bed_bunk": {"at": [924, 0, 50, 52], "frames": 1, "foot": [25, 51], "cells": [3, 2], "flame": [19, 23]},
+  "bell_rope": {"at": [150, 224, 22, 36], "frames": 8, "foot": [11, 35], "cells": [1, 0], "hung": true, "fps": 2},
+  "can_1": {"at": [798, 276, 22, 30], "frames": 1, "foot": [11, 29], "cells": [1, 1]},
+  "can_2": {"at": [820, 276, 22, 30], "frames": 1, "foot": [11, 29], "cells": [1, 1]},
+  "can_3": {"at": [842, 276, 22, 30], "frames": 1, "foot": [11, 29], "cells": [1, 1]},
+  "can_4": {"at": [864, 276, 22, 30], "frames": 1, "foot": [11, 29], "cells": [1, 1]},
+  "chest_sea": {"at": [912, 276, 38, 22], "frames": 1, "foot": [19, 21], "cells": [2, 1]},
+  "covers_bunk": {"at": [0, 224, 50, 52], "frames": 3, "foot": [25, 51], "cells": [3, 2], "flame": [19, 23], "chin": [34, 23], "inside": [27, 41, 41]},
+  "desk_log": {"at": [608, 276, 38, 32], "frames": 4, "foot": [19, 31], "cells": [2, 1], "flame": [5, 5]},
+  "lens": {"at": [336, 0, 54, 84], "frames": 8, "foot": [27, 83], "cells": [3, 2], "flame": [26, 29], "reach": 96, "fps": 3},
+  "letter_relief": {"at": [326, 224, 22, 36], "frames": 1, "foot": [11, 35], "cells": [1, 0], "hung": true},
+  "light": {"at": [0, 0, 336, 224], "frames": 1, "foot": [168, 223], "room": [21, 13], "look": "tower"},
+  "rope_coil": {"at": [886, 276, 26, 24], "frames": 1, "foot": [13, 23], "cells": [1, 1]},
+  "stove_light": {"at": [768, 0, 26, 60], "frames": 6, "foot": [13, 59], "cells": [1, 1], "flame": [12, 45], "burns": "hearth"},
+  "table_two": {"at": [760, 276, 38, 32], "frames": 1, "foot": [19, 31], "cells": [2, 1]},
+  "window_sea": {"at": [348, 224, 38, 36], "frames": 16, "foot": [19, 35], "cells": [2, 0], "hung": true, "fps": 3, "panes": [10, 6, 18, 19]},
+  "window_sea_2": {"at": [0, 276, 38, 36], "frames": 16, "foot": [19, 35], "cells": [2, 0], "hung": true, "fps": 3, "panes": [10, 6, 18, 19]}
+}
