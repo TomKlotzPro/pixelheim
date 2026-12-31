@@ -94,10 +94,11 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 
 ## The villager `npc` in by the map's door, or out by one `at` a cell of it, for
 ## the place they have here.
-func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> void:
+func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
 	var villager := _stand(npc)
 	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
+	return villager
 
 
 ## The villager `npc` (folk_of) made and stood at home.

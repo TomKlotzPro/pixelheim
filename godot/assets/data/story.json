@@ -512,11 +512,13 @@
     ],
     "climb_top": [
       {"kind": "stage", "stage": "world", "map": "frostgate", "hero": true, "zoom": 2, "camera": [25, 10]},
+      {"kind": "fade", "to": "clear", "seconds": 1.4},
       {"kind": "caption", "text": "The wind stops, the way somebody stops talking.", "hold": 2.6, "t": 0.3},
       {"kind": "camera", "to": [25, 35], "seconds": 8.0, "t": 1.6},
       {"kind": "caption", "text": "Six fires, all the way down. You lit every one of them.", "hold": 3.6, "t": 5.2},
       {"kind": "camera", "to": [26, 9], "seconds": 5.0, "t": 10.2},
       {"kind": "sound", "event": "door", "t": 14.6},
+      {"kind": "show", "group": "climb_aske", "t": 14.7},
       {"kind": "caption", "text": "Aske: \"Somebody was expected, then. Wipe your feet.\"", "hold": 3.4, "t": 15.0}
     ],
     "first_lamp": [

@@ -1,6 +1,8 @@
 """The climb to the Frostgate: Liane's cairns with their bowls, cold and lit, the banks the storm throws across the pass, the wands that say
 where the road went, and the flame a gust eats in the lantern. python -B climb.py [folder] packs assets/world/climb.png, _lit.png and .json.
 The game lays them: scripts/features/climb/."""
+import os
+import re
 import sys
 from places_matter import *
 from places_snow_road import capped, drift
@@ -52,26 +54,52 @@ def cairn(lit):
     return stand(c, 26, [2, 1], soil='snow')
 
 
-def bank(seed, wide=46, tall=17, end=0):
-    """What the wind had in its hands when it got tired: steep under the lip, long behind."""
-    c = Cel(wide + 6, tall + 9)
+RULES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts', 'state', 'climb.gd')
+
+
+def lines():
+    """The banks as the rules lay them (Climb.BANKS): each its corners, in cells."""
+    text = re.search(r'BANKS: Array\[Array\] = \[(.*?)\n\]', open(RULES, encoding='utf-8').read(), re.S).group(1)
+    return [[(int(x), int(y)) for x, y in re.findall(r'Vector2i\((\d+), (\d+)\)', line)] for line in text.strip().split('\n')]
+
+
+UP = 34                                                       # how high over the first row of its cells a bank's picture goes
+
+
+def bank(corners, seed):
+    """What the wind had in its hands when it got tired: steep under the lip, long behind. One picture for the whole of it, laid by the
+    column: `cell` is the cell its left edge and its row 0, less UP, stand on."""
+    x0, x1, y0, y1 = corners[0][0], corners[-1][0], min(y for _, y in corners), max(y for _, y in corners)
+    wide, high = (x1 - x0 + 1) * 16, (y1 - y0 + 1) * 16
+    c = Cel(wide + 2, high + UP + 12)
     yy, xx = np.mgrid[0:c.h, 0:c.w]
-    foot = c.h - 3
-    v = (xx - 3) / wide
-    n = noise(c.h, c.w, 9, seed, 40)[0]
-    arch = np.clip(1 - np.abs(v * 2 - 1) ** 3.2, 0, 1)
-    if end:
-        arch = np.clip(np.where(end > 0, 1 - v, v) * 1.25, 0, 1) ** .7 * (arch > 0)
-    top = np.round(foot - tall * arch * (.8 + .32 * n[None, :]))
-    m = (yy >= top) & (yy <= foot) & (arch > .06)
-    d = yy - top
-    lip = 3 + np.round(2 * n[None, :])
-    c.fill(m, 'snow', np.select([d <= 1, d <= lip + 2, d <= lip + 5, d <= lip + 8], [5, 4, 2, 3], 4))
-    c.fill(m & (d > lip + 2) & (d <= lip + 4) & ((xx + yy) % 5 > 1), 'ice', 3)   # the blue under the lip
-    ribs = m & (d > lip + 8) & ((yy * 2 + np.round(5 * np.sin(xx / 6 + seed))) % 7 == 0)
-    c.fill(ribs, 'snow', 3)
-    c.fill(m & (yy == foot), 'snow', 3)
-    return c, dict(foot=[c.w // 2, foot])
+    x = np.arange(c.w)
+    cells = [int(np.interp(i, [a for a, _ in corners], [b for _, b in corners]) + .5) for i in range(x0, x1 + 1)]
+    line = np.interp(x, [(i + .5) * 16 for i in range(len(cells))], [(row - y0) * 16 + UP + 15 for row in cells])
+    line = np.convolve(np.pad(line, 14, 'edge'), np.ones(29) / 29, 'valid')
+    n = noise(8, c.w, 21, seed, 9)[3]; fine = noise(8, c.w, 7, seed + 5, 9)[3]
+    ends = np.clip(np.minimum(x - 1, c.w - 2 - x) / 26, 0, 1) ** .55
+    foot = np.round(line + 1 + 3 * (fine - .5))
+    tall = (15 + 15 * n + 3 * fine) * ends
+    top = np.round(foot - tall)
+    d, up = yy - top[None, :], foot[None, :] - yy
+    m = (d >= 0) & (up >= 0) & (tall[None, :] > 2)
+    lip = np.round(4 + 4 * n + 2 * fine)[None, :]             # the crest, curling over what it has hollowed out
+    under = lip + np.round(2 + 3 * fine)[None, :]
+    c.fill(m, 'snow', 3)
+    c.fill(m & (d <= lip), 'snow', 4); c.fill(m & (d <= 1), 'snow', 5)
+    c.fill(m & (d > lip) & (d <= under), 'snow', 2)
+    c.fill(m & (d > lip) & (d <= lip + 1) & ((xx + yy) % 7 > 1), 'snow', 1)
+    ribs = (np.round(yy * 2 + 3 * np.sin(xx / 9 + seed) + xx * .32) % 13 < 3) & (d > under + 1) & (up > 2)
+    c.fill(m & ribs, 'snow', 4)
+    c.fill(m & (up <= 1) & (fine[None, :] > .4), 'snow', 4)   # and where it runs out over the road
+    for k in range(c.w // 23):
+        a, wide_ = int(9 + k * 23 + 13 * fine[(k * 23) % c.w]), 5 + k % 4 * 2
+        if a + wide_ < c.w - 12:
+            y = int(foot[a]) + 2 + k % 3
+            c.rect(a, y, a + wide_, y, C('snow', 4)); c.rect(a + 2, y + 1, a + wide_ + 3, y + 1, C('snow', 3))
+    c.c[:, 0] = c.c[:, -1] = -1
+    return c, dict(foot=[0, UP], cell=[x0, y0])
 
 
 def wand():
@@ -105,9 +133,8 @@ def flame(rows):
 
 def pieces():
     out = {'cairn': cairn(False), 'cairn_lit': cairn(True), 'wand': wand()}
-    for i, seed in enumerate((3, 11, 23, 41)):
-        out['bank_%d' % i] = bank(seed)
-    out['bank_west'], out['bank_east'] = bank(7, 34, 12, -1), bank(9, 34, 12, 1)
+    for i, corners in enumerate(lines()):
+        out['bank_%d' % i] = bank(corners, 3 + i * 8)
     for size, frames in FLAMES.items():
         out['flame_%d' % size] = [flame(rows) for rows in frames], dict(foot=[4, 8])
     return out
@@ -116,4 +143,4 @@ def pieces():
 if __name__ == '__main__':
     out = pieces()
     print(len(out), 'pieces')
-    pack('climb', out, sys.argv[1] if len(sys.argv) > 1 else WORLD, 256)
+    pack('climb', out, sys.argv[1] if len(sys.argv) > 1 else WORLD, 1024)

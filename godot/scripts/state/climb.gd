@@ -15,7 +15,7 @@ const FIRE_GIVEN := "climb_fire"
 
 ## The cairns, from the foot of the pass up.
 const CAIRNS: Array[Vector2i] = [
-	Vector2i(26, 43), Vector2i(25, 34), Vector2i(25, 28), Vector2i(25, 19), Vector2i(25, 15), Vector2i(23, 9),
+	Vector2i(26, 43), Vector2i(25, 34), Vector2i(21, 27), Vector2i(25, 21), Vector2i(25, 15), Vector2i(23, 9),
 ]
 ## Where Gunnar waits with it.
 const GUNNAR := Vector2i(30, 43)
@@ -35,7 +35,7 @@ const BANKS: Array[Array] = [
 const FLAME_S := 25.0
 const GUST_EATS := 3.0
 ## The hero's pace into the wind, and what the cold takes of it at its worst.
-const PACE := 0.52
+const PACE := 0.45
 const COLD_PACE := 0.25
 ## Seconds in the open till the cold is whole, with a flame in hand and
 ## without; and in the lee till it is gone.
@@ -73,18 +73,22 @@ static func lit(progression: ProgressionState) -> int:
 	return CAIRNS.size() if delivered(progression) else progression.cairns
 
 
-## The cells the banks lie on, column by column, the last of a line on its
-## corner.
+## The cells bank `i` lies on, column by column.
+static func bank(i: int) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for n in BANKS[i].size() - 1:
+		var from: Vector2i = BANKS[i][n]
+		var to: Vector2i = BANKS[i][n + 1]
+		for x in range(from.x + int(n > 0), to.x + 1):
+			out.append(Vector2i(x, floori(lerpf(from.y, to.y, float(x - from.x) / (to.x - from.x)) + 0.5)))
+	return out
+
+
+## The cells all of them lie on.
 static func banked() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for bank: Array in BANKS:
-		for i in bank.size() - 1:
-			var from: Vector2i = bank[i]
-			var to: Vector2i = bank[i + 1]
-			for x in range(from.x, to.x + 1):
-				var cell := Vector2i(x, roundi(lerpf(from.y, to.y, float(x - from.x) / (to.x - from.x))))
-				if not cell in out:
-					out.append(cell)
+	for i in BANKS.size():
+		out.append_array(bank(i))
 	return out
 
 

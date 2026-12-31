@@ -1,0 +1,18 @@
+# The climb to the Frostgate in the storm (features/climb): its flows, as in tools/flows.txt.
+# Gunnar at the foot of the pass gives a light, and the first cairn takes it.
+climb-gunnar | --map frostgate --climb 0 --at 29,43 --day 3 --hour 14:00 --keys d,e,wait,e,wait,e,wait --wait 0.5 | climb=0/6.flame.1.00.cold.0.00.* open=none | story travel
+climb-first | --map frostgate --climb 0 --flame 1 --at 26,44 --day 3 --hour 14:00 --keys w,e,wait --wait 0.5 | climb=1/6.flame.1.00.* open=none | story field
+# With no flame in the lantern a cairn stays cold, and E says why.
+climb-cold | --map frostgate --climb 1 --flame 0 --at 25,35 --day 3 --hour 14:00 --keys w,e,wait --wait 0.3 | climb=1/6.flame.0.00.* open=none | story field
+# A gust carries whoever stands in the open three or four cells back down the road, and nobody in the lee of a rock.
+climb-gust | --screenshot alone --map frostgate --climb 2 --flame 1 --at 38,26 --day 3 --hour 14:00 --gust west --wait 2.8 | climb=2/6.*.open.carried.[34]\.\d | field
+climb-lee | --screenshot alone --map frostgate --climb 1 --flame 1 --at 33,35 --day 3 --hour 14:00 --gust west --wait 2.8 | climb=1/6.flame.1.00.cold.0.00.lee.carried.0.0 | field
+# The wind has a flame that was all but out; the last cairn's fire gives another.
+climb-out | --screenshot alone --map frostgate --climb 2 --flame 0.02 --at 38,26 --day 3 --hour 14:00 --wait 2 | climb=2/6.flame.0.00.* next=.* | field
+climb-again | --screenshot alone --map frostgate --climb 2 --flame 0 --chill 0.9 --at 25,36 --day 3 --hour 14:00 --wait 2 | climb=2/6.flame.1.00.cold.0.00.* | field
+# The sixth: the wind falls, the way is open, and Aske comes to the door.
+climb-top | --screenshot alone --map frostgate --climb 5 --flame 1 --at 23,10 --day 3 --hour 14:00 --keys w,e,wait --wait 4 | climb=over.6/6.* | story field
+# A hero the letter to Aske is behind finds the six lit, and no storm.
+climb-old | --screenshot alone --map frostgate --climb 6 --at 27,30 --day 3 --hour 21:00 | climb=over.6 | field save
+# Whoever the cold has had for too long falls, and wakes by the last fire with everything they carried.
+climb-fall | --screenshot alone --map frostgate --climb 3 --flame 0 --chill 1 --at 38,26 --day 3 --hour 14:00 --purse 100 die --wait 1 | cell=\(21,.28\) gold=100 climb=3/6.flame.1.00.cold.0.00.* | field

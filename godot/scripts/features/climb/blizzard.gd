@@ -154,7 +154,7 @@ func _physics_process(delta: float) -> void:
 		return
 	# Across, then down: what stops one never stops the other. Never out by the
 	# road they came up.
-	var way := Vector2(-from, DOWN).normalized() * Climb.CARRIES * MapView.TILE / Climb.BLOWS_S * delta
+	var way := Vector2(-from, DOWN).normalized() * Climb.CARRIES * MapView.TILE / Climb.BLOWS_S * gust * delta
 	var was := world.player.global_position
 	world.player.move_and_collide(Vector2(way.x, 0))
 	if world.player_cell.y < LAST_ROW:

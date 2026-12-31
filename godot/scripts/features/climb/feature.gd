@@ -10,6 +10,10 @@ extends Feature
 const REACH := 1.9
 ## The scene at the top.
 const TOP := "climb_top"
+## Who comes out at it: the group the scene shows, and where he stands then.
+const ASKE := "frost_aske"
+const COMES_OUT := &"climb_aske"
+const DOORSTEP := Vector2i(27, 7)
 ## How long the hero stands in the quiet before the camera turns, in seconds.
 const QUIET_S := 2.6
 
@@ -97,10 +101,18 @@ func _open(world: World, storm: Blizzard) -> void:
 	await world.get_tree().create_timer(QUIET_S, false).timeout
 	if not is_instance_valid(storm) or Blizzard.here(world) != storm:
 		return
+	# Behind his door till the scene opens it (`show`), or is skipped.
 	for who: Dictionary in world.folk.folk_of(world.map):
-		if who["id"] == "frost_aske":
-			world.folk.walk_in(who, Vector2i(27, 7))
-	world.stage.play_story(TOP, func() -> void: world.hud.next.look_again())
+		if who["id"] == ASKE:
+			var aske := world.folk.walk_in(who, DOORSTEP)
+			aske.gather_at = DOORSTEP
+			aske.add_to_group(COMES_OUT)
+			aske.hide()
+	world.stage.play_story(TOP, func() -> void:
+		for aske: Npc in world.get_tree().get_nodes_in_group(COMES_OUT):
+			aske.show()
+			aske.gather_at = aske.home
+		world.hud.next.look_again())
 
 
 # --- The harness ----------------------------------------------------------------

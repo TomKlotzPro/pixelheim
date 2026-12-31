@@ -19,9 +19,11 @@ const BURNS := &"climb_burns"
 const FOOT := Vector2(30, 11)
 ## The coals over that foot, the fire's light and its glow.
 const COALS := Vector2(0, -44)
-const POOL := 118.0
+const POOL := 104.0
 const GLOW := 92.0
-const GLOW_PEAK := 0.34
+const GLOW_PEAK := 0.26
+## Less than a campfire each, as they are seen by the row.
+const ENERGY := 0.46
 ## How far apart the wands stand along the way, in cells.
 const WANDS := 5
 
@@ -48,9 +50,8 @@ func build(view: MapView, slices: Slicer) -> void:
 		return
 	view.set_meta(BURNS, true)
 	slices.add("decor_climb_storm", func() -> void:
-		for cell in Climb.banked():
-			if view.data.shut.has(cell):
-				_bank(view, cell)
+		for i in Climb.BANKS.size():
+			_bank(view, i)
 		_wands(view)
 		var storm := Blizzard.new()
 		storm.view = view
@@ -128,31 +129,39 @@ static func show_lit(root: Node2D, lit: bool) -> void:
 	halo.position = COALS + Vector2(0, -10)
 	halo.z_index = 5
 	fire.add_child(halo)
-	fire.add_child(Lights.make(Vector2(0, -12), POOL, Lights.BLAZE, Lights.BLAZE_ENERGY, true))
+	fire.add_child(Lights.make(Vector2(0, -12), POOL, Lights.LAMP, ENERGY, true))
 
 
-## The snow on `cell`: a cell's body, and its drawing over its neighbours'.
-static func _bank(view: MapView, cell: Vector2i) -> void:
-	var root := StaticBody2D.new()
-	root.position = Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE)
-	root.add_to_group("decor")
-	root.add_to_group(LEFT)
-	var shape := CollisionShape2D.new()
-	var box := RectangleShape2D.new()
-	box.size = Vector2(TILE, TILE)
-	shape.shape = box
-	shape.position.y = -TILE / 2.0
-	root.add_child(shape)
-	# One drawing is three cells wide: every other cell has one, and the ends.
-	var data := view.data
-	var west := data.shut.has(cell + Vector2i.LEFT) or data.shut.has(cell + Vector2i(-1, 1)) or data.shut.has(cell + Vector2i(-1, -1))
-	var east := data.shut.has(cell + Vector2i.RIGHT) or data.shut.has(cell + Vector2i(1, 1)) or data.shut.has(cell + Vector2i(1, -1))
-	var art := "bank_%d" % (absi(hash(cell)) % 4)
-	if cell.x % 2 == 0 or not west or not east:
-		var snow := WorldArt.sprite(ART, art)
-		snow.position = Vector2(absi(hash(cell.x * 31)) % 5 - 2, 1)
+## Bank `i` of the storm's snow, one long drawing laid by the stretches of it on
+## one row of cells, each sorted on its own foot, with the body that bars it.
+static func _bank(view: MapView, i: int) -> void:
+	var said := WorldArt.about(ART, "bank_%d" % i)
+	var at: Array = said["at"]
+	var corner := Vector2i(int(said["cell"][0]), int(said["cell"][1]))
+	var sheet: Texture2D = load(WorldArt.SHEET % ART)
+	var cells := Climb.bank(i)
+	var from := 0
+	for n in cells.size():
+		if n + 1 < cells.size() and cells[n + 1].y == cells[n].y:
+			continue
+		var wide := (n + 1 - from) * TILE
+		var root := StaticBody2D.new()
+		root.position = Vector2(cells[from].x * TILE, (cells[from].y + 1) * TILE)
+		root.add_to_group("decor")
+		root.add_to_group(LEFT)
+		var shape := CollisionShape2D.new()
+		var box := RectangleShape2D.new()
+		box.size = Vector2(wide, TILE)
+		shape.shape = box
+		shape.position = Vector2(wide / 2.0, -TILE / 2.0)
+		root.add_child(shape)
+		var snow := Sprite2D.new()
+		snow.texture = Ink.part(sheet, Rect2(float(at[0]) + from * TILE, float(at[1]), wide, float(at[3])))
+		snow.centered = false
+		snow.position.y = corner.y * TILE - float(said["foot"][1]) - root.position.y
 		root.add_child(snow)
-	view.actors.add_child(root)
+		view.actors.add_child(root)
+		from = n + 1
 
 
 ## The wands along the way from each cairn to the next, a step off it.

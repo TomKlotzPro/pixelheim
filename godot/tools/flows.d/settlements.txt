@@ -11,7 +11,7 @@ hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moo
 # pieces finds its room.
 hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand20,wall3 | travel field
 hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand8 | travel field
-hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand8 | travel field
+hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand7 | travel field
 hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy: | travel field story
 # Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
 # each, no two alike, a lamp by the doors (the hermit's hut has none), and

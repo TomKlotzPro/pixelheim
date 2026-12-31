@@ -95,7 +95,7 @@ const SNOW_CLOUD := 0.35
 ## How far a whole flame lights the snow on the climb to the Frostgate, in pixels.
 const FLAME_REACH := 96.0
 ## The day over the Frostgate the storm has just left, against any other's.
-const OPEN_SKY := Color(1.1, 1.13, 1.2)
+const OPEN_SKY := Color(0.99, 1.01, 1.06)
 ## How far a storm takes a room from its day's light to its night's.
 const STORM_INDOORS := 0.6
 ## What is left of the night's light under fireworks: the lamps keep theirs.
@@ -507,6 +507,7 @@ func _process(delta: float) -> void:
 	# The one on the way up to the Frostgate too (Blizzard); and when that drops,
 	# the light on the snow under a sky with nothing left in it.
 	gale = maxf(world.storm.storm, Blizzard.blows) if world.storm != null and Lights.under_sky(world.map) else 0.0
+	overcast = maxf(overcast, Blizzard.blows)
 	light = light.lerp(light * OPEN_SKY, Blizzard.open_sky * (1.0 - hour_dark))
 	light = clouded(light, rain, gale)
 	light = light.lerp(light * HUSHED, hush)

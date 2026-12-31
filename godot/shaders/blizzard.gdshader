@@ -36,7 +36,7 @@ const vec3 WHITE = vec3(0.86, 0.91, 0.97);
 const vec3 FLAKE = vec3(1.0, 1.0, 0.98);
 const vec3 AMBER = vec3(1.0, 0.56, 0.18);
 const vec3 RIME = vec3(0.84, 0.93, 1.0);
-const float TONES = 9.0;
+const float TONES = 14.0;
 // How far a fire holds the storm off, whole and at all, in pixels.
 const vec2 HOLDS = vec2(30.0, 96.0);
 const float FROST_REACH = 118.0;
@@ -50,7 +50,7 @@ const float BAYER[16] = float[16](
 
 float toned(float amount, float tones, vec2 px) {
 	ivec2 block = ivec2(floor(px / 2.0)) & ivec2(3);
-	float threshold = 0.25 + 0.5 * (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
+	float threshold = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
 	return floor(clamp(amount, 0.0, 1.0) * tones + threshold) / tones;
 }
 
@@ -110,16 +110,18 @@ void fragment() {
 	}
 	white = toned(white, TONES, px);
 	glow = toned(glow, 8.0, px);
-	vec3 snow = WHITE * max(light, vec3(0.2));
+	// Pale whatever the hour's colour: a storm is grey before it is blue.
+	vec3 lit = mix(vec3(dot(light, vec3(0.299, 0.587, 0.114))), light, 0.5);
+	vec3 snow = WHITE * max(lit * 1.08, vec3(0.2));
 	c = mix(c, snow * (0.93 + 0.1 * puff), min(white, 0.97));
 
 	// The snow itself.
-	float flakes = 0.55 * driven(px, vec2(52.0, 5.0), vec2(8.0, 1.0), 190.0, 0.17, 1.0, 0.62, 3.0);
+	float flakes = 0.5 * driven(px, vec2(40.0, 4.0), vec2(9.0, 1.0), 190.0, 0.17, 1.0, 0.7, 3.0);
 	if (sheets > 1.5) {
-		flakes = max(flakes, 0.8 * driven(px, vec2(104.0, 9.0), vec2(17.0, 1.0), 330.0, 0.2, 1.0, 0.6, 7.0));
+		flakes = max(flakes, 0.8 * driven(px, vec2(84.0, 7.0), vec2(20.0, 1.0), 330.0, 0.2, 1.0, 0.72, 7.0));
 	}
 	if (sheets > 2.5) {
-		flakes = max(flakes, driven(px, vec2(260.0, 26.0), vec2(34.0, 2.0), 560.0, 0.23, 1.0, 0.55, 13.0));
+		flakes = max(flakes, driven(px, vec2(190.0, 19.0), vec2(42.0, 2.0), 560.0, 0.23, 1.0, 0.7, 13.0));
 	}
 	// The gust's, coming in over the view from its side.
 	float rush = max(gust, told);
@@ -128,6 +130,7 @@ void fragment() {
 		float in_yet = max(gust, 1.0 - smoothstep(told * 1.3 - 0.25, told * 1.3, from));
 		if (in_yet > 0.0) {
 			float share = in_yet * mix(0.4, 0.85, gust);
+			flakes *= 1.0 - 0.85 * in_yet;
 			flakes = max(flakes, 0.85 * driven(px, vec2(64.0, 5.0), vec2(20.0, 1.0), 620.0, 0.34, -side, share, 21.0));
 			if (sheets > 1.5) {
 				flakes = max(flakes, driven(px, vec2(170.0, 14.0), vec2(46.0, 2.0), 900.0, 0.34, -side, share, 29.0));
@@ -135,7 +138,7 @@ void fragment() {
 		}
 	}
 	flakes *= strength * (1.0 - 0.85 * calm * (1.0 - smoothstep(14.0, 46.0, far)));
-	c = mix(c, FLAKE * max(light, vec3(0.34)) + AMBER * glow * 0.6, flakes * 0.85);
+	c = mix(c, FLAKE * clamp(lit * 1.75, vec3(0.42), vec3(1.0)) + AMBER * glow * 0.6, flakes * 0.85);
 	c += AMBER * glow * (1.0 - 0.6 * c);
 
 	// The cold, from the edges in: ferns of it, whole at the rim.
