@@ -52,6 +52,20 @@ const ROWS := {
 const BEATS_FAST := 1.7
 const BEATS_SLOW := 1.25
 const GLIDES_S := 1.5
+## The clouds they fly among (flight_clouds.gdshader): how much faster than the
+## ground those under them go by and those over them, how thick each, and how far
+## they reach; how long the bank takes to shut on them between two maps, and to
+## open.
+const CLOUDS := preload("res://shaders/flight_clouds.gdshader")
+const UNDER := [1.35, 0.55, -26.0]
+const OVER := [2.1, 0.4, -34.0]
+const DRAWN_OUT := Vector2(0.8, 2.6)
+const SHUTS_S := 0.32
+const OPENS_S := 0.45
+const CLEAR := -64.0
+const SHUT := 72.0
+## So near an edge the map past it begins to be drawn, in pixels.
+const LOOKS_ON := 420.0
 ## It leans while it turns faster than this, in radians a second.
 const LEANS := 1.3
 const FADES_S := 0.14
@@ -87,6 +101,13 @@ var _stroke := 0.0
 var _strokes := 0
 var _glided := 0.0
 var _turning := 0.0
+## How far they have flown, for the clouds, and those: under, over, the bank.
+var _flown := Vector2.ZERO
+var _clouds: Array[ColorRect] = []
+## The side they are leaving the map by, its clouds shut; and the map past it,
+## being drawn.
+var _leaves := Vector2i.ZERO
+var _next: MapData
 var _layer := 0
 
 
@@ -127,22 +148,38 @@ func _ready() -> void:
 		part.centered = false
 	for part in parts:
 		part.texture = load(DRAWN)
-	_ground = _ground_here()
-	_hold(true)
+	for z: int in [SHADOW_Z + 5, Z + 5, Z + 10]:
+		_clouds.append(_cloud(z))
+	_ground = _ground_of(world.map)
+	var hero := world.player
+	hero.aloft = true
+	hero.visible = false
+	_layer = hero.collision_layer
+	hero.collision_layer = 0
+	hero.gait.halt()
+	_hold_friends(true)
 	_pose()
 
 
-## The hero and those who walk with them are out of the world below, or back.
-func _hold(held: bool) -> void:
-	var hero := world.player
-	hero.aloft = held
-	hero.visible = not held
-	if held:
-		_layer = hero.collision_layer
-		hero.collision_layer = 0
-		hero.gait.halt()
-	else:
-		hero.collision_layer = _layer
+## Clouds over the whole view, wherever it goes.
+func _cloud(z: int) -> ColorRect:
+	var sky := ColorRect.new()
+	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sky.size = Vector2.ONE * (1 << 17)
+	sky.position = -sky.size / 2.0
+	sky.z_index = z
+	sky.visible = false
+	var look := ShaderMaterial.new()
+	look.shader = CLOUDS
+	look.set_shader_parameter("clouds", preload("res://assets/world/cloud_shapes.png"))
+	look.set_shader_parameter("drawn", Vector2.ONE if z > Z + 5 else DRAWN_OUT)
+	sky.material = look
+	add_child(sky)
+	return sky
+
+
+## Those who walk with the hero wait below, out of the world, or are back.
+func _hold_friends(held: bool) -> void:
 	for friend in world.friends():
 		friend.visible = not held
 		friend.process_mode = Node.PROCESS_MODE_DISABLED if held else Node.PROCESS_MODE_INHERIT
@@ -155,10 +192,9 @@ func _exit_tree() -> void:
 		now = null
 
 
-func _ground_here() -> Dictionary:
-	var state := GameState
-	var shut := Gates.closed_on(world.map.id, state.progression, state.settlement, state.world.discovered)
-	return Flight.ground(world.map, world.map.spawn, shut)
+## Where one comes down on `map`, no shut gate's far side.
+func _ground_of(map: MapData) -> Dictionary:
+	return Flight.ground(map, map.spawn, Gates.closed_on(map.id, GameState.progression, GameState.settlement, GameState.world.discovered))
 
 
 func _physics_process(delta: float) -> void:
@@ -212,10 +248,10 @@ func _blow_down() -> void:
 ## it slows until it hovers.
 func _fly(delta: float) -> void:
 	var asked := world.player.heading() if Screen.holds() == 0 else Vector2.ZERO
-	var wanted := _kept_in(asked * SPEED)
+	var wanted := Vector2(_leaves) * SPEED if _leaves != Vector2i.ZERO else _kept_in(asked * SPEED)
 	var was := velocity
 	velocity = velocity.move_toward(wanted, (GAINS if wanted != Vector2.ZERO else COASTS) * delta)
-	position += velocity * delta
+	position = (position + velocity * delta).clamp(Vector2.ONE * MapView.TILE, Vector2((world.map.size - Vector2i.ONE) * MapView.TILE))
 	height = HIGH + BOBS * sin(_since * 2.2)
 	_turning = lerpf(_turning, was.angle_to(velocity) / delta if was.length() > HOVERS else 0.0, 1.0 - exp(-9.0 * delta))
 	var full := velocity.length() > SPEED * 0.8
@@ -241,24 +277,139 @@ func _beat(by: float) -> void:
 
 
 ## Turned back by itself where there is nothing to fly to: the sea, the wall of
-## mountains, a place the hero has yet to walk to.
+## mountains, a place the hero has yet to walk to; elsewhere on over the next map.
 func _kept_in(wanted: Vector2) -> Vector2:
 	var size := Vector2(world.map.size * MapView.TILE)
 	var over := {
 		Vector2i.LEFT: EDGE[Vector2i.LEFT] - position.x, Vector2i.RIGHT: position.x - size.x + EDGE[Vector2i.RIGHT],
 		Vector2i.UP: EDGE[Vector2i.UP] - position.y, Vector2i.DOWN: position.y - size.y + EDGE[Vector2i.DOWN],
 	}
+	var cell := Packs.cell_of(position)
 	for side: Vector2i in over:
 		var out := Vector2(side)
-		if over[side] > 0.0 and wanted.dot(out) > -SPEED * 0.35:
-			wanted += out * (-SPEED * 0.35 - wanted.dot(out))
+		if over[side] < -LOOKS_ON or maxf(wanted.dot(out), velocity.dot(out)) < HOVERS:
+			continue
+		var there := _past(cell, side)
+		if there.is_empty():
+			if over[side] > 0.0:
+				wanted += out * (-SPEED * 0.35 - wanted.dot(out))
+		elif over[side] > 0.0:
+			_cross(there, side)
+			return wanted
+		else:
+			_draw_next(there)
+	# Over the village's walls it is in the village.
+	if world.map.id == Skyline.ROAD and Flight.village().grow(-2).has_point(cell) and _may_go_on("town"):
+		var way_in := Vector2i(0, 1) if absf(velocity.y) > absf(velocity.x) and velocity.y > 0.0 else Vector2i(int(signf(velocity.x)), 0) if absf(velocity.x) >= absf(velocity.y) else Vector2i(0, -1)
+		_cross({"map": "town", "cell": cell - Skyline.TOWN_AT}, way_in)
 	return wanted
+
+
+## The map past that side of this one, the hero having been there and no gate
+## before it: {map, cell}, or {}.
+func _past(cell: Vector2i, side: Vector2i) -> Dictionary:
+	var there := Flight.past(world.map.id, cell, side) if world.map.id == "town" else Flight.past(world.map.id, _edge_cell(cell, side), side)
+	return there if not there.is_empty() and _may_go_on(there["map"]) else {}
+
+
+func _may_go_on(map_id: String) -> bool:
+	return Flight.open(map_id, GameState.progression, GameState.settlement, GameState.world.discovered)
+
+
+## The last cell of this map from `cell` the way `side` goes.
+func _edge_cell(cell: Vector2i, side: Vector2i) -> Vector2i:
+	var last := world.map.size - Vector2i.ONE
+	return Vector2i(cell.x if side.x == 0 else (last.x if side.x > 0 else 0), cell.y if side.y == 0 else (last.y if side.y > 0 else 0))
+
+
+## The map past the edge they head for, drawn a little of each frame.
+func _draw_next(there: Dictionary) -> void:
+	if _next != null and _next.id == there["map"] or world.crossing.passing:
+		return
+	_next = world.load_map(there["map"])
+	world.arrival.draw_ahead(_next, there["cell"], true)
+
+
+## On over the next map: the clouds shut on them, and they are out of them over
+## it, from the side they left by, as high and as fast. The save stands the hero
+## on the ground nearest there.
+func _cross(there: Dictionary, side: Vector2i) -> void:
+	_leaves = side
+	await _shut_clouds(true)
+	if _next == null or _next.id != there["map"]:
+		_next = world.load_map(there["map"])
+	var place := _next
+	var over := _come_in(place, there["cell"], side)
+	var ground := _ground_of(place)
+	var stands := Flight.nearest(place, ground, Packs.cell_of(over))
+	if stands != Flight.NOWHERE and await world.go(place, stands, Passage.FLOWN):
+		_ground = ground
+		position = over
+		_cell = Flight.NOWHERE
+		_hold_friends(true)
+		_go_with()
+		reset_physics_interpolation()
+		world.last_player_position = over
+		world.camera_rig.cut()
+	_next = null
+	_leaves = Vector2i.ZERO
+	_shut_clouds(false)
+
+
+## Where they come out over `place`: in from the side they left the last one by,
+## clear of its edges.
+func _come_in(place: MapData, cell: Vector2i, side: Vector2i) -> Vector2:
+	var size := Vector2(place.size * MapView.TILE)
+	var low := Vector2(EDGE[Vector2i.LEFT], EDGE[Vector2i.UP]) + Vector2.ONE * 8.0
+	var high := size - Vector2(EDGE[Vector2i.RIGHT], EDGE[Vector2i.DOWN]) - Vector2.ONE * 8.0
+	var at := Packs.middle(cell).clamp(low, high)
+	# Before the village's walls, and over them, it is where it was.
+	if place.id == "town" or world.map.id == "town":
+		return at
+	if side.x != 0:
+		at.x = low.x if side.x > 0 else high.x
+	else:
+		at.y = low.y if side.y > 0 else high.y
+	return at
+
+
+## The bank shut over all there is, or open again.
+func _shut_clouds(shut: bool) -> void:
+	var bank := _clouds[2]
+	var look := bank.material as ShaderMaterial
+	bank.visible = true
+	var going := create_tween()
+	if GameState.settings.reduce_motion:
+		look.set_shader_parameter("reach", SHUT)
+		bank.modulate.a = 0.0 if shut else 1.0
+		going.tween_property(bank, "modulate:a", 1.0 if shut else 0.0, SHUTS_S)
+	else:
+		bank.modulate.a = 1.0
+		going.tween_method(func(by: float) -> void: look.set_shader_parameter("reach", by), CLEAR if shut else SHUT, SHUT if shut else CLEAR, SHUTS_S if shut else OPENS_S)
+	await going.finished
+	bank.visible = shut
+
+
+## The clouds go by: all of them by how far they have flown, each at its speed.
+func _process(delta: float) -> void:
+	_flown += velocity * delta + Vector2(7.0, 2.0) * delta
+	var calm: bool = GameState.settings.reduce_motion
+	var up := clampf((height - 20.0) / 30.0, 0.0, 1.0)
+	for i in 3:
+		var look := _clouds[i].material as ShaderMaterial
+		var said: Array = [UNDER, OVER, OVER][i]
+		look.set_shader_parameter("at", (_flown * float(said[0])).floor())
+		look.set_shader_parameter("pixel", maxf(1.0, roundf(world.camera_rig.camera.zoom.x * world.camera_rig.stretch())))
+		if i < 2:
+			_clouds[i].visible = up > 0.0 and not calm
+			look.set_shader_parameter("reach", said[2])
+			look.set_shader_parameter("thick", float(said[1]) * up)
 
 
 ## E in the air: down where they are if there is room, else at the nearest place
 ## there is.
 func land() -> void:
-	if phase != FLIES:
+	if phase != FLIES or _leaves != Vector2i.ZERO:
 		return
 	var spot := Flight.nearest(world.map, _ground, Packs.cell_of(position))
 	if spot == Flight.NOWHERE:
@@ -301,7 +452,13 @@ func _done() -> void:
 	var beside := position + BESIDE
 	hero.position = beside
 	hero.face(Vector2.DOWN)
-	_hold(false)
+	hero.aloft = false
+	hero.visible = true
+	hero.collision_layer = _layer
+	_hold_friends(false)
+	world.camera_rig.ahead = Vector2.ZERO
+	# Begun for a map they never flew on to.
+	world.arrival.drop_ahead()
 	pet.global_position = position
 	pet.reset_physics_interpolation()
 	hero.reset_physics_interpolation()
@@ -323,7 +480,7 @@ func _go_with() -> void:
 	if cell == _cell:
 		return
 	_cell = cell
-	world.hud.cards.name_place(world.map, cell)
+	world.hud.cards.name_place(world.map, cell, true)
 	if Flight.lands(world.map, _ground, cell):
 		GameState.move_to(world.map, cell, hero.facing)
 
