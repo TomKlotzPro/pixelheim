@@ -135,7 +135,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	var great := Bestiary.is_boss(fighter["id"]) or Relics.kept_by(String(fighter.get("named", ""))) != ""
 	var kind := "boss" if great else ("elite" if fighter["elite"] else "normal")
 	# A pack that comes out only after dark drops more often (PIX-252).
-	var drop := Bestiary.roll_drop(floor_level, kind, owner.roll, forged, Packs.night_luck(fighter))
+	var drop := Bestiary.roll_drop(floor_level, kind, owner.roll, forged, Packs.night_luck(fighter), owner.hero.role_id)
 	if drop.get("kind") == "gear":
 		owner.pack.gear.append(drop["gear"])
 		Gains.add_piece(gains, drop["gear"])
