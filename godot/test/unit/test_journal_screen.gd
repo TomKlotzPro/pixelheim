@@ -297,12 +297,15 @@ func _says(fragment: String) -> bool:
 	return _words().any(func(text: String) -> bool: return fragment in text)
 
 
-## All ten feats at a glance; with Large reading text two leaves of them, and
-## W/S turn, each leaf whole.
-func test_the_feats_turn_with_large_reading_text_alone() -> void:
+## Ten feats at a glance, and W/S turn to the others, with Large reading text
+## too: each leaf whole.
+func test_the_feats_turn() -> void:
 	_open("feats")
-	assert_eq(screen.leaves(), 1)
-	for deed: Dictionary in Deeds.all():
+	assert_eq(screen.leaves(), 2)
+	for deed: Dictionary in Deeds.all().slice(0, 10):
+		assert_true(_says(Text.t(deed["name"])), deed["name"])
+	_key(KEY_S)
+	for deed: Dictionary in Deeds.all().slice(10):
 		assert_true(_says(Text.t(deed["name"])), deed["name"])
 	screen.close()
 	GameState.settings.large_text = true

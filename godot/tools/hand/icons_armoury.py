@@ -1,4 +1,4 @@
-"""The armour stands on Odo's list (icons.py): a helm and a breastplate on their figure of wood."""
+"""The armour stands on Odo's list (icons.py): a helm and a breastplate on their post of oak."""
 from things_shapes import *
 
 STEEL = dict(key(stone='012345', cocoa='abcde', timber='.uvwx', hair='.pqr'))
@@ -24,11 +24,11 @@ def small(c):
 
 def large(c):
     import stands
-    cel = stands.outfit(*stands.wardrobe()['iron_armor'], gloves=('timber', 3))
+    cel = stands.unworn()['iron_armor']
     cel.put(stands.hat('iron_helm'), 0, 0)
     cel.c[cel.c == INK] = -1
     top = np.argwhere(cel.a)[:, 0].min()
-    cel.c[top + 21:] = -1                                                     # its legs are the post's
+    cel.c[top + 21:] = -1                                                     # the rest of it hangs down to the foot
     c.put(cel, -10, 1 - top)
     y = 22
     c.rect(12, y, 15, y + 1, C('cocoa', 2)); c.rect(12, y, 12, y + 1, C('cocoa', 3))

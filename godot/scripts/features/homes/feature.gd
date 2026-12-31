@@ -5,6 +5,14 @@ extends Feature
 ## (`enter`: a hut, a lighthouse's foot). Its flows are in tools/flows.d/homes.txt.
 
 
+## A home the hero has been in counts for the feat (Deeds' "homes").
+func every_second(world: World) -> void:
+	var been := Homes.BEEN % world.map.id
+	if Homes.has(world.map.id) and not GameState.has_seen(been):
+		GameState.mark_seen(been)
+		GameState.questing.note_deeds()
+
+
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var cells := _at(world, cell)
 	return Rect2(cells.position * MapView.TILE, cells.size * MapView.TILE) if cells.has_area() else null
