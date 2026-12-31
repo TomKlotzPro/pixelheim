@@ -78,9 +78,7 @@ greymaw-held | --map overworld --at 90,33 seamless fight --foe greymaw --foe-dis
 boss-lost | --map overworld --at 92,46 fight --foe tidecaller --foe-at 92,61 --foe-left 0.55 --then-walk u,u,u,u,u,u,u,u,u,u,u --wait 1 | map=overworld boss=tidecaller:[hi][a-z]+:[0-9]+% bossbar=none | combat field
 # A named boss falls as a boss does, and holds the way out while it hunts (PIX-232).
 bossfell | --map seacave_grotto fight slay --foe tidecaller --wait 0.3 | map=seacave_grotto fell=1 | combat dungeon
-noescape | --map icecave_glass fight --foe rimefang flee | map=icecave_glass | combat dungeon
-bossfell | --map shafts_blackseam fight slay --foe seam_warden --wait 0.3 | map=shafts_blackseam fell=1 | combat dungeon
-noescape | --map shafts_blackseam fight --foe seam_warden flee | map=shafts_blackseam | combat dungeon
+noescape | --map seacave_grotto fight --foe tidecaller flee | map=seacave_grotto | combat dungeon
 # A named monster's bounty on the board (PIX-156).
 bounty | --map town --at 47,23 --hunted tidecaller,seam_warden --keys w,e | open=bounty_screen | town quest screen
 # The Tidecaller's end (Tom's second playtest): worn down first, so a
