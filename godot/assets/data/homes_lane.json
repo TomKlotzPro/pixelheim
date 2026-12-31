@@ -3,38 +3,101 @@
   "homes": [
     {
       "id": "town_doves",
-      "bare": true,
       "mapId": "town",
       "door": [6, 25],
       "name": "Pip's house",
-      "shell": "alchemist",
+      "shell": "doves",
       "yard": {
+        "door": 10,
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["bush_1", 0.0, 4.4],
+          ["washing_1", 24.4, 5.2],
+          ["barrel", 22.8, 7.6],
+          ["flowerbed_blue", 6.6, 11.2],
+          ["dovecote", -1.2, 9.4],
+          ["planter", 14.6, 11.1],
+          ["bush_3", 23.0, 10.4]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["window_stern", 8, 0, 8],
+        ["pigeonholes", 5, 0, -1],
+        ["porthole", 16, 0, 0],
+        ["cabin_door", 18, 0, 10],
+        ["rug_compass", 8, 3],
+        ["doves_deck", 5, 3, 2, 4],
+        ["bed_wardrobe", 2, 2],
+        ["helm", 9, 2, 8, 10],
+        ["stove_galley", 13, 2, 2],
+        ["bin_flour", 15, 2, 6],
+        ["bed_hammock", 17, 2, 5],
+        ["table_roped", 13, 5],
+        ["stool", 16, 6, 2],
+        ["table_chart", 2, 5],
+        ["chest_sea", 2, 8],
+        ["rope_coil", 19, 8],
+        ["stool", 12, 6, -2],
+        ["crate", 17, 8, 10]
       ],
-      "folk": [{"who": "kid_pip", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "kid_pip",
+          "hours": [19, 21],
+          "x": 6,
+          "y": 5,
+          "face": "down",
+          "lines": ["I said I lived in a wardrobe on the green. It's on top of a green one. People don't listen."]
+        },
+        {"who": "kid_pip", "hours": [21, 6], "bed": [2, 2], "line": "Pip is asleep with one boot on. He's taking no chances."},
+        {
+          "id": "home_doves_sailor",
+          "sprite": "home_sailor",
+          "hours": [6, 19],
+          "x": 12,
+          "y": 3,
+          "face": "left",
+          "line": "Steady as she goes. Forty years ashore, and she hasn't drifted once."
+        },
+        {
+          "id": "home_doves_sailor",
+          "sprite": "home_sailor",
+          "hours": [19, 22.5],
+          "x": 17,
+          "y": 6,
+          "face": "left",
+          "pose": "sit",
+          "seat": [266, 112],
+          "line": "I built her to float. The hill's only holding her till the water comes."
+        },
+        {
+          "id": "home_doves_sailor",
+          "sprite": "home_sailor",
+          "hours": [22.5, 6],
+          "bed": [17, 2],
+          "line": "He sleeps in the hammock. A bed that stays still keeps him awake."
+        },
+        {
+          "id": "home_doves_mother",
+          "sprite": "crowd_draper",
+          "hours": [7, 22.5],
+          "x": 16,
+          "y": 4,
+          "face": "down",
+          "line": "Pip? Out with the post. His other boot's here, so he'll be back for supper."
+        }
+      ],
+      "size": [22, 11],
+      "way": 10,
+      "sheet": "indoors_lane",
+      "tucked": [["helm", "window_stern"]],
+      "reads": {
+        "helm": "The house has a wheel. It's set for the harbour, and has been for thirty years.",
+        "pigeonholes": "The post's pigeonholes: letters to the left, pigeons to the right. The pigeons weren't told.",
+        "bin_flour": "One small boot, in the flour. He'd never look anywhere near the baking.",
+        "table_chart": "A chart of the lane, every puddle sounded. The pond is ringed in red. Here be goose."
+      }
     },
     {
       "id": "town_meadow_roof",
