@@ -31366,7 +31366,7 @@ msgstr "Restez immobile : tout le bois s'allume. Un pas, et il s'éteint."
 
 #: scripts/features/garrison/garrison_posts.gd
 msgid "%d of %d lamps lit. The watch lets nobody down till it's relieved."
-msgstr "%d lampes sur %d allumées. La garde ne laisse descendre personne avant d'être relevée."
+msgstr "Lampes allumées : %d sur %d. La garde ne laisse descendre personne avant d'être relevée."
 
 #: scripts/features/garrison/garrison_posts.gd
 msgid "%d small lamps, none of them lit. The watch lets nobody down till it's relieved."

@@ -52,6 +52,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_at += delta
+	# Nobody picks a fight with the hero while they watch it go (Foes.can_notice).
+	world.foes.arrived_at = GameClock.played()
 	if _at < STILL + SNIFFS:
 		if _at > STILL + _sniffed * 0.7:
 			_sniffed += 1

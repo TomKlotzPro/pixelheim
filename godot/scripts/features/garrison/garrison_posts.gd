@@ -24,6 +24,11 @@ const BY_THE_GATE := 26.0
 const THICK := 7.0
 ## A soldier struck: how far back he steps, and how long he stands there.
 const STEP := 5.0
+## How far under him the hero backs off to see one go, a tall helmet and all,
+## and how near abreast they would hide him.
+const ROOM := 27.0
+const ABREAST := 13.0
+const BACKS_S := 0.5
 const LOOKS_S := 1.4
 ## The portcullis over each stair, and where its foot is from the stair's.
 const GRILLES := {"cellars": ["portcullis_arch", Vector2(0, -3)], "cellars_crypt": ["portcullis_well", Vector2(0, -3)]}
@@ -285,9 +290,26 @@ func answer(world: World, post: Station, id: String) -> void:
 func _relieve(world: World, post: Station) -> void:
 	GameState.mark_seen(Garrison.LEDGER + String(post.who["id"]))
 	post.going = true
+	await _give_room(world.player, post.at)
 	_show(post, PRESENT)
 	Sound.play("guard_raise", false, 0.9, -6.0)
 	_say(world, post.who["name"], [Text.t("Present."), post.who["present"]], _go.bind(world, post))
+
+
+## The hero backs off the one who stands at `him`, who would leave unseen
+## behind their back.
+func _give_room(hero: Player, him: Vector2) -> void:
+	var since := GameClock.played()
+	while GameClock.played() - since < BACKS_S and not hero.dead and _hidden(hero.global_position - him):
+		hero.scripted_dir = Vector2.DOWN
+		await get_tree().physics_frame
+	hero.scripted_dir = Vector2.ZERO
+	hero.face(him - hero.global_position)
+
+
+## Whether one stands behind a hero who is `off` him.
+static func _hidden(off: Vector2) -> bool:
+	return absf(off.x) < ABREAST and off.y > 0.0 and off.y < ROOM
 
 
 func _go(world: World, post: Station) -> void:

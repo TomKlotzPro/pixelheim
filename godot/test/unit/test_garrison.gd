@@ -122,3 +122,10 @@ func test_guards_come_from_round_the_corner() -> void:
 		for cell in from:
 			assert_true(map.is_walkable(cell))
 			assert_false(Packs.walks_straight(map, Packs.middle(cell), at + Vector2(0, 20)), "%s's guards come from out of sight" % one["id"])
+
+
+func test_the_hero_backs_off_one_they_would_hide() -> void:
+	assert_true(GarrisonPosts._hidden(Vector2(3, 14)), "under him, close: he would go unseen")
+	assert_false(GarrisonPosts._hidden(Vector2(3, GarrisonPosts.ROOM)), "far enough under him")
+	assert_false(GarrisonPosts._hidden(Vector2(16, 4)), "beside him")
+	assert_false(GarrisonPosts._hidden(Vector2(0, -12)), "behind him")
