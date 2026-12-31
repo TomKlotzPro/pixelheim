@@ -81,7 +81,7 @@ static func notice(progression: ProgressionState, settlement: SettlementState, d
 	var held := feast(progression, settlement, day)
 	if held == "":
 		return {}
-	return {"title": data()["seasons"][held]["feast"]["name"], "step": Text.t("Come to the square this evening"), "detail": data()["seasons"][held]["feast"]["about"]}
+	return {"title": data()["seasons"][held]["feast"]["name"], "step": Text.t("Come to the square this evening"), "detail": data()["seasons"][held]["feast"]["says"]}
 
 
 ## How many of the `dealt` patches of `material` grow on `day`: twice as many

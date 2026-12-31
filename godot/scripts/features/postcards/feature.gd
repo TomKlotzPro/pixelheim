@@ -31,7 +31,7 @@ func step_card_sent(h: Harness) -> void:
 func field_postcard(report: HarnessReport) -> String:
 	for screen: Node in report.world.get_children():
 		if screen is PhotoScreen and not screen.is_queued_for_deletion():
-			return "finder %s %s" % ["far" if screen.far else "near", "alone" if screen.alone else "with the hero"]
+			return "finder %s %s" % ["far" if screen.far else "near", "alone" if screen.alone else "hero"]
 		if screen is PostcardScreen and not screen.is_queued_for_deletion():
 			var said := "%s of %s, %s" % [screen.card.frame, screen.card.place, screen.card.line]
 			if screen.sent != "":

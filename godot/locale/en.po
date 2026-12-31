@@ -1746,8 +1746,8 @@ msgid "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep i
 msgstr "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."
 
 #: assets/data/progression.json
-msgid "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Mind the cold it breathes."
-msgstr "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Mind the cold it breathes."
+msgid "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Walk softly. It hears better than I do."
+msgstr "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Walk softly. It hears better than I do."
 
 #: assets/data/progression.json
 msgid "Vex will show you the cauldron - at her stall on the square, or behind the BREWS door once it stands again. Potions you brew cost you a herb, not a fortune."

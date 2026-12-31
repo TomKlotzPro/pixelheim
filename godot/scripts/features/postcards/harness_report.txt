@@ -1,3 +1,3 @@
 # The postcards: `field | says`, as the core's (scripts/harness_fields/),
 # which it joins after its head, by name; its function is in feature.gd.
-postcard | the viewfinder open, near or far, the hero in it or not (finder near with the hero); or the card on the table: its frame, its place, its line, then once sent the file's name, its size as read back and how many are kept (plain of Pixelheim, The cheese is fine. So am I.; pixelheim-town-3.png 1800x1200, 1 kept)
+postcard | the viewfinder open, near or far, the hero in it or not (finder near hero); or the card on the table: its frame, its place, its line, then once sent the file's name, its size as read back and how many are kept (plain of Pixelheim, The cheese is fine. So am I.; pixelheim-town-3.png 1800x1200, 1 kept)

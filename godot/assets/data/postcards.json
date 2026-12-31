@@ -62,5 +62,5 @@
     {"say": "Nothing to report, which took all day."},
     {"say": "Eat something green for me."}
   ],
-  "thanks": {"name": "Thank you", "from": "The Pixelheim Post", "say": "Five places, five cards. We are out of wall."}
+  "thanks": {"name": "Thank you", "sender": "The Pixelheim Post", "say": "Five places, five cards. We are out of wall."}
 }

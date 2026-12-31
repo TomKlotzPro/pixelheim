@@ -55,7 +55,7 @@ func _open() -> void:
 	if thanks:
 		card.frame = "plain"
 		card.place = Postcards.thanks()["name"]
-		card.country = Postcards.thanks()["from"]
+		card.country = Postcards.thanks()["sender"]
 		card.line = Postcards.thanks()["say"]
 		card.stamp = Vector2i.ZERO
 	# In a view of its own, larger than the screen: what must fit there is `_laid`.

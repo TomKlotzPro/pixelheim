@@ -1,5 +1,5 @@
 {
-  "about": "The year as people live it (Almanac; its dates are Seasons'). `seasons`: each one's name, its first morning's word (`turn`: who and what), and its feast on its fourth evening (`feast`: its name, the mayor's word the day before and the day itself, the journal's `about`, the `treat` on the table). `grows`: the season each patch material is twice as common in (`plenty`) and half as (`lean`).",
+  "about": "The year as people live it (Almanac; its dates are Seasons'). `seasons`: each one's name, its first morning's word (`turn`: who and what), and its feast on its fourth evening (`feast`: its name, the mayor's word the day before and the day itself, what the journal `says`, the `treat` on the table). `grows`: the season each patch material is twice as common in (`plenty`) and half as (`lean`).",
   "seasons": {
     "spring": {
       "name": "Spring",
@@ -8,7 +8,7 @@
         "name": "The first flowers",
         "eve": "Tomorrow evening, the first flowers. We dance round a bean pole. I've asked why. Nobody knows.",
         "today": "It's the first flowers this evening. Bring a dance. If you haven't got one, there's food.",
-        "about": "The first flowers of the year, and everybody's ribbons on a bean pole. There is a table, and your share is on it.",
+        "says": "The first flowers of the year, and everybody's ribbons on a bean pole. There is a table, and your share is on it.",
         "treat": "cheese_twist"
       }
     },
@@ -19,7 +19,7 @@
         "name": "The long evening",
         "eve": "Tomorrow's the long evening. The sun stays late, and so does everybody else.",
         "today": "The long evening, tonight. Odo's cask has been in cold water since noon. It's being watched.",
-        "about": "The longest evening of the year, a cask in cold water, and nobody in a hurry. There is a table, and your share is on it.",
+        "says": "The longest evening of the year, a cask in cold water, and nobody in a hurry. There is a table, and your share is on it.",
         "treat": "apple_turnover"
       }
     },
@@ -30,7 +30,7 @@
         "name": "The harvest supper",
         "eve": "Tomorrow evening, the harvest supper. The big pumpkin has a name, so please don't say soup near it.",
         "today": "The harvest supper is tonight. Everything on the table grew here. I counted it twice.",
-        "about": "What the fields and the gardens gave, on one table. Your share is on it. The big pumpkin isn't.",
+        "says": "What the fields and the gardens gave, on one table. Your share is on it. The big pumpkin isn't.",
         "treat": "hunters_stew"
       }
     },
@@ -41,7 +41,7 @@
         "name": "The night of lamps",
         "eve": "Tomorrow night is the night of lamps. The children are building one out of snow. I've stopped asking how.",
         "today": "The night of lamps, tonight. It gets dark early, so we start early.",
-        "about": "The dark comes early, so the village lights what it has, snow included. There is a table, and your share is on it.",
+        "says": "The dark comes early, so the village lights what it has, snow included. There is a table, and your share is on it.",
         "treat": "warm_roll"
       }
     }

@@ -1,7 +1,7 @@
 # The courier's postcards (features/postcards): their flows, as in tools/flows.txt. Their files go into flows/cards,
 # never the player's own Pictures.
 # P holds the world still under a viewfinder; R draws it back, H takes the hero out of it; Esc puts the world as it was.
-postcard-finder | --map town --at 75,20 --day 3 --hour 14:00 --keys p --wait 0.4 --postcards res://flows/cards/finder | open=photo_screen postcard=finder near with the hero | town screen
+postcard-finder | --map town --at 75,20 --day 3 --hour 14:00 --keys p --wait 0.4 --postcards res://flows/cards/finder | open=photo_screen postcard=finder near hero | town screen
 postcard-finder-far | --map town_inn --day 3 --hour 21:00 --keys p,r,h,d,s --wait 0.4 overflow --lang fr large --postcards res://flows/cards/finder | open=photo_screen postcard=finder far alone overflow=0 | rooms screen lang
 postcard-finder-closed | --map town --at 75,20 --day 3 --hour 14:00 --keys p,r,h,esc --wait 0.4 --postcards res://flows/cards/finder | open=none postcard= | town screen
 # Not in a talk, in a story that plays, nor under another page.
