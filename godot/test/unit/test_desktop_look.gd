@@ -77,15 +77,15 @@ func test_light_colours_stay_true_on_a_linear_canvas() -> void:
 func test_every_pass_over_the_world_reads_both_canvases() -> void:
 	# A pass written for the browser's sRGB canvas reads and writes wrong
 	# on the app's linear one unless it goes through shaders/linear.gdshaderinc.
-	# The map's paper, the title's painting and the picture of who stands
-	# behind something are no pass over the world: each is drawn in a
-	# viewport of its own, sRGB in both.
+	# The map's paper, the title's painting, a postcard and the picture of
+	# who stands behind something are no pass over the world: each is drawn
+	# in a viewport of its own, sRGB in both.
 	assert_false((autofree(MapGround.Sheet.new()) as MapGround.Sheet).use_hdr_2d, "the map's sheet is no linear canvas")
 	assert_false(((autofree(TitlePicture.new()) as TitlePicture)._sheet).use_hdr_2d, "nor the title's painting")
 	assert_false((autofree(SeenThrough.new()) as SeenThrough).use_hdr_2d, "nor who stands behind something")
 	var dir := DirAccess.open("res://shaders")
 	for file in dir.get_files():
-		if not file.ends_with(".gdshader") or file in ["map_paper.gdshader", "title_hours.gdshader", "seen_figure.gdshader"]:
+		if not file.ends_with(".gdshader") or file in ["map_paper.gdshader", "title_hours.gdshader", "seen_figure.gdshader", "postcard.gdshader"]:
 			continue
 		var code := FileAccess.get_file_as_string("res://shaders/" + file)
 		if code.contains("COLOR =") or code.contains("COLOR.rgb"):

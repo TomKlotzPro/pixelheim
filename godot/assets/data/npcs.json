@@ -1742,7 +1742,7 @@
         {
           "when": {"kind": "hunted", "named": "rimefang"},
           "lines": [
-            "Last Thursday Rimefang had sneezed its fire out in its sleep, and looked very guilty about it. I lit it again. We haven't discussed it.",
+            "Thursday, Rimefang sneezed its fire out in its sleep. It looked very guilty. I lit it again. We haven't discussed it.",
             "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
           ]
         },

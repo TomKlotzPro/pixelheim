@@ -664,7 +664,7 @@ func tick(delta: float) -> void:
 	var still: bool = GameState.settings.reduce_motion
 	if not still:
 		time += delta
-	wind = 0.0 if still else 1.0 + Weather.STORM_WIND * gale + Weather.season_wind(world.map)
+	wind = 0.0 if still else 1.0 + Weather.STORM_WIND * gale + (Weather.season_wind(world.map) if world != null else 0.0)
 	RenderingServer.global_shader_parameter_set("world_time", time)
 	RenderingServer.global_shader_parameter_set("world_wind", wind)
 

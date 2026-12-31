@@ -17410,7 +17410,7 @@ msgstr "Un dragon sur sa cheminée, et Hilda a souri deux fois cette année. Deu
 
 #: assets/data/npcs.json
 msgid "A dragon that's afraid of the dark! I slept with a candle till I was nine. ...Eleven."
-msgstr "Un dragon qui a peur du noir ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. … Onze."
+msgstr "Un dragon qui a peur du noir ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. Bon, onze."
 
 #: assets/data/npcs.json
 msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
@@ -17878,7 +17878,7 @@ msgstr "Ne vous en faites pas pour la cuillère. La soupe, on la mange chacun so
 
 #: assets/data/npcs.json
 msgid "Dry planks at last! That creak isn't me. ...Some of it's me."
-msgstr "Enfin des planches sèches ! Ce craquement, ce n'est pas moi. … Pas seulement."
+msgstr "Enfin des planches sèches ! Ce craquement, ce n'est pas moi. Enfin, pas que moi."
 
 #: assets/data/npcs.json
 msgid "Duchess bit the dragon, and HE said sorry. Whatever you did to him, courier, could you do it to my geese?"
@@ -18322,7 +18322,7 @@ msgstr "Hier, je me suis accoudé au dragon. Il dormait. Le mur le plus chaud de
 
 #: assets/data/npcs.json
 msgid "I leant on a rake this morning. Somebody said: while you're there. I've gone back to walls."
-msgstr "Ce matin, je me suis appuyé sur un râteau. Quelqu'un a dit : tant que tu y es. Je suis revenu aux murs."
+msgstr "Ce matin, je me suis appuyé sur un râteau. Quelqu'un a dit : tant qu'à faire. Je suis revenu aux murs."
 
 #: assets/data/npcs.json
 msgid "I left a pie on the postern step. Gone by morning, plate washed. My cart goes in now."
@@ -18534,7 +18534,7 @@ msgstr "J'ai compté la récolte deux fois. Elle est bonne. Je la recompte, pour
 
 #: assets/data/npcs.json
 msgid "I've found the best leaf. No, you can't see it. ...All right. It's this one."
-msgstr "J'ai trouvé la plus belle feuille. Non, tu peux pas la voir. … Bon, d'accord. C'est celle-là."
+msgstr "J'ai trouvé la plus belle feuille. Non, tu peux pas la voir. Bon, d'accord. C'est celle-là."
 
 #: assets/data/npcs.json
 msgid "I've had to add a line for the barn: residence, red carpet, hay. In that order."
@@ -18558,7 +18558,7 @@ msgstr "J'ai laissé la luge de Liane là‑haut, près de l'observatoire, si ç
 
 #: assets/data/npcs.json
 msgid "I've put a candle in the window. It isn't for anybody. ...It's for anybody."
-msgstr "J'ai mis une bougie à la fenêtre. Elle n'est pour personne. … Elle est pour n'importe qui."
+msgstr "J'ai mis une bougie à la fenêtre. Elle n'est pour personne. Enfin, pour personne en particulier."
 
 #: assets/data/npcs.json
 msgid "I've put pins in the great map, Majesty. It's in the hall, behind the council table. Every pin is somebody who ought to be elsewhere."
@@ -18773,12 +18773,8 @@ msgid "Lamps to the mountain gate! I walked it last night just to see. Twice."
 msgstr "Des réverbères jusqu'à la porte de la montagne ! J'y suis allé hier soir, juste pour voir. Deux fois."
 
 #: assets/data/npcs.json
-msgid "Last Thursday Rimefang had sneezed its fire out in its sleep, and looked very guilty about it. I lit it again. We haven't discussed it."
-msgstr "Jeudi dernier, Crocgivre avait éteint son feu en éternuant dans son sommeil, et il avait l'air très coupable. Je l'ai rallumé. Nous n'en avons pas reparlé."
-
-#: assets/data/npcs.json
 msgid "Last one in the fountain's it! ...You have to take the sword off first."
-msgstr "Le dernier dans la fontaine, c'est le loup ! … Faut que t'enlèves l'épée, d'abord."
+msgstr "Le dernier dans la fontaine, c'est le loup ! Ah, faut que t'enlèves l'épée, d'abord."
 
 #: assets/data/npcs.json
 msgid "Leave a jar in the sun a week and it's an elixir. Leave it two and it's a neighbour."
@@ -20382,7 +20378,7 @@ msgstr "On m'a promis que ce serait mon tour la prochaine fois. On me le promet 
 
 #: assets/data/npcs.json
 msgid "Things keep their season, child. Herbs run wild in spring, reeds in autumn, and the lilies wait for snow. Out of season there's less. Never none."
-msgstr "Chaque chose a sa saison, mon enfant. Les herbes au printemps, les roseaux à l'automne, et les lys attendent la neige. Hors saison, il y en a moins. Jamais plus du tout."
+msgstr "Tout a sa saison, mon enfant. Les herbes au printemps, les roseaux à l'automne, les lys à la neige. Hors saison, il y en a moins. Jamais plus du tout."
 
 #: assets/data/npcs.json
 msgid "Thirty years on a barricade, keeping folk out. Now it's a gate with a lamp on, and I say good evening to people. It's exhausting."
@@ -20407,6 +20403,10 @@ msgstr "Trois roseaux des marais, et ma tente déménage à Pixelheim."
 #: assets/data/npcs.json
 msgid "Three wagons up, one wagon down, and the down one's stuck. That's the Frostgate for you."
 msgstr "Trois chariots qui montent, un qui descend, et celui qui descend est coincé. C'est ça, la Porte-Givre."
+
+#: assets/data/npcs.json
+msgid "Thursday, Rimefang sneezed its fire out in its sleep. It looked very guilty. I lit it again. We haven't discussed it."
+msgstr "Jeudi, Crocgivre a éteint son feu en éternuant dans son sommeil. Il avait l'air très coupable. Je l'ai rallumé. On n'en a pas reparlé."
 
 #: assets/data/npcs.json
 msgid "Tilly the Lamplighter"

@@ -19,7 +19,7 @@ ice-slam | --map icecave --at 17,6 --throw 19,9 | cell=\(19, 6\) thrown=hero (\d
 ice-stand | --map icecave_lake --role paladin --level 14 --stand-still 10 --foe wendigo | struck=10/10 slowest .* | dungeon combat
 # Linnea sees to Rimefang's fire by the lake (its hall and the way down are
 # in sledge.txt).
-glass-linnea | --map frostgate --hunted rimefang --talk-to frost_linnea --lang en | said=Last Thursday Rimefang had sneezed its fire out.* | village story
+glass-linnea | --map frostgate --hunted rimefang --talk-to frost_linnea --lang en | said=Thursday, Rimefang sneezed its fire out.* | village story
 # Heard of as it was: Linnea and Pixelheim on the fire, nobody on a kill.
 glass-deed | --map frostgate --deed hunt:rimefang --talk-to frost_linnea --lang en | said=You lit Rimefang a fire.* | village story
 glass-deed-town | --map town --at 36,29 --deed hunt:rimefang --keys w,e --lang en | open=dialogue_box said=A dragon chased you down a mountain.* | town story

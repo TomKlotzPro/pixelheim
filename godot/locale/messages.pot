@@ -18773,10 +18773,6 @@ msgid "Lamps to the mountain gate! I walked it last night just to see. Twice."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Last Thursday Rimefang had sneezed its fire out in its sleep, and looked very guilty about it. I lit it again. We haven't discussed it."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Last one in the fountain's it! ...You have to take the sword off first."
 msgstr ""
 
@@ -20406,6 +20402,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Three wagons up, one wagon down, and the down one's stuck. That's the Frostgate for you."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Thursday, Rimefang sneezed its fire out in its sleep. It looked very guilty. I lit it again. We haven't discussed it."
 msgstr ""
 
 #: assets/data/npcs.json

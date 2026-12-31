@@ -148,6 +148,9 @@ func test_nothing_grows_where_something_stands_or_a_way_leads() -> void:
 	var spared := 0
 	for data: MapData in _maps(true):
 		var view := _draw(data, false)
+		if view.kept == null:
+			assert_true(view.field.is_empty() and view.woods.is_empty(), "%s: a feature draws all its ground (SledgeSlope)" % data.id)
+			continue
 		var picked := _picked(view)
 		var taken := _taken(view)
 		for cell: Vector2i in taken:
