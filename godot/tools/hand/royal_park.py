@@ -293,6 +293,7 @@ def sentry_box():
         for x in range(int(round(cx - half)), int(round(cx + half)) + 1):
             u = (x - cx) / half
             c.dot(x, y0 - 14 + j, C('slate', 4 if u < -.5 else 3 if u < .1 else 2 if u < .6 else 1))
+    c.roofed((c.c // 8 == RAMP['slate']) & (yy >= y0 - 14) & (yy < y0))
     c.rect(cx - 12, y0, cx + 12, y0, C('slate', 1)); ball(c, cx, y0 - 16, 2, 2, G, (4, 4, 3, 1))
     c.map(cx - 4, y0 - 3 - 0, ['y..y..g', 'yyyyygg', '.ggggg.'], {'y': C(G, 4), 'g': C(G, 2)})
     lay(c, lambda n: (n.rect(x1 + 3, g - 44, x1 + 3, g, C('oak', 4)), n.rect(x1 + 4, g - 44, x1 + 4, g, C('oak', 2)), n.map(x1 + 1, g - 52, ['..5..', '.45..', '.453.', '.443.', '4.3.2', '.443.', '..3..'], key(slate='012345'))))

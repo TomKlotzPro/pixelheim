@@ -18,7 +18,7 @@ const PUSH := {
 	"wall": [0.2, 1.7, 0.6], "fence": [0.3, 2.0, 0.6], "roof": [0.1, 1.4, 0.4], "flowers": [0.06, 1.3],
 	"path": [-0.3, 0.25], "bridge": [-0.3, 0.2], "door": [-0.4, 0.0], "ash": [-0.3, 0.5, 0.0], "sand": [-0.22, 0.9, 0.0],
 }
-const LEAVES := 0.14
+const LEAVES := 0.2
 ## A pack's home and round it, trodden.
 const CAMP := [-0.55, 0.0]
 const CAMP_REACH := 2.3

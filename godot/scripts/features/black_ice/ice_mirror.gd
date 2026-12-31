@@ -126,6 +126,12 @@ func _gone(figure: Node2D) -> void:
 	moving.erase(figure)
 
 
+## How far along its sheet `sprite`'s `picture` has its season's look: there are
+## none under the ground.
+func _season_px(_picture: Texture2D, _sprite: Node2D) -> float:
+	return 0.0
+
+
 ## `sprite`'s picture as it is now, hung `below` its foot; `at`: where the sprite
 ## stands on the one it is a part of.
 func _draw_under(mirror: Node2D, sprite: Node2D, at: Vector2, below: float) -> void:
@@ -142,9 +148,14 @@ func _draw_under(mirror: Node2D, sprite: Node2D, at: Vector2, below: float) -> v
 		var stone := sprite as Sprite2D
 		picture = stone.texture
 		corner = stone.offset - (picture.get_size() / 2.0 if stone.centered else Vector2.ZERO) + Vector2(0, at.y)
+	var from := Vector2.ZERO
+	var season := _season_px(picture, sprite)
+	if season > 0.0:
+		from = (picture as AtlasTexture).region.position + Vector2(season, 0.0)
+		picture = (picture as AtlasTexture).atlas
 	mirror.draw_set_transform(Vector2(at.x, roundf(foot) + below), 0.0, sprite.scale * Vector2(-1.0 if sprite.get("flip_h") else 1.0, -1.0))
 	for i in ceili(-corner.y / STRIP):
 		var strip := Rect2(corner.x, -STRIP * (i + 1), picture.get_width(), STRIP)
 		var much := _shown_of(i, mirror.position)
 		if much > 0.0:
-			mirror.draw_texture_rect_region(picture, strip, Rect2(Vector2(0, strip.position.y - corner.y), strip.size), Color(1, 1, 1, much))
+			mirror.draw_texture_rect_region(picture, strip, Rect2(Vector2(from.x, from.y + strip.position.y - corner.y), strip.size), Color(1, 1, 1, much))

@@ -530,6 +530,7 @@ func _process(delta: float) -> void:
 	darkness.color = light
 	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, night(world.map)))
 	RenderingServer.global_shader_parameter_set("season", Seasons.now(GameState))
+	RenderingServer.global_shader_parameter_set("seasoned", float(Lights.under_sky(world.map)))
 	dark = Lights.darkness(light)
 	bloom.visible = GameState.settings.glow
 	_glow_copy.visible = bloom.visible

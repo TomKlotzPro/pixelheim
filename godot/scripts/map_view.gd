@@ -179,6 +179,9 @@ var clearing := {}
 var small_things := {}
 var turned_to := Vector4(0.0, 1.0, 0.0, 0.0)
 var turning: Array = []
+## Where a broad tree stands by itself, its leaves not down yet
+## (GroundLayer._shed).
+var sheds: Array[Vector2] = []
 ## Field decor that blocks: cell -> Puny World tile.
 var solid_scatter := {}
 ## The field decor the drawing grew, cell -> what (Scatter.choice): the wheat,

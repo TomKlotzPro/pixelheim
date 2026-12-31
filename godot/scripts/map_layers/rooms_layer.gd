@@ -106,7 +106,12 @@ static func _yard(view: MapView, data: MapData) -> RoomYard:
 		var root := Node2D.new()
 		root.position = piece["foot"]
 		things.add_child(root)
-		_draw(root, piece).light_mask = Lights.YARD
+		var drawn := _draw(root, piece)
+		drawn.light_mask = Lights.YARD
+		if drawn is Sprite2D and plan["land"] == "grass":  # it lies in the year, which stops at the room's walls
+			var look := (drawn as Sprite2D).texture.duplicate() as AtlasTexture
+			look.region.position.x += WorldArt.season_px(look.atlas, piece["foot"], Seasons.now(GameState))
+			(drawn as Sprite2D).texture = look
 	view.yard.stand(things)
 	view.yard.tended = not untended(view)
 	return view.yard

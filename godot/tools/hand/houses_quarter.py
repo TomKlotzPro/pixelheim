@@ -424,6 +424,7 @@ def playhouse():
     rimmed = ring & (yy < out + 4) & (far <= wide + 6)[None, :]
     c.fill(rimmed, 'thatch', np.where(yy < out + 1, 5, np.where((xx + yy) % 5 < 2, 3, 4)) - (xx > cx + 26)); c.shade(ring & (yy >= out + 4) & (yy < out + 5) & (far <= wide + 6)[None, :], -1)
     cut = ring & (yy > eave_ - 2)
+    c.roofed(ring & ~cut)
     ends = noise(c.h, c.w, 1.3, 848, 4)
     c.fill(cut, 'thatch', np.where(yy > eave_ + 2, 0, np.where(yy > eave_ - 1, np.where(ends > .6, 2, 1), np.where(ends > .4, 4, 3))) - (xx > cx + 49))
     for e in (-67, -49, -18, 18, 49, 67):  # the ribs where two sides meet
@@ -485,6 +486,7 @@ def glazed(c, m, seed, light, laid):
     tone = lit + age + up - (j == 3) - (i == 5) * (age >= 0) + ((j == 0) & (i < 3) & (age > 0))
     for name in np.unique(ramps[m]):
         c.fill(m & (ramps == name), name, np.clip(tone, 0, 5))
+    c.roofed(m)
 
 
 def bars(c, x, y, w, h, lit=True):
@@ -631,6 +633,7 @@ def cupola(c, cx, foot, half, tall, seed, glass=True):
     c.fill(m, 'woad', np.clip(np.round(light) - joint, 0, 4).astype(int))
     band = m & (foot - yy >= 3) & (foot - yy < 7)  # a belt of white ones round its foot
     c.fill(band, 'plaster', np.clip(np.round(light + .8), 1, 5).astype(int)); c.fill(band & ((turn // 9).astype(int) % 2 == 0) & (foot - yy >= 4) & (foot - yy < 6), 'water', np.clip(np.round(light), 1, 4).astype(int))
+    c.roofed(m & ~band)
     if glass:
         for f, spots in ((.38, (-52, -24, 4, 32, 58)), (.68, (-40, -8, 26))):
             for a in spots:
@@ -893,7 +896,7 @@ def tall_house_blue():
             lights(c, x, z, k, 13, 'plaster', 4, pane=3, seed=x, sill=False)
         c.rect(a - 1, z + 14, b + 1, z + 15, C('plaster', 5)); c.rect(a - 1, z + 16, b + 1, z + 16, C('woad', 0))
     cap = (yy >= y - 97) & (yy <= y - 87) & (np.abs(xx - 29.5) <= 8 + (yy - y + 97) * .95)
-    c.fill(cap, 'slate', np.where(xx < 22, 4, np.where(xx < 38, 3, 2)) - ((yy - y + 97) % 4 == 3)); c.fill(cap & ~move(cap, 0, -1), 'slate', 0)
+    c.fill(cap, 'slate', np.where(xx < 22, 4, np.where(xx < 38, 3, 2)) - ((yy - y + 97) % 4 == 3)); c.roofed(cap); c.fill(cap & ~move(cap, 0, -1), 'slate', 0)
     # ---- the stair, limewashed, up to whoever has the first floor
     rise = y - 4 * np.clip((107 - xx) // 3 + 1, 0, 9) + 1
     stair = (xx > 80) & (xx < 108) & (yy >= rise) & (yy <= y)

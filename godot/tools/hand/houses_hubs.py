@@ -305,6 +305,7 @@ def scales(cel, mask, down, across, base, seed, ramp='water', busy=.6):
     t = np.where(under <= drop, t - np.where(d, 2, 1), np.where((under == drop + 1) & d, t - 1, t))
     t = np.where(~gap & (v == SCALE[u]) & d & (u < 5), t + 1, t)
     cel.fill(mask, ramp, t)
+    cel.roofed(mask)
     return key
 
 
@@ -332,6 +333,7 @@ def hull(cel, x0, x1, top, foot, seed):
         cel.fill(m & np.isin(k, ks), ramp, np.clip(lit - down, 1, 5))
     flake = m & (noise(h, w, 8, seed + 2, 1.8) > .80) & (k < 8) & (k != 5)  # bare wood where the paint went, along the grain
     cel.fill(flake, 'timber', np.where(k < 5, 4, 3) - (xx > mid))
+    cel.roofed(m & (k < 5))
     awake = noise(h, w, 16, seed + 3, 4) > .42
     cel.shade(last, -1); cel.shade(last & awake, -1)
     cel.shade(first & awake & (k > 0) & (xx < mid + 18), 1)
@@ -628,6 +630,7 @@ def salt_long():
     f = (yy - ridge) / np.maximum(edge - ridge, 1)
     tone = 3.7 - q * .3 - (xx - 4) / 111 * 1.1 - f * .5 + (noise(c.h, c.w, 22, 25, 12) - .5) * 1.6 + (noise(c.h, c.w, 1.6, 26, 9) - .5) * 1.1
     c.fill(m, 'weed', tidy(np.clip(np.round(tone), 1, 5).astype(int), m, 1))
+    c.roofed(m)
     c.shade((yy > edge) & (yy < edge + 9) & (xx > p.x0) & (xx < p.x1), -1)
     locks(c, edge, 5, 114, 24)
     for k, deep in enumerate((.72, .46, .22)):
@@ -722,6 +725,7 @@ def lighthouse(state):
     c.fill(cap, 'red', np.select([xx + yy * .5 < 27, xx + yy * .3 < 36], [3, 2], 1) - old)
     if old:
         c.fill(cap & (noise(c.h, c.w, 5, 36, 4) > .5), 'rust', 2)
+    c.roofed(cap)
     for i in (-7, 0, 6):
         for r in range(5, 14):
             c.dot(27.5 + i * np.sqrt(max(0, 1 - ((14 - r) / 9.6) ** 2)) * 1.1, r, C('red', 1 - old))
@@ -815,6 +819,7 @@ def sheets(cel, mask, down, across, light, seed, tall=17, wide=16):
         cel.fill(mask & (kind == k), ramp, np.clip(t - (k == 2), 0, 4))
     bleed = mask & (kind > 0) & (v > tall - 2 - 7 * noise(cel.h, cel.w, 2.2, seed + 1, 40))
     cel.fill(bleed, 'rust', np.clip(t, 1, 4))
+    cel.roofed(mask)
     cel.shade((v == 1) & (r > 0) & mask, -1)
 
 
@@ -2000,6 +2005,7 @@ def stilt_hut():
     m, _, edge = straw(c, 3, 68, 10, deck - 25, 223, brows=[(cx, 13, 5)], hip=16, sun=-.4)
     green = m & (noise(c.h, c.w, 11, 224, 7) > .44) & (yy < edge - 3)
     c.c = np.where(green & (c.c // 8 == RAMP['thatch']), C('leaf', 0) + np.clip(c.c % 8 + 1, 2, 5), c.c)
+    c.roofed(m & (yy < edge - 3))
     d = leaf(c, cx, deck - 1, 'water', step=False)
     c.map(cx - 4, d[1] + 8, PIKE, CUT)
     for r in (d[1] + 4, d[3] - 5):

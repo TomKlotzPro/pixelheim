@@ -249,6 +249,9 @@ def tidy(idx, mask, times=1):
     return idx
 
 
+SLOPES = 0
+
+
 class Cel:
     """A piece on its own clear canvas. `glow`: codes shown as they are at night (a flame, a lit pane)."""
 
@@ -256,6 +259,22 @@ class Cel:
         self.w, self.h = w, h
         self.c = np.full((h, w), -1, int)
         self.glow = np.full((h, w), -1, int)
+        # what the seasons ask of it (snow.py), each as it was laid, so what is painted over it since has it no more: a roof's
+        # covering and which of its slopes it is, and what climbs a wall
+        self.roof, self.slope, self.leafy = (np.full((h, w), -1, int) for _ in range(3))
+        self.ups = {}  # and on what else looks up: {(x, y): (its code, how deep snow lies there)}
+
+    def roofed(self, mask):
+        """A slope of a roof, just covered."""
+        global SLOPES
+        SLOPES += 1
+        self.roof, self.slope = np.where(mask, self.c, self.roof), np.where(mask, SLOPES, self.slope)
+
+    def up(self, x0, x1, y, deep=1):
+        """A ledge just painted, both ends in: snow lies on it wherever nothing is painted over it afterwards."""
+        for x in range(max(0, int(x0)), min(self.w, int(x1) + 1)):
+            if 0 <= y < self.h:
+                self.ups[x, int(y)] = int(self.c[int(y), x]), deep
 
     @property
     def a(self):
@@ -307,6 +326,9 @@ class Cel:
         g = other.glow[y0 - y:y1 - y, x0 - x:x1 - x]
         self.glow[y0:y1, x0:x1] = np.where(o >= 0, g, self.glow[y0:y1, x0:x1])
         self.c[y0:y1, x0:x1] = np.where(o >= 0, o, self.c[y0:y1, x0:x1])
+        for mine, its in ((self.roof, other.roof), (self.slope, other.slope), (self.leafy, other.leafy)):
+            mine[y0:y1, x0:x1] = np.where(o >= 0, its[y0 - y:y1 - y, x0 - x:x1 - x], mine[y0:y1, x0:x1])
+        self.ups.update({(a + x, b + y): how for (a, b), how in other.ups.items()})
 
     def outline(self, code=INK):
         """The plum line round what stands (one pixel outside the shape)."""
@@ -324,12 +346,12 @@ def big(im, k=3):
     return im.resize((im.width * k, im.height * k), Image.NEAREST)
 
 
-def save(cel, path, colours=None):
-    """`path`.png: its day. `path`_lit.png: only what shines of it at night, where anything does."""
+def save(cel, path, colours=None, wide=None):
+    """`path`.png: its day. `path`_lit.png: only what shines of it at night, where anything does, in its first `wide` columns."""
     cel.image(colours).save(path + '.png')
     if (cel.glow >= 0).any():
-        lit = Cel(cel.w, cel.h)
-        lit.c = np.where(cel.a, cel.glow, -1)
+        lit = Cel(wide or cel.w, cel.h)
+        lit.c = np.where(cel.a, cel.glow, -1)[:, :lit.w]
         lit.image().save(path + '_lit.png')
 
 
@@ -380,9 +402,17 @@ def write(path, about):
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(about[n])) for n in sorted(about)) + '\n}\n')
 
 
-def pack(family, pieces, folder=WORLD, wide=1024):
+BAND = 1024  # how wide a season's part of a sheet is (shaders/season.gdshaderinc has the same)
+
+
+def pack(family, pieces, folder=WORLD, wide=BAND, year=()):
     """A family's sheet: assets/world/`family`.png, _lit.png and .json. `pieces`: {name: (cel or [cel, one a frame], facts)}.
-    `facts` are in the piece's own pixels, at least "foot": [x, y], the middle of its base on the ground line."""
+    `facts` are in the piece's own pixels, at least "foot": [x, y], the middle of its base on the ground line.
+    `year`: the same pieces once more for each other season, {name: cel or [cel]}, side by side in the one sheet: autumn's a
+    BAND to the right of summer's, then winter's, and spring's where it has one of its own. The json tells where summer's are."""
+    if not year:
+        from snow import year as seasons
+        year = seasons(family, pieces)
     os.makedirs(folder, exist_ok=True)
     x = y = row = 0
     placed, about = [], {}
@@ -399,13 +429,17 @@ def pack(family, pieces, folder=WORLD, wide=1024):
         if x and x + w * len(cels) > wide:
             x, y, row = 0, y + row, 0
         for i, c in enumerate(cels):
-            placed.append((c, x + i * w, y))
+            placed.append((c, x + i * w, y, name, i))
         about[name] = dict({'at': [x, y, w, h], 'frames': len(cels)}, **facts)
         x, row = x + w * len(cels), max(row, h)
-    whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
-    for c, px, py in placed:
+    whole = Cel((len(year) + 1) * BAND if year else max(px + c.w for c, px, *_ in placed), y + row)
+    for c, px, py, name, i in placed:
         whole.put(c, px, py)
-    save(whole, os.path.join(folder, family))
+        for k, look in enumerate(year):
+            other = look[name][i] if isinstance(look[name], list) else look[name]
+            assert (other.w, other.h) == (c.w, c.h) and not (other.a[0].any() or other.a[-1].any() or other.a[:, 0].any() or other.a[:, -1].any()), name + ': another season of another size'
+            whole.put(other, px + (k + 1) * BAND, py)
+    save(whole, os.path.join(folder, family), wide=max(px + c.w for c, px, *_ in placed))
     write(os.path.join(folder, family + '.json'), about)
 
 
