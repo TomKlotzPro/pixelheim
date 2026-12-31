@@ -143,7 +143,7 @@ func _set_footer() -> void:
 	if calling == "":
 		say_keys("{key:register} / Esc  close")
 	else:
-		say_keys("{key:move_up}/{key:move_down}  choose      {key:interact}  %s      Esc  close" % Text.t("call this name"))
+		say_keys("{key:move_up}/{key:move_down}  choose      {key:interact}  call this name      Esc  close")
 
 
 func _hands_changed() -> void:
