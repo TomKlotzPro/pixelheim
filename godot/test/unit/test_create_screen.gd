@@ -313,6 +313,7 @@ func test_the_keys_shown_are_the_devices() -> void:
 	# Taken up while the page is open, the pad's caps take their place.
 	Controls.pad = true
 	screen._hands_changed()
+	await wait_process_frames(1)
 	caps = _caps(screen)
 	assert_does_not_have(caps, "Tab", "a pad has no Tab")
 	assert_has(caps, "Y", "the pad goes on with Y")
@@ -390,7 +391,7 @@ func test_the_skills_read_as_a_preview_not_a_choice() -> void:
 	_open()
 	screen._command(_key(KEY_RIGHT)).call()
 	assert_eq(_labels(screen._names).count("start"), 1, "the first is the one they start with")
-	assert_has(_labels(screen), "read its skills")
+	assert_has(_labels(screen.footer), "read its skills")
 
 
 ## In pencil while it is only what a name could be; as big as its room lets

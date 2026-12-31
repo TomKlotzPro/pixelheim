@@ -23,7 +23,13 @@ var ground: ColorRect
 var desk: TextureRect
 ## The open book: everything on the page is its child, in canvas pixels.
 var book: Control
-var footer: HBoxContainer
+## The keys along the desk (say_keys), laid by the time they're asked for.
+var footer: HBoxContainer:
+	get:
+		_lay_keys()
+		return footer
+## What the keys are still to say, "" once they do.
+var _keys := ""
 
 
 func _eases_in() -> bool:
@@ -69,8 +75,19 @@ func sheet(called: String) -> Control:
 
 ## The keys along the desk, those that act now (UiStyle.refooted), in its
 ## middle, or as near it as the quill and the letter lying there leave them;
-## a line too long for that and the letter is put away.
+## a line too long for that and the letter is put away. Laid once, at the
+## frame's end: a page opening says them again as its rows and words settle.
 func say_keys(line: String) -> void:
+	if _keys == "":
+		_lay_keys.call_deferred()
+	_keys = line
+
+
+func _lay_keys() -> void:
+	if _keys == "":
+		return
+	var line := _keys
+	_keys = ""
 	footer = UiStyle.refooted(self, footer, line)
 	footer.custom_minimum_size.x = 0.0
 	if footer.get_combined_minimum_size().x > Touch.DESIGN.x - 18.0 - KEYS:
