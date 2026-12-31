@@ -349,10 +349,10 @@ func _jobs_here() -> Array[String]:
 	return Economy.jobs_here(GameState.world.map_id, GameState.settlement.house.get("workbench", false))
 
 
-## The town gate, when it's known and the hero is away from town: where the
-## guide row travels.
+## The town gate, when it's known and the hero is away from town, and in no
+## dungeon: where the guide row travels.
 func _town_gate() -> Dictionary:
-	if GameState.world.map_id.begins_with("town"):
+	if GameState.world.map_id.begins_with("town") or Waypoints.shut(GameState.world.map_id):
 		return {}
 	for waypoint: Dictionary in Interactables.waypoints():
 		if waypoint["id"] == "town_gate" and Interactables.waypoint_usable(waypoint, GameState.world.discovered, GameState.settlement.settlers):

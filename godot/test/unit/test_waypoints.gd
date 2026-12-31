@@ -226,3 +226,27 @@ func test_the_marker_stands_on_its_cell() -> void:
 				var cell := Waypoints.cell(waypoint)
 				var middle := Waypoints.snap_point(Waypoints.mark_at(cell, px), shown)
 				assert_true(Rect2(Vector2(cell * px), Vector2(px, px)).has_point(middle), "%s at %d px a tile, stretched by %s" % [waypoint["id"], px, shown.get_scale().x])
+
+
+## Tom, 2026-12-31: once in a dungeon, nobody is anywhere else by the map.
+func test_no_waypoint_takes_anyone_out_of_a_dungeon() -> void:
+	for dungeon_id: String in Depths.dungeons():
+		for floor_entry: Dictionary in Depths.floors(dungeon_id):
+			assert_true(Waypoints.shut(floor_entry["mapId"]), floor_entry["mapId"])
+	assert_true(Waypoints.shut(Depths.deep_id("vault", 40, 3)), "nor out of the deep under the Vault")
+	assert_true(Waypoints.shut(SledgeRun.MAP), "nor off the sledge")
+	for waypoint: Dictionary in Interactables.waypoints():
+		assert_false(Waypoints.shut(waypoint["mapId"]), waypoint["id"])
+	for room: String in ["town_inn", "town_house", "keep", "observatory"]:
+		assert_false(Waypoints.shut(room), room)
+
+
+## Tom, 2026-12-31: one more for the castle, once it is theirs.
+func test_the_castle_is_a_waypoint_once_it_stands() -> void:
+	var settlement := SettlementState.new()
+	assert_eq(Crowning.waypoints(settlement), [], "nothing said of it before")
+	settlement.house = {"owned": true, "tier": Crowning.CASTLE}
+	var castle: Dictionary = Routes.every_waypoint(settlement).filter(func(waypoint: Dictionary) -> bool: return waypoint["id"] == "castle")[0]
+	var town := MapData.load_tiered("town", Town.projects_through(4), Crowning.CASTLE)
+	assert_true(town.portals.has(Waypoints.cell(castle)), "its flag on the door")
+	assert_true(town.is_walkable(Waypoints.landing(castle)), "set down on the esplanade")

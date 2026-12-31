@@ -25,6 +25,16 @@ static func lives_in_castle(settlement: SettlementState) -> bool:
 	return Town.house_tier(settlement.house.get("owned", false), int(settlement.house.get("tier", 1))) >= CASTLE
 
 
+## Its steps as a waypoint (Routes.every_waypoint), none said of before it stands.
+static func waypoints(settlement: SettlementState) -> Array:
+	if not lives_in_castle(settlement):
+		return []
+	return [{
+		"id": "castle", "name": Text.t("Your castle"), "mapId": "town",
+		"at": {"x": Yards.CASTLE.x, "y": Yards.CASTLE.y}, "arrival": {"x": Yards.CASTLE.x, "y": Yards.CASTLE.y + 2},
+	}]
+
+
 ## The answer they gave, one of `answers`; {} before the crown.
 static func answer(seen: Array[String]) -> Dictionary:
 	for one: Dictionary in Town.crowning()["answers"]:

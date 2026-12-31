@@ -283,10 +283,10 @@ static func waypoints(settlement: SettlementState) -> Array:
 	return out
 
 
-## Every waypoint the map lists: the data's (Interactables) and the
-## waystations built.
+## Every waypoint the map lists: the data's (Interactables), the waystations
+## built, and the hero's castle.
 static func every_waypoint(settlement: SettlementState) -> Array:
-	return Interactables.waypoints() + waypoints(settlement)
+	return Interactables.waypoints() + waypoints(settlement) + Crowning.waypoints(settlement)
 
 
 ## Where the ember lamps burn (PIX-323 heals the land round them): each

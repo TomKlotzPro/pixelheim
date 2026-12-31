@@ -113,6 +113,9 @@ func travel_to(waypoint: Dictionary) -> void:
 	if world.night.barred() != "":
 		world.messages.flash(world.night.barred())
 		return
+	if Waypoints.shut(world.map.id):
+		world.messages.flash(Waypoints.shut_line())
+		return
 	world.hud.hints.hint_learnt("way_back")
 	Sound.play("travel")
 	var arrival := Vector2i(int(waypoint["arrival"]["x"]), int(waypoint["arrival"]["y"]))

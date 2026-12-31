@@ -36620,6 +36620,10 @@ msgstr ""
 msgid "Unstaffed: no one keeps this post yet"
 msgstr ""
 
+#: scripts/waypoints.gd
+msgid "Waypoints don't work inside a dungeon: walk out first."
+msgstr ""
+
 #: scripts/ways.gd
 msgid "A big room, a cold hearth, nine empty slates. It's waiting for somebody with four legs."
 msgstr ""
