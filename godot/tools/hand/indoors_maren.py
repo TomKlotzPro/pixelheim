@@ -1194,6 +1194,37 @@ def cushion_cat():
     return done(c, 13, cells=[1, 1], flat=True)
 
 
+def rug_story():
+    """Where the story is told, last thing before the bell. A place each, and the book left open at the good part."""
+    c, yy, xx = canvas(110, 64)
+    q = noise(64, 110, 11, 541, 4)
+    field = (xx > 13) & (xx < 96) & (yy > 9) & (yy < 53)
+    c.rect(6, 5, 103, 58, C('ink', 0)); c.rect(6, 4, 103, 57, C('woad', 0)); c.fill(field, 'woad', 1)
+    c.fill(field & (yy % 9 == 3), 'woad', 0)                                    # its weave, in long quiet bands
+    for x0, x1, y in ((10, 99, 7), (10, 99, 55)):
+        c.rect(x0, y, x1, y, C('ivory', 2))
+    for x in (10, 99):
+        c.rect(x, 7, x, 55, C('ivory', 2))
+    for x in (17, 92):                                                        # a row of diamonds down each end
+        for y in range(14, 51, 9):
+            c.map(x - 2, y - 2, ['..o..', '.owo.', 'ow.wo', '.owo.', '..o..'], {'o': C('straw', 1), 'w': C('ivory', 2)})
+    for y in range(5, 58, 2):
+        n = 2 + (y * 7) % 3
+        c.rect(6 - n, y, 5, y, C('ivory', 2 if y % 4 else 1)); c.rect(104, y, 103 + n, y, C('ivory', 2 if y % 4 else 1))
+    for x, y in ((30, 21), (32, 43), (57, 47), (55, 25)):                       # sat thin, in a half ring: a few threads show
+        c.fill(field & (np.hypot((xx - x) / 13, (yy - y) / 8) < 1) & (yy % 3 == 1) & (q > .42), 'woad', 2)
+    for x, y, ramp, t in ((30, 20, 'straw', 1), (32, 42, 'moss', 2), (57, 46, 'ivory', 2)):
+        r = np.hypot((xx - x) / 7.4, (yy - y) / 4.4)
+        c.fill(move(r < 1, 0, 2), ramp, max(t - 2, 0)); c.fill(move(r < 1, 0, 1), ramp, t - 1); c.fill(r < 1, ramp, t); c.fill((r < 1) & ~move(r < 1, 0, 1), ramp, t + 1)
+        c.rect(x - 1, y, x, y, C(ramp, t - 1)); c.dot(x, y + 1, C(ramp, t + 1))
+    lay(c, lambda n: n.map(74, 36, ['.55555.555555.', '554444543ggg45', '54kk445.gGGg45', '544444543gyg45', '54kkk4543ggg45', '544444544bbb45', '54kk4454bbbb45', '55555545555555', 'rRRRRRkRRRRRRr'],
+          {'5': C('ivory', 4), '4': C('ivory', 3), '3': C('ivory', 2), '.': C('ivory', 4), 'k': C('hide', 2), 'g': C('grass', 2), 'G': C('grass', 3), 'y': C('red', 2), 'b': C('blue', 2), 'r': C('wine', 1), 'R': C('wine', 2)}), line=('ink', 1))
+    a, b = xx - 6, yy - 49                                                    # one corner folds over, whatever is put on it
+    c.fill((a >= 0) & (a < 11) & (b > -2) & (b < a + 1), 'ink', 0); c.c = np.where((b > a) & (yy > 48) & (xx < 17), -1, c.c)
+    c.fill((a >= 0) & (a < 10) & (b >= 0) & (b <= a), 'woad', 2); c.fill((a >= 0) & (a < 10) & (b == a), 'woad', 3); c.fill((a > 2) & (a < 10) & (b >= 0) & (b < a - 1) & (yy % 3 == 0), 'woad', 1)
+    return done(c, 54, cells=[6, 4], flat=True)
+
+
 def dragon_play():
     """For the play. It is three sacks, a curtain and a soap box, takes four to walk, and has been told to look fierce."""
     c, yy, xx, cx, y1 = piece(3, 1, 16)
@@ -1274,7 +1305,7 @@ PIECES = {
     'wall_drawings': wall_drawings, 'map_reach': map_reach, 'board_frogs': board_frogs, 'desk_teacher': lambda: burning(desk_teacher, 4, 2, 1),
     'form_small': lambda: form(2, 501, 'fs0'), 'form_middle': lambda: form(6, 511, 'o-z'), 'form_tall': lambda: form(11, 521, '-s-'),
     'stove_tiles': lambda: stand([stove_tiles(i) for i in range(6)], 2, 1, flame=[16, 44], burns='hearth'), 'globe_bitten': globe_bitten,
-    'bucket_leak': lambda: stand([bucket_leak(i) for i in (0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 6)], 1, 1, fps=9), 'pegs_low': pegs_low, 'shoes_row': shoes_row, 'window_beans': lambda: window_school(True), 'window_finds': lambda: window_school(False), 'cushion_cat': cushion_cat, 'dragon_play': dragon_play,
+    'bucket_leak': lambda: stand([bucket_leak(i) for i in (0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 6)], 1, 1, fps=9), 'pegs_low': pegs_low, 'shoes_row': shoes_row, 'window_beans': lambda: window_school(True), 'window_finds': lambda: window_school(False), 'cushion_cat': cushion_cat, 'rug_story': rug_story, 'dragon_play': dragon_play,
     'shelf_slates': shelf_slates, 'hopscotch_floor': hopscotch_floor,
 }
 
