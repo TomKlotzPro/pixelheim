@@ -127,6 +127,10 @@ func _make(kind: String, view: SubViewport) -> Screen:
 		"shop":
 			# The general store's counter, as talking to its keeper opens it.
 			GameState.trade.stall_shop = Economy.shop_at("town_shop")
+		"postcard":
+			var table := PostcardScreen.new()
+			table.picture = Image.create_empty(280, 172, false, Image.FORMAT_RGB8)
+			return table
 	return load("res://scripts/%s_screen.gd" % kind).new()
 
 
@@ -155,7 +159,7 @@ func test_the_saves_screen_fits_with_saves_it_cant_read() -> void:
 func test_every_screen_fits_every_view() -> void:
 	var kinds: Array[String] = [
 		"title", "create", "pause", "options", "journal", "inventory", "stats", "skills", "codex", "map", "shop",
-		"changelog", "bank", "town_hall", "council", "pets", "bounty", "home", "ring_toss",
+		"changelog", "bank", "town_hall", "council", "pets", "bounty", "home", "ring_toss", "postcard", "postcards",
 	]
 	var out := await _fits(kinds)
 	assert_eq(out.size(), 0, "\n".join(out))
@@ -167,7 +171,7 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 	GameState.settings.large_text = true
 	# And every card that reads in it (PIX-477, PIX-483): it keeps its size.
 	# And the descriptions that grow with it (PIX-484): the pack's, the journal's.
-	var kinds: Array[String] = ["stats", "skills", "codex", "shop", "bank", "town_hall", "council", "pets", "bounty", "home", "inventory", "journal", "ring_toss"]
+	var kinds: Array[String] = ["stats", "skills", "codex", "shop", "bank", "town_hall", "council", "pets", "bounty", "home", "inventory", "journal", "ring_toss", "postcard"]
 	var out := await _fits(kinds)
 	GameState.settings.large_text = before
 	assert_eq(out.size(), 0, "\n".join(out))

@@ -58,6 +58,8 @@ func _open() -> void:
 		card.country = Postcards.thanks()["from"]
 		card.line = Postcards.thanks()["say"]
 		card.stamp = Vector2i.ZERO
+	# In a view of its own, larger than the screen: what must fit there is `_laid`.
+	card.set_meta(Layout.DECOR, true)
 	_view = SubViewport.new()
 	_view.size = Postcards.SIZE
 	_view.transparent_bg = true

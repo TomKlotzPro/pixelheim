@@ -15,7 +15,7 @@ func step_card_line(h: Harness) -> void:
 	for screen: Node in h.world.get_children():
 		if screen is PostcardScreen:
 			screen.write()
-			screen.field.text = h.flags.value("--card-line")
+			screen.field.text = h.flags.value("--card-line").replace("_", " ")
 			await h.get_tree().process_frame
 			screen._written()
 			await DesktopLook.drawn(h)

@@ -9,7 +9,7 @@ extends Control
 const DIR := "res://assets/ui/postcard/"
 const PX := 4.0
 ## Where things lie, in its own pixels: the stamp's corner, its size, the middle of the postmark's ring on the card and
-## in its picture, the foot of the name, the line's box.
+## in its picture (over the disc its words are read on), the foot of the name, the line's box.
 const STAMP := Vector2(396, 7)
 const STAMP_SIZE := Vector2(46, 56)
 const RING := Vector2(385, 44)
@@ -131,7 +131,8 @@ static func split(text: String, count: int) -> PackedStringArray:
 	return best
 
 
-## A place's great letters: the tallest cut, on as many rows as it takes, that GREAT_MOST holds: {tall, rows}.
+## A place's great letters: the tallest cut, on as many rows as it takes, that GREAT_MOST holds: {tall, rows, feet (from
+## the first's top, an accent given room under the row over it), high}.
 static func great(text: String) -> Dictionary:
 	var cuts: Dictionary = doc()["great"]
 	var spoken := spelt(text)
@@ -139,8 +140,14 @@ static func great(text: String) -> Dictionary:
 	for tall: String in cuts:
 		for count in [1, 2, 3]:
 			var rows: Array = Array(split(spoken, count)).map(func(one: String) -> Dictionary: return row(one, cuts[tall], cuts[tall]))
-			out = {"tall": int(tall), "rows": rows}
-			if rows.all(func(one: Dictionary) -> bool: return one["wide"] <= GREAT_MOST.x) and rows.size() * int(tall) * 1.16 <= GREAT_MOST.y:
+			var feet: Array[float] = []
+			var high := 0.0
+			for one: Dictionary in rows:
+				var top: float = one["letters"].map(func(letter: Array) -> float: return letter[1].y).min() if not feet.is_empty() else 0.0
+				high += int(tall) * 1.16 + maxf(0.0, -top - int(tall) * 1.08)
+				feet.append(high - int(tall) * 0.08)
+			out = {"tall": int(tall), "rows": rows, "feet": feet, "high": high}
+			if rows.all(func(one: Dictionary) -> bool: return one["wide"] <= GREAT_MOST.x) and high <= GREAT_MOST.y:
 				return out
 	return out
 
@@ -148,11 +155,10 @@ static func great(text: String) -> Dictionary:
 ## Where each of the great letters stands on the card, its foot: [place in the sheet, corner].
 func _great_at() -> Array[Array]:
 	var set_in := great(place)
-	var lead := float(set_in["tall"]) * 1.16
 	var out: Array[Array] = []
 	for i: int in set_in["rows"].size():
 		var one: Dictionary = set_in["rows"][i]
-		var from := Vector2(GREAT.x - one["wide"] / 2.0, GREAT.y + (i + 0.5 - set_in["rows"].size() / 2.0) * lead + int(set_in["tall"]) / 2.0).round()
+		var from := Vector2(GREAT.x - one["wide"] / 2.0, GREAT.y - set_in["high"] / 2.0 + set_in["feet"][i]).round()
 		for letter: Array in one["letters"]:
 			out.append([letter[0], from + letter[1]])
 	return out
@@ -186,16 +192,17 @@ func _draw() -> void:
 
 func _draw_front() -> void:
 	if frame == "greetings":
-		_say(greeting, Vector2(34, GREAT.y - great(place)["rows"].size() * float(great(place)["tall"]) * 0.58 - 14), Book.hand(), 132, UiStyle.CREAM, 26)
+		_say(greeting, Vector2(34, GREAT.y - great(place)["high"] / 2.0 - 14), Book.hand(), 132, UiStyle.CREAM, 26)
 	else:
 		_front.draw_texture_rect(art(frame), Rect2(Vector2.ZERO, size), false)
 		_draw_name()
 	_lay(_front, art("stamps"), STAMP, Rect2(Vector2(stamp) * STAMP_SIZE, STAMP_SIZE))
 	var mark := art("postmark")
-	var ink := Color(UiStyle.CREAM, 0.92) if _is_dark() else Color(BLACK, 0.86)
-	_lay(_front, mark, RING - RING_IN, Rect2(Vector2.ZERO, mark.get_size()), ink)
+	var half := mark.get_size() * Vector2(1.0, 0.5)
+	_lay(_front, mark, RING - RING_IN, Rect2(Vector2(0, half.y), half), Color(UiStyle.CREAM, 0.88))
+	_lay(_front, mark, RING - RING_IN, Rect2(Vector2.ZERO, half), Color(UiStyle.CREAM, 0.95) if _is_dark() else Color(BLACK, 0.86))
 	for i in struck.size():
-		_say(struck[i], RING + Vector2(-20, -1.5 + i * 8.5), UiStyle.bold_font(true), 30, ink, 0, 40)
+		_say(struck[i], RING + Vector2(-20, -1.5 + i * 8.5), UiStyle.bold_font(true), 32, BLACK, 0, 40)
 	_draw_foot()
 
 
@@ -226,7 +233,7 @@ func _draw_foot() -> void:
 	var px := line_size(line)
 	if line != "":
 		_front.draw_string(Book.hand(), line_at(px), line, HORIZONTAL_ALIGNMENT_LEFT, -1, px, ink)
-	var whose := "Pixelheim %s" % SaveCodec.game_version()
+	var whose := " ".join(["Pixelheim", SaveCodec.game_version()])
 	var small := UiStyle.body_font(true)
 	_front.draw_string(small, Vector2(size.x - 72 - small.get_string_size(whose, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x, LINE.get_center().y * PX + 14), whose, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(ink, 0.72))
 

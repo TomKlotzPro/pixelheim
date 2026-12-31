@@ -18,6 +18,7 @@ var far := false
 var alone := false
 var _at := Vector2.ZERO
 var _finder: Control
+var _keys: Control
 var _taking := false
 ## What was put away: [node, property, as it was].
 var _put_away: Array[Array] = []
@@ -42,6 +43,8 @@ func _open() -> void:
 	for foe: Node in get_tree().get_nodes_in_group("mobs"):
 		for words: Control in foe.find_children("*", "Control", true, false):
 			_put(words, "visible", false)
+	# Nor the line of light round whoever is behind something (SeenThrough), till the world runs again.
+	RenderingServer.global_shader_parameter_set("seen_from", Vector4.ZERO)
 	far = rig.back > 0.5
 	_at = _hero()
 	_finder = Control.new()
@@ -51,8 +54,21 @@ func _open() -> void:
 	_finder.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_finder.draw.connect(_draw_finder)
 	add_child(_finder)
-	add_child(UiStyle.screen_footer("{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  frame      {key:stand_back}  near or far      {key:step_out}  hero in or out      {key:interact}  take it      Esc  close"))
+	_say_keys()
 	_stand()
+
+
+func _say_keys() -> void:
+	if _keys != null:
+		_keys.queue_free()
+	_keys = UiStyle.plated_footer("{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  frame      {key:stand_back}  near or far      {key:step_out}  hero in or out      {key:interact}  take it      Esc  close", Vector2(640, 660))
+	var keys := _keys
+	keys.resized.connect(func() -> void: keys.position.x = roundf(640.0 - keys.size.x / 2.0))
+	add_child(keys)
+
+
+func _hands_changed() -> void:
+	_say_keys()
 
 
 func _put(node: Object, what: String, value: Variant) -> void:

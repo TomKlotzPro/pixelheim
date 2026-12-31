@@ -65,6 +65,11 @@ func _post_row(index: int, x: float, mid: float) -> float:
 	return journal.list.write_name(String(entry["addressed"]), x + marks["name"][0], mid, marks["name"][2])
 
 
+## The cork board over the courier's table, the cards they sent on it.
+func show_cards() -> void:
+	journal.open_over(PostcardsScreen.new())
+
+
 ## The chosen piece: sealed, what its outside says (a courier never reads
 ## the post); delivered, its words beside its sender's face, and what was
 ## said as it was handed over. Its thread, and where it goes or went.

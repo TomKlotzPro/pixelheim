@@ -1,5 +1,5 @@
 """The postcards one sends of a place (scripts/postcard.gd): five frames, the stamp, the postmark's ring, the viewfinder's
-corners and the two cuts of the lettering, into assets/ui/postcard/ with postcard.json, that says where each letter lies.
+corners, the cork board and the two cuts of the lettering, into assets/ui/postcard/ with postcard.json, that says where each letter lies.
 A card is 450 by 300 of its own pixels, four of the saved picture's each; the picture stands in WINDOW. `greetings` is the
 title's own painting in two inks, behind the great letters.
 
@@ -86,12 +86,12 @@ def night():
     ring(im, 0, 0, W, H, BLUE[0]); ring(im, 3, 3, W - 6, H - 6, AMBER[2]); ring(im, *around(3), AMBER[2]); ring(im, *around(1), AMBER[3]); ring(im, *around(2), BLUE[0])
     rnd = random.Random(29); taken = []
     def free(x, y, r): return all(math.hypot(x - a, y - b) > r + c for a, b, c in taken)
-    big = [(6, 7), (437, 60), (5, 148), (437, 199), (14, 283), (120, 285), (326, 4), (207, 4), (434, 284)]
+    big = [(6, 7), (437, 60), (5, 148), (437, 199), (3, 244), (438, 122), (326, 4), (207, 4), (438, 268)]
     for i, (x, y) in enumerate(big):
-        rows = STAR if i in (0, 3, 5) and y > 270 or i in (4,) else SMALL; stamp_map(im, rows, x, y, AMBER[4] if i % 3 else AMBER[5]); taken.append((x + 3, y + 3, 9))
+        rows = STAR if i == 4 else SMALL; stamp_map(im, rows, x, y, AMBER[4] if i % 3 else AMBER[5]); taken.append((x + 3, y + 3, 9))
     for _ in range(900):
         x, y = rnd.randrange(5, W - 5), rnd.randrange(5, H - 5)
-        if WINDOW[0] - 5 < x < WINDOW[0] + WINDOW[2] + 4 and WINDOW[1] - 5 < y < WINDOW[1] + WINDOW[3] + 4 or not free(x, y, 6): continue
+        if WINDOW[0] - 5 < x < WINDOW[0] + WINDOW[2] + 4 and WINDOW[1] - 5 < y or not free(x, y, 6): continue   # nor where a line is written
         taken.append((x, y, 2)); im.putpixel((x, y), rnd.choice([PAPER[1], BLUE[5], BLUE[5], BLUE[4], AMBER[4]]))
     window(im); return im
 
@@ -285,6 +285,35 @@ def postmark():
     return im
 
 
+def struck():
+    """The mark over the disc its words are read on, both white."""
+    mark = postmark(); im = Image.new('RGBA', (96, 96)); im.paste(mark, (0, 0))
+    for y in range(48):
+        for x in range(96):
+            if math.hypot(x - 71.5, y - 23.5) < 17.2: im.putpixel((x, 48 + y), (255, 255, 255, 255))
+    return im
+
+
+def board():
+    """The cork the cards kept are pinned on, in its walnut frame, three of the canvas's pixels each."""
+    w, h, rail = 372, 196, 7; rnd = random.Random(12); cork = [hx(c) for c in 'a87440 bb8850 c89760 d6a970'.split()]; wood = [hx(c) for c in '241410 3e2418 5a3622 754a2e'.split()]
+    im = Image.new('RGBA', (w, h), cork[2])
+    for _ in range(620):                                                # its grain: small flat chips, never two of a tone side by side
+        x, y, k = rnd.randrange(rail, w - rail), rnd.randrange(rail, h - rail), rnd.choice([0, 1, 1, 3, 3]); a = rnd.choice([1, 2, 2, 3])
+        rect(im, x, y, a, 1, cork[k])
+        if a > 1 and k != 0: rect(im, x + rnd.choice([0, 1]), y + 1, a - 1, 1, cork[k])
+    rect(im, rail, rail, w - 2 * rail, 3, cork[0]); rect(im, rail, rail, 3, h - 2 * rail, cork[0]); rect(im, rail, rail + 3, w - 2 * rail, 1, cork[1]); rect(im, rail + 3, rail, 1, h - 2 * rail, cork[1])   # the frame's shadow on it
+    for k, c in enumerate((wood[0], wood[3], wood[2], wood[2], wood[1], wood[1], wood[0])): ring(im, k, k, w - 2 * k, h - 2 * k, c)
+    for k in range(1, rail - 1): rect(im, k, h - k - 1, w - 2 * k, 1, wood[1] if k < 4 else wood[2]); rect(im, w - k - 1, k, 1, h - 2 * k, wood[1] if k < 4 else wood[2])
+    for x, y in ((2, 2), (w - 5, 2), (2, h - 5), (w - 5, h - 5)): rect(im, x, y, 3, 3, AMBER[1]); rect(im, x, y, 2, 2, AMBER[3]); rect(im, x, y, 1, 1, AMBER[5])
+    return im
+
+
+def pin():
+    """A brass drawing pin, its shadow down and to the right."""
+    im = Image.new('RGBA', (9, 9)); stamp_map(im, ['.kkk.....', 'kFYYk....', 'kYYyk....', 'kYyyk....', '.kkks....', '...sss...', '....ss...', '.........', '.........'], 0, 0, {'k': hx('3b2412'), 'F': AMBER[5], 'Y': AMBER[4], 'y': AMBER[3], 's': (28, 18, 10, 110)}); return im
+
+
 def pack(cuts, across=2):
     """`cuts`: {name: [(letter, [pictures], wide, the top of a capital in them)]} on one sheet, each letter's pictures side by side, and where they lie."""
     boxes = {}; x = y = tall = 0; placed = []; WIDE = 1600
@@ -332,7 +361,7 @@ def small(im, tones=255): return im if im.mode != 'RGBA' else im.quantize(tones,
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, draw in {'plain': plain, 'night': night, 'crown': crown, 'sepia': sepia, 'greetings': greetings, 'stamps': stamps, 'postmark': postmark, 'finder': finder, 'painting': lambda: painting(70, 40, *WINDOW[2:])}.items(): draw().save(f'{OUT}{name}.png', optimize=True)
+    for name, draw in {'plain': plain, 'night': night, 'crown': crown, 'sepia': sepia, 'greetings': greetings, 'stamps': stamps, 'postmark': struck, 'finder': finder, 'board': board, 'pin': pin, 'painting': lambda: painting(70, 40, *WINDOW[2:])}.items(): draw().save(f'{OUT}{name}.png', optimize=True)
     gilt, great = lettering(); doc = {'window': list(WINDOW)}
     for name, cuts in (('gilt', gilt), ('great', great)):
         sheet, boxes = pack(cuts); sheet.save(f'{OUT}{name}.png', optimize=True); doc[name] = boxes
