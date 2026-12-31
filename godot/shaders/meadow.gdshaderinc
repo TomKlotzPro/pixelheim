@@ -314,6 +314,8 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 		} else if (year == SPRING) {
 			land = land == 2 ? LAND_SPRING : min(land + 1, 4);
 		}
+	} else if (land == LAND_MIRE && year == AUTUMN && 0.7 * land_broad(px * 0.9 + 33.0).r + 0.3 * fine.r > 0.54) {
+		land = LAND_AUTUMN;  // its sedge gone over, in patches
 	}
 	float n = 0.62 * broad.r + 0.38 * fine.r;
 	if (land == LAND_SNOW) {
@@ -356,7 +358,7 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 	if ((land == LAND_MIRE || land == LAND_STUBBLE || year >= AUTUMN) && code > 7) {
 		code = 0;  // no meadow flower in the mire, nor in what burnt, nor late in the year
 	}
-	if (year == SPRING && grass && code == 0) {
+	if (year == SPRING && (grass || land == LAND_MIRE) && code == 0) {
 		// The new flowers, in drifts of one kind.
 		float blown = land_broad(middle * 0.62 + 210.0).r * 2.6 - 1.2 + fract(pick * 7.3) * 0.5;
 		code = blown < 0.0 ? 0 : land_mark(block, 32.0, vec2(16.0 + floor(land_broad(floor(middle / 160.0) * 47.0).g * 7.99), min(floor(blown * 8.0), 7.0)), pick, 1);

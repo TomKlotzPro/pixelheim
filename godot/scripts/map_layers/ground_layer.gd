@@ -295,7 +295,7 @@ static func _small(view: MapView, cell: Vector2i, tile: Vector2i) -> void:
 ## (WoodsLayer.add_wood says where), on the land's plan: the woods' and the
 ## walls' are there already (Meadow.PUSH).
 static func _shed(view: MapView) -> void:
-	var plan := view.kept.meadow_image.duplicate() as Image
+	var plan := (view.ground_plans["meadow"] as Image).duplicate() as Image
 	var origin: Vector2 = (view.ground_layer.material as ShaderMaterial).get_shader_parameter("meadow_origin")
 	for foot in view.sheds:
 		var at := Vector2i((foot - origin) / TILE * Meadow.FINE)
@@ -318,7 +318,8 @@ static func turn_year(view: MapView) -> void:
 	var looks := Seasons.now(GameState)
 	if looks.z > 0.0 and not view.sheds.is_empty():
 		_shed(view)
-	if looks != view.turned_to:
+	# (Run out before it starts again: a season's first day moves the look at every call.)
+	if view.turning.is_empty() and looks != view.turned_to:
 		view.turned_to = looks
 		view.turning = view.small_things.keys()
 	for i in mini(TURNS, view.turning.size()):
