@@ -287,7 +287,7 @@ func _raise(foe: Enemy, heavy: bool) -> void:
 
 ## A great one's shakes the ground: whoever stands near the foe it strikes has
 ## half of it.
-func _land(on: int, _counts := 1.0) -> void:
+func land(on: int, _counts := 1.0) -> void:
 	var foe := instance_from_id(on) as Enemy
 	var wide := float(row["wide"])
 	var was := dealt

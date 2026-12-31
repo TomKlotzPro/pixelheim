@@ -75,7 +75,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	world.messages.flash(Keepsakes.eat(GameState))
 	var more := int(GameState.hero.stats["maxHp"]) - most
 	if more > 0:
-		Sound.play("drink")
+		Sound.play("item_use")
 		world.fx.float_text(Text.t("+%d max HP") % more, world.player.global_position + Player.OVER, Color(1.0, 0.82, 0.5))
 	return true
 
