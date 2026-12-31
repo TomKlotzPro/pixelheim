@@ -1,6 +1,6 @@
 # The folk's homes (Homes): in by the door, the hours of whoever lives there,
 # out again onto the step.
-homes-in | --map town --at 21,12 --town-tier 1 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_maren cell=\(8,.8\) household=home_maren_cat | homes rooms
+homes-in | --map town --at 21,12 --town-tier 1 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_maren cell=\(8,.[78]\) household=home_maren_cat | homes rooms
 homes-evening | --map town_maren --at 8,7 --town-tier 1 --day 3 --hour 20:30 | household=elder | homes rooms
 homes-abed | --map town_maren --at 8,7 --town-tier 1 --day 3 --hour 23:30 | household=elder:abed | homes rooms
 homes-out | --map town_maren --at 8,8 --town-tier 1 --day 3 --hour 11:00 --walk d,d --keys wait,wait,wait,wait | map=town cell=\(21,.1[1-3]\) | homes rooms

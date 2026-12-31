@@ -7,7 +7,7 @@
       "door": [21, 10],
       "name": "Maren's house",
       "size": [20, 12],
-      "shell": "alchemist",
+      "shell": "maren",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
@@ -54,7 +54,8 @@
         }
       ],
       "reads": {"wall_map": "The Reach, drawn from memory. The coffee stain is where the Mirefen is, and she says it is about right."},
-      "bare": true
+      "bare": true,
+      "sheet": "indoors_maren"
     },
     {
       "id": "town_star",
