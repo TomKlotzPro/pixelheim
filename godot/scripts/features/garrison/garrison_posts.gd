@@ -429,15 +429,19 @@ static func hand_register(world: World) -> void:
 
 
 ## The Next line down here till the seven are told: to the nearest on this
-## floor, else to the first on another.
+## floor, else to the first on another. A quest or a bounty the hero follows
+## instead keeps it.
 func lead() -> Dictionary:
+	var followed := GameState.progression.tracked
+	if followed != "" and (Quests.by_id(followed).is_empty() or not Journal.is_main_line(Quests.by_id(followed))):
+		return {}
 	if not GameState.pack.items.has(Garrison.doc()["item"]) or Garrison.over(GameState.progression):
 		return {}
 	var world := get_tree().current_scene as World
 	if world == null or world.player == null:
 		return {}
 	var hero := world.player.global_position
-	var left := Garrison.soldiers().filter(func(one: Dictionary) -> bool: return not Garrison.relieved(one["id"], GameState.progression))
+	var left := Garrison.left(GameState.progression)
 	var rank := func(one: Dictionary) -> float: return hero.distance_to(MapView.center(Vector2i(int(one["x"]), int(one["y"])))) if one["mapId"] == view.data.id else INF
 	left.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank.call(a) < rank.call(b))
 	var seven := Garrison.soldiers().size()

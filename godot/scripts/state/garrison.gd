@@ -28,6 +28,11 @@ static func relieved(id: String, progression: ProgressionState) -> bool:
 	return LEDGER + id in progression.story_seen or String(doc()["named"]) in progression.hunted
 
 
+## Whoever is still at his post, in the register's order.
+static func left(progression: ProgressionState) -> Array:
+	return soldiers().filter(func(one: Dictionary) -> bool: return not relieved(one["id"], progression))
+
+
 ## How many of `map_id`'s are relieved, of all seven for "".
 static func count(progression: ProgressionState, map_id := "") -> int:
 	return soldiers(map_id).filter(func(one: Dictionary) -> bool: return relieved(one["id"], progression)).size()

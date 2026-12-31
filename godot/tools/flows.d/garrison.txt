@@ -4,6 +4,8 @@
 register-found | --map keep --at 7,6 --seen hale_order_book --wait 2.5 | map=keep plate=Under the order book lay the captain.* | dungeon story
 # At his post, the right name: he goes, his lamp lights over the stair.
 watch-right | --map cellars --at 3,24 --seen hale_order_book --wait 2 --call right --keys e,e,e --wait 4 | map=cellars open=none garrison=1/3 down price 0 struck 0 | dungeon story
+# A side quest followed keeps the Next line down here, as it does everywhere.
+watch-followed | --map cellars --at 3,26 --seen hale_order_book --taken cheese_run --follow cheese_run --wait 2 --lang en | map=cellars nextsays=Hand it in to Bram.* | dungeon story
 # The wrong one: an answer that helps, and two of the Hollow Guard.
 watch-wrong | --map cellars --at 3,24 --seen hale_order_book --wait 2 --call wrong --keys e,e --wait 1 | map=cellars garrison=0/3 down price 2 struck 0 | dungeon combat
 # The portcullis: down till each of the floor's posts is relieved, on both floors.

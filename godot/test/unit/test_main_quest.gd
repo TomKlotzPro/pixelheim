@@ -75,7 +75,7 @@ func _names_something_real(step: Dictionary) -> void:
 			# Since the letters (PIX-253) the relics come in the story's order.
 			assert_false(step.get("optional", false), "%s: the relics are the story" % step["id"])
 		"relieved":
-			assert_false(Garrison.soldiers(step["mapId"]).is_empty(), "%s: somebody there to tell" % step["id"])
+			assert_false(Garrison.soldiers().is_empty(), "%s: somebody there to tell" % step["id"])
 		"delivered":
 			assert_true(Letters.is_letter(Quests.by_id(when["questId"])), "%s: one of Maren's letters" % step["id"])
 		_:

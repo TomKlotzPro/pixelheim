@@ -68,6 +68,15 @@ func test_each_told_stays_told_and_the_last_ends_the_watch() -> void:
 	assert_true(Garrison.over(progression))
 
 
+func test_the_journal_leads_to_whoever_still_stands() -> void:
+	var step := MainQuest.step("garrison")
+	var lead := Bearing.of_step(step, _progression(), SettlementState.new(), {})
+	assert_eq([lead["map_id"], lead["cell"], lead["progress"]], ["cellars", Vector2i(3, 23), "0/7"])
+	# The first floor's three told: down to the crypt, not back to an empty post.
+	lead = Bearing.of_step(step, _progression(["relieved:dunn", "relieved:cobb", "relieved:hask"]), SettlementState.new(), {})
+	assert_eq([lead["map_id"], lead["cell"], lead["progress"]], ["cellars_crypt", Vector2i(5, 5), "3/7"])
+
+
 func test_a_wrong_name_changes_nothing_and_always_answers() -> void:
 	for one: Dictionary in Garrison.soldiers():
 		for other: Dictionary in Garrison.soldiers():
