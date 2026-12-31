@@ -208,6 +208,20 @@ func test_a_hint_past_its_moment_is_not_shown_and_stays_unseen() -> void:
 	assert_true("dodge" in GameState.settings.hints_seen)
 
 
+## The Seam Warden can't be hurt: « your next strike hits much harder » came up
+## in the middle of its charges, and said to go on striking.
+func test_no_hint_of_a_harder_blow_while_nothing_counts() -> void:
+	var great: Enemy = autofree(Enemy.new())
+	great.named = Hunts.named("seam_warden")
+	world.foes.boss = great
+	hud.hint("last_instant")
+	hud.hint("dodge")
+	assert_eq(_up(), "dodge", "how to roll is what it takes")
+	assert_false("last_instant" in GameState.settings.hints_seen, "left for a foe that can be hurt")
+	great.named = Hunts.named("greymaw")
+	assert_true(hud.hints.hint_there("last_instant"))
+
+
 ## PIX-462: the board's tip, up as the hero walked past to the hall door,
 ## came back after the hall's card, inside, where there is no board.
 func test_the_board_tip_stays_by_the_board() -> void:
