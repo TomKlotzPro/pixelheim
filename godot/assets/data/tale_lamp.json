@@ -116,7 +116,7 @@
       "look": ["auberon"],
       "who": ["auberon"],
       "pace": 30,
-      "way": [[102, 20], [98, 20, 9, "down"], [103, 20]],
+      "way": [[97, 20], [97, 26, 9, "down"], [97, 20]],
       "bows": true,
       "line": "Auberon, bowing to an empty street. He waits. He bows again."
     },

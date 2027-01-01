@@ -26,6 +26,8 @@ const WAYS := {"move_up": Vector2.UP, "move_down": Vector2.DOWN, "move_left": Ve
 ## The dark they stand in.
 const SHADE := Color(0.62, 0.62, 0.78)
 const SIGHTS_LATER := 3
+## Where what they see is told, over the dock.
+const SAID_Y := 570.0
 
 signal ended(whole: bool)
 
@@ -46,6 +48,7 @@ var _day := 0.0
 var _hushed: Array[Npc] = []
 var _hark: Control
 var _ending := -1.0
+var _plate: PanelContainer
 ## Her window has opened: the snuffer, once done, is gone.
 var _opened := false
 
@@ -88,7 +91,7 @@ func _open() -> void:
 	_hark.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_hark.draw.connect(_draw_hark)
 	add_child(_hark)
-	world.messages.flash(Tales.by_id("lamp")["words"]["sit"])
+	_say(Tales.by_id("lamp")["words"]["sit"])
 
 
 func _eases_in() -> bool:
@@ -141,7 +144,7 @@ func advance(delta: float, way := Vector2.ZERO) -> void:
 			_looked[passer.sight["id"]] += delta
 			if _looked[passer.sight["id"]] >= SEEN_S and passer.sight["id"] not in noted:
 				noted.append(passer.sight["id"])
-				world.messages.flash(passer.sight["line"])
+				_say(passer.sight["line"])
 	if not _opened and t >= LENGTH:
 		_open_window()
 	if _ending >= 0.0:
@@ -149,6 +152,26 @@ func advance(delta: float, way := Vector2.ZERO) -> void:
 		if _ending < 0.0:
 			_over(true)
 	_hark.queue_redraw()
+
+
+## What they see, in words, on a plate of the watch's own: the world's waits for
+## a screen to close. Gives back the seconds it stands.
+func _say(line: String) -> float:
+	if is_instance_valid(_plate):
+		_plate.queue_free()
+	var tag := UiStyle.plate_tag("")
+	var words := UiStyle.plate_text(line)
+	words.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_plate = UiStyle.told(tag, words)
+	words.autowrap_mode = TextServer.AUTOWRAP_OFF
+	tag.hide()
+	add_child(_plate)
+	_plate.reset_size()
+	_plate.position = Vector2(roundf((Touch.DESIGN.x - _plate.size.x) / 2.0), SAID_Y)
+	var stands := UiStyle.reading_seconds(line) + 0.5
+	var gone := _plate.create_tween()
+	gone.tween_property(_plate, "modulate:a", 0.0, 0.3).set_delay(stands)
+	return stands
 
 
 func _comes(sight: Dictionary) -> void:
@@ -170,8 +193,7 @@ func _open_window() -> void:
 		TaleLamp.put(lamp, false)
 		missed = not _in_sight(snuffer.glass, SEEN))
 	snuffer.gone.connect(func() -> void:
-		world.messages.flash(Tales.by_id("lamp")["words"]["missed" if missed else "leeks"])
-		_ending = 1.6)
+		_ending = _say(Tales.by_id("lamp")["words"]["missed" if missed else "leeks"]))
 	world.view.props.add_child(snuffer)
 
 

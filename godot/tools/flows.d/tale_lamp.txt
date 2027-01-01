@@ -4,7 +4,7 @@ lamp-asked | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp --talk-to
 # Put off: nothing is begun.
 lamp-put-off | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp --talk-to tilly --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
 # Watched to its end: the window seen at ten past, the lamp out, and the widow next.
-lamp-watched | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch seen | tale=lamp:climb.due tale_lamp=seen;.lamp.out;.seen.cat,couple;.no.supper open=none | town story night
+lamp-watched | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch seen | tale=lamp:climb.due tale_lamp=seen;.lamp.out;.seen.cat,couple,auberon;.no.supper open=none | town story night
 # Looking the other way as it goes: told so, and on all the same.
 lamp-missed | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch missed | tale=lamp:climb.due tale_lamp=missed;.* open=none | town story night
 # Left half-way: nothing is lost, and the cart still hides whoever comes back.
