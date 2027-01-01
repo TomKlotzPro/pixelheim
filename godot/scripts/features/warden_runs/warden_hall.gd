@@ -22,6 +22,7 @@ const CRACKS := {
 const CRYSTAL := Color(0.42, 0.72, 1.0)
 const CRACK_REACH := 78.0
 const FAINT := 0.3
+const DIM := Color(0.42, 0.38, 0.36)
 ## The rest room, in cells: what stands in it, [family, piece, where]; it was
 ## left as it was for supper, five places.
 const REST := [
@@ -111,7 +112,7 @@ func _crack(wall: Dictionary) -> void:
 		_days.append(light)
 		light.set_meta("most", 0.8)
 		_hill = glows[0]
-	out.set_meta("glows", [glows[0], light, light.get_meta("most", light.get_meta("energy"))])
+	out.set_meta("glows", [glows[0], light, light.get_meta("most", light.get_meta("energy")), out.get_child(0)])
 	_glow_in_turn(wall)
 	if not GameState.settings.reduce_motion:
 		out.add_child(_blown((told["crack"] as Vector2) * TILE + blows * 18.0, blows, Color(0.86, 0.78, 0.68, 0.7), 5, 4.0))
@@ -126,6 +127,7 @@ func _glow_in_turn(wall: Dictionary) -> void:
 	var glows: Array = _shown[wall["id"]].get_meta("glows")
 	var share := 1.0 if WardenRun.gives(view.data.id, wall) else FAINT
 	(glows[0] as CanvasItem).self_modulate.a = share
+	(glows[3] as CanvasItem).self_modulate = Color.WHITE if share == 1.0 else DIM
 	for named: String in ["most", "energy"]:
 		(glows[1] as Node).set_meta(named, float(glows[2]) * share)
 

@@ -117,6 +117,7 @@ func _point(beat: float) -> void:
 	var asked: bool = bearing.has("over") and bearing["map_id"] == world.map.id
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
 	var was := visible and pointing and not arrow_over
+	var stood := visible and pointing and arrow_over
 	# In sight past a pack's ground it isn't there yet: on it leads, round them.
 	var seen := area.grow(-SEEN if was else 0.0).has_point(on_screen) and not behind and not _past_a_pack(target)
 	arrow_over = target != Vector2.INF and seen and (watering or asked or gathering and maxi(absi(off.x), absi(off.y)) > 1)
@@ -126,7 +127,9 @@ func _point(beat: float) -> void:
 	# By something on the ground, it comes in there: it is led along the edge alone.
 	if arrow_over or behind or not was:
 		beat = INF
-		if not was:
+		# Once, as it comes: over a patch it began again at every frame and was
+		# never seen.
+		if not was and not (stood and arrow_over):
 			modulate.a = 0.0
 	var share := 1.0 - exp(-SLIDES * beat)
 	_foot = lerpf(_foot, area.end.y, share)

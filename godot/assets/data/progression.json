@@ -274,8 +274,8 @@
       "brief": "Wren lost her stable to the fire and walks travellers' horses by the gate.",
       "objective": {"kind": "deliver", "itemId": "wolf_pelt", "count": 2, "label": "Wolf pelts brought"},
       "reward": {"gold": 0, "xp": 20},
-      "where": "In the Whispering Forest, by an old tent under the village's east wall.",
-      "accepted": "They den where the forest starts, by an old tent under the village's east wall. Mind their teeth.",
+      "where": "In the Whispering Forest, right under the village's east wall.",
+      "accepted": "They den where the forest starts, right under the village's east wall. Mind their teeth.",
       "completed": "Leather enough! The post stands by the north road - the square is a whistle away now."
     },
     {
@@ -1248,7 +1248,7 @@
           {
             "id": "order_book",
             "when": {"kind": "seen", "sceneId": "hale_order_book"},
-            "text": "Read Hale's order book in his hall",
+            "text": "Read Hale's order book",
             "hint": "Captain Hale's hall is behind the keep's door at Greyhold. Ulla says his order book is still on his table."
           },
           {
@@ -1457,7 +1457,7 @@
       {"id": "fires", "text": "Carry water from the well to the burning homes ({fires})", "textBucket": "Pour the bucket on a burning home ({fires})"},
       {
         "id": "embers",
-        "text": "Embers swarm the square: drive them off ({key:skill_1} for your skill)",
+        "text": "Embers swarm the square: drive them off (key {key:skill_1}: your skill)",
         "textHeal": "Embers swarm the square: strike them down ({key:attack}) and mend between blows ({key:skill_1})"
       }
     ],

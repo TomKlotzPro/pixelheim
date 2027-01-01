@@ -56,7 +56,7 @@ func _open() -> void:
 func _ask() -> void:
 	var on := sheet("said")
 	art.lay(on, "register/slip")
-	BookSheet.write(on, "\"%s\"" % Garrison.soldier(calling)["says"], marks["asks"], [20, 19, 18, 17, 16], UiStyle.INK, false, "center")
+	BookSheet.write(on, Text.t("\"%s\"") % Garrison.soldier(calling)["says"], marks["asks"], [20, 19, 18, 17, 16], UiStyle.INK, false, "center")
 
 
 func _relieved(one: Dictionary) -> bool:
