@@ -168,7 +168,8 @@ static func built(id: String) -> Dictionary:
 ## post (`post`, the hero's; none: not yet), the work it comes `after`
 ## built (PIX-324: the Mirefen Pass's lamp, once the Saltmere road's
 ## waystation stands), and the post house's `stations` (PIX-325) built
-## along the roads; or a scene `seen` (Hortense met on the road).
+## along the roads; or a scene `seen` (Hortense met on the road); or a till of
+## the hero's to empty, in a town of the age `tills` (Takings).
 static func work_offered(work_id: String, progression: ProgressionState, settlement: SettlementState, post: PostState = null) -> bool:
 	var entry := work(work_id)
 	# A townsfolk's wish (PIX-642): once the town stands at its age.
@@ -178,6 +179,8 @@ static func work_offered(work_id: String, progression: ProgressionState, settlem
 		return false
 	if entry.has("seen") and String(entry["seen"]) not in progression.story_seen:
 		return false
+	if entry.has("tills"):
+		return settlement.town_tier >= int(entry["tills"]) and not settlement.properties.is_empty()
 	if entry.has("route"):
 		return post != null and Routes.station_offered(post, String(entry["route"]))
 	if entry.has("stations"):
@@ -883,6 +886,11 @@ static func guard() -> Dictionary:
 ## The hero's share of the village's purse (Share).
 static func share() -> Dictionary:
 	return _data()["share"]
+
+
+## Prudence's round of the hero's tills, and what she says of it (Takings).
+static func takings() -> Dictionary:
+	return _data()["takings"]
 
 
 ## The great works the crown can order (Royal).

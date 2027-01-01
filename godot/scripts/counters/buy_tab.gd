@@ -115,8 +115,9 @@ func _deed() -> Array[Dictionary]:
 		"key": "deed:" + map_id,
 		"label": Text.t("Deed: %s") % deed["name"], "icon": "deed",
 		# The card's title names the business already.
-		"words": (Text.t("It's yours: %d gold a day, kept in its till until you open the shop. You pay a tenth less here.") if owned
-			else Text.t("Own this business: %d gold a day, kept in its till until you open the shop. And you pay a tenth less here.")) % daily,
+		"words": (Text.t("Own this business: %d gold a day, kept in its till until you open the shop. And you pay a tenth less here.") if not owned
+			else Text.t("It's yours: %d gold a day, and Prudence brings it every morning. You pay a tenth less here.") if Takings.on(GameState)
+			else Text.t("It's yours: %d gold a day, kept in its till until you open the shop. You pay a tenth less here.")) % daily,
 		"verb": Text.t("Buy the deed"), "enabled": not owned and GameState.pack.gold >= int(deed["cost"]),
 		"action": func() -> void: _after(GameState.holdings.buy_property(map_id), String(deed["sold"]) % daily, "Not enough gold."),
 	}

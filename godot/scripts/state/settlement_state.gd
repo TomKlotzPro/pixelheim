@@ -52,6 +52,9 @@ var wants := {}
 ## The hero's share of the village's purse (Share): {day, thanks, waits}; saved
 ## only once they have one.
 var share := {}
+## What Prudence brings in from the hero's tills (Takings): {day, bag, mat, brought};
+## saved only once she has gone round.
+var takings := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -77,6 +80,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.hands = data.get("hands", {}).duplicate()
 	town.wants = data.get("wants", {}).duplicate()
 	town.share = data.get("share", {}).duplicate()
+	town.takings = data.get("takings", {}).duplicate()
 	return town
 
 
@@ -113,3 +117,5 @@ func write_into(state: Dictionary) -> void:
 		state["wants"] = wants.duplicate()
 	if not share.is_empty():
 		state["share"] = share.duplicate()
+	if not takings.is_empty():
+		state["takings"] = takings.duplicate()

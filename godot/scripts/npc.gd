@@ -389,9 +389,10 @@ func _process(delta: float) -> void:
 		_mark_left = MARK_SECONDS
 		_refresh_mark()
 	if gather_at != NOWHERE:
-		# On their way somewhere too; and one with something to ask as the hero comes
-		# up (Tilly lit her next lamp, and the one after, with them at her heels).
-		if not prompted and not (mark_rank == OFFERS and world.player != null and position.distance_to(world.player.position) < WAITS_PX):
+		# On their way somewhere too, but for one who has just been to them (ClerkRound
+		# `goes`); and one with something to ask as the hero comes up (Tilly lit her
+		# next lamp, and the one after, with them at her heels).
+		if (not prompted or data.get("goes", false)) and not (mark_rank == OFFERS and world.player != null and position.distance_to(world.player.position) < WAITS_PX):
 			_walk_to_square()
 		return
 	# Whoever has E over them waits for the hero (walked up to, Bram strolled

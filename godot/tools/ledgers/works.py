@@ -56,6 +56,12 @@ def lamp_mirefen(p):
     [p.put(box(x, h, x + 1, 19), '2e4438') or p.put(box(x, h, x + 1, h + 3), '8c5c3c') for x, h in ((4, 11), (6, 13), (15, 12))]
 def post_house(p): sky(p, *DAY, ground=('e4c88c', 'c8a468')); hut(p, 3, 16, 13, 7, 5, RED); dor(p, 11, 16, 3, 5); p.rows(4, 10, ['KKKKKK', 'KwKKwK', 'KwwwwK', 'KKKKKK'], P); p.rows(14, 1, ['.....KK..', 'KK..KwwK.', 'KwKKwwKoo', 'KwwwwwwK.', '.KwwwwK..', '..KKKK...', '.KwrwK...', '..KKK....'], P); p.rows(19, 11, ['.KKK.', 'KrrrK', 'KKKKK', 'KrrrK', 'KRRRK', '.KKK.'], P)
 def pet_shop(p): sky(p, *DAY, ground=GRASS); hut(p, 2, 16, 20, 7, 6, THATCH, lean=4); dor(p, 4, 16, 3, 5, '5580ac'); p.put(box(4, 11, 7, 13), '3c2430'); p.put(box(9, 9, 21, 16), K); p.put(box(10, 10, 20, 15), '4a2c34'); p.rows(10, 10, ['..n....e..', '.nnn.neeen', 'nnnnneeeee', 'yyyyyyyyyy', 'YyYYyYyYyY'], P); p.put(box(9, 15, 21, 16), 'c88450'); p.put({(3, 18), (12, 18), (19, 17)}, 'fffaf0')
+def clerk_round(p):  # Prudence's satchel on its hook in the counting house, and the coin she tried it with
+    sky(p, 'd8c8a0', 'e4d6b0', 'ecdfbe', ground=('b88858', '94683e'), at=16); p.put(box(0, 15, 24, 16), K); p.put(box(11, 0, 13, 2), '6e4030')
+    strap = line((12, 2), (5, 9)) | line((12, 2), (19, 9)); p.put(near(strap), K); p.put(strap, 'b87844')
+    b = box(4, 8, 20, 18) - {(4, 8), (19, 8), (4, 17), (19, 17)}; p.put(near(b), K); p.put(b, 'b87844'); p.put(rim(b, 0, 1) | rim(b, 1, 0), '8c5430')
+    f = box(4, 8, 20, 13) - {(4, 8), (19, 8), (4, 12), (19, 12)}; p.put(f, 'dca468'); p.put(rim(f, 0, -1), 'f4cc94'); p.put(box(5, 13, 19, 14), '6e4030'); p.put(box(10, 11, 14, 15), K); p.put(box(11, 12, 13, 14), 'ffd864')
+    p.rows(16, 12, ['.KKKK.', 'KlyyyK', 'KyYyyK', 'KyYyYK', 'KyyYYK', '.KKKK.'], P)
 def wish_bram_fence(p):
     sky(p, *DAY, ground=GRASS, at=14); p.put(box(0, 9, 24, 12), '68a0d8'); p.put({(2, 10), (3, 10), (19, 11), (20, 11), (21, 9)}, 'dff2fa')
     p.rows(7, 0, ['...KKKKK...', '..KeeeeeK..', '.KeeeeeexK.', '.KennddexK.', '.KnnddddKK.', '.KwKdwKdK..', '.KnddDddK..', '..KnKKdK...', '..KKddKKK..', '.KbbbbbbBK.', 'KbbbbbbbbBK', 'KddKKKKddDK'], P)
@@ -136,7 +142,7 @@ def royal_gardens(p):
     p.put({(9, 18), (15, 18), (3, 18), (20, 17)}, 'dcc898')
 
 WORKS = [n for n in '''odos_store hildas_forge vexs_brewery the_inn street_lamps market_stalls thatch_cottage fountain slate_hall moss_cottage grand_avenue flower_beds
-river_bridge waystation_saltmere waystation_blackiron waystation_greyhold waystation_frostgate lamp_mirefen post_house pet_shop wish_bram_fence wish_ana_kennel wish_cat_box
+river_bridge waystation_saltmere waystation_blackiron waystation_greyhold waystation_frostgate lamp_mirefen post_house pet_shop clerk_round wish_bram_fence wish_ana_kennel wish_cat_box
 wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls muster_yard fog_bell miners_bath ferry_bench mess_table yard_stove royal_gardens'''.split()]
 
 def stamp(name):

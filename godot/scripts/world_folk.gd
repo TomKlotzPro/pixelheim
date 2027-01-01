@@ -452,19 +452,25 @@ var _ground: AStarGrid2D
 var _ground_of: MapData
 
 
-## The next cell of the shortest way from `from` to `to` over open ground,
-## round the houses, what is set out and, where there is room to, the hero a
-## cell off (their bodies are wider than one); `from` when there is no way.
+## The next cell of the way from `from` to `to`; `from` when there is none.
 func next_cell(from: Vector2i, to: Vector2i) -> Vector2i:
+	var cells := way(from, to)
+	return cells[1] if cells.size() > 1 else from
+
+
+## The shortest way from `from` to `to` over open ground, both of them in it,
+## round the houses, what is set out and, where there is room to, the hero a
+## cell off (their bodies are wider than one); [] when there is none.
+func way(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	if _ground_of != world.map:
 		_ground_of = world.map
 		_ground = Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size))
 		_ground.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	var hero := Rect2i(world.player_cell, Vector2i.ONE).grow(1)
 	_ground.fill_weight_scale_region(hero, 9.0)
-	var way := Packs.route(_ground, from, to)
+	var cells := Packs.route(_ground, from, to)
 	_ground.fill_weight_scale_region(hero, 1.0)
-	return way[1] if way.size() > 1 else from
+	return cells
 
 
 ## At most so many talk marks in sight at once (PIX-627: five "!" over the
