@@ -19941,6 +19941,34 @@ msgid "Ulla's sentry, kindly: \"Greyhold's shut. Sorry. We'd open to whoever sor
 msgstr ""
 
 #: assets/data/hands.json
+msgid "(Asleep.) No, no. Nineteen."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(He hands it back. The shelf nearly comes too.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(It has been licked. That's a no.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(It has been sat on. That's a no.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(You read it twice. It isn't about you.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "...never gets to start one. The other one does."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "...there? It's only me. I'm writing from the gate."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "A bit white. Quick."
 msgstr ""
 
@@ -19965,6 +19993,10 @@ msgid "A weathercock. They want to know where the wind is. I said outside."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "About your elixir. It was very good water."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "All ashore. Half of it's even the right way up."
 msgstr ""
 
@@ -19978,6 +20010,18 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "All sorted. I only helped a bit. Tell them I helped a lot."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "All's well! It isn't mine."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Always open. Never asleep. It's all that cheese."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Ana's always on the road. She says it's because of the dog."
 msgstr ""
 
 #: assets/data/hands.json
@@ -19997,11 +20041,23 @@ msgid "At home we carry three. Badly."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Auberon"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Bram leans on things. I think it's his job."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Bram's sheep won't go in for him"
 msgstr ""
 
 #: assets/data/hands.json
 msgid "Brin has a boat to unload before the tide"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Can't stop! Not mine!"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20017,7 +20073,7 @@ msgid "Delivered. I know what that's worth."
 msgstr ""
 
 #: assets/data/hands.json
-msgid "Each to its own pigeonhole."
+msgid "Don't wake her. Put it under the loaf."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20037,7 +20093,15 @@ msgid "Empty! Look. You can see the bottom. There's a sweet."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Even only ever gets the ends of things."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Everybody ate. Nobody ate what they asked for. They were polite."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Everybody's eaten. Have you?"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20045,7 +20109,51 @@ msgid "Fed, the lot of them. Sit down a minute."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Fenn says \"friend\". Then he says how much."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "For me? ...No. I read it twice, with feeling."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Four left gloves. I'd like a word with your fox."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Four, five... Where was I."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "From your mother. WHAT lamb?"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Gudrun"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Gudrun has a string. If your house leans, she knows."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Halt! Who goes"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "He keeps the rockets under \"repairs\"."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "He means well. He always means well."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Hear that? That's cold. Back in."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Hessa"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20053,11 +20161,39 @@ msgid "Hilda could use a second hammer"
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Hilda hammers at night! She's got a small hammer for it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Hortense has ALL the animals. The fox takes gloves. Only left ones."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "I asked for a cold one, once. I was wrong."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "I folded this seven times, the way you like."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "I haven't looked. It isn't mine, though."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "I know what this costs. Thank you."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "I liked the end. I liked it every time you did it."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "I made that. I'm paying for it twice."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "I put a grudge down at your door. I'd like it back."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20085,7 +20221,47 @@ msgid "I'll say a word for you. A short one."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "I've cleaned my boots. Please look again."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "I've found a coin. Is it THE coin?"
+msgstr ""
+
+#: assets/data/hands.json
 msgid "I've had worse at coronations."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "If it isn't a bill, it isn't mine."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "In my day they put a name on it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "In your day this came on foot. So did this one."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It hums. She hums back. Nobody knows the tune."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It isn't from Mother, so it isn't for me."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It isn't the onion. I've tried the onion too."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It was the stew. It was always the stew."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It wasn't midnight."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20093,7 +20269,31 @@ msgid "It's a shape. I'll find somebody who needs that shape."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "It's for YOU! Who else has got a bag?"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It's for you. No, YOU."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "It's gone off. Back in."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Iva makes you better. Then she makes you eat."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Kindly take your string off my wall."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Last one. I shook the sack."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Leave it on the step with the others. It isn't mine."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20105,7 +20305,51 @@ msgid "Level. You could build on that."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Little John's holding the gate. In his HANDS."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Loras is stuck on a rhyme. It's our village."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Lovely writing. It isn't for me."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Maren counts people. Every night! She counted me twice."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Master Auberon dies in all his plays. He's really good at it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Mira"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Mira makes colours. She boiled an onion, for a yellow. It smelled."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "More iron. There's always more iron."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Nan guards the well. Nobody's ever stolen it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Nell plays tag. She's always already won."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "No."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Nobody's cross! Nobody! I'm going to say it was me. Is that all right?"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20117,15 +20361,99 @@ msgid "Not fish. Thank you."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Not me! ...Tag!"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not me. I'd have to stand up straight for that."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine, child."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine, dear. Stand up straight."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine, love. Are you eating?"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine. Has whoever wrote it eaten?"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine. I could sell it back to you, though."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine. I'd have dropped it by now."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine. I'll carry it, for a price."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Not mine. I'll eat it, mind."
 msgstr ""
 
 #: assets/data/hands.json
-msgid "Not one wrong! I'm going to say it was me. Is that all right?"
+msgid "Not mine. It doesn't even rhyme."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine. That's one wrong. I've noted it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine. The goat would have eaten it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not mine. Try my sister. Gently."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not that one. The other one. No, the OTHER one."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Nothing rhymes with Pixelheim. Please stop looking."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Nothing to report. Signed, the well."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Odd says the first half. His brother says the rest. It takes AGES."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Odette"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Odette's the baker who's AWAKE."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Odo never shuts. He can't sleep, with all that cheese."
 msgstr ""
 
 #: assets/data/hands.json
 msgid "Oh. No, no. It's lovely."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Old Hessa sweeps the shrine. It hums, and she hums back."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Old Tomas says \"in my day\". About EVERYTHING."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20137,7 +20465,39 @@ msgid "One plate, as ordered. Noted."
 msgstr ""
 
 #: assets/data/hands.json
-msgid "People don't write names! They write things like \"the one who shouts\". That's EVERYBODY."
+msgid "One went out after you'd turned round. I shan't say which."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Osmund"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Osmund keeps the baths. He shuts his eyes. Everybody sings."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "People don't write NAMES! They write things like \"the one who shouts\". That's EVERYBODY."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Perrine"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Perrine bakes asleep. Her sister does the mornings."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Pip has a sack of post, and not one name on it"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Prudence"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Prudence counts coins. She was one short. ONE."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20149,7 +20509,47 @@ msgid "Quay's clear. First time since spring. Don't breathe on it."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Read it. Who is it?"
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Sela is two hands short at the inn"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Sela makes stew. She always keeps one bowl. I know where."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Sergeant: nothing to report. I was lying down."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Serra's mum is very far away, and very rich. She writes a lot."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "She does sums in her sleep. They come out right."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "She isn't lost. The dog is lost."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "She still stops under every streetlight."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "She'll only go where you go. Go on in."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "She's always running. Tell her the dark can wait."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "She's kept fifty years of letters. Here's one more."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20177,7 +20577,31 @@ msgid "Still hot. Look at that."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Tag. No tagging back, it's in writing."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Ten words exactly. I counted. I knew you would too."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That isn't..."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That was me singing. Thank you for not looking."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "That'll hold. Here."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That's Clover. She thinks you're a fence."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That's all of them. Shut it before they count us."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20186,6 +20610,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "That's burnt. We'll call it rustic."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That's from ME! Read it later. Not now!"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20213,7 +20641,35 @@ msgid "That's the same one. I was watching."
 msgstr ""
 
 #: assets/data/hands.json
-msgid "The post wants sorting, and Pip can't read it"
+msgid "The cat looks at your boots. Then it looks AWAY."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The dog's called Sergeant. He buries things. I know where."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The man whose dog outranks him."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The mayor writes everything in a big book. Even the rockets."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The one of the two who's awake."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The one who never gets to finish a"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The one with the bag. I'm right next to you."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The small hammer, please. Love, the whole street."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20222,6 +20678,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "There's a verse in this."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "There's always one bowl left. Tonight it's mine, please."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20253,6 +20713,38 @@ msgid "They're in, and they're staying in. I'm sitting on the gate."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Tilly"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Tilly lights the lamps. She runs. I can NEARLY catch her."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "To my friend. The goose read it first."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "To the lady who counts us before she sleeps. We're all in."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "To the man with a bucket and no leak."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "To the one who's holding this."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "To whoever is holding up the wall. It stands by itself. We checked."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "To whoever knitted the dog a coat. He's very hot."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Too hot. Take it away."
 msgstr ""
 
@@ -20269,11 +20761,19 @@ msgid "Two plates at a time. Don't run."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Vex puts jars out when it rains. She calls me child. I AM one."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "WALK, I said."
 msgstr ""
 
 #: assets/data/hands.json
 msgid "Wait for cherry."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Walk. They can hear a plan."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20285,7 +20785,7 @@ msgid "Watch the iron's colour."
 msgstr ""
 
 #: assets/data/hands.json
-msgid "Well, they've all got a letter. It's somebody's."
+msgid "Well, they've all got a letter. Some of them got two goes."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20297,7 +20797,91 @@ msgid "What an entrance! Shorter, next time."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Who taught him that? It wasn't me."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Whoever buried my boot: I've only the two."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Wick"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Wick shouts midnight. It isn't always midnight."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Wrong hole. It's a straight hole, mind."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Wrong thread."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Yes, it leans. I saw you looking."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You call everybody child. I'm seventy-one."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You can put the gate down now."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You collect rain. I've put some in."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You died beautifully on Saturday. Twice."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You have the mornings. Then you have the washing-up."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You said \"friend\". Then you said the price."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You said grown-ups never chase. I did. It's my knee."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You told me to rest. I've rested. May I get up?"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You told me to stand still. I was only passing."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You're in my other chair. Stay, it's warm now."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "You've got arms. I've got iron. Iron won't wait, arms can."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Your cart doesn't rattle any more. I overslept."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Your chair threw me. I'd like a word with it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Your song has forty verses. We live next door."
 msgstr ""
 
 #: assets/data/hints.json
@@ -35585,10 +36169,6 @@ msgid "Good crust. Good swing. Bram has eaten the evidence."
 msgstr ""
 
 #: assets/data/tale_bakery.json
-msgid "Gudrun"
-msgstr ""
-
-#: assets/data/tale_bakery.json
 msgid "Have you ever baked? (She looks at your hands.) No, don't tell me. Go and ask her if she minds."
 msgstr ""
 
@@ -35777,19 +36357,11 @@ msgid "One. For two."
 msgstr ""
 
 #: assets/data/tale_bakery.json
-msgid "Osmund"
-msgstr ""
-
-#: assets/data/tale_bakery.json
 msgid "Pale, and a little shy."
 msgstr ""
 
 #: assets/data/tale_bakery.json
 msgid "People ask when the courier bakes again. I say: when the sisters run out of talk. So, never."
-msgstr ""
-
-#: assets/data/tale_bakery.json
-msgid "Prudence"
 msgstr ""
 
 #: assets/data/tale_bakery.json
@@ -35862,10 +36434,6 @@ msgstr ""
 
 #: assets/data/tale_bakery.json
 msgid "There's a goose in the bakery's window. They varnished it. That's so I can't."
-msgstr ""
-
-#: assets/data/tale_bakery.json
-msgid "Tilly"
 msgstr ""
 
 #: assets/data/tale_bakery.json
@@ -36198,10 +36766,6 @@ msgstr ""
 
 #: assets/data/tale_dance.json
 msgid "My fault. I was guarding that foot. Poorly."
-msgstr ""
-
-#: assets/data/tale_dance.json
-msgid "No."
 msgstr ""
 
 #: assets/data/tale_dance.json
@@ -44332,6 +44896,14 @@ msgstr ""
 msgid "where she taps"
 msgstr ""
 
+#: scripts/features/hands/jobs/flock.gd
+msgid "%d in. There were %d."
+msgstr ""
+
+#: scripts/features/hands/sorting_screen.gd
+msgid "{key:move_left} {key:move_right}  whose    {key:interact}  post it    Esc  leave"
+msgstr ""
+
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
 msgstr ""
@@ -46086,10 +46658,6 @@ msgstr ""
 
 #: scripts/map_legend.gd
 msgid "Waypoint"
-msgstr ""
-
-#: scripts/map_legend.gd
-msgid "You"
 msgstr ""
 
 #: scripts/map_screen.gd

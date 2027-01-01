@@ -19941,6 +19941,34 @@ msgid "Ulla's sentry, kindly: \"Greyhold's shut. Sorry. We'd open to whoever sor
 msgstr "La sentinelle d'Ulla, gentiment : « Greyhold est fermé. Pardon. On ouvrirait à qui règle l'affaire de la mine de Pell, ou au bras droit d'un maire. »"
 
 #: assets/data/hands.json
+msgid "(Asleep.) No, no. Nineteen."
+msgstr "(Endormie.) Non, non. Dix-neuf."
+
+#: assets/data/hands.json
+msgid "(He hands it back. The shelf nearly comes too.)"
+msgstr "(Il la rend. L'étagère vient presque avec.)"
+
+#: assets/data/hands.json
+msgid "(It has been licked. That's a no.)"
+msgstr "(Elle a été léchée. C'est non.)"
+
+#: assets/data/hands.json
+msgid "(It has been sat on. That's a no.)"
+msgstr "(On s'est assis dessus. C'est non.)"
+
+#: assets/data/hands.json
+msgid "(You read it twice. It isn't about you.)"
+msgstr "(Vous la lisez deux fois. Ça ne parle pas de vous.)"
+
+#: assets/data/hands.json
+msgid "...never gets to start one. The other one does."
+msgstr "…n'a jamais le début. C'est l'autre qui l'a."
+
+#: assets/data/hands.json
+msgid "...there? It's only me. I'm writing from the gate."
+msgstr "…là ? Ce n'est que moi. J'écris de la porte."
+
+#: assets/data/hands.json
 msgid "A bit white. Quick."
 msgstr "Un peu blanc. Vite."
 
@@ -19965,20 +19993,36 @@ msgid "A weathercock. They want to know where the wind is. I said outside."
 msgstr "Une girouette. Ils veulent savoir où est le vent. J'ai dit dehors."
 
 #: assets/data/hands.json
+msgid "About your elixir. It was very good water."
+msgstr "Au sujet de votre élixir. C'était de la très bonne eau."
+
+#: assets/data/hands.json
 msgid "All ashore. Half of it's even the right way up."
 msgstr ""
 
 #: assets/data/hands.json
 msgid "All in. I counted twice. I fell asleep the first time."
-msgstr ""
+msgstr "Tous rentrés. J'ai compté deux fois. La première, je me suis endormi."
 
 #: assets/data/hands.json
 msgid "All of them, and not one ran. They've never respected me like that."
-msgstr ""
+msgstr "Tous, et pas un n'a couru. Moi, ils ne m'ont jamais respecté comme ça."
 
 #: assets/data/hands.json
 msgid "All sorted. I only helped a bit. Tell them I helped a lot."
-msgstr ""
+msgstr "Tout est trié. J'ai aidé un tout petit peu. Tu diras que j'ai aidé beaucoup."
+
+#: assets/data/hands.json
+msgid "All's well! It isn't mine."
+msgstr "Tout va bien ! Elle n'est pas à moi."
+
+#: assets/data/hands.json
+msgid "Always open. Never asleep. It's all that cheese."
+msgstr "Toujours ouvert. Jamais couché. C'est tout ce fromage."
+
+#: assets/data/hands.json
+msgid "Ana's always on the road. She says it's because of the dog."
+msgstr "Ana est toujours sur la route. Elle dit que c'est à cause du chien."
 
 #: assets/data/hands.json
 msgid "And no flour on it. Thank you."
@@ -19997,12 +20041,24 @@ msgid "At home we carry three. Badly."
 msgstr "Chez nous, on en porte trois. Mal."
 
 #: assets/data/hands.json
+msgid "Auberon"
+msgstr "Auberon"
+
+#: assets/data/hands.json
+msgid "Bram leans on things. I think it's his job."
+msgstr "Bram s'appuie sur les choses. Je crois que c'est son métier."
+
+#: assets/data/hands.json
 msgid "Bram's sheep won't go in for him"
-msgstr ""
+msgstr "Les moutons de Bram ne veulent pas rentrer pour lui"
 
 #: assets/data/hands.json
 msgid "Brin has a boat to unload before the tide"
 msgstr ""
+
+#: assets/data/hands.json
+msgid "Can't stop! Not mine!"
+msgstr "Pas le temps ! Pas à moi !"
 
 #: assets/data/hands.json
 msgid "Clean apron. I notice aprons."
@@ -20017,8 +20073,8 @@ msgid "Delivered. I know what that's worth."
 msgstr "Livré. Je sais ce que ça vaut."
 
 #: assets/data/hands.json
-msgid "Each to its own pigeonhole."
-msgstr ""
+msgid "Don't wake her. Put it under the loaf."
+msgstr "Ne la réveillez pas. Glissez-la sous le pain."
 
 #: assets/data/hands.json
 msgid "Early. Be quick, then."
@@ -20034,31 +20090,111 @@ msgstr "Huit chaises, deux bras, et tout le monde le veut chaud. Le tablier est 
 
 #: assets/data/hands.json
 msgid "Empty! Look. You can see the bottom. There's a sweet."
-msgstr ""
+msgstr "Vide ! Regarde. On voit le fond. Y a un bonbon."
+
+#: assets/data/hands.json
+msgid "Even only ever gets the ends of things."
+msgstr "Pair n'a jamais que la fin des choses."
 
 #: assets/data/hands.json
 msgid "Everybody ate. Nobody ate what they asked for. They were polite."
 msgstr "Tout le monde a mangé. Personne n'a mangé sa commande. Ils ont été polis."
 
 #: assets/data/hands.json
+msgid "Everybody's eaten. Have you?"
+msgstr "Tout le monde a mangé. Et vous ?"
+
+#: assets/data/hands.json
 msgid "Fed, the lot of them. Sit down a minute."
 msgstr "Tous nourris. Asseyez-vous une minute."
+
+#: assets/data/hands.json
+msgid "Fenn says \"friend\". Then he says how much."
+msgstr "Fenn dit « de grande ville ». Ça veut dire cher."
+
+#: assets/data/hands.json
+msgid "For me? ...No. I read it twice, with feeling."
+msgstr "Pour moi ? …Non. Je l'ai lue deux fois, avec émotion."
+
+#: assets/data/hands.json
+msgid "Four left gloves. I'd like a word with your fox."
+msgstr "Quatre gants gauches. J'aimerais parler à votre renard."
+
+#: assets/data/hands.json
+msgid "Four, five... Where was I."
+msgstr "Quatre, cinq… J'en étais où."
+
+#: assets/data/hands.json
+msgid "From your mother. WHAT lamb?"
+msgstr "De ta mère. QUEL agneau ?"
+
+#: assets/data/hands.json
+msgid "Gudrun"
+msgstr "Gudrun"
+
+#: assets/data/hands.json
+msgid "Gudrun has a string. If your house leans, she knows."
+msgstr "Gudrun a une ficelle. Si ta maison penche, elle le sait."
+
+#: assets/data/hands.json
+msgid "Halt! Who goes"
+msgstr "Halte ! Qui va"
+
+#: assets/data/hands.json
+msgid "He keeps the rockets under \"repairs\"."
+msgstr "Il range les fusées dans « réparations »."
+
+#: assets/data/hands.json
+msgid "He means well. He always means well."
+msgstr "Il veut bien faire. Il veut toujours bien faire."
 
 #: assets/data/hands.json
 msgid "Hear that? That's cold. Back in."
 msgstr "Vous entendez ? C'est froid. On le remet."
 
 #: assets/data/hands.json
+msgid "Hessa"
+msgstr "Hessa"
+
+#: assets/data/hands.json
 msgid "Hilda could use a second hammer"
 msgstr "Hilda aurait besoin d'un deuxième marteau"
+
+#: assets/data/hands.json
+msgid "Hilda hammers at night! She's got a small hammer for it."
+msgstr "Hilda tape la nuit ! Elle a un petit marteau exprès."
+
+#: assets/data/hands.json
+msgid "Hortense has ALL the animals. The fox takes gloves. Only left ones."
+msgstr "Hortense a TOUS les animaux. Le renard prend les gants. Que les gauches."
+
+#: assets/data/hands.json
+msgid "I asked for a cold one, once. I was wrong."
+msgstr "Un jour, j'en ai demandé un froid. J'avais tort."
+
+#: assets/data/hands.json
+msgid "I folded this seven times, the way you like."
+msgstr "J'ai plié ceci sept fois, comme vous aimez."
+
+#: assets/data/hands.json
+msgid "I haven't looked. It isn't mine, though."
+msgstr "Je n'ai pas regardé. Mais elle n'est pas à moi."
 
 #: assets/data/hands.json
 msgid "I know what this costs. Thank you."
 msgstr "Je sais ce que ça coûte. Merci."
 
 #: assets/data/hands.json
+msgid "I liked the end. I liked it every time you did it."
+msgstr "J'ai aimé la fin. Je l'ai aimée à chaque fois que vous l'avez faite."
+
+#: assets/data/hands.json
 msgid "I made that. I'm paying for it twice."
 msgstr "C'est moi qui l'ai fait. Je le paie deux fois."
+
+#: assets/data/hands.json
+msgid "I put a grudge down at your door. I'd like it back."
+msgstr "J'ai posé une rancune devant votre porte. J'aimerais la récupérer."
 
 #: assets/data/hands.json
 msgid "I shan't sing. I've been asked."
@@ -20085,16 +20221,80 @@ msgid "I'll say a word for you. A short one."
 msgstr "Je dirai un mot pour vous. Un petit."
 
 #: assets/data/hands.json
+msgid "I've cleaned my boots. Please look again."
+msgstr "J'ai nettoyé mes bottes. Regardez encore, s'il vous plaît."
+
+#: assets/data/hands.json
+msgid "I've found a coin. Is it THE coin?"
+msgstr "J'ai trouvé une pièce. Est-ce LA pièce ?"
+
+#: assets/data/hands.json
 msgid "I've had worse at coronations."
 msgstr "J'ai eu pire à des couronnements."
+
+#: assets/data/hands.json
+msgid "If it isn't a bill, it isn't mine."
+msgstr "Si ce n'est pas une facture, ce n'est pas pour moi."
+
+#: assets/data/hands.json
+msgid "In my day they put a name on it."
+msgstr "De mon temps, on mettait un nom dessus."
+
+#: assets/data/hands.json
+msgid "In your day this came on foot. So did this one."
+msgstr "De votre temps, ça venait à pied. Celle-ci aussi."
+
+#: assets/data/hands.json
+msgid "It hums. She hums back. Nobody knows the tune."
+msgstr "Ça fredonne. Elle répond. Personne ne connaît l'air."
+
+#: assets/data/hands.json
+msgid "It isn't from Mother, so it isn't for me."
+msgstr "Ce n'est pas de Mère, donc ce n'est pas pour moi."
+
+#: assets/data/hands.json
+msgid "It isn't the onion. I've tried the onion too."
+msgstr "Ce n'est pas l'oignon. J'ai essayé l'oignon aussi."
+
+#: assets/data/hands.json
+msgid "It was the stew. It was always the stew."
+msgstr "C'était le ragoût. Ça a toujours été le ragoût."
+
+#: assets/data/hands.json
+msgid "It wasn't midnight."
+msgstr "Il n'était pas minuit."
 
 #: assets/data/hands.json
 msgid "It's a shape. I'll find somebody who needs that shape."
 msgstr "C'est une forme. Je trouverai quelqu'un à qui il faut cette forme."
 
 #: assets/data/hands.json
+msgid "It's for YOU! Who else has got a bag?"
+msgstr "C'est pour TOI ! Qui d'autre a un sac ?"
+
+#: assets/data/hands.json
+msgid "It's for you. No, YOU."
+msgstr "C'est pour toi. Non, TOI."
+
+#: assets/data/hands.json
 msgid "It's gone off. Back in."
 msgstr "Il s'est éteint. On le remet."
+
+#: assets/data/hands.json
+msgid "Iva makes you better. Then she makes you eat."
+msgstr "Iva te guérit. Après, elle te fait manger."
+
+#: assets/data/hands.json
+msgid "Kindly take your string off my wall."
+msgstr "Merci de retirer votre ficelle de mon mur."
+
+#: assets/data/hands.json
+msgid "Last one. I shook the sack."
+msgstr "La dernière. J'ai secoué le sac."
+
+#: assets/data/hands.json
+msgid "Leave it on the step with the others. It isn't mine."
+msgstr "Laissez-la sur la marche, avec les autres. Elle n'est pas à moi."
 
 #: assets/data/hands.json
 msgid "Let go of the rope when the crate hangs over the cart."
@@ -20105,8 +20305,52 @@ msgid "Level. You could build on that."
 msgstr "D'aplomb. On pourrait bâtir dessus."
 
 #: assets/data/hands.json
+msgid "Little John's holding the gate. In his HANDS."
+msgstr "Petit-Jean tient la porte. Avec ses MAINS."
+
+#: assets/data/hands.json
+msgid "Loras is stuck on a rhyme. It's our village."
+msgstr "Loras cherche une rime. C'est notre village qui coince."
+
+#: assets/data/hands.json
+msgid "Lovely writing. It isn't for me."
+msgstr "Une bien jolie écriture. Ce n'est pas pour moi."
+
+#: assets/data/hands.json
+msgid "Maren counts people. Every night! She counted me twice."
+msgstr "Maren compte les gens. Tous les soirs ! Moi, elle m'a compté deux fois."
+
+#: assets/data/hands.json
+msgid "Master Auberon dies in all his plays. He's really good at it."
+msgstr "Maître Auberon meurt dans toutes ses pièces. Il fait ça très bien."
+
+#: assets/data/hands.json
+msgid "Mira"
+msgstr "Mira"
+
+#: assets/data/hands.json
+msgid "Mira makes colours. She boiled an onion, for a yellow. It smelled."
+msgstr "Mira fait des couleurs. Elle a fait bouillir un oignon, pour un jaune. Ça sentait."
+
+#: assets/data/hands.json
 msgid "More iron. There's always more iron."
 msgstr "Encore du fer. Il y a toujours encore du fer."
+
+#: assets/data/hands.json
+msgid "Nan guards the well. Nobody's ever stolen it."
+msgstr "Mémé garde le puits. Personne ne l'a jamais volé."
+
+#: assets/data/hands.json
+msgid "Nell plays tag. She's always already won."
+msgstr "Nell joue à chat. Elle a toujours déjà gagné."
+
+#: assets/data/hands.json
+msgid "No."
+msgstr "Non."
+
+#: assets/data/hands.json
+msgid "Nobody's cross! Nobody! I'm going to say it was me. Is that all right?"
+msgstr "Personne n'est fâché ! Personne ! Je vais dire que c'était moi. T'es d'accord ?"
 
 #: assets/data/hands.json
 msgid "Not a thread out of place."
@@ -20117,16 +20361,100 @@ msgid "Not fish. Thank you."
 msgstr "Pas du poisson. Merci."
 
 #: assets/data/hands.json
+msgid "Not me! ...Tag!"
+msgstr "C'est pas moi ! …Touché !"
+
+#: assets/data/hands.json
+msgid "Not me. I'd have to stand up straight for that."
+msgstr "Pas moi. Il faudrait que je me tienne droit."
+
+#: assets/data/hands.json
+msgid "Not mine, child."
+msgstr "Pas à moi, mon enfant."
+
+#: assets/data/hands.json
+msgid "Not mine, dear. Stand up straight."
+msgstr "Pas à moi, mon chou. Le dos droit."
+
+#: assets/data/hands.json
+msgid "Not mine, love. Are you eating?"
+msgstr "Pas à moi, mon cœur. Vous mangez bien ?"
+
+#: assets/data/hands.json
+msgid "Not mine. Has whoever wrote it eaten?"
+msgstr "Pas à moi. La personne qui écrit a mangé, au moins ?"
+
+#: assets/data/hands.json
+msgid "Not mine. I could sell it back to you, though."
+msgstr "Pas à moi. Mais je peux vous la revendre."
+
+#: assets/data/hands.json
+msgid "Not mine. I'd have dropped it by now."
+msgstr "Pas à moi. Je l'aurais déjà perdue."
+
+#: assets/data/hands.json
+msgid "Not mine. I'll carry it, for a price."
+msgstr "Pas à moi. Je peux la porter, contre un petit prix."
+
+#: assets/data/hands.json
 msgid "Not mine. I'll eat it, mind."
 msgstr "Pas à moi. Je le mange quand même."
 
 #: assets/data/hands.json
-msgid "Not one wrong! I'm going to say it was me. Is that all right?"
-msgstr ""
+msgid "Not mine. It doesn't even rhyme."
+msgstr "Pas à moi. Ça ne rime même pas."
+
+#: assets/data/hands.json
+msgid "Not mine. That's one wrong. I've noted it."
+msgstr "Pas à moi. Cela fait une erreur. C'est noté."
+
+#: assets/data/hands.json
+msgid "Not mine. The goat would have eaten it."
+msgstr "Pas à moi. La chèvre l'aurait mangée."
+
+#: assets/data/hands.json
+msgid "Not mine. Try my sister. Gently."
+msgstr "Pas à moi. Essayez ma sœur. Doucement."
+
+#: assets/data/hands.json
+msgid "Not that one. The other one. No, the OTHER one."
+msgstr "Pas celui-là. L'autre. Non, l'AUTRE."
+
+#: assets/data/hands.json
+msgid "Nothing rhymes with Pixelheim. Please stop looking."
+msgstr "Rien ne rime avec Pixelheim. Arrêtez de chercher, s'il vous plaît."
+
+#: assets/data/hands.json
+msgid "Nothing to report. Signed, the well."
+msgstr "Rien à signaler. Signé : le puits."
+
+#: assets/data/hands.json
+msgid "Odd says the first half. His brother says the rest. It takes AGES."
+msgstr "Impair dit la moitié. Son frère dit le reste. Ça prend DES HEURES."
+
+#: assets/data/hands.json
+msgid "Odette"
+msgstr "Odette"
+
+#: assets/data/hands.json
+msgid "Odette's the baker who's AWAKE."
+msgstr "Odette, c'est la boulangère RÉVEILLÉE."
+
+#: assets/data/hands.json
+msgid "Odo never shuts. He can't sleep, with all that cheese."
+msgstr "Odo ne ferme jamais. Il n'arrive pas à dormir, avec tout ce fromage."
 
 #: assets/data/hands.json
 msgid "Oh. No, no. It's lovely."
 msgstr "Ah. Non, non. C'est très bien."
+
+#: assets/data/hands.json
+msgid "Old Hessa sweeps the shrine. It hums, and she hums back."
+msgstr "La vieille Hessa balaie le sanctuaire. Il fredonne, et elle lui répond."
+
+#: assets/data/hands.json
+msgid "Old Tomas says \"in my day\". About EVERYTHING."
+msgstr "Le vieux Tomas dit « de mon temps ». Pour TOUT."
 
 #: assets/data/hands.json
 msgid "One for everybody! Quick, before I count it."
@@ -20137,8 +20465,40 @@ msgid "One plate, as ordered. Noted."
 msgstr "Une assiette, conforme à la commande. C'est noté."
 
 #: assets/data/hands.json
-msgid "People don't write names! They write things like \"the one who shouts\". That's EVERYBODY."
-msgstr ""
+msgid "One went out after you'd turned round. I shan't say which."
+msgstr "Une s'est éteinte quand vous avez tourné le dos. Je ne dirai pas laquelle."
+
+#: assets/data/hands.json
+msgid "Osmund"
+msgstr "Osmund"
+
+#: assets/data/hands.json
+msgid "Osmund keeps the baths. He shuts his eyes. Everybody sings."
+msgstr "Osmund tient les bains. Il ferme les yeux. Tout le monde chante."
+
+#: assets/data/hands.json
+msgid "People don't write NAMES! They write things like \"the one who shouts\". That's EVERYBODY."
+msgstr "Les gens n'écrivent pas les NOMS ! Ils mettent des trucs comme « celui qui crie ». C'est TOUT LE MONDE, ça."
+
+#: assets/data/hands.json
+msgid "Perrine"
+msgstr "Perrine"
+
+#: assets/data/hands.json
+msgid "Perrine bakes asleep. Her sister does the mornings."
+msgstr "Perrine fait le pain en dormant. Sa sœur fait les matins."
+
+#: assets/data/hands.json
+msgid "Pip has a sack of post, and not one name on it"
+msgstr "Pip a un sac de courrier, et pas un seul nom dessus"
+
+#: assets/data/hands.json
+msgid "Prudence"
+msgstr "Prudence"
+
+#: assets/data/hands.json
+msgid "Prudence counts coins. She was one short. ONE."
+msgstr "Prudence compte les pièces. Il lui en manquait une. UNE."
 
 #: assets/data/hands.json
 msgid "Put it there. No. There."
@@ -20149,12 +20509,52 @@ msgid "Quay's clear. First time since spring. Don't breathe on it."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Read it. Who is it?"
+msgstr "Lis. C'est qui ?"
+
+#: assets/data/hands.json
 msgid "Sela is two hands short at the inn"
 msgstr "Il manque deux bras à Sela, à l'auberge"
 
 #: assets/data/hands.json
+msgid "Sela makes stew. She always keeps one bowl. I know where."
+msgstr "Sela fait du ragoût. Elle garde toujours un bol. Je sais où."
+
+#: assets/data/hands.json
+msgid "Sergeant: nothing to report. I was lying down."
+msgstr "Sergent : rien à signaler. J'étais couché."
+
+#: assets/data/hands.json
+msgid "Serra's mum is very far away, and very rich. She writes a lot."
+msgstr "La maman de Serra est très loin, et très riche. Elle écrit beaucoup."
+
+#: assets/data/hands.json
+msgid "She does sums in her sleep. They come out right."
+msgstr "Elle fait des additions en dormant. Elles tombent juste."
+
+#: assets/data/hands.json
+msgid "She isn't lost. The dog is lost."
+msgstr "Elle n'est pas perdue. C'est le chien qui est perdu."
+
+#: assets/data/hands.json
+msgid "She still stops under every streetlight."
+msgstr "Elle s'arrête encore sous chaque réverbère."
+
+#: assets/data/hands.json
+msgid "She'll only go where you go. Go on in."
+msgstr "Elle ne va que là où vous allez. Entrez donc."
+
+#: assets/data/hands.json
+msgid "She's always running. Tell her the dark can wait."
+msgstr "Elle court tout le temps. Dites-lui que la nuit peut attendre."
+
+#: assets/data/hands.json
+msgid "She's kept fifty years of letters. Here's one more."
+msgstr "Elle a gardé cinquante ans de lettres. En voici une de plus."
+
+#: assets/data/hands.json
 msgid "Sheep walk away from you. So does everybody, but sheep you can aim."
-msgstr ""
+msgstr "Les moutons s'éloignent de vous. Les gens aussi, mais un mouton, ça se dirige."
 
 #: assets/data/hands.json
 msgid "Somebody else carried it. Lovely."
@@ -20177,8 +20577,32 @@ msgid "Still hot. Look at that."
 msgstr "Encore chaud. Voyez-vous ça."
 
 #: assets/data/hands.json
+msgid "Tag. No tagging back, it's in writing."
+msgstr "Touché. Et interdit de retoucher, c'est écrit."
+
+#: assets/data/hands.json
+msgid "Ten words exactly. I counted. I knew you would too."
+msgstr "Dix mots pile. Je compte toujours. Vous aussi, je crois."
+
+#: assets/data/hands.json
+msgid "That isn't..."
+msgstr "Ce n'est pas…"
+
+#: assets/data/hands.json
+msgid "That was me singing. Thank you for not looking."
+msgstr "C'était moi qui chantais. Merci de n'avoir pas regardé."
+
+#: assets/data/hands.json
 msgid "That'll hold. Here."
 msgstr "Ça tiendra. Tenez."
+
+#: assets/data/hands.json
+msgid "That's Clover. She thinks you're a fence."
+msgstr "C'est Trèfle. Elle vous prend pour une clôture."
+
+#: assets/data/hands.json
+msgid "That's all of them. Shut it before they count us."
+msgstr "Ils y sont tous. Fermez avant qu'ils nous comptent."
 
 #: assets/data/hands.json
 msgid "That's better. What did you change?"
@@ -20189,12 +20613,16 @@ msgid "That's burnt. We'll call it rustic."
 msgstr "C'est brûlé. On dira que c'est rustique."
 
 #: assets/data/hands.json
+msgid "That's from ME! Read it later. Not now!"
+msgstr "Celle-là est de MOI ! Tu la liras plus tard. Pas maintenant !"
+
+#: assets/data/hands.json
 msgid "That's it. Once more in the fire, for the water."
 msgstr "Voilà. Encore un coup de feu, pour la trempe."
 
 #: assets/data/hands.json
 msgid "That's most of them. The others will come when they're bored."
-msgstr ""
+msgstr "C'est presque tout le monde. Les autres viendront quand ils s'ennuieront."
 
 #: assets/data/hands.json
 msgid "That's the colour."
@@ -20213,8 +20641,36 @@ msgid "That's the same one. I was watching."
 msgstr "C'est le même. Je regardais."
 
 #: assets/data/hands.json
-msgid "The post wants sorting, and Pip can't read it"
-msgstr ""
+msgid "The cat looks at your boots. Then it looks AWAY."
+msgstr "Le chat regarde tes bottes. Puis il regarde AILLEURS."
+
+#: assets/data/hands.json
+msgid "The dog's called Sergeant. He buries things. I know where."
+msgstr "Le chien s'appelle Sergent. Il enterre des choses. Je sais où."
+
+#: assets/data/hands.json
+msgid "The man whose dog outranks him."
+msgstr "L'homme dont le chien est plus gradé que lui."
+
+#: assets/data/hands.json
+msgid "The mayor writes everything in a big book. Even the rockets."
+msgstr "Le maire écrit tout dans un grand livre. Même les fusées."
+
+#: assets/data/hands.json
+msgid "The one of the two who's awake."
+msgstr "Celle des deux qui est réveillée."
+
+#: assets/data/hands.json
+msgid "The one who never gets to finish a"
+msgstr "Celui qui ne finit jamais ses"
+
+#: assets/data/hands.json
+msgid "The one with the bag. I'm right next to you."
+msgstr "Toi, avec le sac. Je suis juste à côté."
+
+#: assets/data/hands.json
+msgid "The small hammer, please. Love, the whole street."
+msgstr "Le petit marteau, s'il vous plaît. Tendrement, toute la rue."
 
 #: assets/data/hands.json
 msgid "The tide leaves in a minute, with or without the crates. I'd like it without."
@@ -20225,8 +20681,12 @@ msgid "There's a verse in this."
 msgstr "Il y a un vers là‑dedans."
 
 #: assets/data/hands.json
+msgid "There's always one bowl left. Tonight it's mine, please."
+msgstr "Il reste toujours un bol. Ce soir c'est le mien, s'il vous plaît."
+
+#: assets/data/hands.json
 msgid "There's more. People keep writing. I don't know what they find to say."
-msgstr ""
+msgstr "Il y en a encore. Les gens n'arrêtent pas d'écrire. Je sais pas ce qu'ils trouvent à dire."
 
 #: assets/data/hands.json
 msgid "There."
@@ -20234,11 +20694,11 @@ msgstr "Voilà."
 
 #: assets/data/hands.json
 msgid "They got out. I think they've made a friend on the inside."
-msgstr ""
+msgstr "Ils sont ressortis. Je crois qu'ils ont quelqu'un dans la place."
 
 #: assets/data/hands.json
 msgid "They know me. That's the trouble. They know I don't mean it."
-msgstr ""
+msgstr "Ils me connaissent. C'est bien le problème. Ils savent que je ne le pense pas."
 
 #: assets/data/hands.json
 msgid "They're back. They were fed yesterday, and they're BACK."
@@ -20250,7 +20710,39 @@ msgstr "Ils ont mangé. Filez, avant qu'ils aient encore faim."
 
 #: assets/data/hands.json
 msgid "They're in, and they're staying in. I'm sitting on the gate."
-msgstr ""
+msgstr "Ils sont dedans, et ils y restent. Je suis assis sur la barrière."
+
+#: assets/data/hands.json
+msgid "Tilly"
+msgstr "Tilly"
+
+#: assets/data/hands.json
+msgid "Tilly lights the lamps. She runs. I can NEARLY catch her."
+msgstr "Tilly allume les lampes. Elle court. Je l'attrape PRESQUE."
+
+#: assets/data/hands.json
+msgid "To my friend. The goose read it first."
+msgstr "De la part d'un copain. L'oie l'a lue d'abord."
+
+#: assets/data/hands.json
+msgid "To the lady who counts us before she sleeps. We're all in."
+msgstr "À la dame qui nous compte avant de dormir. On est tous rentrés."
+
+#: assets/data/hands.json
+msgid "To the man with a bucket and no leak."
+msgstr "À l'homme qui a un seau et pas de fuite."
+
+#: assets/data/hands.json
+msgid "To the one who's holding this."
+msgstr "À la personne qui tient cette lettre."
+
+#: assets/data/hands.json
+msgid "To whoever is holding up the wall. It stands by itself. We checked."
+msgstr "À celui qui soutient le mur. Il tient tout seul. On a vérifié."
+
+#: assets/data/hands.json
+msgid "To whoever knitted the dog a coat. He's very hot."
+msgstr "À la personne qui a tricoté un manteau au chien. Il a très chaud."
 
 #: assets/data/hands.json
 msgid "Too hot. Take it away."
@@ -20269,12 +20761,20 @@ msgid "Two plates at a time. Don't run."
 msgstr "Deux assiettes à la fois. On ne court pas."
 
 #: assets/data/hands.json
+msgid "Vex puts jars out when it rains. She calls me child. I AM one."
+msgstr "Vex sort des bocaux quand il pleut. Elle m'appelle mon enfant. J'en SUIS un."
+
+#: assets/data/hands.json
 msgid "WALK, I said."
 msgstr "J'ai dit : ON MARCHE."
 
 #: assets/data/hands.json
 msgid "Wait for cherry."
 msgstr "Attendez le rouge cerise."
+
+#: assets/data/hands.json
+msgid "Walk. They can hear a plan."
+msgstr "Au pas. Un plan, ils l'entendent venir."
 
 #: assets/data/hands.json
 msgid "Warm. I've nothing to say. It's strange."
@@ -20285,8 +20785,8 @@ msgid "Watch the iron's colour."
 msgstr "Regardez la couleur du fer."
 
 #: assets/data/hands.json
-msgid "Well, they've all got a letter. It's somebody's."
-msgstr ""
+msgid "Well, they've all got a letter. Some of them got two goes."
+msgstr "Bon, tout le monde a sa lettre. Il y en a qui ont fait le tour du village."
 
 #: assets/data/hands.json
 msgid "Well. It's food."
@@ -20297,8 +20797,92 @@ msgid "What an entrance! Shorter, next time."
 msgstr "Quelle entrée ! Plus courte, la prochaine fois."
 
 #: assets/data/hands.json
+msgid "Who taught him that? It wasn't me."
+msgstr "Qui lui a appris ça ? Pas moi."
+
+#: assets/data/hands.json
+msgid "Whoever buried my boot: I've only the two."
+msgstr "À qui a enterré ma botte : je n'en ai que deux."
+
+#: assets/data/hands.json
+msgid "Wick"
+msgstr "Wick"
+
+#: assets/data/hands.json
+msgid "Wick shouts midnight. It isn't always midnight."
+msgstr "Wick crie minuit. Il n'est pas toujours minuit."
+
+#: assets/data/hands.json
+msgid "Wrong hole. It's a straight hole, mind."
+msgstr "Mauvais casier. Bien droit, remarquez."
+
+#: assets/data/hands.json
+msgid "Wrong thread."
+msgstr "Mauvais fil."
+
+#: assets/data/hands.json
+msgid "Yes, it leans. I saw you looking."
+msgstr "Oui, elle penche. Je vous ai vue regarder."
+
+#: assets/data/hands.json
+msgid "You"
+msgstr "Vous"
+
+#: assets/data/hands.json
+msgid "You call everybody child. I'm seventy-one."
+msgstr "Vous dites « mon enfant » à tout le monde. J'ai soixante et onze ans."
+
+#: assets/data/hands.json
+msgid "You can put the gate down now."
+msgstr "Vous pouvez reposer la porte, maintenant."
+
+#: assets/data/hands.json
+msgid "You collect rain. I've put some in."
+msgstr "Vous collectionnez la pluie. J'en ai mis un peu dedans."
+
+#: assets/data/hands.json
+msgid "You died beautifully on Saturday. Twice."
+msgstr "Vous êtes très bien mort samedi. Deux fois."
+
+#: assets/data/hands.json
+msgid "You have the mornings. Then you have the washing-up."
+msgstr "Vous avez les matins. Ensuite vous avez la vaisselle."
+
+#: assets/data/hands.json
+msgid "You said \"friend\". Then you said the price."
+msgstr "Vous m'avez dit « des prix de grande ville ». J'ai vu le prix."
+
+#: assets/data/hands.json
+msgid "You said grown-ups never chase. I did. It's my knee."
+msgstr "Tu as dit que les grands ne courent jamais après. J'ai couru. C'est mon genou."
+
+#: assets/data/hands.json
+msgid "You told me to rest. I've rested. May I get up?"
+msgstr "Vous m'avez dit de me reposer. C'est fait. Je peux me lever ?"
+
+#: assets/data/hands.json
+msgid "You told me to stand still. I was only passing."
+msgstr "Vous m'avez dit de ne plus bouger. Je passais, c'est tout."
+
+#: assets/data/hands.json
+msgid "You're in my other chair. Stay, it's warm now."
+msgstr "Tu es dans mon autre fauteuil. Reste, il est chaud maintenant."
+
+#: assets/data/hands.json
 msgid "You've got arms. I've got iron. Iron won't wait, arms can."
 msgstr "Vous avez des bras. J'ai du fer. Le fer n'attend pas, les bras, si."
+
+#: assets/data/hands.json
+msgid "Your cart doesn't rattle any more. I overslept."
+msgstr "Votre charrette ne grince plus. J'ai raté l'heure."
+
+#: assets/data/hands.json
+msgid "Your chair threw me. I'd like a word with it."
+msgstr "Votre chaise m'a fait tomber. J'aimerais lui dire un mot."
+
+#: assets/data/hands.json
+msgid "Your song has forty verses. We live next door."
+msgstr "Votre chanson a quarante couplets. On habite à côté."
 
 #: assets/data/hints.json
 msgid "A business you own pays rent daily, and you pay a tenth less there."
@@ -35585,10 +36169,6 @@ msgid "Good crust. Good swing. Bram has eaten the evidence."
 msgstr "Bonne croûte. Bonne frappe. Bram a mangé la preuve."
 
 #: assets/data/tale_bakery.json
-msgid "Gudrun"
-msgstr "Gudrun"
-
-#: assets/data/tale_bakery.json
 msgid "Have you ever baked? (She looks at your hands.) No, don't tell me. Go and ask her if she minds."
 msgstr "Vous avez déjà fait du pain ? (Elle regarde vos mains.) Non, ne me dites rien. Allez lui demander si ça l'ennuie."
 
@@ -35777,20 +36357,12 @@ msgid "One. For two."
 msgstr "Un. Pour deux."
 
 #: assets/data/tale_bakery.json
-msgid "Osmund"
-msgstr "Osmund"
-
-#: assets/data/tale_bakery.json
 msgid "Pale, and a little shy."
 msgstr "Pâle, et un peu timide."
 
 #: assets/data/tale_bakery.json
 msgid "People ask when the courier bakes again. I say: when the sisters run out of talk. So, never."
 msgstr "On me demande quand vous referez du pain. Je dis : quand les sœurs n'auront plus rien à se dire. Donc jamais."
-
-#: assets/data/tale_bakery.json
-msgid "Prudence"
-msgstr "Prudence"
 
 #: assets/data/tale_bakery.json
 msgid "Pure charcoal! Do you know what I pay for charcoal?"
@@ -35863,10 +36435,6 @@ msgstr "Le maire"
 #: assets/data/tale_bakery.json
 msgid "There's a goose in the bakery's window. They varnished it. That's so I can't."
 msgstr "Y a une oie dans la vitrine de la boulangerie. Ils l'ont vernie. C'est pour que je puisse pas."
-
-#: assets/data/tale_bakery.json
-msgid "Tilly"
-msgstr "Tilly"
 
 #: assets/data/tale_bakery.json
 msgid "Tonight, from eight, at the long table. If something's burning, it's the one you weren't looking at."
@@ -36199,10 +36767,6 @@ msgstr "Retrouver Ulla sur la place à la nuit tombée"
 #: assets/data/tale_dance.json
 msgid "My fault. I was guarding that foot. Poorly."
 msgstr "Ma faute. Je montais la garde sur ce pied. Mal."
-
-#: assets/data/tale_dance.json
-msgid "No."
-msgstr "Non."
 
 #: assets/data/tale_dance.json
 msgid "Nobody fell. I'll put that in the log."
@@ -44332,6 +44896,14 @@ msgstr "frapper"
 msgid "where she taps"
 msgstr "là où elle tape"
 
+#: scripts/features/hands/jobs/flock.gd
+msgid "%d in. There were %d."
+msgstr "%d dedans. Il y en avait %d."
+
+#: scripts/features/hands/sorting_screen.gd
+msgid "{key:move_left} {key:move_right}  whose    {key:interact}  post it    Esc  leave"
+msgstr "{key:move_left} {key:move_right}  à qui    {key:interact}  poster    Échap  partir"
+
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
 msgstr "Restez un peu. Les lettres attendront."
@@ -46087,10 +46659,6 @@ msgstr "La compagnie"
 #: scripts/map_legend.gd
 msgid "Waypoint"
 msgstr "Relais"
-
-#: scripts/map_legend.gd
-msgid "You"
-msgstr "Vous"
 
 #: scripts/map_screen.gd
 msgid "Map %d / %d"
