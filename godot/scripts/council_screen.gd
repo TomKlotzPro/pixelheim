@@ -18,6 +18,15 @@ const RIBBONS := ["The table", "The guard", "The great works", "The realm"]
 ## The strokes of the banquets' tally.
 const STROKES := 5
 
+## The crown's seal on what is signed, by the card's stamp: where its middle
+## is from that one's, and how long it takes to come down, from so much larger.
+const SEAL := "register/seal"
+const SEAL_AT := Vector2(20, 18)
+const PRESSED_S := 0.2
+const FROM := 2.4
+## Whoever is this near the table looks up as it is left.
+const HEARS := 14.0 * MapView.TILE
+
 ## What lies under the open ribbon, in the order it lay as it was turned to:
 ## what is signed for stays where it was signed.
 var _lie: Array = []
@@ -25,6 +34,11 @@ var _lie: Array = []
 var _left_there: Array = []
 ## The ribbons this hero has: the banquets' alone before the crown.
 var _ribbons := RIBBONS if GameState.has_seen(Crowning.CROWNED) else RIBBONS.slice(0, 1)
+
+
+## How many things were signed this time, and whether the last is to be sealed.
+var _signed := 0
+var _presses := false
 
 
 func _open() -> void:
@@ -295,11 +309,54 @@ func _realm() -> Array[Dictionary]:
 	return owed + others
 
 
+## The crown's seal on whatever is signed, pressed there as it is: nothing waits
+## for it, so ten signatures take ten presses of E.
+func _show_choice() -> void:
+	super()
+	if resting or rows.is_empty() or not rows[selected].get("done", false):
+		_presses = false
+		return
+	var middle: Array = marks["card"]["stamp"]
+	var drawn := art(SEAL)
+	var seal := Book.drawn(drawn, Vector2(middle[0], middle[1]) + SEAL_AT - drawn.get_size() / 2.0)
+	sheet("card").add_child(seal)
+	if _presses and not GameState.settings.reduce_motion:
+		seal.pivot_offset = drawn.get_size() * Book.PX / 2.0
+		seal.scale = Vector2.ONE * FROM
+		seal.modulate.a = 0.0
+		var falls := seal.create_tween().set_parallel()
+		falls.tween_property(seal, "scale", Vector2.ONE, PRESSED_S).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		falls.tween_property(seal, "modulate:a", 1.0, PRESSED_S / 2.0)
+		falls.chain().tween_callback(Sound.play.bind("stamp"))
+	elif _presses:
+		Sound.play("stamp")
+	_presses = false
+
+
+## Whoever is nearest in the hall has heard the seal come down, once however
+## many there were.
+func close() -> void:
+	var world := get_parent() as World
+	if _signed > 0 and world != null and world.player != null:
+		var hero := world.player.position
+		var near := get_tree().get_nodes_in_group("npcs").filter(func(who: Npc) -> bool: return who.at_leisure() and who.position.distance_to(hero) < HEARS)
+		near.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.distance_squared_to(hero) < b.position.distance_squared_to(hero))
+		if not near.is_empty():
+			var who: Npc = near[0]
+			who.greet(hero - who.position, true)
+			world.fx.say(Text.t("Signed and sealed. I heard it land.") if _signed == 1 else Text.t("%d seals. I'll fetch more wax.") % _signed, who.position + Vector2(0, -34))
+		elif world.pet != null and world.pet.global_position.distance_to(hero) < HEARS:
+			world.pet.speak()
+	super()
+
+
 ## `signs` done, with the sound of money well spent: the table's line.
 func _paid(signs: Callable) -> String:
 	var line: String = signs.call()
 	if line != "":
 		Sound.play("fund")
+		_signed += 1
+		_presses = true
 	return line
 
 

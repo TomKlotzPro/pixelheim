@@ -136,3 +136,24 @@ func test_it_keeps_its_place_when_the_hero_leans_on_a_wall() -> void:
 			assert_false(Packs.walks_straight(map, hero, hero), "%s: in the wall" % cell)
 			assert_gt(pet._place(hero).distance_to(hero), Pet.TOES, "%s" % cell)
 	assert_gt(leant, 5)
+
+
+## A person a step off, or a board at hand, has E before a pat.
+func test_e_is_for_somebody_near_before_their_animal() -> void:
+	var pet := _beside("cat", 0)
+	(_world.foes as SomeFoes).fighting = false
+	pet.global_position = _hero.global_position + Vector2(-14, 0)
+	_hero.face(Vector2.DOWN)
+	var e := Interaction.new()
+	autofree(e)
+	e.world = _world
+	assert_true(e.for_pet(), "nobody else about")
+	var by := Npc.new()
+	autofree(by)
+	by.data = {"id": "x", "x": 0, "y": 0, "sprite": "villager", "name": "X", "wander": false, "lines": ["X"]}
+	by.add_to_group("npcs")
+	by.world = _world
+	_world.map = MapData.load_by_id("town")
+	_hero.add_sibling(by)
+	by.position = _hero.position + Vector2(0, 2.0 * MapView.TILE)
+	assert_false(e.for_pet(), "somebody two steps off")

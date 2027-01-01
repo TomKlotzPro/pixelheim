@@ -109,7 +109,7 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		var pen: Rect2i = entry["pen"]
 		var area := _grazing(map, kept, pen)
 		if area.is_empty() and pen == MEADOW:
-			area = _grazing(map, kept, RIVER_FIELD if kept.has(Yards.WORKS[1]["cell"]) else RIVERSIDE)
+			area = _grazing(map, kept, RIVER_FIELD if kept.has(Yards.DUMMY) else RIVERSIDE)
 		# Its first cell spread from its pen-mates': the first free one from
 		# a place of its own in the patch, with elbow room if there is any.
 		var kind: String = KINDS[entry["sheet"]]

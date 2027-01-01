@@ -302,10 +302,15 @@ const RULINGS := [
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard round the kitchen garden, a dummy two cells from whoever hits it and
 ## the butt four from the archer, who wants it nearer (npcs.json's recruits);
-## the rack where the lane ends, its spears over nobody's cabbages.
+## the rack where the lane ends, its spears over nobody's cabbages. And the
+## commission paid for before there was a crown, the Five in bronze (PIX-180's
+## was seen nowhere): between the well and the stalls, where the square opens
+## on the street south.
+const DUMMY := Vector2i(61, 28)
 const WORKS := [
+	{"art": "five_in_bronze", "cell": Vector2i(39, 32), "paved": true, "lit": true, "work": "statue_of_the_five"},
 	{"art": "spear_rack", "cell": Vector2i(62, 35), "work": Royal.YARD},
-	{"art": "straw_dummy", "cell": Vector2i(61, 28), "work": Royal.YARD},
+	{"art": "straw_dummy", "cell": DUMMY, "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": Vector2i(65, 28), "work": Royal.YARD},
 	{"art": "archery_butt", "cell": Vector2i(65, 32), "work": Royal.YARD},
 	{"art": "standard_crown", "cell": Vector2i(64, 30), "work": Royal.YARD},

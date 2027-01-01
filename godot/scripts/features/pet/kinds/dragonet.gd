@@ -26,6 +26,8 @@ const FLAMES := 3
 const FLAME_EVERY := 0.07
 const GREAT_FIRE := 3
 const GREAT_BLOW := 1.25
+## Beside the castle's hearth, off the rug, the dancers' floor and the two doors.
+const BY_HEARTH := Vector2i(4, 7)
 
 ## Its light in the dark.
 var _glow: PointLight2D
@@ -50,6 +52,12 @@ func stroke() -> void:
 		Ride.on(self)
 	else:
 		super()
+
+
+## Grown, it is as wide as a petitioner is tall: while the hall has its court or
+## its table laid it lies by the hearth (it stood on whoever asked for justice).
+func _bides() -> Vector2i:
+	return BY_HEARTH if age == Pets.AGES - 1 and world.map.id == RoomArt.HOME and (Court.sits(GameState) or BanquetHall.is_laid(world.map.id, GameState)) else NO_CELL
 
 
 ## A few cells off its foe, and at it from there: on them all at once where they

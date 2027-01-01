@@ -76,7 +76,7 @@ def not_words():
 
 
 def is_words(key, value, deny):
-    if key in deny:
+    if key in deny or value.startswith("!"):
         return False
     return value != value.lower() or " " in value
 

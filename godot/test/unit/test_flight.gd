@@ -41,6 +41,8 @@ func test_it_comes_down_on_the_nearest_free_ground() -> void:
 	assert_eq(Flight.nearest(map, ground, Vector2i(6, 4)), Vector2i(6, 2), "off the water, on the bank")
 	assert_eq(Flight.nearest(map, ground, Vector2i(6, 6)), Vector2i(6, 2), "never over there, where no walk goes")
 	assert_eq(Flight.nearest(map, {}, Vector2i(6, 6)), Flight.NOWHERE, "nowhere is said")
+	map.grid[Vector2i(7, 2)] = "forest"
+	assert_false(Flight.lands(map, ground, Vector2i(6, 2)), "nor in the trees")
 
 
 func test_never_on_a_way_out_nor_in_the_shallows() -> void:
@@ -102,3 +104,58 @@ func test_out_of_the_village_one_is_before_its_walls() -> void:
 		assert_eq(out["map"], "overworld")
 		assert_false(walls.has_point(out["cell"]), "outside the walls %s" % way)
 		assert_true(Rect2i(Vector2i.ZERO, MapData.size_by_id("overworld")).has_point(out["cell"]))
+
+
+## Over every line between two maps, all along it and both ways: out of the
+## clouds and straight on, no line is ever met twice (north of the village it
+## flipped for ever), and every one is there from the other side too.
+func test_no_line_is_crossed_twice_flying_straight_on() -> void:
+	var maps := {}
+	for map_id: String in ReachPlane.maps() + (["town"] as Array[String]):
+		maps[map_id] = MapData.load_by_id(map_id)
+	var pairs := {}
+	for map_id: String in maps:
+		var size: Vector2i = maps[map_id].size
+		for side: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			for along in (size.x if side.x == 0 else size.y):
+				var from := map_id
+				var next := _flown(maps, from, Packs.middle(Vector2i(along, along).clamp(Vector2i.ZERO, size - Vector2i.ONE)), side)
+				var crossed := {}
+				while not next.is_empty():
+					var line := "%s %s" % [from, next["map"]]
+					pairs[line] = true
+					if crossed.has(line):
+						fail_test("%s, %s from %d: over it again by itself" % [line, side, along])
+						return
+					crossed[line] = true
+					from = next["map"]
+					next = _flown(maps, from, next["at"], side)
+	for pair: String in pairs:
+		var ends := pair.split(" ")
+		assert_true(pairs.has("%s %s" % [ends[1], ends[0]]), "%s, and back again" % pair)
+	assert_eq(pairs.size(), 22, "eleven lines between the seven maps and the village, both ways: %s" % [pairs.keys()])
+
+
+## Flown straight on from `at` by Ride's own rule: the next map and where they
+## come out over it, or {} where they are turned back.
+func _flown(maps: Dictionary, map_id: String, at: Vector2, side: Vector2i) -> Dictionary:
+	var map: MapData = maps[map_id]
+	var size := Vector2(map.size * MapView.TILE)
+	for _step in 400:
+		var cell := Packs.cell_of(at)
+		var there := {}
+		if Flight.over_village(map_id, cell):
+			there = {"map": "town", "cell": cell - Skyline.TOWN_AT}
+		elif _past_edge(at, size, side):
+			there = Flight.past(map_id, cell if map_id == "town" else _edge(map_id, cell, side), side)
+			if there.is_empty():
+				return {}
+		if not there.is_empty():
+			return {"map": there["map"], "at": Ride.come_in(map_id, maps[there["map"]], there["cell"], side)}
+		at += Vector2(side) * MapView.TILE / 2.0
+	return {}
+
+
+func _past_edge(at: Vector2, size: Vector2, side: Vector2i) -> bool:
+	var off: float = {Vector2i.LEFT: at.x, Vector2i.RIGHT: size.x - at.x, Vector2i.UP: at.y, Vector2i.DOWN: size.y - at.y}[side]
+	return off < Ride.EDGE[side]

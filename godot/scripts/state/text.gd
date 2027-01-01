@@ -121,9 +121,10 @@ static func count(amount: int, name: String) -> String:
 
 
 ## Whether a data string is words a player reads: it has a capital or a
-## space (ids are lower_snake), and its key isn't one that holds ids.
+## space (ids are lower_snake), isn't a stage direction ("!put hat"), and its key
+## isn't one that holds ids.
 static func is_words(key: String, value: String) -> bool:
-	if key in NOT_WORDS:
+	if key in NOT_WORDS or value.begins_with("!"):
 		return false
 	return value != value.to_lower() or " " in value
 

@@ -275,7 +275,7 @@ func _physics_process(delta: float) -> void:
 		_ahead = Vector2.from_angle(rotate_toward(_ahead.angle(), went.angle(), SWINGS * delta))
 	if grows():
 		return
-	if global_position.distance_to(hero) > LOST and not _abed:
+	if global_position.distance_to(hero) > LOST and not _abed and _bides() == NO_CELL:
 		come_up()
 	var fought := world.foes.in_fight(Foes.CALM_S)
 	_spent = _spent and fought
@@ -334,10 +334,17 @@ func _give_way(to: Vector2, delta: float) -> void:
 		global_position = global_position.move_toward(out, HURRY * delta)
 
 
+## Where it waits by itself, however far the hero goes in this room, or NO_CELL.
+func _bides() -> Vector2i:
+	return NO_CELL
+
+
 ## Where it goes beside a hero at `hero`: behind them, on the side it is on
 ## already, or the companion isn't, else the first of the others over open
 ## ground, never a way out; the foot of a bed, once they have stood by one.
 func _place(hero: Vector2) -> Vector2:
+	if _bides() != NO_CELL:
+		return Packs.middle(_bides())
 	if _by_bed != NO_CELL:
 		return Packs.middle(_by_bed)
 	hero = Packs.off_the_wall(world.map, hero)

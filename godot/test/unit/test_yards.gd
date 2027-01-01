@@ -34,7 +34,7 @@ static func _towns() -> Array[Dictionary]:
 		var given: Array[String] = [Royal.GARDENS]
 		for hearing: Dictionary in Town.court()["hearings"]:
 			given.append(Court.key(hearing["id"], hearing["options"][nth]["id"]))
-		given.append(Royal.YARD)
+		given.append_array([Royal.YARD, "statue_of_the_five"])
 		# And with every tale told, by its first answers, then by its last.
 		for tale in Tales.all():
 			given.append(Tales.KEY + tale["id"])

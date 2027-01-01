@@ -35417,7 +35417,7 @@ msgid "The bells ring as you walk in. Pixelheim knows what fell on the mountain 
 msgstr ""
 
 #: assets/data/town.json
-msgid "The call went out at noon. By one there was a queue. By three it was a straight one."
+msgid "The call went out. Within the hour there was a queue. Within two it was a straight one."
 msgstr ""
 
 #: assets/data/town.json
@@ -37149,6 +37149,10 @@ msgid "%d of %d with the crown"
 msgstr ""
 
 #: scripts/council_screen.gd
+msgid "%d seals. I'll fetch more wax."
+msgstr ""
+
+#: scripts/council_screen.gd
 msgid "%s, if you sign now: the whole village at one table, hungry since noon."
 msgstr ""
 
@@ -37190,6 +37194,10 @@ msgstr ""
 
 #: scripts/council_screen.gd
 msgid "SERVING"
+msgstr ""
+
+#: scripts/council_screen.gd
+msgid "Signed and sealed. I heard it land."
 msgstr ""
 
 #: scripts/council_screen.gd
@@ -38134,6 +38142,14 @@ msgstr ""
 
 #: scripts/features/ride/ride.gd
 msgid "It holds a wing out. You have climbed worse stairs."
+msgstr ""
+
+#: scripts/features/ride/ride.gd
+msgid "Not there, it says. It has seen a better place."
+msgstr ""
+
+#: scripts/features/ride/ride.gd
+msgid "Nothing flat down there. It won't hear of it."
 msgstr ""
 
 #: scripts/features/river_lanterns/feature.gd
@@ -40882,6 +40898,10 @@ msgstr ""
 
 #: scripts/state/crown_day.gd
 msgid "A plate kept for you"
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "At table until eleven: they'd all like a word with you"
 msgstr ""
 
 #: scripts/state/crown_day.gd

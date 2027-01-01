@@ -11,10 +11,10 @@ const ROOM := "town_den"
 const PIP := "kid_pip"
 const NELL := "kid_nell"
 
-## The course, west from the well down the two lanes of the south street: S where
+## The course, west from the well down the two lanes of the south street: @ where
 ## it starts, o a pale stone, O one that sinks, r one that bites, G home, the rest
 ## lava.
-const LANES: Array[String] = ["So.oo...orooO..O.G", "...o.ooro.r.O.OO.."]
+const LANES: Array[String] = ["@o.oo...orooO..O.G", "...o.ooro.r.O.OO.."]
 const FROM := Vector2i(31, 33)
 ## How far a hop reaches, and how long a stone that sinks holds.
 const REACH := 2
@@ -35,7 +35,7 @@ static func stone(cell: Vector2i) -> String:
 ## REACH, else on the nearest that bites, else in the lava one cell off. `sunk`: the
 ## stones gone under.
 static func hop(cell: Vector2i, to: Vector2i, sunk := {}) -> Vector2i:
-	for wanted: String in ["SoOG", "r"]:
+	for wanted: String in ["@oOG", "r"]:
 		for far in range(1, REACH + 1):
 			var at := cell + to * far
 			if stone(at) in wanted and stone(at) != "." and not sunk.has(at):
@@ -44,7 +44,7 @@ static func hop(cell: Vector2i, to: Vector2i, sunk := {}) -> Vector2i:
 
 
 static func safe(cell: Vector2i, sunk := {}) -> bool:
-	return stone(cell) in ["S", "o", "O", "G"] and not sunk.has(cell)
+	return stone(cell) in ["@", "o", "O", "G"] and not sunk.has(cell)
 
 
 # --- Hide and seek ------------------------------------------------------------------

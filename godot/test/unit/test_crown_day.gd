@@ -129,3 +129,15 @@ func test_what_it_leads_to_is_there() -> void:
 	assert_eq(Bearing.way_out(RoomArt.HOME, "town"), Vector2i(19, 20))
 	GameState.settlement.house = {"owned": true, "tier": 1}
 	assert_eq(Bearing.way_out(RoomArt.HOME, "town"), Vector2i(8, 10))
+
+
+## The captain sits at table: his report by the door waits till eleven.
+func test_at_a_feast_the_next_line_is_the_feasts() -> void:
+	state.mark_seen(Crowning.CROWNED)
+	state.pack.gold = 50000
+	Guard.sign_on(Guard.CAPTAIN, state)
+	state.settlement.banquet = {"held": 1, "last": {"menu": "supper", "day": 4}}
+	_at(4, 20)
+	assert_false(Guard.report(state).is_empty(), "he has one")
+	assert_eq(CrownDay.lead(state)["row"], "banquet")
+	assert_eq(CrownDay.waiting(state).filter(func(one: Dictionary) -> bool: return one["row"] == "report" and one["due"]), [])

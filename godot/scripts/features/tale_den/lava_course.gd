@@ -33,7 +33,7 @@ func _ready() -> void:
 			var kind := NightGuard.stone(cell)
 			if kind == ".":
 				continue
-			var stone := WorldArt.sprite("tale_den", "goal" if kind in ["S", "G"] else _look(cell))
+			var stone := WorldArt.sprite("tale_den", "goal" if kind in ["@", "G"] else _look(cell))
 			stone.position = MapView.center(cell) + Vector2(0, 1)
 			stone.add_to_group("decor")
 			world.view.ground.add_child(stone)

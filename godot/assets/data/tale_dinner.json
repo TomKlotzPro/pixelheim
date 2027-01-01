@@ -228,7 +228,7 @@
             ["innkeeper", "rest", "I haven't put it down yet."],
             ["*all", "!bowls", ""],
             ["snikt", "eat", ""],
-            ["snikt", "rest", "...Oh."],
+            ["snikt", "rest", "Oh..."],
             ["snikt", "rest", "Snikt said it too early."]
           ]
         },
