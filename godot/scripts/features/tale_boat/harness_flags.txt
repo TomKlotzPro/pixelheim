@@ -1,0 +1,4 @@
+# The boat's tale: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--mast | <hush|greet|duck|seconds> | with `--tale boat:mast`, Hob and his mast down through Saltmere: everybody hushed in time, nobody, or nobody and the hero ducking beside him; a number stops there, for a picture; the report adds mast= | mast | 254
+--lesson | [<step>] | with `--tale boat:lesson` in the morning, the first sail with Old Pike, each thing done as he asks it, to its end or to that step (with, against, full, round, home) | lesson | 255

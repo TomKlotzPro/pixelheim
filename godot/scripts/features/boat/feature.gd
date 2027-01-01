@@ -18,11 +18,17 @@ func layers() -> Dictionary[String, MapLayer]:
 
 
 func prompt_at(_world: World, _cell: Vector2i) -> Variant:
-	return Boat.here.figure() if is_instance_valid(Boat.here) and Boat.here.in_reach() else null
+	return Boat.here.figure() if _gets_in() else null
+
+
+## Hers to take out now; with somebody waiting for a lesson, a word with them first
+## (features/tale_boat).
+static func _gets_in() -> bool:
+	return is_instance_valid(Boat.here) and Boat.here.in_reach() and TaleBoat.boards(GameState) and not Tales.at(TaleBoat.ID, "lesson", GameState)
 
 
 func interact(_world: World, _cell: Vector2i) -> bool:
-	if not is_instance_valid(Boat.here) or not Boat.here.in_reach():
+	if not _gets_in():
 		return false
 	Boat.here.board()
 	return true
@@ -30,10 +36,12 @@ func interact(_world: World, _cell: Vector2i) -> bool:
 
 # --- The harness ----------------------------------------------------------------
 
-## `--boat`: the hero has her, as after the Tidecaller.
+## `--boat`: the hero has her, her story told; unless `--tale boat` stands them in it.
 func before_first_map(flags: HarnessFlags) -> void:
-	if flags.has("--boat") and "tidecaller" not in GameState.progression.hunted:
-		GameState.progression.hunted.append("tidecaller")
+	if not flags.has("--boat") or flags.value("--tale").begins_with(TaleBoat.ID):
+		return
+	GameState.progression.hunted.append("tidecaller")
+	GameState.mark_seen(Tales.KEY + TaleBoat.ID)
 
 
 ## `--boat at:86,4`: aboard her there, on the hero's map; `sail:r,r,d`: those keys, a
@@ -96,5 +104,5 @@ func field_boat(report: HarnessReport) -> String:
 		return ""
 	var boat := Boat.here
 	var cell := Packs.cell_of(boat.position)
-	return "%s:%d,%d:%s:%d:%d:%.2f" % [report.world.map.id, cell.x, cell.y, ["moored", "boards", "sails", "lands"][boat.phase], boat.way,
+	return "%s:%d,%d:%s:%d:%d:%.2f" % [report.world.map.id, cell.x, cell.y, ["moored", "boards", "sails", "lands", "drifts"][boat.phase], boat.way,
 			roundi(boat.velocity.length()), Boat.pace(Vector2.from_angle(boat.heading)) / Boat.SPEED]

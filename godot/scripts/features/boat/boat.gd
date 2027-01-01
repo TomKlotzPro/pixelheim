@@ -8,13 +8,17 @@ extends Node2D
 ## underfoot), and the save stays on the shore they left. The keys point where to go:
 ## she comes round with some weight, gathers way in a second and glides on when let
 ## go; Shift lets the sail right out, and the wind, always the game's own out of the
-## west, helps or hinders a little.
+## west, helps or hinders a little. Before her story is told (TaleBoat) she lies there bare,
+## and whoever gets in goes nowhere: she drifts out a little, and comes back.
+
+## The hero out of her, on the shore.
+signal came_ashore
 
 ## Over her mast and every pine.
 const Z_GULLS := 45
 const Z_HAZE := 50
 
-enum { MOORED, BOARDS, SAILS, LANDS }
+enum { MOORED, BOARDS, SAILS, LANDS, DRIFTS }
 
 ## Pixels a second: under sail, and with it right out.
 const SPEED := 158.0
@@ -37,6 +41,9 @@ const BERTH := Vector2(28, 20)
 const FALLS_OFF := 70.0
 ## What a bump leaves her of her way.
 const BUMPS := 0.35
+## How long she takes to drift out and back without a sail, and how far.
+const DRIFTS_S := 6.0
+const DRIFTS_TO := Vector2(34, 30)
 const BOARDS_S := 0.45
 const LANDS_S := 0.6
 const REACH := 66.0
@@ -46,6 +53,8 @@ const SAID := "boat/boat.json"
 const LOOKS_AHEAD := 0.42
 ## The hours the sea takes, of what it would cost on foot.
 const HOURS := 0.25
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
 
 ## The one in the world, moored or under way; null where there is none.
 static var here: Boat
@@ -81,6 +90,14 @@ var _spray := Node2D.new()
 var _wake := BoatWake.new()
 var _gulls := Node2D.new()
 var _gulls_in := 0.0
+## Who stands in her bow in their animal's place: their frames and how high they are
+## drawn; and whether she may put in anywhere but at home.
+var passenger: SpriteFrames
+var passenger_at := Vector2.ZERO
+var home_alone := false
+## Under mast and sail; and her patch, over each part that has any of her sail.
+var _rigged := true
+var _patches: Array[Sprite2D] = []
 ## The drawing of the map she is mirrored on, and her line of its `afloat`.
 var _mirrored: MapView
 var _line := -1
@@ -89,10 +106,9 @@ var _ashore := Offing.NOWHERE
 var _cell := Offing.NOWHERE
 
 
-## Whether the hero has a boat: once the Tidecaller is beaten, and the sea with it.
-## The one place that says so.
-static func owned(state: Node) -> bool:
-	return MainQuest.holds({"kind": "hunted", "named": "tidecaller"}, state.progression, state.settlement)
+## Whether the hero has a boat (TaleBoat): the one place that says so.
+static func owned(state: GameStateScript) -> bool:
+	return TaleBoat.owned(state)
 
 
 ## Whether the hero is out in her.
@@ -126,7 +142,7 @@ static func keep(world: World) -> void:
 
 ## The cell she lies at on `map_id`, NOWHERE when she is not there.
 static func lies(map_id: String) -> Vector2i:
-	if not owned(GameState):
+	if not TaleBoat.lies(GameState):
 		return Offing.NOWHERE
 	var left: Dictionary = GameState.settlement.boat
 	if map_id == Offing.BAY and left.is_empty():
@@ -194,9 +210,10 @@ func in_reach() -> bool:
 	return phase == MOORED and world.player.global_position.distance_to(global_position) <= REACH and not world.player.aloft
 
 
-## The pixels she is drawn in, for the prompt to stand over.
+## The pixels of her hull, for the prompt to stand by: over her rail, not at her
+## masthead, which the hero stands three cells under on a beach south of her.
 func figure() -> Rect2:
-	return Rect2(position + Vector2(-28, -44), Vector2(56, 50))
+	return Rect2(position + Vector2(-28, -14), Vector2(56, 22))
 
 
 ## The hero in, and off from the shore.
@@ -244,7 +261,10 @@ func _physics_process(delta: float) -> void:
 	match phase:
 		BOARDS:
 			if _since >= BOARDS_S:
-				_begin(SAILS)
+				_begin(SAILS if _rigged else DRIFTS)
+				_moored = position
+		DRIFTS:
+			_drift()
 		SAILS:
 			_sail(delta)
 		LANDS:
@@ -256,10 +276,28 @@ func _physics_process(delta: float) -> void:
 	_pose()
 
 
+var _moored := Vector2.ZERO
+
+
+## Out on the tide, once about, and home by herself: nobody steers her.
+func _drift() -> void:
+	var by := clampf(_since / DRIFTS_S, 0.0, 1.0)
+	position = (_moored + DRIFTS_TO * sin(PI * smoothstep(0.0, 1.0, by))).round()
+	heading = TAU * smoothstep(0.15, 0.85, by)
+	if by >= 1.0:
+		heading = 0.0
+		position = _moored
+		Sound.play("step_wood", true, 0.7)
+		_ashore = Offing.JETTY
+		_from = position
+		_to = position
+		_begin(LANDS)
+
+
 ## On by the keys: round to where they point, up to her speed there, and what way
 ## she has carries her on.
 func _sail(delta: float) -> void:
-	var asked := world.player.heading() if Screen.holds() == 0 else Vector2.ZERO
+	var asked := _asked() if Screen.holds() == 0 else Vector2.ZERO
 	if world.map.id == Offing.MAP:
 		asked = _handed_back(asked)
 	full = Input.is_action_pressed("dodge") or full_asked
@@ -279,6 +317,22 @@ func _sail(delta: float) -> void:
 		velocity = Vector2.ZERO
 	_bumped = maxf(0.0, _bumped - delta)
 	_move(velocity * delta)
+
+
+## Where the keys, the pad or the thumbstick point; else, its button held, where the
+## mouse is from her.
+func _asked() -> Vector2:
+	var keys := world.player.heading()
+	if keys != Vector2.ZERO or not _mouse_held or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		return keys
+	var to := get_global_mouse_position() - global_position
+	return to.normalized() if to.length() > MOUSE_NEAR else Vector2.ZERO
+
+
+## Held nearer than this, the mouse asks for nothing: she would turn about it.
+const MOUSE_NEAR := 24.0
+## Pressed on the sea, not on a page or a button of the HUD.
+var _mouse_held := false
 
 
 ## In the haze she comes about by herself and sails out of it, whatever the keys say.
@@ -318,7 +372,7 @@ func _move(by: Vector2) -> void:
 				velocity.x *= -BUMPS * 0.5
 			else:
 				velocity.y *= -BUMPS * 0.5
-	if hit and world.player.heading() != Vector2.ZERO:
+	if hit and _asked() != Vector2.ZERO:
 		var aside := Vector2.from_angle(heading).orthogonal()
 		for far: float in [8.0, 24.0, 48.0]:
 			var open: Array = [aside, -aside].filter(func(to: Vector2) -> bool: return _clear(position + to * far + Vector2.from_angle(heading) * 10.0))
@@ -405,6 +459,8 @@ func landing() -> Vector2i:
 	var cell := Packs.cell_of(position)
 	if world.map.id == Offing.BAY:
 		return Offing.JETTY if Vector2(cell - Offing.MOORED).length() <= 6.0 else Offing.NOWHERE
+	if home_alone:
+		return Offing.NOWHERE
 	return Offing.ashore(world.map, cell, Vector2.from_angle(heading)) if world.map.id == Offing.MAP else Offing.NOWHERE
 
 
@@ -436,9 +492,13 @@ func _step_out() -> void:
 	if isle != "":
 		GameState.mark_seen(Offing.landed_mark(isle))
 	GameState.save_now()
+	came_ashore.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click != null and click.button_index == MOUSE_BUTTON_LEFT:
+		_mouse_held = click.pressed and phase != MOORED
 	if phase != SAILS or Screen.holds() > 0:
 		return
 	if event.is_action_pressed("interact"):
@@ -448,7 +508,27 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # --- Drawn ---------------------------------------------------------------------
 
+## Her line of boat.json's `sails` with no mast in her.
+const BARE := 3
+
+
+## Her sail's patch, where it isn't her own picture's: laid once it is chosen.
+func _sew() -> void:
+	var patch := TaleBoat.patch(GameState)
+	if patch == TaleBoat.PATCHES[0] or not _patches.is_empty():
+		return
+	for part: Sprite2D in [_hull, _before, _before_bow]:
+		var sewn := Sprite2D.new()
+		sewn.texture = load(DRAWN.replace("boat.png", "patch_%s.png" % patch))
+		sewn.region_enabled = true
+		sewn.centered = false
+		sewn.use_parent_material = true
+		part.add_child(sewn)
+		_patches.append(sewn)
+
+
 func _pose() -> void:
+	_sew()
 	var calm: bool = GameState.settings.reduce_motion
 	# A picture is kept until she has turned well past it, or she would shiver
 	# between two.
@@ -459,6 +539,9 @@ func _pose() -> void:
 	var foot := Vector2(said["foot"][0], said["foot"][1])
 	var sail := 0 if phase != SAILS or velocity.length() < 40.0 else 2 if full else 1
 	var time := GameClock.played()
+	_rigged = TaleBoat.rigged(GameState)
+	if not _rigged:
+		sail = BARE
 	var bob := 0 if calm else int(time * 2.4) % int(said["bobs"])
 	var i := (sail * int(said["bobs"]) + bob) * int(said["ways"]) + way
 	var columns := int(said["columns"])
@@ -468,12 +551,17 @@ func _pose() -> void:
 		var row: int = [0, 1, 2, 3, 0][layer]
 		part.region_rect = Rect2(Vector2(i % columns, i / columns + row * lines) * cell, cell)
 		part.offset = -foot
+		if layer < _patches.size():
+			_patches[layer].visible = _rigged
+			_patches[layer].region_rect = part.region_rect
+			_patches[layer].offset = part.offset
 	_swell.position.y = 0.0 if calm else roundf(sin(time * 1.6) * 1.2)
 	# Whoever stands behind her shows through her sail.
 	_hull.material = MapLayer.see_through_material() if phase == MOORED else Npc.rim_material()
 	_crew.visible = phase != MOORED
 	_swell.move_child(_crew, 2 if int(said["near"][i]) == 1 else 1)
-	_glass.visible = Weather.lamps_lit(world.map, GameState.world.steps)
+	_glass.visible = _rigged and Weather.lamps_lit(world.map, GameState.world.steps)
+	_lamp.visible = _rigged
 	_lamp.position = Vector2(said["lamps"][i][0], said["lamps"][i][1]) - foot
 	_lay_in_bow(Vector2(said["lies"][i][0], said["lies"][i][1]) - foot)
 	# Thrown up beyond her when she heads away from us.
@@ -526,8 +614,22 @@ func _draw_gulls() -> void:
 					_gulls.draw_rect(Rect2((at + Vector2(x, y) * 2.0).round(), Vector2(2, 2)), Color("fffbec", _gulls_in) if ink == "w" else Color("9a86a0", _gulls_in))
 
 
-## Their animal, if one is with them, in her bow.
+## The passenger's bow to the sea, the animation that shows it.
+var bowed := ""
+
+
+## Their animal, if one is with them, in her bow; or whoever came along.
 func _lay_in_bow(at: Vector2) -> void:
+	if passenger != null:
+		_bow.visible = phase != MOORED
+		_beast.sprite_frames = passenger
+		_beast.play(Figures.pick(passenger, "idle", "left" if cos(heading) < -0.1 else "right") if bowed == "" else bowed)
+		if GameState.settings.reduce_motion and bowed == "":
+			_beast.pause()
+		_beast.offset = Vector2.ZERO
+		_beast.scale = Vector2.ONE
+		_beast.position = (at + passenger_at).round()
+		return
 	var pet := world.pet
 	_bow.visible = phase == SAILS and is_instance_valid(pet) and not pet.down() and pet.sprite.sprite_frames != null
 	if not _bow.visible:

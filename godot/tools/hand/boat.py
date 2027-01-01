@@ -1,9 +1,10 @@
 """The courier's own boat, Return to Sender (features/boat): a small clinker boat with one mast, built once in numbers and drawn from all round,
 so that she turns without a jump. Sixteen ways she heads, clockwise from the right, and for each her sail slack, drawing and let right out, three
-pictures each of her ride on the swell. The wind is the game's own, always out of the west: her sail and her pennant lie to it.
+pictures each of her ride on the swell; and bare, as she is before her story (TaleBoat): no mast, no sail. The wind is the game's own, always out of the west: her sail and her pennant lie to it.
 
 A picture has four sheets of rows: all of her; what passes before whoever sits at her tiller; what passes before whoever lies in her bow; and the
-shade she throws on the water. `python boat.py` writes assets/world/boat/boat.png, _lit.png (her lantern) and boat.json;
+shade she throws on the water. Her sail's patch is one of three (PATCHES): hers is the blue, and a sheet for each other has what it changes of the
+first three. `python boat.py` writes assets/world/boat/boat.png, _lit.png (her lantern), patch_<id>.png and boat.json;
 `python boat.py OUT.png [way ...]`: some of them, large."""
 import json
 import sys
@@ -15,7 +16,8 @@ from kit import *
 
 N, H, FOOT = 128, 112, (62, 80)  # a picture, and where the middle of her waterline is on it
 ABOVE = .68  # how far from above one sees her
-WAYS, BOBS, SAILS = 16, 3, ('slack', 'draws', 'full')
+WAYS, BOBS, SAILS = 16, 3, ('slack', 'draws', 'full', 'bare')
+PATCHES = ('blue', 'yellow', 'check')
 STERN, BOW = -28., 32.
 MAST = (7., 0.)
 TOP = 74.
@@ -185,7 +187,7 @@ def ball(m, at, size, ramp, tone, group):
     m.lay(p * size + at, C(ramp, 0) + np.clip(tone - 1 + (v > .1) + (v > .7), 0, 5), group)
 
 
-def rigging(m, way, yaw, set_, flutter):
+def rigging(m, way, yaw, set_, flutter, cloth='blue'):
     """Mast, yard, sail and pennant, on the wind."""
     of = np.radians(LIES_TO[way] + {'slack': -8, 'draws': 0, 'full': 6}[set_] * np.sign(np.sin(yaw) + .001)) - yaw
     aft = np.array([np.cos(of), 0, np.sin(of)])
@@ -213,8 +215,10 @@ def rigging(m, way, yaw, set_, flutter):
     # a patch of an older sail, sewn on by somebody in a hurry
     patch = (u > .66) & (u < .90) & (v > .17) & (v < .32)
     hem = patch & ((u < .695) | (u > .87) | (v < .19) | (v > .30))
-    code = np.where(patch, C('blue', 1) + (light > mid) + (light > bright), code)
-    code = np.where(hem & (np.mod(u * 36 + v * 50, 1) < .5), C('plaster', 5), code)
+    lit = 1 + (light > mid) + (light > bright)
+    check = np.mod(np.floor((u - .66) * 12.5) + np.floor((v - .17) * 20), 2) > 0
+    code = np.where(patch, {'blue': C('blue', 0) + lit, 'yellow': C('amber', 1) + lit, 'check': np.where(check, C('red', 0) + lit, C('plaster', 5))}[cloth], code)
+    code = np.where(hem & (np.mod(u * 36 + v * 50, 1) < .5), C('tar', 1) if cloth == 'yellow' else C('plaster', 5), code)
     # the post's seal: a disc of wax pressed once, its rim run out
     du, dv = (u - .48) * chord, (v - .60) * (head - foot)
     far, round_ = np.hypot(du, dv), np.arctan2(dv, du)
@@ -243,23 +247,24 @@ def rigging(m, way, yaw, set_, flutter):
 LAMP = ['.b.', 'bbb', 'bgb', 'bgb', 'bbb']
 
 
-def boat(way, set_, bob):
+def boat(way, set_, bob, cloth='blue'):
     yaw = way * 2 * np.pi / WAYS
     turn = bob * 2 * np.pi / BOBS
-    heel = {'slack': 0., 'draws': .07, 'full': .13}[set_] * np.sin(yaw)
+    heel = {'bare': 0., 'slack': 0., 'draws': .07, 'full': .13}[set_] * np.sin(yaw)
     m = Model(yaw, heel + .045 * np.cos(turn), .035 * np.sin(turn), 0.)
     hull(m)
     # her rudder and the tiller, in the hand of whoever sits there
     m.rod((STERN - 1.2, -.5, 0), (STERN - 1.2, rail(0.) + 1.6, 0), 2, 'oak', 2, 9)
     m.rod((STERN - .6, rail(0.) + 1.6, 0), (-17.6, 11., -2. * np.sign(np.sin(yaw) + .01)), 1, 'oak', 4, 9, .4)
-    rigging(m, way, yaw, set_, turn)
+    if set_ != 'bare':
+        rigging(m, way, yaw, set_, turn, cloth)
     # nothing of her is seen under the water
     lamp = m.at((MAST[0] + 2.4, 30., 0))
     said = {'lamp': [int(np.floor(lamp[0])), int(np.floor(lamp[1])) + 3]}
     for j, row in enumerate(LAMP):
         for i, ch in enumerate(row):
             x, y = int(np.floor(lamp[0])) - 1 + i, int(np.floor(lamp[1])) + j
-            if ch != '.' and lamp[2] + 1.5 > m.z[y, x]:
+            if set_ != 'bare' and ch != '.' and lamp[2] + 1.5 > m.z[y, x]:
                 m.z[y, x], m.group[y, x] = lamp[2] + 1.5, 15
                 m.code[y, x], m.glow[y, x] = (C('copper', 2), -1) if ch == 'b' else (C('amber', 4), C('flame', 3))
     keeps = []
@@ -297,16 +302,24 @@ def main():
     frames = [(w, s, b) for s in range(len(SAILS)) for b in range(BOBS) for w in range(WAYS)]
     lines = -(-len(frames) // cols)
     whole = Cel(N * cols, H * lines * 4)
+    others = {cloth: Cel(N * cols, H * lines * 3) for cloth in PATCHES[1:]}
     about = {'cell': [N, H], 'foot': FOOT, 'ways': WAYS, 'sails': SAILS, 'bobs': BOBS, 'columns': cols, 'lines': lines, 'seats': [], 'lies': [], 'lamps': [], 'near': []}
     for i, (w, s, b) in enumerate(frames):
         cels, said = boat(w, SAILS[s], b)
         for layer, cel in enumerate(cels):
             whole.put(cel, i % cols * N, (i // cols + layer * lines) * H)
+        for cloth, sheet in others.items() if SAILS[s] != 'bare' else ():
+            for layer, cel in enumerate(boat(w, SAILS[s], b, cloth)[0][:3]):
+                cel.c = np.where(cel.c != cels[layer].c, cel.c, -1)
+                cel.glow[:] = -1
+                sheet.put(cel, i % cols * N, (i // cols + layer * lines) * H)
         about['seats'].append(said['places'][0])
         about['lies'].append(said['places'][1])
         about['lamps'].append(said['lamp'])
         about['near'].append(int(said['near'][0] > said['near'][1]))
     save(whole, os.path.join(folder, 'boat'))
+    for cloth, sheet in others.items():
+        save(sheet, os.path.join(folder, 'patch_' + cloth))
     with open(os.path.join(folder, 'boat.json'), 'w') as f:
         f.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(k), json.dumps(v)) for k, v in about.items()) + '\n}\n')
 

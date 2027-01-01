@@ -1,0 +1,20 @@
+# Return to Sender (features/tale_boat): its flows, as in tools/flows.txt.
+# Nobody's yet, and bare: E reads her stern, and nobody gets in.
+tale-boat-stern | --map saltmere --at 32,31 --day 3 --hour 11:00 --tale boat --wait 1.2 --keys e,wait | tale=boat:offered boat=saltmere:36,31:moored:.* | travel story
+# Brin's offer, answered yes; and put off.
+tale-boat-begun | --map saltmere --at 33,20 --day 3 --hour 11:00 --tale boat --talk-to saltmere_brin --keys e,wait,down,wait,e,wait,e,wait | tale=boat:sit.due open=none | travel story
+tale-boat-put-off | --map saltmere --at 33,20 --day 3 --hour 11:00 --tale boat --talk-to saltmere_brin --keys e,wait,down,down,wait,e,wait,e,wait | tale= open=none | travel story
+# Sat in: she drifts out, comes home, and Brin has seen it.
+tale-boat-sat-in | --map saltmere --at 32,31 --day 3 --hour 11:00 --tale boat:sit --boat rest:0.1 | tale=boat:sail.due boat=saltmere:36,31:moored:.* open=dialogue_box | travel story
+# Ola's three patches: each is an answer kept.
+tale-boat-patched | --map saltmere --at 30,20 --day 3 --hour 11:00 --tale boat:sail --talk-to saltmere_ola --keys e,wait,down,wait,e,wait,e,wait | tale=boat:mast.due | travel story
+# The mast, everybody hushed but Ola; nobody hushed; and ducking.
+tale-boat-mast-hushed | --map saltmere --at 40,17 --day 3 --hour 11:00 --tale boat:sail=yellow --mast hush | tale=boat:river.due mast=mast.done:.1.mornings,.2.bonks.* | travel story
+tale-boat-mast-greeted | --map saltmere --at 40,17 --day 3 --hour 11:00 --tale boat:sail=yellow --mast greet | tale=boat:river.due mast=mast.done:.[56].mornings,.[1-9]\d*.bonks,.0.ducked | travel story
+tale-boat-mast-ducked | --map saltmere --at 40,17 --day 3 --hour 11:00 --tale boat:sail=yellow --mast duck | tale=boat:river.due mast=mast.done:.[56].mornings,.0.bonks.* | travel story
+# The first sail at dawn, each thing he asks, and home.
+tale-boat-lesson | --map saltmere --at 32,30 --day 3 --hour 07:00 --tale boat:lesson --lesson | tale=boat:ledger.due boat=saltmere:36,31:moored:.* open=dialogue_box | travel story
+# Not at noon: he has gone home to his fen.
+tale-boat-too-late | --map saltmere --at 32,30 --day 3 --hour 12:00 --tale boat:lesson --wait 1.2 | tale=boat:lesson.waits | travel story
+# Brin's clean line, and she is theirs.
+tale-boat-told | --map saltmere --at 33,20 --day 3 --hour 11:00 --tale boat:ledger --talk-to saltmere_brin --keys e,wait,e,wait | tale=boat:told open=none | travel story
