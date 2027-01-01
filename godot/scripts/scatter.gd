@@ -154,11 +154,17 @@ static func _rim_share(grid: Dictionary, cell: Vector2i) -> int:
 	var behind := false
 	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 		if grid.get(cell + step, "mountain") != "mountain":
-			return RIM
+			return 0 if _alone_in_water(grid, cell) else RIM
 		for second: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			if second != -step and grid.get(cell + step + second, "mountain") != "mountain":
 				behind = true
 	return BEHIND_RIM if behind else 0
+
+
+## A single rock in the sea is narrower than what would stand on it: a pine there grew
+## out of the waves.
+static func _alone_in_water(grid: Dictionary, cell: Vector2i) -> bool:
+	return [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].all(func(step: Vector2i) -> bool: return PunyTerrain.is_wet(grid.get(cell + step, "")))
 
 
 ## The small detail a cell grows ("" for none): one of DETAIL's kinds for

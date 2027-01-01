@@ -77,3 +77,17 @@ func _load(id: String) -> MapData:
 	if id.begins_with("town@"):
 		return MapData.load_tiered("town", Town.projects_through(int(id.get_slice("@", 1))), 1)
 	return MapData.load_by_id(id)
+
+
+## The Offing's single rocks: a pine by the letters' isle stood in the waves.
+func test_a_rock_alone_in_the_sea_grows_nothing() -> void:
+	var grown := {"sea": 0, "grass": 0}
+	for around: String in grown:
+		for x in 60:
+			var cell := Vector2i(x, x * 7)
+			var grid := {cell: "mountain"}
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				grid[cell + step] = around
+			grown[around] += int(Scatter.choice(grid, cell) != "")
+	assert_eq(grown["sea"], 0, "in the sea")
+	assert_gt(grown["grass"], 0, "ashore it may")
