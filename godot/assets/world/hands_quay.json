@@ -1,0 +1,19 @@
+{
+  "boat": {"at": [0, 0, 429, 242], "frames": 1, "foot": [1, 1]},
+  "bowler": {"at": [117, 242, 21, 17], "frames": 1, "foot": [10, 9]},
+  "brin": {"at": [858, 0, 66, 66], "frames": 4, "foot": [1, 1]},
+  "cart": {"at": [1168, 0, 142, 62], "frames": 1, "foot": [1, 1]},
+  "cello": {"at": [1688, 0, 27, 44], "frames": 1, "foot": [13, 28]},
+  "clock": {"at": [0, 242, 21, 33], "frames": 1, "foot": [10, 17]},
+  "gull_down": {"at": [138, 242, 20, 17], "frames": 1, "foot": [10, 9]},
+  "gull_peck": {"at": [158, 242, 20, 17], "frames": 1, "foot": [10, 14]},
+  "gull_stand": {"at": [178, 242, 20, 17], "frames": 1, "foot": [10, 14]},
+  "gull_up": {"at": [198, 242, 20, 17], "frames": 1, "foot": [10, 9]},
+  "mast": {"at": [429, 0, 429, 242], "frames": 1, "foot": [1, 1]},
+  "orange": {"at": [218, 242, 13, 13], "frames": 1, "foot": [6, 7]},
+  "pile": {"at": [1310, 0, 42, 48], "frames": 9, "foot": [21, 45]},
+  "pulley": {"at": [21, 242, 20, 20], "frames": 1, "foot": [10, 10]},
+  "ready": {"at": [1122, 0, 46, 64], "frames": 1, "foot": [25, 60]},
+  "splinter": {"at": [41, 242, 19, 19], "frames": 4, "foot": [9, 9]},
+  "spoon": {"at": [231, 242, 16, 8], "frames": 1, "foot": [8, 4]}
+}

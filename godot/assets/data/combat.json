@@ -665,8 +665,8 @@
               "pace": 0.8,
               "energy": 3,
               "heavy": true,
-              "fly": "fireball",
-              "lands": "fire_burst",
+              "fly": "orb",
+              "lands": "orb_burst",
               "spread": {"kind": "burst", "cells": 1.5, "share": 0.6}
             }
           ]

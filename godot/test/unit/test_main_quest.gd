@@ -146,6 +146,19 @@ func test_the_letters_go_out_in_any_order() -> void:
 	assert_eq(_next(), "gate", "the four of them won: home to Maren")
 
 
+## The letters' chapters are told in the order they were begun, and no number
+## comes before the one under it.
+func test_the_letters_chapters_are_numbered_as_they_are_begun() -> void:
+	var told := func(number: int) -> int: return MainQuest.told_as(number, state.progression, state.settlement)
+	assert_eq([1, 4, 6].map(told), [1, 2, 6], "the first letter carried is chapter 2, whichever it is")
+	state.progression.story_seen.append_array(["chapter_1", "chapter_4", "chapter_2"])
+	assert_eq([2, 3, 4, 5].map(told), [3, 4, 2, 4], "Hale's, then Wenna's, then the next")
+	state.progression.story_seen.assign(["chapter_5"])
+	for quest_id: String in ["letter_wenna", "letter_pell", "letter_hale"]:
+		state.progression.quests[quest_id] = {"progress": 1, "done": true}
+	assert_eq(told.call(5), 5, "three carried before there were any pages")
+
+
 ## Maren's tin left until her house stands again: its step has words for that.
 func test_the_tin_left_until_her_house_stands() -> void:
 	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
@@ -170,6 +183,18 @@ func test_the_lamps_wait_for_the_villages_age() -> void:
 	assert_eq(_next(), "lamps", "twenty thanks: the Village can have them")
 	state.settlement.projects.assign(Town.projects_through(2))
 	assert_eq(_next(), "letter_hale", "the age came first")
+
+
+## Pell's letter handed over with Tam's ladle still in the sea cave (Tom went on
+## to chapter 3 without it): the ladle is next, then on from Blackiron.
+func test_a_letter_carried_early_leaves_no_cave_behind() -> void:
+	for quest_id: String in ["letter_wenna", "letter_pell"]:
+		state.progression.quests[quest_id] = {"progress": 1, "done": true}
+	assert_eq(_next(), "ladle")
+	assert_eq(MainQuest.chapter_at(state.progression, state.settlement), 2)
+	state.progression.hunted.append("tidecaller")
+	assert_eq(_next(), "ingot")
+	assert_eq(MainQuest.chapter_at(state.progression, state.settlement), 3)
 
 
 ## The Night of Bells (PIX-253 step 9): the run home, then its beats one

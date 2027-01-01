@@ -79,7 +79,7 @@ inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | room
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
 # Every room entered (PIX-318): each drawn whole, walls and
 # a floor, the stair down in the keep and the observatory.
-rooms | --map observatory rooms | map=observatory rooms=furnished 59/59 stairs keep,observatory | rooms
+rooms | --map observatory rooms | map=observatory rooms=furnished 60/60 stairs keep,observatory | rooms
 # Back from the board with the village rebuilt: its tour at once, never a dark
 # (PIX-238), and left with Esc or E after E it all stands.
 rebuilt | --map town --town-tier 2 rebuilt fades | open=reveal_screen dark=0 | town story screen

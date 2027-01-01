@@ -112,3 +112,14 @@ func test_the_cub_falls_over_its_feet_on_the_road_and_never_in_a_fight() -> void
 	(_world.foes as SomeFoes).fighting = false
 	pet._physics_process(TICK)
 	assert_eq(pet.doing(), "trip")
+
+
+func test_the_forest_on_its_back_has_the_years_seasons() -> void:
+	var pet := _bear(4)
+	_world.map.id = "town"
+	for season: String in Seasons.NAMES:
+		Seasons.held = season
+		pet.come_up()
+		var worn := (pet.sprite.sprite_frames.get_frame_texture("idle_right", 0) as AtlasTexture).atlas.resource_path
+		assert_eq(worn.get_file(), "bear_4_brown%s.png" % ("" if season == Seasons.PLAIN else "_" + season))
+	Seasons.held = Seasons.PLAIN

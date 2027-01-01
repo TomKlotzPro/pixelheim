@@ -3,7 +3,8 @@ extends Pet
 ## The fox: in from behind the foe the hero fights, a bite, and out again before
 ## it has turned, round it and never through; light and often, without waiting
 ## for their blow as a cat does. What it alone does is its tricks (pets.json),
-## one an age.
+## one an age. The last of them has two fires loose about it, and leaves cold
+## light where it treads.
 
 ## Between two bites it waits so far off, by turns so much above and below its
 ## foe's line; it goes round one by so much of a turn at a time; and a hero this
@@ -24,8 +25,14 @@ const IN_TROUBLE := 0.5
 ## many; and its light in the dark, small and cold.
 const SCORCHES := 0.15
 const SCORCH_TURNS := 3
-const GLOWS := 40.0
+const GLOWS := [0.0, 0.0, 0.0, 40.0, 62.0]
 const GLOW_ENERGY := 0.5
+## One of its loose fires.
+const FIRE := [
+	["..b..", "..cb.", ".bcb.", ".cdc.", "bcddb", "bcddb", ".bcb."], ["..b..", ".bc..", ".bcb.", ".cdc.", "bddcb", "bcddb", ".bcb."],
+	[".b...", ".cb..", ".bcb.", ".cdcb", "bcddb", "bcddb", ".bcb."], ["...b.", "..bc.", ".bcb.", "bcdc.", "bcddb", "bcddb", ".bcb."],
+]
+const COLD := {"a": Color("2f7cc0"), "b": Color("56bfec"), "c": Color("aeeeff"), "d": Color("f4ffff")}
 ## `several_tails`: so many, for so long, each a fox like it, all light. They
 ## fight as those a skill calls do (Summoned): a row as in summons.json.
 const TAILS := 2
@@ -49,17 +56,37 @@ var _after_it := 0
 var _runs_till := 0.0
 var _way_round := 1.0
 var _glow: PointLight2D
+var _prints: Prints
+
+
+static func adorn(drawn: AnimatedSprite2D, at_age: int, _at_coat: String) -> Node2D:
+	if at_age < Pets.AGES - 1:
+		return null
+	var loose := PetFlames.new()
+	loose.many = 2
+	loose.round_it = Vector2(45, 16)
+	loose.high = 34.0
+	loose.turn_s = 15.0
+	loose.comes = Vector2(1.1, 1.9)
+	loose.tone = Lights.ICE
+	loose.glows = 13.0
+	return loose.about(drawn, FIRE, COLD)
 
 
 func wear(at_age: int) -> void:
 	super(at_age)
-	if _glow == null and _knows("foxfire"):
-		_glow = Lights.make(Vector2(0, _top() / 2.0), GLOWS, Lights.ICE, GLOW_ENERGY)
+	if not _knows("foxfire"):
+		return
+	if _glow == null:
+		_glow = Lights.make(Vector2.ZERO, GLOWS[age], Lights.ICE, GLOW_ENERGY)
 		_glow.set_meta("pulse", true)
 		add_child(_glow)
+	_glow.position.y = _top() / 2.0
+	Lights.reach(_glow, GLOWS[age])
 
 
 func _physics_process(delta: float) -> void:
+	_treads()
 	_fooled = _fooled and world.foes.in_fight(Foes.CALM_S)
 	# Never up and pleased with itself over a hero who has fallen.
 	if _lies_there <= 0.0 or world.player.dead:
@@ -70,6 +97,17 @@ func _physics_process(delta: float) -> void:
 		get_up(UP_AGAIN)
 		glad()
 		world.fx.float_text(Text.t("%s was only pretending") % called, global_position + Vector2(0, _top("joy")), UiStyle.GOLD)
+
+
+## The last one's feet leave a light where they were.
+func _treads() -> void:
+	if age < Pets.AGES - 1 or down():
+		return
+	if not is_instance_valid(_prints):
+		_prints = Prints.new()
+		world.actors.add_child(_prints)
+		tree_exited.connect(_prints.queue_free)
+	_prints.tread(global_position)
 
 
 # --- In and out -----------------------------------------------------------------
@@ -230,3 +268,50 @@ func _call_tails() -> void:
 		one.reset_physics_interpolation()
 		EnemyDrawing.shine_on(one.sprite, one.sprite.sprite_frames)
 		one.sprite.modulate = SHEER
+
+
+## Where its feet were: cold light on the ground, out again a moment after.
+class Prints extends Node2D:
+	const EVERY := 9.0
+	const LASTS := 2.6
+	## Sorted before everybody who stands on the ground.
+	const UNDER := 100000.0
+	const PAW := ["c.c.c", ".bdb.", ".bbb."]
+	static var _paw: Texture2D
+
+	## Each: where it is, when it was left, and the way its toes are.
+	var _left: Array[Vector4] = []
+	var _last := Vector2.INF
+	var _side := 1.0
+	var _clock := 0.0
+
+	func _ready() -> void:
+		position.y = -UNDER
+		Lights.unshade(self)
+		if _paw == null:
+			_paw = ImageTexture.create_from_image(Marks.lettered(PAW, COLD))
+
+	func tread(at: Vector2) -> void:
+		var went := at - _last
+		if _last != Vector2.INF and went.length() < EVERY:
+			return
+		if _last != Vector2.INF and went.length() < MapView.TILE:
+			_side = -_side
+			var by := (at + went.orthogonal().normalized() * 2.5 * _side).round()
+			_left.append(Vector4(by.x, by.y, _clock, snappedf(went.angle() + PI / 2.0, PI / 2.0)))
+		_last = at
+
+	func _process(delta: float) -> void:
+		_clock += delta
+		while not _left.is_empty() and _clock - _left[0].z > LASTS:
+			_left.pop_front()
+		queue_redraw()
+
+	func _draw() -> void:
+		for one in _left:
+			var on := 1.0 - (_clock - one.z) / LASTS
+			var at := Vector2(one.x, one.y + UNDER) + Vector2.ONE / 2.0
+			draw_set_transform(at)
+			draw_texture_rect(Lights.soft(), Rect2(-9, -6, 18, 12), false, Color(Lights.ICE, 0.35 * on))
+			draw_set_transform(at, one.w)
+			draw_texture(_paw, -_paw.get_size() / 2.0, Color(1.0, 1.0, 1.0, minf(1.0, on * 1.4)))

@@ -95,7 +95,7 @@ func _open() -> void:
 		_lid.set_anchors_preset(Control.PRESET_FULL_RECT)
 		_lid.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_lid)
-	_keys = UiStyle.plated_footer(Text.t("{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"), Vector2(1256, Hud.UNDER_CLOCK))
+	_keys = UiStyle.plated_footer("{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave", Vector2(1256, Hud.UNDER_CLOCK))
 	add_child(_keys)
 	_hark = Control.new()
 	_hark.mouse_filter = Control.MOUSE_FILTER_IGNORE

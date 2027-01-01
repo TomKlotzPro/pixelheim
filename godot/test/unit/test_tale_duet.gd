@@ -89,7 +89,7 @@ func test_thursdays_come_back_and_nobody_is_in_two_places() -> void:
 	Tales.keep(Duet.ID, "sang", 3, state)
 	for day in range(3, 24):
 		_at(day, 20)
-		if not Duet._free(state):
+		if not Duet.quiet(state):
 			continue
 		assert_eq(Duet.singing(state), day % 7 == 3, "day %d" % day)
 	_at(10, 20)

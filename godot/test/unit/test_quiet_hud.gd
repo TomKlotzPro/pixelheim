@@ -214,6 +214,38 @@ func test_the_fullest_hud_keeps_its_pieces_apart() -> void:
 	Text.apply("en")
 
 
+## The animal beside them has its medallion at the right of the tubes, clear of
+## the fullest HUD, under a mouse and on touch; with nobody there, nothing.
+func test_their_animal_has_its_place() -> void:
+	var was := GameState.settlement.pets
+	GameState.settlement.pets = {}
+	Pets.adopt(GameState.settlement, "dog", "Biscuit", "fawn")
+	var pet: Pet = autofree(Pet.of("dog"))
+	pet.fights = Pets.fights("dog", 0)
+	pet.called = "Biscuit"
+	for touch: bool in [false, true]:
+		Touch.forced = touch
+		await _lend()
+		preload("res://test/whole_tree.gd").learn(GameState.hero)
+		dock.refresh()
+		pet.hp = pet.most()
+		assert_eq(dock.pieces().size(), 4, "nobody there")
+		dock.animal.show_of(pet)
+		await wait_process_frames(2)
+		var pieces := dock.pieces()
+		assert_eq(pieces.size(), 5)
+		for at in pieces.size():
+			assert_true(CANVAS.encloses(pieces[at]), "%s" % pieces[at])
+			for other in range(at + 1, pieces.size()):
+				assert_false(pieces[at].intersects(pieces[other]), "touch %s: %d on %d" % [touch, at, other])
+		assert_gte(dock.animal.position.y, dock.top(), "under what is said over the dock")
+		assert_eq(dock.animal.get_meta("slip")[0], "Biscuit")
+		dock.animal.show_of(null)
+		assert_false(dock.animal.visible)
+	Touch.forced = false
+	GameState.settlement.pets = was
+
+
 ## On touch a tap on the potion's slot is the only way to drink: it stands
 ## well clear of the Menu there, still off the hero's plate with six skills.
 func test_on_touch_the_potion_stands_clear_of_the_menu() -> void:
