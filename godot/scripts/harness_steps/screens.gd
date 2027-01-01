@@ -126,7 +126,7 @@ func step_overloaded() -> void:
 ## over what the hero can carry.
 func _overload() -> void:
 	var over := ceili(Skills.carry_capacity(GameState.hero, GameState.pack) * 1.4) - GameState.pack.carried_weight()
-	GameState.pack.add_item("wolf_pelt", maxi(0, ceili(over / 3.0)))
+	GameState.pack.add_item("wolf_pelt", maxi(0, ceili(over / float(Catalog.item("wolf_pelt")["weight"]))))
 
 
 func step_inventory() -> void:
