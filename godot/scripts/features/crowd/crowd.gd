@@ -24,6 +24,12 @@ const RING_CLEAR := 26.0
 const UNKEPT := {"hours": [7, 17]}
 const STALLS := &"stalls"
 
+## What Ulla taught the square (her tale, `tale:dance`): two eighths round, a
+## breath, one back, all at once and slightly in step.
+const DRILL: Array[int] = [0, 1, 2, 2]
+const DRILL_BEAT_S := 120.0 / 110.0
+static var drilled := false
+
 static var _danced := 0.0
 
 
@@ -96,7 +102,14 @@ static func reached_on(npc: Dictionary) -> Array:
 ## the fire's own column: right before it, one had its flame for hair.
 static func ring_at(n: int, beats: float) -> Vector2:
 	var turn := floorf(beats) + smoothstep(0.0, MOVING, fposmod(beats, 1.0))
+	if drilled:
+		turn = lerpf(_drill(int(beats)), _drill(int(beats) + 1), smoothstep(0.0, 0.4, fposmod(beats, 1.0)))
 	return RING + RING_WIDE * Vector2.from_angle(TAU * (n / float(DANCERS) + (turn + 0.5) / 8.0))
+
+
+## How many eighths round the drill is after `beats` of it: one a round of four.
+static func _drill(beats: int) -> float:
+	return beats / DRILL.size() + DRILL[beats % DRILL.size()]
 
 
 ## Which way dancer `n` looks on the spot: at the fire, and by turns, two of
@@ -113,7 +126,7 @@ static func ring_face(n: int, beats: float) -> String:
 ## clear of them all, and stands still with Reduce motion. The first of the
 ## dancers moves it, the others follow.
 static func dance(delta: float, feet: Vector2) -> void:
-	var on := _danced + delta / BEAT_S
+	var on := _danced + delta / (DRILL_BEAT_S if drilled else BEAT_S)
 	if GameState.settings.reduce_motion or range(DANCERS).any(func(n: int) -> bool: return ring_at(n, on).distance_to(feet) < RING_CLEAR):
 		return
 	_danced = on

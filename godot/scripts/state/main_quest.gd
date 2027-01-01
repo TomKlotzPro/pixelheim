@@ -129,6 +129,9 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 		"owed":
 			# Or not yet, `days` later at least.
 			return Realm.owed(when["placeId"], settlement) and Gathering.day_of(GameState.world.steps) >= int(settlement.realm["joined"][when["placeId"]]["day"]) + int(when.get("days", 0))
+		"feast":
+			# The evening of it is today: a season's feast on the square (Almanac).
+			return Almanac.feast(progression, settlement, Gathering.day_of(GameState.world.steps)) != ""
 		"unbuilt":
 			# A step the story hasn't written yet (PIX-253 steps 8 and 9
 			# had home waiting so, until step 10 wrote it): never met.

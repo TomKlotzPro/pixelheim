@@ -1,0 +1,198 @@
+{
+  "about": "Ulla's tale: a dance learned as drill (Tales; last_bucket's `about` says how the beats read). `dance` is its own feature's (features/tale_dance, DanceSteps): `lessons` by beat, each with its `pace` (beats a step), its `figures` (words of moves), what is said as it `opens`, after a figure danced `well` or `badly`, and as it `ends`; `calls`, what Ulla calls for each move, by lesson; `feast`, the figures of the opening dance, and its words; `again`, how it is led at the feasts after.",
+  "id": "dance",
+  "title": "Left, Right, About Turn",
+  "who": "greyhold_ulla",
+  "when": [
+    {"kind": "settler", "settlerId": "greyhold_ulla"},
+    {"kind": "hunted", "named": "hollow_captain"},
+    {"kind": "settler", "settlerId": "settler_loras"},
+    {"kind": "townTier", "tier": 1}
+  ],
+  "order": 50,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "greyhold_ulla",
+      "hours": [19, 24],
+      "lines": [
+        "(She is looking at the lamp, not at you.) I need training. Discreetly. It isn't a weapon.",
+        "The next feast opens with a dance. Thirty years I've held a barricade. Nobody ever asked me to hold a hand."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Which foot do you start on?",
+          "line": "There's a choice? (She writes that down.) The square. After dark. Bring both.",
+          "to": "lesson_1"
+        },
+        {
+          "id": "who",
+          "label": "Who would you dance with?",
+          "line": "There's a bucket of water at my post every morning. Nobody ordered it. ...The square. After dark.",
+          "to": "lesson_1"
+        },
+        {"id": "later", "label": "Not tonight", "line": "Understood. I said nothing. You were never here.", "to": ""}
+      ]
+    },
+    {
+      "id": "lesson_1",
+      "do": "own",
+      "with": "greyhold_ulla",
+      "text": "Meet Ulla on the square after dark",
+      "hint": "She'll be standing by the fountain as if it might attack. Loras has the tune. He has promised not to have any words.",
+      "at": {"mapId": "town", "cell": [41, 28]},
+      "hours": [20, 4]
+    },
+    {
+      "id": "lesson_2",
+      "do": "own",
+      "with": "greyhold_ulla",
+      "text": "Ulla's second lesson: the square, after dark",
+      "hint": "Eight steps now. She has been practising on the wall, between two patrols.",
+      "at": {"mapId": "town", "cell": [41, 28]},
+      "hours": [20, 4],
+      "days": 1
+    },
+    {
+      "id": "lesson_3",
+      "do": "own",
+      "with": "greyhold_ulla",
+      "text": "Ulla's last lesson: the square, after dark",
+      "hint": "The about turn. She says it's the only part she came in knowing.",
+      "at": {"mapId": "town", "cell": [41, 28]},
+      "hours": [20, 4],
+      "days": 1
+    },
+    {
+      "id": "feast",
+      "do": "own",
+      "with": "greyhold_ulla",
+      "text": "Lead the dance at the village's next feast",
+      "hint": "On the fourth evening of the season, on the square. Ulla will be there early. She has been early since yesterday.",
+      "at": {"mapId": "town", "cell": [41, 28]},
+      "hours": [17, 24],
+      "when": {"kind": "feast"}
+    }
+  ],
+  "talk": {
+    "lesson_1": {
+      "greyhold_ulla": ["The square. After dark. If anybody asks, it's a patrol."],
+      "settler_loras": ["A sergeant asked me for a tune with no words in it. I've never been so insulted. Or so curious."]
+    },
+    "lesson_2": {
+      "greyhold_ulla": ["I did the box forty times on the wall last night. Nan challenged me twice."],
+      "settler_loras": ["She salutes me when I stop playing. I've started saluting back."]
+    },
+    "lesson_3": {
+      "greyhold_ulla": ["One more lesson. Then it's the real thing. I'd rather have the Hollow Captain."],
+      "greyhold_fenwick": ["The Sergeant's been humming. I thought it was the pump."]
+    },
+    "feast": {
+      "greyhold_ulla": ["The next feast. I'm ready. I've been ready twice and then I wasn't."],
+      "greyhold_fenwick": ["There's a dance at the feast, I hear. I'll bring the water. Dancing's thirsty work, for them that do it."],
+      "settler_loras": ["I've the tune ready for the feast. She's asked me to play it at ease."]
+    }
+  },
+  "after": {
+    "greyhold_ulla": ["He still brings the water. He just doesn't leave.", "Thirty years on a barricade. Nobody told me you could go round it."],
+    "greyhold_fenwick": ["I carried that bucket every morning so I'd have a reason. Now I've a reason and I still carry the bucket."],
+    "tilly": ["I lit the whole square for that dance, and nobody looked at the lamps. Best night of my career."],
+    "settler_loras": ["Every feast now they ask for the Sergeant's tune. It has words. I'm keeping them to myself."],
+    "kid_pip": ["Left, left, about turn! Nell does it backwards. She says it's me that's backwards."]
+  },
+  "kept": "Ulla asked somebody to dance. It wasn't an order. The square still has the chalk on it.",
+  "reward": {"xp": 200, "gold": 0, "item": ""},
+  "dance": {
+    "calls": {
+      "lesson_1": {"l": "LEFT!", "r": "RIGHT!", "u": "FORWARD!", "d": "FALL BACK!", "t": "ABOUT TURN!"},
+      "lesson_2": {"l": "Left.", "r": "Right.", "u": "Forward.", "d": "And back.", "t": "About turn."},
+      "lesson_3": {"l": "Left...", "r": "Right...", "u": "Closer...", "d": "And back...", "t": "...And round."}
+    },
+    "lessons": {
+      "lesson_1": {
+        "pace": 2,
+        "figures": ["lurd", "ldru", "lurd", "lrud"],
+        "opens": [["u", "I've chalked the positions. Step on them as the ring closes. That's all I know. Loras! Quietly!"]],
+        "well": [
+          "Left, forward, right, back. ...Is that it? That's just guarding a very small house.",
+          "Both feet reported back. Good. Again.",
+          "Nobody fell. I'll put that in the log."
+        ],
+        "badly": [
+          "That was your foot. I take full responsibility for your foot.",
+          "Friendly fire. Hold the line. Again.",
+          "We have lost a toe. We do not stop for toes."
+        ],
+        "ends": [["u", "It's drill. It's only drill, with somebody opposite. ...Tomorrow. Same post."]]
+      },
+      "lesson_2": {
+        "pace": 2,
+        "figures": ["ullddrru", "llurrdlr", "ludrlurd"],
+        "opens": [
+          ["l", "(Loras opens his mouth. She looks at him. He closes it.)"],
+          ["u", "Eight steps tonight. I practised on the wall. Left. Left. And so on."]
+        ],
+        "well": ["You went forward and I went forward and we didn't collide. Is that usual?", "I forgot to count. It went on without me."],
+        "badly": ["My fault. I was guarding that foot. Poorly.", "I apologise to the left one. The right one knew the risks."],
+        "ends": [["u", "Every morning, that bucket. Rain, snow. I said \"dismissed\". Every morning. ...Dismissed."]]
+      },
+      "lesson_3": {
+        "pace": 2,
+        "figures": ["lurdt", "ldrutlrt", "lurdtldrut"],
+        "opens": [["u", "Tonight, the about turn. I know this one. I'm told one comes back afterwards."]],
+        "well": ["Oh. You turn round, and they're still there.", "That's the best part of it. The coming back."],
+        "badly": ["Wrong way. It's a fine view of the inn, mind.", "You retreated. I covered you. It's what I do."],
+        "ends": [
+          ["l", "(He has written eleven verses on his sleeve. He has sung none of them.)"],
+          ["u", "He'll be at the feast, with the water. You'll lead. If I stop halfway across, don't help."]
+        ]
+      }
+    },
+    "feast": ["lurd", "lurdulrd", "lurdtlurdt", "lurdtlurdt"],
+    "scene": {
+      "ready": "It's forty paces. I've crossed worse. ...Name one, somebody.",
+      "put_down": "Fenwick. Put the bucket down.",
+      "order": "Is that an order, Sergeant?",
+      "no": "No.",
+      "takes": "(He puts it down. He has to think about what to do with his hands.)",
+      "well": ["They're GOOD. Budge up.", "Well, I'm not standing here holding a pie."],
+      "badly": ["Somebody ought to help them.", "Wrong foot! Everybody! Wrong foot, same as them!"],
+      "water": "All those mornings. The water.",
+      "thirsty": "You were always thirsty, Sergeant.",
+      "never": "I was never thirsty."
+    },
+    "ask_again": "They're asking for it. I've explained that it's a drill. Will you lead?",
+    "again": [
+      {
+        "id": "ulla",
+        "with": "greyhold_ulla",
+        "label": "With you, Sergeant",
+        "line": "Heels together. ...I mean: with pleasure.",
+        "pace": 2,
+        "figures": ["lurdtlurdt", "llurrdlr", "ulrdtlurdt"]
+      },
+      {
+        "id": "fenwick",
+        "with": "greyhold_fenwick",
+        "label": "With Fenwick, at the double",
+        "line": "He's quick. It's all those stairs, with a bucket.",
+        "pace": 1,
+        "figures": ["lurdulrd", "llurrdlr", "lurdtlurdtlr"]
+      },
+      {
+        "id": "pip",
+        "with": "kid_pip",
+        "label": "With Pip, who only likes the turns",
+        "line": "God help you. Left is the hand he eats with.",
+        "pace": 1.5,
+        "figures": ["tltrt", "lturtdt", "tltutrtdt"]
+      },
+      {"id": "no", "label": "Another time", "line": "At ease, then. There's pie."}
+    ],
+    "best": "Danced: %d steps in %d, %d of them sharp. %s",
+    "praise": ["Everybody's feet are still attached.", "The square counted along.", "Not one foot out of place. Ulla saluted."],
+    "coin": "Somebody has passed a hat round: %d gold."
+  }
+}

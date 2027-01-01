@@ -1,0 +1,4 @@
+# Ulla's dance's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_dance(report)` in feature.gd.
+dance | Ulla's dance: what could be danced now (lesson_2, feast, again), or the one on or last danced: its part, the steps in time of those danced, how many joined in
