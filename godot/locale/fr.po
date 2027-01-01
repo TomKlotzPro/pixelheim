@@ -28321,6 +28321,10 @@ msgid "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a fai
 msgstr "Il bourdonne pour de vrai ! Oh, il est parfait. Une meule de ma réserve pour votre peine - un échange loyal entre amateurs de fromage."
 
 #: assets/data/progression.json
+msgid "It followed you for the light? Then give it a fire. Liane would have done it a hundred years sooner."
+msgstr "Il vous a suivi pour la lumière ? Alors donnez-lui un feu. Liane l'aurait fait cent ans plus tôt."
+
+#: assets/data/progression.json
 msgid "It never gave an order. It only said: you're home."
 msgstr "Elle n'a jamais donné d'ordre. Elle disait juste : vous êtes à la maison."
 
@@ -28447,6 +28451,10 @@ msgstr "Les calculs de Liane, de sa petite écriture soignée : « Ne scelle
 #: assets/data/progression.json
 msgid "Lichlord"
 msgstr "Liche couronnée"
+
+#: assets/data/progression.json
+msgid "Light Rimefang a fire by the frozen lake"
+msgstr "Allumer un feu pour Crocgivre au bord du lac gelé"
 
 #: assets/data/progression.json
 msgid "Light the five lanterns on the square"
@@ -28935,6 +28943,10 @@ msgstr "Rendu"
 #: assets/data/progression.json
 msgid "Right. Beams can come from somewhere else. I knocked, you know. A small voice said \"Not today, thank you.\""
 msgstr "Bon. Les poutres viendront d'ailleurs. J'ai frappé, vous savez. Une petite voix a répondu « Pas aujourd'hui, merci. »"
+
+#: assets/data/progression.json
+msgid "Rimefang has followed the light all the way down to the lake under the Frostgate. It only wants something warm of its own."
+msgstr "Crocgivre a suivi la lumière jusqu'au lac, au pied de la Porte-Givre. Il voudrait juste quelque chose de chaud à lui."
 
 #: assets/data/progression.json
 msgid "Rolls beautifully downhill. I always said so. Nobody listened."
@@ -38621,6 +38633,30 @@ msgid "Liane's sledge. It had brakes, once. Now it has two holes."
 msgstr "La luge de Liane. Elle a eu des freins, autrefois. Maintenant, elle a deux trous."
 
 #: scripts/features/sledge/sledge_slope.gd
+msgid "%s, and Rimefang was first!"
+msgstr "%s, et Crocgivre est en tête !"
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "%s, and you were first!"
+msgstr "%s, et vous êtes en tête !"
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "He is getting tired. He would like you to know it was a draw."
+msgstr "Il fatigue. Il tient à vous dire que c'était match nul."
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "He sits on the sledge. You were using it."
+msgstr "Il s'assoit sur la luge. Vous vous en serviez."
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "He waits while you turn it the right way up, then counts to three."
+msgstr "Il attend que vous la remettiez à l'endroit, puis il compte jusqu'à trois."
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "Snow down your neck. He looks sorry. Crystals trip him, you recall."
+msgstr "De la neige dans le cou. Il a l'air désolé. Les cristaux le font glisser, vous vous en souvenez."
+
+#: scripts/features/sledge/sledge_slope.gd
 msgid "go faster"
 msgstr "accélérer"
 
@@ -38669,6 +38705,10 @@ msgid "Gold! That's my tooth. I wasn't using it."
 msgstr "De l'or ! C'est ma dent. Je ne m'en servais pas."
 
 #: scripts/features/sledge/sledge_way.gd
+msgid "He was down first. He is trying not to look pleased."
+msgstr "Il est arrivé en premier. Il essaie de ne pas avoir l'air content."
+
+#: scripts/features/sledge/sledge_way.gd
 msgid "Liane's sledge"
 msgstr "La luge de Liane"
 
@@ -38683,6 +38723,10 @@ msgstr "De l'argent ! C'était ma cuillère. J'en ai une autre."
 #: scripts/features/sledge/sledge_way.gd
 msgid "That's a medal. It's tin. It was a tin."
 msgstr "Ça, c'est une médaille. En fer-blanc. C'était une boîte."
+
+#: scripts/features/sledge/sledge_way.gd
+msgid "You had him by a whisker. His. He has plenty."
+msgstr "Gagné d'une moustache. Une des siennes. Il en a plein."
 
 #: scripts/features/tale_bakery/feature.gd
 msgid "(It's raining on the butter. Neither of them has noticed.)"

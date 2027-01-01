@@ -28321,6 +28321,10 @@ msgid "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a fai
 msgstr ""
 
 #: assets/data/progression.json
+msgid "It followed you for the light? Then give it a fire. Liane would have done it a hundred years sooner."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "It never gave an order. It only said: you're home."
 msgstr ""
 
@@ -28446,6 +28450,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Lichlord"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Light Rimefang a fire by the frozen lake"
 msgstr ""
 
 #: assets/data/progression.json
@@ -28934,6 +28942,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Right. Beams can come from somewhere else. I knocked, you know. A small voice said \"Not today, thank you.\""
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Rimefang has followed the light all the way down to the lake under the Frostgate. It only wants something warm of its own."
 msgstr ""
 
 #: assets/data/progression.json
@@ -38621,6 +38633,30 @@ msgid "Liane's sledge. It had brakes, once. Now it has two holes."
 msgstr ""
 
 #: scripts/features/sledge/sledge_slope.gd
+msgid "%s, and Rimefang was first!"
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "%s, and you were first!"
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "He is getting tired. He would like you to know it was a draw."
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "He sits on the sledge. You were using it."
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "He waits while you turn it the right way up, then counts to three."
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
+msgid "Snow down your neck. He looks sorry. Crystals trip him, you recall."
+msgstr ""
+
+#: scripts/features/sledge/sledge_slope.gd
 msgid "go faster"
 msgstr ""
 
@@ -38669,6 +38705,10 @@ msgid "Gold! That's my tooth. I wasn't using it."
 msgstr ""
 
 #: scripts/features/sledge/sledge_way.gd
+msgid "He was down first. He is trying not to look pleased."
+msgstr ""
+
+#: scripts/features/sledge/sledge_way.gd
 msgid "Liane's sledge"
 msgstr ""
 
@@ -38682,6 +38722,10 @@ msgstr ""
 
 #: scripts/features/sledge/sledge_way.gd
 msgid "That's a medal. It's tin. It was a tin."
+msgstr ""
+
+#: scripts/features/sledge/sledge_way.gd
+msgid "You had him by a whisker. His. He has plenty."
 msgstr ""
 
 #: scripts/features/tale_bakery/feature.gd
