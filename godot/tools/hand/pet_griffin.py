@@ -1,15 +1,18 @@
 """The chick Hortense sells, at its five ages: a ball of down whose beak means business, and a tail no chick has; one as tall as a goose, on
-claws; a griffin's cub, half down and half feathers; a griffin; the crown's own, under its red cloth. Drawn with the beasts' forms (beasts.py), its
-heads by hand. `python pet_griffin.py OUT.png [age ...] [coat]`: every frame, large."""
+claws; a cub whose feathers stand on end before rain; a griffin whose wings are twice what they should be, each long feather edged with light; and
+one whose feathers end in the sky of its coat: a sunrise, the northern lights, thunder. Drawn with the beasts' forms (beasts.py), its heads by
+hand. `python pet_griffin.py OUT.png [age ...] [coat]`: every frame, large."""
 import numpy as np
 from beasts import Stage, lit, trot
-from pet_dog import beside, by, cloth, swung
+from pet_dog import beside, by, swung
 from kit import *
 
-CELLS, COATS = (32, 48, 72, 72, 96), ('gold', 'white', 'storm')
+CELLS, COATS = (32, 48, 72, 96, 128), ('gold', 'white', 'storm')
 STRIDES = (4.75, 5, 5, 5.5, 6.25)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
 MORE = (('fly', 4, 10, True),)
-FLOOR = {32: 27, 48: 39, 72: 61, 96: 83}
+FLOOR = {32: 27, 48: 39, 72: 61, 96: 83, 128: 111}
+BODY = {3: (28, 34), 4: (35, 49)}  # its wings go further
+FACE = {3: (47, 47), 4: (68, 62)}
 
 # What it is made of: a ramp and its tones, from where the light falls to where it leaves. `plume`: its head, its neck and its breast; `cover`,
 # the small feathers of a wing; `quill`, the long ones; `fur`, all that is a lion's.
@@ -18,6 +21,13 @@ MATTER = {
     'white': dict(down=('plaster', (5, 4, 3, 2)), plume=('pallor', (5, 4, 3, 2)), cover=('iron', (5, 4, 4, 3)), quill=('iron', (3, 3, 2, 1)), fur=('moult', (5, 4, 3, 2)), tuft=('iron', (3, 2, 2, 1))),
     'storm': dict(down=('iron', (4, 3, 2, 1)), plume=('iron', (4, 3, 2, 1)), cover=('tar', (4, 3, 2, 1)), quill=('tar', (2, 2, 1, 0)), fur=('tar', (4, 4, 3, 2)), tuft=('tar', (2, 1, 1, 0))),
 }
+# Its weather: the sky its last feathers end in, from the feather out.
+SKY = {
+    'gold': (('ember', 3), ('flame', 1), ('crown', 3), ('crown', 4)),
+    'white': (('water', 5), ('water', 4), ('water', 3), ('umbra', 2)),
+    'storm': (('umbra', 1), ('umbra', 3), ('soul', 3), ('soul', 4)),
+}
+EDGE = {'gold': ('crown', 4), 'white': ('water', 4), 'storm': ('soul', 3)}  # and the light along them before that
 LOW = {'straw': -1, 'iron': -1}  # a ramp whose first tone a head's letter 1 doesn't have for its own number
 
 
@@ -228,7 +238,6 @@ class Age:
     at its top, its joint, its foot; `fore`: the feathers of a foreleg, its shank; `claw`: how long its toes are; `deep`: how much higher on the
     picture its far end stands; `side`: its far legs, across and up; `z`: its size, a griffin's being 1; `wing`: its wings', the same way; `tail`:
     root to tip; `tuft`: how big what ends it is; `lift`: how high it flies; `spring`: how high it leaps for joy."""
-    mantle = False
 
     def __init__(self, **k):
         self.__dict__.update(k)
@@ -240,7 +249,7 @@ AGES = {
     3: Age(hip=(-10.4, 13), sho=(2.6, 14.4), head=(7, 22.4), round=(4.8, 4.3, 6.3), neck=(5.6, 4.6), hind=(3, 2, 1.8), fore=(2.7, 1.3), claw=3.6, deep=2, side=(3, 2.2), z=1, wing=1,
            tail=((-14.4, 14.6, 1.3), (-18.6, 10, 1.1), (-22.8, 7.4, 1), (-27, 9.4, .9)), tuft=2.2, lift=9, spring=4),
     4: Age(hip=(-14, 17), sho=(2.4, 19.8), head=(7.2, 33.4), round=(6.1, 5.4, 8.2), neck=(7.4, 6), hind=(3.8, 2.5, 2.2), fore=(3.4, 1.6), claw=4.6, deep=2.4, side=(3.8, 2.6), z=1.3, wing=1.36,
-           tail=((-19, 19, 1.6), (-24.6, 13, 1.4), (-30.4, 10.6, 1.2), (-35.6, 14.4, 1.1)), tuft=2.9, lift=12, spring=4, mantle=True),
+           tail=((-19, 19, 1.6), (-24.6, 13, 1.4), (-30.4, 10.6, 1.2), (-35.6, 14.4, 1.1)), tuft=2.9, lift=12, spring=4),
 }
 
 # A wing from its shoulder, in a griffin's pixels, forward and up: its wrist, its longest quill's end, two more along its edge, where it joins the back.
@@ -259,6 +268,22 @@ UNDER = ((2.6, -6.4), (-8, -24), (-19, -17), (-18, -7), (-9, 0))
 PEEPS = ((8, -4), (5, -17), (-4, -15), (-6, -6), (-4, 0))  # the far one, low: past its breast
 RISING = ((-1, 8.6), (-24, -1), (-23, -8), (-16, -8), (-8, -1))
 SPREAD = ((3.6, 10.6), (-17, 25.4), (-26, 14.6), (-21.6, 3), (-7.4, -2.6))
+# The great ones' are too wide to fold: held up behind it, the far one before the near; down its back; over it; let go.
+RAISED, AHEAD = ((-5, 16), (-21, 40), (-34, 33), (-38, 17), (-20, 1)), ((-.6, 17), (-12, 42.6), (-26, 39), (-34, 26), (-10, 3))
+LIFTED, BEFORE = ((-4, 17.6), (-17, 43), (-32, 37.4), (-38, 21), (-21, 3)), ((.6, 18.4), (-8, 44.6), (-22, 43), (-32, 30), (-10, 4))
+GREAT = {HANGS: ((-1, 14), (-25, -12), (-20, -16), (-11, -14), (-4, -4)), LIES: ((6, 6), (-33, 4), (-34, -3), (-23, -6), (-5, -4)),
+         DROPS: ((2, 5), (-29, -2), (-31, -7), (-20, -8), (-4, -4)), UNDER: ((3, -7), (-15, -21), (-28, -16), (-27, -7), (-9, 0)), LEVEL: ((4, -4), (-6, -20), (-24, -17), (-29, -7), (-10, 1)),
+         PEEPS: ((9, -5), (4, -20), (-7, -18), (-9, -7), (-4, 0)),
+         **{shape: tuple((x * 1.4, y * 1.4) for x, y in shape) for shape in (FOLDED, LOOSE, HIGH, SWEPT, BEYOND, RISING, SPREAD)}}
+BEATS = {'walk': 6, 'windup': 2, 'attack': 3, 'sleep': 2}
+
+
+def through(points, t):
+    """A smooth line through them."""
+    n = len(points) - 1
+    j = min(int(t * n), n - 1)
+    f, (a, b, c, d) = t * n - j, (points[max(0, min(n, j + q))] for q in (-1, 0, 1, 2))
+    return .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3)
 
 
 def between(a, b, k):
@@ -273,6 +298,7 @@ class Beast:
     def __init__(self, s, row, k, coat, age):
         self.s, self.k, self.coat, self.age, self.away, self.of = s, k, coat, age, row == 1, MATTER[coat]
         self.dx, self.up, self.aloft = 0, 0, False
+        self.beat, self.dim = 0., 0  # where its light is in its round, and how much of it is out
         if age < 2:  # all down yet
             self.of = dict(self.of, plume=self.of['down'], cover=self.of['down'])
         if k:
@@ -296,6 +322,8 @@ class Beast:
 
     def wing(self, root, shape, far=False, lining=False):
         """`root`: its shoulder on the sheet; `lining`: we see the under side of it."""
+        if self.age > 2:
+            return self.great_wing(root, GREAT.get(shape, shape), far, lining)
         if shape[0] == 'shut':
             return self.shut_wing(root, shape[1:], far)
         return self.open_wing(root, shape, far, lining)
@@ -375,6 +403,136 @@ class Beast:
         s.hand |= whole
         return whole
 
+    def shine(self, m, codes, far=False):
+        """Light, by day and by night; `dim` of it is out."""
+        c = self.s.c
+        ramp, tone = codes
+        c.fill(m, ramp, max(0, tone - far - self.dim))
+        if self.dim < 2:
+            c.glow = np.where(m, C(ramp, max(0, tone - far - self.dim)), c.glow)
+
+    def taper(self, x0, y0, r0, x1, y1, r1):
+        s, dx, dy = self.s, x1 - x0, y1 - y0
+        k = np.clip(((s.x - x0) * dx + (s.y - y0) * dy) / max(dx * dx + dy * dy, .01), 0, 1)
+        return (s.x - x0 - dx * k) ** 2 + (s.y - y0 - dy * k) ** 2 <= (r0 + (r1 - r0) * k) ** 2
+
+    def blade(self, start, tip, wide, lead=(0, -1), bend=0.):
+        """One long feather, curved by `bend` to the side of `lead`; `wide`: half its width, (so far along it, so much). Where it is; how far along
+        it and off its middle a pixel is; how long it is; its side."""
+        s, (dx, dy) = self.s, np.subtract(tip, start)
+        long = max(1., np.hypot(dx, dy))
+        ux, uy = dx / long, dy / long
+        vx, vy = (uy, -ux) if uy * lead[0] - ux * lead[1] > 0 else (-uy, ux)
+        along = ((s.x - start[0]) * ux + (s.y - start[1]) * uy) / long
+        off = (s.x - start[0]) * vx + (s.y - start[1]) * vy - bend * long * 4 * along * (1 - along)
+        return (along >= -.5 / long) & (along <= 1) & (np.abs(off) <= np.interp(along, *zip(*wide))), along, off, long, (vx, vy)
+
+    def sky(self, j, along, off, long, fall):
+        """What a long feather ends in: where it is, which of the four lights where, its heart, and the heart's own light if it has one."""
+        w, turn = self.k.wing, 2 * np.pi * self.beat
+        if self.coat == 'storm':  # a bolt
+            side = 1 if j % 4 else -1
+            path = [(.42, 0), (.74, 2.4), (.76, -1.9), (1.04, 1.5), (1.06, -1.3), (1.26, .2)]
+            m = heart = np.zeros_like(along, bool)
+            for (a, p), (b, q) in zip(path, path[1:]):
+                ax, ay, bx, by_ = a * long, p * side * w, b * long, q * side * w
+                k = np.clip(((along * long - ax) * (bx - ax) + (off - ay) * (by_ - ay)) / ((bx - ax) ** 2 + (by_ - ay) ** 2), 0, 1)
+                near = np.hypot(along * long - ax - (bx - ax) * k, off - ay - (by_ - ay) * k)
+                m, heart = m | (near <= (1.5 - .8 * max(0, a - .42) / .6) * w), heart | (near <= .6)
+            return m, np.where(along < .66, 0, 1), heart & m & (along > .5), 3 if j % 4 == round(self.beat * 2) % 2 * 2 else 2
+        if self.coat == 'white':  # a curtain, that hangs and waves
+            far_out = np.clip((along - .42) * 2, 0, 2)
+            off = off - fall * (np.clip(along - .42, 0, 2) * long) ** 2 * .012 - np.sin(along * 9 - turn + j * .8) * 1.3 * w * far_out
+            end = 1.08 + .07 * np.sin(j * 2.1)
+            q = np.clip((along - .42) / (end - .42), 0, 1)
+            m = (along > .42) & (along < end - np.abs(off) * .012) & (np.abs(off) <= (2.9 - 1.2 * q) * w)
+            return m, np.digitize(q, (.3, .58, .84)), m & (off > .9 * w) & (q > .2) & (q < .84), None
+        end = (1.12 if j % 2 == 0 else .94) * (1 + .04 * np.sin(turn + j * np.pi / 2))  # a ray, long or short
+        q = np.clip((along - .42) / (end - .42), 0, 1)
+        m = (along > .42) & (along < end) & (np.abs(off) <= 2.7 * w * (1 - q) ** .8 + .25)
+        return m, np.digitize(q, (.2, .42, .68)), m & (np.abs(off) < .7 * w) & (q > .12) & (q < .68), None
+
+    def great_wing(self, root, shape, far, lining):
+        """Its long feathers stand apart from its arm, each edged with the light of its coat; at its last age they end in its sky."""
+        s, w, skies, last = self.s, self.k.wing, SKY[self.coat], self.age == 4
+        at = lambda p: np.array((root[0] + p[0] * w, root[1] - p[1] * w))
+        wrist, *ends = [at(p) for p in shape]
+        base, low = np.array(root, float), far + lining
+        folded = shape in (GREAT[HANGS], GREAT[LIES], GREAT[DROPS])
+        n = 6 if folded else 9 + last
+        (cr, ct), (qr, qt) = self.of['cover'], self.of['quill']
+        half_one = ((0, .9), (.24, 1.9), (.44, 2.7), (.54, 2.2), (.6, .2))
+        whole_one = ((0, .9), (.3, 1.8), (.76, 2.5), (.92, 1.9), (1, .3))
+        lay = []
+        for j in range(n):
+            t = j / (n - 1)
+            start = wrist if t < .36 else wrist + (base - wrist) * (t - .36) / .64 * .92
+            d = through(ends, t) - start
+            room = np.where(d < 0, start - 7, (s.n - 8, s.floor - (j % 3) * w) - start) / (np.maximum(np.abs(d), 1) * (1.28 if last else 1.02))
+            lay.append((start, start + d * np.clip(room.min(), 0, 1)))  # never out of its cell, nor into the ground
+        lead = [lay[max(j, 1) - 1][1] - lay[max(j, 1)][1] for j in range(n)]
+        whole = np.zeros((s.n, s.n), bool)
+        for j, (start, tip) in enumerate(lay):
+            ends_so = last and (self.coat != 'storm' or j % 2 == 0)  # a thundercloud is dark between its bolts
+            m, along, off, long, (vx, vy) = self.blade(start, tip, [(a, r * w) for a, r in (half_one if ends_so else whole_one)], lead[j], .06)
+            if ends_so:
+                light, band, heart, own = self.sky(j, along, off, long, vy)
+                s.c.shade(grow(light) & ~light, -1)
+                for q, codes in enumerate(skies):
+                    self.shine(light & (band == q), codes, far * 2)
+                    if own is None:
+                        self.shine(heart & (band == q), skies[min(3, q + 1)], far * 2)
+                if own is not None:
+                    self.shine(heart, skies[own], far * 2)
+                whole |= light
+            s.c.shade(grow(m) & ~m, -1)
+            s.c.fill(m, qr, max(0, qt[1] - low))
+            s.c.fill(m & (off < -.3 * w), qr, max(0, qt[2] - low))
+            self.shine(m & ~move(m, -round(vx), -round(vy)) & (along > (.6 if folded else .4)), EDGE[self.coat], far)
+            whole |= m
+        for reach, r, tone in ((.36, 2.6, ct[2]), (.2, 2.3, ct[1])):  # over their roots two rows of small ones
+            for start, tip in lay:
+                m = self.taper(*start, r * w, *(start + (tip - start) * reach), r * .8 * w)
+                s.c.shade(grow(m) & ~m & whole, -1)
+                s.c.fill(m, cr, max(0, tone - low))
+                whole |= m
+        if folded:
+            s.hand |= whole
+            return whole
+        bow = base + (wrist - base) * .5 + np.array((1.6, 0)) * w
+        arm = self.taper(*base, 2.1 * w, *bow, 1.9 * w) | self.taper(*bow, 1.9 * w, *wrist, 1.5 * w)
+        s.c.fill(arm, cr, max(0, ct[1] - low))
+        s.c.fill(arm & ~move(arm, 1, 1), cr, max(0, ct[0] - low))
+        whole |= arm
+        s.hand |= whole
+        return whole
+
+    # ---- its feathers, where they stand up
+
+    def bristle(self, x, y, spikes, matter='plume'):
+        """Feathers on end, from the middle (x, y) of what they stand on: (towards where, in degrees, how far)."""
+        ramp, tones = self.of[matter]
+        for turn, far in spikes:
+            a = np.radians(turn)
+            m = self.taper(self.x(x), self.y(y), 2.6, self.x(x) + np.cos(a) * far, self.y(y) - np.sin(a) * far, .35)
+            self.s.c.shade(grow(m) & ~m, -1)
+            self.s.c.fill(m, ramp, tones[1 if 20 < turn < 170 else 2])
+            self.s.hand |= m
+
+    def crown(self, at, lean=0):
+        """Its crest: five feathers that stand on its head as a crown's points do, and end in its light."""
+        s, z, skies = self.s, self.k.z, SKY[self.coat]
+        ramp, tones = self.of['plume']
+        for j, (turn, far) in enumerate(((164, 9), (146, 12), (126, 13), (106, 11.4), (86, 8))):
+            a = np.radians(turn + lean)
+            x, y = self.x(at[0]) + (-6 + 2.5 * j) * z, self.y(at[1]) - (4 + min(j, 2) * 1.9) * z
+            m, along, off, long, side = self.blade((x, y), (x + np.cos(a) * far * z, y - np.sin(a) * far * z), ((0, 1.2 * z), (.4, 1.9 * z), (1, .3)), (-1, -1))
+            s.c.shade(grow(m) & ~m, -1)
+            s.c.fill(m, ramp, np.where(off > 0, tones[1], tones[2]))
+            for q, codes in enumerate(skies[1:]):
+                self.shine(m & (along > .46 + q * .18), codes)
+            s.hand |= m
+
     # ---- its legs
 
     def talon(self, px, py, far, open_=0.):
@@ -443,6 +601,14 @@ class Beast:
         ux, uy, r = (x1 - x0) / d, (y1 - y0) / d, k.tuft
         tuft = s.limb((x1 - ux * r * .5, y1 - uy * r * .5, r * .55), (x1 + ux * r * .7, y1 + uy * r * .7, r), (x1 + ux * r * 2.1, y1 + uy * r * 2.1, r * .35))
         self.form(tuft, 'tuft', (.2, .6, .9))
+        if self.age == 2:
+            for turn in (-70, -25, 25, 70):
+                a = np.arctan2(uy, ux) + np.radians(turn)
+                s.c.fill(self.taper(x1, y1, 1.2, x1 + np.cos(a) * 5, y1 + np.sin(a) * 5, .35), self.of['tuft'][0], self.of['tuft'][1][1 if turn > 0 else 2])
+        if self.age == 4:  # it too ends in its light
+            along = ((s.x - x1) * ux + (s.y - y1) * uy) / r
+            for q, codes in enumerate(SKY[self.coat][1:]):
+                self.shine(tuft & (along > .2 + q * .62), codes)
 
     def trunk(self, hip, mid, sho):
         """Its lion's back and flank, hip first; and the feathers of its breast, that end in points over the fur."""
@@ -454,7 +620,6 @@ class Beast:
             for u, v in ((.05, -.3), (.3, .25), (.42, -.45), (.62, .1)):
                 x, y = pts[0][0] + (pts[2][0] - pts[0][0]) * u, pts[1][1] + v * pts[1][2]
                 s.c.shade(body & (abs(s.x - round(x) - .5) < 1) & (abs(s.y - round(y)) < .6), -1)
-        self.body, self.line = body, pts
         return body
 
     def breast(self, sho, head, low=0):
@@ -505,30 +670,37 @@ class Beast:
             rows = [''.join('.' if ch in 'qQ' and self.s.c.a[min(y + j, self.s.n - 1), min(x + i, self.s.n - 1)] else ch for i, ch in enumerate(r)) for j, r in enumerate(rows)]
         self.s.map(x, y, rows, dress(self.coat, self.age), 1)
 
+    def face(self, at, face, lean=0):
+        """Its head, and what stands on it: feathers on end; at last a crown of them."""
+        if self.age == 2:
+            self.bristle(at[0] - .6, at[1] + .6, ((46, 11), (66, 13.4), (84, 11.6), (104, 14.6), (123, 12), (146, 14), (166, 11.4), (188, 13), (211, 11), (233, 12)))
+        if self.age == 4:
+            self.crown(at, lean)
+        self.head(at, face)
+
+    def ends(self, sho, head, face):
+        """Coming towards us, what is nearest: the feathers of its neck, then its head."""
+        self.ruff(sho, head)
+        if self.age == 4:
+            self.torque(sho, head)
+        self.face(head, face)
+
     def torque(self, sho, head):
-        """The crown's: gold round the foot of its neck, and hung from it a red cloth over its breast, hemmed with gold."""
-        s, k = self.s, self.k
-        z = k.z
+        """What is left of the crown's: its gold round the foot of its neck, and a red stone in it."""
+        s, k, z = self.s, self.k, self.k.z
         sx, sy, hx, hy = self.x(sho[0]), self.y(sho[1]), self.x(head[0]), self.y(head[1])
         d = np.hypot(hx - sx, hy - sy)
         ux, uy = (hx - sx) / d, (hy - sy) / d
         along, off = (s.x - sx) * ux + (s.y - sy) * uy, (s.x - sx) * uy - (s.y - sy) * ux
-        bow = along + off * off * .03
-        at, on = d * .3, s.c.a & (off < k.neck[0] * 1.15) & (off > -k.neck[0] * 1.15)
-        if not self.away:
-            tip = np.abs(off + 1.6 * z)
-            red = on & (bow < at) & (bow > at - 9.4 * z + tip * 1.3) & (off < 4.4 * z)
-            s.form(red, 'red', (3, 2, 2, 1), (.14, .6, .88))
-            hem = red & ~(move(red, 0, -1) & move(red, 1, 0) & move(red, -1, 0))
-            s.c.fill(hem & (bow < at - 1), 'amber', 3)
-            s.c.fill(hem & (bow < at - 1) & ~move(red, 1, 0), 'amber', 4)
-            s.hand |= red
-        m = on & (bow >= at) & (bow < at + 2.6)
-        s.c.shade(grow(m) & ~m & on & (bow > at), -1)
+        bow, at = along + off * off * .03, d * .3
+        on = s.c.a & (off < k.neck[0] * 1.15) & (off > -k.neck[0] * 1.15)
+        m = on & (bow >= at) & (bow < at + 2.2)
+        s.c.shade(grow(m) & ~m & on, -1)
         s.c.fill(m, 'amber', 3)
-        s.c.fill(m & (bow > at + 1.6), 'amber', 4)
-        s.c.fill(m & (bow < at + .8), 'amber', 2)
+        s.c.fill(m & (bow > at + 1.2), 'amber', 4)
         s.hand |= m
+        if not self.away:  # its stone
+            s.map(sx + ux * at - 2, sy + uy * at, ('.aaa.', 'arRra', 'aRrra', 'arrka', '.aaa.'), dict(a=C('amber', 3), r=C('red', 2), R=C('red', 4), k=C('red', 1)), 1)
 
 
 # ---------------------------------------------------------------- what the great ones do
@@ -558,13 +730,13 @@ TUCKED = ((-2.6, 7.6), (-4.6, 8.4), (-8.6, .6), (-9.4, .4))  # its feet as it fl
 
 def pose(k, age, act, i):
     z, p = k.z, Pose(k)
+    rest = lambda u: (between(SHUT, STIRS, u),) * 2 if age < 3 else (between(RAISED, LIFTED, u), between(AHEAD, BEFORE, u))
     if act == 'walk':
         d, high = STRIDES[age] / z, (0, 0, 3, 3.4, 4)[age] / z
         feet = trot(i, d, high), trot(i + 3, d, high), trot(i + 3, d, high * .8), trot(i, d, high * .8)
         steps = [(x + under, y) for (x, y), under in zip(feet, (.2, -.2, 1.6, -1))]
         bob, lag = (0, 1, .4, 0, 1, .4)[i], (0, .6, 1, 0, .6, 1)[i]
-        held = between(SHUT, STIRS, lag)
-        return p.move(k, (0, bob * .4), (0, bob * .9), (.8 - .6 * lag, bob * .5 - .5), ((-1.6, .4, 1.6, 1, -.6, -1.8)[i], -lag), steps, wings=(held, held))
+        return p.move(k, (0, bob * .4), (0, bob * .9), (.8 - .6 * lag, bob * .5 - .5), ((-1.6, .4, 1.6, 1, -.6, -1.8)[i], -lag), steps, wings=rest(lag))
     if act == 'fly':
         near, far = ((HIGH, HIGH), (LEVEL, BEYOND), (UNDER, PEEPS), (RISING, FOLDED))[i]
         b = (0, 1.4, 3, 1.6)[i]
@@ -583,8 +755,7 @@ def pose(k, age, act, i):
                            ((0, .6), (0, 1.4), (0, 2.6), (2.6, 6), ((3, 3), (4, 4), (-2, 1), (-1, 2)), 'cry', 0, up, (LEVEL, BEYOND)),
                            ((0, 0), (0, -.6), (0, -.8), (-1, 4), None, 'calm', 0, 0, (LOOSE, LOOSE)))[i])
     b, wag = (0, .5, 1, .5)[i], (0, 1.6, 0, -1.6)[i]
-    held = between(SHUT, STIRS, .5 * b)
-    p.sho, p.head, p.tail, p.wings = by(k.sho, 0, b * .6), by(k.head, 0, b), swung(k.tail, wag, -abs(wag) * .4), (held, held)
+    p.sho, p.head, p.tail, p.wings = by(k.sho, 0, b * .6), by(k.head, 0, b), swung(k.tail, wag, -abs(wag) * .4), rest(.5 * b)
     return p
 
 
@@ -617,18 +788,11 @@ def standing(d, p):
         d.breast((sx, sy), (nx, ny))
         d.hackles([(sx + a * z, sy + b * z) for a, b in HACKLES], 2)
 
-    def mantle():
-        if k.mantle:
-            cloth(s, d.line, False)
-
     tail = [(x, y + d.back * .6, r) for x, y, r in p.tail]
     if away:
-        d.head((nx, ny), p.face), fore(), leg(True, True), leg(True, False), wing(True), leg(False, True), trunk(), leg(False, False), mantle(), wing(False), d.tail(tail)
+        d.face((nx, ny), p.face), fore(), leg(True, True), leg(True, False), wing(True), leg(False, True), trunk(), leg(False, False), wing(False), d.tail(tail)
     else:
-        wing(True), d.tail(tail), leg(False, True), leg(True, True), trunk(), leg(False, False), mantle(), fore(), leg(True, False), wing(False), d.ruff((sx, sy), (nx, ny))
-        if k.mantle:
-            d.torque((sx, sy), (nx, ny))
-        d.head((nx, ny), p.face)
+        wing(True), d.tail(tail), leg(False, True), leg(True, True), trunk(), leg(False, False), fore(), leg(True, False), wing(False), d.ends((sx, sy), (nx, ny), p.face)
 
 
 def seated(d, i):
@@ -654,10 +818,6 @@ def seated(d, i):
     def trunk():
         d.trunk((hx, hy, rh * 1.04), ((hx + sx) / 2 - .6 * z, (hy + sy) / 2 + .6 * z, (rw + rc) * .48), (sx, sy, rc * .92))
 
-    def mantle():
-        if k.mantle:
-            cloth(s, d.line, False)
-
     def tail():
         up = (0, .6, 1.2, .6)[i] * z
         r = k.tail[1][2]
@@ -667,12 +827,9 @@ def seated(d, i):
     far_root = root[0] + (-1.6 if away else 1.6) * z, root[1] - 1.2 * z
     breast = lambda: d.breast((sx, sy), (nx, ny))
     if away:
-        d.head((nx, ny), 'calm'), breast(), foreleg(True), foreleg(False), d.wing(far_root, HANGS, True), trunk(), mantle(), haunch(False), d.wing(root, HANGS), tail()
+        d.face((nx, ny), 'calm'), breast(), foreleg(True), foreleg(False), d.wing(far_root, HANGS, True), trunk(), haunch(False), d.wing(root, HANGS), tail()
     else:
-        d.wing(far_root, HANGS, True), tail(), haunch(True), foreleg(True), trunk(), mantle(), haunch(False), breast(), foreleg(False), d.wing(root, HANGS), d.ruff((sx, sy), (nx, ny))
-        if k.mantle:
-            d.torque((sx, sy), (nx, ny))
-        d.head((nx, ny), 'shut' if i == 3 else 'calm')
+        d.wing(far_root, HANGS, True), tail(), haunch(True), foreleg(True), trunk(), haunch(False), breast(), foreleg(False), d.wing(root, HANGS), d.ends((sx, sy), (nx, ny), 'shut' if i == 3 else 'calm')
 
 
 def asleep(d, i):
@@ -688,8 +845,6 @@ def asleep(d, i):
         d.trunk((hx, rh * .92, rh), ((hx + sx) / 2, rw * 1.04 + up * .5, rw), (sx, rc * .84 + up * .5, rc * .92))
         d.form(s.limb((d.x(hx + rh * .4), d.y(.9 * z), e * .9), (d.x(hx + rh * 1.7), d.y(.9 * z), e * .85)), 'fur', (0, .62, 1))
         d.form(s.blob(d.x(hx + .3 * z), d.y(rh * .86), rh * 1.06, rh * .92), 'fur', (.14, .6, .88))
-        if k.mantle:
-            cloth(s, d.line, False)
 
     def breast():
         d.form(s.blob(d.x(sx + 1.4 * z), d.y(rc * .82 + up * .5), rc * .98, rc * .94), 'plume', (-1, .5, .82))
@@ -702,7 +857,7 @@ def asleep(d, i):
             s.c.fill(m, 'amber', 3 - far)
             d.talon(x, y - k.fore[1] * .5, far)
 
-    head = lambda: s.map(d.x(nx) - ax, d.y(ny) - ay, rows, dress(d.coat, d.age), 1)
+    head = lambda: d.face((nx, ny), 'shut', 44)
     wing = lambda: d.wing((d.x(sx - 1.6 * z), d.y(rc * 1.1 + up * .6)), LIES)
     tail = lambda: d.tail([(hx - rh * .8, 1.6 * z, r), (hx - rh * 1.3, .9 * z, r), (hx - rh * .3, .7 * z, r * .9), (hx + rh * .9, .8 * z, r * .8)])
     if away:
@@ -739,17 +894,13 @@ def fallen(d):
     def tail():
         d.tail([(hx - rh * .8, 1.6 * z + d.back * .3, r), (hx - rh * 1.6, 1 * z, r), (hx - rh * 2.3, .9 * z, r * .9), (hx - rh * 2.9, 1 * z, r * .8)])
 
-    def mantle():
-        if k.mantle:
-            cloth(s, d.line, False)
-
     breast = lambda: d.breast((sx + 1 * z, rc * .72 + d.deep * .4), (nx - 1 * z, max(ny, k.neck[1] * .8)))
     if away:
-        d.head((nx, ny), 'calm'), breast(), trunk(), haunch(), mantle(), d.wing(root, DROPS), tail()
+        d.face((nx, ny), 'calm', 30), breast(), trunk(), haunch(), d.wing(root, DROPS), tail()
     else:
         d.aloft = True
-        d.wing((root[0] + 2 * z, root[1] - .6 * z), LIES, True), tail(), leg(True), trunk(), haunch(), mantle(), breast(), leg(False), d.wing(root, DROPS)
-        d.head((nx, ny), 'meek')
+        d.wing((root[0] + 2 * z, root[1] - .6 * z), LIES, True), tail(), leg(True), trunk(), haunch(), breast(), leg(False), d.wing(root, DROPS)
+        d.face((nx, ny), 'meek', 30)
 
 
 HACKLES = ((-1.6, 5.4), (1.4, 3), (4, 5), (-2, .6), (2.4, -1), (.4, -3.6))
@@ -768,6 +919,7 @@ def draw(row, act, i, age, coat):
         return small(s, row, act, i, age, coat)
     k = AGES[age]
     d = Beast(s, row, k, coat, age)
+    d.beat, d.dim = i / BEATS.get(act, 4), {'sleep': 1, 'fallen': 2}.get(act, 0)
     if act == 'sit':
         seated(d, i)
     elif act == 'sleep':
@@ -776,6 +928,11 @@ def draw(row, act, i, age, coat):
         fallen(d)
     else:
         standing(d, pose(k, age, act, i))
+    whole = s.c.a & (np.abs(s.x - s.mid) < 6)
+    for _ in range(n):  # the end of a feather that nothing holds goes
+        whole = np.any([move(whole, x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)], axis=0) & s.c.a
+    s.c.c = np.where(whole, s.c.c, -1)
+    s.c.c[s.c.c == C('pale', 5)] = C('straw', 5)  # the chick's own cream: a colder one turns to slate at night (moonlit.gdshaderinc, LIFT_WARM)
     return finished(s)
 
 

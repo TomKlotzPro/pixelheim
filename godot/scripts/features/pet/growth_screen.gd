@@ -11,8 +11,10 @@ extends Screen
 ## one fades into the other, once, and nothing flies; with the flashes off the
 ## two change places no faster than they began.
 
-## The art drawn so many pixels of the canvas to its own, twice the world's.
+## The art drawn so many pixels of the canvas to its own, twice the world's; less
+## where the new one is so tall that its top would come over this line.
 const CLOSE := 6.0
+const TOPMOST := 16.0
 ## The middle of its sun, which the new one stands in the middle of.
 const HEART := Vector2(639, 288)
 ## The lowest its feet come, over the ribbon; a tall one rises out of its sun.
@@ -39,10 +41,9 @@ var pet: Pet
 var from := 0
 var to := 0
 var grown := false
-## Where both its bodies stand.
+## Where both its bodies stand, and how close they are drawn.
 var feet := HEART
-## How close this one comes: CLOSE, unless it would leap off the screen.
-var large := CLOSE
+var near := CLOSE
 var shade: ColorRect
 var glow: TextureRect
 var sun: TextureRect
@@ -95,12 +96,12 @@ func _open() -> void:
 	for age: int in [from, to]:
 		bodies.append(_body(age))
 	bodies[1].hide()
-	feet.y = minf(feet.y - Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset) * CLOSE / 2.0, STANDS)
-	bodies[0].position = feet
-	bodies[1].position = feet
-	large = minf(CLOSE, floorf(-feet.y / Ink.crown(bodies[1].sprite_frames, [Figures.pick(bodies[1].sprite_frames, "joy", "right")], bodies[1].offset)))
+	var tall := -Ink.crown(bodies[1].sprite_frames, [bodies[1].animation, Figures.pick(bodies[1].sprite_frames, "joy", "right")], bodies[1].offset)
+	near = minf(CLOSE, floorf((STANDS - TOPMOST) / (tall + FigureArt.GROUND)))
+	feet.y = minf(feet.y + tall * near / 2.0, STANDS - FigureArt.GROUND * near)
 	for body in bodies:
-		body.scale = Vector2.ONE * large
+		body.position = feet
+		body.scale = Vector2.ONE * near
 	words = Control.new()
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(words)
@@ -120,9 +121,9 @@ func _open() -> void:
 	_tween.tween_method(_dark, 0.0, 1.0, COMES_S)
 	_tween.parallel().tween_method(func(way: float) -> void:
 		bodies[0].position = (stood.origin - offset).lerp(feet, way)
-		bodies[0].scale = Vector2.ONE * lerpf(stood.get_scale().x, large, way), 0.0, 1.0, COMES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		bodies[0].scale = Vector2.ONE * lerpf(stood.get_scale().x, near, way), 0.0, 1.0, COMES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	for shake in 9:
-		_tween.tween_property(bodies[0], "position:x", feet.x + (0.0 if shake == 8 else large if shake % 2 == 0 else -large), SHAKES_S / 9.0)
+		_tween.tween_property(bodies[0], "position:x", feet.x + (0.0 if shake == 8 else near if shake % 2 == 0 else -near), SHAKES_S / 9.0)
 	_tween.tween_callback(_motes)
 	_tween.tween_method(_white, 0.0, 1.0, WHITENS_S)
 	var whole := 0.0
@@ -241,7 +242,10 @@ func _give() -> void:
 		_tween.tween_interval(RankupScreen.SUN_S)
 		_tween.tween_callback(func() -> void: sun.texture = _art.picture("rankup/sun_%d" % size))
 	_tween.parallel().tween_method(_white, 1.0, 0.0, COLOURS_S).set_ease(Tween.EASE_IN)
-	_tween.tween_callback(func() -> void: bodies[1].play(Figures.pick(bodies[1].sprite_frames, "joy", "right")))
+	# Its joy ends with its back to them: round again.
+	_tween.tween_callback(func() -> void:
+		bodies[1].play(Figures.pick(bodies[1].sprite_frames, "joy", "right"))
+		bodies[1].animation_finished.connect(bodies[1].play.bind(Figures.pick(bodies[1].sprite_frames, "idle", "right")), CONNECT_ONE_SHOT))
 	_tween.tween_interval(NAMED_AFTER)
 	_tween.tween_callback(_named)
 

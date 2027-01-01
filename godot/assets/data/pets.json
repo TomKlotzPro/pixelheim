@@ -142,7 +142,7 @@
         {"id": "white", "name": "White", "called": "Meringue"},
         {"id": "storm", "name": "Storm grey", "called": "Drizzle"}
       ],
-      "ages": ["Chick", "Big chick", "Griffin cub", "Griffin", "Royal griffin"],
+      "ages": ["Chick", "Big chick", "Weathervane", "Galewing", "The whole sky"],
       "fights": {
         "kind": ["guards", "guards", "dives", "dives", "dives"],
         "health": [0.45, 0.55, 0.6, 0.7, 0.8],

@@ -1,6 +1,6 @@
 # The griffin's flows (scripts/features/pet/kinds/griffin.gd), a line each as in
 # flows.txt. Little, it pecks on foot at what the hero fights; grown, it comes
-# down on it out of the air and is never struck there; the royal one takes the
+# down on it out of the air and is never struck there; the greatest takes the
 # hero off the map to a lit waystation they have never seen, and sets them down.
 griffin-pecks | --map overworld --at 70,40 --role warrior --level 3 --pet griffin:0:gold:Nugget fight kill hurt pack --foe wolf | map=overworld pet=griffin:0:up:\d+%:\d\.\d:\w+ pethelped=[12]?\d%:falls0 | combat
 griffin-dives | --map overworld --at 83,50 --role mage --level 16 --pet griffin:3:white:Meringue fight kill hurt pack --foe troll | map=overworld pet=griffin:3:up:\d+%:\d\.\d:\w+ pethelped=[12]?\d%:falls0 | combat
