@@ -28197,6 +28197,10 @@ msgid "Another night"
 msgstr ""
 
 #: assets/data/one_side.json
+msgid "Carry Rook's crate to the harbour house"
+msgstr ""
+
+#: assets/data/one_side.json
 msgid "Did he ask? ...He didn't? Then he doesn't know. Put it down. Flat. It's iced."
 msgstr ""
 
@@ -48857,11 +48861,11 @@ msgid "\"Well. It's on my good napkin, so it's staying.\""
 msgstr ""
 
 #: scripts/features/pebbles/pebble_flight.gd
-msgid "%s: a black one"
+msgid "%s: a black pebble"
 msgstr ""
 
 #: scripts/features/pebbles/pebble_flight.gd
-msgid "%s: a white one"
+msgid "%s: a white pebble"
 msgstr ""
 
 #: scripts/features/pebbles/pebble_flight.gd

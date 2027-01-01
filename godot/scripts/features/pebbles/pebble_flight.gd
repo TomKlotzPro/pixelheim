@@ -34,10 +34,10 @@ static func said(pebble: Dictionary) -> String:
 	var whose := JournalJar.whose(pebble)
 	match pebble["colour"]:
 		Pebbles.BLACK:
-			return Text.t("%s: a black one") % whose
+			return Text.t("%s: a black pebble") % whose
 		Pebbles.GREY:
 			return Text.t("%s: only grey, now") % whose
-	return Text.t("%s: a white one") % whose
+	return Text.t("%s: a white pebble") % whose
 
 
 func _throw(world: World, pebble: Dictionary) -> void:

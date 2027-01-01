@@ -1,6 +1,6 @@
 # The pebbles' report fields: `field | says`, as the core's
 # (scripts/harness_fields/), by name; each field's function is
 # `field_<name>(report)` in feature.gd.
-pebblejar | the jar on Sela's counter, and the words of the pebble flying to it: stands "Bertil the Woodcutter: a white one"
+pebblejar | the jar on Sela's counter, and the words of the pebble flying to it: stands "Bertil the Woodcutter: a white pebble"
 pebbles | what people say of the hero (Pebbles): the side, -2 feared to 2 loved, then how the jar leans out of all it holds, and the last deed with its pebble's colour: 1:4/6 last brann_goblin:hire:white
 taken | how they take a hero they love or fear: whether the square's talk goes on or stops, what lies on the doorstep today (or was picked up), and the bird that comes, :away while it is: talk:goes step:gift_pie bird:robin

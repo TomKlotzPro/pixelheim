@@ -28197,6 +28197,10 @@ msgid "Another night"
 msgstr "Une autre nuit"
 
 #: assets/data/one_side.json
+msgid "Carry Rook's crate to the harbour house"
+msgstr "Portez la caisse de Rook à la maison du port"
+
+#: assets/data/one_side.json
 msgid "Did he ask? ...He didn't? Then he doesn't know. Put it down. Flat. It's iced."
 msgstr "Il a demandé ? …Non ? Alors il ne sait rien. Posez-la. À plat. Il y a du glaçage."
 
@@ -48857,16 +48861,16 @@ msgid "\"Well. It's on my good napkin, so it's staying.\""
 msgstr "« Bon. C'est posé sur ma belle serviette, alors ça reste. »"
 
 #: scripts/features/pebbles/pebble_flight.gd
-msgid "%s: a black one"
-msgstr "%s : un noir"
+msgid "%s: a black pebble"
+msgstr "%s : un caillou noir"
 
 #: scripts/features/pebbles/pebble_flight.gd
-msgid "%s: a white one"
-msgstr "%s : un blanc"
+msgid "%s: a white pebble"
+msgstr "%s : un caillou blanc"
 
 #: scripts/features/pebbles/pebble_flight.gd
 msgid "%s: only grey, now"
-msgstr "%s : gris, maintenant"
+msgstr "%s : son caillou est gris, maintenant"
 
 #: scripts/features/pet/growth_screen.gd
 msgid "New trick: %s"

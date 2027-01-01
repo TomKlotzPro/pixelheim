@@ -12,8 +12,8 @@ mercy-back | --map overworld --at 74,58 --town-tier 4 --day 3 --hour 11:00 --lev
 # Beaten again, he has had his say and runs for good.
 mercy-off | --map overworld --at 80,46 --town-tier 4 --day 3 --hour 11:00 --level 8 --mercy crumb:robbed --begs crumb --wait 0.3 --lang en | open=none mercy=crumb:robbed.*; crumb off.* | combat story
 # Let go, it stands by the road from the next day with a word about the orcs.
-mercy-wayside | --map overworld --at 46,33 --town-tier 4 --day 3 --hour 11:00 alone --mercy crumb:go --keys s,e,wait --wait 0.5 --lang en | open=dialogue_box mercy=crumb:go:about said=It's you! Listen\..* | story field
+mercy-wayside | --map overworld --at 50,34 --town-tier 4 --day 3 --hour 11:00 alone --mercy crumb:go --keys s,e,wait --wait 0.5 --lang en | open=dialogue_box mercy=crumb:go:about said=It's you! Listen\..* | story field
 # An orc in Mabel's kitchen.
-mercy-job | --map greyhold --at 16,27 --town-tier 4 --day 3 --hour 11:00 alone --mercy bo:go --keys w,e,wait --wait 0.5 --lang en | open=dialogue_box mercy=bo:go:about said=Mabel gave me the carrots\..* | story field
+mercy-job | --map greyhold --at 9,28 --town-tier 4 --day 3 --hour 11:00 alone --mercy bo:go --keys w,e,wait --wait 0.5 --lang en | open=dialogue_box mercy=bo:go:about said=Mabel gave me the carrots\..* | story field
 # A stolen thing on the hero's own step, with a note.
 mercy-step | --map town --at 15,26 --house-tier 2 --town-tier 4 --day 3 --hour 11:00 --mercy squint:go --keys e,wait --wait 0.5 --lang en | open=dialogue_box mercy=squint:go said=\(A note, and something in it\.\) .*NOT STOLLEN.* | story town

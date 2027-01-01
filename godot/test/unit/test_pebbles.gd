@@ -216,7 +216,7 @@ func test_a_price_follows_what_people_say() -> void:
 	state.settlement.house["trophies"] = ["gem"]
 	for id: String in Economy.shop_stock("smith", 5, 4) + Economy.shop_stock("odo", 5, 4):
 		for shop_id: String in ["smith", "odo", "alchemist"]:
-			assert_lt(floori(Economy.sell_price_at(shop_id, id, 4) * state.trade.sale_multiplier(shop_id)), maxi(2, state.trade.price_of(id)), "%s at %s" % [id, shop_id])
+			assert_lte(floori(Economy.sell_price_at(shop_id, id, 4) * state.trade.sale_multiplier(shop_id)), state.trade.price_of(id), "%s at %s: nothing to be made by selling it on" % [id, shop_id])
 
 
 ## On the step now and then, never two days running, and what is picked up is gone.
