@@ -1057,8 +1057,8 @@
     {
       "id": "kid_nell",
       "mapId": "town",
-      "x": 40,
-      "y": 30,
+      "x": 42,
+      "y": 28,
       "sprite": "child_alt",
       "name": "Nell",
       "once": [

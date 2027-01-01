@@ -1099,7 +1099,7 @@
         "where": "By the kitchen garden",
         "cost": 5000,
         "words": "Forty recruits, nine helmets. They take turns. The lawn by the kitchen garden is theirs by day, and the cabbages have been told.",
-        "line": "The call went out at noon. By one there was a queue. By three it was a straight one.",
+        "line": "The call went out. Within the hour there was a queue. Within two it was a straight one.",
         "leans": ["stern"]
       },
       {
@@ -1246,7 +1246,7 @@
       [[43, 25], [43, 27]],
       [[28, 27], [30, 27], [26, 26]],
       [[36, 23], [37, 25]],
-      [[38, 29], [39, 31]],
+      [[36, 29], [37, 31]],
       [[43, 22], [45, 22]],
       [[33, 21], [32, 23]],
       [[48, 21], [50, 20], [48, 19], [50, 23]]
