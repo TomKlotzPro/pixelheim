@@ -551,9 +551,10 @@ func _before_and_after(quality: String) -> void:
 	line.position = box.position - Vector2(0, 2)
 	line.add_child(Book.ink(Text.t({"bite": "A blow", "coat": "Health", "breath": "A blow every"}[quality]), READ, UiStyle.FADED))
 	# A treat is little to a young one: to the tenth, where it wouldn't show.
-	var decimals := 1 if _comes_to(quality) == _comes_to(quality, 1) else 0
+	var more := Pets.can_give(GameState.settlement, id, quality)
+	var decimals := 1 if more and _comes_to(quality) == _comes_to(quality, 1) else 0
 	line.add_child(Book.ink(_comes_to(quality, 0, decimals), UiStyle.TEXT, UiStyle.INK, true))
-	if Pets.can_give(GameState.settlement, id, quality):
+	if more:
 		var arrow := Book.drawn(Book.texture("arrow"), Vector2.ZERO)
 		arrow.custom_minimum_size = arrow.size
 		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -566,6 +567,8 @@ func _before_and_after(quality: String) -> void:
 ## The card's button: the key and what it does, or why it does nothing.
 func _verb(row: Dictionary) -> void:
 	Layout.clear(button)
+	# E writes an e in the name being written.
+	button.visible = field == null
 	var line := HBoxContainer.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.alignment = BoxContainer.ALIGNMENT_END

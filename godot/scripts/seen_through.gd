@@ -41,7 +41,7 @@ var world: World
 var corner := Vector2.ZERO
 var _pen := Control.new()
 var _stir := 0.0
-## Who is laid: [node, its sprite, whose shape], those in front last.
+## Who is laid: [node, its sprite, whose shape, its number], those in front last.
 var _laid: Array[Array] = []
 ## Where each stood at the last two ticks of the physics: they are drawn
 ## between the two (the actors are interpolated), so their shape is too.
@@ -76,7 +76,7 @@ func _exit_tree() -> void:
 
 ## Who is there to be seen, nearest last: nobody while the hero is out of
 ## sight (a story played over the world). One drawn big enough to hide the hero
-## (EnemyDrawing.show_hero) lies under all the others, wherever it stands: its
+## (EnemyDrawing.show_hero, Pet) lies under all the others, wherever it stands: its
 ## own body shows who is behind it. A boss is never lost behind anything.
 func figures() -> Array[Array]:
 	var out: Array[Array] = []
@@ -86,11 +86,11 @@ func figures() -> Array[Array]:
 		return out
 	for foe: Enemy in world.foes.in_sight:
 		if is_instance_valid(foe) and foe.is_visible_in_tree() and not foe.boss_like:
-			(great if foe.drawing.shows_hero else out).append([foe, foe.sprite, FOE])
+			(great if foe.drawing.shows_hero else out).append([foe, foe.sprite, FOE, foe.drawing.number])
 	for friend in world.friends():
 		if is_instance_valid(friend) and friend.is_visible_in_tree() and friend.sprite != null:
-			out.append([friend, friend.sprite, FRIEND])
-	out.append([hero, hero.sprite, HERO])
+			(great if friend.number > 0 else out).append([friend, friend.sprite, FRIEND, friend.number])
+	out.append([hero, hero.sprite, HERO, 0])
 	for some: Array[Array] in [great, out]:
 		some.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Node2D).global_position.y < (b[0] as Node2D).global_position.y)
 	great.append_array(out)
@@ -145,7 +145,7 @@ func _process(delta: float) -> void:
 
 
 ## What the picture says of a figure: how far down it stands, in two bytes,
-## a great foe's own number (EnemyDrawing.number), and whose it is.
+## a great one's own number (EnemyDrawing.a_number), and whose it is.
 static func said(foot: float, top: float, whose: float, number := 0) -> Color:
 	var down := clampi(roundi((foot - top + FEET) * FINE), 0, 0xffff)
 	return Color((down & 0xff) / 255.0, (down >> 8) / 255.0, number / 255.0, whose)
@@ -165,7 +165,6 @@ func _lay() -> void:
 		var rect := Rect2(sprite.offset - (texture.get_size() / 2.0 if sprite.centered else Vector2.ZERO), texture.get_size())
 		if sprite.flip_h:
 			rect.size.x = -rect.size.x
-		var number: int = one[0].drawing.number if one[0] is Enemy else 0
 		for off: Vector2 in ROUND + [Vector2.ZERO]:
 			_pen.draw_set_transform_matrix(Transform2D(0.0, at - corner + off) * sprite.transform)
-			_pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, EDGE if off != Vector2.ZERO else one[2], number))
+			_pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, EDGE if off != Vector2.ZERO else one[2], one[3]))

@@ -39,6 +39,8 @@ talk-then-buy | --map town_alchemist talk --keys e,e,e,wait,e,wait,e,wait,e | op
 counter-mashed | --map town_shop --at 8,3 --keys w,e,e | open=shop_screen gold=30 | rooms trade screen
 counter-read | --map town_shop --at 8,3 --keys w,e,wait,e | open=shop_screen gold=30 | rooms trade screen
 counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_screen gold=26 | rooms trade screen
+# From a step along the counter as well, where the hero stops before the scales.
+counter-aside | --map town_shop --at 9,4 --keys w,e | open=shop_screen gold=30 | rooms trade screen
 # Sela's tent on the burnt square asks before it sells a night: after her
 # talk (the slimes taken), an E at a reader's pace costs nothing and asks
 # her price as an inn bed asks it (PIX-690: a second E bought the night
