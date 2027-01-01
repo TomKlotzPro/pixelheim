@@ -6,7 +6,8 @@ extends Object
 ## a trunk till Bram's cart has come for it, a bridge for good over a stream, a young
 ## tree by the stump that grows with the days until Bertil marks it again. The table is
 ## felling.json; what was felled is the world's (WorldState.timber), by the tree's id:
-## {way, at (the step it fell), grade, planted (the day), over (the way its bridge lies)}.
+## {way, at (the step it fell), grade, ill (how often it fell on something of somebody's),
+## planted (the day), over (the way its bridge lies)}.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const TRADE := "woodcutting"
@@ -83,10 +84,12 @@ static func back(way: String) -> String:
 	return {"n": "s", "s": "n", "e": "w", "w": "e"}[way]
 
 
-## The side the one who cuts stands on for a tree notched `way`: behind the notch, but
-## where that is behind the trunk from us, at its flank, for them to be seen.
-static func stood(way: String) -> String:
-	return "w" if way == "s" else back(way)
+## The side the one who cuts `row` stands on, notched `way`: behind the notch, but where
+## that is behind the trunk from us, at the flank it doesn't lean to, for them to be seen.
+static func stood(row: Dictionary, way: String) -> String:
+	if way != "s":
+		return back(way)
+	return "e" if row["leans"] == "w" else "w"
 
 
 ## The cells it covers once it lies.
@@ -101,7 +104,7 @@ static func cells(row: Dictionary, way: String) -> Array[Vector2i]:
 ## stands behind the notch.
 static func astray(row: Dictionary, notch: String) -> String:
 	for way: String in [row["leans"], notch] + row["lies"].keys():
-		if way not in [back(notch), stood(notch)] and lies(row, way) != "":
+		if way not in [back(notch), stood(row, notch)] and lies(row, way) != "":
 			return way
 	return notch
 
@@ -146,7 +149,7 @@ static func fresh(row: Dictionary, timber: Dictionary, steps: float) -> bool:
 ## `row` down that `way`: what the world keeps of it.
 static func fell(row: Dictionary, way: String, how: int, timber: Dictionary, steps: float) -> void:
 	var was: Dictionary = timber.get(row["id"], {})
-	var now := {"way": way, "at": int(steps), "grade": how}
+	var now := {"way": way, "at": int(steps), "grade": how, "ill": int(was.get("ill", 0)) + int(lies(row, way) in ILL)}
 	if was.has("over"):
 		now["over"] = was["over"]
 	elif lies(row, way) == BRIDGE:
@@ -163,10 +166,10 @@ static func saw(id: String, timber: Dictionary, steps: float) -> void:
 	timber[id]["at"] = int(steps) - CARTED
 
 
-## The trunk on `cell` to be sawn up, {} for none: one that lies, and is no bridge nor afloat.
+## The trunk on `cell` to be sawn up, {} for none: one that lies in somebody's way.
 static func trunk_on(map_id: String, cell: Vector2i, timber: Dictionary, steps: float) -> Dictionary:
 	for row: Dictionary in on_map(map_id):
-		if fresh(row, timber, steps) and not timber[row["id"]].has("over") and lies(row, timber[row["id"]]["way"]) != "water" and cell in cells(row, timber[row["id"]]["way"]):
+		if fresh(row, timber, steps) and lies(row, timber[row["id"]]["way"]) in ["path"] + ILL and cell in cells(row, timber[row["id"]]["way"]):
 			return row
 	return {}
 
@@ -174,6 +177,15 @@ static func trunk_on(map_id: String, cell: Vector2i, timber: Dictionary, steps: 
 ## Whether all five of the burnt land's are planted.
 static func grove_planted(timber: Dictionary) -> bool:
 	return grove().all(func(row: Dictionary) -> bool: return timber.has(row["id"]))
+
+
+## The ground that mends round each of them as it grows, as rings round a lamp (Lamps.healed).
+static func rings(timber: Dictionary, today: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for row: Dictionary in grove():
+		if age(row["id"], timber, today) > 0:
+			out.append({"cell": cell_of(row), "mornings": age(row["id"], timber, today), "reach": 3})
+	return out
 
 
 ## The water's cells on map `map_id` that a trunk crosses.
@@ -204,6 +216,6 @@ static func stacked(timber: Dictionary, steps: float) -> Array[String]:
 	return out
 
 
-## How many lie where they shouldn't: the tally on Bertil's fence.
+## How many ever came down where they shouldn't: the tally on Bertil's fence.
 static func tally(timber: Dictionary) -> int:
-	return all().filter(func(row: Dictionary) -> bool: return lies(row, timber.get(row["id"], {}).get("way", "")) in ILL).size()
+	return timber.values().reduce(func(sum: int, was: Dictionary) -> int: return sum + int(was.get("ill", 0)), 0)

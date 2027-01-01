@@ -18,6 +18,8 @@ const CLOSER := 4.0 / 3.0
 const GONE := 60.0
 ## How wide it comes down, either side of the trunk's line: whoever is there walks out of it.
 const ASIDE := 30.0
+## How far from who swings the axe anybody stands.
+const ROOM := 34.0
 ## When each picture of the fall comes, in seconds (tools/hand/felled.py's TILTS), the one
 ## that meets the ground, and how long the last is looked at.
 const FALL_S: Array[float] = [0.0, 0.0, 0.30, 0.56, 0.78, 0.96, 1.10, 1.21, 1.30, 1.38, 1.45, 1.55, 1.66]
@@ -59,6 +61,7 @@ var _page := CanvasLayer.new()
 ## The key over their head as it leans: the world's own hides while the hero is held.
 var _now := PromptTag.new()
 var _still := false
+var _lamp: Node2D
 ## Seconds in this state, and since the last stroke.
 var _t := 0.0
 var _since := 0.0
@@ -136,7 +139,7 @@ func _axe_in_hand() -> void:
 func let_go() -> void:
 	_over = true
 	_now.visible = false
-	for thing: Node in [_shade, _cut, _falling]:
+	for thing: Node in [_shade, _cut, _falling, _lamp]:
 		if is_instance_valid(thing):
 			thing.queue_free()
 	_says("")
@@ -261,7 +264,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_hp = hero.health.hp
 	_frame_it(delta)
-	if state in [HUSH, LEANS] or state == FALLS and _frame < LANDS:
+	if state in [ROUND, CUT, HUSH, LEANS] or state == FALLS and _frame < LANDS:
 		_clear_off(delta)
 	match state:
 		LOOK: _look(delta)
@@ -333,6 +336,16 @@ func _notch() -> void:
 	_standing.modulate.a = 1.0
 
 
+## By night, a lamp set down behind them to cut by.
+func _set_a_lamp() -> void:
+	if not DayNight.is_night(GameState.world.steps):
+		return
+	_lamp = KeptThings.lamp(world.actors, _middle() + (_stand() - _middle()) * 1.6 + Vector2(0, 6))
+	for light: Node in _lamp.get_children():
+		if light is PointLight2D:
+			Lights.reach(light, 64.0)
+
+
 ## Out from under it: round the trunk, to the far side of the notch.
 func _go_round() -> void:
 	_turn_to(ROUND)
@@ -342,6 +355,8 @@ func _go_round() -> void:
 	if (world.player.position - _at).dot(across) < -1.0:
 		across = -across
 	_path = [_middle() + side * 12.0 + across * 15.0, _middle() - side * 10.0 + across * 15.0, _stand()]
+	if way == "s":
+		_path = [_middle() + side * 12.0 + Vector2(Felling.WAYS[Felling.stood(row, way)]) * 15.0, _stand()]
 	world.player.set_physics_process(true)
 
 
@@ -351,7 +366,7 @@ func _middle() -> Vector2:
 
 ## Where the one who cuts stands (Felling.stood).
 func _stand() -> Vector2:
-	return _middle() + Vector2(Felling.WAYS[Felling.stood(way)]) * 15.0 - (Vector2(0, 3) if way == "s" else Vector2.ZERO)
+	return _middle() + Vector2(Felling.WAYS[Felling.stood(row, way)]) * 15.0 - (Vector2(0, 3) if way == "s" else Vector2.ZERO)
 
 
 func _walk_round() -> void:
@@ -366,6 +381,7 @@ func _walk_round() -> void:
 	hero.velocity = Vector2.ZERO
 	hero.position = _stand()
 	hero.reset_physics_interpolation()
+	_set_a_lamp()
 	hero.face((Vector2(_at.x, hero.position.y) if way in ["e", "w", "s"] else Vector2(hero.position.x, _at.y - 20)) - hero.position)
 	_turn_to(CUT)
 	_strokes = 0
@@ -489,7 +505,7 @@ func _process(delta: float) -> void:
 	_cut.queue_redraw()
 
 
-## Whoever stands where it comes down has the sense to walk out of it.
+## Whoever stands by an axe gives it room, and where a tree comes down walks out of it.
 func _clear_off(delta: float) -> void:
 	var side := Vector2(Felling.WAYS[_goes if _goes != "" else way])
 	var across := side.orthogonal()
@@ -497,9 +513,11 @@ func _clear_off(delta: float) -> void:
 		if not who is Npc or who.away or who.seated():
 			continue
 		var off: Vector2 = who.position - _middle()
-		if off.dot(side) < -8.0 or off.dot(side) > (int(_kind["long"]) + 1.0) * TILE or absf(off.dot(across)) > ASIDE:
+		var under := state not in [ROUND, CUT] and off.dot(side) >= -8.0 and off.dot(side) <= (int(_kind["long"]) + 1.0) * TILE and absf(off.dot(across)) <= ASIDE
+		var by: Vector2 = who.position - _stand()
+		if not under and by.length() > ROOM:
 			continue
-		var to: Vector2 = who.position + across * (1.0 if off.dot(across) >= 0.0 else -1.0) * 62.0 * delta
+		var to: Vector2 = who.position + (across * (1.0 if off.dot(across) >= 0.0 else -1.0) if under else by.normalized()) * 62.0 * delta
 		if world.map.is_walkable(Packs.cell_of(to)):
 			who.led(to, delta)
 

@@ -75,7 +75,7 @@ const SHAPE := {
 		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
 		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER, "sledgeBest": NUMBER,
 		"legend": {"+fell": NUMBER, "+slain": TYPE_STRING, "+next": TYPE_STRING},
-		"timber": {"*": {"+way": TYPE_STRING, "+at": NUMBER, "grade": NUMBER, "planted": NUMBER, "over": TYPE_STRING}},
+		"timber": {"*": {"+way": TYPE_STRING, "+at": NUMBER, "grade": NUMBER, "ill": NUMBER, "planted": NUMBER, "over": TYPE_STRING}},
 	},
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},

@@ -41,6 +41,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 			for y in range(GROVE.position.y, GROVE.end.y):
 				for x in range(GROVE.position.x, GROVE.end.x):
 					_clear(view, [Vector2i(x, y)])
+			view.healed.merge(Lamps.healed(view.data.grid, Felling.rings(GameState.world.timber, Gathering.day_of(GameState.world.steps))))
 		if view.data.id == FENCE["map"]:
 			_keep(view, _fence())
 			_keep(view, [TALLY, TALLY + Vector2i.RIGHT])
@@ -113,7 +114,7 @@ static func raise_about(view: MapView) -> void:
 		elif not GameState.has_seen("find:" + String(row["id"])):
 			var sheep := FarmAnimals.stand("sheep", "left")
 			sheep.position = Vector2(Felling.cell_of(row) * TILE) + Vector2(8, 13)
-			sheep.name = String(row["id"])
+			sheep.set_meta("find", row["id"])
 			sheep.add_to_group(group(about))
 			view.actors.add_child(sheep)
 	if view.data.id == YARD["map"]:

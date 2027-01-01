@@ -11,4 +11,4 @@ fell-bridge | --map deepwood --at 5,11 --fell deep_islet:e:bot | felled=deep_isl
 fell-night | --map deepwood --at 24,19 --fell deep_west_oak:e:bot night | felled=deep_west_oak e clear superb | trade field night +deepwood*
 fell-still | --map deepwood --at 24,19 --fell deep_west_oak:e:bot still | felled=deep_west_oak e clear superb | trade field +deepwood*
 # A bridge felled days ago is walked over: from the shore to the sheep, and she goes home.
-fell-walked | --map deepwood --at 5,10 --fell deep_islet:e:superb:9 --walk r --seconds 4 | map=deepwood cell=\((9|10|11), 10\) | trade field travel +deepwood*
+fell-walked | --map deepwood --at 5,10 --fell deep_islet:e:superb:9 --walk r,r,r,r,r,r,r | map=deepwood cell=\((9|10|11), 10\) | trade field travel +deepwood*

@@ -2,6 +2,7 @@ extends GutTest
 ## Woodcutting's rules (Felling): the table of the marked trees held against the maps
 ## they stand on, who a tree may never fall on, what it may never shut, and what is left.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
 const WET := ["water", "bridge"]
 const WAYSIDE := ["path", "shrine"]
 
@@ -32,7 +33,7 @@ func test_every_marked_tree_stands_in_the_open_and_falls_where_the_table_says() 
 			var tiles: Array = Felling.cells(row, way).map(func(at: Vector2i) -> String: return map.tile_at(at))
 			var what := "%s %s: %s over %s" % [row["id"], way, row["lies"][way], tiles]
 			assert_true(map.is_walkable(Felling.cells(row, way)[0]), "%s %s: one stands there to notch it" % [row["id"], way])
-			assert_true(map.is_walkable(cell + Felling.WAYS[Felling.stood(way)]), "%s %s: and there to cut it" % [row["id"], way])
+			assert_true(map.is_walkable(cell + Felling.WAYS[Felling.stood(row, way)]), "%s %s: and there to cut it" % [row["id"], way])
 			for tile: String in tiles:
 				assert_false(tile in ["mountain", "wall", "forest", "", "sea"], what)
 			var wet := tiles.filter(func(tile: String) -> bool: return tile in WET).size()
@@ -47,8 +48,14 @@ func test_nobody_is_ever_under_it() -> void:
 	for row: Dictionary in Felling.all():
 		for notch: String in row["lies"]:
 			var goes := Felling.astray(row, notch)
-			assert_does_not_have([Felling.back(notch), Felling.stood(notch)], goes, "%s notched %s" % [row["id"], notch])
+			assert_does_not_have([Felling.back(notch), Felling.stood(row, notch)], goes, "%s notched %s" % [row["id"], notch])
 			assert_ne(Felling.lies(row, goes), "", "%s goes where it can" % row["id"])
+
+
+func test_the_first_two_go_on_a_fence_when_nobody_cries() -> void:
+	for id: String in ["tomas_ash", "deep_mast"]:
+		var row := Felling.by_id(id)
+		assert_eq(Felling.lies(row, Felling.astray(row, "s")), "fence", id)
 
 
 func test_the_side_one_stands_on_is_the_way_it_goes() -> void:
@@ -105,6 +112,54 @@ func test_a_young_tree_grows_and_is_marked_again_and_its_bridge_stays() -> void:
 	assert_lt(Felling.AGES[-1], Seasons.DAYS * 4, "tall before the year is out")
 	Felling.fell(islet, "s", Afternoons.GOOD, timber, 99999.0)
 	assert_eq(Felling.lying(islet, timber, 999999.0), "e")
+
+
+func test_a_bridge_saved_is_walked_over_when_loaded() -> void:
+	var was: Node = autofree(GameStateScript.new())
+	was.apply(SaveCodec.parse_any(FileAccess.get_file_as_string("res://test/fixtures/alpha/sea.save")))
+	var islet := Felling.by_id("deep_islet")
+	Felling.fell(islet, "e", Afternoons.SUPERB, was.world.timber, 100.0)
+	var again: Node = autofree(GameStateScript.new())
+	again.apply(SaveCodec.parse_any(SaveCodec.serialize(SaveCodec.to_file(was.to_dict(), 1))))
+	var map := MapData.load_by_id("deepwood")
+	Felling.lay(map, again.world.timber)
+	for cell in Felling.cells(islet, "e"):
+		assert_true(map.is_walkable(cell), "%s is walked over" % cell)
+
+
+func test_the_burnt_ground_mends_under_the_young_wood() -> void:
+	var grid := MapData.load_by_id("overworld").grid
+	var timber := {}
+	for row: Dictionary in Felling.grove():
+		assert_eq(grid[Felling.cell_of(row)], "ash", row["id"])
+		Felling.plant(row["id"], timber, 3)
+	var young := Lamps.healed(grid, Felling.rings(timber, 3)).size()
+	var tall := Lamps.healed(grid, Felling.rings(timber, 3 + Felling.AGES[-1])).size()
+	assert_eq(Lamps.healed(grid, Felling.rings({}, 3)), {})
+	assert_gt(young, 0)
+	assert_gt(tall, young * 3)
+
+
+func test_bertil_counts_what_fell_on_his_fence() -> void:
+	var timber := {}
+	var mast := Felling.by_id("deep_mast")
+	Felling.fell(mast, "w", Afternoons.POOR, timber, 0.0)
+	assert_eq(Felling.tally(timber), 1)
+	Felling.fell(mast, "s", Afternoons.SUPERB, timber, 9.0)
+	assert_eq(Felling.tally(timber), 1, "it is not rubbed out")
+
+
+func test_a_trunk_in_the_way_is_sawn_up_but_never_a_bridge() -> void:
+	var timber := {}
+	var oak := Felling.by_id("deep_road_oak")
+	Felling.fell(oak, "s", Afternoons.GOOD, timber, 1000.0)
+	var on := Felling.cells(oak, "s")[2]
+	assert_eq(Felling.trunk_on("deepwood", on, timber, 1000.0)["id"], "deep_road_oak")
+	Felling.saw("deep_road_oak", timber, 1000.0)
+	assert_eq(Felling.trunk_on("deepwood", on, timber, 1000.0), {})
+	var islet := Felling.by_id("deep_islet")
+	Felling.fell(islet, "e", Afternoons.GOOD, timber, 1000.0)
+	assert_eq(Felling.trunk_on("deepwood", Felling.cells(islet, "e")[2], timber, 1000.0), {})
 
 
 func test_how_well_it_was_done() -> void:

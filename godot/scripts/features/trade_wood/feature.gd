@@ -9,6 +9,8 @@ const NODE := "felling"
 ## The story ledger's word for what was found at a bridge's end; the third piece.
 const FOUND := "find:"
 const GROVE := "woodcutting_3"
+## How long a trunk lies in the way before somebody has pinned a note to it, in steps.
+const NOTED := 30
 ## Where Bertil is by the young wood, and who sits on its bench once the trees are head-high.
 const HE_SITS := Vector2i(42, 25)
 const SITTERS: Array[Dictionary] = [
@@ -115,8 +117,12 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 	return here if not (_peg_at(world, cell).is_empty() and _about_at(world, cell).is_empty() and _trunk_at(world, cell).is_empty()) else null
 
 
+## The trunk in somebody's way on `cell`, or under the hero's own feet with nobody by.
 static func _trunk_at(world: World, cell: Vector2i) -> Dictionary:
-	return Felling.trunk_on(world.map.id, cell, GameState.world.timber, GameState.world.steps)
+	var there := Felling.trunk_on(world.map.id, cell, GameState.world.timber, GameState.world.steps)
+	if there.is_empty() and world.folk.beside().is_empty():
+		return Felling.trunk_on(world.map.id, world.player_cell, GameState.world.timber, GameState.world.steps)
+	return there
 
 
 func interact(world: World, cell: Vector2i) -> bool:
@@ -129,10 +135,10 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return _else_at(world, cell)
 	if Felling.stands(row["id"], GameState.world.timber, _today()):
 		var kept: Dictionary = row.get("piece", {})
-		if Trades.step(Felling.TRADE, GameState.hero) == Trades.UNTAUGHT and not Tales.begun("woodcutting_1", GameState):
+		if kept.is_empty() and Trades.step(Felling.TRADE, GameState.hero) == Trades.UNTAUGHT and not Tales.begun("woodcutting_1", GameState):
 			world.messages.flash(Text.t("A ring of chalk. Somebody means to come back with an axe."))
 		elif not kept.is_empty() and not Tales.begun(kept["tale"], GameState):
-			world.messages.flash(Text.t("A ring of chalk, and a name under it: %s. Bertil will know.") % kept["word"])
+			world.messages.flash(Text.t("A ring of chalk, and a name under it: %s. Bertil will know.") % Text.t(kept["word"]))
 		else:
 			start(world, row)
 	elif not GameState.world.timber[row["id"]].has("planted"):
@@ -173,15 +179,16 @@ func _come_upon(world: World, row: Dictionary) -> void:
 		var gains := Gains.none()
 		gains["gold"] = GameState.pack.earn(int(row["gold"]))
 		world.fx.show_gains(gains, world.player.position)
-	var sheep := world.view.actors.get_node_or_null(String(row["id"])) as AnimatedSprite2D
-	if sheep != null:
-		_goes_home(sheep)
+	for sheep: Node in world.view.actors.get_children():
+		if sheep.get_meta("find", "") == row["id"] and not sheep.is_queued_for_deletion():
+			_goes_home(sheep as AnimatedSprite2D)
 	GameState.save_now()
 
 
 ## She looks at the trunk, and then there is no stopping her.
 func _goes_home(sheep: AnimatedSprite2D) -> void:
 	Sound.play("animal_sheep")
+	sheep.remove_from_group(FelledLayer.group({"id": "about"}))
 	var walk := sheep.create_tween()
 	walk.tween_interval(1.2)
 	var from := sheep.position
@@ -193,8 +200,11 @@ func _goes_home(sheep: AnimatedSprite2D) -> void:
 	walk.tween_callback(sheep.queue_free)
 
 
-## A trunk on a path sawn up by who felled it: two lengths, and it is out of the way.
+## A trunk in somebody's way sawn up by who felled it, once they have read what was pinned to it.
 func _saw(world: World, row: Dictionary) -> void:
+	if GameState.world.steps - float(GameState.world.timber[row["id"]]["at"]) >= NOTED:
+		var notes: Array = Text.doc("felling")["notes"]
+		world.messages.flash(Text.t(notes[absi(hash(row["id"])) % notes.size()]))
 	var bits := WoodBits.new(hash(row["id"]))
 	world.add_child(bits)
 	bits.done = true

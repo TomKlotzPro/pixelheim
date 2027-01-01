@@ -89,5 +89,10 @@
       "line": "%s's Wood. Five trees. Please sit."
     },
     {"id": "grove_bench", "mapId": "overworld", "x": 41, "y": 24, "art": ["things", "bench_wide"], "wide": 2, "after": "tale:woodcutting_3"}
+  ],
+  "notes": [
+    "A note is pinned to it. \"Whose is this? My cart is not a goat.\" Bram's hand.",
+    "A note is pinned to it. \"Climbed over this with a goose. Neither of us enjoyed it.\"",
+    "A note is pinned to it. \"Nice tree. Wrong place.\""
   ]
 }
