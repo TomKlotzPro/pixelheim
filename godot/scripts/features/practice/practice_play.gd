@@ -62,6 +62,11 @@ func _come(row_: Dictionary) -> Teacher:
 	return null
 
 
+## Whoever teaches has come over, and what they say has had its time: nobody reads and watches.
+func told() -> bool:
+	return teacher == null or clock > 6.0 or teacher.there and _queue.is_empty() and _quiet <= 0.0
+
+
 ## A line of whoever teaches, one at a time, once they are there.
 func tell(line: String) -> void:
 	if teacher != null and line not in _queue:

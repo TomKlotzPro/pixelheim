@@ -52,7 +52,7 @@ func _tick(delta: float) -> void:
 	_hen(delta)
 	match turn:
 		COMING:
-			if hero().distance_to(MIDDLE) < AMONG and _wait <= 0.0 and (teacher == null or (teacher.there and _queue.is_empty()) or clock > 4.0):
+			if hero().distance_to(MIDDLE) < AMONG and _wait <= 0.0 and told():
 				_go_on()
 		BETWEEN:
 			if _wait <= 0.0:

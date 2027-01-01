@@ -2,7 +2,7 @@
   "about": "The ground one practises on without a foe (Practice), at the end of the south street by the river, from the village's first age (`age`). `kinds`: the exercise for each way a weapon is swung; `aDay`, how many of them the arms have in them; `pays`, what a poor, a good and a superb one teaches, as shares of the level one is at: set from what was measured, so that somebody who only practises and does people good turns climbs about three fifths as fast as somebody who fights. Who teaches: the first of `teachers` who lives there by now and is about (`look`, their figure), one line at a time: `how` the first of the day, `again` after that, `slip` at a wrong one, `ends` for a poor, a good and a superb one, `enough` after the last of the day. With nobody about, `alone` says it on the plate.",
   "age": 1,
   "aDay": 3,
-  "pays": [0.05, 0.1, 0.13],
+  "pays": [0.06, 0.14, 0.18],
   "kinds": {"staff": "candles", "sword": "straw", "bow": "targets"},
   "teachers": [
     {

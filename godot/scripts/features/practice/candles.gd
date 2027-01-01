@@ -10,7 +10,7 @@ const FAMILY := "practice"
 const RING: Array[Vector2] = [Vector2(-23, 25), Vector2(-33, 2), Vector2(-25, -19), Vector2(0, -27), Vector2(25, -20), Vector2(33, 3), Vector2(23, 24)]
 const NOTES := [1.0, 1.125, 1.25, 1.5, 1.667, 2.0, 2.25]
 ## Between two lights of a row shown, and the breath before and after it.
-const STEP_S := 0.36
+const STEP_S := 0.45
 const BREATH_S := 0.55
 ## They have come among them.
 const AMONG := 44.0
@@ -55,7 +55,7 @@ func _tick(delta: float) -> void:
 	match turn:
 		COMING:
 			# The first light waits for them to stand there, and for what is said.
-			if hero().distance_to(MIDDLE) < AMONG and _wait <= 0.0 and (teacher == null or (teacher.there and _queue.is_empty()) or clock > 4.0):
+			if hero().distance_to(MIDDLE) < AMONG and _wait <= 0.0 and told():
 				_show()
 		SHOWN:
 			if _wait <= 0.0:
