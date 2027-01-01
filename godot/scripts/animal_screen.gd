@@ -376,7 +376,7 @@ func _way_on() -> void:
 			_print(foot + "ink", room)
 		else:
 			_print(foot + "pencil", room)
-		if first + nth == level:
+		if first + nth == level and learnt["has"] > 0:
 			# The print itself is some 15 high in the middle of its box.
 			var share := float(learnt["has"]) / float(learnt["of"])
 			var tall := roundf(5.0 + 17.0 * share)
@@ -611,8 +611,8 @@ func _hands_changed() -> void:
 
 func _command(event: InputEvent) -> Callable:
 	if field != null:
-		# The keys write; what reaches here is a pad's E, or Esc: the name it had.
-		return _written if event.is_action_pressed("interact") else _leave_it if _closes_on(event) else Callable()
+		# The keys write; what reaches here (a pad's E) keeps the name.
+		return _written if event.is_action_pressed("interact") or _closes_on(event) else Callable()
 	var command := Layout.paging(info_scroll, event)
 	if command.is_valid():
 		return command
@@ -625,17 +625,18 @@ func _command(event: InputEvent) -> Callable:
 
 
 ## The place an arrow goes to from `from`: the nearest that lies that way, one
-## off to the side counting as farther; `from` itself with none.
+## off to the side counting as farther, and one more above it than beside it not
+## at all; `from` itself with none.
 func toward(from: int, way: Vector2) -> int:
 	var best := from
 	var least := INF
 	for index in rows.size():
 		var gap: Vector2 = rows[index]["at"] - rows[from]["at"]
 		var along := gap.dot(way)
-		var far := along + 2.0 * absf(gap.dot(way.orthogonal()))
-		if along > 0.0 and far < least:
+		var aside := absf(gap.dot(way.orthogonal()))
+		if aside < along * 2.0 and along + 2.0 * aside < least:
 			best = index
-			least = far
+			least = along + 2.0 * aside
 	return best
 
 
@@ -753,7 +754,7 @@ func _heeded() -> void:
 # ---- its name ------------------------------------------------------------------------------------
 
 ## The name on the ribbon turned into a field (PetsScreen's own). Enter keeps
-## what is written.
+## what is written, Esc the name it had.
 func _write_name() -> void:
 	field = PetsScreen.name_field(_mine()["name"], Book.box(marks["ribbon"]))
 	field.text_submitted.connect(func(_text: String) -> void: _written())
@@ -762,11 +763,6 @@ func _write_name() -> void:
 	book.add_child(field)
 	field.grab_focus()
 	field.select_all()
-
-
-func _leave_it() -> void:
-	field.text = ""
-	_written()
 
 
 ## What was written is its name; nothing at all leaves it the one it had.

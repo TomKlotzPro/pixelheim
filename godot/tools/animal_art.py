@@ -30,7 +30,7 @@ from book_art import (AND, CARD, FADED, FEATHER, INK, LAMP, MX, MY, OR, PAPER, P
 X, FOOT = 112, 118
 # The five prints' middles, and the ring of the age they lead to.
 PRINTS = [(235, 36), (263, 31), (291, 36), (319, 31), (347, 36)]
-NEXT = (389, 32)
+NEXT = (389, 31)
 SEATS = {"bite": (251, 79), "coat": (316, 79), "breath": (381, 79)}
 BEADS = 18
 CARD_BOX = (224, 161, 409, 209)
@@ -855,8 +855,8 @@ def marks() -> dict:
         "title": [19, 11, 100, 14], "stand": [X, FOOT], "ground": [19, 12, 186, FOOT - 12], "ribbon_at": [ribbon[0], ribbon[1] - 36], "ribbon": [56, 121, 112, 13], "age": [28, 139, 168, 8],
         "treats": {"words": [130, 12, 76, 8], "last": [200, 26], "step": -13, "most": 4},
         "ages": {"middle": 112, "top": 142, "foot": 184, "alone": 196, "wide": 180}, "others": {"middle": 112, "y": 197, "step": 27, "wide": 160},
-        "level": [222, 11, 84, 12], "xp": [272, 13, 98, 9], "prints": [[x - 11, 20, 23, 27] for x, _ in PRINTS], "numbers": [[x, 47] for x, _ in PRINTS], "next": list(NEXT), "next_number": [NEXT[0], 50],
-        "comes": [222, 53, 188, 8],
+        "level": [222, 11, 84, 12], "xp": [272, 13, 98, 9], "prints": [[x - 11, 20, 23, 27] for x, _ in PRINTS], "numbers": [[x, 47] for x, _ in PRINTS], "next": list(NEXT), "next_number": [NEXT[0], 48],
+        "comes": [222, 51, 188, 8],
         "seats": {name: list(at) for name, at in SEATS.items()}, "beads": BEADS,
         "tricks": {"at": [227, 121], "step": 8, "words": [234, 62], "level": [298, 26], "head": [222, 109, 100, 7]},
         "orders": {"at": [339, 122], "step": 14, "words": [351, 59], "head": [330, 109, 80, 7]},

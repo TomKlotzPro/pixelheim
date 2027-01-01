@@ -100,6 +100,16 @@ func test_an_order_another_name_and_another_beside_them() -> void:
 	page.field.text = " "
 	page._written()
 	assert_eq(Pets.kept(town, "dog")["name"], "Noisette", "never nothing")
+	# By the keys themselves: the field hears them before the page does.
+	page._act()
+	_press(KEY_V, "v")
+	assert_eq(page.field.text, "v", "the page's own key is a letter there")
+	_press(KEY_ESCAPE)
+	assert_eq([Pets.kept(town, "dog")["name"], page.field, page.is_queued_for_deletion()], ["Noisette", null, false], "one Esc leaves the field, not the page")
+	page._act()
+	_press(KEY_V, "v")
+	_press(KEY_ENTER)
+	assert_eq([Pets.kept(town, "dog")["name"], page.field], ["v", null])
 	_on(page, "other", "owl")
 	page._act()
 	assert_eq([Pets.beside(town), page.id, Pets.asked(town, "owl")], ["owl", "owl", ""], "each has its own")
@@ -117,6 +127,9 @@ func test_the_arrows_go_everywhere() -> void:
 			if to not in seen:
 				seen.append(to)
 	assert_eq(seen.size(), page.rows.size())
+	for from in page.rows.size():
+		if page.rows[from]["part"] == "trick":
+			assert_has(["itself", "name", "other"], page.rows[page.toward(from, Vector2.LEFT)]["part"], "left from a trick is the other page")
 	page.close()
 
 
@@ -154,3 +167,12 @@ func test_every_age_of_every_kind_has_room_round_it() -> void:
 				past = one.end.x
 			page.close()
 			await get_tree().process_frame
+
+
+func _press(code: Key, letter := "") -> void:
+	var key := InputEventKey.new()
+	key.keycode = code
+	key.physical_keycode = code
+	key.unicode = letter.unicode_at(0) if letter != "" else 0
+	key.pressed = true
+	get_viewport().push_input(key)
