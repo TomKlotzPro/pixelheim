@@ -15,7 +15,7 @@ extends RefCounted
 ## feature's own `field_<name>(report)`, a step its flags name its own
 ## `step_<name>(h)`, given the harness (harness.gd). Its clock, its prompt
 ## and E are hooks the core calls for every feature in their order
-## (`every_second`, `prompt_at`, `interact`; PIX-369): Lantern Night and the
+## (`every_second`, `placed`, `prompt_at`, `interact`; PIX-369): Lantern Night and the
 ## lookout each took a direct call in a shared file before; and what it hung
 ## up is told of the hero's blows (`struck`) and of a boss's second half
 ## (`act_began`).
@@ -51,6 +51,12 @@ func every_second(_world: World) -> void:
 ## The hero come onto another cell, after the core's own work there (World).
 func stepped(_world: World) -> void:
 	pass
+
+
+## The folk of map `map_id` as its story has them there, somewhere else or not at
+## all (Folk._living, after the core's own).
+func placed(folk: Array, _map_id: String) -> Array:
+	return folk
 
 
 ## The pixels what E meets facing `cell` is drawn in, for the prompt to

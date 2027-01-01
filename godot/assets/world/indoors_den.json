@@ -1,0 +1,20 @@
+{
+  "asleep_nell": {"at": [0, 160, 36, 24], "frames": 2, "foot": [18, 22], "fps": 0.7},
+  "asleep_nell_warm": {"at": [72, 160, 36, 24], "frames": 2, "foot": [18, 22], "fps": 0.7},
+  "asleep_pip": {"at": [144, 160, 36, 24], "frames": 2, "foot": [18, 22], "fps": 0.7},
+  "asleep_pip_warm": {"at": [216, 160, 36, 24], "frames": 2, "foot": [18, 22], "fps": 0.7},
+  "badge": {"at": [360, 0, 12, 34], "frames": 1, "foot": [6, 33], "hung": true, "cells": [1, 0]},
+  "charcoal_crown": {"at": [372, 0, 16, 34], "frames": 1, "foot": [8, 33], "hung": true, "cells": [1, 0]},
+  "charcoal_dragon": {"at": [388, 0, 16, 34], "frames": 1, "foot": [8, 33], "hung": true, "cells": [1, 0]},
+  "charcoal_forge": {"at": [404, 0, 16, 34], "frames": 1, "foot": [8, 33], "hung": true, "cells": [1, 0]},
+  "charcoal_frost": {"at": [420, 0, 16, 34], "frames": 1, "foot": [8, 33], "hung": true, "cells": [1, 0]},
+  "charcoal_keep": {"at": [436, 0, 16, 34], "frames": 1, "foot": [8, 33], "hung": true, "cells": [1, 0]},
+  "charcoal_oath": {"at": [452, 0, 16, 34], "frames": 1, "foot": [8, 33], "hung": true, "cells": [1, 0]},
+  "charcoal_sea": {"at": [468, 0, 16, 34], "frames": 1, "foot": [8, 33], "hung": true, "cells": [1, 0]},
+  "den": {"at": [0, 0, 208, 160], "frames": 1, "foot": [104, 159], "room": [13, 9], "look": "den"},
+  "map_ours": {"at": [484, 0, 36, 34], "frames": 1, "foot": [18, 33], "hung": true, "cells": [2, 0]},
+  "nest_nell": {"at": [288, 160, 34, 20], "frames": 1, "foot": [17, 19], "flat": true, "cells": [2, 1]},
+  "nest_pip": {"at": [322, 160, 34, 20], "frames": 1, "foot": [17, 19], "flat": true, "cells": [2, 1]},
+  "table_crate": {"at": [208, 0, 38, 36], "frames": 4, "foot": [19, 35], "cells": [2, 1], "flame": [11, 13], "reach": 150},
+  "window_boots": {"at": [520, 0, 40, 34], "frames": 12, "foot": [20, 33], "hung": true, "cells": [2, 0], "panes": [4, 8, 32, 11], "fps": 2.2}
+}

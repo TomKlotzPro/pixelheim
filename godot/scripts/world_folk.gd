@@ -33,10 +33,15 @@ static func still(folk: Array) -> Dictionary:
 ## Who lives on this map now: tier-gated townsfolk and recruits; in somebody's
 ## home (Homes), who of them has gone in, and its own.
 func folk_of(data: MapData) -> Array:
+	var folk: Array
 	if Homes.has(data.id):
 		var street := Homes.outside(data.id)
-		return Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
-	return _living(data.id)
+		folk = Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
+	else:
+		folk = _living(data.id)
+	for feature in Features.all():
+		folk = feature.placed(folk, data.id)
+	return folk
 
 
 func _living(map_id: String) -> Array:

@@ -164,7 +164,7 @@ func test_the_reach_lit() -> void:
 ## Knock, Knock: every home of the Reach been in.
 func test_knock_knock() -> void:
 	var deed := _deed("every_door")
-	var homes: Array = Homes.all().keys()
+	var homes: Array = Homes.doors()
 	assert_eq(Deeds.count(deed, state.hero, state.pack, state.progression), [0, homes.size()])
 	assert_eq(Deeds.line(deed, state.progression), deed["line"])
 	for home: String in homes.slice(1):
