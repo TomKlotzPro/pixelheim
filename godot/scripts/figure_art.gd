@@ -189,10 +189,6 @@ static func width(spec: Dictionary) -> float:
 	return float(about(spec["sheet"])["body"][2])
 
 
-static func height(spec: Dictionary) -> float:
-	return float(about(spec["sheet"])["body"][3])
-
-
 static func walk_of(spec: Dictionary) -> Dictionary:
 	var said := about(spec["sheet"])
 	var walk: Dictionary = said["columns"]["walk"]
