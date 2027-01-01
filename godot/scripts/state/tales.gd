@@ -55,8 +55,11 @@ static func by_id(id: String) -> Dictionary:
 ## one the story no longer has takes it up from its first.
 static func beat(id: String, state: GameStateScript) -> Dictionary:
 	var stands: String = _record(id, state).get("beat", "")
-	var beats: Array = by_id(id).get("beats", [])
-	return {} if stands == "" or beats.is_empty() else Catalog.one(beats, stands).merged(beats[0] if Catalog.one(beats, stands).is_empty() else {})
+	var beats: Array = [] if stands == "" else by_id(id).get("beats", [])
+	if beats.is_empty():
+		return {}
+	var now := Catalog.one(beats, stands)
+	return now if not now.is_empty() else beats[0]
 
 
 static func begun(id: String, state: GameStateScript) -> bool:
@@ -109,7 +112,7 @@ static func offered(state: GameStateScript) -> String:
 			return ""
 	var waiting := all().filter(func(tale: Dictionary) -> bool:
 		return held in ["", tale["id"]] and not begun(tale["id"], state) and _met(tale["id"], tale.get("when", []), state))
-	var turn := func(tale: Dictionary) -> Array: return [_record(tale["id"], state).get("asked", -1), tale["order"]]
+	var turn := func(tale: Dictionary) -> Array: return [_record(tale["id"], state).get("asked", -1), tale["order"], tale["id"]]
 	waiting.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return turn.call(a) < turn.call(b))
 	return waiting[0]["id"] if not waiting.is_empty() else ""
 
@@ -124,11 +127,14 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 		return
 	var beats: Array = by_id(id)["beats"]
 	var tale := _record(id, state)
-	var from := _named(id, tale.get("beat", beats[0]["id"]))
+	var from: Dictionary = beat(id, state) if tale.has("beat") else beats[0]
+	var next: int = beats.find(_named(id, to)) if to != "" else beats.find(from) + 1
+	if next < 0:
+		push_error("tale_%s.json has no beat %s" % [id, to])
+		return
 	if from["do"] == "give":
 		state.pack.spend(from["item"], int(from.get("count", 1)))
 		state.pack_changed()
-	var next: int = beats.find(_named(id, to)) if to != "" else beats.find(from) + 1
 	while next < beats.size() and not _needed(id, beats[next], state):
 		next += 1
 	if not tale.has("beat"):
@@ -243,6 +249,21 @@ static func leads(state: GameStateScript) -> Array[Dictionary]:
 static func cell(beat: Dictionary) -> Vector2i:
 	var pair: Array = beat.get("at", {}).get("cell", [-1, -1])
 	return Vector2i(int(pair[0]), int(pair[1]))
+
+
+## The tale whose thing to look at now is on `at` of map `map_id`, "" for none.
+static func looked_at(map_id: String, at: Vector2i, state: GameStateScript) -> String:
+	for tale: Dictionary in all():
+		var now := due(tale["id"], state)
+		if now.get("do", "") == "look" and now["at"]["mapId"] == map_id and cell(now) == at:
+			return tale["id"]
+	return ""
+
+
+## What the ledger `seen` holds of the tales, for the tables that wait on ids: the
+## crowd's rows and the yards' pieces (`needs`, `till`).
+static func ledger(seen: Array[String]) -> Array[String]:
+	return seen.filter(func(entry: String) -> bool: return entry.begins_with(KEY))
 
 
 # --- The rest ---------------------------------------------------------------------
