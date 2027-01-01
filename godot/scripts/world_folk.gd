@@ -65,7 +65,8 @@ func _living(map_id: String) -> Array:
 	# evening of the four gifts and at the castle's banquet.
 	folk = Court.placed(WaysideMoments.placed(folk, map_id, WaysideMoments.today()), map_id, GameState)
 	folk = BanquetHall.placed(FourGifts.placed(Climb.placed(folk, map_id, GameState.progression), map_id, GameState), map_id, GameState)
-	return SniktDinner.placed(folk, map_id, GameState)
+	# And those the ruler's afternoon has gathered somewhere in the village.
+	return Afternoons.placed(SniktDinner.placed(folk, map_id, GameState), map_id, GameState)
 
 
 ## Whether folk of map `map_id` are home for the night: after dark, but a festival
