@@ -243,7 +243,7 @@ func step_night_watch(h: Harness) -> void:
 # --- The report's fields, by name ---------------------------------------------------------
 
 ## How the watch went and what was seen in it, the lamp, and the two at table.
-func field_tale_lamp(report: HarnessReport) -> String:
+func field_nightwatch(report: HarnessReport) -> String:
 	var world := report.world
 	if world.map == null or world.map.id != "town":
 		return ""

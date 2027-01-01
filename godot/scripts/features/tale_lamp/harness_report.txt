@@ -1,4 +1,4 @@
 # « Ten Past Nine »'s report field: `field | says`, as the core's
 # (scripts/harness_fields/), which it joins after its head, by name; its
-# function is `field_tale_lamp(report)` in feature.gd.
+# function is `field_nightwatch(report)` in feature.gd.
 tale_lamp | the red house's lamp: how the watch went, whether the lamp is lit, what of the street's night has been seen, and whether two sit at table up there

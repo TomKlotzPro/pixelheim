@@ -4,21 +4,21 @@ lamp-asked | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp --talk-to
 # Put off: nothing is begun.
 lamp-put-off | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp --talk-to tilly --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
 # Watched to its end: the window seen at ten past, the lamp out, and the widow next.
-lamp-watched | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch seen | tale=lamp:climb.due tale_lamp=seen;.lamp.out;.seen.cat,couple,auberon;.no.supper open=none | town story night
+lamp-watched | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch seen | tale=lamp:climb.due nightwatch=seen;.lamp.out;.seen.cat,couple,auberon;.no.supper open=none | town story night
 # Looking the other way as it goes: told so, and on all the same.
-lamp-missed | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch missed | tale=lamp:climb.due tale_lamp=missed;.* open=none | town story night
+lamp-missed | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch missed | tale=lamp:climb.due nightwatch=missed;.* open=none | town story night
 # Left half-way: nothing is lost, and the cart still hides whoever comes back.
-lamp-left | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch left | tale=lamp:watch.due tale_lamp=left;.lamp.lit;.* open=none | town story night
+lamp-left | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:watch --night-watch left | tale=lamp:watch.due nightwatch=left;.lamp.lit;.* open=none | town story night
 # Tilly comes back up the street and lights it, and waits under it for a word.
-lamp-lit-again | --map town --town-tier 4 --day 3 --hour 21:12 --at 95,30 --tale lamp:tell --wait 14 | tale_lamp=none;.lamp.lit;.* lamplighter=3/3.at.97,32 | town story night
+lamp-lit-again | --map town --town-tier 4 --day 3 --hour 21:12 --at 95,30 --tale lamp:tell --wait 14 | nightwatch=none;.lamp.lit;.* lamplighter=3/3.at.97,32 | town story night
 # The widow, over the table laid for two.
 lamp-widow | --map town_tall_red --town-tier 4 --day 3 --hour 21:30 --at 14,8 --walk r --tale lamp:climb --keys e,wait,e,wait,e,wait,e,wait,e,wait | tale=lamp:tell.due open=none | rooms story
 # Told, or not told: she knows.
 lamp-told | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp:tell --talk-to tilly --keys e,wait,down,wait,e,wait,e,wait | tale=lamp:told open=none | town story
 lamp-kept | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp:tell --talk-to tilly --keys e,wait,down,down,wait,e,wait,e,wait | tale=lamp:told open=none | town story
 # Every night from then on: out at ten past by the snuffer, lit again, and the two of them at table.
-lamp-every-night | --map town --town-tier 4 --day 3 --hour 21:10 --at 95,30 --tale lamp:told --wait 32 | tale_lamp=none;.lamp.lit;.seen.;.supper lamplighter= | town story night
+lamp-every-night | --map town --town-tier 4 --day 3 --hour 21:10 --at 95,30 --tale lamp:told --wait 32 | nightwatch=none;.lamp.lit;.seen.;.supper lamplighter= | town story night
 # In their kitchen that evening, both are there.
 lamp-supper | --map town_tall_red --town-tier 4 --day 3 --hour 21:30 --at 8,8 --tale lamp:told | household=home_red_widow_supper,tilly | rooms story
 # A second night behind the cart, other people go by.
-lamp-again | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:told --night-watch seen | tale=lamp:told tale_lamp=seen;.lamp.out;.seen.[a-z,]+;.no.supper open=none | town story night
+lamp-again | --map town --town-tier 4 --day 3 --hour 20:30 --at 95,29 --walk l --tale lamp:told --night-watch seen | tale=lamp:told nightwatch=seen;.lamp.out;.seen.[a-z,]+;.no.supper open=none | town story night
