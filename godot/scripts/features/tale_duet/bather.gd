@@ -10,6 +10,8 @@ const HUMS := {"gudrun": "hum", "auberon": "hum_low"}
 const NOTE_S := 0.62
 ## How much of somebody at table is out of the water, and its poses by what they do.
 const ABOVE := 20
+## And how wide a head is: an arm up at table stays under water.
+const ACROSS := Vector2(8, 20)
 const RING_S := 1.9
 const RING := Vector2(30, 11)
 ## They are sorted on the pool's near lip, as it is, and drawn this far up in it.
@@ -17,6 +19,8 @@ const LIP := 146.0
 
 var who := ""
 var _head := AnimatedSprite2D.new()
+## What the water does round them: of its own light, as the pool is.
+var _water := Node2D.new()
 ## When each ring began, by this one's own clock.
 var _rings: Array[float] = []
 var _clock := 0.0
@@ -37,6 +41,10 @@ func _ready() -> void:
 	_head.position.y = -_deep
 	_head.offset = Vector2(-HeroArt.CELL / 2.0, -_head.sprite_frames.get_frame_texture("rest", 0).get_height())
 	add_child(_head)
+	_water.position.y = -_deep
+	_water.material = Lights.unshaded()
+	_water.draw.connect(_ripple)
+	add_child(_water)
 	does("rest")
 
 
@@ -52,8 +60,8 @@ static func _frames(id: String) -> SpriteFrames:
 			var frame := whole.get_frame_texture(anim, i) as AtlasTexture
 			var cut := AtlasTexture.new()
 			cut.atlas = frame.atlas
-			cut.region = Rect2(frame.region.position, Vector2(frame.region.size.x, ABOVE))
-			cut.margin = Rect2(frame.margin.position.x, 0, frame.margin.size.x, 0)
+			cut.region = Rect2(frame.region.position + Vector2(ACROSS.x, 0), Vector2(ACROSS.y, ABOVE))
+			cut.margin = Rect2(frame.margin.position.x + ACROSS.x, 0, HeroArt.CELL - ACROSS.y, 0)
 			out.add_frame(pose, cut)
 	return out
 
@@ -91,14 +99,14 @@ func hush() -> void:
 func _process(delta: float) -> void:
 	_clock += delta
 	_rings = _rings.filter(func(since: float) -> bool: return _clock - since < RING_S)
-	queue_redraw()
+	_water.queue_redraw()
 
 
 ## The water round their neck, and the rings, a pixel at a time.
-func _draw() -> void:
-	draw_set_transform(Vector2(0, -_deep))
-	draw_rect(Rect2(-9, -1, 18, 2), Color("8fd0bd"))
-	draw_rect(Rect2(-7, 1, 14, 1), Color("3f8c94"))
+func _ripple() -> void:
+	_water.draw_rect(Rect2(-9, -1, 18, 1), Color("3f8c94"))
+	_water.draw_rect(Rect2(-8, 0, 16, 1), Color("7cc4b0"))
+	_water.draw_rect(Rect2(-5, 2, 11, 1), Color("3f8c94"))
 	if GameState.settings.reduce_motion:
 		return
 	for since in _rings:
@@ -107,6 +115,6 @@ func _draw() -> void:
 		var drawn := {}
 		for i in 72:
 			var at := (wide * Vector2.from_angle(TAU * i / 72.0)).round()
-			if not drawn.has(at) and not Rect2(-8, -20, 16, 20).has_point(at):
+			if not drawn.has(at) and not Rect2(-9, -20, 18, 20).has_point(at):
 				drawn[at] = true
-				draw_rect(Rect2(at, Vector2.ONE), Color("cdeed8", 0.8 * (1.0 - on)))
+				_water.draw_rect(Rect2(at, Vector2.ONE), Color("a5dcc4", 0.9 * (1.0 - on)))

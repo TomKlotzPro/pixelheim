@@ -3,21 +3,23 @@ from furniture import *
 
 
 def duet_screen():
-    """Osmund's screen, down the middle of the pool on its own feet: six leaves of linen on hinges, each at an angle to the last, so that it
+    """Osmund's screen, down the middle of the pool on its own feet: five leaves of linen on hinges, each at an angle to the last, so that it
     stands. What it is for, everybody knows, and nobody has seen."""
-    c = Cel(22, 70)
-    turn, high = [5, 15, 6, 15, 6, 15, 7], 19
+    c = Cel(26, 70)
+    turn, high, deep = [4, 20, 5, 20, 5, 20], 17, 9
     for i, (a, b) in enumerate(zip(turn, turn[1:])):
-        y0, tone = 21 + i * 7, 4 if b > a else 2                              # a leaf turned to the left has the light
+        y0, lit, way = 19 + i * deep, b > a, 1 if b > a else -1               # a leaf turned to the left has the light
         for k in range(abs(b - a) + 1):
-            x, y = a + k * (1 if b > a else -1), y0 + round(7 * k / abs(b - a))
-            edge = k in (0, abs(b - a))
-            c.rect(x, y - high, x, y, C(OAK, 3 if tone == 4 else 1) if edge else C('ivory', tone - (k % 4 == 2)))
-            c.dot(x, y - high, C(OAK, 4 if tone == 4 else 2)); c.dot(x, y - 1, C(OAK, 3 if tone == 4 else 1)); c.dot(x, y, C(OAK, 1))
-            if not edge:
-                c.dot(x, y - high + 3, C('woad', 3 if tone == 4 else 2)); c.dot(x, y - 5, C('woad', 3 if tone == 4 else 2))
+            x, y = a + k * way, y0 + round(deep * k / abs(b - a))
+            post = k < 2 or k > abs(b - a) - 2
+            c.rect(x, y - high, x, y, C(OAK, 4 if lit else 1) if post else C('ivory', (4 if lit else 1) - (k % 5 == 3)))
+            c.dot(x, y - high, C(OAK, 5 if lit else 2)); c.dot(x, y - high + 1, C(OAK, 2 if lit else 0)); c.dot(x, y - 1, C(OAK, 3 if lit else 1)); c.dot(x, y, C(OAK, 0))
+            if not post:
+                c.dot(x, y - high + 4, C('woad', 3 if lit else 1)); c.dot(x, y - 4, C('woad', 3 if lit else 1))
+        for q in range(high + 1):                                             # the hinge the next one hangs by
+            c.dot(b, y0 + deep - q, C('soot', 1))
     c.outline()
-    return c, dict(foot=[11, 66])
+    return c, dict(foot=[12, 66])
 
 
 def coin_flat():

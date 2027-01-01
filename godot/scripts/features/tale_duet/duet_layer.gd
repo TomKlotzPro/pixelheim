@@ -8,7 +8,7 @@ extends MapLayer
 const FAMILY := "tale_duet"
 ## The screen's foot in the pool and the two heads, in the room's pixels; and the
 ## box's velvet.
-const SCREEN := Vector2(184, 134)
+const SCREEN := Vector2(184, 129)
 const HEADS := {"gudrun": Vector2(147, 110), "auberon": Vector2(221, 112)}
 const VELVET := Vector2(59, 80)
 

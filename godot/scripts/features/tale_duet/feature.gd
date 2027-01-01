@@ -27,7 +27,7 @@ func flags_after() -> String:
 func before_first_map(flags: HarnessFlags) -> void:
 	for word in flags.list("--duet"):
 		if word == "thursday":
-			Tales.keep(Duet.ID, "sang", Duet.today(GameState) - 7, GameState)
+			Tales.keep(Duet.ID, "sang", Duet.today(GameState) % 7, GameState)
 		elif word == "holds":
 			Duet.take(GameState)
 		elif word != "":
