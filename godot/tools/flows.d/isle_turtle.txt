@@ -13,6 +13,8 @@ turtle-wakes | --map offing --at 34,28 --day 3 --hour 11:00 --turtle chain,wind,
 turtle-carries | --map offing --at 34,28 --day 3 --hour 11:00 --turtle friend,ride:r:3.6,rest | turtle=5\d,\d+:0:3:lies save=offing\([67]\d, \d+\) | travel
 # Off her brow onto another isle.
 turtle-shore | --map offing --at 34,28 --day 3 --hour 11:00 --turtle friend,ride:r:6,rest | turtle=\d+,\d+:0:3:lies save=offing\(8\d, \d+\) | travel
+# Into the haze, which draws back round her, and out on her brow they are seen in it.
+turtle-haze | --map offing --at 34,28 --day 3 --hour 11:00 --turtle friend,ride:l:4.2 | plate=The haze moves aside for her.* | travel
 # Her map on the wall at home.
 turtle-map | --map town_house --house-tier 1 --at 6,3 --day 3 --hour 11:00 --seen isle:turtle:map | map=town_house | rooms
 # What nobody points out: a ruler, behind the great oak.

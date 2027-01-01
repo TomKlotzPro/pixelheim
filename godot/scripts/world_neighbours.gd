@@ -438,7 +438,7 @@ func _frame(views: Array[MapView]) -> void:
 	var bounds := Seam.bounds_of(ids)
 	var here := origin()
 	var rect := Rect2(Vector2((bounds.position - here) * MapView.TILE), Vector2(bounds.size * MapView.TILE))
-	world.camera_rig.set_bounds(rect, false)
+	world.camera_rig.set_bounds(HazeLayer.seen(world.map, rect), false)
 	if ridge == null:
 		ridge = _ridge_sprite(Seam.RIDGE_LOOK)
 		# Under every map's ground.
