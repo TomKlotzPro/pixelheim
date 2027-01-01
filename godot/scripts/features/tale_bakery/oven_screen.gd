@@ -17,6 +17,8 @@ const PX := Book.PX
 const MOUTHS := [162, 234, 306]
 const FLOOR := 124
 const DOUGH_AT := Vector2(234, 214)
+## Where each push sets its ball down, one beside the other.
+const BALLS := Vector2(112, 209)
 const SHELF := Vector2(369, 122)
 const SHELF_STEP := Vector2(18, 17)
 const SHAPES_AT := Vector2(112, 212)
@@ -30,6 +32,9 @@ enum { KNEAD, TEND, DONE }
 const TABLE := -1
 const ORDER_OF_OVENS := [0, 2, 1]
 const SLIDE_S := 0.3
+## After the last push the dough is cut: one push too many, in the swing of it, put
+## the first loaf in the oven by itself.
+const CUTS_S := 0.6
 const SAID_S := 2.2
 ## The sky in the window from two o'clock to five: its top, and over the roofs.
 const SKY := [[Color("0f1330"), Color("161c44")], [Color("131a42"), Color("22306a")], [Color("23407a"), Color("5b78ac")], [Color("5b86b8"), Color("f0b98c")]]
@@ -43,6 +48,8 @@ var batch := 0
 var phase := KNEAD
 var pushes := 0
 var good := 0
+## How each push of this batch went (Picture._ball).
+var deep: Array[bool] = []
 var since_push := 0.0
 var shape := 0
 var hand := TABLE
@@ -111,6 +118,7 @@ func _new_batch() -> void:
 	hand = TABLE
 	pushes = 0
 	good = 0
+	deep.clear()
 	shape = 0
 	since_push = 0.0
 	trays.clear()
@@ -141,9 +149,11 @@ func _write_board() -> void:
 	var room := (BOARD.size.y * PX - top) / lines.size()
 	for i in lines.size():
 		var order: Dictionary = orders[batch * BakeryNight.TRAYS + i]
-		lines[i].text = "%s: %s" % [order["by"], order["line"]]
-		lines[i].size = Vector2(wide, room - 8)
-		Book.fitted(lines[i], lines[i].text, lines[i].size, [UiStyle.reading(22), 22, 20, 18, 16])
+		lines[i].text = Text.t("%s: %s") % [order["by"], order["line"]]
+		# (Its own size grows with what it held: a big type's four lines fitted in it.)
+		var place := Vector2(wide, room - 8)
+		Book.fitted(lines[i], lines[i].text, place, [UiStyle.reading(22), 22, 20, 18, 16])
+		lines[i].size = place
 		lines[i].position = at + Vector2(0, top + room * i)
 		lines[i].modulate.a = 1.0 if i == trays.size() and phase == TEND else 0.8 if phase == KNEAD else 0.55
 
@@ -172,8 +182,10 @@ func _act() -> void:
 		KNEAD:
 			_push()
 		TEND:
-			if hand == TABLE:
+			if hand == TABLE and since_push > CUTS_S:
 				_slide_in()
+			elif hand == TABLE:
+				return
 			else:
 				_pull(hand)
 
@@ -197,6 +209,7 @@ func _reach(way: String) -> void:
 func _push() -> void:
 	var full := BakeryNight.breath(since_push) >= BakeryNight.FULL
 	good += int(full)
+	deep.append(full)
 	pushes += 1
 	since_push = 0.0
 	picture.pushed(full)
@@ -355,7 +368,7 @@ func _say_keys() -> void:
 	_keys = says
 	if footer != null:
 		footer.queue_free()
-	footer = UiStyle.plated_footer(says, Vector2(1264, 660))
+	footer = UiStyle.plated_footer(Text.t(says), Vector2(1264, 660))
 	add_child(footer)
 
 
@@ -478,6 +491,8 @@ class Picture:
 			if _pressed > 0.0:
 				frame = (5 if _deep else 6) if _pressed > 0.1 else 6
 			_put("dough", frame, OvenScreen.DOUGH_AT + Vector2(0, 8))
+			for i in BakeryNight.PUSHES:
+				_ball(OvenScreen.BALLS + Vector2(i * 14, i % 2 * 2), i)
 		elif of.phase == OvenScreen.TEND and of.trays.size() < BakeryNight.TRAYS:
 			for i in BakeryNight.SHAPES.size():
 				var foot := OvenScreen.SHAPES_AT + Vector2(i * OvenScreen.SHAPE_STEP, 0)
@@ -486,6 +501,22 @@ class Picture:
 					_put("ring", 0, foot + Vector2(0, 5))
 				var up := 0.0 if not chosen else 4.0 if of.still else 4.0 + roundf(sin(t * 5.0))
 				_put(BakeryNight.SHAPES[i], BakeryNight.DOUGH, foot - Vector2(0, up), Color.WHITE if chosen else Color(0.86, 0.82, 0.84))
+
+
+	## What a push is worth, set beside the dough: a ball if it went deep, flat if it
+	## only slapped; a ring of flour for each still to come.
+	func _ball(at: Vector2, i: int) -> void:
+		const INK := Color("2e2036")
+		var rows: Array = []
+		if i >= of.deep.size():
+			for dot: Vector2 in [Vector2(4, 0), Vector2(1, 1), Vector2(7, 1), Vector2(0, 3), Vector2(8, 3), Vector2(1, 5), Vector2(7, 5), Vector2(4, 6)]:
+				draw_rect(Rect2(at + dot, Vector2.ONE), Color("fff6e4"))
+		elif of.deep[i]:
+			rows = [[2, 0, 5, INK], [1, 1, 7, INK], [0, 2, 9, INK], [0, 3, 9, INK], [0, 4, 9, INK], [1, 5, 7, INK], [2, 6, 5, INK], [2, 1, 5, "fff6e4"], [1, 2, 7, "fff6e4"], [1, 3, 6, "fff6e4"], [1, 4, 5, "fff6e4"], [7, 3, 1, "d9c8bf"], [6, 4, 2, "d9c8bf"], [2, 5, 5, "b9a8b0"]]
+		else:
+			rows = [[0, 3, 9, INK], [-1, 4, 11, INK], [-1, 5, 11, INK], [0, 6, 9, INK], [0, 4, 7, "fff6e4"], [7, 4, 2, "d9c8bf"], [0, 5, 9, "b9a8b0"]]
+		for row: Array in rows:
+			draw_rect(Rect2(at + Vector2(row[0], row[1]), Vector2(row[2], 1)), Color(row[3]))
 
 
 	func _place_of(i: int) -> Vector2:

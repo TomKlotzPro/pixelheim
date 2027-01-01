@@ -112,7 +112,9 @@ static func sill(view: MapView, door: String) -> Vector2:
 
 
 ## The house at `door` (the blue one) on its foot, leaning so much
-## (Geraniums.lean), the smoke at its chimney's mouth still.
+## (Geraniums.lean), the smoke at its chimney's mouth still. Leaning as it always
+## did it drew no more than it stood straight: its smoke comes back with the push
+## (and blew over Perrine's face, asleep in the street behind).
 static func tilt(view: MapView, lean: float, door := Geraniums.DOOR) -> void:
 	var house := blue(view, door)
 	if house == null:
@@ -121,6 +123,7 @@ static func tilt(view: MapView, lean: float, door := Geraniums.DOOR) -> void:
 	for thread: Sprite2D in house.get_meta("smoke", []):
 		var mouth: Vector2 = thread.get_meta("mouth")
 		thread.position.x = thread.get_meta("x") + roundf((house.transform.basis_xform(mouth) - mouth).x)
+		thread.visible = absf(lean) < 0.5
 
 
 static func blue(view: MapView, door := Geraniums.DOOR) -> Node2D:
