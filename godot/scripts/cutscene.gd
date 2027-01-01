@@ -173,7 +173,8 @@ func _open() -> void:
 	# ends, so no sign's plate or card stands half under a bar (PIX-368).
 	_put_hud_aside()
 	still = GameState.settings.reduce_motion
-	steps = scenes().get(scene_id, []).filter(func(step: Dictionary) -> bool: return plays(step, GameState.progression, GameState.settlement))
+	# A scene made for what the hero did hands its own `steps` (the bakery's breakfast).
+	steps = (scenes().get(scene_id, []) if steps.is_empty() else steps).filter(func(step: Dictionary) -> bool: return plays(step, GameState.progression, GameState.settlement))
 	shaker = Control.new()
 	shaker.size = VIEW
 	shaker.mouse_filter = Control.MOUSE_FILTER_IGNORE
