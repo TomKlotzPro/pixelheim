@@ -1,0 +1,4 @@
+# The cheese's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_cheese(report)` in feature.gd.
+cheese | the tale of the cheese: the chase's step (waits, rolls, ends, told), the hands laid on the wheel and where it ended or what it met last, or the evening's table, its strokes and the first slice; once told, the hero's best in the Cheese Roll

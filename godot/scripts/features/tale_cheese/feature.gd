@@ -1,0 +1,134 @@
+extends Feature
+## areas: town story quest
+## The Cheese That Got Away: the two beats of Bram's tale that its data can't
+## play (Tales; assets/data/tale_cheese.json) - the chase through the village
+## (CheeseChase) and the evening the cheese is opened (CheeseTasting) - and what
+## it leaves (CheeseProps): the Cheese Roll, from the cradle by the shrine, any
+## day, and with half the village on the sixth of a season.
+
+## Daylight, in minutes of the day: nobody rolls a cheese in the dark.
+const LIGHT := [6 * 60, 20 * 60]
+var _seen := 0
+
+
+func flags_after() -> String:
+	return "--tale"
+
+
+func layers() -> Dictionary[String, MapLayer]:
+	return {"tale_cheese": CheeseProps.new()}
+
+
+func every_second(world: World) -> void:
+	if world.map.id != "town" or world.view == null or GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
+		return
+	var stage := CheeseStage.on(world.view)
+	if stage == null:
+		stage = _laid(world)
+	if stage != null:
+		stage.world = world
+		stage.keep()
+
+
+## The tale's next scene, laid where nobody is looking, or after a few seconds
+## all the same for one who waits for it there.
+func _laid(world: World) -> CheeseStage:
+	var at := CheeseTasting.TABLE if Tales.at(CheeseStage.ID, "open", GameState) else CheeseChase.START
+	_seen = _seen + 1 if world.camera_rig.in_view(at, 40.0) else 9
+	if _seen < 4 or world.player.position.distance_to(at) < 24.0:
+		return null
+	_seen = 0
+	return CheeseStage.lay(world.view)
+
+
+## The cradle's new wheel, for the race.
+static func _rolls(world: World) -> bool:
+	return world.map.id == "town" and CheeseProps.raced() and CheeseStage.on(world.view) == null and DayNight.minute_of(GameState.world.steps) in range(LIGHT[0], LIGHT[1]) \
+		and world.player.position.distance_to(MapView.center(CheeseProps.CRADLE)) < 30.0
+
+
+func prompt_at(world: World, cell: Vector2i) -> Variant:
+	if world.map.id != "town":
+		return null
+	var stage := CheeseStage.on(world.view)
+	if stage != null and stage.world != null and stage.prompt() != null:
+		return stage.prompt()
+	if _rolls(world):
+		return CheeseProps.over(CheeseProps.CRADLE, "cradle")
+	return CheeseProps.over(CheeseProps.SLATE, "slate") if cell == CheeseProps.SLATE and CheeseProps.raced() else null
+
+
+func interact(world: World, cell: Vector2i) -> bool:
+	if world.map.id != "town":
+		return false
+	var stage := CheeseStage.on(world.view)
+	if stage != null and stage.world != null and stage.use():
+		return true
+	if _rolls(world):
+		_race(world)
+		return true
+	if cell == CheeseProps.SLATE and CheeseProps.raced():
+		world.messages.flash(CheeseProps.reads_slate())
+		return true
+	return false
+
+
+## The wheel itself, while it runs.
+func lead(world: World) -> Dictionary:
+	var chase := CheeseStage.on(world.view) as CheeseChase if world.map.id == "town" else null
+	if chase == null or chase.step != "rolls":
+		return {}
+	var out := Bearing.at_place("", Text.t("Catch that cheese!"), "town", Packs.cell_of(chase.run.at()))
+	out.merge({"place": ""}, true)
+	return out
+
+
+static func _race(world: World) -> CheeseChase:
+	var chase := CheeseChase.new()
+	chase.race = true
+	chase.world = world
+	world.view.actors.add_child(chase)
+	chase.heave()
+	return chase
+
+
+# --- The harness ------------------------------------------------------------------
+
+## `--cheese <how well>[@<what it meets>]`: the wheel pushed and run after by one
+## who keeps to the streets, so much of the time (1: all of it), as far as that,
+## or to its end and past Bram's word.
+func step_cheese(h: Harness) -> void:
+	var world := h.world
+	every_second(world)
+	var asked := h.flags.value("--cheese").split("@")
+	var chase := CheeseStage.on(world.view) as CheeseChase
+	if chase != null:
+		chase.heave()
+	elif CheeseProps.raced():
+		chase = _race(world)
+	else:
+		push_error("--cheese: no wheel to push here (--tale cheese:chase, or cheese:told)")
+		return
+	var skill := float(asked[0])
+	var until := asked[1] if asked.size() > 1 else ""
+	var hero := world.player
+	var curve := chase.run.curve
+	# How far down the course they are themselves.
+	var ran := 0.0
+	for frame in 60 * 100:
+		await h.get_tree().process_frame
+		if not is_instance_valid(chase) or chase.step == "told" or Screen.holds() > 0 or until != "" and until in chase.met or chase.race and chase.ended != "" and ran >= chase.run.far - 40.0:
+			break
+		while ran < chase.run.far and hero.position.distance_to(curve.sample_baked(ran + 2.0)) < 26.0:
+			ran += 2.0
+		# On it, they keep to its side.
+		var to := curve.sample_baked(minf(ran, chase.run.along + 2.0) if chase.ended == "" else ran) - hero.position
+		if chase.ended != "" and ran >= chase.run.far - 8.0:
+			to = chase._bram.position + Vector2(-24, 0) - hero.position
+		hero.scripted_dir = to.normalized() if chase.step in ["rolls", "ends"] and to.length() > 4.0 and fmod(chase.run.seconds + frame / 60.0 * float(chase.ended != ""), 1.0) < skill else Vector2.ZERO
+	hero.scripted_dir = Vector2.ZERO
+
+
+func field_cheese(report: HarnessReport) -> String:
+	var stage := CheeseStage.on(report.world.view)
+	return (stage.describe() if stage != null else "") + (" best %d" % int(Tales.kept(CheeseStage.ID, "best", GameState, 0)) if CheeseProps.raced() else "")
