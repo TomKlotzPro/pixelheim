@@ -1,0 +1,59 @@
+{
+  "id": "woodcutting_3",
+  "title": "A Wood Where There Was None",
+  "who": "deep_bertil",
+  "trade": {"id": "woodcutting", "step": 3},
+  "when": [{"kind": "seen", "sceneId": "tale:woodcutting_2"}, {"kind": "delivered", "questId": "letter_wenna"}, {"kind": "road", "gateId": "bridge"}],
+  "order": 62,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "deep_bertil",
+      "lines": [
+        "Anybody can count what they've felled. I've a tally on that board, and it isn't a thing I look at of an evening.",
+        "Show me a wood you've planted. The fire's left you plenty of room."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll plant one",
+          "line": "Five pegs, on the burnt bank, west of the bridge. Press them in with your foot. Not hard. That ground's had enough.",
+          "to": "plant"
+        },
+        {"id": "later", "label": "Another day", "line": "Trees are patient. It's most of what they do.", "to": ""}
+      ]
+    },
+    {
+      "id": "plant",
+      "do": "own",
+      "text": "Plant five young trees on the burnt bank",
+      "hint": "In the Ash, west of the bridge, near the river. Bertil has pegged out the ground.",
+      "at": {"mapId": "overworld", "cell": [42, 25]}
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "deep_bertil",
+      "days": 4,
+      "text": "Meet Bertil at the wood you planted",
+      "hint": "He has walked all the way from the Deepwood. He says it was on his way.",
+      "lines": [
+        "(He sits down on the ground, which he never does.) Forty years before anybody can sit in the shade of that.",
+        "I'd like to have sat in it. (He looks up at where it will be.) ...It's a good shade."
+      ]
+    }
+  ],
+  "talk": {
+    "plant": {"deep_bertil": ["West of the bridge, on the burnt side. Five pegs. I counted."]},
+    "judged": {"deep_bertil": ["Give them a few days. They've never been trees before."]}
+  },
+  "after": {
+    "deep_bertil": [
+      "I borrowed your axe. I didn't ask. It's the first time I haven't asked.",
+      "I've started a second board. It goes the other way. There are five on it."
+    ]
+  },
+  "kept": "There is a wood on the burnt land. It comes up to the knee.",
+  "reward": {"xp": 500, "gold": 0, "item": ""}
+}

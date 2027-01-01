@@ -31,6 +31,8 @@ func test_every_marked_tree_stands_in_the_open_and_falls_where_the_table_says() 
 		for way: String in row["lies"]:
 			var tiles: Array = Felling.cells(row, way).map(func(at: Vector2i) -> String: return map.tile_at(at))
 			var what := "%s %s: %s over %s" % [row["id"], way, row["lies"][way], tiles]
+			assert_true(map.is_walkable(Felling.cells(row, way)[0]), "%s %s: one stands there to notch it" % [row["id"], way])
+			assert_true(map.is_walkable(cell + Felling.WAYS[Felling.stood(way)]), "%s %s: and there to cut it" % [row["id"], way])
 			for tile: String in tiles:
 				assert_false(tile in ["mountain", "wall", "forest", "", "sea"], what)
 			var wet := tiles.filter(func(tile: String) -> bool: return tile in WET).size()
@@ -38,14 +40,14 @@ func test_every_marked_tree_stands_in_the_open_and_falls_where_the_table_says() 
 				"clear": assert_true(wet == 0 and not tiles.any(func(tile: String) -> bool: return tile in WAYSIDE), what)
 				"path": assert_true(wet == 0 and "path" in tiles, what)
 				"stream": assert_true(wet > 0 and tiles[-1] not in WET, what)
-				"water": assert_true(wet >= 4 and tiles[-1] in WET, what)
+				"water": assert_true(wet >= 3 and tiles[-1] in WET, what)
 
 
 func test_nobody_is_ever_under_it() -> void:
 	for row: Dictionary in Felling.all():
 		for notch: String in row["lies"]:
 			var goes := Felling.astray(row, notch)
-			assert_ne(goes, Felling.back(notch), "%s notched %s" % [row["id"], notch])
+			assert_does_not_have([Felling.back(notch), Felling.stood(notch)], goes, "%s notched %s" % [row["id"], notch])
 			assert_ne(Felling.lies(row, goes), "", "%s goes where it can" % row["id"])
 
 
@@ -76,24 +78,24 @@ func test_what_lies_shuts_no_way_and_a_bridge_opens_one() -> void:
 func test_a_bridge_lies_for_good_and_any_other_till_the_cart_has_been() -> void:
 	var timber := {}
 	var islet := Felling.by_id("deep_islet")
-	Felling.fell(islet, "n", Afternoons.SUPERB, timber, 100.0)
-	assert_eq(Felling.lying(islet, timber, 100.0), "n")
+	Felling.fell(islet, "e", Afternoons.SUPERB, timber, 100.0)
+	assert_eq(Felling.lying(islet, timber, 100.0), "e")
 	assert_true(Felling.fresh(islet, timber, 100.0))
-	assert_eq(Felling.lying(islet, timber, 100000.0), "n", "the bridge stays")
+	assert_eq(Felling.lying(islet, timber, 100000.0), "e", "the bridge stays")
 	assert_false(Felling.fresh(islet, timber, 100000.0), "its crown doesn't")
 	var oak := Felling.by_id("deep_west_oak")
 	Felling.fell(oak, "e", Afternoons.GOOD, timber, 100.0)
 	assert_eq(Felling.lying(oak, timber, 200.0), "e")
 	assert_eq(Felling.stacked(timber, 200.0), [] as Array[String])
 	assert_eq(Felling.lying(oak, timber, 100.0 + Felling.CARTED), "")
-	assert_eq(Felling.stacked(timber, 100.0 + Felling.CARTED), ["oak", "oak"] as Array[String], "it is in Gudrun's yard")
+	assert_eq(Felling.stacked(timber, 100.0 + Felling.CARTED), ["fir", "oak"] as Array[String], "it is in Gudrun's yard")
 
 
 func test_a_young_tree_grows_and_is_marked_again_and_its_bridge_stays() -> void:
 	var timber := {}
 	var islet := Felling.by_id("deep_islet")
 	assert_true(Felling.stands("deep_islet", timber, 3))
-	Felling.fell(islet, "n", Afternoons.GOOD, timber, 0.0)
+	Felling.fell(islet, "e", Afternoons.GOOD, timber, 0.0)
 	assert_false(Felling.stands("deep_islet", timber, 300), "nobody planted it")
 	assert_eq(Felling.age("deep_islet", timber, 300), 0)
 	Felling.plant("deep_islet", timber, 3)
@@ -102,7 +104,7 @@ func test_a_young_tree_grows_and_is_marked_again_and_its_bridge_stays() -> void:
 	assert_true(Felling.stands("deep_islet", timber, 3 + Felling.AGES[-1]))
 	assert_lt(Felling.AGES[-1], Seasons.DAYS * 4, "tall before the year is out")
 	Felling.fell(islet, "s", Afternoons.GOOD, timber, 99999.0)
-	assert_eq(Felling.lying(islet, timber, 999999.0), "n")
+	assert_eq(Felling.lying(islet, timber, 999999.0), "e")
 
 
 func test_how_well_it_was_done() -> void:

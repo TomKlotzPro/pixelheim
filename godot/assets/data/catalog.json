@@ -389,6 +389,38 @@
       "value": 10,
       "description": "A pebble of the mountain's anger. Warm forever. Found in the ash fields."
     },
+    "ash_wood": {
+      "name": "Ash Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 4,
+      "value": 14,
+      "description": "It bends and it comes back. Every good handle in the Reach was an ash once."
+    },
+    "oak_wood": {
+      "name": "Oak Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 5,
+      "value": 18,
+      "description": "Heavy, slow and certain. It holds a roof up and never mentions it."
+    },
+    "fir_wood": {
+      "name": "Fir Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 3,
+      "value": 12,
+      "description": "Straight as a rule, and it floats. It goes on smelling of the morning it was cut."
+    },
+    "yew_wood": {
+      "name": "Yew Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 4,
+      "value": 30,
+      "description": "Red at the heart and pale at the edge. It remembers every shape it was ever bent to."
+    },
     "wolf_pelt": {"name": "Wolf Pelt", "category": "misc", "sprite": "pelt", "weight": 3, "value": 40, "description": "The tanner pays well for these."},
     "imp_horn": {
       "name": "Imp Horn",

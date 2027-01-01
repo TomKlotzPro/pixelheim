@@ -16,11 +16,15 @@ const AXE := "steel_axe"
 const CLOSER := 4.0 / 3.0
 ## Further than this from it, they have thought better of it.
 const GONE := 60.0
+## How wide it comes down, either side of the trunk's line: whoever is there walks out of it.
+const ASIDE := 30.0
 ## When each picture of the fall comes, in seconds (tools/hand/felled.py's TILTS), the one
 ## that meets the ground, and how long the last is looked at.
 const FALL_S: Array[float] = [0.0, 0.0, 0.30, 0.56, 0.78, 0.96, 1.10, 1.21, 1.30, 1.38, 1.45, 1.55, 1.66]
 const LANDS := 10
 const LOOKED_AT := 1.3
+## How long the view takes to come back to the hero.
+const BACK_S := 0.9
 const STILL_FRAMES := [2, 6, 10, 12]
 ## A stroke bites this long after its key, and the axe is up again at this share of the beat;
 ## from there till LATE of it the next one is in time.
@@ -30,6 +34,7 @@ const LATE := 1.75
 const TUG := 0.28
 ## It leans so long before it goes by itself.
 const LEANS_S := 1.25
+const GLINT := Color("fff8dc")
 const GIRTH := {"oak": 4, "ash": 3, "fir": 4, "yew": 5, "burnt": 6}
 
 var world: World
@@ -51,6 +56,8 @@ var _shade: Sprite2D
 var _cut: Node2D
 var _keys: Control
 var _page := CanvasLayer.new()
+## The key over their head as it leans: the world's own hides while the hero is held.
+var _now := PromptTag.new()
 var _still := false
 ## Seconds in this state, and since the last stroke.
 var _t := 0.0
@@ -92,6 +99,12 @@ func _ready() -> void:
 	world.actors.add_child(_cut)
 	_page.layer = 2
 	add_child(_page)
+	var over := CanvasLayer.new()
+	over.layer = LightRig.GLOW_LAYER
+	over.follow_viewport_enabled = true
+	add_child(over)
+	over.add_child(_now)
+	_now.visible = false
 	_axe_in_hand()
 	_hp = world.player.health.hp
 	_look_at = world.player.position
@@ -118,24 +131,39 @@ func _axe_in_hand() -> void:
 	hero.drawing.play("idle")
 
 
-## Everything as it was, whatever ended it.
-func _leave() -> void:
+## The tree is the map's again and the hero's hands their own; the view goes back to them,
+## and then there is nothing of it.
+func let_go() -> void:
+	_over = true
+	_now.visible = false
 	for thing: Node in [_shade, _cut, _falling]:
 		if is_instance_valid(thing):
 			thing.queue_free()
+	_says("")
 	if is_instance_valid(_standing):
 		_standing.offset.x = -WorldArt.foot(FelledLayer.ART, row["kind"]).x
 		_standing.visible = true
 		_standing.modulate.a = 1.0
 	if is_instance_valid(bits):
 		bits.done = true
-	if world == null or not is_instance_valid(world.player):
+	if not is_instance_valid(world.player):
 		return
 	world.player.scripted_dir = Vector2.ZERO
 	world.player.set_physics_process(true)
 	world.player.drawing.dress()
 	if not world.player.dead:
 		world.player.drawing.play("idle")
+	_zoom(1.0, BACK_S)
+	var back := create_tween()
+	back.tween_property(world.camera_rig, "ahead", Vector2.ZERO, 0.0 if _still else BACK_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	back.tween_callback(queue_free)
+
+
+func _leave() -> void:
+	if not _over and is_instance_valid(world):
+		let_go()
+	if not is_instance_valid(world) or not is_instance_valid(world.player):
+		return
 	world.camera_rig.ahead = Vector2.ZERO
 	if world.camera_rig.follows:
 		world.camera_rig.fit_zoom()
@@ -204,13 +232,9 @@ func press() -> void:
 			_cry()
 
 
-## What E would meet now: the trunk, or the cry over the hero's head.
+## What E would meet now: the trunk, while one walks round it.
 func target() -> Rect2:
-	if state == LOOK and way != "":
-		return Rect2(_at - Vector2(8, 26), Vector2(16, 16))
-	if state == LEANS:
-		return Rect2(world.player.position - Vector2(8, 20), Vector2(16, 16))
-	return Rect2()
+	return Rect2(_at - Vector2(8, 26), Vector2(16, 16)) if state == LOOK and way != "" else Rect2()
 
 
 func stop() -> void:
@@ -237,6 +261,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_hp = hero.health.hp
 	_frame_it(delta)
+	if state in [HUSH, LEANS] or state == FALLS and _frame < LANDS:
+		_clear_off(delta)
 	match state:
 		LOOK: _look(delta)
 		NOTCH:
@@ -323,10 +349,9 @@ func _middle() -> Vector2:
 	return Vector2(Felling.cell_of(row) * TILE) + Vector2(8, 8)
 
 
-## Where the one who cuts stands: behind the notch, and where it goes south, at its flank,
-## for them to be seen.
+## Where the one who cuts stands (Felling.stood).
 func _stand() -> Vector2:
-	return _middle() + ({"n": Vector2(0, 15), "e": Vector2(-15, 0), "w": Vector2(15, 0), "s": Vector2(-15, -3)}[way] as Vector2)
+	return _middle() + Vector2(Felling.WAYS[Felling.stood(way)]) * 15.0 - (Vector2(0, 3) if way == "s" else Vector2.ZERO)
 
 
 func _walk_round() -> void:
@@ -395,7 +420,7 @@ func strike(from: int) -> void:
 		_flaws += 1
 	else:
 		_strokes += 1
-	world.player.drawing.play("sword" if from < 0 else "backhand")
+	world.player.drawing.play("sword" if from > 0 else "backhand")
 
 
 func _swing_on(_delta: float) -> void:
@@ -464,6 +489,21 @@ func _process(delta: float) -> void:
 	_cut.queue_redraw()
 
 
+## Whoever stands where it comes down has the sense to walk out of it.
+func _clear_off(delta: float) -> void:
+	var side := Vector2(Felling.WAYS[_goes if _goes != "" else way])
+	var across := side.orthogonal()
+	for who: Node in get_tree().get_nodes_in_group("npcs"):
+		if not who is Npc or who.away or who.seated():
+			continue
+		var off: Vector2 = who.position - _middle()
+		if off.dot(side) < -8.0 or off.dot(side) > (int(_kind["long"]) + 1.0) * TILE or absf(off.dot(across)) > ASIDE:
+			continue
+		var to: Vector2 = who.position + across * (1.0 if off.dot(across) >= 0.0 else -1.0) * 62.0 * delta
+		if world.map.is_walkable(Packs.cell_of(to)):
+			who.led(to, delta)
+
+
 # --- It goes ---------------------------------------------------------------------
 
 func _fall_quiet() -> void:
@@ -477,6 +517,9 @@ func _lean() -> void:
 	_turn_to(LEANS)
 	_lay_over()
 	_show(1)
+	_now.show_key("!" if Touch.enabled() else Controls.key_label(Controls.key_for("interact", GameState.settings.bindings)))
+	_now.position = (world.player.position + Vector2(-_now.size.x / 2.0, -44.0)).round()
+	_now.visible = true
 	Sound.play("door", true, 0.45, -3.0)
 	_sheds(3)
 
@@ -506,14 +549,19 @@ func _show(frame: int) -> void:
 func _cry() -> void:
 	_cried = true
 	var hero := world.player
-	hero.drawing.play("give")
+	hero.drawing.spring_from(Vector2(0.8, 1.26))
 	Sound.play("whiff")
 	var cry := Text.t("Timber!")
-	var wide := 9.0
+	var letters: Array[Label] = []
+	var wide := 0.0
 	for i in cry.length():
-		var letter := world.fx.over(cry[i], hero.position + Vector2((i - (cry.length() - 1) / 2.0) * wide, -40.0 - sin(PI * (i + 0.5) / cry.length()) * 7.0))
-		letter.scale *= 2.0
-		letter.position.x -= letter.size.x * letter.scale.x / 4.0
+		letters.append(world.fx.over(cry[i], hero.position))
+		letters[i].scale *= 2.0
+		letters[i].set_meta("x", wide)
+		wide += (letters[i].label_settings.font.get_string_size(cry[i], HORIZONTAL_ALIGNMENT_LEFT, -1, letters[i].label_settings.font_size).x + 1.0) * letters[i].scale.x
+	for i in cry.length():
+		var letter := letters[i]
+		letter.position = (hero.position + Vector2(float(letter.get_meta("x")) - wide / 2.0, -50.0 - sin(PI * (i + 0.5) / cry.length()) * 7.0)).round()
 		letter.modulate.a = 0.0
 		var tween := letter.create_tween()
 		tween.tween_interval(0.035 * i)
@@ -532,6 +580,7 @@ func _cry() -> void:
 func _fall(to: String) -> void:
 	_goes = to
 	_turn_to(FALLS)
+	_now.visible = false
 	_says("")
 	_lay_over()
 	_show(1)
@@ -613,10 +662,10 @@ func _open_sky() -> void:
 	tween.tween_callback(beam.queue_free)
 
 
-## The mouth and the cut behind it, on the trunk that still stands; and the star on the
-## blade when the axe is up again.
+## The mouth and the cut behind it, on the trunk that still stands; and when the axe is up
+## again, a glint on the side of it the next stroke comes from.
 func _draw_cut() -> void:
-	if state == LOOK or state >= FALLS:
+	if state == LOOK or state >= FALLS and _frame > 2:
 		return
 	var r: float = GIRTH[row["kind"]]
 	var pale: Array = WoodBits.CINDERS if row["kind"] == "burnt" else WoodBits.PALE
@@ -633,20 +682,21 @@ func _draw_cut() -> void:
 				"e": _cut.draw_rect(Rect2(r + 1.0 - deep, -8 + k, deep, 1), tint)
 				"w": _cut.draw_rect(Rect2(-r, -8 + k, deep, 1), tint)
 				"s": _cut.draw_rect(Rect2(-deep, -8 + k, deep * 2.0, 1), tint)
-	if state not in [CUT, HUSH] or _strokes == 0:
+	if state < CUT:
 		return
 	var share := float(_strokes) / int(_kind["strokes"])
 	var open := 1.0 + floorf(share * 2.0)
-	var into := maxf(1.0, roundf(share * r * 1.3))
-	match way:
+	var into := roundf(share * r * 1.3)
+	match way if into > 0.0 else "":
 		"e", "s": _cut.draw_rect(Rect2(-r, -8 - (1.0 if open > 1.0 else 0.0), into, open), pale[0])
 		"w": _cut.draw_rect(Rect2(r + 1.0 - into, -8 - (1.0 if open > 1.0 else 0.0), into, open), pale[0])
 		"n": _cut.draw_rect(Rect2(-into, -9, into * 2.0, 1.0 + open), pale[0])
-	if ready_to_strike() and _side != 0 and _since < beat() * LATE:
-		var star := world.player.position - _cut.position + Vector2(9.0 * _side * (1.0 if way != "w" else 1.0), -25.0)
-		var big := 2.0 if _since < beat() * READY + 0.12 else 1.0
-		_cut.draw_rect(Rect2(star - Vector2(big, 0), Vector2(big * 2.0 + 1.0, 1)), Color("fff8dc"))
-		_cut.draw_rect(Rect2(star - Vector2(0, big), Vector2(1, big * 2.0 + 1.0)), Color("fff8dc"))
+	if ready_to_strike() and _since < beat() * LATE + 0.3:
+		var at := Vector2((-_side if _side != 0 else 1) * (r + 5.0), -10)
+		var big := 3.0 if _since < beat() * READY + 0.1 else 2.0
+		_cut.draw_rect(Rect2(at - Vector2(big, 0), Vector2(big * 2.0 + 1.0, 1)), GLINT)
+		_cut.draw_rect(Rect2(at - Vector2(0, big), Vector2(1, big * 2.0 + 1.0)), GLINT)
+		_cut.draw_rect(Rect2(at - Vector2.ONE, Vector2.ONE * 3.0), GLINT)
 
 
 # --- The harness's hand -------------------------------------------------------------
@@ -664,7 +714,7 @@ func _play_itself() -> void:
 			if _stuck:
 				if _since > 0.5:
 					strike(-_side)
-			elif _since > beat() * (0.9 if bot != "good" or _strokes % 3 != 1 or _flaws > 1 else 0.5) + (0.5 if _strokes == 0 and _flaws == 0 else 0.0) * 0.0:
+			elif _since > beat() * (0.9 if bot != "good" or _strokes % 3 != 1 or _flaws > 1 else 0.5):
 				strike(-1 if _side >= 0 else 1)
 		LEANS:
 			if _t > 0.25 and bot != "late":

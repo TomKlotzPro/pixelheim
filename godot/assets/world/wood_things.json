@@ -1,0 +1,9 @@
+{
+  "end_ash": {"at": [47, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_burnt": {"at": [60, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_fir": {"at": [73, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_oak": {"at": [86, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_yew": {"at": [99, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "peg": {"at": [38, 0, 9, 15], "frames": 1, "foot": [4, 12]},
+  "tally": {"at": [0, 0, 38, 30], "frames": 1, "foot": [18, 27]}
+}

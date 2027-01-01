@@ -202,6 +202,10 @@ func test_its_people_are_there_and_its_places_are_walked_to() -> void:
 			if not maps.has(map_id):
 				var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE) if map_id == "town" else MapData.load_by_id(map_id)
 				MapView.new(map, null).plan(map.spawn)
+				# Its gates are asked for just above.
+				for gate: Dictionary in Gates.on(map_id):
+					for at: Vector2i in Gates.cells_of(gate):
+						map.covered.erase(at)
 				maps[map_id] = {"map": map, "walked": Gates.walk(map, map.spawn, {})}
 			var walked: Dictionary = maps[map_id]["walked"]
 			# A thing looked at is stood beside; a place reached is stood in.

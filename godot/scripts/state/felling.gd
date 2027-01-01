@@ -49,6 +49,29 @@ static func lies(row: Dictionary, way: String) -> String:
 	return row["lies"].get(way, "")
 
 
+## The five young trees of the third piece, on the burnt land.
+static func grove() -> Array:
+	return Text.doc("felling")["grove"]
+
+
+## What a bridge leads to on map `map_id`, and what woodcutting leaves standing there once
+## its time has come (`seen`, the story ledger).
+static func finds(map_id: String) -> Array:
+	return Text.doc("felling")["finds"].filter(func(row: Dictionary) -> bool: return row["mapId"] == map_id)
+
+
+static func stands_about(map_id: String, seen: Array) -> Array:
+	return Text.doc("felling")["stands"].filter(func(row: Dictionary) -> bool: return row["mapId"] == map_id and row["after"] in seen)
+
+
+## The cells `row` of either stands on, from its own to the right.
+static func under(row: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for i in int(row.get("wide", 1)):
+		out.append(cell_of(row) + Vector2i(i, 0))
+	return out
+
+
 ## The side of a trunk `from` it points to: the way a tree goes that is notched there.
 static func side(from: Vector2) -> String:
 	if absf(from.x) > absf(from.y):
@@ -58,6 +81,12 @@ static func side(from: Vector2) -> String:
 
 static func back(way: String) -> String:
 	return {"n": "s", "s": "n", "e": "w", "w": "e"}[way]
+
+
+## The side the one who cuts stands on for a tree notched `way`: behind the notch, but
+## where that is behind the trunk from us, at its flank, for them to be seen.
+static func stood(way: String) -> String:
+	return "w" if way == "s" else back(way)
 
 
 ## The cells it covers once it lies.
@@ -72,7 +101,7 @@ static func cells(row: Dictionary, way: String) -> Array[Vector2i]:
 ## stands behind the notch.
 static func astray(row: Dictionary, notch: String) -> String:
 	for way: String in [row["leans"], notch] + row["lies"].keys():
-		if way != back(notch) and lies(row, way) != "":
+		if way not in [back(notch), stood(notch)] and lies(row, way) != "":
 			return way
 	return notch
 
@@ -126,7 +155,25 @@ static func fell(row: Dictionary, way: String, how: int, timber: Dictionary, ste
 
 
 static func plant(id: String, timber: Dictionary, today: int) -> void:
-	timber[id]["planted"] = today
+	(timber.get_or_add(id, {"way": "", "at": 0}) as Dictionary)["planted"] = today
+
+
+## A trunk sawn up before the cart comes for it: it goes as if the cart had been.
+static func saw(id: String, timber: Dictionary, steps: float) -> void:
+	timber[id]["at"] = int(steps) - CARTED
+
+
+## The trunk on `cell` to be sawn up, {} for none: one that lies, and is no bridge nor afloat.
+static func trunk_on(map_id: String, cell: Vector2i, timber: Dictionary, steps: float) -> Dictionary:
+	for row: Dictionary in on_map(map_id):
+		if fresh(row, timber, steps) and not timber[row["id"]].has("over") and lies(row, timber[row["id"]]["way"]) != "water" and cell in cells(row, timber[row["id"]]["way"]):
+			return row
+	return {}
+
+
+## Whether all five of the burnt land's are planted.
+static func grove_planted(timber: Dictionary) -> bool:
+	return grove().all(func(row: Dictionary) -> bool: return timber.has(row["id"]))
 
 
 ## The water's cells on map `map_id` that a trunk crosses.

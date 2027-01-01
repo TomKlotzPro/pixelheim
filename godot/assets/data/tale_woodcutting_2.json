@@ -1,0 +1,65 @@
+{
+  "id": "woodcutting_2",
+  "title": "A Mast for Old Pike",
+  "who": "deep_bertil",
+  "trade": {"id": "woodcutting", "step": 2},
+  "when": [{"kind": "seen", "sceneId": "tale:woodcutting_1"}],
+  "order": 61,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "deep_bertil",
+      "lines": [
+        "Pike wants a mast. Forty feet and not a knot. (He nods at the fir behind him.)",
+        "It has to come down in the water, or it's you and me who carry it, and I've a back."
+      ],
+      "choices": [
+        {"id": "yes", "label": "In the water, then", "line": "Fir floats. I don't. Bear it in mind.", "to": "fell"},
+        {"id": "later", "label": "Another day", "line": "He's gone forty years without a passenger. He can go a day without a mast.", "to": ""}
+      ]
+    },
+    {
+      "id": "fell",
+      "do": "own",
+      "text": "Fell the tall fir by Bertil's into the water",
+      "hint": "It stands between him and the lake. North of the water, so it must go south.",
+      "at": {"mapId": "deepwood", "cell": [8, 5]},
+      "choices": [{"id": "well", "label": "Into the water", "line": "", "to": "judged"}, {"id": "ill", "label": "On his fence", "line": "", "to": "carried"}]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "deep_bertil",
+      "needs": {"beat": "fell", "answer": "well"},
+      "text": "Ask Bertil about the mast",
+      "hint": "He has gone down the length of it on his knees.",
+      "lines": [
+        "It's floating to him now. I looked for a knot. I looked all the way down, and I looked quite hard.",
+        "That axe wants a name on the handle. Yours. I've burnt it in. It was that or go on looking."
+      ]
+    },
+    {
+      "id": "carried",
+      "do": "talk",
+      "with": "deep_bertil",
+      "needs": {"beat": "fell", "answer": "ill"},
+      "text": "Ask Bertil about the mast",
+      "hint": "He is looking at his fence, and at his back, as far as he can.",
+      "lines": [
+        "On my fence. MY fence. ...We'll carry it, then. You take the end that's heavy. (You carry it. It is a long way.)",
+        "Not a knot in it. I'd time to look, I had it on my shoulder. I've burnt your name in that axe, so that I know who to ask."
+      ]
+    }
+  ],
+  "talk": {"fell": {"deep_bertil": ["That one. My chalk, and his name under it. Into the water, I said. I'll keep saying it if it helps."]}},
+  "after": {
+    "deep_bertil": [
+      "Pike's sent me a fish for the mast. I don't know what he thinks I did with it. I ate it.",
+      "Left, then right. You don't look at your hands any more. I noticed. I wasn't looking."
+    ],
+    "mire_pike": ["It's got a mast. Forty feet, not a knot. Nobody's asked where we're going. I haven't told them it's only across."]
+  },
+  "kept": "Old Pike's ferry has a mast. It still only goes across.",
+  "reward": {"xp": 300, "gold": 0, "item": ""}
+}
