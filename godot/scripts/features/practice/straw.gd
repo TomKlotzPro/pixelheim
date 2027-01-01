@@ -110,7 +110,8 @@ func struck(finds: Callable) -> void:
 			turns.hits += 1
 			Sound.play("hit_blunt", true, 1.1)
 			men[i].spin()
-			_turn_away()
+			turned = -1
+			world.player.swing.mark = null
 			_go_on()
 			return
 		Sound.play("hit_blunt", true, 0.7, -8.0)
@@ -125,7 +126,6 @@ func _bump() -> void:
 	world.fx.dust(hero())
 	if not world.player.attacking:
 		world.player.drawing.play("hurt")
-	slip()
 
 
 func _bot() -> void:
@@ -158,6 +158,7 @@ class StrawMan extends StaticBody2D:
 
 	func _init() -> void:
 		_sprite = WorldArt.sprite(FAMILY, "man")
+		_sprite.material = MapLayer.see_through_material()
 		add_child(_sprite)
 		var shape := CollisionShape2D.new()
 		var round_ := CircleShape2D.new()
@@ -170,12 +171,16 @@ class StrawMan extends StaticBody2D:
 	func _process(delta: float) -> void:
 		if _side != _goal:
 			_side = move_toward(_side, _goal, TURN_FPS * delta)
-			_sprite.texture = WorldArt.texture(FAMILY, "man", 3 - absi(3 - int(_side) % 6))
+			_sprite.texture = WorldArt.texture(FAMILY, "man", int(_shown()))
+
+	## How far round it stands, 0 its back to 3 its painted side.
+	func _shown() -> float:
+		return 3.0 - absf(3.0 - fmod(_side, 6.0))
 
 	## Its painted side to them, or its back.
 	func show_side(painted: bool) -> void:
 		_goal = 3.0 if painted else 0.0
-		_side = minf(_side, 3.0)
+		_side = _shown()
 
 	## Struck on its painted side: round and round, and straw in the air.
 	func spin() -> void:

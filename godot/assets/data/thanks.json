@@ -1,6 +1,6 @@
 {
   "about": "What people have to thank the courier for (Thanks): the measure of the climb in Pixelheim, whichever way one goes about it. `kinds`, in the order the book lists them: what one of each is `worth`, its `name` over its count, and what one is for (`one`) on the last notes of thanks, where its own name doesn't say it. `loads`, the same for what was carried, by what it is (loads.json's `thing`). Everything a save already holds is counted from it; `load`, `want` and `hand` alone are kept (the settlement's `thanks`). `teaches`: the share of the hero's level each thanks is worth in XP, for a letter, a load, a want, a hand, a quarrel and a wish (the rest pays its own).",
-  "teaches": 0.05,
+  "teaches": 0.1,
   "kinds": [
     {"id": "letter", "worth": 1, "name": "Letters carried", "one": "A letter carried"},
     {"id": "load", "worth": 1, "name": "Loads carried", "one": "A load carried"},

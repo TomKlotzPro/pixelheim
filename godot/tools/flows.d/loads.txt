@@ -10,7 +10,7 @@ loads-thanked | --map town --town-tier 2 --day 3 --hour 11:00 --at 47,21 --loads
 # In another region, to Ola on her quay.
 loads-brought-far | --map saltmere --town-tier 2 --day 3 --hour 11:00 --at 31,19 --loads clock:carried --keys a,e,wait,e --wait 0.6 --lang en | open=none loads=brought clock@\d+,\d+, paid clock \+198 gold=228 thanks=1.* | town travel
 # What one does for people teaches too: its XP floats with what it paid and its thanks.
-loads-teach | --map saltmere --town-tier 2 --level 8 --day 3 --hour 11:00 --at 31,19 --loads clock:carried --keys a,e,wait,e,wait --wait 1.4 --lang en | open=none loads=brought clock.* floats=.*\+19 XP.*\+1 thanks | town travel
+loads-teach | --map saltmere --town-tier 2 --level 8 --day 3 --hour 11:00 --at 31,19 --loads clock:carried --keys a,e,wait,e,wait --wait 1.4 --lang en | open=none loads=brought clock.* floats=.*\+38 XP.*\+1 thanks | town travel
 # Asleep, she is not woken for it.
 loads-asleep | --map home_nets --at 13,5 --town-tier 2 --day 3 --hour 23:30 --loads clock:carried --keys d,e,wait --wait 0.4 --lang en | loads=carried clock 198 plate=\(Asleep.* thanks=0.* | town rooms night
 # Set down on open ground and, being shut, asked about: opened, it is a story, and pays the less.

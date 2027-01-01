@@ -89,3 +89,16 @@ func test_the_straw_men_turn_quicker_and_never_the_same_twice() -> void:
 	turns.bumps = 3
 	assert_eq(turns.grade(), Afternoons.GOOD, "the arm had them three times")
 	assert_eq(StrawTurns.new().grade(), Afternoons.POOR)
+
+
+func test_the_lids_run_quicker_and_the_hen_spoils_a_superb_one() -> void:
+	var runs := LidRuns.new()
+	var hens := 0
+	while runs.next():
+		assert_between(runs.where, 0, LidRuns.LINE)
+		runs.hits += 1
+		hens += int(runs.hen_comes())
+	assert_eq([runs.hits, hens], [LidRuns.RUNS, LidRuns.HENS.size()])
+	assert_eq(runs.grade(), Afternoons.SUPERB)
+	runs.hens = 1
+	assert_eq(runs.grade(), Afternoons.GOOD)

@@ -173,9 +173,24 @@ def lid_post():
     l.put({q for q in oval(x + .5, 13, 5.4, 5.4) if q[0] + q[1] < x + 8} - oval(x + .5, 13, 2.4, 2.4), RED[0]); l.put({(x - 4, 9), (x + 6, 16)}, LINE); tuft(l, x - 6, g + 1); tuft(l, x + 3, g + 1); return l.image()
 
 
+def pole():
+    """One end of the line the lids run along: a mast, a pulley at its head, a peg for the slack."""
+    l = Layer(18, 48); x, g = 9, 45; timber(l, box(x - 1, 8, 4, 37)); m = oval(x + .5, 6, 4, 4); l.ink(m, STEEL[1], LINE); l.put(edge(m, -1, 0) | edge(m, 0, -1), STEEL[0]); l.put(box(x, 5, 2, 2), STEEL[3])
+    l.put(box(x + 3, 26, 3, 1), WOOD[3]); l.put(stroke([(x + 4, 27), (x + 3, 33), (x + 5, 27)]), ROPE[1]); tuft(l, x - 6, g + 1); tuft(l, x + 2, g + 1); return l.image()
+
+
+def hay():
+    """A bale, tied twice: what the others tip up from behind."""
+    l = Layer(34, 24); m = poly((3, 7), (30, 6), (31, 20), (3, 21)); l.ink(m, STRAW[1], LINE); l.put({q for q in m if q[1] < 10}, STRAW[0]); l.put({q for q in m if q[1] > 17}, STRAW[2]); l.put(edge(m, 1, 0) | edge(m, 0, 1), STRAW[3])
+    for i in range(20): a, b = 4 + int(rnd(i, 1, 6) * 24), 8 + int(rnd(i, 2, 6) * 11); l.put(stroke([(a, b), (a + 3, b + (i % 3) - 1)]) & m, STRAW[2 if i % 2 else 0])
+    for x in (11, 22): r = box(x, 6, 2, 15) & m; l.put(r, ROPE[2]); l.put({q for q in r if q[0] == x and q[1] % 3}, ROPE[0])
+    for x in (2, 8, 17, 27): l.put(stroke([(x, 21), (x - 1 + x % 3, 23)]), STRAW[1])
+    return l.image()
+
+
 def pieces():
     out = {'ground': ([ground()], (41, 39)), 'aimed': ([aimed()], (17, 8)), 'flame': ([flame(f) for f in range(4)], (6, 16)), 'smoke': ([smoke(f) for f in range(8)], (7, 28)),
-        'man': ([man(f) for f in range(4)], (20, 43)), 'mitt': ([mitt()], (7, 7)), 'rest_straw': ([sack_of_straw()], (16, 39)), 'lid': ([lid(f) for f in range(4)], (12, 12)), 'rest_lid': ([lid_post()], (15, 39))}
+        'man': ([man(f) for f in range(4)], (20, 43)), 'mitt': ([mitt()], (7, 7)), 'rest_straw': ([sack_of_straw()], (16, 39)), 'lid': ([lid(f) for f in range(4)], (12, 12)), 'rest_lid': ([lid_post()], (15, 39)), 'pole': ([pole()], (10, 45)), 'hay': ([hay()], (17, 21))}
     for i in range(7): out['stone_%d' % i] = ([stone(i)], (12, 28))
     for age in (1, 2, 3): out['ropes_%d' % age] = ([ropes(age)], (37, 30))
     return out

@@ -277,6 +277,7 @@ class Candle extends StaticBody2D:
 	func _smoke(seen: float) -> void:
 		var wisp := Candle.moving("smoke", 9.0)
 		wisp.sprite_frames.set_animation_loop("default", false)
+		wisp.material = Lights.unshaded()
 		wisp.position = _wick
 		wisp.modulate.a = seen
 		add_child(wisp)
