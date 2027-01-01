@@ -15,6 +15,8 @@ extends Screen
 const CLOSE := 6.0
 ## The middle of its sun, which the new one stands in the middle of.
 const HEART := Vector2(639, 288)
+## The lowest its feet come, over the ribbon; a tall one rises out of its sun.
+const STANDS := 438.0
 const HUSH := 0.86
 ## How long it takes: the dark and its coming forward, shaking itself, going to
 ## light, each of its bodies turn about, its colours coming back, and from there
@@ -39,6 +41,8 @@ var to := 0
 var grown := false
 ## Where both its bodies stand.
 var feet := HEART
+## How close this one comes: CLOSE, unless it would leap off the screen.
+var large := CLOSE
 var shade: ColorRect
 var glow: TextureRect
 var sun: TextureRect
@@ -91,9 +95,12 @@ func _open() -> void:
 	for age: int in [from, to]:
 		bodies.append(_body(age))
 	bodies[1].hide()
-	feet.y -= Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset) * CLOSE / 2.0
+	feet.y = minf(feet.y - Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset) * CLOSE / 2.0, STANDS)
 	bodies[0].position = feet
 	bodies[1].position = feet
+	large = minf(CLOSE, floorf(-feet.y / Ink.crown(bodies[1].sprite_frames, [Figures.pick(bodies[1].sprite_frames, "joy", "right")], bodies[1].offset)))
+	for body in bodies:
+		body.scale = Vector2.ONE * large
 	words = Control.new()
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(words)
@@ -113,9 +120,9 @@ func _open() -> void:
 	_tween.tween_method(_dark, 0.0, 1.0, COMES_S)
 	_tween.parallel().tween_method(func(way: float) -> void:
 		bodies[0].position = (stood.origin - offset).lerp(feet, way)
-		bodies[0].scale = Vector2.ONE * lerpf(stood.get_scale().x, CLOSE, way), 0.0, 1.0, COMES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		bodies[0].scale = Vector2.ONE * lerpf(stood.get_scale().x, large, way), 0.0, 1.0, COMES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	for shake in 9:
-		_tween.tween_property(bodies[0], "position:x", feet.x + (0.0 if shake == 8 else CLOSE if shake % 2 == 0 else -CLOSE), SHAKES_S / 9.0)
+		_tween.tween_property(bodies[0], "position:x", feet.x + (0.0 if shake == 8 else large if shake % 2 == 0 else -large), SHAKES_S / 9.0)
 	_tween.tween_callback(_motes)
 	_tween.tween_method(_white, 0.0, 1.0, WHITENS_S)
 	var whole := 0.0

@@ -113,7 +113,7 @@
         {"id": "black", "name": "Jet black", "called": "Bilberry"},
         {"id": "honey", "name": "Honey", "called": "Crumpet"}
       ],
-      "ages": ["Bear cub", "Young bear", "Bear", "Great bear", "The crown's bear"],
+      "ages": ["Bear cub", "Young bear", "The robin's bear", "Thicket bear", "The walking hill"],
       "fights": {
         "kind": "guards",
         "health": [0.7, 0.85, 0.9, 1.0, 1.2],
