@@ -56,31 +56,36 @@ static func _leads(need: Dictionary, state: GameStateScript) -> Dictionary:
 
 
 ## The day's as the journal shows them, each with the map it is on (`at`) and how many
-## doors away that is (`far`): what is under way first, then what each person wants
-## most and the best of each kind, so a page has a bit of everything and everybody.
+## doors away that is (`far`): what is under way first, then by turns the best of each
+## kind from somebody not named yet, so a page has a bit of everything and everybody.
 static func ranked(state: GameStateScript) -> Array[Dictionary]:
 	var far := Bearing.doors_from(state.world.map_id)
-	var out := today(state)
-	for need in out:
+	var all := today(state)
+	for need in all:
 		need["at"] = String(_leads(need, state)["map_id"])
 		need["far"] = far.get(need["at"], far.size())
-	out.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return _before(one, other, ["worth", "pays"], 1))
-	var times := {}
-	for need in out:
-		for key: String in ["who", "kind"]:
-			times[need[key]] = times.get(need[key], 0) + 1
-		need["turn"] = -1 if need["taken"] else maxi(times[need["who"]], times[need["kind"]])
-	out.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return _before(one, other, ["turn"], -1))
+	all.sort_custom(func(one: Dictionary, other: Dictionary) -> bool:
+		for key: String in ["worth", "pays"]:
+			if one[key] != other[key]:
+				return one[key] > other[key]
+		return one["id"] < other["id"])
+	var out := all.filter(func(need: Dictionary) -> bool: return need["taken"])
+	var left := all.filter(func(need: Dictionary) -> bool: return not need["taken"])
+	var kinds := {}
+	for need in left:
+		kinds[need["kind"]] = true
+	var named := {}
+	while not left.is_empty():
+		var before := out.size()
+		for kind: String in kinds:
+			var at := left.find_custom(func(need: Dictionary) -> bool: return need["kind"] == kind and not named.has(need["who"]))
+			if at >= 0:
+				named[left[at]["who"]] = true
+				out.append(left.pop_at(at))
+		# Everybody is named: round again.
+		if out.size() == before:
+			named.clear()
 	return out
-
-
-## Whether `one` comes before `other` by these, the greatest first (`most` 1) or the
-## least, and by its id where they are the same.
-static func _before(one: Dictionary, other: Dictionary, by: Array[String], most: int) -> bool:
-	for key in by:
-		if one[key] != other[key]:
-			return (one[key] > other[key]) == (most > 0)
-	return one["id"] < other["id"]
 
 
 ## An errand still to be taken from somebody the hero can reach, and the one they

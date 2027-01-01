@@ -1,8 +1,8 @@
 class_name JournalScreen
 extends BookPage
 ## areas: quest
-## The journal, nine pages of the courier's book, a ribbon each. The ribbons,
-## the keys, the choice and the page's layers are here; each page fills them:
+## The journal, pages of the courier's book, a ribbon each. The ribbons, the keys,
+## the choice and the layers are here; each page is a JournalPage and fills them:
 ## - Quests: the hero's map of the story and what to do next (JournalMap), the
 ##   open threads and the chosen one's card (JournalQuests);
 ## - People: who could use the hero today (JournalPeople);
@@ -14,19 +14,22 @@ extends BookPage
 ##   them up (JournalLadder); over the page, once they wear the crown, their reign:
 ##   what came of it, a stamp a line (JournalReign);
 ## - Finds: what there is only one of, drawn once found (JournalFinds);
-## - Feats: every long goal, done or how far along, its medal (here).
+## - Feats: every long goal, done or how far along, its medal (JournalFeats).
 ## A list down a page, the threads' or the post's, is JournalList. The words
 ## are the size the drawn pages leave them (assets/ui/book/journal.json,
 ## letters.json); Large reading text has marks of its own.
 
 const TABS := ["quests", "people", "letters", "post", "book", "ladder", "reign", "finds", "feats"]
 const TAB_NAMES := {"quests": "Quests", "people": "People", "letters": "Letters", "post": "Post", "book": "Postmarks", "ladder": "Ladder", "finds": "Finds", "feats": "Feats"}
+## The pages with no ribbon of their own (the row is full: French has no room for a
+## ninth), and the one whose ribbon they are under. E turns from each to the next.
+const OVER := {"reign": "ladder"}
+## What E says on the way to them, and back.
+const TURNS_TO := {"ladder": "{key:interact}  the ladder", "reign": "{key:interact}  your reign"}
 ## The pages the journal had before, as the harness's --tab still names them.
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 const CREAM := Color("fff6df")
 const TAB_INK := Color("5a4024")
-## A medal still to win, on its page.
-const TO_WIN := Color(0.75, 0.6, 0.42, 0.4)
 ## Where the left page's lines end, before the fold's shade, and where words
 ## begin on the right one after it, in the art's pixels.
 const LEFT_ENDS := 203.0
@@ -41,8 +44,11 @@ var letters := JournalLetters.new(self)
 var post := JournalPost.new(self)
 var postmarks := JournalPostmarks.new(self)
 var ladder := JournalLadder.new(self)
-var reign := JournalReign.new(self)
-var finds := JournalFinds.new(self)
+## Every page, by its id.
+var made: Dictionary[String, JournalPage] = {
+	"quests": quests, "people": people, "letters": letters, "post": post, "book": postmarks, "ladder": ladder,
+	"reign": JournalReign.new(self), "finds": JournalFinds.new(self), "feats": JournalFeats.new(self),
+}
 var list := JournalList.new(self)
 ## What the open page chooses among: threads, letters, pieces of post,
 ## places; and the one chosen.
@@ -101,47 +107,19 @@ func _command(event: InputEvent) -> Callable:
 		# The postmarks lie in rows: across one first, then the next tab.
 		var beside := postmarks.place_beside(side) if tab == "book" else -1
 		return choose.bind(beside) if beside >= 0 else _switch.bind(side)
-	# A held key runs down a list, and stops at its end.
-	var held := event.is_echo()
 	var by := -1 if event.is_action_pressed("move_up", true) else (1 if event.is_action_pressed("move_down", true) else 0)
 	if by != 0:
-		match tab:
-			"quests", "post":
-				if count() > 1:
-					return choose.bind(clampi(selected + by, 0, count() - 1) if held or tab == "post" else wrapi(selected + by, 0, count()))
-			"letters", "people":
-				if count() > 1:
-					return choose.bind(clampi(selected + by, 0, count() - 1))
-			"ladder":
-				return choose.bind(clampi(selected - by, 0, count() - 1))
-			"book":
-				if count() > 1:
-					return choose.bind(postmarks.place_by(by))
-			"feats", "finds", "reign":
-				if leaves() > 1:
-					return turn.bind(by)
-	if event.is_action_pressed("interact"):
-		if tab == "quests" and quests.can_follow():
-			return quests.follow.bind(selected)
-		if tab == "people" and people.can_follow():
-			return people.follow
-		if tab == "letters" and leaves() > 1:
-			return turn.bind(1)
-		if tab == "ladder" and has("reign") or tab == "reign":
-			return switch_to.bind("ladder" if tab == "reign" else "reign")
-		if tab == "post" and not Postcards.kept().is_empty():
-			return post.show_cards
-	return Callable()
+		var to := made[tab].goes_to(by, event.is_echo())
+		if to < 0:
+			return turn.bind(by) if leaves() > 1 else Callable()
+		return choose.bind(to) if count() > 1 else Callable()
+	var use := _use() if event.is_action_pressed("interact") else []
+	return use[1] if not use.is_empty() else Callable()
 
 
 ## How many the open page chooses among.
 func count() -> int:
-	match tab:
-		"quests":
-			return quests.rows.size()
-		"book":
-			return postmarks.places.size()
-	return pages.size()
+	return made[tab].count()
 
 
 func _switch(by: int) -> void:
@@ -149,27 +127,31 @@ func _switch(by: int) -> void:
 	switch_to(shown[wrapi(shown.find(_ribbon()) + by, 0, shown.size())])
 
 
-## Whether this hero has a page: the people's and the ladder once the Night of Ash is
-## over, the Post's and the courier's book's once it's open, the reign's once crowned.
+## Whether this hero has a page.
 func has(id: String) -> bool:
-	match id:
-		"people", "ladder":
-			return GameState.progression.prologue == Prologue.DONE
-		"post", "book":
-			return GameState.posting.is_open()
-		"reign":
-			return GameState.has_seen(Crowning.CROWNED)
-	return true
+	return made[id].there()
 
 
-## The pages with a ribbon of their own: all but the reign, which is over the ladder's.
+## The pages with a ribbon.
 func _tabs() -> Array:
-	return TABS.filter(func(id: String) -> bool: return TAB_NAMES.has(id) and has(id))
+	return TABS.filter(func(id: String) -> bool: return not OVER.has(id) and has(id))
 
 
 ## The open page's ribbon.
 func _ribbon() -> String:
-	return "ladder" if tab == "reign" else tab
+	return OVER.get(tab, tab)
+
+
+## The page after the open one under the same ribbon, and round; itself where it is alone.
+func _next() -> String:
+	var under := TABS.filter(func(id: String) -> bool: return OVER.get(id, id) == _ribbon() and has(id))
+	return under[(under.find(tab) + 1) % under.size()]
+
+
+## What E does on the open page: the page's own (JournalPage.use), else on to the next.
+func _use() -> Array:
+	var use := made[tab].use()
+	return use if not use.is_empty() or _next() == tab else [TURNS_TO[_next()], switch_to.bind(_next())]
 
 
 func switch_to(id: String) -> void:
@@ -196,25 +178,7 @@ func _show() -> void:
 	list.first = 0
 	leaf = 0
 	_ribbons()
-	match tab:
-		"quests":
-			quests.fill()
-		"people":
-			people.fill()
-		"letters":
-			letters.fill()
-		"post":
-			post.fill()
-		"book":
-			postmarks.fill()
-		"ladder":
-			ladder.fill()
-		"reign":
-			reign.fill()
-		"finds":
-			finds.fill()
-		"feats":
-			_feats()
+	made[tab].fill()
 	set_footer()
 
 
@@ -256,28 +220,14 @@ func _ribbons() -> void:
 ## leaf.
 func set_footer() -> void:
 	var line := "{key:move_left}/{key:move_right}  tabs      {key:journal} / Esc  close"
-	match tab:
-		"quests", "people":
-			if quests.can_follow() if tab == "quests" else people.can_follow():
-				line = "{key:interact}  follow      " + line
-			if count() > 1:
-				line = "{key:move_up}/{key:move_down}  choose      " + line
-		"ladder":
-			if has("reign"):
-				line = "{key:interact}  your reign      " + line
-			line = "{key:move_up}/{key:move_down}  choose      " + line
-		"feats", "finds", "reign":
-			if tab == "reign":
-				line = "{key:interact}  the ladder      " + line
-			if leaves() > 1:
-				line = "{key:move_up}/{key:move_down}  turn      " + line
-		_:
-			if tab == "letters" and leaves() > 1:
-				line = "{key:interact}  turn      " + line
-			if tab == "post" and not Postcards.kept().is_empty():
-				line = "{key:interact}  your postcards      " + line
-			if count() > 1:
-				line = "{key:move_up}/{key:move_down}  choose      " + line
+	var use := _use()
+	if not use.is_empty():
+		line = use[0] + "      " + line
+	if made[tab].goes_to(1, false) < 0:
+		if leaves() > 1:
+			line = "{key:move_up}/{key:move_down}  turn      " + line
+	elif count() > 1:
+		line = "{key:move_up}/{key:move_down}  choose      " + line
 	# The chosen one's words page when they run long.
 	if is_instance_valid(reader):
 		line = Layout.footer_for(reader, line)
@@ -287,7 +237,7 @@ func set_footer() -> void:
 func _hands_changed() -> void:
 	set_footer()
 	if tab == "quests" and not quests.rows.is_empty():
-		quests.show_card()
+		quests.show_chosen()
 
 
 ## What's chosen: its mark, its card, its keys; by the keys the list brings
@@ -295,63 +245,23 @@ func _hands_changed() -> void:
 func choose(index: int, reveal := true) -> void:
 	if index < 0 or index >= count():
 		return
-	var leaf_was := leaf
 	selected = index
 	leaf = 0
-	match tab:
-		"quests", "post":
-			if reveal:
-				list.reveal()
-			list.mark_chosen()
-			if tab == "quests":
-				quests.show_card()
-			else:
-				post.show_piece()
-		"people":
-			if people.leaf() != leaf_was:
-				people.show_leaf()
-			else:
-				people.show_chosen()
-		"ladder":
-			ladder.show_chosen()
-		"letters":
-			letters.show_tin()
-			letters.show_letter()
-		"book":
-			postmarks.show_place()
+	if not list.lines.is_empty():
+		if reveal:
+			list.reveal()
+		list.mark_chosen()
+	made[tab].show_chosen()
 	set_footer()
 
 
-## How many leaves the open page has: a letter delivered has two with Large
-## reading text, the feats as many as they fill.
 func leaves() -> int:
-	match tab:
-		"letters":
-			return 2 if large and selected < pages.size() and pages[selected]["delivered"] else 1
-		"people":
-			return people.leaves.size()
-		"reign":
-			return ceili(float(pages.size()) / reign.room())
-		"feats", "finds":
-			return ceili(float(pages.size()) / (2 * _feat_rows()))
-	return 1
+	return made[tab].leaves()
 
 
 func turn(by: int) -> void:
-	if tab == "people":
-		Sound.play("ui_page")
-		choose(people.first_of(by))
-		return
-	leaf = wrapi(leaf + by, 0, leaves()) if tab == "letters" else clampi(leaf + by, 0, leaves() - 1)
 	Sound.play("ui_page")
-	if tab == "letters":
-		letters.show_letter()
-	elif tab == "reign":
-		reign.show_leaf()
-	elif tab == "finds":
-		finds.show_leaf()
-	else:
-		_medals()
+	made[tab].turn(by)
 	set_footer()
 
 
@@ -378,6 +288,12 @@ func heading(on: Control, said: String, at: Vector2) -> void:
 ## Where the words of the page `x` is on end.
 static func ends_at(x: float) -> float:
 	return LEFT_ENDS if x < LEFT_ENDS else RIGHT_ENDS
+
+
+## The next page under the same ribbon, said at the foot of this one.
+func next_over() -> void:
+	if _next() != tab:
+		over_page(Text.t("%s, over the page") % Text.t(TURNS_TO[_next()].get_slice("  ", 1)), 1, switch_to.bind(_next()))
 
 
 ## What lies over the page, said at its foot beside a chevron, and pressed there: on
@@ -431,42 +347,3 @@ func portrait(sprite: String, mark: Array, frame := "shared/frame") -> void:
 		return
 	tin.stamp(about, frame, mark)
 	about.add_child(Book.drawn(face, Vector2(mark[0], mark[1])))
-
-
-# --- The feats -----------------------------------------------------------------
-
-## Feats (Deeds in the code): every long goal, done or how far along, and
-## its medal; two columns, a leaf turned with W/S once they fill more.
-func _feats() -> void:
-	for deed: Dictionary in Deeds.all():
-		pages.append(deed)
-	_medals()
-
-
-func _feat_rows() -> int:
-	return int(ruled("feats")["rows"])
-
-
-func _medals() -> void:
-	Layout.clear(listed)
-	var state := GameState
-	var mark := ruled("feats")
-	var in_column := _feat_rows()
-	for spot in mini(2 * in_column, pages.size() - leaf * 2 * in_column):
-		var deed := pages[leaf * 2 * in_column + spot]
-		var corner: Array = mark["columns"][spot / in_column]
-		var x: float = corner[0]
-		var y: float = corner[1] + (spot % in_column) * mark["size"][1]
-		var done: bool = deed["id"] in state.progression.deeds
-		var medal := Book.drawn(ItemIcons.large(deed["itemId"]), Vector2(x + mark["medal"][0], y + mark["medal"][1]))
-		medal.modulate = Color.WHITE if done else TO_WIN
-		listed.add_child(medal)
-		var counted := Deeds.count(deed, state.hero, state.pack, state.progression, state.settlement, state.post)
-		var name: Array = mark["name"]
-		var counts: Array = mark["count"]
-		BookSheet.write(listed, Text.t(deed["name"]), [x + name[0], y + name[1], name[2], name[3]], sizes([20, 19, 18, 17, 16]), UiStyle.LAMP if done else UiStyle.INK, true)
-		var ends := LEFT_ENDS if spot < in_column else RIGHT_ENDS
-		BookSheet.write(listed, Text.t("Done") if done else "%d/%d" % [counted[0], counted[1]], [ends - counts[2], y + counts[1], counts[2], counts[3]], sizes([18, 17, 16]) if not large else [24, 22, 20, 18], UiStyle.GAIN if done else UiStyle.FADED, done, "right")
-		var wide: float = ends - x - mark["line"][0]
-		var next := BookSheet.write(listed, Deeds.line(deed, state.progression), [x + mark["line"][0], y + (12.0 if large else 10.5), wide, 0], sizes([18, 17, 16]), UiStyle.INK, false, "left", 2, 0.0 if large else 6.8)
-		BookSheet.write(listed, Text.t("Brings home: %s") % Catalog.item_name(deed["itemId"]), [x + mark["line"][0], next, wide, 0], sizes([18, 17, 16]), UiStyle.FADED, false, "left", 1, 0.0 if large else 6.8)
