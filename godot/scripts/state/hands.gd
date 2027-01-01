@@ -42,5 +42,6 @@ static func lend(id: String, grade: int, state: GameStateScript) -> int:
 	var gold := pays(id, grade, state)
 	state.settlement.hands[id] = Gathering.day_of(state.world.steps)
 	state.pack.gold += gold
+	state.pack_changed()
 	Thanks.give("hand", state, 1, id)
 	return gold

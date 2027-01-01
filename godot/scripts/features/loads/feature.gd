@@ -166,6 +166,9 @@ func _met_again(world: World, id: String) -> void:
 ## Handed to whoever waits for it, `beside` the hero: it stands there, they say what
 ## they think of it, and the purse is paid.
 func _bring(world: World, id: String, beside: Dictionary) -> void:
+	# Out and about while its basket is handed over: it hops back in, or there were two.
+	if OnBack.gone:
+		LoadRoad.of(world).runaway.hold()
 	world.player.face(Vector2(beside["side"]))
 	world.player.drawing.hold_out()
 	var at: Vector2i = beside["cell"]

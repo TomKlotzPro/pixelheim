@@ -122,9 +122,11 @@ func test_it_pays_more_as_the_village_grows_and_is_thanked_for() -> void:
 	var state := _state(4)
 	Loads.take("cake", state)
 	var had := state.pack.gold
+	watch_signals(state)
 	var gold := Loads.bring("cake", "town", Vector2i(30, 20), state)
 	assert_gt(gold, int(Loads.row("cake")["pays"]))
 	assert_eq(state.pack.gold, had + gold)
+	assert_signal_emitted_with_parameters(state, "gold_changed", [had + gold])  # the purse on the screen stayed as it was
 	assert_eq(state.settlement.thanks, {"load": 1})
 	assert_eq(state.progression.tracked, "")
 	assert_eq(Loads.on_map("town", state)[Vector2i(30, 20)]["what"], "brought")
