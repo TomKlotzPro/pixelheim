@@ -193,3 +193,14 @@ func test_a_stair_is_barred_while_a_boss_hunts() -> void:
 		world.interaction.things.use(&"down", stair)
 	assert_eq((world.messages as HeardMessages).said, ["Grimshade is after you: no leaving until the fight is over."] as Array[String], "said once")
 	world.free()
+
+
+## The first of the morning's loads stands against the bounty board: taken up from
+## in front of it, E opened the board.
+func test_a_load_by_the_board_answers_for_itself() -> void:
+	var world := _stand("town", false)
+	for at in Loads.spots():
+		world.view.set_meta(LoadsLayer.META, {"there": {at: {"id": "madam", "what": "waits", "hurt": 0.0}}})
+		for side: Vector2i in Npcs.SIDES:
+			world.player_cell = at + side
+			assert_eq(world.interaction.things.meant(at), at, "%s faced from %s" % [at, at + side])
