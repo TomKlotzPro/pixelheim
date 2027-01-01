@@ -23,15 +23,16 @@ const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep
 ## Their patches: Maren's back yard; inside the sty fenced between the east
 ## field, the road and the wall (the town map's, its gate on the road); the
 ## lane between the two cottages and their gardens; the yard behind the
-## house by the inn; the meadow by the east lawn's garden; the field along
-## the river's bank, a column short of the water (a cow is wider than its
-## cell: on the bank's last column its tail stood in the river).
+## house by the inn; the meadow by the east lawn's garden; the field between
+## that garden and where one practises (PracticeGround), a column short of the
+## water (a cow is wider than its cell: on the bank's last column its tail
+## stood in the river).
 const MARENS_YARD := Rect2i(18, 4, 8, 2)
 const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
-const RIVER_FIELD := Rect2i(63, 21, 3, 9)
+const RIVER_FIELD := Rect2i(58, 26, 8, 4)
 ## Where the sheep graze once the Royal Gardens have their meadow; with the
 ## cows instead if the crown's recruits shoot there (Yards.WORKS).
 const RIVERSIDE := Rect2i(62, 28, 4, 6)
@@ -160,6 +161,7 @@ static func kept_on(map: MapData, decks: Variant, pieces: Array) -> Dictionary:
 	var out := Hamlet.kept_on(map, decks)
 	if map.id == "town":
 		out.merge(Yards.kept())
+		out.merge(PracticeGround.cells())
 	for piece: Dictionary in pieces:
 		for cell: Vector2i in piece["cells"]:
 			out[cell] = true

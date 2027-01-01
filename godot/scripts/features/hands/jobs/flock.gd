@@ -107,12 +107,12 @@ func _free(where: Vector2) -> Vector2:
 	return where
 
 
-## The village's own sheep are these: none stands in the meadow twice.
+## The village's own sheep are these: none stands in the meadow twice. (No cow among them either.)
 func _graze(shown: bool) -> void:
 	if not shown:
 		for node in world.get_tree().get_nodes_in_group("decor"):
 			if node is Herd:
-				for animal: Dictionary in (node as Herd).animals.filter(func(each: Dictionary) -> bool: return each["kind"] == "sheep"):
+				for animal: Dictionary in (node as Herd).animals.filter(func(each: Dictionary) -> bool: return each["kind"] == "sheep" or FIELD.has_point(each["cell"] * TILE)):
 					(node as Herd).animals.erase(animal)
 					_aside.append([node, animal])
 	for pair in _aside:

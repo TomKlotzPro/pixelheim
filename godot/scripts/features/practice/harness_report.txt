@@ -1,0 +1,4 @@
+# The practice ground's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+practice | the exercise being played on the practice ground, or how the last went, what it taught and how long it took, and how many were done today: candles superb +50 in 38s, 1 today (Practice)

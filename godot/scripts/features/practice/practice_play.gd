@@ -1,0 +1,122 @@
+class_name PracticePlay
+extends AfternoonPlay
+## areas: town combat
+## One exercise on the practice ground (Practice), with the hero's own keys: what its kinds
+## share. Whoever teaches comes over, has a word and goes home; what is aimed at there is the
+## swing's `mark`, and each blow, shot or spell of the hero's comes to `struck`, for nothing.
+## Walking off ends it, and nothing is lost by it.
+
+const MIDDLE := Vector2(1034, 404)
+## Further than this from the middle they have walked off.
+const OFF := 6.0 * TILE
+## Where whoever teaches stands, and where they come from and go back to.
+const STANDS := Vector2(958, 437)
+const COMES := Vector2(806, 437)
+## How long the village's ways have them walk, and what is said stays up.
+const WALK := 74.0
+const SAID_S := 2.0
+
+## The harness's plays it badly.
+var badly := false
+var teacher: Teacher
+## Their words for this exercise, {} with nobody about.
+var words := {}
+var _queue: Array[String] = []
+var _quiet := 0.0
+var _slipped := 0
+
+
+func centre() -> Vector2:
+	return MIDDLE
+
+
+## The day's first, or one after it.
+func _begin() -> void:
+	for row_: Dictionary in Practice.rules()["teachers"]:
+		var who := _about(row_["who"])
+		if who != null:
+			words = row_
+			teacher = Teacher.new(row_["look"], COMES)
+			teacher.who = who
+			teacher.bound = STANDS
+			who.set_away(true)
+			world.actors.add_child(teacher)
+			break
+	var first := Practice.done(GameState) == 0
+	if teacher == null:
+		world.messages.flash(Practice.rules()["alone"][row["kind"]])
+	else:
+		tell(words[row["kind"]]["how" if first else "again"])
+
+
+func _about(id: String) -> Npc:
+	for who: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		if who.data["id"] == id and not who.away:
+			return who
+	return null
+
+
+## A line of whoever teaches, one at a time, once they are there.
+func tell(line: String) -> void:
+	if teacher != null and line not in _queue:
+		_queue.append(line)
+
+
+func _process(delta: float) -> void:
+	_quiet -= delta
+	if _quiet > 0.0 or _queue.is_empty() or teacher == null or not teacher.there:
+		return
+	say(_queue.pop_front(), teacher.position + Vector2(0, -38))
+	_quiet = SAID_S
+
+
+## Something missed: a word of it now and then, not at each.
+func slip() -> void:
+	_slipped += 1
+	if _slipped % 3 == 1 and words.has(row["kind"]) and _queue.is_empty():
+		tell(words[row["kind"]]["slip"])
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if not over and hero().distance_to(MIDDLE) > OFF:
+		end(Afternoons.MISSED)
+
+
+func end(grade: int) -> void:
+	world.player.swing.mark = null
+	super(grade)
+
+
+func _leave() -> void:
+	world.player.swing.mark = null
+	if teacher != null and is_instance_valid(teacher):
+		teacher.go_home()
+	super()
+
+
+## The hero's blow, shot or spell has gone off; `finds(at, radius)` is whether it reaches
+## what stands there (Feature.struck).
+func struck(_finds: Callable) -> void:
+	pass
+
+
+## Whoever teaches, walking over from their wall or their gate and back.
+class Teacher extends AfternoonPlay.Visitor:
+	var who: Npc
+	var bound: Vector2
+	var there := false
+	var _home := false
+
+	func _physics_process(delta: float) -> void:
+		there = go(bound, WALK, delta) and not _home
+		if _home and position == bound:
+			queue_free()
+
+	func go_home() -> void:
+		_home = true
+		bound = COMES
+
+	func _exit_tree() -> void:
+		if is_instance_valid(who):
+			who.set_away(false)

@@ -1,0 +1,69 @@
+{
+  "about": "The ground one practises on without a foe (Practice), at the end of the south street by the river, from the village's first age (`age`). `kinds`: the exercise for each way a weapon is swung; `aDay`, how many of them the arms have in them; `pays`, what a poor, a good and a superb one teaches, as shares of the level one is at: set from what was measured, so that somebody who only practises and does people good turns climbs about three fifths as fast as somebody who fights. Who teaches: the first of `teachers` who lives there by now and is about (`look`, their figure), one line at a time: `how` the first of the day, `again` after that, `slip` at a wrong one, `ends` for a poor, a good and a superb one, `enough` after the last of the day. With nobody about, `alone` says it on the plate.",
+  "age": 1,
+  "aDay": 3,
+  "pays": [0.03, 0.06, 0.09],
+  "kinds": {"staff": "candles", "sword": "straw", "bow": "targets"},
+  "teachers": [
+    {
+      "who": "greyhold_ulla",
+      "look": "ulla",
+      "enough": "Three's enough. Tired arms only learn to be tired.",
+      "candles": {
+        "how": "Watch the order, then give it back to me. It's a watchword, with wax.",
+        "again": "Again. The order's changed. They do that.",
+        "slip": "No.",
+        "ends": ["We'll call that a warm-up.", "That would hold a gate.", "Seven. I've had captains who lost count at four."]
+      },
+      "straw": {
+        "how": "The painted side. When the arm comes round, roll.",
+        "again": "Same again. He's been practising too.",
+        "slip": "That's his back.",
+        "ends": [
+          "You'd be surprised how many of us he's beaten.",
+          "That'll do. He'd say so himself.",
+          "Thirty years, and I've never been sorry for straw before."
+        ]
+      },
+      "targets": {
+        "how": "Shoot what's painted. The hen is a civilian.",
+        "again": "Same again. Mind the hen.",
+        "slip": "That was the river.",
+        "ends": ["The river's had worse.", "That'll do. The hen thinks so too.", "I'd give you a wall to stand on."]
+      }
+    },
+    {
+      "who": "villager_bram",
+      "look": "bram",
+      "enough": "That's three. I'm worn out. Tomorrow.",
+      "candles": {
+        "how": "They light up. You light them again, in the same order. I'll lean.",
+        "again": "Another tune. I've warmed the fence up.",
+        "slip": "Not that one. It knows.",
+        "ends": [
+          "That was the wind. I lean on it, I'd know.",
+          "That's more than I can count on one hand. The other one's leaning.",
+          "All seven! I stood up straight for a moment there."
+        ]
+      },
+      "straw": {
+        "how": "Hit the painted side. When the arm comes round, roll. I didn't.",
+        "again": "Same again. He's had a rest, he's straw.",
+        "slip": "That's his back. He's shy.",
+        "ends": ["He won. He's not the sort to gloat.", "He felt that. He's straw, and he felt that.", "I'll need more straw."]
+      },
+      "targets": {
+        "how": "Shoot what's painted. The hen isn't painted.",
+        "again": "Same again. The hen's been told.",
+        "slip": "Nobody saw. The hen saw.",
+        "ends": ["The river's full of arrows. It'll sort itself out.", "I'd have ducked, if I were a lid.", "I've leant on targets for years. Never again."]
+      }
+    }
+  ],
+  "alone": {
+    "enough": "Your arms have had enough for today.",
+    "candles": "Watch, then light them again in the same order.",
+    "straw": "Hit the painted side. When the arm comes round, roll.",
+    "targets": "Shoot what is painted. Mind the hen."
+  }
+}
