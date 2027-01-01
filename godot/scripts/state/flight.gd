@@ -67,7 +67,10 @@ static func past(map_id: String, cell: Vector2i, way: Vector2i) -> Dictionary:
 		var walls := village()
 		var on := cell + Skyline.TOWN_AT
 		on = Vector2i(clampi(on.x, walls.position.x - 2, walls.end.x + 1), clampi(on.y, walls.position.y - 2, walls.end.y - 1))
-		if way != Vector2i.UP:
+		# Clear of them, or it would be over the village again at once.
+		if way == Vector2i.UP:
+			on.y = walls.position.y - 2
+		else:
 			on.x = walls.position.x - 2 if way == Vector2i.LEFT else walls.end.x + 1
 		return {"map": Skyline.ROAD, "cell": on}
 	var at := ReachPlane.to_plane(map_id, cell)
@@ -86,6 +89,12 @@ static func village() -> Rect2i:
 
 
 static var _village := Rect2i()
+
+
+## Whether `cell` of `map_id` is over the village, where one flies in: its walls
+## themselves are not yet.
+static func over_village(map_id: String, cell: Vector2i) -> bool:
+	return map_id == Skyline.ROAD and village().grow(-2).has_point(cell)
 
 
 ## Whether the hero flies on over `map_id`: they have been there, on foot, and
