@@ -1,11 +1,11 @@
 {
-  "goose": {"at": [0, 416, 23, 20], "frames": 1, "foot": [11, 12]},
-  "table": {"at": [0, 208, 64, 52], "frames": 1, "foot": [32, 51]},
-  "table_asleep": {"at": [0, 364, 64, 52], "frames": 2, "foot": [32, 51]},
-  "table_both": {"at": [0, 312, 64, 52], "frames": 4, "foot": [32, 51]},
-  "table_shy": {"at": [0, 260, 64, 52], "frames": 2, "foot": [32, 51]},
-  "talk_0": {"at": [0, 0, 64, 52], "frames": 1, "foot": [32, 51]},
-  "talk_1": {"at": [0, 52, 64, 52], "frames": 1, "foot": [32, 51]},
-  "talk_2": {"at": [0, 104, 64, 52], "frames": 1, "foot": [32, 51]},
-  "talk_3": {"at": [0, 156, 64, 52], "frames": 1, "foot": [32, 51]}
+  "goose": {"at": [0, 432, 25, 22], "frames": 1, "foot": [12, 13]},
+  "table": {"at": [0, 216, 66, 54], "frames": 1, "foot": [33, 52]},
+  "table_asleep": {"at": [0, 378, 66, 54], "frames": 2, "foot": [33, 52]},
+  "table_both": {"at": [0, 324, 66, 54], "frames": 4, "foot": [33, 52]},
+  "table_shy": {"at": [0, 270, 66, 54], "frames": 2, "foot": [33, 52]},
+  "talk_0": {"at": [0, 0, 66, 54], "frames": 1, "foot": [33, 52]},
+  "talk_1": {"at": [0, 54, 66, 54], "frames": 1, "foot": [33, 52]},
+  "talk_2": {"at": [0, 108, 66, 54], "frames": 1, "foot": [33, 52]},
+  "talk_3": {"at": [0, 162, 66, 54], "frames": 1, "foot": [33, 52]}
 }

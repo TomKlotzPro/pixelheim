@@ -5,6 +5,9 @@ python -B tale_bakery.py: draws it all again from nothing: assets/world/bakery_n
 sky), bakery_bread.png and .json (every loaf at every stage of its crust, the dough, the fires, the smoke), tale_bakery.png and .json (the
 table, the goose in the window)."""
 import os
+
+from PIL import ImageOps
+
 from furniture import *
 from homes import bricks
 from indoors_quarter import limed
@@ -348,6 +351,8 @@ def varnished():
 
 def strip(path, pieces):
     """`pieces`: {name: [image, one a frame]}, each on a row of its own, and the json that says where (WorldArt)."""
+    # A clear pixel all round, so no piece touches its neighbour.
+    pieces = {name: ([ImageOps.expand(i, 1, (0, 0, 0, 0)) for i in frames], [foot[0] + 1, foot[1] + 1]) for name, (frames, foot) in pieces.items()}
     wide, high = max(sum(i.width for i in f) for f, _ in pieces.values()), sum(f[0].height for f, _ in pieces.values())
     whole, about, y = Image.new('RGBA', (wide, high)), {}, 0
     for name, (frames, foot) in pieces.items():
