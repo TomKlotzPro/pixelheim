@@ -77,6 +77,9 @@ var _before_bow := Sprite2D.new()
 ## What shines of her at night, and its light on the water.
 var _glass := Sprite2D.new()
 var _lamp: PointLight2D
+## The hero's own glass on her mast, if they have hung one there (Glass), and which.
+var _blown: Node2D
+var _blown_row := {}
 var _spray := Node2D.new()
 var _wake := BoatWake.new()
 var _gulls := Node2D.new()
@@ -475,6 +478,7 @@ func _pose() -> void:
 	_swell.move_child(_crew, 2 if int(said["near"][i]) == 1 else 1)
 	_glass.visible = Weather.lamps_lit(world.map, GameState.world.steps)
 	_lamp.position = Vector2(said["lamps"][i][0], said["lamps"][i][1]) - foot
+	_hang_glass()
 	_lay_in_bow(Vector2(said["lies"][i][0], said["lies"][i][1]) - foot)
 	# Thrown up beyond her when she heads away from us.
 	move_child(_spray, 1 if sin(heading) < -0.2 else get_child_count() - 1)
@@ -486,6 +490,20 @@ func _pose() -> void:
 	if phase != MOORED:
 		_seat(Vector2(said["seats"][i][0], said["seats"][i][1]) - foot)
 	_show_mark()
+
+
+## The hero's own glass where her lantern is, and its colour what she sails by.
+func _hang_glass() -> void:
+	var row := Glass.at(GameState.settlement.glass, "mast")
+	if row != _blown_row:
+		_blown_row = row
+		if _blown != null:
+			_blown.queue_free()
+		_blown = GlassArt.hung(row, 1)
+		_swell.add_child(_blown)
+		_lamp.color = Glass.light(row)
+	if _blown != null:
+		_blown.position = _lamp.position - Vector2(0, 5)
 
 
 ## The foam at her bow, or moored, the rope from it to the shore.

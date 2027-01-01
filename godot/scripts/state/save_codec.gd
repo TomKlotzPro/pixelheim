@@ -64,6 +64,7 @@ const SHAPE := {
 	"gear": PIECES,
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "gear": PIECES, "stands": [{"*": PIECES[0]}], "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
 	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER}}, "with": TYPE_STRING}, "banquet": {"menu": TYPE_STRING, "day": NUMBER, "held": NUMBER, "last": {"+menu": TYPE_STRING, "+day": NUMBER, "plate": TYPE_BOOL}}, "boat": {"+x": NUMBER, "+y": NUMBER, "+way": NUMBER},
+	"glass": {"made": NUMBER, "read": NUMBER, "hat": NUMBER, "kept": TYPE_ARRAY, "at": {"*": {"+c": NUMBER, "+r": NUMBER, "+l": NUMBER, "+d": NUMBER, "+b": NUMBER, "hat": NUMBER}}},
 	"tales": {"*": {"beat": TYPE_STRING, "day": NUMBER, "begun": NUMBER, "asked": NUMBER, "answers": {"*": TYPE_STRING}, "kept": TYPE_DICTIONARY}}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER}, "cairns": NUMBER,
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
@@ -169,6 +170,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(town, "pets", state.get("pets"))
 	_put(town, "banquet", state.get("banquet"))
 	_put(town, "boat", state.get("boat"))
+	_put(town, "glass", state.get("glass"))
 	_put(town, "tales", state.get("tales"))
 	var invested: Variant = state.get("investments")
 	if invested is Dictionary:
@@ -308,6 +310,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	_put(state, "pets", town.get("pets"))
 	_put(state, "banquet", town.get("banquet"))
 	_put(state, "boat", town.get("boat"))
+	_put(state, "glass", town.get("glass"))
 	_put(state, "tales", town.get("tales"))
 	if town.has("invested") or INVESTED.values().any(func(key: String) -> bool: return town.has(key)):
 		var held: Variant = town.get("invested", {})

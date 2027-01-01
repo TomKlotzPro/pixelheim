@@ -38,6 +38,9 @@ var banquet := {}
 ## Where the hero's boat lies on the Offing ({x, y, way}: the cell and the way she
 ## points), none of it when she is at Saltmere's jetty (Boat); saved only then.
 var boat := {}
+## The glass the hero has blown (Glass): {made, kept, at, read, hat}; saved only once
+## there is any of it.
+var glass := {}
 ## The villagers' tales under way and told (Tales), by id: {beat, day, begun,
 ## answers, kept}; saved only once one is begun or put off.
 var tales := {}
@@ -61,6 +64,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.pets = data.get("pets", {}).duplicate(true)
 	town.banquet = data.get("banquet", {}).duplicate(true)
 	town.boat = data.get("boat", {}).duplicate()
+	town.glass = data.get("glass", {}).duplicate(true)
 	town.tales = data.get("tales", {}).duplicate(true)
 	return town
 
@@ -88,5 +92,7 @@ func write_into(state: Dictionary) -> void:
 		state["banquet"] = banquet.duplicate(true)
 	if not boat.is_empty():
 		state["boat"] = boat.duplicate()
+	if not glass.is_empty():
+		state["glass"] = glass.duplicate(true)
 	if not tales.is_empty():
 		state["tales"] = tales.duplicate(true)

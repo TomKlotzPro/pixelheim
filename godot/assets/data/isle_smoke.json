@@ -1,0 +1,53 @@
+{
+  "about": "The glass island (Glass, features/isle_smoke): `bench`, what Vesna says as one blows, each once a piece; `kinds`, of what came out (Glass.kind); `where` and `places`, where it is hung (Glass.PLACES): the answer, and her last word; `hints`, what the mountain would hear today, in the order of `reads` (Glass.likes); `reads`, what there is to read her: the answer, then what is said when it was the right one, and when it wasn't.",
+  "bench": {
+    "gather": "Lean in. She won't bite. Take as much as you'd take honey.",
+    "grain": "Now a colour. It'll be wrong. It's always wrong, then you get fond of it.",
+    "blow": "Turn it. Never stop turning. That's all I know, and it took forty years.",
+    "sags": "It's leaning. Don't straighten it on my account.",
+    "wide": "That's wide. That's getting to be a hat.",
+    "hat": "That's a hat.",
+    "cough": "That was her, not you. She's out of sorts. Somebody might read to her.",
+    "cools": "It's going stiff. Back to the fire, or call it finished.",
+    "fire": "Warm again. She likes being asked."
+  },
+  "kinds": {
+    "bulb": "Round. Properly round. I shan't tell the others, they'd sulk.",
+    "drop": "A drop. It wanted to fall and you didn't let it. That's the trade, that is.",
+    "long": "Long as a Sunday. Lovely. Mind it in doorways.",
+    "crooked": "Oh, it's crooked. Oh, that's a good one.",
+    "hat": "A hat. I've a friend who takes a hat."
+  },
+  "where": "It's cold. It's yours. Where does it live?",
+  "places": {
+    "mast": {"label": "On my boat's mast", "line": "Then you'll sail home by your own light. Tell the cod I said hello."},
+    "door": {"label": "By my front door", "line": "Hang it on the left. Visitors look left. Nobody knows why."},
+    "ola": {"label": "Off Saltmere's jetty, for Ola", "line": "A float for Ola! She's lost nine. She says it's the fish."},
+    "tree": {"label": "On the crooked tree", "line": "With my favourites. Nothing straight has ever hung there."}
+  },
+  "ask": "What will you read her?",
+  "hints": [
+    "The mountain sighs, and looks at the sunset.",
+    "The mountain coughs four times. Then four again. She's counting.",
+    "The mountain grumbles. She wants an argument, and to win it."
+  ],
+  "reads": [
+    {
+      "label": "A love letter, not signed",
+      "right": "She goes quite pink. Then she asks for the bit about his hands again.",
+      "wrong": "She listens politely. You can hear her thinking about something else."
+    },
+    {
+      "label": "The price of turnips, 11 years of it",
+      "right": "She hums at every rise. At the bad winter, she holds her breath.",
+      "wrong": "One puff of smoke, in the shape of a yawn."
+    },
+    {
+      "label": "A complaint to the Post, 4 pages",
+      "right": "She snorts at page two. By page four the two of you are in complete agreement.",
+      "wrong": "She eats page three. It was the strongest page."
+    }
+  ],
+  "after_dark": "She's in good heart. Come and read to her once it's dark.",
+  "ola": "A glass float, off the jetty. It isn't for fishing, now. I just like knowing where it is."
+}

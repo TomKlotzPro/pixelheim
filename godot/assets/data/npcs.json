@@ -1489,6 +1489,37 @@
       ]
     },
     {
+      "id": "vesna",
+      "about": "The glass island (features/isle_smoke)",
+      "mapId": "offing",
+      "x": 143,
+      "y": 65,
+      "sprite": "vesna",
+      "name": "Vesna the Glassblower",
+      "wander": false,
+      "face": "down",
+      "lines": [
+        "I blow glass on her. She keeps better time than an oven, but she has moods.",
+        "She only wants somebody to talk to. The pipe's by the fire. Mind your eyebrows."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:sparks"},
+          "lines": [
+            "Forty years I've read to her. She did that for a stranger with four pages and a wet coat.",
+            "I'm not hurt. I'm blowing a very large, very jealous bowl."
+          ]
+        },
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:made"},
+          "lines": [
+            "You've the hands for it. You had the eyebrows, too.",
+            "Read to her, off the flat stone. When she's pleased she smokes in rings, and the glass stays soft longer."
+          ]
+        }
+      ]
+    },
+    {
       "id": "saltmere_ola",
       "mapId": "saltmere",
       "x": 30,
