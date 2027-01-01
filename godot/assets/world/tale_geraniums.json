@@ -1,0 +1,16 @@
+{
+  "beatrix": {"at": [23, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "bell": {"at": [0, 0, 23, 34], "frames": 1, "foot": [11, 31]},
+  "bertha": {"at": [138, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "colonel": {"at": [253, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "ernest": {"at": [368, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "felix": {"at": [483, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "greta": {"at": [598, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "handcart": {"at": [460, 34, 51, 21], "frames": 1, "foot": [20, 20]},
+  "hyacinthe": {"at": [713, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "leopold": {"at": [828, 0, 23, 32], "frames": 5, "foot": [11, 29]},
+  "mathilde": {"at": [0, 34, 23, 32], "frames": 5, "foot": [11, 29]},
+  "prosper": {"at": [115, 34, 23, 32], "frames": 5, "foot": [11, 29]},
+  "rosalind": {"at": [230, 34, 23, 32], "frames": 5, "foot": [11, 29]},
+  "sidonie": {"at": [345, 34, 23, 32], "frames": 5, "foot": [11, 29]}
+}

@@ -1,0 +1,28 @@
+# Gudrun's tale of the blue house (features/tale_geraniums): its flows, as in tools/flows.txt.
+# She asks; yes, and there is a string to hang; not now, and nothing is begun.
+geraniums-asked | --map town --town-tier 4 --day 3 --hour 11:00 --tale geraniums --talk-to gudrun --keys e,wait,down,wait,e,wait,e,wait | tale=geraniums:string.due open=none | town story
+geraniums-later | --map town --town-tier 4 --day 3 --hour 11:00 --tale geraniums --talk-to gudrun --keys e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
+# Her string hung by the corner, and stood still by: it says what it says.
+geraniums-string | --map town --town-tier 4 --at 86,39 --day 3 --hour 11:00 --tale geraniums:string --walk u --keys e,wait --wait 5 | tale=geraniums:lady.due geraniums=.*string | town story
+# The lady, heard out and answered; left before, she says it again.
+geraniums-lady | --map town_tall_blue --town-tier 4 --at 6,6 --day 3 --hour 11:00 --tale geraniums:lady --walk u --keys e,wait,e,wait,e,wait,down,wait,e,wait,e,wait | tale=geraniums:pots.due open=none | town story rooms
+geraniums-lady-asks | --map town_tall_blue --town-tier 4 --at 6,6 --day 3 --hour 11:00 --tale geraniums:lady --walk u --keys e,wait,e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=geraniums:pots.due open=none | town story rooms
+geraniums-lady-left | --map town_tall_blue --town-tier 4 --at 6,6 --day 3 --hour 11:00 --tale geraniums:lady --walk u --keys e,wait,esc,wait | tale=geraniums:lady.due open=none | town story rooms
+# One off the cart, its letter on the Next line; again, and it is the next one's turn.
+geraniums-cart | --map town --town-tier 4 --at 100,23 --day 3 --hour 11:00 --tale geraniums:pots --walk u --keys e,wait | geraniums=hand.colonel;.placed.0.* nextsays=The.Colonel:.* | town story
+geraniums-next | --map town --town-tier 4 --at 100,23 --day 3 --hour 11:00 --tale geraniums:pots --walk u --keys e,wait,e,wait | geraniums=hand.mathilde;.placed.0.* | town story
+# The wrong house keeps nobody; the right one does, and it is drawn there.
+geraniums-wrong | --map town --town-tier 4 --at 91,10 --day 3 --hour 11:00 --tale geraniums:pots --geraniums hand=colonel --walk u --keys e,wait | geraniums=hand.colonel;.placed.0;.laid.0.* | town story
+geraniums-right | --map town --town-tier 4 --at 75,10 --day 3 --hour 11:00 --tale geraniums:pots --geraniums hand=colonel --walk u --keys e,wait | geraniums=hand.none;.placed.1;.laid.1.* | town story
+# The eighth placed, the push is for tomorrow.
+geraniums-eight | --map town --town-tier 4 --at 52,11 --day 3 --hour 11:00 --tale geraniums:pots --geraniums hand=leopold;placed=colonel.mathilde.rosalind.ernest.hyacinthe.beatrix.bertha --walk u --keys e,wait | tale=geraniums:push.waits geraniums=hand.none;.placed.8;.laid.8.* | town story
+# In their arms still after a game loaded, and into a house; it doesn't leave the village.
+geraniums-indoors | --map town_inn --town-tier 4 --day 3 --hour 11:00 --tale geraniums:pots --geraniums hand=ernest --wait 2 | geraniums=hand.ernest;.* | town story rooms
+geraniums-stays | --map overworld --town-tier 4 --at 48,43 --day 3 --hour 11:00 --tale geraniums:pots --geraniums hand=ernest --wait 2 | geraniums=hand.none;.* | town story travel
+# The push: nobody fails it, not even whoever only looks; left, it is there another time.
+geraniums-push | --map town --town-tier 4 --at 86,39 --day 3 --hour 11:00 --tale geraniums:push --walk u --keys e --wait 46 | tale=geraniums:told geraniums=.*lean.0.00 open=none | town story
+geraniums-push-left | --map town --town-tier 4 --at 86,39 --day 3 --hour 11:00 --tale geraniums:push --walk u --keys e,wait,wait,wait,esc,wait | tale=geraniums:push.due geraniums=.*lean.1.00 open=none | town story
+# Told: each on its sill; the lady has another one to place.
+geraniums-again | --map town_tall_blue --town-tier 4 --at 6,6 --day 3 --hour 14:00 --tale geraniums:told --walk u --keys e,wait,e,wait,e,wait | geraniums=hand.felix;.* open=none | town story rooms
+# Pushed far too hard, it leans the other way, for good.
+geraniums-over | --map town --town-tier 4 --at 86,39 --day 3 --hour 11:00 --tale geraniums:push --walk u --keys e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e --wait 30 | tale=geraniums:told geraniums=.*lean.-0.35 open=none | town story
