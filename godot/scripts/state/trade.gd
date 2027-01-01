@@ -68,7 +68,7 @@ func price_of(item_id: String) -> int:
 	# Vex brews cheaper in a brewery of her own (PIX-206).
 	if active_shop() == "alchemist" and owner.holdings.project_built("vexs_brewery"):
 		price = roundi(price * (1.0 - Town.project_perk("vexs_brewery", "buy")))
-	return price
+	return Leaning.price(active_shop(), price, owner)
 
 
 ## What a shop sells now, with the owner's pick of the day in a shop you own. What its

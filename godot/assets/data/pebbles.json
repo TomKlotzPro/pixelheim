@@ -492,6 +492,97 @@
       "purse": 25,
       "no": "Up here you give, I pay, and we nod. (She nods.) ...That was the wrong nod. Now you've kept nothing and we've nodded.",
       "said": "I told Gunnar you wouldn't take it. He asked who nodded first. I said I'd have to think."
+    },
+    "lean:shopkeeper": {
+      "weighs": -1,
+      "who": "shopkeeper",
+      "for": "for leaning on the counter",
+      "said": "That counter's oak. It held. I'm not oak.",
+      "right": {
+        "how": "Odo would like his third back, and his counter to himself.",
+        "asks": "You've come to buy something? At the price on it?",
+        "say": "Here's your third back, and a bit over",
+        "gold": 60,
+        "line": "(He counts it. He moves the cactus.) ...There. You may put your hands there again. One of them."
+      }
+    },
+    "lean:alchemist_vex": {
+      "weighs": -1,
+      "who": "alchemist_vex",
+      "for": "for the flask that fell",
+      "said": "I sold it all a third cheaper, and I left off the labels. Do mind.",
+      "right": {
+        "how": "Vex wants the price of what fell when you leaned. It has eaten the floor.",
+        "asks": "Something fell when you leaned. It's eating the floor. I've called it after you.",
+        "say": "Here's for the floor. Sorry, floor",
+        "gold": 80,
+        "line": "(She pours something on it. It stops.) ...It's asleep. We're even. Don't wake it."
+      }
+    },
+    "lean:saltmere_marta": {
+      "weighs": -1,
+      "who": "saltmere_marta",
+      "for": "for leaning on her stall",
+      "said": "My cousin's stopping with me for a bit. He's off the whalers. He doesn't say much.",
+      "right": {
+        "how": "Marta will send her cousin home for what you had off her.",
+        "asks": "My cousin has four breakfasts. He's stopping until I feel better about things.",
+        "say": "Here's your money. Feel better",
+        "gold": 50,
+        "line": "(She counts it. He counts it. He picks you up to shake your hand.) ...He liked you, I think."
+      }
+    },
+    "lean:mines_brann": {
+      "weighs": -1,
+      "who": "mines_brann",
+      "for": "for a third, in ink",
+      "said": "It's in my book. One third, one leaning, and one face I'd know again.",
+      "right": {
+        "how": "Brann has it written down, and would like to cross it out.",
+        "asks": "Page nine. That's you. I've never liked a page less.",
+        "say": "Let's cross it out, then",
+        "gold": 70,
+        "line": "(He crosses it out twice. The nib breaks.) ...There. That's the first page nine I've enjoyed."
+      }
+    },
+    "lean:greyhold_mabel": {
+      "weighs": -1,
+      "who": "greyhold_mabel",
+      "for": "for leaning like an army",
+      "said": "I wrote to my cousin. He set off before I'd finished the letter.",
+      "right": {
+        "how": "Mabel's cousin goes home when her third comes back.",
+        "asks": "He's a good boy, my cousin. He sat on the bench yesterday. We miss it.",
+        "say": "Here's your third, and a bench",
+        "gold": 60,
+        "line": "(She whistles. He goes. It takes a while for all of him to have gone.) ...He waved. Wave back, love."
+      }
+    },
+    "lean:frost_gunnar": {
+      "weighs": -1,
+      "who": "frost_gunnar",
+      "for": "for a third of a wagon",
+      "said": "The pass takes a wagon a year. I never lost one standing still before.",
+      "right": {
+        "how": "Gunnar will take his third back, and thaw the counter.",
+        "asks": "The pass took two wagons. You took a third of one. I'm keeping count.",
+        "say": "Here's your third of a wagon",
+        "gold": 80,
+        "line": "(He breaks the ice off the counter, and gives you a piece.) ...For your drink. That's friendship, up here."
+      }
+    },
+    "lean:mire_pike": {
+      "weighs": -1,
+      "who": "mire_pike",
+      "for": "for the jar that slid",
+      "said": "One jar went over the edge. The bees say it was you. I didn't ask them, they came to me.",
+      "right": {
+        "how": "Pike would like the jar that slid off. The bees would like a word.",
+        "asks": "There's an apology owing. Not to me. (He points at the hive.)",
+        "say": "Tell the bees sorry, and pay for the jar",
+        "gold": 40,
+        "line": "(They land on your hand one by one, and leave.) ...That was a yes. I've seen a no."
+      }
     }
   }
 }

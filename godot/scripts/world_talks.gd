@@ -86,6 +86,8 @@ static func changes_hands(id: String) -> bool:
 ## The keeper's counter, on `tab` when named (a station opens "Craft"), their
 ## word of the moment over it when they have one (counter_word).
 func open_shop(tab := "", greeting := "") -> void:
+	if _shut(GameState.trade.active_shop()):
+		return
 	var screen := preload("res://scripts/shop_screen.gd").new()
 	screen.start_tab = tab
 	screen.greeting = greeting
@@ -94,11 +96,21 @@ func open_shop(tab := "", greeting := "") -> void:
 
 ## A stall's counter: the shop as if in its building, until the screen closes.
 func open_stall(shop_id: String, greeting := "") -> void:
+	if _shut(shop_id):
+		return
 	GameState.trade.stall_shop = shop_id
 	var screen := preload("res://scripts/shop_screen.gd").new()
 	screen.greeting = greeting
 	screen.tree_exited.connect(func() -> void: GameState.trade.stall_shop = "")
 	world.add_child(screen)
+
+
+## Nobody behind it today: the note says so, and why (Leaning).
+func _shut(shop_id: String) -> bool:
+	var away := Leaning.stands(shop_id, GameState) == "shut"
+	if away:
+		world.messages.flash(Leaning.of(shop_id)["note"])
+	return away
 
 
 # ---- A word with them -----------------------------------------------------------
