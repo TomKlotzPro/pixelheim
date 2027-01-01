@@ -101,7 +101,7 @@ static func _told(key: String) -> Dictionary:
 			return {} if row.is_empty() else _note(kind, Post.addressee(row))
 		"load":
 			row = Loads.row(id)
-			return {} if row.is_empty() else _note(kind, row["to"], Text.doc("thanks")["loads"][row["thing"]])
+			return {} if row.is_empty() else _note(kind, row["to"], Text.doc("thanks")["loads"].get(row["thing"], ""))
 		"want":
 			row = Wants.place(id.get_slice(":", 0))
 			return {} if row.is_empty() else _note(kind, row["keeper"], Catalog.item_name(id.get_slice(":", 1)))

@@ -1334,7 +1334,7 @@ JOURNAL = {
                "over": [407, 205], "back": [19, 205], "skies": {"town": "town", "saltmere": "saltmere", "overworld": "overworld", "mirefen": "mirefen", "deepwood": "deepwood", "blackiron": "blackiron", "greyhold": "greyhold", "frostgate": "frostgate", "mountain_road": "morvax_forge"},
                "empty": {"satchel": [96, 90], "words": [30, 136, 164, 30]}, "large": {"heading": 14, "row": 45, "pays": 8, "name": [44, 8], "says": [44, 17], "ring": [37, 8]}},
     "ladder": {"rung": [35, 200], "row": 26, "hung": [63, -5], "name": [78, -11.5], "may": 1, "under": 4, "card": [222, 31], "line": 10, "thanks": [222, 144], "notes": 5,
-               "large": {"under": 5, "line": 12, "thanks": [222, 152], "notes": 3}},
+               "large": {"line": 12, "thanks": [222, 152], "notes": 3}},
     "reign": {"columns": [[19, 30], [219, 28]], "size": [187, 20], "rows": 9, "stamp": [10, 9], "name": [23, 1.5, 128, 9], "day": [152, 1.5, 34, 9], "line": [23, 9.5, 163, 8], "large": {"rows": 6, "size": [187, 30], "stamp": [10, 12], "name": [23, 2, 118, 10], "day": [140, 3, 46, 10], "line": [23, 13, 163, 10]}},
 }
 
