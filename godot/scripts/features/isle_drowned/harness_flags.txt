@@ -1,0 +1,3 @@
+# Undertow's harness flags: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt).
+--undertow | <out:30,shut:baker,sit,in,sign> | the village under the tide, on the Offing: `out:30` its sea so many seconds into going out (dry at 15, back in the gutters at 90, over the roofs at 268), `shut:baker` (cobbler, ferryman, widow) that window shut, `sit` the hero on the belfry, `in` this tide already gone, `sign` the baker's board theirs; the report adds undertow= | undertow | 258

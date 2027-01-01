@@ -24,7 +24,7 @@ const ISLES := {
 
 	"pirates": {"at": Vector2i(4, 52), "size": Vector2i(34, 26), "name": "Cutlass Cay", "landings": [Vector2i(21, 71), Vector2i(20, 57)]},
 
-	"drowned": {"at": Vector2i(62, 56), "size": Vector2i(34, 26), "name": "The Drowned Isle", "landings": [Vector2i(78, 76), Vector2i(78, 61)]},
+	"drowned": {"at": Vector2i(62, 56), "size": Vector2i(34, 26), "name": "Undertow", "landings": [Vector2i(89, 73), Vector2i(92, 66)]},
 
 	"gulls": {"at": Vector2i(130, 8), "size": Vector2i(34, 26), "name": "Gull Rock", "landings": [Vector2i(146, 30), Vector2i(146, 12)]},
 

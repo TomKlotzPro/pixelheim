@@ -1983,6 +1983,17 @@
       ]
     },
     {
+      "id": "marin",
+      "about": "Undertow, the village under the tide (features/isle_drowned), by his bench under the belfry. The feature says what he says; his own line only where it has nothing.",
+      "mapId": "offing",
+      "x": 91,
+      "y": 68,
+      "sprite": "marin",
+      "name": "Marin",
+      "wander": false,
+      "lines": ["They'll be back for the winter things."]
+    },
+    {
       "id": "saltmere_hob",
       "about": "PIX-623: one of Fenwick's five red cloaks, home on the coast once his secret is kept (fenwick_locket's `spare`); he writes to Fenwick (post.json's `north_stair`).",
       "when": {"kind": "choice", "questId": "fenwick_locket", "option": "spare"},
