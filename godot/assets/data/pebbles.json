@@ -21,7 +21,7 @@
       "brings": ["They smile, and they count the spoons after you.", "Everything costs a little more. It's for the spoons."],
       "price": 1.05,
       "counter": ["It's gone up. It's on account of the spoons.", "That's the price today. For some."],
-      "greets": ["I saw that. Whatever it was.", "Good day. I've counted them.", "Oh. It's you.", "Hands where Nan can see them."],
+      "greets": ["I saw that. Whatever it was.", "Good day. I've counted the spoons.", "Oh. It's you.", "Hands where Nan can see them."],
       "friends": {
         "elder": "They'll come round. Give them a reason.",
         "kid_pip": "I told them it wasn't you. Was it you?",

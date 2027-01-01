@@ -23330,7 +23330,7 @@ msgstr "(Quelque chose tombe d'une étagère et se met à pétiller.) …Un tier
 
 #: assets/data/leaning.json
 msgid "(You lean. The table leans. The honey begins to slide.) ...A third off, before it gets to the edge!"
-msgstr "(Vous penchez. La table penche. Le miel se met à glisser.) …Un tiers de moins, avant qu'il arrive au bord !"
+msgstr "(Vous vous penchez. La table aussi. Le miel se met à glisser.) …Un tiers de moins, avant qu'il arrive au bord !"
 
 #: assets/data/leaning.json
 msgid "Mabel's Cousin"
@@ -24170,7 +24170,7 @@ msgstr "C'est assez haut ? Je peux monter. Je n'ai jamais fait ça. Les autres
 
 #: assets/data/mercy.json
 msgid "It's them! At least, I think it's them!"
-msgstr "C'est bien la bonne personne ! Enfin, je crois !"
+msgstr "Je reconnais cette tête ! Enfin, je crois !"
 
 #: assets/data/mercy.json
 msgid "Lads! That's who had my boot money!"
@@ -24238,7 +24238,7 @@ msgstr "Ça, c'est mon goûter. …Ça, c'est l'argent de mon goûter. …C'éta
 
 #: assets/data/mercy.json
 msgid "That's the one! That's the one who ate my lunch!"
-msgstr "C'est la personne qui a mangé mon goûter ! C'est elle !"
+msgstr "Voilà ! Voilà qui a mangé mon goûter !"
 
 #: assets/data/mercy.json
 msgid "That's the tax collector I told you about!"
@@ -28174,7 +28174,7 @@ msgstr "(Le regarder)"
 
 #: assets/data/one_side.json
 msgid "(She doesn't look up.) I'm not here. Go on with what you were doing."
-msgstr "(Elle ne lève pas les yeux.) Je suis pas là. Continuez ce que vous faisiez."
+msgstr "(Elle ne lève pas les yeux.) Je suis pas là. Continue ce que tu faisais."
 
 #: assets/data/one_side.json
 msgid "(She rubs something out.) In pencil. I've only got pencil."
@@ -28202,7 +28202,7 @@ msgstr "Il a demandé ? …Non ? Alors il ne sait rien. Posez-la. À plat. I
 
 #: assets/data/one_side.json
 msgid "Don't mind me. I'm writing."
-msgstr "Faites comme si j'étais pas là. J'écris."
+msgstr "Fais comme si j'étais pas là. J'écris."
 
 #: assets/data/one_side.json
 msgid "Evening. That looks heavy. What's in it?"
@@ -28262,7 +28262,7 @@ msgstr "J'ai vu. J'appuie drôlement fort."
 
 #: assets/data/one_side.json
 msgid "I've followed you all day. Two columns. One's for kind, and one's for not."
-msgstr "J'ai passé la journée derrière vous. Deux colonnes. Une pour gentil, une pour pas gentil."
+msgstr "J'ai passé la journée derrière toi. Deux colonnes. Une pour gentil, une pour pas gentil."
 
 #: assets/data/one_side.json
 msgid "I've had three slices. I'm on duty, so it's medicinal."
@@ -28690,7 +28690,7 @@ msgstr "Brann tient le magasin, à Fernoir. C'étaient quatre-vingts pièces d'o
 
 #: assets/data/pebbles.json
 msgid "Brann's lost the wages on the road. It's biscuits till spring. ...You came up by the road, didn't you?"
-msgstr "Brann a perdu la paye sur la route. Ce sera des biscuits jusqu'au printemps. …Vous êtes venu par la route, non ?"
+msgstr "Brann a perdu la paye sur la route. Ce sera des biscuits jusqu'au printemps. …Vous arrivez bien par la route, non ?"
 
 #: assets/data/pebbles.json
 msgid "Brann, in Blackiron, still has the sign. He'd like somebody to write back."
@@ -28825,8 +28825,8 @@ msgid "Give them back their gold"
 msgstr "Leur rendre leur or"
 
 #: assets/data/pebbles.json
-msgid "Good day. I've counted them."
-msgstr "Bonjour. Je les ai comptées."
+msgid "Good day. I've counted the spoons."
+msgstr "Bonjour. J'ai compté les cuillères."
 
 #: assets/data/pebbles.json
 msgid "Good to see you!"
@@ -29098,7 +29098,7 @@ msgstr "Je ne regardais pas."
 
 #: assets/data/pebbles.json
 msgid "I watched you go, all the way to the gate. It's a very good lens."
-msgstr "Je vous ai suivi des yeux jusqu'à la porte. C'est une très bonne lentille."
+msgstr "J'ai pu vous suivre des yeux jusqu'à la porte. C'est une très bonne lentille."
 
 #: assets/data/pebbles.json
 msgid "I wrote to my cousin. He set off before I'd finished the letter."
@@ -29794,7 +29794,7 @@ msgstr "Trois chariots à monter, un chariot à descendre, et pas de bourse. Les
 
 #: assets/data/pebbles.json
 msgid "Turned out like a wet glove. I've done it to others. I'd no idea it was so breezy."
-msgstr "Retourné comme un gant mouillé. Je l'ai fait à d'autres. Je ne savais pas qu'il y avait autant de courant d'air."
+msgstr "Retourné comme un gant mouillé. Je l'ai fait à d'autres. Je ne savais pas que ça faisait de tels courants d'air."
 
 #: assets/data/pebbles.json
 msgid "Twenty years in front, I saved that. They had me take the BOOT off. In front of the lads."
@@ -29846,7 +29846,7 @@ msgstr "Len le Trempé garde les bateaux, à Saltmere. Il y avait quarante pièc
 
 #: assets/data/pebbles.json
 msgid "Who's that? Closer. Closer. ...Oh. It's YOU. I'd have seen you sooner, with a lens."
-msgstr "Qui est là ? Plus près. Plus près. …Ah. C'est VOUS. Avec une lentille, je vous aurais vu venir."
+msgstr "Qui est là ? Plus près. Plus près. …Ah. C'est VOUS. Avec une lentille, j'aurais vu ça de plus loin."
 
 #: assets/data/pebbles.json
 msgid "You brought it round by the road. I'm forty years a ferryman. I didn't say a word."
@@ -29898,7 +29898,7 @@ msgstr "Vous lui avez dit. Maintenant, il faut que je les DISE. Tout haut, devan
 
 #: assets/data/pebbles.json
 msgid "You'll have come by the road. Everybody does. You'd have seen a purse. A wet one."
-msgstr "Vous êtes venu par la route. Comme tout le monde. Vous auriez vu une bourse. Mouillée."
+msgstr "Vous arrivez par la route. Comme tout le monde. Vous n'auriez pas vu une bourse ? Mouillée."
 
 #: assets/data/pebbles.json
 msgid "You've a whole page, now. Both sides."
@@ -38126,7 +38126,7 @@ msgstr "Ça ne rime pas, mais ça marche !"
 
 #: assets/data/renown.json
 msgid "It hit back! ...No, that was me!"
-msgstr "Elle a tapé ! …Ah non, c'est moi !"
+msgstr "Elle a tapé ! …Ah non, c'était moi !"
 
 #: assets/data/renown.json
 msgid "My mother warned me!"
@@ -46490,7 +46490,7 @@ msgstr "La vieille Hennie"
 
 #: assets/data/wayside.json
 msgid "One, two- you went on two! It's out! ...And you don't want anything? Say that again. Slower."
-msgstr "Un, deux- vous avez poussé à deux ! Elle est sortie ! …Et vous ne voulez rien ? Redites-le. Moins vite."
+msgstr "Un, deux… vous avez poussé à deux ! Elle est sortie ! …Et vous ne voulez rien ? Redites-le. Moins vite."
 
 #: assets/data/wayside.json
 msgid "Ow. Ow! I yield! Here, have my lunch. I'm not hungry. I'm mostly embarrassed."

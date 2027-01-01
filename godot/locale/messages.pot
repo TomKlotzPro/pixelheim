@@ -28825,7 +28825,7 @@ msgid "Give them back their gold"
 msgstr ""
 
 #: assets/data/pebbles.json
-msgid "Good day. I've counted them."
+msgid "Good day. I've counted the spoons."
 msgstr ""
 
 #: assets/data/pebbles.json
