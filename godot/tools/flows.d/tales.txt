@@ -1,0 +1,17 @@
+# The villagers' tales (features/tales): their flows, as in tools/flows.txt.
+# Offered this morning: the mark over the teller, and the log's line, the first time ever.
+tale-offered | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket --at 36,13 | tale=last_bucket:offered log=Old.Tomas.has.something.* open=none | town story
+# Asked by the talk itself, answered yes: the tale is under way, and no errand was taken with it.
+tale-begun | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket --talk-to settler_tomas --keys e,wait,down,wait,e,wait,e,wait | tale=last_bucket:spring.due open=none | town story
+# Put off: it is asked again, but not today.
+tale-put-off | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket --talk-to settler_tomas --keys e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
+# Left before its end, nothing is begun.
+tale-left | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket --talk-to settler_tomas --keys esc,wait | tale=last_bucket:offered open=none | town story
+# E on the spring, its cap over it: its line on the plate, and on to the next beat.
+tale-looked | --map mountain_road --at 16,23 --day 3 --hour 11:00 --seen maren_confession --tale last_bucket:spring --walk u --keys e,wait | tale=last_bucket:tell.due open=none | travel story
+# Followed from the journal: the Next line is the tale's.
+tale-followed | --map mountain_road --at 17,26 --day 3 --hour 11:00 --seen maren_confession --tale last_bucket:spring --follow tale:last_bucket | tracked=tale:last_bucket nextsays=Find.the.spring.* | travel story
+# Once it is told its page says so, and the village keeps something of it.
+tale-journal | --map town --town-tier 4 --day 3 --hour 11:00 --seen maren_confession --tale last_bucket:told journal | tale=last_bucket:told open=journal_screen | story screen
+# Heard to its end, it is told, and the plate says what it paid.
+tale-told | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket:tell --talk-to settler_tomas --keys e,wait,e,wait | tale=last_bucket:told open=none | town story

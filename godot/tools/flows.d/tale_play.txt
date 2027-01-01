@@ -1,0 +1,24 @@
+# Master Auberon's play (scripts/features/tale_play): its flows, as in tools/flows.txt.
+# Asked, and answered; and its first part given to each of those who may have it,
+# or to nobody yet, which puts nothing off.
+play-begun | --map town --town-tier 4 --day 3 --hour 11:00 --tale play --talk-to auberon --keys e,wait,down,wait,e,wait,e,wait | tale=play:courier.due open=none | town story
+play-cast-first | --map town --town-tier 4 --day 3 --hour 11:00 --tale play:courier --talk-to kid_pip --keys e,wait,down,wait,e,wait,e,wait | tale=play:maren.due open=none | town story
+play-cast-another | --map town --town-tier 4 --day 3 --hour 11:00 --tale play:courier --talk-to prudence --keys e,wait,down,wait,e,wait,e,wait | tale=play:maren.due open=none | town story
+play-cast-not-yet | --map town --town-tier 4 --day 3 --hour 11:00 --tale play:courier --talk-to prudence --keys e,wait,down,down,wait,e,wait,e,wait | tale=play:courier.due open=none | town story
+# Seven o'clock, heard from the street.
+play-bell | --map town --at 90,22 --town-tier 4 --day 3 --hour 19:02 --tale play:evening --wait 2 --lang en | plate=A.bell.down.the.avenue.* play=waits;.* | town story
+# Seven strikes with the hero in the street: whoever is wanted leaves it for the playhouse.
+play-called | --map town --at 96,22 --town-tier 4 --day 3 --hour 18:55 --tale play:evening --walk l,r,l,r,l,r,l,r --wait 3 | play=waits;.*called.[1-9].* | town story
+# The house in, the play begun of itself, and stopped at whoever dries first.
+play-dries | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:evening --wait 1 --keys e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait | play=waits;.house.1[0-4];.given.0;.line.none;.scene.asks | rooms story
+# Seven strikes with the hero already in there.
+play-strikes | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 18:55 --tale play:evening --walk l,r,l,r,l,r,l,r --wait 6 | play=waits;.house.1[0-4];.given.0;.* | rooms story
+# Left by Esc it was given all the same: told, the hero in the good chair.
+play-skipped | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:evening --wait 2 --keys esc,wait,wait | tale=play:told play=no;.house.1[0-4];.given.1;.line.none;.scene.none | rooms story
+# Another evening: from the good chair, and nothing begins before one sits.
+play-again-waits | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:told --wait 3 | play=waits;.house.1[0-4];.given.1;.line.none;.scene.none | rooms story
+play-again | --map town_playhouse --at 5,8 --walk l --town-tier 4 --day 3 --hour 19:05 --tale play:told --keys e,wait,esc,wait --lang en | play=no;.*given.2;.* plate=Your.share.of.the.takings.* gold=55 | rooms story
+# Nobody in there the evenings between.
+play-between | --map town_playhouse --at 12,10 --town-tier 4 --day 4 --hour 19:05 --tale play:told --wait 2 | play=no;.house.0;.given.1;.* | rooms story
+# The bill on the front, for good.
+play-bill | --map town --at 100,20 --walk u --town-tier 4 --day 4 --hour 11:00 --tale play:told --keys e,wait --lang en | plate=.The.Courier,.a.Tragedy.*With.the.goose.* | town story

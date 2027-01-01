@@ -656,7 +656,7 @@ func test_the_pages_sounds_are_short_audible_blips() -> void:
 			seconds += float(blip[0])
 			samples += int(float(blip[0]) * script.UI_RATE)
 		assert_eq(stream.data.size(), samples * 2, "%s: 16-bit mono, every blip in turn" % name)
-		assert_lt(seconds, 0.15, "%s stays a blip" % name)
+		assert_lt(seconds, 0.6 if name.begins_with("hum") else 0.15, "%s stays a blip, or a sung note" % name)
 		var loud := 0
 		for i in range(0, stream.data.size(), 2):
 			var sample := stream.data.decode_s16(i)

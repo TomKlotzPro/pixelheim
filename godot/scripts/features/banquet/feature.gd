@@ -229,8 +229,10 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if not _at_table(world):
 		return false
 	if cell == BanquetHall.CHAIR_CELL and world.player_cell == BanquetHall.BEHIND:
-		if ThroneSeat.taken(world) == null:
-			BanquetHall.sit(world)
+		# Sitting, E is for whoever sits beside them.
+		if ThroneSeat.taken(world) != null:
+			return false
+		BanquetHall.sit(world)
 		return true
 	if not _dish_at(cell):
 		return false

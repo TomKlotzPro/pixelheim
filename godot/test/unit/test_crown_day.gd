@@ -109,6 +109,14 @@ func test_the_journal_has_a_row_and_the_next_line_leads_once_nothing_else_is_ask
 	assert_eq(Journal.followed(state.progression, state.settlement, {}, lead), "court", "the bow is on its row")
 
 
+func test_a_banquet_paid_for_leads_before_an_errand() -> void:
+	var errand: String = Quests.all().filter(func(quest: Dictionary) -> bool: return not Journal.is_main_line(quest))[0]["id"]
+	state.progression.quests[errand] = {}
+	var banquet := {"row": "banquet", "title": "The feast"}
+	assert_eq(Bearing.after(state.progression, state.settlement, {}, {}, null, banquet), banquet)
+	assert_ne(Bearing.after(state.progression, state.settlement, {}, {}, null, {"row": "table"}), {"row": "table"}, "the rest of the crown's waits its turn")
+
+
 func test_what_it_leads_to_is_there() -> void:
 	for piece: String in ["bed_straw", "throne", "table_council", "map_realm"]:
 		assert_eq(([Bearing.CASTLE] + RoomArt.WINGS).filter(func(room: String) -> bool: return RoomArt.placed(room, piece).has_area()).size(), 1, piece)
@@ -121,3 +129,15 @@ func test_what_it_leads_to_is_there() -> void:
 	assert_eq(Bearing.way_out(RoomArt.HOME, "town"), Vector2i(19, 20))
 	GameState.settlement.house = {"owned": true, "tier": 1}
 	assert_eq(Bearing.way_out(RoomArt.HOME, "town"), Vector2i(8, 10))
+
+
+## The captain sits at table: his report by the door waits till eleven.
+func test_at_a_feast_the_next_line_is_the_feasts() -> void:
+	state.mark_seen(Crowning.CROWNED)
+	state.pack.gold = 50000
+	Guard.sign_on(Guard.CAPTAIN, state)
+	state.settlement.banquet = {"held": 1, "last": {"menu": "supper", "day": 4}}
+	_at(4, 20)
+	assert_false(Guard.report(state).is_empty(), "he has one")
+	assert_eq(CrownDay.lead(state)["row"], "banquet")
+	assert_eq(CrownDay.waiting(state).filter(func(one: Dictionary) -> bool: return one["row"] == "report" and one["due"]), [])

@@ -15,7 +15,7 @@ func test_town_folk_follow_the_town_tier() -> void:
 		[
 			"elder", "shrine_keeper", "villager_ana", "villager_bram", "settler_mira", "settler_tomas",
 			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell", "hortense",
-			"perrine", "auberon", "gudrun", "tilly", "osmund", "prudence",
+			"perrine", "odette", "auberon", "gudrun", "tilly", "osmund", "prudence",
 			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick", "recruit_spear", "recruit_shield", "recruit_bow",
 		]
 	)
@@ -241,6 +241,9 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]) or not Royal.work(String(when["projectId"])).is_empty(), "%s: a waystation, or a work of the crown's" % npc["id"])
 				"seen":
 					var hired: Array = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return Guard.key(hire["id"]))
+					if String(when["sceneId"]).begins_with(Tales.KEY):
+						assert_false(Tales.by_id(String(when["sceneId"]).trim_prefix(Tales.KEY)).is_empty(), "%s: a tale told" % npc["id"])
+						continue
 					assert_has(hired + told + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, one of the guard hired, or a word said" % npc["id"])
 				"settler":
 					assert_false(Town.recruit(String(when["settlerId"])).is_empty(), "%s: %s" % [npc["id"], when["settlerId"]])
@@ -297,6 +300,7 @@ class StillNpc:
 func test_e_reaches_whoever_stands_in_a_cell_that_touches() -> void:
 	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
 	world.map = MapData.new()
+	world.view = autofree(MapView.new(world.map, null))
 	world.player = preload("res://test/bare_hero.gd").new()
 	world.folk = Folk.new()
 	world.folk.world = world

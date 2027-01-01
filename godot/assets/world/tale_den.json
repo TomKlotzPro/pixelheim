@@ -1,0 +1,20 @@
+{
+  "feather": {"at": [622, 0, 12, 10], "frames": 1, "foot": [7, 9]},
+  "goal": {"at": [404, 0, 28, 22], "frames": 1, "foot": [14, 11]},
+  "goose_away": {"at": [0, 0, 34, 32], "frames": 1, "foot": [14, 28]},
+  "goose_gone": {"at": [34, 0, 34, 32], "frames": 1, "foot": [14, 28]},
+  "goose_look": {"at": [68, 0, 34, 32], "frames": 2, "foot": [14, 28]},
+  "goose_run": {"at": [136, 0, 34, 32], "frames": 4, "foot": [14, 28]},
+  "goose_stand": {"at": [272, 0, 34, 32], "frames": 2, "foot": [14, 28]},
+  "goose_up": {"at": [340, 0, 34, 32], "frames": 1, "foot": [14, 28]},
+  "hatch_open": {"at": [374, 0, 30, 29], "frames": 1, "foot": [15, 28]},
+  "hatch_shut": {"at": [432, 0, 30, 20], "frames": 1, "foot": [15, 19]},
+  "ring_0": {"at": [462, 0, 20, 18], "frames": 1, "foot": [10, 9]},
+  "ring_1": {"at": [482, 0, 20, 18], "frames": 1, "foot": [10, 9]},
+  "ring_2": {"at": [502, 0, 20, 18], "frames": 1, "foot": [10, 9]},
+  "stone_0": {"at": [522, 0, 20, 18], "frames": 1, "foot": [10, 9]},
+  "stone_1": {"at": [542, 0, 20, 18], "frames": 1, "foot": [10, 9]},
+  "stone_2": {"at": [562, 0, 20, 18], "frames": 1, "foot": [10, 9]},
+  "sunk_0": {"at": [582, 0, 20, 18], "frames": 1, "foot": [10, 9]},
+  "sunk_1": {"at": [602, 0, 20, 18], "frames": 1, "foot": [10, 9]}
+}

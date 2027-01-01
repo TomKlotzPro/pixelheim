@@ -1,0 +1,29 @@
+# One Coin Short (features/tale_duet): its flows, as in tools/flows.txt.
+# Osmund asks, once the coin is found: yes, and Auberon has the first word.
+duet-asked | --map town --town-tier 4 --day 3 --hour 11:00 --tale duet --talk-to osmund --keys e,wait,down,wait,e,wait,e,wait | tale=duet:carry.due duet=;.to.auberon;.* open=none | town story
+duet-put-off | --map town --town-tier 4 --day 3 --hour 11:00 --tale duet --talk-to osmund --keys e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
+# E on Auberon: heard to its end, his message is in hand, and the Next line has its words.
+duet-given | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --follow tale:duet --lang en --keys d,wait,e,wait,e,wait | duet=;.to.gudrun:carried;.* nextsays=For.Gudrun:.* open=none | town story
+# The three ways of delivering it, and what comes back is handed over in the same breath.
+duet-said | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,wait,e,wait,e,wait,e,wait | duet=said,said;.to.gudrun:carried;.* open=none | town story
+duet-meant | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,wait,e,wait,e,wait,e,wait | duet=said,meant;.to.gudrun:carried;.* open=none | town story
+duet-made | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,down,wait,e,wait,e,wait,e,wait | duet=said,made;.to.gudrun:carried;.* open=none | town story
+# A save written between two of them: the message in hand is still in hand, and the next is hers.
+duet-resumed | --load res://test/fixtures/duet_resume.json --day 3 --hour 11:00 --lang en --keys a,wait,e,wait,down,wait,e,wait,e,wait,e,wait | duet=said,made,said;.to.auberon:carried;.* open=none | town story save
+# The last word out: the avenue, in a quarrel or in a laugh, skipped or not, leads to the evening.
+duet-street-cross | --map town --town-tier 4 --at 104,21 --day 3 --hour 15:00 --tale duet:ask=yes --duet said,said,said,made,made,made --lang en --wait 5 | open=reveal_screen tour=Auberon:.It's.a.MAG.* | town story
+duet-street-laugh | --map town --town-tier 4 --at 104,21 --day 3 --hour 15:00 --tale duet:ask=yes --duet made,made,said,said,meant,made --lang en --wait 5 | open=reveal_screen tour=Gudrun:.“He.can't.* | town story
+duet-street-skipped | --map town --town-tier 4 --at 104,21 --day 3 --hour 15:00 --tale duet:ask=yes --duet made,made,said,said,meant,made --wait 2 --keys wait,wait,wait,esc,wait | open=none tale=duet:evening.waits | town story
+# The baths: not before seven, then the two of them, and it is told from the first day of the seven.
+duet-bath-early | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 3 --hour 15:00 --tale duet:ask=yes,evening --wait 2 | open=none tale=duet:evening.waits duet=.*heads.0 | rooms story
+duet-bath | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 3 --hour 20:00 --tale duet:ask=yes,evening --wait 3 | open=reveal_screen duet=.*sings;.heads.2 | rooms story
+duet-bath-skipped | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 3 --hour 20:00 --tale duet:ask=yes,evening --keys wait,wait,wait,wait,esc,wait --wait 1 | open=none tale=duet:wedge.waits duet=.*sings;.heads.2 | rooms story
+# The stage waits for the hero's hand: Esc goes no further than the question.
+duet-stage-waits | --map town_playhouse --at 12,9 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --tale duet:ask=yes,wedge --keys wait,wait,wait,wait,esc,wait,wait,esc,wait | open=reveal_screen tale=duet:wedge.due | rooms story
+duet-stage | --map town_playhouse --at 12,9 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --tale duet:ask=yes,wedge --keys wait,wait,wait,wait,esc,wait,wait,wait,wait,wait,wait,e,wait,esc,wait | open=none tale=duet:clerk.due | rooms story
+# Prudence counts: the coin, then the other one, which is the hero's.
+duet-told | --map town --town-tier 4 --day 3 --hour 11:00 --tale duet:ask=yes,clerk --talk-to prudence --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=duet:told gold=31 open=none | town story
+# A week on they sing again, and on other evenings there is something to settle, once.
+duet-thursday | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 5 --hour 20:00 --tale duet:told --duet thursday | open=none duet=.*sings;.heads.2 household=home_baths_grocer,osmund | rooms story night
+duet-settle | --map town --at 103,21 --town-tier 4 --house-tier 4 --day 4 --hour 21:30 --tale duet:told --keys w,wait,e,wait --lang en --wait 1 | open=dialogue_box duet=.*argues;.* | town story night
+duet-thursday-osmund | --map town_baths --at 15,9 --town-tier 4 --house-tier 4 --day 5 --hour 20:00 --tale duet:told --duet thursday --lang en --keys d,wait,e,wait | open=dialogue_box duet=.*sings;.* | rooms story night

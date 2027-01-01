@@ -13,7 +13,7 @@ const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_h
 ## Those with a floor of flags, for the feet on it (World.step_at).
 const STONE_ROOMS := ["town_smith", "keep", "morvax_forge", "castle_kitchen", "castle_garden"]
 ## Rooms with no window to the day: Morvax's forge is cut into the rock.
-const WINDOWLESS := ["morvax_forge"]
+const WINDOWLESS := ["morvax_forge", "town_cellar", "town_den"]
 ## The hero's house: its improvements are laid in it.
 const HOME := "town_house"
 ## The castle's rooms off its hall, as much home as the hall is (`at_home`).
@@ -22,7 +22,7 @@ const WINGS: Array[String] = ["castle_chamber", "castle_kitchen", "castle_garden
 ## rack's last step, its cell open floor until then.
 const HOME_FIXTURES := {"cauldron": ["herbs", 3]}
 ## The sheets a layout's names are looked up in, in this order.
-const FAMILIES := ["furniture", "rooms", "things"]
+const FAMILIES := ["furniture", "rooms", "things", "tale_dinner"]
 const TILE := 16
 ## A piece set aside of its cells blocks the next one once this much of it
 ## stands there, in pixels.
@@ -213,8 +213,5 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 				continue
 			if fixture != "":
 				out["over"][cell] = fixture
-			# A bed's foot stays walkable: the inn wakes its guests there. The
-			# chamber's great bed is as wide as a room, one goes round it.
-			if fixture != "bed" or set_down["cells"].size.x > 1:
-				out["blocked"].append(cell)
+			out["blocked"].append(cell)
 	return out

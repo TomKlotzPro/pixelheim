@@ -439,8 +439,8 @@
     {"id": "coast_3", "mapId": "saltmere", "x": 46, "y": 24, "species": "crab"},
     {"id": "coast_4", "mapId": "saltmere", "x": 7, "y": 5, "species": "pirate_gunner", "sleeps": "night"},
     {"id": "coast_captain", "mapId": "saltmere", "x": 47, "y": 9, "species": "pirate_captain", "size": 1},
-    {"id": "coast_night_1", "mapId": "saltmere", "x": 32, "y": 22, "species": "pirate", "hours": "night"},
-    {"id": "coast_night_2", "mapId": "saltmere", "x": 22, "y": 19, "species": "skeleton", "hours": "night"},
+    {"id": "coast_night_1", "mapId": "saltmere", "x": 47, "y": 18, "species": "pirate", "hours": "night"},
+    {"id": "coast_night_2", "mapId": "saltmere", "x": 32, "y": 27, "species": "skeleton", "hours": "night"},
     {"id": "seacave_1", "mapId": "seacave", "x": 18, "y": 23, "species": "crab"},
     {"id": "seacave_2", "mapId": "seacave", "x": 8, "y": 13, "species": "skeleton"},
     {"id": "seacave_3", "mapId": "seacave", "x": 20, "y": 11, "species": "slime"},
@@ -458,7 +458,7 @@
       "guest": {"when": {"kind": "choice", "questId": "brann_goblin", "option": "chase"}, "name": "Snikt", "carries": "branns_lunch"}
     },
     {"id": "mines_3", "mapId": "blackiron", "x": 38, "y": 30, "species": "goblin_spear"},
-    {"id": "mines_night_1", "mapId": "blackiron", "x": 24, "y": 28, "species": "wolf", "hours": "night"},
+    {"id": "mines_night_1", "mapId": "blackiron", "x": 24, "y": 29, "species": "wolf", "hours": "night"},
     {"id": "mines_night_2", "mapId": "blackiron", "x": 52, "y": 3, "species": "ghost", "hours": "night"},
     {"id": "shafts_1", "mapId": "shafts", "x": 18, "y": 26, "species": "goblin_digger"},
     {"id": "shafts_2", "mapId": "shafts", "x": 6, "y": 17, "species": "goblin_spear"},
@@ -593,7 +593,7 @@
     },
     "roles": {
       "paladin": {"sword": "smite", "axe": "smite", "hammer": "smite", "greatsword": "smite", "spear": "smite", "mace": "smite"},
-      "cleric": {"staff": "pierce", "wand": "pierce", "scythe": "pierce"},
+      "cleric": {"staff": "pierce", "wand": "pierce", "scythe": "pierce", "mace": "smite"},
       "necromancer": {"staff": "leap", "wand": "leap", "scythe": "leap"}
     },
     "rhythms": {
@@ -624,8 +624,8 @@
         "chain": {
           "within": 0.45,
           "blows": [
-            {"damage": 1.05, "cooldown": 0.5, "pace": 0.85, "energy": 0.7},
-            {"damage": 1.95, "cooldown": 0.85, "pace": 0.5, "energy": 2.3, "heavy": true, "lands": "sun_burst"}
+            {"damage": 1.05, "cooldown": 0.5, "pace": 0.85, "energy": 1.5},
+            {"damage": 1.95, "cooldown": 0.85, "pace": 0.5, "energy": 3.3, "heavy": true, "lands": "sun_burst"}
           ]
         }
       },
@@ -697,13 +697,13 @@
         "chain": {
           "within": 0.4,
           "blows": [
-            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5},
-            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5},
+            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 1},
+            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 1},
             {
               "damage": 1.6,
               "cooldown": 0.62,
               "pace": 0.8,
-              "energy": 1.5,
+              "energy": 3,
               "heavy": true,
               "fly": "light_ring",
               "lands": "sun_burst",
@@ -4958,8 +4958,8 @@
       "id": "oracle",
       "roleId": "cleric",
       "name": "Oracle",
-      "blurb": "The wound refuses. Kills refund 4 MP; your mending deepens.",
-      "passive": {"killRefundMp": 4, "healBonus": 0.1},
+      "blurb": "The wound refuses. Kills refund 4 MP, your mending deepens, and your skills hit 15% harder.",
+      "passive": {"killRefundMp": 4, "healBonus": 0.1, "skillPower": 0.15},
       "signature": {
         "name": "Foresight",
         "description": "Heal what was about to happen.",
@@ -4968,7 +4968,8 @@
         "kind": "heal",
         "multiplier": 3,
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "ward": {"multiplier": 0.9, "flat": 8, "seconds": 8}
       },
       "tier": 1,
       "branch": "b",
@@ -5239,14 +5240,14 @@
       "id": "nightblade",
       "roleId": "rogue",
       "name": "Nightblade",
-      "blurb": "The dark keeps your appointments. +22% crit.",
-      "passive": {"critChance": 0.22},
+      "blurb": "The dark keeps your appointments. +22% crit, +3 DEF.",
+      "passive": {"critChance": 0.22, "defense": 3},
       "signature": {
         "name": "Throatseeker",
         "description": "It knows the way.",
         "mpCost": 10,
         "kind": "damage",
-        "multiplier": 3,
+        "multiplier": 3.5,
         "stat": "dexterity",
         "unlockLevel": 1,
         "reach": "melee"
@@ -5292,7 +5293,8 @@
         "reach": "ranged",
         "area": true,
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "inflicts": {"kind": "stun", "chance": 0.5, "turns": 1, "power": 0}
       },
       "tier": 2,
       "branch": "a",
@@ -5302,8 +5304,8 @@
       "id": "seer",
       "roleId": "cleric",
       "name": "Seer",
-      "blurb": "You read the next page. Kills refund 6 MP; mending deepens.",
-      "passive": {"killRefundMp": 6, "healBonus": 0.15},
+      "blurb": "You read the next page. Kills refund 6 MP, mending deepens, and your skills hit 25% harder.",
+      "passive": {"killRefundMp": 6, "healBonus": 0.15, "skillPower": 0.25},
       "signature": {
         "name": "Providence",
         "description": "What was going to hurt you doesn't, and what did stops.",
@@ -5589,14 +5591,14 @@
       "id": "deaths_whisper",
       "roleId": "rogue",
       "name": "Death's Whisper",
-      "blurb": "They only hear it once. +30% crit, and one blow in four poisons.",
-      "passive": {"critChance": 0.3, "attackInflict": {"kind": "poison", "chance": 0.25, "turns": 2, "power": 4}},
+      "blurb": "They only hear it once. +30% crit, +4 DEF, and one blow in four poisons.",
+      "passive": {"critChance": 0.3, "attackInflict": {"kind": "poison", "chance": 0.25, "turns": 2, "power": 4}, "defense": 4},
       "signature": {
         "name": "Thousand Cuts",
         "description": "Nobody saw you move. Everybody bleeds.",
         "mpCost": 13,
         "kind": "damage",
-        "multiplier": 3.0,
+        "multiplier": 3.3,
         "reach": "storm",
         "area": true,
         "stat": "dexterity",
@@ -5656,8 +5658,8 @@
       "id": "fate_voice",
       "roleId": "cleric",
       "name": "Voice of Fate",
-      "blurb": "The book listens back. Kills refund 8 MP, mending deepens, poison-proof, +2 DEF.",
-      "passive": {"killRefundMp": 8, "healBonus": 0.2, "poisonResist": true, "defense": 2},
+      "blurb": "The book listens back. Kills refund 8 MP, mending deepens, your skills hit 30% harder, poison-proof, +2 DEF.",
+      "passive": {"killRefundMp": 8, "healBonus": 0.2, "poisonResist": true, "defense": 2, "skillPower": 0.3},
       "signature": {
         "name": "Rewrite Fate",
         "description": "You cross out the last line and write a better one.",

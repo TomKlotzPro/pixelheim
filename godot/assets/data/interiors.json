@@ -54,7 +54,13 @@
       ["table_round_2", 18, 7],
       ["chair_left", 20, 7, -5, 2],
       ["plant_2", 23, 9]
-    ]
+    ],
+    "improved": {
+      "dinner:1": [["", 11, 5, 12, 5], ["table_dinner", 12, 7, 0, 6]],
+      "spoons:1": [["spoon_rack", 6, 0, 0, 1]],
+      "snikt_chair:1": [["chair_wheel", 17, 7, 0, -3]],
+      "snikt_chair:2": [["chair_wheel", 16, 6, 0, -10]]
+    }
   },
   "town_shop": {
     "shell": "shop",

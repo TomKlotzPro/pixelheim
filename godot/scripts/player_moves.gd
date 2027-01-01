@@ -55,7 +55,7 @@ func _init(of: Player) -> void:
 ## the ground it covered.
 func walk(delta: float) -> void:
 	var input := hero.heading()
-	var pace := _pace_now()
+	var pace := pace_now()
 	hero.velocity = input * pace
 	var from := hero.global_position
 	# Let go of, no way is held: ZERO's angle is RIGHT's.
@@ -76,7 +76,7 @@ func walk(delta: float) -> void:
 
 ## How fast they walk now, in pixels a second: what they know, wear and
 ## carry, what their hands are at, what drags at their feet.
-func _pace_now() -> float:
+func pace_now() -> float:
 	# Looked at ten times a second: every passive and every thing in the pack
 	# is counted for it.
 	if Engine.get_physics_frames() >= _pace_until:

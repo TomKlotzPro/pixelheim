@@ -17,3 +17,5 @@ The year has four seasons of seven days (`Seasons`): day 1 is spring's first. A 
 - Ice on the banks is a look alone: nobody walks on the river.
 
 Look: the word `year` makes a picture of each season at three hours of the same place. `--season winter:0.4` shows one coming in, `--calendar` lets the year go by as a player has it: first mornings on days 8, 15, 22 and 29, feasts on days 4, 11, 18 and 25. Report fields: `season`, `date`, `year`.
+
+The real new year: `NewYear.now()` (`state/new_year.gd`) reads the computer's own 31 December and 1 January; rockets over the title (`TitleRockets`) and the village (`FireworkNight.due`), wishes in `npcs.json` (`newYear`). See it: `--new-year`.

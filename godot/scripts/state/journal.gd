@@ -11,8 +11,8 @@ class_name Journal
 ## everything it needs is passed in.
 
 ## The groups, in the order the page shows them, and their headings.
-const GROUPS := ["story", "people", "bounties"]
-const GROUP_NAMES := {"story": "Main story", "people": "Town and people", "bounties": "Bounties"}
+const GROUPS := ["story", "people", "tales", "bounties"]
+const GROUP_NAMES := {"story": "Main story", "people": "Town and people", "tales": "Stories", "bounties": "Bounties"}
 ## The main story's row: following it follows nothing else.
 const STORY := ""
 ## Market day's row (PIX-619): no quest's, and nothing to follow.
@@ -48,9 +48,10 @@ static func is_main_line(quest: Dictionary) -> bool:
 ## `discovered`: the save's fog of war): the chapter's row says the gate's
 ## line, a quest's or a letter's its own step over the gate's (_own). `heals_first`:
 ## the night's row as a healer's line says it (Bearing.of_night). `crown`:
-## what the castle has waiting (CrownDay.waiting), nothing to follow.
-static func rows(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, heals_first := false, day := 0, crown: Array[Dictionary] = []) -> Array[Dictionary]:
-	var by_group := {"story": [], "people": [], "bounties": []}
+## what the castle has waiting (CrownDay.waiting), nothing to follow. `tales`: the
+## villagers' under way (Tales.leads).
+static func rows(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, heals_first := false, day := 0, crown: Array[Dictionary] = [], tales: Array[Dictionary] = []) -> Array[Dictionary]:
+	var by_group := {"story": [], "people": [], "tales": [], "bounties": []}
 	for waiting in crown:
 		var row := _row("people", waiting["row"], waiting["title"], waiting, waiting["detail"])
 		row["follows"] = false
@@ -113,6 +114,11 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 		row["pay"] = Quests.pay(quest)
 		_from(row, quest, settlement)
 		by_group[group].append(row)
+	for tale in tales:
+		var row := _own(_row("tales", tale["row"], tale["title"], past_gates.call(tale), tale["hint"]), tale)
+		row["who"] = tale["teller"]
+		row["from"] = _named(tale["teller"], settlement)
+		by_group["tales"].append(row)
 	for notice: Dictionary in Hunts.notices(Bearing.board_floors(progression, settlement), progression.hunted):
 		if notice["id"] in progression.hunted:
 			continue
@@ -135,6 +141,9 @@ static func chapter_title(step: Dictionary) -> String:
 ## the main story leads (or once it's told and nothing is followed), or the
 ## row of what the `crown` has waiting (CrownDay.lead).
 static func followed(progression: ProgressionState, settlement: SettlementState, items: Dictionary, crown := {}) -> String:
+	# A tale that waits for its morning keeps the bow, though the story leads today.
+	if not Tales.beat(progression.tracked.trim_prefix(Tales.KEY), GameState).is_empty():
+		return progression.tracked
 	var lead := Bearing.active(progression, settlement, items, {}, null, crown)
 	if lead.is_empty() or lead["main"]:
 		return STORY

@@ -275,7 +275,7 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 	# A slain boss's edge sharpens every blow a while; a foe already ailing
 	# feels it more under some passives.
 	var passives := HeroRules.passives(GameState.hero, GameState.pack)
-	var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale() * weight * HeroRules.against(body.ailments.kinds(), passives)))
+	var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale(body.fighter["id"]) * weight * HeroRules.against(body.ailments.kinds(), passives)))
 	var had := int(body.fighter["hp"])
 	# Asked now: the blow may fell it.
 	var onward := _spread(body, struck_by["spread"]) if first and struck_by.has("spread") else []

@@ -3,4 +3,4 @@
 --climb | <n> | on the Frostgate, the storm of chapter 5 with n of its six cairns lit (6: blown over), Maren's letter to Aske in hand, at any hour; the report adds climb=
 --flame | <0..1> | in that storm, what is left of the flame in the lantern, and no gust but the ones --gust asks for | flame | 143
 --chill | <0..1> | in that storm, how far the cold has gone | chill | 144
---gust | <west|east> | in that storm, a gust from that side, told a second and then blown: --wait 2.6 sees it out | gust | 146
+--gust | <west|east> | in that storm, a gust from that side, told two seconds and then blown: --wait 3.7 sees it out | gust | 146

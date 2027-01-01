@@ -1,0 +1,792 @@
+{
+  "about": "The afternoon of the ruler (Afternoons): what each answer given at court (town.json's `court`, by its key) leads to between `from` and `to` o'clock. `at`: where the Next line leads; `folk`: who is there, the first of them the host, who says `lines` and begins it; `do`: the play (features/afternoon/plays), `word` for a word of the ruler's (`choices`, answered by `ends` in the same order). A play: `how`, said as it begins; `again` in place of the lines another time; `cheers`, each said once over the head of whoever it is by, now and then or when it fits (the play's own); `ends`, what the host says of a poor, a good and a superb one. `missed`: how it went without them. `trace`: what is left there for good (a piece of the afternoon family, or of `family`). `talk`: who speaks of it after.",
+  "from": 14,
+  "to": 19,
+  "afternoons": {
+    "court:goose:ban": {
+      "title": "The goose has read the sign",
+      "step": "See the goose off the square",
+      "at": [40, 31],
+      "do": "herd",
+      "folk": [
+        {"who": "kid_pip", "x": 38, "y": 31, "face": "right"},
+        {"who": "villager_bram", "x": 36, "y": 32, "face": "right"},
+        {"who": "kid_nell", "x": 45, "y": 30, "face": "left"}
+      ],
+      "lines": ["She's read the sign. All of it. Then she sat down in the middle.", "You banned her, Majesty. You tell her. She only walks AWAY from people."],
+      "how": "Get behind the goose: she walks away from you. Past the sign, to the river.",
+      "again": "She's back. She says it's a different goose. It isn't.",
+      "cheers": [
+        {"kid_pip": "Left! LEFT!"},
+        {"villager_bram": "She's thinking about it."},
+        {"kid_nell": "Mind your cloak!"},
+        {"villager_bram": "That's my hat."}
+      ],
+      "ends": [
+        "She went round the whole square first, to show she could. But she went.",
+        "Off! Without one bite! I'm telling everybody it was nearly two.",
+        "You didn't even run. She BOWED. Geese don't bow. Did you see?"
+      ],
+      "missed": "The goose left the square by herself at seven. She says she was finished.",
+      "trace": {"piece": "feather", "x": 44, "y": 34},
+      "talk": {
+        "kid_pip": "I've got her feather on a stick. It's a trophy. She keeps coming to look at it.",
+        "villager_bram": "I watched you herd that goose. I've seen generals do worse. I haven't seen generals."
+      }
+    },
+    "court:goose:guard": {
+      "title": "The goose on duty",
+      "step": "Stand between the goose and the visitors",
+      "at": [121, 27],
+      "do": "between",
+      "folk": [{"who": "kid_pip", "x": 125, "y": 23, "face": "left"}, {"who": "kid_nell", "x": 126, "y": 24, "face": "left"}],
+      "lines": [
+        "It's her first day! She's guarding the castle. Against everybody.",
+        "They only want to ring the bell. Stand in the way when she puts her head down!"
+      ],
+      "how": "When her neck goes down, stand between her and the visitor.",
+      "again": "She's got a list now. Everybody's on it. You're on it twice.",
+      "cheers": [
+        {"kid_nell": "She's put her head down!"},
+        {"kid_pip": "In the way! In the WAY!"},
+        {"kid_pip": "She respects you. A bit."},
+        {"kid_pip": "That was the good leg, too."}
+      ],
+      "ends": [
+        "Some of them got bitten. They say it's the safest castle they've ever run away from.",
+        "One nip. For a first day, that's nearly polite.",
+        "Nobody bitten! She looks disappointed. She saluted, though. With the wrong wing."
+      ],
+      "missed": "The goose held the castle alone until seven. Three visitors have asked for their hats back.",
+      "trace": {"family": "things", "piece": "find_bread", "x": 123, "y": 20},
+      "talk": {
+        "kid_pip": "She gets paid in bread. I asked what I get. She bit me. That's what I get.",
+        "mayor": "The goose has handed in a report. It's mostly holes, but it's on time."
+      }
+    },
+    "court:taster:cheese": {
+      "title": "The cheese must be judged",
+      "step": "Judge the three cheeses on the square",
+      "at": [41, 32],
+      "do": "pick",
+      "folk": [
+        {"who": "villager_bram", "x": 42, "y": 32, "face": "left"},
+        {"who": "villager_ana", "x": 36, "y": 31, "face": "right"},
+        {"who": "perrine", "x": 43, "y": 28, "face": "down"},
+        {"who": "settler_tomas", "x": 37, "y": 33, "face": "up"}
+      ],
+      "lines": [
+        "Three cheeses, Majesty. One's a masterpiece. I taste, you judge. I'm not allowed to SAY which. It's the rules.",
+        "Watch my face. My face never took an oath."
+      ],
+      "how": "Press E by each of the three: Bram tastes it. Then press E by the best one: it gets the crown.",
+      "again": "Three new ones, Majesty. I've trained all week. I've let out my belt.",
+      "ends": [
+        "That one? (He swallows.) ...A brave choice. It's mostly candle. I'll finish it, so nobody else has to.",
+        "You had me taste them all again, to be sure. Best judge in the Reach. ...Once more?",
+        "At first look! (He wipes his eyes.) You read me like a menu."
+      ],
+      "cheers": [{"villager_ana": "He's chewing."}, {"perrine": "His eyebrows!"}, {"settler_tomas": "Is he breathing?"}],
+      "missed": "The cheeses were judged without you. Bram gave first prize to all three, twice.",
+      "trace": {"piece": "prize", "x": 37, "y": 31},
+      "talk": {
+        "villager_bram": "I walk past the winning cheese every morning. We nod.",
+        "villager_ana": "My cheese came second. Out of three. I've told my sister it was out of thirty."
+      }
+    },
+    "court:taster:all": {
+      "title": "The soup must arrive",
+      "step": "Carry Bram his soup from the inn",
+      "at": [50, 13],
+      "do": "carry",
+      "folk": [
+        {"who": "innkeeper", "x": 50, "y": 13, "face": "down"},
+        {"who": "villager_bram", "x": 38, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 41, "y": 32, "face": "left"}
+      ],
+      "lines": [
+        "Soup for the royal taster, Majesty. He's on the square, with his small spoon. I'd send a boy, but the boy drinks it.",
+        "It's full to the brim. I don't do it any other way. Walk as if somebody's asleep."
+      ],
+      "how": "Set off gently and turn wide: a sharp turn spills. Bram waits on the square.",
+      "again": "Same bowl, same brim, Majesty. He's asked for it by your name.",
+      "cheers": [{"innkeeper": "It's moving!"}, {"kid_nell": "Gently!"}, {"villager_bram": "I can smell leeks."}],
+      "ends": [
+        "(He looks into the bowl.) The bowl is safe to eat. I can say that much.",
+        "Nearly all of it! And what you spilled, I followed here. With the spoon.",
+        "Not a drop! (He tastes.) ...It's soup. I'd stake my life on it. I just did."
+      ],
+      "missed": "Sela's soup crossed the square without you. The boy carried it. The boy says it was safe.",
+      "trace": {"piece": "soup", "x": 38, "y": 32, "frame": 0},
+      "talk": {
+        "innkeeper": "You carried my soup through the whole village, with a crown on. I've raised the price. Of that one bowl.",
+        "villager_bram": "Soup, Tuesday: safe. I've started a book."
+      }
+    },
+    "court:eggs:yours": {
+      "title": "The eggs are out there",
+      "step": "Find the eggs in Ana's flowers",
+      "at": [10, 14],
+      "do": "search",
+      "folk": [{"who": "villager_ana", "x": 10, "y": 13, "face": "down"}, {"who": "settler_tomas", "x": 9, "y": 14, "face": "right"}],
+      "lines": [
+        "You said they're mine. Well, she's laid five, and she won't tell me where. Majesty, you've younger knees.",
+        "(Behind her, loudly.) I'm only here to count."
+      ],
+      "how": "Look for what shines white in the flowers. The hen clucks when you're warm.",
+      "again": "Five more. She does it on purpose. I've started to respect her.",
+      "cheers": [{"villager_ana": "One! For ME."}, {"settler_tomas": "I'm counting."}, {"villager_ana": "Mind the tulips."}],
+      "ends": [
+        "Five. It took the whole afternoon and most of my tulips, but five.",
+        "Five! Tomas counted six. He always does. It's how he says hello.",
+        "Five, like picking your own pockets! ...Tomas, stop clapping. It's my cake."
+      ],
+      "missed": "Ana and Tomas looked for the eggs together until seven. They found four, and an argument.",
+      "trace": {"family": "things", "piece": "basket", "x": 10, "y": 16},
+      "talk": {
+        "villager_ana": "The cake's done. Five eggs. I've cut Tomas the big piece, so he knows what he's lost.",
+        "settler_tomas": "My eggs, her flowers, her cake, my plate. I've stopped keeping count."
+      }
+    },
+    "court:eggs:gate": {
+      "title": "A gate, and nobody through it",
+      "step": "Bring the hen home by the new gate",
+      "at": [10, 14],
+      "do": "hen",
+      "folk": [{"who": "villager_ana", "x": 15, "y": 14, "face": "left"}, {"who": "settler_tomas", "x": 9, "y": 12, "face": "right"}],
+      "lines": [
+        "Well. There's a gate. Forty years, and now there's a gate. He won't go through first. I certainly won't.",
+        "The hen could. ...Majesty, you wouldn't drive a hen?"
+      ],
+      "how": "Get behind the hen: she runs from you. Through the gate, to the bench.",
+      "again": "She's out again. He left the gate open. I saw him. He saw me see him.",
+      "cheers": [{"settler_tomas": "Not that way!"}, {"villager_ana": "She's got his legs."}, {"settler_tomas": "Behind her!"}],
+      "ends": [
+        "She went everywhere else first. So did we, I suppose. Sit down, Tomas.",
+        "Through! Well, she's started it. Tomas, you'll have to come in and fetch her. ...There's tea.",
+        "Straight through! (A long look over the bench.) ...So. What does one say? (He says: Nice hen.)"
+      ],
+      "missed": "The hen went through the new gate by herself at six. Then Tomas did. Nobody mentioned it.",
+      "trace": {"family": "hen", "piece": "hen_brown", "x": 15, "y": 14},
+      "talk": {
+        "villager_ana": "He comes for the hen every evening. The hen's been asleep for an hour by then. He stays anyway.",
+        "settler_tomas": "I go and fetch my hen. It takes about two hours. She's a slow hen."
+      }
+    },
+    "court:tax:none": {
+      "title": "A form with nothing on it",
+      "step": "Fly the tax away over the square",
+      "at": [32, 27],
+      "do": "launch",
+      "folk": [
+        {"who": "mayor", "x": 32, "y": 26, "face": "right"},
+        {"who": "kid_pip", "x": 45, "y": 28, "face": "left"},
+        {"who": "kid_nell", "x": 48, "y": 27, "face": "left"},
+        {"who": "villager_bram", "x": 36, "y": 29, "face": "up"}
+      ],
+      "lines": [
+        "Three tax forms, Majesty, and no tax. I can't throw them away. Well. I can't throw them away ON PURPOSE.",
+        "Pip folded them. If the wind should take one, over the fountain... I'd have to write 'lost'. Gladly."
+      ],
+      "how": "Hold still as your arm rises, and press E at the top: over the fountain, to Nell.",
+      "again": "I found three more in a drawer. I'd been keeping them for a windy day.",
+      "cheers": [{"mayor": "It's UP!"}, {"villager_bram": "Ooh."}, {"kid_pip": "It's wet."}, {"kid_nell": "Mine! It's mine!"}],
+      "ends": [
+        "Two in the fountain. I'll write 'filed under water'.",
+        "Over the fountain! I've never seen a tax make anybody look UP before.",
+        "Out of sight! (He takes off his hat.) I shall need another form, to say how far it went."
+      ],
+      "missed": "The mayor flew the tax forms himself at six. One went over the hall. He's told nobody, several times.",
+      "trace": {"piece": "paper", "x": 47, "y": 25},
+      "talk": {
+        "mayor": "Form eleven flew. I've kept the one that landed best. It's in the ledger, under 'weather'.",
+        "kid_pip": "The mayor asked me to teach him to fold. He's bad at it. He sticks his tongue out."
+      }
+    },
+    "court:tax:cheese": {
+      "title": "The tax is coming down the avenue",
+      "step": "Stop the cheeses on the avenue",
+      "at": [100, 21],
+      "do": "catch",
+      "folk": [
+        {"who": "mayor", "x": 93, "y": 20, "face": "right"},
+        {"who": "villager_bram", "x": 92, "y": 22, "face": "right"},
+        {"who": "prudence", "x": 97, "y": 24, "face": "up"},
+        {"who": "osmund", "x": 104, "y": 24, "face": "up"},
+        {"who": "auberon", "x": 108, "y": 23, "face": "left"}
+      ],
+      "lines": [
+        "The tax is in, Majesty! One cheese from every house. Auberon stacked them. Round ones. On a slope.",
+        "(From far off: 'They're MOVING!') Get in front of them. They're state property!"
+      ],
+      "how": "Cheeses are rolling down the avenue: stand in their way.",
+      "again": "A late payment, Majesty. All of it. On a slope again. I've spoken to Auberon.",
+      "cheers": [{"mayor": "Here they come!"}, {"osmund": "That one's MINE!"}, {"villager_bram": "Save the big one!"}, {"mayor": "Taxes!"}],
+      "ends": [
+        "We saved some. Bram is out after the rest. With bread. I've asked him to run.",
+        "Most of it! The treasury's a little flat on one side, but it's a treasury.",
+        "Every one! No kingdom has ever had its whole tax stopped by one pair of knees."
+      ],
+      "missed": "The tax got away down the avenue at five. Bram followed it. He's back. It isn't.",
+      "trace": {"piece": "wheel", "x": 95, "y": 24},
+      "talk": {
+        "mayor": "One cheese is still leaning by the avenue. I can't move it. It's evidence.",
+        "villager_bram": "I chased the tax as far as the gate. I've never been so happy to pay anything."
+      }
+    },
+    "court:wardrobe:home": {
+      "title": "Four men and a wardrobe",
+      "step": "Hold the rope as the wardrobe comes down",
+      "at": [18, 12],
+      "do": "rope",
+      "folk": [
+        {"who": "shrine_keeper", "x": 13, "y": 11, "face": "right"},
+        {"who": "villager_ana", "x": 27, "y": 13, "face": "up"},
+        {"who": "settler_fenn", "x": 34, "y": 13, "face": "up"}
+      ],
+      "lines": [
+        "Nobody has owned up. But four men have sore backs today. That's how one knows. They asked who'd hold the rope.",
+        "It wants to go home faster than they do. Pull against it, Majesty, when there's somebody in the road."
+      ],
+      "how": "Walk with it to let it roll. Pull the other way to hold it back.",
+      "again": "It came back. I've stopped asking. Mind the rope.",
+      "cheers": [{"shrine_keeper": "Mind the cat!"}, {"villager_ana": "It's got a drawer open!"}, {"settler_fenn": "Whoa. WHOA."}],
+      "ends": [
+        "It arrived. So did most of the road. (She nearly smiles.) I left the window open. I heard all of it.",
+        "Home, with one bump. That one was always going to be a bump.",
+        "I didn't hear a thing. Four men, and not one word I had to forget. That's a good rope."
+      ],
+      "missed": "The wardrobe went home without you, at six. It took the corner first. Then it took the fence.",
+      "trace": {"piece": "coil", "x": 47, "y": 13},
+      "talk": {
+        "shrine_keeper": "They hung the rope up. People stop and look at it. Somebody left a grudge under it, out of habit.",
+        "villager_ana": "The King of cupboards went past my gate. I curtsied. You have to, with a drawer like that."
+      }
+    },
+    "court:wardrobe:stays": {
+      "title": "Word gets round",
+      "step": "Stand at the shrine's gate",
+      "at": [10, 11],
+      "do": "keeper",
+      "folk": [{"who": "shrine_keeper", "x": 9, "y": 8, "face": "down"}, {"who": "elder", "x": 13, "y": 8, "face": "left"}],
+      "lines": [
+        "You said what's put down stays down. By noon, everybody had heard. Now they're bringing CHAIRS.",
+        "Let by whoever's heart is heavy. If it's only their arms, stand in the way."
+      ],
+      "how": "Stand in the gap to send furniture home. Step aside for a burden.",
+      "again": "A whole kitchen, this time. They're behind the corner. I can hear the pans.",
+      "cheers": [{"shrine_keeper": "That's a barrel."}, {"elder": "Let that one by."}, {"shrine_keeper": "It doesn't look heavy. It is."}],
+      "ends": [
+        "I've somewhere to sit, now. In several styles. (She nods at the heap.) Two of them cried, though. That's something.",
+        "Nearly all the right ones. And one stool. I'll tell it things.",
+        "You looked at their faces. Not at what they carried. (She hands you the broom a moment.) That's the whole job."
+      ],
+      "missed": "Hessa stood at the shrine's gate herself until seven. Nobody got a chair past her. Nobody ever will.",
+      "trace": {"family": "things", "piece": "broom", "x": 12, "y": 9},
+      "talk": {
+        "shrine_keeper": "The bigger broom came. I've swept the same step four times. I had no idea.",
+        "elder": "You stood at that gate like somebody who's carried letters. You know a heavy one when you see it."
+      }
+    },
+    "court:anvil:mattress": {
+      "title": "Hilda has found the mattress",
+      "step": "Strike the anvil with Hilda",
+      "at": [63, 18],
+      "do": "beat",
+      "folk": [
+        {"who": "smith", "x": 62, "y": 17, "face": "up"},
+        {"who": "alchemist_vex", "x": 60, "y": 20, "face": "up"},
+        {"who": "settler_fenn", "x": 65, "y": 19, "face": "left"}
+      ],
+      "lines": [
+        "A mattress. Under MY anvil. It's like hitting a pudding. You ruled it, you can hit it.",
+        "One horseshoe, two hammers. I go, I go, YOU go. Don't be early. It's a hammer, not a secret."
+      ],
+      "how": "Hilda strikes twice, then it's your turn: press E as your hammer is at the top.",
+      "again": "Another horse wants shoes like it. He's asked for the same smiths.",
+      "cheers": [{"alchemist_vex": "Clonk."}, {"alchemist_vex": "Not one bottle moved!"}, {"settler_fenn": "Again!"}],
+      "ends": [
+        "That's a horseshoe. For a horse with a secret. ...I'll call it modern.",
+        "Good arm. Bad ear. We'll make a smith of half of you.",
+        "On the beat, every one. And so QUIET. ...I could think, in there. I don't know that I liked it."
+      ],
+      "missed": "Hilda forged on the mattress alone until seven. She says it's like arguing with a cat.",
+      "trace": {"piece": "horseshoe", "x": 64, "y": 18},
+      "talk": {
+        "smith": "Our horseshoe's up on its post. I hit everything to your count now. Don't tell the apprentice.",
+        "alchemist_vex": "Not a bottle has jumped all day, child. I've had to drop one myself, for company."
+      }
+    },
+    "court:anvil:strings": {
+      "title": "The bottles have something to say",
+      "step": "Play Vex's bottles by the cottage",
+      "at": [30, 16],
+      "do": "tune",
+      "folk": [
+        {"who": "alchemist_vex", "x": 32, "y": 15, "face": "left"},
+        {"who": "settler_loras", "x": 32, "y": 18, "face": "up"},
+        {"who": "settler_mira", "x": 34, "y": 16, "face": "left"}
+      ],
+      "lines": [
+        "They rang all morning, child. By noon it was nearly a tune. Hilda's very upset. She's musical.",
+        "I tap, you answer. The blue one's a little drunk. Don't let it lead."
+      ],
+      "how": "Listen to Vex. Then stand under the same bottles, in the same order, and press E.",
+      "again": "They've learned a new one, child. I haven't taught it to them.",
+      "cheers": [{"settler_mira": "Ooh."}, {"settler_loras": "That's flat. It's gone flat!"}, {"settler_mira": "Sing it again!"}],
+      "ends": [
+        "Well! That's a tune too. It's only nobody's asked for it. ...The green one went to sleep.",
+        "Nearly the whole of it, child. The wrong note's the best one. I'm keeping it.",
+        "Note for note! The bard has asked who wrote it. I told him: a smith, a shelf, and the crown."
+      ],
+      "missed": "The bottles played by themselves until the wind dropped. Loras took notes. He's calling it his.",
+      "trace": {"family": "things", "piece": "school_slate", "x": 31, "y": 17},
+      "talk": {
+        "alchemist_vex": "People hum it in the street, child. One of them was Hilda. She denies it.",
+        "settler_loras": "A ballad for six bottles. I've found words for five."
+      }
+    },
+    "court:robe:mantle": {
+      "title": "Mira has followers",
+      "step": "See what Mira has started on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "settler_mira", "x": 39, "y": 31, "face": "right"},
+        {"who": "kid_pip", "x": 41, "y": 31, "face": "left"},
+        {"who": "villager_bram", "x": 43, "y": 31, "face": "left"},
+        {"who": "kid_nell", "x": 37, "y": 30, "face": "right"}
+      ],
+      "lines": [
+        "Everybody wants it short in front, Majesty. Like yours. I've cut four tablecloths and a flag.",
+        "Pip's trips him up. Bram's has gravy on it. Shall I go on?"
+      ],
+      "choices": ["Cut one for everybody", "Only one of these in the kingdom"],
+      "ends": [
+        "(She's already holding pins.) Then the cat's first. It's been waiting since noon.",
+        "(They all take them off. Slowly.) ...Pip's keeping his. It's a towel, he says."
+      ],
+      "missed": "Mira measured half the square for a short mantle. The other half hid.",
+      "talk": {"kid_nell": "Mine's a curtain. Everybody can tell. I don't mind: it's a GOOD curtain."}
+    },
+    "court:robe:gown": {
+      "title": "Mira has followers",
+      "step": "See what Mira has started on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "settler_mira", "x": 39, "y": 31, "face": "right"},
+        {"who": "kid_pip", "x": 41, "y": 31, "face": "left"},
+        {"who": "villager_ana", "x": 43, "y": 31, "face": "left"},
+        {"who": "kid_nell", "x": 37, "y": 30, "face": "right"}
+      ],
+      "lines": [
+        "Everybody wants it down to the ground now, like yours. The square's never been so clean.",
+        "They sweep it as they go by. Hessa's asked me to stop. She has one broom, and her pride."
+      ],
+      "choices": ["Let them sweep", "Shorter, and mind Hessa"],
+      "ends": [
+        "Then I'll sew them longer. (She looks at the street.) By Friday you could eat off it. Bram will.",
+        "Ankles again. What a pity. (She snips.) Hessa says to tell you: thank you. She said it to the broom."
+      ],
+      "missed": "Mira's customers swept the whole square with their hems. Nobody noticed but Hessa.",
+      "talk": {"villager_ana": "I've a long hem now. I've swept up two buttons and somebody's ring."}
+    },
+    "court:song:noon": {
+      "title": "The bard, awake",
+      "step": "Go and hear Loras by the fountain",
+      "at": [45, 30],
+      "do": "word",
+      "folk": [
+        {"who": "settler_loras", "x": 45, "y": 30, "face": "down"},
+        {"who": "innkeeper", "x": 43, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 47, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "Noon, Majesty. I've sung at noon. There's so much LIGHT in it. People could see me rhyme.",
+        "They want another one. Sela wants to choose it. Would the crown, instead?"
+      ],
+      "choices": ["The one about the dragon", "The one about Sela's windows"],
+      "ends": [
+        "(He tunes, sitting up straight.) In that one everybody lives. I had to change a verse. I'm glad I did.",
+        "(Sela takes back his stool. Then she hums the second verse.) ...It's about the SHUTTERS, really."
+      ],
+      "missed": "Loras sang till seven with his eyes shut. He says it's the sun. Sela says it's the song.",
+      "talk": {"settler_loras": "I've seen a morning. I've written it down, in case nobody believes me."}
+    },
+    "court:song:lullaby": {
+      "title": "Nobody is asleep",
+      "step": "See how the lullabies are going",
+      "at": [49, 13],
+      "do": "word",
+      "folk": [
+        {"who": "settler_loras", "x": 49, "y": 13, "face": "down"},
+        {"who": "innkeeper", "x": 51, "y": 12, "face": "left"},
+        {"who": "settler_serra", "x": 47, "y": 14, "face": "right"}
+      ],
+      "lines": [
+        "I've been trying the lullabies out. By daylight. On Serra. She's asleep, standing up. Farmers can.",
+        "Is it too strong? I only used the first verse."
+      ],
+      "choices": ["Sing it softer", "Sing it to the goose"],
+      "ends": [
+        "Softer. (He whispers it.) ...Sela? SELA. Oh, no. That's the whole inn.",
+        "To the... (He thinks of his fingers.) From the other side of the river. With a good echo."
+      ],
+      "missed": "Loras tried a lullaby on the Upper Street. It took till seven to wake everybody up.",
+      "talk": {"innkeeper": "All my guests slept. They paid, they thanked me, and they slept again at breakfast."}
+    },
+    "court:wishes:lend": {
+      "title": "Forty-one wishes, drying",
+      "step": "See Mirelle's coins on the line",
+      "at": [38, 27],
+      "do": "word",
+      "folk": [
+        {"who": "settler_mirelle", "x": 38, "y": 27, "face": "down"},
+        {"who": "kid_pip", "x": 36, "y": 27, "face": "right"},
+        {"who": "villager_bram", "x": 35, "y": 26, "face": "right"}
+      ],
+      "lines": [
+        "Forty-one, dry, and all accounted for. But they've started asking me how their WISHES are doing. At three per cent.",
+        "Pip wished for a horse. By spring he'd be owed a horse and a hoof. What do I tell them?"
+      ],
+      "choices": ["Pay the interest in biscuits", "Tell them wishes take time"],
+      "ends": [
+        "(She does the sum twice.) One wish, one biscuit, every Friday. It's ruinous. ...They're smiling. Look at them.",
+        "(She tells Pip. Pip nods.) He says he's seven. He's got time. Nobody's ever said that to a bank."
+      ],
+      "missed": "Mirelle turned the wishes over at six, so they'd dry on both sides.",
+      "talk": {"settler_mirelle": "I had a look at one of the wishes. It was about me. It wasn't about money. I put it back in the water."}
+    },
+    "court:wishes:leave": {
+      "title": "A chair by the fountain",
+      "step": "Keep Mirelle company by the fountain",
+      "at": [38, 27],
+      "do": "word",
+      "folk": [
+        {"who": "settler_mirelle", "x": 38, "y": 27, "face": "down"},
+        {"who": "kid_nell", "x": 36, "y": 27, "face": "right"},
+        {"who": "elder", "x": 35, "y": 26, "face": "right"}
+      ],
+      "lines": [
+        "Sit down, Majesty. They're doing nothing. It's really quite... I've not added anything up since two o'clock.",
+        "One came in while I watched. The forty-second. Nobody had told me they make a sound."
+      ],
+      "choices": ["Throw one in yourself", "Ask what hers would be"],
+      "ends": [
+        "(Plink. She shuts her eyes, so as not to see how much it was.) I won't ask. I want to ask. I won't.",
+        "Mine? (A long time.) ...That somebody would sit down. (She moves her knitting.) That's two per cent of it already."
+      ],
+      "missed": "Mirelle sat with the wishes till seven. She says none of them did anything. She's going back tomorrow.",
+      "talk": {"settler_mirelle": "Forty-two, still wet, still there. I've never slept so well."}
+    },
+    "court:cushion:debt": {
+      "title": "The debtor will not sign",
+      "step": "See about the cat's papers",
+      "at": [34, 12],
+      "do": "word",
+      "folk": [
+        {"who": "shopkeeper", "x": 34, "y": 12, "face": "right"},
+        {"who": "prudence", "x": 36, "y": 13, "face": "left"},
+        {"who": "kid_nell", "x": 32, "y": 13, "face": "right"}
+      ],
+      "lines": [
+        "The papers are drawn up, Majesty! In three copies. The cat sat on the first and ate the corner of the second.",
+        "Prudence says a paw will do. The cat says nothing. We need a ruling. Or a fish."
+      ],
+      "choices": ["Use the fish", "Let it pay in mice"],
+      "ends": [
+        "(A sniff. A paw. A small grey print.) SIGNED! Eleven gold! ...Less one fish. Ten.",
+        "In mice? (Something lands on his shoe.) ...One. Ten to go. I shall need a smaller till."
+      ],
+      "missed": "The cat signed at six, by walking over everything. Odo has framed it.",
+      "talk": {"shopkeeper": "It pays on time, that cat. Every morning. On my pillow."}
+    },
+    "court:cushion:cat": {
+      "title": "By appointment",
+      "step": "See the new sign on Odo's door",
+      "at": [34, 12],
+      "do": "word",
+      "folk": [
+        {"who": "shopkeeper", "x": 34, "y": 12, "face": "right"},
+        {"who": "villager_ana", "x": 36, "y": 13, "face": "left"},
+        {"who": "kid_pip", "x": 32, "y": 13, "face": "right"}
+      ],
+      "lines": [
+        "'By appointment to the cat.' In gold letters! And now there's a queue, Majesty. They want to see if it's true.",
+        "Nobody's buying. They look at the cat. The cat looks at them. Do I charge?"
+      ],
+      "choices": ["Sell cushions like the cat's", "Let them look for nothing"],
+      "ends": [
+        "(He stares. He runs in. He runs out.) TWENTY orders! I've one cushion, and there's a cat on it!",
+        "For NOTHING. (His hand finds his heart.) ...The little one's laughing. Fine. Till seven. Then it's closing time for joy."
+      ],
+      "missed": "Half the village came to look at Odo's cat. It slept through its own opening.",
+      "talk": {"shopkeeper": "Best customer I've ever had. Never buys, never haggles, never leaves."}
+    },
+    "court:mother:carpet": {
+      "title": "Mother has arrived",
+      "step": "Meet Serra's mother at the barn",
+      "at": [73, 21],
+      "do": "word",
+      "folk": [
+        {"who": "settler_serra", "x": 73, "y": 21, "face": "right"},
+        {"who": "crowd_elder", "x": 75, "y": 22, "face": "left"},
+        {"who": "settler_fenn", "x": 71, "y": 22, "face": "right"}
+      ],
+      "lines": [
+        "(Whispering.) She's wiped her feet for ten minutes. She's asked which ROYAL family lives in the hay.",
+        "She wants to see the gallery. There's a ladder. Majesty, say something!"
+      ],
+      "choices": ["It's the finest gallery in the Reach", "Tell her it's a barn"],
+      "ends": [
+        "(The old lady goes up. A long quiet.) 'You can see the whole valley, Serra. Why didn't you SAY?'",
+        "(Silence.) 'I know it's a barn. I can smell a barn. I like the carpet.' ...She's hugging me. Is that allowed?"
+      ],
+      "missed": "Serra's mother inspected the barn until seven. She's moved one bale, and pronounced it a palace.",
+      "talk": {"settler_serra": "She writes to everybody about the gallery now. I've had to put up a rail."}
+    },
+    "court:mother:tea": {
+      "title": "Tea, and her own cup",
+      "step": "Go and take tea before the castle",
+      "at": [142, 20],
+      "do": "word",
+      "folk": [
+        {"who": "settler_serra", "x": 142, "y": 20, "face": "right"},
+        {"who": "crowd_elder", "x": 145, "y": 20, "face": "left"},
+        {"who": "mayor", "x": 140, "y": 21, "face": "right"}
+      ],
+      "lines": [
+        "She's brought her own cup, Majesty. And her own spoon. And a chair, in case. She's looking at yours.",
+        "She says a castle's very well, but who does the WINDOWS?"
+      ],
+      "choices": ["Ask for her recipe", "Offer her a window"],
+      "ends": [
+        "(She beams.) 'Butter. That's the recipe. The rest is manners.' ...She's never told ME that.",
+        "(She gets up, breathes on it, and polishes.) 'There. Now you can see out.' She's the happiest I've known her."
+      ],
+      "missed": "Serra's mother had tea without you. She did two windows, and left a note for the others.",
+      "talk": {"settler_serra": "She says you hold your cup properly. She's never said that of anybody. She's never said it of me."}
+    },
+    "court:saltmere:done": {
+      "title": "Brin is in no hurry",
+      "step": "See Brin off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "saltmere_brin", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I'm taking the news home, Majesty. But they'll ask what a capital is LIKE. I've only got a fisherman's words.",
+        "Bram's offered me his. They were all 'cheese'."
+      ],
+      "choices": ["Tell them it's loud", "Tell them they'd be welcome"],
+      "ends": [
+        "Loud. Ola will move here. (He thinks.) That might solve the bell AND the shouting.",
+        "(He takes off his cap.) All of them? There's a hundred and six, and the gulls. ...I'll say it slowly."
+      ],
+      "missed": "Brin left for Saltmere at six, with a cheese under each arm. 'So they know,' he said.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:saltmere:word": {
+      "title": "Brin is in no hurry",
+      "step": "See Brin off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "saltmere_brin", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I'm taking the news home, Majesty. But they'll ask what a capital is LIKE. I've only got a fisherman's words.",
+        "Bram's offered me his. They were all 'cheese'."
+      ],
+      "choices": ["Tell them it's loud", "Tell them they'd be welcome"],
+      "ends": [
+        "Loud. Ola will move here. (He thinks.) That might solve the bell AND the shouting.",
+        "(He takes off his cap.) All of them? There's a hundred and six, and the gulls. ...I'll say it slowly."
+      ],
+      "missed": "Brin left for Saltmere at six, with a cheese under each arm. 'So they know,' he said.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:blackiron:done": {
+      "title": "Garrick is in no hurry",
+      "step": "See Garrick off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "mines_garrick", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "Before I go, Majesty: the lads will want to know where the sky goes, over here. There's a lot of it.",
+        "I've been looking up since noon. I've a stiff neck. It's grand."
+      ],
+      "choices": ["Show him the weathervane", "Give him a day off"],
+      "ends": [
+        "It turns! By ITSELF! (He watches it three times round.) We'd have put a man on that.",
+        "A day? (He counts on his fingers.) I'd not know where to put it. ...By the river. I'd put it by the river."
+      ],
+      "missed": "Garrick walked home at six, looking up the whole way. He's only hit one tree.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:blackiron:word": {
+      "title": "Garrick is in no hurry",
+      "step": "See Garrick off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "mines_garrick", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "Before I go, Majesty: the lads will want to know where the sky goes, over here. There's a lot of it.",
+        "I've been looking up since noon. I've a stiff neck. It's grand."
+      ],
+      "choices": ["Show him the weathervane", "Give him a day off"],
+      "ends": [
+        "It turns! By ITSELF! (He watches it three times round.) We'd have put a man on that.",
+        "A day? (He counts on his fingers.) I'd not know where to put it. ...By the river. I'd put it by the river."
+      ],
+      "missed": "Garrick walked home at six, looking up the whole way. He's only hit one tree.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:mirefen:done": {
+      "title": "Pike is in no hurry",
+      "step": "See Pike off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "mire_pike", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I'm off home, Majesty. I only stood here a minute, to see what ground feels like when it doesn't move.",
+        "I've been standing since two. I keep waiting for the rest of it."
+      ],
+      "choices": ["Jump, it holds", "Give him a stone to take home"],
+      "ends": [
+        "(He jumps. Nothing happens. He jumps again.) ...Don't tell the ferry. She'd be hurt.",
+        "(He weighs it in his hand.) It'd sink. ...I'll put it by the bed. So there's one thing that stays."
+      ],
+      "missed": "Pike stood on the square till seven. He took a cobble home. He asked first. He asked the cobble.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:mirefen:word": {
+      "title": "Pike is in no hurry",
+      "step": "See Pike off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "mire_pike", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I'm off home, Majesty. I only stood here a minute, to see what ground feels like when it doesn't move.",
+        "I've been standing since two. I keep waiting for the rest of it."
+      ],
+      "choices": ["Jump, it holds", "Give him a stone to take home"],
+      "ends": [
+        "(He jumps. Nothing happens. He jumps again.) ...Don't tell the ferry. She'd be hurt.",
+        "(He weighs it in his hand.) It'd sink. ...I'll put it by the bed. So there's one thing that stays."
+      ],
+      "missed": "Pike stood on the square till seven. He took a cobble home. He asked first. He asked the cobble.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:greyhold:done": {
+      "title": "Mabel is in no hurry",
+      "step": "See Mabel off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "greyhold_mabel", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I've walked round your kitchens, Majesty. Very nice. Nobody's shouting. That's what's wrong with them.",
+        "I've an hour before the cart. Give me somebody who eats standing up."
+      ],
+      "choices": ["Give her Bram", "Let her teach the guard"],
+      "ends": [
+        "(One look. He sits. He CHEWS. He says thank you.) ...And elbows, young man. Lovely. I'll take him.",
+        "RIGHT, you lot! (Somewhere, four spoons are put down at once.) An hour's plenty."
+      ],
+      "missed": "Mabel left at six. The guard has eaten sitting down. They look shaken, and very well.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:greyhold:word": {
+      "title": "Mabel is in no hurry",
+      "step": "See Mabel off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "greyhold_mabel", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I've walked round your kitchens, Majesty. Very nice. Nobody's shouting. That's what's wrong with them.",
+        "I've an hour before the cart. Give me somebody who eats standing up."
+      ],
+      "choices": ["Give her Bram", "Let her teach the guard"],
+      "ends": [
+        "(One look. He sits. He CHEWS. He says thank you.) ...And elbows, young man. Lovely. I'll take him.",
+        "RIGHT, you lot! (Somewhere, four spoons are put down at once.) An hour's plenty."
+      ],
+      "missed": "Mabel left at six. The guard has eaten sitting down. They look shaken, and very well.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:frostgate:done": {
+      "title": "Gunnar is in no hurry",
+      "step": "See Gunnar off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "frost_gunnar", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I ought to be going up, Majesty. But it's warm here. On the OUTSIDE. I've taken off a coat. Then another coat.",
+        "There's a third coat. I don't know what's under it. It's been nine years."
+      ],
+      "choices": ["Take it off", "Keep it for the road"],
+      "ends": [
+        "(He does.) It's a waistcoat. A blue one. My wife made me that. ...Well, hello.",
+        "Wise. (He does it up again.) One ought to keep something back, for the spring."
+      ],
+      "missed": "Gunnar went back up at six, with his coats over his arm. He waved the whole way.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    },
+    "court:frostgate:word": {
+      "title": "Gunnar is in no hurry",
+      "step": "See Gunnar off on the square",
+      "at": [40, 31],
+      "do": "word",
+      "folk": [
+        {"who": "frost_gunnar", "x": 40, "y": 31, "face": "down"},
+        {"who": "villager_bram", "x": 37, "y": 31, "face": "right"},
+        {"who": "kid_nell", "x": 43, "y": 31, "face": "left"}
+      ],
+      "lines": [
+        "I ought to be going up, Majesty. But it's warm here. On the OUTSIDE. I've taken off a coat. Then another coat.",
+        "There's a third coat. I don't know what's under it. It's been nine years."
+      ],
+      "choices": ["Take it off", "Keep it for the road"],
+      "ends": [
+        "(He does.) It's a waistcoat. A blue one. My wife made me that. ...Well, hello.",
+        "Wise. (He does it up again.) One ought to keep something back, for the spring."
+      ],
+      "missed": "Gunnar went back up at six, with his coats over his arm. He waved the whole way.",
+      "talk": {"kid_nell": "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."}
+    }
+  }
+}

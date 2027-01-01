@@ -1,0 +1,4 @@
+# The ruler's afternoons' report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_afternoon(report)` in feature.gd.
+afternoon | whose afternoon it is today, whether it comes later, waits, is being played or is done and how well, then who is gathered where: goose:ban waits; here kid_pip@38,31 villager_bram@34,30

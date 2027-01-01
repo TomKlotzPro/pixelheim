@@ -1,0 +1,31 @@
+# Old Hessa's tale (features/tale_hessa): its flows, as in tools/flows.txt.
+# Offered at her shrine, the rug rolled back; said yes to, and three are cross.
+hessa-offered | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa --at 9,8 | tale=hessa:offered open=none | town story
+hessa-begun | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa --talk-to shrine_keeper --keys e,wait,e,wait,e,wait,down,wait,e,wait,e,wait,wait,wait | tale=hessa:first.* sulks=.*kid_pip.*seek:villager_ana open=none | town story
+hessa-later | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa --talk-to shrine_keeper --keys e,wait,e,wait,e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
+# Pip told it isn't his: it flies on. Nodded at, it stays; Nell, whose grudge is hers, the other way about.
+hessa-told-off | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 36,33 --walk r --keys e,wait,e,wait,down,wait,e,wait,e,wait,wait,wait,wait | tale=hessa:second.* sulks=.*seek:smith open=none | town story
+hessa-nodded | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 36,33 --walk r --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=hessa:first.* sulks=.*kid_pip.* open=none | town story
+hessa-hers | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 40,29 --walk r --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=hessa:first.* sulks=.*kid_nell.*seek:villager_ana open=none | town story
+hessa-soothed | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 40,29 --walk r --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=hessa:first.* sulks=kid_pip,villager_ana.* open=none | town story
+# Come for something else: their own talk, the cloud still over them.
+hessa-aside | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 40,29 --walk r --keys e,wait,e,wait,down,down,down,wait,e,wait | tale=hessa:first.* sulks=.*kid_nell.* open=dialogue_box | town story
+# Sela, over her counter, and by her tent before there is an inn.
+hessa-counter | --map town_inn --town-tier 4 --day 3 --hour 11:00 --tale hessa:second --at 8,4 --walk u --keys e,wait,e,wait,down,wait,e,wait,e,wait,wait,wait | tale=hessa:third.* open=none | rooms story
+hessa-french | --map town_cellar --town-tier 3 --day 3 --hour 11:00 --tale hessa:cloth --at 4,7 --walk u --keys e,wait overflow --lang fr | plate=.* overflow=0 | rooms lang
+# The last of them told off at night, still up for it: it settles on the hero.
+hessa-settles | --map town --town-tier 3 --day 3 --hour 22:30 --tale hessa:third --at 38,24 --walk u --keys e,wait,e,wait,down,wait,e,wait,e,wait,wait,wait,wait | tale=hessa:name.* sulks=hero.* plate=.*cross.about.a.bucket.* open=none | town story
+# Whose? A wrong name is asked again; the right one sends the hero down.
+hessa-wrong | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:name --talk-to shrine_keeper --keys e,wait,down,wait,e,wait,e,wait | tale=hessa:name.due open=dialogue_box | town story
+hessa-right | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:name --talk-to shrine_keeper --keys e,wait,down,down,down,down,wait,e,wait,e,wait | tale=hessa:cloth.* open=none | town story
+# Down the hatch, a shelf read, the cloth lifted; before its time it is only a cloth.
+hessa-down | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:cloth --at 7,7 --walk l --keys e,wait,wait,wait | map=town_cellar | town rooms
+hessa-label | --map town_cellar --town-tier 3 --day 3 --hour 11:00 --tale hessa:cloth --at 8,3 --walk u --keys e,wait | plate=.*It.hums.* | rooms story
+hessa-cloth | --map town_cellar --town-tier 3 --day 3 --hour 11:00 --tale hessa:cloth --at 13,3 --walk u --keys e,wait | tale=hessa:back.* plate=.*Give.back.tomorrow.* | rooms story
+hessa-cloth-early | --map town_cellar --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 13,3 --walk u --keys e,wait | tale=hessa:first.* plate=.*under.a.cloth.* | rooms story
+# Given back, played by the shrine.
+hessa-steps | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:back --at 8,7 --walk u --keys e,wait,e,wait,e,wait,e,wait,wait,wait,esc,wait,esc,wait,wait,wait,wait | tale=hessa:told | town story
+# Afterwards: what felled the hero last put down for a day, or left.
+hessa-jar | --map town_cellar --town-tier 3 --day 9 --hour 11:00 --tale hessa:told --hessa-felled slime --at 10,3 --walk u --keys e,wait,down,wait,e,wait,e,wait | jar=slime open=none | rooms combat
+hessa-jar-left | --map town_cellar --town-tier 3 --day 9 --hour 11:00 --tale hessa:told --hessa-felled slime --at 10,3 --walk u --keys e,wait,down,down,wait,e,wait,e,wait | jar= open=none | rooms combat
+hessa-jar-none | --map town_cellar --town-tier 3 --day 9 --hour 11:00 --tale hessa:told --at 10,3 --walk u --keys e,wait | jar= plate=.*about.the.hedge.* open=none | rooms combat

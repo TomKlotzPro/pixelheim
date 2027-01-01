@@ -1,0 +1,3 @@
+# « What the Dog Knows »'s harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--dog-nose | <n|last> | E on the village's dog, the sleeve in hand, and the hero on his heels till he has dug up n things, or the sixth alone; the report adds nose= | dog_nose | 407

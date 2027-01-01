@@ -26,7 +26,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 		var spawn := Homes.room(home).spawn
 		world.departure.use_portal({"kind": "map", "mapId": home, "x": spawn.x, "y": spawn.y})
 		return true
-	world.messages.flash(Homes.of(world.map.id)["reads"][_read(world, cell)["name"]])
+	world.messages.flash(Homes.read(world.map.id, _read(world, cell)["name"], GameState.progression.story_seen))
 	return true
 
 
@@ -39,6 +39,9 @@ static func _at(world: World, cell: Vector2i) -> Rect2i:
 
 static func _read(world: World, cell: Vector2i) -> Dictionary:
 	var reads: Dictionary = Homes.of(world.map.id).get("reads", {})
+	# The good chair is to be sat in, the evenings there is a play.
+	if world.map.id == PlayNight.ROOM and PlayNight.waits(GameState):
+		reads = {}
 	for piece: Dictionary in world.view.room.get("pieces", []) if not reads.is_empty() else []:
 		if reads.has(piece["name"]) and Homes.met(piece).has_point(cell):
 			return piece

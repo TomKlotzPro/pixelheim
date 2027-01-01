@@ -1,0 +1,18 @@
+{
+  "cheese_0": {"at": [662, 0, 24, 14], "frames": 1, "foot": [11, 13]},
+  "cheese_1": {"at": [686, 0, 24, 14], "frames": 1, "foot": [11, 13]},
+  "cheese_2": {"at": [324, 0, 24, 18], "frames": 1, "foot": [11, 17]},
+  "coil": {"at": [16, 0, 18, 28], "frames": 1, "foot": [8, 27]},
+  "egg": {"at": [798, 0, 10, 9], "frames": 2, "foot": [4, 8]},
+  "feather": {"at": [0, 0, 16, 33], "frames": 1, "foot": [6, 32]},
+  "goose_honk": {"at": [92, 0, 19, 23], "frames": 4, "foot": [10, 22]},
+  "goose_low": {"at": [492, 0, 32, 15], "frames": 4, "foot": [10, 14]},
+  "goose_stand": {"at": [168, 0, 19, 22], "frames": 4, "foot": [10, 21]},
+  "goose_walk": {"at": [244, 0, 20, 22], "frames": 4, "foot": [10, 21]},
+  "hammer": {"at": [34, 0, 19, 28], "frames": 1, "foot": [15, 27]},
+  "horseshoe": {"at": [53, 0, 18, 28], "frames": 1, "foot": [8, 27]},
+  "paper": {"at": [620, 0, 21, 15], "frames": 2, "foot": [9, 14]},
+  "prize": {"at": [71, 0, 21, 24], "frames": 1, "foot": [11, 23]},
+  "soup": {"at": [710, 0, 22, 14], "frames": 4, "foot": [10, 13]},
+  "wheel": {"at": [348, 0, 18, 18], "frames": 8, "foot": [8, 17]}
+}

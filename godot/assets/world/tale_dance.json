@@ -1,0 +1,9 @@
+{
+  "d": {"at": [396, 0, 15, 12], "frames": 1, "foot": [7, 6], "flat": true},
+  "l": {"at": [372, 0, 12, 15], "frames": 1, "foot": [6, 7], "flat": true},
+  "left_over": {"at": [0, 0, 78, 46], "frames": 1, "foot": [39, 23], "flat": true},
+  "r": {"at": [384, 0, 12, 15], "frames": 1, "foot": [6, 7], "flat": true},
+  "ring": {"at": [78, 0, 42, 30], "frames": 7, "foot": [21, 15], "flat": true},
+  "t": {"at": [426, 0, 19, 11], "frames": 1, "foot": [9, 5], "flat": true},
+  "u": {"at": [411, 0, 15, 12], "frames": 1, "foot": [7, 6], "flat": true}
+}

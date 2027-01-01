@@ -2,7 +2,8 @@ class_name HudMenu
 extends PanelContainer
 ## areas: screen
 ## The menu of screens, open over the book: every screen by its icon, its name
-## and its key, the points waiting to be spent counted beside it, and for a pad
+## and its key, the points waiting to be spent and the
+## better gear waiting to be worn counted beside it, and for a pad
 ## the skills and the quick slot it has no button for. The mouse, a finger, a pad or the arrows
 ## choose a line.
 
@@ -147,7 +148,7 @@ func toggle_menu() -> void:
 
 
 ## Its words and caps from the hero and the keys as they are (HudDock.refresh):
-## the points waiting to be spent, in all.
+## the points waiting to be spent and the gear to be worn, in all.
 func refresh_menu() -> int:
 	var hero := GameState.hero
 	var keys := GameState.settings.bindings
@@ -159,6 +160,8 @@ func refresh_menu() -> int:
 		line["cap"].visible = key != ""
 		# A whole tree's spare points are spent in Stats.
 		var waiting := hero.stat_points + (hero.skill_points if Skills.beyond_open(hero) else 0) if screen == "stats" else (hero.skill_points if screen == "skills" and Skills.tree_open(hero) else 0)
+		if screen == "inventory":
+			waiting = GameState.trade.better_waiting().size()
 		waiting_all += waiting
 		line["word"].text = Text.t(line["name"]) + ("  +%d" % waiting if waiting > 0 else "")
 		line["row"]["waiting"] = waiting > 0

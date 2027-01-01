@@ -186,7 +186,7 @@ func test_french_keeps_one_word_and_no_bare_names() -> void:
 	assert_false("Ensuite »" in catalogue or "(Ensuite," in catalogue or "Ensuite : %s" in catalogue, "no note calls the Next line « Ensuite »")
 	assert_false("officine" in catalogue, "Vex's is the distillerie on every line")
 	assert_eq(Text.t("Expand %s") % Text.t("Odo's Emporium"), "Agrandir : Bazar d'Odo")
-	assert_eq(Ailments.seen("burn") % Text.t("Orc Raider"), "Pillard orc brûle\u202f!")
+	assert_eq(Ailments.seen("burn") % Text.t("Orc Raider"), "Pillard orc\u202f: en feu\u202f!")
 	assert_false("messager" in Text.t("What would you put down, courier?"))
 	assert_true("voulez‑vous" in Text.t("A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?"), "a no-break hyphen")
 

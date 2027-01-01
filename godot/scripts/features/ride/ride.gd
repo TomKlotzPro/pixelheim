@@ -37,6 +37,8 @@ const LOOKS_AHEAD := 0.3
 ## Over the ground's own, and over every roof and crown.
 const SHADOW_Z := 30
 const Z := 60
+## Coming down further off than this, in cells, it says so.
+const ELSEWHERE := 3.0
 ## Where one steps off, from under its middle.
 const BESIDE := Vector2(0, 14)
 ## Its own drawings (tools/hand/dragon_flight.py): a row for each way it goes, and
@@ -356,7 +358,7 @@ func _kept_in(wanted: Vector2) -> Vector2:
 		else:
 			_draw_next(there)
 	# Over the village's walls it is in the village.
-	if world.map.id == Skyline.ROAD and Flight.village().grow(-2).has_point(cell) and _may_go_on("town"):
+	if Flight.over_village(world.map.id, cell) and _may_go_on("town"):
 		var way_in := Vector2i(0, 1) if absf(velocity.y) > absf(velocity.x) and velocity.y > 0.0 else Vector2i(int(signf(velocity.x)), 0) if absf(velocity.x) >= absf(velocity.y) else Vector2i(0, -1)
 		_cross({"map": "town", "cell": cell - Skyline.TOWN_AT}, way_in)
 	return wanted
@@ -396,7 +398,7 @@ func _cross(there: Dictionary, side: Vector2i) -> void:
 	if _next == null or _next.id != there["map"]:
 		_next = world.load_map(there["map"])
 	var place := _next
-	var over := _come_in(place, there["cell"], side)
+	var over := come_in(world.map.id, place, there["cell"], side)
 	var ground := _ground_of(place)
 	var stands := Flight.nearest(place, ground, Packs.cell_of(over))
 	if stands != Flight.NOWHERE and await world.go(place, stands, Passage.FLOWN):
@@ -409,6 +411,9 @@ func _cross(there: Dictionary, side: Vector2i) -> void:
 		reset_physics_interpolation()
 		world.last_player_position = over
 		world.camera_rig.cut()
+	else:
+		# Nowhere to stand over there: turned back, not at the line for ever.
+		velocity = -Vector2(side) * SPEED
 	_next = null
 	_leaves = Vector2i.ZERO
 	_shut_clouds(false)
@@ -416,13 +421,13 @@ func _cross(there: Dictionary, side: Vector2i) -> void:
 
 ## Where they come out over `place`: in from the side they left the last one by,
 ## clear of its edges.
-func _come_in(place: MapData, cell: Vector2i, side: Vector2i) -> Vector2:
+static func come_in(from: String, place: MapData, cell: Vector2i, side: Vector2i) -> Vector2:
 	var size := Vector2(place.size * MapView.TILE)
 	var low := Vector2(EDGE[Vector2i.LEFT], EDGE[Vector2i.UP]) + Vector2.ONE * 8.0
 	var high := size - Vector2(EDGE[Vector2i.RIGHT], EDGE[Vector2i.DOWN]) - Vector2.ONE * 8.0
 	var at := Packs.middle(cell).clamp(low, high)
 	# Before the village's walls, and over them, it is where it was.
-	if place.id == "town" or world.map.id == "town":
+	if place.id == "town" or from == "town":
 		return at
 	if side.x != 0:
 		at.x = low.x if side.x > 0 else high.x
@@ -474,7 +479,10 @@ func land() -> void:
 	_spot = spot
 	if spot == Flight.NOWHERE:
 		pet.speak()
+		world.messages.flash(Text.t("Nothing flat down there. It won't hear of it."))
 		return
+	if spot.distance_to(Packs.cell_of(position)) > ELSEWHERE:
+		world.messages.flash(Text.t("Not there, it says. It has seen a better place."))
 	_from = position
 	_to = Packs.middle(spot)
 	_pushed = velocity

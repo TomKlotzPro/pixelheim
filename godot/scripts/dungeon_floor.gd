@@ -42,6 +42,8 @@ const ENTRANCES := {
 	"east_arm": [2, 0, "", Vector2i(3, 6), [], 0],
 	"pillar": [1, 1, "all", null, [Vector2i(2, 2), Vector2i(3, 2)], 0],
 }
+## How many rows over its foot a pillar hides.
+const PILLAR_HIDES := 3
 ## The most rows an entrance grows either way.
 const ENTRANCE_GROWTH := 2
 const ENTRANCE_SALT := 52
@@ -275,8 +277,12 @@ static func _entrance(map: MapData, room: Rect2i, keep_clear: Array, seed: int) 
 		corners.append_array([shaped.position, Vector2i(shaped.end.x - 1, shaped.position.y)])
 	if cut in ["all", "south"]:
 		corners.append_array([Vector2i(shaped.position.x, shaped.end.y - 1), shaped.end - Vector2i.ONE])
+	# No row of pillars just below where a hero arrives: they would come in
+	# behind one, and it stands PILLAR_HIDES rows tall.
 	for pillar: Vector2i in shape[4]:
-		corners.append(shaped.position + pillar)
+		var row := shaped.position.y + pillar.y
+		if not keep_clear.any(func(kept: Vector2i) -> bool: return row > kept.y and row <= kept.y + PILLAR_HIDES and shape[4].has(Vector2i(kept.x - shaped.position.x, pillar.y))):
+			corners.append(shaped.position + pillar)
 	for cell: Vector2i in corners:
 		if cell not in keep_clear:
 			map.grid[cell] = "wall"

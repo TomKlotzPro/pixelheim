@@ -207,10 +207,11 @@ func stroked() -> void:
 		_ask()
 
 
+## Under its name, so what is told of it: the hero's own words read as its.
 func _ask() -> void:
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	var beside := pet.world.pet
-	box.npc = {"id": "lodger", "name": pet.called, "head": pet.head(), "lines": [Text.t("Come along?") if beside == null else Text.t("Come along? %s would stay here.") % beside.called]}
+	box.npc = {"id": "lodger", "name": pet.called, "head": pet.head(), "lines": [Text.t("(%s looks at you, then at the door.)") % pet.called if beside == null else Text.t("(%s looks at you, then at the door. %s would stay here.)") % [pet.called, beside.called]]}
 	box.choices = [Text.t("Come on, then"), Text.t("Stay by the fire")]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:

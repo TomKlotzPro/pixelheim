@@ -134,7 +134,8 @@ func test_the_visitors_look_like_no_one_in_town() -> void:
 	for keeper: Dictionary in MarketDay.keepers(Town.MAX_TIER):
 		assert_true(Figures.drawn(keeper["sprite"]), String(keeper["id"]))
 		var look := Figures.look_of(Figures.villager(keeper["sprite"]))
-		assert_false(seen.has(look), "%s and %s look alike" % [keeper["id"], seen.get(look, "")])
+		# Odette keeps her own stall: herself, not somebody like her.
+		assert_true(not seen.has(look) or keeper["id"] == "market_" + seen[look], "%s and %s look alike" % [keeper["id"], seen.get(look, "")])
 		seen[look] = keeper["id"]
 
 

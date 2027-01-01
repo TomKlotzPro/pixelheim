@@ -24,7 +24,12 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	if not Crowning.lives_in_castle(state.settlement):
 		return out
 	var feast := Banquet.coming(state)
-	if not feast.is_empty():
+	# At table, the evening is all there is: the captain sits there too, his
+	# report by the gate waits till he is back at it.
+	var at_table := not Banquet.on(state).is_empty()
+	if at_table:
+		out.append(_told("banquet", Banquet.on(state)["name"], Text.t("At table until eleven: they'd all like a word with you"), Banquet.on(state)["words"], "throne"))
+	elif not feast.is_empty():
 		var open := Banquet.due(state)
 		var step := Text.t("The great hall is open, and they're waiting for you") if open else Text.t("%s: a banquet in the great hall") % Banquet.when(feast["day"], state)
 		out.append(_told("banquet", feast["menu"]["name"], step, feast["menu"]["words"], "throne").merged({"due": feast["day"] == Banquet.today(state)}, true))
@@ -42,12 +47,16 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	if not hearing.is_empty():
 		var step := String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"]
 		out.append(_told("court", Text.t("The morning's audience"), step, Text.t("Each morning until noon, somebody brings you their troubles. Sit on the throne to hear them."), "throne").merged({"who": hearing["npc"]}, true))
+	var afternoon := Afternoons.waits(state)
+	if afternoon != "":
+		var row := Afternoons.about(afternoon)
+		out.append(_told("afternoon", row["title"], row["step"], Text.t("What you answered at court is going on in the village. They'd like you there, until seven."), "", Vector2i(int(row["at"][0]), int(row["at"][1]))).merged({"who": row["folk"][0]["who"]}, true))
 	if not Guard.report(state).is_empty():
 		var hire := Guard.one(Guard.CAPTAIN)
 		var captain: Dictionary = Npcs.by_id(hire["who"][0], [])
 		var post: Dictionary = captain["hired"]["as"]
 		var report := Bearing.at_place(Text.t("The night's round"), Text.t("%s has a report for you") % post["name"], post["mapId"], Vector2i(int(post["x"]), int(post["y"])))
-		out.append(report.merged({"row": "report", "who": captain["id"], "place": hire["post"], "detail": Text.t("Each morning the captain hands over whatever was found."), "due": true}, true))
+		out.append(report.merged({"row": "report", "who": captain["id"], "place": hire["post"], "detail": Text.t("Each morning the captain hands over whatever was found."), "due": not at_table}, true))
 	if Realm.joined(state.settlement).size() == Realm.places().size() and Realm.country(state.settlement).is_empty() and not Country.due(state):
 		out.append(_told("country", Text.t("Five villages, one crown"), Text.t("Sleep on it: all five have joined you"), Text.t("The mayor is writing a list of names. He won't say for what."), "bed_straw"))
 	for place: Dictionary in Realm.joined(state.settlement):

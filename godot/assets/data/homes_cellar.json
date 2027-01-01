@@ -1,0 +1,53 @@
+{
+  "about": "The homes of the folk (Homes): the cellar under Old Hessa's rug, by the shrine (features/tale_hessa stands its hatch).",
+  "homes": [
+    {
+      "id": "town_cellar",
+      "mapId": "town",
+      "door": [6, 7],
+      "enter": true,
+      "out": [7, 7],
+      "under": true,
+      "bare": true,
+      "name": "Hessa's cellar",
+      "floor": "stone",
+      "size": [16, 14],
+      "way": 8,
+      "shell": "cellar",
+      "sheet": "tale_hessa",
+      "yard": {"land": "mine", "dusk": 0.9, "door": -20, "things": []},
+      "pieces": [
+        ["wall_lamp", 6, 0, -4],
+        ["wall_lamp", 10, 0, -4],
+        ["broom_hessa", 2, 2],
+        ["jar_small", 4, 2],
+        ["stool_lantern", 6, 2],
+        ["jar_hum", 8, 2],
+        ["desk_empty", 10, 2],
+        ["jars_mayor", 3, 5],
+        ["jars_ana", 10, 5],
+        ["jars_goose", 3, 8],
+        ["jars_last", 10, 8],
+        ["jars_kids", 2, 11],
+        ["jars_maren", 5, 11],
+        ["jars_odo", 11, 11],
+        ["candles_three", 6, 8, 4],
+        ["candles_three_2", 10, 11, -5]
+      ],
+      "folk": [],
+      "reads": {
+        "jars_mayor": "\"The mayor. About the hedge.\" \"The mayor. The hedge again.\" \"The mayor. See above.\" Nineteen jars.",
+        "jars_ana": "\"Ana. About the dog.\" Fourteen jars. The fifteenth is the dog's. It's about Ana.",
+        "jars_goose": "\"The goose.\" The whole shelf. Somebody has put it behind two others, and turned it to the wall.",
+        "jars_last": "\"Bram. About the wall.\" \"The wall. About Bram.\" She must have had a slow evening.",
+        "jars_kids": "\"Pip, about Nell.\" \"Nell, about Pip.\" Both put down before supper, by the date. Still warm.",
+        "jars_maren": "Maren's. It doesn't say about what. It's the only shelf in here that has been dusted.",
+        "jars_odo": "\"Odo, about a ladder.\" \"Vex, about a ladder.\" They've been put as far apart as a shelf allows.",
+        "jar_hum": "\"Nobody's.\" It hums.",
+        "jar_small": "A very small one, with your name on it. \"Tired,\" it says. Nothing more. She has left room beside it.",
+        "broom_hessa": "Her broom has a label too. \"About the stairs.\"",
+        "stool_lantern": "Her stool, and the lantern she reads by. She comes down here to remember what people were like."
+      }
+    }
+  ]
+}

@@ -30,6 +30,8 @@ var lent := false
 const CALM_SECONDS := 10.0
 ## The mittens freeze no more than one foe in so long.
 const FREEZE_SECONDS := 6.0
+## Beside the bed in the castle's chamber, whichever bed it is by now.
+const CASTLE_BED := {"mapId": "castle_chamber", "x": 16, "y": 3, "facing": "down"}
 
 
 func _init(state: GameStateScript) -> void:
@@ -478,11 +480,13 @@ func sleep_till_morning() -> void:
 func wake_at_inn(region := "", by := {}, among_ours := false) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall(among_ours)
+	Hessa.felled(String(by.get("kind", "")), owner)
 	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
 	var said := wake_line(inn["woke"], inn["lost"], "" if keeper.is_empty() else Grudge.called(keeper))
 	if Keepsakes.purse_safe(owner) and owner.pack.gold > 0:
-		said = (Text.t("You wake at the inn, every coin still yours.") if inn["woke"] == "inn" else Text.t("You wake beside Sela's tent, every coin still yours.")) \
+		var still := {"inn": Text.t("You wake at the inn, every coin still yours."), "castle": Text.t("You wake in your own bed, every coin still yours.")}
+		said = still.get(inn["woke"], Text.t("You wake beside Sela's tent, every coin still yours.")) \
 				+ " " + Text.t("Nobody goes home from here with an empty purse.")
 	owner.message.emit(said)
 	return inn
@@ -492,7 +496,7 @@ func wake_at_inn(region := "", by := {}, among_ours := false) -> Dictionary:
 ## falls so too, PIX-504): where to wake (`waking`) and the gold `lost`.
 func fall(among_ours := false) -> Dictionary:
 	owner.settlement.bard_song = false
-	var inn := waking(owner.progression.prologue, Town.done_projects(owner.settlement))
+	var inn := waking(owner.progression.prologue, Town.done_projects(owner.settlement), Crowning.lives_in_castle(owner.settlement))
 	owner.make_whole()
 	# A fall doesn't wake the wilds (PIX-206): what was cleared stays cleared,
 	# and what was not is still out there. A night's rest wakes them.
@@ -507,12 +511,15 @@ func fall(among_ours := false) -> Dictionary:
 ## Where a fall wakes (PIX-347): {mapId, x, y, facing, woke}. On the Night
 ## of Ash before the gate, on the road where the night began (the courier
 ## hasn't come in yet); while the inn is rubble, beside Sela's tent on the
-## square, not on it; else the inn.
-static func waking(prologue: int, done: Array) -> Dictionary:
+## square, not on it; else their own bed in the `castle` once it is theirs, or
+## the inn.
+static func waking(prologue: int, done: Array, castle := false) -> Dictionary:
 	if prologue == Prologue.SCAVENGER or prologue == Prologue.GATE:
 		return Prologue.start().merged({"woke": "road"})
 	if Town.ashes_tent(done).x >= 0:
 		return Town.ashes_wake().merged({"mapId": "town", "woke": "tent"})
+	if castle:
+		return CASTLE_BED.merged({"woke": "castle"})
 	return Catalog._data()["innRest"].merged({"woke": "inn"})
 
 
@@ -527,6 +534,12 @@ static func wake_line(woke: String, lost: int, keeper := "") -> String:
 			if lost > 0:
 				return Text.t("You wake beside Sela's tent, %d gold lighter. What isn't banked is a fallen hero's to lose.") % lost
 			return Text.t("You wake beside Sela's tent, your cuts bound. She has patched up worse.")
+		"castle":
+			if keeper != "":
+				return Text.t("You wake in your own bed, %d gold lighter. %s has it: see the bounty board.") % [lost, keeper]
+			if lost > 0:
+				return Text.t("You wake in your own bed, %d gold lighter. What isn't banked is a fallen hero's to lose.") % lost
+			return Text.t("You wake in your own bed. Several people carried you here. None of them will say who dropped you.")
 	if keeper != "":
 		return Text.t("You wake at the inn, %d gold lighter. %s has it: see the bounty board.") % [lost, keeper]
 	if lost > 0:

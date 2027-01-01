@@ -37,6 +37,13 @@ const BED_NEAR := 5
 const BED_BESIDE := 2
 const BED_LEFT := 2.5 * MapView.TILE
 const NO_CELL := Vector2i(-1, -1)
+## From half so wide, it hides whoever it stands before, and looks for a place
+## where it doesn't: how much of its half hides them, and how far up it goes.
+const LARGE := 16.0
+const HIDES := 0.8
+const HIDES_UP := 32.0
+## So near the hero, it waits where it is when there is no such place.
+const WAITS_NEAR := 5.0 * MapView.TILE
 const FADES_S := 0.3
 ## A blow drawn back so long, a pounce sooner; when it lands and how long its
 ## picture is held; the leap it is thrown with, and how far past its own body
@@ -268,7 +275,7 @@ func _physics_process(delta: float) -> void:
 		_ahead = Vector2.from_angle(rotate_toward(_ahead.angle(), went.angle(), SWINGS * delta))
 	if grows():
 		return
-	if global_position.distance_to(hero) > LOST and not _abed:
+	if global_position.distance_to(hero) > LOST and not _abed and _bides() == NO_CELL:
 		come_up()
 	var fought := world.foes.in_fight(Foes.CALM_S)
 	_spent = _spent and fought
@@ -327,10 +334,17 @@ func _give_way(to: Vector2, delta: float) -> void:
 		global_position = global_position.move_toward(out, HURRY * delta)
 
 
+## Where it waits by itself, however far the hero goes in this room, or NO_CELL.
+func _bides() -> Vector2i:
+	return NO_CELL
+
+
 ## Where it goes beside a hero at `hero`: behind them, on the side it is on
 ## already, or the companion isn't, else the first of the others over open
 ## ground, never a way out; the foot of a bed, once they have stood by one.
 func _place(hero: Vector2) -> Vector2:
+	if _bides() != NO_CELL:
+		return Packs.middle(_bides())
 	if _by_bed != NO_CELL:
 		return Packs.middle(_by_bed)
 	hero = Packs.off_the_wall(world.map, hero)
@@ -344,10 +358,28 @@ func _place(hero: Vector2) -> Vector2:
 	var his := side.dot(world.companion.global_position - hero) if world.companion != null else 0.0
 	if his > 0.0 or (his == 0.0 and side.dot(global_position - hero) < 0.0):
 		side = -side
-	for spot: Vector2 in [hero + back * BEHIND + side * ASIDE, hero + back * BEHIND - side * ASIDE, hero + back, hero + side, hero - side]:
-		if not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
-			return spot
-	return hero + Vector2(0, -1)
+	var spots: Array[Vector2] = [hero + back * BEHIND + side * ASIDE, hero + back * BEHIND - side * ASIDE, hero + back, hero + side, hero - side]
+	var open := spots.filter(func(spot: Vector2) -> bool: return not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot))
+	if half >= LARGE:
+		for spot: Vector2 in open:
+			if _has_room(spot, hero):
+				return spot
+		if global_position.distance_to(hero) < WAITS_NEAR and _has_room(global_position, hero):
+			return global_position
+	return hero + Vector2(0, -1) if open.is_empty() else open[0]
+
+
+## Whether one so large stands at `spot` with its flanks off the furniture, and
+## before nobody: not the hero at `hero`, nor the folk.
+func _has_room(spot: Vector2, hero: Vector2) -> bool:
+	var flank := Vector2(half * HIDES, 0)
+	for row: Vector2 in [Vector2.ZERO, Vector2(0, -MapView.TILE)]:
+		if not Packs.walks_straight(world.map, spot + row - flank, spot + row + flank):
+			return false
+	var hides := func(who: Vector2) -> bool: return absf(who.x - spot.x) < flank.x + Packs.FEET.x / 2.0 and who.y > spot.y - HIDES_UP and who.y < spot.y + Packs.FEET.y
+	if hides.call(hero):
+		return false
+	return not get_tree().get_nodes_in_group("npcs").any(func(villager: Npc) -> bool: return not villager.away and hides.call(villager.global_position))
 
 
 ## At rest: it looks about, sits, then sleeps, up again for a fight.
@@ -393,7 +425,9 @@ func _bed_foot(within: int) -> Vector2i:
 			var cell := Vector2i(x, y)
 			if (world.map.tile_at(cell) != "bed" and not solid.call(cell)) or solid.call(cell + Vector2i.DOWN):
 				continue
-			for off: Vector2i in [Vector2i.DOWN, Vector2i(-1, 1), Vector2i.ONE, Vector2i.LEFT, Vector2i.RIGHT]:
+			# A large one would lie on whoever is in it: clear of the covers.
+			var clear := [Vector2i(0, 3), Vector2i(-1, 3), Vector2i(1, 3)] if half >= LARGE and not solid.call(cell) else []
+			for off: Vector2i in clear + [Vector2i.DOWN, Vector2i(-1, 1), Vector2i.ONE, Vector2i.LEFT, Vector2i.RIGHT]:
 				var foot := cell + off
 				if foot == here or not world.map.is_walkable(foot) or world.map.portals.has(foot):
 					continue
@@ -423,7 +457,11 @@ func in_reach() -> bool:
 ## Whether they have turned to it, for the prompt over it: it is always by.
 ## Not under the heart of a stroke: the prompt stood on it.
 func faced() -> bool:
-	return _still_for > 0.3 and not _going and not is_instance_valid(_heart) and world.player.facing.dot(world.player.global_position.direction_to(global_position)) > 0.7
+	return _still_for > 0.3 and not _going and not is_instance_valid(_heart) and ahead()
+
+
+func ahead() -> bool:
+	return world.player.facing.dot(world.player.global_position.direction_to(global_position)) > 0.7
 
 
 ## The hero's hand on it: its joy, and a little light.

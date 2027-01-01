@@ -32,7 +32,7 @@ func stepped(world: World) -> void:
 		_greeted.clear()
 		_said = -INF
 		_last = {}
-	if not _in_the_village(world) or not Regard.due(GameState.progression.story_seen) or world.foes.in_fight():
+	if not in_the_village(world) or not Regard.due(GameState.progression.story_seen) or world.foes.in_fight():
 		return
 	var feet := world.player.position
 	var near: Npc = null
@@ -50,7 +50,7 @@ func stepped(world: World) -> void:
 	if GameClock.since(_said) < Regard.WORD_S:
 		return
 	for words in Regard.words(id, GameState):
-		var at := _over(world, near, words)
+		var at := over(world, near, words)
 		if at != Vector2.INF:
 			_said = GameClock.played()
 			_last["said"] = words
@@ -60,7 +60,7 @@ func stepped(world: World) -> void:
 
 ## The town and its rooms by day or night, but the hero's own house, where the
 ## court has manners of its own; not on the story's two nights.
-static func _in_the_village(world: World) -> bool:
+static func in_the_village(world: World) -> bool:
 	return not RoomArt.at_home(world.map.id) and Catalog.place_name(world.map.id) == Catalog.place_name("town") \
 			and GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE
 
@@ -69,7 +69,7 @@ static func _in_the_village(world: World) -> bool:
 ## when it isn't clear there: another's head or mark, the hero, another word or
 ## the HUD (E's cap waits for a word by itself); nor over a mark of their own,
 ## which has more to say. It is kept for the next one then.
-static func _over(world: World, villager: Npc, words: String) -> Vector2:
+static func over(world: World, villager: Npc, words: String) -> Vector2:
 	if villager.mark_rank >= 0:
 		return Vector2.INF
 	var figure := villager.figure()

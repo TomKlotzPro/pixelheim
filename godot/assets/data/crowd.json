@@ -168,8 +168,9 @@
       "id": "crowd_reader",
       "sprite": "crowd_reader",
       "mapId": "town",
-      "x": 34,
+      "x": 33,
       "y": 22,
+      "lean": [7, 0],
       "face": "up",
       "pose": "task",
       "ages": [3, 4],
@@ -618,6 +619,48 @@
       "days": ["plain", "market", "fete"],
       "hours": [18, 22],
       "line": "There's ash in it. There's ash in everything. First time I haven't minded."
+    },
+    {
+      "id": "geraniums_visit_1",
+      "sprite": "lady_blue",
+      "mapId": "town",
+      "ages": [4, 4],
+      "needs": "tale:geraniums",
+      "days": ["market"],
+      "x": 37,
+      "y": 20,
+      "face": "up",
+      "pose": "idle",
+      "hours": [8, 9.5],
+      "line": "Hyacinthe is running things beautifully. I told him the others say so. They don't. They will."
+    },
+    {
+      "id": "geraniums_visit_2",
+      "sprite": "lady_blue",
+      "mapId": "town",
+      "ages": [4, 4],
+      "needs": "tale:geraniums",
+      "days": ["market"],
+      "x": 52,
+      "y": 11,
+      "face": "up",
+      "pose": "idle",
+      "hours": [9.5, 11],
+      "line": "I asked Leopold for something quiet. He gave me all nine verses of it."
+    },
+    {
+      "id": "geraniums_visit_3",
+      "sprite": "lady_blue",
+      "mapId": "town",
+      "ages": [4, 4],
+      "needs": "tale:geraniums",
+      "days": ["market"],
+      "x": 53,
+      "y": 19,
+      "face": "up",
+      "pose": "idle",
+      "hours": [11, 12.5],
+      "line": "Bertha's doing very well. I've asked the forge to be careful."
     }
   ]
 }

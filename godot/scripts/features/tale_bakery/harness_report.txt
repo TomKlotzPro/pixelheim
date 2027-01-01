@@ -1,0 +1,4 @@
+# One Night Off's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_ovens(report)` in feature.gd.
+ovens | the bakery's ovens on screen (batch, kneads, tends or done, and how many), the best night, and what stands before the bakery (table, table_both, table_asleep)

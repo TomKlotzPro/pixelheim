@@ -93,7 +93,8 @@
         "table_counting": "Eleven piles of five, and one of four. She leaves it the same room as the others.",
         "drawers": "One drawer in the hundred is yours. The slip in it says: \"Courier. In: one. Out: not yet.\"",
         "vault": "The strongroom made one loan last winter: a piece of coal, from Prudence to Prudence. It has been paid back."
-      }
+      },
+      "since": {"tale:duet": {"coin_box": "One coin, as flat as a leaf, on the velvet made for it. The label says: \"On leave from the theatre.\""}}
     },
     {
       "id": "town_baths",
@@ -202,6 +203,15 @@
         "boiler": "It hums in the mornings, four notes, always the same. So do you, lately. It sounds like half of something.",
         "pool": "It holds twelve. On Tuesdays it holds one, and on Wednesdays one other.",
         "pool_far": "It holds twelve. On Tuesdays it holds one, and on Wednesdays one other."
+      },
+      "since": {
+        "tale:duet": {
+          "clogs": "Six pairs of clogs. Hers and his are side by side now. One of his is on one of her hooks. It's being discussed.",
+          "slate_days": "Tuesday and Wednesday are rubbed out. Thursday: both. Somebody has underlined it, with a ruler.",
+          "boiler": "It hums in the mornings, four notes. Then it waits a little, as if somebody might answer.",
+          "pool": "It holds twelve. On Thursdays it holds two, and a screen that nobody has the heart to take down.",
+          "pool_far": "It holds twelve. On Thursdays it holds two, and a screen that nobody has the heart to take down."
+        }
       }
     }
   ]

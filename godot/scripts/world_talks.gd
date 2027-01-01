@@ -6,6 +6,9 @@ extends Node
 ## word (`talk`) - the night's, the story's, a question of theirs, else their
 ## own lines with the day's news round them - and what hearing it out leads to.
 
+## The bed a guest of the inn sleeps in.
+const INN_BED := Vector2i(2, 2)
+
 var interaction: Interaction
 var world: World:
 	get:
@@ -31,9 +34,10 @@ func meet(beside: Dictionary) -> void:
 		(beside["who"] as Npc).look_to(-(beside["side"] as Vector2i))
 		world.messages.flash(String(npc["line"]))
 		return
-	var quest_word := Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
+	var quest_word: bool = Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
 			or not GameState.posting.carried_for(id).is_empty() \
-			or not GameState.questing.letter_for(id).is_empty()
+			or not GameState.questing.letter_for(id).is_empty() \
+			or Tales.word(id, GameState).get("kind", "") == "beat"
 	var at_stall: bool = world.map.id == "town" and npc.has("stall") and npc["mapId"] == "town"
 	# A trader out in the Reach sells from their own pack.
 	var trader: String = npc.get("shop", "")
@@ -65,7 +69,7 @@ func meet(beside: Dictionary) -> void:
 		world.hud.hint("bank")
 	else:
 		var towards := -(beside["side"] as Vector2i)
-		if _changes_hands(id):
+		if changes_hands(id):
 			world.player.drawing.hold_out()
 			(beside["who"] as Npc).hold_out(towards)
 		else:
@@ -74,9 +78,9 @@ func meet(beside: Dictionary) -> void:
 
 
 ## Whether the next word with `id` hands something over: a letter, a piece of
-## the Post's or what a quest asked for.
-static func _changes_hands(id: String) -> bool:
-	return not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
+## the Post's or what a quest, or a tale, asked for.
+static func changes_hands(id: String) -> bool:
+	return Tales.word(id, GameState).has("item") or not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
 
 
 ## The keeper's counter, on `tab` when named (a station opens "Craft"), their
@@ -109,14 +113,6 @@ func talk(npc: Dictionary) -> void:
 	npc = _since_the_letters(npc)
 	if _relic_talk(npc, box):
 		return
-	# The shrine's keeper: what to forget, asked as a question,
-	# after her word on the hero's latest deed (a fall, put down).
-	if npc["id"] == Skills.FORGETTER:
-		var heard := counter_word(npc)
-		if heard != "":
-			npc = _saying(npc, [heard] + npc["lines"])
-		_ask_forgetting(npc, box)
-		return
 	# Bram's goodbye, when the hero came home before he could say it on the
 	# road, and his first word on coming along; asked again, it waits behind
 	# whatever else he has for them (_own_talk).
@@ -127,6 +123,16 @@ func talk(npc: Dictionary) -> void:
 			return
 		if _ask_along(npc, box, true):
 			return
+	if _tale_talk(npc, box):
+		return
+	# The shrine's keeper: what to forget, asked as a question,
+	# after her word on the hero's latest deed (a fall, put down).
+	if npc["id"] == Skills.FORGETTER:
+		var heard := counter_word(npc)
+		if heard != "":
+			npc = _saying(npc, [heard] + npc["lines"])
+		_ask_forgetting(npc, box)
+		return
 	if not _ask_evening(npc, box) and not _ask_choice(npc, box):
 		_own_talk(npc, box)
 
@@ -262,6 +268,31 @@ func _relic_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	return true
 
 
+## The beat of a tale that waits on them (Tales.word): its lines, and its answers
+## when it asks; heard out, the tale goes on. An errand they take back comes first.
+## Not under their own id: a talk with them takes the quest they offer as it closes
+## (Questing), and this one never said it.
+func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
+	var said := Tales.word(npc["id"], GameState)
+	if said.get("kind", "") != "beat" or not GameState.questing.quest_to_hand_in(npc["id"]).is_empty() \
+			or not Quests.pending_choice(npc["id"], GameState.progression.quests, GameState.pack.items).is_empty():
+		return false
+	var options: Array = said.get("choices", [])
+	if options.is_empty():
+		once_heard(Tales.go_on.bind(said["tale"], GameState))
+	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
+	# As their reply closes, not over it.
+	box.on_choice = func(index: int) -> void:
+		GameState.dialogue_closed.connect(func(_who: String) -> void:
+			Tales.choose(said["tale"], said["id"], options[index]["id"], GameState)
+			# A guess that missed is asked again there and then, « let me think » another time.
+			if said.has("again") and options[index].get("to", "") == said["id"]:
+				talk.call_deferred(npc), CONNECT_ONE_SHOT)
+	_open(box, _saying(npc, said["lines"]).merged({"id": "tale"}, true))
+	return true
+
+
 ## A quest that ends in a choice asks it now: its question, an
 ## answer for each key; leaving without one keeps it waiting. False when
 ## there is none to make.
@@ -284,6 +315,10 @@ func _ask_choice(npc: Dictionary, box: DialogueBox) -> bool:
 ## them out leads to: a screen of theirs, a quest taken or handed in.
 func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 	npc = _todays(npc)
+	# What they say of a tale under way takes their own lines' place.
+	var tale := Tales.word(npc["id"], GameState)
+	if tale.get("kind", "") == "talk":
+		npc = _saying(npc, tale["lines"])
 	# Folk talk about what the hero carries, did, or the sky first, each once:
 	# then their own lines again. Before any news, as it is
 	# told once and counts as heard when the talk opens.
@@ -304,6 +339,9 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		# talks before a first thing to do. The rest waits for the next word.
 		npc = _saying(npc, offer["ask"])
 		word = {}
+	elif not offer.is_empty() and npc["id"] == "elder":
+		# Her small talk waits for a day with nothing to ask.
+		npc = _saying(npc, ([] if word.is_empty() else [word["line"]]) + [offer["accepted"]])
 	elif not offer.is_empty() and String(offer.get("accepted", "")) != "":
 		npc = _saying(npc, npc["lines"] + [offer["accepted"]])
 	# One handed their quest says their thanks, and only that (Sela
@@ -311,12 +349,18 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 	# the wolf's tale, the thanks left to the plate).
 	var handed := GameState.questing.quest_to_hand_in(npc["id"])
 	if not handed.is_empty():
-		npc = _saying(npc, [Quests.thanks(handed, GameState.progression.hunted)])
+		# A thing found before it was asked for: the ask first, or their thanks
+		# and the pay came for an errand nobody had heard of (Sela's rum).
+		var ask: Array = [handed["accepted"]] if handed["objective"]["kind"] == "deliver" and not GameState.progression.quests.has(handed["id"]) else []
+		npc = _saying(npc, ask + [Quests.thanks(handed, GameState.progression.hunted)])
 		GameState.questing.thanked = handed["id"]
 	elif not word.is_empty():
 		word["heard"].call()
 	elif offer.is_empty() and npc["id"] == Company.data()["npc"] and _ask_along(npc, box, false):
 		return
+	if npc["id"] == "innkeeper" and world.map.id == "town_inn" and offer.is_empty() and handed.is_empty() and GameState.pack.gold >= GameState.upkeep.night_cost():
+		# Heard out, the bed she names is offered, as her tent's is.
+		once_heard(func() -> void: interaction.things.ask_night(Text.t("The bed"), INN_BED))
 	_open(box, npc)
 
 
@@ -343,12 +387,13 @@ func _todays(npc: Dictionary) -> Dictionary:
 	# waking, it made the night's plate three lines over the room).
 	var room := Letters.room_line(GameState.progression) if npc["id"] == "innkeeper" else ""
 	if room != "":
-		npc = _saying(npc, npc["lines"] + [room])
+		npc = _saying(npc, Array(npc["lines"]).slice(0, -1) + [room])
 	# The elder and the mayor always know what comes next.
 	if npc["id"] in ["elder", "mayor"]:
 		var next := MainQuest.hint(GameState.progression, GameState.settlement, npc["id"])
 		if next != "":
-			npc = _saying(npc, npc["lines"] + [next])
+			# Maren's news before her small talk: it came last, every time.
+			npc = _saying(npc, [next] + npc["lines"] if npc["id"] == "elder" else npc["lines"] + [next])
 	# The mayor says when market day is coming, or a feast, and when it has.
 	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, day) if npc["id"] == "mayor" else ""
 	if market == "" and npc["id"] == "mayor":
@@ -361,7 +406,7 @@ func _todays(npc: Dictionary) -> Dictionary:
 ## What `npc` says before their own lines, the first of: a wish on the new
 ## year's real night (NewYear), whose the piece in
 ## the hero's pack was, what they say once (Npcs.once_line), the name the
-## crown has been given (Epithet), a word on the
+## crown has been given (Epithet), a tale of theirs that is told, a word on the
 ## hero's latest deed, the rain
 ## or the night, the season (Almanac). {"line", "heard"}: `heard` marks it said, called only once
 ## it is; {} for none, nor on the two nights whose lines are the story's.
@@ -378,6 +423,10 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"]))}
+	# Of a tale told, the first word of the day.
+	var tale := Tales.word(id, GameState)
+	if tale.get("kind", "") == "after" and int(GameState.sky_told.get(Tales.KEY + id, -1)) != Gathering.day_of(GameState.world.steps):
+		return {"line": tale["lines"][0], "heard": func() -> void: GameState.sky_told[Tales.KEY + id] = Gathering.day_of(GameState.world.steps)}
 	# The name people have for the crown, new or changed (the first one asked says).
 	var named := Epithet.word(npc, GameState)
 	if not named.is_empty():
@@ -404,7 +453,8 @@ func _word_of(npc: Dictionary) -> Dictionary:
 func counter_word(npc: Dictionary) -> String:
 	var word := _word_of(npc)
 	if word.is_empty():
-		return ""
+		var tale := Tales.word(npc["id"], GameState)
+		return tale["lines"][0] if tale.get("kind", "") == "talk" else ""
 	word["heard"].call()
 	return word["line"]
 
@@ -451,6 +501,8 @@ func _ask_evening(npc: Dictionary, box: DialogueBox) -> bool:
 	box.npc = {"id": "evening", "name": npc["name"], "sprite": npc["sprite"], "lines": question["lines"]}
 	box.choices = [question["yes"], question["no"]]
 	box.replies = [question["yesLine"], question["noLine"]]
+	# One may say yes at once: Esc or the other is as near, and it costs nothing.
+	box.choice_focus = 0
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
 			FourGifts.call_everybody(GameState)

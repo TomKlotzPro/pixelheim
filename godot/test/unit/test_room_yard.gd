@@ -12,15 +12,20 @@ func _size(key: String) -> Vector2i:
 	return MapData.load_tiered(key.get_slice("@", 0), [], maxi(1, int(key.get_slice("@", 1)))).size
 
 
+## Every room but the den under the Town Hall, which has the dark round it.
+func _round() -> Array:
+	return RoomArt.layouts().keys().filter(func(key: String) -> bool: return key != NightGuard.ROOM)
+
+
 func test_every_room_has_its_yard() -> void:
-	for key: String in RoomArt.layouts():
+	for key: String in _round():
 		assert_true(RoomYard.LANDS.has(_plan(key)["land"]), "%s's land is one we lay" % key)
 		for look: String in (_plan(key).get("paving", {}) as Dictionary).values() + (_plan(key).get("court", []) as Array).slice(0, 1):
 			assert_has(Streets.LOOKS, look, "%s is paved in stones we have" % key)
 
 
 func test_its_things_stand_clear_of_the_walls_and_of_the_door() -> void:
-	for key: String in RoomArt.layouts():
+	for key: String in _round():
 		var size := _size(key)
 		var walls := Rect2(RoomYard.WALLS[0], RoomYard.WALLS[1], size.x * 16 - RoomYard.WALLS[0] - RoomYard.WALLS[2], size.y * 16 - RoomYard.WALLS[1] - RoomYard.WALLS[3])
 		var way := Rect2(int(RoomArt.layouts()[key].get("way", Homes.WAY)) * 16, walls.end.y, 16, RoomYard.REACH * 16)

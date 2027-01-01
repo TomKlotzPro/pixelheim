@@ -110,6 +110,14 @@ func hint_walk() -> void:
 		hint("walk")
 
 
+## The first find better than what the hero wears: it lay in the pack unseen.
+func hint_wear() -> void:
+	if hint_there("wear"):
+		hint("wear")
+	elif hud.world.messages.hint_up() == "wear":
+		hint_learnt("wear")
+
+
 ## The boards on the square, explained the first time the hero walks up.
 func hint_boards() -> void:
 	if hud.world.map.id != "town" or GameState.progression.prologue != Prologue.DONE:
@@ -153,7 +161,7 @@ func next_hint() -> void:
 ## as long as it hunts them. Once it falls, the hero gets away or the fight
 ## has gone on a while, the hint shows, if its moment lasts (hint_there).
 func hints_wait() -> bool:
-	if hud.world.messages.hint_up() != "" or hud.cards.card_up():
+	if hud.world.messages.hint_up() != "" or hud.cards.card_up() or hud.world.messages.chasing():
 		return true
 	return hud.world.foes.boss_hunting() != null and GameClock.played() - hud.world.foes.boss_noticed_at < BOSS_HINT_S
 
@@ -183,6 +191,8 @@ func hint_there(seen_id: String) -> bool:
 			return _in_sight(Town.bounty_board())
 		"post":
 			return _in_sight(Post.box_cell())
+		"wear":
+			return GameState.progression.prologue == Prologue.DONE and not GameState.trade.better_waiting().is_empty()
 		"ride":
 			return hud.world.player.aloft
 		"way_back":

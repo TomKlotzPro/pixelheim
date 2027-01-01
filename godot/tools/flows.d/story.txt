@@ -59,10 +59,10 @@ order-book | --map keep --delivered letter_hale --at 7,6 --walk u --keys e,e,e -
 order-book-shut | --map keep --at 7,6 --walk u --keys e --wait 0.3 | map=keep book=shut | rooms story
 order-book-open | --map keep --delivered letter_hale --at 7,6 --walk u | map=keep book=open | rooms story
 # Maren's letter to Aske at Liane's observatory, who opens her door: her
-# sums on her desk, read once, and the Next line moves on to her lantern
+# sums on her desk, read once, and the Next line moves on to the glass hall
 # (PIX-255, PIX-253 step 7).
 aske-letter | --map frostgate --ready letter_aske --talk-to frost_aske --keys e,e,e | map=frostgate open=none delivered=1 next=sums | story quest
-sums | --map observatory --delivered letter_aske --at 6,7 --walk u --keys e,e,e,e --wait 0.3 | map=observatory open=none next=lantern | rooms story quest
+sums | --map observatory --delivered letter_aske --at 6,7 --walk u --keys e,e,e,e --wait 0.3 | map=observatory open=none next=glass | rooms story quest
 # The fifth letter (PIX-253 step 8, PIX-257): with the four keepsakes home
 # Maren tells it all at the shrine and gives the fifth letter and her
 # promise; through the mountain's gate, open now, onto the road up to

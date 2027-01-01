@@ -203,6 +203,12 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			var in_hand := _found_first(quest)
 			entry = {"progress": progress, "done": false}
 			entries[quest["id"]] = entry
+			# What the giver hands over to work with, unless it's made already
+			# (three errands asked for reeds, one after another).
+			if progress < int(asked["count"]):
+				for item_id: String in quest.get("gives", {}):
+					owner.pack.add_item(item_id, int(quest["gives"][item_id]))
+					owner.pack_changed()
 			note_deliveries(false)
 			# Carried already (Bram's cheese, bought before he asked), it is ready,
 			# and the log says so as a brew's does: his plate said only « accepted ».
@@ -418,6 +424,26 @@ func choose(quest_id: String, option_id: String) -> String:
 		paid.append(Catalog.item_name(reward["itemId"]))
 	var done := Text.t("Quest complete: %s. %s.") % [quest["name"], ", ".join(paid)]
 	return done + ("\n" + level_line if level_line != "" else "")
+
+
+## What a tale pays as it ends (Tales.go_on): `reward`'s gold, XP and `item`, and
+## the plate's line, what was paid after `line`.
+func pay(reward: Dictionary, line: String) -> String:
+	var paid: Array[String] = []
+	var gold := owner.pack.earn(int(reward.get("gold", 0)))
+	if gold > 0:
+		paid.append("+" + Text.t("%d gold") % gold)
+	var level_line := owner.spoils.earn_xp(int(reward.get("xp", 0)))
+	if int(reward.get("xp", 0)) > 0:
+		paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
+	if reward.get("item", "") != "":
+		_give(reward["item"])
+		paid.append(Catalog.item_name(reward["item"]))
+	owner.pack_changed()
+	owner.save_now()
+	if not paid.is_empty():
+		line += " " + ", ".join(paid) + "."
+	return line + ("\n" + level_line if level_line != "" else "")
 
 
 ## A reward's thing into the pack: gear a piece of its own, anything else on

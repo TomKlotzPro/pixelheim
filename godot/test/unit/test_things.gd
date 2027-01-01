@@ -55,6 +55,7 @@ func _stand(map_id: String, full: bool) -> World:
 	world.hud.boss_bar.modulate.a = 0.0  # no fight on
 	world.night = Night.new()
 	world.night.world = world
+	world.folk = NobodyAbout.new()
 	world.interaction = Interaction.new()
 	world.interaction.world = world
 	return world
@@ -153,6 +154,12 @@ func test_a_hero_pushing_at_a_chest_does_not_slip_by_it() -> void:
 	assert_eq(hero.position.x, low.x)
 	assert_ne(hero.position.y, low.y, "open: round it")
 	world.free()
+
+
+## Nobody stands beside the hero: what E faces has E.
+class NobodyAbout extends Folk:
+	func beside() -> Dictionary:
+		return {}
 
 
 class HeldFoes extends Foes:

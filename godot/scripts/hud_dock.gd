@@ -206,6 +206,7 @@ func refresh() -> void:
 	_pad_shown = Controls.pad
 	skills_row.refresh_slots()
 	HudSlots.tag_key(menu_key, Controls.PAD_NAMES["dock_menu"] if _pad_shown else "")
-	# Points to spend are counted on the book, in wax, so they're never missed.
+	# Points to spend and gear to wear are counted on the book, in wax, so
+	# they're never missed.
 	points.visible = waiting > 0
 	points_label.text = "+%d" % waiting

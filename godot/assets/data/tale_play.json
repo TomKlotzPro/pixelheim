@@ -1,0 +1,169 @@
+{
+  "about": "How to read a tale: tale_last_bucket.json. The evening itself is play_evening.json's. A beat's `asks`: others than `with` who can be talked to for it, each with their own lines and choices.",
+  "id": "play",
+  "title": "The Courier, a Tragedy",
+  "who": "auberon",
+  "when": [{"kind": "townTier", "tier": 4}],
+  "order": 100,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "auberon",
+      "lines": [
+        "I've finished it! The great play of your life. All it lacks is a cast, a dragon and the middle.",
+        "I've asked everybody. Everybody says no to me. But they'd never say no to the BAG."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll find you a cast",
+          "line": "A Courier, a Maren and a dragon! Tonight, at seven! Get me people who can WEEP.",
+          "to": "courier"
+        },
+        {"id": "later", "label": "Another day", "line": "I'll go on rehearsing alone. I'm up to the part where I applaud.", "to": ""}
+      ]
+    },
+    {
+      "id": "courier",
+      "do": "talk",
+      "with": "kid_pip",
+      "text": "Cast the Courier: Pip, Odo or Prudence",
+      "hint": "Somebody has to be you. Ask one of the three. None of them will be any good at it.",
+      "lines": ["Be YOU? In the play? With a bag? Do I get to fight the goose?"],
+      "choices": [
+        {
+          "id": "pip",
+          "label": "You're the Courier",
+          "line": "YES! I'll stand on something! Nobody will notice! What do you say when you're scared? ...I'll say that!",
+          "to": "maren"
+        },
+        {"id": "pip_no", "label": "Let me think", "line": "Think about how good I'd be!", "to": "courier"}
+      ],
+      "asks": {
+        "shopkeeper": {
+          "lines": ["The leading part? Before a full house? All sitting down, with their purses on them?"],
+          "choices": [
+            {"id": "odo", "label": "You're the Courier", "line": "I accept. For art. (He's already filling the bag. Not with letters.)", "to": "maren"},
+            {"id": "odo_no", "label": "Let me think", "line": "Don't think too long. I've already had the posters valued.", "to": "courier"}
+          ]
+        },
+        "prudence": {
+          "lines": ["You, on a stage. How many steps? How many goblins? ...Five hundred exactly? May I check?"],
+          "choices": [
+            {
+              "id": "prudence",
+              "label": "You're the Courier",
+              "line": "(She writes it down.) \"Courier: one.\" I shan't act. I'll just make sure it's correct.",
+              "to": "maren"
+            },
+            {"id": "prudence_no", "label": "Let me think", "line": "Undecided: one. I'll leave the column open.", "to": "courier"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "maren",
+      "do": "talk",
+      "with": "shrine_keeper",
+      "text": "Cast Maren: Old Hessa, Perrine or the mayor",
+      "hint": "Maren has been asked. She said she'd done it once already.",
+      "lines": ["Act? At my age? I've a wonderful memory, you know. ...What was it you wanted?"],
+      "choices": [
+        {"id": "hessa", "label": "You're Maren", "line": "Maren! I know her well. I'll just be her. (A pause.) Which one is she?", "to": "dragon"},
+        {"id": "hessa_no", "label": "Let me think", "line": "Think about what, dear?", "to": "maren"}
+      ],
+      "asks": {
+        "perrine": {
+          "lines": ["(She's asleep on her feet, and kneading.) ...mm? A part? Is it lying down?"],
+          "choices": [
+            {"id": "perrine", "label": "You're Maren", "line": "...Maren. Yes. Nine pies, ten pies... (That was a yes. She's nodding.)", "to": "dragon"},
+            {"id": "perrine_no", "label": "Let me think", "line": "(She's nodding at that as well.)", "to": "maren"}
+          ]
+        },
+        "mayor": {
+          "lines": ["A woman of few words? I can do that. I've prepared eleven pages on it."],
+          "choices": [
+            {
+              "id": "mayor",
+              "label": "You're Maren",
+              "line": "The people will expect a speech. I shan't disappoint them. I never have. I've never been brief enough to.",
+              "to": "dragon"
+            },
+            {"id": "mayor_no", "label": "Let me think", "line": "Form a council. I always do.", "to": "maren"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "dragon",
+      "do": "talk",
+      "with": "villager_bram",
+      "text": "Cast the dragon: Bram, Osmund or Sela",
+      "hint": "It's a big head, two bed covers and a washing line. Somebody has to be frightening in it.",
+      "lines": ["A dragon. Do I have to do anything? Or can I just be there, in a dragon?"],
+      "choices": [
+        {
+          "id": "bram",
+          "label": "You're the dragon",
+          "line": "All right. Is there something solid up there? To lean on, I mean. I get tired, being big.",
+          "to": "evening"
+        },
+        {"id": "bram_no", "label": "Let me think", "line": "I'll be here. Against this.", "to": "dragon"}
+      ],
+      "asks": {
+        "osmund": {
+          "lines": ["On a stage, in front of everybody? I'd have to keep my eyes shut. They might not be ready."],
+          "choices": [
+            {
+              "id": "osmund",
+              "label": "You're the dragon",
+              "line": "I'll go by ear. Tell the Courier to hum. And tell me if I fall off anything.",
+              "to": "evening"
+            },
+            {"id": "osmund_no", "label": "Let me think", "line": "You think loudly. It's in D.", "to": "dragon"}
+          ]
+        },
+        "innkeeper": {
+          "lines": ["Something that comes out of nowhere and frightens people into eating? That's Tuesdays."],
+          "choices": [
+            {
+              "id": "sela",
+              "label": "You're the dragon",
+              "line": "Good. I'll bring buns. Nobody was ever properly frightened on an empty stomach.",
+              "to": "evening"
+            },
+            {"id": "sela_no", "label": "Let me think", "line": "Think while you eat. Sit.", "to": "dragon"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "evening",
+      "do": "own",
+      "text": "Take your chair at the playhouse, from seven in the evening",
+      "hint": "It's the one on two crates. The bell will ring down the avenue.",
+      "at": {"mapId": "town", "cell": [103, 20]},
+      "hours": [19, 22.5]
+    }
+  ],
+  "talk": {
+    "courier": {"auberon": ["My Courier! Somebody noble! Pip, Odo, Prudence, I'll take a tall broom if it can carry a bag."]},
+    "maren": {"auberon": ["Now my Maren! Hessa, Perrine, the mayor. She has nine words in it. What could happen to nine words?"]},
+    "dragon": {"auberon": ["And the dragon! Bram, Osmund, Sela. The costume's very large. It was two bed covers. It was MY bed."]},
+    "evening": {
+      "auberon": ["At seven! Your chair's on two crates. Unless somebody gives a banquet tonight. Nobody would DARE."],
+      "kid_pip": ["Everybody's going tonight! I've told the goose she CAN'T come. She looked at me."],
+      "gudrun": ["I'm going for the stage. If he rolls, I want to see it."]
+    }
+  },
+  "after": {
+    "auberon": ["Eleven bows! I'd rehearsed nine. The other two were real.", "The goose wants a dressing room. She's sitting in mine."],
+    "smith": ["That play? I cried. I'd paid."],
+    "kid_nell": ["The goose was robbed. She should have been in act four as well."],
+    "villager_ana": ["It was terrible. I'm going again."],
+    "settler_tomas": ["He changed everything that happened, and it was just like that."]
+  },
+  "kept": "Auberon played your life in four acts. The goose got the ovation. You got the chair.",
+  "reward": {"xp": 200, "gold": 60, "item": ""}
+}

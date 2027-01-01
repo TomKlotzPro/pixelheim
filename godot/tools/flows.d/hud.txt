@@ -31,7 +31,7 @@ talk-left | --map town_alchemist talk --keys esc,wait,e | open=dialogue_box | ro
 # window has it.
 boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play --lang en | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
 warden-fall-words | --map shafts_blackseam --at 28,14 --level 9 --warden 3 --wait 12.4 --zoom play | map=shafts_blackseam stood=1 bossbar=none hudclash=none | dungeon combat
-place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,e --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
+place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,e --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=[dw]\w+ toast= hudclash=none | dungeon travel combat
 # A fight begun under a place's card takes it down (PIX-601: « The Whispering
 # Forest » opened a step before Old Greymaw rose, and his name showed
 # through it): the step into the forest names it, the fireball wakes him,
@@ -91,3 +91,6 @@ reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_tr
 # level when it is well over the hero's.
 pelt-arrow | --map overworld --seen maren_tin --taken wren_leather --follow wren_leather --level 2 --at 62,44 --wait 0.5 --zoom play --lang en | nextsays=Wolf pelts brought \(0/2\).- The Whispering Forest, level 4 | gathering quest hud field
 trophy-cap | --map town_house --house-tier 2 --at 12,3 --keys w | cell=\(12, 3\) prompt=shown | rooms
+# A find better than what is worn is never left unseen: counted on the Menu's
+# book, told once, and the pack opens on it, so E wears it.
+better-told | --map town --town-tier 4 --at 30,24 --spare leather_cap inventory | open=inventory_screen hint=wear verdict=better 2 | screen

@@ -35,3 +35,4 @@ Tom's words behind it: a tree that fits the level, the class and the path; a fir
 `alone fight hurt kill --foe <id> --role <role> --path <step> --level <n> --roll 0.1 skilled --dock <names>`: say the six keys with `--dock`, or the strongest are left out. Two paths of a class stay within about 15 % of each other over one foe and a pack together; one may be better at the crowd, the other at the great foe. A mender who stands still loses.
 
 Harness: `cast --skill ice_armour --crowd 5` casts any skill by its English name, `--behind <seconds>` waits behind those called. Report fields: `casts`, `skillfx`, `summoned`, `summonedhelped`.
+- Mana by striking: `craft.rhythms.*.energy` in `combat.json`; a whole chain stays under the class's cheapest strike (`test_weapon_craft`).

@@ -26,7 +26,7 @@ var world: World:
 ## - on: whether one stands on a cell;
 ## - use: what E does with it there;
 ## - cap: the pixels E's cap stands over, an empty rect for no cap; a row
-##   without one wears it over its cell as drawn (_as_drawn);
+##   without one wears it over its cell as drawn (as_drawn);
 ## - later: it waits for morning on the Night of Ash, the rebuilding not begun
 ##   or spoken of: E says so, and no cap is worn;
 ## - wide: drawn three cells wide, and faced at either side too (`meant`).
@@ -96,7 +96,9 @@ var rows: Dictionary[StringName, Dictionary] = {
 	},
 	# The bounties on the named monsters.
 	&"bounty_board": {
-		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == Town.bounty_board(),
+		# With nothing on it, whoever stands by it has E (it took Hilda's).
+		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == Town.bounty_board() \
+			and (world.folk.beside().is_empty() or not Hunts.notices(GameState.questing.board_floors(), GameState.progression.hunted).is_empty()),
 		"use": func(_cell: Vector2i) -> void: world.add_child(preload("res://scripts/bounty_screen.gd").new()),
 		"later": true,
 		"wide": true,
@@ -113,18 +115,18 @@ var rows: Dictionary[StringName, Dictionary] = {
 	&"post_box": {
 		"on": func(cell: Vector2i) -> bool: return _post_box_at(cell) and GameState.posting.is_open(),
 		"use": _take_post,
-		"cap": _as_drawn.bind("post_box"),
+		"cap": as_drawn.bind("post_box"),
 	},
 	# On a post road a waystation's bench mends, and a signpost says its name.
 	&"bench": {
 		"on": func(cell: Vector2i) -> bool: return Routes.station_with("bench", world.map.id, cell, GameState.settlement) != "",
 		"use": _rest,
-		"cap": _as_drawn.bind("bench"),
+		"cap": as_drawn.bind("bench"),
 	},
 	&"signpost": {
 		"on": func(cell: Vector2i) -> bool: return Routes.signpost_at(world.map.id, cell, GameState.post) != "",
 		"use": _read_signpost,
-		"cap": _as_drawn.bind("signpost"),
+		"cap": as_drawn.bind("signpost"),
 	},
 	# A gate the story keeps shut says again what opens it.
 	&"gate": {
@@ -144,8 +146,10 @@ var rows: Dictionary[StringName, Dictionary] = {
 ## the core's.
 func takes(cell: Vector2i) -> StringName:
 	# With both hands full (KingsCount), nothing: his hoard's words took E
-	# where his things go back.
-	if world.player.carrying != null:
+	# where his things go back. Nor what a tale has the hero look at just now
+	# (features/tales/), nor what four children may be behind: the well, a board, a
+	# door are themselves again after.
+	if world.player.carrying != null or Tales.looked_at(world.map.id, cell, GameState) != "" or HideAndSeek.looks_behind(cell):
 		return &""
 	for kind in rows:
 		if rows[kind]["on"].call(cell):
@@ -194,7 +198,7 @@ func use(kind: StringName, cell: Vector2i) -> void:
 func cap_over(kind: StringName, cell: Vector2i) -> Rect2:
 	if rows[kind].has("later") and GameState.progression.prologue != Prologue.DONE:
 		return Rect2()
-	return rows[kind].get("cap", _as_drawn).call(cell)
+	return rows[kind].get("cap", as_drawn).call(cell)
 
 
 ## The cell of the thing meant by facing `cell`: its own, or the middle of one
@@ -233,7 +237,7 @@ func _over_lantern(cell: Vector2i) -> Rect2:
 
 ## A boss stands before its hoard: the cap sat on the boss all through the fight.
 func _over_hoard(cell: Vector2i) -> Rect2:
-	return Rect2() if world.hud.boss_bar.following() else _as_drawn(cell)
+	return Rect2() if world.hud.boss_bar.following() else as_drawn(cell)
 
 
 ## The book drawn on its table, else all a reading is read from: a wall's
@@ -255,7 +259,7 @@ func _over_ledger(cell: Vector2i) -> Rect2:
 ## `cell` with the furniture over the cells above it (a forge's chimney, a
 ## bed's head), or as tall as its `art` out of doors (HamletArt: a post box, a
 ## waystation's bench, a signpost).
-func _as_drawn(cell: Vector2i, art := "") -> Rect2:
+func as_drawn(cell: Vector2i, art := "") -> Rect2:
 	# A room's furniture stands taller than its cell: all of it, but never
 	# past the wall's own top, where the prompt would leave the room.
 	var stands: Rect2 = world.view.drawn_in(Rect2i(cell, Vector2i.ONE))

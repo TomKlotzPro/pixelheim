@@ -15,7 +15,7 @@ const FLOORS := ["seacave", "seacave_galleries", "seacave_grotto"]
 ## moves by accident. When one is meant to, look at it, then pin it anew.
 const PLANNED := {
 	"seacave_galleries": "65f03aaa70c5466b4f68fd41014e5c93", "shafts_gallery": "0c2a723f2d82274272e41684b00e1f32",
-	"cellars_crypt": "3b3d82565cfecbeeaf2870c58a61a61d", "vault_1": "a4365186d06769b53ea89b599f2c5e72",
+	"cellars_crypt": "27effe303571d1e5bd89dd6d92b111a8", "vault_1": "a4365186d06769b53ea89b599f2c5e72",
 	"vault_2": "576eb1ed4a749fbacca7b205f99840c0", "vault_3": "e9149c05b9ddefce41ee33261f1b7464",
 	"vault_4": "0ed1f33c28bb3643872f66a2e5fa4724", "vault_5": "37f30087759cd58592394b3e12ad5c6b",
 }

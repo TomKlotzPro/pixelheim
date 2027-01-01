@@ -87,7 +87,7 @@ def feast():
                 look(v)
     with open(os.path.join(data, 'npcs.json'), encoding='utf-8') as f:
         look(json.load(f))
-    return [looks[g] for g in guests]
+    return [looks[g] for g in guests] + ['snikt', 'snikt-small']  # he comes to Sela's table (tale_dinner)
 
 
 if __name__ == '__main__':

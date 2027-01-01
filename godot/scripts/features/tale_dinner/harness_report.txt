@@ -1,0 +1,2 @@
+# Snikt's dinner: `field | says`, its function `field_dinner(report)` in feature.gd.
+dinner | Snikt's dinner (--tale dinner): what he was taught, the lesson he has yet to show, how far his walk from the gate is and what was said last, what a lesson or the dinner says or that it asks, who sits at the inn's table, the biscuit on his chair, where the goblins' sign stands

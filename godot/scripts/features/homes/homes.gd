@@ -8,7 +8,7 @@ class_name Homes
 ## RoomsLayer draw it as any room, Folk stands who is home in it, and the
 ## feature beside this one answers E. Pure.
 
-const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds"]
+const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den"]
 ## A room's size and the column of its door when its row says nothing.
 const SIZE := [20, 12]
 const WAY := 8
@@ -30,6 +30,12 @@ static func all() -> Dictionary:
 					if who.has("bed"):
 						_beds[who.get("who", "")] = row["mapId"]
 	return _rows
+
+
+## Those with a door to knock at: not what lies `under` something, nor a `secret`
+## one, which only its tale opens.
+static func fronts() -> Array:
+	return all().keys().filter(func(id: String) -> bool: return not of(id).has("under") and not of(id).get("secret", false))
 
 
 static func has(map_id: String) -> bool:
@@ -147,6 +153,16 @@ static func _abed(map_id: String, cell: Vector2i) -> Dictionary:
 			var foot: Vector2 = bed["foot"]
 			return {"x": cells.position.x, "y": cells.position.y, "counter": reached, "lies_in": bed, "seat": [foot.x, foot.y - RoomArt.TILE]}
 	return {}
+
+
+## What E reads on the piece `name` of the home `map_id`: its row's `reads`, or the
+## line it has `since` something the story ledger has `seen`.
+static func read(map_id: String, name: String, seen: Array[String]) -> String:
+	var home := of(map_id)
+	for what: String in home.get("since", {}):
+		if what in seen and home["since"][what].has(name):
+			return home["since"][what][name]
+	return home["reads"][name]
 
 
 ## The cells where E meets `piece` of a room's plan: a hung one's on the wall's foot.

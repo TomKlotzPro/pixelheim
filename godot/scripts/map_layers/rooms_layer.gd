@@ -60,7 +60,7 @@ static func _plan_room(view: MapView) -> void:
 	var steps: Dictionary = GameState.household.improvements() if RoomArt.at_home(view.data.id) else {}
 	if RoomArt.at_home(view.data.id):
 		RoomArt.unbuilt(view.data.grid, steps)
-	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps.merged(FourGifts.laid(view.data.id, GameState)).merged(BanquetHall.laid(view.data.id, GameState)), Letters.shut_on(view.data.id, GameState.progression))
+	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps.merged(FourGifts.laid(view.data.id, GameState)).merged(BanquetHall.laid(view.data.id, GameState)).merged(SniktDinner.laid(view.data.id, GameState)), Letters.shut_on(view.data.id, GameState.progression))
 	LetterFrames.fill(view.room["pieces"], GameState.progression)
 	for cell: Vector2i in view.room["blocked"]:
 		view.data.grid[cell] = "wall"
@@ -71,7 +71,9 @@ static func _plan_room(view: MapView) -> void:
 static func _build_room(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
 	root.add_child(MapView.dark_beyond(data))
-	root.add_child(_yard(view, data))
+	# A room under the ground has none round it (the Night Guard's den).
+	if not (view.room["yard"] as Dictionary).is_empty():
+		root.add_child(_yard(view, data))
 	var frost := _stair_frost(view, data, root)
 	_lay_shell(root, view.room, frost)
 	for way: String in ["flat", "hung"]:
@@ -212,8 +214,8 @@ static func _shade(root: Node2D, piece: Dictionary, sheets: Dictionary) -> void:
 ## burns or lets the day in. A bed sorts by its head: whoever stands or wakes
 ## on its foot is drawn over it. The hero behind a tall piece is seen through
 ## it, but not through one with a flame, which is drawn by itself over the dark
-## (_burn): its candles hung in the air before them. A post hides all of them,
-## and its lantern does hang in the air.
+## (_burn): its candles hung in the air before them. A post or a pillar hides all of
+## them, and its lantern or its candle does hang in the air.
 static func furnish(view: MapView) -> void:
 	for piece: Dictionary in view.room["pieces"]:
 		if not FourGifts.still_to_come(piece, GameState):
@@ -235,7 +237,7 @@ static func _furnish(view: MapView, piece: Dictionary) -> void:
 		elif WorldArt.about(piece["family"], piece["name"]).has("far"):
 			root.position.y -= float(WorldArt.about(piece["family"], piece["name"])["far"])
 			still.position.y += float(WorldArt.about(piece["family"], piece["name"])["far"])
-		elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
+		elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or String(piece["name"]).begins_with("pillar_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
 			still.material = see_through_material()
 		_hang(root, piece)
 	else:

@@ -94,3 +94,17 @@ func test_its_great_fire_is_for_three_about_the_hero_and_once_a_fight() -> void:
 	(_world.foes as SomeFoes).fighting = false
 	pet._physics_process(TICK)
 	assert_false(pet._spent, "and another for the next fight")
+
+
+func test_grown_it_stands_before_nobody() -> void:
+	var pet := _beside("dragonet")
+	pet.wear(Pets.AGES - 1)
+	assert_gte(pet.half, Pet.LARGE)
+	_world.map = MapData.load_tiered("town_house", [], Crowning.CASTLE)
+	add_child(_world)
+	var hero := Packs.middle(Vector2i(19, 9))
+	for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		pet._ahead = way
+		assert_true(pet._has_room(pet._place(hero), hero), "the hero in sight, going %s" % way)
+	assert_false(pet._has_room(hero + Vector2(4, 8), hero))
+	remove_child(_world)

@@ -3,5 +3,5 @@
   "at": [6, 4],
   "side": 16,
   "frames": {"rest": [0, 2], "eat": [2, 2], "cup": [4, 2], "toast": [6, 2], "clap": [8, 2], "laugh": [10, 2], "talk": [12, 2], "nap": [14, 2]},
-  "who": ["mayor", "sela", "child", "maren", "bram", "pell", "loras", "guard_nan", "guard_odd", "guard_even", "perrine", "fenwick", "ana", "child_alt", "odo", "smith", "alchemist", "tomas", "mira", "wren", "guard_john", "iva", "wenna", "monk", "gudrun", "auberon", "hortense", "ulla", "osmund", "mirelle", "prudence", "hermit", "keeper", "serra", "fenn", "recruit_spear", "recruit_shield", "recruit_bow"]
+  "who": ["mayor", "sela", "child", "maren", "bram", "pell", "loras", "guard_nan", "guard_odd", "guard_even", "perrine", "fenwick", "ana", "child_alt", "odo", "smith", "alchemist", "tomas", "mira", "wren", "guard_john", "iva", "wenna", "monk", "gudrun", "auberon", "hortense", "ulla", "osmund", "mirelle", "prudence", "hermit", "keeper", "serra", "fenn", "recruit_spear", "recruit_shield", "recruit_bow", "snikt", "snikt-small"]
 }

@@ -253,8 +253,10 @@ static func next_tier_level(hero: HeroState) -> int:
 static func next_skills_note(hero: HeroState) -> String:
 	if hero.skill_points <= 0 or can_spend(hero):
 		return ""
+	# The page that asks for their path opens by itself, and has been answered
+	# by the time this is read.
 	if path_of(hero) == "" and Ranks.pending_tier(hero) == 1:
-		return Text.t("Choose your path: your next skills grow on it.")
+		return ""
 	var next := next_tier_level(hero)
 	return "" if next == 0 else Text.t("Next skills at level %d.") % next
 

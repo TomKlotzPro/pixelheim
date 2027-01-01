@@ -43,7 +43,9 @@ func update_nameplate() -> void:
 	const TILE := MapView.TILE
 	var near := {}
 	var best := 2.6 * TILE
-	for entry: Dictionary in ([] if hud.world.foes.in_fight() or hud.world.player.aloft else hud.world.view.door_signs):
+	for entry: Dictionary in ([] if hud.world.foes.in_fight() or hud.world.player.aloft or hud.world.messages.chasing() else hud.world.view.door_signs):
+		if entry.get("hushed", false):
+			continue
 		var at := Vector2(entry["door"] * TILE) + Vector2(TILE / 2.0, TILE / 2.0)
 		var distance: float = hud.world.player.position.distance_to(at)
 		if distance < best:

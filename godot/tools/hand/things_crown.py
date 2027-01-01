@@ -1,5 +1,6 @@
 """What the crown sets down where its people stand (Yards, the camps it freed): its standard, a rack of spears, what they eat,
 and the yard where forty recruits take turns with nine helmets. things.py packs them."""
+import royal_five
 from places_walls import CLOTHS
 from things_village import *
 
@@ -189,7 +190,46 @@ def rod_(n, a, b, t):
     n.line(a[0], a[1], b[0], b[1], C(O, t)); n.line(a[0] + 1, a[1], b[0] + 1, b[1], C(O, t - 1))
 
 
+# the Five as they went up, each where they climb: whose, the feet from the middle and from the plinth, the last in front
+CLIMB = (('oskar', -12, -19), ('liane', 9, -22), ('morvax', 19, -9), ('tam', -19, -4), ('maren', 2, -3))
+
+
+def five_in_bronze():
+    """The Five on the square, one piece of bronze: still climbing, on the last of the crag, Liane's lantern over them all."""
+    c, yy, xx = canvas(96, 120)
+    g, cx, b = 110, 48, 'oldcopper'
+    c.rect(cx - 26, g - 3, cx + 26, g, C(S, 3)); c.rect(cx - 26, g - 4, cx + 26, g - 4, C(S, 5)); c.rect(cx - 26, g, cx + 26, g, C(S, 1))
+    y = g - 15
+    c.rect(cx - 23, y + 3, cx + 23, g - 5, C(S, 3)); c.rect(cx - 23, y + 3, cx - 22, g - 5, C(S, 4)); c.rect(cx + 20, y + 3, cx + 23, g - 5, C(S, 2)); c.rect(cx - 23, y + 3, cx + 23, y + 3, C(S, 1)); c.rect(cx - 23, g - 5, cx + 23, g - 5, C(S, 1))
+    for x in (cx - 12, cx + 12):
+        c.rect(x, y + 4, x, g - 5, C(S, 2))
+    c.rect(cx - 25, y - 5, cx + 25, y - 1, C(S, 4)); c.rect(cx - 25, y - 5, cx + 25, y - 5, C(S, 5)); c.rect(cx - 25, y, cx + 25, y + 2, C(S, 3)); c.rect(cx - 25, y, cx + 25, y, C(S, 5)); c.rect(cx - 25, y + 2, cx + 25, y + 2, C(S, 1))
+    c.rect(cx - 8, y + 5, cx + 8, y + 9, C('gilt', 2)); c.rect(cx - 8, y + 5, cx + 7, y + 5, C('gilt', 4)); c.rect(cx - 7, y + 9, cx + 8, y + 9, C('gilt', 1))
+    for x0, x1, k in ((-6, -3, 6), (-1, 3, 6), (5, 6, 6), (-5, 0, 8), (2, 5, 8)):
+        c.rect(cx + x0, y + k, cx + x1, y + k, C('gilt', 0))
+    ink(c)
+    foot = y - 2
+
+    def crag(n):
+        for pts, t in (((-22, 0, -19, -9, -14, -18, -3, -20, 4, -13, 6, 0), 3), ((0, 0, 3, -18, 8, -23, 15, -20, 18, -10, 23, -8, 24, 0), 2), ((-24, 1, -23, -4, -14, -6, -8, 1), 4), ((-5, 1, -3, -4, 7, -5, 12, 1), 4)):
+            m = poly(n.h, n.w, [(cx + a, foot + k) for a, k in zip(pts[::2], pts[1::2])])
+            n.fill(m, b, t); n.fill(m & ~move(m, 1, 1), b, t + 1); n.fill(m & ~move(m, -1, -1), b, t - 1)
+    lay(c, crag)
+    for who, dx, dy in CLIMB:
+        body = royal_five.FIVE[who]()
+        was = body.c // 8 == RAMP[S]
+        # Cast in one: the stone's tones, a step down where they stand behind.
+        body.c = np.where(was, RAMP[b] * 8 + np.clip(body.c % 8 - (dy < -15), 0, 5), body.c)
+        c.shade(ellipse(c.h, c.w, cx + dx + 1, foot + dy, 9, 2) & (c.c // 8 == RAMP[b]), -1)
+        c.put(body, cx + dx - 32, foot + dy - 72)
+    # lit at dusk with the square's lamps
+    x, y = cx - 10, foot - 70
+    lamp = dict(key(**{b: '012345'}), g=(C(b, 3), C('flame', 2)), Y=(C('flame', 3), C('flame', 4)))
+    lay(c, lambda n: n.map(x, y, ['...4...', '..543..', '.54332.', '.gYYg1.', '.gYYg1.', '.gYYg1.', '.54332.', '..432..'], lamp))
+    return done(c, cx, flame=[x + 3, y + 4])
+
+
 def pieces():
     flags = {'standard_%s_%s' % (cloth, device): standard(cloth, device) for cloth in CLOTHS for device in BORNE}
     arms = {'%s_%s' % (draw.__name__, cloth): draw(cloth) for draw in (spear_rack, supply_crates) for cloth in CLOTHS}
-    return dict(flags, **arms, standard_crown=standard(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt())
+    return dict(flags, **arms, standard_crown=standard(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt(), five_in_bronze=five_in_bronze())

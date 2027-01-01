@@ -108,6 +108,11 @@ void fragment() {
 	float closes = sight * (0.72 + 0.62 * puff);
 	float white = smoothstep(closes * 0.42, closes * 1.2, far);
 	white = max(white, (0.34 + 0.3 * max(told, gust)) * smoothstep(0.5, 0.86, 0.45 * puff + 0.62 * wisp) * (1.0 - 0.75 * calm * (1.0 - smoothstep(16.0, 60.0, far))));
+	// A gust on its way: a wall of white rolls in from its side, and is on
+	// whoever stands in the middle of the view as it blows.
+	float from_side = (side < 0.0 ? on_screen.x : view_size.x - on_screen.x) / view_size.x;
+	float wall = told * 0.5 + 0.22 * (texture(noise, vec2(0.37, px.y / 150.0 + now * 0.21)).r - 0.5) + 0.12 * (wisp - 0.5);
+	float rolls = strength * min(told * 4.0, 1.0) * (1.0 - gust) * (1.0 - smoothstep(wall - 0.16, wall, from_side));
 	white *= strength;
 
 	// The fires, and the storm standing back from them.
@@ -128,6 +133,9 @@ void fragment() {
 	vec3 snow = WHITE * max(lit * 1.08, vec3(0.2));
 	c = mix(c, snow * (0.93 + 0.1 * puff), min(white, 0.97));
 
+	rolls = toned(rolls * (0.8 + 0.2 * smoothstep(0.3, 0.7, wisp)), 8.0, px);
+	c = mix(c, FLAKE * clamp(lit * 1.5, vec3(0.55), vec3(1.0)), 0.9 * rolls);
+
 	// The snow itself.
 	float flakes = 0.5 * driven(px, vec2(40.0, 4.0), vec2(9.0, 1.0), 190.0, 0.17, 1.0, 0.7, 3.0);
 	if (sheets > 1.5) {
@@ -139,8 +147,9 @@ void fragment() {
 	// The gust's, coming in over the view from its side.
 	float rush = max(gust, told);
 	if (rush > 0.0) {
-		float from = (side < 0.0 ? on_screen.x : view_size.x - on_screen.x) / view_size.x;
-		float in_yet = max(gust, 1.0 - smoothstep(told * 1.3 - 0.25, told * 1.3, from));
+		float in_yet = max(gust, 1.0 - smoothstep(wall - 0.1, wall + 0.04, from_side));
+		// And the rest of the air holds its breath.
+		flakes *= 1.0 - 0.75 * told * (1.0 - in_yet);
 		if (in_yet > 0.0) {
 			float share = in_yet * mix(0.4, 0.85, gust);
 			flakes *= 1.0 - 0.85 * in_yet;

@@ -26,9 +26,11 @@ What the hero becomes once the village is a City: ranks, a castle, a crown, a co
 | The castle's banquets (`Banquet`, `BanquetDay`) | `banquet.json`: menus, the kitchen's `hands`, the village's `talk` | signed for on the council table, laid at 17:00, open from 19:00 to 23:00, three days between two. Pictures: `tools/ledgers/banquet.py` then `facts.py`, `tools/hand/kitchen_day.py` |
 | A banquet's evening | `features/banquet/`: `BanquetHall` seats them, `FeastTable` lays the tables, `BanquetScene` plays it; words in `banquet_evening.json` | drawn by `furniture_banquet.py` and `folk_feast.py`; who is at table isn't at home nor on the square |
 | The realm on the map and in the journal | `MapCountry`, `JournalReign.entries` | a new kind of line in the Reign needs its `reign_<id>` stamp in `tools/journal_art.py` |
+| The ruler's afternoons | `assets/data/afternoons.json`, `scripts/state/afternoons.gd`, `scripts/features/afternoon/` | a play is a file of `plays/`; `--afternoon hearing:answer[,play|bot|told]` |
 
 Balance of a great camp: `--sent <camp> battle hurt kill skilled --roll 0.12 --reads 0.5 --drink key --potions greater_potion:3 --dice n` prints `[battle]`: aim at 8 or 9 wins in 10, 45 to 90 s, soldiers near a quarter. A small one, `--sent <id>:today battle`: 9 in 10, 30 to 60 s.
 
 A scene on the square needs `MarketDay.open` to give way to it, and gathers only villagers who pass `RevealScreen.comes`: a town redrawn that frame still holds the old ones.
 
 Harness: `--freed`, `--sent`, `--joined`, `battle`, `country`, `--country name:cloth:device`, `--epithet`, `--purse`, all with `--town-tier 4 --house-tier 4 --seen crowned,crown:king`. `--road <id>` brings a patrol, `--banquet <menu>:due` an evening at table. Report fields: `realm`, `posts`, `epithet`, `regard`, `road`.
+- A commission seen in the village is a row of `Yards.WORKS` by its id.

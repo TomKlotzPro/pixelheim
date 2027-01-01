@@ -15,7 +15,7 @@ func spawn_for(data: MapData) -> void:
 	var folk := folk_of(data)
 	_keep_off = still(folk)
 	for npc: Dictionary in folk:
-		_stand(npc)
+		stand_one(npc)
 
 
 ## Where those of `folk` (folk_of) who stand put all day stand, cell ->
@@ -33,15 +33,20 @@ static func still(folk: Array) -> Dictionary:
 ## Who lives on this map now: tier-gated townsfolk and recruits; in somebody's
 ## home (Homes), who of them has gone in, and its own.
 func folk_of(data: MapData) -> Array:
+	var folk: Array
 	if Homes.has(data.id):
 		var street := Homes.outside(data.id)
-		return Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
-	return _living(data.id)
+		folk = Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
+	else:
+		folk = _living(data.id)
+	for feature in Features.all():
+		folk = feature.placed(folk, data.id)
+	return folk
 
 
 func _living(map_id: String) -> Array:
 	var day := Gathering.day_of(GameState.world.steps)
-	var folk := on(map_id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day)
+	var folk := TaleLamp.placed(on(map_id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day), GameState)
 	# Someone out from the village to see a healed lamp (PIX-324).
 	var out_to_see := Lamps.visitors(Lamps.now(map_id), day)
 	if Company.walks_on(map_id, GameState.progression):
@@ -51,11 +56,17 @@ func _living(map_id: String) -> Array:
 	folk.append_array(out_to_see)
 	# Those a banquet has in the castle's kitchen today.
 	folk = BanquetDay.placed(folk, map_id, GameState)
+	# The bakery's sisters at their table, or at the market.
+	folk = BakeryTable.placed(folk, map_id)
+	# The two of the duet, and who listens (Duet).
+	folk = Duet.placed(folk, map_id, GameState)
 	# Someone by the road today (PIX-625), away from home while they wait,
 	# those at the crown's court this morning, by the Frostgate's fires, at the
 	# evening of the four gifts and at the castle's banquet.
 	folk = Court.placed(WaysideMoments.placed(folk, map_id, WaysideMoments.today()), map_id, GameState)
-	return BanquetHall.placed(FourGifts.placed(Climb.placed(folk, map_id, GameState.progression), map_id, GameState), map_id, GameState)
+	folk = BanquetHall.placed(FourGifts.placed(Climb.placed(folk, map_id, GameState.progression), map_id, GameState), map_id, GameState)
+	# And those the ruler's afternoon has gathered somewhere in the village.
+	return Afternoons.placed(SniktDinner.placed(folk, map_id, GameState), map_id, GameState)
 
 
 ## Whether folk of map `map_id` are home for the night: after dark, but a festival
@@ -122,7 +133,7 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	folk = Choices.seated(folk, map_id, progression, market)
 	# The nameless ones, who keep the stalls, sit, talk and dance.
 	if progression.prologue == Prologue.DONE and progression.bells == Bells.NONE:
-		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement) + Keepsakes.home(progression.story_seen), market, festival,
+		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement) + Keepsakes.home(progression.story_seen) + Tales.ledger(progression.story_seen), market, festival,
 			Almanac.season(day) if Almanac.out(progression, settlement) else "", Almanac.feast(progression, settlement, day) != "")
 	# And those who come to this room of the town's for the evening.
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
@@ -135,14 +146,14 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 ## The villager `npc` in by the map's door, or out by one `at` a cell of it, for
 ## the place they have here.
 func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
-	var villager := _stand(npc)
+	var villager := stand_one(npc)
 	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
 	return villager
 
 
 ## The villager `npc` (folk_of) made and stood at home.
-func _stand(npc: Dictionary) -> Npc:
+func stand_one(npc: Dictionary) -> Npc:
 	var villager: Npc = preload("res://scripts/npc.gd").new()
 	villager.world = world
 	villager.data = npc
@@ -218,7 +229,7 @@ func _process(delta: float) -> void:
 		return
 	var came: Array[Npc] = []
 	for i in mini(COME_A_FRAME, _arriving.size()):
-		came.append(_stand(_arriving.pop_front()))
+		came.append(stand_one(_arriving.pop_front()))
 	keep_hours(true)
 	for villager: Npc in came:
 		_come.call(villager)
@@ -256,12 +267,14 @@ const REACH := 28.0
 
 
 ## The villager beside the hero (Npcs.beside), with who: the one standing
-## there; or {}.
+## there; or {}. One the hero isn't facing leaves E to the dragon they have
+## turned to, to get on it.
 func beside() -> Dictionary:
 	var occupied := {}
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		if not villager.away:
+		# Nobody in the ruler's afternoon has eyes for anything else while it goes on.
+		if not villager.away and not (villager.unmarked and villager.data.get("afternoon", false)):
 			# One lying under a beam, by the hand they hold out as well.
 			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
 			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
@@ -271,9 +284,29 @@ func beside() -> Dictionary:
 				occupied[cell] = villager.data
 				standing[cell] = villager
 	var found := Npcs.beside(occupied, world.player_cell, Vector2i(world.player.facing))
+	if found.is_empty():
+		return _over_desk()
 	if not found.is_empty():
+		if Vector2(found["side"]).dot(world.player.facing) <= 0.0 and world.pet != null and Ride.carries(world.pet) and world.pet.in_reach() and world.pet.ahead():
+			return {}
 		found["who"] = standing[found["cell"]]
 	return found
+
+
+## The one behind the desk the hero faces, a piece of a room one or two cells
+## deep (Brin at his ledger said nothing from where a visitor stands), as
+## Npcs.beside has it; or {}.
+func _over_desk() -> Dictionary:
+	var facing := Vector2i(world.player.facing)
+	var at := world.player_cell + facing
+	for _deep in 2:
+		if at not in world.view.room.get("blocked", []) and world.map.tile_at(at) != "counter":
+			return {}
+		at += facing
+		for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+			if not villager.away and villager.cell == at:
+				return {"npc": villager.data, "cell": at, "side": facing, "who": villager}
+	return {}
 
 
 ## The village's hours (PIX-149): lamps and windows lit at night, and the
@@ -340,8 +373,12 @@ func keep_hours(arriving := false) -> void:
 			continue
 		if not _has_home(villager.data, map.id) and not id.begins_with("worker_"):
 			continue
+		# Somewhere else for a tale (`hours` of nothing), not back with the hour: Nell was
+		# also by the river while she trailed behind whoever had found her.
+		if villager.data.get("hours", []) == [0, 0]:
+			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
-		var lesson := School.lesson(id, GameState.settlement, minute) if map.id == "town" and not night and not gathering else {}
+		var lesson := School.lesson(id, GameState.settlement, minute).merged(Hessa.visit(id, GameState)) if map.id == "town" and not night and not gathering else {}
 		var evening: Vector2i = lesson.get("cell", Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
 		var gone := night and evening == Npc.NOWHERE \
 			and (id not in waited or Evenings.out(villager.data, GameState.progression, GameState.settlement, GameState.world.steps))

@@ -1,0 +1,3 @@
+# Ulla's dance's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--dance | <well|badly> | Ulla's dance (--tale dance:lesson_1, E on her) danced by itself, every step on its beat or every other one wrong; the report adds dance=

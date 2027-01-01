@@ -79,7 +79,7 @@ func _look_ahead(faced: Vector2i) -> Array:
 		var kind := interaction.things.takes(faced)
 		_look = [kind, _prompt_target(faced, kind), faced]
 		if kind == &"" and not (_look[1] as Rect2).has_area():
-			var by := interaction.things.at_hand()
+			var by := interaction.at_hand()
 			if by != Things.NOWHERE:
 				kind = interaction.things.takes(by)
 				_look = [kind, _prompt_target(by, kind), by]
@@ -105,6 +105,15 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 	_beat = beat
 	if world.player.aloft:
 		prompt_label.visible = false
+		return
+	if world.player.chasing != null:
+		_prompt_on(null)
+		var it: Variant = world.player.chasing.prompt()
+		if it == null:
+			prompt_label.visible = false
+		else:
+			_fresh_key()
+			_show_at(spot_over(it, prompt_label.size, _hero_drawn()))
 		return
 	var water := interaction.water_beside()
 	# The well with the bucket full has no more to give (its prompt stayed).

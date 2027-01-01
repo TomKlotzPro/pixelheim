@@ -1,0 +1,3 @@
+# The cheese's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--cheese | <how well>[@<what>] | in town with --tale cheese:chase (or cheese:told, the race): the wheel pushed and run after along the streets, that share of the time (1: always), to its end and Bram's word, or as far as what it meets (stone, mayor, stall, line, uphill, bridge) | cheese | 139

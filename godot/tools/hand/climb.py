@@ -104,18 +104,29 @@ def bank(corners, seed):
     return c, dict(foot=[0, UP], cell=[x0, y0])
 
 
-def wand():
-    """Cut to a man's height the first winter. They have been cutting longer ones since."""
-    c, yy, xx = canvas(30, 40)
-    g = 35
-    lay(c, lambda n: rod(n, [(9, g), (11, 7)], .9, 'umber', 3))
-    rag = Cel(c.w, c.h)
-    rag.map(12, 7, ['aab.........', 'aaabbb..bb..', '.abbbbaabbb.', '..bbccbbbbbb', '....c..ccbb.', '..........c.'], key(wine='.cba'))
+RAG = ['aab.........', 'aaabbb..bb..', '.abbbbaabbb.', '..bbccbbbbbb', '....c..ccbb.', '..........c.']
+RAG_UP = ['....b.', '...ab.', '..aab.', '..abbb', '.aabbc', '.abbc.', 'aabbc.', 'abbb..', 'aabbb.', '.abbbc', '.aabbc', '..abc.', '.aabc.', '.abbc.']
+
+
+def wand(way):
+    """Cut to a man's height the first winter. They have been cutting longer ones since. Its rag flies the `way` the road goes from there
+    (-1 west, 1 east, 0 on up the pass): whoever is lost reads it as an arrow, so it is one."""
+    c, yy, xx = canvas(34, 46)
+    g = 41
+    x, top = (22 if way < 0 else 11), (13 if way else 18)
+    tip = x + (way or .5) * 2
+    lay(c, lambda n: rod(n, [(x, g), (tip, top)], .9, 'umber', 3))
+    rag, tip = Cel(c.w, c.h), int(tip)
+    rows = RAG_UP if way == 0 else RAG if way > 0 else [row[::-1] for row in RAG]
+    at = (tip - 2, top - 13) if way == 0 else (tip + 1 if way > 0 else tip - 12, top)
+    rag.map(at[0], at[1], rows, key(red='.cba'))
     ink(rag); c.put(rag, 0, 0)
-    c.rect(10, 5, 12, 5, C('snow', 5)); c.rect(10, 6, 11, 6, C('snow', 4))
-    drift(c, 4, 15, g, 3)
+    if way:
+        c.rect(tip - 1, top - 2, tip + 1, top - 2, C('snow', 5)); c.rect(tip - 1, top - 1, tip, top - 1, C('snow', 4))
+    drift(c, x - 5, x + 6, g, 3)
     c.c[g + 1:] = -1
-    return stand(c, 9, [1, 1], soil='snow', sway=[[12, 6, 14, 9]])
+    box = [tip - 3, top - 14, 8, 14] if way == 0 else [tip + 1 if way > 0 else tip - 13, top - 1, 13, 9]
+    return stand(c, x, [1, 1], soil='snow', sway=[box], **({'rooted': True} if way == 0 else {}))
 
 
 # The flame in the lantern, whole to all but gone, three frames of each: it stands higher than its glass while it is strong.
@@ -134,7 +145,7 @@ def flame(rows):
 
 
 def pieces():
-    out = {'cairn': cairn(False), 'cairn_lit': cairn(True), 'wand': wand()}
+    out = {'cairn': cairn(False), 'cairn_lit': cairn(True), 'wand': wand(1), 'wand_west': wand(-1), 'wand_up': wand(0)}
     for i, corners in enumerate(lines()):
         out['bank_%d' % i] = bank(corners, 3 + i * 8)
     for size, frames in FLAMES.items():

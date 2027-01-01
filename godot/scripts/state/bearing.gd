@@ -31,6 +31,11 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var entry: Dictionary = progression.quests.get(progression.tracked, {})
 		if not quest.is_empty() and not entry.is_empty() and not entry.get("done", false):
 			return Gates.detour(of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
+		# A villager's tale (Tales); while it waits for a morning, the story leads.
+		var told := progression.tracked.trim_prefix(Tales.KEY)
+		var tale := Tales.lead(told, GameState)
+		if not tale.is_empty() and Tales.mornings(told, GameState) == 0:
+			return Gates.detour(tale, progression, settlement, items, discovered).merged({"row": tale["row"]})
 		# A notice on the bounty board, followed while its quarry lives.
 		var named := Hunts.named(progression.tracked)
 		if not named.is_empty() and Hunts.on_board(named) and Hunts.status(named, board_floors(progression, settlement), progression.hunted) == "wanted":
@@ -43,13 +48,16 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 	return story if not story.is_empty() else after(progression, settlement, items, discovered, post, crown)
 
 
-## What's left to do once the story is told, one thing: a quest in hand (one
+## What's left to do once the story is told, one thing: tonight's banquet (the
+## `crown`'s, paid for, and it won't wait), a quest in hand (one
 ## ready to hand in first), what the `crown` has waiting today (CrownDay.lead),
 ## a notice still wanted on the board, a piece of
 ## the Post in the satchel (`post`), then Fafnyr's hoard: the Hollow King in
 ## the Kings' Vault, and the floors under his throne, which have no end. {}
 ## with none of them open.
 static func after(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null, crown := {}) -> Dictionary:
+	if crown.get("row", "") == "banquet":
+		return crown
 	var in_hand := Quests.all().filter(func(quest: Dictionary) -> bool:
 		return progression.quests.has(quest["id"]) and not progression.quests[quest["id"]].get("done", false))
 	var ready := in_hand.filter(func(quest: Dictionary) -> bool: return Quests.is_ready(quest, progression.quests, items))
@@ -183,7 +191,9 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 				lead["step"] = Text.t("%s: %s and %s") % [
 					step["text"], Text.coins(price), Catalog.item_name(lacking)]
 		"hunted":
-			_at_lair(lead, Hunts.named(when["named"]))
+			# In its lair, or where the step says it has been led.
+			if not step.has("mapId"):
+				_at_lair(lead, Hunts.named(when["named"]))
 		"seen":
 			# Maren digging for her tin (PIX-253), or at the shrine with the
 			# whole story to tell (step 8), or a letter's answer waiting to
@@ -323,15 +333,7 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 		"kill":
 			_at_home(lead, objective["monsterId"])
 		"deliver":
-			for chest: Dictionary in Interactables.chests():
-				if chest.get("loot", {}).get("itemId", "") == objective["itemId"]:
-					_at(lead, chest["mapId"], Vector2i(int(chest["x"]), int(chest["y"])))
-					break
-			if lead["map_id"] == "" and _at_growth(lead, {objective["itemId"]: count}, items) == "":
-				# Or over a counter in the village: Bram's cheese, Wren's apples.
-				var keeper := Npcs.keeper_of(Economy.sold_in(objective["itemId"]))
-				if not keeper.is_empty():
-					_at_npc(lead, keeper["id"], progression, settlement)
+			_at_goods(lead, objective["itemId"], count, progression, settlement, items)
 		"escort":
 			# To the wagon where it waits, at the start of its road.
 			var def := Bestiary.escort(objective["escort"])
@@ -377,6 +379,35 @@ static func at_place(title: String, step: String, map_id: String, cell: Vector2i
 	var lead := _blank(title, step)
 	_at(lead, map_id, cell)
 	return lead
+
+
+## A lead to somebody and no quest, wherever they are now (_at_npc).
+static func at_person(title: String, step: String, npc_id: String, progression: ProgressionState, settlement: SettlementState) -> Dictionary:
+	var lead := _blank(title, step)
+	_at_npc(lead, npc_id, progression, settlement)
+	return lead
+
+
+## A lead to `count` of `item_id`, short of in the pack: where it is found.
+static func at_goods(title: String, step: String, item_id: String, count: int, progression: ProgressionState, settlement: SettlementState, items: Dictionary) -> Dictionary:
+	var lead := _blank(title, step)
+	_at_goods(lead, item_id, count, progression, settlement, items)
+	lead["progress"] = "%d/%d" % [Catalog.held(items, item_id), count]
+	return lead
+
+
+## At where `count` of `item_id` comes from: its chest, else where it grows or who
+## has it (_at_growth), else over a counter in the village: Bram's cheese, Wren's
+## apples.
+static func _at_goods(lead: Dictionary, item_id: String, count: int, progression: ProgressionState, settlement: SettlementState, items: Dictionary) -> void:
+	for chest: Dictionary in Interactables.chests():
+		if chest.get("loot", {}).get("itemId", "") == item_id:
+			_at(lead, chest["mapId"], Vector2i(int(chest["x"]), int(chest["y"])))
+			return
+	if _at_growth(lead, {item_id: count}, items) == "":
+		var keeper := Npcs.keeper_of(Economy.sold_in(item_id))
+		if not keeper.is_empty():
+			_at_npc(lead, keeper["id"], progression, settlement)
 
 
 static func _blank(title: String, step: String) -> Dictionary:

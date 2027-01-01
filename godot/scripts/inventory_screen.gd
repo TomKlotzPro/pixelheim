@@ -34,7 +34,7 @@ const PLACES := {
 ## From a key's cap's corner to its middle.
 const CAP_MIDDLE := Vector2(5, 5.667)
 ## The level's number, printed on the stamp.
-const PRINTED := Color("4f706c")
+const PRINTED := Color("35504a")
 ## The satchel along its beam as the load changes.
 const SLIDE_S := 0.3
 
@@ -75,8 +75,23 @@ func _open() -> void:
 		selected = Prologue.pack_row(_rows())
 	elif GameState.progression.prologue == Prologue.CAP:
 		selected = Prologue.cap_row(_rows())
+	else:
+		_to_better()
 	_refresh()
 	doll.breathe()
+
+
+## The choice on the next piece better than what is worn, when one waits: the
+## pack opens on it and E wears it.
+func _to_better() -> void:
+	var waiting := GameState.trade.better_waiting()
+	if waiting.is_empty():
+		return
+	var all := _rows()
+	for index in all.size():
+		if all[index].has("piece") and all[index]["piece"]["uid"] == waiting[0]:
+			selected = index
+			return
 
 
 ## `status` is what the screen last said; the news slip under the hero is

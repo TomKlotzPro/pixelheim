@@ -37,7 +37,7 @@ yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:
 lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=1:market1,street0,green0,worn0 | town
 lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market1,street0,green0,worn122 | town
 lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market2,street2,green3,worn188 | town
-lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market3,street3,green7,worn270 | town night
+lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market3,street3,green7,worn272 | town night
 # Pixelheim grows with each age (PIX-382 step 3): every age stands more
 # houses than the one before (the Town and the City stood the same 13
 # before): the Ashes' hall alone, the
@@ -79,7 +79,7 @@ inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | room
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
 # Every room entered (PIX-318): each drawn whole, walls and
 # a floor, the stair down in the keep and the observatory.
-rooms | --map observatory rooms | map=observatory rooms=furnished 57/57 stairs keep,observatory | rooms
+rooms | --map observatory rooms | map=observatory rooms=furnished 59/59 stairs keep,observatory | rooms
 # Back from the board with the village rebuilt: its tour at once, never a dark
 # (PIX-238), and left with Esc or E after E it all stands.
 rebuilt | --map town --town-tier 2 rebuilt fades | open=reveal_screen dark=0 | town story screen

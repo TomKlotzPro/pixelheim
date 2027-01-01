@@ -1108,7 +1108,7 @@ def pack_marks() -> dict:
     marks = common_marks()
     marks["tabs"]["at"] = [[x, 3, wide] for x, wide in PACK_TABS]
     marks.update({
-        "title": words(19, 19, 90, 30), "purse": {"number": words(206, 19, 66, 24, "right"), "bag": [-11, 19]}, "level": words(53.6, 36.6, 30, 24),
+        "title": words(19, 19, 90, 30), "purse": {"number": words(206, 19, 66, 24, "right"), "bag": [-11, 19]}, "level": words(55, 143.6, 30, 24),
         "places": {slot: [28 if i < 5 else 197, rows[i % 5]] for i, slot in enumerate(("head", "neck", "body", "hands", "feet", "weapon", "offhand", "ring1", "ring2"))},
         # Where what is carried off the list may be let go, and off the figure.
         "over": {"figure": [14, 24, 196, 138], "list": [216, 10, 198, 202]},

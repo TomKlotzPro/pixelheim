@@ -1,0 +1,3 @@
+# « Ten Past Nine »'s harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--night-watch | <seen|missed|left|s> | E on the baker's cart the hero faces, and the night watched from it: to its end with eyes on the lamp, or looking away as it goes out; left half-way; or up to that second of it, held for a picture; the report adds nightwatch= | night_watch | 408

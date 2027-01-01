@@ -1,0 +1,20 @@
+{
+  "cottage": {"at": [0, 114, 56, 38], "frames": 6, "foot": [28, 35]},
+  "dough": {"at": [0, 245, 112, 52], "frames": 7, "foot": [56, 47]},
+  "fire_0": {"at": [0, 297, 60, 42], "frames": 6, "foot": [30, 40]},
+  "fire_1": {"at": [0, 339, 60, 42], "frames": 6, "foot": [30, 40]},
+  "fire_2": {"at": [0, 381, 60, 42], "frames": 6, "foot": [30, 40]},
+  "goose": {"at": [0, 152, 56, 38], "frames": 6, "foot": [28, 35]},
+  "long": {"at": [0, 38, 56, 38], "frames": 6, "foot": [28, 35]},
+  "peel": {"at": [0, 459, 46, 84], "frames": 1, "foot": [23, 82]},
+  "plait": {"at": [0, 76, 56, 38], "frames": 6, "foot": [28, 35]},
+  "ring": {"at": [0, 543, 64, 22], "frames": 1, "foot": [32, 16]},
+  "roofs": {"at": [0, 565, 53, 43], "frames": 1, "foot": [26, 41]},
+  "round": {"at": [0, 0, 56, 38], "frames": 6, "foot": [28, 35]},
+  "smoke": {"at": [0, 423, 42, 36], "frames": 11, "foot": [21, 34]},
+  "tiny_cottage": {"at": [0, 223, 15, 11], "frames": 6, "foot": [7, 9]},
+  "tiny_goose": {"at": [0, 234, 15, 11], "frames": 6, "foot": [7, 9]},
+  "tiny_long": {"at": [0, 201, 15, 11], "frames": 6, "foot": [7, 9]},
+  "tiny_plait": {"at": [0, 212, 15, 11], "frames": 6, "foot": [7, 9]},
+  "tiny_round": {"at": [0, 190, 15, 11], "frames": 6, "foot": [7, 9]}
+}

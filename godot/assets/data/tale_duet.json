@@ -1,0 +1,301 @@
+{
+  "about": "One Coin Short (features/tale_duet, Duet): its form is tale_last_bucket.json's. Its own: `people`, whose heads may wear its mark; `carried`, the six messages over the avenue in turn, each `from` one `to` the other: what is `gives`-n to the hero, the same as they `said` it, a `cross` pair in their place when the last one was carried word for word, and the three `answers` in delivering it (word for word, what was meant, something made up) with what it gets; `waits`, what each says as the hero comes up; `street`, `bath` and `stage`, the lines of its scenes; `sides`, the neighbours who come out as it heats up; `settle`, what the two of them ask the hero of an evening, once told.",
+  "id": "duet",
+  "title": "One Coin Short",
+  "who": "osmund",
+  "when": [{"kind": "townTier", "tier": 4}, {"kind": "seen", "sceneId": "said:coin_found"}],
+  "order": 110,
+  "people": ["auberon", "gudrun"],
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "osmund",
+      "lines": [
+        "She sings here on Tuesdays. He sings here on Wednesdays. Same song. I've had half of it stuck in my ear for a year.",
+        "They don't speak. You carry things. Carry what they say, or what they mean. Or something better. I never said so."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll carry it", "line": "Begin with Master Auberon. He's the loud half.", "to": "carry"},
+        {"id": "later", "label": "Another day", "line": "I've half a song. It'll go round again.", "to": ""}
+      ]
+    },
+    {
+      "id": "carry",
+      "do": "own",
+      "with": "auberon",
+      "hours": [7, 20.5],
+      "text": "Carry words between Auberon and Gudrun",
+      "hint": "Across the avenue, by day. What they said, what they meant, or something better: the courier chooses."
+    },
+    {
+      "id": "evening",
+      "do": "own",
+      "at": {"mapId": "town_baths", "cell": [11, 9]},
+      "hours": [19, 22.5],
+      "text": "Be at the baths this evening, after seven",
+      "hint": "It's Thursday. Osmund has put up a screen, and shut his eyes."
+    },
+    {
+      "id": "wedge",
+      "do": "own",
+      "at": {"mapId": "town_playhouse", "cell": [12, 8]},
+      "days": 1,
+      "hours": [7, 20],
+      "text": "See the stage put straight, at the playhouse",
+      "hint": "Gudrun has cut a wedge. A real one. Somebody has to pull out what's there now."
+    },
+    {
+      "id": "clerk",
+      "do": "talk",
+      "with": "prudence",
+      "text": "Take Prudence her coin",
+      "hint": "It's as flat as a leaf. She has been one short since the first day.",
+      "lines": [
+        "(She holds it up. You can nearly see through it.) In: one coin. (She writes.) It balances. (She breathes out.)",
+        "(She counts it again, for pleasure. She stops.) ...One too many."
+      ],
+      "choices": [
+        {
+          "id": "guess",
+          "label": "“You put one in yourself.”",
+          "line": "On the first day. To make it come right. (She looks at the door.) I've never told anybody. Out: one, to the courier."
+        },
+        {
+          "id": "quiet",
+          "label": "(Look at the ceiling)",
+          "line": "...Thank you. (She slides it over the desk, without looking.) Out: one, to the courier. NOW it balances."
+        }
+      ]
+    }
+  ],
+  "carried": [
+    {
+      "from": "auberon",
+      "to": "gudrun",
+      "gives": "Tell the carpenter her stage leans. I wept on Friday and finished in the third row. They clapped. That's not the point.",
+      "said": "“Your stage leans.”",
+      "answers": [
+        {"id": "said", "line": "(Her string is out.) Leans? This string has never lied to me. I can't say as much for act two."},
+        {"id": "meant", "label": "“He'd like you to come and look.”", "line": "Look at which act? (She coughs.) Which plank. I said, which plank."},
+        {"id": "made", "label": "“He says you have a queen's hands.”", "line": "(She looks at them. There's glue to the elbow.) Which queen?"}
+      ]
+    },
+    {
+      "from": "gudrun",
+      "to": "auberon",
+      "gives": "Tell him a stage wants looking after, like a roof. In a whole year he never once asked how it was.",
+      "said": "“You never asked how the stage was.”",
+      "cross": {"gives": "Tell him my stage is level. It's his play that slopes.", "said": "“It's your play that slopes.”"},
+      "answers": [
+        {"id": "said", "line": "(A window opens. He turns, so that it gets his good side.) Did she say it LOUDLY? I can be loud."},
+        {"id": "meant", "label": "“She built it for you, you know.”", "line": "For me? (He has no line for this. He looks for one up his sleeve.)"},
+        {"id": "made", "label": "“She says you're radiant.”", "line": "\"Radiant\"? She has never said \"radiant\" in her life. ...Say it again, more slowly."}
+      ]
+    },
+    {
+      "from": "auberon",
+      "to": "gudrun",
+      "gives": "Ask her who laughs in the dark, in act two. Every Friday, in the wrong place. I've begun to wait for it.",
+      "said": "“Who laughs in the wrong place?”",
+      "cross": {
+        "gives": "Tell her my flute scene makes grown men weep. One was asking for his money back, but he wept.",
+        "said": "“His flute scene makes men weep.”"
+      },
+      "answers": [
+        {"id": "said", "line": "(The plane goes down, hard. Next door's shutters open.) I laugh where it's FUNNY."},
+        {
+          "id": "meant",
+          "label": "“He listens for you in the dark.”",
+          "line": "(She planes the same plank twice.) I sit at the back. ...At the front of the back."
+        },
+        {"id": "made", "label": "“He's named a goblin after you.”", "line": "The brave one? There isn't a brave one. I've seen it eleven times."}
+      ]
+    },
+    {
+      "from": "gudrun",
+      "to": "auberon",
+      "gives": "Ask him why he stops before the last line, on Wednesdays. I wasn't listening. I was under the window.",
+      "said": "“Why do you stop at the last line?”",
+      "cross": {"gives": "Tell him he sings flat. On Wednesdays. I was only passing the baths. Slowly.", "said": "“You sing flat on Wednesdays.”"},
+      "answers": [
+        {"id": "said", "line": "She LISTENS? To the flat bits as well? (He's delighted. He's furious. He's trained to do both.)"},
+        {
+          "id": "meant",
+          "label": "“She knows your half by heart.”",
+          "line": "Then who sings the other one, on Tues... Oh. (He sits down. There's nothing there to sit on.)"
+        },
+        {"id": "made", "label": "“She hums you while she saws.”", "line": "In what key? (He stops.) Courier. You've a remarkable ear for things nobody said."}
+      ]
+    },
+    {
+      "from": "auberon",
+      "to": "gudrun",
+      "gives": "Never mind the stage. Ask her... the breath before the last line. Is it hers? I've always left it there for her.",
+      "said": "“He leaves the last breath for you.”",
+      "answers": [
+        {"id": "said", "line": "So THAT'S what the hole was! I thought he'd forgotten the words! A whole YEAR!"},
+        {
+          "id": "meant",
+          "label": "“He can't finish it without you.”",
+          "line": "(The string hangs dead straight. Her hand doesn't.) He's never finished anything. Tell him so. Kindly."
+        },
+        {
+          "id": "made",
+          "label": "“He dreams of you. On Thursdays.”",
+          "line": "On Thursdays. (She moves her pencil to the other ear.) Did he say that, or did you?"
+        }
+      ]
+    },
+    {
+      "from": "gudrun",
+      "to": "auberon",
+      "gives": "Ask him if he's doing anything tonight. It's Thursday. If he says \"rehearsing\", I never asked.",
+      "said": "“Are you doing anything tonight?”",
+      "answers": [
+        {"id": "said", "line": "TONIGHT? She asks me in the STREET? (Every window's open now.) ...What does one WEAR to a bath?"},
+        {
+          "id": "meant",
+          "label": "“She'd like to sing it with you.”",
+          "line": "Both halves? At once? (He looks over the road. She's looking very hard at a wall.)"
+        },
+        {
+          "id": "made",
+          "label": "“She says: at eight. Bring a goose.”",
+          "line": "A goose. (He looks at you for a long time.) She's never in her life needed a goose. That one's yours."
+        }
+      ]
+    }
+  ],
+  "waits": {
+    "gudrun": ["(She doesn't look up.) Well? What does he say?", "You again. I wasn't waiting. What does he say?", "(She's sawing air.) Well?"],
+    "auberon": [
+      "(He stops in the middle of a gesture.) Well? What does she say?",
+      "I wasn't watching the road. What does she say?",
+      "(He's practising not asking.) ...Well?"
+    ]
+  },
+  "sides": [
+    {"sprite": "crowd_shawl", "x": 91, "y": 19, "line": "I'm on her side. What's it about?"},
+    {"sprite": "crowd_grocer", "x": 101, "y": 19, "line": "I'm on his side. Her side was full."},
+    {"sprite": "crowd_elder", "x": 92, "y": 22, "line": "I don't take sides. I've brought something to sit on."},
+    {"sprite": "crowd_kid", "x": 100, "y": 22, "line": "Are they getting married or what?"}
+  ],
+  "street": {
+    "cross": [
+      ["auberon", "It's a MAGNIFICENT stage!"],
+      ["gudrun", "Then why did you say it LEANED?"],
+      ["auberon", "Because it DOES!"],
+      ["gudrun", "...It does. I measured it. In the night. Twice."],
+      ["", "(Nobody in the avenue knows what to do with their face.) \"Is that all? I've let my soup burn.\""],
+      ["auberon", "Tonight, then. ...I shall bring my own towel."]
+    ],
+    "laugh": [
+      ["gudrun", "%s Did you say that?"],
+      ["auberon", "Never! ...I wish I had. And this? %s"],
+      ["gudrun", "Not a word of it. (They both turn round, very slowly.)"],
+      ["", "(Gudrun laughs first. It sounds like a plank coming loose.)"],
+      ["auberon", "Courier, who writes your lines? I've four acts that need them."],
+      ["gudrun", "It does lean, you know. I measured it, in the night. ...Tonight, then. Bring your own towel."]
+    ]
+  },
+  "bath": {
+    "opens": "Osmund: No peeping. I don't, and it's my bath.",
+    "hers": "(You know it. It's the four notes you hum when you walk.)",
+    "comes": "Auberon: Is this water t... (He sits down, very quietly. For him.)",
+    "his": "(And that's where they were going.)",
+    "eyes": "(Osmund opens his eyes.)",
+    "sees": "Osmund: Oh. ...So that's what everybody looks like.",
+    "flat": "Gudrun: You were flat.",
+    "moved": "Auberon: I was MOVED. It's that stage. See to it.",
+    "again": "Every Thursday now. I've told people it's the pipes. Nobody has complained about the pipes.",
+    "under": [
+      "Shh. (Someone has brought a cushion.) It's only the pipes. We come every week for the pipes.",
+      "I'm only passing. I've been passing since seven."
+    ]
+  },
+  "stage": {
+    "rolls": "(He weeps. He rolls.)",
+    "lifts": "Gudrun: I lift, you pull. Don't look at the string. It's nervous.",
+    "pull": "Pull it out",
+    "coin": "(One coin. It has been holding up a theatre for a year, and it looks it.)",
+    "sets": "(Oak, cut to measure. The string hangs straight. So does the stage.)",
+    "stays": "(He weeps. He stays exactly where he is.)",
+    "misses": "Auberon: ...It's very good. (He looks down the boards.) The roll got a laugh."
+  },
+  "settle": [
+    {
+      "who": "gudrun",
+      "line": "Courier! Settle this. Is a play a building? He says it stands up, doesn't it.",
+      "answers": [
+        {"label": "It's a building", "line": "HA. Then I want to see the plans. (He hasn't any. He's drawing some.)"},
+        {"label": "It's a boat", "line": "A boat? (He has already gone in to tell the actors.) ...I'd better measure it."}
+      ]
+    },
+    {
+      "who": "auberon",
+      "line": "Courier! Settle this. She says my death is four minutes too long.",
+      "answers": [
+        {"label": "It's too long", "line": "Then I'll die faster. (He tries it.) No. It hurts."},
+        {"label": "It's too short", "line": "HA! (He's dying again, with feeling. She's looking at you.)"}
+      ]
+    },
+    {
+      "who": "gudrun",
+      "line": "Courier! Settle this. Who came in late on the last line? He says he came in with FEELING.",
+      "answers": [
+        {"label": "He was late", "line": "Feeling takes time, he says. (She's laughing. In the right place, for once.)"},
+        {"label": "She was early", "line": "Early? (She thinks.) ...I was. I'd been waiting a year."}
+      ]
+    },
+    {
+      "who": "auberon",
+      "line": "Courier! Settle this. Does the moon in act three squeak?",
+      "answers": [
+        {"label": "It squeaks", "line": "She says she'll oil it. I've said to leave it. The moon's a character now."},
+        {"label": "I thought that was you", "line": "(Neither of them says anything. She's looking at his shoes.)"}
+      ]
+    }
+  ],
+  "talk": {
+    "carry": {
+      "osmund": ["(He listens.) That's one of them crossing the road with your feet. Go on. I'm not stopping you."],
+      "tilly": ["Every time you cross, another window lights up. I'm not even doing it!"]
+    },
+    "evening": {
+      "osmund": ["Tonight, after seven. I've put up a screen, for manners. I had to ask somebody what colour it was."],
+      "gudrun": ["Tonight? I'm only going for the water. (She has washed behind her ears already.)"],
+      "auberon": ["What does one wear to a bath? I've tried the cape. The cape says too much."]
+    },
+    "wedge": {
+      "gudrun": ["Oak. Cut to measure. (She has been up since four.) At the playhouse, in the morning. Wash your hands."],
+      "auberon": ["She's coming to mend it. I've told the stage. It's trying to stand up straight."],
+      "osmund": ["(His eyes are shut again.) Better. People look so finished, with them open."]
+    },
+    "clerk": {
+      "gudrun": ["A coin! I put a coin under a THEATRE. Don't tell the guild. Tell Prudence."],
+      "auberon": ["I wept twice this morning and never moved. I've had to learn to walk off."]
+    }
+  },
+  "after": {
+    "osmund": [
+      "Every Thursday now, the whole song. People open their windows. I've stopped charging for the street.",
+      "I kept them open a whole minute. (He shakes his head.) You've all got so many buttons."
+    ],
+    "gudrun": [
+      "A wedge wants looking at on a Friday. And a Saturday. It's only the wedge I go for.",
+      "He asked how the stage was. Every morning he asks it. He asks the STAGE."
+    ],
+    "auberon": [
+      "She laughs in act two, in the wrong place. I've moved the joke. She's moved the laugh.",
+      "I've written a part for a carpenter. She read it, and sent it back. Planed."
+    ],
+    "prudence": [
+      "It balances, and I know why. (She dusts the velvet box.) He's on leave from the theatre.",
+      "I leave my window open on Thursdays. I've put it under Heating."
+    ],
+    "tilly": ["I went under to see. It's a proper wedge now. It isn't even holding its breath."]
+  },
+  "kept": "Auberon and Gudrun speak. They don't agree about anything. The stage is level, and so are the accounts.",
+  "reward": {"xp": 220, "gold": 1, "item": ""}
+}

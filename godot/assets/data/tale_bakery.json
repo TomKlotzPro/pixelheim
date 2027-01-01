@@ -1,0 +1,174 @@
+{
+  "about": "One Night Off (Tales; how to read one: tale_last_bucket.json). Its own beats, the night at the ovens and the breakfast, are features/tale_bakery/'s, their rules BakeryNight's (scripts/state/). `orders`: what the board asks for, the first nine on the first night, in threes: who (`who`, a villager's id; `by`, as they sign), their `line` and the shape it `wants`. `said`: what each says of their loaf that whole day, by what it was (BakeryNight.verdict). `breakfast`: the lines of the sisters' scene, in order. `crusts`: a word for each crust, from the trough to a very dark idea. `hints`: said once each, the first batch.",
+  "id": "bakery",
+  "title": "One Night Off",
+  "who": "perrine",
+  "when": [{"kind": "townTier", "tier": 4}],
+  "order": 90,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "odette",
+      "lines": [
+        "That's my sister, asleep on her feet. I have the mornings, she has the nights. We've met twice.",
+        "I'd like one breakfast with her. But somebody would have to bake for the whole village tonight."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll bake tonight",
+          "line": "Have you ever baked? (She looks at your hands.) No, don't tell me. Go and ask her if she minds.",
+          "to": "nod"
+        },
+        {"id": "later", "label": "Another night", "line": "It's kept eleven years. It's only bread that won't.", "to": ""}
+      ]
+    },
+    {
+      "id": "nod",
+      "do": "talk",
+      "with": "perrine",
+      "text": "Ask Perrine for the night off",
+      "hint": "She's asleep in front of the bakery, a few steps from her sister. She answers in her sleep.",
+      "lines": [
+        "A night off... (She's asleep.) Four hundred loaves, take away one baker, carry the... who bakes?",
+        "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
+      ]
+    },
+    {
+      "id": "night",
+      "do": "own",
+      "text": "Bake for the village at the bakery's long table",
+      "hint": "Any evening from eight. The orders are on the board. Nothing can be spoiled: burnt bread is bread with a past.",
+      "at": {"mapId": "town", "cell": [88, 30]},
+      "hours": [20, 5]
+    },
+    {
+      "id": "breakfast",
+      "do": "own",
+      "text": "Go out to the table in front of the bakery",
+      "hint": "Two chairs, two sisters, one loaf. They may need a witness.",
+      "at": {"mapId": "town", "cell": [91, 31]}
+    }
+  ],
+  "talk": {
+    "nod": {"odette": ["Ask her plainly. She says no to everything when she's awake."]},
+    "night": {
+      "odette": ["Tonight, from eight, at the long table. If something's burning, it's the one you weren't looking at."],
+      "perrine": ["Four hundred by five... not me. (She smiles. She's asleep.) Not me."]
+    }
+  },
+  "after": {
+    "odette": [
+      "We said everything at last. Then we said it again, slower, with butter.",
+      "She snores in time. Eleven years of notes, and she never mentioned it."
+    ],
+    "perrine": ["She was right about the salt. (She's asleep.) Don't tell her.", "Two chairs, one sister... (She smiles, and doesn't wake.) All there."],
+    "kid_pip": ["There's a goose in the bakery's window. They varnished it. That's so I can't."],
+    "innkeeper": ["People ask when the courier bakes again. I say: when the sisters run out of talk. So, never."]
+  },
+  "kept": "Odette and Perrine have had breakfast. It took eleven years, and somebody else's bread.",
+  "reward": {"xp": 160, "gold": 0, "item": ""},
+  "orders": [
+    {"id": "inn", "who": "innkeeper", "by": "The inn", "line": "Twelve round ones. No faces.", "wants": "round"},
+    {"id": "hall", "who": "mayor", "by": "The mayor", "line": "One, plaited, for looking at.", "wants": "plait"},
+    {"id": "pip", "who": "kid_pip", "by": "Pip", "line": "The goose. In bread. For reasons.", "wants": "goose"},
+    {"id": "tomas", "who": "settler_tomas", "by": "Old Tomas", "line": "Like they used to be: one sat on another.", "wants": "cottage"},
+    {"id": "gudrun", "who": "gudrun", "by": "Gudrun", "line": "A long one. Straight. I'll check.", "wants": "long"},
+    {"id": "nell", "who": "kid_nell", "by": "Nell", "line": "Round. NOT the goose.", "wants": "round"},
+    {"id": "auberon", "who": "auberon", "by": "The playhouse", "line": "A plait. It dies in the third act.", "wants": "plait"},
+    {"id": "osmund", "who": "osmund", "by": "Osmund", "line": "Long ones. I read in the bath. They float.", "wants": "long"},
+    {"id": "sisters", "who": "odette", "by": "Odette and Perrine", "line": "One. For two.", "wants": "round"},
+    {"id": "smith", "who": "smith", "by": "Hilda", "line": "Something long. It's for hitting Bram's hand with.", "wants": "long"},
+    {"id": "vex", "who": "alchemist_vex", "by": "Vex", "line": "Two, stacked. Don't ask which is the lid.", "wants": "cottage"},
+    {"id": "prudence", "who": "prudence", "by": "Prudence", "line": "One round. I'll need a receipt.", "wants": "round"},
+    {"id": "ana", "who": "villager_ana", "by": "Ana", "line": "A plait, like I do Nell's hair. But still.", "wants": "plait"},
+    {"id": "tilly", "who": "tilly", "by": "Tilly", "line": "A long one. I eat up the ladder.", "wants": "long"}
+  ],
+  "said": {
+    "innkeeper": {
+      "gold": "Twelve loaves, gone by nine. Somebody licked the board.",
+      "pale": "I've put them by the fire to finish. I've told people it's a custom.",
+      "dark": "I've hung one on the door. Nobody knocks with their hand now.",
+      "goose": "Twelve, no faces, I said. Twelve geese are looking at me."
+    },
+    "mayor": {
+      "gold": "I've looked at it all morning. Then I ate it. Then I looked at the plate.",
+      "pale": "It's very pale. I asked it if it was well.",
+      "dark": "A fine dark loaf. I've used it to hold a door. It's a good door now.",
+      "goose": "A goose, for the hall. People say it has my eyes. It has no eyes."
+    },
+    "kid_pip": {
+      "gold": "It's PERFECT. It looks like the mayor. I can't eat him. I ate a foot.",
+      "pale": "My goose is a ghost goose. That's better. Don't tell Nell it's better.",
+      "dark": "My goose has been to war. She won't talk about it.",
+      "goose": "It isn't a goose. I've called it Goose. We'll see who gives in first."
+    },
+    "settler_tomas": {
+      "gold": "That's how they used to be. (He chews.) No. They were never that good.",
+      "pale": "Soft. I've no teeth to speak of, so I won't speak of them. Thank you.",
+      "dark": "Burnt underneath. My mother's were burnt underneath. (He takes another.)",
+      "goose": "In my day the goose was beside the bread. I'm not complaining."
+    },
+    "gudrun": {
+      "gold": "Straight. I put the level on it. Then I put butter on it.",
+      "pale": "It bends. I've propped it. It'll be bread by Thursday.",
+      "dark": "That's not bread, that's oak. Where did you find it?",
+      "goose": "It has a neck. I measured it. It's a straight neck. Accepted.",
+      "heavy": "It's heavy. I've ordered twenty. There's a wall I've been meaning to do."
+    },
+    "kid_nell": {
+      "gold": "It's round and it's gold and it's NOT the goose. Pip's sulking. Best bread ever.",
+      "pale": "It's the moon. You made me the moon. I'm not sharing the moon.",
+      "dark": "I drew a whole dragon on the wall with it. It writes BOTH ends.",
+      "goose": "I said NOT the goose. Pip is so happy. I'll never forgive either of you."
+    },
+    "auberon": {
+      "gold": "It died beautifully. The front row wept. The front row was hungry.",
+      "pale": "So pale! It was dead before the curtain. I've rewritten the first act.",
+      "dark": "It fell in the third act. It went through the stage. I'm keeping that in.",
+      "goose": "A goose! It's a comedy now. It was always a comedy. Nobody told me."
+    },
+    "osmund": {
+      "gold": "It floated past me twice. I ate the second lap.",
+      "pale": "It drank the bath. It's the bath now. I read beside it.",
+      "dark": "Dark as a boat, and it steers better. I've named it.",
+      "goose": "It floats the right way up, by itself. Of course it does. It's a goose.",
+      "heavy": "It sank. It was very calm about it."
+    },
+    "smith": {
+      "gold": "Good crust. Good swing. Bram has eaten the evidence.",
+      "pale": "Too soft. It bent round Bram's hand. He thought I was being kind.",
+      "dark": "You've tempered it. Bread! I've asked for the recipe of the fire."
+    },
+    "alchemist_vex": {
+      "gold": "It did nothing. It was only delicious. I've written 'inconclusive'.",
+      "pale": "It rose again in the cupboard. I don't go in there any more.",
+      "dark": "Pure charcoal! Do you know what I pay for charcoal?"
+    },
+    "prudence": {
+      "gold": "One loaf, received in good order. I've filed the crust.",
+      "pale": "I've entered it under snow.",
+      "dark": "I've entered it under fuel. It balances."
+    },
+    "villager_ana": {
+      "gold": "Nell wants her hair like the bread now. I can't do it like the bread.",
+      "pale": "It's a lovely plait. It came undone in the soup.",
+      "dark": "Neither of us will say it's burnt. So it isn't. Thank you."
+    },
+    "tilly": {
+      "gold": "Hot bread at the top of a ladder. I lit the same lamp twice.",
+      "pale": "It drooped. Somebody thought I'd put up a flag.",
+      "dark": "It caught. I've seen worse wicks."
+    }
+  },
+  "breakfast": [
+    "Six o'clock. Eleven years of little notes, and now there's nothing to write on.",
+    "Odette: \"Well.\" Perrine: \"Well.\" (Somebody passes somebody the butter.)",
+    "Both at once: \"You put too much salt in the...\" \"YOU put too much salt in the...\"",
+    "After that, neither of them stops.",
+    "At eight they fall asleep against each other, sitting up. Odette's hand points at the shop, then at you."
+  ],
+  "crusts": ["It's dough. It has plans.", "Pale, and a little shy.", "Golden.", "Well done. Very.", "A dark idea.", "Bread with a past."],
+  "hints": ["The dough breathes. Push when it's full.", "Choose a shape, and in it goes.", "Wait for gold. Then out, quick."]
+}

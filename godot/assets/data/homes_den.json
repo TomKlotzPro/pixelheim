@@ -1,0 +1,59 @@
+{
+  "about": "The Night Guard's den under the Town Hall (features/tale_den/), a row as homes_lane.json's. `secret`: no front door, so the feat of the doors doesn't count it; its `enter` names nothing on the map, for the tale's own hatch lets one in.",
+  "homes": [
+    {
+      "id": "town_den",
+      "mapId": "town",
+      "door": [43, 20],
+      "out": [43, 21],
+      "enter": ["den_hatch"],
+      "secret": true,
+      "name": "The Night Guard",
+      "shell": "den",
+      "size": [13, 9],
+      "way": 6,
+      "sheet": "indoors_den",
+      "yard": {"land": "mine", "dusk": 0.62, "door": -20, "things": []},
+      "pieces": [
+        ["window_boots", 5, 0, 2],
+        ["map_ours", 7, 0, 10],
+        ["table_crate", 5, 3, 8],
+        ["nest_pip", 2, 4, 4],
+        ["nest_nell", 9, 4, -4],
+        ["books_pile", 10, 3, -2, -2],
+        ["barrel", 2, 6],
+        ["log_basket", 3, 6],
+        ["cushion", 4, 5, 0, -3],
+        ["cushion", 8, 5, 0, -3],
+        ["basket_small", 4, 6, 2, 0],
+        ["boots", 9, 6],
+        ["dummy", 10, 6]
+      ],
+      "folk": [
+        {
+          "id": "den_lad",
+          "sprite": "pit_lad",
+          "hours": [8, 20],
+          "x": 4,
+          "y": 3,
+          "face": "down",
+          "line": "Password? ...It's you. Don't tell me, I've forgotten it too."
+        },
+        {
+          "id": "den_cat",
+          "sprite": "cat",
+          "hours": [20, 8],
+          "x": 8,
+          "y": 3,
+          "face": "left",
+          "line": "The cat was in the club first. She has never been asked for the password."
+        }
+      ],
+      "reads": {
+        "map_ours": "The village's true names. The Barrel. Where Pip Fell. Mum. And three places marked only: No.",
+        "window_boots": "Boots. You know everybody by now: that's Bram, and that's Bram coming back for his cheese.",
+        "table_crate": "A marble, a tooth, half a medal and a button. Everything worth having, in one tin."
+      }
+    }
+  ]
+}

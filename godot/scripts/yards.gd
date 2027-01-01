@@ -83,7 +83,9 @@ const BATHS := Vector2i(103, 9)
 const TALL_BLUE := Vector2i(88, 38)
 
 ## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
-## things, `grows` one of what grows), with the age it comes at. Each door
+## things, `grows` one of what grows), with the age it comes at, and, for what a
+## tale leaves in the village (Tales.ledger), the id it `needs`, or stands `till`:
+## `tale:leaning_house`, or an answer's `tale:leaning_house:yes`. Each door
 ## keeps its own stores and every other house splits its wood on a stump
 ## (PIX-524).
 const PIECES := [
@@ -167,6 +169,8 @@ const PIECES := [
 	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
+	# Old Tomas's last bucket, by where he sits of an evening.
+	{"art": "planter_3", "cell": Vector2i(36, 5), "age": 1, "needs": "tale:last_bucket"},
 ]
 ## What a festival sets out on the square (no market comes that day,
 ## MarketDay.open): the table everybody brought something to,
@@ -298,10 +302,15 @@ const RULINGS := [
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard round the kitchen garden, a dummy two cells from whoever hits it and
 ## the butt four from the archer, who wants it nearer (npcs.json's recruits);
-## the rack where the lane ends, its spears over nobody's cabbages.
+## the rack where the lane ends, its spears over nobody's cabbages. And the
+## commission paid for before there was a crown, the Five in bronze (PIX-180's
+## was seen nowhere): between the well and the stalls, where the square opens
+## on the street south.
+const DUMMY := Vector2i(61, 28)
 const WORKS := [
+	{"art": "five_in_bronze", "cell": Vector2i(39, 32), "paved": true, "lit": true, "work": "statue_of_the_five"},
 	{"art": "spear_rack", "cell": Vector2i(62, 35), "work": Royal.YARD},
-	{"art": "straw_dummy", "cell": Vector2i(61, 28), "work": Royal.YARD},
+	{"art": "straw_dummy", "cell": DUMMY, "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": Vector2i(65, 28), "work": Royal.YARD},
 	{"art": "archery_butt", "cell": Vector2i(65, 32), "work": Royal.YARD},
 	{"art": "standard_crown", "cell": Vector2i(64, 30), "work": Royal.YARD},
@@ -377,7 +386,7 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 	var out: Array[Dictionary] = []
 	var built := wishes + (["pet_shop"] if map.tile_at(PETS).begins_with("door") else []) as Array
 	for entry: Dictionary in PIECES + PETS_YARD + QUARTER + hedges() + sets() + (MarketDay.pieces(age, built) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
-		if entry.get("lent", false) and (market or festival):
+		if entry.get("lent", false) and (market or festival) or entry.has("needs") and entry["needs"] not in wishes or entry.get("till", "") in wishes:
 			continue
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)

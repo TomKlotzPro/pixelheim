@@ -1,0 +1,3 @@
+# Gudrun's tale of the blue house: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt).
+--geraniums | <placed=id.id;hand=id;lean=n> | with --tale geraniums:<beat>, the geraniums that have a home already, the one in the hero's arms, and how the blue house leans (1 as ever, 0 straight, under it the other way); the report adds geraniums=

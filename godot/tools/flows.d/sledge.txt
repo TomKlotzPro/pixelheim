@@ -4,17 +4,25 @@
 # taken, the hall goes dark, it is up, and nothing there can be fought.
 sledge-heard | --map icecave_glass --level 13 --at 26,21 --walk u,u,u,u,u,u,u,u --wait 0.6 --lang en | map=icecave_glass bossbar=none plate=It sighs in its sleep.* sledge=asleep .* | dungeon story lang
 sledge-taken | --map icecave_glass --level 13 --at 26,16 --keys e --wait 6.5 --lang en | map=icecave_glass bossbar=none nextsays=Get on Liane's sledge.* sledge=up | dungeon story lang
+# Awake, whoever stays under its breath pays for it, and who walks off it
+# does not.
+sledge-breath | --map icecave_glass --level 13 --at 22,20 --sledge taken hurt --wait 14 --lang en | map=icecave_glass hp=(?!188)\d+ sledge=up | dungeon story
 # Awake, it keeps off the one way out: whoever has waited by the sledge still gets on.
 sledge-reached | --map icecave_glass --level 13 --at 18,15 --sledge taken --keys wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e --wait 4 | map=glass_slope sledge=.* chase .* | dungeon story
 # Out through the glass gate, and down, Rimefang behind.
 sledge-off | --map icecave_glass --level 13 --at 26,16 --sledge off --wait 2 | map=glass_slope sledge=\d+/\d+ gate 0 .* chase .* | dungeon story
-# Nobody steering, it runs into things, and goes on.
-sledge-knock | --map glass_slope --level 13 --wait 14 | map=glass_slope sledge=\d+/\d+ gate \d knocks [1-9]\d* falls \d+ .* | dungeon travel
+# Nobody steering, it runs into things, is caught up, and goes on from the last
+# gate, the hero as whole as they were.
+sledge-caught | --map glass_slope --level 13 --wait 22 | map=glass_slope hp=188 sledge=\d+/\d+ gate \d knocks [1-9]\d* falls [1-9] .* | dungeon travel
+# Braked all the way, it is over them.
+sledge-held | --map glass_slope --level 13 --sledge 44 --sledge-with held | sledge=\d+/\d+ gate 0 knocks 0 falls 0 near [2-7]\d chase .* | dungeon travel
 # Past the second gate for who knows the slope; and all the way to the lake.
 sledge-gate | --map glass_slope --level 13 --sledge 320 | sledge=\d+/\d+ gate 2 knocks \d falls 0 .* | dungeon travel
 sledge-end | --map glass_slope --level 13 --sledge end | sledge=\d+/\d+ gate 3 knocks \d falls 0 .* down | dungeon travel
 # By the lake: its fire lit, all its fight gave is paid, and Aske goes home.
 sledge-fire | --map frostgate --level 13 --delivered letter_aske --sledge lit --wait 2 | map=frostgate gold=160 stood=1 sledge=home asleep | travel story
+# The lantern taken with Liane's sums unread: on to its fire, not back to her desk.
+sledge-lead | --map frostgate --level 13 --seen maren_tin,hale_order_book,rimefang_followed --delivered letter_wenna,letter_pell,letter_hale,letter_aske --hunted tidecaller,seam_warden,hollow_captain --at 36,19 --wait 0.5 --lang en | map=frostgate nextsays=Light Rimefang a fire by the frozen lake.* sledge=home waits | travel story lang
 # A save from before the sledge: it sleeps there already, its hall is empty.
 sledge-old-save | --map frostgate --hunted rimefang --at 36,19 --wait 0.4 | map=frostgate sledge=home asleep | travel story
 # Nor does any of the night's packs rise by its fire.
@@ -24,4 +32,9 @@ sledge-empty | --map icecave_glass --hunted rimefang --at 26,14 --wait 0.4 | map
 # Again, for the pleasure: E at the top of the pass, and with whom; then
 # Gunnar's watch.
 sledge-again | --map frostgate --hunted rimefang --at 38,10 --keys w,e,1 --wait 5 | map=glass_slope sledge=\d+/\d+ gate 0 .* race .* | travel story
+# To the foot of it beside Rimefang: the time and who was first, on the slope
+# and again from Gunnar.
+sledge-first | --map glass_slope --hunted rimefang --sledge finish --sledge-with race --wait 9 --lang en | map=frostgate open=dialogue_box said=.*by my watch.* | travel story lang
 sledge-watch | --map frostgate --hunted rimefang --sledge home --sledge-with race --wait 1 --lang en | map=frostgate open=dialogue_box said=.*by my watch.* | travel story lang
+# Whoever falls in there wakes at the inn, the lantern still Rimefang's.
+sledge-fell | --map icecave_glass --level 13 --at 22,20 --sledge taken die --wait 4 | map=town_inn hp=188 | dungeon story

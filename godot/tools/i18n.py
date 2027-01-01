@@ -38,7 +38,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOCALE = os.path.join(ROOT, "locale")
 POT = os.path.join(LOCALE, "messages.pot")
-DATA = ["catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd", "realm", "battles", "roads", "pets", "garrison", "almanac", "postcards", "banquet", "banquet_evening"] + sorted(name[:-5] for name in os.listdir(os.path.join(ROOT, "assets", "data")) if name.startswith("homes_"))
+DATA = ["catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd", "realm", "battles", "roads", "pets", "garrison", "almanac", "postcards", "banquet", "banquet_evening", "play_evening", "afternoons"] + sorted(name[:-5] for name in os.listdir(os.path.join(ROOT, "assets", "data")) if name.startswith(("homes_", "tale_")))
 MAPS_DATA = ["interactables"]
 LANGUAGES = ["fr"]
 ## English's own catalogue: only the strings a line's rules change (`set_line`).
@@ -76,7 +76,7 @@ def not_words():
 
 
 def is_words(key, value, deny):
-    if key in deny:
+    if key in deny or value.startswith("!"):
         return False
     return value != value.lower() or " " in value
 

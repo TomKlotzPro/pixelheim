@@ -44,6 +44,8 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 				continue
 			# A villager (PIX-405: Maren) comes dressed as they are in the world, and so does the hero.
 			var dressed := step.has("villager") or step.has("worn") or step.has("hero")
+			if step.get("gone", false):
+				continue
 			if step["kind"] == "prop":
 				assert_true(WorldArt.has(step.get("family", "things"), step["piece"]), "%s: %s is drawn" % [scene_id, step["piece"]])
 			if step["kind"] == "strip":
