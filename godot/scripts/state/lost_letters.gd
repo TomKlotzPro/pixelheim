@@ -127,7 +127,7 @@ static func lead(beat: Dictionary, state: GameStateScript) -> Dictionary:
 	var back := {"at": {"mapId": Offing.MAP, "cell": [100, 27]}}
 	match stands(state):
 		"carry":
-			var fronts := carried(state).map(func(each: Dictionary) -> String: return "\"%s.\"" % each["address"])
+			var fronts := carried(state).map(func(each: Dictionary) -> String: return Text.t("\"%s.\"") % each["address"])
 			return beat.merged({"hint": " ".join(fronts)}, true)
 		"tide":
 			return beat.merged(back).merged({"text": Text.t("Bring Constance six letters off her beach")}, true)

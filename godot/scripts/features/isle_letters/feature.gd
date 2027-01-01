@@ -125,7 +125,7 @@ static func _give(world: World, npc: Dictionary) -> void:
 	var bag := LostLetters.give(GameState)
 	var lines: Array = says["give_one"] if bag.size() == 1 else [says["give"][0] % bag.size()]
 	Sound.play("post_taken")
-	_say(world, npc, lines + bag.map(func(letter: Dictionary) -> String: return "(On the front:) \"%s.\"" % letter["address"]), func() -> void:
+	_say(world, npc, lines + bag.map(func(letter: Dictionary) -> String: return Text.t("(On the front:) \"%s.\"") % letter["address"]), func() -> void:
 		GameState.progression.tracked = Tales.KEY + LostLetters.TALE
 		GameState.mark_dirty())
 
