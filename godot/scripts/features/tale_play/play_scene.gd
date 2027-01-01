@@ -16,7 +16,7 @@ const ROYAL := Vector2(67, 135)
 const ROYAL_CELL := Vector2i(5, 8)
 const ALL := Vector2(200, 104)
 const STAGE := Vector2(190, 96)
-## Where words may stand: in sight, and clear of the keys' plate.
+## Where words may stand: in sight (and clear of the keys' plate, _says).
 const SAYS := Rect2(38, 10, 304, 150)
 const PROMPTER_ENDS := 136.0
 const PLAY_PACE := 62.0
@@ -45,6 +45,7 @@ var _cast := {}
 ## The whole house but the prompter, the nearest first.
 var _house: Array[Npc] = []
 var _props := {}
+var _keys: Control
 ## The tin moon and, once the lamps are lit, its shine: each, and the height it hangs at.
 var _moon: Dictionary[Sprite2D, float] = {}
 var _asked := ""
@@ -56,7 +57,8 @@ var _times := 0
 func _open() -> void:
 	layer = 4
 	_put_hud_aside()
-	add_child(UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, 34)))
+	_keys = UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, 34))
+	add_child(_keys)
 	stage = PlayStage.of(world.view)
 	_times = PlayNight.given(GameState)
 	for node in get_tree().get_nodes_in_group("npcs"):
@@ -216,6 +218,9 @@ func _says(who: Npc, line: String) -> void:
 		# The prompter sits before the left bench: no words of the house's over her face.
 		var from := PROMPTER_ENDS if who.seated() else SAYS.position.x
 		label.position = Vector2(clampf(who.position.x - size.x / 2.0, from, SAYS.end.x - size.x), clampf(who.position.y + over - size.y, SAYS.position.y, SAYS.end.y)).round()
+		var keys := world.get_viewport().get_canvas_transform().affine_inverse() * _keys.get_global_rect().grow(6.0)
+		if Rect2(label.position, size).intersects(keys):
+			label.position.x = floorf(keys.position.x - size.x)
 		label.process_mode = Node.PROCESS_MODE_ALWAYS
 		_said = line
 		_shown_now.append(label)
@@ -365,6 +370,15 @@ func _lay_down(one: Npc, turned: float) -> void:
 	var tail := one.get_node_or_null(^"dragon_tail") as Node2D
 	if tail != null:
 		tail.rotation = -turned
+	# Their shadow lies under the whole of them, not up on end at their feet.
+	var lies := absf(sin(turned))
+	for part in one.get_children():
+		if part is Sprite2D and part.material == EnemyDrawing.foot_shade():
+			var stood: Vector2 = part.get_meta("stood", part.position)
+			part.set_meta("stood", stood)
+			part.position = stood.lerp(Vector2(sin(turned) * 11.0, 5.0), lies).rotated(-turned)
+			part.rotation = -turned
+			part.scale = Vector2(1.0 + 0.6 * lies, 1.0)
 
 
 func _get_up(one: Npc) -> void:
@@ -493,6 +507,7 @@ func _sign_passes(which: String) -> float:
 	var look := Figures.villager("crowd_kid")
 	under.sprite_frames = Figures.frames(look)
 	under.position = Vector2(0, -9 + Figures.lift(look))
+	under.material = Npc.rim_material()
 	under.play("walk_right")
 	board.add_child(under)
 	board.get_child(0).position.y = -17.0

@@ -22,7 +22,7 @@ var _left := false
 var _voice := 0.0
 
 
-func _begin() -> void:
+func _set_out() -> void:
 	goose = row["do"] == "herd"
 	it = GOOSE if goose else HEN
 	var start := at(it["from"].x, it["from"].y)
@@ -100,14 +100,27 @@ func _speaks() -> void:
 
 func _home() -> void:
 	_speaks()
+	var late := clock + _scares * 4.0
+	var grade := Afternoons.SUPERB if late < it["best"] else Afternoons.GOOD if late < it["good"] else Afternoons.POOR
 	if goose:
-		show_as(who, "goose_honk", _left)
+		# She bows to whoever never ran.
+		show_as(who, "goose_low" if grade == Afternoons.SUPERB else "goose_honk", _left)
 	else:
 		who.play("idle_right")
 	Sound.play("gather")
 	hurrah()
-	var late := clock + _scares * 4.0
-	end(Afternoons.SUPERB if late < it["best"] else Afternoons.GOOD if late < it["good"] else Afternoons.POOR)
+	end(grade)
+
+
+## The goose goes on into the river, as if it had been her idea.
+func _go_off(node: Node2D) -> void:
+	if not goose or not over:
+		super(node)
+		return
+	show_as(who, "goose_walk", _left)
+	var tween := who.create_tween()
+	tween.tween_property(who, "position:y", who.position.y + 30.0, 1.5)
+	tween.tween_callback(_fade.bind(who))
 
 
 func _bot() -> void:

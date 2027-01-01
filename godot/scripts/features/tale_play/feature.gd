@@ -10,9 +10,14 @@ extends Feature
 const CHAIR := Rect2i(3, 8, 2, 1)
 const CHAIR_PX := Rect2(64, 98, 30, 44)
 
+## Before the playhouse's door.
+const DOORSTEP := Vector2i(103, 19)
+
 static var _whispers: Array = []
 ## The day the bell was last heard.
 var _rung := -1
+## Those it called out of the street.
+var _called: Array[Npc] = []
 
 
 func flags_after() -> String:
@@ -35,6 +40,8 @@ func placed(folk: Array, map_id: String) -> Array:
 func every_second(world: World) -> void:
 	if Screen.holds() > 0 or world.has_meta("gathering") or world.foes.in_fight() or world.player.dead:
 		return
+	if world.map.id == "town":
+		_up_the_avenue(world)
 	if not PlayNight.waits(GameState):
 		return
 	if world.map.id != PlayNight.ROOM:
@@ -58,6 +65,26 @@ func _ring(world: World) -> void:
 	_rung = day
 	Sound.play("bell_ring", false, 1.2)
 	world.messages.flash(PlayNight.words()["bell"])
+
+
+## Whoever the bell finds in the street goes to the play on foot, for as long as
+## they are seen; and is back in it once it is over, for a hero who stayed out.
+func _up_the_avenue(world: World) -> void:
+	if not PlayNight.waits(GameState):
+		for one in _called:
+			if is_instance_valid(one) and one.away:
+				one.set_away(false)
+		_called.clear()
+		return
+	var goes := PlayNight.goes(GameState)
+	for one: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		if one.data["id"] not in goes or one.is_queued_for_deletion():
+			continue
+		if one not in _called:
+			_called.append(one)
+		one.gather_at = DOORSTEP
+		if not one.away and (one.cell == DOORSTEP or not world.camera_rig.in_view(one.position, world.TILE)):
+			one.set_away(true)
 
 
 ## Seven strikes with the hero already in there: the room again, full, under a
@@ -111,4 +138,4 @@ func field_play(report: HarnessReport) -> String:
 	var sitting := world.get_tree().get_nodes_in_group("npcs").filter(func(one: Npc) -> bool: return String(one.data["id"]).begins_with(PlayNight.HOUSE) and one.seated()).size()
 	var scenes := world.get_children().filter(func(one: Node) -> bool: return one is PlayScene and not one.is_queued_for_deletion())
 	var says: String = "none" if scenes.is_empty() else (scenes[0] as PlayScene).now()
-	return "%s; house %d; given %d; line %s; scene %s" % ["waits" if PlayNight.waits(GameState) else "no", sitting, PlayNight.given(GameState), Tales.kept(PlayNight.TALE, "line", GameState, "none"), says]
+	return "%s; house %d; given %d; line %s; scene %s" % ["waits" if PlayNight.waits(GameState) else "no", sitting, PlayNight.given(GameState), Tales.kept(PlayNight.TALE, "line", GameState, "none"), says] + ("; called %d" % _called.size() if not _called.is_empty() else "")

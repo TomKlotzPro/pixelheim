@@ -38,6 +38,8 @@ func test_every_answer_has_its_afternoon() -> void:
 		assert_eq(Afternoons.gathered(ruling, state).size(), row["folk"].size(), "all of them are somebody: %s" % ruling)
 		for who: Dictionary in Afternoons.gathered(ruling, state):
 			assert_ne(String(who.get("name", "")), "", ruling)
+		for cheer: Dictionary in row.get("cheers", []):
+			assert_true(row["folk"].any(func(at: Dictionary) -> bool: return at["who"] == cheer.keys()[0]), "%s is there to say it: %s" % [cheer, ruling])
 	assert_eq(Afternoons.data()["afternoons"].size(), Court.answers().size(), "and no other")
 
 
@@ -99,6 +101,18 @@ func test_who_is_there_is_nowhere_else() -> void:
 	assert_eq(there.filter(func(who: Dictionary) -> bool: return who["id"] == "kid_pip").size(), 1)
 	_at(3, 20)
 	assert_eq(Afternoons.placed(folk, "town", state), folk)
+
+
+func test_nobody_is_wanted_in_two_places() -> void:
+	Court.rule(state, "goose", "ban")
+	Court.rule(state, "tax", "cheese")
+	_at(4, 15)
+	assert_eq(Afternoons.on(state), "court:goose:ban")
+	# The Night Guard has begun: Pip is on its stones.
+	state.settlement.tales["den"] = {"beat": "stones", "day": 4, "begun": 4}
+	assert_eq(Afternoons.on(state), "court:tax:cheese", "the other meanwhile")
+	state.settlement.tales["den"] = {"beat": "", "day": 4, "begun": 4}
+	assert_eq(Afternoons.on(state), "court:goose:ban", "and his again once it is told")
 
 
 func test_nothing_without_a_crown() -> void:

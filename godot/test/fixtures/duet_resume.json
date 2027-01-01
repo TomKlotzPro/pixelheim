@@ -1,0 +1,140 @@
+{
+  "pixelheim": 5,
+  "game": "0.242.0",
+  "savedAt": 0,
+  "playSeconds": 0,
+  "card": {
+    "name": "Tove",
+    "role": "mage",
+    "worn": {
+      "weapon": "apprentice_staff"
+    },
+    "level": 13,
+    "place": "town",
+    "chapter": 1,
+    "playSeconds": 0
+  },
+  "hero": {
+    "name": "Tove",
+    "role": "mage",
+    "level": 13,
+    "xp": 120,
+    "xpToNext": 862,
+    "hp": 100,
+    "mp": 84,
+    "stats": {
+      "maxHp": 100,
+      "maxMp": 84,
+      "strength": 3,
+      "intelligence": 10,
+      "dexterity": 4,
+      "defense": 2,
+      "endurance": 3
+    },
+    "statPoints": 36,
+    "skillPoints": 14,
+    "skills": {
+      "nodes": [
+        "mage_fireball"
+      ]
+    },
+    "jobs": {
+      "smithing": {
+        "level": 1,
+        "xp": 0
+      },
+      "alchemy": {
+        "level": 1,
+        "xp": 0
+      },
+      "foraging": {
+        "level": 1,
+        "xp": 0
+      }
+    }
+  },
+  "pack": {
+    "gold": 1480,
+    "items": {
+      "potion_hp": 2,
+      "bread": 2,
+      "cheese_wheel": 1
+    },
+    "gear": [
+      {
+        "uid": "gmv31quzs1467x5qb",
+        "itemId": "apprentice_staff",
+        "rarity": "common",
+        "bonus": 0
+      }
+    ],
+    "worn": {
+      "weapon": "gmv31quzs1467x5qb"
+    }
+  },
+  "home": {
+    "owned": false,
+    "storage": {}
+  },
+  "town": {
+    "age": 4,
+    "settlers": [],
+    "properties": [],
+    "projects": [
+      "odos_store",
+      "hildas_forge",
+      "vexs_brewery",
+      "the_inn",
+      "street_lamps",
+      "market_stalls",
+      "thatch_cottage"
+    ],
+    "tales": {
+      "duet": {
+        "beat": "carry",
+        "day": 3,
+        "begun": 3,
+        "answers": {
+          "ask": "yes"
+        },
+        "kept": {
+          "answers": [
+            "said",
+            "made"
+          ],
+          "holds": true
+        }
+      }
+    }
+  },
+  "story": {
+    "seen": [
+      "maren_tin"
+    ]
+  },
+  "quests": {
+    "ledger": {},
+    "named": []
+  },
+  "world": {
+    "at": {
+      "map": "town",
+      "x": 87,
+      "y": 20,
+      "facing": "left"
+    },
+    "steps": 1740,
+    "fog": {
+      "town": {
+        "x": 38,
+        "y": 28,
+        "w": 5,
+        "h": 5,
+        "bits": "////AQ=="
+      }
+    },
+    "chests": [],
+    "slain": []
+  },
+  "buffs": {}
+}

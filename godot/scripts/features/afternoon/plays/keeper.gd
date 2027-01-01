@@ -66,13 +66,14 @@ func _tick(delta: float) -> void:
 					right += 0 if burden else 1
 					say(Text.t("Oh.") if burden else Text.t("Worth a try."), who.position + Vector2(0, -48))
 					Sound.play("ui_deny" if burden else "gather")
-					cheer()
+					_hessa_and_maren(1 if burden else 0)
 					_state = "home"
 			elif who.go(at(IN.x, IN.y), PACE * 0.7, delta):
 				right += 1 if burden else 0
 				_put_down()
 				Sound.play("heal" if burden else "item_drop", true, 1.0, -6.0)
-				cheer()
+				if burden:
+					_hessa_and_maren(2)
 				_state = "light"
 				_stood = 0.0
 		"light":
@@ -88,6 +89,13 @@ func _tick(delta: float) -> void:
 				var gone := who
 				gone.create_tween().tween_property(gone, "modulate:a", 0.0, 0.3)
 				_next()
+
+
+## What the two of them have to say of it, once the visitor has had their word:
+## that a barrel is a barrel only of the barrel.
+func _hessa_and_maren(which: int) -> void:
+	if which > 0 or WHO[_turn][1] == "barrel":
+		get_tree().create_timer(1.1, false).timeout.connect(cheer.bind(which))
 
 
 ## Somebody stands in the gap, or right before them.
