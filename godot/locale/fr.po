@@ -1561,8 +1561,8 @@ msgid "Armour outside, faith inside"
 msgstr "Armure dehors, foi dedans"
 
 #: assets/data/catalog.json
-msgid "Armoured faith. Takes the hits, returns them blessed, mends the rest."
-msgstr "La foi en armure. Encaisse les coups, les rend bénis, soigne le reste."
+msgid "Armoured faith. Takes the hits, returns them blessed. Each blow that lands brings mana back."
+msgstr "La foi en armure. Encaisse les coups, les rend bénis. Chaque coup porté rend des PM."
 
 #: assets/data/catalog.json
 msgid "As deep in the wood as one can go and still be nobody."
@@ -2445,8 +2445,8 @@ msgid "Hollow, mana-soaked stems from the sunken marsh."
 msgstr "Des tiges creuses gorgées de mana, venues du Marais englouti."
 
 #: assets/data/catalog.json
-msgid "Holy support. Sturdy enough, and Mend keeps you in the fight."
-msgstr "Soutien sacré. Assez robuste, et Soin vous tient debout."
+msgid "Holy support. Mend keeps you in the fight, and each blow that lands brings mana back."
+msgstr "Soutien sacré. Soin vous tient debout, et chaque coup porté rend des PM."
 
 #: assets/data/catalog.json
 msgid "Honey Loaf"
@@ -16093,8 +16093,8 @@ msgid "The bones that strike them come back to you."
 msgstr "Les os qui les frappent reviennent à vous."
 
 #: assets/data/combat.json
-msgid "The book listens back. Kills refund 8 MP, mending deepens, poison-proof, +2 DEF."
-msgstr "Le livre vous écoute aussi. Chaque ennemi tué rend 8 PM, les soins se renforcent, immunité au poison, +2 DEF."
+msgid "The book listens back. Kills refund 8 MP, mending deepens, your skills hit 30% harder, poison-proof, +2 DEF."
+msgstr "Le livre vous écoute aussi. Chaque ennemi tué rend 8 PM, les soins se renforcent, vos compétences frappent 30 % plus fort, immunité au poison, +2 DEF."
 
 #: assets/data/combat.json
 msgid "The bridge"
@@ -16113,8 +16113,8 @@ msgid "The cold of the tomb."
 msgstr "Le froid du tombeau."
 
 #: assets/data/combat.json
-msgid "The dark keeps your appointments. +22% crit."
-msgstr "L'obscurité tient votre agenda. +22 % de critique."
+msgid "The dark keeps your appointments. +22% crit, +3 DEF."
+msgstr "L'obscurité tient votre agenda. +22 % de critique, +3 DEF."
 
 #: assets/data/combat.json
 msgid "The dead pay rent. +4 DEF, venom-proof, kills refund 4 MP."
@@ -16329,8 +16329,8 @@ msgid "The woodcutters are going back into the Deepwood. Fenn swears he heard th
 msgstr "Les bûcherons retournent dans les Bois-Profonds. Fenn jure avoir entendu les arbres soupirer."
 
 #: assets/data/combat.json
-msgid "The wound refuses. Kills refund 4 MP; your mending deepens."
-msgstr "La blessure refuse. Chaque ennemi tué rend 4 PM ; vos soins se renforcent."
+msgid "The wound refuses. Kills refund 4 MP, your mending deepens, and your skills hit 15% harder."
+msgstr "La blessure refuse. Chaque ennemi tué rend 4 PM, vos soins se renforcent, et vos compétences frappent 15 % plus fort."
 
 #: assets/data/combat.json
 msgid "They get up just long enough."
@@ -16341,8 +16341,8 @@ msgid "They lose their way, you don't."
 msgstr "Ils perdent leur chemin, pas vous."
 
 #: assets/data/combat.json
-msgid "They only hear it once. +30% crit, and one blow in four poisons."
-msgstr "On ne l'entend qu'une fois. +30 % de critique, et un coup sur quatre empoisonne."
+msgid "They only hear it once. +30% crit, +4 DEF, and one blow in four poisons."
+msgstr "On ne l'entend qu'une fois. +30 % de critique, +4 DEF, et un coup sur quatre empoisonne."
 
 #: assets/data/combat.json
 msgid "They stop. You don't."
@@ -16693,8 +16693,8 @@ msgid "You point. The sky agrees."
 msgstr "Vous pointez du doigt. Le ciel acquiesce."
 
 #: assets/data/combat.json
-msgid "You read the next page. Kills refund 6 MP; mending deepens."
-msgstr "Vous lisez la page suivante. Chaque ennemi tué rend 6 PM ; les soins se renforcent."
+msgid "You read the next page. Kills refund 6 MP, mending deepens, and your skills hit 25% harder."
+msgstr "Vous lisez la page suivante. Chaque ennemi tué rend 6 PM, les soins se renforcent, et vos compétences frappent 25 % plus fort."
 
 #: assets/data/combat.json
 msgid "You saw it coming: a quicker roll, and a sure crit after it."
@@ -17366,7 +17366,7 @@ msgstr "Oswin, présent !"
 
 #: assets/data/depths.json
 msgid "Out through the wall it opened: grass, daylight, and the hill down to Blackiron. The ore cage runs again too."
-msgstr "Dehors, par le mur qu'il a ouvert : de l'herbe, le grand jour, et la pente jusqu'à Blackiron. La cage à minerai remarche aussi."
+msgstr "Dehors, par le mur qu'il a ouvert : l'herbe, le jour, et la colline qui descend vers Fernoir. La cage à minerai remarche aussi."
 
 #: assets/data/depths.json
 msgid "Put that BACK on my hoard!"
@@ -18353,8 +18353,8 @@ msgid "Turn your phone sideways for more room."
 msgstr "Tournez votre téléphone pour plus de place."
 
 #: assets/data/hints.json
-msgid "Two heavy blows: the second one hits hardest."
-msgstr "Deux coups lourds : le second est le plus fort."
+msgid "Two heavy blows: the second hits hardest, and both bring mana back."
+msgstr "Deux coups lourds : le second est le plus fort, et les deux rendent des PM."
 
 #: assets/data/hints.json
 msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
@@ -28198,7 +28198,7 @@ msgstr "Dans un bocal, dans les roseaux au nord-ouest des Marais de Fange."
 
 #: assets/data/progression.json
 msgid "In the Whispering Forest, right under the village's east wall."
-msgstr "Dans la forêt des Murmures, juste sous le mur est du village."
+msgstr "Dans la Forêt murmurante, juste sous le rempart est du village."
 
 #: assets/data/progression.json
 msgid "In the goblin diggers' camp, on the valley's north-west slope."
@@ -28810,7 +28810,7 @@ msgstr "Atteindre le rang Tueur III contre chaque famille."
 
 #: assets/data/progression.json
 msgid "Read Hale's order book"
-msgstr "Lire le cahier d'ordres de Hale"
+msgstr "Lire le registre de Hale"
 
 #: assets/data/progression.json
 msgid "Read Liane's sums in her room"
@@ -29702,7 +29702,7 @@ msgstr "C'est quand vous trébuchez qu'on applaudit le plus. Je l'ai mis deux fo
 
 #: assets/data/progression.json
 msgid "They den where the forest starts, right under the village's east wall. Mind their teeth."
-msgstr "Leur tanière est à l'orée de la forêt, juste sous le mur est du village. Attention à leurs dents."
+msgstr "Leur tanière est à l'orée de la forêt, juste sous le rempart est du village. Gare à leurs crocs."
 
 #: assets/data/progression.json
 msgid "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
@@ -35650,11 +35650,11 @@ msgstr "Châtains"
 
 #: scripts/create_screen.gd
 msgid "Choose a trade:"
-msgstr "Choisir un métier :"
+msgstr "Choisissez un métier :"
 
 #: scripts/create_screen.gd
 msgid "Choose your looks:"
-msgstr "Choisir une allure :"
+msgstr "Choisissez votre apparence :"
 
 #: scripts/create_screen.gd
 msgid "Copper"
@@ -36330,15 +36330,15 @@ msgstr "sans effet"
 
 #: scripts/features/warden_runs/warden_hall.gd
 msgid "The rock shifts, and holds. There is weight on it yet, to the south."
-msgstr "La roche bouge, et tient. Elle porte encore du poids, au sud."
+msgstr "La roche bouge, et tient. Quelque chose pèse encore dessus, au sud."
 
 #: scripts/features/warden_runs/warden_hall.gd
 msgid "The rock shifts, and holds. There is weight on it yet, to the west."
-msgstr "La roche bouge, et tient. Elle porte encore du poids, à l'ouest."
+msgstr "La roche bouge, et tient. Quelque chose pèse encore dessus, à l'ouest."
 
 #: scripts/features/warden_runs/warden_hall.gd
 msgid "The rock shifts, and holds. There is weight on it yet, west and south."
-msgstr "La roche bouge, et tient. Elle porte encore du poids, à l'ouest et au sud."
+msgstr "La roche bouge, et tient. Quelque chose pèse encore dessus, à l'ouest et au sud."
 
 #: scripts/features/warden_runs/warden_leaves.gd
 msgid "Out at last"
@@ -38642,23 +38642,23 @@ msgstr "porter"
 
 #: scripts/state/ailments.gd
 msgid "%s is bleeding!"
-msgstr "%s saigne !"
+msgstr "%s : saignement !"
 
 #: scripts/state/ailments.gd
 msgid "%s is burning!"
-msgstr "%s brûle !"
+msgstr "%s : en feu !"
 
 #: scripts/state/ailments.gd
 msgid "%s is poisoned!"
-msgstr "%s souffre du poison !"
+msgstr "%s : empoisonnement !"
 
 #: scripts/state/ailments.gd
 msgid "%s sees stars!"
-msgstr "%s voit des étoiles !"
+msgstr "%s : des étoiles plein les yeux !"
 
 #: scripts/state/ailments.gd
 msgid "%s slows down!"
-msgstr "%s ralentit !"
+msgstr "%s : ralentissement !"
 
 #: scripts/state/ailments.gd
 msgid "You are burning!"

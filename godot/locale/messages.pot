@@ -1561,7 +1561,7 @@ msgid "Armour outside, faith inside"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Armoured faith. Takes the hits, returns them blessed, mends the rest."
+msgid "Armoured faith. Takes the hits, returns them blessed. Each blow that lands brings mana back."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2445,7 +2445,7 @@ msgid "Hollow, mana-soaked stems from the sunken marsh."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Holy support. Sturdy enough, and Mend keeps you in the fight."
+msgid "Holy support. Mend keeps you in the fight, and each blow that lands brings mana back."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -16093,7 +16093,7 @@ msgid "The bones that strike them come back to you."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The book listens back. Kills refund 8 MP, mending deepens, poison-proof, +2 DEF."
+msgid "The book listens back. Kills refund 8 MP, mending deepens, your skills hit 30% harder, poison-proof, +2 DEF."
 msgstr ""
 
 #: assets/data/combat.json
@@ -16113,7 +16113,7 @@ msgid "The cold of the tomb."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The dark keeps your appointments. +22% crit."
+msgid "The dark keeps your appointments. +22% crit, +3 DEF."
 msgstr ""
 
 #: assets/data/combat.json
@@ -16329,7 +16329,7 @@ msgid "The woodcutters are going back into the Deepwood. Fenn swears he heard th
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The wound refuses. Kills refund 4 MP; your mending deepens."
+msgid "The wound refuses. Kills refund 4 MP, your mending deepens, and your skills hit 15% harder."
 msgstr ""
 
 #: assets/data/combat.json
@@ -16341,7 +16341,7 @@ msgid "They lose their way, you don't."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "They only hear it once. +30% crit, and one blow in four poisons."
+msgid "They only hear it once. +30% crit, +4 DEF, and one blow in four poisons."
 msgstr ""
 
 #: assets/data/combat.json
@@ -16693,7 +16693,7 @@ msgid "You point. The sky agrees."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "You read the next page. Kills refund 6 MP; mending deepens."
+msgid "You read the next page. Kills refund 6 MP, mending deepens, and your skills hit 25% harder."
 msgstr ""
 
 #: assets/data/combat.json
@@ -18353,7 +18353,7 @@ msgid "Turn your phone sideways for more room."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Two heavy blows: the second one hits hardest."
+msgid "Two heavy blows: the second hits hardest, and both bring mana back."
 msgstr ""
 
 #: assets/data/hints.json
