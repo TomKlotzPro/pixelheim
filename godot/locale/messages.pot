@@ -21989,6 +21989,10 @@ msgid "Come in, come in, and shut the door. The cold never buys anything."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Constance"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Cool cellar, cool cheese, cool head. Two of those are for sale."
 msgstr ""
 
@@ -22486,6 +22490,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I did the moon in the play! It's a lamp. You only have to stand very still and not wave."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I don't read them. I weigh them. This one's an apology."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -37104,6 +37112,402 @@ msgstr ""
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr ""
 
+#: assets/data/tale_isle_letters.json
+msgid "\"Did we do it?\" ...(She folds it very small.) Not yet, you little fool. Nearly."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Did we do it?\" ...(She folds it very small.) Yes, you little fool. We did."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"I delivered it. It said no help was coming. That's out of date now. I think I'll stay.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"I laughed until I was asked to leave.\" A review! All my life I have waited for a review!"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Left you some stew. Back by spring.\" ...(It goes into her sleeve, next to the wrist.) Spring, he says."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Relief comes Tuesday. Hold till then.\" (He looks at the date. He stands a little straighter.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "%d today. The rules are getting old. So am I. Well, go on. Read me the fronts."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Duchess eats the signature.) She says they'd do it again."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(It has your name on. Constance is looking at the sea, very hard.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(It was never about the window.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(It's your own hand. The first night, by what was left of the light, and nowhere to post it.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Pigeonholes, twelve storeys of them. Bottom row, last on the left: the only one with no dust.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She knows the hand before she has it.) That's Tam's. He never could wait for morning."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She reads it twice.) \"Heard you. Came home.\" ...That's all there is. No name."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She turns it the other way up, and hangs it over the door.) Try it now."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She weighs all six, twice.) Two sorry, three in love, and a laundry list. That's a good day. Here, for the shoes."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(The cat sits down on the letter. The matter is closed.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Very quietly, for Ola.) All those nights, I thought I was shouting at weather."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Your pigeonhole. Empty now. No: there's a biscuit in it, and a slip of paper. \"Two ounces.\")"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "...It was a tragedy. The fish dies. Never mind. Never mind! Somebody laughed!"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "...There's a small heart drawn beside the interest. He's charged me for the ink."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill, with remarks."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill. Nothing else on earth is that sure of itself."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill? (She puts it back on the scale, for its feelings.) No, dear."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "An apology. You can feel where the pen stopped to be brave."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "At last! Somebody has noti... It's a bill. From my own father. With fifty years' interest."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Better Late"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Deliver the lost letters"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Down there, where it's wet. It puts them down with one wave and takes them back with the next."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Every letter that was ever lost comes in on this beach. I'm Constance. I sort them. I've never opened one."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Fifty years. ...It doesn't say which Tuesday."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Folded once, dead straight. No scent, no smudge. There's another just like it a month behind."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Four stamps on it, where one would do."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Auberon: \"The fish play is a comedy now. I have changed nothing.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Bram: \"Found the fence. Leaned on it. Sorry, neighbour. It's a very good fence.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Fenwick: \"Tuesday. Nobody came. I'd made two cups, in case. Ulla had the other.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Hilda: \"It fell off the door and missed me. So it works.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Maren: \"I've written back to her. I know perfectly well where it'll end up.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Odile: \"Duchess has kept the envelope. She bites it on Sundays.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Odo: \"I've paid it. Left pocket to right pocket. Father would have taken a fee for that.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Ola: \"Shouted last night. Somebody shouted back. It was Brin, telling me to go to bed. Still.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Old Tomas: \"I look up now. I've walked into two doors and the mayor. Worth it.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Pip: \"I let Nell smell it. Once. She says it smells of before.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Wenna: \"I wasn't asleep, you know. I heard him go. It's nice that he thought so.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Go back to Constance on the Isle of Lost Letters"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Heavy, for one page. And somebody has kissed the flap. Or eaten jam."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Hold this. Light as a feather. Written small, crossed out, and written smaller. What is it?"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "I don't read them. I weigh them. Fetch me six off the sand, before the sea changes its mind."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "I was looking at my feet. Forty years. Good feet. Wrong thing to look at."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It came in the week of your fire. No stamp. I weigh it every night, and it never weighs a thing."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It's a bill"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It's a love letter"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It's an apology"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. It was jam. It's still love."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. Nobody ever overpaid a bill."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. They always think it's obvious."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love? (She looks at you, then at it.) That's sweet of you. I'll move it when you've gone."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Mind your feet. That's somebody's birthday you're standing on."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Nine pages. I can hear nine. All in the same temper."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No name on the back. No name on the front. Only: \"You.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No name on this one. A paw print, and half a fish."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No, don't tell me. I only weigh them. (She stamps your bag. Then, while she's at it, your sail.) Better late."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No. Wait. It's old air. It's from before me. (The cork goes back in, very fast.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "One a day. Those are the rules. I wrote the rules. This one's only fifty years late."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "One bag, one tide. Come back in the morning. The sea likes to sleep on things."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Posted, fished out of the box with a string, and posted again. You can see the tooth marks."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Six letters off the beach of the lost isle, for Constance's scale. Then a bag to deliver, fifty years late."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Somebody wrote to me. Three lines. I weighed it. Then I did a terrible thing. I read it."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry. It's always the second try that means it."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry. So that's where the button went."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry? So it ought to be. But it isn't."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That'll be Duchess's grandmother. It runs in the family. (She reads it out. Duchess stands very straight.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That'll be me. (He reads it, leaning.) \"Kindly get off my fence. It was straight when I bought it.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's %d. The sea has better manners than that. Six, and we'll see what they weigh."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's for my dad, that is. He leaned as well. (He stands up straight. He thinks better of it.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's for my gran. There's a horseshoe in it. \"Returned. It was not lucky.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's my own hand. I was nineteen. We were leaving for the mountain in the morning. (She opens it.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's the last. There's one pigeonhole left, bottom row. I've dusted it. It has your name on."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "The gulls have asked for uniforms. I've given them string."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "The post's lighter since you came. The sea is sulking."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "The rest are for people you've yet to meet. So have I, come to that. Come back when you know more of them."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "There's a button in this one. Only the one. I can feel it."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "They are all delivered. There is one pigeonhole she hasn't mentioned."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "They won't deliver themselves. I gave them fifty years to try."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Third window. (A long look at where it was.) \"You never look up,\" it says."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To M., to be opened when you're old"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To my sister, who will be asleep"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To my wife's goose. You know what you did"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the author of the play about the fish"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the finest merchant in the Reach"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the first child who asks what's in the bottle"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the man on the gate"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the man with the buckets, from the third window"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the one who leans"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the smith. If it's another smith by now, never mind"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To whoever has the window with the cat"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To whoever shouts at the fog"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Twelve letters reached their doors, fifty years late. Nobody complained about the fifty years."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "What's in the bottle? (Pop.) Nothing! It's empty!"
+msgstr ""
+
 #: assets/data/tale_lamp.json
 msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
 msgstr ""
@@ -41576,6 +41980,22 @@ msgstr ""
 msgid "Stay a while. The letters will keep."
 msgstr ""
 
+#: scripts/features/isle_letters/feature.gd
+msgid "(On the front:) \"%s.\""
+msgstr ""
+
+#: scripts/features/isle_letters/feature.gd
+msgid "+%d gold"
+msgstr ""
+
+#: scripts/features/isle_letters/tideline.gd
+msgid "The sea has one back"
+msgstr ""
+
+#: scripts/features/isle_letters/tideline.gd
+msgid "Your arms are full. Constance has a scale."
+msgstr ""
+
 #: scripts/features/keepsakes/feature.gd
 msgid "+%d max HP"
 msgstr ""
@@ -44944,10 +45364,6 @@ msgstr ""
 msgid "+%d XP"
 msgstr ""
 
-#: scripts/state/gains.gd
-msgid "+%d gold"
-msgstr ""
-
 #: scripts/state/game_state.gd
 msgid "%s's last save couldn't be read, so the game loaded the one before it."
 msgstr ""
@@ -45190,6 +45606,26 @@ msgstr ""
 
 #: scripts/state/legends.gd
 msgid "an epic piece of gear with a quirk"
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "\"%s.\""
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Bring Constance six letters off her beach"
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Constance has another bag in the morning"
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Delivered, fifty years late."
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Meet more of the Reach: the last letters are for them"
 msgstr ""
 
 #: scripts/state/main_quest.gd

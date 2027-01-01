@@ -21989,6 +21989,10 @@ msgid "Come in, come in, and shut the door. The cold never buys anything."
 msgstr "Entrez, entrez, et fermez la porte. Le froid n'achète jamais rien."
 
 #: assets/data/npcs.json
+msgid "Constance"
+msgstr "Constance"
+
+#: assets/data/npcs.json
 msgid "Cool cellar, cool cheese, cool head. Two of those are for sale."
 msgstr "La cave au frais, le fromage au frais, la tête froide. Deux des trois sont à vendre."
 
@@ -22487,6 +22491,10 @@ msgstr "J'ai déclaré le printemps ouvert. Il avait déjà commencé. C'est aus
 #: assets/data/npcs.json
 msgid "I did the moon in the play! It's a lamp. You only have to stand very still and not wave."
 msgstr "J'ai fait la lune dans la pièce ! C'est une lampe. Il faut juste ne pas bouger et ne pas faire coucou."
+
+#: assets/data/npcs.json
+msgid "I don't read them. I weigh them. This one's an apology."
+msgstr "Je ne les lis pas. Je les pèse. Celle-ci, ce sont des excuses."
 
 #: assets/data/npcs.json
 msgid "I fit under the stage! There's a coin under the left foot, all flat. I didn't touch it. It's working."
@@ -37104,6 +37112,402 @@ msgstr "Vous comprenez les marteaux. (Le gris s'en va par la cheminée.)"
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr "Tu ne demanderas pas à l'oie ? …Bon. (Elle se sent déjà mieux.)"
 
+#: assets/data/tale_isle_letters.json
+msgid "\"Did we do it?\" ...(She folds it very small.) Not yet, you little fool. Nearly."
+msgstr "« On a réussi ? » …(Elle la replie tout petit.) Pas encore, petite sotte. Presque."
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Did we do it?\" ...(She folds it very small.) Yes, you little fool. We did."
+msgstr "« On a réussi ? » …(Elle la replie tout petit.) Oui, petite sotte. On a réussi."
+
+#: assets/data/tale_isle_letters.json
+msgid "\"I delivered it. It said no help was coming. That's out of date now. I think I'll stay.\""
+msgstr "« Je l'ai remise. Elle disait que personne ne viendrait. Ce n'est plus vrai. Je crois que je vais rester. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "\"I laughed until I was asked to leave.\" A review! All my life I have waited for a review!"
+msgstr "« J'ai ri jusqu'à ce qu'on me prie de sortir. » Une critique ! Toute ma vie, j'ai attendu une critique !"
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Left you some stew. Back by spring.\" ...(It goes into her sleeve, next to the wrist.) Spring, he says."
+msgstr "« Je t'ai laissé du ragoût. De retour au printemps. » …(Elle la glisse dans sa manche, contre le poignet.) Au printemps, qu'il dit."
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Relief comes Tuesday. Hold till then.\" (He looks at the date. He stands a little straighter.)"
+msgstr "« La relève arrive mardi. Tenez jusque-là. » (Il regarde la date. Il se tient un peu plus droit.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "%d today. The rules are getting old. So am I. Well, go on. Read me the fronts."
+msgstr "%d aujourd'hui. Le règlement vieillit. Moi aussi. Allez, lisez-moi les adresses."
+
+#: assets/data/tale_isle_letters.json
+msgid "(Duchess eats the signature.) She says they'd do it again."
+msgstr "(Duchesse mange la signature.) Elle dit qu'elles recommenceraient."
+
+#: assets/data/tale_isle_letters.json
+msgid "(It has your name on. Constance is looking at the sea, very hard.)"
+msgstr "(Il porte votre nom. Constance regarde la mer, avec beaucoup d'application.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "(It was never about the window.)"
+msgstr "(Il n'a jamais été question de la fenêtre.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "(It's your own hand. The first night, by what was left of the light, and nowhere to post it.)"
+msgstr "(C'est votre écriture. La première nuit, à ce qui restait de lumière, et nulle part où la poster.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "(Pigeonholes, twelve storeys of them. Bottom row, last on the left: the only one with no dust.)"
+msgstr "(Des casiers, sur douze étages. Rangée du bas, le dernier à gauche : le seul sans poussière.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "(She knows the hand before she has it.) That's Tam's. He never could wait for morning."
+msgstr "(Elle reconnaît l'écriture avant de l'avoir en main.) C'est Tam. Il n'a jamais su attendre le matin."
+
+#: assets/data/tale_isle_letters.json
+msgid "(She reads it twice.) \"Heard you. Came home.\" ...That's all there is. No name."
+msgstr "(Elle la lit deux fois.) « Entendu. Rentré. » …C'est tout. Pas de nom."
+
+#: assets/data/tale_isle_letters.json
+msgid "(She turns it the other way up, and hangs it over the door.) Try it now."
+msgstr "(Elle le retourne et l'accroche au-dessus de la porte.) Essayez, maintenant."
+
+#: assets/data/tale_isle_letters.json
+msgid "(She weighs all six, twice.) Two sorry, three in love, and a laundry list. That's a good day. Here, for the shoes."
+msgstr "(Elle pèse les six, deux fois.) Deux pardons, trois amours et une liste de blanchisserie. C'est une bonne journée. Tenez, pour les chaussures."
+
+#: assets/data/tale_isle_letters.json
+msgid "(The cat sits down on the letter. The matter is closed.)"
+msgstr "(Le chat s'assied sur la lettre. L'affaire est close.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "(Very quietly, for Ola.) All those nights, I thought I was shouting at weather."
+msgstr "(Tout bas, pour Ola.) Toutes ces nuits, je croyais crier après le temps."
+
+#: assets/data/tale_isle_letters.json
+msgid "(Your pigeonhole. Empty now. No: there's a biscuit in it, and a slip of paper. \"Two ounces.\")"
+msgstr "(Votre casier. Vide, maintenant. Non : il y a un biscuit dedans, et un bout de papier. « Soixante grammes. »)"
+
+#: assets/data/tale_isle_letters.json
+msgid "...It was a tragedy. The fish dies. Never mind. Never mind! Somebody laughed!"
+msgstr "…C'était une tragédie. Le poisson meurt. Peu importe. Peu importe ! Quelqu'un a ri !"
+
+#: assets/data/tale_isle_letters.json
+msgid "...There's a small heart drawn beside the interest. He's charged me for the ink."
+msgstr "…Il y a un petit cœur dessiné à côté des intérêts. Il m'a facturé l'encre."
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill, with remarks."
+msgstr "Une facture, avec des remarques."
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill. Nothing else on earth is that sure of itself."
+msgstr "Une facture. Rien d'autre au monde n'est aussi sûr de soi."
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill? (She puts it back on the scale, for its feelings.) No, dear."
+msgstr "Une facture ? (Elle la repose sur la balance, pour ne pas la vexer.) Mais non, voyons."
+
+#: assets/data/tale_isle_letters.json
+msgid "An apology. You can feel where the pen stopped to be brave."
+msgstr "Des excuses. On sent l'endroit où la plume s'est arrêtée pour prendre courage."
+
+#: assets/data/tale_isle_letters.json
+msgid "At last! Somebody has noti... It's a bill. From my own father. With fifty years' interest."
+msgstr "Enfin ! Quelqu'un a remar… C'est une facture. De mon propre père. Avec cinquante ans d'intérêts."
+
+#: assets/data/tale_isle_letters.json
+msgid "Better Late"
+msgstr "Mieux vaut tard"
+
+#: assets/data/tale_isle_letters.json
+msgid "Deliver the lost letters"
+msgstr "Distribuer les lettres perdues"
+
+#: assets/data/tale_isle_letters.json
+msgid "Down there, where it's wet. It puts them down with one wave and takes them back with the next."
+msgstr "Là‑bas, où c'est mouillé. Une vague les pose, la suivante les reprend."
+
+#: assets/data/tale_isle_letters.json
+msgid "Every letter that was ever lost comes in on this beach. I'm Constance. I sort them. I've never opened one."
+msgstr "Toutes les lettres perdues finissent sur cette plage. Moi, c'est Constance. Je les trie. Je n'en ai jamais ouvert une."
+
+#: assets/data/tale_isle_letters.json
+msgid "Fifty years. ...It doesn't say which Tuesday."
+msgstr "Cinquante ans. …Ça ne dit pas quel mardi."
+
+#: assets/data/tale_isle_letters.json
+msgid "Folded once, dead straight. No scent, no smudge. There's another just like it a month behind."
+msgstr "Pliée une fois, bien droit. Ni parfum, ni tache. Une autre toute pareille la suit d'un mois."
+
+#: assets/data/tale_isle_letters.json
+msgid "Four stamps on it, where one would do."
+msgstr "Quatre timbres, là où un seul suffisait."
+
+#: assets/data/tale_isle_letters.json
+msgid "From Auberon: \"The fish play is a comedy now. I have changed nothing.\""
+msgstr "D'Auberon : « La pièce du poisson est désormais une comédie. Je n'ai rien changé. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Bram: \"Found the fence. Leaned on it. Sorry, neighbour. It's a very good fence.\""
+msgstr "De Bram : « J'ai retrouvé la clôture. Je m'y suis appuyé. Pardon, voisin. C'est une très bonne clôture. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Fenwick: \"Tuesday. Nobody came. I'd made two cups, in case. Ulla had the other.\""
+msgstr "De Fenwick : « Mardi. Personne. J'avais préparé deux tasses, au cas où. Ulla a pris l'autre. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Hilda: \"It fell off the door and missed me. So it works.\""
+msgstr "De Hilda : « Il est tombé de la porte et m'a ratée. Donc il marche. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Maren: \"I've written back to her. I know perfectly well where it'll end up.\""
+msgstr "De Maren : « Je lui ai répondu. Je sais parfaitement où ça va finir. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Odile: \"Duchess has kept the envelope. She bites it on Sundays.\""
+msgstr "D'Odile : « Duchesse a gardé l'enveloppe. Elle la mord le dimanche. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Odo: \"I've paid it. Left pocket to right pocket. Father would have taken a fee for that.\""
+msgstr "D'Odo : « J'ai payé. De la poche gauche à la poche droite. Père aurait pris une commission. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Ola: \"Shouted last night. Somebody shouted back. It was Brin, telling me to go to bed. Still.\""
+msgstr "D'Ola : « J'ai crié hier soir. On m'a répondu. C'était Brin, qui m'envoyait au lit. Quand même. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Old Tomas: \"I look up now. I've walked into two doors and the mayor. Worth it.\""
+msgstr "Du vieux Tomas : « Je lève la tête, maintenant. J'ai percuté deux portes et le maire. Ça vaut le coup. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Pip: \"I let Nell smell it. Once. She says it smells of before.\""
+msgstr "De Pip : « J'ai laissé Nell sentir. Une fois. Elle dit que ça sent avant. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "From Wenna: \"I wasn't asleep, you know. I heard him go. It's nice that he thought so.\""
+msgstr "De Wenna : « Je ne dormais pas, vous savez. Je l'ai entendu partir. C'est gentil à lui de l'avoir cru. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "Go back to Constance on the Isle of Lost Letters"
+msgstr "Retourner voir Constance sur l'île des Lettres perdues"
+
+#: assets/data/tale_isle_letters.json
+msgid "Heavy, for one page. And somebody has kissed the flap. Or eaten jam."
+msgstr "Lourd, pour une page. Et quelqu'un a embrassé le rabat. Ou mangé de la confiture."
+
+#: assets/data/tale_isle_letters.json
+msgid "Hold this. Light as a feather. Written small, crossed out, and written smaller. What is it?"
+msgstr "Tenez ça. Léger comme une plume. Écrit petit, barré, et réécrit plus petit. Qu'est-ce que c'est ?"
+
+#: assets/data/tale_isle_letters.json
+msgid "I don't read them. I weigh them. Fetch me six off the sand, before the sea changes its mind."
+msgstr "Je ne les lis pas. Je les pèse. Rapportez-m'en six du sable, avant que la mer ne change d'avis."
+
+#: assets/data/tale_isle_letters.json
+msgid "I was looking at my feet. Forty years. Good feet. Wrong thing to look at."
+msgstr "Je regardais mes pieds. Quarante ans. De bons pieds. Mais pas ce qu'il fallait regarder."
+
+#: assets/data/tale_isle_letters.json
+msgid "It came in the week of your fire. No stamp. I weigh it every night, and it never weighs a thing."
+msgstr "Elle est arrivée la semaine de votre incendie. Sans timbre. Je la pèse tous les soirs, et elle ne pèse jamais rien."
+
+#: assets/data/tale_isle_letters.json
+msgid "It's a bill"
+msgstr "C'est une facture"
+
+#: assets/data/tale_isle_letters.json
+msgid "It's a love letter"
+msgstr "C'est une lettre d'amour"
+
+#: assets/data/tale_isle_letters.json
+msgid "It's an apology"
+msgstr "Ce sont des excuses"
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. It was jam. It's still love."
+msgstr "De l'amour. C'était de la confiture. C'est quand même de l'amour."
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. Nobody ever overpaid a bill."
+msgstr "De l'amour. Personne n'a jamais trop payé une facture."
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. They always think it's obvious."
+msgstr "De l'amour. Ils croient toujours que c'est évident."
+
+#: assets/data/tale_isle_letters.json
+msgid "Love? (She looks at you, then at it.) That's sweet of you. I'll move it when you've gone."
+msgstr "De l'amour ? (Elle vous regarde, puis la regarde.) C'est gentil. Je la changerai de panier quand vous serez loin."
+
+#: assets/data/tale_isle_letters.json
+msgid "Mind your feet. That's somebody's birthday you're standing on."
+msgstr "Attention où vous marchez. C'est l'anniversaire de quelqu'un, là, sous votre pied."
+
+#: assets/data/tale_isle_letters.json
+msgid "Nine pages. I can hear nine. All in the same temper."
+msgstr "Neuf pages. J'en entends neuf. Toutes de la même humeur."
+
+#: assets/data/tale_isle_letters.json
+msgid "No name on the back. No name on the front. Only: \"You.\""
+msgstr "Pas de nom au dos. Pas de nom devant. Juste : « Toi. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "No name on this one. A paw print, and half a fish."
+msgstr "Pas de nom sur celle-ci. Une empreinte de patte, et un demi-poisson."
+
+#: assets/data/tale_isle_letters.json
+msgid "No, don't tell me. I only weigh them. (She stamps your bag. Then, while she's at it, your sail.) Better late."
+msgstr "Non, ne me dites rien. Moi, je les pèse, c'est tout. (Elle tamponne votre sac. Puis, tant qu'elle y est, votre voile.) Mieux vaut tard."
+
+#: assets/data/tale_isle_letters.json
+msgid "No. Wait. It's old air. It's from before me. (The cork goes back in, very fast.)"
+msgstr "Non. Attends. C'est du vieil air. Il date d'avant moi. (Le bouchon revient, très vite.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "One a day. Those are the rules. I wrote the rules. This one's only fifty years late."
+msgstr "Une par jour. C'est le règlement. C'est moi qui l'ai écrit. Celle-ci n'a que cinquante ans de retard."
+
+#: assets/data/tale_isle_letters.json
+msgid "One bag, one tide. Come back in the morning. The sea likes to sleep on things."
+msgstr "Un sac, une marée. Revenez demain matin. La mer aime que la nuit porte conseil."
+
+#: assets/data/tale_isle_letters.json
+msgid "Posted, fished out of the box with a string, and posted again. You can see the tooth marks."
+msgstr "Postée, repêchée dans la boîte avec une ficelle, et repostée. On voit les marques de dents."
+
+#: assets/data/tale_isle_letters.json
+msgid "Six letters off the beach of the lost isle, for Constance's scale. Then a bag to deliver, fifty years late."
+msgstr "Six lettres de la plage de l'île perdue, pour la balance de Constance. Puis un sac à distribuer, avec cinquante ans de retard."
+
+#: assets/data/tale_isle_letters.json
+msgid "Somebody wrote to me. Three lines. I weighed it. Then I did a terrible thing. I read it."
+msgstr "Quelqu'un m'a écrit. Trois lignes. Je l'ai pesée. Et puis j'ai fait une chose affreuse. Je l'ai lue."
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry. It's always the second try that means it."
+msgstr "Des excuses. C'est toujours au deuxième essai qu'on est sincère."
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry. So that's where the button went."
+msgstr "Des excuses. Voilà donc où était passé le bouton."
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry? So it ought to be. But it isn't."
+msgstr "Des excuses ? Ça devrait. Mais non."
+
+#: assets/data/tale_isle_letters.json
+msgid "That'll be Duchess's grandmother. It runs in the family. (She reads it out. Duchess stands very straight.)"
+msgstr "Ce sera la grand-mère de Duchesse. C'est de famille. (Elle la lit tout haut. Duchesse se tient très droite.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "That'll be me. (He reads it, leaning.) \"Kindly get off my fence. It was straight when I bought it.\""
+msgstr "Ça, c'est moi. (Il la lit, appuyé.) « Veuillez descendre de ma clôture. Elle était droite quand je l'ai achetée. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "That's %d. The sea has better manners than that. Six, and we'll see what they weigh."
+msgstr "Ça fait %d. La mer a de meilleures manières que ça. Six, et on verra ce qu'elles pèsent."
+
+#: assets/data/tale_isle_letters.json
+msgid "That's for my dad, that is. He leaned as well. (He stands up straight. He thinks better of it.)"
+msgstr "C'est pour mon père, ça. Il s'appuyait aussi. (Il se redresse. Il se ravise.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "That's for my gran. There's a horseshoe in it. \"Returned. It was not lucky.\""
+msgstr "C'est pour ma grand-mère. Il y a un fer à cheval dedans. « Retourné. Il ne portait pas bonheur. »"
+
+#: assets/data/tale_isle_letters.json
+msgid "That's my own hand. I was nineteen. We were leaving for the mountain in the morning. (She opens it.)"
+msgstr "C'est mon écriture. J'avais dix-neuf ans. Nous partions pour la montagne le lendemain. (Elle l'ouvre.)"
+
+#: assets/data/tale_isle_letters.json
+msgid "That's the last. There's one pigeonhole left, bottom row. I've dusted it. It has your name on."
+msgstr "C'était la dernière. Il reste un casier, rangée du bas. Je l'ai épousseté. Il porte votre nom."
+
+#: assets/data/tale_isle_letters.json
+msgid "The gulls have asked for uniforms. I've given them string."
+msgstr "Les mouettes ont réclamé des uniformes. Je leur ai donné de la ficelle."
+
+#: assets/data/tale_isle_letters.json
+msgid "The post's lighter since you came. The sea is sulking."
+msgstr "Le courrier est plus léger depuis que vous êtes là. La mer boude."
+
+#: assets/data/tale_isle_letters.json
+msgid "The rest are for people you've yet to meet. So have I, come to that. Come back when you know more of them."
+msgstr "Les autres sont pour des gens que vous n'avez pas encore rencontrés. Moi non plus, d'ailleurs. Revenez quand vous en connaîtrez plus."
+
+#: assets/data/tale_isle_letters.json
+msgid "There's a button in this one. Only the one. I can feel it."
+msgstr "Il y a un bouton dans celle-ci. Un seul. Je le sens."
+
+#: assets/data/tale_isle_letters.json
+msgid "They are all delivered. There is one pigeonhole she hasn't mentioned."
+msgstr "Elles sont toutes arrivées. Il reste un casier dont elle n'a pas parlé."
+
+#: assets/data/tale_isle_letters.json
+msgid "They won't deliver themselves. I gave them fifty years to try."
+msgstr "Elles n'iront pas toutes seules. Je leur ai laissé cinquante ans pour essayer."
+
+#: assets/data/tale_isle_letters.json
+msgid "Third window. (A long look at where it was.) \"You never look up,\" it says."
+msgstr "La troisième fenêtre. (Un long regard vers l'endroit où elle était.) « Vous ne levez jamais la tête », ça dit."
+
+#: assets/data/tale_isle_letters.json
+msgid "To M., to be opened when you're old"
+msgstr "À M., à ouvrir quand tu seras vieille"
+
+#: assets/data/tale_isle_letters.json
+msgid "To my sister, who will be asleep"
+msgstr "À ma sœur, qui dormira"
+
+#: assets/data/tale_isle_letters.json
+msgid "To my wife's goose. You know what you did"
+msgstr "À l'oie de ma femme. Tu sais ce que tu as fait"
+
+#: assets/data/tale_isle_letters.json
+msgid "To the author of the play about the fish"
+msgstr "À l'auteur de la pièce sur le poisson"
+
+#: assets/data/tale_isle_letters.json
+msgid "To the finest merchant in the Reach"
+msgstr "Au meilleur marchand des Marches"
+
+#: assets/data/tale_isle_letters.json
+msgid "To the first child who asks what's in the bottle"
+msgstr "Au premier enfant qui demandera ce qu'il y a dans la bouteille"
+
+#: assets/data/tale_isle_letters.json
+msgid "To the man on the gate"
+msgstr "À l'homme de la porte"
+
+#: assets/data/tale_isle_letters.json
+msgid "To the man with the buckets, from the third window"
+msgstr "À l'homme aux seaux, de la troisième fenêtre"
+
+#: assets/data/tale_isle_letters.json
+msgid "To the one who leans"
+msgstr "À celui qui s'appuie"
+
+#: assets/data/tale_isle_letters.json
+msgid "To the smith. If it's another smith by now, never mind"
+msgstr "À la forge. Si ce n'est plus la même personne, tant pis"
+
+#: assets/data/tale_isle_letters.json
+msgid "To whoever has the window with the cat"
+msgstr "À qui possède la fenêtre avec le chat"
+
+#: assets/data/tale_isle_letters.json
+msgid "To whoever shouts at the fog"
+msgstr "À qui crie dans le brouillard"
+
+#: assets/data/tale_isle_letters.json
+msgid "Twelve letters reached their doors, fifty years late. Nobody complained about the fifty years."
+msgstr "Douze lettres sont arrivées à leur porte, avec cinquante ans de retard. Personne ne s'est plaint des cinquante ans."
+
+#: assets/data/tale_isle_letters.json
+msgid "What's in the bottle? (Pop.) Nothing! It's empty!"
+msgstr "Y a quoi dans la bouteille ? (Pop.) Rien ! Elle est vide !"
+
 #: assets/data/tale_lamp.json
 msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
 msgstr "(Elle vous tapote le bras.) Votre vent sent le poireau. Je sais. (Elle regarde la fenêtre.) Ne lui dites pas que je sais."
@@ -41576,6 +41980,22 @@ msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept nom
 msgid "Stay a while. The letters will keep."
 msgstr "Restez un peu. Les lettres attendront."
 
+#: scripts/features/isle_letters/feature.gd
+msgid "(On the front:) \"%s.\""
+msgstr "(Sur l'enveloppe :) « %s. »"
+
+#: scripts/features/isle_letters/feature.gd
+msgid "+%d gold"
+msgstr "+%d or"
+
+#: scripts/features/isle_letters/tideline.gd
+msgid "The sea has one back"
+msgstr "La mer en reprend une"
+
+#: scripts/features/isle_letters/tideline.gd
+msgid "Your arms are full. Constance has a scale."
+msgstr "Vous avez les bras pleins. Constance a une balance."
+
 #: scripts/features/keepsakes/feature.gd
 msgid "+%d max HP"
 msgstr "+%d PV max"
@@ -44944,10 +45364,6 @@ msgstr "%s ×%d"
 msgid "+%d XP"
 msgstr "+%d XP"
 
-#: scripts/state/gains.gd
-msgid "+%d gold"
-msgstr "+%d or"
-
 #: scripts/state/game_state.gd
 msgid "%s's last save couldn't be read, so the game loaded the one before it."
 msgstr "%s : dernière sauvegarde illisible, le jeu a chargé la précédente."
@@ -45191,6 +45607,26 @@ msgstr "%s, un trophée pour votre étagère"
 #: scripts/state/legends.gd
 msgid "an epic piece of gear with a quirk"
 msgstr "une pièce d'équipement épique, avec son propre trait"
+
+#: scripts/state/lost_letters.gd
+msgid "\"%s.\""
+msgstr "« %s. »"
+
+#: scripts/state/lost_letters.gd
+msgid "Bring Constance six letters off her beach"
+msgstr "Apporter à Constance six lettres de sa plage"
+
+#: scripts/state/lost_letters.gd
+msgid "Constance has another bag in the morning"
+msgstr "Constance aura un autre sac demain matin"
+
+#: scripts/state/lost_letters.gd
+msgid "Delivered, fifty years late."
+msgstr "Remise, avec cinquante ans de retard."
+
+#: scripts/state/lost_letters.gd
+msgid "Meet more of the Reach: the last letters are for them"
+msgstr "Rencontrer plus de gens des Marches : les dernières lettres sont pour eux"
 
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
