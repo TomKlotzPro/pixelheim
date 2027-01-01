@@ -39948,6 +39948,166 @@ msgstr "Interrompu !"
 msgid "blocked"
 msgstr "paré"
 
+#: scripts/features/afternoon/feature.gd
+msgid "In a moment"
+msgstr "Dans un moment"
+
+#: scripts/features/afternoon/feature.gd
+msgid "Let's see to it"
+msgstr "Allons-y"
+
+#: scripts/features/afternoon/feature.gd
+msgid "They'll wait for you until seven."
+msgstr "On vous attend jusqu'à sept heures."
+
+#: scripts/features/afternoon/feature.gd
+msgid "This afternoon: %s"
+msgstr "Cet après-midi : %s"
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "...Yours."
+msgstr "…À vous."
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "Early."
+msgstr "Trop tôt."
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "Late."
+msgstr "Trop tard."
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "THERE."
+msgstr "LÀ."
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "(She salutes.)"
+msgstr "(Elle salue.)"
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "...Majesty."
+msgstr "…Majesté."
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "Honk, honk."
+msgstr "Coin, coin."
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "Honk."
+msgstr "Coin."
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "Honk?"
+msgstr "Coin ?"
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "OW!"
+msgstr "AÏE !"
+
+#: scripts/features/afternoon/plays/carry.gd
+msgid "Bring Bram his soup, on the square"
+msgstr "Apporter sa soupe à Bram, sur la place"
+
+#: scripts/features/afternoon/plays/catch.gd
+msgid "That's the last of it!"
+msgstr "C'est le dernier !"
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "He's a captain now. He doesn't write."
+msgstr "Il est capitaine, maintenant. Il n'écrit pas."
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "I never sent it."
+msgstr "Je ne l'ai jamais envoyée."
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It was my aunt's. She's fine."
+msgstr "C'était à ma tante. Elle va bien."
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It was my husband's. The left one."
+msgstr "C'était à mon mari. La gauche."
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It's a very sad barrel."
+msgstr "C'est un tonneau très triste."
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It's... a grudge. A round one."
+msgstr "C'est… une rancune. Une ronde."
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "Oh."
+msgstr "Oh."
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "They weigh on me. Feel them!"
+msgstr "Ils me pèsent. Soupesez !"
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "Worth a try."
+msgstr "Ça valait le coup."
+
+#: scripts/features/afternoon/plays/launch.gd
+msgid "Filed."
+msgstr "Classé."
+
+#: scripts/features/afternoon/plays/launch.gd
+msgid "It's still here."
+msgstr "Il est encore là."
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "(He chews.)"
+msgstr "(Il mâche.)"
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "(He sits down. He gets up. He looks at the sky.)"
+msgstr "(Il s'assoit. Il se relève. Il regarde le ciel.)"
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "(He smiles with his mouth only.)"
+msgstr "(Il sourit, mais seulement de la bouche.)"
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "Mm. Yes. It's... round."
+msgstr "Mm. Oui. C'est… rond."
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "That's a cheese, all right."
+msgstr "Ça, pour être du fromage…"
+
+#: scripts/features/afternoon/plays/rope.gd
+msgid "In your own time."
+msgstr "Prenez votre temps."
+
+#: scripts/features/afternoon/plays/rope.gd
+msgid "Thank you."
+msgstr "Merci."
+
+#: scripts/features/afternoon/plays/rope.gd
+msgid "WATCH IT!"
+msgstr "ATTENTION !"
+
+#: scripts/features/afternoon/plays/search.gd
+msgid "FIVE!"
+msgstr "CINQ !"
+
+#: scripts/features/afternoon/plays/search.gd
+msgid "Four."
+msgstr "Quatre."
+
+#: scripts/features/afternoon/plays/search.gd
+msgid "Three."
+msgstr "Trois."
+
+#: scripts/features/afternoon/plays/tune.gd
+msgid "Oh! No. Listen."
+msgstr "Oh ! Non. Écoutez."
+
+#: scripts/features/afternoon/plays/tune.gd
+msgid "You, now."
+msgstr "À vous."
+
 #: scripts/features/armoury/feature.gd
 msgid "A stone base, and nobody on it. The armour stands are at Odo's, with the things for your home."
 msgstr "Un socle de pierre, et personne dessus. Les porte-armures sont chez Odo, avec les affaires pour la maison."
@@ -43068,6 +43228,14 @@ msgstr "porte-armure ou sac"
 msgid "wear it"
 msgstr "porter"
 
+#: scripts/state/afternoons.gd
+msgid "Serra's mother"
+msgstr "La mère de Serra"
+
+#: scripts/state/afternoons.gd
+msgid "Stand up straight, dear. You're on all the coins."
+msgstr "Tenez-vous bien, mon enfant. Vous êtes sur toutes les pièces."
+
 #: scripts/state/ailments.gd
 msgid "%s is bleeding!"
 msgstr "%s : saignement !"
@@ -43343,6 +43511,10 @@ msgstr "On a mangé sans vous, et très bien. Quelqu'un a mis une assiette sous 
 #: scripts/state/crown_day.gd
 msgid "To the right of the throne: people to hire, great works to order."
 msgstr "À droite du trône : des gens à engager, de grands travaux à commander."
+
+#: scripts/state/crown_day.gd
+msgid "What you answered at court is going on in the village. They'd like you there, until seven."
+msgstr "Ce que vous avez répondu à la cour se poursuit au village. On vous y attend, jusqu'à sept heures."
 
 #: scripts/state/crown_day.gd
 msgid "Your castle"

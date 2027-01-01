@@ -39948,6 +39948,166 @@ msgstr ""
 msgid "blocked"
 msgstr ""
 
+#: scripts/features/afternoon/feature.gd
+msgid "In a moment"
+msgstr ""
+
+#: scripts/features/afternoon/feature.gd
+msgid "Let's see to it"
+msgstr ""
+
+#: scripts/features/afternoon/feature.gd
+msgid "They'll wait for you until seven."
+msgstr ""
+
+#: scripts/features/afternoon/feature.gd
+msgid "This afternoon: %s"
+msgstr ""
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "...Yours."
+msgstr ""
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "Early."
+msgstr ""
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "Late."
+msgstr ""
+
+#: scripts/features/afternoon/plays/beat.gd
+msgid "THERE."
+msgstr ""
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "(She salutes.)"
+msgstr ""
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "...Majesty."
+msgstr ""
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "Honk, honk."
+msgstr ""
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "Honk."
+msgstr ""
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "Honk?"
+msgstr ""
+
+#: scripts/features/afternoon/plays/between.gd
+msgid "OW!"
+msgstr ""
+
+#: scripts/features/afternoon/plays/carry.gd
+msgid "Bring Bram his soup, on the square"
+msgstr ""
+
+#: scripts/features/afternoon/plays/catch.gd
+msgid "That's the last of it!"
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "He's a captain now. He doesn't write."
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "I never sent it."
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It was my aunt's. She's fine."
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It was my husband's. The left one."
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It's a very sad barrel."
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "It's... a grudge. A round one."
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "Oh."
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "They weigh on me. Feel them!"
+msgstr ""
+
+#: scripts/features/afternoon/plays/keeper.gd
+msgid "Worth a try."
+msgstr ""
+
+#: scripts/features/afternoon/plays/launch.gd
+msgid "Filed."
+msgstr ""
+
+#: scripts/features/afternoon/plays/launch.gd
+msgid "It's still here."
+msgstr ""
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "(He chews.)"
+msgstr ""
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "(He sits down. He gets up. He looks at the sky.)"
+msgstr ""
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "(He smiles with his mouth only.)"
+msgstr ""
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "Mm. Yes. It's... round."
+msgstr ""
+
+#: scripts/features/afternoon/plays/pick.gd
+msgid "That's a cheese, all right."
+msgstr ""
+
+#: scripts/features/afternoon/plays/rope.gd
+msgid "In your own time."
+msgstr ""
+
+#: scripts/features/afternoon/plays/rope.gd
+msgid "Thank you."
+msgstr ""
+
+#: scripts/features/afternoon/plays/rope.gd
+msgid "WATCH IT!"
+msgstr ""
+
+#: scripts/features/afternoon/plays/search.gd
+msgid "FIVE!"
+msgstr ""
+
+#: scripts/features/afternoon/plays/search.gd
+msgid "Four."
+msgstr ""
+
+#: scripts/features/afternoon/plays/search.gd
+msgid "Three."
+msgstr ""
+
+#: scripts/features/afternoon/plays/tune.gd
+msgid "Oh! No. Listen."
+msgstr ""
+
+#: scripts/features/afternoon/plays/tune.gd
+msgid "You, now."
+msgstr ""
+
 #: scripts/features/armoury/feature.gd
 msgid "A stone base, and nobody on it. The armour stands are at Odo's, with the things for your home."
 msgstr ""
@@ -43068,6 +43228,14 @@ msgstr ""
 msgid "wear it"
 msgstr ""
 
+#: scripts/state/afternoons.gd
+msgid "Serra's mother"
+msgstr ""
+
+#: scripts/state/afternoons.gd
+msgid "Stand up straight, dear. You're on all the coins."
+msgstr ""
+
 #: scripts/state/ailments.gd
 msgid "%s is bleeding!"
 msgstr ""
@@ -43342,6 +43510,10 @@ msgstr ""
 
 #: scripts/state/crown_day.gd
 msgid "To the right of the throne: people to hire, great works to order."
+msgstr ""
+
+#: scripts/state/crown_day.gd
+msgid "What you answered at court is going on in the village. They'd like you there, until seven."
 msgstr ""
 
 #: scripts/state/crown_day.gd
