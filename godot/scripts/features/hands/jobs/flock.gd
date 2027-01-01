@@ -34,6 +34,7 @@ var _walls: StaticBody2D
 var _in := 0
 var _asked := -1
 var _through := 0
+var _next_bark := 0.0
 ## The village's roads from wherever he was, still to go.
 var _road: Array[Vector2i] = []
 ## Bram and the dog, and where each was bound before: {villager: cell}.
@@ -190,16 +191,39 @@ func _crook(shown: bool) -> void:
 		lying.visible = shown
 
 
+## All in: they stay in, behind the shut gate, for as long as the hero is about.
+func done() -> void:
+	if not flock.all_in():
+		super()
+		return
+	_let_go()
+	world.view.actors.tree_exiting.connect(queue_free)
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if over and flock.all_in():
+		flock.step(delta, hero())
+		for i in sheep.size():
+			_show(i, delta)
+
+
 func _leave() -> void:
 	super()
+	_let_go()
+	if not over or not flock.all_in():
+		_graze(true)
+
+
+## The crook back by the river, Bram and the dog to what they were at.
+func _let_go() -> void:
 	_crook(true)
 	for who in _called:
 		if is_instance_valid(who) and who.is_inside_tree() and not who.is_queued_for_deletion():
 			who.body.set_deferred("disabled", who.away)
 			who.gather_at = _called[who]
 			who.head_back()
-	if not over or not flock.all_in():
-		_graze(true)
+	_called.clear()
 
 
 func _tick(delta: float) -> void:
@@ -275,6 +299,8 @@ func _dogs(delta: float) -> void:
 		to += _clear(dog.position, flock.shepherded(dog.position)) * DOG_WALKS * delta if not flock.loose().is_empty() else Vector2.ZERO
 		if _in >= 2:
 			cheer(3)
+		if clock > _next_bark and not flock.loose().is_empty():
+			_barks()
 	elif _through < 2 and not flock.loose().is_empty():
 		if _dog_to == Vector2.INF:
 			var mid := Vector2.ZERO
@@ -282,6 +308,7 @@ func _dogs(delta: float) -> void:
 			for i in out:
 				mid += flock.at[i] / out.size()
 			_dog_to = mid + dog.position.direction_to(mid) * 40.0
+			_barks()
 		to = dog.position.move_toward(_dog_to, DOG_RUNS * delta)
 		if to.distance_to(_dog_to) < 2.0:
 			_dog_to = Vector2.INF
@@ -291,6 +318,12 @@ func _dogs(delta: float) -> void:
 		to = dog.position.move_toward(GATE + Vector2(-26, -40), DOG_WALKS * delta)
 	dog.led(slid(dog.position, to - dog.position), delta)
 	dog.gather_at = dog.cell
+
+
+## As the hero's own grown dog does (Pet), a word at a time.
+func _barks() -> void:
+	_next_bark = clock + randf_range(3.5, 6.5)
+	Sound.play(Sound.voice_for("dog", "attack", "whiff"), true, Pet.VOICE[2], Pet.VOICE_DB)
 
 
 # --- The gate -----------------------------------------------------------------

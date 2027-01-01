@@ -10,11 +10,12 @@ dinner-lessons-over | --map blackiron --at 22,23 --day 3 --hour 11:00 --town-tie
 # At the gate at dusk, a word, then he walks while the hero is near, and stops at the windows.
 dinner-gate | --map town --at 41,5 --day 3 --hour 18:10 --town-tier 4 --chose brann_goblin:hire --tale dinner:gate --talk-to mines_snikt --keys e,e,e,wait --wait 2 | tale=dinner:road.due dinner=walk.* | town story
 dinner-gate-noon | --map town --at 41,5 --day 3 --hour 12:00 --town-tier 4 --chose brann_goblin:hire --tale dinner:gate --wait 1 | tale=dinner:gate.waits dinner= | town story
-# What he was taught, all of it, in front of everybody; skipped or not, he is in his seat and it is told.
+# What he was taught, all of it, in front of everybody; skipped or not, he is in his seat, the napkins
+# on the heads, what he brought by the table, and it is told.
 dinner-opens | --map town_inn --at 8,9 --day 3 --hour 18:40 --town-tier 4 --chose brann_goblin:hire --tale dinner:dinner --manners come_in=hat,bring=flowers,napkin=fold,food=best,talk=joke --wait 5 --lang en | dinner=.*scene.Mine.*seated.6 | rooms story
 # Nobody hurries it: his walk ends as he sits, and he stays sat.
-dinner-at-its-pace | --map town_inn --at 8,9 --day 3 --hour 18:40 --town-tier 4 --chose brann_goblin:hire --tale dinner:dinner --manners come_in=hat,bring=flowers,napkin=fold,food=best,talk=joke --wait 24 --lang en | dinner=.*scene.*seated.7 | rooms story
-dinner-skipped | --map town_inn --at 8,9 --day 3 --hour 18:40 --town-tier 4 --chose brann_goblin:hire --tale dinner:dinner --manners come_in=hat,bring=flowers,napkin=fold,food=best,talk=joke --wait 1.5 --keys wait,esc,wait | tale=dinner:told dinner=.*;.seated.7 open=none paused=false | rooms story
+dinner-at-its-pace | --map town_inn --at 8,9 --day 3 --hour 18:40 --town-tier 4 --chose brann_goblin:hire --tale dinner:dinner --manners come_in=hat,bring=flowers,napkin=fold,food=best,talk=joke --wait 24 --lang en | dinner=.*scene.*seated.7.* | rooms story
+dinner-skipped | --map town_inn --at 8,9 --day 3 --hour 18:40 --town-tier 4 --chose brann_goblin:hire --tale dinner:dinner --manners come_in=hat,bring=flowers,napkin=fold,food=best,talk=joke --wait 1.5 --keys wait,esc,wait | tale=dinner:told dinner=.*;.seated.7;.hats.9;.bring_flowers open=none paused=false | rooms story
 # What stays: the biscuit on his chair once a week, the spoons, the sign by the camp.
 dinner-biscuit | --map town_inn --at 17,8 --day 3 --hour 11:00 --town-tier 4 --chose brann_goblin:hire --tale dinner:told --wait 1.5 --walk u --keys w,e,wait --lang en | plate=On.his.chair,.a.biscuit.* dinner=seated.0 | rooms
 dinner-sign | --map overworld --at 82,46 --day 3 --hour 11:00 --tale dinner:told --wait 1 | dinner=sign.* | travel

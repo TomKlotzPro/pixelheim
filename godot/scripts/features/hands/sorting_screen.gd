@@ -272,15 +272,19 @@ func _process(delta: float) -> void:
 
 
 func _say_keys() -> void:
-	var says := "{key:move_left}/{key:move_right}  whose      {key:interact}  post it      Esc  leave" if doing != TAKEN else ""
-	if says == _keys:
+	# Esc on a strip of its own: all on one, in French, it lay over the letter's corner.
+	var says: Array = ["{key:move_left}/{key:move_right}  whose      {key:interact}  post it", "Esc  leave"] if doing != TAKEN else []
+	if str(says) == _keys:
 		return
-	_keys = says
+	_keys = str(says)
 	if footer != null:
 		footer.queue_free()
 		footer = null
-	if says != "":
-		footer = UiStyle.plated_footer(says, Vector2(1264, 660))
+	if not says.is_empty():
+		footer = Control.new()
+		footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for i in says.size():
+			footer.add_child(UiStyle.plated_footer(says[i], Vector2(1264, 612 + 48 * i)))
 		add_child(footer)
 
 

@@ -134,8 +134,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 # --- The report's field ------------------------------------------------------------------
 
-## What he was taught, what waits to be shown, how far his walk is, and what the
-## scene says, or that it asks.
+## What he was taught, what waits to be shown, how far his walk is, what the scene
+## says, or that it asks, and what is worn and was brought.
 func field_dinner(report: HarnessReport) -> String:
 	var world := report.world
 	var out: PackedStringArray = []
@@ -152,6 +152,11 @@ func field_dinner(report: HarnessReport) -> String:
 			out.append("scene " + (node as DinnerStage).now())
 	if world.map != null and world.map.id == SniktDinner.INN:
 		out.append("seated %d" % world.get_tree().get_nodes_in_group("npcs").filter(func(one: Npc) -> bool: return String(one.data["id"]).begins_with(SniktDinner.GUEST) and one.seated() and one.position == one.place_of(one.home) and not one.is_queued_for_deletion()).size())
+		var hats := world.find_children("napkin_hat*", "Node2D", true, false).size()
+		if hats > 0:
+			out.append("hats %d" % hats)
+		for brought in world.view.actors.find_children("bring_*", "Node2D", false, false):
+			out.append(String(brought.name))
 		if world.view.actors.has_node(BISCUIT):
 			out.append("biscuit")
 	if world.view != null and world.view.has_meta(SpoonSign.META):

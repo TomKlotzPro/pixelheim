@@ -289,7 +289,7 @@
             [75, 17, "roof_slate"]
           ],
           "site": [72, 12, 75, 17],
-          "worker": {"name": "Mason Pell", "asks": "900 gold and 4 deep roots", "sprite": "mason_pell", "x": 74, "y": 18}
+          "worker": {"name": "Mason Hodd", "asks": "900 gold and 4 deep roots", "sprite": "mason_pell", "x": 74, "y": 18}
         },
         {
           "id": "moss_cottage",

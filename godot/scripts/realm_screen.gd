@@ -36,7 +36,12 @@ func _title() -> String:
 
 
 func _intro() -> String:
-	return "One company, one camp at a time."
+	return "One guard, one camp at a time." if _small() else "One company, one camp at a time."
+
+
+## A small guard, till the boss of Pixelheim has a whole company to send.
+static func _small() -> bool:
+	return not Standing.may("company", GameState.progression, GameState.settlement)
 
 
 func _view() -> String:
@@ -59,12 +64,12 @@ func _info() -> String:
 	var lines: Array[String] = [Text.t("Camps free: %d of %d.") % [free, Realm.camps().size()]]
 	var with := Realm.joined(state).map(func(entry: Dictionary) -> String: return entry["name"])
 	if not with.is_empty():
-		lines.append(Text.t("With the crown: %s.") % Text.listed(PackedStringArray(with)))
+		lines.append((Text.t("With the crown: %s.") if GameState.has_seen(Crowning.CROWNED) else Text.t("With Pixelheim: %s.")) % Text.listed(PackedStringArray(with)))
 	var gone := Realm.camp(_away())
 	if gone.is_empty():
-		lines.append(Text.t("The company is home. It has polished everything twice."))
+		lines.append(Text.t("The guard is home. It has polished everything twice.") if _small() else Text.t("The company is home. It has polished everything twice."))
 	elif gone["alone"]:
-		lines.append(Text.t("The company is out: %s.") % gone["land"] + " " + Text.t("Lend them a hand, or they'll bring the news in the morning."))
+		lines.append((Text.t("The guard is out: %s.") if _small() else Text.t("The company is out: %s.")) % gone["land"] + " " + Text.t("Lend them a hand, or they'll bring the news in the morning."))
 	else:
 		lines.append(Text.t("The company is out: %s. It won't start without you.") % gone["land"])
 	return "\n".join(lines)
@@ -82,7 +87,7 @@ func _rows() -> Array[Dictionary]:
 			"action": _call_home if there else _send.bind(id),
 		}
 		if free or there:
-			row["note"] = Text.t("FREE") if free else Text.t("THE COMPANY IS THERE")
+			row["note"] = Text.t("FREE") if free else Text.t("THE GUARD IS THERE") if _small() else Text.t("THE COMPANY IS THERE")
 		else:
 			row["cost"] = {"gold": entry["cost"]}
 		out.append(row)

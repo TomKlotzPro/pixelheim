@@ -237,6 +237,7 @@ func _sit_him() -> void:
 ## `name` of the evening's things on the table, over whatever lies there.
 func _set_on(name: String, at: Vector2) -> Node2D:
 	var root := Node2D.new()
+	root.name = name
 	root.position = Vector2(at.x, SORTED)
 	world.view.actors.add_child(root)
 	var drawn := WorldArt.sprite(FAMILY, name)
@@ -290,6 +291,13 @@ func _slides() -> void:
 
 ## Everybody stays as they are, a napkin on the head or not, till one leaves the room.
 func close() -> void:
+	if not _over and _act < _acts.size():
+		# Left before its end: what is still to be worn, brought or poured is, the talk aside.
+		var to_come := _acts.slice(_act + 1).filter(func(act: Callable) -> bool: return String(act.get_bound_arguments()[0][0][1]).begins_with("!"))
+		_acts = _acts.slice(0, _act + 1) + to_come
+		while not _over:
+			_move_on()
+		return
 	_held = null
 	if not _finish():
 		return

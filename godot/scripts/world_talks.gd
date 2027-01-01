@@ -8,6 +8,8 @@ extends Node
 
 ## The bed a guest of the inn sleeps in.
 const INN_BED := Vector2i(2, 2)
+## The ledger's word for the shrine's keeper having said who she is.
+const KEEPER_MET := "met:shrine_keeper"
 
 var interaction: Interaction
 var world: World:
@@ -129,9 +131,13 @@ func talk(npc: Dictionary) -> void:
 	# after her word on the hero's latest deed (a fall, put down).
 	if npc["id"] == Skills.FORGETTER:
 		var heard := counter_word(npc)
-		if heard != "":
-			npc = _saying(npc, [heard] + npc["lines"])
-		_ask_forgetting(npc, box)
+		var own: Array = npc["lines"]
+		# Who she is, she says once; then her news, or a word of hers a day.
+		if GameState.has_seen(KEEPER_MET):
+			var days: Array = npc["forgetting"]["days"]
+			own = [] if heard != "" else [days[Gathering.day_of(GameState.world.steps) % days.size()]]
+		GameState.mark_seen(KEEPER_MET)
+		_ask_forgetting(_saying(npc, ([heard] if heard != "" else []) + own), box)
 		return
 	if not _ask_evening(npc, box) and not _ask_choice(npc, box):
 		_own_talk(npc, box)

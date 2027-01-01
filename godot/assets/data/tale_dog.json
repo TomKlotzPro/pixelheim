@@ -38,7 +38,7 @@
       "id": "den",
       "do": "look",
       "hours": [6, 19],
-      "at": {"mapId": "town", "cell": [57, 32], "cells": [[56, 32], [58, 32]]},
+      "at": {"mapId": "town", "cell": [53, 31], "cells": [[52, 31], [54, 31]]},
       "text": "See what the dog is standing over",
       "hint": "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day.",
       "lines": []
