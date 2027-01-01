@@ -36,9 +36,11 @@ def leaf():
 
 
 def shut():
-    """Shut, seen along its top: the top bar going from post to post, and its near end."""
-    l = Layer(10, 50); t = box(3, 3, 4, 31); l.ink(t, WOOD[1], LINE); l.put(box(3, 3, 1, 31), WOOD[0]); l.put(box(6, 3, 1, 31), WOOD[3]); l.put(box(3, 13, 4, 1) | box(3, 24, 4, 1), WOOD[3])
-    timber(l, box(3, 34, 4, 14)); l.put(box(3, 38, 4, 1) | box(3, 43, 4, 1), WOOD[4]); l.stamp(1, 30, 'abba..ab\n.bbaabb.', {'a': STRAW[0], 'b': STRAW[2]})
+    """Shut, seen from its end: the top bar going away between its uprights, each standing proud of it, and the twist of straw that holds it."""
+    l = Layer(12, 50); rail = box(5, 5, 2, 32); l.ink(rail, WOOD[2], LINE); l.put(box(5, 5, 1, 32), WOOD[1])
+    for y, tall in ((3, 6), (13, 6), (24, 6), (34, 14)):
+        timber(l, box(3, y, 6, tall)); l.put(box(3, y, 6, 2), WOOD[0]); l.put(box(3, y + 2, 6, 1), WOOD[3])
+    l.put(box(3, 39, 6, 1) | box(3, 44, 6, 1), WOOD[4]); l.stamp(1, 30, '.abba.bab.\nbbaabbaabb\n..b....b..', {'a': STRAW[0], 'b': STRAW[2]})
     return l.image()
 
 
@@ -68,17 +70,30 @@ def bell():
     l = Layer(8, 10); l.stamp(1, 1, '.aab\n.aab\naab.\naab.\ncd..\nddl.\n.l..', {'a': 'c8383c', 'b': '8a2440', 'c': AMBER[0], 'd': AMBER[2], 'l': LINE}); return l.image()
 
 
+CHEESE = """
+.........llll..
+......lllaabbl.
+...lllaabbbbbl.
+.llaabbbbbbbbbl
+lwwwwwwwwwwwwwl
+lxxxoexxxxxxxcl
+lxxxeexxxoexxcl
+lxoxxxxxxeexxcl
+lcccccoecccccdl
+.lllllllllllll.""".strip('\n')
+
+
 def ready():
-    """Bram's crook stood in the grass, the lantern on its hook, and a cheese he has made a start on."""
+    """Bram's crook stood in the grass, the lantern on its hook, and the cheese he was having."""
     l = Layer(30, 44); s = stroke([(13, 41), (13.6, 26), (13, 9)]); s |= shift(s, 1, 0); hook = stroke([(13, 10), (13.4, 5), (17, 2.4), (21, 3.6), (22, 7), (20.4, 9.4)]); hook |= shift(hook, 0, 1)
     l.ink(s | hook, WOOD[2], LINE); l.put(edge(s, -1, 0), WOOD[0]); l.put(edge(hook, 0, -1), WOOD[0]); lantern(l, 20, 11)
-    c = oval(8, 36, 6.6, 3.4); body = c | shift(c, 0, 1) | shift(c, 0, 2) | shift(c, 0, 3); l.ink(body, 'd99a3c', LINE); l.put(c, 'f4cf6a'); l.put(edge(c, 0, -1), 'ffecaa'); cut = poly((8, 36), (16, 33), (16, 38)) & body; l.put(cut & c, 'fff0c0'); l.put(cut - c, 'e9b95a'); l.put({(5, 36), (8, 34), (4, 38)}, 'b9782e')
-    for x, y in ((2, 42), (18, 42), (22, 41)): l.put(stroke([(x, y), (x + 1, y - 3)]), '5f9a48')
+    l.stamp(15, 33, CHEESE, {'l': LINE, 'a': 'ffecaa', 'b': 'f4cf6a', 'w': 'fff6d8', 'x': 'f3cd72', 'c': 'd99a3c', 'd': 'a8672c', 'o': 'a8672c', 'e': 'c98a38'})
+    for x, y in ((5, 42), (9, 41)): l.put(stroke([(x, y), (x + 1, y - 3)]), '5f9a48')
     return l.image()
 
 
 def pieces():
-    return {'gate_open': ([leaf()], (31, 21)), 'gate_shut': ([shut()], (5, 48)), 'post': ([post()], (7, 32)), 'post_lit': ([post(True)], (7, 32)), 'straw': ([straw()], (48, 0)), 'bell': ([bell()], (3, 3)), 'flame': ([flame()], (2, 3)), 'ready': ([ready()], (14, 42))}
+    return {'gate_open': ([leaf()], (31, 21)), 'gate_shut': ([shut()], (6, 48)), 'post': ([post()], (7, 32)), 'post_lit': ([post(True)], (7, 32)), 'straw': ([straw()], (48, 0)), 'bell': ([bell()], (3, 3)), 'flame': ([flame()], (2, 3)), 'ready': ([ready()], (14, 42))}
 
 
 if __name__ == '__main__':

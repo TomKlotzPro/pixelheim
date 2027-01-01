@@ -34,14 +34,21 @@ var _walls: StaticBody2D
 var _in := 0
 var _asked := -1
 var _through := 0
+## The village's roads from wherever he was, still to go.
+var _road: Array[Vector2i] = []
+## Bram and the dog, and where each was bound before: {villager: cell}.
+var _called := {}
 var _dog_to := Vector2.INF
 var _bleats := 2.0
+## What stands in the meadow and the map doesn't know of (the scarecrow, the dog's last hole).
+var _blocks: Array[Rect2] = []
 ## The herd's own sheep, out of it meanwhile: each [herd, animal].
 var _aside: Array[Array] = []
 ## Which way round it went last, for whoever walks by himself.
 var _round := 1.0
 var _stuck := 0.0
 var _was := Vector2.ZERO
+var _tried := 0
 
 
 static func spot(map: MapData) -> Vector2i:
@@ -53,6 +60,18 @@ static func lies() -> Array:
 
 
 func _set_out() -> void:
+	for node in world.get_tree().get_nodes_in_group("decor"):
+		var shape := node.get_child(0) as CollisionShape2D if node is StaticBody2D and node.get_child_count() > 0 else null
+		# (As MapLayer.block makes them: an animal's is smaller, and walks off.)
+		if shape == null or not FIELD.has_point(shape.global_position) or shape.shape.get_rect().size != MapView.HAMLET_FOOT.size:
+			continue
+		var box := Rect2(shape.global_position + shape.shape.get_rect().position, shape.shape.get_rect().size).grow(3.0)
+		# No sheep gets in behind it, where none could turn.
+		if box.position.y - FIELD.position.y < 24.0:
+			box = box.expand(Vector2(box.position.x, FIELD.position.y))
+		if box.position.x - FIELD.position.x < 30.0:
+			box = box.expand(Vector2(FIELD.position.x, box.position.y))
+		_blocks.append(box)
 	_pens()
 	var spots := PackedVector2Array()
 	for where in SPOTS.slice(0, COUNT[clampi(GameState.settlement.town_tier, 1, 4) - 1]):
@@ -68,9 +87,14 @@ func _set_out() -> void:
 		if i == flock.odd:
 			var bell := WorldArt.sprite("hands_flock", "bell")
 			bell.name = "bell"
+			bell.use_parent_material = true
 			one_.add_child(bell)
 		stand(one_)
 		sheep.append(one_)
+
+
+func open(where: Vector2) -> bool:
+	return super(where) and not _blocks.any(func(box: Rect2) -> bool: return box.has_point(where))
 
 
 ## `where`, or the open ground nearest it: what stands in the meadow changes with the village's age.
@@ -102,19 +126,26 @@ func _graze(shown: bool) -> void:
 		_aside.clear()
 
 
+## What is set out takes a lamp's light as the village does (bare, it would turn black in it).
+func thing(piece: String, where: Vector2, family := "hands_flock") -> Node2D:
+	var out := super(piece, where, family)
+	Relief.dress(out, piece != "straw")
+	return out
+
+
 ## The village's own fence, from the corner to the river, and the gate swung back along the bank.
 func _pens() -> void:
-	thing("straw", Vector2(PEN.get_center().x, PEN.position.y + 1.0), "hands_flock")
+	thing("straw", Vector2(PEN.get_center().x, PEN.position.y + 1.0))
 	for x in range(57, 66):
 		thing("fence_%d" % (6 if x == 57 else 8 if x == 65 else 10), Vector2(x * TILE + 8, PEN.position.y - 1.0), "things")
-	var lit := thing("post_lit", Vector2(GATE.x, GATE.y - GAP / 2.0), "hands_flock")
+	var lit := thing("post_lit", Vector2(GATE.x, GATE.y - GAP / 2.0))
 	var flame := WorldArt.sprite("hands_flock", "flame")
 	flame.position = Vector2(7, -14)
 	flame.material = Lights.unshaded()
 	lit.add_child(flame)
 	lit.add_child(Lights.make(Vector2(7, -12), 58.0, Lights.LAMP, Lights.LAMP_ENERGY * 0.8, true))
-	thing("post", Vector2(GATE.x, GATE.y + GAP / 2.0 + 1.0), "hands_flock")
-	_gate = thing("gate_open", Vector2(GATE.x - 1.0, GATE.y + GAP / 2.0), "hands_flock")
+	thing("post", Vector2(GATE.x, GATE.y + GAP / 2.0 + 1.0))
+	_gate = thing("gate_open", Vector2(GATE.x - 1.0, GATE.y + GAP / 2.0))
 	_walls = StaticBody2D.new()
 	_wall(Rect2(PEN.position.x, PEN.position.y - 3.0, 136, 3))
 	_wall(Rect2(PEN.position.x - 2, PEN.position.y, 4, GATE.y - GAP / 2.0 - PEN.position.y))
@@ -134,10 +165,23 @@ func _begin() -> void:
 	_crook(false)
 	var bram := one(BRAM)
 	if bram != null:
+		_called[bram] = bram.gather_at
 		bram.gather_at = WATCHES
 	dog = one(DOG)
-	if dog != null:
-		helps = WELL if Tales.told("dog", GameState) else BADLY if Gathering.day_of(GameState.world.steps) % 2 == 0 else NONE
+	if dog != null and Tales.told("dog", GameState):
+		helps = WELL
+	# (While his tale goes on he has work of his own.)
+	elif dog != null and not Tales.begun("dog", GameState) and Gathering.day_of(GameState.world.steps) % 2 == 0:
+		helps = BADLY
+	if helps == NONE:
+		return
+	_road = Packs.route(Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size)), dog.cell, Packs.cell_of(_free(FIELD.position + Vector2(24, 96))))
+	if _road.is_empty():
+		helps = NONE
+		return
+	_called[dog] = dog.gather_at
+	# The hero turns back among them, and walks through him.
+	dog.body.set_deferred("disabled", true)
 
 
 func _crook(shown: bool) -> void:
@@ -149,18 +193,21 @@ func _crook(shown: bool) -> void:
 func _leave() -> void:
 	super()
 	_crook(true)
-	for who: Npc in [one(BRAM), dog]:
-		if who != null and is_instance_valid(who):
-			who.gather_at = Npc.NOWHERE
+	for who in _called:
+		if is_instance_valid(who) and who.is_inside_tree() and not who.is_queued_for_deletion():
+			who.body.set_deferred("disabled", who.away)
+			who.gather_at = _called[who]
+			who.head_back()
 	if not over or not flock.all_in():
 		_graze(true)
 
 
 func _tick(delta: float) -> void:
-	flock.step(delta, hero(), dog.position if helps != NONE and clock > DOG_COMES_S else Vector2.INF)
+	var with_dog := helps != NONE and _road.is_empty() and clock > DOG_COMES_S
+	flock.step(delta, hero(), dog.position if with_dog else Vector2.INF)
 	for i in sheep.size():
 		_show(i, delta)
-	if helps != NONE and clock > DOG_COMES_S:
+	if with_dog or not _road.is_empty():
 		_dogs(delta)
 	_bleats -= delta
 	if _bleats <= 0.0:
@@ -217,6 +264,13 @@ func _dogs(delta: float) -> void:
 		helps = NONE
 		return
 	var to := dog.position
+	if not _road.is_empty():
+		to = to.move_toward(Packs.middle(_road[0]), DOG_RUNS * delta)
+		if to == Packs.middle(_road[0]):
+			_road.remove_at(0)
+		dog.led(to, delta)
+		dog.gather_at = dog.cell
+		return
 	if helps == WELL:
 		to += _clear(dog.position, flock.shepherded(dog.position)) * DOG_WALKS * delta if not flock.loose().is_empty() else Vector2.ZERO
 		if _in >= 2:
@@ -228,7 +282,6 @@ func _dogs(delta: float) -> void:
 			for i in out:
 				mid += flock.at[i] / out.size()
 			_dog_to = mid + dog.position.direction_to(mid) * 40.0
-			Sound.play("animal_dog", true, 1.0, -6.0)
 		to = dog.position.move_toward(_dog_to, DOG_RUNS * delta)
 		if to.distance_to(_dog_to) < 2.0:
 			_dog_to = Vector2.INF
@@ -253,10 +306,10 @@ func press() -> bool:
 		_asked = _in
 		say(Text.t("%d in. There were %d.") % [_in, flock.at.size()], GATE + Vector2(0, -20))
 		return true
-	Sound.play("door_close", true, 1.0, -4.0)
+	Sound.play("door", true, 1.15, -4.0)
 	_gate.queue_free()
 	_things.erase(_gate)
-	_gate = thing("gate_shut", Vector2(GATE.x, GATE.y + GAP / 2.0 + 0.5), "hands_flock")
+	_gate = thing("gate_shut", Vector2(GATE.x, GATE.y + GAP / 2.0 + 0.5))
 	_wall(Rect2(GATE - Vector2(2, GAP / 2.0), Vector2(4, GAP)))
 	if flock.grade() != Afternoons.POOR:
 		hurrah()
@@ -275,17 +328,25 @@ func _clear(from: Vector2, way: Vector2) -> Vector2:
 	return Vector2.ZERO
 
 
-## Against something that isn't on the map (the scarecrow, a cow), it goes by the map's own roads.
+## Against something that walks about (a cow), it takes a step aside.
 func _bot() -> void:
 	if target().has_area() and flock.all_in():
 		press()
 		return
-	_stuck = _stuck - 1.0 / 60.0 if _stuck > 0.0 else 1.5 if clock > 1.0 and hero().distance_to(_was) < 0.1 and world.player.scripted_dir.length() > 0.5 else 0.0
-	_was = hero()
+	_stuck -= 1.0 / 60.0
+	_tried += 1 if world.player.scripted_dir.length() > 0.5 else 0
+	if Engine.get_physics_frames() % 60 == 0:
+		if _tried > 50 and hero().distance_to(_was) < 14.0:
+			_stuck = 0.7
+			_round = -_round
+		_tried = 0
+		_was = hero()
 	var goes := flock.shepherded(hero())
 	if flock.all_in():
 		walk_to(GATE + Vector2(-18, 0))
+	elif not open(hero()):
+		walk_to(_free(flock.wanted.clamp(FIELD.position, FIELD.end - Vector2.ONE)), 12.0)
 	elif _stuck > 0.0:
-		walk_to(flock.wanted.clamp(FIELD.position, FIELD.end), 12.0)
+		world.player.scripted_dir = _clear(hero(), goes.rotated(PI / 2.0 * _round))
 	else:
 		world.player.scripted_dir = _clear(hero(), goes)

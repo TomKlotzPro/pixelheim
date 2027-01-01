@@ -76,6 +76,9 @@ func _init(spots: PackedVector2Array, which: int, the_field: Rect2, the_pen: Rec
 
 ## All of them, a moment on. `dog` is INF when there is none.
 func step(delta: float, hero: Vector2, dog := Vector2.INF) -> void:
+	# (His work is done: she is the hero's, and he would keep her off the gate.)
+	if loose().is_empty():
+		dog = Vector2.INF
 	for i in at.size():
 		_bolts[i] = maxf(0.0, _bolts[i] - delta)
 		var wants := _settles(i) if home[i] else _follows(hero, dog) if i == odd else _flees(i, hero, dog, delta)
@@ -109,7 +112,9 @@ func loose() -> Array[int]:
 func shepherded(from: Vector2) -> Vector2:
 	var out := loose()
 	if out.is_empty():
-		wanted = gate + Vector2(-20.0, 0.0) if from.x < gate.x - 4.0 and absf(from.y - gate.y) > 5.0 else pen.get_center()
+		# Back for her where she hasn't kept up.
+		var lost := not home[odd] and from.distance_to(at[odd]) > 60.0
+		wanted = _by_the_gate(from, at[odd] if lost else gate + Vector2(-20.0, 0.0) if from.x < gate.x - 4.0 and absf(from.y - gate.y) > 5.0 else pen.get_center())
 		return from.direction_to(wanted)
 	var mid := Vector2.ZERO
 	for i in out:
@@ -133,9 +138,19 @@ func shepherded(from: Vector2) -> Vector2:
 	var girth := 0.0 if strays else wide
 	var behind := mid.direction_to(at[stray]) if strays else to.direction_to(mid)
 	var off := from - hub
+	# From the side, where there is no room to come up behind them: the side one is on.
+	for aside: float in [0.0, 0.5, 1.0, 1.5, -0.5, -1.0, -1.5]:
+		var from_there := behind.rotated(aside if behind.angle_to(off) > 0.0 else -aside)
+		var spot := hub + from_there * (girth + 36.0)
+		if open.call(spot) and open.call(hub + from_there * (girth + 18.0)) and passes(hub, spot):
+			behind = from_there
+			break
 	var turn := off.angle_to(behind)
 	var near := from.distance_to(at[nearest])
 	wanted = hub + behind * (girth + 36.0)
+	if not passes(from, wanted):
+		wanted = _by_the_gate(from, wanted)
+		return from.direction_to(wanted)
 	var goes := from.direction_to(wanted)
 	if off.length() < girth + 70.0:
 		if absf(turn) > 0.4:
@@ -146,6 +161,19 @@ func shepherded(from: Vector2) -> Vector2:
 	if near < 30.0:
 		goes += at[nearest].direction_to(from) * (30.0 - near) / 10.0
 	return goes.limit_length(1.0)
+
+
+## `to`, or what comes first on the way there from `from` when the hurdles stand between: the
+## corner of the pen from over it, the front of the gate from within.
+func _by_the_gate(from: Vector2, to: Vector2) -> Vector2:
+	var front := gate + Vector2(-20.0, 0.0)
+	var corner := pen.position + Vector2(-20.0, -14.0)
+	if passes(from, to):
+		return to
+	for by: Vector2 in [front, corner]:
+		if passes(from, by) and passes(by, to):
+			return by
+	return front if pen.has_point(from) else corner
 
 
 ## What they want, near the field's edge: not out of it but along it, the gate's way.
@@ -207,7 +235,8 @@ func _flees(i: int, hero: Vector2, dog: Vector2, delta: float) -> Vector2:
 	if near > 0:
 		wants += (mid / near - here).limit_length(40.0) / 40.0 * fear[i]
 		wants += along / near / TROT * 0.9 * fear[i]
-	if fear[i] > 0.08 and here.distance_to(gate) < DRAWS:
+	# (Not while somebody stands in it.)
+	if fear[i] > 0.08 and here.distance_to(gate) < DRAWS and minf(gate.distance_to(hero), gate.distance_to(dog)) > 22.0:
 		wants += here.direction_to(gate + Vector2(18.0, 0.0)) * 1.4
 	if fear[i] < 0.06 and apart == Vector2.ZERO:
 		return _grazes(i, mid / near if near > 0 else here)
@@ -234,6 +263,8 @@ func _follows(hero: Vector2, dog: Vector2) -> Vector2:
 	var far := here.distance_to(hero)
 	if far > FOLLOWS:
 		return Vector2.ZERO
+	if not passes(here, hero):
+		return here.direction_to(_by_the_gate(here, hero)) * TROT
 	if far < HEEL - 9.0:
 		return hero.direction_to(here) * WALK * 1.6
 	return here.direction_to(hero) * lerpf(WALK, TROT, clampf((far - HEEL) / 50.0, 0.0, 1.0)) if far > HEEL else Vector2.ZERO
@@ -246,12 +277,18 @@ func _settles(i: int) -> Vector2:
 	return at[i].direction_to(spot) * WALK * 1.7 if at[i].distance_to(spot) > 2.0 else Vector2.ZERO
 
 
+## Along what stands in the way, or round it, some by one side and some by the other.
 func _moves(i: int, by: Vector2) -> void:
-	for how: Vector2 in [by, Vector2(by.x, 0.0), Vector2(0.0, by.y)]:
-		if how.length() > 0.001 and passes(at[i], at[i] + how + how.normalized() * 3.0) and (home[i] or open.call(at[i] + how) or not open.call(at[i])):
+	var side := 1.0 if i % 2 == 0 else -1.0
+	for how: Vector2 in [by, Vector2(by.x, 0.0), Vector2(0.0, by.y), by.rotated(1.7 * side), by.rotated(-1.7 * side), by.rotated(2.4 * side), by.rotated(-2.4 * side)]:
+		if how.length() > maxf(0.001, 0.25 * by.length()) and passes(at[i], at[i] + how + how.normalized() * 3.0) and (home[i] or _stands(at[i] + how) or not _stands(at[i])):
 			at[i] += how
 			return
 	way[i] *= 0.5
+
+
+func _stands(spot: Vector2) -> bool:
+	return field.has_point(spot) and open.call(spot)
 
 
 func passes(from: Vector2, to: Vector2) -> bool:

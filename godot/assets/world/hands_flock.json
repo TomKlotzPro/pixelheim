@@ -1,10 +1,10 @@
 {
-  "bell": {"at": [224, 0, 10, 12], "frames": 1, "foot": [4, 4]},
-  "flame": {"at": [234, 0, 7, 8], "frames": 1, "foot": [3, 4]},
-  "gate_open": {"at": [186, 0, 38, 25], "frames": 1, "foot": [32, 22]},
-  "gate_shut": {"at": [0, 0, 12, 52], "frames": 1, "foot": [6, 49]},
-  "post": {"at": [142, 0, 22, 36], "frames": 1, "foot": [8, 33]},
-  "post_lit": {"at": [164, 0, 22, 36], "frames": 1, "foot": [8, 33]},
-  "ready": {"at": [12, 0, 32, 46], "frames": 1, "foot": [15, 43]},
-  "straw": {"at": [44, 0, 98, 44], "frames": 1, "foot": [49, 1]}
+  "bell": {"at": [226, 0, 10, 12], "frames": 1, "foot": [4, 4]},
+  "flame": {"at": [236, 0, 7, 8], "frames": 1, "foot": [3, 4]},
+  "gate_open": {"at": [188, 0, 38, 25], "frames": 1, "foot": [32, 22]},
+  "gate_shut": {"at": [0, 0, 14, 52], "frames": 1, "foot": [7, 49]},
+  "post": {"at": [144, 0, 22, 36], "frames": 1, "foot": [8, 33]},
+  "post_lit": {"at": [166, 0, 22, 36], "frames": 1, "foot": [8, 33]},
+  "ready": {"at": [14, 0, 32, 46], "frames": 1, "foot": [15, 43]},
+  "straw": {"at": [46, 0, 98, 44], "frames": 1, "foot": [49, 1]}
 }
