@@ -84,22 +84,12 @@ static func projects_through(tier_number: int) -> Array[String]:
 	return out
 
 
-## The age's requirements still unmet, as their lines.
+## The age's requirements still unmet, as their lines: each so many thanks (Thanks).
 static func age_blockers(tier_number: int, progression: ProgressionState, settlement: SettlementState) -> Array[String]:
 	var out: Array[String] = []
 	for need: Dictionary in age(tier_number).get("requires", []):
-		var met := true
-		match String(need["kind"]):
-			"settlers":
-				met = settlement.settlers.size() >= int(need["count"])
-			"relics":
-				# The ages come from the Reach's chapters (PIX-170).
-				met = Relics.found(progression) >= int(need["count"])
-			"freed":
-				# The age after the Night of Bells (PIX-253 step 10): the
-				# dragon freed at dawn.
-				met = Homecoming.dragon_done(progression)
-		if not met:
+		# Whatever people thank the hero for: Maren's letters, a load, a road freed.
+		if Thanks.count(progression, settlement) < int(need["count"]):
 			out.append(need["line"])
 	return out
 

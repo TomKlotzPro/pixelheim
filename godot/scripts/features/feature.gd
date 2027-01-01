@@ -15,7 +15,7 @@ extends RefCounted
 ## feature's own `field_<name>(report)`, a step its flags name its own
 ## `step_<name>(h)`, given the harness (harness.gd). Its clock, its prompt
 ## and E are hooks the core calls for every feature in their order
-## (`every_second`, `placed`, `prompt_at`, `interact`; PIX-369): Lantern Night and the
+## (`every_second`, `placed`, `needs`, `prompt_at`, `interact`; PIX-369): Lantern Night and the
 ## lookout each took a direct call in a shared file before; and what it hung
 ## up is told of the hero's blows (`struck`) and of a boss's second half
 ## (`act_began`).
@@ -71,6 +71,12 @@ func prompt_at(_world: World, _cell: Vector2i) -> Variant:
 ## the lookout's spyglass took E over a villager standing by).
 func interact(_world: World, _cell: Vector2i) -> bool:
 	return false
+
+
+## Who needs the hero for something of this feature's today (Needs' form), `state`
+## the game's: a load to carry, a thing wanted, a hand to lend.
+func needs(_state: Node) -> Array[Dictionary]:
+	return []
 
 
 ## Where this moment leads the hero, ahead of the quest they follow, {} for

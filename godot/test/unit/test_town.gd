@@ -109,10 +109,11 @@ func test_a_project_waits_for_its_age_then_for_its_price() -> void:
 	state.settlement.town_tier = 1
 	var blocker := func() -> String:
 		return Town.project_blocker("street_lamps", state.progression, state.settlement, state.pack.gold, state.pack.items)
-	assert_string_contains(blocker.call(), "two of the relics", "PIX-204: no floor named while the gate is barred")
+	assert_string_contains(blocker.call(), "Twenty thanks", "its age is not open yet")
 	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
-	assert_string_contains(blocker.call(), "settler")
+	assert_string_contains(blocker.call(), "Twenty thanks", "two keepsakes alone don't make a Village")
 	state.settlement.settlers.append("settler_iva")
+	state.settlement.settlers.append("saltmere_wenna")
 	state.pack.gold = 100
 	assert_eq(blocker.call(), "The treasury asks 150 gold.")
 	state.pack.gold = 1000
@@ -126,7 +127,7 @@ func test_the_last_project_of_an_age_raises_the_town() -> void:
 	state.new_game("Robin", "warrior")
 	state.settlement.town_tier = 1
 	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
-	state.settlement.settlers.append("settler_iva")
+	state.settlement.settlers.append_array(["settler_iva", "saltmere_wenna"])
 	state.pack.gold = 5000
 	state.pack.items.merge({"marsh_reed": 8, "wolf_pelt": 2})
 	assert_eq(state.holdings.fund_project("street_lamps"), "Street lamps: built. Go and see.")

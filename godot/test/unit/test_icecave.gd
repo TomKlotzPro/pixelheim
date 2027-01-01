@@ -372,8 +372,6 @@ func test_askes_homecoming_settles_them_in_the_save() -> void:
 
 func test_the_town_opens_as_aske_comes_home() -> void:
 	_chapter_four_done()
-	assert_false(Town.age_blockers(3, state.progression, state.settlement).is_empty(), "three keepsakes aren't four: no Town before chapter five")
-	assert_false(state.reveals.has("opens:3"))
 	state.questing.deliver("frost_aske")
 	_win("rimefang")
 	assert_eq(Town.age_blockers(3, state.progression, state.settlement), [] as Array[String], "four keepsakes home")

@@ -7,7 +7,7 @@
     {"tier": 4, "name": "City", "blurb": "A city, with full houses and flowers nobody asked for.", "brings": "flowers, and 20% more for all you sell"}
   ],
   "standings": {
-    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page.",
+    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it (`gives`); whoever has the power asks Standing.may.",
     "square": {
       "mayor": [40, 26],
       "hero": [40, 28],
@@ -44,6 +44,20 @@
         "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\"",
         "housed": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. And now a castle. I'm going to need a longer form.\""
       }
+    ],
+    "powers": [
+      {"id": "house", "rank": 1, "gives": "A house of your own, the day you can pay Odo for it."},
+      {"id": "hands", "rank": 1, "gives": "People ask you for a hand, and pay for it."},
+      {"id": "share", "rank": 2, "gives": "A share of the village's purse, the morning after any day you were of use."},
+      {"id": "quarrels", "rank": 2, "gives": "The small quarrels come to your desk first."},
+      {"id": "guard", "rank": 3, "gives": "A captain, and whoever he can find to command."},
+      {"id": "camps", "rank": 3, "gives": "The small camps: you point, they go."},
+      {"id": "company", "rank": 4, "gives": "The whole company, and the great camps, fought side by side."},
+      {"id": "works", "rank": 4, "gives": "The great works: roads, walls, a garden nobody asked for."},
+      {"id": "castle", "rank": 4, "gives": "Odo's plan. The one with the towers on it."},
+      {"id": "court", "rank": 5, "gives": "A throne, a court, and everybody's goose."},
+      {"id": "places", "rank": 5, "gives": "Places that ask to join you."},
+      {"id": "army", "rank": 6, "gives": "A flag, a name, and everybody under it."}
     ]
   },
   "ages": [
@@ -113,8 +127,7 @@
         {"tile": "path", "rect": [76, 24, 76, 24]}
       ],
       "requires": [
-        {"kind": "relics", "count": 2, "short": "two relics", "line": "Hope comes home - bring two of the relics back to Pixelheim"},
-        {"kind": "settlers", "count": 1, "short": "a settler", "line": "Someone has chosen to live here - bring one settler home"}
+        {"kind": "thanks", "count": 20, "short": "%d more thanks", "line": "Twenty thanks make a Village - carry, mend, deliver, fight, it all counts"}
       ],
       "opens": {
         "about": "PIX-253 step 5: the Village's beat, as the story brings it. Its keepsakes are Saltmere's and Blackiron's, and the gates take them in that order, so it opens with chapter 3: once someone the story brings home completes what it asks (Old Pell, with the ingot), the town's tour ends at the board with these words.",
@@ -204,12 +217,7 @@
         {"tile": "path", "rect": [127, 18, 135, 19]}
       ],
       "requires": [
-        {
-          "kind": "relics",
-          "count": 4,
-          "short": "all four relics",
-          "line": "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
-        }
+        {"kind": "thanks", "count": 45, "short": "%d more thanks", "line": "Forty-five thanks make a Town - and the fountain will want Fafnyr's scale"}
       ],
       "opens": {
         "about": "PIX-253 step 7: the Town's beat, as the story brings it. Its four keepsakes come home in the gates' order, Liane's lantern last, so it opens with chapter 5: once Aske comes home with the lantern (or the Village is finished after him), the town's tour ends at the board with these words. The fountain still wants Fafnyr's scale (chapter 7), so the Town is finished then, as ever.",
@@ -323,7 +331,9 @@
         {"rect": [86, 34, 91, 38], "roof": "roof_slate", "door": [88, 38], "plot": true, "about": "the tall blue house"},
         {"rect": [100, 34, 105, 38], "roof": "roof_moss", "door": [102, 38], "plot": true, "about": "the tall green house"}
       ],
-      "requires": [{"kind": "freed", "short": "a dragon, free", "line": "The dragon comes back - hold the square till dawn and set him free"}],
+      "requires": [
+        {"kind": "thanks", "count": 70, "short": "%d more thanks", "line": "Seventy thanks make a City - at some point nobody can be thanked by name any more"}
+      ],
       "opens": {
         "about": "PIX-253 step 10: the City is the age after the Night of Bells. It asks for the dragon freed (the collar's scene in the story ledger); once the Town is finished and it stands open, the town's tour ends at the board with these words.",
         "line": "The mountain is quiet, and the whole Reach has heard of Pixelheim: it can grow into a City.",

@@ -79,7 +79,7 @@ func _info() -> String:
 		var blockers := Town.age_blockers(building, GameState.progression, GameState.settlement)
 		var waits: Array = Town.age(building)["requires"].filter(func(need: Dictionary) -> bool: return need["line"] in blockers)
 		if not waits.is_empty():
-			lines.append(Text.t("Still missing: %s.") % Text.listed(waits.map(func(need: Dictionary) -> String: return need["short"])))
+			lines.append(Text.t("Still missing: %s.") % Text.listed(waits.map(func(need: Dictionary) -> String: return String(need["short"]) % (int(need["count"]) - Thanks.count(GameState.progression, GameState.settlement)))))
 	lines.append_array(_holdings())
 	lines.append_array(_townsfolk())
 	return "\n".join(lines)

@@ -34,6 +34,24 @@ static func called(seen: Array[String], settlement: SettlementState) -> String:
 	return all()[told(seen)]["name"] if told(seen) > 0 else ""
 
 
+## How high the hero stands for what comes with it: the names told, then the crown,
+## then a country.
+static func rank(progression: ProgressionState, settlement: SettlementState) -> int:
+	if not Realm.country(settlement).is_empty():
+		return all().size() + 1
+	return all().size() if Crowning.CROWNED in progression.story_seen else told(progression.story_seen)
+
+
+## Whether what the village lets them do by now has `power` in it (town.json's
+## `powers`).
+static func may(power: String, progression: ProgressionState, settlement: SettlementState) -> bool:
+	return rank(progression, settlement) >= int(Catalog.one(powers(), power)["rank"])
+
+
+static func powers() -> Array:
+	return Town.standings()["powers"]
+
+
 static func seen_id(step: int) -> String:
 	return "standing:%d" % step
 

@@ -35,6 +35,10 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var tale := Tales.lead(progression.tracked.trim_prefix(Tales.KEY), GameState)
 		if not tale.is_empty():
 			return Gates.detour(tale, progression, settlement, items, discovered).merged({"row": tale["row"]})
+		# Somebody who needs the hero today (Needs).
+		var need := Needs.lead(progression.tracked.trim_prefix(Needs.KEY), GameState) if progression.tracked.begins_with(Needs.KEY) else {}
+		if not need.is_empty():
+			return Gates.detour(need, progression, settlement, items, discovered).merged({"row": need["row"]})
 		# A notice on the bounty board, followed while its quarry lives.
 		var named := Hunts.named(progression.tracked)
 		if not named.is_empty() and Hunts.on_board(named) and Hunts.status(named, board_floors(progression, settlement), progression.hunted) == "wanted":

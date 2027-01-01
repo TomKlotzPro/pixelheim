@@ -38,6 +38,9 @@ var banquet := {}
 ## The villagers' tales under way and told (Tales), by id: {beat, day, begun,
 ## answers, kept}; saved only once one is begun or put off.
 var tales := {}
+## The day's small work people thanked the hero for (Thanks.KEPT), by kind: how
+## many of each; saved only once there is one.
+var thanks := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -58,6 +61,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.pets = data.get("pets", {}).duplicate(true)
 	town.banquet = data.get("banquet", {}).duplicate(true)
 	town.tales = data.get("tales", {}).duplicate(true)
+	town.thanks = data.get("thanks", {}).duplicate()
 	return town
 
 
@@ -84,3 +88,5 @@ func write_into(state: Dictionary) -> void:
 		state["banquet"] = banquet.duplicate(true)
 	if not tales.is_empty():
 		state["tales"] = tales.duplicate(true)
+	if not thanks.is_empty():
+		state["thanks"] = thanks.duplicate()
