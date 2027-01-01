@@ -12,19 +12,12 @@ const BENCH := Vector2i(27, 12)
 ## How high a house's foot stands, as its street does.
 const STANDS := {"baker": 7.0, "cobbler": 12.0, "ferryman": 7.0, "widow": 13.0, "lost_a": 2.0, "lost_b": 8.0}
 ## The jetty's post with the board on it, in Saltmere.
-const BOARD := Vector2i(31, 24)
-
-
-static func blocks() -> Dictionary:
-	var out := {}
-	for id: String in Undertow.HOUSES:
-		out[id] = Undertow.HOUSES[id]["block"]
-	return out
+const BOARD := Vector2i(34, 25)
 
 
 static func _taken() -> Array[Vector2i]:
 	var out: Array[Vector2i] = [Undertow.at(BENCH), Undertow.at(BENCH + Vector2i.RIGHT)]
-	for box: Rect2i in blocks().values() + [Undertow.BELFRY]:
+	for box: Rect2i in Undertow.HOUSES.values() + [Undertow.BELFRY]:
 		for y in range(box.position.y, box.end.y):
 			for x in range(box.position.x, box.end.x):
 				out.append(Undertow.at(Vector2i(x, y)))
@@ -62,7 +55,7 @@ func _raise(view: MapView) -> void:
 	for cell in _taken():
 		block(view, cell)
 	for id: String in STANDS:
-		var box: Rect2i = Undertow.HOUSES[id]["block"] if Undertow.HOUSES.has(id) else Undertow.LOST[id]
+		var box: Rect2i = Undertow.HOUSES[id] if Undertow.HOUSES.has(id) else Undertow.LOST[id]
 		tide.houses[id] = _stand(view, id, foot_of(box), tide.look(STANDS[id]))
 	tide.ferry = _stand(view, "ferry_sunk", foot_of(Undertow.FERRY) - Vector2(0, 4), tide.look(1.0))
 	var tower := _stand(view, "belfry", foot_of(Undertow.BELFRY), see_through_material())

@@ -61,7 +61,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 static func _sill(house: String) -> Rect2:
 	var hole: Array = WorldArt.about(UndertowLayer.FAMILY, house)["window"]
-	var foot := UndertowLayer.foot_of(Undertow.HOUSES[house]["block"]) - WorldArt.foot(UndertowLayer.FAMILY, house)
+	var foot := UndertowLayer.foot_of(Undertow.HOUSES[house]) - WorldArt.foot(UndertowLayer.FAMILY, house)
 	return Rect2(foot + Vector2(hole[0] - 8, hole[1] - 14), Vector2(16, 15))
 
 
@@ -97,7 +97,7 @@ static func _shut(world: World, tide: UndertowTide, house: String) -> void:
 	if house in Undertow.read(GameState):
 		shuts.call()
 		return
-	_say(world, {"id": "sill", "name": ""}, Undertow.HOUSES[house]["lines"].map(func(line: String) -> String: return Text.t(line)), func() -> void:
+	_say(world, {"id": "sill", "name": ""}, Undertow.sill(house), func() -> void:
 		Undertow.reads(house, GameState)
 		shuts.call())
 

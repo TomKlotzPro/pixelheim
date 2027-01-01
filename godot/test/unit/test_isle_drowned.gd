@@ -37,7 +37,7 @@ func test_two_tides_a_day_and_each_waits_for_company() -> void:
 
 
 func test_they_come_back_the_first_night_of_winter() -> void:
-	GameState.world.steps = 21 * DayNight.DAY_CYCLE_STEPS + Undertow.EVENING + 60
+	GameState.world.steps = 22 * DayNight.DAY_CYCLE_STEPS + Undertow.EVENING + 60
 	assert_false(Undertow.they_come(GameState), "Marin hasn't spoken of it")
 	GameState.mark_seen(Undertow.SIGN)
 	assert_true(Undertow.they_come(GameState))
@@ -49,7 +49,7 @@ func test_they_come_back_the_first_night_of_winter() -> void:
 ## From the green to every window, over the canal.
 func test_every_window_is_walked_to() -> void:
 	var sea := MapData.load_by_id(Offing.MAP)
-	for box: Rect2i in UndertowLayer.blocks().values() + [Undertow.BELFRY]:
+	for box: Rect2i in Undertow.HOUSES.values() + [Undertow.BELFRY]:
 		for y in range(box.position.y, box.end.y):
 			for x in range(box.position.x, box.end.x):
 				sea.covered[Undertow.at(Vector2i(x, y))] = true
@@ -63,7 +63,7 @@ func test_every_window_is_walked_to() -> void:
 				out[cell + step] = true
 				next.append(cell + step)
 	for id: String in Undertow.HOUSES:
-		var block: Rect2i = Undertow.HOUSES[id]["block"]
+		var block: Rect2i = Undertow.HOUSES[id]
 		assert_true(out.has(Undertow.at(Vector2i(block.position.x + 1, block.end.y))), id)
 		assert_eq(Undertow.house_at(Undertow.at(Vector2i(block.position.x + 1, block.end.y - 1))), id)
 	for cell in Undertow.streets():

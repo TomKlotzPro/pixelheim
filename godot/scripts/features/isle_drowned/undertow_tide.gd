@@ -8,8 +8,12 @@ extends Node2D
 
 ## How near the hero must be for the sea to go out before them, in cells.
 const SEEN_FROM := 9
+## The panes that shine at night while the sea is in: two of them, and never the same
+## two for long. Lantern-fish, says Marin, if anyone asks him.
+const PANES := ["lost_a", "widow", "lost_b"]
+const PANE_S := 16.0
 const FISH := [Color("f0c655"), Color("d4f0f4"), Color("f46c56")]
-const SKIFFS := [Vector2(118, 74), Vector2(272, 92), Vector2(140, 206), Vector2(292, 214), Vector2(206, 138), Vector2(60, 156), Vector2(352, 268)]
+const SKIFFS := [Vector2(122, 92), Vector2(276, 104), Vector2(136, 226), Vector2(286, 222), Vector2(208, 160), Vector2(40, 172), Vector2(352, 292)]
 
 var view: MapView
 var world: World
@@ -29,6 +33,7 @@ var _struck := 0
 var _played := 0.0
 var _in := true
 var _afloat := false
+var _panes: Array[Sprite2D] = []
 var _skiffs: Array[Node2D] = []
 
 
@@ -59,6 +64,12 @@ func _ready() -> void:
 	_all = _walls(Undertow.streets())
 	_canal = _walls(canal)
 	_canal.collision_layer = 0
+	for id: String in PANES:
+		var pane := WorldArt.sprite(UndertowLayer.FAMILY, id, true)
+		pane.material = Lights.unshaded()
+		pane.modulate = Color(0.6, 0.95, 0.8, 0.0)
+		(houses[id] as Node2D).add_child(pane)
+		_panes.append(pane)
 	_lay(true)
 	_stand_at(Undertow.HIGH)
 
@@ -99,10 +110,30 @@ func go_out(from := 0.0) -> void:
 	for each: float in Undertow.strokes():
 		_struck += 1 if each < from else 0
 	_lay(false)
+	_boat_goes_too(from > 0.0)
 	view.data.shallows_lip = Wading.SEA_LIP
 	if from <= 0.0:
 		Sound.play("douse", true, 0.5, -4.0)
 		world.messages.flash(Text.t("The sea is going out."))
+
+
+## Her rope gives: left over the streets, she goes out with the sea and lies off the pier.
+func _boat_goes_too(at_once: bool) -> void:
+	var boat := Boat.here
+	if not is_instance_valid(boat) or Boat.under_way() or not Undertow.STREETS.merge(Undertow.CAUSEWAY).grow(1).has_point(Undertow.own(Packs.cell_of(boat.position))):
+		return
+	var to := Undertow.at(BERTH)
+	GameState.settlement.boat = {"x": to.x, "y": to.y, "way": boat.way}
+	GameState.mark_dirty()
+	if at_once:
+		boat.position = Packs.middle(to)
+	else:
+		var drift := boat.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		drift.tween_property(boat, "position", Packs.middle(Undertow.at(Vector2i(21, 20))), 4.0).set_trans(Tween.TRANS_SINE)
+		drift.tween_property(boat, "position", Packs.middle(to), 4.0).set_trans(Tween.TRANS_SINE)
+
+
+const BERTH := Vector2i(24, 18)
 
 
 func _physics_process(delta: float) -> void:
@@ -273,12 +304,24 @@ func gather(on: bool) -> void:
 	if not on:
 		return
 	for i in SKIFFS.size():
-		var root := UndertowLayer._stand(view, "skiff", Vector2(Undertow.at(Vector2i.ZERO) * MapView.TILE) + (SKIFFS[i] as Vector2), Npc.rim_material())
+		var art := "skiff_%d" % i
+		var root := UndertowLayer._stand(view, art, Vector2(Undertow.at(Vector2i.ZERO) * MapView.TILE) + (SKIFFS[i] as Vector2), Npc.rim_material())
 		root.z_index = 1
-		var shines := WorldArt.sprite(UndertowLayer.FAMILY, "skiff", true)
+		var shines := WorldArt.sprite(UndertowLayer.FAMILY, art, true)
 		shines.material = Lights.unshaded()
 		root.add_child(shines)
-		root.add_child(Lights.make(Vector2(0, -14), 84.0, Lights.LANTERN, Lights.LANTERN_ENERGY, false))
+		var halo := LightsLayer.halo_of(34, 0.55)
+		halo.position = Vector2(0, -28)
+		root.add_child(halo)
+		# Its light again on the water, in strokes.
+		for k in 4:
+			var stroke := ColorRect.new()
+			stroke.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			stroke.color = Color(Lights.LANTERN, 0.5 - k * 0.1)
+			stroke.size = Vector2(9 - k * 2, 1)
+			stroke.position = Vector2(k - 4 + (k % 2) * 3, 4 + k * 4)
+			stroke.material = Lights.unshaded()
+			root.add_child(stroke)
 		root.set_meta("home", root.position)
 		_skiffs.append(root)
 
@@ -287,7 +330,11 @@ func here() -> int:
 	return _skiffs.size()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	var dark := level > 60.0 and Weather.lamps_lit(view.data, GameState.world.steps)
+	var turn := int(GameClock.played() / PANE_S) % PANES.size()
+	for i in _panes.size():
+		_panes[i].modulate.a = move_toward(_panes[i].modulate.a, 0.55 if dark and i != turn else 0.0, delta * 0.7)
 	if GameState.settings.reduce_motion:
 		return
 	for i in _skiffs.size():

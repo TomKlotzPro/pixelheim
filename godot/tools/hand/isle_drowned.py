@@ -6,7 +6,8 @@ edges); and the sheet of what stands there. All of it is painted dry: the sea ov
 """
 import sys
 from masonry import *
-from houses_hubs import ashlar, cone, done, drum, slates, stuck, BELL
+from folk_looks import WHO
+from houses_hubs import cone, done, drum, slates, stuck, BELL
 
 SINK = 64
 CELL = 16
@@ -68,7 +69,7 @@ def ground():
     c.fill(np.ones((GH, GW), bool), 'silt', 2 + (n > .56))
     ripples = (np.sin((yy + 5 * np.sin(xx * .05) + n * 14) * .55) > .93) & (far > 10) & (noise(GH, GW, 30, 15) > .5)
     c.shade(ripples, -1)
-    street = (far + (noise(GH, GW, 9, 5) - .5) * 14 < 2) & ~cells(CANAL, yy, xx, 3)
+    street = (far + (noise(GH, GW, 13, 5) - .5) * 30 < 4) & ~cells(CANAL, yy, xx, 3)
     c.fill(street, 'tar', 1)
     worn = street & (noise(GH, GW, 17, 11) < .74)
     cobbles(c, worn, 21)
@@ -85,7 +86,7 @@ def ground():
     c.rect(x0, y0, x0 + 4, y1, C('reef', 0)); c.rect(x0 + 5, y0, x0 + 6, y1, C('reef', 1))
     for k in range(4):  # steps, both sides, the width of the street
         for a, b in ((x0 + k * 3, x0 + k * 3 + 2), (x1 - k * 3 - 2, x1 - k * 3)):
-            c.rect(a, 8 * CELL + 2, b, 12 * CELL - 3, C('reef', 3 - k) if k else C('stone', 2))
+            c.rect(a, 8 * CELL + 2, b, 12 * CELL - 3, C('stone', 4 - k))
     # what the sea has planted: gardens of it, still inside their kerbs
     for i, box in enumerate(GARDENS):
         bx0, by0, bx1, by1 = box[0] * CELL + 2, box[1] * CELL + 2, (box[2] + 1) * CELL - 3, (box[3] + 1) * CELL - 3
@@ -101,9 +102,11 @@ def ground():
                     if h % 3 == 2:
                         c.dot(x + lean - 1, y - h, C(ramp, 4)); c.dot(x + lean + 2, y - h - 1, C(ramp, 2))
     # pools that keep the sky
+    pools = np.zeros((GH, GW), bool)
     for cx, cy, rx, ry in ((95, 158, 19, 6), (160, 140, 13, 5), (262, 160, 20, 7), (322, 140, 11, 4), (88, 266, 14, 5), (246, 272, 18, 6), (312, 266, 10, 4)):
         edge = ellipse(GH, GW, cx, cy, rx + 1.5, ry + 1.5) & (noise(GH, GW, 6, cx) > .22)
         pool = ellipse(GH, GW, cx, cy, rx, ry) & (noise(GH, GW, 6, cx) > .22)
+        pools |= pool
         c.fill(edge, 'tar', 1); c.fill(pool, 'blue', 2); c.fill(pool & (yy > cy), 'blue', 3)
         c.fill(pool & (abs(yy - cy - ry // 2) < 1) & (xx > cx - rx * .6) & (xx < cx + rx * .2), 'blue', 4)
     g = rng(77)
@@ -119,10 +122,15 @@ def ground():
     seen = np.clip(1.25 - (far + (noise(GH, GW, 20, 41) - .5) * 30) / 46, 0, 1)
     # the belfry's green is the land's own: nothing of this lies on it, nor ends on a ruled line before it
     green = np.hypot((xx - 26.5 * CELL) / 92, (yy - 11 * CELL) / 92) + (noise(GH, GW, 20, 43) - .5) * .3
-    seen = np.where(cells(CAUSEWAY, yy, xx), seen, np.minimum(seen, np.clip((green - .86) * 5, 0, 1)))
+    seen = np.minimum(seen, np.clip((green - .86) * 5, 0, 1))
     seen = np.where(xx > 23.4 * CELL + 5 * np.sin(yy * .4), 0, seen)
     seen = np.floor(seen * 5) / 5
-    deep = np.dstack([np.clip(e + SINK, 0, 255), seen * 255, np.zeros((GH, GW))]).astype(np.uint8)
+    # whole wherever the map is sand under it, and a ragged bit past that
+    ragged = 5 + 9 * noise(GH, GW, 9, 44)
+    seen = np.where(outside(STREETS, yy, xx) < ragged, 1, seen)
+    way = (outside(CAUSEWAY, yy, xx) < ragged * .8) & (xx < 23.2 * CELL + 7 * (noise(GH, GW, 7, 45) - .5))
+    seen = np.where(way, 1, seen)
+    deep = np.dstack([np.clip(e + SINK, 0, 255), seen * 255, pools * 255]).astype(np.uint8)
     return c, Image.fromarray(deep)
 
 
@@ -243,7 +251,7 @@ def lost(w, seed, late):
     c, p = plot(w, 3, 40)
     y, x0, x1 = p.y, p.x0 + 3, p.x1 - 3
     rubble(c, x0, 44, x1, y, seed, 2)
-    window(c, x0 + 7, y - 27, lit=late); window(c, x1 - 22, y - 27, lit=False)
+    window(c, x1 - 22, y - 27)
     slates(c, p.x0 - 3, p.x1 + 3, 12, 44, seed + 2, 3, 7)
     yy, xx = grid_of(c)
     hole = ellipse(c.h, c.w, 46 if late else 58, 27, 15, 9) & (noise(c.h, c.w, 7, seed) > .3)
@@ -304,20 +312,30 @@ def belfry():
 
 def ferry(up):
     """The ferryman's boat, sunk across the canal with a plank out of her; `up`: afloat again, from quay to quay."""
-    c = Cel(54, 24)
+    c = Cel(54, 26)
     yy, xx = grid_of(c)
-    hull_ = ellipse(24, 54, 26, 11, 24, 8.5)
-    c.fill(hull_, 'drift', 2); c.fill(hull_ & (yy < 9), 'drift', 3)
-    c.fill(ellipse(24, 54, 26, 10, 21, 6), 'drift', 1 if not up else 3)
-    for x in range(8, 46, 5):
-        c.rect(x, 5, x, 15, C('drift', 0 if not up else 1))
-    if up:
-        c.rect(5, 7, 46, 7, C('drift', 5)); c.rect(5, 13, 46, 13, C('drift', 1))
+    t = np.clip(np.abs((xx - 26.5) / 24.5), 0, 1)
+    wide = 9.5 * (1 - t ** 2.6)
+    off = yy - 12
+    hull_ = (np.abs(off) <= wide) & (t < 1)
+    c.fill(hull_, 'drift', 2); c.fill(hull_ & (off < 0), 'drift', 4)
+    c.fill((np.abs(off) <= wide - 2) & (t < .93), 'drift', 1 - (off < -3))
+    for x in range(9, 46, 6):  # her ribs
+        for y in range(3, 22):
+            if abs(y - 12) <= wide[y, x] - 2:
+                c.dot(x, y, C('drift', 2))
+    for x in (14, 26, 38):  # her thwarts
+        k = int(wide[12, x]) - 2
+        c.rect(x, 12 - k, x + 3, 12 + k, C('drift', 4)); c.rect(x + 3, 12 - k, x + 3, 12 + k, C('drift', 1)); c.rect(x, 12 - k, x + 3, 12 - k, C('drift', 5))
+    if up:  # two planks somebody laid from quay to quay
+        for y in (8, 13):
+            c.rect(3, y, 50, y + 3, C('oak', 4)); c.rect(3, y, 50, y, C('oak', 5)); c.rect(3, y + 3, 50, y + 3, C('oak', 1))
+            for x in (16, 33):
+                c.rect(x, y, x, y + 3, C('oak', 2))
     else:
-        c.fill(ellipse(24, 54, 30, 11, 12, 3.5), 'silt', 3); c.map(31, 8, STAR, {'a': C('copper', 3), 'b': C('copper', 2)})
-    c.c[~(hull_ | (c.c < 0))] = -1
+        c.fill(ellipse(26, 54, 30, 14, 11, 4) & (np.abs(off) <= wide - 2), 'silt', 3); c.map(32, 9, STAR, {'a': C('copper', 3), 'b': C('copper', 2)})
     c.outline()
-    return c, {'foot': [26, 21]}
+    return c, {'foot': [26, 22]}
 
 
 def bench():
@@ -331,17 +349,33 @@ def bench():
     return c, {'foot': [20, 24], 'lamp': [34, 6]}
 
 
-def skiff(lit):
-    """One of those they left in, and come back in: a stub of a boat, two in it, a lantern between them."""
-    c = Cel(38, 30)
-    for k, (x, ramp) in enumerate(((9, 'madder'), (23, 'woad'))):
-        c.rect(x, 13, x + 6, 21, C(ramp, 2)); c.rect(x, 13, x + 1, 21, C(ramp, 3)); c.rect(x + 1, 7, x + 5, 12, C('skin', 3)); c.rect(x, 5, x + 6, 8, C(('hair', 'plaster')[k], 2)); c.rect(x + 5, 9, x + 5, 12, C('skin', 2))
-    for j in range(7):
-        c.rect(3 + j, 19 + j, 34 - j, 19 + j, C('drift', 4 - j // 2))
-    c.rect(2, 18, 35, 18, C('drift', 5))
-    c.map(16, 9, LANTERN, LANTERN_KEY)
-    c.outline()
-    return c, {'foot': [19, 27], 'lamp': [19, 13]}
+CREWS = (('crowd_elder', 'crowd_shawl'), ('crowd_baker', 'crowd_kid'), ('crowd_fisher', 'crowd_grocer'), ('crowd_reader', 'crowd_grey'), ('crowd_draper', 'pit_old'), ('crowd_carrier', 'pit_tall'), ('crowd_player', 'pit_lass'))
+
+
+def skiff(crew):
+    """One of the boats they left in, and come back in: two of them sitting, a lantern on a stick between them, their bundles for'ard."""
+    from folk import draw, poses
+    c = Cel(56, 46)
+    for who, x, flip in zip(CREWS[crew], (1, 21), (False, True)):
+        one = draw(WHO[who], 0, poses(WHO[who])[0][0])
+        ys = np.nonzero(one.a.any(axis=1))[0]
+        sat = Cel(one.w, one.h)
+        sat.c[:ys[0] + 19], sat.glow[:ys[0] + 19] = one.c[:ys[0] + 19], one.glow[:ys[0] + 19]
+        if flip:
+            sat.c, sat.glow = sat.c[:, ::-1].copy(), sat.glow[:, ::-1].copy()
+        c.put(sat, x - 8, 31 - (ys[0] + 19))
+    c.rect(28, 6, 28, 30, C('drift', 2)); c.rect(29, 6, 29, 30, C('drift', 0))
+    c.map(25, 7, LANTERN, LANTERN_KEY)
+    hull_ = Cel(56, 46)
+    for k in range(12):  # lapped boards, high at both ends
+        a, b = 4 + k * k // 16 + k // 3, 51 - k * k // 16 - k // 3
+        for x in range(a, b + 1):
+            lift = round(4 * abs((x - 27.5) / 24) ** 2.2) if k < 9 else 0
+            hull_.dot(x, 29 + k - lift, C('drift', (5, 3, 3, 1, 3, 3, 1, 2, 2, 0, 1, 1)[k]))
+    hull_.outline()
+    c.put(hull_, 0, 0)
+    c.c = np.where(grow(c.a) & ~c.a, INK, c.c)
+    return c, {'foot': [28, 41], 'lamp': [28, 11]}
 
 
 def pieces():
@@ -349,7 +383,7 @@ def pieces():
         'baker': house('baker', 5, 301, 2, 22, chimney_at=72), 'cobbler': house('cobbler', 4, 311, 2, 23, False),
         'ferryman': house('ferryman', 4, 321, 2, 23, False, 58), 'widow': house('widow', 5, 331, 2, 22, chimney_at=24),
         'lost_a': lost(4, 341, True), 'lost_b': lost(4, 351, False),
-        'belfry': belfry(), 'ferry_sunk': ferry(False), 'ferry_up': ferry(True), 'shut': shut(), 'bench': bench(), 'sign_post': sign_post(), 'skiff': skiff(True),
+        'belfry': belfry(), 'ferry_sunk': ferry(False), 'ferry_up': ferry(True), 'shut': shut(), 'bench': bench(), 'sign_post': sign_post(), **{'skiff_%d' % i: skiff(i) for i in range(len(CREWS))},
     }
 
 

@@ -46,6 +46,10 @@ void fragment() {
 	}
 	vec4 c = texture(TEXTURE, uv);
 	vec3 rgb = to_display(c.rgb);
+	// A pool is only one while it is out.
+	if (flat_ground && under > 2.0 && texture(deep, UV).b > 0.5) {
+		rgb = vec3(0.27, 0.32, 0.435);
+	}
 	if (under > 0.0) {
 		float k = under < 4.0 ? 0.22 : under < 12.0 ? 0.34 : under < 40.0 ? 0.42 : under < 80.0 ? 0.5 : 0.57;
 		vec3 sea = mix(SHALLOW, DEEP_SEA, under < 12.0 ? 0.0 : under < 40.0 ? 0.3 : under < 80.0 ? 0.55 : 0.75);

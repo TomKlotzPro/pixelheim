@@ -21,20 +21,15 @@ const LIFTS := 6.0
 ## Seconds: going out, dry to the last gutter, coming back up the streets, and over
 ## the roofs.
 const EBB_S := 15.0
-const DRY_S := 75.0
-const RISE_S := 165.0
+const DRY_S := 50.0
+const RISE_S := 120.0
 const CLOSE_S := 13.0
 ## The hours the sea has in mind, in steps of a day that breaks at six: five in the
 ## evening and five in the morning.
 const EVENING := 660
 const MORNING := 1380
-## Its houses, in the isle's own cells: their block, and the lines found at the sill.
-const HOUSES := {
-	"baker": {"block": Rect2i(5, 5, 5, 3), "lines": ["A loaf tin, and a note under it.", "\"Dough's rising. So is everything. Back in the spring.\""]},
-	"cobbler": {"block": Rect2i(15, 5, 4, 3), "lines": ["Forty shoes on a shelf, every one a left.", "\"The right ones are on the boats. Now we'll have to come back.\""]},
-	"ferryman": {"block": Rect2i(6, 13, 4, 3), "lines": ["\"Built her in the attic. She doesn't fit the stairs.\"", "\"The sea can fetch her down.\" It did. She's in the canal."]},
-	"widow": {"block": Rect2i(15, 13, 5, 3), "lines": ["Two cups on the sill. One has been used.", "\"I told it my troubles every evening. Say what you like, it came closer.\""]},
-}
+## Its houses, in the isle's own cells.
+const HOUSES := {"baker": Rect2i(5, 5, 5, 3), "cobbler": Rect2i(15, 5, 4, 3), "ferryman": Rect2i(6, 13, 4, 3), "widow": Rect2i(15, 13, 5, 3)}
 const LOST := {"lost_a": Rect2i(7, 19, 4, 3), "lost_b": Rect2i(16, 19, 4, 3)}
 const STREETS := Rect2i(4, 4, 18, 14)
 const CANAL := Rect2i(12, 4, 2, 14)
@@ -64,10 +59,22 @@ static func streets() -> Array[Vector2i]:
 ## The house `cell` of the Offing is the front of, "" for none.
 static func house_at(cell: Vector2i) -> String:
 	for id: String in HOUSES:
-		var block: Rect2i = HOUSES[id]["block"]
+		var block: Rect2i = HOUSES[id]
 		if block.has_point(own(cell)) and own(cell).y == block.end.y - 1:
 			return id
 	return ""
+
+
+## What was left on the sill of `house`, on purpose.
+static func sill(house: String) -> Array[String]:
+	match house:
+		"baker":
+			return [Text.t("A loaf tin, and a note under it."), Text.t("\"Dough's rising. So is everything. Back in the spring.\"")]
+		"cobbler":
+			return [Text.t("Forty shoes on a shelf, every one a left."), Text.t("\"The right ones are on the boats. Now we'll have to come back.\"")]
+		"ferryman":
+			return [Text.t("\"Built her in the attic. She doesn't fit the stairs.\""), Text.t("\"The sea can fetch her down.\" It did. She's in the canal.")]
+	return [Text.t("Two cups on the sill. One has been used."), Text.t("\"I told it my troubles every evening. Say what you like, it came closer.\"")]
 
 
 # --- The sea -----------------------------------------------------------------------
