@@ -97,6 +97,7 @@ var _blown_row := {}
 var _spray := Node2D.new()
 var _wake := BoatWake.new()
 var _gulls := Node2D.new()
+var dolphins := Dolphins.new()
 var _gulls_in := 0.0
 ## Who stands in her bow in their animal's place: their frames and how high they are
 ## drawn; and whether she may put in anywhere but at home.
@@ -235,6 +236,8 @@ func _ready() -> void:
 		part.light_mask = 0
 	_wake.boat = self
 	world.actors.add_child.call_deferred(_wake)
+	dolphins.boat = self
+	world.actors.add_child.call_deferred(dolphins)
 	_lamp = Lights.make(Vector2.ZERO, 120.0, Lights.LANTERN, Lights.LANTERN_ENERGY, true)
 	_swell.add_child(_lamp)
 	for part: Sprite2D in [_shade, _hull, _before, _before_bow, _glass, _rider[0], _rider[1]]:
@@ -287,6 +290,7 @@ func lay_over(sheet: Texture2D) -> Array[Sprite2D]:
 func _exit_tree() -> void:
 	_mirror(null)
 	_wake.queue_free()
+	dolphins.queue_free()
 	if here == self:
 		here = null
 

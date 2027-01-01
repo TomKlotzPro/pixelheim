@@ -21,3 +21,5 @@ boat-word-first | --map offing --at 17,76 --day 4 --hour 11:00 --boat at:15,76,s
 boat-haze | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:162,84,sail:r:5 | boat=offing:1[3-6]\d,\d+:sails:.* | travel
 # The animal in her bow has its nine lights there as ashore, by night.
 boat-nine-lights | --map offing --at 98,26 --day 3 --hour 23:00 --pet cat:4:black --boat at:100,89,sail:r:.5 | boat=offing:\d+,\d+:sails:.* pet=cat:4:up:.* | travel combat
+# Kept running over open water, she has company; they are there while she goes, and say nothing.
+boat-dolphins | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:62,42,sail:r:1,dolphins,sail:r:4.5 | boat=offing:\d+,\d+:sails:0:\d+:1.33:dolphins plate=They race you.* | travel
