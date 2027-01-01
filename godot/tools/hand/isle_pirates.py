@@ -305,7 +305,7 @@ def pieces():
     out = {'hull_blue': hull_house(3, 'woad', 'plaster', 'madder', True, 'red'), 'hull_rust': hull_house(8, 'rust', 'water', 'woad', False, 'petal'),
            'hull_green': hull_house(14, 'weed', 'woad', 'woad', True, 'lilac', False), 'mast': mast(),
            'cannon': done([cannon(f) for f in range(2)], 22), 'slate': slate(), 'perch': done([perch(f) for f in range(2)], 14),
-           'court': court(272, 80, 5), 'court_village': court(192, 64, 11, True), 'plane_1': plane_tree(71, 0), 'plane_2': plane_tree(85, 1),
+           'court': court(272, 80, 5), 'court_village': court(144, 64, 11, True), 'plane_1': plane_tree(71, 0), 'plane_2': plane_tree(85, 1),
            'chest': chest(), 'slippers': slippers(), 'cushion': cushion()}
     out.update({'cup_%d' % k: cup(k) for k in range(4)})
     for name, ramp, band in (('ball_ours', 'blackiron', 'woad'), ('ball_theirs', 'rust', 'plaster')):

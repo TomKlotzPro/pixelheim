@@ -142,5 +142,5 @@
   ],
   "parrot": ["GOOD MOANING!", "WHO WANTS SHOES?", "LAND OH NO!", "PIECES OF CAKE! PIECES OF CAKE!", "ALL HANDS ON DUCK!", "DON'T WAKE THE FIG!"],
   "hushed": ["Nobody saw that.", "Say nothing.", "...", "It's always been there."],
-  "pieces": {"pirate_bastien": "north", "pirate_hugh": "tree", "pirate_odile": "steps", "pirate_noll": "moon", "pirate_fingers": "pig"}
+  "pieces": {"pirate_bastien": "north", "pirate_hugh": "tree", "pirate_odile": "steps", "pirate_noll": "moon", "pirate_fingers": "flat"}
 }

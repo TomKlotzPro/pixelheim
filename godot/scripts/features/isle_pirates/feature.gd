@@ -11,12 +11,26 @@ func layers() -> Dictionary[String, MapLayer]:
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var ground := BowlsGround.of(world)
-	return ground.prompt(cell) if ground != null else null
+	if ground == null:
+		return null
+	if world.map.id == Offing.MAP and cell - PortSlippersLayer.at(Vector2i.ZERO) in PortSlippersLayer.SAYS:
+		return Rect2(Vector2(cell * World.TILE) - Vector2(0, 14), Vector2(16, 30))
+	return ground.prompt(cell)
 
 
 func interact(world: World, cell: Vector2i) -> bool:
 	var ground := BowlsGround.of(world)
-	return ground != null and ground.take(cell)
+	if ground == null:
+		return false
+	if world.map.id == Offing.MAP:
+		if cell == PortSlippersLayer.at(PortSlippersLayer.PERCH):
+			ground.squawk(Text.doc(BowlsGround.ART)["parrot"].pick_random())
+			return true
+		var words := PortSlippersLayer.said(cell)
+		if words != "":
+			world.messages.flash(words)
+			return true
+	return ground.take(cell)
 
 
 ## `--bowls start:7,throw:200:40:0.5`: a game begun against today's, throws of the hero's

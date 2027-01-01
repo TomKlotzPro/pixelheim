@@ -46,7 +46,9 @@ func lay(view: MapView, on: Rect2i, art: String, board: Vector2i, players: Array
 	view.under.add_child(chalk)
 	chalk.draw.connect(func() -> void:
 		if game != null:
-			game.draw_chalk(chalk))
+			game.draw_chalk(chalk)
+		elif Tales.beat(TALE, GameState).get("id", "") in ["pig", "choose"]:
+			_cross())
 	slate = WorldArt.sprite(ART, "slate")
 	slate.position = Vector2(board * TILE) + Vector2(TILE / 2.0, TILE - 2.0) - position
 	slate.draw.connect(_chalk_score)
@@ -62,6 +64,9 @@ func lay(view: MapView, on: Rect2i, art: String, board: Vector2i, players: Array
 		add_child(ball)
 		_rack.append(ball)
 	view.actors.add_child(self)
+	if art == "court":
+		GameState.dialogue_closed.connect(_talked)
+		_dress()
 
 
 func size() -> Vector2:
@@ -80,21 +85,38 @@ func today() -> Dictionary:
 	return rows[Gathering.day_of(GameState.world.steps) % rows.size()]
 
 
+## The parrot, who repeats what he believes he heard.
+func squawk(words: String) -> void:
+	var bird := get_parent().get_node_or_null("perch_13") as Node2D
+	if bird != null and words != "":
+		world.fx.say(words, bird.position + Vector2(8, -58))
+		Sound.play("animal_hen", true, 1.7, -8.0)
+
+
 func name_of(id: String) -> String:
 	return String(Npcs.by_id(id, []).get("name", ""))
 
 
 # --- E --------------------------------------------------------------------------
 
+func _by_pig(cell: Vector2i) -> bool:
+	return game == null and Rect2(position + pig.position - Vector2(20, 18), Vector2(40, 30)).has_point(Packs.middle(cell))
+
+
 func _by_rack(cell: Vector2i) -> bool:
 	return game == null and Rect2i(cells.position + Vector2i(0, 1), Vector2i(3, 3)).has_point(cell)
 
 
 func prompt(cell: Vector2i) -> Variant:
+	if _by_pig(cell):
+		return Rect2(position + pig.position - Vector2(12, 14), Vector2(24, 16))
 	return Rect2(position + RACK - Vector2(16, 12), Vector2(32, 14)) if _by_rack(cell) else null
 
 
 func take(cell: Vector2i) -> bool:
+	if _by_pig(cell):
+		_look_under()
+		return true
 	if not _by_rack(cell):
 		return false
 	var against := today()
@@ -134,6 +156,102 @@ func _racked(on: bool) -> void:
 		ball.visible = on
 
 
+# --- The treasure (tale_pirates.json) ---------------------------------------------
+
+const TALE := "pirates"
+
+
+## One of the five heard out: their piece goes up on the slate; the fifth, and the
+## map is whole.
+func _talked(who: String) -> void:
+	_dig_pays()
+	if not Tales.at(TALE, "hear", GameState) or not Text.doc(ART)["pieces"].has(who):
+		return
+	var heard := _heard()
+	if who in heard:
+		return
+	heard.append(who)
+	Tales.keep(TALE, "heard", heard, GameState)
+	Sound.play("ui_tick")
+	if heard.size() == Text.doc(ART)["pieces"].size():
+		Tales.go_on(TALE, GameState)
+		world.messages.flash(Text.t("The map is whole, on the slate. It doesn't point at the sea. It points at the pig."))
+		chalk.queue_redraw()
+	slate.queue_redraw()
+
+
+func _heard() -> Array:
+	return (Tales.kept(TALE, "heard", GameState, []) as Array).duplicate()
+
+
+## E on the pig, which one doesn't do.
+func _look_under() -> void:
+	Sound.play("animal_pig", true)
+	if Tales.at(TALE, "pig", GameState):
+		Tales.go_on(TALE, GameState)
+		world.messages.flash(Text.t("Under the pig, scratched in the shell: a cross. The pig opens one eye. It has always known."))
+	else:
+		world.messages.flash(Text.t("The pig is the jack. Nobody moves the pig."))
+
+
+## Dug up: what was in it, the once.
+func _dig_pays() -> void:
+	if GameState.has_seen("tale:pirates:dig") and not Tales.kept(TALE, "paid", GameState, false):
+		Tales.keep(TALE, "paid", true, GameState)
+		var gold := GameState.pack.earn(DUG)
+		GameState.pack_changed()
+		GameState.save_now()
+		Sound.play("ring_prize")
+		world.messages.flash(Text.t("The chest: %d gold for the finder, nine spoons, and seven pairs of very old boots.") % gold)
+	_dress()
+
+
+const DUG := 180
+
+
+## What the choice left: the pig's cushion, or the chest in the sun and the ground's bump.
+func _dress() -> void:
+	if GameState.has_seen("tale:pirates:leave") and not pig.has_node("cushion"):
+		var cushion := WorldArt.sprite(ART, "cushion")
+		cushion.name = "cushion"
+		cushion.show_behind_parent = true
+		cushion.position = Vector2(0, 2)
+		pig.add_child(cushion)
+	elif GameState.has_seen("tale:pirates:dig") and not has_node("chest"):
+		var chest := WorldArt.sprite(ART, "chest")
+		chest.name = "chest"
+		chest.position = size() + Vector2(-34, 34)
+		add_child(chest)
+	chalk.queue_redraw()
+
+
+## Under the pig: two strokes with a boot's heel.
+func _cross() -> void:
+	for way: float in [-1.0, 1.0]:
+		chalk.draw_line(pig.position - Vector2(16 * way, 8), pig.position + Vector2(16 * way, 8), BowlsGame.CHALK, 2.0)
+
+
+## The map on the slate, a stroke for each who was heard.
+func _chalk_map(at: Vector2) -> void:
+	slate.draw_polyline(PackedVector2Array([at + Vector2(3, 9), at + Vector2(10, 3), at + Vector2(27, 2), at + Vector2(38, 7), at + Vector2(37, 15), at + Vector2(24, 19), at + Vector2(8, 17), at + Vector2(3, 9)]), Color(CHALK, 0.6), 1.0)
+	for who: String in _heard():
+		match String(Text.doc(ART)["pieces"][who]):
+			"north":
+				slate.draw_line(at + Vector2(33, 16), at + Vector2(33, 7), CHALK, 1.0)
+				slate.draw_polyline(PackedVector2Array([at + Vector2(31, 9), at + Vector2(33, 7), at + Vector2(35, 9)]), CHALK, 1.0)
+			"tree":
+				slate.draw_arc(at + Vector2(11, 7), 2.5, 0.0, TAU, 10, CHALK, 1.0)
+				slate.draw_line(at + Vector2(11, 9), at + Vector2(11, 13), CHALK, 1.0)
+			"steps":
+				slate.draw_dashed_line(at + Vector2(8, 15), at + Vector2(21, 12), CHALK, 1.0, 2.0)
+			"moon":
+				for i in 3:
+					slate.draw_arc(at + Vector2(18 + i * 5, 5), 1.5, 0.0, TAU, 8, CHALK, 1.0)
+			"flat":
+				for way: float in [-2.0, 2.0]:
+					slate.draw_line(at + Vector2(24 - way, 10), at + Vector2(24 + way, 14), CHALK, 1.0)
+
+
 # --- The slate ------------------------------------------------------------------
 
 ## The score in strokes, ours over theirs, five to a gate; and on the shelf what was won.
@@ -141,7 +259,9 @@ func _chalk_score() -> void:
 	var about := WorldArt.about(ART, "slate")
 	var foot := WorldArt.foot(ART, "slate")
 	var board := Vector2(about["board"][0], about["board"][1]) - foot
-	for side in 2:
+	if game == null and Tales.beat(TALE, GameState).get("id", "") in ["hear", "pig"] and rows[0]["id"] == "pirate_agatha":
+		_chalk_map(board)
+	for side in 2 if game != null else 0:
 		var at := board + Vector2(4, 2 + side * 11)
 		slate.draw_rect(Rect2(at + Vector2(-2, 2), Vector2(2, 3)), [Color("8fb4d8"), Color("d8956b")][side])
 		for i in score[side]:

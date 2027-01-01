@@ -1992,6 +1992,12 @@
       "name": "Black Agatha",
       "wander": false,
       "face": "down",
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "isle_pirates:slippers"},
+          "lines": ["Somebody's been trying on slippers. Did they fit? I'm asking for six people.", "One eye. And that one's guessing. It guessed your size."]
+        }
+      ],
       "lines": ["Terror of the southern seas, retired. Mind the geraniums.", "One eye. And that one's guessing."]
     },
     {

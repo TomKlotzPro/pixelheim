@@ -11,8 +11,8 @@ enum { ASKS, WAITS, ROLLS, CHEATS, MOVES, COUNTS, DONE }
 
 ## Where each throws from, on the ground: the hero, the partner, the other side.
 const SPOT := Vector2(18.0, 42.0)
-const MATE := Vector2(18.0, 66.0)
-const RIVAL := Vector2(18.0, 20.0)
+const MATE := Vector2(18.0, 72.0)
+const RIVAL := Vector2(18.0, 10.0)
 ## A swing of the arm, from low to high (and as long back down), in seconds.
 const SWING := 0.95
 ## The mark's pace, and how far a hand strays from it by the ground's far end.
@@ -23,7 +23,9 @@ const CHEATING := 1.9
 ## How long the other side takes to find it may cheat, and how often it does.
 const SLY := 0.45
 const PIG_PACE := 26.0
-const CHALK := Color(1.0, 0.98, 0.92, 0.95)
+## What one scratches in the shell with a stick, and theirs.
+const CHALK := Color(0.36, 0.2, 0.2, 0.95)
+const THEIRS := Color(0.72, 0.25, 0.14, 0.95)
 
 var ground: BowlsGround
 var world: World
@@ -47,7 +49,8 @@ var _asked_out := 0.0
 var _after_pig := Callable()
 var _rolled := 0.0
 var _ends := 0
-var _trail: Array = []
+var _guest: Npc = null
+var _waits_for: Npc = null
 
 
 func _ready() -> void:
@@ -62,12 +65,26 @@ func _ready() -> void:
 	world.player.velocity = Vector2.ZERO
 	world.player.create_tween().tween_property(world.player, "position", ground.position + SPOT + Vector2(-4, -6), 0.45)
 	world.player.face(Vector2.RIGHT)
-	_call_over(against, RIVAL)
-	_call_over(mate, MATE)
+	_come(against, RIVAL)
+	_come(mate, MATE)
 	var middle := ground.position + ground.size() / 2.0
 	world.camera_rig.ahead = middle - (ground.position + SPOT)
 	world.messages.log_here(Controls.say(Text.t("Move the mark, hold {key:interact}, let go: early it rolls, late it drops.")))
-	_wait(1.2, _next)
+	_wait(1.2, _begins)
+
+
+## Once whoever had to come is there.
+func _begins() -> void:
+	_late += 1
+	if _waits_for != null and is_instance_valid(_waits_for) and _waits_for.cell != _waits_for.gather_at and _late < 12:
+		if _late == 2:
+			_says(against, Text.t("Coming! Coming!"))
+		_wait(0.7, _begins)
+		return
+	_next()
+
+
+var _late := 0
 
 
 func _exit_tree() -> void:
@@ -76,10 +93,14 @@ func _exit_tree() -> void:
 		world.camera_rig.ahead = Vector2.ZERO
 		for row: Dictionary in [against, mate]:
 			var who := _npc(row)
-			if who != null:
+			if who != null and who != _guest:
 				who.gather_at = Npc.NOWHERE
 				if who.cell != who.home:
 					who.head_back()
+		if _guest != null and is_instance_valid(_guest):
+			# Off the way they came, and gone once out of sight.
+			_guest.gather_at = Packs.cell_of(ground.position) + Vector2i(-COMES, -1)
+			_guest.get_tree().create_timer(9.0).timeout.connect(_guest.queue_free)
 
 
 ## Left in the middle, or over.
@@ -100,10 +121,28 @@ func _npc(row: Dictionary) -> Npc:
 	return null
 
 
-func _call_over(row: Dictionary, to: Vector2) -> void:
+## `row`'s player to their place: from where they stand; at home, from round the corner,
+## wherever the day had them.
+func _come(row: Dictionary, to: Vector2) -> void:
 	var who := _npc(row)
-	if who != null:
-		who.gather_at = Packs.cell_of(ground.position + to)
+	var place := Packs.cell_of(ground.position + to)
+	if row.is_empty() or (who != null and who.cell.distance_to(place) < COMES * 2):
+		if who != null:
+			who.gather_at = place
+		return
+	var corner := world.player_cell + Vector2i.LEFT * COMES
+	while not world.map.is_walkable(corner) or world.map.covered.has(corner):
+		corner += Vector2i.UP
+	if who == null:
+		who = world.folk.walk_in(Npcs.by_id(row["id"], []).merged({"x": corner.x, "y": corner.y, "wander": false}, true))
+		_guest = who
+	else:
+		who.place_at(corner)
+	who.gather_at = place
+	_waits_for = who
+
+
+const COMES := 15
 
 
 ## `words` over the head of who plays `row`.
@@ -115,14 +154,6 @@ func _says(row: Dictionary, words: String) -> void:
 
 func _one_of(lines: Array) -> String:
 	return lines[dice.randi() % lines.size()]
-
-
-## The parrot, who has misheard.
-func _squawks(words: String) -> void:
-	var bird := ground.get_parent().get_node_or_null("perch_13") as Node2D
-	if bird != null and words != "":
-		world.fx.say(words, bird.position + Vector2(8, -52))
-		Sound.play("gull", true, 1.5, -10.0)
 
 
 # --- Turn by turn ------------------------------------------------------------------
@@ -182,7 +213,6 @@ func _off(side: int, from: Vector2, down: Vector2, high: float) -> void:
 	ball.position = from
 	add_child(ball)
 	_shown.append(ball)
-	_trail = []
 	_rolled = 0.0
 	phase = ROLLS
 	Sound.play("whiff", true, 0.8, -6.0)
@@ -251,7 +281,7 @@ func _cheats() -> void:
 func _sly() -> void:
 	phase = CHEATS
 	_left = CHEATING
-	_squawks(against["cry"])
+	ground.squawk(against["cry"])
 
 
 ## E while it lasts: seen.
@@ -397,7 +427,7 @@ func _aims(delta: float) -> void:
 			if _jolt < 0.0 and held - delta <= 0.0 and dice.randf() < SLY:
 				_jolt = 0.6
 				_says(against, Text.t("Ah... ah..."))
-				_squawks(against["cry"])
+				ground.squawk(against["cry"])
 			elif _jolt > 0.0:
 				_jolt -= delta
 				if _jolt <= 0.0:
@@ -503,11 +533,11 @@ func _dust(where: Vector2, many: int) -> void:
 func draw_chalk(on: Node2D) -> void:
 	if phase != MOVES and phase != ROLLS and bowls.holds() >= 0:
 		var ball := bowls.best(bowls.holds())
-		on.draw_arc(ball["at"], 9.0, 0.0, TAU, 20, CHALK if ball["side"] == Bowls.OURS else Color("ffc6a0"), 1.0)
+		on.draw_arc(ball["at"], 9.0, 0.0, TAU, 20, CHALK if ball["side"] == Bowls.OURS else THEIRS, 1.0)
 		if phase == COUNTS or phase == CHEATS:
 			on.draw_dashed_line(bowls.pig, ball["at"], CHALK, 1.0, 3.0)
 	if phase == CHEATS and _cheat["kind"] == "string":
-		on.draw_line(_cheat["ball"]["at"], RIVAL, Color(0.95, 0.9, 0.8, 0.7), 1.0)
+		on.draw_line(_cheat["ball"]["at"], RIVAL, Color(0.97, 0.94, 0.86, 0.9), 1.0)
 	if phase != ASKS:
 		return
 	on.draw_line(mark - Vector2(4, 4), mark + Vector2(4, 4), CHALK, 1.0)
