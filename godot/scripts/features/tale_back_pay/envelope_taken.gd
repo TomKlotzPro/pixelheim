@@ -130,7 +130,7 @@ static func _keep_still(who: Npc, on: bool) -> void:
 func _lead(who: Npc, to: Vector2i) -> void:
 	var line := Curve2D.new()
 	line.add_point(who.position)
-	for cell in FourGifts.way(world.map, Packs.cell_of(who.position), to, [world.player_cell]):
+	for cell in FourGifts.way(world.map, Packs.cell_of(who.position), to, [world.player_cell]).slice(1):
 		line.add_point(MapView.center(cell))
 	if line.get_baked_length() < 2.0:
 		return

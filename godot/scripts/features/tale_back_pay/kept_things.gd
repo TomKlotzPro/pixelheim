@@ -11,7 +11,7 @@ const WATCH := "home_watch_west"
 ## The coppers' place on the card table, in the room's pixels.
 const COPPERS := Vector2(150, 92)
 ## The lamps along the stone's step, from its foot.
-const LAMPS: Array[int] = [-33, 33, -24, 24, -15, 15, 0]
+const LAMPS: Array[int] = [-27, 27, -18, 18, -9, 9, 0]
 const LEDGE := -7
 
 
@@ -69,7 +69,7 @@ static func _piece(under: Node2D, piece: String, frame: int, at: Vector2, on: fl
 
 
 static func foot() -> Vector2:
-	return MapView.center(BackPay.STONE[0]) + Vector2(0, 7)
+	return Vector2(BackPay.STONE[2] * MapView.TILE) + Vector2(0, MapView.TILE - 1)
 
 
 ## The `index`th lamp on the step of the stone, burning.

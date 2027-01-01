@@ -14,13 +14,16 @@ const APART := 132.0
 const DROPS := 10.0
 const UP := 54.0
 const MOVES_S := 0.14
-const SLIP_AT := Vector2(409, 44)
-const LIST_AT := Vector2(30, 92)
+const SLIP_AT := Vector2(355, 36)
+const LIST_AT := Vector2(30, 36)
 ## The list's first line and the next, in its own pixels; the nickname's room on an
 ## envelope, under the seal.
 const FIRST := 62.0
 const LINE := 40.0
 const NAME := Rect2(18, 96, 210, 56)
+## On the slip: the thing itself, and what is written beside it.
+const THING := Rect2(22, 14, 172, 166)
+const WORDS := Rect2(204, 14, 344, 166)
 
 ## The house's letter, and told that its envelope was held out.
 var one := {}
@@ -29,6 +32,7 @@ var bag: Array = []
 var at := 0
 var said: Label
 var _cards: Array[Control] = []
+var _lines := {}
 var _moves: Tween
 
 
@@ -42,18 +46,19 @@ func _open() -> void:
 	dusk.size = Touch.view_size(self)
 	add_child(dusk)
 	var slip := _paper("slip", SLIP_AT)
-	said = _written(slip, "", Rect2(26, 18, 410, 160), 26)
-	_tell(one["read"])
+	var thing := _paper(one["piece"], Vector2.ZERO, slip)
+	thing.position = (THING.get_center() - thing.size / 2.0).round()
+	said = _written(slip, one["read"], WORDS, 26)
 	_list()
 	for i in bag.size():
 		var card := Control.new()
 		card.size = Vector2(WorldArt.size(KeptThings.FAMILY, "envelope")) * PX
 		_paper("envelope", Vector2.ZERO, card)
-		_written(card, bag[i]["nick"], NAME, 26)
+		_written(card, bag[i]["nick"], NAME, 26).name = "nick"
 		UiStyle.clicks(card, _clicked_card.bind(i))
 		add_child(card)
 		_cards.append(card)
-	add_child(UiStyle.plated_footer("← →  choose      {key:interact}  hold it out      Esc  put them away", Vector2(1256, 34)))
+	add_child(UiStyle.plated_footer("← →  choose      {key:interact}  hold it out      Esc  put them away", Vector2(1256, 676)))
 	_fan(false)
 
 
@@ -86,8 +91,9 @@ static func _written(on: Control, text: String, room: Rect2, px: int) -> Label:
 
 
 func _tell(line: String) -> void:
-	Book.fitted(said, line, said.size, [UiStyle.reading(26), 26, 24, 22, 20, 18])
-	said.size = Vector2(410, 160)
+	said.text = line
+	Book.fitted(said, line, WORDS.size, [UiStyle.reading(26), 26, 24, 22, 20, 18])
+	said.size = WORDS.size
 
 
 ## Fenwick's list: the seven, and a stroke of his pen through those who have theirs.
@@ -97,6 +103,7 @@ func _list() -> void:
 	var letters := BackPay.letters()
 	for i in letters.size():
 		var line := _written(paper, letters[i]["nick"], Rect2(16, FIRST + LINE * i, 244, LINE), 20)
+		_lines[letters[i]["id"]] = line
 		if BackPay.delivered(letters[i]["id"], GameState):
 			line.modulate.a = 0.55
 			var stroke := ColorRect.new()
@@ -114,9 +121,12 @@ func _fan(moves := true) -> void:
 		_moves.kill()
 	_moves = create_tween().set_parallel()
 	for i in _cards.size():
+		(_lines[bag[i]["id"]] as Label).add_theme_color_override("font_color", UiStyle.INK if i == at else UiStyle.FADED)
 		var off := i - (_cards.size() - 1) / 2.0
 		var to := (HAND + Vector2(off * APART, absf(off) * DROPS - (UP if i == at else 0.0)) - _cards[i].size / 2.0).round()
 		_cards[i].z_index = 10 if i == at else 9 - absi(i - at)
+		# The others keep their names to themselves: they'd be cut by whoever lies on them.
+		(_cards[i].get_node("nick") as Label).visible = i == at
 		_cards[i].modulate = Color.WHITE if i == at else Color(0.8, 0.76, 0.78)
 		if moves and not GameState.settings.reduce_motion:
 			_moves.tween_property(_cards[i], "position", to, MOVES_S).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)

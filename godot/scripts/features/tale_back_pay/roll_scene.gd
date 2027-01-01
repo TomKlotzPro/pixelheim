@@ -7,22 +7,24 @@ extends Screen
 ## called `again`, shorter. The world is held meanwhile; E moves the words on, Esc leaves
 ## it for another evening.
 
-## Where they wait to be called, and where each stands once he has been, in the order
-## of the list; the last one comes up the road.
+## Where they wait to be called, in a line as for soup, and where each stands once he has been, in the order
+## of the list; the last one comes in by the west gate.
 const CALLED := ["hask", "dunn", "cobb", "fitch", "orrin", "tully", "ness"]
-const WAITS: Array[Vector2i] = [Vector2i(36, 15), Vector2i(37, 15), Vector2i(38, 15), Vector2i(36, 16), Vector2i(37, 16), Vector2i(38, 16), Vector2i(37, 24)]
-const STANDS: Array[Vector2i] = [Vector2i(28, 14), Vector2i(28, 16), Vector2i(29, 15), Vector2i(36, 14), Vector2i(37, 15), Vector2i(36, 16), Vector2i(33, 17)]
+const WAITS: Array[Vector2i] = [Vector2i(33, 18), Vector2i(34, 18), Vector2i(35, 18), Vector2i(36, 18), Vector2i(37, 18), Vector2i(38, 17), Vector2i(19, 17)]
+const STANDS: Array[Vector2i] = [Vector2i(36, 15), Vector2i(38, 15), Vector2i(37, 16), Vector2i(28, 17), Vector2i(29, 18), Vector2i(33, 17), Vector2i(32, 16)]
 const BEFORE := Vector2i(32, 15)
-const FENWICK := Vector2i(35, 15)
-const HERO := Vector2i(32, 17)
-const DOG := Vector2i(37, 17)
-const VIEW := Vector2i(33, 15)
+const FENWICK := Vector2i(29, 15)
+const HERO := Vector2i(31, 18)
+const DOG := Vector2i(34, 17)
+const VIEW := Vector2i(33, 16)
 ## Nobody else is left standing here.
 const CLEARED := Rect2(400, 190, 240, 110)
 const PACE := 88.0
 const RUNS := 190.0
 const DARK_S := 0.4
 const OVER := -32.0
+## Fenwick's words keep to his side of the stone.
+const ASIDE := Vector2(-24, 0)
 const HELD := Vector2(7, 2)
 
 signal ticked
@@ -120,14 +122,14 @@ func _call(i: int, words: Dictionary, now: Dictionary) -> void:
 	var letter := BackPay.letter(CALLED[i])
 	var who: Npc = _people[CALLED[i]]
 	var last := i == CALLED.size() - 1
-	_fenwick.look_to(Vector2i.RIGHT if not last else Vector2i.DOWN)
+	_fenwick.look_to(Vector2i.LEFT if last and not again else Vector2i.RIGHT)
 	if last:
 		await _say(_fenwick, now["late"])
 		if not again:
 			await _say(_fenwick, words["nobody"])
 			for one: Npc in _people.values():
-				one.look_to(Vector2i.DOWN)
-			world.player.face(Vector2.DOWN)
+				one.look_to(Vector2i.LEFT)
+			world.player.face(Vector2.LEFT)
 			world.player.drawing.play("idle")
 			await _wait(1.6)
 			await _say(_fenwick, words["comes"])
@@ -167,13 +169,13 @@ func _eighth(words: Dictionary) -> void:
 	_fenwick.hold_out(Vector2i.DOWN)
 	_slip = Control.new()
 	add_child(_slip)
-	var envelope := _paper("envelope", Vector2(517, 250))
+	var envelope := _paper("envelope", Vector2(517, 500))
 	EnvelopesScreen._written(envelope, "Fenwick", EnvelopesScreen.NAME, 30)
 	Sound.play("pickup", false, 0.8)
 	await _say(_fenwick, words["eighth"][1])
 	envelope.queue_free()
-	var slip := _paper("slip", Vector2(409, 220))
-	EnvelopesScreen._written(slip, BackPay.data()["slip"], Rect2(26, 12, 410, 172), 30)
+	var slip := _paper("slip", Vector2(361, 490))
+	EnvelopesScreen._written(slip, BackPay.data()["slip"], Rect2(26, 12, 518, 172), 30)
 	Sound.play("page", false, 0.9)
 	await _wait(6.0)
 	_slip.queue_free()
@@ -212,7 +214,7 @@ func _take_places() -> void:
 		var who := family(world, CALLED[i], WAITS[i] if not again or i < CALLED.size() - 1 else Vector2i(33, 16), "left")
 		_held(who)
 		_people[CALLED[i]] = who
-	_dog = _stand(world, {"id": "roll_dog", "name": "", "sprite": "dog", "lines": []}, Vector2i(39, 16), "left")
+	_dog = _stand(world, {"id": "roll_dog", "name": "", "sprite": "dog", "lines": []}, Vector2i(37, 16), "left")
 	_held(_dog)
 	_held(_fenwick)
 	world.player.position = MapView.center(HERO)
@@ -252,7 +254,7 @@ static func _held(who: Npc) -> void:
 func _lead(who: Npc, to: Vector2i, pace: float, says := false) -> void:
 	var line := Curve2D.new()
 	line.add_point(who.position)
-	for cell in FourGifts.way(world.map, Packs.cell_of(who.position), to, [FENWICK, HERO]):
+	for cell in FourGifts.way(world.map, Packs.cell_of(who.position), to, [FENWICK, HERO]).slice(1):
 		line.add_point(MapView.center(cell))
 	if line.get_baked_length() < 2.0:
 		return
@@ -276,7 +278,7 @@ func _lead(who: Npc, to: Vector2i, pace: float, says := false) -> void:
 func _say_now(who: Npc, words: String) -> void:
 	if is_instance_valid(_said):
 		_said.queue_free()
-	_said = world.fx.over(BanquetScene.in_lines(words), who.position + Vector2(0, OVER))
+	_said = world.fx.over(BanquetScene.in_lines(words), who.position + Vector2(0, OVER) + (ASIDE if who == _fenwick else Vector2.ZERO))
 	_said.process_mode = Node.PROCESS_MODE_ALWAYS
 
 

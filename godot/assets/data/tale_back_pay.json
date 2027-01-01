@@ -62,7 +62,6 @@
   "kept": "Seven envelopes, fifty years late, and an eighth. All present.",
   "reward": {"xp": 300, "gold": 0, "item": ""},
   "asleep": "The house is asleep. It has kept for fifty years. It will keep till breakfast.",
-  "coppers": "Four coppers beside Dunn's cards. He's straight with everybody.",
   "slip": "FENWICK\nOne day's pay.\nFor asking.\nHale, Capt.",
   "stone": [
     "Seven names, and under each, smaller, what he was called. Somebody has left room for an eighth.",
@@ -202,7 +201,7 @@
       "who": "The farmer's wife",
       "sprite": "home_farm_wife",
       "piece": "whistle",
-      "at": [344, 62],
+      "at": [345, 45],
       "cells": [19, 2, 4, 2],
       "line": 66,
       "dog": 2,

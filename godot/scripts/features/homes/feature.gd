@@ -26,8 +26,14 @@ func interact(world: World, cell: Vector2i) -> bool:
 		var spawn := Homes.room(home).spawn
 		world.departure.use_portal({"kind": "map", "mapId": home, "x": spawn.x, "y": spawn.y})
 		return true
-	world.messages.flash(Homes.of(world.map.id)["reads"][_read(world, cell)["name"]])
+	world.messages.flash(_says(world.map.id, _read(world, cell)["name"]))
 	return true
+
+
+## What `piece` of the home `map_id` says: another line once the story has been by (`readsSince`).
+static func _says(map_id: String, piece: String) -> String:
+	var since: Dictionary = Homes.of(map_id).get("readsSince", {}).get(piece, {})
+	return since["line"] if GameState.has_seen(since.get("sceneId", "")) else Homes.of(map_id)["reads"][piece]
 
 
 ## The cells of what E meets facing `cell`: a way in, a thing to read; no area for nothing.

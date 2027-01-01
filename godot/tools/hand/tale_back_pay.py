@@ -105,9 +105,8 @@ def bow(after):
     ink(c)
     if after:  # its four strings, coiled on the same nail
         for r in (3.4, 2.4):
-            for x, y in arc(15, 12, r, 0, 360, 26):
-                c.dot(int(round(x)), int(round(y)), C('amber', 3 if r > 3 else 2))
-        c.line(10, 5, 14, 8, C('amber', 2))
+            for x, y in arc(9, 9, r, 0, 360, 26):
+                c.dot(int(round(x)), int(round(y)), C('amber', 4 if r > 3 else 2))
     return c
 
 
@@ -190,36 +189,40 @@ def sheet(w, h, seed):
 
 def stone():
     """Seven names, and under each what they were called: a slab of the keep's own stone on a step for seven lamps."""
-    w = 76
-    c, yy, xx = canvas(w + 8, 62)
-    mid = (w + 7) / 2
-    slab = (np.abs(xx - mid) < 31) & (yy >= 12) & (yy <= 50) | ellipse(62, w + 8, mid, 14, 31, 10) & (yy <= 14)
+    c, yy, xx = canvas(74, 60)
+    mid = 36.5
+    slab = (np.abs(xx - mid) < 26) & (yy >= 12) & (yy <= 48) | ellipse(60, 74, mid, 13, 26, 9.5) & (yy <= 13)
     solid(c, slab, 'keep', 3, 1)
-    inner = (np.abs(xx - mid) < 27) & (yy >= 15) & (yy <= 46) | ellipse(62, w + 8, mid, 16, 27, 8.5) & (yy <= 16)
-    c.fill(inner, 'keep', 2); c.fill(inner & ~move(inner, 1, 1), 'keep', 1); c.fill(inner & ~move(inner, -1, -1), 'keep', 4)
-    # The keep's tower over them.
-    c.map(int(mid) - 3, 9, ['t.t.t.t', 'ttttttt', '.ttttt.', '.ttttt.', 'ttttttt'], {'t': C('amber', 3)})
-    # Cut in two columns and a last one alone: a name, and the smaller one under it.
+    # As it came out of the quarry: a lighter bed across it, a corner knocked off on the cart.
+    c.fill(slab & (np.abs(yy - 33 + xx * .18) < 2.2), 'keep', 4)
+    for x, y in ((61, 12), (62, 13), (61, 13), (62, 14), (62, 12), (60, 11), (61, 11)):
+        c.dot(x, y, -1)
+    c.line(60, 12, 61, 15, C('keep', 5))
+    # The keep's tower over them, in what gilt there was.
+    c.map(33, 7, ['t.t.t.t', 'ttttttt', '.ttTtt.', '.ttTtt.', 'ttttttt'], {'t': C('amber', 3), 'T': C('amber', 1)})
+    # Two columns and a last one alone: a name cut deep, its lower edge in the light, and the smaller one under it.
+    names = ((15, 17, 'dunn'), (40, 17, 'hask'), (15, 25, 'cobb'), (40, 25, 'ness'), (15, 33, 'orrin'), (40, 33, 'fitch'), (28, 41, 'tully'))
     g = rng(8)
-    for i in range(7):
-        x = (20, 46)[i % 2] if i < 6 else 33
-        y = 17 + i // 2 * 8
-        x += 1
-        for row, tone, long in ((y, 5, int(g.integers(11, 17))), (y + 3, 0, int(g.integers(13, 19)))):
-            at = x
-            while at < x + long:
-                run = int(g.integers(2, 5))
-                c.rect(at, row, min(at + run - 1, x + long), row + (tone == 5), C('keep', tone)) if tone == 5 else c.rect(at, row, min(at + run - 1, x + long), row, C('amber', 2))
-                at += run + 1
+    for x, y, name in names:
+        at = x
+        for _ in name:
+            c.rect(at, y, at + 2, y + 1, C('keep', 1)); c.rect(at, y + 2, at + 2, y + 2, C('keep', 5))
+            at += 4
+        at, end = x, x + int(g.integers(13, 19))
+        while at < end:
+            run = int(g.integers(2, 5))
+            c.rect(at, y + 4, min(at + run - 1, end), y + 4, C('keep', 1))
+            at += run + 1
     def step(n):
-        n.rect(4, 49, w + 3, 52, C('keep', 4)); n.rect(4, 49, w + 3, 49, C('keep', 5)); n.rect(4, 53, w + 3, 58, C('keep', 2)); n.rect(4, 58, w + 3, 58, C('keep', 1))
-        for x in (23, 46, 66):
-            n.rect(x, 53, x, 58, C('keep', 1))
+        n.rect(5, 47, 68, 50, C('keep', 4)); n.rect(5, 47, 68, 47, C('keep', 5)); n.rect(5, 51, 68, 56, C('keep', 2)); n.rect(5, 56, 68, 56, C('keep', 1))
+        for x in (24, 47):
+            n.rect(x, 51, x, 56, C('keep', 1))
+        n.map(5, 54, ['..g', 'ggGg', 'GGGgg'], {'g': C('moss', 3), 'G': C('moss', 2)})
     lay(c, step)
     ink(c)
-    for x in (3, 70):
-        tuft(c, x, 59, 3, 1)
-    return c, dict(foot=[int(mid), 59])
+    for x in (3, 64):
+        tuft(c, x, 57, 3, 1)
+    return c, dict(foot=[37, 57])
 
 
 def two(draw, foot):
@@ -231,6 +234,6 @@ if __name__ == '__main__':
         'ladle': two(ladle, (13, 33)), 'cosy': two(cosy, (14, 26)), 'curtain': two(curtain, (27, 36)), 'boot': two(boot, (14, 39)),
         'bow': two(bow, (9, 37)), 'whistle': two(whistle, (9, 19)), 'mugs': two(mugs, (17, 31)),
         'coppers': (coppers(), dict(foot=[7, 8])), 'envelope': (envelope(), dict(foot=[41, 52])),
-        'list': (sheet(88, 118, 3), dict(foot=[46, 120])), 'slip': (sheet(150, 64, 5), dict(foot=[77, 66])), 'stone': stone(),
+        'list': (sheet(88, 118, 3), dict(foot=[46, 120])), 'slip': (sheet(186, 64, 5), dict(foot=[95, 66])), 'stone': stone(),
     }
     pack('tale_back_pay', pieces, sys.argv[1] if len(sys.argv) > 1 else WORLD)

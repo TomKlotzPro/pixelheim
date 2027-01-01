@@ -11,9 +11,11 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const ID := "back_pay"
 ## The houses are up, and somebody comes to the door, between these hours.
 const UP := [6, 22]
-## The stone in Greyhold's yard: the cells it covers, the middle one first.
+## The stone in Greyhold's yard: the cells it covers.
 const FORT := "greyhold"
-const STONE: Array[Vector2i] = [Vector2i(32, 14), Vector2i(31, 14), Vector2i(33, 14), Vector2i(30, 14), Vector2i(34, 14)]
+const STONE: Array[Vector2i] = [Vector2i(30, 14), Vector2i(31, 14), Vector2i(32, 14), Vector2i(33, 14)]
+## Between its walls.
+const YARD := Rect2i(24, 4, 27, 23)
 ## Each winter, the evening after the feast, and its hours.
 const ROLL_DAY := Almanac.FEAST_DAY + 1
 const DUSK := [18, 24]
@@ -53,6 +55,7 @@ static func deliver(id: String, state: GameStateScript) -> bool:
 	if not bag(state).any(func(one: Dictionary) -> bool: return one["id"] == id):
 		return false
 	Tales.keep(ID, "done", Tales.kept(ID, "done", state, []) + [id], state)
+	state.mark_seen("%s%s:%s" % [Tales.KEY, ID, id])
 	if not bag(state).is_empty():
 		return false
 	Tales.go_on(ID, state)
@@ -73,3 +76,8 @@ static func again(state: GameStateScript) -> bool:
 	var day := Gathering.day_of(state.world.steps)
 	return Tales.told(ID, state) and Almanac.season(day) == "winter" and Almanac.day_in(day) == ROLL_DAY \
 			and Crowd.about({"hours": DUSK}, DayNight.minute_of(state.world.steps)) and int(Tales.kept(ID, "called", state, -1)) != day
+
+
+## Whether the pack of `spawn` leaves the yard to the living, the evenings the roll is called.
+static func keeps_off(spawn: Dictionary, state: GameStateScript) -> bool:
+	return spawn.get("mapId", "") == FORT and YARD.has_point(Vector2i(int(spawn["x"]), int(spawn["y"]))) and (Tales.at(ID, "wall", state) or again(state))

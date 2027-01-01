@@ -20,7 +20,8 @@ func flags_after() -> String:
 func before_first_map(flags: HarnessFlags) -> void:
 	var done := flags.value("--envelopes").split(".", false)
 	if not done.is_empty():
-		Tales.keep(ID, "done", Array(done), GameState)
+		for id in done:
+			BackPay.deliver(id, GameState)
 
 
 func layers() -> Dictionary[String, MapLayer]:
@@ -76,7 +77,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not one.is_empty():
 		return KeptThings.drawn(one)
 	if _at_stone(world, cell):
-		return Rect2(KeptThings.foot() - Vector2(32, 52), Vector2(64, 52))
+		return Rect2(KeptThings.foot() - Vector2(32, 54), Vector2(64, 54))
 	return null
 
 
