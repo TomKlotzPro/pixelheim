@@ -18708,6 +18708,54 @@ msgstr ""
 msgid "Where others hang a sword, she has hung the good pick. It has settled more arguments."
 msgstr ""
 
+#: assets/data/homes_cellar.json
+msgid "\"Ana. About the dog.\" Fourteen jars. The fifteenth is the dog's. It's about Ana."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "\"Bram. About the wall.\" \"The wall. About Bram.\" She must have had a slow evening."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "\"Nobody's.\" It hums."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "\"Odo, about a ladder.\" \"Vex, about a ladder.\" They've been put as far apart as a shelf allows."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "\"Pip, about Nell.\" \"Nell, about Pip.\" Both put down before supper, by the date. Still warm."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "\"The goose.\" The whole shelf. Somebody has put it behind two others, and turned it to the wall."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "\"The mayor. About the hedge.\" \"The mayor. The hedge again.\" \"The mayor. See above.\" Nineteen jars."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "A very small one, with your name on it. \"Tired,\" it says. Nothing more. She has left room beside it."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "Her broom has a label too. \"About the stairs.\""
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "Her stool, and the lantern she reads by. She comes down here to remember what people were like."
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "Hessa's cellar"
+msgstr ""
+
+#: assets/data/homes_cellar.json
+msgid "Maren's. It doesn't say about what. It's the only shelf in here that has been dusted."
+msgstr ""
+
 #: assets/data/homes_farm.json
 msgid "\"Dear Mother, I am writing to you from the gallery.\" There is hay in the envelope."
 msgstr ""
@@ -31137,11 +31185,31 @@ msgid "He said a hero who eats well fights well. He was the first to laugh and t
 msgstr ""
 
 #: assets/data/story.json
+msgid "He stands up straight. He is taller than anybody remembered."
+msgstr ""
+
+#: assets/data/story.json
+msgid "He takes it. Something grey goes off his shoulder, and off yours, and there isn't any more of it."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Her lantern. Liane lit it the night before we climbed and said she'd blow it out herself when we were all home."
 msgstr ""
 
 #: assets/data/story.json
 msgid "Here, take a light off mine. Nobody climbs those drifts, so go round them, by the red rags."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Hessa: \"I borrowed something.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Hessa: \"It's a good bucket.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Hessa: \"It's tomorrow.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -31230,6 +31298,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Never the bacon. Why never the bacon?"
+msgstr ""
+
+#: assets/data/story.json
+msgid "Old Tomas comes up the path as he always has: one shoulder first."
 msgstr ""
 
 #: assets/data/story.json
@@ -31406,6 +31478,18 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Three. That's half a mountain."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Tomas: \"...That's my bucket.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Tomas: \"Fifty years I've walked crooked. Over a BUCKET?\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Tomas: \"You said tomorrow.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -33198,6 +33282,330 @@ msgstr ""
 
 #: assets/data/tale_geraniums.json
 msgid "the town hall"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "\"%s.\" You put the lid on. It knocks twice, and settles. You'll hit its kind %d%% harder until tomorrow."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "\"Fifty years I've been waiting!\", \"Nobody ever gave me back my bucket!\" and \"It was RED!\" Somebody old, then."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "(She holds it a long while.) I was nineteen. I only wanted the one bucket of water. I was going to bring it back."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "(She turns round. She counts the buckets.) ...They're all there. Then why am I shouting?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "...Blue. I've worked in blue all week. Then what was RED?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "...I'm eight. (He counts on his fingers.) I'm EIGHT! Then who's been waiting?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "A jar for every grudge anybody ever put down here. All shut. But one."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "A red bucket. The label is in Hessa's own hand, very young: \"Borrowed. Give back tomorrow.\""
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Ah, well. One gets used to being crooked. (He nearly smiles.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "An empty jar"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "An empty jar, a slip of paper, a pen. Not now: there's one of somebody else's to see to first."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "An empty jar, a slip of paper, a pen. Nothing has ever felled you. You could start one about the hedge."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "An empty jar, a slip of paper, a pen. What would you like to put down?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "And nobody ever gave me back my bucket! (All her buckets are on their hooks behind her.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "At last, a scientist. (The grey turns a faint green, and goes.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Down the ladder. Behind the last shelf. I'll be up here, not looking."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "EXACTLY! A bucket is a bucket! (She looks less sure than she sounds.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Fifty years I've been waiting! FIFTY! And not so much as a sorry!"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Fifty years of creases, child. Of course they're mine."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Flew, did it? It's out of practice. It'll need a rest soon."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Go down under Hessa's rug, and look behind the last shelf"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "He came up this morning for nothing at all. He stayed an hour. We didn't say much. It was very good."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "He has nineteen down there. They're all about the hedge. Not one is about a bucket."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Hear out whoever is cross, and tell the one whose grudge isn't theirs"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Heard so far: \"Fifty years I've been waiting!\" It went off over the roofs, towards the street of shops."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Heard so far: \"Fifty years I've been waiting!\" and \"Nobody ever gave me back my bucket!\" It went back up towards the shrine."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Hm. You're the first who hasn't said it looks nicer."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "I know! (He has no idea what about.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "I'll find who it's sitting on"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "I've dyed some wool red. I couldn't say why. I'd a feeling I owed it to somebody."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "I've grown two inches. The doctor says it's the bucket."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "I've numbered my buckets. Nobody's going to borrow one for fifty years from ME."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "I've remembered where the quiet keeps them. Under my rug. There's a cellar. There are SHELVES."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "I've sent for him. Stay a minute. I may run."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It IS mine! It was my best secret!"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It has flown again: find who is cross about what can't be theirs"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It has flown to somebody else: find who is cross about what can't be theirs"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It sits on you now: tell Old Hessa whose grudge it is"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It was RED! (She looks at the wool in her hands. It is blue. So is all the rest.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It's coming back this way. They do, in the end. That's what the rug was for."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It's my shoulder. I've had it all along."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Listen for what can't be theirs. Then tell it so. They hate being noticed."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Maren was cross about something else, fifty years ago. She never used a jar. Think of water."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Maren's"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "My shoulder's been crooked since I was twenty. No, I don't say over what. Forget over what."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Not mine? Who do you think washed them?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Nothing today"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Old Hessa gave Old Tomas his bucket back. She had said tomorrow."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Old Pike's, the ferryman"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Old Tomas's"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Pike? He has all the water he wants, and it comes to him. Who had to go and fetch it?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Pip told the goose my secret. Now the goose KNOWS."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "RED! I could weep! (She reaches for more blue.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "She has sent for Old Tomas."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "She'll be on her step. She hasn't swept it since you went down."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "So it's out. It'll be sitting on somebody, and they'll be cross about a thing that never happened to them."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Somebody has labelled my bottles. I had a system. The system was not knowing."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Somebody has put my hammers back in order of SIZE. They were in order of mood."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Somebody's cross, and it isn't theirs. Start with whoever shouts. I sleep through the quiet ones."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Something Got Out"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Stay with Old Hessa by the shrine"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Take the red bucket up to Old Hessa"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Take your time. It has."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Thank you. That's all I wanted. (The grey goes off her like steam.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "The cat slept on the clean sheets. All of them. It MOVED, so as to do all of them."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "The mayor's"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "The rug by the shrine is rolled back, and there's a ladder. Mind the goose's shelf."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "There it is. On you. It suits nobody. ...Somebody's red bucket, fifty years ago. Now, whose?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "There's an empty jar on the table down there, if you've something to put down. One a day. I've the shelves for it."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "There's something coming up in the bucket. I never planted it. She says she didn't either. She's a terrible liar."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "They are precisely mine. Two of them are now less so."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "They've ironed my shawl. I never asked. I had those creases just as I like them."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Three people are cross, a grey sulk on each. Two have their reasons. The third is cross about what can't be theirs."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Today's jar: \"%s.\" You hit its kind %d%% harder until tomorrow. It's sulking."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Tomas. (She sits down on her step.) Oh. Oh, dear. Go down and look behind the last shelf. Under the cloth."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "What felled you last: %s"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "When I'm fifty I'm going to be cross about something REALLY good."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Whose hammers are they, then? Yours?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "You leave the lid off. It can wait. It has company."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "You understand hammers. (The grey goes up the chimney.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
@@ -37462,6 +37870,22 @@ msgstr ""
 
 #: scripts/features/tale_geraniums/push_scene.gd
 msgid "push, on three"
+msgstr ""
+
+#: scripts/features/tale_hessa/feature.gd
+msgid "Fair enough. I'd be cross too"
+msgstr ""
+
+#: scripts/features/tale_hessa/feature.gd
+msgid "It has settled on your shoulder. You are suddenly very cross about a bucket."
+msgstr ""
+
+#: scripts/features/tale_hessa/feature.gd
+msgid "Something under a cloth, behind everything else. Somebody didn't want to look at it."
+msgstr ""
+
+#: scripts/features/tale_hessa/feature.gd
+msgid "That isn't yours to be cross about"
 msgstr ""
 
 #: scripts/features/tales/feature.gd
