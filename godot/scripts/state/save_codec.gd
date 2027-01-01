@@ -79,6 +79,7 @@ const SHAPE := {
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},
 		"routes": {"*": COUNTS}, "signs": {"*": TYPE_STRING}, "lit": COUNTS, "hubs": COUNTS,
+		"loads": {"out": {"*": {"+hurt": NUMBER, "+since": NUMBER, "at": {"+mapId": TYPE_STRING, "+x": NUMBER, "+y": NUMBER}}}, "gone": COUNTS, "stands": {"*": {"+day": NUMBER, "+hurt": NUMBER, "+at": {"+mapId": TYPE_STRING, "+x": NUMBER, "+y": NUMBER}}}},
 	},
 }
 

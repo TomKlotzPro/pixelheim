@@ -45,5 +45,9 @@
   "cart": {
     "text": "Push a cart with {key:interact} and it flattens whoever is on its rail. You too.",
     "touch": "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+  },
+  "load": {
+    "text": "Press {key:interact} on open ground to set the load down, and on it to take it up again.",
+    "touch": "Tap the hand on open ground to set the load down, on it to take it up again."
   }
 }

@@ -159,6 +159,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.world.wayside = {"pip_frog": 12}
 	game.world.deepest = 7
 	game.world.sledge_best = 61.4
+	game.post.loads = {"out": {"cake": {"hurt": 1, "since": 12}, "pies": {"hurt": 0, "since": 3, "at": {"mapId": "overworld", "x": 40, "y": 41}}}, "gone": {"bust": 3}, "stands": {"clock": {"day": 2, "hurt": 0, "at": {"mapId": "saltmere", "x": 10, "y": 10}}}}
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
 	var doc := SaveCodec.to_file(state)

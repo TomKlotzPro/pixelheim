@@ -104,6 +104,8 @@ var _air := Node2D.new()
 var _behind := Sprite2D.new()
 var _before := Sprite2D.new()
 var _rider: Array[Sprite2D] = []
+## What the hero carries on their back, up there with them.
+var _load: OnBack
 var _shadow := Sprite2D.new()
 ## Where its wings are in their beat (six pictures a beat), the beats still to
 ## come before it glides, how long it has, and how fast it turns.
@@ -177,6 +179,7 @@ func _ready() -> void:
 	for part: Sprite2D in [_behind, _rider[1], _rider[0], _before]:
 		_air.add_child(part)
 		part.material = Npc.rim_material()
+	_load = OnBack.hang(_air)
 	_shadow.material = EnemyDrawing.foot_shade()
 	for part: Sprite2D in parts + _rider:
 		part.region_enabled = true
@@ -632,6 +635,9 @@ func _seat(seat: Vector2) -> void:
 		part.flip_h = row[1]
 		part.region_rect = Rect2((column if i == 0 else 0) * HeroArt.CELL, int(row[0]) * HeroArt.CELL + rows.x, HeroArt.CELL, rows.y - rows.x)
 		part.position = (seat + Vector2(-HeroArt.CELL / 2.0, rows.x - ground + FigureArt.GROUND + (ThroneSeat.THIGHS if i == 0 else 0))).round()
+	_load.wear(Loads.on_back(GameState.post), way, column, _rider[0].position + Vector2.ONE * HeroArt.CELL / 2.0)
+	_air.move_child(_load, _before.get_index() if _load.over else 1)
+	_air.move_child(_load.straps, _before.get_index())
 
 
 ## Where its mouth is, in the world.
