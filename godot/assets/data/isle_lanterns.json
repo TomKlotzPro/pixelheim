@@ -1,0 +1,425 @@
+{
+  "about": "The night market on the water (scripts/features/isle_lanterns): who sells there, the kind of story each `wants` and what they say; `others`, who sell nothing one can carry; `goods`, a name and a line; `deeds`, the hero's purse: once every condition of `when` holds (MainQuest.holds, or one of `any`) it can be told, once to each seller; `tags` are the kinds it is, `great` brings a crowd; `lies`, one a day, which buy nothing. The ids are in saves: never rename one.",
+  "sellers": [
+    {
+      "id": "carver",
+      "name": "Corm, who carves",
+      "sprite": "pit_old",
+      "wants": "teeth",
+      "sells": ["head_heron", "head_hound"],
+      "hail": "Gold? What would I do with it, it sinks. We take stories here. True ones.",
+      "ask": "Something with teeth.",
+      "match": "That's teeth. That's very good teeth.",
+      "half": "True, I grant you. But nobody was nearly eaten. That's half."
+    },
+    {
+      "id": "sails",
+      "name": "Mother Selvedge",
+      "sprite": "home_sailor",
+      "wants": "road",
+      "sells": ["sail_lilac", "sail_amber"],
+      "hail": "Yours is a good plain sail. I say nothing. I only look at it.",
+      "ask": "One with a long way in it.",
+      "match": "I could feel my feet hurt. That's a road.",
+      "half": "It happened in one place, dear. That's half a yard."
+    },
+    {
+      "id": "moths",
+      "name": "Lumen",
+      "sprite": "crowd_shawl",
+      "wants": "light",
+      "sells": ["moth_lantern"],
+      "hail": "Don't stand in front of them, they think you're a cupboard.",
+      "ask": "One with a light in it.",
+      "match": "Look at them. They've come round to listen.",
+      "half": "The moths went to sleep. It's true, though. Half."
+    },
+    {
+      "id": "carpets",
+      "name": "Ferouz the Unroller",
+      "sprite": "lady_blue",
+      "wants": "well",
+      "sells": ["carpet"],
+      "hail": "It doesn't fly. Everybody asks. It lies down. It's better at it than you are.",
+      "ask": "One that ends well.",
+      "match": "Good. Good. I'll tell it at home tonight.",
+      "half": "And then? ...Oh. Well, it's true. Half a carpet."
+    },
+    {
+      "id": "tea",
+      "name": "Wick, at the kettle",
+      "sprite": "home_saltmere_mother",
+      "wants": "fool",
+      "sells": ["moon_tea"],
+      "hail": "Sit. There's no chair. Sit in spirit.",
+      "ask": "One where you were a fool.",
+      "match": "(She laughs until the kettle does.) On the house. On the boat.",
+      "half": "You come out of it very well. That's the trouble with it. Half.",
+      "again": true
+    },
+    {
+      "id": "hats",
+      "name": "Brim",
+      "sprite": "pit_tall",
+      "wants": "beast",
+      "sells": ["hat_straw", "hat_cone", "hat_top"],
+      "hail": "Not for you. You've a head like anybody. Who's that with you?",
+      "ask": "One about somebody small, or with a tail.",
+      "match": "And what size was its head? ...No, go on, go on.",
+      "half": "Nobody in it had ears worth speaking of. Half."
+    },
+    {
+      "id": "jars",
+      "name": "Aunt Nimbus",
+      "sprite": "home_frost_hermit",
+      "wants": "loud",
+      "sells": ["jar"],
+      "hail": "Snow, a rainbow, a bit of thunder. The labels came off. So did the roof.",
+      "ask": "One they heard from far off.",
+      "match": "I heard that one. I was in the next country.",
+      "half": "Quiet, isn't it? I like it. But it won't fill a jar. Half.",
+      "again": true
+    },
+    {
+      "id": "rumours",
+      "name": "The Man Who Was Told",
+      "sprite": "crowd_reader",
+      "wants": "secret",
+      "sells": ["rumour"],
+      "hail": "I know what tomorrow's like. I've had it from somebody who's been.",
+      "ask": "Something not many people know.",
+      "match": "I'll tell nobody. That means everybody, by Thursday.",
+      "half": "Everybody has that one. I sold it to a gull. Half.",
+      "again": true
+    }
+  ],
+  "others": [
+    {
+      "id": "echoes",
+      "name": "Ondine, who sells echoes",
+      "sprite": "widow_red",
+      "lines": [
+        "Echoes. Fresh ones. ...Fresh ones. ...Ones.",
+        "This one's from a well. This one's from a marriage.",
+        "You don't buy them. You say something nice and come back for it. ...Back for it."
+      ]
+    },
+    {
+      "id": "gloves",
+      "name": "Sinister Pell-Mell",
+      "sprite": "crowd_grey",
+      "lines": [
+        "Left gloves. My sister sells the right ones. We don't speak.",
+        "She's in another market, on another sea. Same night. Same gloves.",
+        "If you ever meet her, tell her nothing. But tell her I asked."
+      ]
+    },
+    {
+      "id": "crab",
+      "name": "Pinch",
+      "sprite": "crowd_kid",
+      "lines": [
+        "One crab. Best crab. He's called Gerald.",
+        "I sell him every night. He comes back. It's a good business.",
+        "Last week he came back with a smaller crab. We're expanding."
+      ]
+    },
+    {"id": "silence", "name": "An old man", "sprite": "crowd_elder", "lines": ["(He puts a finger to his lips, and moves over to make room.)"]}
+  ],
+  "goods": {
+    "head_heron": {"name": "A heron for the bow", "line": "It looks where you're going. Somebody should."},
+    "head_hound": {"name": "A hound for the bow", "line": "He has never caught a wave. He is not discouraged."},
+    "head_moon": {"name": "A moon for the bow", "line": "He says nothing about it. It's the nicest thing anybody's said all night."},
+    "sail_lilac": {"name": "A sail the colour of evening", "line": "It's on your mast already. Nobody saw who did it."},
+    "sail_amber": {"name": "A sail the colour of lamps", "line": "They'll know you from a long way off. So will the gulls."},
+    "moth_lantern": {"name": "A lantern with moths in it", "line": "It comes out after dark and follows you. It has nowhere else to be."},
+    "carpet": {
+      "name": "The carpet with the market on it",
+      "line": "It's gone ahead to your great hall. If you've no great hall, it will wait. It's good at lying down."
+    },
+    "moon_tea": {"name": "Moon tea", "line": "A flask for your pack. Drunk by day, it's evening. Drunk by night, it's morning. Don't drink two."},
+    "hat_straw": {"name": "A straw hat, with ear room", "line": "For your animal. It pretends not to like it."},
+    "hat_cone": {"name": "A wizard's hat, small", "line": "For your animal. It now expects to be asked things."},
+    "hat_top": {"name": "A tall hat, very small", "line": "For your animal. It has started to walk differently."},
+    "jar": {"name": "A jar with weather in it", "line": "For your pack. Open it under the sky, and stand back a little."},
+    "rumour": {"name": "Tomorrow's rumour", "line": ""}
+  },
+  "deeds": [
+    {
+      "id": "tidecaller",
+      "icon": "tidecutter",
+      "when": [{"kind": "hunted", "named": "tidecaller"}],
+      "tags": ["teeth", "loud"],
+      "card": "I beat the Tidecaller in its own cave, between two of its own tides.",
+      "said": "That was you? We had to tie up for a week. The sea kept apologising.",
+      "great": true
+    },
+    {
+      "id": "gulp",
+      "icon": "gulp_tooth",
+      "when": [{"kind": "hunted", "named": "gulp"}],
+      "tags": ["teeth", "fool"],
+      "card": "Grandmother Gulp is a frog the size of a barn. I went and stood in front of her mouth.",
+      "said": "In front. Of the mouth. And nobody had told you about the back?",
+      "great": true
+    },
+    {
+      "id": "mossback",
+      "icon": "mossback_maul",
+      "when": [{"kind": "hunted", "named": "mossback"}],
+      "tags": ["teeth"],
+      "card": "A hill got up in the Deepwood and fought me. It had trees on.",
+      "said": "I had a cousin who bought a house on a hill like that. Cheap. He sees the country now."
+    },
+    {
+      "id": "greymaw",
+      "icon": "greymaw_hood",
+      "when": [{"kind": "hunted", "named": "greymaw"}],
+      "tags": ["teeth", "beast"],
+      "card": "Old Greymaw had the road to himself. I asked for half, and then for the rest.",
+      "said": "A wolf that old, he was counting on somebody asking."
+    },
+    {
+      "id": "cinderjaw",
+      "icon": "cinderscale_shield",
+      "when": [{"kind": "hunted", "named": "cinderjaw"}],
+      "tags": ["teeth", "light"],
+      "card": "Cinderjaw breathed fire at me. I carry paper for a living.",
+      "said": "And the post? ...Not even singed? Well, then. Well."
+    },
+    {
+      "id": "knight",
+      "icon": "drowned_signet",
+      "when": [{"kind": "hunted", "named": "drowned_knight"}],
+      "tags": ["teeth", "secret"],
+      "card": "There was a knight at the bottom of the water, still on duty. I relieved him.",
+      "said": "Somebody had to. We always dipped a lamp when we went over him."
+    },
+    {
+      "id": "warden",
+      "icon": "blackiron_bulwark",
+      "when": [{"kind": "hunted", "named": "seam_warden"}],
+      "tags": ["teeth", "loud"],
+      "card": "The Seam Warden held a mine shut for years. He's stopped.",
+      "said": "So that was the noise. My cups walked off the shelf."
+    },
+    {
+      "id": "rimefang",
+      "icon": "lianes_lantern",
+      "when": [{"kind": "hunted", "named": "rimefang"}],
+      "tags": ["teeth", "light"],
+      "card": "Rimefang slept on a lantern that wasn't his. I brought it back to those who'd lit it.",
+      "said": "All that ice, for one small light. I'd have done the same. Slower.",
+      "great": true
+    },
+    {
+      "id": "watch",
+      "icon": "watchword",
+      "when": [{"kind": "relieved"}],
+      "tags": ["well", "secret"],
+      "card": "The last watch at Greyhold didn't know the war was over. I went down and said so.",
+      "said": "(Nobody says anything for a while.) How long had they... No. Don't tell me.",
+      "great": true
+    },
+    {
+      "id": "king",
+      "icon": "lich_crown",
+      "when": [{"kind": "hunted", "named": "hollow_king"}],
+      "tags": ["teeth", "loud"],
+      "card": "Five floors under the ground there's a king with nobody in his armour. I knocked.",
+      "said": "And who answered? ...No, don't. I've to sleep on this boat.",
+      "great": true
+    },
+    {
+      "id": "first_letter",
+      "icon": "letter_wenna",
+      "when": [{"kind": "delivered", "questId": "letter_wenna"}],
+      "tags": ["road", "well"],
+      "card": "I carried a letter that was fifty years late. She read it standing up.",
+      "said": "Fifty years. And they let you have the second-class bag."
+    },
+    {
+      "id": "fifth_letter",
+      "icon": "letter_morvax",
+      "when": [{"kind": "delivered", "questId": "letter_morvax"}],
+      "tags": ["road", "secret"],
+      "card": "I took a letter up a burning mountain, to the one who lit it. He read it twice.",
+      "said": "Twice? Then it was a good letter. You don't read a bad one twice. I've had some.",
+      "great": true
+    },
+    {
+      "id": "dragon",
+      "icon": "dragon_scale",
+      "when": [{"kind": "chosen"}],
+      "tags": ["well", "loud", "beast"],
+      "card": "There was a dragon on our square, crying. We took his collar off.",
+      "said": "That's him that goes over on clear nights, isn't it? He sings flat. Don't change him.",
+      "great": true
+    },
+    {
+      "id": "fire",
+      "icon": "keepsake_pail",
+      "when": [{"kind": "seen", "sceneId": "maren_confession"}],
+      "tags": ["light", "loud"],
+      "card": "My village burnt in one night. We were still passing buckets at breakfast.",
+      "said": "And you went back. That's the part. Most people stop at the fire."
+    },
+    {
+      "id": "town",
+      "icon": "tomas_basket",
+      "when": [{"kind": "townTier", "tier": 3}],
+      "tags": ["well"],
+      "card": "We had nine chimneys and no houses. We put houses under them, one at a time.",
+      "said": "I like one with carpentry in it. You don't get many."
+    },
+    {
+      "id": "crown",
+      "icon": "kings_signet",
+      "when": [{"kind": "seen", "sceneId": "crowned"}],
+      "tags": ["well", "loud"],
+      "card": "They put a crown on me. I'd come about the post.",
+      "said": "(A hat comes off, is looked at, goes back on.) You still carry your own bag? Good.",
+      "great": true
+    },
+    {
+      "id": "camps",
+      "icon": "heir_banner",
+      "when": [
+        {
+          "any": [
+            {"kind": "freed", "campId": "goblins"},
+            {"kind": "freed", "campId": "bones"},
+            {"kind": "freed", "campId": "orcs"},
+            {"kind": "freed", "campId": "pirates"},
+            {"kind": "freed", "campId": "diggers"},
+            {"kind": "freed", "campId": "fen"},
+            {"kind": "freed", "campId": "trolls"},
+            {"kind": "freed", "campId": "turncoats"},
+            {"kind": "freed", "campId": "yetis"}
+          ]
+        }
+      ],
+      "tags": ["loud", "road"],
+      "card": "We freed a camp at dawn. Half of them asked whether they could stay for breakfast.",
+      "said": "And what was for breakfast? You can't leave that out."
+    },
+    {
+      "id": "sausages",
+      "icon": "spiced_sausage",
+      "when": [{"kind": "seen", "sceneId": "hortense_met"}],
+      "tags": ["beast", "secret"],
+      "card": "Somebody very small stole a sausage every night. I followed the crumbs to a cart.",
+      "said": "And you didn't tell the cook. Quite right. The cook always knows."
+    },
+    {
+      "id": "cat",
+      "icon": "fresh_fish",
+      "when": [{"kind": "questDone", "questId": "pip_fish"}],
+      "tags": ["beast", "fool"],
+      "card": "A cat wouldn't eat. I stood in a river half a day for her opinion.",
+      "said": "And her opinion was? ...Yes. It would be."
+    },
+    {
+      "id": "canary",
+      "icon": "canary",
+      "when": [{"kind": "questDone", "questId": "pell_canary"}],
+      "tags": ["beast", "light"],
+      "card": "A canary was lost under a mountain. I found her by the singing. She was cross.",
+      "said": "They are. It's what keeps the lamps lit down there, I've always said so."
+    },
+    {
+      "id": "boots",
+      "icon": "old_boot",
+      "when": [{"kind": "questDone", "questId": "wren_boots"}],
+      "tags": ["fool", "road"],
+      "card": "I went fishing for two days and caught two boots. They were a pair.",
+      "said": "A pair! You see, that's skill. Anybody can catch one."
+    },
+    {
+      "id": "cheese",
+      "icon": "cheese_wheel",
+      "when": [{"kind": "questDone", "questId": "cheese_run"}],
+      "tags": ["fool", "road"],
+      "card": "I had to run a cheese across the Reach. By the end it was slightly ahead.",
+      "said": "We get that with the soft ones."
+    },
+    {
+      "id": "mermaid",
+      "icon": "mermaid_comb",
+      "when": [{"kind": "questDone", "questId": "ola_mermaid"}],
+      "tags": ["secret", "fool"],
+      "card": "I sat up for a mermaid. She had a beard, and somebody else's comb.",
+      "said": "Oh, HIM. He tried it here. We gave him a left glove and sent him home."
+    },
+    {
+      "id": "locket",
+      "icon": "fenwicks_locket",
+      "when": [{"kind": "questDone", "questId": "fenwick_locket"}],
+      "tags": ["well", "secret"],
+      "card": "A deserter asked me for his wife's locket, and I had to decide what he was.",
+      "said": "It's never the sword that's heavy, is it. Here. Sit a minute."
+    },
+    {
+      "id": "haze",
+      "icon": "sea_glass",
+      "when": [{"kind": "seen", "sceneId": "offing_haze"}],
+      "tags": ["fool", "light"],
+      "card": "I sailed out to see what's behind the haze. My own boat turned round and took me home.",
+      "said": "Sensible boat. Keep her. I'd have a word with the sailor."
+    },
+    {
+      "id": "ride",
+      "icon": "dragonscale_helm",
+      "when": [{"kind": "seen", "sceneId": "dragon_ride"}],
+      "tags": ["light", "loud", "beast"],
+      "card": "I've been over this very water on a dragon. All your lamps looked like spilt sugar.",
+      "said": "So it was you who shouted. We waved! You won't have seen. We waved."
+    }
+  ],
+  "lies": [
+    {
+      "id": "lie_kraken",
+      "icon": "city_banquet",
+      "card": "I slew the kraken with a spoon. It was a soup spoon, mark you.",
+      "said": "That's Auberon's. He paid with it last week."
+    },
+    {
+      "id": "lie_moon",
+      "icon": "gold_pile",
+      "card": "I once beat the moon at cards and it had to walk home.",
+      "said": "Auberon's again. The moon tells it differently. It comes here too."
+    },
+    {
+      "id": "lie_storm",
+      "icon": "fountain_tonic",
+      "card": "I was born at sea, in a storm, on a horse.",
+      "said": "Last week it was a goat. Tell Auberon we like the goat better."
+    }
+  ],
+  "words": {
+    "tale": {"card": "%s. You had to be there. I was.", "said": "Nobody was hit with anything, and I let my tea go cold. Tell your neighbours they're good."},
+    "isle": {"card": "I've been ashore at %s, and come back.", "said": "We go by there. We put the lamps low so as not to wake it."},
+    "none": "You've told me everything you've ever done. Go and do something, and come back.",
+    "sold_out": "You've had all I make. I'd still like the story.",
+    "again": "Changed your mind? So did it. There, it's on.",
+    "post": [
+      "A ring of old posts, worn smooth by ropes. A great many ropes. There's nothing tied here now.",
+      "Somebody has cut a small moon in the wood, and under it, an eight."
+    ],
+    "bird": "It looks at you as if you were early.",
+    "opens": "A lamp on the water. Then another one.",
+    "closing": "\"That's the moon going. Mind the gap, there's about to be a lot of it.\"",
+    "closed": "The last lamp goes off between two waves. Somebody has left you exactly where you were.",
+    "sigh": "(He winces. You start again.)",
+    "hush": "(Neither of you says anything. It's going very well.)",
+    "quiet": "\"...Thank you. That was a good one.\"",
+    "rain": "Rain tomorrow. Everybody will say nobody told them.",
+    "snow": "Snow tomorrow. It's been practising up north.",
+    "storm": "A proper storm tomorrow. Bring in the washing, and anybody you like.",
+    "dry": "Dry tomorrow. All day. I know, I was disappointed too.",
+    "market": "And there'll be strangers' stalls on your square. They're cousins of ours. They take gold, poor things.",
+    "tea_day": "It tastes of a window at night. The sun remembers it had something to do.",
+    "tea_night": "It tastes of toast. The night makes its excuses and goes.",
+    "jar_in": "Not under a roof. You've met the roof."
+  }
+}
