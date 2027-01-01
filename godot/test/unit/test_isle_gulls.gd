@@ -5,11 +5,11 @@ extends GutTest
 
 
 func before_each() -> void:
-	GameState.reset()
+	GameState.new_game("Tom", "warrior")
 
 
 func after_each() -> void:
-	GameState.reset()
+	GameState.new_game("Tom", "warrior")
 
 
 func test_ten_a_night_each_in_a_place_of_its_own() -> void:
@@ -79,6 +79,18 @@ func test_a_night_from_the_first_to_the_cliff() -> void:
 	assert_eq(Pufflings.count(GameState), Pufflings.COUNT + 9)
 	Pufflings.catch(0, GameState)
 	assert_false(Pufflings.fly(GameState), "only one ever stays")
+
+
+## The Next line counts with the hero, and then says where the box goes.
+func test_the_lead_counts_the_box() -> void:
+	var asks := {"text": "After dark"}
+	GameState.world.steps = Pufflings.after_supper(0.0)
+	assert_eq(Pufflings.lead(asks, GameState)["text"], "After dark")
+	for i in Pufflings.BOX:
+		Pufflings.catch(i, GameState)
+		if i == 2:
+			assert_string_contains(Pufflings.lead(asks, GameState)["text"], "3 of 10")
+	assert_string_contains(Pufflings.lead(asks, GameState)["text"], "flat stone")
 
 
 func test_a_box_left_till_morning_is_empty() -> void:

@@ -61,6 +61,15 @@ static func boxed(state: GameStateScript) -> Array:
 	return (box.get("got", []) as Array).map(func(i: Variant) -> int: return int(i)) if int(box.get("night", -1)) == tonight(state) else []
 
 
+## The night's beat as the journal and the Next line say it: how many are in the box, and
+## of a full one, what it waits for.
+static func lead(beat: Dictionary, state: GameStateScript) -> Dictionary:
+	var many := boxed(state).size()
+	if many == 0:
+		return beat
+	return beat.merged({"text": Text.t("Wait for the sun on the flat stone, by the cliff") if many == BOX else Text.t("Pufflings in the box: %d of 10") % many}, true)
+
+
 static func catch(i: int, state: GameStateScript) -> int:
 	var got := boxed(state)
 	if i not in got:

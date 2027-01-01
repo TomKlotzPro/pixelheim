@@ -5,11 +5,11 @@ extends GutTest
 
 
 func before_each() -> void:
-	GameState.reset()
+	GameState.new_game("Tom", "warrior")
 
 
 func after_all() -> void:
-	GameState.reset()
+	GameState.new_game("Tom", "warrior")
 
 
 func test_the_sea_goes_out_and_comes_back() -> void:
