@@ -418,6 +418,14 @@ func shown() -> Array[Rect2]:
 	return out
 
 
+## Every word over the world taken away: with the world held (a scene, a box) they would
+## hang there all through it.
+func hush() -> void:
+	for stand in get_children():
+		if stand.has_meta("word"):
+			stand.queue_free()
+
+
 ## Where what rises over the world may still go (PIX-345: the Victory card
 ## stood on a boss's win; HudCards.title_card stands clear of it): each of shown
 ## up as far as it may yet rise and step up.

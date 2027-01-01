@@ -89,6 +89,7 @@ func _ask(world: World, foe: Enemy) -> void:
 	var id := String(foe.get_meta(&"mercy"))
 	var who := Mercy.one(id)
 	world.player.face(foe.global_position - world.player.global_position)
+	world.fx.hush()
 	# By id: a lambda's captured foe, freed, is an engine error at the call.
 	var theirs := foe.get_instance_id()
 	var box := DialogueBox.new()

@@ -83,12 +83,13 @@ func _pick_up(world: World) -> void:
 	_picked = left["art"]
 	Doorstep.lay(world.view)
 	var got := Gains.none()
-	if left.has("gold"):
+	var coins := left.has("gold")
+	if coins:
 		got["gold"] = left["gold"]
 	elif left.has("item"):
 		Gains.add_item(got, left["item"])
 	world.fx.show_gains(got, world.player.global_position + Player.OVER, false, true)
-	Sound.play("coin_gain" if left.has("gold") else "pickup")
+	Sound.play("coin_gain" if coins else "pickup")
 	world.messages.flash(Text.t(left["line"]))
 
 
