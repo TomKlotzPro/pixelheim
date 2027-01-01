@@ -13,3 +13,7 @@ guard-round | --map town --town-tier 4 --house-tier 4 --at 33,24 --day 3 --hour 
 guard-report | --map town --town-tier 4 --house-tier 4 --at 128,21 --day 3 --hour 08:00 --keys w,e,wait --wait 0.4 --seen standing:4,crowned,crown:king,guard:captain | open=dialogue_box guard=captain;.here.fenwick@128,20;.report.told | town story
 # Two names signed one after the other, and the table left: whoever is in the hall that morning has heard the seals.
 guard-sealed | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --purse 30000 --keys s,e,wait,e,e,s,e,wait,esc --wait 0.3 | open=none gold=26100 guard=captain.twins.* | rooms town
+# The head of the council signs for the captain at the table in the town's hall: no crown, no castle, 600 gold.
+guard-hired-hall | --map town_hall --at 11,9 --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --seen standing:1,standing:2,standing:3 --purse 1000 --keys w,e,wait,e,e,wait,esc --wait 0.3 | open=none gold=400 guard=captain;.* | town story
+# The guard of a Town goes in at night, to the guardhouse by the north street: each in the bed with their boots at its foot.
+guard-abed | --map town_guardhouse --at 9,8 --town-tier 3 --house-tier 2 --day 3 --hour 22:30 --seen standing:1,standing:2,standing:3,guard:captain,guard:twins,guard:nan | map=town_guardhouse guard=captain.twins.nan;.* | town story

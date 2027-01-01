@@ -321,7 +321,7 @@
         ["bed_plain", 6, 2],
         ["bed_plain", 13, 2],
         ["bed_plain", 15, 2],
-        ["stool_warm", 10, 4, 3, 2],
+        ["stool_warm", 10, 3, 3, 5],
         ["table_cards", 9, 5, 0, 0],
         ["stool_warm", 8, 6, -4, 0],
         ["stool_tipped", 12, 7, 6, 2],
@@ -331,9 +331,11 @@
         ["boots_pair", 6, 4, 0, 2],
         ["boots_pair", 13, 4, 0, 2],
         ["boot_one", 15, 4, 0, 2],
-        ["board_orders", 4, 0, 6],
+        ["board_orders", 2, 0, 8],
         ["rack_watch", 8, 2, 0],
-        ["old_cloaks", 11, 0, 2]
+        ["old_cloaks", 11, 0, 2],
+        ["slit", 5, 0],
+        ["slit", 14, 0]
       ],
       "folk": [
         {"who": "greyhold_fenwick", "hours": [18, 8], "bed": [2, 2], "line": "The captain, asleep. He has signed for the blanket."},
