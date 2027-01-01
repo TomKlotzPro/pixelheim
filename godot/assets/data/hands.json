@@ -1,5 +1,5 @@
 {
-  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. The forge has its `orders`, a line for what is made that day, and Hilda's few `words` at the anvil. How it is played: features/hands/jobs/<id>.gd.",
+  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. The forge has its `orders`, a line for what is made that day, and Hilda's few `words` at the anvil; the inn, its `words`, and what each of its `guests` says of a plate brought right (a figure of the crowd by its drawing). How it is played: features/hands/jobs/<id>.gd.",
   "jobs": [
     {
       "id": "forge",
@@ -40,9 +40,45 @@
       "mapId": "town_inn",
       "says": "Sela is two hands short at the inn",
       "when": [{"kind": "project", "projectId": "the_inn"}],
-      "asks": "Nine tables, two hands, and they all want it hot. Apron's on the peg.",
+      "asks": "Eight chairs, two hands, and they all want it hot. The apron's on the peg.",
       "again": "They're back. They were fed yesterday, and they're BACK.",
       "how": "Two plates at a time. Don't run.",
+      "words": {
+        "back": "Too hot. Take it away.",
+        "same": "That's the same one. I was watching.",
+        "better": "That's better. What did you change?",
+        "wrong": ["Oh. No, no. It's lovely.", "Not mine. I'll eat it, mind.", "Well. It's food."],
+        "spilt": "WALK, I said.",
+        "round": "One for everybody! Quick, before I count it."
+      },
+      "guests": {
+        "villager_bram": "I'd have waited. I'm good at it.",
+        "villager_ana": "I made that. I'm paying for it twice.",
+        "elder": "I've had worse at coronations.",
+        "shrine_keeper": "I'll say a word for you. A short one.",
+        "settler_mira": "Not a thread out of place.",
+        "settler_tomas": "Warm. I've nothing to say. It's strange.",
+        "settler_serra": "At home this took four people.",
+        "settler_fenn": "Delivered. I know what that's worth.",
+        "hortense": "Put it there. No. There.",
+        "perrine": "Somebody else cooked. I could cry.",
+        "auberon": "What an entrance! Shorter, next time.",
+        "gudrun": "Level. You could build on that.",
+        "osmund": "I shan't sing. I've been asked.",
+        "prudence": "One plate, as ordered. Noted.",
+        "settler_iva": "Eat, I tell them. Nobody tells me.",
+        "settler_loras": "There's a verse in this.",
+        "crowd_grey": "That's the one I came in for.",
+        "crowd_fisher": "Not fish. Thank you.",
+        "crowd_shawl": "Still hot. Look at that.",
+        "crowd_carrier": "Somebody else carried it. Lovely.",
+        "crowd_baker": "And no flour on it. Thank you.",
+        "crowd_reader": "I'll put that on the board.",
+        "crowd_grocer": "I know what this costs. Thank you.",
+        "crowd_draper": "Clean apron. I notice aprons.",
+        "crowd_elder": "I wasn't asleep.",
+        "saltmere_wenna": "At home we carry three. Badly."
+      },
       "ends": [
         "Everybody ate. Nobody ate what they asked for. They were polite.",
         "Fed, the lot of them. Sit down a minute.",

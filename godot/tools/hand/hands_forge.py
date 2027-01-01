@@ -489,7 +489,12 @@ def ready():
 
 
 def tag():
-    l = Layer(7, 9); l.stamp(0, 0, '...s...\n...s...\n.ooooo.\noaaaaao\nokaakao\noaaaaao\noakkaao\n.obbbo.\n..ooo..', {'s': '6a5a6a', 'o': LINE, 'a': 'f0e2c4', 'b': 'c9b18e', 'k': '8a6a5a'}); return l.image()
+    l = Layer(5, 8); l.stamp(0, 0, '..s..\n..s..\n.ooo.\noaaao\noakko\noaaao\nobbbo\n.ooo.', {'s': '6a5a6a', 'o': LINE, 'a': 'f0e2c4', 'b': 'c9b18e', 'k': '8a6a5a'}); return l.image()
+
+
+def cloth():
+    """The red cloth behind it, over the panes."""
+    l = Layer(12, 10); m = box(0, 0, 12, 10); l.tone(m, ['8e2f45', '6f2440', '541c38', '3c1630'], lambda x, y: .6 + y / 5 + (x % 4 == 2) * .8); l.put(edge(m, 0, -1), 'a94152'); return l.image()
 
 
 def chalk(name, k=1.0, wide=LONG, high=64):
@@ -577,7 +582,7 @@ def pieces():
         'hilda': ([dusk(i) for i in body], (0, 0)), 'hilda_lit': ([warmed(i, 20, 106) for i in body], (0, 0)),
         'arm': ([dusk(i) for i in limbs], (0, 0)), 'arm_lit': ([warmed(i, 40, 112) for i in limbs], (0, 0)),
         'sledge': ([dusk(i, .2) for i in sledge()], (38, 72)), 'tongs': ([dusk(tongs(), .14)], (92, 18)), 'fire': (flames(), (0, 0)), 'embers': (embers(), (0, 0)),
-        'light': ([light()], (110, 65)), 'ready': ([ready()], (8, 29)), 'tag': ([tag()], (3, 0)), 'ring': ([ring()], (0, 0))}
+        'light': ([light()], (110, 65)), 'ready': ([ready()], (8, 29)), 'tag': ([tag()], (2, 0)), 'cloth': ([cloth()], (6, 5)), 'ring': ([ring()], (0, 0))}
     for i, r in enumerate((5, 9, 14, 20)): im = puff(r, 90 + i); out['puff_%d' % i] = ([im], (im.width // 2, im.height // 2))
     for name in IRONS:
         out[name] = ([made(name, g) for g in range(3)], (LONG // 2, 32)); out[name + '_hung'] = ([made(name, g, .44, 54, 32, True) for g in range(3)], (27, 16))

@@ -7,10 +7,11 @@ extends MapLayer
 const HAMMER := Vector2i(4, 4)
 const ART := "hands_forge"
 const GROUP := &"forge_made"
-## The first nail on her wall and the way to the next, and the middle of her window's sill.
-const WALL := Vector2(174, 10)
-const STEP := Vector2(9, 9)
-const WINDOW := Vector2(829, 299)
+## The nails on her wall, in Forging.PIECES' order, where no rack nor window is; the middle of
+## her window in town, and the line that house stands on.
+const NAILS: Array[Vector2] = [Vector2(146, 11), Vector2(130, 11), Vector2(181, 9), Vector2(181, 18), Vector2(198, 13)]
+const WINDOW := Vector2(829, 283)
+const STANDS := 321.0
 
 
 func build(view: MapView, slices: Slicer) -> void:
@@ -27,18 +28,22 @@ static func hang(view: MapView) -> void:
 	if view.data.id == "town":
 		var best := Forging.best(Gathering.day_of(GameState.world.steps), hands)
 		if best != "":
-			_put(view, best, Forging.kept(best, hands), WINDOW)
+			_put(view, "cloth", 0, WINDOW, STANDS)
+			_put(view, best + "_small", Forging.kept(best, hands), WINDOW, STANDS)
+			_put(view, "tag", 0, WINDOW + Vector2(6, 4), STANDS)
 		return
 	for i in Forging.PIECES.size():
 		var graded := Forging.kept(Forging.PIECES[i], hands)
 		if graded >= 0:
-			_put(view, Forging.PIECES[i], graded, WALL + STEP * Vector2(i % 3, i / 3))
+			_put(view, Forging.PIECES[i] + "_small", graded, NAILS[i], NAILS[i].y)
 
 
-static func _put(view: MapView, piece: String, graded: int, where: Vector2) -> void:
-	var sprite := WorldArt.sprite(ART, piece + "_small")
-	(sprite as Sprite2D).texture = WorldArt.texture(ART, piece + "_small", graded)
-	sprite.position = where
+## `what` on a wall, before all that is sorted above the line `stands`.
+static func _put(view: MapView, what: String, graded: int, where: Vector2, stands: float) -> void:
+	var sprite := WorldArt.sprite(ART, what)
+	sprite.texture = WorldArt.texture(ART, what, graded)
+	sprite.position = Vector2(where.x, stands)
+	sprite.offset.y += where.y - stands
 	sprite.add_to_group(GROUP)
 	sprite.add_to_group("decor")
 	view.actors.add_child(sprite)

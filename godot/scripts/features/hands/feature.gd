@@ -117,12 +117,16 @@ func _ended(grade: int, world: World, job: HandJob) -> void:
 
 # --- The harness ------------------------------------------------------------------
 
-## `--hand forge:lent`: already lent today.
+## `--hand forge:lent`: already lent today; `forge.hinge:superb`, a hinge of today's on the wall.
 func before_first_map(flags: HarnessFlags) -> void:
 	_went = ""
+	var today := Gathering.day_of(GameState.world.steps)
 	for said: String in flags.list("--hand"):
-		if said.ends_with(":lent"):
-			GameState.settlement.hands[said.get_slice(":", 0)] = Gathering.day_of(GameState.world.steps)
+		var graded := ["poor", "good", "superb"].find(said.get_slice(":", 1))
+		if graded >= 0:
+			Forging.keep(said.get_slice(":", 0).get_slice(".", 1), graded, today, GameState.settlement.hands)
+		elif said.ends_with(":lent"):
+			GameState.settlement.hands[said.get_slice(":", 0)] = today
 
 
 ## `--hand forge:play`: begun at once, for the keys; `:bot`, played by itself to its end,
