@@ -65,7 +65,7 @@ func _take_up() -> void:
 	world.player.face(Vector2.DOWN)
 	box = Node2D.new()
 	paper = Paper.new()
-	paper.of = self
+	paper.song = song
 	paper.material = Lights.unshaded()
 	box.add_child(paper)
 	for piece: Array in [["roll", Vector2(HANDS + 2.0, 3)], ["curl", Vector2(TAIL, 2)], ["box", Vector2(0, 2)]]:
@@ -103,6 +103,7 @@ func _tick(delta: float) -> void:
 		end(Afternoons.MISSED)
 		return
 	now += delta
+	paper.now = now
 	if song.tick(now):
 		Sound.play("ui_tick", true, 0.5, -10.0)
 	while _paid < song.bars and _all_in(_paid):
@@ -302,7 +303,8 @@ class Paper extends Node2D:
 	const SUNG := Color("e0a032")
 	const GONE := Color("c8b2b0")
 
-	var of: HandJob
+	var song: Busking
+	var now := 0.0
 
 
 	func _process(_delta: float) -> void:
@@ -316,14 +318,13 @@ class Paper extends Node2D:
 		draw_rect(Rect2(TAIL, top + 13, HANDS - TAIL, 1), SHADE)
 		for line in 3:
 			draw_rect(Rect2(TAIL, top + 4 + line * 3, HANDS - TAIL, 1), RULED)
-		var now: float = of.now
 		# Its edges, pricked all along: they say how fast it goes.
 		var along := fposmod(-now * PACE, 6.0)
 		for i in int((HANDS - TAIL) / 6.0):
 			var x := roundf(TAIL + along + i * 6.0)
 			draw_rect(Rect2(x, top + 1, 1, 1), SHADE)
 			draw_rect(Rect2(x, top + 12, 1, 1), SHADE)
-		for note: Dictionary in of.song.notes:
+		for note: Dictionary in song.notes:
 			var x := roundf(LIP + (float(note["at"]) - now) * PACE)
 			if x > HANDS - 6.0:
 				break
