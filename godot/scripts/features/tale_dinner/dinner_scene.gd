@@ -12,15 +12,21 @@ const VIEW_TABLE := Vector2(264, 100)
 const SELA_AT := Vector2i(10, 7)
 const BEHIND_ROW := 5
 const LEFT_OF_ALL := Vector2i(9, 5)
-## Where the sack is put down, and the spoons.
+## Where the spoons are poured, and how far from them his sack stands: not before his face.
 const SACK := Vector2(262, TABLE)
+const SACK_BY := Vector2(32, 0)
+## How high he stands on his chair, to be seen over what he brought.
+const ON_CHAIR := 15.0
+## Where the hero's napkin goes, from their seat.
+const HERO_HAT := Vector2(0, -33)
 ## Where what he brought stands once it has been looked at.
 const BEFORE := Vector2(264, 152)
 
 ## The whole dinner, or a supper since.
 var whole := true
 var _put_down: Array[Node2D] = []
-## What they wear or hold of it, till the end.
+var _climbed := 0.0
+## What they wear or hold of it.
 var _hats: Array[Node2D] = []
 
 
@@ -133,10 +139,12 @@ func _special(does: String) -> void:
 				_tour.tween_interval(0.35)
 		"put":
 			_tour.tween_callback(func() -> void:
+				_climb(ON_CHAIR)
 				_set_on(does.get_slice(" ", 1), Vector2(264, TABLE + 3))
 				Sound.play("cheese_thud", false, 1.0, -4.0))
 			_tour.tween_interval(BEAT_S + 0.4)
 		"aside":
+			_tour.tween_callback(_climb.bind(0.0))
 			_down_from_table()
 			_tour.tween_interval(TourScene.seconds(0.5))
 		"slide":
@@ -155,7 +163,11 @@ func _special(does: String) -> void:
 					_hats.append(_prop("napkin_hat", _guests[id], over_head(_guests[id])))
 					Sound.play("equip", false, 1.2 + _hats.size() * 0.05, -10.0))
 				_tour.tween_interval(TourScene.seconds(0.28))
-			_tour.tween_interval(0.5)
+			# Nobody is let off, horns or no horns.
+			_tour.tween_callback(func() -> void:
+				_prop("napkin_hat", ThroneSeat.taken(world), HERO_HAT)
+				Sound.play("equip", false, 1.6, -10.0))
+			_tour.tween_interval(0.8)
 		"bowls":
 			_tour.tween_callback(func() -> void:
 				_clear_table()
@@ -166,14 +178,14 @@ func _special(does: String) -> void:
 		"sack":
 			_tour.tween_callback(func() -> void:
 				_clear_table()
-				_set_on("sack_full", SACK)
+				_set_on("sack_full", SACK + SACK_BY)
 				Sound.play("cheese_thud", false, 0.8, -3.0))
 			_tour.tween_interval(0.8)
 		"spoons":
 			for i in 4:
 				_tour.tween_callback(func() -> void:
 					_clear_table()
-					_set_on("sack_empty" if i == 3 else "sack_full", SACK + Vector2(32, 0))
+					_set_on("sack_empty" if i == 3 else "sack_full", SACK + SACK_BY)
 					_set_on("spoons_%d" % i, SACK + Vector2(2, 2))
 					for k in i + 1:
 						Sound.play("coin_gain", false, 1.3 + 0.12 * k, -8.0))
@@ -252,6 +264,11 @@ func _down_from_table() -> void:
 	_put_down.clear()
 
 
+func _climb(to: float) -> void:
+	_him().sprite.position.y -= to - _climbed
+	_climbed = to
+
+
 func _clear_table() -> void:
 	for thing in _put_down:
 		if is_instance_valid(thing):
@@ -271,23 +288,24 @@ func _slides() -> void:
 			create_tween().tween_property(bowl, "position:x", x + signf(264 - x) * 10.0, TourScene.seconds(0.9)).set_trans(Tween.TRANS_SINE)
 
 
+## Everybody stays as they are, a napkin on the head or not, till one leaves the room.
 func close() -> void:
+	_held = null
 	if not _finish():
 		return
 	for flame in _flames:
 		if is_instance_valid(flame):
 			flame.process_mode = Node.PROCESS_MODE_INHERIT
 	_him().show()
+	_climb(0.0)
 	_sit_him()
 	_sit_hero()
 	_him().force_update_transform()
 	var sela: Npc = _guests.get("innkeeper")
 	if sela != null:
-		sela.place_at(sela.home)
+		sela.home = SELA_AT
+		sela.place_at(SELA_AT)
 		sela.force_update_transform()
-	for thing in _hats:
-		if is_instance_valid(thing):
-			thing.queue_free()
 	_clear_table()
 	for x: int in SniktDinner.PLACES.values():
 		if x != 264 or not whole:
