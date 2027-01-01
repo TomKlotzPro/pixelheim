@@ -1,0 +1,4 @@
+# The play's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_play(report)` in feature.gd.
+play | Auberon's play once it is cast: whether it waits to be played tonight, how many sit in the house, how often it was given, the line whispered last in act four, and what is being said in the scene (`asks` at a prompt, `none` outside it)

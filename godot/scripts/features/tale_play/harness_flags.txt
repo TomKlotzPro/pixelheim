@@ -1,0 +1,3 @@
+# The play's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--whisper | <n,n,n> | with --tale play:evening in the playhouse from seven: the line (1 to 3) whispered at each of the three prompts, so the play goes on without a key

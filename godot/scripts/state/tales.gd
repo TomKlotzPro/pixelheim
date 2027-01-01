@@ -16,6 +16,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const IDS := [
 	"last_bucket",
 	"leaning_house",
+	"play",
 ]
 ## What the story ledger, and the journal's thread, call a tale.
 const KEY := "tale:"
@@ -37,6 +38,7 @@ static func all() -> Array[Dictionary]:
 				_rows.append(tale)
 				for beat: Dictionary in tale["beats"]:
 					_with[beat.get("with", "")] = true
+					_with.merge(beat.get("asks", {}))
 	return _rows
 
 
@@ -155,7 +157,7 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 ## The `answer` given at beat `beat_id`: kept, and on to where it leads. One whose
 ## `to` is "" is only « not now »: nothing is kept, and it is asked again another day.
 static func choose(id: String, beat_id: String, answer: String, state: GameStateScript) -> void:
-	var option := Catalog.one(_named(id, beat_id).get("choices", []), answer)
+	var option := Catalog.one(options(_named(id, beat_id)), answer)
 	var tale := _record(id, state)
 	state.settlement.tales[id] = tale
 	if option.get("to", beat_id) == "":
@@ -165,6 +167,20 @@ static func choose(id: String, beat_id: String, answer: String, state: GameState
 	(tale.get_or_add("answers", {}) as Dictionary)[beat_id] = answer
 	state.mark_seen(KEY + id + ":" + answer)
 	go_on(id, state, option.get("to", ""))
+
+
+## Every answer beat `beat` may be given, whoever of those it `asks` is asked.
+static func options(beat: Dictionary) -> Array:
+	return beat.get("asks", {}).values().reduce(func(all_of: Array, one: Dictionary) -> Array: return all_of + one.get("choices", []), beat.get("choices", []))
+
+
+## The beat `now` as it is with `npc_id`: its own, or theirs of those it `asks`; {}
+## for somebody it isn't with.
+static func _with_them(now: Dictionary, npc_id: String) -> Dictionary:
+	if now.get("with", "") == npc_id:
+		return now
+	var theirs: Dictionary = now.get("asks", {}).get(npc_id, {})
+	return {} if theirs.is_empty() else now.merged(theirs, true).merged({"with": npc_id}, true)
 
 
 ## Keeps a small fact of the tale's own: a number, a word, a list of them.
@@ -183,11 +199,11 @@ static func keep(id: String, key: String, value: Variant, state: GameStateScript
 ## that is told: one of its lines a day, in turn).
 static func word(npc_id: String, state: GameStateScript) -> Dictionary:
 	var fresh := offered(state)
-	var own := all().filter(func(tale: Dictionary) -> bool: return due(tale["id"], state).get("with", "") == npc_id)
+	var own := all().filter(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty())
 	if fresh != "" and by_id(fresh)["beats"][0]["with"] == npc_id and _open(fresh, by_id(fresh)["beats"][0], state):
 		own.append(by_id(fresh))
 	for tale: Dictionary in own:
-		var now: Dictionary = tale["beats"][0] if tale["id"] == fresh else due(tale["id"], state)
+		var now: Dictionary = tale["beats"][0] if tale["id"] == fresh else _with_them(due(tale["id"], state), npc_id)
 		if now["do"] in ["talk", "give"]:
 			return now.merged({"tale": tale["id"], "kind": "beat", "fresh": tale["id"] == fresh})
 	for tale: Dictionary in all():
@@ -210,7 +226,7 @@ static func mark_for(npc_id: String, state: GameStateScript) -> String:
 	var said := word(npc_id, state)
 	if said.get("fresh", false):
 		return "offer"
-	return "ready" if all().any(func(tale: Dictionary) -> bool: return due(tale["id"], state).get("with", "") == npc_id) else ""
+	return "ready" if all().any(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty()) else ""
 
 
 ## Where tale `id` leads (Bearing's form): to the beat's place, or to whoever it is

@@ -35,8 +35,8 @@ static func still(folk: Array) -> Dictionary:
 func folk_of(data: MapData) -> Array:
 	if Homes.has(data.id):
 		var street := Homes.outside(data.id)
-		return Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
-	return _living(data.id)
+		return PlayNight.placed(Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps)), data.id, GameState)
+	return PlayNight.placed(_living(data.id), data.id, GameState)
 
 
 func _living(map_id: String) -> Array:

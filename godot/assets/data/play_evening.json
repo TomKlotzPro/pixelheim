@@ -1,0 +1,258 @@
+{
+  "about": "The evening of Master Auberon's play (PlayNight, PlayScene, features/tale_play; the tale that leads to it is tale_play.json). `parts`: each part, its three actors, and what each of them does with it: lists of beats the play calls for by name. `play`: the beats in order. A beat: `do`, what is done at once (a list of [who, what, where...], PlayScene._do), `say` [who, line], `for` so many seconds at least; or `part` and `act`, an actor's own beats put in here; or `ask`, the one of `prompts` the hero whispers: of its six lines three are offered, the others the next evening, each with what is `said` and the beats `then`. Places are in the room's pixels; -1 and 1 are the wings. `house`: who comes, the first ones sitting the nearest, and what each has to say from their seat once it is over. `street`: the reviews. `bell`, `takings`, `bill`: read on the plate.",
+  "bell": "A bell down the avenue. The playhouse has lit its windows.",
+  "first": "The chair on two crates is yours. It has a cushion tonight.",
+  "takings": "Your share of the takings: %d gold. The goose asked for hers in bread.",
+  "bill": "\"The Courier, a Tragedy.\" With the goose. (Smaller.) And also: %s, %s, %s.",
+  "quote": "\"%s\" (act four)",
+  "tonight": "Tonight at seven.",
+  "sit": "Somebody has dusted your chair.",
+  "prompter": "(Whispering.) Psst! They've dried! You were there. What was the line?",
+  "again": "(Whispering.) Psst! They've dried again! Anything! Quick!",
+  "last": "(Whispering.) Psst! He's forgotten how he dies!",
+  "parts": {
+    "courier": {
+      "kid_pip": {
+        "fire": [{"do": [["courier", "enter", -1, 160]], "say": ["courier", "I am the Courier! I'm much bigger from far away!"]}],
+        "sea": [{"do": [["courier", "hop", 4]], "say": ["courier", "I'm at sea! I'm being sick, but bravely!"]}],
+        "goblins": [{"do": [["courier", "hop", 2]], "say": ["courier", "Five hundred! I counted them! Three of them twice!"]}]
+      },
+      "shopkeeper": {
+        "fire": [{"do": [["courier", "enter", -1, 160]], "say": ["courier", "A fire! How dreadful! Buckets, two gold. Three if you're standing in it."]}],
+        "sea": [{"do": [["courier", "give", "right"]], "say": ["courier", "The open sea! Genuine salt water, madam, by the jug."]}],
+        "goblins": [
+          {"do": [["courier", "give", "right"]], "say": ["courier", "Five hundred goblins! Not one helmet between them. Gentlemen, you're in luck."]}
+        ]
+      },
+      "prudence": {
+        "fire": [{"do": [["courier", "enter", -1, 160]], "say": ["courier", "One village. One fire. (She writes.) That's a loss."]}],
+        "sea": [{"do": [["courier", "face", "right"]], "say": ["courier", "Two waves. (She looks behind them.) We were invoiced for an ocean."]}],
+        "goblins": [{"do": [["courier", "face", "right"]], "say": ["courier", "Four hundred and ninety-nine. Nobody leaves. One of you is missing."]}]
+      }
+    },
+    "maren": {
+      "shrine_keeper": {
+        "fire": [
+          {"do": [["maren", "enter", 1, 232]], "say": ["maren", "Courier! I bless this... (She looks at the fire.) No. I'm somebody else tonight."]},
+          {"do": [["maren", "face", "down"]], "say": ["maren", "It's a lovely part. There was a line in it."]}
+        ]
+      },
+      "perrine": {
+        "fire": [
+          {"do": [["maren", "enter", 1, 232]], "say": ["maren", "(She has come on asleep. She stops exactly on her mark.)"]},
+          {"do": [["courier", "face", "right"], ["maren", "sway"]], "say": ["maren", "...twelve at the back... turn the loaves..."]}
+        ]
+      },
+      "mayor": {
+        "fire": [
+          {"do": [["maren", "enter", 1, 232]], "say": ["maren", "Courier! As Maren, and also as mayor, I have a few words on the fountain."]},
+          {"do": [["maren", "give", "down"]], "say": ["maren", "Page two. (There is no page two. Sela lit the stove with it.)"]}
+        ]
+      }
+    },
+    "dragon": {
+      "villager_bram": {
+        "act": [
+          {"do": [["dragon", "enter", 1, 252]], "say": ["dragon", "Roar. (He leans on the mountain.)"]},
+          {"do": [["mountain", "falls"], ["dragon", "falls"]], "for": 1.3},
+          {"do": [["dragon", "rises"]], "say": ["dragon", "It was like that when I came in."]}
+        ]
+      },
+      "osmund": {
+        "act": [
+          {"do": [["dragon", "enter", 1, 226]], "say": ["dragon", "(His eyes are shut. It's only manners.) Roar?"]},
+          {"do": [["dragon", "go", 300], ["courier", "face", "right"]], "say": ["dragon", "Tremble, Courier! (He's telling the curtain.)"]},
+          {"do": [["dragon", "go", 240], ["dragon", "hop", 1]], "say": ["dragon", "You hum when you're frightened. That's how I know where you are."]}
+        ]
+      },
+      "innkeeper": {
+        "act": [
+          {"do": [["dragon", "enter", 1, 240]], "say": ["dragon", "Roar! I eat villages! Who hasn't had supper?"]},
+          {"do": [["dragon", "face", "down"], ["house", "buns"]], "for": 1.8},
+          {"do": [["dragon", "give", "down"]], "say": ["dragon", "There's more. You in the second row, sit up straight."]}
+        ]
+      }
+    }
+  },
+  "prompts": {
+    "maren": {
+      "hiss": "prompter",
+      "lines": [
+        {
+          "id": "letters",
+          "label": "Take these letters",
+          "said": "Take these letters! And wipe your feet!",
+          "then": [{"do": [["house", "claps"]], "say": ["elder", "I did say that about the feet."]}]
+        },
+        {
+          "id": "roof",
+          "label": "That was my roof",
+          "said": "THAT was my ROOF!",
+          "then": [{"do": [["fire", "flares"]], "say": ["elder", "It was. I've been waiting for somebody to mention it."]}]
+        },
+        {
+          "id": "soup",
+          "label": "There's soup",
+          "said": "There is... SOUP!",
+          "then": [{"do": [["house", "laughs"]], "say": ["elder", "There wasn't. I'd have remembered soup."]}]
+        },
+        {
+          "id": "late",
+          "label": "You're late",
+          "said": "You're late! Everything has already burnt!",
+          "then": [{"do": [["house", "laughs"]], "say": ["elder", "That's the first true thing in it."]}]
+        },
+        {
+          "id": "stay",
+          "label": "Stay a while",
+          "said": "Stay a while, Courier. We've nothing. You can have half.",
+          "then": [{"do": [["house", "still"]], "say": ["elder", "(She says nothing. She has found something in her sleeve.)"]}]
+        },
+        {
+          "id": "goose",
+          "label": "Mind the goose",
+          "said": "Whatever you do out there, mind the GOOSE!",
+          "then": [{"do": [["house", "laughs"]], "say": ["elder", "Good advice. I give it every morning."]}]
+        }
+      ]
+    },
+    "courier": {
+      "hiss": "again",
+      "lines": [
+        {
+          "id": "flute",
+          "label": "I beat them with a flute",
+          "said": "I'll beat you all... with a FLUTE!",
+          "then": [{"do": [["goblins", "falls"], ["house", "claps"]], "for": 1.6}, {"do": [["goblins", "rises"]], "say": ["g2", "We were promised a hat."]}]
+        },
+        {
+          "id": "ask",
+          "label": "I ask them nicely",
+          "said": "Would you all mind going home?",
+          "then": [{"say": ["g1", "Oh. ...All right."]}, {"do": [["goblins", "exit", 1], ["house", "laughs"]], "for": 1.4}]
+        },
+        {
+          "id": "queue",
+          "label": "One at a time, please",
+          "said": "One at a time, please! There's a queue!",
+          "then": [{"do": [["goblins", "queue"], ["house", "laughs"]], "say": ["g3", "I was before him."]}]
+        },
+        {
+          "id": "letter",
+          "label": "I have a letter for one of you",
+          "said": "I have a letter! For ONE of you!",
+          "then": [
+            {"do": [["goblins", "hop", 3]], "say": ["g1", "Is it me? It's never me."]},
+            {"do": [["house", "still"], ["courier", "give", "right"]], "say": ["g1", "It's ME."]}
+          ]
+        },
+        {
+          "id": "behind",
+          "label": "Look behind you",
+          "said": "Look behind you!",
+          "then": [
+            {"do": [["goblins", "face", "right"], ["house", "left"]], "for": 0.9},
+            {"do": [["goblins", "face", "left"], ["house", "laughs"]], "say": ["g2", "There's only the sea."]}
+          ]
+        },
+        {
+          "id": "dance",
+          "label": "Shall we dance?",
+          "said": "Goblins! Shall we... DANCE?",
+          "then": [{"do": [["goblins", "hop", 6], ["courier", "hop", 6], ["house", "claps"]], "for": 2.2}]
+        }
+      ]
+    },
+    "auberon": {
+      "hiss": "last",
+      "lines": [
+        {"id": "regret", "label": "I regret nothing", "said": "I regret... NOTHING!", "then": [{"say": ["auberon", "(Lower.) One thing. The second act."]}]},
+        {
+          "id": "thursday",
+          "label": "Is it Thursday?",
+          "said": "Tell me one thing, before the dark... is it THURSDAY?",
+          "then": [{"say": ["house2", "(From the second row.) It's Tuesday!"]}]
+        },
+        {"id": "goose", "label": "Feed the goose", "said": "Promise me... you'll feed... the GOOSE!", "then": [{"do": [["goose", "peeps"]], "for": 1.8}]},
+        {"id": "post", "label": "The post is late", "said": "The post... will be a little late.", "then": [{"do": [["house", "still"]], "for": 1.2}]},
+        {
+          "id": "boots",
+          "label": "These aren't my boots",
+          "said": "Before I go... these aren't my BOOTS!",
+          "then": [{"do": [["house", "laughs"]], "say": ["house2", "(From the second row.) I wondered."]}]
+        },
+        {
+          "id": "better",
+          "label": "I feel better, actually",
+          "said": "I feel... better, actually!",
+          "then": [{"do": [["auberon", "rises"], ["house", "laughs"]], "for": 0.8}, {"do": [["auberon", "falls"]], "say": ["auberon", "No. It's gone."]}]
+        }
+      ]
+    }
+  },
+  "play": [
+    {"do": [["auberon", "stand", 182]], "say": ["auberon", "Friends! Neighbours! Gudrun! What you'll see tonight is true."]},
+    {"do": [["auberon", "bow"]], "say": ["auberon", "I've only changed what happens."]},
+    {"do": [["auberon", "exit", -1], ["curtain", "opens"], ["tilly", "stand", 268], ["fire", "on", 268]], "for": 1.6},
+    {"do": [["sign", "passes", "fire"]], "for": 1.5},
+    {"do": [["fire", "flares"]], "say": ["tilly", "Whoosh. (The cloth is heavier than she is.) Whoosh."]},
+    {"part": "courier", "act": "fire"},
+    {"part": "maren", "act": "fire"},
+    {"ask": "maren"},
+    {"do": [["tilly", "exit", 1], ["fire", "off"], ["maren", "exit", 1]], "for": 1.2},
+    {"do": [["sign", "passes", "sea"], ["sea", "on"], ["courier", "go", 176]], "for": 1.5},
+    {"part": "courier", "act": "sea"},
+    {"do": [["courier", "rolls", 268]], "for": 1.5},
+    {"do": [["courier", "rises"], ["moon", "down"]], "say": ["auberon", "(From the wings.) It LEANS! I've said it leans! Not yet, moon! Act four!"]},
+    {"do": [["moon", "up"], ["sea", "off"], ["courier", "go", 168]], "for": 1.3},
+    {"do": [["courier", "face", "right"], ["goblins", "run", 1]], "say": ["g1", "We're the five hundred goblins!"]},
+    {"do": [["goblins", "run", -1]], "for": 1.5},
+    {"do": [["goblins", "run", 1]], "say": ["g3", "(Out of breath.) There are... more of us... coming!"]},
+    {"do": [["goblins", "stop"]], "for": 1.3},
+    {"part": "courier", "act": "goblins"},
+    {"ask": "courier"},
+    {"do": [["goblins", "exit", 1], ["sign", "passes", "dragon"], ["mountain", "on"]], "for": 1.7},
+    {"part": "dragon", "act": "act"},
+    {"do": [["goose", "enters"], ["house", "still"]], "for": 2.6},
+    {"do": [["dragon", "face", "left"], ["courier", "face", "right"]], "say": ["courier", "That isn't in the play."]},
+    {"do": [["goose", "honks"]], "for": 1.5},
+    {"do": [["house", "ovation"], ["goose", "bows"]], "for": 3.2},
+    {"do": [["goose", "leaves"]], "say": ["kid_nell", "That's the best one in it."]},
+    {"do": [["dragon", "exit", 1], ["mountain", "off"], ["courier", "go", 236], ["sign", "passes", "bed"]], "for": 1.5},
+    {"do": [["auberon", "stars"], ["auberon", "enter", -1, 190]], "say": ["auberon", "Stand aside, child of the road. This part takes years."]},
+    {"do": [["courier", "exit", 1], ["auberon", "falls"]], "say": ["auberon", "I die! (He doesn't.)"]},
+    {"do": [["auberon", "rises"]], "say": ["auberon", "And again, for those on the left!"]},
+    {"do": [["auberon", "falls"]], "say": ["auberon", "I die... saying... (He lifts his head.) ...saying..."]},
+    {"ask": "auberon"},
+    {"do": [["auberon", "falls"], ["moon", "down"], ["house", "still"]], "for": 2.0},
+    {"say": ["smith", "(Blowing her nose.) It's the dust."]},
+    {"do": [["curtain", "closes"]], "for": 1.5},
+    {"do": [["house", "ovation"], ["all", "line"], ["curtain", "opens"]], "for": 1.8},
+    {"do": [["auberon", "bows"]], "for": 4.2},
+    {"do": [["all", "left"], ["house", "left"]], "say": ["auberon", "And there, in the good chair... the one who was really there."]},
+    {"do": [["all", "bow"], ["house", "ovation"]], "for": 2.6}
+  ],
+  "house": {
+    "elder": "He's given me a limp and a better roof. I'll allow it. (She folds a handkerchief.)",
+    "smith": "I wasn't crying. I had a hammer in my eye.",
+    "kid_nell": "I've told the goose she was good. She knows.",
+    "gudrun": "It's the STAGE they roll on that people will remember. I built that.",
+    "settler_tomas": "Forty years I hauled water. And the whole sea's two boards. I could have told them.",
+    "villager_ana": "The fire was very good. Nobody was hurt, and I got a bun.",
+    "kid_pip": "I'd have been TALLER. But they did it well.",
+    "villager_bram": "It was quiet back here. Solid bench. I've tried it.",
+    "shopkeeper": "I'd have sold something in act two. It was crying out for it.",
+    "mayor": "Very moving. I'd have put a speech in.",
+    "prudence": "Three goblins. I counted twice, out of respect.",
+    "osmund": "I heard all of it. I saw nothing. It was wonderful.",
+    "perrine": "(Asleep, in the front. She's smiling.)",
+    "innkeeper": "He died eleven times and not once of hunger. That's a good house.",
+    "shrine_keeper": "I blessed the play. It didn't help. I'll bless it again.",
+    "settler_mira": "That wig was two of my good sheep.",
+    "alchemist_vex": "The sea was medically inaccurate. I was sick all the same.",
+    "settler_wren": "There's a horse in act one of the book. He cut the horse. I've written to him.",
+    "settler_serra": "My mother would say it was too long. She'd have come every night.",
+    "settler_fenn": "I've kept the ticket. I'm going to grow something in it.",
+    "auberon": "Did you SEE? They laughed, they wept, somebody threw a turnip! (He's kept it.)"
+  }
+}
