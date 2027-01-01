@@ -4,7 +4,8 @@
 A kind is a module `pet_<kind>.py`: CELLS, the side of its cell at each age (32, 48, 72, 96 or 128); COATS, the names of its coats
 (the ids of pets.json's `coats`); STRIDES, the ground a frame of its walk covers at each age, in pixels; MORE, if it does more than ACTS (`fly`); FPS, those of
 its acts that go at another pace; BODY, how far what is solid of it goes either side of its middle and up from the ground, at an age where smoke, flames or
-wings go further; and draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
+wings go further; FACE, where the 24 by 22 window on its head begins on its first frame (PetsScreen.head), at an age where
+something stands over or about it; YEAR, the seasons an age has a look for, a sheet more each (bear_4_brown_winter); and draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
 import glob
 import importlib
 import os
@@ -28,8 +29,6 @@ def draw(names=()):
         acts = [(act, frames, getattr(of, 'FPS', {}).get(act, fps), loop) for act, frames, fps, loop in ACTS + getattr(of, 'MORE', ())]
         for age in range(AGES):
             n = of.CELLS[age]
-            # YEAR: the seasons an age has a look for, a sheet more each (bear_4_brown_winter), drawn with the season's name.
-            # FACE: where the head it has on a page begins (PetsScreen), at an age where something stands over it.
             for coat, *season in [(coat, *season) for coat in of.COATS for season in ((), *((s,) for s in getattr(of, 'YEAR', {}).get(age, ())))]:
                 name = '_'.join((kind, str(age), coat, *season))
                 file = os.path.join(HERE, name)
