@@ -218,8 +218,11 @@ static func _make_so(when: Dictionary, hero: GameStateScript) -> void:
 			hero.settlement.projects.append(when["projectId"])
 		"settler":
 			hero.settlement.settlers.append(when["settlerId"])
-		"questDone":
+		"questDone", "delivered", "questTaken":
 			hero.progression.quests[when["questId"]] = {"progress": 0, "done": true}
+		"chapterDone":
+			for step: Dictionary in MainQuest.chapters()[int(when["chapter"]) - 1]["steps"]:
+				_make_so(step["when"], hero)
 		"choice":
 			hero.progression.quests[when["questId"]] = {"progress": 0, "done": true, "choice": when["option"]}
 		"relieved":
