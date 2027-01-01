@@ -23,7 +23,7 @@ func _init(of: JournalScreen) -> void:
 
 func fill() -> void:
 	var progression := GameState.progression
-	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals(), Gathering.day_of(GameState.world.steps), CrownDay.waiting(GameState))
+	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals(), Gathering.day_of(GameState.world.steps), CrownDay.waiting(GameState), Tales.leads(GameState))
 	followed = Journal.followed(progression, GameState.settlement, GameState.pack.items, CrownDay.lead(GameState))
 	# The choice starts on the thread followed.
 	journal.selected = maxi(0, rows.find_custom(func(row: Dictionary) -> bool: return row["id"] == followed))
@@ -69,6 +69,10 @@ func _threads() -> Array[Dictionary]:
 		# Mermaid" named the book's first as the latest).
 		out.append(list.note(Text.t("Done: 1 quest: %s.") % last[0] if kept.size() == 1 \
 				else (Text.t("Done: %d quests: %s.") if kept.size() <= 3 else Text.t("Done: %d quests, among them %s.")) % [kept.size(), ", ".join(last)]))
+	# What stays of each story told.
+	for tale in Tales.all():
+		if Tales.told(tale["id"], GameState):
+			out.append(list.note(tale["kept"]))
 	return out
 
 
