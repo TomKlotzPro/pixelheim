@@ -79,7 +79,7 @@ func _look_ahead(faced: Vector2i) -> Array:
 		var kind := interaction.things.takes(faced)
 		_look = [kind, _prompt_target(faced, kind), faced]
 		if kind == &"" and not (_look[1] as Rect2).has_area():
-			var by := interaction.things.at_hand()
+			var by := interaction.at_hand()
 			if by != Things.NOWHERE:
 				kind = interaction.things.takes(by)
 				_look = [kind, _prompt_target(by, kind), by]

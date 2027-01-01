@@ -9,6 +9,9 @@ extends Node
 ## Prompt's. What the hero steps on is picked up, and a shut gate they walk up
 ## to says what opens it. The screens E opens stand on the world.
 
+## So near, somebody is who E may have been meant for.
+const SOMEBODY := 3.0 * MapView.TILE
+
 var world: World
 var things := Things.new()
 var talks := Talks.new()
@@ -42,13 +45,17 @@ func interact() -> void:
 		if feature.interact(world, faced):
 			return
 	var beside: Dictionary = world.folk.beside()
-	var by := things.at_hand() if beside.is_empty() else Things.NOWHERE
+	var by := at_hand() if beside.is_empty() else Things.NOWHERE
 	if by != Things.NOWHERE:
 		world.player.turn(Vector2(by - world.player_cell))
-		things.use(things.takes(by), by)
-		return
+		if things.takes(by) != &"":
+			things.use(things.takes(by), by)
+			return
+		for feature in Features.all():
+			if feature.interact(world, by):
+				return
 	# Nobody and nothing at hand but their own animal.
-	if beside.is_empty() and world.pet != null and (world.pet.in_reach() or Ride.refuses(world.pet)):
+	if beside.is_empty() and for_pet():
 		world.pet.stroke()
 		return
 	# The Sunken Marsh's own reeds are scenery, in a ghost's sight: what can be
@@ -57,6 +64,23 @@ func interact() -> void:
 		world.messages.flash(Text.t("Rotten at the foot, every one. The sound reeds grow on dry grass, towards the village."))
 		return
 	talks.meet(beside)
+
+
+## What lies at hand on another side than they face (Things.at_hand); with their
+## animal by, whatever stands there at all: a board, a throne, go before a pat.
+func at_hand() -> Vector2i:
+	var by := things.at_hand()
+	if by == Things.NOWHERE and for_pet():
+		by = things.near(func(cell: Vector2i) -> bool: return things.takes(cell) != &"" or Features.all().any(func(feature: Feature) -> bool: return feature.prompt_at(world, cell) != null))
+	return by
+
+
+## Whether E is for their own animal: in reach, and with somebody a step or two
+## off only if they have turned to it.
+func for_pet() -> bool:
+	if world.pet == null or not (world.pet.in_reach() or Ride.refuses(world.pet)):
+		return false
+	return world.pet.faced() or not world.pet.get_tree().get_nodes_in_group("npcs").any(func(villager: Npc) -> bool: return not villager.away and villager.position.distance_to(world.player.position) < SOMEBODY)
 
 
 ## Whether E would do something with what stands on `cell`, and only facing it:
