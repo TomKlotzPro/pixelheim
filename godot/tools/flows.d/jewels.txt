@@ -1,0 +1,16 @@
+# The hero's jewel case at home (features/jewels): its flows, as in tools/flows.txt.
+# It stands in each of the four homes, one only, with what lies in it seen there.
+case-hut | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved jewels:1 --jewels garnet_ring,moon_pendant --at 9,7 --wait 0.3 --lang en | jewels=jewel_table garnet_ring,moon_pendant; 2 drawn; worn | rooms
+case-cottage | --map town_house --house-tier 2 --day 3 --hour 22:00 --improved jewels:1 --jewels all --at 9,7 --wait 0.3 --lang en | jewels=jewel_table .*; 25 drawn; worn | rooms
+case-manor | --map town_house --house-tier 3 --day 3 --hour 12:00 --improved jewels:2 --at 9,7 --wait 0.3 --lang en | jewels=jewel_mirror bare; 0 drawn; worn | rooms
+case-castle | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12:00 --improved jewels:3 --jewels all --seen crowned,crown:king --at 13,7 --wait 0.3 --lang en | jewels=jewel_case .*; 25 drawn; worn | rooms
+# E on it opens its page; the first E there only chooses, the next lays down
+# the one the hero wears, and the one after puts it on again.
+case-lay | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved jewels:1 --wear fang_necklace --at 9,8 --walk d --keys e,wait,e,e overflow --lang en | open=jewel_screen overflow=0 jewels=jewel_table fang_necklace; 1 drawn; worn | rooms
+case-wear | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved jewels:1 --wear fang_necklace --jewels moon_pendant --at 9,8 --walk d --keys e,wait,e,w,d,d,d,d,e overflow --lang fr large | open=jewel_screen overflow=0 jewels=jewel_table fang_necklace; 1 drawn; worn moon_pendant | rooms lang
+# The whole of the pack laid by E over and over in its list.
+case-list | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved jewels:1 --spare garnet_ring,bone_charm,lion_brooch --at 9,8 --walk d --keys e,wait,e,a,a,a,a,e,e,e overflow --lang en | open=jewel_screen overflow=0 jewels=jewel_table garnet_ring,bone_charm,lion_brooch; 3 drawn; worn | rooms
+# By the mouse: the first row's picture carried onto the case, and one off it
+# into the pack.
+case-drag-on | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved jewels:1 --spare lion_brooch --at 9,8 --walk d --keys e,wait --drag 690,153/500,200/340,300 overflow --lang en | open=jewel_screen overflow=0 jewels=jewel_table lion_brooch; 1 drawn; worn | rooms
+case-drag-off | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved jewels:1 --jewels band_of_grit --at 9,8 --walk d --keys e,wait --drag 120,159/500,200/900,300 overflow --lang en | open=jewel_screen overflow=0 jewels=jewel_table bare; 0 drawn; worn | rooms

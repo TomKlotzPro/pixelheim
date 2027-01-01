@@ -318,6 +318,7 @@ func test_long_names_keep_to_their_lists() -> void:
 		return counter])
 	screens.append(["town hall", func() -> Screen: return TownHallScreen.new()])
 	screens.append(["house stand", func() -> Screen: return StandScreen.new()])
+	screens.append(["house jewels", func() -> Screen: return JewelScreen.new()])
 	for mode: String in ["storage", "workbench", "trophies", "nook"]:
 		screens.append(["house " + mode, func() -> Screen:
 			var fixture: Screen = HomeScreen.new()
