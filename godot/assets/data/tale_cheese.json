@@ -1,0 +1,56 @@
+{
+  "about": "The cheese that got away (Tales; tale_last_bucket.json says how to read one). `chase` and `open` are played by features/tale_cheese.",
+  "id": "cheese",
+  "title": "The Cheese That Got Away",
+  "who": "villager_bram",
+  "when": [{"kind": "chapterDone", "chapter": 1}, {"kind": "townTier", "tier": 2}],
+  "order": 10,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "villager_bram",
+      "hours": [7, 18],
+      "lines": [
+        "The night of the fire, the dragon moved my best cheese. With one claw. It's been up by the shrine since, lying down.",
+        "A year, that's taken. It's ready. I only want somebody to help me stand it up."
+      ],
+      "choices": [
+        {"id": "yes", "label": "How heavy can a cheese be?", "line": "...Bring your back. And the other one, if you've a spare.", "to": "chase"},
+        {"id": "later", "label": "Another day", "line": "It's waited a year. It's the calmest of the two of us.", "to": ""}
+      ]
+    },
+    {
+      "id": "chase",
+      "do": "own",
+      "text": "Help Bram stand his cheese up, by the shrine",
+      "hint": "By daylight. It's only heavy, he says.",
+      "at": {"mapId": "town", "cell": [14, 12], "within": 2},
+      "hours": [6, 20]
+    },
+    {
+      "id": "open",
+      "do": "own",
+      "text": "Taste the cheese on the square, this evening",
+      "hint": "From nightfall, below the fountain. Somebody is lending a saw.",
+      "at": {"mapId": "town", "cell": [40, 33], "within": 2},
+      "hours": [19, 23]
+    }
+  ],
+  "talk": {
+    "chase": {"villager_bram": ["It's up by the shrine, in the cool. You take the left of it. I'll take the worrying."]},
+    "open": {
+      "villager_bram": ["This evening, on the square. I've told it you're coming."],
+      "kid_pip": ["It went THROUGH the washing. I've never been so happy."],
+      "settler_mira": ["That was my good sheet. It smells of cheese now. I've had worse guests."]
+    }
+  },
+  "after": {
+    "villager_bram": ["There's a new one lying by the shrine. Help me stand it up, would you? ...I'm joking. I'm not."],
+    "kid_pip": ["The goose says she won. She was nowhere near it. She says it was near her."],
+    "settler_tomas": ["Forty years that stone has stood on its corner, and nothing ever hit it. I feel we've arrived."],
+    "settler_mira": ["I've moved my washing line. An arm's length. We'll see who blinks."]
+  },
+  "kept": "Bram's cheese was stood up, briefly. It had a bit of dragon in it.",
+  "reward": {"xp": 160, "gold": 0, "item": "cheese_wheel"}
+}

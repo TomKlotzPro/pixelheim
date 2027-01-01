@@ -1,0 +1,24 @@
+# The Cheese That Got Away (features/tale_cheese): `name | harness arguments | expected | tags`.
+# Bram has it to tell, and « yes » puts the cheese by the shrine; « another day » asks again.
+cheese-asked | --map town --town-tier 2 --day 3 --hour 11:00 --tale cheese --talk-to villager_bram --keys e,wait,e,wait,wait,1,wait,e,wait | tale=cheese:chase.due open=none | town story
+cheese-put-off | --map town --town-tier 2 --day 3 --hour 11:00 --tale cheese --talk-to villager_bram --keys e,wait,e,wait,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
+# By the shrine Bram and the wheel wait; a save made there finds them again.
+cheese-waits | --map town --town-tier 2 --at 16,12 --day 3 --hour 11:00 --tale cheese:chase --wait 2 | tale=cheese:chase.due cheese=waits.* | town story
+# E heaves it up, and it goes.
+cheese-heaved | --map town --town-tier 2 --at 16,12 --day 3 --hour 11:00 --tale cheese:chase --walk u --keys e,wait,wait,wait,wait,wait,wait | cheese=rolls.* | town story
+# Run after well, it ends on the bridge, at every age; less well, elsewhere; and Bram's word goes on to the evening.
+cheese-caught | --map town --town-tier 4 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 1 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*caught | town story
+# (at the gate the stage is a whole screen from the bridge: it may be cleared already, so only the tale is asked for)
+cheese-gate | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.84 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits | town story
+cheese-river | --map town --town-tier 3 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.9 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*river | town story
+cheese-arms | --map town --town-tier 3 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.5 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*arms | town story
+# Nobody after it: it lies down and is by the shrine again.
+cheese-lost | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0 --wait 5 | tale=cheese:chase.due | town story
+# The evening: six strokes of the saw, a first slice to each of the three, a silence, and it is told.
+cheese-first-bram | --map town --town-tier 2 --at 40,33 --day 3 --hour 20:30 --tale cheese:open --walk u --keys e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,wait,wait,e,wait,wait,1,wait,wait,e,wait --wait 11 | tale=cheese:told cheese=table.done.6.bram.* | town story night
+cheese-first-dragon | --map town --town-tier 3 --at 40,33 --day 3 --hour 20:30 --tale cheese:open --walk u --keys e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,wait,wait,e,wait,wait,down,down,wait,e,wait,wait,e,wait --wait 11 | tale=cheese:told cheese=table.done.6.dragon.* | town story night
+cheese-first-goose | --map town --town-tier 4 --at 40,33 --day 3 --hour 20:30 --tale cheese:open --walk u --keys e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,wait,wait,e,wait,wait,down,down,down,wait,e,wait,wait,e,wait --wait 11 | tale=cheese:told cheese=table.done.6.goose.* | town story night
+# The Cheese Roll, as often as one likes, with Pip, or with half the village on the sixth of a season; the slate says who laid hands on it.
+cheese-roll | --map town --town-tier 3 --at 15,12 --day 3 --hour 09:00 --tale cheese:told --cheese 1 --wait 2 | cheese=.*best.[1-9].* | town story
+cheese-roll-day | --map town --town-tier 3 --at 15,12 --day 6 --hour 09:00 --tale cheese:told --cheese 1 --wait 2 | cheese=.*best.[1-9].* | town story
+cheese-slate | --map town --town-tier 3 --at 65,19 --day 3 --hour 11:00 --tale cheese:told --walk u --keys e,wait | plate=Hands.* | town story
