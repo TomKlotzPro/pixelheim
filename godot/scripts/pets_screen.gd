@@ -328,7 +328,7 @@ func _show_view() -> void:
 		return
 	var art := Pets.sheet(one["id"], one["age"], one["coat"])
 	var said := FigureArt.about(art["sheet"])
-	var alive := _live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", minf(ALIVE, floorf(ROOM * Book.PX / float(said["body"][3]))))
+	var alive := _live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", ALIVE if tab == LITTLE else close_on(one["id"], one["coat"]))
 	Pet.script_of(one["id"]).adorn(alive, one["age"], one["coat"])
 	if one["name"] != "" and field == null:
 		on.add_child(Book.line(one["name"], Vector2(AGES_AT.x, 122), 26, UiStyle.INK, true, "center"))
@@ -370,6 +370,16 @@ func _ages(on: Control, one: Dictionary) -> void:
 		drawn.position = Vector2(roundf(x), AGES_AT.y * Book.PX - picture.get_height() * SMALL)
 		on.add_child(drawn)
 		x += (picture.get_width() + gap) * SMALL
+
+
+## How close `id` is drawn on its straw, its five ages alike, so that it grows
+## there as it does out in the world: as close as the whole of its last one has
+## room for under the rafters.
+static func close_on(id: String, coat_id: String) -> float:
+	var art := Pets.sheet(id, Pets.AGES - 1, coat_id)
+	var frames := Figures.frames(art)
+	var tall := FigureArt.GROUND - Ink.crown(frames, [Figures.pick(frames, "idle", "down")], Vector2(0, Figures.lift(art)))
+	return clampf(floorf(ROOM * Book.PX / tall), 1.0, ALIVE)
 
 
 ## `id` at `age` standing, cut to what is drawn of it.

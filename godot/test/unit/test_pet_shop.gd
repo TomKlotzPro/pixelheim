@@ -124,3 +124,11 @@ func _press(code: Key, letter := 0) -> void:
 	key.unicode = letter
 	key.pressed = true
 	get_viewport().push_input(key)
+
+
+func test_it_grows_on_its_straw_and_never_over_the_rafters() -> void:
+	for kind: Dictionary in Pets.data()["kinds"]:
+		var id: String = kind["id"]
+		var close := PetsScreen.close_on(id, kind["coats"][0]["id"])
+		var tall: Array = range(2, Pets.AGES).map(func(age: int) -> float: return PetsScreen._body(id, age, kind["coats"][0]["id"]).get_height() * close)
+		assert_between(tall[2], tall[0], PetsScreen.ROOM * Book.PX + close * FigureArt.GROUND, id)

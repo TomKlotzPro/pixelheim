@@ -97,8 +97,8 @@ func _open() -> void:
 		bodies.append(_body(age))
 	bodies[1].hide()
 	var tall := -Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset)
-	near = minf(CLOSE, floorf((STANDS - TOPMOST) / tall))
-	feet.y = minf(feet.y + tall * near / 2.0, STANDS)
+	near = minf(CLOSE, floorf((STANDS - TOPMOST) / (tall + FigureArt.GROUND)))
+	feet.y = minf(feet.y + tall * near / 2.0, STANDS - FigureArt.GROUND * near)
 	for body in bodies:
 		body.position = feet
 		body.scale = Vector2.ONE * near

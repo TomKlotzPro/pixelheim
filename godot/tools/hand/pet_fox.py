@@ -240,7 +240,7 @@ AGES = (
 # little one yet, beside its brush; the last one's are a fan.
 FAN = {2: ((64, 11, .6),),
        3: ((6, 25, 1.05), (38, 28, 1.1), (71, 27, 1)),
-       4: ((-15, 35, 1), (5, 36, 1), (24, 42, 1), (41, 46, 1), (57, 48, 1), (73, 47, 1), (90, 41, .95))}
+       4: ((-15, 35, 1), (5, 36, 1), (24, 41, 1), (41, 43, 1), (57, 43.5, 1), (73, 43, 1), (90, 39, .95))}
 NEST = 1.02, -6, 0
 BEHIND = {2: (), 3: (1,), 4: (1, 3, 5)}  # those of them that show between the others
 ALIGHT = {2: (), 3: (2,), 4: range(7)}  # and those that have caught: the first of them, then all
@@ -363,7 +363,7 @@ class Fox(Dog):
                 u = abs(at - mid) / max(half, .1) + .5 * t
                 self.spark(at, round(y - up), 4 if u < .5 else 3 if u < .85 else 2 if u < 1.2 else 1)
         if round(beat) % 4 == 1:  # a spark off it
-            self.spark(round(x + 1), round(y - high - 3), 2)
+            self.spark(round(x + 1), round(y - high - 2), 2)
 
     def spark(self, x, y, tone):
         c = self.s.c
