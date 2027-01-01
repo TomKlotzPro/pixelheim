@@ -159,10 +159,17 @@ func _asked_again(world: World) -> bool:
 
 # --- The harness --------------------------------------------------------------------------
 
-## `--den` plays the trial under way as somebody good at it would (`play`), or
-## `badly` once first, so many seconds at the most.
+## `--den` plays the trial under way as somebody good at it would (`well`), or
+## `badly` once first, so many seconds at the most; `again`: E beside Nell.
 func step_den(h: Harness) -> void:
 	const MOST_S := 40.0
+	if h.flags.value("--den") == "again":
+		h.world.player.position = Guards.one(h.world, NightGuard.NELL).position + Vector2(0, MapView.TILE)
+		h.world.player.face(Vector2.UP)
+		await h.get_tree().physics_frame
+		await h.get_tree().physics_frame
+		h.world.interaction.interact()
+		return
 	_see_to(h.world)
 	var since := GameClock.played()
 	while is_instance_valid(trial) and trial.is_inside_tree() and not trial.is_queued_for_deletion() and GameClock.played() - since < MOST_S:

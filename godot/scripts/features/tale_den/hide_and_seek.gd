@@ -14,6 +14,8 @@ const LID := Color("1c1a30")
 const GIGGLES := 3.6 * 16
 const EVERY_S := 2.6
 const APART := 15
+## Walked into, one is found as well: the boards on the square keep E for themselves.
+const TOUCH := 17.0
 
 var world: World
 var first := not Tales.told(NightGuard.ID, GameState)
@@ -139,6 +141,9 @@ func _physics_process(delta: float) -> void:
 	for i in found.size():
 		found[i].go(_trail[mini(APART * (i + 1), _trail.size() - 1)], delta)
 	_tick += delta
+	for place: String in behind.keys():
+		if feet.distance_to(behind[place].position) < TOUCH:
+			_find(place)
 	for place: String in behind:
 		var child: Hider = behind[place]
 		var at := _behind(place)
@@ -170,9 +175,14 @@ func interact(cell: Vector2i) -> bool:
 	var place := NightGuard.place_at(cell)
 	if place == "":
 		return false
-	if not behind.has(place):
+	if behind.has(place):
+		_find(place)
+	else:
 		world.fx.say(Guards.cry("nobody"), world.player.position + Player.OVER)
-		return true
+	return true
+
+
+func _find(place: String) -> void:
 	var child: Hider = behind[place]
 	behind.erase(place)
 	if goose != null and NightGuard.HIDERS[who[place]]["tell"] == "goose":
@@ -185,7 +195,6 @@ func interact(cell: Vector2i) -> bool:
 	world.fx.say(Guards.cry("found", found.size() - 1), child.position + Vector2(0, -44))
 	if behind.is_empty():
 		_all_found()
-	return true
 
 
 func _all_found() -> void:

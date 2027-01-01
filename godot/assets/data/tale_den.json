@@ -22,13 +22,13 @@
         {
           "id": "please",
           "label": "\"Please\"",
-          "line": "That's manners. That's not a password. You'll have to do the three trials. Nell's at the well. She has rules.",
+          "line": "It WAS please. Too many people said it. It's changed. It's the three trials, then. Nell has rules.",
           "to": "stones"
         },
         {
           "id": "seen",
           "label": "\"I can see you, Pip\"",
-          "line": "No you can't. And that's not it either. It's the trials, then. Nell's at the well. She has rules.",
+          "line": "No you can't. ...And it WAS that, on Monday. It's changed. It's the three trials, then. Nell has rules.",
           "to": "stones"
         }
       ]
@@ -93,7 +93,7 @@
   ],
   "talk": {
     "stones": {
-      "kid_pip": ["I did it in one go! I only died four times."],
+      "kid_pip": ["This is the end bit. I'm guarding it. Nobody's ever got this far except me, and I walked round."],
       "kid_nell": ["Pale stones only. The rest is lava. You start at the well. If you die, you go back and you're alive again. That's science."]
     },
     "feather": {
@@ -103,7 +103,8 @@
     "watch": {
       "kid_pip": ["I can stay up ALL night. Wait till it's dark and I'll show you."],
       "kid_nell": ["You can't guard a village that can see you. We start when it's dark. Bring a serious face."]
-    }
+    },
+    "count": {"kid_pip": ["I did it in one go too! I only died four times."]}
   },
   "after": {
     "kid_pip": ["I stayed up all night! Ask Nell. Don't ask Nell.", "The password's changed. I can't tell you what to. I've forgotten what to."],

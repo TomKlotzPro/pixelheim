@@ -53,16 +53,16 @@ static func safe(cell: Vector2i, sunk := {}) -> bool:
 ## pixels, who does stands: enough for a boot or a tuft to show. All of them are
 ## there from the Village on.
 const PLACES := {
-	"well": [Vector2i(33, 31), Vector2(12, 0)],
-	"lamp": [Vector2i(31, 30), Vector2(0, 0)],
-	"log": [Vector2i(29, 31), Vector2(3, -2)],
-	"chest": [Vector2i(26, 30), Vector2(-5, -3)],
-	"notices": [Vector2i(36, 21), Vector2(4, -2)],
-	"wanted": [Vector2i(47, 22), Vector2(-4, -2)],
-	"cask": [Vector2i(28, 18), Vector2(5, -4)],
-	"bench": [Vector2i(31, 26), Vector2(-4, -3)],
-	"bed": [Vector2i(59, 30), Vector2(6, -5)],
-	"far_lamp": [Vector2i(49, 30), Vector2(0, 0)],
+	"well": [Vector2i(33, 31), Vector2(12, -9)],
+	"lamp": [Vector2i(31, 30), Vector2(0, -3)],
+	"hall_lamp": [Vector2i(34, 18), Vector2(0, -3)],
+	"chest": [Vector2i(26, 30), Vector2(-5, -8)],
+	"notices": [Vector2i(36, 21), Vector2(4, -8)],
+	"wanted": [Vector2i(47, 22), Vector2(-4, -8)],
+	"cask": [Vector2i(28, 18), Vector2(5, -8)],
+	"bench": [Vector2i(31, 26), Vector2(-4, -8)],
+	"bed": [Vector2i(59, 30), Vector2(6, -8)],
+	"far_lamp": [Vector2i(49, 30), Vector2(0, -3)],
 }
 ## Who hides, as they are drawn, and what gives each away: a boot or a tuft in
 ## plain sight, a head that comes up to look, a giggle as one passes, the goose.
@@ -124,8 +124,8 @@ static func seen(stared: float, moving: bool, far: float) -> bool:
 ## their own lives, and no cell for one out of sight.
 const STANDS := {
 	"ask": {PIP: ["town", Vector2i(31, 30), "down"]},
-	"stones": {PIP: ["town", Vector2i(12, 34), "right"], NELL: ["town", Vector2i(30, 35), "up"]},
-	"count": {PIP: ["town", Vector2i(12, 34), "right"], NELL: ["town", Vector2i(15, 35), "up"]},
+	"stones": {PIP: ["town", Vector2i(11, 33), "right"], NELL: ["town", Vector2i(30, 35), "up"]},
+	"count": {PIP: ["town", Vector2i(11, 33), "right"], NELL: ["town", Vector2i(15, 35), "up"]},
 	"seek": {PIP: [], NELL: []},
 	"feather": {PIP: ["town", Vector2i(51, 32), "right"], NELL: ["town", Vector2i(51, 31), "right"]},
 	"swear": {PIP: [ROOM, Vector2i(5, 5), "right"], NELL: [ROOM, Vector2i(7, 5), "left"]},

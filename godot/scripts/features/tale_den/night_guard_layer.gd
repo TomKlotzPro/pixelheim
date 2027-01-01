@@ -8,8 +8,8 @@ const HATCH := Vector2i(43, 20)
 ## Where each drawing hangs on the den's wall: the middle of its foot, in the
 ## room's pixels, and how far up.
 const HANGS := {
-	"oath": Vector2(44, 32), "sea": Vector2(59, 32), "forge": Vector2(74, 32), "keep": Vector2(44, 44), "frost": Vector2(59, 44), "dragon": Vector2(74, 44),
-	"crown": Vector2(163, 32), "badge": Vector2(167, 45),
+	"oath": Vector2(44, 37), "sea": Vector2(59, 38), "forge": Vector2(74, 37), "keep": Vector2(44, 51), "frost": Vector2(59, 52), "dragon": Vector2(74, 51),
+	"crown": Vector2(162, 38), "badge": Vector2(150, 47),
 }
 
 

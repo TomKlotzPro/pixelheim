@@ -26,4 +26,4 @@ den-watch | --map town_den --town-tier 2 --day 3 --hour 22:00 --tale den:watch -
 den-hatch-shut | --map town --town-tier 2 --day 3 --hour 12:00 --at 43,21 --walk u --keys e,wait | map=town open=none | town story rooms
 # Told: what charcoal has of the hero, and Nell plays again at dusk.
 den-told | --map town_den --town-tier 4 --day 9 --hour 12:00 --seen crowned --tale den:told | den=drawn:oath,crown | story rooms
-den-again | --map town --town-tier 4 --day 9 --hour 18:00 --tale den:told --talk-to kid_nell --keys esc,wait,e,wait,e,wait,down,wait,e,wait,wait | den=seek:counts.* | town story night
+den-again | --map town --town-tier 4 --day 9 --hour 18:00 --tale den:told --den again --keys e,wait,down,wait,e,wait,wait | den=seek:counts.* | town story night

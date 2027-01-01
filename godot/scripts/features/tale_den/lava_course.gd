@@ -34,12 +34,21 @@ func _ready() -> void:
 			if kind == ".":
 				continue
 			var stone := WorldArt.sprite("tale_den", "goal" if kind in ["S", "G"] else _look(cell))
-			stone.position = MapView.center(cell) + Vector2(0, 4)
+			stone.position = MapView.center(cell) + Vector2(0, 1)
 			stone.add_to_group("decor")
 			world.view.ground.add_child(stone)
 			stone.modulate.a = 0.0
 			stone.create_tween().tween_property(stone, "modulate:a", 1.0, 0.3).set_delay(along * 0.03)
 			_stones[cell] = stone
+	_clear()
+
+
+## Whoever stands on the course steps down to the bank to watch.
+func _clear() -> void:
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		var at := NightGuard.FROM - villager.cell
+		if not villager.away and -at.y in [0, 1] and at.x in range(NightGuard.LANES[0].length()) and villager.data["id"] not in [NightGuard.PIP, NightGuard.NELL]:
+			villager.gather_at = Vector2i(villager.cell.x, NightGuard.FROM.y + 2)
 
 
 static func _look(cell: Vector2i) -> String:
@@ -194,6 +203,9 @@ func _hold(held: bool) -> void:
 
 
 func _exit_tree() -> void:
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if is_instance_valid(world) and world.is_inside_tree() else []:
+		if villager.gather_at.y == NightGuard.FROM.y + 2 and villager.data["id"] not in [NightGuard.PIP, NightGuard.NELL]:
+			villager.gather_at = Npc.NOWHERE
 	if is_instance_valid(world) and is_instance_valid(world.player):
 		world.player.modulate = Color.WHITE
 		_hold(false)
