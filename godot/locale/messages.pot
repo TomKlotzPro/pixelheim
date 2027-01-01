@@ -21716,6 +21716,610 @@ msgstr ""
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr ""
 
+#: assets/data/loads.json
+msgid "(A smaller box. On it, in the same hand: \"There. Now somebody has lost.\")"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "(Nineteen keys, and a note: \"One of these opens the box.\")"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "A bath, for the pass. Eleven winters, and they've never had one. You'll notice."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "A door! Now people can knock, and I can be out."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Aldric wanted something that makes people slow down. It's nine feet long."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Asleep in a shawl. Nine years I've waited for a colleague like that."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Aunt Berthe again. She's told the sea. Now she'd like somebody ruder."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Bees. They're asleep. I told them you were a tree."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Broken! Good. It never did listen."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Bzzz!"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Ana's hen to Old Hessa"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Ana's piglet to Bertil"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Bertil's bees to Old Pike"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Bram's hen to Odile's geese"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Hilda's bell to the harbour"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Hilda's stove to Ana"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Maren's old mattress to Brann"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Maren's soup to Wren"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Mira's carpet to the hall"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Odile's fiercest goose to Gunnar"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Sela's cake up to the shrine"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry Vex's box to the Mayor"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry a bath up to the Frostgate"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry a birthday cake to Dagny"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry a cello to Bertil"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry a front door to Mabel"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry a mirror over the sea to Vesna"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry a mirror to Marta's"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry hot pies over the sea to Black Agatha"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry one of Odile's geese to Maren"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry six hot pies to Maren"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry six hot pies to the miners"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry the Mayor's bust to Maren"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry the Mayor's clock to Ola"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry the Mayor's iron box to Greyhold"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Carry three bottles to Rook"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Clink."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Cluck!"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Cold. The horses never complain. I'll learn from the horses."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Cold. We'll say we stole them. They'll taste better."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Cold. We'll warm them over Dagny's temper."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Cold. You came the long way round, then. So did I, once."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Company at last. They talk all day, and not one of them wants to cross."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Crack."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Crash."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Dong."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Eleven years. I'd stopped looking up."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Every step cools it. Straight there pays best."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "For %s, %s. %d gold and a thanks."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "For Wren, who'll say the horses eat first. Say they have."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "For pirates. I've been robbed by people with worse manners."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "For the day shift. If they get there cold I'll hear about it. I'll hear it from here."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Forty geese and one hen. She's already in charge."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Glass, for Marta. Looking is free. Don't tell anybody I said so."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "He finds truffles. So far he's found my shoes. Let him sleep."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "He's sent me his head. I'll stand it against the door. It slams."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Heavy: slower, and no rolling. A dragon wouldn't notice."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Higher. I want to see who lives up here."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Honk!"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Hot pies. Over open sea. Gentlemen, hats off."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Hot water. In the snow. Gunnar will have to take his hat off."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Hot. I'd give it to the horses. ...I'm not going to give it to the horses."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "I borrowed it eleven years ago. Say I was just about to bring it back."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "I can see my house from up here. It wants painting."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "I knit what I see. So far it's mostly your neck."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "I was angry the day I made that one. You can see it in the corners."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "I've been carried by worse. I married him."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "IT TICKS! ...(Quietly.) It ticks. Nobody's ever going to hear it. It's lovely."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "IT'S STOPPED! Never mind. Now I'm right twice a day. Brin says that's an improvement."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "If he's rude I'm staying a week."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "In my day one had two horses."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Is that a mountain, or is it showing off?"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It breaks. Don't roll, and don't get hit."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It came by way of the stalls. I heard it from here."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It has a flat note in it now. I've filed it. Under \"Fog, moods of\"."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It has always run eleven minutes late. So has Ola. They'll be very happy."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It has forty years of me in it. Tell him to beat it first."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It has ideas of its own. If it gets down, walk into it."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It leans. So does the shrine. They'll look well together."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It says not to open it. It says so twice."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It swings round when you turn. Mind the corners."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It was heavier to leave than to carry. It's on your back again."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's Dagny's birthday. Don't say so. She'd cancel it."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's a stove. It's iron. That's all there is to say about it."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's a wedding cake. Nobody's getting married. Hessa says one ought to be ready."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's been through a hedge. It's still softer than a Tuesday."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's chipped. Good. I don't trust anything that isn't."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's dented. So is Gunnar. They'll fit."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's for fog. It doesn't ring unless you fall over. So don't."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's lost a string. It lost a branch on that side, too."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's my good side. You'll find it goes all the way round."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "It's scratched. Good. It looks as if it held."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Mabel has a doorway. She's had it for years. This is the rest of it."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Magnificent. They'll all wipe their feet, and nobody will dare come in."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Mind the puddle. I said mind it."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Mud to the ears, and he found a mushroom on the way. He's hired."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "No rolling. There's a lady up there."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Nobody opened it? On THIS road? I'm nearly hurt for them."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Not a scratch. Now I've twice the candles and half the work."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Not opened! That's ten crowns I owe Vex. I had such hopes of you."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Not to be opened. You'll want to. I've written it twice."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Oink!"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Once for fog, twice for fire, three times for Ola."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "One aunt, seated, dry. I've a column for that. ...I have NOT got a column for that."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "One mattress. I'll draw lots for it. I'll draw them myself."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "One, two... three. Well. I don't know what comes after that."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Opened. That's ten crowns Vex owes me. One can count on you."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Plop."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Put it there. No, there. No. Where it was."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Seven years' bad luck, and you carried most of it here yourself. Sit down."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She bit a wolf. The wolves have asked me to send her away."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She came in cross, so I gave her my chair. I've only the one chair."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She got down, didn't she? They all like to look at the flowers first."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She looked at me, then at the shrine. I believe she's staying."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She looked at the pass, and the pass looked away. She'll do."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She made it herself. It came to me with a face already in it. She'll know whose."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She thinks she's a goose. She won't hear otherwise, and not from me."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She told me to sit up straight. Fifty years up here, and I sat up straight."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She's been for a walk, and she's telling the whole hill."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She's been walking about on her own up there. Nothing dared stop her."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She's called Madam. Whatever you do, don't let her see any flowers."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She's company, not a dinner. It's written on her ribbon."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She's given me a list. It begins with your knees."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "She's taken my chair. Good. I was tired of winning."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Somebody left it instead of paying. Bertil says he knew the tree."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Still hot! Lads! ...One each. ONE. Put that back."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Still hot. Sit down. You're the visitors."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "TO THE GUARD. Contents: none of your business. Kindly, the Mayor."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Take Bram's aunt to see the sea"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Take Bram's aunt up to Morvax"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Take Old Hessa her ladder back"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "That cloud's been following us since the gate."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "That's my aunt Berthe. She'd like to see the sea, and tell it what she thinks."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "That's the old spruce by the ford. It always did have a voice."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "The nose is gone. He looks as if he's listening at last."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "There's a dent. It looks a bit like you. I'll keep it."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "There's straw in your hair. So you've been introduced."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "They're for Maren's visitors. She hasn't got any. Tell her she has now."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "They're in a mood. So am I. We'll get on."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Three floors, and all of them level. Now I only need two people."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Three. He'll count them. He has never once got to three."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Twang."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Two, and a smell. That's about what I expected of today."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Well!"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Who told you? ...Three floors. That's two more than the mine office."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Whump."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "You breathe very loudly."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "You opened it? Good. I'm not allowed to. What's in it?"
+msgstr ""
+
+#: assets/data/loads.json
+msgid "You've dusted every stall in the village with it. It looks loved."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Your back is taken. One at a time."
+msgstr ""
+
+#: assets/data/loads.json
+msgid "Your hair wants cutting. I've the time, and the view."
+msgstr ""
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr ""

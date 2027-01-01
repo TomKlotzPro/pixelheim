@@ -21716,6 +21716,610 @@ msgstr "Vous aviez une heure d'avance sur moi. J'ai pris une soupe en route, et 
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr "C'est vous, la poste ? Je marche dans vos pas depuis ce matin. Vous prenez les flaques bien droit."
 
+#: assets/data/loads.json
+msgid "(A smaller box. On it, in the same hand: \"There. Now somebody has lost.\")"
+msgstr "(Une boîte plus petite. Dessus, de la même main : « Voilà. Quelqu'un a perdu. »)"
+
+#: assets/data/loads.json
+msgid "(Nineteen keys, and a note: \"One of these opens the box.\")"
+msgstr "(Dix-neuf clefs, et un mot : « L'une d'elles ouvre la caisse. »)"
+
+#: assets/data/loads.json
+msgid "A bath, for the pass. Eleven winters, and they've never had one. You'll notice."
+msgstr "Une baignoire, pour le col. Onze hivers, et ils n'en ont jamais eu. Vous verrez."
+
+#: assets/data/loads.json
+msgid "A door! Now people can knock, and I can be out."
+msgstr "Une porte ! Les gens vont pouvoir frapper, et moi, être sortie."
+
+#: assets/data/loads.json
+msgid "Aldric wanted something that makes people slow down. It's nine feet long."
+msgstr "Aldric voulait quelque chose qui fasse ralentir les gens. Il fait trois mètres."
+
+#: assets/data/loads.json
+msgid "Asleep in a shawl. Nine years I've waited for a colleague like that."
+msgstr "Il dort dans un châle. Neuf ans que j'attends un collègue pareil."
+
+#: assets/data/loads.json
+msgid "Aunt Berthe again. She's told the sea. Now she'd like somebody ruder."
+msgstr "Encore tante Berthe. La mer a compris. Elle voudrait quelqu'un de plus grossier."
+
+#: assets/data/loads.json
+msgid "Bees. They're asleep. I told them you were a tree."
+msgstr "Des abeilles. Elles dorment. Je leur ai dit que vous étiez un arbre."
+
+#: assets/data/loads.json
+msgid "Broken! Good. It never did listen."
+msgstr "Cassé ! Tant mieux. Il n'a jamais rien voulu entendre."
+
+#: assets/data/loads.json
+msgid "Bzzz!"
+msgstr "Bzzz !"
+
+#: assets/data/loads.json
+msgid "Carry Ana's hen to Old Hessa"
+msgstr "Portez la poule d'Ana à la vieille Hessa"
+
+#: assets/data/loads.json
+msgid "Carry Ana's piglet to Bertil"
+msgstr "Portez le porcelet d'Ana à Bertil"
+
+#: assets/data/loads.json
+msgid "Carry Bertil's bees to Old Pike"
+msgstr "Portez les abeilles de Bertil au vieux Pike"
+
+#: assets/data/loads.json
+msgid "Carry Bram's hen to Odile's geese"
+msgstr "Portez la poule de Bram chez les oies d'Odile"
+
+#: assets/data/loads.json
+msgid "Carry Hilda's bell to the harbour"
+msgstr "Portez la cloche de Hilda au port"
+
+#: assets/data/loads.json
+msgid "Carry Hilda's stove to Ana"
+msgstr "Portez le poêle de Hilda chez Ana"
+
+#: assets/data/loads.json
+msgid "Carry Maren's old mattress to Brann"
+msgstr "Portez le vieux matelas de Maren à Brann"
+
+#: assets/data/loads.json
+msgid "Carry Maren's soup to Wren"
+msgstr "Portez la soupe de Maren à Wren"
+
+#: assets/data/loads.json
+msgid "Carry Mira's carpet to the hall"
+msgstr "Portez le tapis de Mira à la mairie"
+
+#: assets/data/loads.json
+msgid "Carry Odile's fiercest goose to Gunnar"
+msgstr "Portez la plus féroce des oies d'Odile à Gunnar"
+
+#: assets/data/loads.json
+msgid "Carry Sela's cake up to the shrine"
+msgstr "Portez le gâteau de Sela au sanctuaire"
+
+#: assets/data/loads.json
+msgid "Carry Vex's box to the Mayor"
+msgstr "Portez la boîte de Vex au maire"
+
+#: assets/data/loads.json
+msgid "Carry a bath up to the Frostgate"
+msgstr "Portez une baignoire à la Porte-Givre"
+
+#: assets/data/loads.json
+msgid "Carry a birthday cake to Dagny"
+msgstr "Portez un gâteau d'anniversaire à Dagny"
+
+#: assets/data/loads.json
+msgid "Carry a cello to Bertil"
+msgstr "Portez un violoncelle à Bertil"
+
+#: assets/data/loads.json
+msgid "Carry a front door to Mabel"
+msgstr "Portez une porte d'entrée à Mabel"
+
+#: assets/data/loads.json
+msgid "Carry a mirror over the sea to Vesna"
+msgstr "Portez un miroir à Vesna, par la mer"
+
+#: assets/data/loads.json
+msgid "Carry a mirror to Marta's"
+msgstr "Portez un miroir chez Marta"
+
+#: assets/data/loads.json
+msgid "Carry hot pies over the sea to Black Agatha"
+msgstr "Portez des tourtes chaudes à Agathe la Noire, par la mer"
+
+#: assets/data/loads.json
+msgid "Carry one of Odile's geese to Maren"
+msgstr "Portez une des oies d'Odile à Maren"
+
+#: assets/data/loads.json
+msgid "Carry six hot pies to Maren"
+msgstr "Portez six tourtes chaudes à Maren"
+
+#: assets/data/loads.json
+msgid "Carry six hot pies to the miners"
+msgstr "Portez six tourtes chaudes aux mineurs"
+
+#: assets/data/loads.json
+msgid "Carry the Mayor's bust to Maren"
+msgstr "Portez le buste du maire à Maren"
+
+#: assets/data/loads.json
+msgid "Carry the Mayor's clock to Ola"
+msgstr "Portez l'horloge du maire à Ola"
+
+#: assets/data/loads.json
+msgid "Carry the Mayor's iron box to Greyhold"
+msgstr "Portez la caisse du maire à Greyhold"
+
+#: assets/data/loads.json
+msgid "Carry three bottles to Rook"
+msgstr "Portez trois bouteilles à Rook"
+
+#: assets/data/loads.json
+msgid "Clink."
+msgstr "Cling."
+
+#: assets/data/loads.json
+msgid "Cluck!"
+msgstr "Cot !"
+
+#: assets/data/loads.json
+msgid "Cold. The horses never complain. I'll learn from the horses."
+msgstr "Froide. Les chevaux ne se plaignent jamais. Je vais prendre exemple sur les chevaux."
+
+#: assets/data/loads.json
+msgid "Cold. We'll say we stole them. They'll taste better."
+msgstr "Froides. On dira qu'on les a volées. Elles auront meilleur goût."
+
+#: assets/data/loads.json
+msgid "Cold. We'll warm them over Dagny's temper."
+msgstr "Froides. On les réchauffera sur l'humeur de Dagny."
+
+#: assets/data/loads.json
+msgid "Cold. You came the long way round, then. So did I, once."
+msgstr "Froides. Vous avez pris le chemin le plus long. Moi aussi, autrefois."
+
+#: assets/data/loads.json
+msgid "Company at last. They talk all day, and not one of them wants to cross."
+msgstr "Enfin de la compagnie. Elles parlent toute la journée, et aucune ne veut traverser."
+
+#: assets/data/loads.json
+msgid "Crack."
+msgstr "Crac."
+
+#: assets/data/loads.json
+msgid "Crash."
+msgstr "Crac."
+
+#: assets/data/loads.json
+msgid "Dong."
+msgstr "Dong."
+
+#: assets/data/loads.json
+msgid "Eleven years. I'd stopped looking up."
+msgstr "Onze ans. J'avais cessé de lever les yeux."
+
+#: assets/data/loads.json
+msgid "Every step cools it. Straight there pays best."
+msgstr "Chaque pas refroidit. Au plus court, ça paie mieux."
+
+#: assets/data/loads.json
+msgid "For %s, %s. %d gold and a thanks."
+msgstr "Pour %s, %s. %d or et un merci."
+
+#: assets/data/loads.json
+msgid "For Wren, who'll say the horses eat first. Say they have."
+msgstr "Pour Wren, qui dira que les chevaux mangent d'abord. Dites que c'est fait."
+
+#: assets/data/loads.json
+msgid "For pirates. I've been robbed by people with worse manners."
+msgstr "Pour des pirates. J'ai connu des voleurs moins bien élevés."
+
+#: assets/data/loads.json
+msgid "For the day shift. If they get there cold I'll hear about it. I'll hear it from here."
+msgstr "Pour l'équipe de jour. Si elles arrivent froides, je le saurai. Je l'entendrai d'ici."
+
+#: assets/data/loads.json
+msgid "Forty geese and one hen. She's already in charge."
+msgstr "Quarante oies et une poule. C'est déjà elle qui commande."
+
+#: assets/data/loads.json
+msgid "Glass, for Marta. Looking is free. Don't tell anybody I said so."
+msgstr "Du verre, pour Marta. Regarder est gratuit. Ne répétez pas que j'ai dit ça."
+
+#: assets/data/loads.json
+msgid "He finds truffles. So far he's found my shoes. Let him sleep."
+msgstr "Il trouve des truffes. Pour l'instant, il a trouvé mes chaussures. Laissez-le dormir."
+
+#: assets/data/loads.json
+msgid "He's sent me his head. I'll stand it against the door. It slams."
+msgstr "Il m'envoie sa tête. Je vais en caler la porte. Elle claque."
+
+#: assets/data/loads.json
+msgid "Heavy: slower, and no rolling. A dragon wouldn't notice."
+msgstr "C'est lourd : moins vite, et pas de roulade. Un dragon ne sentirait rien."
+
+#: assets/data/loads.json
+msgid "Higher. I want to see who lives up here."
+msgstr "Plus haut. Je veux voir qui habite par ici."
+
+#: assets/data/loads.json
+msgid "Honk!"
+msgstr "Honk !"
+
+#: assets/data/loads.json
+msgid "Hot pies. Over open sea. Gentlemen, hats off."
+msgstr "Des tourtes chaudes. En pleine mer. Messieurs, chapeau bas."
+
+#: assets/data/loads.json
+msgid "Hot water. In the snow. Gunnar will have to take his hat off."
+msgstr "De l'eau chaude. Dans la neige. Gunnar va devoir ôter son bonnet."
+
+#: assets/data/loads.json
+msgid "Hot. I'd give it to the horses. ...I'm not going to give it to the horses."
+msgstr "Chaude. Je devrais la donner aux chevaux. …Je ne vais pas la donner aux chevaux."
+
+#: assets/data/loads.json
+msgid "I borrowed it eleven years ago. Say I was just about to bring it back."
+msgstr "Je l'ai empruntée il y a onze ans. Dites que j'allais justement la rendre."
+
+#: assets/data/loads.json
+msgid "I can see my house from up here. It wants painting."
+msgstr "Je vois ma maison d'ici. Elle a besoin de peinture."
+
+#: assets/data/loads.json
+msgid "I knit what I see. So far it's mostly your neck."
+msgstr "Je tricote ce que je vois. Pour l'instant, c'est surtout votre nuque."
+
+#: assets/data/loads.json
+msgid "I was angry the day I made that one. You can see it in the corners."
+msgstr "J'étais en colère le jour où j'ai fait celui-là. Ça se voit dans les coins."
+
+#: assets/data/loads.json
+msgid "I've been carried by worse. I married him."
+msgstr "On m'a déjà portée plus mal que ça. Je l'ai épousé."
+
+#: assets/data/loads.json
+msgid "IT TICKS! ...(Quietly.) It ticks. Nobody's ever going to hear it. It's lovely."
+msgstr "ELLE FAIT TIC‑TAC ! …(Tout bas.) Elle fait tic-tac. Personne ne l'entendra jamais. C'est ravissant."
+
+#: assets/data/loads.json
+msgid "IT'S STOPPED! Never mind. Now I'm right twice a day. Brin says that's an improvement."
+msgstr "ELLE EST ARRÊTÉE ! Tant pis. J'ai raison deux fois par jour. Brin dit que c'est un progrès."
+
+#: assets/data/loads.json
+msgid "If he's rude I'm staying a week."
+msgstr "S'il est grossier, je reste une semaine."
+
+#: assets/data/loads.json
+msgid "In my day one had two horses."
+msgstr "De mon temps, on avait deux chevaux."
+
+#: assets/data/loads.json
+msgid "Is that a mountain, or is it showing off?"
+msgstr "C'est une montagne, ou c'est pour se faire remarquer ?"
+
+#: assets/data/loads.json
+msgid "It breaks. Don't roll, and don't get hit."
+msgstr "Ça casse. Pas de roulade, et pas de coups."
+
+#: assets/data/loads.json
+msgid "It came by way of the stalls. I heard it from here."
+msgstr "Elle est passée par les étals. Je l'ai entendue d'ici."
+
+#: assets/data/loads.json
+msgid "It has a flat note in it now. I've filed it. Under \"Fog, moods of\"."
+msgstr "Elle a une fausse note, maintenant. C'est classé. À « Brouillard, humeurs du »."
+
+#: assets/data/loads.json
+msgid "It has always run eleven minutes late. So has Ola. They'll be very happy."
+msgstr "Elle a toujours eu onze minutes de retard. Ola aussi. Elles seront très heureuses."
+
+#: assets/data/loads.json
+msgid "It has forty years of me in it. Tell him to beat it first."
+msgstr "Il y a quarante ans de moi dedans. Dites-lui de le battre d'abord."
+
+#: assets/data/loads.json
+msgid "It has ideas of its own. If it gets down, walk into it."
+msgstr "Ça a des idées à soi. Si ça descend, marchez droit dessus."
+
+#: assets/data/loads.json
+msgid "It leans. So does the shrine. They'll look well together."
+msgstr "Il penche. Le sanctuaire aussi. Ils iront bien ensemble."
+
+#: assets/data/loads.json
+msgid "It says not to open it. It says so twice."
+msgstr "C'est écrit de ne pas l'ouvrir. C'est écrit deux fois."
+
+#: assets/data/loads.json
+msgid "It swings round when you turn. Mind the corners."
+msgstr "Ça tourne quand vous tournez. Attention aux coins."
+
+#: assets/data/loads.json
+msgid "It was heavier to leave than to carry. It's on your back again."
+msgstr "C'était plus lourd à laisser qu'à porter. C'est de nouveau sur votre dos."
+
+#: assets/data/loads.json
+msgid "It's Dagny's birthday. Don't say so. She'd cancel it."
+msgstr "C'est l'anniversaire de Dagny. Ne le dites pas. Elle l'annulerait."
+
+#: assets/data/loads.json
+msgid "It's a stove. It's iron. That's all there is to say about it."
+msgstr "C'est un poêle. C'est du fer. Il n'y a rien de plus à en dire."
+
+#: assets/data/loads.json
+msgid "It's a wedding cake. Nobody's getting married. Hessa says one ought to be ready."
+msgstr "C'est un gâteau de mariage. Personne ne se marie. Hessa dit qu'il en faut un de prêt."
+
+#: assets/data/loads.json
+msgid "It's been through a hedge. It's still softer than a Tuesday."
+msgstr "Il a traversé une haie. Il est quand même plus doux qu'un mardi."
+
+#: assets/data/loads.json
+msgid "It's chipped. Good. I don't trust anything that isn't."
+msgstr "Il est ébréché. Tant mieux. Je me méfie de ce qui ne l'est pas."
+
+#: assets/data/loads.json
+msgid "It's dented. So is Gunnar. They'll fit."
+msgstr "Elle est cabossée. Gunnar aussi. Ils iront ensemble."
+
+#: assets/data/loads.json
+msgid "It's for fog. It doesn't ring unless you fall over. So don't."
+msgstr "C'est pour le brouillard. Elle ne sonne que si vous tombez. Alors ne tombez pas."
+
+#: assets/data/loads.json
+msgid "It's lost a string. It lost a branch on that side, too."
+msgstr "Il lui manque une corde. Il avait perdu une branche de ce côté-là, aussi."
+
+#: assets/data/loads.json
+msgid "It's my good side. You'll find it goes all the way round."
+msgstr "C'est mon bon profil. Vous verrez, il fait tout le tour."
+
+#: assets/data/loads.json
+msgid "It's scratched. Good. It looks as if it held."
+msgstr "Elle est rayée. Tant mieux. On dirait qu'elle a tenu."
+
+#: assets/data/loads.json
+msgid "Mabel has a doorway. She's had it for years. This is the rest of it."
+msgstr "Mabel a une entrée. Depuis des années. Voici le reste."
+
+#: assets/data/loads.json
+msgid "Magnificent. They'll all wipe their feet, and nobody will dare come in."
+msgstr "Magnifique. Tous s'essuieront les pieds, et personne n'osera entrer."
+
+#: assets/data/loads.json
+msgid "Mind the puddle. I said mind it."
+msgstr "Attention à la flaque. J'ai dit attention."
+
+#: assets/data/loads.json
+msgid "Mud to the ears, and he found a mushroom on the way. He's hired."
+msgstr "De la boue jusqu'aux oreilles, et il a trouvé un champignon en route. Embauché."
+
+#: assets/data/loads.json
+msgid "No rolling. There's a lady up there."
+msgstr "Pas de roulade. Il y a une dame là‑haut."
+
+#: assets/data/loads.json
+msgid "Nobody opened it? On THIS road? I'm nearly hurt for them."
+msgstr "Personne ne l'a ouverte ? Sur CETTE route ? J'en suis presque vexé pour eux."
+
+#: assets/data/loads.json
+msgid "Not a scratch. Now I've twice the candles and half the work."
+msgstr "Pas une rayure. J'ai deux fois plus de bougies et deux fois moins de travail."
+
+#: assets/data/loads.json
+msgid "Not opened! That's ten crowns I owe Vex. I had such hopes of you."
+msgstr "Pas ouverte ! Je dois dix couronnes à Vex. J'avais de tels espoirs en vous."
+
+#: assets/data/loads.json
+msgid "Not to be opened. You'll want to. I've written it twice."
+msgstr "À ne pas ouvrir. Vous en aurez envie. Je l'ai écrit deux fois."
+
+#: assets/data/loads.json
+msgid "Oink!"
+msgstr "Groin !"
+
+#: assets/data/loads.json
+msgid "Once for fog, twice for fire, three times for Ola."
+msgstr "Un coup pour le brouillard, deux pour le feu, trois pour Ola."
+
+#: assets/data/loads.json
+msgid "One aunt, seated, dry. I've a column for that. ...I have NOT got a column for that."
+msgstr "Une tante, assise, au sec. J'ai une colonne pour ça. …Je n'ai PAS de colonne pour ça."
+
+#: assets/data/loads.json
+msgid "One mattress. I'll draw lots for it. I'll draw them myself."
+msgstr "Un matelas. Je vais le tirer au sort. Je tirerai moi-même."
+
+#: assets/data/loads.json
+msgid "One, two... three. Well. I don't know what comes after that."
+msgstr "Une, deux… trois. Ça alors. Je ne sais pas ce qui vient après."
+
+#: assets/data/loads.json
+msgid "Opened. That's ten crowns Vex owes me. One can count on you."
+msgstr "Ouverte. Vex me doit dix couronnes. On peut compter sur vous."
+
+#: assets/data/loads.json
+msgid "Plop."
+msgstr "Plof."
+
+#: assets/data/loads.json
+msgid "Put it there. No, there. No. Where it was."
+msgstr "Mettez-le là. Non, là. Non. Où il était."
+
+#: assets/data/loads.json
+msgid "Seven years' bad luck, and you carried most of it here yourself. Sit down."
+msgstr "Sept ans de malheur, et vous en avez porté la plus grosse part. Asseyez-vous."
+
+#: assets/data/loads.json
+msgid "She bit a wolf. The wolves have asked me to send her away."
+msgstr "Elle a mordu un loup. Les loups m'ont demandé de l'éloigner."
+
+#: assets/data/loads.json
+msgid "She came in cross, so I gave her my chair. I've only the one chair."
+msgstr "Elle est arrivée fâchée, alors je lui ai donné ma chaise. Je n'en ai qu'une."
+
+#: assets/data/loads.json
+msgid "She got down, didn't she? They all like to look at the flowers first."
+msgstr "Elle est descendue, hein ? Elles veulent toutes voir les fleurs d'abord."
+
+#: assets/data/loads.json
+msgid "She looked at me, then at the shrine. I believe she's staying."
+msgstr "Elle a regardé le sanctuaire, puis moi. Je crois qu'elle reste."
+
+#: assets/data/loads.json
+msgid "She looked at the pass, and the pass looked away. She'll do."
+msgstr "Elle a regardé le col, et le col a baissé les yeux. Elle fera l'affaire."
+
+#: assets/data/loads.json
+msgid "She made it herself. It came to me with a face already in it. She'll know whose."
+msgstr "C'est elle qui l'a fait. Il m'est arrivé avec un visage dedans. Elle saura lequel."
+
+#: assets/data/loads.json
+msgid "She thinks she's a goose. She won't hear otherwise, and not from me."
+msgstr "Elle se prend pour une oie. Elle n'écoute personne, et surtout pas moi."
+
+#: assets/data/loads.json
+msgid "She told me to sit up straight. Fifty years up here, and I sat up straight."
+msgstr "Elle m'a dit de me tenir droit. Cinquante ans ici, et je me suis tenu droit."
+
+#: assets/data/loads.json
+msgid "She's been for a walk, and she's telling the whole hill."
+msgstr "Elle est allée se promener, et elle le raconte à toute la colline."
+
+#: assets/data/loads.json
+msgid "She's been walking about on her own up there. Nothing dared stop her."
+msgstr "Elle s'est promenée toute seule. Rien n'a osé l'arrêter."
+
+#: assets/data/loads.json
+msgid "She's called Madam. Whatever you do, don't let her see any flowers."
+msgstr "Elle s'appelle Madame. Surtout, ne lui montrez pas de fleurs."
+
+#: assets/data/loads.json
+msgid "She's company, not a dinner. It's written on her ribbon."
+msgstr "C'est une compagnie, pas un dîner. C'est écrit sur son ruban."
+
+#: assets/data/loads.json
+msgid "She's given me a list. It begins with your knees."
+msgstr "Elle m'a remis une liste. Elle commence par vos genoux."
+
+#: assets/data/loads.json
+msgid "She's taken my chair. Good. I was tired of winning."
+msgstr "Elle a pris mon fauteuil. Tant mieux. J'en avais assez de gagner."
+
+#: assets/data/loads.json
+msgid "Somebody left it instead of paying. Bertil says he knew the tree."
+msgstr "Quelqu'un l'a laissé au lieu de payer. Bertil dit qu'il a connu l'arbre."
+
+#: assets/data/loads.json
+msgid "Still hot! Lads! ...One each. ONE. Put that back."
+msgstr "Encore chaudes ! Les gars ! …Une chacun. UNE. Repose ça."
+
+#: assets/data/loads.json
+msgid "Still hot. Sit down. You're the visitors."
+msgstr "Encore chaudes. Asseyez-vous. Les visiteurs, c'est vous."
+
+#: assets/data/loads.json
+msgid "TO THE GUARD. Contents: none of your business. Kindly, the Mayor."
+msgstr "À LA GARDE. Contenu : cela ne vous regarde pas. Bien à vous, le maire."
+
+#: assets/data/loads.json
+msgid "Take Bram's aunt to see the sea"
+msgstr "Emmenez la tante de Bram voir la mer"
+
+#: assets/data/loads.json
+msgid "Take Bram's aunt up to Morvax"
+msgstr "Emmenez la tante de Bram chez Morvax"
+
+#: assets/data/loads.json
+msgid "Take Old Hessa her ladder back"
+msgstr "Rapportez son échelle à la vieille Hessa"
+
+#: assets/data/loads.json
+msgid "That cloud's been following us since the gate."
+msgstr "Ce nuage nous suit depuis la porte."
+
+#: assets/data/loads.json
+msgid "That's my aunt Berthe. She'd like to see the sea, and tell it what she thinks."
+msgstr "C'est ma tante Berthe. Elle aimerait voir la mer, et lui dire ce qu'elle en pense."
+
+#: assets/data/loads.json
+msgid "That's the old spruce by the ford. It always did have a voice."
+msgstr "C'est le vieil épicéa du gué. Il a toujours eu de la voix."
+
+#: assets/data/loads.json
+msgid "The nose is gone. He looks as if he's listening at last."
+msgstr "Le nez n'y est plus. On dirait enfin qu'il écoute."
+
+#: assets/data/loads.json
+msgid "There's a dent. It looks a bit like you. I'll keep it."
+msgstr "Il y a une bosse. Elle vous ressemble un peu. Je la garde."
+
+#: assets/data/loads.json
+msgid "There's straw in your hair. So you've been introduced."
+msgstr "Vous avez de la paille dans les cheveux. Les présentations sont faites."
+
+#: assets/data/loads.json
+msgid "They're for Maren's visitors. She hasn't got any. Tell her she has now."
+msgstr "C'est pour les visiteurs de Maren. Elle n'en a pas. Dites-lui que si, maintenant."
+
+#: assets/data/loads.json
+msgid "They're in a mood. So am I. We'll get on."
+msgstr "Elles sont de mauvaise humeur. Moi aussi. On va s'entendre."
+
+#: assets/data/loads.json
+msgid "Three floors, and all of them level. Now I only need two people."
+msgstr "Trois étages, tous droits. Il ne me manque plus que deux personnes."
+
+#: assets/data/loads.json
+msgid "Three. He'll count them. He has never once got to three."
+msgstr "Trois. Il les comptera. Il n'est jamais arrivé jusqu'à trois."
+
+#: assets/data/loads.json
+msgid "Twang."
+msgstr "Dzing."
+
+#: assets/data/loads.json
+msgid "Two, and a smell. That's about what I expected of today."
+msgstr "Deux, et une odeur. C'est à peu près ce que j'attendais de la journée."
+
+#: assets/data/loads.json
+msgid "Well!"
+msgstr "Eh bien !"
+
+#: assets/data/loads.json
+msgid "Who told you? ...Three floors. That's two more than the mine office."
+msgstr "Qui vous l'a dit ? …Trois étages. C'est deux de plus que le bureau de la mine."
+
+#: assets/data/loads.json
+msgid "Whump."
+msgstr "Vlouf."
+
+#: assets/data/loads.json
+msgid "You breathe very loudly."
+msgstr "Vous respirez très fort."
+
+#: assets/data/loads.json
+msgid "You opened it? Good. I'm not allowed to. What's in it?"
+msgstr "Vous l'avez ouverte ? Tant mieux. Moi, je n'ai pas le droit. Il y a quoi dedans ?"
+
+#: assets/data/loads.json
+msgid "You've dusted every stall in the village with it. It looks loved."
+msgstr "Vous avez épousseté tous les étals du village avec. Il a l'air aimé."
+
+#: assets/data/loads.json
+msgid "Your back is taken. One at a time."
+msgstr "Vous avez déjà le dos pris. Un à la fois."
+
+#: assets/data/loads.json
+msgid "Your hair wants cutting. I've the time, and the view."
+msgstr "Vos cheveux sont trop longs. J'ai le temps, et la vue."
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr "« Elle sonne un peu faux. La garnison aussi chantait faux. Ils se seraient plu ici. »"
