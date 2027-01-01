@@ -9,8 +9,8 @@ cheese-heaved | --map town --town-tier 2 --at 16,12 --day 3 --hour 11:00 --tale 
 # Run after well, it ends on the bridge, at every age; less well, elsewhere; and Bram's word goes on to the evening.
 cheese-caught | --map town --town-tier 4 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 1 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*caught | town story
 # (at the gate the stage is a whole screen from the bridge: it may be cleared already, so only the tale is asked for)
-cheese-gate | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.84 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits | town story
-cheese-river | --map town --town-tier 3 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.9 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*river | town story
+cheese-gate | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.72 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits | town story
+cheese-river | --map town --town-tier 3 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.84 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*river | town story
 cheese-arms | --map town --town-tier 3 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.5 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*arms | town story
 # Nobody after it: it lies down and is by the shrine again.
 cheese-lost | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0 --wait 5 | tale=cheese:chase.due | town story
@@ -21,4 +21,4 @@ cheese-first-goose | --map town --town-tier 4 --at 40,33 --day 3 --hour 20:30 --
 # The Cheese Roll, as often as one likes, with Pip, or with half the village on the sixth of a season; the slate says who laid hands on it.
 cheese-roll | --map town --town-tier 3 --at 15,12 --day 3 --hour 09:00 --tale cheese:told --cheese 1 --wait 2 | cheese=.*best.[1-9].* | town story
 cheese-roll-day | --map town --town-tier 3 --at 15,12 --day 6 --hour 09:00 --tale cheese:told --cheese 1 --wait 2 | cheese=.*best.[1-9].* | town story
-cheese-slate | --map town --town-tier 3 --at 65,19 --day 3 --hour 11:00 --tale cheese:told --walk u --keys e,wait | plate=Hands.* | town story
+cheese-slate | --map town --town-tier 3 --at 11,14 --day 3 --hour 11:00 --tale cheese:told --walk u --keys e,wait | plate=Hands.* | town story

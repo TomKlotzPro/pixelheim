@@ -9,8 +9,12 @@ extends CheeseStage
 
 const START := Vector2(15.5 * 16, 12.5 * 16)
 const LOOKS_AHEAD := 64.0
-const GOLD := Color("fdee94")
 const GATE := Vector2(79.6 * 16, 22.2 * 16)
+## Where the others come running from, past the picture's edge, and how fast.
+const COMES := 250.0
+const HURRIES := 210.0
+## How near the hero nobody else runs.
+const ELBOWS := 26.0
 
 var race := false
 ## "waits" by the shrine, "rolls", "ends", "told".
@@ -41,13 +45,25 @@ func _ready() -> void:
 	_bram = CheeseFolk.stands(self, "bram", START + Vector2(-22, -2), "right", "villager_bram")
 
 
+func wheel_at() -> Vector2:
+	return _wheel.position
+
+
 func prompt() -> Variant:
 	if step == "told" and near(_bram.position):
 		return Rect2(_bram.position + Vector2(-8, -30), Vector2(16, 30))
-	return Rect2(_wheel.position + Vector2(-10, -20), Vector2(20, 20)) if step == "waits" and not race and near(START) else null
+	var takes := step == "waits" and not race and near(START) or step == "rolls" and run.in_a_dive(world.player.position) and world.player.moves.can_dodge()
+	return Rect2(_wheel.position + Vector2(-10, -20), Vector2(20, 20)) if takes else null
 
 
 func use() -> bool:
+	if step == "rolls":
+		# E is a dive at it, whatever way is held.
+		if prompt() != null:
+			world.player.moves.dodge()
+			world.player.moves.dodge_dir = world.player.position.direction_to(run.curve.sample_baked(run.along + 14.0))
+			world.player.turn(world.player.moves.dodge_dir)
+		return true
 	if step == "told" and near(_bram.position):
 		talk("villager_bram", Tales.word("villager_bram", GameState).get("lines", _last_words()))
 		return true
@@ -59,7 +75,8 @@ func use() -> bool:
 
 func keep() -> void:
 	super()
-	if step == "told" and unseen():
+	# The evening waits for nobody to stop looking at a broken stall.
+	if step == "told" and (unseen() or Tales.at(ID, "open", GameState)):
 		clear()
 
 
@@ -69,8 +86,13 @@ func heave() -> void:
 	_lay_the_streets()
 	world.player.face(START - world.player.position)
 	_bram.act("give")
-	if not race:
-		_bram.say(world, Text.t("It's only heavy. Mind your-"))
+	var words: Label = null
+	if race:
+		# They are all at their marks, and it goes at two.
+		await wait(1.1)
+		_pip.say(world, Text.t("One! Two-"))
+	else:
+		words = world.fx.over(Text.t("It's only heavy. Mind your-"), _bram.position + Vector2(12, -34))
 	Sound.play("step_wood", false, 0.6)
 	for k in [1, 0]:
 		_wheel.show_piece("spin", k)
@@ -79,12 +101,14 @@ func heave() -> void:
 	_wheel.hop(2.0, 0.2)
 	Sound.play("cheese_thud", false, 0.9)
 	await wait(0.3 if race else 0.95)
-	if not race:
+	if words != null:
+		words.queue_free()
 		_bram.say(world, Text.t("-feet."))
 		_bram.act("idle")
 	_cell = Packs.cell_of(run.at())
 	_make_way()
 	step = "rolls"
+	world.player.chasing = self
 
 
 func _lay_the_streets() -> void:
@@ -92,19 +116,29 @@ func _lay_the_streets() -> void:
 	_line = _piece("line", CheeseRun.MEETS["line"])
 	(_line.get_parent() as Node2D).position = Vector2(4.6 * 16, 33.7 * 16)
 	_mayor = CheeseFolk.stands(self, "mayor", MapView.center(Vector2i(40, 28)) + Vector2(4, 6), "down")
-	_pip = CheeseFolk.stands(self, "child", START + Vector2(40, -20), "left", "kid_pip")
 	_goose = CheeseFolk.stands(self, "goose", MapView.center(Vector2i(38, 21)) + Vector2(4, 2))
-	here.append("kid_pip")
-	_racers = [_pip]
+	_pip = _comes("child", "kid_pip", Vector2(40, -20))
 	if race:
 		_others = CheeseRun.others(Gathering.day_of(GameState.world.steps))
-		_goose.position = START + Vector2(-16, 6)
+		_goose.position = START + Vector2(COMES, 12)
+		_goose.pace = HURRIES
+		_goose.goal = START + Vector2(-18, 12)
 		if CheeseProps.roll_day():
-			for each: Array in [["child_alt", "kid_nell", Vector2(-34, 4)], ["ana", "villager_ana", Vector2(-44, -6)], ["mira", "settler_mira", Vector2(-54, 4)]]:
-				_racers.append(CheeseFolk.stands(self, each[0], START + (each[2] as Vector2), "right", each[1]))
-				here.append(each[1])
+			for each: Array in [["child_alt", "kid_nell", Vector2(34, 18)], ["ana", "villager_ana", Vector2(-36, -12)], ["mira", "settler_mira", Vector2(-48, 10)]]:
+				_comes(each[0], each[1], each[2])
 				_others[each[1]] = (hash([each[1], Gathering.day_of(GameState.world.steps)]) % 4) + 2
 	keep()
+
+
+## `who_id` down the street at a run, from out of sight to their mark by the wheel.
+func _comes(sprite: String, who_id: String, mark: Vector2) -> CheeseFolk:
+	var out := CheeseFolk.stands(self, sprite, START + Vector2(COMES + _racers.size() * 22.0, mark.y), "left", who_id)
+	out.pace = HURRIES
+	out.goal = START + mark
+	out.then_face = "left" if mark.x > 0.0 else "right"
+	here.append(who_id)
+	_racers.append(out)
+	return out
 
 
 ## Nobody stands in the way of somebody running after a cheese: the hero goes by
@@ -121,6 +155,7 @@ func _herd_bodies() -> Array:
 
 func _close_ranks() -> void:
 	if is_instance_valid(world.player) and is_inside_tree():
+		world.player.chasing = null
 		for body: Node in get_tree().get_nodes_in_group("npcs") + _herd_bodies():
 			world.player.remove_collision_exception_with(body)
 
@@ -150,7 +185,7 @@ func _process(delta: float) -> void:
 		return
 	var was := run.at()
 	var pace := world.player.moves.pace_now()
-	for what in run.tick(delta, world.player.position, pace):
+	for what in run.tick(delta, world.player.position, pace, world.player.dodging):
 		met.append(what)
 		_meets(what)
 		if step != "rolls":
@@ -180,16 +215,16 @@ func _underfoot(at: Vector2) -> void:
 		herd.shoo(cell, cell)
 
 
-## Pip at its side and the goose at its tail; each with a hand (or a beak) on it
-## now and then, in a race.
+## Pip at its side, the goose at its tail and the rest behind the hero; each with a
+## hand (or a beak) on it now and then, in a race.
 func _company(at: Vector2, pace: float) -> void:
+	var hero := minf(world.player.position.distance_to(at), 90.0)
 	for i in _racers.size():
-		var one := _racers[i]
-		var behind := maxf(run.along - 24.0 - i * 20.0, 0.0)
-		var side := run.way().orthogonal() * (13.0 if i % 2 == 0 else -13.0)
-		_send(one, run.curve.sample_baked(behind) + side, pace, i)
+		var behind := 12.0 if i == 0 else hero + 12.0 + i * 24.0
+		var side := run.way().orthogonal() * (17.0 if i % 2 == 0 else -15.0)
+		_send(_racers[i], run.curve.sample_baked(maxf(run.along - behind, 0.0)) + side, pace, i)
 	if race or "goose" in met:
-		_send(_goose, run.curve.sample_baked(maxf(run.along - 40.0, 0.0)), pace, 7)
+		_send(_goose, run.curve.sample_baked(maxf(run.along - 26.0, 0.0)) - run.way().orthogonal() * 13.0, pace, 7)
 		if int(run.seconds * 2.0) % 9 == 0:
 			Sound.play("goose", false, 1.1, -12.0)
 	for who: String in _others:
@@ -199,17 +234,21 @@ func _company(at: Vector2, pace: float) -> void:
 
 
 func _send(one: CheeseFolk, to: Vector2, pace: float, index: int) -> void:
-	one.goal = to
+	var off := to - world.player.position
+	one.goal = to if off.length() > ELBOWS else world.player.position + (off.normalized() if off != Vector2.ZERO else Vector2.UP) * ELBOWS
 	one.pace = pace * (1.3 if one.position.distance_to(to) > 40.0 else 1.02 + 0.06 * sin(run.seconds * 2.0 + index))
 
 
 func _meets(what: String) -> void:
 	match what:
 		"hand":
-			Sound.play("cheese_thud", true, 1.35, -5.0)
-			_wheel.hop(4.0, 0.22)
-			_wheel.crumbs(3)
-			world.fx.float_text(str(run.hands), _wheel.position + Vector2(0, -34), GOLD)
+			# Felt in the hand: the world holds its breath, the wheel gives under it
+			# and rings a note higher each time.
+			Sound.play("cheese_thud", false, 0.95 + minf(run.hands, 10) * 0.06, -1.0)
+			world.camera_rig.hit_stop(Juice.CRIT_STOP)
+			_wheel.gives()
+			_wheel.crumbs(6)
+			_wheel.counts(run.hands)
 		"tock", "stone":
 			Sound.play("cheese_thud", false, 0.7)
 			_wheel.hop(9.0)
