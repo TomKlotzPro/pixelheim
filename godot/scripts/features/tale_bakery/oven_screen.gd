@@ -147,12 +147,15 @@ func _write_board() -> void:
 	heading.modulate.a = 0.6
 	var top := 34.0
 	var room := (BOARD.size.y * PX - top) / lines.size()
+	var place := Vector2(wide, room - 8)
 	for i in lines.size():
 		var order: Dictionary = orders[batch * BakeryNight.TRAYS + i]
 		lines[i].text = Text.t("%s: %s") % [order["by"], order["line"]]
-		# (Its own size grows with what it held: a big type's four lines fitted in it.)
-		var place := Vector2(wide, room - 8)
-		Book.fitted(lines[i], lines[i].text, place, [UiStyle.reading(22), 22, 20, 18, 16])
+	# One chalk for the three: the largest they all fit in.
+	for px: int in [UiStyle.reading(22), 22, 20, 18, 16]:
+		if lines.all(func(line: Label) -> bool: return Book.fitted(line, line.text, place, [px])):
+			break
+	for i in lines.size():
 		lines[i].size = place
 		lines[i].position = at + Vector2(0, top + room * i)
 		lines[i].modulate.a = 1.0 if i == trays.size() and phase == TEND else 0.8 if phase == KNEAD else 0.55
