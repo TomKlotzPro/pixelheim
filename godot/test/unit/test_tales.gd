@@ -216,6 +216,8 @@ static func _make_so(when: Dictionary, hero: GameStateScript) -> void:
 			hero.settlement.town_tier = maxi(hero.settlement.town_tier, int(when["tier"]))
 		"project":
 			hero.settlement.projects.append(when["projectId"])
+		"delivered":
+			hero.progression.quests[when["questId"]] = {"progress": 1, "done": true}
 		"settler":
 			hero.settlement.settlers.append(when["settlerId"])
 		"questDone":

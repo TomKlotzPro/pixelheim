@@ -26,6 +26,7 @@
   "pell": {"build": "man", "task": 4, "fps": 4, "stride": 4},
   "pell-alone": {"build": "man", "task": 4, "fps": 4, "stride": 4},
   "snikt": {"build": "child", "task": 4, "fps": 4, "stride": 4},
+  "snikt-small": {"build": "child", "task": 4, "fps": 4, "stride": 4},
   "fenwick": {"build": "man", "task": 4, "fps": 4, "stride": 4},
   "mabel": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
   "guard": {"build": "man", "task": 4, "fps": 4, "stride": 4},

@@ -1,0 +1,23 @@
+{
+  "biscuit": {"at": [873, 0, 16, 11], "frames": 1, "foot": [8, 10], "cells": [1, 0]},
+  "bowl": {"at": [889, 0, 18, 11], "frames": 1, "foot": [9, 10], "cells": [1, 0]},
+  "bring_flowers": {"at": [384, 0, 42, 28], "frames": 1, "foot": [21, 27], "cells": [1, 0]},
+  "bring_hole": {"at": [750, 0, 42, 22], "frames": 1, "foot": [21, 21], "cells": [1, 0]},
+  "bring_wheel": {"at": [426, 0, 28, 26], "frames": 1, "foot": [14, 25], "cells": [1, 0]},
+  "chair_wheel": {"at": [304, 0, 26, 36], "frames": 1, "foot": [13, 35], "cells": [1, 1]},
+  "hat_hung": {"at": [851, 0, 22, 14], "frames": 1, "foot": [11, 13], "cells": [1, 0]},
+  "napkin": {"at": [907, 0, 19, 10], "frames": 1, "foot": [9, 9], "cells": [1, 0]},
+  "napkin_hat": {"at": [826, 0, 25, 15], "frames": 1, "foot": [12, 14], "cells": [1, 0]},
+  "napkin_tucked": {"at": [792, 0, 21, 17], "frames": 1, "foot": [10, 16], "cells": [1, 0]},
+  "sack_empty": {"at": [454, 0, 28, 26], "frames": 1, "foot": [14, 25], "cells": [1, 0]},
+  "sack_full": {"at": [482, 0, 28, 26], "frames": 1, "foot": [14, 25], "cells": [1, 0]},
+  "sign_spoons": {"at": [268, 0, 36, 38], "frames": 1, "foot": [18, 37], "cells": [1, 1]},
+  "slate": {"at": [0, 0, 108, 110], "frames": 1, "foot": [54, 109], "cells": [1, 0]},
+  "spoon_rack": {"at": [330, 0, 54, 34], "frames": 1, "foot": [27, 33], "cells": [3, 0], "hung": true},
+  "spoon_up": {"at": [813, 0, 13, 17], "frames": 1, "foot": [6, 16], "cells": [1, 0]},
+  "spoons_0": {"at": [510, 0, 60, 24], "frames": 1, "foot": [30, 23], "cells": [1, 0]},
+  "spoons_1": {"at": [570, 0, 60, 24], "frames": 1, "foot": [30, 23], "cells": [1, 0]},
+  "spoons_2": {"at": [630, 0, 60, 24], "frames": 1, "foot": [30, 23], "cells": [1, 0]},
+  "spoons_3": {"at": [690, 0, 60, 24], "frames": 1, "foot": [30, 23], "cells": [1, 0]},
+  "table_dinner": {"at": [108, 0, 160, 39], "frames": 1, "foot": [80, 38], "cells": [9, 1], "far": 8, "flame": [47, 4], "flame2": [111, 5]}
+}

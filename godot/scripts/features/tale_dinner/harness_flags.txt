@@ -1,0 +1,3 @@
+# Snikt's dinner (scripts/features/tale_dinner): `flag | takes | does`, as the
+# core's (scripts/harness_flags.txt).
+--manners | <lesson>=<way>,... | with --tale dinner:<beat>, what Snikt was taught (tale_dinner.json's `lessons`): come_in=knock,talk=joke; new=<lesson> for one he hasn't done at table yet
