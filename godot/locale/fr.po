@@ -38886,7 +38886,7 @@ msgstr "Les mains sur le fromage : l'oie %d, Pip %d, vous %d. Votre record :
 
 #: scripts/features/tale_cheese/cheese_run.gd
 msgid "cheese roll"
-msgstr ""
+msgstr "course au fromage"
 
 #: scripts/features/tale_cheese/cheese_tasting.gd
 msgid "...It's got a bit of dragon in it."
@@ -38962,11 +38962,11 @@ msgstr "La veuve"
 
 #: scripts/features/tale_lamp/feature.gd
 msgid "no supper"
-msgstr ""
+msgstr "pas de souper"
 
 #: scripts/features/tale_lamp/night_watch.gd
 msgid "look about"
-msgstr ""
+msgstr "regarder autour"
 
 #: scripts/features/tale_lamp/night_watch.gd
 msgid "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"
