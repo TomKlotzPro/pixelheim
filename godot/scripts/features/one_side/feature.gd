@@ -33,9 +33,17 @@ func placed(folk: Array, map_id: String) -> Array:
 	return folk + [Npcs.by_id(OneSide.data()["rook"]["who"], []).merged({"mapId": map_id, "x": 8, "y": 3, "face": "down", "shop": "back_room"}, true)]
 
 
+## The crate on the hero's back, its way told as a parcel's is.
+func needs(_state: Node) -> Array[Dictionary]:
+	if not CrateRun.carried:
+		return []
+	var rook: Dictionary = OneSide.data()["rook"]
+	return [{"id": CrateRun.NEED, "kind": "load", "who": rook["who"], "says": rook["crate"]["road"], "mapId": "saltmere", "cell": CrateRun.STEP, "pays": CrateRun.pays(), "worth": 0, "taken": true}]
+
+
 func every_second(world: World) -> void:
 	if CrateRun.carried and world.map.id not in [OneSide.BACK, "saltmere"]:
-		CrateRun.carried = false
+		CrateRun.put_down()
 		world.messages.flash(OneSide.data()["rook"]["crate"]["left"])
 	if Screen.holds() > 0 or world.foes.in_fight():
 		return

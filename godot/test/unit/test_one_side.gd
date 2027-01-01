@@ -57,6 +57,14 @@ func test_the_crate_goes_after_dark_on_a_bare_back_and_once() -> void:
 	assert_false(OneSide.crate_goes(state))
 
 
+func test_the_crate_has_its_way_told_while_it_is_out() -> void:
+	state.progression.prologue = Prologue.DONE
+	assert_eq(Needs.lead(CrateRun.NEED, state), {})
+	CrateRun.carried = true
+	var way := Needs.lead(CrateRun.NEED, state)
+	assert_eq([way["map_id"], way["cell"], way["step"]], ["saltmere", CrateRun.STEP, OneSide.data()["rook"]["crate"]["road"]])
+
+
 ## Bunt sees what his lantern does, and hears who goes by his elbow; not behind him.
 func test_the_lantern_sees_what_it_lights() -> void:
 	var at := Vector2(100, 100)

@@ -13,6 +13,8 @@ const ROUND := 42.0
 ## How far before him the lantern's light falls, and how fast it comes round.
 const BEFORE := 32.0
 const SWINGS := 5.0
+## The Next line's, while it is out (Needs).
+const NEED := "crate"
 
 ## On the hero's back, from the back room on, and whether he has asked. Not kept in the
 ## save: a crate put down goes back to its corner by itself.
@@ -29,7 +31,18 @@ var _busy := false
 static func take(world: World) -> void:
 	carried = true
 	asked = false
+	GameState.progression.tracked = Needs.KEY + NEED
 	CrateBack.hang_on(world.player)
+
+
+static func put_down() -> void:
+	carried = false
+	if GameState.progression.tracked == Needs.KEY + NEED:
+		GameState.progression.tracked = ""
+
+
+static func pays() -> int:
+	return int(OneSide.data()["rook"]["crate"]["gold"]) / (2 if asked else 1)
 
 
 static func start(in_world: World) -> CrateRun:
@@ -92,7 +105,7 @@ func _ask() -> void:
 ## « NOW! »: the crate comes off, and there are candles on it.
 func _arrive() -> void:
 	_busy = true
-	carried = false
+	put_down()
 	var said: Dictionary = OneSide.data()["rook"]["crate"]
 	var brin := _here("saltmere_brin", STEP + Vector2i.UP)
 	brin.place_at(STEP + Vector2i.UP)
@@ -122,9 +135,8 @@ func _arrive() -> void:
 		await _wait(0.7)
 	await _wait(0.6)
 	await _say(bunt.data, said["bunt"])
-	var gold := int(said["gold"]) / (2 if asked else 1)
 	GameState.mark_seen(OneSide.CRATE)
-	paid(world, gold)
+	paid(world, pays())
 	world.messages.flash(said["pays_half" if asked else "pays"])
 	for one in party:
 		_hold(one, false)
