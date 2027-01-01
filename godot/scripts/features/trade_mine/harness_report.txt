@@ -1,0 +1,4 @@
+# Mining's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+mine | the face of rock being played, or how the last went and what it gave (Mining): blackiron superb +5

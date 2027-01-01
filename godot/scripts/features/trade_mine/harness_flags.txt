@@ -1,0 +1,3 @@
+# Mining's harness flags: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--mine | <face>[:play|bot[:grade[:s]]] | that face of rock of mining.json seen from close by (MineScreen), for the keys; bot plays it to its end, bot:good as well as that, bot:superb:9 its first nine seconds alone; the report's mine= | mine | 678

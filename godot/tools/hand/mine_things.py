@@ -82,21 +82,32 @@ def head(l, at, deg, long_, thick, k=0):
     l.put({q for q in m if (q[0] - 1, q[1] - 1) not in m and (q[0], q[1] - 1) not in m}, IRON[0]); return m
 
 
+def rod(l, a, b, w, cols):
+    """A straight shaft, lit along the side it has to the lamp."""
+    k = math.hypot(b[0] - a[0], b[1] - a[1]); nx, ny = -(b[1] - a[1]) / k, (b[0] - a[0]) / k; nx, ny = (nx, ny) if nx + ny > 0 else (-nx, -ny)
+    m = brush([a, b], w, w * .94, w * 1.1); l.ink(m, cols[1], LINE); across = lambda x, y: ((x + .5 - a[0]) * nx + (y + .5 - a[1]) * ny) / (w / 2)
+    l.tone(m, [cols[0], cols[1], cols[1], cols[2]], lambda x, y: (across(x, y) + 1) * 2); return m
+
+
+SLEEVE = '3a2b45 2b1f37 21172c 170f21'.split()
+
+
 def sleeve(l, *pts):
-    """An arm in a dark sleeve, from the wrist to where the picture ends: two folds at the elbow."""
-    m = brush(pts, 13, 17, 22, 25); l.ink(m, COAL[2], LINE); l.put(edge(m, 0, -1) | edge(m, 1, 0) | {q for q in m if (q[0] + 2, q[1]) not in m}, COAL[1]); l.put({q for q in m if (q[0] - 4, q[1]) not in m}, COAL[3])
-    (x, y), n = pts[1], 9
-    for i in (0, 7): l.put(stroke([(x - n, y + i + 3), (x, y + i - 1), (x + n, y + i + 2)]), COAL[3], m)
+    """Our own arm, between us and the lamp: all dark, one line of light along it, and broader as it comes to us."""
+    m = brush(pts, 12, 21, 33, 44); l.ink(m, SLEEVE[1], SLEEVE[3]); left = lambda i: {q for q in m if (q[0] - i, q[1] - (i > 2)) not in m}
+    l.put(left(7), SLEEVE[0]); l.put({q for q in m if (q[0] + 6, q[1]) not in m}, SLEEVE[2]); top = pts[0][1]; l.put({q for q in left(1) if q[1] < top + 150}, '7a5040'); l.put({q for q in left(1) if q[1] < top + 62}, 'cf935a')
+    (x, y) = pts[1]
+    for i, n in ((-12, 7), (0, 10), (9, 8)): l.put(stroke([(x - n, y + i + 4), (x - 1, y + i), (x + n * .6, y + i + 1)]), SLEEVE[2], m)
 
 
 def hammer():
     """The small one, that asks: held off, drawn back, and on the rock. Its face touches at its foot."""
     out = []
     for deg, off in ((16, (9, -5)), (44, (17, -13)), (0, (0, 0))):
-        l = Layer(120, 250); px, py = 30, 30; cx, cy = px + off[0], py + off[1]; way = 38 + deg * .9
+        l = Layer(146, 250); px, py = 30, 30; cx, cy = px + off[0], py + off[1]; way = 38 + deg * .9
         ux, uy = math.cos(math.radians(way)), math.sin(math.radians(way)); sx, sy = cx + 5, cy + 1; gx, gy = sx + ux * 25, sy + uy * 25
-        shaft = brush([(sx - ux * 3, sy - uy * 3), (sx + ux * 34, sy + uy * 34)], 3.4, 3.2, 3.8); l.ink(shaft, WOOD[1], LINE); l.put(edge(shaft, 0, -1), WOOD[0]); l.put(edge(shaft, 0, 1), WOOD[2])
-        head(l, (sx - .5, sy), way - 90, 13, 7); sleeve(l, (gx + 6, gy + 6), (gx + 22, gy + 44), (gx + 32, gy + 110), (gx + 36, gy + 200)); glove(l, gx, gy, way - 20); out.append(l.image())
+        sleeve(l, (gx + 5, gy + 6), (gx + 21, gy + 40), (gx + 42, gy + 100), (gx + 58, gy + 200)); rod(l, (sx - ux * 3, sy - uy * 3), (sx + ux * 34, sy + uy * 34), 3.6, WOOD)
+        head(l, (sx - .5, sy), way - 90, 13, 7); glove(l, gx, gy, way - 20); out.append(l.image())
     return out
 
 
@@ -108,16 +119,13 @@ def sledge():
     out = []
     for i in range(LIFTS):
         l = Layer(222, 322); hub = (148, 180); (hx, hy), (ax, ay), (bx, by), end = turn([(-82, -65), (-22, -14), (-44, -32), (8, 8)], i * 13.5, hub); deg = math.degrees(math.atan2(hub[1] - hy, hub[0] - hx))
-        shaft = brush([(hx, hy), end], 5.4, 5, 6)
-        for x, y, w in ((bx, by, 26), (ax, ay, 14)):
-            sleeve(l, (x + 6, y + 6), (x + w, y + 46), (x + w + 8, y + 110), (x + w + 10, y + 250))
-            if w == 26: l.ink(shaft, WOOD[1], LINE); l.put(edge(shaft, 0, -1), WOOD[0]); l.put(edge(shaft, 0, 1), WOOD[2]); head(l, (hx, hy), deg - 90, 32, 17, 3)
-        glove(l, bx, by, deg); glove(l, ax, ay, deg); out.append(l.image())
+        sleeve(l, (bx + 5, by + 6), (bx + 30, by + 44), (bx + 42, by + 104), (bx + 50, by + 240)); rod(l, (hx, hy), end, 5.4, WOOD); head(l, (hx, hy), deg - 90, 32, 17, 3); glove(l, bx, by, deg)
+        sleeve(l, (ax + 4, ay + 6), (ax + 16, ay + 44), (ax + 30, ay + 104), (ax + 40, ay + 240)); rod(l, ((ax + bx) / 2, (ay + by) / 2), end, 5.4, WOOD); glove(l, ax, ay, deg); out.append(l.image())
     return out
 
 
-def wedge(size, home):
-    """An iron wedge in the crack, its rings of white paint: as many as the blow it wants. Driven home, its head alone is left."""
+def wedge(size, lit, home=False):
+    """An iron wedge in the crack, its rings of white paint, as many as the blow it wants, the first `lit` of them alight. Driven home, its head alone is left."""
     l = Layer(40, 40); long_, wide = (0, 13, 18, 23)[size], (0, 7, 9, 11)[size]; x, y = 12, 30
     out = (.5, -.86); a, b = (x, y), (x + out[0] * long_, y + out[1] * long_)
     if home: a = (x - out[0] * 2, y - out[1] * 2); b = (x + out[0] * 3, y + out[1] * 3)
@@ -127,7 +135,7 @@ def wedge(size, home):
     l.tone(m, [IRON[1], IRON[2], '5f5d76', IRON[3]], lambda p, q: 1.4 + far((p, q)) * 2.6); cap = oval(b[0], b[1], wide * .62, wide * .44); l.ink(cap, IRON[1], LINE); l.put({q for q in cap if (q[0] - 1, q[1] - 1) not in cap}, IRON[0]); l.put({q for q in cap if (q[0] + 1, q[1] + 1) not in cap}, IRON[2])
     if not home:
         for i in range(size):
-            k = long_ * (.36 + .22 * i) if size > 1 else long_ * .5; band = {q for q in m if 0 <= (q[0] + .5 - x) * out[0] + (q[1] + .5 - y) * out[1] - k < 2.2}; l.put(band, 'f6efe2'); l.put({q for q in band if far(q) > .12}, 'b9aeb9')
+            k = long_ * (.36 + .22 * i) if size > 1 else long_ * .5; band = {q for q in m if 0 <= (q[0] + .5 - x) * out[0] + (q[1] + .5 - y) * out[1] - k < 2.2}; l.put(band, 'ffc24e' if i < lit else 'f6efe2'); l.put({q for q in band if far(q) > .12}, 'ee7a2c' if i < lit else 'b9aeb9')
     return l.image()
 
 
@@ -249,7 +257,7 @@ LOOKS = [('side', False), ('stern', False), ('up', True), ('shut', False), ('smi
 def close():
     him = [garrick(*q) for q in LOOKS]; ring, bruise = marks()
     out = {'garrick': ([dusk(i, .3) for i in him], (0, 0)), 'garrick_lit': ([by_lamp(i) for i in him], (0, 0)), 'hammer': (hammer(), (30, 30)), 'sledge': (sledge(), (56, 128)), 'chalk': ([ring], (10, 9)), 'bruise': ([bruise], (4, 2)), 'brim': ([brim()], (0, 0))}
-    for i in (1, 2, 3): out['wedge_%d' % i] = ([wedge(i, False), wedge(i, True)], (12, 30)); out['tool_%d' % i] = ([tool(i)], (16, 16))
+    for i in (1, 2, 3): out['wedge_%d' % i] = ([wedge(i, n) for n in range(i + 1)] + [wedge(i, 0, True)], (12, 30)); out['tool_%d' % i] = ([tool(i)], (16, 16))
     for n in ROCKS: im = ore(n); out['ore_' + n] = ([dusk(im, .55), im], (20, 15))
     for n in FINDS: im = find(n); out['find_' + n] = ([im], (28, 24)); out['find_%s_want' % n] = ([chalked(im)], (28, 24))
     return out
