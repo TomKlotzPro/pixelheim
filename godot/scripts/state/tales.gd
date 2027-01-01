@@ -91,6 +91,10 @@ static func told(id: String, state: GameStateScript) -> bool:
 	return state.has_seen(KEY + id)
 
 
+static func told_today(id: String, state: GameStateScript) -> bool:
+	return told(id, state) and int(_record(id, state).get("day", -1)) == _today(state)
+
+
 ## Whether tale `id` stands at beat `beat_id` and it can be done now.
 static func at(id: String, beat_id: String, state: GameStateScript) -> bool:
 	return due(id, state).get("id", "") == beat_id
@@ -227,6 +231,9 @@ static func word(npc_id: String, state: GameStateScript) -> Dictionary:
 	for tale: Dictionary in own:
 		var now: Dictionary = tale["beats"][0] if tale["id"] == fresh else _with_them(due(tale["id"], state), npc_id)
 		if now["do"] in ["talk", "give"]:
+			# Asked once more after an answer that led nowhere, in fewer words.
+			if now.has("again") and answer(tale["id"], now["id"], state) != "":
+				now = now.merged({"lines": now["again"]}, true)
 			return now.merged({"tale": tale["id"], "kind": "beat", "fresh": tale["id"] == fresh})
 	for tale: Dictionary in all():
 		var lines: Array = tale.get("talk", {}).get(beat(tale["id"], state).get("id", ""), {}).get(npc_id, [])
@@ -275,7 +282,8 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 		out = Bearing.at_person(title, step, now.get("with", kept(id, "seek", state, "")), state.progression, state.settlement)
 	else:
 		out = Bearing.at_place(title, step, now.get("at", {}).get("mapId", ""), cell(now))
-	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": now.get("hint", "")})
+	# How far along it is, for a beat that counts (`progress`, as Bearing's).
+	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": now.get("hint", "")}).merged({"progress": now.get("progress", out["progress"])}, true)
 
 
 ## Every tale under way, as the journal lists them: their leads.
@@ -297,7 +305,8 @@ static func cell(beat: Dictionary) -> Vector2i:
 static func looked_at(map_id: String, at: Vector2i, state: GameStateScript) -> String:
 	for tale: Dictionary in all():
 		var now := due(tale["id"], state)
-		if now.get("do", "") == "look" and now["at"]["mapId"] == map_id and cell(now) == at:
+		if now.get("do", "") == "look" and now["at"]["mapId"] == map_id \
+				and (cell(now) == at or now["at"].get("cells", []).any(func(pair: Array) -> bool: return Vector2i(int(pair[0]), int(pair[1])) == at)):
 			return tale["id"]
 	return ""
 

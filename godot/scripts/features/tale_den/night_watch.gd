@@ -8,11 +8,14 @@ enum { PIP_UP, PIP_OUT, NELL_UP, NELL_OUT, ALONE }
 const UP_S := 3.4
 ## Where each lies, the foot of their picture.
 const LIES := {"pip": Vector2(50, 84), "nell": Vector2(158, 84)}
-const REACH := 26.0
+const REACH := 40.0
 const OUTSIDE := Vector2i(43, 21)
 ## The river by night, where the star goes by.
 const RIVER := Vector2i(66, 31)
 const LAMP := Vector2i(49, 30)
+## The last windows go dark one by one, so far apart, and the stars go by.
+const DARKENS_S := 0.16
+const STARS_S: Array[float] = [0.0, 1.1, 1.9]
 
 var world: World
 var at := PIP_UP
@@ -46,6 +49,8 @@ func _sleeps(id: String, who: String) -> void:
 		child.set_away(true)
 	_lying = _asleep(who, false)
 	world.messages.flash(Guards.cry(who + "_out"))
+	if at == PIP_OUT:
+		create_tween().tween_callback(Guards.cries.bind(world, NightGuard.NELL, "cover")).set_delay(2.0)
 
 
 func _asleep(who: String, warm: bool) -> AnimatedSprite2D:
@@ -80,7 +85,11 @@ func interact(_cell: Vector2i) -> bool:
 	if at == ALONE:
 		return true
 	if not _in_reach():
-		return false
+		# The one still up whispers: what they say by day is for the day.
+		var by: String = world.folk.beside().get("npc", {}).get("id", "")
+		if by in [NightGuard.PIP, NightGuard.NELL]:
+			Guards.cries(world, by, "whispers", 0 if by == NightGuard.PIP else 1)
+		return by in [NightGuard.PIP, NightGuard.NELL]
 	var who := _who()
 	_lying.queue_free()
 	_lying = _asleep(who, true)
@@ -94,10 +103,15 @@ func interact(_cell: Vector2i) -> bool:
 	return true
 
 
-## Out by the hatch: a lamp goes out, a star goes by in the river, and it is told.
+## Out by the hatch: the last windows and a lamp go out, the stars go by in the river,
+## and it is told.
 static func _alone(world: World) -> void:
 	if not await world.go(world.load_map("town"), OUTSIDE, Passage.CUT):
 		return
+	# Nobody else is up: whoever goes home at night is there, and back out of sight.
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		if not villager.away and (villager.data.has("hours") or villager.data.get("wander", false)):
+			villager.set_away(true)
 	var screen: RevealScreen = preload("res://scripts/reveal_screen.gd").new()
 	screen.world = world
 	screen.stops.assign([
@@ -109,6 +123,10 @@ static func _alone(world: World) -> void:
 
 
 static func _lamp_out(world: World) -> void:
+	var lit := world.view.night_glows.filter(func(glow: Node2D) -> bool: return is_instance_valid(glow) and glow.is_visible_in_tree() and world.camera_rig.in_view(glow.global_position, 64.0))
+	lit.shuffle()
+	for i in lit.size():
+		lit[i].create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_callback(lit[i].hide).set_delay(minf(i * DARKENS_S, 2.0))
 	Sound.play("douse", true, 1.0, -6.0)
 	for lamp: Dictionary in world.view.lamps:
 		if (lamp["cell"] as Vector2i).distance_to(LAMP) < 2.0:
@@ -123,11 +141,12 @@ static func _lamp_out(world: World) -> void:
 
 
 static func _star(world: World) -> void:
-	var dice := RandomNumberGenerator.new()
-	var from := FallingStar.over(world.view.data.grid, Rect2(MapView.center(RIVER) - Vector2(120, 90), Vector2(240, 140)), dice)
-	if from != Vector2.INF:
-		# The world is held while the camera tours.
-		FallingStar.fall(world.view, from).process_mode = Node.PROCESS_MODE_ALWAYS
+	for wait in STARS_S:
+		world.get_tree().create_timer(wait).timeout.connect(func() -> void:
+			var from := FallingStar.over(world.view.data.grid, Rect2(MapView.center(RIVER) - Vector2(120, 90), Vector2(240, 140)), RandomNumberGenerator.new())
+			if from != Vector2.INF:
+				# The world is held while the camera tours.
+				FallingStar.fall(world.view, from).process_mode = Node.PROCESS_MODE_ALWAYS)
 
 
 func describe() -> String:

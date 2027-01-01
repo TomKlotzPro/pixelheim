@@ -55,7 +55,7 @@ func _runs(delta: float) -> void:
 		dog.led(dog.position, delta)
 		if not _waiting:
 			_waiting = true
-			dog.look_to(_side(world.player.position - dog.position))
+			dog.look_to(side(world.player.position - dog.position))
 			waits.emit()
 	else:
 		_waiting = false
@@ -78,5 +78,5 @@ func _dig(delta: float, off: float) -> void:
 		queue_free()
 
 
-static func _side(way: Vector2) -> Vector2i:
+static func side(way: Vector2) -> Vector2i:
 	return Vector2i(int(signf(way.x)), 0) if absf(way.x) > absf(way.y) else Vector2i(0, int(signf(way.y)))

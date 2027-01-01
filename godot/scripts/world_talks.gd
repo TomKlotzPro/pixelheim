@@ -284,7 +284,11 @@ func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	# As their reply closes, not over it.
 	box.on_choice = func(index: int) -> void:
-		GameState.dialogue_closed.connect(func(_who: String) -> void: Tales.choose(said["tale"], said["id"], options[index]["id"], GameState), CONNECT_ONE_SHOT)
+		GameState.dialogue_closed.connect(func(_who: String) -> void:
+			Tales.choose(said["tale"], said["id"], options[index]["id"], GameState)
+			# A guess that missed is asked again there and then.
+			if options[index].get("to", "") == said["id"]:
+				talk.call_deferred(npc), CONNECT_ONE_SHOT)
 	_open(box, _saying(npc, said["lines"]).merged({"id": "tale"}, true))
 	return true
 

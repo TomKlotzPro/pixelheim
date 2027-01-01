@@ -33,7 +33,7 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 			return Gates.detour(of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
 		# A villager's tale (Tales); one that waits for its morning gives way till then.
 		var tale := Tales.lead(progression.tracked.trim_prefix(Tales.KEY), GameState)
-		if not tale.is_empty() and tale["map_id"] != "":
+		if not tale.is_empty() and Tales.mornings(tale["row"].trim_prefix(Tales.KEY), GameState) == 0:
 			return Gates.detour(tale, progression, settlement, items, discovered).merged({"row": tale["row"]})
 		# A notice on the bounty board, followed while its quarry lives.
 		var named := Hunts.named(progression.tracked)

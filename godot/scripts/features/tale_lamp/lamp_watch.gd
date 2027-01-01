@@ -11,6 +11,9 @@ extends Screen
 ## Seconds from nine to the window opening; the lamp goes at ten past.
 const LENGTH := 51.0
 const NINE := 21 * 60
+## Come earlier in the evening, an eye shut on it, and opened on the night.
+const SHUT_S := 0.5
+const OPENS_S := 1.2
 ## The middle of the view at rest (map pixels): the cart, the lamp and the window.
 const REST := Vector2(1580, 462)
 ## How far one can lean out of it, and how fast.
@@ -48,6 +51,8 @@ var _hushed: Array[Npc] = []
 var _hark: Control
 var _ending := -1.0
 var _plate: PanelContainer
+var _keys: PanelContainer
+var _lid: ColorRect
 ## Her window has opened: the snuffer, once done, is gone.
 var _opened := false
 
@@ -79,12 +84,19 @@ func _open() -> void:
 	world.player.sprite.modulate = SHADE
 	var steps: float = GameState.world.steps
 	_day = floorf(steps / DayNight.DAY_CYCLE_STEPS) * DayNight.DAY_CYCLE_STEPS
-	GameState.world.steps = maxf(steps, _day + NINE - DayNight.MORNING_MINUTE)
 	# Later than nine, that much of it has gone by.
-	t = (DayNight.minute_of(GameState.world.steps) - NINE) / 10.0 * LENGTH * 0.5
+	t = maxf(0.0, DayNight.minute_of(steps) - NINE) / 10.0 * LENGTH * 0.5
 	for i in sights.size():
 		sights[i] = sights[i].merged({"from": maxf(float(sights[i]["from"]), t + 2.0 + i * 2.0)}, true)
-	add_child(UiStyle.plated_footer(Text.t("{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"), Vector2(1256, Hud.UNDER_CLOCK)))
+	if DayNight.minute_of(steps) < NINE:
+		t = -SHUT_S
+		_lid = ColorRect.new()
+		_lid.color = Color(0.04, 0.04, 0.09, 0.0)
+		_lid.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_lid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_lid)
+	_keys = UiStyle.plated_footer(Text.t("{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"), Vector2(1256, Hud.UNDER_CLOCK))
+	add_child(_keys)
 	_hark = Control.new()
 	_hark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hark.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -126,6 +138,17 @@ func _wanted(delta: float) -> Vector2:
 ## `delta` seconds of the night, the hero leaning `way`.
 func advance(delta: float, way := Vector2.ZERO) -> void:
 	t += delta
+	if t < 0.0:
+		_lid.color.a = 1.0 + t / SHUT_S
+		return
+	if _lid != null:
+		if t < delta:
+			# Everybody where nine o'clock has them.
+			GameState.world.steps = _day + NINE - DayNight.MORNING_MINUTE
+			world.folk.keep_hours(true)
+		_lid.color.a = maxf(0.0, 1.0 - t / OPENS_S)
+	if way != Vector2.ZERO and t > 4.0:
+		_hide_keys()
 	_lean = _lean.move_toward(way * LEAN, LEAN_PACE * delta)
 	world.camera_rig.ahead = REST - world.player.position + _lean
 	if t < LENGTH + Snuffer.PUT:
@@ -183,8 +206,16 @@ func _comes(sight: Dictionary) -> void:
 	_passers.append(passer)
 
 
+## The keys, off the widow's window once they are known.
+func _hide_keys() -> void:
+	if _keys.modulate.a == 1.0:
+		_keys.create_tween().tween_property(_keys, "modulate:a", 0.0, 0.5)
+		_keys.modulate.a = 0.99
+
+
 func _open_window() -> void:
 	_opened = true
+	_hide_keys()
 	snuffer = Snuffer.new(TaleLamp.house(), TaleLamp.glass(lamp))
 	# Done with nobody looking, the bell stays where it is until somebody does.
 	snuffer.waits = func() -> bool: return not _in_sight(snuffer.glass, SEEN)

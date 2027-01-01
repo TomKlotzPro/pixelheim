@@ -12,7 +12,7 @@ const DOES := {
 	"talk": ["with", "lines"], "give": ["with", "lines", "item"], "look": ["at", "lines"], "reach": ["at"],
 	"scene": ["scene"], "wait": ["days"], "own": [],
 }
-const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "scene", "asks"]
+const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "says", "again", "scene", "asks"]
 const LONGEST := 125
 
 const MADE_UP: Array[Dictionary] = [
@@ -32,7 +32,7 @@ const MADE_UP: Array[Dictionary] = [
 	},
 	{
 		"id": "leaning_house", "title": "The Second", "who": "elder", "order": 2,
-		"beats": [{"id": "ask", "do": "talk", "with": "elder", "lines": ["And?"]}, {"id": "see", "do": "look", "text": "See", "at": {"mapId": "town", "cell": [40, 30]}, "lines": ["Seen."]}],
+		"beats": [{"id": "ask", "do": "talk", "with": "elder", "lines": ["And?"]}, {"id": "see", "do": "look", "text": "See", "at": {"mapId": "town", "cell": [40, 30], "cells": [[41, 30]]}, "lines": ["Seen."]}],
 		"kept": "Told.", "reward": {},
 	},
 ]
@@ -357,6 +357,8 @@ func test_a_look_is_at_its_cell_and_only_while_it_is_due() -> void:
 	Tales.go_on("leaning_house", state)
 	assert_eq(Tales.looked_at("town", Vector2i(40, 30), state), "leaning_house")
 	assert_eq(Tales.looked_at("town_inn", Vector2i(40, 30), state), "")
+	assert_eq(Tales.looked_at("town", Vector2i(41, 30), state), "leaning_house", "as wide as it is drawn")
+	assert_eq(Tales.looked_at("town", Vector2i(42, 30), state), "")
 	Tales.go_on("leaning_house", state)
 	assert_eq(Tales.looked_at("town", Vector2i(40, 30), state), "")
 
