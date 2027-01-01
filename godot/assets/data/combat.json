@@ -4958,8 +4958,8 @@
       "id": "oracle",
       "roleId": "cleric",
       "name": "Oracle",
-      "blurb": "The wound refuses. Kills refund 4 MP; your mending deepens.",
-      "passive": {"killRefundMp": 4, "healBonus": 0.1},
+      "blurb": "The wound refuses. Kills refund 4 MP, your mending deepens, and your skills hit 15% harder.",
+      "passive": {"killRefundMp": 4, "healBonus": 0.1, "skillPower": 0.15},
       "signature": {
         "name": "Foresight",
         "description": "Heal what was about to happen.",
@@ -5304,8 +5304,8 @@
       "id": "seer",
       "roleId": "cleric",
       "name": "Seer",
-      "blurb": "You read the next page. Kills refund 6 MP; mending deepens.",
-      "passive": {"killRefundMp": 6, "healBonus": 0.15},
+      "blurb": "You read the next page. Kills refund 6 MP, mending deepens, and your skills hit 25% harder.",
+      "passive": {"killRefundMp": 6, "healBonus": 0.15, "skillPower": 0.25},
       "signature": {
         "name": "Providence",
         "description": "What was going to hurt you doesn't, and what did stops.",
@@ -5658,8 +5658,8 @@
       "id": "fate_voice",
       "roleId": "cleric",
       "name": "Voice of Fate",
-      "blurb": "The book listens back. Kills refund 8 MP, mending deepens, poison-proof, +2 DEF.",
-      "passive": {"killRefundMp": 8, "healBonus": 0.2, "poisonResist": true, "defense": 2},
+      "blurb": "The book listens back. Kills refund 8 MP, mending deepens, your skills hit 30% harder, poison-proof, +2 DEF.",
+      "passive": {"killRefundMp": 8, "healBonus": 0.2, "poisonResist": true, "defense": 2, "skillPower": 0.3},
       "signature": {
         "name": "Rewrite Fate",
         "description": "You cross out the last line and write a better one.",

@@ -3196,7 +3196,7 @@
     },
     "cleric": {
       "name": "Cleric",
-      "description": "Holy support. Mend keeps you in the fight, and each bolt that lands brings mana back.",
+      "description": "Holy support. Mend keeps you in the fight, and each blow that lands brings mana back.",
       "pitch": "Holds the line, heals it too",
       "baseStats": {"maxHp": 42, "maxMp": 18, "strength": 6, "intelligence": 7, "dexterity": 4, "defense": 6, "endurance": 4},
       "growth": {"maxHp": 6, "maxMp": 4},
