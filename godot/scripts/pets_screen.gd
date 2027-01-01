@@ -23,6 +23,8 @@ const SMALL := 2
 ## No animal grown up is drawn taller than the room over the straw.
 const ROOM := 78.0
 const AGES_WIDE := 178.0
+## A head in its row, in the animal's own pixels.
+const HEAD := Vector2(24, 22)
 const BASKET := "basket"
 
 var step := KIND
@@ -370,18 +372,18 @@ func _ages(on: Control, one: Dictionary) -> void:
 		x += (picture.get_width() + gap) * SMALL
 
 
-## `id` at `age` standing, cut to what is drawn of it.
-static func _body(id: String, age: int, coat_id: String) -> Texture2D:
+## `id` at `age` standing, cut to what is drawn of it; `faced`, to its face,
+## where its sheet knows something that stands over it (a bear's boughs).
+static func _body(id: String, age: int, coat_id: String, faced := false) -> Texture2D:
 	var art := Pets.sheet(id, age, coat_id)
 	var frames := Figures.frames(art)
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
-	return Ink.part(whole, Rect2(Ink.used(whole)))
+	var face: Array = FigureArt.about(art["sheet"]).get("face", [])
+	return Ink.part(whole, Rect2(Vector2(face[0], face[1]), HEAD) if faced and not face.is_empty() else Rect2(Ink.used(whole)))
 
 
 ## Its head, for its row: whole while it is little.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
-	var body := _body(id, age, coat_id)
+	var body := _body(id, age, coat_id, true)
 	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
-	# One with flames all round its head says where its face is.
-	var face: Array = FigureArt.about(Pets.sheet(id, age, coat_id)["sheet"]).get("face", [body.get_width() - size.x, 0])
-	return Ink.part(body, Rect2(Vector2(face[0], face[1]), size))
+	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, 0), size))

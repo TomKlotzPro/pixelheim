@@ -11,7 +11,7 @@ STRIDES = (4.75, 5, 5, 5.5, 6.25)  # none under 4.75: at the hero's own pace its
 COATS = ('sand', 'white', 'dark')
 MORE = (('roar', 4, 5, False),)  # what it does beside what they all do (pets.ACTS)
 FLOOR = {32: 27, 48: 39, 72: 61, 96: 83}
-FACE = {4: (39, 13)}  # in the middle of its sun (pets.py)
+FACE = {4: (48, 43)}  # in the middle of its sun (pets.py)
 
 # What each coat is made of, light to dark: its hide, the pale of its muzzle, its mane; then its eyes (by day, by night), its nose.
 FUR = {

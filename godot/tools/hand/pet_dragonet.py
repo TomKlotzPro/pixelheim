@@ -13,7 +13,7 @@ STRIDES = (4.75, 5, 5.25, 5.75, 6.5)  # none under 4.75: at the hero's own pace 
 COATS = ('ember',)
 MORE = (('fly', 4, 10, True),)  # what it does beside what they all do (pets.ACTS)
 FLOOR = {32: 26, 48: 38, 72: 60, 96: 82}
-FACE = {4: (44, 10)}  # under its antlers (pets.py)
+FACE = {4: (55, 30)}  # under its antlers (pets.py)
 YAW = .6  # towards us; away it is turned as much the other way
 ALONG, UP = np.cos(YAW), np.cos(.36)  # what is left on the sheet of a pixel ahead, and of one up (Clay's `above`)
 
