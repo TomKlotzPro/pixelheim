@@ -1,0 +1,8 @@
+# Two hands short at the inn (Hands, Serving): the apron waits on its peg, E on it asks, the room
+# fills, and the plates go from the counter to the right chair, two at a time. Old Tomas's
+# bowl goes back once; then a mug for everybody, and it is paid. Walked off from, it can be
+# begun again and nothing is paid. By night those who stood at the counter sit down too.
+hands-inn-ready | --map town_inn --at 15,2 --town-tier 2 --day 3 --hour 11:00 --keys w,e,wait --wait 0.5 | hand=inn.waits@15,1 speaker=hand | rooms town
+hands-inn-served | --map town_inn --at 15,4 --town-tier 1 --day 3 --hour 11:00 --hand inn:bot | hand=inn.superb.\+35 gold=65 speaker=hand | rooms town
+hands-inn-evening | --map town_inn --at 15,4 --town-tier 4 --day 4 --hour 20:00 --hand inn:bot:9 | hand=inn.played gold=30 | rooms town
+hands-inn-left | --map town_inn --at 8,8 --town-tier 2 --day 3 --hour 11:00 --hand inn:play --wait 4 --then-walk d,d,d,d --wait 1 | map=town gold=30 | rooms town
