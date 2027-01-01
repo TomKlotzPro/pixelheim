@@ -31777,6 +31777,10 @@ msgid "Odo: I've put a price on him that nobody will ever pay. He's never been s
 msgstr ""
 
 #: assets/data/tale_geraniums.json
+msgid "Odo: In charge? In here, that's the customer. I told him so. He's asked for a discount."
+msgstr ""
+
+#: assets/data/tale_geraniums.json
 msgid "On three!"
 msgstr ""
 

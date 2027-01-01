@@ -116,7 +116,7 @@
       "letter": "Believes he is in charge. It is kinder not to argue.",
       "home": "hall",
       "right": "The mayor: We've had a word. I'm to be his deputy. It's a weight off, frankly.",
-      "near": {"shop": "Odo: In charge? In here, that's the customer. I told him so. He's asked for a discount."}
+      "near": {"counter": "Odo: In charge? In here, that's the customer. I told him so. He's asked for a discount."}
     },
     {
       "id": "beatrix",
@@ -167,7 +167,7 @@
       "id": "prosper",
       "name": "Prosper",
       "letter": "Counts everything. Would so like to know what he is worth.",
-      "home": "shop",
+      "home": "counter",
       "right": "Odo: I've put a price on him that nobody will ever pay. He's never been so happy.",
       "near": {"counting": "Prudence: He's counted my coins. He says it's two short. It's ONE short. Take him away."}
     },
@@ -246,7 +246,7 @@
       "other": "The mayor: There's a form for that. Nobody knows where. There's a form for that, too."
     },
     {
-      "id": "shop",
+      "id": "counter",
       "name": "Odo's shop",
       "cell": [30, 10],
       "piece": "shop",
