@@ -119,12 +119,15 @@ static func _ramp(tint: Color, steps: int) -> Array[Color]:
 static func villager(sprite: String) -> Dictionary:
 	if PETS.has(sprite):
 		return PETS[sprite]
+	# One who gave up (Mercy) keeps the clothes they were met in.
+	if MONSTERS.has(sprite):
+		return MONSTERS[sprite]
 	return {"sheet": "folk/" + (sprite if drawn(sprite) else ANYONE), "family": FigureArt.FAMILY}
 
 
 ## Whether `sprite` is a look of its own.
 static func drawn(sprite: String) -> bool:
-	return PETS.has(sprite) or FigureArt.table("folk/folk.json").has(sprite)
+	return PETS.has(sprite) or MONSTERS.has(sprite) or FigureArt.table("folk/folk.json").has(sprite)
 
 
 ## A head on a pillow in the sheet of them all (tools/hand/folk.py's abed.png), so

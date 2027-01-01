@@ -1,0 +1,4 @@
+# Mercy's harness flags: `flag | takes | does [| step | order]`, as the
+# core's (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--mercy | <id:go|robbed|back,...> | what the hero did with those who gave up (mercy.json), the day before: let go, robbed, or robbed and come back already; the report's mercy=
+--begs | <kind> | the last of a band of that kind beside the hero, struck low: it puts its hands up (Mercy); --keys then answers it | begs | 678

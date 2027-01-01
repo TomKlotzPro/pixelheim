@@ -233,6 +233,172 @@
         "gold": 41,
         "line": "(He throws the last one in himself, with his eyes shut.) I can't tell you what I wished. It's a dragon."
       }
+    },
+    "mercy:crumb:go": {
+      "weighs": 1,
+      "who": "mercy_crumb",
+      "for": "for a head start",
+      "said": "I ran so fast I left the sack. It was turnips. All that time, it was turnips."
+    },
+    "mercy:crumb:robbed": {
+      "weighs": -1,
+      "who": "mercy_crumb",
+      "for": "for his lunch",
+      "said": "My lunch AND my lunch money. You only need one of those to be mean.",
+      "right": {
+        "how": "Crumb stands by the road, south of the bridge. Thirty gold buys a great many sandwiches.",
+        "asks": "One cheese sandwich and nine pence. I wrote it down. I can't write, so it's a drawing of a sandwich.",
+        "say": "Buy him lunch",
+        "gold": 30,
+        "line": "(He counts it.) That's more than nine. ...That's a LOT of sandwiches."
+      }
+    },
+    "mercy:mog:go": {
+      "weighs": 1,
+      "who": "mercy_mog",
+      "for": "for a good run",
+      "said": "I've still got both ears. I listen to them every night, before I go to sleep."
+    },
+    "mercy:mog:robbed": {
+      "weighs": -1,
+      "who": "mercy_mog",
+      "for": "for a button",
+      "said": "I've had to hold my trousers up by hand. It's very hard to rob people like that.",
+      "right": {
+        "how": "Mog stands by the path through the Mirefen, holding his trousers. Thirty gold, for the button.",
+        "asks": "You've still got my gran's button. Somebody's gran's button. It's the thought that was mine.",
+        "say": "Pay him for the button",
+        "gold": 30,
+        "line": "(He bites the coin.) It's real. ...You'd make a rotten goblin. I mean it nicely."
+      }
+    },
+    "mercy:dob:go": {
+      "weighs": 1,
+      "who": "mercy_dob",
+      "for": "for his knee",
+      "said": "I've sat down every day since. I didn't know you could do that in the morning."
+    },
+    "mercy:dob:robbed": {
+      "weighs": -1,
+      "who": "mercy_dob",
+      "for": "for his pension",
+      "said": "Twenty years in front, I saved that. They had me take the BOOT off. In front of the lads.",
+      "right": {
+        "how": "Dob sits by the way into the Deepwood. His pension was sixty gold. It lived in a boot.",
+        "asks": "It isn't the money. It's what it meant. ...No, I've thought about it, and it's the money.",
+        "say": "Give him his pension back",
+        "gold": 60,
+        "line": "(He puts it in the boot, and the boot back on.) There. I walk better on it."
+      }
+    },
+    "mercy:bo:go": {
+      "weighs": 1,
+      "who": "mercy_bo",
+      "for": "for a wrong turn",
+      "said": "They said nobody would let an orc into a kitchen. Somebody had to let him out of a fight first."
+    },
+    "mercy:bo:robbed": {
+      "weighs": -1,
+      "who": "mercy_bo",
+      "for": "for a recipe",
+      "said": "It was my mother's stew. I've done it from memory ever since. It's been soup ever since.",
+      "right": {
+        "how": "Bo peels carrots for Mabel, in Greyhold. He had eleven gold, and his mother's stew.",
+        "asks": "Mabel took me in. There's something missing from the stew. You know what it is. It's on the recipe.",
+        "say": "Here's the recipe, and the eleven coins",
+        "gold": 11,
+        "line": "(He reads it, moving his lips.) SALT. It was SALT!"
+      }
+    },
+    "mercy:nub:go": {
+      "weighs": 1,
+      "who": "mercy_nub",
+      "for": "for putting his hands up",
+      "said": "I've shown everyone how to do the hands. Nobody's hit me since. It may be the hat."
+    },
+    "mercy:nub:robbed": {
+      "weighs": -1,
+      "who": "mercy_nub",
+      "for": "for a sock",
+      "said": "They left me the other one. That's worse. It knows.",
+      "right": {
+        "how": "Nub digs at Blackiron, with one cold foot. A good pair of socks is twenty gold.",
+        "asks": "One sock, down a mine. I think about you. Mostly on the left side.",
+        "say": "Buy him a pair of socks",
+        "gold": 20,
+        "line": "Two? (He puts them both on the same foot.) ...I've been cold a long time."
+      }
+    },
+    "mercy:len:go": {"weighs": 1, "who": "mercy_len", "for": "for letting him dry", "said": "I've been dry since Thursday. You'd not think it'd change a man."},
+    "mercy:len:robbed": {
+      "weighs": -1,
+      "who": "mercy_len",
+      "for": "for his boot money",
+      "said": "Turned out like a wet glove. I've done it to others. I'd no idea it was so breezy.",
+      "right": {
+        "how": "Wet Len guards the boats at Saltmere. There was forty gold in that boot, under the sea.",
+        "asks": "I'm paid on Fridays. I hide it from myself, out of habit. It's you I ought to hide it from.",
+        "say": "Here's what was in the boot",
+        "gold": 40,
+        "line": "(He pours out the sea, and puts it in.) You counted the herring as well. That's decent."
+      }
+    },
+    "mercy:squint:go": {
+      "weighs": 1,
+      "who": "mercy_squint",
+      "for": "for looking the other way",
+      "said": "I watched you go, all the way to the gate. It's a very good lens."
+    },
+    "mercy:squint:robbed": {
+      "weighs": -1,
+      "who": "mercy_squint",
+      "for": "for his lens",
+      "said": "It's all gulls and no knees, now.",
+      "right": {
+        "how": "Squint sits on the beach at Saltmere, listening to gulls. A new lens is sixty gold.",
+        "asks": "Who's that? Closer. Closer. ...Oh. It's YOU. I'd have seen you sooner, with a lens.",
+        "say": "Buy him a new lens",
+        "gold": 60,
+        "line": "(He looks at you through it for a long time.) You look sorry. I can see it really big."
+      }
+    },
+    "mercy:crump:go": {
+      "weighs": 1,
+      "who": "mercy_crump",
+      "for": "for the way out",
+      "said": "I ran the right way, for once. You pointed at nothing and said go on. It's a very good direction."
+    },
+    "mercy:crump:robbed": {
+      "weighs": -1,
+      "who": "mercy_crump",
+      "for": "for six months' pay",
+      "said": "Two coins. They weren't even the same size. I'd got used to them.",
+      "right": {
+        "how": "Private Crump stands by the Frostgate road. Nobody has ever given him his back pay: fifty gold.",
+        "asks": "Halt! Who goes th... oh. It's you. I've nothing left to halt you for.",
+        "say": "Here's your back pay",
+        "gold": 50,
+        "line": "(He salutes, stops halfway, and shakes your hand.) First army that ever paid."
+      }
+    },
+    "mercy:silk:go": {
+      "weighs": 1,
+      "who": "mercy_silk",
+      "for": "for not counting the hands",
+      "said": "You let me go, and never checked your pockets. I was so ashamed I nearly told you."
+    },
+    "mercy:silk:robbed": {
+      "weighs": -1,
+      "who": "mercy_silk",
+      "for": "for robbing a thief",
+      "said": "Do you know what that does to a reputation? I've had letters of sympathy.",
+      "right": {
+        "how": "Silk stands about by the lamp at Greyhold. Eighty gold, and one's good name back.",
+        "asks": "Robbed. Me. I've had to tell people it was a discount.",
+        "say": "Hold out your hand, and pay",
+        "gold": 80,
+        "line": "(Silk counts it. Silk gives you your ring back.) Habit."
+      }
     }
   }
 }

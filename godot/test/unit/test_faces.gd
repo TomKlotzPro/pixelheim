@@ -56,6 +56,9 @@ func test_a_dye_recolours_only_its_tones() -> void:
 
 func test_the_portrait_holds_the_face() -> void:
 	for person: Dictionary in Npcs.people():
+		# A goblin's ears reach past any frame: his portrait is drawn (assets/ui/faces).
+		if Figures.MONSTERS.has(person["sprite"]):
+			continue
 		var art := Figures.villager(person["sprite"])
 		var frames := Figures.frames(art)
 		var bust: Rect2 = DialogueBoxScript.bust(art)
