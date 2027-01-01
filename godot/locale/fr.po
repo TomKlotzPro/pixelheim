@@ -32445,28 +32445,12 @@ msgid "shhh! hihi"
 msgstr "chhht ! hihi"
 
 #: assets/data/tale_dinner.json
-msgid "!put bring_flowers"
-msgstr ""
-
-#: assets/data/tale_dinner.json
-msgid "!put bring_hole"
-msgstr ""
-
-#: assets/data/tale_dinner.json
-msgid "!put bring_wheel"
-msgstr ""
-
-#: assets/data/tale_dinner.json
 msgid "(He holds out a letter, by one corner.) Inn lady writes. \"Come to dinner.\""
 msgstr "(Il tend une lettre, par un coin.) Dame auberge écrit. « Viens dîner. »"
 
 #: assets/data/tale_dinner.json
 msgid "...Come in?"
 msgstr "…Entrez ?"
-
-#: assets/data/tale_dinner.json
-msgid "...Oh."
-msgstr ""
 
 #: assets/data/tale_dinner.json
 msgid "...That's the nicest thing anybody's done at this table."
@@ -32879,6 +32863,10 @@ msgstr "Maintenant tout le monde parle. De quoi ?"
 #: assets/data/tale_dinner.json
 msgid "Of course he's coming. He answered by return. Twice."
 msgstr "Bien sûr qu'il vient. Il a répondu dans l'heure. Deux fois."
+
+#: assets/data/tale_dinner.json
+msgid "Oh..."
+msgstr ""
 
 #: assets/data/tale_dinner.json
 msgid "On his chair, a biscuit, for you. One bite's gone. He checked it."
@@ -35418,7 +35406,7 @@ msgstr "Les cloches sonnent à votre arrivée. Pixelheim sait ce qui est tombé 
 
 #: assets/data/town.json
 msgid "The call went out. Within the hour there was a queue. Within two it was a straight one."
-msgstr ""
+msgstr "L'appel est parti. Une heure après, il y avait une file. Deux heures après, elle était droite."
 
 #: assets/data/town.json
 msgid "The cat has asked, in its way, for a window box in the sun by the inn. Not for flowers. For the cat."
@@ -37150,7 +37138,7 @@ msgstr "%d sur %d avec la couronne"
 
 #: scripts/council_screen.gd
 msgid "%d seals. I'll fetch more wax."
-msgstr ""
+msgstr "%d sceaux. Je vais rechercher de la cire."
 
 #: scripts/council_screen.gd
 msgid "%s, if you sign now: the whole village at one table, hungry since noon."
@@ -37198,7 +37186,7 @@ msgstr "EN SERVICE"
 
 #: scripts/council_screen.gd
 msgid "Signed and sealed. I heard it land."
-msgstr ""
+msgstr "Signé et scellé. Je l'ai entendu tomber."
 
 #: scripts/council_screen.gd
 msgid "The cook is asleep, with her shoes on. Nobody has the heart to wake her before her three days are up."
@@ -38146,11 +38134,11 @@ msgstr "Il tend une aile. Vous avez connu de pires escaliers."
 
 #: scripts/features/ride/ride.gd
 msgid "Not there, it says. It has seen a better place."
-msgstr ""
+msgstr "Pas là, dit-il. Il a vu mieux."
 
 #: scripts/features/ride/ride.gd
 msgid "Nothing flat down there. It won't hear of it."
-msgstr ""
+msgstr "Rien de plat, en bas. Il ne veut pas en entendre parler."
 
 #: scripts/features/river_lanterns/feature.gd
 msgid "Lanterns are going down the river."
@@ -40902,7 +40890,7 @@ msgstr "Une assiette gardée pour vous"
 
 #: scripts/state/crown_day.gd
 msgid "At table until eleven: they'd all like a word with you"
-msgstr ""
+msgstr "À table jusqu'à onze heures : tous ont un mot à vous dire"
 
 #: scripts/state/crown_day.gd
 msgid "Behind the council table. Clear the camp by a village, and the village may want to join you."
@@ -41347,14 +41335,6 @@ msgstr "une pièce d'équipement épique, avec son propre trait"
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
 msgstr "Objectif : %s"
-
-#: scripts/state/night_guard.gd
-msgid "So.oo...orooO..O.G"
-msgstr ""
-
-#: scripts/state/night_guard.gd
-msgid "SoOG"
-msgstr ""
 
 #: scripts/state/pet_home.gd
 msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""

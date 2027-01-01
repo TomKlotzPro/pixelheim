@@ -32445,27 +32445,11 @@ msgid "shhh! hihi"
 msgstr ""
 
 #: assets/data/tale_dinner.json
-msgid "!put bring_flowers"
-msgstr ""
-
-#: assets/data/tale_dinner.json
-msgid "!put bring_hole"
-msgstr ""
-
-#: assets/data/tale_dinner.json
-msgid "!put bring_wheel"
-msgstr ""
-
-#: assets/data/tale_dinner.json
 msgid "(He holds out a letter, by one corner.) Inn lady writes. \"Come to dinner.\""
 msgstr ""
 
 #: assets/data/tale_dinner.json
 msgid "...Come in?"
-msgstr ""
-
-#: assets/data/tale_dinner.json
-msgid "...Oh."
 msgstr ""
 
 #: assets/data/tale_dinner.json
@@ -32878,6 +32862,10 @@ msgstr ""
 
 #: assets/data/tale_dinner.json
 msgid "Of course he's coming. He answered by return. Twice."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Oh..."
 msgstr ""
 
 #: assets/data/tale_dinner.json
@@ -41346,14 +41334,6 @@ msgstr ""
 
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
-msgstr ""
-
-#: scripts/state/night_guard.gd
-msgid "So.oo...orooO..O.G"
-msgstr ""
-
-#: scripts/state/night_guard.gd
-msgid "SoOG"
 msgstr ""
 
 #: scripts/state/pet_home.gd
