@@ -28610,7 +28610,7 @@ msgstr "Un sou pour traverser l'herbe. Soixante-dix ans que j'habite ici, et ça
 
 #: assets/data/pebbles.json
 msgid "A pie on your step, still warm. No name on it, only a thumb mark."
-msgstr "Une tarte sur votre seuil, encore tiède. Pas de nom dessus, juste une trace de pouce."
+msgstr "Une tourte sur votre seuil, encore tiède. Pas de nom dessus, juste une trace de pouce."
 
 #: assets/data/pebbles.json
 msgid "A scarf. It goes round twice, and somebody has sewn your name in it. You feel better already."
@@ -29358,7 +29358,7 @@ msgstr "Personne n'a encore d'avis. Nell vous a ouvert une page."
 
 #: assets/data/pebbles.json
 msgid "Nobody leaves a pie on your step. Somebody left an envelope."
-msgstr "Personne ne laisse de tarte sur votre seuil. Quelqu'un a laissé une enveloppe."
+msgstr "Personne ne laisse de tourte sur votre seuil. Quelqu'un a laissé une enveloppe."
 
 #: assets/data/pebbles.json
 msgid "Not a word. The change is already on the counter."
