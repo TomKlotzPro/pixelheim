@@ -89,5 +89,5 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 # --- The report's fields, by name ---------------------------------------------
 
-func field_stone(_report: HarnessReport) -> String:
-	return _last
+func field_stone(report: HarnessReport) -> String:
+	return _last if report.flags.has("--stone") else ""

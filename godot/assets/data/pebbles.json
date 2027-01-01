@@ -611,6 +611,65 @@
         "gold": 120,
         "line": "(She's already cutting the leather.) Size eleven. Nobody's asked me how I know. Keep it that way."
       }
+    },
+    "wayside:cart_ditch:shove": {
+      "weighs": 1,
+      "who": "villager_bram",
+      "for": "for a push, and no gold",
+      "said": "Dunstan came by to tell me. You pushed, and you wouldn't take his twelve gold. He's told me twice. He's still here."
+    },
+    "wayside:cart_ditch:cart": {
+      "weighs": -2,
+      "who": "villager_bram",
+      "for": "for a cart stuck in the mud",
+      "said": "I built that cart, for Dunstan. He went by this morning on foot. He was carrying the bell.",
+      "seen": {"innkeeper": "Dunstan came in on foot. He asked what the soup cost. He's never asked before."},
+      "right": {
+        "how": "Bram would build Dunstan another cart, for a hundred and seventy gold, and take it out to him himself.",
+        "asks": "It takes me nine days, a cart. It took you one push. ...I keep hearing that bell go by.",
+        "say": "Pay for another cart",
+        "gold": 170,
+        "line": "(He's already choosing the wood.) I'll give it wider wheels. For the mud. And for people."
+      }
+    },
+    "wayside:one_blanket:give": {
+      "weighs": 1,
+      "who": "innkeeper",
+      "for": "for a blanket, given",
+      "said": "Two people brought me a blanket this morning. Folded. It's MY blanket. I lent it to you. ...Keep it, this time."
+    },
+    "wayside:one_blanket:sell": {
+      "weighs": -1,
+      "who": "innkeeper",
+      "for": "for a blanket, sold",
+      "said": "You sold them a blanket, for forty-five gold. It had my name sewn in the corner. I LENT you that.",
+      "right": {
+        "how": "Sela would send Fenna and Sir Rowan their forty-five gold back. She'd like to see you count it out.",
+        "asks": "They slept here last night. They paid in buttons. Do you know why they paid in buttons?",
+        "say": "Give them back their gold",
+        "gold": 45,
+        "line": "(She counts it again, out loud.) I'll say you found it in the blanket. They'll believe it. They're like that."
+      }
+    },
+    "wayside:bridge_toll:off": {
+      "weighs": 1,
+      "who": "mayor",
+      "for": "for a toll taken off the bridge",
+      "said": "There was a toll on my bridge. Then there wasn't. I learnt both from the same report. Thank you, I think."
+    },
+    "wayside:bridge_toll:take": {
+      "weighs": -2,
+      "who": "villager_ana",
+      "for": "for a toll on the only bridge",
+      "said": "Two gold, to cross the river. I've crossed that river for thirty years. He gave me a receipt. It had your name on it.",
+      "seen": {"elder": "In my day we went through the river. It was cold, and it was wet, and it was free."},
+      "right": {
+        "how": "Ana would hand back what the bridge took. It's ninety gold, and she knows who paid.",
+        "asks": "Sixteen of us paid. I've made a list. Two paid twice. He'd told them there was a way back, too.",
+        "say": "Give back the toll",
+        "gold": 90,
+        "line": "(She makes sixteen little heaps.) That one's Hennie's. She told him she was a goat. He had a price for goats."
+      }
     }
   },
   "step": {

@@ -472,8 +472,9 @@ func _refresh_mark() -> void:
 		# Bram with a word on coming along: his chapter is the main story's.
 		if id == String(Company.data()["npc"]) and (Company.asks(GameState.progression, GameState.settlement) or Company.leaving(GameState.progression)):
 			kind = "letter"
-		# Someone by the road with a question (PIX-625), till it's answered.
-		if data.has("wayside") and not GameState.world.wayside.has(data["wayside"]) or data.get("waits", false) \
+		# Someone by the road with a question (PIX-625), till it's answered;
+		# whoever is with them leaves it to them.
+		if data.has("wayside") and not data.has("asks") and not GameState.world.wayside.has(data["wayside"]) or data.get("waits", false) \
 				or data.get("reports", false) and not Guard.report(GameState).is_empty():
 			kind = "offer"
 		# On the Night of Ash, the survivor its step waits on (PIX-426): where
