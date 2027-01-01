@@ -161,6 +161,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.world.wayside = {"pip_frog": 12}
 	game.world.deepest = 7
 	game.world.sledge_best = 61.4
+	game.world.timber = {"deep_islet": {"way": "n", "at": 30000, "grade": 2, "planted": 21, "over": "n"}}
 	game.post.loads = {"out": {"cake": {"hurt": 1, "since": 12}, "pies": {"hurt": 0, "since": 3, "at": {"mapId": "overworld", "x": 40, "y": 41}}}, "gone": {"bust": 3}, "stands": {"clock": {"day": 2, "hurt": 0, "at": {"mapId": "saltmere", "x": 10, "y": 10}}}}
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
@@ -178,6 +179,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	assert_eq(doc["playSeconds"], 4321)
 	assert_eq(doc["world"]["deepest"], 7, "the deepest floor of the Kings' Deep, all it leaves (PIX-643)")
 	assert_eq(doc["world"]["sledgeBest"], 61.4, "the best time down the glass mountain")
+	assert_eq(doc["world"]["timber"]["deep_islet"]["over"], "n", "the tree that lies over the water")
 	assert_eq(doc["hero"]["skills"]["forgot"], ["skills", "training"], "what the shrine's keeper made the hero forget (PIX-331)")
 	assert_eq_deep(SaveCodec.from_file(SaveCodec.parse_json(SaveCodec.serialize(doc))), state)
 

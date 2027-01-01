@@ -75,6 +75,7 @@ const SHAPE := {
 		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
 		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER, "sledgeBest": NUMBER,
 		"legend": {"+fell": NUMBER, "+slain": TYPE_STRING, "+next": TYPE_STRING},
+		"timber": {"*": {"+way": TYPE_STRING, "+at": NUMBER, "grade": NUMBER, "planted": NUMBER, "over": TYPE_STRING}},
 	},
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},
@@ -216,6 +217,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(world_out, "deepest", world.get("deepest"))
 	_put(world_out, "sledgeBest", world.get("sledgeBest"))
 	_put(world_out, "legend", world.get("legend"))
+	_put(world_out, "timber", world.get("timber"))
 
 	var doc := {
 		"pixelheim": VERSION,
@@ -359,6 +361,7 @@ static func from_file(raw: Variant) -> Dictionary:
 		_put(state["world"], "deepest", world.get("deepest"))
 		_put(state["world"], "sledgeBest", world.get("sledgeBest"))
 		_put(state["world"], "legend", world.get("legend"))
+		_put(state["world"], "timber", world.get("timber"))
 	# The Post (PIX-320): a file without the section has none yet.
 	_put(state, "post", doc.get("post") if doc.get("post") is Dictionary else null)
 	# A field of another type (a file edited by hand: the game's own writes

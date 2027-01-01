@@ -1,0 +1,24 @@
+{
+  "about": "Woodcutting (Felling, features/trade_wood/): the trees with Bertil's ring of chalk, and only those. `kinds`: what each gives and how it is cut: `wood` its goods, `gives` how many by the grade (poor, good, superb), `strokes` to cut it through, `beat` the seconds from one stroke to the next, `long` the cells it covers once it lies. `trees`: where each stands, and what lies each way it may fall (`lies`, north, east, south, west): clear ground, a path, a stream it makes a bridge over, water it floats off on, somebody's fence, a hut, old stones. A way that isn't there it can't go: rock, a wall, other trees. `leans`: where it goes of itself when nobody cries in time.",
+  "kinds": {
+    "ash": {"wood": "ash_wood", "gives": [2, 3, 4], "strokes": 6, "beat": 0.6, "long": 5},
+    "oak": {"wood": "oak_wood", "gives": [2, 3, 4], "strokes": 8, "beat": 0.66, "long": 5},
+    "fir": {"wood": "fir_wood", "gives": [2, 4, 5], "strokes": 7, "beat": 0.62, "long": 6},
+    "yew": {"wood": "yew_wood", "gives": [1, 2, 3], "strokes": 9, "beat": 0.7, "long": 4},
+    "burnt": {"wood": "oak_wood", "gives": [1, 2, 3], "strokes": 10, "beat": 0.7, "long": 6}
+  },
+  "trees": [
+    {"id": "deep_lake_ash", "mapId": "deepwood", "x": 7, "y": 16, "kind": "ash", "lies": {"e": "clear", "s": "clear"}, "leans": "s"},
+    {"id": "deep_islet", "mapId": "deepwood", "x": 10, "y": 14, "kind": "oak", "lies": {"n": "stream", "s": "clear"}, "leans": "s"},
+    {"id": "deep_mast", "mapId": "deepwood", "x": 11, "y": 5, "kind": "fir", "lies": {"s": "water", "w": "fence"}, "leans": "w"},
+    {"id": "deep_road_oak", "mapId": "deepwood", "x": 20, "y": 22, "kind": "oak", "lies": {"e": "clear", "s": "path"}, "leans": "s"},
+    {"id": "deep_west_oak", "mapId": "deepwood", "x": 23, "y": 18, "kind": "oak", "lies": {"e": "clear", "s": "clear"}, "leans": "e"},
+    {"id": "deep_east_fir", "mapId": "deepwood", "x": 38, "y": 18, "kind": "fir", "lies": {"s": "path", "w": "clear"}, "leans": "s"},
+    {"id": "deep_south_ash", "mapId": "deepwood", "x": 24, "y": 28, "kind": "ash", "lies": {"n": "path", "e": "clear"}, "leans": "n"},
+    {"id": "deep_south_yew", "mapId": "deepwood", "x": 39, "y": 28, "kind": "yew", "lies": {"n": "path", "w": "clear"}, "leans": "n"},
+    {"id": "deep_ruin_ash", "mapId": "deepwood", "x": 32, "y": 30, "kind": "ash", "lies": {"n": "clear", "e": "clear", "w": "clear"}, "leans": "n"},
+    {"id": "deep_ruin_yew", "mapId": "deepwood", "x": 25, "y": 33, "kind": "yew", "lies": {"n": "clear", "s": "clear"}, "leans": "s"},
+    {"id": "deep_glade_fir", "mapId": "deepwood", "x": 45, "y": 9, "kind": "fir", "lies": {"s": "clear", "w": "clear"}, "leans": "s"},
+    {"id": "deep_glade_oak", "mapId": "deepwood", "x": 45, "y": 15, "kind": "oak", "lies": {"n": "clear", "w": "clear"}, "leans": "n"}
+  ]
+}
