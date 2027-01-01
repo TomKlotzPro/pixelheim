@@ -111,8 +111,11 @@ func _point(beat: float) -> void:
 		var patch: Dictionary = world.view.patches.get(bearing["cell"], {})
 		gathering = patch.get("item", "") == bearing["gather"] and Gathering.is_ready(GameState.world, patch["id"])
 	# On the Night of Ash the well too, one prop among many, and the home its
-	# pail is for, one fire among a village's: till E's cap is there.
-	var watering: bool = GameState.progression.prologue == Prologue.FIRES and bearing.get("map_id", "") == world.map.id and world.interaction.water_beside().is_empty()
+	# pail is for, one fire among a village's: till E's cap is there. Beside the
+	# well with the pail full, the cap is for water it has no more need of.
+	var water := world.interaction.water_beside()
+	var full: bool = world.interaction.prologue_bucket and water.get("ruin", 0) < 0
+	var watering: bool = GameState.progression.prologue == Prologue.FIRES and bearing.get("map_id", "") == world.map.id and (water.is_empty() or full)
 	# And whatever a lead wants it over, so many pixels up (`over`: a sledge in the dark).
 	var asked: bool = bearing.has("over") and bearing["map_id"] == world.map.id
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
