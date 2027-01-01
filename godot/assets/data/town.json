@@ -1043,7 +1043,7 @@
         "who": ["greyhold_fenwick"],
         "name": "Fenwick, captain",
         "post": "By the castle's door",
-        "village": "By the town hall's door",
+        "village": "By the guardhouse",
         "cost": 600,
         "words": "They threw him in the cells for asking where the pay went. This time he counts it.",
         "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing.",
@@ -1054,7 +1054,7 @@
         "who": ["guard_odd", "guard_even"],
         "name": "Odd and Even",
         "post": "Either side of the castle's door",
-        "village": "At the foot of the market street",
+        "village": "Either side of the town hall's door",
         "cost": 1200,
         "words": "Two guards for the price of two. One starts the sentence, the other ends it.",
         "line": "Odd and Even are at your door. Nobody can tell which is which. They've stopped trying."

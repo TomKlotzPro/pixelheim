@@ -1713,8 +1713,8 @@
           "name": "Captain Fenwick",
           "wander": false,
           "village": {
-            "x": 43,
-            "y": 21,
+            "x": 39,
+            "y": 10,
             "lines": [
               "A red cloak again. I went through the pockets first. No orders. No holes, either.",
               "I asked where the barracks were. The mayor showed me a shed. I've slept in cells. It's a very good shed."
@@ -2082,8 +2082,8 @@
     {
       "id": "guard_john",
       "mapId": "town",
-      "x": 36,
-      "y": 4,
+      "x": 42,
+      "y": 8,
       "sprite": "guard_john",
       "name": "Little John",
       "once": [

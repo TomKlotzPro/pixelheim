@@ -17,6 +17,10 @@ const TOLD := "report"
 const MORNING := 6
 
 
+## The guardhouse, a yard's piece that stands from the captain on.
+const HOUSE := "guard:captain"
+
+
 static func key(id: String) -> String:
 	return "guard:" + id
 
@@ -28,6 +32,17 @@ static func one(id: String) -> Dictionary:
 ## Where `hire` stands: about the village until there is a castle to guard.
 static func post(hire: Dictionary, settlement: SettlementState) -> String:
 	return hire["post"] if Crowning.lives_in_castle(settlement) else hire.get("village", hire["post"])
+
+
+## What the guard adds to the village's yards (Yards): its house.
+static func laid(seen: Array[String]) -> Array[String]:
+	return seen.filter(func(entry: String) -> bool: return entry == HOUSE)
+
+
+## Whether `id` is one of the guard at the castle, up all night at their post: in
+## the village they go in at dark as anybody, to the guardhouse.
+static func stays_up(id: String, settlement: SettlementState) -> bool:
+	return Crowning.lives_in_castle(settlement) and Town.guard()["hires"].any(func(hire: Dictionary) -> bool: return id in hire["who"])
 
 
 ## Those who serve, as `hires` has them.

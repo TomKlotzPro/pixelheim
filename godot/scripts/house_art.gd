@@ -47,8 +47,8 @@ const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_scho
 const BURNT := {Yards.VEX: "alchemist_burnt"}
 ## What the hubs raise as their roads fill (Hubs, Hamlet's dressing), and how
 ## many cells wide the ground each blocks is: Saltmere's lighthouse, Gunnar's
-## lodge.
-const HUBS := {"lighthouse_dark": 2, "lighthouse_mended": 2, "lighthouse_lit": 2, "lodge_down": 3, "lodge_half": 3, "lodge_up": 3}
+## lodge; and the guardhouse Pixelheim finds for its guard (Yards).
+const HUBS := {"lighthouse_dark": 2, "lighthouse_mended": 2, "lighthouse_lit": 2, "lodge_down": 3, "lodge_half": 3, "lodge_up": 3, "guard_town": 3}
 ## Those that smoke black, a forge's fire under them.
 const FORGES := ["smith", "iron_small", "morvax_forge"]
 ## The forges whose fire shows at their door, and how far it lights the ground

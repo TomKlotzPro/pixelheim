@@ -1273,6 +1273,29 @@ def guard_b():
     return done(c, p, d, [], lamp, sway=sway)
 
 
+def guard_town():
+    """Pixelheim's own guardhouse: a shed, and then it was promoted. New slates but for one patch, a red door far too good for it, a bell to
+    ring for supper, and the spears where anybody can see that there are two, and a broom."""
+    c, p = plot(4, 2, 46)
+    y, cx = p.y, p.door(2)
+    yy, xx = grid_of(c)
+    boards(c, 17, 36, 71, y - 8, 131, 'timber', 3, 6)
+    ashlar(c, 16, y - 9, 72, y, 132, 3, 5, 11)
+    c.shade((xx > 62) & (xx <= 72) & (yy > 36), -1); c.shade((yy > y - 3) & (xx >= 16) & (xx <= 72), -1)
+    for x in (16, 69):
+        beam(c, x, 36, x, y - 9, 4)
+    slates(c, 9, 80, 15, 38, 133, 2, 14)
+    c.rect(60, 27, 68, 33, C('timber', 3)); c.rect(60, 27, 68, 27, C('timber', 4)); c.rect(60, 30, 68, 30, C('timber', 1)); c.rect(68, 27, 68, 33, C('timber', 1))
+    c.rect(22, 5, 23, 16, C('timber', 4)); c.rect(34, 5, 35, 16, C('timber', 2)); c.rect(19, 2, 38, 3, C('slate', 4)); c.rect(30, 2, 38, 3, C('slate', 2)); c.rect(19, 4, 38, 4, C('ink', 0))
+    stuck(c, 24, 4, BELL[1:], {'a': C('flame', 3), 'b': C('flame', 2), 'c': C('hair', 1), 'k': C('slate', 1)})
+    d = guard_door(c, cx, y, 'red')
+    lamp = hang(c, cx + 11, y - 24, TURRET, TURRET_KEY)
+    for x, broom in ((19, False), (25, False), (31, True)):
+        spear(c, x, y - 17, y - 1, 0, broom)
+    c.rect(17, y - 13, 34, y - 12, C('timber', 4)); c.rect(17, y - 11, 34, y - 11, C('timber', 0))
+    return done(c, p, d, [], lamp)
+
+
 def steps(cel, x, y0, y1, w, late=0):
     """A stepped gable seen from its end: a stair of blocks up to the ridge."""
     for r in range(y0, y1, 7):
@@ -2085,7 +2108,7 @@ accccccccccc'''.split()), {'a': C('red', 3), 'b': C('red', 2), 'c': C('red', 1),
 
 HOUSES = {'salt_big': salt_big, 'salt_long': salt_long, 'salt_small': salt_small,
           'lighthouse_dark': lambda: lighthouse('dark'), 'lighthouse_mended': lambda: lighthouse('mended'), 'lighthouse_lit': lambda: lighthouse('lit'),
-          'iron_small': iron_small, 'iron_long': iron_long, 'iron_thatch': iron_thatch, 'keep': keep, 'guard_a': guard_a, 'guard_b': guard_b,
+          'iron_small': iron_small, 'iron_long': iron_long, 'iron_thatch': iron_thatch, 'keep': keep, 'guard_a': guard_a, 'guard_b': guard_b, 'guard_town': guard_town,
           'grey_house': grey_house, 'grey_house_b': grey_house_b,
           'frost_house': frost_house, 'frost_hut': frost_hut, 'observatory': observatory,
           'lodge_down': lambda: lodge('down'), 'lodge_half': lambda: lodge('half'), 'lodge_up': lambda: lodge('up'),

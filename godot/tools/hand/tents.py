@@ -336,7 +336,11 @@ BOOTS = ['ab..ab.', 'ab..ab.', 'bb..bb.', 'abb.abb', 'ddd.ddd']
 CROWN = ['y....y....y', 'yy..yyy..yy', 'yyyyyyyyyyy', 'yyyyyyyyyyy', 'yyyyyyyyyyy', '...........', 'ggggggggggg']
 
 
-def crown(cloth='red'):
+# before there is a crown, the village's letter
+LETTER = ['WWWWWWWWWWW', 'vWWWWWWWWWv', 'WvWWWWWWWvW', 'WWvWWWWWvWW', 'WWWvWrWvWWW', 'WWWWrrrWWWW', 'WWWWWrWWWWW', 'wwwwwwwwwww']
+
+
+def crown(cloth='red', letter=False):
     """The crown's own, where its people keep a camp somebody else had: a fly of the country's cloth over cream walls, a gold hem, every rope as
     tight as the next, and before the door two boots standing to attention."""
     s = Tent()
@@ -362,10 +366,11 @@ def crown(cloth='red'):
     s.sheet(edge, 'ember', (.12, .10), base=-1, lit='ember', seed=6)
     s.dots(thread((14.4, 47.4), (20, 48.8), (25, 52.2), (30, 52.8), (36, 55.8)), C('amber', 4), C('amber', 3), C('amber', 3))
     s.dots(thread((37.8, 56), (48, 37.4), (54, 26.4), (60.4, 38.6), (68.6, 55.2)), C('amber', 3), C('amber', 4), C('amber', 3))
-    for j, row in enumerate(CROWN):                            # sewn on as the cloth lies, a little aslant
+    white = {'W': C('plaster', 5), 'w': C('plaster', 3), 'v': C('plaster', 2), 'r': C('red', 3)}
+    for j, row in enumerate(LETTER if letter else CROWN):      # sewn on as the cloth lies, a little aslant
         for i, ch in enumerate(row):
             if ch != '.':
-                c.dot(28 + i - j // 3, 32 + j + i // 4, C('amber', '..gyY'.index(ch) + (ch == 'y' and i < 7)))
+                c.dot(28 + i - j // 3, 32 + j + i // 4, white[ch] if letter else C('amber', '..gyY'.index(ch) + (ch == 'y' and i < 7)))
     c.outline()
     s.glowing((11, 19, 27, 36), 4)
     for x, y in (back, top):
@@ -1202,7 +1207,7 @@ def cook_kettle():
 
 
 def pieces():
-    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {'crown_' + cloth: piece(lambda: crown(cloth)) for cloth in DYES} | {draw.__name__: draw() for draw in (sela_shut, camp_fire, bedroll, camp_log, cook_fish, cook_kettle, cook_pot, cook_spit)}
+    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {'crown_' + cloth: piece(lambda: crown(cloth)) for cloth in DYES} | {'crown_letter': piece(lambda: crown(letter=True))} | {draw.__name__: draw() for draw in (sela_shut, camp_fire, bedroll, camp_log, cook_fish, cook_kettle, cook_pot, cook_spit)}
 
 
 if __name__ == '__main__':

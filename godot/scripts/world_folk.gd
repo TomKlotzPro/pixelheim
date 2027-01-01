@@ -93,7 +93,7 @@ static func gone_in(npc: Dictionary, map_id: String) -> bool:
 
 
 static func _has_home(npc: Dictionary, map_id: String) -> bool:
-	return npc.get("wander", false) or Homes.has_bed(npc["id"], map_id) and not npc.has("hours")
+	return npc.get("wander", false) or Homes.has_bed(npc["id"], map_id) and not npc.has("hours") and not Guard.stays_up(npc["id"], GameState.settlement)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
