@@ -33330,7 +33330,7 @@ msgstr "Le chat regarde le dragon, puis vous, puis détourne les yeux. Le verdic
 
 #: assets/data/story.json
 msgid "The dog admires the view."
-msgstr ""
+msgstr "Le chien admire la vue."
 
 #: assets/data/story.json
 msgid "The first lamp, a house stamped on its shade. The king hasn't let go of it yet."
