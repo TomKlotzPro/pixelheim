@@ -35,7 +35,7 @@ func _does(world: World, cell: Vector2i) -> String:
 		return ""
 	var at := isle.local(world.player_cell)
 	var faced := isle.local(cell)
-	if faced == Turtle.ANSELM or maxi(absi(at.x - Turtle.ANSELM.x), absi(at.y - Turtle.ANSELM.y)) <= 1 or faced in [Turtle.STANDS["desk"], Turtle.STANDS["desk"] + Vector2i.RIGHT]:
+	if faced == Turtle.ANSELM or Rect2i(Turtle.ANSELM - Vector2i.ONE, Vector2i(3, 4)).has_point(at) or faced in [Turtle.STANDS["desk"], Turtle.STANDS["desk"] + Vector2i.RIGHT]:
 		return "talk"
 	if faced in Turtle.GOATS:
 		return "goat"

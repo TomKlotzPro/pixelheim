@@ -25,8 +25,8 @@ const TURNS := 1.15
 ## A breath of hers, in seconds.
 const BREATH := 7.0
 const HOP_S := 0.45
-## How far from her brow's middle one may stand to be carried, or to step back on.
-const ON_BROW := 20.0
+## How far from her brow one may stand, on her rim, to step onto it, and from another shore.
+const ON_BROW := 110.0
 const FROM_SHORE := 84.0
 ## Walking the bar round, and how far from the drum's middle.
 const PUSHES := 1.7
@@ -461,12 +461,12 @@ func _wind(delta: float) -> void:
 	var hero := world.player
 	var asked := hero.heading() if Screen.holds() == 0 else Vector2.ZERO
 	var on := Vector2(-sin(_bar), cos(_bar))
-	var push := clampf(asked.dot(on.normalized()), -1.0, 1.0)
-	if absf(push) < 0.25:
-		push = 0.0
-	# The one way only, whichever they began by; harder as the chain comes taut.
-	if push != 0.0 and _turned != 0.0 and signf(push) != signf(_turned):
-		push = 0.0
+	# Round the way they began, whichever way is held then: best along the bar, never stuck
+	# at a quarter turn; harder as the chain comes taut.
+	var along := asked.dot(on.normalized())
+	var push := 0.0
+	if asked != Vector2.ZERO:
+		push = signf(_turned if _turned != 0.0 else along) * clampf(absf(along), 0.6, 1.0)
 	var by := push * PUSHES * delta * (1.0 - 0.35 * absf(_turned) / (TAU * Turtle.TURNS))
 	_bar += by
 	wound += by

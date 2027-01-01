@@ -13,3 +13,5 @@ turtle-carries | --map offing --at 34,28 --day 3 --hour 11:00 --turtle friend,ri
 turtle-shore | --map offing --at 34,28 --day 3 --hour 11:00 --turtle friend,ride:r:6,rest | turtle=\d+,\d+:0:3:lies save=offing\(8\d, \d+\) | travel
 # Her map on the wall at home.
 turtle-map | --map town_house --house-tier 1 --at 6,3 --day 3 --hour 11:00 --seen isle:turtle:map | map=town_house | rooms
+# What nobody points out: a ruler, behind the great oak.
+turtle-ruler | --map offing --at 43,22 --day 3 --hour 11:00 --turtle friend --keys s,wait,e --wait 0.5 | plate=A ruler hangs.* | travel
