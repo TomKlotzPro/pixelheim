@@ -307,7 +307,7 @@ func _look(delta: float) -> void:
 		if way != "":
 			_lay_shade()
 	var quick := delta * (5.0 if not _still else 99.0)
-	_shade.modulate.a = move_toward(_shade.modulate.a, 0.5 if way != "" else 0.0, quick)
+	_shade.modulate.a = move_toward(_shade.modulate.a, 0.68 if way != "" else 0.0, quick)
 	# Going away from us it would lie just behind itself: one looks through it.
 	_standing.modulate.a = move_toward(_standing.modulate.a, 0.4 if way == "n" else 1.0, quick)
 
