@@ -10,7 +10,7 @@ const MIDDLE := Vector2(1034, 404)
 ## Further than this from the middle they have walked off.
 const OFF := 6.0 * TILE
 ## Where whoever teaches stands, and where they come from and go back to.
-const STANDS := Vector2(958, 437)
+const STANDS := Vector2(976, 437)
 const COMES := Vector2(806, 437)
 ## How long the village's ways have them walk, and what is said stays up.
 const WALK := 74.0

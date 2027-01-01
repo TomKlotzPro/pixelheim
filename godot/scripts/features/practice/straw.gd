@@ -58,7 +58,8 @@ func _tick(delta: float) -> void:
 				arm.queue_free()
 				arm = null
 				turn = BETWEEN
-				_wait = 0.25
+				# Time to walk back from a roll.
+				_wait = 0.6
 		TURNED:
 			if _wait <= 0.0:
 				_turn_away()

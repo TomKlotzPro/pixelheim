@@ -11,8 +11,10 @@ const FAMILY := "practice"
 ## in for the first two.
 const ROPES := Vector2(1038, 364)
 const THINGS := {Vector2i(62, 28): "rest_straw", Vector2i(66, 28): "rest_lid", Vector2i(66, 27): "stone_2"}
-## Where one practises, which the herd keeps off.
+## Where one practises, and where whoever teaches stands (PracticePlay.STANDS): the herd
+## keeps off both.
 const GROUND := Rect2i(62, 21, 5, 7)
+const BESIDE := Rect2i(59, 26, 3, 2)
 
 
 func build(view: MapView, slices: Slicer) -> void:
@@ -36,8 +38,9 @@ func build(view: MapView, slices: Slicer) -> void:
 
 static func cells() -> Dictionary:
 	var out := {}
-	for i in GROUND.get_area():
-		out[GROUND.position + Vector2i(i % GROUND.size.x, i / GROUND.size.x)] = true
+	for patch: Rect2i in [GROUND, BESIDE]:
+		for i in patch.get_area():
+			out[patch.position + Vector2i(i % patch.size.x, i / patch.size.x)] = true
 	for cell: Vector2i in THINGS:
 		out[cell] = true
 	return out
