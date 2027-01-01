@@ -90,7 +90,7 @@ func _aboard(h: Harness, cell: Vector2i) -> void:
 		boat.position = Packs.middle(cell)
 		world.actors.add_child(boat)
 	if cell != Offing.NOWHERE:
-		Boat.here.position = Packs.middle(cell)
+		Boat.here.lie(cell)
 	Boat.here.reset_physics_interpolation()
 	world.player.position = Boat.here.position
 	Boat.here.board()

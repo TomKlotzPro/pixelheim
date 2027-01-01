@@ -13,6 +13,8 @@ boat-home-west | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:84,4,sai
 boat-home-beside | --map saltmere --at 32,31 --day 3 --hour 11:00 --boat at:28,33,sail:u:1.7,rest:1,land | map=saltmere boat=saltmere:36,31:moored:.* save=saltmere\(32, 31\) | travel
 # Held against a reef she goes round it, and isn't caught on it.
 boat-reef | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:86,89,full,sail:l:2.7,sail:dl:3.5 | boat=offing:[4-7]\d,1\d\d:sails:6:1\d\d:.* | travel
+# Left by a rock and woken there by a save, which keeps her cell alone: she gets away.
+boat-by-rock | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:99,116,sail:u:1.5 | boat=offing:\d+,1[01]\d:sails:12:1\d\d:.* | travel
 # Whoever the hero faces beside her is spoken with, and not left for the sea.
 boat-word-first | --map offing --at 17,76 --day 4 --hour 11:00 --boat at:15,76,sail:u:0.6,rest:2,land --keys w,w,w,e,wait --wait 0.5 | boat=offing:\d+,\d+:moored:.* speaker=pirate_bastien | travel
 # Into the haze, and out of it by herself.

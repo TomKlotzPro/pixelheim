@@ -143,10 +143,22 @@ static func keep(world: World) -> void:
 		return
 	var boat := Boat.new()
 	boat.world = world
-	boat.position = Packs.middle(at)
+	boat.lie(at)
 	boat.heading = float(GameState.settlement.boat.get("way", 0)) * TAU / 16.0
 	boat.set_meta("map", world.map.id)
 	world.actors.add_child(boat)
+
+
+## At `cell`, and clear of its shore: a save keeps the cell alone, whose middle may be
+## nearer the land than she was left, and there she would be held for good.
+func lie(cell: Vector2i) -> void:
+	position = Packs.middle(cell)
+	for far in 2 * MapView.TILE:
+		for i in 8:
+			var at := Packs.middle(cell) + Vector2.from_angle(i * TAU / 8.0) * far
+			if _clear(at):
+				position = at
+				return
 
 
 ## The cell she lies at on `map_id`, NOWHERE when she is not there.
