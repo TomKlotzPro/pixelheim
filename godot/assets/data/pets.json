@@ -82,7 +82,7 @@
       "tier": 9,
       "price": 0,
       "coats": [{"id": "ember", "name": "Ember"}],
-      "ages": ["Hatchling", "Young dragonet", "Dragonet", "Young dragon", "The crown's dragon"],
+      "ages": ["Hatchling", "Young dragonet", "Mostly wings", "Ember throat", "Dragon of the Reach"],
       "fights": {
         "kind": "afar",
         "health": [0.4, 0.5, 0.6, 0.75, 0.9],
