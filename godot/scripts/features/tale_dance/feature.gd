@@ -14,7 +14,7 @@ const LORAS := "settler_loras"
 const LESSONS := ["lesson_1", "lesson_2", "lesson_3"]
 ## Where they wait on the square, and Fenwick by the gate, with what he brings.
 const WAITS := Vector2i(41, 28)
-const PLAYS := Vector2i(44, 26)
+const PLAYS := Vector2i(35, 26)
 const GATE := Vector2i(45, 3)
 const GATE_HOURS := {"hours": [18, 23]}
 ## The hat that goes round: so much for a dance with every step in time.

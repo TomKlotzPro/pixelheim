@@ -22,12 +22,12 @@ const PACE := 70.0
 const LETTERS := 19.0
 const WORDS_S := Vector2(1.5, 5.0)
 const OVER := Vector2(0, -36)
-## The beats before a figure, while its chalk is laid.
-const COUNT_IN := 4
+## The beats before a figure, while its chalk is laid: this many, and on to the next strong one.
+const COUNT_IN := 3.0
 ## Those who join stand in rows behind, beside and before the three, so far apart,
 ## wherever the square has room for them and their steps, the nearest places first;
 ## whoever is right of the middle dances the other way round.
-const ROWS := [0, 36, 72, -36, -72, -108]
+const ROWS := [0, 36, 72, -46, -82, -118]
 const APART := 26.0
 const ACROSS := 6
 const MOST := 24
@@ -38,7 +38,9 @@ const FROM_WORK := ["innkeeper", "smith", "shopkeeper", "mayor", "elder", "alche
 const INN_DOOR := Vector2(648, 326)
 const WIDE := 330.0
 ## The way she takes across the square, from the middle: nobody stands in it.
-const LANE := Rect2(-96, -14, 210, 76)
+const LANE := Rect2(-70, -90, 184, 152)
+## And for two alone, round the middle.
+const ROOM := Rect2(-72, -48, 144, 100)
 ## For two alone the camera comes this much closer.
 const CLOSER := 4.0 / 3.0
 const GLOW := Color("ffcf7a")
@@ -102,6 +104,8 @@ func _open() -> void:
 	_ring = Sprite2D.new()
 	_ring.material = Lights.unshaded()
 	_ring.hide()
+	# Over the hero, who stands in front of a step away from us.
+	_ring.z_index = 5
 	world.view.ground.add_child(_ring)
 	_left.append_array([_chalk, _ring])
 	for node in get_tree().get_nodes_in_group("npcs"):
@@ -166,9 +170,9 @@ func _unburden(fenwick: Npc) -> void:
 
 
 ## Out of her way, and then a good look.
-func _part(one: Npc) -> void:
-	await _walk(one, [Vector2(one.position.x, AXIS.y + LANE.end.y)], 0.7)
-	one.look_to(Vector2i.UP)
+func _part(one: Npc, by: Array, look: Vector2i) -> void:
+	await _walk(one, by, 0.7)
+	one.look_to(look)
 
 
 func _stand(villager: Npc, at: Vector2) -> void:
@@ -181,10 +185,16 @@ func _stand(villager: Npc, at: Vector2) -> void:
 func _lesson() -> void:
 	var lesson: Dictionary = DanceSteps.words()["lessons"][part]
 	var ulla := _call_in(TaleDanceFeature.ULLA, AXIS + Vector2(NEAR, 0))
-	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(54, -40))
+	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(-82, -32))
 	_look_at(AXIS + Vector2(0, -14), _near() * CLOSER)
 	_dance_with(ulla)
-	loras.look_to(Vector2i.LEFT)
+	loras.look_to(Vector2i.RIGHT)
+	var aside := 0
+	for one: Npc in _people:
+		if one not in [ulla, loras] and ROOM.has_point(one.position - AXIS):
+			var to := AXIS + Vector2(64, 14 + 22 * aside)
+			_part(one, [Vector2(to.x, one.position.y), to], Vector2i.LEFT)
+			aside += 1
 	for line: Array in lesson["opens"]:
 		await _say(ulla if line[0] == "u" else loras, line[1])
 	var said := {"well": 0, "badly": 0}
@@ -204,26 +214,31 @@ func _lesson() -> void:
 func _feast() -> void:
 	var words: Dictionary = DanceSteps.words()
 	var scene: Dictionary = words["scene"]
-	var ulla := _call_in(TaleDanceFeature.ULLA, AXIS + Vector2(104, -24))
+	var ulla := _call_in(TaleDanceFeature.ULLA, AXIS + Vector2(60, -34))
 	var fenwick := _call_in(TaleDanceFeature.FENWICK, AXIS + Vector2(-42, 32))
 	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(-56, -52))
 	loras.look_to(Vector2i.RIGHT)
-	_hero_to(AXIS + Vector2(82, 10), Vector2.LEFT)
+	_hero_to(AXIS + Vector2(44, -16), Vector2.LEFT)
 	ulla.look_to(Vector2i.LEFT)
 	# His yoke shows from the front.
 	fenwick.look_to(Vector2i.DOWN)
 	_look_at(AXIS + Vector2(40, -10), _near())
-	await _say(ulla, scene["ready"])
-	_look_at(AXIS + Vector2(-20, -10), _near(), 3.0)
+	var in_the_way: Array = []
 	for one: Npc in _people:
 		if one in [ulla, fenwick, loras]:
 			continue
 		if LANE.has_point(one.position - AXIS):
-			_part(one)
+			in_the_way.append(one)
 		else:
 			one.look_to(Vector2i((ulla.position - one.position).sign()))
+	# Into a row at the front, each to the nearest of its places.
+	in_the_way.sort_custom(func(a: Npc, b: Npc) -> bool: return a.position.x < b.position.x)
+	for i in in_the_way.size():
+		_part(in_the_way[i], [AXIS + Vector2(22 * (i % 4) - 30, LANE.end.y + 16 * floori(i / 4.0))], Vector2i.UP)
+	await _say(ulla, scene["ready"])
+	_look_at(AXIS + Vector2(-20, -10), _near(), 3.0)
 	# Straight as a rule, a step to the beat.
-	await _walk(ulla, [AXIS + Vector2(70, 2), fenwick.position + Vector2(34, 0)])
+	await _walk(ulla, [AXIS + Vector2(40, 4), fenwick.position + Vector2(34, 0)])
 	ulla.look_to(Vector2i.LEFT)
 	await _wait(0.8)
 	await _say(ulla, scene["put_down"])
@@ -378,7 +393,7 @@ func _dance(figure: String, pace: float) -> void:
 	_pace = pace
 	_at = 0
 	_led = 0
-	_from = ceilf(_beats / DanceSteps.BAR) * DanceSteps.BAR + COUNT_IN
+	_from = snappedf(_beats + COUNT_IN + 0.99, 2.0)
 	_figure = figure
 	_say_keys(Text.t("Step on the chalk as the ring closes") + ("      {key:interact}  " + Text.t("about turn") if "t" in figure else "") + "      Esc  " + Text.t("leave"))
 	_lay()
