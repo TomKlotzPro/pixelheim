@@ -20109,10 +20109,6 @@ msgid "Better than what you wear: press {key:inventory}, then {key:interact} to 
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Chalk on a slate by the counter: what this place lacks, and pays well for. Your map keeps it."
-msgstr ""
-
-#: assets/data/hints.json
 msgid "Dark out? Odo sells lanterns: carry one and it lights your way."
 msgstr ""
 
@@ -20230,6 +20226,10 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "The sea comes and goes here: wait a little and the way opens."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "The slate says what's missed here, and paid well for. Your map remembers."
 msgstr ""
 
 #: assets/data/hints.json

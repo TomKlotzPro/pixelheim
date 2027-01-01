@@ -53,7 +53,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 # --- The report's fields, by name ---------------------------------------------
 
-func field_share(_report: HarnessReport) -> String:
+func field_share(report: HarnessReport) -> String:
 	if not Standing.may("share", GameState.progression, GameState.settlement):
 		return ""
 	return "%d a day; waits %d; took %d" % [Share.pays(GameState), Share.waits(GameState), _took]

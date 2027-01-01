@@ -20109,10 +20109,6 @@ msgid "Better than what you wear: press {key:inventory}, then {key:interact} to 
 msgstr "Mieux que ce que vous portez : touche {key:inventory}, puis {key:interact} pour l'enfiler."
 
 #: assets/data/hints.json
-msgid "Chalk on a slate by the counter: what this place lacks, and pays well for. Your map keeps it."
-msgstr "À la craie, sur l'ardoise près du comptoir : ce qui manque ici, et qu'on paie bien. Votre carte s'en souvient."
-
-#: assets/data/hints.json
 msgid "Dark out? Odo sells lanterns: carry one and it lights your way."
 msgstr "Il fait noir ? Odo vend des lanternes qui éclairent votre chemin."
 
@@ -20231,6 +20227,10 @@ msgstr "Touchez la main pour pousser un wagonnet : il renverse tout. Vous auss
 #: assets/data/hints.json
 msgid "The sea comes and goes here: wait a little and the way opens."
 msgstr "Ici, la mer va et vient : attendez un peu, et le passage s'ouvre."
+
+#: assets/data/hints.json
+msgid "The slate says what's missed here, and paid well for. Your map remembers."
+msgstr "L'ardoise dit ce qui manque ici, et qu'on paie bien. La carte s'en souvient."
 
 #: assets/data/hints.json
 msgid "Three bolts in a row: the third bursts on every foe near it."
