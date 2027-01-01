@@ -57,7 +57,7 @@
         {"id": "brown", "name": "Brown", "called": "Nutmeg"},
         {"id": "black", "name": "Jet black", "called": "Thistle"}
       ],
-      "ages": ["Kid", "Young goat", "Billy goat", "Great goat", "Golden horns"],
+      "ages": ["Kid", "Young goat", "Under the weather", "Foghorn", "Thunderhead"],
       "fights": {
         "kind": "charges",
         "health": [0.5, 0.65, 0.8, 1.0, 1.15],

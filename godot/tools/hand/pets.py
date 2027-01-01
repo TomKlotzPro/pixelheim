@@ -3,7 +3,8 @@
 
 A kind is a module `pet_<kind>.py`: CELLS, the side of its cell at each age (32, 48, 72, 96 or 128); COATS, the names of its coats
 (the ids of pets.json's `coats`); STRIDES, the ground a frame of its walk covers at each age, in pixels; MORE, if it does more than ACTS (`fly`); FPS, those of
-its acts that go at another pace; and draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
+its acts that go at another pace; BODY, how far what is solid of it goes either side of its middle and up from the ground, at an age where smoke, flames or
+wings go further; and draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
 import glob
 import importlib
 import os
@@ -35,6 +36,9 @@ def draw(names=()):
                 if not names or kind in names:
                     grid(file, [[of.draw(row, act, i, age, coat, *season) for act, frames, _, _ in acts for i in range(frames)] for row in (0, 1)])
                 box = Image.open(file + '.png').crop((0, 0, n, n)).getchannel('A').getbbox()
+                if age in getattr(of, 'BODY', {}):
+                    half, tall = of.BODY[age]
+                    box = (n // 2 - half, GROUND[n] - tall, n // 2 + half, box[3])
                 facts[name] = {'cell': [n, n], 'foot': [n // 2, GROUND[n]], 'rows': ['towards', 'away'], 'columns': table(acts),
                                'body': [box[0], box[1], box[2] - box[0], box[3] - box[1]], 'lit': os.path.exists(file + '_lit.png'), 'stride': of.STRIDES[age],
                                **({'face': of.FACE[age]} if age in getattr(of, 'FACE', {}) else {})}
