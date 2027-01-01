@@ -22,9 +22,9 @@ const SKIFFS: Array[Vector3i] = [
 	# along the south side, and behind them
 	Vector3i(154, 346, 3), Vector3i(206, 350, 6), Vector3i(338, 349, 4), Vector3i(394, 345, 1),
 	Vector3i(112, 372, 2), Vector3i(176, 380, 5), Vector3i(370, 381, 3), Vector3i(430, 370, 6),
-	# beyond the sellers, north
-	Vector3i(128, 46, 4), Vector3i(192, 30, 2), Vector3i(228, 40, 6), Vector3i(330, 32, 1),
-	Vector3i(376, 42, 5), Vector3i(420, 34, 3),
+	# beyond the sellers, north, and clear of the jetty: a boat from the bay comes in there
+	Vector3i(120, 46, 4), Vector3i(182, 30, 2), Vector3i(218, 40, 6), Vector3i(340, 32, 1),
+	Vector3i(384, 42, 5), Vector3i(428, 34, 3),
 	# and off both ends
 	Vector3i(48, 112, 5), Vector3i(36, 236, 1), Vector3i(50, 316, 4), Vector3i(492, 116, 2),
 	Vector3i(506, 236, 6), Vector3i(496, 330, 1),
@@ -51,6 +51,8 @@ class Moored:
 	var shines: Array[CanvasItem] = []
 	var light: PointLight2D
 	var hull := Vector4.ZERO
+	## The water that is its own: so far to each side of its foot, and up.
+	var holds := Vector2(20, 12)
 	var line := -1
 
 var view: MapView
@@ -157,6 +159,8 @@ func _stall(id: String) -> void:
 	one.light = Lights.make(MarketLayer.px() + Vector2(at) - Vector2(0, 18), 66.0, Lights.LAMP, 0.62, true)
 	add_child(one.light)
 	one.hull = Vector4(at.x - 33, at.y, at.x + 33, MapLayer.MIRRORED * 2.0)
+	# Its awning too.
+	one.holds = Vector2(30, 56)
 
 
 func _skiff(i: int) -> void:
@@ -250,14 +254,16 @@ func _hold(one: Moored, there: bool) -> void:
 	if one.get_meta("held", false) == there:
 		return
 	one.set_meta("held", there)
-	for x in range(floori((one.at.x - 30) / 16.0), floori((one.at.x + 30) / 16.0) + 1):
-		for y in [floori((one.at.y - 12) / 16.0), floori((one.at.y - 2) / 16.0)]:
+	for x in range(floori((one.at.x - one.holds.x) / 16.0), floori((one.at.x + one.holds.x) / 16.0) + 1):
+		for y in range(floori((one.at.y - one.holds.y) / 16.0), floori((one.at.y - 2) / 16.0) + 1):
 			var cell := Vector2i(x, y)
 			if view.data.tile_at(cell) in Offing.WATER:
 				if there:
 					view.data.covered[cell] = true
 				else:
 					view.data.covered.erase(cell)
+	if there and is_instance_valid(Boat.here):
+		Boat.here.make_way()
 
 
 ## The report's: how many boats are in, of how many.

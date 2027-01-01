@@ -126,14 +126,7 @@ func _boat_goes_too(at_once: bool) -> void:
 	if not is_instance_valid(boat) or Boat.under_way() or not Undertow.STREETS.merge(Undertow.CAUSEWAY).grow(1).has_point(Undertow.own(Packs.cell_of(boat.position))):
 		return
 	var to := Undertow.at(BERTH)
-	GameState.settlement.boat = {"x": to.x, "y": to.y, "way": boat.way}
-	GameState.mark_dirty()
-	if at_once:
-		boat.position = Packs.middle(to)
-	else:
-		var drift := boat.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-		drift.tween_property(boat, "position", Packs.middle(Undertow.at(Vector2i(21, 20))), 4.0).set_trans(Tween.TRANS_SINE)
-		drift.tween_property(boat, "position", Packs.middle(to), 4.0).set_trans(Tween.TRANS_SINE)
+	boat.drift([Packs.middle(Undertow.at(Vector2i(21, 20))), Packs.middle(to)], to, 0.0 if at_once else 4.0)
 
 
 const BERTH := Vector2i(24, 18)

@@ -7,3 +7,7 @@ lanterns-story | --map offing --at 34,103 --day 3 --hour 21:00 --hunted tidecall
 lanterns-silence | --map offing --at 32,112 --day 3 --hour 21:00 --wait 13 | lanterns=35/35 sellers12 got:head_moon | travel
 # Moon tea at the market: it is morning, and they let go.
 lanterns-closes | --map offing --at 40,115 --day 3 --hour 21:00 --lanterns open:moon_tea --wait 19 | lanterns=0/35 sellers0.* | travel
+# In from the bay, where everybody comes from: she lies at the jetty's end, clear of them all.
+lanterns-north | --map offing --at 98,26 --day 3 --hour 21:00 --boat at:40,90,sail:d:4,land | boat=offing:4[12],98:moored:.* save=offing\(41, 100\).* | travel night
+# Moored before they come where one of them lies, she makes way for it, and no further than one can get in.
+lanterns-make-way | --map offing --at 98,26 --day 3 --hour 19:45 --boat at:40,90,sail:d:4,land --wait 13 | cell=\(43, 103\) lanterns=35/35.* boat=offing:41,98:moored:.* | travel night

@@ -152,13 +152,44 @@ static func keep(world: World) -> void:
 ## At `cell`, and clear of its shore: a save keeps the cell alone, whose middle may be
 ## nearer the land than she was left, and there she would be held for good.
 func lie(cell: Vector2i) -> void:
-	position = Packs.middle(cell)
-	for far in 2 * MapView.TILE:
-		for i in 8:
-			var at := Packs.middle(cell) + Vector2.from_angle(i * TAU / 8.0) * far
-			if _clear(at):
-				position = at
-				return
+	position = _near(Packs.middle(cell))
+
+
+## The nearest to `at` that she floats at with room all round, and by the shore still if
+## `at` is: one has to get in again. `at` itself when there is none.
+func _near(at: Vector2) -> Vector2:
+	var out := not _by_shore(at)
+	for far in range(0, 8 * MapView.TILE, 4):
+		for i in 16:
+			var to := at + Vector2.from_angle(i * TAU / 16.0) * far
+			if _clear(to) and (out or _by_shore(to)):
+				return to
+	return at
+
+
+func _by_shore(at: Vector2) -> bool:
+	return Offing.ashore(world.map, Packs.cell_of(at)) != Offing.NOWHERE
+
+
+## Something comes to lie where she is moored (the night market's boats): she is off it.
+func make_way() -> void:
+	if phase != MOORED or _clear(position):
+		return
+	var to := _near(position)
+	drift([to], Packs.cell_of(to), position.distance_to(to) / FALLS_OFF)
+
+
+## Moored, and gone on her rope through `by`, so many seconds each, to lie at `cell`.
+func drift(by: Array[Vector2], cell: Vector2i, each: float) -> void:
+	GameState.settlement.boat = {"x": cell.x, "y": cell.y, "way": way}
+	GameState.mark_dirty()
+	_drifts = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_trans(Tween.TRANS_SINE)
+	for at in by:
+		_drifts.tween_property(self, "position", at, each)
+
+
+## While it runs nobody gets in.
+var _drifts: Tween
 
 
 ## The cell she lies at on `map_id`, NOWHERE when she is not there.
@@ -261,7 +292,8 @@ static func _way_of(angle: float) -> int:
 
 ## Whether E, by the hero, gets in: she is within a step and a half of them.
 func in_reach() -> bool:
-	return phase == MOORED and world.player.global_position.distance_to(global_position) <= REACH and not world.player.aloft
+	return phase == MOORED and world.player.global_position.distance_to(global_position) <= REACH and not world.player.aloft \
+			and (_drifts == null or not _drifts.is_valid())
 
 
 ## The pixels of her hull, for the prompt to stand by: over her rail, not at her
@@ -428,7 +460,10 @@ func _move(by: Vector2) -> void:
 				velocity.x *= -BUMPS * 0.5
 			else:
 				velocity.y *= -BUMPS * 0.5
-	if hit and _asked() != Vector2.ZERO:
+	if hit and not _clear(position):
+		# It came to lie there while she sailed: out of it first.
+		position = position.move_toward(_near(position), FALLS_OFF / Engine.physics_ticks_per_second)
+	elif hit and _asked() != Vector2.ZERO:
 		var aside := Vector2.from_angle(heading).orthogonal()
 		for far: float in [8.0, 24.0, 48.0]:
 			var open: Array = [aside, -aside].filter(func(to: Vector2) -> bool: return _clear(position + to * far + Vector2.from_angle(heading) * 10.0))
