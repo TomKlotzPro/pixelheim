@@ -116,6 +116,9 @@ func travel_to(waypoint: Dictionary) -> void:
 	if Waypoints.shut(world.map.id):
 		world.messages.flash(Waypoints.shut_line())
 		return
+	if Loads.on_back(GameState.post) != "":
+		world.messages.flash(Loads.doc()["road"])
+		return
 	world.hud.hints.hint_learnt("way_back")
 	Sound.play("travel")
 	var arrival := Vector2i(int(waypoint["arrival"]["x"]), int(waypoint["arrival"]["y"]))

@@ -26,3 +26,5 @@ loads-clock | --map home_nets --town-tier 2 --day 3 --hour 11:00 --loads clock:b
 loads-felled | --map overworld --town-tier 2 --day 3 --hour 11:00 --loads cake:carried die --lang en | loads=carried cake 33 hurt.* | combat
 # On their dragon it rides along.
 loads-aloft | --map overworld --at 60,36 --pet dragonet:4:ember:Braise charted ride --fly l:4,hover:2 --day 3 --hour 11:00 --loads clock:carried --lang en | loads=carried clock 90.* | travel field
+# The map takes nobody anywhere with one on their back: it goes by the road.
+loads-by-road | --map town --routes saltmere:6 --built waystation_saltmere --day 3 --hour 11:00 --loads cake:carried waypoints worldmap --choose waystation_saltmere --keys e --wait 0.6 --lang en | map=town open=none plate=Not with this on your back.* | town travel
