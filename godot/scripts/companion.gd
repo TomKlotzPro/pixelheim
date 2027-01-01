@@ -85,6 +85,8 @@ var world: World
 var called := ""
 var hp := 0
 var sprite: AnimatedSprite2D
+## Its own on SeenThrough's picture, for one large enough to hide the hero.
+var number := 0
 var gait: Gait
 var facing := "down"
 ## For the harness: what each of them has taken off foes since he came.

@@ -164,6 +164,31 @@ func test_one_too_large_for_the_place_still_comes_to_a_stand() -> void:
 	assert_string_starts_with(pet.sprite.animation, "idle")
 
 
+## Wherever they stop on the Reach, whichever way they came, the largest of them
+## is never before the hero; and where it does pass before them in a fight, its
+## body shows them, as a great foe's does.
+func test_the_largest_hides_the_hero_nowhere() -> void:
+	var pet := _beside("bear", Pets.AGES - 1)
+	var map := MapData.load_by_id("overworld")
+	_world.map = map
+	for at in range(0, map.size.x * map.size.y, 37):
+		var cell := Vector2i(at % map.size.x, at / map.size.x)
+		if not map.is_walkable(cell):
+			continue
+		var hero := Packs.middle(cell)
+		pet.global_position = hero
+		for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+			pet._ahead = way
+			var place := pet._place(hero)
+			if place.y > hero.y:
+				assert_false(pet._hides(place, hero), "at %s, going %s" % [cell, way])
+	assert_gt(pet.number, 0)
+	pet.sprite.position.y -= 6.0
+	pet._process(TICK)
+	assert_eq(float((pet.sprite.material as ShaderMaterial).get_shader_parameter("stands")) + pet.sprite.global_position.y, pet.global_position.y, "from its feet, leaping too")
+	assert_eq(_beside("cat", 0).number, 0, "a little one hides nobody")
+
+
 ## A person a step off, or a board at hand, has E before a pat.
 func test_e_is_for_somebody_near_before_their_animal() -> void:
 	var pet := _beside("cat", 0)

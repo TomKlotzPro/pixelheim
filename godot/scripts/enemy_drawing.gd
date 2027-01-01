@@ -175,12 +175,18 @@ func measure_head() -> float:
 	return crown
 
 
+## A number of its own on SeenThrough's picture, for a body that shows who is
+## behind it.
+static func a_number() -> int:
+	_numbered = _numbered % 255 + 1
+	return _numbered
+
+
 ## Its body shows a hero it would hide (see_through.gdshaderinc), under a
 ## number of its own on SeenThrough's picture: it is not behind itself.
 func show_hero() -> void:
 	shows_hero = true
-	_numbered = _numbered % 255 + 1
-	number = _numbered
+	number = a_number()
 	(foe.sprite.material as ShaderMaterial).set_shader_parameter("seen_as", float(number))
 	_stand()
 
