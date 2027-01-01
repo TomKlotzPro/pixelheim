@@ -4853,6 +4853,10 @@ msgid "The Mountain Road"
 msgstr "La route de la montagne"
 
 #: assets/data/catalog.json
+msgid "The Offing"
+msgstr "Le Large"
+
+#: assets/data/catalog.json
 msgid "The Old Kings' Hoard"
 msgstr "Le Trésor des anciens rois"
 
@@ -24497,6 +24501,10 @@ msgid "There's a right side of a wall in summer, and it moves. People think I'm 
 msgstr "En été, un mur a un bon côté, et il change de place. Les gens croient que je ne fais rien."
 
 #: assets/data/npcs.json
+msgid "There's a small boat at the end of the jetty, with your post's seal on the sail. Return to Sender, she's called. She always has."
+msgstr "Il y a un petit bateau au bout du ponton, avec le sceau de votre poste sur la voile. Il s'appelle Retour à l'envoyeur. Il est toujours revenu."
+
+#: assets/data/npcs.json
 msgid "There's a table coming, I told them. They've washed their hands. They've held them up ever since."
 msgstr "Je leur ai dit qu'une table arrivait. Ils se sont lavé les mains. Depuis, ils les tiennent en l'air."
 
@@ -41428,6 +41436,10 @@ msgstr "%s, jusqu'à demain soir."
 msgid "They ate without you, and very well. There's a plate kept for you, on the castle's kitchen table."
 msgstr "On a mangé sans vous, et très bien. Une assiette vous attend au château, sur la table de la cuisine."
 
+#: scripts/features/boat/boat.gd
+msgid "The boat comes about by itself. It has been out there before."
+msgstr "Le bateau vire de bord tout seul. Il est déjà allé voir."
+
 #: scripts/features/castle_hall/feature.gd
 msgid "Chess, by post, with somebody at the Frostgate. A move a month. It has been your move since spring."
 msgstr "Une partie d'échecs par la poste, contre quelqu'un de la Porte-Givre. Un coup par mois. C'est à vous de jouer depuis le printemps."
@@ -45184,6 +45196,38 @@ msgstr "une pièce d'équipement épique, avec son propre trait"
 msgid "Next: %s"
 msgstr "Objectif : %s"
 
+#: scripts/state/offing.gd
+msgid "Cutlass Cay"
+msgstr "L'îlot du Sabre"
+
+#: scripts/state/offing.gd
+msgid "Gull Rock"
+msgstr "Le rocher aux Mouettes"
+
+#: scripts/state/offing.gd
+msgid "The Drowned Isle"
+msgstr "L'île noyée"
+
+#: scripts/state/offing.gd
+msgid "The Far Isle"
+msgstr "L'île lointaine"
+
+#: scripts/state/offing.gd
+msgid "The Isle of Lanterns"
+msgstr "L'île aux Lanternes"
+
+#: scripts/state/offing.gd
+msgid "The Isle of Lost Letters"
+msgstr "L'île des Lettres perdues"
+
+#: scripts/state/offing.gd
+msgid "The Smoking Isle"
+msgstr "L'île qui fume"
+
+#: scripts/state/offing.gd
+msgid "The Turtle"
+msgstr "La Tortue"
+
 #: scripts/state/pet_home.gd
 msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""
 msgstr "Une lettre d'Hortense : « Il y a une grande salle à côté de votre hall, avec une cheminée. Vos animaux y vivent, maintenant. Chacun a choisi sa place. Ne discutez pas. »"
@@ -46199,6 +46243,10 @@ msgstr "Quête terminée"
 #: scripts/world_messages.gd
 msgid "Story told"
 msgstr "Histoire terminée"
+
+#: scripts/world_prompt.gd
+msgid "Go ashore"
+msgstr "Débarquer"
 
 #: scripts/world_prompt.gd
 msgid "Ride"

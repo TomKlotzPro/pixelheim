@@ -4853,6 +4853,10 @@ msgid "The Mountain Road"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The Offing"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The Old Kings' Hoard"
 msgstr ""
 
@@ -24497,6 +24501,10 @@ msgid "There's a right side of a wall in summer, and it moves. People think I'm 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "There's a small boat at the end of the jetty, with your post's seal on the sail. Return to Sender, she's called. She always has."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "There's a table coming, I told them. They've washed their hands. They've held them up ever since."
 msgstr ""
 
@@ -41428,6 +41436,10 @@ msgstr ""
 msgid "They ate without you, and very well. There's a plate kept for you, on the castle's kitchen table."
 msgstr ""
 
+#: scripts/features/boat/boat.gd
+msgid "The boat comes about by itself. It has been out there before."
+msgstr ""
+
 #: scripts/features/castle_hall/feature.gd
 msgid "Chess, by post, with somebody at the Frostgate. A move a month. It has been your move since spring."
 msgstr ""
@@ -45184,6 +45196,38 @@ msgstr ""
 msgid "Next: %s"
 msgstr ""
 
+#: scripts/state/offing.gd
+msgid "Cutlass Cay"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "Gull Rock"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Drowned Isle"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Far Isle"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Isle of Lanterns"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Isle of Lost Letters"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Smoking Isle"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Turtle"
+msgstr ""
+
 #: scripts/state/pet_home.gd
 msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""
 msgstr ""
@@ -46198,6 +46242,10 @@ msgstr ""
 
 #: scripts/world_messages.gd
 msgid "Story told"
+msgstr ""
+
+#: scripts/world_prompt.gd
+msgid "Go ashore"
 msgstr ""
 
 #: scripts/world_prompt.gd
