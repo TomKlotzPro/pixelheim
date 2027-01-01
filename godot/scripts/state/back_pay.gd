@@ -78,6 +78,7 @@ static func again(state: GameStateScript) -> bool:
 			and Crowd.about({"hours": DUSK}, DayNight.minute_of(state.world.steps)) and int(Tales.kept(ID, "called", state, -1)) != day
 
 
-## Whether the pack of `spawn` leaves the yard to the living, the evenings the roll is called.
+## Whether the pack of `spawn` leaves the yard to the living: from the last letter till
+## the roll is called, and the evening it is each winter.
 static func keeps_off(spawn: Dictionary, state: GameStateScript) -> bool:
-	return spawn.get("mapId", "") == FORT and YARD.has_point(Vector2i(int(spawn["x"]), int(spawn["y"]))) and (Tales.at(ID, "wall", state) or again(state))
+	return spawn.get("mapId", "") == FORT and YARD.has_point(Vector2i(int(spawn["x"]), int(spawn["y"]))) and (Tales.beat(ID, state).get("id", "") == "wall" or again(state))

@@ -17,3 +17,5 @@ backpay-day | --map greyhold --town-tier 4 --at 32,17 --day 3 --hour 11:00 --tal
 backpay-roll-left | --map greyhold --town-tier 4 --at 32,17 --day 3 --hour 20:00 --tale back_pay:wall --keys wait,wait,wait,wait,wait,wait,esc,wait,wait | tale=back_pay:wall.due envelopes=.*stone.0 open=none | story travel
 # Told: the stone is read.
 backpay-told | --map greyhold --town-tier 4 --at 32,15 --day 3 --hour 11:00 --tale back_pay:told --walk u --keys e,wait | tale=back_pay:told open=none | story travel
+# The evening after the winter's feast they stand about it with their lamps; E, and it is called again, shorter.
+backpay-again | --map greyhold --town-tier 4 --at 32,15 --season winter --day 26 --hour 19:00 --tale back_pay:told --walk u --wait 3 --keys e,wait --wait 4 | envelopes=.*stone.0;.present.0 open=none | story travel

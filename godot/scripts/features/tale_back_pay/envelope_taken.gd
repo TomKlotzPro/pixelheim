@@ -125,6 +125,8 @@ static func _keep_still(who: Npc, on: bool) -> void:
 	who.process_mode = Node.PROCESS_MODE_ALWAYS if on else Node.PROCESS_MODE_INHERIT
 	who.set_process(not on)
 	who.set_physics_process(not on)
+	# With the world held, physics would put them back where they were.
+	who.sync_to_physics = not on
 
 
 func _lead(who: Npc, to: Vector2i) -> void:

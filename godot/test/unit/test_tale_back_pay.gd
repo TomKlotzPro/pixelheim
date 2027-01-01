@@ -67,8 +67,11 @@ func test_any_order_each_once_and_the_last_leads_on() -> void:
 
 func test_the_roll_is_called_once_each_winter() -> void:
 	Tales.go_on("back_pay", state, "wall")
+	assert_true(BackPay.keeps_off({"mapId": "greyhold", "x": 32, "y": 21}, state), "nobody fights over the roll")
+	assert_false(BackPay.keeps_off({"mapId": "greyhold", "x": 50, "y": 33}, state), "the woods are as they were")
 	Tales.go_on("back_pay", state)
 	assert_true(Tales.told("back_pay", state))
+	assert_false(BackPay.keeps_off({"mapId": "greyhold", "x": 32, "y": 21}, state))
 	Seasons.held = "winter"
 	state.world.steps = BackPay.ROLL_DAY * 1440 + 19 * 60 - 360
 	assert_true(BackPay.again(state))
@@ -76,3 +79,11 @@ func test_the_roll_is_called_once_each_winter() -> void:
 	assert_false(BackPay.again(state))
 	state.world.steps += 1440
 	assert_false(BackPay.again(state), "not the day after")
+
+
+## Another line for a thing of theirs is for a thing that is there, and after a letter that is.
+func test_what_a_home_says_since_is_met() -> void:
+	var table: Dictionary = Homes.of("home_watch_west")["readsSince"]
+	for piece: String in table:
+		assert_has(Homes.of("home_watch_west")["reads"], piece)
+		assert_false(BackPay.letter(String(table[piece]["sceneId"]).get_slice(":", 2)).is_empty())

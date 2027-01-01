@@ -20,8 +20,10 @@ func flags_after() -> String:
 func before_first_map(flags: HarnessFlags) -> void:
 	var done := flags.value("--envelopes").split(".", false)
 	if not done.is_empty():
+		# Before --tale has begun it, so `deliver` would find no bag.
+		Tales.keep(ID, "done", Array(done), GameState)
 		for id in done:
-			BackPay.deliver(id, GameState)
+			GameState.mark_seen("%s%s:%s" % [Tales.KEY, ID, id])
 
 
 func layers() -> Dictionary[String, MapLayer]:

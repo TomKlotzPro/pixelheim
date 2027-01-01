@@ -28,6 +28,8 @@ static func lay(view: MapView) -> void:
 	if now == null or before[1] == now:
 		return
 	for node: Node in before[0]:
+		# Out of the tree at once: the new stone takes the old one's name.
+		node.get_parent().remove_child(node)
 		node.queue_free()
 	var laid: Array[Node] = []
 	if not one.is_empty():
