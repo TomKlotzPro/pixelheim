@@ -49,6 +49,9 @@ static func next_bag(state: GameStateScript) -> Array:
 	var left := letters().filter(func(each: Dictionary) -> bool:
 		return each["id"] not in _list("done", state) and each["id"] not in _list("bag", state) \
 				and Post.reachable(each["for"], state.progression, state.settlement, state.world.discovered))
+	# The very first is a single letter, whoever of them the hero knows by then.
+	if _list("done", state).is_empty():
+		return left.slice(0, 1)
 	return left.filter(func(each: Dictionary) -> bool: return int(each["bag"]) == int(left[0]["bag"]))
 
 

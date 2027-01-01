@@ -90,6 +90,12 @@ func test_those_not_met_are_waited_for() -> void:
 	assert_eq(LostLetters.next_bag(state).size(), 1)
 
 
+func test_the_first_bag_is_one_letter_even_for_who_never_went_to_saltmere() -> void:
+	state.world.discovered.erase("saltmere")
+	Tales.go_on(LostLetters.TALE, state)
+	assert_eq(LostLetters.give(state).size(), 1)
+
+
 func test_thanks_come_one_a_morning_and_not_the_same_day() -> void:
 	assert_eq(LostLetters.thanks(state), "")
 	Tales.go_on(LostLetters.TALE, state)

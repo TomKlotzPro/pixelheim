@@ -22,7 +22,7 @@ const PICKS := Vector2(11, 8)
 const DEEP := 13.0
 const KINDS: Array[String] = ["plain", "sealed", "bottle", "sealed", "paper_boat", "plain", "parcel", "shoe"]
 const WATER := Color("2a7a92")
-const SHALLOW := Color("80cdb6")
+const SHALLOW := Color("5fc9bd")
 const LACE := Color("c6efd0")
 const FOAM := Color("fbffff")
 const WET := Color("7d5c60")
@@ -69,7 +69,7 @@ static func share(since: float) -> float:
 ## and nothing at either end of the beach.
 static func edge(n: int, since: float, x: float) -> float:
 	var bays := 0.8 + 0.14 * sin(x * 0.019 + n * 2.1) + 0.06 * sin(x * 0.067 + n * 1.3)
-	var ends := smoothstep(0.0, 30.0, minf(x - FROM, TO - x))
+	var ends := smoothstep(0.0, 84.0, minf(x - FROM, TO - x))
 	return reach(n) * share(since) * bays * ends
 
 
@@ -299,10 +299,10 @@ func _column(x: int, n: int, now: float, pale: float) -> void:
 		return
 	var back := now > UP + STILL
 	var top := LINE - high
-	draw_rect(Rect2(x, top, STEP, high + 2.0), Color(SHALLOW, 0.58))
-	draw_rect(Rect2(x, LINE + 2.0, STEP, 3), Color(SHALLOW, 0.28))
+	draw_rect(Rect2(x, top, STEP, high + 2.0), _lit(SHALLOW, sqrt(pale), 0.74))
+	draw_rect(Rect2(x, LINE + 2.0, STEP, 3), _lit(SHALLOW, sqrt(pale), 0.3))
 	if high > 14.0:
-		draw_rect(Rect2(x, top + 12.0 + rag_in(x, n), STEP, high - 10.0 - rag_in(x, n)), Color(WATER, 0.26))
+		draw_rect(Rect2(x, top + 12.0 + rag_in(x, n), STEP, high - 10.0 - rag_in(x, n)), Color(WATER, 0.34))
 	var rag := absi(hash(Vector2i(x / 4, n))) % 10
 	# The edge: thick and white going up, a thread coming back.
 	if not back:
