@@ -667,7 +667,8 @@ static func rest_cost_for(current: int) -> int:
 	return ceili(cost / 2.0) if current >= 3 else cost
 
 
-## Business deeds: map id -> {name, cost}.
+## Business deeds: map id -> {name, cost, sold: what its keeper says as it changes
+## hands, with what it pays a day}.
 static func deeds() -> Dictionary:
 	return _data()["properties"]
 

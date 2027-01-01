@@ -381,9 +381,9 @@
   ],
   "projectBoard": {"x": 35, "y": 21},
   "properties": {
-    "town_shop": {"name": "Odo's Emporium", "cost": 2500},
-    "town_smith": {"name": "Hilda's Smithy", "cost": 4000},
-    "town_alchemist": {"name": "Vex's Workshop", "cost": 3500}
+    "town_shop": {"name": "Odo's Emporium", "cost": 2500, "sold": "Yours! %d gold a day, kept in my till. Open the shop and I'll count it out. Twice!"},
+    "town_smith": {"name": "Hilda's Smithy", "cost": 4000, "sold": "Yours. %d gold a day, in the till. Open the shop, take it. I don't deliver."},
+    "town_alchemist": {"name": "Vex's Workshop", "cost": 3500, "sold": "Yours, child. %d gold a day, in the till, by the newts. Open the shop and reach in."}
   },
   "houseDeedCost": 1500,
   "houseTiers": [

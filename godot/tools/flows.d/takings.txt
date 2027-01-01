@@ -1,0 +1,5 @@
+# The flows of what a business the hero owns brings in, and of who goes round for it (features/takings).
+# The deed bought, its keeper says what it pays a day and where it waits: nobody had told Tom.
+deed-sold | --map town_shop --town-tier 4 --day 9 --hour 11:00 --at 8,3 --purse 9500 --keys w,e,wait,s,wait,w,wait,e,wait --lang en | open=shop_screen gold=7000 status=Yours! 110 gold a day, kept in my till\..* | trade town screen
+# Their counter opened, the till is counted into the purse, once.
+deed-till | --map town_shop --town-tier 4 --day 9 --hour 11:00 --at 8,3 --purse 100 --own town_shop --keys w,e,wait,esc,wait,e,wait --lang en | open=shop_screen gold=540 | trade town screen

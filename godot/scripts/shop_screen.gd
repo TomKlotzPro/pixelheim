@@ -25,6 +25,11 @@ const FRONTS := {
 ## than leave it room, the Sell tab's.
 const SATCHEL := Vector2(339, 10)
 const SELL_TAB := Vector2(251, 6)
+## A till counted out: from the keeper's hand, so many coins, each so long after the
+## one before it.
+const HAND := Vector2(150, 62)
+const COINS := 6
+const COIN_S := 0.08
 ## Where the shelves take the mouse or a finger, in the art's pixels.
 const SHELVES := Rect2(18, 78, 188, 134)
 
@@ -103,6 +108,22 @@ func _open() -> void:
 	if Town.deeds().has(GameState.world.map_id) and get_tree().current_scene.has_method("hint"):
 		get_tree().current_scene.hud.hint("deed")
 	refresh()
+	if collected > 0:
+		_count_out(collected)
+
+
+## The till from the keeper's hand into the purse, a coin after another, and what it
+## held by the sum until the next deal: told in their bubble alone, it passed for the
+## greeting that is there every day.
+func _count_out(gold: int) -> void:
+	Sound.play("coin_gain")
+	var on := sheet("gold")
+	var purse: Array = marks["gold"]["box"]
+	var ends := span(on.get_child(0) as Label).y
+	word(on, marks["gold"], "+" + Text.thousands(gold), UiStyle.GAIN, true, Vector2(ends + 4.0 - float(purse[0]), 0)).name = "counted"
+	var coins := create_tween()
+	for coin in COINS:
+		coins.tween_callback(fly.bind(art("shared/coin"), HAND, Vector2(float(purse[0]) - 10.0, float(purse[1]) + 4.0))).set_delay(COIN_S)
 
 
 ## The tab that is open.
