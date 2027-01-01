@@ -77,7 +77,7 @@ static func plan_houses(view: MapView) -> void:
 ## units on `slices`, the view in the array handed back once the first has run.
 static func plan_town(slices: Slicer) -> Array[MapView]:
 	var town: Array[MapView] = []
-	slices.add("town_load", func() -> void: town.append(MapView.new(MapData.load_tiered("town", Town.done_projects(GameState.settlement), 1), null)))
+	slices.add("town_load", func() -> void: town.append(MapView.new(MapData.load_tiered("town", Town.raised(GameState.settlement), 1), null)))
 	for part: Callable in [plan_houses, PropsLayer._plan_props, _plan_hamlet, SignsLayer._read_doors]:
 		slices.add("town" + part.get_method(), func() -> void: part.call(town[0]))
 	return town

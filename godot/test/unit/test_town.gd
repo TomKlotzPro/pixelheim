@@ -220,9 +220,23 @@ func test_expansions_cost_once_on_owned_businesses() -> void:
 	state.pack.gold = 5000
 	assert_false(state.holdings.expand_property("town_shop"), "not owned")
 	state.settlement.properties.append("town_shop")
+	assert_false(state.holdings.grown("town_shop"), "bought, and no bigger yet")
 	assert_true(state.holdings.expand_property("town_shop"))
 	assert_false(state.holdings.expand_property("town_shop"), "once")
 	assert_eq(state.pack.gold, 4000)
+	assert_true(state.holdings.grown("town_shop"), "its wing stands")
+	assert_has(Town.raised(state.settlement), "town_shop")
+	assert_does_not_have(Town.done_projects(state.settlement), "town_shop", "and the board knows nothing of it")
+
+
+## A business grown opens on its bigger room once that is drawn, and is still
+## the same place to whoever asks where the hero is.
+func test_a_grown_business_opens_on_its_bigger_room() -> void:
+	for map_id: String in Town.deeds():
+		var wide := MapData.load_tiered(map_id, [map_id], 1)
+		assert_eq(wide.id, map_id)
+		assert_eq(wide.variant, "@2" if FileAccess.file_exists("res://assets/maps/%s@2.json" % map_id) else "", map_id)
+		assert_eq(MapData.load_tiered(map_id, [], 1).variant, "", "%s, as it was till then" % map_id)
 
 
 ## The bank's page says when the caravan is back by the clock the HUD shows,

@@ -30,6 +30,7 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --level | <n> | a hero of that level as the game makes one (PIX-379): its level-ups' health, mana and points, the stat points 2:1 on its weapon's stat and endurance, a path walked (--path), its skills bought in order, a kit of gear for the level worn; the rank's title (the hero looks the same at every rank); the report adds hero=
 --town-tier | <n> | the village at that age (default the Hamlet the flows were written for; 0 is a new hero's Ashes)
 --built | <ids> | those village projects built too, whatever the age (PIX-283: --town-tier 0 --built the_inn is the Ashes with only Sela's inn rebuilt)
+--expanded | <ids> | those businesses the hero's and grown, their wing built (town_shop,town_smith,town_alchemist): the house from the street, the bigger room behind its door
 --freed | <ids> | those foes' camps freed by the crown's troops (realm.json's `camps`)
 --sent | <id>[:today] | the crown's company sent to that camp on the first day: before it at a great one, on its way home from a small one; `:today`, just now, and at blows there already
 --joined | <ids> | those places in the crown's realm (realm.json's `places`), `saltmere:owed` with what it was promised still owed

@@ -55,7 +55,8 @@ static func load_by_id(map_id: String) -> MapData:
 
 ## The map as the town has grown: the village is its base map with every
 ## finished project's cells laid over it (PIX-145), the house redraws per
-## house tier (its variants export as town_house@tier).
+## house tier (its variants export as town_house@tier), and so does a business
+## that has its wing (`projects` are Town.raised's), once its bigger room is drawn.
 static func load_tiered(map_id: String, projects: Array, house_tier: int) -> MapData:
 	if map_id == "town":
 		var town := load_by_id(map_id)
@@ -67,11 +68,13 @@ static func load_tiered(map_id: String, projects: Array, house_tier: int) -> Map
 		for ruin: Dictionary in Town.ruins(projects):
 			town.portals.erase(ruin["door"])
 		return town
-	if map_id != "town_house" or house_tier <= 1:
+	var drawing := house_tier if map_id == "town_house" else 2 if map_id in projects else 1
+	var path := "res://assets/maps/%s@%d.json" % [map_id, drawing]
+	if drawing <= 1 or not FileAccess.file_exists(path):
 		return load_by_id(map_id)
-	var data := load_from("res://assets/maps/%s@%d.json" % [map_id, house_tier])
+	var data := load_from(path)
 	data.id = map_id
-	data.variant = "@%d" % house_tier
+	data.variant = "@%d" % drawing
 	return data
 
 

@@ -74,6 +74,21 @@ static func done_projects(settlement: SettlementState) -> Array[String]:
 	return out
 
 
+## The businesses that are the hero's and have had their wing built
+## (Holdings.expand_property), by their room's map.
+static func grown(settlement: SettlementState) -> Array:
+	var invested: Dictionary = settlement.investments if settlement.investments != null else {}
+	return settlement.properties.filter(func(map_id: String) -> bool: return map_id in invested.get("expansions", []))
+
+
+## All that has been raised in the village, as its map asks (MapData.load_tiered):
+## the projects done, then the businesses grown.
+static func raised(settlement: SettlementState) -> Array[String]:
+	var out := done_projects(settlement)
+	out.append_array(grown(settlement))
+	return out
+
+
 ## Every project of the ages up to `tier_number` (a town grown that far).
 static func projects_through(tier_number: int) -> Array[String]:
 	var out: Array[String] = []
