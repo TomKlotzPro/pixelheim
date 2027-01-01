@@ -1,0 +1,4 @@
+# « What the Dog Knows »'s report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_nose(report)` in feature.gd.
+nose | how many things the dog has dug up, which are home again, and whether he runs, has shown today's or keeps still
