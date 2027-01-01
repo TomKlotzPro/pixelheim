@@ -71,8 +71,8 @@ var _since := 0.0
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
 var _lands_s := LANDS_S
-## How far down she swings on her way in.
-var _round := 0.0
+## Her way in round the jetty's end, null when nothing is in it.
+var _round: Curve2D = null
 var _layer := 0
 var _bumped := 0.0
 var _swell := Node2D.new()
@@ -311,7 +311,7 @@ func _physics_process(delta: float) -> void:
 			_sail(delta)
 		LANDS:
 			var by := smoothstep(0.0, 1.0, clampf(_since / _lands_s, 0.0, 1.0))
-			position = _from.lerp(_to, by) + Vector2(0, _round * sin(PI * by))
+			position = _from.lerp(_to, by) if _round == null else _round.sample_baked(by * _round.get_baked_length())
 			if _since >= _lands_s:
 				_step_out()
 	if phase != MOORED:
@@ -523,9 +523,17 @@ func land() -> void:
 		return
 	_from = position
 	_to = Packs.middle(Offing.MOORED) if world.map.id == Offing.BAY else position
-	# From its other side, round the jetty's end, and this side of the line.
-	_round = maxf(0.0, (Offing.JETTY.y + 2.5) * MapView.TILE - maxf(_from.y, _to.y)) if _from.x < _to.x - 4.0 * MapView.TILE else 0.0
-	_lands_s = maxf(LANDS_S, _from.distance_to(_to) / SPEED)
+	_round = null
+	var far := _from.distance_to(_to)
+	if _from.x < _to.x - 4.0 * MapView.TILE:
+		# From its other side: down beside the jetty, under its end but this side of the
+		# line, where the Offing begins, and in.
+		var under := (Offing.JETTY.y + 2.1) * MapView.TILE
+		_round = Curve2D.new()
+		for at: Vector2 in [_from, Vector2(_from.x, under), Vector2(_to.x, under), _to]:
+			_round.add_point(at)
+		far = _round.get_baked_length()
+	_lands_s = maxf(LANDS_S, far / SPEED)
 	velocity = Vector2.ZERO
 	_begin(LANDS)
 
