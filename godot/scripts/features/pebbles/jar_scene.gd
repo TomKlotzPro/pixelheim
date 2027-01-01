@@ -16,11 +16,13 @@ const LIFTED := 9.0
 const DOWN_S := 0.7
 
 
-## Whether it waits to be set there.
+## Whether it waits to be set there: not before Nell lives in the village, nor over
+## somebody else's dinner.
 static func due() -> bool:
 	var hour := DayNight.minute_of(GameState.world.steps) / 60
 	return not GameState.progression.pebbles.is_empty() and not GameState.has_seen(JarLayer.SET) and GameState.progression.prologue == Prologue.DONE \
-			and GameState.progression.bells == Bells.NONE and hour >= UP[0] and hour < UP[1]
+			and GameState.progression.bells == Bells.NONE and hour >= UP[0] and hour < UP[1] \
+			and GameState.settlement.town_tier >= int(Npcs.by_id(NELL, [])["minTownTier"]) and not SniktDinner.laid_now(GameState)
 
 
 static func play(world: World) -> void:
