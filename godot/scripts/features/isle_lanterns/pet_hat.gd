@@ -46,10 +46,13 @@ static func _crown(frame: Texture2D, dir: String) -> Vector2:
 		var used := image.get_used_rect()
 		var from := used.position.x
 		var to := used.end.x
-		if dir == "right":
-			from = used.end.x - ceili(used.size.x * 0.4)
+		# Sitting up like an owl, its head is as wide as it is.
+		if used.size.x <= used.size.y:
+			pass
+		elif dir == "right":
+			from = used.end.x - ceili(used.size.x * 0.28)
 		elif dir == "left":
-			to = used.position.x + ceili(used.size.x * 0.4)
+			to = used.position.x + ceili(used.size.x * 0.28)
 		var top := used.end.y
 		var sum := 0.0
 		var many := 0

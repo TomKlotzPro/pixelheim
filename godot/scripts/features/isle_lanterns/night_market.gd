@@ -18,13 +18,13 @@ const GOT := "lanterns:got:%s"
 ## Where each seller's boat lies: the middle of its waterline in the isle's own
 ## pixels, and the cells of the ring E reaches them from.
 const STALLS := {
-	"carver": {"at": Vector2i(159, 115), "from": [Vector2i(9, 7), Vector2i(10, 7)]},
-	"sails": {"at": Vector2i(224, 115), "from": [Vector2i(13, 7), Vector2i(14, 7)]},
-	"carpets": {"at": Vector2i(321, 115), "from": [Vector2i(19, 7), Vector2i(20, 7)]},
-	"moths": {"at": Vector2i(386, 115), "from": [Vector2i(23, 7), Vector2i(24, 7)]},
-	"tea": {"at": Vector2i(198, 292), "from": [Vector2i(12, 18), Vector2i(11, 18)]},
-	"hats": {"at": Vector2i(272, 292), "from": [Vector2i(16, 18), Vector2i(17, 18)]},
-	"jars": {"at": Vector2i(346, 292), "from": [Vector2i(21, 18), Vector2i(22, 18)]},
+	"carver": {"at": Vector2i(159, 115), "from": [Vector2i(9, 7), Vector2i(10, 7), Vector2i(8, 7), Vector2i(11, 7)]},
+	"sails": {"at": Vector2i(224, 115), "from": [Vector2i(13, 7), Vector2i(14, 7), Vector2i(12, 7), Vector2i(15, 7)]},
+	"carpets": {"at": Vector2i(321, 115), "from": [Vector2i(19, 7), Vector2i(20, 7), Vector2i(18, 7), Vector2i(21, 7)]},
+	"moths": {"at": Vector2i(386, 115), "from": [Vector2i(23, 7), Vector2i(24, 7), Vector2i(22, 7), Vector2i(25, 7)]},
+	"tea": {"at": Vector2i(198, 292), "from": [Vector2i(12, 18), Vector2i(11, 18), Vector2i(13, 18), Vector2i(14, 18)]},
+	"hats": {"at": Vector2i(272, 292), "from": [Vector2i(16, 18), Vector2i(17, 18), Vector2i(15, 18), Vector2i(18, 18)]},
+	"jars": {"at": Vector2i(346, 292), "from": [Vector2i(21, 18), Vector2i(22, 18), Vector2i(20, 18), Vector2i(19, 18), Vector2i(23, 18)]},
 	"echoes": {"at": Vector2i(90, 190), "from": [Vector2i(8, 11), Vector2i(8, 10)]},
 	"rumours": {"at": Vector2i(454, 190), "from": [Vector2i(25, 11), Vector2i(25, 10)]},
 	"gloves": {"at": Vector2i(454, 282), "from": [Vector2i(25, 17), Vector2i(25, 16)]},

@@ -192,7 +192,7 @@ func _command(event: InputEvent) -> Callable:
 	var go := event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")
 	if beat != "choose":
 		var click := event as InputEventMouseButton
-		return _go_on if go or event.is_action_pressed("ui_cancel") or (click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT) else Callable()
+		return _go_on if go or (click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT) else Callable()
 	if cards.is_empty():
 		return close if go else Callable()
 	for step: Array in [["move_left", -1], ["move_right", 1]]:

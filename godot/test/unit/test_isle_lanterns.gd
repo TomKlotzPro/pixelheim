@@ -70,3 +70,12 @@ func test_the_tea_takes_the_clock_forward_to_the_other_side() -> void:
 		var after := NightGoods.after_tea(steps)
 		assert_between(after - steps, 1.0, 1440.0, str(hour))
 		assert_false(NightMarket.open(steps) and NightMarket.open(after), str(hour))
+
+
+func test_the_tea_is_drunk_from_the_pack() -> void:
+	state.pack.add_item("moon_tea")
+	var drunk: Dictionary = state.upkeep.use_item("moon_tea")
+	assert_true(drunk.get("used", false))
+	assert_eq(int(state.pack.items.get("moon_tea", 0)), 0)
+	assert_eq(NightGoods.opened, "moon_tea")
+	NightGoods.opened = ""
