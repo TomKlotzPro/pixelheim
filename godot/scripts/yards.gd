@@ -298,6 +298,23 @@ const RULINGS := [
 	{"art": "tea_table", "cell": Vector2i(143, 18), "ruling": "court:mother:tea"},
 	{"art": "coins_drying", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:lend"},
 	{"art": "wish_chair", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:leave"},
+	# And what was settled at the right hand's desk (Desk): a bucket at the forge, or
+	# a warm trough by the well; the children's on the river's bank; the wool there too,
+	# or green on Mira's line; the shrine's yard, or Ana's own wall; where everybody cut
+	# the corner to Odo's; and along the inn's front.
+	{"art": "bucket_forge", "cell": Vector2i(64, 18), "ruling": "desk:bucket:own"},
+	{"art": "trough", "cell": Vector2i(34, 33), "paved": true, "smokes": "steam", "ruling": "desk:bucket:fill"},
+	{"art": "school_slate", "cell": Vector2i(45, 35), "ruling": "desk:kite:turns"},
+	{"art": "kites_two", "cell": Vector2i(45, 35), "ruling": "desk:kite:two"},
+	{"art": "washing_1", "line": 3, "cell": Vector2i(51, 35), "ruling": "desk:steam:river"},
+	{"art": "washing_green", "line": 3, "cell": Vector2i(15, 16), "ruling": "desk:steam:green"},
+	{"art": "beehive", "cell": Vector2i(14, 9), "paved": true, "ruling": "desk:bees:stay"},
+	{"art": "flowerbed_yellow", "cell": Vector2i(12, 32), "ruling": "desk:bees:home"},
+	{"art": "flowerbed_yellow_2", "cell": Vector2i(3, 32), "ruling": "desk:bees:home"},
+	{"art": "signpost", "cell": Vector2i(30, 14), "ruling": "desk:grass:sign"},
+	{"art": "scarecrow", "cell": Vector2i(30, 14), "ruling": "desk:grass:scarecrow"},
+	{"art": "woodpile", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:wood"},
+	{"art": "bench_wide", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:bench"},
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard round the kitchen garden, a dummy two cells from whoever hits it and

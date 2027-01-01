@@ -143,10 +143,11 @@ static func at_council(world: World, name: String) -> Rect2i:
 	return Rect2i() if Crowning.lives_in_castle(GameState.settlement) else in_town_hall(name)
 
 
-## The same in the town's hall: there already, or laid for the council there.
+## The same in the town's hall: there already, or laid for the council or the right
+## hand there.
 static func in_town_hall(name: String) -> Rect2i:
 	var room: Dictionary = layouts()[TOWN_HALL]
-	for laid: Array in room["pieces"] + room["improved"]["council:1"]:
+	for laid: Array in room["pieces"] + room["improved"]["council:1"] + room["improved"]["desk:1"]:
 		if laid[0] == name:
 			return piece(laid)["cells"]
 	return Rect2i()

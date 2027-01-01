@@ -63,6 +63,11 @@ func interact() -> void:
 	if beside.is_empty() and world.map.region_at(faced) == "marsh" and world.map.tile_at(faced) == "marsh":
 		world.messages.flash(Text.t("Rotten at the foot, every one. The sound reeds grow on dry grass, towards the village."))
 		return
+	# Somebody come to be heard (the two at the right hand's desk): whoever hears them.
+	if not beside.is_empty() and beside["npc"].get("waits", false):
+		for feature in Features.all():
+			if feature.interact(world, beside["cell"]):
+				return
 	talks.meet(beside)
 
 

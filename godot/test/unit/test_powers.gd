@@ -168,3 +168,59 @@ func test_the_share_grows_with_the_name_and_with_the_places() -> void:
 	assert_eq(worth, [0, 10, 60, 150, 300] as Array[int])
 	Realm.join("saltmere", true, GameState)
 	assert_gt(Share.pays(GameState), 300)
+
+
+# ---- the desk ---------------------------------------------------------------------
+
+func _at_desk(day: int, hour: int) -> Dictionary:
+	GameState.world.steps = (day * 24 + hour - 6) * 60
+	return Desk.waiting(GameState)
+
+
+func test_two_wait_at_the_desk_some_mornings_never_two_running() -> void:
+	_called(1)
+	assert_eq(_at_desk(4, 9), {}, "no desk yet")
+	assert_false(Standing.laid(RoomArt.TOWN_HALL, GameState).has("desk"))
+	_called(2)
+	assert_true(Standing.laid(RoomArt.TOWN_HALL, GameState).has("desk"))
+	assert_eq(_at_desk(5, 18).get("id", ""), "bucket", "the first, the very day there is a desk")
+	var last := -9
+	var heard := 0
+	for day in range(6, 40):
+		if _at_desk(day, 9).is_empty():
+			continue
+		var case := Desk.waiting(GameState)
+		assert_gt(day - last, 1, "day %d" % day)
+		last = day
+		if day % 4 == 0 and heard > 0:
+			continue  # Nobody came to hear them: they are back another morning.
+		Desk.rule(GameState, case["id"], case["options"][heard % 2]["id"])
+		heard += 1
+		assert_eq(_at_desk(day, 10), {}, "one a morning")
+	assert_eq(heard, Desk.data()["cases"].size(), "all of them, none lost")
+	assert_eq(Thanks.times(GameState.progression, GameState.settlement)["quarrel"], heard)
+	var after := preload("res://scripts/state/game_state.gd").new()
+	after.apply(SaveCodec.normalize(GameState.to_dict()))
+	assert_eq(Desk.rulings(after.progression.story_seen).size(), heard, "kept")
+	assert_eq(after.settlement.house.get(Desk.HEARD, -1), GameState.settlement.house[Desk.HEARD])
+	after.free()
+
+
+func test_each_answer_is_seen_in_the_village_and_both_speak_of_it() -> void:
+	for ruling in Desk.answers():
+		assert_true(Yards.RULINGS.any(func(piece: Dictionary) -> bool: return piece["ruling"] == ruling), "%s is seen" % ruling)
+		for id: String in Catalog.one(Desk.data()["cases"], ruling.get_slice(":", 1))["who"]:
+			assert_ne(Npcs.reaction(Npcs.by_id(id, []), {"kind": "desk", "of": ruling.trim_prefix("desk:")}), "", "%s on %s" % [id, ruling])
+
+
+func test_they_stand_before_it_and_the_mayor_hears_nothing() -> void:
+	_called(2)
+	_at_desk(5, 9)
+	var hall := MapData.load_tiered(RoomArt.TOWN_HALL, [], 1)
+	var who := Desk.about(GameState)
+	assert_eq(who.map(func(one: Dictionary) -> String: return one["who"]), ["villager_ana", "smith"])
+	for one: Dictionary in who:
+		assert_true(hall.is_walkable(Vector2i(int(one["x"]), int(one["y"]))))
+	var folk := Desk.placed(Npcs.on_map(RoomArt.TOWN_HALL, 2, [], []), RoomArt.TOWN_HALL, GameState)
+	assert_eq(Catalog.one(folk, "mayor")["lines"], Desk.data()["busy"])
+	assert_false(Desk.placed(Npcs.on_map("town", 2, [], []), "town", GameState).any(func(one: Dictionary) -> bool: return one["id"] == "villager_ana"), "she isn't in her garden meanwhile")

@@ -50,10 +50,20 @@ static func may(power: String, progression: ProgressionState, settlement: Settle
 	return rank(progression, settlement) >= int(Catalog.one(powers(), power)["rank"])
 
 
-## What the hero's names lay in a room (interiors.json's `improved`): the
-## great map in the town's hall, while the council has no castle to put it in.
+## What the hero's names lay in a room (interiors.json's `improved`): in the town's
+## hall their desk and, while the council has no castle to put it in, the great map;
+## at home, on a nail each, what the mayor handed over with them.
 static func laid(map_id: String, state: GameStateScript) -> Dictionary:
-	return {"council": 1} if map_id == RoomArt.TOWN_HALL and may("guard", state.progression, state.settlement) and not Crowning.lives_in_castle(state.settlement) else {}
+	if map_id == RoomArt.HOME:
+		return {"named": told(state.progression.story_seen)}
+	if map_id != RoomArt.TOWN_HALL:
+		return {}
+	var out := {}
+	if may("quarrels", state.progression, state.settlement):
+		out["desk"] = 1
+	if may("guard", state.progression, state.settlement) and not Crowning.lives_in_castle(state.settlement):
+		out["council"] = 1
+	return out
 
 
 ## `line` as the hero is spoken to: nobody says Majesty to a head without a crown.

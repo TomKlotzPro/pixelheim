@@ -267,6 +267,7 @@
     ],
     "improved": {
       "council:1": [["map_realm", 3, 6]],
+      "desk:1": [["desk_small", 15, 4]],
       "evening:1": [["table_feast", 9, 7], ["table_feast_2", 12, 7]],
       "gifts:1": [["gift_boat", 6, 3], ["gift_ore", 16, 2], ["gift_shield", 26, 0], ["gift_ice", 27, 7]]
     }
