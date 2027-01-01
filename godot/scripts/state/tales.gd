@@ -272,7 +272,16 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 		out = Bearing.at_person(title, step, now.get("with", kept(id, "seek", state, "")), state.progression, state.settlement)
 	else:
 		out = Bearing.at_place(title, step, now.get("at", {}).get("mapId", ""), cell(now))
-	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": now.get("hint", "")})
+	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": " ".join([now.get("hint", ""), _left(id, now, state)]).strip_edges()})
+
+
+## Of a beat with `left`, whose envelopes are still to be handed over (the tale's
+## `letters`, less those its `done` keeps), for the journal.
+static func _left(id: String, beat: Dictionary, state: GameStateScript) -> String:
+	if not beat.get("left", false):
+		return ""
+	var still: Array = by_id(id)["letters"].filter(func(one: Dictionary) -> bool: return one["id"] not in kept(id, "done", state, []))
+	return Text.t("Still in the bag: %s.") % ", ".join(still.map(func(one: Dictionary) -> String: return "\"%s\"" % one["nick"]))
 
 
 ## Every tale under way, as the journal lists them: their leads.

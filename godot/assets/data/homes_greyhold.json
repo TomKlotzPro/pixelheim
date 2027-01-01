@@ -58,6 +58,7 @@
       "size": [20, 11],
       "floor": "stone",
       "tucked": [["register", "lookout"]],
+      "since": {"tale:back_pay:dunn": {"table_cards": "Four coppers, beside Dunn's cards. He's straight with everybody."}},
       "reads": {
         "table_cards": "Three hands are hopeless. The fourth, Dunn's, would have won him four coppers. He owes four.",
         "lookout": "One sees the whole road from here, and whoever comes up it. You'd have been in good time for supper.",

@@ -12,7 +12,7 @@ const DOES := {
 	"talk": ["with", "lines"], "give": ["with", "lines", "item"], "look": ["at", "lines"], "reach": ["at"],
 	"scene": ["scene"], "wait": ["days"], "own": [],
 }
-const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "scene", "asks"]
+const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "scene", "asks", "left"]
 const LONGEST := 125
 
 const MADE_UP: Array[Dictionary] = [
