@@ -13,8 +13,9 @@ const MEASURES := ["perf_probe.gd", "map_view.gd", "harness.gd", "slicer.gd", "h
 
 ## The scripts whose timers run on behind a screen (PIX-694): a screen's own
 ## waits, a build's hush, and a blow's stopped moment, which counts real time
-## or the engine would stay slowed. The harness's and the look book's too.
-const RUN_ON := ["saves_screen.gd", "screen.gd", "sound.gd", "world_camera.gd", "lookbook.gd", "harness.gd"]
+## or the engine would stay slowed; the stars that fall while a tour holds the
+## world (night_watch). The harness's and the look book's too.
+const RUN_ON := ["saves_screen.gd", "screen.gd", "sound.gd", "world_camera.gd", "lookbook.gd", "harness.gd", "night_watch.gd"]
 ## What a fight is timed in: they read `played` alone.
 const FIGHT := [
 	"player.gd", "player_drawing.gd", "player_swing.gd", "player_skills.gd", "player_health.gd", "player_moves.gd",

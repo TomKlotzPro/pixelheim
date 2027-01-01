@@ -113,8 +113,7 @@
     ]
   },
   "quests": {
-    "ledger": {},
-    "named": []
+    "ledger": {}
   },
   "world": {
     "at": {

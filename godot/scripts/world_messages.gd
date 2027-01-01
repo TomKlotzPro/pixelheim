@@ -419,7 +419,7 @@ func _fighting() -> bool:
 
 
 ## Running after something, they read nothing (Player.chasing): it all waits.
-func _chasing() -> bool:
+func chasing() -> bool:
 	return world != null and world.player != null and world.player.chasing != null
 
 
@@ -603,7 +603,7 @@ func update() -> void:
 	_drop_past()
 	_hold_hint_for_card()
 	_old_news()
-	if _chasing():
+	if chasing():
 		_step_aside()
 		return
 	var fighting := _fighting()

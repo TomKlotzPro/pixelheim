@@ -68,7 +68,7 @@ func _play() -> void:
 	_who.look_to(-Vector2i(world.player.facing))
 	world.player.drawing.hold_out()
 	Sound.play("pickup", false, 0.9)
-	await get_tree().create_timer(HOLDS_S).timeout
+	await get_tree().create_timer(HOLDS_S, false).timeout
 	var box := DialogueBox.new()
 	box.npc = {"id": "tale", "name": one["name"], "sprite": one["sprite"], "lines": one["lines"]}
 	if one.has("dog"):
