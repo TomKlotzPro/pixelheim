@@ -1610,6 +1610,10 @@ msgid "Heavy, true, and it fits my thick head. Take this - we found it in the se
 msgstr "Heavy, true, and it fits my thick head. Take this - we found it in the seam."
 
 #: assets/data/progression.json
+msgid "Here, three marsh reeds. Vex has a bucket of them. Weave them tight, at my forge. Make me a buckler and keep it - it's yours."
+msgstr "Here, three marsh reeds. Vex has a bucket of them. Weave them tight, at my forge. Make me a buckler and keep it - it's yours."
+
+#: assets/data/progression.json
 msgid "I sent his things home on a fishing boat. I couldn't write the rest. I'm sorry. - Maren"
 msgstr "I sent his things home on a fishing boat. I couldn't write the rest. I'm sorry. - Maren"
 

@@ -18225,6 +18225,14 @@ msgid "Banked gold earns a little daily and is safe when you fall."
 msgstr "L'or en banque rapporte chaque jour et reste à l'abri si vous tombez."
 
 #: assets/data/hints.json
+msgid "Better than what you wear: it's in your pack, from the Menu."
+msgstr "Mieux que ce que vous portez : c'est dans votre sac, par le Menu."
+
+#: assets/data/hints.json
+msgid "Better than what you wear: press {key:inventory}, then {key:interact} to put it on."
+msgstr "Mieux que ce que vous portez : touche {key:inventory}, puis {key:interact} pour l'enfiler."
+
+#: assets/data/hints.json
 msgid "Dark out? Odo sells lanterns: carry one and it lights your way."
 msgstr "Il fait noir ? Odo vend des lanternes qui éclairent votre chemin."
 
@@ -18250,11 +18258,11 @@ msgstr "Quatre coups rapides : le dernier est redoutable dans le dos."
 
 #: assets/data/hints.json
 msgid "Going back? The map (Menu) takes you most of the way for free."
-msgstr "Vous y retournez ? La carte (Menu) vous emmène tout près, gratuitement."
+msgstr "Vous y retournez ? La carte (Menu) vous fait faire le plus gros du chemin, gratuitement."
 
 #: assets/data/hints.json
 msgid "Going back? The map (press {key:map}) takes you most of the way for free."
-msgstr "Vous y retournez ? La carte (touche {key:map}) vous emmène tout près, gratuitement."
+msgstr "Vous y retournez ? La carte (touche {key:map}) vous fait faire le plus gros du chemin, gratuitement."
 
 #: assets/data/hints.json
 msgid "Hold the sword, let go when you light up: the arrow hits hardest."
@@ -23053,10 +23061,6 @@ msgid "The smith and the alchemist play a duet now. They draw more of a crowd th
 msgstr "La forgeronne et l'alchimiste jouent en duo. Elles ont plus de monde que moi. Tout va bien. TOUT va bien."
 
 #: assets/data/npcs.json
-msgid "The smugglers pick over every wreck on this beach. If anyone knows what the sea gave back of him, it's them."
-msgstr "Les contrebandiers fouillent chaque épave de cette plage. Si quelqu'un sait ce que la mer a rendu de lui, c'est eux."
-
-#: assets/data/npcs.json
 msgid "The snow's on the agenda. The agenda's under the snow."
 msgstr "La neige est à l'ordre du jour. L'ordre du jour est sous la neige."
 
@@ -23387,6 +23391,10 @@ msgstr "On est à la couronne, maintenant. Je suis montée le dire aux yétis. D
 #: assets/data/npcs.json
 msgid "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
 msgstr "Bienvenue, bienvenue ! Les meilleures marchandises de ce côté-ci de la montagne. Le comptoir est toujours ouvert."
+
+#: assets/data/npcs.json
+msgid "What the sea kept of him went into the cave, they say. The smugglers are in and out of there. If anyone knows what's down there with his things, it's them."
+msgstr "Ce que la mer a gardé de lui a fini dans la grotte, à ce qu'on dit. Les contrebandiers y entrent et en sortent. Si quelqu'un sait ce qu'il y a là‑dedans, avec ses affaires, c'est eux."
 
 #: assets/data/npcs.json
 msgid "What would you put down, courier?"
@@ -27285,10 +27293,6 @@ msgid "Bring gloves. Everything here is still warm."
 msgstr "Prenez des gants. Ici, tout est encore chaud."
 
 #: assets/data/progression.json
-msgid "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
-msgstr "Apportez-moi un brin de chaque, et préparez une potion de soin dans mon chaudron, de vos propres mains. Si elle ne siffle pas, on parlera."
-
-#: assets/data/progression.json
 msgid "Bring me one. Uncut. I'll know if you nibbled."
 msgstr "Apportez-m'en une. Entière. Je saurai si vous l'avez grignotée."
 
@@ -28117,6 +28121,10 @@ msgid "Herbs in a row by Vex's door, each with a label. Every label says: secret
 msgstr "Des herbes en rang chez Vex, chacune son étiquette. Toutes disent : secret."
 
 #: assets/data/progression.json
+msgid "Here, three marsh reeds. Vex has a bucket of them. Weave them tight, at my forge. Make me a buckler and keep it - it's yours."
+msgstr "Tenez, trois roseaux des marais. Vex en a un plein seau. Tressez-les serré, à ma forge. Faites-moi une targe et gardez-la : elle est à vous."
+
+#: assets/data/progression.json
 msgid "Hierophant"
 msgstr "Hiérophante"
 
@@ -28793,8 +28801,8 @@ msgid "On the wet sand of the Sea Cave's far channel, at low tide."
 msgstr "Sur le sable mouillé du dernier chenal de la Grotte marine, à marée basse."
 
 #: assets/data/progression.json
-msgid "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk."
-msgstr "Une potion de soin, préparée de vos propres mains : une herbe des bois, un roseau des marais, mon chaudron. Ensuite, on parlera."
+msgid "One health potion, brewed by your own hand: a forest herb, the reed I gave you, my cauldron. Then we talk."
+msgstr "Une potion de soin, brassée de votre main : une herbe des bois, le roseau que je vous ai donné, mon chaudron. Ensuite, on parle."
 
 #: assets/data/progression.json
 msgid "One more round, after dark. Bring a match."
@@ -29569,6 +29577,10 @@ msgid "The first lamp? My gran said it hung on the gate till the kings came for 
 msgstr "La première lampe ? Ma grand-mère disait qu'elle pendait à la porte, avant que les rois viennent la prendre. Je croyais qu'elle l'avait inventée. En haut de la route, sous le sommet."
 
 #: assets/data/progression.json
+msgid "The forest herb you'll pick yourself. Then brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
+msgstr "L'herbe des bois, vous la cueillerez vous-même. Puis brassez une potion de soin dans mon chaudron, de vos propres mains. Si elle ne siffle pas, on parlera."
+
+#: assets/data/progression.json
 msgid "The fountain is too loud, and Morvax sits right beside it so he can complain about it. Explain that to me."
 msgstr "La fontaine fait trop de bruit, et Morvax s'assoit juste à côté pour pouvoir s'en plaindre. Expliquez-moi ça."
 
@@ -29737,8 +29749,8 @@ msgid "The whole Reach is at the door, and it's hungry."
 msgstr "Toute la Marche est à la porte, et elle a faim."
 
 #: assets/data/progression.json
-msgid "The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh."
-msgstr "Les terres sauvages sont un jardin, mon enfant, si l'on y survit. Les herbes poussent dans la forêt, les roseaux dans le marais."
+msgid "The wilds are a garden, child, if you survive them. Here, a marsh reed. I've a whole bucket of them."
+msgstr "La nature est un jardin, mon enfant, pour qui y survit. Tenez, un roseau des marais. J'en ai un plein seau."
 
 #: assets/data/progression.json
 msgid "The wisp blinks crossly in its jar, already fading. Get it to Pike in %d seconds."
@@ -42207,10 +42219,6 @@ msgstr "Charge max."
 #: scripts/state/skills.gd
 msgid "Chill chance"
 msgstr "Ralentit"
-
-#: scripts/state/skills.gd
-msgid "Choose your path: your next skills grow on it."
-msgstr "Choisissez votre voie : vos prochaines compétences y poussent."
 
 #: scripts/state/skills.gd
 msgid "Costs"

@@ -18225,6 +18225,14 @@ msgid "Banked gold earns a little daily and is safe when you fall."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Better than what you wear: it's in your pack, from the Menu."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Better than what you wear: press {key:inventory}, then {key:interact} to put it on."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Dark out? Odo sells lanterns: carry one and it lights your way."
 msgstr ""
 
@@ -23053,10 +23061,6 @@ msgid "The smith and the alchemist play a duet now. They draw more of a crowd th
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "The smugglers pick over every wreck on this beach. If anyone knows what the sea gave back of him, it's them."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "The snow's on the agenda. The agenda's under the snow."
 msgstr ""
 
@@ -23386,6 +23390,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "What the sea kept of him went into the cave, they say. The smugglers are in and out of there. If anyone knows what's down there with his things, it's them."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -27285,10 +27293,6 @@ msgid "Bring gloves. Everything here is still warm."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Bring me one. Uncut. I'll know if you nibbled."
 msgstr ""
 
@@ -28117,6 +28121,10 @@ msgid "Herbs in a row by Vex's door, each with a label. Every label says: secret
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Here, three marsh reeds. Vex has a bucket of them. Weave them tight, at my forge. Make me a buckler and keep it - it's yours."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Hierophant"
 msgstr ""
 
@@ -28793,7 +28801,7 @@ msgid "On the wet sand of the Sea Cave's far channel, at low tide."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk."
+msgid "One health potion, brewed by your own hand: a forest herb, the reed I gave you, my cauldron. Then we talk."
 msgstr ""
 
 #: assets/data/progression.json
@@ -29569,6 +29577,10 @@ msgid "The first lamp? My gran said it hung on the gate till the kings came for 
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The forest herb you'll pick yourself. Then brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The fountain is too loud, and Morvax sits right beside it so he can complain about it. Explain that to me."
 msgstr ""
 
@@ -29737,7 +29749,7 @@ msgid "The whole Reach is at the door, and it's hungry."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh."
+msgid "The wilds are a garden, child, if you survive them. Here, a marsh reed. I've a whole bucket of them."
 msgstr ""
 
 #: assets/data/progression.json
@@ -42206,10 +42218,6 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Chill chance"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "Choose your path: your next skills grow on it."
 msgstr ""
 
 #: scripts/state/skills.gd
