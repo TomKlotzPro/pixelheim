@@ -36,5 +36,5 @@ sledge-again | --map frostgate --hunted rimefang --at 38,10 --keys w,e,1 --wait 
 # and again from Gunnar.
 sledge-first | --map glass_slope --hunted rimefang --sledge finish --sledge-with race --wait 9 --lang en | map=frostgate open=dialogue_box said=.*by my watch.* | travel story lang
 sledge-watch | --map frostgate --hunted rimefang --sledge home --sledge-with race --wait 1 --lang en | map=frostgate open=dialogue_box said=.*by my watch.* | travel story lang
-# Whoever stays under it to the end wakes at the inn, the lantern still Rimefang's.
-sledge-fell | --map icecave_glass --level 13 --at 22,20 --sledge taken hurt --wait 34 | map=town_inn hp=188 | dungeon story
+# Whoever falls in there wakes at the inn, the lantern still Rimefang's.
+sledge-fell | --map icecave_glass --level 13 --at 22,20 --sledge taken die --wait 4 | map=town_inn hp=188 | dungeon story
