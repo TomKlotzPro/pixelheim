@@ -15,6 +15,7 @@ func flags_after() -> String:
 
 
 func every_second(world: World) -> void:
+	_listen(world)
 	if world.map.id == "mirefen":
 		_pike_away(world)
 	if world.map.id != Offing.BAY or GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
@@ -248,8 +249,9 @@ func step_lesson(h: Harness) -> void:
 		Boat.here.full_asked = aboard.lesson.now() == "full"
 		match "home" if aboard.homeward() else "bell" if aboard.race != null else aboard.lesson.now():
 			"bell":
-				var off := at - BellRound.BELL
-				world.player.scripted_dir = (off.orthogonal().normalized() - off.normalized() * clampf((off.length() - 64.0) / 30.0, -1.0, 1.0)).normalized()
+				# Flatter than a round: the shore is near behind the bell.
+				var off := (PikeAboard.in_bay(Boat.here) - BellRound.BELL) * Vector2(1.0, 1.6)
+				world.player.scripted_dir = ((off.orthogonal().normalized() - off.normalized() * clampf((off.length() - 64.0) / 30.0, -1.0, 1.0)) / Vector2(1.0, 1.6)).normalized()
 			"with":
 				world.player.scripted_dir = Vector2.RIGHT
 			"against":

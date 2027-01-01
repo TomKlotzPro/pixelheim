@@ -43,8 +43,7 @@ func _process(delta: float) -> void:
 	if boat.phase != Boat.SAILS:
 		return
 	if race != null:
-		var at := boat.position if boat.world.map.id == Offing.BAY else Vector2.INF
-		if race.tick(delta, at):
+		if race.tick(delta, in_bay(boat)):
 			Sound.play("bell_ring", true, 1.2, -8.0)
 			_say(MastScene.words()["laps"][race.laps - 1])
 		return
@@ -55,6 +54,11 @@ func _process(delta: float) -> void:
 		if lesson.now() == "home":
 			boat.bowed = Figures.bow(boat.passenger, "left" if cos(boat.heading) < -0.1 else "right")
 			boat.world.messages.flash(MastScene.words()["hush"])
+
+
+## Where she is in the bay's own pixels, over the line too.
+static func in_bay(boat: Boat) -> Vector2:
+	return boat.position + Vector2((ReachPlane.origin(boat.world.map.id) - ReachPlane.origin(Offing.BAY)) * MapView.TILE)
 
 
 func _say(text: String) -> void:
