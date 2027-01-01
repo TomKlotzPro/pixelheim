@@ -32032,6 +32032,86 @@ msgstr ""
 msgid "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
 msgstr ""
 
+#: assets/data/tale_cheese.json
+msgid "...Bring your back. And the other one, if you've a spare."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "A year, that's taken. It's ready. I only want somebody to help me stand it up."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "Another day"
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "Bram's cheese was stood up, briefly. It had a bit of dragon in it."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "By daylight. It's only heavy, he says."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "Forty years that stone has stood on its corner, and nothing ever hit it. I feel we've arrived."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "From nightfall, below the fountain. Somebody is lending a saw."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "Help Bram stand his cheese up, by the shrine"
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "How heavy can a cheese be?"
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "I've moved my washing line. An arm's length. We'll see who blinks."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "It went THROUGH the washing. I've never been so happy."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "It's up by the shrine, in the cool. You take the left of it. I'll take the worrying."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "It's waited a year. It's the calmest of the two of us."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "Taste the cheese on the square, this evening"
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "That was my good sheet. It smells of cheese now. I've had worse guests."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "The Cheese That Got Away"
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "The goose says she won. She was nowhere near it. She says it was near her."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "The night of the fire, the dragon moved my best cheese. With one claw. It's been up by the shrine since, lying down."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "There's a new one lying by the shrine. Help me stand it up, would you? ...I'm joking. I'm not."
+msgstr ""
+
+#: assets/data/tale_cheese.json
+msgid "This evening, on the square. I've told it you're coming."
+msgstr ""
+
 #: assets/data/tale_den.json
 msgid "\"Goose\""
 msgstr ""
@@ -32482,10 +32562,6 @@ msgstr ""
 
 #: assets/data/tale_dinner.json
 msgid "And what does the bed do now?"
-msgstr ""
-
-#: assets/data/tale_dinner.json
-msgid "Another day"
 msgstr ""
 
 #: assets/data/tale_dinner.json
@@ -38298,6 +38374,118 @@ msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
 msgid "{key:move_left} {key:move_right}  shape    {key:interact}  into the oven    {key:move_up}  the ovens"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "-feet."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "I WON! Tell everybody. I'm going to."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "I took the short way, and held my arms out. I've known it a year. It had to sit down somewhere."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "It floats. I always said it was a light cheese."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "It's a GHOST!"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "It's going UPHILL! Is it allowed to?"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "It's only heavy. Mind your-"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "Nine paces. Exactly ni- TEN!"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "The Cheese Roll is yours."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "The cheese has stopped to wait for you. It is back by the shrine, lying down."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "The same number! That means again."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "There. Stood up. That's all I wanted."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "This evening, then, on the square. %s's lending a saw. ...You'll see why."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "You won. I let you. So did the goose."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "You've got it! Nobody move. ...It's looking at the river."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_props.gd
+msgid "Hands on the cheese, in chalk. Nobody yet. The whole village races on the sixth of each season."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_props.gd
+msgid "Hands on the cheese: the goose %d, Pip %d, you %d. Your best: %d."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_run.gd
+msgid "cheese roll"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "...It's got a bit of dragon in it."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "Bram. It's his."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "He had it in his claw, and he gave it back. I'd not have. I'll leave it up by the shrine. He'll know."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "It's a good saw. It's BEEN a good saw."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "Me? I only leaned near it for a year. ...Give me a moment. I need to lean on something."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "She ran furthest. I don't say fastest. Mind your fing- there. She's got it."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "The dragon. He carried it."
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "The first slice. That's not a small thing. Who's it for?"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_tasting.gd
+msgid "The goose. She ran."
+msgstr ""
+
+#: scripts/features/tale_cheese/feature.gd
+msgid "Catch that cheese!"
 msgstr ""
 
 #: scripts/features/tale_geraniums/push_scene.gd
