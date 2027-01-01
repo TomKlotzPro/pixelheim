@@ -31924,6 +31924,706 @@ msgstr ""
 msgid "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
 msgstr ""
 
+#: assets/data/tale_dinner.json
+msgid "!put bring_flowers"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "!put bring_hole"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "!put bring_wheel"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "(He holds out a letter, by one corner.) Inn lady writes. \"Come to dinner.\""
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "...Come in?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "...Oh."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "...That's the nicest thing anybody's done at this table."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "...This was my grandmother's."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "A spoon each, now. I don't know what to do with my other hand."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "ASK MOR"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "ASK WAT IS IN"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "ASK WHO"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "And then?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "And what does the bed do now?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Another day"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Ask for more."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Ask people who they are."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Ask what's in it."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "BEST THING"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "CLOTH IN NEK"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "CLOTH ON NEES"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Come on! It's stew!"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Do it again!"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Does the hat come off?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Does this mean we can stop taking turns with the soup?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Every seventh evening, seven o'clock. That's your chair."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Everybody's there. They're waiting to see what you taught him."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Everything is meant to be hat."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "FLOWRS"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "FOLD IT NISE"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Feet are clean. Now ground is dirty."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Flowers."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Fold it nicely."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Forty spoons, and everybody talking at once. He's still there. So is the soup."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Forty spoons. I've counted them every night. Not because of him. Because it's nice."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Forty years, Aldric. You never said."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Go in: dinner's at Sela's"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Goblin comes to inn."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Goblin comes to inn..."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Good. Snikt does it at next dinner."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Good. Snikt has slate. Speak slow."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Guest brings a thing. What thing?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Guest comes to door. Then what?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "HAT OF"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Hat is for always."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He asked what my job is. I said leaning. He said, \"Is good job.\""
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He brought my flowerpot back. And two that aren't mine."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He learns fast. Whatever you tell him, he'll do it, in front of everybody."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He let me hold the hat. It's really, really heavy. It's the best hat."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He only walks with somebody beside him."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He'll be there from five o'clock. He'll have been there since noon."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He's learned a new one! Shh!"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "He's not wrong."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "His chair. The wheel's for style."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I haven't put it down yet."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I like this one."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I once chased that one off with a broom. He remembers the broom. He says it was a good broom."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I wanted to grow roses."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I'm making him a fork. We'll see how that goes."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I'm the Mayor."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I've been asked to dinner by a goblin. There'll be a hole. I'm told it's a good one."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I've invited the goblin. Don't look at me like that. He writes a better letter than you do."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "I've told him he may call me Aldric. He calls me Job."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "In every window, somebody."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Inn lady brings food. What does Snikt say?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Inn lady gives napkin. What is it for?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Inn lady says, elbows off table. Snikt asked, where do they go?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is all? Is not many, for so many people."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is best dinner Snikt ever had."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is best rock Snikt ever had."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is big napkin. Is good inn."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is boot."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is forty. All the spoons goblins took. Snikt polished."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is good scarf."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is hat."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is heavy. Snikt will bring."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is hole. Hole was too big for door. Is what was in it."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is indoors hat."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is it meant to be a hat?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is it true there's a goblin coming? Is it true he's got a hat?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is job. Snikt has job too. Who are you?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is joke."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is many windows."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is off."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is sky. Sky is up. Is normal."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Is wheel. From Snikt's bed. Is best part of bed."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "It was one boot. Once."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "It's going on the shelf."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "It's the best one I know."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "It's... very like."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "JOKE. HAS ONE"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Knock first."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Leans."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "MANERS"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Meet Snikt at Pixelheim's north gate, at dusk"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Mine too. Mum says no."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Mine. Since Tuesday."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "More!"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "More, then."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "More."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "NOK FURST"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Nine years I've had that mat. So that's what it's for."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "No. Snikt keeps it for later."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Nobody asked."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Nobody look under the table."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Nobody shut a door all evening."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Nobody's ever dared ask."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Now everybody talks. What about?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Of course he's coming. He answered by return. Twice."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "On his chair, a biscuit, for you. One bite's gone. He checked it."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "On whose knees?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Put it on your knees."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Rock has no more."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Rock is not home."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Rock won't say."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "SAY IS BEST"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Same soup."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Say it's the best you ever had."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Scratched on the board: SORY ABOUT SPOONS."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Shh. He's here."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt Comes to Dinner"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt brought one thing more."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt came early. Snikt came at noon."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt has a chair at Sela's table, every seventh evening. The spoons came home."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt has chair."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt has chair. Chair has wheel. Is style."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt has hat. Snikt has no manners. You have manners? Give."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt has new question."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt is ready. First thing."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt is walking. Is slow walking. Is still walking."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt knows numbers up to six."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt makes holes. Good holes."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt reads letter again, then. Is good letter."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt said it too early."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt saw some. Under a window."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt says under the under-hat there's ANOTHER one."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Snikt was never guest. Goblin comes, people shut door. Is how it goes."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "So's the box. So's that bit of wall."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Something you love."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Something you made."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Soup, yes. And for tomorrow?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "THING SNIKT MADE"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Take your hat off."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Teach Snikt some manners"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Tell a joke."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "That's the tablecloth, dear."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "The chair with the wheel's taken. Every seventh evening. Sit anywhere else."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "The council has sat in worse."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "The weather."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "There's another one under it!"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "They let him in."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Those are mine."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Those are my knees."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Tonight, then. Gate with big stones. When sun goes."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Tuck it in your collar."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Turnips. Onions. Never you mind."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "WETHER"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "WIPE FEETS. BOTH"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Wait. Snikt is looking."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Walk Snikt to the inn, at his pace"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Was already arranged."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Weather in here is soup."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "What is in it?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "What is in rock?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Who are you?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Who knocks at an inn?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Whose turn is it with the spoon?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Wipe your feet."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "Yes. Snikt's are dirty."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "You are mail. Who is under mail?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "You can have mine"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "You can just ask?"
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "You go first. Snikt counts to ten."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "You haven't had any yet."
+msgstr ""
+
+#: assets/data/tale_dinner.json
+msgid "You walk. Snikt walks next to."
+msgstr ""
+
 #: assets/data/tale_geraniums.json
 msgid "%s doesn't travel. Back on the cart, then. It's a dignified cart."
 msgstr ""
@@ -31962,10 +32662,6 @@ msgstr ""
 
 #: assets/data/tale_geraniums.json
 msgid "All four hundred?"
-msgstr ""
-
-#: assets/data/tale_geraniums.json
-msgid "Another day"
 msgstr ""
 
 #: assets/data/tale_geraniums.json
