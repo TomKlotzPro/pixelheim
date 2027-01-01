@@ -181,7 +181,7 @@ func _mine() -> Dictionary:
 
 func _itself() -> Dictionary:
 	return _row("itself", id, [marks["stand"][0], 75], Vector2(56, 42), {
-		"name": _mine()["name"], "words": Pets.kind(id).get("does", ""), "foot": Text.t("It learns from every fight at your side."), "does": Text.t("stroke it"), "act": _stroke,
+		"name": _mine()["name"], "words": Pets.kind(id).get("does", ""), "foot": Text.t("No fight needed in Hortense's meadow, south-west of the wall.") if Drill.open(GameState.progression, GameState.settlement) else Text.t("It learns from every fight at your side."), "does": Text.t("stroke it"), "act": _stroke,
 	})
 
 

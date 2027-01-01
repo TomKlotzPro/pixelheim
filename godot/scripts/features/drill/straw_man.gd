@@ -26,8 +26,10 @@ const DUCKS := 0.36
 ## How high one too tall to lie under it goes over it.
 const OVER := 30.0
 ## How far back it stands between two passes, and how long it stays white.
-const RUN_UP := 62.0
+const RUN_UP := 46.0
 const WHITE_S := 7.0
+## Where the hero stands meanwhile, from his foot: clear of him, and of the sack.
+const HERO := Vector2(0, 33)
 const SNEEZES_AFTER := 0.9
 ## How long he burns and lies there, and his frames for it, after his turns.
 const BURNS_S := Vector2(1.7, 3.0)
@@ -113,12 +115,17 @@ func played(how: String) -> bool:
 		press()
 	elif state == SWINGS and how not in ["badly", "flour"] and _ducked < 0.0 and _t > _comes() - DUCKS * 0.5:
 		press()
+	if done == 0:
+		return false
 	return (how == "strikes" and state == SWINGS and _t > 0.12) or (how == "ducks" and state == SWINGS and _t >= _comes() - 0.02) or (how == "flour" and _white > 0.0 and _puffed > 0.16)
 
 
 func _go_on(delta: float) -> void:
 	_t += delta
 	_clear(delta)
+	if _step_hero(_foot + HERO, Vector2.UP, delta) and _walks_off():
+		end("left")
+		return
 	match state:
 		STANDS:
 			if _step_pet(_stands_at(), Pet.HURRY, delta):
@@ -231,7 +238,7 @@ func _clear(delta: float) -> void:
 
 
 func _whiten(by: float) -> void:
-	Juice.shines(pet.sprite).call(0.72 * smoothstep(0.0, 0.5, by))
+	Juice.shines(pet.sprite).call(0.64 * smoothstep(0.0, 0.5, by))
 
 
 func _turn(sixteenths: float) -> void:

@@ -12,7 +12,8 @@ signal ended(how: String)
 const GROUP := &"exercise"
 const TILE := MapView.TILE
 ## So far from where it began, the hero has walked off.
-const LEFT := 6.0 * TILE
+const LEFT := 7.0 * TILE
+const HERO_PACE := 78.0
 ## The most a leap takes it off the ground, and for how long, up or down.
 const LEAPS := 14.0
 const LEAP_S := 0.24
@@ -125,6 +126,35 @@ func _hold_hero(way: Vector2) -> void:
 	world.player.velocity = Vector2.ZERO
 	world.player.set_physics_process(false)
 	world.player.face(way)
+
+
+## The hero a step nearer `at`, where they are out of the way; whether they stand
+## there, turned `way`. Theirs again at any key that walks (`_walks_off`).
+func _step_hero(at: Vector2, way: Vector2, delta: float) -> bool:
+	var hero := world.player
+	hero.velocity = Vector2.ZERO
+	hero.set_physics_process(false)
+	var was := hero.global_position
+	hero.global_position = was.move_toward(at, HERO_PACE * delta)
+	var moved := hero.global_position - was
+	if moved.length() > 0.01:
+		hero.face(moved)
+		hero.gait.walk(hero.dir_name(), moved.length(), delta)
+	elif hero.gait.walking:
+		hero.face(way)
+		hero.drawing.play("idle")
+	return moved.length() <= 0.01
+
+
+## A step of their own, once they stand there: they have had enough.
+func _walks_off() -> bool:
+	return Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO
+
+
+## The E cap is the world's, which hides it from a hero held still.
+func _process(delta: float) -> void:
+	if not world.player.is_physics_processing() and Screen.holds() == 0 and cap() != null:
+		world.interaction.prompt.update_prompt(delta)
 
 
 func _free_hero() -> void:

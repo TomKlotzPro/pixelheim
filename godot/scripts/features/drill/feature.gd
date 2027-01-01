@@ -2,11 +2,14 @@ extends Feature
 ## areas: travel save +overworld*
 ## Hortense's meadow (Drill says what it teaches, DrillLayer draws it): E on a
 ## thing of hers with an animal beside them puts it to that exercise (Exercise),
-## and her word when it has had enough, or knows all the hero knows. In the harness
+## and her word when it has had enough, and lies down, or knows all the hero
+## knows. She says where it is at her shop (npcs.json's `hortense`). In the harness
 ## `--drill` plays one through, well or badly; its flows are in
 ## tools/flows.d/drill.txt.
 
-const OVER_CART := Vector2(0, -74)
+## How long her words stay, to be read while something runs about.
+const SAYS_S := 3.6
+const UNDER_HUD := 90.0
 ## How near the animal is beside them, to be put to anything.
 const BESIDE := 7.0 * MapView.TILE
 
@@ -31,13 +34,21 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return false
 	var why := _refuses(world)
 	if why == Drill.TIRED:
-		_say(world, why)
+		_had_enough(world)
 		return true
-	var on: Exercise = StrawMan.begin(world) if what == "straw_man" else StickThrow.begin(world)
+	var on: Exercise
+	match what:
+		"stick": on = StickThrow.begin(world)
+		"straw_man": on = StrawMan.begin(world)
+		"rope": on = RopePull.begin(world)
 	if why == "":
 		on.whole = Drill.worth(Pets.level(GameState.settlement, world.pet.id), GameState.hero.level)
 	on.ended.connect(_over.bind(world, why))
 	on.press()
+	# How it is done, the first time.
+	if not GameState.has_seen(Npcs.said_id("drill_" + what)):
+		GameState.mark_seen(Npcs.said_id("drill_" + what))
+		_say(world, what)
 	return true
 
 
@@ -49,20 +60,40 @@ static func _refuses(world: World) -> String:
 	return Drill.refuses(GameState.settlement, world.pet.id, GameState.hero.level, Gathering.day_of(GameState.world.steps))
 
 
-## Done: her word, the first time it has nothing more to learn there today.
+## Done: whether it has had enough, or has just learnt the last of it there.
 func _over(how: String, world: World, why: String) -> void:
-	if how == "done" and (_refuses(world) != "" or why != ""):
-		_say(world, _refuses(world))
+	var now := _refuses(world)
+	if how == "done" and now == Drill.TIRED:
+		_had_enough(world)
+	elif how == "done" and now != why:
+		_say(world, now)
 
 
-func _say(world: World, why: String) -> void:
-	world.fx.say(Tracks.words()["drill"][why], HouseArt.foot_of(DrillLayer.CART) + OVER_CART)
+## Down where it is, till the hero walks on.
+func _had_enough(world: World) -> void:
+	world.pet.to_bed(Vector2i((world.pet.global_position / MapView.TILE).floor()))
+	_say(world, Drill.TIRED)
+
+
+## Over her head, or the hero's when she is away or up under the HUD.
+func _say(world: World, what: String) -> void:
+	var at := world.player.global_position + Vector2(0, -34)
+	for who: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		var head := Vector2(who.figure().get_center().x, who.figure().position.y - 6.0) if who.data["id"] == "meadow_hortense" and not who.away else Vector2.ZERO
+		if head != Vector2.ZERO and (world.get_viewport().get_canvas_transform() * head).y > UNDER_HUD:
+			at = head
+	var said := world.fx.over(Tracks.words()["drill"][what], at)
+	var gone := said.create_tween()
+	gone.tween_interval(SAYS_S)
+	gone.tween_property(said, "modulate:a", 0.0, 0.3)
+	gone.tween_callback(said.queue_free)
 
 
 # --- The harness -----------------------------------------------------------------
 
 ## `--drill stick[:well|badly|far|aim|runs|catch|back]`, `--drill
-## straw_man[:well|badly|strikes|ducks|flour]`: the exercise played through from
+## straw_man[:well|badly|strikes|ducks|flour]`, `--drill
+## rope[:well|badly|leans|hauls|sits]`: the exercise played through from
 ## where the hero stands, or held at a moment for a picture.
 func step_drill(h: Harness) -> void:
 	var asked := String(h.flags.value("--drill")).split(":")

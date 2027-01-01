@@ -63,3 +63,14 @@ func test_what_it_did_today_is_kept_in_the_save() -> void:
 	after.apply(SaveCodec.normalize(SaveCodec.reread(state.to_dict())))
 	assert_eq(Drill.done(after.settlement, "dog", 5), 2)
 	assert_eq(Drill.done(after.settlement, "cat", 5), 0, "one that never went has done nothing")
+
+
+func test_she_speaks_of_it_to_whoever_an_animal_walks_with() -> void:
+	var her := Npcs.by_id("hortense", [])
+	var met := Npcs.beat_met.bind(state.progression, town, state.post)
+	assert_eq(Npcs.once_line(her, state.progression.story_seen, met), {}, "nobody beside them")
+	town.pets["with"] = "dog"
+	var said := Npcs.once_line(her, state.progression.story_seen, met)
+	assert_string_contains(said["line"], "meadow")
+	state.mark_seen(Npcs.said_id(said["id"]))
+	assert_eq(Npcs.once_line(her, state.progression.story_seen, met), {}, "once")

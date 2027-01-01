@@ -10,7 +10,7 @@ class_name Drill
 ## Her meadow, at the corner of the village's wall where the paths meet, on the
 ## Reach: the cells nothing of the country's grows on, nor any day's patch.
 const MAP := "overworld"
-const MEADOW := Rect2i(25, 57, 9, 5)
+const MEADOW := Rect2i(25, 57, 10, 5)
 const A_DAY := 3
 ## What a whole exercise is worth, in its present level: more for one a long way
 ## behind the hero.

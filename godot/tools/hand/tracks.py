@@ -160,8 +160,15 @@ def on_its_wheels(c, x0, x1, floor, frame):
     lay(c, lambda n: rod(n, [(x0 - 1, 25), (x0 - 9, 24)], 1, O, 3))
     lantern(c, x0 - 14, 26, frame)
     lay(c, lambda n: rod(n, [(x0 - 1, floor + 1), (6, G - 1)], 1.2, O, 3))
+
+    def coil(n):                                              # the rope, hung on the shaft: three turns, its strands going round
+        yy, xx = np.mgrid[0:n.h, 0:n.w]
+        d, a = np.hypot((xx - 13) / 5.4, (yy - G + 4) / 6.6), np.arctan2(yy - G + 4, xx - 13)
+        n.fill((d <= 1) & (d > .44), 'thatch', 4 - ((xx - 13) + (yy - G + 4) > 2) + (np.sin(a * 8) > .4) * 1 - (np.abs((1 - d) / .28 % 1 - .5) > .36) * 2)
+        n.rect(17, G, 20, G + 1, C('thatch', 3)); n.rect(20, G - 1, 22, G + 1, C('wine', 4))
+    lay(c, coil)
     c.c[G + 6:] = -1
-    for k, x in enumerate((22, 42, 58, 78)):
+    for k, x in enumerate((26, 42, 58, 78)):
         tuft(c, x, G, k + 2)
     ink(c)
     return c

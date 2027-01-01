@@ -53,6 +53,8 @@ var _runs_from := Vector2.ZERO
 var _starts := 0.0
 ## How long it stands over the stick, or is glad of itself.
 var _pause := 0.0
+## E held while the animal is still on its way: the next throw, at once.
+var _eager := false
 var _caught_at := -INF
 
 
@@ -89,8 +91,9 @@ func cap() -> Variant:
 	return Rect2(_thing.position - Vector2(8, 6), Vector2(16, 8)) if _thing.visible else DrillLayer.box("stick")
 
 
-## The arm goes back.
+## The arm goes back; or will, as soon as the animal is back with it.
 func press() -> void:
+	_eager = true
 	if state != LIES:
 		return
 	_hold_hero(Vector2(SIDE, 0))
@@ -104,6 +107,7 @@ func press() -> void:
 
 ## And it flies.
 func let_go() -> void:
+	_eager = false
 	if state != AIMED:
 		return
 	var hero := world.player.global_position
@@ -328,6 +332,8 @@ func _drop() -> void:
 	state = LIES
 	if done >= passes:
 		end("done")
+	elif _eager:
+		press()
 
 
 ## What lies on the grass under it all: the mark as the arm is back, the shadow of

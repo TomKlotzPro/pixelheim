@@ -1,9 +1,10 @@
 """Hortense's meadow, where an animal learns without a fight: her cart on two wheels again, the basket of sticks, the stick as it turns in the
-air and as a dragonet brings it back, a ball of wool for the cats, and the hurdle nobody throws past. python -B drill.py [folder] packs
-assets/world/drill.png, _lit.png and .json. The game lays them: scripts/features/drill/."""
+air and as a dragonet brings it back, a ball of wool for the cats, the hurdle nobody throws past, the straw man all the way round and alight, and
+her mule with the rope. python -B drill.py [folder] packs assets/world/drill.png, _lit.png and .json. The game lays them: scripts/features/drill/."""
 import sys
 import tracks
 from tracks import *
+from beasts import Pose, Stage, on_four, stride
 from things_village import LINEN, bag
 
 WOOL = 'wine'
@@ -89,7 +90,7 @@ def middled(frames):
 def hurdle():
     """Three posts going away from us, a little aslant, and two rails: where the meadow ends, for whoever throws."""
     c, yy, xx = canvas(36, 74)
-    feet = ((26, 24), (19, 44), (12, 64))
+    feet = ((12, 24), (18, 44), (24, 64))
     for (ax, ay), (bx, by) in zip(feet, feet[1:]):
         for up, t in ((13, 4), (7, 3)):
             lay(c, lambda n: [n.line(ax + i, ay - up, bx + i, by - up, C(O, t + 1 - i)) for i in range(3)])
@@ -248,10 +249,94 @@ def flour(k):
     return c
 
 
+# ------------------------------------------------------------------ the mule
+
+HIDE, DARK = 'hide', 'soot'
+# Her ears by what she has in mind: up and turned to you, flat back, or one of each.
+EARS = {'up': ((-1.2, -9.5), (1.8, -9)), 'back': ((-7.5, -2.5), (-6.5, -4.6)), 'idle': ((-3.2, -8.6), (2.6, -8.2))}
+
+
+def mule_head(s, nx, ny, sx, sy, ears, shut):
+    neck = s.limb((sx - 1, sy - 2, 4.5), ((sx + nx) / 2 + .6, (sy + ny) / 2 - .2, 3.5), (nx - .4, ny + .6, 2.8))
+    s.form(neck, HIDE, (3, 2, 2, 1), (.22, .55, .85), 1)
+    long = max(1., np.hypot(nx - sx, ny - sy))
+    ux, uy = (ny - sy) / long, (sx - nx) / long
+    crest = s.limb((nx + ux * 2.4, ny + uy * 2.4, .8), ((sx + nx) / 2 + ux * 3.5, (sy + ny) / 2 + uy * 3.3, 1.2), (sx - 3 + ux * 1.2, sy - 5.4, .8))
+    s.form(crest, DARK, (3, 2, 1, 1), (.25, .6, .9), 0)           # cut short, by somebody in a hurry
+    for (ex, ey), t in zip(EARS[ears], (1, 0)):                   # the far one first
+        ear = s.limb((nx - .6 + t * -1, ny - 1.6, 1.5), (nx - .6 - t + ex * .6, ny - 1.6 + ey * .6, 1.6), (nx - .6 - t + ex, ny - 1.6 + ey, .7))
+        s.form(ear, HIDE, [q - t for q in (4, 3, 2, 2)], (.2, .6, .88), 1)
+        s.c.fill(ear & (np.hypot(s.x - (nx - .6 - t + ex), s.y - (ny - 1.6 + ey)) < 2.1), DARK, 2)
+    head = s.limb((nx, ny, 2.9), (nx + 3.8, ny + 3.2, 2.4), (nx + 6.8, ny + 6.2, 2.))
+    s.form(head, HIDE, (4, 3, 2, 1), (.2, .6, .88))
+    muzzle = head & (s.x + s.y > nx + ny + 9.6)
+    s.c.fill(muzzle, 'plaster', 4); s.c.fill(muzzle & ~move(muzzle, -1, -1), 'plaster', 2)
+    x, y = round(nx), round(ny)
+    s.map(x + 1, y, ('.l', 'll') if shut else ('kl', 'kk'), {'k': INK, 'l': C(HIDE, 1)})
+    s.c.dot(x + 1, y - 1, C('plaster', 3)); s.c.dot(x + 2, y - 1, C('plaster', 3))
+    s.map(x - 1, y - 1, ('t.....', 't.....', 't....T', '.T..T.', '.tgt..'), {'t': C('wine', 2), 'T': C('wine', 3), 'g': C('gilt', 3)})
+    s.c.dot(x + 8, y + 6, C(DARK, 1))
+
+
+def awning(s, m, hx, hy, sx, sy, row):
+    """What was left over from the cart's roof, for her back."""
+    x0, x1, top = hx + 1.2, sx - 1.6, min(hy, sy) - 8
+    cloth = m & (s.x >= x0) & (s.x <= x1) & (s.y <= top + 11)
+    s.c.fill(cloth, 'silt', np.where(s.x < x0 + 1.2, 5, 4))
+    s.c.fill(cloth & (np.round(s.x - x0).astype(int) % 6 < 3), 'wine', 3)
+    hem = cloth & ~move(cloth, 0, -1)
+    s.c.shade(hem, -1)
+    s.c.fill(m & (np.abs(s.x - (x0 + x1) / 2 - 1) < .8) & (s.y > top + 10), 'boot', 2)
+
+
+def mule(act, i):
+    """She goes to the right: stood, walking, leaning back on a rope, getting her breath, and sitting down about it."""
+    s = Stage(56, 47)
+    feet = [(5, 0), (8, 0), (-10.6, 0), (-7, 0)]
+    hip, sho, head, ears, tail = (-7.6, 18.6), (4.6, 18.4), (11.4, 26), 'idle', (-.6, 0)
+    if act == 'walk':
+        steps, bob = stride(i, 4, 1.1), (0, 1, 0, 1)[i] * .7
+        feet = [(x + a, b) for (x, _), (a, b) in zip(feet, steps)]
+        hip, sho, head = (hip[0], hip[1] + bob), (sho[0], sho[1] + bob), (head[0], head[1] + bob * 1.3 - .6)
+    elif act == 'lean':                                       # all of her goes back, and her feet don't
+        hip, sho, head, ears = (-10.6 - i, 15 - i * .6), (1.6 - i, 17.2 - i * .4), (9 - i, 20.6 - i * .4), 'back'
+        feet = [(8.6, 0), (11.4, 0), (-8.4, 0), (-5, 0)]
+    elif act == 'breath':
+        sho, head, ears = (4.6, 18.8 + i * .5), (10.4, 27.4 + i * .6), 'up'
+    elif act == 'sit':
+        hip, sho, head, ears = (-8.4, 7.6), (2.6, 17.4 + i * .3), (8.6, 25.6 + i * .3), ('idle', 'up')[i]
+        feet = [(4.6, 0), (7.4, 0), (-1.4, 0), (1.4, 0)]
+    elif i:
+        head, ears = (head[0], head[1] - .8), 'up'
+    hx = hip[0]
+    tail = [(hx - 5.2, hip[1] + 2, 1.), (hx - 7.2, hip[1] - 1.6, .9), (hx - 7.6 - i * .8, max(1.6, hip[1] - 8), 1.5)]
+    p = Pose(hip, sho, head, feet, tail)
+    on_four(s, 0, p, {'ramp': HIDE, 'tones': (4, 3, 2, 1), 'cuts': (.14, .56, .86), 'round': (5.6, 5.1, 5.6), 'leg': (2.4, 1.35, 1.05), 'paw': .4, 'heads': {'calm': ((), (0, 0))}, 'key': {},
+                      'coat': awning, 'hoof': DARK, 'paws': (3, 2, 1, 1), 'thigh': 1.45, 'knee': .4, 'hock': 1.7 if act != 'sit' else -2., 'sag': .5})
+    low = s.c.a & (s.y > s.floor - 5) & (s.c.c // 8 == RAMP[HIDE])
+    s.c.fill(low, DARK, np.clip(s.c.c % 8 - 1, 1, 3))
+    X, Y = lambda x: s.mid + x, lambda y: s.floor - y
+    s.form(s.blob(X(tail[-1][0]), Y(tail[-1][1]), 1.7, 2.3), DARK, (3, 2, 1, 1), (.25, .6, .9), 0)
+    mule_head(s, X(head[0]), Y(head[1]), X(sho[0]), Y(sho[1]), ears, act == 'lean' or (act == 'idle' and i == 1 and False))
+    return s.done(), (X(head[0]) + 7.6, Y(head[1]) + 6.6)
+
+
+MULE = {'idle': 2, 'walk': 4, 'lean': 2, 'breath': 2, 'sit': 2}
+
+
+def mules():
+    """A piece an act, each with where the rope is in her mouth, a point a frame."""
+    out = {}
+    for act, many in MULE.items():
+        drawn = [mule(act, i) for i in range(many)]
+        out['mule_' + act] = [c for c, _ in drawn], dict(foot=[28, 47], mouth=[[int(round(x)), int(round(y))] for _, (x, y) in drawn])
+    return out
+
+
 def pieces():
     return dict(cart=cart(), basket=basket(), stick=middled([stick(k) for k in range(8)]), brand=middled([brand(k) for k in range(4)]),
                 wool=middled([wool(k) for k in range(4)]), hurdle=hurdle(),
-                straw_man=straw_men(), flour=middled([flour(k) for k in range(5)]))
+                straw_man=straw_men(), flour=middled([flour(k) for k in range(5)]), **mules())
 
 
 if __name__ == '__main__':
