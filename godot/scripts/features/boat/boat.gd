@@ -411,6 +411,25 @@ func _sail(delta: float) -> void:
 		velocity = Vector2.ZERO
 	_bumped = maxf(0.0, _bumped - delta)
 	_move(velocity * delta)
+	_rang = maxf(0.0, _rang - delta)
+	var bell := bell_on(world.map.id)
+	if _rang <= 0.0 and velocity.length() > STILL and position.distance_to(bell) < BRUSHED:
+		_rang = 3.0
+		Sound.play("bell_ring", true, 0.9, -10.0)
+		world.fx.say(Text.t("Ding."), bell - Vector2(0, 46))
+
+
+## So near, she rocks the bell buoy and it rings; seconds till it may again.
+const BRUSHED := 24.0
+var _rang := 0.0
+
+
+## Where the bell buoy rides on `map_id`, INF where there is none.
+static func bell_on(map_id: String) -> Vector2:
+	for piece: Dictionary in Hamlet.DRESSING.get(map_id, []):
+		if piece.get("art", "") == "buoy":
+			return Packs.middle(piece["cell"]) + Vector2(MapView.TILE / 2.0, 0)
+	return Vector2.INF
 
 
 ## Where the keys, the pad or the thumbstick point; else, its button held, where the
