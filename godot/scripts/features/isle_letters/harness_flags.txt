@@ -1,4 +1,4 @@
 # The Isle of Lost Letters' harness flag: `flag | takes | does | step | order`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's
 # flags_after().
---lost | arms:<n>,wave:<s>,done:<n>,bag | so many letters in the hero's arms; the tide on its beach so many seconds in; so many already delivered; the next bag in hand (with --tale isle_letters:round); the report adds lost= | lost | 252
+--lost | arms:<n>,wave:<s>,done:<n>,bag:<id>+<id> | so many letters in the hero's arms; the tide on its beach so many seconds in; so many already delivered; those letters in the bag (with --tale isle_letters:round); the report adds lost= | lost | 178

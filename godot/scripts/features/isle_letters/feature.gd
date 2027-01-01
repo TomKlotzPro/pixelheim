@@ -49,6 +49,8 @@ func interact(world: World, _cell: Vector2i) -> bool:
 					_say(world, npc, says["stamp"], func() -> void:
 						Sound.play("stamp")
 						Tales.go_on(LostLetters.TALE, GameState)
+						if is_instance_valid(Boat.here):
+							Boat.here.dress()
 						GameState.save_now())))
 		"told":
 			if tide.arms < LostLetters.WANTS or not LostLetters.again(GameState):
@@ -126,12 +128,12 @@ static func _give(world: World, npc: Dictionary) -> void:
 
 # --- The harness ----------------------------------------------------------------
 
-## `--lost arms:6`, `done:3` (so many delivered), `bag` (the next one carried),
-## `all` (every one delivered).
+## `--lost arms:6`, `done:3` (so many delivered), `bag:fog+gate` (those carried).
 func before_first_map(flags: HarnessFlags) -> void:
 	for spec: String in flags.list("--lost"):
-		if spec == "bag":
-			LostLetters.give(GameState)
+		if spec.begins_with("bag:"):
+			Tales.keep(LostLetters.TALE, "bag", Array(spec.get_slice(":", 1).split("+")), GameState)
+			Tales.keep(LostLetters.TALE, "day", Gathering.day_of(GameState.world.steps), GameState)
 		elif spec.begins_with("done:"):
 			Tales.keep(LostLetters.TALE, "done", LostLetters.letters().slice(0, int(spec.get_slice(":", 1))).map(func(each: Dictionary) -> String: return each["id"]), GameState)
 

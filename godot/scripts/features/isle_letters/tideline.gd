@@ -158,7 +158,7 @@ func _walk() -> void:
 				break
 	elif not _told_full:
 		_told_full = true
-		world.messages.log_here(Text.t("Your arms are full. Constance has a scale."))
+		world.messages.log_now(Text.t("Your arms are full. Constance has a scale."), func() -> bool: return arms >= LostLetters.WANTS)
 	var over := edge(_wave, since(), foot.x) - up
 	if over > DEEP and up > -24.0 and foot.x > FROM and foot.x < TO and since() < UP + STILL and _robbed != _wave:
 		_robbed = _wave

@@ -167,8 +167,7 @@ func _ready() -> void:
 	for part: Sprite2D in [_shade, _hull, _before, _before_bow, _glass, _rider[0], _rider[1]]:
 		part.region_enabled = true
 		part.centered = false
-	for part: Sprite2D in [_shade, _hull, _before, _before_bow]:
-		part.texture = load(DRAWN)
+	dress()
 	_glass.texture = load(DRAWN.replace(".png", "_lit.png"))
 	_glass.material = Lights.unshaded()
 	for part: CanvasItem in [_hull, _before, _before_bow, _beast, _rider[0], _rider[1]]:
@@ -176,6 +175,13 @@ func _ready() -> void:
 	_shade.modulate.a = 0.3
 	way = _way_of(heading)
 	_pose()
+
+
+## In her own sail, or the one Constance has stamped (LostLetters).
+func dress() -> void:
+	var drawn: Texture2D = load(DRAWN.replace(".png", "_late.png") if Tales.told(LostLetters.TALE, GameState) else DRAWN)
+	for part: Sprite2D in [_shade, _hull, _before, _before_bow]:
+		part.texture = drawn
 
 
 func _exit_tree() -> void:
