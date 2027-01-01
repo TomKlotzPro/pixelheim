@@ -24464,6 +24464,474 @@ msgstr "Jeune lion"
 msgid "Young owl"
 msgstr "Petit-duc"
 
+#: assets/data/play_evening.json
+msgid "\"%s\" (act four)"
+msgstr "« %s » (acte quatre)"
+
+#: assets/data/play_evening.json
+msgid "\"The Courier, a Tragedy.\" With the goose. (Smaller.) And also: %s, %s, %s."
+msgstr "« Le Messager, tragédie. » Avec l'oie. (En plus petit.) Et aussi : %s, %s, %s."
+
+#: assets/data/play_evening.json
+msgid "(Asleep, in the front. She's smiling.)"
+msgstr "(Elle dort, au premier rang. Elle sourit.)"
+
+#: assets/data/play_evening.json
+msgid "(Blowing her nose.) It's the dust."
+msgstr "(Elle se mouche.) C'est la poussière."
+
+#: assets/data/play_evening.json
+msgid "(From the second row.) I wondered."
+msgstr "(Du deuxième rang.) Je me disais aussi."
+
+#: assets/data/play_evening.json
+msgid "(From the second row.) It's Tuesday!"
+msgstr "(Du deuxième rang.) On est mardi !"
+
+#: assets/data/play_evening.json
+msgid "(From the wings.) It LEANS! I've said it leans! Not yet, moon! Act four!"
+msgstr "(Des coulisses.) Elle PENCHE ! Je l'avais dit, qu'elle penche ! Pas encore, la lune ! Acte quatre !"
+
+#: assets/data/play_evening.json
+msgid "(His eyes are shut. It's only manners.) Roar?"
+msgstr "(Il a les yeux fermés. C'est la politesse.) Grrr ?"
+
+#: assets/data/play_evening.json
+msgid "(Lower.) One thing. The second act."
+msgstr "(Plus bas.) Si, une chose. Le deuxième acte."
+
+#: assets/data/play_evening.json
+msgid "(Out of breath.) There are... more of us... coming!"
+msgstr "(À bout de souffle.) D'autres… gobelins… arrivent !"
+
+#: assets/data/play_evening.json
+msgid "(She has come on asleep. She stops exactly on her mark.)"
+msgstr "(Elle est entrée endormie. Elle s'arrête pile sur sa marque.)"
+
+#: assets/data/play_evening.json
+msgid "(She says nothing. She has found something in her sleeve.)"
+msgstr "(Elle ne dit rien. Elle a trouvé quelque chose dans sa manche.)"
+
+#: assets/data/play_evening.json
+msgid "(Whispering.) Psst! He's forgotten how he dies!"
+msgstr "(Tout bas.) Psst ! Il a oublié comment il meurt !"
+
+#: assets/data/play_evening.json
+msgid "(Whispering.) Psst! They've dried again! Anything! Quick!"
+msgstr "(Tout bas.) Psst ! Encore un trou ! N'importe quoi ! Vite !"
+
+#: assets/data/play_evening.json
+msgid "(Whispering.) Psst! They've dried! You were there. What was the line?"
+msgstr "(Tout bas.) Psst ! Un trou ! Vous y étiez, vous. C'était quoi, la réplique ?"
+
+#: assets/data/play_evening.json
+msgid "...twelve at the back... turn the loaves..."
+msgstr "…douze au fond… tourner les pains…"
+
+#: assets/data/play_evening.json
+msgid "A bell down the avenue. The playhouse has lit its windows."
+msgstr "Une cloche au bout de l'avenue. Le théâtre a allumé ses fenêtres."
+
+#: assets/data/play_evening.json
+msgid "A fire! How dreadful! Buckets, two gold. Three if you're standing in it."
+msgstr "Un feu ! Quelle horreur ! Le seau, deux or. Trois si vous êtes dedans."
+
+#: assets/data/play_evening.json
+msgid "And again, for those on the left!"
+msgstr "Et encore une fois, pour ceux de gauche !"
+
+#: assets/data/play_evening.json
+msgid "And there, in the good chair... the one who was really there."
+msgstr "Et là, dans le bon fauteuil… la personne qui y était vraiment."
+
+#: assets/data/play_evening.json
+msgid "Before I go... these aren't my BOOTS!"
+msgstr "Avant que je parte… ce ne sont pas mes BOTTES !"
+
+#: assets/data/play_evening.json
+msgid "Courier! As Maren, and also as mayor, I have a few words on the fountain."
+msgstr "Messager ! En tant que Maren, et aussi en tant que maire, j'ai quelques mots sur la fontaine."
+
+#: assets/data/play_evening.json
+msgid "Courier! I bless this... (She looks at the fire.) No. I'm somebody else tonight."
+msgstr "Messager ! Je bénis ce… (Elle regarde le feu.) Non. Ce soir, je suis quelqu'un d'autre."
+
+#: assets/data/play_evening.json
+msgid "Did you SEE? They laughed, they wept, somebody threw a turnip! (He's kept it.)"
+msgstr "Vous avez VU ? Ils ont ri, ils ont pleuré, on a lancé un navet ! (Il l'a gardé.)"
+
+#: assets/data/play_evening.json
+msgid "Feed the goose"
+msgstr "Nourrissez l'oie"
+
+#: assets/data/play_evening.json
+msgid "Five hundred goblins! Not one helmet between them. Gentlemen, you're in luck."
+msgstr "Cinq cents gobelins ! Et pas un casque à eux tous. Messieurs, c'est votre jour de chance."
+
+#: assets/data/play_evening.json
+msgid "Five hundred! I counted them! Three of them twice!"
+msgstr "Cinq cents ! Je les ai comptés ! Trois d'entre eux deux fois !"
+
+#: assets/data/play_evening.json
+msgid "Forty years I hauled water. And the whole sea's two boards. I could have told them."
+msgstr "Quarante ans à porter de l'eau. Et toute la mer tient en deux planches. J'aurais pu le leur dire."
+
+#: assets/data/play_evening.json
+msgid "Four hundred and ninety-nine. Nobody leaves. One of you is missing."
+msgstr "Quatre cent quatre-vingt-dix-neuf. Personne ne sort. Il en manque un."
+
+#: assets/data/play_evening.json
+msgid "Friends! Neighbours! Gudrun! What you'll see tonight is true."
+msgstr "Amis ! Voisins ! Gudrun ! Ce que vous verrez ce soir est vrai."
+
+#: assets/data/play_evening.json
+msgid "Goblins! Shall we... DANCE?"
+msgstr "Gobelins ! Et si on… DANSAIT ?"
+
+#: assets/data/play_evening.json
+msgid "Good advice. I give it every morning."
+msgstr "Bon conseil. Je le donne tous les matins."
+
+#: assets/data/play_evening.json
+msgid "He died eleven times and not once of hunger. That's a good house."
+msgstr "Il est mort onze fois et jamais de faim. C'est une bonne maison."
+
+#: assets/data/play_evening.json
+msgid "He's given me a limp and a better roof. I'll allow it. (She folds a handkerchief.)"
+msgstr "Il m'a donné une jambe qui boite et un meilleur toit. Je laisse passer. (Elle plie un mouchoir.)"
+
+#: assets/data/play_evening.json
+msgid "I am the Courier! I'm much bigger from far away!"
+msgstr "Je suis le Messager ! Je suis beaucoup plus grand de loin !"
+
+#: assets/data/play_evening.json
+msgid "I ask them nicely"
+msgstr "Je leur demande gentiment"
+
+#: assets/data/play_evening.json
+msgid "I beat them with a flute"
+msgstr "Je les bats avec une flûte"
+
+#: assets/data/play_evening.json
+msgid "I blessed the play. It didn't help. I'll bless it again."
+msgstr "J'ai béni la pièce. Ça n'a pas aidé. Je recommencerai."
+
+#: assets/data/play_evening.json
+msgid "I did say that about the feet."
+msgstr "Les pieds, ça, je l'ai bien dit."
+
+#: assets/data/play_evening.json
+msgid "I die! (He doesn't.)"
+msgstr "Je meurs ! (Non.)"
+
+#: assets/data/play_evening.json
+msgid "I die... saying... (He lifts his head.) ...saying..."
+msgstr "Je meurs… en disant… (Il relève la tête.) …en disant…"
+
+#: assets/data/play_evening.json
+msgid "I feel better, actually"
+msgstr "Je me sens mieux, en fait"
+
+#: assets/data/play_evening.json
+msgid "I feel... better, actually!"
+msgstr "Je me sens… mieux, en fait !"
+
+#: assets/data/play_evening.json
+msgid "I have a letter for one of you"
+msgstr "J'ai une lettre pour l'un de vous"
+
+#: assets/data/play_evening.json
+msgid "I have a letter! For ONE of you!"
+msgstr "J'ai une lettre ! Pour UN seul d'entre vous !"
+
+#: assets/data/play_evening.json
+msgid "I heard all of it. I saw nothing. It was wonderful."
+msgstr "J'ai tout entendu. Je n'ai rien vu. C'était merveilleux."
+
+#: assets/data/play_evening.json
+msgid "I regret nothing"
+msgstr "Je ne regrette rien"
+
+#: assets/data/play_evening.json
+msgid "I regret... NOTHING!"
+msgstr "Je ne regrette… RIEN !"
+
+#: assets/data/play_evening.json
+msgid "I was before him."
+msgstr "J'étais avant lui."
+
+#: assets/data/play_evening.json
+msgid "I wasn't crying. I had a hammer in my eye."
+msgstr "Je ne pleurais pas. J'avais un marteau dans l'œil."
+
+#: assets/data/play_evening.json
+msgid "I'd have been TALLER. But they did it well."
+msgstr "Moi, j'aurais été plus GRAND. Mais ils ont bien joué."
+
+#: assets/data/play_evening.json
+msgid "I'd have sold something in act two. It was crying out for it."
+msgstr "J'aurais vendu quelque chose à l'acte deux. Ça ne demandait que ça."
+
+#: assets/data/play_evening.json
+msgid "I'll beat you all... with a FLUTE!"
+msgstr "Je vous battrai tous… avec une FLÛTE !"
+
+#: assets/data/play_evening.json
+msgid "I'm at sea! I'm being sick, but bravely!"
+msgstr "Je suis en mer ! J'ai le mal de mer, mais avec courage !"
+
+#: assets/data/play_evening.json
+msgid "I've kept the ticket. I'm going to grow something in it."
+msgstr "J'ai gardé le billet. Je vais faire pousser quelque chose dedans."
+
+#: assets/data/play_evening.json
+msgid "I've only changed what happens."
+msgstr "Je n'ai changé que ce qui arrive."
+
+#: assets/data/play_evening.json
+msgid "I've told the goose she was good. She knows."
+msgstr "J'ai dit à l'oie qu'elle était bien. Elle le sait."
+
+#: assets/data/play_evening.json
+msgid "Is it Thursday?"
+msgstr "On est jeudi ?"
+
+#: assets/data/play_evening.json
+msgid "Is it me? It's never me."
+msgstr "C'est moi ? Ce n'est jamais moi."
+
+#: assets/data/play_evening.json
+msgid "It was like that when I came in."
+msgstr "C'était déjà comme ça quand je suis arrivé."
+
+#: assets/data/play_evening.json
+msgid "It was quiet back here. Solid bench. I've tried it."
+msgstr "C'était calme, ici derrière. Du banc solide. Je l'ai essayé."
+
+#: assets/data/play_evening.json
+msgid "It was. I've been waiting for somebody to mention it."
+msgstr "C'est vrai. J'attendais que quelqu'un en parle."
+
+#: assets/data/play_evening.json
+msgid "It's ME."
+msgstr "C'est MOI."
+
+#: assets/data/play_evening.json
+msgid "It's a lovely part. There was a line in it."
+msgstr "C'est un rôle ravissant. Il y avait une réplique dedans."
+
+#: assets/data/play_evening.json
+msgid "It's the STAGE they roll on that people will remember. I built that."
+msgstr "C'est la SCÈNE où ils roulent qu'on se rappellera. C'est moi qui l'ai construite."
+
+#: assets/data/play_evening.json
+msgid "Look behind you"
+msgstr "Regardez derrière vous"
+
+#: assets/data/play_evening.json
+msgid "Look behind you!"
+msgstr "Regardez derrière vous !"
+
+#: assets/data/play_evening.json
+msgid "Mind the goose"
+msgstr "Attention à l'oie"
+
+#: assets/data/play_evening.json
+msgid "My mother would say it was too long. She'd have come every night."
+msgstr "Ma mère dirait que c'était trop long. Elle serait venue tous les soirs."
+
+#: assets/data/play_evening.json
+msgid "No. It's gone."
+msgstr "Non. C'est passé."
+
+#: assets/data/play_evening.json
+msgid "Oh. ...All right."
+msgstr "Oh. …D'accord."
+
+#: assets/data/play_evening.json
+msgid "One at a time, please"
+msgstr "Chacun son tour"
+
+#: assets/data/play_evening.json
+msgid "One at a time, please! There's a queue!"
+msgstr "Chacun son tour, s'il vous plaît ! Il y a la queue !"
+
+#: assets/data/play_evening.json
+msgid "One village. One fire. (She writes.) That's a loss."
+msgstr "Un village. Un feu. (Elle note.) Ça fait une perte."
+
+#: assets/data/play_evening.json
+msgid "Page two. (There is no page two. Sela lit the stove with it.)"
+msgstr "Page deux. (Il n'y a pas de page deux. Sela a allumé le fourneau avec.)"
+
+#: assets/data/play_evening.json
+msgid "Promise me... you'll feed... the GOOSE!"
+msgstr "Promettez-moi… de nourrir… l'OIE !"
+
+#: assets/data/play_evening.json
+msgid "Roar! I eat villages! Who hasn't had supper?"
+msgstr "Grrr ! Je mange des villages ! Qui n'a pas soupé ?"
+
+#: assets/data/play_evening.json
+msgid "Roar. (He leans on the mountain.)"
+msgstr "Grrr. (Il s'appuie sur la montagne.)"
+
+#: assets/data/play_evening.json
+msgid "Shall we dance?"
+msgstr "On danse ?"
+
+#: assets/data/play_evening.json
+msgid "Stand aside, child of the road. This part takes years."
+msgstr "Écartez-vous, enfant de la route. Ce rôle demande des années."
+
+#: assets/data/play_evening.json
+msgid "Stay a while"
+msgstr "Restez un peu"
+
+#: assets/data/play_evening.json
+msgid "Stay a while, Courier. We've nothing. You can have half."
+msgstr "Restez un peu, Messager. Nous n'avons rien. Vous en aurez la moitié."
+
+#: assets/data/play_evening.json
+msgid "THAT was my ROOF!"
+msgstr "C'était MON TOIT !"
+
+#: assets/data/play_evening.json
+msgid "Take these letters"
+msgstr "Prenez ces lettres"
+
+#: assets/data/play_evening.json
+msgid "Take these letters! And wipe your feet!"
+msgstr "Prenez ces lettres ! Et essuyez-vous les pieds !"
+
+#: assets/data/play_evening.json
+msgid "Tell me one thing, before the dark... is it THURSDAY?"
+msgstr "Dites-moi une chose, avant la nuit… on est JEUDI ?"
+
+#: assets/data/play_evening.json
+msgid "That isn't in the play."
+msgstr "Ce n'est pas dans la pièce."
+
+#: assets/data/play_evening.json
+msgid "That was my roof"
+msgstr "C'était mon toit"
+
+#: assets/data/play_evening.json
+msgid "That wig was two of my good sheep."
+msgstr "Cette perruque, c'était deux de mes bons moutons."
+
+#: assets/data/play_evening.json
+msgid "That's the best one in it."
+msgstr "C'est la meilleure de tous."
+
+#: assets/data/play_evening.json
+msgid "That's the first true thing in it."
+msgstr "C'est la première chose vraie de la pièce."
+
+#: assets/data/play_evening.json
+msgid "The fire was very good. Nobody was hurt, and I got a bun."
+msgstr "Le feu était très bien. Aucun blessé, et j'ai eu une brioche."
+
+#: assets/data/play_evening.json
+msgid "The open sea! Genuine salt water, madam, by the jug."
+msgstr "La haute mer ! De la vraie eau salée, madame, à la cruche."
+
+#: assets/data/play_evening.json
+msgid "The post is late"
+msgstr "Le courrier aura du retard"
+
+#: assets/data/play_evening.json
+msgid "The post... will be a little late."
+msgstr "Le courrier… aura un peu de retard."
+
+#: assets/data/play_evening.json
+msgid "The sea was medically inaccurate. I was sick all the same."
+msgstr "La mer était médicalement inexacte. J'ai eu le mal de mer quand même."
+
+#: assets/data/play_evening.json
+msgid "There is... SOUP!"
+msgstr "Il y a… de la SOUPE !"
+
+#: assets/data/play_evening.json
+msgid "There wasn't. I'd have remembered soup."
+msgstr "Il n'y en avait pas. De la soupe, je m'en souviendrais."
+
+#: assets/data/play_evening.json
+msgid "There's a horse in act one of the book. He cut the horse. I've written to him."
+msgstr "Il y a un cheval à l'acte un du livre. Il a coupé le cheval. Je lui ai écrit."
+
+#: assets/data/play_evening.json
+msgid "There's more. You in the second row, sit up straight."
+msgstr "Il y en a encore. Vous, au deuxième rang, tenez-vous droit."
+
+#: assets/data/play_evening.json
+msgid "There's only the sea."
+msgstr "Il n'y a que la mer."
+
+#: assets/data/play_evening.json
+msgid "There's soup"
+msgstr "Il y a de la soupe"
+
+#: assets/data/play_evening.json
+msgid "These aren't my boots"
+msgstr "Ce ne sont pas mes bottes"
+
+#: assets/data/play_evening.json
+msgid "Three goblins. I counted twice, out of respect."
+msgstr "Trois gobelins. J'ai compté deux fois, par respect."
+
+#: assets/data/play_evening.json
+msgid "Tonight at seven."
+msgstr "Ce soir à sept heures."
+
+#: assets/data/play_evening.json
+msgid "Tremble, Courier! (He's telling the curtain.)"
+msgstr "Tremblez, Messager ! (Il le dit au rideau.)"
+
+#: assets/data/play_evening.json
+msgid "Two waves. (She looks behind them.) We were invoiced for an ocean."
+msgstr "Deux vagues. (Elle regarde derrière.) On nous a facturé un océan."
+
+#: assets/data/play_evening.json
+msgid "Very moving. I'd have put a speech in."
+msgstr "Très émouvant. J'y aurais mis un discours."
+
+#: assets/data/play_evening.json
+msgid "We were promised a hat."
+msgstr "On nous avait promis un chapeau."
+
+#: assets/data/play_evening.json
+msgid "We're the five hundred goblins!"
+msgstr "Nous sommes les cinq cents gobelins !"
+
+#: assets/data/play_evening.json
+msgid "Whatever you do out there, mind the GOOSE!"
+msgstr "Quoi que vous fassiez là‑bas, attention à l'OIE !"
+
+#: assets/data/play_evening.json
+msgid "Whoosh. (The cloth is heavier than she is.) Whoosh."
+msgstr "Fouch. (Le drap est plus lourd qu'elle.) Fouch."
+
+#: assets/data/play_evening.json
+msgid "Would you all mind going home?"
+msgstr "Ça vous ennuierait de rentrer chez vous ?"
+
+#: assets/data/play_evening.json
+msgid "You hum when you're frightened. That's how I know where you are."
+msgstr "Vous fredonnez quand vous avez peur. C'est comme ça que je sais où vous êtes."
+
+#: assets/data/play_evening.json
+msgid "You're late"
+msgstr "Vous êtes en retard"
+
+#: assets/data/play_evening.json
+msgid "You're late! Everything has already burnt!"
+msgstr "Vous êtes en retard ! Tout a déjà brûlé !"
+
+#: assets/data/play_evening.json
+msgid "Your share of the takings: %d gold. The goose asked for hers in bread."
+msgstr "Votre part de la recette : %d or. L'oie a demandé la sienne en pain."
+
 #: assets/data/post.json
 msgid "\"An army marches on its stomach. Mine marches on my tent.\""
 msgstr "« Une armée marche à l'estomac. La mienne marche à ma tente. »"
@@ -34583,6 +35051,238 @@ msgstr "Il y a une source sur la route de la montagne, avant la vieille forge. J
 #: assets/data/tale_last_bucket.json
 msgid "Up the mountain road, short of the old smithy. You'll hear it first. I expect it talks. I would."
 msgstr "Sur la route de la montagne, avant la vieille forge. On l'entend d'abord. Elle doit causer. Moi, je causerais."
+
+#: assets/data/tale_play.json
+msgid "(She writes it down.) \"Courier: one.\" I shan't act. I'll just make sure it's correct."
+msgstr "(Elle le note.) « Messager : un. » Je ne jouerai pas. Je veillerai à ce que ce soit exact."
+
+#: assets/data/tale_play.json
+msgid "(She's asleep on her feet, and kneading.) ...mm? A part? Is it lying down?"
+msgstr "(Elle dort debout, et elle pétrit.) …mm ? Un rôle ? Il est couché ?"
+
+#: assets/data/tale_play.json
+msgid "(She's nodding at that as well.)"
+msgstr "(Elle hoche la tête à ça aussi.)"
+
+#: assets/data/tale_play.json
+msgid "...Maren. Yes. Nine pies, ten pies... (That was a yes. She's nodding.)"
+msgstr "…Maren. Oui. Neuf tourtes, dix tourtes… (C'était un oui. Elle hoche la tête.)"
+
+#: assets/data/tale_play.json
+msgid "A Courier, a Maren and a dragon! Tonight, at seven! Get me people who can WEEP."
+msgstr "Un Messager, une Maren et un dragon ! Ce soir, à sept heures ! Trouvez-moi des gens qui savent PLEURER."
+
+#: assets/data/tale_play.json
+msgid "A dragon. Do I have to do anything? Or can I just be there, in a dragon?"
+msgstr "Un dragon. Il faut que je fasse quelque chose ? Ou je peux juste être là, dans un dragon ?"
+
+#: assets/data/tale_play.json
+msgid "A woman of few words? I can do that. I've prepared eleven pages on it."
+msgstr "Une femme de peu de mots ? Je sais faire. J'ai préparé onze pages là‑dessus."
+
+#: assets/data/tale_play.json
+msgid "Act? At my age? I've a wonderful memory, you know. ...What was it you wanted?"
+msgstr "Jouer ? À mon âge ? J'ai une mémoire merveilleuse, vous savez. …Vous vouliez quoi, déjà ?"
+
+#: assets/data/tale_play.json
+msgid "All right. Is there something solid up there? To lean on, I mean. I get tired, being big."
+msgstr "D'accord. Il y a du solide, là‑haut ? Pour m'appuyer, je veux dire. Ça fatigue, d'être grand."
+
+#: assets/data/tale_play.json
+msgid "And the dragon! Bram, Osmund, Sela. The costume's very large. It was two bed covers. It was MY bed."
+msgstr "Et le dragon ! Bram, Osmund, Sela. Le costume est très grand. C'était deux couvre-lits. C'était MON lit."
+
+#: assets/data/tale_play.json
+msgid "At seven! Your chair's on two crates. Unless somebody gives a banquet tonight. Nobody would DARE."
+msgstr "À sept heures ! Votre fauteuil est sur deux caisses. Sauf si quelqu'un donne un banquet ce soir. Personne n'OSERAIT."
+
+#: assets/data/tale_play.json
+msgid "Auberon played your life in four acts. The goose got the ovation. You got the chair."
+msgstr "Auberon a joué votre vie en quatre actes. L'oie a eu l'ovation. Vous avez eu le fauteuil."
+
+#: assets/data/tale_play.json
+msgid "Be YOU? In the play? With a bag? Do I get to fight the goose?"
+msgstr "Faire TOI ? Dans la pièce ? Avec un sac ? Est-ce que je me bats contre l'oie ?"
+
+#: assets/data/tale_play.json
+msgid "Cast Maren: Old Hessa, Perrine or the mayor"
+msgstr "Distribuer Maren : la vieille Hessa, Perrine ou le maire"
+
+#: assets/data/tale_play.json
+msgid "Cast the Courier: Pip, Odo or Prudence"
+msgstr "Distribuer le Messager : Pip, Odo ou Prudence"
+
+#: assets/data/tale_play.json
+msgid "Cast the dragon: Bram, Osmund or Sela"
+msgstr "Distribuer le dragon : Bram, Osmund ou Sela"
+
+#: assets/data/tale_play.json
+msgid "Don't think too long. I've already had the posters valued."
+msgstr "Ne réfléchissez pas trop longtemps. J'ai déjà fait estimer les affiches."
+
+#: assets/data/tale_play.json
+msgid "Eleven bows! I'd rehearsed nine. The other two were real."
+msgstr "Onze saluts ! J'en avais répété neuf. Les deux autres étaient vrais."
+
+#: assets/data/tale_play.json
+msgid "Everybody's going tonight! I've told the goose she CAN'T come. She looked at me."
+msgstr "Tout le monde y va ce soir ! J'ai dit à l'oie qu'elle n'avait PAS le droit. Elle m'a regardé."
+
+#: assets/data/tale_play.json
+msgid "Form a council. I always do."
+msgstr "Formez un conseil. C'est ce que je fais toujours."
+
+#: assets/data/tale_play.json
+msgid "Good. I'll bring buns. Nobody was ever properly frightened on an empty stomach."
+msgstr "Bien. J'apporterai des brioches. Personne n'a jamais eu vraiment peur le ventre vide."
+
+#: assets/data/tale_play.json
+msgid "He changed everything that happened, and it was just like that."
+msgstr "Il a changé tout ce qui s'est passé, et c'était exactement ça."
+
+#: assets/data/tale_play.json
+msgid "I accept. For art. (He's already filling the bag. Not with letters.)"
+msgstr "J'accepte. Pour l'art. (Il remplit déjà le sac. Pas avec des lettres.)"
+
+#: assets/data/tale_play.json
+msgid "I'll be here. Against this."
+msgstr "Je serai là. Contre ça."
+
+#: assets/data/tale_play.json
+msgid "I'll find you a cast"
+msgstr "Je vous trouve une troupe"
+
+#: assets/data/tale_play.json
+msgid "I'll go by ear. Tell the Courier to hum. And tell me if I fall off anything."
+msgstr "J'irai à l'oreille. Dites au Messager de fredonner. Et dites-moi si je tombe de quelque chose."
+
+#: assets/data/tale_play.json
+msgid "I'll go on rehearsing alone. I'm up to the part where I applaud."
+msgstr "Je continuerai à répéter tout seul. J'en suis au passage où j'applaudis."
+
+#: assets/data/tale_play.json
+msgid "I'm going for the stage. If he rolls, I want to see it."
+msgstr "J'y vais pour la scène. S'il roule, je veux voir ça."
+
+#: assets/data/tale_play.json
+msgid "I've asked everybody. Everybody says no to me. But they'd never say no to the BAG."
+msgstr "J'ai demandé à tout le monde. Tout le monde me dit non. Mais personne ne dirait non au SAC."
+
+#: assets/data/tale_play.json
+msgid "I've finished it! The great play of your life. All it lacks is a cast, a dragon and the middle."
+msgstr "Je l'ai finie ! La grande pièce de votre vie. Il n'y manque que des acteurs, un dragon et le milieu."
+
+#: assets/data/tale_play.json
+msgid "It was terrible. I'm going again."
+msgstr "C'était affreux. J'y retourne."
+
+#: assets/data/tale_play.json
+msgid "It's a big head, two bed covers and a washing line. Somebody has to be frightening in it."
+msgstr "C'est une grosse tête, deux couvre-lits et une corde à linge. Il faut quelqu'un pour faire peur là‑dedans."
+
+#: assets/data/tale_play.json
+msgid "It's the one on two crates. The bell will ring down the avenue."
+msgstr "C'est celui qui est sur deux caisses. La cloche sonnera dans l'avenue."
+
+#: assets/data/tale_play.json
+msgid "Let me think"
+msgstr "Je vais y réfléchir"
+
+#: assets/data/tale_play.json
+msgid "Maren has been asked. She said she'd done it once already."
+msgstr "On a demandé à Maren. Elle a dit qu'elle l'avait déjà fait une fois."
+
+#: assets/data/tale_play.json
+msgid "Maren! I know her well. I'll just be her. (A pause.) Which one is she?"
+msgstr "Maren ! Je la connais bien. Je n'aurai qu'à être elle. (Un silence.) C'est laquelle ?"
+
+#: assets/data/tale_play.json
+msgid "My Courier! Somebody noble! Pip, Odo, Prudence, I'll take a tall broom if it can carry a bag."
+msgstr "Mon Messager ! Quelqu'un de noble ! Pip, Odo, Prudence, je prendrais un grand balai s'il peut porter un sac."
+
+#: assets/data/tale_play.json
+msgid "Now my Maren! Hessa, Perrine, the mayor. She has nine words in it. What could happen to nine words?"
+msgstr "Et ma Maren ! Hessa, Perrine, le maire. Elle a neuf mots à dire. Que peut-il arriver à neuf mots ?"
+
+#: assets/data/tale_play.json
+msgid "On a stage, in front of everybody? I'd have to keep my eyes shut. They might not be ready."
+msgstr "Sur une scène, devant tout le monde ? Il faudrait que je garde les yeux fermés. Ils ne seraient peut-être pas prêts."
+
+#: assets/data/tale_play.json
+msgid "Somebody has to be you. Ask one of the three. None of them will be any good at it."
+msgstr "Il faut bien que quelqu'un soit vous. Demandez à l'un des trois. Aucun ne sera bon."
+
+#: assets/data/tale_play.json
+msgid "Something that comes out of nowhere and frightens people into eating? That's Tuesdays."
+msgstr "Une chose qui surgit de nulle part et fait manger les gens de peur ? C'est mes mardis."
+
+#: assets/data/tale_play.json
+msgid "Take your chair at the playhouse, from seven in the evening"
+msgstr "Prendre votre fauteuil au théâtre, dès sept heures du soir"
+
+#: assets/data/tale_play.json
+msgid "That play? I cried. I'd paid."
+msgstr "Cette pièce ? J'ai pleuré. J'avais payé."
+
+#: assets/data/tale_play.json
+msgid "The Courier, a Tragedy"
+msgstr "Le Messager, tragédie"
+
+#: assets/data/tale_play.json
+msgid "The goose wants a dressing room. She's sitting in mine."
+msgstr "L'oie veut une loge. Elle est assise dans la mienne."
+
+#: assets/data/tale_play.json
+msgid "The goose was robbed. She should have been in act four as well."
+msgstr "On a volé l'oie. Elle aurait dû être dans l'acte quatre aussi."
+
+#: assets/data/tale_play.json
+msgid "The leading part? Before a full house? All sitting down, with their purses on them?"
+msgstr "Le premier rôle ? Devant une salle pleine ? Tous assis, leur bourse sur eux ?"
+
+#: assets/data/tale_play.json
+msgid "The people will expect a speech. I shan't disappoint them. I never have. I've never been brief enough to."
+msgstr "Le peuple attendra un discours. Je ne le décevrai pas. Je ne l'ai jamais fait. Je n'ai jamais été assez bref pour ça."
+
+#: assets/data/tale_play.json
+msgid "Think about how good I'd be!"
+msgstr "Réfléchis à comme je serais bien !"
+
+#: assets/data/tale_play.json
+msgid "Think about what, dear?"
+msgstr "Réfléchir à quoi, mon petit cœur ?"
+
+#: assets/data/tale_play.json
+msgid "Think while you eat. Sit."
+msgstr "Réfléchissez en mangeant. Assis."
+
+#: assets/data/tale_play.json
+msgid "Undecided: one. I'll leave the column open."
+msgstr "Sans décision : un. Je laisse la colonne ouverte."
+
+#: assets/data/tale_play.json
+msgid "YES! I'll stand on something! Nobody will notice! What do you say when you're scared? ...I'll say that!"
+msgstr "OUI ! Je monterai sur quelque chose ! Personne ne verra ! Tu dis quoi quand tu as peur ? …Je dirai ça !"
+
+#: assets/data/tale_play.json
+msgid "You think loudly. It's in D."
+msgstr "Vous réfléchissez fort. C'est en ré."
+
+#: assets/data/tale_play.json
+msgid "You're Maren"
+msgstr "Maren, c'est dit"
+
+#: assets/data/tale_play.json
+msgid "You're the Courier"
+msgstr "Le Messager, c'est dit"
+
+#: assets/data/tale_play.json
+msgid "You're the dragon"
+msgstr "Le dragon, c'est dit"
+
+#: assets/data/tale_play.json
+msgid "You, on a stage. How many steps? How many goblins? ...Five hundred exactly? May I check?"
+msgstr "Vous, sur une scène. Combien de pas ? Combien de gobelins ? …Cinq cents tout juste ? Je peux vérifier ?"
 
 #: assets/data/town.json
 msgid "\"Found it in the mountain. Still warm.\" Nobody else is allowed to push."

@@ -24464,6 +24464,474 @@ msgstr ""
 msgid "Young owl"
 msgstr ""
 
+#: assets/data/play_evening.json
+msgid "\"%s\" (act four)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "\"The Courier, a Tragedy.\" With the goose. (Smaller.) And also: %s, %s, %s."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(Asleep, in the front. She's smiling.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(Blowing her nose.) It's the dust."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(From the second row.) I wondered."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(From the second row.) It's Tuesday!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(From the wings.) It LEANS! I've said it leans! Not yet, moon! Act four!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(His eyes are shut. It's only manners.) Roar?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(Lower.) One thing. The second act."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(Out of breath.) There are... more of us... coming!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(She has come on asleep. She stops exactly on her mark.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(She says nothing. She has found something in her sleeve.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(Whispering.) Psst! He's forgotten how he dies!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(Whispering.) Psst! They've dried again! Anything! Quick!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "(Whispering.) Psst! They've dried! You were there. What was the line?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "...twelve at the back... turn the loaves..."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "A bell down the avenue. The playhouse has lit its windows."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "A fire! How dreadful! Buckets, two gold. Three if you're standing in it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "And again, for those on the left!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "And there, in the good chair... the one who was really there."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Before I go... these aren't my BOOTS!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Courier! As Maren, and also as mayor, I have a few words on the fountain."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Courier! I bless this... (She looks at the fire.) No. I'm somebody else tonight."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Did you SEE? They laughed, they wept, somebody threw a turnip! (He's kept it.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Feed the goose"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Five hundred goblins! Not one helmet between them. Gentlemen, you're in luck."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Five hundred! I counted them! Three of them twice!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Forty years I hauled water. And the whole sea's two boards. I could have told them."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Four hundred and ninety-nine. Nobody leaves. One of you is missing."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Friends! Neighbours! Gudrun! What you'll see tonight is true."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Goblins! Shall we... DANCE?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Good advice. I give it every morning."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "He died eleven times and not once of hunger. That's a good house."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "He's given me a limp and a better roof. I'll allow it. (She folds a handkerchief.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I am the Courier! I'm much bigger from far away!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I ask them nicely"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I beat them with a flute"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I blessed the play. It didn't help. I'll bless it again."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I did say that about the feet."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I die! (He doesn't.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I die... saying... (He lifts his head.) ...saying..."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I feel better, actually"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I feel... better, actually!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I have a letter for one of you"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I have a letter! For ONE of you!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I heard all of it. I saw nothing. It was wonderful."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I regret nothing"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I regret... NOTHING!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I was before him."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I wasn't crying. I had a hammer in my eye."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I'd have been TALLER. But they did it well."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I'd have sold something in act two. It was crying out for it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I'll beat you all... with a FLUTE!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I'm at sea! I'm being sick, but bravely!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I've kept the ticket. I'm going to grow something in it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I've only changed what happens."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "I've told the goose she was good. She knows."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Is it Thursday?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Is it me? It's never me."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "It was like that when I came in."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "It was quiet back here. Solid bench. I've tried it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "It was. I've been waiting for somebody to mention it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "It's ME."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "It's a lovely part. There was a line in it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "It's the STAGE they roll on that people will remember. I built that."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Look behind you"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Look behind you!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Mind the goose"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "My mother would say it was too long. She'd have come every night."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "No. It's gone."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Oh. ...All right."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "One at a time, please"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "One at a time, please! There's a queue!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "One village. One fire. (She writes.) That's a loss."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Page two. (There is no page two. Sela lit the stove with it.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Promise me... you'll feed... the GOOSE!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Roar! I eat villages! Who hasn't had supper?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Roar. (He leans on the mountain.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Shall we dance?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Stand aside, child of the road. This part takes years."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Stay a while"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Stay a while, Courier. We've nothing. You can have half."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "THAT was my ROOF!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Take these letters"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Take these letters! And wipe your feet!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Tell me one thing, before the dark... is it THURSDAY?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "That isn't in the play."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "That was my roof"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "That wig was two of my good sheep."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "That's the best one in it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "That's the first true thing in it."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "The fire was very good. Nobody was hurt, and I got a bun."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "The open sea! Genuine salt water, madam, by the jug."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "The post is late"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "The post... will be a little late."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "The sea was medically inaccurate. I was sick all the same."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "There is... SOUP!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "There wasn't. I'd have remembered soup."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "There's a horse in act one of the book. He cut the horse. I've written to him."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "There's more. You in the second row, sit up straight."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "There's only the sea."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "There's soup"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "These aren't my boots"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Three goblins. I counted twice, out of respect."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Tonight at seven."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Tremble, Courier! (He's telling the curtain.)"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Two waves. (She looks behind them.) We were invoiced for an ocean."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Very moving. I'd have put a speech in."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "We were promised a hat."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "We're the five hundred goblins!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Whatever you do out there, mind the GOOSE!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Whoosh. (The cloth is heavier than she is.) Whoosh."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Would you all mind going home?"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "You hum when you're frightened. That's how I know where you are."
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "You're late"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "You're late! Everything has already burnt!"
+msgstr ""
+
+#: assets/data/play_evening.json
+msgid "Your share of the takings: %d gold. The goose asked for hers in bread."
+msgstr ""
+
 #: assets/data/post.json
 msgid "\"An army marches on its stomach. Mine marches on my tent.\""
 msgstr ""
@@ -34582,6 +35050,238 @@ msgstr ""
 
 #: assets/data/tale_last_bucket.json
 msgid "Up the mountain road, short of the old smithy. You'll hear it first. I expect it talks. I would."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "(She writes it down.) \"Courier: one.\" I shan't act. I'll just make sure it's correct."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "(She's asleep on her feet, and kneading.) ...mm? A part? Is it lying down?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "(She's nodding at that as well.)"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "...Maren. Yes. Nine pies, ten pies... (That was a yes. She's nodding.)"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "A Courier, a Maren and a dragon! Tonight, at seven! Get me people who can WEEP."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "A dragon. Do I have to do anything? Or can I just be there, in a dragon?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "A woman of few words? I can do that. I've prepared eleven pages on it."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Act? At my age? I've a wonderful memory, you know. ...What was it you wanted?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "All right. Is there something solid up there? To lean on, I mean. I get tired, being big."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "And the dragon! Bram, Osmund, Sela. The costume's very large. It was two bed covers. It was MY bed."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "At seven! Your chair's on two crates. Unless somebody gives a banquet tonight. Nobody would DARE."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Auberon played your life in four acts. The goose got the ovation. You got the chair."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Be YOU? In the play? With a bag? Do I get to fight the goose?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Cast Maren: Old Hessa, Perrine or the mayor"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Cast the Courier: Pip, Odo or Prudence"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Cast the dragon: Bram, Osmund or Sela"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Don't think too long. I've already had the posters valued."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Eleven bows! I'd rehearsed nine. The other two were real."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Everybody's going tonight! I've told the goose she CAN'T come. She looked at me."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Form a council. I always do."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Good. I'll bring buns. Nobody was ever properly frightened on an empty stomach."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "He changed everything that happened, and it was just like that."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I accept. For art. (He's already filling the bag. Not with letters.)"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I'll be here. Against this."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I'll find you a cast"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I'll go by ear. Tell the Courier to hum. And tell me if I fall off anything."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I'll go on rehearsing alone. I'm up to the part where I applaud."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I'm going for the stage. If he rolls, I want to see it."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I've asked everybody. Everybody says no to me. But they'd never say no to the BAG."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "I've finished it! The great play of your life. All it lacks is a cast, a dragon and the middle."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "It was terrible. I'm going again."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "It's a big head, two bed covers and a washing line. Somebody has to be frightening in it."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "It's the one on two crates. The bell will ring down the avenue."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Let me think"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Maren has been asked. She said she'd done it once already."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Maren! I know her well. I'll just be her. (A pause.) Which one is she?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "My Courier! Somebody noble! Pip, Odo, Prudence, I'll take a tall broom if it can carry a bag."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Now my Maren! Hessa, Perrine, the mayor. She has nine words in it. What could happen to nine words?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "On a stage, in front of everybody? I'd have to keep my eyes shut. They might not be ready."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Somebody has to be you. Ask one of the three. None of them will be any good at it."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Something that comes out of nowhere and frightens people into eating? That's Tuesdays."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Take your chair at the playhouse, from seven in the evening"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "That play? I cried. I'd paid."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "The Courier, a Tragedy"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "The goose wants a dressing room. She's sitting in mine."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "The goose was robbed. She should have been in act four as well."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "The leading part? Before a full house? All sitting down, with their purses on them?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "The people will expect a speech. I shan't disappoint them. I never have. I've never been brief enough to."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Think about how good I'd be!"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Think about what, dear?"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Think while you eat. Sit."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "Undecided: one. I'll leave the column open."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "YES! I'll stand on something! Nobody will notice! What do you say when you're scared? ...I'll say that!"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "You think loudly. It's in D."
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "You're Maren"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "You're the Courier"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "You're the dragon"
+msgstr ""
+
+#: assets/data/tale_play.json
+msgid "You, on a stage. How many steps? How many goblins? ...Five hundred exactly? May I check?"
 msgstr ""
 
 #: assets/data/town.json
