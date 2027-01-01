@@ -36,8 +36,7 @@ var cards := true
 func watch_chapters(delta: float) -> void:
 	if not cards:
 		return
-	var busy: bool = world.foes.in_fight() or world.messages.message_box.modulate.a > 0.05
-	_card_wait = 0.0 if busy else _card_wait + delta
+	_card_wait = 0.0 if _is_busy() else _card_wait + delta
 	if _card_wait < CARD_WAIT:
 		return
 	_card_wait = 0.0
@@ -46,6 +45,11 @@ func watch_chapters(delta: float) -> void:
 		show_chapter(number)
 		return
 	watch_continued()
+
+
+## A fight on, or something still to read on the message plate.
+func _is_busy() -> bool:
+	return world.foes.in_fight() or world.messages.message_box.modulate.a > 0.05
 
 
 ## Chapter `number`'s card over the world, kept in the story ledger as shown.
@@ -325,6 +329,11 @@ const PETALS: Array[Color] = [Color("f3e4d3"), Color("dfa09c"), Color("bd5d55"),
 ## A building's stop on the tour looks a little below its middle (PIX-264),
 ## so it stands above its name and what it brings rather than behind them.
 const BUILDING_FRAMING := Vector2(0, 24)
+## Where those who came to say thank you stand round the hero, in cells, before
+## the board.
+const THANKFUL: Array[Vector2i] = [
+	Vector2i(-2, 0), Vector2i(2, 0), Vector2i(-3, 1), Vector2i(3, 1), Vector2i(-1, 2), Vector2i(1, 2), Vector2i(-2, 1), Vector2i(2, 1),
+]
 ## A tall house's top is this far over the middle of the view.
 const TOWERS_SEEN := 128.0
 ## The castle's foot is this far under the middle of the view, seen from far.
@@ -444,10 +453,14 @@ func play_hub_tour() -> void:
 ## the age it reached, a homecoming - the camera tours them, then hands back.
 ## A project's stop raises it out of its ruin (PIX-264) and says what it
 ## brings; an age's names who moved in with it.
-func play_reveals(redraws := false) -> void:
+## A harness run plays one only where it stages it, or what it has just brought
+## about itself (`asked`).
+func play_reveals(redraws := false, asked := false) -> void:
 	if world.map.id != "town" or not world.is_inside_tree():
 		return
 	if not world.harness:
+		if _square_is_free():
+			GameState.holdings.note_age_open()
 		note_standing()
 		note_crowning()
 		note_country()
@@ -456,6 +469,9 @@ func play_reveals(redraws := false) -> void:
 			_sit_down()
 			return
 	if GameState.reveals.is_empty():
+		return
+	# The box the new name puts up is drawn before the tour gets to it.
+	if "post:" in GameState.reveals and not world.view.camps.has(Post.box_cell()) and not await world.arrival.draw_grown():
 		return
 	var stops: Array[Dictionary] = []
 	var done := Callable()
@@ -503,6 +519,13 @@ func play_reveals(redraws := false) -> void:
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
 				stops.append(Standing.stop(int(key)))
+			"road":
+				stops.append(Standing.road(key))
+			"post":
+				stops.append(Post.named())
+			"scale":
+				var sunk: Dictionary = Bells.data()["sunk"]
+				stops.append({"at": MapView.center(Town.square()), "line": String(sunk["line"]), "detail": String(sunk["detail"])})
 			"crown":
 				var crown := CrownScene.new(world)
 				var egg := EggScene.new(world)
@@ -532,17 +555,20 @@ func play_reveals(redraws := false) -> void:
 					if home.has("hero"):
 						stops[-1]["hero"] = MapView.center(Vector2i(int(home["hero"]["x"]), int(home["hero"]["y"])))
 			"opens":
-				# The next age stands open (PIX-253 step 5: the Village, as
-				# Old Pell comes home): the board says what it asks.
+				# The next age stands open: whoever came to say thank you is
+				# round the board, which says what it asks.
 				var opens: Dictionary = Town.age(int(key)).get("opens", {})
 				if not opens.is_empty():
+					GameState.mark_seen(entry)
+					var before := MapView.center(Town.project_board() + Vector2i(0, 2))
 					stops.append({
 						"at": MapView.center(Town.project_board()), "line": String(opens["line"]),
-						"detail": String(opens.get("detail", "")),
+						"detail": String(opens.get("detail", "")), "hero": before, "view": before + Vector2(0, MapView.TILE), "hail": true,
+						"crowd": THANKFUL.map(func(off: Vector2i) -> Vector2: return before + Vector2(off * MapView.TILE)),
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
+	var staged := asked or flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		# No tour to change the town: it is drawn again all the same.
 		if redraws:
@@ -556,15 +582,38 @@ func play_reveals(redraws := false) -> void:
 	world.add_child(tour)
 
 
+## The village's next age, opened by what the hero has just done in it (a letter
+## handed over), is told there and then: once the talk is over, by day, with
+## nothing after them. Done anywhere else, it waits for them to walk in.
+func tell_age_open() -> void:
+	if world.map.id != "town" or world.crossing.passing or world.player.aloft or _is_busy() or not _square_is_free():
+		return
+	GameState.holdings.note_age_open()
+	if GameState.reveals.any(func(entry: String) -> bool: return entry.begins_with("opens:")):
+		play_reveals(false, true)
+
+
 ## The village has a new name for the courier (Standing): told last on the
-## tour, by day, when there are people about to hear it.
+## tour, by day, when there are people about to hear it; then each road it
+## opens that the story hadn't (Gates), and the post box (Post).
 func note_standing() -> void:
 	var earned := Standing.earned(GameState.settlement)
 	if earned <= Standing.told(GameState.progression.story_seen) or not _square_is_free():
 		return
+	var shut := Gates.all().filter(_is_shut)
+	var posted := GameState.posting.is_open()
 	for step in range(1, earned + 1):
 		GameState.mark_seen(Standing.seen_id(step))
 	GameState.reveals.append("standing:%d" % earned)
+	for gate: Dictionary in shut:
+		if not _is_shut(gate):
+			GameState.reveals.append("road:%s" % gate["id"])
+	if not posted and GameState.posting.is_open():
+		GameState.reveals.append("post:")
+
+
+func _is_shut(gate: Dictionary) -> bool:
+	return not Gates.is_open(gate, GameState.progression, GameState.settlement, GameState.world.discovered)
 
 
 ## Everybody waits before their door with a crown (Crowning), last on the tour

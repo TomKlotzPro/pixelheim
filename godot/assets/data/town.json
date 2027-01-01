@@ -130,8 +130,8 @@
         {"kind": "thanks", "count": 20, "short": "%d more thanks", "line": "Twenty thanks make a Village - carry, mend, deliver, fight, it all counts"}
       ],
       "opens": {
-        "about": "PIX-253 step 5: the Village's beat, as the story brings it. Its keepsakes are Saltmere's and Blackiron's, and the gates take them in that order, so it opens with chapter 3: once someone the story brings home completes what it asks (Old Pell, with the ingot), the town's tour ends at the board with these words.",
-        "line": "Two keepsakes home and new faces in town: Pixelheim can grow into a Village.",
+        "about": "PIX-253 step 5: the Village's beat: once its thanks are there, whatever brought them (the story alone has them as Old Pell comes home with the ingot, in chapter 3), the town's tour ends at the board with these words, true in any order.",
+        "line": "People came to say thank you, and some of them stayed: Pixelheim can grow into a Village.",
         "detail": "Street lamps, market stalls and a cottage for newcomers wait on the board on the square."
       },
       "projects": [
@@ -217,19 +217,19 @@
         {"tile": "path", "rect": [127, 18, 135, 19]}
       ],
       "requires": [
-        {"kind": "thanks", "count": 45, "short": "%d more thanks", "line": "Forty-five thanks make a Town - and the fountain will want Fafnyr's scale"}
+        {"kind": "thanks", "count": 45, "short": "%d more thanks", "line": "Forty-five thanks make a Town - by then they have started bringing cake"}
       ],
       "opens": {
-        "about": "PIX-253 step 7: the Town's beat, as the story brings it. Its four keepsakes come home in the gates' order, Liane's lantern last, so it opens with chapter 5: once Aske comes home with the lantern (or the Village is finished after him), the town's tour ends at the board with these words. The fountain still wants Fafnyr's scale (chapter 7), so the Town is finished then, as ever.",
-        "line": "All four keepsakes home, and half the Reach in your streets: Pixelheim can grow into a Town.",
-        "detail": "A slate hall and a cottage on the bend wait on the board, and Mason Dorran has the fountain's basin dug on the square. All it wants now is a dragon's scale."
+        "about": "PIX-253 step 7: the Town's beat, as the Village's (the story alone has its thanks as Aske comes home with the lantern, in chapter 5). Its fountain is paid in gold and sea glass; Fafnyr's scale goes in its basin once he is free, or builds it (Holdings.scale_in_fountain).",
+        "line": "More people came to say thank you. They brought their furniture: Pixelheim can grow into a Town.",
+        "detail": "Mason Dorran has the fountain's basin dug already. He wants sea glass, and won't say what for."
       },
       "projects": [
         {
           "id": "fountain",
           "name": "The fountain",
-          "blurb": "A fountain on the square, Fafnyr's scale set in its basin.",
-          "cost": {"gold": 600, "items": {"dragon_scale": 1}},
+          "blurb": "A fountain on the square. Mason Dorran only carves dragons.",
+          "cost": {"gold": 600, "items": {"sea_glass": 4}},
           "tiles": [
             [39, 23, "path"],
             [40, 23, "path"],
@@ -242,7 +242,7 @@
             [41, 25, "path"]
           ],
           "site": [39, 23, 41, 25],
-          "worker": {"name": "Mason Dorran", "asks": "600 gold and a dragon scale", "sprite": "dorran", "x": 42, "y": 26}
+          "worker": {"name": "Mason Dorran", "asks": "600 gold and 4 sea glass", "sprite": "dorran", "x": 42, "y": 26}
         },
         {
           "id": "slate_hall",
@@ -335,8 +335,8 @@
         {"kind": "thanks", "count": 70, "short": "%d more thanks", "line": "Seventy thanks make a City - at some point nobody can be thanked by name any more"}
       ],
       "opens": {
-        "about": "PIX-253 step 10: the City is the age after the Night of Bells. It asks for the dragon freed (the collar's scene in the story ledger); once the Town is finished and it stands open, the town's tour ends at the board with these words.",
-        "line": "The mountain is quiet, and the whole Reach has heard of Pixelheim: it can grow into a City.",
+        "about": "PIX-253 step 10: the City's beat, as the others' (the story alone has its thanks with the Night of Bells).",
+        "line": "The queue to thank you goes round the square twice: Pixelheim can grow into a City.",
         "detail": "The grand avenue and the flower beds wait on the board."
       },
       "projects": [
@@ -1464,14 +1464,14 @@
       {
         "id": "lantern_walk",
         "name": "The Lantern Walk",
-        "blurb": "Lanterns all the way up the mountain road. Merchants follow the light: +10% gold from every kill.",
+        "blurb": "Lanterns all along the mountain road. Merchants follow the light: +10% gold from every kill.",
         "cost": 6000,
         "buff": {"gold": 0.1}
       },
       {
         "id": "healers_hall",
         "name": "The Healers' Hall",
-        "blurb": "Iva's school, and its stronger brews: every potion heals a quarter more.",
+        "blurb": "A school for healers, and its stronger brews: every potion heals a quarter more.",
         "cost": 7000,
         "buff": {"potion": 0.25}
       }

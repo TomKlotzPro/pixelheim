@@ -17,7 +17,9 @@ class_name Gates
 ## earned: it stands open when the ground past it was seen, a letter
 ## delivered or a keepsake won past it, a named monster slain there, or the
 ## hero is past a later gate or the mountain's own - all read from what the
-## save already holds. Pure.
+## save already holds. And whoever lets the story wait isn't shut in by it: the
+## name the village gives them opens each too (`named`, Standing.rank): the
+## mayor sends a crew, or writes to Ulla. Pure.
 
 const NOWHERE := Vector2i(-1, -1)
 const STEPS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
@@ -71,9 +73,10 @@ static func is_open(gate: Dictionary, progression: ProgressionState, settlement:
 	return false
 
 
-## Whether everything that opens a gate is done, in the story.
+## Whether everything that opens a gate is done, in the story, or the hero has
+## the name that opens it.
 static func opened(gate: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
-	return _waiting_on(gate, progression, settlement).is_empty()
+	return _waiting_on(gate, progression, settlement).is_empty() or Standing.rank(progression, settlement) >= int(gate["named"]["rank"])
 
 
 ## The gates on `map_id` still shut for this hero.

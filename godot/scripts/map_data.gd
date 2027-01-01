@@ -55,14 +55,15 @@ static func load_by_id(map_id: String) -> MapData:
 
 ## The map as the town has grown: the village is its base map with every
 ## finished project's cells laid over it (PIX-145), the house redraws per
-## house tier (its variants export as town_house@tier).
-static func load_tiered(map_id: String, projects: Array, house_tier: int) -> MapData:
+## house tier (its variants export as town_house@tier). `settlers`: who has
+## come to live there, for a house that waits for its own (Homes.open_doors).
+static func load_tiered(map_id: String, projects: Array, house_tier: int, settlers: Variant = null) -> MapData:
 	if map_id == "town":
 		var town := load_by_id(map_id)
 		var patches := Town.town_patches(projects)
 		for cell: Vector2i in patches:
 			town.grid[cell] = patches[cell]
-		Homes.open_doors(town, house_tier)
+		Homes.open_doors(town, house_tier, settlers)
 		# A burnt house has no way in (PIX-146).
 		for ruin: Dictionary in Town.ruins(projects):
 			town.portals.erase(ruin["door"])

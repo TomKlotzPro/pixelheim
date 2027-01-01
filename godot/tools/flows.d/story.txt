@@ -62,7 +62,7 @@ order-book-open | --map keep --delivered letter_hale --at 7,6 --walk u | map=kee
 # sums on her desk, read once, and the Next line moves on to her lantern
 # (PIX-255, PIX-253 step 7).
 aske-letter | --map frostgate --ready letter_aske --talk-to frost_aske --keys e,e,e | map=frostgate open=none delivered=1 next=sums | story quest
-sums | --map observatory --delivered letter_aske --at 6,7 --walk u --keys e,e,e,e --wait 0.3 | map=observatory open=none next=lantern | rooms story quest
+sums | --map observatory --delivered letter_aske --at 6,7 --walk u --keys e,e,e,e --wait 0.3 | map=observatory open=none next=glass | rooms story quest
 # The fifth letter (PIX-253 step 8, PIX-257): with the four keepsakes home
 # Maren tells it all at the shrine and gives the fifth letter and her
 # promise; through the mountain's gate, open now, onto the road up to
@@ -81,3 +81,9 @@ morvax | --map morvax_forge --ready letter_morvax --talk-to mountain_morvax --ke
 # (The letters still out are the story's rows too, PIX-253 step 2; the
 # delivered ones are read on the Letters page.)
 follow | --map town journal --keys s,s,s,s,s,e,esc | open=none tracked=slime_trouble | quest screen
+# The story waits, out loud, once: in a Village with a letter still in the satchel Maren says it can
+# wait, and nothing after it; the next word with her has what comes next, once, then her small talk.
+# To who follows something else she says no more of it.
+story-can-wait | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin --talk-to elder --lang en | open=dialogue_box speaker=elder said=.*It can wait for your supper.* | town story
+story-then-next | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin,said:story_waits --delivered slime_trouble,herbs_for_vex --taken maren_relics --talk-to elder --lang en | open=dialogue_box speaker=elder said=Wenna's letter, then.* | town story
+story-not-followed | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin,said:story_waits --delivered slime_trouble,herbs_for_vex --taken maren_relics --follow slime_trouble --talk-to elder --lang en | open=dialogue_box speaker=elder said=(?!Wenna's letter).+ | town story

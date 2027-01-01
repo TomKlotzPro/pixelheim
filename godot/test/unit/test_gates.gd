@@ -145,6 +145,29 @@ func test_each_gate_opens_with_its_step_of_the_story() -> void:
 	assert_eq(_open(), ORDER)
 
 
+## Whoever lets the story wait climbs in the village, and its name opens the same
+## roads: the mayor's crew, his word to Ulla, the council's shovels.
+func test_a_name_in_the_village_opens_each_road_too() -> void:
+	var opens := [[], ["cliff"], ["cliff", "bridge", "barricade"], ORDER]
+	for rank in opens.size():
+		if rank > 0:
+			state.mark_seen(Standing.seen_id(rank))
+		assert_eq(_open(), opens[rank], "as %s" % Standing.all()[rank]["name"])
+		assert_eq(_open(_reloaded()), opens[rank], "the save's too")
+	assert_eq(Bearing.active(state.progression, state.settlement, state.pack.items).get("gate", ""), "", "nothing in the arrow's way")
+
+
+## The bridge mended by the mayor's crew, Wenna's rope has nothing left to mend.
+func test_no_rope_for_a_bridge_already_mended() -> void:
+	state.questing.finish_dialogue("elder")
+	state.mark_seen(Standing.seen_id(2))
+	var logged: Array = []
+	state.noted.connect(func(lines: Array) -> void: logged.append_array(lines))
+	state.questing.finish_dialogue("saltmere_wenna")
+	assert_true(Letters.delivered(Quests.by_id("letter_wenna"), state.progression))
+	assert_false(logged.any(func(line: String) -> bool: return "bridge" in line), "%s" % [logged])
+
+
 func test_a_shut_gate_blocks_the_walk_to_its_regions_road() -> void:
 	for gate: Dictionary in Gates.all():
 		var shut := {}

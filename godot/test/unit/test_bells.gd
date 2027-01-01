@@ -374,6 +374,18 @@ func test_dawn_frees_him_for_good_and_his_scale_builds_the_fountain() -> void:
 	assert_eq(state.holdings.scale_in_fountain(), "", "one scale, one fountain")
 
 
+## Paid for in gold before he was ever met: the scale goes in its basin, and
+## the morning shows it there.
+func test_a_fountain_already_built_takes_the_scale_in_its_basin() -> void:
+	_home_from_the_forge()
+	state.settlement.projects.assign(Town.projects_through(3))
+	state.settlement.town_tier = 3
+	state.questing.bells_dawn()
+	assert_eq(state.questing.bells_day().size(), 1, "nothing built: the experience alone")
+	assert_has(state.reveals, "scale:")
+	assert_does_not_have(state.reveals, "project:fountain")
+
+
 func test_the_fountain_finishes_the_town_when_it_is_the_last_of_it() -> void:
 	_home_from_the_forge()
 	state.settlement.projects.assign(Town.projects_through(2) + ["slate_hall", "moss_cottage"])
