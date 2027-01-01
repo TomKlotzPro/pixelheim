@@ -3,13 +3,16 @@ extends Node
 ## areas: travel story
 ## Old Pike in her bow for the first sail (SailLesson): what he says as each thing is
 ## learnt, and how he falls silent. It is the boat's child, and goes where she goes;
-## she puts in nowhere but at the jetty with him aboard.
+## she puts in nowhere but at the jetty with him aboard. Of an evening, once he has been,
+## he counts instead (BellRound).
 
 const SAYS_S := 4.0
 const LOOKS_S := 3.5
 
 var boat: Boat
 var lesson := SailLesson.new()
+## Three times round the bell, in the lesson's place; null for the lesson.
+var race: BellRound
 var _said: Label
 var _since := 0.0
 
@@ -39,6 +42,12 @@ func _process(delta: float) -> void:
 		boat.bowed = ""
 	if boat.phase != Boat.SAILS:
 		return
+	if race != null:
+		var at := boat.position if boat.world.map.id == Offing.BAY else Vector2.INF
+		if race.tick(delta, at):
+			Sound.play("bell_ring", true, 1.2, -8.0)
+			_say(MastScene.words()["laps"][race.laps - 1])
+		return
 	var done := lesson.now()
 	if lesson.tick(delta, boat.heading, boat.velocity.length(), boat.full):
 		Sound.play("ui_confirm", true, 1.0, -6.0)
@@ -59,8 +68,15 @@ static func step_words(step: String) -> Dictionary:
 	return MastScene.words()["steps"][step]
 
 
+## Nothing left but to go home.
+func homeward() -> bool:
+	return race.laps >= BellRound.LAPS if race != null else lesson.now() == "home"
+
+
 ## What the step in hand asks, the key in it where it takes one.
 func asks() -> String:
-	var text: String = step_words(lesson.now())["text"]
-	var key: String = {"full": "dodge", "home": "interact"}.get(lesson.now(), "")
+	if race != null and race.laps < BellRound.LAPS:
+		return MastScene.words()["lap"]
+	var text: String = step_words(lesson.now() if race == null else "home")["text"]
+	var key: String = {"full": "dodge", "home": "interact"}.get(lesson.now() if race == null else "home", "")
 	return text if key == "" else text % Controls.key_label(Controls.key_for(key, GameState.settings.bindings))

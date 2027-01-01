@@ -188,7 +188,22 @@
         "hushed": "(He nods. So does the fish.)",
         "hit": "It IS a fine mast."
       }
-    ]
+    ],
+    "evening": {
+      "lines": ["I come and sit by it. It does the same thing every evening. I've not seen it do it twice."],
+      "choices": [
+        {"label": "Three times round the bell?", "line": "And home. I'll count. In strokes, mind. It's all I know how to count in."},
+        {"label": "I'll sit a while too", "line": "Good. Mind the gull. That's his side."}
+      ]
+    },
+    "raced": {
+      "first": "%d strokes, three times round. Nobody's ever been quicker. Nobody's ever been. Here's a penny. That's a fare.",
+      "best": "%d strokes. That's your best. I had to count with both hands. Here. A penny, for the fare.",
+      "not": "%d strokes. You've done it in %d. She was looking at the view. So was I.",
+      "left": "That wasn't three. I do notice. Counting's most of ferrying."
+    },
+    "laps": ["That's one.", "Two. Mind the bell.", "Three! Home!"],
+    "lap": "Three times round the bell buoy, and home"
   },
   "talk": {
     "sit": {"saltmere_brin": ["End of the jetty. She's the one that looks pleased to see you. Just sit. Don't make promises."]},

@@ -18,3 +18,5 @@ tale-boat-lesson | --map saltmere --at 32,30 --day 3 --hour 07:00 --tale boat:le
 tale-boat-too-late | --map saltmere --at 32,30 --day 3 --hour 12:00 --tale boat:lesson --wait 1.2 | tale=boat:lesson.waits | travel story
 # Brin's clean line, and she is theirs.
 tale-boat-told | --map saltmere --at 33,20 --day 3 --hour 11:00 --tale boat:ledger --talk-to saltmere_brin --keys e,wait,e,wait | tale=boat:told open=none | travel story
+# A tale told, of an evening: three times round the bell with him, counted in strokes, and a penny.
+tale-boat-bell | --map saltmere --at 32,28 --day 3 --hour 17:00 --tale boat:told --lesson | gold=31 boat=saltmere:36,31:moored:.* open=dialogue_box said=\d+.strokes,.three.times.round.* | travel story

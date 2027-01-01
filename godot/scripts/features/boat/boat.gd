@@ -283,7 +283,8 @@ var _moored := Vector2.ZERO
 func _drift() -> void:
 	var by := clampf(_since / DRIFTS_S, 0.0, 1.0)
 	position = (_moored + DRIFTS_TO * sin(PI * smoothstep(0.0, 1.0, by))).round()
-	heading = TAU * smoothstep(0.15, 0.85, by)
+	if not GameState.settings.reduce_motion:
+		heading = TAU * smoothstep(0.15, 0.85, by)
 	if by >= 1.0:
 		heading = 0.0
 		position = _moored
@@ -422,7 +423,7 @@ func _go_with() -> void:
 	var hero := world.player
 	hero.position = position
 	hero.turn(Vector2.from_angle(heading))
-	world.camera_rig.ahead = velocity * LOOKS_AHEAD if phase == SAILS else Vector2.ZERO
+	world.camera_rig.ahead = velocity * LOOKS_AHEAD if phase == SAILS and not GameState.settings.reduce_motion else Vector2.ZERO
 	var cell := Packs.cell_of(position)
 	if cell != _cell:
 		_cell = cell
@@ -498,7 +499,8 @@ func _step_out() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	if click != null and click.button_index == MOUSE_BUTTON_LEFT:
-		_mouse_held = click.pressed and phase != MOORED
+		# Not a finger's: the thumbstick and its buttons are under those.
+		_mouse_held = click.pressed and phase != MOORED and click.device != InputEvent.DEVICE_ID_EMULATION
 	if phase != SAILS or Screen.holds() > 0:
 		return
 	if event.is_action_pressed("interact"):

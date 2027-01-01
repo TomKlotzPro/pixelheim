@@ -87,3 +87,15 @@ func test_the_lesson_takes_each_step_in_its_turn() -> void:
 	for tick in 80:
 		lesson.tick(0.05, tick * 0.1, 100.0, false)
 	assert_eq(lesson.now(), "home")
+
+
+func test_three_times_round_the_bell_is_counted_either_way_about() -> void:
+	for way: float in [1.0, -1.0]:
+		var race := BellRound.new()
+		for tick in 400:
+			race.tick(0.1, BellRound.BELL + Vector2.from_angle(way * tick * 0.05) * 60.0)
+		assert_eq(race.laps, 3)
+	var idle := BellRound.new()
+	for tick in 400:
+		idle.tick(0.1, BellRound.BELL + Vector2(60.0 * sin(tick * 0.1), 60.0))
+	assert_eq(idle.laps, 0, "to and fro beside it is no lap")

@@ -216,7 +216,7 @@ def rigging(m, way, yaw, set_, flutter, cloth='blue'):
     patch = (u > .66) & (u < .90) & (v > .17) & (v < .32)
     hem = patch & ((u < .695) | (u > .87) | (v < .19) | (v > .30))
     lit = 1 + (light > mid) + (light > bright)
-    check = np.mod(np.floor((u - .66) * 12.5) + np.floor((v - .17) * 20), 2) > 0
+    check = np.mod(np.floor((u - .66) * 8.4) + np.floor((v - .17) * 13.4), 2) > 0
     code = np.where(patch, {'blue': C('blue', 0) + lit, 'yellow': C('amber', 1) + lit, 'check': np.where(check, C('red', 0) + lit, C('plaster', 5))}[cloth], code)
     code = np.where(hem & (np.mod(u * 36 + v * 50, 1) < .5), C('tar', 1) if cloth == 'yellow' else C('plaster', 5), code)
     # the post's seal: a disc of wax pressed once, its rim run out

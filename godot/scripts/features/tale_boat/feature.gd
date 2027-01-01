@@ -5,6 +5,8 @@ extends Feature
 ## the first sail with him (PikeAboard). Its flows are in tools/flows.d/tale_boat.txt.
 
 const PIKE_AT := Vector2(504, 490)
+## And of an evening, among the nets, out of the boat's own reach.
+const SITS_AT := Vector2(504, 440)
 var _pike: BoatFolk
 
 
@@ -18,10 +20,10 @@ func every_second(world: World) -> void:
 	if world.map.id != Offing.BAY or GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
 		return
 	_see_the_mast(world)
-	var waits := Tales.at(TaleBoat.ID, "lesson", GameState) and not Boat.under_way()
+	var waits := TaleBoat.pike_is_down(GameState) and _aboard() == null
 	if waits and not is_instance_valid(_pike):
-		_pike = BoatFolk.stands(world.actors, "pike", PIKE_AT, "right")
-	elif not waits and is_instance_valid(_pike):
+		_pike = BoatFolk.stands(world.actors, "pike", SITS_AT if TaleBoat.owned(GameState) else PIKE_AT, "right")
+	elif not waits and is_instance_valid(_pike) and (_aboard() != null or not world.camera_rig.in_view(_pike.position, 24.0)):
 		_pike.queue_free()
 
 
@@ -73,7 +75,12 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	if scene != null and scene.use():
 		return true
 	if _by_pike(world):
-		_talk(world, TaleBoat.PIKE, MastScene.words()["pike"], _cast_off.bind(world))
+		if Tales.at(TaleBoat.ID, "lesson", GameState):
+			_talk(world, TaleBoat.PIKE, MastScene.words()["pike"], _cast_off.bind(world))
+		elif Tales.told(TaleBoat.ID, GameState):
+			_ask_round(world)
+		else:
+			_talk(world, TaleBoat.PIKE, MastScene.words()["after_sail"].slice(1))
 		return true
 	if _by_her():
 		world.messages.flash(MastScene.words()["stern" if TaleBoat.rigged(GameState) or Tales.begun(TaleBoat.ID, GameState) else "mast_gone"])
@@ -81,17 +88,31 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	return false
 
 
-func _talk(world: World, who: String, lines: Array, heard := Callable()) -> void:
+## Of an evening: three times round the bell with him, or a while beside him.
+func _ask_round(world: World) -> void:
+	var asked: Dictionary = MastScene.words()["evening"]
+	var box := _talk(world, TaleBoat.PIKE, asked["lines"])
+	box.on_choice = func(index: int) -> void:
+		if index == 0:
+			world.interaction.talks.once_heard(_cast_off.bind(world))
+
+
+func _talk(world: World, who: String, lines: Array, heard := Callable()) -> DialogueBox:
 	var box := DialogueBox.new()
+	var evening: Dictionary = MastScene.words()["evening"]
+	if lines == evening["lines"]:
+		box.choices = evening["choices"].map(func(option: Dictionary) -> String: return option["label"])
+		box.replies = evening["choices"].map(func(option: Dictionary) -> String: return option["line"])
 	box.npc = Npcs.by_id(who, []).merged({"id": "tale", "lines": lines}, true)
 	if heard.is_valid():
 		world.interaction.talks.once_heard(heard)
 	world.add_child(box)
+	return box
 
 
 ## The hero at the tiller and Pike in the bow.
 func _cast_off(world: World) -> void:
-	if not is_instance_valid(Boat.here) or not Tales.at(TaleBoat.ID, "lesson", GameState):
+	if not is_instance_valid(Boat.here) or not TaleBoat.boards(GameState):
 		return
 	# From wherever on the jetty he was spoken to.
 	world.player.position = MapView.center(Offing.JETTY)
@@ -101,6 +122,8 @@ func _cast_off(world: World) -> void:
 	_pike.queue_free()
 	var aboard := PikeAboard.new()
 	aboard.boat = Boat.here
+	if Tales.told(TaleBoat.ID, GameState):
+		aboard.race = BellRound.new()
 	Boat.here.add_child(aboard)
 
 
@@ -132,11 +155,27 @@ func _ashore(world: World) -> void:
 	if aboard == null:
 		return
 	aboard.queue_free()
-	if aboard.lesson.now() == "home":
+	if aboard.race != null:
+		_talk(world, TaleBoat.PIKE, [_counted(aboard)])
+	elif aboard.lesson.now() == "home":
 		_pike = BoatFolk.stands(world.actors, "pike", PIKE_AT, "right")
 		Tales.go_on(TaleBoat.ID, GameState)
 		GameState.save_now()
 		_talk(world, TaleBoat.PIKE, MastScene.words()["after_sail"])
+
+
+## What he has counted, the best of it kept, and the fare he pays for that.
+static func _counted(aboard: PikeAboard) -> String:
+	var said: Dictionary = MastScene.words()["raced"]
+	if not aboard.homeward():
+		return said["left"]
+	var strokes := ceili(aboard.race.seconds)
+	var best := int(Tales.kept(TaleBoat.ID, "strokes", GameState, 0))
+	if best > 0 and strokes >= best:
+		return said["not"] % [strokes, best]
+	Tales.keep(TaleBoat.ID, "strokes", strokes, GameState)
+	GameState.questing.pay({"gold": 1}, "")
+	return said["best" if best > 0 else "first"] % strokes
 
 
 func lead(world: World) -> Dictionary:
@@ -144,7 +183,7 @@ func lead(world: World) -> Dictionary:
 		return {}
 	var aboard := _aboard()
 	if aboard != null:
-		return Bearing.at_place(Tales.by_id(TaleBoat.ID)["title"], aboard.asks(), Offing.BAY if aboard.lesson.now() == "home" else "", Offing.JETTY if aboard.lesson.now() == "home" else Bearing.NOWHERE)
+		return Bearing.at_place(Tales.by_id(TaleBoat.ID)["title"], aboard.asks(), Offing.BAY if aboard.homeward() else "", Offing.JETTY if aboard.homeward() else Bearing.NOWHERE)
 	var scene := MastScene.on(world.view) if world.map.id == Offing.BAY else null
 	return scene.lead() if scene != null else {}
 
@@ -184,7 +223,8 @@ func step_mast(h: Harness) -> void:
 		await h.get_tree().process_frame
 
 
-## `--lesson`: aboard with Old Pike, each thing done as he asks it, and home.
+## `--lesson`: aboard with Old Pike, each thing done as he asks it, and home; the tale
+## told, of an evening, three times round the bell.
 func step_lesson(h: Harness) -> void:
 	var world := h.world
 	Boat.keep(world)
@@ -204,7 +244,10 @@ func step_lesson(h: Harness) -> void:
 			continue
 		var at := Boat.here.position
 		Boat.here.full_asked = aboard.lesson.now() == "full"
-		match aboard.lesson.now():
+		match "home" if aboard.homeward() else "bell" if aboard.race != null else aboard.lesson.now():
+			"bell":
+				var off := at - BellRound.BELL
+				world.player.scripted_dir = (off.orthogonal().normalized() - off.normalized() * clampf((off.length() - 64.0) / 30.0, -1.0, 1.0)).normalized()
 			"with":
 				world.player.scripted_dir = Vector2.RIGHT
 			"against":

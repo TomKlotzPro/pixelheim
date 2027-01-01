@@ -7,7 +7,7 @@ extends Node2D
 ## map, a night), it begins again at the door.
 
 const NAME := "mast_scene"
-const SHOULDER := 19.0
+const SHOULDER := 15.0
 const WORD := 30.0
 const INK := Color("2e2036")
 const WOOD: Array[Color] = [Color("e9bd80"), Color("a26a4a"), Color("7b4a42")]
@@ -271,13 +271,13 @@ func _draw_mast(on: Node2D, front: bool) -> void:
 			if (tip.y * by > 0.0 or is_zero_approx(tip.y) or _up > 0.0) != front:
 				continue
 			var at := (middle + tip * by).round()
-			var rolled := absf(by + 0.1) < 0.62
-			var half := 3 if rolled else 1
+			var rolled := absf(by - 0.14) < 0.52
+			var half := 2 if rolled else 1
 			if layer == 0:
 				on.draw_rect(Rect2(at - Vector2.ONE * (half + 1), Vector2.ONE * (half * 2 + 3)), INK)
 				continue
 			var inks := SAIL if rolled else WOOD
-			var tied := rolled and posmod(k, 14) == 0
+			var tied := rolled and posmod(k, 11) == 0
 			on.draw_rect(Rect2(at - Vector2.ONE * half, Vector2.ONE * (half * 2 + 1)), inks[1] if not tied else WOOD[1])
 			if rolled and absf(by - 0.28) < 0.09:
 				on.draw_rect(Rect2(at - Vector2.ONE * half, Vector2.ONE * (half * 2 + 1)), patch)
