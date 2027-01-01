@@ -478,6 +478,7 @@ func sleep_till_morning() -> void:
 func wake_at_inn(region := "", by := {}, among_ours := false) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall(among_ours)
+	Hessa.felled(String(by.get("kind", "")), owner)
 	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
 	var said := wake_line(inn["woke"], inn["lost"], "" if keeper.is_empty() else Grudge.called(keeper))

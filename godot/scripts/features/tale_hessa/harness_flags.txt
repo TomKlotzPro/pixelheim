@@ -1,0 +1,2 @@
+# Old Hessa's tale's harness flag, as the core's (scripts/harness_flags.txt).
+--hessa-felled | <kind> | that kind of foe felled the hero last, for the jar in Hessa's cellar; the report's jar= is what is in it today

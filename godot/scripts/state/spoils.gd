@@ -38,9 +38,10 @@ func tick_slayer(delta: float) -> void:
 	slayer_left = maxf(0.0, slayer_left - delta)
 
 
-## What the hero's blows and skills are multiplied by: more with the edge.
-func damage_scale() -> float:
-	return 1.0 + SLAYER_DAMAGE if slayer_left > 0.0 else 1.0
+## What the hero's blows and skills on one of `kind` are multiplied by: more with
+## the edge, and with a grudge against them put down (Hessa).
+func damage_scale(kind := "") -> float:
+	return (1.0 + SLAYER_DAMAGE if slayer_left > 0.0 else 1.0) * Hessa.against(kind, owner)
 
 
 ## `fighter` down, for the quests in hand that ask for it: each counts one
