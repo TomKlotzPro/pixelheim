@@ -10,6 +10,8 @@ const CHASE_PX := 86.0
 const HOME_PX := 62.0
 const CHASE_S := 5.0
 const BITES := 13.0
+## She has a good run first: one is chased, not caught.
+const RUNS_S := 1.5
 const LETS_GO := 11.0 * 16
 ## Somebody who moves slower than this is a tree.
 const STILL := 14.0
@@ -115,7 +117,7 @@ func _physics_process(delta: float) -> void:
 				_be(AWAY)
 		CHASES:
 			_run(hero.position, CHASE_PX, delta)
-			if _far() < BITES:
+			if _in > RUNS_S and _far() < BITES:
 				_bite()
 			elif _left <= 0.0 or hero.position.distance_to(_nest()) > LETS_GO:
 				Guards.cries(world, NightGuard.NELL, "gave_up")

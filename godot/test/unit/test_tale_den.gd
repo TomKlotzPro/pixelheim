@@ -12,6 +12,7 @@ var state: GameStateScript
 func before_each() -> void:
 	state = GameStateScript.new()
 	state.settlement.town_tier = 2
+	state.progression.prologue = Prologue.DONE
 
 
 func after_each() -> void:
@@ -92,10 +93,12 @@ func test_the_two_are_in_one_place() -> void:
 	assert_eq(NightGuard.placed(folk, "town", state), folk, "no tale, no matter")
 	Tales.go_on("den", state, "feather")
 	var green := NightGuard.placed(folk, "town", state)
-	assert_eq(green.size(), 3, "Pip moved, Nell fetched")
+	assert_eq(green.size(), 2, "Pip moved; Nell, who isn't about today, waited for")
 	assert_eq(NightGuard.placed(folk, NightGuard.ROOM, state).size(), 1, "and neither in the den")
 	Tales.go_on("den", state, "seek")
 	assert_eq(NightGuard.placed(folk, "town", state), [{"id": "elder"}], "hidden")
+	state.progression.bells = Bells.NONE + 1
+	assert_eq(NightGuard.placed(folk, "town", state), folk, "not on the Night of Bells")
 
 
 func test_charcoal_keeps_up() -> void:

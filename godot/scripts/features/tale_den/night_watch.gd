@@ -123,7 +123,11 @@ static func _lamp_out(world: World) -> void:
 
 
 static func _star(world: World) -> void:
-	FallingStar.fall(world.view, MapView.center(RIVER) + Vector2(40, -60))
+	var dice := RandomNumberGenerator.new()
+	var from := FallingStar.over(world.view.data.grid, Rect2(MapView.center(RIVER) - Vector2(120, 90), Vector2(240, 140)), dice)
+	if from != Vector2.INF:
+		# The world is held while the camera tours.
+		FallingStar.fall(world.view, from).process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func describe() -> String:

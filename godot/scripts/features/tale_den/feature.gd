@@ -13,6 +13,8 @@ const DUSK := {"hours": [17, 21]}
 
 ## The trial being played, null for none.
 static var trial: Node2D
+## Those of the two the town hasn't got today.
+static var elsewhere: Array[String] = []
 
 
 ## After `--tale`, which says the beat.
@@ -25,6 +27,9 @@ func layers() -> Dictionary[String, MapLayer]:
 
 
 func placed(folk: Array, map_id: String) -> Array:
+	if map_id == "town":
+		var ids := folk.map(func(who: Dictionary) -> String: return who["id"])
+		elsewhere.assign([NightGuard.PIP, NightGuard.NELL].filter(func(id: String) -> bool: return id not in ids))
 	return NightGuard.placed(folk, map_id, GameState)
 
 
@@ -44,7 +49,7 @@ func _see_to(world: World) -> void:
 		return
 	_stand(world)
 	var beat: String = Tales.due(NightGuard.ID, GameState).get("id", "")
-	if trials.has(beat) and world.map.id == (NightGuard.ROOM if beat == "watch" else "town"):
+	if trials.has(beat) and not NightGuard.stands(GameState).is_empty() and world.map.id == (NightGuard.ROOM if beat == "watch" else "town"):
 		begin(world, trials[beat].new())
 
 
@@ -63,7 +68,7 @@ static func _stand(world: World) -> void:
 		var spot: Array = where[id]
 		var child := Guards.one(world, id)
 		if child == null:
-			if not spot.is_empty() and spot[0] == world.map.id:
+			if not spot.is_empty() and spot[0] == world.map.id and (id not in elsewhere or world.map.id == NightGuard.ROOM):
 				world.folk.walk_in(NightGuard.there(Npcs.by_id(id, []), spot), spot[1])
 			continue
 		var seen := world.camera_rig.in_view(child.position, MapView.TILE)

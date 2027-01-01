@@ -103,13 +103,13 @@ static func said_time(seconds: int) -> String:
 
 const NEST := Vector2i(61, 32)
 ## How long she looks away (between), stretches her neck first, and stares.
-const AWAY_S := Vector2(1.5, 3.0)
-const STIRS_S := 0.55
+const AWAY_S := Vector2(0.9, 1.7)
+const STIRS_S := 0.5
 const STARES_S := 1.5
 ## A foot may come down after her head is round.
 const GRACE_S := 0.18
 ## From here in she minds who walks, and that near one has the feather.
-const MINDS := 9.0 * 16
+const MINDS := 11.0 * 16
 const AT_HAND := 24.0
 
 
@@ -135,6 +135,8 @@ const STANDS := {
 
 ## The beat as far as the children go: offered and its hours come, it is "ask".
 static func stands(state: GameStateScript) -> Dictionary:
+	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
+		return {}
 	var beat: String = Tales.beat(ID, state).get("id", "")
 	if beat == "" and Tales.word(PIP, state).get("tale", "") == ID and not Tales.told(ID, state):
 		beat = "ask"
@@ -142,13 +144,14 @@ static func stands(state: GameStateScript) -> Dictionary:
 
 
 ## `folk` of map `map_id` with the two where the tale has them, whatever the hour.
+## One the town hasn't got today (at a banquet, by the road) is waited for.
 static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array:
 	var where := stands(state)
 	if where.is_empty() or map_id not in ["town", ROOM]:
 		return folk
 	var out := folk.filter(func(who: Dictionary) -> bool: return not where.has(who["id"]))
 	for id: String in where:
-		if not where[id].is_empty() and where[id][0] == map_id:
+		if not where[id].is_empty() and where[id][0] == map_id and (map_id == ROOM or folk.any(func(who: Dictionary) -> bool: return who["id"] == id)):
 			out.append(there(Npcs.by_id(id, []), where[id]))
 	return out
 
