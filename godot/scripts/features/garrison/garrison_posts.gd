@@ -366,7 +366,7 @@ func _bring_guards(world: World, post: Station) -> void:
 		world.fx.appear(guard)
 		guard.notice()
 		brought += 1
-	world.messages.log_now(Text.t("Two of the others heard that, and they don't know you."))
+	world.messages.flash(Text.t("Two of the others heard that, and they don't know you."))
 
 
 ## The `count` cells nearest `from` by foot, far enough off and out of the

@@ -21,6 +21,7 @@ const CRACKS := {
 }
 const CRYSTAL := Color(0.42, 0.72, 1.0)
 const CRACK_REACH := 78.0
+const FAINT := 0.3
 ## The rest room, in cells: what stands in it, [family, piece, where]; it was
 ## left as it was for supper, five places.
 const REST := [
@@ -110,11 +111,23 @@ func _crack(wall: Dictionary) -> void:
 		_days.append(light)
 		light.set_meta("most", 0.8)
 		_hill = glows[0]
+	out.set_meta("glows", [glows[0], light, light.get_meta("most", light.get_meta("energy"))])
+	_glow_in_turn(wall)
 	if not GameState.settings.reduce_motion:
 		out.add_child(_blown((told["crack"] as Vector2) * TILE + blows * 18.0, blows, Color(0.86, 0.78, 0.68, 0.7), 5, 4.0))
 	for chest: Dictionary in Interactables.chests_on(view.data.id):
 		if view.chest_sprites.has(chest["id"]) and _behind(wall).has_point(Vector2i(int(chest["x"]), int(chest["y"]))):
 			view.chest_sprites[chest["id"]].visible = false
+
+
+## `wall`'s cracks glow little till its turn has come: the run to call is at
+## the others.
+func _glow_in_turn(wall: Dictionary) -> void:
+	var glows: Array = _shown[wall["id"]].get_meta("glows")
+	var share := 1.0 if WardenRun.gives(view.data.id, wall) else FAINT
+	(glows[0] as CanvasItem).self_modulate.a = share
+	for named: String in ["most", "energy"]:
+		(glows[1] as Node).set_meta(named, float(glows[2]) * share)
 
 
 static func _behind(wall: Dictionary) -> Rect2i:
@@ -235,7 +248,10 @@ static func smash(world: World, cell: Vector2i) -> void:
 
 ## `wall` struck too soon: it gives a little, and holds.
 static func holds(world: World, wall: Dictionary) -> void:
-	world.messages.flash(Text.t("The rock shifts, and holds. There is weight on it yet, west and south."))
+	var left := WardenRun.standing(world.map.id).map(func(one: Dictionary) -> String: return one["id"])
+	world.messages.flash(Text.t("The rock shifts, and holds. There is weight on it yet, west and south.") if "rest" in left and "gallery" in left
+		else Text.t("The rock shifts, and holds. There is weight on it yet, to the west.") if "rest" in left
+		else Text.t("The rock shifts, and holds. There is weight on it yet, to the south."))
 	for cell in WardenRun.cells_of(wall["plug"]):
 		world.fx.dust(Packs.middle(cell))
 
@@ -260,6 +276,10 @@ static func open(world: World, wall: Dictionary) -> void:
 	if hall != null:
 		hall.show_open(wall)
 		hall._dress(wall)
+		for left: Dictionary in WardenRun.standing(map.id):
+			if hall._shown.has(left["id"]):
+				hall._glow_in_turn(left)
+		hall.keep_hour()
 	for cell in WardenRun.cells_of(wall["plug"]):
 		world.fx.dust(Packs.middle(cell))
 	Sound.play("ruin_falls")
