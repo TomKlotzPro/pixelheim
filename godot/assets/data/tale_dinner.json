@@ -1,0 +1,363 @@
+{
+  "about": "Snikt Comes to Dinner: a tale (tale_last_bucket.json says how to read one), and what its own feature (scripts/features/tale_dinner/) plays: the five `lessons`, each what he `asks` and three `ways` (what the hero `says`, what he writes on his `slate`, how he `tries` it at once, what it does at `dinner`; a beat is who, what they do, what they say, a `!` before what DinnerStage plays itself), what is said on the `road`, the `evening` round the five things, and the `supper` of every seventh day since.",
+  "id": "dinner",
+  "title": "Snikt Comes to Dinner",
+  "who": "mines_snikt",
+  "order": 40,
+  "when": [{"kind": "choice", "questId": "brann_goblin", "option": "hire"}, {"kind": "project", "projectId": "the_inn"}, {"kind": "delivered", "questId": "letter_wenna"}, {"kind": "project", "projectId": "river_bridge"}, {"kind": "townTier", "tier": 2}],
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "mines_snikt",
+      "lines": [
+        "(He holds out a letter, by one corner.) Inn lady writes. \"Come to dinner.\"",
+        "Snikt was never guest. Goblin comes, people shut door. Is how it goes.",
+        "Snikt has hat. Snikt has no manners. You have manners? Give."
+      ],
+      "choices": [
+        {"id": "yes", "label": "You can have mine", "line": "Good. Snikt has slate. Speak slow.", "to": "lessons"},
+        {"id": "later", "label": "Another day", "line": "Snikt reads letter again, then. Is good letter.", "to": ""}
+      ]
+    },
+    {
+      "id": "lessons",
+      "do": "own",
+      "at": {"mapId": "blackiron", "cell": [23, 20]},
+      "text": "Teach Snikt some manners",
+      "hint": "He learns fast. Whatever you tell him, he'll do it, in front of everybody."
+    },
+    {
+      "id": "gate",
+      "do": "talk",
+      "with": "mines_snikt",
+      "at": {"mapId": "town", "cell": [41, 5]},
+      "hours": [17, 22],
+      "text": "Meet Snikt at Pixelheim's north gate, at dusk",
+      "hint": "He'll be there from five o'clock. He'll have been there since noon.",
+      "lines": ["Snikt came early. Snikt came at noon.", "Is many windows.", "You walk. Snikt walks next to."]
+    },
+    {
+      "id": "road",
+      "do": "own",
+      "at": {"mapId": "town", "cell": [50, 12]},
+      "hours": [17, 23],
+      "text": "Walk Snikt to the inn, at his pace",
+      "hint": "He only walks with somebody beside him."
+    },
+    {
+      "id": "dinner",
+      "do": "own",
+      "at": {"mapId": "town", "cell": [50, 11]},
+      "hours": [17, 23],
+      "text": "Go in: dinner's at Sela's",
+      "hint": "Everybody's there. They're waiting to see what you taught him."
+    }
+  ],
+  "talk": {
+    "lessons": {"innkeeper": ["I've invited the goblin. Don't look at me like that. He writes a better letter than you do."]},
+    "gate": {
+      "innkeeper": ["Of course he's coming. He answered by return. Twice."],
+      "kid_pip": ["Is it true there's a goblin coming? Is it true he's got a hat?"]
+    },
+    "road": {"mines_snikt": ["Snikt is walking. Is slow walking. Is still walking."]},
+    "dinner": {"mines_snikt": ["You go first. Snikt counts to ten.", "Snikt knows numbers up to six."]}
+  },
+  "after": {
+    "innkeeper": [
+      "Forty spoons. I've counted them every night. Not because of him. Because it's nice.",
+      "The chair with the wheel's taken. Every seventh evening. Sit anywhere else."
+    ],
+    "villager_bram": ["A spoon each, now. I don't know what to do with my other hand."],
+    "mayor": ["I've been asked to dinner by a goblin. There'll be a hole. I'm told it's a good one."],
+    "kid_pip": ["He let me hold the hat. It's really, really heavy. It's the best hat."],
+    "mines_snikt": ["Snikt has chair. Chair has wheel. Is style."]
+  },
+  "kept": "Snikt has a chair at Sela's table, every seventh evening. The spoons came home.",
+  "reward": {"xp": 160, "gold": 0, "item": ""},
+  "lessons": [
+    {
+      "id": "come_in",
+      "asks": "Guest comes to door. Then what?",
+      "ways": [
+        {
+          "id": "knock",
+          "says": "Knock first.",
+          "slate": "NOK FURST",
+          "tries": [["snikt", "!knock", ""], ["snikt", "talk", "Rock is not home."]],
+          "dinner": [
+            ["snikt", "!knock", ""],
+            ["villager_bram", "talk", "Who knocks at an inn?"],
+            ["snikt", "!enter", ""],
+            ["snikt", "!beside", ""],
+            ["snikt", "!knock", ""],
+            ["smith", "rest", "...Come in?"]
+          ]
+        },
+        {
+          "id": "feet",
+          "says": "Wipe your feet.",
+          "slate": "WIPE FEETS. BOTH",
+          "tries": [["snikt", "!wipe", ""], ["snikt", "talk", "Feet are clean. Now ground is dirty."]],
+          "dinner": [
+            ["snikt", "!enter", ""],
+            ["snikt", "!wipe", ""],
+            ["innkeeper", "talk", "Nine years I've had that mat. So that's what it's for."],
+            ["*all", "!scrape", ""],
+            ["mayor", "rest", "Nobody look under the table."]
+          ]
+        },
+        {
+          "id": "hat",
+          "says": "Take your hat off.",
+          "slate": "HAT OF",
+          "tries": [["snikt", "!hat", ""], ["snikt", "talk", "Is off."]],
+          "dinner": [
+            ["snikt", "!enter", ""],
+            ["snikt", "!hat", ""],
+            ["kid_pip", "laugh", "There's another one under it!"],
+            ["snikt", "talk", "Is indoors hat."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bring",
+      "asks": "Guest brings a thing. What thing?",
+      "ways": [
+        {
+          "id": "flowers",
+          "says": "Flowers.",
+          "slate": "FLOWRS",
+          "tries": [["snikt", "talk", "Snikt saw some. Under a window."]],
+          "dinner": [
+            ["snikt", "!put bring_flowers", ""],
+            ["villager_ana", "talk", "Those are mine."],
+            ["villager_ana", "rest", "So's the box. So's that bit of wall."],
+            ["snikt", "talk", "Was already arranged."]
+          ]
+        },
+        {
+          "id": "made",
+          "says": "Something you made.",
+          "slate": "THING SNIKT MADE",
+          "tries": [["snikt", "talk", "Snikt makes holes. Good holes."]],
+          "dinner": [
+            ["snikt", "!put bring_hole", ""],
+            ["snikt", "talk", "Is hole. Hole was too big for door. Is what was in it."],
+            ["mayor", "rest", "It's... very like."],
+            ["innkeeper", "talk", "It's going on the shelf."]
+          ]
+        },
+        {
+          "id": "love",
+          "says": "Something you love.",
+          "slate": "BEST THING",
+          "tries": [["snikt", "rest", "..."], ["snikt", "talk", "Is heavy. Snikt will bring."]],
+          "dinner": [
+            ["snikt", "!put bring_wheel", ""],
+            ["snikt", "talk", "Is wheel. From Snikt's bed. Is best part of bed."],
+            ["innkeeper", "rest", "And what does the bed do now?"],
+            ["snikt", "talk", "Leans."],
+            ["villager_bram", "toast", "I like this one."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "napkin",
+      "asks": "Inn lady gives napkin. What is it for?",
+      "ways": [
+        {
+          "id": "collar",
+          "says": "Tuck it in your collar.",
+          "slate": "CLOTH IN NEK",
+          "tries": [["snikt", "!tuck", ""], ["snikt", "talk", "Is good scarf."]],
+          "dinner": [
+            ["snikt", "!tuck", ""],
+            ["snikt", "!slide", ""],
+            ["elder", "rest", "That's the tablecloth, dear."],
+            ["snikt", "talk", "Is big napkin. Is good inn."],
+            ["kid_pip", "laugh", "Do it again!"]
+          ]
+        },
+        {
+          "id": "knees",
+          "says": "Put it on your knees.",
+          "slate": "CLOTH ON NEES",
+          "tries": [["snikt", "!napkin", ""], ["snikt", "talk", "On whose knees?"]],
+          "dinner": [
+            ["snikt", "!give", ""],
+            ["mayor", "rest", "Those are my knees."],
+            ["snikt", "talk", "Yes. Snikt's are dirty."],
+            ["mayor", "talk", "...That's the nicest thing anybody's done at this table."]
+          ]
+        },
+        {
+          "id": "fold",
+          "says": "Fold it nicely.",
+          "slate": "FOLD IT NISE",
+          "tries": [["snikt", "!napkin_hat", ""], ["snikt", "talk", "Is hat."]],
+          "dinner": [
+            ["snikt", "!napkin_hat", ""],
+            ["elder", "rest", "Is it meant to be a hat?"],
+            ["snikt", "talk", "Everything is meant to be hat."],
+            ["*all", "!hats", ""],
+            ["mayor", "talk", "The council has sat in worse."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "asks": "Inn lady brings food. What does Snikt say?",
+      "ways": [
+        {
+          "id": "best",
+          "says": "Say it's the best you ever had.",
+          "slate": "SAY IS BEST",
+          "tries": [["snikt", "talk", "Is best rock Snikt ever had."]],
+          "dinner": [
+            ["snikt", "talk", "Is best dinner Snikt ever had."],
+            ["innkeeper", "rest", "I haven't put it down yet."],
+            ["*all", "!bowls", ""],
+            ["snikt", "eat", ""],
+            ["snikt", "rest", "...Oh."],
+            ["snikt", "rest", "Snikt said it too early."]
+          ]
+        },
+        {
+          "id": "recipe",
+          "says": "Ask what's in it.",
+          "slate": "ASK WAT IS IN",
+          "tries": [["snikt", "talk", "What is in rock?"], ["snikt", "rest", "Rock won't say."]],
+          "dinner": [
+            ["*all", "!bowls", ""],
+            ["snikt", "talk", "What is in it?"],
+            ["villager_bram", "rest", "Nobody's ever dared ask."],
+            ["innkeeper", "talk", "Turnips. Onions. Never you mind."],
+            ["snikt", "talk", "Is boot."],
+            ["innkeeper", "rest", "It was one boot. Once."]
+          ]
+        },
+        {
+          "id": "more",
+          "says": "Ask for more.",
+          "slate": "ASK MOR",
+          "tries": [["snikt", "talk", "More."], ["snikt", "rest", "Rock has no more."]],
+          "dinner": [
+            ["snikt", "talk", "More."],
+            ["innkeeper", "rest", "You haven't had any yet."],
+            ["*all", "!bowls", ""],
+            ["snikt", "talk", "More, then."],
+            ["villager_bram", "talk", "You can just ask?"],
+            ["*all", "toast", "More!"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "asks": "Now everybody talks. What about?",
+      "ways": [
+        {
+          "id": "weather",
+          "says": "The weather.",
+          "slate": "WETHER",
+          "tries": [["snikt", "talk", "Is sky. Sky is up. Is normal."]],
+          "dinner": [
+            ["snikt", "talk", "Weather in here is soup."],
+            ["*all", "rest", ""],
+            ["mayor", "talk", "Soup, yes. And for tomorrow?"],
+            ["snikt", "talk", "Same soup."],
+            ["*all", "laugh", ""],
+            ["innkeeper", "rest", "He's not wrong."]
+          ]
+        },
+        {
+          "id": "ask",
+          "says": "Ask people who they are.",
+          "slate": "ASK WHO",
+          "tries": [["snikt", "talk", "You are mail. Who is under mail?"]],
+          "dinner": [
+            ["snikt", "talk", "Who are you?"],
+            ["mayor", "talk", "I'm the Mayor."],
+            ["snikt", "talk", "Is job. Snikt has job too. Who are you?"],
+            ["mayor", "rest", "..."],
+            ["mayor", "talk", "I wanted to grow roses."],
+            ["elder", "rest", "Forty years, Aldric. You never said."],
+            ["mayor", "cup", "Nobody asked."]
+          ]
+        },
+        {
+          "id": "joke",
+          "says": "Tell a joke.",
+          "slate": "JOKE. HAS ONE",
+          "tries": [["snikt", "talk", "Goblin comes to inn..."], ["snikt", "rest", "No. Snikt keeps it for later."]],
+          "dinner": [
+            ["snikt", "talk", "Goblin comes to inn."],
+            ["*all", "rest", ""],
+            ["kid_pip", "talk", "And then?"],
+            ["snikt", "talk", "They let him in."],
+            ["*all", "rest", ""],
+            ["snikt", "rest", "Is joke."],
+            ["elder", "toast", "It's the best one I know."]
+          ]
+        }
+      ]
+    }
+  ],
+  "school": {
+    "begins": "Snikt is ready. First thing.",
+    "again": "Snikt has new question.",
+    "ends": ["Is all? Is not many, for so many people.", "Tonight, then. Gate with big stones. When sun goes."],
+    "ends_again": "Good. Snikt does it at next dinner.",
+    "title": "MANERS"
+  },
+  "road": {
+    "stops": ["Is many windows.", "In every window, somebody."],
+    "far": "Wait. Snikt is looking.",
+    "pip": [["kid_pip", "Does the hat come off?"], ["snikt", "Hat is for always."], ["kid_pip", "Mine too. Mum says no."], ["kid_pip", "Come on! It's stew!"]],
+    "door": "You go first. Snikt counts to ten."
+  },
+  "evening": {
+    "opens": [
+      ["villager_bram", "talk", "Whose turn is it with the spoon?"],
+      ["smith", "rest", "Mine. Since Tuesday."],
+      ["innkeeper", "!hush", "Shh. He's here."]
+    ],
+    "sits": [["snikt", "!sit", ""], ["*all", "rest", ""]],
+    "spoons": [
+      ["snikt", "!sack", ""],
+      ["snikt", "rest", "Snikt brought one thing more."],
+      ["snikt", "!spoons", ""],
+      ["snikt", "rest", "Is forty. All the spoons goblins took. Snikt polished."],
+      ["*all", "rest", ""],
+      ["innkeeper", "!hers", ""],
+      ["innkeeper", "rest", "...This was my grandmother's."],
+      ["*all", "rest", ""],
+      ["villager_bram", "talk", "Does this mean we can stop taking turns with the soup?"],
+      ["*all", "laugh", ""],
+      ["*all", "eat", ""],
+      ["innkeeper", "talk", "Every seventh evening, seven o'clock. That's your chair."],
+      ["snikt", "rest", "Snikt has chair."]
+    ],
+    "over": "Forty spoons, and everybody talking at once. He's still there. So is the soup."
+  },
+  "supper": {
+    "opens": [["kid_pip", "talk", "He's learned a new one! Shh!"]],
+    "over": "Nobody shut a door all evening.",
+    "chair": "His chair. The wheel's for style.",
+    "biscuit": "On his chair, a biscuit, for you. One bite's gone. He checked it.",
+    "sign": "Scratched on the board: SORY ABOUT SPOONS."
+  },
+  "says": {
+    "snikt": "Inn lady says, elbows off table. Snikt asked, where do they go?",
+    "mayor": "I've told him he may call me Aldric. He calls me Job.",
+    "elder": "I once chased that one off with a broom. He remembers the broom. He says it was a good broom.",
+    "smith": "I'm making him a fork. We'll see how that goes.",
+    "kid_pip": "Snikt says under the under-hat there's ANOTHER one.",
+    "villager_bram": "He asked what my job is. I said leaning. He said, \"Is good job.\"",
+    "villager_ana": "He brought my flowerpot back. And two that aren't mine."
+  }
+}

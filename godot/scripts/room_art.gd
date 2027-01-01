@@ -22,7 +22,7 @@ const WINGS: Array[String] = ["castle_chamber", "castle_kitchen", "castle_garden
 ## rack's last step, its cell open floor until then.
 const HOME_FIXTURES := {"cauldron": ["herbs", 3]}
 ## The sheets a layout's names are looked up in, in this order.
-const FAMILIES := ["furniture", "rooms", "things"]
+const FAMILIES := ["furniture", "rooms", "things", "tale_dinner"]
 const TILE := 16
 ## A piece set aside of its cells blocks the next one once this much of it
 ## stands there, in pixels.
