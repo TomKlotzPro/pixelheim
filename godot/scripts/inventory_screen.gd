@@ -34,7 +34,7 @@ const PLACES := {
 ## From a key's cap's corner to its middle.
 const CAP_MIDDLE := Vector2(5, 5.667)
 ## The level's number, printed on the stamp.
-const PRINTED := Color("4f706c")
+const PRINTED := Color("35504a")
 ## The satchel along its beam as the load changes.
 const SLIDE_S := 0.3
 

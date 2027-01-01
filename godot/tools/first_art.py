@@ -462,13 +462,11 @@ def cards() -> None:
         put(img, box_of(40, 40, 39 + WINDOW[0], 39 + WINDOW[1]), hx("f1e0b5"))
         mark(img, "first/%s.png" % name, 40, 40)
     # The red pen round the page chosen, in four strokes.
-    way = [p for a, b in (((-2, 9), (-2, -1)), ((-1, -2), (186, -2)), ((187, -1), (187, 55)), ((186, 56), (-1, 56)), ((-2, 55), (-2, 4)), ((-2, 3), (-3, -5)))
-           for p in line_of([(x0 + a[0], y0 + a[1]), (x0 + b[0], y0 + b[1])])]
+    way = pack_art.loop_way(x0 - 3, y0 - 3, x1 + 4, y1 + 4)
     frames = []
     for step in range(1, 5):
         img, n = sheet(), len(way) * step // 4
         dots(img, way[:n], LAMP)
-        dots(img, [(x, y - 1) for x, y in way[len(way) // 8:min(n, len(way) // 3)]], LAMP)
         frames.append(img)
     strip(frames, "page_chosen", (x0, y0))
     # Where the player left off.
