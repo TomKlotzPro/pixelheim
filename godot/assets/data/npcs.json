@@ -236,16 +236,16 @@
           "line": "Your Majesty! Is that my button? It looks better up there than on my trousers. They're on a string now."
         },
         {
-          "id": "cliff_road_bram",
-          "when": [{"kind": "seen", "sceneId": "maren_tin"}],
-          "until": {"kind": "delivered", "questId": "letter_wenna"},
-          "line": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."
-        },
-        {
           "id": "bram_wheel",
           "when": [{"kind": "chapterDone", "chapter": 1}],
           "until": {"kind": "seen", "sceneId": "bells_collar"},
           "line": "Keep this to yourself. That night, while I was under the beam, the dragon moved my best cheese out of the fire. With one claw. Gently. Who does that?"
+        },
+        {
+          "id": "cliff_road_bram",
+          "when": [{"kind": "seen", "sceneId": "maren_tin"}],
+          "until": {"kind": "delivered", "questId": "letter_wenna"},
+          "line": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."
         },
         {
           "id": "shield_villager_bram",

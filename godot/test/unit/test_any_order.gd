@@ -6,10 +6,10 @@ extends GutTest
 ## game's data that could be said in those states is read, as far as its own
 ## conditions let it through (`when`, `until`, the village's age, who has come to
 ## live there), and none speaks of what hasn't happened: the things and the words
-## that speak of them are test/fixtures/any_order.json's.
+## that speak of them are test/fixtures/words/any_order.json's.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-const LIST := "res://test/fixtures/any_order.json"
+const LIST := "res://test/fixtures/words/any_order.json"
 ## Keys of a file whose words nobody reads.
 const UNSAID := ["about", "art", "sprite", "look", "id", "kind", "mapId"]
 ## What a recruit says before they come to live in the village.

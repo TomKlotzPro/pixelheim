@@ -1170,6 +1170,7 @@
       },
       {
         "title": "The Letter to Saltmere",
+        "anyOrder": true,
         "line": "Keep the letter dry. Keep lunch from the gulls.",
         "place": "saltmere",
         "steps": [
@@ -1177,8 +1178,8 @@
             "id": "letter_wenna",
             "when": {"kind": "delivered", "questId": "letter_wenna"},
             "text": "Deliver Maren's letter to Old Wenna in Saltmere",
-            "hint": "Take the cliff road to Saltmere with Maren's first letter: south past the marsh, then down the cliffs. Old Wenna is Tam's sister.",
-            "elderHint": "Wenna first. Tam's sister, down in Saltmere: the cliff road, south past the marsh. ...Don't tell her I'm sorry. The letter says it."
+            "hint": "Take the cliff road to Saltmere with Maren's letter: south past the marsh, then down the cliffs. Old Wenna is Tam's sister.",
+            "elderHint": "Wenna's letter, then. She's Tam's sister, down in Saltmere: the cliff road, south past the marsh. ...Don't tell her I'm sorry. The letter says it."
           },
           {
             "id": "ladle",
@@ -1199,6 +1200,7 @@
       },
       {
         "title": "The Letter to Blackiron",
+        "anyOrder": true,
         "line": "Follow the rails. If the canary leaves, so do I.",
         "place": "blackiron",
         "steps": [
@@ -1242,6 +1244,7 @@
       },
       {
         "title": "The Letter to Greyhold",
+        "anyOrder": true,
         "line": "Best manners, even with the armour.",
         "place": "greyhold",
         "steps": [
@@ -1282,6 +1285,7 @@
       },
       {
         "title": "The Letter to the Frostgate",
+        "anyOrder": true,
         "line": "Wear every sock I own, and walk softly.",
         "place": "frostgate",
         "steps": [
@@ -1319,6 +1323,7 @@
           },
           {
             "id": "gate",
+            "inOrder": true,
             "when": {"kind": "questDone", "questId": "maren_relics"},
             "text": "Bring the four keepsakes home to Maren",
             "hint": "Maren waits for all four keepsakes: Tam's ladle, the last ingot, Oskar's shield and Liane's lantern. She'll open the gate with the last of them: her promise.",

@@ -235,6 +235,8 @@ static func _make_so(when: Dictionary, hero: GameStateScript) -> void:
 			hero.progression.hunted.append(Garrison.doc()["named"])
 		"hunted":
 			hero.progression.hunted.append(when["named"])
+		"road":
+			_make_so(Gates.by_id(when["gateId"])["opens"][-1]["when"], hero)
 
 
 # --- The rules --------------------------------------------------------------------

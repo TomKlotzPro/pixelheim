@@ -8,6 +8,7 @@
     {"kind": "choice", "questId": "brann_goblin", "option": "hire"},
     {"kind": "project", "projectId": "the_inn"},
     {"kind": "delivered", "questId": "letter_wenna"},
+    {"kind": "road", "gateId": "bridge"},
     {"kind": "townTier", "tier": 2}
   ],
   "beats": [

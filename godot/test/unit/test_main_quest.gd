@@ -128,6 +128,24 @@ func test_a_grown_town_never_skips_the_mountain() -> void:
 	assert_eq(_next(), "confession")
 
 
+## A name in the village opens every road (Gates), so Maren's letters go out in
+## any order: the road begun is gone down to its end, then the first letter left
+## is next, and the four keepsakes go home to her once there are four.
+func test_the_letters_go_out_in_any_order() -> void:
+	var done := {"progress": 1, "done": true}
+	state.progression.quests["letter_aske"] = done
+	assert_eq(_next(), "sums", "Aske's first: on down his road")
+	state.progression.story_seen.append_array(["liane_sums", "rimefang_followed"])
+	state.progression.hunted.append("rimefang")
+	assert_eq(_next(), "letter_wenna", "three still in the satchel, and no errand of a chapter behind")
+	state.progression.quests["letter_hale"] = done
+	assert_eq(_next(), "order_book")
+	state.progression.hunted.append("hollow_captain")
+	assert_eq(_next(), "letter_wenna", "back to the first of those left")
+	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
+	assert_eq(_next(), "gate", "the four of them won: home to Maren")
+
+
 ## Maren's tin left until her house stands again: its step has words for that.
 func test_the_tin_left_until_her_house_stands() -> void:
 	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
