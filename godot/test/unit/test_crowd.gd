@@ -30,6 +30,21 @@ func test_the_market_stalls_bring_their_keepers() -> void:
 	assert_eq([kept.call([]).size(), kept.call(["market_stalls"]).size()], [0, 2])
 
 
+## Those who come to look at what a shop's wing has in: one of a day, two of a
+## market day, past its posts, on open floor, and nobody before it is built.
+func test_a_grown_shop_has_its_customers() -> void:
+	for id: String in ["town_shop", "town_smith", "town_alchemist"]:
+		var map := MapData.load_tiered(id, [id], 1)
+		var blocked: Array = RoomArt.plan(id + map.variant, map.grid)["blocked"]
+		for market: bool in [false, true]:
+			assert_eq(Crowd.among([], id, 1, [], market, false), [], "%s as it was" % id)
+			var come := Crowd.among([], id, 1, [id], market, false)
+			assert_between(come.size(), 1, 2 if market else 1, "%s, market %s" % [id, market])
+			for npc: Dictionary in come:
+				var at := Vector2i(int(npc["x"]), int(npc["y"]))
+				assert_true(at.x > 18 and map.is_walkable(at) and not at in blocked, "%s at %s" % [npc["id"], at])
+
+
 func test_hours_pass_midnight() -> void:
 	var late := {"hours": [18, 2]}
 	assert_eq([17, 18, 23, 1, 2].map(func(hour: int) -> bool: return Crowd.about(late, hour * 60)), [false, true, true, true, false])
