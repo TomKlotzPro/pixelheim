@@ -19945,7 +19945,19 @@ msgid "(Asleep.) No, no. Nineteen."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "(Asleep.) Six, and nobody crying. Tomorrow there's more flour."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "(He hands it back. The shelf nearly comes too.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(He listens to the hat.) Some of those are buttons. They meant well. And one coin short, of course."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(He listens. To the square, to the river, to nothing at all.) ...It's out. One coin short. Leave it. Somebody'll find it."
 msgstr ""
 
 #: assets/data/hands.json
@@ -19954,6 +19966,22 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "(It has been sat on. That's a no.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(She smells it. BOTH eyes open. They're blue. Nobody knew.) ...Oh. That's how."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(She taps one. It taps back.) Dunk it, they'll say. They always dunk it. (She never woke.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(She's asleep, standing.) Second bake. Six orders, take away one baker... (Her foot finds the apron and pushes it at you.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "(She's brought her string.) It's straight."
 msgstr ""
 
 #: assets/data/hands.json
@@ -19969,11 +19997,51 @@ msgid "...there? It's only me. I'm writing from the gate."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "1 3 5 4:2"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "1 3 5:0.5 6:0.5 5 4:2"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "1 3:0.5 5:0.5 8 5 8:3"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "1:0.5 2:0.5 3 5 8 5:2"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "1:0.5 5:0.5 3:0.5 4:0.5 5:0.5 2:0.5 4:0.5 1:2"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "5 4 2 1:2"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "5 4 2:0.5 3:0.5 1:2"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "5 4:0.5 3:0.5 2 1:2"
+msgstr ""
+
+#: assets/data/hands.json
 msgid "A bit white. Quick."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "A cello. Still in one piece. Let's both leave it there."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "A clapper, for the small bell. They've been hitting it with a ladle."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "A clock. It's right, too. That's a first for this harbour."
 msgstr ""
 
 #: assets/data/hands.json
@@ -19997,7 +20065,7 @@ msgid "About your elixir. It was very good water."
 msgstr ""
 
 #: assets/data/hands.json
-msgid "All ashore. Half of it's even the right way up."
+msgid "Again! The bit that goes up!"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20177,6 +20245,10 @@ msgid "I folded this seven times, the way you like."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "I had half a song in my ear. Now I've the whole of it. Let it out, would you? I'll feed the paper. The hat has a hole."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "I haven't looked. It isn't mine, though."
 msgstr ""
 
@@ -20190,6 +20262,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "I made that. I'm paying for it twice."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "I only stopped for my shoe."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20245,6 +20321,10 @@ msgid "In your day this came on foot. So did this one."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "It goes up, and then you wait."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "It hums. She hums back. Nobody knows the tune."
 msgstr ""
 
@@ -20266,6 +20346,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "It's a shape. I'll find somebody who needs that shape."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It's back. Same ear. (He finds the end of the paper without looking.) The hat's where it was. So is the hole."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20334,6 +20418,14 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "More iron. There's always more iron."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Most of it's ashore, and some of it's the right way up. I've signed for worse."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "My aunt left town to that one."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20465,11 +20557,23 @@ msgid "One plate, as ordered. Noted."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "One turn of the handle for each hole in the paper."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "One went out after you'd turned round. I shan't say which."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Oranges. There's nowhere flat in Saltmere. You'll see."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Osmund"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Osmund has a song in his ear, and a hat on the square"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20486,6 +20590,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "Perrine bakes asleep. Her sister does the mornings."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Perrine's second bake wants somebody awake"
 msgstr ""
 
 #: assets/data/hands.json
@@ -20509,6 +20617,10 @@ msgid "Quay's clear. First time since spring. Don't breathe on it."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Quiet in there. (He taps his ear.) I give it till morning."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Read it. Who is it?"
 msgstr ""
 
@@ -20526,6 +20638,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "Serra's mum is very far away, and very rich. She writes a lot."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Seven spoons. The book says eight. It'll be the book."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20557,6 +20673,14 @@ msgid "Sheep walk away from you. So does everybody, but sheep you can aim."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "Six more, carry the... (She stops counting. Without opening her eyes, she points at the trough.)"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Six out of six. (She's smiling.) I don't remember baking these. (She's asleep.)"
+msgstr ""
+
+#: assets/data/hands.json
 msgid "Somebody else carried it. Lovely."
 msgstr ""
 
@@ -20566,6 +20690,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "Somebody left a tip. In THIS village. I'm framing it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Somebody's hat, in a crate of its own. The gulls have read the label."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20586,6 +20714,14 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "That isn't..."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That one's going home."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That was it, more or less. (He shakes his ear.) Nearly empty. One coin short. It's always one."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20625,6 +20761,14 @@ msgid "That's most of them. The others will come when they're bored."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "That's one. It's even the right cart."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That's our song! I mean mine. I mean ours."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "That's the colour."
 msgstr ""
 
@@ -20641,11 +20785,23 @@ msgid "That's the same one. I was watching."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "That's where it was."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The cart's not tired, anyway. I'll put the rest down as weather."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "The cat looks at your boots. Then it looks AWAY."
 msgstr ""
 
 #: assets/data/hands.json
 msgid "The dog's called Sergeant. He buries things. I know where."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The dough breathes. Push when it's full."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20750,10 +20906,6 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "Too hot. That was a crack, that noise."
-msgstr ""
-
-#: assets/data/hands.json
-msgid "Two are swimming. They'll be back with the tide, they always are."
 msgstr ""
 
 #: assets/data/hands.json
@@ -20866,6 +21018,10 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "You're in my other chair. Stay, it's warm now."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You've dropped one. ...Another."
 msgstr ""
 
 #: assets/data/hands.json
@@ -36417,10 +36573,6 @@ msgid "That's not bread, that's oak. Where did you find it?"
 msgstr ""
 
 #: assets/data/tale_bakery.json
-msgid "The dough breathes. Push when it's full."
-msgstr ""
-
-#: assets/data/tale_bakery.json
 msgid "The goose. In bread. For reasons."
 msgstr ""
 
@@ -44900,6 +45052,14 @@ msgstr ""
 msgid "%d in. There were %d."
 msgstr ""
 
+#: scripts/features/hands/quay_screen.gd
+msgid "let go"
+msgstr ""
+
+#: scripts/features/hands/quay_screen.gd
+msgid "swing"
+msgstr ""
+
 #: scripts/features/hands/sorting_screen.gd
 msgid "{key:move_left} {key:move_right}  whose    {key:interact}  post it    Esc  leave"
 msgstr ""
@@ -45337,7 +45497,7 @@ msgid "%s: %s"
 msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
-msgid "Batch %d of 3"
+msgid "Batch %d of %d"
 msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
