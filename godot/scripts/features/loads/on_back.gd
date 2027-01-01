@@ -39,6 +39,9 @@ static func hang(on: Node2D) -> OnBack:
 func _init() -> void:
 	centered = false
 	straps.centered = false
+	# Lit at night as whoever carries it.
+	material = Npc.rim_material()
+	straps.material = material
 	add_child(_steam)
 
 

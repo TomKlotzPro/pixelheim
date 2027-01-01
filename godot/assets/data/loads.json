@@ -1,7 +1,7 @@
 {
   "about": "What doesn't fit in the satchel, and is carried on the back for pay (Loads). `count` of them stand on the square each morning, on the cells of `spots`, left to right. A kind: how it is carried, said in a handful of words (`how`), what chips it (`breaks`: a roll, a blow, a fall in a fight, a swing into something) and the share of its pay a chip costs (`loses`), the pace it leaves the hero (`pace`), whether it cools by the step, what it gets down for (`likes`: kinds of ground). A load: what it is (`thing`: loads.png's), its kind, who sends it and whom it is for, what the book says of it (`says`), the word pinned to it (`line`), what it pays at the Hamlet (`pays`, a tenth more an age; `far`: near 25 to 40, the next region 60 to 90, far 120 to 180, over the sea 250), what is said as it arrives whole or the worse for the road (`whole`, `hurt`), the noise it makes (`word`, `sound`), what is in it if it is opened (`inside`), what they say on the way (`talk`), the cells of the shortest walk there (`walk`, for what cools), the one it comes after (`after`), and where it stands for good (`stays`), not for the day.",
   "count": 3,
-  "spots": [[41, 21], [45, 21], [48, 21]],
+  "spots": [[45, 21], [48, 21], [50, 22]],
   "grows": 0.1,
   "waits": "For %s, %s. %d gold and a thanks.",
   "full": "Your back is taken. One at a time.",
@@ -267,6 +267,7 @@
       "line": "It's for fog. It doesn't ring unless you fall over. So don't.",
       "whole": "Once for fog, twice for fire, three times for Ola.",
       "hurt": "It has a flat note in it now. I've filed it. Under \"Fog, moods of\".",
+      "stays": {"mapId": "saltmere", "x": 35, "y": 20},
       "sound": "bell_ring"
     },
     {
@@ -282,6 +283,7 @@
       "whole": "Company at last. They talk all day, and not one of them wants to cross.",
       "hurt": "They're in a mood. So am I. We'll get on.",
       "word": "Bzzz!",
+      "stays": {"mapId": "mirefen", "x": 30, "y": 28},
       "sound": "hum"
     },
     {
@@ -326,6 +328,7 @@
       "line": "A bath, for the pass. Eleven winters, and they've never had one. You'll notice.",
       "whole": "Hot water. In the snow. Gunnar will have to take his hat off.",
       "hurt": "It's dented. So is Gunnar. They'll fit.",
+      "stays": {"mapId": "frostgate", "x": 43, "y": 40},
       "sound": "forge_ring"
     },
     {

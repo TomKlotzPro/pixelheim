@@ -132,15 +132,25 @@ func test_it_pays_more_as_the_village_grows_and_is_thanked_for() -> void:
 	assert_false(Loads.on_map("town", state).has(Vector2i(30, 20)), "eaten")
 
 
-func test_ola_keeps_her_clock() -> void:
+## The clock in Ola's house, the bell at the harbour: seen where they were handed over
+## that day, and in their place, on open ground, for good.
+func test_a_few_are_there_for_good() -> void:
 	var state := _state()
-	Loads.take("clock", state)
-	Loads.bring("clock", "saltmere", Vector2i(10, 10), state)
-	assert_eq(Loads.on_map("saltmere", state).keys(), [Vector2i(10, 10)], "beside her that day")
+	var kept := Loads.all().filter(func(each: Dictionary) -> bool: return each.has("stays"))
+	assert_gt(kept.size(), 1)
+	for each: Dictionary in kept:
+		Loads.take(each["id"], state)
+		Loads.bring(each["id"], "town", Vector2i(30, 20), state)
+		assert_eq(Loads.on_map("town", state)[Vector2i(30, 20)]["id"], each["id"], "beside them that day")
 	state.world.steps += DayNight.DAY_CYCLE_STEPS * 30
-	assert_eq(Loads.on_map("saltmere", state), {} as Dictionary[Vector2i, Dictionary])
-	assert_eq(Loads.on_map("home_nets", state).values()[0]["id"], "clock", "in her house for good")
-	assert_true(Ways.open_ground(MapData.load_tiered("home_nets", [], 1), Loads.on_map("home_nets", state).keys()[0]))
+	assert_false(Loads.on_map("town", state).has(Vector2i(30, 20)))
+	for each: Dictionary in kept:
+		var place: Dictionary = each["stays"]
+		var at := Vector2i(int(place["x"]), int(place["y"]))
+		assert_eq(Loads.on_map(place["mapId"], state)[at]["id"], each["id"], "there for good")
+		for age in range(1, Town.MAX_TIER + 1):
+			assert_true(Ways.open_ground(MapData.load_tiered(place["mapId"], Town.projects_through(age), 1), at), "%s, age %d: on open ground" % [each["id"], age])
+		assert_false(Npcs.on_map(place["mapId"], Town.MAX_TIER, []).any(func(npc: Dictionary) -> bool: return at == Vector2i(int(npc["x"]), int(npc["y"]))), "%s: in nobody's place" % each["id"])
 
 
 func test_nothing_is_lost_in_a_save() -> void:
@@ -170,3 +180,4 @@ func test_the_three_have_their_places_by_the_box() -> void:
 			assert_false(at in taken, "age %d: %s is somebody's" % [age, at])
 			assert_true(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.is_walkable(at + side)), "age %d: %s, from beside it" % [age, at])
 			assert_ne(at, Post.box_cell())
+			assert_false(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.portals.has(at + side)), "age %d: %s is no doorstep" % [age, at])

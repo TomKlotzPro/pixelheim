@@ -35,6 +35,7 @@ static func off(at_world: World, what: String, to: Vector2i) -> Runaway:
 	out.world = at_world
 	out.thing = what + "_runs"
 	out.centered = false
+	out.material = Npc.rim_material()
 	out.offset = -WorldArt.foot(OnBack.FAMILY, out.thing)
 	out.position = feet(at_world.player)
 	out._to = LoadsLayer.foot(to)
