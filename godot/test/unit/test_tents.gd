@@ -17,7 +17,7 @@ const CAMPS := {
 	"traveller": ["ash_4", "forest_1", "forest_3", "marsh_3", "deep_4", "coast_1", "coast_3", "road_1", "road_2", "road_3"],
 	"traveller_snow": ["frost_1", "frost_2"],
 }
-const FRIENDS := ["sela", "mabel", "iva", "fair_teal", "fair_red", "crown", "crown_blue", "crown_green", "crown_plum"]
+const FRIENDS := ["sela", "mabel", "iva", "fair_teal", "fair_red", "crown", "crown_letter", "crown_blue", "crown_green", "crown_plum"]
 const TILE := MapView.TILE
 
 var _steps: float

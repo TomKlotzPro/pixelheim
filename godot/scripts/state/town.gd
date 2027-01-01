@@ -857,9 +857,14 @@ static func egg() -> Dictionary:
 	return _data()["egg"]
 
 
-## Who the crown can hire, and what their rounds find (Guard).
+## Who can be hired to guard the village, and what their rounds find (Guard).
 static func guard() -> Dictionary:
 	return _data()["guard"]
+
+
+## The hero's share of the village's purse (Share).
+static func share() -> Dictionary:
+	return _data()["share"]
 
 
 ## The great works the crown can order (Royal).

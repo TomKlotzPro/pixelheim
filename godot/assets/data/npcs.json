@@ -51,7 +51,9 @@
         "court:mother:tea": "I had tea with Serra's mother. She has told me to sit up straight. Me. I've not enjoyed myself so much in years.",
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
         "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it.",
-        "freed": "One more road nobody has to be afraid of. I remember when there weren't any."
+        "freed": "One more road nobody has to be afraid of. I remember when there weren't any.",
+        "desk:grass:sign": "A signpost, for fourteen steps of grass. Nobody has got lost yet. Odo checks.",
+        "desk:grass:scarecrow": "Somebody has given him a scarf. I'm not saying who. It's mine."
       },
       "smiles": [
         "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
@@ -136,7 +138,9 @@
         "rank": "{title}. Hm. Titles are heavy. Come and sit when you want to put it down for a while.",
         "court:wardrobe:stays": "People hang their grudges up now, instead of dropping them. It's tidier. I've given them a peg each.",
         "hunt": "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later.",
-        "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
+        "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse.",
+        "desk:bees:stay": "They hum a little flat. I've decided not to mention it.",
+        "desk:bees:home": "It's quiet again. (She listens.) ...It's a bit too quiet."
       },
       "forgetting": {"ask": "What would you put down, courier?", "askFree": "What would you put down, courier? The first time is on the shrine."},
       "seasonLines": {
@@ -204,7 +208,11 @@
         "hunt": "So {beast} is gone. One less thing on the roads. I'll still stay on the roads.",
         "lamp": "A lamp on the post road. Now you can see the wolves coming. I'd rather not, but it's a start.",
         "fall:marsh": "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone.",
-        "festival": "You won the ring toss? Good. The barker owes me three throws from last year. And a pie."
+        "festival": "You won the ring toss? Good. The barker owes me three throws from last year. And a pie.",
+        "desk:bucket:own": "My bucket came back cold this morning. I nearly didn't know it.",
+        "desk:bucket:fill": "The trough's full every morning, and it's WARM. I wonder who it can be. (She winks. Badly.)",
+        "desk:bees:stay": "My bees go up to the shrine and come home very calm. The honey's calm, too.",
+        "desk:bees:home": "Marigolds! They came straight home. They didn't even finish their prayers."
       },
       "seasonLines": {
         "spring": [
@@ -336,7 +344,9 @@
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
         "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle.",
         "joined:greyhold": "Greyhold's joined us. I asked what they eat up there. Standing up, they said. I'd to sit down.",
-        "freed": "I'd have gone with them. I had my coat on. Then somebody mentioned cheese."
+        "freed": "I'd have gone with them. I had my coat on. Then somebody mentioned cheese.",
+        "desk:rail:wood": "I'm paid up till spring. I've never leant so easy.",
+        "desk:rail:bench": "It's a good bench. A bit low, for leaning."
       },
       "linesWhen": [
         {
@@ -444,7 +454,9 @@
         "grudge": "You got your gold back off {name}, and more! It must be heavy. Put it down. Here, say. On the counter.",
         "catch": "{catch}, {size}! I'd have paid you by the inch. ...I'd have done the measuring, mind.",
         "lantern": "Every lamp on the Reach, lit by a dragon, free of charge. FREE. I had to sit down.",
-        "freed": "Do you know what comes down a free road? Customers. And Barker Jory. You can't have everything."
+        "freed": "Do you know what comes down a free road? Customers. And Barker Jory. You can't have everything.",
+        "desk:grass:sign": "Have you seen my SIGN? People come in just to ask where it points!",
+        "desk:grass:scarecrow": "They all say good morning to the scarecrow. Nobody says it to ME!"
       },
       "skyLines": {
         "rain": "Rain! Nobody hurries away from a counter in the rain. Browse. Drip. Take your time.",
@@ -532,7 +544,9 @@
         "court:anvil:mattress": "It bounces. (She shows you. The hammer comes back.) ...My shoulder hasn't been this good in years.",
         "court:anvil:strings": "I strike, and it rings over there. I've started doing tunes. Tell no one.",
         "grudge": "You took your gold back off {name}? Good. Spend it on a helmet.",
-        "choice:brann_goblin:hire": "A goblin digging for Blackiron, in a hat. If he digs straight, I'll make him a better hat."
+        "choice:brann_goblin:hire": "A goblin digging for Blackiron, in a hat. If he digs straight, I'll make him a better hat.",
+        "desk:bucket:own": "Don't touch the bucket. ...You may touch it. Once.",
+        "desk:bucket:fill": "What trough? I was asleep."
       },
       "skyLines": {
         "rain": "Rain. Good for the bucket, bad for steel. Dry yours. With a rag. Not your sleeve.",
@@ -605,7 +619,9 @@
         "court:anvil:mattress": "Not a rattle all day, child. It's so quiet I can hear the trout. ...I preferred the hammer.",
         "court:anvil:strings": "She thinks I can't tell it's a tune, child. I've put the wine-red one lower. It was flat.",
         "catch": "{catch}, {size}! And you didn't bring me the liver. ...We'll say you forgot.",
-        "lantern": "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
+        "lantern": "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud.",
+        "desk:steam:river": "She's taken her wool to the river. It's very quiet under my window. I've opened it again. Nothing.",
+        "desk:steam:green": "My best fog, sold by the yard. I ought to ask for a share. I'd only spend it on toads."
       },
       "skyLines": {
         "rain": "Rainwater, child, and it's free! I've every jar I own out in it. Mind the jars.",
@@ -700,7 +716,9 @@
         "choice:brann_goblin:hire": "A goblin at Blackiron, with a job and a hat! Good. Everyone does better with a hat.",
         "lantern": "Every lamp on the Reach at once! Nobody went to bed. I sold no beds at all and I've never been so glad.",
         "joined:saltmere": "Saltmere's ours now! There's fish pie on the board. There always was. Now it's official.",
-        "freed": "The company came in for supper. There's no soup left. I'm not sure about the spoons."
+        "freed": "The company came in for supper. There's no soup left. I'm not sure about the spoons.",
+        "desk:rail:wood": "He's brought so much wood that I can't see the rail any more. He leans on the wood.",
+        "desk:rail:bench": "He mended the rail. Then he sat down to look at it. That was Tuesday."
       },
       "skyLines": {
         "rain": "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In that order.",
@@ -838,7 +856,9 @@
         "wayside:bard_rhyme": "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either.",
         "outfit": "The whole {set}, every piece, and it fits! I'd take the hem up a finger. Don't tell whoever made it.",
         "hunt": "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far.",
-        "project": "A banner for {project}, then. I weave a banner for everything. Ask the mayor."
+        "project": "A banner for {project}, then. I weave a banner for everything. Ask the mayor.",
+        "desk:steam:river": "White wool, and it's stayed white. I keep going down to look.",
+        "desk:steam:green": "Everybody wants the green. They ask me for the secret. It's soup."
       },
       "linesByTier": {
         "3": ["The fountain brought buyers from the valley. My looms can't keep up.", "A village that pays its own way became a town that pays its weavers."],
@@ -1049,7 +1069,9 @@
         "settler": "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come.",
         "wish": "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to.",
         "joined:frostgate": "The Frostgate's ours! Does that mean the snow's ours? Can we have some down here?",
-        "freed": "Did you win? Did they run? Did anybody fall in anything?"
+        "freed": "Did you win? Did they run? Did anybody fall in anything?",
+        "desk:kite:turns": "It's your turn on Thursday! I wrote you in. Well, Nell wrote you in.",
+        "desk:kite:two": "We raced them! Mine won. Nell's was only HIGHER."
       },
       "seasonLines": {
         "spring": [
@@ -1099,7 +1121,9 @@
         "court:wardrobe:home": "Pip says he lives in the wardrobe on the green. He doesn't. I knocked.",
         "court:wishes:leave": "Forty-two coins in the fountain. I count them every day. Pip's isn't one of them. Pip's was a button.",
         "settler": "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first.",
-        "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
+        "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked.",
+        "desk:kite:turns": "Pip's had his turn. And his other turn. It's all on the slate.",
+        "desk:kite:two": "Pip's goes faster. Downwards."
       },
       "seasonLines": {
         "spring": [
@@ -1701,12 +1725,20 @@
           "reports": true,
           "name": "Captain Fenwick",
           "wander": false,
+          "village": {
+            "x": 39,
+            "y": 10,
+            "lines": [
+              "A red cloak again. I went through the pockets first. No orders. No holes, either.",
+              "I asked where the barracks were. The mayor showed me a shed. I've slept in cells. It's a very good shed."
+            ]
+          },
           "once": [
             {
               "id": "realm_map",
               "when": [{"kind": "guards", "count": 2}],
               "until": {"kind": "seen", "sceneId": "realm_map"},
-              "line": "I've put pins in the great map, Majesty. It's in the hall, behind the council table. Every pin is somebody who ought to be elsewhere."
+              "line": "I've put pins in the great map, Majesty. It's in the hall, by the council table. Every pin is somebody who ought to be elsewhere."
             }
           ],
           "linesWhen": [
@@ -2027,7 +2059,8 @@
       "name": "Odd",
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:twins"},
-      "minTownTier": 4,
+      "minTownTier": 3,
+      "village": {"x": 38, "y": 20},
       "lines": ["Halt! Who goes...", "My brother says the other half."],
       "deedLines": {"freed": "Did you hear the report? I wrote half of it."}
     },
@@ -2040,7 +2073,8 @@
       "name": "Even",
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:twins"},
-      "minTownTier": 4,
+      "minTownTier": 3,
+      "village": {"x": 42, "y": 20},
       "lines": ["...there? Oh. Good morning, Majesty.", "I never get to start one."],
       "deedLines": {"freed": "I wrote the other half. It's the half with the full stops."}
     },
@@ -2053,15 +2087,16 @@
       "name": "Nan",
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:nan"},
-      "minTownTier": 4,
+      "minTownTier": 3,
+      "village": {"lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight. There. You're taller than your letters."]},
       "lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight, Majesty. There. That's a crown."],
       "deedLines": {"freed": "I count the company out and I count it back in. Last time there was one too many. He's a baker. He likes the walk."}
     },
     {
       "id": "guard_john",
       "mapId": "town",
-      "x": 36,
-      "y": 4,
+      "x": 42,
+      "y": 8,
       "sprite": "guard_john",
       "name": "Little John",
       "once": [

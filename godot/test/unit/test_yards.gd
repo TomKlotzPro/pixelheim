@@ -34,7 +34,15 @@ static func _towns() -> Array[Dictionary]:
 		var given: Array[String] = [Royal.GARDENS]
 		for hearing: Dictionary in Town.court()["hearings"]:
 			given.append(Court.key(hearing["id"], hearing["options"][nth]["id"]))
-		given.append_array([Royal.YARD, "statue_of_the_five"])
+		# The right hand's small quarrels, in the Village where they begin as in the City.
+		var settled: Array[String] = []
+		for case: Dictionary in Desk.data()["cases"]:
+			settled.append(Desk.key(case["id"], case["options"][nth]["id"]))
+		out.append(_town(2, settled))
+		# And the guardhouse, from the Town on.
+		settled.append(Guard.HOUSE)
+		out.append(_town(3, settled))
+		given.append_array(settled + [Royal.YARD, "statue_of_the_five"])
 		# And with every tale told, by its first answers, then by its last.
 		for tale in Tales.all():
 			given.append(Tales.KEY + tale["id"])

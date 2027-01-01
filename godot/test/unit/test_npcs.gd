@@ -406,6 +406,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"joined":
 					# A place that is the crown's now (Realm).
 					assert_false(Realm.place(of).is_empty(), where)
+				"desk":
+					# What the right hand settled at the small desk (Desk).
+					assert_true(Desk.answers().has("desk:" + of), where)
 				"court":
 					# What the crown decided (Court).
 					assert_true(Court.answers().has("court:" + of), where)

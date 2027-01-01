@@ -114,9 +114,12 @@ func test_whoever_lives_there_is_in_one_place() -> void:
 				continue
 			var known := _known(row["who"])
 			assert_false(known.is_empty(), "%s: %s is somebody" % [id, row["who"]])
-			assert_eq(lives.get(row["who"], id), id, "%s has one home" % row["who"])
-			lives[row["who"]] = id
-			var places := [known.get("mapId", ""), known.get("home", {}).get("mapId", "town" if known.has("home") else "")]
+			# The captain has two lives: Greyhold's, and the post he is hired for.
+			var hired: String = known.get("hired", {}).get("as", {}).get("mapId", "")
+			var life: String = row["who"] + ("@" + Homes.outside(id) if hired != "" else "")
+			assert_eq(lives.get(life, id), id, "%s has one home" % life)
+			lives[life] = id
+			var places := [known.get("mapId", ""), known.get("home", {}).get("mapId", "town" if known.has("home") else ""), hired]
 			assert_has(places, Homes.outside(id), "%s lives where %s stands" % [row["who"], id])
 
 
@@ -180,7 +183,14 @@ func test_who_is_in_for_the_night() -> void:
 	assert_false(Folk.gone_in(maren, "town"), "out by day")
 	GameState.world.steps = 15 * 60.0
 	assert_true(Homes.has_bed("elder", "town"))
-	assert_false(Homes.has_bed("greyhold_fenwick", "town"), "hired for the castle's gate, the sergeant doesn't go home to Greyhold")
+	# The guard sleeps in its guardhouse; at the castle it is up all night.
+	var nan := _known("guard_nan")
+	var house: Dictionary = GameState.settlement.house
+	GameState.settlement.house = {"owned": true, "tier": 2}
+	assert_true(Folk.gone_in(nan, "town"), "in the village the guard goes in")
+	GameState.settlement.house = {"owned": true, "tier": Crowning.CASTLE}
+	assert_false(Folk.gone_in(nan, "town"), "at the castle it stays at its post")
+	GameState.settlement.house = house
 	assert_eq(Folk.gone_in(maren, "town"), "elder" not in Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post), "in by night, unless somebody waits on her")
 	assert_false(Folk.gone_in(_known("shopkeeper"), "town"), "a keeper keeps their counter")
 	var abed: Array = Homes.folk("town_maren", [maren], 23 * 60).filter(func(who: Dictionary) -> bool: return who["id"] == "elder")

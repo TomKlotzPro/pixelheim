@@ -7,7 +7,7 @@
     {"tier": 4, "name": "City", "blurb": "A city, with full houses and flowers nobody asked for.", "brings": "flowers, and 20% more for all you sell"}
   ],
   "standings": {
-    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it (`gives`); whoever has the power asks Standing.may.",
+    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. Then he hands over the `thing` (`art`, things' named_...; it hangs at their home ever after, interiors.json), and one sentence says what it `lets` them do. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it (`gives`); whoever has the power asks Standing.may.",
     "square": {
       "mayor": [40, 26],
       "hero": [40, 28],
@@ -19,6 +19,9 @@
         "town": 1,
         "house": 0,
         "name": "one of Pixelheim's own",
+        "art": "page",
+        "thing": "The page out of the ledger, with \"passing through\" crossed out.",
+        "lets": "You may have a house here now. And people will ask you for a hand.",
         "said": "You're one of us now.",
         "word": "Mayor Aldric: \"The ledger said 'passing through'. I've crossed it out. Twice, so it holds. Take a house here, and the day we're a village I'll want a right hand.\""
       },
@@ -26,6 +29,9 @@
         "town": 2,
         "house": 1,
         "name": "the mayor's right hand",
+        "art": "key",
+        "thing": "The key of a small desk.",
+        "lets": "The small quarrels come to you first. So does a share of the village's purse.",
         "said": "You're the mayor's right hand now.",
         "word": "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we're a town, the council will want a head. One with a cottage, mind.\""
       },
@@ -33,6 +39,9 @@
         "town": 3,
         "house": 2,
         "name": "head of the council",
+        "art": "whistle",
+        "thing": "The captain's whistle.",
+        "lets": "There's no captain yet. You may hire one, and send a guard to the small camps.",
         "said": "You're the head of the council now.",
         "word": "Mayor Aldric: \"The council voted: eleven hands and a paw. The dog insisted. A city, now, would want a boss. And a boss wants a manor.\""
       },
@@ -40,6 +49,9 @@
         "town": 4,
         "house": 3,
         "name": "the boss of Pixelheim",
+        "art": "ledger",
+        "thing": "The big ledger, with a plan slipped inside it.",
+        "lets": "The whole company is yours to send, and the great works yours to order.",
         "said": "You're the boss of Pixelheim now.",
         "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\"",
         "housed": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. And now a castle. I'm going to need a longer form.\""
@@ -1007,8 +1019,22 @@
       }
     ]
   },
+  "share": {
+    "about": "The hero's part of the village's purse (Share): the morning after a day somebody thanked them, a purse on their doormat. `by_rank`: what a day is worth at each of the standings' ranks (5 the crown, 6 a country), `place` more for each place that joined; `most`: how many days' worth can lie there. `labels`: what is written on it.",
+    "by_rank": [0, 0, 10, 60, 150, 300, 500],
+    "place": 25,
+    "most": 3,
+    "labels": [
+      "On the label: \"Your share. I counted it four times.\"",
+      "On the label: \"With thanks from Pixelheim. Please return the string.\"",
+      "On the label: \"For yesterday. One of them is a button. Keep the button.\"",
+      "On the label: \"The council voted. The goat abstained.\"",
+      "On the label: \"Signed for in your absence, by me, twice.\"",
+      "On the label: \"If you find this at the goat's, it was yours.\""
+    ]
+  },
   "guard": {
-    "about": "The crown's guard (Guard), signed for at the council table in the castle's hall (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
+    "about": "The guard (Guard), signed for at the council table, in the town's hall until there is a castle (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`), `village` the one before the castle; `needs`, the power they wait for when it isn't the guard's own (Standing.may). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
     "each": 40,
     "report": "The night's round, Majesty: %d gold, and %s",
     "hires": [
@@ -1017,7 +1043,8 @@
         "who": ["greyhold_fenwick"],
         "name": "Fenwick, captain",
         "post": "By the castle's door",
-        "cost": 1500,
+        "village": "By the guardhouse",
+        "cost": 600,
         "words": "They threw him in the cells for asking where the pay went. This time he counts it.",
         "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing.",
         "leans": ["fair"]
@@ -1027,7 +1054,8 @@
         "who": ["guard_odd", "guard_even"],
         "name": "Odd and Even",
         "post": "Either side of the castle's door",
-        "cost": 2400,
+        "village": "Either side of the town hall's door",
+        "cost": 1200,
         "words": "Two guards for the price of two. One starts the sentence, the other ends it.",
         "line": "Odd and Even are at your door. Nobody can tell which is which. They've stopped trying."
       },
@@ -1036,7 +1064,7 @@
         "who": ["guard_nan"],
         "name": "Nan",
         "post": "At the well",
-        "cost": 900,
+        "cost": 500,
         "words": "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back.",
         "line": "Nan has taken the well. She brought her knitting.",
         "leans": ["goose"]
@@ -1045,8 +1073,9 @@
         "id": "john",
         "who": ["guard_john"],
         "name": "Little John",
+        "needs": "company",
         "post": "At the village's gate",
-        "cost": 2200,
+        "cost": 1800,
         "words": "Told to hold the gate, he took it off its hinges to hold it properly.",
         "line": "Little John is holding the gate. He'd like to know until when."
       },
@@ -1054,8 +1083,9 @@
         "id": "wick",
         "who": ["guard_wick"],
         "name": "Young Wick",
+        "needs": "company",
         "post": "The night's round",
-        "cost": 1200,
+        "cost": 900,
         "words": "Never once on time of a morning, like his grandfather. So he gets the night, and a lantern.",
         "line": "Young Wick starts tonight. He's already late."
       }
@@ -1071,11 +1101,12 @@
     ]
   },
   "royal": {
-    "about": "The crown's great works (Royal), ordered at the council table beside the guard: paid once, there from that day on, kept among the settlement's projects.",
+    "about": "The great works (Royal), ordered by the boss of Pixelheim at the council table beside the guard: paid once, there from that day on, kept among the settlement's projects. `village`: what one is called until there is a crown.",
     "works": [
       {
         "id": "royal_road",
         "name": "The Royal Road",
+        "village": {"name": "The Great Road"},
         "where": "Every road of the Reach",
         "cost": 9000,
         "pace": 1.25,
@@ -1096,6 +1127,11 @@
       {
         "id": "royal_walls",
         "name": "The Crown's Colours",
+        "village": {
+          "name": "Pixelheim's Colours",
+          "words": "A white letter on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard.",
+          "line": "The banners are up. One of the letters was sewn on upside down. Nobody dares say which."
+        },
         "where": "All round the walls",
         "cost": 4000,
         "watch": 20,
@@ -1115,6 +1151,7 @@
       {
         "id": "royal_gardens",
         "name": "The Royal Gardens",
+        "village": {"name": "The Gardens"},
         "where": "On the lawn by the square",
         "cost": 7000,
         "words": "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn.",

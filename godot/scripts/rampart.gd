@@ -69,7 +69,8 @@ static var _unrimmed: ShaderMaterial
 
 
 static func _banner(map_id: String, cell: Vector2i, flag: String) -> String:
-	return BANNER + ("_sewn_wrong" if flag == "red_crown" and SEWN_WRONG.get(map_id) == cell else "_" + flag)
+	var wrong: String = {"red_crown": "_sewn_wrong", "red_letter": "_sewn_wrong_letter"}.get(flag, "")
+	return BANNER + (wrong if wrong != "" and SEWN_WRONG.get(map_id) == cell else "_" + flag)
 
 
 ## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":

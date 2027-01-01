@@ -518,7 +518,7 @@ func play_reveals(redraws := false, asked := false) -> void:
 			"home":
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
-				stops.append(Standing.stop(int(key)))
+				stops.append_array(Standing.stops(int(key), NameScene.new(world, int(key))))
 			"road":
 				stops.append(Standing.road(key))
 			"post":

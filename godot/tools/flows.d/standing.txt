@@ -11,3 +11,6 @@ standing-over | --map town --town-tier 2 --house-tier 1 --hunted hollow_captain 
 standing-post | --map town --town-tier 1 --day 3 --hour 11:00 standing --keys e,e --wait 3 --lang en | tour=A post box goes up on the square\. | town story post
 standing-road | --map town --town-tier 2 --house-tier 1 --seen standing:1 --day 3 --hour 11:00 standing --keys e --wait 2 --lang en | tour=The river bridge is being mended\. | town story
 standing-roads | --map town --town-tier 3 --house-tier 2 --seen standing:2 --day 3 --hour 11:00 standing --keys e --wait 2 overflow --lang en | tour=A crew is digging out the Frostgate road\. overflow=0 | town story
+# Then what comes with the name goes from the mayor's hand to the hero's, and one line says what it lets them do.
+standing-given | --map town --town-tier 2 --house-tier 1 --day 3 --hour 11:00 standing --keys e,wait --wait 1.5 --lang en | open=reveal_screen standing=2 heard by 10: The key of a small desk\. | town story
+standing-over | --map town --town-tier 2 --house-tier 1 --day 3 --hour 11:00 standing --keys e,wait,e,wait --wait 1.5 --lang en | open=none standing=2 | town story

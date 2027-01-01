@@ -1,0 +1,3 @@
+# The share's harness flags: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--share | <days> | so many days' worth of the village's purse wait on the hero's doormat (Share; 3 at most); the report's share=
