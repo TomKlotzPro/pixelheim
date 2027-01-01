@@ -336,6 +336,13 @@ func test_no_two_planned_floors_open_in_the_same_room() -> void:
 		seen[key] = map_id
 
 
+func test_nobody_arrives_behind_a_pillar() -> void:
+	for map_id: String in PLANNED:
+		var map: MapData = Depths.plan(map_id)["map"]
+		for down in range(1, DungeonFloor.PILLAR_HIDES + 1):
+			assert_false(DungeonLook.is_pillar(map.grid, map.spawn + Vector2i(0, down)), "%s, %d below" % [map_id, down])
+
+
 func test_the_entrance_keeps_its_stair_and_lights_and_leaves_the_floor_beyond_as_it_was() -> void:
 	for map_id: String in PLANNED:
 		var plan := Depths.plan(map_id)

@@ -6,8 +6,9 @@ extends Node2D
 ## to softly, stopping when it stirs, the lantern can be taken; then the hall
 ## goes dark, two blue lights open, the gallery comes down, and the only way
 ## on is Aske's old sledge by the way in, out through the glass gate and down
-## the mountain (SledgeWay.down). It never strikes: it breathes, and whoever
-## stands there slides back. Once it has been followed home the bed is empty.
+## the mountain (SledgeWay.down). It never strikes: it breathes, told on the
+## ice first, and whoever still stands there is frozen some and slides back.
+## Once it has been followed home the bed is empty.
 
 const TILE := 16.0
 ## Its bed before the ribs, the cells it takes, and how near the lantern is in
@@ -45,6 +46,13 @@ const LOOKS := 0.7
 const WALK := 95.0
 ## Its breath: how far one slides back.
 const BLOWS := 92.0
+## Awake: how near it stops to breathe, how long that is told, how far and wide
+## it goes, the share of their health it takes, and the rest before the next.
+const BREATHES := 58.0
+const TOLD_S := 1.0
+const BREATH := Vector2(112, 52)
+const FREEZES := 0.14
+const RESTS_S := 1.3
 const DARK := Color(0.1, 0.12, 0.23)
 
 var view: MapView
@@ -105,6 +113,13 @@ func _ready() -> void:
 	_shut(Vector2i(18, 13))
 
 
+## Who falls in there wakes elsewhere, and without the lantern: it is still
+## Rimefang's.
+func _exit_tree() -> void:
+	if world != null and is_instance_valid(world.player):
+		SledgeWay.puts_down(world.player)
+
+
 ## `cell` stood on by something: nobody walks there.
 func _shut(cell: Vector2i) -> Node:
 	view.data.covered[cell] = true
@@ -119,7 +134,11 @@ static func on(at: MapView) -> SledgeHall:
 func _physics_process(delta: float) -> void:
 	if world == null:
 		world = get_tree().current_scene as World
-	if world == null or world.view != view or world.player == null or _busy:
+	if world == null or world.view != view or world.player == null:
+		return
+	if stage == "up":
+		SledgeWay.hunted(world)
+	if _busy or world.player.dead:
 		return
 	var hero := world.player.global_position
 	var went := 0.0 if _was == Vector2.INF else hero.distance_to(_was) / delta / WALK
@@ -150,6 +169,36 @@ func _listen(hero: Vector2, went: float, delta: float) -> void:
 		_sigh(true)
 
 
+## Awake, and near enough: it draws its breath, where that will go is marked,
+## and who is still there has it.
+func _breathe_on(hero: Vector2) -> void:
+	_busy = true
+	var mouth := _beast.position + Vector2(0, -6)
+	var toward := mouth.direction_to(hero)
+	var shape := Telegraph.band(mouth, hero, BREATH.x, BREATH.y)
+	_beast.pose("look", 1)
+	Telegraph.mark(world, shape, TOLD_S, Callable(), true)
+	await _wait(TOLD_S)
+	_beast.pose("breath", 0)
+	var puffs := create_tween()
+	for n in 6:
+		puffs.tween_callback(func() -> void:
+			_beast.pose("breath", n % 2)
+			for k in 4:
+				world.fx.dust(mouth + toward * (16.0 + 15.0 * n) + toward.orthogonal() * randf_range(-20, 20)))
+		puffs.tween_interval(0.06)
+	var player := world.player
+	if not player.dead and not player.health.invulnerable and not player.moves.dodge_iframes and Geometry2D.is_point_in_polygon(player.global_position, shape):
+		player.health.take_hit(ceili(float(GameState.hero.stats["maxHp"]) * FREEZES), mouth, null, true, false)
+		if not player.dead:
+			_sigh(false)
+			await _wait(0.7)
+	else:
+		Sound.play("cast_ice")
+	await _wait(RESTS_S)
+	_busy = false
+
+
 ## It breathes out, and whoever stands there slides back over the ice.
 func _sigh(asleep: bool) -> void:
 	_busy = true
@@ -174,7 +223,7 @@ func _sigh(asleep: bool) -> void:
 			world.messages.flash(Text.t("It sighs in its sleep, and you slide back across the hall. Softly, then."))
 			_beast.pose("sleeps", ASLEEP)
 			heard = 0.0
-		_busy = false)
+			_busy = false)
 
 
 ## What E does where the hero stands: whether anything.
@@ -268,17 +317,15 @@ func _wait(seconds: float) -> void:
 ## Up, and after the light, no faster than somebody very stiff: near enough,
 ## it breathes.
 func _come(hero: Vector2, delta: float) -> void:
-	SledgeWay.hunted(world)
 	var way := hero - _beast.position
 	_beast.turn(way.x < 0.0)
 	_breath += delta
-	if way.length() > 58.0:
+	if way.length() > BREATHES:
 		var to := _beast.position + way.normalized() * 30.0 * delta
 		_beast.position = SLEDGE + SLEDGE.direction_to(to) * maxf(KEEPS_OFF, SLEDGE.distance_to(to))
 		_beast.pose("run", int(_breath * 5.0) % 6)
 	else:
-		_beast.pose("breath", int(_breath * 6.0) % 2)
-		_sigh(false)
+		_breathe_on(hero)
 
 
 ## Onto the sledge, over the ice, and out through the glass.

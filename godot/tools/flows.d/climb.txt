@@ -5,8 +5,8 @@ climb-first | --map frostgate --climb 0 --flame 1 --at 26,44 --day 3 --hour 14:0
 # With no flame in the lantern a cairn stays cold, and E says why.
 climb-cold | --map frostgate --climb 1 --flame 0 --at 25,35 --day 3 --hour 14:00 --keys w,e,wait --wait 0.3 | climb=1/6.flame.0.00.* open=none | story field
 # A gust carries whoever stands in the open three or four cells back down the road, and nobody in the lee of a rock.
-climb-gust | --screenshot alone --map frostgate --climb 2 --flame 1 --at 38,26 --day 3 --hour 14:00 --gust west --wait 2.8 | climb=2/6.*.open.carried.[34]\.\d | field
-climb-lee | --screenshot alone --map frostgate --climb 1 --flame 1 --at 33,35 --day 3 --hour 14:00 --gust west --wait 2.8 | climb=1/6.flame.1.00.cold.0.00.lee.carried.0.0 | field
+climb-gust | --screenshot alone --map frostgate --climb 2 --flame 1 --at 38,26 --day 3 --hour 14:00 --gust west --wait 3.9 | climb=2/6.*.open.carried.[34]\.\d | field
+climb-lee | --screenshot alone --map frostgate --climb 1 --flame 1 --at 33,35 --day 3 --hour 14:00 --gust west --wait 3.9 | climb=1/6.flame.1.00.cold.0.00.lee.carried.0.0 | field
 # The wind has a flame that was all but out; the last cairn's fire gives another.
 climb-out | --screenshot alone --map frostgate --climb 2 --flame 0.02 --at 38,26 --day 3 --hour 14:00 --wait 2 | climb=2/6.flame.0.00.* next=.* | field
 climb-again | --screenshot alone --map frostgate --climb 2 --flame 0 --chill 0.9 --at 25,36 --day 3 --hour 14:00 --wait 2 | climb=2/6.flame.1.00.cold.0.00.* | field

@@ -97,3 +97,25 @@ func test_a_gust_is_the_same_each_time_and_comes_from_both_sides() -> void:
 		sides[gust["from"]] = true
 		assert_between(float(gust["lull"]), Climb.LULL.x, Climb.LULL.y)
 	assert_eq(sides.size(), 2)
+
+
+## Read as arrows, they have to be: each rag flies where the road goes next.
+func test_a_wands_rag_flies_where_the_way_goes() -> void:
+	var west: Array[Vector2i] = []
+	for x in 8:
+		west.append(Vector2i(20 - x, 30))
+	assert_eq(ClimbLayer.wand_at(west, 1), "wand_west")
+	west.reverse()
+	assert_eq(ClimbLayer.wand_at(west, 1), "wand")
+	assert_eq(ClimbLayer.wand_at([Vector2i(5, 9), Vector2i(5, 8), Vector2i(5, 7)], 0), "wand_up")
+	for i in Climb.CAIRNS.size() - 1:
+		var way := _way(Climb.CAIRNS[i] + Vector2i.DOWN, Climb.CAIRNS[i + 1] + Vector2i.DOWN)
+		for n in way.size() - ClimbLayer.WANDS:
+			var on := way[n + ClimbLayer.WANDS].x - way[n].x
+			var said := ClimbLayer.wand_at(way, n)
+			if said != "wand_up":
+				assert_eq(said, "wand_west" if on < 0 else "wand", "cairn %d, step %d" % [i, n])
+
+
+func test_a_gust_is_seen_two_seconds_before_it_blows() -> void:
+	assert_gte(Climb.TOLD_S, 2.0)

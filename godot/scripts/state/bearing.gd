@@ -190,7 +190,9 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 				lead["step"] = Text.t("%s: %s and %s") % [
 					step["text"], Text.coins(price), Catalog.item_name(lacking)]
 		"hunted":
-			_at_lair(lead, Hunts.named(when["named"]))
+			# In its lair, or where the step says it has been led.
+			if not step.has("mapId"):
+				_at_lair(lead, Hunts.named(when["named"]))
 		"seen":
 			# Maren digging for her tin (PIX-253), or at the shrine with the
 			# whole story to tell (step 8), or a letter's answer waiting to

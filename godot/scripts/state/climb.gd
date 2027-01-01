@@ -45,8 +45,9 @@ const WARM_S := 14.0
 ## What the cold at its worst takes each second, a share of their health.
 const COLD_BITES := 0.012
 ## A gust: told for so long, blown for so long, and how far it carries whoever
-## stands in the open, in cells.
-const TOLD_S := 1.1
+## stands in the open, in cells. Told long enough to be seen coming, by
+## somebody who plays without the sound, and a shelter reached.
+const TOLD_S := 2.2
 const BLOWS_S := 1.2
 const CARRIES := 3.6
 ## The seconds of plain wind between two.

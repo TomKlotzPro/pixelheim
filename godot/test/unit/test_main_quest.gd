@@ -61,8 +61,9 @@ func _names_something_real(step: Dictionary) -> void:
 			stories.append(Letters.scene_id())
 			# A letter's answer read where it waits (PIX-255: Hale's order book).
 			stories.append_array(Letters.readings().map(func(entry: Dictionary) -> String: return entry["sceneId"]))
-			# Or a scene of the last chapter: the Vault's door, the gate at night.
-			stories.append_array([Vault.FIRST_WORD, FirstLamp.SCENE])
+			# Or a scene of the last chapter: the Vault's door, the gate at night;
+			# or Rimefang led down to the lake.
+			stories.append_array([Vault.FIRST_WORD, FirstLamp.SCENE, SledgeFire.FOLLOWED])
 			assert_has(stories, when["sceneId"], "%s: one of Maren's stories, her tin, or a letter's answer" % step["id"])
 		"posted":
 			for piece_id: String in when["pieces"]:

@@ -484,6 +484,8 @@ func _ask_evening(npc: Dictionary, box: DialogueBox) -> bool:
 	box.npc = {"id": "evening", "name": npc["name"], "sprite": npc["sprite"], "lines": question["lines"]}
 	box.choices = [question["yes"], question["no"]]
 	box.replies = [question["yesLine"], question["noLine"]]
+	# One may say yes at once: Esc or the other is as near, and it costs nothing.
+	box.choice_focus = 0
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
 			FourGifts.call_everybody(GameState)

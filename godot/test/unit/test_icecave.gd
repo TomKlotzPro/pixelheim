@@ -196,6 +196,10 @@ func test_the_next_line_reads_the_plans_through_chapter_five() -> void:
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Bring Liane's lantern up from the glass hall")
 	lead = Bearing.main(state.progression, state.settlement, state.pack.items, state.world.discovered)
 	assert_eq([lead["map_id"], lead["cell"]], ["icecave_glass", Hunts.lair(Hunts.named("rimefang"))], "to Rimefang, three floors down")
+	state.mark_seen("rimefang_followed")
+	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Light Rimefang a fire by the frozen lake")
+	lead = Bearing.main(state.progression, state.settlement, state.pack.items, state.world.discovered)
+	assert_eq([lead["map_id"], lead["cell"]], ["frostgate", SledgeFire.FIRE], "where it has lain down")
 	# The arrow on each floor points at the way on down.
 	assert_eq(Bearing.way_out("icecave", "icecave_glass"), Depths.stairs("icecave")["down"]["cell"])
 	assert_eq(Bearing.way_out("icecave_lake", "icecave_glass"), Depths.stairs("icecave_lake")["down"]["cell"])
@@ -211,6 +215,13 @@ func test_a_hero_past_the_lantern_is_never_sent_back_to_the_sums() -> void:
 	_win("rimefang")
 	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "gate", "the lantern won first: on to Maren")
 	assert_false(MainQuest.is_met(MainQuest.step("sums"), state.progression, state.settlement), "the sums still there to read")
+
+
+func test_the_lantern_taken_with_the_sums_unread_leads_on_to_the_lake() -> void:
+	_chapter_four_done()
+	state.questing.deliver("frost_aske")
+	state.mark_seen("rimefang_followed")
+	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "lantern")
 
 
 func test_lianes_sums_lie_on_her_desk() -> void:

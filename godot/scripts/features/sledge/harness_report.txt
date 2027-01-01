@@ -1,4 +1,4 @@
 # The sledge's harness field: `field | says`, as the core's
 # (scripts/harness_fields/), which it joins after its head, by name; its
 # function is `field_sledge(report)` in feature.gd.
-sledge | on the glass mountain: how far down of how far, in pixels, the last gate passed, the knocks, how often out of life, the life left, who comes down with them, how long it has taken, and `down` once at its foot (4120/10140 gate 1 knocks 2 falls 0 life 74% chase 24.5s)
+sledge | on the glass mountain: how far down of how far, in pixels, the last gate passed, the knocks, how often Rimefang has caught them, how far behind it is, who comes down with them, how long it has taken, and `down` once at its foot (4120/10140 gate 1 knocks 2 falls 0 near 92 chase 24.5s)
