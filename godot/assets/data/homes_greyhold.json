@@ -3,34 +3,70 @@
   "homes": [
     {
       "id": "home_watch_west",
-      "bare": true,
       "mapId": "greyhold",
       "door": [30, 7],
       "name": "The west watch",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "watch_west",
+      "yard": {
+        "land": "grass",
+        "dusk": 0.66,
+        "court": ["setts", -9, -9, 38, 29],
+        "paving": {"0": "setts"},
+        "things": [
+          ["dummy", -1.0, 4.4],
+          ["rack_spears", -0.2, 7.0],
+          ["barrel", 0.6, 9.4],
+          ["archery_butt", -3.6, 8.4],
+          ["crates_stack", 21.4, 4.2],
+          ["barrel", 22.6, 4.4],
+          ["handcart", 22.8, 8.0],
+          ["crate", 21.2, 10.0],
+          ["lamp_post_off", 11.6, 12.6],
+          ["bench_wide", 4.4, 12.0],
+          ["sacks", 16.8, 12.6]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["rack_watch", 2, 2],
+        ["lookout", 5, 0, 2],
+        ["register", 6, 2, 8],
+        ["hourglass", 14, 2, -6],
+        ["old_cloaks", 15, 0],
+        ["brazier_cold", 16, 4, -6],
+        ["stool_warm", 9, 3, 0, -5],
+        ["table_cards", 8, 4, 0, 6],
+        ["stool_warm", 7, 5, -4, 0],
+        ["stool_warm", 11, 4, 3, 6],
+        ["stool_tipped", 11, 6, 6, 6],
+        ["arrows", 2, 8],
+        ["old_barrel", 4, 8, 2],
+        ["drum_watch", 16, 7]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_watch_west_cat",
+          "sprite": "cat",
+          "hours": [0, 24],
+          "x": 11,
+          "y": 5,
+          "face": "left",
+          "seat": [187, 86],
+          "line": "It has been its turn for some time."
+        }
+      ],
+      "sheet": "indoors_greyhold",
+      "size": [20, 11],
+      "floor": "stone",
+      "tucked": [["register", "lookout"]],
+      "reads": {
+        "table_cards": "Three hands are hopeless. The fourth, Dunn's, would have won him four coppers. He owes four.",
+        "lookout": "One sees the whole road from here, and whoever comes up it. You'd have been in good time for supper.",
+        "rack_watch": "Two spears and a broom. The broom is down in the register as a spear.",
+        "register": "A line for every hour, and every line says: nobody yet.",
+        "hourglass": "A grain falls while you watch. Nobody is relieved until the last one.",
+        "arrows": "Four hundred arrows, counted every Monday. Two of them have lost their feathers since.",
+        "drum_watch": "The alarm drum. It has been sounded once in fifty years, very softly, by somebody with four feet."
+      }
     },
     {
       "id": "home_watch_east",
