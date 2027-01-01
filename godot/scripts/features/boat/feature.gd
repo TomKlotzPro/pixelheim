@@ -19,18 +19,21 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"haze": HazeLayer.new()}
 
 
-func prompt_at(_world: World, _cell: Vector2i) -> Variant:
-	return Boat.here.figure() if _gets_in() else null
+func prompt_at(world: World, cell: Vector2i) -> Variant:
+	return Boat.here.figure() if _gets_in(world, cell) else null
 
 
 ## Hers to take out now; with somebody waiting for a lesson, a word with them first
-## (features/tale_boat).
-static func _gets_in() -> bool:
-	return is_instance_valid(Boat.here) and Boat.here.in_reach() and TaleBoat.boards(GameState) and not Tales.at(TaleBoat.ID, "lesson", GameState)
+## (features/tale_boat). What the hero faces goes before her: whoever stands there (Mute
+## Bastien, by his jetty), and the ground that itches, under the oar (features/isle_turtle).
+static func _gets_in(world: World, cell: Vector2i) -> bool:
+	return is_instance_valid(Boat.here) and Boat.here.in_reach() and TaleBoat.boards(GameState) \
+			and not Tales.at(TaleBoat.ID, "lesson", GameState) and world.folk.beside().get("cell") != cell \
+			and not (Turtle.beat(GameState) == "itch" and world.map.afoot.get(cell, false))
 
 
-func interact(_world: World, _cell: Vector2i) -> bool:
-	if not _gets_in():
+func interact(world: World, cell: Vector2i) -> bool:
+	if not _gets_in(world, cell):
 		return false
 	Boat.here.board()
 	return true
