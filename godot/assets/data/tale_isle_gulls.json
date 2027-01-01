@@ -57,7 +57,7 @@
     "day": ["Ten thousand and %d, this morning. I'd like that checked.", "They bow when you stop. It's only polite to bow back."],
     "ready": "Wait for the sun, with %d in the box?",
     "sun": "Wait for the sun",
-    "look": "Look for the others"
+    "others": "Look for the others"
   },
   "dawn": {
     "0": "Feel the wind. When it lifts, let go. They all fall first.",

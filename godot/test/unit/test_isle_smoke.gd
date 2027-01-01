@@ -68,7 +68,7 @@ func test_she_likes_one_reading_a_day_and_each_in_its_turn() -> void:
 
 func test_there_is_a_word_for_everything() -> void:
 	var said := Text.doc("isle_smoke")
-	for kind: String in ["hat", "crooked", "long", "drop", "bulb"]:
+	for kind: String in ["hat", "crooked", "long", "tear", "bulb"]:
 		assert_true(said["kinds"].has(kind), kind)
 	for place: String in Glass.PLACES:
 		assert_true(said["places"].has(place), place)

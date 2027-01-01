@@ -22408,6 +22408,162 @@ msgstr "Qui a bougé l'île ?"
 msgid "Words fail me. Briefly."
 msgstr "Les mots me manquent. Brièvement."
 
+#: assets/data/isle_smoke.json
+msgid "A complaint to the Post, 4 pages"
+msgstr "Une réclamation à la Poste, 4 pages"
+
+#: assets/data/isle_smoke.json
+msgid "A drop. It wanted to fall and you didn't let it. That's the trade, that is."
+msgstr "Une goutte. Elle voulait tomber, vous n'avez pas voulu. C'est ça, le métier."
+
+#: assets/data/isle_smoke.json
+msgid "A float for Ola! She's lost nine. She says it's the fish."
+msgstr "Un flotteur pour Ola ! Elle en a perdu neuf. Elle dit que ce sont les poissons."
+
+#: assets/data/isle_smoke.json
+msgid "A hat. I've a friend who takes a hat."
+msgstr "Un chapeau. J'ai un ami à qui il ira."
+
+#: assets/data/isle_smoke.json
+msgid "A love letter, not signed"
+msgstr "Une lettre d'amour, pas signée"
+
+#: assets/data/isle_smoke.json
+msgid "By my front door"
+msgstr "Près de ma porte d'entrée"
+
+#: assets/data/isle_smoke.json
+msgid "Hang it on the right. Visitors look right. Nobody knows why."
+msgstr "Accrochez-le à droite. Les visiteurs regardent à droite. Personne ne sait pourquoi."
+
+#: assets/data/isle_smoke.json
+msgid "In a castle? Hang it low. They only ever light the ceilings."
+msgstr "Dans un château ? Accrochez-le bas. On n'y éclaire jamais que les plafonds."
+
+#: assets/data/isle_smoke.json
+msgid "In my castle's hall"
+msgstr "Dans la grande salle de mon château"
+
+#: assets/data/isle_smoke.json
+msgid "It's cold. It's yours. Where does it live?"
+msgstr "Il est froid. Il est à vous. Où va-t-il habiter ?"
+
+#: assets/data/isle_smoke.json
+msgid "It's going stiff. Back to the fire, or let it be what it is."
+msgstr "Il durcit. Retour au feu, ou laissez-le être ce qu'il est."
+
+#: assets/data/isle_smoke.json
+msgid "It's leaning. Don't straighten it on my account."
+msgstr "Il penche. Ne le redressez pas pour moi."
+
+#: assets/data/isle_smoke.json
+msgid "Lean in. She won't bite. Take as much as you'd take honey."
+msgstr "Penchez-vous. Elle ne mord pas. Prenez-en comme on prend du miel."
+
+#: assets/data/isle_smoke.json
+msgid "Long as a Sunday. Lovely. Mind it in doorways."
+msgstr "Long comme un dimanche. Ravissant. Attention aux portes."
+
+#: assets/data/isle_smoke.json
+msgid "Now a colour. It'll be wrong. It's always wrong, then you get fond of it."
+msgstr "Une couleur, maintenant. Ce sera la mauvaise. C'est toujours la mauvaise, et puis on s'y attache."
+
+#: assets/data/isle_smoke.json
+msgid "Off Saltmere's jetty, for Ola"
+msgstr "Au bout du ponton de Saltmere, pour Ola"
+
+#: assets/data/isle_smoke.json
+msgid "Oh, it's crooked. Oh, that's a good one."
+msgstr "Oh, il est tordu. Oh, il est réussi, celui-là."
+
+#: assets/data/isle_smoke.json
+msgid "On my boat's mast"
+msgstr "Au mât de mon bateau"
+
+#: assets/data/isle_smoke.json
+msgid "On the crooked tree"
+msgstr "Sur l'arbre tordu"
+
+#: assets/data/isle_smoke.json
+msgid "One puff of smoke, in the shape of a yawn."
+msgstr "Une bouffée de fumée, en forme de bâillement."
+
+#: assets/data/isle_smoke.json
+msgid "Round. Properly round. I shan't tell the others, they'd sulk."
+msgstr "Rond. Vraiment rond. Je ne dirai rien aux autres, ils bouderaient."
+
+#: assets/data/isle_smoke.json
+msgid "She eats page three. It was the strongest page."
+msgstr "Elle mange la page trois. C'était la meilleure."
+
+#: assets/data/isle_smoke.json
+msgid "She goes quite pink. Then she asks for the bit about his hands again."
+msgstr "Elle rosit. Puis elle redemande le passage sur ses mains."
+
+#: assets/data/isle_smoke.json
+msgid "She hums at every rise. At the bad winter, she holds her breath."
+msgstr "Elle fredonne à chaque hausse. Au mauvais hiver, elle retient son souffle."
+
+#: assets/data/isle_smoke.json
+msgid "She listens politely. You can hear her thinking about something else."
+msgstr "Elle écoute poliment. On l'entend penser à autre chose."
+
+#: assets/data/isle_smoke.json
+msgid "She snorts at page two. By page four the two of you are in complete agreement."
+msgstr "Elle pouffe à la page deux. À la page quatre, vous êtes entièrement d'accord, elle et vous."
+
+#: assets/data/isle_smoke.json
+msgid "She's in good heart. Come and read to her once it's dark."
+msgstr "Elle est de bonne humeur. Revenez lui faire la lecture à la nuit tombée."
+
+#: assets/data/isle_smoke.json
+msgid "That was her, not you. She's out of sorts. Somebody might read to her."
+msgstr "Ça, c'était elle, pas vous. Elle est mal lunée. Un peu de lecture lui ferait du bien."
+
+#: assets/data/isle_smoke.json
+msgid "That's a hat."
+msgstr "C'est un chapeau."
+
+#: assets/data/isle_smoke.json
+msgid "That's wide. That's getting to be a hat."
+msgstr "C'est large. Ça tourne au chapeau."
+
+#: assets/data/isle_smoke.json
+msgid "The mountain coughs four times. Then four again. She's counting."
+msgstr "La montagne tousse quatre fois. Puis encore quatre. Elle compte."
+
+#: assets/data/isle_smoke.json
+msgid "The mountain grumbles. She wants an argument, and to win it."
+msgstr "La montagne bougonne. Elle veut une dispute, et la gagner."
+
+#: assets/data/isle_smoke.json
+msgid "The mountain sighs, and looks at the sunset."
+msgstr "La montagne soupire, et regarde le couchant."
+
+#: assets/data/isle_smoke.json
+msgid "The price of turnips, 11 years of it"
+msgstr "Le prix du navet, 11 ans de relevés"
+
+#: assets/data/isle_smoke.json
+msgid "Then you'll sail home by your own light. Tell the cod I said hello."
+msgstr "Vous rentrerez donc à votre propre lumière. Saluez les morues de ma part."
+
+#: assets/data/isle_smoke.json
+msgid "Turn it. Never stop turning. That's all I know, and it took forty years."
+msgstr "Tournez. N'arrêtez jamais de tourner. C'est tout ce que je sais, et j'ai mis quarante ans."
+
+#: assets/data/isle_smoke.json
+msgid "Warm again. She likes being asked."
+msgstr "Chaud de nouveau. Elle aime qu'on lui demande."
+
+#: assets/data/isle_smoke.json
+msgid "What will you read her?"
+msgstr "Que lui lirez‑vous ?"
+
+#: assets/data/isle_smoke.json
+msgid "With my favourites. Nothing straight has ever hung there."
+msgstr "Avec mes préférés. Rien de droit n'a jamais pendu là."
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr "« Elle sonne un peu faux. La garnison aussi chantait faux. Ils se seraient plu ici. »"
@@ -22571,6 +22727,10 @@ msgstr "Une fontaine ! J'ai porté de l'eau pendant quarante ans, et voilà qu
 #: assets/data/npcs.json
 msgid "A free road, Majesty! I've ordered a sign for it. It says \"Road\"."
 msgstr "Une route libre, Majesté ! J'ai commandé une pancarte. Il y a écrit « Route » dessus."
+
+#: assets/data/npcs.json
+msgid "A glass float, off the jetty! It isn't for fishing, now. I just like knowing where it is."
+msgstr "Un flotteur de verre, au bout du ponton ! Il ne sert plus à pêcher. J'aime juste savoir où il est."
 
 #: assets/data/npcs.json
 msgid "A goblin at Blackiron, with a job and a hat! Good. Everyone does better with a hat."
@@ -23197,6 +23357,10 @@ msgid "Forty summers I carried water up this street. I still flinch when it's ho
 msgstr "Quarante étés, j'ai porté l'eau dans cette rue. J'ai encore mal aux bras dès qu'il fait chaud."
 
 #: assets/data/npcs.json
+msgid "Forty years I've read to her. She did that for a stranger with four pages and a wet coat."
+msgstr "Quarante ans que je lui fais la lecture. Et elle fait ça pour quatre pages et un manteau mouillé."
+
+#: assets/data/npcs.json
 msgid "Forty-one to light at dusk, and one that's always lit. I still go up and look at it. Professional interest."
 msgstr "Quarante et une à allumer au crépuscule, et une qui l'est toujours. Je monte quand même la regarder. Intérêt professionnel."
 
@@ -23399,6 +23563,10 @@ msgstr "J'ai parlé de ma meule au dragon, celle qu'il avait sortie du feu. Il a
 #: assets/data/npcs.json
 msgid "I bake at night now. It's the only cool there is. (She's asleep before the end of it.)"
 msgstr "Je cuis la nuit, maintenant. Il n'y a que là qu'il fait frais. (Elle dort avant la fin de la phrase.)"
+
+#: assets/data/npcs.json
+msgid "I blow glass on her. She keeps better time than an oven, but she has moods."
+msgstr "C'est sur elle que je souffle mon verre. Plus régulière qu'un four, mais elle a ses humeurs."
 
 #: assets/data/npcs.json
 msgid "I built half this village. (She holds up her string.) The other half leans. Don't touch that wall."
@@ -23703,6 +23871,10 @@ msgstr "Je suis responsable de l'auvent, maintenant. L'eau et l'auvent. C'est pr
 #: assets/data/npcs.json
 msgid "I'm not cold. I'm stuck. Don't tell anyone, they'll want to help."
 msgstr "Je n'ai pas froid. Je suis collé. N'en parlez à personne, ils voudraient m'aider."
+
+#: assets/data/npcs.json
+msgid "I'm not hurt. I'm blowing a very large, very jealous bowl."
+msgstr "Je ne suis pas vexée. Je souffle un très grand saladier, très jaloux."
 
 #: assets/data/npcs.json
 msgid "I'm not lost, the dog's lost. I'm where I always am: on the road."
@@ -24553,6 +24725,10 @@ msgid "Rainwater, child, and it's free! I've every jar I own out in it. Mind the
 msgstr "De l'eau de pluie, mon enfant, et gratuite ! J'ai sorti tous mes bocaux. Attention aux bocaux."
 
 #: assets/data/npcs.json
+msgid "Read to her, off the flat stone. When she's pleased she smokes in rings, and the glass stays soft longer."
+msgstr "Lisez-lui quelque chose, à la pierre plate. Contente, elle fait des ronds, et le verre reste tendre plus longtemps."
+
+#: assets/data/npcs.json
 msgid "Rebuild us, bring the relics home, and then we talk about the mountain. In that order, courier."
 msgstr "Rebâtissez-nous, ramenez les reliques, et ensuite nous parlerons de la montagne. Dans cet ordre."
 
@@ -24683,6 +24859,10 @@ msgstr "Elle a bâti l'observatoire au-dessus de la vieille grotte de glace. Ell
 #: assets/data/npcs.json
 msgid "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual."
 msgstr "Elle sait. Vous lui avez DIT. …Elle dit que j'ai de belles mains. Il faut que je m'accoude. Plus fort que d'habitude."
+
+#: assets/data/npcs.json
+msgid "She only wants somebody to talk to. The pipe's by the fire. Mind your eyebrows."
+msgstr "Elle voudrait seulement qu'on lui parle. La canne est près du feu. Attention aux sourcils."
 
 #: assets/data/npcs.json
 msgid "She sings here on Tuesdays. He sings here on Wednesdays. It's the same song. It's a duet, as it happens."
@@ -25521,6 +25701,10 @@ msgid "There's a ballad about you going round. I'm weaving it into a banner. It 
 msgstr "Il court une ballade sur vous. Je la tisse sur une bannière. Ça ne rime pas non plus en laine."
 
 #: assets/data/npcs.json
+msgid "There's a coloured light coming in off the sea at night. My book has no column for that. I've put \"festive\"."
+msgstr "Une lumière de couleur rentre de la mer, la nuit. Mon registre n'a pas de colonne pour ça. J'ai mis « festif »."
+
+#: assets/data/npcs.json
 msgid "There's a daisy come up through my doorstep. I walk round it. It says it was here first."
 msgstr "Une pâquerette a poussé en travers de ma marche. J'en fais le tour. Elle dit qu'elle était là avant moi."
 
@@ -25743,6 +25927,10 @@ msgstr "L'épée de l'oncle Perrin ! « Je rentre souper », qu'il disait.
 #: assets/data/npcs.json
 msgid "Under the STAGE? (She writes.) \"One coin, holding up a theatre.\" There. (She breathes out.) To the last coin."
 msgstr "Sous la SCÈNE ? (Elle écrit.) « Une pièce, qui soutient un théâtre. » Voilà. (Elle respire.) À la pièce près."
+
+#: assets/data/npcs.json
+msgid "Vesna the Glassblower"
+msgstr "Vesna la souffleuse de verre"
 
 #: assets/data/npcs.json
 msgid "Warmest room in the village, and suddenly everybody's interested in iron."
@@ -25971,6 +26159,10 @@ msgstr "Vous êtes dehors bien tard. Moi aussi. Si on demande, on cherchait le c
 #: assets/data/npcs.json
 msgid "You've got a HOUSE? Is there a secret room? There's always a secret room. I'll find it."
 msgstr "T'as une MAISON ? Y a une pièce secrète ? Y a toujours une pièce secrète. Je la trouverai."
+
+#: assets/data/npcs.json
+msgid "You've the hands for it. You had the eyebrows, too."
+msgstr "Vous avez les mains qu'il faut. Vous aviez aussi les sourcils."
 
 #: assets/data/npcs.json
 msgid "Young Wick"
@@ -38689,6 +38881,10 @@ msgid "Little black bird went over this morning, very low, very pleased with him
 msgstr "Un petit oiseau noir est passé ce matin, très bas, très content de lui. Un des vôtres ?"
 
 #: assets/data/tale_isle_gulls.json
+msgid "Look for the others"
+msgstr "Chercher les autres"
+
+#: assets/data/tale_isle_gulls.json
 msgid "Mind the queue, going out."
 msgstr "Attention à la queue, en sortant."
 
@@ -44028,6 +44224,34 @@ msgstr "Il n'a pas tiré depuis que le troglodyte s'y est installé. Ils s'excus
 msgid "The boys'. Somebody inside is telling somebody about a whale."
 msgstr "Chez les garçons. Dedans, quelqu'un parle d'une baleine à quelqu'un."
 
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "hang it up"
+msgstr "l'accrocher"
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "hold: breathe"
+msgstr "maintenir : souffler"
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "hold: gather"
+msgstr "maintenir : cueillir"
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "into the fire"
+msgstr "au feu"
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "let it hang"
+msgstr "laisser pendre"
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "roll it in"
+msgstr "l'y rouler"
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "turn"
+msgstr "tourner"
+
 #: scripts/features/isle_turtle/feature.gd
 msgid "A ruler hangs from a nail, and a note: « Measure from the goats to the shore, dear. Every morning. Look UP. »"
 msgstr "Une règle pend à un clou, avec un mot : « Mesure des chèvres au rivage, mon cher. Tous les matins. Et lève les YEUX. »"
@@ -45697,10 +45921,6 @@ msgid "follow"
 msgstr "suivre"
 
 #: scripts/journal_screen.gd
-msgid "turn"
-msgstr "tourner"
-
-#: scripts/journal_screen.gd
 msgid "your postcards"
 msgstr "vos cartes postales"
 
@@ -47123,10 +47343,6 @@ msgstr "Porter cette tenue"
 #: scripts/stand_screen.gd
 msgid "You're down to your shirt. There's nothing to hang."
 msgstr "Vous voilà en chemise. Il n'y a rien à accrocher."
-
-#: scripts/stand_screen.gd
-msgid "hang it up"
-msgstr "accrocher"
 
 #: scripts/stand_screen.gd
 msgid "stand or pack"

@@ -99,7 +99,7 @@ func piece() -> Dictionary:
 	return out
 
 
-## What a piece is: "hat", "crooked", "long", "drop" or "bulb".
+## What a piece is: "hat", "crooked", "long", "tear" or "bulb".
 static func kind(row: Dictionary) -> String:
 	if row.has("hat"):
 		return "hat"
@@ -107,7 +107,7 @@ static func kind(row: Dictionary) -> String:
 		return "crooked"
 	if float(row["l"]) > 3.1 * float(row["r"]):
 		return "long"
-	return "drop" if int(row["d"]) > 30 else "bulb"
+	return "tear" if int(row["d"]) > 30 else "bulb"
 
 
 # --- What is kept --------------------------------------------------------------

@@ -141,7 +141,7 @@ func _wait(world: World) -> void:
 		_dawn(world)
 		return
 	var says: Dictionary = Text.doc("tale_isle_gulls")["says"]
-	_say(world, {"id": "tale", "name": ""}, [(says["ready"] as String) % many], [says["sun"], says["look"]], ["", ""], func(index: int) -> void:
+	_say(world, {"id": "tale", "name": ""}, [(says["ready"] as String) % many], [says["sun"], says["others"]], ["", ""], func(index: int) -> void:
 		if index == 0:
 			_dawn(world))
 
