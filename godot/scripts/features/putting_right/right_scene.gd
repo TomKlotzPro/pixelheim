@@ -46,13 +46,17 @@ func _pearl() -> void:
 	await _wait(0.6)
 	ola.hold_out(Vector2i(0, 1) if sea.y > ola.cell.y else Vector2i(signi(sea.x - ola.cell.x), 0))
 	var far := MapView.center(sea)
-	await _toss(ola.position + Vector2(0, -8), far, FOAM, 30.0, 0.8)
+	var pearl := Sprite2D.new()
+	pearl.texture = ItemIcons.texture("pearl")
+	pearl.scale = Vector2.ONE * PatchesLayer.PICKUP_SCALE
+	await _toss(ola.position + Vector2(0, -8), far, pearl, 30.0, 0.8)
 	_ring(far)
 	Sound.play("fish_cast", true)
 	await _wait(0.7)
-	await _walk(ola, _shore(ola.cell, sea))
+	var shore := _shore(ola.cell, sea)
+	await _walk(ola, shore)
 	ola.hide()
-	_ring(far)
+	_splash(MapView.center(shore).lerp(far, 0.5))
 	Sound.play("douse")
 	for _each in 3:
 		await _wait(0.6)
@@ -80,7 +84,7 @@ func _pennies() -> void:
 	var into := basin.get_center()
 	for each in 40:
 		var to := into + Vector2(randf_range(-10, 10), randf_range(-4, 4))
-		_toss(world.player.position + Vector2(0, -8), to, UiStyle.GOLD, randf_range(24, 44), randf_range(0.6, 0.9))
+		_toss(world.player.position + Vector2(0, -8), to, _penny(), randf_range(24, 44), randf_range(0.6, 0.9))
 		if each % 5 == 0:
 			_ring(to, 0.7)
 			Sound.play("pickup", true, 1.5, -12.0)
@@ -89,7 +93,7 @@ func _pennies() -> void:
 	await _walk(pip, _by(pip.cell, Rect2i(Vector2i(basin.position / MapView.TILE), Vector2i(basin.size / MapView.TILE))), HURRY)
 	pip.hold_out(Vector2i(0, -1) if into.y < pip.position.y else Vector2i(0, 1))
 	await _wait(0.8)
-	await _toss(pip.position + Vector2(0, -6), into, UiStyle.GOLD, 34.0, 1.0)
+	await _toss(pip.position + Vector2(0, -6), into, _penny(), 34.0, 1.0)
 	_ring(into)
 	Sound.play("ring_prize", false, 1.2, -6.0)
 	await _wait(0.8)
@@ -142,17 +146,32 @@ func _north_stair() -> void:
 
 # --- What they are made of ----------------------------------------------------------
 
-## A pearl, or a penny, thrown.
-func _toss(from: Vector2, to: Vector2, tone: Color, high: float, seconds: float) -> void:
+static func _penny() -> Polygon2D:
 	var dot := Polygon2D.new()
 	dot.polygon = PackedVector2Array([Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)])
-	dot.color = tone
-	dot.position = from
-	add_child(dot)
+	dot.color = UiStyle.GOLD
+	return dot
+
+
+## `thing`, thrown, and gone where it comes down.
+func _toss(from: Vector2, to: Vector2, thing: Node2D, high: float, seconds: float) -> void:
+	thing.position = from
+	add_child(thing)
 	var over := create_tween()
-	over.tween_method(func(by: float) -> void: dot.position = (from.lerp(to, by) - Vector2(0, sin(by * PI) * high)).round(), 0.0, 1.0, seconds)
-	over.tween_callback(dot.queue_free)
+	over.tween_method(func(by: float) -> void: thing.position = (from.lerp(to, by) - Vector2(0, sin(by * PI) * high)).round(), 0.0, 1.0, seconds)
+	over.tween_callback(thing.queue_free)
 	await over.finished
+
+
+## Water thrown up by somebody going in, as by the cheese (CheeseChase).
+func _splash(at: Vector2) -> void:
+	var up := WorldArt.sprite("tale_cheese", "splash")
+	up.position = at
+	add_child(up)
+	for frame in int(WorldArt.about("tale_cheese", "splash")["frames"]):
+		up.texture = WorldArt.texture("tale_cheese", "splash", frame)
+		await _wait(0.12)
+	up.queue_free()
 
 
 func _ring(at: Vector2, after := 0.0) -> void:

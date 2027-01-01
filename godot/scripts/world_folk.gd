@@ -307,7 +307,8 @@ func beside() -> Dictionary:
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		# Nobody in the ruler's afternoon has eyes for anything else while it goes on.
-		if not villager.away and not (villager.unmarked and villager.data.get("afternoon", false)):
+		# Nor is one who can't be seen (Ola, under water) there to be spoken to.
+		if not villager.away and villager.visible and not (villager.unmarked and villager.data.get("afternoon", false)):
 			# One lying under a beam, by the hand they hold out as well.
 			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
 			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
