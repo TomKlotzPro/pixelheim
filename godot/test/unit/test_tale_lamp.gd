@@ -34,12 +34,12 @@ func test_every_sight_walks_open_ground_and_is_gone_in_time() -> void:
 
 func test_the_first_night_has_its_own_and_the_next_ones_what_is_left() -> void:
 	var all: Array = Tales.by_id("lamp")["sights"]
-	var first := NightWatch.tonight(true, 3, []).map(func(sight: Dictionary) -> String: return sight["id"])
+	var first := LampWatch.tonight(true, 3, []).map(func(sight: Dictionary) -> String: return sight["id"])
 	assert_eq(first, all.filter(func(sight: Dictionary) -> bool: return sight.get("first", false)).map(func(sight: Dictionary) -> String: return sight["id"]))
 	var seen: Array = first.duplicate()
 	for night in 4:
-		for sight in NightWatch.tonight(false, 4 + night, seen):
-			assert_lt(float(sight["from"]), NightWatch.LENGTH - 10.0)
+		for sight in LampWatch.tonight(false, 4 + night, seen):
+			assert_lt(float(sight["from"]), LampWatch.LENGTH - 10.0)
 			if sight["id"] not in seen:
 				seen.append(sight["id"])
 	assert_eq(seen.size(), all.size(), "a few nights show the whole street")

@@ -3,7 +3,7 @@ extends Feature
 ## « Ten Past Nine » in the world (TaleLamp): the lamp before the red house out at
 ## ten past nine every night, by the widow's snuffer (Snuffer) for whoever knows,
 ## and Tilly back up the street to light it, then in to her supper, whose shadows
-## stand on two windows; E by the baker's cart, to watch for it (NightWatch); and
+## stand on two windows; E by the baker's cart, to watch for it (LampWatch); and
 ## the widow's word on it in her kitchen. Its flows are in tools/flows.d/tale_lamp.txt.
 
 ## How many seconds Tilly looks up at the window, the lamp lit, before she goes in.
@@ -123,9 +123,9 @@ func _lay_table(world: World, tonight: bool) -> void:
 		_supper.play()
 
 
-static func _watching(world: World) -> NightWatch:
+static func _watching(world: World) -> LampWatch:
 	for node in world.get_children():
-		if node is NightWatch and not node.is_queued_for_deletion():
+		if node is LampWatch and not node.is_queued_for_deletion():
 			return node
 	return null
 
@@ -156,19 +156,19 @@ static func _words() -> Dictionary:
 	return Tales.by_id(TaleLamp.ID)["words"]
 
 
-func _watch(world: World) -> NightWatch:
+func _watch(world: World) -> LampWatch:
 	var first := not Tales.told(TaleLamp.ID, GameState)
 	var seen: Array = Tales.kept(TaleLamp.ID, "seen", GameState, [])
-	var watch := NightWatch.new()
+	var watch := LampWatch.new()
 	watch.world = world
 	watch.lamp = TaleLamp.lamp_of(world.view)
-	watch.sights = NightWatch.tonight(first, Gathering.day_of(GameState.world.steps), seen)
+	watch.sights = LampWatch.tonight(first, Gathering.day_of(GameState.world.steps), seen)
 	watch.ended.connect(func(whole: bool) -> void: _watched(world, watch, whole, seen))
 	world.add_child(watch)
 	return watch
 
 
-func _watched(world: World, watch: NightWatch, whole: bool, seen: Array) -> void:
+func _watched(world: World, watch: LampWatch, whole: bool, seen: Array) -> void:
 	_how = "missed" if watch.missed else "seen" if whole else "left"
 	var all := seen + watch.noted.filter(func(id: String) -> bool: return id not in seen)
 	if all.size() > seen.size():

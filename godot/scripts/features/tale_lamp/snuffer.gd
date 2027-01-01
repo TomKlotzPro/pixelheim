@@ -26,7 +26,7 @@ signal gone
 
 var glass: Vector2
 var hands: Vector2
-## It waits on the lamp to be seen doing it (NightWatch).
+## It waits on the lamp to be seen doing it (LampWatch).
 var waits := Callable()
 var t := 0.0
 ## Seconds since the flame went, -1 before.

@@ -1,4 +1,4 @@
-class_name NightWatch
+class_name LampWatch
 extends Screen
 ## areas: town story night screen
 ## The street by the red house watched from the dark by the baker's cart: the hero
