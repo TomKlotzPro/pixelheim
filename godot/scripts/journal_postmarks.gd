@@ -1,5 +1,5 @@
 class_name JournalPostmarks
-extends RefCounted
+extends JournalPage
 ## areas: quest
 ## The journal's Postmarks, the courier's own book: nine to earn, three by
 ## three - struck in their ink the day a place's first piece came, or an empty
@@ -10,13 +10,21 @@ extends RefCounted
 ## The last pieces a page names, the rest counted.
 const BOOK_LINES := 6
 
-var journal: JournalScreen
 ## The places shown this hero (Post.pages).
 var places: Array[String] = []
 
 
-func _init(of: JournalScreen) -> void:
-	journal = of
+## Once the Post is open.
+func there() -> bool:
+	return GameState.posting.is_open()
+
+
+func count() -> int:
+	return places.size()
+
+
+func goes_to(by: int, _held: bool) -> int:
+	return -1 if places.is_empty() else place_by(by)
 
 
 func fill() -> void:
@@ -83,7 +91,7 @@ func place_beside(by: int) -> int:
 
 ## The chosen place's page: its postmark, the day it was first stamped, who
 ## had post there, what the courier kept from it, and what was delivered.
-func show_place() -> void:
+func show_chosen() -> void:
 	Layout.clear(journal.lit)
 	Layout.clear(journal.about)
 	var place := places[journal.selected]

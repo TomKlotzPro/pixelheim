@@ -148,7 +148,7 @@ func test_every_quests_card_holds_its_words() -> void:
 			var screen := _open("quests")
 			for at in screen.quests.rows.size():
 				screen.selected = at
-				screen.quests.show_card()
+				screen.quests.show_chosen()
 				wrong.append_array(_faults(screen, "%s%s %s" % [language, " large" if large else "", screen.quests.rows[at]["id"]]))
 				if screen.reader.position.x > 800.0:
 					assert_gte(screen.quests.detail.get_theme_font_size("font_size"), 18, screen.quests.rows[at]["id"])
@@ -188,6 +188,21 @@ func test_the_told_story_fits_the_slip() -> void:
 		screen.map._write_slip(Text.t("The story is told"), "", MainQuest.hint(GameState.progression, GameState.settlement), "", "", false)
 		assert_eq(_faults(screen, language), [] as Array[String])
 		screen.close()
+
+
+## The row of ribbons has no room for one more: a page goes over another's
+## (JournalScreen.OVER) before the words touch the ribbons' seams.
+func test_every_ribbon_keeps_room_round_its_word() -> void:
+	_midway(["saltmere_wenna"])
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for large: bool in [false, true]:
+			GameState.settings.large_text = large
+			var screen := _open("quests")
+			for chip: Control in screen.tabs_row.get_children():
+				var word := chip.find_children("*", "Label", true, false)[0] as Label
+				assert_gte((chip.size.x - word.size.x) / 2.0, 5.0, "%s%s: %s" % [language, " large" if large else "", word.text])
+			screen.close()
 
 
 func test_every_postmark_is_a_key_away() -> void:

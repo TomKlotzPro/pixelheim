@@ -1,5 +1,5 @@
 class_name JournalLetters
-extends RefCounted
+extends JournalPage
 ## areas: quest
 ## The journal's Letters: Maren's five in her biscuit tin on the left, in the
 ## satchel's order, the chosen one pulled out, and its words on the right. One
@@ -14,12 +14,6 @@ const LIFT_S := 0.12
 const RIGHT_BEGINS := JournalScreen.RIGHT_BEGINS
 const RIGHT_ENDS := JournalScreen.RIGHT_ENDS
 
-var journal: JournalScreen
-
-
-func _init(of: JournalScreen) -> void:
-	journal = of
-
 
 ## Whom one of Maren's letters is for, and where they live.
 static func whose(quest_id: String) -> Array[String]:
@@ -33,6 +27,20 @@ static func whose(quest_id: String) -> Array[String]:
 		"letter_aske":
 			return [Text.t("Aske"), Text.t("The Frostgate")]
 	return [Text.t("Morvax"), Text.t("The mountain")]
+
+
+## With Large reading text a letter delivered is two leaves, its words then the answer.
+func leaves() -> int:
+	return 2 if journal.large and journal.selected < count() and journal.pages[journal.selected]["delivered"] else 1
+
+
+func turn(by: int) -> void:
+	journal.leaf = wrapi(journal.leaf + by, 0, leaves())
+	show_letter()
+
+
+func use() -> Array:
+	return ["{key:interact}  turn", journal.turn.bind(1)] if leaves() > 1 else []
 
 
 func fill() -> void:
@@ -58,6 +66,11 @@ func fill() -> void:
 	# The first still to deliver, wherever it stands among them.
 	var first_left := pages.find_custom(func(letter: Dictionary) -> bool: return not letter["delivered"] and not letter.has("note"))
 	journal.choose(first_left if first_left >= 0 else (pages.size() - 1 if not pages[-1].has("note") else pages.size() - 2))
+
+
+func show_chosen() -> void:
+	show_tin()
+	show_letter()
 
 
 ## The five envelopes, the chosen one a little out of the row: whose each

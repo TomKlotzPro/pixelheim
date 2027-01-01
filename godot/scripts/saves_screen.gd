@@ -662,10 +662,10 @@ func _say_hero(card: Control, slot: Dictionary, at: Vector2, bare: bool) -> void
 	var large: bool = GameState.settings.large_text
 	var room: float = (BARE_WIDE + 10.0 if bare else marks["pages"]["words"][2] - 2.0) * Book.PX
 	var number: int = slot["chapter"]
-	var chapter := SlotCard.chapter(number)
+	var chapter := SlotCard.chapter(number, slot["told"])
 	# Its number alone where the word before it would make it small.
 	if number in range(1, MainQuest.chapters().size() + 1) and Book.wide(chapter, 20 if large else 16) > room:
-		chapter = "%d. %s" % [number, MainQuest.title_of(number)]
+		chapter = "%d. %s" % [slot["told"], MainQuest.title_of(number)]
 	var lines := [
 		[SlotCard.who(slot), UiStyle.INK],
 		[chapter, UiStyle.INK],

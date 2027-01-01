@@ -203,6 +203,9 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			var in_hand := _found_first(quest)
 			entry = {"progress": progress, "done": false}
 			entries[quest["id"]] = entry
+			# Led to them as somebody who needs the hero (Needs), one is led on by it.
+			if owner.progression.tracked == Needs.KEY + quest["id"]:
+				owner.progression.tracked = quest["id"]
 			# What the giver hands over to work with, unless it's made already
 			# (three errands asked for reeds, one after another).
 			if progress < int(asked["count"]):
