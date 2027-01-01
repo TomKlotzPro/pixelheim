@@ -80,6 +80,16 @@ func test_every_isle_is_reached_from_the_bay() -> void:
 
 
 ## The lanes are each other's way back, and lead over the line.
+## She sailed through the mail ship and the fishing boats.
+func test_what_rides_at_anchor_is_gone_round() -> void:
+	var moored: Array = Hamlet.DRESSING[Offing.BAY].filter(func(piece: Dictionary) -> bool: return piece.get("moored", false) and piece["art"] != "buoy")
+	assert_gt(moored.size(), 3)
+	for piece: Dictionary in moored:
+		assert_true(Boat.anchored(Offing.BAY).has(piece["cell"]), piece["art"])
+	assert_false(Boat.anchored(Offing.BAY).has(Offing.MOORED))
+	assert_eq(Boat.anchored(Offing.MAP), {})
+
+
 func test_the_lanes_meet() -> void:
 	var out := Offing.lanes(Offing.BAY)[0]
 	var home := Offing.lanes(Offing.MAP)[0]

@@ -81,6 +81,34 @@ func test_the_tea_is_drunk_from_the_pack() -> void:
 	NightGoods.opened = ""
 
 
+## A hand as long as a life: every card of it that shows is whole on the screen and off
+## the next one, at most five of them, in either size of letters.
+func test_every_card_shown_is_whole() -> void:
+	var was: bool = GameState.settings.large_text
+	for large: bool in [false, true]:
+		GameState.settings.large_text = large
+		var hand := StoryCards.new()
+		for i in 9:
+			hand.cards.append({"id": str(i), "icon": "pearl", "card": "A word"})
+			hand._rows.append(hand._card(hand.cards[i]))
+			hand._hand.add_child(hand._rows[i])
+		for at in 9:
+			hand.at = at
+			hand._glide = at
+			hand._slid = hand._first()
+			hand._lay()
+			var shown := hand._rows.filter(func(row: Panel) -> bool: return row.visible)
+			assert_eq(shown.size(), 3 if large else 5)
+			assert_true(hand._rows[at].visible, "the one chosen is in sight")
+			for i in shown.size():
+				var card := Rect2(shown[i].position, shown[i].size)
+				assert_true(Rect2(0, 0, 1280, 720).encloses(card), "%s at %d" % [card, at])
+				assert_true(i == 0 or Rect2(shown[i - 1].position, shown[i - 1].size).end.x <= card.position.x)
+		hand._hand.free()
+		hand.free()
+	GameState.settings.large_text = was
+
+
 func test_the_market_waits_for_its_last_part() -> void:
 	# The sea is drawn a little a frame beside the bay: a frame came between two parts.
 	var boats := MarketBoats.new()

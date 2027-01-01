@@ -9,6 +9,10 @@ extends Node2D
 const NAME := "mast_scene"
 const SHOULDER := 12.0
 const WORD := 30.0
+## At the door it is beside any of his twelve feet of mast.
+const DOOR := 52.0
+## He finds its balance before he sets off: time to see who is waiting to say it.
+const HOISTS_S := 1.0
 const INK := Color("2e2036")
 const WOOD: Array[Color] = [Color("e9bd80"), Color("a26a4a"), Color("7b4a42")]
 const SAIL: Array[Color] = [Color("fffbec"), Color("e8d5bb"), Color("c8b2b0")]
@@ -26,6 +30,7 @@ var told_lines: Array = []
 var _foot := Vector2.ZERO
 var _folk: Array[BoatFolk] = []
 var _ducks := 0.0
+var _hoists := HOISTS_S
 var _behind := Node2D.new()
 var _before := Node2D.new()
 var _fish: Array[Dictionary] = []
@@ -60,6 +65,7 @@ func _ready() -> void:
 	for who: Dictionary in _greets():
 		walk.stands(Vector2(who["at"][0], who["at"][1]), who.get("loud", false))
 		_folk.append(BoatFolk.stands(self, who["sprite"], walk.folk[-1]["at"], "down"))
+	bearer.marked(true)
 	keep()
 
 
@@ -105,7 +111,7 @@ func _by() -> int:
 
 
 func _near(one: BoatFolk) -> bool:
-	return world.player.position.distance_to(one.position - Vector2(0, FigureArt.GROUND)) < WORD
+	return world.player.position.distance_to(one.position - Vector2(0, FigureArt.GROUND)) < (DOOR if one == bearer else WORD)
 
 
 func prompt() -> Variant:
@@ -119,6 +125,7 @@ func use() -> bool:
 		world.player.face(bearer.position - world.player.position)
 		_talk(words()["rook" if rook_carries() else "hob"], func() -> void:
 			step = "goes"
+			bearer.marked(false)
 			for i in _folk.size():
 				_folk[i].marked(not walk.folk[i]["loud"]))
 		return true
@@ -154,7 +161,8 @@ func lead() -> Dictionary:
 	var title: String = Tales.by_id(TaleBoat.ID)["title"]
 	for i in _folk.size():
 		if not walk.folk[i]["done"] and not walk.folk[i]["hushed"] and not walk.folk[i]["loud"]:
-			return Bearing.at_place(title, Text.t("Run ahead and hush them, or duck"), "saltmere", Packs.cell_of(_folk[i].position))
+			return Bearing.at_place(title, Text.t("Run ahead and hush them, or duck: %s") % Controls.key_label(Controls.key_for("dodge", GameState.settings.bindings)),
+					"saltmere", Packs.cell_of(_folk[i].position))
 	return Bearing.at_place(title, Text.t("See the mast to the jetty"), "saltmere", Packs.cell_of(bearer.position))
 
 
@@ -171,6 +179,9 @@ func _process(delta: float) -> void:
 
 
 func advance(delta: float) -> void:
+	_hoists -= delta
+	if _hoists > 0.0:
+		return
 	# A roll counts a moment longer than it lasts: it is the thought.
 	_ducks = 0.3 if world.player.dodging else maxf(0.0, _ducks - delta)
 	var was := walk.step
@@ -191,12 +202,14 @@ func _comes(what: String, who: int) -> void:
 			_folk[who].hop(4.0)
 		"answers":
 			bearer.face(Gait.dir_of(_folk[who].position - bearer.position))
-			bearer.say(world, _greets()[who]["answer"])
+			# Under him: over him it lay on the words of whoever he has just felled.
+			world.fx.say(_greets()[who]["answer"], bearer.position + Vector2(0, 6))
 		"hushed":
 			_folk[who].face(Gait.dir_of(bearer.position - _folk[who].position))
 		"knocks":
 			Sound.play("cheese_thud", true, 1.2, -3.0)
 			_folk[who].hop(10.0)
+			_folk[who].felled()
 			_folk[who].say(world, _greets()[who]["hit"])
 			world.fx.dust(_folk[who].position)
 			if _greets()[who]["who"] == "saltmere_marta":
@@ -209,6 +222,7 @@ func _comes(what: String, who: int) -> void:
 			world.fx.say(Text.t("Bonk."), world.player.position + Vector2(0, -42))
 		"over":
 			Sound.play("whiff", true, 0.8)
+			world.fx.say(Text.t("Whoosh."), world.player.position + Vector2(0, -42))
 		"there":
 			_step_mast()
 

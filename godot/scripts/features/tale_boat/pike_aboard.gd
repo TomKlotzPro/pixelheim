@@ -71,6 +71,7 @@ func _say(text: String) -> void:
 	if is_instance_valid(_said):
 		_said.queue_free()
 	_said = boat.world.fx.over(text, boat.position)
+	_said.z_index = Boat.Z_HAZE + 1
 	_since = 0.0
 	_under = boat.position.y - OVER < boat.world.camera_rig.view_rect().position.y + PLATES
 

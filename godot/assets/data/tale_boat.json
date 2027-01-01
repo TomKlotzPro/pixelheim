@@ -149,7 +149,7 @@
       {
         "who": "home_harbour_kid",
         "sprite": "crowd_kid",
-        "at": [590, 250],
+        "at": [556, 250],
         "call": "Morning, Hob!",
         "answer": "Morning, Captain!",
         "hushed": "(She salutes. Silently.)",
@@ -191,7 +191,7 @@
         "at": [552, 314],
         "call": "Good morning. 9:14.",
         "answer": "Morning, Harbourmaster!",
-        "hushed": "(She writes it down instead.)",
+        "hushed": "(He writes it down instead.)",
         "hit": "Noted.",
         "rook": {"answer": "It's all paid for!"}
       },

@@ -10,6 +10,7 @@ var figure := AnimatedSprite2D.new()
 var _gait: Gait
 var _faces := "down"
 var _mark: Sprite2D
+var _said: Label
 
 
 static func stands(on: Node2D, sprite: String, at: Vector2, face: String) -> BoatFolk:
@@ -77,5 +78,13 @@ func marked(on: bool) -> void:
 	add_child(_mark)
 
 
+## Sat down where the mast left them; the head bowed, for who is not drawn sitting.
+func felled() -> void:
+	figure.play(Figures.pick(frames, "sit" if frames.has_animation("sit_down") else "grave", "down"))
+
+
+## One word at a time: the last is taken back as the next is said.
 func say(world: World, text: String) -> void:
-	world.fx.say(text, position + Vector2(0, -42))
+	if is_instance_valid(_said):
+		_said.queue_free()
+	_said = world.fx.say(text, position + Vector2(0, -42))
