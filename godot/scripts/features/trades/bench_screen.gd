@@ -29,7 +29,7 @@ const CHALK := Color("ded6cc")
 const CHALKED := Color("948c9a")
 enum { WALL, GRIP, BATH, HELD }
 
-## The piece each bench was left at, while the game runs.
+## The recipe each bench was left at, while the game runs.
 static var _left := {}
 static var _chalked := {}
 static var _twice := {}
@@ -98,7 +98,7 @@ func _hang() -> void:
 ## else the first that can be made here and now.
 func _first() -> int:
 	for item_id: String in [first, wanted(), _left.get(trades[0], "")]:
-		var hook := hooks.find_custom(func(one: Dictionary) -> bool: return one["entry"]["itemId"] == item_id)
+		var hook := hooks.find_custom(func(one: Dictionary) -> bool: return item_id in [one["entry"]["id"], one["entry"]["itemId"]])
 		if hook >= 0:
 			return hook
 	return maxi(0, hooks.find_custom(func(hook: Dictionary) -> bool: return hook["known"] and lacks(hook["entry"]).is_empty()))
@@ -241,7 +241,7 @@ func _to_row(to: int) -> void:
 func take_down(hook: int) -> void:
 	at = hook
 	row = WALL
-	_left[trades[0]] = recipe()["itemId"]
+	_left[trades[0]] = recipe()["id"]
 	Sound.play("ui_tick", true, 1.0, -10.0)
 	_look_along()
 	_refresh()
@@ -414,11 +414,13 @@ func _put_it_on() -> void:
 	_put_down()
 
 
-## Back to the bench, as it was.
+## Back to the bench, as it was: the hand on what was just made, wherever a level gained hangs it now.
 func _put_down() -> void:
+	var id: String = recipe()["id"]
 	row = WALL
 	made = {}
 	_hang()
+	at = hooks.find_custom(func(hook: Dictionary) -> bool: return hook["entry"]["id"] == id)
 	_refresh()
 
 
@@ -426,7 +428,8 @@ func _put_down() -> void:
 func told() -> String:
 	if row == HELD:
 		var piece: Dictionary = made["piece"]
-		return "held %s %s" % [made["entry"]["itemId"], piece.get("rarity", "x%d" % made["count"])]
+		var asked := Quests.all().filter(func(quest: Dictionary) -> bool: return quest["objective"].get("itemId", "") == made["entry"]["itemId"] and GameState.progression.quests.has(quest["id"]) and not BenchWall.waits(quest, GameState.progression))
+		return " ".join(["held", made["entry"]["itemId"], piece.get("rarity", "x%d" % made["count"])] + asked.map(func(quest: Dictionary) -> String: return "for " + quest["giver"]))
 	var known := hooks.filter(func(hook: Dictionary) -> bool: return hook["known"]).size()
 	return "%s %s %s %d+%d" % [recipe()["id"], "can" if can() else "can't", " ".join([GRIP, BATH].filter(func(of: int) -> bool: return not choices(of).is_empty()).map(chosen)), known, hooks.size() - known]
 
@@ -497,6 +500,8 @@ func _refresh(said := "") -> void:
 	var stats := InventoryScreen.stat_line(item(), 0)
 	if stats != "":
 		_word(stats, SLIP + Vector2(7, 19), 176, [20, 18, 16], UiStyle.FADED)
+	if recipe()["needs"].is_empty():
+		_word(Text.t("On the house, this once."), SLATE + Vector2(92, 17), 168, [20, 18, 16], CHALK, false, "center")
 	var line := said if said != "" else _line()
 	_lines(line, Rect2(SLIP + Vector2(7, 24 if stats != "" else 15), Vector2(176, 24 if stats != "" else 33)), UiStyle.LAMP if said != "" or not can() else UiStyle.INK)
 	for of: int in [GRIP, BATH]:
@@ -547,12 +552,13 @@ func _keys_now() -> String:
 		return "Enter  go on"
 	if row == HELD:
 		return "{key:interact}  put it on      Esc  put it down" if _wearable() else "{key:interact}  go on"
-	var out := "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose"
+	var pairs := ["{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose"]
 	if can():
-		out += "      {key:interact}  make it" if row != WALL or choices(GRIP).is_empty() else "      {key:interact}  take it down"
+		pairs.append("{key:interact}  make it" if row != WALL or choices(GRIP).is_empty() else "{key:interact}  take it down")
 	if _again():
-		out += "      {key:attack}  as last time"
-	return out + ("      Esc  leave" if row == WALL else "      Esc  hang it back")
+		pairs.append("{key:attack}  as last time")
+	pairs.append("Esc  leave" if row == WALL else "Esc  hang it back")
+	return "      ".join(pairs)
 
 
 # --- Its pictures ---------------------------------------------------------------------------

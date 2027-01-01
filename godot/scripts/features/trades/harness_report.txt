@@ -1,4 +1,4 @@
 # The trades' report fields: `field | says`, as the core's (scripts/harness_fields/),
 # by name; each field's function is `field_<name>(report)` in feature.gd.
-bench | the bench open (BenchScreen): the recipe under the hand, can or can't, what is chosen for it, how many hang there known and in chalk, or the piece held up and what it is: warden_longsword can strength keen 9+14
+bench | the bench open (BenchScreen): the recipe under the hand, can or can't, what is chosen for it, how many hang there known and in chalk, or the piece held up, what it is and who asked for it: craft_warden_longsword can strength keen 9+14, held blackiron_helm fine for mines_garrick
 notebook | the trades' pages open (TradesScreen): the trade, its step, how many things there are to look at and the one that is: smithing 1 12 Companion

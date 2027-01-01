@@ -1,0 +1,16 @@
+# The trades (features/trades): the bench one works at, the lessons and the trades' pages of the book.
+# Hilda's anvil, an iron worked to its end, the piece held up and put on: a sword on the hip.
+trades-sword | --map town_smith --at 9,5 --level 14 --bench smithing:6:warden_longsword:bot --keys enter,wait,e,wait,esc --wait 0.5 | open=none hero=warrior:14:.*warden_longsword | rooms trade screen
+# The first lesson, from the asking to the anvil: the hand is on the ploughshare as the bench opens.
+trades-lesson | --map town_smith --tale smithing_1:make station | open=bench_screen bench=craft_ploughshare.can.* | trade screen story
+# A ploughshare in hand, shown to Hilda: judged, and the seal comes down in the book.
+trades-seal | --map town_smith --at 8,4 --tale smithing_1:make --bench smithing:1:ploughshare:good --keys e,wait,esc,wait,w,e,wait,e,e,e,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.1.*Apprentice | trade screen story
+# What a villager waits for, made at the bench: each of these quests is then to be handed in.
+trades-buckler | --map town_smith --taken hildas_buckler --bench smithing:1:reed_buckler:good | bench=held.reed_buckler.fine.for.smith | trade quest
+trades-oilskin | --map town_smith --taken brin_oilskin --bench smithing:3:oilskin_coat:good | bench=held.oilskin_coat.fine.for.saltmere_brin | trade quest
+trades-helm | --map town_smith --taken garrick_helm --bench smithing:6:blackiron_helm:good | bench=held.blackiron_helm.fine.for.mines_garrick | trade quest
+# At home, what was made well once is made again; the rest says where to make it first.
+trades-home | --map town_house home --mode workbench | open=bench_screen bench=.* | trade rooms
+# The notebook from the pack's last ribbon, over the pack, and a page further on.
+trades-book | --map town_smith inventory --tab trades --keys d | open=inventory_screen notebook=mining.* | trade screen
+trades-book-chalk | --map town_smith --notebook mining | open=trades_screen notebook=mining.0.0.nobody | trade screen

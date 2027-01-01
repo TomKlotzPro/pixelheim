@@ -58,7 +58,5 @@ func field_notebook(report: HarnessReport) -> String:
 
 
 func field_bench(report: HarnessReport) -> String:
-	for child in report.world.get_children():
-		if child is BenchScreen:
-			return child.told()
-	return ""
+	var bench := report.world.find_children("*", "BenchScreen", true, false)
+	return "" if bench.is_empty() else (bench[0] as BenchScreen).told()

@@ -4,6 +4,14 @@ extends GutTest
 ## the book (TradesScreen).
 
 
+var _map := GameState.world.map_id
+
+
+func after_all() -> void:
+	GameState.world.map_id = _map
+	GameState.new_game("Tester", "warrior", false)
+
+
 func before_each() -> void:
 	GameState.new_game("Robin", "warrior", false)
 	GameState.progression.prologue = Prologue.DONE
@@ -69,6 +77,27 @@ func test_a_piece_is_bound_and_bathed_as_it_was_chosen() -> void:
 	assert_has(piece["affixes"], "dexterity")
 	assert_eq(piece["quirk"], "leech")
 	assert_not_null(bench.field, "a superb one may have a name")
+
+
+## Two brews make one potion (PIX-572), and a level gained hangs the wall anew.
+func test_the_hand_stays_on_the_brew_just_made() -> void:
+	GameState.world.map_id = "town_house"
+	GameState.settlement.house = {"owned": true, "storage": {}, "workbench": true}
+	GameState.hero.jobs["alchemy"] = {"level": 5, "xp": 0}
+	GameState.pack.items = {"forest_herb": 5, "ember_shard": 4}
+	var bench := BenchScreen.new()
+	bench.trades = BenchScreen.at_home_trades()
+	bench.at_home = true
+	add_child_autofree(bench)
+	bench.take_down(bench.hooks.find_custom(func(hook: Dictionary) -> bool: return hook["entry"]["id"] == "brew_greater"))
+	for left: int in [3, 1]:
+		bench.work()
+		assert_eq(bench.row, BenchScreen.HELD)
+		GameState.hero.jobs["alchemy"]["level"] += 1
+		bench._put_down()
+		assert_eq(bench.recipe()["id"], "brew_greater")
+		assert_eq(GameState.pack.items["forest_herb"], left)
+	assert_string_contains(bench._why_not(), Economy.where_to_find("forest_herb", GameState.town_tier(), GameState.trade.stock_stage()))
 
 
 func test_who_learnt_by_xp_is_taught_from_their_own_step() -> void:

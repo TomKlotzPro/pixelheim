@@ -342,7 +342,7 @@ func _keys_now() -> String:
 		STRIKING:
 			return "{key:move_left}/{key:move_right}  where she taps      {key:interact}  strike"
 		DROWNING:
-			return "{key:interact}  into the water"
+			return "{key:interact}  into the bath"
 	return "{key:interact}  out of the fire      Esc  leave"
 
 

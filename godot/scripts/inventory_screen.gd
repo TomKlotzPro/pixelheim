@@ -134,7 +134,7 @@ func _refresh() -> void:
 	for index in TABS.size():
 		var kind: String = TABS[index][0]
 		tabs.append({
-			"word": Text.t(TABS[index][1]), "kind": kind, "count": GameState.pack.listing(kind).size() if kind not in ["all", "trades"] else -1,
+			"word": Text.t(TABS[index][1]), "kind": "craft" if kind == "trades" else kind, "count": GameState.pack.listing(kind).size() if kind not in ["all", "trades"] else -1,
 			"icon": art("shared/satchel") if index == 0 else ItemIcons.texture(TAB_ICONS[kind]),
 		})
 	show_tabs(tabs)
