@@ -293,19 +293,26 @@ static func ends_at(x: float) -> float:
 
 ## The next page under the same ribbon, said at the foot of this one.
 func next_over() -> void:
-	if _next() != tab:
-		over_page(Text.t("%s, over the page") % Text.t(TURNS_TO[_next()].get_slice("  ", 1)), 1, switch_to.bind(_next()))
+	if _next() == tab:
+		return
+	var jar := _next() == "jar"
+	var at := over_page(Text.t("%s, over the page") % Text.t(TURNS_TO[_next()].get_slice("  ", 1)), 1, switch_to.bind(_next()), jar)
+	if jar:
+		# Before the words, the stone: nobody looked for a whole jar under a faint line.
+		JournalJar.sides_stone(listed, [at.x - JournalJar.STONE_BEFORE, at.y - 4.0])
 
 
 ## What lies over the page, said at its foot beside a chevron, and pressed there: on
-## the right one for the next (`by` 1), on the left for what came before (-1).
-func over_page(said: String, by: int, does: Callable) -> void:
+## the right one for the next (`by` 1), on the left for what came before (-1). `loud`,
+## in full ink. Where its words begin.
+func over_page(said: String, by: int, does: Callable, loud := false) -> Vector2:
 	var at: Array = art.marks["people"]["over" if by > 0 else "back"]
 	var px: int = sizes([18])[0]
 	art.stamp(listed, "journal/over_leaf" if by > 0 else "journal/back_leaf", at)
-	BookSheet.say(listed, said, Vector2(at[0] - 7.0 * by, at[1]), px, UiStyle.FADED, false, "right" if by > 0 else "left")
-	var wide := Book.wide(said, px) / Book.PX + 10.0
+	BookSheet.say(listed, said, Vector2(at[0] - 7.0 * by, at[1]), px, UiStyle.INK if loud else UiStyle.FADED, loud, "right" if by > 0 else "left")
+	var wide := Book.wide(said, px, loud) / Book.PX + 10.0
 	press_on(listed, [at[0] - wide if by > 0 else at[0], at[1] - 6.0, wide, 12], does)
+	return Vector2(at[0] + 3.0 - wide, at[1])
 
 
 ## Somebody's face on a stamp of `place` (Pixelheim's unless said), its corner on `at`.

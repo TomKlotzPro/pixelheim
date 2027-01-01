@@ -176,3 +176,33 @@ func test_a_points_numbers_end_where_the_rules_say() -> void:
 	assert_eq(page.figures["now0"].text, armour)
 	assert_gt(longest, roundi(page.lengths["defense"]), "seen to grow")
 	assert_eq(roundi(point.region.position.x / point.region.size.x), roundi(page.lengths["defense"]), "and settled on its length")
+
+
+## What people say of the hero stands beside their class from the first pebble on, with
+## the white stone, the grey or the black, and leads to the jar; before it, nothing does.
+func test_what_people_say_is_beside_their_class_and_opens_the_jar() -> void:
+	GameState.settings.reduce_motion = true
+	var was := GameState.progression.pebbles
+	GameState.progression.pebbles = {}
+	var bare := _page("mage")
+	assert_null(bare.book.find_child("people_say", false, false), "nobody has said anything yet")
+	assert_false(bare._command(_press("journal")).is_valid())
+	for laid: Array in [[["fenwick_locket:turn_in"], -1], [["bertil_tree:spare"], 0], [["rook_captain:return", "court:tax:none"], 1]]:
+		GameState.progression.pebbles = {}
+		for id: String in laid[0]:
+			GameState.progression.pebbles[id] = {"day": 1}
+		assert_eq(signi(Pebbles.side(GameState)), laid[1])
+		var page := _page("mage")
+		var line := page.book.find_child("people_say", false, false)
+		assert_eq((line.get_child(-1) as Label).text, Text.t(Pebbles.side_row(GameState)["name"]))
+		assert_lte(line.get_combined_minimum_size().x, (line as Control).size.x, "on the page")
+		page._command(_press("journal")).call()
+		assert_eq((page.get_child(-1) as JournalScreen).tab, "jar")
+	GameState.progression.pebbles = was
+
+
+func _press(action: StringName) -> InputEventAction:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	return event

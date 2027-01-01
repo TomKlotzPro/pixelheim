@@ -11,6 +11,9 @@ extends JournalPage
 ## The shade a stone throws on those behind it: brown, as a grey one is another thing.
 const SHADE := Color(0.3, 0.13, 0.08, 0.4)
 
+## The side's stone before the words that lead here, and the room between.
+const STONE_BEFORE := 14.0
+
 var art: BookSheet
 ## Each pebble's stone, in journal.pages' order, in the page's pixels; and which it is.
 var stones: Array[Rect2i] = []
@@ -59,6 +62,13 @@ func _heap() -> void:
 
 func _stone(on: Control, n: int, at: Vector2i) -> TextureRect:
 	return art.stamp(on, "jar/stones", [at.x, at.y], PebbleHeap.COLOURS.find(journal.pages[n]["colour"]) * (art.marks["sizes"] as Array).size() + looks[n])
+
+
+## The stone of what people say of the hero, on `at`: white, black, or grey between.
+static func sides_stone(on: Control, at: Array) -> void:
+	var colour: String = [Pebbles.BLACK, Pebbles.GREY, Pebbles.WHITE][signi(Pebbles.side(GameState)) + 1]
+	var art := BookSheet.of("jar")
+	art.stamp(on, "jar/stones", at, PebbleHeap.COLOURS.find(colour) * (art.marks["sizes"] as Array).size())
 
 
 ## The stone nearest `at`, on the canvas: a finger is wider than a pebble.

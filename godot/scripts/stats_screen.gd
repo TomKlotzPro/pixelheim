@@ -116,6 +116,8 @@ func _portrait() -> void:
 		# All three run past the ribbon's middle, so under its tails.
 		titles.position.y += 2 * Book.PX
 		level.position.y += 2 * Book.PX
+	if _told_of():
+		_people_say(level)
 	# The margins' numbers, a pen's line from each to what it speaks of.
 	var leads: Dictionary = HeroDoll.doc()["leads"]
 	var worn := HeroDoll.shapes(pack.worn_items())
@@ -144,6 +146,40 @@ func _portrait() -> void:
 		fills[bar[0]] = full
 		figures[bar[0]] = _word("", mark["number"], "right", UiStyle.INK, UiStyle.TEXT, true)
 	_sets(sets)
+
+
+## Whether anybody has laid a pebble for the hero yet (Pebbles).
+static func _told_of() -> bool:
+	return not GameState.progression.pebbles.is_empty()
+
+
+## What people say of the hero, after their `level`: its stone and its words, as the
+## journal's jar has them. A press there opens the jar.
+func _people_say(level: Label) -> void:
+	var line := HBoxContainer.new()
+	line.name = "people_say"
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 8)
+	line.position = level.position
+	line.size = level.size
+	book.add_child(line)
+	level.reparent(line)
+	var stone := Control.new()
+	stone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var size: Array = BookSheet.of("jar").marks["sizes"][0]
+	stone.custom_minimum_size = Vector2(size[0], size[1]) * Book.PX
+	stone.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	JournalJar.sides_stone(stone, [0, 0])
+	line.add_child(stone)
+	line.add_child(Book.ink(Text.t(Pebbles.side_row(GameState)["name"]), READ, UiStyle.INK, true))
+	book.add_child(_press(line.get_rect().grow_individual(0, 12, 0, 12), _open_jar))
+
+
+func _open_jar() -> void:
+	var journal := JournalScreen.new()
+	journal.tab = "jar"
+	open_over(journal)
 
 
 ## The armour sets worn (PIX-166), in the corner the postmark leaves: each
@@ -650,7 +686,8 @@ func _set_keys() -> void:
 	var verb := ""
 	if rows[selected]["enabled"]:
 		verb = (Text.t("spend a stat point (%d left)") if selected < Skills.STATS.size() else Text.t("spend a skill point (%d left)")) % _left()
-	say_keys(Layout.footer_for(info_scroll, "Arrows  choose      " + ("{key:interact}  " + verb + "      " if verb != "" else "") + "{key:stats} / Esc  close"))
+	var jar := "{key:journal}  what they say of you      " if _told_of() else ""
+	say_keys(Layout.footer_for(info_scroll, "Arrows  choose      " + ("{key:interact}  " + verb + "      " if verb != "" else "") + jar + "{key:stats} / Esc  close"))
 
 
 func _hands_changed() -> void:
@@ -667,6 +704,9 @@ func _command(event: InputEvent) -> Callable:
 			return _select.bind(toward(selected, way[1]))
 	if event.is_action_pressed("interact"):
 		return _act
+	# The pad's own for the journal is the dock's.
+	if _told_of() and (event.is_action_pressed("journal") or event.is_action_pressed("dock_menu")):
+		return _open_jar
 	return Callable()
 
 
