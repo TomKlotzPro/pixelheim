@@ -270,12 +270,12 @@ def burrow():
 
 def boot():
     """Left out in the rain by somebody with one dry foot."""
-    c, yy, xx = canvas(28, 26)
-    solid(c, poly(26, 28, [(9, 4), (16, 4), (17, 15), (23, 17), (24, 22), (8, 22)]), 'boot', 3)
-    c.rect(8, 4, 16, 6, C('boot', 4)); c.rect(10, 4, 15, 5, INK)
-    c.rect(8, 21, 24, 22, C('boot', 0)); c.line(13, 10, 16, 9, C('straw', 3)); c.line(13, 13, 16, 12, C('straw', 3))
+    c, yy, xx = canvas(22, 22)
+    solid(c, poly(22, 22, [(6, 5), (11, 5), (12, 12), (16, 14), (17, 17), (6, 17)]), 'boot', 3)
+    c.rect(5, 4, 11, 5, C('boot', 4)); c.rect(7, 4, 10, 4, INK)
+    c.rect(6, 17, 17, 17, C('boot', 0)); c.line(9, 10, 11, 9, C('straw', 3)); c.line(9, 12, 11, 11, C('straw', 3))
     ink(c)
-    return done(c, 15)
+    return done(c, 11)
 
 
 def pail():

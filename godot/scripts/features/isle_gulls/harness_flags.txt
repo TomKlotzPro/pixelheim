@@ -1,0 +1,3 @@
+# The Puffin Stacks' harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt).
+--gulls | <nights:2,mate,supper,lamps,some:4,dawn,throw:3> | the Puffin Stacks: `nights` so many flown days ago, `mate` the one who stayed, `supper` on to the dark, `lamps` lit, `some` so many young ones caught, `dawn` the morning on the cliff, `throw` so many gone off it; the report adds gulls= | gulls | 255

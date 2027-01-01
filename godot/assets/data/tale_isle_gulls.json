@@ -1,0 +1,71 @@
+{
+  "about": "The Puffin Stacks (features/isle_gulls; the rules, Pufflings): Signe's tale, and besides what Tales reads, `says`, her other words by where things stand (a line with %d takes a number), `dawn`, what she says on the cliff by how many have gone (`wet`: one that touched the water, `stays`: the one who came back), `elder`, the old one on the far stack, and `queue`, what is at the end of it.",
+  "id": "isle_gulls",
+  "title": "Ten Thousand and Six",
+  "who": "signe",
+  "order": 91,
+  "when": {"kind": "seen", "sceneId": "isle:gulls"},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "signe",
+      "lines": [
+        "Ten thousand and six. ...Ten thousand and five. No. He's behind you.",
+        "Signe. I keep the school. Two pupils, on the mainland at present. So I keep the count.",
+        "Tonight the young ones leave home. They steer by the moon. I have lamps. You see the difficulty."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll help", "line": "Good. They hide in anything with a hole in it. Bring me ten and I'll show you something.", "to": "night"},
+        {"id": "later", "label": "Another night", "line": "They go every night this season. They're not organised.", "to": ""}
+      ]
+    },
+    {
+      "id": "night",
+      "do": "own",
+      "text": "After dark, gather the lost pufflings on the Puffin Stacks",
+      "hint": "They take any lamp for the moon, and hide in anything with a hole in it. Ten to a box, then the flat stone on the cliff, for the sun.",
+      "at": {"mapId": "offing", "cell": [144, 15]}
+    }
+  ],
+  "after": {
+    "saltmere_ola": ["Little black bird went over this morning, very low, very pleased with himself. One of yours?"],
+    "villager_nell": ["Is it true you threw ten birds off a cliff? ...Can I come next time?"]
+  },
+  "kept": "Ten went off the cliff with the sun. Every one of them fell first.",
+  "reward": {"xp": 350, "gold": 120, "item": ""},
+  "says": {
+    "supper": ["They'll go after dark. Stay for supper. It's herring. It was herring yesterday."],
+    "stay": "Stay for supper",
+    "no": "Not now",
+    "served": "Sit. He's in your chair. Sit next to him.",
+    "fine": "Mind the queue, going out.",
+    "first": ["One in the wheelbarrow, I expect. There's always one in the wheelbarrow.", "And light them a lamp. They come to it like aunts to a wedding."],
+    "some": ["%d in the box. They'll bite. It's only opinion."],
+    "full": ["Ten. Up to the flat stone with you, and wait for the sun."],
+    "gone": ["All gone. It's very quiet, after. I give the lesson anyway."],
+    "day": ["Ten thousand and %d, this morning. I'd like that checked.", "They bow when you stop. It's only polite to bow back."],
+    "ready": "Wait for the sun, with %d in the box?",
+    "sun": "Wait for the sun",
+    "look": "Look for the others"
+  },
+  "dawn": {
+    "0": "Feel the wind. When it lifts, let go. They all fall first.",
+    "1": "There. ...There.",
+    "3": "That one's heavy. That one's found the herring.",
+    "5": "I had a speech for this. It was for the pupils.",
+    "7": "Thirty years I've counted them. I never get this part right.",
+    "9": "Last one. He's been thinking about it all night.",
+    "wet": "He'll say he meant that.",
+    "stays": "No. He's been, he's seen it, he's come back. He's yours."
+  },
+  "elder": [
+    "(He looks at you. He looks at the queue. He looks at the sea.)",
+    "(He has never once queued. It has kept him young.)",
+    "(You bow. He thinks it over.)"
+  ],
+  "queue": [
+    "(At the end of the queue there is a puffin. He gives you a pearl, and calls the next.)",
+    "(It is a herring today. You thank him. Behind you, somebody coughs.)"
+  ]
+}

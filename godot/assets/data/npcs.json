@@ -1489,6 +1489,18 @@
       ]
     },
     {
+      "id": "signe",
+      "about": "The Puffin Stacks (features/isle_gulls, her tale_isle_gulls.json), before her school. Her other words are her tale's.",
+      "mapId": "offing",
+      "x": 145,
+      "y": 16,
+      "sprite": "signe",
+      "name": "Signe",
+      "wander": false,
+      "face": "down",
+      "lines": ["Ten thousand and six. ...Ten thousand and five. No. He's behind you."]
+    },
+    {
       "id": "saltmere_ola",
       "mapId": "saltmere",
       "x": 30,
