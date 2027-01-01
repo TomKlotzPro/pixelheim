@@ -80,7 +80,8 @@ func _walk(dice: RandomNumberGenerator) -> void:
 		if turns.size() > 1 and turns[-1] == turn and turns[-2] == turn:
 			continue
 		at = beside(at, way, turn)
-		if at.x < 0 or at.x >= WIDE or at.y < 0 or at.y > TALL - 2:
+		# Nor beside itself again: two marks side by side would hide the one it went round by.
+		if at.x < 0 or at.x >= WIDE or at.y < 0 or at.y > TALL - 2 or out.slice(0, -1).any(func(was: Vector2i) -> bool: return at in around(was)):
 			return
 		turns.append(turn)
 		out.append(at)

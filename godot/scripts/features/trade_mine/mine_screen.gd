@@ -857,6 +857,8 @@ class Over:
 			if not of.rung[place]:
 				continue
 			if of.doing != MineScreen.STRIKING or place > of.rock.done or of.struck < -MineScreen.FALLS_S - 0.01:
+				# Its own dark under it: on ice, chalk alone is lost.
+				MineScreen.put(self, "chalk", 0, where + Vector2(0, 1), Color(0.07, 0.05, 0.12, 0.8))
 				MineScreen.put(self, "chalk", 0, where, Color(1, 1, 1, 0.5 + 0.5 * _near(where)))
 			elif place < of.rock.done:
 				MineScreen.put(self, "wedge_%d" % of.rock.weights[place], of.rock.weights[place] + 1, where)

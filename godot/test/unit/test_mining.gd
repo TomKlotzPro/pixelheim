@@ -15,6 +15,7 @@ func test_an_honest_ear_always_finds_the_seam() -> void:
 			assert_eq(rock.seam.count(rock.seam[i]), 1)
 			if i > 0:
 				assert_true(rock.seam[i] in Mining.around(rock.seam[i - 1]), "a walk, ledge by ledge")
+				assert_false(range(i - 1).any(func(was: int) -> bool: return rock.seam[i] in Mining.around(rock.seam[was])), "%d: never beside itself again" % from)
 				assert_eq(signf(Mining.across(rock.seam[i]) - Mining.across(rock.seam[i - 1])), signf(Mining.across(rock.seam[-1]) - Mining.across(rock.seam[0])), "and always on to the other side")
 		for weight in [1, 2, 3]:
 			assert_true(weight in rock.weights)
