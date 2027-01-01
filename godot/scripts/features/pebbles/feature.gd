@@ -10,6 +10,8 @@ extends Feature
 ## What was laid and not seen off yet, and the one on its way.
 var _laid: Array[String] = []
 var _flight: PebbleFlight
+## Seconds in the inn with the jar still to be set there: on the first the rain is still about the hero.
+var _in_room := 0
 ## What was last picked up on the step, for the report.
 var _picked := ""
 
@@ -36,9 +38,10 @@ func every_second(world: World) -> void:
 	Doorstep.lay(world.view)
 	if Screen.holds() > 0 or world.foes.in_fight() or world.player.dead:
 		return
-	if world.map.id == JarLayer.ROOM and JarScene.due():
+	_in_room = _in_room + 1 if world.map.id == JarLayer.ROOM and JarScene.due() else 0
+	if _in_room > 1:
 		JarScene.play(world)
-	elif not _laid.is_empty() and not is_instance_valid(_flight):
+	elif _in_room == 0 and not _laid.is_empty() and not is_instance_valid(_flight):
 		_flight = PebbleFlight.fly(world, _laid.pop_front())
 		JarLayer.refresh(world.view)
 

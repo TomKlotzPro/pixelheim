@@ -10,6 +10,8 @@ jar-page | --map town --town-tier 2 --day 9 --hour 11:00 --pebbles bertil_tree:s
 jar-large | --map town --town-tier 2 --day 9 --hour 11:00 --pebbles bertil_tree:fell,court:eggs:yours,court:tax:cheese,rook_captain:split,fenwick_locket:turn_in large journal --tab jar overflow --lang fr | open=journal_screen overflow=0 pebbles=-1:-8/8.last.fenwick_locket:turn_in:black | quest screen town lang
 # The first time at the inn after somebody's pebble: Pip and Nell set the jar on Sela's counter, three lines, and it stands there.
 pebble-jar-set | --map town_inn --at 8,7 --day 3 --hour 11:00 --pebbles bertil_tree:spare --keys wait,e,e --wait 1.2 | open=reveal_screen tour="Well..It's.on.my.good.napkin,.so.it's.staying." | story town rooms
+# And once it stands there the children leave the place before it to the hero: E opens it at once.
+pebble-jar-after | --map town_inn --at 7,5 --walk u --day 3 --hour 11:00 --pebbles bertil_tree:spare --keys wait,wait,e,wait,e,wait,e,wait,e --wait 0.4 | open=journal_screen pebblejar=stands | story town rooms screen
 # Not in the middle of the night, when they are in bed.
 pebble-jar-night | --map town_inn --at 8,7 --day 3 --hour 23:30 --pebbles bertil_tree:spare --keys wait --wait 1.2 | open=none | story town rooms
 # E before it opens the journal at its page; a pebble laid since flies to it.
