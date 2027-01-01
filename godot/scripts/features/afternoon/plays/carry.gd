@@ -58,7 +58,9 @@ func _tick(delta: float) -> void:
 		sway = 0.35
 		left -= 1
 		_spill()
-	if not _given and hero().distance_to(at(TO.x, TO.y)) < 26.0:
+	# From whichever side they come to him.
+	var bram := one("villager_bram")
+	if not _given and hero().distance_to(at(TO.x, TO.y) if bram == null else bram.position) < 30.0:
 		_given = true
 		Sound.play("item_use")
 		hurrah()
