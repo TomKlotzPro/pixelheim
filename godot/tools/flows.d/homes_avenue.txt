@@ -1,3 +1,6 @@
 # The guildhall on the City's avenue (Homes): in by the door, and its quorum still sitting in the middle of the night.
 homes-avenue-guild | --map town --at 89,20 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_guildhall household=.*home_guild_quorum | homes rooms
 homes-avenue-guild-night | --map town_guildhall --at 12,9 --town-tier 4 --day 3 --hour 2:00 | household=.*home_guild_quorum_late | homes rooms
+# The playhouse: its prompter by day, and Auberon asleep on his own stage, up the steps at its side, with the cat in the royal box.
+homes-avenue-play | --map town --at 103,20 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_playhouse household=home_play_goblins,home_play_prompter | homes rooms
+homes-avenue-play-night | --map town_playhouse --at 12,7 --town-tier 4 --house-tier 4 --day 3 --hour 23:45 --walk l,l,l,l,u,u | cell=\(8,5\) household=auberon:abed,home_play_cat | homes rooms
