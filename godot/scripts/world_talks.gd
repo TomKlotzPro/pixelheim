@@ -108,6 +108,7 @@ func open_stall(shop_id: String, greeting := "") -> void:
 func talk(npc: Dictionary) -> void:
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	GameState.questing.thanked = ""
+	GameState.questing.left = ""
 	if _night_talk(npc, box) or _story_talk(npc, box):
 		return
 	npc = _since_the_letters(npc)
@@ -307,6 +308,29 @@ func offer(box: DialogueBox, options: Array) -> void:
 		Pebbles.did(options[index].get("deed", ""), GameState)
 
 
+## `who` has paid `gold`, seen over the hero as `box` closes; but somebody with less than
+## the hero may be told to keep it (KeepIt).
+func paid(box: DialogueBox, who: String, gold: int) -> void:
+	_may_keep(box, who, gold, func() -> void: GameState.pack.gold -= gold)
+	world.fx.earned(gold, box)
+
+
+## « Keep your money », at the end of what `box` says of the `gold` `who` pays: they say
+## no, then yes, and it is theirs again (`back`).
+func _may_keep(box: DialogueBox, who: String, gold: int, back: Callable) -> void:
+	var deed := KeepIt.offered(who, gold, GameState)
+	if deed == "":
+		return
+	box.choices = [Text.t("Thank you"), Text.t("Keep your money")]
+	box.replies = ["", Pebbles.deed(deed)["no"]]
+	box.on_choice = func(index: int) -> void:
+		if index == 1:
+			box.set_meta(KeepIt.KEPT, true)
+			back.call()
+			GameState.pack_changed()
+			Pebbles.did(deed, GameState)
+
+
 ## The hard deed of the hero's they haven't got over (Pebbles.to_right), once a day:
 ## what they say of it, and, with what it costs on them, the hero may put it right.
 ## Not under their own id, as a tale's beat.
@@ -388,6 +412,7 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		var ask: Array = [handed["accepted"]] if handed["objective"]["kind"] == "deliver" and not GameState.progression.quests.has(handed["id"]) else []
 		npc = _saying(npc, ask + [Quests.thanks(handed, GameState.progression.hunted)])
 		GameState.questing.thanked = handed["id"]
+		_may_keep(box, npc["id"], int(handed["reward"]["gold"]), func() -> void: GameState.questing.left = handed["id"])
 	elif not word.is_empty():
 		word["heard"].call()
 	elif offer.is_empty() and npc["id"] == Company.data()["npc"] and _ask_along(npc, box, false):

@@ -726,13 +726,13 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := fals
 	_hold(win, tallied)
 
 
-## `gold` an answer has just brought, over the hero once `box` is closed; nothing for none.
+## The `gold` a talk has brought, over the hero once its `box` is closed, unless the world
+## goes with it; nothing for none, nor for what they were told to keep (KeepIt).
 func earned(gold: int, box: Node) -> void:
-	if gold > 0:
-		box.tree_exited.connect(func() -> void:
-			if is_instance_valid(world):
-				Sound.play("coin_gain")
-				show_gains({"gold": gold}, world.player.global_position + OVER_HERO, true, true))
+	box.tree_exited.connect(func() -> void:
+		if gold > 0 and not box.has_meta(KeepIt.KEPT) and is_instance_valid(world) and world.is_inside_tree():
+			Sound.play("coin_gain")
+			show_gains({"gold": gold}, world.player.global_position + OVER_HERO, true, true))
 
 
 ## What a chest or a find on the ground at `feet` held: one of a kind comes up

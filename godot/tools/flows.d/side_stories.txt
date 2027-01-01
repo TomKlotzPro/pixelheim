@@ -138,3 +138,5 @@ errand-verse-big | --map town --chose loras_verse:big --at 46,14 --keys w,e --wa
 # row under them) and walking east stopped dead at his side; they step back
 # to their row's middle and walk on under him.
 past-rook | --map saltmere --chose rook_captain:split --at 12,20 --walk u,r,r,r | map=saltmere cell=\(1[4-6], 20\) | town field
+# A quest's gold left with its giver: Ola says no, then yes, and the XP is the hero's.
+side-ola-keep-it | --map saltmere --at 30,20 --day 3 --hour 11:00 --purse 300 --ready ola_mermaid --talk-to saltmere_ola --keys e,wait,down,down,e,wait,e,wait --wait 0.3 --lang en | open=none gold=300 side=ola_mermaid:done.* pebbles=0:1/1.last.keep:saltmere_ola:white | quest story field

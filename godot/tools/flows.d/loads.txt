@@ -30,3 +30,6 @@ loads-felled | --map overworld --town-tier 2 --day 3 --hour 11:00 --loads cake:c
 loads-aloft | --map overworld --at 60,36 --pet dragonet:4:ember:Braise charted ride --fly l:4,hover:2 --day 3 --hour 11:00 --loads clock:carried --lang en | loads=carried clock 90.* | travel field
 # The map takes nobody anywhere with one on their back: it goes by the road.
 loads-by-road | --map town --routes saltmere:6 --built waystation_saltmere --day 3 --hour 11:00 --loads cake:carried waypoints worldmap --choose waystation_saltmere --keys e --wait 0.6 --lang en | map=town open=none plate=Not with this on your back.* | town travel
+# Hessa, with less than the hero, may be told to keep it: she says no, then yes; and not before they are the richer.
+loads-keep-it | --map town --town-tier 2 --day 3 --hour 11:00 --at 8,7 --purse 200 --loads madam:carried --walk u --keys e,wait,down,down,e,wait,e,wait --wait 0.6 --lang en | open=none gold=200 loads=brought madam.* pebbles=0:1/1.last.keep:shrine_keeper:white | town
+loads-too-poor | --map town --town-tier 2 --day 3 --hour 11:00 --at 8,7 --purse 5 --loads madam:carried --walk u --keys e,wait,e,wait --wait 0.6 --lang en | open=none gold=38 loads=brought madam.* | town

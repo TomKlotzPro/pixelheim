@@ -1,5 +1,5 @@
 {
-  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone), what they say to that (`line`), and whether what the answer laid out in the village `stays` all the same.",
+  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone), what they say to that (`line`), and whether what the answer laid out in the village `stays` all the same. A `keep:` row (KeepIt) is for who may be told to keep the gold they pay: their `purse`, and how they say `no` before they say yes.",
   "sides": [
     {
       "id": "feared",
@@ -372,6 +372,126 @@
         "gold": 600,
         "line": "All of it? (She's off down the street already, knocking.) He can have his BUTTONS back!"
       }
+    },
+    "keep:kid_pip": {
+      "weighs": 1,
+      "who": "kid_pip",
+      "for": "for a goose, a nicer one",
+      "purse": 3,
+      "no": "No! You EARNED it! (He looks at it.) ...All of it? I'm going to buy a goose. A nicer one.",
+      "said": "I didn't buy a goose. I bought Nell a whistle. I'd like the money back, and the quiet."
+    },
+    "keep:villager_bram": {
+      "weighs": 1,
+      "who": "villager_bram",
+      "for": "for a full jar",
+      "purse": 40,
+      "no": "Keep it? I couldn't. I couldn't possibly. (It's back in his pocket.) ...Would you look at that. I could.",
+      "said": "I put the money back in the jar it came out of. It was so pleased to be home."
+    },
+    "keep:villager_ana": {
+      "weighs": 1,
+      "who": "villager_ana",
+      "for": "for a dry kitchen",
+      "purse": 25,
+      "no": "I pay what I owe. I always have. (She looks at the coins. She looks at her roof.) ...It's only a small roof. Thank you.",
+      "said": "It rained on Thursday. All of it on the outside."
+    },
+    "keep:shrine_keeper": {
+      "weighs": 1,
+      "who": "shrine_keeper",
+      "for": "for something or other",
+      "purse": 12,
+      "no": "Certainly not. One pays one's debts, dear. (She holds the money for a while.) ...Now, whose is this?",
+      "said": "Somebody left me some money. I can't think who. I've lit a candle for them. They look a little like you."
+    },
+    "keep:elder": {
+      "weighs": 1,
+      "who": "elder",
+      "for": "for being stubborn",
+      "purse": 30,
+      "no": "No. (You look at her. She looks at you. It takes some time.) ...Stubborn. I always thought it looked better on me.",
+      "said": "I put it in the tin, where the letters were. It had got rather quiet in there."
+    },
+    "keep:settler_tomas": {
+      "weighs": 1,
+      "who": "settler_tomas",
+      "for": "for a cushion",
+      "purse": 20,
+      "no": "Forty years of buckets, and I've never owed a drop. (He takes it back.) ...I've my knees to think of.",
+      "said": "I bought a cushion. For the knees. They've never had anything of their own before."
+    },
+    "keep:reach_odile": {
+      "weighs": 1,
+      "who": "reach_odile",
+      "for": "for the goose's savings",
+      "purse": 20,
+      "no": "No, no, fair's fair! Ask anybody! (She asks the goose. The goose takes the money.) ...Well. That's settled.",
+      "said": "The goose has the money. She sits on it. Last week I had to borrow some."
+    },
+    "keep:saltmere_ola": {
+      "weighs": 1,
+      "who": "saltmere_ola",
+      "for": "for a new net",
+      "purse": 35,
+      "no": "I pay my way. (She holds it out. Her arm gets tired.) ...You'd stand there till the tide, wouldn't you?",
+      "said": "I bought a net. It had a hole in it by Tuesday. But it was MY hole."
+    },
+    "keep:saltmere_brin": {
+      "weighs": 1,
+      "who": "saltmere_brin",
+      "for": "for two stuck pages",
+      "purse": 60,
+      "no": "It's in the book. I can't take it out of the book. (He turns the page.) ...Two pages have stuck together. Look at that.",
+      "said": "There's a hole in my accounts the size of your hand. It's the only sum I've ever got wrong on purpose."
+    },
+    "keep:mines_dagny": {
+      "weighs": 1,
+      "who": "mines_dagny",
+      "for": "for a lamp",
+      "purse": 50,
+      "no": "I don't take charity. I take wages. (She thinks it over.) ...Call it wages. For the look on your face.",
+      "said": "I bought the shift a lamp with it. They've named it after you. It smokes."
+    },
+    "keep:mines_pell": {
+      "weighs": 1,
+      "who": "mines_pell",
+      "for": "for a sack of seed",
+      "purse": 15,
+      "no": "Take it, take it, what would I do with it? (The canary says something.) ...She says seed.",
+      "said": "Seed. A whole sack of it. She's sat on top of it since Monday, and won't be spoken to."
+    },
+    "keep:greyhold_fenwick": {
+      "weighs": 1,
+      "who": "greyhold_fenwick",
+      "for": "for a second bucket",
+      "purse": 11,
+      "no": "No. I've run from everything else, but I don't run from a debt. (He counts it again.) ...I'll need a second bucket.",
+      "said": "There's the bucket, and now there's the other bucket. I'm a man with prospects."
+    },
+    "keep:deep_bertil": {
+      "weighs": 1,
+      "who": "deep_bertil",
+      "for": "for the axe's coat",
+      "purse": 30,
+      "no": "I don't like owing. Trees don't owe. (He puts his ear to one.) ...She says don't be so proud.",
+      "said": "I bought the axe a coat with it. She's stopped biting. We were both surprised."
+    },
+    "keep:mire_pike": {
+      "weighs": 1,
+      "who": "mire_pike",
+      "for": "for an empty crossing",
+      "purse": 45,
+      "no": "Money goes over, money comes back. That's ferrying. (He puts it in his hat.) ...There. It's come back.",
+      "said": "I said you'd never see that money again. Well? Have you? There. I'm a man of my word."
+    },
+    "keep:frost_linnea": {
+      "weighs": 1,
+      "who": "frost_linnea",
+      "for": "for a nod",
+      "purse": 25,
+      "no": "Up here you give, I pay, and we nod. (She nods.) ...That was the wrong nod. Now you've kept nothing and we've nodded.",
+      "said": "I told Gunnar you wouldn't take it. He asked who nodded first. I said I'd have to think."
     }
   }
 }
