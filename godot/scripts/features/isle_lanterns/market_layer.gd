@@ -30,6 +30,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		slices.add("lanterns_carpet", func() -> void: Jetty.flat(view, WorldArt.texture(MarketBoats.FAMILY, "carpet"), CARPET))
 	if view.data.id != Offing.MAP:
 		return
+	Sound.warm_place("market", slices)
 	slices.add("lanterns_posts", func() -> void:
 		for post in POSTS:
 			var sprite := WorldArt.sprite(MarketBoats.FAMILY, "post_%d" % (post.z + 1))

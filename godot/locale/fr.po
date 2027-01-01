@@ -25725,6 +25725,10 @@ msgid "There's a hook by the door with nothing on it. That's yours now. For your
 msgstr "Il y a un crochet vide, près de la porte. Il est à vous, maintenant. Pour le manteau."
 
 #: assets/data/npcs.json
+msgid "There's a market on the water! Far out, south-west, from eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
+msgstr "Il y a un marché sur l'eau ! Très loin, au sud-ouest, de huit heures à minuit ! Ils ne veulent pas d'or ! Ils veulent des histoires ! (Il doit s'asseoir.) Moi, je n'ai que de l'or."
+
+#: assets/data/npcs.json
 msgid "There's a right side of a wall in summer, and it moves. People think I'm doing nothing."
 msgstr "En été, un mur a un bon côté, et il change de place. Les gens croient que je ne fais rien."
 
@@ -44407,6 +44411,10 @@ msgstr "Montrez, et elle y va. Elle est allée partout, et n'en a presque rien v
 #: scripts/features/isle_turtle/isle_turtle.gd
 msgid "Rest here"
 msgstr "Se poser ici"
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "She goes round Undertow. She has never cared to look down people's chimneys."
+msgstr "Elle contourne Undertow. Elle n'a jamais aimé regarder dans la cheminée des gens."
 
 #: scripts/features/isle_turtle/isle_turtle.gd
 msgid "She has seen you. Behind you, a map-maker drops a pencil."

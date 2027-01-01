@@ -60,6 +60,12 @@ func _raise(view: MapView) -> void:
 	tide.ferry = _stand(view, "ferry_sunk", foot_of(Undertow.FERRY) - Vector2(0, 4), tide.look(1.0))
 	var tower := _stand(view, "belfry", foot_of(Undertow.BELFRY), see_through_material())
 	cast(view, tower.position, 46.0, 150.0)
+	# Somebody has a lamp on its stair.
+	var slits := WorldArt.sprite(FAMILY, "belfry", true)
+	slits.material = Lights.unshaded()
+	slits.set_meta("cell", Undertow.at(Undertow.BELFRY.position))
+	tower.add_child(slits)
+	view.panes.append(slits)
 	var bench := _stand(view, "bench", foot_of(Rect2i(BENCH, Vector2i(2, 1))), see_through_material())
 	cast(view, bench.position, 36.0, 12.0)
 	var shines := WorldArt.sprite(FAMILY, "bench", true)

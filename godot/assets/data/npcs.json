@@ -407,6 +407,12 @@
           "until": {"kind": "seen", "sceneId": "crowned"}
         },
         {
+          "id": "market_shopkeeper",
+          "when": [{"kind": "seen", "sceneId": "tale:boat"}],
+          "until": {"kind": "seen", "sceneId": "isle:lanterns"},
+          "line": "There's a market on the water! Far out, south-west, from eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
+        },
+        {
           "id": "pelts_shopkeeper",
           "when": [{"kind": "carries", "itemId": "wolf_pelt"}],
           "line": "Pelts! I pay half what Vex pays. Who do you think sells her mine?"

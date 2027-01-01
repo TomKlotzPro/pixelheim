@@ -518,6 +518,13 @@ func test_the_weather_follows_the_place() -> void:
 	# PIX-413: the audit's places, and the Reach by the ground underfoot.
 	assert_eq(Sound.ambience_for("saltmere", "coast"), "coast", "the sea at Saltmere, no birdsong")
 	assert_eq(Sound.ambience_for("saltmere"), "coast", "off its region too")
+	# The night market murmurs while it is tied up; by day its posts are the sea's.
+	var ring := NightMarket.origin() + NightMarket.CRAB
+	GameState.world.steps = 12 * 60.0
+	assert_eq(Soundscape.heard("offing", ring), "offing")
+	GameState.world.steps = 15 * 60.0
+	assert_eq(Sound.ambience_for(Soundscape.heard("offing", ring), "", true), "market", "at nine in the evening")
+	assert_eq(Soundscape.heard("offing", Vector2i(86, 12)), "offing", "and only there")
 	assert_eq(Sound.ambience_for("blackiron", "mines"), "ash", "Fernoir's ash, no birdsong")
 	assert_eq(Sound.ambience_for("frostgate", "frost"), "frost", "no hearth at the Frostgate")
 	assert_eq(Sound.ambience_for("mountain_road", "road"), "ash", "nor on the mountain road")

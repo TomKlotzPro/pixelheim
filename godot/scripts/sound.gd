@@ -1403,6 +1403,8 @@ static func ambience_for(map_id: String, region := "", night := false, rain := f
 	match map_id:
 		"saltmere", "offing":
 			return "coast"
+		"lanterns":
+			return "market"
 		"blackiron", "mountain_road":
 			return "ash"
 		"frostgate", "glass_slope":

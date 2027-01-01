@@ -22,6 +22,8 @@ const SPEED := 235.0
 const GAINS := 75.0
 const COASTS := 95.0
 const TURNS := 1.15
+## How far out a flipper reaches, in pixels.
+const FIN := 56.0
 ## A breath of hers, in seconds.
 const BREATH := 7.0
 const HOP_S := 0.45
@@ -32,6 +34,8 @@ const FROM_SHORE := 84.0
 const PUSHES := 1.7
 const BAR := Vector2(25, 17)
 const WHO := "anselm"
+## Undertow's houses as they are drawn, in its own cells.
+const ROOFS := Rect2i(3, 2, 20, 20)
 
 static var here: IsleTurtle
 static var _table := {}
@@ -62,6 +66,8 @@ var _foam := Sprite2D.new()
 var _shell := Sprite2D.new()
 var _head: Sprite2D
 var _fins: Array[Sprite2D] = []
+## How far each is folded back, 0 to 1.
+var _folds: Array[float] = [0.0, 0.0, 0.0, 0.0]
 var _tail: Sprite2D
 var _trees: Array[Sprite2D] = []
 var _goats: Array[Sprite2D] = []
@@ -233,6 +239,7 @@ func settle() -> void:
 	velocity = Vector2.ZERO
 	_trail.clear()
 	_cover(true)
+	_stand_before(false)
 	z_index = 0
 	lid = HALF if GameState.has_seen(Turtle.FRIEND) else AWASH
 	reset_physics_interpolation()
@@ -248,6 +255,11 @@ func _cast_off() -> void:
 	_cover(false)
 	# Over the reefs she passes, trees and all.
 	z_index = Z_SWIMS
+	_ashore = get_tree().get_nodes_in_group("decor").filter(func(thing: Node) -> bool:
+		if not thing is Node2D:
+			return false
+		var cell := Packs.cell_of(thing.position - Vector2(0, 2))
+		return Offing.ISLES.has(Offing.isle_at(cell)) and view.data.tile_at(cell) not in Offing.WATER)
 
 
 func brow() -> Vector2:
@@ -302,10 +314,12 @@ func _pose(delta: float) -> void:
 		var beat := sin(_paddles + (0.0 if i < 2 else 1.6))
 		var moves := awake and (phase != LIES or shiver > 0.0)
 		_fins[i].visible = awake or (i == 3 and shiver > 0.75)
-		var points := off - side * beat * 0.38 * (1.0 if phase == SWIMS else 0.3)
+		_fins[i].position = Vector2.from_angle(off) * Turtle.HALF * 0.98 + Vector2(0, SKIRT)
+		# Along her side where a shore is in its way.
+		_folds[i] = move_toward(_folds[i], float(not _wet(position + _fins[i].position + Vector2.from_angle(off) * FIN)), delta * 2.5)
+		var points := off - side * beat * 0.38 * (1.0 if phase == SWIMS else 0.3) + side * (1.4 if i < 2 else 0.7) * _folds[i]
 		var row := (0 if i < 2 else 6) + (0 if side < 0.0 else 3) + (clampi(1 + roundi(beat), 0, 2) if moves or i == 3 and shiver > 0.75 else 1)
 		_frame(_fins[i], posmod(roundi(points / (TAU / 16.0)), 16), row)
-		_fins[i].position = Vector2.from_angle(off) * Turtle.HALF * 0.98 + Vector2(0, SKIRT)
 	_tail.visible = awake
 	_frame(_tail, posmod(_way + 8, 16), 12)
 	_tail.position = -Vector2.from_angle(angle) * Turtle.HALF + Vector2(0, SKIRT)
@@ -639,11 +653,15 @@ func _swim(delta: float) -> void:
 			position += step
 		else:
 			velocity *= 0.9
+			if not GameState.has_seen("isle:turtle:roofs") and Rect2i(Packs.cell_of(position - Turtle.HALF), Vector2i(Turtle.HALF / 8.0)).grow(1).intersects(Rect2i(Undertow.at(ROOFS.position), ROOFS.size)):
+				GameState.mark_seen("isle:turtle:roofs")
+				world.messages.flash(Text.t("She goes round Undertow. She has never cared to look down people's chimneys."))
 	hero.position = brow() + _from * (1.0 - smoothstep(0.0, HOP_S, _since))
 	hero.turn(Vector2.from_angle(heading))
 	hero.gait.face(hero.dir_name())
 	hero.sprite.play("idle_" + hero.dir_name())
 	world.camera_rig.ahead = velocity * 0.3 - Turtle.brow(heading) * 0.35
+	_stand_before(true)
 	_leave_wake()
 	var cell := Packs.cell_of(hero.position)
 	if cell != world.player_cell:
@@ -676,10 +694,27 @@ func clear(at: Vector2) -> bool:
 	return _wet(at + nose) and _wet(at + nose * 1.16)
 
 
-## Nor are the lone reefs, which no boat gets over: only an isle stops her.
+## Nor are the lone reefs, which no boat gets over: only an isle stops her, and the roofs
+## of Undertow, whose streets are somebody's whenever the sea is out of them.
 func _wet(at: Vector2) -> bool:
 	var cell := Packs.cell_of(at)
+	if ROOFS.has_point(Undertow.own(cell)):
+		return false
 	return view.data.tile_at(cell) in Offing.WATER or not Offing.ISLES.keys().any(func(id: String) -> bool: return Offing.box(id).has_point(cell))
+
+
+## What stands dry on an isle (a belfry, a lighthouse, its folk; no drowned roof), and what
+## of it is before her now, its foot further down than her middle: as high as she is drawn.
+var _ashore: Array[Node] = []
+var _before := {}
+
+
+func _stand_before(swims: bool) -> void:
+	for thing in _ashore:
+		if is_instance_valid(thing) and (swims and thing.position.y > position.y) != _before.has(thing):
+			thing.z_index += -Z_SWIMS if _before.has(thing) else Z_SWIMS
+			if not _before.erase(thing):
+				_before[thing] = true
 
 
 ## What stands on a reef she lies over is under her, and back when she goes.

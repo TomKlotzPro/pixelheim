@@ -323,6 +323,7 @@
     "marsh": {"sprinkle": "marsh"},
     "marsh_night": {"sprinkle": "marsh", "bed": "amb_marsh_night"},
     "coast": {"bed": "amb_coast"},
+    "market": {"bed": "amb_town"},
     "ash": {"bed": "amb_ash"},
     "frost": {"bed": "amb_frost"},
     "mines": {"sprinkle": "cave", "bed": "amb_mines"},
