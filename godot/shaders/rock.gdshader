@@ -27,9 +27,13 @@ const int GAP = 1;
 const int ORE = 2;
 const int OAK = 4;
 
+int cut_at(ivec2 at) {
+	return open && at.x >= 0 && at.y >= 0 && at.x < SIZE.x && at.y < SIZE.y ? int(texelFetch(cut, at, 0).r * 255.0 + 0.5) : 0;
+}
+
 void fragment() {
 	ivec2 at = ivec2(floor(UV * vec2(SIZE)));
-	int gone = open ? int(texelFetch(cut, at, 0).r * 255.0 + 0.5) : 0;
+	int gone = cut_at(at);
 	ivec2 from = piece < 0 ? ivec2(SIZE.x - 1 - at.x, 20 + (at.y + 61) % 172) : at;
 	vec3 told = floor(to_display(texelFetch(TEXTURE, from, 0).rgb) * 255.0 + 0.5);
 	int facet = int(told.r) + int(told.g) * 256;
@@ -55,6 +59,25 @@ void fragment() {
 	vec3 looks = normalize(vec3(slope, 1.0));
 	float lit = clamp(dot(looks, normalize(vec3(to, 52.0))), 0.0, 1.0);
 	float sky = clamp(dot(looks, normalize(vec3(-0.5, -0.62, 0.6))), 0.0, 1.0);
-	int tone = int(clamp(floor((own - 3.0) * 0.8 + 0.6 + sky * 1.7 + lit * near * 5.9), 0.0, 7.0));
+	float level = (own - 3.0) * 0.8 + 0.6 + sky * 1.7 + lit * near * 5.9;
+	// What came away has edges of its own, lit above and dark below; the niche lies in the shade
+	// of its lip.
+	if (piece > 0) {
+		if (cut_at(at - ivec2(0, 1)) != piece || cut_at(at - ivec2(0, 2)) != piece) {
+			level = max(level + 2.0, 4.0);
+		} else if (cut_at(at - ivec2(2, 0)) != piece) {
+			level += 1.5;
+		} else if (cut_at(at + ivec2(0, 2)) != piece || cut_at(at + ivec2(1, 0)) != piece) {
+			level = 0.0;
+		}
+	} else if (piece < 0) {
+		for (int i = 1; i < 10; i++) {
+			if (cut_at(at - ivec2(0, i)) == 0 || (i < 5 && cut_at(at - ivec2(i, 0)) == 0)) {
+				level -= 3.5 - float(i / 3);
+				break;
+			}
+		}
+	}
+	int tone = int(clamp(floor(level), 0.0, 7.0));
 	COLOR = vec4(to_canvas(texelFetch(ramps, ivec2(tone, rock * 6 + matter), 0).rgb), piece < 0 ? step(0.5, float(gone)) : gone == piece ? 1.0 : 0.0);
 }

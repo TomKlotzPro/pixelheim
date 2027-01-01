@@ -22,13 +22,13 @@ func test_an_honest_ear_always_finds_the_seam() -> void:
 			assert_ne(at, Mining.NOWHERE, "%d: always somewhere to tap" % from)
 			tried.append(at)
 			rock.tap(at)
-		assert_lte(rock.taps, Mining.LONG + 2 * Mining.CHOKED, "%d: two wrong at each choked joint, never more" % from)
+		assert_lte(rock.taps, 1 + 3 * Mining.CHOKED, "%d: two wrong at each choked joint, never more" % from)
 		assert_lt(rock.dull, Mining.PATIENCE, "and the roof has nothing to say of it")
 		all += rock.taps
-	assert_lt(all / 400.0, 8.5)
+	assert_lt(all / 400.0, 7.5)
 
 
-## What a ledge answers is true of what is beside it, and a pebble only rolls to what is still to be found.
+## What a ledge answers is true of what is beside it, and a pebble only rolls to what is still to be found, next to it.
 func test_what_a_ledge_says_is_so() -> void:
 	var rock := Mining.new(7)
 	for y in Mining.TALL:
@@ -38,14 +38,16 @@ func test_what_a_ledge_says_is_so() -> void:
 			var side := rock.rolls(at)
 			var said := Mining.new(7).tap(at)
 			assert_eq(said, Mining.CLEAR if at in rock.seam else Mining.HOLLOW if not near.is_empty() else Mining.DULL)
-			assert_eq(side != 0, not near.is_empty())
+			assert_true(side in near if not near.is_empty() else side == Mining.NOWHERE)
+	assert_eq(rock.tap(rock.seam[0]), Mining.CLEAR)
+	assert_true(rock.marks.has(rock.seam[1]), "the light marks what it runs to")
+	assert_eq(rock.clear.count(false), Mining.CHOKED)
 	for ledge in rock.seam:
 		rock.tap(ledge)
 	assert_true(rock.found())
-	assert_eq(rock.runs(3), Vector2i(0, Mining.LONG - 1), "marked from end to end, the light runs all the way")
 	for ledge in rock.seam:
 		for next in Mining.around(ledge):
-			assert_eq(rock.rolls(next), 0)
+			assert_eq(rock.rolls(next), Mining.NOWHERE)
 
 
 func _struck(hard: int, soft: int, grit := 0) -> Mining:

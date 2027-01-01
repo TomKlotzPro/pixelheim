@@ -1,0 +1,73 @@
+{
+  "about": "Mining's first piece (Mining, features/trade_mine): a block for the gate's hinges, asked of the rock at Blackiron. How to read a tale: tale_last_bucket.json.",
+  "id": "mining_1",
+  "title": "The Gate's Hinges",
+  "who": "mines_garrick",
+  "trade": {"id": "mining", "step": 1},
+  "order": 0,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "mines_garrick",
+      "lines": [
+        "You don't hit the rock. Anybody can hit the rock. You ask it.",
+        "Hilda wants a block for the gate's hinges. Whole. She sends back the ones with a corner gone. With a note."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll ask it",
+          "line": "There's one east of here, under the cliff, with its ore out. I'll stand by. I won't say much.",
+          "to": "block"
+        },
+        {"id": "later", "label": "Another day", "line": "It isn't going anywhere. It's very good at that.", "to": ""}
+      ]
+    },
+    {
+      "id": "block",
+      "do": "own",
+      "text": "Ask the rock under the cliff at Blackiron",
+      "hint": "Garrick is standing by it. Hilda wants the block whole: a note comes with the other kind.",
+      "at": {"mapId": "blackiron", "cell": [33, 17], "within": 2}
+    },
+    {
+      "id": "whole",
+      "do": "talk",
+      "with": "mines_garrick",
+      "needs": {"beat": "block", "answer": "whole"},
+      "text": "Show Garrick the block",
+      "hint": "He has seen it. He'd like to look at it again.",
+      "lines": [
+        "(He turns it over. He looks for the missing corner. He turns it over again.) ...She'll have nothing to write.",
+        "There's a hammer on that hook with nobody's name on it. It was my second. It's yours."
+      ],
+      "at": {"mapId": "blackiron", "cell": [35, 17]}
+    },
+    {
+      "id": "corner",
+      "do": "talk",
+      "with": "mines_garrick",
+      "needs": {"beat": "block", "answer": "corner"},
+      "text": "Show Garrick the block",
+      "hint": "He has seen the corner. He'd like to see it again.",
+      "lines": [
+        "(He turns it over. He finds the corner that isn't there.) You'll get a note. Keep it. I've kept all of mine.",
+        "There's a hammer on that hook with nobody's name on it. It was my second. It's yours."
+      ],
+      "at": {"mapId": "blackiron", "cell": [35, 17]}
+    }
+  ],
+  "talk": {
+    "block": {
+      "mines_garrick": ["Small hammer first. Where it rings, it's true. Where it's hollow, you're next door. Where it thuds, you're nowhere."],
+      "mines_snikt": ["SNIKT HEAR ROCK TOO. Rock say: biscuit."]
+    }
+  },
+  "after": {
+    "mines_garrick": ["How's the hammer? It pulls a little to the left. So did I."],
+    "smith": ["Garrick sent a block up. I looked for something to write about it. I had the pencil out and everything."]
+  },
+  "kept": "Garrick's second hammer hung on its hook for years, with nobody's name on it. It is yours.",
+  "reward": {"xp": 120, "gold": 0, "item": ""}
+}

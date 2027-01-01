@@ -1,8 +1,8 @@
 """What one opens a face of rock with (features/trade_mine/mine_screen.gd), and who stands by: Garrick, the small hammer that asks and
-the big one that answers, the wedges, the ore as it shows on each rock, what slept inside, and the faces as they stand in the world.
+the big one that answers, the wedges, the ore as it shows on each rock, and what slept inside.
 
-python -B mine_things.py [folder]: draws it all again from nothing: mine_things.png and .json (the picture's, seen close) and
-mine_places.png and .json (the world's), in assets/world/. The rock itself is mine_faces.py's."""
+python -B mine_things.py [folder]: draws mine_things.png and .json again from nothing, in assets/world/. The rock itself is
+mine_faces.py's, and the faces as they stand in the world mine_places.py's."""
 import math
 import os
 import sys

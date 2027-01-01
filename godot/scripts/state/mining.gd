@@ -4,19 +4,23 @@ extends RefCounted
 ## One face of rock, asked rather than hit (Garrick's trade, MineScreen plays it): its ledges
 ## lie in courses like bricks, and a seam of them runs from where the ore shows to somewhere
 ## on the other side. Tapped, a ledge is dull, hollow beside the seam, or clear on it: then a
-## glint runs along the crack as far as it is true, past what is choked only once both its
-## sides are marked. All found, a wedge goes in each, in their order, by a blow of its weight
-## (its rings: one, two or three). What was lost on the way is the grade.
+## light runs along the crack as far as it is true and marks what it passes, and where it is
+## choked one asks again. All found, a wedge goes in each, in their order, by a blow of its
+## weight (its rings: one, two or three). What was lost on the way is the grade.
 ## Where the faces stand, what they give and what sleeps in them: mining.json. The hero's
 ## `jobs.mining.faces` keeps how many of each were opened, and the day of the last.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
 const ID := "mining"
+## Its three pieces, by the tale each is told in.
+const LESSONS: Array[String] = ["mining_1", "mining_2", "mining_3"]
+const FIRST := "blackiron"
 ## The ledges: how many in a course, how many courses; each odd course half a ledge to the right.
 const WIDE := 7
 const TALL := 5
 ## The seam's ledges, and how many of its joints are choked.
 const LONG := 6
-const CHOKED := 2
+const CHOKED := 3
 enum { DULL, HOLLOW, CLEAR }
 enum { SOFT, RIGHT, HARD }
 const NOWHERE := Vector2i(-1, -1)
@@ -51,11 +55,10 @@ func _init(from: int) -> void:
 	dice.seed = from
 	while seam.is_empty():
 		_walk(dice)
+	# The first is never choked: it shows how it goes.
+	var true_too := dice.randi_range(1, LONG - 2)
 	for i in LONG - 1:
-		clear.append(true)
-	# Never the first, which shows how it goes, nor two together.
-	for joint: int in ([[1, 3], [1, 4], [2, 4]] as Array)[dice.randi() % 3]:
-		clear[joint] = false
+		clear.append(i in [0, true_too])
 	while weights.size() < LONG:
 		var next := dice.randi_range(1, 3)
 		if weights.size() < 2 or weights[-1] != next or weights[-2] != next:
@@ -104,13 +107,15 @@ static func is_ledge(at: Vector2i) -> bool:
 
 # --- Listening --------------------------------------------------------------------
 
-## What the ledge `at` answers; a clear one keeps its mark.
+## What the ledge `at` answers; a clear one is marked, and all the light runs to from it.
 func tap(at: Vector2i) -> int:
 	if marks.has(at):
 		return CLEAR
 	taps += 1
 	if at in seam:
-		marks[at] = seam.find(at)
+		var run := runs(seam.find(at))
+		for place in range(run.x, run.y + 1):
+			marks[seam[place]] = place
 		return CLEAR
 	if around(at).any(func(next: Vector2i) -> bool: return next in seam):
 		return HOLLOW
@@ -118,13 +123,13 @@ func tap(at: Vector2i) -> int:
 	return DULL
 
 
-## The side a pebble rolls to off a hollow ledge: where the seam is still to be found, -1 or 1;
-## 0 when what it is beside is marked already.
-func rolls(at: Vector2i) -> int:
+## The ledge beside a hollow one where the seam is still to be found: a pebble rolls to it, or
+## dust trickles from it. NOWHERE when all it is beside is marked already.
+func rolls(at: Vector2i) -> Vector2i:
 	for ledge in seam:
 		if not marks.has(ledge) and ledge in around(at):
-			return 1 if across(ledge) > across(at) else -1
-	return 0
+			return ledge
+	return NOWHERE
 
 
 ## How far along its course a ledge is, in ledges.
@@ -132,39 +137,29 @@ static func across(at: Vector2i) -> float:
 	return at.x + 0.5 * (at.y & 1)
 
 
-## The seam's places the glint runs through from the one at `place`, both ways: from, to.
+## The seam's places the light runs through from the one at `place`, both ways: from, to.
 func runs(place: int) -> Vector2i:
 	var out := Vector2i(place, place)
-	while out.x > 0 and _true(out.x - 1):
+	while out.x > 0 and clear[out.x - 1]:
 		out.x -= 1
-	while out.y < LONG - 1 and _true(out.y):
+	while out.y < LONG - 1 and clear[out.y]:
 		out.y += 1
 	return out
-
-
-func _true(joint: int) -> bool:
-	return clear[joint] or marks.has(seam[joint]) and marks.has(seam[joint + 1])
 
 
 func found() -> bool:
 	return marks.size() == seam.size()
 
 
-## Where an honest ear taps next: on the way the glint went, else beside the last mark it
-## reached, towards the other side.
+## Where an honest ear asks next: where the ore shows, then past the mark the light stopped at,
+## towards the other side.
 func ear(tried: Array) -> Vector2i:
 	if marks.is_empty():
 		return seam[0]
-	var far := 0
-	for ledge: Vector2i in marks:
-		var run := runs(marks[ledge])
-		for place in range(run.x, run.y + 1):
-			if not marks.has(seam[place]):
-				return seam[place]
-		far = maxi(far, marks[ledge])
+	var last := seam[range(LONG).filter(func(place: int) -> bool: return not marks.has(seam[place])).min() - 1]
 	var way := 1 if across(seam[-1]) > across(seam[0]) else -1
 	for turn: int in [0, -1, 1]:
-		var next := beside(seam[far], way, turn)
+		var next := beside(last, way, turn)
 		if is_ledge(next) and next not in tried:
 			return next
 	return NOWHERE
@@ -198,6 +193,18 @@ func grade() -> int:
 
 # --- The faces, where they stand ----------------------------------------------------
 
+## Whether the hero was shown how: from the first lesson on, its tale begun or told.
+static func taught(state: GameStateScript) -> bool:
+	return Trades.step(ID, state.hero) > Trades.UNTAUGHT or lesson(FIRST, state) != ""
+
+
+## The lesson whose block face `id` holds now, "" for none: a lesson's own, or the first's,
+## asked of whichever shows at Blackiron.
+static func lesson(id: String, state: GameStateScript) -> String:
+	var tale: String = face(id).get("tale", LESSONS[0] if id == FIRST else "")
+	return tale if tale != "" and Tales.at(tale, "block", state) else ""
+
+
 static func faces() -> Array:
 	return Text.doc("mining")["faces"]
 
@@ -210,14 +217,21 @@ static func _kept(hero: HeroState) -> Dictionary:
 	return hero.jobs.get(ID, {}).get("faces", {})
 
 
+## The face lesson `tale` is asked of.
+static func face_of(tale: String) -> Dictionary:
+	return face(FIRST) if tale == LESSONS[0] else faces().filter(func(row: Dictionary) -> bool: return row.get("tale", "") == tale)[0]
+
+
 ## How many of face `id` the hero has opened.
 static func opened(id: String, hero: HeroState) -> int:
 	return int(_kept(hero).get(id, 0))
 
 
 ## Which of its places face `id` shows at on `day`, -1 while the next is still to show: a few
-## days after the last, each in its turn, and round again.
+## days after the last, each in its turn, and round again. A lesson's own shows for it alone.
 static func shows(id: String, day: int, hero: HeroState) -> int:
+	if face(id).has("tale"):
+		return -1
 	var many := opened(id, hero)
 	if many > 0 and day < int(_kept(hero).get(id + ".day", 0)) + int(Text.doc("mining")["days"]):
 		return -1

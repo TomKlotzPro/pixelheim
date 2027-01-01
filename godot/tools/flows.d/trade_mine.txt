@@ -1,0 +1,17 @@
+# Mining (features/trade_mine): its flows, as in tools/flows.txt.
+# Garrick's first lesson, its block asked of the rock and come away whole: he has only to be shown it.
+mine-whole | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot | mine=blackiron.superb.\+5 tale=mining_1:whole.due | town story
+# Less a corner, he has something to say of the corner.
+mine-corner | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot:good | mine=blackiron.good.\+3 tale=mining_1:corner.due | town story
+# In crumbs, it is asked again: there is another block behind it.
+mine-crumbs | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot:poor | mine=blackiron.poor open=dialogue_box tale=mining_1:block.* | town story
+# E on the face, from the ground in front of it, and Esc: nothing of it is kept.
+mine-left | --map blackiron --at 33,17 --day 3 --hour 11:00 --tale mining_1:block --keys w,e,wait,e,wait,esc,wait --wait 0.4 | mine= open=none tale=mining_1:block.* | town story
+# Nobody has shown the hero how: it is rock.
+mine-untaught | --map blackiron --at 33,17 --day 3 --hour 11:00 --keys w,e,wait --wait 0.4 | open=none mine= | town story
+# He is told he has his hammer, and the trade is the hero's.
+mine-told | --map blackiron --at 34,17 --day 3 --hour 11:00 --tale mining_1:whole --talk-to mines_garrick --keys e,wait,e,wait | tale=mining_1:told open=.* | town story
+# The fall, down the shaft, and the cart under it.
+mine-fall | --map shafts --at 28,28 --day 3 --tale mining_2:block --mine fall:bot --fight off | mine=fall.superb.\+9 tale=mining_2:cart.due | dungeon story
+# The heart of Blackiron.
+mine-heart | --map shafts --at 12,28 --day 3 --tale mining_3:block --mine heart:bot --fight off | mine=heart.superb.\+12 tale=mining_3:heart.due | dungeon story

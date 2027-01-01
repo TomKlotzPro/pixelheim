@@ -1,13 +1,16 @@
 {
-  "about": "The faces of rock one opens (Mining, scripts/state/mining.gd; MineScreen plays them): `faces`, each with the map it is on, the cells it shows at, one after the other (the left of its three, in front of it the hero stands), the kind of rock (`rock`, a row of tools/hand/mine_faces.py), what it gives and how much by the grade (`count`: poor, good, superb). `days`, how long after one is opened the next of its kind shows. `finds`, what sleeps in some of them: the faces it may be `in`, its name, and its one line. `says`, what its master says beside one, by the moment (MineScreen.says).",
+  "about": "The faces of rock one opens (Mining, scripts/state/mining.gd; MineScreen plays them): `faces`, each with the map it is on, the cells it shows at, one after the other (the left of its three, in front of it the hero stands), the kind of rock (`rock`, a row of tools/hand/mine_faces.py), what it gives and how much by the grade (`count`: poor, good, superb). `stands`, where its master stands while a lesson is asked of it, and `again`, what he says of a block that came in crumbs. One with a `tale` is that lesson's own, there from the first and opened once (drawn `<id>` and `<id>_open`). `days`, how long after one is opened the next of its kind shows. `finds`, what sleeps in some of them: the faces it may be `in`, its name, and its one line. `says`, what its master says beside one, by the moment (MineScreen.says); `untaught`, what anybody else makes of it.",
   "days": 3,
+  "again": "(He looks at the crumbs.) Somebody always needs gravel. Hilda doesn't. There's another block behind it. There always is.",
+  "untaught": "Ore, and it isn't coming out for the asking. Garrick at Blackiron would know how to ask.",
   "faces": [
     {
       "id": "blackiron",
       "name": "Blackiron rock",
       "mapId": "blackiron",
       "rock": "blackiron",
-      "at": [[30, 15], [8, 21], [38, 8]],
+      "at": [[32, 16], [11, 13], [39, 11]],
+      "stands": [35, 17],
       "gives": "blackiron_ore",
       "count": [2, 3, 5]
     },
@@ -16,7 +19,7 @@
       "name": "The old wall",
       "mapId": "greyhold",
       "rock": "old_steel",
-      "at": [[4, 20], [5, 28], [47, 30]],
+      "at": [[30, 27], [43, 27], [20, 14]],
       "gives": "old_steel",
       "count": [2, 3, 5]
     },
@@ -25,17 +28,17 @@
       "name": "Warm rock",
       "mapId": "overworld",
       "rock": "ember",
-      "at": [[70, 8], [100, 12], [84, 5]],
+      "at": [[28, 10], [40, 8], [52, 8]],
       "gives": "ember_shard",
       "count": [2, 4, 6]
     },
-    {"id": "ice", "name": "Blue ice", "mapId": "icecave", "rock": "ice", "at": [[6, 8], [20, 20], [30, 24]], "gives": "frost_lily", "count": [1, 2, 4]},
+    {"id": "ice", "name": "Blue ice", "mapId": "icecave", "rock": "ice", "at": [[28, 23], [5, 3], [10, 24]], "gives": "frost_lily", "count": [1, 2, 4]},
     {
       "id": "sea",
       "name": "Sea rock",
       "mapId": "seacave",
       "rock": "sea",
-      "at": [[6, 8], [20, 20], [30, 24]],
+      "at": [[25, 21], [11, 24], [40, 18]],
       "gives": "sea_glass",
       "also": "pearl",
       "count": [2, 4, 6]
@@ -45,9 +48,31 @@
       "name": "The black seam",
       "mapId": "shafts",
       "rock": "black_seam",
-      "at": [[22, 12], [36, 8], [30, 22]],
+      "at": [[19, 6], [36, 7], [35, 23]],
       "gives": "blackiron_ore",
       "count": [3, 5, 7]
+    },
+    {
+      "id": "fall",
+      "tale": "mining_2",
+      "name": "The fall",
+      "mapId": "shafts",
+      "rock": "black_seam",
+      "at": [[27, 26]],
+      "stands": [30, 27],
+      "gives": "blackiron_ore",
+      "count": [0, 6, 9]
+    },
+    {
+      "id": "heart",
+      "tale": "mining_3",
+      "name": "The heart of Blackiron",
+      "mapId": "shafts",
+      "rock": "black_seam",
+      "at": [[11, 26]],
+      "stands": [10, 27],
+      "gives": "blackiron_ore",
+      "count": [0, 7, 12]
     }
   ],
   "finds": [
@@ -62,7 +87,8 @@
   ],
   "says": {
     "how": "Ask it. Start where the ore shows.",
-    "ore": "That's a true one. See how far the light ran? Go and ask there.",
+    "ore": "True. The light stopped there: it's choked. Ask round about.",
+    "hollow": "Hollow. You're next door. Look where it falls.",
     "found": "That's all of it. One ring, one click. Then let go.",
     "soft": "It hummed at you. Higher.",
     "hard": "There goes a corner. Lower.",

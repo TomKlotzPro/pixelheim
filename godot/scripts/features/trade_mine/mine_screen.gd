@@ -68,6 +68,12 @@ var left := 0
 ## Of each joint, how far the crack is open, in pixels; whether the light ran there.
 var opened: Array[float] = []
 var seen: Array[bool] = []
+## Whether each of the seam's places has rung, its chalk ring round it; where the light set out
+## from, and how long since.
+var rung: Array[bool] = []
+var lit_from := 0
+var ran := 99.0
+var ran_since := 9.0
 var over: Over
 var pieces: Array[Sprite2D] = []
 var tried: Array[Vector2i] = []
@@ -90,6 +96,7 @@ func _open() -> void:
 	for i in Mining.LONG - 1:
 		opened.append(0.0)
 		seen.append(false)
+	rung.resize(Mining.LONG)
 	_draw_line()
 	_cut = Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_R8)
 	_cut_shown = ImageTexture.create_from_image(_cut)
@@ -249,7 +256,6 @@ func _ask() -> void:
 		return
 	tapped = 0.0
 	at = ledge(hand)
-	var knew := rock.marks.has(hand)
 	var said := rock.tap(hand)
 	match said:
 		Mining.DULL:
@@ -260,35 +266,51 @@ func _ask() -> void:
 			Sound.play("forge_ring", false, 0.5, -15.0)
 			over.pebble(at, rock.rolls(hand))
 		Mining.CLEAR:
-			_rings(rock.marks[hand], knew)
+			_rings(rock.marks[hand])
 	if said != Mining.CLEAR and hand not in tried:
 		tried.append(hand)
 		if said == Mining.DULL and rock.dull == Mining.PATIENCE:
 			_roof_speaks()
+		elif said == Mining.HOLLOW and not rock.marks.is_empty():
+			says("hollow")
 
 
-## A clear one: its own bell, and the light runs as far as the crack is true.
-func _rings(place: int, knew: bool) -> void:
-	Sound.play("crystal", false, SCALE[place], -5.0)
-	over.flash(at)
+## A clear one: the light sets out from it, both ways, as far as the crack is true.
+func _rings(place: int) -> void:
 	over.sparks(at, 6, 0.5)
-	var run := rock.runs(place)
-	over.glints = [[place, run.x], [place, run.y]]
-	over.ran = 0.0
-	for joint in range(run.x, run.y):
-		seen[joint] = true
-	if rock.found():
+	rung[place] = false
+	lit_from = place
+	ran = 0.0
+
+
+## The light goes by: each place it comes to rings its own bell, and keeps its chalk. Once all
+## have, it runs the seam from end to end, and the wedges come out.
+func _runs(delta: float) -> void:
+	ran += delta
+	var run := rock.runs(lit_from) if doing == LISTENING else Vector2i(0, Mining.LONG - 1)
+	for place in range(run.x, run.y + 1):
+		if rung[place] or not rock.marks.has(rock.seam[place]) or absf(mark(place).x - mark(lit_from).x) > ran * GLINT:
+			continue
+		rung[place] = true
+		for joint in range(mini(place, lit_from), maxi(place, lit_from)):
+			seen[joint] = true
+		Sound.play("crystal", false, SCALE[place], -5.0)
+		over.flash(mark(place))
+		ran_since = 0.0
+	ran_since += delta
+	if doing == LISTENING and rock.found() and false not in rung and ran_since > 0.5:
 		_all_found()
-	elif not knew and rock.marks.size() == 1:
-		says("ore")
+	elif doing == LISTENING and not rock.found() and ran_since > 0.3 and ran_since - delta <= 0.3 and rock.taps == 1:
+		says("ore", 3.0)
 
 
-## Both its ends and all between: the light goes from one to the other, and the wedges come out.
 func _all_found() -> void:
 	doing = STRIKING
 	raised = -1.0
-	struck = -1.4
-	_speaks_of = 0
+	struck = -1.5
+	lit_from = 0
+	ran = 0.0
+	rung.fill(false)
 	says("found", 2.4)
 
 
@@ -492,6 +514,7 @@ func _pours(delta: float) -> void:
 
 func _going(delta: float) -> void:
 	tapped += delta
+	_runs(delta)
 	winced += delta
 	if roof >= 0.0:
 		_pours(delta)
@@ -595,11 +618,7 @@ class Over:
 	extends Control
 
 	const HOT: Array[Color] = [Color("fffbe0"), Color("ffe08a"), Color("ffae42"), Color("ee6a2c"), Color("8a2f30")]
-	const DUSTY := Color(0.83, 0.7, 0.62)
 	var of: MineScreen
-	## Where the light runs: from one place of the seam to another; for how long by now.
-	var glints: Array = []
-	var ran := 9.0
 	var hums := 9.0
 	var _t := 0.0
 	var _flash := 9.0
@@ -639,10 +658,21 @@ class Over:
 		return MineScreen.tones(of.row["rock"])[step]
 
 
-	## It rolls to one side, or only drops.
-	func pebble(where: Vector2, side: int) -> void:
-		_bits.append({"at": where + Vector2(0, 4), "by": Vector2(side * 46.0, -46.0), "left": 2.2, "big": 4, "col": _tone(5), "side": side, "hops": 3 if side != 0 else 0, "floor": where.y + 15.0})
+	## It hops to the ledge `to`, its next, or dust trickles out of that one when it is higher up;
+	## it only drops when there is nowhere to go.
+	func pebble(where: Vector2, to: Vector2i) -> void:
 		dust(where, 1, 0.4)
+		if to == Mining.NOWHERE:
+			_bits.append({"at": where + Vector2(0, 4), "by": Vector2(0, -40), "left": 1.0, "big": 4, "col": _tone(5)})
+			return
+		var there := of.ledge(to)
+		if there.y < where.y - 12.0:
+			for i in 26:
+				_bits.append({"at": there + Vector2(randf_range(-5, 5), 4), "by": Vector2(randf_range(-5, 5), randf_range(0, 20)), "left": 0.5 + i * 0.03, "wait": i * 0.035, "big": 1 + int(i % 5 == 0), "col": _tone(6)})
+			return
+		# Two hops, each half the way, in 0.42 s.
+		var fall := there.y - where.y
+		_bits.append({"at": where + Vector2(0, 2), "by": Vector2((there.x - where.x) / 0.84, fall / 0.84 - 69.0), "left": 1.15, "big": 4, "col": _tone(6), "hops": 2, "hop": Vector2((there.x - where.x) / 0.84, fall / 0.84 - 69.0), "t": 0.0})
 
 
 	func struck(where: Vector2, many: int) -> void:
@@ -667,21 +697,26 @@ class Over:
 
 	func _process(delta: float) -> void:
 		_t += delta
-		ran += delta
 		hums += delta
 		_flash += delta
 		_shaken += delta
 		for bit in _bits.duplicate():
+			if bit.get("wait", 0.0) > 0.0:
+				bit["wait"] -= delta
+				continue
 			bit["left"] -= delta
 			if bit["left"] <= 0.0 or bit["at"].y > 236.0:
 				_bits.erase(bit)
 				continue
 			bit["at"] += bit["by"] * delta
 			bit["by"] += Vector2(0, 330) * delta
-			if bit.get("hops", 0) > 0 and bit["by"].y > 0.0 and bit["at"].y > bit["floor"]:
-				bit["hops"] -= 1
-				bit["floor"] += 9.0
-				bit["by"] = Vector2(bit["side"] * 46.0, -58.0)
+			if bit.has("hops"):
+				bit["t"] += delta
+				if bit["t"] >= 0.42:
+					bit["t"] -= 0.42
+					bit["hops"] -= 1
+					bit["by"] = bit["hop"] if bit["hops"] > 0 else Vector2(0, -30)
+					Sound.play("step_stone", true, 1.6, -14.0)
 		for puff in _puffs.duplicate():
 			puff["age"] += delta
 			if puff["age"] > puff["life"]:
@@ -713,8 +748,10 @@ class Over:
 		for puff in _puffs:
 			if puff["age"] > 0.0:
 				var far: float = puff["age"] / puff["life"]
-				GestureScreen.piece_on(self, ForgeScreen.ART, "puff_%d" % mini(int(far * 4.0), 3), 0, puff["at"], Color(DUSTY, snappedf(minf(0.9, (1.0 - far) * 1.8), 0.15)))
+				GestureScreen.piece_on(self, ForgeScreen.ART, "puff_%d" % mini(int(far * 4.0), 3), 0, puff["at"], Color(_tone(5), snappedf(minf(0.9, (1.0 - far) * 1.8), 0.15)))
 		for bit in _bits:
+			if bit.get("wait", 0.0) > 0.0:
+				continue
 			var big := maxi(1, int(bit["big"]))
 			draw_rect(Rect2(bit["at"].round(), Vector2(big, maxi(1, big - 1))), bit["col"])
 			if big > 2:
@@ -760,9 +797,10 @@ class Over:
 				_along(joint, 0.0, of.opened[joint] / absf(of.mark(joint + 1).x - of.mark(joint).x), func(x: int, y: int, tall: int) -> void:
 					draw_rect(Rect2(x, y - 1, 1, tall + 2), Color("0d0a16"))
 					draw_rect(Rect2(x, y + tall + 1, 1, 1), MineScreen.tones(of.row["rock"])[6]))
-		if ran < 3.0:
-			for glint: Array in glints:
-				_glint(glint[0], glint[1])
+		if of.ran < 3.0:
+			var run := of.rock.runs(of.lit_from) if of.doing == MineScreen.LISTENING else Vector2i(0, Mining.LONG - 1)
+			_glint(of.lit_from, run.x)
+			_glint(of.lit_from, run.y)
 
 
 	## `does` at each column of joint `joint`, between two parts of it, from the ore's side.
@@ -782,7 +820,7 @@ class Over:
 		var two := of.mark(to_place).x
 		if one == two:
 			return
-		var far := ran * MineScreen.GLINT
+		var far := of.ran * MineScreen.GLINT
 		var way := signf(two - one)
 		for i in 26:
 			var x := one + way * (far - i)
@@ -803,10 +841,11 @@ class Over:
 			MineScreen.put(self, "bruise", 0, of.ledge(ledge), Color(1, 1, 1, 0.35 + 0.5 * _near(of.ledge(ledge))))
 		if of.doing >= MineScreen.LEAVING:
 			return
-		for ledge: Vector2i in of.rock.marks:
-			var place: int = of.rock.marks[ledge]
+		for place in Mining.LONG:
 			var where := of.mark(place)
-			if of.doing != MineScreen.STRIKING or place > of.rock.done or of.struck < -MineScreen.FALLS_S:
+			if not of.rung[place]:
+				continue
+			if of.doing != MineScreen.STRIKING or place > of.rock.done or of.struck < -MineScreen.FALLS_S - 0.01:
 				MineScreen.put(self, "chalk", 0, where, Color(1, 1, 1, 0.5 + 0.5 * _near(where)))
 			elif place < of.rock.done:
 				MineScreen.put(self, "wedge_%d" % of.rock.weights[place], of.rock.weights[place] + 1, where)
@@ -840,7 +879,7 @@ class Over:
 			MineScreen.LISTENING:
 				MineScreen.put(self, "hammer", 2 if of.tapped < 0.1 else 0, of.at)
 			MineScreen.STRIKING:
-				if of.rock.split() or of.opening() and of.struck > 0.2 or of.struck < -MineScreen.FALLS_S:
+				if of.rock.split() or of.opening() and of.struck > 0.2 or of.struck < -MineScreen.FALLS_S - 0.01:
 					return
 				var weight: int = of.rock.weights[mini(of.rock.done, Mining.LONG - 1)]
 				var tip: Vector2 = Vector2(0.5, -0.86) * float([0, 13, 18, 23][weight])
