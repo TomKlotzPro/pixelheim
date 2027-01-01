@@ -5,8 +5,10 @@ render_mode unshaded;
 // its two neighbours where they agree (Scale2x). Its steps are halved, and no
 // colour it hasn't is made.
 
+#include "res://shaders/linear.gdshaderinc"
+
 vec4 ink(vec4 found) {
-	return vec4(found.rgb * step(0.5, found.a), step(0.5, found.a));
+	return vec4(to_display(found.rgb) * step(0.5, found.a), step(0.5, found.a));
 }
 
 bool same(vec4 one, vec4 other) {
@@ -22,5 +24,6 @@ void fragment() {
 	vec4 far_across = ink(texture(TEXTURE, at - vec2(half_of.x, 0.0) * TEXTURE_PIXEL_SIZE));
 	vec4 far_along = ink(texture(TEXTURE, at - vec2(0.0, half_of.y) * TEXTURE_PIXEL_SIZE));
 	vec4 own = ink(texture(TEXTURE, at));
-	COLOR = same(across, along) && !same(across, far_along) && !same(along, far_across) ? across : own;
+	vec4 takes = same(across, along) && !same(across, far_along) && !same(along, far_across) ? across : own;
+	COLOR = vec4(to_canvas(takes.rgb), takes.a);
 }

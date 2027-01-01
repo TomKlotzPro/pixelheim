@@ -38,6 +38,15 @@ func field_pet(report: HarnessReport) -> String:
 			pet.global_position.distance_to(report.world.player.global_position) / MapView.TILE, pet.doing()]
 
 
+## Its share of what it and the hero took off foes, as the companion's helped=
+## has his, and its falls: 22%:falls1.
+func field_pethelped(report: HarnessReport) -> String:
+	var pet := report.world.pet
+	if pet == null or pet.dealt + pet.hero_dealt == 0:
+		return ""
+	return "%d%%:falls%d" % [roundi(100.0 * pet.dealt / (pet.dealt + pet.hero_dealt)), pet.falls]
+
+
 ## What its page keeps: its level, the treats that wait, how many its bite, its
 ## coat and its breath were given, and what is asked of it: 10:6:210:close.
 func field_petkept(report: HarnessReport) -> String:
@@ -47,15 +56,6 @@ func field_petkept(report: HarnessReport) -> String:
 	var id := Pets.beside(town)
 	var given := "".join(Pets.QUALITIES.map(func(quality: String) -> String: return str(Pets.given(town, id, quality))))
 	return "%d:%d:%s:%s" % [Pets.level(town, id), Pets.treats(town, id), given, Pets.asked(town, id)]
-
-
-## Its share of what it and the hero took off foes, as the companion's helped=
-## has his, and its falls: 22%:falls1.
-func field_pethelped(report: HarnessReport) -> String:
-	var pet := report.world.pet
-	if pet == null or pet.dealt + pet.hero_dealt == 0:
-		return ""
-	return "%d%%:falls%d" % [roundi(100.0 * pet.dealt / (pet.dealt + pet.hero_dealt)), pet.falls]
 
 
 ## `petdown`: it has been struck once too often, however thick its coat.
