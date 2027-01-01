@@ -2,3 +2,4 @@
 # the core's (scripts/harness_flags.txt), in its table after feature.gd's
 # flags_after().
 --wayside | <moment:day,...> | wayside moments the hero has done, each on that day, before the first map (PIX-625): none is dealt that day nor the morning after, and a moment done never comes again; the report's wayside= says today's
+--moment | <moment[:spot]> | that wayside moment by its road today, whatever the day deals, at the first of its spots or that one (0, 1, 2)

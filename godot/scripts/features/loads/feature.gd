@@ -70,6 +70,9 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if not beside.is_empty():
 		var by: Dictionary = beside["npc"]
 		# Nobody is woken for it.
+		if Loads.kept(id, GameState.post) and by["id"] == Loads.FENCE:
+			_fence(world, id, beside)
+			return true
 		if Loads.row(id)["to"] not in [by["id"], by.get("who", "")] or by.has("lies_in"):
 			return false
 		_bring(world, id, beside)
@@ -128,21 +131,26 @@ static func _take(world: World, id: String, how: Callable) -> void:
 	world.hud.hint("load")
 
 
-## One set down, faced again: taken up; or, if it was not to be opened, a question.
+## One set down, faced again: taken up; or, if it was not to be opened, a question, and
+## another once it has been.
 func _met_again(world: World, id: String) -> void:
 	if Loads.on_back(GameState.post) != "":
 		world.messages.flash(Loads.doc()["full"])
 		return
 	var row := Loads.row(id)
-	if not row.has("inside") or Loads.hurt(id, GameState):
+	if not row.has("inside") or Loads.kept(id, GameState.post):
 		_take(world, id, Loads.take_up.bind(id, GameState))
 		return
-	var box := _says(row["from"], row["line"])
-	box.choices = [Text.t("Take it up"), Text.t("Open it anyway"), Text.t("Leave it")]
-	box.replies = ["", row["inside"], ""]
+	var opened := Loads.hurt(id, GameState)
+	var box := _says(row["from"], row["inside"] if opened else row["line"])
+	box.choices = [Text.t("Take it up"), Text.t("Keep it") if opened else Text.t("Open it anyway"), Text.t("Leave it")]
+	box.replies = ["", "" if opened else row["inside"], ""]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
 			_take(world, id, Loads.take_up.bind(id, GameState))
+		elif index == 1 and opened:
+			_take(world, id, Loads.keep.bind(id, GameState))
+			world.messages.flash(Loads.doc()["kept"])
 		elif index == 1:
 			Loads.mark(id, GameState)
 			LoadsLayer.refresh(world.view)
@@ -174,6 +182,24 @@ func _bring(world: World, id: String, beside: Dictionary) -> void:
 	world.add_child(box)
 
 
+## One that isn't the hero's, to the one who doesn't ask.
+func _fence(world: World, id: String, beside: Dictionary) -> void:
+	world.player.face(Vector2(beside["side"]))
+	var gold := Loads.pays(id, GameState)
+	var box := _says(Loads.FENCE, Loads.row(id)["fence"])
+	box.choices = [Text.t("Sell it (%s)") % Text.coins(gold), Text.t("Not now")]
+	box.replies = ["", ""]
+	box.on_choice = func(index: int) -> void:
+		if index > 0:
+			return
+		world.player.drawing.hold_out()
+		_went = "%s +%d" % [id, Loads.sell(id, GameState)]
+		_moved(world, id, beside["cell"])
+		Sound.play("coin_gain")
+		world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO, true, true)
+	world.add_child(box)
+
+
 # --- The harness ------------------------------------------------------------------
 
 ## The last one brought and what it paid, for the report.
@@ -182,7 +208,7 @@ var _went := ""
 
 ## `--loads clock,hen_goose,ladder`: these on the square instead of the day's;
 ## `cake:carried`, on the hero's back, `cake:carried:hurt`, the worse for the road;
-## `clock:brought`, handed over the day before.
+## `bet:kept`, opened and kept; `clock:brought`, handed over the day before.
 func before_first_map(flags: HarnessFlags) -> void:
 	_went = ""
 	Loads.asked.clear()
@@ -192,8 +218,10 @@ func before_first_map(flags: HarnessFlags) -> void:
 			Loads.asked.append(said)
 			continue
 		Loads.take(parts[0], GameState)
-		if parts.size() > 2:
+		if parts.size() > 2 or parts[1] == "kept":
 			Loads.mark(parts[0], GameState)
+		if parts[1] == "kept":
+			Loads.keep(parts[0], GameState)
 		if parts[1] == "brought":
 			Loads.bring(parts[0], "", Vector2i.ZERO, GameState)
 			GameState.post.loads["stands"][parts[0]]["day"] -= 1
@@ -209,7 +237,7 @@ func field_loads(report: HarnessReport) -> String:
 		out.append("out of its basket")
 	var id := Loads.on_back(GameState.post)
 	if id != "":
-		out.append("carried %s %d%s" % [id, Loads.pays(id, GameState), " hurt" if Loads.hurt(id, GameState) else ""])
+		out.append("carried %s %d%s" % [id, Loads.pays(id, GameState), " kept" if Loads.kept(id, GameState.post) else " hurt" if Loads.hurt(id, GameState) else ""])
 	var there := Loads.on_map(report.world.map.id, GameState)
 	for cell in there:
 		out.append("%s %s@%d,%d" % [there[cell]["what"], there[cell]["id"], cell.x, cell.y])

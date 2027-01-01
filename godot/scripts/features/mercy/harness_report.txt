@@ -1,0 +1,4 @@
+# Mercy's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+mercy | what became of each who gave up (mog:go, with :about once they are met again), who begs, runs off or has come back, and whose note lies on the step

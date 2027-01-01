@@ -3,23 +3,23 @@
 # flows.txt. At most one small scene a day by a road, dealt from the day
 # once the Post has opened: someone with a "!" and a small question.
 #
-# Day 9 deals Gil the pedlar on the Reach's south road, his handcart beside
+# Day 2 deals Gil the pedlar on the Reach's south road, his handcart beside
 # him; before the Post opens, nobody waits by the road.
-wayside-dealt | --map overworld --post open --day 9 --at 28,35 | wayside=today:pedlar_hat@overworld:28,34 here:pedlar_hat:waits prop:handcart | field story
-wayside-before-post | --map overworld --day 9 --at 28,35 | wayside=today:none | field story
+wayside-dealt | --map overworld --town-tier 2 --post open --day 2 --at 28,35 | wayside=today:pedlar_hat@overworld:28,34 here:pedlar_hat:waits prop:handcart | field story
+wayside-before-post | --map overworld --day 1 --at 28,35 | wayside=today:none | field story
 # E on him: his lines, then his question, each answer saying what it pays
 # as a side story's do (PIX-623); swapped for a story, he says so and the
 # plate says what it paid. Done for the day: only the day is kept.
-wayside-ask | --map overworld --post open --day 9 --at 28,35 --keys w,e,e --lang en | open=dialogue_box said=This hat\..* answers=Swap it for a story \(5 XP, Somebody's Hat\) / Tell him to keep it \(8 XP\) wayside=.* here:pedlar_hat:waits.* | field story
-wayside-swap | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,1,wait,e --wait 0.3 --lang en | open=none plate=By the wayside: \+5 XP, Somebody's Hat\. wayside=today:none here:pedlar_hat:done prop:handcart done:pedlar_hat@9 | field story
+wayside-ask | --map overworld --moment pedlar_hat --day 1 --at 28,35 --keys w,e,e --lang en | open=dialogue_box said=This hat\..* answers=Swap it for a story \(5 XP, Somebody's Hat\) / Tell him to keep it \(8 XP\) wayside=.* here:pedlar_hat:waits.* | field story
+wayside-swap | --map overworld --moment pedlar_hat --day 1 --at 28,35 --keys w,e,e,1,wait,e --wait 0.3 --lang en | open=none plate=By the wayside: \+5 XP, Somebody's Hat\. wayside=today:none here:pedlar_hat:done prop:handcart done:pedlar_hat@\d+ | field story
 wayside-keep | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,s,s,e,wait,e --wait 0.3 --lang en | open=none plate=By the wayside: \+8 XP\. wayside=today:none here:pedlar_hat:done.* | field story
 # Asked again, he has no more questions: his word for the road.
 wayside-after | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,1,wait,e,wait,e --lang en | open=dialogue_box said=Safe roads, courier\..* | field story
 wayside-swap-fr | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,1,wait,e --wait 0.3 --lang fr | open=none plate=Au bord du chemin.* wayside=today:none here:pedlar_hat:done.* | field story lang
 # The morning after one is done is quiet; the next, another comes, never
 # the one done.
-wayside-next-day | --map overworld --post open --day 10 --wayside pedlar_hat:9 --at 28,35 | wayside=today:none done:pedlar_hat@9 | field story
-wayside-day-after | --map overworld --post open --day 12 --wayside pedlar_hat:9 --at 28,35 | wayside=today:bard_rhyme@overworld:32,34 here:bard_rhyme:waits done:pedlar_hat@9 | field story
+wayside-next-day | --map overworld --post open --day 10 --wayside pedlar_hat:9 --at 28,35 | wayside=today:none done:pedlar_hat@\d+ | field story
+wayside-day-after | --map overworld --post open --day 12 --wayside pedlar_hat:9 --at 28,35 | wayside=today:bard_rhyme@overworld:32,34 here:bard_rhyme:waits done:pedlar_hat@\d+ | field story
 # What stands beside them, as drawn: a cow that won't move (the herd's,
 # facing her someone), the goblin's crate of genuine maps.
 wayside-cow | --map overworld --post open --day 24 --at 35,35 | wayside=today:stuck_cow@overworld:35,34 here:stuck_cow:waits prop:cow | field story
@@ -37,3 +37,14 @@ wayside-pip-away | --map town --town-tier 2 --post open --day 1 | wayside=today:
 wayside-pip-home | --map overworld --town-tier 2 --post open --day 1 --at 32,35 --keys w,e,e,1,wait,e --wait 0.3 --lang en | open=none plate=By the wayside: \+10 XP\. wayside=today:none here:pip_frog:done prop:frog done:pip_frog@1 | field story
 wayside-pip-news | --map town --town-tier 2 --deed wayside:pip_frog --talk-to villager_ana --lang en | open=dialogue_box said=You found Pip!.* | town story
 wayside-pip-news-fr | --map town --town-tier 2 --deed wayside:pip_frog --talk-to villager_ana --lang fr | open=dialogue_box said=Vous avez retrouvé Pip.* | town story lang
+# Somebody in trouble, and a hard way out (Pebbles): Dunstan's cart down in the mud,
+# pushed for nothing, and up it stands; or the price of the push is the cart.
+trouble-mud | --map overworld --day 3 --hour 11:00 --at 28,35 --moment cart_ditch --keys w,e,e --lang en | said=I've twelve gold.* answers=Push, and keep your gold \(10 XP\) / I push, and I get the cart \(140 gold\) wayside=.*here:cart_ditch:waits prop:roadside_cart_mud | field story
+trouble-mud-pushed | --map overworld --day 3 --hour 11:00 --at 28,35 --moment cart_ditch --keys w,e,e,1,wait,e,wait,e,wait --wait 0.4 --lang en | open=dialogue_box pebbles=.*last wayside:cart_ditch:shove:white said=Me and the mud.* wayside=.*prop:roadside_cart_out.* | field story
+trouble-mud-taken | --map overworld --day 3 --hour 11:00 --at 28,35 --moment cart_ditch --keys w,e,e,s,s,e,wait,e,wait --wait 0.4 --lang en | open=none gold=170 pebbles=.*last wayside:cart_ditch:cart:black wayside=.*prop:roadside_mud.* | field story
+# One blanket between two: E on either, and she does the talking; given another, there are two.
+trouble-blanket | --map overworld --day 3 --hour 11:00 --at 28,11 --moment one_blanket --keys w,e,e --lang en | said=He gave it to me.* wayside=.*here:one_blanket:waits prop:roadside_blanket | field story
+trouble-blanket-given | --map overworld --day 3 --hour 11:00 --at 28,11 --moment one_blanket --keys w,e,e,1,wait,e,wait,e,wait --wait 0.4 --lang en | open=dialogue_box pebbles=.*last wayside:one_blanket:give:white said=It's a very good blanket.* wayside=.*prop:roadside_blankets.* | field story
+# A toll on a bridge that is nobody's: off it comes, or it is the hero's for a day.
+trouble-toll-off | --map mirefen --day 3 --hour 11:00 --at 15,24 --moment bridge_toll --keys w,e,e,1,wait,e,wait --wait 0.4 --lang en | open=none pebbles=.*last wayside:bridge_toll:off:white wayside=.*prop:roadside_toll_off.* | travel story
+trouble-toll-taken | --map mirefen --day 3 --hour 11:00 --at 15,24 --moment bridge_toll --keys w,e,e,s,s,e,wait,e,wait,e,wait --wait 0.4 --lang en | open=dialogue_box gold=120 pebbles=.*last wayside:bridge_toll:take:black said=Toll! \.\.\.Oh\. Morning, boss\..* wayside=.*prop:roadside_toll .* | travel story

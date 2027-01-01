@@ -15,8 +15,11 @@ func flags_after() -> String:
 
 
 ## `--wayside pip_frog:5` (PIX-625): moments the hero has done, and the day
-## each was, before the first map.
+## each was, before the first map; `--moment bridge_toll:0`, that one today.
 func before_first_map(flags: HarnessFlags) -> void:
+	var today := flags.value("--moment") if flags.has("--moment") else ""
+	WaysideMoments.asked = today.get_slice(":", 0)
+	WaysideMoments.asked_spot = int(today.get_slice(":", 1)) if ":" in today else 0
 	for spec: String in flags.list("--wayside"):
 		GameState.world.wayside[spec.get_slice(":", 0)] = int(spec.get_slice(":", 1))
 
@@ -40,7 +43,7 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	var moment := WaysideMoments.moment(id)
 	var options: Array = moment["options"]
 	var box := DialogueBox.new()
-	box.npc = npc.merged({"lines": moment["lines"]}, true)
+	box.npc = npc.merged(npc.get("asks", {}), true).merged({"lines": moment["lines"]}, true)
 	# Each row says what it pays, as a side story's (PIX-623); a postmark
 	# only where the book has none yet, as Questing.wayside stamps.
 	var stamped := GameState.post.stamps.has(Post.place_of(String(npc["mapId"])))
@@ -51,10 +54,22 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	box.replies = options.map(func(option: Dictionary) -> String: return String(option.get("stamped", option["line"]) if stamped else option["line"]))
 	box.on_choice = func(index: int) -> void:
 		var plate := GameState.questing.wayside(id, String(options[index]["id"]), String(npc["mapId"]))
+		_answered(world, id, options[index])
 		if plate != "":
 			GameState.dialogue_closed.connect(func(_who: String) -> void: world.messages.flash(plate), CONNECT_ONE_SHOT)
 	world.add_child(box)
 	return true
+
+
+## What they say from then on, and what stood beside them as the answer leaves it.
+func _answered(world: World, id: String, option: Dictionary) -> void:
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		if option.has("after") and villager.data["id"] == "wayside_" + id:
+			villager.data["lines"] = [option["after"]]
+	var at := WaysideMoments.restand(world.view)
+	if at != Vector2.INF:
+		world.fx.dust(at)
+		Sound.play("item_drop")
 
 
 # --- The report's fields, by name ---------------------------------------------

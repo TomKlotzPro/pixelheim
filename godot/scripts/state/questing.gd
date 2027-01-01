@@ -473,6 +473,7 @@ func wayside(moment_id: String, option_id: String, map_id: String) -> String:
 	if option.is_empty() or owner.world.wayside.has(moment_id):
 		return ""
 	owner.world.wayside[moment_id] = Gathering.day_of(owner.world.steps)
+	Pebbles.did(WaysideMoments.deed(moment_id, option_id), owner)
 	if moment.get("news", false):
 		owner.last_deed = {"kind": "wayside", "of": moment_id}
 	var reward: Dictionary = option["reward"]

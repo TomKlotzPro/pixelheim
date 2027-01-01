@@ -17,8 +17,8 @@ extends RefCounted
 ## and E are hooks the core calls for every feature in their order
 ## (`every_second`, `placed`, `needs`, `prompt_at`, `interact`; PIX-369): Lantern Night and the
 ## lookout each took a direct call in a shared file before; and what it hung
-## up is told of the hero's blows (`struck`) and of a boss's second half
-## (`act_began`).
+## up is told of the hero's blows (`struck`), of a boss's second half
+## (`act_began`) and of a foe with its hands up (`gave_up`).
 
 ## Its folder, where its rows lie (Features.all sets it).
 var folder := ""
@@ -96,4 +96,9 @@ func struck(_world: World, _finds: Callable) -> void:
 ## A named foe has roared at half its health (EliteBrain): what the roar says
 ## of the room happens here, in its dungeon's feature.
 func act_began(_world: World, _foe: Enemy) -> void:
+	pass
+
+
+## The last of a band has put its hands up (EnemyWounds.give_up).
+func gave_up(_world: Node, _foe: Enemy) -> void:
 	pass

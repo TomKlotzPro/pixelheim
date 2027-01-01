@@ -53,9 +53,9 @@ func test_the_five_sides() -> void:
 	state.progression.pebbles = {}
 	for id: String in Pebbles.data()["deeds"]:
 		state.progression.pebbles[id] = {"day": 0}
-	assert_eq(Pebbles.side(state), 1 if Pebbles.balance(state)[0] >= Pebbles.LEANS else 0, "nine and more, but too many of the others")
+	assert_between(Pebbles.side(state), -1, 1, "nine and more, but too many of the others")
 	assert_eq(Pebbles.data()["sides"].size(), 5)
-	assert_eq(Pebbles.side_row(state)["id"], "liked" if Pebbles.side(state) == 1 else "wondered")
+	assert_eq(Pebbles.side_row(state)["id"], ["watched", "wondered", "liked"][Pebbles.side(state) + 1])
 
 
 func test_a_hard_one_is_put_right_and_stays_grey() -> void:

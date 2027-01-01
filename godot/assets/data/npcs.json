@@ -2197,6 +2197,151 @@
       ],
       "hours": [7, 19],
       "deedLines": {"freed": "I waved them off. Somebody had to. I'm told it was very good waving."}
+    },
+    {
+      "id": "mercy_crumb",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:crumb:about"},
+      "mapId": "overworld",
+      "x": 46,
+      "y": 34,
+      "sprite": "goblin",
+      "name": "Crumb",
+      "wander": false,
+      "lines": [
+        "It's you! Listen. Over the bridge, there's orcs. They sleep with one eye open. The left one. Come from the right.",
+        "I don't hold the sack any more. I just stand here. It's much lighter."
+      ],
+      "linesWhen": [
+        {"when": {"kind": "seen", "sceneId": "mercy:crumb:back"}, "lines": ["I don't hold the sack any more. I just stand here. It's much lighter."]}
+      ]
+    },
+    {
+      "id": "mercy_mog",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:mog:about"},
+      "mapId": "mirefen",
+      "x": 34,
+      "y": 26,
+      "sprite": "goblin",
+      "name": "Mog",
+      "wander": false,
+      "lines": ["I stay by the path now. Nobody robs a bog. I've looked."]
+    },
+    {
+      "id": "mercy_dob",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:dob:about"},
+      "mapId": "deepwood",
+      "x": 1,
+      "y": 7,
+      "sprite": "orc",
+      "name": "Dob",
+      "wander": false,
+      "lines": [
+        "You. Good. There's trolls on the old path. One of them sings. Don't clap. He takes it as an encore.",
+        "I've given up the front. I'm in mushrooms now. You kneel down for it, and nobody shouts."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "mercy:dob:back"},
+          "lines": ["I've given up the front. I'm in mushrooms now. You kneel down for it, and nobody shouts."]
+        }
+      ]
+    },
+    {
+      "id": "mercy_bo",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:bo:about"},
+      "mapId": "greyhold",
+      "x": 16,
+      "y": 26,
+      "sprite": "orc",
+      "name": "Bo",
+      "wander": false,
+      "lines": [
+        "Mabel gave me the carrots. All of them. They don't scream, you know. It's very restful.",
+        "« Go on », you said. So I went on. And at the end of it there was a kitchen."
+      ],
+      "linesWhen": [
+        {"when": {"kind": "seen", "sceneId": "mercy:bo:back"}, "lines": ["« Go on », you said. So I went on. And at the end of it there was a kitchen."]}
+      ]
+    },
+    {
+      "id": "mercy_nub",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:nub:about"},
+      "mapId": "blackiron",
+      "x": 27,
+      "y": 23,
+      "sprite": "goblin_digger",
+      "name": "Nub",
+      "wander": false,
+      "lines": [
+        "They gave me a pick, and they PAY me. You hit the mountain, and it doesn't hit back!",
+        "My cousins think I'm lying. Money, for digging! I was digging anyway!"
+      ],
+      "linesWhen": [
+        {"when": {"kind": "seen", "sceneId": "mercy:nub:back"}, "lines": ["My cousins think I'm lying. Money, for digging! I was digging anyway!"]}
+      ]
+    },
+    {
+      "id": "mercy_len",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:len:about"},
+      "mapId": "saltmere",
+      "x": 32,
+      "y": 20,
+      "sprite": "pirate",
+      "name": "Wet Len",
+      "wander": false,
+      "lines": [
+        "Brin pays me to stop folk stealing from the boats. I know how they think, see. I caught myself twice, the first week.",
+        "It's nice, being dry. It comes and goes."
+      ],
+      "linesWhen": [{"when": {"kind": "seen", "sceneId": "mercy:len:back"}, "lines": ["It's nice, being dry. It comes and goes."]}]
+    },
+    {
+      "id": "mercy_squint",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:squint:about"},
+      "mapId": "saltmere",
+      "x": 22,
+      "y": 20,
+      "sprite": "pirate_gunner",
+      "name": "Squint",
+      "wander": false,
+      "lines": ["I watch the gulls. They're mostly a noise, from here."]
+    },
+    {
+      "id": "mercy_crump",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:crump:about"},
+      "mapId": "frostgate",
+      "x": 29,
+      "y": 38,
+      "sprite": "turncoat",
+      "name": "Private Crump",
+      "wander": false,
+      "lines": [
+        "Three of them, up there. White, and wide. They aren't angry. They want to know what you taste like.",
+        "I came north to get away from armies. It's working. I do miss the soup."
+      ],
+      "linesWhen": [
+        {"when": {"kind": "seen", "sceneId": "mercy:crump:back"}, "lines": ["I came north to get away from armies. It's working. I do miss the soup."]}
+      ]
+    },
+    {
+      "id": "mercy_silk",
+      "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
+      "when": {"kind": "seen", "sceneId": "mercy:silk:about"},
+      "mapId": "greyhold",
+      "x": 22,
+      "y": 27,
+      "sprite": "cutthroat",
+      "name": "Silk",
+      "wander": false,
+      "lines": ["I don't take purses now. I point at them. People hold on to them. It's a kind of service."]
     }
   ],
   "recruits": [

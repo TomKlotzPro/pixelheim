@@ -300,7 +300,7 @@ func tick() -> void:
 		_stand()
 	if level_tag == null:
 		return
-	level_tag.visible = not foe.dying and foe.sprite.visible and not _marked() and (foe.hunting or health_bar.visible or Packs.within_notice(foe.global_position, foe.world.player.global_position))
+	level_tag.visible = not foe.dying and not foe.flight.for_good and foe.state != EnemyState.YIELD and foe.sprite.visible and not _marked() and (foe.hunting or health_bar.visible or Packs.within_notice(foe.global_position, foe.world.player.global_position))
 	show_ailments()
 
 

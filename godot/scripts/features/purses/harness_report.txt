@@ -1,0 +1,4 @@
+# The purses' report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+purse | the purses found, with what became of each (ola:carried, ola:kept, ola:back), and the one that lies on this map (ola lies)

@@ -269,6 +269,407 @@
         "gold": 41,
         "line": "(He throws the last one in himself, with his eyes shut.) I can't tell you what I wished. It's a dragon."
       }
+    },
+    "purse:ola:back": {
+      "weighs": 1,
+      "who": "saltmere_ola",
+      "for": "for a purse that came back",
+      "said": "You could have said you'd found a boot. That's what the sea always says."
+    },
+    "purse:ola:kept": {
+      "weighs": -2,
+      "who": "saltmere_ola",
+      "for": "for her empty purse",
+      "said": "I asked every gull on the point. One of them looked guilty. I owe him a herring, I think.",
+      "seen": {"saltmere_brin": "Ola's lost her purse. She's been asking the gulls. Very loudly. You've not seen it, by the road?"},
+      "right": {
+        "how": "Ola fishes off the jetty at Saltmere. There were sixty gold in it, and a hook.",
+        "asks": "That gull says it wasn't him. I've known him six years. I believe him.",
+        "say": "Give the purse back",
+        "gold": 60,
+        "line": "(She counts it.) I owe a gull an apology. ...I'll say it with a herring."
+      }
+    },
+    "purse:brann:back": {
+      "weighs": 1,
+      "who": "mines_brann",
+      "for": "for wages on the day",
+      "said": "Paid on the day! Nobody's ever been paid on the day. They thought somebody had died."
+    },
+    "purse:brann:kept": {
+      "weighs": -2,
+      "who": "mines_brann",
+      "for": "for eleven men's wages",
+      "said": "They say they like the biscuits. They've stopped looking at me when they say it.",
+      "seen": {"mines_garrick": "Brann's lost the wages on the road. It's biscuits till spring. ...You came up by the road, didn't you?"},
+      "right": {
+        "how": "Brann keeps the stores at Blackiron. It was eighty gold, and it was eleven men's.",
+        "asks": "I can do sums, you know. One purse, one road, one courier. I've done it three times. It's always you.",
+        "say": "Give the purse back",
+        "gold": 80,
+        "line": "(He counts it into the tin, and hands you a biscuit.) They'll be sorry. ...They won't. I will."
+      }
+    },
+    "purse:pike:back": {
+      "weighs": 1,
+      "who": "mire_pike",
+      "for": "for a purse, by the road",
+      "said": "You brought it round by the road. I'm forty years a ferryman. I didn't say a word."
+    },
+    "purse:pike:kept": {
+      "weighs": -2,
+      "who": "mire_pike",
+      "for": "for his only crossing",
+      "said": "I rowed up and down for it all night. It was nice to get out. I'd still like it back.",
+      "seen": {"alchemist_vex": "I was in the Mirefen for mushrooms. Old Pike's rowing up and down after his purse. That boat's never been so busy."},
+      "right": {
+        "how": "Old Pike waits by his ferry, in the Mirefen. Nobody takes it. Somebody took his ninety gold.",
+        "asks": "You'll have come by the road. Everybody does. You'd have seen a purse. A wet one.",
+        "say": "Give the purse back",
+        "gold": 90,
+        "line": "(He ties it to the oar.) There. If it goes over again, I'm going with it."
+      }
+    },
+    "purse:bertil:back": {
+      "weighs": 1,
+      "who": "deep_bertil",
+      "for": "for a purse out of a tree",
+      "said": "It lives in my boot now. I've never once cut down my boot."
+    },
+    "purse:bertil:kept": {
+      "weighs": -2,
+      "who": "deep_bertil",
+      "for": "for what was in the tree",
+      "said": "I've looked under every tree in this wood. It takes longer when they're standing up.",
+      "seen": {"villager_bram": "Bertil brought the beams, and no purse. He's looked under every tree. He's looked under the ones he's cut down."},
+      "right": {
+        "how": "Bertil fells trees in the Deepwood. His hundred and ten gold were in one of them.",
+        "asks": "I've looked under the trees. I've looked under my hat. That only leaves your pockets.",
+        "say": "Give the purse back",
+        "gold": 110,
+        "line": "(He looks round for a tree to put it in.) ...No. No, I'm learning."
+      }
+    },
+    "purse:fenwick:back": {
+      "weighs": 1,
+      "who": "greyhold_fenwick",
+      "for": "for his pay, all of it",
+      "said": "Somebody found my pay, and brought it to me. I've told everyone. They keep waiting for the sad bit."
+    },
+    "purse:fenwick:kept": {
+      "weighs": -2,
+      "who": "greyhold_fenwick",
+      "for": "for where the pay went",
+      "said": "I've asked again where the pay went. Nobody locked me up this time. Nobody answered me, either.",
+      "seen": {"greyhold_mabel": "Fenwick's pay has gone again. He hasn't asked where. He just looks at people, and they walk faster."},
+      "right": {
+        "how": "Fenwick fetches the water at Greyhold. A hundred and thirty gold, and he would still like to know.",
+        "asks": "I'll ask you, then. It went badly the last time I asked. Where did the pay go?",
+        "say": "Give the purse back",
+        "gold": 130,
+        "line": "(He holds it in both hands.) I've asked that all over the Reach. You're the first who ever answered."
+      }
+    },
+    "purse:gunnar:back": {
+      "weighs": 1,
+      "who": "frost_gunnar",
+      "for": "for a warm seat",
+      "said": "I sit on it every evening, and then I get up and check. It's been there every time."
+    },
+    "purse:gunnar:kept": {
+      "weighs": -2,
+      "who": "frost_gunnar",
+      "for": "for what he sat on",
+      "said": "Three wagons up, one wagon down, and no purse. I could have lived with the wagons.",
+      "seen": {"frost_linnea": "Gunnar's digging for his purse. He's found two gloves, and a lunch. It was a good lunch. It must be three winters old."},
+      "right": {
+        "how": "Gunnar waits with his wagons at the Frostgate. A hundred and sixty gold, and somewhere to sit.",
+        "asks": "I've dug up half the pass. I found a boot. I found the other boot. I haven't found my purse.",
+        "say": "Give the purse back",
+        "gold": 160,
+        "line": "(He sits down on it.) There. ...That's how I lost it, isn't it?"
+      }
+    },
+    "mercy:crumb:go": {
+      "weighs": 1,
+      "who": "mercy_crumb",
+      "for": "for a head start",
+      "said": "I ran so fast I left the sack. It was turnips. All that time, it was turnips."
+    },
+    "mercy:crumb:robbed": {
+      "weighs": -1,
+      "who": "mercy_crumb",
+      "for": "for his lunch",
+      "said": "My lunch AND my lunch money. You only need one of those to be mean.",
+      "right": {
+        "how": "Crumb stands by the road, south of the bridge. Thirty gold buys a great many sandwiches.",
+        "asks": "One cheese sandwich and nine pence. I wrote it down. I can't write, so it's a drawing of a sandwich.",
+        "say": "Buy him lunch",
+        "gold": 30,
+        "line": "(He counts it.) That's more than nine. ...That's a LOT of sandwiches."
+      }
+    },
+    "mercy:mog:go": {
+      "weighs": 1,
+      "who": "mercy_mog",
+      "for": "for a good run",
+      "said": "I've still got both ears. I listen to them every night, before I go to sleep."
+    },
+    "mercy:mog:robbed": {
+      "weighs": -1,
+      "who": "mercy_mog",
+      "for": "for a button",
+      "said": "I've had to hold my trousers up by hand. It's very hard to rob people like that.",
+      "right": {
+        "how": "Mog stands by the path through the Mirefen, holding his trousers. Thirty gold, for the button.",
+        "asks": "You've still got my gran's button. Somebody's gran's button. It's the thought that was mine.",
+        "say": "Pay him for the button",
+        "gold": 30,
+        "line": "(He bites the coin.) It's real. ...You'd make a rotten goblin. I mean it nicely."
+      }
+    },
+    "mercy:dob:go": {
+      "weighs": 1,
+      "who": "mercy_dob",
+      "for": "for his knee",
+      "said": "I've sat down every day since. I didn't know you could do that in the morning."
+    },
+    "mercy:dob:robbed": {
+      "weighs": -1,
+      "who": "mercy_dob",
+      "for": "for his pension",
+      "said": "Twenty years in front, I saved that. They had me take the BOOT off. In front of the lads.",
+      "right": {
+        "how": "Dob sits by the way into the Deepwood. His pension was sixty gold. It lived in a boot.",
+        "asks": "It isn't the money. It's what it meant. ...No, I've thought about it, and it's the money.",
+        "say": "Give him his pension back",
+        "gold": 60,
+        "line": "(He puts it in the boot, and the boot back on.) There. I walk better on it."
+      }
+    },
+    "mercy:bo:go": {
+      "weighs": 1,
+      "who": "mercy_bo",
+      "for": "for a wrong turn",
+      "said": "They said nobody would let an orc into a kitchen. Somebody had to let him out of a fight first."
+    },
+    "mercy:bo:robbed": {
+      "weighs": -1,
+      "who": "mercy_bo",
+      "for": "for a recipe",
+      "said": "It was my mother's stew. I've done it from memory ever since. It's been soup ever since.",
+      "right": {
+        "how": "Bo peels carrots for Mabel, in Greyhold. He had eleven gold, and his mother's stew.",
+        "asks": "Mabel took me in. There's something missing from the stew. You know what it is. It's on the recipe.",
+        "say": "Here's the recipe, and the eleven coins",
+        "gold": 11,
+        "line": "(He reads it, moving his lips.) SALT. It was SALT!"
+      }
+    },
+    "mercy:nub:go": {
+      "weighs": 1,
+      "who": "mercy_nub",
+      "for": "for putting his hands up",
+      "said": "I've shown everyone how to do the hands. Nobody's hit me since. It may be the hat."
+    },
+    "mercy:nub:robbed": {
+      "weighs": -1,
+      "who": "mercy_nub",
+      "for": "for a sock",
+      "said": "They left me the other one. That's worse. It knows.",
+      "right": {
+        "how": "Nub digs at Blackiron, with one cold foot. A good pair of socks is twenty gold.",
+        "asks": "One sock, down a mine. I think about you. Mostly on the left side.",
+        "say": "Buy him a pair of socks",
+        "gold": 20,
+        "line": "Two? (He puts them both on the same foot.) ...I've been cold a long time."
+      }
+    },
+    "mercy:len:go": {"weighs": 1, "who": "mercy_len", "for": "for letting him dry", "said": "I've been dry since Thursday. You'd not think it'd change a man."},
+    "mercy:len:robbed": {
+      "weighs": -1,
+      "who": "mercy_len",
+      "for": "for his boot money",
+      "said": "Turned out like a wet glove. I've done it to others. I'd no idea it was so breezy.",
+      "right": {
+        "how": "Wet Len guards the boats at Saltmere. There was forty gold in that boot, under the sea.",
+        "asks": "I'm paid on Fridays. I hide it from myself, out of habit. It's you I ought to hide it from.",
+        "say": "Here's what was in the boot",
+        "gold": 40,
+        "line": "(He pours out the sea, and puts it in.) You counted the herring as well. That's decent."
+      }
+    },
+    "mercy:squint:go": {
+      "weighs": 1,
+      "who": "mercy_squint",
+      "for": "for looking the other way",
+      "said": "I watched you go, all the way to the gate. It's a very good lens."
+    },
+    "mercy:squint:robbed": {
+      "weighs": -1,
+      "who": "mercy_squint",
+      "for": "for his lens",
+      "said": "It's all gulls and no knees, now.",
+      "right": {
+        "how": "Squint sits on the beach at Saltmere, listening to gulls. A new lens is sixty gold.",
+        "asks": "Who's that? Closer. Closer. ...Oh. It's YOU. I'd have seen you sooner, with a lens.",
+        "say": "Buy him a new lens",
+        "gold": 60,
+        "line": "(He looks at you through it for a long time.) You look sorry. I can see it really big."
+      }
+    },
+    "mercy:crump:go": {
+      "weighs": 1,
+      "who": "mercy_crump",
+      "for": "for the way out",
+      "said": "I ran the right way, for once. You pointed at nothing and said go on. It's a very good direction."
+    },
+    "mercy:crump:robbed": {
+      "weighs": -1,
+      "who": "mercy_crump",
+      "for": "for six months' pay",
+      "said": "Two coins. They weren't even the same size. I'd got used to them.",
+      "right": {
+        "how": "Private Crump stands by the Frostgate road. Nobody has ever given him his back pay: fifty gold.",
+        "asks": "Halt! Who goes th... oh. It's you. I've nothing left to halt you for.",
+        "say": "Here's your back pay",
+        "gold": 50,
+        "line": "(He salutes, stops halfway, and shakes your hand.) First army that ever paid."
+      }
+    },
+    "mercy:silk:go": {
+      "weighs": 1,
+      "who": "mercy_silk",
+      "for": "for not counting the hands",
+      "said": "You let me go, and never checked your pockets. I was so ashamed I nearly told you."
+    },
+    "mercy:silk:robbed": {
+      "weighs": -1,
+      "who": "mercy_silk",
+      "for": "for robbing a thief",
+      "said": "Do you know what that does to a reputation? I've had letters of sympathy.",
+      "right": {
+        "how": "Silk stands about by the lamp at Greyhold. Eighty gold, and one's good name back.",
+        "asks": "Robbed. Me. I've had to tell people it was a discount.",
+        "say": "Hold out your hand, and pay",
+        "gold": 80,
+        "line": "(Silk counts it. Silk gives you your ring back.) Habit."
+      }
+    },
+    "parcel:bet": {
+      "weighs": -2,
+      "who": "alchemist_vex",
+      "for": "for a box with a joke in it",
+      "said": "It was a box with a joke in it. Who steals a joke? ...Did you laugh, at least?",
+      "seen": {"mayor": "There's a box on its way from Vex. I've put my good coat on for it three mornings running."},
+      "right": {
+        "how": "Vex is still short of one joke, in the shop on the square. Fifty gold would pay for it.",
+        "asks": "You opened it. I'd bet on that. Then you SOLD it. I hadn't bet on that. I'd have made a fortune.",
+        "say": "Pay for the joke",
+        "gold": 50,
+        "line": "(Vex writes it down under « Surprises ».) Nobody's ever paid for one of my jokes before. I'm quite moved."
+      }
+    },
+    "parcel:keys": {
+      "weighs": -2,
+      "who": "mayor",
+      "for": "for nineteen keys",
+      "said": "Greyhold has written to ask where the box is. I've written to ask where the box is. We're both waiting to hear.",
+      "seen": {"greyhold_fenwick": "There's a box coming, with the keys in it. So I wait outside. I have to. It's locked."},
+      "right": {
+        "how": "The Mayor needs nineteen keys cut again. That's two hundred gold, at Hilda's prices.",
+        "asks": "Lost? I said it couldn't be. I said I'd given it to OUR courier. ...It was a very long silence.",
+        "say": "Pay for nineteen new keys",
+        "gold": 200,
+        "line": "(He tries one on the box on his desk. It opens.) ...Good heavens. I'd wondered what was in that."
+      }
+    },
+    "parcel:fares": {
+      "weighs": -2,
+      "who": "innkeeper",
+      "for": "for eleven fares, paid ahead",
+      "said": "Eleven fares over that water, I'd paid. Nobody else was going to. So that's Pike with none. Again.",
+      "seen": {"mire_pike": "Sela says there's a box coming for me. I've swept the landing. Nobody's sent me a box before."},
+      "right": {
+        "how": "Sela packed that box for Old Pike. She'd pack another, for ninety gold, and tie it twice.",
+        "asks": "Pike's written. He thanks me for the box. He says he's sure it's only late. ...Look at me while I read it.",
+        "say": "Pay for another box",
+        "gold": 90,
+        "line": "(She ties it twice, and keeps hold of it.) This one goes on Bram's cart. I'll say the road was bad. So will you."
+      }
+    },
+    "parcel:boots": {
+      "weighs": -2,
+      "who": "smith",
+      "for": "for a pair of boots",
+      "said": "I don't give presents. I gave one. There. That's why.",
+      "seen": {"mines_garrick": "Hilda says there's a box on its way. She wrote it very small, for her. It's wet down here. I can wait."},
+      "right": {
+        "how": "Hilda would make the boots again, at the forge. A hundred and twenty gold, and no remarks.",
+        "asks": "He's written. He asks if the road's been bad. He's stood in water, and he asks about the ROAD.",
+        "say": "Pay for another pair",
+        "gold": 120,
+        "line": "(She's already cutting the leather.) Size eleven. Nobody's asked me how I know. Keep it that way."
+      }
+    },
+    "wayside:cart_ditch:shove": {
+      "weighs": 1,
+      "who": "villager_bram",
+      "for": "for a push, and no gold",
+      "said": "Dunstan came by to tell me. You pushed, and you wouldn't take his twelve gold. He's told me twice. He's still here."
+    },
+    "wayside:cart_ditch:cart": {
+      "weighs": -2,
+      "who": "villager_bram",
+      "for": "for a cart stuck in the mud",
+      "said": "I built that cart, for Dunstan. He went by this morning on foot. He was carrying the bell.",
+      "seen": {"innkeeper": "Dunstan came in on foot. He asked what the soup cost. He's never asked before."},
+      "right": {
+        "how": "Bram would build Dunstan another cart, for a hundred and seventy gold, and take it out to him himself.",
+        "asks": "It takes me nine days, a cart. It took you one push. ...I keep hearing that bell go by.",
+        "say": "Pay for another cart",
+        "gold": 170,
+        "line": "(He's already choosing the wood.) I'll give it wider wheels. For the mud. And for people."
+      }
+    },
+    "wayside:one_blanket:give": {
+      "weighs": 1,
+      "who": "innkeeper",
+      "for": "for a blanket, given",
+      "said": "Two people brought me a blanket this morning. Folded. It's MY blanket. I lent it to you. ...Keep it, this time."
+    },
+    "wayside:one_blanket:sell": {
+      "weighs": -1,
+      "who": "innkeeper",
+      "for": "for a blanket, sold",
+      "said": "You sold them a blanket, for forty-five gold. It had my name sewn in the corner. I LENT you that.",
+      "right": {
+        "how": "Sela would send Fenna and Sir Rowan their forty-five gold back. She'd like to see you count it out.",
+        "asks": "They slept here last night. They paid in buttons. Do you know why they paid in buttons?",
+        "say": "Give them back their gold",
+        "gold": 45,
+        "line": "(She counts it again, out loud.) I'll say you found it in the blanket. They'll believe it. They're like that."
+      }
+    },
+    "wayside:bridge_toll:off": {
+      "weighs": 1,
+      "who": "mayor",
+      "for": "for a toll taken off the bridge",
+      "said": "There was a toll on my bridge. Then there wasn't. I learnt both from the same report. Thank you, I think."
+    },
+    "wayside:bridge_toll:take": {
+      "weighs": -2,
+      "who": "villager_ana",
+      "for": "for a toll on the only bridge",
+      "said": "Two gold, to cross the river. I've crossed that river for thirty years. He gave me a receipt. It had your name on it.",
+      "seen": {"elder": "In my day we went through the river. It was cold, and it was wet, and it was free."},
+      "right": {
+        "how": "Ana would hand back what the bridge took. It's ninety gold, and she knows who paid.",
+        "asks": "Sixteen of us paid. I've made a list. Two paid twice. He'd told them there was a way back, too.",
+        "say": "Give back the toll",
+        "gold": 90,
+        "line": "(She makes sixteen little heaps.) That one's Hennie's. She told him she was a goat. He had a price for goats."
+      }
     }
   },
   "step": {

@@ -20,6 +20,14 @@ const SPREADS_PX := 3.0 * MapView.TILE
 const SPREADS_TURNS := 4
 ## How many times over the hero's blows count on one their owl has pointed out.
 const POINTED := 1.15
+## How long one with its hands up stands past any blow: the swing that made it give up
+## has a second behind it.
+const SPARED_SECONDS := 1.2
+## How far from the hero it gives up: a step back, so that what it drops and the hands it
+## puts up are beside them and not over them.
+const GIVES_UP_AT := 30.0
+## Nobody gives up this near a great foe: it would be seen.
+const BEFORE_THE_GREAT := 14.0 * MapView.TILE
 
 var foe: Enemy
 ## The shove of the last blow, and how long it has left.
@@ -29,6 +37,8 @@ var knock_left := 0.0
 var crashes := 0
 ## Till when their owl has it pointed out to the hero (GameClock.played).
 var pointed_until := -INF
+## When it put its hands up (GameClock.played).
+var _gave_up := 0.0
 
 
 func _init(of: Enemy) -> void:
@@ -42,6 +52,13 @@ func _init(of: Enemy) -> void:
 func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := false, blow := "hit_blade", heavy := false) -> void:
 	if foe.dying or foe.faded or _rings(from):
 		return
+	# With its hands up: the swing already on its way is let by, and the next one ends it.
+	if foe.state == EnemyState.YIELD:
+		if GameClock.played() - _gave_up < SPARED_SECONDS:
+			return
+		damage = int(foe.fighter["maxHp"])
+		if foe.has_meta(&"mercy"):
+			GameState.mark_seen(Mercy.pebble(foe.get_meta(&"mercy"), Mercy.FELLED))
 	foe.attack.hero_struck = GameClock.played()
 	var had := int(foe.fighter["hp"])
 	# Struck in its sleep: up, and its pack with it, even if the blow is its
@@ -133,7 +150,7 @@ func _answer() -> void:
 	# bite's grace then takes: a hero swinging nonstop never met an elite's
 	# move); a stun breaks it (interrupt). One a bell froze in its fight stays
 	# so (Enemy.fall_in).
-	if not foe.dying and not EnemyState.fighting(foe.state) and foe.state != EnemyState.PILE and not (foe.state == EnemyState.ATTENTION and foe.hunting):
+	if not foe.dying and not EnemyState.fighting(foe.state) and foe.state not in [EnemyState.PILE, EnemyState.YIELD] and not (foe.state == EnemyState.ATTENTION and foe.hunting):
 		foe.enter(EnemyState.CHASE)
 		if not foe.hunting:
 			foe.hunting = true
@@ -145,7 +162,7 @@ func _answer() -> void:
 func afflict(infliction: Variant) -> void:
 	if foe.named.has("runs"):
 		return
-	if not foe.dying and foe.state != EnemyState.PILE and foe.ailments.inflict(infliction, GameState.roll):
+	if not foe.dying and foe.state not in [EnemyState.PILE, EnemyState.YIELD] and foe.ailments.inflict(infliction, GameState.roll):
 		Sound.play("foe_afflicted")
 		# Said as it lands and only while this foe stands: the line may outlive
 		# it, freed by a door or a fall.
@@ -190,7 +207,7 @@ func _turned(damage: int, from: Vector2) -> int:
 ## and shoves as a finisher does, a plain one takes health and no more, so it
 ## never breaks up the hero's own fight.
 func take_help(damage: int, by: Companion, heavy: bool) -> void:
-	if foe.dying or foe.faded or foe.state == EnemyState.PILE or _rings(by.global_position):
+	if foe.dying or foe.faded or foe.state in [EnemyState.PILE, EnemyState.YIELD] or _rings(by.global_position):
 		return
 	var from := by.global_position
 	if by.minded():
@@ -215,7 +232,7 @@ func _boss_falls() -> void:
 ## A skill's field struck it (PlayerLasting): the health, the number and the
 ## ailment, but none of a blow's weight - no shove, no stop, no cry.
 func seared(damage: int, infliction: Variant, crit: bool) -> void:
-	if foe.dying or foe.faded or foe.state == EnemyState.PILE or _rings(foe.global_position):
+	if foe.dying or foe.faded or foe.state in [EnemyState.PILE, EnemyState.YIELD] or _rings(foe.global_position):
 		return
 	foe.attack.hero_struck = GameClock.played()
 	foe.peace.wake()
@@ -253,7 +270,7 @@ func _passes_on() -> void:
 ## at, but none of the hero's hit - no flash, no shove, no stop. It never
 ## turns a foe on anyone.
 func chip(damage: int, color: Color, blow := "hit_blunt") -> void:
-	if foe.dying or _rings(foe.global_position):
+	if foe.dying or foe.state == EnemyState.YIELD or _rings(foe.global_position):
 		return
 	Sound.play(blow)
 	lose(damage, color)
@@ -270,8 +287,12 @@ func lose(damage: int, color: Color, crit := false) -> void:
 	if Hunts.yields(foe.fighter):
 		foe.fighter["hp"] = maxi(1, int(foe.fighter["hp"]))
 		stand_down()
+	# The last of its band may have had enough (Mercy).
+	elif _had_enough():
+		foe.fighter["hp"] = maxi(1, int(foe.fighter["hp"]))
+		foe.enter(EnemyState.YIELD)
 	# A boss's health is on the boss bar across the screen's top.
-	foe.drawing.show_health(not foe.world.foes.fights_like_boss(foe) and not foe.dying)
+	foe.drawing.show_health(not foe.world.foes.fights_like_boss(foe) and not foe.dying and foe.state != EnemyState.YIELD)
 	if foe.fighter["hp"] == 0:
 		_die()
 
@@ -364,6 +385,42 @@ func stand_down() -> void:
 	foe.drawing.hide_marks()
 	foe.play("idle")
 	foe.world.foes.stood_down(foe)
+
+
+## Whether the blow it has just taken is enough for it: it was fighting, it is struck low
+## and the last of its band, and nothing holds it to its fight, nor any great foe near.
+## One who came back for what was taken (Mercy) fights to the end, and runs there.
+func _had_enough() -> bool:
+	var fighter := foe.fighter
+	if foe.has_meta(&"robbed"):
+		return int(fighter["hp"]) == 0
+	if foe.spawn_id == "" or not EnemyState.fighting(foe.state) or float(fighter["hp"]) > float(Mercy.data()["low"]) * float(fighter["maxHp"]):
+		return false
+	if bool(fighter["elite"]) or foe.boss_like or not foe.named.is_empty() or fighter.has("legend") or fighter.has("carries") or foe.flight.held_to_fight():
+		return false
+	if int(foe.world.foes.pack_alive.get(foe.spawn_id, 0)) != 1 or foe.get_tree().get_nodes_in_group("mobs").any(func(mob: Enemy) -> bool: return mob.boss_like and not mob.dying and mob.global_position.distance_to(foe.global_position) < BEFORE_THE_GREAT):
+		return false
+	return not Mercy.next(String(fighter["id"]), GameState).is_empty() and Mercy.may(foe.spawn_id, GameState)
+
+
+## Enough (Enemy.enter): its weapon on the ground and its hands up, nothing ails it, and
+## nobody hunts anybody. What it says and what becomes of it are the mercy feature's.
+func give_up() -> void:
+	_gave_up = GameClock.played()
+	foe.attack.drop_tell()
+	if foe.brain != null:
+		foe.brain.interrupt()
+	if foe.trick != null:
+		foe.trick.interrupt()
+	foe.ailments.clear()
+	foe.velocity = Vector2.ZERO
+	foe.hunting = false
+	var away: Vector2 = foe.global_position - foe.world.player.global_position
+	knock = away.normalized() * maxf(0.0, GIVES_UP_AT - away.length()) * 2.0 / KNOCK_TIME
+	knock_left = KNOCK_TIME
+	foe.drawing.hide_marks()
+	for feature in Features.all():
+		feature.gave_up(foe.world, foe)
 
 
 ## Whoever called it has stood down, and so does it: nothing to say, nothing

@@ -25,11 +25,13 @@ enum {
 	## Called by a watch bell (WatchBells): on its way to it, or standing to
 	## attention, facing it.
 	ATTENTION,
+	## Beaten, and it says so: its weapon on the ground, its hands up (Mercy).
+	YIELD,
 }
 
 ## Each state's name, as the harness's report and tools/play.py's
 ## `foes[].mode` say it (PIX-485): never change one.
-const NAMES: Array[String] = ["idle", "alert", "chase", "cast", "pile", "homeward", "flee", "attention"]
+const NAMES: Array[String] = ["idle", "alert", "chase", "cast", "pile", "homeward", "flee", "attention", "yield"]
 
 ## From each state, the states that may follow it and what brings each on.
 const NEXT := {
@@ -54,11 +56,13 @@ const NEXT := {
 		PILE,
 		IDLE,  # it stands down
 		ATTENTION,
+		YIELD,  # the last of its band, struck low
 	],
 	CAST: [
 		CHASE,  # the move done, or a stun broke it
 		PILE,
 		IDLE,  # it stands down
+		YIELD,
 	],
 	PILE: [
 		CHASE,  # it rises
@@ -83,6 +87,9 @@ const NEXT := {
 		HOMEWARD,  # dismissed: back to its post
 		PILE,
 		IDLE,  # it stands down
+	],
+	YIELD: [
+		FLEE,  # let go
 	],
 }
 
