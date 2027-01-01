@@ -55,3 +55,14 @@ func test_the_blows_are_for_it_when_the_hero_is_badly_hurt() -> void:
 	pet._next_step_in = 0.0
 	pet.global_position += Vector2(200, 0)
 	assert_false(pet.steps_in(5), "too far off")
+
+
+func test_every_head_barks_in_its_turn() -> void:
+	for age: int in [1, 4]:
+		var pet := _beside("dog", age)
+		Sound._played_at.clear()
+		var barks := Sound.asked
+		pet.speak()
+		assert_eq(Sound.asked - barks, 1, "never two at once")
+		await wait_seconds(pet.IN_TURN * 4.0)
+		assert_eq(Sound.asked - barks, pet.HEADS[age], "at %d" % age)

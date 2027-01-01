@@ -1,0 +1,3 @@
+# The jewel case at home, its harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--jewels | <ids> | jewels lying in the hero's case at home (all: every one there is)

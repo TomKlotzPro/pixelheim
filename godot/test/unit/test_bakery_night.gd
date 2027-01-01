@@ -49,6 +49,20 @@ func test_the_best_night_and_the_worst_are_both_paid() -> void:
 	assert_gt(BakeryNight.score(_night(BakeryNight.COAL, true), [false, false, false]), 8)
 
 
+## The second bake of a morning (a hand lent): two batches by the same rules, and its grades.
+func test_a_morning_is_the_same_night_shorter() -> void:
+	var board := BakeryNight.orders(5, BakeryNight.MORNING)
+	assert_eq(board.size(), 6)
+	assert_eq(board[-1]["id"], "sisters")
+	var baked := func(crust: int, right := true) -> Array:
+		return board.map(func(order: Dictionary) -> Dictionary: return {"order": order["id"], "shape": order["wants"] if right else "", "crust": crust})
+	assert_eq(BakeryNight.score(baked.call(BakeryNight.GOLD), [true, true]), BakeryNight.best(BakeryNight.MORNING))
+	assert_eq(BakeryNight.grade(baked.call(BakeryNight.GOLD), [true, false]), Afternoons.SUPERB)
+	assert_eq(BakeryNight.grade(baked.call(BakeryNight.BROWN), [true, true]), Afternoons.GOOD, "well done, very")
+	assert_eq(BakeryNight.grade(baked.call(BakeryNight.COAL), [true, true]), Afternoons.POOR)
+	assert_eq(BakeryNight.grade(baked.call(BakeryNight.STRAW, false), [false, false]), Afternoons.POOR)
+
+
 ## Whatever came out of the ovens, whoever ordered it has a line for it.
 func test_there_is_a_word_for_every_loaf() -> void:
 	var said: Dictionary = Tales.by_id("bakery")["said"]

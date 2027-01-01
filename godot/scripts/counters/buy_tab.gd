@@ -77,7 +77,7 @@ func _goods() -> Array[Dictionary]:
 func _buy(item_id: String) -> void:
 	var question := ""
 	if Catalog.item(item_id).has("slot"):
-		if GameState.pack.gear.any(func(kept: Dictionary) -> bool: return kept["itemId"] == item_id):
+		if (GameState.pack.gear + GameState.household.all_gear()).any(func(kept: Dictionary) -> bool: return kept["itemId"] == item_id):
 			question = Text.t("You have one of those already. Do it again to buy another.")
 		elif GameState.trade.verdict({"itemId": item_id, "uid": "", "rarity": "common", "bonus": 0}) == "worse":
 			question = Text.t("What you wear serves you better. Do it again to buy this one anyway.")

@@ -106,7 +106,7 @@ tidecaller-out | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --f
 # more before the floor cracks (the -bar flows and -rises wait it out).
 tidecaller-stair-waits | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 | map=seacave_grotto stair=waiting wayout=\(30, 4\) | dungeon combat
 tidecaller-stair-rises | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 5 | map=seacave_grotto stair=sinking wayout=\(30, 4\) | dungeon combat
-tidecaller-stair-still | --map seacave_grotto --at 23,12 still fight kill --foe tidecaller --foe-left 0.007 --wait 2.5 | map=seacave_grotto stair=open wayout=\(30, 4\);\(2[45], 12\) | dungeon combat
+tidecaller-stair-still | --map seacave_grotto --at 23,12 still fight kill --foe tidecaller --foe-left 0.007 --wait 4 | map=seacave_grotto stair=open wayout=\(30, 4\);\(2[45], 12\) | dungeon combat
 # A new player whose first charge is L'Appelle-Marée's (PIX-341: the
 # dodge's card opened over his bar, his name and his first words): the
 # hint waits out his entrance, and shows once he has fallen and his

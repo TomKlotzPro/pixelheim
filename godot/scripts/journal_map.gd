@@ -9,7 +9,7 @@ extends RefCounted
 ## facing it.
 
 ## Which thread the slip is about, said plainly.
-const KINDS := {"main": "Main story", "quest": "Quest you follow", "bounty": "Bounty you follow", "after": "Still to do"}
+const KINDS := {"main": "Main story", "quest": "Quest you follow", "bounty": "Bounty you follow", "need": "Somebody needs you", "after": "Still to do"}
 const FADE_S := 0.3
 const SNORE_S := 0.7
 
@@ -143,7 +143,7 @@ func fill_slip() -> void:
 	# A thread that carries the story (a letter in the satchel, Maren's
 	# relics) is the main story's too, as the arrow's gold says.
 	# Nothing followed and no story left: what's still open (Bearing.after).
-	var kind := "main" if Bearing.tells_story(lead) else ("after" if progression.tracked == "" else ("bounty" if String(lead["named"]) != "" else "quest"))
+	var kind := "main" if Bearing.tells_story(lead) else ("after" if progression.tracked == "" else ("bounty" if String(lead["named"]) != "" else ("need" if progression.tracked.begins_with(Needs.KEY) else "quest")))
 	# A step that's a sentence loses its full stop, as on the Next line.
 	var step := String(lead["step"]).trim_suffix(".")
 	var place := String(lead["place"])

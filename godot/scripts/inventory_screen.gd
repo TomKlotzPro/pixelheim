@@ -200,8 +200,7 @@ func _lay_places() -> void:
 	sheet("light")
 	sheet("places")
 	for slot: String in marks["places"]:
-		var at := _place(slot)
-		var place := press(Rect2(at - Vector2(12, 12), Vector2(24, 24)), Callable())
+		var place := press(_place_room(slot).grow(-2), Callable())
 		place.name = slot
 		place.gui_input.connect(_on_place.bind(slot))
 

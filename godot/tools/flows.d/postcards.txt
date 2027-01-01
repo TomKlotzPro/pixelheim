@@ -21,4 +21,4 @@ postcard-written | --map town --at 75,20 --day 3 --hour 14:00 --keys p,e,wait,d 
 # The fifth of the five places: the Post says thank you as the table is left, the once.
 postcard-thanks | --map frostgate --day 9 --hour 12:00 --seen card:saltmere,card:blackiron,card:mirefen,card:greyhold --keys p,e,wait,e,wait,wait,esc,wait --postcards res://flows/cards/thanks | open=postcard_screen postcard=plain of Thank you, Five places, five cards\. We are out of wall\. | field screen quest
 # The cards kept, on the cork board from the journal's Post, one of them looked at closer.
-postcard-board | --map town --post open --day 3 --hour 18:30 --keys p,e,wait,e,wait,wait,esc,wait,q,wait,d,d,e,wait,e --wait 0.4 overflow --lang fr large --postcards res://flows/cards/board | open=journal_screen top=postcards_screen overflow=0 | quest screen lang
+postcard-board | --map town --post open --day 3 --hour 18:30 --keys p,e,wait,e,wait,wait,esc,wait,q,wait,d,d,d,e,wait,e --wait 0.4 overflow --lang fr large --postcards res://flows/cards/board | open=journal_screen top=postcards_screen overflow=0 | quest screen lang

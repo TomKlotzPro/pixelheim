@@ -70,7 +70,7 @@ func _write(room: Rect2) -> void:
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	book.add_child(words)
-	_number = Book.ink(MainQuest.continued_word() if continued else Text.t("Chapter %d") % number, 22, UiStyle.LAMP, true)
+	_number = Book.ink(MainQuest.continued_word() if continued else Text.t("Chapter %d") % MainQuest.told_as(number, GameState.progression, GameState.settlement), 22, UiStyle.LAMP, true)
 	words.add_child(_number)
 	var lines := in_rows(MainQuest.title_of(number), [2, 3], room.size.x, UiStyle.TITLE, true)
 	_title = Book.ink("\n".join(lines), UiStyle.TITLE, UiStyle.INK)

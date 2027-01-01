@@ -429,7 +429,8 @@ func _spill(dish: String) -> void:
 	Relief.dress(mess, false)
 	world.view.ground.add_child(mess)
 	tree_exiting.connect(mess.queue_free)
-	Sound.play("douse" if dish in ["bowl", "mug"] else "cheese_thud", true, 1.3, -8.0)
+	var wet := dish in ["bowl", "mug"]
+	Sound.play("douse" if wet else "cheese_thud", true, 1.3, -8.0)
 	if serving.spilt == 1:
 		say(row["words"]["spilt"], _over(one("innkeeper")))
 

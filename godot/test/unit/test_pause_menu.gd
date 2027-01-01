@@ -235,6 +235,21 @@ func test_options_light_one_row_and_a_press_moves_a_bead() -> void:
 	settings.music_volume = was[1]
 
 
+## Every row stands whole on the page, clear of the others: one key more ran the
+## last of them over the book's foot.
+func test_every_row_of_the_options_is_on_the_page() -> void:
+	var options: OptionsScreen = add_child_autofree(OptionsScreen.new())
+	for tab in OptionsScreen.TABS.size():
+		options.tab = tab
+		options._refresh()
+		var rows := options.sheet("rows").get_children()
+		for at in rows.size():
+			var stands := (rows[at] as Control).get_rect()
+			assert_lte(stands.end.y, 210.0 * Book.PX, "%s: row %d over the page's foot" % [OptionsScreen.TABS[tab], at])
+			for other in at:
+				assert_false(stands.intersects((rows[other] as Control).get_rect()), "%s: row %d on %d" % [OptionsScreen.TABS[tab], at, other])
+
+
 ## Safari clears a site's saves after a week away: its players are told so where
 ## the others read that the game saves itself.
 func test_a_browser_that_forgets_is_known() -> void:

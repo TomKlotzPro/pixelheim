@@ -74,7 +74,7 @@ func _open(index := 0) -> Screen:
 func _card(chapter: int, play_seconds: int, saved_at := NOW) -> Dictionary:
 	return {
 		"kind": SaveSlots.HERO, "name": "Bryn", "roleId": "ranger", "level": 13, "mapId": "saltmere",
-		"chapter": chapter, "playSeconds": play_seconds, "savedAt": saved_at,
+		"chapter": chapter, "told": chapter, "playSeconds": play_seconds, "savedAt": saved_at,
 	}
 
 

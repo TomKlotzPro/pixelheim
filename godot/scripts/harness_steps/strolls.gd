@@ -131,7 +131,8 @@ func _stop(way: Vector2) -> Dictionary:
 	# What E takes is walked up to, and holds them; an animal steps aside (Herd),
 	# and nobody walks round a foe.
 	var things := world.interaction.things
-	if straight and things.takes(things.meant(Packs.cell_of(hero.position) + Vector2i(way))) != &"":
+	var ahead := things.meant(Packs.cell_of(hero.position) + Vector2i(way))
+	if straight and (things.takes(ahead) != &"" or world.interaction.minds(ahead)):
 		return {"kind": "taken", "who": who}
 	if who.begins_with("beast"):
 		return {"kind": "beast", "who": who}

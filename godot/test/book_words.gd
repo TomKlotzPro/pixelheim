@@ -17,7 +17,7 @@ static func crowded(page: Control) -> Array[String]:
 		if label.get_parent() is Keycap or not label.is_visible_in_tree() or label.text == "" or label.autowrap_mode != TextServer.AUTOWRAP_OFF or label.is_queued_for_deletion():
 			continue
 		var px := label.get_theme_font_size("font_size")
-		var bold := label.get_theme_font("font") == Book._face(px, true)
+		var bold := label.get_theme_font("font") == Book.font_of(px, true)
 		var at := label.global_position - page.global_position
 		var box := Rect2(at.x, at.y + Book.ascent(px, bold) - px * 0.55, Book.wide(label.text, px, bold), px * 0.55)
 		if px < 16 or box.position.x < 40.0 or box.position.x < FOLD_X and box.end.x > FOLD_X or box.end.x > 1262.0:

@@ -55,6 +55,21 @@ func test_a_win_reads_its_purse_on_one_line_then_each_item() -> void:
 	assert_eq([_texts(win)[0], Gains.rows(win)[0]["tone"]], ["+12 XP", "xp"], "XP alone is a line of its own")
 
 
+## A thanks rises with the gold it came with, over it, a folded note beside it; two at
+## once are one line.
+func test_a_thanks_rises_with_the_gold_it_came_with() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	fx.show_gains({"gold": 39}, Vector2(100, 50), true, true)
+	fx.show_gains({"thanks": 1}, Vector2(104, 50))
+	fx.show_gains({"thanks": 2}, Vector2(104, 50))
+	assert_eq(fx._rising.size(), 1)
+	assert_eq(_texts(fx._rising[0]["gains"]), ["+39 gold", "+3 thanks"])
+	assert_eq(_texts({"xp": 0, "gold": 0, "items": [], "thanks": 1}), ["+1 thanks"])
+	assert_not_null((fx._rising[0]["rows"]["thanks"] as Node2D).get_node(^"icon"))
+	assert_true(Gains.is_empty({"thanks": 0}))
+
+
 func test_nothing_won_is_no_row() -> void:
 	var win := Gains.none()
 	assert_true(Gains.is_empty(win))
