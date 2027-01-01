@@ -9,6 +9,14 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"isle_pirates": PortSlippersLayer.new()}
 
 
+## With a game on, the score stands where the way did: it is what one looks for.
+func lead(world: World) -> Dictionary:
+	var ground := BowlsGround.of(world)
+	if ground == null or ground.game == null:
+		return {}
+	return Bearing.at_place(Text.t("Bowls"), Text.t("You %d, %s %d: first to %d") % [ground.score[Bowls.OURS], ground.name_of(ground.game.against["id"]), ground.score[Bowls.THEIRS], ground.game.bowls.to], "", Bearing.NOWHERE)
+
+
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var ground := BowlsGround.of(world)
 	if ground == null:

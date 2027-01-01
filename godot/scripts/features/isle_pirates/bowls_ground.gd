@@ -24,6 +24,10 @@ var slate: Node2D
 var chalk: Node2D
 var score: Array[int] = [0, 0]
 var _rack: Array[Node2D] = []
+## Over the balls till a first game is played, as over anybody with a word for the hero.
+var _asks: Sprite2D
+## Seconds ashore before whoever is to be the partner calls across.
+var _calls_in := 1.6
 
 
 ## Laid over `on` of `view`'s cells in `art`, its slate standing on `board`, for those of
@@ -63,11 +67,28 @@ func lay(view: MapView, on: Rect2i, art: String, board: Vector2i, players: Array
 		ball.position = RACK + Vector2(i * 11 - 11, i % 2)
 		add_child(ball)
 		_rack.append(ball)
+	if not GameState.has_seen("bowls:played"):
+		_asks = Npc.mark_sprite("offer", false)
+		_asks.position = (RACK - Vector2(_asks.texture.get_width() / 2.0, 16.0 + _asks.texture.get_height())).round()
+		add_child(_asks)
 	view.actors.add_child(self)
 	if art == "court":
 		# After the answer given in it is kept (Talks).
 		GameState.dialogue_closed.connect(_talked, CONNECT_DEFERRED)
 		_dress()
+
+
+## Nobody who lands here knows yet that they are the one who was missing.
+func _process(delta: float) -> void:
+	if _asks == null or world == null or world.map == null:
+		return
+	_asks.visible = game == null and not _by_rack(world.player_cell)
+	if _calls_in <= 0.0 or world.player.aloft or Screen.holds() > 0 or not cells.grow(7).has_point(world.player_cell):
+		return
+	_calls_in -= delta
+	for who: Npc in get_tree().get_nodes_in_group("npcs") if _calls_in <= 0.0 else []:
+		if who.data["id"] == Text.doc(ART)["partner"]["id"]:
+			world.fx.say(Text.t("You there! We're one short!"), who.position + Vector2(0, -34))
 
 
 func size() -> Vector2:
@@ -122,7 +143,9 @@ func take(cell: Vector2i) -> bool:
 		return false
 	var against := today()
 	var box := DialogueBox.new()
-	box.npc = Npcs.by_id(against["id"], []).merged({"id": "bowls", "lines": [against["says"]["start"]], "linesWhen": [], "once": []}, true)
+	# The whole of the rules, the first time.
+	var rules: Array = [] if GameState.has_seen("bowls:played") else [Text.t("The pig's the jack. Nearest to it wins. And nobody wakes it.")]
+	box.npc = Npcs.by_id(against["id"], []).merged({"id": "bowls", "lines": rules + [against["says"]["start"]], "linesWhen": [], "once": []}, true)
 	box.choices = [Text.t("A short one, to seven"), Text.t("The proper length, to thirteen"), Text.t("Another time")]
 	box.on_choice = func(index: int) -> void:
 		if index < 2:
@@ -264,9 +287,11 @@ func _chalk_score() -> void:
 		_chalk_map(board)
 	for side in 2 if game != null else 0:
 		var at := board + Vector2(4, 2 + side * 11)
-		slate.draw_rect(Rect2(at + Vector2(-2, 2), Vector2(2, 3)), [Color("8fb4d8"), Color("d8956b")][side])
+		# Whose it is: a ball of theirs, as it lies on the shell.
+		slate.draw_circle(at + Vector2(0, 4), 3.0, [Color("8fb4d8"), Color("d8956b")][side])
+		slate.draw_rect(Rect2(at + Vector2(-1, 2), Vector2(1, 1)), CHALK)
 		for i in score[side]:
-			var x := at.x + 3 + (i % 5) * 2 + i / 5 * 13
+			var x := at.x + 6 + (i % 5) * 2 + i / 5 * 12
 			if i % 5 == 4:
 				slate.draw_line(Vector2(x - 9, at.y + 6), Vector2(x, at.y + 1), CHALK, 1.0)
 			else:

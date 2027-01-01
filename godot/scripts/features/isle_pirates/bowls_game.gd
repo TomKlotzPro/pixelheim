@@ -155,11 +155,16 @@ func _come(row: Dictionary, to: Vector2) -> void:
 const COMES := 15
 
 
-## `words` over the head of who plays `row`.
+var _said := {}
+
+
+## `words` over the head of who plays `row`, their last ones taken back.
 func _says(row: Dictionary, words: String) -> void:
 	var who := _npc(row)
 	if words != "" and who != null:
-		world.fx.say(words, Vector2(clampf(who.position.x, ground.position.x + 40.0, INF), who.position.y - 34.0))
+		if is_instance_valid(_said.get(who)):
+			_said[who].queue_free()
+		_said[who] = world.fx.say(words, Vector2(clampf(who.position.x, ground.position.x + 40.0, INF), who.position.y - 34.0))
 
 
 func _one_of(lines: Array) -> String:
