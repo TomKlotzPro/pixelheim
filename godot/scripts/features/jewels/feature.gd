@@ -23,6 +23,28 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
+## How near the hero makes a jewel glint by day, and how often one does.
+const NEAR := 56.0
+const GLINTS := 0.55
+
+
+## A row that has just been made whole is seen, one at a time; else now and
+## then one jewel catches the lamplight, or the eye of whoever comes near.
+func every_second(world: World) -> void:
+	var case := JewelCase.of(world.view)
+	if case.is_empty() or GameState.household.jewels().is_empty() or world.get_tree().get_node_count_in_group(JewelLight.GROUP) > 0:
+		return
+	var unseen := GameState.household.rows_unseen()
+	if not unseen.is_empty():
+		GameState.household.have_seen_row(unseen[0]["id"])
+		JewelLight.of_row(world.view, unseen[0])
+		world.messages.flash(unseen[0]["whole"])
+		return
+	var seen: bool = DayNight.is_night(GameState.world.steps) or ArmourStands.picture(case).get_center().distance_to(world.player.position) < NEAR
+	if seen and not GameState.settings.reduce_motion and randf() < GLINTS:
+		JewelLight.glint(world.view, GameState.household.jewels().keys().pick_random())
+
+
 func flags_after() -> String:
 	return "--hung"
 
@@ -41,7 +63,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 # --- The report's field -------------------------------------------------------
 
 ## The jewels in the case of the room on view, in its own order, how many are
-## seen there, and those the hero wears.
+## seen there, those the hero wears, and whether a whole row throws its light.
 func field_jewels(report: HarnessReport) -> String:
 	var case := JewelCase.of(report.world.view)
 	if case.is_empty():
@@ -53,4 +75,5 @@ func field_jewels(report: HarnessReport) -> String:
 	for bed in report.world.view.actors.get_children():
 		if bed.is_in_group(JewelCase.GROUP):
 			drawn = bed.get_node("laid").get_child_count()
-	return "%s %s; %d drawn; worn %s" % [case["name"], ",".join(there) if not there.is_empty() else "bare", drawn, ",".join(worn.filter(func(id: String) -> bool: return id != ""))]
+	var light := "; light" if report.world.get_tree().get_node_count_in_group(JewelLight.GROUP) > 0 else ""
+	return "%s %s; %d drawn; worn %s%s" % [case["name"], ",".join(there) if not there.is_empty() else "bare", drawn, ",".join(worn.filter(func(id: String) -> bool: return id != "")), light]

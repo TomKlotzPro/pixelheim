@@ -244,13 +244,55 @@ def jewel_case():
 
 
 PIECES = (jewel_table, jewel_mirror, jewel_case)
+# a glint, opening: one of them is in the room at a time. And the spots of light the jewels throw round it when a row is whole, each lying
+# away from the case (WAYS, a half turn of them), larger the further it fell, white here: the game gives it the colour of its jewel (THROWS)
+GLINTS = (['o'], ['.o.', 'oWo', '.o.'], ['..o..', '..W..', 'oWWWo', '..W..', '..o..'])
+SPOTS, WAYS = ((4, 1.8), (6, 2.6), (8.5, 3.4)), 8
+THROWS = {
+    'band_of_grit': ('slate', 4), 'ring_of_clarity': ('ice', 3), 'quickstep_ring': ('gilt', 4), 'garnet_ring': ('red', 2), 'sapphire_ring': ('blue', 2),
+    'bone_charm': ('ivory', 3), 'inkwell_charm': ('blue', 1), 'rabbit_foot': ('gilt', 3), 'lodestone_charm': ('ember', 4), 'moon_pendant': ('hoar', 3),
+    'fang_necklace': ('ivory', 3), 'wolfstooth_collar': ('ember', 3), 'hawk_brooch': ('copper', 3), 'owl_brooch': ('red', 2), 'lion_brooch': ('gilt', 3),
+    'refill_ring': ('water', 3), 'skaters_ring': ('ice', 3), 'drowned_signet': ('moss', 4), 'ferrymans_coin': ('gilt', 3), 'smugglers_compass': ('red', 3),
+    'duelists_ring': ('gilt', 2), 'miras_thimble': ('silver', 4), 'spoon_on_a_string': ('red', 2), 'gulp_tooth': ('gold', 3), 'kings_signet': ('gold', 4),
+}
+
+
+def light(rows):
+    c = Cel(len(rows[0]) + 2, len(rows) + 2)
+    c.map(1, 1, rows, {'o': (C('hoar', 3), C('hoar', 3)), 'W': (C('hoar', 5), C('hoar', 5))})
+    return c
+
+
+def spot(long, wide, way):
+    """A lozenge of light, `long` and `wide` from its middle, turned `way` eighths of a half turn: its heart, and a rim half as bright."""
+    half = int(long) + 2
+    c = Cel(2 * half + 1, 2 * half + 1)
+    yy, xx = np.mgrid[-half:half + 1, -half:half + 1]
+    turn = np.pi * way / WAYS
+    far = np.abs(xx * np.cos(turn) + yy * np.sin(turn)) / long + np.abs(yy * np.cos(turn) - xx * np.sin(turn)) / wide
+    c.fill(far < 1.06, 'slate', 3); c.fill(far < .6, 'hoar', 5)
+    return c
+
+
+def jewel(name, cel, foot):
+    """What the game is told of one: where it catches the light, its first bright pixel, and the colour it throws."""
+    y, x = np.argwhere(cel.glow >= 0)[0] if (cel.glow >= 0).any() else np.argwhere(cel.a)[0]
+    ramp, tone = THROWS[name]
+    return cel, {'foot': foot, 'catches': [int(x), int(y)], 'throws': PAINTBOX[ramp][tone]}
 
 
 def everything():
-    out = {i: (cel, {'foot': [cel.w // 2, cel.h - 1]}) for i, cel in SUNK.items()}
-    out.update({i: (cel, {'foot': [cel.w // 2, 0]}) for i, cel in HUNG.items()})
-    out.update({i + '_worn': (cel, {'foot': [cel.w // 2, cel.h - 1]}) for i, cel in CONE.items()})
-    out.update({i + '_worn': (cel, {'foot': [cel.w // 2, 0]}) for i, cel in BUST.items()})
+    out = {}
+    for cel in (*CONE.values(), *BUST.values()):                                # behind the glass the lamp lights them whole
+        cel.glow = np.where(cel.a, cel.c, cel.glow)
+    for end, rings, necks in (('', SUNK, HUNG), ('_worn', CONE, BUST)):
+        out.update({i + end: jewel(i, cel, [cel.w // 2, cel.h - 1]) for i, cel in rings.items()})
+        out.update({i + end: jewel(i, cel, [cel.w // 2, 0]) for i, cel in necks.items()})
+    out.update({'glint_%d' % (k + 1): (light(rows), {'foot': [len(rows[0]) // 2 + 1, len(rows) // 2 + 1]}) for k, rows in enumerate(GLINTS)})
+    for k, (long, wide) in enumerate(SPOTS):
+        for way in range(WAYS):
+            cel = spot(long, wide, way)
+            out['spot_%d_%d' % (k, way)] = cel, {'foot': [cel.w // 2, cel.h // 2]}
     out.update({f.__name__: f() for f in PIECES})
     return out
 

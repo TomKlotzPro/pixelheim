@@ -18,6 +18,11 @@ static func all() -> Array[String]:
 	return out
 
 
+## All of them, as a row is told.
+static func whole() -> Dictionary:
+	return {"id": "all", "holds": all(), "whole": Text.doc("jewels")["whole"]}
+
+
 ## Whether the piece of gear `piece` has a bed in it.
 static func is_one(piece: Dictionary) -> bool:
 	return String(Catalog.item(String(piece.get("itemId", ""))).get("slot", "")) in ["ring", "neck"]

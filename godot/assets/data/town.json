@@ -604,7 +604,7 @@
           "name": "Glass Case",
           "cost": 3500,
           "tier": 4,
-          "changes": "A case of glass on carved feet in the armoury, between two rows of armour that never look at it.",
+          "changes": "A case of glass on carved feet, in the middle of the armoury. The armour pretends not to look.",
           "gives": "The same jewels, behind glass, with a lamp of their own.",
           "buff": {}
         }

@@ -343,11 +343,11 @@ func row_whole(row: Dictionary) -> bool:
 	return (row["holds"] as Array).all(func(id: String) -> bool: return jewels().has(id))
 
 
-## The rows that are whole and were never seen so: what happens in the room
-## then happens once (JewelCase).
+## The rows that are whole and were never seen so, and last the case itself:
+## what happens in the room then happens once (JewelLight).
 func rows_unseen() -> Array:
 	var seen: Array = owner.settlement.house.get("jewel_rows", [])
-	return Jewels.rows().filter(func(row: Dictionary) -> bool: return not row["id"] in seen and row_whole(row))
+	return (Jewels.rows() + [Jewels.whole()]).filter(func(row: Dictionary) -> bool: return not row["id"] in seen and row_whole(row))
 
 
 func have_seen_row(id: String) -> void:

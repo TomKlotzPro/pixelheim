@@ -66,6 +66,14 @@ static func dress(view: MapView) -> void:
 				part.add_child(jewel)
 
 
+## Where the jewel `id` of the case on view catches the light.
+static func catches(view: MapView, id: String) -> Vector2:
+	var case := of(view)
+	var drawn := id + ("_worn" if WorldArt.about(FAMILY, case["name"]).get("worn", false) else "")
+	var at: Array = WorldArt.about(FAMILY, drawn)["catches"]
+	return case["foot"] + place(case, id) + Vector2(at[0], at[1]) - WorldArt.foot(FAMILY, drawn)
+
+
 ## Where the bed of `id` is, from the foot of its `case`.
 static func place(case: Dictionary, id: String) -> Vector2:
 	var bed: Array = WorldArt.about(FAMILY, case["name"])["beds"][id]

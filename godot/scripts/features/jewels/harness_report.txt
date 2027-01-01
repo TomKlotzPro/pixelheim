@@ -1,4 +1,4 @@
 # The jewel case at home, its report field: `field | says`, as the core's
 # (scripts/harness_fields/), which it joins after its head, by name; its
 # function is `field_<name>(report)` in feature.gd.
-jewels | the jewel case of the room on view, what lies in it in its own order, how many are seen there, and the jewels the hero wears: jewel_table garnet_ring,moon_pendant; 2 drawn; worn fang_necklace
+jewels | the jewel case of the room on view, what lies in it in its own order, how many are seen there, the jewels the hero wears, and whether a whole row throws its light: jewel_table garnet_ring,moon_pendant; 2 drawn; worn fang_necklace
