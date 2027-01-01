@@ -44,8 +44,21 @@ func gave_up(world: Node, foe: Enemy) -> void:
 	_says(world as World, foe, who["plea"])
 
 
+## `words` over its head once it has stepped back, and not over the gold of the friend who
+## fell beside it, still rising. One the hero has answered meanwhile pleads no more.
 func _says(world: World, foe: Enemy, words: String) -> void:
-	world.fx.say(words, foe.global_position + Vector2(0, foe.drawing.bar_at - 12.0))
+	var theirs := foe.get_instance_id()
+	var ink := WorldFx.ink_of(words).size
+	while true:
+		await world.get_tree().create_timer(0.15, false).timeout
+		var it := instance_from_id(theirs) as Enemy
+		if it == null or it.dying or it.has_meta(&"mercy") and it.state != EnemyState.YIELD:
+			return
+		var at := it.global_position + Vector2(0, it.drawing.bar_at - 12.0)
+		var room := Rect2(at - Vector2(ink.x / 2.0, 0), ink).grow(4.0)
+		if not world.fx.shown().any(func(other: Rect2) -> bool: return other.intersects(room)):
+			world.fx.say(words, at)
+			return
 
 
 ## Whoever stands within the hero's reach with their hands up.
