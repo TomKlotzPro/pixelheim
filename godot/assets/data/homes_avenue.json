@@ -118,38 +118,107 @@
     },
     {
       "id": "town_playhouse",
-      "bare": true,
       "mapId": "town",
       "door": [103, 18],
       "name": "The playhouse",
-      "shell": "alchemist",
+      "shell": "playhouse",
       "yard": {
         "land": "grass",
-        "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "door": 12,
+        "paving": {"2": "gravel", "3": "cobbles"},
+        "things": [
+          ["planter", 0.2, 3.2],
+          ["bush_2", -1, 9.6],
+          ["planter", 24.8, 3.8],
+          ["bush_1", 25.8, 9.2],
+          ["flowerbed_red", 9.8, 13.5],
+          ["flowerbed_blue", 15.2, 13.6],
+          ["barrel", 19.6, 13.6],
+          ["cart", 4.2, 14.2]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["play_moon", 10, 0, 6],
+        ["play_window", 14, 0, 3],
+        ["play_wood", 6, 2, 10],
+        ["bed_act", 12, 2],
+        ["play_tower", 16, 2, -2],
+        ["play_sea", 14, 3, 8],
+        ["play_trap", 9, 3, -6],
+        ["play_rail", 2, 5, 6],
+        ["play_storm", 20, 5, 10],
+        ["play_curtain_left", 5, 6, 0, -14],
+        ["play_lights_0", 10, 6, 0, -14],
+        ["play_lights_1", 12, 6, 0, -14],
+        ["play_lights_2", 14, 6, 0, -14],
+        ["play_lights_3", 16, 6, 0, -14],
+        ["play_curtain_right", 18, 6, 0, -14],
+        ["play_pelmet_left", 2, 6, 0, -13],
+        ["play_pelmet_right", 20, 6, 0, -13],
+        ["play_script", 6, 7, -4],
+        ["play_royal", 3, 8, 0],
+        ["play_paint", 20, 8, 0],
+        ["play_bench_a", 7, 8],
+        ["play_bench_b", 14, 8],
+        ["play_bench_c", 6, 10],
+        ["play_bench_d", 14, 10]
       ],
-      "folk": [{"who": "auberon", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {"who": "auberon", "hours": [19, 22.5], "x": 12, "y": 5, "face": "down", "line": "Don't clap yet! (He listens.) ...No. Now."},
+        {"who": "auberon", "hours": [22.5, 6], "bed": [12, 2], "line": "Auberon, asleep in the bed you die in, act four. He snores right through it."},
+        {
+          "id": "home_play_prompter",
+          "sprite": "crowd_shawl",
+          "hours": [6, 23.5],
+          "x": 7,
+          "y": 6,
+          "seat": [122, 116],
+          "rise": 0,
+          "face": "down",
+          "pose": "sit",
+          "line": "(Whispering.) \"Good evening.\" ...Go on. That's your line."
+        },
+        {
+          "id": "home_play_goblins",
+          "sprite": "crowd_kid",
+          "hours": [9, 18],
+          "x": 12,
+          "y": 5,
+          "face": "down",
+          "line": "I'm the five hundred goblins. (A look over one shoulder.) We've been promised a hat."
+        },
+        {
+          "id": "home_play_drizzle",
+          "sprite": "crowd_elder",
+          "hours": [17, 22],
+          "x": 19,
+          "y": 7,
+          "face": "down",
+          "line": "I do the drizzle. (He shakes a box of peas.) The storm, he does himself."
+        },
+        {
+          "id": "home_play_cat",
+          "sprite": "cat",
+          "hours": [21, 8],
+          "x": 5,
+          "y": 8,
+          "seat": [66, 126],
+          "rise": 0,
+          "face": "right",
+          "line": "The cat has the royal box after dark. It has seen the play. It comes for the chair."
+        }
+      ],
+      "size": [25, 13],
+      "way": 12,
+      "corners": 3,
+      "sheet": "indoors_avenue",
+      "reads": {
+        "play_script": "Act four: \"The courier dies.\" Somebody has crossed it out, in carpenter's pencil.",
+        "play_trap": "Something small and round shines down there. It's all anybody threw on the first night. He won't have it moved.",
+        "play_royal": "The royal box: a chair on two crates. He bows to it first, every night. It has never once left early.",
+        "play_window": "The one real window in the painted sky. Auberon finds the daylight unconvincing."
+      },
+      "tucked": [["play_curtain", ""], ["play_pelmet", ""], ["bed_act", "play_"], ["play_sea", "play_tower"]]
     }
   ]
 }
