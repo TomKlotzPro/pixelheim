@@ -31472,6 +31472,78 @@ msgstr "et une infinité de meules de fromage dans leur propre rôle"
 msgid "{hero} came to Pixelheim with a letter that said no help was coming, and stayed."
 msgstr "{hero} a apporté à Pixelheim une lettre qui disait que personne ne viendrait, et a choisi de rester."
 
+#: assets/data/tale_last_bucket.json
+msgid "Another day"
+msgstr "Un autre jour"
+
+#: assets/data/tale_last_bucket.json
+msgid "Find the spring on the mountain road and look at it properly"
+msgstr "Trouvez la source sur la route de la montagne et regardez-la bien"
+
+#: assets/data/tale_last_bucket.json
+msgid "Forty years I carried this village's water. Uphill full, downhill empty. I never asked it where it came from."
+msgstr "Quarante ans que j'ai porté l'eau du village. Plein à la montée, vide à la descente. Jamais demandé d'où elle venait."
+
+#: assets/data/tale_last_bucket.json
+msgid "He'll be about the village. He'll say he wasn't waiting."
+msgstr "Il est quelque part au village. Il dira qu'il n'attendait pas."
+
+#: assets/data/tale_last_bucket.json
+msgid "I said good morning to the fountain. Now I know the family."
+msgstr "J'ai dit bonjour à la fontaine. Maintenant que je connais la famille."
+
+#: assets/data/tale_last_bucket.json
+msgid "I'll go and look for you"
+msgstr "J'irai voir pour vous"
+
+#: assets/data/tale_last_bucket.json
+msgid "In no hurry, you say. Well. One of us had to be."
+msgstr "Pas pressée, vous dites. Bon. Il fallait bien que l'un de nous deux le soit."
+
+#: assets/data/tale_last_bucket.json
+msgid "It comes out of the rock no thicker than a wrist, and in no hurry at all. You say good morning. It feels right."
+msgstr "Elle sort du rocher, pas plus grosse qu'un poignet, et pas pressée du tout. Vous lui dites bonjour. C'est la moindre des choses."
+
+#: assets/data/tale_last_bucket.json
+msgid "It's waited forty years. It won't boil."
+msgstr "Ça attend depuis quarante ans. Ça ne va pas déborder."
+
+#: assets/data/tale_last_bucket.json
+msgid "Look at it properly, mind. And say good morning. We've worked together."
+msgstr "Regardez-la bien, hein. Et dites-lui bonjour. On a travaillé ensemble."
+
+#: assets/data/tale_last_bucket.json
+msgid "Old Tomas carried its water for forty years and never met it. It is short of the old smithy, on the last bend."
+msgstr "Le vieux Tomas a porté son eau quarante ans sans jamais la rencontrer. Elle est avant la vieille forge, au dernier virage."
+
+#: assets/data/tale_last_bucket.json
+msgid "Old Tomas knows where the water comes from. It was a wrist."
+msgstr "Le vieux Tomas sait d'où vient l'eau. C'était un poignet."
+
+#: assets/data/tale_last_bucket.json
+msgid "Tell Old Tomas what you saw"
+msgstr "Racontez au vieux Tomas ce que vous avez vu"
+
+#: assets/data/tale_last_bucket.json
+msgid "That's all of it? A wrist? Forty years I bowed my back to a WRIST? (He sits down. He is smiling.)"
+msgstr "C'est tout ? Un poignet ? Quarante ans à courber le dos devant un POIGNET ? (Il s'assoit. Il sourit.)"
+
+#: assets/data/tale_last_bucket.json
+msgid "The Last Bucket"
+msgstr "Le dernier seau"
+
+#: assets/data/tale_last_bucket.json
+msgid "The last bucket's a flower pot now. Lightest it's ever been."
+msgstr "Le dernier seau est un pot de fleurs, maintenant. Il n'a jamais été aussi léger."
+
+#: assets/data/tale_last_bucket.json
+msgid "There's a spring on the mountain road, they say, short of the old smithy. I'd go. My knees have voted."
+msgstr "Il y a une source sur la route de la montagne, avant la vieille forge. J'irais bien. Mes genoux ont voté."
+
+#: assets/data/tale_last_bucket.json
+msgid "Up the mountain road, short of the old smithy. You'll hear it first. I expect it talks. I would."
+msgstr "Sur la route de la montagne, avant la vieille forge. On l'entend d'abord. Elle doit causer. Moi, je causerais."
+
 #: assets/data/town.json
 msgid "\"Found it in the mountain. Still warm.\" Nobody else is allowed to push."
 msgstr "« Trouvé dans la montagne. Encore chaud. » Personne d'autre n'a le droit de pousser."
@@ -35465,12 +35537,12 @@ msgid "Nine slates on nine nails, in Hortense's hand. So far: %s."
 msgstr "Neuf ardoises, neuf clous, l'écriture d'Hortense. Pour l'instant : %s."
 
 #: scripts/features/pet_room/lodger.gd
-msgid "Come along?"
-msgstr "Tu viens ?"
+msgid "(%s looks at you, then at the door. %s would stay here.)"
+msgstr "(%s vous regarde, puis regarde la porte. %s resterait ici.)"
 
 #: scripts/features/pet_room/lodger.gd
-msgid "Come along? %s would stay here."
-msgstr "Tu viens ? %s resterait ici."
+msgid "(%s looks at you, then at the door.)"
+msgstr "(%s vous regarde, puis regarde la porte.)"
 
 #: scripts/features/pet_room/lodger.gd
 msgid "Come on, then"
@@ -35583,6 +35655,10 @@ msgstr "De l'argent ! C'était ma cuillère. J'en ai une autre."
 #: scripts/features/sledge/sledge_way.gd
 msgid "That's a medal. It's tin. It was a tin."
 msgstr "Ça, c'est une médaille. En fer-blanc. C'était une boîte."
+
+#: scripts/features/tales/feature.gd
+msgid "%s has something to tell you. It isn't an errand."
+msgstr "%s a quelque chose à vous dire. Ce n'est pas une course."
 
 #: scripts/features/throne/feature.gd
 msgid "%s: with the crown"
@@ -36445,12 +36521,20 @@ msgid "At the front: you and %s"
 msgstr "En tête : vous et %s"
 
 #: scripts/journal_reign.gd
+msgid "Built: %s"
+msgstr "Construit : %s"
+
+#: scripts/journal_reign.gd
 msgid "Crowned before everybody. The goat came second."
 msgstr "Devant tout le monde. La chèvre a fini deuxième."
 
 #: scripts/journal_reign.gd
 msgid "Day %d"
 msgstr "Jour %d"
+
+#: scripts/journal_reign.gd
+msgid "Each at their post, and paid in writing."
+msgstr "Chacun à son poste, et payé par écrit."
 
 #: scripts/journal_reign.gd
 msgid "Free: %s"
@@ -36461,8 +36545,16 @@ msgid "Joined: %s"
 msgstr "Avec nous : %s"
 
 #: scripts/journal_reign.gd
+msgid "Ordered at the council table."
+msgstr "Commandé à la table du conseil."
+
+#: scripts/journal_reign.gd
 msgid "Still owed: %s."
 msgstr "Reste dû : %s."
+
+#: scripts/journal_reign.gd
+msgid "The crown's guard: %d of %d"
+msgstr "La garde : %d sur %d"
 
 #: scripts/journal_reign.gd
 msgid "The first answer at court"
@@ -37253,6 +37345,10 @@ msgid "Led by %s, and you"
 msgstr "Menée par %s, et par vous"
 
 #: scripts/realm_screen.gd
+msgid "Lend them a hand, or they'll bring the news in the morning."
+msgstr "Allez leur prêter main-forte, ou ils rapporteront la nouvelle au matin."
+
+#: scripts/realm_screen.gd
 msgid "One company, one camp at a time."
 msgstr "Une seule compagnie, un camp à la fois."
 
@@ -37265,8 +37361,8 @@ msgid "The company is home. It has polished everything twice."
 msgstr "La compagnie est rentrée. Elle a tout astiqué deux fois."
 
 #: scripts/realm_screen.gd
-msgid "The company is out: %s. Go and lend a hand."
-msgstr "La compagnie est sortie : %s. Allez leur prêter main-forte."
+msgid "The company is out: %s."
+msgstr "La compagnie est sortie : %s."
 
 #: scripts/realm_screen.gd
 msgid "The company is out: %s. It won't start without you."
@@ -37275,6 +37371,10 @@ msgstr "La compagnie est sortie : %s. Elle ne commencera pas sans vous."
 #: scripts/realm_screen.gd
 msgid "They're home. They'd packed sandwiches."
 msgstr "Les revoilà. Ils avaient prévu des tartines."
+
+#: scripts/realm_screen.gd
+msgid "They're on their way."
+msgstr "La compagnie est en route."
 
 #: scripts/realm_screen.gd
 msgid "With the crown: %s."
@@ -38529,6 +38629,10 @@ msgid "Odo sells home improvements, each a corner of the house redone. %s"
 msgstr "Odo vend des aménagements pour la maison, chacun refait un coin. %s"
 
 #: scripts/state/journal.gd
+msgid "Stories"
+msgstr "Histoires"
+
+#: scripts/state/journal.gd
 msgid "Town and people"
 msgstr "Pixelheim et ses gens"
 
@@ -38699,10 +38803,6 @@ msgstr "Déjà libre."
 #: scripts/state/realm.gd
 msgid "Join the company: %s"
 msgstr "Rejoindre la compagnie : %s"
-
-#: scripts/state/realm.gd
-msgid "Lend them a hand, or they'll bring the news in the morning."
-msgstr "Allez leur prêter main-forte, ou ils rapporteront la nouvelle au matin."
 
 #: scripts/state/realm.gd
 msgid "Lend them a hand: %s"
@@ -39112,6 +39212,18 @@ msgstr "Trop lourd à porter. Allégez votre sac et revenez."
 msgid "Your garden ripens: %s."
 msgstr "Votre jardin donne sa récolte : %s."
 
+#: scripts/state/tales.gd
+msgid "%s: in %d days"
+msgstr "%s : dans %d jours"
+
+#: scripts/state/tales.gd
+msgid "%s: tomorrow"
+msgstr "%s : demain"
+
+#: scripts/state/tales.gd
+msgid "Story told: %s."
+msgstr "Histoire terminée : %s."
+
 #: scripts/state/text.gd
 msgid "%d more"
 msgstr "%d autres"
@@ -39287,6 +39399,22 @@ msgstr "Vous vous réveillez près de la tente de Sela, vos plaies pansées. Ell
 #: scripts/state/upkeep.gd
 msgid "You wake in Sela's tent, whole again. -%d gold."
 msgstr "Réveil sous la tente de Sela, en pleine forme. -%d or."
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed, %d gold lighter. %s has it: see the bounty board."
+msgstr "Vous vous réveillez dans votre propre lit, avec %d or en moins. %s l'a gardé : voyez le tableau des primes."
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed, %d gold lighter. What isn't banked is a fallen hero's to lose."
+msgstr "Vous vous réveillez dans votre propre lit, avec %d or en moins. Ce qui n'est pas à la banque, un héros à terre le perd."
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed, every coin still yours."
+msgstr "Vous vous réveillez dans votre propre lit, sans une pièce de moins."
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed. Several people carried you here. None of them will say who dropped you."
+msgstr "Vous vous réveillez dans votre propre lit. On s'est mis à plusieurs pour vous porter. Personne ne dira qui vous a fait tomber."
 
 #: scripts/state/upkeep.gd
 msgid "Your %s is already full."
@@ -39551,6 +39679,10 @@ msgstr "Quête acceptée"
 #: scripts/world_messages.gd
 msgid "Quest complete"
 msgstr "Quête terminée"
+
+#: scripts/world_messages.gd
+msgid "Story told"
+msgstr "Histoire terminée"
 
 #: scripts/world_prompt.gd
 msgid "Ride"

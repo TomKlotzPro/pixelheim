@@ -31472,6 +31472,78 @@ msgstr ""
 msgid "{hero} came to Pixelheim with a letter that said no help was coming, and stayed."
 msgstr ""
 
+#: assets/data/tale_last_bucket.json
+msgid "Another day"
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Find the spring on the mountain road and look at it properly"
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Forty years I carried this village's water. Uphill full, downhill empty. I never asked it where it came from."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "He'll be about the village. He'll say he wasn't waiting."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "I said good morning to the fountain. Now I know the family."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "I'll go and look for you"
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "In no hurry, you say. Well. One of us had to be."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "It comes out of the rock no thicker than a wrist, and in no hurry at all. You say good morning. It feels right."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "It's waited forty years. It won't boil."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Look at it properly, mind. And say good morning. We've worked together."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Old Tomas carried its water for forty years and never met it. It is short of the old smithy, on the last bend."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Old Tomas knows where the water comes from. It was a wrist."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Tell Old Tomas what you saw"
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "That's all of it? A wrist? Forty years I bowed my back to a WRIST? (He sits down. He is smiling.)"
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "The Last Bucket"
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "The last bucket's a flower pot now. Lightest it's ever been."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "There's a spring on the mountain road, they say, short of the old smithy. I'd go. My knees have voted."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Up the mountain road, short of the old smithy. You'll hear it first. I expect it talks. I would."
+msgstr ""
+
 #: assets/data/town.json
 msgid "\"Found it in the mountain. Still warm.\" Nobody else is allowed to push."
 msgstr ""
@@ -35465,11 +35537,11 @@ msgid "Nine slates on nine nails, in Hortense's hand. So far: %s."
 msgstr ""
 
 #: scripts/features/pet_room/lodger.gd
-msgid "Come along?"
+msgid "(%s looks at you, then at the door. %s would stay here.)"
 msgstr ""
 
 #: scripts/features/pet_room/lodger.gd
-msgid "Come along? %s would stay here."
+msgid "(%s looks at you, then at the door.)"
 msgstr ""
 
 #: scripts/features/pet_room/lodger.gd
@@ -35582,6 +35654,10 @@ msgstr ""
 
 #: scripts/features/sledge/sledge_way.gd
 msgid "That's a medal. It's tin. It was a tin."
+msgstr ""
+
+#: scripts/features/tales/feature.gd
+msgid "%s has something to tell you. It isn't an errand."
 msgstr ""
 
 #: scripts/features/throne/feature.gd
@@ -36445,11 +36521,19 @@ msgid "At the front: you and %s"
 msgstr ""
 
 #: scripts/journal_reign.gd
+msgid "Built: %s"
+msgstr ""
+
+#: scripts/journal_reign.gd
 msgid "Crowned before everybody. The goat came second."
 msgstr ""
 
 #: scripts/journal_reign.gd
 msgid "Day %d"
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "Each at their post, and paid in writing."
 msgstr ""
 
 #: scripts/journal_reign.gd
@@ -36461,7 +36545,15 @@ msgid "Joined: %s"
 msgstr ""
 
 #: scripts/journal_reign.gd
+msgid "Ordered at the council table."
+msgstr ""
+
+#: scripts/journal_reign.gd
 msgid "Still owed: %s."
+msgstr ""
+
+#: scripts/journal_reign.gd
+msgid "The crown's guard: %d of %d"
 msgstr ""
 
 #: scripts/journal_reign.gd
@@ -37253,6 +37345,10 @@ msgid "Led by %s, and you"
 msgstr ""
 
 #: scripts/realm_screen.gd
+msgid "Lend them a hand, or they'll bring the news in the morning."
+msgstr ""
+
+#: scripts/realm_screen.gd
 msgid "One company, one camp at a time."
 msgstr ""
 
@@ -37265,7 +37361,7 @@ msgid "The company is home. It has polished everything twice."
 msgstr ""
 
 #: scripts/realm_screen.gd
-msgid "The company is out: %s. Go and lend a hand."
+msgid "The company is out: %s."
 msgstr ""
 
 #: scripts/realm_screen.gd
@@ -37274,6 +37370,10 @@ msgstr ""
 
 #: scripts/realm_screen.gd
 msgid "They're home. They'd packed sandwiches."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "They're on their way."
 msgstr ""
 
 #: scripts/realm_screen.gd
@@ -38529,6 +38629,10 @@ msgid "Odo sells home improvements, each a corner of the house redone. %s"
 msgstr ""
 
 #: scripts/state/journal.gd
+msgid "Stories"
+msgstr ""
+
+#: scripts/state/journal.gd
 msgid "Town and people"
 msgstr ""
 
@@ -38698,10 +38802,6 @@ msgstr ""
 
 #: scripts/state/realm.gd
 msgid "Join the company: %s"
-msgstr ""
-
-#: scripts/state/realm.gd
-msgid "Lend them a hand, or they'll bring the news in the morning."
 msgstr ""
 
 #: scripts/state/realm.gd
@@ -39112,6 +39212,18 @@ msgstr ""
 msgid "Your garden ripens: %s."
 msgstr ""
 
+#: scripts/state/tales.gd
+msgid "%s: in %d days"
+msgstr ""
+
+#: scripts/state/tales.gd
+msgid "%s: tomorrow"
+msgstr ""
+
+#: scripts/state/tales.gd
+msgid "Story told: %s."
+msgstr ""
+
 #: scripts/state/text.gd
 msgid "%d more"
 msgstr ""
@@ -39286,6 +39398,22 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "You wake in Sela's tent, whole again. -%d gold."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed, %d gold lighter. %s has it: see the bounty board."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed, %d gold lighter. What isn't banked is a fallen hero's to lose."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed, every coin still yours."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake in your own bed. Several people carried you here. None of them will say who dropped you."
 msgstr ""
 
 #: scripts/state/upkeep.gd
@@ -39550,6 +39678,10 @@ msgstr ""
 
 #: scripts/world_messages.gd
 msgid "Quest complete"
+msgstr ""
+
+#: scripts/world_messages.gd
+msgid "Story told"
 msgstr ""
 
 #: scripts/world_prompt.gd
