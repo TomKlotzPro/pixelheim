@@ -1406,59 +1406,59 @@ msgstr "Hiver"
 
 #: assets/data/army.json
 msgid "Blackiron's crew"
-msgstr ""
+msgstr "L'équipe de Fernoir"
 
 #: assets/data/army.json
 msgid "Bucket chain!"
-msgstr ""
+msgstr "Faites la chaîne !"
 
 #: assets/data/army.json
 msgid "Chains!"
-msgstr ""
+msgstr "Chaînes !"
 
 #: assets/data/army.json
 msgid "Greyhold's wall"
-msgstr ""
+msgstr "Le mur de Greyhold"
 
 #: assets/data/army.json
 msgid "Hold the line!"
-msgstr ""
+msgstr "Tenez la ligne !"
 
 #: assets/data/army.json
 msgid "Nets!"
-msgstr ""
+msgstr "Filets !"
 
 #: assets/data/army.json
 msgid "Pixelheim's guard"
-msgstr ""
+msgstr "La garde de Pixelheim"
 
 #: assets/data/army.json
 msgid "Saltmere's boats"
-msgstr ""
+msgstr "Les barques de Saltmere"
 
 #: assets/data/army.json
 msgid "Shields!"
-msgstr ""
+msgstr "Boucliers !"
 
 #: assets/data/army.json
 msgid "Smoke!"
-msgstr ""
+msgstr "Fumée !"
 
 #: assets/data/army.json
 msgid "Snow!"
-msgstr ""
+msgstr "Neige !"
 
 #: assets/data/army.json
 msgid "The Frostgate's sledges"
-msgstr ""
+msgstr "Les traîneaux de la Porte-Givre"
 
 #: assets/data/army.json
 msgid "The Mirefen's people"
-msgstr ""
+msgstr "Ceux des Marais"
 
 #: assets/data/army.json
 msgid "The recruits"
-msgstr ""
+msgstr "Les recrues"
 
 #: assets/data/banquet.json
 msgid "+15% XP from every fight"
@@ -39054,67 +39054,67 @@ msgstr "Vous, sur une scène. Combien de pas ? Combien de gobelins ? …Cinq
 
 #: assets/data/thanks.json
 msgid "Beasts nobody has to fear"
-msgstr ""
+msgstr "Bêtes dont personne n'a plus peur"
 
 #: assets/data/thanks.json
 msgid "Camps freed"
-msgstr ""
+msgstr "Camps libérés"
 
 #: assets/data/thanks.json
 msgid "Dragons set free"
-msgstr ""
+msgstr "Dragons libérés"
 
 #: assets/data/thanks.json
 msgid "Favours done"
-msgstr ""
+msgstr "Services rendus"
 
 #: assets/data/thanks.json
 msgid "Hands lent"
-msgstr ""
+msgstr "Coups de main donnés"
 
 #: assets/data/thanks.json
 msgid "Keepsakes won back"
-msgstr ""
+msgstr "Souvenirs rapportés"
 
 #: assets/data/thanks.json
 msgid "Lamps lit along the roads"
-msgstr ""
+msgstr "Lampes allumées sur les routes"
 
 #: assets/data/thanks.json
 msgid "Letters carried"
-msgstr ""
+msgstr "Lettres portées"
 
 #: assets/data/thanks.json
 msgid "Loads carried"
-msgstr ""
+msgstr "Charges portées"
 
 #: assets/data/thanks.json
 msgid "Maren's letters delivered"
-msgstr ""
+msgstr "Lettres de Maren remises"
 
 #: assets/data/thanks.json
 msgid "People brought home"
-msgstr ""
+msgstr "Gens ramenés chez eux"
 
 #: assets/data/thanks.json
 msgid "Places that joined"
-msgstr ""
+msgstr "Lieux qui se sont joints à nous"
 
 #: assets/data/thanks.json
 msgid "Quarrels settled"
-msgstr ""
+msgstr "Querelles réglées"
 
 #: assets/data/thanks.json
 msgid "Stories lived together"
-msgstr ""
+msgstr "Histoires vécues ensemble"
 
 #: assets/data/thanks.json
 msgid "Things found for somebody"
-msgstr ""
+msgstr "Choses trouvées pour quelqu'un"
 
 #: assets/data/thanks.json
 msgid "Wishes granted"
-msgstr ""
+msgstr "Vœux exaucés"
 
 #: assets/data/town.json
 msgid "\"Found it in the mountain. Still warm.\" Nobody else is allowed to push."
@@ -39222,7 +39222,7 @@ msgstr "Une bibliothèque. Surtout des récits d'aventure, et quelques-uns sont 
 
 #: assets/data/town.json
 msgid "A captain, and whoever he can find to command."
-msgstr ""
+msgstr "Un capitaine, et qui il trouvera à commander."
 
 #: assets/data/town.json
 msgid "A cauldron among the herbs and the jars, where two brews become one better."
@@ -39254,7 +39254,7 @@ msgstr "Un matelas de plumes, et une table de chevet avec sa bougie."
 
 #: assets/data/town.json
 msgid "A flag, a name, and everybody under it."
-msgstr ""
+msgstr "Un drapeau, un nom, et tout le monde dessous."
 
 #: assets/data/town.json
 msgid "A fountain on the square. Mason Dorran only carves dragons."
@@ -39274,7 +39274,7 @@ msgstr "Un lourd coffre de fer, et un autre qui scintille quand on l'ouvre."
 
 #: assets/data/town.json
 msgid "A house of your own, the day you can pay Odo for it."
-msgstr ""
+msgstr "Une maison à vous, le jour où vous pourrez payer Odo."
 
 #: assets/data/town.json
 msgid "A kennel for the dog"
@@ -39338,7 +39338,7 @@ msgstr "Un deuxième mannequin. Ils ne sont bavards ni l'un ni l'autre."
 
 #: assets/data/town.json
 msgid "A share of the village's purse, the morning after any day you were of use."
-msgstr ""
+msgstr "Une part de la bourse du village, au lendemain de chaque jour où vous avez servi à quelque chose."
 
 #: assets/data/town.json
 msgid "A shelf of bread by the fire, and the pot always on."
@@ -39366,7 +39366,7 @@ msgstr "Une troisième fenêtre sous le toit, et des roses. Personne n'a planté
 
 #: assets/data/town.json
 msgid "A throne, a court, and everybody's goose."
-msgstr ""
+msgstr "Un trône, une cour, et l'oie de tout le monde."
 
 #: assets/data/town.json
 msgid "A town. The fountain sings, the builders sing louder."
@@ -40094,7 +40094,7 @@ msgstr "Bazar d'Odo"
 
 #: assets/data/town.json
 msgid "Odo's plan. The one with the towers on it."
-msgstr ""
+msgstr "Le plan d'Odo. Celui avec les tours."
 
 #: assets/data/town.json
 msgid "Odo's shop out of the cinders, and his stall back indoors."
@@ -40182,7 +40182,7 @@ msgstr "Deux porte-armures"
 
 #: assets/data/town.json
 msgid "People ask you for a hand, and pay for it."
-msgstr ""
+msgstr "On vous demande un coup de main, et on le paie."
 
 #: assets/data/town.json
 msgid "People came to say thank you, and some of them stayed: Pixelheim can grow into a Village."
@@ -40214,7 +40214,7 @@ msgstr "Pip : « Elle est un peu grande. Tu vas grandir ! »"
 
 #: assets/data/town.json
 msgid "Places that ask to join you."
-msgstr ""
+msgstr "Des lieux qui demandent à vous rejoindre."
 
 #: assets/data/town.json
 msgid "Planters of herbs under the drying rack."
@@ -40294,7 +40294,7 @@ msgstr "De vrais lits chez Sela, et un toit pour les familles de deux rues."
 
 #: assets/data/town.json
 msgid "Seventy thanks make a City - at some point nobody can be thanked by name any more"
-msgstr ""
+msgstr "Soixante-dix mercis font une cité - à partir d'un moment, on ne peut plus remercier tout le monde par son nom"
 
 #: assets/data/town.json
 msgid "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back."
@@ -40518,7 +40518,7 @@ msgstr "La grande avenue et les parterres de fleurs attendent au panneau des cha
 
 #: assets/data/town.json
 msgid "The great works: roads, walls, a garden nobody asked for."
-msgstr ""
+msgstr "Les grands travaux : des routes, des murs, un jardin que personne n'a demandé."
 
 #: assets/data/town.json
 msgid "The hearth"
@@ -40586,11 +40586,11 @@ msgstr "La grange d'ardoise"
 
 #: assets/data/town.json
 msgid "The small camps: you point, they go."
-msgstr ""
+msgstr "Les petits camps : vous montrez du doigt, ils y vont."
 
 #: assets/data/town.json
 msgid "The small quarrels come to your desk first."
-msgstr ""
+msgstr "Les petites querelles passent d'abord par votre bureau."
 
 #: assets/data/town.json
 msgid "The square is full and nobody is working. Tonight Pixelheim drinks to the hero who went all the way down."
@@ -40630,7 +40630,7 @@ msgstr "Le râtelier d'armes"
 
 #: assets/data/town.json
 msgid "The whole company, and the great camps, fought side by side."
-msgstr ""
+msgstr "Toute la compagnie, et les grands camps, côte à côte."
 
 #: assets/data/town.json
 msgid "The whole village is at your door."
@@ -40750,7 +40750,7 @@ msgstr "Bourg"
 
 #: assets/data/town.json
 msgid "Twenty thanks make a Village - carry, mend, deliver, fight, it all counts"
-msgstr ""
+msgstr "Vingt mercis font un village - porter, réparer, livrer, se battre, tout compte"
 
 #: assets/data/town.json
 msgid "Two guards for the price of two. One starts the sentence, the other ends it."
@@ -43142,7 +43142,7 @@ msgstr "+%d or"
 
 #: scripts/features/hands/feature.gd
 msgid "Lend a hand"
-msgstr ""
+msgstr "Donner un coup de main"
 
 #: scripts/features/hands/feature.gd
 msgid "Not now"
@@ -43230,7 +43230,7 @@ msgstr "Reprendre"
 
 #: scripts/features/loads/feature.gd
 msgid "out of its basket"
-msgstr ""
+msgstr "hors de son panier"
 
 #: scripts/features/loads/load_road.gd
 msgid "Cold"
@@ -43798,11 +43798,11 @@ msgstr "%s a quelque chose à vous dire. Ce n'est pas une course."
 
 #: scripts/features/thanks/feature.gd
 msgid "+%d thanks"
-msgstr ""
+msgstr "+%d mercis"
 
 #: scripts/features/thanks/feature.gd
 msgid "+1 thanks"
-msgstr ""
+msgstr "+1 merci"
 
 #: scripts/features/throne/feature.gd
 msgid "%s: with the crown"
