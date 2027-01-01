@@ -293,6 +293,11 @@
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
           "line": "Morning, boss! ...I've been practising. Was it too much? It was too much.",
           "until": {"kind": "seen", "sceneId": "crowned"}
+        },
+        {
+          "id": "practice_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "standing:1"}, {"kind": "townTier", "tier": 1}],
+          "line": "Three posts and a rope, down by the river. I put them up to lean on. Now people keep training in front of me."
         }
       ],
       "evening": {

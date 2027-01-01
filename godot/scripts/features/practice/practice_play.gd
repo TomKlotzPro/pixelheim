@@ -33,14 +33,9 @@ func centre() -> Vector2:
 ## The day's first, or one after it.
 func _begin() -> void:
 	for row_: Dictionary in Practice.rules()["teachers"]:
-		var who := _about(row_["who"])
-		if who != null:
+		teacher = _come(row_)
+		if teacher != null:
 			words = row_
-			teacher = Teacher.new(row_["look"], COMES)
-			teacher.who = who
-			teacher.bound = STANDS
-			who.set_away(true)
-			world.actors.add_child(teacher)
 			break
 	var first := Practice.done(GameState) == 0
 	if teacher == null:
@@ -49,10 +44,21 @@ func _begin() -> void:
 		tell(words[row["kind"]]["how" if first else "again"])
 
 
-func _about(id: String) -> Npc:
+## Whoever it is of `teachers`, over from their wall, or back from the way home; null when
+## they are not about.
+func _come(row_: Dictionary) -> Teacher:
+	for one: Node in world.actors.get_children():
+		if one is Teacher and is_instance_valid(one.who) and one.who.data["id"] == row_["who"]:
+			one.come()
+			return one
 	for who: Npc in world.get_tree().get_nodes_in_group("npcs"):
-		if who.data["id"] == id and not who.away:
-			return who
+		if who.data["id"] == row_["who"] and not who.away:
+			var out := Teacher.new(row_["look"], COMES)
+			out.who = who
+			out.come()
+			who.set_away(true)
+			world.actors.add_child(out)
+			return out
 	return null
 
 
@@ -112,6 +118,10 @@ class Teacher extends AfternoonPlay.Visitor:
 		there = go(bound, WALK, delta) and not _home
 		if _home and position == bound:
 			queue_free()
+
+	func come() -> void:
+		_home = false
+		bound = STANDS
 
 	func go_home() -> void:
 		_home = true

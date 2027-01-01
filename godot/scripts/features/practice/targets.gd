@@ -31,7 +31,7 @@ func _begin() -> void:
 	for side: float in [-1.0, 1.0]:
 		thing("pole", MIDDLE + Vector2(side * MASTS, BACK), FAMILY)
 	for at_: Vector2 in HAY:
-		thing("hay", MIDDLE + at_, FAMILY)
+		thing("hay_bale", MIDDLE + at_, "nature")
 	line = Line2D.new()
 	line.width = 1.0
 	line.default_color = Color("b9935e")
@@ -90,8 +90,15 @@ func _send() -> void:
 
 
 func _drop() -> void:
+	_forget(lid)
 	_go_off(lid)
 	lid = null
+
+
+## Nothing flies to what has gone.
+func _forget(what: Node2D) -> void:
+	if world.player.swing.mark == what:
+		world.player.swing.mark = null
 
 
 ## The hen on her way across, in no hurry unless somebody has just shot at her.
@@ -105,6 +112,7 @@ func _hen(delta: float) -> void:
 		hen.play(gait)
 	hen.speed_scale = 2.5 if runs_ else 1.0
 	if absf(hen.position.x - MIDDLE.x) > 48.0 and signf(hen.position.x - MIDDLE.x) == _hen_way:
+		_forget(hen)
 		_go_off(hen)
 		hen = null
 
@@ -137,6 +145,7 @@ func struck(_finds: Callable) -> void:
 	elif lid != null:
 		runs.hits += 1
 		Sound.play("hit_arrow")
+		_forget(lid)
 		lid.hit()
 		lid = null
 		_go_on()
@@ -183,7 +192,7 @@ class Lid extends Node2D:
 		else:
 			# Behind its bale till it shows over it.
 			position = MIDDLE + HAY[where] + Vector2(0, -1)
-			_sprite.position.y = -8.0 - 20.0 * minf(1.0, minf(t, 1.0 - t) * 7.0)
+			_sprite.position.y = -8.0 - 12.0 * minf(1.0, minf(t, 1.0 - t) * 7.0)
 
 	func gone() -> bool:
 		return _age >= _there

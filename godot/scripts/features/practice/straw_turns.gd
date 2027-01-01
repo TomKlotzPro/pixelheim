@@ -5,9 +5,9 @@ extends RefCounted
 ## side next and for how long, and when the long arm comes round. Quicker and quicker.
 
 const MEN := 4
-const TURNS := 22
+const TURNS := 30
 ## The arm comes round before these.
-const ARMS: Array[int] = [4, 8, 12, 15, 19]
+const ARMS: Array[int] = [4, 9, 14, 18, 22, 26]
 ## From the first to the last, in seconds: between two of them, and how long one is turned.
 const BETWEEN := Vector2(0.5, 0.2)
 const TURNED := Vector2(1.5, 0.8)

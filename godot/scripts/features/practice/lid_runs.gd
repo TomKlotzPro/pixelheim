@@ -4,11 +4,11 @@ extends RefCounted
 ## The ranger's exercise as it goes (targets.gd): where the next lid shows and for how long,
 ## and when the hen crosses. Quicker and quicker.
 
-const RUNS := 18
+const RUNS := 26
 ## Where one shows: behind the bale on the left, on the right, or along the line.
 const LINE := 2
 ## The hen sets out with these.
-const HENS: Array[int] = [5, 11, 15]
+const HENS: Array[int] = [5, 12, 18, 23]
 ## From the first to the last, in seconds: between two of them, and how long one is there.
 const BETWEEN := Vector2(0.55, 0.25)
 const THERE := Vector2(2.2, 1.2)
