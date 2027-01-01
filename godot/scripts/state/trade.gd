@@ -69,9 +69,10 @@ func price_of(item_id: String) -> int:
 	return price
 
 
-## What a shop sells now, with the owner's pick of the day in a shop you own.
+## What a shop sells now, what its place makes of its own first (Wants), with the
+## owner's pick of the day in a shop you own.
 func shop_wares(shop_id: String) -> Array:
-	var wares: Array = Economy.shop_stock(shop_id, stock_stage(), owner.town_tier()).duplicate()
+	var wares: Array = Wants.makes(shop_id, owner) + Economy.shop_stock(shop_id, stock_stage(), owner.town_tier())
 	if owned_shop_map(shop_id) != "":
 		var pick := Town.owner_pick(shop_id, owner.holdings.steps_now() / int(Town.bank("daySteps")))
 		if pick != "" and pick not in wares:
@@ -118,7 +119,7 @@ func buy_item(item_id: String) -> bool:
 	if shop_id == "" or item_id not in shop_wares(shop_id):
 		return false
 	var price := price_of(item_id)
-	if owner.pack.gold < price:
+	if owner.pack.gold < price or Wants.room(item_id, owner) <= 0:
 		return false
 	owner.pack.gold -= price
 	if Catalog.item(item_id).has("slot"):
@@ -135,9 +136,32 @@ func buy_item(item_id: String) -> bool:
 
 ## What one of a stack fetches here: the shop's rate, the city's, the
 ## trophy's and Odo's store's (PIX-206).
-func item_pays(item_id: String) -> int:
+func item_usually_pays(item_id: String) -> int:
 	var shop_id := active_shop()
 	return floori(Economy.sell_price_at(shop_id, item_id, owner.town_tier()) * sale_multiplier(shop_id))
+
+
+## What the next one fetches: far more where it is missed (Wants), for the first few.
+func item_pays(item_id: String) -> int:
+	return stack_pays(item_id, 1)
+
+
+## What `count` of a stack fetch together, the first few at what they are missed for.
+func stack_pays(item_id: String, count: int) -> int:
+	var usual := item_usually_pays(item_id)
+	var few := mini(count, missed_here(item_id))
+	return few * maxi(usual, Wants.pays(_missed_as(item_id))) + (count - few) * usual
+
+
+## How many more of `item_id` this counter is short of today.
+func missed_here(item_id: String) -> int:
+	var row := Wants.wanted(active_shop(), item_id, owner)
+	return Wants.left(Wants.of_shop(active_shop())["id"], row["itemId"], owner) if not row.is_empty() else 0
+
+
+## The thing missed here that `item_id` serves for: itself, or what it stands for.
+func _missed_as(item_id: String) -> String:
+	return Wants.wanted(active_shop(), item_id, owner).get("itemId", item_id)
 
 
 ## What a gear piece fetches here, its rarity priced in; bought on this visit,
@@ -156,18 +180,28 @@ func sell_item(item_id: String, count := 1) -> int:
 	if shop_id == "" or have <= 0 or Catalog.item(item_id).get("quest", false):
 		return 0
 	var sold := mini(count, have)
-	var price := item_pays(item_id)
-	owner.pack.gold += price * sold
+	# The first few where they are missed, the rest at the usual price: a place each
+	# on the buyback shelf, with what else of it went at that price.
+	var few := mini(sold, missed_here(item_id))
+	var gold := stack_pays(item_id, sold)
+	if few > 0:
+		var missed := _missed_as(item_id)
+		_shelve({"item_id": item_id, "count": few, "each": stack_pays(item_id, few) / few, "missed": missed})
+		Wants.had(Wants.of_shop(shop_id)["id"], missed, few, owner)
+	if sold > few:
+		_shelve({"item_id": item_id, "count": sold - few, "each": item_usually_pays(item_id)})
+	owner.pack.gold += gold
 	owner.pack.remove_item(item_id, sold)
-	# On the buyback shelf, with what else of it went at that price.
-	var shelved := sold_here.filter(func(entry: Dictionary) -> bool:
-		return not entry.has("piece") and entry["item_id"] == item_id and entry["each"] == price)
-	if shelved.is_empty():
-		sold_here.append({"item_id": item_id, "count": sold, "each": price})
-	else:
-		shelved[0]["count"] += sold
 	owner.pack_changed()
-	return price * sold
+	return gold
+
+
+func _shelve(sale: Dictionary) -> void:
+	for entry in sold_here:
+		if not entry.has("piece") and entry["item_id"] == sale["item_id"] and entry["each"] == sale["each"]:
+			entry["count"] += sale["count"]
+			return
+	sold_here.append(sale)
 
 
 ## SELL_GEAR: never what the hero is wearing, nor Sela's cap on the Night
@@ -199,6 +233,8 @@ func buy_back(index: int) -> bool:
 		owner.pack.gear.append(entry["piece"])
 	else:
 		owner.pack.add_item(entry["item_id"], int(entry["count"]))
+	if entry.has("missed"):
+		Wants.had(Wants.of_shop(active_shop())["id"], entry["missed"], -int(entry["count"]), owner)
 	sold_here.remove_at(index)
 	owner.pack_changed()
 	owner.save_now()
@@ -378,12 +414,13 @@ func spare(piece: Dictionary) -> bool:
 
 
 ## Everything "Sell all junk" sells here (PIX-336): {items: {id: count},
-## gear: [uid], gold}. Never what a taken delivery needs.
+## gear: [uid], gold}. Never what a taken delivery needs, nor what some place the
+## hero heard of is short of (Wants).
 func junk() -> Dictionary:
 	var out := {"items": {}, "gear": [], "gold": 0}
 	for item_id: String in owner.pack.items:
 		var count := junk_count(item_id, int(owner.pack.items[item_id]))
-		if count > 0 and owner.questing.delivery_dip({item_id: count}).is_empty():
+		if count > 0 and owner.questing.delivery_dip({item_id: count}).is_empty() and not Wants.asked_for(item_id, owner):
 			out["items"][item_id] = count
 			out["gold"] += count * item_pays(item_id)
 	for instance in owner.pack.gear:
