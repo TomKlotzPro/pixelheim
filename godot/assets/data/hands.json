@@ -243,7 +243,16 @@
         "All of them, and not one ran. They've never respected me like that."
       ],
       "enough": "They're in, and they're staying in. I'm sitting on the gate.",
-      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]],
+      "cheers": [
+        {"villager_bram": "That's Clover. She thinks you're a fence."},
+        {"villager_bram": "Walk. They can hear a plan."},
+        {"villager_bram": "Four, five... Where was I."},
+        {"villager_bram": "Who taught him that? It wasn't me."},
+        {"villager_bram": "She'll only go where you go. Go on in."},
+        {"villager_bram": "That's all of them. Shut it before they count us."},
+        {"villager_bram": "He means well. He always means well."}
+      ]
     },
     {
       "id": "quay",
