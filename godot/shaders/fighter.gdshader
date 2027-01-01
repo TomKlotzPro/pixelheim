@@ -16,7 +16,7 @@ shader_type canvas_item;
 #define LAMPS_MIX true
 // The moon's edge is brighter on a figure than on what stands still, and a
 // pixel less deep.
-#define RIM_MOON_SHARE 0.85
+#define RIM_MOON_SHARE 0.65
 #define RIM_DEEP 2.0
 #include "res://shaders/relief.gdshaderinc"
 // One drawn big enough to hide the hero shows them through it. `stands`: how

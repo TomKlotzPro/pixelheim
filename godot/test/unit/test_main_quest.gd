@@ -128,6 +128,36 @@ func test_a_grown_town_never_skips_the_mountain() -> void:
 	assert_eq(_next(), "confession")
 
 
+## Maren's letters are roads of their own (`anyOrder`): the road begun is gone
+## down to its end, then the first letter left is next, and the four keepsakes
+## go home to her once there are four.
+func test_the_letters_go_out_in_any_order() -> void:
+	var done := {"progress": 1, "done": true}
+	state.progression.quests["letter_aske"] = done
+	assert_eq(_next(), "sums", "Aske's first: on down his road")
+	state.progression.story_seen.append_array(["liane_sums", "rimefang_followed"])
+	state.progression.hunted.append("rimefang")
+	assert_eq(_next(), "letter_wenna", "three still in the satchel, and no errand of a chapter behind")
+	state.progression.quests["letter_hale"] = done
+	assert_eq(_next(), "order_book")
+	state.progression.hunted.append("hollow_captain")
+	assert_eq(_next(), "letter_wenna", "back to the first of those left")
+	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
+	assert_eq(_next(), "gate", "the four of them won: home to Maren")
+
+
+## Pell's letter handed over with Tam's ladle still in the sea cave (Tom went on
+## to chapter 3 without it): the ladle is next, then on from Blackiron.
+func test_a_letter_carried_early_leaves_no_cave_behind() -> void:
+	for quest_id: String in ["letter_wenna", "letter_pell"]:
+		state.progression.quests[quest_id] = {"progress": 1, "done": true}
+	assert_eq(_next(), "ladle")
+	assert_eq(MainQuest.chapter_at(state.progression, state.settlement), 2)
+	state.progression.hunted.append("tidecaller")
+	assert_eq(_next(), "ingot")
+	assert_eq(MainQuest.chapter_at(state.progression, state.settlement), 3)
+
+
 ## The Night of Bells (PIX-253 step 9): the run home, then its beats one
 ## after another as the night runs past them, then home: Morvax's choice
 ## (step 10), and once it's made the story is told.
