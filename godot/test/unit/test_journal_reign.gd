@@ -31,12 +31,16 @@ func test_the_reign_is_told_by_the_day() -> void:
 	after.settlement.realm.erase("court")
 	told = JournalReign.entries(after.settlement, after.progression.story_seen)
 	assert_eq([told[0]["stamp"], told[0]["day"]], ["court", -1], "an older save's, before the days that were kept")
+	after.mark_seen(Guard.key("captain"))
+	after.settlement.projects.append("royal_road")
+	told = JournalReign.entries(after.settlement, after.progression.story_seen)
+	assert_eq(told.slice(-2).map(func(entry: Dictionary) -> String: return entry["name"]), ["The crown's guard: 1 of %d" % Town.guard()["hires"].size(), "Built: the Royal Road"], "signed at the table, and told last")
 	state.free()
 	after.free()
 
 
 func test_every_line_has_its_stamp() -> void:
-	for id: String in ["crowned", "court", "camp", "country"] + Realm.places().map(func(entry: Dictionary) -> String: return entry["id"]):
+	for id: String in ["crowned", "court", "camp", "country", "guard", "work"] + Realm.places().map(func(entry: Dictionary) -> String: return entry["id"]):
 		assert_true(ResourceLoader.exists("res://assets/ui/book/journal/reign_%s.png" % id), id)
 
 
@@ -47,6 +51,10 @@ func test_every_line_keeps_to_its_row() -> void:
 	Crowning.crown(state, "queen")
 	for entry in Realm.camps():
 		Realm.free_camp(entry["id"], state)
+	for hire: Dictionary in Town.guard()["hires"]:
+		state.mark_seen(Guard.key(hire["id"]))
+	for work: Dictionary in Town.royal()["works"]:
+		state.settlement.projects.append(work["id"])
 	var out: Array[String] = []
 	for language: String in ["en", "fr"]:
 		Text.apply(language)

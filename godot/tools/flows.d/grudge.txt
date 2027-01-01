@@ -31,3 +31,5 @@ grudge-back-now | --map overworld --at 60,34 --grudge forest_1:slime:20 settle -
 # A fall to another foe moves the grudge: the old one keeps its gold and
 # its name, and the board's notice is the new one's.
 grudge-moves | --map town --at 47,23 --grudge forest_1:slime:20,forest_2:goblin:15 --keys w,e --lang en | open=bounty_screen grudge=\w+:slime:20@forest_1 \w+:goblin:15@forest_2 notice:WANTED: \w+ / Goblin\. .* | town quest screen
+# With a castle of their own, they wake in its bed.
+fall-castle | --map overworld --at 60,34 --house-tier 4 --town-tier 4 felled --lang en | map=castle_chamber cell=\(16, 3\) plate=You wake in your own bed, .* | combat rooms

@@ -14,3 +14,5 @@ ride-in-a-fight | --map overworld --at 44,37 --role warrior --level 21 --pet dra
 # A tap as it hovers turns it and no more, so its fire is aimed; what it breathes burns whoever the company fights, and they are with them once down.
 ride-tap-turns | --map overworld --at 60,36 --level 21 --pet dragonet:4:ember:Braise ride --fly l:1,hover:8 | map=overworld ride=flies:left:.* | travel
 ride-burns-camp | --map overworld --at 76,47 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --sent goblins:today ride --fly r:1,hover:2,fire,hover:8,d:10,hover:15,land --wait 1 | battle=goblins.fights;.* ride=no | travel combat
+# Turned to the dragon with a soldier behind: E gets on it.
+ride-before-soldier | --map overworld --at 83,45 --town-tier 4 --house-tier 4 --level 14 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --freed goblins --pet dragonet:4:ember:Braise --keys wait,d,wait,a,wait,e --wait 0.3 | open=none ride=[mrf].*:.* | travel town

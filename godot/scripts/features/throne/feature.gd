@@ -56,14 +56,21 @@ func every_second(world: World) -> void:
 			world.folk.walk_in(who)
 
 
+## Whether E on `cell` is the throne: on it, or anywhere before it while somebody
+## waits to be heard (turned to them, three cells off, E was the dragon's).
+static func _offers(world: World, cell: Vector2i) -> bool:
+	var throne := RoomArt.in_hall(world, "throne")
+	return throne.has_point(cell) or (throne.has_area() and throne.grow(2).has_point(world.player_cell) and not Court.waiting(GameState).is_empty())
+
+
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	if not RoomArt.in_hall(world, "throne").has_point(cell) or ThroneSeat.taken(world) != null:
+	if not _offers(world, cell) or ThroneSeat.taken(world) != null:
 		return null
 	return Rect2(seat_foot(world) + Vector2.UP - WorldArt.foot("furniture", "throne"), WorldArt.size("furniture", "throne"))
 
 
 func interact(world: World, cell: Vector2i) -> bool:
-	if not RoomArt.in_hall(world, "throne").has_point(cell):
+	if not _offers(world, cell):
 		return false
 	if ThroneSeat.taken(world) == null:
 		var seat := ThroneSeat.new()

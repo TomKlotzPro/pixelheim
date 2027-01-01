@@ -81,6 +81,12 @@ func test_a_fall_at_the_ashes_wakes_beside_the_tent() -> void:
 		assert_true(map.is_walkable(spot), "on open ground")
 	var inn := Upkeep.waking(Prologue.DONE, ["the_inn"])
 	assert_eq([inn["woke"], inn["mapId"]], ["inn", Catalog._data()["innRest"]["mapId"]], "the inn once it's built")
+	var own := Upkeep.waking(Prologue.DONE, ["the_inn"], true)
+	assert_eq(own["woke"], "castle", "their own bed once they have a castle")
+	var chamber := MapData.load_by_id(own["mapId"])
+	var cell := Vector2i(own["x"], own["y"])
+	assert_true(chamber.is_walkable(cell), "on the floor")
+	assert_true(RoomArt.placed("castle_chamber", "bed_straw").grow(2).has_point(cell), "beside it")
 
 
 func test_waking_says_where() -> void:

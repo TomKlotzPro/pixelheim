@@ -27,6 +27,11 @@ def blot(seed, tones, at=(48, 48), r=41):
     """A round wash, let go where the brush ran dry."""
     p = Plate(96, 96); a, b, c = noise(19, seed), noise(6, seed + 1), noise(15, seed + 2); m = {(x, y) for x, y in p.all if math.hypot(x + .5 - at[0], (y + .5 - at[1]) * 1.04) < r + (a(x, y) - .5) * 16 + (b(x * .3, y) - .5) * 7}
     m = {q for q in m if len(near({q}) & m) > 1}; p.tone(m, tones, lambda x, y: math.hypot(x - at[0] + 12, y - at[1] + 14) / 13 + c(x * .5, y * 1.6) * 1.2 - .5); p.t = m; return p
+def frayed(p, m, was, at, way, seed):
+    """What comes in from off the picture (a sleeve, a paw), let go past `at` going `way`, its outline with it, and what `was` there is seen: in streaks, where the brush ran dry."""
+    a, b = way
+    for q in near(m) | m:
+        if (q[0] - at[0]) * a + (q[1] - at[1]) * b > rnd(math.floor(((q[1] - at[1]) * a - (q[0] - at[0]) * b) / 1.7), 0, seed) * 8 - 1: p.px.pop(q, None); p.px.update({q: was[q]} if q in was else {})
 def done(p): p.fringe(p.t, {q for q in p.t if q in p.kept}); return p
 def note(p, x, y, c, two=False):
     """A quaver, or a pair of them."""
@@ -95,15 +100,15 @@ def opt_keys():
     for x, dn, art in ((7, 2, lf), (35, 0, AR), (63, 4, tr)):
         y = 58 + dn; s_ = box(x, y + 4, x + 24, 88) - {(x, 87), (x + 23, 87)}; f = box(x, y, x + 24, y + 21) - {(x, y), (x + 23, y), (x, y + 20), (x + 23, y + 20)}; p.put(shift(s_, 2, 2), '4c4278'); p.put(near(s_ | f), K); p.put(s_, 'c0a078'); p.put({q for q in s_ if q[1] > 85}, '94745c'); p.put(f, 'fff8e4'); p.put(rim(f, 1, 0) | rim(f, 0, 1), 'ecd8b0'); i = box(x + 3, y + 2, x + 21, y + 17); p.put(near(i) - {(x + 2, y + 1)}, 'f4e6c4'); p.put(i, 'fffcf0'); p.rows(x + 8, y + 6, art, {'K': '3c2430'}); p.kept |= s_ | f | near(s_ | f) | shift(s_, 2, 2)
     # the courier's glove
-    GL = ['f4b878', 'c88048', '94543c', '643438', '40242e']; sl = fill([(80, 22, 1), (92, 34, 1), (98, 20, 1), (98, -2, 1), (90, -2, 1)]); p.ink(sl, ['6c9cc8', '44709c', '304c78', '243458'], K, 3); cf = fill([(75, 25, 1), (82, 16, 1), (95, 30, 1), (88, 39, 1)]); p.ink(cf, ['ffa080', 'dc5c4c', 'a43c48', '6c2840'], K, 2); p.kept |= sl | near(sl) | cf | near(cf)
+    was = dict(p.px); GL = ['f4b878', 'c88048', '94543c', '643438', '40242e']; sl = fill([(80, 22, 1), (92, 34, 1), (94, 22), (93, 1, 1), (79, 1, 1)]); p.ink(sl, ['6c9cc8', '44709c', '304c78', '243458'], K, 3); frayed(p, sl, was, (86, 10), (0, -1), 7); cf = fill([(75, 25, 1), (82, 16, 1), (95, 30, 1), (88, 39, 1)]); p.ink(cf, ['ffa080', 'dc5c4c', 'a43c48', '6c2840'], K, 2); p.kept |= sl | near(sl) | cf | near(cf)
     for q, w in (([(84, 40), (84, 48), (79, 53)], 7), ([(79, 41), (77, 50), (72, 54)], 7.4)): m = brush(q, w, w, w - 1.4); p.ink(m, GL[1:], K, 1); p.kept |= m | near(m)
     hn = fill([(76, 26), (86, 35), (87, 44), (78, 47), (68, 46), (62, 40), (66, 30)]); fg = brush([(68, 40), (66, 50), (68, 60), (70, 66)], 9, 7.4, 6.4); th = brush([(65, 36), (57, 42), (56, 50)], 7, 6.4, 5); p.ink(th, GL, K, 2); m = hn | fg; p.ink(m, GL, K, 3); p.put(line((72, 45), (75, 40)) | line((78, 45), (80, 41)), GL[3], hn); p.kept |= m | near(m) | th | near(th)
     # and the other
-    pw = brush([(-3, 77), (6, 71), (13, 68)], 12, 11, 11); p.put(near(pw), K); p.cel(pw, ['f8b464', 'f0a050', 'c86c34', '9c4c30'], 2); p.put({q for q in pw if q[0] > 11}, 'fff0d4'); p.put({q for q in pw if q[0] in (2, 3, 7)}, 'c86c34'); p.put({(17, y) for y in (64, 65, 66)} | {(18, y) for y in (69, 70, 71)}, K); p.kept |= pw | near(pw)
+    was = dict(p.px); pw = brush([(-3, 77), (6, 71), (13, 68)], 12, 11, 11); p.put(near(pw), K); p.cel(pw, ['f8b464', 'f0a050', 'c86c34', '9c4c30'], 2); p.put({q for q in pw if q[0] > 11}, 'fff0d4'); p.put({q for q in pw if q[0] in (2, 3, 7)}, 'c86c34'); p.put({(17, y) for y in (64, 65, 66)} | {(18, y) for y in (69, 70, 71)}, K); frayed(p, pw, was, (5, 72), (-.87, .49), 3); p.kept |= pw | near(pw)
     return done(p)
 
 def dry(im):
-    """What passes off the sheet (a sleeve, a tail) ends as the wash does, where the brush ran dry, not on a straight edge."""
+    """What passes off the sheet (a tail) ends as the wash does, where the brush ran dry, not on a straight edge."""
     im = im.convert('RGBA'); w, h = im.size; px = im.load(); n = noise(5, 91)
     for i in range(max(w, h)):
         far = 1 + int(n(i, 7) * 6)
@@ -114,4 +119,4 @@ def dry(im):
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['line', 'bead', 'on', 'off', 'opt_sound', 'opt_display', 'opt_access', 'opt_keys']:
         im = globals()[{'line': 'line_'}.get(n, n)]().image()
-        (dry(im) if n in ('opt_access', 'opt_keys') else im).save(os.path.join(OUT, n + '.png'))
+        (dry(im) if n == 'opt_access' else im).save(os.path.join(OUT, n + '.png'))

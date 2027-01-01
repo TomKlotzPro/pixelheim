@@ -77,6 +77,10 @@ var medallions := {}
 ## The pen's ring round the chosen one, and its thread to the card's pin:
 ## under the names and the medallions, then over the card.
 var ring: Control
+## Under the ring, the light of what can be learnt; over it, the bare paper of
+## every name, all of them under every word: one's paper ate its neighbour's end.
+var _glows: Control
+var _papers: Control
 ## The keys and levels at the medallions' corners, over the ring.
 var caps: Control
 var threads: Array[RedThread] = []
@@ -154,11 +158,13 @@ func _open() -> void:
 	_hills = sheet("hills")
 	book.add_child(Book.piece("fold"))
 	_draw_thread(false)
+	_glows = sheet("glows")
+	ring = sheet("ring")
+	_papers = sheet("papers")
 	view = sheet("view")
 	var title := book.get_node("title") as Label
 	_paper(book, Rect2(title.position / Book.PX, Vector2(Book.wide(Text.t("Skills"), 30, true), title.size.y) / Book.PX).grow_individual(3, 0, 3, 0))
 	book.move_child(title, -1)
-	ring = sheet("ring")
 	caps = sheet("caps")
 	book.add_child(Book.piece("card"))
 	_draw_thread(true)
@@ -463,14 +469,14 @@ func _lean(mid: float, top: float, lines: PackedStringArray, px: int, seats: Arr
 ## The page as the hero stands: the names, the medallions and the camps,
 ## then the chosen one's ring and card.
 func _layout() -> void:
-	Layout.clear(view)
-	Layout.clear(caps)
+	for layer: Control in [_glows, _papers, view, caps]:
+		Layout.clear(layer)
 	var hero := GameState.hero
 	_write_points(hero)
 	for cell: Vector2i in cells:
 		if cells[cell]["kind"] == "node" and state_of(hero, cells[cell]["entry"]) == "ready":
-			view.add_child(Book.stamp("glow_ready", _mark(cell)))
-			view.add_child(Book.stamp("bud", _mark(cell)))
+			_glows.add_child(Book.stamp("glow_ready", _mark(cell)))
+			_glows.add_child(Book.stamp("bud", _mark(cell)))
 	for cell: Vector2i in cells:
 		if cells[cell]["kind"] == "node":
 			_write_name(cell, state_of(hero, cells[cell]["entry"]))
@@ -520,7 +526,7 @@ func _note(hero: HeroState) -> String:
 ## on the paper the wash was kept off.
 func _line(text: String, mid: float, at: float, px: int, color: Color, bold := false) -> void:
 	var size := Vector2(maxf(9.0, roundf(Book.wide(text, px, bold) / Book.PX) + 5.0), Book.texture("name_gap").get_height())
-	_paper(view, Rect2(Vector2(mid, at) - size / 2.0, size))
+	_paper(_papers, Rect2(Vector2(mid, at) - size / 2.0, size))
 	var words := Book.ink(text, px, color, bold)
 	words.position = (Vector2(mid * Book.PX - Book.wide(text, px, bold) / 2.0, at * Book.PX - px * 0.6)).round()
 	view.add_child(words)
