@@ -247,7 +247,7 @@ def court(w, h, seed, village=False):
 def iron_ball(ramp, band, frame):
     """A three-pounder, which has come down in the world: its band goes round as it rolls."""
     c, yy, xx = canvas(13, 13)
-    m = ball(c, 6, 6, 4.2, 4.2, ramp, (4, 3, 2, 1))
+    m = ball(c, 6, 6, 4.7, 4.7, ramp, (4, 3, 2, 1))
     u = ((xx - 6) + (yy - 6) * .4 + frame * 2) % 8
     c.fill(m & (u >= 3) & (u < 4.4), band, np.where(yy < 6, 4, 3))
     if frame != 2:

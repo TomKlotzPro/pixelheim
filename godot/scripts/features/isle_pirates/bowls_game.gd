@@ -547,7 +547,7 @@ func draw_chalk(on: Node2D) -> void:
 	for i in range(1, 14):
 		var f := i / 14.0
 		var dot := SPOT.lerp(mark, f) - Vector2(0, 4.0 * rise * f * (1.0 - f))
-		on.draw_rect(Rect2(dot.round(), Vector2(2, 2) if held >= 0.0 else Vector2.ONE), Color(CHALK, 0.95 if held >= 0.0 else 0.6))
+		on.draw_rect(Rect2(dot.round(), Vector2(2, 2)), Color(CHALK, 0.95 if held >= 0.0 else 0.6))
 	var on_by := (mark - SPOT).normalized() * Bowls.runs(SPOT.distance_to(mark), up)
 	on.draw_dashed_line(mark, mark + on_by, Color(CHALK, 0.9 if held >= 0.0 else 0.5), 1.0, 3.0)
 	on.draw_arc(mark + on_by, 4.0, 0.0, TAU, 12, Color(CHALK, 0.9 if held >= 0.0 else 0.5), 1.0)
