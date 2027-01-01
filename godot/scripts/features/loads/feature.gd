@@ -169,7 +169,7 @@ func _bring(world: World, id: String, beside: Dictionary) -> void:
 	box.tree_exited.connect(func() -> void:
 		if is_instance_valid(world):
 			Sound.play("coin_gain")
-			world.fx.float_text(Text.t("+%d gold") % gold, world.player.global_position + Player.OVER, UiStyle.GOLD, true, world.player))
+			world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO, true, true))
 	world.add_child(box)
 
 

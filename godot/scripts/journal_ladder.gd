@@ -43,7 +43,7 @@ func _climbed(now: int) -> void:
 	inked.clip_contents = true
 	inked.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inked.position.y = (_rung_at(now) - 4.0) * Book.PX
-	inked.size = Touch.DESIGN
+	inked.size = Touch.DESIGN - inked.position
 	journal.content.add_child(inked)
 	journal.art.lay(inked, "journal/ladder").position.y -= inked.position.y
 	journal.content.add_child(Book.stamp("courier", [journal.art.marks["ladder"]["rung"][0], _rung_at(now) - 1.0]))

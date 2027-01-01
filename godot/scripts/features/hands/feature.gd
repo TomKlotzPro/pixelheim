@@ -110,7 +110,7 @@ func _ended(grade: int, world: World, job: HandJob) -> void:
 	# The purse as it is paid: seen over the hero once the talk is over.
 	box.tree_exited.connect(func() -> void:
 		if is_instance_valid(world):
-			world.fx.float_text(Text.t("+%d gold") % gold, world.player.global_position + Player.OVER, UiStyle.GOLD, true, world.player))
+			world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO, true, true))
 	world.add_child(box)
 
 
