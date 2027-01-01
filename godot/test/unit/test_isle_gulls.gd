@@ -1,0 +1,86 @@
+extends GutTest
+## areas: travel night town
+## The Puffin Stacks: the night's ten are the same until morning and all within reach,
+## what is caught and let go is counted once, and who flew comes home.
+
+
+func before_each() -> void:
+	GameState.reset()
+
+
+func after_each() -> void:
+	GameState.reset()
+
+
+func test_ten_a_night_each_in_a_place_of_its_own() -> void:
+	for night in 30:
+		var places := Pufflings.places(night)
+		assert_eq(places, Pufflings.places(night))
+		var at := {}
+		for place in places:
+			at[place["at"]] = true
+			assert_true(PufflingHunt.THINGS.has(place["at"]) == place["hid"], str(place))
+		assert_eq(at.size(), Pufflings.BOX)
+
+
+func test_everything_is_reached_on_foot() -> void:
+	var map := MapData.load_by_id(Offing.MAP)
+	for cell in GullRockLayer._blocked() + GullRockLayer.rock(map):
+		map.covered[cell] = true
+	var landing: Vector2i = Offing.ISLES["gulls"]["landings"][0]
+	var been := {landing: true}
+	var next := [landing]
+	while not next.is_empty():
+		var cell: Vector2i = next.pop_back()
+		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if map.is_walkable(cell + step) and not been.has(cell + step):
+				been[cell + step] = true
+				next.append(cell + step)
+	var signe := Npcs.by_id(Pufflings.WHO, [])
+	assert_true(been.has(Vector2i(int(signe["x"]), int(signe["y"]))), "Signe")
+	for cell: Vector2i in Pufflings.OPEN + [GullRockLayer.JUMP, PuffinColony.ELDER]:
+		assert_true(been.has(GullRockLayer.at(cell)), "%s is reached" % cell)
+	for cell: Vector2i in PufflingHunt.THINGS.keys() + PufflingHunt.LAMPS:
+		assert_true([Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].any(func(step: Vector2i) -> bool: return been.has(GullRockLayer.at(cell + step))), "%s is reached" % cell)
+	for i in PuffinColony.MANY + 1:
+		assert_true(been.has(GullRockLayer.at(Vector2i(PuffinColony.slot(i) / MapView.TILE))), "the queue's %d" % i)
+
+
+func test_a_night_from_the_first_to_the_cliff() -> void:
+	GameState.world.steps = Pufflings.after_supper(3 * DayNight.DAY_CYCLE_STEPS + 300.0)
+	assert_false(Pufflings.out(GameState), "not before Signe has asked")
+	Tales.go_on(Pufflings.TALE, GameState)
+	assert_true(Pufflings.out(GameState))
+	for i in Pufflings.BOX:
+		assert_eq(Pufflings.catch(i, GameState), i + 1)
+	assert_eq(Pufflings.catch(3, GameState), Pufflings.BOX, "one is caught once")
+	assert_true(Pufflings.fly(GameState), "the last of the first full box stays")
+	assert_true(Tales.at(Pufflings.TALE, "count", GameState), "Signe chalks it up")
+	assert_false(Pufflings.out(GameState), "the night is over")
+	assert_eq([Pufflings.flown(GameState), Pufflings.back(GameState), Pufflings.boxed(GameState).size()], [9, 0, 0])
+	GameState.world.steps += Pufflings.GROWS * DayNight.DAY_CYCLE_STEPS
+	assert_eq(Pufflings.back(GameState), 1, "the first is home")
+	assert_true(Pufflings.out(GameState), "and every night has its ten")
+	GameState.world.steps += 40 * DayNight.DAY_CYCLE_STEPS
+	assert_eq(Pufflings.count(GameState), Pufflings.COUNT + 9)
+	Pufflings.catch(0, GameState)
+	assert_false(Pufflings.fly(GameState), "only one ever stays")
+
+
+func test_a_box_left_till_morning_is_empty() -> void:
+	GameState.world.steps = Pufflings.after_supper(0.0)
+	Tales.go_on(Pufflings.TALE, GameState)
+	Pufflings.catch(1, GameState)
+	GameState.world.steps = DayNight.next_morning(GameState.world.steps)
+	assert_eq(Pufflings.boxed(GameState), [])
+	assert_false(Pufflings.fly(GameState))
+
+
+## A number comes back from a save as a float.
+func test_it_comes_back_from_a_save() -> void:
+	GameState.world.steps = Pufflings.after_supper(0.0)
+	Tales.go_on(Pufflings.TALE, GameState)
+	Pufflings.catch(1, GameState)
+	GameState.settlement.tales = JSON.parse_string(JSON.stringify(GameState.settlement.tales))
+	assert_eq(Pufflings.boxed(GameState), [1])
+	assert_true(Pufflings.out(GameState))

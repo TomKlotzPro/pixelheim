@@ -17,7 +17,7 @@ class_name HouseArt
 ## "arms" are over the door.
 
 const TILE := MapView.TILE
-const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_castle", "houses_pets", "houses_quarter", "isle_pirates", Rampart.FAMILY]
+const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_castle", "houses_pets", "houses_quarter", "isle_gulls", "isle_pirates", Rampart.FAMILY]
 ## Which picture stands at each door, by map.
 const STANDS := {
 	"town": {

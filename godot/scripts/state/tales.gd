@@ -25,6 +25,7 @@ const IDS := [
 	"duet",
 	"geraniums",
 	"hessa",
+	"isle_gulls",
 	"isle_letters",
 	"lamp",
 	"last_bucket",
