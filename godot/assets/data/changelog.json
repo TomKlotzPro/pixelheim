@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.533.1",
+      "date": "2027-01-01",
+      "codename": "A Softer Light",
+      "notes": [
+        "The light falls softly on you, your friends and your foes: on the hair, the cloak, the edge of a shield. The pixel line that ran round everybody is gone, and behind a tree or a roof too",
+        "A staff throws nothing but arcane: its third bolt is a comet of violet that opens into a ring of blades, and no more fire",
+        "The story no longer skips a place you left: with Tam's ladle still in the sea cave, it is the next thing to do, whatever letter you have carried since"
+      ]
+    },
+    {
       "version": "0.533.0",
       "date": "2027-01-01",
       "codename": "Thirteen Stories",
