@@ -1365,7 +1365,7 @@ static func track_for(map_id: String, fight: String, ash_night := false) -> Stri
 ## bundle: the road's the Reach's, no longer the rooms' tune it fell to.
 const PLACE_TRACKS := {
 	"town": "town", "deepwood": "deepwood", "mirefen": "mirefen", "overworld": "world", "demo": "world",
-	"saltmere": "coast", "frostgate": "frost", "greyhold": "greyhold", "blackiron": "fernoir",
+	"saltmere": "coast", "offing": "theme_dawn", "frostgate": "frost", "greyhold": "greyhold", "blackiron": "fernoir",
 	"mountain_road": "mountain", "town_inn": "inn", "glass_slope": "frost",
 }
 ## A dungeon's floors' track where it isn't the way down's (PIX-416).
@@ -1390,7 +1390,7 @@ static func ambience_for(map_id: String, region := "", night := false, rain := f
 			return "rain_inside"
 		return "rain_forest" if map_id == "deepwood" or region == "forest" else "rain"
 	match map_id:
-		"saltmere":
+		"saltmere", "offing":
 			return "coast"
 		"blackiron", "mountain_road":
 			return "ash"

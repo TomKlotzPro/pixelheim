@@ -109,3 +109,36 @@ func test_where_she_lies() -> void:
 	assert_eq(Boat.lies(Offing.MAP), Vector2i(89, 18))
 	assert_eq(Boat.lies(Offing.BAY), Offing.NOWHERE)
 	GameState.new_game("Tom", "warrior")
+
+
+## The haze has whoever sails into it turned about, everywhere but at the bay's mouth.
+func test_the_haze_hands_her_back() -> void:
+	var size := ReachPlane.size_of(Offing.MAP)
+	assert_eq(Offing.back_in(size / 2), Vector2.ZERO)
+	assert_eq(Offing.back_in(Vector2i(1, size.y / 2)), Vector2.RIGHT)
+	assert_eq(Offing.back_in(Vector2i(size.x / 2, size.y - 1)), Vector2.UP)
+	assert_eq(Offing.back_in(Vector2i(20, 1)), Vector2.DOWN)
+	assert_eq(Offing.back_in(Vector2i(86, 0)), Vector2.ZERO, "home")
+	assert_ne(Offing.back_in(Vector2i(7, 60), 3), Vector2.ZERO, "until she is well out of it")
+
+
+## The chart has the water at once and an isle from near it.
+func test_the_chart() -> void:
+	var seen := {}
+	Offing.charted(seen, Vector2i(86, 2))
+	assert_true(seen.has(Vector2i(2, 2)))
+	assert_false(seen.has(Offing.box("letters").get_center()))
+	assert_eq(Atlas.labels(sea, seen), [] as Array[Dictionary])
+	Offing.charted(seen, Vector2i(86, 12))
+	assert_eq(Atlas.labels(sea, seen).map(func(label: Dictionary) -> String: return label["text"]), [Offing.name_of("letters")])
+
+
+## What is in the save of a boat, and of none (a save from before her).
+func test_an_old_save_has_her_at_the_jetty() -> void:
+	GameState.new_game("Tom", "warrior")
+	var said := GameState.settlement
+	assert_eq(said.boat, {})
+	var state := {}
+	said.write_into(state)
+	assert_false(state.has("boat"))
+	assert_eq(SettlementState.from_dict(state).boat, {})

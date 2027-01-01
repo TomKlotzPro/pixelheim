@@ -13,6 +13,10 @@ func every_second(world: World) -> void:
 	Boat.keep(world)
 
 
+func layers() -> Dictionary[String, MapLayer]:
+	return {"haze": HazeLayer.new()}
+
+
 func prompt_at(_world: World, _cell: Vector2i) -> Variant:
 	return Boat.here.figure() if is_instance_valid(Boat.here) and Boat.here.in_reach() else null
 

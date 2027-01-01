@@ -10,6 +10,9 @@ extends Node2D
 ## go; Shift lets the sail right out, and the wind, always the game's own out of the
 ## west, helps or hinders a little.
 
+## Over her mast and every pine.
+const Z_HAZE := 50
+
 enum { MOORED, BOARDS, SAILS, LANDS }
 
 ## Pixels a second: under sail, and with it right out.
@@ -26,12 +29,16 @@ const TURNS := 2.9
 const GRIPS := 4.2
 const STILL := 12.0
 ## Her hull on the water, from its middle: what may not touch rock or sand.
-const HULL := Vector2(13, 7)
+const HULL := Vector2(17, 8)
+## A rock is drawn wider than its cell, and the wood on it wider still: further off,
+## and met head on she falls off to the side that is open, so many pixels a second.
+const BERTH := Vector2(28, 20)
+const FALLS_OFF := 70.0
 ## What a bump leaves her of her way.
 const BUMPS := 0.35
 const BOARDS_S := 0.45
 const LANDS_S := 0.6
-const REACH := 46.0
+const REACH := 54.0
 const DRAWN := "res://assets/world/boat/boat.png"
 const SAID := "boat/boat.json"
 ## The view stands off (Player.aloft) and looks on ahead by so much of a second.
@@ -60,8 +67,23 @@ var _shade := Sprite2D.new()
 var _hull := Sprite2D.new()
 var _before := Sprite2D.new()
 var _rider: Array[Sprite2D] = []
+## Who sits at her tiller and who lies in her bow, each under what of her passes
+## before them: the one further off is drawn first.
+var _crew := Node2D.new()
+var _bow := Node2D.new()
+var _beast := AnimatedSprite2D.new()
+var _before_bow := Sprite2D.new()
+## What shines of her at night, and its light on the water.
+var _glass := Sprite2D.new()
+var _lamp: PointLight2D
+var _spray := Node2D.new()
+var _wake := BoatWake.new()
+## The drawing of the map she is mirrored on, and her line of its `afloat`.
+var _mirrored: MapView
+var _line := -1
 var _mark := Sprite2D.new()
 var _ashore := Offing.NOWHERE
+var _cell := Offing.NOWHERE
 
 
 ## Whether the hero has a boat: once the Tidecaller is beaten, and the sea with it.
@@ -120,22 +142,35 @@ func _ready() -> void:
 	_mark.z_index = -1
 	_mark.top_level = true
 	add_child(_mark)
-	for part: Sprite2D in [_hull, _rider[1], _rider[0], _before]:
+	for part: Node2D in [_hull, _bow, _crew, _glass]:
 		_swell.add_child(part)
-	for part: Sprite2D in [_shade, _hull, _before, _rider[0], _rider[1]]:
+	for part: Node2D in [_rider[1], _rider[0], _before]:
+		_crew.add_child(part)
+	for part: Node2D in [_beast, _before_bow]:
+		_bow.add_child(part)
+	add_child(_spray)
+	_spray.draw.connect(func() -> void: BoatWake.curl(_spray, heading, clampf(velocity.length() / SPEED, 0.0, 1.0) * float(not GameState.settings.reduce_motion), int(GameClock.played() * 6.0)))
+	_wake.boat = self
+	world.actors.add_child.call_deferred(_wake)
+	_lamp = Lights.make(Vector2.ZERO, 120.0, Lights.LANTERN, Lights.LANTERN_ENERGY, true)
+	_swell.add_child(_lamp)
+	for part: Sprite2D in [_shade, _hull, _before, _before_bow, _glass, _rider[0], _rider[1]]:
 		part.region_enabled = true
 		part.centered = false
-	for part: Sprite2D in [_shade, _hull, _before]:
+	for part: Sprite2D in [_shade, _hull, _before, _before_bow]:
 		part.texture = load(DRAWN)
-	for part: Sprite2D in [_hull, _before, _rider[0], _rider[1]]:
+	_glass.texture = load(DRAWN.replace(".png", "_lit.png"))
+	_glass.material = Lights.unshaded()
+	for part: CanvasItem in [_hull, _before, _before_bow, _beast, _rider[0], _rider[1]]:
 		part.material = Npc.rim_material()
 	_shade.modulate.a = 0.3
-	_shade.z_index = -1
 	way = _way_of(heading)
 	_pose()
 
 
 func _exit_tree() -> void:
+	_mirror(null)
+	_wake.queue_free()
 	if here == self:
 		here = null
 
@@ -151,7 +186,7 @@ func in_reach() -> bool:
 
 ## The pixels she is drawn in, for the prompt to stand over.
 func figure() -> Rect2:
-	return Rect2(position + Vector2(-22, -30), Vector2(44, 34))
+	return Rect2(position + Vector2(-28, -44), Vector2(56, 50))
 
 
 ## The hero in, and off from the shore.
@@ -168,6 +203,8 @@ func board() -> void:
 	_hold_friends(true)
 	Sound.play("whiff", true, 0.7)
 	_begin(BOARDS)
+	# Here, where a moment's work is not seen: the whole of it is laid once.
+	Offing.charted(GameState.world.discovered.get_or_add(Offing.MAP, {}), Offing.NOWHERE)
 	_go_with()
 
 
@@ -213,11 +250,13 @@ func _physics_process(delta: float) -> void:
 ## she has carries her on.
 func _sail(delta: float) -> void:
 	var asked := world.player.heading() if Screen.holds() == 0 else Vector2.ZERO
+	if world.map.id == Offing.MAP:
+		asked = _handed_back(asked)
 	full = Input.is_action_pressed("dodge") or full_asked
 	var speed := velocity.dot(Vector2.from_angle(heading))
 	if asked != Vector2.ZERO:
 		var off := angle_difference(heading, asked.angle())
-		heading += clampf(off, -TURNS * delta, TURNS * delta) * clampf(0.55 + speed / SPEED * 0.45, 0.0, 1.0)
+		heading += clampf(off, -TURNS * delta, TURNS * delta) * (1.6 if _hazed else 1.0) * clampf(0.55 + speed / SPEED * 0.45, 0.0, 1.0)
 		# Coming right round she loses way, so she turns where she is.
 		var wanted := pace(Vector2.from_angle(heading), full) * clampf(0.35 + 0.65 * cos(off), 0.2, 1.0)
 		speed = move_toward(speed, wanted, (GAINS if wanted > speed else COASTS * 2.0) * delta)
@@ -230,6 +269,20 @@ func _sail(delta: float) -> void:
 		velocity = Vector2.ZERO
 	_bumped = maxf(0.0, _bumped - delta)
 	_move(velocity * delta)
+
+
+## In the haze she comes about by herself and sails out of it, whatever the keys say.
+func _handed_back(asked: Vector2) -> Vector2:
+	var back := Offing.back_in(Packs.cell_of(position), 3 if _hazed else 0)
+	if back != Vector2.ZERO and not _hazed and not GameState.has_seen(HAZED):
+		GameState.mark_seen(HAZED)
+		world.messages.flash(Text.t("The boat comes about by itself. It has been out there before."))
+	_hazed = back != Vector2.ZERO
+	return back if _hazed else asked
+
+
+const HAZED := "offing_haze"
+var _hazed := false
 
 
 ## What she makes heading `to`: her speed, the wind's help in it.
@@ -255,6 +308,15 @@ func _move(by: Vector2) -> void:
 				velocity.x *= -BUMPS * 0.5
 			else:
 				velocity.y *= -BUMPS * 0.5
+	if hit and world.player.heading() != Vector2.ZERO:
+		var aside := Vector2.from_angle(heading).orthogonal()
+		for far: float in [8.0, 24.0, 48.0]:
+			var open: Array = [aside, -aside].filter(func(to: Vector2) -> bool: return _clear(position + to * far + Vector2.from_angle(heading) * 10.0))
+			if open.size() > 0:
+				var step: Vector2 = (open[0] as Vector2) * FALLS_OFF / Engine.physics_ticks_per_second
+				if _clear(position + step):
+					position += step
+				break
 	if hit and _bumped <= 0.0 and by.length() > 0.6:
 		Sound.play("whiff", true, 0.5, -8.0)
 		world.camera_rig.shake(1.0, 0.12)
@@ -262,10 +324,15 @@ func _move(by: Vector2) -> void:
 		_bumped = 0.5
 
 
+const CORNERS: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(0, -1), Vector2(0, 1), Vector2.ZERO]
+
+
 ## Whether she floats at `at`: water all round her hull, on this map or on the one
 ## past the line, once it is drawn there.
 func _clear(at: Vector2) -> bool:
-	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2.ZERO]:
+	for corner: Vector2 in CORNERS:
+		if world.map.tile_at(Packs.cell_of(at + corner * BERTH)) == "mountain":
+			return false
 		var cell := Packs.cell_of(at + corner * HULL)
 		if Rect2i(Vector2i.ZERO, world.map.size).has_point(cell):
 			if not Offing.floats(world.map, cell):
@@ -292,6 +359,12 @@ func _go_with() -> void:
 	hero.position = position
 	hero.turn(Vector2.from_angle(heading))
 	world.camera_rig.ahead = velocity * LOOKS_AHEAD if phase == SAILS else Vector2.ZERO
+	var cell := Packs.cell_of(position)
+	if cell != _cell:
+		_cell = cell
+		world.hud.cards.name_place(world.map, cell)
+		if world.map.id == Offing.MAP:
+			Offing.charted(GameState.world.discovered.get_or_add(Offing.MAP, {}), cell)
 	if get_meta("map") != world.map.id:
 		set_meta("map", world.map.id)
 		_hold_friends(true)
@@ -372,7 +445,7 @@ func _pose() -> void:
 	if absf(angle_difference(way * TAU / 16.0, heading)) > TAU / 16.0 * 0.62:
 		way = _way_of(heading)
 	var said := FigureArt.table(SAID)
-	var cell := int(said["cell"])
+	var cell := Vector2(said["cell"][0], said["cell"][1])
 	var foot := Vector2(said["foot"][0], said["foot"][1])
 	var sail := 0 if phase != SAILS or velocity.length() < 40.0 else 2 if full else 1
 	var time := GameClock.played()
@@ -380,18 +453,68 @@ func _pose() -> void:
 	var i := (sail * int(said["bobs"]) + bob) * int(said["ways"]) + way
 	var columns := int(said["columns"])
 	var lines := int(said["lines"])
-	for layer in 3:
-		var part: Sprite2D = [_hull, _before, _shade][layer]
-		var row: int = [0, 1, 3][layer]
-		part.region_rect = Rect2(i % columns * cell, (i / columns + row * lines) * cell, cell, cell)
+	for layer in 5:
+		var part: Sprite2D = [_hull, _before, _before_bow, _shade, _glass][layer]
+		var row: int = [0, 1, 2, 3, 0][layer]
+		part.region_rect = Rect2(Vector2(i % columns, i / columns + row * lines) * cell, cell)
 		part.position = -foot
 	_swell.position.y = 0.0 if calm else roundf(sin(time * 1.6) * 1.2)
-	_before.visible = phase != MOORED
-	for half in _rider:
-		half.visible = phase != MOORED
+	_crew.visible = phase != MOORED
+	_swell.move_child(_crew, 2 if int(said["near"][i]) == 1 else 1)
+	_glass.visible = Weather.lamps_lit(world.map, GameState.world.steps)
+	_lamp.position = Vector2(said["lamps"][i][0], said["lamps"][i][1]) - foot
+	_lay_in_bow(Vector2(said["lies"][i][0], said["lies"][i][1]) - foot)
+	# Thrown up beyond her when she heads away from us.
+	move_child(_spray, 1 if sin(heading) < -0.2 else get_child_count() - 1)
+	_spray.queue_redraw()
+	_mirror(world.view)
 	if phase != MOORED:
 		_seat(Vector2(said["seats"][i][0], said["seats"][i][1]) - foot)
 	_show_mark()
+
+
+## Their animal, if one is with them, in her bow.
+func _lay_in_bow(at: Vector2) -> void:
+	var pet := world.pet
+	_bow.visible = phase == SAILS and is_instance_valid(pet) and not pet.down() and pet.sprite.sprite_frames != null
+	if not _bow.visible:
+		return
+	_beast.sprite_frames = pet.sprite.sprite_frames
+	var dir := "left" if cos(heading) < -0.1 else "right"
+	for act: String in ["sit_", "idle_"]:
+		if _beast.sprite_frames.has_animation(act + dir):
+			_beast.play(act + dir)
+			break
+	if GameState.settings.reduce_motion:
+		_beast.pause()
+	_beast.offset = pet.sprite.offset
+	_beast.scale = pet.sprite.scale
+	_beast.position = (at + pet.sprite.position).round()
+
+
+## Mirrored on `view`'s water (MapLayer.float_on's line, kept under her as she goes),
+## and no more on the last one's.
+func _mirror(view: MapView) -> void:
+	if view != _mirrored:
+		if _mirrored != null and _line < _mirrored.afloat.size():
+			_mirrored.afloat[_line] = Vector4.ZERO
+		_mirrored = view
+		if view == null:
+			return
+		_line = view.afloat.find(Vector4.ZERO)
+		if _line < 0:
+			_line = view.afloat.size()
+			view.afloat.append(Vector4.ZERO)
+	if view == null or _line >= view.afloat.size():
+		return
+	var half := 12.0 + 18.0 * absf(cos(heading))
+	var foot := position.y + 4.0 + 13.0 * absf(sin(heading))
+	view.afloat[_line] = Vector4(roundf(position.x - half), roundf(foot), roundf(position.x + half), MapLayer.MIRRORED)
+
+
+## `far` pixels ahead of her middle, on the water as it is seen from above it.
+static func on_water(angle: float, far: float) -> Vector2:
+	return Vector2(cos(angle), sin(angle) * 0.63) * far
 
 
 ## The hero's own two halves (ThroneSeat's), sat at the tiller; in and out of her in

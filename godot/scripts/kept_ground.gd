@@ -417,7 +417,12 @@ func _sea_bed() -> void:
 	if not _salty:
 		bed_image = null
 		return
+	# The open sea has no shore to fall away from: a longer slope, or its banks lie
+	# on it cell by cell, cut out.
+	var ease := 4.0 if _data.id == Offing.MAP else 2.0
 	bed_image.resize(ceili(rock_image.get_width() / 2.0), ceili(rock_image.get_height() / 2.0), Image.INTERPOLATE_BILINEAR)
+	if ease > 2.0:
+		bed_image.resize(ceili(rock_image.get_width() / ease), ceili(rock_image.get_height() / ease), Image.INTERPOLATE_BILINEAR)
 	bed_image.resize(rock_image.get_width() * BED_FINE, rock_image.get_height() * BED_FINE, Image.INTERPOLATE_CUBIC)
 
 

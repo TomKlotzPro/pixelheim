@@ -31,7 +31,7 @@ const ISLES := {
 
 	"lanterns": {"at": Vector2i(24, 96), "size": Vector2i(34, 26), "name": "The Isle of Lanterns", "landings": [Vector2i(40, 117), Vector2i(40, 101)]},
 
-	"far": {"at": Vector2i(96, 98), "size": Vector2i(34, 26), "name": "The Far Isle", "landings": [Vector2i(112, 118), Vector2i(112, 102)]},
+	"far": {"at": Vector2i(96, 98), "size": Vector2i(34, 26), "name": "The Far Isle", "landings": [Vector2i(112, 118), Vector2i(101, 111)]},
 }
 
 
@@ -41,6 +41,73 @@ static func isle_at(cell: Vector2i) -> String:
 		if box(id).has_point(cell):
 			return id
 	return ""
+
+
+## Its name for the plate and the chart.
+static func name_of(id: String) -> String:
+	return Text.t(ISLES[id]["name"])
+
+
+## Where one may sail, this side of the haze; and the bay's mouth, where there is none.
+static func open_sea() -> Rect2i:
+	return Rect2i(Vector2i.ZERO, ReachPlane.size_of(MAP)).grow(-EDGE)
+
+
+static func way_in() -> Rect2i:
+	var bay := ReachPlane.rect_of(BAY)
+	return Rect2i(bay.position - ReachPlane.origin(MAP), bay.size + Vector2i(0, EDGE * 2))
+
+
+## The way back in from `cell`, (0, 0) where nothing is in the way: the haze has her
+## from its edge until she is `deep` cells inside it.
+static func back_in(cell: Vector2i, deep := 0) -> Vector2:
+	if way_in().grow_individual(-1, 0, -1, 0).has_point(cell):
+		return Vector2.ZERO
+	var sea := open_sea().grow(-deep)
+	var middle := sea.get_center()
+	return Vector2(0 if cell.x >= sea.position.x and cell.x < sea.end.x else signi(middle.x - cell.x), 0 if cell.y >= sea.position.y and cell.y < sea.end.y else signi(middle.y - cell.y)).normalized()
+
+
+const EDGE := 5
+
+
+## What the hero's chart knows of it, `here` being where they sail: the water at once,
+## an isle once they have come near it, a blank in its own shape until then. Told by the
+## cells it shows (Discovery).
+static func charted(seen: Dictionary, here: Vector2i) -> void:
+	if not seen.has(Vector2i.ZERO):
+		var blank := {}
+		for id: String in ISLES:
+			blank.merge(_blank(id))
+		for y in ReachPlane.size_of(MAP).y:
+			for x in ReachPlane.size_of(MAP).x:
+				if not blank.has(Vector2i(x, y)):
+					seen[Vector2i(x, y)] = true
+	for id: String in ISLES:
+		if box(id).grow(NEAR).has_point(here) and not is_charted(id, seen):
+			for y in box(id).size.y:
+				for x in box(id).size.x:
+					seen[box(id).position + Vector2i(x, y)] = true
+
+
+static func is_charted(id: String, seen: Dictionary) -> bool:
+	return seen.has(box(id).get_center())
+
+
+## An isle's land and two cells round it; its middle, whatever lies there.
+static func _blank(id: String) -> Dictionary:
+	var out := {box(id).get_center(): true}
+	for y in box(id).size.y:
+		for x in box(id).size.x:
+			var cell := box(id).position + Vector2i(x, y)
+			if MapData.tile_by_id(MAP, cell) in WATER:
+				continue
+			for i in 25:
+				out[cell + Vector2i(i % 5 - 2, i / 5 - 2)] = true
+	return out
+
+
+const NEAR := 3
 
 
 static func box(id: String) -> Rect2i:

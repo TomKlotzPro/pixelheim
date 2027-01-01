@@ -417,6 +417,7 @@
     "crypt": {"fallback": "descent", "resume": true},
     "icecave": {"fallback": "descent", "resume": true},
     "coast": {"fallback": "world", "resume": true},
+    "theme_dawn": {"fallback": "world", "resume": true},
     "frost": {"fallback": "world", "resume": true},
     "greyhold": {"fallback": "world", "resume": true},
     "fernoir": {"fallback": "world", "resume": true},

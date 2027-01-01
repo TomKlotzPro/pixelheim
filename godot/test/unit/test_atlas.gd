@@ -45,8 +45,9 @@ func test_only_a_room_opens_on_the_place_outside() -> void:
 func test_the_reach_and_its_regions_are_one_page() -> void:
 	assert_eq(ReachPlane.maps()[0], Atlas.REACH, "the page goes by the plane's middle")
 	for map_id: String in ReachPlane.maps():
-		assert_eq(Atlas.page_of(map_id), Atlas.REACH, "%s is on the Reach's page" % map_id)
-	for map_id: String in ["town", "seacave", "shafts", "cellars", "icecave", "town_inn", "keep"]:
+		if map_id != Offing.MAP:
+			assert_eq(Atlas.page_of(map_id), Atlas.REACH, "%s is on the Reach's page" % map_id)
+	for map_id: String in [Offing.MAP, "town", "seacave", "shafts", "cellars", "icecave", "town_inn", "keep"]:
 		assert_eq(Atlas.page_of(map_id), map_id, "%s keeps a page of its own" % map_id)
 	assert_eq(Atlas.sheets("town", {}, "town"), [{"id": "town", "at": Vector2i.ZERO}] as Array[Dictionary], "a page of one map")
 
@@ -56,7 +57,7 @@ func test_every_map_of_the_plane_lies_at_its_offset_and_none_overlap() -> void:
 	Atlas.walk_all(everywhere)
 	var sheets := Atlas.sheets(Atlas.REACH, everywhere, "town")
 	var ids: Array = sheets.map(func(sheet: Dictionary) -> String: return sheet["id"])
-	assert_eq(ids, ReachPlane.maps(), "every map of the plane, the Ashenreach first")
+	assert_eq(ids, ReachPlane.maps().filter(func(id: String) -> bool: return id != Offing.MAP), "every map of the plane but the sea's, the Ashenreach first")
 	var sizes := {}
 	for sheet: Dictionary in sheets:
 		sizes[sheet["id"]] = ReachPlane.size_of(sheet["id"])
