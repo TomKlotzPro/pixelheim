@@ -30,11 +30,13 @@ func before_first_map(flags: HarnessFlags) -> void:
 			Tales.choose(id, spec.get_slice("=", 0), spec.get_slice("=", 1), GameState)
 		elif spec != "told":
 			Tales.go_on(id, GameState, spec)
-		else:
-			while not Tales.told(id, GameState):
-				Tales.go_on(id, GameState)
-	# All of it days ago.
-	(GameState.settlement.tales[id] as Dictionary).merge({"day": -9, "begun": -9}, true)
+	# All of it days ago; one that is told was paid for then.
+	var tale: Dictionary = GameState.settlement.tales.get_or_add(id, {})
+	tale.merge({"day": -99, "begun": -99}, true)
+	if asked[1].ends_with("told"):
+		tale["beat"] = ""
+		GameState.mark_seen(Tales.KEY + id + ":begun")
+		GameState.mark_seen(Tales.KEY + id)
 
 
 func every_second(world: World) -> void:
@@ -83,23 +85,14 @@ static func _done(world: World, id: String, beat: Dictionary) -> void:
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	return null if _looked(world, cell) == "" else world.interaction.things.as_drawn(cell)
+	return null if Tales.looked_at(world.map.id, cell, GameState) == "" else world.interaction.things.as_drawn(cell)
 
 
 func interact(world: World, cell: Vector2i) -> bool:
-	var id := _looked(world, cell)
+	var id := Tales.looked_at(world.map.id, cell, GameState)
 	if id != "":
 		_done(world, id, Tales.beat(id, GameState))
 	return id != ""
-
-
-## The tale whose thing to look at now is on `cell`, "" for none.
-static func _looked(world: World, cell: Vector2i) -> String:
-	for tale: Dictionary in Tales.all():
-		var now := Tales.due(tale["id"], GameState)
-		if now.get("do", "") == "look" and now["at"]["mapId"] == world.map.id and Tales.cell(now) == cell:
-			return tale["id"]
-	return ""
 
 
 # --- The report's fields, by name ---------------------------------------------
