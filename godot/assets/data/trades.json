@@ -31,14 +31,18 @@
         "hands": "cuff",
         "feet": "cuff",
         "body": "plate",
-        "offhand": "boss"
+        "offhand": "boss",
+        "ploughshare": "ploughshare",
+        "ten_spearheads": "spearhead",
+        "plain_sword": "blade"
       },
       "only_there": true,
       "says": [
         "It'll do. I've written that down. Don't let it get about.",
         "Ten the same, and you couldn't find the first. Neither could I. I looked.",
         "Your mark's on the lintel, beside mine. Don't measure it."
-      ]
+      ],
+      "open": true
     },
     {
       "id": "woodcutting",

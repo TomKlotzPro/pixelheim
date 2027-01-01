@@ -404,6 +404,33 @@
       "itemId": "emberforged_bulwark",
       "needs": {"blackiron_ore": 5, "old_steel": 2, "ember_shard": 2},
       "job": {"id": "smithing", "level": 8}
+    },
+    {
+      "id": "craft_ploughshare",
+      "itemId": "ploughshare",
+      "needs": {},
+      "job": {"id": "smithing", "level": 1},
+      "when": "tale:smithing_1:begun",
+      "until": "tale:smithing_1",
+      "lesson": true
+    },
+    {
+      "id": "craft_ten_spearheads",
+      "itemId": "ten_spearheads",
+      "needs": {},
+      "job": {"id": "smithing", "level": 3},
+      "when": "tale:smithing_2:begun",
+      "until": "tale:smithing_2",
+      "lesson": true
+    },
+    {
+      "id": "craft_plain_sword",
+      "itemId": "plain_sword",
+      "needs": {},
+      "job": {"id": "smithing", "level": 6},
+      "when": "tale:smithing_3:begun",
+      "until": "tale:smithing_3",
+      "lesson": true
     }
   ],
   "jobStations": {

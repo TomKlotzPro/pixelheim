@@ -104,8 +104,11 @@ func _first() -> int:
 	return maxi(0, hooks.find_custom(func(hook: Dictionary) -> bool: return hook["known"] and lacks(hook["entry"]).is_empty()))
 
 
-## What a quest taken still asks for and that hangs here, "" for nothing.
+## What a lesson or a quest taken still asks for and that hangs here, "" for nothing.
 func wanted() -> String:
+	for hook in hooks:
+		if hook["entry"].has("lesson") and not GameState.pack.items.has(hook["entry"]["itemId"]):
+			return hook["entry"]["itemId"]
 	for quest: Dictionary in Quests.all():
 		if BenchWall.waits(quest, GameState.progression) and hooks.any(func(hook: Dictionary) -> bool: return hook["entry"]["itemId"] == quest["objective"]["itemId"]):
 			return quest["objective"]["itemId"]
@@ -357,6 +360,10 @@ func craft(grade: int) -> void:
 		if ask != "":
 			_says(ask)
 			return
+	# A lesson's piece is for somebody, and judged: one that came out badly never leaves the fire.
+	if grade == Afternoons.POOR and recipe().has("lesson"):
+		_says(Text.t("Not for somebody else, not like that. Back in the fire."))
+		return
 	var result := GameState.trade.craft(recipe()["id"], grade, binding())
 	if not result["made"]:
 		_says(_why_not())
@@ -429,7 +436,14 @@ func told() -> String:
 func _why_not() -> String:
 	var of := recipe()
 	if not hooks[at]["known"]:
-		return Text.t(["", "%s shows it once the first seal is yours.", "%s shows it once the second seal is yours.", "%s shows it once the third seal is yours."][BenchWall.step_of(of)]) % _teacher()
+		match BenchWall.step_of(of):
+			Trades.APPRENTICE:
+				return Text.t("%s shows it once the first seal is yours.") % _teacher()
+			Trades.COMPANION:
+				return Text.t("%s shows it once the second seal is yours.") % _teacher()
+		return Text.t("%s shows it once the third seal is yours.") % _teacher()
+	if of.has("lesson") and GameState.pack.items.has(of["itemId"]):
+		return Text.t("It's made. It only wants showing now.")
 	for need: String in lacks(of):
 		var lead := Economy.where_to_find(need, GameState.town_tier(), GameState.trade.stock_stage())
 		return (lead if lead != "" else Catalog.item_name(need)) + "."
@@ -518,7 +532,7 @@ func _card() -> void:
 	if piece.is_empty():
 		middle.call(Text.count(int(made["count"]), Catalog.item_name(id)) if int(made["count"]) > 1 else Catalog.item_name(id), 131, [26, 24, 22, 20], UiStyle.INK, true)
 		middle.call(InventoryScreen.stat_line(Catalog.item(id), 0), 144, [20, 18, 16], UiStyle.FADED)
-		middle.call(made["says"], 153, [20, 18, 16], UiStyle.INK)
+		middle.call(made["says"] if made["says"] != "" else Text.t("Made by you"), 153, [20, 18, 16], UiStyle.FADED)
 		return
 	middle.call(GameState.pack.gear_name(piece), 131, [26, 24, 22, 20], {"fine": UiStyle.FINE, "epic": UiStyle.EPIC}.get(piece["rarity"], UiStyle.INK), true)
 	middle.call(InventoryScreen.stat_line(Catalog.item(id), int(piece["bonus"]), piece.get("affixes", {})), 143, [20, 18, 16], UiStyle.INK)

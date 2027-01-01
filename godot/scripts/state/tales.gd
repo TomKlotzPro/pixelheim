@@ -28,6 +28,9 @@ const IDS := [
 	"last_bucket",
 	"leaning_house",
 	"play",
+	"smithing_1",
+	"smithing_2",
+	"smithing_3",
 ]
 ## What the story ledger, and the journal's thread, call a tale.
 const KEY := "tale:"
@@ -143,14 +146,14 @@ static func offered(state: GameStateScript) -> String:
 
 
 ## The next piece whoever teaches a trade would have the hero make (a tale's `trade`:
-## {id, step}), "" for none: theirs at any time, beside the one tale of the day, and
-## not asked twice of a day.
+## {id, step}), "" for none: the one of the step after theirs, at any time, beside the
+## one tale of the day, and not asked twice of a day.
 static func lesson(npc_id: String, state: GameStateScript) -> String:
 	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return ""
 	for tale: Dictionary in all():
 		if tale.has("trade") and tale["who"] == npc_id and not begun(tale["id"], state) and int(_record(tale["id"], state).get("asked", -1)) < _today(state) \
-				and Trades.is_open(tale["trade"]["id"]) and _met(tale["id"], tale.get("when", []), state):
+				and Trades.is_open(tale["trade"]["id"]) and int(tale["trade"]["step"]) == Trades.step(tale["trade"]["id"], state.hero) + 1 and _met(tale["id"], tale.get("when", []), state):
 			return tale["id"]
 	return ""
 

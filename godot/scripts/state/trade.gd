@@ -578,7 +578,7 @@ func craft(recipe_id: String, grade := Afternoons.MISSED, picks := {}) -> Dictio
 		piece["made"] = {"grade": grade}
 		owner.pack.gear.append(piece)
 	elif by_hand:
-		count = 2 if grade == Afternoons.SUPERB and not entry.get("steep", false) else 1
+		count = 2 if grade == Afternoons.SUPERB and not entry.get("steep", false) and not entry.has("lesson") else 1
 		owner.pack.add_item(entry["itemId"], count)
 	elif Catalog.item(entry["itemId"]).has("slot"):
 		# Mastery shows in the work (PIX-182): Fine or Epic the more levels

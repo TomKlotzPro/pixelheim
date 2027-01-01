@@ -80,7 +80,8 @@ func test_every_beat_is_well_formed() -> void:
 	for tale in Tales.all():
 		var ids: Array = tale["beats"].map(func(beat: Dictionary) -> String: return beat["id"])
 		assert_eq(tale["beats"][0]["do"], "talk", "%s begins by a talk" % tale["id"])
-		assert_between(ids.size(), 3, 8, "%s: a few beats" % tale["id"])
+		# A lesson (Trades) is asked for, and shown.
+		assert_between(ids.size(), 2 if tale.has("trade") else 3, 8, "%s: a few beats" % tale["id"])
 		for beat: Dictionary in tale["beats"]:
 			var where := "%s:%s" % [tale["id"], beat["id"]]
 			assert_eq(ids.count(beat["id"]), 1, where + ", one of its name")

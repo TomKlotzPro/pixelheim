@@ -206,7 +206,7 @@ func test_worn_gear_is_never_sold() -> void:
 	assert_true(state.pack.gear_by_uid(spare).is_empty())
 
 
-func test_the_forge_raises_bonus_for_gold_and_smithing_xp() -> void:
+func test_the_forge_raises_bonus_for_gold() -> void:
 	_stand_in("town_shop")
 	var sword: String = state.pack.equipped["weapon"]
 	state.pack.gold = 1000
@@ -215,27 +215,26 @@ func test_the_forge_raises_bonus_for_gold_and_smithing_xp() -> void:
 	assert_true(state.trade.upgrade_gear(sword))
 	assert_eq(state.pack.gear_by_uid(sword)["bonus"], 1)
 	assert_eq(state.pack.gold, 1000 - Economy.forge_cost_for("rusty_sword", 0, 1))
-	assert_eq(state.hero.jobs["smithing"]["xp"], 10)
 	state.pack.gear_by_uid(sword)["bonus"] = 7
 	assert_false(state.trade.upgrade_gear(sword), "the cap holds at smithing 1")
 
 
 # ---- GameState: CRAFT (economy.test.ts) -----------------------------------------
 
-func test_forges_gear_as_an_instance_and_pays_smithing_xp() -> void:
+func test_forges_gear_as_an_instance() -> void:
 	_stand_in("town_smith")
 	state.hero.jobs["smithing"]["level"] = 3
 	state.pack.items = {"wolf_pelt": 2, "ember_shard": 2}
-	assert_true(state.trade.craft("craft_beast_cleaver")["made"])
+	assert_true(state.trade.craft("craft_beast_cleaver", Afternoons.GOOD)["made"])
 	assert_eq(state.pack.gear[-1]["itemId"], "beast_cleaver")
 	assert_false(state.pack.items.has("wolf_pelt"))
-	assert_eq(state.hero.jobs["smithing"]["xp"], 20, "PIX-181: 5 + 5 a recipe level (a level-3 cleaver)")
+	assert_eq(state.hero.jobs["smithing"]["xp"], 0, "a smith learns by pieces, never by XP (Trades)")
 
 
 func test_refuses_a_recipe_above_the_job_level() -> void:
 	_stand_in("town_smith")
 	state.pack.items = {"wolf_pelt": 2, "ember_shard": 2}
-	assert_false(state.trade.craft("craft_beast_cleaver")["made"])
+	assert_false(state.trade.craft("craft_beast_cleaver", Afternoons.GOOD)["made"])
 	assert_eq(state.pack.items["wolf_pelt"], 2)
 
 
@@ -253,17 +252,19 @@ func test_refuses_to_craft_away_from_the_station() -> void:
 	_stand_in("town")
 	state.hero.jobs["smithing"]["level"] = 3
 	state.pack.items = {"wolf_pelt": 2, "ember_shard": 2}
-	assert_false(state.trade.craft("craft_beast_cleaver")["made"])
+	assert_false(state.trade.craft("craft_beast_cleaver", Afternoons.GOOD)["made"])
 	assert_eq(state.pack.items["wolf_pelt"], 2)
 
 
-func test_the_home_workbench_crafts_both_trades_only_at_home() -> void:
+func test_the_home_workbench_makes_again_what_was_made_well_and_brews_only_at_home() -> void:
 	_stand_in("town_house")
 	state.settlement.house["owned"] = true
 	state.hero.jobs["smithing"]["level"] = 3
 	state.pack.items = {"wolf_pelt": 2, "ember_shard": 2, "forest_herb": 1, "marsh_reed": 1}
-	assert_false(state.trade.craft("craft_beast_cleaver")["made"], "an owned house is not a station")
+	assert_false(state.trade.craft("craft_beast_cleaver", Afternoons.GOOD)["made"], "an owned house is not a station")
 	state.settlement.house["workbench"] = true
+	assert_false(state.trade.craft("craft_beast_cleaver")["made"], "never made yet by one's own hand")
+	Trades.keep("smithing", "craft_beast_cleaver", Afternoons.GOOD, state.hero)
 	assert_true(state.trade.craft("craft_beast_cleaver")["made"])
 	assert_true(state.trade.craft("brew_potion_hp")["made"])
 	_stand_in("town")
@@ -271,12 +272,7 @@ func test_the_home_workbench_crafts_both_trades_only_at_home() -> void:
 	assert_false(state.trade.craft("craft_beast_cleaver")["made"], "the workbench does not travel")
 
 
-func test_the_craft_guide_knows_which_trades_are_here() -> void:
-	assert_eq(Economy.jobs_here("town_smith", false), ["smithing"])
-	assert_eq(Economy.jobs_here("town_alchemist", false), ["alchemy"])
-	assert_eq(Economy.jobs_here("town_house", false), [], "no workbench yet")
-	assert_eq(Economy.jobs_here("town_house", true).size(), 2, "the workbench does both")
-	assert_eq(Economy.jobs_here("overworld", true), [])
+func test_a_refusal_names_the_station() -> void:
 	assert_string_contains(Economy.station_hint("smithing"), "Hilda")
 
 

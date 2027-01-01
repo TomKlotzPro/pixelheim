@@ -32,7 +32,6 @@ func step_notebook(h: Harness) -> void:
 func step_bench(h: Harness) -> void:
 	var said := h.flags.value("--bench").split(":")
 	GameState.hero.jobs.get_or_add(said[0], {"level": 1, "xp": 0})["level"] = int(said[1])
-	Trades.by_id(said[0])["open"] = true
 	var item := said[2] if said.size() > 2 else ""
 	for entry: Dictionary in Economy.recipes().filter(func(one: Dictionary) -> bool: return one["itemId"] == item):
 		for need: String in entry["needs"]:

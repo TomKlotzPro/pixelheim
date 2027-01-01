@@ -565,15 +565,6 @@ static func station_shop(job: String) -> String:
 	return shop_at(_data()["jobStations"][job]["mapId"])
 
 
-## The trades a hero can craft where they stand (the pack's Craft tab).
-static func jobs_here(map_id: String, home_workbench: bool) -> Array[String]:
-	var jobs: Array[String] = []
-	for job: String in _data()["jobStations"]:
-		if at_job_station(job, map_id, home_workbench):
-			jobs.append(job)
-	return jobs
-
-
 ## The trade a faced tile works (PIX-234): the forges and anvils in Hilda's
 ## smithy, the cauldrons in Vex's workshop (each station's "tiles"), so E
 ## there opens the trade's recipes. "" for any other tile, and for the same
@@ -602,9 +593,10 @@ static func recipes() -> Array:
 
 
 ## Whether a recipe is offered yet: some wait for a moment of the story
-## (`when`, one of `seen`: Hilda cuts the crown's own for a crowned head).
+## (`when`, one of `seen`: Hilda cuts the crown's own for a crowned head), and a
+## `lesson`'s is made once and for all (`until`).
 static func offered(entry: Dictionary, seen: Array[String]) -> bool:
-	return not entry.has("when") or entry["when"] in seen
+	return (not entry.has("when") or entry["when"] in seen) and entry.get("until", "") not in seen
 
 
 ## Every recipe offered by trade, then easiest first, then by name: the pack's

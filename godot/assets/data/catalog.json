@@ -3240,6 +3240,33 @@
       "set": "emberforged",
       "tint": [0.8, 0.3, 0.2],
       "shape": "door"
+    },
+    "ploughshare": {
+      "name": "A Ploughshare for Bram",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "The last one was perfectly good. This one is better, and it's best not to say so."
+    },
+    "ten_spearheads": {
+      "name": "Ten Spearheads",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "All alike. One of them is the first. You've looked."
+    },
+    "plain_sword": {
+      "name": "A Sword for Nobody in Particular",
+      "category": "quest",
+      "sprite": "sword",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "It has nothing on it: no name, no stone. It's only very, very good."
     }
   },
   "roles": {

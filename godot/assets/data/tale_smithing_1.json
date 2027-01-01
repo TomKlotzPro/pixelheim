@@ -1,0 +1,46 @@
+{
+  "about": "A smith's first seal (Tales' lesson, Trades). What is made is a recipe of economy.json that hangs at the bench while the tale is under way.",
+  "id": "smithing_1",
+  "title": "Bram's Ploughshare",
+  "who": "smith",
+  "when": [{"kind": "questDone", "questId": "hildas_buckler"}],
+  "order": 1,
+  "trade": {"id": "smithing", "step": 1},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "smith",
+      "lines": [
+        "Bram's ploughshare met a stone. The stone's fine.",
+        "Make him another. He'll tell you the last one was perfectly good. It was. That's what I'd like you to beat."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll need a hammer",
+          "line": "Mine's on its hook. The old one. You'll know it: it looks tired. The iron's on the house.",
+          "to": "make"
+        },
+        {"id": "later", "label": "Another day", "line": "The stone isn't going anywhere. Neither is Bram.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "smith",
+      "item": "ploughshare",
+      "count": 1,
+      "text": "Forge Bram a ploughshare at Hilda's anvil, and show it to her",
+      "hint": "The anvil is beside her. The iron is hers, this once.",
+      "lines": [
+        "(She drops it on the floor. It rings a long time. She waits until it has quite finished.) It'll do.",
+        "I've never said that of a first one. I'd rather it didn't get about."
+      ]
+    }
+  ],
+  "talk": {"make": {"villager_bram": ["It met a stone, the old one. Good stone. I've moved it to where I can keep an eye on it."]}},
+  "after": {"villager_bram": ["The new share goes through clay like a spoon. The last one was perfectly good, mind."]},
+  "kept": "Hilda dropped your ploughshare on the floor, to hear it ring. It rang.",
+  "reward": {"xp": 60, "gold": 0}
+}
