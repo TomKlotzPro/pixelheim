@@ -523,8 +523,8 @@ func land() -> void:
 		return
 	_from = position
 	_to = Packs.middle(Offing.MOORED) if world.map.id == Offing.BAY else position
-	# From its other side, round the jetty's end.
-	_round = maxf(0.0, (Offing.JETTY.y + 2.5) * MapView.TILE - _from.y) if _from.x < _to.x - 4.0 * MapView.TILE else 0.0
+	# From its other side, round the jetty's end, and this side of the line.
+	_round = maxf(0.0, (Offing.JETTY.y + 2.5) * MapView.TILE - maxf(_from.y, _to.y)) if _from.x < _to.x - 4.0 * MapView.TILE else 0.0
 	_lands_s = maxf(LANDS_S, _from.distance_to(_to) / SPEED)
 	velocity = Vector2.ZERO
 	_begin(LANDS)

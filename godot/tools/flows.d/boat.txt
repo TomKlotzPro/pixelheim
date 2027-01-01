@@ -9,6 +9,8 @@ boat-ashore | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:76,25,sail:
 boat-home | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:90,4,sail:u:0.6,rest:3,land | map=saltmere boat=saltmere:36,31:moored:.* save=saltmere\(32, 31\) | travel
 # The same from the jetty's other side.
 boat-home-west | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:84,4,sail:u:0.9,rest:3,land | map=saltmere boat=saltmere:36,31:moored:.* save=saltmere\(32, 31\) | travel
+# And from close beside it, without swinging out over the line.
+boat-home-beside | --map saltmere --at 32,31 --day 3 --hour 11:00 --boat at:28,33,sail:u:1.7,rest:1,land | map=saltmere boat=saltmere:36,31:moored:.* save=saltmere\(32, 31\) | travel
 # Held against a reef she goes round it, and isn't caught on it.
 boat-reef | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:86,89,full,sail:l:2.7,sail:dl:3.5 | boat=offing:[4-7]\d,1\d\d:sails:6:1\d\d:.* | travel
 # Whoever the hero faces beside her is spoken with, and not left for the sea.
