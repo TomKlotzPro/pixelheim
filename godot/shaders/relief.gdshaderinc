@@ -572,8 +572,8 @@ void light() {
 				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at), flat_here - 2.0) : -1.0;
 				share *= WATER_POOL;
 				if (heat >= 0.0) {
-					// A flame's own inks, gold to ember; another light's own hue.
-					lit = glass.r > glass.b * 1.25 && glass.g > 0.45 ? INK_FLAME[int(heat * 3.99)] : pow(glass, vec3(mix(2.4, 0.8, heat))) * mix(0.6, 1.05, heat);
+					// A flame's own inks, gold to ember; another light's own hue, a green one's too.
+					lit = glass.r > glass.b * 1.25 && glass.r >= glass.g && glass.g > 0.45 ? INK_FLAME[int(heat * 3.99)] : pow(glass, vec3(mix(2.4, 0.8, heat))) * mix(0.6, 1.05, heat);
 					share = burn;
 				}
 			}
