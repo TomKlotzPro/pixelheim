@@ -27,6 +27,9 @@ var cornered := false
 ## The start back, which a blow cuts short (end_flinch), so a bite's tell
 ## never takes a stretched shape for its rest.
 var _flinch_tween: Tween
+## What it takes to frighten it (Renown), and whether it has run of the hero's name.
+var _nerve := randf()
+var _resigned := false
 ## Let go with its life (Mercy): it runs for good, no blow finds it, and it is gone
 ## once it is far enough or has nowhere left to run.
 var for_good := false
@@ -44,6 +47,21 @@ static func flees_from(fighter: Dictionary, hero_level: int, held := false) -> b
 	if held or Bestiary.fights_like_boss(fighter):
 		return false
 	return Packs.outmatched(Bestiary.level_of(fighter), bool(fighter["elite"]), hero_level)
+
+
+## Whether the hero's name alone is enough for it, strong as it is.
+func cowed() -> bool:
+	return not held_to_fight() and not Bestiary.fights_like_boss(foe.fighter) and Renown.cows(foe.fighter, _nerve, GameState)
+
+
+## It runs of the name: with a cry, the first time, and with its purse.
+func resign() -> void:
+	foe.fighter["gold"] = 0
+	if _resigned:
+		return
+	_resigned = true
+	var cries: Array = Renown.data()["fear"]["cries"]
+	foe.world.fx.say(cries.pick_random(), foe.global_position + Vector2(0, foe.drawing.bar_at - 12.0))
 
 
 ## Bound to its fight whatever the levels: sent at the escort's wagon, one of

@@ -24,6 +24,11 @@ static func folk() -> Array:
 	return data()["folk"]
 
 
+## Whether its kind can talk, and so has heard what is said of the hero.
+static func talks(kind: String) -> bool:
+	return folk().any(func(who: Dictionary) -> bool: return kind in who["kinds"])
+
+
 static func one(id: String) -> Dictionary:
 	for each: Dictionary in folk():
 		if each["id"] == id:

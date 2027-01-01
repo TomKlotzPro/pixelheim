@@ -348,6 +348,9 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 			if not player.dead and sees and route.can_reach(to_player):
 				if EnemyFlight.flees_from(fighter, GameState.hero.level, flight.held_to_fight()):
 					flight.take_fright(to_player)
+				elif flight.cowed():
+					flight.resign()
+					flight.take_fright(to_player)
 				else:
 					notice()
 			else:

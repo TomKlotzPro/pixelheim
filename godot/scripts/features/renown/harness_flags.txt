@@ -1,0 +1,4 @@
+# The hero's name's harness flags: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--nerve | <0..1> | what it takes to frighten each foe that can talk, 0 to 1 (Renown): 0 and all those well under a feared hero run, 1 and none does
+--stone | <npc> | one of renown.json's `throws`, freed or carried for already, comes by in today's first fight in sight of a road, for a hero people love; the report's stone=
