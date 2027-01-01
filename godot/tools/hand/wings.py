@@ -1,5 +1,5 @@
 """The three shops of the village once their owner has paid for a wing (Holdings.grown): each room as it was, pixel for pixel, its east wall
-opened between two posts, a sill where it stood, and past it a bay nobody has worn yet, with what the money brought into it.
+opened between two posts, and past them a bay with a floor nobody has worn yet, and in it what the money brought.
 
 On a sheet of their own, which their layouts name (`sheet` in interiors.json).
 python -B wings.py [folder]: draws them all again from nothing: wings.png, wings_lit.png, wings.json."""
@@ -74,27 +74,6 @@ def iron_edge(c, x, y0, y1):
         c.rect(x, y, x + 3, y + 2, C('deep', 2)); c.rect(x, y, x + 3, y, C('deep', 4)); c.rect(x + 1, y + 6, x + 1, y + 10, C('ice', 5))
 
 
-def sill(c, x, y0, y1, ramp):
-    """Where the wall stood, let in flush: a board laid across the ends of the others, or a row of thin slabs, rubbed pale where one goes through."""
-    g, y = rng(y1), y0
-    yy, xx = grid_of(c)
-    hue, high, edge = ('ash', (15, 25), ('soot', 2)) if ramp == 'stone' else ('hide', (38, 60), ('cocoa', 1))
-    band = (xx >= x + 2) & (xx <= x + 7) & (yy >= y0) & (yy <= y1)
-    c.fill(band, hue, 2)
-    for side in (x + 1, x + 8):                                               # no lit side: it lies, it doesn't stand
-        c.rect(side, y0, side, y1, C(*edge))
-    while y <= y1:
-        n = min(int(g.integers(*high)), y1 - y + 1)
-        c.rect(x + 2, y + n - 1, x + 7, y + n - 1, C(*edge))
-        if ramp != 'stone':
-            for a, b in ((x + 4, y + 2), (x + 5, y + n - 4)):
-                c.dot(a, min(b, y1), C('cocoa', 0))
-        y += n
-    c.shade(band & (np.abs(yy - (y0 + y1) / 2 + 8) < 40 + (noise(c.h, c.w, 5, 71) - .5) * 26), 1)
-    for _ in range(9):
-        a, b = x + int(g.integers(2, 7)), int(g.integers(y0 + 20, y1 - 40)); c.rect(a, b, a + 1, b, C(hue, 4))
-
-
 def jamb(c, x, ramp):
     """The end of the old wall, left standing against the back one and made good: an oak with its braces, or quoins under a corbel."""
     if ramp == 'stone':
@@ -120,7 +99,7 @@ def jamb(c, x, ramp):
 
 
 def grown(name, wall, floor, post, coping, glazed=False):
-    """The shell of `name` with its bay: `post` is what its posts and its sill are of, `coping` the new walls' tops."""
+    """The shell of `name` with its bay: `post` is what holds its roof up against the back wall, `coping` the new walls' tops."""
     old, about = R.shell(name)
     w, h = about['room']
     x0, wide, deep = (w - 2) * 16, BAY * 16, (h - 4) * 16
@@ -141,7 +120,6 @@ def grown(name, wall, floor, post, coping, glazed=False):
         c.put(s, x, y)
     if glazed:
         iron_edge(c, x0 + wide, 16, (h - 1) * 16 - 1)
-    sill(c, x0 + 3, 48, (h - 1) * 16 - 1, post)
     jamb(c, x0 + 8, post)
     return c, {'foot': [(w + BAY) * 8, h * 16 + 15], 'room': [w + BAY, h], 'look': about['look']}
 
@@ -255,14 +233,15 @@ def counter_lanterns():
     for i in range(3):                                                        # folded, and folded again
         y = 26 - i * 2
         c.rect(46 + i % 2, y, 57, y + 1, C('khaki', 3)); c.rect(46 + i % 2, y, 57, y, C('khaki', 4)); c.rect(57, y, 57, y + 1, C('khaki', 1))
-    lay(c, lambda n: n.map(47, 27, ['sssssss', 'srwrwrs', 'swrwrrs', 'srrrrrs', 'sVVVVVs', 'sssssss'], {**K, 'w': C('wine', 2)}), line=(OAK, 0))
+    lay(c, lambda n: n.map(47, 27, ['sssssss', 'sVVVVVs', 'wwwwwws', 'sssssss', 'sVVVsss', 'sssssss'], {**K, 'w': C('wine', 2)}), line=(OAK, 0))
     c.rect(33, 27, 40, 27, C('hide', 4)); c.dot(35, 27, C('hide', 1)); c.dot(38, 27, C('hide', 1))
     return stand(c, 4, 1, flame=[21, 11], through=True)
 
 
 ANCHOR = ['.....ddd.....', '....d...c....', '....d...c....', '.....ddc.....', '.....dcb.....', '3333343333332', '2222232222221', '.....dcb.....', '.....dcb.....', '.....dcb.....', '.....dXb.....', '.....dcb.....', '.....dcb.....',
           '.....dcb.....', 'd....dcb....b', 'dc...dcb...cb', 'dXc..dcb..ccb', '.dcc.dcb.ccb.', '..dccdcccXb..', '...dXcccbb...', '.....cbb.....']
-COCK = ['...WW..........', '..XWWW......99.', '..999W.....998.', '.9988......9887', '77988.....98877', '..9988...988876', '..V99888888876.', '...9988888877..', '...998888877...', '....98887776...', '.....887776....', '.......76......', '......78.......']
+COCK = ['...W.W............', '..XWWW......999...', '..9999.....98889..', '.99999....988.889.', '7799998...98.99.89', '..X9998..998.988.9', '..X99998.9889.98..', '...99998898889.8..', '...999988888898...', '....99988888887...',
+        '....99888888877...', '.....988888877....', '......8888777.....', '.......77.77......']
 
 
 def oddities():
@@ -274,7 +253,7 @@ def oddities():
     lay(c, lambda n: n.map(3, 12, ANCHOR, {**K, '3': C('hide', 3), '2': C('hide', 2), '1': C('hide', 1), '4': C('hide', 4)}))
     c.rect(23, 14, 24, 33, C(IRON, 3)); c.rect(24, 14, 24, 33, C(IRON, 1)); c.rect(20, 32, 27, 33, C(OAK, 3)); c.rect(20, 33, 27, 33, C(OAK, 1))
     lay(c, lambda n: n.map(18, 21, ['99.......99', '98777777787', '.7.......7.'], K))      # its two arms, no letters left on them
-    lay(c, lambda n: n.map(17, 1, COCK, K))
+    lay(c, lambda n: n.map(15, 0, COCK, K))
 
     def harp(n):
         for (a, b), (d, e) in (((32, 13), (34, 16)), ((34, 16), (42, 32))):  # the box, its pillar, the neck between them
