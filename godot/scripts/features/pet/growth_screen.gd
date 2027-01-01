@@ -99,6 +99,8 @@ func _open() -> void:
 	var tall := -Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset)
 	near = minf(CLOSE, floorf((STANDS - TOPMOST) / tall))
 	feet.y = minf(feet.y + tall * near / 2.0, STANDS)
+	# Nor does it leap off the screen for joy.
+	near = minf(near, floorf(-feet.y / Ink.crown(bodies[1].sprite_frames, [Figures.pick(bodies[1].sprite_frames, "joy", "right")], bodies[1].offset)))
 	for body in bodies:
 		body.position = feet
 		body.scale = Vector2.ONE * near

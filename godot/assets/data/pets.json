@@ -57,7 +57,7 @@
         {"id": "brown", "name": "Brown", "called": "Nutmeg"},
         {"id": "black", "name": "Jet black", "called": "Thistle"}
       ],
-      "ages": ["Kid", "Young goat", "Billy goat", "Great goat", "Golden horns"],
+      "ages": ["Kid", "Young goat", "Under the weather", "Foghorn", "Thunderhead"],
       "fights": {
         "kind": "charges",
         "health": [0.5, 0.65, 0.8, 1.0, 1.15],
@@ -115,7 +115,7 @@
         {"id": "black", "name": "Jet black", "called": "Bilberry"},
         {"id": "honey", "name": "Honey", "called": "Crumpet"}
       ],
-      "ages": ["Bear cub", "Young bear", "Bear", "Great bear", "The crown's bear"],
+      "ages": ["Bear cub", "Young bear", "The robin's bear", "Thicket bear", "The walking hill"],
       "fights": {
         "kind": "guards",
         "health": [0.7, 0.85, 0.9, 1.0, 1.2],

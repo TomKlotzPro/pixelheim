@@ -23,6 +23,10 @@ const SMALL := 2
 ## No animal grown up is drawn taller than the room over the straw.
 const ROOM := 78.0
 const AGES_WIDE := 178.0
+## Its name's middle: over the little ones, the grown ones rise as high as it.
+const NAME_AT := 59.0
+## A head in its row, in the animal's own pixels.
+const HEAD := Vector2(24, 22)
 const BASKET := "basket"
 
 var step := KIND
@@ -237,7 +241,7 @@ func _take(id: String) -> String:
 ## The name over the straw turned into a field, the letters it had chosen, so
 ## the first typed takes their place. Enter keeps what is written.
 func _write() -> String:
-	field = name_field(called, Rect2(Vector2(20, 116) * Book.PX, Vector2(182, 14) * Book.PX))
+	field = name_field(called, Rect2(Vector2(NAME_AT - 55, 116) * Book.PX, Vector2(110, 14) * Book.PX))
 	field.text_submitted.connect(func(_text: String) -> void: _written())
 	field.focus_exited.connect(_written)
 	book.add_child(field)
@@ -343,7 +347,7 @@ func _show_view() -> void:
 	var alive := _live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", minf(ALIVE, floorf(ROOM * Book.PX / float(said["body"][3]))))
 	Pet.script_of(one["id"]).adorn(alive, one["age"], one["coat"])
 	if one["name"] != "" and field == null:
-		on.add_child(Book.line(one["name"], Vector2(AGES_AT.x, 122), 26, UiStyle.INK, true, "center"))
+		on.add_child(Book.line(one["name"], Vector2(NAME_AT, 122), 26, UiStyle.INK, true, "center"))
 	_ages(on, one)
 
 
@@ -384,17 +388,19 @@ func _ages(on: Control, one: Dictionary) -> void:
 		x += (picture.get_width() + gap) * SMALL
 
 
-## `id` at `age` standing, cut to what is drawn of it.
-static func _body(id: String, age: int, coat_id: String) -> Texture2D:
+## `id` at `age` standing, cut to what is drawn of it; `faced`, to its face,
+## where its sheet knows something that stands over it (a bear's boughs).
+static func _body(id: String, age: int, coat_id: String, faced := false) -> Texture2D:
 	var art := Pets.sheet(id, age, coat_id)
 	var frames := Figures.frames(art)
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
-	return Ink.part(whole, Rect2(Ink.used(whole)))
+	var face: Array = FigureArt.about(art["sheet"]).get("face", [])
+	return Ink.part(whole, Rect2(Vector2(face[0], face[1]), HEAD) if faced and not face.is_empty() else Rect2(Ink.used(whole)))
 
 
 ## Its head, for its row: whole while it is little. From its ears down: a tail
 ## may rise higher behind.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
-	var body := _body(id, age, coat_id)
-	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
+	var body := _body(id, age, coat_id, true)
+	var size := Vector2(minf(HEAD.x, body.get_width()), minf(HEAD.y, body.get_height()))
 	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, minf(Pet.ears(body, int(size.x)), body.get_height() - size.y)), size))
