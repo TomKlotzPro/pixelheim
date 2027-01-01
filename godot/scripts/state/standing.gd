@@ -66,11 +66,14 @@ static func laid(map_id: String, state: GameStateScript) -> Dictionary:
 	return out
 
 
+static var _majesty := RegEx.create_from_string(",\\sMajest(?:y|é)|^Majest(?:y|é)\\x{202F}?!\\s")
+
+
 ## `line` as the hero is spoken to: nobody says Majesty to a head without a crown.
 static func addressed(line: String) -> String:
 	if GameState.has_seen(Crowning.CROWNED):
 		return line
-	return line.replace(", Majesty", "").replace("Majesty! ", "").replace(", Majesté", "").replace("Majesté ! ", "")
+	return _majesty.sub(line, "", true)
 
 
 static func powers() -> Array:

@@ -106,6 +106,8 @@ func test_no_crown_is_spoken_of_before_there_is_one() -> void:
 	var royal := RegEx.create_from_string(ROYAL)
 	for line in said:
 		assert_null(royal.search(Standing.addressed(line)), line)
+	assert_eq(Standing.addressed("Majesté\u202f! Attention à la…"), "Attention à la…", "and in French")
+	assert_eq(Standing.addressed("J'ai pas peur, Majesté\u202f!"), "J'ai pas peur\u202f!")
 	assert_eq(Realm.flag(GameState.settlement), "red_letter")
 	assert_true(WorldArt.has("things", "standard_red_letter"), "the village's own standard")
 
