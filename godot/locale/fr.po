@@ -5589,6 +5589,10 @@ msgid "A Satchel of Icons"
 msgstr "Une besace d'icônes"
 
 #: assets/data/changelog.json
+msgid "A Softer Light"
+msgstr "Une lumière plus douce"
+
+#: assets/data/changelog.json
 msgid "A TELL BEFORE THE BITE: monsters flash before they bite, and the bite misses if you step away in time"
 msgstr "UN SIGNE AVANT LA MORSURE : les monstres clignotent avant de mordre, et la morsure rate si vous vous écartez à temps"
 
@@ -6143,6 +6147,10 @@ msgstr "Une petite plume écrit près de l'horloge chaque fois que le jeu sauveg
 #: assets/data/changelog.json
 msgid "A small-screen pass: panels fit, the HUD compacts, and nothing overlaps at any width"
 msgstr "Un passage pour les petits écrans : les panneaux tiennent, l'interface se resserre, et rien ne se chevauche, quelle que soit la largeur"
+
+#: assets/data/changelog.json
+msgid "A staff throws nothing but arcane: its third bolt is a comet of violet that opens into a ring of blades, and no more fire"
+msgstr "Un bâton ne lance plus que de l'arcane : son troisième trait est une comète violette qui s'ouvre en couronne de lames, et plus de feu"
 
 #: assets/data/changelog.json
 msgid "A stairwell in each room goes down to the cave, and going into the dark is a choice: the stair asks first"
@@ -12853,6 +12861,10 @@ msgid "The life bar of a boss who gives up is empty: it counts down to the momen
 msgstr "La barre de vie d'un boss qui se rend est vide : elle compte jusqu'au moment où il s'arrête, plus jusqu'au dernier souffle"
 
 #: assets/data/changelog.json
+msgid "The light falls softly on you, your friends and your foes: on the hair, the cloak, the edge of a shield. The pixel line that ran round everybody is gone, and behind a tree or a roof too"
+msgstr "La lumière se pose en douceur sur vous, vos amis et vos ennemis : sur les cheveux, la cape, le bord d'un bouclier. Le trait de pixels qui faisait le tour de chacun a disparu, derrière un arbre ou un toit aussi"
+
+#: assets/data/changelog.json
 msgid "The light on every edge is drawn again. A lamp lays a gold crescent on the side it stands on, the moon a silver one, and a low sun gilds whatever faces it. The crescent thickens towards the light and thins to nothing on the dark side, and at noon it leaves your colours alone"
 msgstr "La lumière sur les contours est entièrement refaite. Une lampe pose un croissant d'or du côté où elle se trouve, la lune un croissant d'argent, et le soleil bas dore ce qui lui fait face. Le croissant s'épaissit vers la lumière et s'efface du côté sombre ; à midi, il laisse leurs couleurs aux gens et aux choses"
 
@@ -13303,6 +13315,10 @@ msgstr "Le coffre de rangement, la banque et les ouvrages du village gardent la 
 #: assets/data/changelog.json
 msgid "The story has one chapter more than it used to: when you think it is over, there is still a lamp to bring home"
 msgstr "L'histoire compte un chapitre de plus qu'avant : quand vous la croirez finie, il restera une lampe à ramener à la maison"
+
+#: assets/data/changelog.json
+msgid "The story no longer skips a place you left: with Tam's ladle still in the sea cave, it is the next thing to do, whatever letter you have carried since"
+msgstr "L'histoire ne saute plus un lieu laissé derrière vous : si la louche de Tam est encore dans la grotte marine, c'est elle la prochaine chose à faire, quelle que soit la lettre portée depuis"
 
 #: assets/data/changelog.json
 msgid "The story says what really happened: five of the village climbed to mend the seal and only one came home, the dream counts three torches, and Fafnyr is awake on his hoard"

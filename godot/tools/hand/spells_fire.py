@@ -312,4 +312,52 @@ def spark_burst():
     return {'frames': frames, 'fps': 20, 'glow': False, 'at': [16, 16]}
 
 
-SPELLS = {f.__name__: f() for f in (embers, smoke, fireball, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst)}
+def orb():
+    """The staff's third bolt: a great white heart, and the three ribbons of violet it draws behind it, flicked outwards at their ends."""
+    frames, x = [], 12.5
+    for i in range(6):
+        t, cel = i / 6, Cel(26, 30)
+        limbs = [deep(cel, curve((x, 11), (x + wave(t, 0, 3.4), 18), (x + wave(t, .3, 4), 28.5)), [4.6, 3.6, 2.2, .6])]
+        for side, lag in ((-1, .15), (1, .65)):
+            limbs.append(deep(cel, curve((x + side * 2, 7), (x + side * (8.4 + wave(t, lag, .8)), 12), (x + side * (4.6 + wave(t, lag + .2, 1.4)), 19), (x + side * (10.6 + wave(t, lag + .45, 1.4)), 24 + wave(t, lag, 2))), [5, 3.8, 2.5, .6]))
+        limbs.append(deep(cel, curve((x, 2.8), (x, 7), (x, 12)), [1.6, 5.6, 6.6, 4.6]))
+        bands(cel, np.max(limbs, 0), ARCANE, (0, .8, 1.7, 2.9, 3.9))
+        for lag, side in ((.1, -1), (.6, 1)):  # a mote let go between them, and gone
+            u = (t + lag) % 1
+            cel.fill(ball(cel, x + side * (3.6 + 1.6 * u), 19 + 9 * u, 1.5 - 1.1 * u) > 0, *ARCANE[3])
+        frames.append(clean(cel))
+    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [13, 9]}
+
+
+def orb_burst():
+    """Where it lands: the ball swells and its heart opens, and six blades of violet wheel out of it, thinner and thinner, to their motes."""
+    n, frames, x, y = 8, [], 23.5, 23.5
+    blades = [(8, 1.), (66, .8), (128, .95), (187, .78), (248, 1.), (306, .84)]
+    motes = [(30, 15, 2), (98, 19, 1.6), (160, 16, 2), (222, 20, 1.5), (280, 16, 1.8), (345, 20, 1.6)]
+    for i in range(n):
+        cel, u = Cel(48, 48), i / (n - 1)
+        if i < 2:
+            body = ball(cel, x, y, (9.5, 13.5)[i])
+            arms = [deep(cel, arc(x, y, 4, (14, 21)[i] * k, a - 26, a), [4.6, 3.4, .7]) for a, k in blades]
+            bands(cel, np.maximum(body, np.max(arms, 0)), ARCANE, (0, 1, 2.3, 4, 6.4))
+        else:
+            hole = -ball(cel, x, y, (0, 0, 8.5, 13.5, 17, 19.5, 21, 22)[i])
+            whirl = 34 * ease(u)
+            for a, k in blades:
+                far, long, thick = (15 + 8 * ease(u)) * (.86 + .14 * k), 74 * (1.05 - u), 6.4 * k * (1.02 - u) ** .8
+                path = arc(x, y, far * .74, far, a + whirl - long, a + whirl)
+                depth = deep(cel, path, [.7, thick * .7, thick, thick * .62, .7])
+                if i == 2:
+                    depth = np.maximum(depth, np.minimum(ball(cel, x, y, 15), hole))
+                bands(cel, depth, ARCANE[:5 if u < .5 else 4], (0, .9, 1.9, 3, 4.3))
+            for a, r, size in motes:
+                g = r * (.5 + .62 * ease(u))
+                px, py = x + g * np.sin(np.radians(a + whirl * .6)), y - g * np.cos(np.radians(a + whirl * .6))
+                left = size * (1.25 - u)
+                cel.fill(ball(cel, px, py, left) > 0, *ARCANE[3])
+                cel.fill(ball(cel, px, py, left - .9) > 0, *ARCANE[4])
+        frames.append(clean(cel))
+    return {'frames': frames, 'fps': 20, 'glow': False, 'at': [24, 24]}
+
+
+SPELLS = {f.__name__: f() for f in (embers, smoke, fireball, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst, orb, orb_burst)}

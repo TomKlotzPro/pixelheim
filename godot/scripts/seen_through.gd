@@ -5,16 +5,16 @@ extends SubViewport
 ## their level, and whoever walks with the hero, laid as they are drawn now on
 ## a small picture of their own, a texel a pixel of the world, that says of
 ## each whose shape it is and how far down they stand. What is drawn over one
-## of them (shaders/see_through.gdshaderinc) hides them, but for a thin line
-## of light round their shape: until v0.501 they showed there whole, and
-## seemed to stand before the tree.
+## of them (shaders/see_through.gdshaderinc) hides them, but for a little
+## light on their shape: until v0.501 they showed there whole, and seemed to
+## stand before the tree.
 
-## Whose shape it is (the picture's alpha): a foe's has a line of light.
+## Whose shape it is (the picture's alpha): a foe's has a light of its own.
 const HERO := 1.0
 const FOE := 0.75
 const FRIEND := 0.5
-## And round each, a pixel wide, what is dark beside that line: a light line
-## alone was lost on a tent's canvas.
+## And round each, a pixel wide, what is dark beside that light: alone it was
+## lost on a tent's canvas.
 const EDGE := 0.25
 const ROUND := [Vector2.LEFT, Vector2.UP, Vector2.RIGHT, Vector2.DOWN]
 ## The picture covers the view and this much round it, in pixels of the

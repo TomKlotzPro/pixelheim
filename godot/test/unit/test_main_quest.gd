@@ -185,6 +185,18 @@ func test_the_lamps_wait_for_the_villages_age() -> void:
 	assert_eq(_next(), "letter_hale", "the age came first")
 
 
+## Pell's letter handed over with Tam's ladle still in the sea cave (Tom went on
+## to chapter 3 without it): the ladle is next, then on from Blackiron.
+func test_a_letter_carried_early_leaves_no_cave_behind() -> void:
+	for quest_id: String in ["letter_wenna", "letter_pell"]:
+		state.progression.quests[quest_id] = {"progress": 1, "done": true}
+	assert_eq(_next(), "ladle")
+	assert_eq(MainQuest.chapter_at(state.progression, state.settlement), 2)
+	state.progression.hunted.append("tidecaller")
+	assert_eq(_next(), "ingot")
+	assert_eq(MainQuest.chapter_at(state.progression, state.settlement), 3)
+
+
 ## The Night of Bells (PIX-253 step 9): the run home, then its beats one
 ## after another as the night runs past them, then home: Morvax's choice
 ## (step 10), and once it's made the story is told.
