@@ -44,6 +44,9 @@ const BUMPS := 0.35
 ## How long she takes to drift out and back without a sail, and how far.
 const DRIFTS_S := 6.0
 const DRIFTS_TO := Vector2(6, 46)
+## From half so wide, an animal in her bow hid whoever steers as she came toward us: it
+## lies down then.
+const HIDES_HELM := 26.0
 const BOARDS_S := 0.45
 const LANDS_S := 0.6
 const REACH := 66.0
@@ -85,7 +88,7 @@ var _clad := {}
 ## before them: the one further off is drawn first.
 var _crew := Node2D.new()
 var _bow := Node2D.new()
-var _beast := AnimatedSprite2D.new()
+var _beast: AnimatedSprite2D
 var _before_bow := Sprite2D.new()
 ## What shines of her at night, and its light on the water.
 var _glass := Sprite2D.new()
@@ -223,8 +226,7 @@ func _ready() -> void:
 		_swell.add_child(part)
 	for part: Node2D in [_rider[1], _rider[0], _before]:
 		_crew.add_child(part)
-	for part: Node2D in [_beast, _before_bow]:
-		_bow.add_child(part)
+	_bow.add_child(_before_bow)
 	add_child(_spray)
 	_spray.draw.connect(_draw_spray)
 	_gulls.z_index = Z_GULLS
@@ -245,7 +247,7 @@ func _ready() -> void:
 		part.texture = load(DRAWN)
 	_glass.texture = load(DRAWN.replace(".png", "_lit.png"))
 	_glass.material = Lights.unshaded()
-	for part: CanvasItem in [_hull, _before, _before_bow, _beast, _rider[0], _rider[1]]:
+	for part: CanvasItem in [_hull, _before, _before_bow, _rider[0], _rider[1]]:
 		part.material = Npc.rim_material()
 	_swell.add_child(_dress)
 	_dress.cloths = lay_over(null)
@@ -744,11 +746,34 @@ func _draw_gulls() -> void:
 var bowed := ""
 
 
+## `frames` in her bow from now on, a figure of its own each time: what shines of `pet`
+## and what lives about it (Pet.adorn) come and go with it.
+func _seat(frames: SpriteFrames, pet: Pet = null) -> void:
+	if _beast != null:
+		if _beast.sprite_frames == frames:
+			return
+		_beast.queue_free()
+	_beast = AnimatedSprite2D.new()
+	_beast.sprite_frames = frames
+	_beast.material = Npc.rim_material()
+	_bow.add_child(_beast)
+	_bow.move_child(_beast, 0)
+	if pet == null:
+		return
+	var coat: String = Pets.kept(GameState.settlement, pet.id)["coat"]
+	var shining := FigureArt.lit(Pets.sheet(pet.id, pet.age, coat))
+	if shining != null:
+		EnemyDrawing.shine_on(_beast, shining)
+	var about: Node2D = Pet.script_of(pet.id).adorn(_beast, pet.age, coat)
+	if about != null:
+		about.position.y = -pet.sprite.position.y
+
+
 ## Their animal, if one is with them, in her bow; or whoever came along.
 func _lay_in_bow(at: Vector2) -> void:
 	if passenger != null:
 		_bow.visible = phase != MOORED
-		_beast.sprite_frames = passenger
+		_seat(passenger)
 		_beast.play(Figures.pick(passenger, "idle", "left" if cos(heading) < -0.1 else "right") if bowed == "" else bowed)
 		if GameState.settings.reduce_motion and bowed == "":
 			_beast.pause()
@@ -760,9 +785,9 @@ func _lay_in_bow(at: Vector2) -> void:
 	_bow.visible = phase == SAILS and is_instance_valid(pet) and not pet.down() and pet.sprite.sprite_frames != null
 	if not _bow.visible:
 		return
-	_beast.sprite_frames = pet.sprite.sprite_frames
+	_seat(pet.sprite.sprite_frames, pet)
 	var dir := "left" if cos(heading) < -0.1 else "right"
-	for act: String in ["sit_", "idle_"]:
+	for act: String in ["sleep_" if pet.half > HIDES_HELM and sin(heading) > 0.5 else "sit_", "idle_"]:
 		if _beast.sprite_frames.has_animation(act + dir):
 			_beast.play(act + dir)
 			break
