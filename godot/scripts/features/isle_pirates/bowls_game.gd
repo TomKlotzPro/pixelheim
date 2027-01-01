@@ -118,7 +118,9 @@ func leave() -> void:
 	phase = DONE
 	ground.bed = bowls.pig
 	queue_free()
-	ground.score = [0, 0]
+	# Played out, it stays on the slate until the next.
+	if bowls.won_by() < 0:
+		ground.score = [0, 0]
 	ground.over()
 
 

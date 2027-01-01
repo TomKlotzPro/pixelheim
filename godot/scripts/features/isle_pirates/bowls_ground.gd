@@ -287,9 +287,10 @@ func _chalk_score() -> void:
 	var about := WorldArt.about(ART, "slate")
 	var foot := WorldArt.foot(ART, "slate")
 	var board := Vector2(about["board"][0], about["board"][1]) - foot
-	if game == null and Tales.beat(TALE, GameState).get("id", "") in ["hear", "pig"] and rows[0]["id"] == "pirate_agatha":
+	var mapped: bool = game == null and Tales.beat(TALE, GameState).get("id", "") in ["hear", "pig"] and rows[0]["id"] == "pirate_agatha"
+	if mapped:
 		_chalk_map(board)
-	for side in 2 if game != null else 0:
+	for side in 2 if game != null or (not mapped and maxi(score[0], score[1]) > 0) else 0:
 		var at := board + Vector2(4, 2 + side * 11)
 		# Whose it is: a ball of theirs, as it lies on the shell.
 		slate.draw_circle(at + Vector2(0, 4), 3.0, [Color("8fb4d8"), Color("d8956b")][side])
