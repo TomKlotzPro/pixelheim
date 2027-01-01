@@ -42,6 +42,10 @@ static func waiting(state: GameStateScript) -> Array[Dictionary]:
 	if not hearing.is_empty():
 		var step := String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"]
 		out.append(_told("court", Text.t("The morning's audience"), step, Text.t("Each morning until noon, somebody brings you their troubles. Sit on the throne to hear them."), "throne").merged({"who": hearing["npc"]}, true))
+	var afternoon := Afternoons.waits(state)
+	if afternoon != "":
+		var row := Afternoons.about(afternoon)
+		out.append(_told("afternoon", row["title"], row["step"], Text.t("What you answered at court is going on in the village. They'd like you there, until seven."), "", Vector2i(int(row["at"][0]), int(row["at"][1]))).merged({"who": row["folk"][0]["who"]}, true))
 	if not Guard.report(state).is_empty():
 		var hire := Guard.one(Guard.CAPTAIN)
 		var captain: Dictionary = Npcs.by_id(hire["who"][0], [])

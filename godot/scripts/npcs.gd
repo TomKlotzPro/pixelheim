@@ -160,6 +160,8 @@ static func newcomers(town_tier: int) -> Array[String]:
 static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	if deed.is_empty():
 		return ""
+	if deed["kind"] == "afternoon":
+		return Afternoons.word(npc["id"], deed["of"])
 	var own: Dictionary = npc.get("deedLines", {})
 	# This very deed's words before its kind's: nobody says Rimefang was killed.
 	var line := ""
