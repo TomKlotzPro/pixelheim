@@ -14,7 +14,7 @@ const RUNS := 118.0
 const REACH := 15.0
 
 var goose: AnimatedSprite2D
-var visitor: Passer
+var visitor: Visitor
 var saved := 0
 var bitten := 0
 var _turn := 0
@@ -38,7 +38,7 @@ func _next() -> void:
 		hurrah()
 		end([Afternoons.POOR, Afternoons.POOR, Afternoons.POOR, Afternoons.POOR, Afternoons.GOOD, Afternoons.SUPERB][saved])
 		return
-	visitor = Passer.new(WHO[_turn], at(COMES[_turn].x, COMES[_turn].y))
+	visitor = Visitor.new(WHO[_turn], at(COMES[_turn].x, COMES[_turn].y))
 	stand(visitor)
 	visitor.modulate.a = 0.0
 	visitor.create_tween().tween_property(visitor, "modulate:a", 1.0, 0.4)

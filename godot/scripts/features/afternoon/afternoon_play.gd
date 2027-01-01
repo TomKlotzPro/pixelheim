@@ -229,7 +229,7 @@ func walk_to(spot: Vector2, near := 3.0) -> bool:
 
 ## Somebody passing through: a figure of the village's folk that walks where
 ## it is told, with something over their head if they carry it.
-class Passer extends Node2D:
+class Visitor extends Node2D:
 	var sprite: AnimatedSprite2D
 	var gait: Gait
 	var load_: Node2D

@@ -24,7 +24,7 @@ const PACE := 52.0
 
 var right := 0
 var _turn := -1
-var who: Passer
+var who: Visitor
 var _state := "off"
 var _stood := 0.0
 var _heap := 0
@@ -40,7 +40,7 @@ func _next() -> void:
 		hurrah()
 		end(Afternoons.SUPERB if right == WHO.size() else Afternoons.GOOD if right >= WHO.size() - 2 else Afternoons.POOR)
 		return
-	who = Passer.new(WHO[_turn][0], at(FROM.x, FROM.y))
+	who = Visitor.new(WHO[_turn][0], at(FROM.x, FROM.y))
 	stand(who)
 	who.carry(WHO[_turn][1])
 	_state = "street"

@@ -18,7 +18,7 @@ var rope: Line2D
 var bumps := 0
 var speed := 0.0
 var _crossers: Array[Dictionary] = []
-var _men: Array[Passer] = []
+var _men: Array[Visitor] = []
 var _noise := 0.0
 
 
@@ -34,7 +34,7 @@ func _begin() -> void:
 		stand(beast_)
 		_crossers.append({"who": beast_, "x": at(entry[0], 0).x, "state": "waits", "since": 0.0})
 	for i in 2:
-		var man := Passer.new(["crowd_carrier", "crowd_baker"][i], wardrobe.position + Vector2(22 + i * 3, -7 + i * 14))
+		var man := Visitor.new(["crowd_carrier", "crowd_baker"][i], wardrobe.position + Vector2(22 + i * 3, -7 + i * 14))
 		stand(man)
 		_men.append(man)
 
