@@ -24,4 +24,4 @@ duet-told | --map town --town-tier 4 --day 3 --hour 11:00 --tale duet:ask=yes,cl
 # A week on they sing again, and on other evenings there is something to settle, once.
 duet-thursday | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 5 --hour 20:00 --tale duet:told --duet thursday | open=none duet=.*sings;.heads.2 household=home_baths_grocer,osmund | rooms story night
 duet-settle | --map town --at 103,21 --town-tier 4 --house-tier 4 --day 4 --hour 21:30 --tale duet:told --keys w,wait,e,wait --lang en --wait 1 | open=dialogue_box duet=.*argues;.* | town story night
-duet-thursday-osmund | --map town_baths --at 11,9 --town-tier 4 --house-tier 4 --day 5 --hour 20:00 --tale duet:told --duet thursday --talk-to osmund --lang en | open=dialogue_box duet=.*sings;.* | rooms story night
+duet-thursday-osmund | --map town_baths --at 15,9 --town-tier 4 --house-tier 4 --day 5 --hour 20:00 --tale duet:told --duet thursday --lang en --keys d,wait,e,wait | open=dialogue_box duet=.*sings;.* | rooms story night
