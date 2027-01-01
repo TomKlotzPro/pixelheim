@@ -196,6 +196,17 @@ def rings():
     return im
 
 
+def tag():
+    """The jar's own, on its red thread from the screen's edge: what flies to the jar is said on it. Its middle is laid again as its words ask."""
+    w, h = 40, 21; p = Plate(); body = flat([(1, 3), (4, 1), (35, 1), (35, 18), (4, 18), (1, 16)]); p.cel(body, ['fffbea', 'f6e7c2', 'e2c998', 'a98862'], (.8, .8), 1, LINE)
+    for x, y in ((32, 9), (33, 9), (32, 10), (33, 10)): p.put({(x, y)}, LINE)
+    p.put({(x, 9) for x in range(34, 40)}, RED[1]); p.put({(x, 10) for x in range(34, 40)}, RED[2]); p.put({(x, y) for x in range(37, 40) for y in (8, 11)}, LINE)
+    im = Image.new('RGBA', (w, h)); px = im.load()
+    for (x, y), c in p.px.items():
+        if x < w and y < h: px[x, y] = c + (255,)
+    return im
+
+
 def inside():
     rows = []
     for y in range(FLOOR, 54, -1):
@@ -205,12 +216,14 @@ def inside():
 
 def main(out):
     os.makedirs(out + '/jar', exist_ok=True)
-    plate().image().save(out + '/jar/plate.png', optimize=True); front().save(out + '/jar/front.png', optimize=True); stones().save(out + '/jar/stones.png', optimize=True); rings().save(out + '/jar/ring.png', optimize=True)
-    doc = {'scale': 3, 'page': [427, 240], 'places': {'jar/plate.png': list(AT), 'jar/front.png': list(AT)}, 'stamps': {'jar/ring.png': [RING[0] // 2, RING[1] // 2], 'jar/stones.png': [1, 1]}, 'strips': {'jar/ring.png': [*RING, len(SIZES)], 'jar/stones.png': [*CELL, len(SIZES) * len(STONES)]}, 'slices': {},
+    plate().image().save(out + '/jar/plate.png', optimize=True); front().save(out + '/jar/front.png', optimize=True); stones().save(out + '/jar/stones.png', optimize=True); rings().save(out + '/jar/ring.png', optimize=True); tag().save(out + '/jar/tag.png', optimize=True)
+    doc = {'scale': 3, 'page': [427, 240], 'places': {'jar/plate.png': list(AT), 'jar/front.png': list(AT)}, 'stamps': {'jar/ring.png': [RING[0] // 2, RING[1] // 2], 'jar/stones.png': [1, 1], 'jar/tag.png': [0, 0]}, 'strips': {'jar/ring.png': [*RING, len(SIZES)], 'jar/stones.png': [*CELL, len(SIZES) * len(STONES)]}, 'slices': {'jar/tag.png': [5, 4, 9, 4]},
            'marks': {'floor': FLOOR + AT[1], 'inside': inside(), 'sizes': [list(s) for s in SIZES],
                      # the page beside it: what people say, the chosen one's face with its name beside, its words, and where `Today` begins
-                     'page': {'x': 234, 'says': 27, 'rule': 41, 'face': 49, 'beside': 44, 'name': 55, 'said': 99, 'between': 8, 'under': 4.5, 'today': 174},
-                     'large': {'page': {'name': 50, 'said': 96, 'between': 6, 'under': 6, 'today': 168}}}}
+                     'page': {'x': 234, 'says': 27, 'rule': 41, 'face': 49, 'beside': 44, 'name': 55, 'said': 99, 'between': 8, 'under': 4.5, 'today': 172, 'ends': 199},
+                     # the tag a pebble flies to: how far down the screen, its middle, where the stone rests on it and its words begin, and what its thread takes
+                     'tag': {'top': 36, 'middle': 10, 'stone': 13, 'words': 25, 'end': 13},
+                     'large': {'page': {'says': 24.5, 'rule': 42, 'name': 51, 'said': 95, 'between': 7.5, 'under': 6, 'today': 164}}}}
     with open(out + '/jar.json', 'w') as f: f.write(re.sub(r'\[\s+([^\[\]{}]*?)\s+\]', lambda m: '[' + re.sub(r'\s*\n\s*', ' ', m.group(1)) + ']', json.dumps(doc, indent=1)) + '\n')
 
 

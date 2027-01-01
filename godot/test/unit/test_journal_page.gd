@@ -64,6 +64,8 @@ func _midway(letters: Array) -> void:
 			Post.hand_over(GameState.post, ids[at])
 			Post.stamp(GameState.post, ids[at], Post.book()[at % Post.book().size()]["place"], at)
 	_reigning()
+	for id: String in Pebbles.data()["deeds"]:
+		GameState.progression.pebbles[id] = {"day": 2}
 
 
 ## A crown whose realm is whole, its country born: every line the Reign can hold.

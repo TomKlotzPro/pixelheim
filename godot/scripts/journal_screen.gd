@@ -11,21 +11,22 @@ extends BookPage
 ##   (JournalPost);
 ## - Postmarks: a page a place, stamped (JournalPostmarks);
 ## - Ladder: what Pixelheim calls the hero, name by name, and the thanks that carry
-##   them up (JournalLadder); over the page, once they wear the crown, their reign:
-##   what came of it, a stamp a line (JournalReign);
+##   them up (JournalLadder); over the page, from the first pebble on, the jar on Sela's
+##   counter and what each in it says of them (JournalJar), and once they wear the
+##   crown, their reign: what came of it, a stamp a line (JournalReign);
 ## - Finds: what there is only one of, drawn once found (JournalFinds);
 ## - Feats: every long goal, done or how far along, its medal (JournalFeats).
 ## A list down a page, the threads' or the post's, is JournalList. The words
 ## are the size the drawn pages leave them (assets/ui/book/journal.json,
 ## letters.json); Large reading text has marks of its own.
 
-const TABS := ["quests", "people", "letters", "post", "book", "ladder", "reign", "finds", "feats"]
+const TABS := ["quests", "people", "letters", "post", "book", "ladder", "jar", "reign", "finds", "feats"]
 const TAB_NAMES := {"quests": "Quests", "people": "People", "letters": "Letters", "post": "Post", "book": "Postmarks", "ladder": "Ladder", "finds": "Finds", "feats": "Feats"}
 ## The pages with no ribbon of their own (the row is full: French has no room for a
 ## ninth), and the one whose ribbon they are under. E turns from each to the next.
-const OVER := {"reign": "ladder"}
+const OVER := {"jar": "ladder", "reign": "ladder"}
 ## What E says on the way to them, and back.
-const TURNS_TO := {"ladder": "{key:interact}  the ladder", "reign": "{key:interact}  your reign"}
+const TURNS_TO := {"ladder": "{key:interact}  the ladder", "jar": "{key:interact}  what they say of you", "reign": "{key:interact}  your reign"}
 ## The pages the journal had before, as the harness's --tab still names them.
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 const CREAM := Color("fff6df")
@@ -47,7 +48,7 @@ var ladder := JournalLadder.new(self)
 ## Every page, by its id.
 var made: Dictionary[String, JournalPage] = {
 	"quests": quests, "people": people, "letters": letters, "post": post, "book": postmarks, "ladder": ladder,
-	"reign": JournalReign.new(self), "finds": JournalFinds.new(self), "feats": JournalFeats.new(self),
+	"jar": JournalJar.new(self), "reign": JournalReign.new(self), "finds": JournalFinds.new(self), "feats": JournalFeats.new(self),
 }
 var list := JournalList.new(self)
 ## What the open page chooses among: threads, letters, pieces of post,

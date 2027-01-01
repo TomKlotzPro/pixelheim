@@ -7,13 +7,16 @@
  },
  "stamps": {
   "jar/ring.png": [17, 14],
-  "jar/stones.png": [1, 1]
+  "jar/stones.png": [1, 1],
+  "jar/tag.png": [0, 0]
  },
  "strips": {
   "jar/ring.png": [34, 29, 9],
   "jar/stones.png": [23, 18, 27]
  },
- "slices": {},
+ "slices": {
+  "jar/tag.png": [5, 4, 9, 4]
+ },
  "marks": {
   "floor": 171,
   "inside": [
@@ -128,15 +131,25 @@
    "said": 99,
    "between": 8,
    "under": 4.5,
-   "today": 174
+   "today": 172,
+   "ends": 199
+  },
+  "tag": {
+   "top": 36,
+   "middle": 10,
+   "stone": 13,
+   "words": 25,
+   "end": 13
   },
   "large": {
    "page": {
-    "name": 50,
-    "said": 96,
-    "between": 6,
+    "says": 24.5,
+    "rule": 42,
+    "name": 51,
+    "said": 95,
+    "between": 7.5,
     "under": 6,
-    "today": 168
+    "today": 164
    }
   }
  }

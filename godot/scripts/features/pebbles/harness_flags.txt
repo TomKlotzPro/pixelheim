@@ -1,3 +1,4 @@
 # The pebbles' harness flags: `flag | takes | does`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
 --pebbles | <deed[:righted],...> | those deeds of pebbles.json done the day before, in that order, or done and put right: their pebbles in the jar on Sela's counter; the report adds pebbles=
+--lay | <deed,...> | those deeds done now, when the run comes to it: the first's pebble flies to the jar; the report's pebblejar= has its words | lay | 538

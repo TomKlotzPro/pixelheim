@@ -57,7 +57,7 @@ def pieces():
     foot = [back.w // 2, 25]
     floor = 2 + 20
     ink(back)
-    return {'jar': (back, {'foot': foot, 'floor': floor, 'inside': inside()}), 'jar_front': (jar_front(), {'foot': foot}),
+    return {'jar': (back, {'foot': foot, 'floor': floor, 'inside': inside(), 'stands': [16, -14]}), 'jar_front': (jar_front(), {'foot': foot}),
             'pebbles': (stones(), {'foot': [0, 0], 'looks': len(LOOKS), 'sizes': [[len(k[0]), len(k)] for k in LOOKS]})}
 
 
