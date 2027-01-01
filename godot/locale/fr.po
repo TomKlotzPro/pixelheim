@@ -33125,6 +33125,10 @@ msgid "If it's about a sausage, I know nothing."
 msgstr "Si c'est pour une saucisse, je ne sais rien."
 
 #: assets/data/story.json
+msgid "In the middle, asleep, somebody very small who isn't a dog."
+msgstr "Au milieu, quelqu'un de très petit dort, et ce n'est pas un chien."
+
+#: assets/data/story.json
 msgid "It is for the lamp man. I am no good with small fires."
 msgstr "C'est pour l'homme aux lampes. Les petits feux, je ne sais pas faire."
 
@@ -33187,6 +33191,10 @@ msgstr "Morvax : « Il n'y a pas de lune, ce soir. »"
 #: assets/data/story.json
 msgid "Never the bacon. Why never the bacon?"
 msgstr "Jamais le lard. Pourquoi jamais le lard ?"
+
+#: assets/data/story.json
+msgid "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days."
+msgstr "Neuf manteaux dans un seul trou. Un chien ne sait pas plier. Il a dû tourner en rond, des jours entiers."
 
 #: assets/data/story.json
 msgid "Old Tomas comes up the path as he always has: one shoulder first."
@@ -33319,6 +33327,10 @@ msgstr "Le Caveau des rois"
 #: assets/data/story.json
 msgid "The cat looks at the dragon, then at you, then away. The verdict is in."
 msgstr "Le chat regarde le dragon, puis vous, puis détourne les yeux. Le verdict est tombé."
+
+#: assets/data/story.json
+msgid "The dog admires the view."
+msgstr ""
 
 #: assets/data/story.json
 msgid "The first lamp, a house stamped on its shade. The king hasn't let go of it yet."
@@ -36057,10 +36069,6 @@ msgid "I've knitted the dog nine coats. He's buried nine coats. And I've never o
 msgstr "J'ai tricoté neuf manteaux au chien. Il en a enterré neuf. Et je ne l'ai jamais vu avoir froid."
 
 #: assets/data/tale_dog.json
-msgid "In the middle, asleep, somebody very small who isn't a dog."
-msgstr "Au milieu, quelqu'un de très petit dort, et ce n'est pas un chien."
-
-#: assets/data/tale_dog.json
 msgid "Let him smell the sleeve, then keep up. If he sits down and looks at the view, you're getting warm."
 msgstr "Faites-lui sentir la manche, puis suivez le rythme. S'il s'assoit pour regarder la vue, c'est que vous chauffez."
 
@@ -36075,10 +36083,6 @@ msgstr "Ma botte gauche ! Je gouverne derrière un bureau depuis le printemps.
 #: assets/data/tale_dog.json
 msgid "My whistle! I've been shouting PEEP since spring. Nobody salutes a peep."
 msgstr "Mon sifflet ! Je crie « tut » depuis le printemps. Personne ne salue un tut."
-
-#: assets/data/tale_dog.json
-msgid "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days."
-msgstr "Neuf manteaux dans un seul trou. Un chien ne sait pas plier. Il a dû tourner en rond, des jours entiers."
 
 #: assets/data/tale_dog.json
 msgid "Nothing. He looks in the hole, then at you. It was here yesterday."

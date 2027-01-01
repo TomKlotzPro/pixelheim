@@ -33125,6 +33125,10 @@ msgid "If it's about a sausage, I know nothing."
 msgstr ""
 
 #: assets/data/story.json
+msgid "In the middle, asleep, somebody very small who isn't a dog."
+msgstr ""
+
+#: assets/data/story.json
 msgid "It is for the lamp man. I am no good with small fires."
 msgstr ""
 
@@ -33186,6 +33190,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Never the bacon. Why never the bacon?"
+msgstr ""
+
+#: assets/data/story.json
+msgid "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days."
 msgstr ""
 
 #: assets/data/story.json
@@ -33318,6 +33326,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "The cat looks at the dragon, then at you, then away. The verdict is in."
+msgstr ""
+
+#: assets/data/story.json
+msgid "The dog admires the view."
 msgstr ""
 
 #: assets/data/story.json
@@ -36057,10 +36069,6 @@ msgid "I've knitted the dog nine coats. He's buried nine coats. And I've never o
 msgstr ""
 
 #: assets/data/tale_dog.json
-msgid "In the middle, asleep, somebody very small who isn't a dog."
-msgstr ""
-
-#: assets/data/tale_dog.json
 msgid "Let him smell the sleeve, then keep up. If he sits down and looks at the view, you're getting warm."
 msgstr ""
 
@@ -36074,10 +36082,6 @@ msgstr ""
 
 #: assets/data/tale_dog.json
 msgid "My whistle! I've been shouting PEEP since spring. Nobody salutes a peep."
-msgstr ""
-
-#: assets/data/tale_dog.json
-msgid "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days."
 msgstr ""
 
 #: assets/data/tale_dog.json

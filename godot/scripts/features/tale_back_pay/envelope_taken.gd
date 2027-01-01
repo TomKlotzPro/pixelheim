@@ -59,7 +59,7 @@ func _play() -> void:
 		var known: Dictionary = Npcs.by_id(one["npc"], GameState.settlement.settlers) if one.has("npc") else {"id": "back_pay_taker", "name": "", "lines": []}
 		_who = _enter(known.merged({"sprite": one["sprite"]}, true))
 		Sound.play("door", false, 1.0, -6.0)
-	_keep_still(_who, true)
+	keep_still(_who, true)
 	_from = _who.position
 	if not _who.seated():
 		await _lead(_who, _beside())
@@ -115,13 +115,13 @@ func _enter(npc: Dictionary) -> Npc:
 ## The whistle was for dogs.
 func _bring_dog() -> void:
 	_dog = _enter({"id": "back_pay_dog", "name": "", "sprite": "dog", "lines": [one["after"]]})
-	_keep_still(_dog, true)
+	keep_still(_dog, true)
 	Sound.play("wolf_hurt", true, 1.3, -14.0)
 	_lead(_dog, _who.cell if _who.seated() else Packs.cell_of(_who.position) + Vector2i.DOWN)
 
 
 ## Moved by this scene while the world is held, or given back to themselves.
-static func _keep_still(who: Npc, on: bool) -> void:
+static func keep_still(who: Npc, on: bool) -> void:
 	who.process_mode = Node.PROCESS_MODE_ALWAYS if on else Node.PROCESS_MODE_INHERIT
 	who.set_process(not on)
 	who.set_physics_process(not on)
@@ -145,14 +145,14 @@ func _lead(who: Npc, to: Vector2i) -> void:
 
 func close() -> void:
 	if is_instance_valid(_who):
-		_keep_still(_who, false)
+		keep_still(_who, false)
 		if _came_in:
 			_who.remove_from_group("npcs")
 			_who.queue_free()
 		elif not _who.seated():
 			_who.place_at(_who.home)
 	if _dog != null:
-		_keep_still(_dog, false)
+		keep_still(_dog, false)
 		_dog.home = Packs.cell_of(_dog.position)
 		_dog.cell = _dog.home
 		_dog.gather_at = Npc.NOWHERE

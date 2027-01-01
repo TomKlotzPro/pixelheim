@@ -48,13 +48,13 @@ func _open() -> void:
 	var slip := _paper("slip", SLIP_AT)
 	var thing := _paper(one["piece"], Vector2.ZERO, slip)
 	thing.position = (THING.get_center() - thing.size / 2.0).round()
-	said = _written(slip, one["read"], WORDS, 26)
+	said = written(slip, one["read"], WORDS, 26)
 	_list()
 	for i in bag.size():
 		var card := Control.new()
 		card.size = Vector2(WorldArt.size(KeptThings.FAMILY, "envelope")) * PX
 		_paper("envelope", Vector2.ZERO, card)
-		_written(card, bag[i]["nick"], NAME, 26).name = "nick"
+		written(card, bag[i]["nick"], NAME, 26).name = "nick"
 		UiStyle.clicks(card, _clicked_card.bind(i))
 		add_child(card)
 		_cards.append(card)
@@ -75,7 +75,7 @@ func _paper(piece: String, at_px: Vector2, under: Node = self) -> TextureRect:
 	return out
 
 
-static func _written(on: Control, text: String, room: Rect2, px: int) -> Label:
+static func written(on: Control, text: String, room: Rect2, px: int) -> Label:
 	var out := UiStyle.label(text, px, UiStyle.INK)
 	out.add_theme_font_override("font", Book.hand())
 	out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -99,10 +99,10 @@ func _tell(line: String) -> void:
 ## Fenwick's list: the seven, and a stroke of his pen through those who have theirs.
 func _list() -> void:
 	var paper := _paper("list", LIST_AT)
-	_written(paper, Text.t("Owed"), Rect2(20, 14, 236, 40), 26)
+	written(paper, Text.t("Owed"), Rect2(20, 14, 236, 40), 26)
 	var letters := BackPay.letters()
 	for i in letters.size():
-		var line := _written(paper, letters[i]["nick"], Rect2(16, FIRST + LINE * i, 244, LINE), 20)
+		var line := written(paper, letters[i]["nick"], Rect2(16, FIRST + LINE * i, 244, LINE), 20)
 		_lines[letters[i]["id"]] = line
 		if BackPay.delivered(letters[i]["id"], GameState):
 			line.modulate.a = 0.55

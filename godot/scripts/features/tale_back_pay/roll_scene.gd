@@ -170,13 +170,13 @@ func _eighth(words: Dictionary) -> void:
 	_slip = Control.new()
 	add_child(_slip)
 	var envelope := _paper("envelope", Vector2(517, 500))
-	EnvelopesScreen._written(envelope, "Fenwick", EnvelopesScreen.NAME, 30)
+	EnvelopesScreen.written(envelope, "Fenwick", EnvelopesScreen.NAME, 30)
 	Sound.play("pickup", false, 0.8)
 	await _say(_fenwick, words["eighth"][1])
 	envelope.queue_free()
 	var slip := _paper("slip", Vector2(361, 490))
-	EnvelopesScreen._written(slip, BackPay.data()["slip"], Rect2(26, 12, 518, 172), 30)
-	Sound.play("page", false, 0.9)
+	EnvelopesScreen.written(slip, BackPay.data()["slip"], Rect2(26, 12, 518, 172), 30)
+	Sound.play("ui_page", false, 0.9)
 	await _wait(6.0)
 	_slip.queue_free()
 	_slip = null
@@ -247,7 +247,7 @@ static func _stand(of: World, npc: Dictionary, at: Vector2i, face: String) -> Np
 
 
 static func _held(who: Npc) -> void:
-	EnvelopeTaken._keep_still(who, true)
+	EnvelopeTaken.keep_still(who, true)
 	who.look_to(Vector2i(Gait.VECTORS[who.rest_face]))
 
 
