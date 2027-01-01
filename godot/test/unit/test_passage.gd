@@ -80,6 +80,11 @@ class SpyCards extends HudCards:
 		named.append(quiet)
 
 
+class SpyDock extends HudDock:
+	func bare() -> float:
+		return 0.0
+
+
 class SpyHud extends Hud:
 	var hinted: Array = []
 
@@ -294,6 +299,7 @@ func _world() -> ModeWorld:
 	world.player.ailments.effects.append({"kind": "poison"})
 	world.player_cell = HERE
 	world.hud = autofree(SpyHud.new())
+	world.hud.dock = autofree(SpyDock.new())
 	world.hud.root = CanvasLayer.new()
 	world.add_child(world.hud.root)
 	world.hud.boss_bar = autofree(SpyBar.new())

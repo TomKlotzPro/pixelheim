@@ -12285,8 +12285,8 @@ msgid "The bar at the bottom is new: the portrait framed with its rank in gold, 
 msgstr "La barre du bas fait peau neuve : le portrait encadré avec son rang en or, des barres de vie et d'énergie encadrées, l'XP en bande crantée sur le dessus, les compétences dans des cases en bois avec leur touche sur un petit onglet et un voile qui se retire pendant la recharge ; et Menu ouvre un vrai menu de jeu, chaque écran avec son icône, son nom et sa touche"
 
 #: assets/data/changelog.json
-msgid "The barrel gives everything back in one go, as it takes it: « Take it all back », and your gear on a line of its own"
-msgstr "Le tonneau rend tout d'un coup, comme il le prend : « Tout récupérer », et votre équipement sur une ligne à part"
+msgid "The barrel has your pack's own tabs, and gives back as it takes: everything in one go, or one kind at a time"
+msgstr "Le tonneau a les mêmes onglets que votre sac, et rend comme il prend : tout d'un coup, ou une catégorie à la fois"
 
 #: assets/data/changelog.json
 msgid "The barrels and crates by the doors are drawn where they block, so the gap west of the square reads as it walks"
@@ -43417,6 +43417,18 @@ msgid "Everything the barrel keeps but the gear."
 msgstr "Tout ce que garde le tonneau, sauf l'équipement."
 
 #: scripts/home_screen.gd
+msgid "Everything under this tab that you aren't wearing."
+msgstr "Tout ce qui est sous cet onglet et que vous ne portez pas."
+
+#: scripts/home_screen.gd
+msgid "Everything under this tab, but what a quest is waiting for."
+msgstr "Tout ce qui est sous cet onglet, sauf ce qu'une quête attend."
+
+#: scripts/home_screen.gd
+msgid "Everything under this tab."
+msgstr "Tout ce qui est sous cet onglet."
+
+#: scripts/home_screen.gd
 msgid "In your pack:"
 msgstr "Dans votre sac :"
 
@@ -43489,10 +43501,6 @@ msgid "Stored."
 msgstr "Rangé."
 
 #: scripts/home_screen.gd
-msgid "Stored:\n"
-msgstr "En réserve :\n"
-
-#: scripts/home_screen.gd
 msgid "Take %s"
 msgstr "Prendre %s"
 
@@ -43523,6 +43531,10 @@ msgstr "Ce que garde la maison, à l'abri et sans poids."
 #: scripts/home_screen.gd
 msgid "Workbench"
 msgstr "Établi"
+
+#: scripts/home_screen.gd
+msgid "You carry"
+msgstr "Vous portez"
 
 #: scripts/home_screen.gd
 msgid "You would carry %d, and can carry %d."
@@ -46691,10 +46703,6 @@ msgstr "Ceux que vous appelez"
 #: scripts/state/skills.gd
 msgid "Too hurt to pay %s's price."
 msgstr "%s : vos PV ne suffisent pas à en payer le prix."
-
-#: scripts/state/skills.gd
-msgid "You carry"
-msgstr "Vous portez"
 
 #: scripts/state/skills.gd
 msgid "You rise with"

@@ -80,6 +80,26 @@ func test_put_it_all_away_leaves_what_the_hero_still_needs() -> void:
 	assert_eq(state.household.put_away(), 0, "nothing left to put away")
 
 
+## Asked for one drawer alone (Tom), all of that one goes, in either direction,
+## and nothing of the others.
+func test_one_category_goes_in_and_comes_back_by_itself() -> void:
+	_own_house()
+	state.pack.items = {"wolf_pelt": 4, "potion_hp": 3, "bread": 2, "tin_lantern": 1}
+	assert_eq(state.household.to_put_away("potions"), ["potion_hp"])
+	assert_eq(state.household.put_away("potions"), 3)
+	assert_eq(state.household.put_away("food"), 2)
+	assert_eq(state.pack.items, {"wolf_pelt": 4, "tin_lantern": 1})
+	assert_eq(state.household.take_it_all("food"), 2)
+	assert_eq(state.settlement.house["storage"], {"potion_hp": 3})
+	assert_eq(state.household.take_it_all(), 3, "and the rest of it at once")
+	for id: String in ["iron_sword", "steel_shield"]:
+		state.pack.gear.append(InventoryState.create_gear(id, "epic"))
+	assert_eq(state.household.put_gear_away("weapons"), 1)
+	assert_eq(state.household.put_gear_away("apparel"), 1)
+	assert_eq(state.household.take_all_gear("weapons"), 1)
+	assert_eq(state.household.stored_gear().map(func(piece: Dictionary) -> String: return piece["itemId"]), ["steel_shield"])
+
+
 ## What a quest asks for stays in the pack until it is handed over.
 func test_put_it_all_away_keeps_a_promise() -> void:
 	_own_house()

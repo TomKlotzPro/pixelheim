@@ -3,6 +3,10 @@
 # worn stays on; then up to the last row, and that piece is back in the pack.
 barrel-gear | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e overflow --lang en | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield,leather_cap; spare 0 | rooms
 barrel-gear-back | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e,w,w,e overflow --lang fr large | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield; spare 1 | rooms lang
+# The barrel's tabs are the pack's: under the second, the weapons alone go in, and
+# under the third the armour, of which one piece is taken back by its own row.
+barrel-tab | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys d,e overflow --lang fr | open=home_screen overflow=0 kept=barrel iron_sword; spare 2 | rooms lang
+barrel-tab-back | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys d,d,e,w,e overflow --lang fr large | open=home_screen overflow=0 kept=barrel steel_shield; spare 2 | rooms lang
 # E on a stand opens its page, bare or dressed; the first E there only chooses,
 # and the next hangs up all one wears.
 stand-opens | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear iron_helm,iron_armor --at 3,6 --walk u --keys e,wait,e overflow --lang en | open=stand_screen overflow=0 stands=bare; 0 dressed | rooms
