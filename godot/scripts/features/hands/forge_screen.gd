@@ -393,7 +393,7 @@ func _say_keys() -> void:
 	elif doing == HEATING and not moving:
 		says = "{key:interact}  out of the fire      Esc  leave"
 	elif doing == STRIKING and not moving:
-		says = "{key:move_left} {key:move_right}  where she taps    {key:interact}  strike"
+		says = "{key:move_left}/{key:move_right}  where she taps      {key:interact}  strike"
 	elif doing == DROWNING and not moving:
 		says = "{key:interact}  into the water"
 	if says == _keys:

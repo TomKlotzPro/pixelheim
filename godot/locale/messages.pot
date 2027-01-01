@@ -44117,7 +44117,11 @@ msgid "out of the fire"
 msgstr ""
 
 #: scripts/features/hands/forge_screen.gd
-msgid "{key:move_left} {key:move_right}  where she taps    {key:interact}  strike"
+msgid "strike"
+msgstr ""
+
+#: scripts/features/hands/forge_screen.gd
+msgid "where she taps"
 msgstr ""
 
 #: scripts/features/hill/hill_screen.gd
