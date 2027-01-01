@@ -178,4 +178,7 @@ static func at_home(folk: Array, map_id: String, state: GameStateScript) -> Arra
 		return folk + TWO.map(func(id: String) -> Dictionary: return Npcs.by_id(id, []).merged(AT_WORK[id], true))
 	if not singing(state):
 		return folk
-	return folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in TWO and (map_id != BATHS or npc["id"] != "home_baths_shawl"))
+	folk = folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in TWO and (map_id != BATHS or npc["id"] != "home_baths_shawl"))
+	if not Tales.told(ID, state):
+		return folk
+	return folk.map(func(npc: Dictionary) -> Dictionary: return npc.merged({"lines": [tale()["bath"]["again"]]}, true) if npc["id"] == "osmund" else npc)
