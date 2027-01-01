@@ -155,7 +155,7 @@ func _want(cell: Vector2i) -> void:
 ## The roads out of `map`, and for a hero with a boat the sea lane.
 static func _roads_out(map: MapData) -> Array[Dictionary]:
 	var out := Seam.roads_out(map)
-	if Boat.owned(GameState):
+	if TaleBoat.rigged(GameState):
 		out.append_array(Offing.lanes(map.id))
 	return out
 

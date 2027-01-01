@@ -1,9 +1,11 @@
 """The courier's own boat, Return to Sender (features/boat): a small clinker boat with one mast, built once in numbers and drawn from all round,
 so that she turns without a jump. Sixteen ways she heads, clockwise from the right, and for each her sail slack, drawing and let right out, three
-pictures each of her ride on the swell. The wind is the game's own, always out of the west: her sail and her pennant lie to it.
+pictures each of her ride on the swell; and bare, as she is before her story (TaleBoat): no mast, no sail. The wind is the game's own, always out of the west: her sail and her pennant lie to it.
 
 A picture has four sheets of rows: all of her; what passes before whoever sits at her tiller; what passes before whoever lies in her bow; and the
-shade she throws on the water. The pale of her sail is once more alone, for a dye (boat_cloth.png). `python boat.py` writes assets/world/boat/boat.png, _lit.png (her lantern) and boat.json;
+shade she throws on the water. Her sail's patch is one of three (PATCHES), hers the blue, and Constance may have stamped it: patch_<id>.png and late.png
+have what each changes of the first three, and boat_cloth.png the pale of her sail alone, for a dye. `python boat.py` writes them all in
+assets/world/boat, with boat.png, _lit.png (her lantern) and boat.json;
 `python boat.py OUT.png [way ...]`: some of them, large."""
 import json
 import sys
@@ -15,13 +17,13 @@ from kit import *
 
 N, H, FOOT = 128, 112, (62, 80)  # a picture, and where the middle of her waterline is on it
 ABOVE = .68  # how far from above one sees her
-WAYS, BOBS, SAILS = 16, 3, ('slack', 'draws', 'full')
+WAYS, BOBS, SAILS = 16, 3, ('slack', 'draws', 'full', 'bare')
+PATCHES = ('blue', 'yellow', 'check')
 STERN, BOW = -28., 32.
 MAST = (7., 0.)
 TOP = 74.
 SEAT, LIES = (-18., 6.), (19.5, 5.6)  # along her and up: who steers, who lies in her bow
 FAR = -1e6
-LATE = False  # whether her sail has been stamped
 # which way her sail lies from the mast for each way she heads, in degrees on the sea's plane (0 right, 90 towards us): nearly as the
 # wind would have it, and never long on edge to the eye, for it is what one knows her by from afar
 LIES_TO = (188, 206, 230, 308, 330, 343, 352, 0, 6, 10, 16, 24, 34, 50, 130, 158)
@@ -192,7 +194,7 @@ def ball(m, at, size, ramp, tone, group):
     m.lay(p * size + at, C(ramp, 0) + np.clip(tone - 1 + (v > .1) + (v > .7), 0, 5), group)
 
 
-def rigging(m, way, yaw, set_, flutter):
+def rigging(m, way, yaw, set_, flutter, patch='blue', late=False):
     """Mast, yard, sail and pennant, on the wind."""
     of = np.radians(LIES_TO[way] + {'slack': -8, 'draws': 0, 'full': 6}[set_] * np.sign(np.sin(yaw) + .001)) - yaw
     aft = np.array([np.cos(of), 0, np.sin(of)])
@@ -218,10 +220,12 @@ def rigging(m, way, yaw, set_, flutter):
     code = np.where(seam, code - 1, code)
     code = np.where((v > .12) & (v < .14) & (np.mod(u * 11, 1) < .4), C('plaster', 2), code)  # where it is reefed
     # a patch of an older sail, sewn on by somebody in a hurry
-    patch = (u > .66) & (u < .90) & (v > .17) & (v < .32)
-    hem = patch & ((u < .695) | (u > .87) | (v < .19) | (v > .30))
-    code = np.where(patch, C('blue', 1) + (light > mid) + (light > bright), code)
-    code = np.where(hem & (np.mod(u * 36 + v * 50, 1) < .5), C('plaster', 5), code)
+    sewn = (u > .66) & (u < .90) & (v > .17) & (v < .32)
+    hem = sewn & ((u < .695) | (u > .87) | (v < .19) | (v > .30))
+    lit = 1 + (light > mid) + (light > bright)
+    check = np.mod(np.floor((u - .66) * 8.4) + np.floor((v - .17) * 13.4), 2) > 0
+    code = np.where(sewn, {'blue': C('blue', 0) + lit, 'yellow': C('amber', 1) + lit, 'check': np.where(check, C('red', 0) + lit, C('plaster', 5))}[patch], code)
+    code = np.where(hem & (np.mod(u * 36 + v * 50, 1) < .5), C('tar', 1) if patch == 'yellow' else C('plaster', 5), code)
     # the post's seal: a disc of wax pressed once, its rim run out
     du, dv = (u - .48) * chord, (v - .60) * (head - foot)
     far, round_ = np.hypot(du, dv), np.arctan2(dv, du)
@@ -231,7 +235,7 @@ def rigging(m, way, yaw, set_, flutter):
     code = np.where((far < edge) & (far > edge - 1.8) & (dv - du > 5), C('red', 3), code)
     code = np.where((far < 6.) & (far > 4.7), C('red', 1), code)
     code = np.where(far < 2.4, C('red', 3), code)
-    if LATE:  # Constance's postmark under it (the Isle of Lost Letters): a ring pressed once, and the bar the date goes in
+    if late:  # Constance's postmark under it (the Isle of Lost Letters): a ring pressed once, and the bar the date goes in
         du, dv = (u - .33) * chord, (v - .24) * (head - foot)
         far = np.hypot(du, dv)
         code = np.where(((far < 6.8) & (far > 5.2)) | ((far < 3.6) & (np.abs(dv - du * .25) < 1.1)), C('woad', 1), code)
@@ -254,23 +258,24 @@ def rigging(m, way, yaw, set_, flutter):
 LAMP = ['.b.', 'bbb', 'bgb', 'bgb', 'bbb']
 
 
-def boat(way, set_, bob):
+def boat(way, set_, bob, **sewn):
     yaw = way * 2 * np.pi / WAYS
     turn = bob * 2 * np.pi / BOBS
-    heel = {'slack': 0., 'draws': .07, 'full': .13}[set_] * np.sin(yaw)
+    heel = {'bare': 0., 'slack': 0., 'draws': .07, 'full': .13}[set_] * np.sin(yaw)
     m = Model(yaw, heel + .045 * np.cos(turn), .035 * np.sin(turn), 0.)
     hull(m)
     # her rudder and the tiller, in the hand of whoever sits there
     m.rod((STERN - 1.2, -.5, 0), (STERN - 1.2, rail(0.) + 1.6, 0), 2, 'oak', 2, 9)
     m.rod((STERN - .6, rail(0.) + 1.6, 0), (-17.6, 11., -2. * np.sign(np.sin(yaw) + .01)), 1, 'oak', 4, 9, .4)
-    rigging(m, way, yaw, set_, turn)
+    if set_ != 'bare':
+        rigging(m, way, yaw, set_, turn, **sewn)
     # nothing of her is seen under the water
     lamp = m.at((MAST[0] + 2.4, 30., 0))
     said = {'lamp': [int(np.floor(lamp[0])), int(np.floor(lamp[1])) + 3]}
     for j, row in enumerate(LAMP):
         for i, ch in enumerate(row):
             x, y = int(np.floor(lamp[0])) - 1 + i, int(np.floor(lamp[1])) + j
-            if ch != '.' and lamp[2] + 1.5 > m.z[y, x]:
+            if set_ != 'bare' and ch != '.' and lamp[2] + 1.5 > m.z[y, x]:
                 m.z[y, x], m.group[y, x] = lamp[2] + 1.5, 15
                 m.code[y, x], m.glow[y, x] = (C('copper', 2), -1) if ch == 'b' else (C('amber', 4), C('flame', 3))
     keeps = []
@@ -289,7 +294,6 @@ def boat(way, set_, bob):
 
 
 def main():
-    global LATE
     out = [a for a in sys.argv[1:] if a.endswith('.png')]
     if out:
         ways = [int(a) for a in sys.argv[1:] if a.isdigit()] or list(range(WAYS))
@@ -310,23 +314,26 @@ def main():
     frames = [(w, s, b) for s in range(len(SAILS)) for b in range(BOBS) for w in range(WAYS)]
     lines = -(-len(frames) // cols)
     whole, cloth = Cel(N * cols, H * lines * 4), Cel(N * cols, H * lines * 3)
+    sewn = {**{'patch_' + patch: {'patch': patch} for patch in PATCHES[1:]}, 'late': {'late': True}}
+    over = {name: Cel(N * cols, H * lines * 3) for name in sewn}
     about = {'cell': [N, H], 'foot': FOOT, 'ways': WAYS, 'sails': SAILS, 'bobs': BOBS, 'columns': cols, 'lines': lines, 'seats': [], 'lies': [], 'lamps': [], 'near': []}
     for i, (w, s, b) in enumerate(frames):
         cels, said = boat(w, SAILS[s], b)
         for layer, cel in enumerate(cels):
             (whole if layer < 4 else cloth).put(cel, i % cols * N, (i // cols + layer % 4 * lines) * H)
+        for name, sheet in over.items() if SAILS[s] != 'bare' else ():
+            for layer, cel in enumerate(boat(w, SAILS[s], b, **sewn[name])[0][:3]):
+                cel.c = np.where(cel.c != cels[layer].c, cel.c, -1)
+                cel.glow[:] = -1
+                sheet.put(cel, i % cols * N, (i // cols + layer * lines) * H)
         about['seats'].append(said['places'][0])
         about['lies'].append(said['places'][1])
         about['lamps'].append(said['lamp'])
         about['near'].append(int(said['near'][0] > said['near'][1]))
     save(whole, os.path.join(folder, 'boat'))
     save(cloth, os.path.join(folder, 'boat_cloth'))
-    LATE = True  # the same once more with the stamp on, in boat_late.png
-    late = Cel(whole.w, whole.h)
-    for i, (w, s, b) in enumerate(frames):
-        for layer, cel in enumerate(boat(w, SAILS[s], b)[0][:4]):
-            late.put(cel, i % cols * N, (i // cols + layer * lines) * H)
-    late.image().save(os.path.join(folder, 'boat_late.png'))
+    for name, sheet in over.items():
+        save(sheet, os.path.join(folder, name))
     with open(os.path.join(folder, 'boat.json'), 'w') as f:
         f.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(k), json.dumps(v)) for k, v in about.items()) + '\n}\n')
 

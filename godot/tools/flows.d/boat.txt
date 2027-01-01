@@ -1,8 +1,8 @@
 # The courier's boat (features/boat) and the Offing: its flows, as in tools/flows.txt.
 # Out of the bay and over the line in one go; the save stays on the shore.
 boat-out | --map saltmere --at 33,29 --day 3 --hour 11:00 --boat sail:dr:1,d:1.5 | map=offing boat=offing:\d+,\d+:sails:4:\d+:1.00 save=saltmere.* | travel
-# E at the jetty gets in: nobody has her before the Tidecaller is beaten.
-boat-aboard | --map saltmere --at 33,31 --day 3 --hour 11:00 --hunted tidecaller --wait 1.2 --keys e,wait | boat=saltmere:36,31:sails:0:0:.* | travel
+# E at the jetty gets in: she is the hero's once her story is told.
+boat-aboard | --map saltmere --at 33,31 --day 3 --hour 11:00 --seen tale:boat --wait 1.2 --keys e,wait | boat=saltmere:36,31:sails:0:0:.* | travel
 # Ashore on an isle, and the save with them.
 boat-ashore | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:76,25,sail:r:1.2,rest:3,land | boat=offing:\d+,\d+:moored:.* save=offing.* | travel
 # Home over the line, and out at the jetty.

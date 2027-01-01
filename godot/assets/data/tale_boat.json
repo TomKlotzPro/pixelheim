@@ -1,0 +1,240 @@
+{
+  "about": "Return to Sender (TaleBoat, features/tale_boat): how the courier comes by the boat. `sit`, `mast` and `lesson` are played in code; `words` is what is said in them. Read as tale_last_bucket.json's `about` says.",
+  "id": "boat",
+  "title": "Return to Sender",
+  "who": "saltmere_brin",
+  "when": [{"kind": "hunted", "named": "tidecaller"}],
+  "order": 5,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "saltmere_brin",
+      "lines": [
+        "See this? \"Sundries: one boat.\" I've sold her four times and given her away twice. Once I pushed her out to sea myself.",
+        "She slips her rope and comes back. By breakfast, usually. I chalked \"Return to Sender\" on her. She thinks it's her name."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll take her", "line": "For nothing, if she stays sold. Go and sit in her. See if she'll have you.", "to": "sit"},
+        {"id": "later", "label": "Another day", "line": "She'll be here. That's the trouble with her.", "to": ""}
+      ]
+    },
+    {
+      "id": "sit",
+      "do": "own",
+      "text": "Sit in the boat at the end of the jetty",
+      "hint": "Brin will part with her for nothing, if she stays sold. Nobody has told her what that means.",
+      "at": {"mapId": "saltmere", "cell": [32, 31]}
+    },
+    {
+      "id": "sail",
+      "do": "talk",
+      "with": "saltmere_ola",
+      "text": "Ask Ola for a sail",
+      "hint": "She has no mast and no sail. Ola mends nets, and can be heard from most places.",
+      "lines": [
+        "A SAIL? For her? ...Sorry. (Quietly.) A sail. I've a good one. It has a hole. Something went through it. We don't say who.",
+        "Hold this end. I sew, you choose. What do we patch her with?"
+      ],
+      "choices": [
+        {"id": "blue", "label": "Blue, off a Sunday shirt", "line": "It saw one Sunday. It rained. There. That'll hold longer than he did.", "to": "mast"},
+        {
+          "id": "yellow",
+          "label": "Yellow, off an old oilskin",
+          "line": "Off my own back. It's kept out rain, fish and Rook. There. She'll never be wet again. Well.",
+          "to": "mast"
+        },
+        {
+          "id": "check",
+          "label": "Red check, off the tablecloth",
+          "line": "That bit's soup. Leave it, it's waterproof. There. Mother would be furious. Good.",
+          "to": "mast"
+        }
+      ]
+    },
+    {
+      "id": "mast",
+      "do": "own",
+      "text": "See Hob and his mast down to the jetty",
+      "hint": "His mother turned his father's boat over to live in it, and has a mast to spare. He carries it by daylight.",
+      "at": {"mapId": "saltmere", "cell": [40, 17]},
+      "hours": [6, 20]
+    },
+    {
+      "id": "river",
+      "do": "talk",
+      "with": "mire_pike",
+      "text": "Ask Old Pike, in the Mirefen, for a lesson",
+      "hint": "Forty years a ferryman, by the bridge that took his trade. He has never seen the sea.",
+      "lines": [
+        "Teach you to SAIL? I pole. There's a bank, and then there's the other bank. ...How far is the other bank, on yours?",
+        "You can't see it? (He is quiet for a bit.) Every drop I ever crossed went down there. I never asked where it got to.",
+        "Dawn, then. I'll walk down. I'd offer to take the ferry, but it doesn't go."
+      ]
+    },
+    {
+      "id": "lesson",
+      "do": "own",
+      "text": "Take Old Pike out for the first sail",
+      "hint": "He'll be on Saltmere's jetty from five till eleven in the morning. He'll have been there since four.",
+      "at": {"mapId": "saltmere", "cell": [32, 30]},
+      "days": 1,
+      "hours": [5, 11]
+    },
+    {
+      "id": "ledger",
+      "do": "talk",
+      "with": "saltmere_brin",
+      "text": "Tell Brin she's sold",
+      "hint": "There is a line to cross out in the harbour's ledger. Brin has sharpened a pencil for it.",
+      "lines": [
+        "Sold, then. (A very straight line.) \"Sundries: none.\" First time in six years. Clean as a plate.",
+        "Leave her wherever you like, mind. She'll be back at this jetty by breakfast. She always has been. ...I miss her already."
+      ]
+    }
+  ],
+  "words": {
+    "stern": "On her stern, in chalk, in a harbourmaster's hand: \"Return to Sender\".",
+    "mast_gone": "No mast, no sail, one oar. She rocks a little, as if you'd said something.",
+    "back": [
+      "(She's back. I looked up, and she was back.) ...With you in her. That's new. That counts as sold.",
+      "She'll want a sail. Ask Ola. Don't ask her loudly. She'll think it's a contest."
+    ],
+    "hob": [
+      "Mum's spare mast. Twelve foot. I don't feel it. Other people feel it.",
+      "Only, if somebody says good morning, I turn round and say it back. All of me. It's how I was raised.",
+      "So run ahead and have a quiet word with them. Or duck. Most people learn to duck."
+    ],
+    "rook": [
+      "Hob's away. I'll carry it. I've moved bigger things than this, and nobody ever saw me do it.",
+      "Trouble is, by day, people say good morning. And I turn round to see who's seen me. Mast and all.",
+      "So run ahead and have a quiet word with them. Or duck. I always duck."
+    ],
+    "none": [
+      "Not one. Nobody's ever got me through without one. Mum'll want to know who you are.",
+      "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+    ],
+    "some": [
+      "%d good mornings. That's a quiet day, for me. Was that your head, before? It had a nice sound.",
+      "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+    ],
+    "all": [
+      "Everybody said good morning! Every one. What a lovely town. ...Why is everyone sitting down?",
+      "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+    ],
+    "pike": [
+      "(He has been looking at it since four.) ...It's a lot of river.",
+      "Which side do they want picking up from? ...No. All right. You steer. I'll say when it's wrong."
+    ],
+    "steps": {
+      "with": {"text": "Put the wind behind her: sail east", "said": "Wind behind you, and no pole.\nI've been doing it wrong."},
+      "against": {"text": "Now into the wind: sail west", "said": "Wind ahead. She leans on it\nand goes anyway. Like my mule."},
+      "full": {"text": "Let her run: hold %s as you sail", "said": "That's fast. ...\nDo that again when I've sat down."},
+      "round": {"text": "Bring her right round, a whole turn", "said": "Right round. Mine only ever\nwent there and back."},
+      "home": {"text": "Bring her home: to the jetty, and %s", "said": ""}
+    },
+    "hush": "He's stopped talking. He takes off a hat he isn't wearing. It's for the sea.",
+    "early": "Back already? I'd only just stopped holding on. ...Again, then. When you like.",
+    "after_sail": [
+      "Forty years I thought I was going across it. (He looks back at the water.) I was only ever seeing it off.",
+      "That's sailing. I've nothing to add. I'll come and sit by it, evenings, if nobody minds. Go and tell your harbourmaster."
+    ],
+    "greets": [
+      {
+        "who": "home_harbour_kid",
+        "sprite": "crowd_kid",
+        "at": [590, 250],
+        "call": "Morning, Hob!",
+        "answer": "Morning, Captain!",
+        "hushed": "(She salutes. Silently.)",
+        "hit": "Direct hit! Again!"
+      },
+      {
+        "who": "saltmere_rook",
+        "sprite": "smuggler",
+        "at": [508, 250],
+        "call": "Morning! Whose mast?",
+        "answer": "Morning, Rook!",
+        "hushed": "(You were never here.)",
+        "hit": "I saw nothing."
+      },
+      {
+        "who": "saltmere_marta",
+        "sprite": "marta",
+        "at": [452, 250],
+        "call": "Morning, my love!",
+        "answer": "Morning, Marta!",
+        "hushed": "(He'll miss it. All right.)",
+        "hit": "My FISH!"
+      },
+      {"who": "saltmere_ola", "sprite": "ola", "at": [384, 252], "loud": true, "call": "GOOD MORNING!", "answer": "MORNING, OLA!", "hushed": "", "hit": ""},
+      {
+        "who": "saltmere_brin",
+        "sprite": "brin",
+        "at": [552, 314],
+        "call": "Good morning. 9:14.",
+        "answer": "Morning, Harbourmaster!",
+        "hushed": "(She writes it down instead.)",
+        "hit": "Noted."
+      },
+      {
+        "who": "boat_fisher",
+        "sprite": "crowd_fisher",
+        "at": [552, 392],
+        "call": "Morning! Fine mast!",
+        "answer": "Morning! It's Dad's!",
+        "hushed": "(He nods. So does the fish.)",
+        "hit": "It IS a fine mast."
+      }
+    ],
+    "evening": {
+      "lines": ["I come and sit by it. It does the same thing every evening. I've not seen it do it twice."],
+      "choices": [
+        {"label": "Three times round the bell?", "line": "And home. I'll count. In strokes, mind. It's all I know how to count in."},
+        {"label": "I'll sit a while too", "line": "Good. Mind the gull. That's his side."}
+      ]
+    },
+    "raced": {
+      "first": "%d strokes, three times round. Nobody's ever been quicker. Nobody's ever been. Here's a penny. That's a fare.",
+      "best": "%d strokes. That's your best. I had to count with both hands. Here. A penny, for the fare.",
+      "not": "%d strokes. You've done it in %d. She was looking at the view. So was I.",
+      "left": "That wasn't three. I do notice. Counting's most of ferrying."
+    },
+    "laps": ["That's one.", "Two. Mind the bell.", "Three! Home!"],
+    "lap": "Three times round the bell buoy, and home",
+    "quiet": [
+      "%d good mornings. That's a quiet day, for me. And you duck. You must have brothers.",
+      "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+    ]
+  },
+  "talk": {
+    "sit": {"saltmere_brin": ["End of the jetty. She's the one that looks pleased to see you. Just sit. Don't make promises."]},
+    "sail": {
+      "saltmere_brin": ["Ask Ola for a sail. If you can't find her, stand still and listen."],
+      "saltmere_hob": ["Dad's spare mast is under my bed. Well, my feet are on it. When you've a sail, come and find me."]
+    },
+    "mast": {
+      "saltmere_ola": ["Hob's bringing the mast down? Through the TOWN? ...I'll get my good hat in."],
+      "saltmere_brin": ["Hob carried a ladder through here once. We had to redraw the town."]
+    },
+    "river": {
+      "saltmere_brin": ["A ferryman. On the sea. I've left him a line in the ledger. A short one, in pencil."],
+      "saltmere_ola": ["She looks grand. My patch is the best of her. I TOLD Brin so. They heard it in Blackiron."]
+    },
+    "lesson": {
+      "mire_pike": ["Dawn, I said. I'm practising. (He is looking at a puddle.) They say it's like this, with less edge."],
+      "saltmere_brin": ["Your ferryman comes at dawn. I've told the sea to behave."]
+    }
+  },
+  "after": {
+    "saltmere_brin": [
+      "\"Sundries: none.\" I keep looking at it. ...It's a lovely clean line. I miss her.",
+      "She was here at breakfast. I didn't wave. I may have nodded."
+    ],
+    "saltmere_ola": ["I can tell that patch from the point. I shout at it. It's good manners."],
+    "saltmere_hob": ["People duck when they see me now. Even without the mast. It's nice to be noticed."],
+    "mire_pike": ["I go down and sit by it, evenings. I had a passenger. They only wanted to sit too. I charged them half."]
+  },
+  "kept": "She was sold four times and given away twice. She's yours now, and back at the jetty by breakfast.",
+  "reward": {"xp": 200, "gold": 0, "item": ""}
+}

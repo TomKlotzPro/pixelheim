@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r1gq6om3g4qy"
-path="res://.godot/imported/boat_late.png-ff24959eda378418081ceed4fd2b4040.ctex"
+uid="uid://bqhdnntmmgim1"
+path="res://.godot/imported/patch_check.png-ed713bf99b969714bea4e7022691bad7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/boat/boat_late.png"
-dest_files=["res://.godot/imported/boat_late.png-ff24959eda378418081ceed4fd2b4040.ctex"]
+source_file="res://assets/world/boat/patch_check.png"
+dest_files=["res://.godot/imported/patch_check.png-ed713bf99b969714bea4e7022691bad7.ctex"]
 
 [params]
 

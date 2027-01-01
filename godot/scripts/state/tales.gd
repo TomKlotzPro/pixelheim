@@ -16,6 +16,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const IDS := [
 	"back_pay",
 	"bakery",
+	"boat",
 	"cheese",
 	"dance",
 	"den",
