@@ -87,7 +87,8 @@ const TALL_BLUE := Vector2i(88, 38)
 ## tale leaves in the village (Tales.ledger), the id it `needs`, or stands `till`:
 ## `tale:leaning_house`, or an answer's `tale:leaning_house:yes`. Each door
 ## keeps its own stores and every other house splits its wood on a stump
-## (PIX-524).
+## (PIX-524). What stands on a wing's ground (Town.wing) is put away in it once
+## it is up: whatever must be seen all the same is laid clear of the three.
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
 	{"art": "crate", "cell": Vector2i(35, 9), "shift": Vector2i(4, 0), "by": ODO, "age": 1},
@@ -115,7 +116,7 @@ const PIECES := [
 	{"art": "sacks", "cell": Vector2i(36, 9), "shift": Vector2i(8, 0), "by": ODO, "age": 2},
 	{"art": "crate", "cell": Vector2i(64, 9), "by": UPPER, "age": 2},
 	{"art": "barrel", "cell": Vector2i(29, 17), "by": VEX, "age": 2},
-	{"art": "woodpile", "cell": Vector2i(65, 14), "by": FORGE, "age": 2},
+	{"art": "woodpile", "cell": Vector2i(64, 14), "by": FORGE, "age": 2},
 	{"art": "barrel", "cell": Vector2i(3, 25), "by": LANE_WEST, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(21, 21), "by": LANE_EAST, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(3, 31), "by": THATCH, "age": 2},
@@ -132,7 +133,7 @@ const PIECES := [
 	{"art": "kitchen_garden_1", "cell": Vector2i(16, 28), "flat": true, "by": MOSS, "age": 3},
 	{"art": "woodpile", "cell": Vector2i(12, 31), "shift": Vector2i(-3, 0), "by": MOSS, "age": 3},
 	{"art": "basket", "cell": Vector2i(36, 7), "by": ODO, "age": 3},
-	{"art": "cart", "cell": Vector2i(64, 16), "by": FORGE, "age": 3},
+	{"art": "cart", "cell": Vector2i(62, 16), "by": FORGE, "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(71, 28), "age": 3},
 	{"art": "bench_wide", "cell": Vector2i(38, 35), "age": 3},
@@ -170,7 +171,7 @@ const PIECES := [
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
 	# Old Tomas's last bucket, by where he sits of an evening.
-	{"art": "planter_3", "cell": Vector2i(36, 5), "age": 1, "needs": "tale:last_bucket"},
+	{"art": "planter_3", "cell": Vector2i(38, 6), "age": 1, "needs": "tale:last_bucket"},
 ]
 ## What a festival sets out on the square (no market comes that day,
 ## MarketDay.open): the table everybody brought something to,
@@ -229,7 +230,7 @@ const MARKET := [
 ## the forge's anvil and its grindstone.
 const STREET := [
 	{"art": "cauldron", "cell": Vector2i(30, 18), "by": VEX, "age": 3},
-	{"art": "anvil", "cell": Vector2i(62, 16), "by": FORGE, "age": 3},
+	{"art": "anvil", "cell": Vector2i(64, 16), "by": FORGE, "age": 3},
 	{"art": "grindstone", "cell": Vector2i(65, 18), "by": FORGE, "age": 4},
 ]
 ## Flowers in tubs (PIX-382 step 4) along Upper Street's south side from
@@ -292,8 +293,8 @@ const RULINGS := [
 	{"art": "wardrobe_home", "cell": Vector2i(55, 27), "paved": true, "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
 	{"art": "cat_cushion", "cell": Vector2i(35, 10), "ruling": "court:cushion:cat"},
-	{"art": "anvil_bed", "cell": Vector2i(62, 16), "ruling": "court:anvil:mattress"},
-	{"art": "bottle_line", "line": 3, "cell": Vector2i(28, 15), "ruling": "court:anvil:strings"},
+	{"art": "anvil_bed", "cell": Vector2i(64, 16), "ruling": "court:anvil:mattress"},
+	{"art": "bottle_line", "line": 3, "cell": Vector2i(28, 20), "ruling": "court:anvil:strings"},
 	{"art": "mother_carpet", "cell": Vector2i(74, 20), "flat": true, "ruling": "court:mother:carpet"},
 	{"art": "tea_table", "cell": Vector2i(143, 18), "ruling": "court:mother:tea"},
 	{"art": "coins_drying", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:lend"},
@@ -394,7 +395,10 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 	for ruling: Dictionary in RULINGS:
 		if ruling["ruling"] in wishes:
 			out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != ruling["cell"])
-	out.append_array(RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes))
+	for ruling: Dictionary in RULINGS:
+		if ruling["ruling"] in wishes:
+			# What was ruled on Odo's cat is before his wing, once that has its ground.
+			out.append(ruling.merged({"wall": true}) if map.tile_at(ruling["cell"]).begins_with("roof") else ruling)
 	out.append_array(WORKS.filter(func(entry: Dictionary) -> bool: return entry["work"] in wishes))
 	if Royal.GARDENS in wishes:
 		# The cart of fish made room for the back of their arch.

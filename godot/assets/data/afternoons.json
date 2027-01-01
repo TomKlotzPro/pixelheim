@@ -291,10 +291,10 @@
     "court:anvil:mattress": {
       "title": "Hilda has found the mattress",
       "step": "Strike the anvil with Hilda",
-      "at": [63, 18],
+      "at": [66, 17],
       "do": "beat",
       "folk": [
-        {"who": "smith", "x": 62, "y": 17, "face": "up"},
+        {"who": "smith", "x": 64, "y": 17, "face": "up"},
         {"who": "alchemist_vex", "x": 60, "y": 20, "face": "up"},
         {"who": "settler_fenn", "x": 65, "y": 19, "face": "left"}
       ],
@@ -320,12 +320,12 @@
     "court:anvil:strings": {
       "title": "The bottles have something to say",
       "step": "Play Vex's bottles by the cottage",
-      "at": [30, 16],
+      "at": [30, 21],
       "do": "tune",
       "folk": [
-        {"who": "alchemist_vex", "x": 32, "y": 15, "face": "left"},
-        {"who": "settler_loras", "x": 32, "y": 18, "face": "up"},
-        {"who": "settler_mira", "x": 34, "y": 16, "face": "left"}
+        {"who": "alchemist_vex", "x": 32, "y": 20, "face": "left"},
+        {"who": "settler_loras", "x": 32, "y": 23, "face": "up"},
+        {"who": "settler_mira", "x": 34, "y": 21, "face": "left"}
       ],
       "lines": [
         "They rang all morning, child. By noon it was nearly a tune. Hilda's very upset. She's musical.",
@@ -340,7 +340,7 @@
         "Note for note! The bard has asked who wrote it. I told him: a smith, a shelf, and the crown."
       ],
       "missed": "The bottles played by themselves until the wind dropped. Loras took notes. He's calling it his.",
-      "trace": {"family": "things", "piece": "school_slate", "x": 31, "y": 17},
+      "trace": {"family": "things", "piece": "school_slate", "x": 31, "y": 21},
       "talk": {
         "alchemist_vex": "People hum it in the street, child. One of them was Hilda. She denies it.",
         "settler_loras": "A ballad for six bottles. I've found words for five."
