@@ -87,7 +87,10 @@ func keys(flags: HarnessFlags) -> void:
 		"up": KEY_UP, "down": KEY_DOWN, "left": KEY_LEFT, "right": KEY_RIGHT,
 	}
 	# A pad's buttons by name (PIX-388: Back opens the dock's menu, the D-pad steers it).
-	var pad := {"back": JOY_BUTTON_BACK, "pad_up": JOY_BUTTON_DPAD_UP, "pad_down": JOY_BUTTON_DPAD_DOWN, "pad_r3": JOY_BUTTON_RIGHT_STICK}
+	var pad := {
+		"back": JOY_BUTTON_BACK, "pad_up": JOY_BUTTON_DPAD_UP, "pad_down": JOY_BUTTON_DPAD_DOWN, "pad_r3": JOY_BUTTON_RIGHT_STICK,
+		"pad_left": JOY_BUTTON_DPAD_LEFT, "pad_right": JOY_BUTTON_DPAD_RIGHT, "pad_a": JOY_BUTTON_A, "pad_b": JOY_BUTTON_B, "pad_x": JOY_BUTTON_X,
+	}
 	# Its right stick, pushed up or down: a card's pages (PIX-487).
 	var sticks := {"pad_pgup": -1.0, "pad_pgdn": 1.0}
 	for key: String in flags.list("--keys"):

@@ -1,5 +1,5 @@
 {
-  "about": "A villager's tale (Tales, scripts/state/tales.gd): a story with `who`, offered by its first beat once every condition of `when` holds (MainQuest.holds), the lowest `order` first, one new tale a morning at the most. `beats`, in order, each with its `id` (a save stands on it: never rename one) and what there is to `do`: talk (`with` hears out `lines`; `choices`, each a `label`, the `line` they say to it and the beat it leads `to`, the next one without it, `\"\"` for « not now »), give (a talk that takes `count` of `item`), look (E on the thing at `at`, its `lines` on the plate), reach (within `at.within` cells, no key), scene (story.json's `scene`), wait (its `days` alone), own (the tale's own feature plays it and calls Tales.go_on). Any beat but the first: `text`, the objective, and `hint`, the journal's sentence. Any beat: `days`, the mornings to let go by after the last one, `hours`, [from, to) of the day, `when`, a further condition, and `needs`, {beat, answer}: stepped over without that answer. `talk`: by beat, what people say meanwhile; `after`: what they say once it is told, a line a day in turn, the first word of a day; `kept`: the journal's line for good; `reward`: xp, gold, item.",
+  "about": "A villager's tale (Tales, scripts/state/tales.gd): a story with `who`, offered by its first beat once every condition of `when` holds (MainQuest.holds), the lowest `order` first, one new tale a morning at the most. `beats`, in order, each with its `id` (a save stands on it: never rename one) and what there is to `do`: talk (`with` hears out `lines`; `choices`, each a `label`, the `line` they say to it and the beat it leads `to`, the next one without it, `\"\"` for « not now », and the beat's own id for a guess that missed, asked `again`), give (a talk that takes `count` of `item`), look (E on the thing at `at`, `at.cells` the other cells it is on, its `lines` on the plate, `says` what the hero says to it), reach (within `at.within` cells, no key), scene (story.json's `scene`), wait (its `days` alone), own (the tale's own feature plays it and calls Tales.go_on). Any beat but the first: `text`, the objective, and `hint`, the journal's sentence. Any beat: `days`, the mornings to let go by after the last one, `hours`, [from, to) of the day, `when`, a further condition, and `needs`, {beat, answer}: stepped over without that answer, `left`, true where the journal also says what is still to be handed over. `talk`: by beat, what people say meanwhile; `after`: what they say once it is told, a line a day in turn, the first word of a day; `kept`: the journal's line for good; `reward`: xp, gold, item.",
   "id": "last_bucket",
   "title": "The Last Bucket",
   "who": "settler_tomas",
@@ -22,10 +22,11 @@
     {
       "id": "spring",
       "do": "look",
-      "text": "Find the spring on the mountain road and look at it properly",
+      "text": "Find the spring, on the mountain road",
       "hint": "Old Tomas carried its water for forty years and never met it. It is short of the old smithy, on the last bend.",
-      "at": {"mapId": "mountain_road", "cell": [16, 22]},
-      "lines": ["It comes out of the rock no thicker than a wrist, and in no hurry at all. You say good morning. It feels right."]
+      "at": {"mapId": "mountain_road", "cell": [16, 22], "cells": [[15, 22], [17, 22], [18, 22], [14, 22]]},
+      "says": "Good morning.",
+      "lines": ["It comes out of the rock no thicker than a wrist, and in no hurry at all. It gurgles. You take that for a good morning."]
     },
     {
       "id": "tell",
@@ -34,7 +35,7 @@
       "text": "Tell Old Tomas what you saw",
       "hint": "He'll be about the village. He'll say he wasn't waiting.",
       "lines": [
-        "That's all of it? A wrist? Forty years I bowed my back to a WRIST? (He sits down. He is smiling.)",
+        "That's all of it? A wrist? Forty years I bowed my back to a WRIST? (He looks at his two hands. He is smiling.)",
         "In no hurry, you say. Well. One of us had to be."
       ]
     }

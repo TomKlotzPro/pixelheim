@@ -35,12 +35,27 @@ func arm() -> float:
 
 func _tick(delta: float) -> void:
 	_since += delta
+	_look_after(delta)
 	if not _flying:
 		world.player.face(Vector2.RIGHT)
 		paper.position = hero() + Vector2(9, 1)
 		paper.offset.y = -WorldArt.foot("afternoon", "paper").y - 10.0 - arm() * 20.0
 		paper.rotation = 0.0
 		paper.frame = 1 if arm() > 0.8 else 0
+
+
+## The view goes with the paper, and comes back for the next.
+func _look_after(delta: float) -> void:
+	if GameState.settings.reduce_motion:
+		return
+	var rig := world.camera_rig
+	var to := Vector2(minf((paper.position.x - hero().x) * 0.6, 150.0), 0.0) if _flying and is_instance_valid(paper) else Vector2.ZERO
+	rig.ahead = rig.ahead.lerp(to, 1.0 - exp(-4.0 * delta))
+
+
+func _leave() -> void:
+	super()
+	world.camera_rig.ahead = Vector2.ZERO
 
 
 func press() -> bool:
@@ -52,6 +67,8 @@ func press() -> bool:
 	flown.append(_let)
 	Sound.play("whiff")
 	paper.play("paper")
+	if _let > 0.82:
+		cheer(0)
 	var start := paper.position
 	var high := paper.offset.y
 	var tween := paper.create_tween()
@@ -69,9 +86,10 @@ func _lands(where: Vector2) -> void:
 		Sound.play("fish_cast")
 		paper.create_tween().tween_property(paper, "modulate:a", 0.0, 0.5)
 		say(Text.t("Filed."), Vector2(where.x, where.y - 54.0))
+		cheer(2)
 	elif where.x > at(44, 0).x:
 		Sound.play("gather")
-		cheer(true)
+		cheer(1 if 3 in _said else 3)
 	else:
 		Sound.play("step_grass")
 		say(Text.t("It's still here."), Vector2(where.x, where.y - 30.0))

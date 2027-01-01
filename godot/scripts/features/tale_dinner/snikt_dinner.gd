@@ -24,9 +24,9 @@ const END := {"who": "villager_ana", "at": Vector2(358, 117), "face": "left"}
 ## What of the room the evening takes: whoever else is there goes elsewhere.
 const TAKEN := Rect2i(9, 4, 13, 6)
 const DOORSTEP := Vector2i(8, 9)
-## Where he waits at dusk, and the inn's step.
+## Where he waits at dusk, and past the inn's door, so that the hero is before it.
 const GATE := Vector2i(41, 4)
-const STEP := Vector2i(49, 11)
+const STEP := Vector2i(51, 11)
 
 
 static func words() -> Dictionary:

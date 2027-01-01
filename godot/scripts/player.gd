@@ -53,6 +53,9 @@ var drinking := ""
 ## swing, no skill and no drink till it is down, and a walk at `carry_pace`.
 var carrying: Node2D
 var carry_pace := 1.0
+## What they run after (tale_cheese): E is for that alone meanwhile, and no door's
+## plate, no hint and no news comes up over it.
+var chasing: CheeseStage
 
 var drawing := PlayerDrawing.new(self)
 var moves := PlayerMoves.new(self)

@@ -84,6 +84,8 @@ func near(at: Vector2, reach := 34.0) -> bool:
 func talk(npc_id: String, lines: Array, after := Callable(), options: Array = [], answered := Callable()) -> void:
 	var box := DialogueBox.new()
 	box.npc = Npcs.by_id(npc_id, GameState.settlement.settlers).merged({"id": "tale", "lines": lines}, true)
+	# It comes of itself on somebody running: the key they run with isn't an answer.
+	box.must_hear = after.is_valid()
 	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	if answered.is_valid():

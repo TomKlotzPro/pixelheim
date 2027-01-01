@@ -3,6 +3,7 @@
   "id": "dog",
   "title": "What the Dog Knows",
   "who": "villager_ana",
+  "people": ["osmund", "mayor", "villager_bram", "shopkeeper", "settler_tomas", "elder"],
   "when": [{"kind": "townTier", "tier": 4}],
   "order": 75,
   "beats": [
@@ -31,19 +32,23 @@
       "id": "home",
       "do": "own",
       "text": "Carry home what the dog dug up",
-      "hint": "The mayor's boot, Odo's receipt, Osmund's towel, Old Tomas's spectacles, Bram's whistle, Elder Maren's slipper."
+      "hint": "Osmund's towel, the mayor's boot, Bram's whistle, Odo's receipt, Tomas's spectacles, Maren's slipper. The dog comes too."
     },
     {
       "id": "den",
       "do": "look",
       "hours": [6, 19],
-      "at": {"mapId": "town", "cell": [57, 32]},
+      "at": {"mapId": "town", "cell": [57, 32], "cells": [[56, 32], [58, 32]]},
       "text": "See what the dog is standing over",
       "hint": "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day.",
-      "lines": [
-        "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days.",
-        "In the middle, asleep, somebody very small who isn't a dog."
-      ]
+      "lines": []
+    },
+    {
+      "id": "coats",
+      "do": "scene",
+      "scene": "dog_den",
+      "text": "See what the dog is standing over",
+      "hint": "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day."
     },
     {
       "id": "tell",
@@ -67,17 +72,36 @@
       "The tenth has four sleeves and no patience. It's for the small one.",
       "He dug the tenth up, showed it to me, and put it back. I think that was thank you."
     ],
-    "mayor": ["Should a second boot ever come to light, I was never without it."]
+    "mayor": ["Should a second boot ever come to light, I was never without it."],
+    "villager_bram": ["I blew it once this morning. Pip saluted. So did the baker. I'm saving it now."],
+    "shopkeeper": ["I looked into it. The prices are down again. Grief only goes so far."],
+    "settler_tomas": ["I can see who I've been talking to all summer. One of them was a barrel. We're still friends."],
+    "osmund": ["Two hundred and twelve is back on her hook. The others are asking her where she went."],
+    "elder": ["I leave the slipper out for him at night. He brings it back every morning. He's the best lodger I've had."]
   },
   "kept": "The dog was never cold. Ana knits in two sizes now.",
   "reward": {"xp": 160, "gold": 0, "item": ""},
   "things": [
     {
       "id": "whistle",
-      "cell": [52, 29],
+      "cell": [30, 32],
       "line": "A whistle, with some of a biscuit in it.",
       "owner": "villager_bram",
       "said": "My whistle! I've been shouting PEEP since spring. Nobody salutes a peep."
+    },
+    {
+      "id": "slipper",
+      "cell": [56, 27],
+      "line": "A slipper, chewed with respect.",
+      "owner": "elder",
+      "said": "He took it the night of the fire. I thought it had gone with the rest. (She holds it for some time.) Good dog."
+    },
+    {
+      "id": "towel",
+      "cell": [63, 29],
+      "line": "A towel. OSMUND'S, it says. It has said so to a lot of people.",
+      "owner": "osmund",
+      "said": "Two hundred and twelve! (He folds her up.) I never gave away her hook."
     },
     {
       "id": "receipt",
@@ -88,10 +112,10 @@
     },
     {
       "id": "boot",
-      "cell": [64, 23],
+      "cell": [75, 21],
       "line": "A boot, a very good one. The left.",
       "owner": "mayor",
-      "said": "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the dog, very slightly.)"
+      "said": "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the boot, very slightly.)"
     },
     {
       "id": "glasses",
@@ -99,20 +123,6 @@
       "line": "A pair of spectacles, looking up at you.",
       "owner": "settler_tomas",
       "said": "So THAT'S it. I thought they'd been building everything further away."
-    },
-    {
-      "id": "towel",
-      "cell": [63, 29],
-      "line": "A towel. OSMUND'S, it says. It has said so to a lot of people.",
-      "owner": "osmund",
-      "said": "Two hundred and twelve! (He folds her up.) I never gave away her hook."
-    },
-    {
-      "id": "slipper",
-      "cell": [56, 27],
-      "line": "A slipper, chewed with respect.",
-      "owner": "elder",
-      "said": "He took it the night of the fire. I thought it had gone with the rest. (She holds it for some time.) Good dog."
     }
   ],
   "den": {
@@ -127,7 +137,7 @@
     "waits": "He stops, looks back at you, and sighs.",
     "all": "He looks at the six holes, and at you. The rest is carrying."
   },
-  "spots": [[65, 28], [84, 24], [64, 23]],
+  "spots": [[65, 28], [84, 24], [75, 21]],
   "shows": [
     "A bone. It's last year's. He is astonished.",
     "A very good stick. He'd like it put back.",

@@ -313,7 +313,7 @@ def table(odette=None, perrine=None, bread=True, lean=False, tilt=0):
             chin = 20
             head, rest = body.crop((0, 0, 48, chin)), body.crop((0, chin, 48, 48))
             body = Image.new('RGBA', (48, 48)); body.alpha_composite(rest, (0, chin)); body.alpha_composite(head, (4, 2 + tilt))
-        elif who == 'perrine':
+        elif who == 'perrine' and not lean:
             wake(body)
         im.alpha_composite(body, (x, 3))
     front = Cel(64, 52)
@@ -328,6 +328,25 @@ def table(odette=None, perrine=None, bread=True, lean=False, tilt=0):
     im.alpha_composite(front.image())
     if bread:
         im.alpha_composite(small_round(), (24, 29))
+    return im
+
+
+def parasol():
+    """Put up over the two of them when it rains, its pole behind their chairs: the bakery cart's stripes."""
+    im = Cel(78, 76)
+    lay(im, lambda n: (n.rect(38, 20, 40, 72, C('oak', 3)), n.rect(38, 20, 38, 72, C('oak', 5)), n.rect(40, 20, 40, 72, C('oak', 2))))
+    def canvas(n):
+        for y in range(4, 24):
+            half = 36 * min(1.0, ((y - 3) / 17.0) ** 0.55)
+            for x in range(-int(half), int(half) + 1):
+                across = float(np.arcsin(max(-1.0, min(1.0, x / half)))) / np.pi + 0.5
+                stripe = min(8, int(across * 9))
+                if y > 20 and (x + 36) % 8 in (0, 7) or y > 22 and (x + 36) % 8 in (1, 6):        # its edge in scallops
+                    continue
+                tone = 4 - int(across > 0.55) - int(across > 0.8) + int(across < 0.25 and y < 17) - int(y > 18)
+                n.dot(39 + x, y, C('madder' if stripe % 2 == 0 else 'plaster', tone if stripe % 2 else tone - 1))
+    lay(im, canvas)
+    lay(im, lambda n: (n.rect(38, 1, 40, 3, C('gilt', 3)), n.dot(38, 1, C('gilt', 5))))
     return im
 
 
@@ -381,4 +400,4 @@ if __name__ == '__main__':
     strip('tale_bakery', {
         **{'talk_%d' % i: ([table(a, b)], foot) for i, (a, b) in enumerate(((10, 17), (16, 11), (17, 10), (11, 16)))},
         'table': ([table(bread=False)], foot), 'table_shy': ([table(0, 0), table(1, 1)], foot), 'table_both': ([table(10, 17), table(16, 11), table(17, 10), table(11, 16)], foot),
-        'table_asleep': ([table(3, 0, lean=True), table(3, 0, lean=True, tilt=1)], foot), 'goose': ([varnished().image()], [11, 12])})
+        'table_asleep': ([table(3, 0, lean=True), table(3, 0, lean=True, tilt=1)], foot), 'goose': ([varnished().image()], [11, 12]), 'parasol': ([parasol().image()], [39, 73])})

@@ -15,6 +15,8 @@ const LIGHTER := 0.1
 
 ## From when to when he calls, in minutes.
 const CALLS := [8 * 60, 11 * 60]
+## And where he sits with her.
+const BESIDE := Vector2i(9, 6)
 
 
 static func cross(state: GameStateScript) -> Array:
@@ -74,13 +76,14 @@ static func covered(state: GameStateScript) -> bool:
 	return not Tales.told(ID, state) and Tales.beat(ID, state).get("id", "") not in ["back", "steps"]
 
 
-## Old Tomas's mornings up at her shrine, every other day once he has his bucket
-## back: {cell, face} as School.lesson's, {} for anybody else or any other hour.
+## Old Tomas up at her shrine, the whole of the day he has his bucket back, then every
+## other morning: {cell, face} as School.lesson's, {} for anybody else or any other hour.
 static func visit(npc_id: String, state: GameStateScript) -> Dictionary:
-	var minute := DayNight.minute_of(state.world.steps)
-	if npc_id != "settler_tomas" or not Tales.told(ID, state) or Gathering.day_of(state.world.steps) % 2 == 0 or minute < CALLS[0] or minute >= CALLS[1]:
+	if npc_id != "settler_tomas" or not Tales.told(ID, state):
 		return {}
-	return {"cell": Vector2i(9, 6), "face": "left"}
+	var minute := DayNight.minute_of(state.world.steps)
+	var calls := Gathering.day_of(state.world.steps) % 2 == 1 and minute >= CALLS[0] and minute < CALLS[1]
+	return {"cell": BESIDE, "face": "left"} if calls or Tales.told_today(ID, state) else {}
 
 
 # --- The hero's own jar -----------------------------------------------------------

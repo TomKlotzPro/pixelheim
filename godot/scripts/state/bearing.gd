@@ -31,9 +31,10 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var entry: Dictionary = progression.quests.get(progression.tracked, {})
 		if not quest.is_empty() and not entry.is_empty() and not entry.get("done", false):
 			return Gates.detour(of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
-		# A villager's tale (Tales).
-		var tale := Tales.lead(progression.tracked.trim_prefix(Tales.KEY), GameState)
-		if not tale.is_empty():
+		# A villager's tale (Tales); while it waits for a morning, the story leads.
+		var told := progression.tracked.trim_prefix(Tales.KEY)
+		var tale := Tales.lead(told, GameState)
+		if not tale.is_empty() and Tales.mornings(told, GameState) == 0:
 			return Gates.detour(tale, progression, settlement, items, discovered).merged({"row": tale["row"]})
 		# Somebody who needs the hero today (Needs).
 		var need := Needs.lead(progression.tracked.trim_prefix(Needs.KEY), GameState) if progression.tracked.begins_with(Needs.KEY) else {}

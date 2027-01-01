@@ -20,19 +20,23 @@ const MEETS := {
 	"bare": Vector2i(14, 34), "uphill": Vector2i(63, 29), "bridge": Vector2i(65, 20),
 }
 ## Its pace, as a share of the hero's own: with them at its heels, and so many
-## pixels ahead of them.
-const PACES: Array[Vector2] = [Vector2(0, 1.1), Vector2(50, 1.02), Vector2(110, 0.88), Vector2(200, 0.6), Vector2(300, 0.35)]
+## pixels ahead of them. Left to itself it settles within a dive of them.
+const PACES: Array[Vector2] = [Vector2(0, 1.1), Vector2(30, 1.0), Vector2(80, 0.72), Vector2(200, 0.6), Vector2(300, 0.35)]
 const SETS_OFF_S := 1.6
 ## At a corner it knocks against something and is slow for a moment.
 const KNOCK_S := 0.5
 const KNOCKED := 0.3
-## A hand on it: how near, how long it is slowed, by how much, how it picks up
-## afterwards, and how soon another counts.
+## A hand on it: how near, how long it is slowed, by how much, how it bolts
+## afterwards and for how long, and how soon another counts.
 const REACH := 19.0
 const HELD_S := 0.55
 const HELD := 0.45
-const SPRINGS := 1.25
+const SPRINGS := 1.6
+const SPRINGS_S := 1.0
 const AGAIN_S := 2.2
+## From so near a roll lands on it, arms out.
+const DIVE := 52.0
+const ARMS := 28.0
 ## So far off and so long, nobody is chasing it.
 const LOST := 420.0
 const LOST_S := 9.0
@@ -111,12 +115,18 @@ func share(gap: float) -> float:
 		return out * HELD
 	if _since_knock < KNOCK_S:
 		return out * KNOCKED
-	return out * (SPRINGS if _since_hand < HELD_S + 0.8 else 1.0)
+	return out * (SPRINGS if _since_hand < HELD_S + SPRINGS_S else 1.0)
 
 
-## A tick, the `hero` there and running at `pace` pixels a second: what happened
-## in it, by name ("hand", "tock", what it meets, "lost" or "end").
-func tick(delta: float, hero: Vector2, pace: float) -> PackedStringArray:
+## Whether a dive from `hero` would lay a hand on it now.
+func in_a_dive(hero: Vector2) -> bool:
+	return not done and seconds > SETS_OFF_S and _since_hand >= AGAIN_S - 0.1 and hero.distance_to(at()) < DIVE
+
+
+## A tick, the `hero` there and running at `pace` pixels a second, or in the air
+## after it (`dives`): what happened in it, by name ("hand", "tock", what it meets,
+## "lost" or "end").
+func tick(delta: float, hero: Vector2, pace: float, dives := false) -> PackedStringArray:
 	var out: PackedStringArray = []
 	if done:
 		return out
@@ -129,7 +139,7 @@ func tick(delta: float, hero: Vector2, pace: float) -> PackedStringArray:
 		lost = true
 		done = true
 		return ["lost"]
-	if gap < REACH and _since_hand >= AGAIN_S and seconds > SETS_OFF_S:
+	if gap < (ARMS if dives else REACH) and _since_hand >= AGAIN_S and seconds > SETS_OFF_S:
 		_since_hand = 0.0
 		hands += 1
 		out.append("hand")

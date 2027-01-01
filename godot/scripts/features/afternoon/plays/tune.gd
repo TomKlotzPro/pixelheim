@@ -3,7 +3,7 @@ extends AfternoonPlay
 ## areas: town story
 ## Six bottles on a line, each its own note: Vex taps a few, they swing and
 ## shine, and the hero answers with the same ones, stood under each. Three
-## tunes, a note longer each time.
+## tunes, a note longer each time; one nobody answers is played again.
 
 const LINE := Vector2(28, 15)
 ## Each bottle's note; those played, and their place from the line's middle.
@@ -11,13 +11,15 @@ const NOTES := [0.75, 0.84, 1.0, 1.12, 1.26, 1.5]
 const USED := [0, 2, 4, 5]
 const SPOTS := [-19.0, -6.0, 7.0, 18.0]
 const TUNES := [[1, 2], [0, 2, 1], [3, 1, 2, 0]]
+## She waits so long for an answer.
+const PATIENCE := 7.0
 const GLASS := [Color("7fa35a"), Color("d0637a"), Color("e0a13f"), Color("6f8ee0"), Color("5fc4c0"), Color("a98ae0")]
 
 var wrong := 0
 var _tune := 0
 var _told := 0
 var _answered := 0
-var _since := -0.6
+var _since := -2.2
 var _listening := false
 var middle := Vector2.ZERO
 
@@ -36,15 +38,28 @@ func _spot(note: int) -> Vector2:
 
 func _tick(delta: float) -> void:
 	_since += delta
+	if _listening and _since > PATIENCE:
+		_again()
 	if _listening or _tune >= TUNES.size():
 		return
 	if _told < notes().size() and _since > 0.62 * _told:
 		_ring(notes()[_told], 1.0)
+		var vex := one("alchemist_vex")
+		if vex != null:
+			hop(vex)
 		_told += 1
 	elif _told == notes().size() and _since > 0.62 * _told + 0.2:
 		_listening = true
 		_answered = 0
+		_since = 0.0
 		say(Text.t("You, now."), middle + Vector2(0, -50))
+
+
+## The tune from its first note.
+func _again() -> void:
+	_listening = false
+	_told = 0
+	_since = -1.1
 
 
 func _ring(note: int, how: float) -> void:
@@ -86,16 +101,16 @@ func press() -> bool:
 	_ring(note, 0.6)
 	if note == notes()[_answered]:
 		_answered += 1
+		_since = 0.0
 		if _answered < notes().size():
 			return true
 		_tune += 1
-		cheer(true)
+		cheer(0 if _tune == 1 else 2)
 	else:
 		wrong += 1
 		say(Text.t("Oh! No. Listen."), middle + Vector2(0, -50))
-	_listening = false
-	_told = 0
-	_since = -1.1
+		cheer(1)
+	_again()
 	if _tune >= TUNES.size():
 		hurrah()
 		get_tree().create_timer(0.8, false).timeout.connect(end.bind(Afternoons.SUPERB if wrong == 0 else Afternoons.GOOD if wrong < 3 else Afternoons.POOR))

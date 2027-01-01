@@ -79,8 +79,8 @@ choice-pay | --map deepwood --seen maren_tin --delivered letter_pell --ready ber
 choice-pay-item | --map saltmere --seen maren_tin --delivered letter_wenna,wenna_smugglers --ready rook_captain --talk-to saltmere_rook --keys e --lang fr | open=dialogue_box answers=.*\(240.or, 20.XP\) / .*\(60.or, 25.XP, Perle\) | quest story field lang
 # Snikt, hired: he digs by the rock at Blackiron in a hat; nobody there
 # before. Chased off: he leads the east slope's diggers, with Brann's lunch.
-choice-snikt-hired | --map blackiron --chose brann_goblin:hire --at 23,20 --keys w,e --lang en | open=dialogue_box said=SNIKT DIG GOOD\..* speaker=mines_snikt | quest story field
-choice-snikt-nobody | --map blackiron --at 23,20 --keys w,e --lang en | open=none guests= | quest story field
+choice-snikt-hired | --map blackiron --chose brann_goblin:hire --at 22,23 --keys w,e --lang en | open=dialogue_box said=SNIKT DIG GOOD\..* speaker=mines_snikt | quest story field
+choice-snikt-nobody | --map blackiron --at 22,23 --keys w,e --lang en | open=none guests= | quest story field
 choice-snikt-chased | --map blackiron --chose brann_goblin:chase --at 23,20 --keys w,e --lang en | open=none guests=Snikt:branns_lunch | quest story field combat
 # Odile told: she and Bram stand together on the square on market day (day 6),
 # with the bench's words; another day he leans on his fence and she is by

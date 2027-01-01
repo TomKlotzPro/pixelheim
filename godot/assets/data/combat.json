@@ -458,7 +458,7 @@
       "guest": {"when": {"kind": "choice", "questId": "brann_goblin", "option": "chase"}, "name": "Snikt", "carries": "branns_lunch"}
     },
     {"id": "mines_3", "mapId": "blackiron", "x": 38, "y": 30, "species": "goblin_spear"},
-    {"id": "mines_night_1", "mapId": "blackiron", "x": 24, "y": 28, "species": "wolf", "hours": "night"},
+    {"id": "mines_night_1", "mapId": "blackiron", "x": 24, "y": 29, "species": "wolf", "hours": "night"},
     {"id": "mines_night_2", "mapId": "blackiron", "x": 52, "y": 3, "species": "ghost", "hours": "night"},
     {"id": "shafts_1", "mapId": "shafts", "x": 18, "y": 26, "species": "goblin_digger"},
     {"id": "shafts_2", "mapId": "shafts", "x": 6, "y": 17, "species": "goblin_spear"},

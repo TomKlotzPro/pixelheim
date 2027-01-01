@@ -1,0 +1,241 @@
+{
+  "about": "Fenwick's tale (Tales). Beside what every tale has (tale_last_bucket.json), what its own feature reads (BackPay): `letters`, each envelope by the soldier of Greyhold's garrison it is for (garrison.json), with what the quartermaster wrote on it (`nick`), the `home` where his people live now, whoever takes it there (`name`, `sprite`; `npc`, a villager who comes in from the street when out), the thing of his they kept (`piece` of tools/hand/tale_back_pay.py, its foot `at` in the room's pixels, `hung` on the wall or sorted on `line`, `block` the cell it stands on, `cells` where E meets it), what is read on it before (`read`) and since (`after`), what is said there of anybody else's envelope (`other`), the talk (`lines`; `dog`: the page somebody scratches at the door) and the answer at the roll call (`says`). `roll`: that evening, line by line; `again`, the one they hold each winter. `slip`: the captain's.",
+  "id": "back_pay",
+  "title": "Seven Envelopes",
+  "who": "greyhold_fenwick",
+  "when": [{"kind": "relieved"}, {"kind": "townTier", "tier": 4}],
+  "order": 60,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "greyhold_fenwick",
+      "lines": [
+        "I still sweep the cells at Greyhold, Mondays. One gets attached. Behind the bench in mine, there were bricks.",
+        "Behind the bricks, the pay chest. Seven envelopes. Sealed. Fifty years late. I ASKED where the pay went.",
+        "I've been right all this time. It's very tiring. Somebody should be told. Their families, I thought.",
+        "There's no address. Only what the quartermaster called them. ...You're a courier. These are letters."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll find their people",
+          "line": "Look at what hangs on the walls. Nobody ever throws out a soldier's things. They turn them into something.",
+          "to": "letters"
+        },
+        {"id": "later", "label": "Another day", "line": "They've waited fifty years. So have I, by the feel of it.", "to": ""}
+      ]
+    },
+    {
+      "id": "letters",
+      "do": "own",
+      "text": "Find whose the seven envelopes are",
+      "hint": "Two came from the coast, two from the pits, three from Pixelheim. Something of each will still be in the house.",
+      "left": true
+    },
+    {
+      "id": "wall",
+      "do": "own",
+      "text": "Be at Greyhold at dusk, for the roll call",
+      "hint": "Fenwick has had a stone cut, in the yard before the keep. The seven families are coming up with a lamp each.",
+      "at": {"mapId": "greyhold", "cell": [32, 16], "within": 2},
+      "hours": [18, 24],
+      "days": 1
+    }
+  ],
+  "talk": {
+    "letters": {
+      "greyhold_fenwick": ["Two from the coast, two from the pits, three from your own village. That's all the roll says. Look at the walls."],
+      "greyhold_ulla": ["I've forty years of pay slips and not one of them says \"Left hand\". I'd have remembered. Ask at the coast."]
+    },
+    "wall": {"greyhold_fenwick": ["At dusk, in the yard at Greyhold. I've had a stone cut. I paid for it. In writing."]}
+  },
+  "after": {
+    "greyhold_fenwick": [
+      "One day's pay. I keep it where I can see it. I could never spend it. Somebody'd have to give me change.",
+      "Mondays, I knock before I sweep the cells. It seems only polite. He was listening."
+    ],
+    "greyhold_ulla": ["I asked what the quartermaster would have called me. They all found something to sweep."],
+    "settler_tomas": ["Our Dunn says it'll rain Thursday. (He has moved the boot.) I've brought the washing in."],
+    "mines_dagny": ["The lamp man hums now. All shift. I've thought about writing him a note."]
+  },
+  "kept": "Seven envelopes, fifty years late, and an eighth. All present.",
+  "reward": {"xp": 300, "gold": 0, "item": ""},
+  "asleep": "The house is asleep. It has kept for fifty years. It will keep till breakfast.",
+  "slip": "FENWICK\nOne day's pay.\nFor asking.\nHale, Capt.",
+  "stone": [
+    "Seven names, and under each, smaller, what he was called. Somebody has left room for an eighth.",
+    "DUNN, the tall one's friend. HASK, the tall one. They had them cut side by side.",
+    "NESS. Late. And under that, in another hand, and deeper: PRESENT.",
+    "Every winter, the evening after the feast, they all come up with a lamp. Fenwick calls the roll."
+  ],
+  "roll": {
+    "opens": ["(He unfolds the quartermaster's list. He clears his throat, twice.) Garrison of Greyhold! Answer when called!"],
+    "late": "...Late?",
+    "nobody": "(He looks down the road. Everybody looks down the road.)",
+    "comes": "Late!",
+    "ends": ["All seven present. (He ticks it. It takes him a while. He can't see the paper very well.)", "Watch dismissed."],
+    "eighth": [
+      "That's the chest empty, then. I've looked. (He folds the list.) ...There's one more. It's under the list.",
+      "That wasn't there this morning. The ink's wet."
+    ],
+    "heard": ["...He heard me. I asked that wall every night for two years. I thought it was a wall."],
+    "again": {
+      "opens": ["Garrison of Greyhold! You know how it goes!"],
+      "late": "...Late? You're EARLY.",
+      "ness": "Present. I came up yesterday, to be sure.",
+      "ends": ["All seven present. Eight, with you. Nine, with the canary.", "Watch dismissed. There's soup."]
+    }
+  },
+  "letters": [
+    {
+      "id": "cobb",
+      "nick": "Says he can cook",
+      "home": "home_boat",
+      "name": "Hob's mother",
+      "sprite": "home_saltmere_mother",
+      "piece": "ladle",
+      "at": [91, 31],
+      "cells": [5, 1, 1, 1],
+      "hung": true,
+      "read": "An iron ladle, as long as an arm. Stamped in the bowl: GREYHOLD, 80 RATIONS.",
+      "after": "The eighty-ration ladle, scrubbed. There has been pepper in this house ever since.",
+      "other": "Not ours, dear. Ours would have been boasting. About soup.",
+      "lines": [
+        "(She reads it.) \"Says he can cook.\" (She laughs till she has to hold on to the range.)",
+        "He couldn't. He wrote home that eighty men asked for seconds. We thought he'd gone soft in the head.",
+        "...You've had it? You finished the BOWL? (She turns to her pot for a while. It doesn't need stirring.)",
+        "Right. The whole harbour eats tonight, and my father's paying."
+      ],
+      "says": "Present! Has everybody eaten?"
+    },
+    {
+      "id": "orrin",
+      "nick": "Left hand",
+      "home": "home_lighthouse",
+      "name": "The keeper",
+      "sprite": "home_saltmere_keeper",
+      "piece": "cosy",
+      "at": [87, 46],
+      "cells": [5, 3, 1, 1],
+      "line": 66,
+      "read": "A teapot, kept warm in a soldier's glove. It's a left one, and nobody has ever found the right.",
+      "after": "The teapot has its glove back on. He says the name to it in the mornings, for practice.",
+      "other": "...No. Not that one. It's on the tip of my... No. Something to do with gloves.",
+      "lines": [
+        "(He reads it. He takes the glove off the teapot, and puts it on. It's a left.)",
+        "They wanted one of us for the fort. My brother put his hand up. ...It was the wrong one. They took him anyway.",
+        "He had a name. I've had it on the tip of my tongue for nine years. I ask the gulls.",
+        "...Orrin. (He says it again, to be sure of it.) Orrin. There. That's where it was."
+      ],
+      "says": "...Present. That was the word."
+    },
+    {
+      "id": "hask",
+      "nick": "The tall one",
+      "home": "home_shift",
+      "name": "The old miner",
+      "sprite": "pit_old",
+      "piece": "curtain",
+      "at": [290, 31],
+      "cells": [17, 1, 1, 2],
+      "hung": true,
+      "read": "A soldier's red cloak, made into curtains. There was enough for the window, the lining and a patch.",
+      "after": "The envelope hangs in a frame, very high up. You'd have to be tall to knock your head on it.",
+      "other": "Not for us. Ours you'd know by the door. He left a dent in the top of it.",
+      "lines": [
+        "\"The tall one.\" That's Hask. My big brother. He was everybody's big brother, from where they stood.",
+        "He went down the pit the once. It took four of us to get him back out, and one of us was the pony.",
+        "So he went for a soldier. They promised him a hat. (He looks at the curtains.) Did it ever fit him?",
+        "...No. No, it wouldn't. (He wipes his eyes, and blames the coal.) I'll frame this. I'll hang it where he'd hit his head."
+      ],
+      "says": "Present! I've brought a box to stand on."
+    },
+    {
+      "id": "fitch",
+      "nick": "Please stop",
+      "home": "home_lampman",
+      "name": "The lamp man",
+      "sprite": "home_lampman",
+      "piece": "bow",
+      "at": [70, 33],
+      "cells": [4, 1, 1, 2],
+      "hung": true,
+      "read": "A fiddle bow on a nail. There is no fiddle. The canary hums something, and looks at it.",
+      "after": "Four strings on the bow's nail. He isn't going to play them. He only likes to know they're there.",
+      "other": "That isn't him. What they called ours, they'd have shouted through a wall.",
+      "lines": [
+        "\"Please stop.\" (He says nothing for a bit.) That's what our mother called him, too.",
+        "There's four fiddle strings in with the pay. And a note: \"Returned, with regret. And some relief. Hale.\"",
+        "He used to play down the shaft for the canary. This one had the tune from her mother, who had it from hers.",
+        "Listen. That's no canary's song. That's Fitch, that is. He's got the middle bit wrong again."
+      ],
+      "says": "Present. (The canary hums. Nobody asks her to stop.)"
+    },
+    {
+      "id": "dunn",
+      "nick": "The tall one's friend",
+      "home": "town_shingles",
+      "name": "Old Tomas",
+      "sprite": "tomas",
+      "npc": "settler_tomas",
+      "piece": "boot",
+      "at": [264, 160],
+      "cells": [16, 9, 1, 1],
+      "block": [16, 9],
+      "read": "A right boot, fifty years old and never worn. Two walking sticks live in it. There is no left one.",
+      "after": "The right boot, polished. Old Tomas has moved it nearer the door. He says it's going to rain.",
+      "other": "Never heard them call him that. Ours only had the one friend, and you'd to look up to see him.",
+      "lines": [
+        "\"The tall one's friend.\" That's our Dunn. He'd one good leg and one friend, and he was happy with both.",
+        "He sent this boot home from the fort. \"No use to me,\" he wrote, \"and it'll rain Thursday.\" It rained Thursday.",
+        "Hold on. Four coppers of this aren't ours. He owed them at cards. He always owed four coppers.",
+        "Put them on that table for him, would you? The one up in the west watch. Then he's straight with everybody."
+      ],
+      "says": "Present. We'd best be quick. It's going to rain."
+    },
+    {
+      "id": "tully",
+      "nick": "The one who whistles",
+      "home": "town_farm",
+      "name": "The farmer's wife",
+      "sprite": "home_farm_wife",
+      "piece": "whistle",
+      "at": [345, 45],
+      "cells": [19, 2, 4, 2],
+      "line": 66,
+      "dog": 2,
+      "read": "A tin whistle on a nail, with a red cord. You blow it. Nothing. It must be broken.",
+      "after": "The whistle shines. It is not to be blown indoors again. There were eleven of them last time.",
+      "other": "Not our lad. You'd have heard ours coming. Well, no. You wouldn't. The dogs would.",
+      "lines": [
+        "\"The one who whistles.\" That'll be my uncle Tully. That's his whistle on the nail there.",
+        "Fifty years we've blown it, now and then. There's never been a sound out of it. (She blows it. Silence.)",
+        "(Something scratches at the door.) ...It's for DOGS? It's been for dogs the whole TIME?",
+        "Come in, then, lad. You took your time. (She looks at the pay.) That's a bone a week, for life. And not my life."
+      ],
+      "says": "Present. Both of us."
+    },
+    {
+      "id": "ness",
+      "nick": "Late",
+      "home": "town_tall_red",
+      "name": "The widow",
+      "sprite": "widow_red",
+      "piece": "mugs",
+      "at": [276, 31],
+      "cells": [16, 1, 2, 2],
+      "hung": true,
+      "read": "Two mugs on a shelf. One is worn to the shape of a hand. The other has never been used.",
+      "after": "Two mugs on a shelf. They have both been used. One of them is still warm.",
+      "other": "No, love, that's not one I know. Mine wouldn't be here yet.",
+      "lines": [
+        "\"Late.\" (She sits down. Nobody in the street has ever seen her do that.)",
+        "They told Mother he'd run off. She didn't have it. She put his mug out every night. Then I did. My brother Ness.",
+        "At his post? All that time? ...So he hadn't run off. He was only late.",
+        "(She fills the second mug, and puts it where it always goes.) There. While it's hot."
+      ],
+      "says": "PRESENT! I'm here! I had soup on!"
+    }
+  ]
+}

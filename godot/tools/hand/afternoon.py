@@ -161,11 +161,26 @@ def horseshoe():
     return c
 
 
+def hammer():
+    """A smith's hammer as whoever stands before the anvil swings it from its right: its head up and over to the left."""
+    c, yy, xx = canvas(30, 30)
+    top = 8
+    for y in range(10, 28):                                   # the shaft, thicker at the hand
+        x = int(round(top + 7 * (y - 10) / 17))
+        c.rect(x - 1, y, x + (1 if y > 20 else 0), y, C('cocoa', 3)); c.dot(x - 1, y, C('cocoa', 5))
+    m = (yy >= 4) & (yy <= 11) & (abs(xx - top) <= 6)
+    c.fill(m, 'iron', 3); c.fill(m & (yy < 6), 'iron', 5); c.fill(m & (yy > 9), 'iron', 2); c.fill(m & (abs(xx - top) > 4), 'iron', 4)
+    c.fill(m & (xx - top > 4), 'iron', 1); c.rect(top - 1, 4, top, 11, C('iron', 1))
+    ink(c)
+    return c
+
+
 def pieces():
     out = {'goose_' + pose: done([goose(pose, i) for i in range(4)], 12) for pose in ('stand', 'walk', 'low', 'honk')}
     out.update({'wheel': done([rolling(i) for i in range(8)], 9), 'paper': done([paper(0), paper(1)], 9), 'soup': done([soup(i) for i in range(4)], 10), 'egg': done([egg(0), egg(1)], 6)})
     out.update({'cheese_%d' % i: done(table(i), 10) for i in range(3)})
-    out.update(prize=done(prize(), 12), feather=done(feather(), 7), coil=done(coil(), 10), horseshoe=done(horseshoe(), 9))
+    out.update(prize=done(prize(), 12), feather=done(feather(), 7), coil=done(coil(), 10), horseshoe=done(horseshoe(), 9),
+               hammer=done(hammer(), 15))
     return out
 
 

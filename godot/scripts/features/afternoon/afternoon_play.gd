@@ -2,11 +2,12 @@ class_name AfternoonPlay
 extends Node2D
 ## areas: town story
 ## One afternoon of the ruler being played (Afternoons), on the village's own
-## ground with nothing held still: what its kind shares. A kind says how it
-## begins (`_begin`), what a tick does (`_tick`), what E does (`press`, and
-## where its cap stands, `target`) and how it would be played by itself
-## (`_bot`, the harness's); it ends with `end(grade)`. It ends by itself when
-## the hero walks off, and can be begun again till evening.
+## ground with nothing held still: what its kind shares. A kind says what stands
+## there from two o'clock, before the hero is asked (`_set_out`), how it begins
+## (`_begin`), what a tick does (`_tick`), what E does (`press`, and where its
+## cap stands, `target`) and how it would be played by itself (`_bot`, the
+## harness's); it ends with `end(grade)`. It ends by itself when the hero walks
+## off, and can be begun again till evening.
 
 signal ended(grade: int)
 
@@ -21,15 +22,36 @@ var row: Dictionary
 ## The harness plays it.
 var bot := false
 var over := false
+## Set out, and not asked for yet.
+var waiting := true
 var clock := 0.0
 var _cheered := 0.0
-var _cheer := 0
+var _cheers := 0
+var _said: Array[int] = []
+var _things: Array[Node2D] = []
 
 
 func _ready() -> void:
-	# No "!" over those who are in it.
+	tree_exiting.connect(_leave)
+	_set_out()
+
+
+func _leave() -> void:
+	_marked(true)
+	for i in _things.size():
+		if is_instance_valid(_things[i]):
+			_go_off(_things[i])
+
+
+## How one of its things leaves.
+func _go_off(node: Node2D) -> void:
+	_fade(node)
+
+
+## The hero said yes: no "!" over those who are in it, and it begins.
+func go() -> void:
+	waiting = false
 	_marked(false)
-	tree_exiting.connect(_marked.bind(true))
 	_begin()
 
 
@@ -39,7 +61,7 @@ func _marked(shown: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if over:
+	if over or waiting:
 		return
 	clock += delta
 	_cheered -= delta
@@ -53,6 +75,10 @@ func _physics_process(delta: float) -> void:
 		_bot()
 	if world.player.dead or hero().distance_to(centre()) > LEFT:
 		end(Afternoons.MISSED)
+
+
+func _set_out() -> void:
+	pass
 
 
 func _begin() -> void:
@@ -116,11 +142,22 @@ func thing(piece: String, where: Vector2, family := "afternoon") -> Node2D:
 	return root
 
 
-## `node` among those who walk, and gone with the play.
+## `node` among those who walk, and gone with the play: softly both ways.
 func stand(node: Node2D) -> void:
 	world.actors.add_child(node)
 	node.add_to_group("decor")
-	tree_exiting.connect(node.queue_free)
+	_things.append(node)
+	if waiting:
+		node.modulate.a = 0.0
+		node.create_tween().tween_property(node, "modulate:a", 1.0, 0.4)
+
+
+static func _fade(node: Node2D) -> void:
+	if node.is_queued_for_deletion() or not node.is_inside_tree():
+		return
+	var tween := node.create_tween()
+	tween.tween_property(node, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(node.queue_free)
 
 
 ## An animal of ours, its `looks` as {name: piece}, played by `show_as`.
@@ -178,19 +215,31 @@ func say(words: String, over_it: Vector2) -> void:
 		world.fx.say(words, over_it)
 
 
-## Somebody there has a word for what has just been done, one at a time and not
-## every time, and jumps.
-func cheer(loud := false) -> void:
-	var here := folk()
-	if here.is_empty() or (_cheered > 0.0 and not loud):
+## Somebody there has a word for what has just been done, and jumps: each of the
+## row's `cheers` once, by the one whose it is, if they are in sight; the next
+## of them now and then, or the one that goes with what happened (`which`), at
+## once.
+func cheer(which := -1) -> void:
+	var words: Array = row.get("cheers", [])
+	if which < 0:
+		if _cheered > 0.0:
+			return
+		which = _cheers
+		_cheers += 1
+	# (Never one over another.)
+	if which >= words.size() or which in _said or _cheered > CHEER_S - 1.5:
+		return
+	var who := one(words[which].keys()[0])
+	if who == null or not world.camera_rig.in_view(who.position, TILE):
 		return
 	_cheered = CHEER_S
-	var who: Npc = here[_cheer % here.size()]
-	var words: Array = row.get("cheers", [])
-	if not words.is_empty():
-		say(words[_cheer % words.size()], Vector2(who.position.x, who.figure().position.y - 12.0))
-	_cheer += 1
+	_said.append(which)
+	say(words[which].values()[0], over_head(who))
 	hop(who)
+
+
+static func over_head(who: Npc) -> Vector2:
+	return Vector2(who.position.x, who.figure().position.y - 12.0)
 
 
 ## All of them at once.
