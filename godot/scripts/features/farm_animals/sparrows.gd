@@ -18,6 +18,8 @@ const BIRDS := 4
 ## How near the hero comes before they are off, in pixels, and how many
 ## seconds the spot is left alone before they are back.
 const SCARE := 40.0
+## The same for a hero people fear, and for one they love (Pebbles.side, told too).
+const SCARES := {-2: 84.0, 2: 15.0}
 const BACK := 8.0
 ## Their flight: how fast, and for how long it is seen.
 const SPEED := 120.0
@@ -29,6 +31,7 @@ const HOP_SPEED := 40.0
 
 ## Told each second by the feature; null until then.
 var hero: Node2D
+var side := 0
 var night := false
 ## {spot, away (seconds until they are back, 0 while they are here), birds:
 ## [{sprite, home, goal, wait, way (of its flight)}]}.
@@ -74,7 +77,7 @@ func _process(delta: float) -> void:
 			if flock["away"] > 0.0:
 				_settle(flock)
 			continue
-		var near: bool = is_instance_valid(hero) and hero.global_position.distance_to(flock["spot"]) < SCARE
+		var near: bool = is_instance_valid(hero) and hero.global_position.distance_to(flock["spot"]) < SCARES.get(side, SCARE)
 		if near and flock["away"] <= 0.0:
 			_scatter(flock)
 		elif flock["away"] > 0.0:

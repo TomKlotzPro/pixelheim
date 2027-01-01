@@ -15,7 +15,7 @@ func flags_after() -> String:
 
 
 func layers() -> Dictionary[String, MapLayer]:
-	return {"hands": HandsThings.new()}
+	return {"hands": HandsThings.new(), "forge_made": ForgeMade.new()}
 
 
 static func playing(world: World) -> HandJob:
@@ -45,8 +45,8 @@ func _at(world: World, cell: Vector2i) -> String:
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var job := playing(world)
-	if job != null and not job.over:
-		var target := job.target()
+	if job != null:
+		var target := job.target() if not job.over else Rect2()
 		return target if target.has_area() else null
 	var id := _at(world, cell)
 	return Rect2(Vector2(cell) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE)) if id != "" else null
@@ -54,8 +54,9 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 func interact(world: World, cell: Vector2i) -> bool:
 	var job := playing(world)
-	if job != null and not job.over:
-		return job.press()
+	if job != null:
+		# Done, and not yet paid: it isn't asked for twice.
+		return job.over or job.press()
 	var id := _at(world, cell)
 	if id == "":
 		return false
@@ -64,7 +65,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if Hands.lent(id, GameState):
 		box.npc = _whose(row, row["enough"])
 	else:
-		box.npc = _whose(row, row["again"] if GameState.settlement.hands.has(id) else row["asks"])
+		var order: String = load(Hands.JOBS % id).order(row)
+		box.npc = _whose(row, row["asks"] if not GameState.settlement.hands.has(id) else order if order != "" else row["again"])
 		box.choices = [Text.t("Lend a hand"), Text.t("Not now")]
 		box.on_choice = func(index: int) -> void:
 			if index == 0:
@@ -87,6 +89,7 @@ func start(world: World, id: String, bot := false) -> HandJob:
 	job.ended.connect(_ended.bind(world, job))
 	world.messages.flash(job.row["how"])
 	world.add_child(job)
+	job.go()
 	return job
 
 
@@ -107,35 +110,43 @@ func _ended(grade: int, world: World, job: HandJob) -> void:
 		await world.get_tree().process_frame
 	var box := DialogueBox.new()
 	box.npc = _whose(row, row["ends"][grade])
-	# The purse as it is paid: seen over the hero once the talk is over.
+	# The purse as it is paid: seen over the hero once the talk is over, unless the
+	# world goes with it.
 	box.tree_exited.connect(func() -> void:
-		if is_instance_valid(world):
+		if is_instance_valid(world) and world.is_inside_tree():
 			world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO, true, true))
 	world.add_child(box)
 
 
 # --- The harness ------------------------------------------------------------------
 
-## `--hand forge:lent`: already lent today.
+## `--hand forge:lent`: already lent today; `forge.hinge:superb`, a hinge of today's on the wall.
 func before_first_map(flags: HarnessFlags) -> void:
 	_went = ""
+	var today := Gathering.day_of(GameState.world.steps)
 	for said: String in flags.list("--hand"):
-		if said.ends_with(":lent"):
-			GameState.settlement.hands[said.get_slice(":", 0)] = Gathering.day_of(GameState.world.steps)
+		var graded := ["poor", "good", "superb"].find(said.get_slice(":", 1))
+		if graded >= 0:
+			Forging.keep(said.get_slice(":", 0).get_slice(".", 1), graded, today, GameState.settlement.hands)
+		elif said.ends_with(":lent"):
+			GameState.settlement.hands[said.get_slice(":", 0)] = today
 
 
-## `--hand forge:play`: begun at once, for the keys; `:bot`, played by itself to its end.
+## `--hand forge:play`: begun at once, for the keys; `:bot`, played by itself to its end,
+## `:bot:9` for the nine first seconds.
 func step_hand(h: Harness) -> void:
 	var said := h.flags.value("--hand")
 	if said.get_slice(":", 1) not in ["play", "bot"]:
 		return
 	await h.get_tree().create_timer(1.2).timeout
-	var job := start(h.world, said.get_slice(":", 0), said.ends_with(":bot"))
+	var job := start(h.world, said.get_slice(":", 0), said.get_slice(":", 1) == "bot")
 	if job.bot:
-		var till := GameClock.played() + 150.0
-		while is_instance_valid(job) and not job.over and GameClock.played() < till:
+		var whole := said.get_slice_count(":") < 3
+		var till := GameClock.seconds() + (150.0 if whole else float(said.get_slice(":", 2)))
+		while is_instance_valid(job) and not job.over and GameClock.seconds() < till:
 			await h.get_tree().physics_frame
-		await h.get_tree().create_timer(2.0).timeout
+		if whole:
+			await h.get_tree().create_timer(2.0).timeout
 
 
 # --- The report's fields, by name ---------------------------------------------

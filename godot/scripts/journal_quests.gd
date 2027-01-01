@@ -1,5 +1,5 @@
 class_name JournalQuests
-extends RefCounted
+extends JournalPage
 ## areas: quest
 ## The open threads on the journal's Quests page, by their groups
 ## (Journal.rows), and the chosen one's card: who asks, what, where and what it
@@ -7,7 +7,6 @@ extends RefCounted
 ## arrow at the view's edge and the map's goal all turn to it. JournalMap is the
 ## page facing it.
 
-var journal: JournalScreen
 ## The threads (Journal.rows) and the one followed (Journal.STORY for the
 ## main story).
 var rows: Array[Dictionary] = []
@@ -17,8 +16,17 @@ var followed := Journal.STORY
 var detail: Label
 
 
-func _init(of: JournalScreen) -> void:
-	journal = of
+func count() -> int:
+	return rows.size()
+
+
+## Round from the last to the first, unless the key is held.
+func goes_to(by: int, held: bool) -> int:
+	return super(by, held) if held else wrapi(journal.selected + by, 0, maxi(1, count()))
+
+
+func use() -> Array:
+	return ["{key:interact}  follow", _follow_chosen] if can_follow() else []
 
 
 func fill() -> void:
@@ -185,7 +193,7 @@ static func _pays(row: Dictionary) -> String:
 
 ## The chosen thread's card: who asks, with their face when the words leave
 ## it room, what they ask and where, what it pays, and what E does.
-func show_card() -> void:
+func show_chosen() -> void:
 	var about := journal.about
 	var large := journal.large
 	Layout.clear(about)

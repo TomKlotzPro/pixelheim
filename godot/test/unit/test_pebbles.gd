@@ -149,3 +149,76 @@ func test_an_answer_lays_its_pebble() -> void:
 	assert_eq(state.progression.pebbles.keys(), ["brann_goblin:chase"])
 	Court.rule(state, "goose", "ban")
 	assert_eq(state.progression.pebbles.keys(), ["brann_goblin:chase", "court:goose:ban"])
+
+
+# --- How they take the hero ------------------------------------------------------------
+
+## The hero loved, or feared, by the deeds there are.
+func _weigh(sign: int) -> void:
+	state.progression.pebbles = {}
+	for id: String in Pebbles.data()["deeds"]:
+		if signi(int(Pebbles.deed(id)["weighs"])) == sign:
+			state.progression.pebbles[id] = {"day": 0}
+	assert_eq(Pebbles.side(state), 2 * sign)
+
+
+func test_who_knows_them_well_is_never_afraid() -> void:
+	assert_eq(Pebbles.greeting("smith", state), "", "nobody has laid one")
+	_weigh(1)
+	assert_string_contains(Pebbles.greeting("smith", state), "Robin" if "%s" in Pebbles.side_row(state)["greets"][(Gathering.day_of(state.world.steps) + Npcs.id_hash("smith")) % 4] else "")
+	assert_false(Pebbles.afraid("smith", state))
+	_weigh(-1)
+	assert_true(Pebbles.afraid("smith", state))
+	for id: String in ["elder", "kid_pip", "innkeeper"]:
+		assert_false(Pebbles.afraid(id, state), id)
+		assert_eq(Pebbles.greeting(id, state), Pebbles.side_row(state)["friends"][id])
+
+
+## Less for one they love, much less for one they fear, and the word for it once a day;
+## but nothing is ever bought for what a counter gives for it.
+func test_a_price_follows_what_people_say() -> void:
+	state.world.map_id = "town_smith"
+	var full: int = state.trade.price_of("iron_sword")
+	assert_eq(Pebbles.counter("smith", state), {})
+	_weigh(1)
+	var loved: int = state.trade.price_of("iron_sword")
+	var word := Pebbles.counter("smith", state)
+	assert_ne(word["line"], "")
+	word["heard"].call()
+	assert_eq(Pebbles.counter("smith", state), {}, "once a day")
+	_weigh(-1)
+	var feared: int = state.trade.price_of("iron_sword")
+	assert_lt(loved, full)
+	assert_lt(feared, loved)
+	state.settlement.town_tier = 4
+	state.settlement.house["trophies"] = ["gem"]
+	for id: String in Economy.shop_stock("smith", 5, 4) + Economy.shop_stock("odo", 5, 4):
+		for shop_id: String in ["smith", "odo", "alchemist"]:
+			assert_lt(floori(Economy.sell_price_at(shop_id, id, 4) * state.trade.sale_multiplier(shop_id)), maxi(2, state.trade.price_of(id)), "%s at %s" % [id, shop_id])
+
+
+## On the step now and then, never two days running, and what is picked up is gone.
+func test_the_doorstep() -> void:
+	_weigh(1)
+	assert_eq(Doorstep.waits(state), {}, "nobody lives there yet")
+	state.settlement.house["owned"] = true
+	var found: Array[int] = []
+	var arts := {}
+	for day in 40:
+		if not Doorstep.waits(state).is_empty():
+			assert_true(found.is_empty() or day - found[-1] > 1, "day %d after %s" % [day, found])
+			found.append(day)
+			arts[Doorstep.waits(state)["art"]] = true
+			assert_false(Doorstep.take(state).is_empty())
+			assert_eq(Doorstep.waits(state), {}, "picked up")
+		_tomorrow(state)
+	assert_between(found.size(), 8, 12)
+	assert_eq(arts.size(), Pebbles.data()["step"]["presents"].size(), "every one of them, in turn")
+	assert_gt(int(state.pack.items.get("night_pie", 0)), 0)
+	assert_gt(int(state.settlement.house["rested"]), 0)
+	_weigh(-1)
+	var gold := state.pack.gold
+	for day in 4:
+		Doorstep.take(state)
+		_tomorrow(state)
+	assert_eq(state.pack.gold, gold + 40 + 10 * state.hero.level, "one envelope")

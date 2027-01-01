@@ -2,11 +2,11 @@ class_name MercyThings
 extends MapLayer
 ## areas: town story
 ## What somebody the hero once let go has left on their step (Mercy): a folded note on the
-## mat, across from where the village's purse lies (PurseThings).
+## mat, before the village's purse (PurseThings) and the presents (Doorstep).
 
 const ART := "letter"
-## From the middle of the mat, in pixels: the other side of the door.
-const ASIDE := Vector2(-12, -5)
+## From the middle of the mat, in pixels: in front of what else may lie by the door (Doorstep).
+const ASIDE := Vector2(-3, 5)
 
 
 func build(view: MapView, slices: Slicer) -> void:

@@ -1,5 +1,5 @@
 class_name JournalPeople
-extends RefCounted
+extends JournalPage
 ## areas: quest town
 ## The journal's People: who could use the hero today (Needs), a page's worth at a
 ## time. Each has their face on a stamp of where they live, what they'd like in a
@@ -7,33 +7,44 @@ extends RefCounted
 ## the nearest first, and what is under way before them all. An invitation: nothing
 ## is counted, nothing is ticked. E follows one, and the Next line leads there.
 
-var journal: JournalScreen
-## The leaves, each [{head} or {need, index}, with where it stands: x, y].
-var leaves: Array[Array] = []
+## What lies on each leaf: [{head} or {need, index}, with where it stands: x, y].
+var lying: Array[Array] = []
+## The leaf laid out now.
+var _laid := 0
 
 
-func _init(of: JournalScreen) -> void:
-	journal = of
+## Once the Night of Ash is over.
+func there() -> bool:
+	return GameState.progression.prologue == Prologue.DONE
+
+
+func leaves() -> int:
+	return lying.size()
+
+
+func turn(by: int) -> void:
+	journal.choose(first_of(by))
+
+
+func use() -> Array:
+	return ["{key:interact}  follow", follow] if can_follow() else []
 
 
 func fill() -> void:
-	journal.pages = Needs.ranked(GameState)
-	leaves = laid(journal.pages, journal.ruled("people"))
+	lying = laid(Needs.ranked(GameState), journal.ruled("people"))
 	# As they lie on the page, so the keys run down it.
-	var lying: Array[Dictionary] = []
-	for leaf in leaves:
-		for spot: Dictionary in leaf:
+	for spots in lying:
+		for spot: Dictionary in spots:
 			if spot.has("need"):
-				spot["index"] = lying.size()
-				lying.append(spot["need"])
-	journal.pages = lying
+				spot["index"] = journal.pages.size()
+				journal.pages.append(spot["need"])
 	journal.count_line(Text.t("Who could use you today"), journal.art.marks["postmarks"]["count"])
-	if lying.is_empty():
+	if journal.pages.is_empty():
 		var empty: Dictionary = journal.art.marks["people"]["empty"]
 		journal.art.stamp(journal.content, "journal/satchel", empty["satchel"], 0)
 		BookSheet.write(journal.content, Text.t("Nobody needs anything today. Enjoy it. It never lasts."), empty["words"], journal.sizes([20, 19, 18]), UiStyle.FADED, false, "center", 4)
 		return
-	journal.selected = maxi(0, lying.find_custom(func(need: Dictionary) -> bool: return Needs.KEY + need["id"] == GameState.progression.tracked))
+	journal.selected = maxi(0, journal.pages.find_custom(func(need: Dictionary) -> bool: return Needs.KEY + need["id"] == GameState.progression.tracked))
 	show_leaf()
 
 
@@ -90,21 +101,22 @@ static func _far(group: Array) -> int:
 
 ## The leaf the chosen one is on.
 func leaf() -> int:
-	return maxi(0, leaves.find_custom(func(spots: Array) -> bool: return spots.any(func(spot: Dictionary) -> bool: return spot.get("index", -1) == journal.selected)))
+	return maxi(0, lying.find_custom(func(spots: Array) -> bool: return spots.any(func(spot: Dictionary) -> bool: return spot.get("index", -1) == journal.selected)))
 
 
 func show_leaf() -> void:
-	journal.leaf = leaf()
+	_laid = leaf()
+	journal.leaf = _laid
 	Layout.clear(journal.listed)
 	var mark := journal.ruled("people")
-	for spot: Dictionary in leaves[journal.leaf]:
+	for spot: Dictionary in lying[journal.leaf]:
 		if spot.has("head"):
 			journal.heading(journal.listed, spot["head"], Vector2(spot["x"] + 1, spot["y"] + float(mark["heading"]) * 0.48))
 		else:
 			_person(spot, mark)
 	for by: int in [-1, 1]:
-		if journal.leaf + by in range(leaves.size()):
-			journal.over_page(Text.t("others, over the page") if by > 0 else Text.t("back"), by, journal.turn.bind(by))
+		if journal.leaf + by in range(leaves()):
+			journal.over_page(Text.t("%s, over the page") % Text.t("others") if by > 0 else Text.t("back"), by, journal.turn.bind(by))
 	show_chosen()
 
 
@@ -152,16 +164,19 @@ static func _sky(map_id: String, skies: Dictionary) -> String:
 
 ## The first one of the leaf that lies `by` from this one, for a page turned.
 func first_of(by: int) -> int:
-	return leaves[clampi(journal.leaf + by, 0, leaves.size() - 1)].filter(func(spot: Dictionary) -> bool: return spot.has("need"))[0]["index"]
+	return lying[clampi(journal.leaf + by, 0, leaves() - 1)].filter(func(spot: Dictionary) -> bool: return spot.has("need"))[0]["index"]
 
 
 ## The light and the pen's ring on the chosen one, the bow on the one followed.
 func show_chosen() -> void:
-	journal.leaf = leaf()
+	if leaf() != _laid:
+		show_leaf()
+		return
+	journal.leaf = _laid
 	Layout.clear(journal.lit)
 	Layout.clear(journal.over)
 	var mark := journal.ruled("people")
-	for spot: Dictionary in leaves[journal.leaf]:
+	for spot: Dictionary in lying[journal.leaf]:
 		if not spot.has("need"):
 			continue
 		if spot["index"] == journal.selected:

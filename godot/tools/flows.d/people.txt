@@ -1,6 +1,6 @@
 # Who needs the hero (JournalPeople) and how far they have climbed (JournalLadder): their flows, as in tools/flows.txt.
 # The page of them, a town's: one down the page chosen and followed, and the Next line leads there.
-people-follow | --map town --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --level 12 --seen standing:1,standing:2,standing:3,maren_tin --loads cake,bees,clock journal --tab people --keys s,e,esc --lang en | open=none tracked=need:tomas_golems nextsays=Old Tomas left his basket .*Pixelheim | quest screen town
+people-follow | --map town --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --level 12 --seen standing:1,standing:2,standing:3,maren_tin --loads cake,bees,clock journal --tab people --keys s,e,esc --lang en | open=none tracked=need:load:clock nextsays=Carry the Mayor's clock to Ola.*Pixelheim | quest screen town
 # One under way is first, and followed already; in French, large, nothing over the page's edge.
 people-large | --map town --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --level 12 --seen standing:1,standing:2,standing:3,maren_tin --loads cake:carried,bees,clock --wants all charted large journal --tab people overflow --lang fr | open=journal_screen overflow=0 tracked=need:load:cake | quest screen town lang
 # The ladder opens on the next rung; once there is a crown the reign is over its page, and back by the same key.

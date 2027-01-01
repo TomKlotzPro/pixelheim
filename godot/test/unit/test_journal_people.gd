@@ -90,6 +90,10 @@ func test_the_first_page_has_everybody() -> void:
 	var first := JournalPeople.laid(needs, mark)[0].filter(func(spot: Dictionary) -> bool: return spot.has("need")).map(func(spot: Dictionary) -> String: return spot["need"]["who"])
 	for who: String in first:
 		assert_eq(first.count(who), 1, who)
+	var kinds := {}
+	for need: Dictionary in needs:
+		kinds[need["kind"]] = true
+	assert_eq(needs.slice(0, kinds.size()).map(func(need: Dictionary) -> String: return need["kind"]), kinds.keys(), "and one of each kind before a second")
 
 
 func test_one_is_followed_and_the_next_line_leads_there() -> void:
@@ -114,6 +118,7 @@ func test_an_errand_followed_goes_on_once_taken() -> void:
 	assert_gt(errands.size(), 4)
 	for errand: Dictionary in errands:
 		GameState.progression.tracked = Needs.KEY + errand["id"]
+		assert_string_starts_with(Needs.lead(errand["id"], GameState)["step"], "Go and see ")
 		GameState.questing.resolve_quests(errand["who"])
 		assert_eq(GameState.progression.tracked, errand["id"], "%s gives what the page says they want" % errand["who"])
 	var tale := Tales.offered(GameState)
