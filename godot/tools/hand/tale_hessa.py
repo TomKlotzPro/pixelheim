@@ -226,17 +226,19 @@ def hatch():
 
 
 def sulk(frame):
-    """A grudge out of its jar: a small dark cloud over one head, flat underneath, that swells and sinks as it broods; now and then it mutters, one short spark."""
+    """A grudge out of its jar: a small grey cloud over one head, flat underneath, that swells and sinks as it broods; now and then it mutters, one short spark."""
     c = Cel(22, 16)
-    yy, xx = grid_of(c)
+    yy, _xx = grid_of(c)
     a = frame * np.pi / 4
-    for k, (x, y, r) in enumerate(((10.6, 5.8, 4.4), (16.4, 7.8, 3.5), (4.6, 8.6, 3.2), (11.6, 9.2, 3.6), (7.8, 9.6, 2.9), (18.6, 9.8, 2.2))):      # the far puffs first
-        puff = ellipse(c.h, c.w, x + .5 * np.sin(a + k * 1.9), y + .5 * np.cos(a + k * 1.3), r, r * .92) & (yy <= 11)
-        c.fill(puff, 'shroud', 1)
-        c.fill(puff & ~move(puff, 1, 1), 'shroud', 3); c.fill(puff & ~move(puff, 2, 2) & move(puff, 1, 1), 'shroud', 2)
-        c.fill(puff & ((yy > 10) | ~move(puff, -1, -1)), 'shroud', 0)
+    whole = np.zeros((c.h, c.w), bool)
+    for k, (x, y, r) in enumerate(((10.4, 5.6, 4.2), (16.2, 7.8, 3.3), (4.8, 8.2, 3.3), (11.2, 8.6, 3.4))):      # the far puffs first
+        puff = ellipse(c.h, c.w, x + .5 * np.sin(a + k * 1.9), y + .5 * np.cos(a + k * 1.3), r, r * .92) & (yy <= 10)
+        whole |= puff
+        c.fill(puff, 'slate', 1)
+        c.fill(puff & ~move(puff, 1, 1), 'slate', 3); c.fill(puff & ~move(puff, 2, 2) & move(puff, 1, 1), 'slate', 2)
+    c.fill(whole & (yy >= 9), 'slate', 0); c.fill(whole & ~move(whole, -1, 0) & (yy > 6), 'slate', 0)
     if frame == 5:
-        for x, y in ((11, 12), (10, 13), (11, 13), (10, 14)):
+        for x, y in ((11, 11), (10, 12), (11, 12), (10, 13)):
             c.dot(x, y, C('amber', 4)); c.glow[y, x] = C('amber', 5)
     return c
 

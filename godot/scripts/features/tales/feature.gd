@@ -97,6 +97,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 			world.player.drawing.reach()
 			world.fx.say(now["says"], world.player.position + Player.OVER)
 		_done(world, id, now)
+		# A scene of what is there begins at once.
+		_on(world)
 	return id != ""
 
 

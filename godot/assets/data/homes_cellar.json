@@ -30,7 +30,9 @@
         ["jars_last", 10, 8],
         ["jars_kids", 2, 11],
         ["jars_maren", 5, 11],
-        ["jars_odo", 11, 11]
+        ["jars_odo", 11, 11],
+        ["candles_three", 6, 8, -3],
+        ["candles_three_2", 10, 11, 3]
       ],
       "folk": [],
       "reads": {

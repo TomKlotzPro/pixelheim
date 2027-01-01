@@ -729,6 +729,18 @@
       {"kind": "actor", "name": "hessa", "anim": "idle", "dir": "down"},
       {"kind": "caption", "text": "Hessa: \"It's tomorrow.\"", "hold": 3.2},
       {"kind": "fade", "to": "black", "seconds": 0.7}
+    ],
+    "dog_den": [
+      {"kind": "stage", "stage": "world", "map": "town", "folk": false, "hero": false, "zoom": 6, "camera": [57.5, 31.3]},
+      {"kind": "actor", "name": "hero", "hero": true, "anim": "idle", "dir": "right", "cell": [55.4, 32.4]},
+      {"kind": "actor", "name": "dog", "sheet": "beasts/dog", "family": "ours", "anim": "walk", "path": [[61.6, 32.6], [59.3, 32.5]], "seconds": 1.6},
+      {"kind": "fade", "to": "clear", "seconds": 0.3},
+      {"kind": "caption", "text": "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days.", "hold": 3.6},
+      {"kind": "actor", "name": "dog", "anim": "idle", "dir": "left"},
+      {"kind": "caption", "text": "In the middle, asleep, somebody very small who isn't a dog.", "hold": 3.2},
+      {"kind": "actor", "name": "dog", "anim": "idle", "dir": "up"},
+      {"kind": "caption", "text": "The dog admires the view.", "hold": 2.8},
+      {"kind": "fade", "to": "black", "seconds": 0.6}
     ]
   },
   "moments": {"ending:home": "ending_home", "ending:stay": "ending_stay"},
