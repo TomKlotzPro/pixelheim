@@ -88,3 +88,11 @@ func test_grown_it_finds_any_lit_waystation_from_the_air() -> void:
 func _strikes(pet: Pet, foe: Enemy) -> void:
 	pet.global_position = foe.global_position - Vector2(pet.reach_of(foe), 0)
 	pet.land(foe.get_instance_id())
+
+
+func test_what_shines_of_its_wings_lights_the_ground_and_its_last_shadow_is_wider_than_it_is() -> void:
+	for age in Pets.AGES:
+		var pet := _beside("griffin", age)
+		assert_eq(pet._glow != null, age >= pet.WIDE, "at %d" % age)
+		assert_eq(pet._shadow.texture.get_width() > pet.half * 3.0, age == Pets.AGES - 1, "its shadow at %d" % age)
+		assert_not_null(pet.head(), "its face at %d" % age)

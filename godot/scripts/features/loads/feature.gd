@@ -166,10 +166,11 @@ func _bring(world: World, id: String, beside: Dictionary) -> void:
 	_went = "%s +%d" % [id, gold]
 	_moved(world, id, at)
 	var box := _says(Loads.row(id)["to"], Loads.row(id)["hurt" if hurt else "whole"])
+	# Unless the world goes with it.
 	box.tree_exited.connect(func() -> void:
-		if is_instance_valid(world):
+		if is_instance_valid(world) and world.is_inside_tree():
 			Sound.play("coin_gain")
-			world.fx.float_text(Text.t("+%d gold") % gold, world.player.global_position + Player.OVER, UiStyle.GOLD, true, world.player))
+			world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO, true, true))
 	world.add_child(box)
 
 

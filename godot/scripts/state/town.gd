@@ -94,6 +94,23 @@ static func age_blockers(tier_number: int, progression: ProgressionState, settle
 	return out
 
 
+## What the age still asks, in a few words each: "12 more thanks".
+static func still_missing(tier_number: int, progression: ProgressionState, settlement: SettlementState) -> Array[String]:
+	var out: Array[String] = []
+	for need: Dictionary in age(tier_number).get("requires", []):
+		var short := int(need["count"]) - Thanks.count(progression, settlement)
+		if short > 0:
+			out.append(String(need["short"]) % short)
+	return out
+
+
+## How many of the age's projects are built, and how many it has.
+static func built_of(tier_number: int, settlement: SettlementState) -> Array[int]:
+	var done := done_projects(settlement)
+	var asked: Array = age(tier_number).get("projects", [])
+	return [asked.filter(func(entry: Dictionary) -> bool: return entry["id"] in done).size(), asked.size()]
+
+
 ## The age the ledger works on: the first not finished, or 0 when all are.
 static func current_age(settlement: SettlementState) -> int:
 	var done := done_projects(settlement)

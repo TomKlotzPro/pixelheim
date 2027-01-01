@@ -25,13 +25,18 @@ const FIRES := [0.2, 0.3, 0.25]
 const HOTTER := 0.12
 ## The one shape a board may ask for that says more than its crust does.
 const GOOSE := "goose"
+## The batches of a morning's second bake (the hand lent there), and what share of the
+## best it takes to be good, and superb.
+const MORNING := 2
+const GOOD := 0.6
+const SUPERB := 0.85
 
 
 ## The night's nine orders, in threes: the first night's own, then others by the
-## `night`, the sisters' always the last.
-static func orders(night := 0) -> Array:
+## `night`, the sisters' always the last. Fewer for fewer `batches`.
+static func orders(night := 0, batches := BATCHES) -> Array:
 	var all: Array = Tales.by_id(TALE)["orders"]
-	var count := BATCHES * TRAYS
+	var count := batches * TRAYS
 	if night == 0:
 		return all.slice(0, count)
 	var last: Dictionary = Catalog.one(all, "sisters")
@@ -78,8 +83,14 @@ static func score(loaves: Array, light: Array) -> int:
 	return out
 
 
-static func best() -> int:
-	return BATCHES * TRAYS * (WORTH[GOLD] + 1) + BATCHES
+static func best(batches := BATCHES) -> int:
+	return batches * (TRAYS * (WORTH[GOLD] + 1) + 1)
+
+
+## The same as a grade of Afternoons, for a hand lent (Hands).
+static func grade(loaves: Array, light: Array) -> int:
+	var share := float(score(loaves, light)) / best(light.size())
+	return Afternoons.SUPERB if share >= SUPERB else Afternoons.GOOD if share >= GOOD else Afternoons.POOR
 
 
 ## What whoever ordered `loaf` has to say of it (a key of `said`): of a goose they

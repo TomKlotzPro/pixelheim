@@ -858,7 +858,7 @@ func _lay_out(win: Dictionary) -> void:
 
 
 ## One row of a win: its mark (an item's icon when there's art for it, the
-## purse's coin for gold) and its words in the row's colour, about the row's
+## purse's coin for gold, a folded note for a thanks) and its words in the row's colour, about the row's
 ## foot so it bursts about its middle; the purse's XP after its gold in the
 ## XP's own colour (PIX-340: "+36 gold · +7 XP", one line).
 func _gain_row(row: Dictionary) -> Node2D:
@@ -875,12 +875,15 @@ func _gain_row(row: Dictionary) -> Node2D:
 		art = ItemIcons.texture(row["item"])
 	elif row["tone"] == "gold":
 		art = UiStyle.coin()
+	elif row["tone"] == "thanks":
+		# The folded note of the journal's pages, a pixel of it one of the world's.
+		art = Ink.part(Book.texture("journal/thanks"), Rect2(0, 4, 11, 8))
 	if art != null:
 		var icon := Sprite2D.new()
 		icon.name = "icon"
 		icon.texture = art
 		icon.centered = false
-		icon.scale = Vector2.ONE * GAIN_ICON
+		icon.scale = Vector2.ONE * (1.0 if row["tone"] == "thanks" else GAIN_ICON)
 		# Bright at night, as the words are (PIX-221).
 		icon.material = Lights.unshaded()
 		line.add_child(icon)
@@ -907,7 +910,7 @@ func _fit_row(line: Node2D) -> void:
 	var indent := side + 2.0 if icon != null else 0.0
 	var left := Ink.centred(Rect2(0, 0, indent + ink.size.x + after, 0), 0.0)
 	if icon != null:
-		icon.position = Vector2(left, -roundf((words.y + side) / 2.0))
+		icon.position = Vector2(left, -roundf((words.y + icon.texture.get_size().y * icon.scale.y) / 2.0))
 	label.position = Vector2(left + indent - ink.position.x, -words.y)
 	if then != null:
 		then.size = then.get_minimum_size()

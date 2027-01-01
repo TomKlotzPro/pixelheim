@@ -9,7 +9,7 @@ extends PanelContainer
 
 const SCREENS := [
 	["inventory", "Pack"], ["map", "Map"], ["stats", "Stats"],
-	["skills", "Skills"], ["codex", "Codex"], ["journal", "Journal"],
+	["skills", "Skills"], ["animal", "Your animal"], ["codex", "Codex"], ["journal", "Journal"],
 	["photo", "Postcard"],
 	# Options and the saves, for a finger: it had no way to them.
 	["menu", "Pause"],
@@ -162,6 +162,8 @@ func refresh_menu() -> int:
 		var waiting := hero.stat_points + (hero.skill_points if Skills.beyond_open(hero) else 0) if screen == "stats" else (hero.skill_points if screen == "skills" and Skills.tree_open(hero) else 0)
 		if screen == "inventory":
 			waiting = GameState.trade.better_waiting().size()
+		elif screen == "animal":
+			waiting = Pets.waiting(GameState.settlement)
 		waiting_all += waiting
 		line["word"].text = Text.t(line["name"]) + ("  +%d" % waiting if waiting > 0 else "")
 		line["row"]["waiting"] = waiting > 0

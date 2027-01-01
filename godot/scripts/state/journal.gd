@@ -98,7 +98,7 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 		by_group["story"].append(_row("story", STORY, String(night["title"]), night, ""))
 	elif not step.is_empty():
 		var lead: Dictionary = past_gates.call(Bearing.of_step(step, progression, settlement, items))
-		by_group["story"].append(_row("story", STORY, chapter_title(step), lead, String(step.get("hint", ""))))
+		by_group["story"].append(_row("story", STORY, chapter_title(step, progression, settlement), lead, String(step.get("hint", ""))))
 	for carried: Dictionary in Letters.satchel(progression):
 		if not carried["delivered"]:
 			by_group["story"].append(_letter(carried["quest"], progression, settlement, items, discovered))
@@ -133,8 +133,8 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 
 
 ## "Chapter 2: The Relics": a main story step's chapter, numbered.
-static func chapter_title(step: Dictionary) -> String:
-	return Text.t("Chapter %d: %s") % [step["chapter_number"], step["chapter"]]
+static func chapter_title(step: Dictionary, progression: ProgressionState, settlement: SettlementState) -> String:
+	return Text.t("Chapter %d: %s") % [MainQuest.told_as(step["chapter_number"], progression, settlement), step["chapter"]]
 
 
 ## The row followed now: the active lead's quest or bounty, or STORY while

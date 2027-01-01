@@ -41,9 +41,11 @@ const Z := 60
 const ELSEWHERE := 3.0
 ## Where one steps off, from under its middle.
 const BESIDE := Vector2(0, 14)
-## Its own drawings (tools/hand/dragon_flight.py): a row for each way it goes, and
-## the way of the hero's sheet that sits on it; the left is the right, mirrored.
+## Its own drawings (tools/hand/dragon_flight.py), and what shines of them in the
+## dark: a row for each way it goes, and the way of the hero's sheet that sits on
+## it; the left is the right, mirrored.
 const DRAWN := "res://assets/world/pets/flight.png"
+const SHINES := "res://assets/world/pets/flight_lit.png"
 const SAID := "pets/flight.json"
 const ROWS := {
 	"right": ["side", false], "left": ["side", true], "down_right": ["quarter", false], "down_left": ["quarter", true],
@@ -133,8 +135,8 @@ var _mark := Sprite2D.new()
 var _first := false
 
 
-## Whether `animal` carries the hero from where they stand: the crown's dragon,
-## grown, under the open sky.
+## Whether `animal` carries the hero from where they stand: the dragon, grown,
+## under the open sky.
 static func carries(animal: Pet) -> bool:
 	return animal.id == "dragonet" and animal.age == Pets.AGES - 1 and Flight.under_the_sky(animal.world.map.id)
 
@@ -186,6 +188,13 @@ func _ready() -> void:
 		part.centered = false
 	for part in parts:
 		part.texture = load(DRAWN)
+	for part: Sprite2D in [_behind, _before]:
+		var shining := Sprite2D.new()
+		shining.texture = load(SHINES)
+		shining.region_enabled = true
+		shining.centered = false
+		Lights.unshade(shining)
+		part.add_child(shining)
 	for z: int in [SHADOW_Z + 5, Z + 5, Z + 10]:
 		_clouds.append(_cloud(z))
 	_ground = _ground_of(world.map)
@@ -594,6 +603,9 @@ func _pose() -> void:
 		part.region_rect = Rect2(column * cell, ((said["ways"] as Array).find(row) + layer * (said["ways"] as Array).size()) * cell, cell, cell)
 		part.flip_h = mirrored
 		part.position = at
+		for shining: Sprite2D in part.get_children():
+			shining.region_rect = part.region_rect
+			shining.flip_h = mirrored
 	var seat := Vector2(said["seats"][row][column][0], said["seats"][row][column][1]) - foot
 	if mirrored:
 		seat.x = -1.0 - seat.x

@@ -136,7 +136,7 @@ func _light_table() -> void:
 		var number := MainQuest.chapter_at(GameState.progression, GameState.settlement)
 		var plate := Book.drawn(ChapterScreen.plate_of(mini(number, MainQuest.chapters().size())), Vector2.ZERO)
 		plate.position = Vector2(roundf((size.x - plate.size.x) / 2.0), _top() + PLATE_Y)
-		var words := UiStyle.titled(UiStyle.label(SlotCard.chapter(number), UiStyle.TITLE, UiStyle.CREAM), true)
+		var words := UiStyle.titled(UiStyle.label(SlotCard.chapter(number, MainQuest.told_as(number, GameState.progression, GameState.settlement)), UiStyle.TITLE, UiStyle.CREAM), true)
 		words.position.y = _top() + NAME_Y
 		words.size.x = size.x
 		words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

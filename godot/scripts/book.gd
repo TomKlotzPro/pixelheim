@@ -187,12 +187,12 @@ static func line(text: String, at: Vector2, px: int, color: Color, bold := false
 ## Font.get_ascent counts its fallbacks too, which are in no line without an
 ## arrow.
 static func ascent(px: int, bold := false) -> float:
-	var face := _face(px, bold)
+	var face := font_of(px, bold)
 	return TextServerManager.get_primary_interface().font_get_ascent(face.get_rids()[0], px) + face.get_spacing(TextServer.SPACING_TOP)
 
 
 static func sized(label: Label, px: int, bold := false) -> Label:
-	label.add_theme_font_override("font", _face(px, bold))
+	label.add_theme_font_override("font", font_of(px, bold))
 	label.add_theme_font_size_override("font_size", px)
 	return label
 
@@ -206,20 +206,20 @@ static func hand() -> Font:
 	return font
 
 
-static func _face(px: int, bold: bool) -> Font:
+static func font_of(px: int, bold: bool) -> Font:
 	return UiStyle.bold_font(px >= 24) if bold else UiStyle.body_font(px >= 24)
 
 
 ## How wide a line is, on the canvas.
 static func wide(text: String, px: int, bold := false) -> float:
-	return _face(px, bold).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	return font_of(px, bold).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 
 
 ## How many lines `text` wraps to in `room`.
 static func rows(text: String, room: float, px: int, bold := false) -> int:
 	var lines := TextParagraph.new()
 	lines.width = room
-	lines.add_string(text, _face(px, bold), px)
+	lines.add_string(text, font_of(px, bold), px)
 	return lines.get_line_count()
 
 
@@ -243,7 +243,7 @@ static func fitted(label: Label, text: String, room: Vector2, sizes: Array) -> b
 		sized(label, px)
 		# Shapes it: until then a label's lines keep the height they had.
 		label.get_line_count()
-		var face := _face(px, false)
+		var face := font_of(px, false)
 		if roundi(face.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, room.x - 14.0, px).y / face.get_height(px)) <= lines_in(label, room.y):
 			return true
 	return false
