@@ -46,6 +46,10 @@ const float BEACH = 13.0;
 const float SEA_LEVELS = 3.2;
 const float SEA_BENT = 0.9;
 const float BED_SEEN = 1.3;
+const float ABYSS = 3.3;
+// The sun on the open sea: long lanes of it, leaning as its light falls, so many
+// more glints in them.
+const float GLITTER = 0.013;
 // Weed and stones: one or the other, or bare sand, to a patch of the bed, with
 // room in it for the tallest and the widest.
 const vec2 BED_PLACE = vec2(41.0, 26.0);
@@ -264,7 +268,9 @@ vec3 sea_ink(vec2 px, float shore, float deep, float white, out float lift) {
 		return moonlit(INK_ICE[5]);
 	}
 	if (level > 2.0 && lift <= 0.0) {
-		return lift < 0.0 ? mix(INK_WATER[0], INK_WATER[1], 0.4) : INK_WATER[1];
+		// Deep, and where it is deepest a tone under that.
+		bool deepest = level > ABYSS;
+		return mix(INK_WATER[0], INK_WATER[1], lift < 0.0 ? (deepest ? 0.2 : 0.4) : (deepest ? 0.62 : 1.0));
 	}
 	return INK_WATER[clamp(tone + int(lift), 1, 5)];
 }
@@ -332,7 +338,8 @@ int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
 		vec2 streak = vec2(floor(px.x / 3.0), px.y);
 		float slot = floor(world_time * 1.8 + hash(streak) * 9.0);
 		float beam = beacon_on(px - plane_origin);
-		bool glint = hash(streak + slot * 13.7) > 1.0 - (lift > 0.0 ? 0.02 : 0.0004) - BEACON_GLINTS * beam;
+		bool glint = hash(streak + slot * 13.7) > 1.0 - (lift > 0.0 ? 0.02 : 0.0004) - BEACON_GLINTS * beam
+			- GLITTER * smoothstep(0.64, 0.86, value_noise(vec2(px.x + px.y * 0.35 - world_time * 2.0, px.y * 0.3) / 74.0 + 11.3)) * smoothstep(12.0, 18.0, shore);
 		if (!foam && !steep) {
 			foam = pier_posts(px, p - mask_origin);
 		}

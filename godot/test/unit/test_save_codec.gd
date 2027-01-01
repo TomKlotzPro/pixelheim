@@ -136,6 +136,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.settlement.festival = {"until": 900, "age": 2, "won": false}
 	game.settlement.wishes = {"wish_bram_fence": 3}
 	game.settlement.banquet = {"menu": "supper", "day": 12, "held": 2, "last": {"menu": "spring", "day": 5}}
+	game.settlement.boat = {"x": 89, "y": 18, "way": 4}
 	game.settlement.tales = {"last_bucket": {"beat": "spring", "day": 12, "begun": 11, "answers": {"ask": "yes"}, "kept": {"seen": 2}}, "leaning_house": {"asked": 9}}
 	game.settlement.investments = {"expansions": ["town_shop"], "savings": {"principal": 5, "earned": 1, "at": 2}, "tills": {"town_shop": {"gold": 1, "earned": 2, "at": 3}}, "venture": {"x": 1}, "keepsake": 9}
 	game.progression.story_seen.assign(["chapter_1", "ending_home"])
@@ -287,11 +288,14 @@ func test_a_fully_explored_heros_save_is_small() -> void:
 		var map := MapData.load_by_id(file.get_basename())
 		var seen: Dictionary = game.world.discovered.get_or_add(map.id, {})
 		for cell: Vector2i in map.grid:
-			seen[cell] = true
+			# Sailing clears no fog: only an isle is walked over.
+			if map.id != Offing.MAP or Offing.isle_at(cell) != "":
+				seen[cell] = true
 	var text := SaveCodec.serialize(SaveCodec.to_file(game.to_dict()))
-	# 291 KB in the first edition's format, the fog an "x,y" a cell.
-	assert_lt(text.length(), 16 * 1024, "%d bytes" % text.length())
-	assert_lt(game.save_code().length(), 16 * 1024)
+	# 291 KB in the first edition's format, the fog an "x,y" a cell; the Offing's
+	# eight isles are a kilobyte and a half of it.
+	assert_lt(text.length(), 18 * 1024, "%d bytes" % text.length())
+	assert_lt(game.save_code().length(), 18 * 1024)
 	var back := _game()
 	back.apply(SaveCodec.parse_any(text))
 	for id: String in game.world.discovered:

@@ -42,7 +42,7 @@ func test_every_rendered_sound_is_shipped() -> void:
 			for variant in int(doc["ambience"][place][index].get("variants", 0)):
 				assert_true(ResourceLoader.exists("res://assets/audio/ambience/%s_%d_%d.wav" % [place, index, variant]))
 	assert_eq(stingers.size(), 25, "the web's 17 SFX, then the dodge, the roar and the bounty (PIX-158), Teo's bell (PIX-253 step 9), a way out rising where a boss fell (PIX-339), a crystal singing, a duck on the water and a postcard's shutter, every one some moment's")
-	assert_eq(doc["tracks"].size(), 20, "the web's 10, nine places with their own in the bundle (PIX-416), the Night of Ash's (PIX-498)")
+	assert_eq(doc["tracks"].size(), 21, "the web's 10, nine places with their own in the bundle (PIX-416), the Night of Ash's (PIX-498), the Offing's")
 
 
 ## The sound pass (PIX-158): every render tools/synth.py makes is shipped.

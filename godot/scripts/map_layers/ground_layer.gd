@@ -449,8 +449,12 @@ static func set_corner(view: MapView, cell: Vector2i, tiles: Array) -> void:
 			PunyTerrain.place(layer, cell, tile)
 		else:
 			layer.erase_cell(cell)
-		if i == 0 and view.kept.wet.has(cell) and tile >= 0:
-			PunyTerrain.place(view.water_layer, cell, tile)
+		if i == 0 and view.kept.wet.has(cell):
+			# Gone with the ground: a sea's pad lay over the next map's pier.
+			if tile >= 0:
+				PunyTerrain.place(view.water_layer, cell, tile)
+			else:
+				view.water_layer.erase_cell(cell)
 
 
 ## Draws the ground's layers now, not at the frame's end (the clock counts it).

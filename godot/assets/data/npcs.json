@@ -1458,6 +1458,11 @@
       "name": "Harbourmaster Brin",
       "once": [
         {
+          "id": "boat_brin",
+          "when": [{"kind": "hunted", "named": "tidecaller"}],
+          "line": "There's a small boat at the end of the jetty, with your post's seal on the sail. Return to Sender, she's called. She always has."
+        },
+        {
           "id": "after_brin",
           "when": [{"kind": "chosen"}],
           "line": "Ships ask me what's flying about up north. I say it's a dragon, he's all right, he's with the courier. They pay their dues faster now."

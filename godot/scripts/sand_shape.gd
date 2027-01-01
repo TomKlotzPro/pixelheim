@@ -11,8 +11,8 @@ extends RefCounted
 ## sand and grass again to it; a road's own edge lies on the sand. Only the
 ## drawing changes: the grid, and so where the hero walks, doesn't. Pure.
 
-## The maps drawn so: the fix is Saltmere's (PIX-551 goes to no other map).
-const MAPS := ["saltmere"]
+## The maps drawn so: the sea's two.
+const MAPS := ["saltmere", "offing"]
 ## How many cells past the map's edges the mask reaches, as the road's.
 const RING := RoadShape.RING
 ## The mask's green, where the ground is drawn again: a sand or grass cell
