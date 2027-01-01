@@ -160,7 +160,7 @@ func ear(tried: Array) -> Vector2i:
 	var way := 1 if across(seam[-1]) > across(seam[0]) else -1
 	for turn: int in [0, -1, 1]:
 		var next := beside(last, way, turn)
-		if is_ledge(next) and next not in tried:
+		if is_ledge(next) and next not in tried and not marks.has(next):
 			return next
 	return NOWHERE
 
@@ -258,8 +258,51 @@ static func sleeps(id: String, hero: HeroState) -> Dictionary:
 	return {}
 
 
-## Face `id` opened on `day`.
-static func open(id: String, day: int, hero: HeroState) -> void:
+## Face `id` opened at `steps`, and what was dug put in the cart.
+static func open(id: String, steps: float, hero: HeroState) -> void:
 	var kept: Dictionary = (hero.jobs.get_or_add(ID, {"level": 1, "xp": 0}) as Dictionary).get_or_add("faces", {})
 	kept[id] = opened(id, hero) + 1
-	kept[id + ".day"] = day
+	kept[id + ".day"] = Gathering.day_of(steps)
+	kept["sent"] = int(steps)
+
+
+# --- The cart -----------------------------------------------------------------------
+
+## How long it stands by the rock, and how long what it tipped out lies by Hilda's wall, in
+## hours; what one's own gallery puts by in a day, and the most that waits, in lumps of ore.
+const SETS_OFF := 4.0
+const LIES := 60.0
+const A_DAY := 2
+const MOST := 8
+
+
+## Hours since something was last dug, -1 for never.
+static func since(steps: float, hero: HeroState) -> float:
+	return (steps - int(_kept(hero)["sent"])) / DayNight.DAY_CYCLE_STEPS * 24.0 if _kept(hero).has("sent") else -1.0
+
+
+## Whether the cart still stands by the place `index` of face `id`, the last that was opened.
+static func cart_by(id: String, index: int, steps: float, hero: HeroState) -> bool:
+	var hours := since(steps, hero)
+	return hours >= 0.0 and hours < SETS_OFF and opened(id, hero) > 0 and index == (opened(id, hero) - 1) % (face(id)["at"] as Array).size() \
+			and int(_kept(hero)[id + ".day"]) == Gathering.day_of(int(_kept(hero)["sent"]))
+
+
+static func heap_lies(steps: float, hero: HeroState) -> bool:
+	var hours := since(steps, hero)
+	return hours >= SETS_OFF and hours < LIES
+
+
+## The hero's part of what their own gallery brought up since they last came by, from the
+## day the trade was theirs whole.
+static func waits(day: int, hero: HeroState) -> int:
+	if Trades.step(ID, hero) < Trades.MASTER or not _kept(hero).has("heart.day"):
+		return 0
+	return clampi((day - int(_kept(hero).get("taken", _kept(hero)["heart.day"]))) * A_DAY, 0, MOST)
+
+
+static func take(day: int, hero: HeroState) -> int:
+	var ore := waits(day, hero)
+	if ore > 0:
+		hero.jobs[ID]["faces"]["taken"] = day
+	return ore

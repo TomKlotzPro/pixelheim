@@ -66,15 +66,16 @@ static func grow(on: MapView, laid: Dictionary) -> void:
 		var one := Singer.new()
 		one.at = Vector2(told["x"], told["y"]) * MapView.TILE
 		one.note = told["note"]
-		var body := WorldArt.sprite(DungeonArt.MORE, told["piece"])
+		var art: String = told.get("art", DungeonArt.MORE)
+		var body := WorldArt.sprite(art, told["piece"])
 		body.position = one.at
 		body.add_to_group("decor")
 		on.actors.add_child(body)
-		var inside := WorldArt.sprite(DungeonArt.MORE, told["piece"])
-		inside.texture = WorldArt.texture(DungeonArt.MORE, told["piece"], 1)
+		var inside := WorldArt.sprite(art, told["piece"])
+		inside.texture = WorldArt.texture(art, told["piece"], 1)
 		one.shows = ShaderMaterial.new()
 		one.shows.shader = preload("res://shaders/crystal_light.gdshader")
-		one.shows.set_shader_parameter("tall", float(WorldArt.size(DungeonArt.MORE, told["piece"]).y))
+		one.shows.set_shader_parameter("tall", float(WorldArt.size(art, told["piece"]).y))
 		inside.material = one.shows
 		body.add_child(inside)
 		var colour := Color(String(told["colour"]))

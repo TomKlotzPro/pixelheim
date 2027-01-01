@@ -1,0 +1,35 @@
+# The heart of Blackiron (Garrick's third piece, tale_mining_3.json): where the
+# seam comes from, lower and to the left. One goes in from the shafts through
+# the place where a coat hung (c): a landing, a neck of rock, and the hall of
+# the great crystals round their frozen pool (~, ice), which sing as one goes
+# by (features/trade_mine, mining.json's `heart`). Nobody lives there, and
+# nothing waits. It stays open for good.
+id mine_heart
+style cave
+spawn 4 15
+portal 3 16 map shafts 12 27
+key X wall -
+key . floor -
+key ~ ice -
+key c cave -
+map
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXX........XXXXXXXXX
+XXXXXXXXXXXXXX..............XXXXXX
+XXXXXXXXXXXXX................XXXXX
+XXXXXXXXXXXX..................XXXX
+XXXXXXXXXXXX......~~~~~~.......XXX
+XXXXXXXXXXXX....~~~~~~~~~......XXX
+XXXXXXXXXXXXX...~~~~~~~~~~.....XXX
+XXXXXXXXXXXXX...~~~~~~~~~~.....XXX
+XXXXXXXXXXXXXX...~~~~~~~~.....XXXX
+XXXXXXXXXXXXXX....~~~~~.......XXXX
+XXXXXXXXXX....................XXXX
+XXX..XXX.....................XXXXX
+XX..........................XXXXXX
+XX.c.........XXX..........XXXXXXXX
+XXX....XXXXXXXXXXX.....XXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

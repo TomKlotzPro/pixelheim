@@ -4,7 +4,7 @@
   "title": "Lower, and to the Left",
   "who": "mines_garrick",
   "trade": {"id": "mining", "step": 3},
-  "when": [{"kind": "seen", "sceneId": "tale:mining_2"}],
+  "when": [{"kind": "road", "gateId": "bridge"}, {"kind": "seen", "sceneId": "tale:mining_2"}],
   "order": 2,
   "beats": [
     {
@@ -25,14 +25,14 @@
       "do": "own",
       "text": "Find where the seam comes from, down the shaft: lower, and to the left",
       "hint": "Three generations have looked for it. Garrick is down there already, pretending he isn't.",
-      "at": {"mapId": "shafts", "cell": [12, 29], "within": 2}
+      "at": {"mapId": "shafts", "cell": [12, 27], "within": 2}
     },
     {
       "id": "heart",
       "do": "own",
       "text": "Go and see where the light comes from",
       "hint": "There is a light behind the block. There is no reason for a light to be there.",
-      "at": {"mapId": "shafts", "cell": [12, 29], "within": 2}
+      "at": {"mapId": "shafts", "cell": [12, 27], "within": 2}
     },
     {
       "id": "tell",

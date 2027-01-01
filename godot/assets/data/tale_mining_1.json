@@ -4,6 +4,7 @@
   "title": "The Gate's Hinges",
   "who": "mines_garrick",
   "trade": {"id": "mining", "step": 1},
+  "when": [{"kind": "road", "gateId": "bridge"}],
   "order": 0,
   "beats": [
     {
@@ -61,7 +62,7 @@
   "talk": {
     "block": {
       "mines_garrick": ["Small hammer first. Where it rings, it's true. Where it's hollow, you're next door. Where it thuds, you're nowhere."],
-      "mines_snikt": ["SNIKT HEAR ROCK TOO. Rock say: biscuit."]
+      "mines_snikt": ["Snikt hear rock too. Rock say: biscuit."]
     }
   },
   "after": {

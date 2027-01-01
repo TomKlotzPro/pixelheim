@@ -26,6 +26,8 @@ class_name DungeonLook
 
 ## A dungeon's look by its id (Depths).
 const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave": "ice", "vault": "vault"}
+## A cave that is no dungeon's floor, by its map's id.
+const CAVES := {"mine_heart": "ice"}
 ## What a cell that blocks is drawn as, by look: some of what a barrel's and
 ## a pot's place holds there, by the cell's own die.
 const STANDS := {
@@ -111,10 +113,10 @@ const CROSSED := ["ice", BlackIce.TILE_ID, Tide.FORD]
 const SEA_WAYS := [Tide.FORD, Tide.RAFT, Tide.DEEP]
 
 
-## The look of the dungeon `map_id` is a floor of ("" for any other map).
+## The look of the dungeon `map_id` is a floor of, or a cave's own ("" for any other map).
 static func of(map_id: String) -> String:
 	var entry := Depths.floor_of(map_id)
-	return String(LOOKS.get(String(entry.get("dungeon", "")), "")) if not entry.is_empty() else ""
+	return String(LOOKS.get(String(entry.get("dungeon", "")), "")) if not entry.is_empty() else CAVES.get(map_id, "")
 
 
 ## How `map` is dressed: {look, worn: {cell: true} (trodden ground), flats:

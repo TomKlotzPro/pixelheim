@@ -4,7 +4,7 @@
   "title": "The Cart under the Fall",
   "who": "mines_garrick",
   "trade": {"id": "mining", "step": 2},
-  "when": [{"kind": "seen", "sceneId": "tale:mining_1"}],
+  "when": [{"kind": "road", "gateId": "bridge"}, {"kind": "seen", "sceneId": "tale:mining_1"}],
   "order": 1,
   "beats": [
     {
@@ -12,7 +12,7 @@
       "do": "talk",
       "with": "mines_garrick",
       "lines": [
-        "There's a cart under the fall, down the shaft. Full. It was there the day the roof came down. Nobody was. (He always says that first.)",
+        "There's a cart under the fall, down the shaft. Full. The roof came down on it, and on nobody. (He always says that first.)",
         "One block holds the lot. Take that one whole, and the rest will have the manners to wait."
       ],
       "choices": [
@@ -37,13 +37,13 @@
         "(He walks round the cart.) My lunch is still in it. Fourteen years. ...Nobody opens that.",
         "You'll want a hammer of your own by now. Mine's been telling you where I would hit."
       ],
-      "at": {"mapId": "shafts", "cell": [30, 27]}
+      "at": {"mapId": "shafts", "cell": [25, 27]}
     }
   ],
   "talk": {
     "block": {
       "mines_brann": ["He's gone down to look at the fall. He goes and looks at it every year. He's never taken anybody."],
-      "mines_snikt": ["Snikt not go near lunch. Snikt PROMISE. (Nobody had said a word about lunch.)"]
+      "mines_snikt": ["Snikt not go near lunch. Snikt promise. (Nobody had said a word about lunch.)"]
     }
   },
   "after": {

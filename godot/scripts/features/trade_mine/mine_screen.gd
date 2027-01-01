@@ -32,7 +32,8 @@ const POURS_S := 1.1
 ## The block: it thinks, it leans, it falls.
 const LEANS := Vector2(0.5, 1.5)
 ## Where what came of it lies, and how long between one and the next.
-const LAID := Vector2(214, 219)
+const LAID_Y := 200.0
+const LAID_APART := 23.0
 const LAYS_S := 0.16
 const DEEP := 42
 const GONE := 255
@@ -101,6 +102,12 @@ func _open() -> void:
 	_cut = Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_R8)
 	_cut_shown = ImageTexture.create_from_image(_cut)
 	_rock_piece(-1)
+	# What is behind the heart of Blackiron needs no lamp.
+	if row["id"] == "heart":
+		_stuff[0].set_shader_parameter("rock", ROCKS.find("ice"))
+		_stuff[0].set_shader_parameter("reach", 420.0)
+		_stuff[0].set_shader_parameter("glow", 1.3)
+		(stage.get_child(-1) as Sprite2D).texture = load("res://assets/world/mine_face_ice.png")
 	_rock_piece(0)
 	over = Over.new()
 	over.of = self
@@ -351,6 +358,7 @@ func _land() -> void:
 			Sound.play("forge_strike", false, 0.72 + 0.1 * rock.weights[place], -2.0)
 			Sound.play("crystal", false, SCALE[place] * 0.5, -10.0)
 			over.struck(on, 8 + 4 * _aim)
+			say("", 0.0)
 			_goes(place)
 		Mining.HARD:
 			Sound.play("forge_strike", false, 0.6, 0.0)
@@ -579,7 +587,7 @@ func _plays_itself(delta: float) -> void:
 		return
 	if _bot_waits > 0.0:
 		return
-	if doing == LISTENING:
+	if doing == LISTENING and not rock.found():
 		var next := rock.ear(tried)
 		if hand != next:
 			hand = next
@@ -918,7 +926,8 @@ class Over:
 			var age := of.shown - 0.3 - i * MineScreen.LAYS_S
 			var hop := 0.0 if of.still else maxf(0.0, sin(minf(age * 5.0, 1.0) * PI)) * 16.0
 			var many := int(of.row["count"][of.rock.grade()])
-			draw_texture(icon, (MineScreen.LAID + Vector2((i - (many - 1) / 2.0) * 26.0, -hop) - icon.get_size() * Vector2(0.5, 1.0)).round())
+			var middle := clampf(of.left + of.line.size() / 2.0, 104.0 + many * MineScreen.LAID_APART / 2.0, 420.0 - many * MineScreen.LAID_APART / 2.0)
+			draw_texture(icon, (Vector2(middle + (i - (many - 1) / 2.0) * MineScreen.LAID_APART, MineScreen.LAID_Y - hop) - icon.get_size() * Vector2(0.5, 1.0)).round())
 		if of.find.is_empty() or of.shown < 0.6 + int(of.row["count"][of.rock.grade()]) * MineScreen.LAYS_S:
 			return
 		var since := of.shown - 0.6 - int(of.row["count"][of.rock.grade()]) * MineScreen.LAYS_S

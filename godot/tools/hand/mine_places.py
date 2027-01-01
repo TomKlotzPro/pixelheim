@@ -112,6 +112,28 @@ def heart(name='black_seam'):
     chips(l, name, 61); return l.image()
 
 
+def loaded():
+    """Garrick's cart by the rock one has just opened, before it goes."""
+    l = Layer(40, 34); cart(l, 20, 31); return l.image()
+
+
+def heap():
+    """And what it tipped out by Hilda's wall some hours later."""
+    l = Layer(44, 30)
+    for i, (x, y, r) in enumerate(((22, 11, 5), (14, 15, 5.4), (30, 15, 5.2), (22, 18, 6), (8, 21, 4.6), (36, 21, 4.8), (15, 23, 5), (29, 23, 5), (22, 25, 4), (4, 26, 2.4), (41, 26, 2.2))): M.nugget(l, x, y, r, M.METAL, 300 + i * 7, 6)
+    return l.image()
+
+
+def board():
+    """A name over the way in, too far up to read without lifting one's head: the hammer is carved bigger than the words."""
+    l = Layer(58, 20)
+    for x in (12, 45): l.put(box(x, 0, 1, 5), M.IRON[2])
+    b = box(3, 5, 52, 13); l.ink(b, M.WOOD[1], M.LINE); l.put(edge(b, 0, -1), M.WOOD[0]); l.put(edge(b, 0, 1), M.WOOD[2]); l.put({q for q in b if noise(q[0] / 12, q[1] / 1.4, 8) > .7}, M.WOOD[2])
+    l.put(box(9, 8, 7, 3) | box(12, 11, 1, 5), M.WOOD[3]); l.put(box(9, 8, 7, 1), 'ffe08a')
+    for y, a, c in ((9, 21, 49), (13, 24, 44)): l.put({(x, y) for x in range(a, c) if x % 6 != 5} | {(x, y + 1) for x in range(a, c) if x % 6 != 5 and rnd(x, y) > .5}, 'ffe08a')
+    return l.image()
+
+
 def F_layer(): return Layer(WIDE, TALL)
 
 
@@ -119,4 +141,5 @@ if __name__ == '__main__':
     folder = sys.argv[1] if len(sys.argv) > 1 else WORLD; out = {}
     for n in F.ROCKS: out['rock_' + n] = ([face(n)], (WIDE // 2, TALL - 2)); out['bare_' + n] = ([face(n, True)], (WIDE // 2, TALL - 2)); out['niche_' + n] = ([niche(n)], (WIDE // 2, TALL - 2))
     for n, im in (('fall', fall), ('fall_open', saved), ('heart', coat), ('heart_open', heart)): out[n] = ([im()], (WIDE // 2, TALL - 2))
+    out['board'] = ([board()], (29, 19)); out['cart'] = ([loaded()], (20, 32)); out['heap'] = ([heap()], (22, 27))
     pack('mine_places', out, folder, WIDE * 6 + 8)

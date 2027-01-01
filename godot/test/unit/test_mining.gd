@@ -2,6 +2,8 @@ extends GutTest
 ## areas: trade dungeon
 ## A face of rock is fair (Mining): its seam is always found by an honest ear, and what is lost is the hand's.
 
+const DAY := float(DayNight.DAY_CYCLE_STEPS)
+
 
 func test_an_honest_ear_always_finds_the_seam() -> void:
 	var all := 0
@@ -17,11 +19,13 @@ func test_an_honest_ear_always_finds_the_seam() -> void:
 		for weight in [1, 2, 3]:
 			assert_true(weight in rock.weights)
 		var tried := []
-		while not rock.found() and tried.size() < 30:
+		while not rock.found() and rock.taps < 30:
 			var at := rock.ear(tried)
-			assert_ne(at, Mining.NOWHERE, "%d: always somewhere to tap" % from)
-			tried.append(at)
-			rock.tap(at)
+			if at == Mining.NOWHERE or rock.marks.has(at):
+				break
+			if rock.tap(at) != Mining.CLEAR:
+				tried.append(at)
+		assert_true(rock.found(), "%d: there is always somewhere to tap" % from)
 		assert_lte(rock.taps, 1 + 3 * Mining.CHOKED, "%d: two wrong at each choked joint, never more" % from)
 		assert_lt(rock.dull, Mining.PATIENCE, "and the roof has nothing to say of it")
 		all += rock.taps
@@ -75,20 +79,24 @@ func test_a_face_opened_stays_open() -> void:
 	var hero := HeroState.create("Mine", "warrior")
 	for row: Dictionary in Mining.faces():
 		var id: String = row["id"]
+		assert_eq(row["count"].size(), 3)
+		if row.has("tale"):
+			assert_eq(Mining.shows(id, 1, hero), -1, "a lesson's own shows for it alone")
+			assert_eq(Mining.face_of(row["tale"])["id"], id)
+			continue
 		var days := int(Text.doc("mining")["days"])
 		assert_eq(Mining.shows(id, 1, hero), 0, id)
 		assert_false(Mining.is_niche(id, 0, 1, hero))
 		var was := Mining.seed_of(id, hero)
-		Mining.open(id, 1, hero)
+		Mining.open(id, DAY, hero)
 		assert_eq(Mining.shows(id, days, hero), -1, "nothing for some days")
 		assert_true(Mining.is_niche(id, 0, days, hero))
 		assert_eq(Mining.shows(id, 1 + days, hero), 1 % row["at"].size())
 		assert_ne(Mining.seed_of(id, hero), was, "and it is another rock")
 		for i in row["at"].size():
-			Mining.open(id, 40, hero)
+			Mining.open(id, 40 * DAY, hero)
 		assert_ne(Mining.shows(id, 90, hero), -1, "the Reach never runs out")
 		assert_false(Catalog.item(row["gives"]).is_empty(), row["gives"])
-		assert_eq(row["count"].size(), 3)
 
 
 func test_what_sleeps_in_the_rock_is_never_found_twice() -> void:
@@ -101,5 +109,27 @@ func test_what_sleeps_in_the_rock_is_never_found_twice() -> void:
 				assert_false(found.has(find["id"]))
 				found[find["id"]] = true
 				Trades.find(Mining.ID, find["id"], hero)
-			Mining.open(row["id"], i, hero)
+			Mining.open(row["id"], i * DAY, hero)
 	assert_eq(found.size(), Text.doc("mining")["finds"].size(), "each is somewhere")
+
+
+## The cart stands by the rock for some hours, then what it held lies by the smithy; and one's own
+## gallery puts a little by, day after day, up to so much.
+func test_what_is_dug_goes_to_town() -> void:
+	var hero := HeroState.create("Mine", "warrior")
+	assert_false(Mining.heap_lies(DAY, hero))
+	Mining.open("blackiron", DAY, hero)
+	assert_true(Mining.cart_by("blackiron", 0, DAY + 1.0, hero))
+	assert_false(Mining.cart_by("ember", 0, DAY + 1.0, hero))
+	assert_false(Mining.cart_by("heart", 0, DAY + 1.0, hero))
+	assert_false(Mining.heap_lies(DAY + 1.0, hero))
+	assert_false(Mining.cart_by("blackiron", 0, DAY * 1.5, hero))
+	assert_true(Mining.heap_lies(DAY * 1.5, hero))
+	assert_false(Mining.heap_lies(DAY * 6.0, hero))
+	assert_eq(Mining.waits(9, hero), 0, "nobody digs for an apprentice")
+	Mining.open("heart", DAY * 7.0, hero)
+	Trades.lift(Mining.ID, Trades.MASTER, hero)
+	assert_eq(Mining.waits(7, hero), 0)
+	assert_eq(Mining.take(8, hero), Mining.A_DAY)
+	assert_eq(Mining.waits(8, hero), 0)
+	assert_eq(Mining.waits(90, hero), Mining.MOST)
