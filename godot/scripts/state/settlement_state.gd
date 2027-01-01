@@ -41,6 +41,8 @@ var tales := {}
 ## The day's small work people thanked the hero for (Thanks.KEPT), by kind: how
 ## many of each; saved only once there is one.
 var thanks := {}
+## The last day a hand was lent, by job (Hands); saved only once one was.
+var hands := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -62,6 +64,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.banquet = data.get("banquet", {}).duplicate(true)
 	town.tales = data.get("tales", {}).duplicate(true)
 	town.thanks = data.get("thanks", {}).duplicate()
+	town.hands = data.get("hands", {}).duplicate()
 	return town
 
 
@@ -90,3 +93,5 @@ func write_into(state: Dictionary) -> void:
 		state["tales"] = tales.duplicate(true)
 	if not thanks.is_empty():
 		state["thanks"] = thanks.duplicate()
+	if not hands.is_empty():
+		state["hands"] = hands.duplicate()

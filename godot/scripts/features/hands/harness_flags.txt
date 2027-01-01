@@ -1,0 +1,3 @@
+# The hands lent's harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--hand | <job[:play|bot|lent]> | that job of hands.json where it is done (Hands): play begins it, for the keys; bot plays it to its end; lent, it was lent already today; the report's hand= | hand | 677

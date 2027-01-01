@@ -1,0 +1,86 @@
+{
+  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. How it is played: features/hands/jobs/<id>.gd.",
+  "jobs": [
+    {
+      "id": "forge",
+      "who": "smith",
+      "mapId": "town_smith",
+      "says": "Hilda could use a second hammer",
+      "when": [{"kind": "project", "projectId": "hildas_forge"}],
+      "asks": "You've got arms. I've got iron. Iron won't wait, arms can.",
+      "again": "More iron. There's always more iron.",
+      "how": "Watch the iron's colour.",
+      "ends": ["It's a shape. I'll find somebody who needs that shape.", "That'll hold. Here.", "I'd sign that. I don't sign things."],
+      "enough": "That's the iron done for today. Tomorrow there's more. There's always more.",
+      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+    },
+    {
+      "id": "inn",
+      "who": "innkeeper",
+      "mapId": "town_inn",
+      "says": "Sela is two hands short at the inn",
+      "when": [{"kind": "project", "projectId": "the_inn"}],
+      "asks": "Nine tables, two hands, and they all want it hot. Apron's on the peg.",
+      "again": "They're back. They were fed yesterday, and they're BACK.",
+      "how": "Two plates at a time. Don't run.",
+      "ends": [
+        "Everybody ate. Nobody ate what they asked for. They were polite.",
+        "Fed, the lot of them. Sit down a minute.",
+        "Somebody left a tip. In THIS village. I'm framing it."
+      ],
+      "enough": "They're fed. Go on, before they're hungry again.",
+      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+    },
+    {
+      "id": "post",
+      "who": "kid_pip",
+      "mapId": "town",
+      "says": "The post wants sorting, and Pip can't read it",
+      "when": [{"kind": "townTier", "count": 1}],
+      "asks": "People don't write names! They write things like \"the one who shouts\". That's EVERYBODY.",
+      "again": "There's more. People keep writing. I don't know what they find to say.",
+      "how": "Each to its own pigeonhole.",
+      "ends": [
+        "Well, they've all got a letter. It's somebody's.",
+        "All sorted. I only helped a bit. Tell them I helped a lot.",
+        "Not one wrong! I'm going to say it was me. Is that all right?"
+      ],
+      "enough": "Empty! Look. You can see the bottom. There's a sweet.",
+      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+    },
+    {
+      "id": "flock",
+      "who": "villager_bram",
+      "mapId": "town",
+      "says": "Bram's sheep won't go in for him",
+      "when": [{"kind": "townTier", "count": 1}],
+      "asks": "They know me. That's the trouble. They know I don't mean it.",
+      "again": "They got out. I think they've made a friend on the inside.",
+      "how": "Sheep walk away from you. So does everybody, but sheep you can aim.",
+      "ends": [
+        "That's most of them. The others will come when they're bored.",
+        "All in. I counted twice. I fell asleep the first time.",
+        "All of them, and not one ran. They've never respected me like that."
+      ],
+      "enough": "They're in, and they're staying in. I'm sitting on the gate.",
+      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+    },
+    {
+      "id": "quay",
+      "who": "saltmere_brin",
+      "mapId": "saltmere",
+      "says": "Brin has a boat to unload before the tide",
+      "when": [{"kind": "townTier", "count": 1}],
+      "asks": "The tide leaves in a minute, with or without the crates. I'd like it without.",
+      "again": "Another boat. They come in with the water. I've complained.",
+      "how": "Let go of the rope when the crate hangs over the cart.",
+      "ends": [
+        "Two are swimming. They'll be back with the tide, they always are.",
+        "All ashore. Half of it's even the right way up.",
+        "Stacked like books. I can read, you know. I just don't say so."
+      ],
+      "enough": "Quay's clear. First time since spring. Don't breathe on it.",
+      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+extends Feature
+## areas: town quest
+## A hand lent, once a day to each who could use one (Hands): something of theirs lies
+## ready where they work (HandsThings), E on it asks, and the job is played there
+## (HandJob). How it went is said, paid and thanked for.
+
+const NODE := "hand_job"
+
+## The last one's grade and pay, for the report.
+var _went := ""
+
+
+func flags_after() -> String:
+	return "--thanks"
+
+
+func layers() -> Dictionary[String, MapLayer]:
+	return {"hands": HandsThings.new()}
+
+
+static func playing(world: World) -> HandJob:
+	return world.get_node_or_null(NODE) as HandJob
+
+
+func needs(state: Node) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for row: Dictionary in Hands.jobs():
+		if Hands.there(row["id"], state) and not Hands.lent(row["id"], state) and Post.reachable(row["who"], state.progression, state.settlement, state.world.discovered):
+			out.append({"id": "hand:" + row["id"], "kind": "hand", "who": row["who"], "says": row["says"], "pays": Hands.pays(row["id"], Afternoons.GOOD, state), "worth": Needs.worth("hand"), "taken": false})
+	return out
+
+
+func lead(world: World) -> Dictionary:
+	var job := playing(world)
+	return job.lead() if job != null and not job.over else {}
+
+
+## The job whose thing lies on `cell`, "" for none.
+func _at(world: World, cell: Vector2i) -> String:
+	for row: Dictionary in Hands.jobs():
+		if HandsThings.spot(row["id"], world.map) == cell and Hands.there(row["id"], GameState):
+			return row["id"]
+	return ""
+
+
+func prompt_at(world: World, cell: Vector2i) -> Variant:
+	var job := playing(world)
+	if job != null and not job.over:
+		var target := job.target()
+		return target if target.has_area() else null
+	var id := _at(world, cell)
+	return Rect2(Vector2(cell) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE)) if id != "" else null
+
+
+func interact(world: World, cell: Vector2i) -> bool:
+	var job := playing(world)
+	if job != null and not job.over:
+		return job.press()
+	var id := _at(world, cell)
+	if id == "":
+		return false
+	var row := Hands.job(id)
+	var box := DialogueBox.new()
+	if Hands.lent(id, GameState):
+		box.npc = _whose(row, row["enough"])
+	else:
+		box.npc = _whose(row, row["again"] if GameState.settlement.hands.has(id) else row["asks"])
+		box.choices = [Text.t("Lend a hand"), Text.t("Not now")]
+		box.on_choice = func(index: int) -> void:
+			if index == 0:
+				start.call_deferred(world, id)
+	world.add_child(box)
+	return true
+
+
+static func _whose(row: Dictionary, line: String) -> Dictionary:
+	return Npcs.by_id(row["who"], []).merged({"id": "hand", "lines": [line]}, true)
+
+
+func start(world: World, id: String, bot := false) -> HandJob:
+	var job: HandJob = load(Hands.JOBS % id).new()
+	job.name = NODE
+	job.world = world
+	job.row = Hands.job(id)
+	job.from = HandsThings.spot(id, world.map)
+	job.bot = bot
+	job.ended.connect(_ended.bind(world, job))
+	world.messages.flash(job.row["how"])
+	world.add_child(job)
+	return job
+
+
+func _ended(grade: int, world: World, job: HandJob) -> void:
+	var row := job.row
+	await world.get_tree().create_timer(0.2 if grade == Afternoons.MISSED else 1.2, false).timeout
+	if not is_instance_valid(world):
+		return
+	if is_instance_valid(job):
+		job.name = "hand_done"
+		job.queue_free()
+	if grade == Afternoons.MISSED:
+		return
+	var gold := Hands.lend(row["id"], grade, GameState)
+	_went = "%s %s +%d" % [row["id"], ["poor", "good", "superb"][grade], gold]
+	Sound.play("quest_done" if grade == Afternoons.SUPERB else "gather")
+	while Screen.holds() > 0:
+		await world.get_tree().process_frame
+	var box := DialogueBox.new()
+	box.npc = _whose(row, row["ends"][grade])
+	# The purse as it is paid: seen over the hero once the talk is over.
+	box.tree_exited.connect(func() -> void:
+		if is_instance_valid(world):
+			world.fx.float_text(Text.t("+%d gold") % gold, world.player.global_position + Player.OVER, UiStyle.GOLD, true, world.player))
+	world.add_child(box)
+
+
+# --- The harness ------------------------------------------------------------------
+
+## `--hand forge:lent`: already lent today.
+func before_first_map(flags: HarnessFlags) -> void:
+	_went = ""
+	for said: String in flags.list("--hand"):
+		if said.ends_with(":lent"):
+			GameState.settlement.hands[said.get_slice(":", 0)] = Gathering.day_of(GameState.world.steps)
+
+
+## `--hand forge:play`: begun at once, for the keys; `:bot`, played by itself to its end.
+func step_hand(h: Harness) -> void:
+	var said := h.flags.value("--hand")
+	if said.get_slice(":", 1) not in ["play", "bot"]:
+		return
+	await h.get_tree().create_timer(1.2).timeout
+	var job := start(h.world, said.get_slice(":", 0), said.ends_with(":bot"))
+	if job.bot:
+		var till := GameClock.played() + 150.0
+		while is_instance_valid(job) and not job.over and GameClock.played() < till:
+			await h.get_tree().physics_frame
+		await h.get_tree().create_timer(2.0).timeout
+
+
+# --- The report's fields, by name ---------------------------------------------
+
+func field_hand(report: HarnessReport) -> String:
+	if report.world.map == null:
+		return ""
+	if playing(report.world) != null:
+		return "%s played" % playing(report.world).row["id"]
+	if _went != "":
+		return _went
+	var ready: PackedStringArray = []
+	for row: Dictionary in Hands.jobs():
+		var at := HandsThings.spot(row["id"], report.world.map)
+		if at != HandJob.NOWHERE and Hands.there(row["id"], GameState):
+			ready.append("%s %s@%d,%d" % [row["id"], "lent" if Hands.lent(row["id"], GameState) else "waits", at.x, at.y])
+	return " ".join(ready)
