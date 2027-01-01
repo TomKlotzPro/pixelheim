@@ -7,7 +7,7 @@
     {"tier": 4, "name": "City", "blurb": "A city, with full houses and flowers nobody asked for.", "brings": "flowers, and 20% more for all you sell"}
   ],
   "standings": {
-    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it (`gives`); whoever has the power asks Standing.may.",
+    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. Then he hands over the `thing` (`art`, things' named_...; it hangs at their home ever after, interiors.json), and one sentence says what it `lets` them do. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it (`gives`); whoever has the power asks Standing.may.",
     "square": {
       "mayor": [40, 26],
       "hero": [40, 28],
@@ -19,6 +19,9 @@
         "town": 1,
         "house": 0,
         "name": "one of Pixelheim's own",
+        "art": "page",
+        "thing": "The page out of the ledger, with \"passing through\" crossed out.",
+        "lets": "You may have a house here now. And people will ask you for a hand.",
         "said": "You're one of us now.",
         "word": "Mayor Aldric: \"The ledger said 'passing through'. I've crossed it out. Twice, so it holds. Take a house here, and the day we're a village I'll want a right hand.\""
       },
@@ -26,6 +29,9 @@
         "town": 2,
         "house": 1,
         "name": "the mayor's right hand",
+        "art": "key",
+        "thing": "The key of a small desk.",
+        "lets": "The small quarrels come to you first. So does a share of the village's purse.",
         "said": "You're the mayor's right hand now.",
         "word": "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we're a town, the council will want a head. One with a cottage, mind.\""
       },
@@ -33,6 +39,9 @@
         "town": 3,
         "house": 2,
         "name": "head of the council",
+        "art": "whistle",
+        "thing": "The captain's whistle.",
+        "lets": "There's no captain yet. You may hire one, and send a guard to the small camps.",
         "said": "You're the head of the council now.",
         "word": "Mayor Aldric: \"The council voted: eleven hands and a paw. The dog insisted. A city, now, would want a boss. And a boss wants a manor.\""
       },
@@ -40,6 +49,9 @@
         "town": 4,
         "house": 3,
         "name": "the boss of Pixelheim",
+        "art": "ledger",
+        "thing": "The big ledger, with a plan slipped inside it.",
+        "lets": "The whole company is yours to send, and the great works yours to order.",
         "said": "You're the boss of Pixelheim now.",
         "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. Do go and see Odo: he has drawn a plan. There are towers on it.\"",
         "housed": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. And now a castle. I'm going to need a longer form.\""

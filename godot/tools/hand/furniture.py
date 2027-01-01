@@ -1046,6 +1046,15 @@ def named(name):
     return hang(c, wide)
 
 
+def named_two():
+    """The first two on one nail's width of wall, where a hut has no more."""
+    c = Cel(18, 34)
+    GIVEN['page'][0](c, 1, 9); c.dot(6, 9, C(IRON, 2)); c.dot(6, 8, C(IRON, 4))
+    GIVEN['key'][0](c, 9, 15)
+    c.rect(12, 13, 13, 13, C(IRON, 4)); c.rect(12, 14, 13, 14, C(IRON, 2))
+    return hang(c, 1)
+
+
 def desk_reading():
     """Three nights of the same page: the folio, the brass ring she measures with, tallow on everything."""
     c, yy, xx, cx, y1 = piece(3, 2, 10)
@@ -1625,7 +1634,7 @@ def herb_bed():
 def laid():
     return {**{'pegs_%d' % w: pegs(w) for w in (2, 3)}, **{'herb_trough_%d' % n: herb_trough(n) for n in range(1, 5)}, 'shelf_own': shelf_own(), 'casks': casks(), 'herb_bed': herb_bed(),
             'coal_bed': stand([coal_bed(i) for i in range(4)], 3, 1, flame=[24, 9]),
-            'desk_small': desk_small(), **{'named_' + name: named(name) for name in GIVEN},
+            'desk_small': desk_small(), **{'named_' + name: named(name) for name in GIVEN}, 'named_two': named_two(),
             'desk_orders': desk_orders(False), 'desk_orders_shut': desk_orders(True), 'desk_counting': desk_counting(), 'notice_dagger': notice_dagger()}
 
 

@@ -502,7 +502,7 @@ func play_reveals(redraws := false) -> void:
 			"home":
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
-				stops.append(Standing.stop(int(key)))
+				stops.append_array(Standing.stops(int(key), NameScene.new(world, int(key))))
 			"crown":
 				var crown := CrownScene.new(world)
 				var egg := EggScene.new(world)

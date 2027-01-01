@@ -81,17 +81,35 @@ static func seen_id(step: int) -> String:
 	return "standing:%d" % step
 
 
+## Where `who` stands on the square as it is told ("mayor", "hero"), in map pixels.
+static func at(who: String) -> Vector2:
+	var cell: Array = Town.standings()["square"][who]
+	return MapView.center(Vector2i(int(cell[0]), int(cell[1])))
+
+
 ## Its stop on the town's tour (RevealScreen): the mayor come out to say it,
 ## the hero before him, and whoever is about round them.
 static func stop(step: int) -> Dictionary:
 	var square: Dictionary = Town.standings()["square"]
 	var name: Dictionary = all()[step]
-	var at := func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))
 	return {
-		"at": at.call(square["mayor"]), "hero": at.call(square["hero"]), "crowd": square["crowd"].map(at),
-		# Low enough that the plate stands under the last of them.
-		"view": at.call(square["hero"]) + Vector2(0, MapView.TILE),
+		"at": at("mayor"), "hero": at("hero"), "crowd": square["crowd"].map(func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))),
+		"view": _view(),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": square["mayor"][0], "y": square["mayor"][1], "face": "down"}],
 		"line": String(name["said"]), "sound": "town_grows",
 		"detail": String(name["housed"] if name.has("housed") and Crowning.lives_in_castle(GameState.settlement) else name["word"]),
 	}
+
+
+## And then what comes with the name, handed over in `scene`: both stops.
+static func stops(step: int, scene: NameScene) -> Array[Dictionary]:
+	var name: Dictionary = all()[step]
+	return [stop(step).merged({"set": scene}), {
+		"at": at("mayor"), "view": _view(), "play": scene.give, "seconds": NameScene.GIVEN_S, "hail": true, "sound": "quest_done",
+		"line": String(name["thing"]), "detail": String(name["lets"]),
+	}]
+
+
+## Low enough that the plate stands under the last of them.
+static func _view() -> Vector2:
+	return at("hero") + Vector2(0, MapView.TILE)

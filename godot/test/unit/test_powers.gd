@@ -127,6 +127,21 @@ func test_the_guard_stands_about_the_village_until_there_is_a_castle() -> void:
 		assert_has(there, id)
 
 
+## What the mayor hands over with each name is drawn, says what it lets one do, and
+## hangs in every home whoever bears the name can have.
+func test_each_name_comes_with_a_thing_that_hangs_at_home() -> void:
+	for step in range(1, Standing.all().size()):
+		var name: Dictionary = Standing.all()[step]
+		assert_true(WorldArt.has("things", "named_" + name["art"]), name["art"])
+		assert_ne(name["lets"], "")
+		for tier in range(maxi(1, int(name["house"])), Crowning.CASTLE + 1):
+			_called(step)
+			GameState.settlement.house["tier"] = tier
+			var home: Dictionary = RoomArt.layouts()[RoomArt.HOME if tier == 1 else "%s@%d" % [RoomArt.HOME, tier]]["improved"]
+			assert_eq(Standing.laid(RoomArt.HOME, GameState), {"named": step})
+			assert_true(home.has("named:%d" % step), "name %d in home %d" % [step, tier])
+
+
 # ---- the share --------------------------------------------------------------------
 
 func _morning(day: int) -> bool:
