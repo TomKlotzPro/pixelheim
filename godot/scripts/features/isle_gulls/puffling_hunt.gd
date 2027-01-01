@@ -242,9 +242,12 @@ func take(cell: Vector2i) -> bool:
 
 
 func light(cell: Vector2i) -> void:
-	var at := Packs.middle(GullRockLayer.at(cell)) + Vector2(0, 6)
+	# In front of the cold one, which is sorted on its row's bottom (stand_on).
+	var row := Node2D.new()
+	row.position = Packs.middle(GullRockLayer.at(cell)) + Vector2(0, 8.5)
 	var root := Node2D.new()
-	root.position = at + Vector2(0, 0.5)
+	root.position.y = -2.5
+	row.add_child(root)
 	root.add_child(WorldArt.sprite(GullRockLayer.ART, "lamp"))
 	var glass := WorldArt.sprite(GullRockLayer.ART, "lamp", true)
 	glass.material = Lights.unshaded()
@@ -254,8 +257,8 @@ func light(cell: Vector2i) -> void:
 	var halo := LightsLayer.halo_of(9, LightsLayer.LAMP_HALO_PEAK)
 	halo.position = Vector2(flame[0], flame[1]) - WorldArt.foot(GullRockLayer.ART, "lamp")
 	root.add_child(halo)
-	add_child(root)
-	lit[cell] = root
+	add_child(row)
+	lit[cell] = row
 	Sound.play("lamp_lit")
 
 
