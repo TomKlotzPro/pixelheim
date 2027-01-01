@@ -70,3 +70,22 @@ func test_the_ground_is_free() -> void:
 	for cell: Vector2i in PracticeGround.cells():
 		assert_true(map.is_walkable(cell) and map.tile_at(cell) not in Hamlet.WAYS, "%s is grass" % cell)
 		assert_false(Yards.kept().has(cell), "nobody stands or walks on %s" % cell)
+
+
+func test_the_straw_men_turn_quicker_and_never_the_same_twice() -> void:
+	var turns := StrawTurns.new()
+	var last := -1
+	var was := INF
+	for i in StrawTurns.TURNS:
+		var who := turns.next()
+		assert_between(who, 0, StrawTurns.MEN - 1)
+		assert_ne(who, last)
+		last = who
+		assert_lt(turns.quick(StrawTurns.TURNED), was)
+		was = turns.quick(StrawTurns.TURNED)
+		turns.hits += 1
+	assert_eq(turns.next(), -1)
+	assert_eq(turns.grade(), Afternoons.SUPERB)
+	turns.bumps = 3
+	assert_eq(turns.grade(), Afternoons.GOOD, "the arm had them three times")
+	assert_eq(StrawTurns.new().grade(), Afternoons.POOR)

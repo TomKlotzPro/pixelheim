@@ -32,10 +32,11 @@ const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
-const RIVER_FIELD := Rect2i(58, 26, 8, 4)
+const RIVER_FIELD := Rect2i(58, 26, 4, 4)
 ## Where the sheep graze once the Royal Gardens have their meadow; with the
-## cows instead if the crown's recruits shoot there (Yards.WORKS).
+## cows and to the bank instead if the crown's recruits shoot there (Yards.WORKS).
 const RIVERSIDE := Rect2i(62, 28, 4, 6)
+const TO_THE_BANK := Rect2i(58, 26, 8, 4)
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [
@@ -110,7 +111,7 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		var pen: Rect2i = entry["pen"]
 		var area := _grazing(map, kept, pen)
 		if area.is_empty() and pen == MEADOW:
-			area = _grazing(map, kept, RIVER_FIELD if kept.has(Yards.DUMMY) else RIVERSIDE)
+			area = _grazing(map, kept, TO_THE_BANK if kept.has(Yards.DUMMY) else RIVERSIDE)
 		# Its first cell spread from its pen-mates': the first free one from
 		# a place of its own in the patch, with elbow room if there is any.
 		var kind: String = KINDS[entry["sheet"]]

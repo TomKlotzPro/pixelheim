@@ -101,7 +101,7 @@ func _aim(delta: float) -> void:
 	_since += delta
 	if way == Vector2.ZERO or way.is_equal_approx(_way):
 		_since = 0.0
-	elif _since > LET_GO_S or way.dot(_way) < 0.5:
+	elif _since > LET_GO_S or way.dot(_way) < 0.5 or way.x * way.y != 0.0:
 		_way = way.normalized()
 		_since = 0.0
 	var best := INF
@@ -124,9 +124,10 @@ func _mark(which: int) -> void:
 
 
 func struck(_finds: Callable) -> void:
-	if turn != THEIRS or aimed < 0 or candles[aimed].lit:
+	var candle := world.player.swing.mark as Candle
+	if turn != THEIRS or candle == null or candle.lit:
 		return
-	var candle := candles[aimed]
+	aimed = candles.find(candle)
 	if not tune.light(aimed):
 		candle.light_up(0.0)
 		candle.put_out.bind(true).call_deferred()
@@ -211,6 +212,7 @@ class Candle extends StaticBody2D:
 		_light = Lights.make(_wick + Vector2(0, -4), 40.0, Lights.LAMP, Lights.LAMP_ENERGY, true)
 		_light.visible = false
 		add_child(_light)
+		Relief.dress(self)
 
 	static var _halo: ImageTexture
 
