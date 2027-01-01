@@ -2617,11 +2617,19 @@ msgid "A Thousand Pardons"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A bale, carded by Mira. It smells of a sheep with opinions."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A ball of ice that never melts, held in the off hand. Blows come slower near it. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "A banner folded small, moth-eaten at the edges, a grey tower on it. Something in it moves. The kings took it from Greyhold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "A barrel from Saltmere. One lid for the fish, one for the smell."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2857,6 +2865,10 @@ msgid "A whole bird, roasted the way the town did on the day the fountain first 
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A whole wheel, less one slice. Bram says that's how he checks it."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A wicker basket heaped with the Deepwood's best mushrooms. Tomas didn't pick them. His thumbs are far too small."
 msgstr ""
 
@@ -3070,6 +3082,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Brakeman's Cap"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Bram's Cheese"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3593,11 +3609,23 @@ msgid "Fresh Fish"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "From over the sea. Marta sold them as yellow onions until somebody bit one."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "From the fort's own orchard. It stood through the siege, and it tastes like it."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Frontline bruiser. High health and defence, hits hard with steel."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "Frost Lily"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Frostgate Furs"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3686,6 +3714,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Greyhold Badge"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Greyhold Cider"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3957,6 +3989,10 @@ msgid "Lamp Left On"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Lamp Oil"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Lamplighter's Sausages"
 msgstr ""
 
@@ -3986,6 +4022,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Leather Cap"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Lemons"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4185,7 +4225,15 @@ msgid "Mira's Thimble"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Mira's Wool"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Mirefen Eel"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Mirefen Honey"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4269,6 +4317,10 @@ msgid "Odo cooks them on the lamps' first night, and every night since."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Off Gunnar's wagon. Nothing in it was ever a yeti. He checks."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Oiled leather the colours of a wet wood. Hard to see, easy to move in."
 msgstr ""
 
@@ -4302,6 +4354,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Old King's Crown"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Old Pike says his bees have never stung a customer. He has had two."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4342,6 +4398,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Oskar's Shield"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Out of Blackiron's black shale. Keep it away from whatever you lit to read this."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4538,6 +4598,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Rusty Sword"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Salt Herring"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -19125,6 +19189,10 @@ msgid "Hits with your best stat"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Honey. The bees do the work, I do the standing. It's what's left of the ferry trade."
+msgstr ""
+
+#: assets/data/economy.json
 msgid "I've followed armies since before you were born. I sell what keeps soldiers alive."
 msgstr ""
 
@@ -19826,6 +19894,10 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Better than what you wear: press {key:inventory}, then {key:interact} to put it on."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Chalk on a slate by the counter: what this place lacks, and pays well for. Your map keeps it."
 msgstr ""
 
 #: assets/data/hints.json
@@ -41068,6 +41140,210 @@ msgstr ""
 msgid "the thatched cottage"
 msgstr ""
 
+#: assets/data/wants.json
+msgid "A feast to pour for, and not one barrel of cider in the house. I may cry. Quietly, I have guests."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "All Saltmere is coughing, the carters say. You can hear it from the cliff road. They'd love some honey."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "An ember shard in each boot, that's how you get to be an old ferryman. Mine went out on Tuesday."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Blackiron has its yard back, and three shifts down the mine. They'd pay silly money for cider."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Eleven wagoners, five days of snow, only porridge. Honey, by the crate. They've started eyeing the mule."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Every boat we own is being caulked for spring, and the wool's run out. We've used my hat."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Forty soldiers on that wall, and thirty-one good socks. We take turns."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Greyhold is out of wool, the carters say. They're sharing socks. I didn't need to know that."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Greyhold wants herbs for tea, the carters say. Nobody up there talks any more. They just steam."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Greyhold's asking for lemons. For teeth. I said I'd never met a lemon with teeth."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Half the wall has loose teeth. The physician wrote \"lemons\" and went home. Nobody here has ever seen a lemon."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Herring travels well in summer. Not pleasantly. Well. I'll take a whole crate."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "I chalk it up, and somebody carries it here. It works! I'd stopped believing in the slate."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "I have a chain of office now. It's cold on the neck. A fur collar would look very official."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "I keep one green leaf in a book, so I don't forget green. It's going brown. A few herbs would be a kindness."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "I'm building a window. It has to be sea glass. Bram says I'm not allowed the other sort, and he says I know why."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "I've porridge for thirty and nothing to put on it. Honey would do. Honey would do very well."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "It's cold down there. It's cold up here as well, but up here you can see it coming. Furs, that's what we want."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Nothing but eel since spring. An eel looks at you. A herring in a barrel minds its own business."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Nothing's come up the pass in days. Last night I described a cheese to everybody. They asked me to do it again."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Nothing's getting up to Frostgate in this snow. They talk about cheese up there the way we talk about summer."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Old Pike's tired of eel, the carters say. He'd take a barrel of herring and not even argue."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "On that wall in winter, the only officer anybody listens to is the kettle. Herbs for tea, please."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Pickled egg, pickled egg, pickled egg. If you brought me a fish I'd shake its hand."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Pip has outgrown his winter coat. He has also outgrown mine. We'll want furs before the snow."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Put it down gently. And not a word outside, or I'll have the whole quay in here."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Saltmere is caulking its boats, the carters say, and there isn't a tuft of wool left on the coast."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Saltmere's harbourmaster wants a fur collar, I hear. And now everybody on the quay wants one."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "So that's what a back is for. Gunnar keeps a mule."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Soldier's stew is one deep root and forty opinions. We've plenty of opinions left."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "That'll do us until morning. I'll still take more, at the price of a thing nobody needs."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "That's enough for tonight's fire. Come back tomorrow. There's always another fire."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "That's every shift seen to. Any more today and they'll start expecting it."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "That's me right until tomorrow. Any more and I'd have to start looking happy."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "That's not iron. It's better than iron. Don't tell the iron."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "That's the wagon full. I'll be sitting on it all the way home."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "That's the whole garrison served. Tomorrow they'll all need it again. Soldiers are like that."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "The crabs have learnt to open the old pots. I need reeds, for cleverer pots."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "The fog ate another lamp. That's three this week. I can't grow lamp oil, can I?"
+msgstr ""
+
+#: assets/data/wants.json
+msgid "The nights are long and the Lamp eats like a horse. A horse that eats oil."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "The pass opens, we get there first, and all they say is: cider? So I buy it by the crate."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "The whole quay has a cough. The foghorn's getting jealous. Honey, that's what we want."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "There. The quay will sleep tonight. Bring more tomorrow, they'll have forgotten by then."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Thirty years with armies, and nobody ever brought what was asked for. I need to sit down."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Water freezes up here. Tea freezes. Cider at least thinks it over first."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "We always mean to be home before dark, and it's always dark by four. Lamp oil, by the crate."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "We've had herring for nineteen days. NINETEEN. Last night I dreamt about a cheese."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "We've our yard back, so that's three shifts again, and three thirsts. Water's for pumps. Bring cider."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "Whoever stocked this fort for a siege forgot the food. One barrel of herring and we'd be a garrison again."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "You came UP the pass with that? Nobody carries things up. Everybody carries things down. Sit by the fire."
+msgstr ""
+
+#: assets/data/wants.json
+msgid "You read the slate, then. Most people only read the fog."
+msgstr ""
+
 #: assets/data/wayside.json
 msgid "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading."
 msgstr ""
@@ -42341,6 +42617,10 @@ msgid "In your pack: %d"
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
+msgid "No more of those will fit: %d is a load."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
 msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
 msgstr ""
 
@@ -42353,11 +42633,19 @@ msgid "Pixelheim's own"
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
+msgid "That's all of these you can carry"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
 msgid "The deed is yours."
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
 msgid "What you wear serves you better. Do it again to buy this one anyway."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "You can carry %d more"
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
@@ -42558,6 +42846,10 @@ msgstr ""
 
 #: scripts/counters/sell_tab.gd
 msgid "Left"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Missed here: %d more at this price"
 msgstr ""
 
 #: scripts/counters/sell_tab.gd
@@ -43858,6 +44150,22 @@ msgstr ""
 
 #: scripts/features/village_remembers/feature.gd
 msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still warm."
+msgstr ""
+
+#: scripts/features/wants/feature.gd
+msgid "All rubbed out until morning."
+msgstr ""
+
+#: scripts/features/wants/feature.gd
+msgid "Bring %s to %s"
+msgstr ""
+
+#: scripts/features/wants/feature.gd
+msgid "Chalked up: %s and %s."
+msgstr ""
+
+#: scripts/features/wants/feature.gd
+msgid "Chalked up: %s."
 msgstr ""
 
 #: scripts/features/warden_runs/feature.gd

@@ -2617,12 +2617,20 @@ msgid "A Thousand Pardons"
 msgstr "Mille Excuses"
 
 #: assets/data/catalog.json
+msgid "A bale, carded by Mira. It smells of a sheep with opinions."
+msgstr "Un ballot cardé par Mira. Ça sent le mouton qui a des opinions."
+
+#: assets/data/catalog.json
 msgid "A ball of ice that never melts, held in the off hand. Blows come slower near it. Crafted, never sold."
 msgstr "Une boule de glace qui ne fond jamais, tenue dans la main gauche. Près d'elle, les coups ralentissent. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
 msgid "A banner folded small, moth-eaten at the edges, a grey tower on it. Something in it moves. The kings took it from Greyhold."
 msgstr "Une bannière pliée toute petite, mitée sur les bords, une tour grise dessus. Quelque chose y bouge. Les rois l'ont prise à Greyhold."
+
+#: assets/data/catalog.json
+msgid "A barrel from Saltmere. One lid for the fish, one for the smell."
+msgstr "Un tonneau de Saltmere. Un couvercle pour le poisson, un autre pour l'odeur."
 
 #: assets/data/catalog.json
 msgid "A black-rinded cheese aged deep in the Blackiron shafts. It hums, faintly. Bram will be beside himself."
@@ -2857,6 +2865,10 @@ msgid "A whole bird, roasted the way the town did on the day the fountain first 
 msgstr "Une volaille entière, rôtie comme le jour où la fontaine a coulé pour la première fois."
 
 #: assets/data/catalog.json
+msgid "A whole wheel, less one slice. Bram says that's how he checks it."
+msgstr "Une meule entière, moins une part. Bram dit que c'est pour vérifier."
+
+#: assets/data/catalog.json
 msgid "A wicker basket heaped with the Deepwood's best mushrooms. Tomas didn't pick them. His thumbs are far too small."
 msgstr "Un panier d'osier débordant des plus beaux champignons des Bois-Profonds. Ce n'est pas Tomas qui les a cueillis : il a les pouces bien trop petits."
 
@@ -3071,6 +3083,10 @@ msgstr "Prêt longue durée"
 #: assets/data/catalog.json
 msgid "Brakeman's Cap"
 msgstr "Casquette du serre-freins"
+
+#: assets/data/catalog.json
+msgid "Bram's Cheese"
+msgstr "Fromage de Bram"
 
 #: assets/data/catalog.json
 msgid "Bram's Milk Pail"
@@ -3593,12 +3609,24 @@ msgid "Fresh Fish"
 msgstr "Poisson frais"
 
 #: assets/data/catalog.json
+msgid "From over the sea. Marta sold them as yellow onions until somebody bit one."
+msgstr "Venus d'outre-mer. Marta les vendait comme oignons jaunes, jusqu'à ce que quelqu'un morde dedans."
+
+#: assets/data/catalog.json
+msgid "From the fort's own orchard. It stood through the siege, and it tastes like it."
+msgstr "Du verger du fort. Il a tenu tout le siège, et ça se sent."
+
+#: assets/data/catalog.json
 msgid "Frontline bruiser. High health and defence, hits hard with steel."
 msgstr "Cogneur de première ligne. Beaucoup de vie et de défense, frappe fort, l'acier à la main."
 
 #: assets/data/catalog.json
 msgid "Frost Lily"
 msgstr "Lys de givre"
+
+#: assets/data/catalog.json
+msgid "Frostgate Furs"
+msgstr "Fourrures de la Porte-Givre"
 
 #: assets/data/catalog.json
 msgid "Frostweave"
@@ -3687,6 +3715,10 @@ msgstr "Greyhold"
 #: assets/data/catalog.json
 msgid "Greyhold Badge"
 msgstr "Insigne de Greyhold"
+
+#: assets/data/catalog.json
+msgid "Greyhold Cider"
+msgstr "Cidre de Greyhold"
 
 #: assets/data/catalog.json
 msgid "Greyhold Warden"
@@ -3957,6 +3989,10 @@ msgid "Lamp Left On"
 msgstr "Lampe laissée allumée"
 
 #: assets/data/catalog.json
+msgid "Lamp Oil"
+msgstr "Huile à lampe"
+
+#: assets/data/catalog.json
 msgid "Lamplighter's Sausages"
 msgstr "Saucisses de l'allumeur"
 
@@ -3987,6 +4023,10 @@ msgstr "Armure de cuir"
 #: assets/data/catalog.json
 msgid "Leather Cap"
 msgstr "Chapeau de cuir"
+
+#: assets/data/catalog.json
+msgid "Lemons"
+msgstr "Citrons"
 
 #: assets/data/catalog.json
 msgid "Less a shield, more a portable wall."
@@ -4185,8 +4225,16 @@ msgid "Mira's Thimble"
 msgstr "Dé de Mira"
 
 #: assets/data/catalog.json
+msgid "Mira's Wool"
+msgstr "Laine de Mira"
+
+#: assets/data/catalog.json
 msgid "Mirefen Eel"
 msgstr "Anguille de Fange"
+
+#: assets/data/catalog.json
+msgid "Mirefen Honey"
+msgstr "Miel des Marais"
 
 #: assets/data/catalog.json
 msgid "Moon Pendant"
@@ -4269,6 +4317,10 @@ msgid "Odo cooks them on the lamps' first night, and every night since."
 msgstr "Odo en a grillé le soir où les réverbères se sont allumés, et chaque soir depuis."
 
 #: assets/data/catalog.json
+msgid "Off Gunnar's wagon. Nothing in it was ever a yeti. He checks."
+msgstr "Du chariot de Gunnar. Rien là‑dedans n'a jamais été un yéti. Il vérifie."
+
+#: assets/data/catalog.json
 msgid "Oiled leather the colours of a wet wood. Hard to see, easy to move in."
 msgstr "Du cuir huilé aux couleurs d'un bois mouillé. Difficile à voir, facile à porter."
 
@@ -4303,6 +4355,10 @@ msgstr "La tête grise de Vieille-Gueule-Grise, portée en capuche. La forêt se
 #: assets/data/catalog.json
 msgid "Old King's Crown"
 msgstr "Couronne du Vieux Roi"
+
+#: assets/data/catalog.json
+msgid "Old Pike says his bees have never stung a customer. He has had two."
+msgstr "Le vieux Pike jure que ses abeilles n'ont jamais piqué un client. Il en a eu deux."
 
 #: assets/data/catalog.json
 msgid "Old Steel"
@@ -4343,6 +4399,10 @@ msgstr "L'une des cinq lettres de Maren, adressée à la vieille Wenna de Saltme
 #: assets/data/catalog.json
 msgid "Oskar's Shield"
 msgstr "Bouclier d'Oskar"
+
+#: assets/data/catalog.json
+msgid "Out of Blackiron's black shale. Keep it away from whatever you lit to read this."
+msgstr "Tirée du schiste noir de Fernoir. À tenir loin de ce que vous avez allumé pour lire ceci."
 
 #: assets/data/catalog.json
 msgid "Out of a bell that burnt. It still calls people to order."
@@ -4539,6 +4599,10 @@ msgstr "Armure runique"
 #: assets/data/catalog.json
 msgid "Rusty Sword"
 msgstr "Épée rouillée"
+
+#: assets/data/catalog.json
+msgid "Salt Herring"
+msgstr "Hareng salé"
 
 #: assets/data/catalog.json
 msgid "Saltmere"
@@ -19125,6 +19189,10 @@ msgid "Hits with your best stat"
 msgstr "Frappe avec votre meilleure caractéristique"
 
 #: assets/data/economy.json
+msgid "Honey. The bees do the work, I do the standing. It's what's left of the ferry trade."
+msgstr "Du miel. Les abeilles travaillent, moi je reste debout. C'est ce qu'il reste du métier de passeur."
+
+#: assets/data/economy.json
 msgid "I've followed armies since before you were born. I sell what keeps soldiers alive."
 msgstr "Je suis les armées depuis avant votre naissance. Je vends ce qui garde les soldats en vie."
 
@@ -19827,6 +19895,10 @@ msgstr "Mieux que ce que vous portez : c'est dans votre sac, par le Menu."
 #: assets/data/hints.json
 msgid "Better than what you wear: press {key:inventory}, then {key:interact} to put it on."
 msgstr "Mieux que ce que vous portez : touche {key:inventory}, puis {key:interact} pour l'enfiler."
+
+#: assets/data/hints.json
+msgid "Chalk on a slate by the counter: what this place lacks, and pays well for. Your map keeps it."
+msgstr "À la craie, sur l'ardoise près du comptoir : ce qui manque ici, et qu'on paie bien. Votre carte s'en souvient."
 
 #: assets/data/hints.json
 msgid "Dark out? Odo sells lanterns: carry one and it lights your way."
@@ -41068,6 +41140,210 @@ msgstr "les réverbères"
 msgid "the thatched cottage"
 msgstr "la chaumière"
 
+#: assets/data/wants.json
+msgid "A feast to pour for, and not one barrel of cider in the house. I may cry. Quietly, I have guests."
+msgstr "Une fête à arroser, et pas un tonneau de cidre dans la maison. Je vais peut-être pleurer. Tout bas, j'ai du monde."
+
+#: assets/data/wants.json
+msgid "All Saltmere is coughing, the carters say. You can hear it from the cliff road. They'd love some honey."
+msgstr "Tout Saltmere tousse, disent les charretiers. On l'entend depuis la falaise. Ils donneraient cher pour du miel."
+
+#: assets/data/wants.json
+msgid "An ember shard in each boot, that's how you get to be an old ferryman. Mine went out on Tuesday."
+msgstr "Un éclat de braise dans chaque botte, c'est comme ça qu'on devient un vieux passeur. Les miens se sont éteints mardi."
+
+#: assets/data/wants.json
+msgid "Blackiron has its yard back, and three shifts down the mine. They'd pay silly money for cider."
+msgstr "Fernoir a retrouvé sa cour, et trois équipes au fond. Ils paieraient le cidre une fortune."
+
+#: assets/data/wants.json
+msgid "Eleven wagoners, five days of snow, only porridge. Honey, by the crate. They've started eyeing the mule."
+msgstr "Onze charretiers, cinq jours de neige, que du porridge. Du miel, à la caisse. Ils commencent à regarder la mule."
+
+#: assets/data/wants.json
+msgid "Every boat we own is being caulked for spring, and the wool's run out. We've used my hat."
+msgstr "On calfate tous les bateaux pour le printemps, et il n'y a plus de laine. On a pris mon bonnet."
+
+#: assets/data/wants.json
+msgid "Forty soldiers on that wall, and thirty-one good socks. We take turns."
+msgstr "Quarante soldats sur ce rempart, et trente et une chaussettes en bon état. On se relaie."
+
+#: assets/data/wants.json
+msgid "Greyhold is out of wool, the carters say. They're sharing socks. I didn't need to know that."
+msgstr "Greyhold n'a plus de laine, disent les charretiers. On s'y partage les chaussettes. Je m'en serais passé."
+
+#: assets/data/wants.json
+msgid "Greyhold wants herbs for tea, the carters say. Nobody up there talks any more. They just steam."
+msgstr "Greyhold demande des herbes pour le thé. Plus personne ne parle, sur ce rempart. Ça fume, c'est tout."
+
+#: assets/data/wants.json
+msgid "Greyhold's asking for lemons. For teeth. I said I'd never met a lemon with teeth."
+msgstr "Greyhold demande des citrons. Pour les dents. J'ai dit que je n'avais jamais vu un citron avec des dents."
+
+#: assets/data/wants.json
+msgid "Half the wall has loose teeth. The physician wrote \"lemons\" and went home. Nobody here has ever seen a lemon."
+msgstr "La moitié du rempart a les dents qui bougent. Le médecin a écrit « citrons », puis il est rentré chez lui. Personne ici n'a jamais vu un citron."
+
+#: assets/data/wants.json
+msgid "Herring travels well in summer. Not pleasantly. Well. I'll take a whole crate."
+msgstr "Le hareng voyage bien, l'été. Pas agréablement. Bien. J'en prends une pleine caisse."
+
+#: assets/data/wants.json
+msgid "I chalk it up, and somebody carries it here. It works! I'd stopped believing in the slate."
+msgstr "Je l'écris à la craie, et quelqu'un l'apporte. Ça marche ! Je n'y croyais plus, à cette ardoise."
+
+#: assets/data/wants.json
+msgid "I have a chain of office now. It's cold on the neck. A fur collar would look very official."
+msgstr "J'ai une chaîne de charge, maintenant. C'est froid, autour du cou. Un col de fourrure ferait très officiel."
+
+#: assets/data/wants.json
+msgid "I keep one green leaf in a book, so I don't forget green. It's going brown. A few herbs would be a kindness."
+msgstr "Je garde une feuille verte dans un livre, pour ne pas oublier le vert. Elle brunit. Quelques herbes, ce serait une gentillesse."
+
+#: assets/data/wants.json
+msgid "I'm building a window. It has to be sea glass. Bram says I'm not allowed the other sort, and he says I know why."
+msgstr "Je fabrique une fenêtre. Il me faut du verre de mer. Bram dit que l'autre, j'ai pas le droit, et que je sais très bien pourquoi."
+
+#: assets/data/wants.json
+msgid "I've porridge for thirty and nothing to put on it. Honey would do. Honey would do very well."
+msgstr "J'ai du porridge pour trente et rien à mettre dessus. Du miel, ça irait. Ça irait même très bien."
+
+#: assets/data/wants.json
+msgid "It's cold down there. It's cold up here as well, but up here you can see it coming. Furs, that's what we want."
+msgstr "Il fait froid, au fond. En haut aussi, mais en haut, on le voit venir. Des fourrures, voilà ce qu'il nous faut."
+
+#: assets/data/wants.json
+msgid "Nothing but eel since spring. An eel looks at you. A herring in a barrel minds its own business."
+msgstr "Que de l'anguille depuis le printemps. Une anguille, ça vous regarde. Un hareng en tonneau, ça s'occupe de ses affaires."
+
+#: assets/data/wants.json
+msgid "Nothing's come up the pass in days. Last night I described a cheese to everybody. They asked me to do it again."
+msgstr "Rien n'a passé le col depuis des jours. Hier soir, j'ai décrit un fromage à tout le monde. Ils m'ont demandé de recommencer."
+
+#: assets/data/wants.json
+msgid "Nothing's getting up to Frostgate in this snow. They talk about cheese up there the way we talk about summer."
+msgstr "Plus rien ne monte à la Porte-Givre, par cette neige. Là‑haut, on parle du fromage comme nous de l'été."
+
+#: assets/data/wants.json
+msgid "Old Pike's tired of eel, the carters say. He'd take a barrel of herring and not even argue."
+msgstr "Le vieux Pike en a assez de l'anguille, disent les charretiers. Il prendrait un tonneau de harengs sans discuter."
+
+#: assets/data/wants.json
+msgid "On that wall in winter, the only officer anybody listens to is the kettle. Herbs for tea, please."
+msgstr "L'hiver, sur ce rempart, le seul officier qu'on écoute, c'est la bouilloire. Des herbes pour le thé, par pitié."
+
+#: assets/data/wants.json
+msgid "Pickled egg, pickled egg, pickled egg. If you brought me a fish I'd shake its hand."
+msgstr "Œuf au vinaigre, œuf au vinaigre, œuf au vinaigre. Un poisson, je lui serrerais la main."
+
+#: assets/data/wants.json
+msgid "Pip has outgrown his winter coat. He has also outgrown mine. We'll want furs before the snow."
+msgstr "Pip ne rentre plus dans son manteau d'hiver. Il ne rentre plus dans le mien non plus. Il nous faudra des fourrures avant la neige."
+
+#: assets/data/wants.json
+msgid "Put it down gently. And not a word outside, or I'll have the whole quay in here."
+msgstr "Posez ça doucement. Et pas un mot dehors, sinon j'ai tout le quai ici."
+
+#: assets/data/wants.json
+msgid "Saltmere is caulking its boats, the carters say, and there isn't a tuft of wool left on the coast."
+msgstr "Saltmere calfate ses bateaux, disent les charretiers, et il ne reste plus une touffe de laine sur la côte."
+
+#: assets/data/wants.json
+msgid "Saltmere's harbourmaster wants a fur collar, I hear. And now everybody on the quay wants one."
+msgstr "Le maître de port de Saltmere veut un col de fourrure, paraît-il. Et maintenant, tout le quai en veut un."
+
+#: assets/data/wants.json
+msgid "So that's what a back is for. Gunnar keeps a mule."
+msgstr "C'est donc à ça que ça sert, un dos. Gunnar a une mule, lui."
+
+#: assets/data/wants.json
+msgid "Soldier's stew is one deep root and forty opinions. We've plenty of opinions left."
+msgstr "Le ragoût du soldat, c'est une racine profonde et quarante opinions. Des opinions, il nous en reste."
+
+#: assets/data/wants.json
+msgid "That'll do us until morning. I'll still take more, at the price of a thing nobody needs."
+msgstr "Nous voilà servis jusqu'à demain. J'en prends encore, au prix d'une chose dont personne n'a besoin."
+
+#: assets/data/wants.json
+msgid "That's enough for tonight's fire. Come back tomorrow. There's always another fire."
+msgstr "Voilà pour le feu de ce soir. Revenez demain. Il y a toujours un autre feu."
+
+#: assets/data/wants.json
+msgid "That's every shift seen to. Any more today and they'll start expecting it."
+msgstr "Voilà toutes les équipes servies. Un de plus aujourd'hui, et elles vont s'y habituer."
+
+#: assets/data/wants.json
+msgid "That's me right until tomorrow. Any more and I'd have to start looking happy."
+msgstr "Me voilà paré jusqu'à demain. Un de plus, et il faudrait que j'aie l'air content."
+
+#: assets/data/wants.json
+msgid "That's not iron. It's better than iron. Don't tell the iron."
+msgstr "Ce n'est pas du fer. C'est mieux que du fer. Ne le dites pas au fer."
+
+#: assets/data/wants.json
+msgid "That's the wagon full. I'll be sitting on it all the way home."
+msgstr "Voilà le chariot plein. Je ferai tout le retour au sommet du tas."
+
+#: assets/data/wants.json
+msgid "That's the whole garrison served. Tomorrow they'll all need it again. Soldiers are like that."
+msgstr "Voilà toute la garnison servie. Demain, il leur en faudra encore. C'est comme ça, les soldats."
+
+#: assets/data/wants.json
+msgid "The crabs have learnt to open the old pots. I need reeds, for cleverer pots."
+msgstr "Les crabes ont appris à ouvrir les vieux casiers. Il me faut des roseaux, pour des casiers plus malins."
+
+#: assets/data/wants.json
+msgid "The fog ate another lamp. That's three this week. I can't grow lamp oil, can I?"
+msgstr "Le brouillard m'a encore mangé une lampe. Ça fait trois cette semaine. L'huile à lampe, ça ne pousse pas, hein ?"
+
+#: assets/data/wants.json
+msgid "The nights are long and the Lamp eats like a horse. A horse that eats oil."
+msgstr "Les nuits sont longues, et la Lampe mange comme un cheval. Un cheval qui mangerait de l'huile."
+
+#: assets/data/wants.json
+msgid "The pass opens, we get there first, and all they say is: cider? So I buy it by the crate."
+msgstr "Le col rouvre, on arrive les premiers, et on nous dit juste : du cidre ? Alors je l'achète à la caisse."
+
+#: assets/data/wants.json
+msgid "The whole quay has a cough. The foghorn's getting jealous. Honey, that's what we want."
+msgstr "Tout le quai tousse. La corne de brume en est jalouse. Du miel, voilà ce qu'il nous faut."
+
+#: assets/data/wants.json
+msgid "There. The quay will sleep tonight. Bring more tomorrow, they'll have forgotten by then."
+msgstr "Voilà. Le quai va dormir, cette nuit. Revenez demain avec le reste, ils auront déjà oublié."
+
+#: assets/data/wants.json
+msgid "Thirty years with armies, and nobody ever brought what was asked for. I need to sit down."
+msgstr "Trente ans avec les armées, et personne n'a jamais apporté ce qu'on demandait. Il faut que je m'assoie."
+
+#: assets/data/wants.json
+msgid "Water freezes up here. Tea freezes. Cider at least thinks it over first."
+msgstr "L'eau gèle, ici. Le thé gèle. Le cidre, lui, prend au moins le temps d'y réfléchir."
+
+#: assets/data/wants.json
+msgid "We always mean to be home before dark, and it's always dark by four. Lamp oil, by the crate."
+msgstr "On compte toujours rentrer avant la nuit, et il fait toujours nuit à quatre heures. De l'huile à lampe, à la caisse."
+
+#: assets/data/wants.json
+msgid "We've had herring for nineteen days. NINETEEN. Last night I dreamt about a cheese."
+msgstr "On mange du hareng depuis dix-neuf jours. DIX-NEUF. Cette nuit, j'ai rêvé d'un fromage."
+
+#: assets/data/wants.json
+msgid "We've our yard back, so that's three shifts again, and three thirsts. Water's for pumps. Bring cider."
+msgstr "On a récupéré la cour : ça refait trois équipes, et trois soifs. L'eau, c'est pour les pompes. Apportez du cidre."
+
+#: assets/data/wants.json
+msgid "Whoever stocked this fort for a siege forgot the food. One barrel of herring and we'd be a garrison again."
+msgstr "On a garni ce fort pour un siège, et on a oublié la nourriture. Un tonneau de harengs, et on redevient une garnison."
+
+#: assets/data/wants.json
+msgid "You came UP the pass with that? Nobody carries things up. Everybody carries things down. Sit by the fire."
+msgstr "Vous avez MONTÉ le col avec ça ? Personne ne monte rien. Tout le monde descend tout. Asseyez-vous près du feu."
+
+#: assets/data/wants.json
+msgid "You read the slate, then. Most people only read the fog."
+msgstr "Vous avez lu l'ardoise, donc. La plupart des gens ne lisent que le brouillard."
+
 #: assets/data/wayside.json
 msgid "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading."
 msgstr "« Si perdue, chez le maire. » C'était au dos depuis le début. Prenez une pièce pour la lecture."
@@ -42341,6 +42617,10 @@ msgid "In your pack: %d"
 msgstr "Dans votre sac : %d"
 
 #: scripts/counters/buy_tab.gd
+msgid "No more of those will fit: %d is a load."
+msgstr "Il n'en rentre pas davantage : %d, c'est une charge."
+
+#: scripts/counters/buy_tab.gd
 msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
 msgstr "Possédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
 
@@ -42353,12 +42633,20 @@ msgid "Pixelheim's own"
 msgstr "Fait à Pixelheim"
 
 #: scripts/counters/buy_tab.gd
+msgid "That's all of these you can carry"
+msgstr "Vous ne pouvez pas en porter plus"
+
+#: scripts/counters/buy_tab.gd
 msgid "The deed is yours."
 msgstr "Le titre est à vous."
 
 #: scripts/counters/buy_tab.gd
 msgid "What you wear serves you better. Do it again to buy this one anyway."
 msgstr "Ce que vous portez vous sert mieux. Recommencez pour l'acheter quand même."
+
+#: scripts/counters/buy_tab.gd
+msgid "You can carry %d more"
+msgstr "Vous pouvez en porter encore %d"
 
 #: scripts/counters/buy_tab.gd
 msgid "You have one of those already. Do it again to buy another."
@@ -42559,6 +42847,10 @@ msgstr "Camelote : moins bien que ce que vous portez."
 #: scripts/counters/sell_tab.gd
 msgid "Left"
 msgstr "Left"
+
+#: scripts/counters/sell_tab.gd
+msgid "Missed here: %d more at this price"
+msgstr "Il en manque ici : encore %d à ce prix"
 
 #: scripts/counters/sell_tab.gd
 msgid "Not for sale."
@@ -43859,6 +44151,22 @@ msgstr "Des planches en travers. Le dernier roi a laissé la garde à une chèvr
 #: scripts/features/village_remembers/feature.gd
 msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still warm."
 msgstr "Le bois de Maren, empilé par Fafnyr. Toutes les bûches sont rondes. Celle du dessus est encore tiède."
+
+#: scripts/features/wants/feature.gd
+msgid "All rubbed out until morning."
+msgstr "Tout est effacé jusqu'à demain matin."
+
+#: scripts/features/wants/feature.gd
+msgid "Bring %s to %s"
+msgstr "Apporter : %s (%s)"
+
+#: scripts/features/wants/feature.gd
+msgid "Chalked up: %s and %s."
+msgstr "À la craie : %s et %s."
+
+#: scripts/features/wants/feature.gd
+msgid "Chalked up: %s."
+msgstr "À la craie : %s."
 
 #: scripts/features/warden_runs/feature.gd
 msgid "Get it to charge the cracked rock"
