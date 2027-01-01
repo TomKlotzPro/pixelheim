@@ -11,10 +11,13 @@ const SLATE_AT := Vector2(908, 96)
 const LINES_AT := Vector2(40, 42)
 const LINE_H := 42.0
 const CHALK := Color("e9e4d6")
+const LINE_WIDE := 258.0
 ## Where the camera looks from him: he stands left of his slate.
-const ASIDE := Vector2(48, 4)
+const ASIDE := Vector2(32, -6)
 ## Where the hero stands for it, on his left.
 const HERO_AT := Vector2(-26, 4)
+## The ways he tries on somebody: on his rock, at his right, or on the hero.
+const TRIED_ON := {"knock": "right", "best": "right", "recipe": "right", "more": "right", "knees": "left", "who": "left"}
 
 var _lesson: Dictionary
 var _slate: Control
@@ -22,6 +25,8 @@ var _slate: Control
 
 func _open() -> void:
 	_begin({SNIKT: get_tree().get_nodes_in_group("npcs").filter(func(one: Npc) -> bool: return one.data["id"] == SniktDinner.WHO)[0]})
+	# On top of the rock, as on a peg.
+	_hat_at = Vector2(17, -17)
 	world.player.gait.halt()
 	_lesson = SniktDinner.asks(GameState)
 	_draw_slate()
@@ -69,6 +74,7 @@ func _ask() -> void:
 
 
 func _tell_all_idle() -> void:
+	_looks = "down"
 	_drop_held()
 	if _hat_off:
 		_hat_off = false
@@ -92,6 +98,8 @@ func _try() -> void:
 		_write()
 		Sound.play("letter_read", false, 1.3, -10.0))
 	_tour.tween_interval(0.5)
+	_looks = TRIED_ON.get(way["id"], "down")
+	_tour.tween_callback(_act_out.bind(_him(), "rest"))
 	_tell(way["tries"])
 	var more := SniktDinner.asks(GameState)
 	if not more.is_empty():
@@ -130,6 +138,7 @@ func _write() -> void:
 	for lesson: Dictionary in SniktDinner.lessons():
 		if SniktDinner.taught(GameState).has(lesson["id"]):
 			var line := UiStyle.label("%d. %s" % [row, SniktDinner.way(lesson, GameState)["slate"]], 22, CHALK, LINES_AT + Vector2(0, 12 + LINE_H * row))
+			Book.fitted(line, line.text, Vector2(LINE_WIDE, LINE_H), [22, 20, 18, 16])
 			# Nobody showed him how to keep a line level.
 			line.rotation = [0.0, -0.012, 0.016, -0.02, 0.01, 0.022][row]
 			_slate.add_child(line)

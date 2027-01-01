@@ -55,6 +55,7 @@ func _ready() -> void:
 	for cell in FourGifts.way(_map, _him.cell, SniktDinner.STEP, []):
 		_way.add_point(MapView.center(cell))
 	_him.body.disabled = true
+	_him.unmarked = true
 	_him.set_physics_process(false)
 	_him.set_process(false)
 
@@ -135,7 +136,8 @@ func _run_pip(delta: float) -> void:
 	_pip.led(_way.sample_baked(_pip_at), delta)
 
 
-var _since_word := SAY_S
+## Run out of breath: what Snikt said last is read first.
+var _since_word := 0.9
 
 
 func _waits_for_words(delta: float) -> void:
