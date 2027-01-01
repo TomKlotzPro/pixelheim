@@ -46,6 +46,13 @@ func test_everything_is_reached_on_foot() -> void:
 		assert_true(been.has(GullRockLayer.at(Vector2i(PuffinColony.slot(i) / MapView.TILE))), "the queue's %d" % i)
 
 
+## Planned as the game plans it, every layer in its turn: no boat sails up the cliffs.
+func test_the_cliffs_are_rock_to_a_boat() -> void:
+	var map := MapData.load_by_id(Offing.MAP)
+	MapView.new(map, null).plan(map.spawn)
+	assert_eq(GullRockLayer.rock(map).filter(func(cell: Vector2i) -> bool: return Offing.floats(map, cell)), [])
+
+
 ## Asked for before daybreak, the night just over, it lasts until the next evening.
 func test_supper_ends_after_dark() -> void:
 	for at: float in [0.0, 700.0, 1335.0, 1430.0]:
