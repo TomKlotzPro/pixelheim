@@ -161,6 +161,7 @@ static func over_head(guest: Npc) -> Vector2:
 ## `name` of the evening's own things, its foot `at` from `on`'s own place, over it.
 func _prop(name: String, on: Node2D, at: Vector2) -> Node2D:
 	var root := Node2D.new()
+	root.name = name
 	root.position = at
 	root.z_index = 1
 	on.add_child(root)
