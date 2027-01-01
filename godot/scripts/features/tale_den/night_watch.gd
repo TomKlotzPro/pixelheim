@@ -130,9 +130,8 @@ func describe() -> String:
 	return "watch:%s" % ["pip", "pip_asleep", "nell", "nell_asleep", "alone"][at]
 
 
-func played_by(h: Harness, _how: String) -> void:
+func played_by(_how: String) -> void:
 	_left = minf(_left, 0.2)
 	if _who() != "":
 		world.player.position = LIES[_who()] + Vector2(0, 14)
-		await h.get_tree().physics_frame
 		interact(Vector2i.ZERO)

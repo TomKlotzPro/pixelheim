@@ -1,16 +1,16 @@
 # The Night Guard, Pip and Nell's club (features/tale_den): its flows, as in tools/flows.txt.
 # Asked for the password at dusk, every answer wrong: the trials begin, each answer kept.
-den-password | --map town --town-tier 2 --day 3 --hour 18:00 --tale den --talk-to kid_pip --keys e,wait,e,wait,e,wait | tale=den:stones.due open=none | town story night
-den-password-please | --map town --town-tier 3 --day 3 --hour 18:00 --tale den --talk-to kid_pip --keys e,wait,down,wait,e,wait,e,wait | tale=den:stones.due open=none | town story night
-den-password-seen | --map town --town-tier 4 --day 3 --hour 18:00 --tale den --talk-to kid_pip --keys e,wait,down,down,wait,e,wait,e,wait | tale=den:stones.due open=none | town story night
+den-password | --map town --town-tier 2 --day 3 --hour 18:00 --tale den --talk-to kid_pip --keys e,wait,down,wait,e,wait,e,wait | tale=den:stones.due open=none | town story night
+den-password-please | --map town --town-tier 3 --day 3 --hour 18:00 --tale den --talk-to kid_pip --keys e,wait,down,down,wait,e,wait,e,wait | tale=den:stones.due open=none | town story night
+den-password-seen | --map town --town-tier 4 --day 3 --hour 18:00 --tale den --talk-to kid_pip --keys e,wait,down,down,down,wait,e,wait,e,wait | tale=den:stones.due open=none | town story night
 # The lava crossed without a foot wrong; and with one: dead, back to the well, alive, across.
 den-lava | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:stones --at 31,33 --den well | tale=den:count.due open=none | town story
 den-lava-dead | --map town --town-tier 4 --day 3 --hour 15:00 --tale den:stones --at 31,33 --den badly | tale=den:count.due open=none | town story
 # Left half way, the course is there again from its start.
 den-lava-left | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:stones --at 36,33 | tale=den:stones.due den=stones:-1.deaths.0 | town story
 # Nell's rule, both answers.
-den-count | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:count --talk-to kid_nell --keys e,wait,e,wait,e,wait,e,wait | tale=den:seek.due | town story
-den-count-peek | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:count --talk-to kid_nell --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=den:seek.due | town story
+den-count | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:count --talk-to kid_nell --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=den:seek.due | town story
+den-count-peek | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:count --talk-to kid_nell --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=den:seek.due | town story
 # A wrong place, then the four of them.
 den-seek | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:seek --at 35,32 --den badly | tale=den:feather.* open=none | town story
 # Past the goose as a tree would, and seen off the green once first.
@@ -18,12 +18,12 @@ den-goose | --map town --town-tier 2 --day 3 --hour 22:00 --tale den:feather --a
 den-goose-chased | --map town --town-tier 4 --day 3 --hour 22:00 --tale den:feather --at 54,32 --den badly | tale=den:swear.due open=none | town story night
 # Down the hatch, sworn in.
 den-hatch | --map town --town-tier 2 --day 3 --hour 22:00 --tale den:swear --at 43,21 --walk u --keys e,wait,wait | map=town_den tale=den:swear.due | town story rooms night
-den-sworn | --map town_den --town-tier 2 --day 3 --hour 22:00 --tale den:swear --talk-to kid_nell --keys e,wait,e,wait,e,wait,e,wait | tale=den:watch.due | story rooms night
-den-sworn-scared | --map town_den --town-tier 2 --day 3 --hour 22:00 --tale den:swear --talk-to kid_nell --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=den:watch.due | story rooms night
+den-sworn | --map town_den --town-tier 2 --day 3 --hour 22:00 --tale den:swear --talk-to kid_nell --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=den:watch.due | story rooms night
+den-sworn-scared | --map town_den --town-tier 2 --day 3 --hour 22:00 --tale den:swear --talk-to kid_nell --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=den:watch.due | story rooms night
 # The watch kept, each under a blanket, and the minute alone.
 den-watch | --map town_den --town-tier 2 --day 3 --hour 22:00 --tale den:watch --den well --keys e,wait,wait,e,wait,wait,e,wait | map=town tale=den:told | town story rooms night
 # The hatch before its time.
 den-hatch-shut | --map town --town-tier 2 --day 3 --hour 12:00 --at 43,21 --walk u --keys e,wait | map=town open=none | town story rooms
 # Told: what charcoal has of the hero, and Nell plays again at dusk.
 den-told | --map town_den --town-tier 4 --day 9 --hour 12:00 --seen crowned --tale den:told | den=drawn:oath,crown | story rooms
-den-again | --map town --town-tier 4 --day 9 --hour 18:00 --tale den:told --talk-to kid_nell --keys e,wait,e,wait,e,wait | den=seek:counts.* | town story night
+den-again | --map town --town-tier 4 --day 9 --hour 18:00 --tale den:told --talk-to kid_nell --keys esc,wait,e,wait,e,wait,down,wait,e,wait,wait | den=seek:counts.* | town story night

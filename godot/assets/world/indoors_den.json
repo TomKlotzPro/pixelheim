@@ -16,5 +16,5 @@
   "nest_nell": {"at": [288, 160, 34, 20], "frames": 1, "foot": [17, 19], "flat": true, "cells": [2, 1]},
   "nest_pip": {"at": [322, 160, 34, 20], "frames": 1, "foot": [17, 19], "flat": true, "cells": [2, 1]},
   "table_crate": {"at": [208, 0, 38, 36], "frames": 4, "foot": [19, 35], "cells": [2, 1], "flame": [11, 13], "reach": 150},
-  "window_boots": {"at": [520, 0, 40, 34], "frames": 12, "foot": [20, 33], "hung": true, "cells": [2, 0], "panes": [4, 8, 32, 11], "fps": 2.2}
+  "window_boots": {"at": [520, 0, 40, 34], "frames": 12, "foot": [20, 33], "hung": true, "cells": [2, 0], "fps": 2.2}
 }

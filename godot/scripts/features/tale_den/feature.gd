@@ -166,7 +166,7 @@ func step_den(h: Harness) -> void:
 	_see_to(h.world)
 	var since := GameClock.played()
 	while is_instance_valid(trial) and trial.is_inside_tree() and not trial.is_queued_for_deletion() and GameClock.played() - since < MOST_S:
-		await trial.call("played_by", h, h.flags.value("--den"))
+		trial.call("played_by", h.flags.value("--den"))
 		await h.get_tree().physics_frame
 
 

@@ -214,23 +214,17 @@ func describe() -> String:
 
 
 
-## The harness: hopped across as it is done; `badly` straight on till the lava.
-func played_by(h: Harness, how: String) -> void:
+## The way across, as it is hopped by somebody who has died four times.
+const WAY := "lldlllullldllul"
+var _hopped := 0
+
+
+## The harness: a hop further along WAY; `badly` straight on till the lava, once.
+func played_by(how: String) -> void:
 	if on == Npc.NOWHERE:
+		_hopped = 0
 		world.player.position = MapView.center(NightGuard.FROM)
-		await h.get_tree().physics_frame
-		await h.get_tree().physics_frame
-	var ways := [Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT, Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT]
-	if how == "badly" and deaths == 0:
-		ways = [Vector2i.LEFT, Vector2i.LEFT, Vector2i.LEFT, Vector2i.LEFT]
-	for way: Vector2i in ways:
-		if ghost or on == Npc.NOWHERE:
-			break
-		pressed = way
+	elif not _hopping:
+		pressed = {"l": Vector2i.LEFT, "u": Vector2i.UP, "d": Vector2i.DOWN}["l" if how == "badly" and deaths == 0 else WAY[_hopped]]
+		_hopped += 1
 		_rest = 0.0
-		await h.get_tree().physics_frame
-		await h.get_tree().physics_frame
-		while _hopping and is_inside_tree():
-			await h.get_tree().physics_frame
-		if not is_inside_tree():
-			return

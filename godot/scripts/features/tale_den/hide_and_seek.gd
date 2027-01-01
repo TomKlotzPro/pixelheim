@@ -247,13 +247,9 @@ func describe() -> String:
 
 
 ## The harness: a wrong place first when `badly`, then each of the four.
-func played_by(h: Harness, how: String) -> void:
-	while counting and is_inside_tree():
-		await h.get_tree().physics_frame
-	if how == "badly":
+func played_by(how: String) -> void:
+	if counting or behind.is_empty():
+		return
+	if how == "badly" and found.is_empty():
 		interact(NightGuard.PLACES[NightGuard.PLACES.keys().filter(func(place: String) -> bool: return not who.has(place))[0]][0])
-	for place: String in behind.keys():
-		interact(NightGuard.PLACES[place][0])
-		await h.get_tree().physics_frame
-	while is_inside_tree() and not is_queued_for_deletion():
-		await h.get_tree().physics_frame
+	interact(NightGuard.PLACES[behind.keys()[0]][0])

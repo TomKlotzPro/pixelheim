@@ -13,6 +13,8 @@ const BITES := 13.0
 const LETS_GO := 11.0 * 16
 ## Somebody who moves slower than this is a tree.
 const STILL := 14.0
+## White by moonlight: which way she looks is the whole of it, and has to be seen.
+const MOONLIT := Color(0.66, 0.74, 0.96)
 
 var world: World
 var mood := AWAY
@@ -48,6 +50,9 @@ func _ready() -> void:
 	feather.position = MapView.center(NightGuard.NEST + Vector2i.LEFT) + Vector2(-2, 5)
 	feather.add_to_group("decor")
 	world.view.ground.add_child(feather)
+	for pale: CanvasItem in [goose, nest, feather]:
+		pale.material = Lights.unshaded()
+		pale.modulate = MOONLIT
 	_wall = MapLayer.block(world.view, NightGuard.NEST)
 	_was = world.player.position
 	_be(AWAY)
@@ -177,7 +182,7 @@ func describe() -> String:
 
 
 ## The harness: up to her as one should, and when `badly` once as one shouldn't.
-func played_by(h: Harness, how: String) -> void:
+func played_by(how: String) -> void:
 	var hero := world.player
 	if at_hand():
 		hero.scripted_dir = Vector2.ZERO
@@ -189,6 +194,3 @@ func played_by(h: Harness, how: String) -> void:
 		hero.scripted_dir = Vector2.LEFT
 	else:
 		hero.scripted_dir = hero.position.direction_to(to) if goes else Vector2.ZERO
-	await h.get_tree().physics_frame
-	if not is_inside_tree():
-		hero.scripted_dir = Vector2.ZERO

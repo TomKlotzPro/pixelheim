@@ -284,7 +284,7 @@ def under():
     rooms.LOOKS.update(LOOKS)
     rooms.SHELLS.update(SHELLS)
     out = {'den': rooms.shell('den')}
-    out['window_boots'] = [window_boots(i) for i in range(12)], {'foot': [20, 33], 'hung': True, 'cells': [2, 0], 'panes': [4, 8, 32, 11], 'fps': 2.2}
+    out['window_boots'] = [window_boots(i) for i in range(12)], {'foot': [20, 33], 'hung': True, 'cells': [2, 0], 'fps': 2.2}
     out['map_ours'] = map_ours(), {'foot': [18, 33], 'hung': True, 'cells': [2, 0]}
     out['table_crate'] = stand([table_crate(i) for i in range(4)], 2, 1, flame=[9, 11], reach=150)
     out['nest_pip'], out['nest_nell'] = nest('madder', 2, 'plaster'), nest('woad', 2, 'ivory')
