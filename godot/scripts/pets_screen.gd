@@ -23,6 +23,8 @@ const SMALL := 2
 ## No animal grown up is drawn taller than the room over the straw.
 const ROOM := 78.0
 const AGES_WIDE := 178.0
+## Its name's middle: over the little ones, the grown ones rise as high as it.
+const NAME_AT := 59.0
 ## A head in its row, in the animal's own pixels.
 const HEAD := Vector2(24, 22)
 const BASKET := "basket"
@@ -252,8 +254,8 @@ func _write() -> String:
 	field.add_theme_color_override("font_selected_color", UiStyle.LAMP)
 	field.add_theme_color_override("caret_color", UiStyle.LAMP)
 	field.add_theme_color_override("selection_color", Color(UiStyle.LAMP, 0.18))
-	field.position = Vector2(20, 116) * Book.PX
-	field.size = Vector2(182, 14) * Book.PX
+	field.position = Vector2(NAME_AT - 55, 116) * Book.PX
+	field.size = Vector2(110, 14) * Book.PX
 	field.text_submitted.connect(func(_text: String) -> void: _written())
 	field.focus_exited.connect(_written)
 	book.add_child(field)
@@ -332,7 +334,7 @@ func _show_view() -> void:
 	var said := FigureArt.about(art["sheet"])
 	_live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", minf(ALIVE, floorf(ROOM * Book.PX / float(said["body"][3]))))
 	if one["name"] != "" and field == null:
-		on.add_child(Book.line(one["name"], Vector2(AGES_AT.x, 122), 26, UiStyle.INK, true, "center"))
+		on.add_child(Book.line(one["name"], Vector2(NAME_AT, 122), 26, UiStyle.INK, true, "center"))
 	_ages(on, one)
 
 
