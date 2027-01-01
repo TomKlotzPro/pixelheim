@@ -275,8 +275,8 @@ func test_every_room_is_furnished_and_still_walkable() -> void:
 			assert_gt(reach.size(), open / 2, "%s keeps its floor" % said)
 
 
-## Every bed is a bed (PIX-237): its foot is the bed's when E meets it, open
-## and reached from the door; the inn wakes its guests at the foot of one.
+## Every bed is a bed (PIX-237): its foot is the bed's when E meets it, never
+## stood on, and reached from the door; the inn wakes its guests beside one.
 func test_every_bed_can_be_slept_in() -> void:
 	for key: String in ROOMS:
 		var map := _map(key)
@@ -288,7 +288,9 @@ func test_every_bed_can_be_slept_in() -> void:
 			if map.grid[cell] != "bed":
 				continue
 			assert_eq(plan["over"].get(cell + Vector2i.DOWN), "bed", "%s: E at the foot of %s rests" % [key, cell])
-			assert_true(reach.has(cell + Vector2i.DOWN), "%s: the bed at %s can be reached" % [key, cell])
+			var whole: Array = [cell] + plan["over"].keys().filter(func(at: Vector2i) -> bool: return plan["over"][at] == "bed")
+			assert_true(whole.any(func(at: Vector2i) -> bool: return _beside(reach, at)), "%s: the bed at %s can be reached" % [key, cell])
+			assert_false(reach.has(cell + Vector2i.DOWN), "%s: nobody stands on the bed at %s" % [key, cell])
 	# Defeat wakes the hero in the inn's bed: they get up on the floor beside it.
 	var rest: Dictionary = Catalog._data()["innRest"]
 	var up := Vector2i(int(rest["x"]), int(rest["y"]))

@@ -956,7 +956,13 @@ func on_enemy_died(enemy: Node) -> void:
 		# About this map's pack: never said after a fall in the inn (PIX-634),
 		# nor of one that fell in a great foe's fight: it waited for its end, and
 		# came under « Warm at last » as if another Rimefang were on its way.
-		world.messages.log_lines([Text.t("Pack scattered: another comes after a long walk or a night's rest.")], true, true)
+		# Twice and no more: it came after every pack of a cave, where the
+		# hero was reading their health.
+		for time: String in ["pack_scattered", "pack_scattered:2"]:
+			if not GameState.has_seen(time):
+				GameState.mark_seen(time)
+				world.messages.log_lines([Text.t("Pack scattered: another comes after a long walk or a night's rest.")], true, true)
+				break
 
 
 ## A named foe stands down rather than falls (PIX-255: the Hollow Captain,

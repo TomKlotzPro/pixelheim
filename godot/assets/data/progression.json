@@ -201,11 +201,12 @@
       "brief": "Vex wants proof you can work a cauldron before she trusts you with the good stuff.",
       "objective": {"kind": "craft", "itemId": "potion_hp", "count": 1, "label": "Health potions brewed"},
       "reward": {"gold": 70, "xp": 25, "itemId": "greater_potion"},
+      "gives": {"marsh_reed": 1},
       "ask": [
-        "The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh.",
-        "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
+        "The wilds are a garden, child, if you survive them. Here, a marsh reed. I've a whole bucket of them.",
+        "The forest herb you'll pick yourself. Then brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
       ],
-      "accepted": "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk.",
+      "accepted": "One health potion, brewed by your own hand: a forest herb, the reed I gave you, my cauldron. Then we talk.",
       "completed": "Not bad for a first brew. Here - the good stuff, brewed proper."
     },
     {
@@ -216,9 +217,10 @@
       "objective": {"kind": "craft", "itemId": "reed_buckler", "count": 1, "label": "Reedwoven bucklers made"},
       "reward": {"gold": 110, "xp": 35},
       "opensAfter": "first_brew",
+      "gives": {"marsh_reed": 3},
       "ask": [
         "Vex says you can follow a recipe and keep both eyebrows. Good. A forge is a cauldron that hits back.",
-        "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."
+        "Here, three marsh reeds. Vex has a bucket of them. Weave them tight, at my forge. Make me a buckler and keep it - it's yours."
       ],
       "accepted": "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours.",
       "completed": "Tight weave. You'll do. Take this for the reeds."

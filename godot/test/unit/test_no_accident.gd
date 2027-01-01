@@ -47,6 +47,8 @@ func test_the_cap_stands_over_what_e_takes_first() -> void:
 	var kept: ProgressionState = GameState.progression
 	GameState.progression = ProgressionState.new()
 	GameState.progression.prologue = Prologue.DONE
+	# The bounty board has something on it: bare, it leaves E to the folk.
+	GameState.progression.hunted.append("greymaw")
 	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
 	world.map = MapData.new()
 	world.map.id = "town"
@@ -133,6 +135,8 @@ class SaidMessages extends Messages:
 func test_the_cap_and_e_take_the_same_target() -> void:
 	var kept: ProgressionState = GameState.progression
 	GameState.progression = ProgressionState.new()
+	# A bare bounty board leaves E to the folk.
+	GameState.progression.hunted.append("greymaw")
 	var signs: Dictionary = GameState.post.signs.duplicate()
 	GameState.post.signs["gate"] = "Bram"
 	var targets: Array[Dictionary] = [

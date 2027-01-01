@@ -274,7 +274,7 @@ func test_a_waiting_point_says_what_it_waits_for() -> void:
 	assert_eq(line, "Level up: you are now level 4. +3 stat points and +1 skill point to spend. Next skills at level 5.")
 	assert_eq(Skills.next_skills_note(hero), "Next skills at level 5.", "the tree says so too")
 	hero.level = 5
-	assert_eq(Skills.next_skills_note(hero), "Choose your path: your next skills grow on it.")
+	assert_eq(Skills.next_skills_note(hero), "", "the page that asks for the path opens by itself")
 	assert_true(state.training.choose_path("warlord"))
 	assert_eq(Skills.next_skills_note(hero), "", "and there they are")
 	hero.level = 14

@@ -271,9 +271,27 @@ func beside() -> Dictionary:
 				occupied[cell] = villager.data
 				standing[cell] = villager
 	var found := Npcs.beside(occupied, world.player_cell, Vector2i(world.player.facing))
+	if found.is_empty():
+		return _over_desk()
 	if not found.is_empty():
 		found["who"] = standing[found["cell"]]
 	return found
+
+
+## The one behind the desk the hero faces, a piece of a room one or two cells
+## deep (Brin at his ledger said nothing from where a visitor stands), as
+## Npcs.beside has it; or {}.
+func _over_desk() -> Dictionary:
+	var facing := Vector2i(world.player.facing)
+	var at := world.player_cell + facing
+	for _deep in 2:
+		if not at in world.view.room.get("blocked", []):
+			return {}
+		at += facing
+		for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+			if not villager.away and villager.cell == at:
+				return {"npc": villager.data, "cell": at, "side": facing, "who": villager}
+	return {}
 
 
 ## The village's hours (PIX-149): lamps and windows lit at night, and the

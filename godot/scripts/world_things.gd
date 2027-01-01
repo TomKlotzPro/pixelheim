@@ -96,7 +96,9 @@ var rows: Dictionary[StringName, Dictionary] = {
 	},
 	# The bounties on the named monsters.
 	&"bounty_board": {
-		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == Town.bounty_board(),
+		# With nothing on it, whoever stands by it has E (it took Hilda's).
+		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == Town.bounty_board() \
+			and (world.folk.beside().is_empty() or not Hunts.notices(GameState.questing.board_floors(), GameState.progression.hunted).is_empty()),
 		"use": func(_cell: Vector2i) -> void: world.add_child(preload("res://scripts/bounty_screen.gd").new()),
 		"later": true,
 		"wide": true,

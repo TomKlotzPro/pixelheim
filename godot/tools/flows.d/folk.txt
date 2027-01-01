@@ -82,3 +82,9 @@ word-since | --ready letter_pell --map blackiron --at 20,19 --talk-to mines_pell
 # Fenwick paces round a hero standing on his home cell: the pace he skips makes his next a
 # diagonal round their feet, and he waits rather than shove them a cell up (PIX-689 review).
 fenwick-waits | --map greyhold --at 19,25 --level 20 --delivered ulla_turncoats --ready fenwick_locket --wait 20 | cell=\(19, 25\) | town story
+# Nobody stands on a bed: its foot is the bed, met with E from beside it.
+inn-bed-solid | --map town_inn --town-tier 1 --at 4,3 --walk l,l,l --keys e --lang en | map=town_inn open=dialogue_box speaker=inn_bed cell=\(3, 3\) | rooms
+# Sela heard out offers the bed she names, and a visitor is answered from
+# across the desk (Brin).
+inn-bed-offered | --map town_inn --town-tier 1 --delivered slime_trouble --at 8,3 --keys w,e,e,e,e,wait --lang en | map=town_inn open=dialogue_box speaker=inn_bed | rooms
+harbour-desk | --map home_harbour --at 10,6 --day 3 --hour 20:30 --keys w,e --lang en | map=home_harbour open=dialogue_box speaker=saltmere_brin | rooms

@@ -203,6 +203,12 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			var in_hand := _found_first(quest)
 			entry = {"progress": progress, "done": false}
 			entries[quest["id"]] = entry
+			# What the giver hands over to work with, unless it's made already
+			# (three errands asked for reeds, one after another).
+			if progress < int(asked["count"]):
+				for item_id: String in quest.get("gives", {}):
+					owner.pack.add_item(item_id, int(quest["gives"][item_id]))
+					owner.pack_changed()
 			note_deliveries(false)
 			# Carried already (Bram's cheese, bought before he asked), it is ready,
 			# and the log says so as a brew's does: his plate said only « accepted ».
