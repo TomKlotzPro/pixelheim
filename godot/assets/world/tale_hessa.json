@@ -1,0 +1,20 @@
+{
+  "broom_hessa": {"at": [586, 0, 22, 36], "frames": 1, "foot": [11, 35], "cells": [1, 1]},
+  "bucket_grown": {"at": [696, 0, 24, 33], "frames": 1, "foot": [12, 32], "cells": [1, 1]},
+  "bucket_red": {"at": [214, 240, 22, 22], "frames": 1, "foot": [11, 21], "cells": [1, 1]},
+  "cellar": {"at": [0, 0, 256, 240], "frames": 1, "foot": [128, 239], "room": [16, 14], "look": "cellar"},
+  "cloth_hump": {"at": [192, 240, 22, 23], "frames": 1, "foot": [11, 22], "cells": [1, 1]},
+  "desk_empty": {"at": [760, 0, 38, 31], "frames": 1, "foot": [19, 30], "cells": [2, 1]},
+  "hatch": {"at": [720, 0, 40, 32], "frames": 1, "foot": [20, 31], "cells": [1, 1]},
+  "jar_hum": {"at": [798, 0, 22, 25], "frames": 6, "foot": [11, 24], "cells": [1, 1], "fps": 5},
+  "jar_small": {"at": [930, 0, 22, 24], "frames": 1, "foot": [11, 23], "cells": [1, 1]},
+  "jars_ana": {"at": [256, 0, 54, 44], "frames": 1, "foot": [27, 43], "cells": [3, 1]},
+  "jars_goose": {"at": [310, 0, 54, 44], "frames": 1, "foot": [27, 43], "cells": [3, 1]},
+  "jars_kids": {"at": [364, 0, 38, 44], "frames": 1, "foot": [19, 43], "cells": [2, 1]},
+  "jars_last": {"at": [402, 0, 54, 44], "frames": 1, "foot": [27, 43], "cells": [3, 1]},
+  "jars_maren": {"at": [456, 0, 38, 44], "frames": 1, "foot": [19, 43], "cells": [2, 1]},
+  "jars_mayor": {"at": [494, 0, 54, 44], "frames": 1, "foot": [27, 43], "cells": [3, 1]},
+  "jars_odo": {"at": [548, 0, 38, 44], "frames": 1, "foot": [19, 43], "cells": [2, 1]},
+  "stool_lantern": {"at": [608, 0, 22, 34], "frames": 4, "foot": [11, 33], "cells": [1, 1], "flame": [11, 13], "fps": 6},
+  "sulk": {"at": [0, 240, 24, 24], "frames": 8, "foot": [11, 19], "fps": 7}
+}

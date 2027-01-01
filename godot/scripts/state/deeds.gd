@@ -81,7 +81,7 @@ static func count(deed: Dictionary, hero: HeroState, pack: InventoryState, progr
 			return [keepsakes.filter(func(quest: Dictionary) -> bool: return progression.quests.get(quest["id"], {}).get("done", false)).size(), keepsakes.size()]
 		"homes":
 			# Knock, Knock: every home been in (Homes).
-			return _had(Homes.all().keys(), Homes.BEEN, progression)
+			return _had(Homes.fronts(), Homes.BEEN, progression)
 		"banquets":
 			# Four Suppers: a banquet given in each season.
 			return _had(Banquet.data()["menus"].filter(func(menu: Dictionary) -> bool: return menu.has("season")).map(func(menu: Dictionary) -> String: return menu["season"]), Banquet.GIVEN, progression)
@@ -107,7 +107,7 @@ static func _had(ids: Array, mark: String, progression: ProgressionState) -> Arr
 ## What the journal says under `deed`: what it asks, or, once some of the homes
 ## have been in, where the next doors are and how many wait elsewhere.
 static func line(deed: Dictionary, progression: ProgressionState) -> String:
-	var homes: Array = Homes.all().keys() if deed["kind"] == "homes" else []
+	var homes: Array = Homes.fronts() if deed["kind"] == "homes" else []
 	var left := homes.filter(func(id: String) -> bool: return Homes.BEEN % id not in progression.story_seen)
 	if left.is_empty() or left.size() == homes.size():
 		return Text.t(deed["line"])

@@ -243,8 +243,9 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 		out = Bearing.at_place(title, step, "", Bearing.NOWHERE)
 	elif now["do"] == "give" and not _in_hand(now, state):
 		out = Bearing.at_goods(title, step, now["item"], int(now.get("count", 1)), state.progression, state.settlement, state.pack.items)
-	elif now.has("with") and not now.has("at"):
-		out = Bearing.at_person(title, step, now["with"], state.progression, state.settlement)
+	elif (now.has("with") or kept(id, "seek", state, "") != "") and not now.has("at"):
+		# Or to whoever its own feature has the hero look for (`seek`).
+		out = Bearing.at_person(title, step, now.get("with", kept(id, "seek", state, "")), state.progression, state.settlement)
 	else:
 		out = Bearing.at_place(title, step, now.get("at", {}).get("mapId", ""), cell(now))
 	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": now.get("hint", "")})

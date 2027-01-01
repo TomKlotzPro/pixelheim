@@ -190,7 +190,7 @@ func _strike(skill: Dictionary, targets: Array, light: String) -> void:
 func _weigh(skill: Dictionary, foe: Node2D, kept := 1.0) -> Dictionary:
 	var passives := HeroRules.passives(GameState.hero, GameState.pack)
 	var crit: bool = float(passives["skillCrit"]) > 0.0 and GameState.roll.call() < float(passives["skillCrit"])
-	var harder: float = kept * GameState.spoils.damage_scale() * HeroRules.against(foe.ailments.kinds(), passives) * (CRIT if crit else 1.0)
+	var harder: float = kept * GameState.spoils.damage_scale(foe.fighter["id"]) * HeroRules.against(foe.ailments.kinds(), passives) * (CRIT if crit else 1.0)
 	return {
 		"damage": maxi(1, roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * harder)),
 		"crit": crit, "inflicts": HeroRules.infliction(skill.get("inflicts"), passives),

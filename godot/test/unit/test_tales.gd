@@ -87,7 +87,8 @@ func test_every_beat_is_well_formed() -> void:
 			assert_has(DOES, beat["do"], where)
 			for key: String in DOES.get(beat["do"], []):
 				assert_true(beat.has(key), "%s: %s wants its %s" % [where, beat["do"], key])
-			for key: String in beat:
+			# What an `own` beat holds more is its feature's.
+			for key: String in beat if beat["do"] != "own" else {}:
 				assert_has(MAY, key, where)
 			for option: Dictionary in beat.get("choices", []):
 				if option.get("to", "") != "":
