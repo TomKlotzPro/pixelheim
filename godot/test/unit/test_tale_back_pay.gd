@@ -87,3 +87,12 @@ func test_what_a_home_says_since_is_met() -> void:
 	for piece: String in table:
 		assert_has(Homes.of("home_watch_west")["reads"], piece)
 		assert_false(BackPay.letter(String(table[piece]["sceneId"]).get_slice(":", 2)).is_empty())
+
+
+func test_the_bag_comes_back_from_a_save_as_it_was() -> void:
+	Tales.choose("back_pay", "ask", "yes", state)
+	BackPay.deliver("ness", state)
+	var after: GameStateScript = autofree(GameStateScript.new())
+	after.apply(SaveCodec.reread(state.to_dict()))
+	assert_eq(BackPay.bag(after).size(), 6)
+	assert_true(BackPay.delivered("ness", after))
