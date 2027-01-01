@@ -375,7 +375,7 @@ func _ages(on: Control, one: Dictionary) -> void:
 	var pictures: Array[Texture2D] = []
 	var wide := 0.0
 	for age in Pets.AGES:
-		pictures.append(_body(one["id"], age, one["coat"]))
+		pictures.append(body_of(one["id"], age, one["coat"]))
 		wide += pictures[-1].get_width()
 	var gap := minf(8.0, (AGES_WIDE * Book.PX / SMALL - wide) / (Pets.AGES - 1.0))
 	var x := AGES_AT.x * Book.PX - (wide + gap * (Pets.AGES - 1)) * SMALL / 2.0
@@ -400,7 +400,7 @@ static func close_on(id: String, coat_id: String) -> float:
 
 ## `id` at `age` standing, cut to what is drawn of it; `faced`, to its face,
 ## where its sheet knows something that stands over it (a bear's boughs).
-static func _body(id: String, age: int, coat_id: String, faced := false) -> Texture2D:
+static func body_of(id: String, age: int, coat_id: String, faced := false) -> Texture2D:
 	var art := Pets.sheet(id, age, coat_id)
 	var frames := Figures.frames(art)
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
@@ -411,6 +411,6 @@ static func _body(id: String, age: int, coat_id: String, faced := false) -> Text
 ## Its head, for its row: whole while it is little. From its ears down: a tail
 ## may rise higher behind.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
-	var body := _body(id, age, coat_id, true)
+	var body := body_of(id, age, coat_id, true)
 	var size := Vector2(minf(HEAD.x, body.get_width()), minf(HEAD.y, body.get_height()))
 	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, minf(Pet.ears(body, int(size.x)), body.get_height() - size.y)), size))
