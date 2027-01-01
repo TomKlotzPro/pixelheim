@@ -327,18 +327,20 @@ func beside() -> Dictionary:
 
 
 ## The one behind the desk the hero faces, a piece of a room one or two cells
-## deep (Brin at his ledger said nothing from where a visitor stands), as
-## Npcs.beside has it; or {}.
+## deep (Brin at his ledger said nothing from where a visitor stands), or a step
+## along it (Odo, at his counter's other end), as Npcs.beside has it; or {}.
 func _over_desk() -> Dictionary:
 	var facing := Vector2i(world.player.facing)
+	var along := Vector2i(facing.y, facing.x)
 	var at := world.player_cell + facing
 	for _deep in 2:
 		if at not in world.view.room.get("blocked", []) and world.map.tile_at(at) != "counter":
 			return {}
 		at += facing
-		for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-			if not villager.away and villager.cell == at:
-				return {"npc": villager.data, "cell": at, "side": facing, "who": villager}
+		for cell: Vector2i in [at, at - along, at + along]:
+			for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+				if not villager.away and villager.cell == cell:
+					return {"npc": villager.data, "cell": cell, "side": facing, "who": villager}
 	return {}
 
 
