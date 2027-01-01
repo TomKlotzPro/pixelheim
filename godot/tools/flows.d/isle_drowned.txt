@@ -1,0 +1,19 @@
+# Undertow, the village under the tide (features/isle_drowned): its flows, as in tools/flows.txt.
+# Landed on, the sea goes out by itself.
+drowned-ebbs | --map offing --at 89,68 --day 3 --hour 11:00 --wait 4 | undertow=out:\d+:shut.0:read.0:washed.0:boats.0 | travel
+# Gone already, it stays in, and the streets are water.
+drowned-in | --map offing --at 89,68 --day 3 --hour 11:00 --undertow in --wait 2 | undertow=in:112:.* | travel
+# E at a window reads what is on its sill, then pulls its shutters to.
+drowned-window | --map offing --at 78,64 --day 3 --hour 11:00 --undertow out:20 --keys w,e,wait,e,e,wait | undertow=out:0:shut.1:read.1:.* | travel
+# Caught by it: back on the green, and a fish.
+drowned-washed | --map offing --at 70,66 --day 3 --hour 11:00 --undertow out:165 --wait 7 | undertow=\w+:\d+:shut.0:read.0:washed.1:.* cell=\(89, 73\) | travel
+# Marin, with all four shut, gives the board.
+drowned-sign | --map offing --at 90,68 --day 3 --hour 11:00 --undertow out:40,shut:baker,shut:cobbler,shut:ferryman,shut:widow --keys d,e,wait,e,e,e,e,e,wait | undertow=out:.*:shut.4:.* plate=The baker's board will hang by Saltmere's jetty\. | travel
+# The seat on the belfry, and down again by a step.
+drowned-seat | --map offing --at 88,65 --day 3 --hour 18:30 --undertow out:100 --keys w,e,wait | undertow=\w+:\d+:.*:sat | travel
+# The first night of winter they are over their own houses.
+drowned-winter | --map offing --at 89,68 --day 22 --hour 20:00 --undertow sign --wait 2 | undertow=in:112:.*boats.7 | travel
+# A save made in the streets: the tide it was made at goes on.
+drowned-reload | --map offing --at 78,66 --day 3 --hour 11:00 --undertow in --wait 2 | undertow=out:0:.* cell=\(78, 66\) | travel
+# The next tide waited for on Marin's bench.
+drowned-wait | --map offing --at 90,68 --day 3 --hour 11:00 --undertow in --wait 1 --keys d,e,wait,e,wait,e,wait,1,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait | undertow=out:.* | travel
