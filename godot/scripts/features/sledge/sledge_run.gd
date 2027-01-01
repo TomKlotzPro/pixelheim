@@ -29,8 +29,9 @@ const GROUNDS := {
 	"ice": {"holds": 1.7, "pace": 1.12}, "glaze": {"holds": 2.1, "pace": 1.1},
 	"powder": {"holds": 4.2, "pace": 0.74}, "air": {"holds": 1.0, "pace": 1.0},
 }
-## What cannot be gone through, and how near its middle it is met.
-const STANDS := {"rock": 11.0, "pine": 10.0, "ice_column": 12.0}
+## What cannot be gone through, and how near its middle it is met; the ice, which
+## is worth breaking, from a little further.
+const STANDS := {"rock": 11.0, "pine": 10.0, "ice_column": 17.0}
 ## Half the sledge, against a wall.
 const HALF := 8.0
 ## A knock costs speed, and so ground to what gallops behind: how long before

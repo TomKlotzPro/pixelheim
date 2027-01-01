@@ -4,6 +4,9 @@
 # taken, the hall goes dark, it is up, and nothing there can be fought.
 sledge-heard | --map icecave_glass --level 13 --at 26,21 --walk u,u,u,u,u,u,u,u --wait 0.6 --lang en | map=icecave_glass bossbar=none plate=It sighs in its sleep.* sledge=asleep .* | dungeon story lang
 sledge-taken | --map icecave_glass --level 13 --at 26,16 --keys e --wait 6.5 --lang en | map=icecave_glass bossbar=none nextsays=Get on Liane's sledge.* sledge=up | dungeon story lang
+# Awake, whoever stays under its breath pays for it, and who walks off it
+# does not.
+sledge-breath | --map icecave_glass --level 13 --at 22,20 --sledge taken hurt --wait 14 --lang en | map=icecave_glass hp=(?!188)\d+ sledge=up | dungeon story
 # Awake, it keeps off the one way out: whoever has waited by the sledge still gets on.
 sledge-reached | --map icecave_glass --level 13 --at 18,15 --sledge taken --keys wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e --wait 4 | map=glass_slope sledge=.* chase .* | dungeon story
 # Out through the glass gate, and down, Rimefang behind.
@@ -18,6 +21,8 @@ sledge-gate | --map glass_slope --level 13 --sledge 320 | sledge=\d+/\d+ gate 2 
 sledge-end | --map glass_slope --level 13 --sledge end | sledge=\d+/\d+ gate 3 knocks \d falls 0 .* down | dungeon travel
 # By the lake: its fire lit, all its fight gave is paid, and Aske goes home.
 sledge-fire | --map frostgate --level 13 --delivered letter_aske --sledge lit --wait 2 | map=frostgate gold=160 stood=1 sledge=home asleep | travel story
+# The lantern taken with Liane's sums unread: on to its fire, not back to her desk.
+sledge-lead | --map frostgate --level 13 --seen maren_tin,hale_order_book,rimefang_followed --delivered letter_wenna,letter_pell,letter_hale,letter_aske --hunted tidecaller,seam_warden,hollow_captain --at 36,19 --wait 0.5 --lang en | map=frostgate nextsays=Light Rimefang a fire by the frozen lake.* sledge=home waits | travel story lang
 # A save from before the sledge: it sleeps there already, its hall is empty.
 sledge-old-save | --map frostgate --hunted rimefang --at 36,19 --wait 0.4 | map=frostgate sledge=home asleep | travel story
 # Nor does any of the night's packs rise by its fire.

@@ -1293,11 +1293,22 @@
             "elderHint": "Liane did the sums for all five of us. If she left any behind, read them. She was always right, and it was always annoying."
           },
           {
-            "id": "lantern",
-            "when": {"kind": "hunted", "named": "rimefang"},
+            "id": "glass",
+            "when": {"kind": "seen", "sceneId": "rimefang_followed"},
             "text": "Bring Liane's lantern up from the glass hall",
+            "mapId": "icecave_glass",
+            "at": [28, 12],
             "hint": "The stair in Liane's floor goes down into the old ice cave, three floors deep. At the bottom, in the glass hall, something white has curled up on her lantern.",
             "elderHint": "Her lantern. She lit it the night before we climbed, so we'd find our way home. Bring it home, courier. One of us should."
+          },
+          {
+            "id": "lantern",
+            "when": {"kind": "hunted", "named": "rimefang"},
+            "text": "Light Rimefang a fire by the frozen lake",
+            "mapId": "frostgate",
+            "at": [36, 17],
+            "hint": "Rimefang has followed the light all the way down to the lake under the Frostgate. It only wants something warm of its own.",
+            "elderHint": "It followed you for the light? Then give it a fire. Liane would have done it a hundred years sooner."
           },
           {
             "id": "gate",
