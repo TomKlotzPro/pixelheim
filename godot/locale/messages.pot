@@ -6301,6 +6301,10 @@ msgid "Aske waits by Liane's door at the observatory; deliver Maren's letter and
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At Your Side"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At a Glance"
 msgstr ""
 
@@ -7238,6 +7242,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Each letter is a chapter: Old Wenna in Saltmere, Old Pell in the Blackiron valley, Captain Hale's old guard at Greyhold and Aske on the Frostgate pass each answer with something Maren never knew"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Each level it gains is a treat to give it, for a harder blow, a thicker coat or a quicker breath. And it can be asked to stay close or to keep back"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9586,6 +9594,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Odo sells a Tin Lantern for 40 gold: carried in the hand away from the shield, its glass cold by day and lit at night, it brings your own pool of light back"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Odo sells a jewel case for your house: each ring, pendant and charm has its own place in the velvet, and their colours fall on the floor as a stained glass's do"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12909,6 +12921,10 @@ msgid "The night's fights stay under it, and the town's tune comes back once the
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The nine animals grow into what legends are made of: a fox with seven living flames, a bear with a forest on its back, a lion that wears the sun, an owl that carries the moon"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The north pays its way: Frostgate, the ice cave and Greyhold's foes now carry about twice the gold, and the Mirefen's mimics a little less"
 msgstr ""
 
@@ -14386,6 +14402,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your animal has a page of its own: V, or its medallion beside yours. Its level, what is left before the next, its blow, its coat, its breath and its tricks are there, and its name can be changed"
 msgstr ""
 
 #: assets/data/changelog.json

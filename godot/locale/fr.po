@@ -6301,6 +6301,10 @@ msgid "Aske waits by Liane's door at the observatory; deliver Maren's letter and
 msgstr "Aske attend près de la porte de Liane, à l'observatoire ; remettez-lui la lettre de Maren et il l'ouvre, et les calculs de Liane vous attendent sur son bureau"
 
 #: assets/data/changelog.json
+msgid "At Your Side"
+msgstr "À vos côtés"
+
+#: assets/data/changelog.json
 msgid "At a Glance"
 msgstr "D'un coup d'œil"
 
@@ -7239,6 +7243,10 @@ msgstr "L'or, l'XP et le butin de chaque ennemi vaincu remontent de nouveau là 
 #: assets/data/changelog.json
 msgid "Each letter is a chapter: Old Wenna in Saltmere, Old Pell in the Blackiron valley, Captain Hale's old guard at Greyhold and Aske on the Frostgate pass each answer with something Maren never knew"
 msgstr "Chaque lettre est un chapitre : la vieille Wenna à Saltmere, le vieux Pell dans la vallée de Fernoir, la vieille garde du capitaine Hale à Greyhold et Aske au col de la Porte-Givre répondent chacun par quelque chose que Maren n'a jamais su"
+
+#: assets/data/changelog.json
+msgid "Each level it gains is a treat to give it, for a harder blow, a thicker coat or a quicker breath. And it can be asked to stay close or to keep back"
+msgstr "Chaque niveau gagné est une friandise à lui donner : un coup plus fort, un pelage plus épais ou un souffle plus court. Et on peut lui demander de rester tout près, ou en arrière"
 
 #: assets/data/changelog.json
 msgid "Each material grows a set number a day, so the rare ones stay rare: one Frost Lily, one Blackiron Ore and one Old Steel a day, their two homes taking turns"
@@ -9587,6 +9595,10 @@ msgstr "Odo passe au bazar : nourriture, articles divers, et il achète toujou
 #: assets/data/changelog.json
 msgid "Odo sells a Tin Lantern for 40 gold: carried in the hand away from the shield, its glass cold by day and lit at night, it brings your own pool of light back"
 msgstr "Odo vend une Lanterne en fer-blanc pour 40 pièces d'or : portée à la main, du côté opposé au bouclier, sa vitre froide le jour et allumée la nuit, elle vous rend votre propre halo de lumière"
+
+#: assets/data/changelog.json
+msgid "Odo sells a jewel case for your house: each ring, pendant and charm has its own place in the velvet, and their colours fall on the floor as a stained glass's do"
+msgstr "Odo vend un écrin pour votre maison : chaque bague, pendentif et talisman a sa place dans le velours, et leurs couleurs tombent sur le plancher comme celles d'un vitrail"
 
 #: assets/data/changelog.json
 msgid "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole sentences"
@@ -12909,6 +12921,10 @@ msgid "The night's fights stay under it, and the town's tune comes back once the
 msgstr "Les combats de la nuit se jouent dessous, et l'air de la ville revient une fois le feu éteint"
 
 #: assets/data/changelog.json
+msgid "The nine animals grow into what legends are made of: a fox with seven living flames, a bear with a forest on its back, a lion that wears the sun, an owl that carries the moon"
+msgstr "Les neuf animaux deviennent en grandissant ce dont on fait les légendes : un renard aux sept flammes vivantes, un ours qui porte une forêt, un lion coiffé du soleil, un hibou qui promène la lune"
+
+#: assets/data/changelog.json
 msgid "The north pays its way: Frostgate, the ice cave and Greyhold's foes now carry about twice the gold, and the Mirefen's mimics a little less"
 msgstr "Le nord paie enfin : les monstres de la Porte-Givre, de la grotte de glace et de Greyhold portent environ deux fois plus d'or, et les mimiques des Marais de Fange un peu moins"
 
@@ -14387,6 +14403,10 @@ msgstr "Vous marchez dans huit directions, chacune avec son dessin"
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
 msgstr "Votre héros, vos règles"
+
+#: assets/data/changelog.json
+msgid "Your animal has a page of its own: V, or its medallion beside yours. Its level, what is left before the next, its blow, its coat, its breath and its tricks are there, and its name can be changed"
+msgstr "Votre animal a sa page : V, ou son médaillon à côté du vôtre. On y voit son niveau, ce qu'il reste avant le suivant, ses coups, son pelage, son souffle, ses tours, et l'on peut y changer son nom"
 
 #: assets/data/changelog.json
 msgid "Your blows count again on a foe your cat has made bleed"
