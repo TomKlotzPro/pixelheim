@@ -2,7 +2,7 @@ class_name ForgeMade
 extends MapLayer
 ## areas: town rooms quest
 ## What was made at the forge with the hero's hand in it (Forging): each piece on its nail on
-## Hilda's wall, and the best of the week in her window in town, its price on a string.
+## Hilda's wall, and the best of the week in her window in town, on a red cloth, with its price.
 
 const HAMMER := Vector2i(4, 4)
 const ART := "hands_forge"
@@ -30,7 +30,7 @@ static func hang(view: MapView) -> void:
 		if best != "":
 			_put(view, "cloth", 0, WINDOW, STANDS)
 			_put(view, best + "_small", Forging.kept(best, hands), WINDOW, STANDS)
-			_put(view, "tag", 0, WINDOW + Vector2(6, 4), STANDS)
+			_put(view, "tag", 0, WINDOW + Vector2(3, 5), STANDS)
 		return
 	for i in Forging.PIECES.size():
 		var graded := Forging.kept(Forging.PIECES[i], hands)

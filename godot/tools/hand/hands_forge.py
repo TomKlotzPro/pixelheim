@@ -491,7 +491,8 @@ def ready():
 
 
 def tag():
-    l = Layer(5, 8); l.stamp(0, 0, '..s..\n..s..\n.ooo.\noaaao\noakko\noaaao\nobbbo\n.ooo.', {'s': '6a5a6a', 'o': LINE, 'a': 'f0e2c4', 'b': 'c9b18e', 'k': '8a6a5a'}); return l.image()
+    """Its price, on the cloth under it."""
+    l = Layer(4, 3); l.put(box(0, 0, 4, 3), 'd9c9a8'); l.put(box(0, 0, 3, 2), 'f2e8cf'); l.put({(1, 1)}, '5a4038'); return l.image()
 
 
 def cloth():
@@ -584,7 +585,7 @@ def pieces():
         'hilda': ([dusk(i) for i in body], (0, 0)), 'hilda_lit': ([warmed(i, 20, 106) for i in body], (0, 0)),
         'arm': ([dusk(i) for i in limbs], (0, 0)), 'arm_lit': ([warmed(i, 40, 112) for i in limbs], (0, 0)),
         'sledge': ([dusk(i, .2) for i in sledge()], (38, 72)), 'tongs': ([dusk(tongs(), .14)], (92, 18)), 'fire': (flames(), (0, 0)), 'embers': (embers(), (0, 0)),
-        'light': ([light()], (110, 65)), 'ready': ([ready()], (8, 29)), 'tag': ([tag()], (2, 0)), 'cloth': ([cloth()], (6, 5)), 'ring': ([ring()], (0, 0))}
+        'light': ([light()], (110, 65)), 'ready': ([ready()], (8, 29)), 'tag': ([tag()], (2, 3)), 'cloth': ([cloth()], (7, 5)), 'ring': ([ring()], (0, 0))}
     for i, r in enumerate((5, 9, 14, 20)): im = puff(r, 90 + i); out['puff_%d' % i] = ([im], (im.width // 2, im.height // 2))
     for name in IRONS:
         out[name] = ([made(name, g) for g in range(3)], (LONG // 2, 32)); out[name + '_hung'] = ([made(name, g, .44, 54, 32, True) for g in range(3)], (27, 16))

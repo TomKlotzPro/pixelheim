@@ -116,7 +116,7 @@ func _fill_the_room() -> void:
 	var day := Gathering.day_of(GameState.world.steps)
 	var words: Dictionary = row["guests"]
 	var here := folk().map(func(who: Npc) -> String: return who.data["id"])
-	var village: Array = words.keys().filter(func(id: String) -> bool: return not id.begins_with("crowd_") and id != TOMAS and id not in here and Post.present(id, GameState.progression, GameState.settlement))
+	var village: Array = words.keys().filter(func(id: String) -> bool: return not id.begins_with("crowd_") and id != TOMAS and id not in here and _in_town(id))
 	if not village.is_empty():
 		village = village.slice(day % village.size()) + village.slice(0, day % village.size())
 	# Who stood about for the evening, or would come in by now, sits like everybody else.
@@ -132,7 +132,7 @@ func _fill_the_room() -> void:
 		var who := _on(chair)
 		if who == null:
 			var id: String = DOZER if i == Serving.FUSSY else ""
-			if i == Serving.FUSSY and Post.present(TOMAS, GameState.progression, GameState.settlement):
+			if i == Serving.FUSSY and _in_town(TOMAS):
 				id = TOMAS
 			elif id == "":
 				id = village.pop_front() if chair["face"] != "up" and not village.is_empty() else regulars.pop_front()
@@ -141,6 +141,12 @@ func _fill_the_room() -> void:
 	for dish: String in STOCK:
 		_lay(dish, STOCK[dish], COUNTERS)
 	seated = true
+
+
+## Whether villager `id` lives in the village by now.
+func _in_town(id: String) -> bool:
+	var lives: Dictionary = Post.spot(id, GameState.progression, GameState.settlement)
+	return Post.present(id, GameState.progression, GameState.settlement) and Catalog.place_name(lives["mapId"]) == Catalog.place_name(world.map.id)
 
 
 ## A dish on a table or a counter, sorted on that one's own line. The last round's mugs stay
@@ -173,6 +179,10 @@ func _sit(id: String, chair: Dictionary) -> Npc:
 # --- The work -------------------------------------------------------------------
 
 func _tick(delta: float) -> void:
+	# Out by the door with the apron on: it is given back, and nobody says a word.
+	if world.map.id != Hands.job("inn")["mapId"] or guests.any(func(who: Variant) -> bool: return not is_instance_valid(who)):
+		end(Afternoons.MISSED)
+		return
 	_carry(delta)
 	if not seated:
 		return
