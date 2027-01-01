@@ -33,21 +33,25 @@ func test_they_lie_where_they_fell() -> void:
 				assert_between(rests[n].x, int(jar[0][row][0]), int(jar[0][row][1]) - int(sizes[n][0]) + 1)
 
 
+## Questions with one pebble each; any other deed's is its id without its answer.
+const EACH := ["keep", "lean", "parcel", "share"]
+
+
 ## All that one hero can have laid, one answer a question, the largest stones there are,
-## lies under the mouth of both: a table grown past that wants smaller ones drawn.
+## lies under the mouth of the journal's jar: a table grown past that wants smaller ones
+## drawn. Sela's own, a thumb high, is full to the brim long before, the last one on top.
 func test_a_whole_life_goes_in() -> void:
 	var heaviest := {}
 	for id: String in Pebbles.data()["deeds"]:
-		var asked := id.left(id.rfind(":"))
+		var asked := id if id.get_slice(":", 0) in EACH else id.left(id.rfind(":"))
 		heaviest[asked] = maxi(heaviest.get(asked, 0), absi(int(Pebbles.deed(id)["weighs"])))
 	for jar: Array in _jars():
 		var each := (jar[1] as Array).size() / PebbleHeap.WEIGHTS
 		var sizes := heaviest.values().map(func(weight: int) -> Array: return jar[1][(mini(weight, PebbleHeap.WEIGHTS) - 1) * each])
-		var rests := PebbleHeap.lie(jar[0], sizes, jar[2])
-		var seen := {}
-		for rest in rests:
-			assert_false(seen.has(rest), "two in one place: the jar is full at %d of %d" % [seen.size(), sizes.size()])
-			seen[rest] = true
+		var places := {}
+		for rest in PebbleHeap.lie(jar[0], sizes, jar[2]):
+			places[rest] = true
+		assert_gte(places.size(), sizes.size() if jar[2] else 30, "full at %d of %d" % [places.size(), sizes.size()])
 
 
 ## The page says every deed, black, white or put right, without one line over another

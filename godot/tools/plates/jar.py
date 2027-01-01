@@ -21,7 +21,7 @@ BOW = [  # tied by Nell, so it is straight
 # light, its own, shade, deep, the line round it, its glint
 STONES = [('fffdf2', 'f4e8cf', 'd8c4a8', 'a78f88', '5e4648', 'ffffff'), ('77738f', '45405a', '2e283d', '1f1a2c', '120d1a', 'c4c6de'), ('cfcac8', 'a29da4', '7c7786', '5b5565', '352e3c', 'f0eeec')]
 # three of a size for each thing one may weigh: wide, high
-SIZES = [(12, 9), (13, 10), (11, 9), (15, 11), (17, 11), (14, 12), (20, 13), (18, 14), (17, 15)]
+SIZES = [(11, 8), (12, 9), (10, 8), (14, 10), (15, 10), (13, 11), (18, 12), (17, 13), (15, 13)]
 CELL, RING = (23, 18), (34, 29)
 
 
