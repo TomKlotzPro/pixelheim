@@ -61,16 +61,19 @@ func _rung(step: int, reached: bool) -> void:
 	BookSheet.say(journal.listed, called, Vector2(x, y + mark["name"][1]), _name_px(called), ink, true)
 	var lets := _lets(step)
 	var words: Array = lets.map(func(power: Dictionary) -> String: return power["word"])
-	# A picture, its word and a gap after it, each.
-	var rooms := func(px: int) -> float: return words.reduce(func(sum: float, word: String) -> float: return sum + Book.wide(word, px) + 21.0 * Book.PX, 0.0)
+	# A picture and its word each, closer together where a language says them at length.
+	var rooms := func(px: int) -> float: return words.reduce(func(sum: float, word: String) -> float: return sum + Book.wide(word, px) + 15.0 * Book.PX, 0.0)
+	var gaps := maxf(1.0, lets.size() - 1.0) * Book.PX
 	var fits := journal.sizes([16]) + [20, 19, 18, 17, 16]
-	var px: int = fits[maxi(0, fits.find_custom(func(size: int) -> bool: return rooms.call(size) <= room + 5.0 * Book.PX))]
+	var fit := fits.find_custom(func(size: int) -> bool: return rooms.call(size) + 6.0 * gaps <= room)
+	var px: int = fits[fit]
+	var gap := clampf((room - rooms.call(px)) / gaps, 2.0, 6.0)
 	if step == 0:
 		_passing_through(x, y + mark["may"] - 1.0)
 	for power: Dictionary in lets:
 		journal.art.stamp(journal.listed, "journal/may" + drawn, [x + 6.0, y + mark["may"]], Standing.powers().find(power))
 		BookSheet.say(journal.listed, power["word"], Vector2(x + 15.0, y + mark["may"]), px, ink)
-		x += 21.0 + Book.wide(power["word"], px) / Book.PX
+		x += 15.0 + gap + Book.wide(power["word"], px) / Book.PX
 	var press := journal.press_on(journal.listed, [mark["hung"][0] - 10.0, y - 17.0, JournalScreen.LEFT_ENDS - mark["hung"][0] + 10.0, mark["row"]], journal.choose.bind(step))
 	press.mouse_entered.connect(func() -> void:
 		if not Touch.enabled() and journal.selected != step:
