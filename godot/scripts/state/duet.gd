@@ -106,7 +106,7 @@ static func today(state: GameStateScript) -> int:
 
 
 ## Whether the village has nothing else on: a banquet, a fête, a night of the story's.
-static func _free(state: GameStateScript) -> bool:
+static func quiet(state: GameStateScript) -> bool:
 	return state.progression.prologue == Prologue.DONE and state.progression.bells == Bells.NONE and not state.holdings.festival_on() \
 		and Banquet.coming(state).get("day", -1) != today(state) and Banquet.last(state).get("day", -1) != today(state) \
 		and Almanac.feast(state.progression, state.settlement, today(state)) == ""
@@ -118,8 +118,8 @@ static func thursday(state: GameStateScript) -> bool:
 	var first := int(Tales.kept(ID, "sang", state, -1))
 	var since := today(state) - first
 	if first < 0:
-		return Tales.beat(ID, state).get("id", "") == "evening" and _free(state)
-	return since >= 0 and since % 7 == 0 and _free(state)
+		return Tales.beat(ID, state).get("id", "") == "evening" and quiet(state)
+	return since >= 0 and since % 7 == 0 and quiet(state)
 
 
 static func singing(state: GameStateScript) -> bool:
@@ -128,7 +128,7 @@ static func singing(state: GameStateScript) -> bool:
 
 ## Whether they argue before the playhouse this evening: every other one, once told.
 static func arguing(state: GameStateScript) -> bool:
-	return Tales.told(ID, state) and today(state) % 2 == 0 and not thursday(state) and _free(state)
+	return Tales.told(ID, state) and today(state) % 2 == 0 and not thursday(state) and quiet(state)
 
 
 ## What they want settled today.

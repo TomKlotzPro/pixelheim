@@ -15,7 +15,7 @@ func flags_after() -> String:
 
 
 func layers() -> Dictionary[String, MapLayer]:
-	return {"hands": HandsThings.new(), "forge_made": ForgeMade.new()}
+	return {"hands": HandsThings.new(), "forge_made": ForgeMade.new(), "quay_pile": QuayPile.new()}
 
 
 static func playing(world: World) -> HandJob:
@@ -26,8 +26,20 @@ func needs(state: Node) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for row: Dictionary in Hands.jobs():
 		if Hands.there(row["id"], state) and not Hands.lent(row["id"], state) and Post.reachable(row["who"], state.progression, state.settlement, state.world.discovered):
-			out.append({"id": "hand:" + row["id"], "kind": "hand", "who": row["who"], "says": row["says"], "pays": Hands.pays(row["id"], Afternoons.GOOD, state), "worth": Needs.worth("hand"), "taken": false})
+			var need := {"id": "hand:" + row["id"], "kind": "hand", "who": row["who"], "says": row["says"], "pays": Hands.pays(row["id"], Afternoons.GOOD, state), "worth": Needs.worth("hand"), "taken": false}
+			if row.has("stands"):
+				need.merge({"mapId": row["mapId"], "cell": Vector2i(int(row["stands"]["x"]), int(row["stands"]["y"]))})
+			out.append(need)
 	return out
+
+
+## Whose thing lies away from where they live stands by it all that day.
+func placed(folk: Array, map_id: String) -> Array:
+	for row: Dictionary in Hands.jobs():
+		if row.has("stands") and row["mapId"] == map_id and Hands.there(row["id"], GameState):
+			folk = folk.map(func(npc: Dictionary) -> Dictionary:
+				return npc if npc["id"] != row["who"] else npc.merged(row["stands"], true).merged({"wander": false, "evening": {}}, true))
+	return folk
 
 
 func lead(world: World) -> Dictionary:
@@ -35,10 +47,10 @@ func lead(world: World) -> Dictionary:
 	return job.lead() if job != null and not job.over else {}
 
 
-## The job whose thing lies on `cell`, "" for none.
+## The job whose thing lies on `cell` or under the hero's feet, "" for none.
 func _at(world: World, cell: Vector2i) -> String:
 	for row: Dictionary in Hands.jobs():
-		if HandsThings.spot(row["id"], world.map) == cell and Hands.there(row["id"], GameState):
+		if HandsThings.spot(row["id"], world.map) in [cell, world.player_cell] and Hands.there(row["id"], GameState):
 			return row["id"]
 	return ""
 
@@ -49,7 +61,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 		var target := job.target() if not job.over else Rect2()
 		return target if target.has_area() else null
 	var id := _at(world, cell)
-	return Rect2(Vector2(cell) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE)) if id != "" else null
+	return Rect2(Vector2(HandsThings.spot(id, world.map)) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE)) if id != "" else null
 
 
 func interact(world: World, cell: Vector2i) -> bool:
