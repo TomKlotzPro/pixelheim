@@ -282,8 +282,8 @@ def small(kind):
 
 
 def chosen():
-    """The hole one is thinking of: a lit frame, and a red ribbon from its corner."""
-    w, h = INNER[0] + 8, INNER[1] + 8; l = Layer(w, h); inner = box(4, 4, w - 8, h - 8)
+    """The hole one is thinking of: a lit frame, off the names above and below it."""
+    w, h = INNER[0] + 8, INNER[1] + 3; l = Layer(w, h); inner = box(4, 4, w - 8, h - 8)
     a, b = grown(inner, 1), box(1, 1, w - 2, h - 2); l.put(b - inner, 'f4c65e'); l.put(a - inner, '8a4a34'); l.put(box(0, 0, w, h) - b, LINE); l.put({q for q in b - a if q[0] < 3 or q[1] < 3}, 'fff0b4'); l.put({q for q in b - a if q[0] > w - 4 or q[1] > h - 4}, 'c98a3c')
     return l.image()
 
@@ -298,7 +298,7 @@ def ready():
 
 def pieces():
     out = {'pip': ([pip(*q) for q in (('calm', 'calm'), ('side', 'set'), ('glad', 'smile'), ('shut', 'set'), ('up', 'down'))], (0, 63)), 'sack': ([sack(i) for i in range(4)], (0, 91)),
-           'dove': ([dove(0), dove(1), dove(2), dove(0, 1)], (22, 38)), 'you': ([bag()], (0, 0)), 'chosen': ([chosen()], (4, 4)), 'postmark': ([postmark()], (0, 0)), 'ready': ([ready()], (12, 25))}
+           'dove': ([dove(0), dove(1), dove(2), dove(0, 1)], (22, 38)), 'you': ([bag()], (0, 0)), 'chosen': ([chosen()], (4, 1)), 'postmark': ([postmark()], (0, 0)), 'ready': ([ready()], (12, 25))}
     for k in PAPERS: out['paper_' + k] = ([paper(k)], (0, 0)); out['small_' + k] = (small(k), (17, 20))
     for k in 'flour soot ring paw drops cheese blot thread petal wax feather coin folds goose'.split(): out['mark_' + k] = ([mark(k)], (0, 0))
     for k in (*STAMPS, 'goose'): out['stamp_' + k] = ([stamp(k)], (0, 0))
