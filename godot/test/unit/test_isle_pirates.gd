@@ -38,7 +38,7 @@ func test_the_isle_is_walked_all_over() -> void:
 			assert_true(sea.is_walkable(PortSlippersLayer.at(PortSlippersLayer.COURT.position + Vector2i(x, y))))
 	var blocked := PortSlippersLayer._blocked()
 	for who: String in PIRATES:
-		var npc: Dictionary = Catalog.one(Npcs.people(), who)
+		var npc := Npcs.by_id(who, [])
 		var at := Vector2i(int(npc["x"]), int(npc["y"]))
 		assert_true(sea.is_walkable(at) and at not in blocked, "%s stands on open ground" % who)
 	# From the pier to the box behind the houses, with everything in its place.
