@@ -309,14 +309,14 @@ func follow(index: int) -> void:
 		GameState.mark_dirty()
 		followed = Journal.followed(GameState.progression, GameState.settlement, GameState.pack.items, CrownDay.lead(GameState))
 		journal.map.fill_slip()
-		_tell_hud()
+		tell_hud()
 		Sound.play("ui_open")
 	journal.choose(index, false)
 
 
 ## The HUD looks again now - the Next line, the arrow, the map's
 ## goal - rather than at its next half-second. A test's stand-in has none.
-func _tell_hud() -> void:
+func tell_hud() -> void:
 	var world := journal.get_parent() as World
 	if world != null and world.hud != null:
 		world.hud.next.look_again()

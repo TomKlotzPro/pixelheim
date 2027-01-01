@@ -14,7 +14,7 @@ letters | --map town journal --tab letters | open=journal_screen read=2 letterop
 # One letter open at a time, the one on the road first; W and S open the
 # others. Before any, there's no page to fill; once all five are home, the last.
 letters-back | --map town journal --tab letters --keys w,w | open=journal_screen read=2 letteropen=1/5 | quest story screen
-letters-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --keys q,d | open=journal_screen read=5 letteropen=5/5 | quest story screen
+letters-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --keys q,d,d | open=journal_screen read=5 letteropen=5/5 | quest story screen
 # The journal opens on what to do now, for a new hero, midway and after the
 # credits; E there leaves it followed.
 journal-new | --map town --town-tier 0 --keys q,e,esc --lang en | open=none nextsays=Ask Sela.* | quest story screen

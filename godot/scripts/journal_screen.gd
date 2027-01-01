@@ -1,10 +1,11 @@
 class_name JournalScreen
 extends BookPage
 ## areas: quest
-## The journal, seven pages of the courier's book, a ribbon each. The ribbons,
+## The journal, eight pages of the courier's book, a ribbon each. The ribbons,
 ## the keys, the choice and the page's layers are here; each page fills them:
 ## - Quests: the hero's map of the story and what to do next (JournalMap), the
 ##   open threads and the chosen one's card (JournalQuests);
+## - People: who could use the hero today (JournalPeople);
 ## - Letters: Maren's five (JournalLetters);
 ## - Post: the box on the square and the pieces carried and delivered
 ##   (JournalPost);
@@ -16,8 +17,8 @@ extends BookPage
 ## are the size the drawn pages leave them (assets/ui/book/journal.json,
 ## letters.json); Large reading text has marks of its own.
 
-const TABS := ["quests", "letters", "post", "book", "reign", "finds", "feats"]
-const TAB_NAMES := {"quests": "Quests", "letters": "Letters", "post": "Post", "book": "Postmarks", "reign": "Reign", "finds": "Finds", "feats": "Feats"}
+const TABS := ["quests", "people", "letters", "post", "book", "reign", "finds", "feats"]
+const TAB_NAMES := {"quests": "Quests", "people": "People", "letters": "Letters", "post": "Post", "book": "Postmarks", "reign": "Reign", "finds": "Finds", "feats": "Feats"}
 ## The pages the journal had before, as the harness's --tab still names them.
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 const CREAM := Color("fff6df")
@@ -33,6 +34,7 @@ const RIGHT_ENDS := 408.0
 var tab := "quests"
 var map := JournalMap.new(self)
 var quests := JournalQuests.new(self)
+var people := JournalPeople.new(self)
 var letters := JournalLetters.new(self)
 var post := JournalPost.new(self)
 var postmarks := JournalPostmarks.new(self)
@@ -104,7 +106,7 @@ func _command(event: InputEvent) -> Callable:
 			"quests", "post":
 				if count() > 1:
 					return choose.bind(clampi(selected + by, 0, count() - 1) if held or tab == "post" else wrapi(selected + by, 0, count()))
-			"letters":
+			"letters", "people":
 				if count() > 1:
 					return choose.bind(clampi(selected + by, 0, count() - 1))
 			"book":
@@ -116,6 +118,8 @@ func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("interact"):
 		if tab == "quests" and quests.can_follow():
 			return quests.follow.bind(selected)
+		if tab == "people" and people.can_follow():
+			return people.follow
 		if tab == "letters" and leaves() > 1:
 			return turn.bind(1)
 		if tab == "post" and not Postcards.kept().is_empty():
@@ -138,10 +142,18 @@ func _switch(by: int) -> void:
 	_switch_to(shown[wrapi(shown.find(tab) + by, 0, shown.size())])
 
 
-## The tabs this hero has: the Post's and the courier's book's once it's
-## open, the reign's once they're crowned.
+## The tabs this hero has: the people's once the Night of Ash is over, the Post's
+## and the courier's book's once it's open, the reign's once they're crowned.
 func _tabs() -> Array:
-	return TABS.filter(func(id: String) -> bool: return GameState.has_seen(Crowning.CROWNED) if id == "reign" else id not in ["post", "book"] or GameState.posting.is_open())
+	return TABS.filter(func(id: String) -> bool:
+		match id:
+			"people":
+				return GameState.progression.prologue == Prologue.DONE
+			"post", "book":
+				return GameState.posting.is_open()
+			"reign":
+				return GameState.has_seen(Crowning.CROWNED)
+		return true)
 
 
 func _switch_to(id: String) -> void:
@@ -171,6 +183,8 @@ func _show() -> void:
 	match tab:
 		"quests":
 			quests.fill()
+		"people":
+			people.fill()
 		"letters":
 			letters.fill()
 		"post":
@@ -225,10 +239,10 @@ func _ribbons() -> void:
 func set_footer() -> void:
 	var line := "{key:move_left}/{key:move_right}  tabs      {key:journal} / Esc  close"
 	match tab:
-		"quests":
-			if quests.can_follow():
+		"quests", "people":
+			if quests.can_follow() if tab == "quests" else people.can_follow():
 				line = "{key:interact}  follow      " + line
-			if quests.rows.size() > 1:
+			if count() > 1:
 				line = "{key:move_up}/{key:move_down}  choose      " + line
 		"feats", "finds", "reign":
 			if leaves() > 1:
@@ -257,6 +271,7 @@ func _hands_changed() -> void:
 func choose(index: int, reveal := true) -> void:
 	if index < 0 or index >= count():
 		return
+	var leaf_was := leaf
 	selected = index
 	leaf = 0
 	match tab:
@@ -268,6 +283,11 @@ func choose(index: int, reveal := true) -> void:
 				quests.show_card()
 			else:
 				post.show_piece()
+		"people":
+			if people.leaf() != leaf_was:
+				people.show_leaf()
+			else:
+				people.show_chosen()
 		"letters":
 			letters.show_tin()
 			letters.show_letter()
@@ -282,6 +302,8 @@ func leaves() -> int:
 	match tab:
 		"letters":
 			return 2 if large and selected < pages.size() and pages[selected]["delivered"] else 1
+		"people":
+			return people.leaves.size()
 		"reign":
 			return ceili(float(pages.size()) / reign.room())
 		"feats", "finds":
@@ -290,6 +312,10 @@ func leaves() -> int:
 
 
 func turn(by: int) -> void:
+	if tab == "people":
+		Sound.play("ui_page")
+		choose(people.first_of(by))
+		return
 	leaf = wrapi(leaf + by, 0, leaves()) if tab == "letters" else clampi(leaf + by, 0, leaves() - 1)
 	Sound.play("ui_page")
 	if tab == "letters":

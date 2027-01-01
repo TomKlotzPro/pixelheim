@@ -41,11 +41,40 @@ static func worth(kind: String) -> int:
 ## Where need `id` leads (Bearing's form); {} once nobody has it any more.
 static func lead(id: String, state: GameStateScript) -> Dictionary:
 	var need := by_id(id, state)
-	if need.is_empty():
-		return {}
-	var out := Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"]) if need.has("cell") \
+	return {} if need.is_empty() else _leads(need, state).merged({"row": KEY + id})
+
+
+static func _leads(need: Dictionary, state: GameStateScript) -> Dictionary:
+	return Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"]) if need.has("cell") \
 		else Bearing.at_person(need["says"], need["says"], need["who"], state.progression, state.settlement)
-	return out.merged({"row": KEY + id})
+
+
+## The day's as the journal shows them, each with the map it is on (`at`) and how many
+## doors away that is (`far`): what is under way first, then what each person wants
+## most and the best of each kind, so a page has a bit of everything and everybody.
+static func ranked(state: GameStateScript) -> Array[Dictionary]:
+	var far := Bearing.doors_from(state.world.map_id)
+	var out := today(state)
+	for need in out:
+		need["at"] = String(_leads(need, state)["map_id"])
+		need["far"] = far.get(need["at"], far.size())
+	out.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return _before(one, other, ["worth", "pays"], 1))
+	var times := {}
+	for need in out:
+		for key: String in ["who", "kind"]:
+			times[need[key]] = times.get(need[key], 0) + 1
+		need["turn"] = -1 if need["taken"] else maxi(times[need["who"]], times[need["kind"]])
+	out.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return _before(one, other, ["turn"], -1))
+	return out
+
+
+## Whether `one` comes before `other` by these, the greatest first (`most` 1) or the
+## least, and by its id where they are the same.
+static func _before(one: Dictionary, other: Dictionary, by: Array[String], most: int) -> bool:
+	for key in by:
+		if one[key] != other[key]:
+			return (one[key] > other[key]) == (most > 0)
+	return one["id"] < other["id"]
 
 
 ## An errand still to be taken from somebody the hero can reach.

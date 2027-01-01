@@ -902,6 +902,48 @@ def big_mark(img, place, struck=True):
     wash(img, AND(m, OR(over(noise(2.6, sum(map(ord, place))), 34), disc(x, y, 8))), ink, 0.88)
 
 
+# --- who needs the courier -------------------------------------------------------
+
+# The sky behind a face on its stamp, by where they live: the sky, its edge, the sun.
+SKIES = {"town": ("ecd6a0", "c39a58", "fbe3a4"), "saltmere": ("a9c6cc", "5f88a0", "d8e6dc"), "overworld": ("cbd3a0", "93a462", "eaebc0"), "mirefen": ("b9b6c6", "7d7496", "dcd6dc"),
+         "deepwood": ("a9ba92", "688258", "d6dcb4"), "blackiron": ("d2b494", "96704a", "efd6b0"), "greyhold": ("c2bcc0", "857d8c", "e4dcd4"), "frostgate": ("c6d9dd", "87a7b4", "eef2e6"), "morvax_forge": ("dfae86", "a5603c", "f7d29c")}
+
+
+def face_stamp(img, place):
+    """Somebody who needs the courier, on a stamp of their place's: its window at 42, 42, 32 by 32, is the game's to put their face in."""
+    sky, edge, sun = (hx(c) for c in SKIES[place])
+    m = poly([(40, 40), (75, 40), (75, 75), (40, 75)])
+    px = m.load()
+    for i in range(1, 35, 3):  # its teeth, all round
+        for x, y in ((40 + i, 40), (40 + i, 75), (40, 40 + i), (75, 40 + i)):
+            px[x, y] = 0
+    put(img, shift(m, 1, 1), hx("b99a62"))
+    put(img, m, hx("fffdf2"))
+    pane = poly([(42, 42), (73, 42), (73, 73), (42, 73)])
+    put(img, pane, sky)
+    put(img, AND(disc(57, 58, 14.5), pane), sun)
+    put(img, SUB(pane, shrink(pane)), edge)
+
+
+NOTE = """
+.KKKKKKKKKK
+KWWWWWWWWPK
+KWWWWWWWPPK
+KwwwRRRwwwK
+KWWWRRqWPPK
+KWPPqqqPPwK
+KPPPPPPPwwK
+KKKKKKKKKK.
+"""
+
+
+def thank(img, n):
+    """`n` notes of thanks, each folded in three and shut with a dot of wax."""
+    for k in range(n):
+        lay(img, sprite(NOTE), 40 + 5 * k, 42 - 2 * k)
+
+
+
 def journal(out):
     page = Layers(out, "journal")
     shared(page)
@@ -959,6 +1001,13 @@ def journal(out):
         page.stamp("journal/reign_" + name, lambda i: postmark(i, 60, 60, rows.replace("#", "K"), ink, 8.4, 0.92, 9 + len(name)), (60, 60))
     page.stamp("journal/album_empty", lambda i: big_mark(i, "", False), (60, 60))
     page.stamp("journal/album_chosen", lambda i: stroke(i, [(60 + (20.5 + a / 200) * math.cos(math.radians(a - 100)), 60 + (19.5 + a / 200) * math.sin(math.radians(a - 100))) for a in range(0, 396, 6)], LAMP, n=3), (60, 60))
+    for place in SKIES:
+        page.stamp("journal/face_" + place, lambda i: face_stamp(i, place), (42, 42))
+    page.stamp("journal/person_lit", lambda i: wash(i, AND(poly([(41, 40), (226, 40), (228, 42), (228, 74), (226, 76), (41, 76), (39, 74), (39, 42)]), over(noise(5, 88), 30)), hx("fff8e2"), 0.95), (40, 40), [6, 6, 6, 6])
+    page.stamp("journal/over_leaf", lambda i: dots(i, [(40, 57), (41, 58), (42, 59), (43, 60), (42, 61), (41, 62), (40, 63)], FADED), (43, 60))
+    page.stamp("journal/back_leaf", lambda i: dots(i, [(43, 57), (42, 58), (41, 59), (40, 60), (41, 61), (42, 62), (43, 63)], FADED), (40, 60))
+    page.strip("journal/thanks", [lambda i, n=n: thank(i, n) for n in (1, 2, 3)], (40, 46))
+    page.stamp("journal/coin", lambda i: coin(i, 44, 44), (40, 44))
     page.save(JOURNAL)
 
 
@@ -1013,6 +1062,9 @@ JOURNAL = {
     "postmarks": {"count": [80, 14, 126, 8], "grid": [19, 28], "cell": [62, 60], "columns": 3, "rows": 3, "mark": [27, 22], "ring": [27, 22], "name": [0, 43, 60, 16],
                   "mark_at": [246, 52], "place": [290, 36, 118, 12], "dated": [290, 50, 118, 16], "post_for": [222, 82, 186, 16], "kept": [222, 102, 186, 34], "delivered": [222, 140, 186, 66]},
     "feats": {"columns": [[19, 30], [219, 28]], "size": [187, 36], "rows": 5, "medal": [1, 3], "name": [32, 3, 118, 9], "count": [154, 3, 32, 9], "line": [32, 12, 154, 14], "brings": [32, 26, 154, 8], "large": {"rows": 4, "size": [187, 45], "name": [32, 1, 114, 10], "count": [146, 1, 40, 10], "line": [32, 12, 154, 18]}},
+    "people": {"columns": [[19, 27], [222, 27]], "foot": 199, "heading": 11, "row": 37, "face": [11, 9, 32, 32], "pane": [2, 2], "bow": [3, 2], "pays": 7, "name": [44, 7], "says": [44, 15], "ring": [37, 7],
+               "over": [407, 205], "back": [19, 205], "skies": {"town": "town", "saltmere": "saltmere", "overworld": "overworld", "mirefen": "mirefen", "deepwood": "deepwood", "blackiron": "blackiron", "greyhold": "greyhold", "frostgate": "frostgate", "mountain_road": "morvax_forge"},
+               "empty": [40, 84, 142, 60], "large": {"heading": 14, "row": 45, "pays": 8, "name": [44, 8], "says": [44, 17], "ring": [37, 8]}},
     "reign": {"columns": [[19, 30], [219, 28]], "size": [187, 20], "rows": 9, "stamp": [10, 9], "name": [23, 1.5, 128, 9], "day": [152, 1.5, 34, 9], "line": [23, 9.5, 163, 8], "large": {"rows": 6, "size": [187, 30], "stamp": [10, 12], "name": [23, 2, 118, 10], "day": [140, 3, 46, 10], "line": [23, 13, 163, 10]}},
 }
 
