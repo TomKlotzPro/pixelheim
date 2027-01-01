@@ -26,8 +26,13 @@ static func on(state: GameStateScript) -> bool:
 	return WORK in Town.done_projects(state.settlement)
 
 
-## Where something waits for her, in the order she walks it: nowhere once today's round
-## is made.
+## Whether her first round is still to come: she makes that one whatever there is, for
+## whoever has just paid for it looks out for her.
+static func first(state: GameStateScript) -> bool:
+	return not state.settlement.takings.has("brought")
+
+
+## Where something waits for her, in no order: nowhere once today's round is made.
 static func stops(state: GameStateScript) -> Array[String]:
 	var out: Array[String] = []
 	if not on(state) or int(state.settlement.takings.get("day", -1)) == Gathering.day_of(state.world.steps):
@@ -35,7 +40,7 @@ static func stops(state: GameStateScript) -> Array[String]:
 	for stop: String in _said()["from"]:
 		var venture: Dictionary = state.holdings.investments().get("venture", {})
 		if not venture.is_empty() and Town.venture_ready(venture["at"], state.holdings.steps_now()) if stop == BANK \
-				else stop in state.settlement.properties and int(state.holdings.till(stop)["gold"]) > 0:
+				else stop in state.settlement.properties and (first(state) or int(state.holdings.till(stop)["gold"]) > 0):
 			out.append(stop)
 	return out
 
@@ -84,8 +89,7 @@ static func leave(state: GameStateScript) -> void:
 ## From her hand to theirs: how much.
 static func hand_over(state: GameStateScript) -> int:
 	var gold := _pay("bag", state)
-	if gold > 0:
-		_put("brought", int(state.settlement.takings.get("brought", 0)) + 1, state)
+	_put("brought", int(state.settlement.takings.get("brought", 0)) + signi(gold), state)
 	return gold
 
 
@@ -113,6 +117,8 @@ static func _put(what: String, much: int, state: GameStateScript) -> void:
 ## one short of a round one is more than she can let pass.
 static func line(gold: int, state: GameStateScript) -> String:
 	var said := _said()
+	if gold == 0:
+		return said["nothing"]
 	var turn := int(state.settlement.takings.get("brought", 0))
 	var found := state.has_seen(Npcs.said_id("coin_found"))
 	if gold % 10 == 9 and turn % 2 == 1:

@@ -1064,7 +1064,7 @@
     ]
   },
   "takings": {
-    "about": "Prudence's round of the hero's businesses (Takings), once they have paid for her satchel (the work `clerk_round`): every morning before `hour` she empties `from`, in that order, the caravan's gold at the bank first, and brings it to them, or leaves it on their doormat. `lines`: what she says as she hands over %d, one a morning; `found`: the same once she has found THE coin; `later`: after a week of it, most mornings; `short` and `found_short`: a sum one short of a round one. `labels`: what is written on the purse she leaves, `both` with the hero's share of the village in it.",
+    "about": "Prudence's round of the hero's businesses (Takings), once they have paid for her satchel (the work `clerk_round`): every morning before `hour` she empties `from`, in that order, the caravan's gold at the bank first, and brings it to them, or leaves it on their doormat. `lines`: what she says as she hands over %d, one a morning; `found`: the same once she has found THE coin; `later`: after a week of it, most mornings; `short` and `found_short`: a sum one short of a round one; `nothing`: her first round, if no till had anything in it yet. `labels`: what is written on the purse she leaves, `both` with the hero's share of the village in it.",
     "from": ["bank", "town_smith", "town_shop", "town_alchemist"],
     "hour": 12,
     "lines": [
@@ -1082,6 +1082,7 @@
     "later": ["%d.", "%d. All there.", "%d. Good morning."],
     "short": "%d. One short of a round number. I've looked everywhere.",
     "found_short": "%d. One short of a round number. I find I can live with it.",
+    "nothing": "Nothing yet. I looked in every till twice.",
     "labels": [
       "On the label: \"Your tills: %d. You were out. I knocked eleven times.\"",
       "On the label: \"%d, from your tills. I waited four minutes. Then it was five.\"",

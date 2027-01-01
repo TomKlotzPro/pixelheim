@@ -8,14 +8,17 @@ extends Node
 ## to keep: this may end at any step of it, and not a coin is lost.
 
 const Regards := preload("res://scripts/features/regard/feature.gd")
+const Hands := preload("res://scripts/features/hands/feature.gd")
 const NODE := "clerk_round"
 const OUT := "prudence_out"
 const LADEN := "prudence_laden"
 ## The step before the counting house (town.json's City).
 const COUNTING_HOUSE := Vector2i(89, 10)
-## How often she looks where she is going, how long she is in at a door they see and how
-## long she takes through it, and how long the purse is held out before it is theirs.
+## How often she looks where she is going, before their eyes and out of them, how long she
+## is in at a door they see and how long she takes through it, and how long the purse is
+## held out before it is theirs.
 const LOOKS_S := 0.4
+const QUICK_S := 0.1
 const IN_S := 1.3
 const FADE_S := 0.25
 const HOLDS_S := 0.8
@@ -42,6 +45,7 @@ var _wait := 0.0
 var _still := 0.0
 var _feet := Vector2.ZERO
 var _stood := 0
+var _last := false
 
 
 static func of(world: World) -> ClerkRound:
@@ -98,13 +102,16 @@ func _physics_process(delta: float) -> void:
 	_wait -= delta
 	if _wait > 0.0:
 		return
-	_wait = LOOKS_S
+	_wait = LOOKS_S if _seen(who.cell) else QUICK_S
 	# They never stood still all morning: it waits for them at home after all.
 	if not over and at != "gives" and not Takings.morning(GameState):
 		leave(world)
 		_put_away()
 	match at:
 		"goes":
+			# (Her last door she keeps for when they can see her at it, unless they stand about.)
+			if _last and not _seen(who.cell) and not _seen(_step(stop)) and not _at_nothing():
+				return
 			if _there(_step(stop)):
 				_go_in()
 		"in":
@@ -155,8 +162,9 @@ func _there(to: Vector2i) -> bool:
 
 func _go_in() -> void:
 	at = "in"
-	if _seen(who.cell):
-		_wait = IN_S
+	if not _seen(who.cell):
+		return
+	_wait = IN_S
 	who.rest_face = "up"
 	who.look_to(Vector2i.UP)
 	_door()
@@ -170,8 +178,9 @@ func _come_out() -> void:
 		Takings.collect(stop, GameState)
 		called.append(stop)
 	_look(String(_before["sprite"]) if over else LADEN if Takings.bag(GameState) > 0 else OUT)
-	who.set_away(false, who.cell)
-	who.create_tween().tween_property(who, "modulate:a", 1.0, FADE_S)
+	if who.away:
+		who.set_away(false, who.cell)
+		who.create_tween().tween_property(who, "modulate:a", 1.0, FADE_S)
 	_door()
 	if over:
 		at = "back"
@@ -184,14 +193,18 @@ func _door() -> void:
 		Sound.play("door", true, 1.1, -8.0)
 
 
+## The nearest to the hero last: if they see her at one door, it is at that one.
 func _next() -> void:
-	var left := Takings.stops(GameState)
+	var left := Takings.stops(GameState).filter(func(place: String) -> bool: return place not in called)
 	if not left.is_empty():
+		var hero := world.player_cell
+		left.sort_custom(func(a: String, b: String) -> bool: return _step(a).distance_squared_to(hero) > _step(b).distance_squared_to(hero))
 		at = "goes"
 		stop = left[0]
+		_last = left.size() == 1
 		return
 	Takings.made(GameState)
-	if Takings.bag(GameState) == 0:
+	if Takings.bag(GameState) == 0 and not Takings.first(GameState):
 		_put_away()
 		return
 	at = "comes"
@@ -203,16 +216,21 @@ func _next() -> void:
 ## Nothing more to bring anybody: home, and the satchel on its hook.
 func _put_away() -> void:
 	over = true
+	_last = false
 	at = "goes"
 	stop = Takings.BANK
 	who.unmarked = false
 
 
-## Up to the hero, but never into a talk, a fight or a job: out of sight she waits for
-## a moment they stand about.
+## Whether the hero stands about: no talk, no fight and no job in hand.
+func _at_nothing() -> bool:
+	return _still >= STILL_S and world.player.can_act() and not world.player.attacking and not world.player.casting \
+			and world.player.carrying == null and Hands.playing(world) == null and not world.foes.in_fight() and not world.has_meta("gathering")
+
+
+## Up to the hero, once they stand about; until then she waits for it out of sight.
 func _come_up() -> void:
-	var idle := _still >= STILL_S and world.player.can_act() and not world.player.attacking and not world.player.casting \
-			and world.player.carrying == null and not world.foes.in_fight() and not world.has_meta("gathering")
+	var idle := _at_nothing()
 	if not _seen(who.cell) and not idle:
 		return
 	var beside := _beside_them()
@@ -223,8 +241,12 @@ func _come_up() -> void:
 	at = "gives"
 	_wait = HOLDS_S
 	who.gather_at = Npc.NOWHERE
-	var side := world.player.position - who.position
-	who.hold_out(Vector2i(signi(int(side.x)), 0) if absf(side.x) >= absf(side.y) else Vector2i(0, signi(int(side.y))))
+	var off := world.player.position - who.position
+	var side := Vector2i(signi(int(off.x)), 0) if absf(off.x) >= absf(off.y) else Vector2i(0, signi(int(off.y)))
+	if Takings.bag(GameState) > 0:
+		who.hold_out(side)
+	else:
+		who.look_to(side)
 	# (Her hand stays out: her own clock would have her at her work again.)
 	who.set_physics_process(false)
 	said = Takings.line(Takings.bag(GameState), GameState)
@@ -246,8 +268,9 @@ func _beside_them() -> Vector2i:
 
 func _give() -> void:
 	var gold := Takings.hand_over(GameState)
-	Sound.play("coin_gain")
-	world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO)
+	if gold > 0:
+		Sound.play("coin_gain")
+		world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO)
 	who.set_physics_process(true)
 	_look(OUT)
 	_put_away()

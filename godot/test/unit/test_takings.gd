@@ -9,8 +9,8 @@ const DAY := DayNight.DAY_CYCLE_STEPS
 var state: Node
 
 
-## A hero of the City at eight in the morning, two businesses theirs and her satchel paid
-## for.
+## A hero of the City at eight in the morning, two businesses theirs, her satchel paid
+## for and her first round behind her.
 func before_each() -> void:
 	state = autofree(GameStateScript.new())
 	state.new_game("Robin", "warrior")
@@ -21,6 +21,7 @@ func before_each() -> void:
 	for map_id: String in [SMITH, SHOP]:
 		state.holdings.till(map_id)
 	state.settlement.projects.assign(Town.projects_through(4) + [Takings.WORK])
+	state.settlement.takings = {"brought": 1}
 
 
 ## Eight in the morning of day `day`.
@@ -45,7 +46,7 @@ func test_offered_to_whoever_owns_a_till_in_her_town() -> void:
 func test_to_the_coin_and_once_a_morning() -> void:
 	assert_eq(Takings.stops(state), [] as Array[String], "no till has anything in it")
 	_wake(10)
-	assert_eq(Takings.stops(state), [SMITH, SHOP] as Array[String], "in her order")
+	assert_eq(Takings.stops(state), [SMITH, SHOP] as Array[String])
 	Takings.collect(SMITH, state)
 	assert_eq(Takings.stops(state), [SHOP] as Array[String])
 	Takings.collect(SHOP, state)
@@ -58,6 +59,17 @@ func test_to_the_coin_and_once_a_morning() -> void:
 	assert_eq(state.pack.gold, 1000 + due)
 	assert_false(Takings.due(state), "not another round today")
 	assert_eq(state.holdings.collect_till(SMITH), 0, "nor anything left by hand")
+
+
+## Paid for the day both tills were emptied: she comes all the same, once, to say so.
+func test_her_first_round_is_made_whatever_there_is() -> void:
+	state.settlement.takings.clear()
+	assert_eq(Takings.stops(state), [SMITH, SHOP] as Array[String], "two empty tills")
+	assert_eq(Takings.collect(SMITH, state) + Takings.collect(SHOP, state), 0)
+	assert_eq(Takings.line(Takings.bag(state), state), String(Town.takings()["nothing"]))
+	assert_eq(Takings.hand_over(state), 0)
+	assert_eq(state.pack.gold, 1000)
+	assert_eq(Takings.stops(state), [] as Array[String], "nothing in them is nowhere to go, from then on")
 
 
 func test_what_the_hero_took_by_hand_is_not_brought_again() -> void:
@@ -94,7 +106,7 @@ func test_a_round_cut_short_is_finished_or_left() -> void:
 func test_the_caravans_gold_comes_with_it() -> void:
 	state.holdings.investments()["venture"] = {"stake": 200, "at": state.holdings.steps_now()}
 	_wake(9 + ceili(float(Town.bank("ventureSteps")) / DAY))
-	assert_eq(Takings.stops(state)[0], Takings.BANK)
+	assert_has(Takings.stops(state), Takings.BANK)
 	var outcome := Town.venture_outcome(200, int(state.holdings.investments()["venture"]["at"]))
 	assert_eq(Takings.collect(Takings.BANK, state), int(outcome["payout"]))
 	assert_eq(state.holdings.collect_venture(), {}, "not at Mirelle's any more")
@@ -117,6 +129,7 @@ func test_she_never_says_the_same_two_mornings_running() -> void:
 
 
 func test_a_save_from_before_her_satchel_loads() -> void:
+	state.settlement.takings.clear()
 	var kept := {}
 	state.settlement.write_into(kept)
 	assert_false(kept.has("takings"), "nothing to keep before her first round")

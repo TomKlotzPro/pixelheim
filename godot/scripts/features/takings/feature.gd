@@ -3,7 +3,7 @@ extends Feature
 ## Whoever goes round the hero's businesses for them (Takings): every morning Prudence
 ## empties the tills before their eyes and brings them the purse (ClerkRound), or leaves
 ## it on their doormat (PurseThings) if they aren't about. `--takings 3` has her satchel
-## paid for and three purses brought already; the report's takings=.
+## paid for and three purses brought already (0: her first round is to come); the report's takings=.
 
 func flags_after() -> String:
 	return "--share"
@@ -18,8 +18,7 @@ func every_second(world: World) -> void:
 	if ClerkRound.of(world) != null or not Takings.due(GameState):
 		return
 	# In a room of the village's they will be out again before noon.
-	if Takings.morning(GameState) and Catalog.place_name(world.map.id) == Catalog.place_name("town") \
-			and (world.map.id != "town" or ClerkRound.begin(world)):
+	if Takings.morning(GameState) and (RoomArt.in_village(world.map.id) or world.map.id == "town" and ClerkRound.begin(world)):
 		return
 	ClerkRound.leave(world)
 
@@ -34,7 +33,11 @@ func before_first_map(flags: HarnessFlags) -> void:
 		return
 	var said := flags.value("--takings").split(":")
 	GameState.settlement.projects.assign(Town.done_projects(GameState.settlement) + [Takings.WORK])
-	GameState.settlement.takings = {"day": Gathering.day_of(GameState.world.steps) - 1, "brought": int(said[0]), "mat": int(said[1]) if said.size() > 1 else 0}
+	GameState.settlement.takings = {"day": Gathering.day_of(GameState.world.steps) - 1}
+	if int(said[0]) > 0:
+		GameState.settlement.takings["brought"] = int(said[0])
+	if said.size() > 1:
+		GameState.settlement.takings["mat"] = int(said[1])
 
 
 # --- The report's fields, by name ---------------------------------------------
@@ -44,7 +47,7 @@ func field_takings(report: HarnessReport) -> String:
 		return ""
 	var on := ClerkRound.of(report.world)
 	return "%s; called at %s; bag %d; mat %d; brought %d%s" % [
-		"at home" if on == null else "%s %s as %s" % [on.at, on.stop, on.who.data["sprite"]],
+		"at home" if on == null else "%s %s as %s%s" % [on.at, on.stop, on.who.data["sprite"], " unseen" if on.who.away else ""],
 		" ".join(ClerkRound.called) if not ClerkRound.called.is_empty() else "nobody's",
 		Takings.bag(GameState), Takings.mat(GameState), int(GameState.settlement.takings.get("brought", 0)),
 		": " + ClerkRound.said if ClerkRound.said != "" else ""]
