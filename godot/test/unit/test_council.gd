@@ -128,3 +128,16 @@ func test_a_banquet_is_signed_for_before_the_crown_too() -> void:
 	assert_true(screen._info().begins_with("Tonight at seven: the Village Supper."), screen._info())
 	_press(&"move_right")
 	assert_eq(screen.tab, CouncilScreen.TABLE)
+
+
+## Each signature has the crown's seal come down on its card, and the next is
+## signed without waiting for it.
+func test_a_signature_is_sealed_and_keeps_nobody_waiting() -> void:
+	_table(9500)
+	_press(&"interact")
+	_press(&"interact")
+	assert_eq(screen._signed, 1)
+	assert_true(screen.rows[screen.selected].get("done", false))
+	_press(&"move_down")
+	_press(&"interact")
+	assert_eq(screen._signed, 2, "at once")
