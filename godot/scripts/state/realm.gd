@@ -137,7 +137,7 @@ static func blocker(entry: Dictionary, state: GameStateScript) -> String:
 	if is_free(entry["id"], state.settlement):
 		return Text.t("Already free.")
 	if not out(state.settlement).is_empty():
-		return Text.t("The company is out already.")
+		return Text.t("The company is out already.") if Standing.may("company", state.progression, state.settlement) else Text.t("The guard is out already.")
 	if not Standing.may("camps" if entry["alone"] else "company", state.progression, state.settlement):
 		return Text.t("Too many of them for a small guard. The boss of Pixelheim can send a whole company.")
 	var lead := Guard.one(entry["lead"])
