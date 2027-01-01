@@ -8,6 +8,9 @@ extends Feature
 ## Where they have it put, beside them: behind their shoulder first, out of the way.
 const BESIDE: Array[Vector2i] = [Vector2i(1, -1), Vector2i(-1, -1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(0, -1), Vector2i(0, 1)]
 
+## How high over its foot the arrow stands, in pixels: clear of a goose's neck.
+const OVER_IT := 20
+
 
 func flags_after() -> String:
 	return "--thanks"
@@ -19,6 +22,16 @@ func layers() -> Dictionary[String, MapLayer]:
 
 func needs(state: Node) -> Array[Dictionary]:
 	return Loads.needs(state)
+
+
+## What got down leads to itself till it is caught: with the basket empty the line went
+## on about the hen, and nobody could tell her from the square's own.
+func lead(world: World) -> Dictionary:
+	var road := LoadRoad.of(world)
+	if road == null or not OnBack.gone or not is_instance_valid(road.runaway):
+		return {}
+	var step := Text.t("It got down: walk into it")
+	return Bearing.at_place(step, step, world.map.id, Packs.cell_of(road.runaway.position)).merged({"place": "", "over": OVER_IT}, true)
 
 
 func every_second(world: World) -> void:
@@ -109,7 +122,7 @@ func _offer(world: World, id: String) -> void:
 	var row := Loads.row(id)
 	var to := Npcs.by_id(row["to"], [])
 	var place := String(Post.spot(row["to"], GameState.progression, GameState.settlement).get("mapId", ""))
-	var box := _says(row["from"], "%s\n%s" % [row["line"], Loads.doc()["waits"] % [to["name"], Text.mid(Catalog.place_name(place)), Loads.pays(id, GameState)]])
+	var box := _says(row["from"], "%s\n%s" % [row["line"], Loads.doc()["waits"] % [Text.mid(to["name"]), Text.mid(Catalog.place_name(place)), Loads.pays(id, GameState)]])
 	var full := Loads.on_back(GameState.post) != ""
 	box.choices = [Text.t("Take it"), Text.t("Not now")]
 	box.replies = [Loads.doc()["full"] if full else "", ""]
