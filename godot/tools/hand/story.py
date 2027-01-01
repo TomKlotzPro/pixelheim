@@ -55,6 +55,31 @@ RRoyWyoqqp.
     return done(c, 8)
 
 
+def scale_sunk(frame):
+    """The same one on the floor of the square's basin, left of the water that falls: its colours drowned, the warmth still along its ridge, and every
+    few seconds the light goes over it. It lies in the fountain's own pixels (things_yard.fountain): the two stand on one foot."""
+    c, yy, xx = canvas(72, 88)
+    c.map(19, 46, '''
+.....ooo.
+...ooRRQo
+..oRRQYQo
+.oRQQYQPo
+oRQQYQPPo
+oQPYPPPo.
+oQYPPoo..
+.ooo.....'''.split(), key(oxblood='.pPQRY', water='.o'))
+    c.c = np.where((c.c == C('water', 1)) & ((xx - 35) ** 2 / 17 ** 2 + (yy - 50) ** 2 / 100 >= .94), -1, c.c)   # its shadow stays in the water
+    ridge, body = c.c == C('oxblood', 5), np.isin(c.c, [C('oxblood', t) for t in range(1, 6)])
+    c.glow = np.where(ridge, C('ember', 4), np.where(c.c == C('oxblood', 4), C('ember', 2), c.glow))
+    k = frame % 12 // 2
+    over = (yy == (47, 48, 49, 50, 51, 52)[k]) & (xx > 20 + k % 3) & (xx < 23 + k % 3) & body                                    # a ripple crosses it
+    c.fill(over, 'water', 3); c.glow[over] = -1
+    for lag, tone in ((0, 4), (1, 3)):
+        m = body & (xx - 19 + (yy - 46) == 3 + (frame - lag) * 2) & (yy < 51)
+        c.fill(m, 'flame', tone); c.glow = np.where(m, C('flame', tone), c.glow)
+    return c
+
+
 def tams_ladle():
     """Black iron, its handle wrapped in sailcloth: stood on its bowl."""
     c, yy, xx = canvas(15, 18)
@@ -168,5 +193,5 @@ def beam_fallen():
 
 
 if __name__ == '__main__':
-    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'lamp_crooked': lamp_crooked(), 'tams_ladle': tams_ladle(), 'lianes_lantern': lianes_lantern(),
+    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'scale_sunk': done([scale_sunk(f) for f in range(24)], 35, under=[35, 84]), 'lamp_crooked': lamp_crooked(), 'tams_ladle': tams_ladle(), 'lianes_lantern': lianes_lantern(),
                    'oskars_shield': oskars_shield(), 'marens_promise': marens_promise(), 'last_ingot': last_ingot(), 'beam_fallen': beam_fallen()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

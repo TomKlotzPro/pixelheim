@@ -55,10 +55,11 @@ func fund_project(project_id: String) -> String:
 
 
 ## Fafnyr's scale in the fountain (PIX-253 step 9): he leaves it in the
-## basin as he goes free at the end of the Night of Bells, and the fountain
-## stands - the masons had the rest of it ready long since - as if funded:
-## its stop on the town's tour, and the Town once its age is whole. Nothing
-## when it stands already. Returns the line, "" for none.
+## basin as he goes free at the end of the Night of Bells, where it lies from
+## then on (PropsLayer.sink_scale). Nobody had paid for the fountain yet: it
+## stands for the scale - the masons had the rest of it ready long since - as
+## if funded, its stop on the town's tour, and the Town once its age is whole.
+## Nothing when it stands already. Returns the line, "" for none.
 func scale_in_fountain() -> String:
 	var project_id := String(Bells.data()["fountain"])
 	if project_built(project_id):

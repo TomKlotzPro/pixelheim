@@ -503,6 +503,11 @@ func play_reveals(redraws := false) -> void:
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
 				stops.append(Standing.stop(int(key)))
+			"road":
+				stops.append(Standing.road(key))
+			"scale":
+				var sunk: Dictionary = Bells.data()["sunk"]
+				stops.append({"at": MapView.center(Town.square()), "line": String(sunk["line"]), "detail": String(sunk["detail"])})
 			"crown":
 				var crown := CrownScene.new(world)
 				var egg := EggScene.new(world)
@@ -557,14 +562,23 @@ func play_reveals(redraws := false) -> void:
 
 
 ## The village has a new name for the courier (Standing): told last on the
-## tour, by day, when there are people about to hear it.
+## tour, by day, when there are people about to hear it; then each road it
+## opens that the story hadn't (Gates).
 func note_standing() -> void:
 	var earned := Standing.earned(GameState.settlement)
 	if earned <= Standing.told(GameState.progression.story_seen) or not _square_is_free():
 		return
+	var shut := Gates.all().filter(_is_shut)
 	for step in range(1, earned + 1):
 		GameState.mark_seen(Standing.seen_id(step))
 	GameState.reveals.append("standing:%d" % earned)
+	for gate: Dictionary in shut:
+		if not _is_shut(gate):
+			GameState.reveals.append("road:%s" % gate["id"])
+
+
+func _is_shut(gate: Dictionary) -> bool:
+	return not Gates.is_open(gate, GameState.progression, GameState.settlement, GameState.world.discovered)
 
 
 ## Everybody waits before their door with a crown (Crowning), last on the tour

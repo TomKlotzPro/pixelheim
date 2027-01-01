@@ -70,3 +70,10 @@ static func stop(step: int) -> Dictionary:
 		"line": String(name["said"]), "sound": "town_grows",
 		"detail": String(name["housed"] if name.has("housed") and Crowning.lives_in_castle(GameState.settlement) else name["word"]),
 	}
+
+
+## The stop after it, everybody still there: a road the new name opens (Gates).
+static func road(gate_id: String) -> Dictionary:
+	var there := stop(1)
+	var named: Dictionary = Gates.by_id(gate_id)["named"]
+	return {"at": there["at"], "view": there["view"], "line": String(named["line"]), "detail": String(named["detail"])}
