@@ -84,4 +84,4 @@ func _bot() -> void:
 		if walk_to(at(45, 31), 20.0):
 			set_meta("round", true)
 	else:
-		walk_to(at(TO.x, TO.y), 20.0)
+		walk_to(at(TO.x, TO.y), 4.0)

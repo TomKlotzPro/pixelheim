@@ -17,3 +17,5 @@ afternoon-asked | --map town --at 40,31 --town-tier 4 --house-tier 4 --day 3 --h
 afternoon-word | --map town --at 45,31 --town-tier 4 --house-tier 4 --day 3 --hour 15:00 --seen standing:4,ending_stay,first_lamp --afternoon song:noon --keys w,e,e,e,1,e,wait,wait --lang en | afternoon=song:noon.done.good;.here.* | town
 afternoon-later | --map town --at 40,31 --town-tier 4 --house-tier 4 --day 3 --hour 10:00 --seen standing:4,ending_stay,first_lamp --afternoon goose:ban --wait 1 --lang en | afternoon=goose:ban.later;.here.nobody | town
 afternoon-told | --map town --at 40,31 --town-tier 4 --house-tier 4 --day 3 --hour 15:00 --seen standing:4,ending_stay,first_lamp --afternoon goose:ban,told --wait 1 --lang en | afternoon=goose:ban.done;.here.* | town
+# Nobody came: by half past seven it is over, and everybody is home.
+afternoon-gone | --map town --at 40,31 --town-tier 4 --house-tier 4 --day 3 --hour 19:30 --seen standing:4,ending_stay,first_lamp --afternoon goose:ban --wait 1 --lang en | afternoon=goose:ban.later;.here.nobody | town

@@ -31,7 +31,8 @@ func _tick(delta: float) -> void:
 	for wheel: AnimatedSprite2D in wheels.duplicate():
 		wheel.position.x -= float(wheel.get_meta("pace")) * delta
 		wheel.offset.y = -WorldArt.foot("afternoon", "wheel").y - absf(sin(wheel.position.x * 0.09)) * 3.0
-		if (wheel.position - hero()).abs() < Vector2(12, 10) and wheel.position.x > hero().x - 8.0:
+		var off := wheel.position - hero()
+		if off.x < 12.0 and off.x > -8.0 and absf(off.y) < 10.0:
 			stopped += 1
 			wheels.erase(wheel)
 			Sound.play("cheese_thud")
