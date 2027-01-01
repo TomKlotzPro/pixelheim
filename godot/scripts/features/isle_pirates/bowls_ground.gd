@@ -26,8 +26,10 @@ var score: Array[int] = [0, 0]
 var _rack: Array[Node2D] = []
 ## Over the balls till a first game is played, as over anybody with a word for the hero.
 var _asks: Sprite2D
-## Seconds ashore before whoever is to be the partner calls across.
-var _calls_in := 1.6
+## Seconds ashore before whoever is to be the partner calls across: the isle's name read.
+var _calls_in := 2.8
+## The map it is laid on: the Offing's is drawn beside Saltmere too.
+var _on := ""
 
 
 ## Laid over `on` of `view`'s cells in `art`, its slate standing on `board`, for those of
@@ -38,6 +40,7 @@ func lay(view: MapView, on: Rect2i, art: String, board: Vector2i, players: Array
 	add_to_group("decor")
 	y_sort_enabled = true
 	cells = on
+	_on = String(view.data.id)
 	rows = players
 	position = Vector2(on.position * TILE)
 	var flat := WorldArt.sprite(ART, art)
@@ -80,9 +83,10 @@ func lay(view: MapView, on: Rect2i, art: String, board: Vector2i, players: Array
 
 ## Nobody who lands here knows yet that they are the one who was missing.
 func _process(delta: float) -> void:
-	if _asks == null or world == null or world.map == null:
+	if _asks == null or world == null or world.map == null or world.map.id != _on:
 		return
-	_asks.visible = game == null and not _by_rack(world.player_cell)
+	# Nor under the key's own plate.
+	_asks.visible = game == null and not GameState.has_seen("bowls:played") and not (_by_rack(world.player_cell) or _by_rack(world.interaction.facing_cell()))
 	if _calls_in <= 0.0 or world.player.aloft or Screen.holds() > 0 or not cells.grow(7).has_point(world.player_cell):
 		return
 	_calls_in -= delta

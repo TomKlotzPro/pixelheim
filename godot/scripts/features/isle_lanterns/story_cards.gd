@@ -84,7 +84,7 @@ func _open() -> void:
 		arrow.rotation = PI / 2.0 if side == 0 else -PI / 2.0
 		arrow.scale = Vector2.ONE * PX
 		arrow.z_index = 30
-		add_child(arrow)
+		_hand.add_child(arrow)
 		_more.append(arrow)
 	_deal()
 	# Their hail the first time; what they ask for always.

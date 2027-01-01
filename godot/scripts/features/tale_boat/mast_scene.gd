@@ -161,7 +161,7 @@ func lead() -> Dictionary:
 	var title: String = Tales.by_id(TaleBoat.ID)["title"]
 	for i in _folk.size():
 		if not walk.folk[i]["done"] and not walk.folk[i]["hushed"] and not walk.folk[i]["loud"]:
-			return Bearing.at_place(title, Text.t("Run ahead and hush them, or duck: %s") % Controls.key_label(Controls.key_for("dodge", GameState.settings.bindings)),
+			return Bearing.at_place(title, Text.t("Run ahead and hush them, or duck: %s") % Controls.say("{key:dodge}"),
 					"saltmere", Packs.cell_of(_folk[i].position))
 	return Bearing.at_place(title, Text.t("See the mast to the jetty"), "saltmere", Packs.cell_of(bearer.position))
 
