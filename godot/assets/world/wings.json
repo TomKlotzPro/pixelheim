@@ -1,0 +1,19 @@
+{
+  "alchemist_2": {"at": [0, 0, 432, 208], "frames": 1, "foot": [216, 207], "room": [27, 12], "look": "home_mended"},
+  "bench_apprentice": {"at": [418, 416, 38, 45], "frames": 1, "foot": [19, 44], "cells": [2, 1], "flame": [9, 15]},
+  "buckets": {"at": [456, 416, 28, 44], "frames": 1, "foot": [14, 43], "cells": [1, 1]},
+  "coal_bin": {"at": [732, 416, 22, 30], "frames": 1, "foot": [11, 29], "cells": [1, 1]},
+  "counter_lanterns": {"at": [348, 416, 70, 47], "frames": 1, "foot": [35, 46], "cells": [4, 1], "flame": [23, 13], "through": true},
+  "forge_hearth_2": {"at": [0, 416, 56, 60], "frames": 4, "foot": [28, 59], "cells": [3, 1], "burns": "hearth", "flame": [26, 36], "smoke": [27, 4]},
+  "glass_wall_vex": {"at": [538, 416, 98, 34], "frames": 1, "foot": [49, 33], "hung": true, "cells": [6, 0], "panes": [1, 2, 74, 21], "shafts": [13, 37, 61], "reach": 84, "moon": true},
+  "oddities": {"at": [224, 416, 54, 51], "frames": 1, "foot": [27, 50], "cells": [3, 1]},
+  "plant_great": {"at": [816, 208, 40, 61], "frames": 1, "foot": [20, 60], "cells": [1, 1]},
+  "post_oak": {"at": [432, 208, 32, 62], "frames": 4, "foot": [16, 61], "cells": [1, 1], "flame": [24, 27]},
+  "post_oak_ivy": {"at": [560, 208, 32, 62], "frames": 4, "foot": [16, 61], "cells": [1, 1], "flame": [24, 27]},
+  "post_pier": {"at": [688, 208, 32, 62], "frames": 4, "foot": [16, 61], "cells": [1, 1], "flame": [24, 28]},
+  "rack_finished": {"at": [484, 416, 54, 43], "frames": 1, "foot": [27, 42], "cells": [3, 1]},
+  "shelf_rail": {"at": [278, 416, 70, 49], "frames": 1, "foot": [35, 48], "cells": [4, 1]},
+  "shop_2": {"at": [432, 0, 432, 208], "frames": 1, "foot": [216, 207], "room": [27, 12], "look": "shop"},
+  "smith_2": {"at": [0, 208, 432, 208], "frames": 1, "foot": [216, 207], "room": [27, 12], "look": "stone"},
+  "still_small": {"at": [636, 416, 24, 33], "frames": 4, "foot": [12, 32], "cells": [1, 1], "burns": "fire", "flame": [9, 27]}
+}

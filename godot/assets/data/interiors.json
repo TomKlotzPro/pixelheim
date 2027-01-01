@@ -111,6 +111,41 @@
       ["crates_stack", 17, 9]
     ]
   },
+  "town_shop@2": {
+    "shell": "shop_2",
+    "sheet": "wings",
+    "grown_from": "town_shop",
+    "yard": {
+      "land": "grass",
+      "paving": {"2": "gravel", "3": "cobbles"},
+      "things": [
+        ["crates_stack", 0.7, 3.7],
+        ["crate_open", -0.6, 4.1],
+        ["sacks", 0.3, 5.9],
+        ["handcart", -1.4, 8.6],
+        ["barrel_apples", 27.0, 3.4],
+        ["barrel", 28.2, 3.8],
+        ["cart", 28.9, 7.7],
+        ["crate", 26.8, 9.6],
+        ["bush_2", 30.0, 10.4],
+        ["bush_1", -2.7, 11.0],
+        ["flowerbed_yellow", 6.6, 12.1],
+        ["flowerbed_red_2", 10.6, 12.1],
+        ["signpost", 12.6, 13.5]
+      ]
+    },
+    "pieces": [
+      ["window", 23, 0, 6],
+      ["shelf_rail", 19, 2],
+      ["crate", 23, 2],
+      ["barrel", 24, 2],
+      ["counter_lanterns", 21, 5],
+      ["post_oak", 18, 9],
+      ["crates_stack", 19, 9, 4],
+      ["buckets", 20, 9, 6],
+      ["oddities", 22, 9]
+    ]
+  },
   "town_smith": {
     "shell": "smith",
     "yard": {
@@ -158,6 +193,41 @@
       ["bench", 11, 9],
       ["barrel", 16, 9, -4],
       ["crate", 17, 9]
+    ]
+  },
+  "town_smith@2": {
+    "shell": "smith_2",
+    "sheet": "wings",
+    "grown_from": "town_smith",
+    "yard": {
+      "land": "grass",
+      "paving": {"2": "gravel", "4": "cobbles"},
+      "things": [
+        ["woodpile", -0.4, 3.9],
+        ["chopping_block", -2.2, 5.4],
+        ["barrel", 0.7, 6.4],
+        ["grindstone", -0.3, 9.4],
+        ["trough", 28.0, 3.4],
+        ["anvil", 27.1, 6.0],
+        ["wheelbarrow", 28.4, 8.6],
+        ["stump_1", 30.2, 6.4],
+        ["bush_3", -2.9, 11.2],
+        ["tubs", 11.4, 13.4],
+        ["bucket", 12.8, 13.1],
+        ["bush_1", 30.2, 11.2]
+      ]
+    },
+    "pieces": [
+      ["window_stone", 23, 0, 8],
+      ["forge_hearth_2", 20, 2],
+      ["grindstone", 24, 2, -4],
+      ["anvil_in", 21, 4, 4],
+      ["quench_tub", 20, 4, 2],
+      ["bench_apprentice", 23, 6],
+      ["stool", 23, 7, 8],
+      ["post_pier", 18, 9],
+      ["rack_finished", 20, 9],
+      ["coal_bin", 24, 9]
     ]
   },
   "town_alchemist": {
@@ -212,6 +282,44 @@
       ["herb_trough_3", 13, 9],
       ["pot_2", 15, 9, 2],
       ["plant_1", 17, 9]
+    ]
+  },
+  "town_alchemist@2": {
+    "shell": "alchemist_2",
+    "sheet": "wings",
+    "grown_from": "town_alchemist",
+    "yard": {
+      "land": "grass",
+      "paving": {"2": "gravel", "4": "cobbles"},
+      "things": [
+        ["beehive", 0.4, 3.4],
+        ["beehive", -1.3, 4.4],
+        ["beehive", -2.8, 3.2],
+        ["flower_lilac_1", 0.2, 5.2],
+        ["flower_blue_1", -1.6, 6.2],
+        ["fern_1", -1.6, 9.2],
+        ["mushroom_1", 0.4, 8.0],
+        ["mushroom_3", 0.9, 8.5],
+        ["planter_2", 27.0, 3.4],
+        ["planter_3", 28.2, 3.4],
+        ["planter", 27.6, 5.4],
+        ["flower_lilac_2", 29.4, 5.4],
+        ["fern_2", 29.6, 9.2],
+        ["bush_berry", 27.8, 9.4],
+        ["flowerbed_blue", 6.6, 12.1],
+        ["flowerbed_blue_2", 10.6, 12.1],
+        ["sundial", 12.6, 13.3]
+      ]
+    },
+    "pieces": [
+      ["glass_wall_vex", 19, 0],
+      ["herb_trough_1", 19, 2],
+      ["herb_trough_2", 21, 2],
+      ["plant_great", 24, 2],
+      ["herb_bed", 19, 5],
+      ["post_oak_ivy", 18, 9],
+      ["potting_table", 20, 9],
+      ["still_small", 24, 9]
     ]
   },
   "town_hall": {
