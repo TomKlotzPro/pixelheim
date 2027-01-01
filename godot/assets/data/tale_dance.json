@@ -41,7 +41,7 @@
       "do": "own",
       "with": "greyhold_ulla",
       "text": "Meet Ulla on the square after dark",
-      "hint": "She'll be standing by the fountain as if it might attack. Loras has the tune. He has promised not to have any words.",
+      "hint": "She'll be standing on the square as if it might attack. Loras has the tune. He has promised not to have any words.",
       "at": {"mapId": "town", "cell": [41, 28]},
       "hours": [20, 4]
     },

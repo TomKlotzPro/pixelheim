@@ -36,7 +36,7 @@
     {"thing": "the last ingot home", "needs": {"kind": "hunted", "named": "seam_warden"}, "words": "(?i)five marks|blackiron ingot|seam warden", "fine": []},
     {"thing": "the Hollow Captain at rest", "needs": {"kind": "hunted", "named": "hollow_captain"}, "words": "(?i)oskar's shield|hollow captain", "fine": ["The Hollow Captain calls his watch"]},
     {"thing": "Rimefang warm, and Liane's lantern home", "needs": {"kind": "hunted", "named": "rimefang"}, "words": "(?i)liane's (lantern|lamp|light)|rimefang", "fine": ["Beside Rimefang's bed"]},
-    {"thing": "Maren's letters carried", "needs": {"kind": "delivered", "questId": "letter_wenna"}, "words": "(?i)five letters|fifty years late|maren's courier", "fine": ["The bars go up, fifty years late", "Grandfather was fifty years late"]},
+    {"thing": "Maren's letters carried", "needs": {"kind": "delivered", "questId": "letter_wenna"}, "words": "(?i)five letters|fifty years late|maren's courier", "fine": ["The bars go up, fifty years late", "Grandfather was fifty years late", "Fifty years late off his watch"]},
     {"thing": "the first lamp lit", "needs": {"kind": "seen", "sceneId": "first_lamp"}, "words": "(?i)first lamp|hollow king", "fine": []},
     {"thing": "Old Wenna in the village", "needs": {"kind": "settler", "settlerId": "saltmere_wenna"}, "where": "^(npcs|homes_|crowd|tale_|town)", "words": "Wenna", "fine": []},
     {"thing": "Old Pell in the village", "needs": {"kind": "settler", "settlerId": "mines_pell"}, "where": "^(npcs|homes_|crowd|tale_|town)", "words": "Pell\\b", "fine": ["Mason Pell"]},

@@ -172,6 +172,22 @@ func test_a_crown_and_a_country_while_the_dragon_sleeps() -> void:
 	assert_eq(_lies(state), [] as Array[String])
 
 
+## One of Maren's letters carried before the others, to its keepsake and its
+## people home: a name in the village opens every road.
+func test_any_of_the_letters_first() -> void:
+	for letter: Dictionary in Letters.all():
+		for age in range(1, Town.MAX_TIER + 1):
+			var state := _state(age)
+			state.mark_seen(Letters.scene_id())
+			state.progression.quests[letter["id"]] = {"progress": 1, "done": true}
+			for relic: Dictionary in Relics.all():
+				if relic["itemId"] == letter["keepsake"]:
+					state.progression.hunted.append(relic["named"])
+			assert_eq(state.progression.hunted.size(), 1)
+			state.holdings.come_home(true)
+			assert_eq(_lies(state), [] as Array[String], "%s alone, age %d" % [letter["id"], age])
+
+
 ## The other way round: the story alone, to its very end, and nobody has had the
 ## time to build more than the Hamlet (the fountain is the scale's).
 func test_the_whole_story_and_only_a_hamlet() -> void:

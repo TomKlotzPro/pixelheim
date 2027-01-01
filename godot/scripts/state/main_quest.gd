@@ -212,6 +212,7 @@ static func _is_past(index: int, step: Dictionary, reach: Dictionary) -> bool:
 	return index < reach.get(0, -1)
 
 
+## The same of a step by its id.
 static func passed(step_id: String, progression: ProgressionState, settlement: SettlementState) -> bool:
 	var all := steps()
 	var index := all.find_custom(func(entry: Dictionary) -> bool: return entry["id"] == step_id)
