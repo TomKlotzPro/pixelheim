@@ -28,6 +28,7 @@ const IDS := [
 	"lamp",
 	"last_bucket",
 	"leaning_house",
+	"pirates",
 	"play",
 ]
 ## What the story ledger, and the journal's thread, call a tale.

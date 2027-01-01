@@ -22,7 +22,7 @@ const ISLES := {
 
 	"turtle": {"at": Vector2i(22, 10), "size": Vector2i(34, 26), "name": "The Turtle", "landings": [Vector2i(38, 30), Vector2i(38, 14)]},
 
-	"pirates": {"at": Vector2i(4, 52), "size": Vector2i(34, 26), "name": "Cutlass Cay", "landings": [Vector2i(21, 71), Vector2i(20, 57)]},
+	"pirates": {"at": Vector2i(4, 52), "size": Vector2i(34, 26), "name": "Port Slippers", "landings": [Vector2i(17, 76), Vector2i(20, 55)]},
 
 	"drowned": {"at": Vector2i(62, 56), "size": Vector2i(34, 26), "name": "The Drowned Isle", "landings": [Vector2i(78, 76), Vector2i(78, 61)]},
 

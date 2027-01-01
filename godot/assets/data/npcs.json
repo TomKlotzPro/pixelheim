@@ -2007,6 +2007,87 @@
       ]
     },
     {
+      "id": "pirate_agatha",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 15,
+      "y": 64,
+      "sprite": "pirate_agatha",
+      "name": "Black Agatha",
+      "wander": false,
+      "face": "down",
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "isle_pirates:slippers"},
+          "lines": ["Somebody's been trying on slippers. Did they fit? I'm asking for six people.", "One eye. And that one's guessing. It guessed your size."]
+        }
+      ],
+      "lines": ["Terror of the southern seas, retired. Mind the geraniums.", "One eye. And that one's guessing."]
+    },
+    {
+      "id": "pirate_bastien",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 15,
+      "y": 71,
+      "sprite": "pirate_bastien",
+      "name": "Silent Bastien",
+      "wander": false,
+      "face": "up",
+      "lines": [
+        "They call me Silent Bastien. I was asleep when they chose it. I've been explaining ever since. So, my uncle...",
+        "I don't like to go on. Anyway, where was I? The whale. The FIRST whale."
+      ]
+    },
+    {
+      "id": "pirate_fingers",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 11,
+      "y": 71,
+      "sprite": "pirate_fingers",
+      "name": "Two-Fingers",
+      "wander": false,
+      "face": "up",
+      "lines": ["Ten of them. Count. \"Two fingers\" was what I ordered, at the bar. Names stick.", "I'd play with you. I've nothing on until I die."]
+    },
+    {
+      "id": "pirate_hugh",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 28,
+      "y": 71,
+      "sprite": "pirate_hugh",
+      "name": "Gentle Hugh",
+      "wander": false,
+      "face": "up",
+      "lines": ["I did the boarding. I always knocked.", "Would you like some soup? It's only loud when it boils."]
+    },
+    {
+      "id": "pirate_odile",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 24,
+      "y": 64,
+      "sprite": "pirate_odile",
+      "name": "Odile the Exact",
+      "wander": false,
+      "face": "down",
+      "lines": ["I was the navigator. We were going to the Spice Islands. ...I don't wish to discuss it.", "Seven paces by three. I did say roughly."]
+    },
+    {
+      "id": "pirate_noll",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 27,
+      "y": 64,
+      "sprite": "pirate_noll",
+      "name": "Old Noll",
+      "wander": false,
+      "face": "down",
+      "lines": ["Seven to... Hm? Who's winning? What year?", "I keep the score. I keep it somewhere. It'll turn up."]
+    },
+    {
       "id": "saltmere_hob",
       "about": "PIX-623: one of Fenwick's five red cloaks, home on the coast once his secret is kept (fenwick_locket's `spare`); he writes to Fenwick (post.json's `north_stair`).",
       "when": {"kind": "choice", "questId": "fenwick_locket", "option": "spare"},
