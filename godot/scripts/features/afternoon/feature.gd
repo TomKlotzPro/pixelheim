@@ -278,7 +278,8 @@ func step_afternoon(h: Harness) -> void:
 	var play := start(h.world, "court:" + asked[0], "bot" in asked)
 	if "bot" in asked:
 		var till := GameClock.played() + 130.0
-		Engine.time_scale = 3.0
+		# (What is a matter of a tenth of a second isn't hurried.)
+		Engine.time_scale = 1.0 if play is AfternoonBeat or play is AfternoonCarry else 3.0
 		while is_instance_valid(play) and not play.over and GameClock.played() < till:
 			await h.get_tree().physics_frame
 		await h.get_tree().create_timer(2.5).timeout

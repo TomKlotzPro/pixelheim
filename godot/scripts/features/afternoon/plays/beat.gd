@@ -101,5 +101,5 @@ func _spark(how: float) -> void:
 
 
 func _bot() -> void:
-	if walk_to(at(ANVIL.x, ANVIL.y + 2), 3.0) and not _mine and _struck == 2 and _since >= beat() * 2.0:
+	if walk_to(at(ANVIL.x, ANVIL.y + 3), 5.0) and not _mine and _struck == 2 and _since >= beat() * 2.0:
 		press()

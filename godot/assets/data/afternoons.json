@@ -281,7 +281,7 @@
     "court:anvil:mattress": {
       "title": "Hilda has found the mattress",
       "step": "Strike the anvil with Hilda",
-      "at": [62, 18],
+      "at": [62, 19],
       "do": "beat",
       "folk": [
         {"who": "smith", "x": 63, "y": 18, "face": "left"},

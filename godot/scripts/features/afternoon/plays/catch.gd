@@ -7,7 +7,7 @@ extends AfternoonPlay
 
 const EAST := 111.0
 const WEST := 92.0
-const ROWS := [19.7, 20.5, 21.3]
+const ROWS := [19.5, 20.5, 21.5]
 ## When each comes and along which row.
 const COMES := [[0.6, 1], [2.9, 0], [5.0, 2], [7.0, 1], [8.9, 0], [10.6, 2], [11.5, 0], [13.6, 1], [14.5, 2], [16.4, 0], [17.6, 2], [19.4, 1]]
 const FIRST := 62.0
@@ -32,7 +32,7 @@ func _tick(delta: float) -> void:
 		wheel.position.x -= float(wheel.get_meta("pace")) * delta
 		wheel.offset.y = -WorldArt.foot("afternoon", "wheel").y - absf(sin(wheel.position.x * 0.09)) * 3.0
 		var off := wheel.position - hero()
-		if off.x < 12.0 and off.x > -8.0 and absf(off.y) < 10.0:
+		if off.x < 12.0 and off.x > -8.0 and absf(off.y) < 8.5:
 			stopped += 1
 			wheels.erase(wheel)
 			Sound.play("cheese_thud")
