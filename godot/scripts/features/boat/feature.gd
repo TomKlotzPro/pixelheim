@@ -24,12 +24,14 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 
 ## Hers to take out now; with somebody waiting for a lesson, a word with them first
-## (features/tale_boat). What the hero faces goes before her: whoever stands there (Mute
-## Bastien, by his jetty), and the ground that itches, under the oar (features/isle_turtle).
+## (features/tale_boat). What the hero has turned to goes before her, moored as she may be
+## anywhere: whoever stands there (Mute Bastien, by his jetty), and what an isle has there
+## (the ground that itches, a crate a puffin may be in).
 static func _gets_in(world: World, cell: Vector2i) -> bool:
 	return is_instance_valid(Boat.here) and Boat.here.in_reach() and TaleBoat.boards(GameState) \
 			and not Tales.at(TaleBoat.ID, "lesson", GameState) and world.folk.beside().get("cell") != cell \
-			and not (Turtle.beat(GameState) == "itch" and world.map.afoot.get(cell, false))
+			and not Features.all().any(func(isle: Feature) -> bool: return isle.folder.get_file().begins_with("isle_") \
+				and isle.prompt_at(world, cell) != null and isle.prompt_at(world, Things.NOWHERE) == null)
 
 
 func interact(world: World, cell: Vector2i) -> bool:
