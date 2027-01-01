@@ -4,9 +4,9 @@ lost-met | --map offing --at 100,27 --day 3 --hour 11:00 --tale isle_letters --w
 # A wave puts some down, and walking over the sand picks them up.
 lost-picked | --map offing --at 90,31 --day 3 --hour 11:00 --tale isle_letters:round --lost wave:8 --walk r,r,r,r,r,r,r,r,r,r,r,r | lost=tide:arms\.[1-6]:.* open=none | travel story
 # Six in hand: one on the scale, its basket named wrong, and the first bag for it.
-lost-weighed | --map offing --at 100,27 --day 3 --hour 11:00 --tale isle_letters:round --lost arms:6 --walk u --keys e,wait,down,wait,e,wait,e,wait,wait,e,wait,e,wait,e,wait | lost=carry:arms\.0:bag\..+:done\.0 tracked=tale:isle_letters open=none | travel story
+lost-weighed | --map offing --at 100,27 --day 3 --hour 11:00 --tale isle_letters:round --lost arms:6 --walk u --keys e,wait,down,wait,e,wait,e,wait,wait,e,wait,e,wait | lost=carry:arms\.0:bag\..+:done\.0 tracked=tale:isle_letters open=none | travel story
 # Left half-way through the weighing, all six are still in hand.
-lost-left | --map offing --at 100,27 --day 3 --hour 11:00 --tale isle_letters:round --lost arms:6 --walk u --keys esc,wait | lost=tide:arms\.6:bag\.:done\.0 open=none | travel story
+lost-left | --map offing --at 100,27 --day 3 --hour 11:00 --tale isle_letters:round --lost arms:6 --walk u --keys e,wait,esc,wait | lost=tide:arms\.6:bag\.:done\.0 open=none | travel story
 # At the door: whom it is for knows it, and it is theirs once heard out.
 lost-delivered | --map saltmere --at 30,20 --day 3 --hour 11:00 --tale isle_letters:round --lost bag:fog --talk-to saltmere_ola --keys e,wait,e,wait | lost=tomorrow:arms\.0:bag\.:done\.1 open=none | travel story
 # The last word is the hero's own, and the sail is stamped.
