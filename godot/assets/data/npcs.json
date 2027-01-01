@@ -104,7 +104,7 @@
     },
     {
       "id": "shrine_keeper",
-      "about": "PIX-331: the shrine's keeper, who makes a hero forget (Skills.FORGETTER): the skills bought, for their points back (PIX-86's rule and price), or the training, every stat point spent, for the hero's level in gold a point; the first time of each is on the shrine. Talking to her ends on the question (`forgetting`: `ask`, or `askFree` while a first time is left).",
+      "about": "PIX-331: the shrine's keeper, who makes a hero forget (Skills.FORGETTER): the skills bought, for their points back (PIX-86's rule and price), or the training, every stat point spent, for the hero's level in gold a point; the first time of each is on the shrine. Talking to her ends on the question (`forgetting`: `ask`, or `askFree` while a first time is left); who she is, she says once, then one of `days` a day, unless she has news.",
       "mapId": "town",
       "x": 8,
       "y": 6,
@@ -142,7 +142,17 @@
         "desk:bees:stay": "They hum a little flat. I've decided not to mention it.",
         "desk:bees:home": "It's quiet again. (She listens.) ...It's a bit too quiet."
       },
-      "forgetting": {"ask": "What would you put down, courier?", "askFree": "What would you put down, courier? The first time is on the shrine."},
+      "forgetting": {
+        "ask": "What would you put down, courier?",
+        "askFree": "What would you put down, courier? The first time is on the shrine.",
+        "days": [
+          "I swept the same step twice this morning. It had it coming.",
+          "Somebody left an umbrella up here. Or a grudge shaped like one. I've hung it up.",
+          "It hummed a new note today. We've agreed not to make a fuss.",
+          "A man came up to put down his mother-in-law. I said things, not people.",
+          "I forget what I came out for. It can't have been heavy."
+        ]
+      },
       "seasonLines": {
         "spring": [
           "Something's coming up behind the shrine. Either I planted it or I buried it. We'll see.",
