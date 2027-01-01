@@ -8,6 +8,8 @@ duet-given | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale du
 duet-said | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,wait,e,wait,e,wait,e,wait | duet=said,said;.to.gudrun:carried;.* open=none | town story
 duet-meant | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,wait,e,wait,e,wait,e,wait | duet=said,meant;.to.gudrun:carried;.* open=none | town story
 duet-made | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,down,wait,e,wait,e,wait,e,wait | duet=said,made;.to.gudrun:carried;.* open=none | town story
+# A save written between two of them: the message in hand is still in hand, and the next is hers.
+duet-resumed | --load res://test/fixtures/duet_resume.json --day 3 --hour 11:00 --lang en --keys a,wait,e,wait,down,wait,e,wait,e,wait,e,wait | duet=said,made,said;.to.auberon:carried;.* open=none | town story save
 # The last word out: the avenue, in a quarrel or in a laugh, skipped or not, leads to the evening.
 duet-street-cross | --map town --town-tier 4 --at 104,21 --day 3 --hour 15:00 --tale duet:ask=yes --duet said,said,said,made,made,made --lang en --wait 5 | open=reveal_screen tour=Auberon:.It's.a.MAG.* | town story
 duet-street-laugh | --map town --town-tier 4 --at 104,21 --day 3 --hour 15:00 --tale duet:ask=yes --duet made,made,said,said,meant,made --lang en --wait 5 | open=reveal_screen tour=Gudrun:.“He.can't.* | town story

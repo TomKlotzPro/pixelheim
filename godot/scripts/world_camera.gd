@@ -538,12 +538,12 @@ func fit_zoom() -> void:
 	_lag_shown = Vector2.INF
 
 
-func near() -> Vector2:
+func near(closer := 1.0) -> Vector2:
 	var scale := stretch()
 	# A phone's small screen still gets art pixels two screen pixels big
 	# (PIX-162): a hero you can see.
 	var least := 2.0 if Touch.enabled() else 1.0
-	return Vector2.ONE * maxf(least, roundf(ZOOM * scale)) / scale
+	return Vector2.ONE * maxf(least, roundf(ZOOM * closer * scale)) / scale
 
 
 ## Stood back (FAR), an art pixel a whole number of screen pixels there too.
