@@ -30,10 +30,10 @@ const STOCK := {"mug": Vector2(112, 54), "bowl": Vector2(150, 54), "cheese": Vec
 const COUNTERS := 65.5
 const WIDE := 416.0
 const AT_COUNTER := 21.0
-const AT_TABLE := 31.0
-## How the tray takes a change of pace, how soon it is still again, and what it forgives: stopping
+const AT_TABLE := 40.0
+## How the tray takes a change of way, how soon it is still again, and what it forgives: stopping
 ## and starting, not zigzags. A roll empties it.
-const PACE := 330.0
+const TURN := 0.29
 const STILL := 1.7
 const SWAY := 1.0
 const HEAD := Vector2(0, -23)
@@ -54,9 +54,9 @@ var toast: Variant = null
 var loaded := false
 var seated := false
 var _was := Vector2.ZERO
-var _last := Vector2.ZERO
 var _quiet := 0.0
 var _said := 0
+var _thanked: Array[Npc] = []
 
 
 static func spot(map: MapData) -> Vector2i:
@@ -75,7 +75,6 @@ func _begin() -> void:
 	serving = Serving.of_day(Gathering.day_of(GameState.world.steps), GameState.settlement.town_tier, SEATS.size())
 	_hands(true)
 	tree_exiting.connect(_hands.bind(false))
-	_last = hero()
 	Sound.play("equip")
 	# A moment of dark, and the room is full.
 	var dark := CanvasLayer.new()
@@ -103,6 +102,7 @@ func _hands(full: bool) -> void:
 		tray = Node2D.new()
 		tray.position = HEAD
 		world.player.add_child(tray)
+		tray.set_meta(&"holds_e", true)
 		world.player.carrying = tray
 		_lay_tray()
 	elif is_instance_valid(tray):
@@ -143,11 +143,17 @@ func _fill_the_room() -> void:
 	seated = true
 
 
-## A dish on a table or a counter, sorted on that one's own line.
-func _lay(dish: String, where: Vector2, on: float) -> Node2D:
-	var plate := thing(dish, Vector2(where.x, on), ART)
-	plate.get_node("sprite").position.y = where.y - on
+## A dish on a table or a counter, sorted on that one's own line. The last round's mugs stay
+## there after the work.
+func _lay(dish: String, where: Vector2, on: float) -> Sprite2D:
+	var plate := WorldArt.sprite(ART, dish)
+	plate.position = Vector2(where.x, on)
+	plate.offset.y += where.y - on
+	plate.add_to_group("decor")
+	world.actors.add_child(plate)
 	Relief.dress(plate, false)
+	if toast == null:
+		tree_exiting.connect(plate.queue_free)
 	return plate
 
 
@@ -262,11 +268,15 @@ func _chair() -> int:
 	var out := -1
 	var least := INF
 	for i: int in slips:
-		var off := hero().distance_to(Vector2(SEATS[i]["seat"][0], SEATS[i]["seat"][1] - 5))
-		if off < AT_TABLE and off - (14.0 if serving.wants(i).get("dish", "") in serving.tray else 0.0) < least:
-			least = off - (14.0 if serving.wants(i).get("dish", "") in serving.tray else 0.0)
+		if _off(i) < AT_TABLE and _off(i) - (14.0 if serving.wants(i).get("dish", "") in serving.tray else 0.0) < least:
+			least = _off(i) - (14.0 if serving.wants(i).get("dish", "") in serving.tray else 0.0)
 			out = i
 	return out
+
+
+## How far the hero is from chair `i`, a little nearer from above: their slip is there.
+func _off(i: int) -> float:
+	return ((hero() - Vector2(SEATS[i]["seat"][0], SEATS[i]["seat"][1] - 5)) * Vector2(1.0, 0.8)).length()
 
 
 func _dish() -> String:
@@ -316,7 +326,12 @@ func _serve(i: int) -> void:
 	match serving.serve(i):
 		Serving.RIGHT:
 			_lay_down(i, dish)
-			_word(who, row["words"]["better"] if i == Serving.FUSSY and dish == "bowl" else row["guests"].get(String(who.data["id"]).trim_prefix("inn_"), row["guests"].get(who.data["sprite"], "")))
+			# Each has one thing to say, and says it once.
+			if i == Serving.FUSSY and dish == "bowl":
+				_word(who, row["words"]["better"])
+			elif who not in _thanked:
+				_thanked.append(who)
+				_word(who, row["guests"].get(String(who.data["id"]).trim_prefix("inn_"), row["guests"].get(who.data["sprite"], "")))
 			Sound.play("crystal", false, SCALE[_said % SCALE.size()], -12.0)
 			_said += 1
 		Serving.WRONG_ONE:
@@ -353,12 +368,18 @@ func _lay_down(i: int, dish: String) -> void:
 	hop(who)
 	Sound.play("cheese_thud", true, 1.3, -12.0)
 	var plate := _lay(dish, chair["plate"], chair["on"])
+	if toast != null:
+		return
 	var eaten := plate.create_tween()
 	eaten.tween_interval(7.0)
 	eaten.tween_callback(func() -> void:
 		plate.queue_free()
-		if is_instance_valid(who) and who.data["pose"] == "feast" and toast == null:
-			who.at_table("rest"))
+		_at_ease(who, "rest"))
+
+
+static func _at_ease(who: Npc, how: String) -> void:
+	if who.data["pose"] == "feast":
+		who.at_table(how)
 
 
 # --- The tray ------------------------------------------------------------------
@@ -379,9 +400,9 @@ func _lay_tray() -> void:
 
 
 func _carry(delta: float) -> void:
-	var now := (hero() - _last) / delta
-	_last = hero()
-	sway = maxf(0.0, sway - STILL * delta) + (now - _was).length() / PACE
+	# The way they mean to go: brushing past a chair is no jerk.
+	var now := world.player.heading()
+	sway = maxf(0.0, sway - STILL * delta) + (now - _was).length() * TURN
 	_was = now
 	tray.position = HEAD + Vector2(0 if GameState.settings.reduce_motion else roundf(sin(clock * 12.0) * minf(sway, 1.0) * 3.0), 0)
 	if (sway > SWAY or world.player.dodging) and toast == null and not serving.tray.is_empty():
@@ -410,16 +431,18 @@ func _round() -> void:
 	if not loaded:
 		return
 	for i: int in (toast as Array).duplicate():
-		if hero().distance_to(Vector2(SEATS[i]["seat"][0], SEATS[i]["seat"][1] - 5)) < AT_TABLE:
+		if _off(i) < AT_TABLE:
 			(toast as Array).erase(i)
 			_lay_down(i, "mug")
 			Sound.play("crystal", false, SCALE[SEATS.size() - 1 - (toast as Array).size()], -10.0)
 			_lay_tray()
 	if (toast as Array).is_empty():
 		for who in guests:
-			if who.data["pose"] == "feast":
-				who.at_table("toast")
+			_at_ease(who, "toast")
 			hop(who, 2)
+			var down := who.create_tween()
+			down.tween_interval(4.0)
+			down.tween_callback(_at_ease.bind(who, "talk"))
 		Sound.play("coin_gain", true, 1.0, -6.0)
 		end(serving.grade())
 

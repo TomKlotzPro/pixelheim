@@ -270,6 +270,9 @@ const REACH := 28.0
 ## there; or {}. One the hero isn't facing leaves E to the dragon they have
 ## turned to, to get on it.
 func beside() -> Dictionary:
+	# Both hands at somebody's work (a tray of the inn's): E is that work's alone.
+	if world.player.carrying != null and world.player.carrying.has_meta(&"holds_e"):
+		return {}
 	var occupied := {}
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
