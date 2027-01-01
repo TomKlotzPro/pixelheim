@@ -89,6 +89,7 @@ func start(world: World, id: String, bot := false) -> HandJob:
 	job.ended.connect(_ended.bind(world, job))
 	world.messages.flash(job.row["how"])
 	world.add_child(job)
+	job.go()
 	return job
 
 
