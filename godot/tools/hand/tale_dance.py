@@ -51,14 +51,24 @@ def ring(k):
 
 
 def left_over():
-    """What nobody washed off: the figure as it was danced, worn by a few hundred feet."""
-    c = Cel(74, 42)
-    for n, (x, y, t) in enumerate(((58, 29, 0), (26, 28, 1), (9, 8, 0), (41, 9, 3), (58, 8, 2))):
+    """What nobody washed off: the figure as it was danced, gone over again by whoever passes with a bit of chalk. Each print has the
+    paving's shade along its lower side, or chalk on pale stone at noon is nothing at all."""
+    c = Cel(78, 46)
+    steps = ((50, 31, 0), (30, 31, 1), (30, 9, 0), (50, 9, 3))
+    for n, (x, y, t) in enumerate(steps):
         q = chalk(SOLES, t)
-        q.c = np.where(q.c >= 0, C(F, 4), -1)
-        keep = rng(40 + n).random((q.h, q.w)) > .3
-        q.c = np.where(keep, q.c, -1)
-        c.put(q, x - 6, y - 4) if x - 6 >= 1 else c.put(q, 1, y - 4)
+        q.c[1 + n, 2 + n * 2] = -1                                 # a little of it gone, never a hole in a sole
+        under = Cel(q.w, q.h)
+        under.c = np.where(q.a, C('earth', 1), -1)
+        for dx, dy in ((1, 1), (0, 1)):
+            c.put(under, x - q.w // 2 + dx, y - q.h // 2 + dy)
+        c.put(q, x - q.w // 2, y - q.h // 2)
+    for x, y, t in ((62, 20, 1), (18, 20, 3)):                     # and where she wrote which way it went
+        for i in range(7):
+            c.dot(x - 3 + i, y, C(W, 4))
+        for i in (1, 2):
+            s = -1 if t == 1 else 1
+            c.dot(x + s * 3 - s * i, y - i, C(W, 4)); c.dot(x + s * 3 - s * i, y + i, C(W, 4))
     return c
 
 

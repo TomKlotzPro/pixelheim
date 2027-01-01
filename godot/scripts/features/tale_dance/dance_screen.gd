@@ -10,7 +10,7 @@ extends Screen
 
 ## The middle between the two who face each other, before the fountain (map
 ## pixels); each starts NEAR it, a step is STEP.
-const AXIS := Vector2(656, 456)
+const AXIS := Vector2(650, 456)
 const NEAR := 11.0
 const STEP := 16.0
 const STEP_S := 0.22
@@ -24,9 +24,21 @@ const WORDS_S := Vector2(1.5, 5.0)
 const OVER := Vector2(0, -36)
 ## The beats before a figure, while its chalk is laid.
 const COUNT_IN := 4
-## Where those who join stand, left of the middle (each has its like on the right,
-## dancing the other way round): nearest the three first.
-const PLACES: Array[Vector2] = [Vector2(-63, 0), Vector2(-11, 30), Vector2(-37, 30), Vector2(-63, 30), Vector2(-24, 58), Vector2(-50, 58), Vector2(-89, 0), Vector2(-70, -34), Vector2(-96, -38), Vector2(-76, -66)]
+## Those who join stand in rows behind, beside and before the three, so far apart,
+## wherever the square has room for them and their steps, the nearest places first;
+## whoever is right of the middle dances the other way round.
+const ROWS := [0, 36, 72, -36, -72, -108]
+const APART := 26.0
+const ACROSS := 6
+const MOST := 24
+const BUCKET := Rect2(-9, -16, 18, 18)
+## Who leaves a counter to come and dance, after the second figure, and the inn's
+## door, which Sela comes out by.
+const FROM_WORK := ["innkeeper", "smith", "shopkeeper", "mayor", "elder", "alchemist_vex"]
+const INN_DOOR := Vector2(648, 326)
+const WIDE := 330.0
+## The way she takes across the square, from the middle: nobody stands in it.
+const LANE := Rect2(-96, -14, 210, 76)
 ## For two alone the camera comes this much closer.
 const CLOSER := 4.0 / 3.0
 const GLOW := Color("ffcf7a")
@@ -56,6 +68,8 @@ var _dancers: Array[Dictionary] = []
 var _hero := {}
 var _people: Array[Npc] = []
 var _brought: Array[Npc] = []
+var _ringers: Array[Npc] = []
+var _set_down: Array[Vector2] = []
 var _left: Array[Node] = []
 var _chalk: Node2D
 var _ring: Sprite2D
@@ -106,6 +120,10 @@ func _open() -> void:
 ## `villager` moved by hand from now on, as a tour's are.
 func _take(villager: Npc) -> void:
 	villager.process_mode = Node.PROCESS_MODE_ALWAYS
+	if villager.data.has("ring"):
+		# The ring has its own dance, and goes on with it.
+		_ringers.append(villager)
+		return
 	villager.set_process(false)
 	villager.set_physics_process(false)
 	villager.sync_to_physics = false
@@ -141,6 +159,18 @@ func _call_in(id: String, at: Vector2) -> Npc:
 	return there
 
 
+## Without his yoke and his buckets, as he is at home.
+func _unburden(fenwick: Npc) -> void:
+	if fenwick.data["sprite"] == "fenwick":
+		fenwick.sprite.sprite_frames = Figures.frames(Figures.villager("home_fenwick"))
+
+
+## Out of her way, and then a good look.
+func _part(one: Npc) -> void:
+	await _walk(one, [Vector2(one.position.x, AXIS.y + LANE.end.y)], 0.7)
+	one.look_to(Vector2i.UP)
+
+
 func _stand(villager: Npc, at: Vector2) -> void:
 	villager.position = at
 	villager.reset_physics_interpolation()
@@ -151,7 +181,7 @@ func _stand(villager: Npc, at: Vector2) -> void:
 func _lesson() -> void:
 	var lesson: Dictionary = DanceSteps.words()["lessons"][part]
 	var ulla := _call_in(TaleDanceFeature.ULLA, AXIS + Vector2(NEAR, 0))
-	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(58, -34))
+	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(54, -40))
 	_look_at(AXIS + Vector2(0, -14), _near() * CLOSER)
 	_dance_with(ulla)
 	loras.look_to(Vector2i.LEFT)
@@ -175,35 +205,42 @@ func _feast() -> void:
 	var words: Dictionary = DanceSteps.words()
 	var scene: Dictionary = words["scene"]
 	var ulla := _call_in(TaleDanceFeature.ULLA, AXIS + Vector2(104, -24))
-	var fenwick := _call_in(TaleDanceFeature.FENWICK, AXIS + Vector2(-100, 2))
-	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(-58, -34))
+	var fenwick := _call_in(TaleDanceFeature.FENWICK, AXIS + Vector2(-42, 32))
+	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(-56, -52))
 	loras.look_to(Vector2i.RIGHT)
 	_hero_to(AXIS + Vector2(82, 10), Vector2.LEFT)
-	var bucket := Sprite2D.new()
-	bucket.texture = WorldArt.texture("things", "bucket")
-	bucket.centered = false
-	bucket.offset = -WorldArt.foot("things", "bucket")
-	bucket.position = Vector2(10, 8)
-	fenwick.add_child(bucket)
 	ulla.look_to(Vector2i.LEFT)
-	fenwick.look_to(Vector2i.RIGHT)
+	# His yoke shows from the front.
+	fenwick.look_to(Vector2i.DOWN)
 	_look_at(AXIS + Vector2(40, -10), _near())
 	await _say(ulla, scene["ready"])
 	_look_at(AXIS + Vector2(-20, -10), _near(), 3.0)
 	for one: Npc in _people:
-		if one not in [ulla, fenwick, loras]:
+		if one in [ulla, fenwick, loras]:
+			continue
+		if LANE.has_point(one.position - AXIS):
+			_part(one)
+		else:
 			one.look_to(Vector2i((ulla.position - one.position).sign()))
 	# Straight as a rule, a step to the beat.
-	await _walk(ulla, [AXIS + Vector2(104, 2), fenwick.position + Vector2(34, 0)])
+	await _walk(ulla, [AXIS + Vector2(70, 2), fenwick.position + Vector2(34, 0)])
 	ulla.look_to(Vector2i.LEFT)
 	await _wait(0.8)
 	await _say(ulla, scene["put_down"])
 	await _say(fenwick, scene["order"])
 	await _wait(0.9)
 	await _say(ulla, scene["no"])
-	bucket.reparent(world.actors)
-	bucket.position = fenwick.position + Vector2(-15, 9)
-	_left.append(bucket)
+	_unburden(fenwick)
+	fenwick.look_to(Vector2i.RIGHT)
+	for side: int in [-14, 12]:
+		var bucket := Sprite2D.new()
+		bucket.texture = WorldArt.texture("things", "bucket")
+		bucket.centered = false
+		bucket.offset = -WorldArt.foot("things", "bucket")
+		bucket.position = fenwick.position + Vector2(side, 12)
+		world.actors.add_child(bucket)
+		_left.append(bucket)
+		_set_down.append(bucket.position)
 	Sound.play("bucket_fill", false, 1.0, -4.0)
 	await _say(fenwick, scene["takes"])
 	_walk(ulla, [AXIS + Vector2(NEAR, 0)])
@@ -229,10 +266,12 @@ func _feast() -> void:
 func _again() -> void:
 	var words := DanceSteps.words()
 	var partner := _call_in(variant["with"], AXIS + Vector2(NEAR, 0))
-	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(-58, -34))
+	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(-56, -52))
 	loras.look_to(Vector2i.RIGHT)
 	_look_at(AXIS, _near())
 	_dance_with(partner)
+	if variant["with"] == TaleDanceFeature.FENWICK:
+		_unburden(partner)
 	await _with_the_square(variant["figures"], variant["pace"], [partner, loras])
 	_cheer()
 	await _wait(1.0)
@@ -254,19 +293,18 @@ func _again() -> void:
 ## it goes the more of them, and for the last everybody, out of pity if need be.
 func _with_the_square(figures: Array, pace: float, busy: Array) -> void:
 	var scene: Dictionary = DanceSteps.words()["scene"]
-	var waiting: Array = _people.filter(func(one: Npc) -> bool: return one not in busy and not one.data.has("ring"))
-	var places: Array = []
-	for place in PLACES:
-		for side: int in [1, -1]:
-			if place.y != 0 or side == -1 or _hero["home"].x > AXIS.x - NEAR - 20 or place.x < -70:
-				places.append([AXIS + Vector2(place.x * side, place.y), side])
-	var open := OpenGround.new(world.view, AXIS)
-	places = places.filter(func(place: Array) -> bool: return open.is_open(place[0]))
+	var waiting: Array = _people.filter(func(one: Npc) -> bool: return one not in busy)
+	var places := _places()
 	for i in figures.size():
 		await _dance(figures[i], pace)
 		var how := DanceSteps.share(_marks)
 		if i == figures.size() - 1 or waiting.is_empty() or places.is_empty():
 			continue
+		if i == 1 or i == figures.size() - 2:
+			for id: String in FROM_WORK:
+				if _who(id) == null and not Npcs.by_id(id, GameState.settlement.settlers).is_empty():
+					var side := 1 if _brought.size() % 2 == 0 else -1
+					waiting.append(_call_in(id, INN_DOOR if id == "innkeeper" else AXIS + Vector2(WIDE * side, 20)))
 		var more := mini(waiting.size() if i == figures.size() - 2 else DanceSteps.joining(how), places.size())
 		var first: Npc = waiting[0]
 		for n in mini(more, waiting.size()):
@@ -278,10 +316,37 @@ func _with_the_square(figures: Array, pace: float, busy: Array) -> void:
 			joined += 1
 			_join(comes, place[0], place[1])
 		if i > 0:
-			_look_at(AXIS + Vector2(0, -4), world.camera_rig.far(), 2.0)
+			_look_at(AXIS + Vector2(0, -24), world.camera_rig.far(), 2.0)
 		await _say(first, scene["well" if how > 0.6 else "badly"][i % 2])
 		while _people.any(func(one: Npc) -> bool: return one.has_meta("joins")):
 			await frame
+
+
+func _places() -> Array:
+	# Whoever stands about isn't in the way: they are who comes.
+	var standing := _people.filter(func(one: Npc) -> bool: return one.visible)
+	for one: Npc in standing:
+		one.hide()
+	world.player.hide()
+	var open := OpenGround.new(world.view, AXIS)
+	for one: Npc in standing:
+		one.show()
+	for bucket in _set_down:
+		open.take(bucket, BUCKET)
+	if not _ringers.is_empty():
+		open.take(Crowd.RING, Rect2(-Crowd.RING_WIDE, Crowd.RING_WIDE * 2.0))
+	world.player.show()
+	var out: Array = []
+	for row: int in ROWS:
+		for n in range(-ACROSS, ACROSS):
+			var x := (n + 0.5) * APART
+			var at := AXIS + Vector2(x, row)
+			if row == 0 and absf(x) < 2.0 * APART or not open.is_open(at):
+				continue
+			if [at + Vector2(signf(x) * STEP, 0), at - Vector2(0, STEP)].all(func(to: Vector2) -> bool: return world.map.is_walkable(Packs.cell_of(to))):
+				out.append([at, 1 if x < 0.0 else -1])
+	out.sort_custom(func(a: Array, b: Array) -> bool: return a[0].distance_squared_to(AXIS) < b[0].distance_squared_to(AXIS))
+	return out.slice(0, MOST)
 
 
 func _join(one: Npc, at: Vector2, side: int) -> void:
@@ -380,7 +445,7 @@ func _keep_time() -> void:
 		for dancer in _dancers:
 			if dancer["npc"] != null:
 				_go(dancer, _figure[_led])
-		if part != "feast" or _led == 0 or joined < 4:
+		if joined == 0:
 			_shout(_figure[_led])
 		Sound.play("step_stone", true, 1.0, -6.0)
 		_led += 1
@@ -631,7 +696,11 @@ func close() -> void:
 		if is_instance_valid(thing):
 			thing.queue_free()
 	for villager in _brought:
-		villager.queue_free()
+		var gone := villager.create_tween()
+		gone.tween_property(villager, "modulate:a", 0.0, TourScene.seconds(0.4))
+		gone.tween_callback(villager.queue_free)
+	for villager in _ringers:
+		villager.process_mode = Node.PROCESS_MODE_INHERIT
 	for villager in _people:
 		if villager in _brought:
 			continue

@@ -102,7 +102,7 @@
     "kid_pip": ["Left, left, about turn! Nell does it backwards. She says it's me that's backwards."]
   },
   "kept": "Ulla asked somebody to dance. It wasn't an order. The square still has the chalk on it.",
-  "reward": {"xp": 300, "gold": 0, "item": ""},
+  "reward": {"xp": 200, "gold": 0, "item": ""},
   "dance": {
     "calls": {
       "lesson_1": {"l": "LEFT!", "r": "RIGHT!", "u": "FORWARD!", "d": "FALL BACK!", "t": "ABOUT TURN!"},
@@ -149,7 +149,7 @@
         ]
       }
     },
-    "feast": ["lurd", "lurdldru", "lurdtldrut", "lurdtldrut"],
+    "feast": ["lurd", "lurdulrd", "lurdtlurdt", "lurdtlurdt"],
     "scene": {
       "ready": "It's forty paces. I've crossed worse. ...Name one, somebody.",
       "put_down": "Fenwick. Put the bucket down.",
@@ -170,7 +170,7 @@
         "label": "With you, Sergeant",
         "line": "Heels together. ...I mean: with pleasure.",
         "pace": 2,
-        "figures": ["lurdtldrut", "llurrdlr", "ldrutlurdt"]
+        "figures": ["lurdtlurdt", "llurrdlr", "ulrdtlurdt"]
       },
       {
         "id": "fenwick",
@@ -178,7 +178,7 @@
         "label": "With Fenwick, at the double",
         "line": "He's quick. It's all those stairs, with a bucket.",
         "pace": 1,
-        "figures": ["lurdldru", "llurrdlr", "lurdtldrutlr"]
+        "figures": ["lurdulrd", "llurrdlr", "lurdtlurdtlr"]
       },
       {
         "id": "pip",

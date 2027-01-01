@@ -20,6 +20,12 @@ func test_every_figure_closes_and_keeps_to_its_ground() -> void:
 			assert_true(Rect2i(-2, -1, 3, 3).has_point(cell), "%s goes to %s" % [figure, cell])
 
 
+func test_the_square_s_figures_never_come_down_on_the_row_before_them() -> void:
+	var said := DanceSteps.words()
+	for figure: String in said["feast"] + said["again"].reduce(func(all: Array, one: Dictionary) -> Array: return all + one.get("figures", []), []):
+		assert_true(DanceSteps.cells(figure).all(func(cell: Vector2i) -> bool: return cell.y <= 0), figure)
+
+
 func test_a_step_is_judged_kindly() -> void:
 	assert_eq([DanceSteps.worth(0.05, 2), DanceSteps.worth(-0.2, 2), DanceSteps.worth(0.3, 2)], [2, 1, 0])
 	assert_lt(DanceSteps.window(1) * 2, DanceSteps.BEAT, "two quick steps never share a moment")

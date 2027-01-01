@@ -15,7 +15,7 @@ const LESSONS := ["lesson_1", "lesson_2", "lesson_3"]
 ## Where they wait on the square, and Fenwick by the gate, with what he brings.
 const WAITS := Vector2i(41, 28)
 const PLAYS := Vector2i(44, 26)
-const GATE := Vector2i(44, 4)
+const GATE := Vector2i(45, 3)
 const GATE_HOURS := {"hours": [18, 23]}
 ## The hat that goes round: so much for a dance with every step in time.
 const HAT := 60
@@ -67,48 +67,77 @@ func every_second(world: World) -> void:
 	Crowd.drilled = Tales.told(ID, GameState)
 	if world.map == null or world.map.id != "town" or Screen.holds() > 0 or GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
 		return
+	var wanted := posts()
+	for id: String in [ULLA, LORAS, FENWICK]:
+		_keep(world, id, wanted.get(id, {}))
+
+
+## Who of them stands somewhere for the tale just now: {id: {x, y, face}}.
+static func posts() -> Dictionary:
 	var now := part()
-	_post(world, ULLA, WAITS, "down", now != "")
-	_post(world, LORAS, PLAYS, "down", now in LESSONS)
-	_post(world, FENWICK, GATE, "left", Tales.told(ID, GameState) and now == "" and not feasting() \
-		and Crowd.about(GATE_HOURS, DayNight.minute_of(GameState.world.steps)) and Realm.afield(FENWICK, GameState.settlement).is_empty())
+	var out := {}
+	if now != "":
+		out[ULLA] = {"x": WAITS.x, "y": WAITS.y, "face": "down"}
+	if now in LESSONS:
+		out[LORAS] = {"x": PLAYS.x, "y": PLAYS.y, "face": "down"}
+	if now == "" and Tales.told(ID, GameState) and not feasting() and Crowd.about(GATE_HOURS, DayNight.minute_of(GameState.world.steps)) \
+			and Realm.afield(FENWICK, GameState.settlement).is_empty():
+		out[FENWICK] = {"x": GATE.x, "y": GATE.y, "face": "left"}
+	return out
 
 
-## `id` to `cell` while `there`, and back to their own life after: on foot where
-## one sees them, straight there where one doesn't. Who isn't in the village comes
-## in to it, and goes again out of sight.
-static func _post(world: World, id: String, cell: Vector2i, face: String, there: bool) -> void:
+## `npc` at `post`: no hours but these, or Folk would send them home to bed; `own`
+## what they are the rest of the time, {} for one who isn't the village's.
+static func _posted(npc: Dictionary, post: Dictionary, own: Dictionary) -> Dictionary:
+	return npc.merged({"mapId": "town", "wander": false, "hours": [0, 24], "own": own}, true).merged(post, true)
+
+
+## `folk` of map `map_id` with them where the tale has them as one comes in (Folk).
+static func placed(folk: Array, map_id: String) -> Array:
+	if not map_id.begins_with("town") or GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
+		return folk
+	var wanted := posts()
+	var out := folk.filter(func(npc: Dictionary) -> bool: return not wanted.has(npc["id"]))
+	if map_id == "town":
+		for id: String in wanted:
+			var own := Catalog.one(folk, id)
+			out.append(_posted(person(id) if own.is_empty() else own, wanted[id], own))
+	return out
+
+
+## `id` to their `post` ({} for none) as the hours go by: on foot where one sees
+## them, straight there where one doesn't, and back to their own life out of sight.
+static func _keep(world: World, id: String, post: Dictionary) -> void:
 	var found: Npc = null
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.data["id"] == id and not villager.is_queued_for_deletion():
 			found = villager
 	var rig := world.camera_rig
-	var unseen := not rig.in_view(MapView.center(cell), MapView.TILE) and (found == null or found.away or not rig.in_view(found.position, MapView.TILE))
-	if not there:
-		if found != null and found.has_meta("own") and unseen:
-			var own: Dictionary = found.get_meta("own")
-			if own.is_empty():
+	var seen := found != null and not found.away and rig.in_view(found.position, MapView.TILE)
+	if post.is_empty():
+		if found != null and found.data.has("own") and not seen:
+			if found.data["own"].is_empty():
 				found.queue_free()
 				return
-			found.data = own
-			found.remove_meta("own")
+			found.data = found.data["own"]
+			found.home = Vector2i(int(found.data["x"]), int(found.data["y"]))
 			found.set_away(false)
-			found.set_process(true)
 		return
+	var cell := Vector2i(post["x"], post["y"])
+	seen = seen or rig.in_view(MapView.center(cell), MapView.TILE)
 	if found == null:
-		found = world.folk.walk_in(person(id).merged({"mapId": "town", "x": cell.x, "y": cell.y, "wander": false, "hours": [0, 24]}, true), cell)
-		found.set_meta("own", {})
-	elif not found.has_meta("own"):
-		found.set_meta("own", found.data)
-		# No hours but these, or Folk would send them home to bed.
-		found.data = found.data.merged({"wander": false, "hours": [0, 24]}, true)
+		if not seen:
+			world.folk.walk_in(_posted(person(id), post, {}), cell)
+		return
+	if not found.data.has("own"):
+		found.data = _posted(found.data, post, found.data)
 	if found.away:
 		found.set_away(false, found.cell)
-	found.rest_face = face
-	if found.gather_at != cell or unseen and found.cell != cell:
-		found.gather_at = cell
-		if unseen:
-			found.place_at(cell)
+	found.home = cell
+	found.rest_face = post["face"]
+	found.gather_at = cell
+	if not seen and found.cell != cell:
+		found.place_at(cell)
 
 
 func interact(world: World, _cell: Vector2i) -> bool:
@@ -162,6 +191,5 @@ class ChalkLayer:
 			slices.add("tale_dance", func() -> void:
 				var chalk := WorldArt.sprite("tale_dance", "left_over")
 				chalk.position = DanceScreen.AXIS + Vector2(0, 6)
-				chalk.modulate.a = 0.75
 				chalk.add_to_group("decor")
 				view.ground.add_child(chalk))

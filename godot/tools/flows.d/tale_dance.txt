@@ -1,0 +1,21 @@
+# Ulla's tale, left, right, about turn (features/tale_dance): its flows, as in
+# tools/flows.txt. What moves a tale on and its journal are tales.txt's.
+#
+# Asked at the gate after dark; either question leads to the square, and she can be told no.
+dance-offered | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 20:00 --tale dance --at 42,5 --lang en | tale=dance:offered open=none | town story night
+dance-asked | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 20:30 --tale dance --talk-to greyhold_ulla --keys e,wait,down,wait,e,wait,e,wait --lang en | tale=dance:lesson_1.due open=none | town story
+dance-who | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 20:30 --tale dance --talk-to greyhold_ulla --keys e,wait,down,down,wait,e,wait,e,wait --lang en | tale=dance:lesson_1.due open=none | town story
+dance-not-tonight | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 20:30 --tale dance --talk-to greyhold_ulla --keys e,wait,down,down,down,wait,e,wait,e,wait --lang en | tale= open=none | town story
+# A lesson danced well, and one badly: it goes on all the same. At the browser's slower pace too.
+dance-lesson | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 21:30 --at 41,29 --walk u --tale dance:lesson_1 --dance well --keys e --wait 55 --lang en | paused=false tale=dance:lesson_2.waits dance=lesson_1:.16.of.16,.0.joined | town story night
+dance-lesson-slow | --fps 30 --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 21:30 --at 41,29 --walk u --tale dance:lesson_3 --dance well --keys e --wait 62 --lang fr | paused=false tale=dance:feast.waits dance=lesson_3:.23.of.23,.0.joined | town story night
+dance-badly | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 21:30 --at 41,29 --walk u --tale dance:lesson_2 --dance badly --keys e --wait 62 --lang en | paused=false tale=dance:lesson_3.waits dance=lesson_2:.0.of.24,.0.joined | town story night
+# Left in the middle, nothing of it has happened.
+dance-left | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 3 --hour 21:30 --at 41,29 --walk u --tale dance:lesson_1 --dance well --keys e --wait 1 --keys e,wait,wait,wait,wait,esc,wait --lang en | paused=false tale=dance:lesson_1.due | town story night
+# The feast: across the square, the four figures, and told. No feast, no dance.
+dance-feast | --map town --town-tier 4 --hunted hollow_captain --settlers loras,tilly,mira,tomas,serra,iva,wren,perrine --season autumn --day 18 --hour 20:30 --at 41,29 --walk u --tale dance:feast --dance well --keys e --wait 105 --lang en | paused=false tale=dance:told dance=feast:.32.of.32,.[12][0-9].joined | town story night
+dance-no-feast | --map town --town-tier 4 --hunted hollow_captain --settlers loras --season autumn --day 17 --hour 20:30 --at 41,29 --tale dance:feast --wait 2 --lang en | tale=dance:feast.due dance= open=none | town story night
+# At the feasts after: asked who with, led again, the hat.
+dance-again | --map town --town-tier 4 --hunted hollow_captain --settlers loras,mira,tomas --season autumn --day 18 --hour 20:30 --at 41,29 --walk u --tale dance:told --dance well --keys e,wait,down,down,wait,e,wait,e --wait 60 --lang en | paused=false dance=again:.* plate=Danced:.* | town story night
+# What stays: Fenwick by the gate of an evening.
+dance-gate | --map town --town-tier 4 --hunted hollow_captain --settlers loras --day 20 --hour 20:30 --at 43,6 --tale dance:told --wait 3 --lang en | tale=dance:told crowd=.* | town story night
