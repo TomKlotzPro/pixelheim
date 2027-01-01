@@ -8,9 +8,10 @@ class_name Offing
 
 const MAP := "offing"
 ## The bay one sails out of, and where the boat is moored there: off the head of
-## its jetty.
+## its jetty, whose near end one steps out on.
 const BAY := "saltmere"
 const MOORED := Vector2i(36, 31)
+const JETTY := Vector2i(32, 31)
 const WATER: Array[String] = ["shore", "sea", "deep_sea"]
 ## Its isles by id: `at` and `size` are the box of its sketch on the map, `name`
 ## what the chart and the plate call it, `landings` the dry cells one steps out on,

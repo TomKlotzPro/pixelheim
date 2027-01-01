@@ -49,7 +49,7 @@ const float BED_SEEN = 1.3;
 const float ABYSS = 3.3;
 // The sun on the open sea: long lanes of it, leaning as its light falls, so many
 // more glints in them.
-const float GLITTER = 0.02;
+const float GLITTER = 0.013;
 // Weed and stones: one or the other, or bare sand, to a patch of the bed, with
 // room in it for the tallest and the widest.
 const vec2 BED_PLACE = vec2(41.0, 26.0);

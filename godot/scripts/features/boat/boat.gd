@@ -11,6 +11,7 @@ extends Node2D
 ## west, helps or hinders a little.
 
 ## Over her mast and every pine.
+const Z_GULLS := 45
 const Z_HAZE := 50
 
 enum { MOORED, BOARDS, SAILS, LANDS }
@@ -38,7 +39,7 @@ const FALLS_OFF := 70.0
 const BUMPS := 0.35
 const BOARDS_S := 0.45
 const LANDS_S := 0.6
-const REACH := 54.0
+const REACH := 66.0
 const DRAWN := "res://assets/world/boat/boat.png"
 const SAID := "boat/boat.json"
 ## The view stands off (Player.aloft) and looks on ahead by so much of a second.
@@ -78,6 +79,8 @@ var _glass := Sprite2D.new()
 var _lamp: PointLight2D
 var _spray := Node2D.new()
 var _wake := BoatWake.new()
+var _gulls := Node2D.new()
+var _gulls_in := 0.0
 ## The drawing of the map she is mirrored on, and her line of its `afloat`.
 var _mirrored: MapView
 var _line := -1
@@ -149,7 +152,14 @@ func _ready() -> void:
 	for part: Node2D in [_beast, _before_bow]:
 		_bow.add_child(part)
 	add_child(_spray)
-	_spray.draw.connect(func() -> void: BoatWake.curl(_spray, heading, clampf(velocity.length() / SPEED, 0.0, 1.0) * float(not GameState.settings.reduce_motion), int(GameClock.played() * 6.0)))
+	_spray.draw.connect(_draw_spray)
+	_gulls.z_index = Z_GULLS
+	add_child(_gulls)
+	_gulls.draw.connect(_draw_gulls)
+	# Foam, shade and birds take the hour's light and no lamp's: they have no light() of
+	# their own to answer it with.
+	for part: CanvasItem in [_wake, _spray, _shade, _gulls]:
+		part.light_mask = 0
 	_wake.boat = self
 	world.actors.add_child.call_deferred(_wake)
 	_lamp = Lights.make(Vector2.ZERO, 120.0, Lights.LANTERN, Lights.LANTERN_ENERGY, true)
@@ -394,7 +404,7 @@ func landing() -> Vector2i:
 		return Offing.NOWHERE
 	var cell := Packs.cell_of(position)
 	if world.map.id == Offing.BAY:
-		return Offing.ashore(world.map, Offing.MOORED, Vector2.LEFT) if Vector2(cell - Offing.MOORED).length() <= 6.0 else Offing.NOWHERE
+		return Offing.JETTY if Vector2(cell - Offing.MOORED).length() <= 6.0 else Offing.NOWHERE
 	return Offing.ashore(world.map, cell, Vector2.from_angle(heading)) if world.map.id == Offing.MAP else Offing.NOWHERE
 
 
@@ -457,8 +467,10 @@ func _pose() -> void:
 		var part: Sprite2D = [_hull, _before, _before_bow, _shade, _glass][layer]
 		var row: int = [0, 1, 2, 3, 0][layer]
 		part.region_rect = Rect2(Vector2(i % columns, i / columns + row * lines) * cell, cell)
-		part.position = -foot
+		part.offset = -foot
 	_swell.position.y = 0.0 if calm else roundf(sin(time * 1.6) * 1.2)
+	# Whoever stands behind her shows through her sail.
+	_hull.material = MapLayer.see_through_material() if phase == MOORED else Npc.rim_material()
 	_crew.visible = phase != MOORED
 	_swell.move_child(_crew, 2 if int(said["near"][i]) == 1 else 1)
 	_glass.visible = Weather.lamps_lit(world.map, GameState.world.steps)
@@ -468,9 +480,50 @@ func _pose() -> void:
 	move_child(_spray, 1 if sin(heading) < -0.2 else get_child_count() - 1)
 	_spray.queue_redraw()
 	_mirror(world.view)
+	var flown := phase == SAILS and not calm and not _glass.visible and Weather.rain_at(GameState.world.steps) <= 0.0
+	_gulls_in = move_toward(_gulls_in, float(flown), 0.01)
+	_gulls.queue_redraw()
 	if phase != MOORED:
 		_seat(Vector2(said["seats"][i][0], said["seats"][i][1]) - foot)
 	_show_mark()
+
+
+## The foam at her bow, or moored, the rope from it to the shore.
+func _draw_spray() -> void:
+	if phase != MOORED:
+		BoatWake.curl(_spray, heading, clampf(velocity.length() / SPEED, 0.0, 1.0) * float(not GameState.settings.reduce_motion), int(GameClock.played() * 6.0))
+		return
+	var shore := Offing.JETTY if world.map.id == Offing.BAY else Offing.ashore(world.map, Packs.cell_of(position))
+	if shore == Offing.NOWHERE:
+		return
+	var from := on_water(heading, 29.0) - Vector2(0, 9)
+	var to := Packs.middle(shore) - position
+	for k in 33:
+		var by := k / 32.0
+		_spray.draw_rect(Rect2((from.lerp(to, by) + Vector2(0, 7.0 * sin(PI * by))).round(), Vector2(2, 1)), ROPE[k % 2])
+
+
+const ROPE: Array[Color] = [Color("c8b2b0"), Color("9a86a0")]
+## Each gull's place round her masthead, and how it beats: wings up, level, down.
+const GULLS: Array[Vector2] = [Vector2(-30, -74), Vector2(22, -92), Vector2(-4, -108)]
+const WINGS: Array = [["w.....w", ".w...w.", "..www..", "...g..."], [".......", "ww...ww", "..www..", "...g..."], [".......", "..www..", "ww.g.ww", "......."]]
+
+
+## Gulls hanging over her mast by day, out at sea: they let themselves be carried, a
+## beat now and then.
+func _draw_gulls() -> void:
+	if _gulls_in <= 0.02:
+		return
+	var time := GameClock.played()
+	for i in GULLS.size():
+		var at := GULLS[i] * (1.0 + 0.6 * (1.0 - _gulls_in)) + Vector2(sin(time * 0.5 + i * 2.1) * 13.0, sin(time * 0.8 + i) * 5.0) - velocity * 0.12
+		var beats := sin(time * 0.7 + i * 1.9) > 0.35
+		var wings: Array = WINGS[int(time * 8.0 + i) % 3 if beats else 1]
+		for y in wings.size():
+			for x in (wings[y] as String).length():
+				var ink: String = wings[y][x]
+				if ink != ".":
+					_gulls.draw_rect(Rect2((at + Vector2(x, y) * 2.0).round(), Vector2(2, 2)), Color("fffbec", _gulls_in) if ink == "w" else Color("9a86a0", _gulls_in))
 
 
 ## Their animal, if one is with them, in her bow.

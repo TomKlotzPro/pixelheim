@@ -235,7 +235,7 @@ func _whole(file: String) -> String:
 
 ## Drawn where no lamp reaches: over the view on a layer of its own, in a
 ## screen, or taking no light at all.
-const UNDER_NO_LAMP := ["atmosphere", "book_pencil", "book_plate", "book_tree", "clouds", "crt", "flight_clouds", "groove", "lamplight", "map_paper", "mist", "reflections"]
+const UNDER_NO_LAMP := ["atmosphere", "book_pencil", "book_plate", "book_tree", "clouds", "crt", "flight_clouds", "groove", "lamplight", "map_paper", "mist", "reflections", "sea_haze"]
 
 
 ## Every lamp mixes (Lights.make), and a shader's light() answers for it

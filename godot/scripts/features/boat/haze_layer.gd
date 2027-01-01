@@ -21,6 +21,7 @@ func _lay(view: MapView) -> void:
 	haze.position = Vector2(-OUT, -UP) * TILE
 	haze.size = Vector2((view.data.size + Vector2i(OUT * 2, UP + OUT)) * TILE)
 	haze.z_index = Boat.Z_HAZE
+	haze.light_mask = 0
 	haze.add_to_group("decor")
 	var look := ShaderMaterial.new()
 	look.shader = preload("res://shaders/sea_haze.gdshader")

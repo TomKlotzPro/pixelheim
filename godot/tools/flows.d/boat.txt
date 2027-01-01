@@ -6,6 +6,6 @@ boat-aboard | --map saltmere --at 33,31 --day 3 --hour 11:00 --hunted tidecaller
 # Ashore on an isle, and the save with them.
 boat-ashore | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:86,8,sail:d:1.5,rest:3,land | boat=offing:\d+,\d+:moored:.* save=offing.* | travel
 # Home over the line, and out at the jetty.
-boat-home | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:90,4,sail:u:0.6,rest:3,land | map=saltmere boat=saltmere:36,31:moored:.* save=saltmere.* | travel
+boat-home | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:90,4,sail:u:0.6,rest:3,land | map=saltmere boat=saltmere:36,31:moored:.* save=saltmere\(32, 31\) | travel
 # Into the haze, and out of it by herself.
 boat-haze | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:162,84,sail:r:5 | boat=offing:16\d,\d+:sails:.* | travel
