@@ -1,7 +1,8 @@
-"""The lion beside the hero, at its five ages: a cub in paws two sizes too big, a young one with a tuft for a mane, a lion, a great one, the lion of the
-throne in the king's own cloth. Its bones are a pose, its faces are placed by hand, and its mane is one mass of long locks under one light, whose
-ends come a beat after its head. `python pet_lion.py OUT.png [age ...]`: every frame, large."""
-from beasts import Stage, bound, lit, trot
+"""The lion beside the hero, at its five ages: a cub in paws two sizes too big, a young one with a tuft for a mane, a lion whose mane keeps the evening's
+light at its tips, one with a hearth for half a mane, and the other sun. Its bones are a pose, its faces are placed by hand, and its mane is one mass of
+long locks under one light, whose ends come a beat after its head; the fire in it is drawn the same way. `python pet_lion.py OUT.png [age ...]`: every
+frame, large."""
+from beasts import Stage, bound, lit, shrink, trot
 from pet_cat import curve
 from kit import *
 
@@ -10,6 +11,7 @@ STRIDES = (4.75, 5, 5, 5.5, 6.25)  # none under 4.75: at the hero's own pace its
 COATS = ('sand', 'white', 'dark')
 MORE = (('roar', 4, 5, False),)  # what it does beside what they all do (pets.ACTS)
 FLOOR = {32: 27, 48: 39, 72: 61, 96: 83}
+FACE = {4: (39, 13)}  # in the middle of its sun (pets.py)
 
 # What each coat is made of, light to dark: its hide, the pale of its muzzle, its mane; then its eyes (by day, by night), its nose.
 FUR = {
@@ -19,6 +21,12 @@ FUR = {
                   eye=(C('blue', 2), C('soul', 3)), nose=C('madder', 2)),
     'dark': dict(hide=[('hide', t) for t in (5, 4, 3, 2, 1)], pale=[('ivory', t) for t in (3, 3, 2, 1, 0)], mane=[('cocoa', t) for t in (4, 3, 2, 1, 0, 0)],
                  eye=(C('gilt', 3), C('flame', 3)), nose=C('jet', 0)),
+}
+# Its fire, from its rim to its heart: a noon's, a winter sun's, and what is left of one in an eclipse.
+FIRE = {
+    'sand': [('flame', 0), ('flame', 1), ('flame', 2), ('flame', 3), ('flame', 4)],
+    'white': [('amber', 2), ('crown', 3), ('crown', 4), ('crown', 5), ('crown', 5)],
+    'dark': [('ember', 1), ('flame', 0), ('flame', 1), ('flame', 2), ('flame', 3)],
 }
 
 # Its faces, going right, and where the skull's middle is in them. A letter: 0-4 its hide and u-y its pale fur, light to dark; a-f its mane, light to
@@ -221,6 +229,7 @@ FACES = (
 )
 # A little one's eyes shut: one line each, and none of the light that was in them or under them.
 SHUT = {0: (('qq111qq', '1111111'), ('qu111qu', 'qq111qq')), 1: (('u110011v', '11100112'),)}
+CLASP = ('.kkk.', 'kGggk', 'kgogk', 'kggok', '.kkk.')
 EAR = {'near': ('.11.', '1332', '1343', '.23.'), 'far': ('.12.', '2343', '2443', '.33.'), 'near_back': ('.22.', '2334', '233.'), 'far_back': ('.23.', '2344', '.34.')}
 
 # The great mane's locks, outermost first: root, middle and tip, across and up from the middle of the skull, each with how thick it is there. All of them
@@ -256,6 +265,25 @@ BEHIND = (  # and going away
     ((-1, 8, 3.4), (-7, 9, 3), (-15, 7, .6), 0),
     ((4, 7, 3.4), (0, 11, 3), (-8, 13, .6), 0),
 )
+UP = (  # those that stand up, against all sense, and keep the evening's light at their tips
+    ((-6, -1, 3.6), (-13, 1, 3), (-19, 6, .6)),
+    ((-5, 3, 3.8), (-12, 7, 3.2), (-16, 14, .6)),
+    ((-3, 6, 3.8), (-8, 12, 3), (-9, 20, .6)),
+    ((0, 7, 3.6), (-1, 13, 2.8), (1, 21, .6)),
+    ((3, 7, 3.4), (5, 12, 2.6), (8, 18, .6)),
+    ((6, 4, 3), (10, 8, 2.4), (14, 13, .6)),
+)
+BACK = (  # the fire's, once it is one: from its brow over its nape
+    ((-4, -5, 3.4), (-11, -7, 3), (-18, -6, .6)),
+    ((-6, -2, 3.8), (-13, -1, 3.4), (-21, 2, .6)),
+    ((-5, 2, 3.8), (-12, 5, 3.4), (-18, 10, .6)),
+    ((-3, 5, 3.8), (-9, 10, 3.2), (-14, 16, .6)),
+    ((0, 7, 3.6), (-4, 12, 2.8), (-7, 18, .6)),
+    ((3, 7, 3.2), (1, 12, 2.4), (0, 17, .6)),
+    ((6, 5, 2.8), (6, 9, 2.2), (6, 14, .6)),
+)
+RING = tuple(((np.cos(a) * 6, np.sin(a) * 6, 4), (np.cos(a + .12) * 9, np.sin(a + .12) * 9, 2.9), (np.cos(a + .3) * 13, np.sin(a + .3) * 13, .6), j % 2)
+             for j, a in enumerate(np.linspace(0, 2 * np.pi, 15)[:-1] + .2))  # the other sun's: short, all round, the least it can do for its rays
 TUFT = (  # the young one's: a crest that won't lie down, and three hairs under its chin
     ((-1, -4, 2), (-2, -7, 1.6), (-3, -10, .5), 1),
     ((2, -5, 1.6), (2, -8, 1.3), (1, -10, .5), 1),
@@ -281,24 +309,18 @@ AGES = (
 )
 
 
-def mix(a, b, k):
-    return tuple(p + (q - p) * k for p, q in zip(a, b))
-
-
-def curve3(pts):
-    return [p[:2] for p in curve([(x, y, 0) for x, y in pts], 4)]
-
-
 def lines(rows):
     return [r.replace(' ', '') for r in rows.split('\n') if r.strip()]
 
 
 class Lion:
-    """One frame of it."""
+    """One frame of it. `burns`: how its fire is in this one: where in its wavering, 0 to 1, and how high, 1 being at rest."""
+    burns = 0, 1
 
     def __init__(self, age, row, coat, up=0.):
-        self.age, self.k, self.row, self.f, self.up = age, AGES[age], row, FUR[coat], up
+        self.age, self.k, self.row, self.f, self.up = age, AGES[age], row, dict(FUR[coat], fire=FIRE[coat]), up
         self.s = Stage(CELLS[age], FLOOR[CELLS[age]])
+        self.fire = np.zeros((self.s.n, self.s.n), bool)  # what of it is fire
 
     def X(self, x):
         return self.s.mid + x
@@ -311,8 +333,14 @@ class Lion:
 
     def tint(self, m, of, t):
         """`of` its coat, `t` steps from its lightest."""
+        self.over(m)
         codes = np.array([C(*c) for c in self.f[of]])
         self.s.c.c = np.where(m, codes[np.clip(t, 0, len(codes) - 1)], self.s.c.c)
+
+    def over(self, m):
+        """Something before its fire: nothing shines through it."""
+        self.fire &= ~m
+        self.s.c.glow = np.where(m, -1, self.s.c.glow)
 
     def form(self, m, of='hide', low=0, cuts=(.14, .56, .84), before=1):
         self.s.c.shade(grow(m) & ~m, -before)
@@ -351,7 +379,10 @@ class Lion:
         (x0, y0, _), (x, y, _), r = pts[-2], pts[-1], self.k['tuft']
         on = max(.1, np.hypot(x - x0, y - y0))
         ux, uy = (x - x0) / on, (y - y0) / on
-        self.form(self.path((x, y, r * .8), (x + ux * r * .8, y + uy * r * .8, r), (x + ux * r * 2.2, y + uy * r * 2.2, .5)), 'mane', 1, (.2, .6, 1))
+        if self.age < 3:
+            self.form(self.path((x, y, r * .8), (x + ux * r * .8, y + uy * r * .8, r), (x + ux * r * 2.2, y + uy * r * 2.2, .5)), 'mane', 1, (.2, .6, 1))
+        else:  # it has caught too, and goes up as fire does
+            self.burn(self.path((x, y, r * .7), (x + ux * r * .9, y + uy * r * .5 + r * .4, r), (x + ux * r * 1.6, y + uy * r * .8 + r * 1.9, r * .6), (x + ux * r * 1.3, y + uy * r * .8 + r * 3.2, .5)))
 
     def trunk(self, hip, sho, arch=0., blade=0.):
         (hx, hy), (sx, sy), (rh, rw, rc), z = hip, sho, self.k['round'], self.k['z']
@@ -371,8 +402,10 @@ class Lion:
     def mane(self, at, drift):
         """All its locks as one mass, lit as one; then each lifted off the one below it by a line of light, and a line of shade. `drift`: how far their
         ends are behind."""
-        size, n = self.k['mane'], self.s.n
-        locks = TUFT[:-2 if self.row else None] if self.age == 1 else [k for k in (BEHIND if self.row else LOCKS) if self.age > 2 or k[3] < 2]
+        size, n = self.k['mane'] * (.8 if self.age == 4 and self.row else 1), self.s.n
+        locks = TUFT[:-2 if self.row else None] if self.age == 1 else RING if self.age == 4 and not self.row else [k for k in (BEHIND if self.row else LOCKS) if self.age > 2 or k[3] < 2]
+        if self.age == 2:
+            locks = [*locks, *((*way, 0) for way in UP)]
         top, deep = np.full((n, n), -1), np.zeros((n, n), int)
         for j, (*way, low) in enumerate(locks):
             m = self.path(*curve([(at[0] + x * size + drift[0] * w, max(r * size * .7, at[1] + y * size + drift[1] * w), max(.5, r * size)) for (x, y, r), w in zip(way, (0, .5, 1))], 4))
@@ -387,15 +420,67 @@ class Lion:
         self.s.hand |= m
         return m
 
+    def glows(self, m, t):
+        """Fire, where `m` is, `t` steps from its rim: it is drawn once, and shines as it is drawn."""
+        c = self.s.c
+        c.c = np.where(m, np.array([C(*q) for q in self.f['fire']])[np.clip(t, 0, 4)], c.c)
+        c.glow = np.where(m, c.c, c.glow)
+        self.s.hand |= m
+        self.fire |= m
+
+    def burn(self, m, cool=0):
+        """A flame: its edge, what is inside it, its heart."""
+        inner = shrink(m)
+        self.glows(m, 1 + inner + shrink(inner).astype(int) - cool)
+
+    def rays(self, at, lean):
+        """The other sun's: a straight one, a waving one, all the way round, as on the old signs, and longest behind, as a mane is. `lean`: how far the wind
+        of its running lays them back."""
+        size, n, (turn, long) = self.k['mane'], 16, self.burns
+        for waves in (1, 0):
+            m = np.zeros_like(self.fire)
+            for j in range(waves, n, 2):
+                a = 2 * np.pi * j / n + .2
+                ux, uy = np.cos(a), np.sin(a)
+                far = long * size * ((9 if waves else 11) * (1 + .3 * np.cos(a - 2.3)) + 1.2 * np.sin(2 * np.pi * (turn + j * .31)))
+                side = 1.6 * waves * np.cos(2 * np.pi * turn + j) * size
+                way = []
+                for t, r in ((0, 3.2), (.35, 2.3 if waves else 2.5), (.7, 1.4), (1, .5)):
+                    off = side * np.sin(t * 5.2)
+                    way.append((at[0] + ux * (11 * size + far * t) - uy * off + lean[0] * t ** 1.3, at[1] + uy * (11 * size + far * t) + ux * off + lean[1] * t ** 1.3, max(.5, r * size)))
+                m |= self.path(*curve(way, 4))
+            self.burn(m, waves)
+        self.glows(self.path((*at, 12.8 * size)) & (self.s.y <= self.s.floor), 3)
+
+    def caught(self, at, drift):
+        """What has caught of its mane: the tips of the locks that stand up, at first; then those that lie back from its brow, all but their roots."""
+        size, (turn, long), low = self.k['mane'], self.burns, self.age == 2
+        locks = []
+        for j, way in enumerate(UP if low else BACK):
+            w = 1.5 * np.sin(2 * np.pi * (turn + j * .37)) * (not low)
+            pts = curve([(at[0] + x * size * (1 if low else long ** t) + (drift[0] + w) * t, at[1] + (y * size + w * (j % 2)) * (1 if low else long ** t) + drift[1] * t, max(.5, r * size)) for (x, y, r), t in zip(way, (0, .5, 1))], 4)
+            locks.append(pts[int(len(pts) * (.66 if low else (.12, .32, .2)[j % 3])):])
+        m = np.any([self.path(*pts) for pts in locks], axis=0)
+        self.burn(m, -low)
+        if not low:  # one fire, and the heart of each flame of it
+            hearts = np.any([self.path(*[(x, y, r * .42) for x, y, r in pts[:int(len(pts) * .8)]]) for pts in locks], axis=0) & self.fire
+            self.glows(shrink(m) & self.fire, 2), self.glows(hearts & shrink(m), 3)
+
     def ears(self, at):
         high = 2 * self.row
         for side, (x, y) in zip(('far', 'near'), {2: ((3, 6), (-7, 6)), 3: ((4, 8), (-8, 8)), 4: ((4, 9), (-10, 9))}[self.age]):
-            self.s.map(self.X(at[0]) + x, self.Y(at[1]) - y - high, EAR[side + '_back' * self.row], self.key(False), 1)
+            self.place(self.X(at[0]) + x, self.Y(at[1]) - y - high, EAR[side + '_back' * self.row], self.key(False))
 
     def head(self, at, face='calm', shut=False, drift=(0, 0)):
         x, y = round(self.X(at[0])), round(self.Y(at[1]))
+        own = (x - self.s.mid, self.s.floor - self.up - y)
+        self.sun = own
+        if self.age == 4:
+            self.rays(own, (np.clip(drift[0] * 3, -16, 3), drift[1]))
         if self.age:
-            self.mane((x - self.s.mid, self.s.floor - self.up - y), drift)
+            self.mane(own, drift)
+        if self.age in (2, 3):
+            self.caught(own, drift)
         if self.age > 1:
             self.ears(at)
         faces = FACES[self.age]
@@ -404,35 +489,46 @@ class Lion:
         rows, (ax, ay) = faces['back' if self.row else face]
         for was, now in SHUT.get(self.age, ()) if shut else ():
             rows = rows.replace(was, now)
-        self.s.map(x - ax, y - ay, lines(rows), self.key(shut), 1)
+        if self.age == 4:
+            self.scarf(x - ax, y - ay, lines(rows))
+        self.place(x - ax, y - ay, lines(rows), self.key(shut))
 
-    def cape(self, hip, sho, drift=(0, 0), low=0.):
-        """The king's own cloth (hero.py, mantle), clasped under its mane and laid over its back: its folds run from the clasp to its hem of gold, and its
-        end comes a beat late. `low`: how much less of it hangs, for one that lies down."""
-        if self.age < 4:
-            return
-        (hx, hy), (sx, sy), (rh, rw, rc), s, c = hip, sho, self.k['round'], self.s, self.s.c
-        back, lift = drift
-        up = [(sx + 2, sy + rc * .8), (sx - 3, sy + rc + .8), ((sx + hx) / 2, (sy + hy) / 2 + rw + .9), (hx, hy + rh + 1), (hx - rh * .75, hy + rh * .75 + .6)]
-        end = (hx - rh - 2.6 + back, hy - rh * (1.05 - low) + lift)
-        hem = [(hx - rh * .1 + back * .7, hy - rh * (1.5 - low) + lift * .6), ((hx + sx) / 2 - 1 + back * .3, (hy + sy) / 2 - rw * (1.45 - low) + lift * .3), (sx + 1, sy - rc * (.95 - low))]
-        at = lambda pts: [(self.X(x), max(0, min(s.floor, self.Y(max(0, y))))) for x, y in pts]
-        m = s.poly(*at(curve3(up) + [end] + curve3([end] + hem)))
-        c.shade(grow(m) & ~m, -1)
-        c.fill(m, 'red', 2 + (m & ~move(m, 0, 1)).astype(int) - (m & ~move(m, -2, 0)).astype(int))
-        x0, y0 = at([(sx - 2, sy + rc * .7)])[0]
-        for (x1, y1) in at([mix(end, hem[0], .45), mix(hem[0], hem[1], .2), mix(hem[0], hem[1], .8), mix(hem[1], hem[2], .5)]):  # each fold's shade, and the light on the next
-            own = Cel(s.n, s.n)
-            own.line(x0 + (x1 - x0) * .3, y0 + (y1 - y0) * .3, x1, y1, 1)
-            c.fill(own.a & m, 'red', 1)
-            c.fill(move(own.a, -1, 0) & ~own.a & m & (s.y > y0 + (y1 - y0) * .45), 'red', 3)
-        gold = m & ~move(m, 0, -2)
-        gold |= m & ~move(m, 1, -1) & (s.x < self.X(hx))
-        c.fill(gold, 'gilt', 3 - (gold & ~move(m, 0, -1)).astype(int))
-        s.hand |= m
+    def scarf(self, x, y, rows):
+        """What is left of a red one that went round it twice, and the throne's own gold to hold it."""
+        face = Cel(self.s.n, self.s.n)
+        face.map(x, y, rows, dict.fromkeys(''.join(rows), INK))
+        m = np.any([move(face.a, dx, dy) for dx, dy in ((0, 1), (0, 2), (0, 3), (-1, 1), (1, 1), (-1, 2), (1, 2), (-2, 1), (2, 1))], axis=0) & ~face.a & (self.s.y > y + len(rows) * .68) & (self.s.y <= self.s.floor)
+        self.over(m)
+        self.s.c.shade(grow(m) & ~m & ~self.fire, -1)
+        self.s.c.fill(m, 'red', 2 + (m & ~move(m, 1, 1)).astype(int) - (m & ~move(m, -1, -1)).astype(int))
+        self.s.hand |= m
+        self.place(x + 5, y + len(rows) - 1, CLASP, {'g': C('gilt', 3), 'G': C('gilt', 4), 'o': C('gilt', 1), 'k': INK})
+
+    def place(self, x, y, rows, key):
+        own = Cel(self.s.n, self.s.n)
+        own.map(round(x), round(y), rows, key)
+        self.over(own.a)
+        self.s.map(x, y, rows, key, 1)
 
     def done(self):
-        return self.s.done()
+        """The line round a fire is no ink: it is where the fire ends."""
+        c, solid = self.s.c, self.s.c.a & ~self.fire
+        c.c = np.where(self.fire, c.glow, c.c)
+        self.s.done()
+        rim, code = (c.c == INK) & ~solid & grow(self.fire), C(*self.f['fire'][0])
+        c.c, c.glow = np.where(rim, code, c.c), np.where(rim, code, c.glow)
+        if self.age == 4 and self.burns[1] >= 1:
+            self.sparks()
+        return c
+
+    def sparks(self):
+        """What flies off it behind, and is out before the ground."""
+        c, (x, y), (turn, long) = self.s.c, self.sun, self.burns
+        for n, high in enumerate((15, 3, 9)):
+            t = (turn + n / 3) % 1
+            px, py = round(self.X(x - 17 - (5 + 9 * long) * t - 2 * n)), round(self.Y(y + high - 17 * t * t - self.up))
+            if t < .9 and not c.a[py, px]:
+                c.c[py, px] = c.glow[py, px] = C(*self.f['fire'][3 - int(t * 3.4)])
 
 
 def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, face='calm', shut=False, drift=(0, 0), arch=0., blade=0., up=0.):
@@ -456,7 +552,6 @@ def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, f
     lay(False, True), lay(True, True)
     m = c.trunk(hip, sho, arch, blade)
     lay(False, False), c.spots(m, hip), lay(True, False), c.neck(sho, head)
-    c.cape(hip, sho, drift)
     c.head(head, face, shut, drift)
     return c.done()
 
@@ -490,7 +585,6 @@ def couched(age, row, coat, head, breath=0., face='calm', shut=False, tail=(0, 0
     q = z * (1 if age else .7)
     c.tail([(x, 2.4 * z, k['tail'][0][2]), (x - 3 * q, r, r), (x - 7 * q, r * .8, r), (x - 10 * q + tail[0], r * .8 + tail[1], r)])
     arm(1), c.trunk(hip, sho, .3 * z), haunch(), arm(0)
-    c.cape(hip, sho, (0, 0), .28)
     c.head(at, face, shut, drift)
     return c.done()
 
@@ -550,10 +644,12 @@ def curled(age, row, coat, i):
     return c.done()
 
 
+FRAMES = {'idle': 4, 'walk': 6, 'sit': 4, 'sleep': 2, 'windup': 2, 'attack': 3, 'fallen': 1, 'joy': 4, 'roar': 4}
 HANG = (0, 1, 1, 0)  # how high its head is as it breathes; the ends of its mane are where it was a beat ago
 
 
 def draw(row, act, i, age, coat):
+    Lion.burns = i / FRAMES[act], {'walk': (1,), 'sit': (.9,), 'sleep': (.5,), 'fallen': (.3,), 'windup': (.8, .7), 'attack': (1.3, 1.1, 1), 'roar': (.7, 1.35, 1.5, 1.1), 'joy': (1.15,)}.get(act, (1,) * 9)[i if act in ('windup', 'attack', 'roar') else 0]
     k = AGES[age]
     z, (hx, hy), (sx, sy), (nx, ny), at = k['z'], k['hip'], k['sho'], k['head'], near(k)
     big, tail = age > 1, k['tail']

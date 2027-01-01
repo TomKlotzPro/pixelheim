@@ -225,7 +225,7 @@
         {"id": "white", "name": "White", "called": "Flour"},
         {"id": "dark", "name": "Dark mane", "called": "Molasses"}
       ],
-      "ages": ["Lion cub", "Young lion", "Lion", "Great lion", "The lion of the throne"],
+      "ages": ["Lion cub", "Young lion", "Evening lion", "Hearth lion", "The other sun"],
       "fights": {
         "kind": "hunts",
         "health": [0.45, 0.6, 0.75, 0.9, 1.1],

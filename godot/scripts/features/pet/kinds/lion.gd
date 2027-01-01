@@ -22,12 +22,15 @@ const FREEZES := 2
 const GREAT_S := 1.3
 const CROWDED := 2
 const HEAD_OUT := 0.5
-const HEAD_UP := 0.55
+const HEAD_UP := 0.5
 const BADLY_HURT := 0.5
 ## `king`: beasts lie down for the hero from as far as they would have seen
 ## them, and get up once they are so much further.
 const LETS_UP := 2.0 * MapView.TILE
+## How far the fire of its mane shows at each age: a hearth's, then a sun's.
+const GLOWS: Array[float] = [0.0, 0.0, 0.0, 36.0, 60.0]
 
+var _glow: PointLight2D
 var _next_roar := 0.0
 ## How many times over the hero's last blow counted, and whether this fight has
 ## been told of its pride.
@@ -37,6 +40,18 @@ var _told := false
 ## whether this place has been told.
 var _bowed := {}
 var _hailed := false
+
+
+func wear(at_age: int) -> void:
+	super(at_age)
+	if GLOWS[age] == 0.0:
+		return
+	if _glow == null:
+		_glow = Lights.make(Vector2.ZERO, GLOWS[age], Lights.CANDLE, Lights.CANDLE_ENERGY)
+		_glow.set_meta("pulse", true)
+		add_child(_glow)
+	_glow.position.y = _top() * HEAD_UP
+	Lights.reach(_glow, GLOWS[age])
 
 
 func come_up() -> void:

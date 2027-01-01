@@ -382,4 +382,6 @@ static func _body(id: String, age: int, coat_id: String) -> Texture2D:
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
 	var body := _body(id, age, coat_id)
 	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
-	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, 0), size))
+	# One with flames all round its head says where its face is.
+	var face: Array = FigureArt.about(Pets.sheet(id, age, coat_id)["sheet"]).get("face", [body.get_width() - size.x, 0])
+	return Ink.part(body, Rect2(Vector2(face[0], face[1]), size))

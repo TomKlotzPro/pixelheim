@@ -3,7 +3,8 @@
 
 A kind is a module `pet_<kind>.py`: CELLS, the side of its cell at each age (32, 48, 72 or 96); COATS, the names of its coats
 (the ids of pets.json's `coats`); STRIDES, the ground a frame of its walk covers at each age, in pixels; MORE, if it does more than ACTS (`fly`); FPS, those of
-its acts that go at another pace; and draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
+its acts that go at another pace; FACE, at an age where its head isn't the top and the right end of what is drawn of it, where the 24 by 22 window on it
+begins, from that corner (PetsScreen.head); and draw(row, act, i, age, coat) -> Cel. Row 0 comes towards us, row 1 goes away; both go right (the game mirrors them)."""
 import glob
 import importlib
 import os
@@ -35,6 +36,8 @@ def draw(names=()):
                 box = Image.open(file + '.png').crop((0, 0, n, n)).getchannel('A').getbbox()
                 facts[name] = {'cell': [n, n], 'foot': [n // 2, GROUND[n]], 'rows': ['towards', 'away'], 'columns': table(acts),
                                'body': [box[0], box[1], box[2] - box[0], box[3] - box[1]], 'lit': os.path.exists(file + '_lit.png'), 'stride': of.STRIDES[age]}
+                if age in getattr(of, 'FACE', {}):
+                    facts[name]['face'] = of.FACE[age]
     write(os.path.join(HERE, 'pets.json'), facts)
 
 
