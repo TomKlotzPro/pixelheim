@@ -68,6 +68,14 @@ func test_it_goes_into_who_stands_and_over_who_ducks() -> void:
 	assert_eq([walk.bonks, walk.ducked], [0, 6])
 
 
+func test_nobody_takes_rook_for_hob() -> void:
+	assert_true(MastScene.rook_carries(), "Hob hasn't come home")
+	for who: Dictionary in MastScene._greets():
+		assert_false("Hob" in who["call"] or "Dad" in who["answer"] or who["who"] == "saltmere_rook", who["who"])
+	for how: String in ["none", "some", "quiet", "all"]:
+		assert_eq("%d" in MastScene.words()["rook_told"][how], "%d" in MastScene.words()[how][0], how)
+
+
 func test_he_waits_for_a_hero_left_behind() -> void:
 	var walk := MastWalk.new()
 	for _tick in 100:

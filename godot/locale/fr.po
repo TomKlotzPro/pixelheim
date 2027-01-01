@@ -35121,6 +35121,14 @@ msgid "%d good mornings. That's a quiet day, for me. Was that your head, before?
 msgstr "%d bonjours. C'est une journée calme, pour moi. C'était votre tête, tout à l'heure ? Elle sonnait bien."
 
 #: assets/data/tale_boat.json
+msgid "%d people saw me. I'll have to move house. Was that your head, before? Sorry. I was looking behind me."
+msgstr "%d personnes m'ont vu. Je vais devoir déménager. C'était votre tête, tout à l'heure ? Pardon. Je regardais derrière moi."
+
+#: assets/data/tale_boat.json
+msgid "%d people saw me. I'll have to move house. You duck well, though. That's half of my trade."
+msgstr "%d personnes m'ont vu. Je vais devoir déménager. Mais vous vous baissez bien. C'est la moitié du métier."
+
+#: assets/data/tale_boat.json
 msgid "%d strokes, three times round. Nobody's ever been quicker. Nobody's ever been. Here's a penny. That's a fare."
 msgstr "%d coups de perche, trois tours. Personne n'a fait mieux. Personne ne l'a fait. Tenez, un sou. C'est le prix du passage."
 
@@ -35233,6 +35241,10 @@ msgid "Everybody said good morning! Every one. What a lovely town. ...Why is eve
 msgstr "Tout le monde a dit bonjour ! Tout le monde. Quelle ville charmante. …Pourquoi sont-ils tous assis ?"
 
 #: assets/data/tale_boat.json
+msgid "Everybody saw me. All of them. Twenty years of never being seen, gone in one walk. ...Why is everyone sitting down?"
+msgstr "Tout le monde m'a vu. Tous. Vingt ans sans jamais être vu, perdus en une promenade. …Pourquoi sont-ils tous assis ?"
+
+#: assets/data/tale_boat.json
 msgid "For nothing, if she stays sold. Go and sit in her. See if she'll have you."
 msgstr "Pour rien, s'il reste vendu. Allez vous asseoir dedans. Voyez s'il veut de vous."
 
@@ -35265,10 +35277,6 @@ msgid "He's stopped talking. He takes off a hat he isn't wearing. It's for the s
 msgstr "Il ne parle plus. Il ôte un chapeau qu'il ne porte pas. C'est pour la mer."
 
 #: assets/data/tale_boat.json
-msgid "His mother turned his father's boat over to live in it, and has a mast to spare. He carries it by daylight."
-msgstr "Sa mère a retourné le bateau de son père pour y vivre. Il lui reste un mât. Il le porte en plein jour."
-
-#: assets/data/tale_boat.json
 msgid "Hob carried a ladder through here once. We had to redraw the town."
 msgstr "Hob a passé une échelle par ici, un jour. Il a fallu redessiner la ville."
 
@@ -35277,12 +35285,16 @@ msgid "Hob's away. I'll carry it. I've moved bigger things than this, and nobody
 msgstr "Hob n'est pas là. Je le porte. J'ai déplacé plus gros, et personne ne m'a jamais vu faire."
 
 #: assets/data/tale_boat.json
-msgid "Hob's bringing the mast down? Through the TOWN? ...I'll get my good hat in."
-msgstr "Hob descend le mât ? En pleine VILLE ? …Je rentre mon beau chapeau."
+msgid "Hob's mother turned his father's boat over to live in it, and has a mast to spare. It goes through town by daylight."
+msgstr "La mère de Hob a retourné le bateau du père pour y vivre. Il lui reste un mât. Il traversera la ville en plein jour."
 
 #: assets/data/tale_boat.json
 msgid "Hold this end. I sew, you choose. What do we patch her with?"
 msgstr "Tenez ce bout. Je couds, vous choisissez. On la rapièce avec quoi ?"
+
+#: assets/data/tale_boat.json
+msgid "I can SEE you, Rook!"
+msgstr "Je vous VOIS, Rook !"
 
 #: assets/data/tale_boat.json
 msgid "I can tell that patch from the point. I shout at it. It's good manners."
@@ -35315,6 +35327,10 @@ msgstr "C'est VRAIMENT un beau mât."
 #: assets/data/tale_boat.json
 msgid "It saw one Sunday. It rained. There. That'll hold longer than he did."
 msgstr "Elle a vu un seul dimanche. Il a plu. Voilà. Ça tiendra plus longtemps que lui."
+
+#: assets/data/tale_boat.json
+msgid "It's all paid for!"
+msgstr "Tout est payé !"
 
 #: assets/data/tale_boat.json
 msgid "Leave her wherever you like, mind. She'll be back at this jetty by breakfast. She always has been. ...I miss her already."
@@ -35377,8 +35393,12 @@ msgid "No mast, no sail, one oar. She rocks a little, as if you'd said something
 msgstr "Ni mât, ni voile, une seule rame. Il se balance un peu, comme si vous aviez dit quelque chose."
 
 #: assets/data/tale_boat.json
-msgid "Not one. Nobody's ever got me through without one. Mum'll want to know who you are."
-msgstr "Pas un seul. Personne ne m'avait jamais fait passer sans un bonjour. Maman voudra savoir qui vous êtes."
+msgid "No, you can't!"
+msgstr "Mais non !"
+
+#: assets/data/tale_boat.json
+msgid "Not so LOUD, Ola!"
+msgstr "Moins FORT, Ola !"
 
 #: assets/data/tale_boat.json
 msgid "Noted."
@@ -35395,6 +35415,14 @@ msgstr "Le mien. Il a arrêté la pluie, le poisson et Rook. Voilà. Elle ne ser
 #: assets/data/tale_boat.json
 msgid "On her stern, in chalk, in a harbourmaster's hand: \"Return to Sender\"."
 msgstr "Sur sa poupe, à la craie, d'une écriture de capitaine de port : « Retour à l'envoyeur »."
+
+#: assets/data/tale_boat.json
+msgid "Only Ola. Everyone hears Ola, and nobody listens. Twelve foot of mast, by daylight. You're wasted on the post."
+msgstr "Seulement Ola. Tout le monde entend Ola, et personne ne l'écoute. Douze pieds de mât, en plein jour. La poste ne vous mérite pas."
+
+#: assets/data/tale_boat.json
+msgid "Only Ola. Nobody's ever got me through with only Ola. Mum'll want to know who you are."
+msgstr "Seulement Ola. Personne ne m'avait jamais fait passer avec seulement Ola. Maman voudra savoir qui vous êtes."
 
 #: assets/data/tale_boat.json
 msgid "Only, if somebody says good morning, I turn round and say it back. All of me. It's how I was raised."
@@ -35421,8 +35449,8 @@ msgid "Right round. Mine only ever\nwent there and back."
 msgstr "Un tour complet. Le mien ne faisait\nque l'aller et le retour."
 
 #: assets/data/tale_boat.json
-msgid "See Hob and his mast down to the jetty"
-msgstr "Accompagnez Hob et son mât jusqu'au ponton"
+msgid "See Hob's mast down to the jetty"
+msgstr "Accompagnez le mât de Hob jusqu'au ponton"
 
 #: assets/data/tale_boat.json
 msgid "See this? \"Sundries: one boat.\" I've sold her four times and given her away twice. Once I pushed her out to sea myself."
@@ -35505,6 +35533,10 @@ msgid "That's sailing. I've nothing to add. I'll come and sit by it, evenings, i
 msgstr "C'est ça, naviguer. Rien à ajouter. Je viendrai m'asseoir là, le soir, si ça ne gêne pas. Allez le dire à Brin."
 
 #: assets/data/tale_boat.json
+msgid "The mast? Through the TOWN? ...I'll get my good hat in."
+msgstr "Le mât ? En pleine VILLE ? …Je rentre mon beau chapeau."
+
+#: assets/data/tale_boat.json
 msgid "There is a line to cross out in the harbour's ledger. Brin has sharpened a pencil for it."
 msgstr "Il y a une ligne à barrer dans le registre du port. Brin a taillé un crayon exprès."
 
@@ -35531,6 +35563,10 @@ msgstr "Deux. Attention à la cloche."
 #: assets/data/tale_boat.json
 msgid "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
 msgstr "Et hop, debout. Avec la voile d'Ola. Il vous faut quelqu'un qui connaît l'eau. Le vieux Pike, dans le marais."
+
+#: assets/data/tale_boat.json
+msgid "What mast?"
+msgstr "Quel mât ?"
 
 #: assets/data/tale_boat.json
 msgid "Which side do they want picking up from? ...No. All right. You steer. I'll say when it's wrong."

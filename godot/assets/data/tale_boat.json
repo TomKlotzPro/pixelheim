@@ -55,8 +55,8 @@
     {
       "id": "mast",
       "do": "own",
-      "text": "See Hob and his mast down to the jetty",
-      "hint": "His mother turned his father's boat over to live in it, and has a mast to spare. He carries it by daylight.",
+      "text": "See Hob's mast down to the jetty",
+      "hint": "Hob's mother turned his father's boat over to live in it, and has a mast to spare. It goes through town by daylight.",
       "at": {"mapId": "saltmere", "cell": [40, 17]},
       "hours": [6, 20]
     },
@@ -110,8 +110,14 @@
       "Trouble is, by day, people say good morning. And I turn round to see who's seen me. Mast and all.",
       "So run ahead and have a quiet word with them. Or duck. I always duck."
     ],
+    "rook_told": {
+      "none": "Only Ola. Everyone hears Ola, and nobody listens. Twelve foot of mast, by daylight. You're wasted on the post.",
+      "some": "%d people saw me. I'll have to move house. Was that your head, before? Sorry. I was looking behind me.",
+      "quiet": "%d people saw me. I'll have to move house. You duck well, though. That's half of my trade.",
+      "all": "Everybody saw me. All of them. Twenty years of never being seen, gone in one walk. ...Why is everyone sitting down?"
+    },
     "none": [
-      "Not one. Nobody's ever got me through without one. Mum'll want to know who you are.",
+      "Only Ola. Nobody's ever got me through with only Ola. Mum'll want to know who you are.",
       "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
     ],
     "some": [
@@ -147,7 +153,8 @@
         "call": "Morning, Hob!",
         "answer": "Morning, Captain!",
         "hushed": "(She salutes. Silently.)",
-        "hit": "Direct hit! Again!"
+        "hit": "Direct hit! Again!",
+        "rook": {"call": "I can SEE you, Rook!", "answer": "No, you can't!"}
       },
       {
         "who": "saltmere_rook",
@@ -167,7 +174,17 @@
         "hushed": "(He'll miss it. All right.)",
         "hit": "My FISH!"
       },
-      {"who": "saltmere_ola", "sprite": "ola", "at": [384, 252], "loud": true, "call": "GOOD MORNING!", "answer": "MORNING, OLA!", "hushed": "", "hit": ""},
+      {
+        "who": "saltmere_ola",
+        "sprite": "ola",
+        "at": [384, 252],
+        "loud": true,
+        "call": "GOOD MORNING!",
+        "answer": "MORNING, OLA!",
+        "hushed": "",
+        "hit": "",
+        "rook": {"answer": "Not so LOUD, Ola!"}
+      },
       {
         "who": "saltmere_brin",
         "sprite": "brin",
@@ -175,7 +192,8 @@
         "call": "Good morning. 9:14.",
         "answer": "Morning, Harbourmaster!",
         "hushed": "(She writes it down instead.)",
-        "hit": "Noted."
+        "hit": "Noted.",
+        "rook": {"answer": "It's all paid for!"}
       },
       {
         "who": "boat_fisher",
@@ -184,7 +202,8 @@
         "call": "Morning! Fine mast!",
         "answer": "Morning! It's Dad's!",
         "hushed": "(He nods. So does the fish.)",
-        "hit": "It IS a fine mast."
+        "hit": "It IS a fine mast.",
+        "rook": {"answer": "What mast?"}
       }
     ],
     "evening": {
@@ -214,7 +233,7 @@
       "saltmere_hob": ["Dad's spare mast is under my bed. Well, my feet are on it. When you've a sail, come and find me."]
     },
     "mast": {
-      "saltmere_ola": ["Hob's bringing the mast down? Through the TOWN? ...I'll get my good hat in."],
+      "saltmere_ola": ["The mast? Through the TOWN? ...I'll get my good hat in."],
       "saltmere_brin": ["Hob carried a ladder through here once. We had to redraw the town."]
     },
     "river": {

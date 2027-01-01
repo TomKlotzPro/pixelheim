@@ -63,9 +63,12 @@ func _ready() -> void:
 	keep()
 
 
-## Who is out, but for whoever has the mast.
+## Who is out, but for whoever has the mast, and what is said where that is Rook.
 static func _greets() -> Array:
-	return (words()["greets"] as Array).filter(func(who: Dictionary) -> bool: return not (rook_carries() and who["who"] == "saltmere_rook"))
+	if not rook_carries():
+		return words()["greets"]
+	return (words()["greets"] as Array).filter(func(who: Dictionary) -> bool: return who["who"] != "saltmere_rook") \
+			.map(func(who: Dictionary) -> Dictionary: return who.merged(who.get("rook", {}), true))
 
 
 ## Whoever is here is not also in the street.
@@ -248,7 +251,10 @@ func _step_mast() -> void:
 		world.camera_rig.shake(2.0, 0.25)
 		for one in _folk:
 			one.hop(3.0)
-		var told: Array = words()["none" if walk.greeted <= 1 else "all" if walk.greeted >= _folk.size() else "some" if walk.bonks > 0 else "quiet"].duplicate()
+		var how := "none" if walk.greeted <= 1 else "all" if walk.greeted >= _folk.size() else "some" if walk.bonks > 0 else "quiet"
+		var told: Array = words()[how].duplicate()
+		if rook_carries():
+			told[0] = words()["rook_told"][how]
 		if "%d" in told[0]:
 			told[0] = told[0] % walk.greeted
 		Tales.keep(TaleBoat.ID, "mornings", walk.greeted, GameState)

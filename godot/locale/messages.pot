@@ -35121,6 +35121,14 @@ msgid "%d good mornings. That's a quiet day, for me. Was that your head, before?
 msgstr ""
 
 #: assets/data/tale_boat.json
+msgid "%d people saw me. I'll have to move house. Was that your head, before? Sorry. I was looking behind me."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d people saw me. I'll have to move house. You duck well, though. That's half of my trade."
+msgstr ""
+
+#: assets/data/tale_boat.json
 msgid "%d strokes, three times round. Nobody's ever been quicker. Nobody's ever been. Here's a penny. That's a fare."
 msgstr ""
 
@@ -35233,6 +35241,10 @@ msgid "Everybody said good morning! Every one. What a lovely town. ...Why is eve
 msgstr ""
 
 #: assets/data/tale_boat.json
+msgid "Everybody saw me. All of them. Twenty years of never being seen, gone in one walk. ...Why is everyone sitting down?"
+msgstr ""
+
+#: assets/data/tale_boat.json
 msgid "For nothing, if she stays sold. Go and sit in her. See if she'll have you."
 msgstr ""
 
@@ -35265,10 +35277,6 @@ msgid "He's stopped talking. He takes off a hat he isn't wearing. It's for the s
 msgstr ""
 
 #: assets/data/tale_boat.json
-msgid "His mother turned his father's boat over to live in it, and has a mast to spare. He carries it by daylight."
-msgstr ""
-
-#: assets/data/tale_boat.json
 msgid "Hob carried a ladder through here once. We had to redraw the town."
 msgstr ""
 
@@ -35277,11 +35285,15 @@ msgid "Hob's away. I'll carry it. I've moved bigger things than this, and nobody
 msgstr ""
 
 #: assets/data/tale_boat.json
-msgid "Hob's bringing the mast down? Through the TOWN? ...I'll get my good hat in."
+msgid "Hob's mother turned his father's boat over to live in it, and has a mast to spare. It goes through town by daylight."
 msgstr ""
 
 #: assets/data/tale_boat.json
 msgid "Hold this end. I sew, you choose. What do we patch her with?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I can SEE you, Rook!"
 msgstr ""
 
 #: assets/data/tale_boat.json
@@ -35314,6 +35326,10 @@ msgstr ""
 
 #: assets/data/tale_boat.json
 msgid "It saw one Sunday. It rained. There. That'll hold longer than he did."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "It's all paid for!"
 msgstr ""
 
 #: assets/data/tale_boat.json
@@ -35377,7 +35393,11 @@ msgid "No mast, no sail, one oar. She rocks a little, as if you'd said something
 msgstr ""
 
 #: assets/data/tale_boat.json
-msgid "Not one. Nobody's ever got me through without one. Mum'll want to know who you are."
+msgid "No, you can't!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Not so LOUD, Ola!"
 msgstr ""
 
 #: assets/data/tale_boat.json
@@ -35394,6 +35414,14 @@ msgstr ""
 
 #: assets/data/tale_boat.json
 msgid "On her stern, in chalk, in a harbourmaster's hand: \"Return to Sender\"."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Only Ola. Everyone hears Ola, and nobody listens. Twelve foot of mast, by daylight. You're wasted on the post."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Only Ola. Nobody's ever got me through with only Ola. Mum'll want to know who you are."
 msgstr ""
 
 #: assets/data/tale_boat.json
@@ -35421,7 +35449,7 @@ msgid "Right round. Mine only ever\nwent there and back."
 msgstr ""
 
 #: assets/data/tale_boat.json
-msgid "See Hob and his mast down to the jetty"
+msgid "See Hob's mast down to the jetty"
 msgstr ""
 
 #: assets/data/tale_boat.json
@@ -35505,6 +35533,10 @@ msgid "That's sailing. I've nothing to add. I'll come and sit by it, evenings, i
 msgstr ""
 
 #: assets/data/tale_boat.json
+msgid "The mast? Through the TOWN? ...I'll get my good hat in."
+msgstr ""
+
+#: assets/data/tale_boat.json
 msgid "There is a line to cross out in the harbour's ledger. Brin has sharpened a pencil for it."
 msgstr ""
 
@@ -35530,6 +35562,10 @@ msgstr ""
 
 #: assets/data/tale_boat.json
 msgid "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "What mast?"
 msgstr ""
 
 #: assets/data/tale_boat.json
