@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "id": "stones",
+      "name": "Bands and stones",
+      "holds": ["band_of_grit", "ring_of_clarity", "quickstep_ring", "garnet_ring", "sapphire_ring"],
+      "whole": "Five in a row, and the light goes round the room to tell the others."
+    },
+    {
+      "id": "charms",
+      "name": "Charms",
+      "holds": ["bone_charm", "inkwell_charm", "rabbit_foot", "lodestone_charm", "moon_pendant"],
+      "whole": "Five lucky things side by side. The whole house holds its breath. Then a floorboard creaks, and it's over."
+    },
+    {
+      "id": "beasts",
+      "name": "Beasts",
+      "holds": ["fang_necklace", "wolfstooth_collar", "hawk_brooch", "owl_brooch", "lion_brooch"],
+      "whole": "Teeth, claws and feathers, all in one row. Nobody growled. It was close."
+    },
+    {
+      "id": "waters",
+      "name": "What the water gave back",
+      "holds": ["refill_ring", "skaters_ring", "drowned_signet", "ferrymans_coin", "smugglers_compass"],
+      "whole": "For a moment the floor moves like a deck. Then it remembers it's a floor."
+    },
+    {
+      "id": "theirs",
+      "name": "Somebody's",
+      "holds": ["duelists_ring", "miras_thimble", "spoon_on_a_string", "gulp_tooth", "kings_signet"],
+      "whole": "Five people's things, side by side. They'd never have agreed to sit together."
+    }
+  ],
+  "whole": "Not one bed left empty. Somewhere, a jeweller wakes up with a start.",
+  "hints": {
+    "band_of_grit": "Iron. Hilda would know.",
+    "ring_of_clarity": "On Hilda's counter, for customers who think.",
+    "quickstep_ring": "On Hilda's counter, if it hasn't run off.",
+    "garnet_ring": "Up the pass, on a driver's finger.",
+    "sapphire_ring": "Somewhere cold, where the wagons stop.",
+    "bone_charm": "In the drawer at Hilda's that nobody asks about.",
+    "inkwell_charm": "Where a harbour buys its lamp oil.",
+    "rabbit_foot": "Not on the rabbit. Try a harbour.",
+    "lodestone_charm": "From the far end of some road, on market day.",
+    "moon_pendant": "Somebody follows the soldiers, and sells it by lantern light.",
+    "fang_necklace": "A cutthroat's taste. Ask whoever sells to soldiers.",
+    "wolfstooth_collar": "In a cauldron, two pelts from now.",
+    "hawk_brooch": "The best Hilda has. She doesn't show it to everybody.",
+    "owl_brooch": "Hilda keeps it at the back. It knows why.",
+    "lion_brooch": "At Hilda's, once she takes you seriously.",
+    "duelists_ring": "Lost at cards, up the pass. Or won.",
+    "kings_signet": "Somebody sold it. Somebody else is asking a great deal for it."
+  }
+}

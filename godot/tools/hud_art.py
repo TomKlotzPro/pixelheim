@@ -146,6 +146,53 @@ def medallion() -> None:
         save(img, "window_" + name)
 
 
+def animal() -> None:
+    """The small sister of the hero's medallion, for the animal beside them: its
+    health in the groove, grey while it lies down, and its level in a drop of wax."""
+    n, mid = 34, 16.5
+    img, well = sheet(n, n), sheet(n, n)
+    groove = []
+    for y in range(n):
+        for x in range(n):
+            dx, dy = x - mid, y - mid
+            d, lit = math.hypot(dx, dy), way(dx, dy)
+            if d > 16.6:
+                continue
+            if d > 15.6:
+                color = INK
+            elif d > 14.1:
+                color = tone(GOLD[:4], lit if d > 14.9 else lit * 0.7 - 0.25)
+            elif d > 12.1:
+                color = GLASS[2] if d > 13.1 and lit > 0 else GLASS[1]
+                groove.append((x, y))
+            elif d > 11.2:
+                color = INK
+            else:
+                # The hero's own sky, and the rim's shade on it.
+                ray = int((math.atan2(dy + 2, dx) % math.tau) / math.tau * 16) % 2
+                sky = hx("bfe4e0" if ray else "a9d7da")
+                well.putpixel((x, y), tuple(int(v * 0.72) for v in sky[:3]) + (255,) if d > 10.1 and dy < 3 else sky)
+                continue
+            img.putpixel((x, y), color)
+    save(thrown(img, 1, 2), "animal_medal")
+    save(well, "animal_well")
+    for name, tones in (("animal_hp", HEALTH), ("animal_rest", ramp("e4dccb b3a894 8c816e 5f574a"))):
+        lit = sheet(n, n)
+        for x, y in groove:
+            lit.putpixel((x, y), tones[0] if math.hypot(x - mid, y - mid) > 13.1 and way(x - mid, y - mid) > 0.1 else tones[1] if math.hypot(x - mid, y - mid) > 13.1 else tones[2])
+        save(lit, name)
+    n, mid = 14, 6.5
+    wax = sheet(n, n)
+    for y in range(n):
+        for x in range(n):
+            dx, dy = x - mid, y - mid
+            edge = 6.2 + 0.45 * math.sin(math.atan2(dy, dx) * 5 + 0.7)
+            d, lit = math.hypot(dx, dy), way(dx, dy)
+            if d <= edge:
+                wax.putpixel((x, y), RED[3] if d > edge - 1 else RED[0] if d > 4.2 and lit > 0.45 else RED[2] if d > 4.2 and lit < -0.45 else RED[1])
+    save(thrown(wax), "animal_seal")
+
+
 # Where the book's page lies in the medallion: the face's middle on the
 # window's, a little low, the shoulders cut by its foot.
 SEAT = (-87, -7)
@@ -553,6 +600,7 @@ def props() -> None:
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     medallion()
+    animal()
     hero()
     seal()
     ranks()

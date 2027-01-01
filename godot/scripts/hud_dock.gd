@@ -27,6 +27,8 @@ const SLIP_WIDE := 330.0
 var world: World
 ## The hero's corner, at the bottom left.
 var plate: HudCorner
+## The animal beside them, at its right.
+var animal: HudAnimal
 ## The skills and the potion, left of the Menu: what rests in calm play.
 var skills_row: HudSlots
 ## The hero's health a frame ago.
@@ -55,6 +57,8 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	plate = HudCorner.new(self)
 	add_child(plate)
+	animal = HudAnimal.new(self)
+	add_child(animal)
 	skills_row = HudSlots.new(self)
 	add_child(skills_row)
 	add_child(_book())
@@ -72,6 +76,7 @@ func _ready() -> void:
 ## its left, all on one foot; the menu opens over the book.
 func place() -> void:
 	plate.place_corner()
+	animal.position = Vector2(plate.position.x + HudCorner.PLATE.x + HudAnimal.AT.x, FOOT - HudAnimal.AT.y)
 	menu_button.position = Vector2(1280 - EDGE.x + 4.0 - menu_button.size.x, FOOT + 4.0 - menu_button.size.y)
 	var gap := MENU_GAP_TOUCH if Touch.enabled() else MENU_GAP
 	skills_row.position = Vector2(menu_button.position.x - gap - skills_row.size.x, FOOT + 2.0 - HudSlots.STAMP.y)
@@ -93,6 +98,8 @@ func pieces() -> Array[Rect2]:
 	if not is_visible_in_tree() or modulate.a <= 0.0:
 		return []
 	var out := plate.corner_pieces()
+	if animal.visible:
+		out.append(animal.get_global_rect())
 	out.append(menu_button.get_global_rect().merge(points.get_global_rect()) if points.visible else menu_button.get_global_rect())
 	if skills_row.modulate.a > 0.0:
 		out.append(skills_row.get_global_rect().grow_side(SIDE_TOP, HudSlots.CAP_RISE))
@@ -164,7 +171,7 @@ func _build_slip() -> void:
 ## none on touch, where a tap has the mouse stay where it was.
 func _show_slip() -> void:
 	var says: Array = _over.get_meta("slip", []) if _over != null and _over.is_visible_in_tree() and not menu.visible and not Touch.enabled() else []
-	slip.visible = not says.is_empty() and (_over == plate or skills_row.modulate.a > 0.0)
+	slip.visible = not says.is_empty() and (_over == plate or _over == animal or skills_row.modulate.a > 0.0)
 	if not slip.visible:
 		return
 	if says != _slip_shown:

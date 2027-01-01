@@ -1,7 +1,9 @@
 # The fox's flows (scripts/features/pet/kinds/fox.gd), a line each as in
 # flows.txt. In a fight it bites light and often; struck down it is only
-# pretending the first time, and up again with foes about; and a fox of many
-# tails has two foxes of light beside it a while (summoned=).
+# pretending the first time, and up again with foes about; and the last of them,
+# all its tails alight, has two foxes of light beside it a while (summoned=), and
+# grows into that one on the page that shows it.
 fox-bites | --map overworld --at 70,40 --role warrior --level 13 --pet fox:2:red:Paprika fight kill hurt pack --foe orc | map=overworld pet=fox:2:up:\d+%:\d\.\d:\w+ pethelped=[12]?\d%:falls0 | combat
 fox-pretends | --map overworld --at 70,40 --role warrior --level 8 --pet fox:1:silver:Sixpence petdown fight pack --foe orc | map=overworld pet=fox:1:down:0%:\d+\.\d:dead | combat
 fox-tails | --map overworld --at 70,40 --role mage --level 21 --pet fox:4:snow:Sorbet fight hurt pack --foe troll | map=overworld pet=fox:4:up:\d+%:\d\.\d:\w+ summoned=fox_of_light:2:\d\.\ds:\w+ | combat
+fox-grows | --map town --at 40,27 --pet fox:3:red:Paprika petgrows --wait 6 | pet=fox:4:up:100%:\d\.\d:\w+ | town

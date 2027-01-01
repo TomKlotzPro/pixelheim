@@ -1,19 +1,19 @@
-"""The crown's own dragon at its five ages: a hatchling, all head and belly; a young one, all legs; a dragonet with its first horns; a young dragon
-with real wings; the crown's, under its red cloth. It is Fafnyr's kin (bosses.py): the same clay, hide, plates and wings, warmer and younger, its
-heads placed by hand. `python pet_dragonet.py OUT.png [age ...]`: every frame, large."""
+"""The crown's own dragon at its five ages: a hatchling, all head and belly; a young one, all legs; a dragonet whose wings have grown without it; a
+long young dragon with a fire in its throat; a dragon of the Reach, its wings half open, its horns branched like a crown, embers between its scales.
+It is Fafnyr's kin (bosses.py): the same clay, hide, plates and wings, warmer and younger, its heads placed by hand. `python pet_dragonet.py OUT.png [age ...]`: every frame, large."""
 from functools import lru_cache
 
 import numpy as np
-from beasts import Stage, bound, trot
-from clay import Clay, Joint, Skin
-from pet_dog import cloth
+from beasts import Stage, bound, shrink, trot
+from clay import Clay, Joint, Skin, grit
 from kit import *
 
-CELLS = (32, 48, 72, 72, 96)
+CELLS = (32, 48, 72, 96, 96)
 STRIDES = (4.75, 5, 5.25, 5.75, 6.5)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
 COATS = ('ember',)
 MORE = (('fly', 4, 10, True),)  # what it does beside what they all do (pets.ACTS)
 FLOOR = {32: 26, 48: 38, 72: 60, 96: 82}
+FACE = {4: (55, 30)}  # under its antlers (pets.py)
 YAW = .6  # towards us; away it is turned as much the other way
 ALONG, UP = np.cos(YAW), np.cos(.36)  # what is left on the sheet of a pixel ahead, and of one up (Clay's `above`)
 
@@ -29,6 +29,32 @@ def plated(clay, cel, m, v):
     tone = 1 + (np.abs(clay.lx) < 2).astype(int) - (k < 1)
     cel.fill(hot, 'flame', tone)
     cel.glow = np.where(hot, C('flame', 0) + tone + 1, cel.glow)
+
+
+def burns(cel, m, t):
+    """Fire in tone `t` where `m` is: it shines as it is drawn."""
+    code = np.where(m, C('flame', 0) + np.clip(t, 0, 4), -1)
+    cel.c, cel.glow = np.where(m, code, cel.c), np.where(m, code, cel.glow)
+
+
+def embers(clay, cel, crest, much, breath):
+    """The fire it carries, once it is painted: a line of it between each of its throat's plates and the next, brightest at `crest` along them, `much`
+    times as far when it is about to breathe; and with `breath`, between the scales on its shaded side, never quite the same a breath later."""
+    bare = (clay.hand < 0) & (cel.c != INK)
+    part = lambda kept: np.isin(clay.part, [i for i, skin in enumerate(clay.skins) if kept(skin)]) & bare
+    near = np.abs(clay.ly - crest) / much
+    throat = part(lambda skin: skin.ramp == 'slag')
+    burns(cel, throat & (np.mod(np.floor(clay.ly), 3) < 1), 3 - (near > 5).astype(int) - (near > 11))
+    burns(cel, throat & (np.mod(np.floor(clay.ly), 3) >= 1) & (near < 7), 1 - (near > 3).astype(int))
+    if breath is None:
+        return
+    row = np.floor(clay.ly / 4)
+    at = np.floor(clay.lx + row * 2.5)
+    some = np.mod(grit(np.floor(at / 5), row) + breath, 1)
+    scales = part(lambda skin: skin.ramp == 'oxblood' and skin.base == HIDE.base) & (cel.c % 8 < 4) & (np.mod(np.floor(clay.ly), 4) < 1) & (np.mod(at, 5) < 2)
+    burns(cel, scales & (some > .15), (some > .5).astype(int) + (some > .9))
+    blade = shrink(clay.part == clay.blade)  # its tail's end, like iron out of the forge
+    burns(cel, blade, 1 + shrink(blade).astype(int))
 
 
 PLATE = Skin('slag', 2, (-.2, .24, .66), over=plated, group='plate', line=1)
@@ -146,54 +172,58 @@ JI....Hi..............
 ...........bbbcccccb...
 .............bbbbbb....'''}),
     ('''
-J......H................
-JI.....iH...............
-JIi....iHi..............
-.JIi....iHi.............
-.iJIi....iHi............
-..iJIi....iHi...........
-...iJIIi...iH455........
-....iiJIIi.455555.......
-.......iJIi4555555......
-.222......iii55555544.444
-..2222....33kkkk54444455444
-...2222.33333kEEek4444444n4
-.22222233333333kkk4444444444
-2222222333333344444444444444
-.....22233333344444444444443''', {'shut': '''
-..22222.3333333344444411111.
-.22222....333333311113333t..
-..222.....22333333t3333333..
-...........2bb333333333bb...
-.............bbbbbbbbbb.....
-...............bbbb.........''', 'ajar': '''
-..22222.33333333kkktkkktkk..
-.22222....33333kkrrrrrrrrk..
-..222......223kkRRRRRRkc....
-..........22bbkkkkkkccb.....
-............bbbbbccccb......
-..............bbbbb.........''', 'wide': '''
-..22222.3333333kkktffgkkktk.
-.22222....33333kkxxffgGGGGG.
-..222......23kxxxxffggGGG...
-..........223kkxxxxffgGk....
-...........22bkkkxxfkktc....
-............2bbbkkkkcccb....
-..............bbbbbcccb.....
-................bbbbb.......'''}),
+....J....................
+....JI...J....h..........
+....JI...JI...hH....h....
+J...JI..JI..h.hH...hH....
+JI..iJI.JI..hH.hH..hH....
+.JI..JI.JI...hH.hHhH.....
+..JI.iJJJ.J...hHhHH......
+..iJI.JJI.JI...hHH.......
+...iJJJI..JI...hH........
+....iiJJIJJ....hH4.......
+......iOOI...455H5.......
+.222...iJIi4555555.......
+.2222...ii5555555544.444.
+..2222..33445555554444455
+...2222.33kkkk4444444444n4
+.222222233kEEkEk444444444
+2222222233333EE34444444444
+..22222333333344444444444.''', {'shut': '''
+..2222.33333344444444111..
+.22222...3333333111113t...
+..222.....22333333t33.....
+...........2bb33333bb.....
+.............bbbbbbb......''', 'ajar': '''
+..2222.33333333kkkttkkkt..
+.22222...33333kkrrrrrrk...
+..222.....223kkRRRRRkc....
+..........22bbkkkkkccb....
+............bbbbcccb......
+..............bbbb........''', 'wide': '''
+..2222.3333333kkktffgkkkt.
+.22222...33333kkxxffgGGGG.
+..222.....23kxxxxffggGG...
+.........223kkxxxxffgG....
+..........22bkkkxxfkkc....
+...........2bbbkkkkccb....
+.............bbbbbccb.....
+...............bbbb.......'''}),
 )
-AT = ((4, 7), (5, 8), (6, 10), (7, 11), (9, 13))  # where the neck enters
+AT = ((4, 7), (5, 8), (6, 10), (7, 11), (8, 16))  # where the neck enters
 
 LIDS = (  # its eye, shut and half shut: where, and the letters
     {'shut': ((5, 5, '54'), (4, 6, 'k44k'), (4, 7, '3kk4')), 'half': ((5, 5, '54'), (4, 6, 'kkk'), (4, 7, 'ekk'))},
     {'shut': ((5, 6, '44'), (5, 7, 'k44k'), (6, 8, 'kk')), 'half': ((5, 6, '44'), (5, 7, 'kkk'), (6, 8, 'ek'))},
     {'shut': ((9, 7, '444'), (8, 8, 'k44k'), (9, 9, 'kk4')), 'half': ((9, 7, '444'), (8, 8, 'kkkk'), (9, 9, 'Eek'))},
     {'shut': ((10, 8, '444'), (11, 9, 'k44k'), (12, 10, 'kk4')), 'half': ((10, 8, '444'), (11, 9, 'kkkk'), (12, 10, 'Eek'))},
-    {'shut': ((12, 10, '4444'), (13, 11, 'k444k'), (14, 12, 'kkk4')), 'half': ((12, 10, '4444'), (13, 11, 'kkkkk'), (14, 12, 'EEek'))})
+    {'shut': ((10, 14, '45554'), (10, 15, 'k444k4'), (11, 16, 'kkk4')), 'half': ((10, 14, '45554'), (10, 15, 'kkkkk4'), (11, 16, 'EkE4'))})
 KEY = {str(t): C('oxblood', t) for t in range(6)}
-KEY.update({'k': INK, 'n': C('oxblood', 0), 'e': (C('amber', 3), C('flame', 1)), 'E': (C('amber', 4), C('flame', 3)), 'a': C('slag', 2), 'b': C('slag', 3), 'c': C('slag', 4), 'd': C('slag', 5),
+KEY.update({'k': INK, 'n': C('oxblood', 0), 'e': (C('amber', 3), C('flame', 1)), 'E': (C('amber', 4), C('flame', 3)), 'O': C('amber', 4), 'a': C('slag', 2), 'b': C('slag', 3), 'c': C('slag', 4), 'd': C('slag', 5),
             'h': C('slag', 1), 'H': C('slag', 2), 'i': C('slag', 2), 'I': C('slag', 4), 'J': C('slag', 5), 't': C('ivory', 4), 'r': C('red', 0), 'R': C('red', 2),
             's': C('blackiron', 3), 'S': C('blackiron', 2), 'q': C('blackiron', 4), 'x': C('red', 0), **{ch: (C('flame', t), C('flame', t)) for ch, t in zip('fFgG', (1, 2, 3, 4))}})
+
+LIT = dict(KEY, b=(C('flame', 0), C('flame', 0)), c=(C('flame', 1), C('flame', 1)))  # its throat's light, under its jaw
 
 # a wing: its elbow, its wrist, the tips of its three fingers, where its skin comes back to its side; from the shoulder: forward, up, out
 FOLDED = ((-9, 13, 7), (-2, 32, 9), (-42, 33, 6), (-48, 18, 9), (-37, 5, 11), (-20, -2, 9))
@@ -203,6 +233,9 @@ WIDE = ((-6, 16, 14), (-5, 35, 30), (-28, 56, 50), (-58, 36, 48), (-50, 8, 34), 
 LOW = ((-3, 3, 18), (0, -7, 36), (-8, -40, 46), (-36, -36, 43), (-46, -12, 32), (-20, -3, 11))
 AHEAD = ((3, 3, 18), (14, -6, 34), (26, -34, 44), (2, -42, 42), (-28, -22, 34), (-18, -3, 11))  # the far one, low: one sees it past its chest
 RISING = ((-8, 15, 12), (-6, 31, 22), (-40, 24, 38), (-54, 6, 34), (-43, -6, 24), (-20, -3, 11))
+DRAGGED = ((-9, 17, 7), (-2, 46, 10), (-38, 34, 8), (-54, 4, 11), (-46, -22, 13), (-22, -6, 9))  # its wings have grown and the rest of it hasn't
+EASED = ((-9, 15, 9), (-5, 37, 13), (-42, 44, 13), (-54, 24, 15), (-42, 5, 14), (-20, -2, 11))
+MANTLED = ((-8, 17, 11), (-5, 42, 17), (-34, 62, 22), (-54, 43, 23), (-47, 15, 20), (-20, -2, 11))  # half open, as a dragon of the Reach stands
 TUCKED = ((-8, 8, 8), (4, 12, 14), (-28, 12, 13), (-38, 2, 14), (-30, -8, 13), (-18, -8, 10))
 
 
@@ -228,20 +261,19 @@ class Small(Clay):
 class Age:
     """Its measures, those of a great dragon being Fafnyr's. `k`: a pixel of his, here; `tall`: how high its back is; `long`: from hip to chest;
     `chest`, `belly`, `hip`: half-axes; `neck`: its path from the chest, `thick` along it; `leg`: how thick its legs are; `wing`: how big its wings;
-    `tail`: how long; `ridge`: how big what stands along its back; `spring`: how high it leaps for joy; `rest`: how its wings are held;
-    `crowned`: it wears the cloth and the gold."""
-    crowned = False
+    `tail`: how long; `ridge`: how big what stands along its back; `spring`: how high it leaps for joy; `rest`: how its wings are held; `looks`: how far
+    its head is bent down to whoever is before it."""
 
-    def __init__(self, **k):
-        self.__dict__.update(k)
+    def __init__(self, looks=0., **k):
+        self.__dict__.update(k, looks=looks)
 
 
 AGES = (
     Age(k=.225, tall=24, long=.62, chest=(15, 14, 13), belly=(15, 15, 14), hip=(13, 12, 12), neck=((6, 8), (10, 13), (14, 18)), thick=(11, 10, 9), leg=.8, wing=.42, tail=.56, ridge=0, spring=14, rest=FOLDED),
     Age(k=.26, tall=38, long=.85, chest=(14, 13, 11), belly=(14, 10, 10), hip=(12, 11, 10), neck=((8, 6), (14, 18), (20, 30)), thick=(10, 9, 7.6), leg=.8, wing=.6, tail=.85, ridge=0, spring=18, rest=FOLDED),
-    Age(k=.305, tall=34, long=.95, chest=(15, 14, 12), belly=(15, 11.6, 11), hip=(13, 12, 11), neck=((8, 6), (15, 18), (21, 32)), thick=(11, 9.6, 7.6), leg=.9, wing=.8, tail=.95, ridge=.8, spring=14, rest=FOLDED),
-    Age(k=.355, tall=34, long=1, chest=(17, 16, 13.5), belly=(16, 13, 12), hip=(14, 13, 12), neck=((8, 6), (17, 20), (24, 36)), thick=(13, 10.6, 8.2), leg=1., wing=.95, tail=1., ridge=.95, spring=10, rest=FOLDED),
-    Age(k=.43, tall=33, long=1, chest=(18, 16.5, 14.5), belly=(17, 14, 13), hip=(15, 13.5, 12.5), neck=((8, 6), (18, 21), (25, 39)), thick=(14, 11.4, 8.8), leg=1.1, wing=1., tail=1., ridge=1.1, spring=8, rest=FOLDED, crowned=True),
+    Age(k=.305, tall=34, long=.95, chest=(15, 14, 12), belly=(15, 11.6, 11), hip=(13, 12, 11), neck=((8, 6), (15, 18), (21, 32)), thick=(11, 9.6, 7.6), leg=.9, wing=1.2, tail=.95, ridge=.8, spring=14, rest=DRAGGED),
+    Age(k=.37, tall=36, long=1.12, chest=(17, 15.5, 13), belly=(17, 12, 11.4), hip=(14, 12.6, 11.6), neck=((7, 8), (12, 23), (17, 38), (27, 50)), thick=(12.6, 10.4, 8.8, 7.6), leg=1., wing=1.05, tail=1.15, ridge=1., spring=10, rest=EASED, looks=.12),
+    Age(k=.44, tall=35, long=1.06, chest=(18.5, 17, 14.5), belly=(17, 13.6, 12.6), hip=(15, 13.5, 12.5), neck=((8, 10), (10, 29), (13, 47), (25, 60)), thick=(14.6, 12, 10.2, 9), leg=1.1, wing=1.2, tail=1.15, ridge=1.15, spring=8, rest=MANTLED, looks=.34),
 )
 
 
@@ -277,28 +309,23 @@ def body(clay, away, a, low=0., pitch=0., roll=0., fwd=0., side=0., up=0., puff=
     """All of it but its head, whose place it gives. `neck`: how far its head is moved (ahead, up), or `coil`, its neck's own path; `feet`: right fore, left fore, right hind, left
     hind; `tail`: how far its middle and its end swing (side, up); `up`: how high it is off the ground; `curl`: 1 its tail comes round before it;
     `flat`: 1 it lies, its legs folded beside it."""
-    clay.blaze = [q * a.k for q in blaze]
+    clay.blaze = [q * a.k for q in blaze] if a.ridge == 0 else (0, 0)
     trunk = Joint((fwd, a.tall + low + up, side)).to(0, 0, 0, pitch=pitch, roll=roll)
     hip, chest = trunk.to(-18 * a.long, -4, 0, pitch=-pitch * .5), trunk.to(9 * a.long, 1, 0)
     clay.ball(chest, np.add(a.chest, puff), HIDE)
     clay.ball(trunk.to(-7 * a.long, -1, 0), np.add(a.belly, puff * .5), HIDE)
     clay.ball(hip, a.hip, HIDE)
     n = len(a.neck)
-    pts = [chest.at + np.array((f, u, o), float) for f, u, o in coil or [(f + neck[0] * j / (n - 1), u + neck[1] * j / (n - 1), 0) for j, (f, u) in enumerate(a.neck)]]
+    if coil and len(coil) < n:  # the same turn, a longer neck's
+        at = np.linspace(0, len(coil) - 1, n)
+        coil = np.stack([np.interp(at, range(len(coil)), q) for q in zip(*coil)], 1) * 1.2
+    pts = [chest.at + np.array((f, u, o), float) for f, u, o in (coil if coil is not None else [(f + neck[0] * j / (n - 1), u + neck[1] * j / (n - 1), 0) for j, (f, u) in enumerate(a.neck)])]
     clay.limb([chest(-2, 2, 0)] + pts, (a.thick[0],) + a.thick, HIDE)
     way = [np.subtract(pts[j + 1], pts[j]) for j in range(n - 1)]
     under = [np.array((w[1], -w[0], 0)) / max(1e-6, np.hypot(w[0], w[1])) for w in way]
     deep = a.chest[1]
     clay.limb([trunk(-20 * a.long, -a.belly[1] * .7, 0), trunk(-6 * a.long, -a.belly[1] * .85, 0), chest(7, -deep * .62, 0), chest(a.chest[0] * .78, 0, 0) + under[0] * 1.5]
               + [pts[j + 1] + under[j] * a.thick[j + 1] * .42 for j in range(n - 1)], (6, 8, deep * .58, deep * .54) + tuple(t * .62 for t in a.thick[1:]), PLATE)
-    if a.crowned:
-        around = np.cross(way[0] / np.linalg.norm(way[0]), (0, 0, 1))
-        at = mix(pts[0], pts[1], .62)
-        clay.limb([at + (around * np.cos(t) + np.array((0, 0, 1)) * np.sin(t)) * a.thick[0] * .93 for t in np.linspace(0, 2 * np.pi, 15)], [3.4] * 15, GOLD)
-        own = Stage(clay.w)
-        cloth(own, [(*clay.see(p)[:2], r * a.k) for p, r in ((hip.at, a.hip[1]), (trunk(-6, 0, 0), a.belly[1] + 1), (chest.at, a.chest[1]))], False)
-        m = own.c.a & (clay.part >= 0)
-        clay.hand[m], clay.shine[m], clay.z[m] = own.c.c[m], -1, clay.z[m] + .5
     # its tail
     (t0, t1), ground, q = tail, 3.2 + up, a.tail
     spine = [hip(-6, 2, 0), hip(-20 * q, -4 + t0[1], t0[0] * .5), hip(-34 * q, -12 + t0[1], t0[0]), hip(-46 * q, -14 + t1[1] * .6, t0[0] * .4 + t1[0] * .7), hip(-57 * q, -10 + t1[1], t1[0])]
@@ -311,7 +338,9 @@ def body(clay, away, a, low=0., pitch=0., roll=0., fwd=0., side=0., up=0., puff=
     on = on / np.linalg.norm(on)
     across = np.cross(on, clay.view[2])
     across = across / np.linalg.norm(across)
-    clay.sheet([end + on * 14, end + on * 3 + across * 5, end - on * 3, end + on * 3 - across * 5], SPIKE)
+    blade = max(1, a.ridge * 1.2)
+    clay.sheet([end + on * 14 * blade, end + on * 3 + across * 5 * blade, end - on * 3, end + on * 3 - across * 5 * blade], SPIKE)
+    clay.blade = len(clay.skins) - 1
     if a.ridge:  # what stands along its back
         stand = [mix(pts[1], pts[2], .7) + (-6, 3, 0), mix(pts[1], pts[2], .1) + np.array((-8, 5, 0)), mix(pts[0], pts[1], .3) + np.array((-9, 9, 0)), chest(-3, a.chest[1] - 1, 0), trunk(-8, a.belly[1] - 1, 0),
                  hip(-3, a.hip[1] - 1.4, 0), hip(-13, a.hip[1] - 5.4, 0), spine[1] + (0, 6, 0), spine[2] + (0, 4.4, 0)]
@@ -343,7 +372,7 @@ def pose(age, act, i):
     """What an act moves, in a great dragon's pixels: the body's, then the head's (its eye, its jaw)."""
     a, less = AGES[age], .5 if age == 0 else 1  # the smallest is all head: it can't go far before it
     rest = a.rest
-    folded = (rest if age > 2 else None, rest)  # a small one's far wing is lost behind it
+    folded = (rest if age > 1 else None, rest)  # a small one's far wing is lost behind it
     px = 1 / a.k  # one pixel of the sheet
     if act == 'walk':
         ahead, high = STRIDES[age] * px / ALONG, (2, 3, 3.2, 3.8, 4.4)[age] * px / UP
@@ -356,13 +385,13 @@ def pose(age, act, i):
         b = (0, 1, .4, 0, 1, .4)[i] * 3
         lag = (0, .6, 1, 0, .6, 1)[i]
         held = between(LOOSE, WIDE, .35 + .3 * lag) if age == 1 else between(rest, LOOSE, .1 + .25 * lag)  # the young one runs with its wings open, for nothing
-        return dict(low=b, pitch=(.03, 0, -.03, .03, 0, -.03)[i], roll=(.04, .05, .02, -.04, -.05, -.02)[i], feet=step, neck=(3, -4 + b * .5), wings=(held if age in (1, 3, 4) else None, held),
+        return dict(low=b, pitch=(.03, 0, -.03, .03, 0, -.03)[i], roll=(.04, .05, .02, -.04, -.05, -.02)[i], feet=step, neck=(3, -4 + b * .5), wings=(held if age else None, held),
                     tail=(((3, 2, 0, -3, -2, 0)[i], 2), ((-6, -2, 4, 6, 2, -4)[i], 5 - 3 * lag))), 'calm', 'shut'
     if act == 'sit':
         b = (0, .5, 1, .5)[i]
         sway = (0, 5, 0, -5)[i]
         up = (-10, -14, -10, -10, -9)[age]
-        return dict(low=up + b, pitch=(.4, .62, .6, .6, .6)[age], puff=b, fwd=-2, feet=((-5, 0), (-3, 0), (11, 0), (12, 0)), neck=(-6, 1 + b), wings=folded, tail=((8, 0), (14 + sway, 3 * b)), flat=.2), 'calm', 'shut'
+        return dict(low=up + b, pitch=(.4, .62, .6, .6, .6)[age], puff=b, fwd=-2, feet=((-5, 0), (-3, 0), (11, 0), (12, 0)), neck=(-6, 1 + b), wings=(between(DRAGGED, LOOSE, .75),) * 2 if age == 2 else folded, tail=((8, 0), (14 + sway, 3 * b)), flat=.2), 'calm', 'shut'
     if act == 'sleep':
         down = -(a.tall - a.belly[1] * .9)
         return dict(low=down, side=-6, puff=i * 1.6, flat=.8, curl=1., feet=((2, 0), (0, 0), (6, 0), (6, 0)), coil=((12, 1, 4), (20, -4, 18), (12, -7, 30)), wings=(None, TUCKED)), 'shut', 'shut'
@@ -392,7 +421,8 @@ def pose(age, act, i):
         return dict(up=lift, pitch=(.08, .03, -.02, .04)[i], neck=(7, -6 - (0, 1, 2, 1)[i]), wings=((HIGH, WIDE, AHEAD, RISING)[i], (HIGH, WIDE, LOW, RISING)[i]), feet=((-7, 8), (-11, 10), (-20, 9), (-17, 11)),
                     tail=((0, 4), (0, (2, 6, 10, 6)[i]))), 'calm', 'shut'
     b = (0, .6, 1, .5)[i]
-    return dict(puff=b, low=-.5 * b, neck=(0, b * 1.4), wings=(folded[0], between(rest, LOOSE, .12 * b)), tail=((0, 0), ((0, 3, 5, 3)[i], (0, 2, 4, 1)[i]))), 'calm', 'shut'
+    lifts = (0, 12, 20, 26)[age - 1] if age else 0  # its tail's end, off the ground
+    return dict(puff=b, low=-.5 * b, neck=(0, b * 1.4), wings=(folded[0], between(rest, LOOSE, .12 * b)), tail=((0, 0), ((0, 3, 5, 3)[i], lifts + (0, 2, 4, 1)[i]))), 'calm', 'shut'
 
 
 def head(age, eye, jaw):
@@ -404,15 +434,33 @@ def head(age, eye, jaw):
     return [''.join(r) for r in art]
 
 
+def bent(rows, mid, by):
+    """A head bent down to somebody: what is ahead of its neck lower, the horns behind it higher, `by` a pixel; and where its neck now enters."""
+    down = [round((x - mid[0]) * by) for x in range(len(rows[0]))]
+    eye = [x for x in range(len(rows[0])) if any(r[x] == 'E' for r in rows)]
+    if eye:  # never through its eye
+        down[eye[0] - 1:eye[-1] + 2] = [down[eye[0]]] * (eye[-1] - eye[0] + 3)
+    top = -min(down)
+    art = np.full((len(rows) + max(down) + top, len(rows[0])), '.')
+    for x, d in enumerate(down):
+        art[d + top:d + top + len(rows), x] = [r[x] for r in rows]
+    return [''.join(r) for r in art], (mid[0], mid[1] + top)
+
+
 def modelled(row, act, i, age):
     a, away = AGES[age], row == 1
     clay = Small(CELLS[age], away, a.k)
     how, eye, jaw = pose(age, act, i)
     at = body(clay, away, a, **how)
-    rows, (ax, ay) = head(age, eye, jaw), AT[age]
+    down = {'idle': 1, 'walk': .4, 'sit': 1, 'joy': -.8, 'windup': -.8}.get(act, 0) * a.looks
+    rows, mid = bent(head(age, eye, jaw), AT[age], down)
     back = act == 'sleep'  # it lies curled, its nose by its tail
-    clay.face(at, rows, KEY, near=3 if away and not back else 7, flip=back, mid=(len(rows[0]) - 1 - ax if back else ax, ay))
+    clay.face(at, rows, KEY if age < 3 else LIT, near=3 if away and not back else 7, flip=back, mid=(len(rows[0]) - 1 - mid[0] if back else mid[0], mid[1]))
     c = clay.paint()
+    if age > 1:
+        climbs = (0, 1, 2, 1)[i % 4]  # the fire climbs its throat as it breathes in, and sinks again
+        crest, much = {'windup': (52 + 22 * i, 2), 'attack': (88, 3 - i), 'sleep': (40, .6), 'fallen': (40, .4)}.get(act, (60 + 18 * climbs, 1))
+        embers(clay, c, a.k * crest, much, .1 * climbs if age == 4 else None)
     far = clay.z == BEHIND
     c.c = np.where(far & grow(c.a & ~far & (c.c != INK)), C('membrane', 0), c.c)  # the line between its far wing and what stands before it
     return c

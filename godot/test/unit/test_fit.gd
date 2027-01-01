@@ -158,7 +158,7 @@ func test_the_saves_screen_fits_with_saves_it_cant_read() -> void:
 
 func test_every_screen_fits_every_view() -> void:
 	var kinds: Array[String] = [
-		"title", "create", "pause", "options", "journal", "inventory", "stats", "skills", "codex", "map", "shop",
+		"title", "create", "pause", "options", "journal", "inventory", "stats", "skills", "animal", "codex", "map", "shop",
 		"changelog", "bank", "town_hall", "council", "pets", "bounty", "home", "ring_toss", "postcard", "postcards",
 	]
 	var out := await _fits(kinds)
@@ -171,7 +171,7 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 	GameState.settings.large_text = true
 	# And every card that reads in it (PIX-477, PIX-483): it keeps its size.
 	# And the descriptions that grow with it (PIX-484): the pack's, the journal's.
-	var kinds: Array[String] = ["stats", "skills", "codex", "shop", "bank", "town_hall", "council", "pets", "bounty", "home", "inventory", "journal", "ring_toss", "postcard"]
+	var kinds: Array[String] = ["stats", "skills", "animal", "codex", "shop", "bank", "town_hall", "council", "pets", "bounty", "home", "inventory", "journal", "ring_toss", "postcard"]
 	var out := await _fits(kinds)
 	GameState.settings.large_text = before
 	assert_eq(out.size(), 0, "\n".join(out))
@@ -318,6 +318,7 @@ func test_long_names_keep_to_their_lists() -> void:
 		return counter])
 	screens.append(["town hall", func() -> Screen: return TownHallScreen.new()])
 	screens.append(["house stand", func() -> Screen: return StandScreen.new()])
+	screens.append(["house jewels", func() -> Screen: return JewelScreen.new()])
 	for mode: String in ["storage", "workbench", "trophies", "nook"]:
 		screens.append(["house " + mode, func() -> Screen:
 			var fixture: Screen = HomeScreen.new()

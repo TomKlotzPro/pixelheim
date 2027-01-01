@@ -1,0 +1,5 @@
+# The cat's flows (scripts/features/pet/kinds/cat.gd), a line each as in
+# flows.txt. Grown to its last age it walks beside them with its nine lights
+# about it, and it grows into that one on the page that shows it.
+cat-midnight | --map town --at 40,27 --pet cat:4:black:Soot --walk r,r,l,l --wait 3 | map=town pet=cat:4:up:100%:[1-3]\.\d:\w+ | town
+cat-grows | --map town --at 40,27 --pet cat:3:grey:Soot petgrows --wait 6 | pet=cat:4:up:100%:\d\.\d:\w+ | town

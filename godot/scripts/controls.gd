@@ -22,6 +22,7 @@ const BINDABLE := {
 	"journal": ["Journal", KEY_Q],
 	"stats": ["Stats", KEY_C],
 	"skills": ["Skills", KEY_K],
+	"animal": ["Your animal", KEY_V],
 	"codex": ["Codex", KEY_B],
 	"photo": ["Postcard", KEY_P],
 }
@@ -60,7 +61,7 @@ const PAD_NAMES := {
 	"interact": "A", "attack": "X", "inventory": "Y", "menu": "Start", "dodge": "RB",
 	"heal": "R3", "quick_2": "L3", "quick_3": "Back", "skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back",
 	"move_up": "↑", "move_down": "↓", "move_left": "←", "move_right": "→",
-	"map": "Back", "journal": "Back", "stats": "Back", "skills": "Back", "codex": "Back", "photo": "Back",
+	"map": "Back", "journal": "Back", "stats": "Back", "skills": "Back", "animal": "Back", "codex": "Back", "photo": "Back",
 	"skill_4": "Back", "skill_5": "Back", "skill_6": "Back",
 	"page_up": "R↑", "page_down": "R↓",
 }
@@ -142,7 +143,7 @@ const SAVES_ACTIONS := ["move_up", "move_down", "interact"]
 ## The captain's register opens in the field (GarrisonPosts), where every
 ## bindable key is in use.
 const FIELD_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "attack", "dodge", "heal", "quick_2", "quick_3", "interact", "inventory", "map",
-	"journal", "stats", "skills", "codex", "photo"]
+	"journal", "stats", "skills", "animal", "codex", "photo"]
 const PHOTO_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "photo"]
 const CARD_ACTIONS := ["move_left", "move_right", "interact"]
 const OWN := {

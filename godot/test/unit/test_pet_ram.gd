@@ -209,3 +209,29 @@ func test_its_golden_horns_stun_everybody_about_it_once_a_fight() -> void:
 	(_world.foes as SomeFoes).fighting = false
 	pet._physics_process(TICK)
 	assert_false(pet._spent, "and again in the next one")
+
+
+func test_its_storm_flares_now_and_then_and_never_with_reduce_motion() -> void:
+	var pet := _beside("ram", 4)
+	for still: bool in [false, true]:
+		GameState.settings.reduce_motion = still
+		pet._flares_in = 0.1
+		var most := 0.0
+		for tick in 30:
+			pet._storm(TICK)
+			most = maxf(most, pet._lightning.modulate.a)
+		if still:
+			assert_lt(most, 0.5, "calm with Reduce motion")
+		else:
+			assert_gt(most, 0.8, "lit from inside")
+	GameState.settings.reduce_motion = false
+
+
+func test_its_hooves_leave_frost_that_thaws() -> void:
+	var pet: Pet = _goat(4)[0]
+	for tick in 90:
+		pet.walk_to(pet.global_position + Vector2(40, 0), 60.0, TICK)
+		pet._tread()
+	assert_gt(pet._frost.prints.size(), 1)
+	pet._frost._process(20.0)
+	assert_eq(pet._frost.prints.size(), 0)

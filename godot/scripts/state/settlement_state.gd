@@ -28,8 +28,8 @@ var festival := {}
 ## crowned and first answered at court (crowned, court: no such day in a save
 ## from before the Reign's page); saved only once there is any of it.
 var realm := {}
-## The hero's animals (Pets): {own: {kind: {name, coat, xp}}, with: kind};
-## saved only once there is one.
+## The hero's animals (Pets): {own: {kind: {name, coat, xp, given?, asked?}},
+## with: kind}; saved only once there is one.
 var pets := {}
 ## The banquets of the castle's hall (Banquet): the one signed for ({menu, day}),
 ## how many were `held`, and the `last` ({menu, day, plate: the hero never

@@ -15,12 +15,12 @@ const FLIES := 240.0
 const STRIKES_WIDE := 6.0
 const JAWS := 5
 ## `sneeze`: what it breathes on burns by this share of its blow a turn, for so
-## many. `night_light`: how far it lights the dark. `flame`: how far past its
-## foe its fire goes on, of so many flames, one so long after another.
+## many. `night_light`: how far it lights the dark at each age. `flame`: how far
+## past its foe its fire goes on, of so many flames, one so long after another.
 ## `great_fire`: so many foes about the hero, and what it counts on each.
 const SCORCHES := 0.08
 const SCORCH_TURNS := 3
-const GLOWS := 46.0
+const GLOWS: Array[float] = [0.0, 46.0, 46.0, 54.0, 66.0]
 const GOES_ON := 2.5 * MapView.TILE
 const FLAMES := 3
 const FLAME_EVERY := 0.07
@@ -35,10 +35,14 @@ var _glow: PointLight2D
 
 func wear(at_age: int) -> void:
 	super(at_age)
-	if _glow == null and _knows("night_light"):
-		_glow = Lights.make(Vector2(0, _top() / 2.0), GLOWS, Lights.CANDLE, Lights.CANDLE_ENERGY)
+	if not _knows("night_light"):
+		return
+	if _glow == null:
+		_glow = Lights.make(Vector2.ZERO, GLOWS[age], Lights.CANDLE, Lights.CANDLE_ENERGY)
 		_glow.set_meta("pulse", true)
 		add_child(_glow)
+	_glow.position.y = _top() / 2.0
+	Lights.reach(_glow, GLOWS[age])
 
 
 func _flies() -> bool:

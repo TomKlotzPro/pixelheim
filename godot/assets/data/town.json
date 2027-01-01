@@ -579,6 +579,36 @@
           "buff": {}
         }
       ]
+    },
+    {
+      "id": "jewels",
+      "name": "The jewel case",
+      "steps": [
+        {
+          "name": "Jewel Table",
+          "cost": 300,
+          "tier": 1,
+          "changes": "A small table, and on it an old casket lined with green velvet. It was made for somebody with more jewels than you.",
+          "gives": "Your rings and necklaces kept safe at home, each in a place of its own, and put on in one go. Nobody can sell them by mistake. Not even you.",
+          "buff": {}
+        },
+        {
+          "name": "Dressing Table",
+          "cost": 1200,
+          "tier": 3,
+          "changes": "A mirror between two velvet wings, and a candle on either side of it.",
+          "gives": "The same jewels, seen in better light. So are you.",
+          "buff": {}
+        },
+        {
+          "name": "Glass Case",
+          "cost": 3500,
+          "tier": 4,
+          "changes": "A case of glass on carved feet, in the middle of the armoury. The armour pretends not to look.",
+          "gives": "The same jewels, behind glass, with a lamp of their own.",
+          "buff": {}
+        }
+      ]
     }
   ],
   "trophyBuffs": {

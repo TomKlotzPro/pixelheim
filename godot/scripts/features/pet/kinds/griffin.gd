@@ -28,6 +28,14 @@ const SKY := 210.0
 const COMES_S := 0.35
 const RISES_S := 0.9
 const GRIP := Vector2(-10, -1)
+## From this age its wings are too wide to fold, and what shines of them lights
+## the ground about it in its coat's colour; at the last its shadow is so much
+## wider than it is, and has its own open whatever it does with them.
+const WIDE := 3
+const LIGHTS := {"gold": Color("ffbe62"), "white": Color("7de6c6"), "storm": Color("a8b6ff")}
+const GLOWS: Array[float] = [52.0, 74.0]
+const GLOW_ENERGY := 0.45
+const CASTS := 1.9
 
 ## How long it goes on scratching, and when it may again.
 var _scratching := 0.0
@@ -36,6 +44,44 @@ var _next_flap := 0.0
 var _next_stun := 0.0
 ## It has the hero up in the air.
 var _carrying := false
+var _glow: PointLight2D
+
+
+func wear(at_age: int) -> void:
+	super(at_age)
+	if _glow != null:
+		_glow.queue_free()
+		_glow = null
+	if age < WIDE:
+		return
+	if age == Pets.AGES - 1:
+		_shadow.texture = _cast(int(half * 2.0 * CASTS))
+	# On the ground about it and never on itself: it stays in the night.
+	_glow = Lights.make(Vector2(0, -6), GLOWS[age - WIDE], LIGHTS[Pets.kept(GameState.settlement, id)["coat"]], GLOW_ENERGY)
+	_glow.range_item_cull_mask = Lights.FLOOR
+	_glow.set_meta("pulse", true)
+	add_child(_glow)
+
+
+static func _cast(wide: int) -> Texture2D:
+	var tall := wide * 2 / 7
+	var image := Image.create(wide, tall, false, Image.FORMAT_RGBA8)
+	for y in tall:
+		for x in wide:
+			var off := (Vector2(x, y) + Vector2(0.5, 0.5)) / Vector2(wide, tall) * 2.0 - Vector2.ONE
+			var out := absf(off.x)
+			var before := 0.9 * out * out - 0.25 - 0.7 * sin(minf(out * 2.2, 1.0) * PI / 2.0)
+			var behind := 0.5 - 0.3 * out + 0.45 * out * absf(sin(out * 22.0))
+			if (off.y > before and off.y < behind) or Vector2(out * 7.0, off.y).length() < 1.0:
+				image.set_pixel(x, y, Color(0, 0, 0, EnemyDrawing.SHADOW_ALPHA))
+	return ImageTexture.create_from_image(image)
+
+
+## Its head, not the wing that stands over it: as far in from its beak as its
+## page has it (pet_griffin.py's FACE).
+func _portrait(frame: AtlasTexture) -> Texture2D:
+	var face: Array = FigureArt.about(Pets.sheet(id, age, Pets.kept(GameState.settlement, id)["coat"])["sheet"]).get("face", [])
+	return super(frame) if face.is_empty() else Ink.part(frame, Rect2(Vector2(face[0], face[1]), Vector2.ONE * PetsScreen.HEAD.x))
 
 
 ## Its foe, and whoever is about them, trip over it (`underfoot`); down out of
