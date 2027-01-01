@@ -1,10 +1,10 @@
-"""Inside the guildhall, on the avenue (assets/data/homes_avenue.json): ten crafts sit on ten chairs of their own making and walk on ten
-floors of their own laying. The room's shell and what only that room has.
+"""Inside the two great houses of the avenue (assets/data/homes_avenue.json): the guildhall, where ten crafts sit on ten chairs of their
+own making and walk on ten floors of their own laying, and the playhouse. Each room's shell and what only that room has.
 
 python -B indoors_avenue.py: draws them all again from nothing: indoors_avenue.png, _lit.png and .json."""
 import rooms
 from furniture import *
-from houses_quarter import FAN, TOOLS
+from houses_quarter import FAN, TOOLS, WAVE
 from masonry import ashlar
 from rooms import GLASS_IN, grid_of
 
@@ -535,6 +535,415 @@ def guildhall():
     return out
 
 
+# ---------------------------------------------------------------- the playhouse: round, so nobody can be sent to sit in a corner
+
+ROUND, EDGE = 72, 112                                                         # its ends' bend, and the row of the picture where the stage stops
+CLOTH = 'wine'                                                                # the front's own curtain, cut from the same bolt
+
+
+def bulge(x):
+    """How far the stage comes forward at column `x` of the room: it leans towards whoever is listening."""
+    return np.round(6 * np.clip(1 - ((np.asarray(x) - 199.5) / 150) ** 2, 0, 1)).astype(int)
+
+
+def play_face():
+    """The round wall, unrolled: the sky they play under, on boards; and at either side of it a gallery, its posts, its rail and its public, all painted."""
+    c = Cel(336, 32)
+    yy, xx = grid_of(c)
+    y = yy + np.round(1.5 * np.sin(xx / 19) + 1.2 * np.sin(xx / 8 + 1))
+    c.fill(yy >= 0, 'woad', np.select([y < 15, y < 21, y < 26], [0, 1, 2], 3))
+    for x, y_, wide in ((92, 21, 17), (214, 18, 21), (258, 23, 14)):          # clouds, by somebody who had been told about clouds
+        for i, (u, r) in enumerate(((.18, 2.6), (.45, 4), (.76, 3))):
+            c.fill((np.hypot(xx - x - u * wide, yy - y_) < r) & (yy <= y_), 'woad', 3); c.fill((np.hypot(xx - x - u * wide, yy - y_) < r) & (yy <= y_ - r + 1.6), 'woad', 4)
+        c.rect(x, y_, x + wide - 1, y_, C('woad', 2))
+    far, near = 27 - 2.6 * np.sin(xx / 24 + .6) - 1.3 * np.sin(xx / 9), 30 - 2 * np.sin(xx / 15 + 2)
+    c.fill(yy >= far, 'pine', 1); c.fill((yy >= far) & (yy < far + 1), 'pine', 2); c.fill(yy >= near, 'pine', 0)
+    for x, y_ in ((70, 13), (83, 18), (104, 14), (131, 17), (149, 13), (170, 19), (188, 15), (206, 13), (240, 14), (251, 18), (268, 13)):
+        c.dot(x, y_, C('gilt', 3 + (x % 3 == 0)))
+    c.shade((xx % 17 == 16) & (yy < 31), -1); c.rect(0, 31, 335, 31, C('cocoa', 0))
+    for x0 in (0, 279):                                                       # the gallery
+        c.rect(x0, 0, x0 + 56, 31, C('cocoa', 0)); c.rect(x0, 0, x0 + 56, 1, C('cocoa', 2)); c.rect(x0, 2, x0 + 56, 2, C('cocoa', 0))
+        for k in range(6):                                                    # its public, in the dark: they never cough
+            cx, y_, bonnet = x0 + 5 + k * 9 + (k > 2), 9 + (0, 2, 1, 2, 0, 1)[k], k % 3 == 1
+            c.fill(np.hypot(xx - cx, (yy - y_) * .95) < 2.7 + bonnet * .5, 'umber', 1); c.rect(cx - 3, y_ + 4, cx + 3, 18, C('umber', 0)); c.rect(cx - 2, y_ - 2, cx - 1, y_ - 1, C('umber', 2))
+        for i in range(57):                                                   # a valance over them, a cloth over their rail
+            c.rect(x0 + i, 3, x0 + i, 4 + (i % 19 in range(4, 15)), C(CLOTH, 1 + (i % 6 == 2))); c.dot(x0 + i, 5 + (i % 19 in range(4, 15)), C('gilt', 1))
+            c.rect(x0 + i, 20, x0 + i, 27 + (i % 19 in range(3, 16)), C(CLOTH, 2 - (i % 6 > 3) - (i % 6 == 5))); c.dot(x0 + i, 28 + (i % 19 in range(3, 16)), C('gilt', 2))
+        c.rect(x0, 17, x0 + 56, 19, C('cocoa', 2)); c.rect(x0, 17, x0 + 56, 17, C('hide', 3)); c.rect(x0, 19, x0 + 56, 19, C('cocoa', 0))
+        for x in (x0, x0 + 18, x0 + 37, x0 + 55):
+            c.rect(x, 2, x + 1, 31, C('cocoa', 2)); c.rect(x, 2, x, 31, C('cocoa', 3))
+    return c
+
+
+def playhouse_shell():
+    """The round room whole, laid out as rooms.shell's are: the wall drawn flat, then bent, column by column."""
+    w, h = 25, 13
+    c = Cel(w * 16, h * 16 + 16)
+    yy, xx = grid_of(c)
+    aside = np.maximum(np.maximum(104 - xx, xx - 295), 0)
+    ground = np.hypot(aside, yy - 119.5) < ROUND + .4
+    face, whole, head = play_face(), ground.copy(), np.zeros(w * 16, int)
+    for x in range(32, 368):
+        y = head[x] = int(np.nonzero(ground[:, x])[0][0]) if ground[:, x].any() else 120
+        c.c[y - 32:y, x] = face.c[:, x - 32]; whole[y - 32:y, x] = True
+    front = EDGE - 1 + bulge(xx)
+    stage, brow = ground & (yy <= front), ground & (yy > front) & (yy <= front + 12)
+    # the pit: boards laid in rings, so that every seat is as good as the next
+    r = np.hypot(xx - 199.5, (yy - 30) * 1.25)
+    ring = (r // 10).astype(int)
+    plank = ((np.arctan2((yy - 30) * 1.25, xx - 199.5) * (ring * 10 + 5) + rng(70).integers(0, 84, 64)[ring]) // 84).astype(int)
+    flat = np.abs(xx - 199.5) < np.abs(yy - 30) * 1.25 * 1.25                 # a ring's joint is one pixel thick, whichever way it runs
+    joint = np.where(flat, ring != np.roll(ring, 1, 0), ring != np.roll(ring, 1, 1)) | (plank != np.roll(plank, 1, 1)) & (ring == np.roll(ring, 1, 1))
+    c.fill(ground, 'cocoa', 2); c.fill(ground & (rng(72).random((64, 64))[ring, plank % 64] < .22), 'umber', 1); c.shade(ground & joint, -1)
+    trod = np.maximum(np.clip(1 - np.abs(xx - 199.5) / 52, 0, 1) * (yy > front), 1.1 - np.hypot((xx - 148) / 62, (yy - 137) / 13))
+    c.shade(ground & (trod + (noise(c.h, c.w, 11, 71, 4) - .5) * .7 > .6) & ~joint, 1)
+    run = (np.abs(xx - 199.5) < 20) & (yy >= 134) & (yy <= 189)               # a runner from the door, worn by three years of late arrivals
+    c.fill(run, CLOTH, 1); c.fill(run & (np.abs(xx - 199.5) < 15), CLOTH, 2); c.fill(run & (np.abs(xx - 199.5) < 9) & (noise(c.h, c.w, 9, 73, 6) > .5), CLOTH, 3)
+    c.fill(run & (np.abs(np.abs(xx - 199.5) - 16) < .8), 'gilt', np.where(xx < 200, 2, 1)); c.fill(run & ((yy == 136) | (yy == 187)) & (np.abs(xx - 199.5) < 17), 'gilt', 2)
+    c.fill((np.abs(xx - 199.5) < 20) & ((yy == 133) | (yy == 190)) & (xx % 2 == 0), 'gilt', 2)
+    # the stage: pale boards, scrubbed every night, and lightest where people stand to be looked at
+    row = (yy - 48) // 7
+    c.fill(stage, 'hide', 3 - (((xx + row * 53) // 71 * 5 + row * 3) % 4 == 0)); c.shade(stage & (((yy - 48) % 7 == 6) | ((xx + row * 53) % 71 == 0)), -1)
+    c.shade(stage & (np.hypot((xx - 200) / 96, (yy - 97) / 24) + (noise(c.h, c.w, 13, 75, 5) - .5) * .45 < .85) & ((yy - 48) % 7 < 6), 1)
+    c.fill(stage & (np.abs(np.hypot(xx - 199.5, (yy - 95) * 1.6) - 11) < .6) & ((xx + yy) % 5 != 0), 'ivory', 4)                         # a ring in chalk: stand here, die there
+    c.shade(stage & (yy < head[xx] + 3), -1); c.shade(stage & ((xx < 95) | (xx > 304)), -1)
+    c.fill(brow, 'cocoa', 2 - (xx % 23 == 0) - ((xx // 23 * 3) % 4 == 0)); c.fill(brow & (yy == front + 1), 'hide', 4); c.fill(brow & (yy == front + 2), 'hide', 2); c.fill(brow & (yy == front + 3), 'cocoa', 0)
+    c.fill(brow & (yy == front + 5), 'gilt', np.where(xx < 200, 2, 1)); c.fill(brow & (yy == front + 10), 'gilt', 1); c.fill(brow & (yy >= front + 11), 'cocoa', 0); c.shade(ground & (yy > front + 12) & (yy <= front + 15), -1)
+    for i in range(4):                                                        # four steps up to it, at one side: whoever has the middle is acting
+        y, x0, x1 = EDGE + 5 + i * 4, 113 - i, 158 + i
+        c.rect(x0, y - 1, x1, y + 2, C('hide', 3)); c.rect(x0, y - 1, x1, y - 1, C('hide', 4)); c.rect(x0 + 22 - i, y, x1 - 8 + i, y + 1, C('hide', 4)); c.rect(x0, y + 2, x1, y + 2, C('hide', 1)); c.rect(x1, y - 1, x1, y + 2, C('hide', 1))
+    c.rect(110, EDGE + 20, 161, EDGE + 21, C('cocoa', 0))
+    c.shade(ground & ~stage & ~brow & (yy < head[xx] + 3), -1)
+    # its wall's top, eight wide all round
+    band, seam = whole.copy(), noise(c.h, c.w, 9, 77)
+    for k, t in enumerate((2, 2, 2, 1, 1, 0, 0, 0)):
+        wider = grow(band) if k % 3 else grow(band) | move(grow(band), 1, 0) & grow(grow(band))
+        edge = wider & ~band & (True if k < 6 else seam > .42 + (k - 6) * .16)
+        c.fill(edge, 'cocoa', t + (k == 0) * (seam > .55)); c.shade(edge & (k < 4) & (np.floor(np.degrees(np.arctan2(yy - 104, xx - 199.5)) / 11.5) != np.floor(np.degrees(np.arctan2(yy - 104, xx - 201)) / 11.5)), -1)
+        band = wider
+    c.put(rooms.threshold('cocoa'), 12 * 16 - 9, (h - 1) * 16 - 1)
+    return c, {'foot': [w * 8, h * 16 + 15], 'room': [w, h], 'look': 'playhouse'}
+
+
+def shell_light(c, x, y, frame, k):
+    """One footlight from the pit's side: the back of a gilt shell, and the flame it hides from the stalls."""
+    c.map(x + 4, y - 9, [['-.', '+-', '*+', '+~'], ['.-', '-+', '+*', '~+'], ['..', '-.', '*+', '+~'], ['.~', '.-', '+*', '~+']][(frame + k) % 4], FIRE)
+    lay(c, lambda n: n.map(x, y - 5, ['..aaaaa..', '.acacaca.', 'acacacaca', 'bcacacacb', '.bbbbbbb.'], {'a': C('gilt', 3), 'b': C('gilt', 1), 'c': C('gilt', 2)}), line=('cocoa', 0))
+    return [x + 5, y - 7]
+
+
+def play_lights(first, n, frame):
+    """The footlights over `n` cells of the stage's edge from the cell `first` on, one to a cell."""
+    c = Cel(n * 16 + 2, 24)
+    points = [shell_light(c, k * 16 + 5, 14 + int(bulge((first + k) * 16 + 8)), frame, first + k * 3) for k in range(n)]
+    return c, points
+
+
+def swags(c, x0, n):
+    """`n` swags of the pelmet from column `x0` on, their tails, and the gilt pole they hang from."""
+    for s in range(n):
+        for i in range(48):
+            p = i / 47
+            deep = 4 + 10 * np.sin(np.pi * p) ** .8
+            for y in range(6, 6 + int(deep)):
+                q = (y - 6) / deep
+                c.dot(x0 + 48 * s + i, y, C(CLOTH, (3, 2, 1, 2, 3, 2, 1)[int((q * 3.2 + abs(p - .5) * 1.6) * 2) % 7] - (p > .8) * (q > .3)))
+            c.dot(x0 + 48 * s + i, 6 + int(deep), C('gilt', 3 if p < .6 else 2)); c.dot(x0 + 48 * s + i, 7 + int(deep), C('gilt', 1 + (i % 2) * 2))
+    for x in [x0] + [x0 + 48 * s - 4 for s in range(1, n)] + [x0 + 48 * n - 5]:
+        for i in range(5):
+            y = 14 + (3, 5, 4, 6, 3)[i]
+            c.rect(x + i, 6, x + i, y, C(CLOTH, (3, 1, 2, 1, 2)[i])); c.dot(x + i, y + 1, C('gilt', 3 - (i > 2)))
+    x1 = x0 + 48 * n - 1
+    c.rect(x0, 3, x1, 6, C('gilt', 2)); c.rect(x0, 3, x1, 3, C('gilt', 4)); c.rect(x0, 6, x1, 6, C('gilt', 0)); c.rect(x0, 5, x1, 5, C('gilt', 1))
+    for x in range(x0 + 3, x1, 6):
+        c.dot(x, 4, C('gilt', 4)); c.dot(x + 1, 5, C('gilt', 3))
+
+
+def play_pelmet(right):
+    """What the great curtain hangs from, in two halves; the left one has the house's fan, over the middle of the stage: the only thing in it that was paid for.
+    It is over the stage, its foot far under it."""
+    n = 2 if right else 3
+    c = Cel(48 * n + 2, 24)
+    swags(c, 1, n)
+    if not right:
+        yy, xx = grid_of(c)
+        x, y = 120.5, 13
+        r, a = np.hypot(xx - x, yy - y), np.degrees(np.arctan2(y - yy, xx - x))
+        fan = (r < 13.4) & (yy <= y) & (yy > 0)
+        c.fill((r < 14.5) & (yy <= y + 1), 'cocoa', 0)
+        c.fill(fan, 'gilt', 2); c.fill(fan & (np.floor(a / 15) % 2 == 0) & (r < 12.4), 'gilt', 3); c.fill(fan & (r >= 11.6) & (r < 12.6), CLOTH, 1); c.fill(fan & (r >= 12.6), 'gilt', np.where(xx < x + 2.5, 4, 2)); c.fill(fan & (r < 4.6), CLOTH, 2); c.fill(fan & (r < 2.6), 'gilt', 4)
+        c.rect(int(x - 13), y, int(x + 14), y, C('gilt', 3)); c.rect(int(x - 13), y + 1, int(x + 14), y + 1, C('gilt', 1))
+    out, facts = stand(c, 3, 1, foot=[121 if right else -23, 104], over=True)
+    if right:
+        out.c[:, 2] = -1                                                      # no line where it meets the other half
+    return out, facts
+
+
+def play_curtain(right):
+    """Half the great curtain, drawn aside and tied. The stars were painted on by hand, and not by the same hand."""
+    c = Cel(36, 112)
+    out = lambda u: 1 + u if not right else 32 - u
+    tie, foot = 66, 101
+    for y in range(8, foot):
+        inner = 31 - 14 * np.clip((y - 10) / (tie - 10), 0, 1) ** 2.2 if y <= tie else 17 + 9 * ((y - tie) / (foot - tie)) ** .55
+        for u in range(int(inner) + 1):
+            t = (2, 3, 3, 2, 1, 0)[int(u / inner * 5.2 % 1 * 5.99)] + (u > inner - 5) * (y > tie) - (y < 16) - (y in (tie + 4, tie + 5))
+            c.dot(out(u), y, C('gilt', 3 if u > inner - 1 else 1) if u > inner - 2 or y > foot - 3 and (u + y) % 3 else C(CLOTH, max(0, min(3, t))))
+        if tie <= y <= tie + 3:
+            for u in range(int(inner) + 2):
+                c.dot(out(u), y, C('gilt', (4, 3, 2, 0)[y - tie] - (u % 4 == 3) * (y < tie + 3)))
+    for u, y in ((8, 26), (19, 33), (11, 47), (23, 21), (6, 58), (14, 82), (21, 92), (7, 90)):
+        x = out(u)
+        c.dot(x, y, C('gilt', 4)); c.dot(x + 1, y, C('gilt', 2)); c.dot(x, y + 1, C('gilt', 2)); c.dot(x, y - 1, C('gilt', 2)); c.dot(x - 1, y, C('gilt', 2))
+    c.map(out(2) if not right else out(6), tie + 4, ['.3.', '343', '.2.', '323', '323', '313', '212'], {q: C('gilt', int(q)) for q in '1234'})
+    return stand(c, 2, 1, foot=[17, 101])
+
+
+def play_wood():
+    """The wood, all of it. Three trees sawn out of one board; the birds are on the back."""
+    c, yy, xx, cx, y1 = piece(3, 1, 20)
+    for x, w, ramp in ((9, 3, 'umber'), (25, 4, 'umber'), (41, 3, 'umber')):
+        c.rect(x - w // 2, 16, x - w // 2 + w, y1 - 3, C(ramp, 2)); c.rect(x - w // 2, 16, x - w // 2, y1 - 3, C(ramp, 3)); c.rect(x - w // 2 + w, 16, x - w // 2 + w, y1 - 3, C(ramp, 1))
+    for x, y, rx, ry, ramp, bumps in ((10, 13, 8.5, 9, 'pine', 7), (41, 14, 7.6, 8.6, 'pine', 6), (25.5, 11, 10.5, 9.6, 'moss', 9)):
+        a = np.arctan2(yy - y, xx - x)
+        r = np.hypot((xx - x) / rx, (yy - y) / ry) + .07 * np.abs(np.sin(a * bumps / 2)) - .03
+        c.fill(r < 1.08, 'pale', 2); c.fill(r < 1, ramp, 1)
+        for k, (dx, dy, s) in enumerate(((-.12, -.14, .8), (-.22, -.28, .52))):   # two flat tones, each cut like the last
+            c.fill(np.hypot((xx - x - dx * rx) / rx, (yy - y - dy * ry) / ry) + .07 * np.abs(np.sin(a * bumps / 2 + k)) < s, ramp, 2 + k)
+    c.rect(1, y1 - 4, 48, y1, C('moss', 1))
+    for x in range(1, 49):
+        c.rect(x, y1 - 4 - (0, 1, 2, 1, 0, 2, 3, 1)[x % 8], x, y1 - 3, C('moss', 2 + (x % 8 in (2, 6))))
+    c.rect(1, y1, 48, y1, C('pale', 1))
+    return stand(c, 3, 1)
+
+
+def play_tower():
+    """A castle, seen from the only side it has. One batten shows, and the window is lit whatever happens in the scene."""
+    c, yy, xx, cx, y1 = piece(2, 1, 20)
+    c.rect(28, 12, 30, y1, C('pale', 2)); c.rect(28, 12, 28, y1, C('pale', 3)); c.line(25, y1 - 12, 31, y1, C('pale', 1))
+    c.rect(5, 9, 26, y1, C('drift', 2)); c.rect(5, 9, 7, y1, C('drift', 3)); c.rect(23, 9, 26, y1, C('drift', 1))
+    c.rect(3, 4, 28, 9, C('drift', 2)); c.rect(3, 4, 4, 9, C('drift', 3)); c.rect(26, 4, 28, 9, C('drift', 1)); c.rect(4, 10, 27, 10, C('drift', 0))
+    for x in (3, 10, 17, 24):
+        c.rect(x, 1, x + 4, 4, C('drift', 3 - (x > 20))); c.rect(x + 4, 1, x + 4, 4, C('drift', 1))
+    for x, y in ((9, 14), (19, 13), (10, 23), (20, 27), (8, 30), (18, 20), (12, 6), (21, 7)):
+        c.rect(x, y, x + 4, y, C('drift', 1)); c.dot(x, y + 1, C('drift', 1))
+    c.rect(13, 14, 18, 20, C('cocoa', 0)); c.rect(14, 13, 17, 13, C('cocoa', 0)); c.rect(14, 14, 17, 20, C('straw', 3)); c.rect(14, 17, 17, 17, C('straw', 1)); c.rect(16, 14, 16, 20, C('straw', 1)); c.rect(13, 21, 18, 21, C('drift', 4))
+    c.fill((np.hypot(xx - 15.5, (yy - y1 + 5) * .9) < 5.4) & (yy <= y1), 'cocoa', 0); c.fill((np.hypot(xx - 15.5, (yy - y1 + 5) * .9) < 4) & (yy <= y1), 'umber', 1); c.rect(15, y1 - 8, 15, y1, C('cocoa', 0))
+    for i, x in enumerate(range(5, 27)):                                      # painted ivy, to hide a crack in the paint
+        if (i * 5) % 7 < 4 and i < 9:
+            c.rect(x, y1 - 14 + (i * 3) % 5 + i, x, y1 - 2 - (i % 3), C('moss', 2 - (i % 3 == 0)))
+    return stand(c, 2, 1)
+
+
+def play_sea(frame):
+    """All two boards of it. They go opposite ways, which is a storm; the same way, it is only Tuesday."""
+    c = Cel(66, 26)
+    at = round(3.4 * np.sin(frame / 8 * 2 * np.pi))
+    for back in (True, False):
+        off, y, by = (at, 1, 0) if back else (-at + 9, 9, 1)
+        n = Cel(66, 26)
+        for x in range(1, 65):
+            for j, line in enumerate(WAVE):
+                q = line[(x + off) % 26]
+                if q != '.':
+                    n.dot(x, y + j, C('plaster', 4) if q == 'w' else C('woad', max(0, {'a': 3, 'b': 2, 'c': 1}[q] - (0 if back else 1) * (q != 'a'))))
+            n.rect(x, y + 8, x, 21, C('woad', 1 - by + 0)); n.dot(x, y + 7, C('woad', 1))
+            if (x + off) % 26 in (5, 6, 7, 17, 18):
+                n.dot(x, y + 11, C('woad', 2 - by))
+        c.put(n, 0, 0); c.shade((c.c >= 0) & (np.arange(26)[:, None] == 8 + 21 * (not back)), -1)
+    c.rect(1, 20, 64, 22, C('oak', 2)); c.rect(1, 20, 64, 20, C('oak', 4)); c.rect(1, 22, 64, 22, C('oak', 0))                              # the rail it runs in
+    for x, y in ((2 + max(0, at), 17), (58 + max(0, -at), 17)):
+        c.rect(x, y, x + 4, y + 2, C('oak', 3)); c.rect(x, y, x + 4, y, C('oak', 4))                            # and what one pulls it by
+    return c
+
+
+def play_moon():
+    """The moon, in tin, on a rope. It is let down for the love scenes and to be polished."""
+    c = Cel(20, 44)
+    yy, xx = grid_of(c)
+    c.rect(9, 1, 9, 25, C('hide', 3)); c.rect(10, 1, 10, 25, C('hide', 1)); c.rect(8, 23, 11, 24, C('hide', 2))
+    moon = (np.hypot(xx - 9, yy - 31) < 7.4) & (np.hypot(xx - 12.4, yy - 29.4) >= 5.8)
+    c.fill(moon, 'gilt', 3)
+    c.fill(moon & (np.hypot(xx - 9.8, yy - 31.6) >= 6.5), 'gilt', 4); c.fill(moon & (np.hypot(xx - 11.6, yy - 29.8) < 6.8), 'gilt', 2)
+    c.glow = np.where(moon, C('gilt', 4), c.glow)
+    return stand(c, 1, 0, hung=True, foot=[10, 31], flame=[7, 32], reach=48)
+
+
+def play_window():
+    """The one real window in the painted sky."""
+    c = Cel(20, 34)
+    c.rect(1, 14, 18, 31, C('oak', 2)); c.rect(1, 14, 18, 14, C('oak', 4)); c.rect(1, 14, 1, 31, C('oak', 3)); c.rect(18, 15, 18, 31, C('oak', 0))
+    c.map(3, 16, ['aaabbbabbbcc', 'awabbbabbccc', 'waabbbbbbccd', 'aabbbbbbcccd', 'abbbbcbbccdd', 'abbbccbccddd', 'bbbcccbccdde', 'bbcccdccddde', 'bcccddccddee', 'bccdddcdddee', 'cccdddcddeee', 'ccdddedddeee', 'cdddeeddeeee'], GLASS_IN)
+    c.rect(9, 15, 10, 29, C('oak', 3)); c.rect(10, 15, 10, 29, C('oak', 1)); c.rect(3, 22, 16, 22, C('soot', 2)); c.rect(6, 16, 6, 28, C('soot', 2)); c.rect(13, 16, 13, 28, C('soot', 2))
+    c.rect(1, 29, 18, 30, C('oak', 3)); c.rect(1, 29, 18, 29, C('oak', 4)); c.rect(1, 31, 18, 31, C('oak', 0))
+    low = Cel(20, 36); low.put(c, 0, 2)                                       # its sill is the stage's own floor: they built that up before it
+    out, facts = stand(low, 1, 0, hung=True, foot=[10, 33])
+    return out, dict(facts, panes=[5, 20, 12, 13])
+
+
+def bed_act():
+    """The bed one dies in, act four: its head cut out of a board and gilt by somebody who had once been told about a king's. Behind, it is battens."""
+    c, yy, xx, cx, y1 = piece(1, 2, 17, 2)
+    c.rect(18, 9, 20, 26, C('pale', 2)); c.rect(20, 9, 20, 26, C('pale', 1))
+    head = (yy >= 2) & (yy <= 26) & (xx >= 1) & (xx <= 19) & ((np.hypot((xx - 10) / 9.4, (yy - 11) / 9.4) < 1) | (yy >= 11))
+    inside = ~grow(~head) & ~grow(grow(~head))
+    c.fill(head, 'gilt', 2); c.fill(head & ~move(head, 1, 1), 'gilt', 4); c.fill(head & ~move(head, -1, 0), 'gilt', 1); c.fill(inside, 'woad', 1); c.fill(inside & ~move(inside, 1, 1), 'woad', 0)
+    c.map(7, 6, ['..4..', '4.3.2', '43332', '33322', '22221'], {q: C('gilt', int(q)) for q in '1234'}); c.dot(5, 14, C('gilt', 3)); c.dot(15, 13, C('gilt', 3)); c.dot(10, 14, C('gilt', 2))
+    pillow(c, 4, 19, 17, 24)
+    c.rect(3, 25, 18, 27, C('plaster', 4)); c.rect(3, 27, 18, 27, C('plaster', 2)); c.rect(14, 25, 18, 26, C('plaster', 3))
+    c.rect(3, 28, 18, y1 - 6, C('woad', 2)); c.rect(3, 28, 5, y1 - 6, C('woad', 3)); c.rect(16, 28, 18, y1 - 6, C('woad', 1)); c.line(8, 30, 9, y1 - 7, C('woad', 1)); c.line(13, 32, 12, y1 - 7, C('woad', 1)); c.line(7, 31, 7, y1 - 8, C('woad', 3))
+    for x, y in ((6, 31), (14, 30), (10, 35), (5, 38), (15, 37)):
+        c.dot(x, y, C('gilt', 4)); c.dot(x + 1, y, C('gilt', 2))
+    c.rect(2, y1 - 6, 19, y1 - 1, C('oak', 2)); c.rect(2, y1 - 6, 19, y1 - 6, C('gilt', 3)); c.rect(2, y1 - 5, 19, y1 - 5, C('gilt', 1)); c.rect(5, y1 - 3, 16, y1 - 2, C('gilt', 2)); c.rect(5, y1 - 2, 16, y1 - 2, C('gilt', 1)); c.rect(2, y1 - 1, 19, y1 - 1, C('oak', 0))
+    for x in (2, 18):
+        leg(c, x, y1 - 7, y1, 2, 'oak', 2); c.rect(x, y1 - 8, x + 1, y1 - 7, C('gilt', 3))
+    return stand(c, 1, 2)
+
+
+def play_trap():
+    """A trapdoor, for goblins, ghosts, and once a tax collector. One of its boards is short; something shines, down there."""
+    c = Cel(32, 16)
+    c.rect(2, 2, 29, 13, C('cocoa', 0)); slats(c, 3, 3, 28, 12, 91, 'hide', 2, (4, 6)); c.rect(3, 3, 28, 3, C('hide', 4)); c.rect(3, 12, 28, 12, C('hide', 0))
+    for x in (6, 23):
+        c.rect(x, 3, x + 2, 5, C(IRON, 2)); c.dot(x, 3, C(IRON, 4))
+    c.map(20, 8, ['.33.', '3..2', '.21.'], {q: C(IRON, int(q) + 1) for q in '123'})
+    c.rect(10, 8, 14, 11, C('ink', 0)); c.map(11, 9, ['43.', '32.'], {q: C('gilt', int(q)) for q in '234'})
+    return stand(c, 2, 1, flat=True)
+
+
+def play_bench(k, cells, left):
+    """A bench on its ring round the stage, from behind, no back to it: nobody was meant to lean. What is left there was left at the end of act four."""
+    c = Cel(cells * 16 + 2, 34)
+    sag = (34, 46)[k > 1]
+    at = lambda x: 15 + round(sag * (np.sqrt(1 - ((left + x - 200) / 190) ** 2) - .985))
+    end = cells * 16
+    for x in (5, end // 2 - 1, end - 7):                                      # its legs, a pair at a time
+        y = at(x)
+        for i in range(3):
+            c.rect(x + i, y + 2, x + i, y + 11, C('oak', 2 - (i == 2) * 2)); c.rect(x + i - 1 + (x > end // 2) * 2, y + 11, x + i - 1 + (x > end // 2) * 2, y + 12, C('oak', 1 - (i == 2)))
+    for x in range(1, end + 1):
+        y = at(x)
+        c.rect(x, y - 6, x, y - 1, C('oak', 3 - ((x * 5 + k * 17) % 37 < 3))); c.dot(x, y - 6, C('oak', 2)); c.dot(x, y - 3, C('oak', 2 if (x + k * 9) % 44 > 5 else 3))                                         # two planks
+        c.dot(x, y, C('oak', 4)); c.rect(x, y + 1, x, y + 3, C('oak', 2)); c.dot(x, y + 4, C('oak', 0))
+        if (x * 7 + k * 31) % 41 < 9:                                         # polished, by people getting up
+            c.dot(x, y - 1, C('oak', 4))
+        for a, b, ramp in (((5, 25, CLOTH), (31, 49, 'woad')), ((15, 33, 'pine'), (39, 59, CLOTH)), ((30, 50, CLOTH), (56, 75, 'pine')), ((6, 26, 'woad'), (32, 50, CLOTH)))[k]:   # cushions
+            if a <= x <= b:
+                c.rect(x, y - 7 + (x in (a, b)), x, y, C(ramp, 2 + (x < a + 6) - (x > b - 3))); c.rect(x, y + 1, x, y + 1, C(ramp, 0)); c.dot(x, y, C(ramp, 1))
+    if k == 0:                                                                # a shawl, over the end of it
+        for i in range(11):
+            y = at(52 + i); c.rect(52 + i, y - 6, 52 + i, y + 5 + (0, 1, 2, 3, 3, 4, 3, 3, 2, 1, 0)[i], C('straw', (3, 2, 2, 1, 2, 3, 2, 1, 2, 2, 1)[i])); c.dot(52 + i, y + 3, C('madder', 2))
+    if k == 1:                                                                # the programme: one sheet, folded, mostly his name
+        lay(c, lambda n: n.map(4, at(8) - 6, ['.4444...', '4434443.', '43344433', '.3344332', '...33222'], {q: C('ivory', int(q)) for q in '234'}), line=('cocoa', 0))
+    if k == 2:                                                                # half an apple
+        lay(c, lambda n: n.map(14, at(16) - 6, ['..u..', '.343.', '34443', '.232.'], {'u': C('umber', 1), '2': C('madder', 1), '3': C('madder', 3), '4': C('ivory', 4)}), line=('cocoa', 0))
+    if k == 3:                                                                # a hat nobody has come back for
+        lay(c, lambda n: n.map(58, at(62) - 8, ['...3332...', '..433321..', '..mmmmmm..', '4333333221', '.22222211.'], {**{q: C('moss', int(q)) for q in '1234'}, 'm': C('gilt', 2)}), line=('cocoa', 0))
+    return stand(c, cells, 1, foot=[cells * 8 + 1, 30])
+
+
+def play_royal():
+    """The royal box: a chair, on two boxes. It is dusted every evening, in case."""
+    c, yy, xx, cx, y1 = piece(2, 1, 24)
+    for x0, x1, seed in ((1, 15, 95), (18, 32, 96)):                          # two boxes that came with fish in them
+        slats(c, x0, y1 - 13, x1, y1, seed, 'hide', 2, (4, 5)); c.rect(x0, y1 - 13, x1, y1 - 13, C('hide', 4)); c.rect(x0, y1 - 5, x1, y1 - 4, C('hide', 3)); c.rect(x0, y1 - 3, x1, y1 - 3, C('hide', 0)); c.rect(x1, y1 - 13, x1, y1, C('hide', 0)); c.rect(x0, y1, x1, y1, C('hide', 0))
+    for x in range(1, 33):                                                    # the best cloth, over what it stands on
+        y = y1 - 13 + (0, 1, 2, 2, 1, 0, 0, 1)[x % 8]
+        c.rect(x, y1 - 18, x, y, C(CLOTH, (3, 2, 2, 1)[x // 2 % 4])); c.rect(x, y1 - 18, x, y1 - 16, C(CLOTH, 3)); c.dot(x, y, C('gilt', 3 - (x > 20)))
+    for x, y0 in ((7, 3), (8, 2), (9, 2), (10, 3)):                           # the chair, side on, towards the stage
+        c.rect(x, y0, x, y1 - 16, C('gilt', (4, 3, 2, 1)[x - 7]))
+    c.map(6, 0, ['..44..', '.4332.', '.3221.'], {q: C('gilt', int(q)) for q in '1234'})
+    c.rect(11, 6, 12, 17, C(CLOTH, 2)); c.rect(12, 6, 12, 17, C(CLOTH, 1)); c.dot(11, 8, C('gilt', 3)); c.dot(11, 12, C('gilt', 3)); c.dot(11, 16, C('gilt', 3))
+    c.rect(11, 18, 25, 20, C(CLOTH, 3)); c.rect(11, 20, 25, 20, C(CLOTH, 1)); c.rect(12, 18, 22, 18, C(CLOTH, 4)); c.rect(9, 21, 26, 22, C('gilt', 2)); c.rect(9, 21, 26, 21, C('gilt', 3)); c.rect(26, 21, 26, 22, C('gilt', 1))
+    c.rect(24, 23, 25, y1 - 16, C('gilt', 2)); c.rect(25, 23, 25, y1 - 16, C('gilt', 1))
+    c.rect(12, 12, 25, 13, C('gilt', 3)); c.rect(12, 13, 25, 13, C('gilt', 1)); c.rect(24, 13, 25, 18, C('gilt', 2)); c.dot(25, 12, C('gilt', 4)); c.dot(26, 12, C('gilt', 2))
+    return stand(c, 2, 1)
+
+
+def play_rail():
+    """Every costume of the play, on one rail: the courier, the king, five hundred goblins (one, turned round between scenes), and the weather."""
+    c, yy, xx, cx, y1 = piece(2, 1, 28)
+    c.rect(3, 13, 30, 14, C('cocoa', 0))
+    for x in (2, 30):
+        leg(c, x, 7, y1, 2, 'oak', 2)
+    c.rect(1, 6, 32, 7, C('oak', 3)); c.rect(1, 6, 32, 6, C('oak', 4)); c.rect(4, y1 - 3, 29, y1 - 2, C('oak', 1))
+    for i, (x, w, long, ramp, t) in enumerate(((3, 6, 24, 'madder', 2), (9, 6, 19, 'moss', 2), (14, 7, 26, 'woad', 1), (21, 5, 22, 'straw', 1), (25, 6, 25, 'ash', 1))):
+        for j in range(w):
+            hem = 9 + long + ((0, 2, 1, 3, 0, 2, 1)[j] if i == 1 else (j % 3 == 1))
+            c.rect(x + j, 9 + (j in (0, w - 1)), x + j, hem, C(ramp, max(0, t + (1, 1, 0, -1, 0, 0, -1)[j] - (j == w - 1)))); c.dot(x + j, hem, C(ramp, 0))
+        c.map(x + w // 2 - 1, 7, ['.3', '32'], {q: C(IRON, int(q)) for q in '23'})
+    c.line(4, 11, 8, 22, C('hide', 3)); c.map(5, 22, ['4443', '4342', '3332'], {q: C('hide', int(q)) for q in '234'})                      # a bag, sewn on
+    c.rect(14, 10, 20, 12, C('ivory', 4)); c.dot(15, 11, INK); c.dot(18, 12, INK); c.dot(20, 11, C('ivory', 2)); c.rect(17, 13, 17, 34, C('gilt', 2))
+    for y in (16, 22, 28):                                                    # rain, in silver thread
+        c.map(26, y, ['3..', '.3.', '..2'], {q: C('silver', int(q)) for q in '23'})
+    c.map(5, 1, ['4.4.4', '43433', '43332', '32221'], {q: C('gilt', int(q)) for q in '1234'})                                               # two crowns' worth of paper
+    lay(c, lambda n: n.map(21, 0, ['..333..', '.34332.', '3433321', '3333221', '3.2.2.1'], {q: C('tar', int(q) + 1) for q in '1234'}), line=('cocoa', 0))
+    for x, ramp in ((5, 'boot'), (12, 'boot'), (24, 'tar')):
+        lay(c, lambda n: n.map(x, y1 - 4, ['32...', '32...', '3332.', '22211'], {q: C(ramp, int(q)) for q in '123'}), line=('cocoa', 0))
+    return stand(c, 2, 1)
+
+
+def play_storm():
+    """The thunder: a sheet of copper on two cords, and a handle to shake it by. It has buckled where he takes hold of it, in the second act."""
+    c, yy, xx, cx, y1 = piece(2, 1, 28)
+    for x in (2, 29):
+        leg(c, x, 3, y1 - 2, 3, 'oak', 2); c.rect(x - 1, y1 - 2, x + 4, y1, C('oak', 2)); c.rect(x - 1, y1 - 2, x + 4, y1 - 2, C('oak', 3)); c.rect(x - 1, y1, x + 4, y1, C('oak', 0))
+    c.rect(1, 2, 32, 4, C('oak', 3)); c.rect(1, 2, 32, 2, C('oak', 4)); c.rect(1, 4, 32, 4, C('oak', 1))
+    for x in (9, 23):
+        c.rect(x, 5, x, 8, C('hide', 3))
+    bend = np.round(1.6 * np.sin((yy - 8) / 5.5) * np.clip((yy - 12) / 14, 0, 1)).astype(int)
+    u = xx - 7 - bend
+    sheet = (u >= 0) & (u <= 19) & (yy >= 8) & (yy <= 33) & ~((u > 14) & (yy > 47 - u))
+    c.fill(sheet, 'copper', np.array([4, 3, 3, 2, 2, 1, 1, 2, 3, 4, 4, 3, 2, 2, 1, 1, 1, 2, 2, 1])[np.clip(u + ((yy > 20) * 2), 0, 19)])
+    c.fill(sheet & (yy == 8), 'copper', 4); c.fill(sheet & (yy == 33), 'copper', 0); c.fill(sheet & (yy > 45 - u) & (u > 13), 'copper', 4)
+    c.rect(8, 34, 21, 35, C('oak', 3)); c.rect(8, 34, 21, 34, C('oak', 4)); c.rect(8, 35, 21, 35, C('oak', 1))
+    return stand(c, 2, 1)
+
+
+def play_paint(frame):
+    """Where he is made young, old, and king. The glass has a crack; he acts round it."""
+    c, yy, xx, cx, y1 = piece(2, 1, 18)
+    glass = ellipse(c.h, c.w, 16.5, 9, 7.4, 8.4)
+    c.fill(ellipse(c.h, c.w, 16.5, 9, 9.4, 10), 'gilt', np.where(xx + yy < 24, 3, 1)); c.fill(ellipse(c.h, c.w, 16.5, 9, 8.6, 9.2), 'gilt', 2)
+    c.fill(glass, 'mist', np.where(xx - yy * .6 < 8, 3, 2)); c.fill(glass & (np.abs(xx - yy * -.7 - 19) < 1.6), 'mist', 4); c.line(19, 1, 21, 7, C('ink', 1)); c.line(21, 7, 19, 11, C('ink', 1))
+    top(c, 1, 19, 32, 22, 97, 2, 'oak', 3); c.rect(3, 25, 30, y1 - 4, C('oak', 2)); c.rect(3, 25, 30, 25, C('oak', 0)); c.rect(4, 26, 15, 29, C('oak', 3)); c.rect(18, 26, 29, 29, C('oak', 3)); c.rect(4, 29, 29, 29, C('oak', 1)); c.dot(9, 27, C('gilt', 3)); c.dot(23, 27, C('gilt', 3))
+    leg(c, 2, 24, y1, 3, 'oak', 2); leg(c, 28, 24, y1, 3, 'oak', 2)
+    for x, ramp, t in ((8, 'madder', 3), (12, 'ivory', 4), (19, 'straw', 3)):
+        c.rect(x, 19, x + 2, 20, C('drift', 3)); c.rect(x, 18, x + 2, 18, C(ramp, t)); c.dot(x + 2, 20, C('drift', 1))
+    c.map(23, 17, ['..4', '.33', '22.'], {q: C('hide', int(q)) for q in '234'})
+    a, b = candle(c, 4, 20, 6, frame), candle(c, 28, 20, 4, frame + 2)
+    return c, [a, b]
+
+
+def play_script(frame):
+    """The play. It has been corrected so often that it lies open by itself, and only at one page."""
+    c, yy, xx, cx, y1 = piece(1, 1, 12, 1)
+    c.rect(9, 14, 11, y1 - 2, C('oak', 2)); c.rect(9, 14, 9, y1 - 2, C('oak', 3)); c.rect(5, y1 - 2, 15, y1, C('oak', 2)); c.rect(5, y1 - 2, 15, y1 - 2, C('oak', 4)); c.rect(5, y1, 15, y1, C('oak', 0))
+    c.rect(1, 6, 18, 14, C('oak', 3)); c.rect(1, 6, 18, 6, C('oak', 1)); c.rect(1, 14, 18, 15, C('oak', 1)); c.rect(1, 14, 18, 14, C('oak', 4))
+    c.rect(2, 6, 9, 12, C('ivory', 4)); c.rect(10, 6, 17, 12, C('ivory', 3)); c.rect(9, 6, 9, 12, C('ivory', 2)); c.rect(2, 13, 17, 13, C('ivory', 1))
+    for y in (8, 10):
+        c.rect(3, y, 7, y, C('ivory', 1)); c.rect(11, y, 16, y, C('ivory', 1))
+    c.line(10, 7, 16, 11, C('soot', 1)); c.line(10, 8, 15, 12, C('soot', 1))  # one line of it is out
+    return c, candle(c, 17, 6, 3, frame)
+
+
+def playhouse():
+    glass, desk = [play_paint(i) for i in range(4)], [play_script(i) for i in range(4)]
+    out = {f.__name__: f() for f in (play_wood, play_tower, play_moon, play_window, play_trap, play_royal, play_rail, play_storm)}
+    out['bed_act'], out['covers_act'] = bed_act(), bedclothes(bed_act, 5, 20, 28, 43, ('plaster', 4))
+    for side, right in (('left', False), ('right', True)):
+        out['play_curtain_' + side], out['play_pelmet_' + side] = play_curtain(right), play_pelmet(right)
+    for k in range(4):
+        lit = [play_lights(10 + k * 2, 2, i) for i in range(4)]
+        out['play_lights_%d' % k] = stand([c for c, _ in lit], 2, 1, foot=[17, 17], flame=lit[0][1][0], flame2=lit[0][1][1], reach=60, fps=6)
+    for name, (k, cells, left) in {'play_bench_a': (0, 4, 112), 'play_bench_b': (1, 4, 224), 'play_bench_c': (2, 5, 96), 'play_bench_d': (3, 5, 224)}.items():
+        out[name] = play_bench(k, cells, left)
+    out['play_sea'] = stand([play_sea(i) for i in range(8)], 4, 1, fps=3)
+    out['play_paint'] = stand([c for c, _ in glass], 2, 1, flame=glass[0][1][0], flame2=glass[0][1][1], fps=6)
+    out['play_script'] = stand([c for c, _ in desk], 1, 1, flame=desk[0][1], fps=6)
+    return out
+
+
 LOOKS = {'guildhall': (guild_wall, guild_floor, 'cocoa')}
 SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to, the door's column
     'guildhall': ('guildhall', 25, 13, [168], [(12, 8), (5, 5), (19, 4), (5, 8)], 12),
@@ -544,7 +953,7 @@ SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left e
 def everything():
     rooms.LOOKS.update(LOOKS)
     rooms.SHELLS.update(SHELLS)
-    return {**{name: rooms.shell(name) for name in SHELLS}, **guildhall()}
+    return {**{name: rooms.shell(name) for name in SHELLS}, **guildhall(), 'playhouse': playhouse_shell(), **playhouse()}
 
 
 if __name__ == '__main__':
