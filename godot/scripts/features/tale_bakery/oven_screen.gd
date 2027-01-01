@@ -393,11 +393,11 @@ func _say_keys() -> void:
 	if phase == KNEAD:
 		says = "{key:interact}  push      Esc  leave"
 	elif phase == TEND and hand == TABLE:
-		says = "{key:move_left} {key:move_right}  shape    {key:interact}  into the oven    {key:move_up}  the ovens"
+		says = "{key:move_left}/{key:move_right}  shape      {key:interact}  into the oven      {key:move_up}  the ovens"
 	elif phase == TEND and trays.size() < BakeryNight.TRAYS:
-		says = "{key:move_left} {key:move_right}  oven    {key:interact}  out with it    {key:move_down}  the table"
+		says = "{key:move_left}/{key:move_right}  oven      {key:interact}  out with it      {key:move_down}  the table"
 	elif phase == TEND:
-		says = "{key:move_left} {key:move_right}  oven    {key:interact}  out with it"
+		says = "{key:move_left}/{key:move_right}  oven      {key:interact}  out with it"
 	if says == _keys:
 		return
 	_keys = says
