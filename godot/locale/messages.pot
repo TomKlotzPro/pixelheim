@@ -29605,15 +29605,15 @@ msgid "Squint sits on the beach at Saltmere, listening to gulls. A new lens is s
 msgstr ""
 
 #: assets/data/pebbles.json
+msgid "Take all the room. Really."
+msgstr ""
+
+#: assets/data/pebbles.json
 msgid "Take it down, and here are the pennies"
 msgstr ""
 
 #: assets/data/pebbles.json
 msgid "Take it, take it, what would I do with it? (The canary says something.) ...She says seed."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Take the whole path. Really."
 msgstr ""
 
 #: assets/data/pebbles.json

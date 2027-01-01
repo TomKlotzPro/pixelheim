@@ -29605,16 +29605,16 @@ msgid "Squint sits on the beach at Saltmere, listening to gulls. A new lens is s
 msgstr "Bigleux est assis sur la plage de Saltmere, à écouter les mouettes. Une lentille neuve, c'est soixante pièces d'or."
 
 #: assets/data/pebbles.json
+msgid "Take all the room. Really."
+msgstr "Prenez toute la place. Vraiment."
+
+#: assets/data/pebbles.json
 msgid "Take it down, and here are the pennies"
 msgstr "Enlevez-le, et voici les sous"
 
 #: assets/data/pebbles.json
 msgid "Take it, take it, what would I do with it? (The canary says something.) ...She says seed."
 msgstr "Prenez, prenez, qu'est-ce que j'en ferais ? (Le canari dit quelque chose.) …Il dit : des graines."
-
-#: assets/data/pebbles.json
-msgid "Take the whole path. Really."
-msgstr "Prenez tout le chemin. Vraiment."
 
 #: assets/data/pebbles.json
 msgid "Tell the bees sorry, and pay for the jar"

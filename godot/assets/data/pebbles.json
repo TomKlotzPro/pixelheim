@@ -7,7 +7,7 @@
       "brings": ["The talk stops when you come in. The prices come down.", "Nobody leaves a pie on your step. Somebody left an envelope."],
       "price": 0.8,
       "counter": ["Not a word. The price came down by itself.", "Not a word. The change is already on the counter."],
-      "greets": ["I wasn't looking.", "After you. Please.", "Nice day. Sorry.", "Take the whole path. Really."],
+      "greets": ["I wasn't looking.", "After you. Please.", "Nice day. Sorry.", "Take all the room. Really."],
       "friends": {
         "elder": "I've known worse. I taught him to read.",
         "kid_pip": "I'm not scared of you. See? Not scared.",
