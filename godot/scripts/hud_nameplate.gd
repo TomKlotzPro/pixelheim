@@ -37,12 +37,13 @@ func _init() -> void:
 
 ## The nameplate of the sign the hero stands near (two tiles or so): the
 ## place's name and who keeps it, over the board, in the UI's window style.
-## None in a fight: a bell's hid the hero, the inn's the dragon's health.
+## None in a fight: a bell's hid the hero, the inn's the dragon's health; and
+## none in the air, where no door is theirs.
 func update_nameplate() -> void:
 	const TILE := MapView.TILE
 	var near := {}
 	var best := 2.6 * TILE
-	for entry: Dictionary in ([] if hud.world.foes.in_fight() else hud.world.view.door_signs):
+	for entry: Dictionary in ([] if hud.world.foes.in_fight() or hud.world.player.aloft else hud.world.view.door_signs):
 		var at := Vector2(entry["door"] * TILE) + Vector2(TILE / 2.0, TILE / 2.0)
 		var distance: float = hud.world.player.position.distance_to(at)
 		if distance < best:
@@ -86,6 +87,8 @@ func update_nameplate() -> void:
 	# behind the way out's plate): a win reads once, the plate stays.
 	var rect := get_global_rect()
 	var behind := hud.world.fx != null and hud.world.fx.shown().any(func(risen: Rect2) -> bool: return hud.to_screen(risen).intersects(rect))
+	# And under the place's own card, come out of a door by the village's name.
+	behind = behind or (is_instance_valid(hud.cards.place_card) and hud.cards.place_card.get_global_rect().intersects(rect))
 	var alpha := 0.0 if behind else 1.0
 	modulate.a = alpha if GameState.settings.reduce_motion else move_toward(modulate.a, alpha, get_process_delta_time() / PLATE_FADE_S)
 

@@ -211,9 +211,13 @@ func not_ready(index: int) -> void:
 
 
 ## A cast or a drink refused: said on the plate, heard, and shown on its slot.
-func refuse(text: String, index: int) -> void:
+## One at a time: the next takes the last one's place, and it goes with its
+## reason (`stands`, where it can be asked), or with the hero's fall.
+func refuse(text: String, index: int, stands := Callable()) -> void:
+	if refused != text:
+		world.messages.withdraw(refused)
 	refused = text
-	world.messages.flash(text)
+	world.messages.flash(text, func() -> bool: return not dead and refused == text and (stands.is_null() or stands.call()))
 	not_ready(index)
 
 
@@ -296,6 +300,7 @@ func die() -> void:
 		return
 	lasting.clear()
 	dead = true
+	refused = ""
 	drawing.show_shadow(false)
 	_kept_until = -1.0
 	drinking = ""

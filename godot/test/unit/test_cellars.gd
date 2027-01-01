@@ -250,7 +250,7 @@ func test_the_next_line_reads_through_chapter_four() -> void:
 	var lead := Bearing.main(state.progression, state.settlement, state.pack.items)
 	assert_eq(lead["map_id"], "greyhold", "to Ulla's camp")
 	state.questing.deliver("greyhold_ulla")
-	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Read Hale's order book in his hall")
+	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Read Hale's order book")
 	lead = Bearing.main(state.progression, state.settlement, state.pack.items)
 	assert_eq(lead["map_id"], "keep", "to his table")
 	assert_true(Letters.reading_rect(Letters.reading("hale_order_book")).has_point(lead["cell"]))

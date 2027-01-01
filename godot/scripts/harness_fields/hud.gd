@@ -47,7 +47,7 @@ func field_gather() -> String:
 	if screen != null:
 		mark += " named" if String(lead["place"]) in screen.painting.names.written() else " unnamed"
 	# The arrow standing over it on the screen.
-	if world.hud.arrow != null and world.hud.arrow.visible and world.hud.arrow.arrow_over:
+	if world.hud.arrow != null and world.hud.arrow.modulate.a > 0.5 and world.hud.arrow.arrow_over:
 		mark += " arrowed"
 	return "%s @%s" % [Bearing.line(lead), mark]
 

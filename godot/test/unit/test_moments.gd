@@ -66,6 +66,46 @@ func test_one_box_of_words_at_a_time() -> void:
 	assert_eq(chips.call(), ["Greymaw has seen you."], "the next line's turn")
 
 
+## A count overtaken before it was said is dropped, and what can be handed in
+## goes before the rest: « Hides: 1/2 » showed with both in the pack.
+func test_a_count_overtaken_is_never_said() -> void:
+	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
+	var messages: Messages = add_child_autofree(Messages.new())
+	messages.build_log(hud)
+	messages.build_plate(hud)
+	var quest: Dictionary = Quests.all().filter(func(one: Dictionary) -> bool: return one["objective"]["kind"] == "deliver" and int(one["objective"]["count"]) > 1)[0]
+	var count := int(quest["objective"]["count"])
+	var had: Dictionary = GameState.progression.quests.duplicate()
+	var held := int(GameState.pack.items.get(quest["objective"]["itemId"], 0))
+	GameState.progression.quests[quest["id"]] = {"progress": 0, "done": false}
+	messages.log_lines(["A wolf howls.", "Beasts."])
+	messages.log_lines([GameState.questing.progress_line(quest, 1)], true)
+	GameState.pack.items[quest["objective"]["itemId"]] = count
+	messages.log_lines([GameState.questing.progress_line(quest, count)], true)
+	assert_eq(messages._log.waiting.map(func(line: Dictionary) -> String: return line["text"]), [GameState.questing.progress_line(quest, count), "Beasts."])
+	GameState.progression.quests.assign(had)
+	GameState.pack.items[quest["objective"]["itemId"]] = held
+
+
+## A refusal is said once, in the last one's place, and goes with its reason.
+func test_a_refusal_goes_with_its_reason() -> void:
+	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
+	var hero: Player = autofree(load("res://test/bare_hero.gd").new())
+	hero.world = autofree(load("res://test/bare_world.gd").new())
+	hero.world.hud = Hud.new()
+	hero.world.messages = Messages.new()
+	hero.world.add_child(hero.world.messages)
+	hero.world.messages.build_log(hud)
+	hero.world.messages.build_plate(hud)
+	var dry := [true]
+	hero.refuse("No mana for Nova.", 0, func() -> bool: return dry[0])
+	hero.refuse("No mana for Comet.", 1, func() -> bool: return dry[0])
+	assert_eq([hero.world.messages._message_now, hero.world.messages._plate.waiting.size()], ["No mana for Comet.", 0], "the last alone")
+	dry[0] = false
+	hero.world.messages.update()
+	assert_eq(hero.world.messages._message_now, "", "the mana back, nothing left to say")
+
+
 ## The plate is its words' own size from its first frame: a long line after a
 ## short one was measured at the short one's width, three lines high.
 func test_the_plate_fits_its_words_at_once() -> void:

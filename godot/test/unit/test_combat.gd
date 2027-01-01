@@ -227,5 +227,5 @@ func test_every_class_starts_on_its_best_stat() -> void:
 	var cleric: Node = autofree(GameStateScript.new())
 	cleric.new_game("Mira", "cleric")
 	assert_true(cleric.questing.first_skill_heals())
-	assert_false("for your skill" in Prologue.objective(Prologue.EMBERS, 0, true), "Mend is no weapon")
-	assert_true("for your skill" in Prologue.objective(Prologue.EMBERS, 0, false))
+	assert_false("your skill)" in Prologue.objective(Prologue.EMBERS, 0, true), "Mend is no weapon")
+	assert_true("your skill)" in Prologue.objective(Prologue.EMBERS, 0, false))

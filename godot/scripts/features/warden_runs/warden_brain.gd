@@ -23,6 +23,9 @@ const REACH := 14.0
 const GETS_GOING := 0.35
 const WALKS := 62.0
 const THERE := 3.0
+## It gives up on its way back so long after it should be there: a hero who
+## stood in it held it still for ever.
+const HELD_UP_S := 0.6
 ## How far aside and on whoever it catches is thrown, in pixels, and the time
 ## it takes them; and how a goblin goes up.
 const THROWN := Vector2(26, 30)
@@ -327,12 +330,14 @@ func _rise() -> void:
 	telling = ""
 	if _to == Vector2.ZERO:
 		_to = Packs.middle(WardenRun.roomy(world.map, Packs.cell_of(enemy.global_position)))
+	_left = enemy.global_position.distance_to(_to) / WALKS + HELD_UP_S
 	doing = BACK
 
 
 func _walk(delta: float) -> void:
 	var off := _to - enemy.global_position
-	if off.length() <= THERE:
+	_left -= delta
+	if off.length() <= THERE or _left <= 0.0:
 		_turn(float(numbers["breath"]))
 		return
 	var by := minf(WALKS * delta, off.length())
@@ -394,6 +399,8 @@ func ring(from: Vector2) -> void:
 	rang += 1
 	# Iron on a shield, higher: it rings.
 	Sound.play("hit_blocked", true, 1.3)
+	if world.fx != null:
+		world.fx.float_text(Text.t("no effect"), enemy.global_position + Vector2(0, minf(-26.0, enemy.drawing.bar_at)), Color(0.7, 0.85, 1.0), false, enemy)
 	if world.get("atmosphere") != null:
 		world.atmosphere.sparks(enemy.global_position + (from - enemy.global_position).limit_length(10.0) + enemy.chest)
 	if rang == THINKS_AT and through() == 0:
