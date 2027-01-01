@@ -7,7 +7,9 @@ extends Screen
 ## pace, and a loaf is out when E says so, whatever it has become. Nothing fails:
 ## the village eats it. The rules are BakeryNight's, the picture
 ## tools/hand/tale_bakery.py's, drawn here piece by piece on its own pixels
-## (Picture). Left with Esc, nothing of the night is kept.
+## (Picture). Left with Esc, nothing of the night is kept. A morning's second bake
+## (`by_day`, a hand lent: features/hands/jobs/ovens.gd) is the same with fewer
+## `batches`, the sun in the window.
 
 const NIGHT := preload("res://assets/world/bakery_night.png")
 const ART := "bakery_bread"
@@ -36,13 +38,21 @@ const SLIDE_S := 0.3
 ## the first loaf in the oven by itself.
 const CUTS_S := 0.6
 const SAID_S := 2.2
-## The sky in the window from two o'clock to five: its top, and over the roofs.
+## The sky in the window from two o'clock to five: its top, and over the roofs. Then a
+## morning's, and what its clock says from beginning to end.
 const SKY := [[Color("0f1330"), Color("161c44")], [Color("131a42"), Color("22306a")], [Color("23407a"), Color("5b78ac")], [Color("5b86b8"), Color("f0b98c")]]
+const DAY_SKY := [Color("5d9fd0"), Color("b5dbe6")]
+const NIGHT_HOURS := Vector2(2, 5)
+const DAY_HOURS := Vector2(9, 10.5)
 const CHALK := Color("e6ded0")
 
 ## Told what was baked: the loaves, and which batches were light.
 var on_done: Callable
 var night := 0
+var batches := BakeryNight.BATCHES
+var by_day := false
+## The harness plays it.
+var bot := false
 var orders: Array = []
 var batch := 0
 var phase := KNEAD
@@ -77,7 +87,7 @@ func _open() -> void:
 	still = GameState.settings.reduce_motion
 	_put_hud_aside()
 	_show_floats(false)
-	orders = BakeryNight.orders(night)
+	orders = BakeryNight.orders(night, batches)
 	var behind := ColorRect.new()
 	behind.color = UiStyle.NIGHT
 	behind.position = -offset
@@ -141,7 +151,7 @@ func say(text: String, seconds := SAID_S) -> void:
 func _write_board() -> void:
 	var at := BOARD.position * PX
 	var wide := BOARD.size.x * PX
-	heading.text = Text.t("Batch %d of 3") % (batch + 1)
+	heading.text = Text.t("Batch %d of %d") % [batch + 1, batches]
 	heading.position = at
 	heading.size = Vector2(wide, 0)
 	heading.modulate.a = 0.6
@@ -282,10 +292,14 @@ func _batch_done() -> void:
 	hand = TABLE
 	var wait := create_tween()
 	wait.tween_interval(1.2)
-	if batch + 1 < BakeryNight.BATCHES:
+	if batch + 1 < batches:
 		wait.tween_callback(func() -> void:
 			batch += 1
 			_new_batch())
+		return
+	if by_day:
+		# It is theirs to say how it went.
+		wait.tween_callback(_finish)
 		return
 	wait.tween_callback(func() -> void:
 		var won := BakeryNight.score(loaves, light)
@@ -346,6 +360,8 @@ func _process(delta: float) -> void:
 		var now := BakeryNight.crust(tray["far"])
 		if now != was and now in [BakeryNight.GOLD, BakeryNight.DARK]:
 			Sound.play("ui_tick" if now == BakeryNight.GOLD else "douse", true, 1.0, -8.0)
+	if bot:
+		_plays_itself()
 	_say_keys()
 	picture.queue_redraw()
 
@@ -353,7 +369,23 @@ func _process(delta: float) -> void:
 ## How far the night has gone, two o'clock to five, 0 to 1.
 func hour() -> float:
 	var done := loaves.size() if phase == DONE else loaves.size() + trays.filter(func(tray: Dictionary) -> bool: return tray["out"]).size()
-	return float(done) / (BakeryNight.BATCHES * BakeryNight.TRAYS)
+	return float(done) / orders.size()
+
+
+## The harness's hands: a push as the dough is full, each shape as it was asked for, and out as
+## it turns gold.
+func _plays_itself() -> void:
+	if phase == KNEAD and since_push >= BakeryNight.BREATH / 2.0:
+		_push()
+	elif phase == TEND and trays.size() < BakeryNight.TRAYS:
+		if since_push > CUTS_S and (trays.is_empty() or float(trays[-1]["moved"]) > CUTS_S):
+			shape = BakeryNight.SHAPES.find(orders[batch * BakeryNight.TRAYS + trays.size()]["wants"])
+			_slide_in()
+	elif phase == TEND:
+		for tray in trays:
+			if not tray["out"] and BakeryNight.crust(tray["far"]) == BakeryNight.GOLD:
+				_pull(tray["oven"])
+				return
 
 
 func _say_keys() -> void:
@@ -422,7 +454,7 @@ class Picture:
 		var t := of._steps
 		_sky()
 		# Before dawn only the fires light the room; by five the window does too.
-		var room := Color(0.90, 0.82, 0.84).lerp(Color.WHITE, _hour)
+		var room := Color(0.90, 0.82, 0.84).lerp(Color.WHITE, 1.0 if of.by_day else _hour)
 		draw_texture(OvenScreen.NIGHT, Vector2.ZERO, room)
 		_clock()
 		for oven in OvenScreen.MOUTHS.size():
@@ -444,17 +476,18 @@ class Picture:
 		var along := _hour * (OvenScreen.SKY.size() - 1)
 		var from: Array = OvenScreen.SKY[int(along)]
 		var to: Array = OvenScreen.SKY[mini(int(along) + 1, OvenScreen.SKY.size() - 1)]
-		var high: Color = (from[0] as Color).lerp(to[0], fposmod(along, 1.0))
-		var low: Color = (from[1] as Color).lerp(to[1], fposmod(along, 1.0))
+		var high: Color = (from[0] as Color).lerp(to[0], fposmod(along, 1.0)) if not of.by_day else OvenScreen.DAY_SKY[0]
+		var low: Color = (from[1] as Color).lerp(to[1], fposmod(along, 1.0)) if not of.by_day else OvenScreen.DAY_SKY[1]
 		for band in 4:
 			draw_rect(Rect2(OvenScreen.GLASS.position + Vector2(0, band * 10), Vector2(OvenScreen.GLASS.size.x, 11)), high.lerp(low, band / 3.0))
-		for star: Vector2 in [Vector2(6, 5), Vector2(19, 12), Vector2(33, 4), Vector2(44, 9), Vector2(12, 17)]:
+		for star: Vector2 in [Vector2(6, 5), Vector2(19, 12), Vector2(33, 4), Vector2(44, 9), Vector2(12, 17)] if not of.by_day else []:
 			draw_rect(Rect2(OvenScreen.GLASS.position + star, Vector2.ONE), Color(OvenScreen.CHALK, clampf(1.0 - _hour * 1.6, 0.0, 1.0)))
-		_put("roofs", 0, OvenScreen.GLASS.position + Vector2(25, 40), Color.WHITE.lerp(Color(1.5, 1.4, 1.5), _hour))
+		_put("roofs", 0, OvenScreen.GLASS.position + Vector2(25, 40), Color(3.0, 2.8, 1.5) if of.by_day else Color.WHITE.lerp(Color(1.5, 1.4, 1.5), _hour))
 
 
 	func _clock() -> void:
-		var hours := 2.0 + _hour * 3.0
+		var between := OvenScreen.DAY_HOURS if of.by_day else OvenScreen.NIGHT_HOURS
+		var hours := lerpf(between.x, between.y, _hour)
 		for needle: Array in [[hours / 12.0, 6.0], [fposmod(hours, 1.0), 9.0]]:
 			var way := Vector2.UP.rotated(float(needle[0]) * TAU)
 			for i in int(needle[1]) + 1:

@@ -1,5 +1,5 @@
 {
-  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. The forge has its `orders`, a line for what is made that day, and Hilda's few `words` at the anvil; the inn, its `words`, and what each of its `guests` says of a plate brought right (a figure of the crowd by its drawing). How it is played: features/hands/jobs/<id>.gd.",
+  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. The forge has its `orders`, a line for what is made that day, and Hilda's few `words` at the anvil; the inn, its `words`, and what each of its `guests` says of a plate brought right (a figure of the crowd by its drawing); the ovens, once the sisters' tale is told, have that night's orders and words (tale_bakery.json). How it is played: features/hands/jobs/<id>.gd.",
   "jobs": [
     {
       "id": "forge",
@@ -136,6 +136,23 @@
         "Stacked like books. I can read, you know. I just don't say so."
       ],
       "enough": "Quay's clear. First time since spring. Don't breathe on it.",
+      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+    },
+    {
+      "id": "ovens",
+      "who": "perrine",
+      "mapId": "town",
+      "says": "Perrine's second bake wants somebody awake",
+      "when": [{"kind": "seen", "sceneId": "tale:bakery"}],
+      "asks": "(She's asleep, standing.) Second bake. Six orders, take away one baker... (Her foot finds the apron and pushes it at you.)",
+      "again": "Six more, carry the... (She stops counting. Without opening her eyes, she points at the trough.)",
+      "how": "The dough breathes. Push when it's full.",
+      "ends": [
+        "(She taps one. It taps back.) Dunk it, they'll say. They always dunk it. (She never woke.)",
+        "Six out of six. (She's smiling.) I don't remember baking these. (She's asleep.)",
+        "(She smells it. One eye opens, by daylight. It's blue. Nobody knew.) ...Oh. That's how."
+      ],
+      "enough": "(Asleep.) Six, and nobody crying. Tomorrow there's more flour.",
       "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
     }
   ]
