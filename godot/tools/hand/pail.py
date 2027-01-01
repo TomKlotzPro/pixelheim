@@ -35,7 +35,7 @@ def strip():
     for top, rows in WAYS:
         c = Cel(W, H)
         c.map(0, top, rows, KEY)
-        c.outline()
+        c.softly()
         if len(out) != AWAY:
             c.c[FIST[1]:FIST[1] + 2, FIST[0]:FIST[0] + 2] = -1
         out.append(c)

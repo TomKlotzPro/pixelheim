@@ -31,9 +31,10 @@ for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('gi
     TABLE[_name] = {'at': COLUMNS, 'frames': _n, 'fps': _fps, 'loop': _loop}
     COLUMNS += _n
 
-# rows of leg and of chest, half the shoulders from the front, half the waist and hips, half the chest from the side, how thick an arm, how far they stoop
+# rows of leg and of chest, half the shoulders from the front, half the waist and hips, half the chest from the side, how thick an arm, how far they stoop,
+# and how far they bend their knees to strike, throw or fall: what goes over their head then needs the room
 BUILDS = {
-    'medium': dict(leg=9, chest=8, half=5, waist=4, deep=4, arm=2, stoop=0),
+    'medium': dict(leg=10, chest=8, half=5, waist=4, deep=4, arm=2, stoop=0, bend=1),
     'thin': dict(leg=6, chest=7, half=4, deep=3, arm=2, stoop=0),
     'stout': dict(leg=5, chest=8, half=7, deep=6, arm=3, stoop=0),
     'tall': dict(leg=7, chest=8, half=5, deep=4, arm=2, stoop=0),
@@ -200,8 +201,8 @@ BACK = dict(FRONT, sword=[
 
 
 def legw(b):
-    """How thick a leg is, from the front."""
-    return 4 if b.get('waist', b['half']) > 4 else 3
+    """How thick a leg is, from the front: no daylight between the two."""
+    return 4 if b.get('waist', b['half']) >= 4 else 3
 
 
 def action(column):
@@ -223,6 +224,8 @@ def pose(facing, column, build='medium'):
     name, frame = action(column)
     m = dict(dict(drop=0, lean=0, head=(0, 0), main=(0, 0), off=(0, 0), feet=((0, 0), (0, 0)), over='', under='',
                   angle=-80, shut=False, lie=0, kneel=False, turn=0, tuck=False), **{'side': SIDE, 'back': BACK, 'front': FRONT, 'quarter': QUARTER, 'away': AWAY}[facing][name][frame])
+    if name not in ('idle', 'walk', 'give'):
+        m['drop'] += b.get('bend', 0)
     if m['turn'] and facing != 'side':  # over their head: the other side of them is towards us
         facing = 'back' if facing == 'front' else 'front'
     k = min(1, (b['leg'] + b['chest']) / 13)  # a child's gestures are shorter
@@ -411,16 +414,27 @@ BUCKLE = {'front': 23, 'quarter': 25, 'side': 26}
 
 
 def trunk(c, p, clothes):
+    """Round: its light on the left, its shade on the right, the head's own on the shoulders; a long skirt falls in one fold with the light beside it."""
     ramp, tone = clothes['top']
     m = gown(p, clothes)
     ys, xs = np.nonzero(m)
-    t = np.full((CELL, CELL), tone)
-    for y in range(ys.min(), ys.max() + 1):
-        row = xs[ys == y]
-        t[y, row.max() - (2 if y > p['top'] + 1 else 1):] -= 1
-        if y < p['top'] + p['build']['chest'] - 2:
-            t[y, :row.min() + 2] += 1
-    t[ys.max()] -= 1
+    t, top, low = np.full((CELL, CELL), tone), p['top'], ys.max()
+    rows = {y: (xs[ys == y].min(), xs[ys == y].max()) for y in range(ys.min(), low + 1)}
+    for y, (x0, x1) in rows.items():
+        w = x1 - x0 + 1
+        t[y, x0:x0 + (2 if w > 9 and y > top + 1 else 1)] += 1
+        t[y, x1 + 1 - max(2, round(w * .3)):x1 + 1] -= 1
+        if w > 9 and tone >= 2:
+            t[y, x1] -= 1
+    hip = top + p['build']['chest'] - 1
+    if low - hip >= 3:
+        for a, b, since, by in ((.45, .36, .1, -1), (.38, .27, .3, 1)):
+            y0 = hip + round((low - hip) * since)
+            for y in range(y0, low + 1):
+                x0, x1 = rows[y]
+                t[y, round(x0 + (a + (b - a) * (y - y0) / max(1, low - y0)) * (x1 - x0))] = tone + by
+    t[top] = np.minimum(t[top], tone - 1)
+    t[low] -= 1
     c.fill(m, ramp, t)
     if clothes.get('belt'):
         y = p['top'] + p['build']['chest'] - 3
@@ -428,6 +442,7 @@ def trunk(c, p, clothes):
         band = np.zeros((CELL, CELL), bool)
         band[y] = row
         paint(c, band, clothes['belt'], edge=False)
+        c.shade(move(band, 0, 1) & m, -1)
         if p['facing'] in BUCKLE:
             c.dot(BUCKLE[p['facing']], y, C('flame', 2))
     return m
@@ -462,7 +477,7 @@ def body(facing, column, clothes, build='medium', skin='skin', extra=None):
         if w not in behind and w in near:
             arm(c, p, w, clothes, skin)
     add(c, p, 'over')
-    c.outline()
+    c.softly()
     return down(c, p)
 
 
@@ -508,17 +523,20 @@ def seat(p, rows, key, chin=None, over=None):
     c.map(p['chin'][0] - cx, p['chin'][1] - cy, [r.ljust(w, '.') for r in rows], key)
     if over:
         over(c, p['chin'][0] - cx, p['chin'][1] - cy)
-    c.outline()
+    c.softly()
     return down(c, p)
 
 
 def shut(rows):
-    """Closed eyes: each a line of two where its lowest pixel was, the second one away from the nose."""
+    """Closed eyes: each a line of two where its lowest pixel was, the second one away from the nose, where there is face for it."""
     out = [list(r) for r in rows]
     for j, r in enumerate(rows):
-        eyes = [i for i, ch in enumerate(r) if ch == 'e' and not (j + 1 < len(rows) and rows[j + 1][i:i + 1] == 'e')]
+        eyes = [i for i, ch in enumerate(r) if ch in 'ei' and not (j + 1 < len(rows) and rows[j + 1][i:i + 1] in ('e', 'i'))]
         for n, i in enumerate(eyes):
-            out[j][i] = out[j][i - 1 if n == 0 else i + 1] = 'k'
+            beside = i - 1 if n == 0 else i + 1
+            out[j][i] = 'k'
+            if beside < len(r) and r[beside] in 'FfsSpP':
+                out[j][beside] = 'k'
     return [''.join(r) for r in out]
 
 
@@ -532,7 +550,7 @@ def person(who, facing, column):
     if who.get('hold'):
         h = Cel(CELL, CELL)
         who['hold'](h, p)
-        h.outline()
+        h.softly()
         c.put(down(h, p), 0, 0)
     return c
 
@@ -544,7 +562,7 @@ def sheet(who, actions=tuple(TABLE)):
 
 # --- a plain head, to begin with -------------------------------------------------------------------------------------
 def face_key(skin='skin', hair='hair'):
-    return {'k': INK, 'e': INK, 'f': C(skin, 3), 'F': C(skin, 4), 's': C(skin, 2), 'S': C(skin, 1), 'p': C(skin, 2),
+    return {'k': INK, 'e': EYE, 'i': IRIS, 'P': C(skin, 2), 'f': C(skin, 3), 'F': C(skin, 4), 's': C(skin, 2), 'S': C(skin, 1), 'p': C(skin, 2),
             'm': C(skin, 0), 'H': C(hair, 3), 'h': C(hair, 2), 'd': C(hair, 1), 'D': C(hair, 0), '*': C(hair, 4)}
 
 
