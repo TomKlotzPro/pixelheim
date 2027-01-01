@@ -5,7 +5,8 @@ extends RefCounted
 ## gives up; the small ones run and the others look up after it; the village's
 ## folk wave; the animals clear out from under it; the water takes a ring where
 ## its shadow crosses it. And its fire, laid along the ground ahead by its own
-## shot's rule (Pet), on open ground alone: no house, no water, nobody near.
+## shot's rule (Pet), on open ground alone: no house, no water, nobody near. It
+## burns whoever the crown's company fights there.
 
 ## How often it looks below, in seconds, and how near its shadow they mind it.
 const EVERY := 0.2
@@ -164,10 +165,20 @@ func _flame(nth: int, burnt: Dictionary) -> void:
 			return
 		world.fx.skills.play(BLAZE, null, at)
 		_scorch(cell)
-		for foe in ride.pet.foes_within(BURNS, at):
+		for foe in ride.pet.foes_within(BURNS, at, _at_blows):
 			if not burnt.has(foe.get_instance_id()):
 				burnt[foe.get_instance_id()] = true
-				ride.pet.land(foe.get_instance_id()))
+				Juice.flash(foe.sprite)
+				var takes := ride.pet.blow_on(foe)
+				foe.wounds.seared(takes, null, false)
+				ride.pet._leaves_on(foe, takes, false))
+
+
+## Whoever still hunts the hero, or is at blows with the company, which nobody
+## is for a hero in the air. A flame is the hero's own blow, and they are with the company once they land
+## (RealmBattle).
+static func _at_blows(foe: Enemy) -> bool:
+	return (foe.hunting or foe.quarry != null) and not foe.dying and not foe.faded and foe.state != EnemyState.PILE
 
 
 ## Burnt stalks and cinders where grass grew, till the place is drawn again.
