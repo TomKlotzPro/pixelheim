@@ -36,8 +36,9 @@ def leaned(c, draw):
     c.put(n, 0, 0)
 
 
-def dealer_cart(frame=0):
-    """Painted once a year until the year it wasn't. It carries what other people were sorry they bought."""
+def dealer_cart(frame=0, mended=False):
+    """Painted once a year until the year it wasn't. It carries what other people were sorry they bought.
+    `mended`: as it stands in her meadow (drill.py), on two wheels, its shutter up, its crates sold for what was in them."""
     c, yy, xx = canvas(104, 84)
     x0, x1, floor = 20, 80, G - 15
 
@@ -68,6 +69,10 @@ def dealer_cart(frame=0):
             n.rect(x, 31, x, floor - 6, C(O, 1)); n.rect(x + 1, 31, x + 1, floor - 6, C(O, 3))
         n.rect(x0 + 36, 33, x0 + 53, 34, C('blackiron', 2)); n.rect(x0 + 36, 33, x0 + 50, 33, C('blackiron', 3))
         n.map(x0 + 42, 37, ['.aab.', 'a...b', 'a...b', 'a...b', 'a...b'], {'a': C('blackiron', 4), 'b': C('blackiron', 2)})
+        if mended:
+            wares(n, x0 + 35, 30, x0 + 54, floor - 6)
+            for x, y in ((x0 + 1, 41), (x0 + 30, 32)):        # new boards over the worst of it
+                n.rect(x, y, x + 5, y + 4, C('straw', 3)); n.rect(x, y, x + 5, y, C('straw', 4)); n.rect(x, y + 4, x + 5, y + 4, C(O, 2)); nail(n, x + 1, y + 2); nail(n, x + 4, y + 2)
         for x, t in ((x0 - 1, 4), (x0 + 31, 3), (x1 - 1, 3)):
             n.rect(x, 24, x + 2, floor + 1, C(O, t)); n.rect(x + 2, 24, x + 2, floor + 1, C(O, t - 2)); nail(n, x + 1, 27); nail(n, x + 1, floor - 2)
         plank(n, x0 - 3, floor, x1 + 3, floor + 3, 3, O)
@@ -75,6 +80,8 @@ def dealer_cart(frame=0):
     leaned(c, body)
 
     def gate(n):                                              # it swings open, and nobody has shut it since
+        if mended:
+            return
         n.rect(x0 + 24, 34, x0 + 33, 35, C(O, 4)); n.rect(x0 + 24, floor - 5, x0 + 33, floor - 4, C(O, 3))
         for x in range(x0 + 24, x0 + 34, 3):
             n.rect(x, 34, x, floor - 4, C('blackiron', 3))
@@ -96,9 +103,13 @@ def dealer_cart(frame=0):
         n.fill(m & band, 'wine', np.clip(t, 1, 4)); n.fill(m & ~band, 'silt', t)
         n.fill(m & (yy >= 23) & (yy == low), 'ink', 1)
         patch(n, 45, 13, 8, 6, 'straw', 3, .15)
+        if mended:
+            patch(n, 62, 15, 9, 6, 'slate', 3, -.1)
         n.fill(m & (noise(n.h, n.w, 7, 23, 5) > .74) & (yy < 16), 'moss', 3)
     leaned(c, roof)
 
+    if mended:
+        return on_its_wheels(c, x0, x1, floor, frame)
     # The good wheel, and where the other should be: the axle on two flat stones.
     lay(c, lambda n: rod(n, [(66, floor + 7), (76, floor + 9)], 1.5, O, 2))
     for x, y, w, t in ((66, G - 3, 13, 2), (68, G - 6, 10, 3)):
@@ -119,6 +130,39 @@ def dealer_cart(frame=0):
     c.c[G + 6:] = -1
     for k, x in enumerate((22, 40, 47, 58, 73, 97)):
         tuft(c, x, G + (x > 90), k + 2)
+    ink(c)
+    return c
+
+
+def wares(n, x0, y0, x1, y1):
+    """Her shutter up: a shelf of leads, a bowl, a brush, and what was promised as a bone."""
+    n.rect(x0, y0, x1, y1, C(O, 1)); n.rect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, C('ink', 0))
+    n.rect(x0 + 1, y0 + 9, x1 - 1, y0 + 9, C(O, 4)); n.rect(x0 + 1, y0 + 10, x1 - 1, y0 + 10, C(O, 2))
+    for x, ramp in ((x0 + 3, 'wine'), (x0 + 7, 'slate')):     # leads, hung up by the handle
+        n.map(x, y0 + 2, ['aa.', 'a.a', 'a.a', '.a.', '.a.', '.a.'], {'a': C(ramp, 4)})
+    n.map(x0 + 12, y0 + 5, ['.ww.', 'wwww', 'vvvv', '.vv.'], {'w': C('wine', 4), 'v': C('wine', 2)})           # a ball of wool
+    n.map(x0 + 3, y0 + 13, ['baaaab', '.bccb.'], {'a': C('silt', 5), 'b': C('silt', 3), 'c': C('silt', 2)})      # a bowl
+    n.map(x0 + 12, y0 + 12, ['a..a.', 'aaaaa', 'a..a.'], {'a': C('ivory', 4)})
+    n.rect(x0 - 1, y1 - 1, x1 + 1, y1 + 1, C(O, 4)); n.rect(x0 - 1, y1 + 1, x1 + 1, y1 + 1, C(O, 2))           # the counter
+    n.rect(x0 - 1, y0 - 2, x1 + 2, y0 + 1, C('moss', 4)); n.rect(x0 - 1, y0 - 2, x1 + 2, y0 - 2, C('moss', 5)); n.rect(x0 - 1, y0 + 1, x1 + 2, y0 + 1, C('moss', 2))
+
+
+def on_its_wheels(c, x0, x1, floor, frame):
+    """Both of them, the one on the right of new wood, and a stone before it so that it stays where it is put."""
+    lay(c, lambda n: wheel(n, 32, G - 10, 9.6, 8, new=3))
+
+    def fresh(n):
+        wheel(n, 69, G - 10, 9.6, 8)
+        yy, xx = np.mgrid[0:n.h, 0:n.w]
+        n.shade(np.hypot(xx - 69, yy - G + 10) < 8.4, 1)
+    lay(c, fresh)
+    lay(c, lambda n: (n.rect(79, G - 4, 85, G, C('ash', 2)), n.rect(80, G - 5, 84, G - 3, C('ash', 4)), n.rect(80, G, 85, G, C('ash', 1))))
+    lay(c, lambda n: rod(n, [(x0 - 1, 25), (x0 - 9, 24)], 1, O, 3))
+    lantern(c, x0 - 14, 26, frame)
+    lay(c, lambda n: rod(n, [(x0 - 1, floor + 1), (6, G - 1)], 1.2, O, 3))
+    c.c[G + 6:] = -1
+    for k, x in enumerate((22, 42, 58, 78)):
+        tuft(c, x, G, k + 2)
     ink(c)
     return c
 

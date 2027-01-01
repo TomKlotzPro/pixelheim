@@ -1,0 +1,9 @@
+# Hortense's meadow (scripts/features/drill/, Drill), a line each as in flows.txt:
+# the animal beside the hero taught without a fight, well, badly, and up to the
+# hero's own level.
+drill-stick | --map overworld --at 31,60 --town-tier 3 --built pet_shop --level 9 --pet dog:1:russet:Biscuit --drill stick | drill=stick done 4 of 4, xp 4\d\d, today 1 | travel
+drill-stick-badly | --map overworld --at 31,60 --town-tier 3 --built pet_shop --level 9 --pet cat:1:grey:Soot --drill stick:badly | drill=stick done 0 of 4, xp 3\d\d, today 1 | travel
+drill-stick-wings | --map overworld --at 31,60 --town-tier 4 --built pet_shop --level 30 --pet dragonet:4:ember:Morva --drill stick | drill=stick done 4 of 4, xp \d+, today 1 | travel
+drill-straw-man | --map overworld --at 31,60 --town-tier 3 --built pet_shop --level 9 --pet dog:1:russet:Biscuit --drill straw_man | drill=straw_man done 5 of 5, xp 4\d\d, today 1 | travel
+drill-straw-man-badly | --map overworld --at 31,60 --town-tier 3 --built pet_shop --level 14 --pet ram:2:brown:Nutmeg --drill straw_man:badly | drill=straw_man done 0 of 5, xp \d+, today 1 | travel
+drill-knows | --map overworld --at 31,60 --town-tier 3 --built pet_shop --level 2 --pet dog:1:russet:Biscuit --drill stick | drill=stick done 4 of 4, xp 360, today 0 | travel

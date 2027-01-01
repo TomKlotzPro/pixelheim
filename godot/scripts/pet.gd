@@ -605,9 +605,10 @@ func grows() -> bool:
 	return is_instance_valid(_growing)
 
 
-## Old enough for its next age, the moment calm, and nothing else on the screen.
+## Old enough for its next age, the moment calm, and nothing else on the screen;
+## not in the middle of an exercise (Exercise has it held).
 func _may_grow() -> bool:
-	return not grows() and Screen.holds() == 0 and age < Pets.age(GameState.settlement, id) and not down() and is_visible_in_tree() and not world.player.dead \
+	return not grows() and _held < INF and Screen.holds() == 0 and age < Pets.age(GameState.settlement, id) and not down() and is_visible_in_tree() and not world.player.dead \
 			and not world.foes.in_fight(UP_AFTER) and global_position.distance_to(world.player.global_position) < GROWS_NEAR
 
 
