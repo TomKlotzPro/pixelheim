@@ -150,7 +150,7 @@
     "nell_out": ["(Nine minutes. Nell is asleep. She will deny it.)"],
     "blanket": ["(You put the blanket over him.)", "(You put the other one over her. That leaves you.)"],
     "alone": ["For a minute you are the only one awake in Pixelheim."],
-    "star": ["Nobody will believe you about the star. You promised not to tell, in any case."],
+    "star": ["Nobody will believe you. You promised not to tell, in any case."],
     "again": ["Hide and seek? You count."],
     "yes": ["I'll count"],
     "no": ["Not tonight"],
