@@ -684,9 +684,9 @@ func _spend(stat: String) -> String:
 ## many points are left for it (PIX-484).
 func _set_keys() -> void:
 	var verb := ""
-	# The card's button says what E does too: with words to page through and the jar's
-	# key, the desk has no room for it twice.
-	if rows[selected]["enabled"] and not (_told_of() and Layout.runs_long(info_scroll)):
+	# The card's button says what E does too: with the jar's key, the desk has no room
+	# for it twice.
+	if rows[selected]["enabled"] and not _told_of():
 		verb = (Text.t("spend a stat point (%d left)") if selected < Skills.STATS.size() else Text.t("spend a skill point (%d left)")) % _left()
 	var jar := "{key:journal}  what they say of you      " if _told_of() else ""
 	say_keys(Layout.footer_for(info_scroll, "Arrows  choose      " + ("{key:interact}  " + verb + "      " if verb != "" else "") + jar + "{key:stats} / Esc  close"))
