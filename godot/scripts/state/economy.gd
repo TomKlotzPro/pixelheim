@@ -117,6 +117,10 @@ static func sell_multiplier(town_tier: int) -> float:
 	return 1.2 if town_tier >= 4 else 1.0
 
 
+## The most any counter pays for what a shop sells, a share of its price.
+const MOST_PAID := 0.6
+
+
 ## Scrap sells at half; specialists pay their listed rate (sellPriceAt),
 ## but never so well for what a shop sells: Odo's lantern, 40 gold, was worth
 ## 48 to Vex in the City, over and over.
@@ -124,7 +128,7 @@ static func sell_price_at(shop_id: String, item_id: String, town_tier := 1) -> i
 	var item := Catalog.item(item_id)
 	var rate: float = shop(shop_id)["buyRates"].get(item["category"], 0.5)
 	if on_sale(item_id):
-		rate = minf(rate, 0.6)
+		rate = minf(rate, MOST_PAID)
 	return maxi(1, floori(item["value"] * rate * sell_multiplier(town_tier)))
 
 
