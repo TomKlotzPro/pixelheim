@@ -60,6 +60,8 @@ var _look_up := 0.0
 ## is the castle's, which it looks up at.
 var back := 0.0
 var _leans := 0.0
+## Something small goes on before the castle: the view stays down for it.
+var close := false
 ## How far from the hero it stands while they fly (Ride): up to where they are
 ## drawn, and on the way they go.
 var ahead := Vector2.ZERO
@@ -263,7 +265,7 @@ func update(delta: float) -> void:
 
 func before_castle() -> bool:
 	var edge := VISTA_EDGE if back > 0.0 else 0.0
-	return world.map != null and world.map.id == "town" and Rect2(VISTA.position * MapView.TILE, VISTA.size * MapView.TILE).grow(edge).has_point(world.player.position)
+	return not close and world.map != null and world.map.id == "town" and Rect2(VISTA.position * MapView.TILE, VISTA.size * MapView.TILE).grow(edge).has_point(world.player.position)
 
 
 ## How far back it should stand: before the castle, and over the land from the

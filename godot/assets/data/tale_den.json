@@ -3,6 +3,7 @@
   "id": "den",
   "title": "The Night Guard",
   "who": "kid_pip",
+  "people": ["kid_nell"],
   "when": [{"kind": "townTier", "tier": 2}],
   "order": 20,
   "beats": [

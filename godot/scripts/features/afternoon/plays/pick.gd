@@ -2,8 +2,8 @@ class_name AfternoonPick
 extends AfternoonPlay
 ## areas: town story
 ## Three cheeses on the square: E by one and Bram comes to taste it, his face
-## and what he does say which is which; E again crowns it. Which is the
-## masterpiece changes with the day.
+## and what he does say which is which; all three tasted, E crowns one. Which is
+## the masterpiece changes with the day.
 
 const STANDS := [Vector2(38, 30), Vector2(40, 30), Vector2(42, 30)]
 const TASTES := 2.4
@@ -17,9 +17,8 @@ var _since := 0.0
 var _crowned := false
 
 
-func _begin() -> void:
+func _set_out() -> void:
 	best = posmod(Gathering.day_of(GameState.world.steps) * 7 + 2, 3)
-	_bram = one("villager_bram")
 	for i in STANDS.size():
 		var spot: Vector2 = STANDS[i]
 		var barrel := thing("barrel", at(spot.x, spot.y) + Vector2(0, 6), "things")
@@ -42,6 +41,10 @@ func _begin() -> void:
 		world.folk._ground_of = null)
 
 
+func _begin() -> void:
+	_bram = one("villager_bram")
+
+
 func _near() -> int:
 	for i in STANDS.size():
 		if hero().distance_to(at(STANDS[i].x, STANDS[i].y)) < 25.0:
@@ -60,7 +63,7 @@ func press() -> bool:
 	var i := _near()
 	if i < 0:
 		return false
-	if i == _tasted.back() if not _tasted.is_empty() else false:
+	if _tasted.size() == STANDS.size():
 		_crown(i)
 		return true
 	_tasting = i
@@ -83,16 +86,21 @@ func _tick(delta: float) -> void:
 		_since = 0.0
 		Sound.play("item_use", true, 0.9, -4.0)
 		_face(Text.t("(He chews.)"))
+		cheer(0)
 	if _since < TASTES:
 		return
 	remove_meta("ate")
 	if _tasting == best:
 		_face(Text.t("(He sits down. He gets up. He looks at the sky.)"))
+		get_tree().create_timer(1.3, false).timeout.connect(cheer.bind(1 if _tasted.size() < 2 else 2))
 		if _bram != null:
 			hop(_bram, 3)
 	else:
 		_face([Text.t("Mm. Yes. It's... round."), Text.t("(He smiles with his mouth only.)"), Text.t("That's a cheese, all right.")][(_tasting + best) % 3])
-	_tasted.append(_tasting)
+	if _tasting not in _tasted:
+		_tasted.append(_tasting)
+		if _tasted.size() == STANDS.size():
+			world.messages.flash(Text.t("Which of the three gets the crown?"))
 	_tasting = -1
 
 
@@ -113,8 +121,6 @@ func _crown(i: int) -> void:
 func _bot() -> void:
 	if _crowned or _tasting >= 0:
 		return
-	var i: int = best if best in _tasted else _tasted.size()
-	if best in _tasted and _tasted.back() != best:
-		i = best
+	var i := best if _tasted.size() == STANDS.size() else _tasted.size()
 	if walk_to(at(STANDS[i].x, STANDS[i].y + 1.0), 3.0):
 		press()

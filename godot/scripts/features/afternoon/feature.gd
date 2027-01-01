@@ -30,18 +30,25 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"afternoon_traces": AfternoonTraces.new()}
 
 
+## The one set out or being played.
 static func play_of(world: World) -> AfternoonPlay:
 	return world.get_node_or_null(NODE) as AfternoonPlay
+
+
+## The one being played, null for none.
+static func played(world: World) -> AfternoonPlay:
+	var play := play_of(world)
+	return play if play != null and not play.waiting and not play.over else null
 
 
 func every_second(world: World) -> void:
 	if Screen.holds() > 0:
 		return
 	var play := play_of(world)
+	if play != null and world.map.id != "town":
+		_put_away(play)
 	# What has begun is played to its end, whatever the clock says.
-	if play != null and not play.over:
-		if world.map.id != "town":
-			play.queue_free()
+	if play != null and not play.waiting:
 		return
 	Afternoons.begin(GameState)
 	if not world.messages.up():
@@ -78,6 +85,29 @@ func _gather(world: World) -> void:
 		var spot := Vector2i(int(who["x"]), int(who["y"]))
 		if spot != world.player_cell:
 			world.folk.walk_in(who, _door(world, who, spot))
+	# What they are at stands there too, for whoever passes by.
+	var wanted := Afternoons.waits(GameState)
+	var play := play_of(world)
+	if play != null and play.ruling != wanted:
+		_put_away(play)
+	elif play == null and wanted != "" and Afternoons.about(wanted)["do"] != "word":
+		_set_out(world, wanted)
+
+
+func _set_out(world: World, ruling: String) -> AfternoonPlay:
+	var play: AfternoonPlay = PLAYS[Afternoons.about(ruling)["do"]].new()
+	play.name = NODE
+	play.world = world
+	play.ruling = ruling
+	play.row = Afternoons.about(ruling)
+	play.ended.connect(_ended.bind(world, play))
+	world.add_child(play)
+	return play
+
+
+static func _put_away(play: AfternoonPlay) -> void:
+	play.name = "afternoon_over"
+	play.queue_free()
 
 
 func _to(world: World, villager: Npc, who: Dictionary) -> void:
@@ -137,23 +167,23 @@ static func _door(world: World, who: Dictionary, spot: Vector2i) -> Vector2i:
 
 
 func lead(world: World) -> Dictionary:
-	var play := play_of(world)
-	return play.lead() if play != null and not play.over else {}
+	var play := played(world)
+	return play.lead() if play != null else {}
 
 
 # --- E --------------------------------------------------------------------------
 
 func prompt_at(world: World, _cell: Vector2i) -> Variant:
-	var play := play_of(world)
-	if play == null or play.over:
+	var play := played(world)
+	if play == null:
 		return null
 	var target := play.target()
 	return target if target.has_area() else null
 
 
 func interact(world: World, _cell: Vector2i) -> bool:
-	var play := play_of(world)
-	if play != null and not play.over:
+	var play := played(world)
+	if play != null:
 		return play.press()
 	if world.map.id != "town":
 		return false
@@ -180,6 +210,7 @@ func _ask(world: World, ruling: String, host: Dictionary) -> void:
 		box.replies = row["ends"]
 		box.on_choice = func(_index: int) -> void:
 			_over(world, ruling, Afternoons.GOOD)
+			AfternoonTraces.put(world.view, ruling)
 			for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 				if villager.data.get("afternoon", false):
 					AfternoonPlay.hop(villager)
@@ -192,16 +223,12 @@ func _ask(world: World, ruling: String, host: Dictionary) -> void:
 
 
 func start(world: World, ruling: String, bot := false) -> AfternoonPlay:
-	var row := Afternoons.about(ruling)
-	var play: AfternoonPlay = PLAYS[row["do"]].new()
-	play.name = NODE
-	play.world = world
-	play.ruling = ruling
-	play.row = row
+	var play := play_of(world)
+	if play == null:
+		play = _set_out(world, ruling)
 	play.bot = bot
-	play.ended.connect(_ended.bind(world, play))
-	world.messages.flash(row["how"])
-	world.add_child(play)
+	world.messages.flash(play.row["how"])
+	play.go()
 	return play
 
 
@@ -212,20 +239,27 @@ func _ended(grade: int, world: World, play: AfternoonPlay) -> void:
 	await world.get_tree().create_timer(0.2 if grade == Afternoons.MISSED else 1.4, false).timeout
 	if not is_instance_valid(world):
 		return
-	if is_instance_valid(play):
-		play.name = "afternoon_over"
-		play.queue_free()
 	if grade == Afternoons.MISSED:
+		if is_instance_valid(play):
+			_put_away(play)
 		if world.map.id == "town" and not world.player.dead:
 			world.messages.flash(Text.t("They'll wait for you until seven."))
 		return
 	_over(world, ruling, grade)
-	var host := _host(row)
 	while Screen.holds() > 0:
 		await world.get_tree().process_frame
+	# The last word is heard: whoever is still on the move, or still pressing E,
+	# stepped over it.
+	Screen.hush()
 	var box := DialogueBox.new()
-	box.npc = host.merged({"id": "afternoon", "lines": [row["ends"][grade]]}, true)
+	box.npc = _host(row).merged({"id": "afternoon", "lines": [row["ends"][grade]]}, true)
+	box.must_hear = true
 	world.add_child(box)
+	await box.tree_exited
+	if is_instance_valid(play):
+		_put_away(play)
+	if is_instance_valid(world) and world.is_inside_tree():
+		AfternoonTraces.put(world.view, ruling)
 
 
 ## Who has the last word: the host, but the soup's is whoever drinks it.
@@ -237,7 +271,6 @@ func _over(world: World, ruling: String, grade: int) -> void:
 	Afternoons.end(GameState, ruling, grade)
 	_went = ["poor", "good", "superb"][grade]
 	Sound.play("quest_done" if grade == Afternoons.SUPERB else "gather")
-	AfternoonTraces.put(world.view, ruling)
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.data.get("afternoon", false):
 			villager.data["waits"] = false
@@ -293,7 +326,6 @@ func field_afternoon(report: HarnessReport) -> String:
 	var ruling := Afternoons.today(GameState)
 	if ruling == "":
 		return ""
-	var play := play_of(report.world)
-	var state := "done" if Afternoons.done(GameState) else "later" if not Afternoons.hour(GameState) else "played" if play != null else "waits"
+	var state := "done" if Afternoons.done(GameState) else "later" if not Afternoons.hour(GameState) else "played" if played(report.world) != null else "waits"
 	var here := report.world.get_tree().get_nodes_in_group("npcs").filter(func(one: Npc) -> bool: return one.data.get("afternoon", false) and not one.away)
 	return "%s %s%s; here %s" % [ruling.trim_prefix("court:"), state, " " + _went if _went != "" else "", "nobody" if here.is_empty() else " ".join(here.map(func(one: Npc) -> String: return "%s@%d,%d" % [one.data["id"], one.cell.x, one.cell.y]))]

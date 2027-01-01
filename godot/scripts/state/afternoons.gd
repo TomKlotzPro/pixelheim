@@ -62,7 +62,10 @@ static func today(state: GameStateScript) -> String:
 		return String(kept["of"])
 	if not spare(state):
 		return ""
-	var given := Court.rulings(state.progression.story_seen).filter(func(ruling: String) -> bool: return not about(ruling).is_empty())
+	# Nobody is wanted in two places: whoever a villager's tale needs today is the tale's.
+	var taken := Tales.wanted(state)
+	var given := Court.rulings(state.progression.story_seen).filter(func(ruling: String) -> bool:
+		return not about(ruling).is_empty() and not about(ruling)["folk"].any(func(at: Dictionary) -> bool: return at["who"] in taken))
 	var went := held(state)
 	if int(state.settlement.house.get(Court.HEARD, -1)) == day:
 		for i in range(state.progression.story_seen.size() - 1, -1, -1):

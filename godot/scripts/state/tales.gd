@@ -138,6 +138,17 @@ static func offered(state: GameStateScript) -> String:
 	return waiting[0]["id"] if not waiting.is_empty() else ""
 
 
+## Whoever a tale under way may have need of today: those its beat is with, its
+## teller and its people. Nothing else has them stand elsewhere (Afternoons).
+static func wanted(state: GameStateScript) -> Array:
+	var out: Array = []
+	for tale: Dictionary in all():
+		var now := beat(tale["id"], state)
+		if not now.is_empty() and mornings(tale["id"], state) == 0:
+			out.append_array([now.get("with", ""), tale.get("who", "")] + now.get("asks", {}).keys() + tale.get("people", []))
+	return out
+
+
 # --- What changes it -----------------------------------------------------------
 
 ## On to the next beat, or to the one `to` names, past those whose `needs` don't
