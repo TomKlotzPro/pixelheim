@@ -176,6 +176,8 @@ func make_way() -> void:
 	if phase != MOORED or _clear(position):
 		return
 	var to := _near(position)
+	if to == position:
+		return
 	drift([to], Packs.cell_of(to), position.distance_to(to) / FALLS_OFF)
 
 
@@ -183,9 +185,13 @@ func make_way() -> void:
 func drift(by: Array[Vector2], cell: Vector2i, each: float) -> void:
 	GameState.settlement.boat = {"x": cell.x, "y": cell.y, "way": way}
 	GameState.mark_dirty()
+	if _drifts != null:
+		_drifts.kill()
 	_drifts = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_trans(Tween.TRANS_SINE)
 	for at in by:
 		_drifts.tween_property(self, "position", at, each)
+	# Another may have come to lie there meanwhile.
+	_drifts.tween_callback(make_way)
 
 
 ## While it runs nobody gets in.
