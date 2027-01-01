@@ -222,6 +222,8 @@ static func _make_so(when: Dictionary, hero: GameStateScript) -> void:
 			hero.progression.quests[when["questId"]] = {"progress": 0, "done": true}
 		"choice":
 			hero.progression.quests[when["questId"]] = {"progress": 0, "done": true, "choice": when["option"]}
+		"relieved":
+			hero.progression.hunted.append(Garrison.doc()["named"])
 		"hunted":
 			hero.progression.hunted.append(when["named"])
 
