@@ -50,11 +50,12 @@ func stepped(world: World) -> void:
 	if GameClock.since(_said) < Regard.WORD_S:
 		return
 	for words in Regard.words(id, GameState):
-		var at := over(world, near, words)
+		var lines := BanquetScene.in_lines(words)
+		var at := over(world, near, lines)
 		if at != Vector2.INF:
 			_said = GameClock.played()
 			_last["said"] = words
-			world.fx.say(words, at)
+			world.fx.say(lines, at)
 			return
 
 
@@ -65,7 +66,7 @@ static func in_the_village(world: World) -> bool:
 			and GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE
 
 
-## Where `words` stand over `villager`'s head (WorldFx.say's `at`), INF
+## Where `words`, in their lines, stand over `villager`'s head (WorldFx.say's `at`), INF
 ## when it isn't clear there: another's head or mark, the hero, another word or
 ## the HUD (E's cap waits for a word by itself); nor over a mark of their own,
 ## which has more to say. It is kept for the next one then.

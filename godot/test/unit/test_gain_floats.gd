@@ -267,6 +267,28 @@ func test_a_tall_win_keeps_its_top_row_in_view() -> void:
 	GameState.settings.reduce_motion = was
 
 
+## Somebody by the edge of the screen was heard by half: what is said is whole on
+## it, in lines when it is long, and never on the lines of what was won there.
+func test_what_is_said_is_read_whole() -> void:
+	var fx: ViewedFx = add_child_autofree(ViewedFx.new())
+	fx.seen = Rect2(0, 0, 427, 220)
+	var long := "Mind the tulips, Majesty. They have only just forgiven the last one who came."
+	for at: Vector2 in [Vector2(6, 100), Vector2(424, 100), Vector2(200, 8)]:
+		fx.say(long, at)
+		var word: Label = fx.get_child(-1).get_meta("word")
+		assert_gt(word.text.count("\n"), 0, "a long one in lines")
+		assert_true(fx.seen.encloses(WorldFx._drawn(word)), "said at %s: %s" % [at, WorldFx._drawn(word)])
+	var prizes := Gains.none()
+	prizes["gold"] = 40
+	for item: String in ["wolf_pelt", "apple", "forest_herb"]:
+		Gains.add_item(prizes, item)
+	fx.show_gains(prizes, Vector2(200, 160), true, true)
+	fx.say("I'm counting.", Vector2(200, 130))
+	var said: Label = fx.get_child(-1).get_meta("word")
+	for row in WorldFx._rows_drawn(fx._rising[-1]):
+		assert_false(row.intersects(WorldFx._drawn(said)), "%s clear of %s" % [WorldFx._drawn(said), row])
+
+
 ## PIX-689: the blow that made the Hollow Captain stand down hung half
 ## faded under his name through his talk, the world held. Foes.stood_down
 ## lets the numbers go as the talk opens.
