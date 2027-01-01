@@ -133,7 +133,7 @@ func _north_stair() -> void:
 			var one := five[at]
 			var here := gone - APART * at
 			one.visible = here > 0.0
-			one.led(line.sample_baked(clampf(here, 0.0, full)), delta)
+			_lead(one, line.sample_baked(clampf(here, 0.0, full)), delta)
 			if here >= full:
 				one.queue_free()
 			elif not said and at == five.size() - 1 and one.position.distance_to(world.player.position) < 48.0:
@@ -178,13 +178,16 @@ func _wait(seconds: float) -> void:
 
 
 func _walk(who: Npc, to: Vector2i, pace := PACE) -> void:
-	printerr("RS way ", who.cell, " ", to, " ", _way(who.cell, to), " ", Time.get_ticks_msec())
 	for cell in _way(who.cell, to).slice(1):
-		printerr("RS to ", cell, " at ", who.position, " ", Time.get_ticks_msec())
 		while who.position.distance_to(MapView.center(cell)) > 0.5:
 			await get_tree().physics_frame
 			var delta := get_physics_process_delta_time()
-			who.led(who.position.move_toward(MapView.center(cell), pace * delta), delta)
+			_lead(who, who.position.move_toward(MapView.center(cell), pace * delta), delta)
+
+
+## A tick of it; kept where they are, or they'd step back to where they were called from.
+func _lead(who: Npc, to: Vector2, delta: float) -> void:
+	who.led(to, delta)
 	who.gather_at = who.cell
 
 
