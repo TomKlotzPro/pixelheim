@@ -12,7 +12,7 @@ const DOES := {
 	"talk": ["with", "lines"], "give": ["with", "lines", "item"], "look": ["at", "lines"], "reach": ["at"],
 	"scene": ["scene"], "wait": ["days"], "own": [],
 }
-const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "scene", "asks"]
+const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "says", "again", "scene", "asks", "left"]
 const LONGEST := 125
 
 const MADE_UP: Array[Dictionary] = [
@@ -32,7 +32,7 @@ const MADE_UP: Array[Dictionary] = [
 	},
 	{
 		"id": "leaning_house", "title": "The Second", "who": "elder", "order": 2,
-		"beats": [{"id": "ask", "do": "talk", "with": "elder", "lines": ["And?"]}, {"id": "see", "do": "look", "text": "See", "at": {"mapId": "town", "cell": [40, 30]}, "lines": ["Seen."]}],
+		"beats": [{"id": "ask", "do": "talk", "with": "elder", "lines": ["And?"]}, {"id": "see", "do": "look", "text": "See", "at": {"mapId": "town", "cell": [40, 30], "cells": [[41, 30]]}, "lines": ["Seen."]}],
 		"kept": "Told.", "reward": {},
 	},
 ]
@@ -235,6 +235,8 @@ static func _make_so(when: Dictionary, hero: GameStateScript) -> void:
 			hero.progression.hunted.append(Garrison.doc()["named"])
 		"hunted":
 			hero.progression.hunted.append(when["named"])
+		"road":
+			_make_so(Gates.by_id(when["gateId"])["opens"][-1]["when"], hero)
 
 
 # --- The rules --------------------------------------------------------------------
@@ -263,6 +265,16 @@ func test_one_is_offered_a_morning_by_order_and_any_number_go_on() -> void:
 	assert_eq(Tales.leads(state).size(), 2, "both under way")
 	state.progression.prologue = Prologue.GATE
 	assert_eq(Tales.offered(state), "")
+
+
+func test_one_begun_is_followed_unless_something_else_is() -> void:
+	_made_up()
+	state.progression.tracked = "slime_trouble"
+	Tales.go_on("leaning_house", state)
+	assert_eq(state.progression.tracked, "slime_trouble", "what they follow stays")
+	state.progression.tracked = ""
+	Tales.choose("last_bucket", "ask", "yes", state)
+	assert_eq(state.progression.tracked, "tale:last_bucket", "they said yes: it leads them")
 
 
 func test_not_now_keeps_nothing_and_is_asked_again_behind_the_others() -> void:
@@ -310,6 +322,16 @@ func test_an_answer_leads_where_it_says_and_a_beat_it_does_not_need_is_stepped_o
 	assert_eq(Tales.beat("last_bucket", state)["id"], "bring", "no need to wait")
 
 
+func test_said_yes_to_it_is_followed_but_for_a_quest_the_hero_follows() -> void:
+	_made_up()
+	Tales.choose("last_bucket", "ask", "yes", state)
+	assert_eq(state.progression.tracked, "tale:last_bucket", "the Next line leads there")
+	state.settlement.tales = {}
+	state.progression.tracked = "cheese_run"
+	Tales.choose("last_bucket", "ask", "yes", state)
+	assert_eq(state.progression.tracked, "cheese_run", "theirs to let go of")
+
+
 func test_what_is_given_leaves_the_pack_and_the_reward_is_paid_once() -> void:
 	_made_up()
 	watch_signals(state)
@@ -347,6 +369,8 @@ func test_a_look_is_at_its_cell_and_only_while_it_is_due() -> void:
 	Tales.go_on("leaning_house", state)
 	assert_eq(Tales.looked_at("town", Vector2i(40, 30), state), "leaning_house")
 	assert_eq(Tales.looked_at("town_inn", Vector2i(40, 30), state), "")
+	assert_eq(Tales.looked_at("town", Vector2i(41, 30), state), "leaning_house", "as wide as it is drawn")
+	assert_eq(Tales.looked_at("town", Vector2i(42, 30), state), "")
 	Tales.go_on("leaning_house", state)
 	assert_eq(Tales.looked_at("town", Vector2i(40, 30), state), "")
 

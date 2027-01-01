@@ -218,7 +218,7 @@ func test_a_letter_leads_to_its_recipient() -> void:
 	assert_eq(Bearing.line(lead), "Deliver Maren's letter to Old Wenna in Saltmere")
 	assert_eq([lead["map_id"], lead["who"]], ["saltmere", "saltmere_wenna"])
 	assert_eq(Journal.chapter_title(MainQuest.next_step(state.progression, state.settlement)), "Chapter 2: The Letter to Saltmere")
-	assert_string_contains(MainQuest.hint(state.progression, state.settlement, "mayor"), "Take the cliff road to Saltmere with Maren's first letter")
+	assert_string_contains(MainQuest.hint(state.progression, state.settlement, "mayor"), "Take the cliff road to Saltmere with Maren's letter")
 
 
 # ---- The quest's shape -------------------------------------------------------------
@@ -367,9 +367,10 @@ func test_sela_has_a_word_the_first_night_and_bram_of_the_road() -> void:
 	assert_false("Heroes pay double" in state.upkeep.rest_at_inn(), "never on the night's plate")
 	state.mark_seen("dream_courier")
 	assert_eq(Letters.room_line(state.progression), "", "once the first night is slept")
-	assert_eq(Letters.news_for("villager_bram", state.progression), "", "the road's news waits for the letters")
+	var bram := Npcs.by_id("villager_bram", [])
+	var road := func() -> String: return Npcs.once_line(bram, ["said:bram_wheel"] as Array[String], Npcs.beat_met.bind(state.progression, state.settlement, state.post)).get("line", "")
+	assert_eq(road.call(), "", "the road's news waits for the letters")
 	state.questing.finish_dialogue("elder")
-	assert_string_contains(Letters.news_for("villager_bram", state.progression), "I lifted one rock. Supervised the rest.")
-	assert_eq(Letters.news_for("villager_ana", state.progression), "")
+	assert_string_contains(road.call(), "I lifted one rock. Supervised the rest.")
 	state.questing.finish_dialogue("saltmere_wenna")
-	assert_eq(Letters.news_for("villager_bram", state.progression), "", "old news once Wenna has hers")
+	assert_eq(road.call(), "", "old news once Wenna has hers")

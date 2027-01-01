@@ -1,0 +1,4 @@
+# The share's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+share | the hero's share of the village's purse (Share): what a day is worth by now, what waits on the doormat, what the last purse held: 60 a day; waits 120; took 0

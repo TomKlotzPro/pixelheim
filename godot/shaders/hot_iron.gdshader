@@ -1,4 +1,5 @@
 shader_type canvas_item;
+render_mode unshaded;
 // An iron on Hilda's anvil (ForgeScreen): its picture says in red how light each pixel is, in
 // steps of 32, and in green how soon it cools, in steps of 64; `heats` has the colour of each
 // tone at each heat, a row a heat (hands_forge.py). In quarters of a heat, flat as all we draw.

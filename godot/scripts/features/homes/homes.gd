@@ -16,7 +16,8 @@ const WAY := 8
 const BEEN := "home:%s"
 
 static var _rows := {}
-## Who has a bed in one of them, id -> the map its door is on.
+## Who has a bed in one of them, id -> the maps its door is on: the captain's at
+## Greyhold, and the one that comes with the post.
 static var _beds := {}
 
 
@@ -28,7 +29,7 @@ static func all() -> Dictionary:
 				_rows[row["id"]] = row
 				for who: Dictionary in row.get("folk", []):
 					if who.has("bed"):
-						_beds[who.get("who", "")] = row["mapId"]
+						_beds.get_or_add(who.get("who", ""), []).append(row["mapId"])
 	return _rows
 
 
@@ -94,14 +95,17 @@ static func room(map_id: String) -> MapData:
 
 ## `map` with the doors of its homes open: where one is a house's shut door. One
 ## gone since (the village burnt) leads nowhere. `house_tier`: the hero's own
-## house's, for the one that waits for it (`houseTier`: the school).
-static func open_doors(map: MapData, house_tier := 1) -> MapData:
+## house's, for the one that waits for it (`houseTier`: the school); `settlers`,
+## who lives in Pixelheim, for the one whose `settler` hasn't come yet (a City
+## may stand before the Frostgate's letter), null where nobody asks.
+static func open_doors(map: MapData, house_tier := 1, settlers: Variant = null) -> MapData:
 	for id: String in all():
 		var home: Dictionary = all()[id]
 		if home["mapId"] != map.id or home.has("enter"):
 			continue
 		var door := at(home["door"])
-		if not map.tile_at(door).begins_with("door") or house_tier < int(home.get("houseTier", 0)):
+		var away: bool = settlers != null and home.has("settler") and home["settler"] not in settlers
+		if not map.tile_at(door).begins_with("door") or house_tier < int(home.get("houseTier", 0)) or away:
 			map.portals.erase(door)
 			continue
 		var spawn := room(id).spawn
@@ -113,7 +117,7 @@ static func open_doors(map: MapData, house_tier := 1) -> MapData:
 ## Whether `id` has a bed in a home whose door is on `map_id`: whoever is on
 ## another map now (Fenwick, hired for the castle's gate) isn't expected there.
 static func has_bed(id: String, map_id: String) -> bool:
-	return not all().is_empty() and _beds.get(id, "") == map_id
+	return not all().is_empty() and map_id in _beds.get(id, [])
 
 
 ## Who is in the home `map_id` at `minute` of the day: those of `gone_in` (the

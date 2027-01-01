@@ -87,6 +87,7 @@ func raise_figure() -> void:
 	pail.centered = false
 	pail.visible = false
 	sprite.add_child(pail)
+	OnBack.hang(sprite)
 	hero.gait = Gait.new(sprite, hero.art)
 	play("idle")
 	_lay_shadow()

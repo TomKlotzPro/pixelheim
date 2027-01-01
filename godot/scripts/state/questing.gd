@@ -372,13 +372,14 @@ func deliver(npc_id: String) -> String:
 	if not paid.is_empty():
 		done = Text.t("Delivered: %s. %s.") % [quest["name"], ", ".join(paid)]
 	# What comes home with the answer (PIX-254: Wenna's rope for the river
-	# bridge, mended at the board), a story beat in the log.
-	if quest.has("postscript"):
+	# bridge, mended at the board), a story beat in the log. Nothing where the
+	# mayor's crew has mended it already.
+	if quest.has("postscript") and not Gates.is_open(Gates.by_id("bridge"), owner.progression, owner.settlement, owner.world.discovered):
 		owner.noted.emit([String(quest["postscript"])])
 	# Maren's first letter in Wenna's hands: word goes round that Pixelheim
 	# has a courier, and the post box goes up on the square (PIX-320).
 	if not post_was_open and owner.posting.is_open():
-		owner.noted.emit([Post.opened_line()])
+		owner.noted.emit([Post.opened_line(owner.progression)])
 	# The keepsake already home, the family comes too (PIX-255: Wenna).
 	for line: String in owner.holdings.come_home():
 		done += " " + line
@@ -870,8 +871,8 @@ func bells_dawn() -> void:
 
 ## The morning after the Night of Bells: the night over, the clock at its
 ## dawn, the song done, the levels the night earned, and the scale he left
-## in the fountain it builds (only now: it came up behind him mid-scene).
-## Returns what's said.
+## in the fountain, or the fountain it builds (only now: it came up behind him
+## mid-scene). Returns what's said.
 func bells_day() -> Array[String]:
 	owner.progression.bells = Bells.NONE
 	owner.progression.bells_lit.clear()
@@ -886,6 +887,8 @@ func bells_day() -> Array[String]:
 	var built := owner.holdings.scale_in_fountain()
 	if built != "":
 		said.append(built)
+	else:
+		owner.reveals.append("scale:")
 	owner.pack_changed()
 	owner.save_now()
 	return said

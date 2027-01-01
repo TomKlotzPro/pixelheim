@@ -1,5 +1,5 @@
 {
-  "about": "The homes of the folk (Homes): Greyhold's, and its watch's.",
+  "about": "The homes of the folk (Homes): Greyhold's, and its watch's; and the guardhouse at Pixelheim, which was given what Greyhold had to spare.",
   "homes": [
     {
       "id": "home_watch_west",
@@ -58,6 +58,7 @@
       "size": [20, 11],
       "floor": "stone",
       "tucked": [["register", "lookout"]],
+      "since": {"tale:back_pay:dunn": {"table_cards": "Four coppers, beside Dunn's cards. He's straight with everybody."}},
       "reads": {
         "table_cards": "Three hands are hopeless. The fourth, Dunn's, would have won him four coppers. He owes four.",
         "lookout": "One sees the whole road from here, and whoever comes up it. You'd have been in good time for supper.",
@@ -291,6 +292,80 @@
         "roll_board": "Forty hooks and two tags. The thirty-eight with nothing on them are polished all the same.",
         "bell_helmet": "The bell was sold. This is rung at six, a little flat, and nobody has ever slept through it.",
         "table_three": "Laid for three. The third bowl is for whoever comes up the road cold."
+      }
+    },
+    {
+      "id": "town_guardhouse",
+      "mapId": "town",
+      "door": [36, 9],
+      "enter": ["guard_town"],
+      "across": 2,
+      "out": [36, 10],
+      "name": "The guardhouse",
+      "shell": "watch_west",
+      "yard": {
+        "land": "grass",
+        "paving": {"3": "gravel", "4": "cobbles"},
+        "things": [
+          ["rack_spears", -0.4, 5.0],
+          ["barrel", -1.2, 7.6],
+          ["dummy", 21.6, 5.2],
+          ["bench_wide", 13.6, 12.6],
+          ["planter_2", 5.6, 12.7],
+          ["woodpile", 21.0, 8.6],
+          ["bush_2", -2.6, 10.8]
+        ]
+      },
+      "pieces": [
+        ["bed_plain", 2, 2],
+        ["bed_plain", 4, 2],
+        ["bed_plain", 6, 2],
+        ["bed_plain", 13, 2],
+        ["bed_plain", 15, 2],
+        ["stool_warm", 10, 3, 3, 5],
+        ["table_cards", 9, 5, 0, 0],
+        ["stool_warm", 8, 6, -4, 0],
+        ["stool_tipped", 12, 7, 6, 2],
+        ["drum_watch", 2, 7],
+        ["old_barrel", 16, 5, 6],
+        ["boots_pair", 4, 4, 0, 2],
+        ["boots_pair", 6, 4, 0, 2],
+        ["boots_pair", 13, 4, 0, 2],
+        ["boot_one", 15, 4, 0, 2],
+        ["board_orders", 2, 0, 8],
+        ["rack_watch", 8, 2, 0],
+        ["old_cloaks", 11, 0, 2],
+        ["slit", 5, 0],
+        ["slit", 14, 0]
+      ],
+      "folk": [
+        {"who": "greyhold_fenwick", "hours": [18, 8], "bed": [2, 2], "line": "The captain, asleep. He has signed for the blanket."},
+        {"who": "guard_odd", "hours": [18, 8], "bed": [4, 2], "line": "Odd, asleep. He snores the first half."},
+        {"who": "guard_even", "hours": [18, 8], "bed": [6, 2], "line": "Even, asleep. He snores the other half."},
+        {"who": "guard_nan", "hours": [18, 8], "bed": [13, 2], "line": "Nan, asleep. One eye isn't quite shut. Nobody in here has dared turn over."},
+        {"who": "guard_john", "hours": [19.5, 6], "bed": [15, 2], "line": "Little John, asleep. His feet stick out at the end. He's still holding the gate."},
+        {"who": "guard_wick", "hours": [6, 19.5], "bed": [15, 2], "line": "Young Wick, asleep in John's bed. His own is where he keeps the lantern."},
+        {
+          "id": "guardhouse_cat",
+          "sprite": "cat",
+          "hours": [0, 24],
+          "x": 11,
+          "y": 4,
+          "face": "down",
+          "line": "The cat. It came with the shed. It has the deeds."
+        }
+      ],
+      "sheet": "indoors_greyhold",
+      "size": [20, 11],
+      "floor": "stone",
+      "tucked": [["stool_warm", "table_cards"]],
+      "reads": {
+        "board_orders": "Orders of the day: guard. Under it, in another hand: guard what?",
+        "rack_watch": "Two spears and a broom. Everybody asks for the broom. It's the only one with work to do.",
+        "table_cards": "A game nobody has finished. Nan is winning. Nan isn't playing.",
+        "drum_watch": "The alarm drum. The cat has walked across it. It's the only alarm there has been.",
+        "old_cloaks": "Red cloaks, from Greyhold. The captain has been through the pockets.",
+        "boot_one": "One boot. John is holding the other. Nobody knows why."
       }
     }
   ]

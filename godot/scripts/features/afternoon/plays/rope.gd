@@ -20,10 +20,20 @@ var speed := 0.0
 var _crossers: Array[Dictionary] = []
 var _men: Array[Visitor] = []
 var _noise := 0.0
+## How long the rope is: the hero takes it up from where they stand.
+var _long := ROPE
+
+
+func _set_out() -> void:
+	wardrobe = thing("wardrobe_home", at(FROM.x, FROM.y) + Vector2(0, 6), "things")
+	for i in 2:
+		var man := Visitor.new(["crowd_carrier", "crowd_baker"][i], wardrobe.position + Vector2(22 + i * 3, -7 + i * 14))
+		stand(man)
+		_men.append(man)
 
 
 func _begin() -> void:
-	wardrobe = thing("wardrobe_home", at(FROM.x, FROM.y) + Vector2(0, 6), "things")
+	_long = maxf(ROPE, hero().distance_to(wardrobe.position + Vector2(-12, -6)))
 	rope = Line2D.new()
 	rope.width = 1.0
 	rope.default_color = Color("b98f54")
@@ -33,16 +43,17 @@ func _begin() -> void:
 		beast_.position = at(entry[0], 9.9)
 		stand(beast_)
 		_crossers.append({"who": beast_, "x": at(entry[0], 0).x, "state": "waits", "since": 0.0})
-	for i in 2:
-		var man := Visitor.new(["crowd_carrier", "crowd_baker"][i], wardrobe.position + Vector2(22 + i * 3, -7 + i * 14))
-		stand(man)
-		_men.append(man)
 
 
 func _tick(delta: float) -> void:
 	var back := wardrobe.position + Vector2(-12, -6)
 	var along := hero() - back
-	var taut := along.length() > ROPE
+	_long = clampf(along.length(), ROPE, _long)
+	var taut := along.length() > _long - 0.5 and along.length() > ROPE - 0.5
+	# Time to take it in hand.
+	if clock < 1.6:
+		_draw_rope(back, taut)
+		return
 	var pulls := world.player.heading().x < -0.2 or (taut and world.player.heading() == Vector2.ZERO)
 	speed += (-150.0 if taut and pulls else 30.0 if not taut else 12.0) * delta
 	speed = clampf(speed, 0.0, FASTEST)
@@ -51,7 +62,7 @@ func _tick(delta: float) -> void:
 	sprite.rotation = 0.0 if GameState.settings.reduce_motion else sin(wardrobe.position.x * 0.35) * 0.02 * speed / FASTEST
 	if taut:
 		# Dragged along, heels and all.
-		var hand := back + along.normalized() * ROPE
+		var hand := back + along.normalized() * _long
 		if open(hand):
 			world.player.global_position = hand
 	_noise -= delta
@@ -92,7 +103,7 @@ func _cross(one_: Dictionary, delta: float) -> void:
 			if who.position.y == wardrobe.position.y:
 				who.play("idle_left")
 				one_.merge({"state": "sits", "since": 0.0}, true)
-				cheer(true)
+				cheer(_crossers.find(one_))
 		"sits":
 			if gap < GAP - 22.0:
 				bumps += 1

@@ -8,7 +8,7 @@
     {"kind": "choice", "questId": "brann_goblin", "option": "hire"},
     {"kind": "project", "projectId": "the_inn"},
     {"kind": "delivered", "questId": "letter_wenna"},
-    {"kind": "project", "projectId": "river_bridge"},
+    {"kind": "road", "gateId": "bridge"},
     {"kind": "townTier", "tier": 2}
   ],
   "beats": [
@@ -29,7 +29,7 @@
     {
       "id": "lessons",
       "do": "own",
-      "at": {"mapId": "blackiron", "cell": [23, 20]},
+      "at": {"mapId": "blackiron", "cell": [22, 23]},
       "text": "Teach Snikt some manners",
       "hint": "He learns fast. Whatever you tell him, he'll do it, in front of everybody."
     },
@@ -41,7 +41,7 @@
       "hours": [17, 22],
       "text": "Meet Snikt at Pixelheim's north gate, at dusk",
       "hint": "He'll be there from five o'clock. He'll have been there since noon.",
-      "lines": ["Snikt came early. Snikt came at noon.", "Is many windows.", "You walk. Snikt walks next to."]
+      "lines": ["Snikt came early. Snikt came at noon.", "You walk. Snikt walks next to."]
     },
     {
       "id": "road",

@@ -17,6 +17,10 @@ const ROUNDS := 3
 ## headed, and how wide it is.
 const POINTED := 18.0
 const DIAMOND := 13.0
+## The slates of what a place lacks before its name (Wants), as far as the hero
+## knows: how many of the page's pixels to one of theirs, and the room one takes.
+const SLATE_PX := 2.0
+const SLATE := 38.0
 
 var painting: MapPainting
 ## What the names are lettered in, the ways' and the regions' (the lookout's,
@@ -25,7 +29,7 @@ var ways_ink := UiStyle.INK
 var region_ink := Color("8a2c14")
 ## The names, placed: [{text, lines, at (px), size, way, air (the room past its
 ## letters), flies (the room of the crown's standard before it, or 0), points
-## (that of the goal's diamond)}].
+## (that of the goal's diamond), lacks (what its place lacks: a slate each)}].
 var _labels: Array[Dictionary] = []
 ## Which of them says where the hero is headed (MapPlaces.headed), {} for none.
 var goal := {}
@@ -59,7 +63,7 @@ func draw_labels() -> void:
 			var lines: PackedStringArray = label["lines"]
 			for i in lines.size():
 				var width := font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x
-				var before: float = label["flies"] + label["points"]
+				var before: float = label["flies"] + label["points"] + label["lacks"].size() * SLATE
 				var base: Vector2 = label["at"] + Vector2(before + floorf((label["size"].x - before - width) / 2.0), ascent + i * font.get_height(UiStyle.TEXT))
 				if pass_ < BARE.size():
 					painting.draw_string_outline(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, BARE[pass_][0], Color(painting.paper_ink, BARE[pass_][1]))
@@ -70,6 +74,10 @@ func draw_labels() -> void:
 			MapCountry.standard_on(painting, (label["at"] + Vector2(0, (label["size"].y - float(MapGround.STAMPS["standard"][2])) / 2.0)).round())
 		if label["points"] > 0.0:
 			painting.diamond(label["at"] + Vector2(label["flies"] + POINTED / 2.0 - 1.0, label["size"].y / 2.0), DIAMOND)
+		for i in label["lacks"].size():
+			var slate := Slate.tag(label["lacks"][i])
+			var drawn := slate.get_size() * SLATE_PX
+			painting.draw_texture_rect(slate, Rect2((label["at"] + Vector2(label["flies"] + label["points"] + i * SLATE - 1.0, (label["size"].y - drawn.y) / 2.0)).round(), drawn), false)
 
 
 ## The page's names (`page`: Atlas.page_labels, in its order) placed on it, in
@@ -196,7 +204,8 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 		# The crown's standard before the name of a place of its realm.
 		var flies := MapCountry.STANDARD if Realm.said_of(label.get("of", ""), GameState.settlement) != "" else 0.0
 		var points := POINTED if label == goal else 0.0
-		var before := flies + points
+		var lacks := Wants.on_map(label.get("of", label.get("leads", "")), GameState)
+		var before := flies + points + lacks.size() * SLATE
 		# One line inside its map where it fits there, then two, then a wild
 		# region's a word a line (« The Sunken Marsh » on its 96 px); only then
 		# mostly over it; a way's a word a line last of all (from the Frostgate,
@@ -239,7 +248,7 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 				taken.append(Rect2(at, plate))
 				if label["way"]:
 					doors[door].z = Atlas.edge(spot, Rect2(at, plate))
-				out.append({"text": label["text"], "lines": lines, "at": at + each[2], "size": size, "way": label["way"], "air": each[2], "flies": flies, "points": points})
+				out.append({"text": label["text"], "lines": lines, "at": at + each[2], "size": size, "way": label["way"], "air": each[2], "flies": flies, "points": points, "lacks": lacks})
 				break
 	return out
 

@@ -147,8 +147,9 @@ var rows: Dictionary[StringName, Dictionary] = {
 func takes(cell: Vector2i) -> StringName:
 	# With both hands full (KingsCount), nothing: his hoard's words took E
 	# where his things go back. Nor what a tale has the hero look at just now
-	# (features/tales/): the well, a board, a door are themselves again after.
-	if world.player.carrying != null or Tales.looked_at(world.map.id, cell, GameState) != "":
+	# (features/tales/), nor what four children may be behind: the well, a board, a
+	# door are themselves again after.
+	if world.player.carrying != null or Tales.looked_at(world.map.id, cell, GameState) != "" or HideAndSeek.looks_behind(cell):
 		return &""
 	for kind in rows:
 		if rows[kind]["on"].call(cell):

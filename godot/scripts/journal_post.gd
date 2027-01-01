@@ -48,7 +48,7 @@ func fill() -> void:
 	if pages.is_empty():
 		# Nothing to read yet: the notice the Post went up with.
 		journal.tin.stretch(journal.about, "letters/sheet", Vector2(253, 52), 0.0, 100.0)
-		BookSheet.write(journal.about, Post.opened_line(), [263, 60, 104, 0], journal.sizes([20, 18]), UiStyle.INK, false, "left", 9)
+		BookSheet.write(journal.about, Post.opened_line(GameState.progression), [263, 60, 104, 0], journal.sizes([20, 18]), UiStyle.INK, false, "left", 9)
 		return
 	journal.choose(0)
 

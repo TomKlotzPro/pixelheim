@@ -8,13 +8,17 @@ extends Node2D
 
 const WELL_SIDE := Vector2i(35, 32)
 const LINE_S := 1.15
-const LID_S := 0.35
-## What an eyelid lets through.
-const LID := Color("1c1a30")
+## How far apart the lids are wide open and between two lashes (Eyelids.open), and how
+## long they take to shut.
+const WIDE := 3.4
+const SLIT := 0.17
+const LID_S := 0.45
+## The children run off one after the other, from the well.
+const LEAVES_S := 1.3
 const GIGGLES := 3.6 * 16
 const EVERY_S := 2.6
 const APART := 15
-## Walked into, one is found as well: the boards on the square keep E for themselves.
+## Walked into, one is found as well.
 const TOUCH := 17.0
 
 var world: World
@@ -28,12 +32,25 @@ var _trail: Array[Vector2] = []
 var goose: Sprite2D
 var counting := true
 var began := 0.0
-var _lids: CanvasLayer
+## They looked between their lashes as they counted.
+var peeked := false
+var _lids: Eyelids
+var _counts := 0.0
 var _tick := 0.0
 var _helps := 4.0
 
+## The game on the square now, null for none.
+static var now: HideAndSeek
+
+
+## Whether E at `cell` looks behind what stands there, whatever it is else: the two
+## boards opened the village's works.
+static func looks_behind(cell: Vector2i) -> bool:
+	return is_instance_valid(now) and now.is_inside_tree() and NightGuard.place_at(cell) != ""
+
 
 func _ready() -> void:
+	now = self
 	for id: String in [NightGuard.PIP, NightGuard.NELL, "crowd_kid", "pit_lad"]:
 		_away(id)
 	y_sort_enabled = true
@@ -51,49 +68,60 @@ func _away(id: String) -> void:
 func _count() -> void:
 	var hero := world.player
 	_hold(true)
-	_lids = CanvasLayer.new()
-	_lids.layer = 3
+	_lids = Eyelids.new()
+	_lids.open = WIDE
+	_lids.night = Weather.lamps_lit(world.map, GameState.world.steps)
 	add_child(_lids)
-	var lids: Array[ColorRect] = []
-	for top: bool in [true, false]:
-		var lid := ColorRect.new()
-		lid.color = LID
-		lid.size = Vector2(1280, 362)
-		lid.position = Vector2(0, -362 if top else 720)
-		_lids.add_child(lid)
-		lids.append(lid)
 	var shut := 0.01 if GameState.settings.reduce_motion else LID_S
 	var tween := create_tween()
-	tween.tween_property(lids[0], "position:y", 0.0, shut).set_trans(Tween.TRANS_QUAD)
-	tween.parallel().tween_property(lids[1], "position:y", 358.0, shut).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(_lids, "open", 0.0, shut).set_trans(Tween.TRANS_QUAD)
 	tween.tween_callback(func() -> void:
 		hero.position = MapView.center(WELL_SIDE)
 		hero.reset_physics_interpolation()
 		hero.face(Vector2.LEFT)
 		hero.drawing.play("idle")
 		world.camera_rig.cut()
-		_hide())
+		_hide()
+		_lids.keys.show())
 	var lines: Array = Tales.by_id(NightGuard.ID)["cries"]["count"]
 	for i in lines.size():
-		var line := UiStyle.label(lines[i], 24, UiStyle.CREAM)
-		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		line.size = Vector2(620, 40)
-		# Left and right, as they are heard.
-		line.position = [Vector2(330, 340), Vector2(40, 250), Vector2(620, 210), Vector2(620, 430), Vector2(330, 340)][i]
-		line.modulate.a = 0.0
-		_lids.add_child(line)
+		# Left and right, as they are heard, and clear of what is seen between the lashes.
+		var line := _lids.says(lines[i], [Vector2(330, 250), Vector2(40, 220), Vector2(620, 200), Vector2(620, 480), Vector2(330, 250)][i])
 		tween.tween_callback(_heard.bind(i))
 		tween.tween_property(line, "modulate:a", 1.0, 0.15)
 		tween.tween_interval(LINE_S)
 		tween.tween_property(line, "modulate:a", 0.0, 0.15)
-	tween.tween_property(lids[0], "position:y", -362.0, shut).set_trans(Tween.TRANS_QUAD)
-	tween.parallel().tween_property(lids[1], "position:y", 720.0, shut).set_trans(Tween.TRANS_QUAD)
+	tween.tween_callback(func() -> void:
+		counting = false
+		for place: String in behind:
+			behind[place].position = _behind(place)
+			behind[place].facing = "down"
+			behind[place].rest()
+		_lids.keys.hide())
+	tween.tween_property(_lids, "open", WIDE, shut).set_trans(Tween.TRANS_QUAD)
 	tween.tween_callback(func() -> void:
 		_lids.queue_free()
 		_lids = null
-		counting = false
 		began = GameClock.played()
 		_hold(false))
+
+
+## The count goes by: they run off, and whoever holds a key down sees them go, between
+## two lashes, and is seen.
+func _counted(delta: float) -> void:
+	if who.is_empty():
+		return
+	_counts += delta
+	for i in behind.size():
+		if _counts > 0.4 + i * LEAVES_S:
+			var place: String = behind.keys()[i]
+			behind[place].go(_behind(place), delta)
+	var looks := Input.is_action_pressed("interact") or Input.is_action_pressed("attack") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	_lids.open = move_toward(_lids.open, SLIT if looks and _counts > 0.3 else 0.0, delta * 1.4)
+	if _lids.open >= SLIT and not peeked:
+		peeked = true
+		Sound.play("ring_hit", true, 0.8, -6.0)
+		create_tween().tween_property(_lids.says(Guards.cry("saw"), Vector2(330, 560)), "modulate:a", 1.0, 0.1)
 
 
 func _heard(line: int) -> void:
@@ -112,7 +140,7 @@ func _hide() -> void:
 	for place: String in who:
 		var one: Dictionary = NightGuard.HIDERS[who[place]]
 		var child := Hider.new(one["look"])
-		child.position = _behind(place)
+		child.position = MapView.center(WELL_SIDE) + Vector2(-40 + 26 * behind.size(), 14 if behind.size() % 2 else -12)
 		child.set_meta("id", one["id"])
 		world.actors.add_child(child)
 		behind[place] = child
@@ -132,6 +160,7 @@ static func _behind(place: String) -> Vector2:
 
 func _physics_process(delta: float) -> void:
 	if counting:
+		_counted(delta)
 		return
 	var feet := world.player.position
 	if _trail.is_empty() or _trail[0].distance_to(feet) > 1.0:
@@ -230,6 +259,9 @@ func _over() -> void:
 			if was != null:
 				was.queue_free()
 			world.folk.walk_in(Npcs.by_id(id, []), Packs.cell_of(found[i].position))
+	# What comes next, and Nell's rule to whoever looked.
+	if first or peeked:
+		Guards.cries(world, NightGuard.NELL, "next" if first else "wed", 1 if peeked else 0)
 	if first:
 		Tales.go_on(NightGuard.ID, GameState)
 	queue_free()

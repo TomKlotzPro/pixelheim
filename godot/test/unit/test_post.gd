@@ -191,6 +191,10 @@ func test_the_post_opens_in_chapter_two_once_the_first_letter_reaches_saltmere()
 	assert_eq(_box(), [] as Array[String], "and its box holds nothing")
 	state.progression.quests["letter_wenna"] = {"progress": 1, "done": true}
 	assert_true(Post.open(state.progression, state.settlement), "open once Wenna has her letter")
+	state.progression.quests.erase("letter_wenna")
+	state.mark_seen(Standing.seen_id(1))
+	assert_true(Post.open(state.progression, state.settlement), "or once the village calls them its own, Maren's letters still in their tin")
+	assert_false("late" in Post.opened_line(state.progression), "who has carried nothing fifty years late")
 
 
 func test_delivering_the_first_letter_says_the_box_is_going_up() -> void:
@@ -199,12 +203,12 @@ func test_delivering_the_first_letter_says_the_box_is_going_up() -> void:
 	state.questing.open_tin()
 	assert_true(state.pack.items.has("letter_wenna"))
 	state.questing.deliver("saltmere_wenna")
-	assert_has(said, Post.opened_line(), "the log says the post box goes up")
+	assert_has(said, Post.opened_line(state.progression), "the log says the post box goes up")
 	said.clear()
 	state.progression.quests["letter_pell"] = {"progress": 0, "done": false}
 	state.pack.add_item("letter_pell")
 	state.questing.deliver("mines_pell")
-	assert_does_not_have(said, Post.opened_line(), "once")
+	assert_does_not_have(said, Post.opened_line(state.progression), "once")
 
 
 # ---- The bag: chapters, gates, places, the day and the seed --------------------------
@@ -660,11 +664,11 @@ func test_only_what_the_hero_did_is_kept_and_it_comes_back_whole() -> void:
 	state.questing.finish_dialogue("saltmere_ola")
 	var kept: Dictionary = state.post.to_dict()
 	var text := JSON.stringify(kept, "", false)
-	assert_eq(text, '{"bag":["stew_salt","club_ola_reply"],"threads":{"cheese_club":1},"delivered":["club_ola"],"taken":0,"stamps":{"saltmere":0},"places":{"club_ola":"saltmere"},"routes":{"saltmere":{"bram":1}},"signs":{},"lit":{},"hubs":{}}',
+	assert_eq(text, '{"bag":["stew_salt","club_ola_reply"],"threads":{"cheese_club":1},"delivered":["club_ola"],"taken":0,"stamps":{"saltmere":0},"places":{"club_ola":"saltmere"},"routes":{"saltmere":{"bram":1}},"signs":{},"lit":{},"hubs":{},"loads":{}}',
 		"the satchel, the threads' steps, what's delivered, the day the box was emptied, the courier's book, and the roads it went along (PIX-322)")
 	var back := PostState.from_dict(SaveCodec.parse_json(text))
 	assert_eq(JSON.stringify(back.to_dict(), "", false), text, "read back, the same")
-	assert_eq(JSON.stringify(PostState.from_dict({}).to_dict(), "", false), '{"bag":[],"threads":{},"delivered":[],"taken":-1,"stamps":{},"places":{},"routes":{},"signs":{},"lit":{},"hubs":{}}', "a hero with no post yet")
+	assert_eq(JSON.stringify(PostState.from_dict({}).to_dict(), "", false), '{"bag":[],"threads":{},"delivered":[],"taken":-1,"stamps":{},"places":{},"routes":{},"signs":{},"lit":{},"hubs":{},"loads":{}}', "a hero with no post yet")
 
 
 func test_the_post_is_its_own_section_of_the_save_and_comes_back_whole() -> void:

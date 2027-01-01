@@ -182,7 +182,7 @@ const SAID_RISES := 5.0
 ## `text`, said over a head by somebody the hero passes, its top at `at` as
 ## float_text's.
 func say(text: String, at: Vector2) -> void:
-	var label := _floating(text, UiStyle.CREAM)
+	var label := _floating(Standing.addressed(text), UiStyle.CREAM)
 	label.position = Vector2(Ink.centred(_ink(label), at.x), roundf(at.y))
 	label.z_index = Foes.OVER_TAGS
 	label.set_meta("born", label.position.y)

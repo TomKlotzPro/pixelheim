@@ -16,6 +16,7 @@ const STONE_ROOMS := ["town_smith", "keep", "morvax_forge", "castle_kitchen", "c
 const WINDOWLESS := ["morvax_forge", "town_cellar", "town_den"]
 ## The hero's house: its improvements are laid in it.
 const HOME := "town_house"
+const TOWN_HALL := "town_hall"
 ## The castle's rooms off its hall, as much home as the hall is (`at_home`).
 const WINGS: Array[String] = ["castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury"]
 ## Fixtures an improvement brings (PIX-628): the manor's cauldron is the herb
@@ -132,6 +133,24 @@ static func shells(room: Dictionary) -> String:
 ## other map.
 static func in_hall(world: World, name: String) -> Rect2i:
 	return placed(HOME + world.map.variant, name) if world.map != null and world.map.id == HOME else Rect2i()
+
+
+## Where the council's `name` stands on this map: in the castle's hall, or in
+## the town's until there is one.
+static func at_council(world: World, name: String) -> Rect2i:
+	if world.map == null or world.map.id != TOWN_HALL:
+		return in_hall(world, name)
+	return Rect2i() if Crowning.lives_in_castle(GameState.settlement) else in_town_hall(name)
+
+
+## The same in the town's hall: there already, or laid for the council or the right
+## hand there.
+static func in_town_hall(name: String) -> Rect2i:
+	var room: Dictionary = layouts()[TOWN_HALL]
+	for laid: Array in room["pieces"] + room["improved"]["council:1"] + room["improved"]["desk:1"]:
+		if laid[0] == name:
+			return piece(laid)["cells"]
+	return Rect2i()
 
 
 ## A layout's line as a piece: its name and family (the room's `own` sheet first),

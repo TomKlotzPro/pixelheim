@@ -55,7 +55,7 @@ var loaded := false
 var seated := false
 var _was := Vector2.ZERO
 var _quiet := 0.0
-var _said := 0
+var _spoke := 0
 var _thanked: Array[Npc] = []
 
 
@@ -342,12 +342,12 @@ func _serve(i: int) -> void:
 			elif who not in _thanked:
 				_thanked.append(who)
 				_word(who, row["guests"].get(String(who.data["id"]).trim_prefix("inn_"), row["guests"].get(who.data["sprite"], "")))
-			Sound.play("crystal", false, SCALE[_said % SCALE.size()], -12.0)
-			_said += 1
+			Sound.play("crystal", false, SCALE[_spoke % SCALE.size()], -12.0)
+			_spoke += 1
 		Serving.WRONG_ONE:
 			_lay_down(i, held[0])
-			_word(who, row["words"]["wrong"][_said % row["words"]["wrong"].size()])
-			_said += 1
+			_word(who, row["words"]["wrong"][_spoke % row["words"]["wrong"].size()])
+			_spoke += 1
 		Serving.BACK:
 			_word(who, row["words"]["back"])
 			Sound.play("item_drop")

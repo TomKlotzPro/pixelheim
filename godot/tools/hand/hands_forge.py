@@ -563,7 +563,9 @@ def ring():
 # ---- the sheets ------------------------------------------------------------------
 
 def pack(name, pieces, folder, wide=1024, more={}):
-    """Many pictures in one, and where each lies, as WorldArt reads it."""
+    """Many pictures in one, a clear pixel round each, and where each lies, as WorldArt reads it."""
+    def clear(im): out = Image.new('RGBA', (im.width + 2, im.height + 2)); out.paste(im, (1, 1)); return out
+    pieces = {k: ([clear(i) for i in ims], (foot[0] + 1, foot[1] + 1)) for k, (ims, foot) in pieces.items()}; wide += 16
     x = y = row = 0; placed, about = [], {}
     for key in sorted(pieces, key=lambda k: (-pieces[k][0][0].height, k)):
         ims, foot = pieces[key]; w, h = ims[0].size
@@ -585,7 +587,7 @@ def pieces():
         'hilda': ([dusk(i) for i in body], (0, 0)), 'hilda_lit': ([warmed(i, 20, 106) for i in body], (0, 0)),
         'arm': ([dusk(i) for i in limbs], (0, 0)), 'arm_lit': ([warmed(i, 40, 112) for i in limbs], (0, 0)),
         'sledge': ([dusk(i, .2) for i in sledge()], (38, 72)), 'tongs': ([dusk(tongs(), .14)], (92, 18)), 'fire': (flames(), (0, 0)), 'embers': (embers(), (0, 0)),
-        'light': ([light()], (110, 65)), 'ready': ([ready()], (8, 29)), 'tag': ([tag()], (2, 3)), 'cloth': ([cloth()], (7, 5)), 'ring': ([ring()], (0, 0))}
+        'ready': ([ready()], (8, 29)), 'tag': ([tag()], (2, 3)), 'cloth': ([cloth()], (7, 5)), 'ring': ([ring()], (0, 0))}
     for i, r in enumerate((5, 9, 14, 20)): im = puff(r, 90 + i); out['puff_%d' % i] = ([im], (im.width // 2, im.height // 2))
     for name in IRONS:
         out[name] = ([made(name, g) for g in range(3)], (LONG // 2, 32)); out[name + '_hung'] = ([made(name, g, .44, 54, 32, True) for g in range(3)], (27, 16))
@@ -600,5 +602,6 @@ if __name__ == '__main__':
     both = pieces(); both['front'] = ([front().image().crop((100, 140, W, H))], (0, 0))
     pack('hands_forge', both, folder)
     irons = {n: ([iron(n, i) for i in range(len(IRONS[n]['blows']) + 1)], (LONG // 2, DEEP // 2)) for n in IRONS}
-    pack('hands_irons', irons, folder, 1800, {n: {'blows': IRONS[n]['blows'], 'grips': [grip(i) for i in irons[n][0]]} for n in IRONS})
+    pack('hands_irons', irons, folder, 1840, {n: {'blows': IRONS[n]['blows'], 'grips': [[q + 1 for q in grip(i)] for i in irons[n][0]]} for n in IRONS})
     heats().save(os.path.join(folder, 'hands_heats.png'))
+    light().save(os.path.join(folder, 'hands_forge_light.png'), optimize=True)

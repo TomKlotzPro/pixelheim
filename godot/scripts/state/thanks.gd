@@ -27,7 +27,7 @@ static func times(progression: ProgressionState, settlement: SettlementState, po
 		"letter": (post if post != null else GameState.post).delivered.size(),
 		"errand": Quests.all().filter(func(quest: Dictionary) -> bool:
 			return progression.quests.get(quest["id"], {}).get("done", false) and not Letters.is_letter(quest) and quest["id"] != Relics.quest_id()).size(),
-		"quarrel": Court.rulings(seen).size(),
+		"quarrel": Court.rulings(seen).size() + Desk.rulings(seen).size(),
 		"wish": settlement.wishes.size(),
 		"tale": Tales.IDS.filter(func(id: String) -> bool: return Tales.KEY + id in seen).size(),
 		"beast": progression.hunted.filter(func(named: String) -> bool: return named not in relics).size(),

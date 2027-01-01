@@ -2,8 +2,10 @@
 # E before it opens the realm, with a camp free, a place joined and the company out; nothing written over anything.
 realm-map | --map town_house --house-tier 4 --town-tier 4 --at 34,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king,guard:captain,guard:nan --freed goblins --joined saltmere --sent orcs --keys w,e,wait,e,s,s --wait 0.4 overflow --lang fr | open=realm_screen overflow=0 realm=goblins;orcs.there;saltmere | rooms town travel
 realm-map-large | --map town_house --house-tier 4 --town-tier 4 --at 34,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king,guard:captain,guard:nan --sent orcs --keys w,e,wait,e,s,s --wait 0.4 large overflow --lang fr | open=realm_screen overflow=0 | rooms town travel
-# Without the crown it is a map on a stand.
-realm-map-uncrowned | --map town_house --house-tier 4 --town-tier 4 --at 34,7 --day 3 --hour 14:00 --seen standing:4 --keys w,e,wait --wait 0.4 | open=none | rooms town
+# In the town's hall, for the head of the council: the same map, called the country round, before there is a crown or a castle.
+realm-map-uncrowned | --map town_hall --at 4,7 --town-tier 3 --house-tier 2 --day 3 --hour 14:00 --seen standing:1,standing:2,standing:3,guard:captain --keys w,e,wait --wait 0.4 overflow --lang fr | open=realm_screen overflow=0 | rooms town
+# The right hand finds no map in the hall yet: the camps are the council's business.
+realm-map-too-soon | --map town_hall --at 4,7 --town-tier 2 --house-tier 1 --day 3 --hour 14:00 --seen standing:1,standing:2 --keys w,e,wait --wait 0.4 | open=none | rooms town
 # The morning after a small camp the news finds the hero where they are, and the camp is free.
 realm-news | --map overworld --at 60,46 --day 3 --hour 08:00 --wait 1.5 --seen standing:4,crowned,crown:king,guard:captain,guard:nan --sent bones | realm=bones;; | travel town
 # At a great camp the company waits for the hero, and the Next line leads there.

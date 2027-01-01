@@ -47,8 +47,8 @@ const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_scho
 const BURNT := {Yards.VEX: "alchemist_burnt"}
 ## What the hubs raise as their roads fill (Hubs, Hamlet's dressing), and how
 ## many cells wide the ground each blocks is: Saltmere's lighthouse, Gunnar's
-## lodge.
-const HUBS := {"lighthouse_dark": 2, "lighthouse_mended": 2, "lighthouse_lit": 2, "lodge_down": 3, "lodge_half": 3, "lodge_up": 3}
+## lodge; and the guardhouse Pixelheim finds for its guard (Yards).
+const HUBS := {"lighthouse_dark": 2, "lighthouse_mended": 2, "lighthouse_lit": 2, "lodge_down": 3, "lodge_half": 3, "lodge_up": 3, "guard_town": 3}
 ## Those that smoke black, a forge's fire under them.
 const FORGES := ["smith", "iron_small", "morvax_forge"]
 ## The forges whose fire shows at their door, and how far it lights the ground
@@ -309,8 +309,14 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	if empty:
 		return root
 	var smoke := "forge" if piece in FORGES else "cottage"
+	var threads: Array[Sprite2D] = []
 	for chimney: Array in facts.get("chimneys", []):
-		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), smoke)
+		var mouth := point(piece, at, chimney)
+		threads.append(SettlementsLayer.add_smoke_thread(view, mouth, smoke))
+		threads[-1].set_meta("mouth", mouth - at)
+		threads[-1].set_meta("x", threads[-1].position.x)
+	# (One that leans takes them along: Sills.tilt.)
+	root.set_meta("smoke", threads)
 	for lamp: Array in facts.get("lamps", []):
 		LightsLayer.add_halo(view, point(piece, at, lamp), LightsLayer.LAMP_HALO, LightsLayer.LAMP_HALO_PEAK)
 	if FIRES.has(piece):

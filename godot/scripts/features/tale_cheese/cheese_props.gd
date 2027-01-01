@@ -3,12 +3,12 @@ extends MapLayer
 ## areas: town story quest
 ## What the tale of the cheese leaves in the village: the stone at the corner of
 ## Upper Street, whole, then dented, then with its plate; the cradle by the
-## shrine, with a new wheel in it for the Cheese Roll; and the slate by the bridge
-## with the hands laid on it in chalk.
+## shrine, with a new wheel in it for the Cheese Roll, and the slate beside it with
+## the hands laid on it in chalk.
 
 const STONE := Vector2i(50, 13)
 const CRADLE := Vector2i(14, 13)
-const SLATE := Vector2i(65, 18)
+const SLATE := Vector2i(11, 13)
 const GROUP := "cheese_props"
 ## The day of each season the whole village races, the sixth.
 const ROLL := 6

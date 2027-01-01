@@ -217,7 +217,11 @@ func _process(delta: float) -> void:
 	camera_rig.update(delta)
 	if player == null or player.dead:
 		return
-	interaction.prompt.update_prompt(delta)
+	# Held by a game of its own (the lava's stones), the hero meets nothing with E.
+	if player.is_physics_processing():
+		interaction.prompt.update_prompt(delta)
+	else:
+		interaction.prompt.prompt_label.hide()
 	hud.nameplate.update_nameplate()
 	stage.run_clocks(delta)
 	messages.update()
@@ -307,7 +311,7 @@ func step_at(cell: Vector2i) -> String:
 
 ## Maps as the town has grown: the village and the house redraw per tier.
 func load_map(map_id: String) -> MapData:
-	var loaded := MapData.load_tiered(map_id, Town.done_projects(GameState.settlement), int(GameState.settlement.house.get("tier", 1)))
+	var loaded := MapData.load_tiered(map_id, Town.done_projects(GameState.settlement), int(GameState.settlement.house.get("tier", 1)), GameState.settlement.settlers)
 	# Rock still over what the Seam Warden has yet to run through.
 	WardenRun.shut(loaded)
 	# A region dungeon's shortcut stands open once its boss is down (PIX-255),

@@ -3,6 +3,7 @@
   "id": "lamp",
   "title": "Ten Past Nine",
   "who": "tilly",
+  "people": ["home_red_widow", "home_red_widow_supper"],
   "when": [{"kind": "townTier", "tier": 4}],
   "order": 70,
   "beats": [
@@ -28,10 +29,10 @@
     {
       "id": "watch",
       "do": "own",
-      "text": "Hide by the baker's cart before ten past nine at night",
-      "hint": "From eight in the evening, in the dark between the bread cart and the red house. Then keep still and look.",
+      "text": "Hide by the baker's cart of an evening",
+      "hint": "From half past five to ten past nine, in the dark between the bread cart and the red house. Then keep still and look.",
       "at": {"mapId": "town", "cell": [95, 29], "within": 1},
-      "hours": [20, 21.15]
+      "hours": [17.5, 21.15]
     },
     {
       "id": "climb",
@@ -40,7 +41,7 @@
       "hint": "The window was hers. She is up until eleven, and from half past five.",
       "at": {"mapId": "town", "cell": [102, 30], "within": 1},
       "lines": [
-        "Ah. You've seen it, then. It did the chandelier at the playhouse, thirty years. It's long, for a lamp.",
+        "Ah. You've seen my snuffer, then. Thirty years it did the chandelier at the playhouse. It's a little long, for a lamp.",
         "She comes back to light it, you see. (There's a bowl on the table, with a plate over it.)",
         "She never comes for the soup. She comes for the lamp.",
         "You won't tell her. (It isn't quite a question.)"
@@ -86,6 +87,7 @@
     "sit": "Nine o'clock. You do your best to look like part of a cart.",
     "missed": "The lamp is out, and you were looking the other way. So was the whole street, it turns out.",
     "leeks": "It smells of wick, and of leeks.",
+    "supper": "Two shadows at one table. Somebody has taken the plate off the bowl.",
     "late": "It has gone out and been lit again. Before ten past nine, tomorrow.",
     "full": "Somebody has chalked on the cart, very small: GOOD EVENING, COURIER."
   },

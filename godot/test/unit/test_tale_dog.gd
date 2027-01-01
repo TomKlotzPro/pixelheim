@@ -41,3 +41,20 @@ static func _near(map: MapData, at: Vector2i) -> Array:
 				out.append(at + Vector2i(x, y))
 	out.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return (a - at).length_squared() < (b - at).length_squared())
 	return out.slice(0, 4)
+
+
+## Each has the « ? » over them till theirs is back, the arrow to one of those left, and
+## the line counts.
+func test_the_six_are_sought_till_each_has_theirs() -> void:
+	var state: Node = preload("res://scripts/state/game_state.gd").new()
+	Features.all()
+	Tales.go_on("dog", state, "home")
+	var owners: Array = Tales.by_id("dog")["people"]
+	assert_eq(owners.size(), (Tales.by_id("dog")["things"] as Array).size())
+	for who: String in owners:
+		assert_eq(Tales.mark_for(who, state), "ready", who)
+	Tales.keep("dog", "home", ["towel"], state)
+	assert_eq(Tales.mark_for("osmund", state), "")
+	assert_eq(Tales.beat("dog", state)["with"], "mayor")
+	assert_eq(Tales.lead("dog", state)["progress"], "1/6")
+	state.free()

@@ -93,7 +93,7 @@ static func gone_in(npc: Dictionary, map_id: String) -> bool:
 
 
 static func _has_home(npc: Dictionary, map_id: String) -> bool:
-	return npc.get("wander", false) or Homes.has_bed(npc["id"], map_id) and not npc.has("hours")
+	return npc.get("wander", false) or Homes.has_bed(npc["id"], map_id) and not npc.has("hours") and not Guard.stays_up(npc["id"], GameState.settlement)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -150,6 +150,36 @@ func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
 	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
 	return villager
+
+
+## Those who come to be heard here (Court, Desk), each `prefix` and their own id: in
+## by the door as their morning begins, to their places, and out by it again once
+## they aren't in `due` any more.
+func receive(due: Array, prefix: String) -> void:
+	var coming := {}
+	for who: Dictionary in due:
+		coming[who["id"]] = who
+	var door: Vector2i = world.map.portals.keys()[0] + Vector2i.UP
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		var id := String(villager.data["id"])
+		if not id.begins_with(prefix) or villager.is_queued_for_deletion():
+			continue
+		if coming.has(id):
+			villager.data = coming[id]
+			villager.rest_face = coming[id]["face"]
+			villager.home = Vector2i(int(coming[id]["x"]), int(coming[id]["y"]))
+			villager.gather_at = villager.home
+			coming.erase(id)
+		elif villager.cell == door:
+			villager.queue_free()
+		else:
+			villager.gather_at = door
+			# Heard already: no "!" on the way out.
+			villager.data.erase("waits")
+	for who: Dictionary in coming.values():
+		# Not onto the hero, on the mat.
+		if world.player_cell != door:
+			walk_in(who)
 
 
 ## The villager `npc` (folk_of) made and stood at home.
@@ -276,7 +306,8 @@ func beside() -> Dictionary:
 	var occupied := {}
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		if not villager.away:
+		# Nobody in the ruler's afternoon has eyes for anything else while it goes on.
+		if not villager.away and not (villager.unmarked and villager.data.get("afternoon", false)):
 			# One lying under a beam, by the hand they hold out as well.
 			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
 			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
@@ -374,6 +405,10 @@ func keep_hours(arriving := false) -> void:
 				villager.gather_at = villager.home
 			continue
 		if not _has_home(villager.data, map.id) and not id.begins_with("worker_"):
+			continue
+		# Somewhere else for a tale (`hours` of nothing), not back with the hour: Nell was
+		# also by the river while she trailed behind whoever had found her.
+		if villager.data.get("hours", []) == [0, 0]:
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
 		var lesson := School.lesson(id, GameState.settlement, minute).merged(Hessa.visit(id, GameState)) if map.id == "town" and not night and not gathering else {}

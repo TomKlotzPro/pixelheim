@@ -106,6 +106,15 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 	if world.player.aloft:
 		prompt_label.visible = false
 		return
+	if world.player.chasing != null:
+		_prompt_on(null)
+		var it: Variant = world.player.chasing.prompt()
+		if it == null:
+			prompt_label.visible = false
+		else:
+			_fresh_key()
+			_show_at(spot_over(it, prompt_label.size, _hero_drawn()))
+		return
 	var water := interaction.water_beside()
 	# The well with the bucket full has no more to give (its prompt stayed).
 	if not water.is_empty() and not (water["ruin"] < 0 and interaction.bucket_full()):

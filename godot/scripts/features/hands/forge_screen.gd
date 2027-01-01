@@ -102,7 +102,7 @@ func _open() -> void:
 	iron_shown.material.shader = preload("res://shaders/hot_iron.gdshader")
 	iron_shown.material.set_shader_parameter("heats", HEATS)
 	glow = Sprite2D.new()
-	glow.texture = WorldArt.texture(ART, "light")
+	glow.texture = preload("res://assets/world/hands_forge_light.png")
 	glow.material = Lights.glow()
 	over = Over.new()
 	over.of = self
@@ -393,7 +393,7 @@ func _say_keys() -> void:
 	elif doing == HEATING and not moving:
 		says = "{key:interact}  out of the fire      Esc  leave"
 	elif doing == STRIKING and not moving:
-		says = "{key:move_left} {key:move_right}  where she taps    {key:interact}  strike"
+		says = "{key:move_left}/{key:move_right}  where she taps      {key:interact}  strike"
 	elif doing == DROWNING and not moving:
 		says = "{key:interact}  into the water"
 	if says == _keys:

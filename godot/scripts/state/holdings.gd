@@ -55,10 +55,11 @@ func fund_project(project_id: String) -> String:
 
 
 ## Fafnyr's scale in the fountain (PIX-253 step 9): he leaves it in the
-## basin as he goes free at the end of the Night of Bells, and the fountain
-## stands - the masons had the rest of it ready long since - as if funded:
-## its stop on the town's tour, and the Town once its age is whole. Nothing
-## when it stands already. Returns the line, "" for none.
+## basin as he goes free at the end of the Night of Bells, where it lies from
+## then on (PropsLayer.sink_scale). Nobody had paid for the fountain yet: it
+## stands for the scale - the masons had the rest of it ready long since - as
+## if funded, its stop on the town's tour, and the Town once its age is whole.
+## Nothing when it stands already. Returns the line, "" for none.
 func scale_in_fountain() -> String:
 	var project_id := String(Bells.data()["fountain"])
 	if project_built(project_id):
@@ -309,15 +310,15 @@ func come_home(quiet := false) -> Array[String]:
 	return said
 
 
-## The age the town builds next, opened by the story (PIX-253 step 5: the
-## Village, as Old Pell comes home with the ingot): its asks all met,
-## nothing of it built yet, and words for it (town.json `opens`), so the
-## town's tour ends at the board saying so - or as the age before it is
-## finished, for a hero who brought Pell home first. Nothing once any of it
-## is built.
+## The age the town builds next, its thanks all there, whatever brought them
+## (Old Pell home with the ingot, a letter handed over): nothing of it built
+## yet, and words for it (town.json `opens`), so the town's tour ends at the
+## board saying so - or as the age before it is finished, for a hero whose
+## thanks came first. Once: nothing when it has been told (Stage.play_reveals
+## keeps it in the story ledger), or any of it is built.
 func note_age_open() -> void:
 	var tier_number := Town.current_age(owner.settlement)
-	if tier_number <= 0 or not Town.age(tier_number).has("opens"):
+	if tier_number <= 0 or not Town.age(tier_number).has("opens") or owner.has_seen("opens:%d" % tier_number):
 		return
 	if not Town.age_blockers(tier_number, owner.progression, owner.settlement).is_empty():
 		return

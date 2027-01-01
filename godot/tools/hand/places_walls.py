@@ -179,6 +179,8 @@ YYYYYyy''', 'feather': '''
 ..yYY..
 .y.....
 y......'''}
+# Pixelheim's own, before there is a crown (Realm.LETTER): a letter, its flap folded in one line to the seal
+LETTER = ['vWWWWWv', 'WvWWWvw', 'WWvrvWw', 'WWWrWWw', 'WWWWWWw', 'wwwwwww']
 BANNER = ['GgggggggggG'] + ['.LMMMMMMMD.'] * 12 + ['.LMMM.MMMD.', '.LMM...MMD.', '.LM.....MD.']
 
 
@@ -202,11 +204,11 @@ def dress(c, kind, y0=WALK + 4):
     if kind == 'chalk':                                      # the days of a siege, or of a dull winter
         c.map(4, 34, CHALK, {'w': C(S, 5)})
     if (kind or '').startswith('banner'):
-        wrong = kind == 'banner_sewn_wrong'                   # one crown upside down: nobody dares say which
-        cloth, device = ('red', 'crown') if wrong else kind.split('_')[1:]
+        wrong = kind.startswith('banner_sewn_wrong')          # one upside down: nobody dares say which
+        cloth, device = ('red', 'letter' if kind.endswith('letter') else 'crown') if wrong else kind.split('_')[1:]
         c.shade((xx >= 5) & (xx <= 14) & (yy >= y0 + 1) & (yy <= y0 + 16) & (c.c >= 0), -1)
         c.map(3, y0 - 1, BANNER, {'G': C('amber', 2), 'g': C('amber', 3), **{k: C(*tone) for k, tone in zip('LMD', CLOTHS[cloth])}})
-        c.map(5, y0 + 2, DEVICES[device].split()[::-1 if wrong else 1], {'Y': C('amber', 4), 'y': C('amber', 3), 'F': C('amber', 5)})
+        c.map(5, y0 + 2 + (device == 'letter'), (LETTER if device == 'letter' else DEVICES[device].split())[::-1 if wrong else 1], {'W': C('plaster', 5), 'w': C('plaster', 3), 'v': C('plaster', 2), 'r': C('red', 3), 'Y': C('amber', 4), 'y': C('amber', 3), 'F': C('amber', 5)})
     if kind == 'jackdaw':
         c.put(lined(JACKDAW, {'n': C('lilac', 0), 'N': C('ink', 1), 'k': INK}), 4, 11)
     if kind == 'arrows':
@@ -951,6 +953,7 @@ def passage(crown, spring, beyond, sun, stone=S):
 FACES = [('rampart_10_b', 10, 1, True, None), ('rampart_10_c', 10, 2, True, None), ('rampart_10_ivy', 10, 1, True, 'ivy'), ('rampart_10_mended', 10, 2, True, 'mended'),
          ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'),
          *(('rampart_10_banner_%s_%s' % flag, 10, 2, True, 'banner_%s_%s' % flag) for flag in ((cloth, device) for cloth in CLOTHS for device in DEVICES)), ('rampart_10_banner_sewn_wrong', 10, 2, True, 'banner_sewn_wrong'),
+         ('rampart_10_banner_red_letter', 10, 2, True, 'banner_red_letter'), ('rampart_10_banner_sewn_wrong_letter', 10, 2, True, 'banner_sewn_wrong_letter'),
          ('rampart_5_landing', 5, 1, True, 'landing'), ('rampart_5_cat', 5, 1, True, 'cat'),
          *(('%s_5_%s' % (stone, kind or plain), 5, seed + first, stone == 'rampart', kind) for stone, first in (('rampart', 0), ('fort', 4))
            for plain, seed, kind in (('b', 1, None), ('c', 2, None), ('d', 3, None), ('', 2, 'head'), ('', 0, 'stay'), ('', 1, 'broken'), ('', 3, 'mended'), ('', 2, 'ivy'))),

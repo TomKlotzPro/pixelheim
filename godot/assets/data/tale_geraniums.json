@@ -280,7 +280,7 @@
   ],
   "greets": ["Morning, %s.", "%s! Mind the step.", "Good day, %s. ...And you.", "Is that %s? How you've grown.", "%s. Out at last.", "Chin up, %s."],
   "travels": "%s doesn't travel. Back on the cart, then. It's a dignified cart.",
-  "string": {"moves": "Gudrun: Stand still. You're leaning on the air.", "still": "Gudrun: There. The string's straight. It's never the string."},
+  "string": {"moves": "Stand still. You're leaning on the air.", "still": "There. The string's straight. It's never the string."},
   "lady": {
     "name": "The lady of the blue house",
     "lines": [

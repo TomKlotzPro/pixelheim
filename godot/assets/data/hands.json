@@ -250,7 +250,7 @@
       "who": "saltmere_brin",
       "mapId": "saltmere",
       "says": "Brin has a boat to unload before the tide",
-      "when": [{"kind": "townTier", "count": 1}],
+      "when": [{"kind": "townTier", "tier": 1}],
       "asks": "The tide leaves in a minute, with or without the crates. I'd like it without.",
       "again": "Another boat. They come in with the water. I've complained.",
       "how": "Let go of the rope when the crate hangs over the cart.",

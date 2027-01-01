@@ -24,7 +24,8 @@ extends Screen
 ## the town for the tour, low: whether its words are where the dock was,
 ## play: what happens there before the words, `seconds` long, hail: everybody
 ## hops for joy, far: whether the camera stands back to have it whole, the words
-## lower under it, reads: how long short words stand, travel: how long it takes
+## lower under it, close: how many times nearer it comes than anywhere else,
+## reads: how long short words stand, travel: how long it takes
 ## there at least, asks: the answers it waits for, [{label, shows: what changes
 ## in the world while it is the one lit, then: the stop that comes of it,
 ## verb: what E does when it is the only one}], lit: which of them first}]
@@ -227,7 +228,12 @@ func _stand_in(who: Dictionary) -> Npc:
 ## other (Maren told a courier who wasn't there they were one of hers).
 func _bring_hero(stop: Dictionary) -> void:
 	var to: Vector2 = stop["hero"] - stop["at"]
-	_hero_was.assign([] if stop.get("stays", false) else [world.player.position, world.player.facing])
+	# Where they were before the first of them, when one stop after another has
+	# them somewhere.
+	if stop.get("stays", false):
+		_hero_was.clear()
+	elif _hero_was.is_empty():
+		_hero_was.assign([world.player.position, world.player.facing])
 	_stand_hero(stop["hero"], -to)
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		if villager.position == stop["at"]:
@@ -423,7 +429,7 @@ func _next() -> void:
 	var takes := 0.0 if GameState.settings.reduce_motion else maxf(stop.get("travel", TRAVEL), camera.global_position.distance_to(to) / PACE)
 	_tour = camera.create_tween()
 	_tour.tween_property(camera, "global_position", to, takes).set_trans(Tween.TRANS_SINE)
-	_tour.parallel().tween_property(camera, "zoom", world.camera_rig.far() if stop.get("far", false) else world.camera_rig.near(), takes).set_trans(Tween.TRANS_SINE)
+	_tour.parallel().tween_property(camera, "zoom", world.camera_rig.far() if stop.get("far", false) else world.camera_rig.near(stop.get("close", 1.0)), takes).set_trans(Tween.TRANS_SINE)
 	if redraws:
 		_tour.tween_callback(_come_to_rest.bind(_index))
 		return

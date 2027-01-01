@@ -10,6 +10,10 @@ bakery-by-day | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hou
 bakery-waits | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hour 11:00 --tale bakery:night --keys e,wait,down,e,wait,wait --wait 0.5 | ovens=batch.1.kneads.0 | town rooms screen story
 # Left in the middle, nothing of the night is kept: it can be begun again.
 bakery-left | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --keys e,wait,e,wait,esc,wait --wait 0.5 | ovens= open=none tale=bakery:night.due | town rooms story
+# One push more than the dough takes, in the swing of it, puts no loaf in the oven.
+bakery-one-too-many | --map town_bakery --at 10,7 --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --bake knead --keys e,e,e,e,e,e --wait 0.2 | ovens=batch.1.tends.0 | town rooms screen story
+# With a pad: five pushes, a long one in, the peel to it and out.
+bakery-pad | --map town_bakery --at 10,7 --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --bake knead --keys pad_a,wait,pad_a,wait,pad_a,wait,pad_a,wait,pad_a,wait,wait,pad_right,pad_a,wait,pad_a,wait,pad_up,pad_a --wait 0.2 | ovens=batch.1.tends.2 | town rooms screen story
 # The night behind them, the breakfast plays in the street; skipped, the tale is told and the sisters sleep there.
 bakery-breakfast | --map town_bakery --at 10,7 --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --bake gold --wait 4 | tale=bakery:breakfast.due ovens=best.39 | town rooms story
 bakery-told | --map town --at 91,31 --town-tier 4 --day 3 --hour 06:30 --tale bakery:breakfast --wait 2 --keys esc,wait,wait | tale=bakery:told ovens=table_asleep open=none | town story

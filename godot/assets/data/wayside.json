@@ -15,7 +15,7 @@
         {
           "id": "swap",
           "label": "Swap it for a story",
-          "line": "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain.",
+          "line": "It all burned, and the mayor saved the ledger? Ha! That's worth a hat. Mind, it sulks in the rain.",
           "reward": {"itemId": "lost_hat", "xp": 5}
         },
         {

@@ -1,6 +1,6 @@
 # The faces of everyone who talks
 
-`python3 godot/tools/portraits/draw.py` draws all 78 into `godot/assets/ui/faces/` (needs Pillow); names after it (`draw.py maren bram-2`) draw only those. The game shows them through `Faces` (`scripts/faces.gd`): 3x in the talk box, 2x behind a counter and in the journal.
+`python3 godot/tools/portraits/draw.py` draws them all into `godot/assets/ui/faces/` (needs Pillow); names after it (`draw.py maren bram-2`) draw only those. The game shows them through `Faces` (`scripts/faces.gd`): 3x in the talk box, 2x behind a counter and in the journal.
 
 They are drawn in the hand of the hero's large portrait (`tools/doll_art.py`) and of the loading paintings: grown people of natural proportions, small eyes in the brow's shadow, flat tones on planes, long tapered folds, cloth in plant and earth dyes, one light from the upper left. The first set (2026-12-25) had heads forty rows high, wide grins and pink cheeks: the player found it childish.
 

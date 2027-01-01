@@ -12,7 +12,7 @@ const PIECE := "table_flour"
 ## The hours the ovens may be taken over, [from, to) over midnight.
 const HOURS := [20, 5]
 ## Where the hero comes out, and the camera stands for the breakfast.
-const OUT := Vector2i(91, 31)
+const OUT := Vector2i(90, 31)
 const VIEW := [92.5, 30.8]
 ## Who comes for their bread while it is told.
 const FIRST := ["innkeeper", "gudrun", "kid_pip"]
@@ -30,6 +30,7 @@ func layers() -> Dictionary[String, MapLayer]:
 
 func every_second(world: World) -> void:
 	_breakfast_due(world)
+	BakeryTable.shelter(world.view)
 
 
 func stepped(world: World) -> void:
@@ -47,7 +48,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	if world.map.id == "town" and BakeryTable.now() != "" and BakeryTable.cells().has_point(cell):
 		if BakeryTable.now() != "table" and Weather.rain_at(GameState.world.steps) > 0.0:
-			world.messages.flash(Text.t("(It's raining on the butter. Neither of them has noticed.)"))
+			world.messages.flash(Text.t("(Somebody has put a parasol up over them. They haven't noticed it, nor the rain.)"))
 			return true
 		world.messages.flash({
 			"table_asleep": Text.t("(They're asleep. The loaf is going down by itself, a little at a time.)"),
@@ -161,6 +162,9 @@ static func breakfast() -> Array:
 		table.merged({"piece": "table_shy"}),
 		{"kind": "fade", "to": "clear", "seconds": 0.8},
 	]
+	if Weather.rain_at(GameState.world.steps) > 0.0:
+		# Its pole behind their chairs.
+		out.insert(1, table.merged({"name": BakeryTable.PARASOL, "piece": BakeryTable.PARASOL, "cell": [at[0], at[1] - 0.25]}, true))
 	var t := 0.9
 	for i in lines.size():
 		out.append({"kind": "caption", "text": lines[i], "hold": 3.4, "t": t})

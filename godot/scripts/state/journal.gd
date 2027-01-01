@@ -141,6 +141,9 @@ static func chapter_title(step: Dictionary) -> String:
 ## the main story leads (or once it's told and nothing is followed), or the
 ## row of what the `crown` has waiting (CrownDay.lead).
 static func followed(progression: ProgressionState, settlement: SettlementState, items: Dictionary, crown := {}) -> String:
+	# A tale that waits for its morning keeps the bow, though the story leads today.
+	if not Tales.beat(progression.tracked.trim_prefix(Tales.KEY), GameState).is_empty():
+		return progression.tracked
 	var lead := Bearing.active(progression, settlement, items, {}, null, crown)
 	if lead.is_empty() or lead["main"]:
 		return STORY

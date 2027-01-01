@@ -1,0 +1,9 @@
+# The right hand's desk in the town hall (features/desk): its flows, as in tools/flows.txt.
+# E at the desk hears the two who wait there, a line each, and the first answer settles it: it is written down, and they make for the door.
+desk-hear | --map town_hall --at 16,5 --town-tier 2 --house-tier 1 --seen standing:1,standing:2 --day 2 --hour 9:00 --keys e,wait,e,wait,e,wait,1,wait,e,wait --wait 0.4 | open=none desk=nobody;.here.[0-2];.given.bucket:own;.laid.nothing | town story rooms
+# The morning after, nobody: E is what one finds on it.
+desk-empty | --map town_hall --at 16,5 --town-tier 2 --house-tier 1 --seen standing:1,standing:2,desk:bucket:own --day 3 --hour 9:00 --keys e --wait 0.4 | open=none desk=nobody;.here.0;.given.bucket:own;.laid.nothing | town story rooms
+# Before the village calls them its right hand there is no desk.
+desk-before | --map town_hall --at 16,5 --town-tier 2 --seen standing:1 --day 2 --hour 9:00 | desk= | town story rooms
+# Every quarrel settled leaves something out in the village.
+desk-village | --map town --at 31,16 --town-tier 2 --house-tier 1 --seen standing:1,standing:2 --desk rail:bench --day 3 --hour 9:00 | desk=.*laid.bucket_forge.school_slate.washing_1.beehive.signpost.bench_wide | town story

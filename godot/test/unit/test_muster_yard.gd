@@ -18,6 +18,8 @@ func test_paid_once_and_they_come() -> void:
 	state.settlement.town_tier = Town.MAX_TIER
 	state.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
 	state.pack.gold = int(Royal.work(Royal.YARD)["cost"])
+	assert_eq(Royal.order(Royal.YARD, state), "", "not before they are the boss of Pixelheim")
+	state.mark_seen(Crowning.CROWNED)
 	assert_eq(_recruits(state), 0, "nobody before the yard")
 	assert_ne(Royal.order(Royal.YARD, state), "")
 	assert_eq(state.pack.gold, 0)
