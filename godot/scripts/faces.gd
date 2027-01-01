@@ -16,6 +16,9 @@ const ART := "res://assets/ui/faces/%s.png"
 static func of(sprite: String, line := "", smiles := [], grave := []) -> Texture2D:
 	sprite = drawn_as(sprite)
 	var mood := ART % (sprite + ("-3" if line in grave else "-2"))
+	# Another look of somebody's (tilly_coat) has their face.
+	if not ResourceLoader.exists(ART % sprite):
+		sprite = sprite.get_slice("_", 0)
 	var path := mood if ("!" in line or line in smiles or line in grave) and ResourceLoader.exists(mood) else ART % sprite
 	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 

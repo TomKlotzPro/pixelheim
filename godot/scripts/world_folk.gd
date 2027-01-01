@@ -46,7 +46,7 @@ func folk_of(data: MapData) -> Array:
 
 func _living(map_id: String) -> Array:
 	var day := Gathering.day_of(GameState.world.steps)
-	var folk := on(map_id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day)
+	var folk := TaleLamp.placed(on(map_id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day), GameState)
 	# Someone out from the village to see a healed lamp (PIX-324).
 	var out_to_see := Lamps.visitors(Lamps.now(map_id), day)
 	if Company.walks_on(map_id, GameState.progression):

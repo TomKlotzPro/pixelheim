@@ -1,0 +1,178 @@
+{
+  "about": "A villager's tale, as tale_last_bucket.json says. Its `watch` is the night watched from the dark by the baker's cart (features/tale_lamp, NightWatch): `sights`, what the street does meanwhile, each from second `from` of it along `way` ([x, y] cells, then how long they stand there and the way they look), `look` their figures, `who` the villagers they are, out of the street meanwhile, `line` what one sees in it, `first` for the first night's. `words`: what the watch itself says.",
+  "id": "lamp",
+  "title": "Ten Past Nine",
+  "who": "tilly",
+  "when": [{"kind": "townTier", "tier": 4}],
+  "order": 70,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "tilly",
+      "lines": [
+        "The last lamp goes out. The one by the red house, where I live. Every night, at ten past nine.",
+        "It isn't the wind. The wind doesn't know what time it is.",
+        "I can't watch it. By then I'm at the other end of the street. ...Would you?"
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll watch it for you",
+          "line": "By the baker's cart, it's nice and dark. Look at EVERYTHING. I never have the time.",
+          "to": "watch"
+        },
+        {"id": "later", "label": "Not tonight", "line": "It'll go out tomorrow too. It's very reliable.", "to": ""}
+      ]
+    },
+    {
+      "id": "watch",
+      "do": "own",
+      "text": "Hide by the baker's cart before ten past nine at night",
+      "hint": "From eight in the evening, in the dark between the bread cart and the red house. Then keep still and look.",
+      "at": {"mapId": "town", "cell": [95, 29], "within": 1},
+      "hours": [20, 21.15]
+    },
+    {
+      "id": "climb",
+      "do": "own",
+      "text": "Have a word with the widow in the red house",
+      "hint": "The window was hers. She is up until eleven, and from half past five.",
+      "at": {"mapId": "town", "cell": [102, 30], "within": 1},
+      "lines": [
+        "Ah. You've seen it, then. It did the chandelier at the playhouse, thirty years. It's long, for a lamp.",
+        "She comes back to light it, you see. (There's a bowl on the table, with a plate over it.)",
+        "She never comes for the soup. She comes for the lamp.",
+        "You won't tell her. (It isn't quite a question.)"
+      ]
+    },
+    {
+      "id": "tell",
+      "do": "talk",
+      "with": "tilly",
+      "text": "Tell Tilly, or don't",
+      "hint": "She is about from five in the afternoon, and under that lamp a little after it goes out.",
+      "lines": ["Did you see it? Is it big? ...Is it SAD?"],
+      "choices": [
+        {
+          "id": "told",
+          "label": "It's the widow. There's soup.",
+          "line": "...I know. No other lamp goes out smelling of leeks. (She looks up at the window.) Don't tell her I know."
+        },
+        {
+          "id": "wind",
+          "label": "It was the wind",
+          "line": "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
+        }
+      ]
+    }
+  ],
+  "talk": {
+    "watch": {
+      "tilly": ["By the baker's cart. Before ten past nine. It's never late, so you can't be either."],
+      "perrine": ["Behind my cart, in the dark? Lean on the left wheel. The right one tells everybody."]
+    },
+    "climb": {"tilly": ["It went out! I ran all the way! Did you see it? ...You've got a face like a shut door."]}
+  },
+  "after": {
+    "tilly": ["I wanted somebody else to have seen it. It's too nice for only me.", "I've never once been late for that lamp. Don't tell anybody why."],
+    "settler_tomas": ["Somebody's taken a foot off Tilly's pole. It used to be shorter. I said so."],
+    "perrine": ["The widow takes two rolls of an evening now. I don't ask. I put in three."],
+    "auberon": ["The best exit in town is at ten past nine. One lamp, no words. I've taken notes."]
+  },
+  "kept": "The last lamp goes out at ten past nine, smelling of leeks, and somebody comes home to light it.",
+  "reward": {"xp": 160, "gold": 0, "item": ""},
+  "words": {
+    "sit": "Nine o'clock. You do your best to look like part of a cart.",
+    "missed": "The lamp is out, and you were looking the other way. So was the whole street, it turns out.",
+    "leeks": "It smells of wick, and of leeks.",
+    "late": "It has gone out and been lit again. Before ten past nine, tomorrow.",
+    "full": "Somebody has chalked on the cart, very small: GOOD EVENING, COURIER."
+  },
+  "sights": [
+    {
+      "id": "cat",
+      "first": true,
+      "from": 4,
+      "look": ["cat"],
+      "who": ["town_cat"],
+      "pace": 34,
+      "way": [[95, 36], [96, 33], [97, 31, 5, "left"], [96, 26], [97, 21]],
+      "line": "The cat. It stops and looks at you for some time. You are in its place."
+    },
+    {
+      "id": "couple",
+      "first": true,
+      "from": 15,
+      "look": ["crowd_draper", "crowd_reader"],
+      "pace": 26,
+      "way": [[96, 41], [96, 35, 6, "right"], [96, 26], [96, 20]],
+      "line": "Two people, not holding hands, very carefully."
+    },
+    {
+      "id": "auberon",
+      "first": true,
+      "from": 28,
+      "look": ["auberon"],
+      "who": ["auberon"],
+      "pace": 30,
+      "way": [[97, 20], [97, 26, 9, "down"], [97, 20]],
+      "bows": true,
+      "line": "Auberon, bowing to an empty street. He waits. He bows again."
+    },
+    {
+      "id": "mayor",
+      "first": true,
+      "from": 45,
+      "look": ["mayor"],
+      "pace": 24,
+      "way": [[78, 31], [83, 31, 4, "right"], [77, 31]],
+      "line": "The mayor, on tiptoe, in one boot. He hasn't seen you. You haven't seen him either."
+    },
+    {
+      "id": "children",
+      "from": 6,
+      "look": ["child", "child_alt"],
+      "who": ["kid_pip", "kid_nell"],
+      "pace": 44,
+      "way": [[86, 31], [94, 31, 3, "right"], [96, 27], [96, 20]],
+      "line": "Pip and Nell. They've been in bed since eight, so it can't be."
+    },
+    {
+      "id": "bram",
+      "from": 20,
+      "look": ["bram"],
+      "who": ["villager_bram"],
+      "pace": 24,
+      "way": [[97, 20], [97, 27, 5, "down"], [97, 33], [96, 40]],
+      "line": "Bram, with something round under his coat. He tells it they're nearly home."
+    },
+    {
+      "id": "osmund",
+      "from": 32,
+      "look": ["osmund"],
+      "who": ["osmund"],
+      "pace": 26,
+      "way": [[104, 21], [98, 21], [97, 25, 5, "down"], [97, 20]],
+      "line": "Osmund, following a trail of wet feet across town. They're his."
+    },
+    {
+      "id": "prudence",
+      "from": 8,
+      "look": ["prudence"],
+      "who": ["prudence"],
+      "pace": 18,
+      "way": [[97, 40], [97, 35, 3, "up"], [97, 32, 6, "up"], [97, 22]],
+      "line": "Prudence, counting the cobbles. She stops, and goes back for one."
+    },
+    {
+      "id": "gudrun",
+      "from": 40,
+      "look": ["gudrun"],
+      "who": ["gudrun"],
+      "pace": 28,
+      "way": [[84, 31], [91, 31, 6, "up"], [84, 31]],
+      "line": "Gudrun, holding her string up to the bakery in the dark. She tuts."
+    }
+  ]
+}

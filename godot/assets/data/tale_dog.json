@@ -1,0 +1,139 @@
+{
+  "about": "A villager's tale, as tale_last_bucket.json says. Its `nose` is run after the dog (features/tale_dog, DogRun): `things`, in the order he digs them up, each at a town `cell`, its `id` its piece of assets/world/tale_dog.png, `line` what it is, `owner` whose, `said` what they say to have it back (its `home` beat is done when all are). `den`: what its last hole says for good, once told. `words`: what the plate says of him. `shows`: once it is told, the one thing a day he has to show, at `spots` in turn.",
+  "id": "dog",
+  "title": "What the Dog Knows",
+  "who": "villager_ana",
+  "when": [{"kind": "townTier", "tier": 4}],
+  "order": 75,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "villager_ana",
+      "hours": [6, 18],
+      "lines": [
+        "I've knitted the dog nine coats. He's buried nine coats. And I've never once seen him cold.",
+        "He won't show ME where. He sits down and admires the view. ...He'd show you. He thinks you're wonderful."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll follow his nose", "line": "Here, a spare sleeve. Let him smell it. Then do as he does. Within reason.", "to": "nose"},
+        {"id": "later", "label": "Another day", "line": "He isn't going anywhere. Well, he is. But he comes back.", "to": ""}
+      ]
+    },
+    {
+      "id": "nose",
+      "do": "own",
+      "with": "town_dog",
+      "text": "Show the dog the sleeve and follow his nose",
+      "hint": "He is about the village from six to seven. If you fall behind he waits, and sighs."
+    },
+    {
+      "id": "home",
+      "do": "own",
+      "text": "Carry home what the dog dug up",
+      "hint": "The mayor's boot, Odo's receipt, Osmund's towel, Old Tomas's spectacles, Bram's whistle, Elder Maren's slipper."
+    },
+    {
+      "id": "den",
+      "do": "look",
+      "hours": [6, 19],
+      "at": {"mapId": "town", "cell": [57, 32]},
+      "text": "See what the dog is standing over",
+      "hint": "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day.",
+      "lines": [
+        "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days.",
+        "In the middle, asleep, somebody very small who isn't a dog."
+      ]
+    },
+    {
+      "id": "tell",
+      "do": "talk",
+      "with": "villager_ana",
+      "text": "Tell Ana where her nine coats are",
+      "hint": "She'll want to know whether they fit.",
+      "lines": [
+        "All NINE? Round a kitten? (She looks down the road for some time.) So he wasn't ever cold.",
+        "He could have said. ...No. He did say, didn't he. Nine times. (She is already counting stitches.) How small, would you say?"
+      ]
+    }
+  ],
+  "talk": {
+    "nose": {"villager_ana": ["Let him smell the sleeve, then keep up. If he sits down and looks at the view, you're getting warm."]},
+    "home": {"villager_ana": ["A boot, a towel and a receipt? I only make COATS. ...He's been running a whole shop down there."]},
+    "den": {"villager_ana": ["He's stood in one place since this morning. He's never stood in one place. Go and see?"]}
+  },
+  "after": {
+    "villager_ana": [
+      "The tenth has four sleeves and no patience. It's for the small one.",
+      "He dug the tenth up, showed it to me, and put it back. I think that was thank you."
+    ],
+    "mayor": ["Should a second boot ever come to light, I was never without it."]
+  },
+  "kept": "The dog was never cold. Ana knits in two sizes now.",
+  "reward": {"xp": 160, "gold": 0, "item": ""},
+  "things": [
+    {
+      "id": "whistle",
+      "cell": [52, 29],
+      "line": "A whistle, with some of a biscuit in it.",
+      "owner": "villager_bram",
+      "said": "My whistle! I've been shouting PEEP since spring. Nobody salutes a peep."
+    },
+    {
+      "id": "receipt",
+      "cell": [63, 18],
+      "line": "A receipt, in a frame. Somebody was proud of it.",
+      "owner": "shopkeeper",
+      "said": "My first sale! I told everybody it was stolen. I put the prices up, for the grief. (He coughs.) I'll look into that."
+    },
+    {
+      "id": "boot",
+      "cell": [64, 23],
+      "line": "A boot, a very good one. The left.",
+      "owner": "mayor",
+      "said": "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the dog, very slightly.)"
+    },
+    {
+      "id": "glasses",
+      "cell": [84, 24],
+      "line": "A pair of spectacles, looking up at you.",
+      "owner": "settler_tomas",
+      "said": "So THAT'S it. I thought they'd been building everything further away."
+    },
+    {
+      "id": "towel",
+      "cell": [63, 29],
+      "line": "A towel. OSMUND'S, it says. It has said so to a lot of people.",
+      "owner": "osmund",
+      "said": "Two hundred and twelve! (He folds her up.) I never gave away her hook."
+    },
+    {
+      "id": "slipper",
+      "cell": [56, 27],
+      "line": "A slipper, chewed with respect.",
+      "owner": "elder",
+      "said": "He took it the night of the fire. I thought it had gone with the rest. (She holds it for some time.) Good dog."
+    }
+  ],
+  "den": {
+    "after": [
+      "(Asleep, in nine coats. One ear is not.)",
+      "(It opens one eye. You are not the dog. It shuts it again.)",
+      "(There is a tenth coat. It has been tried on, and sat on.)"
+    ]
+  },
+  "words": {
+    "smells": "He smells the sleeve. You can see him think.",
+    "waits": "He stops, looks back at you, and sighs.",
+    "all": "He looks at the six holes, and at you. The rest is carrying."
+  },
+  "spots": [[65, 28], [84, 24], [64, 23]],
+  "shows": [
+    "A bone. It's last year's. He is astonished.",
+    "A very good stick. He'd like it put back.",
+    "A button off your own coat. You hadn't noticed. He had.",
+    "Nothing. He looks in the hole, then at you. It was here yesterday.",
+    "A carrot, left with some care, where the rabbits come.",
+    "A boot, a very good one. The right."
+  ]
+}
