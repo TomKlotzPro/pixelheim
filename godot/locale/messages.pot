@@ -345,7 +345,7 @@ msgid "Hilda has found the mattress"
 msgstr ""
 
 #: assets/data/afternoons.json
-msgid "Hilda strikes twice, then it's your turn: press E on the third beat."
+msgid "Hilda strikes twice, then it's your turn: press E as your hammer is at the top."
 msgstr ""
 
 #: assets/data/afternoons.json
@@ -797,6 +797,10 @@ msgid "Play Vex's bottles by the cottage"
 msgstr ""
 
 #: assets/data/afternoons.json
+msgid "Press E by each of the three: Bram tastes it. Then press E by the best one: it gets the crown."
+msgstr ""
+
+#: assets/data/afternoons.json
 msgid "Prudence says a paw will do. The cat says nothing. We need a ruling. Or a fish."
 msgstr ""
 
@@ -989,10 +993,6 @@ msgid "Stand between the goose and the visitors"
 msgstr ""
 
 #: assets/data/afternoons.json
-msgid "Stand by a cheese and press E: Bram tastes it. Press E again to crown it."
-msgstr ""
-
-#: assets/data/afternoons.json
 msgid "Stand in the gap to send furniture home. Step aside for a burden."
 msgstr ""
 
@@ -1042,6 +1042,10 @@ msgstr ""
 
 #: assets/data/afternoons.json
 msgid "That one? (He swallows.) ...A brave choice. It's mostly candle. I'll finish it, so nobody else has to."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "That was the good leg, too."
 msgstr ""
 
 #: assets/data/afternoons.json
@@ -33037,7 +33041,7 @@ msgid "He stands up straight. He is taller than anybody remembered."
 msgstr ""
 
 #: assets/data/story.json
-msgid "He takes it. Something grey goes off his shoulder, and off yours, and there isn't any more of it."
+msgid "He takes it. Something grey goes from over his head, and from over yours, and that is the end of it."
 msgstr ""
 
 #: assets/data/story.json
@@ -34877,11 +34881,19 @@ msgid "Hide and seek? You count."
 msgstr ""
 
 #: assets/data/tale_den.json
+msgid "His blanket's come off. I can't, I'm GUARDING."
+msgstr ""
+
+#: assets/data/tale_den.json
 msgid "Hop! Pale ones only!"
 msgstr ""
 
 #: assets/data/tale_den.json
 msgid "How did you SEE me?"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I SAW that!"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -35053,6 +35065,14 @@ msgid "She's gone back. She'll remember, though."
 msgstr ""
 
 #: assets/data/tale_den.json
+msgid "Shhh! Guards don't chat."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Shhh. I'm watching."
+msgstr ""
+
+#: assets/data/tale_den.json
 msgid "Somebody put a blanket on us. It wasn't Pip. He was asleep. I checked."
 msgstr ""
 
@@ -35089,6 +35109,10 @@ msgid "Then you marry the goose. That's the rule. It's always been the rule."
 msgstr ""
 
 #: assets/data/tale_den.json
+msgid "Third trial! The goose. Tonight."
+msgstr ""
+
+#: assets/data/tale_den.json
 msgid "Third trial. One feather, from right beside her. Not after bedtime. ...It's always after bedtime. Go when it's dark."
 msgstr ""
 
@@ -35102,6 +35126,14 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "Who's been at the goose? She's one feather short, and she's looking at ME."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You LOOKED! That's the goose AGAIN."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You LOOKED. So you marry the goose. Tonight."
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -35965,6 +35997,22 @@ msgid "Here, a spare sleeve. Let him smell it. Then do as he does. Within reason
 msgstr ""
 
 #: assets/data/tale_dog.json
+msgid "I blew it once this morning. Pip saluted. So did the baker. I'm saving it now."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "I can see who I've been talking to all summer. One of them was a barrel. We're still friends."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "I leave the slipper out for him at night. He brings it back every morning. He's the best lodger I've had."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "I looked into it. The prices are down again. Grief only goes so far."
+msgstr ""
+
+#: assets/data/tale_dog.json
 msgid "I'll follow his nose"
 msgstr ""
 
@@ -35985,7 +36033,7 @@ msgid "My first sale! I told everybody it was stolen. I put the prices up, for t
 msgstr ""
 
 #: assets/data/tale_dog.json
-msgid "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the dog, very slightly.)"
+msgid "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the boot, very slightly.)"
 msgstr ""
 
 #: assets/data/tale_dog.json
@@ -35998,6 +36046,10 @@ msgstr ""
 
 #: assets/data/tale_dog.json
 msgid "Nothing. He looks in the hole, then at you. It was here yesterday."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Osmund's towel, the mayor's boot, Bram's whistle, Odo's receipt, Tomas's spectacles, Maren's slipper. The dog comes too."
 msgstr ""
 
 #: assets/data/tale_dog.json
@@ -36029,15 +36081,15 @@ msgid "The dog was never cold. Ana knits in two sizes now."
 msgstr ""
 
 #: assets/data/tale_dog.json
-msgid "The mayor's boot, Odo's receipt, Osmund's towel, Old Tomas's spectacles, Bram's whistle, Elder Maren's slipper."
-msgstr ""
-
-#: assets/data/tale_dog.json
 msgid "The tenth has four sleeves and no patience. It's for the small one."
 msgstr ""
 
 #: assets/data/tale_dog.json
 msgid "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Two hundred and twelve is back on her hook. The others are asking her where she went."
 msgstr ""
 
 #: assets/data/tale_dog.json
@@ -36793,14 +36845,6 @@ msgid "Gudrun: Not on my own sill. It's just been levelled."
 msgstr ""
 
 #: assets/data/tale_geraniums.json
-msgid "Gudrun: Stand still. You're leaning on the air."
-msgstr ""
-
-#: assets/data/tale_geraniums.json
-msgid "Gudrun: There. The string's straight. It's never the string."
-msgstr ""
-
-#: assets/data/tale_geraniums.json
 msgid "Hang Gudrun's string on the blue house"
 msgstr ""
 
@@ -37041,6 +37085,10 @@ msgid "Sorry, that was my back."
 msgstr ""
 
 #: assets/data/tale_geraniums.json
+msgid "Stand still. You're leaning on the air."
+msgstr ""
+
+#: assets/data/tale_geraniums.json
 msgid "Stands very straight. Can't look at those who don't."
 msgstr ""
 
@@ -37114,6 +37162,10 @@ msgstr ""
 
 #: assets/data/tale_geraniums.json
 msgid "There's another one who ought to see the world. Nobody has said so yet. I hoped you might."
+msgstr ""
+
+#: assets/data/tale_geraniums.json
+msgid "There. The string's straight. It's never the string."
 msgstr ""
 
 #: assets/data/tale_geraniums.json
@@ -37229,15 +37281,15 @@ msgid "(She holds it a long while.) I was nineteen. I only wanted the one bucket
 msgstr ""
 
 #: assets/data/tale_hessa.json
-msgid "(She turns round. She counts the buckets.) ...They're all there. Then why am I shouting?"
-msgstr ""
-
-#: assets/data/tale_hessa.json
 msgid "...Blue. I've worked in blue all week. Then what was RED?"
 msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "...I'm eight. (He counts on his fingers.) I'm EIGHT! Then who's been waiting?"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "...I've never lent a bucket in my life. I charge for the water. Then why am I shouting?"
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37269,7 +37321,11 @@ msgid "An empty jar, a slip of paper, a pen. What would you like to put down?"
 msgstr ""
 
 #: assets/data/tale_hessa.json
-msgid "And nobody ever gave me back my bucket! (All her buckets are on their hooks behind her.)"
+msgid "And nobody ever gave me back my BUCKET! (She has never lent one. She isn't the lending sort.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "And not so much as a sorry."
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37293,11 +37349,23 @@ msgid "Fifty years of creases, child. Of course they're mine."
 msgstr ""
 
 #: assets/data/tale_hessa.json
-msgid "Flew, did it? It's out of practice. It'll need a rest soon."
+msgid "Fifty years."
 msgstr ""
 
 #: assets/data/tale_hessa.json
-msgid "Go down under Hessa's rug, and look behind the last shelf"
+msgid "Find it again, back up by the shrine"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Find it again, in the street of shops"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Find who's cross for somebody else"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Flew, did it? It's out of practice. It'll need a rest soon."
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37306,10 +37374,6 @@ msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "He has nineteen down there. They're all about the hedge. Not one is about a bucket."
-msgstr ""
-
-#: assets/data/tale_hessa.json
-msgid "Hear out whoever is cross, and tell the one whose grudge isn't theirs"
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37322,6 +37386,10 @@ msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "Hm. You're the first who hasn't said it looks nicer."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Hmph."
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37357,19 +37425,11 @@ msgid "It IS mine! It was my best secret!"
 msgstr ""
 
 #: assets/data/tale_hessa.json
-msgid "It has flown again: find who is cross about what can't be theirs"
-msgstr ""
-
-#: assets/data/tale_hessa.json
-msgid "It has flown to somebody else: find who is cross about what can't be theirs"
-msgstr ""
-
-#: assets/data/tale_hessa.json
-msgid "It sits on you now: tell Old Hessa whose grudge it is"
-msgstr ""
-
-#: assets/data/tale_hessa.json
 msgid "It was RED! (She looks at the wool in her hands. It is blue. So is all the rest.)"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "It was RED."
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37382,6 +37442,10 @@ msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "Listen for what can't be theirs. Then tell it so. They hate being noticed."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Look behind the last shelf, under the rug"
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37405,6 +37469,10 @@ msgid "Nothing today"
 msgstr ""
 
 #: assets/data/tale_hessa.json
+msgid "ONE bucket."
+msgstr ""
+
+#: assets/data/tale_hessa.json
 msgid "Old Hessa gave Old Tomas his bucket back. She had said tomorrow."
 msgstr ""
 
@@ -37414,6 +37482,10 @@ msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "Old Tomas's"
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "People LEND things."
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37438,6 +37510,10 @@ msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "So it's out. It'll be sitting on somebody, and they'll be cross about a thing that never happened to them."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "So not that one. A red bucket, fifty years ago. Whose?"
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37466,6 +37542,10 @@ msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "Take your time. It has."
+msgstr ""
+
+#: assets/data/tale_hessa.json
+msgid "Tell Old Hessa whose grudge it is"
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37505,7 +37585,7 @@ msgid "They've ironed my shawl. I never asked. I had those creases just as I lik
 msgstr ""
 
 #: assets/data/tale_hessa.json
-msgid "Three people are cross, a grey sulk on each. Two have their reasons. The third is cross about what can't be theirs."
+msgid "Three people are cross, a small grey cloud over each. Two have their reasons. The third is cross about what can't be theirs."
 msgstr ""
 
 #: assets/data/tale_hessa.json
@@ -37549,7 +37629,7 @@ msgid "...I know. No other lamp goes out smelling of leeks. (She looks up at the
 msgstr ""
 
 #: assets/data/tale_lamp.json
-msgid "Ah. You've seen it, then. It did the chandelier at the playhouse, thirty years. It's long, for a lamp."
+msgid "Ah. You've seen my snuffer, then. Thirty years it did the chandelier at the playhouse. It's a little long, for a lamp."
 msgstr ""
 
 #: assets/data/tale_lamp.json
@@ -37577,7 +37657,7 @@ msgid "Did you see it? Is it big? ...Is it SAD?"
 msgstr ""
 
 #: assets/data/tale_lamp.json
-msgid "From eight in the evening, in the dark between the bread cart and the red house. Then keep still and look."
+msgid "From half past five to ten past nine, in the dark between the bread cart and the red house. Then keep still and look."
 msgstr ""
 
 #: assets/data/tale_lamp.json
@@ -37589,7 +37669,7 @@ msgid "Have a word with the widow in the red house"
 msgstr ""
 
 #: assets/data/tale_lamp.json
-msgid "Hide by the baker's cart before ten past nine at night"
+msgid "Hide by the baker's cart of an evening"
 msgstr ""
 
 #: assets/data/tale_lamp.json
@@ -37717,15 +37797,23 @@ msgid "Two people, not holding hands, very carefully."
 msgstr ""
 
 #: assets/data/tale_lamp.json
+msgid "Two shadows at one table. Somebody has taken the plate off the bowl."
+msgstr ""
+
+#: assets/data/tale_lamp.json
 msgid "You won't tell her. (It isn't quite a question.)"
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
-msgid "Find the spring on the mountain road and look at it properly"
+msgid "Find the spring, on the mountain road"
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
 msgid "Forty years I carried this village's water. Uphill full, downhill empty. I never asked it where it came from."
+msgstr ""
+
+#: assets/data/tale_last_bucket.json
+msgid "Good morning."
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
@@ -37745,7 +37833,7 @@ msgid "In no hurry, you say. Well. One of us had to be."
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
-msgid "It comes out of the rock no thicker than a wrist, and in no hurry at all. You say good morning. It feels right."
+msgid "It comes out of the rock no thicker than a wrist, and in no hurry at all. It gurgles. You take that for a good morning."
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
@@ -37769,7 +37857,7 @@ msgid "Tell Old Tomas what you saw"
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
-msgid "That's all of it? A wrist? Forty years I bowed my back to a WRIST? (He sits down. He is smiling.)"
+msgid "That's all of it? A wrist? Forty years I bowed my back to a WRIST? (He looks at his two hands. He is smiling.)"
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
@@ -41820,6 +41908,10 @@ msgstr ""
 msgid "That's a cheese, all right."
 msgstr ""
 
+#: scripts/features/afternoon/plays/pick.gd
+msgid "Which of the three gets the crown?"
+msgstr ""
+
 #: scripts/features/afternoon/plays/rope.gd
 msgid "In your own time."
 msgstr ""
@@ -42357,7 +42449,7 @@ msgid "later"
 msgstr ""
 
 #: scripts/features/tale_bakery/feature.gd
-msgid "(It's raining on the butter. Neither of them has noticed.)"
+msgid "(Somebody has put a parasol up over them. They haven't noticed it, nor the rain.)"
 msgstr ""
 
 #: scripts/features/tale_bakery/feature.gd
@@ -42402,6 +42494,10 @@ msgstr ""
 
 #: scripts/features/tale_bakery/feature.gd
 msgid "Wait for eight, and bake"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "%s: %s"
 msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
@@ -42458,6 +42554,10 @@ msgstr ""
 
 #: scripts/features/tale_cheese/cheese_chase.gd
 msgid "Nine paces. Exactly ni- TEN!"
+msgstr ""
+
+#: scripts/features/tale_cheese/cheese_chase.gd
+msgid "One! Two-"
 msgstr ""
 
 #: scripts/features/tale_cheese/cheese_chase.gd
@@ -42552,12 +42652,24 @@ msgstr ""
 msgid "{key:interact}  next      Esc  leave"
 msgstr ""
 
+#: scripts/features/tale_den/eyelids.gd
+msgid "peek"
+msgstr ""
+
+#: scripts/features/tale_den/eyelids.gd
+msgid "{key:interact}  peek"
+msgstr ""
+
 #: scripts/features/tale_duet/duet_scene.gd
 msgid "Auberon: %s"
 msgstr ""
 
 #: scripts/features/tale_duet/duet_scene.gd
 msgid "Gudrun: %s"
+msgstr ""
+
+#: scripts/features/tale_duet/duet_scene.gd
+msgid "pull"
 msgstr ""
 
 #: scripts/features/tale_geraniums/push_scene.gd
@@ -42569,7 +42681,11 @@ msgid "Fair enough. I'd be cross too"
 msgstr ""
 
 #: scripts/features/tale_hessa/feature.gd
-msgid "It has settled on your shoulder. You are suddenly very cross about a bucket."
+msgid "I came about something else"
+msgstr ""
+
+#: scripts/features/tale_hessa/feature.gd
+msgid "It has settled over you. You are suddenly very cross about a bucket."
 msgstr ""
 
 #: scripts/features/tale_hessa/feature.gd
@@ -42577,7 +42693,7 @@ msgid "Something under a cloth, behind everything else. Somebody didn't want to 
 msgstr ""
 
 #: scripts/features/tale_hessa/feature.gd
-msgid "That isn't yours to be cross about"
+msgid "That grudge is somebody else's"
 msgstr ""
 
 #: scripts/features/tale_lamp/feature.gd
@@ -42738,10 +42854,6 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "%s into %s"
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "%s: %s"
 msgstr ""
 
 #: scripts/home_screen.gd
