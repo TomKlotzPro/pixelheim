@@ -310,15 +310,15 @@ func come_home(quiet := false) -> Array[String]:
 	return said
 
 
-## The age the town builds next, opened by the story (PIX-253 step 5: the
-## Village, as Old Pell comes home with the ingot): its asks all met,
-## nothing of it built yet, and words for it (town.json `opens`), so the
-## town's tour ends at the board saying so - or as the age before it is
-## finished, for a hero who brought Pell home first. Nothing once any of it
-## is built.
+## The age the town builds next, its thanks all there, whatever brought them
+## (Old Pell home with the ingot, a letter handed over): nothing of it built
+## yet, and words for it (town.json `opens`), so the town's tour ends at the
+## board saying so - or as the age before it is finished, for a hero whose
+## thanks came first. Once: nothing when it has been told (Stage.play_reveals
+## keeps it in the story ledger), or any of it is built.
 func note_age_open() -> void:
 	var tier_number := Town.current_age(owner.settlement)
-	if tier_number <= 0 or not Town.age(tier_number).has("opens"):
+	if tier_number <= 0 or not Town.age(tier_number).has("opens") or owner.has_seen("opens:%d" % tier_number):
 		return
 	if not Town.age_blockers(tier_number, owner.progression, owner.settlement).is_empty():
 		return

@@ -19,6 +19,13 @@
           "line": "Five letters I never dared post, and you carried every one. There's nothing left in the tin but buttons. ...I still open it."
         },
         {
+          "id": "story_waits",
+          "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "townTier", "tier": 2}],
+          "until": {"kind": "delivered", "questId": "letter_aske"},
+          "alone": true,
+          "line": "(She taps your satchel.) Something of mine in there, still. It's waited fifty years, courier. It can wait for your supper. I only like to know it's dry."
+        },
+        {
           "id": "standing_4_elder",
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
           "line": "Boss, is it? I remember you in the smoke. Sit down, your soup's getting cold.",
@@ -2410,6 +2417,12 @@
       "name": "Sergeant Ulla",
       "once": [
         {
+          "id": "vouched_ulla",
+          "when": [{"kind": "seen", "sceneId": "standing:2"}],
+          "until": {"kind": "delivered", "questId": "letter_hale"},
+          "line": "So you're the right hand. He wrote me four pages about you. I wrote back one word. It took me an hour to choose it."
+        },
+        {
           "id": "watch_ulla",
           "when": [{"kind": "hunted", "named": "hollow_captain"}],
           "line": "My wardens write that seven lamps burn in the keep, every night. Nobody lives there. I had them count twice. Then I had them salute."
@@ -2524,7 +2537,7 @@
       },
       "meetLines": [
         "Liane paid me to keep her lamp oil dry and her door shut. Fifty years on, I'm still doing it. Nobody told me to stop.",
-        "She built the observatory over the old ice cave. Said the cold kept her glass true.",
+        "It isn't locked. She only said shut. It's built over the old ice cave, the cold kept her glass true.",
         "Her sledge is still down there. The brakes were my idea. She took them off."
       ],
       "townLines": [

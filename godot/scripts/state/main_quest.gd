@@ -145,13 +145,24 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 
 
 ## The step to do next, or {} when the story is done; without `errands`, the
-## next the story can't go on without.
+## next the story can't go on without. One put off may have other words by then
+## (`late`: Maren's house stands again, and her tin is still to come out of it).
 static func next_step(progression: ProgressionState, settlement: SettlementState, errands := true) -> Dictionary:
 	var all := steps()
 	for index in range(_furthest(all, progression, settlement) + 1, all.size()):
-		if (errands or not all[index].get("optional", false)) and not is_met(all[index], progression, settlement):
-			return all[index]
+		if (errands and not _too_soon(all[index], progression, settlement) or not all[index].get("optional", false)) and not is_met(all[index], progression, settlement):
+			var late: Dictionary = all[index].get("late", {})
+			return all[index].merged(late, true) if not late.is_empty() and _holds(late["once"], progression, settlement) else all[index]
 	return {}
+
+
+## Whether an errand asks for a work that isn't on the board yet: the village's
+## age comes when it comes, and the story goes on without.
+static func _too_soon(step: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
+	if step["when"]["kind"] != "project":
+		return false
+	var age := Town.age_of(step["when"]["projectId"])
+	return age > Town.current_age(settlement) or not Town.age_blockers(age, progression, settlement).is_empty()
 
 
 ## The chapter a hero is in: 0 on the Night of Ash, one past the last once the

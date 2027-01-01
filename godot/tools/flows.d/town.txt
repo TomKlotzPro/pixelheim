@@ -118,3 +118,8 @@ square-market | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,
 square-both | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay --day 6 festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade
 square-dusk | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_home --day 6 dusk --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade
 flowerbed-through | --map town --town-tier 4 --at 17,8 --walk r | map=town cell=\(18, 8\) | town
+# The village's next age, opened by small work done in it: Ola's reply handed to
+# Bram on the square is the thank-you that was missing, and whoever is about
+# comes round the board there and then. By night nobody is: it waits.
+age-by-a-letter | --map town --town-tier 1 --day 3 --hour 11:00 --thanks load:15 --post club_ola_reply --keys e,e,e --wait 4 --lang en | open=reveal_screen tour=People came to say thank you.* | town post
+age-by-night | --map town --town-tier 1 --day 3 --hour 23:00 --thanks load:16 --post club_ola_reply --keys e,e,e --wait 4 --lang en | open=none thanks=20 .* | town post night

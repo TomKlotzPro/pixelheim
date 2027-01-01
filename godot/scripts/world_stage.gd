@@ -325,6 +325,11 @@ const PETALS: Array[Color] = [Color("f3e4d3"), Color("dfa09c"), Color("bd5d55"),
 ## A building's stop on the tour looks a little below its middle (PIX-264),
 ## so it stands above its name and what it brings rather than behind them.
 const BUILDING_FRAMING := Vector2(0, 24)
+## Where those who came to say thank you stand round the hero, in cells, before
+## the board.
+const THANKFUL: Array[Vector2i] = [
+	Vector2i(-2, 0), Vector2i(2, 0), Vector2i(-3, 1), Vector2i(3, 1), Vector2i(-1, 2), Vector2i(1, 2), Vector2i(-2, 1), Vector2i(2, 1),
+]
 ## A tall house's top is this far over the middle of the view.
 const TOWERS_SEEN := 128.0
 ## The castle's foot is this far under the middle of the view, seen from far.
@@ -448,6 +453,8 @@ func play_reveals(redraws := false) -> void:
 	if world.map.id != "town" or not world.is_inside_tree():
 		return
 	if not world.harness:
+		if _square_is_free():
+			GameState.holdings.note_age_open()
 		note_standing()
 		note_crowning()
 		note_country()
@@ -542,17 +549,20 @@ func play_reveals(redraws := false) -> void:
 					if home.has("hero"):
 						stops[-1]["hero"] = MapView.center(Vector2i(int(home["hero"]["x"]), int(home["hero"]["y"])))
 			"opens":
-				# The next age stands open (PIX-253 step 5: the Village, as
-				# Old Pell comes home): the board says what it asks.
+				# The next age stands open: whoever came to say thank you is
+				# round the board, which says what it asks.
 				var opens: Dictionary = Town.age(int(key)).get("opens", {})
 				if not opens.is_empty():
+					GameState.mark_seen(entry)
+					var before := MapView.center(Town.project_board() + Vector2i(0, 2))
 					stops.append({
 						"at": MapView.center(Town.project_board()), "line": String(opens["line"]),
-						"detail": String(opens.get("detail", "")),
+						"detail": String(opens.get("detail", "")), "hero": before, "view": before + Vector2(0, MapView.TILE), "hail": true,
+						"crowd": THANKFUL.map(func(off: Vector2i) -> Vector2: return before + Vector2(off * MapView.TILE)),
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
+	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("--thanks") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		# No tour to change the town: it is drawn again all the same.
 		if redraws:
@@ -564,6 +574,17 @@ func play_reveals(redraws := false) -> void:
 	tour.redraws = redraws
 	tour.on_done = done
 	world.add_child(tour)
+
+
+## The village's next age, opened by what the hero has just done in it (a letter
+## handed over), is told there and then: once the talk is over, by day, with
+## nothing after them. Done anywhere else, it waits for them to walk in.
+func tell_age_open() -> void:
+	if world.map.id != "town" or world.crossing.passing or world.foes.in_fight() or not _square_is_free():
+		return
+	GameState.holdings.note_age_open()
+	if GameState.reveals.any(func(entry: String) -> bool: return entry.begins_with("opens:")):
+		play_reveals()
 
 
 ## The village has a new name for the courier (Standing): told last on the

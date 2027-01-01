@@ -128,6 +128,32 @@ func test_a_grown_town_never_skips_the_mountain() -> void:
 	assert_eq(_next(), "confession")
 
 
+## Maren's tin left until her house stands again: its step has words for that.
+func test_the_tin_left_until_her_house_stands() -> void:
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
+	assert_string_contains(MainQuest.next_step(state.progression, state.settlement)["text"], "what's left of her house")
+	state.settlement.projects.assign(["the_inn"])
+	assert_eq(_next(), "tin")
+	assert_string_contains(MainQuest.next_step(state.progression, state.settlement)["text"], "tin box")
+
+
+## The lamps are asked for while the board has them: not before the village's
+## age is open, however far the story is, nor once they stand.
+func test_the_lamps_wait_for_the_villages_age() -> void:
+	for quest_id: String in ["letter_wenna", "letter_pell"]:
+		state.progression.quests[quest_id] = {"progress": 1, "done": true}
+	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
+	state.progression.story_seen.append_array(["maren_tam", "maren_ingot"])
+	state.settlement.settlers.append("coast_wenna")
+	assert_eq(_next(), "letter_hale", "the Hamlet isn't built: the board has no lamps")
+	state.settlement.projects.assign(Town.projects_through(1))
+	state.settlement.town_tier = 1
+	state.settlement.thanks["load"] = 20
+	assert_eq(_next(), "lamps", "twenty thanks: the Village can have them")
+	state.settlement.projects.assign(Town.projects_through(2))
+	assert_eq(_next(), "letter_hale", "the age came first")
+
+
 ## The Night of Bells (PIX-253 step 9): the run home, then its beats one
 ## after another as the night runs past them, then home: Morvax's choice
 ## (step 10), and once it's made the story is told.

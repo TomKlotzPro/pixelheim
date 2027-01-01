@@ -49,12 +49,16 @@ static func unanswered(named: String, progression: ProgressionState) -> bool:
 
 
 ## What the captain does as he stands down: what `lines` say, and before he is
-## given Maren's, his register, where all of it has been answered.
+## given Maren's, his register, where all of it has been answered. Who came down
+## before her letter reached Greyhold has no line of hers to read him, and finds
+## one (`unwritten`).
 static func signed(named: String, lines: Array, progression: ProgressionState) -> Array:
-	if not unanswered(named, progression):
-		return lines
 	var out := lines.duplicate()
-	out.insert(1, doc()["signs"])
+	if named == String(doc()["named"]) and not progression.quests.get("letter_hale", {}).get("done", false):
+		for i in (doc()["unwritten"] as Array).size():
+			out[i + 1] = doc()["unwritten"][i]
+	if unanswered(named, progression):
+		out.insert(1, doc()["signs"])
 	return out
 
 

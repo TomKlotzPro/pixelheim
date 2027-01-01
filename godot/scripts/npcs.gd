@@ -193,7 +193,8 @@ static func known_piece(npc: Dictionary, gear: Array[Dictionary], seen: Array[St
 ## What `npc` has yet to say once (npcs.json `once`, in its order): the first
 ## entry not said (`seen`, the story ledger, holds its said_id) whose every
 ## `when` is `met` and whose `until` isn't - Bram on what he saw under the
-## beam, and everyone's word on what the hero did once the story is told.
+## beam, and everyone's word on what the hero did once the story is told. One said
+## `alone` has nothing after it (Maren on her letters, which can wait).
 static func once_line(npc: Dictionary, seen: Array[String], met: Callable) -> Dictionary:
 	for entry: Dictionary in npc.get("once", []):
 		if said_id(entry["id"]) not in seen and entry["when"].all(met) and not (entry.has("until") and met.call(entry["until"])):
