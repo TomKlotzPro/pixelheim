@@ -9,6 +9,8 @@ mercy-robbed | --map overworld --at 80,46 --town-tier 4 --day 3 --hour 11:00 --l
 mercy-blow | --map overworld --at 40,15 --town-tier 4 --day 3 --hour 11:00 --level 8 --begs orc --keys wait,wait,wait,wait,space,wait --wait 0.5 | open=none mercy=dob:felled.* | combat
 # Robbed, he is back from the next day, and not alone.
 mercy-back | --map overworld --at 74,58 --town-tier 4 --day 3 --hour 11:00 --level 8 --mercy crumb:robbed --wait 16 | mercy=crumb:robbed.*; crumb back with 2.* | combat story
+# Beaten again, he has had his say and runs for good.
+mercy-off | --map overworld --at 80,46 --town-tier 4 --day 3 --hour 11:00 --level 8 --mercy crumb:robbed --begs crumb --wait 0.3 --lang en | open=none mercy=crumb:robbed.*; crumb off.* | combat story
 # Let go, it stands by the road from the next day with a word about the orcs.
 mercy-wayside | --map overworld --at 46,33 --town-tier 4 --day 3 --hour 11:00 alone --mercy crumb:go --keys s,e,wait --wait 0.5 --lang en | open=dialogue_box mercy=crumb:go:about said=It's you! Listen\..* | story field
 # An orc in Mabel's kitchen.

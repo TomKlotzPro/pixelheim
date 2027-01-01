@@ -208,7 +208,8 @@ func before_first_map(flags: HarnessFlags) -> void:
 	Mercy.note(GameState)
 
 
-## The last of a band of `--begs <kind>` beside the hero, struck low: it gives up.
+## The last of a band of `--begs <kind>` beside the hero, struck low: it gives up; or
+## `--begs crumb`, robbed, come back, and beaten again.
 func step_begs(h: Harness) -> void:
 	var world: World = h.world
 	var at := world.player_cell
@@ -216,7 +217,11 @@ func step_begs(h: Harness) -> void:
 		if world.map.is_walkable(world.player_cell + side):
 			at = world.player_cell + side
 			break
-	var foe: Enemy = world.foes.spawn_enemy(h.flags.value("--begs"), at, world.map.region_at(at), "begs")
+	var asked := h.flags.value("--begs")
+	var back := Mercy.one(asked)
+	var foe: Enemy = world.foes.spawn_enemy(asked if back.is_empty() else back["kinds"][0], at, world.map.region_at(at), "begs")
+	if not back.is_empty():
+		foe.set_meta(&"robbed", asked)
 	world.foes.pack_alive["begs"] = 1
 	await h.get_tree().physics_frame
 	foe.notice()
@@ -239,6 +244,8 @@ func field_mercy(report: HarnessReport) -> String:
 	for mob: Enemy in report.world.get_tree().get_nodes_in_group("mobs"):
 		if mob.has_meta(&"mercy"):
 			said.append("%s %s" % [mob.get_meta(&"mercy"), "gone" if mob.dying else "off" if mob.flight.for_good else "begs" if mob.state == EnemyState.YIELD else mob.mode])
+		elif mob.has_meta(&"robbed") and mob.flight.for_good:
+			said.append("%s off" % mob.get_meta(&"robbed"))
 		elif mob.has_meta(&"robbed"):
 			said.append("%s back with %d" % [mob.get_meta(&"robbed"), report.world.get_tree().get_nodes_in_group("mobs").filter(func(one: Enemy) -> bool: return one != mob and one.woken and not one.dying).size()])
 	var left := Mercy.left_on_step(GameState)
