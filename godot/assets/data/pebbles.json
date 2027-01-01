@@ -583,6 +583,37 @@
         "gold": 40,
         "line": "(They land on your hand one by one, and leave.) ...That was a yes. I've seen a no."
       }
+    },
+    "share:well": {
+      "weighs": 1,
+      "who": "settler_tomas",
+      "for": "for the little well",
+      "said": "Forty years I carried that water. Now it just comes up. I don't know what to do with my arms."
+    },
+    "share:bench": {
+      "weighs": 1,
+      "who": "prudence",
+      "for": "for the bench by the river",
+      "said": "I sat on that bench for an hour. I did nothing at all. I've put it down under repairs."
+    },
+    "share:doves": {
+      "weighs": 1,
+      "who": "villager_ana",
+      "for": "for the doves' house",
+      "said": "We couldn't agree on paint, so the doves got a house. They've never once said thank you. We have."
+    },
+    "share:twice": {
+      "weighs": -2,
+      "who": "mayor",
+      "for": "for the second purse",
+      "said": "The next roof is late. Everybody knows why. The rain knows why.",
+      "right": {
+        "how": "The mayor would like the second purse back, and something over for the roof.",
+        "asks": "It's about the second purse. (He's holding an umbrella. Indoors.)",
+        "say": "Here it is, and some for the roof",
+        "gold": 300,
+        "line": "(He shuts the umbrella. A drop lands on his nose. He opens it again.) ...Tomorrow. They'll start tomorrow."
+      }
     }
   }
 }

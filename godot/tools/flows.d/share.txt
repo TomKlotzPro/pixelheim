@@ -1,3 +1,9 @@
 # The flows of the village's purse (features/share), the hero's part of it on their own doormat.
 # Two days' worth for the head of the council: E takes it, the label is read, and 120 gold floats up.
 share-mat | --map town --at 15,26 --town-tier 3 --house-tier 2 --day 3 --hour 8:00 --seen standing:1,standing:2,standing:3 --share 2 --keys e --wait 0.4 | share=60.a.day;.waits.0;.took.120 | town story
+# The week's label has room for an answer. Left to the village: nothing in the purse, a white pebble from Tomas, and a little well the next morning.
+share-left | --map town --at 15,26 --town-tier 3 --house-tier 2 --day 3 --hour 8:00 --seen standing:1,standing:2,standing:3 --share 2:write --keys e,wait,down,down,e,wait,e,wait --wait 0.4 --lang en | gold=30 open=none pebbles=0:1/1.last.share:well:white share=60.a.day;.waits.0;.took.0 | town story
+# Asked for twice: both halves of it, a black one, and the Town Hall says why nothing can be built.
+share-twice | --map town --at 15,26 --town-tier 3 --house-tier 2 --day 3 --hour 8:00 --seen standing:1,standing:2,standing:3 --share 2:write --keys e,wait,down,down,down,e,wait,e,wait --wait 0.4 --lang en | floats=.240.gold.* gold=270 open=none pebbles=0:-2/2.last.share:twice:black share=60.a.day;.waits.0;.took.240 | town story
+# And the next day the board on the square says so to whoever would have something built.
+share-late | --map town --at 35,22 --town-tier 2 --day 3 --hour 11:00 --pebbles share:twice --purse 5000 --keys w,e,wait,s,e,wait --lang en | gold=5000 open=town_hall_screen | town story screen

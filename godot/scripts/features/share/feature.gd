@@ -2,7 +2,8 @@ extends Feature
 ## areas: town story
 ## The purse on the doormat, the hero's share of the village's (Share): it is there
 ## the morning after any day they were of use, and E, on the mat or before it,
-## takes it. `--share 2` has two days' worth there; the report's share=.
+## takes it, or, once a week, writes back on the label. `--share 2:write` has two days'
+## worth there, and that room; the report's share=.
 
 ## What the last one held, for the report.
 var _took := 0
@@ -28,12 +29,31 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	if not _by(world, cell):
 		return false
+	var answers := Share.answers(GameState)
+	if answers.size() > 1:
+		_ask(world, answers)
+		return true
 	_took = Share.take(GameState)
 	PurseThings.lay(world.view)
 	Sound.play("coin_gain")
 	world.fx.float_text(Text.t("+%d gold") % _took, world.player.global_position + Player.OVER, UiStyle.GOLD, true, world.player)
 	world.messages.flash(Share.label(GameState))
 	return true
+
+
+## The label with room on it for an answer, one of `answers` (Share.answers).
+func _ask(world: World, answers: Array[String]) -> void:
+	var words := Share.words()
+	var box := DialogueBox.new()
+	box.npc = {"id": "share", "name": Text.t("Your share"), "lines": [words["asks"]]}
+	box.choices = answers.map(func(answer: String) -> String: return words["write"][answer])
+	box.replies = answers.map(func(answer: String) -> String: return words["answers"].get(answer, ""))
+	box.on_choice = func(index: int) -> void:
+		_took = Share.write(answers[index], GameState)
+		GameState.pack_changed()
+		PurseThings.lay(world.view)
+		world.fx.earned(_took, box)
+	world.add_child(box)
 
 
 ## Whether `cell`, faced, or the one the hero stands on is the mat, and something
@@ -48,7 +68,8 @@ static func _by(world: World, cell: Vector2i) -> bool:
 func before_first_map(flags: HarnessFlags) -> void:
 	_took = 0
 	if flags.value("--share") != "":
-		GameState.settlement.share = {"day": Gathering.day_of(GameState.world.steps), "thanks": Thanks.count(GameState.progression, GameState.settlement), "waits": int(flags.value("--share"))}
+		var today := Gathering.day_of(GameState.world.steps)
+		GameState.settlement.share = {"asked": -99 if flags.value("--share").ends_with(":write") else today, "day": today, "thanks": Thanks.count(GameState.progression, GameState.settlement), "waits": int(flags.value("--share").get_slice(":", 0))}
 
 
 # --- The report's fields, by name ---------------------------------------------

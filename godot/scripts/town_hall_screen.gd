@@ -186,6 +186,7 @@ func _works(wishes: bool) -> Array[Dictionary]:
 		if entry.has("gate") and Gates.is_open(Gates.by_id(String(entry["gate"])), GameState.progression, GameState.settlement, GameState.world.discovered):
 			continue
 		var blocker := Town.work_blocker(work_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.pack.items, GameState.post)
+		blocker = blocker if blocker != "" else Share.late(GameState)
 		out.append({
 			"project": work_id, "picture": picture_of(work_id), "label": entry["name"], "cost": entry["cost"],
 			"enabled": blocker == "", "why": blocker,
@@ -226,6 +227,7 @@ func _age_rows() -> Array[Dictionary]:
 		var blocker := Town.project_blocker(
 			project_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.pack.items
 		)
+		blocker = blocker if blocker != "" else Share.late(GameState)
 		out.append({
 			"project": project_id,
 			"picture": picture_of(project_id),

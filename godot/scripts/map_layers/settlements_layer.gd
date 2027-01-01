@@ -92,7 +92,7 @@ static func _plan_hamlet(view: MapView) -> void:
 	# is, with the townsfolk's wishes built.
 	var day := Gathering.day_of(GameState.world.steps)
 	var market := MarketDay.open(GameState.progression, GameState.settlement, day)
-	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.laid(GameState) + Desk.laid(GameState) + Guard.laid(GameState.progression.story_seen) + Keepsakes.home(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement) + School.laid(GameState.settlement) + Tales.ledger(GameState.progression.story_seen), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.laid(GameState) + Desk.laid(GameState) + Share.laid(GameState) + Guard.laid(GameState.progression.story_seen) + Keepsakes.home(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement) + School.laid(GameState.settlement) + Tales.ledger(GameState.progression.story_seen), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if view.data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))

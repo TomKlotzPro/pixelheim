@@ -214,7 +214,8 @@
         "desk:bucket:fill": "The trough's full every morning, and it's WARM. I wonder who it can be. (She winks. Badly.)",
         "desk:bees:stay": "My bees go up to the shrine and come home very calm. The honey's calm, too.",
         "desk:bees:home": "Marigolds! They came straight home. They didn't even finish their prayers.",
-        "court:tax:gold": "We're three heads at home, with the dog. They counted the dog. He was so proud."
+        "court:tax:gold": "We're three heads at home, with the dog. They counted the dog. He was so proud.",
+        "share:doves": "A whole week's share, and we bought a house for doves! Bram wept. He says it was the doves."
       },
       "seasonLines": {
         "spring": [
@@ -349,7 +350,8 @@
         "freed": "I'd have gone with them. I had my coat on. Then somebody mentioned cheese.",
         "desk:rail:wood": "I'm paid up till spring. I've never leant so easy.",
         "desk:rail:bench": "It's a good bench. A bit low, for leaning.",
-        "desk:rail:stop": "I'm not leaning. I've taken up standing. There's an awful lot of it."
+        "desk:rail:stop": "I'm not leaning. I've taken up standing. There's an awful lot of it.",
+        "share": "Left it with us, they say! The whole week's! I'd have left it too. I'd have thought about it."
       },
       "linesWhen": [
         {
@@ -806,7 +808,9 @@
         "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told.",
         "joined:blackiron": "Blackiron's joined us! I shook hands with all forty of them. It hasn't come off.",
         "freed": "A free road, Majesty! I've ordered a sign for it. It says \"Road\".",
-        "court:tax:gold": "It's a very full box. I've asked for it to be put where I can't see it. I can hear it."
+        "court:tax:gold": "It's a very full box. I've asked for it to be put where I can't see it. I can hear it.",
+        "share": "We had a week's money nobody had asked for. We didn't know where to look. So we bought something.",
+        "share:twice": "Two purses. Yes. I hung them up myself. It's only the roof. It's only rain."
       },
       "minTownTier": 0,
       "ashesLines": [
@@ -912,7 +916,8 @@
         "house": "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed.",
         "house:improved": "{improvement}! In my day a house was four walls and a draught, and we said thank you. We didn't mean it.",
         "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick.",
-        "joined:mirefen": "The Mirefen's joined. They held a vote. One man, and the rest was frogs."
+        "joined:mirefen": "The Mirefen's joined. They held a vote. One man, and the rest was frogs.",
+        "share:well": "There's a well at the corner now. I carried a bucket past it this morning, so it'd know who I was."
       },
       "linesByTier": {"4": ["Lamps to the mountain gate! I walked it last night just to see. Twice.", "My grandson has a trade AND a house. A house!"]},
       "seasonLines": {
@@ -1491,7 +1496,8 @@
         "project": "So that's {project}. Paid in full. (She closes her eyes.) In FULL.",
         "court:tax:none": "No tax. (She looks at her pen.) ...I'd ruled all the columns.",
         "court:tax:cheese": "The treasury's cheese now. I weigh it at night, and I weigh it in the morning. It's never the same cheese.",
-        "court:tax:gold": "Ten gold a head. It balances. (She doesn't breathe out.) It's the first page I haven't liked."
+        "court:tax:gold": "Ten gold a head. It balances. (She doesn't breathe out.) It's the first page I haven't liked.",
+        "share:bench": "A bench. By the river. With nothing on it to sign. (She sits down, very slowly.)"
       }
     },
     {

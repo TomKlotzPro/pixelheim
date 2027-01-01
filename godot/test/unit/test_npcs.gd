@@ -430,6 +430,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"royal":
 					# A work of the crown's, ordered (Royal).
 					assert_false(Royal.work(of).is_empty(), where)
+				"share":
+					# The hero's share left to the village, or asked for twice (Share).
+					assert_true(of == "" or not Pebbles.deed("share:" + of).is_empty(), where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]
