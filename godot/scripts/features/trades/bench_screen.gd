@@ -503,16 +503,21 @@ func _refresh(said := "") -> void:
 	if recipe()["needs"].is_empty():
 		_word(Text.t("On the house, this once."), SLATE + Vector2(92, 17), 168, [20, 18, 16], CHALK, false, "center")
 	var line := said if said != "" else _line()
-	_lines(line, Rect2(SLIP + Vector2(7, 24 if stats != "" else 15), Vector2(176, 24 if stats != "" else 33)), UiStyle.LAMP if said != "" or not can() else UiStyle.INK)
+	_lines(line, Rect2(SLIP + Vector2(7, 24 if stats != "" else 15), Vector2(176, 21 if stats != "" else 30)), UiStyle.LAMP if said != "" or not can() else UiStyle.INK)
 	for of: int in [GRIP, BATH]:
 		if not choices(of).is_empty():
-			var label := _lines(_gives(of), Rect2(spot(of, 0) + Vector2(-14, 10 if of == GRIP else 13), Vector2(140, 17)), UiStyle.CREAM)
+			var label := _lines(_gives(of), Rect2(spot(of, 0) + Vector2(-14, 10 if of == GRIP else 13), Vector2(140, 20)), UiStyle.CREAM)
 			TitleScreen.written(label)
 
 
 ## One line, its left end or its middle at `where`, in the picture's pixels.
 func _word(text: String, where: Vector2, room: float, sizes: Array, color: Color, bold := false, align := "left") -> void:
-	words.add_child(Book.line(text, where, Book.fitting(text, room * PX, sizes, bold), color, bold, align))
+	words.add_child(Book.line(text, where, Book.fitting(text, room * PX, _larger(sizes), bold), color, bold, align))
+
+
+## `sizes`, largest first, with two above them where large text is asked for.
+func _larger(sizes: Array) -> Array:
+	return [sizes[0] + 4, sizes[0] + 2] + sizes if GameState.settings.large_text else sizes
 
 
 func _lines(text: String, box: Rect2, color: Color) -> Label:
@@ -522,7 +527,7 @@ func _lines(text: String, box: Rect2, color: Color) -> Label:
 	label.size = box.size * PX
 	label.add_theme_constant_override("line_spacing", -2)
 	words.add_child(label)
-	Book.fitted(label, text, box.size * PX, [UiStyle.reading(20), 20, 18, 17, 16])
+	Book.fitted(label, text, box.size * PX, _larger([20, 18, 17, 16]))
 	label.text = text
 	label.size = box.size * PX
 	return label
