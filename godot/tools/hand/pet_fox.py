@@ -12,6 +12,7 @@ CELLS, COATS = (32, 48, 48, 72, 96), ('red', 'silver', 'snow')
 STRIDES = (4.75, 5, 5, 5.5, 6)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
 MORE = (('dead', 2, 1, True),)  # what it plays (`play_dead`): flat on its side, and one eye that comes open to see who is looking
 FLOOR = {32: 27, 48: 39, 72: 61, 96: 83}
+BODY = {3: (29, 50), 4: (38, 60)}  # without all of its tails (pets.py)
 
 HIDE, SOCK, PALE = 'rust', 'cocoa', 'plaster'  # what stands for the three while one draws
 FUR = {
@@ -232,12 +233,17 @@ AGES = (
         tail=((-8, 11.4, 1.3), (-11.2, 10.8, 2.8), (-14.8, 9, 3.4), (-18, 7.8, 2.6), (-20.2, 8, .8))),
     Age(hip=(-8, 14.2), sho=(5.6, 14.8), head=(10.4, 19.6), round=(4, 3.6, 5.3), neck=(4.8, 4.1), leg=(2.2, 1.5, 1.3), paw=1.5, deep=2, side=(2.6, 2), z=1.2, spring=4,
         tail=((-11, 15.2, 1.7), (-15.4, 14.6, 3.6), (-20.8, 12.2, 4.6), (-26, 10, 3.6), (-29.6, 10, 1.1))),
-    Age(hip=(-4.6, 18.6), sho=(12, 19.2), head=(18.4, 26.6), round=(4.6, 4, 6), neck=(5.2, 4.4), leg=(2.5, 1.7, 1.45), paw=1.8, deep=2.4, side=(3, 2.2), z=1.4, spring=4,
-        tail=((-8, 20.2, 1.7), (-30, 19, 3))),
+    Age(hip=(-.6, 18.6), sho=(16, 19.2), head=(22.4, 26.6), round=(4.6, 4, 6), neck=(5.2, 4.4), leg=(2.5, 1.7, 1.45), paw=1.8, deep=2.4, side=(3, 2.2), z=1.4, spring=4,
+        tail=((-4, 20.2, 1.7), (-26, 19, 3))),
 )
-FAN = ((3, 28), (17, 33), (30, 36), (43, 37), (56, 36), (69, 34), (81, 30))  # the seven tails: how far each stands from lying straight behind it, in degrees, and how long it is
+# Its tails, by age: how far each stands from lying straight behind it, in degrees, how long it is and how thick. The second one of a grown fox is a
+# little one yet, beside its brush; the last one's are a fan.
+FAN = {2: ((64, 11, .6),),
+       3: ((6, 25, 1.05), (38, 28, 1.1), (71, 27, 1)),
+       4: ((-15, 35, 1), (5, 36, 1), (24, 42, 1), (41, 46, 1), (57, 48, 1), (73, 47, 1), (90, 41, .95))}
 NEST = 1.02, -6, 0
-BEHIND = (1, 3, 5)  # those of them that show between the others
+BEHIND = {2: (), 3: (1,), 4: (1, 3, 5)}  # those of them that show between the others
+ALIGHT = {2: (), 3: (2,), 4: range(7)}  # and those that have caught: the first of them, then all
 
 
 def pose(k, age, act, i):
@@ -271,7 +277,7 @@ def pose(k, age, act, i):
     return p
 
 
-FANS = {'idle': (1, 0, 2.4), 'walk': (.84, 1, 4), 'windup': (1.14, 4, 1), 'attack': (.76, -4, 2), 'joy': (1, 4, 4), 'sit': (.9, 6, 2.4)}  # how open the seven are, how high the lowest stands, how much they stir
+FANS = {'idle': (1, 0, 2.4), 'walk': (.95, 0, 3), 'windup': (1.1, 4, 1), 'attack': (.6, -4, 2), 'joy': (1, 4, 4), 'sit': (.84, 2, 2.4)}  # how open the seven are, how high the lowest stands, how much they stir
 
 
 class Fox(Dog):
@@ -283,7 +289,7 @@ class Fox(Dog):
         self.fore, self.hind = (k.deep + .6, 0) if self.away else (0, k.deep)
         self.body = self.neck = self.skull = np.zeros((s.n, s.n), bool)
         self.front = self.body
-        self.fires = []
+        self.fires, self.under = [], []
 
     def turned(self, m, matter):
         """What of its hide is of another matter: the same light on it."""
@@ -299,9 +305,11 @@ class Fox(Dog):
         self.form(leg, (.12, .5, .8), far, 0)
         self.form(paw, (.2, .7, 1), far, 0)
         self.turned((leg | paw) & (s.y + (s.x - px) * .5 > py - max(2.2, 4.8 * z)), SOCK)
+        self.under.append((paw, far))
 
-    def brush(self, pts, low=0, before=1):
-        """A tail: narrow where it starts, full towards its end, the last of it pale and cut slantwise."""
+    def brush(self, pts, low=0, before=1, ringed=False):
+        """A tail: narrow where it starts, full towards its end, the last of it pale and cut slantwise. `ringed`: with a gold ring on it, and a red thread
+        under the ring: nobody ever put a collar on it, this it chose."""
         s = self.s
         way = [(max(x, r + 2.4), y, r) for x, y, r in curve([(self.x(x), self.y(y), r) for x, y, r in pts])]  # it bends before the edge of its cell
         m = s.limb(*way)
@@ -310,40 +318,68 @@ class Fox(Dog):
         tip = m & (near + .035 * ((s.x.astype(int) + s.y.astype(int)) % 3 - 1) > .7)
         self.turned(tip, PALE)
         s.c.shade(tip, 1)
+        for on, off, ramp in ((.345, .05, 'umber'), (.345, .028, 'gilt')) if ringed else ():
+            band = m & (abs(near - on) <= off)
+            s.form(band, ramp, (4, 3, 2, 1), (.2, .55, .85), 0)
+            s.hand |= band
         return m, tip, way[-1]
 
     def tail(self, pts=None):
-        if self.age == 4:
-            return self.tails(pts and (pts[0][0], pts[0][1] + 1))
-        if self.act == 'sit' and not self.away:
-            return  # it lays it round its feet once it is down (`wrapped`)
-        self.brush(pts or [(x, y + self.hind * .6, r) for x, y, r in self.p.tail])
+        round_it = self.act == 'sit' and not self.away and self.age < 4  # it lays one round its feet once it is down (`wrapped`)
+        if self.age > 1:
+            self.tails(pts and (pts[0][0], pts[0][1] + 1), 1 if round_it and self.age == 3 else 0)
+        if self.age < 3 and not round_it:
+            self.brush(pts or [(x, y + self.hind * .6, r) for x, y, r in self.p.tail])
 
-    def tails(self, root=None):
-        """Seven of them, a fan: four before, three that show between. Each goes its own way, and has a small cold fire at its end."""
-        p, i = self.p, self.i
+    def tails(self, root=None, first=0):
+        """A fan of them, from the `first`: each goes its own way, curled up at its end, and those that have caught have a cold fire there."""
+        p, i, fan = self.p, self.i, FAN[self.age]
         root = root or (p.tail[0][0], p.tail[0][1] + self.hind * .6)
         shut, lift, wave = p.fan
-        for j in sorted(range(7), key=lambda j: (j not in BEHIND, -FAN[j][0])):
-            lean, long = FAN[j]
-            a = np.radians(lift + lean * shut + wave * np.sin(i * np.pi / 2 + j * 1.9))
-            bend = (.5 + .01 * lean) * min(1, shut * 1.4)  # they curl up at their ends, the high ones a little forward
+        if self.age == 3 and self.act == 'sit':
+            lift -= 16  # clear of its ears
+        for j in sorted(range(first, len(fan)), key=lambda j: (j not in BEHIND[self.age], -fan[j][0])):
+            lean, long, thick = fan[j]
+            a = np.radians(lift + lean * shut + wave * np.sin(i * np.pi / 2 + j * 1.1))
+            bend, curl = (.55 + .008 * lean if self.age < 4 else .42) * min(1, shut * 1.4), (.3 if self.age < 4 else .12) * min(1, shut)
             pts = []
-            for t, r in ((0, 1.6), (.24, 2.3), (.5, 3.2), (.76, 3.3), (.92, 2), (1, .7)):
-                turn = a + bend * (t - .5)
-                pts.append((root[0] - np.cos(turn) * long * t, max(root[1] + np.sin(turn) * long * t * (.62 if self.act == 'sleep' else 1), r - 1), r))
-            self.fires.append(self.brush(pts, j in BEHIND, 2)[2])
+            for t, r in ((0, 1.6), (.24, 2.2), (.48, 3.1), (.72, 3.5), (.9, 2.3), (1, .8)):
+                turn = a + bend * (t - .5) + curl * t ** 3
+                pts.append((root[0] - np.cos(turn) * long * t, max(root[1] + np.sin(turn) * long * t * (.62 if self.act == 'sleep' else 1), r - 1), r * thick))
+            end = self.brush(pts, j in BEHIND[self.age], 2, self.age == 4 and j == 4)[2]
+            if j in ALIGHT[self.age]:
+                self.fires.append((*end[:2], j))
+
+    def flame(self, x, y, j):
+        """A tongue of it, four pictures to a wave, over the line round the fox: it is light, not a thing."""
+        c, beat = self.s.c, self.i + j * 1.7
+        r, high = (2.9, 11) if self.age == 3 else (2.4, 9) if j > 2 else (2.2, 7.6)  # shorter where they stand one over the other
+        high += 1.2 * np.sin(beat * np.pi / 2)
+        for up in range(-2, int(high) + 1):
+            t = (up + 2) / (high + 2)
+            half = r * np.sin(np.pi * (.26 + .74 * t)) ** .9
+            mid = x + t * t * 1.6 + 1.5 * t * np.sin(beat * np.pi / 2 - t * 3.4)
+            for at in range(int(np.ceil(mid - half)), int(np.floor(mid + half)) + 1):
+                u = abs(at - mid) / max(half, .1) + .5 * t
+                self.spark(at, round(y - up), 4 if u < .5 else 3 if u < .85 else 2 if u < 1.2 else 1)
+        if round(beat) % 4 == 1:  # a spark off it
+            self.spark(round(x + 1), round(y - high - 3), 2)
+
+    def spark(self, x, y, tone):
+        c = self.s.c
+        if 0 < x < self.s.n - 1 and 0 < y < self.s.n - 1 and not self.skull[y, x]:
+            c.dot(x, y, C('soul', tone))
+            c.glow[y, x] = C('soul', tone)
 
     def lights(self):
-        """The fires at their ends, over the line round it: they are light, not a thing. Small, cold, never still."""
-        c = self.s.c
-        for n, (x, y, _) in enumerate(self.fires):
-            beat = (self.i + n) % 4
-            x, y, on = round(x), round(y), beat % 2
-            for dx, dy, tone in ((0, 1, 3), (-1, 0, 2), (0, 0, 4), (1, 0, 2), (-1, -1, 1 + on), (0, -1, 4), (1, -1, 2 - on), (on, -2, 3), (on, -3, 2)) + (((1 - on, -5, 1),) if beat == 2 else ()):
-                if not self.skull[y + dy, x + dx]:
-                    c.dot(x + dx, y + dy, C('soul', tone))
-                    c.glow[y + dy, x + dx] = C('soul', tone)
+        for one in self.fires:
+            self.flame(*one)
+        if self.age < 4 or not self.fires:
+            return
+        for paw, far in self.under:  # and under its feet, which leave it on the ground (fox.gd)
+            for y, x in zip(*np.nonzero(paw & ~move(paw, 0, -1))):
+                if self.s.c.c[y, x] // 8 == RAMP[SOCK]:
+                    self.spark(x, y, 1 if far else 2)
 
     def trunk(self, *pts):
         s = self.s
@@ -353,23 +389,6 @@ class Fox(Dog):
 
     def dressed(self):
         pass
-
-    def worn(self):
-        """The great one's: a short red cowl on its shoulders, hemmed with gold."""
-        if self.age < 4:
-            return
-        s, c, r = self.s, self.s.c, self.k.round[2]
-        x, y, _ = self.back[-1]
-        lean = np.arctan2(self.p.head[1] - self.p.sho[1], self.p.head[0] - self.p.sho[0])
-        m = c.a & s.blob(x + np.cos(lean) * r * .1, y - np.sin(lean) * r * .1, r * 1.5, r * 1.3)
-        m &= grow(self.body | self.neck | self.front)
-        m &= move(m, 1, 0) | move(m, -1, 0)
-        s.form(m, 'red', (3, 2, 2, 1), (.12, .6, .88))
-        hem = m & ~(move(m, 0, -1) & move(m, 1, -1) & move(m, 1, 0))
-        s.c.fill(m & grow(hem) & ~hem, 'amber', 4)
-        s.c.fill(hem, 'amber', 2)
-        s.c.shade(grow(m) & ~m, -1)
-        s.hand |= m
 
     def head(self):
         s, k, z = self.s, self.k, self.k.z
@@ -384,8 +403,6 @@ class Fox(Dog):
             self.turned(m, PALE)
             s.c.shade(m, 1)
         self.neck = n
-        if not self.away:
-            self.worn()
         rows, (ax, ay) = HEADS[self.age]['back' if self.away else self.p.face]
         own = Cel(s.n, s.n)
         own.map(round(nx - ax), round(ny - ay), [r for r in rows.split('\n') if r.strip()], self.letters())
@@ -393,11 +410,11 @@ class Fox(Dog):
         s.map(nx - ax, ny - ay, rows, self.letters(), 1)
 
     def letters(self):
-        return dict(KEY, o=FUR[self.coat]['eye'], s=FUR[self.coat]['scar'])
+        eye = FUR[self.coat]['eye']
+        return dict(KEY, o=(eye, eye) if self.age > 2 else eye, s=FUR[self.coat]['scar'])
 
     def collar(self):
-        self.worn()
-
+        pass
 
     def wrapped(self):
         """Sitting, its brush laid round its feet, the white of it over its toes."""
@@ -435,11 +452,10 @@ def curled(d, i):
     def body():
         d.form(s.limb((d.x(-w), d.y(rh * .6), rh * .6), (d.x(w), d.y(rc * .6), rc * .6)))
         d.trunk((-w, rh, rh), (-w * .2, rc * 1.2 + up, rc), (w * .8, rc + up, rc * .86))
-        d.worn()
         d.form(s.blob(d.x(-w * .8), d.y(rh * 1.02), rh * 1.2, rh * 1.02), (.14, .6, .88))
 
     lie = [(-w - rh * .5, rh * 1.1, 1.1 * min(1, z)), (-w - rh * .3, r * .8, r * .8), (-w * .3, r * .55, r * .95), (w * .5, r * .55, r), (w * 1.1, r * .8, r * .7), (w * 1.1 + r * .9, r * 1.1, .7)]
-    if d.age == 4:  # the others lie about it like the leaves of a flower
+    if d.age > 1:  # the others lie about it like the leaves of a flower
         d.p.fan = NEST
         d.tails((-w * .9, rh * .8 + up * .4))
     if d.away:
@@ -461,14 +477,13 @@ def fallen(d):
 
     def trunk():
         d.trunk((hx, rh * .86 + d.hind * .5, rh), ((hx + sx) / 2, rw * .9, rw), (sx, rc * .78 + d.fore * .5, rc * .92))
-        d.worn()
 
     def haunch():
         d.foot(s.limb((d.x(hx + rh * .2), d.y(.6 + d.hind * .4), e), (d.x(hx + rh * 1.7), d.y(.6 + d.hind * .4), e)), d.x(hx + rh * 1.7), d.y(d.hind * .4), False)
         d.form(s.blob(d.x(hx), d.y(rh * .8 + d.hind * .4), rh * 1.05, rh * .85), (.14, .6, .88))
 
     def tail():
-        if d.age == 4:
+        if d.age > 2:
             d.p.fan = .2, -3, 0
             d.tails((hx - rh * .7, rh * .7))
             return d.fires.clear()  # they are out, till it is up again
@@ -489,7 +504,7 @@ def played(d, i):
     calm, (ax, _) = HEADS[d.age]['calm']
     chin = sx + rc * .9 + ax
     d.p.dx = min(0, s.n - 3 - s.mid - chin - max(map(len, calm.split('\n'))) + ax)  # room for its nose
-    if d.age == 4:
+    if d.age > 2:
         d.p.fan = .24, -3, 0
         d.tails((hx - rh * .7, rh * .7))
     else:
@@ -513,7 +528,6 @@ def played(d, i):
     d.form(n, (.25, .55, .85), 0, 0)
     d.turned(n & (s.y < d.y(rc * .7)), PALE)
     d.neck = n
-    d.worn()
     d.laid((chin, 0), ('gone', 'peeps')[i], True)
 
 

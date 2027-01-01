@@ -35,7 +35,7 @@
         {"id": "ginger", "name": "Ginger", "called": "Marmalade"},
         {"id": "black", "name": "Jet black", "called": "Liquorice"}
       ],
-      "ages": ["Kitten", "Young cat", "Prowler", "Great cat", "Royal lynx"],
+      "ages": ["Kitten", "Young cat", "Dusk cat", "Smoke cat", "Midnight"],
       "fights": {"kind": "pounces", "health": [0.4, 0.5, 0.6, 0.7, 0.8], "blow": [1.4, 1.4, 1.4, 1.4, 1.4], "every": [2.2, 2.2, 2.2, 2.8, 2.8], "draws": 0},
       "gift": true,
       "does": "Strikes fast and hard, and smells out treasure.",
@@ -201,7 +201,7 @@
         {"id": "silver", "name": "Silver-tipped", "called": "Sixpence"},
         {"id": "snow", "name": "Snow", "called": "Sorbet"}
       ],
-      "ages": ["Fox cub", "Young fox", "Fox", "Sly fox", "Fox of many tails"],
+      "ages": ["Fox cub", "Young fox", "Fox and a half", "Lantern fox", "Will-o'-the-wisp"],
       "fights": {
         "kind": "pounces",
         "health": [0.4, 0.5, 0.6, 0.7, 0.8],

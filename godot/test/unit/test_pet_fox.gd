@@ -136,3 +136,20 @@ func test_two_foxes_of_light_come_once_a_fight() -> void:
 	called[0].until = 0.0
 	called[0]._physics_process(TICK)
 	assert_eq(called.size(), 1, "and are gone")
+
+
+func test_the_last_ones_feet_leave_a_light_that_goes_out() -> void:
+	var pet := _fox(3)
+	pet._treads()
+	assert_null(pet._prints, "no other leaves any")
+	pet.wear(4)
+	for step in 6:
+		pet._treads()
+		pet.global_position.x += pet._prints.EVERY
+	var prints: Node2D = pet._prints
+	assert_eq(prints._left.size(), 5, "one a step, but for where it began")
+	pet.global_position.x += 200.0
+	pet._treads()
+	assert_eq(prints._left.size(), 5, "none across a door")
+	prints._process(prints.LASTS + TICK)
+	assert_eq(prints._left.size(), 0)
