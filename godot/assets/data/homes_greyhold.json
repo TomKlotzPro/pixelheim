@@ -70,34 +70,70 @@
     },
     {
       "id": "home_watch_east",
-      "bare": true,
       "mapId": "greyhold",
       "door": [45, 7],
       "name": "The east watch",
-      "shell": "alchemist",
-      "yard": {"land": "grass", "things": []},
+      "shell": "watch_east",
+      "yard": {
+        "land": "grass",
+        "dusk": 0.66,
+        "court": ["setts", -9, -9, 35, 31],
+        "paving": {"0": "setts"},
+        "things": [
+          ["barrel", -1.4, 5.0],
+          ["crate", -2.8, 5.4],
+          ["sacks", -1.6, 9.6],
+          ["rack_spears", 18.6, 5.2],
+          ["handcart", 19.4, 9.6],
+          ["lamp_post_off", 12.4, 14.4],
+          ["bench_wide", 3.6, 14.4]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["desk_letter", 5, 2, 8, 4],
+        ["nest", 5, 0, -4, 4],
+        ["slit", 7, 0, -2],
+        ["bell_rope", 8, 2],
+        ["slit", 9, 0, 2],
+        ["board_orders", 10, 0, 4, 5],
+        ["old_barrel", 11, 2, 6, 6],
+        ["stool_warm", 6, 3, 4, 2],
+        ["bunk_square", 3, 4],
+        ["bunk_square", 5, 4],
+        ["bunk_square", 11, 4],
+        ["bunk_dog", 13, 4],
+        ["boots_pair", 3, 6, 0, 2],
+        ["boots_pair", 5, 6, 0, 2],
+        ["boots_pair", 11, 6, 0, 2],
+        ["boot_one", 13, 6, 0, 2],
+        ["kit_laid", 7, 4, 0, 12],
+        ["bench_wax", 4, 9],
+        ["old_broom", 11, 9]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_watch_east_dog",
+          "sprite": "dog",
+          "hours": [0, 24],
+          "x": 9,
+          "y": 7,
+          "face": "right",
+          "line": "In line with the boots, chin up. You might be the inspection."
+        }
+      ],
+      "sheet": "indoors_greyhold",
+      "size": [17, 13],
+      "corners": 3,
+      "floor": "wood",
+      "reads": {
+        "desk_letter": "'Dear all, nothing ever happens here. I'll tell you the rest when' The second line stops there.",
+        "bell_rope": "To be rung if somebody comes. You are, strictly speaking, somebody.",
+        "bunk_square": "Four bunks, made square. The blanket has been pulled so tight that the dust lies flat.",
+        "bunk_dog": "The fourth bunk was made square too. Then the dog gave it some thought.",
+        "boot_one": "One boot, waxed like the others. Its fellow is on the bell outside, and excused.",
+        "board_orders": "Inspection: tomorrow. It has been chalked over so often that the word is cut into the slate.",
+        "kit_laid": "One guard's kit, squared for inspection. The comb is a tooth short, and has been reported."
+      }
     },
     {
       "id": "home_cook",

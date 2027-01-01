@@ -1,5 +1,6 @@
-# Greyhold's houses (homes_greyhold.json): the sergeant calls the roll, and somebody is left there when he isn't. In the west watch the cat waits for its turn at cards.
+# Greyhold's houses (homes_greyhold.json): the sergeant calls the roll, and somebody is left there when he isn't. In the west watch the cat waits for its turn at cards, in the east one the dog for the inspection.
 homes-greyhold-roll | --map home_sergeant --at 14,4 --town-tier 4 --house-tier 4 --day 3 --hour 20:00 --walk u --keys wait | map=home_sergeant household=greyhold_fenwick,home_sergeant_recruit | homes rooms
 homes-greyhold-recruit | --map home_sergeant --at 8,7 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 | household=home_sergeant_recruit | homes rooms
 homes-greyhold-pot | --map home_cook --at 8,9 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u,u,u,u --keys e,wait | map=home_cook household=home_cook_dog | homes rooms
 homes-greyhold-cards | --map home_watch_west --at 9,7 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | map=home_watch_west household=home_watch_west_cat plate=Three.hands.are.hopeless.* | homes rooms
+homes-greyhold-bell | --map home_watch_east --at 8,4 --town-tier 4 --house-tier 4 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | map=home_watch_east household=home_watch_east_dog plate=To.be.rung.if.somebody.* | homes rooms
