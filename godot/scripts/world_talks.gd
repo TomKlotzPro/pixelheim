@@ -358,7 +358,8 @@ func _todays(npc: Dictionary) -> Dictionary:
 	return npc
 
 
-## What `npc` says before their own lines, the first of: whose the piece in
+## What `npc` says before their own lines, the first of: a wish on the new
+## year's real night (NewYear), whose the piece in
 ## the hero's pack was, what they say once (Npcs.once_line), the name the
 ## crown has been given (Epithet), a word on the
 ## hero's latest deed, the rain
@@ -368,6 +369,9 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	if GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
 		return {}
 	var id := String(npc["id"])
+	var wish := NewYear.word(npc, GameState.progression.story_seen, Time.get_date_dict_from_system()) if NewYear.now() else {}
+	if not wish.is_empty():
+		return {"line": wish["line"], "heard": GameState.mark_seen.bind(wish["id"])}
 	var piece := Npcs.known_piece(npc, GameState.pack.gear, GameState.progression.story_seen)
 	if piece != "":
 		return {"line": npc["knows"][piece], "heard": GameState.mark_seen.bind(Npcs.known_id(piece))}

@@ -19,13 +19,16 @@ const KINDS: Dictionary[String, Dictionary] = {
 	"glitter": {"sparks": 96.0, "tail": 16.0, "reach": 64.0, "drag": 1.8, "fall": 6.0, "trail": 0.45, "lasts": 4.2},
 }
 ## From white-hot to nearly out: the crown's red and gold, and each cloth a
-## country's flag can have (realm.json's `cloths`).
+## country's flag can have (realm.json's `cloths`); teal and cream are the title
+## painting's (TitleRockets).
 const TONES: Dictionary[String, Array] = {
 	"gold": ["fff0b8", "f8c65c", "cf8428", "74421f"],
 	"red": ["ffd8b8", "ff6e50", "d42c38", "701c30"],
 	"blue": ["d2f0ff", "62aeff", "2f68dc", "223a86"],
 	"green": ["ecffc4", "8cd860", "3a9c4a", "1d5340"],
 	"plum": ["f6d6ff", "c47cf0", "8640c0", "44246e"],
+	"teal": ["e2fff0", "7ee0cc", "2f9a9a", "1c4c5e"],
+	"cream": ["fffdf2", "ffeccc", "dcab8c", "7c4c5c"],
 }
 const CORNERS: Array[Vector2] = [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]
 const TURNS: Array[int] = [0, 1, 2, 0, 2, 3]
@@ -47,21 +50,23 @@ var water: MeshInstance2D
 var _still := false
 
 
-## `shot` is one of FireworkNight.programme's, opening at `at`, lit at `from`.
+## `shot` is one of FireworkNight.programme's, opening at `at`, lit at `from`;
+## its `made`, when it has one, says how its kind is made otherwise.
 func _init(shot: Dictionary, at: Vector2, from: Vector2, still: bool) -> void:
 	_still = still
 	kind = shot["kind"]
 	colour = shot["colour"]
-	lasts = KINDS[kind]["lasts"] * shot.get("slow", 1.0)
+	var made: Dictionary = KINDS[kind].merged(shot.get("made", {}), true)
+	lasts = made["lasts"] * shot.get("slow", 1.0)
 	position = at.round()
 	z_index = 9
 	light_mask = 0
 	mesh = _sparks()
 	var look := ShaderMaterial.new()
 	look.shader = preload("res://shaders/fireworks.gdshader")
-	for says: String in KINDS[kind]:
-		look.set_shader_parameter(says, KINDS[kind][says])
-	look.set_shader_parameter("reach", KINDS[kind]["reach"] * shot.get("big", 1.0))
+	for says: String in made:
+		look.set_shader_parameter(says, made[says])
+	look.set_shader_parameter("reach", made["reach"] * shot.get("big", 1.0))
 	look.set_shader_parameter("lasts", lasts)
 	look.set_shader_parameter("kind", KINDS.keys().find(kind))
 	look.set_shader_parameter("seed", shot["seed"])

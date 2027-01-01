@@ -17,6 +17,8 @@ var world: World
 const PACK_SIZE := Packs.SIZE
 ## Fight music holds this long after the last hunter gives up.
 const COMBAT_LINGER_S := 3.0
+## How near the hero a great foe's keepsake comes up when it fell out of sight.
+const KEPT_IN_SIGHT := 4.0 * MapView.TILE
 ## What can wait out a fight (PIX-334: a kill's gold and XP, a quest's
 ## count, a level's words, the Post) waits this long after the last hunter,
 ## not the music's three seconds.
@@ -928,12 +930,17 @@ func on_enemy_died(enemy: Node) -> void:
 		var relic := Relics.kept_by(String(enemy.fighter["named"]))
 		var own := String(Hunts.named(String(enemy.fighter["named"])).get("drop", ""))
 		var had := FourGifts.had_by(String(enemy.fighter["named"]))
+		# Seen going to the pack: where it lay, or near the hero when that is out
+		# of sight (the Seam Warden's heap, the hero across the hall at its wall).
+		var lay: Vector2 = enemy.global_position
+		if not world.camera_rig.in_view(lay):
+			lay = world.player.global_position.move_toward(lay, KEPT_IN_SIGHT)
 		if had != "":
-			world.fx.loot.keepsake(had, enemy.global_position)
+			world.fx.loot.keepsake(had, lay)
 		elif Catalog.is_unique(own):
-			world.fx.loot.keepsake(own, enemy.global_position)
+			world.fx.loot.keepsake(own, lay)
 		elif relic != "" and not GameState.settings.reduce_motion:
-			world.fx.loot.keepsake(relic, enemy.global_position)
+			world.fx.loot.keepsake(relic, lay)
 		# A region dungeon's boss down: its shortcut out opens (PIX-255), and
 		# a way out where it fell when that's far from it (PIX-292), once it
 		# has finished falling (PIX-339).

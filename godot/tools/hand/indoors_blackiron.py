@@ -642,19 +642,343 @@ def shift():
             'keg_seat': keg_seat(), 'basin_tin': basin_tin(), 'crate_feet': crate_feet()}
 
 
+# ---- Dagny's
+
+
+def white_wall(c):
+    """The same stones as outside, limewashed every spring, and black for a hand's height along the floor, where nobody can win."""
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    c.rect(0, 5, c.w - 1, 31, C('plaster', 4))
+    g = rng(8)
+    y = 6
+    while y < 28:
+        h, x = int(g.integers(5, 8)), -int(g.integers(0, 9))
+        while x < c.w:                                                        # each stone shows by its lower edge alone
+            n = int(g.integers(9, 21))
+            c.rect(x + 2, y + h - 1, x + n - 3, y + h - 1, C('plaster', 3)); c.rect(x + n - 1, y + 2, x + n - 1, y + h - 3, C('plaster', 3)); c.dot(x + n - 2, y + h - 2, C('plaster', 3))
+            if g.random() < .22:
+                c.rect(x + 2, y + h - 1, x + n // 2, y + h - 1, C('ivory', 2))
+            x += n
+        y += h
+    c.fill((yy > 4) & (yy < 6.6 + (noise(c.h, c.w, 21, 5) - .4) * 3), 'ivory', 2)
+    rooms.plate(c, 13, 'drift', 3)
+    c.rect(0, 28, c.w - 1, 31, C('soot', 1)); c.rect(0, 28, c.w - 1, 28, C('soot', 3)); c.rect(0, 31, c.w - 1, 31, C('ink', 0))
+
+
+def white_floor(c, worn):
+    """Deal, scrubbed with sand every evening until it gives in. The grain stands up; the knots have been apologised to."""
+    rooms.boards(c, 41, [('silt', 4), ('moult', 4), ('silt', 4)], (9, 12), (60, 130), worn * .6, .2)
+
+
+LEAF = {'d': C('leaf', 1), 'l': C('leaf', 2), 'm': C('leaf', 3), 'n': C('dry', 3), 'o': C('leaf', 4)}
+
+
+def pea(c, x, y, k):
+    """A sweet pea open: its two raised petals, its keel."""
+    ramp = ('petal', 'lilac', 'petal', 'wine', 'lilac', 'plaster')[k % 6]
+    a, b = {'petal': (4, 2), 'lilac': (4, 2), 'wine': (4, 3), 'plaster': (5, 3)}[ramp]
+    c.dot(x, y, C(ramp, a)); c.dot(x + 1, y, C(ramp, a)); c.dot(x, y + 1, C(ramp, b)); c.dot(x + 1, y + 1, C(ramp, a - 1)); c.dot(x + (k % 2), y + 2, C(ramp, b))
+
+
+def vine(c, pts, seed, thick=2.0, bloom=.3, till=None):
+    """Sweet peas along `pts`: leaves in pairs, dark ones first, then the flowers, which look out of it on the light's side."""
+    g = rng(seed)
+    walk = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(1, int(np.hypot(x1 - x0, y1 - y0)))
+        walk += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
+    for tones, off, share in ((('leaf', 1), 0, 1.0), (('leaf', 2), -.4, .8), (('leaf', 3), -.8, .5), (('leaf', 4), -1.2, .22)):
+        for x, y in walk:
+            if g.random() < share:
+                a, b = x + g.normal() * thick * .55 + off * .5, y + g.normal() * thick * .55 + off
+                c.dot(int(round(a)), int(round(b)), C(*tones)); c.dot(int(round(a)) + 1, int(round(b)), C(*tones))
+    last = -9
+    for i, (x, y) in enumerate(walk):
+        if i - last > 5 and g.random() < bloom:
+            pea(c, int(round(x + g.normal() * thick * .5)), int(round(y - 1 + g.normal() * thick * .4)), int(g.integers(6))); last = i
+
+
+def wheel_peas(frame):
+    """Six foot of pit wheel in a horse trough, and sweet peas up it to the ceiling. He gives it a quarter turn every hour, so that they all have the window."""
+    c, yy, xx, cx, y1 = piece(3, 1, 30)
+    X, Y, R = 24.5, 21., 16.6
+    for x, top_ in ((5, 1), (12, 1), (38, 1), (45, 1)):                       # strings, to the beam
+        c.line(x, y1 - 10, x + (2 if x < 24 else -1), top_, C('drift', 4))
+    r = np.hypot(xx - X, yy - Y)
+    for k in range(4):
+        a = k * np.pi / 4 + .39
+        p, q = (int(round(X + np.cos(a) * 14)), int(round(Y + np.sin(a) * 14))), (int(round(X - np.cos(a) * 14)), int(round(Y - np.sin(a) * 14)))
+        c.line(*q, *p, C('slate', 2)); c.line(q[0] + 1, q[1], p[0] + 1, p[1], C('slate', 1))
+    rim = (r < R) & (r > R - 3.4)
+    c.fill(rim, 'slate', 2); c.fill(rim & (r > R - 1.3) & (xx + yy < X + Y), 'slate', 4); c.fill(rim & (r < R - 2.4) & (xx + yy > X + Y), 'slate', 3); c.fill(rim & (r > R - 1.4) & (xx + yy > X + Y + 4), 'slate', 1)
+    c.fill(r < 3.8, 'rust', 3); c.fill((r < 3.8) & (xx + yy > X + Y + 1), 'rust', 2); c.fill(r < 1.3, 'rust', 0); c.dot(23, 19, C('rust', 4))
+    lay(c, lambda n: (n.rect(2, y1 - 12, 47, y1, C('stone', 2)), n.rect(2, y1 - 12, 47, y1 - 11, C('stone', 4)), n.rect(2, y1 - 10, 47, y1 - 10, C('stone', 1)), n.rect(4, y1 - 12, 45, y1 - 12, C('soil', 1)), n.rect(2, y1 - 9, 2, y1, C('stone', 3)), n.rect(47, y1 - 9, 47, y1, C('stone', 1)), n.rect(2, y1, 47, y1, C('stone', 0)),
+                      n.rect(9, y1 - 6, 14, y1 - 6, C('stone', 1)), n.rect(30, y1 - 4, 37, y1 - 4, C('stone', 1)), n.rect(19, y1 - 8, 25, y1 - 8, C('stone', 3))), line=('ink', 0))
+    arc = lambda a0, a1, k: [(X + np.cos(a) * (R - 1.5), Y + np.sin(a) * (R - 1.5)) for a in np.linspace(a0, a1, k)]
+    vine(c, [(40, y1 - 11)] + arc(.55, -1.9, 12), 5, 2.2, .34)
+    vine(c, [(8, y1 - 11)] + arc(2.7, 3.7, 6), 9, 1.7, .3)
+    vine(c, [(6, y1 - 12), (6, 22), (8, 12)], 13, 1.2, .24); vine(c, [(45, y1 - 12), (45, 20), (44, 4)], 21, 1.5, .3); vine(c, [(14, y1 - 12), (13, y1 - 17)], 4, 1.4, .3)
+    vine(c, [(18, y1 - 12), (30, y1 - 13), (36, y1 - 12)], 33, 1.5, .3)
+    if frame:                                                                 # a bee
+        bx, by = ((33, 9), (35, 8), (36, 10))[frame - 1]
+        c.map(bx, by, ['.w', 'yk'], {'w': C('mist', 5), 'y': C('straw', 3), 'k': C('ink', 0)})
+    return c
+
+
+def window_peas():
+    """The only clean window in Blackiron. It is done inside and out, on a chair, before the shift."""
+    c = Cel(50, 34)
+    white = lambda t: C('plaster', t)
+    c.rect(3, 4, 46, 23, white(4)); c.rect(3, 4, 46, 4, white(5)); c.rect(46, 5, 46, 23, C('ivory', 1)); c.rect(3, 23, 46, 23, C('ivory', 1)); c.rect(5, 6, 44, 21, C('ivory', 1))
+    sky = {'W': (C('snow', 5), C('blue', 2)), 'w': (C('ice', 4), C('blue', 1)), 'v': (C('ice', 3), C('blue', 1)), 'u': (C('ice', 2), C('blue', 0)), 'h': (C('drift', 4), C('ink', 1)), 'H': (C('drift', 3), C('ink', 1))}
+    for i, x in enumerate((6, 19, 32)):
+        rows = ['uvvvwwWWwwv', 'vvvwwWWwwvv', 'vvwwWWwwvvv', 'vwwWWwwvvvw', 'wwWWwwvvvww', 'wWWwwvvvwww', 'WWwwvvvwwwW', 'WwwvvvwwwWW', 'wwvvvwwwWWW', 'wvvvwwwWWWW', 'vvvhhwwWWWW', 'vvhhhhwwhhW', 'hhhhhhhhhhh', 'HHhhHHHhhHH']
+        c.map(x, 7, rows if i != 1 else [r[::-1] for r in rows], sky)
+        c.rect(x, 13, x + 10, 13, white(4))
+    for x in (17, 18, 30, 31):
+        c.rect(x, 6, x, 21, white(4 if x % 2 else 3))
+    c.rect(1, 23, 48, 25, white(4)); c.rect(1, 23, 48, 23, white(5)); c.rect(2, 25, 47, 25, C('ivory', 1))
+    for x in (4, 45):                                                         # muslin, tied back
+        c.rect(x - 2, 5, x + 2, 12, white(5)); c.rect(x - 1 + (x < 9), 13, x + (x < 9), 21, white(4)); c.rect(x + 2 if x < 9 else x - 2, 6, x + 2 if x < 9 else x - 2, 11, C('ivory', 2)); c.rect(x - 2, 13, x + 1, 13, C('lilac', 2))
+    vine(c, [(1, 9), (10, 4), (24, 5), (38, 3), (48, 6)], 7, 1.3, .36)
+    vine(c, [(2, 22), (1, 12), (3, 6)], 17, 1.2, .25)
+    lay(c, lambda n: n.map(35, 16, ['.p.L.p.', 'pPLlPpL', '.gPgLg.', '..zyx..', '.zyyxx.', '.zyxxw.', '..yxw..'], {**K, 'p': C('petal', 4), 'P': C('petal', 3), 'L': C('lilac', 4), 'l': C('lilac', 3), 'g': C('leaf', 3)}), line=('ivory', 0))   # a jug of them
+    return c
+
+
+def range_dagny(frame):
+    """Blackleaded on Saturdays. Over the mantel, where others would have a sword."""
+    c, yy, xx, cx, y1 = piece(3, 1, 30)
+    iron = lambda t: C(IRON, t)
+    c.rect(4, 1, 45, 20, C('plaster', 4)); c.rect(4, 1, 4, 20, C('plaster', 5)); c.rect(44, 1, 45, 20, C('plaster', 3)); c.rect(5, 1, 45, 2, C('plaster', 3))
+    for x, y, n in ((8, 16, 6), (24, 17, 9), (6, 4, 5), (22, 12, 7)):
+        c.rect(x, y, x + n, y, C('plaster', 3))
+    # the good pick, level on its two pegs
+    lay(c, lambda n: (n.rect(8, 8, 37, 9, C('hide', 3)), n.rect(8, 8, 37, 8, C('hide', 4)), n.rect(8, 9, 14, 9, C('hide', 2)), n.rect(20, 9, 33, 9, C('hide', 2)), n.map(33, 2, ['.E......', '.EDD....', '..EDCB..', '...EDCB.', '....DCB.', '..CCDCCB', '..BCDCCB', '..BBCBBA', '....DCB.', '...DCB..', '..DCB...', '.DCB....', '.C......'], {'E': C('silver', 4), 'D': C('silver', 2), 'C': C('slate', 3), 'B': C('slate', 2), 'A': C('slate', 1)})), line=('ivory', 0))
+    for x in (13, 28):
+        c.rect(x, 7, x, 11, C('hide', 1)); c.rect(x + 1, 11, x + 1, 11, C('hide', 1)); c.dot(x, 7, C('gilt', 3))
+    c.rect(2, 19, 47, 21, C('hide', 2)); c.rect(2, 19, 47, 19, C('hide', 4)); c.rect(3, 21, 46, 21, C('hide', 0)); c.rect(4, 22, 45, 23, C('ink', 0))
+    for x in (6, 41):                                                         # a brass stick at each end; between them the tea, and what goes with it
+        lay(c, lambda n: n.map(x, 12, ['.ss.', '.sr.', '.sr.', '.99.', '.87.', '9887', '.77.'], K), line=('ivory', 1))
+    lay(c, lambda n: n.map(29, 14, ['LLLLL', 'lllll', 'lWWWl', 'lllll', 'kkkkk'], {'L': C('madder', 3), 'l': C('madder', 2), 'W': C('ivory', 3), 'k': C('madder', 1)}), line=('ivory', 1))
+    # the range
+    c.rect(4, 24, 45, y1, iron(1)); c.rect(4, 24, 45, 26, iron(2)); c.rect(4, 24, 45, 24, iron(4)); c.rect(4, 26, 45, 26, iron(0)); c.rect(4, 27, 4, y1, iron(3)); c.rect(45, 27, 45, y1, iron(0))
+    c.rect(7, 29, 19, y1 - 4, iron(2)); c.rect(7, 29, 19, 29, iron(4)); c.rect(7, 29, 7, y1 - 4, iron(3)); c.rect(19, 30, 19, y1 - 4, iron(0)); c.rect(7, y1 - 4, 19, y1 - 4, iron(0)); c.rect(9, 33, 15, 33, C('gilt', 3)); c.rect(9, 34, 15, 34, C('gilt', 1)); c.rect(12, 37, 14, 37, iron(3))
+    c.rect(33, 29, 43, y1 - 4, iron(2)); c.rect(33, 29, 43, 29, iron(4)); c.rect(33, 29, 33, y1 - 4, iron(3)); c.rect(43, 30, 43, y1 - 4, iron(0)); c.rect(35, 37, 40, 37, C('gilt', 3)); c.rect(35, 38, 40, 38, C('gilt', 1))
+    c.rect(22, 28, 30, y1 - 3, C('ink', 0))
+    beat = (0, 3, 1, 4)[frame % 4]
+    for x in range(22, 31):
+        for y in range(28, y1 - 4):
+            up = (y1 - 5 - y) + ((x * 5 + beat * 2) % 6) * .5 + abs(x - 26) * .7
+            if up < 9.5:
+                code = C('flame', 4) if up < 3.4 else C('flame', 3) if up < 5.2 else C('flame', 2) if up < 7 else C('flame', 1)
+                c.dot(x, y, code); c.glow[y, x] = code
+    for y in (y1 - 8, y1 - 6, y1 - 4):                                        # its bars
+        c.rect(22, y, 30, y, iron(0 if y > y1 - 8 else 2))
+    c.rect(4, y1 - 2, 45, y1, C('stone', 2)); c.rect(4, y1 - 2, 45, y1 - 2, C('stone', 4)); c.rect(4, y1, 45, y1, C('stone', 0))
+    c.rect(6, 27, 43, 27, C('gilt', 2)); c.rect(6, 27, 24, 27, C('gilt', 3))    # its brass rail, and what dries on it
+    lay(c, lambda n: n.map(34, 26, ['WwwwwV', 'WwwwwV', 'pppppq', 'WwwwwV', 'WwwwvV', 'pppppq', 'WwwwvV'], {'W': C('plaster', 5), 'w': C('plaster', 4), 'v': C('ivory', 2), 'V': C('ivory', 1), 'p': C('lilac', 3), 'q': C('lilac', 2)}), line=(IRON, 0))
+    # the kettle on its ring: a broad copper one, its spout to the left, its handle over it
+    copper = {q: C('copper', int(q)) for q in '12345'}
+    lay(c, lambda n: n.map(15, 12, ['.....3332.....', '....3...2.....', '....3...2.....', '....2.4.2.....', '...4443332....', '4.445433322...', '3445443332221.', '.334443332221.', '..34433322221.', '..23333222211.', '...222222111..'], copper), line=(IRON, 0))
+    return c
+
+
+def bell_winder():
+    """The signal bell of the winding house, its card beside it."""
+    c = Cel(18, 34)
+    c.rect(3, 4, 14, 25, C('hide', 2)); c.rect(3, 4, 14, 4, C('hide', 4)); c.rect(3, 4, 3, 25, C('hide', 3)); c.rect(14, 5, 14, 25, C('hide', 0)); c.rect(3, 25, 14, 25, C('hide', 0))
+    c.rect(5, 6, 12, 7, C(IRON, 2)); c.rect(5, 6, 9, 6, C(IRON, 4))
+    lay(c, lambda n: n.map(5, 8, ['...33...', '..4332..', '.443322.', '.443321.', '.433221.', '44333221', '22221111', '...11...'], {q: C('gilt', int(q)) for q in '1234'}), line=('hide', 0))
+    c.rect(5, 18, 12, 23, C('ivory', 3)); c.rect(5, 23, 12, 23, C('ivory', 1))
+    for y, n in ((19, 1), (20, 2), (21, 3), (22, 4)):
+        for k in range(n):
+            c.dot(6 + k, y, C('soot', 1)) if y % 2 else c.dot(6 + k, y, C('madder', 2))
+    return c
+
+
+def slate_smiles():
+    """A stroke a year. She draws it on New Year's Eve, if there is one to draw."""
+    c = Cel(18, 34)
+    c.rect(2, 6, 15, 24, C('hide', 3)); c.rect(2, 6, 15, 6, C('hide', 4)); c.rect(15, 7, 15, 24, C('hide', 1)); c.rect(2, 24, 15, 24, C('hide', 1)); c.rect(4, 8, 13, 22, C('slate', 0)); c.rect(4, 8, 13, 8, C('ink', 0)); c.rect(5, 20, 9, 21, C('slate', 1))
+    for x, y, t in ((5, 10, 5), (7, 11, 5), (9, 10, 5), (11, 11, 2), (6, 15, 5), (8, 16, 5), (10, 15, 5)):
+        c.rect(x, y, x, y + 3, C('ash', t) if t > 2 else C('slate', 2))
+    c.rect(8, 2, 8, 5, C('drift', 3)); c.dot(8, 2, C(IRON, 3)); c.line(5, 6, 8, 3, C('drift', 3)); c.line(11, 6, 8, 3, C('drift', 3))
+    c.line(13, 23, 14, 27, C('drift', 4)); c.rect(14, 28, 14, 29, C('ash', 5))
+    return c
+
+
+ORE = {'x': C('lilac', 1), 'X': C('lilac', 2), 'z': C('lilac', 3), 'Z': C('lilac', 4), 'W': C('plaster', 5), 'a': C('slate', 1), 'b': C('slate', 2), 'c': C('slate', 3), 'd': C('slate', 4), 'r': C('copper', 1), 'R': C('copper', 2), 't': C('copper', 4), 'g': C('water', 1), 'G': C('water', 3), 'H': C('water', 4), 'y': C('gilt', 3), 'Y': C('gilt', 4)}
+
+
+def shelf_ores():
+    """Best to worst, left to right, each on its bit of white paper; the last has only been kept out of kindness."""
+    c = Cel(34, 34)
+    for y in (13, 24):
+        c.rect(2, y, 31, y + 1, C('drift', 3)); c.rect(2, y, 31, y, C('drift', 5)); c.rect(2, y + 2, 31, y + 2, C('drift', 1))
+    for x in (4, 28):
+        c.rect(x, 15, x + 1, 17, C('drift', 2)); c.rect(x, 26, x + 1, 28, C('drift', 2))
+    for x, y, rows in ((3, 13, ['..zZW..', '.xzZWz.', 'xXzZzzx', 'xxXzzxx', '.xxXxx.']), (12, 13, ['..HW..', '.GHWG.', 'gGHGGg', '.gGGg.']), (20, 13, ['.Yy..', 'cYyb.', 'dcbya', '.cba.']), (27, 13, ['.zW.', 'xzzx', '.xx.']),
+                       (4, 24, ['.tt..', 'RttR.', 'rRRRr', '.rrr.']), (12, 24, ['.dW.', 'cddb', 'bcba']), (19, 24, ['.dc.', 'cbba']), (26, 24, ['cb', 'ba'])):
+        lay(c, lambda n: n.map(x, y - len(rows), rows, ORE), line=('ivory', 0))
+        c.rect(x + 1, y, x + len(rows[0]) - 2, y, C('plaster', 5))
+    return c
+
+
+def crate_hilda():
+    """Packed in straw, tied with the only ribbon in the house."""
+    c, yy, xx, cx, y1 = piece(1, 1, 5)
+    slats(c, 2, 9, 15, y1, 17, 'hide', 2, (4, 6))
+    for y in (9, 17):
+        c.rect(2, y, 15, y + 1, C('hide', 3)); c.rect(2, y, 15, y, C('hide', 4)); c.rect(2, y + 2, 15, y + 2, C('hide', 0))
+    c.rect(2, 5, 15, 8, C('hide', 4)); c.rect(2, 5, 15, 5, C('hide', 5)); c.rect(2, 8, 15, 8, C('hide', 1))
+    c.rect(7, 5, 9, y1, C('petal', 2)); c.rect(7, 5, 7, y1, C('petal', 3)); c.rect(9, 9, 9, y1, C('petal', 1))
+    lay(c, lambda n: n.map(3, 1, ['.PP...PP.', 'PppP.PppP', '.PppPppP.', '..PqPqP..', '.Pq...qP.', 'Pq.....qP'], {'P': C('petal', 4), 'p': C('petal', 2), 'q': C('petal', 3)}), line=('hide', 0))
+    c.rect(11, 12, 14, 15, C('ivory', 3)); c.rect(11, 15, 14, 15, C('ivory', 1)); c.dot(12, 13, C('soot', 1)); c.dot(13, 13, C('soot', 1))
+    return stand(c, 1, 1)
+
+
+def deal_bed(wool, t, seed, bands, more, up=8):
+    """Scrubbed too: it can't be helped."""
+    c, y1, x1 = bed_frame(up, 0, 'drift')
+    pillow(c, 4, up + 2, x1 - 2, up + 7, 5)
+    c.rect(3, up + 8, x1 - 1, up + 10, C('plaster', 5)); c.rect(3, up + 10, x1 - 1, up + 10, C('ivory', 1))
+    blanket(c, 3, up + 11, x1 - 1, y1 - 6, wool, t, seed, 3, bands)
+    more(c, up, y1, x1)
+    footboard(c, y1, x1, 'drift')
+    return stand(c, 1, 2)
+
+
+def quilt(c, up, y1, x1):
+    """Hers: what was left of everybody's Sunday best."""
+    g = rng(6)
+    for j, y in enumerate(range(up + 11, y1 - 6, 4)):
+        for i, x in enumerate(range(3, x1, 4)):
+            ramp, t = [('petal', 2), ('lilac', 3), ('plaster', 4), ('madder', 3), ('slate', 3), ('petal', 3), ('leaf', 2)][int(g.integers(7))]
+            c.rect(x, y, min(x + 3, x1 - 1), y + 3, C(ramp, t)); c.rect(min(x + 3, x1 - 1), y, min(x + 3, x1 - 1), y + 3, C(ramp, t - 1)); c.rect(x, y + 3, min(x + 3, x1 - 1), y + 3, C(ramp, t - 1))
+
+
+def chair_winder():
+    """The engine man's chair, let go with him: its left arm is worn where the lever was."""
+    c, yy, xx, cx, y1 = piece(1, 1, 14, 2)
+    for x in (4, 15):
+        leg(c, x, 17, y1, 2, OAK, 2)
+    c.rect(5, y1 - 3, 15, y1 - 3, C(OAK, 1))
+    c.rect(13, 1, 17, 19, C(OAK, 2)); c.rect(13, 1, 17, 1, C(OAK, 5)); c.rect(13, 1, 13, 19, C(OAK, 3)); c.rect(17, 2, 17, 19, C(OAK, 0)); c.rect(15, 4, 15, 16, C(OAK, 1))
+    c.rect(3, 17, 16, 20, C(OAK, 3)); c.rect(3, 17, 16, 17, C(OAK, 4)); c.rect(3, 20, 16, 20, C(OAK, 1))
+    lay(c, lambda n: (n.rect(4, 15, 13, 17, C('slate', 3)), n.rect(4, 15, 13, 15, C('slate', 4)), n.rect(4, 17, 13, 17, C('slate', 1))), line=(OAK, 0))
+    c.rect(4, 11, 14, 12, C(OAK, 4)); c.rect(4, 11, 8, 11, C('hide', 5)); c.rect(4, 13, 14, 13, C(OAK, 0)); c.rect(4, 13, 5, 16, C(OAK, 2))
+    return stand(c, 1, 1)
+
+
+def table_deal(frame):
+    """Scrubbed until the knots stand up. A loaf, two bowls, the jug; one candle, since both of them are home."""
+    c, yy, xx, cx, y1 = piece(2, 1, 9, 1)
+    for x in (4, 28):
+        leg(c, x, 17, y1, 3, 'drift', 3)
+    c.rect(6, y1 - 4, 29, y1 - 3, C('drift', 2)); c.rect(6, y1 - 4, 29, y1 - 4, C('drift', 3))
+    top(c, 2, 5, 33, 17, 27, 3, 'drift', 4, (11,))
+    c.rect(14, 5, 21, 19, C('plaster', 5)); c.rect(14, 18, 21, 19, C('ivory', 2)); c.rect(14, 16, 21, 16, C('lilac', 3)); c.rect(21, 5, 21, 17, C('ivory', 2))
+    lay(c, lambda n: n.map(5, 12, BOWL, K), line=('drift', 1)); lay(c, lambda n: n.map(25, 12, BOWL, K), line=('drift', 1))
+    lay(c, lambda n: n.map(22, 3, LOAF, CRUST), line=('drift', 1))
+    lay(c, lambda n: n.map(14, 4, ['.p.L..p.', 'pPLlPpLl', '.gPgLgP.', '..gzyg..', '..zyyx..', '..zyxw..', '..zyxw..', '...xw...'], {**K, 'p': C('petal', 4), 'P': C('petal', 3), 'L': C('lilac', 4), 'l': C('lilac', 3), 'g': C('leaf', 3)}), line=('drift', 1))
+    c.rect(6, 9, 10, 10, C('gilt', 2)); c.rect(6, 9, 9, 9, C('gilt', 3)); c.rect(6, 10, 10, 10, C('gilt', 1))
+    return c, candle(c, 7, 8, 4, frame)
+
+
+def footprint():
+    """One. A left."""
+    c = Cel(18, 18)
+    c.map(4, 1, ['.....kk..', '...kkkkk.', '..kkkkkkk', '..kkkkkkk', '.kkkkkkkk', '.kkkkkkk.', '.kkkkkk..', '..kkkkk..', '..kkkk...', '.........', '..kkkkk..', '..kkkkkk.', '..kkkkkk.', '...kkkk..'], {'k': C('soot', 2)})
+    return c, {'foot': [9, 17], 'cells': [1, 1], 'flat': True}
+
+
+def black_line():
+    """What comes in from Blackiron comes in as far as this: inside the white line nobody scrubs, on principle."""
+    c = Cel(84, 28)
+    yy, xx = np.mgrid[0:28, 0:84]
+    n = Cel(84, 28); rooms.boards(n, 5, [('cinder', 2)], (11, 12), (40, 70), None, 0)
+    m = (yy > 2) & (yy < 27) & (xx > 2) & (xx < 81)
+    c.c = np.where(m, n.c, -1)
+    deep = np.hypot((xx - 41.5) / 40, (yy - 30) / 30) + (noise(28, 84, 7, 3, 4) - .5) * .45
+    c.fill(m & (deep < .86) & (yy % 11 != 10), 'soot', 1); c.fill(m & (deep < .5), 'soot', 0)
+    sole = ['.pp.', 'pppp', 'pppp', 'pppp', '.pp.', '....', '.pp.', '.pp.']
+    for x, y in ((31, 16), (38, 8), (47, 15), (54, 6), (24, 6)):
+        c.map(x, y, sole, {'p': C('cinder', 3 if y > 9 else 2)})
+    for a, b, x1, y1 in ((1, 1, 82, 2), (1, 1, 2, 26), (81, 1, 82, 26)):
+        c.rect(a, b, x1, y1, C('plaster', 5))
+    c.rect(3, 2, 80, 2, C('ivory', 2)); c.rect(82, 2, 82, 26, C('ivory', 2))
+    for x, w in ((13, 3), (36, 5), (62, 2), (70, 4)):                         # where they step over it
+        c.rect(x, 1, x + w, 1, C('ivory', 2)); c.rect(x + 1, 2, x + w - 1, 2, C('moult', 3))
+    return c, {'foot': [42, 27], 'cells': [5, 1], 'flat': True}
+
+
+def bucket_suds():
+    """Sand, soda, elbow."""
+    c, yy, xx, cx, y1 = piece(1, 1, 3, 1)
+    pail = poly(c.h, c.w, [(3, 7), (15, 7), (13, y1), (5, y1)])
+    c.fill(pail, 'ash', 3); c.fill(pail & (xx < 6), 'ash', 4); c.fill(pail & (xx > 12), 'ash', 1); c.rect(3, 7, 15, 7, C('ash', 5)); c.rect(4, 12, 14, 12, C('ash', 1))
+    lay(c, lambda n: n.map(4, 3, ['...WW.....', '.WWWWWw.W.', 'WWwWWWWwWw', 'WWWWwwWWWw', '.wwWWwwww.'], {'W': C('mist', 5), 'w': C('mist', 4)}), line=('ash', 0))
+    lay(c, lambda n: n.map(9, y1 - 4, ['dddddddd', 'cccccccb', 'wvwvwvwv', '.v.w.v.w'], {'d': C('hide', 4), 'c': C('hide', 3), 'b': C('hide', 1), 'w': C('straw', 3), 'v': C('straw', 1)}), line=('ink', 0))
+    return stand(c, 1, 1)
+
+
+def helmets_peas():
+    """Next year's, in three old helmets: they were already used to keeping things safe."""
+    c, yy, xx, cx, y1 = piece(2, 1, 6)
+    top(c, 2, 13, 31, 16, 47, 3, 'drift', 3)
+    for x in (4, 27):
+        leg(c, x, 18, y1, 2, 'drift', 2)
+    c.rect(6, y1 - 3, 27, y1 - 3, C('drift', 2))
+    for i, (x, ramp) in enumerate(((3, 'tile'), (13, 'slate'), (23, 'gilt'))):
+        lay(c, lambda n: n.map(x, 8, ['cccbbbaa', 'dccccbba', '.dccbba.', '.dcbbba.', '..cbba..'], {'a': C(ramp, 0), 'b': C(ramp, 1), 'c': C(ramp, 2), 'd': C(ramp, 3)}), line=('ink', 0))
+        c.rect(x + 1, 8, x + 6, 8, C('soil', 1)); c.map(x + 2, 10, ['.gG.', 'gWwG', '.GG.'], {'g': C('gilt', 3), 'G': C('gilt', 1), 'W': C('mist', 5), 'w': C('mist', 2)})
+        for k, (dx, h) in enumerate(((1, 4 + i), (3, 6 - i % 2), (6, 3 + (i * 2) % 3))):
+            c.rect(x + dx, 8 - h, x + dx, 7, C('leaf', 3)); c.dot(x + dx - 1, 8 - h, C('leaf', 4)); c.dot(x + dx + 1, 9 - h, C('leaf', 2)); c.dot(x + dx + 1, 10 - h + k % 2, C('leaf', 3))
+    return stand(c, 2, 1)
+
+
+def slippers_row():
+    """Felt, in a line, for whoever calls: what they came in stays on the black."""
+    c = Cel(36, 14)
+    felt = ['.43.', '4332', '4332', '3332', '3222', '0110', '0110', '.00.']
+    for x, ramp in ((3, 'lilac'), (14, 'moss'), (25, 'madder')):
+        for k in (0, 4):
+            lay(c, lambda n: n.map(x + k, 3, felt, {q: C(ramp, int(q)) for q in '01234'}), line=('soot', 1))
+    return c, {'foot': [18, 13], 'cells': [2, 1], 'flat': True}
+
+
+def scrubbed(piece):
+    """One of the country's own pieces of furniture, after a year of Dagny."""
+    one, facts = piece
+    for a in ('timber', 'cocoa', 'hide'):
+        one.c = np.where(one.c // 8 == RAMP[a], RAMP['drift'] * 8 + np.minimum(one.c % 8 + 1, 5), one.c)
+    return one, facts
+
+
+def dagny():
+    blue = lambda c, up, y1, x1: (c.rect(5, up + 14, 8, up + 14, C('slate', 4)), c.map(11, up + 15, ['..', 'rr', 'rq'], SMALLS))
+    tables = [table_deal(f) for f in range(4)]
+    return {'wheel_peas': stand([wheel_peas(f) for f in range(4)], 3, 1, fps=2), 'window_peas': glazed(window_peas(), 3, [6, 7, 37, 14]), 'range_dagny': stand([range_dagny(f) for f in range(4)], 3, 1, flame=[26, 40], burns='hearth', steam=[15, 16], fps=6),
+            'bell_winder': hang(bell_winder(), 1), 'slate_smiles': hang(slate_smiles(), 1), 'shelf_ores': hang(shelf_ores(), 2), 'crate_hilda': crate_hilda(), 'chair_winder': chair_winder(), 'table_deal': stand([c for c, _ in tables], 2, 1, flame=tables[0][1]),
+            'stool_deal': scrubbed(stool()), 'footprint': footprint(), 'black_line': black_line(), 'slippers_row': slippers_row(), 'bucket_suds': bucket_suds(), 'helmets_peas': helmets_peas(),
+            **beds(dagny=(lambda: deal_bed('petal', 2, 5, None, quilt), 7), winder=(lambda: deal_bed('slate', 2, 9, ('slate', 3), blue), 7))}
+
+
 # ---- the shells
 
-LOOKS = {'lampman': (lamp_wall, lamp_floor, 'soot'), 'shift': (shift_wall, shift_floor, 'basalt')}
+LOOKS = {'lampman': (lamp_wall, lamp_floor, 'soot'), 'shift': (shift_wall, shift_floor, 'basalt'), 'wheel': (white_wall, white_floor, 'drift')}
 SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to
     'lampman': ('lampman', 16, 11, [174], [(8, 5), (4, 3), (12, 3)]),
     'shift': ('shift', 22, 12, [144], [(11, 4), (14, 7), (4, 5), (17, 7)], 11),
+    'wheel': ('wheel', 18, 12, [26], [(8, 6), (5, 4), (10, 4), (13, 6)]),
 }
 
 
 def everything():
     rooms.LOOKS.update(LOOKS)
     rooms.SHELLS.update(SHELLS)
-    return {**{name: rooms.shell(name) for name in SHELLS}, **lampman(), **shift()}
+    return {**{name: rooms.shell(name) for name in SHELLS}, **lampman(), **shift(), **dagny()}
 
 
 if __name__ == '__main__':

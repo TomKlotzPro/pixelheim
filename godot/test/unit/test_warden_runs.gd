@@ -106,6 +106,9 @@ func test_the_way_over_the_hill_is_there_once_it_has_gone_by_it() -> void:
 			assert_true(map.is_walkable(cell), "%s: %s is walked onto" % [map_id, cell])
 			var to: Dictionary = map.portals[cell]
 			assert_true(there.is_walkable(Vector2i(to["x"], to["y"])), "%s: and comes out on open ground" % map_id)
+		if map_id == HALL:
+			Depths.open_shortcut(map, GameState.progression.hunted)
+			assert_has(cells, Depths.way_out_toward(map, "town", Vector2i(36, 12)), "the arrow goes out by its wall, the cage nearer or not")
 
 
 ## By day it sleeps in the sun on the hill, by night it is off.

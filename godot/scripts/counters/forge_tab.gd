@@ -25,7 +25,7 @@ func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var trade := GameState.trade
 	var smithing: int = GameState.hero.jobs["smithing"]["level"]
-	for instance in GameState.pack.gear:
+	for instance in worn_first():
 		var uid: String = instance["uid"]
 		var past: bool = instance["bonus"] >= Economy.forge_cap_for(smithing)
 		var maxed: bool = past and not Economy.masterwork_open(smithing, instance["bonus"])

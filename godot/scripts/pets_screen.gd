@@ -148,7 +148,7 @@ func _named() -> Array[Dictionary]:
 	}
 	return [
 		adopt.merged({"note": Text.t("FREE, the first one")} if price == 0 else {"cost": {"gold": price}}),
-		{"picture": head(kind, 0, coat), "label": Text.t("Give it another name"), "enabled": true, "verb": Text.t("write"), "words": Text.t("Sixteen letters at most. It won't learn more."), "action": _write},
+		{"picture": head(kind, 0, coat), "label": Text.t("Give it another name"), "enabled": true, "verb": Text.t("write") if field == null else "", "words": Text.t("Sixteen letters at most. It won't learn more."), "action": _write},
 	] as Array[Dictionary]
 
 
@@ -270,7 +270,9 @@ func _written() -> void:
 	var said := Pets.name_of(over.text)
 	called = said if said != "" else called
 	over.queue_free()
+	# Named, the choice goes to adopting it: kept on the pen, Enter wrote again.
 	selected = 0
+	_kept = ""
 	_refresh()
 
 

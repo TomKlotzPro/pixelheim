@@ -200,6 +200,49 @@ func test_buyback_returns_the_very_piece_and_needs_the_gold() -> void:
 	assert_eq(state.pack.gold, 0)
 
 
+func test_a_piece_just_bought_goes_back_for_what_it_cost() -> void:
+	state.world.map_id = "town_smith"
+	state.pack.gold = 1000
+	assert_true(state.trade.buy_item("iron_sword"))
+	var bought: Dictionary = state.pack.gear[-1]
+	assert_gt(state.trade.sell_gear(bought["uid"]), 0)
+	assert_eq(state.pack.gold, 1000, "nothing lost")
+	assert_lt(state.trade.gear_pays(InventoryState.create_gear("iron_sword")), state.trade.price_of("iron_sword"), "any other at the shop's rate")
+
+
+## Two players who read with E, E, E bought swords and bows of no use to them.
+func test_a_second_or_a_worse_piece_is_asked_about() -> void:
+	var kept := [GameState.trade.stall_shop, GameState.pack.gold, GameState.pack.gear.duplicate(), GameState.pack.equipped.duplicate()]
+	GameState.trade.stall_shop = Economy.shop_at("town_smith")
+	GameState.pack.gold = 1000
+	var helm := InventoryState.create_gear("iron_helm")
+	var sword := InventoryState.create_gear("iron_sword")
+	GameState.pack.gear.assign([InventoryState.create_gear("hunting_bow"), helm, sword])
+	GameState.pack.equipped = {"weapon": sword["uid"], "helmet": helm["uid"]}
+	var counter: ShopScreen = ShopScreen.new()
+	counter.start_tab = "Forge"
+	add_child(counter)
+	await wait_process_frames(2)
+	assert_eq(counter.rows.map(func(row: Dictionary) -> String: return row["icon"]), ["iron_helm", "iron_sword", "hunting_bow"], "what's worn is worked on first")
+	counter.switch(0)
+	for asked: String in ["rusty_sword", "hunting_bow"]:
+		counter._select(counter.rows.find_custom(func(row: Dictionary) -> bool: return row["key"] == "ware:" + asked))
+		var gold := GameState.pack.gold
+		counter._act()
+		assert_eq(GameState.pack.gold, gold, "%s: asked first" % asked)
+		assert_string_contains(counter.status.text, "Do it again")
+		counter._act()
+		assert_lt(GameState.pack.gold, gold, "the same again buys it")
+	counter.close()
+	await wait_process_frames(2)
+	assert_true(GameState.trade.bought_here.is_empty(), "this visit's alone")
+	GameState.trade.stall_shop = kept[0]
+	GameState.pack.gold = kept[1]
+	GameState.pack.gear.assign(kept[2])
+	GameState.pack.equipped = kept[3]
+	get_tree().paused = false
+
+
 func test_leaving_the_counter_empties_the_shelf() -> void:
 	var kept_stall: String = GameState.trade.stall_shop
 	GameState.trade.stall_shop = Economy.shop_at("town_shop")

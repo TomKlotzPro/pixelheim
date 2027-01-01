@@ -11,3 +11,6 @@ ride-village | --map overworld --at 46,37 --level 21 --pet dragonet:4:ember:Brai
 ride-no | --map overworld --at 44,37 --level 21 --pet dragonet:2:ember:Braise --keys e --wait 0.4 | map=overworld ride=no pet=dragonet:2:.* | travel
 ride-map-travel | --map town --at 40,24 --level 21 --routes saltmere:6 --built waystation_saltmere --pet dragonet:4:ember:Braise waypoints ride --fly d:3 worldmap --choose waystation_saltmere --keys e --wait 3.2 | map=overworld cell=\(19, 49\) open=none ride=no pet=dragonet:4:up:.* | travel
 ride-in-a-fight | --map overworld --at 44,37 --role warrior --level 21 --pet dragonet:4:ember:Braise fight --foe troll --keys e --wait 0.4 | map=overworld ride=no pet=dragonet:4:up:.* | travel combat
+# A tap as it hovers turns it and no more, so its fire is aimed; what it breathes burns whoever the company fights, and they are with them once down.
+ride-tap-turns | --map overworld --at 60,36 --level 21 --pet dragonet:4:ember:Braise ride --fly l:1,hover:8 | map=overworld ride=flies:left:.* | travel
+ride-burns-camp | --map overworld --at 76,47 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --sent goblins:today ride --fly r:1,hover:2,fire,hover:8,d:10,hover:15,land --wait 1 | battle=goblins.fights;.* ride=no | travel combat

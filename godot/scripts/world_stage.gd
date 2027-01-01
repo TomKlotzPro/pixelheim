@@ -189,7 +189,11 @@ func prologue_did(action: String) -> void:
 	var step := GameState.progression.prologue
 	if Prologue.teaches(step) != action:
 		return
-	if not wave_left(get_tree().get_nodes_in_group("mobs"), step).is_empty():
+	var left := wave_left(get_tree().get_nodes_in_group("mobs"), step)
+	# A roll with every hound still asleep by its fire teaches nothing.
+	if action == "dodge":
+		left = left.filter(func(mob: Node) -> bool: return (mob as Enemy).hunting)
+	if not left.is_empty():
 		world.messages.flash(GameState.questing.prologue_did(action))
 
 

@@ -31,6 +31,10 @@ var stall_shop := ""
 ## as the counter closes; never saved.
 var sold_here: Array[Dictionary] = []
 
+## What each piece bought on this visit cost, by its uid: the counter takes it
+## back at that. Emptied with `sold_here`; never saved.
+var bought_here: Dictionary[String, int] = {}
+
 
 func _init(state: GameStateScript) -> void:
 	owner = state
@@ -118,7 +122,9 @@ func buy_item(item_id: String) -> bool:
 		return false
 	owner.pack.gold -= price
 	if Catalog.item(item_id).has("slot"):
-		owner.pack.gear.append(InventoryState.create_gear(item_id))
+		var piece := InventoryState.create_gear(item_id)
+		owner.pack.gear.append(piece)
+		bought_here[piece["uid"]] = price
 	else:
 		owner.pack.add_item(item_id)
 	owner.pack_changed()
@@ -134,10 +140,11 @@ func item_pays(item_id: String) -> int:
 	return floori(Economy.sell_price_at(shop_id, item_id, owner.town_tier()) * sale_multiplier(shop_id))
 
 
-## What a gear piece fetches here, its rarity priced in.
+## What a gear piece fetches here, its rarity priced in; bought on this visit,
+## what it cost.
 func gear_pays(instance: Dictionary) -> int:
 	var shop_id := active_shop()
-	return floori(Economy.gear_sell_price_at(shop_id, instance, owner.town_tier()) * sale_multiplier(shop_id))
+	return maxi(bought_here.get(instance["uid"], 0), floori(Economy.gear_sell_price_at(shop_id, instance, owner.town_tier()) * sale_multiplier(shop_id)))
 
 
 ## SELL_ITEM: `count` of a stack (one by default; the web sold one at a time),

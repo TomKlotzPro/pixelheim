@@ -121,7 +121,8 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 	here["country"] = Country.over(map.id, GameState.settlement)
 	# Never opened over a fight (the forest's, mid-fight over the
 	# camp): unnoted, so the first step once it is over names the place.
-	if hud.world.foes != null and hud.world.foes.in_fight():
+	# Nor over a rider in the air: the first step on the ground names it.
+	if (hud.world.foes != null and hud.world.foes.in_fight()) or (hud.world.player != null and hud.world.player.aloft):
 		return
 	var before := [place_was.duplicate(), place_shown.duplicate()]
 	var card := PlaceTitle.next(here, place_was, place_shown, GameClock.msec(), quiet)

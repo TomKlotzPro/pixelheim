@@ -184,5 +184,5 @@ func test_a_stair_is_barred_while_a_boss_hunts() -> void:
 	var stair: Vector2i = world.map.portals.keys().filter(func(cell: Vector2i) -> bool: return Ways.goes_down(world.map, cell))[0]
 	for i in 3:
 		world.interaction.things.use(&"down", stair)
-	assert_eq((world.messages as HeardMessages).said, ["Grimshade bars your way: no leaving until the fight is over."] as Array[String], "said once")
+	assert_eq((world.messages as HeardMessages).said, ["Grimshade is after you: no leaving until the fight is over."] as Array[String], "said once")
 	world.free()

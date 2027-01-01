@@ -1,7 +1,9 @@
 extends Feature
 ## areas: town night story +fireworks*
 ## Fireworks over the village on a festival's evening (FireworkNight says when
-## and which, FireworkShow plays them), the country's first among them. In the
+## and which, FireworkShow plays them), the country's first among them, and on
+## those of the new year's real night (NewYear), whose midnight has the bell and
+## the last of them once more. In the
 ## harness `--fireworks` puts the evening so many seconds in, or shows one kind
 ## open, and the report's fireworks= says what is up, their rows beside this
 ## script and their flows in tools/flows.d/fireworks.txt.
@@ -9,15 +11,21 @@ extends Feature
 
 ## Under a harness only when asked: every picture of a festival has its own sky.
 func every_second(world: World) -> void:
-	var festival := GameState.settlement.festival
+	# A new year's evening is no festival: how far it has got is this session's, never saved.
+	var evening: Dictionary = GameState.sky_told.get_or_add("rockets_%d" % Gathering.day_of(GameState.world.steps), {}) if NewYear.now() else GameState.settlement.festival
 	var show := FireworkShow.of(world.view)
 	if show != null:
-		festival["rockets"] = show.seconds
+		evening["rockets"] = show.seconds
 		return
 	if world.harness and HarnessFlags.given().value("--fireworks") != "wait" or Screen.holds() > 0 or not FireworkNight.due(world):
 		return
-	var from := float(festival.get("rockets", 0.0))
-	if from < FireworkNight.tonight()[-1]["at"]:
+	var from := float(evening.get("rockets", 0.0))
+	var last: float = FireworkNight.tonight()[-1]["at"]
+	if from >= last and FireworkNight.strikes(evening):
+		evening["struck"] = true
+		Sound.play("bell_ring", false)
+		from = last - FireworkNight.LAST - 0.1
+	if from < last:
 		FireworkShow.begin(world, from)
 
 

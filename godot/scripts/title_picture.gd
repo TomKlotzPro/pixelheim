@@ -85,6 +85,8 @@ var courier: Sprite2D
 var cat: Sprite2D
 var letter: Sprite2D
 var dragon: Sprite2D
+## On the night of the new year alone.
+var rockets: TitleRockets
 var _tick := -1
 var _sheet := SubViewport.new()
 var _ink := ShaderMaterial.new()
@@ -143,7 +145,12 @@ func _ready() -> void:
 			"lands":
 				_hand(layer, _draw_glows.bind(["h"]), true)
 				_hand(layer, _draw_panes.bind(["h"]))
+				if NewYear.now():
+					rockets = TitleRockets.new()
+					_sheet.add_child(rockets)
 			"valley":
+				if rockets != null:
+					_hand(layer, rockets.draw_river)
 				_hand(layer, _draw_glows.bind(["w", "l", "f"]), true)
 				_hand(layer, _draw_panes.bind(["w", "l"]))
 				_hand(layer, _draw_smoke)
@@ -224,6 +231,8 @@ func pose() -> void:
 	_fly(letter, places["letter"], _since(LETTER), LETTER.z, 9.0)
 	layers["range"].texture = _ledges[int(not _asleep())]
 	_pose_dragon()
+	if rockets != null:
+		rockets.pose(seconds)
 	if floori(seconds / TICK_S) != _tick:
 		_tick = floori(seconds / TICK_S)
 		for hand in _drawn:

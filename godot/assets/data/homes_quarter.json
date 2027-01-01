@@ -154,38 +154,79 @@
     },
     {
       "id": "town_tall_blue",
-      "bare": true,
       "mapId": "town",
       "door": [88, 38],
       "name": "The blue house",
-      "shell": "alchemist",
+      "shell": "blue",
       "yard": {
         "land": "grass",
         "paving": {"2": "gravel"},
-        "things": [["bush_1", 0.2, 5.4], ["bush_2", 20.4, 4.6], ["flowerbed_red", 6.6, 12.1], ["planter", 20.6, 8.4], ["bush_3", 0.1, 10.2]]
+        "things": [
+          ["planter", 0.0, 4.8],
+          ["flowerbed_red", 4.6, 12.9],
+          ["planter_2", 11.6, 12.9],
+          ["flowerbed_red", 17.8, 6.2],
+          ["planter", 17.6, 9.8],
+          ["bush_3", -0.2, 9.6]
+        ]
       },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["tree_family", 4, 0],
+        ["window_blue", 6, 0],
+        ["stove_blue", 2, 2],
+        ["pots_row", 6, 2, 2],
+        ["stairs_blue", 11, 2],
+        ["bed_blue", 2, 5],
+        ["chair_pots", 3, 5, 3],
+        ["rug_blue", 5, 4, 0, 4],
+        ["chair_left", 6, 5, 11, 2],
+        ["table_tea", 8, 5, -8],
+        ["chair_mother", 10, 5, -6, 3],
+        ["stand_pots", 12, 6],
+        ["nursery", 2, 9],
+        ["can_water", 11, 9],
+        ["patient", 13, 9, 6],
+        ["door_mat", 8, 9]
       ],
-      "folk": []
+      "folk": [
+        {
+          "id": "home_blue_lady",
+          "sprite": "lady_blue",
+          "hours": [6, 22],
+          "x": 6,
+          "y": 4,
+          "seat": [115, 97],
+          "rise": 0,
+          "face": "right",
+          "pose": "sit",
+          "line": "Sit wherever you like. (Every chair is taken.) There. Now you've met everybody."
+        },
+        {
+          "id": "home_blue_lady_abed",
+          "sprite": "lady_blue",
+          "hours": [22, 6],
+          "bed": [2, 5],
+          "line": "(Asleep, and very quiet about it. So are the other four hundred.)"
+        },
+        {
+          "id": "home_blue_caller",
+          "sprite": "crowd_carrier",
+          "hours": [9, 17],
+          "x": 10,
+          "y": 7,
+          "face": "up",
+          "line": "I only came for a cutting. She's asking its mother."
+        }
+      ],
+      "size": [17, 12],
+      "sheet": "indoors_quarter",
+      "reads": {
+        "tree_family": "Four hundred names. At the very top, in careful letters: Geranium. She was young, and there was only the one.",
+        "chair_mother": "The first one. It has the cushion, and the side of the table with the view. Somebody gave it to her. She hasn't said who.",
+        "nursery": "A cutting in every egg cup, with its name and its birthday. She eats her own egg out of her hand.",
+        "patient": "Edmund, under glass, in a scarf. There's nothing wrong with him. He likes to be asked."
+      },
+      "tucked": [["table_tea", "chair_"], ["chair_", "table_tea"]]
     },
     {
       "id": "town_tall_green",
@@ -249,6 +290,7 @@
           "x": 11,
           "y": 5,
           "face": "left",
+          "pose": "sleep",
           "line": "(It's heard every lute in here. One ear goes up for the bass, and it isn't even awake.)"
         }
       ],

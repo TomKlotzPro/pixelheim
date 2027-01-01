@@ -64,7 +64,7 @@ func cast(index: int) -> void:
 	var skill: Dictionary = skills[index]
 	var block := Skills.cast_block(GameState.hero, skill)
 	if block != "":
-		hero.refuse(block, index)
+		hero.refuse(block, index, func() -> bool: return Skills.cast_block(GameState.hero, skill) == block)
 		return
 	# A heal with nothing to mend, to purge or to lend is refused at no cost, as
 	# a potion is.

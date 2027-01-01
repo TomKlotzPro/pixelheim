@@ -98,12 +98,14 @@ func test_the_name_typed_is_the_name_it_has() -> void:
 	page._ask_name("russet")
 	page._refresh()
 	assert_eq(page.called, "Conker", "one is put forward")
-	page._write()
+	page._select(1)
+	page._act()
 	for letter: String in ["d", "e", "s", "q", "z"]:
 		_press(OS.find_keycode_from_string(letter.to_upper()), letter.unicode_at(0))
 	assert_eq(page.field.text, "desqz", "written over the one put forward")
 	_press(KEY_ENTER)
 	assert_eq([page.called, page.field, page.step], ["desqz", null, PetsScreen.NAME])
+	assert_eq(page.rows[page.selected]["label"], "Adopt desqz", "and the next E adopts it")
 	page._write()
 	page.field.text = "   "
 	var pad := InputEventAction.new()

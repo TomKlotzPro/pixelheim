@@ -51,6 +51,11 @@ func interact() -> void:
 	if beside.is_empty() and world.pet != null and (world.pet.in_reach() or Ride.refuses(world.pet)):
 		world.pet.stroke()
 		return
+	# The Sunken Marsh's own reeds are scenery, in a ghost's sight: what can be
+	# picked grows clear of the camps (Gathering.CLEAR_OF_CAMPS).
+	if beside.is_empty() and world.map.region_at(faced) == "marsh" and world.map.tile_at(faced) == "marsh":
+		world.messages.flash(Text.t("Rotten at the foot, every one. The sound reeds grow on dry grass, towards the village."))
+		return
 	talks.meet(beside)
 
 
