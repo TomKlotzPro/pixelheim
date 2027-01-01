@@ -22,6 +22,7 @@
   "places": {
     "mast": {"label": "On my boat's mast", "line": "Then you'll sail home by your own light. Tell the cod I said hello."},
     "door": {"label": "By my front door", "line": "Hang it on the right. Visitors look right. Nobody knows why."},
+    "hall": {"label": "In my castle's hall", "line": "In a castle? Hang it low. They only ever light the ceilings."},
     "ola": {"label": "Off Saltmere's jetty, for Ola", "line": "A float for Ola! She's lost nine. She says it's the fish."},
     "tree": {"label": "On the crooked tree", "line": "With my favourites. Nothing straight has ever hung there."}
   },

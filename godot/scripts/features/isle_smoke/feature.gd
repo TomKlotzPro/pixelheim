@@ -70,12 +70,15 @@ func _read(world: World) -> void:
 
 # --- The harness ----------------------------------------------------------------
 
-## `--blown have:mast`: a piece hung there already (have:tree, have:hat...).
+## `--blown have:mast`: a piece hung there already (have:tree, have:hat...), of the grain
+## after it (have:mast:4).
 func before_first_map(flags: HarnessFlags) -> void:
 	for leg in flags.list("--blown"):
 		if leg.begins_with("have:"):
 			var place := leg.get_slice(":", 1)
 			var row := {"c": leg.length() % 6, "r": 19, "l": 34, "d": 20, "b": 3}
+			if leg.count(":") > 1:
+				row["c"] = int(leg.get_slice(":", 2))
 			if place == "hat":
 				row = {"c": 5, "r": 30, "l": 36, "d": 0, "b": 2, "hat": 1}
 			if place == "tree":

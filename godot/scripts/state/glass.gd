@@ -12,7 +12,7 @@ const GRAINS := ["sea", "honey", "leaf", "ember", "plum", "ice"]
 ## Its light, by grain: what one sails by.
 const LIGHTS: Array[Color] = [Color("7fd0ee"), Color("ffc768"), Color("a4e06a"), Color("ff9a5c"), Color("b99aff"), Color("dcecff")]
 ## Where a piece may go, in the order it is asked. The tree takes as many as come.
-const PLACES := ["mast", "door", "ola", "tree"]
+const PLACES := ["mast", "door", "hall", "ola", "tree"]
 const KEPT := 6
 
 ## How long it stays soft out of the fire, how fast the fire gives it back.

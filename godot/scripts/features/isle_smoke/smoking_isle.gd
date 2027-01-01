@@ -188,10 +188,10 @@ func erupt() -> void:
 func _burn(delta: float) -> void:
 	sparks += delta
 	var up := smoothstep(0.6, 2.0, sparks) * (1.0 - smoothstep(SHOW - 3.0, SHOW, sparks))
-	_crown.energy = Lights.FIRE_ENERGY * (1.0 + up)
-	_tree_light.energy = TREE_GLOWS + 0.7 * up
+	_crown.set_meta("energy", Lights.FIRE_ENERGY * (1.0 + up))
+	_tree_light.set_meta("energy", TREE_GLOWS + 0.7 * up)
 	for i in _poles.size():
-		(_poles[i]["light"] as PointLight2D).energy = GLOWS + up * 0.45 * (0.6 + 0.4 * sin(sparks * 5.0 - i * 0.9))
+		_poles[i]["light"].set_meta("energy", GLOWS + up * 0.45 * (0.6 + 0.4 * sin(sparks * 5.0 - i * 0.9)))
 	# Each globe on its note, from the nearest the mouth outwards.
 	if sparks > 1.2 + _played * 0.34 and _played < 20:
 		Sound.play("crystal", false, NOTES[(_played * 2 + _played / 6) % NOTES.size()] * (1.0 if _played % 4 else 0.5), -11.0)

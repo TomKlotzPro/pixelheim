@@ -248,7 +248,8 @@ func hang_up() -> void:
 	_begin(DONE)
 	var row := glass.piece()
 	var shelf := GameState.settlement.glass
-	var places := Glass.PLACES.filter(func(place: String) -> bool: return place != "door" or GameState.household.owns_house())
+	var house := Town.house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
+	var places := Glass.PLACES.filter(func(place: String) -> bool: return house >= {"door": 1, "hall": Crowning.CASTLE}.get(place, 0))
 	if Glass.kind(row) in ["crooked", "hat"]:
 		places.push_front(places.pop_back())
 	var said: Dictionary = Text.doc("isle_smoke")["places"]

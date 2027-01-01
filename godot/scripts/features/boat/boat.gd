@@ -501,7 +501,7 @@ func _hang_glass() -> void:
 			_blown.queue_free()
 		_blown = GlassArt.hung(row, 1)
 		_swell.add_child(_blown)
-		_lamp.color = Glass.light(row)
+		_lamp.set_meta("tint", Glass.light(row))
 	if _blown != null:
 		_blown.position = _lamp.position - Vector2(0, 5)
 

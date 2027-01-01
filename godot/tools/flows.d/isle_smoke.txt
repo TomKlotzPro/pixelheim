@@ -15,3 +15,4 @@ smoke-sparks | --map offing --at 138,65 --day 3 --hour 22:00 --walk u --keys e,w
 smoke-yawns | --map offing --at 138,65 --day 3 --hour 22:00 --walk u --keys e,wait,down,down,wait,e,wait | blown=.*coughs open=none | travel
 # What was brought home hangs there.
 smoke-home | --map saltmere --at 32,30 --day 3 --hour 21:00 --blown have:ola | blown=1.at.ola.tree.-.coughs | travel
+smoke-hall | --map town_house --house-tier 4 --town-tier 4 --day 3 --hour 20:00 --seen crowned,crown:king --blown have:hall:0 | blown=1.at.hall.tree.-.coughs | rooms town
