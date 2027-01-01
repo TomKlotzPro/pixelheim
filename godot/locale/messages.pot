@@ -5609,6 +5609,10 @@ msgid "A fall now costs at least a night at the inn, and no longer wakes the wil
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A fallen ruler wakes in their own castle bed; the grown dragon lies by the hearth while the court or a feast sits, and lets you speak to whoever stands near"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A fight under the Deepwood's trees reads clearly, Old Greymaw and the Seam Warden look like themselves from behind, the Frostgate meets the Reach without a ruled line, and you can step along Sela's tent"
 msgstr ""
 
@@ -9493,6 +9497,10 @@ msgid "Nothing grows on a camp's trodden earth any more, no tree of the marsh st
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Nothing in them can be lost, and each leaves something in the village for good, and something to go back to"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nothing playing is cut when they arrive: the next sound and the next change of place use them"
 msgstr ""
 
@@ -9758,6 +9766,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the river, the duck turns in a curve with her young still in line behind her. Stand near the heron and you will hear its beak take a fish, then its wings as it leaves."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the sledge, Rimefang gains on whoever brakes, hits something or dawdles, and may have you; on the climb each red rag flies where the way goes, and a gust is a wall of snow you see coming"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11937,6 +11949,10 @@ msgid "The Menu button lists your screens, not your attacks: skills 4 to 6 show 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Menu's book counts the better finds in your pack, and the pack opens on the best"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Miners' Camp waypoint moved a few steps east, onto its road"
 msgstr ""
 
@@ -12118,6 +12134,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Stats card no longer scrolls with Large reading text"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Statue of the Five stands on the square in bronze, Liane's lantern lit at dusk, for whoever has paid for it already too"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12929,6 +12949,10 @@ msgid "The pages read better: dates and sums are written out as they are said, t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The paladin and the cleric earn mana by striking, the Oracle's path strikes harder, and the Nightblade and the Crusader hold against the strongest foes"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The paladin's heals grow with strength and are worth casting; the cleric's Mend heals less and costs more, and the great heals, a path's too, ask a share of the mana pool"
 msgstr ""
 
@@ -13505,6 +13529,14 @@ msgid "There is always something to learn with a point, and the greatest spells 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Thirteen Stories"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Thirteen stories to live with the people of Pixelheim and beyond, each over a few days and each something else to do: run after a cheese, push four hundred and one geraniums, keep the bakery one night, have a goblin to dinner, play in a tragedy, call the roll of seven soldiers. Whoever has one for you has a mark over their head, one a morning at most"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
 msgstr ""
 
@@ -13958,6 +13990,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What was dropped on the path by the wall glints now, and the journal says where to look once you have met the one who lost it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What you answer at court in the morning is going on somewhere in the village that afternoon, and the crown is wanted there: thirty-two scenes, to play or to settle with a word"
 msgstr ""
 
 #: assets/data/changelog.json
