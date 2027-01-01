@@ -113,6 +113,10 @@ func test_the_name_typed_is_the_name_it_has() -> void:
 	pad.pressed = true
 	get_viewport().push_input(pad)
 	assert_eq([page.called, page.field], ["desqz", null], "nothing written leaves the one it had")
+	page._write()
+	_press(KEY_Z, "z".unicode_at(0))
+	_press(KEY_ESCAPE)
+	assert_eq([page.called, page.field, page.step], ["desqz", null, PetsScreen.NAME], "and so does Esc, pressed once")
 	assert_eq(GameState.settlement.pets, {}, "and nobody is adopted yet")
 	GameState.settlement.pets = before
 
@@ -124,3 +128,11 @@ func _press(code: Key, letter := 0) -> void:
 	key.unicode = letter
 	key.pressed = true
 	get_viewport().push_input(key)
+
+
+func test_it_grows_on_its_straw_and_never_over_the_rafters() -> void:
+	for kind: Dictionary in Pets.data()["kinds"]:
+		var id: String = kind["id"]
+		var close := PetsScreen.close_on(id, kind["coats"][0]["id"])
+		var tall: Array = range(2, Pets.AGES).map(func(age: int) -> float: return PetsScreen._body(id, age, kind["coats"][0]["id"]).get_height() * close)
+		assert_between(tall[2], tall[0], PetsScreen.ROOM * Book.PX + close * FigureArt.GROUND, id)

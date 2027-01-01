@@ -13,10 +13,31 @@ const HOLDS := 2
 const BADLY_HURT := 0.3
 const STEPS_IN := 4.0 * MapView.TILE
 const STEPS_IN_EVERY := 12.0
+## The heads it has at each age; each barks in its turn, a breath after the last
+## and lower. And how far the fire along the old gate's keeper's back shows.
+const HEADS: Array[int] = [1, 1, 1, 2, 3]
+const IN_TURN := 0.13
+const TURNS_DB := -4.0
+const GLOWS := 40.0
 
 ## What it has gone to fetch ({at, gains, left}).
 var _brings := {}
 var _next_step_in := 0.0
+var _glow: PointLight2D
+
+
+func wear(at_age: int) -> void:
+	super(at_age)
+	if _glow == null and HEADS[age] == 3:
+		_glow = Lights.make(Vector2(0, _top() / 2.0), GLOWS, Lights.EMBER, Lights.EMBER_ENERGY)
+		_glow.set_meta("pulse", true)
+		add_child(_glow)
+
+
+func speak() -> void:
+	super()
+	for nth in range(1, HEADS[age]):
+		_after(nth * IN_TURN, Sound.play.bind(Sound.voice_for(id, "attack", "whiff"), true, VOICE[age] * (1.0 - 0.1 * nth), VOICE_DB + TURNS_DB * nth))
 
 
 func come_up() -> void:
@@ -76,7 +97,7 @@ func _leaves_on(foe: Enemy, _takes: int, first: bool) -> void:
 ## The hero badly hurt and not far: it is in the blow's way (`stand`).
 func steps_in(damage: int) -> bool:
 	var hero := GameState.hero
-	if down() or grows() or hero.hp > int(hero.stats["maxHp"]) * BADLY_HURT or not _knows("stand") \
+	if down() or grows() or kept_back() or hero.hp > int(hero.stats["maxHp"]) * BADLY_HURT or not _knows("stand") \
 			or GameClock.played() < _next_step_in or global_position.distance_to(world.player.global_position) > STEPS_IN:
 		return false
 	_next_step_in = GameClock.played() + STEPS_IN_EVERY

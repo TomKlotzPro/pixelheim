@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """The courier's field book: every layer of the Pack (an album of stamps), of
-an armour stand (the same album, open at the armoury's) and of the Shop (a
-stall set up across the book), drawn in code with book_art.py's pen. Our own
+an armour stand (the same album, open at the armoury's), of the jewel case
+(hand/jewel_page.py's casket laid on it) and of the Shop (a stall set up
+across the book), drawn in code with book_art.py's pen. Our own
 art, CC0 like the rest of the repo's code: things' icons, faces, the hero and
 what hangs on the stand are laid on by the game.
 
-A layer is a PNG cropped to what is drawn on it, in pack/, stand/, shop/ or, what
-all of them lay, shared/. Each page's json says where they go: "places" the top
+A layer is a PNG cropped to what is drawn on it, in pack/, stand/, jewels/, shop/
+or, what all of them lay, shared/. Each page's json says where they go: "places" the top
 left corner of what has one place, "stamps" the pixel of a layer that stands on
 the mark it is stamped on, "strips" the size and number of the frames that lie
 side by side in one picture, "slices" the edges (left, top, right, bottom) of a
@@ -14,7 +15,7 @@ picture that stretches between them, "marks" the page's middles [x, y], its
 boxes [x, y, wide, tall] and the size its words are written in, on the canvas.
 A word stands in the middle of its box's height.
 
-Run from godot/: python3 tools/pack_art.py [OUT] (needs Pillow).
+Run from godot/: python3 tools/pack_art.py [OUT] (needs Pillow, and numpy for the case).
 """
 import json
 import math
@@ -24,6 +25,7 @@ import sys
 
 from PIL import Image, ImageFilter
 
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hand"))
 from book_art import (AND, BRASS, FADED, INK, KRAFT, LAMP, NIGHT, OR, PENCIL, PENCIL_PALE, SUB, blank, blob, box_of, cel, disc, dots,
                       grow, hatch, hx, limb, line_of, mix, noise, over, part, peak, pen, poly, put, rag, ramp, ring, sheet, shift, sprite, stamp, stroke, wash)
 
@@ -757,6 +759,26 @@ def stand() -> None:
     places()
 
 
+# The jewel case.
+def jewels() -> None:
+    import jewel_page
+    case = jewel_page.case().image()
+    lay("jewels/case", lambda img: img.paste(case, jewel_page.AT))
+
+
+def jewel_marks() -> dict:
+    """A stand's, but for the left-hand page: a place for each jewel, and what
+    is said on the casket's own front."""
+    import jewel_page
+    marks = stand_marks()
+    del marks["whole"], marks["large"]["whole"]
+    marks["places"] = jewel_page.beds()
+    marks["over"]["figure"] = [*jewel_page.AT, jewel_page.W, jewel_page.H]
+    marks["news"] = {"words": words(111, 207.6, 176, [18, 16], "center", 2, 19), "strip": {"top": 202, "tall": [11, 18], "wider": 8}}
+    marks["large"]["news"] = {"words": words(111, 207.6, 176, [24, 21, 18], "center", 2, 24), "strip": {"top": 201, "tall": [12, 20], "wider": 8}}
+    return marks
+
+
 # The shop.
 DEED = """
 .KKKKKKKKKK...
@@ -1189,6 +1211,8 @@ with nothing and with a full load; `fullness`: up to which share satchel_1 to 4 
 to the right (`_light`), clear of the satchel. list.`needs`: what a recipe takes, in the Craft tab. `over`: where what is carried off the list, or off the figure, may be let go.""",
     "stand": "An armour stand (tools/pack_art.py): the pack's marks but for the left-hand page. " + WORDS_ABOUT + """whole: \
 what is done with the whole outfit, slips side by side round `middle`, `pad` each side of their words and `apart`, in no more than `room`.""",
+    "jewels": "The jewel case (tools/pack_art.py): an armour stand's marks but for the left-hand page. " + WORDS_ABOUT + """places: \
+each jewel's middle, then its cushion [x, y, wide, tall].""",
     "shop": "The Shop (tools/pack_art.py). " + WORDS_ABOUT + """card.`sell`: how many: an arrow's key, the `picker`'s words, the other key, `apart`, and on the words' last line what the purse holds `after`. \
 shelves: `goods` things to a page, a row of `columns` on each of the `boards`, and the cat in the last places. good: counted from the middle of its board's top. Its icon's lowest pixel stands on the board, whatever its height \
 (`pile`: a second one behind, for loaves and such; drawn on sketch, the icon's top is at `sketch`); after a `gap` comes the tag's paper, `paper` wider than its words (with a coin, without), its picture \
@@ -1214,7 +1238,7 @@ def write(page: str, marks: dict) -> None:
 
 
 def main() -> None:
-    for page, paint, marks in (("pack", pack, pack_marks), ("stand", stand, stand_marks), ("shop", shop, shop_marks)):
+    for page, paint, marks in (("pack", pack, pack_marks), ("stand", stand, stand_marks), ("jewels", jewels, jewel_marks), ("shop", shop, shop_marks)):
         for kept in (PLACES, STAMPS, STRIPS, SLICES):
             kept.clear()
         shared()

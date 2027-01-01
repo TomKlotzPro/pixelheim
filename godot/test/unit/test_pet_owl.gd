@@ -132,3 +132,21 @@ func test_a_wise_one_beside_them_the_hero_learns_a_tenth_more() -> void:
 		won[age] = int(GameState.spoils.defeat_monster(Bestiary.spawn("troll"), "", "", 1)["gains"]["xp"])
 	assert_eq(won[4], roundi(Bestiary.xp_for(Bestiary.spawn("troll"), 1) * 1.1))
 	assert_gt(won[4], won[3])
+
+
+func test_the_last_one_sheds_sparks_that_go_out() -> void:
+	var drawn: AnimatedSprite2D = autofree(AnimatedSprite2D.new())
+	drawn.sprite_frames = Figures.frames(Pets.sheet("owl", 4, "brown"))
+	drawn.play(Figures.pick(drawn.sprite_frames, "idle", "right"))
+	var owl := Pet.script_of("owl")
+	assert_null(owl.adorn(drawn, 2, "brown"))
+	var moon: Node2D = owl.adorn(drawn, 4, "brown")
+	add_child(drawn)
+	for tick in 400:
+		moon._physics_process(TICK)
+	assert_between(moon._loose.size(), 3, 6, "a few at a time")
+	drawn.play(Figures.pick(drawn.sprite_frames, "fallen", "right"))
+	for tick in 200:
+		moon._physics_process(TICK)
+	assert_eq(moon._loose.size(), 0, "none while it is down")
+	remove_child(drawn)

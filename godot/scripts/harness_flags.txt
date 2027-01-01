@@ -92,6 +92,8 @@ walk-path |  | with rankup: walk the new rank's path
 --path | <ids> | a path already walked (juggernaut,bastion), or its last step alone (unbroken: those before it too); with --level its skills are bought (unsaid, the class's first path as far as the level's rank goes; none, no path yet) | path | 280
 stats |  | the stats sheet, points to spend | stats | 290
 skills |  | the skills sheet, points to spend | skills | 300
+animal |  | the page of the animal beside the hero (with --pet, or nobody) | animal | 305
+--pick | <n> | with animal: the n-th thing on it chosen, from 0 (itself, its name, three qualities, five tricks, three orders, the others)
 create |  | hero creation over the title, a role picked (--role, else the ranger) and a name typed | create | 310
 --name | <name> | with create: the name typed, not Robin (PIX-481: sixteen W)
 whatsnew |  | with title: What's new over it | whatsnew | 330
