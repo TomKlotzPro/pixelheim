@@ -59,7 +59,7 @@ func _read(row: Variant, at: String, gates: Array) -> void:
 		if row.get("pieces") is Array and row["pieces"][0] is Dictionary:
 			here.append_array(_when(row["pieces"][0].get("when", [])))
 		# A favour asked only after a step of the story, or another favour.
-		if row.get("opensAfter") is String:
+		if row.get("opensAfter") is String and not row.has("orRank"):
 			var step := MainQuest.step(row["opensAfter"])
 			here.append({"when": step["when"] if not step.is_empty() else {"kind": "questDone", "questId": row["opensAfter"]}})
 		if row.has("minTownTier"):

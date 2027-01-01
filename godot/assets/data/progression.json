@@ -24,7 +24,8 @@
       "reward": {"gold": 70, "xp": 15},
       "accepted": "Rook in Saltmere swears the smugglers left a cask of their rum in the sea cave. If it's real, I want it behind my bar.",
       "completed": "Real, and terrible, and the regulars will love it. Your drinks are on the house. Well - the first one.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 1
     },
     {
       "id": "sela_spoon",
@@ -234,7 +235,8 @@
       "reward": {"gold": 90, "xp": 25, "itemId": "ember_shard"},
       "accepted": "Garrick's lot at Blackiron dig the best iron in the Reach. Bring me three lumps of it and I'll show you what a forge is for.",
       "completed": "Feel the weight of that. I'll make something worth it - and take these embers, I've no use for fire I didn't light.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 2
     },
     {
       "id": "iva_reeds",
@@ -426,7 +428,8 @@
       "reward": {"gold": 60, "xp": 35, "itemId": "gem"},
       "accepted": "My father wore Greyhold's badge till the day the fort fell. They laid the garrison in the crypt under the cellars. If his badge is down there with them, I'd like it home.",
       "completed": "That's his. The tower's worn right off it from his thumb. Thank you. He kept this for a rainy day, and it's raining.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 2
     },
     {
       "id": "bram_shaftcheese",
@@ -437,7 +440,8 @@
       "reward": {"gold": 40, "xp": 20, "itemId": "cheese_wheel"},
       "accepted": "The miners at Blackiron age a cheese down the shafts. Black rind, they say, and it hums. I need it. For science.",
       "completed": "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a fair trade between cheese people.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 2
     },
     {
       "id": "bram_imps",
@@ -470,7 +474,8 @@
       "reward": {"gold": 60, "xp": 35, "itemId": "elixir"},
       "accepted": "Yeti fur spins into the warmest thread there is. The Frostgate's full of yetis, I hear. Two pelts' worth?",
       "completed": "Smells awful. Spins beautifully. Here - a little something from my stores while I get weaving.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 3
     },
     {
       "id": "mira_thimble",
@@ -848,6 +853,7 @@
       "accepted": "The old oak at the forest's edge, east of the gate. Bring me this week's letter. And don't read it. Much.",
       "completed": "He wrote again. I knew he would.",
       "opensAfter": "relics_taken",
+      "orRank": 1,
       "choice": {
         "prompt": [
           "(She reads it, and goes pink.) \"Your eyes are like two good cheeses.\" Nobody's ever said that to me.",
@@ -957,6 +963,7 @@
       "accepted": "Two trolls nap on my oak's roots. Move them along, any way you like, and she's mine.",
       "completed": "Trolls gone. Now for my oak.",
       "opensAfter": "letter_pell",
+      "orRank": 1,
       "choice": {
         "prompt": [
           "Trolls gone. I went to fell her this morning, and there's a little door in her roots. With a knocker. And a mat.",
@@ -1039,6 +1046,7 @@
       "accepted": "I left a jar in the north-west reeds last night. There's a wisp in it now. Bring it quick, before it fades.",
       "completed": "There she is. (He holds the jar up to the fog.) Now the lost will follow her light to me, not to that bridge. Business!",
       "opensAfter": "letter_aske",
+      "orRank": 1,
       "timed": {
         "seconds": 20,
         "clock": "Pike's wisp",
