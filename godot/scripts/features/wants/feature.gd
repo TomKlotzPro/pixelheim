@@ -28,7 +28,9 @@ func every_second(world: World) -> void:
 		for row in Wants.lacks(slate.place["id"], GameState):
 			if not Wants.is_heard(slate.place["id"], row["itemId"], GameState):
 				Wants.hear(slate.place["id"], row["itemId"], GameState)
-				world.hud.hint("slate")
+				# Not in Odo's room: the line would lie under the arrow to his door.
+				if not RoomArt.is_room(world.map.id):
+					world.hud.hint("slate")
 
 
 func needs(state: Node) -> Array[Dictionary]:
@@ -37,11 +39,13 @@ func needs(state: Node) -> Array[Dictionary]:
 		var rows := Wants.known(place["id"], state).filter(func(row: Dictionary) -> bool: return Wants.left(place["id"], row["itemId"], state) > 0)
 		if rows.is_empty() or not Post.reachable(place["keeper"], state.progression, state.settlement, state.world.discovered):
 			continue
-		var names := rows.map(func(row: Dictionary) -> String: return Catalog.item_name(row["itemId"]))
+		# One line a place: what the hero carries of it already, else the first.
+		var carried := rows.filter(func(row: Dictionary) -> bool: return Catalog.held(state.pack.items, row["itemId"]) > 0)
+		var item_id: String = (carried + rows)[0]["itemId"]
 		out.append({
-			"id": "want:" + place["id"], "kind": "want", "who": place["keeper"], "says": Text.t("Bring %s what it lacks: %s") % [Text.mid(Catalog.place_name(place["of"])), ", ".join(names)],
-			"pays": rows.reduce(func(sum: int, row: Dictionary) -> int: return sum + Wants.pays(row["itemId"]) * Wants.left(place["id"], row["itemId"], state), 0),
-			"worth": Needs.worth("want"), "taken": rows.any(func(row: Dictionary) -> bool: return Catalog.held(state.pack.items, row["itemId"]) > 0),
+			"id": "want:" + place["id"], "kind": "want", "who": place["keeper"],
+			"says": Text.t("Bring %s to %s") % [Catalog.item_name(item_id), Text.mid(Catalog.place_name(place["of"]))],
+			"pays": Wants.pays(item_id) * Wants.left(place["id"], item_id, state), "worth": Needs.worth("want"), "taken": not carried.is_empty(),
 		})
 	out.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return one["pays"] > other["pays"])
 	return out.slice(0, MOST)
@@ -50,9 +54,7 @@ func needs(state: Node) -> Array[Dictionary]:
 # ---- E on the slate, and on the honey --------------------------------------------------
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	for place: Dictionary in Wants.places():
-		if place["slate"]["mapId"] != world.map.id or GameState.progression.prologue != Prologue.DONE:
-			continue
+	for place: Dictionary in Slates.here(world.map.id) if GameState.progression.prologue == Prologue.DONE else []:
 		if cell == Slates.cell_of(place["slate"]):
 			return Rect2(Vector2(cell.x, cell.y - 1) * MapView.TILE, Vector2(1, 2) * MapView.TILE)
 		if _on_stand(place, cell):
@@ -63,17 +65,17 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	if prompt_at(world, cell) == null:
 		return false
-	for place: Dictionary in Wants.places():
-		if place["slate"]["mapId"] != world.map.id:
-			continue
+	for place: Dictionary in Slates.here(world.map.id):
 		if _on_stand(place, cell):
 			world.interaction.talks._open_stall(place["counter"])
 			return true
 		# Read out, for whoever can't tell a chalked fish from a chalked lemon.
-		var rows := Wants.lacks(place["id"], GameState)
-		for row in rows:
+		var names := []
+		for row in Wants.lacks(place["id"], GameState):
 			Wants.hear(place["id"], row["itemId"], GameState)
-		world.messages.flash(Text.t("Chalked up: %s and %s.") % rows.map(func(row: Dictionary) -> String: return Text.mid(Catalog.item_name(row["itemId"]))))
+			if Wants.left(place["id"], row["itemId"], GameState) > 0:
+				names.append(Catalog.item_name(row["itemId"]))
+		world.messages.flash([Text.t("All rubbed out until morning."), Text.t("Chalked up: %s."), Text.t("Chalked up: %s and %s.")][names.size()] % names)
 		return true
 	return false
 

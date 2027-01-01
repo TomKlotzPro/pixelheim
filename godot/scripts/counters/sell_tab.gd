@@ -139,7 +139,7 @@ func _sell(item_id: String, count: int) -> void:
 		return
 	counter.please()
 	if first or trade.missed_here(item_id) == 0:
-		counter.status.text += " " + String(at["first" if first else "enough"])
+		counter.status.text = at["first" if first else "enough"]
 
 
 func piece_of(row: Dictionary) -> Dictionary:
@@ -177,10 +177,9 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 	return out
 
 
-## What the place pays for what it is short of, for how many, and what after.
+## For how many of them the place pays what its row says.
 func _short_line(row: Dictionary) -> String:
-	var trade := GameState.trade
-	return Text.t("Missed here: %d each for %d, then %d") % [int(row["cost"]), trade.missed_here(row["item_id"]), trade.item_usually_pays(row["item_id"])]
+	return Text.t("Missed here: %d more at this price") % GameState.trade.missed_here(row["item_id"])
 
 
 # ---- the question: how many, or all the junk -------------------------------------------

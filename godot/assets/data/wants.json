@@ -1,5 +1,5 @@
 {
-  "about": "What each place makes well and what it badly lacks (Wants): bought where it is made, carried where it is missed, and paid `times` what it cost for the first `few` of the day (by the village's age), the usual price after that. `fits`: how many of each of the trade's goods the hero can carry, by age; `crate`: how many more once its `when` holds (a boat). A place's `counter` is the shop that pays; `makes` what it sells of its own, each with its `when`; `lacks` two lists, what somebody else makes and what anybody can find, of which the first whose `when` holds is today's. `who` says it in passing, `news` is what the carters tell Odo when it changes, `first` the keeper's word for the first one ever brought, `enough` for the last one wanted today. The slate by the counter (`slate`: its cell, and its foot `x` pixels into it) shows both; `stand` is a counter that is a thing, E on it.",
+  "about": "What each place makes well and what it badly lacks (Wants): bought where it is made, carried where it is missed, and paid `times` what it cost for the first `few` of the day (by the village's age), the usual price after that. `fits`: how many of each of the trade's goods the hero can carry, by age; `crate`: how many more once its `when` holds (a boat). A place's `counter` is the shop that pays; `makes` what it sells of its own, each with its `when`; `lacks` two lists, what somebody else makes and what anybody can find, of which the first whose `when` holds is today's. `who` says it in passing, `news` is what the carters tell Odo when it changes, `first` the keeper's word for the first one ever brought, `enough` for the last one wanted today. The slate by the counter (`slate`: its cell, and its foot `x` pixels into it) shows both; `stand` is a counter that is a thing, E on it. The last place is no place: Tove's stall on the village's market days (MarketDay), who from the Town on buys one thing a season by the crate (`takes`: how many instead of `few`).",
   "times": 2.75,
   "few": [2, 3, 5, 8],
   "fits": [2, 3, 5, 8],
@@ -58,7 +58,7 @@
       "keeper": "saltmere_marta",
       "slate": {"mapId": "saltmere", "cell": [25, 17], "x": 2},
       "makes": [{"itemId": "trade_herring", "when": []}, {"itemId": "trade_lemons", "when": [{"kind": "seen", "sceneId": "isle:far"}]}],
-      "first": "Put it down gently. And nobody shout, or I'll have the whole quay in here with spoons.",
+      "first": "Put it down gently. And not a word outside, or I'll have the whole quay in here.",
       "enough": "There. The quay will sleep tonight. Bring more tomorrow, they'll have forgotten by then.",
       "lacks": [
         [
@@ -67,7 +67,7 @@
             "when": [{"kind": "season", "season": "winter"}],
             "who": "saltmere_brin",
             "says": "The whole quay has a cough. The foghorn's getting jealous. Honey, that's what we want.",
-            "news": "The carters say all Saltmere is coughing. You can hear it from the cliff road. They'd give a lot for honey."
+            "news": "All Saltmere is coughing, the carters say. You can hear it from the cliff road. They'd love some honey."
           },
           {
             "itemId": "trade_wool",
@@ -98,7 +98,7 @@
       "of": "blackiron",
       "counter": "quartermaster",
       "keeper": "mines_brann",
-      "slate": {"mapId": "blackiron", "cell": [25, 18], "x": 14},
+      "slate": {"mapId": "blackiron", "cell": [23, 18], "x": 2},
       "makes": [{"itemId": "trade_oil", "when": []}],
       "first": "That's not iron. It's better than iron. Don't tell the iron.",
       "enough": "That's every shift seen to. Any more today and they'll start expecting it.",
@@ -109,7 +109,7 @@
             "when": [{"kind": "freed", "campId": "diggers"}],
             "who": "mines_garrick",
             "says": "We've our yard back, so that's three shifts again, and three thirsts. Water's for pumps. Bring cider.",
-            "news": "Blackiron has its yard back and three shifts down the mine. The carters say they'd pay silly money for cider."
+            "news": "Blackiron has its yard back, and three shifts down the mine. They'd pay silly money for cider."
           },
           {
             "itemId": "trade_furs",
@@ -145,7 +145,7 @@
             "when": [{"kind": "season", "season": "autumn"}],
             "who": "mire_pike",
             "says": "Nothing but eel since spring. An eel looks at you. A herring in a barrel minds its own business.",
-            "news": "Old Pike's tired of eel, the carters say. He'd take a barrel of herring and not argue about the price. He argued about everything else."
+            "news": "Old Pike's tired of eel, the carters say. He'd take a barrel of herring and not even argue."
           },
           {"itemId": "trade_oil", "when": [], "who": "mire_pike", "says": "The fog ate another lamp. That's three this week. I can't grow lamp oil, can I?"}
         ],
@@ -154,7 +154,7 @@
             "itemId": "ember_shard",
             "when": [],
             "who": "mire_pike",
-            "says": "An ember shard in each boot, that's how you live to be a ferryman. Mine went out on Tuesday."
+            "says": "An ember shard in each boot, that's how you get to be an old ferryman. Mine went out on Tuesday."
           }
         ]
       ]
@@ -175,14 +175,14 @@
             "when": [{"kind": "seen", "sceneId": "isle:far"}],
             "who": "greyhold_fenwick",
             "says": "Half the wall has loose teeth. The physician wrote \"lemons\" and went home. Nobody here has ever seen a lemon.",
-            "news": "Greyhold's asking for lemons. For teeth, the carters say. I didn't ask which end."
+            "news": "Greyhold's asking for lemons. For teeth. I said I'd never met a lemon with teeth."
           },
           {
             "itemId": "trade_wool",
             "when": [{"kind": "settler", "settlerId": "settler_mira"}],
             "who": "greyhold_fenwick",
-            "says": "Forty soldiers on that wall, and nineteen good socks. We take turns.",
-            "news": "Greyhold is out of wool, the carters say. They've been sharing socks. That's not a thing I needed to know."
+            "says": "Forty soldiers on that wall, and thirty-one good socks. We take turns.",
+            "news": "Greyhold is out of wool, the carters say. They're sharing socks. I didn't need to know that."
           },
           {
             "itemId": "trade_herring",
@@ -196,8 +196,8 @@
             "itemId": "forest_herb",
             "when": [{"kind": "season", "season": "winter"}],
             "who": "greyhold_fenwick",
-            "says": "The whole wall coughs at night. It keeps the enemy off. It keeps us off our sleep. Herbs for tea, please.",
-            "news": "Greyhold's wall is coughing. The carters thought it was under attack. They want herbs for tea."
+            "says": "On that wall in winter, the only officer anybody listens to is the kettle. Herbs for tea, please.",
+            "news": "Greyhold wants herbs for tea, the carters say. Nobody up there talks any more. They just steam."
           },
           {
             "itemId": "deep_root",
@@ -224,7 +224,7 @@
             "when": [{"kind": "season", "season": "winter"}],
             "who": "frost_linnea",
             "says": "Nothing's come up the pass in days. Last night I described a cheese to everybody. They asked me to do it again.",
-            "news": "Nothing's getting up to Frostgate in this snow. The carters say they talk about cheese up there the way we talk about summer."
+            "news": "Nothing's getting up to Frostgate in this snow. They talk about cheese up there the way we talk about summer."
           },
           {"itemId": "trade_cider", "when": [], "who": "frost_linnea", "says": "Water freezes up here. Tea freezes. Cider at least thinks it over first."}
         ],
@@ -234,6 +234,45 @@
             "when": [],
             "who": "frost_linnea",
             "says": "I keep one green leaf in a book, so I don't forget green. It's going brown. A few herbs would be a kindness."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "crates",
+      "of": "market",
+      "counter": "market_caravan",
+      "keeper": "market_tove",
+      "takes": 12,
+      "slate": {"mapId": "town", "cell": [49, 32], "x": 6},
+      "makes": [],
+      "first": "So that's what a back is for. Gunnar keeps a mule.",
+      "enough": "That's the wagon full. I'll be sitting on it all the way home.",
+      "lacks": [
+        [
+          {
+            "itemId": "trade_cider",
+            "when": [{"kind": "townTier", "tier": 3}, {"kind": "season", "season": "spring"}],
+            "who": "market_tove",
+            "says": "The pass opens, we get there first, and all they say is: cider? So I buy it by the crate."
+          },
+          {
+            "itemId": "trade_herring",
+            "when": [{"kind": "townTier", "tier": 3}, {"kind": "season", "season": "summer"}],
+            "who": "market_tove",
+            "says": "Herring travels well in summer. Not pleasantly. Well. I'll take a whole crate."
+          },
+          {
+            "itemId": "trade_oil",
+            "when": [{"kind": "townTier", "tier": 3}, {"kind": "season", "season": "autumn"}],
+            "who": "market_tove",
+            "says": "We always mean to be home before dark, and it's always dark by four. Lamp oil, by the crate."
+          },
+          {
+            "itemId": "trade_honey",
+            "when": [{"kind": "townTier", "tier": 3}, {"kind": "season", "season": "winter"}],
+            "who": "market_tove",
+            "says": "Eleven wagoners, five days of snow, only porridge. Honey, by the crate. They've started eyeing the mule."
           }
         ]
       ]

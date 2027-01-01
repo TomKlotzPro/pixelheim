@@ -11,6 +11,8 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## The numbers the counter sets a piece against what's worn by (PIX-336),
 ## in the order its card lists them.
 const COMPARED := ["damage", "armor", "strength", "intelligence", "dexterity", "defense", "endurance"]
+## How many goods lie on the shelves before their page turns.
+const SHELVES := 8
 ## Junk is cheap (PIX-336): a material worth this much or less, never more.
 const JUNK_VALUE := 25
 ## Junk is what's past this many crafts' worth of the most a recipe takes.
@@ -69,10 +71,14 @@ func price_of(item_id: String) -> int:
 	return price
 
 
-## What a shop sells now, what its place makes of its own first (Wants), with the
-## owner's pick of the day in a shop you own.
+## What a shop sells now, with the owner's pick of the day in a shop you own. What its
+## place makes of its own (Wants) ends the first of its shelves: seen as they open,
+## and never what a first E buys.
 func shop_wares(shop_id: String) -> Array:
-	var wares: Array = Wants.makes(shop_id, owner) + Economy.shop_stock(shop_id, stock_stage(), owner.town_tier())
+	var wares: Array = Economy.shop_stock(shop_id, stock_stage(), owner.town_tier())
+	var own := Wants.makes(shop_id, owner)
+	var at := clampi(SHELVES - own.size(), 0, wares.size())
+	wares = wares.slice(0, at) + own + wares.slice(at)
 	if owned_shop_map(shop_id) != "":
 		var pick := Town.owner_pick(shop_id, owner.holdings.steps_now() / int(Town.bank("daySteps")))
 		if pick != "" and pick not in wares:

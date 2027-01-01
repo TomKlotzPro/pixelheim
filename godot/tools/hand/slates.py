@@ -12,18 +12,18 @@ WIDE, HIGH = 11, 9
 CHALK = {
     'trade_cheese': ['.......www.', '....www..ww', '.www......w', 'wwwwwwwwwww', 'w.........w', 'w.ww....w.w', 'w.ww..w...w', 'w.........w', 'wwwwwwwwwww'],
     'trade_wool': ['...wwwww...', '..w.g...w..', '.w.g.www.w.', '.wg.w...ww.', '.w.w.ggg.w.', '.ww.g...ww.', '..w.g.gg.w.', '...wwwww..w', '........ww.'],
-    'trade_herring': ['.w.w...w.w.', '.www...www.', '..w.....w..', '.wwwwwwwww.', 'wgggggggggw', 'w.........w', 'wgggggggggw', 'w.........w', '.wwwwwwwww.'],
+    'trade_herring': ['..wwwwwww..', '.ggggggggg.', '.w.......w.', 'w..www..w.w', 'w.w.wwwww.w', 'w..www..w.w', '.w.......w.', '.ggggggggg.', '..wwwwwww..'],
     'trade_lemons': ['......ww...', '.....w.....', '...wwwww...', '..w.....w..', 'ww..g....ww', 'w..g......w', 'ww.......ww', '..w.....w..', '...wwwww...'],
     'trade_oil': ['.....w.....', '....w.w....', '....www....', '.....g.....', '..wwwww..ww', '.w.....ww..', 'w.......w..', 'w......w...', '.wwwwww....'],
     'trade_honey': ['..wwwwwww..', '..w.w.w.w..', '...wwwww...', '..w.....w..', '.w.......w.', '.w.ggggg.w.', '.w.ggggg.w.', '.w.......w.', '..wwwwwww..'],
     'trade_cider': ['..ww.ww....', '.w..w..w...', '.wwwwwww...', '.w.....www.', '.w.g.g.w..w', '.w.g.g.w..w', '.w.g.g.www.', '.w.....w...', '.wwwwwww...'],
-    'trade_furs': ['ww.......ww', 'w.wwwwwww.w', '.w.......w.', '..w.g.g.w..', '..w..g..w..', '..w.g.g.w..', '.w.......w.', 'w.www.www.w', 'ww...w...ww'],
+    'trade_furs': ['.ww.www.ww.', '.wwwwwwwww.', '..wwwwwww..', '...wwgww...', '...wwgww...', '..wwwgwww..', '.wwwwwwwww.', '.ww..w..ww.', '.....w.....'],
     'sea_glass': ['...wwwww...', '.ww.....w..', 'w...gg...w.', 'w..g......w', 'w.g.......w', 'w........w.', '.w.....gw..', '..w...gw...', '...wwww....'],
-    'marsh_reed': ['..w.....w..', '..w....www.', '.www...www.', '.www...www.', '.www....w..', '..w..g..w..', '..w.g...w..', '..wg....w..', '..w.....w..'],
-    'fresh_fish': ['...........', '...wwww...w', '.ww....w.ww', 'w.w..g..w.w', 'w....g....w', '.w...g..w.w', '..ww...w.ww', '...www....w', '...........'],
+    'marsh_reed': ['.....w.....', '....www....', '.w..www..w.', '.w..www.www', 'www.www.www', 'www..w..www', 'www..w.g.w.', '.w.g.wg..w.', '.w..gw...w.'],
+    'fresh_fish': ['...........', '....www...w', '..wwwwww.ww', '.w.ww.wwww.', 'wwww.wwwww.', '.www.wwwww.', '..wwwwww.ww', '....www...w', '...........'],
     'ember_shard': ['.g...w...g.', '....w.w....', '..g.w.w.g..', '...w...w...', '...w.g.w...', '..w..g..w..', '..w..g..w..', '...w...w...', '....www....'],
     'deep_root': ['..w..w..w..', '...w.w.w...', '...wwwww...', '..w.....w..', '..wgg...w..', '...w...w...', '...w.g.w...', '....w.w....', '.....w.....'],
-    'forest_herb': ['.....w.....', '....www....', '.ww..w..ww.', '.www.w.www.', '...wwwww...', '.ww..w..ww.', '.www.w.www.', '...wwwww...', '.....w.....'],
+    'forest_herb': ['.wwww......', '.wwgww.www.', '.wgwww.wwww', '..www.wwgww', '....w.wgww.', '....w.w....', '....www....', '.....w.....', '....w......'],
 }
 INKS = {'w': C('plaster', 5), 'g': C('slate', 4)}
 NIGHT, DUST = C('tar', 1), C('tar', 2)
@@ -91,7 +91,7 @@ def honey_stand():
     c.rect(2, 15, 41, 17, C('drift', 3)); c.rect(2, 15, 41, 15, C('drift', 4)); c.rect(2, 17, 41, 17, C('drift', 2)); c.rect(2, 18, 41, 18, C('drift', 1))
     jar = ['.wwwww.', 'wwwwwvv', '.rrrrr.', '.5444r.', '5544433', '5z44433', '5z44433', '5444433', '.44333.']
     k = key(amber='...345', plaster='...vwz', ember='..r')
-    c.map(5, 6, jar, k); c.map(14, 6, jar, k); c.map(9, 2, [], k); c.map(32, 6, jar, k)
+    c.map(5, 6, jar, k); c.map(14, 6, jar, k); c.map(32, 6, jar, k)
     c.map(23, 9, ['.444444.', '45x45x44', '4x45x45x', '4454x443', '.333333.', '..2..2..'], key(amber='..2345', gold='..x'))  # a comb, on its dish
     c.rect(22, 14, 31, 14, C('plaster', 3)); c.rect(23, 14, 27, 14, C('plaster', 4))
     c.outline()

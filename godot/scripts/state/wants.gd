@@ -10,8 +10,10 @@ extends RefCounted
 ## the day it last said thank you.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-## The ledger's keys, each followed by a place, and `HEARD` and `HAD` by a thing too.
+## The ledger's keys, each followed by a place, and all but `THANKED` by a thing too:
+## the day the hero learnt of it, the day whoever misses it said so, how many it had.
 const HEARD := "heard:"
+const SAID := "said:"
 const HAD := "had:"
 const THANKED := "thanked:"
 ## The day the `HAD` counts are of.
@@ -84,7 +86,7 @@ static func pays(item_id: String) -> int:
 
 ## How many more of `item_id` that place takes at that price before the morning.
 static func left(place_id: String, item_id: String, state: GameStateScript) -> int:
-	return maxi(0, _by_age("few", state) - int(_today(state).get(HAD + place_id + ":" + item_id, 0)))
+	return maxi(0, int(place(place_id).get("takes", _by_age("few", state))) - int(_today(state).get(HAD + place_id + ":" + item_id, 0)))
 
 
 ## So many more of it had there today (less, taken back): the first of the day is a
@@ -168,25 +170,35 @@ static func asked_for(item_id: String, state: GameStateScript) -> bool:
 		return known(at["id"], state).any(func(row: Dictionary) -> bool: return row["itemId"] == item_id))
 
 
-## What `npc_id` lets slip of what their place lacks: {place, itemId, line}, {} when
-## they have nothing new to say. Each once.
+## What `npc_id` lets slip of what their place lacks, whether the slate was read
+## before or not: {itemId, line, heard (to call once it is said)}, {} when they have
+## nothing new to say. Each once, and a season's once a year.
 static func word(npc_id: String, state: GameStateScript) -> Dictionary:
-	for at: Dictionary in places():
+	for at: Dictionary in places() if state.progression.prologue == Prologue.DONE else []:
 		for row in lacks(at["id"], state):
-			if row["who"] == npc_id and not is_heard(at["id"], row["itemId"], state):
-				return {"place": at["id"], "itemId": row["itemId"], "line": row["says"]}
+			if row["who"] == npc_id and _is_new(SAID, at["id"], row, state):
+				return {"itemId": row["itemId"], "line": row["says"], "heard": say.bind(at["id"], row["itemId"], state)}
 	return {}
 
 
+static func say(place_id: String, item_id: String, state: GameStateScript) -> void:
+	hear(place_id, item_id, state)
+	state.settlement.wants[SAID + place_id + ":" + item_id] = Gathering.day_of(state.world.steps)
+
+
 ## What the carters told Odo: a place the hero has heard of lacks something else now.
-## The same form, {} for no news; what a season brings back is news again.
+## The same form.
 static func news(state: GameStateScript) -> Dictionary:
 	for at: Dictionary in places():
 		if not state.settlement.wants.keys().any(func(key: String) -> bool: return key.begins_with(HEARD + at["id"] + ":")):
 			continue
 		for row in lacks(at["id"], state):
-			var seasonal: bool = row["when"].any(func(when: Dictionary) -> bool: return when["kind"] == "season")
-			var heard := int(state.settlement.wants.get(HEARD + at["id"] + ":" + row["itemId"], -1))
-			if row.has("news") and (heard < 0 or (seasonal and Gathering.day_of(state.world.steps) - heard > Seasons.DAYS)):
-				return {"place": at["id"], "itemId": row["itemId"], "line": row["news"]}
+			if row.has("news") and _is_new(HEARD, at["id"], row, state):
+				return {"itemId": row["itemId"], "line": row["news"], "heard": hear.bind(at["id"], row["itemId"], state)}
 	return {}
+
+
+## Whether `row` was never marked so (HEARD, SAID), or a season has brought it back.
+static func _is_new(mark: String, place_id: String, row: Dictionary, state: GameStateScript) -> bool:
+	var day := int(state.settlement.wants.get(mark + place_id + ":" + row["itemId"], -1))
+	return day < 0 or (Gathering.day_of(state.world.steps) - day > Seasons.DAYS and row["when"].any(func(when: Dictionary) -> bool: return when["kind"] == "season"))

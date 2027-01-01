@@ -41,13 +41,16 @@ func _rows() -> Array:
 
 func test_every_want_says_all_it_must() -> void:
 	for at: Dictionary in Wants.places():
-		assert_eq(at["lacks"].size(), 2, "%s lacks two things" % at["id"])
 		assert_false(Economy.shop(at["counter"]).is_empty(), at["id"])
+		if at["id"] == "crates":
+			continue
+		assert_eq(at["lacks"].size(), 2, "%s lacks two things" % at["id"])
 		for of: Array in at["lacks"]:
 			assert_eq(of[-1]["when"], [], "%s: the last one holds whatever happens" % at["id"])
 	for pair: Array in _rows():
 		var row: Dictionary = pair[1]
-		assert_false(Npcs.by_id(row["who"], []).is_empty(), "%s %s: who says it" % [pair[0]["id"], row["itemId"]])
+		var known: bool = not Npcs.by_id(row["who"], []).is_empty() or Town.market("keepers").any(func(keeper: Dictionary) -> bool: return keeper["id"] == row["who"])
+		assert_true(known, "%s %s: who says it" % [pair[0]["id"], row["itemId"]])
 		assert_ne(row["says"], "")
 		var cost := Economy.buy_price(row["itemId"])
 		assert_between(float(Wants.pays(row["itemId"])) / cost, 2.5, 3.0, "%s: two and a half to three times what it cost" % row["itemId"])
@@ -131,6 +134,22 @@ func test_a_few_of_each_fit() -> void:
 	assert_false("trade_cheese" in state.household.to_put_away())
 
 
+func test_tove_buys_one_thing_a_season_by_the_crate_from_the_town_on() -> void:
+	var state := _state(2)
+	state.trade.stall_shop = "market_caravan"
+	state.pack.add_item("trade_honey", 14)
+	Seasons.held = "winter"
+	assert_eq(state.trade.missed_here("trade_honey"), 0, "a Village fills no crate")
+	state.settlement.town_tier = 3
+	assert_eq(state.trade.missed_here("trade_honey"), 12)
+	assert_eq(Wants.word("market_tove", state)["itemId"], "trade_honey")
+	for season: String in Seasons.NAMES:
+		Seasons.held = season
+		var wanted := Wants.lacks("crates", state)
+		assert_eq(wanted.size(), 1, season)
+		assert_false(wanted[0]["itemId"] in ["trade_cheese", "trade_wool"], "she could buy those across the square")
+
+
 func test_what_is_missed_follows_the_year_and_what_the_hero_did() -> void:
 	var state := _state(2)
 	var made := func(place_id: String) -> String: return Wants.lacks(place_id, state)[0]["itemId"]
@@ -153,9 +172,10 @@ func test_somebody_says_it_once_and_the_carters_say_when_it_changes() -> void:
 	var state := _state()
 	assert_eq(Wants.news(state), {}, "no news of a place the hero knows nothing of")
 	assert_eq(Wants.known("saltmere", state), [])
+	Wants.hear("saltmere", "trade_cheese", state)
 	var word := Wants.word("saltmere_ola", state)
-	assert_eq(word["itemId"], "trade_cheese")
-	Wants.hear(word["place"], word["itemId"], state)
+	assert_eq(word["itemId"], "trade_cheese", "the slate was read, and she says it all the same")
+	word["heard"].call()
 	assert_eq(Wants.word("saltmere_ola", state), {})
 	assert_eq(Wants.known("saltmere", state).map(func(row: Dictionary) -> String: return row["itemId"]), ["trade_cheese"])
 	assert_eq(Wants.news(state), {})

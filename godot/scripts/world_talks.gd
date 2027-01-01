@@ -354,6 +354,11 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		word["heard"].call()
 	elif offer.is_empty() and npc["id"] == Company.data()["npc"] and _ask_along(npc, box, false):
 		return
+	# What their place is short of, in passing, when they have nothing else to ask.
+	var short := Wants.word(npc["id"], GameState)
+	if not short.is_empty() and offer.is_empty() and handed.is_empty() and tale.is_empty():
+		npc = _saying(npc, npc["lines"] + [short["line"]])
+		short["heard"].call()
 	if npc["id"] == "innkeeper" and world.map.id == "town_inn" and offer.is_empty() and handed.is_empty() and GameState.pack.gold >= GameState.upkeep.night_cost():
 		# Heard out, the bed she names is offered, as her tent's is.
 		once_heard(func() -> void: interaction.things.ask_night(Text.t("The bed"), INN_BED))
@@ -433,9 +438,6 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var feast := BanquetDay.word(id, GameState)
 	if not feast.is_empty() and feast["key"] not in GameState.sky_told:
 		return {"line": feast["line"], "heard": func() -> void: GameState.sky_told[feast["key"]] = true}
-	var short := Wants.news(GameState) if id == "shopkeeper" else Wants.word(id, GameState)
-	if not short.is_empty():
-		return {"line": short["line"], "heard": Wants.hear.bind(short["place"], short["itemId"], GameState)}
 	var day := Gathering.day_of(GameState.world.steps)
 	var raining: bool = world.soundscape != null and (world.soundscape.raining() or world.soundscape.rain_on_roof(world.map))
 	var sky := Npcs.sky_line(npc, raining, DayNight.is_night(GameState.world.steps), day)
@@ -451,6 +453,9 @@ func _word_of(npc: Dictionary) -> Dictionary:
 ## shop: "" leaves the shop its own greeting.
 func counter_word(npc: Dictionary) -> String:
 	var word := _word_of(npc)
+	if word.is_empty():
+		# What another place lacks now, at Odo's; over any other counter, their own.
+		word = Wants.news(GameState) if npc["id"] == "shopkeeper" else Wants.word(npc["id"], GameState)
 	if word.is_empty():
 		var tale := Tales.word(npc["id"], GameState)
 		return tale["lines"][0] if tale.get("kind", "") == "talk" else ""

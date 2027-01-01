@@ -11,9 +11,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("wants", func() -> void:
 		if GameState.progression.prologue != Prologue.DONE:
 			return
-		for place: Dictionary in Wants.places():
-			if place["slate"]["mapId"] != view.data.id:
-				continue
+		for place in here(view.data.id):
 			var slate := Slate.new()
 			slate.place = place
 			slate.add_to_group(GROUP)
@@ -24,6 +22,14 @@ func build(view: MapView, slices: Slicer) -> void:
 				stand_on(view, WorldArt.sprite(Slate.ART, place["stand"]["look"]), at, Vector2(TILE, TILE - 1.0))
 				for by in 2:
 					block(view, at + Vector2i(by, 0)))
+
+
+## The places whose slate hangs on `map_id` today: Tove's only while the market's
+## stalls are out (MarketDay).
+static func here(map_id: String) -> Array:
+	return Wants.places().filter(func(place: Dictionary) -> bool:
+		return place["slate"]["mapId"] == map_id and not Wants.lacks(place["id"], GameState).is_empty() \
+			and (place["id"] != "crates" or MarketDay.open(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps))))
 
 
 static func cell_of(spot: Dictionary) -> Vector2i:

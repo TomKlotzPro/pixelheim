@@ -978,7 +978,7 @@
       "weight": 3,
       "value": 14,
       "trade": true,
-      "description": "A bale, carded by Mira and tied twice. It smells of a sheep with opinions."
+      "description": "A bale, carded by Mira. It smells of a sheep with opinions."
     },
     "trade_herring": {
       "name": "Salt Herring",
@@ -987,7 +987,7 @@
       "weight": 4,
       "value": 8,
       "trade": true,
-      "description": "A barrel from Saltmere. It keeps for a year. So does the smell."
+      "description": "A barrel from Saltmere. The lid's nailed down twice: once for the fish, once for the smell."
     },
     "trade_lemons": {
       "name": "Lemons",
