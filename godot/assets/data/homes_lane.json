@@ -253,7 +253,8 @@
           "x": 5,
           "y": 3,
           "face": "left",
-          "line": "The cat sleeps in the madder basket. It went in white."
+          "pose": "sleep",
+          "line": "The cat usually sleeps in the madder basket. It went in white."
         }
       ],
       "size": [22, 12],

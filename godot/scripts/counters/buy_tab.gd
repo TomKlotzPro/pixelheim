@@ -66,9 +66,25 @@ func _goods() -> Array[Dictionary]:
 			"piece": {"itemId": item_id, "rarity": "common", "bonus": 0} if Catalog.item(item_id).has("slot") else {},
 			"tag": "Pixelheim's own" if signature else ("Owner's pick" if picked_here and item_id not in stock else ""),
 			"words": words, "verb": verb(), "enabled": GameState.pack.gold >= price,
-			"action": func() -> void: _after(trade.buy_item(item_id), Text.t("Bought %s.") % Catalog.item_name(item_id), "Not enough gold."),
+			"action": _buy.bind(item_id),
 		})
 	return out
+
+
+## Bought; a second of the same gear, or a piece worse than what's worn, only
+## when E is pressed again (two swords went to a mage who was reading).
+func _buy(item_id: String) -> void:
+	var question := ""
+	if Catalog.item(item_id).has("slot"):
+		if GameState.pack.gear.any(func(kept: Dictionary) -> bool: return kept["itemId"] == item_id):
+			question = Text.t("You have one of those already. Do it again to buy another.")
+		elif GameState.trade.verdict({"itemId": item_id, "uid": "", "rarity": "common", "bonus": 0}) == "worse":
+			question = Text.t("What you wear serves you better. Do it again to buy this one anyway.")
+	if question != "" and counter.status.text != question:
+		counter.status.text = question
+		Sound.play("ui_deny")
+		return
+	_after(GameState.trade.buy_item(item_id), Text.t("Bought %s.") % Catalog.item_name(item_id), "Not enough gold.")
 
 
 ## A good whose twin waits in the pack, better than what's worn: E puts it on

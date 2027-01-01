@@ -390,7 +390,7 @@ func test_every_tab_says_how_to_reach_the_others() -> void:
 	var counter := _counter("Buy", "town_smith")
 	for name in counter.tabs:
 		counter.switch(counter.tabs.find(name))
-		assert_has(_says(counter.footer), "tabs, at a row's end" if name == "Buy" else "tabs", name)
+		assert_has(_says(counter.footer), "tabs", name)
 
 
 ## At Hilda's Salvage: E, E broke two pieces for good. A piece asks first,
@@ -982,7 +982,7 @@ func test_a_counters_shelves_turn_and_forget_the_thing_left() -> void:
 	counter._command(_action(&"move_up")).call()
 	var goods := int(counter.marks["shelves"]["goods"])
 	assert_eq(counter.shelves.shelf, (counter.rows.size() - 1) / goods, "up from the first board is the last page")
-	assert_eq(counter.selected, ShopScreen.toward(0, Vector2i.UP, counter.rows.size(), goods, 4), "its last board")
+	assert_eq(counter.selected, ShopScreen.along(0, -1, counter.rows.size(), goods, 4), "its last column")
 	assert_eq(counter.status.text, "", "what was said of the thing left is gone")
 	counter._command(_action(&"move_down")).call()
 	assert_eq(counter.selected, 0, "and down from the last the first")

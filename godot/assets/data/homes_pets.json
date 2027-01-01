@@ -30,13 +30,13 @@
         ["bed_hortense", 2, 2],
         ["nightstand", 4, 2, 2],
         ["stove_hortense", 9, 2],
-        ["fox_waiting", 16, 2, -2],
+        ["fox_waiting", 14, 2, 4],
         ["bucket_ready", 18, 2, -9],
         ["bale_seat", 9, 5, -4],
         ["basket_great", 16, 4, 0],
         ["basket_middling", 15, 6, 8],
         ["basket_little", 16, 8, -4],
-        ["post_climb", 14, 7, 0],
+        ["post_climb", 16, 2, 2],
         ["aviary", 18, 8, 4],
         ["rack_washing", 2, 6, 2],
         ["tub_pond", 3, 8, 0],
@@ -65,7 +65,7 @@
           "y": 6,
           "seat": [148, 96],
           "face": "right",
-          "line": "I only came in to look. That was Tuesday. I live on the bale now."
+          "line": "I only came in to look. That was Tuesday. She sells them out in the yard, by day. In here they just live."
         },
         {
           "id": "home_pets_dog",
@@ -82,7 +82,16 @@
         "shelf_fox": "What the fox has had to give back: four left gloves, a spoon, somebody's cellar key, and a letter to you, licked.",
         "wall_leads": "Six leads, each under its name. The seventh is a ship's cable, and its label only says \"later\".",
         "bucket_ready": "A bucket, kept full. The wall beside it is scorched, at the height of a very small sneeze.",
-        "basket_great": "The big basket is the bear's. The bear is in the smallest one, and nobody has the heart to say so."
+        "basket_great": "The big basket is the bear's. The bear is in the smallest one, and nobody has the heart to say so.",
+        "basket_middling": "The chick is three times the size of his mother. She still tells him to sit down.",
+        "basket_little": "The bear is asleep. His basket gave up in March, and nobody has told him either.",
+        "post_climb": "The lion cub went up by himself. Coming down is a matter he'd rather not discuss.",
+        "aviary": "The owl turns her head to you, all the way round, then goes back to being asleep. The door has never been shut.",
+        "rack_washing": "The kid looks you in the eye and goes on eating the towel. It was the last one.",
+        "tub_pond": "The frog isn't for sale. He came with the pond, and he has the papers.",
+        "fox_waiting": "The fox sits very straight and very good. Count your gloves.",
+        "dragonet_sorry": "The dragonet opens one eye. He's sorry about the wall. He's sorry about the next one, too.",
+        "stove_hortense": "The black cat got here first and has the top. The grey one got here second, and hasn't forgotten."
       }
     },
     {

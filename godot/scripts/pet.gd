@@ -103,6 +103,8 @@ var _held := 0.0
 var _next_bark := 0.0
 ## The moment it grows in, while it runs.
 var _growing: GrowthScreen
+## The heart over it, from a stroke till it has gone.
+var _heart: PetLight
 ## Those it has struck already, by id; and whether what it does once a fight is
 ## done, till the fight is over.
 var _struck_by_it := {}
@@ -419,8 +421,9 @@ func in_reach() -> bool:
 
 
 ## Whether they have turned to it, for the prompt over it: it is always by.
+## Not under the heart of a stroke: the prompt stood on it.
 func faced() -> bool:
-	return _still_for > 0.3 and not _going and world.player.facing.dot(world.player.global_position.direction_to(global_position)) > 0.7
+	return _still_for > 0.3 and not _going and not is_instance_valid(_heart) and world.player.facing.dot(world.player.global_position.direction_to(global_position)) > 0.7
 
 
 ## The hero's hand on it: its joy, and a little light.
@@ -431,7 +434,7 @@ func stroke() -> void:
 	facing = "left" if to.x > 0.0 else "right"
 	_going = false
 	glad()
-	PetLight.heart(self, Vector2(0, _top("joy") - 9.0))
+	_heart = PetLight.heart(self, Vector2(0, _top("joy") - 9.0))
 	Sound.play("skill_docked", true, 1.0, VOICE_DB)
 
 

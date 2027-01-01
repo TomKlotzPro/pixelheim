@@ -134,9 +134,30 @@ func _command(event: InputEvent) -> Callable:
 	for way: Array in [["move_left", Vector2i.LEFT], ["move_right", Vector2i.RIGHT], ["move_up", Vector2i.UP], ["move_down", Vector2i.DOWN]]:
 		if event.is_action_pressed(way[0], true) and not rows.is_empty():
 			var step: Vector2i = way[1]
-			var to := ShopScreen.toward(selected, step, rows.size(), int(marks["board"]["shown"]), int(marks["board"]["wide"]))
+			var to := toward(selected, step, rows.size(), int(marks["board"]["shown"]), int(marks["board"]["wide"]))
 			return _select.bind(to if to >= 0 and to != selected else selected + step.x + step.y)
 	return super(event)
+
+
+## The place `way` of `from` on a board of `goods` posters to a page, `wide`
+## to a row, `count` in all; -1 where the step leaves them sideways. A
+## shorter row is met at its last thing, and past the last page, or before
+## the first, is the other.
+static func toward(from: int, way: Vector2i, count: int, goods: int, wide: int) -> int:
+	var page := from / goods
+	var place := from % goods
+	var column := place % wide
+	var here := mini(goods, count - page * goods)
+	if way.x != 0:
+		var to := place + way.x
+		return page * goods + to if column + way.x >= 0 and column + way.x < wide and to < here else -1
+	var board := place / wide + way.y
+	if board >= 0 and board * wide < here:
+		return page * goods + mini(board * wide + column, here - 1)
+	page = posmod(page + way.y, ceili(float(count) / goods))
+	here = mini(goods, count - page * goods)
+	board = 0 if way.y > 0 else (here - 1) / wide
+	return page * goods + mini(board * wide + column, here - 1)
 
 
 func _footer() -> String:
