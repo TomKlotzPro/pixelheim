@@ -1,5 +1,5 @@
 class_name HudAnimal
-extends Control
+extends TextureButton
 ## areas: screen town combat
 ## The animal beside the hero, in a small medallion of its own at the right of
 ## their tubes (HudCorner): its face, its health in the groove round it, grey
@@ -31,7 +31,11 @@ func _init(of: HudDock) -> void:
 
 func _ready() -> void:
 	dock.speaks(self)
-	UiStyle.clicks(self, func() -> void: dock.world.screens.open_screen("animal"))
+	focus_mode = FOCUS_NONE
+	mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	# As it is let go: opened at the press, the page took the same finger for a
+	# press of its own, on whatever was sliding in under it.
+	pressed.connect(func() -> void: dock.world.screens.open_screen("animal"))
 	add_child(HudArt.piece("animal_well"))
 	_face = TextureRect.new()
 	_face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
