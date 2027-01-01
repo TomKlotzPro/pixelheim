@@ -22,6 +22,11 @@ static func lies() -> Array:
 	return ["things", ""]
 
 
+## What they ask for today, in place of the line for another day, "" for no more than that.
+static func order(_row: Dictionary) -> String:
+	return ""
+
+
 func centre() -> Vector2:
 	return at(from.x, from.y)
 

@@ -1,0 +1,18 @@
+{
+  "apron": {"at": [24, 0, 18, 24], "frames": 1, "foot": [9, 23]},
+  "bowl": {"at": [179, 0, 17, 12], "frames": 1, "foot": [8, 11]},
+  "cheese": {"at": [135, 0, 18, 13], "frames": 1, "foot": [9, 12]},
+  "drum": {"at": [340, 0, 16, 8], "frames": 2, "foot": [8, 7]},
+  "mug": {"at": [96, 0, 13, 14], "frames": 1, "foot": [6, 13]},
+  "pie": {"at": [196, 0, 18, 12], "frames": 1, "foot": [9, 11]},
+  "says_down": {"at": [0, 0, 24, 27], "frames": 1, "foot": [12, 26]},
+  "says_left": {"at": [42, 0, 27, 22], "frames": 1, "foot": [15, 21]},
+  "says_right": {"at": [69, 0, 27, 22], "frames": 1, "foot": [12, 21]},
+  "sigh": {"at": [372, 0, 17, 8], "frames": 3, "foot": [8, 7]},
+  "spilt_bowl": {"at": [109, 0, 26, 14], "frames": 1, "foot": [13, 13]},
+  "spilt_cheese": {"at": [294, 0, 21, 9], "frames": 1, "foot": [11, 8]},
+  "spilt_mug": {"at": [153, 0, 26, 13], "frames": 1, "foot": [13, 12]},
+  "spilt_pie": {"at": [315, 0, 25, 9], "frames": 1, "foot": [13, 8]},
+  "tray": {"at": [214, 0, 32, 12], "frames": 1, "foot": [16, 11]},
+  "tray_big": {"at": [246, 0, 48, 12], "frames": 1, "foot": [24, 11]}
+}

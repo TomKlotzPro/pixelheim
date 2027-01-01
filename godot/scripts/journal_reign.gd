@@ -1,16 +1,10 @@
 class_name JournalReign
-extends RefCounted
+extends JournalPage
 ## areas: quest story
 ## The journal's Reign, for whoever wears the crown: what it came to, a line
 ## and a stamp each, by the day: the crowning, the first answer at court, the
 ## camps freed, the places that joined and the country they became (Realm); then
 ## who serves and what was built, which no day was kept of.
-
-var journal: JournalScreen
-
-
-func _init(of: JournalScreen) -> void:
-	journal = of
 
 
 ## Its lines, the oldest first: [{stamp, day (-1 when nobody wrote it down),
@@ -48,14 +42,21 @@ static func entries(settlement: SettlementState, seen: Array[String]) -> Array[D
 	return out
 
 
+func there() -> bool:
+	return GameState.has_seen(Crowning.CROWNED)
+
+
+func goes_to(_by: int, _held: bool) -> int:
+	return -1
+
+
+func leaves() -> int:
+	return ceili(journal.pages.size() / (2.0 * int(journal.ruled("reign")["rows"])))
+
+
 func fill() -> void:
 	journal.pages = entries(GameState.settlement, GameState.progression.story_seen)
 	show_leaf()
-
-
-## How many lines a leaf holds, both its pages.
-func room() -> int:
-	return 2 * int(journal.ruled("reign")["rows"])
 
 
 func show_leaf() -> void:

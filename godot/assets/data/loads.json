@@ -5,6 +5,7 @@
   "grows": 0.1,
   "waits": "For %s, %s. %d gold and a thanks.",
   "full": "Your back is taken. One at a time.",
+  "road": "Not with this on your back. It goes by the road: that's what they pay for.",
   "lost": "It was heavier to leave than to carry. It's on your back again.",
   "kinds": [
     {"id": "fragile", "how": "It breaks. Don't roll, and don't get hit.", "breaks": ["roll", "blow", "fall"], "loses": 0.15},

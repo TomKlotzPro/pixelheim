@@ -71,7 +71,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if shop == "":
 		return false
 	var talks := world.interaction.talks
-	talks._open_stall(shop, talks.counter_word(Catalog.one(MarketDay.keepers(GameState.town_tier()), shop, "shop")))
+	talks.open_stall(shop, talks.counter_word(Catalog.one(MarketDay.keepers(GameState.town_tier()), shop, "shop")))
 	return true
 
 

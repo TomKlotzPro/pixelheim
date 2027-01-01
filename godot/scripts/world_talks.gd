@@ -49,7 +49,7 @@ func meet(beside: Dictionary) -> void:
 		# The town's own (Perrine) has a word for the day first, as its keepers do.
 		var word := counter_word(npc) if world.map.id == "town" else ""
 		said = word if word != "" else said
-		_open_stall(trader, said if said != "" else Quests.after_choice(id, GameState.progression.quests, Gathering.day_of(GameState.world.steps)))
+		open_stall(trader, said if said != "" else Quests.after_choice(id, GameState.progression.quests, Gathering.day_of(GameState.world.steps)))
 	elif at_stall and not quest_word:
 		# A keeper on the burnt square: Sela's tent takes a
 		# guest for the night, the others trade from their stalls.
@@ -58,7 +58,7 @@ func meet(beside: Dictionary) -> void:
 			# night was bought with a second E here, a Sleep there).
 			interaction.things.ask_night(Text.t("Sela's tent"), Town.ashes_tent(Town.done_projects(GameState.settlement)), npc)
 		else:
-			_open_stall(Economy.shop_at(String(Npcs.by_id(id, []).get("mapId", ""))), counter_word(npc))
+			open_stall(Economy.shop_at(String(Npcs.by_id(id, []).get("mapId", ""))), counter_word(npc))
 	elif GameState.trade.active_shop() != "" and not quest_word and id == Npcs.keeper_of(world.map.id).get("id", ""):
 		open_shop("", counter_word(npc))
 	elif npc.has("opens") and not quest_word:
@@ -93,7 +93,7 @@ func open_shop(tab := "", greeting := "") -> void:
 
 
 ## A stall's counter: the shop as if in its building, until the screen closes.
-func _open_stall(shop_id: String, greeting := "") -> void:
+func open_stall(shop_id: String, greeting := "") -> void:
 	GameState.trade.stall_shop = shop_id
 	var screen := preload("res://scripts/shop_screen.gd").new()
 	screen.greeting = greeting
@@ -286,8 +286,8 @@ func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	box.on_choice = func(index: int) -> void:
 		GameState.dialogue_closed.connect(func(_who: String) -> void:
 			Tales.choose(said["tale"], said["id"], options[index]["id"], GameState)
-			# A guess that missed is asked again there and then.
-			if options[index].get("to", "") == said["id"]:
+			# A guess that missed is asked again there and then, « let me think » another time.
+			if said.has("again") and options[index].get("to", "") == said["id"]:
 				talk.call_deferred(npc), CONNECT_ONE_SHOT)
 	_open(box, _saying(npc, said["lines"]).merged({"id": "tale"}, true))
 	return true

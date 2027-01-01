@@ -1,5 +1,5 @@
 class_name JournalLadder
-extends RefCounted
+extends JournalPage
 ## areas: quest town story
 ## The journal's Ladder: what Pixelheim calls the hero, one name above the other
 ## (Standing.names), in ink as far as they have climbed and in pencil from there up.
@@ -8,11 +8,15 @@ extends RefCounted
 ## that the thanks that carry them up, with the last few who said it. Once they wear
 ## the crown, what came of it is over the page (JournalReign).
 
-var journal: JournalScreen
+
+## Once the Night of Ash is over.
+func there() -> bool:
+	return GameState.progression.prologue == Prologue.DONE
 
 
-func _init(of: JournalScreen) -> void:
-	journal = of
+## Up is a rung higher.
+func goes_to(by: int, held: bool) -> int:
+	return super(-by, held)
 
 
 func fill() -> void:
@@ -25,8 +29,7 @@ func fill() -> void:
 	for step in journal.pages.size():
 		_rung(step, step <= now)
 	_thanks()
-	if journal.has("reign"):
-		journal.over_page(Text.t("your reign, over the page"), 1, journal.switch_to.bind("reign"))
+	journal.next_over()
 	show_chosen()
 
 
