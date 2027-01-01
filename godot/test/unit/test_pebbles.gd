@@ -151,6 +151,15 @@ func test_an_answer_lays_its_pebble() -> void:
 	assert_eq(state.progression.pebbles.keys(), ["brann_goblin:chase", "court:goose:ban"])
 
 
+## Fenwick's five are home the day their bail is paid, as if nobody had ever told on them.
+func test_hob_is_home_once_the_bail_is_paid() -> void:
+	var hob := Npcs.by_id("saltmere_hob", [])
+	state.progression.pebbles["fenwick_locket:turn_in"] = {"day": 1}
+	assert_false(Npcs.beat_met(hob["when"], state.progression, state.settlement, state.post))
+	state.progression.pebbles["fenwick_locket:turn_in"]["righted"] = 2
+	assert_true(Npcs.beat_met(hob["when"], state.progression, state.settlement, state.post))
+
+
 # --- How they take the hero ------------------------------------------------------------
 
 ## The hero loved, or feared, by the deeds there are.

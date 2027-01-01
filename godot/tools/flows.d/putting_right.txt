@@ -1,0 +1,7 @@
+# The flows of the three worst put right, seen through in the world (features/putting_right).
+# Ola is given what was hers: she throws a pearl back in the sea, and goes in after it.
+right-pearl | --map saltmere --at 30,20 --day 3 --hour 11:00 --purse 300 --pebbles rook_captain:split --talk-to saltmere_ola --keys e,wait,down,e,wait,e,wait --wait 18 --lang en | gold=180 open=none pebbles=0:0/0.last.rook_captain:split:grey righting=rook_captain:split.done | quest story field
+# Forty-one pennies back in the fountain: forty from the hero's hand, and the last is Pip's.
+right-pennies | --map town --at 37,31 --town-tier 4 --day 3 --hour 11:00 --purse 300 --pebbles court:wishes:lend --talk-to kid_pip --keys e,wait,down,e,wait,e,wait --wait 18 --lang en | gold=259 open=none pebbles=0:0/0.last.court:wishes:lend:grey righting=court:wishes:lend.done | town story
+# The night after the bail is paid, five of them by the north stair, while Ulla looks at a wall.
+right-stair | --map greyhold --at 14,24 --day 3 --hour 22:30 --pebbles fenwick_locket:turn_in:righted --wait 24 --lang en | open=none pebbles=0:0/0.last.fenwick_locket:turn_in:grey righting=fenwick_locket:turn_in.done | quest travel field

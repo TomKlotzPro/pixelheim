@@ -1,0 +1,76 @@
+{
+  "about": "What one only has on one side of what people say (OneSide, Pebbles.side), each once. `key`, for who they love, handed over on the square as what comes with a name is (Standing): the plate (`said`), the mayor's `word`, the `thing`, and where it goes (`lets`). `door`: the little one in the Town Hall's wall, `shut` to whoever has no key, and as it `turns`; the goose behind it (homes_one_side.json) has an `egg`, worth `gold`, and then nods (`knows`). `rook`, for who they fear: what he says the `first` time, `again`, and since the `cake`, the hero's answers (`offers`), and his `crate`, which goes out between its `hours`: what he says of it, by day (`early`) and at night, what is read if the hero walks off with it (`left`), what Corporal Bunt says if they walk into the lantern (`asked`), and the harbour house, what Brin says to who was asked and who wasn't, then whoever is there (`party`), Bunt (and what he says `after`), and Rook's pay with his note, `gold` or half. `nell`, for who nobody can make out: what she writes as she follows, by what the hero does (`notes`), when one speaks to her (`busy`), when her page is `full`, what she makes of it (`ends`) and the hero's answers; then her `slate` on the square, which counts from that day on.",
+  "key": {
+    "said": "The village has a present for you.",
+    "word": "Mayor Aldric: \"The key of the village. It goes to whoever we're fondest of. The last one was a horse. A very good horse.\"",
+    "thing": "The key of the village.",
+    "lets": "Nobody has ever found what it opens. There's a little door in the Town Hall's wall that nobody has ever seen open."
+  },
+  "door": {
+    "cell": [37, 19],
+    "shut": "A little door, low in the Town Hall's wall. It comes up to your knee. Nobody has ever seen it open.",
+    "turns": "The key turns without a sound. Somebody oils it.",
+    "gold": 400,
+    "egg": "She looks at the key, then at you. Then she pushes an egg across with one foot. It's heavy. It's gold.",
+    "knows": "She nods to you. From her, that's a speech."
+  },
+  "rook": {
+    "who": "saltmere_rook",
+    "first": [
+      "They say people count the spoons after you. They don't. They leave them out for you, now. I call that talent.",
+      "I keep a back room, for people with talent. It isn't there. Nobody's ever seen it. Mind your head."
+    ],
+    "again": ["The back room? There isn't one. ...Mind your head."],
+    "cake": ["What cake? ...Forty-one candles, it took. So I'm told. Mind your head."],
+    "offers": [
+      {"label": "Show me", "line": "After you. I never turn my back on a friend. Nothing personal."},
+      {"label": "Another night", "line": "Then I never asked. And you never said no."}
+    ],
+    "crate": {
+      "hours": [20, 5],
+      "gold": 300,
+      "early": "A crate. On the side, very small: \"Not before dark.\" And under it, smaller: \"Yes, you.\"",
+      "says": ["That one goes to the harbour house tonight. Past the lantern. If anybody asks you what's in it, it's worth half."],
+      "offers": [
+        {"label": "Give it here", "line": "Flat. Carry it flat. And don't ask me why flat."},
+        {"label": "What's in it?", "line": "There. That's just the sort of thing I mean. Come back when you've stopped wondering."}
+      ],
+      "left": "You put the crate down by the road. By tomorrow it'll be back in its corner. Nobody will have seen how.",
+      "asked": ["Evening. That looks heavy. What's in it?"],
+      "answers": [
+        {"label": "Fish", "line": "(He sniffs.) Vanilla fish. ...Off you go. I'll be thinking about that all night."},
+        {"label": "(Look at him)", "line": "(He takes a step back.) No. Quite right. I never asked. What crate?"}
+      ],
+      "brin": "Did he ask? ...He didn't? Then he doesn't know. Put it down. Flat. It's iced.",
+      "brin_asked": "He ASKED? Well, he asks everybody. He never guesses. Put it down. Flat. It's iced.",
+      "now": "NOW!",
+      "party": {"saltmere_marta": "Happy birthday!", "saltmere_ola": "HAPPY BIRTHDAY!", "saltmere_brin": "Forty-one!"},
+      "bunt": ["(His helmet comes off.) I was sure it was brandy.", "Forty-one years. I didn't know anybody had it written down."],
+      "pays": "From Rook, with a note: \"It was brandy. If anybody asks, it was brandy.\"",
+      "pays_half": "From Rook, with a note: \"Half. He asked. And it was BRANDY.\"",
+      "after": ["I've had three slices. I'm on duty, so it's medicinal."]
+    }
+  },
+  "nell": {
+    "who": "kid_nell",
+    "starts": "Don't mind me. I'm writing.",
+    "notes": {
+      "walks": ["Walks. Left foot first.", "Looked at a hen. Didn't say why.", "Hums. Out of tune. That's not a crime.", "Went round a puddle. Puddle's fine."],
+      "stands": ["Stands still. Thinking, or lost.", "Still standing. I've drawn a cloud."],
+      "talks": ["Talks to people. Lets them finish.", "Somebody smiled. Before, or after?", "Said hello. I've underlined it."],
+      "white": ["That was nice. I SAW that."],
+      "black": ["I saw that. I'm pressing quite hard."]
+    },
+    "busy": "(She doesn't look up.) I'm not here. Go on with what you were doing.",
+    "full": "That's the page full!",
+    "ends": [
+      "I've followed you all day. Two columns. One's for kind, and one's for not.",
+      "They come out the same. I measured them with my arm. So I asked Pip, and Pip voted for the goose."
+    ],
+    "offers": [
+      {"label": "Put me with the kind ones", "line": "(She rubs something out.) In pencil. I've only got pencil."},
+      {"label": "Put me with the others", "line": "The ones who ARE never say so. That's two against one. I'm going to need a bigger slate."}
+    ],
+    "slate": "\"KIND, %d. NOT KIND, %d. WRONG, Pip.\" It's in chalk. She does it again every morning."
+  }
+}

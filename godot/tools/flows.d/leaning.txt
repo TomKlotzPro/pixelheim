@@ -1,0 +1,9 @@
+# The flows of leaning on a counter (features/leaning): what one may do there beside buying and selling.
+# Odo's: the Lean tab is the last, E on its row, and the shelves come down by a third with him saying so.
+lean-odo | --map town_shop --at 8,3 --town-tier 3 --day 3 --hour 11:00 --walk u --keys e,a,wait,s,wait,e,wait --wait 0.5 --lang en | open=shop_screen pebbles=0:-1/1.last.lean:shopkeeper:black | trade town
+# The day after: a crate where he stands, and its note; no counter opens.
+lean-shut | --map town_shop --at 8,3 --town-tier 3 --day 3 --hour 11:00 --pebbles lean:shopkeeper --walk u --keys e,wait --lang en | open=none leaning=shut.shopkeeper@8,2 plate=.*My.back.* | trade town
+# Nor from Vex's cauldron, with Vex out after the sharp kind.
+lean-shut-cauldron | --map town_alchemist --at 14,3 --town-tier 3 --day 3 --hour 11:00 --pebbles lean:alchemist_vex --walk u --keys e,wait --lang en | open=none leaning=shut.alchemist_vex@8,2 plate=.*sharp.kind.* | trade town
+# Marta's cousin stands by her, and says nothing.
+lean-cousin | --map saltmere --at 27,18 --day 3 --hour 11:00 --pebbles lean:saltmere_marta --walk u --keys e,wait --lang en | open=none leaning=after.saltmere_marta@26,17 plate=.*says.nothing.* | trade town

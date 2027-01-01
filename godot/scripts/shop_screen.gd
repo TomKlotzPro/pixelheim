@@ -19,7 +19,7 @@ const FRONTS := {
 	"odo": ["herbs", "red"], "smith": ["shoe", "blue"], "alchemist": ["flask", "green"], "chandler": ["herbs", "ochre"],
 	"quartermaster": ["shoe", "ochre"], "sutler": ["shoe", "green"], "caravan": ["shoe", "red"], "market_fish": ["herbs", "blue"],
 	"market_caravan": ["flask", "ochre"], "market_curios": ["flask", "blue"], "market_spice": ["herbs", "ochre"],
-	"night_oven": ["herbs", "ochre"],
+	"night_oven": ["herbs", "ochre"], "back_room": ["flask", "ochre"],
 }
 ## Where a bought thing flies: the satchel over the list, or with more tabs
 ## than leave it room, the Sell tab's.
@@ -39,6 +39,7 @@ var counters: Dictionary[String, CounterTab] = {
 	"Quench": QuenchTab.new(self),
 	"Craft": CraftTab.new(self),
 	"Home": HomeTab.new(self),
+	"Lean": LeanTab.new(self),
 }
 ## Sell's own, for the question it asks (how many, all the junk).
 var selling: SellTab = counters["Sell"]
@@ -79,6 +80,8 @@ func _open() -> void:
 	tree_exiting.connect(func() -> void:
 		GameState.trade.sold_here.clear()
 		GameState.trade.bought_here.clear())
+	if Leaning.stands(shop_id, GameState) == "after":
+		greeting = Leaning.of(shop_id)["after"]
 	if greeting == "":
 		greeting = shop["greeting"]
 
@@ -124,6 +127,19 @@ func _front(sprite: String) -> void:
 		face.name = "face"
 		scene.add_child(face)
 	scene.add_child(piece("shop/awning_" + String(front[1])))
+
+
+## The stall as it is leaned on, with everything on it.
+func leaned() -> void:
+	Sound.play("cart_tips")
+	_say()
+	if GameState.settings.reduce_motion:
+		return
+	for of: String in ["scene", "stall", "shelves"]:
+		var on := sheet(of)
+		var tween := on.create_tween()
+		for by: float in [3.0, -2.0, 1.0, 0.0]:
+			tween.tween_property(on, "position:y", by * Book.PX, 0.06)
 
 
 ## The keeper's face at the sight of what their place was short of.
@@ -466,7 +482,7 @@ func _card(row: Dictionary) -> Dictionary:
 		var sum := int(row["cost"])
 		var after := GameState.pack.gold + (sum if tabs[tab] == "Sell" else -sum)
 		numbers.append({"label": Text.t("Short by") if after < 0 else Text.t("Gold after"), "now": Text.thousands(absi(after))})
-	if not item.is_empty():
+	if not item.is_empty() and not row.has("no_thing"):
 		numbers.append({"label": Text.t("Weight"), "now": str(int(item["weight"]))})
 	return out
 

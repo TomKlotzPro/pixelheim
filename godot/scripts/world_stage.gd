@@ -465,6 +465,7 @@ func play_reveals(redraws := false, asked := false) -> void:
 		note_crowning()
 		note_country()
 		note_egg()
+		note_key()
 		if Country.supper_due(GameState):
 			_sit_down()
 			return
@@ -518,7 +519,9 @@ func play_reveals(redraws := false, asked := false) -> void:
 			"home":
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
-				stops.append_array(Standing.stops(int(key), NameScene.new(world, int(key))))
+				stops.append_array(Standing.stops(int(key), NameScene.new(world, String(Standing.all()[int(key)]["art"]))))
+			"key":
+				stops.append_array(Standing.handed(OneSide.data()["key"], NameScene.new(world, "key")))
 			"road":
 				stops.append(Standing.road(key))
 			"post":
@@ -636,6 +639,13 @@ func note_egg() -> void:
 		return
 	if world.player.position.distance_to(MapView.center(CrownScene.HERO)) < 3 * MapView.TILE:
 		GameState.reveals.append("egg:")
+
+
+## The key of the village, for whom it loves (OneSide), on a day with nothing else to tell.
+func note_key() -> void:
+	if GameState.reveals.is_empty() and OneSide.key_due(GameState) and _square_is_free():
+		GameState.mark_seen(OneSide.KEY)
+		GameState.reveals.append("key:")
 
 
 ## The country's flag chosen again, by the castle's council table.

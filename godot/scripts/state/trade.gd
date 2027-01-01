@@ -68,9 +68,9 @@ func price_of(item_id: String) -> int:
 	# Vex brews cheaper in a brewery of her own (PIX-206).
 	if active_shop() == "alchemist" and owner.holdings.project_built("vexs_brewery"):
 		price = roundi(price * (1.0 - Town.project_perk("vexs_brewery", "buy")))
-	# What people say of the hero (Pebbles), but never down to what another counter
-	# would give for it.
-	var asked := roundi(price * float(Pebbles.side_row(owner)["price"]))
+	# What people say of the hero (Pebbles), and whether they've leant on the counter
+	# (Leaning), but never down to what another counter would give for it.
+	var asked := Leaning.price(active_shop(), roundi(price * float(Pebbles.side_row(owner)["price"])), owner)
 	return asked if asked >= price else maxi(asked, mini(price, ceili(Economy.buy_price(item_id) * Economy.MOST_PAID * Economy.sell_multiplier(owner.town_tier()) * sale_multiplier("odo")) + 1))
 
 

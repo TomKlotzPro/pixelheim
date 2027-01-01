@@ -1,8 +1,9 @@
 # One Night Off (features/tale_bakery): its flows, as in tools/flows.txt.
 bakery-offered | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --at 91,31 | tale=bakery:offered open=none | town story
-# Odette asks; yes leads to her sister, another night to nothing.
+# Odette asks; yes leads to her sister, for the night's takings too, another night to nothing.
 bakery-yes | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --talk-to odette --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=bakery:nod.due open=none | town story
-bakery-later | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --talk-to odette --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
+bakery-takings | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --talk-to odette --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=bakery:nod.due gold=180 pebbles=0:-1/1.last.tale:bakery:takings:black open=none | town story
+bakery-later | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --talk-to odette --keys e,wait,e,wait,down,down,down,wait,e,wait,e,wait | tale= open=none | town story
 bakery-nod | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery:nod --talk-to perrine --keys e,wait,e,wait | tale=bakery:night.waits open=none | town story
 # E at the long table of an evening runs the ovens; by day it offers to wait for eight.
 bakery-ovens | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --keys e,wait,e,wait --wait 0.5 | ovens=batch.1.kneads.1 tale=bakery:night.due | town rooms screen story

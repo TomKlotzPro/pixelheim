@@ -137,8 +137,11 @@ static func at(who: String) -> Vector2:
 ## Its stop on the town's tour (RevealScreen): the mayor come out to say it,
 ## the hero before him, and whoever is about round them.
 static func stop(step: int) -> Dictionary:
+	return _told(all()[step])
+
+
+static func _told(name: Dictionary) -> Dictionary:
 	var square: Dictionary = Town.standings()["square"]
-	var name: Dictionary = all()[step]
 	return {
 		"at": at("mayor"), "hero": at("hero"), "crowd": square["crowd"].map(func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))),
 		"view": _view(),
@@ -157,8 +160,12 @@ static func road(gate_id: String) -> Dictionary:
 
 ## And then what comes with the name, handed over in `scene`: both stops.
 static func stops(step: int, scene: NameScene) -> Array[Dictionary]:
-	var name: Dictionary = all()[step]
-	return [stop(step).merged({"set": scene}), {
+	return handed(all()[step], scene)
+
+
+## The same of anything the village gives (OneSide's key): its row as a name's.
+static func handed(name: Dictionary, scene: NameScene) -> Array[Dictionary]:
+	return [_told(name).merged({"set": scene}), {
 		"at": at("mayor"), "view": _view(), "play": scene.give, "seconds": NameScene.GIVEN_S, "hail": true, "sound": "quest_done",
 		"line": String(name["thing"]), "detail": String(name["lets"]),
 	}]

@@ -122,11 +122,7 @@ func _ended(grade: int, world: World, job: HandJob) -> void:
 		await world.get_tree().process_frame
 	var box := DialogueBox.new()
 	box.npc = _whose(row, row["ends"][grade])
-	# The purse as it is paid: seen over the hero once the talk is over, unless the
-	# world goes with it.
-	box.tree_exited.connect(func() -> void:
-		if is_instance_valid(world) and world.is_inside_tree():
-			world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO, true, true))
+	world.interaction.talks.paid(box, row["who"], gold)
 	world.add_child(box)
 
 

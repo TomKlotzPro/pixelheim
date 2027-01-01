@@ -1,0 +1,3 @@
+# What one only has on one side: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt); its step is `step_one_side(h)` in feature.gd.
+--one-side | which | key: the village's key handed over on the square (with `--pebbles`, a hero they love); back: into Rook's back room (one they fear, on Saltmere's map); crate: his crate on their back already, by night on that map; nell: her page full but for a line (one nobody can make out) | one_side | 499

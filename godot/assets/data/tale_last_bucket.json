@@ -34,9 +34,18 @@
       "with": "settler_tomas",
       "text": "Tell Old Tomas what you saw",
       "hint": "He'll be about the village. He'll say he wasn't waiting.",
-      "lines": [
-        "That's all of it? A wrist? Forty years I bowed my back to a WRIST? (He looks at his two hands. He is smiling.)",
-        "In no hurry, you say. Well. One of us had to be."
+      "lines": ["You've seen it, then. Well? I always thought it must be a great big thing, to come all this way down."],
+      "choices": [
+        {
+          "id": "wrist",
+          "label": "It's no thicker than a wrist",
+          "line": "A WRIST? Forty years I bowed my back to a wrist? (He looks at his two hands. He is smiling.) In no hurry, I suppose."
+        },
+        {
+          "id": "torrent",
+          "label": "It's a torrent. It nearly took me",
+          "line": "You're a bad liar, courier. I can hear it's small. (He sits down.) ...Go on. Say the torrent again."
+        }
       ]
     }
   ],

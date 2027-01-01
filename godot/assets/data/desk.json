@@ -102,6 +102,12 @@
           "id": "scarecrow",
           "label": "Stand a scarecrow in the middle",
           "line": [0, "It won't scare anybody. But they'll go round. One doesn't walk through somebody."]
+        },
+        {
+          "id": "toll",
+          "label": "Put a gate on it. A penny a head, for me",
+          "gold": 90,
+          "line": [0, "(Maren looks at you for some time.) I had asked for a scarecrow. I see they've sent one."]
         }
       ]
     },
@@ -120,6 +126,11 @@
           "id": "bench",
           "label": "He mends it, and gets a bench",
           "line": [0, "A bench. By the door, where I can see him. (She's nearly smiling.) He can watch the rail from there."]
+        },
+        {
+          "id": "stop",
+          "label": "He stops leaning",
+          "line": [1, "Stops? (He takes his elbow off the desk. He looks at it. It has nowhere to go.) ...Since when do people just STAND?"]
         }
       ]
     }

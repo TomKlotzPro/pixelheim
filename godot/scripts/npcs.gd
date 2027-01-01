@@ -255,9 +255,14 @@ static func lines_when(entries: Array, fallback: Array, met: Callable) -> Array:
 
 
 ## Whether a `linesWhen` condition holds: a main quest step's kinds
-## (MainQuest.holds), `hub`, a place grown to `step` (Hubs.step), or `carries`,
-## an `itemId` in the hero's pack.
+## (MainQuest.holds), `hub`, a place grown to `step` (Hubs.step), `carries`,
+## an `itemId` in the hero's pack, or `righted`, a hard `deed` put right (Pebbles); or
+## else the condition it has under `or`.
 static func beat_met(when: Dictionary, progression: ProgressionState, settlement: SettlementState, post: PostState) -> bool:
+	if when.has("or") and beat_met(when["or"], progression, settlement, post):
+		return true
+	if when["kind"] == "righted":
+		return progression.pebbles.get(when["deed"], {}).has("righted")
 	if when["kind"] == "carries":
 		return GameState.pack.items.has(when["itemId"])
 	if when["kind"] == "hub":

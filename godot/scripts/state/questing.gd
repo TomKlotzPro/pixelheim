@@ -24,6 +24,8 @@ var heard_out := true
 ## shown), so the plate at its close doesn't say them again; any other
 ## hand-in's plate has them. Not saved.
 var thanked := ""
+## The quest whose gold the hero has just told its giver to keep (KeepIt). Not saved.
+var left := ""
 
 
 ## What each accepted delivery had at the last look (PIX-206), so a pickup
@@ -236,7 +238,7 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			# Handed in, it's no longer followed (PIX-239): the story leads.
 			Journal.let_go(owner.progression)
 			var reward: Dictionary = quest["reward"]
-			var gold := owner.pack.earn(int(reward["gold"]))
+			var gold := owner.pack.earn(0 if left == quest["id"] else int(reward["gold"]))
 			var level_line := owner.spoils.earn_xp(int(reward["xp"]))
 			if reward.has("itemId"):
 				_give(reward["itemId"])

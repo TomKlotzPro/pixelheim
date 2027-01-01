@@ -8,7 +8,7 @@ class_name Homes
 ## RoomsLayer draw it as any room, Folk stands who is home in it, and the
 ## feature beside this one answers E. Pure.
 
-const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den"]
+const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den", "one_side"]
 ## A room's size and the column of its door when its row says nothing.
 const SIZE := [20, 12]
 const WAY := 8
@@ -160,7 +160,7 @@ static func _abed(map_id: String, cell: Vector2i) -> Dictionary:
 
 
 ## What E reads on the piece `name` of the home `map_id`: its row's `reads`, or the
-## line it has `since` something the story ledger has `seen`.
+## line it has `since` something in `seen`: the story ledger's, or a deed not put right (Pebbles).
 static func read(map_id: String, name: String, seen: Array[String]) -> String:
 	var home := of(map_id)
 	for what: String in home.get("since", {}):

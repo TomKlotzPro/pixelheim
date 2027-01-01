@@ -243,6 +243,16 @@
       "buyRates": {},
       "stock": {"dried_meat": 1, "spiced_sausage": 1, "troll_salve": 1},
       "ageStock": {}
+    },
+    "back_room": {
+      "id": "back_room",
+      "keeper": "Rook",
+      "sprite": "smuggler",
+      "greeting": "No questions. That goes for me too. ...What do you want it for? Sorry. Habit.",
+      "sells": ["misc", "potions"],
+      "buyRates": {},
+      "stock": {"pearl": 1, "imp_horn": 1, "gem": 1, "dragon_scale": 1, "dragon_tonic": 1, "lich_crown": 1},
+      "ageStock": {}
     }
   },
   "shopMaps": {"town_shop": "odo", "town_smith": "smith", "town_alchemist": "alchemist"},
