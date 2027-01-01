@@ -384,9 +384,7 @@ func _side_talk(npc: Dictionary, box: DialogueBox) -> bool:
 		lines = nell["ends"] if NellDay.full() else [nell["busy"]]
 		if NellDay.full():
 			offer(box, nell["offers"])
-			box.on_choice = func(_index: int) -> void:
-				GameState.mark_seen(OneSide.NELL)
-				world.arrival.draw_grown.call_deferred()
+			box.on_choice = func(_index: int) -> void: GameState.mark_seen(OneSide.NELL)
 	if lines.is_empty():
 		return false
 	_open(box, _saying(npc, lines).merged({"id": "one_side"}, true))

@@ -87,6 +87,44 @@ func test_the_door_and_the_slate_have_their_place() -> void:
 		assert_true(laid.any(func(piece: Dictionary) -> bool: return piece.get("ruling", "") == OneSide.NELL), "the slate, age %d" % age)
 
 
+## Nell, never drawn.
+class StillNell:
+	extends Npc
+
+	func _ready() -> void:
+		pass
+
+
+## Heard out a long way from home, she goes back a cell at a time, and not all the way
+## across the village in one pace; home already, she stays there.
+func test_nell_walks_home() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.load_tiered("town", Town.projects_through(4), 1)
+	world.folk = Folk.new()
+	world.folk.world = world
+	world.add_child(world.folk)
+	var nell := StillNell.new()
+	nell.world = world
+	nell.data = Npcs.by_id("kid_nell", [])
+	nell.home = Vector2i(nell.data["x"], nell.data["y"])
+	nell.set_process(false)
+	nell.sync_to_physics = false
+	world.folk.add_child(nell)
+	for off: Vector2i in [Vector2i(-4, 4), Vector2i.ZERO]:
+		nell.place_at(nell.home + off)
+		nell.gather_at = nell.cell
+		var day := NellDay.new()
+		day.nell = nell
+		day._page = Sprite2D.new()
+		add_child_autofree(day._page)
+		day._leave()
+		assert_eq(nell.gather_at, nell.home, "that is where she goes, from %s off" % off)
+		assert_eq(nell.cell, nell.home + off, "and she isn't there yet")
+		if off != Vector2i.ZERO:
+			var next := world.folk.next_cell(nell.cell, nell.gather_at)
+			assert_eq((next - nell.cell).length_squared(), 1, "a cell at a time")
+
+
 func test_the_words_fit() -> void:
 	var texts: Array[String] = []
 	var read := func(one: Variant, again: Callable) -> void:

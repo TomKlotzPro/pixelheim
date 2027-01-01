@@ -585,7 +585,7 @@ func head_back() -> void:
 	place_at(Packs.cell_of(position))
 	if gather_at == NOWHERE:
 		gather_at = home
-	if world.folk.next_cell(cell, gather_at) == cell:
+	if cell != gather_at and world.folk.next_cell(cell, gather_at) == cell:
 		gather_at = Esplanade.GATE + Vector2i(0, -3)
 	_heads_back = true
 	# Whoever stays put all day (the crowd's) has no walk of their own.

@@ -136,6 +136,8 @@ func _has_done() -> void:
 func _leave() -> void:
 	nell.data = nell.data.merged({"waits": false}, true)
 	nell.unmarked = false
+	# Home on her own feet: let go of here, her next pace was across the village.
 	nell.gather_at = Npc.NOWHERE
+	nell.head_back()
 	_page.queue_free()
 	queue_free()

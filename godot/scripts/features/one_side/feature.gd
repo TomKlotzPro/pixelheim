@@ -53,7 +53,7 @@ static func _at(world: World, cell: Vector2i) -> String:
 		return ""
 	match world.map.id:
 		"town":
-			return "door" if cell == Homes.at(OneSide.data()["door"]["cell"]) and GameState.town_tier() > 0 else "slate" if cell == SLATE and GameState.has_seen(OneSide.NELL) else ""
+			return "door" if cell == Homes.at(OneSide.data()["door"]["cell"]) and GameState.town_tier() > 0 else "slate" if cell == SLATE and _slate_stands(world) else ""
 		OneSide.GOOSE:
 			return "goose" if RoomArt.placed(OneSide.GOOSE, "armchair").has_point(cell) else ""
 		OneSide.BACK:
@@ -109,6 +109,11 @@ static func _crate(world: World) -> void:
 			CrateRun.take(world)
 			GooseLayer.crate_gone(world.view)
 	world.add_child(box)
+
+
+## Nell's slate, there from the next time the square is drawn.
+static func _slate_stands(world: World) -> bool:
+	return (world.view.hamlet["pieces"] as Array).any(func(piece: Dictionary) -> bool: return piece.get("ruling", "") == OneSide.NELL)
 
 
 # --- The harness -----------------------------------------------------------------------

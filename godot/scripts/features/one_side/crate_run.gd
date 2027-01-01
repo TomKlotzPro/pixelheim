@@ -128,6 +128,8 @@ func _arrive() -> void:
 	world.messages.flash(said["pays_half" if asked else "pays"])
 	for one in party:
 		_hold(one, false)
+		# By the cake as long as there is any: let go, Ola's next pace was all along the quay.
+		one.gather_at = one.cell
 	_pool.hide()
 
 
