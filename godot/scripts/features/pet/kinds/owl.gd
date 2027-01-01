@@ -78,6 +78,7 @@ static func adorn(drawn: AnimatedSprite2D, at_age: int, _at_coat: String) -> Nod
 		return null
 	var moon := Moonlit.new()
 	moon.sheds = at_age == Pets.AGES - 1
+	moon.over = Vector2(-20, -30) if moon.sheds else Vector2(-17, -20)
 	drawn.add_child(moon)
 	Lights.unshade(moon)
 	return moon
@@ -379,8 +380,11 @@ class Beak extends Sprite2D:
 ## sheds (`sheds`): a small feather now and then, a spark on its way down and out
 ## before it is there. With Reduce motion it sheds none.
 class Moonlit extends Node2D:
-	const MOON := Vector2(-22, -37)
-	const SHINES := 30.0
+	## In the air its moon comes after it, lower; its halo is so much of how far
+	## the moon is from its feet.
+	const FLIES := ["walk", "fly", "windup", "attack"]
+	const AFTER := Vector2(1.3, 0.5)
+	const SHINES := 0.85
 	const TONE := Color("ffe2a0")
 	const EVERY := 0.55
 	const LASTS := 2.4
@@ -392,6 +396,8 @@ class Moonlit extends Node2D:
 	static var _feather: Texture2D
 
 	var sheds := false
+	## Where its moon is as it stands, from its feet.
+	var over := Vector2.ZERO
 	## Each that is on its way: where from its feet, and how long it has been.
 	var _loose: Array[Vector3] = []
 	var _was := Vector2.INF
@@ -403,8 +409,8 @@ class Moonlit extends Node2D:
 		if _feather == null:
 			_feather = ImageTexture.create_from_image(Marks.lettered(FEATHER, INKS))
 
-	func _down() -> bool:
-		return (get_parent() as AnimatedSprite2D).animation.begins_with("fallen")
+	func _does() -> String:
+		return (get_parent() as AnimatedSprite2D).animation
 
 	func _physics_process(delta: float) -> void:
 		var went := (global_position - _was) / global_scale if _was != Vector2.INF else Vector2.ZERO
@@ -418,15 +424,16 @@ class Moonlit extends Node2D:
 		while not _loose.is_empty() and _loose[0].z > LASTS:
 			_loose.pop_front()
 		_next -= delta
-		if _next <= 0.0 and not _down():
+		if _next <= 0.0 and not _does().begins_with("fallen"):
 			_next = EVERY
 			_nth += 1
 			_loose.append(Vector3((10.0 + 6.0 * (_nth * 7 % 3)) * (1.0 if _nth % 2 == 0 else -1.0), -20.0 - 7.0 * (_nth * 5 % 4), 0.0))
 
 	func _draw() -> void:
-		if not _down():
-			var left := (get_parent() as AnimatedSprite2D).animation.ends_with("left")
-			_halo(MOON * (Vector2(-1, 1) if left else Vector2.ONE), SHINES, 0.3)
+		var does := _does()
+		if not does.begins_with("fallen"):
+			var at := over * (AFTER if does.get_slice("_", 0) in FLIES else Vector2.ONE)
+			_halo(Vector2(-at.x if does.ends_with("left") else at.x, at.y), over.length() * SHINES, 0.3)
 		for one in _loose:
 			var gone := one.z / LASTS
 			var at := Vector2(one.x + SWAYS * sin(one.z * 3.0 + one.x), one.y).round()

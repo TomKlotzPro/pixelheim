@@ -526,6 +526,8 @@ def behind(c, clay, a, coat):
         held = free & ~lit & (d > big - 1) & (d <= big + 2.8 * (1 - off / (1.5 if a.night < .7 else 1.8)))
         c.fill(held, back, first + 1 + (np.mod(np.degrees(off), 20) < 13))
         c.c[lit] = c.glow[lit] = C('pale', 5)
+        inner = lit & ~(move(lit, 1, 0) & move(lit, -1, 0) & move(lit, 0, 1) & move(lit, 0, -1))
+        c.c[inner] = c.glow[inner] = C('amber', 5)
         rim = lit & (d > big - 1)
         c.c[rim] = c.glow[rim] = C('amber', 4)
         there, edge = held | lit, (held | lit) & (d > big - 1.5)
