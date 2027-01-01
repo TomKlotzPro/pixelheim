@@ -122,7 +122,7 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	folk = Choices.seated(folk, map_id, progression, market)
 	# The nameless ones, who keep the stalls, sit, talk and dance.
 	if progression.prologue == Prologue.DONE and progression.bells == Bells.NONE:
-		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement) + Keepsakes.home(progression.story_seen), market, festival,
+		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement) + Keepsakes.home(progression.story_seen) + Tales.ledger(progression.story_seen), market, festival,
 			Almanac.season(day) if Almanac.out(progression, settlement) else "", Almanac.feast(progression, settlement, day) != "")
 	# And those who come to this room of the town's for the evening.
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
