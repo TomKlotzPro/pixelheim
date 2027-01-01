@@ -394,7 +394,7 @@ static func at_goods(title: String, step: String, item_id: String, count: int, p
 ## has it (_at_growth), else over a counter in the village: Bram's cheese, Wren's
 ## apples.
 static func _at_goods(lead: Dictionary, item_id: String, count: int, progression: ProgressionState, settlement: SettlementState, items: Dictionary) -> void:
-	for chest: Dictionary in Interactables._data()["chests"]:
+	for chest: Dictionary in Interactables.chests():
 		if chest.get("loot", {}).get("itemId", "") == item_id:
 			_at(lead, chest["mapId"], Vector2i(int(chest["x"]), int(chest["y"])))
 			return
