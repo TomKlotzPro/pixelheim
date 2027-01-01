@@ -26620,570 +26620,6 @@ msgstr "{title}. Hm. C'est lourd, un titre. Venez vous asseoir quand vous voudre
 msgid "{title}. That's only a word. Your grip's better than it was. That's work."
 msgstr "{title}. Ce n'est qu'un mot. Votre prise est meilleure qu'avant. Ça, c'est du travail."
 
-#: assets/data/pebbles.json
-msgid "%s! Good day to you!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "%s! You're too thin!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(He licks the pencil.) SORRY. BISCUITS ON TUESDAYS. ...Is there one T in biscuits, or is it all of them?"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(He pats the earth down.) There. A hundred and forty years. We'll look in."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(He sits down on the bucket.) By the north stair, then. Tonight. ...I'll tell them who."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(He throws the last one in himself, with his eyes shut.) I can't tell you what I wished. It's a dragon."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(She counts it into her basket.) That's a lot of breaths. ...All right. We'll say no more of it."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(The cat has kept you the warm half of the cushion. For a minute.)"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(The cat is sitting on a bill. ELEVEN GOLD, it says, and under that: LAST NOTICE.)"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(The cat looks at the bill. It looks at you. It has signed, with the whole paw.)"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(The cat shuts one eye. From a cat, that's a handshake.)"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "(The goose takes the bread. Then the glove.) There, you're friends. That's how she does it."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "A cheese a year. I don't make cheese. I buy it from Bram, and give it to you, and you give it to Bram."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "A drawing, by Pip: it's you, and you're taller than the inn. You feel better already."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "A hundred and forty rings. I counted them after. One ought to count before."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "A jar. The label says: PLUMS. PROBABLY. They aren't, but Vex means well."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "A pie on your step, still warm. No name on it, only a thumb mark."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "A scarf. It goes round twice, and somebody has sewn your name in it. You feel better already."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "After you. Please."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "An envelope: \"So that you'll take the other street.\""
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Ana would be glad to hear she can keep her cheese. She hasn't got one."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Bertil, in the Deepwood, carries an acorn about. He won't plant it alone."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Brann, in Blackiron, still has the sign. He'd like somebody to write back."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Evening. I've counted them."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Everything costs a little less, \"for you\"."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Everything costs a little more. It's for the spoons."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "For you, a little less. Don't tell the others."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Forty years, and all it wanted was a gate. He knocks on it. It's OPEN, and he knocks."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Forty-one pennies, back in the fountain. Pip will see to it that you don't miss."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Forty-one wishes, doing nothing at all. I have my lunch with them. It's been good for me."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Give her some bread"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Good to see you!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Half the eggs are yours"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Half. (He works it out.) That's three eggs, and half a cake. A man can live on that."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Hands where Nan can see them."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "He left his sign against my door. I've not had the heart to burn it. It's very good spelling."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Hello, you!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Here's what was yours"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Hm."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I WISHED on that penny! And they lent it! To ODO!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I don't ask where you got the coat. I look at it, that's all."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I don't mind about the eggs. I mind about the cake. She brings it round, and she watches me eat it."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I gave it one last shout, before they hung the bell. Three boats came in. There were only two out."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I saw that. Whatever it was."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I send soup down to five of them, now. They send the bowls back washed. I wish they wouldn't."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I told them it wasn't you. Was it you?"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I wasn't looking."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I'm not afraid of you. Wipe your feet."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I'm not scared of you. See? Not scared."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I've kept the page where the tax would have been. It's blank. I take it out when I'm sad."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "I've known worse. I taught him to read."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "In capitals. I'll help you"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "It doesn't sink. I go and make sure, every evening. It takes about an hour."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "It's about the cheese I owe you. Would you take marigolds?"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "It's gone up. It's on account of the spoons."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "It's seedcake, this week. With my own eggs in it. I'm running out of things to say."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Look, it's %s!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "My shed has a roof. Rook held the ladder. He says it was you who held Rook."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Nell says the goose might take some bread. From you, and nobody else."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Nice day. Sorry."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Nobody has made up their mind. Nell has started a page for you."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Nobody leaves a pie on your step. Somebody left an envelope."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Not a word. The change is already on the counter."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Not a word. The price came down by itself."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Nothing? (She thinks.) ...I'll bring you a bunch anyway. Out of spite."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Now and then there's something on your step. It's best not to ask who."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Oh. It's you."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Ola dives for her living, in Saltmere. 120 gold, in her own hand."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Old Tomas would settle for half the eggs. He'd like to hear it from you."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "One never knows, with you."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Pay it for the cat"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Pay their bail"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "People fear you"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "People like you"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "People love you"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "People watch you"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "People wonder"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Pink. I'm PINK, under there. My own dog barked at me."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Pip's penny came back, with another penny. He says it isn't the same one. He can tell."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Plant it with him"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Put them all back"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "She sent the carpet back cleaner than it came. She asks if the castle would like its curtains done."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "She stands just past the sign and looks in. I give her my crusts. Don't tell Pip."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "She tells everybody who poured. They've had the story four times, in her village. They've started asking for it."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Sign said WANT JOB. Was true. Now other sign. HAVE JOB. Snikt keeps both."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Sit down and eat. Let them stare."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Some of those pearls were mine. I knew them. I'd held my breath for every one."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Somebody always moves up on the bench."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Take the whole path. Really."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "That sign's still against my door. ...You wouldn't know how one writes to a goblin?"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "That's the price today. For some."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "That's your price. It isn't the price."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "The captain's chest, back on the quay, and nothing missing. I counted it twice. Then I counted Rook."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "The cat owes eleven gold, and hasn't a pocket. Somebody could pay it."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "The goose stands up straight when you go by. I've watched. She doesn't do it for anybody else."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "The goose won't say sorry either. But I think she'd take some bread. From YOU."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "The stove's lit. Nobody says much. We just stand there, with our faces."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "The talk stops when you come in. So do the prices."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "There were forty-one. I can count to forty-one. ...Nell can."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "There you are, %s!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "There's a bail on the five of them. Fenwick knows how much: 200 gold."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "There's a new lock on the quay. And a new one at the chapel. Nobody's said why. Mind the step."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "There's an acorn in my pocket. It's been there since. I can't do it by myself, I'd feel silly."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "There's room on the bench!"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "They only ran. I told you that. And then you told her."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "They sit down to eat, now. One of them said thank you. I had to go and stand in the pantry."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "They smile, and they count the spoons after you."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "They wave before you do."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "They'll come round. Give them a reason."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Ulla says there's a bail. Forty a head, five heads. I've eleven gold and a bucket."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "Which one are you today?"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "You left her standing, door and all. I knock on Sundays. Nobody's ever told me no so nicely."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "You let them put it down. I've opened the drawer since. It was full of winter."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "You never told Ulla. Five people had supper at home because of that. One of them wrote. He spelled my name right."
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "You owe me nothing"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a blank page"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a cheese a year"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a cup of tea"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a gate"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a goblin with a sign"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a hundred and forty years"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a job"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a secret kept"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a table to sit at"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for a wardrobe"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for an oak with a door"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for eleven gold"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for five red cloaks"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for forty-one wishes"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for her pearls"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for his eggs"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for his wish"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the bath"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the bell"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the bench"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the captain's chest"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the cushion"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the goose"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the goose's helmet"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the red carpet"
-msgstr ""
-
-#: assets/data/pebbles.json
-msgid "for the stove"
-msgstr ""
-
 #: assets/data/pets.json
 msgid "Ash grey"
 msgstr "Gris cendre"
@@ -40265,132 +39701,8 @@ msgid "You, on a stage. How many steps? How many goblins? ...Five hundred exactl
 msgstr "Vous, sur une scène. Combien de pas ? Combien de gobelins ? …Cinq cents tout juste ? Je peux vérifier ?"
 
 #: assets/data/thanks.json
-msgid "A bath"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A bell"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A bust"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A cake"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A carpet"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A cello"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A clock"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A collar taken off"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A favour done"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A front door"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A goose"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A hand lent"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A hen"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A home here"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A keepsake won back"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A ladder"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A lamp on the road"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A letter carried"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A letter delivered"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A load carried"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A locked box"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A mattress"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A mirror"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A piglet"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A place that joined"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A quarrel settled"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A road made safe"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A story lived together"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A stove"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "A wish granted"
-msgstr ""
-
-#: assets/data/thanks.json
 msgid "Beasts nobody has to fear"
 msgstr "Bêtes dont personne n'a plus peur"
-
-#: assets/data/thanks.json
-msgid "Bram's aunt"
-msgstr ""
 
 #: assets/data/thanks.json
 msgid "Camps freed"
@@ -40429,10 +39741,6 @@ msgid "Maren's letters delivered"
 msgstr "Lettres de Maren remises"
 
 #: assets/data/thanks.json
-msgid "One beast less to fear"
-msgstr ""
-
-#: assets/data/thanks.json
 msgid "People brought home"
 msgstr "Gens ramenés chez eux"
 
@@ -40445,32 +39753,12 @@ msgid "Quarrels settled"
 msgstr "Querelles réglées"
 
 #: assets/data/thanks.json
-msgid "Six hot pies"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "Some bees"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "Some soup"
-msgstr ""
-
-#: assets/data/thanks.json
-msgid "Something found"
-msgstr ""
-
-#: assets/data/thanks.json
 msgid "Stories lived together"
 msgstr "Histoires vécues ensemble"
 
 #: assets/data/thanks.json
 msgid "Things found for somebody"
 msgstr "Choses trouvées pour quelqu'un"
-
-#: assets/data/thanks.json
-msgid "Three bottles"
-msgstr ""
 
 #: assets/data/thanks.json
 msgid "Wishes granted"
@@ -40805,10 +40093,6 @@ msgid "Armoury"
 msgstr "Armurerie"
 
 #: assets/data/town.json
-msgid "Army"
-msgstr ""
-
-#: assets/data/town.json
 msgid "Ashes"
 msgstr "Cendres"
 
@@ -40885,10 +40169,6 @@ msgid "By the kitchen garden"
 msgstr "Près du potager"
 
 #: assets/data/town.json
-msgid "Camps"
-msgstr ""
-
-#: assets/data/town.json
 msgid "Canopy Bed"
 msgstr "Lit à baldaquin"
 
@@ -40921,10 +40201,6 @@ msgid "Come and look!"
 msgstr "Venez voir !"
 
 #: assets/data/town.json
-msgid "Company"
-msgstr ""
-
-#: assets/data/town.json
 msgid "Cooking Pot"
 msgstr "Marmite"
 
@@ -40935,14 +40211,6 @@ msgstr "Cabane douillette"
 #: assets/data/town.json
 msgid "Cottage"
 msgstr "Maisonnette"
-
-#: assets/data/town.json
-msgid "Courier"
-msgstr ""
-
-#: assets/data/town.json
-msgid "Court"
-msgstr ""
 
 #: assets/data/town.json
 msgid "Don't dent it, Majesty."
@@ -41065,10 +40333,6 @@ msgid "Greyhold's for joining, Majesty. They sent me because I've the loudest vo
 msgstr "Greyhold veut bien vous rejoindre, Majesté. On m'a envoyée parce que j'ai la voix la plus forte et le seul tablier propre."
 
 #: assets/data/town.json
-msgid "Guard"
-msgstr ""
-
-#: assets/data/town.json
 msgid "Guard of Honour"
 msgstr "Garde d'honneur"
 
@@ -41159,10 +40423,6 @@ msgstr "Engager l'oie comme garde"
 #: assets/data/town.json
 msgid "Hortense has a roof, and so has everything she sells. Two of them were asleep in the window before the paint was dry."
 msgstr "Hortense a un toit, et tout ce qu'elle vend aussi. Deux d'entre eux dormaient à la fenêtre avant que la peinture soit sèche."
-
-#: assets/data/town.json
-msgid "House"
-msgstr ""
 
 #: assets/data/town.json
 msgid "I can't sell it with a cat on it. I've offered it to the cat. It looked at me."
@@ -41485,10 +40745,6 @@ msgid "Odd and Even are at your door. Nobody can tell which is which. They've st
 msgstr "Pair et Impair sont à votre porte. Personne ne sait lequel est lequel. Eux-mêmes ont renoncé."
 
 #: assets/data/town.json
-msgid "Odd jobs"
-msgstr ""
-
-#: assets/data/town.json
 msgid "Odo pays a tenth more for what you sell him"
 msgstr "Odo paie un dixième de plus ce que vous lui vendez"
 
@@ -41645,10 +40901,6 @@ msgid "Pixelheim's Colours"
 msgstr "Les couleurs de Pixelheim"
 
 #: assets/data/town.json
-msgid "Places"
-msgstr ""
-
-#: assets/data/town.json
 msgid "Places that ask to join you."
 msgstr "Des lieux qui demandent à vous rejoindre."
 
@@ -41671,10 +40923,6 @@ msgstr "Les potions soignent 5 % de plus."
 #: assets/data/town.json
 msgid "Pure wool, very warm. I've sold two to a yeti."
 msgstr "Pure laine, très chaude. J'en ai vendu deux à un yéti."
-
-#: assets/data/town.json
-msgid "Quarrels"
-msgstr ""
 
 #: assets/data/town.json
 msgid "Quiet day, Majesty. Keep it so."
@@ -41739,10 +40987,6 @@ msgstr "Soixante-dix mercis font une cité - à partir d'un moment, on ne peut 
 #: assets/data/town.json
 msgid "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back."
 msgstr "Soixante et onze ans, neuf enfants, onze oies. Personne n'a jamais osé lui répondre."
-
-#: assets/data/town.json
-msgid "Share"
-msgstr ""
 
 #: assets/data/town.json
 msgid "Short, I still walk"
@@ -42315,10 +41559,6 @@ msgstr "Qui l'a montée la redescend"
 #: assets/data/town.json
 msgid "Wooden Bed"
 msgstr "Lit de bois"
-
-#: assets/data/town.json
-msgid "Works"
-msgstr ""
 
 #: assets/data/town.json
 msgid "Writing Desk"
@@ -44853,6 +44093,10 @@ msgid "Under the order book lay the captain's register: seven names, all of them
 msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept noms, tous en bas, dans les caves. Ouvrez-le avec {key:register}."
 
 #: scripts/features/hands/feature.gd
+msgid "+%d gold"
+msgstr "+%d or"
+
+#: scripts/features/hands/feature.gd
 msgid "Lend a hand"
 msgstr "Donner un coup de main"
 
@@ -45024,34 +44268,6 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
 
-#: scripts/features/pebbles/feature.gd
-msgid "on the counter"
-msgstr ""
-
-#: scripts/features/pebbles/jar_scene.gd
-msgid "\"Black if it wasn't. I do the counting. He's lost count twice, and we've only just started.\""
-msgstr ""
-
-#: scripts/features/pebbles/jar_scene.gd
-msgid "\"It's for YOU. People put a pebble in. White if it was nice. It was MY idea.\""
-msgstr ""
-
-#: scripts/features/pebbles/jar_scene.gd
-msgid "\"Well. It's on my good napkin, so it's staying.\""
-msgstr ""
-
-#: scripts/features/pebbles/pebble_flight.gd
-msgid "%s: a black one"
-msgstr ""
-
-#: scripts/features/pebbles/pebble_flight.gd
-msgid "%s: a white one"
-msgstr ""
-
-#: scripts/features/pebbles/pebble_flight.gd
-msgid "%s: only grey, now"
-msgstr ""
-
 #: scripts/features/pet/growth_screen.gd
 msgid "%s, level %d"
 msgstr "%s, niveau %d"
@@ -45144,14 +44360,6 @@ msgstr "Pour Pixelheim !"
 msgid "There are pins in the great map, by the council table."
 msgstr "Il y a des épingles sur la grande carte, près de la table du conseil."
 
-#: scripts/features/regard/feature.gd
-msgid "comes and "
-msgstr ""
-
-#: scripts/features/regard/feature.gd
-msgid "draws back"
-msgstr ""
-
 #: scripts/features/ride/ride.gd
 msgid "It holds a wing out. You have climbed worse stairs."
 msgstr "Il tend une aile. Vous avez connu de pires escaliers."
@@ -45171,10 +44379,6 @@ msgstr "Des lanternes descendent la rivière."
 #: scripts/features/river_lanterns/feature.gd
 msgid "You set a lantern on the river. It catches up with the others."
 msgstr "Vous posez une lanterne sur la rivière. Elle rattrape les autres."
-
-#: scripts/features/share/feature.gd
-msgid "+%d gold"
-msgstr "+%d or"
 
 #: scripts/features/sledge/feature.gd
 msgid "Get on Liane's sledge"
@@ -45567,6 +44771,14 @@ msgstr "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  regarder
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."
 msgstr "%s a quelque chose à vous dire. Ce n'est pas une course."
+
+#: scripts/features/thanks/feature.gd
+msgid "+%d thanks"
+msgstr "+%d mercis"
+
+#: scripts/features/thanks/feature.gd
+msgid "+1 thanks"
+msgstr "+1 merci"
 
 #: scripts/features/throne/feature.gd
 msgid "%s: with the crown"
@@ -46224,69 +45436,9 @@ msgstr "poids"
 msgid "your workbench"
 msgstr "votre établi"
 
-#: scripts/journal_feats.gd
-msgid "Brings home: %s"
-msgstr "Rapporte : %s"
-
-#: scripts/journal_feats.gd
-msgid "Done"
-msgstr "Accompli"
-
 #: scripts/journal_finds.gd
 msgid "%d of %d found"
 msgstr "%d sur %d trouvées"
-
-#: scripts/journal_jar.gd
-msgid "It's only grey, now."
-msgstr ""
-
-#: scripts/journal_jar.gd
-msgid "Put right"
-msgstr ""
-
-#: scripts/journal_jar.gd
-msgid "To put it right"
-msgstr ""
-
-#: scripts/journal_jar.gd
-msgid "Today"
-msgstr ""
-
-#: scripts/journal_jar.gd
-msgid "What Sela's jar says"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "%d thanks"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "Before that"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "Everybody"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "No thanks yet"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "One day"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "The next rung"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "What Pixelheim calls you"
-msgstr ""
-
-#: scripts/journal_ladder.gd
-msgid "passing through, says the ledger"
-msgstr ""
 
 #: scripts/journal_letters.gd
 msgid "A courier never reads the post."
@@ -46316,10 +45468,6 @@ msgstr "Seulement la lettre du chancelier pour l'instant, et elle n'est pas pour
 msgid "The mountain"
 msgstr "La montagne"
 
-#: scripts/journal_letters.gd
-msgid "turn"
-msgstr "tourner"
-
 #: scripts/journal_list.gd
 msgid "and what's done"
 msgstr "et ce qui est fait"
@@ -46345,40 +45493,12 @@ msgid "READY"
 msgstr "PRÊTE"
 
 #: scripts/journal_map.gd
-msgid "Somebody needs you"
-msgstr ""
-
-#: scripts/journal_map.gd
 msgid "Still to do"
 msgstr "Reste à faire"
 
 #: scripts/journal_map.gd
 msgid "The story is told"
 msgstr "L'histoire est contée"
-
-#: scripts/journal_people.gd
-msgid "%s, over the page"
-msgstr ""
-
-#: scripts/journal_people.gd
-msgid "Nobody needs anything today. Enjoy it. It never lasts."
-msgstr ""
-
-#: scripts/journal_people.gd
-msgid "Under way"
-msgstr ""
-
-#: scripts/journal_people.gd
-msgid "Who could use you today"
-msgstr ""
-
-#: scripts/journal_people.gd
-msgid "follow"
-msgstr "suivre"
-
-#: scripts/journal_people.gd
-msgid "others"
-msgstr ""
 
 #: scripts/journal_post.gd
 msgid "%s - %s"
@@ -46415,10 +45535,6 @@ msgstr "Ce matin, la boîte aux lettres de la place contient un pli."
 #: scripts/journal_post.gd
 msgid "You've taken today's post. The box fills again in the morning."
 msgstr "Vous avez pris le courrier du jour. La boîte se remplit de nouveau le matin."
-
-#: scripts/journal_post.gd
-msgid "your postcards"
-msgstr "vos cartes postales"
 
 #: scripts/journal_postmarks.gd
 msgid "%d of %d stamped"
@@ -46577,6 +45693,14 @@ msgid "The first answer at court"
 msgstr "La première réponse à la cour"
 
 #: scripts/journal_screen.gd
+msgid "Brings home: %s"
+msgstr "Rapporte : %s"
+
+#: scripts/journal_screen.gd
+msgid "Done"
+msgstr "Accompli"
+
+#: scripts/journal_screen.gd
 msgid "Feats"
 msgstr "Hauts faits"
 
@@ -46585,16 +45709,8 @@ msgid "Finds"
 msgstr "Perles"
 
 #: scripts/journal_screen.gd
-msgid "Ladder"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "Letters"
 msgstr "Lettres"
-
-#: scripts/journal_screen.gd
-msgid "People"
-msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Post"
@@ -46609,16 +45725,20 @@ msgid "Quests"
 msgstr "Quêtes"
 
 #: scripts/journal_screen.gd
-msgid "the ladder"
-msgstr ""
+msgid "Reign"
+msgstr "Règne"
 
 #: scripts/journal_screen.gd
-msgid "what they say of you"
-msgstr ""
+msgid "follow"
+msgstr "suivre"
 
 #: scripts/journal_screen.gd
-msgid "your reign"
-msgstr ""
+msgid "turn"
+msgstr "tourner"
+
+#: scripts/journal_screen.gd
+msgid "your postcards"
+msgstr "vos cartes postales"
 
 #: scripts/keycap.gd
 msgid "Down"
@@ -48468,14 +47588,6 @@ msgstr "%s ×%d"
 msgid "+%d XP"
 msgstr "+%d XP"
 
-#: scripts/state/gains.gd
-msgid "+%d thanks"
-msgstr "+%d mercis"
-
-#: scripts/state/gains.gd
-msgid "+1 thanks"
-msgstr "+1 merci"
-
 #: scripts/state/game_state.gd
 msgid "%s's last save couldn't be read, so the game loaded the one before it."
 msgstr "%s : dernière sauvegarde illisible, le jeu a chargé la précédente."
@@ -48727,10 +47839,6 @@ msgstr "une pièce d'équipement épique, avec son propre trait"
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
 msgstr "Objectif : %s"
-
-#: scripts/state/needs.gd
-msgid "Go and see %s"
-msgstr ""
 
 #: scripts/state/pet_home.gd
 msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""
@@ -49283,38 +48391,6 @@ msgstr "Trop lourd à porter. Allégez votre sac et revenez."
 #: scripts/state/spoils.gd
 msgid "Your garden ripens: %s."
 msgstr "Votre jardin donne sa récolte : %s."
-
-#: scripts/state/standing.gd
-msgid "%d/%d built"
-msgstr ""
-
-#: scripts/state/standing.gd
-msgid "One night in it"
-msgstr ""
-
-#: scripts/state/standing.gd
-msgid "Pixelheim: %s"
-msgstr ""
-
-#: scripts/state/standing.gd
-msgid "Places that join you"
-msgstr ""
-
-#: scripts/state/standing.gd
-msgid "Your house: %s"
-msgstr ""
-
-#: scripts/state/standing.gd
-msgid "and of a whole country"
-msgstr ""
-
-#: scripts/state/standing.gd
-msgid "king, or queen"
-msgstr ""
-
-#: scripts/state/standing.gd
-msgid "still to come"
-msgstr ""
 
 #: scripts/state/tales.gd
 msgid "%s: in %d days"
