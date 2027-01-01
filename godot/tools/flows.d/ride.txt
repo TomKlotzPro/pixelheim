@@ -14,5 +14,7 @@ ride-in-a-fight | --map overworld --at 44,37 --role warrior --level 21 --pet dra
 # A tap as it hovers turns it and no more, so its fire is aimed; what it breathes burns whoever the company fights, and they are with them once down.
 ride-tap-turns | --map overworld --at 60,36 --level 21 --pet dragonet:4:ember:Braise ride --fly l:1,hover:8 | map=overworld ride=flies:left:.* | travel
 ride-burns-camp | --map overworld --at 76,47 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --sent goblins:today ride --fly r:1,hover:2,fire,hover:8,d:10,hover:15,land --wait 1 | battle=goblins.fights;.* ride=no | travel combat
+# The woods are no place to come down: the bank before them is, and it says so.
+ride-lands-off-trees | --map town --at 49,34 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise ride --fly d:4,hover:12,land --lang en | map=town ride=no save=town\(\d+, 3[1-5]\) plate=Not there, it says\..* | travel town
 # North out of the village one is before its walls and stays there: it flipped over the line for ever, no key out of it.
 ride-out-north | --map town --at 34,14 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise charted ride --fly u:6,hover:30 | map=overworld ride=flies:up:.* save=overworld.* | travel town

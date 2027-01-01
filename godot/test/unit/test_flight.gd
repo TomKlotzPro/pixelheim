@@ -41,6 +41,8 @@ func test_it_comes_down_on_the_nearest_free_ground() -> void:
 	assert_eq(Flight.nearest(map, ground, Vector2i(6, 4)), Vector2i(6, 2), "off the water, on the bank")
 	assert_eq(Flight.nearest(map, ground, Vector2i(6, 6)), Vector2i(6, 2), "never over there, where no walk goes")
 	assert_eq(Flight.nearest(map, {}, Vector2i(6, 6)), Flight.NOWHERE, "nowhere is said")
+	map.grid[Vector2i(7, 2)] = "forest"
+	assert_false(Flight.lands(map, ground, Vector2i(6, 2)), "nor in the trees")
 
 
 func test_never_on_a_way_out_nor_in_the_shallows() -> void:

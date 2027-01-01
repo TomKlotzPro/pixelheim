@@ -5,7 +5,7 @@ extends "res://test/pet_case.gd"
 ## is test_flight.gd's.
 
 ## Open grass of the Reach, all round.
-const MEADOW := Vector2i(70, 38)
+const MEADOW := Vector2i(70, 39)
 
 
 func _ride() -> Ride:

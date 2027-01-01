@@ -37,6 +37,8 @@ const LOOKS_AHEAD := 0.3
 ## Over the ground's own, and over every roof and crown.
 const SHADOW_Z := 30
 const Z := 60
+## Coming down further off than this, in cells, it says so.
+const ELSEWHERE := 3.0
 ## Where one steps off, from under its middle.
 const BESIDE := Vector2(0, 14)
 ## Its own drawings (tools/hand/dragon_flight.py): a row for each way it goes, and
@@ -477,7 +479,10 @@ func land() -> void:
 	_spot = spot
 	if spot == Flight.NOWHERE:
 		pet.speak()
+		world.messages.flash(Text.t("Nothing flat down there. It won't hear of it."))
 		return
+	if spot.distance_to(Packs.cell_of(position)) > ELSEWHERE:
+		world.messages.flash(Text.t("Not there, it says. It has seen a better place."))
 	_from = position
 	_to = Packs.middle(spot)
 	_pushed = velocity

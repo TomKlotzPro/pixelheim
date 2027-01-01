@@ -31,12 +31,13 @@ static func ground(map: MapData, from: Vector2i, gates: Array[Dictionary]) -> Di
 	return Gates.walk(map, from, shut)
 
 
-## Whether the dragon comes down on `cell`: three cells by three of `ground`.
+## Whether the dragon comes down on `cell`: three cells by three of `ground`, no
+## trees on it (one walks in under them, and it stood in their crowns).
 static func lands(map: MapData, over: Dictionary, cell: Vector2i) -> bool:
 	for y in range(cell.y - ROOM, cell.y + ROOM + 1):
 		for x in range(cell.x - ROOM, cell.x + ROOM + 1):
 			var each := Vector2i(x, y)
-			if not over.has(each) or map.portals.has(each) or map.shallows.has(each):
+			if not over.has(each) or map.portals.has(each) or map.shallows.has(each) or map.tile_at(each) == "forest":
 				return false
 	return true
 
