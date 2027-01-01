@@ -1,5 +1,5 @@
-"""The owl that goes with the hero, at its five ages: a ball of down with feet; a young one, half its down gone; a slim horned one; a great horned
-one with its white bib; the Grand Duke, under its red mantlet and its chain. The wild one (owl.py) grown solid: a body in clay (clay.py), its heads
+"""The owl that goes with the hero, at its five ages: a ball of down with feet; a young one, half its down gone; a slim horned one, a few of whose
+speckles are stars; one with the constellations on its long feathers; the night itself, in a cloak of it, with the moon's ring in its tail. The wild one (owl.py) grown solid: a body in clay (clay.py), its heads
 placed by hand, and wings worked out feather by feather, so that it can be turned as one likes. It never walks: what the others walk, it flies, low.
 `python pet_owl.py OUT.png brown [age ...]`: every frame in that coat, large."""
 from functools import lru_cache
@@ -14,6 +14,8 @@ COATS = ('brown', 'snowy', 'ash')
 MORE = (('fly', 6, 10, True),)  # what it does beside what they all do (pets.ACTS)
 FPS = {'sit': .8}  # its head turns, and stays there a while
 FLOOR = {32: 26, 48: 38, 72: 60, 96: 82}
+NIGHT = 'midnight'
+BODY = {2: (9, 28), 3: (14, 35), 4: (21, 49)}  # without what its tail holds (pets.py)
 YAW, STANDS = .62, .98  # towards us, in the air and on its feet; away it is turned as much the other way
 
 # Its matter, coat by coat: the ramp of its back and its first tone, that of its breast and its first tone, and what its bars, its face and its feet are.
@@ -37,7 +39,7 @@ def dress(coat, down=0):
         k.update({str(t + 1): C(DOWN[coat][0], DOWN[coat][1] + t - (coat == 'brown')) for t in range(5)})
         k.update({c: C(*CHICK[coat][n]) for n, c in enumerate('cd')})
         k.update(n=C('hide', 2), N=C('hide', 3))
-    k.update({c: (C('amber', t), C('amber', t)) for c, t in zip('oyY', (2, 3, 4))})
+    k.update({c: (C('amber', t), C('amber', t)) for c, t in zip('oyYL', (2, 3, 4, 5))})
     return dict(dict(n=C('jet', 2), N=C('soot', 3)), **k, k=INK, x=BAR[coat], s=C('tar', 2), t=C('ivory', 2), T=C('ivory', 3))
 
 
@@ -45,7 +47,7 @@ def shut(rows, by):
     """Its eyes closed (`by` 1) or half closed: a lid of its face's own colour comes down over them, dark where it ends."""
     art = [list(r) for r in rows]
     for x in range(max(map(len, rows))):
-        eye = [y for y, r in enumerate(art) if x < len(r) and r[x] in 'kyYos']
+        eye = [y for y, r in enumerate(art) if x < len(r) and r[x] in 'kyYosL']
         for n, y in enumerate(eye):
             if by == 1 or n < len(eye) - 1 - (len(eye) > 2):
                 art[y][x] = 'k' if by == 1 and n == len(eye) - 1 else 'b'
@@ -207,65 +209,81 @@ xx4.........4xx..
 ..333333333222...
 ...2222222222....''', at=(8, 13)),
     dict(quarter='''
-.xx............xx.
-.xxx..........xxx.
-..xx4........4xx..
-..xx44......44xx..
-...xx4444444444x..
-..34xxx445544xxx..
-.3344xxxx4xxxxee3.
-.3344eeexxxxeeedd3
-33344ddyYYxxyYYdb3
-33344dyYYkeNyYYkb3
-33343dyYkkeNyYkkb3
-33343bdyykeNeyykx2
-.3334xbdooeNeoobx2
-.33233xbbbennebbx2
-..32233xxbbnbbxx2.
-..322222xxxxxxx22.
-....2222223333222.''', front='''
-xx............xx..
-xxx..........xxx..
-.xx4........4xx...
-.xx44......44xx...
-..xx4444444444x...
-..xxxx44544xxxx3..
-.3eexxxx4xxxxee33.
-.3ddeeexxxeeedd33.
-3bdyYYyxxxyYYydb3.
-3bdYYkyeNeyYkYdb3.
-3bdYkkyeNeyYkkdb3.
-3bbyykyeNeyykydb3.
-3xbdoooeNeooodbx2.
-.3xbbbbeNebbbbx32.
-.332xxbbnnbbxx322.
-..3322xxxxxxx222..
-....22223332222...''', back='''
-xx............xx..
-xxx..........xxx..
-.xx4........4xx...
-.xx44......44xx...
-..xx4444544444x...
-..3444455544444333
-.33444455544444333
-.33434445544434333
-334344455444434333
-333444454444344332
-333434444443444332
-333344443444433322
-333334344434333222
-.3333334433433322.
-.3323333333333222.
-..22233333332222..
-....2222222222....''', at=(8, 15)))
-HEADS = tuple({name: rows if name == 'at' else [r for r in rows.split('\n') if r.strip()] for name, rows in one.items()} for one in HEADS)
+.xx................xx...
+.xxx..............xxx...
+..xx4............4xx....
+..xxx4..........4xxx....
+...xxx44..44...4xxx.....
+...34xxx44444444xxx.....
+..3444xxx444544xxx3.....
+.33444exxxx444xxxxee3...
+.3344eeddxxxx4xxxdddd3..
+33344eedddddxxxxxddddd3.
+33344eedoooodxxxoooodd3.
+33334edoYYYYoxxoYYYYod3.
+33343ddoYLkkYoNoYLkkob3.
+33334bdoYYkkYoNoYYkkob3.
+33343bddoYYYYNeNYYYodb2.
+33333bbddooooNeNooodbb2.
+.3333bbbdddbbNNnbddbx2..
+.33233xbbbbbbbNnbbbx2...
+..322332xxbbbbbbbxx2....
+...22232222xxxxxx22.....
+.....222223333322.......
+.......22222222.........''', front='''
+xx.........|.
+xxx........|.
+.xx4.......|.
+.xxx4......|.
+..xxx44....|4
+..3xxx44444|4
+..34xxx4445|4
+.334eexxx44|5
+.33eddxxxx4|4
+33eeddddxxx|4
+3bedoooodxx|x
+3bdoYYYYoxx|x
+3bdoYLkkYox|N
+3bdoYYkkYoe|N
+3bddoYYYYoN|e
+33bbdoooobN|e
+.3bbddddbbn|N
+.3xbbbbbbbb|n
+.32xxbbbbbx|b
+..322xxxxxx|x
+...22222333|3
+.....222222|2''', back='''
+xx.........|.
+xxx........|.
+.xx4.......|.
+.xxx4......|.
+..xxx44....|4
+..3xxx44444|4
+..344444444|4
+.3344454444|4
+.3344444444|4
+33444444544|4
+33444444444|4
+33445444444|4
+33444444444|4
+33344444444|4
+33344445444|4
+33334444444|4
+.3333344444|4
+.3333333333|3
+.3323333333|3
+..322233333|2
+...22222222|2
+.....222222|2''', at=(11, 18)))
+HEADS = tuple({name: rows if name == 'at' else [r[:12].replace('|', '') + r[12:] + r[10::-1] if '|' in r else r for r in rows.split('\n') if r.strip()] for name, rows in one.items()} for one in HEADS)
 
 
 class Age:
     """Its measures, in pixels of its own sheet. `egg`: its body's half-axes (through, along, across); `stands`: how high its middle is on its feet,
     `lean`: how far it leans forward there; `neck`: how far up the body its head sits; `wing`: how far one reaches, `deep`: how broad one is;
-    `tail`: how long; `leg`: how thick; `foot`: how wide apart; `down`: how much of its down it has left; `royal`: it wears the mantlet."""
-    royal = False
+    `tail`: how long; `leg`: how thick; `foot`: how wide apart; `down`: how much of its down it has left; `night`: how far over its long feathers the
+    sky has come; `moon`: what its tail holds, the radius of its edge, that of what is cut out of it, and how far aside that lies."""
+    night, moon = 0, None
 
     def __init__(self, **k):
         self.__dict__.update(k)
@@ -275,8 +293,8 @@ AGES = (
     Age(egg=(5.4, 5, 5.8), stands=5.8, lean=.12, neck=.42, wing=9, deep=6, tail=1.5, leg=1.1, foot=2.4, down=1),
     Age(egg=(4.6, 6, 5), stands=8, lean=.22, neck=.62, wing=14, deep=7.5, tail=4, leg=1.4, foot=2.2, down=.5),
     Age(egg=(4.8, 7.4, 5), stands=10, lean=.24, neck=.7, wing=17, deep=8.5, tail=5.5, leg=1.5, foot=2.3, down=0),
-    Age(egg=(6.6, 9.6, 7.4), stands=12.4, lean=.24, neck=.72, wing=25, deep=12, tail=7.5, leg=2.3, foot=3.3, down=0),
-    Age(egg=(8, 11.8, 8.8), stands=15.4, lean=.26, neck=.74, wing=34, deep=16, tail=10, leg=2.6, foot=4.2, down=0, royal=True),
+    Age(egg=(6.8, 10, 7.6), stands=13, lean=.24, neck=.72, wing=28, deep=13.5, tail=7, leg=2.3, foot=3.5, down=0, night=.6, moon=(9.5, 8.9, 3.8)),
+    Age(egg=(9.8, 14.4, 10.8), stands=18.6, lean=.24, neck=.72, wing=42, deep=20, tail=9, leg=3, foot=5, down=0, night=.8, moon=(15, 12.6, 1.9)),
 )
 
 # A wing held open, in wings' lengths from the shoulder (forward, up, out): its wrist, its tip, and which way its feathers trail from it.
@@ -294,6 +312,8 @@ class Bird(Clay):
         super().__init__(n, n, (n // 2 - 1, FLOOR[n]), -yaw if away else yaw)
         self.deep = .16
         self.spread = np.zeros((n, n), bool)  # what a wing held open covers of what stands behind it
+        self.sky = np.zeros((n, n), bool)  # where its feathers are the night
+        self.spots = np.zeros((n, n), bool)  # the pale speckles on its wings
 
     def limb(self, pts, radii, skin, smooth=True):
         super().limb(pts, [max(.55, r) for r in radii], skin, smooth)
@@ -321,14 +341,20 @@ def feathers(coat, a):
         if a.down == 1:
             return
         long = clay.ly
+        if a.night:
+            dark = m & (long > a.egg[1] * (1.5 - 1.5 * a.night) + 2.2 * (np.mod(clay.lx + 60, 4) < 2))
+            cel.fill(dark, NIGHT, (v > -.1).astype(int) + (v > .45))
+            clay.sky |= dark & (clay.hand < 0)
+            m = m & ~dark
+        clay.spots |= m & (clay.hand < 0) & (np.mod(long, 4) < 1) & (long <= a.egg[1] * .55) & (np.mod(clay.lx + 40, 3) < 1)
         cel.shade(m & (np.mod(long, 4) < 1) & (long > a.egg[1] * .55), -1)
         cel.c = np.where(m & (np.mod(long, 4) < 1) & (long <= a.egg[1] * .55) & (np.mod(clay.lx + 40, 3) < 1), C(breast, pale + 2), cel.c)
 
     def bars(clay, cel, m, v):
         cel.shade(m & (np.mod(clay.ly, 3) < 1), -1)
 
-    fluff = (.9, 2.6) if a.down else None
-    return dict(body=Skin(back, first + 1, (-.2, .3, .74), rag=fluff, over=bib, line=1), wing=Skin(back, first + 1, (-.1, .42, .8), over=quills, line=0),
+    fluff, hem = (.9, 2.6) if a.down else None, (1.8, 4) if a.night > .7 else None
+    return dict(body=Skin(back, first + 1, (-.2, .3, .74), rag=fluff, over=bib, line=1), wing=Skin(back, first + 1, (-.1, .42, .8), rag=hem, over=quills, line=0),
                 tail=Skin(back, first, (-.1, .4), over=bars, line=0), leg=Skin(breast, pale, (.1, .72), line=0))
 
 
@@ -371,10 +397,13 @@ def wing(clay, root, side, pose, a, coat):
         bars = (T > .86) | (np.mod(R * a.wing, 5) < 1.5) & (R > .55) & (T > .35)
         code = np.array([C(breast, pale + q) for q in range(-1, 5)])[np.clip(tone - bars, -1, 3) + 1]
         code = np.where((np.abs(R - .5) < .06) & (T < .3) & (T > .08), bar, code)  # the dark comma at its wrist
-    if a.royal:
-        code = np.where(R < .17, C('red', 2 if above else 1), np.where(R < .21, C('amber', 3 if above else 2), code))
+    dark = (T > 1 - a.night + .07 * np.sin(R * a.wing * 1.3)) & (R > .24 - .3 * (T - .5))
+    dark &= a.night > 0
+    quill = np.mod(R * a.wing, 5) < 1.2
+    code = np.where(dark, np.array([C(NIGHT, t) for t in range(4)])[np.clip((1 if above else 0) + (T < .6) - quill, 0, 3)], code)
     see = m & (deep > clay.z)
     clay.hand[see], clay.shine[see], clay.z[see] = code[see], -1, deep[see]
+    clay.sky[see], clay.spots[see] = (dark & ~quill)[see], (above & (np.abs(T - .40) < .05) & (np.mod(np.round(R * a.wing), 3) < 1) & ~dark)[see]
     clay.spread |= see
 
 
@@ -389,7 +418,6 @@ def body(clay, a, age, coat, away, lean=None, up=0., fwd=0., low=0., puff=0., he
     f, u, s = a.egg
     trunk = Joint((fwd, a.stands + up - low, 0)).to(0, 0, 0, pitch=-lean)
     skins = feathers(coat, a)
-    clay.caped = trunk, [0]
     clay.ball(trunk, (f + puff, u - low * .3, s + puff), skins['body'])
     # Its tail, then its legs.
     root, end = trunk(-f * .55, -u * .72, 0), trunk(-f * .5, -u * .72 - a.tail, 0)
@@ -411,12 +439,19 @@ def body(clay, a, age, coat, away, lean=None, up=0., fwd=0., low=0., puff=0., he
             clay.face(foot, rows, dress(coat), near=3, mid=(1 if len(rows[0]) == 3 else 2, 0))
     if wings is None:
         for out in (1, -1):
-            clay.caped[1].append(len(clay.skins))
+            if a.night:  # the long ones to the ground, or nearly
+                last = age == 4
+                meet = (.42 if last else .6) if away else 1  # from behind they meet, one over the other
+                hem = trunk.at * (1, 0, 1) + (-f * (.95 if last else .5), 2.8 if last else 5, s * (1.42 if last else 1.1) * meet * out)
+                clay.limb([trunk(f * .1, u * .52, s * .8 * out), trunk(-f * .15, -u * .05, s * (.95 if away else 1.1) * out), trunk(-f * .4, -u * .75, s * (.62 if away else 1.2) * out), hem],
+                          (u * .26, u * .38, u * .39, u * (.25 if last else .2)), skins['wing'])
+                continue
             clay.limb([trunk(f * .1, u * .5, s * .82 * out), trunk(-f * .3, -u * .1, s * .98 * out), trunk(-f * .72, -u * .74, s * .62 * out), trunk(-f * .82, -u * 1.12, s * .3 * out)],
                       (u * .24, u * .34, u * .2, .8), skins['wing'])
     neck = trunk(f * .12, u * a.neck, 0) + np.array((nod[0], nod[1], 0))
-    if a.royal:
-        chain(clay, trunk, a)
+    if age == 4:
+        clay.face(trunk(f * 1.1, u * .34, 0), CLASP, dress(coat), near=4, mid=(1, 1))
+    clay.tail = clay.see(root)[:2], 'lies' if eyes == 2 else 'stands' if feet is None else 'flies'
     rows, (ax, ay) = HEADS[age][head], HEADS[age]['at']
     if eyes:
         rows = shut(rows, eyes)
@@ -425,29 +460,79 @@ def body(clay, a, age, coat, away, lean=None, up=0., fwd=0., low=0., puff=0., he
         wing(clay, trunk.to(f * .1, u * .42, s * .6 * out, pitch=lean * .85), out, held, a, coat)
 
 
-def cape(clay, cel, a):
-    """A duke's short cape, red with a gold hem, open on its breast: whatever of its body and its folded wings lies over its shoulders."""
-    f, u, s = a.egg
-    trunk, parts = clay.caped
-    m = np.isin(clay.part, parts) & (clay.hand < 0) & (cel.c != INK)
-    at = np.stack([clay.x - clay.foot[0], clay.foot[1] - clay.y, np.where(m, clay.z, 0)], -1) @ clay.view - trunk.at
-    at = at @ trunk.r
-    red = m & (at[..., 1] > u * (.02 + .34 * np.clip(at[..., 0] / f, 0, 2) - .26 * np.clip(-at[..., 0] / f, 0, 1)))
-    red = (red | m & move(red, 0, 1) & move(red, 1, 0) & move(red, -1, 0)) & (move(red, 0, 1) | move(red, 0, -1))
-    v = clay.light()
-    cel.fill(red, 'red', 1 + (v > -.05).astype(int) + (v > .62))
-    hem = red & ~move(red, 0, -1) & m
-    cel.fill(hem, 'amber', 3 + (v > .3).astype(int))
-    cel.shade(m & ~red & move(hem, 0, 1), -1)
+CLASP = ('.YY', 'Yo.', 'Yo.', '.YY')  # what holds its cloak: a small gold moon
 
 
-def chain(clay, trunk, a):
-    """The gold chain of its office, and what hangs on it."""
-    f, u, s = a.egg
-    gold = Skin('amber', 2, (-.1, .4), line=1)
-    ring = [trunk(f * .62, u * .42, -s * .66), trunk(f * 1.02, u * .16, -s * .36), trunk(f * 1.16, u * .02, 0), trunk(f * 1.02, u * .16, s * .36), trunk(f * .62, u * .42, s * .66)]
-    clay.limb(ring, [.7] * 5, gold)
-    clay.face(trunk(f * 1.25, -u * .04, 0), ('YYy', 'Yoy', 'yyo'), {'Y': C('amber', 4), 'y': C('amber', 3), 'o': C('amber', 2)}, near=4, mid=(1, 0))
+@lru_cache(None)
+def heaven(n):
+    """The stars of a cell, each with how it shines, and the lines of their constellations. They stay where they are: it is the bird that goes over them."""
+    g, at, way = rng(5), [], np.zeros((n, n), bool)
+    while len(at) < n * n // 62:
+        x, y = (int(v) for v in g.integers(2, n - 2, 2))
+        if all((x - p) ** 2 + (y - q) ** 2 > 26 for p, q in at):
+            at.append((x, y))
+    for k, (x, y) in enumerate(at):
+        p, q = min(at[k + 1:] or at[:1], key=lambda o: (o[0] - x) ** 2 + (o[1] - y) ** 2)
+        far = int(np.hypot(p - x, q - y))
+        for t in range(2, far - 1) if far < 15 else ():
+            way[round(y + (q - y) * t / far), round(x + (p - x) * t / far)] = t % 2 == 0
+    return at, way
+
+
+def skies(c, clay, i, out):
+    """The night on its feathers, and by what stars: one in four out of breath at any moment, and all of them once it is down (`out`)."""
+    at, way = heaven(clay.w)
+    sky = clay.sky & (c.c != INK)
+    c.c[way & sky] = C(NIGHT, 2 if out else 4)
+    for k, (x, y) in enumerate(at):
+        if not sky[y, x]:
+            continue
+        low = out or (k + i) % 4 == 0
+        c.c[y, x] = C('amber', 3 if low else 5)
+        if k % 3 == 0 and not low:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if sky[y + dy, x + dx]:
+                    c.c[y + dy, x + dx] = C('amber', 3)
+    shines = sky & ((c.c // 8 == RAMP['amber']) | way)
+    c.glow[shines] = -1 if out else c.c[shines]
+
+
+def behind(c, clay, a, coat):
+    """What its tail has come to, behind it: two long feathers, a star in the end of each; or held between them the moon, a crescent, then the whole
+    ring. When it stands that stands over its back, in the air it goes after it, and when it falls it goes out."""
+    (x0, y0), how = clay.tail
+    (back, first), free, n = BACK[coat], c.c < 0, clay.w
+    if a.moon and how == 'lies':
+        return
+    if not a.moon:
+        there = np.zeros_like(free)
+        for up in (1, -1):  # together, then apart
+            for t in np.linspace(0, 1, 30):
+                x, y = round(x0 - 12.5 * t), round(y0 + (2 * t if how == 'flies' else 1 - t) + up * (.5 + 5 * max(0, t - .4) ** 1.2))
+                for q in (0, up) if t < .9 else (0,):
+                    if free[y + q, x]:
+                        c.c[y + q, x], there[y + q, x] = C(back, first + (2 if up < 0 else 1)), True
+            if free[y, x]:
+                c.c[y, x] = c.glow[y, x] = C('amber', 5)
+        edge = there
+    else:
+        big, less, aside = a.moon
+        cx, cy = (clay.foot[0] - a.egg[2] * 1.05 - big * .45, clay.foot[1] - a.stands - big * .7) if how == 'stands' else (x0 - big * 1.05, y0 + big * .2)
+        cx = max(cx, big + 3.5)
+        dx, dy = clay.x - cx, clay.y - cy
+        d = np.hypot(dx, dy)
+        lit = free & (d <= big) & ((np.hypot(dx - .78 * aside, dy + .62 * aside) > less) | (a.night > .7) & (d > big - 1))
+        off = np.abs(np.mod(np.arctan2(dy, dx) - np.arctan2(y0 - cy, x0 - cx) + np.pi, 2 * np.pi) - np.pi)
+        held = free & ~lit & (d > big - 1) & (d <= big + 2.8 * (1 - off / (1.5 if a.night < .7 else 1.8)))
+        c.fill(held, back, first + 1 + (np.mod(np.degrees(off), 20) < 13))
+        c.c[lit] = c.glow[lit] = C('pale', 5)
+        inner = lit & ~(move(lit, 1, 0) & move(lit, -1, 0) & move(lit, 0, 1) & move(lit, 0, -1))
+        c.c[inner] = c.glow[inner] = C('amber', 5)
+        rim = lit & (d > big - 1)
+        c.c[rim] = c.glow[rim] = C('amber', 4)
+        there, edge = held | lit, (held | lit) & (d > big - 1.5)
+    line = ~there & (c.c < 0) & (move(edge, 1, 0) | move(edge, -1, 0) | move(edge, 0, 1) | move(edge, 0, -1))
+    c.c[line & (np.hypot(clay.x - cx, clay.y - cy) > big - 1 if a.moon else True)] = INK
 
 
 BEAT = ((HIGH, 0), (FLUNG, 1), (WIDE, 2.2), (LOW, 3), (RISING, 1.6), (BACKED, .4))  # how its wings are held, and how high that has thrown it
@@ -494,8 +579,13 @@ def draw(row, act, i, age, coat):
         how.update(head='back', flip=False)
     body(clay, a, age, coat, away, **how)
     c = clay.paint()
-    if a.royal:
-        cape(clay, c, a)
+    if a.night:
+        skies(c, clay, i, act == 'fallen')
+    if age == 2:
+        stars = clay.spots & ((clay.x * 3 + clay.y) % 5 == 0) & (c.c != INK)
+        c.glow[stars] = c.c[stars]
+    if age > 1:
+        behind(c, clay, a, coat)
     return c
 
 

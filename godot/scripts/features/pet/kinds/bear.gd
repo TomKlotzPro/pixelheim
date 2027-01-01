@@ -32,6 +32,12 @@ const FLOORS := 2
 const FLOOR_TURNS := 2
 const FLOORS_AGAIN := 9.0
 const SLEEPS_S := 5.0
+## The age that has the year's seasons on its back, a sheet each (pet_bear.py's
+## YEAR); and the light about one with a thicket there, by night.
+const WOODED := 4
+const GLOWS := 60.0
+const GLOW := Color(0.8, 0.92, 0.5)
+const GLOW_ENERGY := 0.5
 
 var _trips_in := 0.0
 ## The honey it is after ({to, left, comb}), and the bees it is owed to.
@@ -43,14 +49,48 @@ var _floored := {}
 ## Whether it has said what it thinks of their blows, this fight.
 var _shrugged := false
 var _sleeps_left := 0.0
+var _season := Seasons.PLAIN
+## What of it shines once it is dark: its toadstools, the fireflies in its trees.
+var _by_night: AnimatedSprite2D
+var _glow: PointLight2D
 
 
 func wear(at_age: int) -> void:
 	super(at_age)
 	_trips_in = TRIPS[age] * randf_range(0.6, 1.4)
+	if _glow == null and age >= GROWN:
+		# On the ground about it and never on itself: it stays in the night.
+		_glow = Lights.make(Vector2(0, -6), GLOWS, GLOW, GLOW_ENERGY)
+		_glow.range_item_cull_mask = Lights.FLOOR
+		_glow.set_meta("pulse", true)
+		add_child(_glow)
+
+
+func _draw_as(art: Dictionary) -> void:
+	_season = _has_come()
+	if _season != Seasons.PLAIN:
+		art["sheet"] += "_" + _season
+	super(art)
+	_by_night = sprite.get_child(0) as AnimatedSprite2D if sprite.get_child_count() > 0 else null
+
+
+## The season on its back.
+func _has_come() -> String:
+	return Seasons.on(world.map.id, Gathering.day_of(GameState.world.steps)) if age >= WOODED and world.map != null else Seasons.PLAIN
+
+
+## Its face, not the boughs over it.
+func _portrait(frame: AtlasTexture) -> Texture2D:
+	if age < GROWN:
+		return super(frame)
+	var whole := Ink.used(frame)
+	var side := ceili(half * 0.9)
+	return Ink.part(frame.atlas, Rect2(frame.region.position + Vector2(whole.end.x - side, whole.end.y - side * 1.4), Vector2(side, side)))
 
 
 func come_up() -> void:
+	if _season != _has_come():
+		wear(age)
 	super()
 	if _honey.has("comb"):
 		_give()
@@ -59,6 +99,8 @@ func come_up() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	if _by_night != null:
+		_by_night.modulate.a = Motes.fireflies_at(world.lights.dark, 0.0) if world.lights != null else 0.0
 	if _wind < 0.0:
 		sprite.speed_scale = 1.0
 	if not world.foes.in_fight(Foes.CALM_S):

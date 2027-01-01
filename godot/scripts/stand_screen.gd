@@ -39,6 +39,11 @@ func _open() -> void:
 	sheet("whole")
 	for what in WHOLE:
 		press(Rect2(), _reach.bind(what)).name = what
+	_lay_pack()
+
+
+## The other side of the fold, and everything on both as it is now.
+func _lay_pack() -> void:
 	sheet("news")
 	sheet("order")
 	var sorts: Array = marks["order"]["touch"]
@@ -66,7 +71,7 @@ func _refresh() -> void:
 
 func _show_choice() -> void:
 	if rows.is_empty():
-		show_nothing(Text.t("No arms and no clothes in your pack."))
+		show_nothing(_bare())
 	else:
 		show_rows(rows, selected if spot == "" else -1)
 	show_card(_chosen_card())
@@ -74,7 +79,17 @@ func _show_choice() -> void:
 	_dress()
 
 
+## Said where the pack has nothing for it.
+func _bare() -> String:
+	return Text.t("No arms and no clothes in your pack.")
+
+
 # ---- the stand's side ------------------------------------------------------------------
+
+## Where `piece` goes on it, "" for nowhere.
+func _goes(piece: Dictionary) -> String:
+	return Household.hangs_at(piece)
+
 
 func _hung() -> Dictionary:
 	return GameState.household.on_stand(stand)
@@ -159,7 +174,7 @@ func _nothing_for(what: String) -> bool:
 
 ## The pack's gear that a stand takes, what the hero wears with it.
 func _rows() -> Array[Dictionary]:
-	return super().filter(func(row: Dictionary) -> bool: return Household.hangs_at(row.get("piece", {})) != "")
+	return super().filter(func(row: Dictionary) -> bool: return _goes(row.get("piece", {})) != "")
 
 
 func verdict_mark(row: Dictionary) -> String:
@@ -220,7 +235,7 @@ static func _number(label: String, now: int, then: int) -> Dictionary:
 
 func _lifts(index: int) -> Dictionary:
 	var piece: Dictionary = listed[index]["piece"]
-	return _carried(piece, "figure", _place_room(Household.hangs_at(piece)), _select.bind(index), _hang_up.bind(piece))
+	return _carried(piece, "figure", _place_room(_goes(piece)), _select.bind(index), _hang_up.bind(piece))
 
 
 func _worn_at(_at: Vector2, slot: String) -> Dictionary:
@@ -249,7 +264,7 @@ func _hang_up(piece: Dictionary) -> Vector2:
 ## What hangs in the place `slot` into the pack, its row brought into sight.
 func _take_off(slot: String) -> Vector2:
 	var piece := _in_place(slot)
-	if not GameState.household.unhang(stand, slot):
+	if not _unhang(slot):
 		return _place(slot)
 	Sound.play("unequip")
 	_done(Text.t("%s goes back in the pack.") % InventoryState.gear_name(piece))
@@ -257,6 +272,10 @@ func _take_off(slot: String) -> Vector2:
 	first = clampi(first, index - int(marks["list"]["rows"]) + 1, index)
 	_show_choice()
 	return row_icon(index)
+
+
+func _unhang(slot: String) -> bool:
+	return GameState.household.unhang(stand, slot)
 
 
 func _all(what: String) -> void:
@@ -281,7 +300,11 @@ func _done(says: String) -> void:
 	status.text = says
 	_refresh()
 	if world != null:
-		ArmourStands.dress(world.view)
+		_redress()
+
+
+func _redress() -> void:
+	ArmourStands.dress(world.view)
 
 
 # ---- the hands -------------------------------------------------------------------------

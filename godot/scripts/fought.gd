@@ -55,9 +55,10 @@ static func hurt(world: World, who: Node2D, fighter: Dictionary, power: float, f
 	return was - GameState.hero.hp
 
 
-## Whether a companion is there to be fought: with the hero and on their feet.
+## Whether a companion is there to be fought: with the hero, on their feet, and
+## not asked to keep out of it.
 static func up(companion: Companion) -> bool:
-	return companion != null and is_instance_valid(companion) and not companion.down()
+	return companion != null and is_instance_valid(companion) and not companion.down() and not companion.kept_back()
 
 
 ## Whether a foe goes for the companion rather than the hero: only when

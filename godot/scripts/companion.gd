@@ -244,6 +244,11 @@ func down() -> bool:
 	return _down_left > 0.0
 
 
+## Whether they are out of the fight by the hero's own wish: no foe is at them.
+func kept_back() -> bool:
+	return false
+
+
 ## What his plate shows, 0..1: his health, or how near he is to getting up.
 func share() -> float:
 	return 1.0 - _down_left / SITS_SECONDS if down() else clampf(float(hp) / most(), 0.0, 1.0)

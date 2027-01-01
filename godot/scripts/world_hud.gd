@@ -28,10 +28,8 @@ var nameplate: HudNameplate
 ## The boss slayer's edge while it lasts: a small plate at the top
 ## left, its time running down.
 var edge_plate: PanelContainer
-## The companion's name and health while he walks with the hero, and their
-## animal's.
+## The companion's name and health while he walks with the hero.
 var companion_plate: CompanionPlate
-var pet_plate: CompanionPlate
 ## The hour at the top right: a window on the sky and the time. A
 ## quest's run clock and a scene's keys stand under it (UNDER_CLOCK).
 var clock_plate: SkyClock
@@ -370,14 +368,12 @@ func update_edge() -> void:
 	edge_plate.position = Vector2(HudDock.EDGE.x, next.objective_box.get_rect().end.y + LINE_GAP)
 
 
-## The companion's name and health, over the hero's own bars, and their
-## animal's; gone with them.
+## The companion's name and health, over the hero's own bars, and their animal in
+## its medallion; gone with them.
 func update_companion() -> void:
 	companion_plate = _line_of(world.companion, companion_plate)
-	pet_plate = _line_of(world.pet, pet_plate)
-	if pet_plate != null:
-		# It rests with the skills in calm play, but hurt.
-		pet_plate.modulate.a = 1.0 if world.pet.share() < 1.0 else dock.skills_row.modulate.a
+	if dock != null:
+		dock.animal.show_of(world.pet)
 
 
 func _line_of(who: Companion, plate: CompanionPlate) -> CompanionPlate:

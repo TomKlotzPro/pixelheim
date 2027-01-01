@@ -31,6 +31,7 @@ The castle is its hall (`Bearing.CASTLE`, the house's map at its fourth tier) an
 The barrel holds `house.gear`, the stands `house.stands`, a list by stand. Only `Household` moves them: `store_gear`, `take_gear`, `hang`, `unhang` (one piece, where `hangs_at` says), `hang_outfit`, `swap_outfit`, `take_down`. The stand's page is `StandScreen`: pieces are dragged to it from the pack.
 
 - A stand wears what the hero would, with nobody in it (`HeroArt.on_stand`): after a new outfit, hat, weapon or shield in `hero.py` or `arms.py`, run `stands.py`.
+- The jewel case: `Household.jewels` (`lay_jewel`, `take_jewel`, `wear_jewel`), its beds in `jewels.json` (`Jewels`), its page `JewelScreen`, what shines in the room `features/jewels`. Pictures: `jewels.py` (room), `jewel_page.py`, `icons_jewel_case.py`. Harness: `--jewels <ids|all>`.
 - The big one of the page is `doll_stand.py`, written by `doll_art.py`: a new weapon needs its line in `LEANS`, a helm one sees into its place in `HOLLOW` and in `BEFORE`.
 
 ## Looking at it

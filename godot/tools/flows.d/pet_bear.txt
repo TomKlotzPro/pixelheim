@@ -1,6 +1,6 @@
 # The bear's flows (scripts/features/pet/kinds/bear.gd), a line each as in
 # flows.txt: honey fetched once for a hero at a quarter of their health, who
-# has more than half of it after; and one in the crown's cloth struck down
+# has more than half of it after; and one with a forest on its back struck down
 # in a fight, asleep, then on its feet and whole.
 bear-honey | --map town --at 40,27 --pet bear:0:honey:Crumpet wounded --wait 6 | map=town hp=2\d pet=bear:0:up:100%:[12]\.\d:\w+ | town
 bear-sleeps | --map overworld --at 70,40 --role warrior --level 22 --pet bear:4:brown:Truffle petdown fight pack --foe orc | map=overworld pet=bear:4:down:0%:\d+\.\d:sleep | combat

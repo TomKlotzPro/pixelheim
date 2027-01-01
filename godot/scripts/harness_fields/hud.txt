@@ -2,7 +2,7 @@
 # `field | says`, in the order of its functions.
 bossbar | the boss bar across the top: its foe's share of health while it shows, or none once it has gone; on a fight or a boss's floor (PIX-288)
 card | the card naming the place the hero has come to, while it's up (PIX-269)
-dockmenu | the dock's menu while it's open (PIX-388): its lines shown, in order (a screen by its name, skill4-6 for a pad), the one chosen in brackets, then fits (on the canvas, above the dock) or off: inventory,map,[stats],skills,codex,journal fits
+dockmenu | the dock's menu while it's open (PIX-388): its lines shown, in order (a screen by its name, skill4-6 for a pad), the one chosen in brackets, then fits (on the canvas, above the dock) or off: inventory,map,[stats],skills,animal,codex,journal fits
 floats | what floated up from where it was won, merged, when anything did (PIX-245)
 gather | while the lead is to gather something: the Next line, then @ and where its mark stands - patch (on a patch of it ready today), bare (on a cell with none) or none (no mark) - and, while the map is open, named or unnamed: whether the page writes the place the line names, and arrowed while the quest arrow stands over it on the screen (PIX-689): The inn and the homes, on the projects board: 150g and Marsh Reed - The Sunken Marsh (0/3) @patch (PIX-560)
 hint | the first-time hint on the battle log's line, showing or waiting there, by the id it's seen by, or held:<id> while one is held back (PIX-341: never over a boss's entrance)

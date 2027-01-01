@@ -35,7 +35,7 @@ static func from(item_id: String) -> Array:
 
 ## Whether the hero has had `item_id`, even one sold since.
 static func found(item_id: String, state: GameStateScript) -> bool:
-	if state.pack.gear.any(func(piece: Dictionary) -> bool: return piece["itemId"] == item_id):
+	if (state.pack.gear + state.household.all_gear()).any(func(piece: Dictionary) -> bool: return piece["itemId"] == item_id):
 		return true
 	var at := from(item_id)
 	match at[0]:

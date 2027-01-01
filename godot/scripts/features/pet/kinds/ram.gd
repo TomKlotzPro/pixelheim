@@ -35,12 +35,117 @@ const THROWS := 2.5
 ## `golden_horns`: so many about it, or a great one, for so many turns.
 const MANY := 2
 const STUNS := 2
+## From this age its fleece is weather and lights the ground in its coat's
+## colour; from the last there is lightning in it, so much of it seen by day and
+## in the dark, that flares every so many seconds, for so long.
+const MISTY := 3
+const STORMY := 4
+const LIGHTS := {"white": Color("a8e4ff"), "brown": Color("ffcf7a"), "black": Color("b792ff")}
+const GLOWS: Array[float] = [50.0, 66.0]
+const GLOW_ENERGY := 0.45
+const CALM := Vector2(0.1, 0.36)
+const AWAKE := 0.85
+const FLARES := Vector2(5.0, 11.0)
+const FLARE_S := 0.66
+## The frost its hooves leave then: how long one lies, and how many at most.
+const THAWS := 5.0
+const FROSTS := 16
 
 ## The way it runs, ZERO for a butt from its foe's side; how much of its run is
 ## left, under 0 before it goes; and whom it has struck on this one, by id.
 var _way := Vector2.ZERO
 var _left := -1.0
 var _met: Array[int] = []
+## Its lightning, how much of it is awake, and how long till it flares.
+var _lightning: AnimatedSprite2D
+var _awake := 0.0
+var _flares_in := FLARES.x
+var _glow: PointLight2D
+var _frost: Frost
+var _trod := -1
+
+
+## Where its hooves came down, on the ground, each with how long ago.
+class Frost extends Node2D:
+	const FLAKE := [Vector2(-3, -1), Vector2(-2, -1), Vector2(3, -1), Vector2(2, -1), Vector2(0, -2), Vector2(-1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(-3, 1), Vector2(-2, 1), Vector2(2, 1), Vector2(3, 1), Vector2(0, 2)]
+	var prints: Array[Vector3] = []
+
+	func _init() -> void:
+		name = "frost"
+		top_level = true
+		z_as_relative = false
+
+	func _process(delta: float) -> void:
+		for nth in prints.size():
+			prints[nth].z += delta
+		while not prints.is_empty() and (prints[0].z > THAWS or prints.size() > FROSTS):
+			prints.remove_at(0)
+		queue_redraw()
+
+	func _draw() -> void:
+		for one in prints:
+			for arm: Vector2 in FLAKE:
+				draw_rect(Rect2(Vector2(one.x, one.y) + arm, Vector2.ONE), Color(0.87, 0.96, 0.98, 0.9 * (1.0 - one.z / THAWS)))
+
+
+func wear(at_age: int) -> void:
+	super(at_age)
+	_lightning = sprite.get_child(0) as AnimatedSprite2D if age >= STORMY else null
+	if _glow != null:
+		_glow.queue_free()
+		_glow = null
+	if age < MISTY:
+		return
+	# On the ground about it and never on itself: it stays in the night.
+	_glow = Lights.make(Vector2(0, -6), GLOWS[age - MISTY], LIGHTS[Pets.kept(GameState.settlement, id)["coat"]], GLOW_ENERGY)
+	_glow.range_item_cull_mask = Lights.FLOOR
+	_glow.set_meta("pulse", true)
+	add_child(_glow)
+	if _frost == null and age >= STORMY:
+		_frost = Frost.new()
+		add_child(_frost)
+
+
+## Its horns and its face, not the cloud over them.
+func _portrait(frame: AtlasTexture) -> Texture2D:
+	if age < STORMY:
+		return super(frame)
+	var whole := Ink.used(frame)
+	var side := ceili(half * 1.15)
+	return Ink.part(frame.atlas, Rect2(frame.region.position + Vector2(whole.end.x - side, whole.end.y - side * 1.55), Vector2(side, side)))
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if _lightning != null:
+		_storm(delta)
+		_tread()
+
+
+## What is in its cloud: all awake while its head is low; else now and then it
+## flares, twice for once, as lightning does.
+func _storm(delta: float) -> void:
+	_awake = move_toward(_awake, AWAKE if doing() in ["windup", "charge", "attack"] else 0.0, 4.0 * delta)
+	_flares_in -= delta
+	if _flares_in < -FLARE_S:
+		_flares_in = randf_range(FLARES.x, FLARES.y)
+	var since := -_flares_in
+	var flare := 0.0
+	if since >= 0.0 and GameState.settings.flashes and not GameState.settings.reduce_motion:
+		flare = maxf(1.0 - since * 9.0, 0.0 if since < 0.16 else 0.9 - (since - 0.16) * 1.8)
+	var much := maxf(lerpf(CALM.x, CALM.y, world.lights.dark if world.lights != null else 0.0), maxf(_awake, flare))
+	_lightning.modulate.a = much
+	_glow.set_meta("energy", GLOW_ENERGY * 2.0 * much)
+
+
+## Frost where a hoof comes down, in summer too: a fore one, then a hind one.
+func _tread() -> void:
+	var at := sprite.frame
+	if at != _trod and at % 3 == 0 and (gait.walking or doing() == "charge"):
+		var side := (-1.0 if String(sprite.animation).ends_with("left") else 1.0) * (1.0 if at == 0 else -1.0)
+		var spot := (global_position + Vector2(side * half * 0.4, FigureArt.GROUND - 1.0)).round()
+		_frost.prints.append(Vector3(spot.x, spot.y, 0.0))
+	_trod = at
 
 
 func come_up() -> void:

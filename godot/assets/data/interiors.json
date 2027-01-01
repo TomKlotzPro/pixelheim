@@ -459,7 +459,8 @@
       "rack:1": [["pegs_2", 10, 0, 8]],
       "herbs:1": [["shelf_herbs", 11, 5]],
       "strongbox:1": [["strongbox", 5, 9, 3]],
-      "barrel:1": [["casks", 3, 9, 2]]
+      "barrel:1": [["casks", 3, 9, 2]],
+      "jewels:1": [["jewel_table", 9, 9, 0, -3], ["boots", 11, 9, 2], ["basket_small", 12, 9]]
     }
   },
   "town_house@2": {
@@ -527,7 +528,8 @@
       "herbs:2": [["shelf_herbs", 22, 6], ["herb_trough_1", 20, 9], ["herb_trough_2", 22, 9]],
       "strongbox:1": [["strongbox", 5, 9, 3]],
       "strongbox:2": [["strongbox", 5, 9, 3], ["treasure", 2, 7]],
-      "barrel:1": [["casks", 3, 9, 2]]
+      "barrel:1": [["casks", 3, 9, 2]],
+      "jewels:1": [["jewel_table", 2, 5, 2, 4]]
     }
   },
   "town_house@3": {
@@ -603,7 +605,9 @@
       "herbs:3": [["cauldron", 25, 2, -4], ["shelf_herbs", 26, 2], ["herb_trough_1", 22, 2, 2]],
       "strongbox:1": [["strongbox", 5, 9, 3]],
       "strongbox:2": [["strongbox", 5, 9, 3], ["treasure", 2, 7]],
-      "barrel:1": [["casks", 3, 9, 2]]
+      "barrel:1": [["casks", 3, 9, 2]],
+      "jewels:1": [["jewel_table", 2, 5, 2, 4]],
+      "jewels:2": [["jewel_mirror", 2, 5, 2, 3]]
     }
   },
   "town_house@4": {
@@ -881,36 +885,39 @@
       ["dummy", 26, 6],
       ["candelabra", 26, 3],
       ["candelabra", 26, 9],
-      ["candelabra", 10, 5],
-      ["candelabra", 18, 5],
-      ["candelabra", 10, 10],
-      ["candelabra", 18, 10],
+      ["candelabra", 8, 5],
+      ["candelabra", 20, 5],
+      ["candelabra", 8, 10],
+      ["candelabra", 20, 10],
       ["bucket", 2, 11],
-      ["outfit_place", 8, 5],
-      ["outfit_place", 12, 5],
-      ["outfit_place", 16, 5],
-      ["outfit_place", 20, 5],
-      ["outfit_place", 8, 10],
-      ["outfit_place", 12, 10],
-      ["outfit_place", 16, 10],
-      ["outfit_place", 20, 10]
+      ["outfit_place", 6, 5],
+      ["outfit_place", 10, 5],
+      ["outfit_place", 18, 5],
+      ["outfit_place", 22, 5],
+      ["outfit_place", 6, 10],
+      ["outfit_place", 10, 10],
+      ["outfit_place", 18, 10],
+      ["outfit_place", 22, 10]
     ],
     "improved": {
-      "stands:1": [["outfit_stand", 8, 5]],
-      "stands:2": [["outfit_stand", 8, 5], ["outfit_stand", 12, 5]],
-      "stands:3": [["outfit_stand", 8, 5], ["outfit_stand", 12, 5], ["outfit_stand", 16, 5]],
+      "stands:1": [["outfit_stand", 6, 5]],
+      "stands:2": [["outfit_stand", 6, 5], ["outfit_stand", 10, 5]],
+      "stands:3": [["outfit_stand", 6, 5], ["outfit_stand", 10, 5], ["outfit_stand", 18, 5]],
       "stands:4": [
-        ["outfit_stand", 8, 5],
-        ["outfit_stand", 12, 5],
-        ["outfit_stand", 16, 5],
-        ["outfit_stand", 20, 5],
-        ["outfit_stand", 8, 10],
-        ["outfit_stand", 12, 10],
-        ["outfit_stand", 16, 10],
-        ["outfit_stand", 20, 10]
+        ["outfit_stand", 6, 5],
+        ["outfit_stand", 10, 5],
+        ["outfit_stand", 18, 5],
+        ["outfit_stand", 22, 5],
+        ["outfit_stand", 6, 10],
+        ["outfit_stand", 10, 10],
+        ["outfit_stand", 18, 10],
+        ["outfit_stand", 22, 10]
       ],
       "rack:1": [["pegs_3", 13, 0, 8]],
-      "rack:2": [["armour_stand", 12, 2], ["pegs_3", 13, 0, 8], ["armour_stand_2", 17, 2], ["shields", 21, 0, 8]]
+      "rack:2": [["armour_stand", 12, 2], ["pegs_3", 13, 0, 8], ["armour_stand_2", 17, 2], ["shields", 21, 0, 8]],
+      "jewels:1": [["jewel_table", 13, 5]],
+      "jewels:2": [["jewel_mirror", 13, 5, -8]],
+      "jewels:3": [["jewel_case", 12, 5]]
     }
   },
   "castle_garden": {

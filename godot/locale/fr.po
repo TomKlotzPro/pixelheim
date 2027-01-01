@@ -6301,6 +6301,10 @@ msgid "Aske waits by Liane's door at the observatory; deliver Maren's letter and
 msgstr "Aske attend près de la porte de Liane, à l'observatoire ; remettez-lui la lettre de Maren et il l'ouvre, et les calculs de Liane vous attendent sur son bureau"
 
 #: assets/data/changelog.json
+msgid "At Your Side"
+msgstr "À vos côtés"
+
+#: assets/data/changelog.json
 msgid "At a Glance"
 msgstr "D'un coup d'œil"
 
@@ -7239,6 +7243,10 @@ msgstr "L'or, l'XP et le butin de chaque ennemi vaincu remontent de nouveau là 
 #: assets/data/changelog.json
 msgid "Each letter is a chapter: Old Wenna in Saltmere, Old Pell in the Blackiron valley, Captain Hale's old guard at Greyhold and Aske on the Frostgate pass each answer with something Maren never knew"
 msgstr "Chaque lettre est un chapitre : la vieille Wenna à Saltmere, le vieux Pell dans la vallée de Fernoir, la vieille garde du capitaine Hale à Greyhold et Aske au col de la Porte-Givre répondent chacun par quelque chose que Maren n'a jamais su"
+
+#: assets/data/changelog.json
+msgid "Each level it gains is a treat to give it, for a harder blow, a thicker coat or a quicker breath. And it can be asked to stay close or to keep back"
+msgstr "Chaque niveau gagné est une friandise à lui donner : un coup plus fort, un pelage plus épais ou un souffle plus court. Et on peut lui demander de rester tout près, ou en arrière"
 
 #: assets/data/changelog.json
 msgid "Each material grows a set number a day, so the rare ones stay rare: one Frost Lily, one Blackiron Ore and one Old Steel a day, their two homes taking turns"
@@ -9587,6 +9595,10 @@ msgstr "Odo passe au bazar : nourriture, articles divers, et il achète toujou
 #: assets/data/changelog.json
 msgid "Odo sells a Tin Lantern for 40 gold: carried in the hand away from the shield, its glass cold by day and lit at night, it brings your own pool of light back"
 msgstr "Odo vend une Lanterne en fer-blanc pour 40 pièces d'or : portée à la main, du côté opposé au bouclier, sa vitre froide le jour et allumée la nuit, elle vous rend votre propre halo de lumière"
+
+#: assets/data/changelog.json
+msgid "Odo sells a jewel case for your house: each ring, pendant and charm has its own place in the velvet, and their colours fall on the floor as a stained glass's do"
+msgstr "Odo vend un écrin pour votre maison : chaque bague, pendentif et talisman a sa place dans le velours, et leurs couleurs tombent sur le plancher comme celles d'un vitrail"
 
 #: assets/data/changelog.json
 msgid "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole sentences"
@@ -12909,6 +12921,10 @@ msgid "The night's fights stay under it, and the town's tune comes back once the
 msgstr "Les combats de la nuit se jouent dessous, et l'air de la ville revient une fois le feu éteint"
 
 #: assets/data/changelog.json
+msgid "The nine animals grow into what legends are made of: a fox with seven living flames, a bear with a forest on its back, a lion that wears the sun, an owl that carries the moon"
+msgstr "Les neuf animaux deviennent en grandissant ce dont on fait les légendes : un renard aux sept flammes vivantes, un ours qui porte une forêt, un lion coiffé du soleil, un hibou qui promène la lune"
+
+#: assets/data/changelog.json
 msgid "The north pays its way: Frostgate, the ice cave and Greyhold's foes now carry about twice the gold, and the Mirefen's mimics a little less"
 msgstr "Le nord paie enfin : les monstres de la Porte-Givre, de la grotte de glace et de Greyhold portent environ deux fois plus d'or, et les mimiques des Marais de Fange un peu moins"
 
@@ -14387,6 +14403,10 @@ msgstr "Vous marchez dans huit directions, chacune avec son dessin"
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
 msgstr "Votre héros, vos règles"
+
+#: assets/data/changelog.json
+msgid "Your animal has a page of its own: V, or its medallion beside yours. Its level, what is left before the next, its blow, its coat, its breath and its tricks are there, and its name can be changed"
+msgstr "Votre animal a sa page : V, ou son médaillon à côté du vôtre. On y voit son niveau, ce qu'il reste avant le suivant, ses coups, son pelage, son souffle, ses tours, et l'on peut y changer son nom"
 
 #: assets/data/changelog.json
 msgid "Your blows count again on a foe your cat has made bleed"
@@ -21508,6 +21528,114 @@ msgstr "Vous aviez une heure d'avance sur moi. J'ai pris une soupe en route, et 
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr "C'est vous, la poste ? Je marche dans vos pas depuis ce matin. Vous prenez les flaques bien droit."
 
+#: assets/data/jewels.json
+msgid "A cutthroat's taste. Ask whoever sells to soldiers."
+msgstr "Un goût de coupe-jarret. Demandez à qui vend aux soldats."
+
+#: assets/data/jewels.json
+msgid "At Hilda's, once she takes you seriously."
+msgstr "Chez Hilda, quand elle vous prendra au sérieux."
+
+#: assets/data/jewels.json
+msgid "Bands and stones"
+msgstr "Anneaux et pierres"
+
+#: assets/data/jewels.json
+msgid "Charms"
+msgstr "Porte-bonheur"
+
+#: assets/data/jewels.json
+msgid "Five in a row, and the light goes round the room to tell the others."
+msgstr "Cinq d'affilée, et la lumière fait le tour de la pièce pour l'annoncer aux autres."
+
+#: assets/data/jewels.json
+msgid "Five lucky things side by side. The whole house holds its breath. Then a floorboard creaks, and it's over."
+msgstr "Cinq porte-bonheur côte à côte. Toute la maison retient son souffle. Puis une lame de plancher craque, et c'est fini."
+
+#: assets/data/jewels.json
+msgid "Five people's things, side by side. They'd never have agreed to sit together."
+msgstr "Les affaires de cinq personnes, côte à côte. Elles n'auraient jamais accepté de s'asseoir ensemble."
+
+#: assets/data/jewels.json
+msgid "For a moment the floor moves like a deck. Then it remembers it's a floor."
+msgstr "Un instant, le plancher bouge comme le pont d'un bateau. Puis il se souvient qu'il est un plancher."
+
+#: assets/data/jewels.json
+msgid "From the far end of some road, on market day."
+msgstr "Du bout d'une route, un jour de marché."
+
+#: assets/data/jewels.json
+msgid "Hilda keeps it at the back. It knows why."
+msgstr "Hilda la garde au fond. La chouette sait pourquoi."
+
+#: assets/data/jewels.json
+msgid "In a cauldron, two pelts from now."
+msgstr "Dans un chaudron, deux peaux de loup plus tard."
+
+#: assets/data/jewels.json
+msgid "In the drawer at Hilda's that nobody asks about."
+msgstr "Chez Hilda, dans le tiroir dont personne ne parle."
+
+#: assets/data/jewels.json
+msgid "Iron. Hilda would know."
+msgstr "Du fer. Hilda doit savoir."
+
+#: assets/data/jewels.json
+msgid "Lost at cards, up the pass. Or won."
+msgstr "Perdu aux cartes, en haut du col. Ou gagné."
+
+#: assets/data/jewels.json
+msgid "Not on the rabbit. Try a harbour."
+msgstr "Pas sur le lapin. Essayez un port."
+
+#: assets/data/jewels.json
+msgid "Not one bed left empty. Somewhere, a jeweller wakes up with a start."
+msgstr "Plus une seule place vide. Quelque part, un joaillier se réveille en sursaut."
+
+#: assets/data/jewels.json
+msgid "On Hilda's counter, for customers who think."
+msgstr "Sur le comptoir de Hilda, pour la clientèle qui réfléchit."
+
+#: assets/data/jewels.json
+msgid "On Hilda's counter, if it hasn't run off."
+msgstr "Sur le comptoir de Hilda, s'il n'a pas filé."
+
+#: assets/data/jewels.json
+msgid "Somebody follows the soldiers, and sells it by lantern light."
+msgstr "Quelqu'un suit les soldats, et le vend à la lueur d'une lanterne."
+
+#: assets/data/jewels.json
+msgid "Somebody sold it. Somebody else is asking a great deal for it."
+msgstr "Quelqu'un l'a vendue. Quelqu'un d'autre en demande très cher."
+
+#: assets/data/jewels.json
+msgid "Somebody's"
+msgstr "À quelqu'un"
+
+#: assets/data/jewels.json
+msgid "Somewhere cold, where the wagons stop."
+msgstr "Quelque part au froid, là où s'arrêtent les chariots."
+
+#: assets/data/jewels.json
+msgid "Teeth, claws and feathers, all in one row. Nobody growled. It was close."
+msgstr "Des crocs, des griffes et des plumes, sur un même rang. Personne n'a grogné. De justesse."
+
+#: assets/data/jewels.json
+msgid "The best Hilda has. She doesn't show it to everybody."
+msgstr "Ce que Hilda a de mieux. Elle ne la montre pas à tout le monde."
+
+#: assets/data/jewels.json
+msgid "Up the pass, on a driver's finger."
+msgstr "En haut du col, au doigt de quelqu'un de la caravane."
+
+#: assets/data/jewels.json
+msgid "What the water gave back"
+msgstr "Ce que l'eau a rendu"
+
+#: assets/data/jewels.json
+msgid "Where a harbour buys its lamp oil."
+msgstr "Là où un port achète son huile de lampe."
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr "« Elle sonne un peu faux. La garnison aussi chantait faux. Ils se seraient plu ici. »"
@@ -25129,20 +25257,12 @@ msgid "Big chick"
 msgstr "Gros poussin"
 
 #: assets/data/pets.json
-msgid "Big dog"
-msgstr "Grand chien"
-
-#: assets/data/pets.json
 msgid "Big paws"
 msgstr "Grosses pattes"
 
 #: assets/data/pets.json
 msgid "Bilberry"
 msgstr "Myrtille"
-
-#: assets/data/pets.json
-msgid "Billy goat"
-msgstr "Bouc"
 
 #: assets/data/pets.json
 msgid "Biscuit"
@@ -25193,6 +25313,10 @@ msgid "Conker"
 msgstr "Marron"
 
 #: assets/data/pets.json
+msgid "Crescent owl"
+msgstr "Hibou au croissant"
+
+#: assets/data/pets.json
 msgid "Crumpet"
 msgstr "Brioche"
 
@@ -25209,8 +25333,16 @@ msgid "Dog"
 msgstr "Chien"
 
 #: assets/data/pets.json
+msgid "Dog and a half"
+msgstr "Un chien et demi"
+
+#: assets/data/pets.json
 msgid "Dragon fire"
 msgstr "Feu de dragon"
+
+#: assets/data/pets.json
+msgid "Dragon of the Reach"
+msgstr "Dragon de la Marche"
 
 #: assets/data/pets.json
 msgid "Dragonet"
@@ -25221,8 +25353,20 @@ msgid "Drizzle"
 msgstr "Crachin"
 
 #: assets/data/pets.json
+msgid "Dusk cat"
+msgstr "Chat du soir"
+
+#: assets/data/pets.json
 msgid "Each bite comes back with a coin or two of theirs."
 msgstr "À chaque morsure, il leur prend une pièce ou deux."
+
+#: assets/data/pets.json
+msgid "Ember throat"
+msgstr "Gorge de braise"
+
+#: assets/data/pets.json
+msgid "Evening lion"
+msgstr "Lion du soir"
 
 #: assets/data/pets.json
 msgid "Falls on them without a sound, and is gone."
@@ -25233,8 +25377,16 @@ msgid "Fawn"
 msgstr "Fauve"
 
 #: assets/data/pets.json
+msgid "Feathers"
+msgstr "Plumage"
+
+#: assets/data/pets.json
 msgid "Fetch"
 msgstr "Rapporter"
+
+#: assets/data/pets.json
+msgid "Fire"
+msgstr "Feu"
 
 #: assets/data/pets.json
 msgid "Flap"
@@ -25253,8 +25405,16 @@ msgid "Foes turn on it, and leave you be."
 msgstr "Les ennemis se tournent contre lui et vous laissent tranquille."
 
 #: assets/data/pets.json
+msgid "Foghorn"
+msgstr "Corne de brume"
+
+#: assets/data/pets.json
 msgid "Fox"
 msgstr "Renard"
+
+#: assets/data/pets.json
+msgid "Fox and a half"
+msgstr "Renard et demi"
 
 #: assets/data/pets.json
 msgid "Fox cub"
@@ -25265,16 +25425,16 @@ msgid "Fox fire"
 msgstr "Feu follet"
 
 #: assets/data/pets.json
-msgid "Fox of many tails"
-msgstr "Renard aux sept queues"
-
-#: assets/data/pets.json
 msgid "From the dark"
 msgstr "Surgir de l'ombre"
 
 #: assets/data/pets.json
 msgid "From the map, outdoors, it flies you to any waystation with its lamp lit."
 msgstr "Depuis la carte, en plein air, il vous porte jusqu'à toute halte dont la lampe est allumée."
+
+#: assets/data/pets.json
+msgid "Galewing"
+msgstr "Aile de tempête"
 
 #: assets/data/pets.json
 msgid "Ginger"
@@ -25297,26 +25457,6 @@ msgid "Golden horns"
 msgstr "Cornes d'or"
 
 #: assets/data/pets.json
-msgid "Great bear"
-msgstr "Grand ours"
-
-#: assets/data/pets.json
-msgid "Great cat"
-msgstr "Grand félin"
-
-#: assets/data/pets.json
-msgid "Great goat"
-msgstr "Grand bouc"
-
-#: assets/data/pets.json
-msgid "Great horned owl"
-msgstr "Grand-duc"
-
-#: assets/data/pets.json
-msgid "Great lion"
-msgstr "Grand lion"
-
-#: assets/data/pets.json
 msgid "Grey"
 msgstr "Gris"
 
@@ -25325,16 +25465,8 @@ msgid "Griffin"
 msgstr "Griffon"
 
 #: assets/data/pets.json
-msgid "Griffin cub"
-msgstr "Griffonneau"
-
-#: assets/data/pets.json
 msgid "Growl"
 msgstr "Grogner"
-
-#: assets/data/pets.json
-msgid "Guard dog"
-msgstr "Chien de garde"
 
 #: assets/data/pets.json
 msgid "Hatchling"
@@ -25345,6 +25477,10 @@ msgid "Hazel"
 msgstr "Noisette"
 
 #: assets/data/pets.json
+msgid "Hearth lion"
+msgstr "Lion de l'âtre"
+
+#: assets/data/pets.json
 msgid "Hold on"
 msgstr "Ne plus lâcher"
 
@@ -25353,8 +25489,12 @@ msgid "Honey"
 msgstr "Miel"
 
 #: assets/data/pets.json
-msgid "Horned owl"
-msgstr "Moyen-duc"
+msgid "Horns"
+msgstr "Cornes"
+
+#: assets/data/pets.json
+msgid "Hound of two minds"
+msgstr "Molosse à deux avis"
 
 #: assets/data/pets.json
 msgid "Hunt together"
@@ -25441,6 +25581,10 @@ msgid "Keep a light on"
 msgstr "Garder une veilleuse"
 
 #: assets/data/pets.json
+msgid "Keeper of the old gate"
+msgstr "Gardien de la vieille porte"
+
+#: assets/data/pets.json
 msgid "Keeps its distance, and breathes fire."
 msgstr "Garde ses distances, et crache le feu."
 
@@ -25455,6 +25599,10 @@ msgstr "Roi des animaux"
 #: assets/data/pets.json
 msgid "Kitten"
 msgstr "Chaton"
+
+#: assets/data/pets.json
+msgid "Lantern fox"
+msgstr "Renard-lanterne"
 
 #: assets/data/pets.json
 msgid "Light paws"
@@ -25485,8 +25633,16 @@ msgid "Meringue"
 msgstr "Meringue"
 
 #: assets/data/pets.json
+msgid "Midnight"
+msgstr "Minuit"
+
+#: assets/data/pets.json
 msgid "Molasses"
 msgstr "Mélasse"
+
+#: assets/data/pets.json
+msgid "Mostly wings"
+msgstr "Surtout des ailes"
 
 #: assets/data/pets.json
 msgid "Nine lives"
@@ -25573,10 +25729,6 @@ msgid "Pride"
 msgstr "Fierté"
 
 #: assets/data/pets.json
-msgid "Prowler"
-msgstr "Rôdeur"
-
-#: assets/data/pets.json
 msgid "Puppy"
 msgstr "Chiot"
 
@@ -25587,18 +25739,6 @@ msgstr "Charger"
 #: assets/data/pets.json
 msgid "Red"
 msgstr "Roux"
-
-#: assets/data/pets.json
-msgid "Royal griffin"
-msgstr "Griffon royal"
-
-#: assets/data/pets.json
-msgid "Royal lynx"
-msgstr "Lynx royal"
-
-#: assets/data/pets.json
-msgid "Royal mastiff"
-msgstr "Mâtin royal"
 
 #: assets/data/pets.json
 msgid "Run rings"
@@ -25615,6 +25755,10 @@ msgstr "Sacoches"
 #: assets/data/pets.json
 msgid "Sand"
 msgstr "Sable"
+
+#: assets/data/pets.json
+msgid "Scales"
+msgstr "Écailles"
 
 #: assets/data/pets.json
 msgid "Scratch the dirt"
@@ -25645,12 +25789,12 @@ msgid "Slow, and strikes like a falling tree."
 msgstr "Lent, et il frappe comme un arbre qui tombe."
 
 #: assets/data/pets.json
-msgid "Sly fox"
-msgstr "Vieux rusé"
-
-#: assets/data/pets.json
 msgid "Smell out treasure"
 msgstr "Flairer les trésors"
+
+#: assets/data/pets.json
+msgid "Smoke cat"
+msgstr "Chat de fumée"
 
 #: assets/data/pets.json
 msgid "Sneeze"
@@ -25679,6 +25823,10 @@ msgstr "Se dresser"
 #: assets/data/pets.json
 msgid "Stands in front of you, and takes the blows."
 msgstr "Se met devant vous, et prend les coups."
+
+#: assets/data/pets.json
+msgid "Starry owl"
+msgstr "Chouette étoilée"
 
 #: assets/data/pets.json
 msgid "Storm grey"
@@ -25713,16 +25861,12 @@ msgid "Take wing"
 msgstr "Prendre son envol"
 
 #: assets/data/pets.json
-msgid "The Grand Duke"
-msgstr "Le duc royal"
+msgid "Talons"
+msgstr "Serres"
 
 #: assets/data/pets.json
-msgid "The crown's bear"
-msgstr "Ours de la couronne"
-
-#: assets/data/pets.json
-msgid "The crown's dragon"
-msgstr "Dragon de la couronne"
+msgid "The Night Watch"
+msgstr "La Ronde de nuit"
 
 #: assets/data/pets.json
 msgid "The first time it bites a foe, that foe stays where it is."
@@ -25733,16 +25877,36 @@ msgid "The great roar"
 msgstr "Le grand rugissement"
 
 #: assets/data/pets.json
-msgid "The lion of the throne"
-msgstr "Lion du trône"
+msgid "The other sun"
+msgstr "L'autre soleil"
+
+#: assets/data/pets.json
+msgid "The robin's bear"
+msgstr "L'ours du rouge-gorge"
+
+#: assets/data/pets.json
+msgid "The walking hill"
+msgstr "La colline qui marche"
+
+#: assets/data/pets.json
+msgid "The whole sky"
+msgstr "Le ciel entier"
 
 #: assets/data/pets.json
 msgid "Thick coat"
 msgstr "Poil épais"
 
 #: assets/data/pets.json
+msgid "Thicket bear"
+msgstr "Ours des taillis"
+
+#: assets/data/pets.json
 msgid "Thistle"
 msgstr "Chardon"
+
+#: assets/data/pets.json
+msgid "Thunderhead"
+msgstr "Front d'orage"
 
 #: assets/data/pets.json
 msgid "Truffle"
@@ -25757,8 +25921,16 @@ msgid "Turnip"
 msgstr "Navet"
 
 #: assets/data/pets.json
+msgid "Under the weather"
+msgstr "Temps couvert"
+
+#: assets/data/pets.json
 msgid "Underfoot"
 msgstr "Dans les pattes"
+
+#: assets/data/pets.json
+msgid "Weathervane"
+msgstr "Girouette"
 
 #: assets/data/pets.json
 msgid "When it barks, whoever stands too close to you is thrown back."
@@ -25797,6 +25969,10 @@ msgid "Wild beasts leave you be, unless you start it."
 msgstr "Les bêtes sauvages vous laissent en paix, sauf si vous commencez."
 
 #: assets/data/pets.json
+msgid "Will-o'-the-wisp"
+msgstr "Feu follet"
+
+#: assets/data/pets.json
 msgid "Winter sleep"
 msgstr "Sommeil d'hiver"
 
@@ -25819,10 +25995,6 @@ msgstr "Jeune chat"
 #: assets/data/pets.json
 msgid "Young dog"
 msgstr "Jeune chien"
-
-#: assets/data/pets.json
-msgid "Young dragon"
-msgstr "Jeune dragon"
 
 #: assets/data/pets.json
 msgid "Young dragonet"
@@ -38265,6 +38437,10 @@ msgid "A bookshelf. Mostly adventure stories, a few of them true."
 msgstr "Une bibliothèque. Surtout des récits d'aventure, et quelques-uns sont vrais."
 
 #: assets/data/town.json
+msgid "A case of glass on carved feet, in the middle of the armoury. The armour pretends not to look."
+msgstr "Une vitrine sur pieds sculptés, au milieu de la salle d'armes. Les armures font semblant de ne pas regarder."
+
+#: assets/data/town.json
 msgid "A cauldron among the herbs and the jars, where two brews become one better."
 msgstr "Un chaudron parmi les herbes et les bocaux, où deux breuvages n'en font qu'un, meilleur."
 
@@ -38333,6 +38509,10 @@ msgid "A mattress! (She looks at the door.) You'll be the one to tell her, child
 msgstr "Un matelas ! (Elle regarde la porte.) C'est vous qui le lui direz, mon enfant. J'ai quelque chose sur le feu."
 
 #: assets/data/town.json
+msgid "A mirror between two velvet wings, and a candle on either side of it."
+msgstr "Un miroir entre deux volets de velours, et une bougie de chaque côté."
+
+#: assets/data/town.json
 msgid "A new roof by the river walk, for whoever comes next."
 msgstr "Un nouveau toit le long du chemin de la rivière, pour qui viendra ensuite."
 
@@ -38371,6 +38551,10 @@ msgstr "Une étagère de pains près du feu, et la marmite toujours chaude."
 #: assets/data/town.json
 msgid "A slate hall and a cottage on the bend wait on the board, and Mason Dorran has the fountain's basin dug on the square. All it wants now is a dragon's scale."
 msgstr "Une grange d'ardoise et une maisonnette dans le méandre attendent au panneau des chantiers, et Dorran le maçon a creusé le bassin de la fontaine sur la place. Il ne lui manque plus qu'une écaille de dragon."
+
+#: assets/data/town.json
+msgid "A small table, and on it an old casket lined with green velvet. It was made for somebody with more jewels than you."
+msgstr "Une petite table et, dessus, un vieux coffret doublé de velours vert. Il a été fait pour quelqu'un qui avait plus de bijoux que vous."
 
 #: assets/data/town.json
 msgid "A storey, a wing and a tower. The pigeons moved in before the roof was on."
@@ -38593,6 +38777,10 @@ msgid "Down to the ground"
 msgstr "Jusqu'à terre"
 
 #: assets/data/town.json
+msgid "Dressing Table"
+msgstr "Coiffeuse"
+
+#: assets/data/town.json
 msgid "Drying Rack"
 msgstr "Séchoir à herbes"
 
@@ -38683,6 +38871,10 @@ msgstr "Du pain de garnison. Le maillet, c'est pour le trancher."
 #: assets/data/town.json
 msgid "Gate's still here, Majesty."
 msgstr "La porte est toujours là, Majesté."
+
+#: assets/data/town.json
+msgid "Glass Case"
+msgstr "Vitrine"
 
 #: assets/data/town.json
 msgid "Good evening, Majesty."
@@ -38895,6 +39087,10 @@ msgstr "Il est chaud, et il lui faut un feu. Il y en a un bon dans la salle du c
 #: assets/data/town.json
 msgid "Iva's school, and its stronger brews: every potion heals a quarter more."
 msgstr "L'école d'Iva et ses breuvages plus puissants : chaque potion soigne un quart de plus."
+
+#: assets/data/town.json
+msgid "Jewel Table"
+msgstr "Table à bijoux"
 
 #: assets/data/town.json
 msgid "Lamps all the way to the mountain gate. Pixelheim walks at night now."
@@ -39553,6 +39749,10 @@ msgid "The inn and the homes"
 msgstr "L'auberge et les maisons"
 
 #: assets/data/town.json
+msgid "The jewel case"
+msgstr "L'écrin"
+
+#: assets/data/town.json
 msgid "The mayor's flagpole"
 msgstr "Le mât du maire"
 
@@ -39591,6 +39791,14 @@ msgstr "Le rouge ? Devant une GRANGE ? (Elle en pleurerait.) …Elle va s'es
 #: assets/data/town.json
 msgid "The river bridge is mended. Brin's rope holds, and Bram says he supervised."
 msgstr "Le pont de la rivière est réparé. La corde de Brin tient bon, et Bram dit qu'il a supervisé."
+
+#: assets/data/town.json
+msgid "The same jewels, behind glass, with a lamp of their own."
+msgstr "Les mêmes bijoux, derrière une vitre, avec une lampe rien que pour eux."
+
+#: assets/data/town.json
+msgid "The same jewels, seen in better light. So are you."
+msgstr "Les mêmes bijoux, sous un meilleur jour. Vous aussi."
 
 #: assets/data/town.json
 msgid "The slate hall"
@@ -39903,6 +40111,10 @@ msgstr "Ta couronne est de travers !"
 #: assets/data/town.json
 msgid "Your manor."
 msgstr "Votre manoir."
+
+#: assets/data/town.json
+msgid "Your rings and necklaces kept safe at home, each in a place of its own, and put on in one go. Nobody can sell them by mistake. Not even you."
+msgstr "Vos anneaux et vos colliers à l'abri chez vous, chacun à sa place, et portés en un geste. Personne ne peut les vendre par erreur. Pas même vous."
 
 #: assets/data/town.json
 msgid "Your word'll do. We've waited eleven years. It doesn't show. ...It does show."
@@ -40648,6 +40860,222 @@ msgstr "Là où finit le sable : un peigne de coquillage, une perruque d'algue
 msgid "You snatch the lily and keep going. You keep going for some time."
 msgstr "Vous cueillez le lys au vol et vous continuez. Vous continuez un bon moment."
 
+#: scripts/animal_screen.gd
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+#: scripts/animal_screen.gd
+msgid "%d treat%s to give"
+msgstr "%d friandise%s à donner"
+
+#: scripts/animal_screen.gd
+msgid "%s comes with you."
+msgstr "%s vient avec vous."
+
+#: scripts/animal_screen.gd
+msgid "%s has heard you."
+msgstr "%s a compris."
+
+#: scripts/animal_screen.gd
+msgid "%s s"
+msgstr "%s s"
+
+#: scripts/animal_screen.gd
+msgid "%s, level %d"
+msgstr "%s, niveau %d"
+
+#: scripts/animal_screen.gd
+msgid "A blow"
+msgstr "Un coup"
+
+#: scripts/animal_screen.gd
+msgid "A blow every"
+msgstr "Un coup toutes les"
+
+#: scripts/animal_screen.gd
+msgid "As it likes"
+msgstr "Comme il veut"
+
+#: scripts/animal_screen.gd
+msgid "At Hortense's. It learns half as fast there."
+msgstr "Chez Hortense. Il y apprend deux fois moins vite."
+
+#: scripts/animal_screen.gd
+msgid "At home, by the good fire. It learns half as fast there."
+msgstr "À la maison, devant le bon feu. Il y apprend deux fois moins vite."
+
+#: scripts/animal_screen.gd
+msgid "At level %d: %s. New trick: %s."
+msgstr "Au niveau %d : %s. Nouveau tour : %s."
+
+#: scripts/animal_screen.gd
+msgid "Bite"
+msgstr "Crocs"
+
+#: scripts/animal_screen.gd
+msgid "Breath"
+msgstr "Souffle"
+
+#: scripts/animal_screen.gd
+msgid "Coat"
+msgstr "Pelage"
+
+#: scripts/animal_screen.gd
+msgid "Every level it gains brings it one treat."
+msgstr "Chaque niveau gagné vaut une friandise."
+
+#: scripts/animal_screen.gd
+msgid "Fully grown. It still learns."
+msgstr "Il a fini de grandir. Pas d'apprendre."
+
+#: scripts/animal_screen.gd
+msgid "Health"
+msgstr "Points de vie"
+
+#: scripts/animal_screen.gd
+msgid "Her shop is on the south street. The first dog or cat is free. After that you know what you're doing."
+msgstr "Sa boutique est dans la rue du sud. Le premier chien ou chat est offert. Après, vous savez ce que vous faites."
+
+#: scripts/animal_screen.gd
+msgid "How hard it strikes."
+msgstr "La force de ses coups."
+
+#: scripts/animal_screen.gd
+msgid "How long it rests between two blows."
+msgstr "Le temps qu'il lui faut entre deux coups."
+
+#: scripts/animal_screen.gd
+msgid "How much it can take."
+msgstr "Ce qu'il peut encaisser."
+
+#: scripts/animal_screen.gd
+msgid "It comes when you call it. Most days."
+msgstr "Il vient quand vous l'appelez. La plupart du temps."
+
+#: scripts/animal_screen.gd
+msgid "It fights only whoever comes near you, and stands in between."
+msgstr "Il ne s'en prend qu'à ceux qui vous approchent, et se met entre vous et eux."
+
+#: scripts/animal_screen.gd
+msgid "It learns from every fight at your side."
+msgstr "Il apprend de chaque combat à vos côtés."
+
+#: scripts/animal_screen.gd
+msgid "It learns this at level %d."
+msgstr "Il l'apprendra au niveau %d."
+
+#: scripts/animal_screen.gd
+msgid "It never fights, and nobody touches it. It watches, and it has opinions."
+msgstr "Il ne se bat jamais, et personne n'y touche. Il regarde, et n'en pense pas moins."
+
+#: scripts/animal_screen.gd
+msgid "Its tricks"
+msgstr "Ses tours"
+
+#: scripts/animal_screen.gd
+msgid "Keep back"
+msgstr "Rester en arrière"
+
+#: scripts/animal_screen.gd
+msgid "Level %d"
+msgstr "Niveau %d"
+
+#: scripts/animal_screen.gd
+msgid "Lv %d"
+msgstr "Niv. %d"
+
+#: scripts/animal_screen.gd
+msgid "Nobody today"
+msgstr "Personne aujourd'hui"
+
+#: scripts/animal_screen.gd
+msgid "Nobody yet"
+msgstr "Personne encore"
+
+#: scripts/animal_screen.gd
+msgid "One day, perhaps"
+msgstr "Un jour, peut-être"
+
+#: scripts/animal_screen.gd
+msgid "Sixteen letters at most. It won't learn more."
+msgstr "Seize lettres au plus. Il n'en retiendra pas davantage."
+
+#: scripts/animal_screen.gd
+msgid "Stay close"
+msgstr "Rester près de vous"
+
+#: scripts/animal_screen.gd
+msgid "The cushion is ready, in case."
+msgstr "Le coussin est prêt, au cas où."
+
+#: scripts/animal_screen.gd
+msgid "They are all at home. They won't be sulking."
+msgstr "Ils sont tous à la maison. Ils ne bouderont pas."
+
+#: scripts/animal_screen.gd
+msgid "They say you don't look for one. It finds you, usually near the kitchen."
+msgstr "On dit qu'on ne cherche pas. C'est lui qui vous trouve, en général près de la cuisine."
+
+#: scripts/animal_screen.gd
+msgid "What you ask of it"
+msgstr "Ce que vous lui demandez"
+
+#: scripts/animal_screen.gd
+msgid "Your animal"
+msgstr "Votre animal"
+
+#: scripts/animal_screen.gd
+msgid "as much as it can take"
+msgstr "au maximum"
+
+#: scripts/animal_screen.gd
+msgid "ask it"
+msgstr "demander"
+
+#: scripts/animal_screen.gd
+msgid "choose"
+msgstr "choisir"
+
+#: scripts/animal_screen.gd
+msgid "close"
+msgstr "fermer"
+
+#: scripts/animal_screen.gd
+msgid "give a treat"
+msgstr "une friandise"
+
+#: scripts/animal_screen.gd
+msgid "it knows"
+msgstr "il le sait"
+
+#: scripts/animal_screen.gd
+msgid "keep"
+msgstr "garder"
+
+#: scripts/animal_screen.gd
+msgid "name it"
+msgstr "nommer"
+
+#: scripts/animal_screen.gd
+msgid "no treat left"
+msgstr "plus de friandise"
+
+#: scripts/animal_screen.gd
+msgid "not in a fight"
+msgstr "pas en plein combat"
+
+#: scripts/animal_screen.gd
+msgid "rename it"
+msgstr "renommer"
+
+#: scripts/animal_screen.gd
+msgid "stroke it"
+msgstr "caresser"
+
+#: scripts/animal_screen.gd
+msgid "take it along"
+msgstr "emmener"
+
 #: scripts/bank_screen.gd
 msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr "Dépôt : %d or, gains : %d or jusqu'ici (%d or au plus)."
@@ -40945,10 +41373,6 @@ msgid "What's new"
 msgstr "Quoi de neuf ?"
 
 #: scripts/changelog_screen.gd
-msgid "close"
-msgstr "fermer"
-
-#: scripts/changelog_screen.gd
 msgid "page"
 msgstr "page"
 
@@ -40997,16 +41421,8 @@ msgid "Every kill teaches. Families over faces."
 msgstr "Chaque victoire vous apprend quelque chose sur toute la famille."
 
 #: scripts/codex_screen.gd
-msgid "Health"
-msgstr "Points de vie"
-
-#: scripts/codex_screen.gd
 msgid "It has a trick.\nFind out the hard way."
 msgstr "Une ruse se cache là.\nÀ découvrir à vos dépens."
-
-#: scripts/codex_screen.gd
-msgid "Lv %d"
-msgstr "Niv. %d"
 
 #: scripts/codex_screen.gd
 msgid "Not met yet.\nBring a pencil."
@@ -41023,10 +41439,6 @@ msgstr "Où les trouver : %s."
 #: scripts/codex_screen.gd
 msgid "XP"
 msgstr "XP"
-
-#: scripts/codex_screen.gd
-msgid "choose"
-msgstr "choisir"
 
 #: scripts/companion.gd
 msgid "Together!"
@@ -41639,10 +42051,6 @@ msgstr "combien"
 #: scripts/counters/sell_tab.gd
 msgid "junk"
 msgstr "camelote"
-
-#: scripts/counters/sell_tab.gd
-msgid "keep"
-msgstr "garder"
 
 #: scripts/counters/sell_tab.gd
 msgid "sell"
@@ -42267,10 +42675,6 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
-
-#: scripts/features/pet/growth_screen.gd
-msgid "%s, level %d"
-msgstr "%s, niveau %d"
 
 #: scripts/features/pet/growth_screen.gd
 msgid "New trick: %s"
@@ -43096,6 +43500,10 @@ msgstr "décrocher"
 msgid "take out"
 msgstr "reprendre"
 
+#: scripts/hud_animal.gd
+msgid "XP %d/%d"
+msgstr "XP %d/%d"
+
 #: scripts/hud_corner.gd
 msgid "Too heavy"
 msgstr "Trop lourd"
@@ -43103,10 +43511,6 @@ msgstr "Trop lourd"
 #: scripts/hud_corner.gd
 msgid "XP %d%%"
 msgstr "XP %d %%"
-
-#: scripts/hud_corner.gd
-msgid "XP %d/%d"
-msgstr "XP %d/%d"
 
 #: scripts/hud_menu.gd
 msgid "Map"
@@ -43411,6 +43815,54 @@ msgstr "poids"
 #: scripts/inventory_screen.gd
 msgid "your workbench"
 msgstr "votre établi"
+
+#: scripts/jewel_screen.gd
+msgid "%s, in its own bed."
+msgstr "%s : à sa place."
+
+#: scripts/jewel_screen.gd
+msgid "%s: all five."
+msgstr "%s : les cinq y sont."
+
+#: scripts/jewel_screen.gd
+msgid "A bed for every jewel, and nobody sells one by mistake."
+msgstr "Une place pour chaque bijou, et personne n'en vendra un par erreur."
+
+#: scripts/jewel_screen.gd
+msgid "Drag jewels in and out."
+msgstr "Faites-y glisser un bijou, ou reprenez-le."
+
+#: scripts/jewel_screen.gd
+msgid "Into the pack"
+msgstr "Dans le sac"
+
+#: scripts/jewel_screen.gd
+msgid "It's in your barrel, under everything else."
+msgstr "Dans votre tonneau, sous tout le reste."
+
+#: scripts/jewel_screen.gd
+msgid "Jewels"
+msgstr "Bijoux"
+
+#: scripts/jewel_screen.gd
+msgid "No rings and no necklaces in your pack."
+msgstr "Ni anneaux ni colliers dans votre sac."
+
+#: scripts/jewel_screen.gd
+msgid "Rings and necklaces in your pack"
+msgstr "Les anneaux et les colliers de votre sac"
+
+#: scripts/jewel_screen.gd
+msgid "case or pack"
+msgstr "écrin ou sac"
+
+#: scripts/jewel_screen.gd
+msgid "into the pack"
+msgstr "dans le sac"
+
+#: scripts/jewel_screen.gd
+msgid "lay it down"
+msgstr "poser"
 
 #: scripts/journal_finds.gd
 msgid "%d of %d found"
@@ -44101,10 +44553,6 @@ msgid "%s has had enough. Carry on without."
 msgstr "%s en a assez. Continuez sans."
 
 #: scripts/pets_screen.gd
-msgid "%s comes with you."
-msgstr "%s vient avec vous."
-
-#: scripts/pets_screen.gd
 msgid "%s is with you already."
 msgstr "%s vous accompagne déjà."
 
@@ -44181,10 +44629,6 @@ msgid "Same animal underneath. It's only a question of what you'll be brushing o
 msgstr "Dessous, c'est le même animal. La seule question, c'est ce que vous brosserez sur votre cape."
 
 #: scripts/pets_screen.gd
-msgid "Sixteen letters at most. It won't learn more."
-msgstr "Seize lettres au plus. Il n'en retiendra pas davantage."
-
-#: scripts/pets_screen.gd
 msgid "The coat and the name are for life. The rest of it changes four times."
 msgstr "Le pelage et le nom, c'est pour la vie. Le reste change quatre fois."
 
@@ -44243,10 +44687,6 @@ msgstr "adopter"
 #: scripts/pets_screen.gd
 msgid "go alone"
 msgstr "partir sans"
-
-#: scripts/pets_screen.gd
-msgid "name it"
-msgstr "nommer"
 
 #: scripts/pets_screen.gd
 msgid "take"
@@ -44927,10 +45367,6 @@ msgstr "Compétence apprise : %s, touche %d."
 #: scripts/skills_screen.gd
 msgid "Learned: %s."
 msgstr "Compétence apprise : %s."
-
-#: scripts/skills_screen.gd
-msgid "Level %d"
-msgstr "Niveau %d"
 
 #: scripts/skills_screen.gd
 msgid "Needs level %d"
@@ -46007,10 +46443,6 @@ msgstr "%s par ennemi vaincu"
 #: scripts/state/skills.gd
 msgid "%s needs level %d."
 msgstr "%s requiert le niveau %d."
-
-#: scripts/state/skills.gd
-msgid "%s s"
-msgstr "%s s"
 
 #: scripts/state/skills.gd
 msgid "ATK %d"
