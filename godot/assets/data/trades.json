@@ -1,5 +1,5 @@
 {
-  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step. `suits`, the stat each stuff lends to what is made of it.",
+  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step. `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen). `gesture`, the GestureScreen a trade's pieces are made with.",
   "trades": [
     {
       "id": "mining",
@@ -53,5 +53,19 @@
     "pearl": "intelligence",
     "imp_horn": "strength"
   },
-  "steps": ["Not taught yet", "Apprentice", "Companion", "Master"]
+  "steps": ["Not taught yet", "Apprentice", "Companion", "Master"],
+  "grips": [
+    {"id": "strength", "name": "Ox hide"},
+    {"id": "intelligence", "name": "Silk cord"},
+    {"id": "dexterity", "name": "Snakeskin"},
+    {"id": "defense", "name": "Steel wire"},
+    {"id": "endurance", "name": "Plaited rope"}
+  ],
+  "baths": [
+    {"id": "keen", "name": "Well water"},
+    {"id": "fleet", "name": "Goose fat"},
+    {"id": "leech", "name": "Red wine"},
+    {"id": "packmule", "name": "Barley ale"},
+    {"id": "finisher", "name": "Midnight water"}
+  ]
 }

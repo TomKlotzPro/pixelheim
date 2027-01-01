@@ -1,0 +1,619 @@
+class_name BenchScreen
+extends GestureScreen
+## areas: trade screen
+## The bench one works at, and the wall behind it where what one knows how to make hangs (BenchWall).
+## The arrows go from hook to hook; the piece under the hand comes down on the bench, big, with its
+## stuff beside it, and down from the wall one goes to what there is to choose for a piece of gear:
+## the grip (the stat it lends) and the bath (the quirk a superb one has). Then the trade's own
+## gesture (trades.json's `gesture`), or, once it was made well, the same again with no gesture;
+## the piece is held up, and a superb one may be named. Drawn by tools/hand/bench.py.
+
+const ART := "bench"
+const STONE := preload("res://assets/world/bench_wall.png")
+const PLANKS := preload("res://assets/world/bench_planks.png")
+const TOP := preload("res://assets/world/bench_top.png")
+const SIZE := Vector2(427, 240)
+const HIGH := 118.0
+## What is on the bench, by its middle or its corner.
+const LAID := Vector2(47, 163)
+const SLIP := Vector2(94, 121)
+const STUFF := Vector2(97, 177)
+const GRIPS := Vector2(297, 131)
+const BATHS := Vector2(297, 172)
+const STEP := 28.0
+## Where a piece is held up, and its card under it.
+const HELD_AT := Vector2(213, 78)
+const CHALK := Color("ded6cc")
+const CHALKED := Color("948c9a")
+enum { WALL, GRIP, BATH, HELD }
+
+## The piece each bench was left at, while the game runs.
+static var _left := {}
+static var _chalked := {}
+static var _twice := {}
+
+## Whose pieces hang here, and whether the hands are at home.
+var trades: Array[String] = ["smithing"]
+var at_home := false
+var hooks: Array[Dictionary] = []
+var at := 0
+var row := WALL
+var made := {}
+var field: LineEdit
+var picture: Picture
+var lamp: Sprite2D
+var words: Control
+## How far along the wall one looks, in its pixels.
+var far := 0.0
+var _slid: Tween
+
+
+func _open() -> void:
+	on_done = func(_grade: int) -> void: pass
+	_lay(SIZE, Rect2())
+	picture = Picture.new()
+	picture.of = self
+	_put_on(picture)
+	lamp = Sprite2D.new()
+	lamp.texture = WorldArt.texture(ART, "light")
+	lamp.material = Lights.glow()
+	stage.add_child(lamp)
+	stage.move_child(lamp, 1)
+	words = Control.new()
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(words)
+	_hang()
+	at = _first()
+	far = _page() * BenchWall.SEEN * BenchWall.BAY
+	_refresh()
+
+
+func _hang() -> void:
+	hooks = BenchWall.hooks(Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] in trades), GameState.hero)
+
+
+## Where the hand is as one comes: what somebody asked for, else where it was, else the first that
+## can be made here and now.
+func _first() -> int:
+	var of := func(id: String) -> int: return hooks.find_custom(func(hook: Dictionary) -> bool: return hook["entry"]["id"] == id)
+	for last: String in [wanted(), _left.get(trades[0], "")]:
+		if of.call(last) >= 0:
+			return of.call(last)
+	return maxi(0, hooks.find_custom(func(hook: Dictionary) -> bool: return hook["known"] and lacks(hook["entry"]).is_empty()))
+
+
+## The recipe here that a quest taken still asks for, "" for none.
+func wanted() -> String:
+	for quest: Dictionary in Quests.all():
+		if _waits(quest):
+			for hook in hooks:
+				if hook["entry"]["itemId"] == quest["objective"]["itemId"]:
+					return hook["entry"]["id"]
+	return ""
+
+
+func _waits(quest: Dictionary) -> bool:
+	var taken: Dictionary = GameState.progression.quests.get(quest["id"], {})
+	return quest["objective"]["kind"] == "craft" and not taken.is_empty() and not taken["done"] and int(taken["progress"]) < int(quest["objective"]["count"])
+
+
+# --- What is under the hand ---------------------------------------------------------
+
+func recipe() -> Dictionary:
+	return hooks[at]["entry"]
+
+
+func item() -> Dictionary:
+	return Catalog.item(recipe()["itemId"])
+
+
+func job() -> String:
+	return recipe()["job"]["id"]
+
+
+## What `of` asks for that the pack hasn't.
+static func lacks(of: Dictionary) -> Array:
+	return of["needs"].keys().filter(func(need: String) -> bool: return Catalog.held(GameState.pack.items, need) < int(of["needs"][need]))
+
+
+func can() -> bool:
+	return hooks[at]["known"] and lacks(recipe()).is_empty()
+
+
+## What there is to choose: a stat for any piece of gear, a quirk where neither the piece nor its set
+## has one.
+func choices(of: int) -> Array:
+	if not hooks[at]["known"] or not item().has("slot") or not Trades.is_open(job()) or Catalog.is_unique(recipe()["itemId"]):
+		return []
+	if of == GRIP:
+		return Text.doc("trades")["grips"]
+	return [] if item().has("set") or item().has("quirk") else Text.doc("trades")["baths"]
+
+
+## What is chosen of them: what was last, else the stat the hero has most of, or the first bath.
+func chosen(of: int) -> String:
+	var kept: String = GameState.hero.jobs[job()].get("grip" if of == GRIP else "bath", "")
+	if kept != "" or of == BATH:
+		return kept if kept != "" else String(Text.doc("trades")["baths"][0]["id"])
+	var stats: Dictionary = GameState.hero.stats
+	return ["strength", "intelligence", "dexterity", "defense", "endurance"].reduce(func(a: String, b: String) -> String: return a if int(stats.get(a, 0)) >= int(stats.get(b, 0)) else b)
+
+
+func binding() -> Dictionary:
+	return Trades.picks(recipe(), chosen(GRIP) if not choices(GRIP).is_empty() else "", chosen(BATH) if not choices(BATH).is_empty() else "")
+
+
+func _choose(of: int, what: String) -> void:
+	GameState.hero.jobs[job()]["grip" if of == GRIP else "bath"] = what
+	GameState.mark_dirty()
+	row = of
+	Sound.play("ui_tick", true, 1.0, -10.0)
+	_refresh()
+
+
+# --- The hands ------------------------------------------------------------------------
+
+func _reads_at_once() -> bool:
+	return false
+
+
+func _command(event: InputEvent) -> Callable:
+	if field != null:
+		# The keys write; what reaches here (a pad's E, Esc) keeps the name.
+		return _named if event.is_action_pressed("interact") or _closes_on(event) else Callable()
+	if row == HELD:
+		if event.is_action_pressed("interact"):
+			return _put_it_on if _wearable() else _put_down
+		return _put_down if _closes_on(event) else Callable()
+	if event.is_action_pressed("interact"):
+		return work
+	if event.is_action_pressed("attack") and _again():
+		return craft.bind(Afternoons.MISSED)
+	var turned := Controls.paged(event)
+	if turned != 0:
+		return _turn.bind(turned)
+	for way: Array in [["move_left", Vector2i.LEFT], ["move_right", Vector2i.RIGHT], ["move_up", Vector2i.UP], ["move_down", Vector2i.DOWN]]:
+		if event.is_action_pressed(way[0], true):
+			return _go.bind(way[1])
+	return Callable()
+
+
+func _go(way: Vector2i) -> void:
+	if row == WALL:
+		var next := BenchWall.beside(hooks, at, way)
+		if next >= 0:
+			take_down(next)
+		elif way == Vector2i.DOWN and not choices(GRIP).is_empty():
+			_to_row(GRIP)
+		return
+	if way.y != 0:
+		if row + way.y == WALL or not choices(row + way.y).is_empty():
+			_to_row(row + way.y)
+		return
+	var all := choices(row)
+	var now := all.find_custom(func(one: Dictionary) -> bool: return one["id"] == chosen(row))
+	_choose(row, all[wrapi(now + way.x, 0, all.size())]["id"])
+
+
+func _to_row(to: int) -> void:
+	if to > BATH:
+		return
+	row = to
+	Sound.play("ui_tick", true, 1.0, -10.0)
+	_refresh()
+
+
+func take_down(hook: int) -> void:
+	at = hook
+	row = WALL
+	_left[trades[0]] = recipe()["id"]
+	Sound.play("ui_tick", true, 1.0, -10.0)
+	_look_along()
+	_refresh()
+
+
+func _page() -> int:
+	return int(hooks[at]["bay"]) / BenchWall.SEEN
+
+
+func pages() -> int:
+	return int(hooks[-1]["bay"]) / BenchWall.SEEN + 1
+
+
+## A whole stretch of the wall further, `by` of them.
+func _turn(by: int) -> void:
+	var to := clampi(_page() + by, 0, pages() - 1)
+	if to != _page():
+		take_down(hooks.find_custom(func(hook: Dictionary) -> bool: return int(hook["bay"]) == to * BenchWall.SEEN))
+
+
+func _look_along() -> void:
+	var to := _page() * BenchWall.SEEN * BenchWall.BAY
+	if to == far or _slid != null and _slid.is_running() and _slid.get_meta(&"to") == to:
+		return
+	if _slid != null:
+		_slid.kill()
+	if still:
+		_walk(to)
+		return
+	_slid = create_tween()
+	_slid.set_meta(&"to", to)
+	_slid.tween_method(_walk, far, to, 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _walk(to: float) -> void:
+	far = roundf(to)
+	lamp.position = hooks[at]["at"] + Vector2(14 - far, 14)
+	picture.queue_redraw()
+
+
+func _touched(where: Vector2) -> void:
+	if row == HELD:
+		if field == null:
+			_put_down()
+		return
+	if where.y < HIGH:
+		for i in hooks.size():
+			if Rect2(hooks[i]["at"] - Vector2(far + 2, 2), Vector2(32, 32)).has_point(where):
+				if clicked_again(hooks[i]["entry"]["id"]) and i == at:
+					work()
+				else:
+					take_down(i)
+				return
+		if pages() > 1 and (where.x < 16.0 or where.x > SIZE.x - 16.0):
+			_turn(-1 if where.x < 16.0 else 1)
+		return
+	for of: int in [GRIP, BATH]:
+		var all := choices(of)
+		for i in all.size():
+			if Rect2(spot(of, i) - Vector2(14, 14), Vector2(28, 28)).has_point(where):
+				_choose(of, all[i]["id"])
+				return
+	if Rect2(LAID - Vector2(40, 36), Vector2(80, 72)).has_point(where):
+		work()
+
+
+## The middle of the `i`th grip, or bath.
+static func spot(of: int, i: int) -> Vector2:
+	return (GRIPS if of == GRIP else BATHS) + Vector2(i * STEP, 0)
+
+
+# --- The work ---------------------------------------------------------------------------
+
+## The gesture of the trade, where it has one and the hands are at its own place; else what was made
+## before is made again.
+func gesture() -> String:
+	return "" if at_home else String(Trades.by_id(job()).get("gesture", ""))
+
+
+func _again() -> bool:
+	return can() and gesture() != "" and Trades.best(job(), recipe()["id"], GameState.hero) >= Afternoons.GOOD
+
+
+func work() -> void:
+	if not can():
+		Sound.play("ui_deny", true, 1.0, -6.0)
+		return
+	if gesture() == "":
+		craft(Afternoons.MISSED)
+		return
+	# What a delivery taken needs is asked about before the iron is hot, not after.
+	var ask := GameState.questing.ask_before_dip("craft:" + String(recipe()["id"]), recipe()["needs"])
+	if ask != "":
+		_says(ask)
+		return
+	var screen: GestureScreen = load(gesture()).new()
+	screen.entry = recipe()
+	screen.picks = binding()
+	screen.bot = bot
+	screen.on_done = func(grade: int) -> void:
+		if grade != Afternoons.MISSED:
+			craft(grade)
+	open_over(screen)
+
+
+func craft(grade: int) -> void:
+	if grade == Afternoons.MISSED:
+		var ask := GameState.questing.ask_before_dip("craft:" + String(recipe()["id"]), recipe()["needs"])
+		if ask != "":
+			_says(ask)
+			return
+	var result := GameState.trade.craft(recipe()["id"], grade, binding())
+	if not result["made"]:
+		_says(_why_not())
+		Sound.play("ui_deny", true, 1.0, -6.0)
+		return
+	made = {"entry": recipe(), "count": result["count"], "piece": GameState.pack.gear[-1] if item().has("slot") else {}, "says": result["level_line"]}
+	row = HELD
+	Sound.play("craft")
+	_refresh()
+	if made["piece"].get("made", {}).get("grade", Afternoons.MISSED) == Afternoons.SUPERB:
+		_ask_name()
+
+
+## A superb one may have a name, and is as good without.
+func _ask_name() -> void:
+	field = PetsScreen.writing("", UiStyle.LAMP)
+	field.placeholder_text = Text.t("Does it have a name?")
+	field.add_theme_color_override("font_placeholder_color", Color(UiStyle.FADED, 0.8))
+	field.position = Vector2(113, 161) * PX
+	field.size = Vector2(200, 13) * PX
+	field.text_submitted.connect(func(_text: String) -> void: _named())
+	words.add_child(field)
+	field.grab_focus()
+
+
+func _named() -> void:
+	var said := Pets.name_of(field.text)
+	field = null
+	if said != "":
+		made["piece"]["made"]["name"] = said
+		GameState.mark_dirty()
+	_refresh()
+
+
+func _wearable() -> bool:
+	return not made["piece"].is_empty() and not GameState.pack.is_equipped(made["piece"]["uid"])
+
+
+func _put_it_on() -> void:
+	GameState.upkeep.equip(made["piece"]["uid"])
+	Sound.play("equip")
+	_put_down()
+
+
+## Back to the bench, as it was.
+func _put_down() -> void:
+	row = WALL
+	made = {}
+	_hang()
+	_refresh()
+
+
+## Of the bench, for the report.
+func told() -> String:
+	if row == HELD:
+		var piece: Dictionary = made["piece"]
+		return "held %s %s" % [made["entry"]["itemId"], piece.get("rarity", "x%d" % made["count"])]
+	var known := hooks.filter(func(hook: Dictionary) -> bool: return hook["known"]).size()
+	return "%s %s %s %d+%d" % [recipe()["id"], "can" if can() else "can't", " ".join([GRIP, BATH].filter(func(of: int) -> bool: return not choices(of).is_empty()).map(chosen)), known, hooks.size() - known]
+
+
+# --- What it says -------------------------------------------------------------------------
+
+func _why_not() -> String:
+	var of := recipe()
+	if not hooks[at]["known"]:
+		return Text.t(["", "%s shows it once the first seal is yours.", "%s shows it once the second seal is yours.", "%s shows it once the third seal is yours."][BenchWall.step_of(of)]) % Npcs.by_id(Trades.by_id(job())["teacher"], [])["name"]
+	for need: String in lacks(of):
+		var lead := Economy.where_to_find(need, GameState.town_tier(), GameState.trade.stock_stage())
+		return (lead if lead != "" else Catalog.item_name(need)) + "."
+	return ""
+
+
+## The one line under what it is: why it can't be made, who waits for it, or what it does.
+func _line() -> String:
+	var why := _why_not()
+	if why != "":
+		return why
+	for quest: Dictionary in Quests.all():
+		if _waits(quest) and quest["objective"]["itemId"] == recipe()["itemId"]:
+			return Text.t("%s is waiting for it.") % Npcs.by_id(quest["giver"], [])["name"]
+	var quirk := InventoryState.quirk_line(recipe()["itemId"])
+	return quirk if quirk != "" else String(item().get("description", ""))
+
+
+## What is chosen of the grips or the baths, and what it gives.
+func _gives(of: int) -> String:
+	var one := Catalog.one(choices(of), chosen(of))
+	if of == BATH:
+		return Text.t("%s: %s, if it's superb") % [one["name"], Economy.quirks()["all"][one["id"]]["line"]]
+	var lends: Dictionary = Economy.affix_table()
+	return Text.t("%s: +%d %s, +%d if it's superb") % [one["name"], int(lends["fine"][1]), Text.t(CreateScreen.STAT_NAMES[one["id"]]), int(lends["epic"][1])]
+
+
+## Said on the slip till the hand moves.
+func _says(text: String) -> void:
+	_refresh(text)
+
+
+func _refresh(said := "") -> void:
+	Layout.clear(words)
+	lamp.visible = row != HELD
+	lamp.position = hooks[at]["at"] + Vector2(14 - far, 14)
+	picture.queue_redraw()
+	_keys = ""
+	if row == HELD:
+		_card()
+		return
+	var wide := 176.0 * PX
+	_word(Catalog.item_name(recipe()["itemId"]), SLIP + Vector2(7, 3), wide, [26, 24, 22, 20], UiStyle.INK, true)
+	var stats := InventoryScreen.stat_line(item(), 0)
+	if stats != "":
+		_word(stats, SLIP + Vector2(7, 14), wide, [20, 18, 16], UiStyle.FADED)
+	var line := said if said != "" else _line()
+	_lines(line, Rect2(SLIP + Vector2(7, 22 if stats != "" else 14), Vector2(176, 25 if stats != "" else 33)), UiStyle.LAMP if said != "" or not can() else UiStyle.INK)
+	for of: int in [GRIP, BATH]:
+		if not choices(of).is_empty():
+			var label := _lines(_gives(of), Rect2(spot(of, 0) + Vector2(-14, 10 if of == GRIP else 13), Vector2(140, 17)), UiStyle.CREAM)
+			TitleScreen.written(label)
+
+
+func _word(text: String, where: Vector2, room: float, sizes: Array, color: Color, bold := false) -> Label:
+	var label := Book.line(text, where * PX, Book.fitting(text, room, sizes, bold), color, bold)
+	words.add_child(label)
+	return label
+
+
+func _lines(text: String, box: Rect2, color: Color) -> Label:
+	var label := Book.ink("", 20, color)
+	label.position = box.position * PX
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size = box.size * PX
+	label.add_theme_constant_override("line_spacing", -2)
+	words.add_child(label)
+	Book.fitted(label, text, box.size * PX, [UiStyle.reading(20), 20, 18, 17, 16])
+	label.text = text
+	label.size = box.size * PX
+	return label
+
+
+## The piece held up, its slip under it: what it is called, who made it, what it is worth.
+func _card() -> void:
+	var piece: Dictionary = made["piece"]
+	var middle := func(text: String, y: float, sizes: Array, color: Color, bold := false) -> void:
+		var label := _word(text, Vector2(119, y), 188.0 * PX, sizes, color, bold)
+		label.size.x = 188.0 * PX
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var id: String = made["entry"]["itemId"]
+	if piece.is_empty():
+		middle.call(Text.count(int(made["count"]), Catalog.item_name(id)) if int(made["count"]) > 1 else Catalog.item_name(id), 128, [26, 24, 22, 20], UiStyle.INK, true)
+		middle.call(InventoryScreen.stat_line(Catalog.item(id), 0), 141, [20, 18, 16], UiStyle.FADED)
+		return
+	middle.call(GameState.pack.gear_name(piece), 128, [26, 24, 22, 20], {"fine": UiStyle.FINE, "epic": UiStyle.EPIC}.get(piece["rarity"], UiStyle.INK), true)
+	middle.call(InventoryScreen.stat_line(Catalog.item(id), int(piece["bonus"]), piece.get("affixes", {})), 139, [20, 18, 16], UiStyle.INK)
+	var quirk := InventoryState.quirk_line(id, piece)
+	if quirk != "":
+		middle.call(quirk, 147, [20, 18, 16], UiStyle.EPIC)
+	middle.call(Text.t("Forged by you"), 155 if quirk != "" else 149, [20, 18, 16], UiStyle.FADED)
+
+
+func _keys_now() -> String:
+	if field != null:
+		return "Enter  go on"
+	if row == HELD:
+		return "{key:interact}  put it on      Esc  put it down" if _wearable() else "{key:interact}  go on"
+	var out := "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose"
+	if can():
+		out += "      {key:interact}  make it"
+	if _again():
+		out += "      {key:attack}  as last time"
+	return out + "      Esc  leave"
+
+
+# --- Its pictures ---------------------------------------------------------------------------
+
+## A piece one can't make yet: its outline alone, in chalk.
+static func chalked(icon: Texture2D) -> Texture2D:
+	if not _chalked.has(icon):
+		var from := Ink.pixels(icon)
+		var art := Image.create(from.get_width(), from.get_height(), false, Image.FORMAT_RGBA8)
+		var whole := Rect2i(Vector2i.ZERO, from.get_size())
+		for y in from.get_height():
+			for x in from.get_width():
+				if from.get_pixel(x, y).a >= 0.5 and [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].any(func(side: Vector2i) -> bool:
+					return not whole.has_point(Vector2i(x, y) + side) or from.get_pixelv(Vector2i(x, y) + side).a < 0.5):
+					# Where the chalk ran thin.
+					art.set_pixel(x, y, CHALKED if (x / 5 * 7 + y / 5 * 3) % 4 == 0 else CHALK)
+		_chalked[icon] = ImageTexture.create_from_image(art)
+	return _chalked[icon]
+
+
+## An icon twice as large, its slants kept: each pixel four, a corner taken by the two neighbours that agree.
+static func twice(icon: Texture2D) -> Texture2D:
+	if not _twice.has(icon):
+		var from := Ink.pixels(icon)
+		var size := from.get_size()
+		var art := Image.create(size.x * 2, size.y * 2, false, Image.FORMAT_RGBA8)
+		var of := func(x: int, y: int) -> Color:
+			return from.get_pixel(x, y) if x >= 0 and y >= 0 and x < size.x and y < size.y else Color.TRANSPARENT
+		for y in size.y:
+			for x in size.x:
+				var p: Color = of.call(x, y)
+				var a: Color = of.call(x, y - 1)
+				var b: Color = of.call(x + 1, y)
+				var c: Color = of.call(x - 1, y)
+				var d: Color = of.call(x, y + 1)
+				art.set_pixel(x * 2, y * 2, a if c == a and c != d and a != b else p)
+				art.set_pixel(x * 2 + 1, y * 2, b if a == b and a != c and b != d else p)
+				art.set_pixel(x * 2, y * 2 + 1, c if d == c and d != b and c != a else p)
+				art.set_pixel(x * 2 + 1, y * 2 + 1, d if b == d and b != a and d != c else p)
+		_twice[icon] = ImageTexture.create_from_image(art)
+	return _twice[icon]
+
+
+## All of it but the lamp's light and the words.
+class Picture:
+	extends Control
+
+	var of: BenchScreen
+
+
+	func _put(what: String, foot: Vector2, tint := Color.WHITE) -> void:
+		GestureScreen.piece_on(self, ART, what, 0, foot, tint)
+
+
+	func _draw() -> void:
+		var wall: Texture2D = PLANKS if of.at_home else STONE
+		for x in range(int(-of.far) % wall.get_width(), int(SIZE.x), wall.get_width()):
+			draw_texture(wall, Vector2(x, 0))
+		_wall()
+		draw_texture(TOP, Vector2(0, HIGH))
+		_bench()
+
+
+	func _wall() -> void:
+		var bays := int(of.hooks[-1]["bay"]) + 1
+		for bay in range(1, bays):
+			_put("post", Vector2(bay * BenchWall.BAY + 2 - of.far, HIGH - 1))
+		if bays % BenchWall.SEEN != 0:
+			_put("post", Vector2(bays * BenchWall.BAY + 2 - of.far, HIGH - 1))
+			if not of.at_home:
+				_put("hers", Vector2((bays + 0.5) * BenchWall.BAY + 2 - of.far, 12))
+		for i in of.hooks.size():
+			var hook := of.hooks[i]
+			var corner: Vector2 = hook["at"] - Vector2(of.far, 0)
+			if corner.x < -32.0 or corner.x > SIZE.x:
+				continue
+			if not hook["stands"]:
+				_put("nail", corner + Vector2(13, 0))
+			elif i == 0 or of.hooks[i - 1]["at"].y != hook["at"].y:
+				_put("shelf", Vector2(hook["bay"] * BenchWall.BAY + 53 - of.far, corner.y + 28))
+			if i == of.at and of.row == WALL:
+				_put("ring", corner + Vector2(14, 15))
+			var icon := ItemIcons.large(hook["entry"]["itemId"])
+			draw_texture(icon if hook["known"] else BenchScreen.chalked(icon), corner)
+			if Trades.best(hook["entry"]["job"]["id"], hook["entry"]["id"], GameState.hero) == Afternoons.SUPERB:
+				_put("mark", corner + Vector2(25, 25))
+		if of.far > 0.0:
+			_put("further_left", Vector2(7, 60))
+		if of._page() < of.pages() - 1:
+			_put("further_right", Vector2(SIZE.x - 7, 60))
+
+
+	func _bench() -> void:
+		if of.row == HELD:
+			draw_rect(Rect2(Vector2.ZERO, SIZE), Color(UiStyle.NIGHT, 0.62))
+			_put("light", HELD_AT, Color(1, 1, 1, 3))
+			_put("slip", Vector2(119, 124))
+			var up := BenchScreen.twice(ItemIcons.large(of.made["entry"]["itemId"]))
+			draw_texture(up, (HELD_AT - up.get_size() / 2.0).round())
+			return
+		_put("hide", LAID)
+		_put("slip", SLIP)
+		var icon := ItemIcons.large(of.recipe()["itemId"])
+		var big := BenchScreen.twice(icon if of.hooks[of.at]["known"] else BenchScreen.chalked(icon))
+		draw_texture(big, LAID - big.get_size() / 2.0)
+		_stuff()
+		for row: int in [GRIP, BATH]:
+			var all := of.choices(row)
+			for i in all.size():
+				var on: bool = all[i]["id"] == of.chosen(row)
+				if on:
+					_put("ring", BenchScreen.spot(row, i), Color(1, 1, 1, 1.0 if of.row == row else 0.45))
+				_put(("grip_" if row == GRIP else "bath_") + String(all[i]["id"]), BenchScreen.spot(row, i) - Vector2(0, 2 if on else 0), Color.WHITE if on else Color(0.72, 0.68, 0.74))
+
+
+	## What it takes, each thing as many times as it takes it; what the pack lacks, in chalk.
+	func _stuff() -> void:
+		var needs: Dictionary = of.recipe()["needs"]
+		var many: int = needs.values().reduce(func(a: int, b: int) -> int: return a + b, 0)
+		var step := minf(13.0, (170.0 - needs.size() * 8.0) / many)
+		var x := STUFF.x
+		for need: String in needs:
+			var icon := ItemIcons.texture(need)
+			var held := Catalog.held(GameState.pack.items, need)
+			for i in int(needs[need]):
+				draw_texture(icon if i < held else BenchScreen.chalked(icon), Vector2(x, STUFF.y + i % 2 * 6).round())
+				x += step
+			x += 8.0

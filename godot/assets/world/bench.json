@@ -1,0 +1,23 @@
+{
+  "bath_finisher": {"at": [573, 0, 30, 26], "frames": 1, "foot": [15, 13]},
+  "bath_fleet": {"at": [603, 0, 30, 26], "frames": 1, "foot": [15, 13]},
+  "bath_keen": {"at": [633, 0, 30, 26], "frames": 1, "foot": [15, 13]},
+  "bath_leech": {"at": [663, 0, 30, 26], "frames": 1, "foot": [15, 13]},
+  "bath_packmule": {"at": [693, 0, 30, 26], "frames": 1, "foot": [15, 13]},
+  "further_left": {"at": [873, 0, 11, 19], "frames": 1, "foot": [5, 9]},
+  "further_right": {"at": [884, 0, 11, 19], "frames": 1, "foot": [5, 9]},
+  "grip_defense": {"at": [723, 0, 30, 22], "frames": 1, "foot": [15, 11]},
+  "grip_dexterity": {"at": [753, 0, 30, 22], "frames": 1, "foot": [15, 11]},
+  "grip_endurance": {"at": [783, 0, 30, 22], "frames": 1, "foot": [15, 11]},
+  "grip_intelligence": {"at": [813, 0, 30, 22], "frames": 1, "foot": [15, 11]},
+  "grip_strength": {"at": [843, 0, 30, 22], "frames": 1, "foot": [15, 11]},
+  "hers": {"at": [165, 0, 94, 90], "frames": 1, "foot": [47, 1]},
+  "hide": {"at": [259, 0, 84, 74], "frames": 1, "foot": [42, 37]},
+  "light": {"at": [0, 0, 152, 122], "frames": 1, "foot": [76, 61]},
+  "mark": {"at": [993, 0, 11, 11], "frames": 1, "foot": [5, 5]},
+  "nail": {"at": [1004, 0, 9, 9], "frames": 1, "foot": [3, 3]},
+  "post": {"at": [152, 0, 13, 120], "frames": 1, "foot": [6, 118]},
+  "ring": {"at": [533, 0, 40, 40], "frames": 1, "foot": [19, 19]},
+  "shelf": {"at": [895, 0, 98, 13], "frames": 1, "foot": [49, 2]},
+  "slip": {"at": [343, 0, 190, 52], "frames": 1, "foot": [1, 1]}
+}

@@ -15,6 +15,9 @@ const SAID_S := 1.8
 var on_done: Callable
 ## The harness plays it.
 var bot := false
+## At the bench (BenchScreen): the recipe this makes, and what was chosen for it (Trades.picks).
+var entry := {}
+var picks := {}
 ## Reduce motion.
 var still := false
 ## The picture, in its own pixels: what it is made of are its children.

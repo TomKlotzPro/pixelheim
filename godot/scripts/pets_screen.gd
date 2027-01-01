@@ -237,19 +237,7 @@ func _take(id: String) -> String:
 ## The name over the straw turned into a field, the letters it had chosen, so
 ## the first typed takes their place. Enter keeps what is written.
 func _write() -> String:
-	field = LineEdit.new()
-	field.max_length = Pets.NAME_MOST
-	field.text = called
-	field.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	field.context_menu_enabled = false
-	for state: String in ["normal", "focus", "read_only"]:
-		field.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	field.add_theme_font_override("font", UiStyle.bold_font(true))
-	field.add_theme_font_size_override("font_size", 26)
-	field.add_theme_color_override("font_color", UiStyle.LAMP)
-	field.add_theme_color_override("font_selected_color", UiStyle.LAMP)
-	field.add_theme_color_override("caret_color", UiStyle.LAMP)
-	field.add_theme_color_override("selection_color", Color(UiStyle.LAMP, 0.18))
+	field = writing(called, UiStyle.LAMP)
 	field.position = Vector2(20, 116) * Book.PX
 	field.size = Vector2(182, 14) * Book.PX
 	field.text_submitted.connect(func(_text: String) -> void: _written())
@@ -258,6 +246,24 @@ func _write() -> String:
 	field.grab_focus()
 	field.select_all()
 	return ""
+
+
+## A line of the page to write a name on, in `ink`.
+static func writing(text: String, ink: Color) -> LineEdit:
+	var line := LineEdit.new()
+	line.max_length = Pets.NAME_MOST
+	line.text = text
+	line.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line.context_menu_enabled = false
+	for state: String in ["normal", "focus", "read_only"]:
+		line.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	line.add_theme_font_override("font", UiStyle.bold_font(true))
+	line.add_theme_font_size_override("font_size", 26)
+	line.add_theme_color_override("font_color", ink)
+	line.add_theme_color_override("font_selected_color", ink)
+	line.add_theme_color_override("caret_color", ink)
+	line.add_theme_color_override("selection_color", Color(ink, 0.18))
+	return line
 
 
 ## What was written is its name; nothing at all leaves it the one it had.
