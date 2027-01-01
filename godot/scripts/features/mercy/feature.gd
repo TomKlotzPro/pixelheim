@@ -5,7 +5,7 @@ extends Feature
 ## other days: whoever was robbed is back with two friends, and a note lies on the step.
 
 ## How near E reaches one with its hands up, and how far off it slips away unasked.
-const NEAR := 1.9 * MapView.TILE
+const NEAR := 2.3 * MapView.TILE
 const FORGOTTEN := 16.0 * MapView.TILE
 ## How long the hero has been somewhere, and how far from everybody, before anybody
 ## comes back at them there.

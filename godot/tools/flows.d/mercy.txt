@@ -5,8 +5,8 @@ mercy-begs | --map overworld --at 40,15 --town-tier 4 --day 3 --hour 11:00 --lev
 mercy-go | --map overworld --at 80,46 --town-tier 4 --day 3 --hour 11:00 --level 8 --begs goblin --keys e,e,1,wait,e,wait --wait 0.5 | open=none mercy=crumb:go.* pebbles=.*last mercy:crumb:go:white | combat story
 # Its pockets turned out: three times its gold, and a black one.
 mercy-robbed | --map overworld --at 80,46 --town-tier 4 --day 3 --hour 11:00 --level 8 --begs goblin --keys e,e,s,s,e,wait,e,wait --wait 0.5 --lang fr | open=none mercy=crumb:robbed.* pebbles=.*last mercy:crumb:robbed:black | combat story
-# A blow instead: it ends as any fight does, no pebble either way.
-mercy-blow | --map overworld --at 40,15 --town-tier 4 --day 3 --hour 11:00 --level 8 --begs orc --keys wait,wait,wait,wait,space,wait --wait 0.5 | open=none mercy=dob:felled.* | combat
+# A step up and a blow instead: it ends as any fight does, no pebble either way.
+mercy-blow | --map overworld --at 40,15 --town-tier 4 --day 3 --hour 11:00 --level 8 --begs orc --keys wait,wait,wait,wait,d,d,d,space,wait --wait 0.5 | open=none mercy=dob:felled.* | combat
 # Robbed, he is back from the next day, and not alone.
 mercy-back | --map overworld --at 74,58 --town-tier 4 --day 3 --hour 11:00 --level 8 --mercy crumb:robbed --wait 16 | mercy=crumb:robbed.*; crumb back with 2.* | combat story
 # Beaten again, he has had his say and runs for good.

@@ -23,6 +23,9 @@ const POINTED := 1.15
 ## How long one with its hands up stands past any blow: the swing that made it give up
 ## has a second behind it.
 const SPARED_SECONDS := 1.2
+## How far from the hero it gives up: a step back, so that what it drops and the hands it
+## puts up are beside them and not over them.
+const GIVES_UP_AT := 30.0
 ## Nobody gives up this near a great foe: it would be seen.
 const BEFORE_THE_GREAT := 14.0 * MapView.TILE
 
@@ -412,7 +415,9 @@ func give_up() -> void:
 	foe.ailments.clear()
 	foe.velocity = Vector2.ZERO
 	foe.hunting = false
-	knock_left = 0.0
+	var away: Vector2 = foe.global_position - foe.world.player.global_position
+	knock = away.normalized() * maxf(0.0, GIVES_UP_AT - away.length()) * 2.0 / KNOCK_TIME
+	knock_left = KNOCK_TIME
 	foe.drawing.hide_marks()
 	for feature in Features.all():
 		feature.gave_up(foe.world, foe)
