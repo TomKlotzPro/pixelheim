@@ -1,0 +1,315 @@
+{
+  "about": "Gudrun's tale (Tales). Beside what every tale has (tale_last_bucket.json), what its own feature reads (Geraniums): `pots`, each geranium with its letter of recommendation, the `cart` it waits on, the `home` where it is right and who says so (`right`), the house that nearly fits and why not (`near`); `later` ones, whom the lady has from time to time once it is told; `doors`, each house with its front door's `cell`, its picture (`piece`), the `sill` in that picture's pixels, and what is said there of anybody else's (`other`); `carts`; what passers-by say to a pot (`greets`) and its `travels`; the string, the lady and the push, line by line.",
+  "id": "geraniums",
+  "title": "Four Hundred and One",
+  "who": "gudrun",
+  "when": [{"kind": "townTier", "tier": 4}],
+  "order": 80,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "gudrun",
+      "lines": [
+        "Hold this. (It's a string with a lead weight on it.) No, you hold it. I can't look.",
+        "The blue house. I've put it straight twice. It goes back towards the sun, like a cat."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll hold the string", "line": "By the blue door, at the end of the new street. And don't breathe on it.", "to": "string"},
+        {"id": "later", "label": "Another day", "line": "It'll keep. It's leaning on something. I hope it's leaning on something.", "to": ""}
+      ]
+    },
+    {
+      "id": "string",
+      "do": "own",
+      "text": "Hang Gudrun's string on the blue house",
+      "hint": "At the foot of the new street. Hang it by the blue door, then stand very still: it can tell.",
+      "at": {"mapId": "town", "cell": [87, 39]}
+    },
+    {
+      "id": "lady",
+      "do": "own",
+      "text": "Ask in the blue house what weighs so much",
+      "hint": "It isn't the beams. Gudrun has asked the beams.",
+      "at": {"mapId": "town_tall_blue", "cell": [6, 5]}
+    },
+    {
+      "id": "pots",
+      "do": "own",
+      "text": "Find eight geraniums a home",
+      "hint": "Four on a cart on the avenue, four on the square. Each has a letter: read it, then think of somebody.",
+      "at": {"mapId": "town", "cell": [100, 23]}
+    },
+    {
+      "id": "push",
+      "do": "own",
+      "text": "Push the blue house straight, with everybody",
+      "hint": "After eight and before six, at the wall of the blue house. Bram is giving the lesson.",
+      "at": {"mapId": "town", "cell": [85, 39]},
+      "days": 1,
+      "hours": [8, 18]
+    }
+  ],
+  "talk": {
+    "string": {"gudrun": ["By the blue door. Hang it, and stand still. It can tell."]},
+    "lady": {"gudrun": ["It isn't the beams. I've asked the beams. Ask HER."]},
+    "pots": {
+      "gudrun": ["One cart on the avenue, one on the square. I've read the letters. I'm trying not to have favourites."],
+      "villager_bram": ["I said good morning to one of them. It didn't say anything. You could tell it had been nicely brought up."]
+    },
+    "push": {
+      "gudrun": ["By day, at the blue house. Wear something you don't mind."],
+      "villager_bram": ["I'm giving a lesson at the blue house. Me. I've leant for thirty years and nobody ever took notes."]
+    }
+  },
+  "after": {
+    "gudrun": ["It's straight. I go past twice a day. Not to check. (She's checking.)", "The green one next to it. Have you noticed? ...No. Nor have I."],
+    "villager_bram": ["Now they all want lessons. Tuesdays, by the fence. Bring your own shoulder."],
+    "mayor": ["Hyacinthe and I have come to a decision. He told me which."],
+    "smith": ["Another spark landed on Bertha. We've stopped feeling sorry for the sparks."],
+    "innkeeper": ["Leopold did forty verses last night. Somebody asked for more. I've barred them."]
+  },
+  "kept": "The blue house is straight. Eight geraniums have a sill each, and opinions.",
+  "reward": {"xp": 260, "gold": 60, "item": ""},
+  "carts": {"avenue": [100, 22], "square": [36, 26]},
+  "pots": [
+    {
+      "id": "colonel",
+      "name": "The Colonel",
+      "cart": "avenue",
+      "letter": "Needs an enemy. A worthy one.",
+      "home": "farm",
+      "right": "The goose looks at him. He looks at the goose. Neither has blinked since.",
+      "near": {"counting": "Prudence: I have an enemy already. It's one coin. He says it's beneath him."}
+    },
+    {
+      "id": "mathilde",
+      "name": "Mathilde",
+      "cart": "avenue",
+      "letter": "Shy. Would be happy behind a very large book.",
+      "home": "counting",
+      "right": "Prudence: Behind the ledger. Nobody ever looks behind the ledger. I'd like it there myself.",
+      "near": {"playhouse": "Auberon: We have books! We read them at the top of our voices! ...Where has she gone?"}
+    },
+    {
+      "id": "rosalind",
+      "name": "Aunt Rosalind",
+      "cart": "avenue",
+      "letter": "Feels the cold. Would rather nobody mentioned it.",
+      "home": "baths",
+      "right": "Osmund: Steam from dawn to midnight. I'm not saying why. I'm just saying it's here.",
+      "near": {"bakery": "Perrine: Lovely and warm, till ten. Then the oven's out, and she looks at me."}
+    },
+    {
+      "id": "ernest",
+      "name": "Ernest",
+      "cart": "avenue",
+      "letter": "Up early. Likes to be told the news. Can't bear singing.",
+      "home": "bakery",
+      "right": "Perrine: Four in the morning, and somebody to talk to! The queue will tell him the rest.",
+      "near": {"baths": "Osmund: Early, yes. News, all of it. But they sing it, you see. Oh. He's gone limp."}
+    },
+    {
+      "id": "hyacinthe",
+      "name": "Hyacinthe",
+      "cart": "square",
+      "letter": "Believes he is in charge. It is kinder not to argue.",
+      "home": "hall",
+      "right": "The mayor: We've had a word. I'm to be his deputy. It's a weight off, frankly.",
+      "near": {"shop": "Odo: In charge? In here, that's the customer. I told him so. He's asked for a discount."}
+    },
+    {
+      "id": "beatrix",
+      "name": "Beatrix",
+      "cart": "square",
+      "letter": "Curious. Will drink anything. Please don't leave her with labels.",
+      "home": "vex",
+      "right": "Vex: She's had the blue one, the green one and the label. Remarkable. I'm taking notes.",
+      "near": {"inn": "Sela: Drinks anything? I've a room full of those. They only set each other off."}
+    },
+    {
+      "id": "bertha",
+      "name": "Bertha",
+      "cart": "square",
+      "letter": "Was dropped once. It was the floor that cracked.",
+      "home": "forge",
+      "right": "Hilda: A spark landed on her. The spark went out. She can stay.",
+      "near": {"hall": "The mayor: We've only just had this floor done."}
+    },
+    {
+      "id": "leopold",
+      "name": "Uncle Leopold",
+      "cart": "square",
+      "letter": "Sings. All night, every verse. Has never once been asked to.",
+      "home": "inn",
+      "right": "Sela: He knows ALL the verses? Nobody knows them all. Put him by the window. Outside the window.",
+      "near": {"forge": "Hilda: I hit iron all day for a bit of peace. I can hear him over the hammer."}
+    }
+  ],
+  "later": [
+    {
+      "id": "felix",
+      "name": "Little Felix",
+      "letter": "Sleeps all day. Wakes up when the lamps do.",
+      "home": "red",
+      "right": "The widow: He and Tilly come down together at dusk. They yawn. It's nearly a conversation.",
+      "near": {"inn": "Sela: Asleep at noon, up all night? He'd have to pay like the others."}
+    },
+    {
+      "id": "greta",
+      "name": "Greta",
+      "letter": "Stands very straight. Can't look at those who don't.",
+      "home": "guildhall",
+      "right": "Gudrun: ...Somebody who understands. I'll turn her away from the street.",
+      "near": {"hall": "The mayor: She looked at me. Then at my back. Then at me. I've sat up ever since."}
+    },
+    {
+      "id": "prosper",
+      "name": "Prosper",
+      "letter": "Counts everything. Would so like to know what he is worth.",
+      "home": "shop",
+      "right": "Odo: I've put a price on him that nobody will ever pay. He's never been so happy.",
+      "near": {"counting": "Prudence: He's counted my coins. He says it's two short. It's ONE short. Take him away."}
+    },
+    {
+      "id": "sidonie",
+      "name": "Sidonie",
+      "letter": "Loves to be looked at. Faints when she isn't.",
+      "home": "playhouse",
+      "right": "Auberon: She fainted in act two. On her cue! Nobody in my company has ever been on cue!",
+      "near": {"counting": "Prudence: I looked at her once. It took a minute. I haven't got another one until Thursday."}
+    }
+  ],
+  "doors": [
+    {
+      "id": "farm",
+      "name": "the farm",
+      "cell": [76, 9],
+      "piece": "farmhouse",
+      "sill": [28, 103],
+      "other": "The goose has said no. You don't ask a goose twice."
+    },
+    {
+      "id": "counting",
+      "name": "the counting house",
+      "cell": [89, 9],
+      "piece": "counting_house",
+      "sill": [45, 138],
+      "other": "Prudence: I've entered it under Not Ours."
+    },
+    {
+      "id": "baths",
+      "name": "the baths",
+      "cell": [103, 9],
+      "piece": "bathhouse",
+      "sill": [46, 133],
+      "other": "Osmund: Too much steam for this one. Listen. That's wilting, that is."
+    },
+    {
+      "id": "guildhall",
+      "name": "the guildhall",
+      "cell": [89, 18],
+      "piece": "guildhall",
+      "sill": [66, 144],
+      "other": "Gudrun: Not on my own sill. It's just been levelled."
+    },
+    {
+      "id": "playhouse",
+      "name": "the playhouse",
+      "cell": [103, 18],
+      "piece": "playhouse",
+      "sill": [56, 142],
+      "other": "Auberon: A part? For that? No. Too much leaf. Next!"
+    },
+    {
+      "id": "bakery",
+      "name": "the bakery",
+      "cell": [88, 29],
+      "piece": "bakery",
+      "sill": [16, 113],
+      "other": "Perrine: Not by the loaves, love. People would try a slice."
+    },
+    {
+      "id": "red",
+      "name": "the red house",
+      "cell": [102, 29],
+      "piece": "tall_house_red",
+      "sill": [32, 128],
+      "other": "The widow: There's soup on that sill. There's always soup on that sill."
+    },
+    {
+      "id": "hall",
+      "name": "the town hall",
+      "cell": [40, 19],
+      "piece": "hall",
+      "sill": [52, 122],
+      "other": "The mayor: There's a form for that. Nobody knows where. There's a form for that, too."
+    },
+    {
+      "id": "shop",
+      "name": "Odo's shop",
+      "cell": [30, 10],
+      "piece": "shop",
+      "sill": [38, 136],
+      "other": "Odo: I could sell it by noon. ...You don't look as if you'd like that."
+    },
+    {
+      "id": "inn",
+      "name": "the inn",
+      "cell": [50, 10],
+      "piece": "inn",
+      "sill": [66, 151],
+      "other": "Sela: My sills are full. One pie, one cat. The cat isn't ours."
+    },
+    {
+      "id": "forge",
+      "name": "the forge",
+      "cell": [55, 18],
+      "piece": "smith",
+      "sill": [24, 121],
+      "other": "Hilda: I fry my eggs on that sill. Your friend won't thank you."
+    },
+    {
+      "id": "vex",
+      "name": "Vex's workshop",
+      "cell": [23, 19],
+      "piece": "alchemist",
+      "sill": [32, 118],
+      "other": "Vex: On THAT sill? The last one came back as a newt. It writes, sometimes."
+    }
+  ],
+  "greets": ["Morning, %s.", "%s! Mind the step.", "Good day, %s. ...And you.", "Is that %s? How you've grown.", "%s. Out at last.", "Chin up, %s."],
+  "travels": "%s doesn't travel. Back on the cart, then. It's a dignified cart.",
+  "string": {"moves": "Gudrun: Stand still. You're leaning on the air.", "still": "Gudrun: There. The string's straight. It's never the string."},
+  "lady": {
+    "name": "The lady of the blue house",
+    "lines": [
+      "Four hundred, dear, and all one family. They like the south side. So would you.",
+      "They do weigh. But I couldn't ask them to move. Ernest would go first, and tell everybody why.",
+      "They might, however, be placed. In good families. I've written letters."
+    ],
+    "choices": [
+      {"label": "I'll find them good homes", "line": "Eight, to begin with. Gudrun has lent her carts. Read the letter first. You'd want somebody to."},
+      {"label": "All four hundred?", "line": "You're quite right. Let's see how eight of them take it."}
+    ],
+    "meanwhile": "They've never spent a night away. I've told them it's a holiday. They asked whose.",
+    "after": "Each of them asks after the others. I go round and tell them. I leave out what Leopold sings.",
+    "later": "There's another one who ought to see the world. She doesn't know it yet, and nor do I.",
+    "gives": "%s, dear. The letter's under the pot.",
+    "hint": "I had %s in mind for %s. I didn't like to say."
+  },
+  "push": {
+    "gudrun": "It's lighter. I can hear it. Everybody to the wall!",
+    "bram": ["Shoulder first.", "Then forget about it.", "On three!"],
+    "count": ["One...", "Two...", "Three!"],
+    "says": {
+      "good": ["It moved! I felt it look at me!", "Sorry, that was my back.", "Again! It's nearly polite!"],
+      "early": ["That was two and a half.", "Somebody's keen.", "Who counts like that?"],
+      "late": ["That was four. Four's for pianos.", "I've finished. Have you started?", "We're on the next one, dear."],
+      "none": ["The courier's supervising.", "I thought YOU were pushing.", "Was that it?"]
+    },
+    "straight": ["...It's straight.", "...The green one. That never used to do that."],
+    "over": ["...It leans the other way.", "It'll be the wind."],
+    "lady": "They didn't feel a thing. Ernest would have said."
+  }
+}

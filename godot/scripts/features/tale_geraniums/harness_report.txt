@@ -1,0 +1,3 @@
+# Gudrun's tale's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name.
+geraniums | once Gudrun's tale is begun: the geranium in the hero's arms, how many have a home and how many are drawn on their sills, how the blue house leans, the pushes so far while it is pushed, and her string while it hangs
