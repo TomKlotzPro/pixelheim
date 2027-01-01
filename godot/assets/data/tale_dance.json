@@ -72,7 +72,8 @@
       "text": "Lead the dance at the village's next feast",
       "hint": "On the fourth evening of the season, on the square. Ulla will be there early. She has been early since yesterday.",
       "at": {"mapId": "town", "cell": [41, 28]},
-      "hours": [17, 24]
+      "hours": [17, 24],
+      "when": {"kind": "feast"}
     }
   ],
   "talk": {

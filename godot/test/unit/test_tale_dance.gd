@@ -42,3 +42,16 @@ func test_the_clock_comes_to_the_tune_over_its_loop() -> void:
 		var heard := fposmod(88.9 + (frames * 2 - 1) / float(frames), 164 * DanceSteps.BEAT) / DanceSteps.BEAT
 		assert_almost_eq(fposmod(beats - heard + 2, 4.0) - 2, 0.0, 0.06, "%d frames" % frames)
 	assert_eq(DanceSteps.follow(3.5, -1.0, 0.1), 3.5, "not heard: on its own")
+
+
+func test_the_tune_is_heard_as_it_plays() -> void:
+	var was: String = Sound.track
+	Sound.play_track(DanceSteps.TRACK)
+	await wait_seconds(0.4)
+	var before := Sound.track_seconds(DanceSteps.TRACK)
+	await wait_seconds(0.6)
+	assert_between(Sound.track_seconds(DanceSteps.TRACK) - before, 0.4, 0.9, "its clock goes as the dance's does")
+	assert_eq(Sound.track_seconds("town"), -1.0)
+	Sound.stop_music()
+	if was != "":
+		Sound.play_track(was)
