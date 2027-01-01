@@ -296,15 +296,40 @@ func log_lines(lines: Array, later := false, here := false) -> void:
 		if tag_of(line, [Text.t("Level up")]) != "":
 			flash(line)
 			continue
+		var counted := _counted(line)
+		if not counted.is_empty():
+			_drop_counts(String(counted["name"]), TextBudget.shape_of(line))
 		var entry := _log.add(line, later)
 		if here:
 			entry["map"] = world.map.id
+		# What can be handed in goes before a mastery or a pack scattered.
+		if not counted.is_empty() and not entry.has("chip") and Quests.is_ready(counted, GameState.progression.quests, GameState.pack.items):
+			_ahead(entry, "fight")
 		if not later:
 			_roll_hint_after(entry)
 		# Folded into one already up: its new words, and its time again.
 		if entry.has("chip"):
 			_say(entry)
 	update()
+
+
+## The quest in hand whose count `line` says (Questing.progress_line), {} for
+## any other line.
+static func _counted(line: String) -> Dictionary:
+	for id: String in GameState.progression.quests:
+		var quest := Quests.by_id(id)
+		if not quest.is_empty() and tag_of(line, [quest["name"]]) != "":
+			return quest
+	return {}
+
+
+## What the log still says of the count of the quest called `named` in other
+## words: « Hides: 1/2 » came up with both in the pack, the line that it was
+## ready behind it.
+func _drop_counts(named: String, shape: String) -> void:
+	for line: Dictionary in _log.showing + _log.waiting:
+		if line["shape"] != shape and tag_of(line["text"], [named]) != "":
+			_drop(line)
 
 
 ## The roll's hint holds no line of the fight back (PIX-476: a named foe's
@@ -492,9 +517,7 @@ func _quest_done(done: String) -> void:
 	# And what the log still says of its count (PIX-608: « A First Brew:
 	# ready to hand in to Alchemist Vex. », stepped aside for this plate,
 	# came back after it, the brew handed in).
-	for line: Dictionary in _log.showing + _log.waiting:
-		if tag_of(line["text"], [quest]) != "":
-			_drop(line)
+	_drop_counts(quest, "")
 
 
 ## A message's words without its tag and the colon after it.
