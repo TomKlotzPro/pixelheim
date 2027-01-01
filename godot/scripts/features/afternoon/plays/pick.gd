@@ -6,13 +6,15 @@ extends AfternoonPlay
 ## the masterpiece changes with the day.
 
 const STANDS := [Vector2(38, 30), Vector2(40, 30), Vector2(42, 30)]
-const TASTES := 2.4
+const TASTES := 1.8
 
 var best := 0
 var _tasted: Array[int] = []
 var tastings := 0
 var _bram: Npc
 var _tasting := -1
+## Pointed at while he was still chewing: the next he goes to.
+var _after := -1
 var _since := 0.0
 var _crowned := false
 
@@ -45,33 +47,45 @@ func _begin() -> void:
 	_bram = one("villager_bram")
 
 
+## The cheese the hero is before, -1 for none.
 func _near() -> int:
+	var nearest := -1
+	var away := 32.0
 	for i in STANDS.size():
-		if hero().distance_to(at(STANDS[i].x, STANDS[i].y)) < 25.0:
-			return i
-	return -1
+		var far := hero().distance_to(at(STANDS[i].x, STANDS[i].y))
+		if far < away:
+			nearest = i
+			away = far
+	return nearest
 
 
 func target() -> Rect2:
 	var i := _near()
-	return Rect2() if i < 0 or _tasting >= 0 or _crowned else Rect2(at(STANDS[i].x, STANDS[i].y) - Vector2(8, 26), Vector2(16, 30))
+	return Rect2() if i < 0 or i == _tasting or _crowned else Rect2(at(STANDS[i].x, STANDS[i].y) - Vector2(8, 26), Vector2(16, 30))
 
 
 func press() -> bool:
+	var i := _near()
+	if _tasting >= 0:
+		_after = i if i != _tasting else -1
 	if _crowned or _tasting >= 0:
 		return true
-	var i := _near()
 	if i < 0:
 		return false
 	if _tasted.size() == STANDS.size():
 		_crown(i)
-		return true
+	else:
+		_taste(i)
+	return true
+
+
+func _taste(i: int) -> void:
 	_tasting = i
+	_after = -1
 	_since = 0.0
 	tastings += 1
 	if _bram != null:
 		_bram.gather_at = Vector2i(STANDS[i]) + Vector2i(0, -1)
-	return true
 
 
 func _tick(delta: float) -> void:
@@ -92,7 +106,7 @@ func _tick(delta: float) -> void:
 	remove_meta("ate")
 	if _tasting == best:
 		_face(Text.t("(He sits down. He gets up. He looks at the sky.)"))
-		get_tree().create_timer(1.3, false).timeout.connect(cheer.bind(1 if _tasted.size() < 2 else 2))
+		get_tree().create_timer(2.0, false).timeout.connect(cheer.bind(1 if _tasted.size() < 2 else 2))
 		if _bram != null:
 			hop(_bram, 3)
 	else:
@@ -102,6 +116,8 @@ func _tick(delta: float) -> void:
 		if _tasted.size() == STANDS.size():
 			world.messages.flash(Text.t("Which of the three gets the crown?"))
 	_tasting = -1
+	if _after >= 0 and _tasted.size() < STANDS.size():
+		_taste(_after)
 
 
 func _face(words: String) -> void:
