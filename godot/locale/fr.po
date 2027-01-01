@@ -25293,6 +25293,10 @@ msgid "Conker"
 msgstr "Marron"
 
 #: assets/data/pets.json
+msgid "Crescent owl"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Crumpet"
 msgstr "Brioche"
 
@@ -25429,10 +25433,6 @@ msgid "Golden horns"
 msgstr "Cornes d'or"
 
 #: assets/data/pets.json
-msgid "Great horned owl"
-msgstr "Grand-duc"
-
-#: assets/data/pets.json
 msgid "Grey"
 msgstr "Gris"
 
@@ -25467,10 +25467,6 @@ msgstr "Ne plus lâcher"
 #: assets/data/pets.json
 msgid "Honey"
 msgstr "Miel"
-
-#: assets/data/pets.json
-msgid "Horned owl"
-msgstr "Moyen-duc"
 
 #: assets/data/pets.json
 msgid "Horns"
@@ -25813,6 +25809,10 @@ msgid "Stands in front of you, and takes the blows."
 msgstr "Se met devant vous, et prend les coups."
 
 #: assets/data/pets.json
+msgid "Starry owl"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Storm grey"
 msgstr "Gris orage"
 
@@ -25849,8 +25849,8 @@ msgid "Talons"
 msgstr "Serres"
 
 #: assets/data/pets.json
-msgid "The Grand Duke"
-msgstr "Le duc royal"
+msgid "The Night Watch"
+msgstr ""
 
 #: assets/data/pets.json
 msgid "The first time it bites a foe, that foe stays where it is."

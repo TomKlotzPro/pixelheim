@@ -25293,6 +25293,10 @@ msgid "Conker"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Crescent owl"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Crumpet"
 msgstr ""
 
@@ -25429,10 +25433,6 @@ msgid "Golden horns"
 msgstr ""
 
 #: assets/data/pets.json
-msgid "Great horned owl"
-msgstr ""
-
-#: assets/data/pets.json
 msgid "Grey"
 msgstr ""
 
@@ -25466,10 +25466,6 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Honey"
-msgstr ""
-
-#: assets/data/pets.json
-msgid "Horned owl"
 msgstr ""
 
 #: assets/data/pets.json
@@ -25813,6 +25809,10 @@ msgid "Stands in front of you, and takes the blows."
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Starry owl"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Storm grey"
 msgstr ""
 
@@ -25849,7 +25849,7 @@ msgid "Talons"
 msgstr ""
 
 #: assets/data/pets.json
-msgid "The Grand Duke"
+msgid "The Night Watch"
 msgstr ""
 
 #: assets/data/pets.json
