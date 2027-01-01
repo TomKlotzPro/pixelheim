@@ -20,6 +20,7 @@ const THINGS := {
 	Vector2i(20, 14): "bench", Vector2i(12, 14): "rack", Vector2i(14, 14): "stone",
 	Vector2i(15, 19): "pole_0", Vector2i(20, 19): "pole_1", Vector2i(13, 17): "pole_2",
 	Vector2i(7, 18): "pole_1", Vector2i(10, 19): "pole_3", Vector2i(5, 16): "pole_2", Vector2i(28, 12): "pole_2",
+	Vector2i(8, 7): "pole_3", Vector2i(24, 6): "pole_0",
 	Vector2i(7, 9): "rock_0", Vector2i(11, 20): "rock_2", Vector2i(21, 5): "rock_1", Vector2i(12, 5): "rock_2",
 }
 ## The pools, by the half sizes of their water, in cells (tools/hand/isle_smoke.py's POOLS).

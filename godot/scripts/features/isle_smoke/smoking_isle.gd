@@ -68,9 +68,13 @@ func _ready() -> void:
 		_bathers.append(one)
 	for cell: Vector2i in SmokeLayer.THINGS:
 		if SmokeLayer.THINGS[cell].begins_with("pole"):
-			var light := Lights.make(SmokeLayer.foot(cell) - Vector2(0, 30), 46.0, Lights.LAMP, GLOWS, false)
-			add_child(light)
-			_poles.append({"at": SmokeLayer.foot(cell), "note": NOTES[(cell.x * 5 + cell.y) % NOTES.size()], "ready": true, "light": light, "rang": -GLEAMS, "cell": cell})
+			var pole := {"at": SmokeLayer.foot(cell), "note": NOTES[(cell.x * 5 + cell.y) % NOTES.size()], "ready": true, "rang": -GLEAMS, "cell": cell}
+			# The ground takes Lights.PER_ITEM of them, the boat's and a lantern among them:
+			# the two at the back only shine.
+			if cell.y > SmokeLayer.CONE.y - 6:
+				pole["light"] = Lights.make(pole["at"] - Vector2(0, 30), 46.0, Lights.LAMP, GLOWS, false)
+				add_child(pole["light"])
+			_poles.append(pole)
 		if WorldArt.about(ART, SmokeLayer.THINGS[cell]).has("globes"):
 			_lit_by(SmokeLayer.THINGS[cell], cell)
 	_lit_by("tree", SmokeLayer.TREE)
@@ -191,7 +195,8 @@ func _burn(delta: float) -> void:
 	_crown.set_meta("energy", Lights.FIRE_ENERGY * (1.0 + up))
 	_tree_light.set_meta("energy", TREE_GLOWS + 0.7 * up)
 	for i in _poles.size():
-		_poles[i]["light"].set_meta("energy", GLOWS + up * 0.45 * (0.6 + 0.4 * sin(sparks * 5.0 - i * 0.9)))
+		if _poles[i].has("light"):
+			_poles[i]["light"].set_meta("energy", GLOWS + up * 0.45 * (0.6 + 0.4 * sin(sparks * 5.0 - i * 0.9)))
 	# Each globe on its note, from the nearest the mouth outwards.
 	if sparks > 1.2 + _played * 0.34 and _played < 20:
 		Sound.play("crystal", false, NOTES[(_played * 2 + _played / 6) % NOTES.size()] * (1.0 if _played % 4 else 0.5), -11.0)
