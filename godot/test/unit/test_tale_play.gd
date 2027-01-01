@@ -98,3 +98,12 @@ func test_every_cast_has_every_beat_and_the_stage_knows_them_all() -> void:
 		if beat.has("say"):
 			assert_true(beat["say"][0] in CAST or beat["say"][0] == "house2" or words["house"].has(beat["say"][0]), str(beat["say"]))
 			assert_lte(String(beat["say"][1]).length(), 125)
+
+
+func test_the_bill_says_tonight_until_it_has_been_given() -> void:
+	_cast("odo", "perrine", "sela")
+	PlayNight.played("thursday", state)
+	assert_string_contains(PlayNight.bill(state), "THURSDAY")
+	assert_false(PlayNight.bill(state).contains(PlayNight.words()["tonight"]))
+	_at(6, 10)
+	assert_string_contains(PlayNight.bill(state), PlayNight.words()["tonight"])

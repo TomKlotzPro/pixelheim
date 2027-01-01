@@ -1,12 +1,10 @@
 {
-  "about": "The evening of Master Auberon's play (PlayNight, PlayScene, features/tale_play; the tale that leads to it is tale_play.json). `parts`: each part, its three actors, and what each of them does with it: lists of beats the play calls for by name. `play`: the beats in order. A beat: `do`, what is done at once (a list of [who, what, where...], PlayScene._do), `say` [who, line], `for` so many seconds at least; or `part` and `act`, an actor's own beats put in here; or `ask`, the one of `prompts` the hero whispers: of its six lines three are offered, the others the next evening, each with what is `said` and the beats `then`. Places are in the room's pixels; -1 and 1 are the wings. `house`: who comes, the first ones sitting the nearest, and what each has to say from their seat once it is over. `street`: the reviews. `bell`, `takings`, `bill`: read on the plate.",
+  "about": "The evening of Master Auberon's play (PlayNight, PlayScene, features/tale_play; the tale that leads to it is tale_play.json). `parts`: each part, its three actors, and what each of them does with it: lists of beats the play calls for by name. `play`: the beats in order. A beat: `do`, what is done at once (a list of [who, what, where...], PlayScene._do), `say` [who, line], `for` so many seconds at least; or `part` and `act`, an actor's own beats put in here; or `ask`, the one of `prompts` the hero whispers: of its six lines three are offered, the others the next evening, each with what is `said` and the beats `then`. Places are in the room's pixels; -1 and 1 are the wings. `house`: who comes, the first ones sitting the nearest, and what each has to say from their seat once it is over. `bell`, `takings`, `bill`: read on the plate.",
   "bell": "A bell down the avenue. The playhouse has lit its windows.",
-  "first": "The chair on two crates is yours. It has a cushion tonight.",
   "takings": "Your share of the takings: %d gold. The goose asked for hers in bread.",
   "bill": "\"The Courier, a Tragedy.\" With the goose. (Smaller.) And also: %s, %s, %s.",
   "quote": "\"%s\" (act four)",
   "tonight": "Tonight at seven.",
-  "sit": "Somebody has dusted your chair.",
   "prompter": "(Whispering.) Psst! They've dried! You were there. What was the line?",
   "again": "(Whispering.) Psst! They've dried again! Anything! Quick!",
   "last": "(Whispering.) Psst! He's forgotten how he dies!",
@@ -203,7 +201,10 @@
     {"do": [["sign", "passes", "sea"], ["sea", "on"], ["courier", "go", 176]], "for": 1.5},
     {"part": "courier", "act": "sea"},
     {"do": [["courier", "rolls", 268]], "for": 1.5},
-    {"do": [["courier", "rises"], ["sea", "off"], ["moon", "down"]], "say": ["auberon", "(From the wings.) It LEANS! I've said it leans! Not yet, moon! Act four!"]},
+    {
+      "do": [["courier", "rises"], ["sea", "off"], ["moon", "down"]],
+      "say": ["auberon", "(From the wings.) It LEANS! I've said it leans! Not yet, moon! Act four!"]
+    },
     {"do": [["moon", "up"], ["courier", "go", 168]], "for": 1.3},
     {"do": [["courier", "face", "right"], ["goblins", "run", 1]], "say": ["g1", "We're the five hundred goblins!"]},
     {"do": [["goblins", "run", -1]], "for": 1.5},

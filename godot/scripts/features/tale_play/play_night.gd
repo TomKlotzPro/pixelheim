@@ -54,7 +54,11 @@ static func on(state: GameStateScript) -> bool:
 
 ## Whether it is still to be played tonight.
 static func waits(state: GameStateScript) -> bool:
-	return on(state) and int(Tales.kept(TALE, "seen", state, -1)) != Banquet.today(state)
+	return on(state) and not _seen(state)
+
+
+static func _seen(state: GameStateScript) -> bool:
+	return int(Tales.kept(TALE, "seen", state, -1)) == Banquet.today(state)
 
 
 ## How often it was given.
@@ -154,4 +158,4 @@ static func bill(state: GameStateScript) -> String:
 	for option: Dictionary in words()["prompts"]["auberon"]["lines"]:
 		if option["id"] == line:
 			out += "\n" + words()["quote"] % option["said"]
-	return out + ("\n" + words()["tonight"] if today(state) and DayNight.minute_of(state.world.steps) < TILL else "")
+	return out + ("\n" + words()["tonight"] if today(state) and not _seen(state) and DayNight.minute_of(state.world.steps) < TILL else "")

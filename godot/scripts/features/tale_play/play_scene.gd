@@ -18,6 +18,7 @@ const ALL := Vector2(200, 104)
 const STAGE := Vector2(190, 96)
 ## Where words may stand: in sight, and clear of the keys' plate.
 const SAYS := Rect2(38, 10, 304, 150)
+const PROMPTER_ENDS := 136.0
 const PLAY_PACE := 62.0
 const RUN := 2.3
 ## How often Auberon bows, and how long each takes.
@@ -44,8 +45,8 @@ var _cast := {}
 ## The whole house but the prompter, the nearest first.
 var _house: Array[Npc] = []
 var _props := {}
-var _moon: Sprite2D
-var _moon_at := 0.0
+## The tin moon and, once the lamps are lit, its shine: each, and the height it hangs at.
+var _moon: Dictionary[Sprite2D, float] = {}
 var _asked := ""
 var _offered: Array = []
 var _last := ""
@@ -113,12 +114,12 @@ func _dress_up() -> void:
 	_cast["tilly"] = _actor("tilly", "tilly")
 	for part: String in GOBLINS:
 		_cast[part] = _actor(part, GOBLINS[part])
-	_moon = null
+	_moon.clear()
 	var tin := WorldArt.texture("indoors_avenue", "play_moon")
-	for node: Sprite2D in world.view.under.find_children("*", "Sprite2D", true, false):
-		if node.texture == tin:
-			_moon = node
-			_moon_at = node.position.y
+	for node: Sprite2D in world.find_children("*", "Sprite2D", true, false):
+		var cut := node.texture as AtlasTexture
+		if cut != null and cut.region == tin.region and cut.atlas.resource_path.contains("indoors_avenue"):
+			_moon[node] = node.position.y
 
 
 func _actor(part: String, look: String) -> Npc:
@@ -212,7 +213,9 @@ func _says(who: Npc, line: String) -> void:
 		var label := world.fx.over(in_lines(line), who.position)
 		var size := label.size * label.scale
 		var over := Ink.crown(who.sprite.sprite_frames, ["idle_down"], who.sprite.position, who.sprite.scale) - (10.0 if WEARS.has(_cast.find_key(who)) else 3.0) if not who.has_meta("fell") else -24.0
-		label.position = Vector2(clampf(who.position.x - size.x / 2.0, SAYS.position.x, SAYS.end.x - size.x), clampf(who.position.y + over - size.y, SAYS.position.y, SAYS.end.y)).round()
+		# The prompter sits before the left bench: no words of the house's over her face.
+		var from := PROMPTER_ENDS if who.seated() else SAYS.position.x
+		label.position = Vector2(clampf(who.position.x - size.x / 2.0, from, SAYS.end.x - size.x), clampf(who.position.y + over - size.y, SAYS.position.y, SAYS.end.y)).round()
 		label.process_mode = Node.PROCESS_MODE_ALWAYS
 		_said = line
 		_shown_now.append(label)
@@ -244,8 +247,8 @@ func _do(what: Array) -> float:
 			_go(func(at: float) -> void: stage.closed = at, stage.closed, 1.0 if does == "closes" else 0.0, 1.2)
 			return 1.2
 		"moon":
-			if _moon != null:
-				_go(func(at: float) -> void: _moon.position.y = roundf(at), _moon.position.y, _moon_at + (MOON_FALLS if does == "down" else 0.0), 0.8 if does == "down" else 1.2)
+			for hangs: Sprite2D in _moon:
+				_go(func(at: float) -> void: hangs.position.y = roundf(at), hangs.position.y, _moon[hangs] + (MOON_FALLS if does == "down" else 0.0), 0.8 if does == "down" else 1.2)
 			return 1.0
 		"fire", "sea", "mountain":
 			return _scenery(who, does, float(what[2]) if what.size() > 2 else 0.0)
@@ -358,11 +361,16 @@ func _lay_down(one: Npc, turned: float) -> void:
 	one.rotation = turned
 	# Laid on the boards, not under them.
 	one.position.y = BOARDS + 5.0 * absf(sin(turned))
+	# The tail is a bed cover: it stays where it lay.
+	var tail := one.get_node_or_null(^"dragon_tail") as Node2D
+	if tail != null:
+		tail.rotation = -turned
 
 
 func _get_up(one: Npc) -> void:
 	one.rotation = 0.0
 	if one.has_meta("fell"):
+		_lay_down(one, 0.0)
 		one.remove_meta("fell")
 		one.position.y = BOARDS
 		_turn_to(one, "down")
@@ -549,7 +557,7 @@ func _waddle(to: float, takes: float) -> float:
 ## Thrown from the benches: what hadn't been thrown all evening.
 func _roses() -> void:
 	for i in 12:
-		var to := Vector2(200.0 + (i * 37 % 90) - 45.0, BOARDS + 6.0 + i * 5 % 7)
+		var to := Vector2(200.0 + (18.0 + i * 37 % 45) * (-1.0 if i % 2 == 0 else 1.0), BOARDS + 6.0 + i * 5 % 7)
 		_throw("rose", _house[i % _house.size()].position if not _house.is_empty() else Vector2(200, 150), to, i * 0.13)
 
 
@@ -600,9 +608,12 @@ func _goblins_do(does: String, arg: Variant) -> float:
 
 func _all_do(does: String) -> float:
 	if does == "line":
+		# She may still be peeping from the wing: one goose, and never two.
+		if _props.has("goose"):
+			_props["goose"].queue_free()
 		_props["goose"] = _prop("goose", 200.0, BOARDS + 15.0)
 	var takes := 0.0
-	var places := {"g1": 112.0, "g2": 133.0, "courier": 158.0, "auberon": 186.0, "maren": 213.0, "g3": 237.0, "tilly": 258.0, "dragon": 282.0}
+	var places := {"g1": 112.0, "g2": 133.0, "courier": 158.0, "auberon": 186.0, "maren": 213.0, "g3": 237.0, "tilly": 255.0, "dragon": 274.0}
 	for part: String in places:
 		var one: Npc = _cast[part]
 		match does:
@@ -686,6 +697,8 @@ func _ask() -> void:
 	var box: Npc = _guests.get(PROMPTER)
 	if box != null:
 		var label := world.fx.over(in_lines(PlayNight.words()[prompt["hiss"]]), box.position + Vector2(0, OVER))
+		# Beside the Courier's mark, not over it.
+		label.position.x = minf(label.position.x, PROMPTER_ENDS + 10.0 - label.size.x * label.scale.x)
 		label.process_mode = Node.PROCESS_MODE_ALWAYS
 		_shown_now.append(label)
 	Sound.play("ui_tick", false, 0.7)
@@ -745,8 +758,9 @@ func close() -> void:
 	for part: String in _cast:
 		if part != "auberon":
 			_cast[part].queue_free()
-	if _moon != null:
-		_moon.position.y = _moon_at
+	for hangs: Sprite2D in _moon:
+		if is_instance_valid(hangs):
+			hangs.position.y = _moon[hangs]
 	stage.closed = 0.0
 	_sit_all("up")
 	var star: Npc = _cast.get("auberon")
