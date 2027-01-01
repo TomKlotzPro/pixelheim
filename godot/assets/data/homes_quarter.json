@@ -249,6 +249,7 @@
           "x": 11,
           "y": 5,
           "face": "left",
+          "pose": "sleep",
           "line": "(It's heard every lute in here. One ear goes up for the bass, and it isn't even awake.)"
         }
       ],

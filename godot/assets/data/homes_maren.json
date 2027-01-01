@@ -120,7 +120,8 @@
           "x": 12,
           "y": 5,
           "face": "down",
-          "line": "An old dog, down from the pass with him. It still sleeps facing north."
+          "pose": "sleep",
+          "line": "An old dog, down from the pass with him. It is dreaming of snow. Let it."
         }
       ],
       "size": [17, 13],

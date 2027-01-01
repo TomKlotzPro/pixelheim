@@ -238,6 +238,7 @@
           "x": 5,
           "y": 4,
           "face": "down",
+          "pose": "sleep",
           "line": "He has the fur. One ear is still outside, on the road."
         },
         {
