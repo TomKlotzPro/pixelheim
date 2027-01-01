@@ -1,5 +1,5 @@
 {
-  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone) and what they say to that (`line`).",
+  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone) and what they say to that (`line`).",
   "sides": [
     {
       "id": "feared",
@@ -23,12 +23,14 @@
     "rook_captain:return": {
       "weighs": 2,
       "who": "saltmere_brin",
+      "for": "for the captain's chest",
       "said": "The captain's chest, back on the quay, and nothing missing. I counted it twice. Then I counted Rook.",
       "seen": {"saltmere_marta": "My shed has a roof. Rook held the ladder. He says it was you who held Rook."}
     },
     "rook_captain:split": {
       "weighs": -2,
       "who": "saltmere_ola",
+      "for": "for her pearls",
       "said": "Some of those pearls were mine. I knew them. I'd held my breath for every one.",
       "seen": {"saltmere_brin": "There's a new lock on the quay. And a new one at the chapel. Nobody's said why. Mind the step."},
       "right": {
@@ -42,11 +44,13 @@
     "fenwick_locket:spare": {
       "weighs": 2,
       "who": "greyhold_fenwick",
+      "for": "for a secret kept",
       "said": "You never told Ulla. Five people had supper at home because of that. One of them wrote. He spelled my name right."
     },
     "fenwick_locket:turn_in": {
       "weighs": -3,
       "who": "greyhold_fenwick",
+      "for": "for five red cloaks",
       "said": "They only ran. I told you that. And then you told her.",
       "seen": {"greyhold_mabel": "I send soup down to five of them, now. They send the bowls back washed. I wish they wouldn't."},
       "right": {
@@ -57,10 +61,16 @@
         "line": "(He sits down on the bucket.) By the north stair, then. Tonight. ...I'll tell them who."
       }
     },
-    "brann_goblin:hire": {"weighs": 2, "who": "mines_snikt", "said": "Sign said WANT JOB. Was true. Now other sign. HAVE JOB. Snikt keeps both."},
+    "brann_goblin:hire": {
+      "weighs": 2,
+      "who": "mines_snikt",
+      "for": "for a job",
+      "said": "Sign said WANT JOB. Was true. Now other sign. HAVE JOB. Snikt keeps both."
+    },
     "brann_goblin:chase": {
       "weighs": -1,
       "who": "mines_brann",
+      "for": "for a goblin with a sign",
       "said": "He left his sign against my door. I've not had the heart to burn it. It's very good spelling.",
       "right": {
         "how": "Brann, in Blackiron, still has the sign. He'd like somebody to write back.",
@@ -72,11 +82,13 @@
     "bertil_tree:spare": {
       "weighs": 1,
       "who": "deep_bertil",
+      "for": "for an oak with a door",
       "said": "You left her standing, door and all. I knock on Sundays. Nobody's ever told me no so nicely."
     },
     "bertil_tree:fell": {
       "weighs": -1,
       "who": "deep_bertil",
+      "for": "for a hundred and forty years",
       "said": "A hundred and forty rings. I counted them after. One ought to count before.",
       "right": {
         "how": "Bertil, in the Deepwood, carries an acorn about. He won't plant it alone.",
@@ -88,24 +100,38 @@
     "court:saltmere:done": {
       "weighs": 1,
       "who": "saltmere_ola",
+      "for": "for the bell",
       "said": "I gave it one last shout, before they hung the bell. Three boats came in. There were only two out."
     },
-    "court:blackiron:done": {"weighs": 1, "who": "mines_garrick", "said": "Pink. I'm PINK, under there. My own dog barked at me."},
-    "court:mirefen:done": {"weighs": 1, "who": "mire_pike", "said": "It doesn't sink. I go and make sure, every evening. It takes about an hour."},
+    "court:blackiron:done": {"weighs": 1, "who": "mines_garrick", "for": "for the bath", "said": "Pink. I'm PINK, under there. My own dog barked at me."},
+    "court:mirefen:done": {
+      "weighs": 1,
+      "who": "mire_pike",
+      "for": "for the bench",
+      "said": "It doesn't sink. I go and make sure, every evening. It takes about an hour."
+    },
     "court:greyhold:done": {
       "weighs": 1,
       "who": "greyhold_mabel",
+      "for": "for a table to sit at",
       "said": "They sit down to eat, now. One of them said thank you. I had to go and stand in the pantry."
     },
-    "court:frostgate:done": {"weighs": 1, "who": "frost_gunnar", "said": "The stove's lit. Nobody says much. We just stand there, with our faces."},
+    "court:frostgate:done": {
+      "weighs": 1,
+      "who": "frost_gunnar",
+      "for": "for the stove",
+      "said": "The stove's lit. Nobody says much. We just stand there, with our faces."
+    },
     "court:goose:guard": {
       "weighs": 1,
       "who": "kid_nell",
+      "for": "for the goose's helmet",
       "said": "The goose stands up straight when you go by. I've watched. She doesn't do it for anybody else."
     },
     "court:goose:ban": {
       "weighs": -1,
       "who": "kid_nell",
+      "for": "for the goose",
       "said": "She stands just past the sign and looks in. I give her my crusts. Don't tell Pip.",
       "right": {
         "how": "Nell says the goose might take some bread. From you, and nobody else.",
@@ -115,10 +141,16 @@
         "line": "(The goose takes the bread. Then the glove.) There, you're friends. That's how she does it."
       }
     },
-    "court:eggs:gate": {"weighs": 1, "who": "villager_ana", "said": "Forty years, and all it wanted was a gate. He knocks on it. It's OPEN, and he knocks."},
+    "court:eggs:gate": {
+      "weighs": 1,
+      "who": "villager_ana",
+      "for": "for a gate",
+      "said": "Forty years, and all it wanted was a gate. He knocks on it. It's OPEN, and he knocks."
+    },
     "court:eggs:yours": {
       "weighs": -1,
       "who": "settler_tomas",
+      "for": "for his eggs",
       "said": "I don't mind about the eggs. I mind about the cake. She brings it round, and she watches me eat it.",
       "right": {
         "how": "Old Tomas would settle for half the eggs. He'd like to hear it from you.",
@@ -127,10 +159,16 @@
         "line": "Half. (He works it out.) That's three eggs, and half a cake. A man can live on that."
       }
     },
-    "court:tax:none": {"weighs": 1, "who": "mayor", "said": "I've kept the page where the tax would have been. It's blank. I take it out when I'm sad."},
+    "court:tax:none": {
+      "weighs": 1,
+      "who": "mayor",
+      "for": "for a blank page",
+      "said": "I've kept the page where the tax would have been. It's blank. I take it out when I'm sad."
+    },
     "court:tax:cheese": {
       "weighs": -1,
       "who": "villager_ana",
+      "for": "for a cheese a year",
       "said": "A cheese a year. I don't make cheese. I buy it from Bram, and give it to you, and you give it to Bram.",
       "right": {
         "how": "Ana would be glad to hear she can keep her cheese. She hasn't got one.",
@@ -139,11 +177,22 @@
         "line": "Nothing? (She thinks.) ...I'll bring you a bunch anyway. Out of spite."
       }
     },
-    "court:wardrobe:stays": {"weighs": 1, "who": "shrine_keeper", "said": "You let them put it down. I've opened the drawer since. It was full of winter."},
-    "court:cushion:cat": {"weighs": 1, "who": "town_cat", "said": "(The cat has kept you the warm half of the cushion. For a minute.)"},
+    "court:wardrobe:stays": {
+      "weighs": 1,
+      "who": "shrine_keeper",
+      "for": "for a wardrobe",
+      "said": "You let them put it down. I've opened the drawer since. It was full of winter."
+    },
+    "court:cushion:cat": {
+      "weighs": 1,
+      "who": "town_cat",
+      "for": "for the cushion",
+      "said": "(The cat has kept you the warm half of the cushion. For a minute.)"
+    },
     "court:cushion:debt": {
       "weighs": -1,
       "who": "town_cat",
+      "for": "for eleven gold",
       "said": "(The cat looks at the bill. It looks at you. It has signed, with the whole paw.)",
       "right": {
         "how": "The cat owes eleven gold, and hasn't a pocket. Somebody could pay it.",
@@ -156,21 +205,25 @@
     "court:mother:tea": {
       "weighs": 2,
       "who": "settler_serra",
+      "for": "for a cup of tea",
       "said": "She tells everybody who poured. They've had the story four times, in her village. They've started asking for it."
     },
     "court:mother:carpet": {
       "weighs": 1,
       "who": "settler_serra",
+      "for": "for the red carpet",
       "said": "She sent the carpet back cleaner than it came. She asks if the castle would like its curtains done."
     },
     "court:wishes:leave": {
       "weighs": 1,
       "who": "settler_mirelle",
+      "for": "for forty-one wishes",
       "said": "Forty-one wishes, doing nothing at all. I have my lunch with them. It's been good for me."
     },
     "court:wishes:lend": {
       "weighs": -2,
       "who": "kid_pip",
+      "for": "for his wish",
       "said": "I WISHED on that penny! And they lent it! To ODO!",
       "seen": {"kid_nell": "Pip's penny came back, with another penny. He says it isn't the same one. He can tell."},
       "right": {

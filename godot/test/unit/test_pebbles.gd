@@ -124,6 +124,7 @@ func test_every_deed_is_somebodys() -> void:
 		assert_between(absi(int(row["weighs"])), 1, 3, id)
 		assert_has(people, row["who"], id)
 		assert_ne(row["said"], "", id)
+		assert_true(String(row["for"]).begins_with("for "), id)
 		for who: String in row.get("seen", {}):
 			assert_has(people, who, id)
 		assert_eq(row.has("right"), int(row["weighs"]) < 0, id + ": a hard one has its way back, a kind one needs none")
