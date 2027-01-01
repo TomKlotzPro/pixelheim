@@ -8,6 +8,8 @@ extends Node2D
 
 ## How near the hero must be for the sea to go out before them, in cells.
 const SEEN_FROM := 9
+## So many cells round the streets the bell still tells of it.
+const EARSHOT := 16
 ## The panes that shine at night while the sea is in: two of them, and never the same
 ## two for long. Lantern-fish, says Marin, if anyone asks him.
 const PANES := ["lost_a", "widow", "lost_b"]
@@ -247,6 +249,9 @@ func _strike() -> void:
 	var when: Array = Undertow.strokes().keys()
 	if _struck < when.size() and seconds >= float(when[_struck]):
 		_struck += 1
+		# Told to who may get wet: two isles off, over a game of bowls, it was no news of theirs.
+		if not Undertow.STREETS.grow(EARSHOT).has_point(Undertow.own(world.player_cell)):
+			return
 		toll(_struck)
 		var said: String = [Text.t("One stroke: it is in the gutters."), Text.t("Two strokes: it is over your boots."), Text.t("Three strokes: it wants its streets back.")][_struck - 1]
 		world.messages.flash(said)
