@@ -453,7 +453,9 @@ func play_hub_tour() -> void:
 ## the age it reached, a homecoming - the camera tours them, then hands back.
 ## A project's stop raises it out of its ruin (PIX-264) and says what it
 ## brings; an age's names who moved in with it.
-func play_reveals(redraws := false) -> void:
+## A harness run plays one only where it stages it, or what it has just brought
+## about itself (`asked`).
+func play_reveals(redraws := false, asked := false) -> void:
 	if world.map.id != "town" or not world.is_inside_tree():
 		return
 	if not world.harness:
@@ -566,7 +568,7 @@ func play_reveals(redraws := false) -> void:
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("--thanks") or flags.has("lookbook")
+	var staged := asked or flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		# No tour to change the town: it is drawn again all the same.
 		if redraws:
@@ -588,7 +590,7 @@ func tell_age_open() -> void:
 		return
 	GameState.holdings.note_age_open()
 	if GameState.reveals.any(func(entry: String) -> bool: return entry.begins_with("opens:")):
-		play_reveals()
+		play_reveals(false, true)
 
 
 ## The village has a new name for the courier (Standing): told last on the

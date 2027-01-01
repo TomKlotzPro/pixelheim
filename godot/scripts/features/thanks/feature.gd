@@ -7,6 +7,7 @@ extends Feature
 ## What there was at the last look, and whose: a save just loaded is no news.
 var _had := 0
 var _of: SettlementState
+var _came := false
 
 
 func flags_after() -> String:
@@ -19,11 +20,13 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 
 func every_second(world: World) -> void:
-	# A breath after the one that was enough, which floats off first.
-	if not world.harness or HarnessFlags.given().has("--thanks"):
+	# A breath after the one that was enough, which floats off first (in a harness
+	# run, only after one that came in it: the others are where it starts from).
+	if not world.harness or _came:
 		world.stage.tell_age_open()
 	var now := Thanks.count(GameState.progression, GameState.settlement)
 	if _of == GameState.settlement and now > _had:
+		_came = true
 		world.fx.float_text(Text.t("+1 thanks") if now == _had + 1 else Text.t("+%d thanks") % (now - _had), world.player.global_position + Player.OVER, UiStyle.GOLD, false, world.player)
 	_had = now
 	_of = GameState.settlement
