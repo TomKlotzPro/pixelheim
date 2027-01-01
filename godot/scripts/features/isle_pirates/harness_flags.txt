@@ -1,0 +1,3 @@
+# Port Slippers' harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), at the end of its table.
+--bowls | <start:7,throw:x:y:high,aim:x:y,end,leave> | a game of bowls where the map has a ground, against today's: `start` to so many, `throw` the hero's ball to that place of the ground (pixels) so high (0 to 1), `aim` only the mark there, `end` the game played out without them, `leave`; the report adds bowls= | bowls | 254

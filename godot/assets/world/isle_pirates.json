@@ -1,0 +1,22 @@
+{
+  "ball_ours": {"at": [457, 172, 13, 13], "frames": 4, "foot": [6, 11]},
+  "ball_theirs": {"at": [509, 172, 13, 13], "frames": 4, "foot": [6, 11]},
+  "cannon": {"at": [296, 172, 54, 33], "frames": 2, "foot": [21, 32]},
+  "chest": {"at": [404, 172, 32, 26], "frames": 1, "foot": [15, 25]},
+  "court": {"at": [413, 0, 276, 84], "frames": 1, "foot": [2, 2]},
+  "court_village": {"at": [0, 172, 196, 68], "frames": 1, "foot": [2, 2]},
+  "cup_0": {"at": [590, 172, 11, 12], "frames": 1, "foot": [7, 11]},
+  "cup_1": {"at": [608, 172, 13, 11], "frames": 1, "foot": [8, 10]},
+  "cup_2": {"at": [601, 172, 7, 12], "frames": 1, "foot": [5, 11]},
+  "cup_3": {"at": [621, 172, 13, 8], "frames": 1, "foot": [8, 7]},
+  "cushion": {"at": [561, 172, 29, 13], "frames": 1, "foot": [14, 12]},
+  "hull_blue": {"at": [101, 0, 104, 90], "frames": 1, "cells": [5, 3], "foot": [52, 89], "door": [44, 55, 60, 84], "chimneys": [[82, 2]], "lamp": [69, 68], "sign": null, "sway": []},
+  "hull_green": {"at": [205, 0, 104, 90], "frames": 1, "cells": [5, 3], "foot": [52, 89], "door": [44, 55, 60, 84], "chimneys": [], "lamp": [69, 68], "sign": null, "sway": []},
+  "hull_rust": {"at": [309, 0, 104, 90], "frames": 1, "cells": [5, 3], "foot": [52, 89], "door": [44, 55, 60, 84], "chimneys": [[28, 2]], "lamp": [35, 68], "sign": null, "sway": []},
+  "mast": {"at": [0, 0, 101, 172], "frames": 1, "foot": [50, 171], "sway": [[52, 2, 29, 22], [10, 66, 82, 26]]},
+  "perch": {"at": [254, 172, 21, 44], "frames": 2, "foot": [10, 43]},
+  "plane_1": {"at": [689, 0, 76, 74], "frames": 1, "foot": [38, 72], "sway": [2, 2, 72, 42], "rooted": true},
+  "plane_2": {"at": [765, 0, 74, 74], "frames": 1, "foot": [38, 72], "sway": [2, 2, 70, 42], "rooted": true},
+  "slate": {"at": [196, 172, 58, 49], "frames": 1, "foot": [29, 48], "board": [8, 8, 42, 21], "shelf": [11, 37]},
+  "slippers": {"at": [436, 172, 21, 15], "frames": 1, "foot": [10, 14]}
+}

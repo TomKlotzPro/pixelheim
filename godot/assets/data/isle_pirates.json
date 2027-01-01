@@ -1,0 +1,146 @@
+{
+  "about": "Port Slippers' bowls (Bowls, features/isle_pirates): `players`, whom one plays against, one a day in turn: `high` how high they throw (0 rolls, 1 sits), `sure` how far off they come in pixels at the far end, `shoots` how readily they go for a ball of ours, `cheat` what they do when nobody looks (foot, cough, string, ruler), `says` what they say of it all, `cry` what the parrot makes of their cheating, `cup` what one wins of them. `partner` throws the last of our three. `village` the same at home. `pieces`: what each remembers of the map, said as one talks to them (npcs.json's order is nothing).",
+  "players": [
+    {
+      "id": "pirate_agatha",
+      "high": 0.12,
+      "sure": 41,
+      "shoots": 0.3,
+      "cheat": "foot",
+      "cry": "BOOT! BOOT!",
+      "cup": 0,
+      "says": {
+        "start": "I've one eye, and it's guessing.",
+        "good": ["Ha. Guessed.", "I aimed at the noise."],
+        "bad": ["Who moved the island?", "It was nearer in my day."],
+        "caught": "What foot? That's a shoe.",
+        "won": "Beaten by the post. Again.",
+        "lost": "Eighty-one. Write that down."
+      }
+    },
+    {
+      "id": "pirate_bastien",
+      "high": 0.75,
+      "sure": 44,
+      "shoots": 0.2,
+      "cheat": "cough",
+      "cry": "COFFEE! COFFEE!",
+      "cup": 1,
+      "says": {
+        "start": "I shan't say a word.",
+        "good": ["I've nothing to add. But.", "Now, the wrist. The wrist is a story."],
+        "bad": ["That reminds me of a whale.", "I was distracted by me."],
+        "caught": "A cough? I've been mid-sentence since Tuesday.",
+        "won": "Words fail me. Briefly.",
+        "lost": "I'll be brief about it. In nine parts."
+      }
+    },
+    {
+      "id": "pirate_hugh",
+      "high": 0.35,
+      "sure": 48,
+      "shoots": 0.75,
+      "cheat": "string",
+      "cry": "SPRING! SPRING!",
+      "cup": 2,
+      "says": {
+        "start": "I'll throw it gently. Stand back.",
+        "good": ["Sorry. Sorry, ball.", "Was that too hard?"],
+        "bad": ["It didn't want to go.", "I didn't like to insist."],
+        "caught": "That string was there when I got here.",
+        "won": "Oh, well done. Have my egg cup.",
+        "lost": "I won? Oh no. Are you all right?"
+      }
+    },
+    {
+      "id": "pirate_odile",
+      "high": 0.55,
+      "sure": 34,
+      "shoots": 0.3,
+      "cheat": "ruler",
+      "cry": "DINNER! DINNER!",
+      "cup": 3,
+      "says": {
+        "start": "I have brought my ruler.",
+        "good": ["To the inch. My inch.", "Note that."],
+        "bad": ["The ground is four degrees out.", "I dispute that."],
+        "caught": "It is a perfectly good ruler. It is merely young.",
+        "won": "I have measured it nine times. You won.",
+        "lost": "Mathematically, this was inevitable."
+      }
+    }
+  ],
+  "partner": {
+    "id": "pirate_fingers",
+    "high": 0.5,
+    "sure": 44,
+    "shoots": 0.4,
+    "cheat": "",
+    "cry": "",
+    "cup": -1,
+    "says": {
+      "start": "Two for you, the last for me.",
+      "good": ["Ten fingers, all useful.", "That's the one."],
+      "bad": ["The sun. And the other sun.", "I meant that. I regret it."],
+      "caught": "",
+      "won": "",
+      "lost": ""
+    }
+  },
+  "village": [
+    {
+      "id": "villager_bram",
+      "high": 0.2,
+      "sure": 51,
+      "shoots": 0.6,
+      "cheat": "string",
+      "cry": "",
+      "cup": -1,
+      "says": {
+        "start": "It's only a game. I've been up since four.",
+        "good": ["Like rolling a cheese.", "Did you see? Did ANYBODY see?"],
+        "bad": ["A cheese would have gone straight.", "Nobody saw that."],
+        "caught": "It's for the cheese, that string.",
+        "won": "Best of three. Best of nine.",
+        "lost": "I'm very calm. I'm so calm."
+      }
+    },
+    {
+      "id": "settler_tomas",
+      "high": 0.8,
+      "sure": 37,
+      "shoots": 0.1,
+      "cheat": "foot",
+      "cry": "",
+      "cup": -1,
+      "says": {
+        "start": "My knees have asked to be left out of this.",
+        "good": ["Lighter than a bucket.", "Downhill. All my life."],
+        "bad": ["My knees voted.", "It's in no hurry. Nor am I."],
+        "caught": "At my age a foot goes where it likes.",
+        "won": "Well. One of us had to.",
+        "lost": "I'll carry it gently."
+      }
+    },
+    {
+      "id": "mayor",
+      "high": 0.45,
+      "sure": 51,
+      "shoots": 0.25,
+      "cheat": "ruler",
+      "cry": "",
+      "cup": -1,
+      "says": {
+        "start": "I declare this match open. I also declare I'm winning.",
+        "good": ["Let the record show it!", "A civic ball."],
+        "bad": ["Strike that from the record.", "I shall appoint a committee."],
+        "caught": "It's the OFFICIAL ruler. It was cheaper.",
+        "won": "The office congratulates you. I don't.",
+        "lost": "A victory for everyone. Chiefly me."
+      }
+    }
+  ],
+  "parrot": ["GOOD MOANING!", "WHO WANTS SHOES?", "LAND OH NO!", "PIECES OF CAKE! PIECES OF CAKE!", "ALL HANDS ON DUCK!", "DON'T WAKE THE FIG!"],
+  "hushed": ["Nobody saw that.", "Say nothing.", "...", "It's always been there."],
+  "pieces": {"pirate_bastien": "north", "pirate_hugh": "tree", "pirate_odile": "steps", "pirate_noll": "moon", "pirate_fingers": "pig"}
+}

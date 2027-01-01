@@ -1,0 +1,57 @@
+extends Feature
+## areas: travel town +tale_pirates*
+## Port Slippers, off the coast (Offing's `pirates`): its place (PortSlippersLayer),
+## the bowls played there (BowlsGround, BowlsGame, on Bowls' rules), and the harness's
+## `--bowls` and bowls=.
+
+
+func layers() -> Dictionary[String, MapLayer]:
+	return {"isle_pirates": PortSlippersLayer.new()}
+
+
+func prompt_at(world: World, cell: Vector2i) -> Variant:
+	var ground := BowlsGround.of(world)
+	return ground.prompt(cell) if ground != null else null
+
+
+func interact(world: World, cell: Vector2i) -> bool:
+	var ground := BowlsGround.of(world)
+	return ground != null and ground.take(cell)
+
+
+## `--bowls start:7,throw:200:40:0.5`: a game begun against today's, throws of the hero's
+## to those places of the ground, so high, each waited for; `end`, every throw left made
+## for them; `leave`, left.
+func step_bowls(h: Harness) -> void:
+	var ground := BowlsGround.of(h.world)
+	if ground == null:
+		return
+	for leg in h.flags.list("--bowls"):
+		var said := leg.split(":")
+		match said[0]:
+			"start":
+				ground.begin(int(said[1]) if said.size() > 1 else 7)
+			"leave":
+				if ground.game != null:
+					ground.game.leave()
+			"throw":
+				await ground.game.asked(h.get_tree())
+				if ground.game != null:
+					ground.game.throw_to(Vector2(float(said[1]), float(said[2])), float(said[3]))
+			"aim":
+				await ground.game.asked(h.get_tree())
+				ground.game.mark = Vector2(float(said[1]), float(said[2]))
+			"end":
+				ground.game.plays_itself = true
+				while ground.game != null:
+					await h.get_tree().physics_frame
+
+
+## Whom it is against today, the score, and what the hero has won of them.
+func field_bowls(report: HarnessReport) -> String:
+	var ground := BowlsGround.of(report.world)
+	if ground == null:
+		return ""
+	var won := ground.rows.filter(func(row: Dictionary) -> bool: return GameState.has_seen("bowls:won:" + row["id"])).size()
+	var at := "-" if ground.game == null else "%d/%d" % ground.game.bowls.score
+	return "%s %s cups %d" % [ground.today()["id"], at, won]
