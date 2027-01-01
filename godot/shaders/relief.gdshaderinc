@@ -42,7 +42,9 @@
 // or a satchel's shade has none. The sky's side is where the shadows come
 // from, so it turns with the hours; a flame's flickers. A figure (FIGURE) is
 // lit as a whole from one side: darker on the far one, its front dimmer with
-// the lamp behind it. It needs none of the relief's normals and shows with
+// the lamp behind it; and no line is drawn round it: its ink stays ink, and the
+// light lies on the cloth and the hair just within, sinking as the form turns
+// (WRAPS). It needs none of the relief's normals and shows with
 // Light relief on or off.
 
 // 0 with Light relief off, Lights.RELIEF on (LightRig).
@@ -314,8 +316,33 @@ const vec3 RIM_ASH_DEEP = vec3(0.66, 0.22, 0.1);
 // How much of the line is the thing's own colour under the light, the rest
 // the light's; and how bright the light makes it. At noon all of it: the sun
 // thins an outline to the thing's own tone. Low, it gilds it.
+#ifdef FIGURE
+// (A figure's: how much of the light itself its edge wears, how far it lifts.)
+const vec2 RIM_OWN = vec2(1.0, 1.7);
+const vec2 RIM_OWN_NOON = vec2(0.0, 0.3);
+const vec2 RIM_OWN_MOON = vec2(0.4, 0.9);
+#else
 const vec2 RIM_OWN = vec2(0.2, 1.7);
 const vec2 RIM_OWN_NOON = vec2(1.0, 1.0);
+const vec2 RIM_OWN_MOON = RIM_OWN;
+#endif
+// How far the moon takes the colour out of what it lights on a figure.
+#ifdef FIGURE
+const float RIM_SILVERS = 0.3;
+#else
+const float RIM_SILVERS = 0.0;
+#endif
+#ifdef FIGURE
+// A figure's ink under a light: how much of it gives way to the cloth it
+// bounds, how bright that is in the light's deep tone, and how much of that
+// tone lies on it. Within: how far the light lifts the cloth, and how much of
+// the light itself lies there.
+const float WRAP_CLOTH = 0.6;
+const float WRAP_INK = 1.0;
+const float WRAP_TINTS = 0.05;
+const float WRAP_LIFTS = 0.5;
+const float WRAP_LAYS = 0.52;
+#endif
 // A figure's side away from a low sun or the moon; and how much of the noon
 // sun's light lies just inside an edge that faces it.
 const vec3 RIM_SHADE = vec3(0.74, 0.72, 0.86);
@@ -363,11 +390,32 @@ vec2 rim_step(vec2 way) {
 	return way / max(max(abs(way.x), abs(way.y)), 0.001);
 }
 
+#ifdef FIGURE
+// On a figure a light lies on the form and draws no line round it (Tom found
+// that line ugly). Its ink stays ink, warmed or silvered (1 where the light
+// strikes it, half a texel further in); the light itself is just within,
+// whole there and sinking over the texels behind (WRAPS), less and less as the
+// form turns away, and a third of it where a part of the figure stands a
+// texel further off (an arm over the side it hangs by).
+const float WRAPS[5] = { 0.9, 0.9, 0.5, 0.22, 0.08 };
+const float WRAP_HID = 0.35;
+const float WRAP_TURNS = 0.9;
+#define WRAP_AIR(way, far) RIM_OPEN(round(rim_step(way) * far))
+#define RIM_TAKES(way) (rim_piece.z <= 0.0 ? 0.0 : rim_wraps(WRAP_AIR(way, 1.0), WRAP_AIR(way, 2.0), WRAP_AIR(way, 3.0), WRAP_AIR(way, 4.0), WRAP_AIR(way, 5.0), WRAP_AIR(way, 6.0)) * smoothstep(0.0, WRAP_TURNS, rim_faces(way)))
+
+float rim_wraps(bool a, bool b, bool c, bool d, bool e, bool f) {
+	if (rim_out.z == 1.0) {
+		return a ? (b ? 1.0 : WRAP_HID) : (b ? 0.5 : 0.0);
+	}
+	return a ? WRAPS[0] * (b ? 1.0 : WRAP_HID) : (b ? WRAPS[1] * (c ? 1.0 : WRAP_HID) : (c ? WRAPS[2] * (d ? 1.0 : WRAP_HID) : (d ? WRAPS[3] * (e ? 1.0 : WRAP_HID) : (e && f ? WRAPS[4] : 0.0))));
+}
+#else
 // How much of a light lying `way` this texel takes: 1 where its edge faces it,
 // 0.5 where it turns away, 0 past that, inside, or where a part of the thing
 // itself (an arm, a satchel) stands between them. A thing too thin to face
 // anywhere takes it on its first texel that side.
 #define RIM_TAKES(way) (rim_out.z < 0.5 ? 0.0 : (rim_faces(way) > RIM_TURN && RIM_OPEN(round(rim_step(way) * rim_past())) && RIM_OPEN(round(rim_step(way) * (rim_past() + 2.0))) ? (rim_faces(way) > RIM_FACES ? 1.0 : 0.5) : 0.0))
+#endif
 
 float rim_faces(vec2 way) {
 	return dot(rim_out.xy, rim_out.xy) < 0.25 ? 1.0 : dot(rim_out.xy, way);
@@ -380,6 +428,9 @@ float rim_past() {
 
 // How much of the texel a rim is, by how deep it lies.
 float rim_share(float takes, float share) {
+#ifdef FIGURE
+	return share * (rim_out.z == 1.0 ? takes : sqrt(takes));
+#endif
 	if (rim_out.z < 1.5) {
 		return (0.6 + 0.4 * takes) * share;
 	}
@@ -396,6 +447,14 @@ vec3 rim_hue(vec3 c) {
 // outline the light itself, `bright` where it is faced and `deep` where it
 // turns away; inside, the thing's own colour under that light, less and less.
 vec3 rim_paint(vec3 c, vec3 own, vec3 bright, vec3 deep, float takes, float share, vec2 body) {
+#ifdef FIGURE
+	if (rim_out.z == 1.0) {
+		return mix(c, rim_hue(mix(own, rim_body, WRAP_CLOTH) * deep * WRAP_INK + deep * WRAP_TINTS), rim_share(takes, share));
+	}
+	// The light deeper as it sinks in.
+	vec3 hue = mix(deep, bright, takes);
+	return mix(c, rim_hue(own * hue * (1.0 + WRAP_LIFTS * body.y * takes) + hue * WRAP_LAYS * body.x * takes * takes), rim_share(takes, share));
+#endif
 	vec3 line = rim_hue(own * bright * 1.6 + bright * 0.14);
 	if (rim_out.z < 1.5) {
 		line = takes > 0.75 ? bright : deep;
@@ -415,7 +474,7 @@ vec2 rim_sky_way() {
 // on its own (it breathes with the fires), and `away` that much out of a low
 // sun or the moon, on its far side; as the night's own tone will show it
 // (`world_tone`, over all the canvas).
-vec3 rim_by_sky(vec3 c, float takes, float away) {
+vec3 rim_by_sky(vec3 c, vec3 by_day, float takes, float away) {
 	float moon = RIM_MOON_SHARE * light_rim * smoothstep(0.0, 0.7, sun.w);
 	float day = RIM_SUN_SHARE * sun_rim;
 	float low = smoothstep(0.6, 1.2, length(sun.xy));
@@ -423,23 +482,32 @@ vec3 rim_by_sky(vec3 c, float takes, float away) {
 		return away <= 0.0 ? vec3(0.0) : to_canvas(to_display(c) * mix(vec3(1.0), RIM_SHADE, away * max(day * low, moon))) - c;
 	}
 	vec3 tone = max(to_canvas(world_tone.rgb), vec3(0.05));
-	vec3 own = to_display(c);
+	vec3 own = to_display(by_day);
 	vec3 shown = to_display(c * tone);
 	shown = rim_paint(shown, own, mix(RIM_NOON, RIM_LOW, low), mix(RIM_NOON_DEEP, RIM_LOW_DEEP, low), takes, day * (rim_out.z < 1.5 ? 1.0 : max(low, RIM_NOON_IN)), mix(RIM_OWN_NOON, RIM_OWN, low));
-	shown = rim_paint(shown, own, mix(RIM_MOON, sky_glow.rgb, sky_glow.a), mix(RIM_MOON_DEEP, sky_glow.rgb * RIM_GLOW_DEEP, sky_glow.a), takes, moon, RIM_OWN);
+	vec3 silver = mix(own, vec3(dot(own, vec3(0.3, 0.59, 0.11))), RIM_SILVERS);
+	shown = rim_paint(shown, silver, mix(RIM_MOON, sky_glow.rgb, sky_glow.a), mix(RIM_MOON_DEEP, sky_glow.rgb * RIM_GLOW_DEEP, sky_glow.a), takes, moon, RIM_OWN_MOON);
 	shown = rim_paint(shown, own, RIM_ASH, RIM_ASH_DEEP, takes, RIM_MOON_SHARE * ash_rim * (0.8 + 0.2 * sin(world_time * 1.7)), RIM_OWN);
 	return to_canvas(shown) / tone - c;
 }
 
 // In fragment(), once RIM_FIND is done and COLOR is final.
 #ifdef FIGURE
+// Its colours by day, not as the night lifts them (`lifted`, its shader's):
+// the moon turned brown hair fair.
+#define RIM_DAY (COLOR.rgb - lifted)
+#define RIM_SILVERED 1.0
+#define RIM_HERE (rim_piece.z > 0.0 && rim_out.z >= 0.0)
 // How far on a figure's side away from `way` this texel is (none on one no
 // light rims: RIM_PLACE never ran).
 #define RIM_AWAY(way) (rim_piece.z <= 0.0 ? 0.0 : (RIM_OPEN(round(rim_step(way) * -2.0)) ? 1.0 : (RIM_OPEN(round(rim_step(way) * -4.0)) ? 0.5 : 0.0)))
 #else
+#define RIM_DAY COLOR.rgb
+#define RIM_SILVERED (rim_out.z < 1.5 ? 1.0 : 0.0)
+#define RIM_HERE (rim_out.z > 0.0)
 #define RIM_AWAY(way) 0.0
 #endif
-#define RIM_SKY float skies = light_rim * sun.w + sun_rim + ash_rim > 0.0 ? RIM_TAKES(rim_sky_way()) : 0.0; rim_moonlit = rim_out.z < 1.5 ? skies * clamp(sun.w, 0.0, 1.0) : 0.0; rim_sky = rim_by_sky(COLOR.rgb, skies, skies > 0.0 ? 0.0 : RIM_AWAY(rim_sky_way())); COLOR.rgb += rim_sky
+#define RIM_SKY float skies = light_rim * sun.w + sun_rim + ash_rim > 0.0 ? RIM_TAKES(rim_sky_way()) : 0.0; rim_moonlit = RIM_SILVERED * skies * clamp(sun.w, 0.0, 1.0); rim_sky = rim_by_sky(COLOR.rgb, RIM_DAY, skies, skies > 0.0 ? 0.0 : RIM_AWAY(rim_sky_way())); COLOR.rgb += rim_sky
 // As RIM_SKY, of a thing the night turns blue, so a lamp brings its own
 // colours back.
 #define MOONLIT_SKY vec3 by_day = COLOR.rgb; COLOR.rgb = moonlit_thing(by_day); RIM_SKY; rim_sky = COLOR.rgb - by_day
@@ -608,7 +676,7 @@ void light() {
 #endif
 	}
 #ifdef RELIEF_RIM
-	if (light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL && rim_out.z > 0.0) {
+	if (light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL && RIM_HERE) {
 		// Its line, down the side that faces it. A light lower on the screen
 		// stands in front, between us and what it lights: it lights the face,
 		// and little of the edge (a lamp's own lanterns took a ruled line along
