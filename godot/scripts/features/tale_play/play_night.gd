@@ -43,7 +43,7 @@ static func today(state: GameStateScript) -> bool:
 static func _free(state: GameStateScript) -> bool:
 	var day := Banquet.today(state)
 	return int(Banquet.coming(state).get("day", -1)) != day and int(Banquet.last(state).get("day", -1)) != day \
-		and not state.holdings.festival_on() and Banquet._free(day, state) == day
+		and not state.holdings.festival_on() and Banquet.free_from(day, state) == day
 
 
 ## Whether the doors are open and the house is in.

@@ -31,3 +31,4 @@ Each chapter plays once in its own way: none is a walk to a great foe any more, 
 | The keepsakes | `--seen maren_tam,maren_ingot,maren_oskar,maren_liane`, `--putup maren_tam`, `bowl` | `athome` |
 
 Their flows have the features' names in `tools/flows.d/`.
+- The sledge: `SledgeRun.gap` is how far behind Rimefang is; `GALLOPS`, `FINDS` and `TIRES` set the chase, and `test_sledge` holds who is caught.

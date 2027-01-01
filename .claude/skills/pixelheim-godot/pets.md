@@ -24,3 +24,4 @@ A new kind: its row in `pets.json`, its `pet_<kind>.py`, its script in `scripts/
 Balance: `alone fight hurt kill --foe <id> --role <role> --level <n> --pet kind:age:coat` prints `pethelped=`: a fifth of the fight or so, a third at the most, and a hero who only stands there still falls to a great foe.
 
 Harness: `--pet kind:age:coat[:name]` (several, the last beside the hero), `petgrows`, `petstroke`, `petdown`, `--egg <nights>`, `brought`. Report fields: `pet`, `pethelped`, `tracks`, `egg`.
+- `Pet._bides`: a cell where an animal waits by itself in a room. From the half-width `Pet.LARGE` a beast looks for a spot where it hides nobody; a person or a thing at hand goes before a pat.

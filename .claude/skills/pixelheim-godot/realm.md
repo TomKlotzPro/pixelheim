@@ -32,3 +32,4 @@ Balance of a great camp: `--sent <camp> battle hurt kill skilled --roll 0.12 --r
 A scene on the square needs `MarketDay.open` to give way to it, and gathers only villagers who pass `RevealScreen.comes`: a town redrawn that frame still holds the old ones.
 
 Harness: `--freed`, `--sent`, `--joined`, `battle`, `country`, `--country name:cloth:device`, `--epithet`, `--purse`, all with `--town-tier 4 --house-tier 4 --seen crowned,crown:king`. `--road <id>` brings a patrol, `--banquet <menu>:due` an evening at table. Report fields: `realm`, `posts`, `epithet`, `regard`, `road`.
+- A commission seen in the village is a row of `Yards.WORKS` by its id.

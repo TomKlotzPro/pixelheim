@@ -149,7 +149,7 @@ func _process(delta: float) -> void:
 	if step != "rolls":
 		return
 	var was := run.at()
-	var pace := world.player.moves._pace_now()
+	var pace := world.player.moves.pace_now()
 	for what in run.tick(delta, world.player.position, pace):
 		met.append(what)
 		_meets(what)

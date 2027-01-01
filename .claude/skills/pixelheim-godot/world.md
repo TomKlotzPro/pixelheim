@@ -134,7 +134,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 2. `opensAfter` names the main step or the quest it waits for. A side quest waits until the hero can finish it.
 3. Its objective's kind (`kill`, `deliver`, `deliverTo`, `craft`, `hunt`, `relics`, `escort`) tells `Bearing` where the arrow, the map and the journal lead. A new kind needs its lead there.
 4. What a taken delivery still lacks drops for sure (`Questing.still_asked`); a counter tags it and asks once before buying it (`SellTab._wanted`); a ware whose better twin waits in the pack goes on with E (`Trade.waiting`).
-5. What it asks for must lie this side of the gates then open.
+5. What it asks for must lie this side of the gates then open. What is handed over as it's taken is its `gives`.
 
 - The main story is `mainQuest`: chapters of steps, each met by what the save holds (`MainQuest`). A hero who ran ahead is never sent back. An errand among them is `optional`.
 - How its words are written, what its find says and what the village answers are in `story.md`.
@@ -144,7 +144,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - The world's time is steps walked: one step is a minute, a day 1,440 (`DayNight`). It stands still when the hero does. `Gathering.day_of(steps)` is the number of the day.
 - What comes round by the day is dealt from the day and a seed. Only what the hero did about it is saved.
 - Never use `hash("name:%d" % day)` as the throw: from one day to the next it moves by one, and deals the same for weeks. Hash an array, `hash([SEED, day])`, or seed a `RandomNumberGenerator`.
-- A pack of the night is a `spawns` row with `"hours": "night"`. It is stronger and pays better (`packs.night`), and never rises inside a lit lamp's ring (`Lamps.keeps_off`).
+- A pack of the night is a `spawns` row with `"hours": "night"`. It is stronger and pays better (`packs.night`), and never rises inside a lit lamp's ring (`Lamps.keeps_off`). Its home keeps 6.5 cells from folk (`test_night_packs`).
 - An event is a feature whose `every_second` watches the day or the hour: `features/lantern_night/` and `features/market_day/` show how. If it begins with the hero in the village, draw it again with `Passage.REDRAW`. None falls on the story's two nights.
 - The showers and the storms are worked out from the steps as well (`Weather`). Adding an air, and the limit on lightning, are in `land.md`.
 - Lamps, windows, sparrows and the herd follow `Weather.lamps_lit`: the night, or a storm where it rains.

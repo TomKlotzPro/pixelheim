@@ -42,7 +42,7 @@ static func menus(state: GameStateScript) -> Array:
 ## The day one signed for now is held on.
 static func evening(state: GameStateScript) -> int:
 	var minute := DayNight.minute_of(state.world.steps)
-	return _free(today(state) + int(minute >= LATE or minute < DayNight.MORNING_MINUTE), state)
+	return free_from(today(state) + int(minute >= LATE or minute < DayNight.MORNING_MINUTE), state)
 
 
 ## What keeps the hero from signing for `entry`, "" for nothing.
@@ -211,7 +211,7 @@ static func over(day: int, state: GameStateScript) -> bool:
 static func _signed(state: GameStateScript) -> Dictionary:
 	var kept := state.settlement.banquet
 	var entry := menu(kept.get("menu", ""))
-	return {} if entry.is_empty() else {"menu": entry, "day": _free(int(kept["day"]), state)}
+	return {} if entry.is_empty() else {"menu": entry, "day": free_from(int(kept["day"]), state)}
 
 
 ## The last one, held or gone by without the hero (its `plate`): the cook sleeps
@@ -230,7 +230,7 @@ static func _held_today(state: GameStateScript) -> Dictionary:
 
 ## The first evening from `day` on that nothing else has: the four gifts, a
 ## feast of the year or an age's, Lantern Night, a country's birth.
-static func _free(day: int, state: GameStateScript) -> int:
+static func free_from(day: int, state: GameStateScript) -> int:
 	var town := state.settlement
 	while int(town.house.get(FourGifts.EVENING, -1)) == day or int(Realm.country(town).get("day", -1)) == day \
 			or day * DayNight.DAY_CYCLE_STEPS + FROM - DayNight.MORNING_MINUTE < int(town.festival.get("until", 0)) \

@@ -35,7 +35,7 @@ class StubHero extends "res://test/bare_hero.gd":
 
 
 class StubMoves extends PlayerMoves:
-	func _pace_now() -> float:
+	func pace_now() -> float:
 		return SPEED
 
 	func _stride(_input: Vector2, _from: Vector2, _delta: float) -> void:

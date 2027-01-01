@@ -11,7 +11,6 @@ extends Screen
 ## Seconds from nine to the window opening; the lamp goes at ten past.
 const LENGTH := 51.0
 const NINE := 21 * 60
-const TEN_PAST := NINE + 10
 ## The middle of the view at rest (map pixels): the cart, the lamp and the window.
 const REST := Vector2(1580, 462)
 ## How far one can lean out of it, and how fast.
