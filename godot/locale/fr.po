@@ -19974,7 +19974,7 @@ msgstr "Appuyez sur {key:dodge} pour rouler hors de portée."
 
 #: assets/data/hints.json
 msgid "Press {key:interact} on open ground to set the load down, and on it to take it up again."
-msgstr "{key:interact} sur un sol libre pose la charge, et sur elle la reprend."
+msgstr "Posez la charge sur un sol libre avec {key:interact}, et reprenez-la de même."
 
 #: assets/data/hints.json
 msgid "Press {key:interact} to come down, {key:attack} to breathe fire."

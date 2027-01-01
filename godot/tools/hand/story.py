@@ -193,5 +193,5 @@ def beam_fallen():
 
 
 if __name__ == '__main__':
-    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'scale_sunk': done([scale_sunk(f) for f in range(24)], 35, under=[35, 84]), 'lamp_crooked': lamp_crooked(), 'tams_ladle': tams_ladle(), 'lianes_lantern': lianes_lantern(),
+    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'scale_sunk': done([scale_sunk(f) for f in range(24)], 35, under=[35, 84], over=True), 'lamp_crooked': lamp_crooked(), 'tams_ladle': tams_ladle(), 'lianes_lantern': lianes_lantern(),
                    'oskars_shield': oskars_shield(), 'marens_promise': marens_promise(), 'last_ingot': last_ingot(), 'beam_fallen': beam_fallen()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

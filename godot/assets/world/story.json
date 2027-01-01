@@ -6,7 +6,7 @@
   "lianes_lantern": {"at": [131, 0, 10, 15], "frames": 1, "foot": [5, 14]},
   "marens_promise": {"at": [155, 0, 18, 12], "frames": 1, "foot": [9, 11]},
   "oskars_shield": {"at": [141, 0, 14, 14], "frames": 1, "foot": [7, 13]},
-  "scale_sunk": {"at": [173, 0, 11, 10], "frames": 24, "foot": [17, 9], "under": [17, 39]},
+  "scale_sunk": {"at": [173, 0, 11, 10], "frames": 24, "foot": [17, 9], "under": [17, 39], "over": true},
   "scale_warm": {"at": [117, 0, 14, 17], "frames": 1, "foot": [7, 16]},
   "tams_ladle": {"at": [103, 0, 14, 18], "frames": 1, "foot": [5, 17]}
 }
