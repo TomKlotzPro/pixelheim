@@ -63,10 +63,9 @@ func _ready() -> void:
 	ground.score = bowls.score
 	ground.slate.queue_redraw()
 	# Theirs for the length of the game: no walk, no screen, no blow.
-	world.player.process_mode = Node.PROCESS_MODE_DISABLED
-	world.player.velocity = Vector2.ZERO
-	create_tween().tween_property(world.player, "position", ground.position + SPOT + Vector2(-4, -6), 0.45)
 	world.player.face(Vector2.RIGHT)
+	_hold_still.call_deferred()
+	create_tween().tween_property(world.player, "position", ground.position + SPOT + Vector2(-4, -6), 0.45)
 	_come(against, RIVAL)
 	_come(mate, MATE)
 	var middle := ground.position + ground.size() / 2.0
@@ -87,6 +86,15 @@ func _begins() -> void:
 
 
 var _late := 0
+
+
+## Once they are drawn turned to the ground.
+func _hold_still() -> void:
+	for _frame in 2:
+		await get_tree().process_frame
+	if is_inside_tree():
+		world.player.process_mode = Node.PROCESS_MODE_DISABLED
+		world.player.velocity = Vector2.ZERO
 
 
 func _exit_tree() -> void:

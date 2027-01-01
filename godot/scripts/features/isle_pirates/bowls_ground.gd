@@ -65,7 +65,8 @@ func lay(view: MapView, on: Rect2i, art: String, board: Vector2i, players: Array
 		_rack.append(ball)
 	view.actors.add_child(self)
 	if art == "court":
-		GameState.dialogue_closed.connect(_talked)
+		# After the answer given in it is kept (Talks).
+		GameState.dialogue_closed.connect(_talked, CONNECT_DEFERRED)
 		_dress()
 
 

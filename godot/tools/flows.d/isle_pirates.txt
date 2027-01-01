@@ -8,6 +8,6 @@ pirates-pig | --map offing --at 24,68 --day 3 --hour 11:00 --tale pirates:pig --
 # Both answers, and the last word of each.
 pirates-leave | --map offing --at 15,65 --day 3 --hour 11:00 --tale pirates:choose --talk-to pirate_agatha --keys e,wait,down,wait,e,wait,e,wait | tale=pirates:gift_leave.* open=none | travel story
 pirates-dig | --map offing --at 15,65 --day 3 --hour 11:00 --tale pirates:choose --talk-to pirate_agatha --keys e,wait,down,down,wait,e,wait,e,wait | tale=pirates:gift_dig.* open=none | travel story
-pirates-told | --map offing --at 15,65 --day 3 --hour 11:00 --tale pirates:gift_leave --talk-to pirate_agatha --keys e,wait,e,wait | tale=pirates:told open=none | travel story
+pirates-told | --map offing --at 15,65 --day 3 --hour 11:00 --tale pirates:choose=leave --talk-to pirate_agatha --keys e,wait,e,wait | tale=pirates:told open=none | travel story
 # The ground at home, whoever it is against walked over to it.
 pirates-home | --map town --town-tier 4 --at 145,37 --day 4 --hour 11:00 --tale pirates:told --bowls start:7,throw:100:30:0.5 | bowls=\w+.0/0.cups.0 | town travel
