@@ -69,7 +69,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 	var beside := world.folk.beside()
 	if not beside.is_empty():
 		var by: Dictionary = beside["npc"]
-		if Loads.row(id)["to"] not in [by["id"], by.get("who", "")]:
+		# Nobody is woken for it.
+		if Loads.row(id)["to"] not in [by["id"], by.get("who", "")] or by.has("lies_in"):
 			return false
 		_bring(world, id, beside)
 		return true
