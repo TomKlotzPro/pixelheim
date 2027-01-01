@@ -4,9 +4,9 @@ extends RefCounted
 ## What the hero wins (PIX-261, out of game_state.gd): a monster's fall
 ## (mastery, bounties, the garden, gold, drops, foraging), XP and the levels
 ## it makes, named hunts, cleared packs and the wilds waking, chests, gathering and fishing, what a fall costs, and the
-## boss slayer's edge. Apart from that edge, which lasts the session only, it
-## holds nothing of its own: it all lives in GameState's sections, reached
-## through `owner`.
+## boss slayer's edge. Apart from that edge and what is still to be shown, which
+## last the session only, it holds nothing of its own: it all lives in GameState's
+## sections, reached through `owner`.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
@@ -21,6 +21,8 @@ const SLAYER_SECONDS := 600.0
 const SLAYER_DAMAGE := 0.10
 ## Seconds of the edge still to run (0 without it).
 var slayer_left := 0.0
+## XP that came with thanks (Thanks.teach) and hasn't floated yet.
+var thanked_xp := 0
 
 
 func _init(state: GameStateScript) -> void:

@@ -108,6 +108,7 @@ func fund_work(work_id: String) -> String:
 		# A townsfolk's wish (PIX-642) is built overnight: kept by the day
 		# it was funded, it stands from the next morning.
 		owner.settlement.wishes[work_id] = Gathering.day_of(owner.world.steps)
+		Thanks.teach("wish", owner)
 	else:
 		# Kept with the projects, so a save from before them keeps the ages
 		# its tier had reached (done_projects).

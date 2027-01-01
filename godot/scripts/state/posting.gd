@@ -99,6 +99,7 @@ func deliver(npc_id: String) -> String:
 	var new_page := place != "" and not owner.post.stamps.has(place)
 	var reply := Post.hand_over(owner.post, String(entry["id"]))
 	Post.stamp(owner.post, String(entry["id"]), place, today())
+	Thanks.teach("letter", owner)
 	var paid: Array[String] = []
 	var tip := owner.pack.earn(int(entry.get("tip", 0)))
 	if tip > 0:

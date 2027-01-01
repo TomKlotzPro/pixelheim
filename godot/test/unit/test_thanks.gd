@@ -59,6 +59,27 @@ func test_the_small_work_is_kept_and_a_save_from_before_has_its_due() -> void:
 	assert_eq(Thanks.count(back.progression, back.settlement, back.post), 9)
 
 
+## What one does for people teaches too, whichever small work it is, and by the hero's
+## own level: nothing of what pays its XP already comes twice.
+func test_thanks_teach_the_hero() -> void:
+	state.hero.level = 8
+	state.hero.xp_to_next = HeroState.xp_to_next_for(8)
+	var share := Thanks.taught("load", 8)
+	assert_eq(share, roundi(HeroState.xp_to_next_for(8) * float(Text.doc("thanks")["teaches"])))
+	Thanks.give("load", state)
+	assert_eq([state.hero.xp, state.spoils.thanked_xp], [share, share])
+	Desk.rule(state, "bucket", "own")
+	assert_eq(state.hero.xp, 2 * share, "a quarrel settled")
+	state.post.bag.append("club_ola")
+	state.posting.deliver(Post.addressee(Post.piece("club_ola")))
+	assert_eq(state.hero.xp, 3 * share, "a letter carried")
+	watch_signals(state)
+	Thanks.give("hand", state, 40)
+	assert_gt(state.hero.level, 8)
+	assert_signal_emitted(state, "leveled_up")
+	assert_signal_emitted(state, "noted", "and the plate says so")
+
+
 func test_every_kind_has_its_worth_and_its_name() -> void:
 	var counted := Thanks.times(state.progression, state.settlement, state.post).keys() + Thanks.KEPT
 	assert_eq(Thanks.kinds().map(func(kind: Dictionary) -> String: return kind["id"]).filter(func(id: String) -> bool: return id not in counted), [])
