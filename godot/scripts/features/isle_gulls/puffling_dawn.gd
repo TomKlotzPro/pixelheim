@@ -113,7 +113,8 @@ func _say(which: String) -> void:
 		_words.text = said[which]
 	_keys.visible = flown.size() < many
 	_plate.reset_size()
-	_plate.position = Vector2(roundf((Touch.DESIGN.x - _plate.get_combined_minimum_size().x) / 2.0), 636)
+	# Below the water line, where one that touched it swims off.
+	_plate.position = Vector2(roundf((Touch.DESIGN.x - _plate.get_combined_minimum_size().x) / 2.0), 662)
 
 
 func _command(event: InputEvent) -> Callable:
