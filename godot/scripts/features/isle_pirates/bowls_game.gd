@@ -55,6 +55,8 @@ var _waits_for: Npc = null
 
 func _ready() -> void:
 	dice.randomize()
+	# After the world's: E is the game's now, and no cap says otherwise.
+	process_priority = 100
 	mate = Text.doc(BowlsGround.ART)["partner"] if ground.rows.size() > 3 else {}
 	bowls.met.connect(_heard)
 	bowls.new_end(ground.bed)
@@ -63,7 +65,7 @@ func _ready() -> void:
 	# Theirs for the length of the game: no walk, no screen, no blow.
 	world.player.process_mode = Node.PROCESS_MODE_DISABLED
 	world.player.velocity = Vector2.ZERO
-	world.player.create_tween().tween_property(world.player, "position", ground.position + SPOT + Vector2(-4, -6), 0.45)
+	create_tween().tween_property(world.player, "position", ground.position + SPOT + Vector2(-4, -6), 0.45)
 	world.player.face(Vector2.RIGHT)
 	_come(against, RIVAL)
 	_come(mate, MATE)
@@ -116,7 +118,7 @@ func leave() -> void:
 
 func _npc(row: Dictionary) -> Npc:
 	for node in get_tree().get_nodes_in_group("npcs") if is_inside_tree() and not row.is_empty() else []:
-		if (node as Npc).data.get("id", "") == row["id"]:
+		if (node as Npc).data.get("id", "") == row.get("id", "nobody"):
 			return node as Npc
 	return null
 
@@ -215,6 +217,7 @@ func _off(side: int, from: Vector2, down: Vector2, high: float) -> void:
 	_shown.append(ball)
 	_rolled = 0.0
 	phase = ROLLS
+	ground.chalk.queue_redraw()
 	Sound.play("whiff", true, 0.8, -6.0)
 
 
@@ -401,6 +404,7 @@ func _process(delta: float) -> void:
 			if _left <= 0.0:
 				_gets_away()
 	_draw_balls()
+	world.interaction.prompt.prompt_label.visible = false
 
 
 func _draw_balls() -> void:

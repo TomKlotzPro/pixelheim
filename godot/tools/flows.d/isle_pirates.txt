@@ -1,6 +1,6 @@
 # Port Slippers (features/isle_pirates): its flows, as in tools/flows.txt.
 # The balls taken up, a short game chosen, and the hero left alone to leave it: free again, nothing kept.
-pirates-plays | --map offing --at 13,67 --day 4 --hour 11:00 --walk u --keys e,wait,e,wait,e,wait,wait | bowls=pirate_\w+.0/0.cups.0 | travel
+pirates-plays | --map offing --at 13,67 --day 4 --hour 11:00 --keys e,wait,down,wait,e,wait,wait | bowls=pirate_\w+.0/0.cups.0 | travel
 pirates-leaves | --map offing --at 13,67 --day 4 --hour 11:00 --bowls start:7,throw:200:40:0.5,leave | bowls=pirate_\w+.-.cups.0 open=none | travel
 # Agatha asks once a game was played; the fifth piece makes the map whole.
 pirates-asked | --map offing --at 15,65 --day 3 --hour 11:00 --tale pirates --talk-to pirate_agatha --keys e,wait,down,wait,e,wait,e,wait | tale=pirates:hear.due open=none | travel story
