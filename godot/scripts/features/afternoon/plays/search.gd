@@ -4,7 +4,7 @@ extends AfternoonPlay
 ## Five eggs in Ana's flowers: what shows of each is little and white, the hen
 ## clucks the quicker the nearer one is, and E picks it up.
 
-const WHERE := [Vector2(13, 18), Vector2(16, 17), Vector2(14, 15), Vector2(17, 14), Vector2(14, 20), Vector2(10, 20), Vector2(9, 17), Vector2(17, 20), Vector2(8, 21)]
+const WHERE := [Vector2(13, 16), Vector2(15, 17), Vector2(16, 14), Vector2(14, 14.6), Vector2(17, 16), Vector2(8, 16), Vector2(11, 17), Vector2(9, 12), Vector2(17, 12), Vector2(10, 18)]
 const EGGS := 5
 const REACH := 20.0
 const WARM := 56.0

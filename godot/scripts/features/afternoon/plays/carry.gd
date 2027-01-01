@@ -18,7 +18,13 @@ var _given := false
 
 
 func _begin() -> void:
-	bowl = thing("soup", hero())
+	# Over their head: carried before them, a lane's people hid it.
+	bowl = Node2D.new()
+	var sprite := WorldArt.sprite("afternoon", "soup")
+	sprite.name = "sprite"
+	bowl.add_child(sprite)
+	bowl.z_index = 20
+	world.player.add_child(bowl)
 	_last = hero()
 	world.player.carrying = bowl
 	world.player.carry_pace = 0.82
@@ -26,8 +32,13 @@ func _begin() -> void:
 
 
 func _hands_free() -> void:
+	bowl.queue_free()
 	world.player.carrying = null
 	world.player.carry_pace = 1.0
+
+
+func lead() -> Dictionary:
+	return Bearing.at_place(row["title"], Text.t("Bring Bram his soup, on the square"), "town", Vector2i(TO))
 
 
 func centre() -> Vector2:
@@ -38,11 +49,10 @@ func _tick(delta: float) -> void:
 	# (Over the door's step, or back in at it: the soup stays in the village.)
 	var now := (hero() - _last) / delta
 	_last = hero()
-	sway = maxf(0.0, sway - 1.15 * delta) + (now - _was).length() / 190.0
+	sway = maxf(0.0, sway - 1.15 * delta) + (now - _was).length() / 95.0
 	_was = now
-	bowl.position = hero() + Vector2(0, 1)
 	var sprite := bowl.get_node("sprite") as Sprite2D
-	sprite.position = Vector2(roundf(sin(clock * 11.0) * minf(sway, 1.0) * 2.0), -33)
+	sprite.position = Vector2(roundf(sin(clock * 11.0) * minf(sway, 1.0) * 2.0), -25)
 	sprite.texture = WorldArt.texture("afternoon", "soup", ceili(left / 3.0))
 	if sway > SWAY and left > 0:
 		sway = 0.35
@@ -62,11 +72,14 @@ func _spill() -> void:
 	drop.polygon = PackedVector2Array([Vector2(-3, 0), Vector2(-1, -1), Vector2(3, -1), Vector2(4, 0), Vector2(2, 1), Vector2(-2, 1)])
 	drop.color = Color("c9863a")
 	drop.position = hero() + Vector2(5, 7)
-	drop.z_index = -1
-	world.view.add_child(drop)
+	world.view.ground.add_child(drop)
 	tree_exiting.connect(drop.queue_free)
 
 
 func _bot() -> void:
-	# Gently off, and the corners wide: the harness walks at an even pace.
-	walk_to(at(TO.x, TO.y), 20.0)
+	# Down the east of the square, clear of whoever stands by the fountain.
+	if hero().y < at(0, 30).y and not has_meta("round"):
+		if walk_to(at(45, 31), 20.0):
+			set_meta("round", true)
+	else:
+		walk_to(at(TO.x, TO.y), 20.0)

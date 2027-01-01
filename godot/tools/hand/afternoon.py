@@ -41,7 +41,7 @@ def goose(pose, i):
 def rolling(i):
     """A whole cheese on its rim: its rind, its holes and the band the mayor tied round it, turning."""
     c, yy, xx = canvas(20, 20)
-    ball(c, 9.5, 9.5, 7.5, 7.5, 'straw', (5, 4, 3, 2))
+    ball(c, 9.5, 9.5, 7.5, 7.5, 'straw', (4, 3, 3, 2))
     rim = ellipse(20, 20, 9.5, 9.5, 7.5, 7.5) & ~ellipse(20, 20, 9.5, 9.5, 5.9, 5.9)
     c.fill(rim & (xx + yy > 17), 'straw', 2)
     turn = i * 45
@@ -104,11 +104,14 @@ def paper(i):
 def egg(i):
     """An egg where no egg should be: little of it shows."""
     c, yy, xx = canvas(14, 14)
-    ball(c, 6.5, 8, 3.4, 4, 'ivory', (5, 5, 4, 3))
-    ink(c)
-    if i == 0:
-        for x in (3, 5, 8, 10):
-            tuft(c, x, 12, 2)
+    m = ellipse(14, 14, 6.5, 8, 2.9, 2.4) | ellipse(14, 14, 7.2, 7.4, 2.4, 2.1)
+    c.fill(m, 'cream' if 'cream' in RAMP else 'ivory', 4); c.fill(m & (xx + yy < 13), 'ivory', 5); c.fill(m & (yy > 8), 'ivory', 2)
+    if i:
+        ink(c)
+    else:                                                     # lying in the grass, a few blades over it
+        for x, top in ((3, 7), (4, 9), (6, 8), (9, 7), (10, 9)):
+            c.line(x, top, x, 11, C('leaf', 2 if x % 2 else 3))
+        c.rect(3, 11, 10, 11, C('leaf', 1))
     return c
 
 

@@ -27,7 +27,15 @@ var _cheer := 0
 
 
 func _ready() -> void:
+	# No "!" over those who are in it.
+	_marked(false)
+	tree_exiting.connect(_marked.bind(true))
 	_begin()
+
+
+func _marked(shown: bool) -> void:
+	for who: Npc in folk() if world.is_inside_tree() else []:
+		who.unmarked = not shown
 
 
 func _physics_process(delta: float) -> void:
@@ -35,6 +43,9 @@ func _physics_process(delta: float) -> void:
 		return
 	clock += delta
 	_cheered -= delta
+	# (Whoever walks up later too.)
+	if Engine.get_physics_frames() % 30 == 0:
+		_marked(false)
 	_tick(delta)
 	if over:
 		return
@@ -69,6 +80,11 @@ func target() -> Rect2:
 ## Where it goes on, for whoever walks off.
 func centre() -> Vector2:
 	return at(int(row["at"][0]), int(row["at"][1]))
+
+
+## Where the Next line leads meanwhile, {} for where it did.
+func lead() -> Dictionary:
+	return {}
 
 
 func end(grade: int) -> void:

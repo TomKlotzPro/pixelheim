@@ -33,6 +33,13 @@ func _begin() -> void:
 		shape.position = Vector2(0, -3)
 		body.add_child(shape)
 		barrel.add_child(body)
+		world.map.covered[Vector2i(spot)] = true
+	# Bram goes round them.
+	world.folk._ground_of = null
+	tree_exiting.connect(func() -> void:
+		for spot: Vector2 in STANDS:
+			world.map.covered.erase(Vector2i(spot))
+		world.folk._ground_of = null)
 
 
 func _near() -> int:

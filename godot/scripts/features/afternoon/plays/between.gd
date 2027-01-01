@@ -5,10 +5,10 @@ extends AfternoonPlay
 ## other, she puts her neck down (one sees whom she means), and runs at them.
 ## Stood in her way, she stops short, and salutes.
 
-const POST := Vector2(122, 21.6)
-const COMES := [Vector2(114, 22.6), Vector2(122, 28), Vector2(115, 26), Vector2(129, 24.5), Vector2(114, 21.6)]
+const POST := Vector2(121.5, 24.6)
+const COMES := [Vector2(112, 26.6), Vector2(121.5, 30.5), Vector2(112, 28.2), Vector2(127, 29.3), Vector2(112, 26.6)]
 const WHO := ["crowd_reader", "crowd_shawl", "crowd_carrier", "crowd_elder", "crowd_grey"]
-const BELL := Vector2(131, 20.6)
+const BELL := Vector2(121.5, 21.4)
 const WARNS := 1.5
 const RUNS := 118.0
 const REACH := 15.0
@@ -24,6 +24,11 @@ var _from := Vector2.ZERO
 
 
 func _begin() -> void:
+	# She has left her post by the door for the day.
+	for posted: Node in world.view.actors.get_children():
+		if posted is Node2D and not posted is Npc and posted != world.player and posted.position.distance_to(at(122, 19) + Vector2(0, 8)) < 14.0:
+			posted.hide()
+			tree_exiting.connect(posted.show)
 	goose = beast(["goose_stand", "goose_walk", "goose_honk", "goose_low"], at(POST.x, POST.y), 9.0)
 	_next()
 
@@ -53,8 +58,8 @@ func _tick(delta: float) -> void:
 	match _state:
 		"comes":
 			_home(mine, delta)
-			visitor.go(at(BELL.x, BELL.y), 30.0, delta)
-			if visitor.position.distance_to(mine) < 66.0 and goose.position.distance_to(mine) < 4.0 and _since > 1.0:
+			visitor.go(mine, 46.0, delta)
+			if visitor.position.distance_to(mine) < 92.0 and goose.position.distance_to(mine) < 4.0 and _since > 1.0:
 				Sound.play("goose", false, 0.8)
 				_go("warns")
 		"warns":
@@ -71,7 +76,7 @@ func _tick(delta: float) -> void:
 				saved += 1
 				Sound.play("goose", false, 1.1)
 				show_as(goose, "goose_honk", to.x < 0.0)
-				say(["...Majesty.", "Honk.", "Honk?", "(She salutes.)", "Honk, honk."][_turn - 1] if _turn <= 5 else "", goose.position + Vector2(0, -38))
+				say([Text.t("...Majesty."), Text.t("Honk."), Text.t("Honk?"), Text.t("(She salutes.)"), Text.t("Honk, honk.")][_turn - 1] if _turn <= 5 else "", goose.position + Vector2(0, -38))
 				cheer()
 				_go("leaves")
 			elif to.length() < 11.0:
@@ -106,4 +111,4 @@ func _home(mine: Vector2, delta: float) -> void:
 
 
 func _bot() -> void:
-	walk_to(goose.position.lerp(visitor.position, 0.5) if _state in ["warns", "runs"] else at(POST.x, POST.y + 2.0), 5.0)
+	walk_to(goose.position.lerp(visitor.position, 0.5) if _state in ["warns", "runs"] else at(POST.x - 1.5, POST.y + 1.5), 5.0)

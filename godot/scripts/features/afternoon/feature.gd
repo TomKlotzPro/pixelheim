@@ -136,6 +136,11 @@ static func _door(world: World, who: Dictionary, spot: Vector2i) -> Vector2i:
 	return Vector2i(40, 20)
 
 
+func lead(world: World) -> Dictionary:
+	var play := play_of(world)
+	return play.lead() if play != null and not play.over else {}
+
+
 # --- E --------------------------------------------------------------------------
 
 func prompt_at(world: World, _cell: Vector2i) -> Variant:
@@ -272,10 +277,12 @@ func step_afternoon(h: Harness) -> void:
 	await h.get_tree().create_timer(1.2).timeout
 	var play := start(h.world, "court:" + asked[0], "bot" in asked)
 	if "bot" in asked:
-		var till := GameClock.played() + 110.0
+		var till := GameClock.played() + 130.0
+		Engine.time_scale = 3.0
 		while is_instance_valid(play) and not play.over and GameClock.played() < till:
 			await h.get_tree().physics_frame
-		await h.get_tree().create_timer(2.0).timeout
+		await h.get_tree().create_timer(2.5).timeout
+		Engine.time_scale = 1.0
 
 
 # --- The report's fields, by name ---------------------------------------------

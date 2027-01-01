@@ -32,9 +32,9 @@
     "court:goose:guard": {
       "title": "The goose on duty",
       "step": "Stand between the goose and the visitors",
-      "at": [121, 22],
+      "at": [121, 27],
       "do": "between",
-      "folk": [{"who": "kid_pip", "x": 119, "y": 21, "face": "right"}, {"who": "kid_nell", "x": 118, "y": 22, "face": "right"}],
+      "folk": [{"who": "kid_pip", "x": 124, "y": 26, "face": "left"}, {"who": "kid_nell", "x": 125, "y": 27, "face": "left"}],
       "lines": [
         "It's her first day! She's guarding the castle. Against everybody.",
         "They only want to ring the bell. Stand in the way when she puts her head down!"
@@ -57,13 +57,13 @@
     "court:taster:cheese": {
       "title": "The cheese must be judged",
       "step": "Judge the three cheeses on the square",
-      "at": [40, 31],
+      "at": [41, 32],
       "do": "pick",
       "folk": [
-        {"who": "villager_bram", "x": 40, "y": 31, "face": "down"},
-        {"who": "villager_ana", "x": 36, "y": 30, "face": "right"},
-        {"who": "perrine", "x": 44, "y": 30, "face": "left"},
-        {"who": "settler_tomas", "x": 45, "y": 32, "face": "left"}
+        {"who": "villager_bram", "x": 42, "y": 32, "face": "left"},
+        {"who": "villager_ana", "x": 36, "y": 31, "face": "right"},
+        {"who": "perrine", "x": 43, "y": 28, "face": "down"},
+        {"who": "settler_tomas", "x": 37, "y": 33, "face": "up"}
       ],
       "lines": [
         "Three cheeses, Majesty. One's a masterpiece. I taste, you judge. I'm not allowed to SAY which. It's the rules.",
@@ -116,9 +116,9 @@
     "court:eggs:yours": {
       "title": "The eggs are out there",
       "step": "Find the eggs in Ana's flowers",
-      "at": [15, 20],
+      "at": [10, 14],
       "do": "search",
-      "folk": [{"who": "villager_ana", "x": 14, "y": 20, "face": "down"}, {"who": "settler_tomas", "x": 17, "y": 20, "face": "left"}],
+      "folk": [{"who": "villager_ana", "x": 10, "y": 13, "face": "down"}, {"who": "settler_tomas", "x": 9, "y": 14, "face": "right"}],
       "lines": [
         "You said they're mine. Well, she's laid five, and she won't tell me where. Majesty, you've younger knees.",
         "(Behind her, loudly.) I'm only here to count."
@@ -132,7 +132,7 @@
         "Five, like picking your own pockets! ...Tomas, stop clapping. It's my cake."
       ],
       "missed": "Ana and Tomas looked for the eggs together until seven. They found four, and an argument.",
-      "trace": {"family": "things", "piece": "basket", "x": 18, "y": 20},
+      "trace": {"family": "things", "piece": "basket", "x": 10, "y": 16},
       "talk": {
         "villager_ana": "The cake's done. Five eggs. I've cut Tomas the big piece, so he knows what he's lost.",
         "settler_tomas": "My eggs, her flowers, her cake, my plate. I've stopped keeping count."
@@ -203,7 +203,7 @@
         {"who": "villager_bram", "x": 92, "y": 22, "face": "right"},
         {"who": "prudence", "x": 97, "y": 24, "face": "up"},
         {"who": "osmund", "x": 104, "y": 24, "face": "up"},
-        {"who": "auberon", "x": 106, "y": 18, "face": "down"}
+        {"who": "auberon", "x": 108, "y": 23, "face": "left"}
       ],
       "lines": [
         "The tax is in, Majesty! One cheese from every house. Auberon stacked them. Round ones. On a slope.",
@@ -232,7 +232,7 @@
       "folk": [
         {"who": "shrine_keeper", "x": 13, "y": 11, "face": "right"},
         {"who": "villager_ana", "x": 27, "y": 13, "face": "up"},
-        {"who": "settler_fenn", "x": 37, "y": 13, "face": "up"}
+        {"who": "settler_fenn", "x": 34, "y": 13, "face": "up"}
       ],
       "lines": [
         "Nobody has owned up. But four men have sore backs today. That's how one knows. They asked who'd hold the rope.",
@@ -281,11 +281,11 @@
     "court:anvil:mattress": {
       "title": "Hilda has found the mattress",
       "step": "Strike the anvil with Hilda",
-      "at": [60, 18],
+      "at": [62, 18],
       "do": "beat",
       "folk": [
-        {"who": "smith", "x": 63, "y": 17, "face": "left"},
-        {"who": "alchemist_vex", "x": 58, "y": 18, "face": "right"},
+        {"who": "smith", "x": 63, "y": 16, "face": "left"},
+        {"who": "alchemist_vex", "x": 61, "y": 20, "face": "up"},
         {"who": "settler_fenn", "x": 65, "y": 19, "face": "left"}
       ],
       "lines": [
@@ -310,12 +310,12 @@
     "court:anvil:strings": {
       "title": "The bottles have something to say",
       "step": "Play Vex's bottles by the cottage",
-      "at": [28, 17],
+      "at": [30, 16],
       "do": "tune",
       "folk": [
-        {"who": "alchemist_vex", "x": 27, "y": 16, "face": "right"},
-        {"who": "settler_loras", "x": 32, "y": 17, "face": "left"},
-        {"who": "settler_mira", "x": 25, "y": 17, "face": "right"}
+        {"who": "alchemist_vex", "x": 32, "y": 15, "face": "left"},
+        {"who": "settler_loras", "x": 32, "y": 18, "face": "up"},
+        {"who": "settler_mira", "x": 34, "y": 16, "face": "left"}
       ],
       "lines": [
         "They rang all morning, child. By noon it was nearly a tune. Hilda's very upset. She's musical.",
@@ -407,12 +407,12 @@
     "court:song:lullaby": {
       "title": "Nobody is asleep",
       "step": "See how the lullabies are going",
-      "at": [51, 14],
+      "at": [49, 13],
       "do": "word",
       "folk": [
-        {"who": "settler_loras", "x": 51, "y": 14, "face": "down"},
-        {"who": "innkeeper", "x": 53, "y": 14, "face": "left"},
-        {"who": "settler_serra", "x": 48, "y": 14, "face": "right"}
+        {"who": "settler_loras", "x": 49, "y": 13, "face": "down"},
+        {"who": "innkeeper", "x": 51, "y": 12, "face": "left"},
+        {"who": "settler_serra", "x": 47, "y": 14, "face": "right"}
       ],
       "lines": [
         "I've been trying the lullabies out. By daylight. On Serra. She's asleep, standing up. Farmers can.",

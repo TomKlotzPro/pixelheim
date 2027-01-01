@@ -6,10 +6,10 @@ extends AfternoonPlay
 ## tunes, a note longer each time.
 
 const LINE := Vector2(28, 15)
-## Each bottle's place along the line, from its middle, and its note.
-const BOTTLES := [-20.0, -13.0, -6.0, 2.0, 10.0, 17.0]
+## Each bottle's note; those played, and their place from the line's middle.
 const NOTES := [0.75, 0.84, 1.0, 1.12, 1.26, 1.5]
 const USED := [0, 2, 4, 5]
+const SPOTS := [-19.0, -6.0, 7.0, 18.0]
 const TUNES := [[1, 2], [0, 2, 1], [3, 1, 2, 0]]
 const GLASS := [Color("7fa35a"), Color("d0637a"), Color("e0a13f"), Color("6f8ee0"), Color("5fc4c0"), Color("a98ae0")]
 
@@ -31,7 +31,7 @@ func notes() -> Array:
 
 
 func _spot(note: int) -> Vector2:
-	return middle + Vector2(lerpf(-27.0, 27.0, note / 3.0), 0)
+	return middle + Vector2(SPOTS[note], 0)
 
 
 func _tick(delta: float) -> void:
@@ -66,7 +66,11 @@ func _ring(note: int, how: float) -> void:
 func _under() -> int:
 	if hero().y < middle.y - 8.0 or hero().y > middle.y + 30.0 or absf(hero().x - middle.x) > 38.0:
 		return -1
-	return clampi(roundi((hero().x - middle.x + 27.0) / 18.0), 0, 3)
+	var best := 0
+	for note in SPOTS.size():
+		if absf(hero().x - _spot(note).x) < absf(hero().x - _spot(best).x):
+			best = note
+	return best
 
 
 func target() -> Rect2:
