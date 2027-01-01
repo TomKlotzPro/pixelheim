@@ -44690,7 +44690,7 @@ msgstr "répondre"
 
 #: scripts/dialogue_box.gd
 msgid "leave"
-msgstr "Échap  quitter"
+msgstr "quitter"
 
 #: scripts/dialogue_box.gd
 msgid "not yet"
@@ -45706,7 +45706,7 @@ msgstr "regarder autour"
 
 #: scripts/features/tale_lamp/lamp_watch.gd
 msgid "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"
-msgstr "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  regarder autour      Esc  partir"
+msgstr "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  regarder autour      Échap  partir"
 
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."
