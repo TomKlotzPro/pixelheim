@@ -104,3 +104,29 @@ func test_what_the_hand_made_and_found_is_in_the_save() -> void:
 	assert_eq(Trades.best("smithing", "craft_reed_buckler", back.hero), Afternoons.GOOD)
 	assert_eq(Trades.finds("mining", back.hero), ["fern"])
 	assert_eq(InventoryState.gear_name(back.pack.gear[-1]), "Pas Si Vite")
+
+
+## The steps are tales (Tales) whoever teaches the trade has at any time.
+func test_a_lesson_is_offered_beside_the_days_tale_and_ends_in_a_step() -> void:
+	Tales.forget()
+	Tales.all().assign([
+		{"id": "last_bucket", "title": "The Day's", "who": "smith", "order": 1, "beats": [{"id": "ask", "do": "talk", "with": "smith", "lines": ["A tale."]}], "kept": "Told."},
+		{"id": "lamp", "title": "The Ploughshare", "who": "smith", "order": 2, "trade": {"id": "smithing", "step": 1}, "kept": "Told.", "beats": [
+			{"id": "ask", "do": "talk", "with": "smith", "lines": ["Make one."], "choices": [{"id": "yes", "label": "Yes", "line": "Good.", "to": "back"}, {"id": "later", "label": "Later", "line": "Hm.", "to": ""}]},
+			{"id": "back", "do": "talk", "with": "smith", "text": "Show it", "lines": ["It'll do."]}]},
+	] as Array[Dictionary])
+	state.settlement.town_tier = 1
+	state.progression.prologue = Prologue.DONE
+	state.world.steps = 3 * 1440.0
+	assert_eq(Tales.offered(state), "last_bucket", "a lesson is never the day's tale")
+	assert_eq(Tales.word("smith", state)["tale"], "lamp", "but is the first thing its teacher has")
+	Tales.choose("lamp", "ask", "later", state)
+	assert_eq(Tales.lesson("smith", state), "", "not asked twice of a day")
+	state.world.steps = 4 * 1440.0
+	assert_eq([Tales.lesson("smith", state), Tales.mark_for("smith", state)], ["lamp", ""], "theirs still, and waved about no more")
+	Tales.choose("lamp", "ask", "yes", state)
+	watch_signals(state)
+	Tales.go_on("lamp", state)
+	assert_eq(Trades.step("smithing", state.hero), Trades.APPRENTICE)
+	assert_signal_emitted(state, "message")
+	Tales.forget()

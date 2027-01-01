@@ -136,10 +136,23 @@ static func offered(state: GameStateScript) -> String:
 		if int(tale.get("begun", tale.get("asked", -1))) >= _today(state):
 			return ""
 	var waiting := all().filter(func(tale: Dictionary) -> bool:
-		return held in ["", tale["id"]] and not begun(tale["id"], state) and _met(tale["id"], tale.get("when", []), state))
+		return held in ["", tale["id"]] and not tale.has("trade") and not begun(tale["id"], state) and _met(tale["id"], tale.get("when", []), state))
 	var turn := func(tale: Dictionary) -> Array: return [_record(tale["id"], state).get("asked", -1), tale["order"], tale["id"]]
 	waiting.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return turn.call(a) < turn.call(b))
 	return waiting[0]["id"] if not waiting.is_empty() else ""
+
+
+## The next piece whoever teaches a trade would have the hero make (a tale's `trade`:
+## {id, step}), "" for none: theirs at any time, beside the one tale of the day, and
+## not asked twice of a day.
+static func lesson(npc_id: String, state: GameStateScript) -> String:
+	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
+		return ""
+	for tale: Dictionary in all():
+		if tale.has("trade") and tale["who"] == npc_id and not begun(tale["id"], state) and int(_record(tale["id"], state).get("asked", -1)) < _today(state) \
+				and Trades.is_open(tale["trade"]["id"]) and _met(tale["id"], tale.get("when", []), state):
+			return tale["id"]
+	return ""
 
 
 ## Whoever a tale under way may have need of today: those its beat is with, its
@@ -188,7 +201,10 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 		state.mark_seen(KEY + id)
 		if state.progression.tracked == KEY + id:
 			state.progression.tracked = ""
-		state.message.emit(state.questing.pay(by_id(id).get("reward", {}), Text.t("Story told: %s.") % by_id(id)["title"]))
+		var lifts: Dictionary = by_id(id).get("trade", {})
+		if not lifts.is_empty():
+			Trades.lift(lifts["id"], int(lifts["step"]), state.hero)
+		state.message.emit(state.questing.pay(by_id(id).get("reward", {}), Text.t("Story told: %s.") % by_id(id)["title"] if lifts.is_empty() else Trades.raised(lifts)))
 
 
 ## The `answer` given at beat `beat_id`: kept, and on to where it leads. One whose
@@ -235,7 +251,9 @@ static func keep(id: String, key: String, value: Variant, state: GameStateScript
 ## only offered), else "talk" (what they say of one meanwhile), else "after" (of one
 ## that is told: one of its lines a day, in turn).
 static func word(npc_id: String, state: GameStateScript) -> Dictionary:
-	var fresh := offered(state)
+	var fresh := lesson(npc_id, state)
+	if fresh == "":
+		fresh = offered(state)
 	var own := all().filter(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty())
 	if fresh != "" and by_id(fresh)["beats"][0]["with"] == npc_id and _open(fresh, by_id(fresh)["beats"][0], state):
 		own.append(by_id(fresh))
@@ -268,7 +286,8 @@ static func mark_for(npc_id: String, state: GameStateScript) -> String:
 		return ""
 	var said := word(npc_id, state)
 	if said.get("fresh", false):
-		return "offer"
+		# A lesson put off once is no longer waved about: they still have it.
+		return "offer" if not by_id(said["tale"]).has("trade") or not _record(said["tale"], state).has("asked") else ""
 	return "ready" if all().any(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty()) else ""
 
 

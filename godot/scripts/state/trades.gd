@@ -43,6 +43,11 @@ static func step_name(at: int) -> String:
 	return Text.doc("trades")["steps"][at]
 
 
+## The plate's words as a step is given (a tale's `trade`).
+static func raised(given: Dictionary) -> String:
+	return Text.t("%s: %s") % [by_id(given["id"])["name"], step_name(int(given["step"]))]
+
+
 ## Trade `id` raised to step `to`, never lowered.
 static func lift(id: String, to: int, hero: HeroState) -> void:
 	var job: Dictionary = hero.jobs.get_or_add(id, {"level": 1, "xp": 0})
