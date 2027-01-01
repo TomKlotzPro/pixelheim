@@ -1,18 +1,25 @@
 extends Feature
 ## areas: town story quest rooms +homes*
-## Old Hessa's tale in the world (Hessa): the grey on the shoulders of whoever is
-## cross, what they say and what the hero answers, the grudge's flight from one to
-## the next and then onto the hero, and, once the tale is told, the jar in the
-## cellar that takes one of the hero's own. What stands there is HessaLayer's. The
+## Old Hessa's tale in the world (Hessa): the small cloud over whoever is cross, what
+## they say and what the hero answers, the grudge's flight from one to the next and
+## then onto the hero, and, once the tale is told, the jar in the cellar that takes one
+## of the hero's own. What stands there is HessaLayer's. The
 ## report's sulks= and jar=; the flows are in tools/flows.d/tale_hessa.txt.
 
 const SULK := "sulk"
-## Where it sits, from the middle of whoever has it: the shoulder, clear of a face.
-const SHOULDER := Vector2(10, -11)
 const BUCKET := "bucket_red"
-## And what the other hand carries, by its foot.
+## What the hero's hand carries, by its foot.
 const HAND := Vector2(-9, 8)
-const FLIGHT_S := 1.3
+## It hangs there a moment, seen off, then is gone, so far.
+const HANGS_S := 0.7
+const FLIGHT_S := 1.9
+const FLIES := 210.0
+## The hero it has settled on grumbles so often.
+const GRUMBLES_S := 9
+
+## Whom the hero came to for something else than their temper, till a step away.
+var _aside := ""
+var _grumbled := 0
 
 
 func layers() -> Dictionary[String, MapLayer]:
@@ -30,9 +37,16 @@ func flags_after() -> String:
 
 func every_second(world: World) -> void:
 	_dress(world)
+	if not Hessa.on_hero(GameState) or world.foes.in_fight() or Screen.holds() > 0:
+		return
+	_grumbled += 1
+	if _grumbled % GRUMBLES_S == 0:
+		var grumbles: Array = Tales.by_id(Hessa.ID)["grumbles"]
+		world.fx.say(grumbles[_grumbled / GRUMBLES_S % grumbles.size()], world.player.position + Player.OVER - Vector2(0, 14))
 
 
 func stepped(world: World) -> void:
+	_aside = ""
 	_dress(world)
 
 
@@ -41,32 +55,47 @@ func stepped(world: World) -> void:
 func _dress(world: World) -> void:
 	if not Hessa.cross(GameState).is_empty() and Tales.kept(Hessa.ID, "seek", GameState, "") == "":
 		Hessa.seek(GameState)
-		# Said yes to: the arrow goes from one to the next of them.
-		if Tales.at(Hessa.ID, "first", GameState):
-			GameState.progression.tracked = Tales.KEY + Hessa.ID
 	if world.view == null or world.view.actors == null:
 		return
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		_wear(villager, not villager.away and not villager.lying() and not Hessa.sulks(villager.data["id"], GameState).is_empty())
+		# The bucket given back, he is where the scene left him.
+		if villager.data["id"] == "settler_tomas" and world.map.id == "town" and Tales.told_today(Hessa.ID, GameState) and villager.gather_at == Npc.NOWHERE and not Hessa.visit("settler_tomas", GameState).is_empty():
+			villager.gather_at = Hessa.BESIDE
+			villager.rest_face = "left"
+			villager.place_at(Hessa.BESIDE)
 	_wear(world.player, Hessa.on_hero(GameState))
 	_carry(world.player, Tales.beat(Hessa.ID, GameState).get("id", "") == "back")
 	HessaLayer.refresh(world.view)
+
+
+## Over the head of `who`, at the highest it goes, so it never bobs with them.
+static func _over(who: Node2D) -> Vector2:
+	var drawn: AnimatedSprite2D = who.get("sprite")
+	return Vector2(0, floorf(Ink.crown(drawn.sprite_frames, [Figures.pick(drawn.sprite_frames, "walk", "down")], drawn.position, drawn.scale)) - 1.0)
 
 
 static func _wear(who: Node2D, grey: bool) -> void:
 	var there := who.get_node_or_null(SULK)
 	if grey and there == null:
 		var sulk := _sulk()
-		sulk.position = SHOULDER
+		sulk.position = _over(who)
 		who.add_child(sulk)
+		# In the place of their mark.
+		if who is Npc:
+			(who as Npc).unmarked = true
 	elif not grey and there != null:
+		if who is Npc:
+			(who as Npc).unmarked = false
+			if who.data["id"] == "alchemist_vex":
+				there.modulate = Color(0.72, 1.0, 0.7)
 		# Let go of, it goes up like steam.
 		there.name = "gone"
 		if GameState.settings.reduce_motion:
 			there.queue_free()
 			return
 		var steam := there.create_tween()
-		steam.tween_property(there, "position:y", SHOULDER.y - 16.0, 0.9)
+		steam.tween_property(there, "position:y", there.position.y - 16.0, 0.9)
 		steam.parallel().tween_property(there, "modulate:a", 0.0, 0.9)
 		steam.tween_callback(there.queue_free)
 
@@ -107,13 +136,17 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if beside.is_empty():
 		return false
 	var who := Hessa.sulks(beside["npc"]["id"], GameState)
-	if who.is_empty() or _wanted(who["id"]):
+	if who.is_empty() or _wanted(who["id"]) or _aside == who["id"]:
 		return false
 	var box := DialogueBox.new()
 	box.npc = (beside["npc"] as Dictionary).merged({"id": "tale", "lines": who["lines"]}, true)
-	box.choices = [Text.t("That isn't yours to be cross about"), Text.t("Fair enough. I'd be cross too")]
-	box.replies = [who["told"], who["nodded"]]
+	box.choices = [Text.t("That grudge is somebody else's"), Text.t("Fair enough. I'd be cross too"), Text.t("I came about something else")]
+	box.replies = [who["told"], who["nodded"], ""]
 	box.on_choice = func(index: int) -> void:
+		if index == 2:
+			_aside = who["id"]
+			GameState.dialogue_closed.connect(func(_who: String) -> void: world.interaction.interact.call_deferred(), CONNECT_ONE_SHOT)
+			return
 		GameState.dialogue_closed.connect(func(_who: String) -> void: _answered.call_deferred(world, beside["who"], who["id"], index == 0), CONNECT_ONE_SHOT)
 	world.player.face(Vector2(beside["side"]))
 	(beside["who"] as Npc).look_to(-(beside["side"] as Vector2i))
@@ -132,14 +165,16 @@ func _answered(world: World, villager: Npc, id: String, told: bool) -> void:
 	if gone and is_instance_valid(villager):
 		if villager.has_node(SULK):
 			villager.get_node(SULK).free()
-		_fly(world, villager.position + SHOULDER)
+			villager.unmarked = false
+		_fly(world, villager.position + _over(villager))
 	_dress(world)
 	if gone and Hessa.on_hero(GameState):
-		world.messages.flash(Text.t("It has settled on your shoulder. You are suddenly very cross about a bucket."))
+		world.messages.flash(Text.t("It has settled over you. You are suddenly very cross about a bucket."))
 
 
-## Off the shoulder at `from`: up in a curl and away, towards whoever has it next,
-## or round and down onto the hero, whose own comes out as it lands.
+## Off the head it was over at `from`: it hangs there, thinking, then is off towards
+## whoever has it next, by the door of a room, or round and down onto the hero, whose
+## own comes out as it lands.
 func _fly(world: World, from: Vector2) -> void:
 	Sound.play("forget")
 	if GameState.settings.reduce_motion:
@@ -154,16 +189,32 @@ func _fly(world: World, from: Vector2) -> void:
 	if home:
 		_wear(hero, true)
 		(hero.get_node(SULK) as CanvasItem).hide()
-	var away := from + Vector2(150 if from.x < 700 else -150, -110)
+	# Over the roofs, out of doors.
+	var away := from + (_next(world) - from).limit_length(FLIES) - Vector2(0, 60 if world.map.id == "town" else 0)
 	var flight := sulk.create_tween()
+	flight.tween_property(sulk, "position:y", from.y - 10.0, HANGS_S).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	flight.tween_method(func(share: float) -> void:
-		var to := hero.position + SHOULDER if home else away
-		sulk.position = (from.lerp(to, share * share) + Vector2(sin(share * TAU) * 14.0, -sin(share * PI) * 34.0)).round()
-		sulk.modulate.a = 1.0 if home else minf(1.0, (1.0 - share) * 3.0), 0.0, 1.0, FLIGHT_S)
+		var to := hero.position + _over(hero) if home else away
+		sulk.position = ((from - Vector2(0, 10)).lerp(to, share * share) + Vector2(sin(share * TAU) * 14.0, -sin(share * PI) * 20.0)).round()
+		sulk.modulate.a = 1.0 if home else minf(1.0, (1.0 - share) * 5.0), 0.0, 1.0, FLIGHT_S)
 	flight.tween_callback(func() -> void:
 		if home and hero.has_node(SULK):
 			(hero.get_node(SULK) as CanvasItem).show()
 		sulk.queue_free())
+
+
+## Where it makes for: the door of a room, in the village whoever has it now.
+static func _next(world: World) -> Vector2:
+	var at := {}
+	for who: Dictionary in Hessa.cross(GameState):
+		if who.has("carries"):
+			at = Bearing.at_person("", "", who["id"], GameState.progression, GameState.settlement)
+	if at.get("map_id", "") == world.map.id:
+		return MapView.center(at["cell"])
+	for door: Vector2i in world.map.portals:
+		if world.map.id != "town" or world.map.portals[door].get("mapId", "") == at.get("map_id", ""):
+			return MapView.center(door)
+	return world.player.position
 
 
 # --- A jar of the hero's own ------------------------------------------------------

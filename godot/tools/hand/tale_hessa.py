@@ -190,10 +190,10 @@ def cloth_hump():
     """A cloth over something, behind everything."""
     c, yy, xx, cx, y1 = piece(1, 1, 3)
     m = poly(c.h, c.w, [(2, y1), (3, 9), (5, 4), (9, 3), (13, 5), (15, 10), (16, y1)])
-    c.fill(m, 'shroud', 2); c.fill(m & (xx < 7), 'shroud', 3); c.fill(m & (xx > 12), 'shroud', 1); c.fill(m & ~move(m, 0, 1), 'shroud', 4)
+    c.fill(m, 'linen', 3); c.fill(m & (xx < 7), 'linen', 4); c.fill(m & (xx > 12), 'linen', 2); c.fill(m & ~move(m, 0, 1), 'linen', 5)
     for x0, y0, x1_, y1_ in ((6, 6, 4, y1), (10, 5, 11, y1), (13, 8, 14, y1)):
-        c.line(x0, y0, x1_, y1_, C('shroud', 1)); c.line(x0 - 1, y0 + 2, x1_ - 1, y1_, C('shroud', 3))
-    c.map(7, y1 - 1, ['rrrr', 'sssr'], {'r': C('red', 2), 's': C('red', 1)})        # where it stops short
+        c.line(x0, y0, x1_, y1_, C('linen', 2)); c.line(x0 - 1, y0 + 2, x1_ - 1, y1_, C('linen', 4))
+    c.map(6, y1 - 2, ['.rrrr.', 'rrrrrr', 'sssssr'], {'r': C('red', 3), 's': C('red', 1)})        # where it stops short
     return stand(c, 1, 1)
 
 
@@ -226,33 +226,29 @@ def hatch():
 
 
 def sulk(frame):
-    """A grudge out of its jar: a small cold breath that won't leave, hunched, a wisp of it always looking for somebody. No face: it only leans."""
-    c = Cel(20, 20)
+    """A grudge out of its jar: a small dark cloud over one head, flat underneath, that swells and sinks as it broods; now and then it mutters, one short spark."""
+    c = Cel(22, 16)
     yy, xx = grid_of(c)
     a = frame * np.pi / 4
-    m = np.zeros((c.h, c.w), bool)
-    for k, (x, y, r) in enumerate(((7, 14, 3.1), (11, 14, 3.0), (9, 11.4, 3.0), (12.6, 12, 2.0), (5.4, 12.4, 1.9))):
-        m |= ellipse(c.h, c.w, x + .8 * np.sin(a + k * 1.9), y + .6 * np.cos(a + k * 1.3), r, r * .84)
-    for k in range(9):                                                        # the wisp: thinner as it goes, and it sways
-        y = 9.5 - k * .85
-        x = 9 + 2.3 * np.sin(k * .75 + a) * k / 8
-        m |= np.hypot(xx - x, yy - y) <= max(.55, 1.5 - k * .14)
-    c.fill(m, 'rime', 3)
-    c.fill(m & (yy > 11 + (xx - 9) * -.25), 'rime', 2); c.fill(m & (yy > 14), 'rime', 1)
-    c.fill(m & ~move(m, 1, 1), 'rime', 5)
-    curl = np.abs(np.hypot(xx - 9 - np.sin(a) * .6, (yy - 13) * 1.15) - 2.2) < .5
-    c.fill(m & curl & (xx > 7), 'rime', 1)
+    for k, (x, y, r) in enumerate(((10.6, 5.8, 4.4), (16.4, 7.8, 3.5), (4.6, 8.6, 3.2), (11.6, 9.2, 3.6), (7.8, 9.6, 2.9), (18.6, 9.8, 2.2))):      # the far puffs first
+        puff = ellipse(c.h, c.w, x + .5 * np.sin(a + k * 1.9), y + .5 * np.cos(a + k * 1.3), r, r * .92) & (yy <= 11)
+        c.fill(puff, 'shroud', 1)
+        c.fill(puff & ~move(puff, 1, 1), 'shroud', 3); c.fill(puff & ~move(puff, 2, 2) & move(puff, 1, 1), 'shroud', 2)
+        c.fill(puff & ((yy > 10) | ~move(puff, -1, -1)), 'shroud', 0)
+    if frame == 5:
+        for x, y in ((11, 12), (10, 13), (11, 13), (10, 14)):
+            c.dot(x, y, C('amber', 4)); c.glow[y, x] = C('amber', 5)
     return c
 
 
 def sulk_sheet():
     out = []
     for i in range(8):
-        whole = Cel(24, 24)
+        whole = Cel(26, 20)
         whole.put(sulk(i), 2, 2)
-        whole.outline(C('rime', 0))
+        whole.outline(C('ink', 0))
         out.append(whole)
-    return out, {'foot': [11, 19], 'fps': 7}
+    return out, {'foot': [13, 15], 'fps': 5}
 
 
 def lantern_loop():

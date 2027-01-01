@@ -34,7 +34,8 @@ static func _read_doors(view: MapView) -> void:
 	for id: String in Homes.all():
 		var home := Homes.of(id)
 		var door := Homes.at(home["door"])
-		if home["mapId"] == view.data.id and home.has("name") and (view.data.portals.has(door) or Homes.entered_by(view, door) != ""):
+		# Not what lies under a hatch: its plate stood on Hessa's head.
+		if home["mapId"] == view.data.id and home.has("name") and not home.get("under", false) and (view.data.portals.has(door) or Homes.entered_by(view, door) != ""):
 			view.door_signs.append({"door": door, "name": home["name"], "about": home.get("says", ""), "label": "", "node": null, "over": float(home.get("over", TILE))})
 
 

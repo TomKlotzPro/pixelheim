@@ -133,6 +133,9 @@
       "(Somebody runs off to the right. Somebody giggles.)",
       "...eighteen... twenty. Coming!"
     ],
+    "saw": ["I SAW that!"],
+    "next": ["Third trial! The goose. Tonight.", "You LOOKED. So you marry the goose. Tonight."],
+    "wed": ["You LOOKED! That's the goose AGAIN."],
     "giggle": ["hihihi", "(a giggle)", "shhh! hihi"],
     "found": ["Oh, BOTHER.", "You looked! ...You didn't look?", "I wasn't hiding. I was resting.", "How did you SEE me?"],
     "nobody": ["Nobody. It was very quiet about it.", "Nobody here. Something giggled, further off.", "Not there. Well looked, though."],
@@ -148,6 +151,8 @@
     "pip_out": ["(Four minutes. Pip is asleep.)"],
     "nell_watch": ["He's resting his eyes. I never sleep."],
     "nell_out": ["(Nine minutes. Nell is asleep. She will deny it.)"],
+    "cover": ["His blanket's come off. I can't, I'm GUARDING."],
+    "whispers": ["Shhh. I'm watching.", "Shhh! Guards don't chat."],
     "blanket": ["(You put the blanket over him.)", "(You put the other one over her. That leaves you.)"],
     "alone": ["For a minute you are the only one awake in Pixelheim."],
     "star": ["Nobody will believe you. You promised not to tell, in any case."],

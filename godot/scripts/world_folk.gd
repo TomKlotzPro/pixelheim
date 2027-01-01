@@ -372,6 +372,10 @@ func keep_hours(arriving := false) -> void:
 			continue
 		if not _has_home(villager.data, map.id) and not id.begins_with("worker_"):
 			continue
+		# Somewhere else for a tale (`hours` of nothing), not back with the hour: Nell was
+		# also by the river while she trailed behind whoever had found her.
+		if villager.data.get("hours", []) == [0, 0]:
+			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
 		var lesson := School.lesson(id, GameState.settlement, minute).merged(Hessa.visit(id, GameState)) if map.id == "town" and not night and not gathering else {}
 		var evening: Vector2i = lesson.get("cell", Evenings.cell_on(map.id, villager.data, GameState.progression, GameState.settlement, GameState.world.steps))

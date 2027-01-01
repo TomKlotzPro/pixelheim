@@ -85,13 +85,18 @@ static func _done(world: World, id: String, beat: Dictionary) -> void:
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	return null if Tales.looked_at(world.map.id, cell, GameState) == "" else world.interaction.things.as_drawn(cell)
+	var id := Tales.looked_at(world.map.id, cell, GameState)
+	return null if id == "" else world.interaction.things.as_drawn(Tales.cell(Tales.beat(id, GameState)))
 
 
 func interact(world: World, cell: Vector2i) -> bool:
 	var id := Tales.looked_at(world.map.id, cell, GameState)
 	if id != "":
-		_done(world, id, Tales.beat(id, GameState))
+		var now := Tales.beat(id, GameState)
+		if now.has("says"):
+			world.player.drawing.reach()
+			world.fx.say(now["says"], world.player.position + Player.OVER)
+		_done(world, id, now)
 	return id != ""
 
 
