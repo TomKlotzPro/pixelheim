@@ -41,6 +41,9 @@ var boat := {}
 ## The isle that won't hold still ({x, y, way, day: where she lies since when; sx, sy: where
 ## she was last seen; itches, free: how far she is woken}), {} as she is first found (Turtle).
 var turtle := {}
+## The glass the hero has blown (Glass): {made, kept, at, read, hat}; saved only once
+## there is any of it.
+var glass := {}
 ## The villagers' tales under way and told (Tales), by id: {beat, day, begun,
 ## answers, kept}; saved only once one is begun or put off.
 var tales := {}
@@ -65,6 +68,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.banquet = data.get("banquet", {}).duplicate(true)
 	town.boat = data.get("boat", {}).duplicate()
 	town.turtle = data.get("turtle", {}).duplicate()
+	town.glass = data.get("glass", {}).duplicate(true)
 	town.tales = data.get("tales", {}).duplicate(true)
 	return town
 
@@ -94,5 +98,7 @@ func write_into(state: Dictionary) -> void:
 		state["boat"] = boat.duplicate()
 	if not turtle.is_empty():
 		state["turtle"] = turtle.duplicate()
+	if not glass.is_empty():
+		state["glass"] = glass.duplicate(true)
 	if not tales.is_empty():
 		state["tales"] = tales.duplicate(true)

@@ -87,6 +87,9 @@ var _before_bow := Sprite2D.new()
 var _glass := Sprite2D.new()
 var _lamp: PointLight2D
 var _dress := BoatDress.new()
+## The hero's own glass on her mast, if they have hung one there (Glass), and which.
+var _blown: Node2D
+var _blown_row := {}
 var _spray := Node2D.new()
 var _wake := BoatWake.new()
 var _gulls := Node2D.new()
@@ -201,7 +204,8 @@ func _ready() -> void:
 
 ## What she wears, looked at again each second and by whoever changes it in plain sight:
 ## her mast and sail once she has them (TaleBoat), dyed or not (BoatDress), the patch
-## chosen for it where it isn't her own picture's, and Constance's postmark (LostLetters).
+## chosen for it where it isn't her own picture's, Constance's postmark (LostLetters) and
+## the hero's own glass.
 func dress() -> void:
 	_rigged = TaleBoat.rigged(GameState)
 	_dress.wear()
@@ -210,6 +214,7 @@ func dress() -> void:
 			continue
 		_sewn.append(piece)
 		lay_over(load(DRAWN.replace("boat.png", piece + ".png")))
+	_hang_glass()
 
 
 ## A sheet drawn as hers is, over each part that has any of her sail; it goes with them
@@ -582,6 +587,8 @@ func _pose() -> void:
 	_lamp.visible = _rigged
 	_lamp.position = Vector2(said["lamps"][i][0], said["lamps"][i][1]) - foot
 	_dress.pose(heading, _glass.visible)
+	if _blown != null:
+		_blown.position = _lamp.position - Vector2(0, 5)
 	_lay_in_bow(Vector2(said["lies"][i][0], said["lies"][i][1]) - foot)
 	# Thrown up beyond her when she heads away from us.
 	move_child(_spray, 1 if sin(heading) < -0.2 else get_child_count() - 1)
@@ -593,6 +600,18 @@ func _pose() -> void:
 	if phase != MOORED:
 		_seat(Vector2(said["seats"][i][0], said["seats"][i][1]) - foot)
 	_show_mark()
+
+
+## The hero's own glass where her lantern is, and its colour what she sails by.
+func _hang_glass() -> void:
+	var row := Glass.at(GameState.settlement.glass, "mast")
+	if row != _blown_row:
+		_blown_row = row
+		if _blown != null:
+			_blown.queue_free()
+		_blown = GlassArt.hung(row, 1)
+		_swell.add_child(_blown)
+		_lamp.set_meta("tint", Glass.light(row))
 
 
 ## The foam at her bow, or moored, the rope from it to the shore.

@@ -26,7 +26,7 @@ const ISLES := {
 
 	"gulls": {"at": Vector2i(130, 8), "size": Vector2i(34, 26), "name": "The Puffin Stacks", "landings": [Vector2i(135, 30)]},
 
-	"smoke": {"at": Vector2i(124, 50), "size": Vector2i(34, 26), "name": "The Smoking Isle", "landings": [Vector2i(141, 70), Vector2i(140, 55)]},
+	"smoke": {"at": Vector2i(124, 50), "size": Vector2i(34, 26), "name": "The Smoking Isle", "landings": [Vector2i(141, 73), Vector2i(128, 63)]},
 
 	"lanterns": {"at": Vector2i(24, 96), "size": Vector2i(34, 26), "name": "The Isle of Lanterns", "landings": [Vector2i(40, 118), Vector2i(40, 100)]},
 

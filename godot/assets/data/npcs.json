@@ -1487,6 +1487,10 @@
         },
         {"when": {"kind": "owed", "placeId": "saltmere"}, "lines": ["One bell, when you've a moment. No hurry. It's only fog."]},
         {
+          "when": {"kind": "seen", "sceneId": "smoke:mast"},
+          "lines": ["There's a coloured light coming in off the sea at night. My book has no column for that. I've put \"festive\"."]
+        },
+        {
           "when": {"kind": "hub", "place": "saltmere", "step": 3},
           "lines": ["She's lit. Every boat in the bay came home last night, and two that aren't ours. We kept those."]
         },
@@ -1507,6 +1511,37 @@
       "wander": false,
       "face": "down",
       "lines": ["Ten thousand and six. ...Ten thousand and five. No. He's behind you."]
+    },
+    {
+      "id": "vesna",
+      "about": "The glass island (features/isle_smoke)",
+      "mapId": "offing",
+      "x": 143,
+      "y": 65,
+      "sprite": "vesna",
+      "name": "Vesna the Glassblower",
+      "wander": false,
+      "face": "down",
+      "lines": [
+        "I blow glass on her. She keeps better time than an oven, but she has moods.",
+        "She only wants somebody to talk to. The pipe's by the fire. Mind your eyebrows."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:sparks"},
+          "lines": [
+            "Forty years I've read to her. She did that for a stranger with four pages and a wet coat.",
+            "I'm not hurt. I'm blowing a very large, very jealous bowl."
+          ]
+        },
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:made"},
+          "lines": [
+            "You've the hands for it. You had the eyebrows, too.",
+            "Read to her, off the flat stone. When she's pleased she smokes in rings, and the glass stays soft longer."
+          ]
+        }
+      ]
     },
     {
       "id": "saltmere_ola",
@@ -1550,6 +1585,13 @@
           "when": {"kind": "chosen"},
           "lines": [
             "A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.",
+            "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
+          ]
+        },
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:ola"},
+          "lines": [
+            "A glass float, off the jetty! It isn't for fishing, now. I just like knowing where it is.",
             "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
           ]
         },

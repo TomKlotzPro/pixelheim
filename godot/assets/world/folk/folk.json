@@ -140,6 +140,7 @@
   "pirate_hugh": {"build": "huge", "task": 4, "fps": 4, "stride": 4, "chat": true},
   "pirate_odile": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
   "pirate_noll": {"build": "bent", "task": 4, "fps": 4, "stride": 4},
+  "vesna": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
   "home_sailor": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "home_joiner": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "constance": {"build": "bent_robe", "task": 4, "fps": 4, "stride": 4, "sit": 4},
