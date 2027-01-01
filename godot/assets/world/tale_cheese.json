@@ -11,6 +11,7 @@
   "sheet": {"at": [572, 75, 36, 16], "frames": 1, "foot": [17, 12]},
   "sheeted": {"at": [0, 46, 35, 29], "frames": 4, "foot": [17, 24]},
   "slate": {"at": [382, 0, 40, 38], "frames": 1, "foot": [19, 37]},
+  "slice": {"at": [682, 75, 10, 8], "frames": 2, "foot": [5, 6]},
   "spin": {"at": [422, 0, 35, 36], "frames": 4, "foot": [17, 27]},
   "splash": {"at": [0, 0, 62, 46], "frames": 4, "foot": [31, 35]},
   "stall": {"at": [140, 46, 45, 28], "frames": 1, "foot": [22, 27]},

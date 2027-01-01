@@ -55,7 +55,13 @@ static func keep(view: MapView) -> void:
 	_stand(view, STONE, "stone", 2 if raced() else 1 if hit else 0)
 	if not raced():
 		return
-	_stand(view, CRADLE, "cradle")
+	var cradle := _stand(view, CRADLE, "cradle")
+	# The dragon's slice, where Bram left it. Somebody came.
+	if Tales.kept(CheeseStage.ID, "first", GameState, "") == "dragon":
+		var slice := WorldArt.sprite(CheeseWheel.ART, "slice")
+		slice.texture = WorldArt.texture(CheeseWheel.ART, "slice", 1)
+		slice.position = Vector2(-30, 0)
+		cradle.add_child(slice)
 	var slate := _stand(view, SLATE, "slate")
 	slate.add_child(Tallies.new())
 	if Tales.kept(CheeseStage.ID, "ribbon", GameState, false):

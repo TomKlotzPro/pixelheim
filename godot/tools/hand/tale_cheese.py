@@ -135,6 +135,17 @@ def apple(k):
     return c
 
 
+def slice_(k):
+    """A slice, its rind behind it; then what somebody very large and very careful left of it."""
+    c, yy, xx = canvas(8, 6)
+    c.fill(poly(6, 8, [(1, 3), (6, 1), (7, 4), (1, 5)]), HEART, 4); c.fill(poly(6, 8, [(1, 3), (6, 0), (7, 2), (1, 4)]), HEART, 5)
+    c.rect(6, 1, 6, 4, C(RIND, 3))
+    c.outline()
+    if k:
+        c.c[(xx - 1) ** 2 + (yy - 3) ** 2 < 5] = -1
+    return c
+
+
 def heap(c, x0, x1, y, rows=2):
     for r in range(rows):
         for x in range(x0 + r * 2, x1 - r * 2, 4):
@@ -312,6 +323,7 @@ if __name__ == '__main__':
     pieces['sheeted'] = still([sheeted(k) for k in range(4)], (16, 23)); pieces['sheet'] = still(fallen_sheet(), (16, 11))
     pieces['line'] = done(laundry(True), 32); pieces['line_bare'] = done(laundry(False), 32)
     pieces['apple'] = still([apple(k) for k in range(4)], (3, 6))
+    pieces['slice'] = still([slice_(k) for k in range(2)], (4, 5))
     pieces['stall'] = done(stall(False), 24); pieces['stall_broken'] = done(stall(True), 24)
     pieces['stone'] = done([corner_stone(False), corner_stone(True), corner_stone(True, True)], 11)
     pieces['cradle'] = done(cradle(True), 18); pieces['cradle_bare'] = done(cradle(False), 18)

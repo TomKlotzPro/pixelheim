@@ -106,7 +106,7 @@ func _opens() -> void:
 	await wait(0.9)
 	var options := [
 		{"id": "bram", "label": Text.t("Bram. It's his."), "line": Text.t("Me? I only leaned near it for a year. ...Give me a moment. I need to lean on something.")},
-		{"id": "dragon", "label": Text.t("The dragon. He carried it."), "line": Text.t("He had it in his claw, and he gave it back. I'd not have. I'll leave it up on the wall. He'll know.")},
+		{"id": "dragon", "label": Text.t("The dragon. He carried it."), "line": Text.t("He had it in his claw, and he gave it back. I'd not have. I'll leave it up by the shrine. He'll know.")},
 		{"id": "goose", "label": Text.t("The goose. She ran."), "line": Text.t("She ran furthest. I don't say fastest. Mind your fing- there. She's got it.")},
 	]
 	talk("villager_bram", [Text.t("The first slice. That's not a small thing. Who's it for?")], func() -> void:
@@ -122,12 +122,19 @@ func _taste() -> void:
 	Tales.keep(ID, "first", first, GameState)
 	if first == "goose":
 		Sound.play("goose", false, 1.0, -4.0)
-		_goose.goal = TABLE + Vector2(-34, 14)
 		_goose.hop(12.0)
-	await wait(0.4)
+	# The first slice goes where it was sent (the dragon's to the table's end, for the
+	# shrine), then everybody has theirs.
+	_serve({"bram": _folk["villager_bram"], "goose": _goose}.get(first), 0.0)
+	await wait(0.8)
+	var turn := 0.0
+	for who: String in _folk:
+		if who != "villager_bram" or first != "bram":
+			_serve(_folk[who], turn)
+			turn += 0.09
 	_everyone(func(one: CheeseFolk) -> void: one.act("give"))
 	world.player.face(Vector2.UP)
-	await wait(0.7)
+	await wait(1.1)
 	# Nobody speaks.
 	_everyone(func(one: CheeseFolk) -> void: one.act("grave"))
 	await wait(SILENCE_S)
@@ -141,6 +148,33 @@ func _taste() -> void:
 	if Tales.beat(ID, GameState).get("id", "") == "open":
 		Tales.go_on(ID, GameState)
 	CheeseProps.keep(world.view)
+
+
+## A slice, from the table to the hands of `whom`; nobody: to the table's end.
+func _serve(whom: Node2D, after: float) -> void:
+	var slice := WorldArt.sprite(CheeseWheel.ART, "slice")
+	slice.z_index = 1
+	slice.material = Juice.fighter_material()
+	add_child(slice)
+	var from := TABLE + Vector2(8, -20)
+	var to := TABLE + Vector2(-20, -17)
+	if whom != null:
+		to = whom.position + (Vector2(12, -15) if whom == _goose else Vector2(signf(TABLE.x - whom.position.x) * 5.0, -9))
+	slice.position = from
+	slice.visible = after == 0.0
+	var tween := slice.create_tween()
+	tween.tween_interval(after)
+	tween.tween_callback(slice.show)
+	if GameState.settings.reduce_motion:
+		tween.tween_callback(slice.set.bind("position", to))
+	else:
+		tween.tween_method(func(t: float) -> void: slice.position = from.lerp(to, t) + Vector2(0, -14.0 * sin(t * PI)), 0.0, 1.0, 0.34)
+	if whom != null:
+		# Eaten, a while into the silence.
+		tween.tween_interval(2.4)
+		tween.tween_callback(slice.set.bind("texture", WorldArt.texture(CheeseWheel.ART, "slice", 1)))
+		tween.tween_interval(1.2)
+		tween.tween_callback(slice.queue_free)
 
 
 ## They stay by the table until nobody is looking.
