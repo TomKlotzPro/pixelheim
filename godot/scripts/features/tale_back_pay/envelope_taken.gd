@@ -70,7 +70,7 @@ func _play() -> void:
 	Sound.play("pickup", false, 0.9)
 	await get_tree().create_timer(HOLDS_S).timeout
 	var box := DialogueBox.new()
-	box.npc = {"id": "tale", "name": one["who"], "sprite": one["sprite"], "lines": one["lines"]}
+	box.npc = {"id": "tale", "name": one["name"], "sprite": one["sprite"], "lines": one["lines"]}
 	if one.has("dog"):
 		box.turned.connect(func() -> void:
 			if box.page == int(one["dog"]) and _dog == null:

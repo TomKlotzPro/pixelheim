@@ -58,7 +58,7 @@ func _open() -> void:
 		UiStyle.clicks(card, _clicked_card.bind(i))
 		add_child(card)
 		_cards.append(card)
-	add_child(UiStyle.plated_footer("← →  choose      {key:interact}  hold it out      Esc  put them away", Vector2(1256, 676)))
+	add_child(UiStyle.plated_footer("{key:move_left}/{key:move_right}  choose      {key:interact}  hold it out      Esc  put them away", Vector2(1256, 676)))
 	_fan(false)
 
 

@@ -33562,7 +33562,7 @@ msgstr "Chaque hiver, le lendemain de la fête au soir, ils montent tous avec un
 
 #: assets/data/tale_back_pay.json
 msgid "FENWICK\nOne day's pay.\nFor asking.\nHale, Capt."
-msgstr ""
+msgstr "FENWICK\nUn jour de solde.\nPour avoir demandé.\nHale, cap."
 
 #: assets/data/tale_back_pay.json
 msgid "Fenwick has had a stone cut, in the yard before the keep. The seven families are coming up with a lamp each."
@@ -33603,6 +33603,10 @@ msgstr "Il jouait dans le puits, pour le canari. Celui-ci tient l'air de sa mèr
 #: assets/data/tale_back_pay.json
 msgid "He went down the pit the once. It took four of us to get him back out, and one of us was the pony."
 msgstr "Il est descendu à la mine une fois. On s'est mis à quatre pour le ressortir, et l'un des quatre était le poney."
+
+#: assets/data/tale_back_pay.json
+msgid "Hob's mother"
+msgstr "La mère de Hob"
 
 #: assets/data/tale_back_pay.json
 msgid "Hold on. Four coppers of this aren't ours. He owed them at cards. He always owed four coppers."
@@ -33765,12 +33769,28 @@ msgid "The envelope hangs in a frame, very high up. You'd have to be tall to kno
 msgstr "L'enveloppe est dans un cadre, accrochée très haut. Il faudrait être grand pour s'y cogner."
 
 #: assets/data/tale_back_pay.json
+msgid "The farmer's wife"
+msgstr "La fermière"
+
+#: assets/data/tale_back_pay.json
 msgid "The house is asleep. It has kept for fifty years. It will keep till breakfast."
 msgstr "La maison dort. Ça a attendu cinquante ans. Ça attendra le petit déjeuner."
 
 #: assets/data/tale_back_pay.json
+msgid "The keeper"
+msgstr "Le gardien du phare"
+
+#: assets/data/tale_back_pay.json
+msgid "The lamp man"
+msgstr "L'homme aux lampes"
+
+#: assets/data/tale_back_pay.json
 msgid "The lamp man hums now. All shift. I've thought about writing him a note."
 msgstr "Le lampiste fredonne, maintenant. Toute la journée. Je songe à lui écrire un mot."
+
+#: assets/data/tale_back_pay.json
+msgid "The old miner"
+msgstr "Le vieux mineur"
 
 #: assets/data/tale_back_pay.json
 msgid "The one who whistles"
@@ -33795,6 +33815,10 @@ msgstr "La théière a remis son gant. Le matin, il lui dit le nom, pour s'exerc
 #: assets/data/tale_back_pay.json
 msgid "The whistle shines. It is not to be blown indoors again. There were eleven of them last time."
 msgstr "Le sifflet brille. Interdiction d'y souffler dans la maison. La dernière fois, il en est venu onze."
+
+#: assets/data/tale_back_pay.json
+msgid "The widow"
+msgstr "La veuve"
 
 #: assets/data/tale_back_pay.json
 msgid "There's four fiddle strings in with the pay. And a note: \"Returned, with regret. And some relief. Hale.\""
@@ -42316,6 +42340,14 @@ msgstr "Gagné d'une moustache. Une des siennes. Il en a plein."
 msgid "Owed"
 msgstr "Dû"
 
+#: scripts/features/tale_back_pay/envelopes_screen.gd
+msgid "hold it out"
+msgstr "la tendre"
+
+#: scripts/features/tale_back_pay/envelopes_screen.gd
+msgid "put them away"
+msgstr "les ranger"
+
 #: scripts/features/tale_back_pay/roll_scene.gd
 msgid "go on"
 msgstr "continuer"
@@ -42551,10 +42583,6 @@ msgstr "C'est à quelqu'un d'autre d'être fâché pour ça"
 #: scripts/features/tale_lamp/feature.gd
 msgid "Keep still, and look"
 msgstr "Ne bougez pas, regardez"
-
-#: scripts/features/tale_lamp/feature.gd
-msgid "The widow"
-msgstr "La veuve"
 
 #: scripts/features/tale_lamp/feature.gd
 msgid "no supper"

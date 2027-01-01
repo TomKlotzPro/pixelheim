@@ -33605,6 +33605,10 @@ msgid "He went down the pit the once. It took four of us to get him back out, an
 msgstr ""
 
 #: assets/data/tale_back_pay.json
+msgid "Hob's mother"
+msgstr ""
+
+#: assets/data/tale_back_pay.json
 msgid "Hold on. Four coppers of this aren't ours. He owed them at cards. He always owed four coppers."
 msgstr ""
 
@@ -33765,11 +33769,27 @@ msgid "The envelope hangs in a frame, very high up. You'd have to be tall to kno
 msgstr ""
 
 #: assets/data/tale_back_pay.json
+msgid "The farmer's wife"
+msgstr ""
+
+#: assets/data/tale_back_pay.json
 msgid "The house is asleep. It has kept for fifty years. It will keep till breakfast."
 msgstr ""
 
 #: assets/data/tale_back_pay.json
+msgid "The keeper"
+msgstr ""
+
+#: assets/data/tale_back_pay.json
+msgid "The lamp man"
+msgstr ""
+
+#: assets/data/tale_back_pay.json
 msgid "The lamp man hums now. All shift. I've thought about writing him a note."
+msgstr ""
+
+#: assets/data/tale_back_pay.json
+msgid "The old miner"
 msgstr ""
 
 #: assets/data/tale_back_pay.json
@@ -33794,6 +33814,10 @@ msgstr ""
 
 #: assets/data/tale_back_pay.json
 msgid "The whistle shines. It is not to be blown indoors again. There were eleven of them last time."
+msgstr ""
+
+#: assets/data/tale_back_pay.json
+msgid "The widow"
 msgstr ""
 
 #: assets/data/tale_back_pay.json
@@ -42316,6 +42340,14 @@ msgstr ""
 msgid "Owed"
 msgstr ""
 
+#: scripts/features/tale_back_pay/envelopes_screen.gd
+msgid "hold it out"
+msgstr ""
+
+#: scripts/features/tale_back_pay/envelopes_screen.gd
+msgid "put them away"
+msgstr ""
+
 #: scripts/features/tale_back_pay/roll_scene.gd
 msgid "go on"
 msgstr ""
@@ -42550,10 +42582,6 @@ msgstr ""
 
 #: scripts/features/tale_lamp/feature.gd
 msgid "Keep still, and look"
-msgstr ""
-
-#: scripts/features/tale_lamp/feature.gd
-msgid "The widow"
 msgstr ""
 
 #: scripts/features/tale_lamp/feature.gd

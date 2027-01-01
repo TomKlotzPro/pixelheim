@@ -230,7 +230,7 @@ func _take_places() -> void:
 ## Whoever answers for `id` in the yard, a lamp in hand: `says` what they say there.
 static func family(of: World, id: String, at: Vector2i, face: String) -> Npc:
 	var letter := BackPay.letter(id)
-	var one := _stand(of, {"id": "roll_" + id, "name": letter["who"], "sprite": letter["sprite"], "lines": [letter["says"]]}, at, face)
+	var one := _stand(of, {"id": "roll_" + id, "name": letter["name"], "sprite": letter["sprite"], "lines": [letter["says"]]}, at, face)
 	KeptThings.lamp(one, HELD).name = "lamp"
 	return one
 
