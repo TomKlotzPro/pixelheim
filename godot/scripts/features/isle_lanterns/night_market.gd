@@ -24,7 +24,8 @@ const STALLS := {
 	"moths": {"at": Vector2i(386, 115), "from": [Vector2i(23, 7), Vector2i(24, 7), Vector2i(22, 7), Vector2i(25, 7)]},
 	"tea": {"at": Vector2i(198, 292), "from": [Vector2i(12, 18), Vector2i(11, 18), Vector2i(13, 18), Vector2i(14, 18)]},
 	"hats": {"at": Vector2i(272, 292), "from": [Vector2i(16, 18), Vector2i(17, 18), Vector2i(15, 18), Vector2i(18, 18)]},
-	"jars": {"at": Vector2i(346, 292), "from": [Vector2i(21, 18), Vector2i(22, 18), Vector2i(20, 18), Vector2i(19, 18), Vector2i(23, 18)]},
+	"jars": {"at": Vector2i(346, 292),
+			"from": [Vector2i(21, 18), Vector2i(22, 18), Vector2i(20, 18), Vector2i(19, 18), Vector2i(23, 18)]},
 	"echoes": {"at": Vector2i(90, 190), "from": [Vector2i(8, 11), Vector2i(8, 10)]},
 	"rumours": {"at": Vector2i(454, 190), "from": [Vector2i(25, 11), Vector2i(25, 10)]},
 	"gloves": {"at": Vector2i(454, 282), "from": [Vector2i(25, 17), Vector2i(25, 16)]},
@@ -69,7 +70,8 @@ static func folk() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for who: Dictionary in data()["sellers"] + data()["others"]:
 		var id: String = who["id"]
-		var npc := {"id": "lanterns_" + id, "market": id, "name": who["name"], "sprite": who["sprite"], "mapId": Offing.MAP, "wander": false, "lines": who.get("lines", [who.get("hail", "")])}
+		var npc := {"id": "lanterns_" + id, "market": id, "name": who["name"], "sprite": who["sprite"], "mapId": Offing.MAP,
+				"wander": false, "lines": who.get("lines", [who.get("hail", "")])}
 		if id == "crab":
 			var sits := origin() + CRAB
 			npc.merge({"x": sits.x, "y": sits.y})
@@ -117,7 +119,8 @@ static func _holds(when: Dictionary, state: GameStateScript) -> bool:
 ## The cards in the hero's hand before `who`: what they haven't told them, the
 ## kind asked for anywhere among the rest, and the day's lie.
 static func hand(who: String, state: GameStateScript) -> Array[Dictionary]:
-	var out := lived(state).filter(func(deed: Dictionary) -> bool: return TOLD % [who, deed["id"]] not in state.progression.story_seen)
+	var out := lived(state).filter(func(deed: Dictionary) -> bool:
+		return TOLD % [who, deed["id"]] not in state.progression.story_seen)
 	if out.is_empty():
 		return out
 	var lies: Array = data()["lies"]

@@ -6,8 +6,10 @@ extends MapLayer
 
 ## The posts, each at its foot in the isle's pixels; the bird has the first.
 const POSTS: Array[Vector3i] = [
-	Vector3i(253, 334, 2), Vector3i(121, 120, 0), Vector3i(423, 118, 1), Vector3i(120, 226, 3), Vector3i(424, 232, 2), Vector3i(122, 318, 1), Vector3i(424, 318, 0),
-	Vector3i(166, 142, 3), Vector3i(378, 142, 1), Vector3i(292, 76, 0), Vector3i(252, 74, 3), Vector3i(290, 352, 1), Vector3i(200, 328, 3), Vector3i(340, 328, 0),
+	Vector3i(253, 334, 2), Vector3i(121, 120, 0), Vector3i(423, 118, 1), Vector3i(120, 226, 3),
+	Vector3i(424, 232, 2), Vector3i(122, 318, 1), Vector3i(424, 318, 0),
+	Vector3i(166, 142, 3), Vector3i(378, 142, 1), Vector3i(292, 76, 0), Vector3i(252, 74, 3),
+	Vector3i(290, 352, 1), Vector3i(200, 328, 3), Vector3i(340, 328, 0),
 ]
 ## Where the market's carpet lies in the castle's hall, in pixels: on the boards
 ## east of the pillars, where nothing else did.

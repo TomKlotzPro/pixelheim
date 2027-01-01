@@ -59,7 +59,8 @@ func _ready() -> void:
 	z_index = 40
 	if what == "moon_tea":
 		var tween := create_tween()
-		tween.tween_method(func(to: float) -> void: GameState.world.steps = to, GameState.world.steps, after_tea(GameState.world.steps), 0.4 if GameState.settings.reduce_motion else TEA_S)
+		tween.tween_method(func(to: float) -> void: GameState.world.steps = to, GameState.world.steps,
+				after_tea(GameState.world.steps), 0.4 if GameState.settings.reduce_motion else TEA_S)
 		tween.tween_callback(GameState.mark_dirty)
 		tween.tween_callback(queue_free)
 		Sound.play("lamp_lit")
@@ -91,12 +92,16 @@ func _draw() -> void:
 	var dark := what == "storm"
 	if what == "bow":
 		for i in BOW.size():
-			draw_arc(Vector2(0, 4), 62.0 - i * 3.0, PI, PI + PI * clampf((_age - 1.0) / 2.5, 0.0, 1.0), 48, Color(BOW[i], 0.55 * there), 3.0)
+			draw_arc(Vector2(0, 4), 62.0 - i * 3.0, PI, PI + PI * clampf((_age - 1.0) / 2.5, 0.0, 1.0), 48,
+					Color(BOW[i], 0.55 * there), 3.0)
 	else:
 		for i in 46:
 			var fall := fposmod(i * 0.377 + (0.0 if calm else _age * (0.22 if what == "snow" else 0.9)), 1.0)
-			var at := Vector2(fposmod(i * 23.7, 60.0) - 30.0 + (sin(_age * 1.4 + i) * 4.0 if what == "snow" and not calm else 0.0), -HIGH + 12.0 + fall * (HIGH - 8.0))
-			draw_rect(Rect2(at.round(), Vector2(2, 2) if what == "snow" and i % 3 == 0 else Vector2(1, 1 if what == "snow" else 4)), Color(Color("fffdf2") if what == "snow" else Color("8fc6e6"), 0.9 * there))
+			var at := Vector2(fposmod(i * 23.7, 60.0) - 30.0 + (sin(_age * 1.4 + i) * 4.0 if what == "snow" and not calm else 0.0),
+					-HIGH + 12.0 + fall * (HIGH - 8.0))
+			draw_rect(Rect2(at.round(),
+					Vector2(2, 2) if what == "snow" and i % 3 == 0 else Vector2(1, 1 if what == "snow" else 4)),
+					Color(Color("fffdf2") if what == "snow" else Color("8fc6e6"), 0.9 * there))
 	if dark and not calm and _struck > 0 and _age - (3.0 + (_struck - 1) * 4.0) < 0.18:
 		var from := Vector2(6, -HIGH + 10)
 		for to: Vector2 in [Vector2(1, -32), Vector2(8, -28), Vector2(3, -14)]:
@@ -104,4 +109,6 @@ func _draw() -> void:
 			from = to
 	for side: int in ([-1, 1] if what == "bow" else [0]):
 		var cloud := WorldArt.texture(MarketBoats.FAMILY, "cloud_dark" if dark else "cloud")
-		draw_texture(cloud, Vector2(side * 56.0, 8.0 if side != 0 else -HIGH + 14.0) - WorldArt.foot(MarketBoats.FAMILY, "cloud"), Color(1, 1, 1, there))
+		draw_texture(cloud,
+				Vector2(side * 56.0, 8.0 if side != 0 else -HIGH + 14.0) - WorldArt.foot(MarketBoats.FAMILY, "cloud"),
+				Color(1, 1, 1, there))

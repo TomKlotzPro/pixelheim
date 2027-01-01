@@ -10,7 +10,8 @@ const COMES_S := 0.7
 const STAYS_S := 7.0
 const HOPS := 3
 ## Where each stands from the hero, in pixels.
-const ROUND: Array[Vector2] = [Vector2(-30, 8), Vector2(28, 9), Vector2(-15, 17), Vector2(13, 18), Vector2(-46, 2), Vector2(44, 3)]
+const ROUND: Array[Vector2] = [Vector2(-30, 8), Vector2(28, 9), Vector2(-15, 17), Vector2(13, 18), Vector2(-46, 2),
+		Vector2(44, 3)]
 
 
 static func gather(world: World) -> void:

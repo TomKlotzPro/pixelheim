@@ -31,7 +31,8 @@ func _process(_delta: float) -> void:
 		_hat = hat
 		texture = WorldArt.texture(MarketBoats.FAMILY, hat) if hat != "" else null
 		offset = -WorldArt.foot(MarketBoats.FAMILY, hat) if hat != "" else Vector2.ZERO
-	var frame := _beast.sprite_frames.get_frame_texture(_beast.animation, _beast.frame) if _beast.sprite_frames != null else null
+	var frame := _beast.sprite_frames.get_frame_texture(_beast.animation,
+			_beast.frame) if _beast.sprite_frames != null else null
 	# Asleep it lies beside it, which is to say nowhere.
 	visible = frame != null and _hat != "" and not String(_beast.animation).begins_with("sleep")
 	if visible:
@@ -40,7 +41,8 @@ func _process(_delta: float) -> void:
 
 ## Where a hat's brim goes on `frame`, from its middle.
 static func _crown(frame: Texture2D, dir: String) -> Vector2:
-	var key := [frame.get_rid() if not frame is AtlasTexture else (frame as AtlasTexture).atlas.get_rid(), (frame as AtlasTexture).region if frame is AtlasTexture else Rect2(), dir]
+	var key := [frame.get_rid() if not frame is AtlasTexture else (frame as AtlasTexture).atlas.get_rid(),
+			(frame as AtlasTexture).region if frame is AtlasTexture else Rect2(), dir]
 	if not _crowns.has(key):
 		var image := Ink.pixels(frame)
 		var used := image.get_used_rect()

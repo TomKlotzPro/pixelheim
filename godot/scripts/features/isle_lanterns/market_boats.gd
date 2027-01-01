@@ -23,17 +23,23 @@ const SKIFFS: Array[Vector3i] = [
 	Vector3i(154, 346, 3), Vector3i(206, 350, 6), Vector3i(338, 349, 4), Vector3i(394, 345, 1),
 	Vector3i(112, 372, 2), Vector3i(176, 380, 5), Vector3i(370, 381, 3), Vector3i(430, 370, 6),
 	# beyond the sellers, north
-	Vector3i(128, 46, 4), Vector3i(192, 30, 2), Vector3i(228, 40, 6), Vector3i(330, 32, 1), Vector3i(376, 42, 5), Vector3i(420, 34, 3),
+	Vector3i(128, 46, 4), Vector3i(192, 30, 2), Vector3i(228, 40, 6), Vector3i(330, 32, 1),
+	Vector3i(376, 42, 5), Vector3i(420, 34, 3),
 	# and off both ends
-	Vector3i(48, 112, 5), Vector3i(36, 236, 1), Vector3i(50, 316, 4), Vector3i(492, 116, 2), Vector3i(506, 236, 6), Vector3i(496, 330, 1),
+	Vector3i(48, 112, 5), Vector3i(36, 236, 1), Vector3i(50, 316, 4), Vector3i(492, 116, 2),
+	Vector3i(506, 236, 6), Vector3i(496, 330, 1),
 ]
 ## Lights still further out, of whoever found no room: nothing of them but that.
-const FAR: Array[Vector2i] = [Vector2i(14, 70), Vector2i(4, 170), Vector2i(10, 290), Vector2i(70, 396), Vector2i(150, 410), Vector2i(260, 4), Vector2i(300, -8), Vector2i(90, 10),
-	Vector2i(470, 8), Vector2i(530, 80), Vector2i(540, 180), Vector2i(534, 300), Vector2i(470, 400), Vector2i(400, 412), Vector2i(330, 404), Vector2i(212, 408)]
+const FAR: Array[Vector2i] = [Vector2i(14, 70), Vector2i(4, 170), Vector2i(10, 290), Vector2i(70, 396),
+		Vector2i(150, 410), Vector2i(260, 4), Vector2i(300, -8), Vector2i(90, 10),
+	Vector2i(470, 8), Vector2i(530, 80), Vector2i(540, 180), Vector2i(534, 300), Vector2i(470, 400),
+	Vector2i(400, 412), Vector2i(330, 404), Vector2i(212, 408)]
 ## Paper boats with a candle on the water in the middle.
-const AFLOAT: Array[Vector2i] = [Vector2i(200, 206), Vector2i(236, 222), Vector2i(262, 200), Vector2i(292, 218), Vector2i(322, 204), Vector2i(350, 224), Vector2i(180, 226), Vector2i(276, 192)]
+const AFLOAT: Array[Vector2i] = [Vector2i(200, 206), Vector2i(236, 222), Vector2i(262, 200), Vector2i(292, 218),
+		Vector2i(322, 204), Vector2i(350, 224), Vector2i(180, 226), Vector2i(276, 192)]
 ## The strings over the heads of whoever walks there: their left end.
-const STRINGS := [["string_wide", Vector2i(171, 176)], ["string_wide", Vector2i(262, 180)], ["string_1", Vector2i(190, 62)], ["string_2", Vector2i(352, 62)]]
+const STRINGS := [["string_wide", Vector2i(171, 176)], ["string_wide", Vector2i(262, 180)],
+		["string_1", Vector2i(190, 62)], ["string_2", Vector2i(352, 62)]]
 
 ## One boat and all that hangs on it, each with its `turn` (0 the first in), the
 ## way it `comes` from, and its line of the view's `afloat`.
@@ -234,7 +240,8 @@ func _tie(one: Moored, there: float, quick: bool) -> void:
 			one.line = view.afloat.size()
 			view.afloat.append(Vector4.ZERO)
 		var px := MarketLayer.px()
-		view.afloat[one.line] = Vector4(one.hull.x + px.x, one.hull.y + px.y, one.hull.z + px.x, one.hull.w) if there >= 1.0 else Vector4.ZERO
+		view.afloat[one.line] = Vector4(one.hull.x + px.x, one.hull.y + px.y, one.hull.z + px.x,
+				one.hull.w) if there >= 1.0 else Vector4.ZERO
 		_hold(one, there > 0.0)
 
 

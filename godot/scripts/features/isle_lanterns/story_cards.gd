@@ -121,7 +121,8 @@ func _card(deed: Dictionary) -> Panel:
 	var card := Panel.new()
 	card.size = CARD
 	card.add_theme_stylebox_override("panel", UiStyle.window(14))
-	card.add_child(_picture(_ware_art(deed["id"]) if deed.has("ware") else ItemIcons.texture(deed["icon"]), Rect2(20, 24, CARD.x - 40, 64)))
+	card.add_child(_picture(_ware_art(deed["id"]) if deed.has("ware") else ItemIcons.texture(deed["icon"]),
+			Rect2(20, 24, CARD.x - 40, 64)))
 	var line := UiStyle.label(deed["card"], UiStyle.reading(18), UiStyle.INK)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -155,7 +156,8 @@ func _lay() -> void:
 	for i in _rows.size():
 		var off := i - _glide
 		var near := clampf(1.0 - absf(off), 0.0, 1.0)
-		_rows[i].position = (HELD + Vector2(off * STEP + signf(off) * minf(absf(off), 1.0) * 34.0 - CARD.x / 2.0, absf(off) * absf(off) * 5.0 - LIFT * near)).round()
+		_rows[i].position = (HELD + Vector2(off * STEP + signf(off) * minf(absf(off), 1.0) * 34.0 - CARD.x / 2.0,
+				absf(off) * absf(off) * 5.0 - LIFT * near)).round()
 		_rows[i].z_index = 20 - roundi(absf(off) * 2.0)
 		_rows[i].modulate = Color.WHITE.lerp(Color(0.62, 0.58, 0.66), 1.0 - near)
 		_rows[i].visible = absf(off) < 4.5
@@ -250,7 +252,8 @@ func _tell() -> void:
 		card.hide()
 	else:
 		var tween := card.create_tween().set_parallel()
-		tween.tween_property(card, "position", Vector2(card.position.x, WINDOW.end.y - 60), 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tween.tween_property(card, "position", Vector2(card.position.x, WINDOW.end.y - 60),
+				0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		tween.tween_property(card, "modulate:a", 0.0, 0.3).set_delay(0.12)
 	_foot()
 

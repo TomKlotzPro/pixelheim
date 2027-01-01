@@ -128,7 +128,8 @@ func _listen(world: World) -> void:
 	if _hush == NightMarket.SILENCE_S and not NightMarket.has("head_moon", GameState):
 		NightMarket.give("head_moon", GameState)
 		world.messages.flash(NightMarket.word("quiet"))
-		world.messages.flash("%s. %s" % [NightMarket.data()["goods"]["head_moon"]["name"], NightMarket.data()["goods"]["head_moon"]["line"]])
+		world.messages.flash("%s. %s" % [NightMarket.data()["goods"]["head_moon"]["name"],
+				NightMarket.data()["goods"]["head_moon"]["line"]])
 		GameState.save_now()
 
 
@@ -140,4 +141,5 @@ func field_lanterns(report: HarnessReport) -> String:
 	if boats == null:
 		return ""
 	var had := GameState.progression.story_seen.filter(func(mark: String) -> bool: return mark.begins_with("lanterns:"))
-	return "%s sellers%d %s" % [boats.describe(), _sellers(report.world).size(), ",".join(had.map(func(mark: String) -> String: return mark.trim_prefix("lanterns:")))]
+	return "%s sellers%d %s" % [boats.describe(), _sellers(report.world).size(),
+			",".join(had.map(func(mark: String) -> String: return mark.trim_prefix("lanterns:")))]

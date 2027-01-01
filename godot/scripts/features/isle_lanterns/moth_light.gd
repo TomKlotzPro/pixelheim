@@ -21,7 +21,8 @@ var _side := -1.0
 
 ## There while it should be: had, at night, in the open.
 static func keep(in_world: World) -> void:
-	var out: bool = NightMarket.has("moth_lantern", GameState) and Lights.under_sky(in_world.map) and Weather.lamps_lit(in_world.map, GameState.world.steps)
+	var out: bool = NightMarket.has("moth_lantern", GameState) \
+			and Lights.under_sky(in_world.map) and Weather.lamps_lit(in_world.map, GameState.world.steps)
 	if is_instance_valid(here) and not here.is_queued_for_deletion():
 		if not out:
 			here.queue_free()
