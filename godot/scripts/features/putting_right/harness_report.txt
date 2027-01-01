@@ -1,0 +1,4 @@
+# The report fields of putting right: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+righting | the last of the three worst seen put right (RightScene) this run, and whether it still goes on: rook_captain:split done

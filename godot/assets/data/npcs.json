@@ -2051,8 +2051,8 @@
     },
     {
       "id": "saltmere_hob",
-      "about": "PIX-623: one of Fenwick's five red cloaks, home on the coast once his secret is kept (fenwick_locket's `spare`); he writes to Fenwick (post.json's `north_stair`).",
-      "when": {"kind": "choice", "questId": "fenwick_locket", "option": "spare"},
+      "about": "PIX-623: one of Fenwick's five red cloaks, home on the coast once his secret is kept (fenwick_locket's `spare`), or their bail is paid; he writes to Fenwick (post.json's `north_stair`).",
+      "when": {"kind": "choice", "questId": "fenwick_locket", "option": "spare", "or": {"kind": "righted", "deed": "fenwick_locket:turn_in"}},
       "mapId": "saltmere",
       "x": 36,
       "y": 19,
@@ -2062,6 +2062,15 @@
       "lines": [
         "I wore the red cloak, and I ran. Fenwick says somebody kept quiet for us. I mend nets now. Nets don't ask where the pay went.",
         "Five of us came home by the north stair. My mother hit me with a ladle, then fed me. In that order."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "righted", "deed": "fenwick_locket:turn_in"},
+          "lines": [
+            "Forty gold, somebody paid for me. I've never cost forty gold before. I mend nets now. I'm trying to be worth it.",
+            "Five of us came home by the north stair. My mother hit me with a ladle, then fed me. In that order."
+          ]
+        }
       ]
     },
     {

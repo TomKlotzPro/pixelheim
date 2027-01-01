@@ -251,6 +251,8 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					assert_eq(Realm.place(String(when["placeId"])).get("mapId", ""), npc["mapId"], "%s: their own place, the crown's" % npc["id"])
 				"chosen":
 					pass
+				"righted":
+					assert_true(Pebbles.deed(when["deed"]).has("right"), "%s: a hard deed, put right" % npc["id"])
 				_:
 					fail_test("%s: a beat of no kind we know: %s" % [npc["id"], when["kind"]])
 			assert_false(entry["lines"].is_empty(), "%s says something" % npc["id"])
