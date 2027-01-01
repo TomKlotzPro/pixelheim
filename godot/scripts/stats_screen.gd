@@ -688,7 +688,7 @@ func _set_keys() -> void:
 	# for it twice.
 	if rows[selected]["enabled"] and not _told_of():
 		verb = (Text.t("spend a stat point (%d left)") if selected < Skills.STATS.size() else Text.t("spend a skill point (%d left)")) % _left()
-	var jar := "{key:%s}  what they say of you      " % _jar_key() if _told_of() else ""
+	var jar := "{key:" + _jar_key() + "}  what they say of you      " if _told_of() else ""
 	say_keys(Layout.footer_for(info_scroll, "Arrows  choose      " + ("{key:interact}  " + verb + "      " if verb != "" else "") + jar + "{key:stats} / Esc  close"))
 
 
