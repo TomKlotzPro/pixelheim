@@ -2306,7 +2306,7 @@
       "about": "One who gave up (mercy.json): there once the ledger says they are about (Mercy.note), let go or robbed and been back.",
       "when": {"kind": "seen", "sceneId": "mercy:squint:about"},
       "mapId": "saltmere",
-      "x": 24,
+      "x": 22,
       "y": 20,
       "sprite": "pirate_gunner",
       "name": "Squint",
