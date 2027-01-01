@@ -101,7 +101,7 @@
           "id": "settler_mira",
           "lines": ["It was RED! (She looks at the wool in her hands. It is blue. So is all the rest.)"],
           "carries": true,
-          "told": "...Blue. I've worked in blue all week. What was red? (It has settled on YOUR shoulder now.)",
+          "told": "...Blue. I've worked in blue all week. Then what was RED?",
           "nodded": "RED! I could weep! (She reaches for more blue.)"
         }
       ]
@@ -185,7 +185,7 @@
   "jar": {
     "name": "An empty jar",
     "ask": "An empty jar, a slip of paper, a pen. What would you like to put down?",
-    "kind": "%s, who felled you last",
+    "felled": "What felled you last: %s",
     "leave": "Nothing today",
     "put": "\"%s.\" You put the lid on. It knocks twice, and settles. You'll hit its kind %d%% harder until tomorrow.",
     "left": "You leave the lid off. It can wait. It has company.",

@@ -8,6 +8,9 @@ hessa-told-off | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:firs
 hessa-nodded | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 36,33 --walk r --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=hessa:first.* sulks=.*kid_pip.* open=none | town story
 hessa-hers | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 40,29 --walk r --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=hessa:first.* sulks=.*kid_nell.*seek:villager_ana open=none | town story
 hessa-soothed | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:first --at 40,29 --walk r --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale=hessa:first.* sulks=kid_pip,villager_ana.* open=none | town story
+# Sela, over her counter, and by her tent before there is an inn.
+hessa-counter | --map town_inn --town-tier 4 --day 3 --hour 11:00 --tale hessa:second --at 8,4 --walk u --keys e,wait,e,wait,down,wait,e,wait,e,wait,wait,wait | tale=hessa:third.* open=none | rooms story
+hessa-french | --map town_cellar --town-tier 3 --day 3 --hour 11:00 --tale hessa:cloth --at 4,7 --walk u --keys e,wait overflow --lang fr | plate=.* overflow=0 | rooms lang
 # The last of them told off at night, still up for it: it settles on the hero.
 hessa-settles | --map town --town-tier 3 --day 3 --hour 22:30 --tale hessa:third --at 38,24 --walk u --keys e,wait,e,wait,down,wait,e,wait,e,wait,wait,wait,wait | tale=hessa:name.* sulks=hero.* plate=.*cross.about.a.bucket.* open=none | town story
 # Whose? A wrong name is asked again; the right one sends the hero down.

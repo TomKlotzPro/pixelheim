@@ -9,6 +9,9 @@ extends Feature
 const SULK := "sulk"
 ## Where it sits, from the middle of whoever has it: the shoulder, clear of a face.
 const SHOULDER := Vector2(10, -11)
+const BUCKET := "bucket_red"
+## And what the other hand carries, by its foot.
+const HAND := Vector2(-9, 8)
 const FLIGHT_S := 1.3
 
 
@@ -63,6 +66,7 @@ func _dress(world: World) -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		_wear(villager, not villager.away and not villager.lying() and not Hessa.sulks(villager.data["id"], GameState).is_empty())
 	_wear(world.player, Hessa.on_hero(GameState))
+	_carry(world.player, Tales.beat(Hessa.ID, GameState).get("id", "") == "back")
 	HessaLayer.refresh(world.view)
 
 
@@ -73,8 +77,28 @@ static func _wear(who: Node2D, grey: bool) -> void:
 		sulk.position = SHOULDER
 		who.add_child(sulk)
 	elif not grey and there != null:
+		# Let go of, it goes up like steam.
 		there.name = "gone"
-		there.queue_free()
+		if GameState.settings.reduce_motion:
+			there.queue_free()
+			return
+		var steam := there.create_tween()
+		steam.tween_property(there, "position:y", SHOULDER.y - 16.0, 0.9)
+		steam.parallel().tween_property(there, "modulate:a", 0.0, 0.9)
+		steam.tween_callback(there.queue_free)
+
+
+## The red bucket in the hero's hand, from under its cloth up to Hessa.
+static func _carry(hero: Node2D, held: bool) -> void:
+	var there := hero.get_node_or_null(BUCKET)
+	if held and there == null:
+		var bucket := WorldArt.sprite(HessaLayer.FAMILY, BUCKET)
+		bucket.name = BUCKET
+		bucket.position = HAND
+		bucket.z_index = 1
+		hero.add_child(bucket)
+	elif not held and there != null:
+		there.free()
 
 
 static func _sulk() -> AnimatedSprite2D:
@@ -123,6 +147,8 @@ static func _wanted(id: String) -> bool:
 func _answered(world: World, villager: Npc, id: String, told: bool) -> void:
 	var gone := Hessa.answer(id, told, GameState)
 	if gone and is_instance_valid(villager):
+		if villager.has_node(SULK):
+			villager.get_node(SULK).free()
 		_fly(world, villager.position + SHOULDER)
 	_dress(world)
 	if gone and Hessa.on_hero(GameState):
@@ -181,7 +207,7 @@ func _fill(world: World) -> void:
 		var name: String = Bestiary.monster(kind)["name"]
 		var box := DialogueBox.new()
 		box.npc = {"id": "tale", "name": jar["name"], "lines": [jar["ask"]]}
-		box.choices = [jar["kind"] % name, jar["leave"]]
+		box.choices = [jar["felled"] % name, jar["leave"]]
 		box.replies = [jar["put"] % [name, roundi(Hessa.LIGHTER * 100)], jar["left"]]
 		box.on_choice = func(index: int) -> void:
 			if index == 0:

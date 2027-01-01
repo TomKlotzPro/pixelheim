@@ -75,7 +75,7 @@ static func covered(state: GameStateScript) -> bool:
 
 ## The hero fell to one of `kind`.
 static func felled(kind: String, state: GameStateScript) -> void:
-	if kind != "":
+	if not Bestiary.monster(kind).is_empty():
 		Tales.keep(ID, "felled", kind, state)
 
 
