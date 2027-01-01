@@ -120,6 +120,8 @@ var _heart: PetLight
 ## done, till the fight is over.
 var _struck_by_it := {}
 var _spent := false
+## The last level it was seen at.
+var _level := 0
 ## The cell it goes and points at while the hero stands, and whether it has
 ## looked for one since they stopped.
 var _points_at := NO_CELL
@@ -148,6 +150,8 @@ static func keep(on: World, placed := false) -> void:
 		on.pet.come_up()
 	elif on.pet._may_grow():
 		on.pet.grow()
+	else:
+		on.pet._tell_level()
 
 
 ## One of `kind`, by its own script.
@@ -171,6 +175,7 @@ func wear(at_age: int) -> void:
 	var mine := Pets.kept(GameState.settlement, id)
 	called = mine["name"]
 	fights = Pets.fed(GameState.settlement, id, age)
+	_level = Pets.level(GameState.settlement, id)
 	_draw_as(Pets.sheet(id, age, mine["coat"]))
 	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
 
@@ -509,6 +514,17 @@ func grow() -> void:
 	_wind = -1.0
 	_growing = GrowthScreen.of(self, Pets.age(GameState.settlement, id))
 	world.add_child(_growing)
+
+
+## A level it has gained, said once over its head; the one it grows with has a
+## scene to itself.
+func _tell_level() -> void:
+	var level := Pets.level(GameState.settlement, id)
+	if level <= _level or Pets.age(GameState.settlement, id) > age or down():
+		return
+	_level = level
+	world.fx.float_text(Text.t("%s, level %d") % [called, level], global_position + Vector2(0, _top() - 6.0), UiStyle.GOLD, false, self)
+	Sound.play("skill_docked", true, 1.0, VOICE_DB)
 
 
 ## Its joy, for a moment.

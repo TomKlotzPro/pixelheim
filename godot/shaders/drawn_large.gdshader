@@ -1,4 +1,5 @@
 shader_type canvas_item;
+render_mode unshaded;
 // A little figure drawn twice as fine as it is, for a page that shows it large
 // (AnimalScreen): each of its pixels cut in four, a corner taking the colour of
 // its two neighbours where they agree (Scale2x). Its steps are halved, and no

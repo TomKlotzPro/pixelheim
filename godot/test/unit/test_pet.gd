@@ -5,6 +5,13 @@ extends "res://test/pet_case.gd"
 ## each of its tricks. A kind's own are in test_pet_<kind>.gd.
 
 
+class HeardFx extends QuietFx:
+	var said: Array[String] = []
+
+	func float_text(text: String, _at: Vector2, _color: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
+		said.append(text)
+
+
 func test_it_fights_as_its_age_says_and_never_worse_as_it_grows() -> void:
 	for row: Dictionary in Pets.data()["kinds"]:
 		var was := {"health": 0.0, "blow": 0.0, "draws": 0}
@@ -211,3 +218,19 @@ func test_what_it_is_given_it_has_at_once() -> void:
 	pet.heed()
 	assert_almost_eq(float(pet.most()), most * 1.24, 1.0)
 	assert_almost_eq(pet.share(), 0.5, 0.05)
+
+
+## Said over its head; the one it grows with has a scene to itself.
+func test_a_level_it_gains_is_said_once() -> void:
+	var pet := _beside("dog")
+	var heard: HeardFx = autofree(HeardFx.new())
+	_world.fx = heard
+	pet._tell_level()
+	assert_eq(heard.said.size(), 0)
+	Pets.earn(GameState.settlement, HeroState.xp_to_next_for(1))
+	pet._tell_level()
+	pet._tell_level()
+	assert_eq(heard.said, ["Biscuit, level 2"] as Array[String])
+	Pets.earn(GameState.settlement, _xp_of(1))
+	pet._tell_level()
+	assert_eq(heard.said.size(), 1)
