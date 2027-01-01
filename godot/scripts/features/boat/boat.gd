@@ -104,7 +104,8 @@ static func under_way() -> bool:
 ## Saltmere's jetty unless she was left at a shore of the Offing by a hero still
 ## there: gone home any other way, they find her back.
 static func keep(world: World) -> void:
-	if under_way() or world.crossing.passing:
+	# Patience has her along (IsleTurtle.carry).
+	if under_way() or IsleTurtle.under_way() or world.crossing.passing:
 		return
 	if ReachPlane.holds(world.map.id) and world.map.id != Offing.MAP and not GameState.settlement.boat.is_empty():
 		GameState.settlement.boat = {}

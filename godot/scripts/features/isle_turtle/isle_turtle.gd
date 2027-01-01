@@ -60,15 +60,16 @@ var _under := Node2D.new()
 var _rises := Node2D.new()
 var _foam := Sprite2D.new()
 var _shell := Sprite2D.new()
-var _head := Sprite2D.new()
+var _head: Sprite2D
 var _fins: Array[Sprite2D] = []
-var _tail := Sprite2D.new()
+var _tail: Sprite2D
 var _trees: Array[Sprite2D] = []
 var _goats: Array[Sprite2D] = []
 var _capstan: Sprite2D
 var _anselm: AnimatedSprite2D
 var _mark: Sprite2D
 var _smoke := Node2D.new()
+var _lit: Sprite2D
 var _reefs: Array[Node2D] = []
 
 
@@ -76,6 +77,11 @@ static func table() -> Dictionary:
 	if _table.is_empty():
 		_table = JSON.parse_string(FileAccess.get_file_as_string(ART + "turtle.json"))
 	return _table
+
+
+## Whether she has the hero on her brow, on the open sea.
+static func under_way() -> bool:
+	return is_instance_valid(here) and here.phase == SWIMS
 
 
 ## Whether the hero's map is hers and she is drawn on it.
@@ -138,7 +144,7 @@ func _ready() -> void:
 			var lit := thing(name)
 			lit.texture = preload("res://assets/world/isle_turtle/things_lit.png")
 			lit.material = Lights.unshaded()
-			lit.name = "lit"
+			_lit = lit
 			piece.add_child(lit)
 			_smoke.position = Vector2(16, -60)
 			_smoke.draw.connect(_draw_smoke)
@@ -165,8 +171,24 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	# The drawing gone, not the world closing.
+	if is_instance_valid(world) and not world.is_queued_for_deletion() and world.is_inside_tree():
+		_let_go()
 	if here == self:
 		here = null
+
+
+## Taken off her by other means (the map's travel, a fall): on foot where they are, and
+## she is where she last lay.
+func _let_go() -> void:
+	if phase == LIES or not is_instance_valid(world) or not is_instance_valid(world.player):
+		return
+	if phase == SWIMS:
+		world.player.z_index -= Z_SWIMS
+	_hold(false, phase == SWIMS)
+	phase = LIES
+	if is_inside_tree() and not is_queued_for_deletion():
+		settle()
 
 
 static func _at(name: String) -> Vector2:
@@ -244,11 +266,15 @@ func carries(at: Vector2) -> bool:
 func _physics_process(delta: float) -> void:
 	_since += delta
 	shiver = maxf(0.0, shiver - delta * 1.3)
+	if phase != LIES and not _hopping and not world.player.position.is_equal_approx(_held_at):
+		_let_go()
 	match phase:
 		SWIMS:
 			_swim(delta)
 		WINDS:
 			_wind(delta)
+	if phase != LIES:
+		_held_at = world.player.position
 	_pose(delta)
 
 
@@ -291,9 +317,7 @@ func _pose(delta: float) -> void:
 	_frame_of(_capstan, "capstan_%d" % posmod(int(wound / (PI / 12.0)), 6))
 	if _mark != null:
 		_mark.visible = phase == LIES and Turtle.beat(GameState) in ["meet", "map"]
-	var lit := _rises.find_child("lit", true, false) as Sprite2D
-	if lit != null:
-		lit.visible = Weather.lamps_lit(view.data, GameState.world.steps)
+	_lit.visible = Weather.lamps_lit(view.data, GameState.world.steps)
 	_sea.queue_redraw()
 	_smoke.queue_redraw()
 
@@ -494,6 +518,7 @@ func _stand_hero(cell: Vector2i) -> void:
 func _hold(held: bool, friends := false) -> void:
 	var hero := world.player
 	hero.aloft = held
+	_held_at = hero.position
 	if held:
 		_layer = hero.collision_layer
 		hero.collision_layer = 0
@@ -591,6 +616,8 @@ func carry() -> void:
 
 var _from := Vector2.ZERO
 var _hopping := false
+## Where she or her capstan last had the hero.
+var _held_at := Vector2.ZERO
 
 
 func _swim(delta: float) -> void:

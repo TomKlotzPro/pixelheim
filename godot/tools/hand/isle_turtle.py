@@ -421,6 +421,16 @@ def things():
     c.map(24, 20, ['r.r', '.r.', 'r.r'], {'r': C('red', 2)})
     c.outline()
     out['framed'] = c
+    c = Cel(20, 20)  # the same with no frame yet, pinned up by its corners in a small house
+    c.rect(1, 1, 18, 18, C('plaster', 4)); c.rect(1, 18, 18, 18, C('plaster', 2)); c.rect(18, 1, 18, 18, C('plaster', 3))
+    c.fill(ellipse(20, 20, 11, 10, 5.6, 4.6), 'timber', 2); c.fill(ellipse(20, 20, 11, 10, 4.6, 3.6), 'grass', 3)
+    c.map(9, 7, ['.ll.', 'lLLl', '.ll.'], {'l': C('leaf', 2), 'L': C('leaf', 4)}); c.map(3, 9, ['.tt', 'tkt', '.tt'], {'t': C('tide', 3), 'k': C('gilt', 3)})
+    for x0, y0 in ((7, 4), (14, 4), (7, 16), (14, 16)):
+        c.dot(x0, y0, C('tide', 3))
+    for x0, y0 in ((2, 2), (17, 2)):
+        c.dot(x0, y0, C('red', 2))
+    c.outline()
+    out['pinned'] = c
     return out
 
 
