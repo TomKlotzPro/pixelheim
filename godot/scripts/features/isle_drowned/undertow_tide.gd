@@ -309,7 +309,7 @@ func gather(on: bool) -> void:
 		return
 	for i in SKIFFS.size():
 		var art := "skiff_%d" % i
-		var root := UndertowLayer._stand(view, art, Vector2(Undertow.at(Vector2i.ZERO) * MapView.TILE) + (SKIFFS[i] as Vector2), Npc.rim_material())
+		var root := UndertowLayer.stand(view, art, Vector2(Undertow.at(Vector2i.ZERO) * MapView.TILE) + (SKIFFS[i] as Vector2), Npc.rim_material())
 		root.z_index = 1
 		var shines := WorldArt.sprite(UndertowLayer.FAMILY, art, true)
 		shines.material = Lights.unshaded()

@@ -4,7 +4,8 @@
   "title": "Somewhere with Sand",
   "who": "pirate_agatha",
   "when": [{"kind": "seen", "sceneId": "bowls:played"}],
-  "order": 90, "afar": true,
+  "order": 90,
+  "afar": true,
   "beats": [
     {
       "id": "ask",

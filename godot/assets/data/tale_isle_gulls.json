@@ -3,7 +3,8 @@
   "id": "isle_gulls",
   "title": "Ten Thousand and Six",
   "who": "signe",
-  "order": 91, "afar": true,
+  "order": 91,
+  "afar": true,
   "when": {"kind": "seen", "sceneId": "isle:gulls"},
   "beats": [
     {

@@ -56,9 +56,9 @@ func _raise(view: MapView) -> void:
 		block(view, cell)
 	for id: String in STANDS:
 		var box: Rect2i = Undertow.HOUSES[id] if Undertow.HOUSES.has(id) else Undertow.LOST[id]
-		tide.houses[id] = _stand(view, id, foot_of(box), tide.look(STANDS[id]))
-	tide.ferry = _stand(view, "ferry_sunk", foot_of(Undertow.FERRY) - Vector2(0, 4), tide.look(1.0))
-	var tower := _stand(view, "belfry", foot_of(Undertow.BELFRY), see_through_material())
+		tide.houses[id] = stand(view, id, foot_of(box), tide.look(STANDS[id]))
+	tide.ferry = stand(view, "ferry_sunk", foot_of(Undertow.FERRY) - Vector2(0, 4), tide.look(1.0))
+	var tower := stand(view, "belfry", foot_of(Undertow.BELFRY), see_through_material())
 	cast(view, tower.position, 46.0, 150.0)
 	# Somebody has a lamp on its stair.
 	var slits := WorldArt.sprite(FAMILY, "belfry", true)
@@ -66,7 +66,7 @@ func _raise(view: MapView) -> void:
 	slits.set_meta("cell", Undertow.at(Undertow.BELFRY.position))
 	tower.add_child(slits)
 	view.panes.append(slits)
-	var bench := _stand(view, "bench", foot_of(Rect2i(BENCH, Vector2i(2, 1))), see_through_material())
+	var bench := stand(view, "bench", foot_of(Rect2i(BENCH, Vector2i(2, 1))), see_through_material())
 	cast(view, bench.position, 36.0, 12.0)
 	var shines := WorldArt.sprite(FAMILY, "bench", true)
 	shines.material = Lights.unshaded()
@@ -83,7 +83,7 @@ static func foot_of(box: Rect2i) -> Vector2:
 	return Vector2(Undertow.at(box.position) * TILE) + Vector2(box.size.x * TILE / 2.0, box.size.y * TILE - 1)
 
 
-static func _stand(view: MapView, art: String, foot: Vector2, look: Material) -> Node2D:
+static func stand(view: MapView, art: String, foot: Vector2, look: Material) -> Node2D:
 	var root := Node2D.new()
 	root.position = foot
 	root.add_to_group("decor")
@@ -95,7 +95,7 @@ static func _stand(view: MapView, art: String, foot: Vector2, look: Material) ->
 
 
 func _hang(view: MapView) -> void:
-	var root := _stand(view, "sign_post", Vector2(BOARD * TILE) + Vector2(8, TILE - 1), see_through_material())
+	var root := stand(view, "sign_post", Vector2(BOARD * TILE) + Vector2(8, TILE - 1), see_through_material())
 	cast(view, root.position, 12.0, 30.0)
 	block(view, BOARD)
 

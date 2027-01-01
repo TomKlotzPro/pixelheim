@@ -51,7 +51,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 			_say(world, npc, says["yours"], func() -> void:
 				_say(world, {"id": "letter", "name": ""}, says["letter"], func() -> void:
 					_say(world, npc, says["stamp"], func() -> void:
-						Sound.play("stamp")
+						Sound.play("postmark")
 						Tales.go_on(LostLetters.TALE, GameState)
 						if is_instance_valid(Boat.here):
 							Boat.here.dress()

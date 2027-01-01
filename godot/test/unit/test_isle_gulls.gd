@@ -46,6 +46,13 @@ func test_everything_is_reached_on_foot() -> void:
 		assert_true(been.has(GullRockLayer.at(Vector2i(PuffinColony.slot(i) / MapView.TILE))), "the queue's %d" % i)
 
 
+## Asked for before daybreak, the night just over, it lasts until the next evening.
+func test_supper_ends_after_dark() -> void:
+	for at: float in [0.0, 700.0, 1335.0, 1430.0]:
+		var after := Pufflings.after_supper(3 * DayNight.DAY_CYCLE_STEPS + at)
+		assert_true(DayNight.is_night(after) and after > 3 * DayNight.DAY_CYCLE_STEPS + at, "from %d" % at)
+
+
 func test_a_night_from_the_first_to_the_cliff() -> void:
 	GameState.world.steps = Pufflings.after_supper(3 * DayNight.DAY_CYCLE_STEPS + 300.0)
 	assert_false(Pufflings.out(GameState), "not before Signe has asked")

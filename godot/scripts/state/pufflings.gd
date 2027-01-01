@@ -122,9 +122,13 @@ static func count(state: GameStateScript) -> int:
 	return COUNT + back(state)
 
 
-## The steps supper ends at today, now where it already has.
+## The steps supper ends at today, now where it already has; the next evening's in the
+## last dark hour before a morning, when this night is over.
 static func after_supper(steps: float) -> float:
-	return maxf(steps, floorf(steps / DayNight.DAY_CYCLE_STEPS) * DayNight.DAY_CYCLE_STEPS + DUSK)
+	var evening := floorf(steps / DayNight.DAY_CYCLE_STEPS) * DayNight.DAY_CYCLE_STEPS + DUSK
+	if steps > evening and not DayNight.is_night(steps):
+		evening += DayNight.DAY_CYCLE_STEPS
+	return maxf(steps, evening)
 
 
 ## The queue one may join, by the day: who stands `i`th once the hero has stood in their
