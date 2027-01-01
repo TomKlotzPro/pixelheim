@@ -109,6 +109,14 @@ func test_the_journal_has_a_row_and_the_next_line_leads_once_nothing_else_is_ask
 	assert_eq(Journal.followed(state.progression, state.settlement, {}, lead), "court", "the bow is on its row")
 
 
+func test_a_banquet_paid_for_leads_before_an_errand() -> void:
+	var errand: String = Quests.all().filter(func(quest: Dictionary) -> bool: return not Journal.is_main_line(quest))[0]["id"]
+	state.progression.quests[errand] = {}
+	var banquet := {"row": "banquet", "title": "The feast"}
+	assert_eq(Bearing.after(state.progression, state.settlement, {}, {}, null, banquet), banquet)
+	assert_ne(Bearing.after(state.progression, state.settlement, {}, {}, null, {"row": "table"}), {"row": "table"}, "the rest of the crown's waits its turn")
+
+
 func test_what_it_leads_to_is_there() -> void:
 	for piece: String in ["bed_straw", "throne", "table_council", "map_realm"]:
 		assert_eq(([Bearing.CASTLE] + RoomArt.WINGS).filter(func(room: String) -> bool: return RoomArt.placed(room, piece).has_area()).size(), 1, piece)

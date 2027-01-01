@@ -174,7 +174,7 @@ func on_player_died() -> void:
 	get_tree().create_timer(lies - Sound.HUSH_S, false).timeout.connect(Sound.hush)
 	# Where they will wake is drawn ahead while they lie there, not in the
 	# frame they wake in; the Night of Bells sets its own scene.
-	var ahead: Dictionary = {} if world.night.running() or climbing else Upkeep.waking(GameState.progression.prologue, Town.done_projects(GameState.settlement))
+	var ahead: Dictionary = {} if world.night.running() or climbing else Upkeep.waking(GameState.progression.prologue, Town.done_projects(GameState.settlement), Crowning.lives_in_castle(GameState.settlement))
 	var place: MapData = null if ahead.is_empty() else world.load_map(ahead["mapId"])
 	if place != null:
 		world.arrival.draw_ahead(place, Vector2i(ahead["x"], ahead["y"]))
@@ -209,7 +209,7 @@ func on_player_died() -> void:
 	world.go(place, bed, Passage.CUT)
 	world.player.respawn(MapView.center(bed))
 	world.last_player_position = world.player.position  # a respawn is not a walk
-	if inn["woke"] == "inn":
+	if inn["woke"] in ["inn", "castle"]:
 		_wake_in_bed()
 	else:
 		world.player.drawing.rise()
@@ -218,11 +218,11 @@ func on_player_died() -> void:
 		world.hud.hint("way_back")
 
 
-## In the inn's bed, beside the cell they get up on, the covers up to their
+## In the bed, the inn's or their own, beside the cell they get up on, the covers up to their
 ## chin, until the dark has opened, or the player does anything at all.
 func _wake_in_bed() -> void:
 	var hero := world.player
-	var bed: Dictionary = world.view.room["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == "bed_plain")[0]
+	var bed: Dictionary = world.view.room["pieces"].filter(func(piece: Dictionary) -> bool: return String(piece["name"]).begins_with("bed_"))[0]
 	var asleep := SleepScene.Lying.new(bed, HeroArt.abed(GameState.upkeep.hero_clad()))
 	world.view.actors.add_child(asleep)
 	hero.drawing.show_shadow(false)

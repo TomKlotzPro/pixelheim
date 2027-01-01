@@ -3,7 +3,8 @@ extends RefCounted
 ## areas: quest story
 ## The journal's Reign, for whoever wears the crown: what it came to, a line
 ## and a stamp each, by the day: the crowning, the first answer at court, the
-## camps freed, the places that joined and the country they became (Realm).
+## camps freed, the places that joined and the country they became (Realm); then
+## who serves and what was built, which no day was kept of.
 
 var journal: JournalScreen
 
@@ -38,6 +39,12 @@ static func entries(settlement: SettlementState, seen: Array[String]) -> Array[D
 	# As they were written where two fell on one day.
 	var order := out.duplicate()
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["day"] < b["day"] or a["day"] == b["day"] and order.find(a) < order.find(b))
+	var serving := Guard.serving(seen)
+	if not serving.is_empty():
+		out.append({"stamp": "guard", "day": -1, "name": Text.t("The crown's guard: %d of %d") % [serving.size(), Town.guard()["hires"].size()], "line": Text.t("Each at their post, and paid in writing.")})
+	for work: Dictionary in Town.royal()["works"]:
+		if Royal.stands(work["id"], settlement):
+			out.append({"stamp": "work", "day": -1, "name": Text.t("Built: %s") % Text.mid(work["name"]), "line": Text.t("Ordered at the council table.")})
 	return out
 
 

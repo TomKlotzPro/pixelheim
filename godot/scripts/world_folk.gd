@@ -256,7 +256,8 @@ const REACH := 28.0
 
 
 ## The villager beside the hero (Npcs.beside), with who: the one standing
-## there; or {}.
+## there; or {}. One the hero isn't facing leaves E to the dragon they have
+## turned to, to get on it.
 func beside() -> Dictionary:
 	var occupied := {}
 	var standing := {}
@@ -272,6 +273,8 @@ func beside() -> Dictionary:
 				standing[cell] = villager
 	var found := Npcs.beside(occupied, world.player_cell, Vector2i(world.player.facing))
 	if not found.is_empty():
+		if Vector2(found["side"]).dot(world.player.facing) <= 0.0 and world.pet != null and Ride.carries(world.pet) and world.pet.in_reach() and world.pet.ahead():
+			return {}
 		found["who"] = standing[found["cell"]]
 	return found
 

@@ -11,3 +11,5 @@ ride-village | --map overworld --at 46,37 --level 21 --pet dragonet:4:ember:Brai
 ride-no | --map overworld --at 44,37 --level 21 --pet dragonet:2:ember:Braise --keys e --wait 0.4 | map=overworld ride=no pet=dragonet:2:.* | travel
 ride-map-travel | --map town --at 40,24 --level 21 --routes saltmere:6 --built waystation_saltmere --pet dragonet:4:ember:Braise waypoints ride --fly d:3 worldmap --choose waystation_saltmere --keys e --wait 3.2 | map=overworld cell=\(19, 49\) open=none ride=no pet=dragonet:4:up:.* | travel
 ride-in-a-fight | --map overworld --at 44,37 --role warrior --level 21 --pet dragonet:4:ember:Braise fight --foe troll --keys e --wait 0.4 | map=overworld ride=no pet=dragonet:4:up:.* | travel combat
+# Turned to the dragon with a soldier behind: E gets on it.
+ride-before-soldier | --map overworld --at 83,45 --town-tier 4 --house-tier 4 --level 14 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --freed goblins --pet dragonet:4:ember:Braise --keys wait,d,wait,a,wait,e --wait 0.3 | open=none ride=[mrf].*:.* | travel town

@@ -43,13 +43,16 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 	return story if not story.is_empty() else after(progression, settlement, items, discovered, post, crown)
 
 
-## What's left to do once the story is told, one thing: a quest in hand (one
+## What's left to do once the story is told, one thing: tonight's banquet (the
+## `crown`'s, paid for, and it won't wait), a quest in hand (one
 ## ready to hand in first), what the `crown` has waiting today (CrownDay.lead),
 ## a notice still wanted on the board, a piece of
 ## the Post in the satchel (`post`), then Fafnyr's hoard: the Hollow King in
 ## the Kings' Vault, and the floors under his throne, which have no end. {}
 ## with none of them open.
 static func after(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null, crown := {}) -> Dictionary:
+	if crown.get("row", "") == "banquet":
+		return crown
 	var in_hand := Quests.all().filter(func(quest: Dictionary) -> bool:
 		return progression.quests.has(quest["id"]) and not progression.quests[quest["id"]].get("done", false))
 	var ready := in_hand.filter(func(quest: Dictionary) -> bool: return Quests.is_ready(quest, progression.quests, items))
