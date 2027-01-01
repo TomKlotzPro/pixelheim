@@ -76,20 +76,25 @@ static func ready(each: Dictionary, state: GameStateScript) -> bool:
 	return [each["from"], each["to"]].all(func(who: String) -> bool: return Post.reachable(who, state.progression, state.settlement, state.world.discovered))
 
 
-static var _drawn := {}
-
-## The day's three, those taken since the morning among them, so the others keep their
-## places: drawn once (who can be reached is asked of every gate) for the day, the
-## village's age, and what has gone.
+## The day's three: drawn at the morning's first look and kept (`today`, each with its
+## day), so that a region found or an aunt brought at noon changes tomorrow's alone. Those
+## taken since are among them, so the others keep their places.
 static func today(state: GameStateScript) -> Array[String]:
 	if not open(state):
 		return []
 	if not asked.is_empty():
 		return asked
-	var as_of := [state.get_instance_id(), Gathering.day_of(state.world.steps), state.settlement.town_tier, state.world.discovered.size(), state.post.loads.get("gone", {}).hash(), out(state.post).keys()]
-	if _drawn.get("as_of") != as_of:
-		_drawn = {"as_of": as_of, "three": _draw(state)}
-	return _drawn["three"]
+	var day := Gathering.day_of(state.world.steps)
+	var kept := _kept(state.post, "today")
+	if day not in kept.values():
+		kept.clear()
+		# A morning that brings none is drawn once as well.
+		kept[""] = day
+		for id in _draw(state):
+			kept[id] = day
+	var three: Array[String] = []
+	three.assign(all().map(func(each: Dictionary) -> String: return each["id"]).filter(func(id: String) -> bool: return kept.has(id)))
+	return three
 
 
 ## From what hasn't gone yet, then from what went the longest ago.
@@ -109,10 +114,7 @@ static func _draw(state: GameStateScript) -> Array[String]:
 	if fresh.size() < count:
 		again.sort_custom(func(a: String, b: String) -> bool: return int(gone[a]) < int(gone[b]) or (gone[a] == gone[b] and a < b))
 		fresh.append_array(again.slice(0, count - fresh.size()))
-	var three := Post.pick(fresh, day, count)
-	var placed: Array[String] = []
-	placed.assign(all().map(func(each: Dictionary) -> String: return each["id"]).filter(func(id: String) -> bool: return id in three))
-	return placed
+	return Post.pick(fresh, day, count)
 
 
 ## Those of them still standing there.

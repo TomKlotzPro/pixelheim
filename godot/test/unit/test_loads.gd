@@ -67,6 +67,18 @@ func test_three_each_morning_and_none_again_before_all_have_gone() -> void:
 	assert_eq(next.size(), 3, "and round again")
 
 
+func test_what_the_hero_finds_at_noon_changes_only_tomorrows() -> void:
+	var state := _state(2)
+	var three := Loads.today(state)
+	var ready := func() -> int: return Loads.all().filter(func(each: Dictionary) -> bool: return Loads.ready(each, state)).size()
+	var near: int = ready.call()
+	for region: String in ["overworld", "saltmere", "blackiron", "mirefen"]:
+		state.world.discovered[region] = {Vector2i.ZERO: true}
+	assert_gt(ready.call(), near, "more could go now")
+	assert_eq(Loads.today(state), three, "the one they saw this morning still waits for them")
+	assert_eq(Loads.today(_again(state)), three, "and after a save")
+
+
 func test_one_taken_waits_for_ever_and_comes_back_only_once_brought() -> void:
 	var state := _state()
 	Loads.take("cake", state)

@@ -43,7 +43,8 @@ var hubs := {}
 ## What doesn't fit in the satchel (Loads): `out`, the loads under way, by id, each
 ## {hurt: its chips, since: the steps it was taken at, at: {mapId, x, y} where it
 ## is set down, none on the hero's back}; `gone`, the day each was last taken;
-## `stands`, those brought, {day, hurt, at}, seen there that day, or for good.
+## `today`, the morning's, each with its day; `stands`, those brought, {day, hurt, at},
+## seen there that day, or for good.
 var loads := {}
 
 

@@ -27,10 +27,10 @@ static func note(state: GameStateScript) -> bool:
 	if not Standing.may("share", state.progression, state.settlement):
 		return false
 	var today := Gathering.day_of(state.world.steps)
-	var thanked := Thanks.count(state.progression, state.settlement)
 	var kept: Dictionary = state.settlement.share
 	if int(kept.get("day", -1)) == today:
 		return false
+	var thanked := Thanks.count(state.progression, state.settlement)
 	var more: bool = not kept.is_empty() and thanked > int(kept["thanks"])
 	state.settlement.share = {"day": today, "thanks": thanked, "waits": mini(int(kept.get("waits", 0)) + (1 if more else 0), int(_said()["most"]))}
 	state.mark_dirty()
