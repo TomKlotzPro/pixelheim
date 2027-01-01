@@ -31073,7 +31073,7 @@ msgid "An evening! Four places, four gifts, one door. Somebody has to stand by i
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Ana's father served at Greyhold."
+msgid "Ana's father lies under Greyhold. She would like his badge home."
 msgstr ""
 
 #: assets/data/progression.json
@@ -45160,10 +45160,6 @@ msgstr ""
 msgid "You set a lantern on the river. It catches up with the others."
 msgstr ""
 
-#: scripts/features/share/feature.gd
-msgid "+%d gold"
-msgstr ""
-
 #: scripts/features/sledge/feature.gd
 msgid "Get on Liane's sledge"
 msgstr ""
@@ -48430,6 +48426,10 @@ msgstr ""
 
 #: scripts/state/gains.gd
 msgid "+%d XP"
+msgstr ""
+
+#: scripts/state/gains.gd
+msgid "+%d gold"
 msgstr ""
 
 #: scripts/state/gains.gd

@@ -31073,8 +31073,8 @@ msgid "An evening! Four places, four gifts, one door. Somebody has to stand by i
 msgstr "Une soirée ! Quatre lieux, quatre cadeaux, une porte. Il faut bien quelqu'un à côté pour crier les noms."
 
 #: assets/data/progression.json
-msgid "Ana's father served at Greyhold."
-msgstr "Le père d'Ana a servi à Greyhold."
+msgid "Ana's father lies under Greyhold. She would like his badge home."
+msgstr "Le père d'Ana repose sous Greyhold. Elle voudrait que son insigne rentre à la maison."
 
 #: assets/data/progression.json
 msgid "Another letter today. My hair is \"like a good crust\". He's getting better at this."
@@ -45160,10 +45160,6 @@ msgstr "Des lanternes descendent la rivière."
 msgid "You set a lantern on the river. It catches up with the others."
 msgstr "Vous posez une lanterne sur la rivière. Elle rattrape les autres."
 
-#: scripts/features/share/feature.gd
-msgid "+%d gold"
-msgstr "+%d or"
-
 #: scripts/features/sledge/feature.gd
 msgid "Get on Liane's sledge"
 msgstr "Monter sur la luge de Liane"
@@ -48431,6 +48427,10 @@ msgstr "%s ×%d"
 #: scripts/state/gains.gd
 msgid "+%d XP"
 msgstr "+%d XP"
+
+#: scripts/state/gains.gd
+msgid "+%d gold"
+msgstr "+%d or"
 
 #: scripts/state/gains.gd
 msgid "+%d thanks"

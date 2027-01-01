@@ -423,7 +423,7 @@
       "id": "ana_badge",
       "giver": "villager_ana",
       "name": "Father's Badge",
-      "brief": "Ana's father served at Greyhold.",
+      "brief": "Ana's father lies under Greyhold. She would like his badge home.",
       "objective": {"kind": "deliver", "itemId": "guard_badge", "count": 1, "label": "Badge found"},
       "reward": {"gold": 60, "xp": 35, "itemId": "gem"},
       "accepted": "My father wore Greyhold's badge till the day the fort fell. They laid the garrison in the crypt under the cellars. If his badge is down there with them, I'd like it home.",

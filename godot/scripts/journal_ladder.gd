@@ -180,4 +180,6 @@ func _thanks() -> void:
 
 ## Whose a note of thanks is: everybody's where it is no villager's.
 static func signed(told: Dictionary) -> String:
-	return Npcs.by_id(told["who"], GameState.settlement.settlers).get("name", Text.t("Everybody"))
+	var who := Npcs.by_id(told["who"], GameState.settlement.settlers)
+	# (Tove is at the market alone.)
+	return (who if not who.is_empty() else Catalog.one(Town.market("keepers"), told["who"])).get("name", Text.t("Everybody"))
