@@ -30,6 +30,8 @@ func test_a_grudge_of_ones_own_wants_a_nod() -> void:
 	assert_false(Hessa.answer("villager_ana", false, state))
 	assert_true(Hessa.sulks("villager_ana", state).is_empty(), "nodded at, she lets it go")
 	assert_eq(Tales.lead(Hessa.ID, state)["who"], "kid_nell", "the arrow on to the next not heard")
+	state.settlement.tales = SaveCodec.parse_json(SaveCodec.serialize(state.settlement.tales))
+	assert_true(Hessa.sulks("villager_ana", state).is_empty(), "nor is she cross again after a reload")
 	Hessa.answer("kid_nell", false, state)
 	Hessa.answer("kid_pip", false, state)
 	assert_eq(Tales.kept(Hessa.ID, "seek", state), "kid_pip", "heard, and still the only one cross")
