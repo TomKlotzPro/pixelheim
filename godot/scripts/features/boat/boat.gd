@@ -77,6 +77,7 @@ var _before_bow := Sprite2D.new()
 ## What shines of her at night, and its light on the water.
 var _glass := Sprite2D.new()
 var _lamp: PointLight2D
+var _dress := BoatDress.new()
 var _spray := Node2D.new()
 var _wake := BoatWake.new()
 var _gulls := Node2D.new()
@@ -172,6 +173,8 @@ func _ready() -> void:
 	_glass.material = Lights.unshaded()
 	for part: CanvasItem in [_hull, _before, _before_bow, _beast, _rider[0], _rider[1]]:
 		part.material = Npc.rim_material()
+	_swell.add_child(_dress)
+	_dress.lay_over([_hull, _before, _before_bow])
 	_shade.modulate.a = 0.3
 	way = _way_of(heading)
 	_pose()
@@ -481,6 +484,7 @@ func _pose() -> void:
 	_swell.move_child(_crew, 2 if int(said["near"][i]) == 1 else 1)
 	_glass.visible = Weather.lamps_lit(world.map, GameState.world.steps)
 	_lamp.position = Vector2(said["lamps"][i][0], said["lamps"][i][1]) - foot
+	_dress.pose(heading, _glass.visible)
 	_lay_in_bow(Vector2(said["lies"][i][0], said["lies"][i][1]) - foot)
 	# Thrown up beyond her when she heads away from us.
 	move_child(_spray, 1 if sin(heading) < -0.2 else get_child_count() - 1)

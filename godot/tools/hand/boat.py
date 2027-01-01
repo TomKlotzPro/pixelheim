@@ -3,7 +3,7 @@ so that she turns without a jump. Sixteen ways she heads, clockwise from the rig
 pictures each of her ride on the swell. The wind is the game's own, always out of the west: her sail and her pennant lie to it.
 
 A picture has four sheets of rows: all of her; what passes before whoever sits at her tiller; what passes before whoever lies in her bow; and the
-shade she throws on the water. `python boat.py` writes assets/world/boat/boat.png, _lit.png (her lantern) and boat.json;
+shade she throws on the water. The pale of her sail is once more alone, for a dye (boat_cloth.png). `python boat.py` writes assets/world/boat/boat.png, _lit.png (her lantern) and boat.json;
 `python boat.py OUT.png [way ...]`: some of them, large."""
 import json
 import sys
@@ -127,6 +127,12 @@ class Model:
         if keep is not None:
             held = grow(keep & solid) & (keep | ~solid)
             out.c, out.glow = np.where(held, out.c, -1), np.where(held, out.glow, -1)
+        return out
+
+    def pale(self, cel):
+        """The undyed cloth of her sail in `cel`, and nothing else: what a dye takes to (features/isle_lanterns/boat_dress.gd)."""
+        out = Cel(N, H)
+        out.c = np.where((self.group == 11) & (cel.c // 8 == RAMP['plaster']), cel.c, -1)
         return out
 
 
@@ -278,7 +284,8 @@ def boat(way, set_, bob):
     shade = Cel(N, H)
     under = tidy(m.shade.astype(int), np.ones(m.shade.shape, bool), 2) > 0
     shade.c = np.where(under, C('ink', 0), -1)
-    return [m.cel()] + [m.cel(keep) for keep in keeps] + [shade], said
+    parts = [m.cel()] + [m.cel(keep) for keep in keeps]
+    return parts + [shade] + [m.pale(part) for part in parts], said
 
 
 def main():
@@ -302,21 +309,22 @@ def main():
     cols = 24
     frames = [(w, s, b) for s in range(len(SAILS)) for b in range(BOBS) for w in range(WAYS)]
     lines = -(-len(frames) // cols)
-    whole = Cel(N * cols, H * lines * 4)
+    whole, cloth = Cel(N * cols, H * lines * 4), Cel(N * cols, H * lines * 3)
     about = {'cell': [N, H], 'foot': FOOT, 'ways': WAYS, 'sails': SAILS, 'bobs': BOBS, 'columns': cols, 'lines': lines, 'seats': [], 'lies': [], 'lamps': [], 'near': []}
     for i, (w, s, b) in enumerate(frames):
         cels, said = boat(w, SAILS[s], b)
         for layer, cel in enumerate(cels):
-            whole.put(cel, i % cols * N, (i // cols + layer * lines) * H)
+            (whole if layer < 4 else cloth).put(cel, i % cols * N, (i // cols + layer % 4 * lines) * H)
         about['seats'].append(said['places'][0])
         about['lies'].append(said['places'][1])
         about['lamps'].append(said['lamp'])
         about['near'].append(int(said['near'][0] > said['near'][1]))
     save(whole, os.path.join(folder, 'boat'))
+    save(cloth, os.path.join(folder, 'boat_cloth'))
     LATE = True  # the same once more with the stamp on, in boat_late.png
     late = Cel(whole.w, whole.h)
     for i, (w, s, b) in enumerate(frames):
-        for layer, cel in enumerate(boat(w, SAILS[s], b)[0]):
+        for layer, cel in enumerate(boat(w, SAILS[s], b)[0][:4]):
             late.put(cel, i % cols * N, (i // cols + layer * lines) * H)
     late.image().save(os.path.join(folder, 'boat_late.png'))
     with open(os.path.join(folder, 'boat.json'), 'w') as f:
