@@ -534,6 +534,8 @@ func _word_of(npc: Dictionary) -> Dictionary:
 func counter_word(npc: Dictionary) -> String:
 	var word := _word_of(npc)
 	if word.is_empty():
+		word = Pebbles.counter(npc["id"], GameState)
+	if word.is_empty():
 		# What another place lacks now, at Odo's; over any other counter, their own.
 		word = Wants.news(GameState) if npc["id"] == "shopkeeper" else Wants.word(npc["id"], GameState)
 	if word.is_empty():

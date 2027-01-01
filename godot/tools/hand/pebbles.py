@@ -1,7 +1,8 @@
 """The jar on Sela's counter, and its pebbles: old glass, a cloth under it so it leaves no ring on her wood, a red thread round its neck
 and a tag with the one thing everybody can read, a pebble. `jar` is its back and its dark, `jar_front` what shines before the pebbles,
 `pebbles` the small stones, white, black and grey, LOOKS of each. What PebbleHeap needs of it is its `inside`: [left, right] of each
-row of it, from its floor up. `python pebbles.py` packs them as their own family, assets/world/pebbles.png."""
+row of it, from its floor up. Then what comes to a hero people love or fear: `robin` and `crow` (stands, looks down, wings up, wings
+down), and what is left on the step, `gift_pie`, `gift_scarf`, `gift_drawing` and `gift_plums`. `python pebbles.py` packs them as their own family, assets/world/pebbles.png."""
 import sys
 from furniture import *
 
@@ -52,13 +53,43 @@ def stones():
     return out
 
 
+BIRDS = key(russet='..oO', hide='..fFg', ember='..rRQ', jet='vbBs', slate='...d', ivory='...wW', soot='...yyy', ink='k', straw='..Y')
+ROBIN = [['..oOO.....', '.oRROo....', 'YRkRRoo...', '.RRRRooo..', '.RRRroOoo.', '.rRRroOOoo', '..wwwroo.v', '...ww.....', '...f.f....'],
+         ['..........', '...oOOo...', '..oOOOoo..', '.oRoOOooo.', '.RRRoOOOoo', '.kRRwroo.v', '.RRwww....', '.Y.f.f....', '..........'],
+         ['.....oo.o.', '..oOoOOoo.', '.oRROOOo..', 'YRkRROoo..', '.RRRRoOooo', '..RRwwoo.v', '...www....', '..........', '..........'],
+         ['..........', '..oOO.....', '.oRROoo...', 'YRkRRooo..', '.RRRROOooo', '..RROOOo.v', '...oOOo...', '...oo.....', '..........']]
+CROW = [['...bbb.....', '..bgebb....', 'yybbbbb....', '..bbbsbb...', '...bbssbbb.', '...bbbsssbb', '....bbbbbvv', '.....k.k...', '.....k.k...'],
+        ['...........', '....bbb....', '...bbsbbb..', '..bbbssbbb.', '.bgebbsssbb', 'ybbbbbbbbvv', 'y.bb.k.k...', '.....k.k...', '...........'],
+        ['.....bb.bb.', '...bbbsbb..', '..bbbssb...', '.bgebbsbb..', 'yybbbbbbbb.', '..bbbbbbbvv', '....bbb....', '...........', '...........'],
+        ['...........', '..bbb......', '.bgebbb....', 'yybbbbbbbb.', '..bbbssbbvv', '....bsssb..', '....bbsb...', '.....bb....', '...........']]
+GIFTS = key(leaf='...g', mist='...lLM', ivory='.ijJI', red='.123', straw='.pqQ', russet='.tuU', blue='.xyz', wine='.mno', slate='..e', umber='.G')
+PIE = ['....uUUUu.....', '..uUQQQQUUu...', '.uQQqtqQQqQUu.', '.UQqtQQtqQQqU.', '.tuUqqqqqqUut.', 'iJtuuuUUuuutJi', 'jIIjttttttjIIj', '.i3Jjj3jjj3ji.', '...i2..i2i....']
+SCARF = ['...3322233....', '..32211.1223..', '.322JJJJ.223..', '.3211111122333', '.32JJJJJJ22123', '..3221122311.2', '....3333.321..', '.........JJJ..', '.........321..', '.........l.l..']
+DRAWING = ['IIIIIIIIIIIj', 'IqIIIGGGIIIj', 'qQqIIGUUIIIj', 'IqIII.UUIIIj'.replace('.', 'U'), 'IIIII33IIIIj', 'IIIU3333UIIj', 'IIIII33IIIIj', 'IIIIIGIGIIIj', 'IggggGgGgg.j'.replace('.', 'I'), 'IIIIIIIIIjj.', 'jjjjjjjjj...']
+PLUMS = ['..uUUUu..', '.tuuuuut.', '..LMlle..', '.LMnllle.', '.MnonLne.', '.LnmnonE.'.replace('E', 'e'), '.MJIIJje.', '.LJGGIje.', '.LnonmJe.'.replace('J', 'n'), '..eeeee..']
+
+
+def small(rows, tones):
+    c = Cel(len(rows[0]) + 4, len(rows) + 4)
+    c.map(2, 2, rows, tones)
+    ink(c)
+    return c, {'foot': [c.w // 2, c.h - 3]}
+
+
+def bird(frames, **own):
+    cels = [small(rows, {**BIRDS, **own}) for rows in frames]
+    return [c for c, _ in cels], cels[0][1]
+
+
 def pieces():
     back = jar()
     foot = [back.w // 2, 25]
     floor = 2 + 20
     ink(back)
     return {'jar': (back, {'foot': foot, 'floor': floor, 'inside': inside(), 'stands': [16, -14]}), 'jar_front': (jar_front(), {'foot': foot}),
-            'pebbles': (stones(), {'foot': [0, 0], 'looks': len(LOOKS), 'sizes': [[len(k[0]), len(k)] for k in LOOKS]})}
+            'pebbles': (stones(), {'foot': [0, 0], 'looks': len(LOOKS), 'sizes': [[len(k[0]), len(k)] for k in LOOKS]}),
+            'robin': bird(ROBIN, v=C('russet', 1)), 'crow': bird(CROW, v=C('jet', 0), y=C('soot', 3), e=C('soot', 5), g=C('slate', 3)),
+            'gift_pie': small(PIE, GIFTS), 'gift_scarf': small(SCARF, GIFTS), 'gift_drawing': small(DRAWING, GIFTS), 'gift_plums': small(PLUMS, GIFTS)}
 
 
 if __name__ == '__main__':

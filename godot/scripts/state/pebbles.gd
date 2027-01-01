@@ -104,6 +104,36 @@ static func side_row(state: GameStateScript) -> Dictionary:
 	return data()["sides"][side(state) + 2]
 
 
+# --- How they take the hero ------------------------------------------------------------
+
+## What `who` says to the hero going by, for what people say of them: "" while nobody has
+## laid a pebble. Whoever isn't afraid of them whatever they do has a word of their own.
+static func greeting(who: String, state: GameStateScript) -> String:
+	if all(state).is_empty():
+		return ""
+	var row := side_row(state)
+	var greets: Array = row["greets"]
+	var line: String = row["friends"].get(who, greets[(Gathering.day_of(state.world.steps) + Npcs.id_hash(who)) % greets.size()])
+	return line % state.hero.hero_name if "%s" in line else line
+
+
+## Whether `who` draws back from the hero.
+static func afraid(who: String, state: GameStateScript) -> bool:
+	return side(state) == -2 and not side_row(state)["friends"].has(who)
+
+
+## What `who`, behind a counter, says of the price it makes, once a day: {line, heard}, {}
+## for nothing.
+static func counter(who: String, state: GameStateScript) -> Dictionary:
+	var row := side_row(state)
+	var key := "price:" + who
+	var today := Gathering.day_of(state.world.steps)
+	if not row.has("counter") or int(state.sky_told.get(key, -1)) == today:
+		return {}
+	var said: Array = row["counter"]
+	return {"line": row["friends"].get(who, said[Npcs.id_hash(who) % said.size()]), "heard": func() -> void: state.sky_told[key] = today}
+
+
 # --- Putting one right ---------------------------------------------------------------
 
 ## The hard deed `npc_id` would hear something about, "" for none: theirs, not put right,
