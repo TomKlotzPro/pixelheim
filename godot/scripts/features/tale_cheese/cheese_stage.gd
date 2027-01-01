@@ -39,16 +39,16 @@ static func lay(view: MapView) -> CheeseStage:
 	return out
 
 
-## Where it is, for whoever lays it out of sight.
-func middle() -> Vector2:
-	return Vector2.ZERO
-
-
 ## Each second: whoever is here is not also in the street.
 func keep() -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.data["id"] in here and not villager.away:
 			villager.set_away(true)
+
+
+## Whether nothing and nobody of it is on the screen.
+func unseen() -> bool:
+	return not get_children().any(func(one: Node) -> bool: return one is Node2D and world.camera_rig.in_view((one as Node2D).position, 32.0))
 
 
 ## Over, and everybody is back where the hour has them.

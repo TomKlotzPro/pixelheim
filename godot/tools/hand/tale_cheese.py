@@ -209,10 +209,11 @@ def table(cut):
             y = (0, 9, 11, 14, 17)[cut]
             lay(c, lambda n: (n.rect(16, y, 33, y + 2, C('stone', 4)), n.rect(16, y + 2, 33, y + 2, C('stone', 2)), n.rect(34, y - 1, 38, y + 4, C('timber', 3)), n.rect(35, y + 1, 36, y + 2, C('timber', 0))))
     else:
-        for x0, flip in ((20, False), (33, True)):            # two halves, their hearts to us: gold, with an eye or two in it
-            lay(c, lambda n, a=x0: (n.rect(a, 13, a + 9, 15, C(RIND, 4)), n.rect(a, 16, a + 9, 24, C(HEART, 3)), n.rect(a, 16, a + 9, 17, C(HEART, 4)), n.rect(a, 23, a + 9, 24, C(RIND, 2)),
-                                     n.rect(a + (9 if flip else 0), 14, a + (9 if flip else 0), 24, C(RIND, 2)), n.dot(a + 3, 19, C(HEART, 1)), n.dot(a + 6, 21, C(HEART, 1))))
-        for x in (13, 46):
+        # one half still up, its heart to us, an eye or two in it; the other flat, and already smaller
+        lay(c, lambda n: (n.fill((((xx - 27) / 9.5) ** 2 + ((yy - 24) / 13.) ** 2 < 1) & (yy < 25), RIND, 2), n.fill((((xx - 27) / 7.6) ** 2 + ((yy - 24) / 11.) ** 2 < 1) & (yy < 24), HEART, 3 + (xx + yy < 42)),
+                          [n.dot(x, y, C(HEART, 1)) for x, y in ((24, 20), (29, 17), (30, 22))]))
+        lay(c, lambda n: (n.rect(37, 20, 43, 21, C(RIND, 4)), n.rect(37, 21, 43, 24, C(HEART, 3)), n.rect(43, 20, 43, 24, C(RIND, 2)), n.dot(40, 23, C(HEART, 1))))
+        for x in (12, 46):
             lay(c, lambda n, a=x: (n.fill(poly(44, 62, [(a, 25), (a + 5, 21), (a + 5, 25)]), HEART, 3), n.line(a + 5, 21, a + 5, 25, C(RIND, 2))))
     for x in (8, 52):
         lay(c, lambda n, a=x: (n.rect(a, 15, a + 1, 23, C(LINEN, 5)), n.rect(a - 1, 23, a + 2, 24, C('amber', 2))))

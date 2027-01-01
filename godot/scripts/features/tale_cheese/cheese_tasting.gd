@@ -13,6 +13,8 @@ const GUESTS: Array = [
 	["sela", "sela", Vector2(-21, -15), "down"], ["mayor", "mayor", Vector2(60, 10), "left"], ["kid_pip", "child", Vector2(-27, 20), "right"],
 	["kid_nell", "child_alt", Vector2(29, 21), "left"],
 ]
+## Who has the saw and who says it, before the Town brings Gudrun and Old Tomas.
+const BEFORE_THEM := {"gudrun": ["villager_ana", "ana"], "settler_tomas": ["settler_mira", "mira"]}
 ## How far through the saw is after each stroke (the table's pictures): the first
 ## two do nothing at all but ring.
 const STROKES: Array[int] = [1, 1, 2, 3, 4, 5]
@@ -30,8 +32,9 @@ var _goose: CheeseFolk
 func _ready() -> void:
 	here = []
 	for guest: Array in GUESTS:
-		here.append(guest[0])
-		_folk[guest[0]] = CheeseFolk.stands(self, guest[1], TABLE + (guest[2] as Vector2), guest[3], guest[0])
+		var who: Array = BEFORE_THEM.get(guest[0], guest) if GameState.settlement.town_tier < 3 else guest
+		here.append(who[0])
+		_folk[guest[0]] = CheeseFolk.stands(self, who[1], TABLE + (guest[2] as Vector2), guest[3], who[0])
 	_goose = CheeseFolk.stands(self, "goose", TABLE + Vector2(-50, 24))
 	var root := StaticBody2D.new()
 	root.position = TABLE
@@ -49,8 +52,18 @@ func _ready() -> void:
 	add_child(root)
 
 
-func middle() -> Vector2:
-	return TABLE
+## Those the hero is looking at, as it is laid, come to it on their own feet.
+func called(from: World) -> void:
+	from.fx.dust(TABLE + Vector2(-16, 0))
+	from.fx.dust(TABLE + Vector2(16, 0))
+	for villager: Npc in from.get_tree().get_nodes_in_group("npcs"):
+		for guest: Array in GUESTS:
+			var one: CheeseFolk = _folk[guest[0]]
+			if one.who == villager.data["id"] and not villager.away and from.camera_rig.in_view(villager.position, 16.0):
+				one.goal = one.position
+				one.then_face = guest[3]
+				one.pace = 60.0
+				one.position = villager.position
 
 
 func prompt() -> Variant:
@@ -133,7 +146,7 @@ func _taste() -> void:
 ## They stay by the table until nobody is looking.
 func keep() -> void:
 	super()
-	if step == "done" and not world.camera_rig.in_view(TABLE, 48.0) or step == "waits" and not Tales.at(ID, "open", GameState) and not world.camera_rig.in_view(TABLE, 48.0):
+	if (step == "done" or step == "waits" and not Tales.at(ID, "open", GameState)) and unseen():
 		clear()
 
 

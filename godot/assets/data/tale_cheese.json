@@ -32,7 +32,7 @@
       "id": "open",
       "do": "own",
       "text": "Taste the cheese on the square, this evening",
-      "hint": "From nightfall, below the fountain. Gudrun is lending a saw.",
+      "hint": "From nightfall, below the fountain. Somebody is lending a saw.",
       "at": {"mapId": "town", "cell": [40, 33], "within": 2},
       "hours": [19, 23]
     }

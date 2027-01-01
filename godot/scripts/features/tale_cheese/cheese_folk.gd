@@ -11,6 +11,8 @@ const FOOT := FigureArt.GROUND
 var who := ""
 var goal := Vector2.INF
 var pace := 90.0
+## The way they turn once there, if it matters.
+var then_face := ""
 var is_goose := false
 var _body: Node2D
 var _gait: Gait
@@ -81,6 +83,9 @@ func _process(delta: float) -> void:
 		_faces = Gait.dir_of(moved)
 		_gait.walk(_faces, moved.length(), delta)
 	elif _gait.rest(delta):
+		if then_face != "":
+			_faces = then_face
+			goal = Vector2.INF
 		act("idle")
 
 

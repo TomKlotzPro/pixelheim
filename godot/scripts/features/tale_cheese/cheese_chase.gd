@@ -10,7 +10,7 @@ extends CheeseStage
 const START := Vector2(15.5 * 16, 12.5 * 16)
 const LOOKS_AHEAD := 64.0
 const GOLD := Color("fdee94")
-const GATE := Vector2(80.5 * 16, 20.6 * 16)
+const GATE := Vector2(79.6 * 16, 22.2 * 16)
 
 var race := false
 ## "waits" by the shrine, "rolls", "ends", "told".
@@ -34,26 +34,33 @@ var _others := {}
 
 
 func _ready() -> void:
-	here = ["kid_pip", "villager_bram"]
+	here = ["villager_bram"]
 	_wheel.position = START
 	_wheel.show_piece("flat")
 	add_child(_wheel)
 	_bram = CheeseFolk.stands(self, "bram", START + Vector2(-22, -2), "right", "villager_bram")
 
 
-func middle() -> Vector2:
-	return START
-
-
 func prompt() -> Variant:
+	if step == "told" and near(_bram.position):
+		return Rect2(_bram.position + Vector2(-8, -30), Vector2(16, 30))
 	return Rect2(_wheel.position + Vector2(-10, -20), Vector2(20, 20)) if step == "waits" and not race and near(START) else null
 
 
 func use() -> bool:
+	if step == "told" and near(_bram.position):
+		talk("villager_bram", Tales.word("villager_bram", GameState).get("lines", _last_words()))
+		return true
 	if step != "waits" or not near(START):
 		return false
 	heave()
 	return true
+
+
+func keep() -> void:
+	super()
+	if step == "told" and unseen():
+		clear()
 
 
 ## Both of them at it. It stands. It stands for about a second.
@@ -83,10 +90,11 @@ func heave() -> void:
 func _lay_the_streets() -> void:
 	_stall = _piece("stall", CheeseRun.MEETS["stall"])
 	_line = _piece("line", CheeseRun.MEETS["line"])
-	_line.get_parent().position.x = 3.5 * 16 + 1
+	(_line.get_parent() as Node2D).position = Vector2(4.6 * 16, 33.7 * 16)
 	_mayor = CheeseFolk.stands(self, "mayor", MapView.center(Vector2i(40, 28)) + Vector2(4, 6), "down")
 	_pip = CheeseFolk.stands(self, "child", START + Vector2(40, -20), "left", "kid_pip")
 	_goose = CheeseFolk.stands(self, "goose", MapView.center(Vector2i(38, 21)) + Vector2(4, 2))
+	here.append("kid_pip")
 	_racers = [_pip]
 	if race:
 		_others = CheeseRun.others(Gathering.day_of(GameState.world.steps))
@@ -397,7 +405,7 @@ func _last_words() -> Array:
 		"gate": Text.t("There. Stood up. That's all I wanted."),
 		"arms": Text.t("I took the short way, and held my arms out. I've known it a year. It had to sit down somewhere."),
 	}
-	return [said[ended], Text.t("This evening, then, on the square. Gudrun's lending a saw. ...You'll see why.")]
+	return [said[ended], Text.t("This evening, then, on the square. %s's lending a saw. ...You'll see why.") % Npcs.by_id("gudrun" if GameState.settlement.town_tier >= 3 else "villager_ana", [])["name"].get_slice(" ", 0)]
 
 
 # --- The Cheese Roll ----------------------------------------------------------------
@@ -420,7 +428,7 @@ func _chalk_up() -> void:
 		Tales.keep(ID, "paid", day, GameState)
 		GameState.message.emit(GameState.questing.pay({"gold": 25}, Text.t("The Cheese Roll is yours.")))
 	await wait(5.0)
-	while world.camera_rig.in_view(_wheel.position, 16.0):
+	while not unseen():
 		await wait(0.5)
 	clear()
 

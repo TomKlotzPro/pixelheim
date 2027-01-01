@@ -16,7 +16,7 @@ const COURSE: Array[Vector2i] = [
 ]
 ## What it meets, where, in its order.
 const MEETS := {
-	"stone": Vector2i(48, 12), "goose": Vector2i(38, 22), "mayor": Vector2i(40, 27), "stall": Vector2i(20, 27), "line": Vector2i(4, 30),
+	"stone": Vector2i(48, 12), "goose": Vector2i(38, 22), "mayor": Vector2i(40, 27), "stall": Vector2i(20, 27), "line": Vector2i(4, 32),
 	"bare": Vector2i(14, 34), "uphill": Vector2i(63, 29), "bridge": Vector2i(65, 20),
 }
 ## Its pace, as a share of the hero's own: with them at its heels, and so many

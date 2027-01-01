@@ -30,15 +30,23 @@ func every_second(world: World) -> void:
 		stage.keep()
 
 
-## The tale's next scene, laid where nobody is looking, or after a few seconds
-## all the same for one who waits for it there.
+## The tale's next scene, laid where nobody is looking: Bram is by the shrine once
+## the hero has turned their back on him. Only the evening's table comes all the
+## same, after a few seconds, for one who waits for it on the square.
 func _laid(world: World) -> CheeseStage:
-	var at := CheeseTasting.TABLE if Tales.at(CheeseStage.ID, "open", GameState) else CheeseChase.START
-	_seen = _seen + 1 if world.camera_rig.in_view(at, 40.0) else 9
-	if _seen < 4 or world.player.position.distance_to(at) < 24.0:
+	var evening := Tales.at(CheeseStage.ID, "open", GameState)
+	var seen := world.camera_rig.in_view(CheeseTasting.TABLE if evening else CheeseChase.START, 40.0) \
+		or world.get_tree().get_nodes_in_group("npcs").any(func(villager: Npc) -> bool:
+			return villager.data["id"] == "villager_bram" and not villager.away and world.camera_rig.in_view(villager.position, 16.0))
+	_seen = _seen + 1 if seen else 0
+	if seen and (_seen < 4 or not evening and world.player.position.distance_to(CheeseChase.START) > 120.0) \
+			or world.player.position.distance_to(CheeseTasting.TABLE) < 24.0:
 		return null
+	var stage := CheeseStage.lay(world.view)
+	if stage is CheeseTasting and seen:
+		(stage as CheeseTasting).called(world)
 	_seen = 0
-	return CheeseStage.lay(world.view)
+	return stage
 
 
 ## The cradle's new wheel, for the race.
