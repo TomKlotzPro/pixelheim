@@ -18,7 +18,7 @@ const WATER: Array[String] = ["shore", "sea", "deep_sea"]
 ## the first of them where one is put who comes any other way. One line each, a line
 ## between them: eight hands write here.
 const ISLES := {
-	"letters": {"at": Vector2i(80, 14), "size": Vector2i(34, 26), "name": "The Isle of Lost Letters", "landings": [Vector2i(96, 33), Vector2i(95, 19)]},
+	"letters": {"at": Vector2i(80, 14), "size": Vector2i(34, 26), "name": "The Isle of Lost Letters", "landings": [Vector2i(112, 27), Vector2i(84, 25)]},
 
 	"turtle": {"at": Vector2i(22, 10), "size": Vector2i(34, 26), "name": "The Turtle", "landings": [Vector2i(38, 30), Vector2i(38, 14)]},
 
