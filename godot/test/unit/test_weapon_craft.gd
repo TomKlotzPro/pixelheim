@@ -283,3 +283,19 @@ func test_the_hollow_king_marks_every_blow_and_holds_his_hall() -> void:
 	assert_true(Hunts.hall(king).has_point(MapView.center(Vector2i(46, 9))), "his throne")
 	assert_false(Hunts.hall(king).has_point(MapView.center(Vector2i(2, 9))), "never the stair")
 	assert_true(Bestiary.spawns_on("vault_5").any(func(spawn: Dictionary) -> bool: return spawn["id"] == king["guards"]), "his guards")
+
+
+## A strike that brings mana back is how a fighter of light lasts: dry after
+## three casts, the paladin had nothing more to do.
+func test_the_fighters_of_light_earn_their_next_skill_in_a_few_blows() -> void:
+	for role: String in ["paladin", "cleric"]:
+		for weapon: String in OWN[role]:
+			var blows: Array = Bestiary.craft(role, weapon)["chain"]["blows"]
+			var back := 0.0
+			var takes := 0.0
+			for blow: Dictionary in blows:
+				back += float(blow["energy"])
+				takes += float(blow["cooldown"])
+			assert_gt(back / takes, 3.0, "%s, %s" % [role, weapon])
+	var oracle := Bestiary.path_nodes().filter(func(step: Dictionary) -> bool: return step["id"] == "oracle")
+	assert_true(oracle[0]["signature"].has("ward"), "of use at full health too")

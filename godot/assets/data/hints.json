@@ -2,7 +2,7 @@
   "walk": {"text": "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows.", "touch": "Slide your left thumb to walk."},
   "dodge": {"text": "Press {key:dodge} to roll out of the way.", "touch": "Tap the arrow to roll out of the way."},
   "chain": {"text": "Swing three times in a row: the third blow hits hardest."},
-  "smite": {"text": "Two heavy blows: the second one hits hardest."},
+  "smite": {"text": "Two heavy blows: the second hits hardest, and both bring mana back."},
   "daggers": {"text": "Four quick cuts: the last goes deepest into a foe's back."},
   "draw": {
     "text": "Hold {key:attack}, let go when you light up: the arrow hits hardest.",

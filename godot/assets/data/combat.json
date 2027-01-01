@@ -624,8 +624,8 @@
         "chain": {
           "within": 0.45,
           "blows": [
-            {"damage": 1.05, "cooldown": 0.5, "pace": 0.85, "energy": 0.7},
-            {"damage": 1.95, "cooldown": 0.85, "pace": 0.5, "energy": 2.3, "heavy": true, "lands": "sun_burst"}
+            {"damage": 1.05, "cooldown": 0.5, "pace": 0.85, "energy": 1.5},
+            {"damage": 1.95, "cooldown": 0.85, "pace": 0.5, "energy": 3.3, "heavy": true, "lands": "sun_burst"}
           ]
         }
       },
@@ -697,13 +697,13 @@
         "chain": {
           "within": 0.4,
           "blows": [
-            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5},
-            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5},
+            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 1},
+            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 1},
             {
               "damage": 1.6,
               "cooldown": 0.62,
               "pace": 0.8,
-              "energy": 1.5,
+              "energy": 3,
               "heavy": true,
               "fly": "light_ring",
               "lands": "sun_burst",
@@ -4968,7 +4968,8 @@
         "kind": "heal",
         "multiplier": 3,
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "ward": {"multiplier": 0.9, "flat": 8, "seconds": 8}
       },
       "tier": 1,
       "branch": "b",
@@ -5239,14 +5240,14 @@
       "id": "nightblade",
       "roleId": "rogue",
       "name": "Nightblade",
-      "blurb": "The dark keeps your appointments. +22% crit.",
-      "passive": {"critChance": 0.22},
+      "blurb": "The dark keeps your appointments. +22% crit, +3 DEF.",
+      "passive": {"critChance": 0.22, "defense": 3},
       "signature": {
         "name": "Throatseeker",
         "description": "It knows the way.",
         "mpCost": 10,
         "kind": "damage",
-        "multiplier": 3,
+        "multiplier": 3.5,
         "stat": "dexterity",
         "unlockLevel": 1,
         "reach": "melee"
@@ -5292,7 +5293,8 @@
         "reach": "ranged",
         "area": true,
         "stat": "intelligence",
-        "unlockLevel": 1
+        "unlockLevel": 1,
+        "inflicts": {"kind": "stun", "chance": 0.5, "turns": 1, "power": 0}
       },
       "tier": 2,
       "branch": "a",
@@ -5589,14 +5591,14 @@
       "id": "deaths_whisper",
       "roleId": "rogue",
       "name": "Death's Whisper",
-      "blurb": "They only hear it once. +30% crit, and one blow in four poisons.",
-      "passive": {"critChance": 0.3, "attackInflict": {"kind": "poison", "chance": 0.25, "turns": 2, "power": 4}},
+      "blurb": "They only hear it once. +30% crit, +4 DEF, and one blow in four poisons.",
+      "passive": {"critChance": 0.3, "attackInflict": {"kind": "poison", "chance": 0.25, "turns": 2, "power": 4}, "defense": 4},
       "signature": {
         "name": "Thousand Cuts",
         "description": "Nobody saw you move. Everybody bleeds.",
         "mpCost": 13,
         "kind": "damage",
-        "multiplier": 3.0,
+        "multiplier": 3.3,
         "reach": "storm",
         "area": true,
         "stat": "dexterity",
