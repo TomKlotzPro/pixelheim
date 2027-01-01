@@ -124,6 +124,7 @@ func _live() -> void:
 	fine.shader = preload("res://shaders/drawn_large.gdshader")
 	alive.material = fine
 	ground_of.add_child(alive)
+	Pet.script_of(id).adorn(alive, Pets.age(town, id), Pets.kept(town, id)["coat"])
 	_does = 0
 	_play(DAY[0][0], DAY[0][1])
 
