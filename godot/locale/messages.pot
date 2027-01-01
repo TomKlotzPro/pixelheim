@@ -32601,7 +32601,7 @@ msgid "It's up by the shrine, in the cool. You take the left of it. I'll take th
 msgstr ""
 
 #: assets/data/tale_cheese.json
-msgid "It's waited a year. It's the calmest of the two of us."
+msgid "It's waited a year. It's the calmer of the two of us."
 msgstr ""
 
 #: assets/data/tale_cheese.json
@@ -33805,7 +33805,7 @@ msgid "He dug the tenth up, showed it to me, and put it back. I think that was t
 msgstr ""
 
 #: assets/data/tale_dog.json
-msgid "He is about the village from six to seven. If you fall behind he waits, and sighs."
+msgid "He is about the village from six in the morning to seven at night. If you fall behind he waits, and sighs."
 msgstr ""
 
 #: assets/data/tale_dog.json
@@ -40246,10 +40246,6 @@ msgstr ""
 
 #: scripts/features/tale_duet/duet_scene.gd
 msgid "Gudrun: %s"
-msgstr ""
-
-#: scripts/features/tale_duet/feature.gd
-msgid " in hand"
 msgstr ""
 
 #: scripts/features/tale_geraniums/push_scene.gd

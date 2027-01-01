@@ -184,4 +184,4 @@ func field_duet(report: HarnessReport) -> String:
 	var said := ",".join(PackedStringArray(Duet.answers(GameState)))
 	var on := "sings" if Duet.singing(GameState) else "argues" if Duet.arguing(GameState) else ""
 	var next := "" if Tales.beat(Duet.ID, GameState).get("id", "") != "carry" else Duet.next_one(GameState)
-	return "%s; to %s%s; %s; heads %d" % [said, next, " in hand" if Duet.holds(GameState) else "", on, report.world.get_tree().get_nodes_in_group("bathers").size()]
+	return "%s; to %s%s; %s; heads %d" % [said, next, ":carried" if Duet.holds(GameState) else "", on, report.world.get_tree().get_nodes_in_group("bathers").size()]

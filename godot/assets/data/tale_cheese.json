@@ -17,7 +17,7 @@
       ],
       "choices": [
         {"id": "yes", "label": "How heavy can a cheese be?", "line": "...Bring your back. And the other one, if you've a spare.", "to": "chase"},
-        {"id": "later", "label": "Another day", "line": "It's waited a year. It's the calmest of the two of us.", "to": ""}
+        {"id": "later", "label": "Another day", "line": "It's waited a year. It's the calmer of the two of us.", "to": ""}
       ]
     },
     {

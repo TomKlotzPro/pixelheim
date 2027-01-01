@@ -3,11 +3,11 @@
 duet-asked | --map town --town-tier 4 --day 3 --hour 11:00 --tale duet --talk-to osmund --keys e,wait,down,wait,e,wait,e,wait | tale=duet:carry.due duet=;.to.auberon;.* open=none | town story
 duet-put-off | --map town --town-tier 4 --day 3 --hour 11:00 --tale duet --talk-to osmund --keys e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
 # E on Auberon: heard to its end, his message is in hand, and the Next line has its words.
-duet-given | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --follow tale:duet --lang en --keys d,wait,e,wait,e,wait | duet=;.to.gudrun.in.hand;.* nextsays=For.Gudrun:.* open=none | town story
+duet-given | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --follow tale:duet --lang en --keys d,wait,e,wait,e,wait | duet=;.to.gudrun:carried;.* nextsays=For.Gudrun:.* open=none | town story
 # The three ways of delivering it, and what comes back is handed over in the same breath.
-duet-said | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,wait,e,wait,e,wait,e,wait | duet=said,said;.to.gudrun.in.hand;.* open=none | town story
-duet-meant | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,wait,e,wait,e,wait,e,wait | duet=said,meant;.to.gudrun.in.hand;.* open=none | town story
-duet-made | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,down,wait,e,wait,e,wait,e,wait | duet=said,made;.to.gudrun.in.hand;.* open=none | town story
+duet-said | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,wait,e,wait,e,wait,e,wait | duet=said,said;.to.gudrun:carried;.* open=none | town story
+duet-meant | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,wait,e,wait,e,wait,e,wait | duet=said,meant;.to.gudrun:carried;.* open=none | town story
+duet-made | --map town --town-tier 4 --at 104,19 --day 3 --hour 11:00 --tale duet:ask=yes --duet said,holds --keys d,wait,e,wait,down,down,down,wait,e,wait,e,wait,e,wait | duet=said,made;.to.gudrun:carried;.* open=none | town story
 # The last word out: the avenue, in a quarrel or in a laugh, skipped or not, leads to the evening.
 duet-street-cross | --map town --town-tier 4 --at 104,21 --day 3 --hour 15:00 --tale duet:ask=yes --duet said,said,said,made,made,made --lang en --wait 5 | open=reveal_screen tour=Auberon:.It's.a.MAG.* | town story
 duet-street-laugh | --map town --town-tier 4 --at 104,21 --day 3 --hour 15:00 --tale duet:ask=yes --duet made,made,said,said,meant,made --lang en --wait 5 | open=reveal_screen tour=Gudrun:.“He.can't.* | town story

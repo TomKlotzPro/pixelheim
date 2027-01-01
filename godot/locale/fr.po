@@ -146,7 +146,7 @@ msgstr "Ne me mettez pas à côté de Loras. Je connais la fin de sa ballade. Il
 
 #: assets/data/banquet.json
 msgid "Eleven pies, twelve pies... (One eye opens.) Who's had the twelfth?"
-msgstr "Onze tourtes, douze tourtes... (Un œil s'ouvre.) Qui a mangé la douzième ?"
+msgstr "Onze tourtes, douze tourtes… (Un œil s'ouvre.) Qui a mangé la douzième ?"
 
 #: assets/data/banquet.json
 msgid "Fish from Saltmere, melons, and a cold soup. It's cold on purpose. Sela has asked us to say so."
@@ -154,7 +154,7 @@ msgstr "Du poisson de Saltmere, des melons, et une soupe froide. C'est fait expr
 
 #: assets/data/banquet.json
 msgid "Forty bowls, thirty-nine spoons... (She's asleep. Her hands go on slicing the bread.)"
-msgstr "Quarante bols, trente-neuf cuillères... (Elle dort. Ses mains continuent de couper le pain.)"
+msgstr "Quarante bols, trente-neuf cuillères… (Elle dort. Ses mains continuent de couper le pain.)"
 
 #: assets/data/banquet.json
 msgid "Fresh? He was still arguing at noon."
@@ -838,23 +838,23 @@ msgstr "La tienne est plus grosse."
 
 #: assets/data/battles.json
 msgid "...That was my half."
-msgstr "...C'était ma moitié."
+msgstr "…C'était ma moitié."
 
 #: assets/data/battles.json
 msgid "...either of us!"
-msgstr "...nous deux !"
+msgstr "…nous deux !"
 
 #: assets/data/battles.json
 msgid "...hat! He's in charge!"
-msgstr "...chapeau ! C'est lui le chef !"
+msgstr "…chapeau ! C'est lui le chef !"
 
 #: assets/data/battles.json
 msgid "...left! No. My left!"
-msgstr "...gauche ! Non. Ma gauche !"
+msgstr "…gauche ! Non. Ma gauche !"
 
 #: assets/data/battles.json
 msgid "...sea! We can't swim!"
-msgstr "...mer ! On ne sait pas nager !"
+msgstr "…mer ! On ne sait pas nager !"
 
 #: assets/data/battles.json
 msgid "After you!"
@@ -870,7 +870,7 @@ msgstr "Un élixir de longue vie. Ils le gardaient pour plus tard."
 
 #: assets/data/battles.json
 msgid "And not a drop on..."
-msgstr "Et pas une goutte sur..."
+msgstr "Et pas une goutte sur…"
 
 #: assets/data/battles.json
 msgid "Are they gone? Can I look?"
@@ -914,7 +914,7 @@ msgstr "Il en est au huitième couplet, Majesté. Il y en a onze. Les gars préf
 
 #: assets/data/battles.json
 msgid "I make it four more..."
-msgstr "J'en compte encore quatre..."
+msgstr "J'en compte encore quatre…"
 
 #: assets/data/battles.json
 msgid "I'm holding them."
@@ -946,11 +946,11 @@ msgstr "C'est la lanterne qui tremble !"
 
 #: assets/data/battles.json
 msgid "Majesty! Mind the..."
-msgstr "Majesté ! Attention à la..."
+msgstr "Majesté ! Attention à la…"
 
 #: assets/data/battles.json
 msgid "Majesty! Yours is the one on the..."
-msgstr "Majesté ! Le vôtre, c'est celui de..."
+msgstr "Majesté ! Le vôtre, c'est celui de…"
 
 #: assets/data/battles.json
 msgid "More of you? Wipe your feet!"
@@ -994,7 +994,7 @@ msgstr "Prenez votre temps, Majesté. Ils ne sont pas près de partir. C'est bie
 
 #: assets/data/battles.json
 msgid "That one's got a..."
-msgstr "Celui-là, il a un..."
+msgstr "Celui-là, il a un…"
 
 #: assets/data/battles.json
 msgid "The biggest comes out last. He had hoped you'd be gone."
@@ -18258,11 +18258,11 @@ msgstr "Quatre coups rapides : le dernier est redoutable dans le dos."
 
 #: assets/data/hints.json
 msgid "Going back? The map (Menu) takes you most of the way for free."
-msgstr "Vous y retournez ? La carte (Menu) vous fait faire le plus gros du chemin, gratuitement."
+msgstr "Vous y retournez ? La carte (Menu) vous en rapproche, gratuitement."
 
 #: assets/data/hints.json
 msgid "Going back? The map (press {key:map}) takes you most of the way for free."
-msgstr "Vous y retournez ? La carte (touche {key:map}) vous fait faire le plus gros du chemin, gratuitement."
+msgstr "Vous y retournez ? La carte (touche {key:map}) vous en rapproche, gratuitement."
 
 #: assets/data/hints.json
 msgid "Hold the sword, let go when you light up: the arrow hits hardest."
@@ -24950,7 +24950,7 @@ msgstr "Vous êtes en retard ! Tout a déjà brûlé !"
 
 #: assets/data/play_evening.json
 msgid "Your share of the takings: %d gold. The goose asked for hers in bread."
-msgstr "Votre part de la recette : %d or. L'oie a demandé la sienne en pain."
+msgstr "Votre part de la recette : %d pièces d'or. L'oie a demandé la sienne en pain."
 
 #: assets/data/post.json
 msgid "\"An army marches on its stomach. Mine marches on my tent.\""
@@ -32026,7 +32026,7 @@ msgstr "Trois. Ça fait la moitié d'une montagne."
 
 #: assets/data/story.json
 msgid "Tomas: \"...That's my bucket.\""
-msgstr "Tomas : « ...C'est mon seau. »"
+msgstr "Tomas : « …C'est mon seau. »"
 
 #: assets/data/story.json
 msgid "Tomas: \"Fifty years I've walked crooked. Over a BUCKET?\""
@@ -32142,7 +32142,7 @@ msgstr "Un long. Droit. Je vérifierai."
 
 #: assets/data/tale_bakery.json
 msgid "A night off... (She's asleep.) Four hundred loaves, take away one baker, carry the... who bakes?"
-msgstr "Une nuit de congé... (Elle dort.) Quatre cents pains, j'enlève une boulangère, je retiens... qui cuit ?"
+msgstr "Une nuit de congé… (Elle dort.) Quatre cents pains, j'enlève une boulangère, je retiens… qui cuit ?"
 
 #: assets/data/tale_bakery.json
 msgid "A plait, like I do Nell's hair. But still."
@@ -32182,7 +32182,7 @@ msgstr "Faire le pain du village à la grande table de la boulangerie"
 
 #: assets/data/tale_bakery.json
 msgid "Both at once: \"You put too much salt in the...\" \"YOU put too much salt in the...\""
-msgstr "Ensemble : « Tu mets trop de sel dans le... » « C'est TOI qui mets trop de sel dans le... »"
+msgstr "Ensemble : « Tu mets trop de sel dans le… » « C'est TOI qui mets trop de sel dans le… »"
 
 #: assets/data/tale_bakery.json
 msgid "Bread with a past."
@@ -32202,7 +32202,7 @@ msgstr "Noir comme une barque, et il se dirige mieux. Je lui ai donné un nom."
 
 #: assets/data/tale_bakery.json
 msgid "Four hundred by five... not me. (She smiles. She's asleep.) Not me."
-msgstr "Quatre cents pour cinq heures... pas moi. (Elle sourit. Elle dort.) Pas moi."
+msgstr "Quatre cents pour cinq heures… pas moi. (Elle sourit. Elle dort.) Pas moi."
 
 #: assets/data/tale_bakery.json
 msgid "Go out to the table in front of the bakery"
@@ -32522,7 +32522,7 @@ msgstr "Douze, sans visage, j'avais dit. J'ai douze oies qui me regardent."
 
 #: assets/data/tale_bakery.json
 msgid "Two chairs, one sister... (She smiles, and doesn't wake.) All there."
-msgstr "Deux chaises, une sœur... (Elle sourit sans se réveiller.) Le compte est bon."
+msgstr "Deux chaises, une sœur… (Elle sourit sans se réveiller.) Le compte est bon."
 
 #: assets/data/tale_bakery.json
 msgid "Two chairs, two sisters, one loaf. They may need a witness."
@@ -32558,7 +32558,7 @@ msgstr "…Venez avec votre dos. Et avec l'autre, si vous en avez un de rechange
 
 #: assets/data/tale_cheese.json
 msgid "A year, that's taken. It's ready. I only want somebody to help me stand it up."
-msgstr "Un an, que ça a pris. Il est prêt. Il me faut juste quelqu'un pour m'aider à le mettre debout."
+msgstr "Il y a mis un an. Il est prêt. Il me faut juste quelqu'un pour m'aider à le mettre debout."
 
 #: assets/data/tale_cheese.json
 msgid "Another day"
@@ -32601,7 +32601,7 @@ msgid "It's up by the shrine, in the cool. You take the left of it. I'll take th
 msgstr "Il est près du sanctuaire, au frais. Vous prenez la gauche. Moi, je prends le souci."
 
 #: assets/data/tale_cheese.json
-msgid "It's waited a year. It's the calmest of the two of us."
+msgid "It's waited a year. It's the calmer of the two of us."
 msgstr "Il attend depuis un an. De nous deux, c'est lui le plus calme."
 
 #: assets/data/tale_cheese.json
@@ -32622,7 +32622,7 @@ msgstr "L'oie dit qu'elle a gagné. Elle était très loin du fromage. Elle dit 
 
 #: assets/data/tale_cheese.json
 msgid "The night of the fire, the dragon moved my best cheese. With one claw. It's been up by the shrine since, lying down."
-msgstr "La nuit du feu, le dragon a déplacé mon meilleur fromage. D'une seule griffe. Depuis, il est près du sanctuaire, couché."
+msgstr "La Nuit des Cendres, le dragon a déplacé mon meilleur fromage. D'une seule griffe. Depuis, il est près du sanctuaire, couché."
 
 #: assets/data/tale_cheese.json
 msgid "There's a new one lying by the shrine. Help me stand it up, would you? ...I'm joking. I'm not."
@@ -33462,7 +33462,7 @@ msgstr "Bien sûr qu'il vient. Il a répondu dans l'heure. Deux fois."
 
 #: assets/data/tale_dinner.json
 msgid "Oh..."
-msgstr "Oh..."
+msgstr "Oh…"
 
 #: assets/data/tale_dinner.json
 msgid "On his chair, a biscuit, for you. One bite's gone. He checked it."
@@ -33805,7 +33805,7 @@ msgid "He dug the tenth up, showed it to me, and put it back. I think that was t
 msgstr "Il a déterré le dixième, il me l'a montré, et il l'a remis. Je crois que c'était merci."
 
 #: assets/data/tale_dog.json
-msgid "He is about the village from six to seven. If you fall behind he waits, and sighs."
+msgid "He is about the village from six in the morning to seven at night. If you fall behind he waits, and sighs."
 msgstr "Il est dans le village de 6 h à 19 h. Si on traîne, il attend, et il soupire."
 
 #: assets/data/tale_dog.json
@@ -33814,7 +33814,7 @@ msgstr "Il ne va nulle part. Enfin, si. Mais il revient."
 
 #: assets/data/tale_dog.json
 msgid "He looks at the six holes, and at you. The rest is carrying."
-msgstr "Il regarde les six trous, puis vous. Le reste, c'est du port."
+msgstr "Il regarde les six trous, puis vous. Le reste, c'est du transport."
 
 #: assets/data/tale_dog.json
 msgid "He smells the sleeve. You can see him think."
@@ -34090,7 +34090,7 @@ msgstr "Auberon : J'étais ÉMU. C'est cette scène. Occupez-vous-en."
 
 #: assets/data/tale_duet.json
 msgid "Auberon: Is this water t... (He sits down, very quietly. For him.)"
-msgstr "Auberon : Cette eau est-elle t… (Il s'assied, sans bruit. Pour lui.)"
+msgstr "Auberon : Cette eau est-elle t… (Il s'assied sans bruit. Enfin, pour lui.)"
 
 #: assets/data/tale_duet.json
 msgid "Be at the baths this evening, after seven"
@@ -34118,7 +34118,7 @@ msgstr "Courrier ! Tranchez. La lune de l'acte trois, elle grince ?"
 
 #: assets/data/tale_duet.json
 msgid "Courier! Settle this. Is a play a building? He says it stands up, doesn't it."
-msgstr "Courrier ! Tranchez. Une pièce, c'est un bâtiment ? Il dit que ça tient debout, non."
+msgstr "Courrier ! Tranchez. Une pièce, c'est un bâtiment ? Il dit : ça tient debout, non ?"
 
 #: assets/data/tale_duet.json
 msgid "Courier! Settle this. She says my death is four minutes too long."
@@ -34386,7 +34386,7 @@ msgstr "Dites-lui que ma scène est droite. C'est sa pièce qui penche."
 
 #: assets/data/tale_duet.json
 msgid "Tell the carpenter her stage leans. I wept on Friday and finished in the third row. They clapped. That's not the point."
-msgstr "Dites à la charpentière que sa scène penche. Vendredi j'ai pleuré, et fini au troisième rang. Applaudi, certes."
+msgstr "Dites à la charpentière que sa scène penche. Vendredi, j'ai pleuré, et fini au troisième rang. On a applaudi. Mais quand même."
 
 #: assets/data/tale_duet.json
 msgid "The brave one? There isn't a brave one. I've seen it eleven times."
@@ -34662,7 +34662,7 @@ msgstr "Greta"
 
 #: assets/data/tale_geraniums.json
 msgid "Gudrun: ...Somebody who understands. I'll turn her away from the street."
-msgstr "Gudrun : … Enfin quelqu'un qui comprend. Je la tournerai dos à la rue."
+msgstr "Gudrun : …Enfin quelqu'un qui comprend. Je la tournerai dos à la rue."
 
 #: assets/data/tale_geraniums.json
 msgid "Gudrun: Not on my own sill. It's just been levelled."
@@ -35106,15 +35106,15 @@ msgstr "(Elle le tient longtemps.) J'avais dix-neuf ans. Je ne voulais qu'un sea
 
 #: assets/data/tale_hessa.json
 msgid "(She turns round. She counts the buckets.) ...They're all there. Then why am I shouting?"
-msgstr "(Elle se retourne. Elle compte les seaux.) ...Ils sont tous là. Alors pourquoi est-ce que je crie ?"
+msgstr "(Elle se retourne. Elle compte les seaux.) …Ils sont tous là. Alors pourquoi est-ce que je crie ?"
 
 #: assets/data/tale_hessa.json
 msgid "...Blue. I've worked in blue all week. Then what was RED?"
-msgstr "...Bleu. Je ne travaille que du bleu cette semaine. Alors qu'est-ce qui était ROUGE ?"
+msgstr "…Bleu. Je ne travaille que du bleu cette semaine. Alors qu'est-ce qui était ROUGE ?"
 
 #: assets/data/tale_hessa.json
 msgid "...I'm eight. (He counts on his fingers.) I'm EIGHT! Then who's been waiting?"
-msgstr "...J'ai huit ans. (Il compte sur ses doigts.) HUIT ! Alors qui est-ce qui attend ?"
+msgstr "…J'ai huit ans. (Il compte sur ses doigts.) HUIT ! Alors qui est-ce qui attend ?"
 
 #: assets/data/tale_hessa.json
 msgid "A jar for every grudge anybody ever put down here. All shut. But one."
@@ -35134,7 +35134,7 @@ msgstr "Un bocal vide"
 
 #: assets/data/tale_hessa.json
 msgid "An empty jar, a slip of paper, a pen. Not now: there's one of somebody else's to see to first."
-msgstr "Un bocal vide, un bout de papier, une plume. Pas maintenant : il faut d'abord s'occuper de celle d'un autre."
+msgstr "Un bocal vide, un bout de papier, une plume. Pas maintenant : la rancune de quelqu'un d'autre passe d'abord."
 
 #: assets/data/tale_hessa.json
 msgid "An empty jar, a slip of paper, a pen. Nothing has ever felled you. You could start one about the hedge."
@@ -35362,7 +35362,7 @@ msgstr "Le tapis près du sanctuaire est roulé, et il y a une échelle. Attenti
 
 #: assets/data/tale_hessa.json
 msgid "There it is. On you. It suits nobody. ...Somebody's red bucket, fifty years ago. Now, whose?"
-msgstr "La voilà. Sur vous. Elle ne va à personne. ...Le seau rouge de quelqu'un, il y a cinquante ans. Mais de qui ?"
+msgstr "La voilà. Sur vous. Elle ne va à personne. …Le seau rouge de quelqu'un, il y a cinquante ans. Mais de qui ?"
 
 #: assets/data/tale_hessa.json
 msgid "There's an empty jar on the table down there, if you've something to put down. One a day. I've the shelves for it."
@@ -35414,7 +35414,7 @@ msgstr "Vous comprenez les marteaux. (Le gris s'en va par la cheminée.)"
 
 #: assets/data/tale_hessa.json
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
-msgstr "Tu ne demanderas pas à l'oie ? ...Bon. (Elle se sent déjà mieux.)"
+msgstr "Tu ne demanderas pas à l'oie ? …Bon. (Elle se sent déjà mieux.)"
 
 #: assets/data/tale_lamp.json
 msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
@@ -35846,7 +35846,7 @@ msgstr "L'oie veut une loge. Elle est assise dans la mienne."
 
 #: assets/data/tale_play.json
 msgid "The goose was robbed. She should have been in act four as well."
-msgstr "On a volé l'oie. Elle aurait dû être dans l'acte quatre aussi."
+msgstr "L'oie s'est fait voler. Elle aurait dû être à l'acte quatre aussi."
 
 #: assets/data/tale_play.json
 msgid "The leading part? Before a full house? All sitting down, with their purses on them?"
@@ -40248,10 +40248,6 @@ msgstr "Auberon : %s"
 msgid "Gudrun: %s"
 msgstr "Gudrun : %s"
 
-#: scripts/features/tale_duet/feature.gd
-msgid " in hand"
-msgstr ""
-
 #: scripts/features/tale_geraniums/push_scene.gd
 msgid "later"
 msgstr "plus tard"
@@ -40262,7 +40258,7 @@ msgstr "pousser, à trois"
 
 #: scripts/features/tale_hessa/feature.gd
 msgid "Fair enough. I'd be cross too"
-msgstr "C'est juste. À votre place aussi, je serais de mauvaise humeur"
+msgstr "C'est vrai. Moi aussi, ça me fâcherait"
 
 #: scripts/features/tale_hessa/feature.gd
 msgid "It has settled on your shoulder. You are suddenly very cross about a bucket."
