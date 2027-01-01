@@ -4,6 +4,1306 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+#: assets/data/afternoons.json
+msgid "'By appointment to the cat.' In gold letters! And now there's a queue, Majesty. They want to see if it's true."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(A sniff. A paw. A small grey print.) SIGNED! Eleven gold! ...Less one fish. Ten."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(Behind her, loudly.) I'm only here to count."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(From far off: 'They're MOVING!') Get in front of them. They're state property!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(He does.) It's a waistcoat. A blue one. My wife made me that. ...Well, hello."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(He jumps. Nothing happens. He jumps again.) ...Don't tell the ferry. She'd be hurt."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(He looks into the bowl.) The bowl is safe to eat. I can say that much."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(He stares. He runs in. He runs out.) TWENTY orders! I've one cushion, and there's a cat on it!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(He takes off his cap.) All of them? There's a hundred and six, and the gulls. ...I'll say it slowly."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(He tunes, sitting up straight.) In that one everybody lives. I had to change a verse. I'm glad I did."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(He weighs it in his hand.) It'd sink. ...I'll put it by the bed. So there's one thing that stays."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(One look. He sits. He CHEWS. He says thank you.) ...And elbows, young man. Lovely. I'll take him."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(Plink. She shuts her eyes, so as not to see how much it was.) I won't ask. I want to ask. I won't."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(Sela takes back his stool. Then she hums the second verse.) ...It's about the SHUTTERS, really."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(She beams.) 'Butter. That's the recipe. The rest is manners.' ...She's never told ME that."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(She does the sum twice.) One wish, one biscuit, every Friday. It's ruinous. ...They're smiling. Look at them."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(She gets up, breathes on it, and polishes.) 'There. Now you can see out.' She's the happiest I've known her."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(She tells Pip. Pip nods.) He says he's seven. He's got time. Nobody's ever said that to a bank."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(She's already holding pins.) Then the cat's first. It's been waiting since noon."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(Silence.) 'I know it's a barn. I can smell a barn. I like the carpet.' ...She's hugging me. Is that allowed?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(The old lady goes up. A long quiet.) 'You can see the whole valley, Serra. Why didn't you SAY?'"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(They all take them off. Slowly.) ...Pip's keeping his. It's a towel, he says."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "(Whispering.) She's wiped her feet for ten minutes. She's asked which ROYAL family lives in the hay."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A ballad for six bottles. I've found words for five."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A chair by the fountain"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A day? (He counts on his fingers.) I'd not know where to put it. ...By the river. I'd put it by the river."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A form with nothing on it"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A gate, and nobody through it"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A late payment, Majesty. All of it. On a slope again. I've spoken to Auberon."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A mattress. Under MY anvil. It's like hitting a pudding. You ruled it, you can hit it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "A whole kitchen, this time. They're behind the corner. I can hear the pans."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "All my guests slept. They paid, they thanked me, and they slept again at breakfast."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Ana and Tomas looked for the eggs together until seven. They found four, and an argument."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Ankles again. What a pity. (She snips.) Hessa says to tell you: thank you. She said it to the broom."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Another horse wants shoes like it. He's asked for the same smiths."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Ask for her recipe"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Ask what hers would be"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "At first look! (He wipes his eyes.) You read me like a menu."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Before I go, Majesty: the lads will want to know where the sky goes, over here. There's a lot of it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Behind her!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Best customer I've ever had. Never buys, never haggles, never leaves."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Bram's offered me his. They were all 'cheese'."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Brin is in no hurry"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Brin left for Saltmere at six, with a cheese under each arm. 'So they know,' he said."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Bring the hen home by the new gate"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "By appointment"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Carry Bram his soup from the inn"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Cheeses are rolling down the avenue: stand in their way."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Clonk."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Cut one for everybody"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Every one! No kingdom has ever had its whole tax stopped by one pair of knees."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Everybody wants it down to the ground now, like yours. The square's never been so clean."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Everybody wants it short in front, Majesty. Like yours. I've cut four tablecloths and a flag."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Find the eggs in Ana's flowers"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Five more. She does it on purpose. I've started to respect her."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Five! Tomas counted six. He always does. It's how he says hello."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Five, like picking your own pockets! ...Tomas, stop clapping. It's my cake."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Five. It took the whole afternoon and most of my tulips, but five."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Fly the tax away over the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "For NOTHING. (His hand finds his heart.) ...The little one's laughing. Fine. Till seven. Then it's closing time for joy."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Form eleven flew. I've kept the one that landed best. It's in the ledger, under 'weather'."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Forty-one wishes, drying"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Forty-one, dry, and all accounted for. But they've started asking me how their WISHES are doing. At three per cent."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Forty-two, still wet, still there. I've never slept so well."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Four men and a wardrobe"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Garrick is in no hurry"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Garrick walked home at six, looking up the whole way. He's only hit one tree."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Gently!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Get behind the goose: she walks away from you. Past the sign, to the river."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Get behind the hen: she runs from you. Through the gate, to the bench."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Give her Bram"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Give him a day off"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Give him a stone to take home"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Go and hear Loras by the fountain"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Go and take tea before the castle"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Good arm. Bad ear. We'll make a smith of half of you."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Gunnar is in no hurry"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Gunnar went back up at six, with his coats over his arm. He waved the whole way."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Half the village came to look at Odo's cat. It slept through its own opening."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "He comes for the hen every evening. The hen's been asleep for an hour by then. He stays anyway."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "He's chewing."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Here they come!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Hessa stood at the shrine's gate herself until seven. Nobody got a chair past her. Nobody ever will."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Hilda forged on the mattress alone until seven. She says it's like arguing with a cat."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Hilda has found the mattress"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Hilda strikes twice, then it's your turn: press E on the third beat."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "His eyebrows!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Hold still as your arm rises, and press E at the top: over the fountain, to Nell."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Hold the rope as the wardrobe comes down"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Home, with one bump. That one was always going to be a bump."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I can smell leeks."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I chased the tax as far as the gate. I've never been so happy to pay anything."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I didn't hear a thing. Four men, and not one word I had to forget. That's a good rope."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I found three more in a drawer. I'd been keeping them for a windy day."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I go and fetch my hen. It takes about two hours. She's a slow hen."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I had a look at one of the wishes. It was about me. It wasn't about money. I put it back in the water."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I ought to be going up, Majesty. But it's warm here. On the OUTSIDE. I've taken off a coat. Then another coat."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I tap, you answer. The blue one's a little drunk. Don't let it lead."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I walk past the winning cheese every morning. We nod."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I watched you herd that goose. I've seen generals do worse. I haven't seen generals."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I'm counting."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I'm off home, Majesty. I only stood here a minute, to see what ground feels like when it doesn't move."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I'm taking the news home, Majesty. But they'll ask what a capital is LIKE. I've only got a fisherman's words."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've a long hem now. I've swept up two buttons and somebody's ring."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've an hour before the cart. Give me somebody who eats standing up."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've been looking up since noon. I've a stiff neck. It's grand."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've been standing since two. I keep waiting for the rest of it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've been trying the lullabies out. By daylight. On Serra. She's asleep, standing up. Farmers can."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've got her feather on a stick. It's a trophy. She keeps coming to look at it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've seen a morning. I've written it down, in case nobody believes me."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've somewhere to sit, now. In several styles. (She nods at the heap.) Two of them cried, though. That's something."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "I've walked round your kitchens, Majesty. Very nice. Nobody's shouting. That's what's wrong with them."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "In mice? (Something lands on his shoe.) ...One. Ten to go. I shall need a smaller till."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "In the way! In the WAY!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Is he breathing?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Is it too strong? I only used the first verse."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It arrived. So did most of the road. (She nearly smiles.) I left the window open. I heard all of it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It came back. I've stopped asking. Mind the rope."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It doesn't look heavy. It is."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It pays on time, that cat. Every morning. On my pillow."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It turns! By ITSELF! (He watches it three times round.) We'd have put a man on that."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It wants to go home faster than they do. Pull against it, Majesty, when there's somebody in the road."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It's UP!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It's full to the brim. I don't do it any other way. Walk as if somebody's asleep."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It's got a drawer open!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It's her first day! She's guarding the castle. Against everybody."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It's moving!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It's the finest gallery in the Reach"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "It's wet."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Judge the three cheeses on the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Jump, it holds"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Keep Mirelle company by the fountain"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Keep it for the road"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Left! LEFT!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Let by whoever's heart is heavy. If it's only their arms, stand in the way."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Let her teach the guard"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Let it pay in mice"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Let that one by."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Let them look for nothing"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Let them sweep"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Listen to Vex. Then stand under the same bottles, in the same order, and press E."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Look for what shines white in the flowers. The hen clucks when you're warm."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Loras sang till seven with his eyes shut. He says it's the sun. Sela says it's the song."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Loras tried a lullaby on the Upper Street. It took till seven to wake everybody up."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Loud. Ola will move here. (He thinks.) That might solve the bell AND the shouting."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mabel is in no hurry"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mabel left at six. The guard has eaten sitting down. They look shaken, and very well."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Meet Serra's mother at the barn"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mind the cat!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mind the tulips."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mind your cloak!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mine! It's mine!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mine's a curtain. Everybody can tell. I don't mind: it's a GOOD curtain."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mine? (A long time.) ...That somebody would sit down. (She moves her knitting.) That's two per cent of it already."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mira has followers"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mira measured half the square for a short mantle. The other half hid."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mira's customers swept the whole square with their hems. Nobody noticed but Hessa."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mirelle sat with the wishes till seven. She says none of them did anything. She's going back tomorrow."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mirelle turned the wishes over at six, so they'd dry on both sides."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Most of it! The treasury's a little flat on one side, but it's a treasury."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Mother has arrived"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "My cheese came second. Out of three. I've told my sister it was out of thirty."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "My eggs, her flowers, her cake, my plate. I've stopped keeping count."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Nearly all of it! And what you spilled, I followed here. With the spoon."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Nearly all the right ones. And one stool. I'll tell it things."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Nearly the whole of it, child. The wrong note's the best one. I'm keeping it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Nobody bitten! She looks disappointed. She saluted, though. With the wrong wing."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Nobody has owned up. But four men have sore backs today. That's how one knows. They asked who'd hold the rope."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Nobody is asleep"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Nobody's buying. They look at the cat. The cat looks at them. Do I charge?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Noon, Majesty. I've sung at noon. There's so much LIGHT in it. People could see me rhyme."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Not a bottle has jumped all day, child. I've had to drop one myself, for company."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Not a drop! (He tastes.) ...It's soup. I'd stake my life on it. I just did."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Not one bottle moved!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Not that way!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Note for note! The bard has asked who wrote it. I told him: a smith, a shelf, and the crown."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Off! Without one bite! I'm telling everybody it was nearly two."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Offer her a window"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "On the beat, every one. And so QUIET. ...I could think, in there. I don't know that I liked it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "One came in while I watched. The forty-second. Nobody had told me they make a sound."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "One cheese is still leaning by the avenue. I can't move it. It's evidence."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "One horseshoe, two hammers. I go, I go, YOU go. Don't be early. It's a hammer, not a secret."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "One nip. For a first day, that's nearly polite."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "One! For ME."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Only one of these in the kingdom"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Ooh."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Our horseshoe's up on its post. I hit everything to your count now. Don't tell the apprentice."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Out of sight! (He takes off his hat.) I shall need another form, to say how far it went."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Over the fountain! I've never seen a tax make anybody look UP before."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Pay the interest in biscuits"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "People hum it in the street, child. One of them was Hilda. She denies it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Pike is in no hurry"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Pike stood on the square till seven. He took a cobble home. He asked first. He asked the cobble."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Pip folded them. If the wind should take one, over the fountain... I'd have to write 'lost'. Gladly."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Pip wished for a horse. By spring he'd be owed a horse and a hoof. What do I tell them?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Pip's trips him up. Bram's has gravy on it. Shall I go on?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Play Vex's bottles by the cottage"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Prudence says a paw will do. The cat says nothing. We need a ruling. Or a fish."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "RIGHT, you lot! (Somewhere, four spoons are put down at once.) An hour's plenty."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Same bowl, same brim, Majesty. He's asked for it by your name."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Save the big one!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See Brin off on the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See Garrick off on the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See Gunnar off on the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See Mabel off on the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See Mirelle's coins on the line"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See Pike off on the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See about the cat's papers"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See how the lullabies are going"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See the goose off the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See the new sign on Odo's door"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "See what Mira has started on the square"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Sela's soup crossed the square without you. The boy carried it. The boy says it was safe."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Sell cushions like the cat's"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Serra's mother had tea without you. She did two windows, and left a note for the others."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Serra's mother inspected the barn until seven. She's moved one bale, and pronounced it a palace."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Set off gently and turn wide: a sharp turn spills. Bram waits on the square."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She gets paid in bread. I asked what I get. She bit me. That's what I get."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She respects you. A bit."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She says a castle's very well, but who does the WINDOWS?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She says you hold your cup properly. She's never said that of anybody. She's never said it of me."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She wants to see the gallery. There's a ladder. Majesty, say something!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She went everywhere else first. So did we, I suppose. Sit down, Tomas."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She went round the whole square first, to show she could. But she went."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She writes to everybody about the gallery now. I've had to put up a rail."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's back. She says it's a different goose. It isn't."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's brought her own cup, Majesty. And her own spoon. And a chair, in case. She's looking at yours."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's got a list now. Everybody's on it. You're on it twice."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's got his legs."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's out again. He left the gate open. I saw him. He saw me see him."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's put her head down!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's read the sign. All of it. Then she sat down in the middle."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "She's thinking about it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Shorter, and mind Hessa"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Show him the weathervane"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Sing it again!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Sing it softer"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Sing it to the goose"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Sit down, Majesty. They're doing nothing. It's really quite... I've not added anything up since two o'clock."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Softer. (He whispers it.) ...Sela? SELA. Oh, no. That's the whole inn."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Some of them got bitten. They say it's the safest castle they've ever run away from."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Soup for the royal taster, Majesty. He's on the square, with his small spoon. I'd send a boy, but the boy drinks it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Soup, Tuesday: safe. I've started a book."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Stand at the shrine's gate"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Stand between the goose and the visitors"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Stand by a cheese and press E: Bram tastes it. Press E again to crown it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Stand in the gap to send furniture home. Step aside for a burden."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Stop the cheeses on the avenue"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Straight through! (A long look over the bench.) ...So. What does one say? (He says: Nice hen.)"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Strike the anvil with Hilda"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Take it off"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Taxes!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Tea, and her own cup"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Tell her it's a barn"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Tell them it's loud"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Tell them they'd be welcome"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Tell them wishes take time"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "That one's MINE!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "That one? (He swallows.) ...A brave choice. It's mostly candle. I'll finish it, so nobody else has to."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "That's a barrel."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "That's a horseshoe. For a horse with a secret. ...I'll call it modern."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "That's flat. It's gone flat!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "That's my hat."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The King of cupboards went past my gate. I curtsied. You have to, with a drawer like that."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The bard, awake"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The bigger broom came. I've swept the same step four times. I had no idea."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The bottles have something to say"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The bottles played by themselves until the wind dropped. Loras took notes. He's calling it his."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The cake's done. Five eggs. I've cut Tomas the big piece, so he knows what he's lost."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The cat signed at six, by walking over everything. Odo has framed it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The cheese must be judged"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The cheeses were judged without you. Bram gave first prize to all three, twice."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The debtor will not sign"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The eggs are out there"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The goose has handed in a report. It's mostly holes, but it's on time."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The goose has read the sign"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The goose held the castle alone until seven. Three visitors have asked for their hats back."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The goose left the square by herself at seven. She says she was finished."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The goose on duty"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The hen could. ...Majesty, you wouldn't drive a hen?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The hen went through the new gate by herself at six. Then Tomas did. Nobody mentioned it."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The mayor asked me to teach him to fold. He's bad at it. He sticks his tongue out."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The mayor flew the tax forms himself at six. One went over the hall. He's told nobody, several times."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The one about Sela's windows"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The one about the dragon"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The papers are drawn up, Majesty! In three copies. The cat sat on the first and ate the corner of the second."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The soup must arrive"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The tax got away down the avenue at five. Bram followed it. He's back. It isn't."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The tax is coming down the avenue"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The tax is in, Majesty! One cheese from every house. Auberon stacked them. Round ones. On a slope."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "The wardrobe went home without you, at six. It took the corner first. Then it took the fence."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Then I'll sew them longer. (She looks at the street.) By Friday you could eat off it. Bram will."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "There's a third coat. I don't know what's under it. It's been nine years."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "They hung the rope up. People stop and look at it. Somebody left a grudge under it, out of habit."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "They only want to ring the bell. Stand in the way when she puts her head down!"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "They rang all morning, child. By noon it was nearly a tune. Hilda's very upset. She's musical."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "They sweep it as they go by. Hessa's asked me to stop. She has one broom, and her pride."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "They want another one. Sela wants to choose it. Would the crown, instead?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "They've learned a new one, child. I haven't taught it to them."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Three cheeses, Majesty. One's a masterpiece. I taste, you judge. I'm not allowed to SAY which. It's the rules."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Three new ones, Majesty. I've trained all week. I've let out my belt."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Three tax forms, Majesty, and no tax. I can't throw them away. Well. I can't throw them away ON PURPOSE."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Through! Well, she's started it. Tomas, you'll have to come in and fetch her. ...There's tea."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Throw one in yourself"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "To the... (He thinks of his fingers.) From the other side of the river. With a good echo."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Two in the fountain. I'll write 'filed under water'."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Use the fish"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Walk with it to let it roll. Pull the other way to hold it back."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Watch my face. My face never took an oath."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "We saved some. Bram is out after the rest. With bread. I've asked him to run."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Well! That's a tune too. It's only nobody's asked for it. ...The green one went to sleep."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Well. There's a gate. Forty years, and now there's a gate. He won't go through first. I certainly won't."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "When her neck goes down, stand between her and the visitor."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Whoa. WHOA."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Wise. (He does it up again.) One ought to keep something back, for the spring."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "Word gets round"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You banned her, Majesty. You tell her. She only walks AWAY from people."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You carried my soup through the whole village, with a crown on. I've raised the price. Of that one bowl."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You didn't even run. She BOWED. Geese don't bow. Did you see?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You had me taste them all again, to be sure. Best judge in the Reach. ...Once more?"
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You looked at their faces. Not at what they carried. (She hands you the broom a moment.) That's the whole job."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You said they're mine. Well, she's laid five, and she won't tell me where. Majesty, you've younger knees."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You said what's put down stays down. By noon, everybody had heard. Now they're bringing CHAIRS."
+msgstr ""
+
+#: assets/data/afternoons.json
+msgid "You stood at that gate like somebody who's carried letters. You know a heavy one when you see it."
+msgstr ""
+
 #: assets/data/almanac.json
 msgid "Autumn"
 msgstr ""

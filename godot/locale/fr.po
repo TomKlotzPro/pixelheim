@@ -4,6 +4,1306 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: assets/data/afternoons.json
+msgid "'By appointment to the cat.' In gold letters! And now there's a queue, Majesty. They want to see if it's true."
+msgstr "« Fournisseur officiel du chat. » En lettres d'or ! Et maintenant il y a la queue, Majesté. Ils veulent voir si c'est vrai."
+
+#: assets/data/afternoons.json
+msgid "(A sniff. A paw. A small grey print.) SIGNED! Eleven gold! ...Less one fish. Ten."
+msgstr "(Un reniflement. Une patte. Une petite empreinte grise.) SIGNÉ ! Onze pièces d'or ! …Moins un poisson. Dix."
+
+#: assets/data/afternoons.json
+msgid "(Behind her, loudly.) I'm only here to count."
+msgstr "(Derrière elle, bien fort.) Je suis juste là pour compter."
+
+#: assets/data/afternoons.json
+msgid "(From far off: 'They're MOVING!') Get in front of them. They're state property!"
+msgstr "(Au loin : « Ils BOUGENT ! ») Mettez-vous devant. Ils appartiennent à l'État !"
+
+#: assets/data/afternoons.json
+msgid "(He does.) It's a waistcoat. A blue one. My wife made me that. ...Well, hello."
+msgstr "(Il l'enlève.) C'est un gilet. Un bleu. C'est ma femme qui me l'a fait. …Tiens, bonjour, toi."
+
+#: assets/data/afternoons.json
+msgid "(He jumps. Nothing happens. He jumps again.) ...Don't tell the ferry. She'd be hurt."
+msgstr "(Il saute. Rien ne se passe. Il saute encore.) …Ne le dites pas à la barque. Ça lui ferait de la peine."
+
+#: assets/data/afternoons.json
+msgid "(He looks into the bowl.) The bowl is safe to eat. I can say that much."
+msgstr "(Il regarde dans le bol.) Le bol est sans danger. C'est tout ce que je peux dire."
+
+#: assets/data/afternoons.json
+msgid "(He stares. He runs in. He runs out.) TWENTY orders! I've one cushion, and there's a cat on it!"
+msgstr "(Il reste bouche bée. Il rentre. Il ressort.) VINGT commandes ! J'ai un seul coussin, et il y a un chat dessus !"
+
+#: assets/data/afternoons.json
+msgid "(He takes off his cap.) All of them? There's a hundred and six, and the gulls. ...I'll say it slowly."
+msgstr "(Il ôte sa casquette.) Tous ? On est cent six, sans les mouettes. …Je le dirai lentement."
+
+#: assets/data/afternoons.json
+msgid "(He tunes, sitting up straight.) In that one everybody lives. I had to change a verse. I'm glad I did."
+msgstr "(Il s'accorde, bien droit.) Dans celle-là, tout le monde vit. J'ai dû changer un couplet. J'en suis content."
+
+#: assets/data/afternoons.json
+msgid "(He weighs it in his hand.) It'd sink. ...I'll put it by the bed. So there's one thing that stays."
+msgstr "(Il la soupèse.) Elle coulerait. …Je la mettrai près du lit. Qu'il y ait une chose qui reste en place."
+
+#: assets/data/afternoons.json
+msgid "(One look. He sits. He CHEWS. He says thank you.) ...And elbows, young man. Lovely. I'll take him."
+msgstr "(Un seul regard. Il s'assoit. Il MÂCHE. Il dit merci.) …Et les coudes, jeune homme. Parfait. Je le prends."
+
+#: assets/data/afternoons.json
+msgid "(Plink. She shuts her eyes, so as not to see how much it was.) I won't ask. I want to ask. I won't."
+msgstr "(Plic. Elle ferme les yeux, pour ne pas voir combien c'était.) Je ne demande pas. Je voudrais demander. Je ne demande pas."
+
+#: assets/data/afternoons.json
+msgid "(Sela takes back his stool. Then she hums the second verse.) ...It's about the SHUTTERS, really."
+msgstr "(Sela lui reprend son tabouret. Puis elle fredonne le deuxième couplet.) …Au fond, ça parle des VOLETS."
+
+#: assets/data/afternoons.json
+msgid "(She beams.) 'Butter. That's the recipe. The rest is manners.' ...She's never told ME that."
+msgstr "(Elle rayonne.) « Du beurre. Voilà la recette. Le reste, c'est de la politesse. » …À MOI, elle ne l'a jamais dit."
+
+#: assets/data/afternoons.json
+msgid "(She does the sum twice.) One wish, one biscuit, every Friday. It's ruinous. ...They're smiling. Look at them."
+msgstr "(Elle refait le calcul.) Un vœu, un biscuit, tous les vendredis. C'est ruineux. …Ils sourient. Regardez-les."
+
+#: assets/data/afternoons.json
+msgid "(She gets up, breathes on it, and polishes.) 'There. Now you can see out.' She's the happiest I've known her."
+msgstr "(Elle se lève, souffle dessus et frotte.) « Voilà. Maintenant, on voit dehors. » Je ne l'ai jamais vue aussi heureuse."
+
+#: assets/data/afternoons.json
+msgid "(She tells Pip. Pip nods.) He says he's seven. He's got time. Nobody's ever said that to a bank."
+msgstr "(Elle le dit à Pip. Pip hoche la tête.) Il dit qu'il a sept ans. Il a le temps. Personne n'avait jamais dit ça à une banque."
+
+#: assets/data/afternoons.json
+msgid "(She's already holding pins.) Then the cat's first. It's been waiting since noon."
+msgstr "(Elle a déjà les épingles en main.) Alors le chat d'abord. Il attend depuis midi."
+
+#: assets/data/afternoons.json
+msgid "(Silence.) 'I know it's a barn. I can smell a barn. I like the carpet.' ...She's hugging me. Is that allowed?"
+msgstr "(Silence.) « Je sais bien que c'est une grange. Je reconnais l'odeur. J'aime bien le tapis. » …Elle me serre dans ses bras. C'est permis ?"
+
+#: assets/data/afternoons.json
+msgid "(The old lady goes up. A long quiet.) 'You can see the whole valley, Serra. Why didn't you SAY?'"
+msgstr "(La vieille dame monte. Un long silence.) « On voit toute la vallée, Serra. Pourquoi tu ne l'as pas DIT ? »"
+
+#: assets/data/afternoons.json
+msgid "(They all take them off. Slowly.) ...Pip's keeping his. It's a towel, he says."
+msgstr "(Ils les enlèvent tous. Lentement.) …Pip garde la sienne. C'est une serviette, dit-il."
+
+#: assets/data/afternoons.json
+msgid "(Whispering.) She's wiped her feet for ten minutes. She's asked which ROYAL family lives in the hay."
+msgstr "(Tout bas.) Ça fait dix minutes qu'elle s'essuie les pieds. Elle a demandé quelle famille ROYALE vit dans le foin."
+
+#: assets/data/afternoons.json
+msgid "A ballad for six bottles. I've found words for five."
+msgstr "Une ballade pour six bouteilles. J'ai trouvé les paroles de cinq."
+
+#: assets/data/afternoons.json
+msgid "A chair by the fountain"
+msgstr "Une chaise près de la fontaine"
+
+#: assets/data/afternoons.json
+msgid "A day? (He counts on his fingers.) I'd not know where to put it. ...By the river. I'd put it by the river."
+msgstr "Un jour ? (Il compte sur ses doigts.) Je ne saurais pas où le mettre. …Au bord de la rivière. Je le mettrais au bord de la rivière."
+
+#: assets/data/afternoons.json
+msgid "A form with nothing on it"
+msgstr "Un formulaire sans rien dessus"
+
+#: assets/data/afternoons.json
+msgid "A gate, and nobody through it"
+msgstr "Un portillon, et personne dedans"
+
+#: assets/data/afternoons.json
+msgid "A late payment, Majesty. All of it. On a slope again. I've spoken to Auberon."
+msgstr "Un paiement en retard, Majesté. Tout entier. Encore en pente. J'ai parlé à Auberon."
+
+#: assets/data/afternoons.json
+msgid "A mattress. Under MY anvil. It's like hitting a pudding. You ruled it, you can hit it."
+msgstr "Un matelas. Sous MON enclume. C'est comme taper sur un flan. Vous l'avez décidé, vous tapez."
+
+#: assets/data/afternoons.json
+msgid "A whole kitchen, this time. They're behind the corner. I can hear the pans."
+msgstr "Toute une cuisine, cette fois. Ils sont derrière le coin. J'entends les casseroles."
+
+#: assets/data/afternoons.json
+msgid "All my guests slept. They paid, they thanked me, and they slept again at breakfast."
+msgstr "Tous mes clients ont dormi. Ils ont payé, ils m'ont remerciée, et ils se sont rendormis au petit déjeuner."
+
+#: assets/data/afternoons.json
+msgid "Ana and Tomas looked for the eggs together until seven. They found four, and an argument."
+msgstr "Ana et Tomas ont cherché les œufs ensemble jusqu'à sept heures. Ils en ont trouvé quatre, et une dispute."
+
+#: assets/data/afternoons.json
+msgid "Ankles again. What a pity. (She snips.) Hessa says to tell you: thank you. She said it to the broom."
+msgstr "Retour aux chevilles. Quel dommage. (Un coup de ciseaux.) Hessa vous fait dire merci. Elle l'a dit au balai."
+
+#: assets/data/afternoons.json
+msgid "Another horse wants shoes like it. He's asked for the same smiths."
+msgstr "Un autre cheval veut les mêmes. Il a demandé les mêmes forgerons."
+
+#: assets/data/afternoons.json
+msgid "Ask for her recipe"
+msgstr "Lui demander sa recette"
+
+#: assets/data/afternoons.json
+msgid "Ask what hers would be"
+msgstr "Lui demander quel serait le sien"
+
+#: assets/data/afternoons.json
+msgid "At first look! (He wipes his eyes.) You read me like a menu."
+msgstr "Au premier coup d'œil ! (Il s'essuie les yeux.) Vous me lisez comme un menu."
+
+#: assets/data/afternoons.json
+msgid "Before I go, Majesty: the lads will want to know where the sky goes, over here. There's a lot of it."
+msgstr "Avant que je parte, Majesté : les gars voudront savoir où va le ciel, par ici. Il y en a beaucoup."
+
+#: assets/data/afternoons.json
+msgid "Behind her!"
+msgstr "Derrière elle !"
+
+#: assets/data/afternoons.json
+msgid "Best customer I've ever had. Never buys, never haggles, never leaves."
+msgstr "Le meilleur client que j'aie jamais eu. N'achète jamais, ne marchande jamais, ne part jamais."
+
+#: assets/data/afternoons.json
+msgid "Bram's offered me his. They were all 'cheese'."
+msgstr "Bram m'a proposé les siens. C'était « fromage », à chaque fois."
+
+#: assets/data/afternoons.json
+msgid "Brin is in no hurry"
+msgstr "Brin n'est pas pressé"
+
+#: assets/data/afternoons.json
+msgid "Brin left for Saltmere at six, with a cheese under each arm. 'So they know,' he said."
+msgstr "Brin est reparti pour Saltmere à six heures, un fromage sous chaque bras. « Pour qu'ils sachent », a-t-il dit."
+
+#: assets/data/afternoons.json
+msgid "Bring the hen home by the new gate"
+msgstr "Ramener la poule par le nouveau portillon"
+
+#: assets/data/afternoons.json
+msgid "By appointment"
+msgstr "Fournisseur officiel"
+
+#: assets/data/afternoons.json
+msgid "Carry Bram his soup from the inn"
+msgstr "Porter sa soupe à Bram depuis l'auberge"
+
+#: assets/data/afternoons.json
+msgid "Cheeses are rolling down the avenue: stand in their way."
+msgstr "Des fromages dévalent l'avenue : barrez-leur la route."
+
+#: assets/data/afternoons.json
+msgid "Clonk."
+msgstr "Clonc."
+
+#: assets/data/afternoons.json
+msgid "Cut one for everybody"
+msgstr "Coupez-en une pour chacun"
+
+#: assets/data/afternoons.json
+msgid "Every one! No kingdom has ever had its whole tax stopped by one pair of knees."
+msgstr "Tous ! Aucun royaume n'a jamais vu son impôt entier arrêté par une seule paire de genoux."
+
+#: assets/data/afternoons.json
+msgid "Everybody wants it down to the ground now, like yours. The square's never been so clean."
+msgstr "Tout le monde la veut jusqu'à terre, maintenant, comme la vôtre. La place n'a jamais été aussi propre."
+
+#: assets/data/afternoons.json
+msgid "Everybody wants it short in front, Majesty. Like yours. I've cut four tablecloths and a flag."
+msgstr "Tout le monde la veut courte devant, Majesté. Comme la vôtre. J'ai coupé quatre nappes et un drapeau."
+
+#: assets/data/afternoons.json
+msgid "Find the eggs in Ana's flowers"
+msgstr "Trouver les œufs dans les fleurs d'Ana"
+
+#: assets/data/afternoons.json
+msgid "Five more. She does it on purpose. I've started to respect her."
+msgstr "Encore cinq. Elle le fait exprès. Je commence à la respecter."
+
+#: assets/data/afternoons.json
+msgid "Five! Tomas counted six. He always does. It's how he says hello."
+msgstr "Cinq ! Tomas en a compté six. Comme toujours. C'est sa façon de dire bonjour."
+
+#: assets/data/afternoons.json
+msgid "Five, like picking your own pockets! ...Tomas, stop clapping. It's my cake."
+msgstr "Cinq, comme si vous vidiez vos propres poches ! …Tomas, arrête d'applaudir. C'est mon gâteau."
+
+#: assets/data/afternoons.json
+msgid "Five. It took the whole afternoon and most of my tulips, but five."
+msgstr "Cinq. Il a fallu tout l'après-midi et presque toutes mes tulipes, mais cinq."
+
+#: assets/data/afternoons.json
+msgid "Fly the tax away over the square"
+msgstr "Faire s'envoler l'impôt au-dessus de la place"
+
+#: assets/data/afternoons.json
+msgid "For NOTHING. (His hand finds his heart.) ...The little one's laughing. Fine. Till seven. Then it's closing time for joy."
+msgstr "GRATUITEMENT. (Sa main cherche son cœur.) …La petite rit. Bon. Jusqu'à sept heures. Après, la joie ferme."
+
+#: assets/data/afternoons.json
+msgid "Form eleven flew. I've kept the one that landed best. It's in the ledger, under 'weather'."
+msgstr "Le formulaire onze a volé. J'ai gardé celui qui a le mieux atterri. Il est dans le registre, à « météo »."
+
+#: assets/data/afternoons.json
+msgid "Forty-one wishes, drying"
+msgstr "Quarante et un vœux qui sèchent"
+
+#: assets/data/afternoons.json
+msgid "Forty-one, dry, and all accounted for. But they've started asking me how their WISHES are doing. At three per cent."
+msgstr "Quarante et une, sèches, et toutes inscrites. Mais ils commencent à me demander où en sont leurs VŒUX. À trois pour cent."
+
+#: assets/data/afternoons.json
+msgid "Forty-two, still wet, still there. I've never slept so well."
+msgstr "Quarante-deux, toujours mouillées, toujours là. Je n'ai jamais si bien dormi."
+
+#: assets/data/afternoons.json
+msgid "Four men and a wardrobe"
+msgstr "Quatre hommes et une armoire"
+
+#: assets/data/afternoons.json
+msgid "Garrick is in no hurry"
+msgstr "Garrick n'est pas pressé"
+
+#: assets/data/afternoons.json
+msgid "Garrick walked home at six, looking up the whole way. He's only hit one tree."
+msgstr "Garrick est rentré à six heures, le nez en l'air tout du long. Il n'a heurté qu'un arbre."
+
+#: assets/data/afternoons.json
+msgid "Gently!"
+msgstr "Doucement !"
+
+#: assets/data/afternoons.json
+msgid "Get behind the goose: she walks away from you. Past the sign, to the river."
+msgstr "Passez derrière l'oie : elle s'éloigne de vous. Au-delà du panneau, vers la rivière."
+
+#: assets/data/afternoons.json
+msgid "Get behind the hen: she runs from you. Through the gate, to the bench."
+msgstr "Passez derrière la poule : elle vous fuit. Par le portillon, jusqu'au banc."
+
+#: assets/data/afternoons.json
+msgid "Give her Bram"
+msgstr "Lui donner Bram"
+
+#: assets/data/afternoons.json
+msgid "Give him a day off"
+msgstr "Lui donner un jour de congé"
+
+#: assets/data/afternoons.json
+msgid "Give him a stone to take home"
+msgstr "Lui donner une pierre à rapporter"
+
+#: assets/data/afternoons.json
+msgid "Go and hear Loras by the fountain"
+msgstr "Aller écouter Loras près de la fontaine"
+
+#: assets/data/afternoons.json
+msgid "Go and take tea before the castle"
+msgstr "Aller prendre le thé devant le château"
+
+#: assets/data/afternoons.json
+msgid "Good arm. Bad ear. We'll make a smith of half of you."
+msgstr "Bon bras. Mauvaise oreille. On fera un forgeron de la moitié de vous."
+
+#: assets/data/afternoons.json
+msgid "Gunnar is in no hurry"
+msgstr "Gunnar n'est pas pressé"
+
+#: assets/data/afternoons.json
+msgid "Gunnar went back up at six, with his coats over his arm. He waved the whole way."
+msgstr "Gunnar est remonté à six heures, ses manteaux sur le bras. Il a fait signe tout du long."
+
+#: assets/data/afternoons.json
+msgid "Half the village came to look at Odo's cat. It slept through its own opening."
+msgstr "La moitié du village est venue voir le chat d'Odo. Il a dormi pendant toute son inauguration."
+
+#: assets/data/afternoons.json
+msgid "He comes for the hen every evening. The hen's been asleep for an hour by then. He stays anyway."
+msgstr "Il vient chercher la poule tous les soirs. À cette heure-là, elle dort depuis longtemps. Il reste quand même."
+
+#: assets/data/afternoons.json
+msgid "He's chewing."
+msgstr "Il mâche."
+
+#: assets/data/afternoons.json
+msgid "Here they come!"
+msgstr "Les voilà !"
+
+#: assets/data/afternoons.json
+msgid "Hessa stood at the shrine's gate herself until seven. Nobody got a chair past her. Nobody ever will."
+msgstr "Hessa a gardé l'entrée du sanctuaire elle-même jusqu'à sept heures. Pas une chaise n'est passée. Il n'en passera jamais."
+
+#: assets/data/afternoons.json
+msgid "Hilda forged on the mattress alone until seven. She says it's like arguing with a cat."
+msgstr "Hilda a forgé seule sur le matelas jusqu'à sept heures. Elle dit que c'est comme se disputer avec un chat."
+
+#: assets/data/afternoons.json
+msgid "Hilda has found the mattress"
+msgstr "Hilda a trouvé le matelas"
+
+#: assets/data/afternoons.json
+msgid "Hilda strikes twice, then it's your turn: press E on the third beat."
+msgstr "Hilda frappe deux fois, puis c'est à vous : appuyez sur E au troisième temps."
+
+#: assets/data/afternoons.json
+msgid "His eyebrows!"
+msgstr "Ses sourcils !"
+
+#: assets/data/afternoons.json
+msgid "Hold still as your arm rises, and press E at the top: over the fountain, to Nell."
+msgstr "Ne bougez plus pendant que le bras se lève, et appuyez sur E tout en haut : par-dessus la fontaine, jusqu'à Nell."
+
+#: assets/data/afternoons.json
+msgid "Hold the rope as the wardrobe comes down"
+msgstr "Tenir la corde pendant que l'armoire descend"
+
+#: assets/data/afternoons.json
+msgid "Home, with one bump. That one was always going to be a bump."
+msgstr "À la maison, avec une seule bosse. Celle-là, on ne pouvait pas l'éviter."
+
+#: assets/data/afternoons.json
+msgid "I can smell leeks."
+msgstr "Ça sent le poireau."
+
+#: assets/data/afternoons.json
+msgid "I chased the tax as far as the gate. I've never been so happy to pay anything."
+msgstr "J'ai couru après l'impôt jusqu'à la porte. Je n'ai jamais payé avec autant de bonheur."
+
+#: assets/data/afternoons.json
+msgid "I didn't hear a thing. Four men, and not one word I had to forget. That's a good rope."
+msgstr "Je n'ai rien entendu. Quatre hommes, et pas un mot qu'il m'ait fallu oublier. C'est ce qu'on appelle bien tenir une corde."
+
+#: assets/data/afternoons.json
+msgid "I found three more in a drawer. I'd been keeping them for a windy day."
+msgstr "J'en ai retrouvé trois dans un tiroir. Je les gardais pour un jour de vent."
+
+#: assets/data/afternoons.json
+msgid "I go and fetch my hen. It takes about two hours. She's a slow hen."
+msgstr "Je vais chercher ma poule. Ça prend à peu près deux heures. C'est une poule lente."
+
+#: assets/data/afternoons.json
+msgid "I had a look at one of the wishes. It was about me. It wasn't about money. I put it back in the water."
+msgstr "J'ai regardé un des vœux. Il parlait de moi. Il ne parlait pas d'argent. Je l'ai remis dans l'eau."
+
+#: assets/data/afternoons.json
+msgid "I ought to be going up, Majesty. But it's warm here. On the OUTSIDE. I've taken off a coat. Then another coat."
+msgstr "Il faudrait que je remonte, Majesté. Mais il fait chaud, ici. À l'EXTÉRIEUR. J'ai enlevé un manteau. Puis un autre manteau."
+
+#: assets/data/afternoons.json
+msgid "I tap, you answer. The blue one's a little drunk. Don't let it lead."
+msgstr "Je tape, vous répondez. La bleue a un peu bu. Ne la laissez pas mener."
+
+#: assets/data/afternoons.json
+msgid "I walk past the winning cheese every morning. We nod."
+msgstr "Je passe devant le fromage gagnant tous les matins. On se salue."
+
+#: assets/data/afternoons.json
+msgid "I watched you herd that goose. I've seen generals do worse. I haven't seen generals."
+msgstr "Je vous ai regardé faire avec cette oie. Des généraux font pire. Je n'ai jamais vu de généraux."
+
+#: assets/data/afternoons.json
+msgid "I waved till I couldn't see them. Then I waved a bit more, in case they could see me."
+msgstr "J'ai fait signe jusqu'à ne plus voir personne. Puis encore un peu, au cas où on me verrait, moi."
+
+#: assets/data/afternoons.json
+msgid "I'm counting."
+msgstr "Je compte."
+
+#: assets/data/afternoons.json
+msgid "I'm off home, Majesty. I only stood here a minute, to see what ground feels like when it doesn't move."
+msgstr "Je rentre, Majesté. Je me suis juste mis là une minute, pour voir ce que ça fait, un sol qui ne bouge pas."
+
+#: assets/data/afternoons.json
+msgid "I'm taking the news home, Majesty. But they'll ask what a capital is LIKE. I've only got a fisherman's words."
+msgstr "Je rapporte la nouvelle chez nous, Majesté. Mais ils vont me demander à quoi ça RESSEMBLE, une capitale. Je n'ai que des mots de pêcheur."
+
+#: assets/data/afternoons.json
+msgid "I've a long hem now. I've swept up two buttons and somebody's ring."
+msgstr "J'ai un ourlet long, maintenant. J'ai ramassé deux boutons et la bague de quelqu'un."
+
+#: assets/data/afternoons.json
+msgid "I've an hour before the cart. Give me somebody who eats standing up."
+msgstr "J'ai une heure avant la charrette. Donnez-moi quelqu'un qui mange debout."
+
+#: assets/data/afternoons.json
+msgid "I've been looking up since noon. I've a stiff neck. It's grand."
+msgstr "Je regarde en l'air depuis midi. J'ai un torticolis. C'est formidable."
+
+#: assets/data/afternoons.json
+msgid "I've been standing since two. I keep waiting for the rest of it."
+msgstr "Je suis là depuis deux heures. J'attends toujours la suite."
+
+#: assets/data/afternoons.json
+msgid "I've been trying the lullabies out. By daylight. On Serra. She's asleep, standing up. Farmers can."
+msgstr "J'essaie les berceuses. En plein jour. Sur Serra. Elle dort debout. Les fermiers savent faire."
+
+#: assets/data/afternoons.json
+msgid "I've got her feather on a stick. It's a trophy. She keeps coming to look at it."
+msgstr "J'ai sa plume au bout d'un bâton. C'est un trophée. Elle vient le regarder tout le temps."
+
+#: assets/data/afternoons.json
+msgid "I've seen a morning. I've written it down, in case nobody believes me."
+msgstr "J'ai vu un matin. Je l'ai noté, au cas où personne ne me croirait."
+
+#: assets/data/afternoons.json
+msgid "I've somewhere to sit, now. In several styles. (She nods at the heap.) Two of them cried, though. That's something."
+msgstr "J'ai de quoi m'asseoir, maintenant. Dans plusieurs styles. (Elle montre le tas du menton.) Deux ont pleuré, quand même. C'est déjà ça."
+
+#: assets/data/afternoons.json
+msgid "I've walked round your kitchens, Majesty. Very nice. Nobody's shouting. That's what's wrong with them."
+msgstr "J'ai fait le tour de vos cuisines, Majesté. Très jolies. Personne ne crie. C'est bien ça qui ne va pas."
+
+#: assets/data/afternoons.json
+msgid "In mice? (Something lands on his shoe.) ...One. Ten to go. I shall need a smaller till."
+msgstr "En souris ? (Quelque chose tombe sur sa chaussure.) …Une. Encore dix. Il me faudra une caisse plus petite."
+
+#: assets/data/afternoons.json
+msgid "In the way! In the WAY!"
+msgstr "Devant ! Mets-toi DEVANT !"
+
+#: assets/data/afternoons.json
+msgid "Is he breathing?"
+msgstr "Il respire ?"
+
+#: assets/data/afternoons.json
+msgid "Is it too strong? I only used the first verse."
+msgstr "C'est trop fort ? Je n'ai utilisé que le premier couplet."
+
+#: assets/data/afternoons.json
+msgid "It arrived. So did most of the road. (She nearly smiles.) I left the window open. I heard all of it."
+msgstr "Elle est arrivée. Une bonne partie de la route aussi. (Elle sourit presque.) J'avais laissé la fenêtre ouverte. J'ai tout entendu."
+
+#: assets/data/afternoons.json
+msgid "It came back. I've stopped asking. Mind the rope."
+msgstr "Elle est revenue. Je ne demande plus. Attention à la corde."
+
+#: assets/data/afternoons.json
+msgid "It doesn't look heavy. It is."
+msgstr "Ça n'a pas l'air lourd. Ça l'est."
+
+#: assets/data/afternoons.json
+msgid "It pays on time, that cat. Every morning. On my pillow."
+msgstr "Il paie à l'heure, ce chat. Tous les matins. Sur mon oreiller."
+
+#: assets/data/afternoons.json
+msgid "It turns! By ITSELF! (He watches it three times round.) We'd have put a man on that."
+msgstr "Elle tourne ! TOUTE SEULE ! (Il la regarde faire trois tours.) Nous, on aurait mis un homme là‑dessus."
+
+#: assets/data/afternoons.json
+msgid "It wants to go home faster than they do. Pull against it, Majesty, when there's somebody in the road."
+msgstr "Elle est plus pressée qu'eux de rentrer. Retenez-la, Majesté, quand il y a quelqu'un sur la route."
+
+#: assets/data/afternoons.json
+msgid "It's UP!"
+msgstr "Il VOLE !"
+
+#: assets/data/afternoons.json
+msgid "It's full to the brim. I don't do it any other way. Walk as if somebody's asleep."
+msgstr "C'est plein à ras bord. Je ne sais pas faire autrement. Marchez comme si quelqu'un dormait."
+
+#: assets/data/afternoons.json
+msgid "It's got a drawer open!"
+msgstr "Elle a un tiroir ouvert !"
+
+#: assets/data/afternoons.json
+msgid "It's her first day! She's guarding the castle. Against everybody."
+msgstr "C'est son premier jour ! Elle garde le château. Contre tout le monde."
+
+#: assets/data/afternoons.json
+msgid "It's moving!"
+msgstr "Ça bouge !"
+
+#: assets/data/afternoons.json
+msgid "It's the finest gallery in the Reach"
+msgstr "C'est la plus belle galerie de la Marche"
+
+#: assets/data/afternoons.json
+msgid "It's wet."
+msgstr "Il est mouillé."
+
+#: assets/data/afternoons.json
+msgid "Judge the three cheeses on the square"
+msgstr "Juger les trois fromages sur la place"
+
+#: assets/data/afternoons.json
+msgid "Jump, it holds"
+msgstr "Sautez, ça tient"
+
+#: assets/data/afternoons.json
+msgid "Keep Mirelle company by the fountain"
+msgstr "Tenir compagnie à Mirelle près de la fontaine"
+
+#: assets/data/afternoons.json
+msgid "Keep it for the road"
+msgstr "Gardez-le pour la route"
+
+#: assets/data/afternoons.json
+msgid "Left! LEFT!"
+msgstr "À gauche ! À GAUCHE !"
+
+#: assets/data/afternoons.json
+msgid "Let by whoever's heart is heavy. If it's only their arms, stand in the way."
+msgstr "Laissez passer ceux qui ont le cœur lourd. Si ce ne sont que les bras, barrez la route."
+
+#: assets/data/afternoons.json
+msgid "Let her teach the guard"
+msgstr "Lui confier la garde"
+
+#: assets/data/afternoons.json
+msgid "Let it pay in mice"
+msgstr "Qu'il paie en souris"
+
+#: assets/data/afternoons.json
+msgid "Let that one by."
+msgstr "Laissez passer celui-là."
+
+#: assets/data/afternoons.json
+msgid "Let them look for nothing"
+msgstr "Qu'ils regardent gratuitement"
+
+#: assets/data/afternoons.json
+msgid "Let them sweep"
+msgstr "Qu'ils balaient"
+
+#: assets/data/afternoons.json
+msgid "Listen to Vex. Then stand under the same bottles, in the same order, and press E."
+msgstr "Écoutez Vex. Puis mettez-vous sous les mêmes bouteilles, dans le même ordre, et appuyez sur E."
+
+#: assets/data/afternoons.json
+msgid "Look for what shines white in the flowers. The hen clucks when you're warm."
+msgstr "Cherchez ce qui brille en blanc dans les fleurs. La poule glousse quand vous chauffez."
+
+#: assets/data/afternoons.json
+msgid "Loras sang till seven with his eyes shut. He says it's the sun. Sela says it's the song."
+msgstr "Loras a chanté jusqu'à sept heures les yeux fermés. Il dit que c'est le soleil. Sela dit que c'est la chanson."
+
+#: assets/data/afternoons.json
+msgid "Loras tried a lullaby on the Upper Street. It took till seven to wake everybody up."
+msgstr "Loras a essayé une berceuse dans la Grand-Rue. Il a fallu jusqu'à sept heures pour réveiller tout le monde."
+
+#: assets/data/afternoons.json
+msgid "Loud. Ola will move here. (He thinks.) That might solve the bell AND the shouting."
+msgstr "Bruyant. Ola va venir s'installer. (Il réfléchit.) Ça réglerait la cloche ET les cris."
+
+#: assets/data/afternoons.json
+msgid "Mabel is in no hurry"
+msgstr "Mabel n'est pas pressée"
+
+#: assets/data/afternoons.json
+msgid "Mabel left at six. The guard has eaten sitting down. They look shaken, and very well."
+msgstr "Mabel est partie à six heures. La garde a mangé assise. Elle a l'air secouée, et en pleine forme."
+
+#: assets/data/afternoons.json
+msgid "Meet Serra's mother at the barn"
+msgstr "Rencontrer la mère de Serra à la grange"
+
+#: assets/data/afternoons.json
+msgid "Mind the cat!"
+msgstr "Attention au chat !"
+
+#: assets/data/afternoons.json
+msgid "Mind the tulips."
+msgstr "Attention aux tulipes."
+
+#: assets/data/afternoons.json
+msgid "Mind your cloak!"
+msgstr "Attention à la cape !"
+
+#: assets/data/afternoons.json
+msgid "Mine! It's mine!"
+msgstr "À moi ! Il est à moi !"
+
+#: assets/data/afternoons.json
+msgid "Mine's a curtain. Everybody can tell. I don't mind: it's a GOOD curtain."
+msgstr "Moi, c'est un rideau. Tout le monde le voit. Ça m'est égal : c'est un BON rideau."
+
+#: assets/data/afternoons.json
+msgid "Mine? (A long time.) ...That somebody would sit down. (She moves her knitting.) That's two per cent of it already."
+msgstr "Le mien ? (Un long moment.) …Que quelqu'un s'assoie. (Elle pousse son tricot.) Ça en fait déjà deux pour cent."
+
+#: assets/data/afternoons.json
+msgid "Mira has followers"
+msgstr "Mira fait des émules"
+
+#: assets/data/afternoons.json
+msgid "Mira measured half the square for a short mantle. The other half hid."
+msgstr "Mira a pris les mesures de la moitié de la place pour une cape courte. L'autre moitié s'est cachée."
+
+#: assets/data/afternoons.json
+msgid "Mira's customers swept the whole square with their hems. Nobody noticed but Hessa."
+msgstr "Les clients de Mira ont balayé toute la place avec leurs ourlets. Seule Hessa l'a remarqué."
+
+#: assets/data/afternoons.json
+msgid "Mirelle sat with the wishes till seven. She says none of them did anything. She's going back tomorrow."
+msgstr "Mirelle est restée près des vœux jusqu'à sept heures. Elle dit qu'ils n'ont rien fait. Elle y retourne demain."
+
+#: assets/data/afternoons.json
+msgid "Mirelle turned the wishes over at six, so they'd dry on both sides."
+msgstr "Mirelle a retourné les vœux à six heures, pour qu'ils sèchent des deux côtés."
+
+#: assets/data/afternoons.json
+msgid "Most of it! The treasury's a little flat on one side, but it's a treasury."
+msgstr "Presque tout ! Le trésor est un peu plat d'un côté, mais c'est un trésor."
+
+#: assets/data/afternoons.json
+msgid "Mother has arrived"
+msgstr "Maman est arrivée"
+
+#: assets/data/afternoons.json
+msgid "My cheese came second. Out of three. I've told my sister it was out of thirty."
+msgstr "Mon fromage est arrivé deuxième. Sur trois. À ma sœur, j'ai dit sur trente."
+
+#: assets/data/afternoons.json
+msgid "My eggs, her flowers, her cake, my plate. I've stopped keeping count."
+msgstr "Mes œufs, ses fleurs, son gâteau, mon assiette. J'ai arrêté de compter."
+
+#: assets/data/afternoons.json
+msgid "Nearly all of it! And what you spilled, I followed here. With the spoon."
+msgstr "Presque tout ! Et ce que vous avez renversé, je l'ai suivi jusqu'ici. À la cuillère."
+
+#: assets/data/afternoons.json
+msgid "Nearly all the right ones. And one stool. I'll tell it things."
+msgstr "Presque tous les bons. Et un tabouret. Je lui raconterai des choses."
+
+#: assets/data/afternoons.json
+msgid "Nearly the whole of it, child. The wrong note's the best one. I'm keeping it."
+msgstr "Presque en entier, mon enfant. La fausse note est la meilleure. Je la garde."
+
+#: assets/data/afternoons.json
+msgid "Nobody bitten! She looks disappointed. She saluted, though. With the wrong wing."
+msgstr "Aucun mordu ! Elle a l'air déçue. Elle a salué, quand même. De la mauvaise aile."
+
+#: assets/data/afternoons.json
+msgid "Nobody has owned up. But four men have sore backs today. That's how one knows. They asked who'd hold the rope."
+msgstr "Personne n'a avoué. Mais quatre hommes ont mal au dos aujourd'hui. C'est à ça qu'on le sait. Ils ont demandé qui tiendrait la corde."
+
+#: assets/data/afternoons.json
+msgid "Nobody is asleep"
+msgstr "Personne ne dort"
+
+#: assets/data/afternoons.json
+msgid "Nobody's buying. They look at the cat. The cat looks at them. Do I charge?"
+msgstr "Personne n'achète. Ils regardent le chat. Le chat les regarde. Je fais payer ?"
+
+#: assets/data/afternoons.json
+msgid "Noon, Majesty. I've sung at noon. There's so much LIGHT in it. People could see me rhyme."
+msgstr "Midi, Majesté. J'ai chanté à midi. C'est plein de LUMIÈRE. Les gens me voyaient rimer."
+
+#: assets/data/afternoons.json
+msgid "Not a bottle has jumped all day, child. I've had to drop one myself, for company."
+msgstr "Pas une bouteille n'a sauté de la journée, mon enfant. J'ai dû en lâcher une moi-même, pour la compagnie."
+
+#: assets/data/afternoons.json
+msgid "Not a drop! (He tastes.) ...It's soup. I'd stake my life on it. I just did."
+msgstr "Pas une goutte ! (Il goûte.) …C'est de la soupe. J'en mettrais ma vie en jeu. Je viens de le faire."
+
+#: assets/data/afternoons.json
+msgid "Not one bottle moved!"
+msgstr "Pas une bouteille n'a bougé !"
+
+#: assets/data/afternoons.json
+msgid "Not that way!"
+msgstr "Pas par là !"
+
+#: assets/data/afternoons.json
+msgid "Note for note! The bard has asked who wrote it. I told him: a smith, a shelf, and the crown."
+msgstr "Note pour note ! Le barde a demandé qui l'avait écrit. Je lui ai dit : une forgeronne, une étagère et la couronne."
+
+#: assets/data/afternoons.json
+msgid "Off! Without one bite! I'm telling everybody it was nearly two."
+msgstr "Partie ! Sans une morsure ! Je dirai à tout le monde qu'il y en a presque eu deux."
+
+#: assets/data/afternoons.json
+msgid "Offer her a window"
+msgstr "Lui offrir une fenêtre"
+
+#: assets/data/afternoons.json
+msgid "On the beat, every one. And so QUIET. ...I could think, in there. I don't know that I liked it."
+msgstr "En mesure, tous. Et quel SILENCE. …J'ai pu réfléchir, là‑dedans. Je ne suis pas sûre d'avoir aimé."
+
+#: assets/data/afternoons.json
+msgid "One came in while I watched. The forty-second. Nobody had told me they make a sound."
+msgstr "Une est tombée sous mes yeux. La quarante-deuxième. Personne ne m'avait dit que ça faisait un bruit."
+
+#: assets/data/afternoons.json
+msgid "One cheese is still leaning by the avenue. I can't move it. It's evidence."
+msgstr "Un fromage est resté appuyé au bord de l'avenue. Je ne peux pas le déplacer. C'est une pièce à conviction."
+
+#: assets/data/afternoons.json
+msgid "One horseshoe, two hammers. I go, I go, YOU go. Don't be early. It's a hammer, not a secret."
+msgstr "Un fer à cheval, deux marteaux. Moi, moi, VOUS. Pas en avance. C'est un marteau, pas un secret."
+
+#: assets/data/afternoons.json
+msgid "One nip. For a first day, that's nearly polite."
+msgstr "Un seul pincement. Pour un premier jour, c'est presque poli."
+
+#: assets/data/afternoons.json
+msgid "One! For ME."
+msgstr "Un ! Pour MOI."
+
+#: assets/data/afternoons.json
+msgid "Only one of these in the kingdom"
+msgstr "Une seule dans tout le royaume"
+
+#: assets/data/afternoons.json
+msgid "Ooh."
+msgstr "Ooh."
+
+#: assets/data/afternoons.json
+msgid "Our horseshoe's up on its post. I hit everything to your count now. Don't tell the apprentice."
+msgstr "Notre fer à cheval est sur son poteau. Je tape tout à votre rythme, maintenant. Ne le dites pas à l'apprenti."
+
+#: assets/data/afternoons.json
+msgid "Out of sight! (He takes off his hat.) I shall need another form, to say how far it went."
+msgstr "Hors de vue ! (Il ôte son chapeau.) Il me faudra un autre formulaire, pour dire jusqu'où il est allé."
+
+#: assets/data/afternoons.json
+msgid "Over the fountain! I've never seen a tax make anybody look UP before."
+msgstr "Par-dessus la fontaine ! Je n'avais jamais vu un impôt faire LEVER les yeux."
+
+#: assets/data/afternoons.json
+msgid "Pay the interest in biscuits"
+msgstr "Payez les intérêts en biscuits"
+
+#: assets/data/afternoons.json
+msgid "People hum it in the street, child. One of them was Hilda. She denies it."
+msgstr "On le fredonne dans la rue, mon enfant. Hilda aussi. Elle nie."
+
+#: assets/data/afternoons.json
+msgid "Pike is in no hurry"
+msgstr "Pike n'est pas pressé"
+
+#: assets/data/afternoons.json
+msgid "Pike stood on the square till seven. He took a cobble home. He asked first. He asked the cobble."
+msgstr "Pike est resté sur la place jusqu'à sept heures. Il a rapporté un pavé chez lui. Il a demandé la permission. Au pavé."
+
+#: assets/data/afternoons.json
+msgid "Pip folded them. If the wind should take one, over the fountain... I'd have to write 'lost'. Gladly."
+msgstr "Pip les a pliés. Si le vent en emportait un, par-dessus la fontaine… je devrais écrire « perdu ». Avec joie."
+
+#: assets/data/afternoons.json
+msgid "Pip wished for a horse. By spring he'd be owed a horse and a hoof. What do I tell them?"
+msgstr "Pip a fait le vœu d'un cheval. Au printemps, on lui devra un cheval et un sabot. Je leur dis quoi ?"
+
+#: assets/data/afternoons.json
+msgid "Pip's trips him up. Bram's has gravy on it. Shall I go on?"
+msgstr "Pip marche sur la sienne. Celle de Bram est pleine de sauce. Je continue ?"
+
+#: assets/data/afternoons.json
+msgid "Play Vex's bottles by the cottage"
+msgstr "Jouer sur les bouteilles de Vex, près de la chaumière"
+
+#: assets/data/afternoons.json
+msgid "Prudence says a paw will do. The cat says nothing. We need a ruling. Or a fish."
+msgstr "Prudence dit qu'une patte suffira. Le chat ne dit rien. Il nous faut un jugement. Ou un poisson."
+
+#: assets/data/afternoons.json
+msgid "RIGHT, you lot! (Somewhere, four spoons are put down at once.) An hour's plenty."
+msgstr "ALLEZ, vous autres ! (Quelque part, quatre cuillères se posent d'un coup.) Une heure, c'est bien assez."
+
+#: assets/data/afternoons.json
+msgid "Same bowl, same brim, Majesty. He's asked for it by your name."
+msgstr "Même bol, même ras bord, Majesté. Il a commandé la vôtre, par votre nom."
+
+#: assets/data/afternoons.json
+msgid "Save the big one!"
+msgstr "Sauvez le gros !"
+
+#: assets/data/afternoons.json
+msgid "See Brin off on the square"
+msgstr "Dire au revoir à Brin sur la place"
+
+#: assets/data/afternoons.json
+msgid "See Garrick off on the square"
+msgstr "Dire au revoir à Garrick sur la place"
+
+#: assets/data/afternoons.json
+msgid "See Gunnar off on the square"
+msgstr "Dire au revoir à Gunnar sur la place"
+
+#: assets/data/afternoons.json
+msgid "See Mabel off on the square"
+msgstr "Dire au revoir à Mabel sur la place"
+
+#: assets/data/afternoons.json
+msgid "See Mirelle's coins on the line"
+msgstr "Voir les pièces de Mirelle sur la corde"
+
+#: assets/data/afternoons.json
+msgid "See Pike off on the square"
+msgstr "Dire au revoir à Pike sur la place"
+
+#: assets/data/afternoons.json
+msgid "See about the cat's papers"
+msgstr "S'occuper des papiers du chat"
+
+#: assets/data/afternoons.json
+msgid "See how the lullabies are going"
+msgstr "Voir où en sont les berceuses"
+
+#: assets/data/afternoons.json
+msgid "See the goose off the square"
+msgstr "Faire quitter la place à l'oie"
+
+#: assets/data/afternoons.json
+msgid "See the new sign on Odo's door"
+msgstr "Voir la nouvelle enseigne sur la porte d'Odo"
+
+#: assets/data/afternoons.json
+msgid "See what Mira has started on the square"
+msgstr "Voir ce que Mira a lancé sur la place"
+
+#: assets/data/afternoons.json
+msgid "Sela's soup crossed the square without you. The boy carried it. The boy says it was safe."
+msgstr "La soupe de Sela a traversé la place sans vous. C'est le petit qui l'a portée. Le petit dit qu'elle était sans danger."
+
+#: assets/data/afternoons.json
+msgid "Sell cushions like the cat's"
+msgstr "Vendez des coussins comme le sien"
+
+#: assets/data/afternoons.json
+msgid "Serra's mother had tea without you. She did two windows, and left a note for the others."
+msgstr "La mère de Serra a pris le thé sans vous. Elle a fait deux fenêtres, et laissé un mot pour les autres."
+
+#: assets/data/afternoons.json
+msgid "Serra's mother inspected the barn until seven. She's moved one bale, and pronounced it a palace."
+msgstr "La mère de Serra a inspecté la grange jusqu'à sept heures. Elle a déplacé une botte de foin, et déclaré que c'était un palais."
+
+#: assets/data/afternoons.json
+msgid "Set off gently and turn wide: a sharp turn spills. Bram waits on the square."
+msgstr "Partez doucement et tournez large : un virage sec en renverse. Bram attend sur la place."
+
+#: assets/data/afternoons.json
+msgid "She gets paid in bread. I asked what I get. She bit me. That's what I get."
+msgstr "Elle est payée en pain. J'ai demandé ce que je gagnais, moi. Elle m'a mordu. Voilà ce que je gagne."
+
+#: assets/data/afternoons.json
+msgid "She respects you. A bit."
+msgstr "Elle te respecte. Un peu."
+
+#: assets/data/afternoons.json
+msgid "She says a castle's very well, but who does the WINDOWS?"
+msgstr "Elle dit qu'un château, c'est bien joli, mais qui fait les VITRES ?"
+
+#: assets/data/afternoons.json
+msgid "She says you hold your cup properly. She's never said that of anybody. She's never said it of me."
+msgstr "Elle dit que vous tenez bien votre tasse. Elle n'a jamais dit ça de personne. Elle ne l'a jamais dit de moi."
+
+#: assets/data/afternoons.json
+msgid "She wants to see the gallery. There's a ladder. Majesty, say something!"
+msgstr "Elle veut voir la galerie. Il y a une échelle. Majesté, dites quelque chose !"
+
+#: assets/data/afternoons.json
+msgid "She went everywhere else first. So did we, I suppose. Sit down, Tomas."
+msgstr "Elle est d'abord allée partout ailleurs. Nous aussi, j'imagine. Assieds-toi, Tomas."
+
+#: assets/data/afternoons.json
+msgid "She went round the whole square first, to show she could. But she went."
+msgstr "Elle a d'abord fait tout le tour de la place, pour montrer qu'elle pouvait. Mais elle est partie."
+
+#: assets/data/afternoons.json
+msgid "She writes to everybody about the gallery now. I've had to put up a rail."
+msgstr "Elle écrit à tout le monde à propos de la galerie. J'ai dû poser une rambarde."
+
+#: assets/data/afternoons.json
+msgid "She's back. She says it's a different goose. It isn't."
+msgstr "Elle est revenue. Elle dit que c'est une autre oie. C'est la même."
+
+#: assets/data/afternoons.json
+msgid "She's brought her own cup, Majesty. And her own spoon. And a chair, in case. She's looking at yours."
+msgstr "Elle a apporté sa tasse, Majesté. Et sa cuillère. Et une chaise, au cas où. Elle regarde les vôtres."
+
+#: assets/data/afternoons.json
+msgid "She's got a list now. Everybody's on it. You're on it twice."
+msgstr "Elle a une liste, maintenant. Tout le monde est dessus. Toi, deux fois."
+
+#: assets/data/afternoons.json
+msgid "She's got his legs."
+msgstr "Elle a ses pattes à lui."
+
+#: assets/data/afternoons.json
+msgid "She's out again. He left the gate open. I saw him. He saw me see him."
+msgstr "Elle est encore sortie. Il a laissé le portillon ouvert. Je l'ai vu. Il m'a vue le voir."
+
+#: assets/data/afternoons.json
+msgid "She's put her head down!"
+msgstr "Elle a baissé la tête !"
+
+#: assets/data/afternoons.json
+msgid "She's read the sign. All of it. Then she sat down in the middle."
+msgstr "Elle a lu le panneau. En entier. Et elle s'est assise au milieu."
+
+#: assets/data/afternoons.json
+msgid "She's thinking about it."
+msgstr "Elle y réfléchit."
+
+#: assets/data/afternoons.json
+msgid "Shorter, and mind Hessa"
+msgstr "Plus court, et pensez à Hessa"
+
+#: assets/data/afternoons.json
+msgid "Show him the weathervane"
+msgstr "Lui montrer la girouette"
+
+#: assets/data/afternoons.json
+msgid "Sing it again!"
+msgstr "Encore une fois !"
+
+#: assets/data/afternoons.json
+msgid "Sing it softer"
+msgstr "Chantez-la plus doucement"
+
+#: assets/data/afternoons.json
+msgid "Sing it to the goose"
+msgstr "Chantez-la à l'oie"
+
+#: assets/data/afternoons.json
+msgid "Sit down, Majesty. They're doing nothing. It's really quite... I've not added anything up since two o'clock."
+msgstr "Asseyez-vous, Majesté. Elles ne font rien. C'est vraiment très… Je n'ai rien additionné depuis deux heures."
+
+#: assets/data/afternoons.json
+msgid "Softer. (He whispers it.) ...Sela? SELA. Oh, no. That's the whole inn."
+msgstr "Plus doucement. (Il la murmure.) …Sela ? SELA. Oh, non. C'est toute l'auberge."
+
+#: assets/data/afternoons.json
+msgid "Some of them got bitten. They say it's the safest castle they've ever run away from."
+msgstr "Il y a eu des mordus. Ils disent que c'est le château le plus sûr qu'ils aient jamais fui."
+
+#: assets/data/afternoons.json
+msgid "Soup for the royal taster, Majesty. He's on the square, with his small spoon. I'd send a boy, but the boy drinks it."
+msgstr "La soupe du goûteur royal, Majesté. Il est sur la place, avec sa petite cuillère. J'enverrais bien le petit, mais il la boit."
+
+#: assets/data/afternoons.json
+msgid "Soup, Tuesday: safe. I've started a book."
+msgstr "Soupe, mardi : sans danger. J'ai commencé un carnet."
+
+#: assets/data/afternoons.json
+msgid "Stand at the shrine's gate"
+msgstr "Se tenir à l'entrée du sanctuaire"
+
+#: assets/data/afternoons.json
+msgid "Stand between the goose and the visitors"
+msgstr "Se mettre entre l'oie et les visiteurs"
+
+#: assets/data/afternoons.json
+msgid "Stand by a cheese and press E: Bram tastes it. Press E again to crown it."
+msgstr "Près d'un fromage, appuyez sur E : Bram le goûte. E encore une fois pour le couronner."
+
+#: assets/data/afternoons.json
+msgid "Stand in the gap to send furniture home. Step aside for a burden."
+msgstr "Restez dans le passage pour renvoyer les meubles. Écartez-vous devant un vrai fardeau."
+
+#: assets/data/afternoons.json
+msgid "Stop the cheeses on the avenue"
+msgstr "Arrêter les fromages sur l'avenue"
+
+#: assets/data/afternoons.json
+msgid "Straight through! (A long look over the bench.) ...So. What does one say? (He says: Nice hen.)"
+msgstr "Tout droit ! (Un long regard par-dessus le banc.) …Alors. On dit quoi ? (Il dit : Belle poule.)"
+
+#: assets/data/afternoons.json
+msgid "Strike the anvil with Hilda"
+msgstr "Frapper l'enclume avec Hilda"
+
+#: assets/data/afternoons.json
+msgid "Take it off"
+msgstr "Enlevez-le"
+
+#: assets/data/afternoons.json
+msgid "Taxes!"
+msgstr "Les impôts !"
+
+#: assets/data/afternoons.json
+msgid "Tea, and her own cup"
+msgstr "Le thé, et sa propre tasse"
+
+#: assets/data/afternoons.json
+msgid "Tell her it's a barn"
+msgstr "Lui dire que c'est une grange"
+
+#: assets/data/afternoons.json
+msgid "Tell them it's loud"
+msgstr "Dites-leur que c'est bruyant"
+
+#: assets/data/afternoons.json
+msgid "Tell them they'd be welcome"
+msgstr "Dites-leur qu'on les attend"
+
+#: assets/data/afternoons.json
+msgid "Tell them wishes take time"
+msgstr "Dites que les vœux prennent du temps"
+
+#: assets/data/afternoons.json
+msgid "That one's MINE!"
+msgstr "Celui-là est à MOI !"
+
+#: assets/data/afternoons.json
+msgid "That one? (He swallows.) ...A brave choice. It's mostly candle. I'll finish it, so nobody else has to."
+msgstr "Celui‑là ? (Il avale.) …Un choix courageux. C'est surtout de la bougie. Je vais le finir, pour épargner les autres."
+
+#: assets/data/afternoons.json
+msgid "That's a barrel."
+msgstr "C'est un tonneau."
+
+#: assets/data/afternoons.json
+msgid "That's a horseshoe. For a horse with a secret. ...I'll call it modern."
+msgstr "C'est un fer à cheval. Pour un cheval qui a un secret. …On dira que c'est moderne."
+
+#: assets/data/afternoons.json
+msgid "That's flat. It's gone flat!"
+msgstr "C'est faux. Ça sonne faux !"
+
+#: assets/data/afternoons.json
+msgid "That's my hat."
+msgstr "C'est mon chapeau."
+
+#: assets/data/afternoons.json
+msgid "The King of cupboards went past my gate. I curtsied. You have to, with a drawer like that."
+msgstr "La reine des armoires est passée devant chez moi. J'ai fait la révérence. Avec un tiroir pareil, on ne peut pas faire autrement."
+
+#: assets/data/afternoons.json
+msgid "The bard, awake"
+msgstr "Le barde, éveillé"
+
+#: assets/data/afternoons.json
+msgid "The bigger broom came. I've swept the same step four times. I had no idea."
+msgstr "Le grand balai est arrivé. J'ai balayé quatre fois la même marche. Je ne savais pas qu'on pouvait vivre comme ça."
+
+#: assets/data/afternoons.json
+msgid "The bottles have something to say"
+msgstr "Les bouteilles ont quelque chose à dire"
+
+#: assets/data/afternoons.json
+msgid "The bottles played by themselves until the wind dropped. Loras took notes. He's calling it his."
+msgstr "Les bouteilles ont joué toutes seules jusqu'à ce que le vent tombe. Loras a pris des notes. Il dit que c'est de lui."
+
+#: assets/data/afternoons.json
+msgid "The cake's done. Five eggs. I've cut Tomas the big piece, so he knows what he's lost."
+msgstr "Le gâteau est fait. Cinq œufs. J'ai coupé la grosse part pour Tomas, qu'il sache ce qu'il a perdu."
+
+#: assets/data/afternoons.json
+msgid "The cat signed at six, by walking over everything. Odo has framed it."
+msgstr "Le chat a signé à six heures, en marchant sur tout. Odo l'a fait encadrer."
+
+#: assets/data/afternoons.json
+msgid "The cheese must be judged"
+msgstr "Il faut juger le fromage"
+
+#: assets/data/afternoons.json
+msgid "The cheeses were judged without you. Bram gave first prize to all three, twice."
+msgstr "Les fromages ont été jugés sans vous. Bram a donné le premier prix aux trois, deux fois."
+
+#: assets/data/afternoons.json
+msgid "The debtor will not sign"
+msgstr "Le débiteur refuse de signer"
+
+#: assets/data/afternoons.json
+msgid "The eggs are out there"
+msgstr "Les œufs sont quelque part"
+
+#: assets/data/afternoons.json
+msgid "The goose has handed in a report. It's mostly holes, but it's on time."
+msgstr "L'oie a rendu son rapport. C'est surtout des trous, mais il est à l'heure."
+
+#: assets/data/afternoons.json
+msgid "The goose has read the sign"
+msgstr "L'oie a lu le panneau"
+
+#: assets/data/afternoons.json
+msgid "The goose held the castle alone until seven. Three visitors have asked for their hats back."
+msgstr "L'oie a tenu le château toute seule jusqu'à sept heures. Trois visiteurs réclament leur chapeau."
+
+#: assets/data/afternoons.json
+msgid "The goose left the square by herself at seven. She says she was finished."
+msgstr "L'oie a quitté la place toute seule à sept heures. Elle dit qu'elle avait fini."
+
+#: assets/data/afternoons.json
+msgid "The goose on duty"
+msgstr "L'oie prend son service"
+
+#: assets/data/afternoons.json
+msgid "The hen could. ...Majesty, you wouldn't drive a hen?"
+msgstr "La poule pourrait. …Majesté, vous ne pousseriez pas une poule ?"
+
+#: assets/data/afternoons.json
+msgid "The hen went through the new gate by herself at six. Then Tomas did. Nobody mentioned it."
+msgstr "La poule a passé le portillon toute seule à six heures. Puis Tomas. Personne n'a rien dit."
+
+#: assets/data/afternoons.json
+msgid "The mayor asked me to teach him to fold. He's bad at it. He sticks his tongue out."
+msgstr "Le maire m'a demandé de lui apprendre à plier. Il est nul. Il tire la langue."
+
+#: assets/data/afternoons.json
+msgid "The mayor flew the tax forms himself at six. One went over the hall. He's told nobody, several times."
+msgstr "Le maire a fait voler les formulaires lui-même, à six heures. L'un est passé par-dessus la mairie. Il ne l'a dit à personne, plusieurs fois."
+
+#: assets/data/afternoons.json
+msgid "The one about Sela's windows"
+msgstr "Celle des fenêtres de Sela"
+
+#: assets/data/afternoons.json
+msgid "The one about the dragon"
+msgstr "Celle du dragon"
+
+#: assets/data/afternoons.json
+msgid "The papers are drawn up, Majesty! In three copies. The cat sat on the first and ate the corner of the second."
+msgstr "Les papiers sont prêts, Majesté ! En trois exemplaires. Le chat s'est assis sur le premier et a mangé le coin du deuxième."
+
+#: assets/data/afternoons.json
+msgid "The soup must arrive"
+msgstr "La soupe doit arriver"
+
+#: assets/data/afternoons.json
+msgid "The tax got away down the avenue at five. Bram followed it. He's back. It isn't."
+msgstr "L'impôt s'est échappé par l'avenue à cinq heures. Bram l'a suivi. Il est revenu. Pas l'impôt."
+
+#: assets/data/afternoons.json
+msgid "The tax is coming down the avenue"
+msgstr "L'impôt descend l'avenue"
+
+#: assets/data/afternoons.json
+msgid "The tax is in, Majesty! One cheese from every house. Auberon stacked them. Round ones. On a slope."
+msgstr "L'impôt est rentré, Majesté ! Un fromage par maison. C'est Auberon qui les a empilés. Des ronds. En pente."
+
+#: assets/data/afternoons.json
+msgid "The wardrobe went home without you, at six. It took the corner first. Then it took the fence."
+msgstr "L'armoire est rentrée sans vous, à six heures. Elle a pris le virage. Puis elle a pris la barrière."
+
+#: assets/data/afternoons.json
+msgid "Then I'll sew them longer. (She looks at the street.) By Friday you could eat off it. Bram will."
+msgstr "Alors je les couds plus longs. (Elle regarde la rue.) Vendredi, on pourra manger par terre. Bram le fera."
+
+#: assets/data/afternoons.json
+msgid "There's a third coat. I don't know what's under it. It's been nine years."
+msgstr "Il y a un troisième manteau. Je ne sais pas ce qu'il y a dessous. Ça fait neuf ans."
+
+#: assets/data/afternoons.json
+msgid "They hung the rope up. People stop and look at it. Somebody left a grudge under it, out of habit."
+msgstr "Ils ont accroché la corde. Les gens s'arrêtent pour la regarder. Quelqu'un a laissé une rancune dessous, par habitude."
+
+#: assets/data/afternoons.json
+msgid "They only want to ring the bell. Stand in the way when she puts her head down!"
+msgstr "Ils veulent juste sonner la cloche. Mets-toi devant quand elle baisse la tête !"
+
+#: assets/data/afternoons.json
+msgid "They rang all morning, child. By noon it was nearly a tune. Hilda's very upset. She's musical."
+msgstr "Elles ont tinté toute la matinée, mon enfant. À midi, c'était presque un air. Hilda est bouleversée. Elle a l'oreille musicale."
+
+#: assets/data/afternoons.json
+msgid "They sweep it as they go by. Hessa's asked me to stop. She has one broom, and her pride."
+msgstr "Ils la balaient en passant. Hessa m'a demandé d'arrêter. Elle a un balai, et sa fierté."
+
+#: assets/data/afternoons.json
+msgid "They want another one. Sela wants to choose it. Would the crown, instead?"
+msgstr "Ils en veulent une autre. Sela veut la choisir. La couronne, peut-être, plutôt ?"
+
+#: assets/data/afternoons.json
+msgid "They've learned a new one, child. I haven't taught it to them."
+msgstr "Elles en ont appris un nouveau, mon enfant. Ce n'est pas moi qui le leur ai montré."
+
+#: assets/data/afternoons.json
+msgid "Three cheeses, Majesty. One's a masterpiece. I taste, you judge. I'm not allowed to SAY which. It's the rules."
+msgstr "Trois fromages, Majesté. L'un est un chef-d'œuvre. Je goûte, vous jugez. Je n'ai pas le droit de DIRE lequel. C'est le règlement."
+
+#: assets/data/afternoons.json
+msgid "Three new ones, Majesty. I've trained all week. I've let out my belt."
+msgstr "Trois nouveaux, Majesté. Je me suis entraîné toute la semaine. J'ai desserré ma ceinture."
+
+#: assets/data/afternoons.json
+msgid "Three tax forms, Majesty, and no tax. I can't throw them away. Well. I can't throw them away ON PURPOSE."
+msgstr "Trois formulaires d'impôt, Majesté, et pas d'impôt. Je ne peux pas les jeter. Enfin. Je ne peux pas les jeter EXPRÈS."
+
+#: assets/data/afternoons.json
+msgid "Through! Well, she's started it. Tomas, you'll have to come in and fetch her. ...There's tea."
+msgstr "Passée ! Bon, c'est elle qui a commencé. Tomas, il va falloir entrer la chercher. …Il y a du thé."
+
+#: assets/data/afternoons.json
+msgid "Throw one in yourself"
+msgstr "En lancer une aussi"
+
+#: assets/data/afternoons.json
+msgid "To the... (He thinks of his fingers.) From the other side of the river. With a good echo."
+msgstr "À la… (Il pense à ses doigts.) Depuis l'autre rive, alors. Avec un bon écho."
+
+#: assets/data/afternoons.json
+msgid "Two in the fountain. I'll write 'filed under water'."
+msgstr "Deux dans la fontaine. J'écrirai « classés au fond »."
+
+#: assets/data/afternoons.json
+msgid "Use the fish"
+msgstr "Prenez le poisson"
+
+#: assets/data/afternoons.json
+msgid "Walk with it to let it roll. Pull the other way to hold it back."
+msgstr "Avancez avec elle pour la laisser rouler. Tirez dans l'autre sens pour la retenir."
+
+#: assets/data/afternoons.json
+msgid "Watch my face. My face never took an oath."
+msgstr "Regardez ma figure. Ma figure n'a jamais prêté serment."
+
+#: assets/data/afternoons.json
+msgid "We saved some. Bram is out after the rest. With bread. I've asked him to run."
+msgstr "On en a sauvé quelques-uns. Bram court après les autres. Avec du pain. Je lui ai demandé de se dépêcher."
+
+#: assets/data/afternoons.json
+msgid "Well! That's a tune too. It's only nobody's asked for it. ...The green one went to sleep."
+msgstr "Eh bien ! Ça aussi, c'est un air. Simplement, personne ne l'a demandé. …La verte s'est endormie."
+
+#: assets/data/afternoons.json
+msgid "Well. There's a gate. Forty years, and now there's a gate. He won't go through first. I certainly won't."
+msgstr "Bon. Il y a un portillon. Quarante ans, et maintenant il y a un portillon. Il ne passera pas le premier. Moi, sûrement pas."
+
+#: assets/data/afternoons.json
+msgid "When her neck goes down, stand between her and the visitor."
+msgstr "Quand elle baisse le cou, mettez-vous entre elle et le visiteur."
+
+#: assets/data/afternoons.json
+msgid "Whoa. WHOA."
+msgstr "Holà. HOLÀ."
+
+#: assets/data/afternoons.json
+msgid "Wise. (He does it up again.) One ought to keep something back, for the spring."
+msgstr "C'est sage. (Il le reboutonne.) Il faut bien garder quelque chose pour le printemps."
+
+#: assets/data/afternoons.json
+msgid "Word gets round"
+msgstr "Le bruit court"
+
+#: assets/data/afternoons.json
+msgid "You banned her, Majesty. You tell her. She only walks AWAY from people."
+msgstr "C'est toi qui l'as interdite, Majesté. C'est à toi de lui dire. Elle ne sait que s'éloigner des gens."
+
+#: assets/data/afternoons.json
+msgid "You carried my soup through the whole village, with a crown on. I've raised the price. Of that one bowl."
+msgstr "Vous avez porté ma soupe à travers tout le village, couronne sur la tête. J'ai augmenté le prix. De ce bol-là."
+
+#: assets/data/afternoons.json
+msgid "You didn't even run. She BOWED. Geese don't bow. Did you see?"
+msgstr "Tu n'as même pas couru. Elle a fait la RÉVÉRENCE. Les oies ne font pas ça. Tu as vu ?"
+
+#: assets/data/afternoons.json
+msgid "You had me taste them all again, to be sure. Best judge in the Reach. ...Once more?"
+msgstr "Vous m'avez tout fait regoûter, pour être sûr. Quel jugement ! …Encore une fois ?"
+
+#: assets/data/afternoons.json
+msgid "You looked at their faces. Not at what they carried. (She hands you the broom a moment.) That's the whole job."
+msgstr "Vous avez regardé leur visage. Pas ce qu'ils portaient. (Elle vous confie le balai un instant.) Tout le métier est là."
+
+#: assets/data/afternoons.json
+msgid "You said they're mine. Well, she's laid five, and she won't tell me where. Majesty, you've younger knees."
+msgstr "Vous avez dit qu'ils étaient à moi. Eh bien, elle en a pondu cinq, et elle ne veut pas me dire où. Majesté, vos genoux sont plus jeunes."
+
+#: assets/data/afternoons.json
+msgid "You said what's put down stays down. By noon, everybody had heard. Now they're bringing CHAIRS."
+msgstr "Vous avez dit que ce qu'on pose reste posé. À midi, tout le monde le savait. Maintenant, ils apportent des CHAISES."
+
+#: assets/data/afternoons.json
+msgid "You stood at that gate like somebody who's carried letters. You know a heavy one when you see it."
+msgstr "Vous teniez cette porte comme quelqu'un qui a porté des lettres. Les lourdes, vous les reconnaissez de loin."
+
 #: assets/data/almanac.json
 msgid "Autumn"
 msgstr "Automne"
