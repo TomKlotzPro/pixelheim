@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		_leave()
 		return
 	var off := world.player.position.distance_to(_him.position)
-	var goes := off < NEAR and not _him.prompted
+	var goes := off < NEAR
 	if _stop < STOPS.size() and gone >= STOPS[_stop] * _length():
 		goes = false
 		_look(off, delta)

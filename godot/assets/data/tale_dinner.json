@@ -4,7 +4,13 @@
   "title": "Snikt Comes to Dinner",
   "who": "mines_snikt",
   "order": 40,
-  "when": [{"kind": "choice", "questId": "brann_goblin", "option": "hire"}, {"kind": "project", "projectId": "the_inn"}, {"kind": "delivered", "questId": "letter_wenna"}, {"kind": "project", "projectId": "river_bridge"}, {"kind": "townTier", "tier": 2}],
+  "when": [
+    {"kind": "choice", "questId": "brann_goblin", "option": "hire"},
+    {"kind": "project", "projectId": "the_inn"},
+    {"kind": "delivered", "questId": "letter_wenna"},
+    {"kind": "project", "projectId": "river_bridge"},
+    {"kind": "townTier", "tier": 2}
+  ],
   "beats": [
     {
       "id": "ask",

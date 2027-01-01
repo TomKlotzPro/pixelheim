@@ -213,6 +213,8 @@ func _sit_him() -> void:
 	var him := _him()
 	if him.seated():
 		return
+	# The walk ends in this same frame, and its last step would stand him up again.
+	_end_walks()
 	him.sync_to_physics = false
 	him.data.erase("outside")
 	him.take_seat(BanquetHall.at_place(SniktDinner.place(SniktDinner.WHO)))

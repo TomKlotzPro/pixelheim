@@ -149,7 +149,7 @@ func _drop_held() -> void:
 
 ## Where what sits on `guest`'s head has its foot, from their middle.
 static func over_head(guest: Npc) -> Vector2:
-	return Vector2(0, guest.figure().position.y - guest.position.y + (8.0 if guest.seated() else 5.0))
+	return Vector2(0, guest.figure().position.y - guest.position.y + (8.0 if guest.seated() else 7.0))
 
 
 ## `name` of the evening's own things, its foot `at` from `on`'s own place, over it.

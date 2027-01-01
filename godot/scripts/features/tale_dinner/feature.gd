@@ -141,7 +141,7 @@ func field_dinner(report: HarnessReport) -> String:
 	var out: PackedStringArray = []
 	var taught := SniktDinner.taught(GameState)
 	if not taught.is_empty():
-		out.append("taught " + ",".join(taught.keys().map(func(id: String) -> String: return "%s=%s" % [id, taught[id]])))
+		out.append("taught " + ",".join(taught.keys().map(func(id: String) -> String: return "%s:%s" % [id, taught[id]])))
 	if Tales.kept(SniktDinner.ID, "new", GameState, "") != "":
 		out.append("new " + Tales.kept(SniktDinner.ID, "new", GameState, ""))
 	var walk := DinnerWalk.of(world)
@@ -151,7 +151,7 @@ func field_dinner(report: HarnessReport) -> String:
 		if node is DinnerStage:
 			out.append("scene " + (node as DinnerStage).now())
 	if world.map != null and world.map.id == SniktDinner.INN:
-		out.append("seated %d" % world.get_tree().get_nodes_in_group("npcs").filter(func(one: Npc) -> bool: return String(one.data["id"]).begins_with(SniktDinner.GUEST) and one.seated() and not one.is_queued_for_deletion()).size())
+		out.append("seated %d" % world.get_tree().get_nodes_in_group("npcs").filter(func(one: Npc) -> bool: return String(one.data["id"]).begins_with(SniktDinner.GUEST) and one.seated() and one.position == one.place_of(one.home) and not one.is_queued_for_deletion()).size())
 		if world.view.actors.has_node(BISCUIT):
 			out.append("biscuit")
 	if world.view != null and world.view.has_meta(SpoonSign.META):
