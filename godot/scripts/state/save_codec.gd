@@ -44,7 +44,7 @@ const SKILLS := {"skillDock": "dock", "beyond": "beyond", "forgot": "forgot", "p
 ## (town); anything else in it rides along in town.invested.
 const INVESTED := {"savings": "bank", "tills": "tills", "expansions": "expansions", "venture": "venture"}
 ## The quest records: the state's key -> the file's (quests).
-const RECORDS := {"tracked": "tracked", "deeds": "deeds", "firsts": "firsts", "crafted": "crafted", "hunted": "named", "met": "met", "tricks": "tricks", "felled": "felled"}
+const RECORDS := {"tracked": "tracked", "deeds": "deeds", "pebbles": "pebbles", "firsts": "firsts", "crafted": "crafted", "hunted": "named", "met": "met", "tricks": "tricks", "felled": "felled"}
 ## What `well_typed` asks of a state's fields (PIX-504): a Variant.Type, NUMBER
 ## (an int or a float), [a shape] (an Array of it), {"*": a shape} (a
 ## Dictionary of it) or {key: shape} (a Dictionary whose keys, where it has
@@ -66,7 +66,7 @@ const SHAPE := {
 	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "thanks": COUNTS, "notes": TEXTS, "hands": COUNTS, "wants": COUNTS, "share": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER}}, "with": TYPE_STRING}, "banquet": {"menu": TYPE_STRING, "day": NUMBER, "held": NUMBER, "last": {"+menu": TYPE_STRING, "+day": NUMBER, "plate": TYPE_BOOL}},
 	"tales": {"*": {"beat": TYPE_STRING, "day": NUMBER, "begun": NUMBER, "asked": NUMBER, "answers": {"*": TYPE_STRING}, "kept": TYPE_DICTIONARY}}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER}, "cairns": NUMBER,
-	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
+	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "pebbles": {"*": {"+day": NUMBER, "righted": NUMBER}}, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "felled": COUNTS, "worldSteps": NUMBER,
 	"investments": {"savings": TYPE_DICTIONARY, "tills": {"*": TYPE_DICTIONARY}, "expansions": TEXTS},
 	"world": {

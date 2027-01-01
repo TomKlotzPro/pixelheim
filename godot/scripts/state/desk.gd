@@ -61,6 +61,7 @@ static func rule(state: GameStateScript, case_id: String, option: String) -> voi
 	state.mark_seen(key(case_id, option))
 	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
 	state.last_deed = {"kind": "desk", "of": "%s:%s" % [case_id, option]}
+	Pebbles.did(key(case_id, option), state)
 	state.mark_dirty()
 
 

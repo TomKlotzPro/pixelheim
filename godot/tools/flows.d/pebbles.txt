@@ -1,0 +1,7 @@
+# What people say of the hero (features/pebbles): its flows, as in tools/flows.txt.
+# Ola, robbed of her pearls, says so the day after, and is paid: the pebble goes grey and weighs nothing any more.
+pebble-righted | --map saltmere --at 30,20 --day 3 --hour 11:00 --pebbles rook_captain:split --purse 500 --keys w,e,wait,1,wait,e,wait --wait 0.4 | open=none gold=380 pebbles=0:0/0.last.rook_captain:split:grey | story quest
+# Too poor for it, she says it all the same and nothing is asked.
+pebble-too-poor | --map saltmere --at 30,20 --day 3 --hour 11:00 --pebbles rook_captain:split --purse 10 --keys w,e,wait,e,wait --wait 0.4 | open=none gold=10 pebbles=0:-2/2.last.rook_captain:split:black | story quest
+# An answer that is hard lays its own.
+pebble-answer | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 24,19 --walk u --keys e,e,s,s,e,wait,e --wait 0.3 | pebbles=0:-1/1.last.brann_goblin:chase:black | story quest
