@@ -51,7 +51,20 @@ func _does(world: World, cell: Vector2i) -> String:
 	return ""
 
 
+## Facing her map on the wall at home.
+static func _framed(world: World, cell: Vector2i) -> bool:
+	var at: Vector2i = TurtleLayer.HANGS.get(world.map.id + world.map.variant, Things.NOWHERE)
+	return at != Things.NOWHERE and GameState.has_seen(Turtle.MAP_GIVEN) and cell.x == at.x and absi(cell.y - at.y) <= 1
+
+
+## Behind the great oak, where nobody draws.
+func _behind(world: World, cell: Vector2i) -> bool:
+	return IsleTurtle.about(world) and IsleTurtle.here.local(cell) == Turtle.STANDS["oak_b"] and IsleTurtle.here.local(world.player_cell).y < Turtle.STANDS["oak_b"].y
+
+
 func prompt_at(world: World, cell: Vector2i) -> Variant:
+	if _framed(world, cell):
+		return Rect2(TurtleLayer.HANGS[world.map.id + world.map.variant] * 16 + Vector2i(-7, 0), Vector2(30, 26))
 	var hero := Rect2(world.player.position - Vector2(8, 24), Vector2(16, 32))
 	match _does(world, cell):
 		"":
@@ -66,6 +79,13 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 
 func interact(world: World, cell: Vector2i) -> bool:
+	if _framed(world, cell):
+		world.messages.flash(Text.t("Number eleven hundred and one. In the corner, in pencil: « Not to scale. Nothing could be. »"))
+		return true
+	if _behind(world, cell):
+		GameState.mark_seen("isle:turtle:ruler")
+		world.messages.flash(Text.t("A ruler hangs from a nail, and a note: « Measure from the goats to the shore, dear. Every morning. Look UP. »"))
+		return true
 	var isle := _here(world)
 	match _does(world, cell):
 		"ride":
@@ -113,7 +133,7 @@ static func lines() -> Array:
 			]
 	return [[
 		Text.t("Stand on her brow and point. She likes being asked. I only ever complained."),
-		Text.t("I've written to my wife: « It was the island. » She wrote back: « I know. Keep the ruler. »"),
+		Text.t("I've written to my wife: « It was the island. » She wrote back: « I know. I left you the ruler. »"),
 		Text.t("I've stopped drawing where she is. I draw where she's been. It's called history, and it holds still."),
 		Text.t("The goats don't say « I told you so ». They say it every morning, at six."),
 	][Gathering.day_of(GameState.world.steps) % 4]]

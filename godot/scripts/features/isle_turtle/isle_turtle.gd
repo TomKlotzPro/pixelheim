@@ -14,6 +14,7 @@ const ART := "res://assets/world/isle_turtle/"
 const SKIRT := 17.0
 ## Further up than anything on the map stands.
 const FIRST := 8192.0
+const Z_SWIMS := 3
 ## Her rows on head.png: her eye shut, half open, open; asleep with the chain on.
 enum { SHUT, HALF, OPEN, AWASH }
 ## Pixels a second and how she gathers them, radians a second.
@@ -68,7 +69,7 @@ var _capstan: Sprite2D
 var _anselm: AnimatedSprite2D
 var _mark: Sprite2D
 var _smoke := Node2D.new()
-var _bodies: Array[Node] = []
+var _reefs: Array[Node2D] = []
 
 
 static func table() -> Dictionary:
@@ -209,6 +210,8 @@ func settle() -> void:
 	heading = int(Turtle.place(GameState)["way"]) * TAU / 16.0
 	velocity = Vector2.ZERO
 	_trail.clear()
+	_cover(true)
+	z_index = 0
 	lid = HALF if GameState.has_seen(Turtle.FRIEND) else AWASH
 	reset_physics_interpolation()
 	_pose(0.0)
@@ -220,6 +223,9 @@ func _cast_off() -> void:
 		BlockersLayer.lay(view.tile_layer, view.data, cell, true)
 		view.drawn_as.erase(cell)
 	view.data.afoot = {}
+	_cover(false)
+	# Over the reefs she passes, trees and all.
+	z_index = Z_SWIMS
 
 
 func brow() -> Vector2:
@@ -570,6 +576,7 @@ func carry() -> void:
 		Boat.here = null
 	var hero := world.player
 	_hold(true, true)
+	hero.z_index += Z_SWIMS
 	_cast_off()
 	var from := hero.position
 	phase = SWIMS
@@ -608,6 +615,7 @@ func _swim(delta: float) -> void:
 	hero.position = brow() + _from * (1.0 - smoothstep(0.0, HOP_S, _since))
 	hero.turn(Vector2.from_angle(heading))
 	hero.gait.face(hero.dir_name())
+	hero.sprite.play("idle_" + hero.dir_name())
 	world.camera_rig.ahead = velocity * 0.3 - Turtle.brow(heading) * 0.35
 	_leave_wake()
 	var cell := Packs.cell_of(hero.position)
@@ -641,8 +649,29 @@ func clear(at: Vector2) -> bool:
 	return _wet(at + nose) and _wet(at + nose * 1.16)
 
 
+## Nor are the lone reefs, which no boat gets over: only an isle stops her.
 func _wet(at: Vector2) -> bool:
-	return view.data.tile_at(Packs.cell_of(at)) in Offing.WATER
+	var cell := Packs.cell_of(at)
+	return view.data.tile_at(cell) in Offing.WATER or not Offing.ISLES.keys().any(func(id: String) -> bool: return Offing.box(id).has_point(cell))
+
+
+## What stands on a reef she lies over is under her, and back when she goes.
+func _cover(covered: bool) -> void:
+	for thing: Node2D in _reefs:
+		if is_instance_valid(thing):
+			thing.visible = true
+			if thing is CollisionObject2D:
+				(thing as CollisionObject2D).collision_layer = 1
+	_reefs.clear()
+	if not covered:
+		return
+	for node in get_tree().get_nodes_in_group("decor"):
+		var thing := node as Node2D
+		if thing != null and thing.get_parent() == get_parent() and view.data.afoot.has(Packs.cell_of(thing.position - Vector2(0, 2))):
+			_reefs.append(thing)
+			thing.visible = false
+			if thing is CollisionObject2D:
+				(thing as CollisionObject2D).collision_layer = 0
 
 
 ## The dry land her brow is by, NOWHERE on open water.
@@ -683,6 +712,7 @@ func rest() -> void:
 	await hop.finished
 	_hopping = false
 	phase = LIES
+	world.player.z_index -= Z_SWIMS
 	_hold(false, true)
 	_stand_hero(cell)
 	var isle := Offing.isle_at(cell)

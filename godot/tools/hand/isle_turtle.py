@@ -410,6 +410,17 @@ def things():
     c.map(7, 0, ['.33333', '3....1', '3....1', '.3111.'], {'3': C('rust', 3), '1': C('rust', 1)})
     c.outline()
     out['anchor'] = c
+    c = Cel(32, 27)  # number eleven hundred and one, framed: an oval of wood and grass, a head at one end of it, four dotted oars
+    c.rect(1, 1, 30, 25, C('oak', 3)); c.rect(1, 1, 30, 1, C('oak', 5)); c.rect(1, 1, 1, 25, C('oak', 4)); c.rect(30, 2, 30, 25, C('oak', 1)); c.rect(2, 25, 30, 25, C('oak', 1))
+    c.rect(3, 3, 28, 23, C('plaster', 4)); c.rect(3, 3, 28, 3, C('plaster', 2)); c.rect(3, 3, 3, 23, C('plaster', 2))
+    c.fill(ellipse(27, 32, 17, 13, 8, 5.6), 'timber', 2); c.fill(ellipse(27, 32, 17, 13, 7, 4.6), 'grass', 3)
+    c.map(13, 9, ['...ll..', '..lLLl.', '...ll..', '.w.....', 'wWw....', '.......'], {'l': C('leaf', 2), 'L': C('leaf', 4), 'w': C('water', 3), 'W': C('water', 4)})
+    c.map(5, 14, ['.ttt.', 'tttt.', 'tktt.', '.tt..'], {'t': C('tide', 3), 'k': C('gilt', 3)})
+    for x0, y0 in ((11, 20), (10, 21), (23, 19), (24, 20), (11, 6), (10, 5), (23, 6), (24, 5)):
+        c.dot(x0, y0, C('tide', 3))
+    c.map(24, 20, ['r.r', '.r.', 'r.r'], {'r': C('red', 2)})
+    c.outline()
+    out['framed'] = c
     return out
 
 

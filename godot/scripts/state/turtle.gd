@@ -24,11 +24,11 @@ const HEAD := Vector2(228, 158)
 const POND := Rect2(22, 34, 37, 17)
 const CAPSTAN := Vector2i(-6, 2)
 const ANSELM := Vector2i(-3, -2)
-const GOATS: Array[Vector2i] = [Vector2i(4, 5), Vector2i(-1, 5), Vector2i(6, 1)]
+const GOATS: Array[Vector2i] = [Vector2i(4, 5), Vector2i(-1, 5), Vector2i(5, 1)]
 const DOOR := Vector2i(-5, -2)
 const STANDS := {
 	"oak_a": Vector2i(3, -4), "oak_b": Vector2i(6, -3), "oak_c": Vector2i(8, -1), "young_a": Vector2i(1, -5), "young_b": Vector2i(5, -1),
-	"bush_a": Vector2i(-4, 5), "bush_b": Vector2i(9, 2), "hut": Vector2i(-5, -3), "desk": Vector2i(-3, -1),
+	"bush_a": Vector2i(-4, 5), "bush_b": Vector2i(8, 1), "hut": Vector2i(-5, -3), "desk": Vector2i(-3, -1),
 }
 const BESIDE: Array[Vector2i] = [Vector2i(-6, -3), Vector2i(-4, -3), Vector2i(-6, -4), Vector2i(-5, -4), Vector2i(-4, -4), Vector2i(-2, -1)]
 ## Where she has itched for some eighty years, one after the other.
@@ -75,7 +75,7 @@ static func head_at(angle: float) -> Vector2:
 
 ## The top of her brow from her middle: where one stands to be carried.
 static func brow(angle: float) -> Vector2:
-	return head_at(angle) + Vector2(0, -12)
+	return head_at(angle) + Vector2.from_angle(angle) * Vector2(8, 5) + Vector2(0, -11)
 
 
 ## Her cells from her middle when she points `way`: true for one to stand on, false for
@@ -83,7 +83,7 @@ static func brow(angle: float) -> Vector2:
 static func cells(way: int) -> Dictionary:
 	var out := {}
 	var angle := way * TAU / 16.0
-	var neck := [Vector2.from_angle(angle) * HALF * 0.85, brow(angle) + Vector2.from_angle(angle) * 8.0]
+	var neck := [Vector2.from_angle(angle) * HALF * 0.8, brow(angle) + Vector2.from_angle(angle) * 6.0]
 	for y in range(-12, 12):
 		for x in range(-18, 18):
 			var at := Vector2(x, y) * 16.0 + Vector2(8, 8)
