@@ -53,7 +53,8 @@ static func before(in_world: World) -> GlassBenchScreen:
 
 func _open() -> void:
 	layer = 4
-	dim(1.0)
+	# The mouse is the hand's here, over all of the bench.
+	dim(1.0).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var back := Sprite2D.new()
 	back.texture = preload("res://assets/world/isle_smoke_bench.png")
 	back.centered = false
@@ -69,6 +70,7 @@ func _open() -> void:
 	hearth.add_child(_piece)
 	_words = UiStyle.label("", UiStyle.reading(22), UiStyle.CREAM, WORDS_AT)
 	_words.custom_minimum_size = Vector2(1280, 0)
+	_words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_words.add_theme_constant_override("outline_size", 8)
 	_words.add_theme_color_override("font_outline_color", UiStyle.NIGHT)
@@ -292,7 +294,7 @@ func _draw_pipe() -> void:
 	var side := Vector2(-back.y, back.x)
 	if side.y > 0.0:
 		side = -side
-	for i in 250:
+	for i in 330:
 		var at := (_at + back * i).round()
 		var wood := i > 92
 		for k in range(-1 - int(wood), 2 + int(wood)):
