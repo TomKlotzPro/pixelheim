@@ -1,0 +1,17 @@
+{
+  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step. `suits`, the stat each stuff lends to what is made of it.",
+  "trades": [
+    {"id": "mining", "name": "Mining", "teacher": "mines_garrick", "feeds": ["smithing"], "tool": ["Garrick's second hammer", "A hammer of your own", "The hammer that found the heart"]},
+    {"id": "smithing", "name": "Smithing", "teacher": "smith", "feeds": [], "tool": ["A hammer that was Hilda's", "A hammer with your grip", "A hammer with your mark"]},
+    {"id": "woodcutting", "name": "Woodcutting", "teacher": "deep_bertil", "feeds": ["joinery"], "tool": ["Bertil's spare axe", "An axe with your name burnt in", "An axe Bertil asks to borrow"]},
+    {"id": "joinery", "name": "Joinery", "teacher": "gudrun", "feeds": [], "from": ["smithing"], "tool": ["Gudrun's old plane", "A plane set to your hand", "A length of Gudrun's own string"]},
+    {"id": "foraging", "name": "Herbs", "teacher": "shrine_keeper", "feeds": ["alchemy"]},
+    {"id": "alchemy", "name": "Alchemy", "teacher": "alchemist_vex", "feeds": []},
+    {"id": "farming", "name": "Fields", "teacher": "villager_bram", "feeds": ["cooking", "sewing"]},
+    {"id": "sewing", "name": "Sewing", "teacher": "settler_mira", "feeds": [], "from": ["smithing", "alchemy"]},
+    {"id": "fishing", "name": "Fishing", "teacher": "mire_pike", "feeds": ["cooking"]},
+    {"id": "cooking", "name": "Cooking", "teacher": "innkeeper", "feeds": [], "from": ["alchemy"]}
+  ],
+  "suits": {"blackiron_ore": "defense", "old_steel": "strength", "ember_shard": "intelligence", "dragon_scale": "defense", "deep_root": "dexterity", "marsh_reed": "dexterity", "wolf_pelt": "endurance", "yeti_fur": "endurance", "forest_herb": "endurance", "grave_moss": "intelligence", "sea_glass": "intelligence", "frost_lily": "intelligence", "pearl": "intelligence", "imp_horn": "strength"},
+  "steps": ["Not taught yet", "Apprentice", "Companion", "Master"]
+}

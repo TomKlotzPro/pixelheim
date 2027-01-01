@@ -53,12 +53,12 @@ const NUMBER := -1
 const TEXTS := [TYPE_STRING]
 const COUNTS := {"*": NUMBER}
 ## Pieces of gear, in the pack or at home.
-const PIECES := [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}]
+const PIECES := [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING, "made": {"+grade": NUMBER, "name": TYPE_STRING}}]
 const SHAPE := {
 	"hero": {
 		"name": TYPE_STRING, "roleId": TYPE_STRING, "look": {"*": TYPE_STRING}, "level": NUMBER, "xp": NUMBER, "xpToNext": NUMBER, "hp": NUMBER, "mp": NUMBER,
 		"stats": COUNTS, "statPoints": NUMBER, "skillPoints": NUMBER, "skillNodes": TEXTS, "skillDock": TEXTS, "beyond": COUNTS,
-		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
+		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER, "best": COUNTS, "finds": TEXTS}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
 	},
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": PIECES,

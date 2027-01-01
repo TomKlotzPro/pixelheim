@@ -1,0 +1,106 @@
+extends GutTest
+## areas: trade save
+## The trades (Trades): three steps in place of ten levels, what a save of before keeps
+## of them, and a piece as good as the hand that made it.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
+var state: GameStateScript
+var _was: Dictionary
+
+
+func before_each() -> void:
+	# The table as it will be once every trade goes by the hand.
+	_was = {}
+	for trade: Dictionary in Trades.all():
+		_was[trade["id"]] = trade.get("open", false)
+		trade["open"] = true
+	state = GameStateScript.new()
+	state.new_game("Robin", "warrior", false)
+
+
+func after_each() -> void:
+	for trade: Dictionary in Trades.all():
+		trade["open"] = _was[trade["id"]]
+	state.free()
+
+
+func _again() -> GameStateScript:
+	var back := GameStateScript.new()
+	back.apply(SaveCodec.from_file(SaveCodec.parse_json(SaveCodec.serialize(SaveCodec.to_file(state.to_dict())))))
+	return autofree(back)
+
+
+func _smith() -> void:
+	state.world.map_id = "town_smith"
+	state.settlement.projects.assign(Town.projects_through(4))
+	state.pack.items = {"marsh_reed": 20, "wolf_pelt": 20, "ember_shard": 20, "old_steel": 20, "deep_root": 20, "blackiron_ore": 20, "forest_herb": 20}
+
+
+func test_every_trade_has_somebody_to_teach_it_and_its_recipes_a_trade() -> void:
+	assert_eq(Trades.all().size(), 10)
+	for trade: Dictionary in Trades.all():
+		assert_true((Npcs.townsfolk() + Npcs.recruits()).any(func(npc: Dictionary) -> bool: return npc["id"] == trade["teacher"]), trade["teacher"])
+		for other: String in trade["feeds"] + trade.get("from", []):
+			assert_false(Trades.by_id(other).is_empty(), other)
+	for entry: Dictionary in Economy.recipes():
+		assert_false(Trades.by_id(entry["job"]["id"]).is_empty(), entry["id"])
+		for need: String in entry["needs"]:
+			if Catalog.item(entry["itemId"]).has("slot") and need != "fresh_fish":
+				assert_has(Text.doc("trades")["suits"], need)
+
+
+func test_a_step_raises_the_level_the_recipes_read_and_nothing_lowers_it() -> void:
+	assert_eq(Trades.step("smithing", state.hero), Trades.UNTAUGHT)
+	Trades.lift("smithing", Trades.COMPANION, state.hero)
+	assert_eq([Trades.step("smithing", state.hero), state.hero.jobs["smithing"]["level"]], [Trades.COMPANION, 6])
+	Trades.lift("smithing", Trades.APPRENTICE, state.hero)
+	assert_eq(Trades.step("smithing", state.hero), Trades.COMPANION)
+	assert_eq(Economy.grant_job_xp(state.hero.jobs, "smithing", 5000), 0, "no XP: a piece, or nothing")
+
+
+func test_a_save_of_before_keeps_every_recipe_it_could_make() -> void:
+	for level in range(1, 11):
+		var hero := HeroState.create("Robin", "warrior")
+		hero.jobs = {"smithing": {"level": level, "xp": 7}, "alchemy": {"level": 1, "xp": 0}, "foraging": {"level": 4, "xp": 0}}
+		Trades.settle(hero)
+		assert_gte(int(hero.jobs["smithing"]["level"]), level)
+		assert_has(Trades.LEVELS, int(hero.jobs["smithing"]["level"]))
+		for other: String in ["joinery", "sewing"]:
+			assert_gte(int(hero.jobs[other]["level"]), level, "%s came out of the forge" % other)
+		assert_eq(Trades.step("mining", hero), Trades.UNTAUGHT, "nobody has shown them")
+		var once := hero.jobs.duplicate(true)
+		Trades.settle(hero)
+		assert_eq(hero.jobs, once, "settled once and for all")
+
+
+func test_a_piece_is_as_good_as_the_hand_and_has_what_was_chosen() -> void:
+	_smith()
+	Trades.lift("smithing", Trades.MASTER, state.hero)
+	assert_false(state.trade.craft("craft_beast_cleaver")["made"], "never made yet: there is no last time")
+	assert_eq(int(state.pack.items["wolf_pelt"]), 20, "and nothing is spent")
+	var entry := Economy.recipe("craft_beast_cleaver")
+	assert_true(state.trade.craft("craft_beast_cleaver", Afternoons.SUPERB, Trades.picks(entry, "strength", "keen"))["made"])
+	var piece: Dictionary = state.pack.gear[-1]
+	assert_eq([piece["rarity"], piece["made"]["grade"], piece["bonus"]], ["epic", Afternoons.SUPERB, int(Economy.rarity("epic")["weaponBonus"][1])])
+	assert_eq(piece["affixes"].keys(), ["strength", "endurance"], "the grip's, then the pelt's")
+	if not Catalog.item("beast_cleaver").has("set"):
+		assert_eq(piece["quirk"], "keen")
+	assert_true(state.trade.craft("craft_beast_cleaver")["made"], "as last time")
+	assert_eq(state.pack.gear[-1]["rarity"], "epic")
+	state.trade.craft("craft_beast_cleaver", Afternoons.POOR)
+	assert_eq(state.pack.gear[-1]["rarity"], "common")
+	assert_eq(Trades.best("smithing", "craft_beast_cleaver", state.hero), Afternoons.SUPERB, "a poor day forgets nothing")
+
+
+func test_what_the_hand_made_and_found_is_in_the_save() -> void:
+	_smith()
+	Trades.lift("smithing", Trades.APPRENTICE, state.hero)
+	state.trade.craft("craft_reed_buckler", Afternoons.GOOD)
+	state.pack.gear[-1]["made"]["name"] = "Pas Si Vite"
+	assert_true(Trades.find("mining", "fern", state.hero))
+	assert_false(Trades.find("mining", "fern", state.hero))
+	var back := _again()
+	assert_eq(Trades.best("smithing", "craft_reed_buckler", back.hero), Afternoons.GOOD)
+	assert_eq(Trades.finds("mining", back.hero), ["fern"])
+	assert_eq(InventoryState.gear_name(back.pack.gear[-1]), "Pas Si Vite")

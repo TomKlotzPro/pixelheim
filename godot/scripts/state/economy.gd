@@ -252,6 +252,9 @@ static func job_xp_to_next(level: int) -> int:
 ## Adds job xp and applies level-ups up to the cap; returns levels gained.
 ## Mutates `jobs` (the hero's job id -> {level, xp} record).
 static func grant_job_xp(jobs: Dictionary, job: String, xp: int) -> int:
+	# A trade that goes by the hand learns by pieces, never by doing (Trades).
+	if Trades.is_open(job):
+		return 0
 	var progress: Dictionary = jobs[job]
 	var cap := int(_data()["jobLevelCap"])
 	if progress["level"] >= cap:

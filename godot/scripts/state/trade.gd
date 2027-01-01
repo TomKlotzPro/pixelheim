@@ -510,17 +510,34 @@ func upgrade_gear(uid: String) -> bool:
 
 ## CRAFT at the trade's station: materials in, the item out. Forged pieces are
 ## gear instances; skilled alchemists sometimes brew two. Returns {made, count}.
-func craft(recipe_id: String) -> Dictionary:
+## One of a trade that goes by the hand (Trades) is as good as its gesture was, `grade`
+## (Afternoons), or with none "as last time", and never drawn by lot; `picks`, what was
+## chosen for it.
+func craft(recipe_id: String, grade := Afternoons.MISSED, picks := {}) -> Dictionary:
 	var entry := Economy.recipe(recipe_id)
 	if entry.is_empty() or not Economy.offered(entry, owner.progression.story_seen) or not Economy.can_craft(entry, owner.pack.items, owner.hero.jobs):
 		return {"made": false, "count": 0}
 	var job: String = entry["job"]["id"]
 	if not at_station(job):
 		return {"made": false, "count": 0}
+	var by_hand := Trades.is_open(job)
+	if by_hand and grade == Afternoons.MISSED:
+		grade = Trades.best(job, recipe_id, owner.hero)
+		if grade == Afternoons.MISSED:
+			return {"made": false, "count": 0}
 	for item_id: String in entry["needs"]:
 		owner.pack.spend(item_id, entry["needs"][item_id])
 	var count := 1
-	if Catalog.item(entry["itemId"]).has("slot"):
+	if by_hand:
+		Trades.keep(job, recipe_id, grade, owner.hero)
+	if by_hand and Catalog.item(entry["itemId"]).has("slot"):
+		var piece := InventoryState.create_gear(entry["itemId"], Trades.RARITY[grade], func() -> float: return 0.999, Trades.picks(entry) if picks.is_empty() else picks)
+		piece["made"] = {"grade": grade}
+		owner.pack.gear.append(piece)
+	elif by_hand:
+		count = 2 if grade == Afternoons.SUPERB and not entry.get("steep", false) else 1
+		owner.pack.add_item(entry["itemId"], count)
+	elif Catalog.item(entry["itemId"]).has("slot"):
 		# Mastery shows in the work (PIX-182): Fine or Epic the more levels
 		# above the recipe, a level more at the home workbench, and at the forge
 		# with the last ingot in its fire (Keepsakes).

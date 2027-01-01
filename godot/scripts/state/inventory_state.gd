@@ -30,7 +30,9 @@ static func gear_uid() -> String:
 ## ones roll theirs from the rarity's range (weapon or armor) with `roll`.
 ## A unique's numbers are its own (its row's), an epic's of its level: nothing
 ## is rolled on it.
-static func create_gear(item_id: String, rarity := "common", roll: Callable = Callable()) -> Dictionary:
+## `picks`, what the hand that made it chose (Trades.picks): its affixes' `stats` in
+## order, its `quirk`.
+static func create_gear(item_id: String, rarity := "common", roll: Callable = Callable(), picks := {}) -> Dictionary:
 	var bonus := 0
 	if Catalog.is_unique(item_id):
 		rarity = "common"
@@ -43,14 +45,15 @@ static func create_gear(item_id: String, rarity := "common", roll: Callable = Ca
 	var piece := {"uid": gear_uid(), "itemId": item_id, "rarity": rarity, "bonus": bonus}
 	# Fine gear carries one affix, epic two (PIX-191): a stat it grants.
 	var count: int = {"fine": 1, "epic": 2}.get(rarity, 0)
+	var stats: Array = picks.get("stats", [])
 	for i in count:
-		_add_affix(piece, rarity, roll)
+		_add_affix(piece, rarity, roll, stats[i] if i < stats.size() else "")
 	# An epic piece rolls a quirk (PIX-621), unless its item or its set
 	# brings one: a card says one quirk.
 	var item := Catalog.item(item_id)
 	if rarity == "epic" and not item.has("quirk") and not item.has("set"):
 		var pool: Array = Economy.quirks()["epic"]
-		piece["quirk"] = pool[mini(floori((roll.call() if roll.is_valid() else randf()) * pool.size()), pool.size() - 1)]
+		piece["quirk"] = picks["quirk"] if picks.get("quirk", "") in pool else pool[mini(floori((roll.call() if roll.is_valid() else randf()) * pool.size()), pool.size() - 1)]
 	return piece
 
 
@@ -81,7 +84,7 @@ static func quirk_line(item_id: String, instance := {}) -> String:
 
 
 ## One more stat on a piece, its amount from the rarity's range.
-static func _add_affix(piece: Dictionary, rarity: String, roll: Callable) -> void:
+static func _add_affix(piece: Dictionary, rarity: String, roll: Callable, chosen := "") -> void:
 	var table: Dictionary = Economy.affix_table()
 	var stats: Array = table["stats"].keys()
 	var affixes: Dictionary = piece.get("affixes", {})
@@ -89,7 +92,7 @@ static func _add_affix(piece: Dictionary, rarity: String, roll: Callable) -> voi
 	if open.is_empty():
 		return
 	var pick := func() -> float: return roll.call() if roll.is_valid() else randf()
-	var stat: String = open[mini(floori(pick.call() * open.size()), open.size() - 1)]
+	var stat: String = chosen if chosen in open else open[mini(floori(pick.call() * open.size()), open.size() - 1)]
 	var bounds: Array = table.get(rarity, table["fine"])
 	affixes[stat] = int(bounds[0]) + mini(floori(pick.call() * (int(bounds[1]) - int(bounds[0]) + 1)), int(bounds[1]) - int(bounds[0]))
 	piece["affixes"] = affixes
@@ -148,6 +151,9 @@ static func gear_name(instance: Dictionary) -> String:
 	var name := Catalog.item_name(instance["itemId"])
 	if Catalog.is_unique(instance["itemId"]):
 		return name
+	# One of the hero's own making may have a name of its own (Trades).
+	if instance.get("made", {}).get("name", "") != "":
+		return instance["made"]["name"]
 	# Named, not positional: French puts a deep tier after the item (PIX-196)
 	# and a fine piece's adjective before it, taking its capital ({lower}):
 	# « de qualité » before an affix's « de » stacked two (PIX-543). {s} is
