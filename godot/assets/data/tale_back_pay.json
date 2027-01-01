@@ -192,7 +192,19 @@
         "Hold on. Four coppers of this aren't ours. He owed them at cards. He always owed four coppers.",
         "Put them on that table for him, would you? The one up in the west watch. Then he's straight with everybody."
       ],
-      "says": "Present. We'd best be quick. It's going to rain."
+      "says": "Present. We'd best be quick. It's going to rain.",
+      "choices": [
+        {
+          "label": "I'll put them on the table",
+          "line": "Then he's straight with everybody. (He moves the boot nearer the door.) It'll rain Thursday, you know."
+        },
+        {
+          "label": "Four coppers. I might keep those",
+          "gold": 1,
+          "deed": "back_pay:coppers",
+          "line": "(He looks at you for some time.) He always said somebody would."
+        }
+      ]
     },
     {
       "id": "tully",

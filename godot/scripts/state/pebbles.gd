@@ -70,6 +70,19 @@ static func colour(id: String, state: GameStateScript) -> String:
 	return GREY if state.progression.pebbles.get(id, {}).has("righted") else WHITE if int(deed(id)["weighs"]) > 0 else BLACK
 
 
+## The hard ones nobody has put right, by their ids.
+static func hard(state: GameStateScript) -> Array[String]:
+	var out: Array[String] = []
+	out.assign(state.progression.pebbles.keys().filter(func(id: String) -> bool: return not deed(id).is_empty() and colour(id, state) == BLACK))
+	return out
+
+
+## `ids` less those put right: what a hard answer laid out in the world is taken in
+## again with it, but for one whose `right` says it `stays`.
+static func still(ids: Array[String], state: GameStateScript) -> Array[String]:
+	return ids.filter(func(id: String) -> bool: return not state.progression.pebbles.get(id, {}).has("righted") or deed(id)["right"].get("stays", false))
+
+
 ## How the jar leans: [the white less the black, all there is], a grey one weighing
 ## nothing any more.
 static func balance(state: GameStateScript) -> Array[int]:
@@ -123,7 +136,7 @@ static func can_right(id: String, state: GameStateScript) -> bool:
 ## The hard deed `id` put right: what it costs is paid, and its pebble goes grey, seen
 ## as it was laid (`pebble_laid`). False when it can't be, or is already.
 static func right(id: String, state: GameStateScript) -> bool:
-	if not state.progression.pebbles.has(id) or colour(id, state) != BLACK or not can_right(id, state):
+	if id not in hard(state) or not can_right(id, state):
 		return false
 	var asked: Dictionary = deed(id)["right"]
 	state.pack.gold -= int(asked.get("gold", 0))

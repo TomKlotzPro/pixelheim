@@ -53,7 +53,8 @@
         "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it.",
         "freed": "One more road nobody has to be afraid of. I remember when there weren't any.",
         "desk:grass:sign": "A signpost, for fourteen steps of grass. Nobody has got lost yet. Odo checks.",
-        "desk:grass:scarecrow": "Somebody has given him a scarf. I'm not saying who. It's mine."
+        "desk:grass:scarecrow": "Somebody has given him a scarf. I'm not saying who. It's mine.",
+        "desk:grass:toll": "There's a gate on the grass now. I go round by the well. It gives me time to think about you."
       },
       "smiles": [
         "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
@@ -212,7 +213,8 @@
         "desk:bucket:own": "My bucket came back cold this morning. I nearly didn't know it.",
         "desk:bucket:fill": "The trough's full every morning, and it's WARM. I wonder who it can be. (She winks. Badly.)",
         "desk:bees:stay": "My bees go up to the shrine and come home very calm. The honey's calm, too.",
-        "desk:bees:home": "Marigolds! They came straight home. They didn't even finish their prayers."
+        "desk:bees:home": "Marigolds! They came straight home. They didn't even finish their prayers.",
+        "court:tax:gold": "We're three heads at home, with the dog. They counted the dog. He was so proud."
       },
       "seasonLines": {
         "spring": [
@@ -346,7 +348,8 @@
         "joined:greyhold": "Greyhold's joined us. I asked what they eat up there. Standing up, they said. I'd to sit down.",
         "freed": "I'd have gone with them. I had my coat on. Then somebody mentioned cheese.",
         "desk:rail:wood": "I'm paid up till spring. I've never leant so easy.",
-        "desk:rail:bench": "It's a good bench. A bit low, for leaning."
+        "desk:rail:bench": "It's a good bench. A bit low, for leaning.",
+        "desk:rail:stop": "I'm not leaning. I've taken up standing. There's an awful lot of it."
       },
       "linesWhen": [
         {
@@ -456,7 +459,9 @@
         "lantern": "Every lamp on the Reach, lit by a dragon, free of charge. FREE. I had to sit down.",
         "freed": "Do you know what comes down a free road? Customers. And Barker Jory. You can't have everything.",
         "desk:grass:sign": "Have you seen my SIGN? People come in just to ask where it points!",
-        "desk:grass:scarecrow": "They all say good morning to the scarecrow. Nobody says it to ME!"
+        "desk:grass:scarecrow": "They all say good morning to the scarecrow. Nobody says it to ME!",
+        "desk:grass:toll": "They come in a penny short! EACH of them! I've done the sum. I had to lie down on the counter.",
+        "court:tax:gold": "Ten gold a HEAD? I went out in a big hat, so as not to be counted. They counted the hat."
       },
       "skyLines": {
         "rain": "Rain! Nobody hurries away from a counter in the rain. Browse. Drip. Take your time.",
@@ -718,7 +723,8 @@
         "joined:saltmere": "Saltmere's ours now! There's fish pie on the board. There always was. Now it's official.",
         "freed": "The company came in for supper. There's no soup left. I'm not sure about the spoons.",
         "desk:rail:wood": "He's brought so much wood that I can't see the rail any more. He leans on the wood.",
-        "desk:rail:bench": "He mended the rail. Then he sat down to look at it. That was Tuesday."
+        "desk:rail:bench": "He mended the rail. Then he sat down to look at it. That was Tuesday.",
+        "desk:rail:stop": "Nettles, in a tub, where he leaned. They're doing well. He's very TALL, isn't he? I'd never known."
       },
       "skyLines": {
         "rain": "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In that order.",
@@ -799,7 +805,8 @@
         "royal:royal_road": "I gave the first stone a speech. It listened to the end. You don't get that every day.",
         "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told.",
         "joined:blackiron": "Blackiron's joined us! I shook hands with all forty of them. It hasn't come off.",
-        "freed": "A free road, Majesty! I've ordered a sign for it. It says \"Road\"."
+        "freed": "A free road, Majesty! I've ordered a sign for it. It says \"Road\".",
+        "court:tax:gold": "It's a very full box. I've asked for it to be put where I can't see it. I can hear it."
       },
       "minTownTier": 0,
       "ashesLines": [
@@ -1483,7 +1490,8 @@
       "deedLines": {
         "project": "So that's {project}. Paid in full. (She closes her eyes.) In FULL.",
         "court:tax:none": "No tax. (She looks at her pen.) ...I'd ruled all the columns.",
-        "court:tax:cheese": "The treasury's cheese now. I weigh it at night, and I weigh it in the morning. It's never the same cheese."
+        "court:tax:cheese": "The treasury's cheese now. I weigh it at night, and I weigh it in the morning. It's never the same cheese.",
+        "court:tax:gold": "Ten gold a head. It balances. (She doesn't breathe out.) It's the first page I haven't liked."
       }
     },
     {

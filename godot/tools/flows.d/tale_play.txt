@@ -13,8 +13,8 @@ play-called | --map town --at 96,22 --town-tier 4 --day 3 --hour 18:55 --tale pl
 play-dries | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:evening --wait 1 --keys e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait | play=waits;.house.1[0-4];.given.0;.line.none;.scene.asks | rooms story
 # Seven strikes with the hero already in there.
 play-strikes | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 18:55 --tale play:evening --walk l,r,l,r,l,r,l,r --wait 6 | play=waits;.house.1[0-4];.given.0;.* | rooms story
-# Left by Esc it was given all the same: told, the hero in the good chair.
-play-skipped | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:evening --wait 2 --keys esc,wait,wait | tale=play:told play=no;.house.1[0-4];.given.1;.line.none;.scene.none | rooms story
+# Left by Esc it was given all the same: the truth of it to be asked, the hero in the good chair.
+play-skipped | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:evening --wait 2 --keys esc,wait,wait | tale=play:verdict.* play=no;.house.1[0-4];.given.1;.line.none;.scene.none | rooms story
 # Another evening: from the good chair, and nothing begins before one sits.
 play-again-waits | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:told --wait 3 | play=waits;.house.1[0-4];.given.1;.line.none;.scene.none | rooms story
 play-again | --map town_playhouse --at 5,8 --walk l --town-tier 4 --day 3 --hour 19:05 --tale play:told --keys e,wait,esc,wait --lang en | play=no;.*given.2;.* plate=Your.share.of.the.takings.* gold=55 | rooms story
@@ -22,3 +22,6 @@ play-again | --map town_playhouse --at 5,8 --walk l --town-tier 4 --day 3 --hour
 play-between | --map town_playhouse --at 12,10 --town-tier 4 --day 4 --hour 19:05 --tale play:told --wait 2 | play=no;.house.0;.given.1;.* | rooms story
 # The bill on the front, for good.
 play-bill | --map town --at 100,20 --walk u --town-tier 4 --day 4 --hour 11:00 --tale play:told --keys e,wait --lang en | plate=.The.Courier,.a.Tragedy.*With.the.goose.* | town story
+# The morning after, he would like the truth; either one hurts somebody, and the tale is told.
+play-truth-kind | --map town --town-tier 4 --day 4 --hour 11:00 --tale play:verdict --talk-to auberon --keys e,wait,down,wait,e,wait,e,wait | tale=play:told pebbles=0:1/1.last.tale:play:great:white open=none | town story
+play-truth | --map town --town-tier 4 --day 4 --hour 11:00 --tale play:verdict --talk-to auberon --keys e,wait,down,down,wait,e,wait,e,wait | tale=play:told pebbles=0:-1/1.last.tale:play:long:black open=none | town story

@@ -160,7 +160,7 @@ static func _abed(map_id: String, cell: Vector2i) -> Dictionary:
 
 
 ## What E reads on the piece `name` of the home `map_id`: its row's `reads`, or the
-## line it has `since` something the story ledger has `seen`.
+## line it has `since` something in `seen`: the story ledger's, or a deed not put right (Pebbles).
 static func read(map_id: String, name: String, seen: Array[String]) -> String:
 	var home := of(map_id)
 	for what: String in home.get("since", {}):

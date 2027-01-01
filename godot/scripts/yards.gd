@@ -292,6 +292,7 @@ const RULINGS := [
 	{"art": "bench", "cell": Vector2i(14, 13), "ruling": "court:eggs:gate"},
 	{"art": "gifts", "cell": Vector2i(139, 18), "ruling": "court:tax:none"},
 	{"art": "cheese_tax", "cell": Vector2i(139, 18), "ruling": "court:tax:cheese"},
+	{"art": "chest", "cell": Vector2i(139, 18), "ruling": "court:tax:gold"},
 	{"art": "wardrobe", "cell": Vector2i(13, 5), "paved": true, "ruling": "court:wardrobe:stays"},
 	{"art": "wardrobe_home", "cell": Vector2i(55, 27), "paved": true, "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
@@ -317,8 +318,10 @@ const RULINGS := [
 	{"art": "flowerbed_yellow_2", "cell": Vector2i(3, 32), "ruling": "desk:bees:home"},
 	{"art": "signpost", "cell": Vector2i(30, 14), "ruling": "desk:grass:sign"},
 	{"art": "scarecrow", "cell": Vector2i(30, 14), "ruling": "desk:grass:scarecrow"},
+	{"art": "gate_shut", "cell": Vector2i(30, 14), "ruling": "desk:grass:toll"},
 	{"art": "woodpile", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:wood"},
 	{"art": "bench_wide", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:bench"},
+	{"art": "planter", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:stop"},
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard round the kitchen garden, a dummy two cells from whoever hits it and

@@ -285,12 +285,26 @@ func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	# As their reply closes, not over it.
 	box.on_choice = func(index: int) -> void:
 		GameState.dialogue_closed.connect(func(_who: String) -> void:
+			var had := GameState.pack.gold
 			Tales.choose(said["tale"], said["id"], options[index]["id"], GameState)
+			if options[index].has("gold"):
+				world.fx.earned(GameState.pack.gold - had, box)
 			# A guess that missed is asked again there and then.
 			if options[index].get("to", "") == said["id"]:
 				talk.call_deferred(npc), CONNECT_ONE_SHOT)
 	_open(box, _saying(npc, said["lines"]).merged({"id": "tale"}, true))
 	return true
+
+
+## `options` put to the hero at the end of what `box` says, each a `label`, the `line` they
+## say to it, the `gold` it brings there and then and the `deed` it is (Pebbles).
+func offer(box: DialogueBox, options: Array) -> void:
+	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
+	box.on_choice = func(index: int) -> void:
+		world.fx.earned(GameState.pack.earn(int(options[index].get("gold", 0))), box)
+		GameState.pack_changed()
+		Pebbles.did(options[index].get("deed", ""), GameState)
 
 
 ## The hard deed of the hero's they haven't got over (Pebbles.to_right), once a day:

@@ -1,5 +1,5 @@
 {
-  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone) and what they say to that (`line`).",
+  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone), what they say to that (`line`), and whether what the answer laid out in the village `stays` all the same.",
   "sides": [
     {
       "id": "feared",
@@ -156,7 +156,8 @@
         "how": "Old Tomas would settle for half the eggs. He'd like to hear it from you.",
         "asks": "It's seedcake, this week. With my own eggs in it. I'm running out of things to say.",
         "say": "Half the eggs are yours",
-        "line": "Half. (He works it out.) That's three eggs, and half a cake. A man can live on that."
+        "line": "Half. (He works it out.) That's three eggs, and half a cake. A man can live on that.",
+        "stays": true
       }
     },
     "court:tax:none": {
@@ -174,7 +175,8 @@
         "how": "Ana would be glad to hear she can keep her cheese. She hasn't got one.",
         "asks": "It's about the cheese I owe you. Would you take marigolds?",
         "say": "You owe me nothing",
-        "line": "Nothing? (She thinks.) ...I'll bring you a bunch anyway. Out of spite."
+        "line": "Nothing? (She thinks.) ...I'll bring you a bunch anyway. Out of spite.",
+        "stays": true
       }
     },
     "court:wardrobe:stays": {
@@ -232,6 +234,143 @@
         "say": "Put them all back",
         "gold": 41,
         "line": "(He throws the last one in himself, with his eyes shut.) I can't tell you what I wished. It's a dragon."
+      }
+    },
+    "tale:bakery:takings": {
+      "weighs": -1,
+      "who": "odette",
+      "for": "for a night's takings",
+      "said": "We had our breakfast. One egg, and two spoons. I don't say why. I only say one egg.",
+      "seen": {"perrine": "...who sat on the till... (She's asleep.) It's gone all thin..."},
+      "right": {
+        "how": "Odette, in front of the bakery: what the till lost that night, and the butter.",
+        "asks": "The flour's gone up. The butter's gone up. The till hasn't gone anywhere. I only mention it.",
+        "say": "Here's the night's takings, and the butter",
+        "gold": 170,
+        "line": "(She counts it, and puts a warm bun on the top of your bag.) Well. That's a second egg."
+      }
+    },
+    "tale:duet:quiet": {
+      "weighs": 1,
+      "who": "prudence",
+      "for": "for looking at the ceiling",
+      "said": "You looked at the ceiling. There's nothing on that ceiling. I've checked, since. Twice."
+    },
+    "tale:lamp:wind": {
+      "weighs": 1,
+      "who": "tilly",
+      "for": "for the wind",
+      "said": "The wind, you said. With leeks. Nobody's ever gone to so much trouble to lie to me."
+    },
+    "tale:last_bucket:torrent": {
+      "weighs": 1,
+      "who": "settler_tomas",
+      "for": "for a torrent",
+      "said": "It's a wrist. I knew. But I tell it your way at the well, of an evening. It's up to two waterfalls."
+    },
+    "tale:play:great": {
+      "weighs": 1,
+      "who": "auberon",
+      "for": "for \"magnificent\"",
+      "said": "\"Magnificent.\" I've had it painted over my door, on the inside. So that I see it when I go out.",
+      "seen": {"smith": "Forty sighs. He's put them back in. Somebody told him he was magnificent. I'd like a word with somebody."}
+    },
+    "tale:play:long": {
+      "weighs": -1,
+      "who": "auberon",
+      "for": "for forty sighs",
+      "said": "\"Too long.\" I've thought of nothing else since. I think of it for hours. I can't seem to cut it.",
+      "seen": {"smith": "He's cut the sighs. We're home by nine. Whoever told him, the first drink's mine."},
+      "right": {
+        "how": "Auberon, before his playhouse. He has forty sighs left over, and nobody to sigh them at.",
+        "asks": "I've kept them, you know. The sighs. All forty, in a drawer. One doesn't throw away a sigh.",
+        "say": "Do them for me. All of them",
+        "line": "(He does all forty. It gets dark, a little.) ...You stayed. Nobody's ever stayed past eleven."
+      }
+    },
+    "dog:boot": {
+      "weighs": -1,
+      "who": "mayor",
+      "for": "for half a pair of boots",
+      "said": "Fifty gold, and I already had the boot. I've put it in the accounts under \"feet, sundry\".",
+      "seen": {"prudence": "Fifty gold, under \"feet, sundry\". I've looked at his feet. They aren't fifty gold."},
+      "right": {
+        "how": "The mayor, at the Town Hall. Fifty gold, and something for the other foot.",
+        "asks": "About the boot. I'm saying nothing. I've said nothing since. It's costing me a great deal.",
+        "say": "Have your fifty back",
+        "gold": 60,
+        "line": "Sixty! (He counts it under the ledger.) ...For the other foot. Very handsome. We say nothing."
+      }
+    },
+    "back_pay:coppers": {
+      "weighs": -1,
+      "who": "settler_tomas",
+      "for": "for four coppers",
+      "said": "Four coppers. He owed them for fifty years, our Dunn. Now you owe them. He'd have liked the company.",
+      "right": {
+        "how": "Old Tomas has four coppers on his mind. They won't even come to a whole gold.",
+        "asks": "I'm not one to go on about four coppers. I've only brought it up with the stick, the boot and the hen.",
+        "say": "Here are the four coppers",
+        "gold": 1,
+        "line": "I'll have them sent up to that table. By the post. (He looks at you.) ...By the other post."
+      }
+    },
+    "odile_letters:keep": {
+      "weighs": 1,
+      "who": "villager_bram",
+      "for": "for his secret",
+      "said": "You never told her. I've written you nine thank-you letters. I haven't signed one.",
+      "seen": {"reach_odile": "I've worked out who it is. It's the miller. It's the way he never looks at me."}
+    },
+    "odile_letters:tell": {
+      "weighs": -1,
+      "who": "villager_bram",
+      "for": "for his letters",
+      "said": "You told her. Now I've to SAY them. Out loud, with her there. It was so much easier in the tree.",
+      "right": {
+        "how": "Bram, on the square. He has run out of things to say to her, and it's nearly Sunday.",
+        "asks": "She asked me what I was thinking. I said cheese. I WAS thinking cheese. What do people say?",
+        "say": "Ask her about the geese",
+        "line": "The geese. (He thinks it over.) There are eleven of them. That's eleven Sundays. ...We're friends again."
+      }
+    },
+    "desk:rail:stop": {
+      "weighs": -1,
+      "who": "villager_bram",
+      "for": "for his rail",
+      "said": "I stand up straight now. It goes right through the shoulders. I never knew I had them.",
+      "right": {
+        "how": "Bram is standing on the square with nothing under his elbow. Somebody has to tell him he may.",
+        "asks": "I'm not leaning. I'm only standing very near it. That's allowed. I asked the nettles.",
+        "say": "Lean, Bram",
+        "line": "(He leans. Something in him clicks.) ...Oh, there I am."
+      }
+    },
+    "desk:grass:toll": {
+      "weighs": -1,
+      "who": "elder",
+      "for": "for a gate on the grass",
+      "said": "A penny to cross the grass. I've lived here seventy years, and it had never cost me anything but shoes.",
+      "right": {
+        "how": "Maren would take the gate off the grass herself. She'd want the pennies for the seed.",
+        "asks": "Your gate squeaks. All day. I can hear every penny of it from my kitchen.",
+        "say": "Take it down, and here are the pennies",
+        "gold": 100,
+        "line": "I'll buy grass seed with it. (She nearly smiles.) They'll walk on that too. But it'll have been asked."
+      }
+    },
+    "court:tax:gold": {
+      "weighs": -2,
+      "who": "villager_ana",
+      "for": "for ten gold a head",
+      "said": "I paid. It was the roof money. I'll say this for you: it hasn't rained since. Not much.",
+      "seen": {"settler_tomas": "Ten gold a head. I offered them the hat. They said no, it's the head they count."},
+      "right": {
+        "how": "Everybody's ten gold, back to everybody. Ana has the list. She kept it very neat.",
+        "asks": "I kept the list. Who paid, and in what. There's one here that paid in buttons. I'll just leave it there.",
+        "say": "Give everybody their ten gold back",
+        "gold": 600,
+        "line": "All of it? (She's off down the street already, knocking.) He can have his BUTTONS back!"
       }
     }
   }

@@ -21,6 +21,13 @@
           "line": "Have you ever baked? (She looks at your hands.) No, don't tell me. Go and ask her if she minds.",
           "to": "nod"
         },
+        {
+          "id": "takings",
+          "label": "I'll bake, for the night's takings",
+          "gold": 150,
+          "line": "(She looks at the till. She looks at her sister.) ...Take it. It's eleven years. It's cheap, really.",
+          "to": "nod"
+        },
         {"id": "later", "label": "Another night", "line": "It's kept eleven years. It's only bread that won't.", "to": ""}
       ]
     },

@@ -9,6 +9,8 @@ extends RefCounted
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const ID := "back_pay"
+## The four coppers Dunn owed, kept by the hero (Pebbles).
+const COPPERS := "back_pay:coppers"
 ## The houses are up, and somebody comes to the door, between these hours.
 const UP := [6, 22]
 ## The stone in Greyhold's yard: the cells it covers.

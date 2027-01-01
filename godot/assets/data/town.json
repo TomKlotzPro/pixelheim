@@ -907,6 +907,13 @@
             "label": "One cheese a year from everybody",
             "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it.",
             "leans": ["cheese", "penny"]
+          },
+          {
+            "id": "gold",
+            "label": "Ten gold a head",
+            "gold": 600,
+            "line": "Ten gold. (He writes it down very small.) A head. I do have one, Majesty. I'd never thought of it as a mistake.",
+            "leans": ["penny", "stern"]
           }
         ]
       },
