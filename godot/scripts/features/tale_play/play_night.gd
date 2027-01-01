@@ -57,9 +57,9 @@ static func waits(state: GameStateScript) -> bool:
 	return on(state) and int(Tales.kept(TALE, "seen", state, -1)) != Banquet.today(state)
 
 
-## Whether it was ever given.
+## How often it was given.
 static func given(state: GameStateScript) -> int:
-	return int(Tales.kept(TALE, "given", state, 0))
+	return int(Tales.kept(TALE, "given", state, 1 if Tales.told(TALE, state) else 0))
 
 
 ## Who plays what: part -> their id.

@@ -12,7 +12,7 @@ const DOES := {
 	"talk": ["with", "lines"], "give": ["with", "lines", "item"], "look": ["at", "lines"], "reach": ["at"],
 	"scene": ["scene"], "wait": ["days"], "own": [],
 }
-const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "scene"]
+const MAY := ["id", "do", "with", "lines", "choices", "text", "hint", "at", "hours", "days", "when", "needs", "item", "count", "scene", "asks"]
 const LONGEST := 125
 
 const MADE_UP: Array[Dictionary] = [
@@ -89,7 +89,7 @@ func test_every_beat_is_well_formed() -> void:
 				assert_true(beat.has(key), "%s: %s wants its %s" % [where, beat["do"], key])
 			for key: String in beat:
 				assert_has(MAY, key, where)
-			for option: Dictionary in beat.get("choices", []):
+			for option: Dictionary in Tales.options(beat):
 				if option.get("to", "") != "":
 					assert_has(ids, option["to"], "%s, %s leads to a beat" % [where, option["id"]])
 			if beat.has("hours"):
@@ -115,7 +115,7 @@ func test_the_end_is_reached_from_every_answer() -> void:
 		var on := {}
 		for i in beats.size():
 			var next: Array = [i + 1] if not beats[i].has("choices") else []
-			for option: Dictionary in beats[i].get("choices", []):
+			for option: Dictionary in Tales.options(beats[i]):
 				if option.get("to", "next") != "":
 					next.append(i + 1 if not option.has("to") else beats.find(Catalog.one(beats, option["to"])))
 			# One stepped over goes on to the next.
@@ -144,7 +144,9 @@ func test_what_is_read_can_be_read() -> void:
 		var spoken: Array = tale.get("talk", {}).values().reduce(func(all: Array, of: Dictionary) -> Array: return all + of.values(), []) + tale.get("after", {}).values()
 		for beat: Dictionary in tale["beats"]:
 			spoken.append(beat.get("lines", []))
-			for option: Dictionary in beat.get("choices", []):
+			for asked: Dictionary in beat.get("asks", {}).values():
+				spoken.append(asked["lines"])
+			for option: Dictionary in Tales.options(beat):
 				lines.append(option["line"])
 				assert_lte(String(option["label"]).length(), 40, option["label"])
 			if beat != tale["beats"][0]:
@@ -166,6 +168,7 @@ func test_everybody_in_it_has_a_face() -> void:
 		var who: Array = [tale["who"]] + tale.get("after", {}).keys()
 		for beat: Dictionary in tale["beats"]:
 			who.append_array([beat["with"]] if beat.has("with") else [])
+			who.append_array(beat.get("asks", {}).keys())
 		for told: Dictionary in tale.get("talk", {}).values():
 			who.append_array(told.keys())
 		for id: String in who:

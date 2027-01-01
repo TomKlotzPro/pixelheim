@@ -23,14 +23,9 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"tale_play": PlayLayer.new()}
 
 
-## `--whisper 1,3,2`: the three lines whispered, so nobody waits for a key; with a
-## play already told of (`--tale play:told`), one given three evenings ago.
+## `--whisper 1,3,2`: the three lines whispered, so nobody waits for a key.
 func before_first_map(flags: HarnessFlags) -> void:
 	_whispers = flags.list("--whisper") if flags.has("--whisper") else []
-	if Tales.told(PlayNight.TALE, GameState) and PlayNight.given(GameState) == 0:
-		Tales.keep(PlayNight.TALE, "given", 1, GameState)
-		Tales.keep(PlayNight.TALE, "first", Banquet.today(GameState) - PlayNight.EVERY, GameState)
-		Tales.keep(PlayNight.TALE, "line", "thursday", GameState)
 
 
 func every_second(world: World) -> void:

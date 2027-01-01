@@ -23,12 +23,12 @@ const RUN := 2.3
 ## How often Auberon bows, and how long each takes.
 const BOWS := 11
 const BOW_S := 0.34
-const MOON_FALLS := 34.0
+const MOON_FALLS := 28.0
 const FAMILY := PlayStage.FAMILY
 const PROMPTER := "home_play_prompter"
 ## What each of the cast wears over their own: [piece, how far under their eyes].
 const WEARS := {
-	"courier": [["scarf", 4]], "maren": [["wig", 0]], "dragon": [["dragon_tail", 21], ["dragon_head", -3]],
+	"courier": [["scarf", 4]], "maren": [["wig", 0]], "dragon": [["dragon_tail", 21], ["dragon_head", 2]],
 	"g1": [["goblin_hood", -3]], "g2": [["goblin_hood", -3]], "g3": [["goblin_hood", -3]],
 }
 ## The row of their cell each of them has their eyes on; others, EYES_AT.
@@ -211,7 +211,7 @@ func _says(who: Npc, line: String) -> void:
 	_tour.tween_callback(func() -> void:
 		var label := world.fx.over(in_lines(line), who.position)
 		var size := label.size * label.scale
-		var over := Ink.crown(who.sprite.sprite_frames, ["idle_down"]) - 6.0 if not who.has_meta("fell") else -24.0
+		var over := Ink.crown(who.sprite.sprite_frames, ["idle_down"], who.sprite.position, who.sprite.scale) - (10.0 if WEARS.has(_cast.find_key(who)) else 3.0) if not who.has_meta("fell") else -24.0
 		label.position = Vector2(clampf(who.position.x - size.x / 2.0, SAYS.position.x, SAYS.end.x - size.x), clampf(who.position.y + over - size.y, SAYS.position.y, SAYS.end.y)).round()
 		label.process_mode = Node.PROCESS_MODE_ALWAYS
 		_said = line
@@ -549,7 +549,7 @@ func _waddle(to: float, takes: float) -> float:
 ## Thrown from the benches: what hadn't been thrown all evening.
 func _roses() -> void:
 	for i in 12:
-		var to := Vector2(200.0 + (i * 37 % 70) - 35.0, BOARDS + 10.0 + i * 5 % 7)
+		var to := Vector2(200.0 + (i * 37 % 90) - 45.0, BOARDS + 6.0 + i * 5 % 7)
 		_throw("rose", _house[i % _house.size()].position if not _house.is_empty() else Vector2(200, 150), to, i * 0.13)
 
 
@@ -599,8 +599,10 @@ func _goblins_do(does: String, arg: Variant) -> float:
 
 
 func _all_do(does: String) -> float:
+	if does == "line":
+		_props["goose"] = _prop("goose", 200.0, BOARDS + 15.0)
 	var takes := 0.0
-	var places := {"courier": 142.0, "maren": 166.0, "auberon": 200.0, "dragon": 236.0, "tilly": 264.0, "g1": 122.0, "g2": 285.0, "g3": 182.0}
+	var places := {"g1": 112.0, "g2": 133.0, "courier": 158.0, "auberon": 186.0, "maren": 213.0, "g3": 237.0, "tilly": 258.0, "dragon": 282.0}
 	for part: String in places:
 		var one: Npc = _cast[part]
 		match does:

@@ -155,22 +155,24 @@ def dragon_tail():
         y = int(top[0, x])
         c.map(x - 2, y - 3, ['..3..', '.343.', '34443'], {'3': C('straw', 2), '4': C('straw', 3)})
     c.outline()
-    return c, facts(47, 20)
+    c.c = c.c[:, ::-1]                                                          # it comes on from the right, and the tail comes last
+    return c, facts(8, 20)
 
 
 def goblin_hood():
     """A green sock with ears. They were promised a hat."""
-    c = Cel(30, 16)
-    c.map(3, 2, ['.........gggg.........'[:24],
-                 '.......ggGGGGgg.......',
-                 'gg....gGGGLLGGGg....gg',
-                 'gGGgggGGGLLLLGGGgggGGg',
-                 '.gpGGGGGGGGGGGGGGGGpg.',
-                 '..ggppGGGGGGGGGGppgg..',
-                 '....ggGg......gGgg....',
-                 '......g........g......'], {'g': C('leaf', 1), 'G': C('leaf', 2), 'L': C('leaf', 3), 'p': C('madder', 3)})
+    c = Cel(28, 18)
+    c.map(3, 2, ['........gggg........',
+                 '......ggGGLLg.......',
+                 '.....gGGGLLLLg......',
+                 '.....gGGGGLLLg......',
+                 'gg..gGGGGGLLLGg...gg',
+                 'gGGggGGGGGGLLGGg.gGg',
+                 '.gpGGGGGGGGGGGGGgpg.',
+                 '..gpgGGGGGGGGGGggg..',
+                 '...gggg......gggg...'], {'g': C('leaf', 1), 'G': C('leaf', 3), 'L': C('leaf', 4), 'p': C('madder', 3)})
     c.outline()
-    return c, facts(14, 7)
+    return c, facts(13, 9)
 
 
 SIGNS = {
