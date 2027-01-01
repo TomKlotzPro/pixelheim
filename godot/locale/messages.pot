@@ -41997,10 +41997,6 @@ msgid "Break %s down for good? Do it again to go ahead."
 msgstr ""
 
 #: scripts/counters/salvage_tab.gd
-msgid "Hilda lowers the hammer. \"%s? There's only the one. Tell me again.\""
-msgstr ""
-
-#: scripts/counters/salvage_tab.gd
 msgid "Nothing to break down. Worn gear stays on your back."
 msgstr ""
 
@@ -42066,10 +42062,6 @@ msgstr ""
 
 #: scripts/counters/sell_tab.gd
 msgid "Sold the junk for %dg."
-msgstr ""
-
-#: scripts/counters/sell_tab.gd
-msgid "There's only one %s. Do it again to sell it."
 msgstr ""
 
 #: scripts/counters/sell_tab.gd

@@ -170,12 +170,12 @@ func sell_item(item_id: String, count := 1) -> int:
 	return price * sold
 
 
-## SELL_GEAR: never what the hero is wearing, nor Sela's cap on the Night
-## of Ash (PIX-344). Returns the gold earned (0 = refused).
+## SELL_GEAR: never what the hero is wearing, what there is only one of, nor
+## Sela's cap on the Night of Ash (PIX-344). Returns the gold earned (0 = refused).
 func sell_gear(uid: String) -> int:
 	var shop_id := active_shop()
 	var instance := owner.pack.gear_by_uid(uid)
-	if shop_id == "" or instance.is_empty() or owner.pack.is_equipped(uid) or Prologue.keeps(owner.progression.prologue, instance["itemId"]):
+	if shop_id == "" or instance.is_empty() or owner.pack.is_equipped(uid) or Catalog.is_unique(instance["itemId"]) or Prologue.keeps(owner.progression.prologue, instance["itemId"]):
 		return 0
 	var price := gear_pays(instance)
 	owner.pack.gold += price
@@ -405,11 +405,11 @@ func sell_junk() -> int:
 
 
 ## Breaks a piece down at Hilda's (PIX-182): half of what it's made of back,
-## a little forge practice. "" when it can't be done here.
+## a little forge practice. "" when it can't be done here, or there is only one of it.
 func salvage_gear(uid: String) -> String:
 	var instance := owner.pack.gear_by_uid(uid)
 	var shop_id := active_shop()
-	if instance.is_empty() or owner.pack.is_equipped(uid) or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
+	if instance.is_empty() or owner.pack.is_equipped(uid) or Catalog.is_unique(instance["itemId"]) or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
 		return ""
 	var back := Economy.salvage_yield(instance)
 	var parts: Array[String] = []

@@ -17,7 +17,7 @@ SKIN = {'pale': [('skin', 4), ('skin', 4), ('skin', 3), ('skin', 2), ('skin', 3)
         'brown': [('umber', 4), ('umber', 3), ('umber', 2), ('umber', 1), ('umber', 2)],
         'goblin': [('leaf', 5), ('leaf', 4), ('leaf', 3), ('leaf', 2), ('leaf', 3)]}
 # What the letters of every map stand for; a person's own dyes give H (hair), A (what they wear), C (skirt, trousers, apron) and X (one thing more).
-KEY = {'k': INK, 'e': INK, 'm': C('skin', 0),
+KEY = {'k': INK, 'e': IRIS,
        **{str(i): C('stone', i) for i in range(6)},
        'W': C('plaster', 5), 'w': C('plaster', 4), 'v': C('plaster', 3), 'V': C('plaster', 2),
        'T': C('timber', 5), 't': C('timber', 4), 'u': C('timber', 3), 'U': C('timber', 2), 'M': C('timber', 2), 'K': C('timber', 1),
@@ -35,7 +35,10 @@ def key(who):
     for g, letters in GROUPS.items():
         ramp, top = who.get(g, who['A'])
         k.update((ch, C(ramp, top - i)) for i, ch in enumerate(letters))
-    k['^'] = k['J']  # a brow, over an eye
+    ramp, top = who['H']
+    k['*'] = C(ramp, top + 1)  # the gleam on their hair
+    k['^'] = EYE  # over an `e`: an eye is two pixels high, dark over soft
+    k['m'] = k['S']  # a mouth is a breath of shade: in the dark of an ink it was a bar
     k.update(who.get('key', {}))
     return k
 
@@ -77,18 +80,18 @@ HUGE_S = ['...AAaaaab..', '.AAAaaaaaab.', 'AAAaaaaaaabB', 'AAAaaaaaaabB', 'AAaaa
 
 # rows: how many of trunk and of leg; neck: how far the shoulders are typed from NECK (a child's are lower, a giant's higher); arm: front shoulders and hands, side shoulder and hand
 BUILDS = {
-    'man': dict(rows=(8, 8), up=(MAN, MAN_S, MAN), legs=(8, 34), neck=0, arms=((17, 29), (17, 33), (29, 29), (29, 33)), side=((21, 29), (21, 33))),
-    'woman': dict(rows=(7, 9), up=(WOMAN, WOMAN_S, WOMAN), skirt=(SKIRT, SKIRT_S, SKIRT), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
-    'lass': dict(rows=(7, 8), up=(WOMAN + ['CCccccdd'], WOMAN_S + ['.CCccd.'], WOMAN + ['CCccccdd']), legs=(8, 34), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
-    'robe': dict(rows=(7, 9), up=(WOMAN, WOMAN_S, WOMAN), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
-    'stout': dict(rows=(8, 7), up=(STOUT, STOUT_S, STOUT), legs=(10, 34), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
-    'stout_robe': dict(rows=(8, 7), up=(STOUT, STOUT_S, STOUT), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
-    'bent': dict(rows=(7, 7), up=(OLD, MAN_S[1:], OLD), legs=(8, 34), neck=1, lean=2, arms=((18, 30), (18, 34), (28, 30), (28, 34)), side=((22, 30), (22, 34))),
-    'bent_robe': dict(rows=(7, 7), up=(WOMAN[1:], WOMAN_S[1:], WOMAN[1:]), skirt=(ROBE, ROBE_S, ROBE), neck=1, lean=2, arms=((18, 30), (18, 33), (28, 30), (28, 33)), side=((22, 30), (22, 33))),
-    'child': dict(rows=(5, 6), up=(CHILD, CHILD_S, CHILD), legs=(6, 35), neck=3, arms=((18, 32), (18, 35), (27, 32), (27, 35)), side=((21, 32), (21, 35))),
+    'man': dict(rows=(8, 8), up=(MAN, MAN_S, MAN), legs=(8, 34), neck=0, arms=((18, 29), (17, 33), (28, 29), (29, 33)), side=((21, 29), (21, 33))),
+    'woman': dict(rows=(7, 9), up=(WOMAN, WOMAN_S, WOMAN), skirt=(SKIRT, SKIRT_S, SKIRT), neck=0, arms=((19, 29), (18, 33), (27, 29), (28, 33)), side=((21, 29), (21, 33))),
+    'lass': dict(rows=(7, 8), up=(WOMAN + ['CCccccdd'], WOMAN_S + ['.CCccd.'], WOMAN + ['CCccccdd']), legs=(8, 34), neck=0, arms=((19, 29), (18, 33), (27, 29), (28, 33)), side=((21, 29), (21, 33))),
+    'robe': dict(rows=(7, 9), up=(WOMAN, WOMAN_S, WOMAN), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((19, 29), (18, 33), (27, 29), (28, 33)), side=((21, 29), (21, 33))),
+    'stout': dict(rows=(8, 7), up=(STOUT, STOUT_S, STOUT), legs=(10, 34), neck=0, arms=((17, 30), (16, 34), (29, 30), (30, 34)), side=((21, 29), (21, 33))),
+    'stout_robe': dict(rows=(8, 7), up=(STOUT, STOUT_S, STOUT), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((17, 30), (16, 34), (29, 30), (30, 34)), side=((21, 29), (21, 33))),
+    'bent': dict(rows=(7, 7), up=(OLD, MAN_S[1:], OLD), legs=(8, 34), neck=1, lean=2, arms=((19, 30), (18, 34), (27, 30), (28, 34)), side=((22, 30), (22, 34))),
+    'bent_robe': dict(rows=(7, 7), up=(WOMAN[1:], WOMAN_S[1:], WOMAN[1:]), skirt=(ROBE, ROBE_S, ROBE), neck=1, lean=2, arms=((19, 30), (18, 33), (27, 30), (28, 33)), side=((22, 30), (22, 33))),
+    'child': dict(rows=(5, 6), up=(CHILD, CHILD_S, CHILD), legs=(6, 35), neck=3, arms=((19, 32), (18, 35), (26, 32), (27, 35)), side=((21, 32), (21, 35))),
     'girl': dict(rows=(5, 6), up=(CHILD[:3], CHILD_S[:3], CHILD[:3]), skirt=(['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD'], ['..CccD..', '.CCccdD.', '.CCccdD.', 'CCcccddD', 'CdddddDD'], ['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD']),
-                 neck=3, short=1, arms=((18, 32), (18, 35), (27, 32), (27, 35)), side=((21, 32), (21, 35))),
-    'huge': dict(rows=(10, 9), up=(HUGE, HUGE_S, HUGE), legs=(12, 33), neck=-3, arms=((15, 28), (15, 33), (31, 28), (31, 33)), side=((20, 27), (20, 33))),
+                 neck=3, short=1, arms=((19, 32), (18, 35), (26, 32), (27, 35)), side=((21, 32), (21, 35))),
+    'huge': dict(rows=(10, 9), up=(HUGE, HUGE_S, HUGE), legs=(12, 33), neck=-3, arms=((16, 28), (15, 33), (30, 28), (31, 33)), side=((20, 27), (20, 33))),
 }
 
 
@@ -140,18 +143,26 @@ def shoe(p, k, x, y, back, side=0, wide=3):
 
 
 def legs_front(c, k, width, top, step, back):
-    """Two legs seen from the front or the back. `step` is None to stand, or 0 to 5 of a walk."""
-    w = 4 if width > 8 else 3
+    """Two legs side by side, seen from the front or the back, the one on our left lit. `step` is None to stand, or 0 to 5 of a walk."""
+    w = width // 2
     x0, x1 = MID - width // 2, MID + width // 2 - w
     lift = {None: (0, 0), 0: (0, 1), 1: (0, 1), 2: (0, 2), 3: (1, 0), 4: (1, 0), 5: (2, 0)}[step]
-    for x, up, dark in ((x0, lift[0], 0), (x1, lift[1], 1)):
+    for x, up, right in sorted(((x0, lift[0], 0), (x1, lift[1], 1)), key=lambda leg: -leg[1]):  # the one that stands before the one that swings
         p = Cel(CELL, CELL)
         foot = FOOT - up
-        p.rect(x, top, x + w - 1, foot - 2, k['c'])
-        p.rect(x + (w - 1) * dark, top, x + (w - 1) * dark, foot - 2, k['d'] if dark else k['C'])
+        for y in range(top, foot - 1):
+            thin = w > 4 and y >= foot - 3  # drawn in at the ankle
+            a, b = x + (thin and not right), x + w - 1 - (thin and right)
+            p.rect(a, y, b, y, k['c'])
+            p.rect(b - right, y, b, y, k['d'])
+            if not right:
+                p.dot(a, y, k['C'])
         if up:
             p.c = np.where(p.a, k['d'], p.c)
-        shoe(p, k, x, foot, up, 0, w)
+        p.rect(x, foot - 1, x + w - 1, foot, k['K'] if back or up else k['M'])
+        if not (back or up):
+            p.rect(x, foot - 1, x + 1, foot - 1, k['u'])
+        p.rect(x + w - 1, foot - 1, x + w - 1, foot, k['K'])
         part(c, p, k['D'])
     c.rect(x0, top, x0 + width - 1, top, k['c'])
     c.rect(x0 + width - 2, top, x0 + width - 1, top, k['d'])
@@ -371,7 +382,7 @@ def draw(who, facing, pose):
     for x, y, rows in pose.get('more', ()):
         c.map(x, row(y + len(rows) - 1) - len(rows) + 1, rows, k)
     c.c[FOOT + 1:] = -1
-    c.outline()
+    c.softly()
     for x, y, rows in pose.get('air', ()):  # steam, a word, a note: no line round it
         c.map(x, row(y), rows, k)
     return c
@@ -500,7 +511,7 @@ def pillowed(who, eyes=None):
         cap = Cel(*PILLOW)
         cap.map((under.min() + under.max()) // 2 - 5 + x, band - 6 + y, NIGHTCAP, {'c': C('ivory', 4), 'd': C('ivory', 3), 'v': C('ivory', 2), **{str(t): C(ramp, t) for t in range(1, 4)}})
         part(c, cap, C(ramp, 0))
-    c.outline()
+    c.softly()
     return c
 
 
@@ -511,7 +522,7 @@ def laid(who, f):
         if name == 'head':
             y, rows = y + f, shut(rows) if f else rows
         part(c, shape(rows, x, y, k), INK)
-    c.outline()
+    c.softly()
     return c
 
 
