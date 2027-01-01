@@ -9,5 +9,9 @@ tale-put-off | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket 
 tale-left | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket --talk-to settler_tomas --keys esc,wait | tale=last_bucket:offered open=none | town story
 # E on the spring, its cap over it: its line on the plate, and on to the next beat.
 tale-looked | --map mountain_road --at 16,23 --day 3 --hour 11:00 --seen maren_confession --tale last_bucket:spring --walk u --keys e,wait | tale=last_bucket:tell.due open=none | travel story
+# Followed from the journal: the Next line is the tale's.
+tale-followed | --map mountain_road --at 17,26 --day 3 --hour 11:00 --seen maren_confession --tale last_bucket:spring --follow tale:last_bucket | tracked=tale:last_bucket nextsays=Find.the.spring.* | travel story
+# Once it is told its page says so, and the village keeps something of it.
+tale-journal | --map town --town-tier 4 --day 3 --hour 11:00 --seen maren_confession --tale last_bucket:told journal | tale=last_bucket:told open=journal_screen | story screen
 # Heard to its end, it is told, and the plate says what it paid.
 tale-told | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket:tell --talk-to settler_tomas --keys e,wait,e,wait | tale=last_bucket:told open=none | town story

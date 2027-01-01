@@ -169,6 +169,8 @@ const PIECES := [
 	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
+	# Old Tomas's last bucket, by where he sits of an evening.
+	{"art": "planter_3", "cell": Vector2i(36, 5), "age": 1, "needs": "tale:last_bucket"},
 ]
 ## What a festival sets out on the square (no market comes that day,
 ## MarketDay.open): the table everybody brought something to,
