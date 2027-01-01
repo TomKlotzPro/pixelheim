@@ -31,6 +31,10 @@ static func play(world: World) -> void:
 	world.view.relight()
 	jar.hide()
 	_unmarked(world, true)
+	# What one of them had just said would hang there for all of it.
+	for said: Node in world.fx.get_children():
+		if said.has_meta("word"):
+			said.queue_free()
 	var read := 1.5 if GameState.settings.large_text else 1.0
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
