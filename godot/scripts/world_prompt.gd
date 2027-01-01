@@ -104,9 +104,9 @@ func look_again() -> void:
 func update_prompt(beat := 1.0 / 60.0) -> void:
 	_beat = beat
 	if world.player.aloft:
-		var shore := Boat.here.ashore() if Boat.under_way() else Rect2()
+		var shore := Boat.here.ashore() if Boat.under_way() else IsleTurtle.rests_at()
 		if shore.has_area():
-			_fresh_key(" " + Text.t("Go ashore"))
+			_fresh_key(" " + (Text.t("Go ashore") if Boat.under_way() else IsleTurtle.here.word()))
 			_show_at(spot_over(shore, prompt_label.size))
 		else:
 			prompt_label.visible = false

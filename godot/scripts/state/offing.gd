@@ -20,8 +20,6 @@ const WATER: Array[String] = ["shore", "sea", "deep_sea"]
 const ISLES := {
 	"letters": {"at": Vector2i(80, 14), "size": Vector2i(34, 26), "name": "The Isle of Lost Letters", "landings": [Vector2i(96, 33), Vector2i(95, 19)]},
 
-	"turtle": {"at": Vector2i(22, 10), "size": Vector2i(34, 26), "name": "The Turtle", "landings": [Vector2i(38, 30), Vector2i(38, 14)]},
-
 	"pirates": {"at": Vector2i(4, 52), "size": Vector2i(34, 26), "name": "Cutlass Cay", "landings": [Vector2i(21, 71), Vector2i(20, 57)]},
 
 	"drowned": {"at": Vector2i(62, 56), "size": Vector2i(34, 26), "name": "The Drowned Isle", "landings": [Vector2i(78, 76), Vector2i(78, 61)]},
@@ -41,11 +39,13 @@ static func isle_at(cell: Vector2i) -> String:
 	for id: String in ISLES:
 		if box(id).has_point(cell):
 			return id
-	return ""
+	return Turtle.ID if Turtle.holds(cell, GameState) else ""
 
 
 ## Its name for the plate and the chart.
 static func name_of(id: String) -> String:
+	if id == Turtle.ID:
+		return Text.t("Patience") if GameState.has_seen(Turtle.FRIEND) else Text.t("Anselm's Isle")
 	return Text.t(ISLES[id]["name"])
 
 
@@ -84,6 +84,10 @@ static func charted(seen: Dictionary, here: Vector2i) -> void:
 			for x in ReachPlane.size_of(MAP).x:
 				if not blank.has(Vector2i(x, y)):
 					seen[Vector2i(x, y)] = true
+	# The one that is somewhere else tomorrow: where she was last seen.
+	var hers := Turtle.middle(GameState) / 16.0
+	if here != NOWHERE and hers.distance_to(here) < 20.0:
+		GameState.settlement.turtle.merge({"sx": int(hers.x), "sy": int(hers.y)}, true)
 	for id: String in ISLES:
 		if box(id).grow(NEAR).has_point(here) and not is_charted(id, seen):
 			for y in box(id).size.y:
@@ -123,7 +127,7 @@ static func landed_mark(id: String) -> String:
 
 ## Whether a boat floats at `cell` of `map`.
 static func floats(map: MapData, cell: Vector2i) -> bool:
-	return map.tile_at(cell) in WATER and not map.covered.has(cell)
+	return map.tile_at(cell) in WATER and not map.covered.has(cell) and not map.afoot.has(cell)
 
 
 ## The dry cell one steps out on from a boat at `cell`, looking `ahead` of it first:

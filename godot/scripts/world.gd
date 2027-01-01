@@ -315,6 +315,7 @@ func load_map(map_id: String) -> MapData:
 	if Depths.open_shortcut(loaded, GameState.progression.hunted):
 		Depths.open_way_out(loaded, Depths.way_out_cell(loaded, Hunts.lair(Hunts.named(Depths.shortcut_on(map_id)["boss"]))))
 	open_lower(loaded)
+	Turtle.lay(loaded, GameState)
 	return loaded
 
 
