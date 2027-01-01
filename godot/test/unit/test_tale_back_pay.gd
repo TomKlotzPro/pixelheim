@@ -30,7 +30,7 @@ func test_each_is_a_soldier_with_a_house_and_a_thing_to_meet() -> void:
 		assert_does_not_have(homes, one["home"], "one each")
 		homes.append(one["home"])
 		assert_true(WorldArt.has(KeptThings.FAMILY, one["piece"]), one["piece"])
-		assert_true(Homes.of(one["home"])["folk"].any(func(who: Dictionary) -> bool: return who.get("sprite", "") == one["sprite"]) or one.has("npc"), "%s lives there" % one["who"])
+		assert_true(Homes.of(one["home"])["folk"].any(func(who: Dictionary) -> bool: return who.get("sprite", "") == one["sprite"]) or one.has("npc"), "%s lives there" % one["name"])
 		assert_lte(one["lines"].size(), 4)
 		# What a home reads there itself would take E from it.
 		var mine := KeptThings.cells(one)
