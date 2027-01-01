@@ -104,7 +104,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_wait = LOOKS_S if _seen(who.cell) else QUICK_S
 	# They never stood still all morning: it waits for them at home after all.
-	if not over and at != "gives" and not Takings.morning(GameState):
+	if not over and at not in ["in", "gives"] and not Takings.morning(GameState):
 		leave(world)
 		_put_away()
 	match at:
