@@ -1,10 +1,12 @@
-"""The dog beside the hero, at its five ages: a puppy too small for its paws, a young dog all legs, a big farm dog, a guard dog with its scar and
-its studded collar, the crown's own mastiff under its mantle. Drawn with the beasts' forms (beasts.py), its heads by hand."""
+"""The dog beside the hero, at its five ages: a puppy too small for its paws, a young dog all legs, a big dog with an ear too many; then the hound of
+the old gate, which has two heads, and at last three: one keeps watch, one looks at you, one is asleep whatever happens, and a fire is banked along its
+back. Drawn with the beasts' forms (beasts.py), its heads by hand."""
 import numpy as np
 from beasts import Stage, bound, marked, trot
 from kit import *
 
-CELLS, COATS = (32, 48, 48, 72, 72), ('fawn', 'black', 'russet')
+CELLS, COATS = (32, 48, 48, 96, 96), ('fawn', 'black', 'russet')
+FLOOR = {32: 27, 48: 39, 96: 83}
 HAIR = {'fawn': ('sand', (4, 3, 2, 1)), 'black': ('jet', (3, 2, 1, 0)), 'russet': ('russet', (5, 4, 3, 2))}
 CHEST = {'russet': (.62, .1, .62, .8), 'black': (.72, -.06, .3, .46)}  # its white patch: across, down, wide, high, in depths of the chest
 # The letters of a head, and the matter and the tone the first of them has: its hair from dark to light, its muzzle, its ears, the blaze between its eyes.
@@ -16,7 +18,7 @@ LETTERS = {'fawn': {'12345': ('sand', 0), 'cbaA': ('cocoa', 0), 'fEe': ('cocoa',
 def dress(coat):
     k = {letter: C(ramp, first + n) for letters, (ramp, first) in LETTERS[coat].items() for n, letter in enumerate(letters)}
     black = coat == 'black'  # its eyes shine, or none would find them
-    return dict(k, k=INK, n=INK, N=C('jet', 3), m=C('russet', 1) if coat == 'russet' else INK, o=C('amber', 2 if black else 1), O=C('amber', 3) if black else INK,
+    return dict(k, k=INK, n=INK, N=C('jet', 3), y=(C('amber', 4), C('flame', 3)), m=C('russet', 1) if coat == 'russet' else INK, o=C('amber', 2 if black else 1), O=C('amber', 3) if black else INK,
                 w=C('ivory', 4), r=C('wine', 3), R=C('wine', 1), s={'fawn': C('madder', 2), 'black': C('silver', 2), 'russet': C('sand', 5)}[coat])
 
 
@@ -118,78 +120,97 @@ eEf34444333Eff.
             snarl=[(4, 4, 'k4'), (4, 5, 'ok'), (9, 4, '3k'), (9, 5, 'ko'), (10, 9, 'kkk'), (6, 10, '4bkkwwwk'), (6, 11, '4bkkkwkb'), (7, 12, 'bbbbbb')],
             bite=[(4, 4, 'k4'), (4, 5, 'ok'), (9, 4, '3k'), (9, 5, 'ko'), (6, 10, '4bwRRRRw'), (6, 11, '4bRRrrr '), (6, 12, '4bbwrrw'), (8, 13, 'bbbb')],
             glad=[(6, 11, '4bbRrrkb'), (7, 12, 'bbbbbb')])
-GUARD = faced('''
-....444444.......
-.ee44444433.ee...
-.eE444444333eEf..
-.fE4s444q333EEf..
-..444s44q3333f...
-..4kksk4q3kkk3...
-..444ok4q33ko3...
-..4444s44AAA33...
-..44444sAAAaaNNn.
-..44444Aaaaaannn.
-..4444baaaaaaaan.
-..4444bbaaabbmmm.
-...444bbbmmmmbbb.
-...3444bbmbbbbb..
-....333.bbbbbb...''', '''
-....4555443......
-.ee455544433.ee..
-.eE4554443433EeE.
-.fE4444443433EEf.
-..4444444343.ff..
-..344444433333...
-..334444333333Na.
-..23344433332aNn.
-..32233333322aan.
-..3322222233.aa..
-...333333332.....
-....3333332......
-.....22222.......''', (6, 8),
-              shut=[(3, 5, '444'), (10, 5, '333'), (3, 6, 'kkk'), (10, 6, 'kkk')],
-              meek=[(3, 5, '444'), (10, 5, '333')],
-              snarl=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (11, 6, 'ko'), (11, 10, 'kkk'), (7, 11, 'bbkkwwwkb'), (6, 12, 'bbkkkkwkbb'), (7, 13, 'bbbbbbbb')],
-              bite=[(3, 5, 'kk4'), (4, 6, 'ok'), (10, 5, '3kk'), (11, 6, 'ko'), (7, 11, 'bbwRRRRRw'), (6, 12, 'bbbRRrrrr'), (7, 13, 'bbwrrrw'), (8, 14, 'bbbbbb')],
-              glad=[(7, 12, 'bbRrrrkb'), (7, 13, 'bbbbbbbb')])
-ROYAL = faced('''
-.....444444.......
-..ee44444433ee....
-.eeE444444333eEE..
-eeEE44444q333EEff.
-eEEf4444qq3333Ef..
-eEEf4kkk4q3kkkEf..
-.Ef444ok4q33ko3f..
-.ff444444AAA33....
-..4444444AAAaaNNn.
-..444444Aaaaaannn.
-..444444baaaaaaan.
-..44444bbaaaabbmm.
-..44444bbbbmmmmbb.
-...3444bbbmbbbbb..
-....344cbbbbbbbb..
-.....33.cccc.cc...''', '''
-.....4555443......
-..ee455554443ee...
-.eeE4555444433Ee..
-eeEE4454443433EEf.
-eEEf4444443433EEf.
-eEEf4444443333Eff.
-.Ef34444443333fff.
-.ff3344443333aNN..
-...233444333aaNnn.
-...223343333aaan..
-...322333322.aa...
-....33222233......
-....33333333......
-.....333333.......
-......2222........''', (6, 8),
-              shut=[(5, 5, '444'), (11, 5, '333'), (5, 6, 'kkk'), (11, 6, 'kkk')],
-              meek=[(5, 5, '444'), (11, 5, '333')],
-              snarl=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (12, 6, 'ko'), (12, 10, 'kkk'), (8, 11, 'bbkkwwwkb'), (7, 12, 'bbkkkkwkkb'), (7, 13, 'bbbbbbbbb')],
-              bite=[(5, 5, 'kk4'), (6, 6, 'ok'), (11, 5, '3kk'), (12, 6, 'ko'), (8, 11, 'bbwRRRRRw'), (7, 12, 'bbbRRrrrrb'), (7, 13, 'bbbwrrrrw '), (7, 14, 'cbbbrrrb '), (9, 15, 'bbbbb')],
-              glad=[(8, 12, 'bbRrrrkb'), (7, 13, 'bbbbbbbbbb')])
-HEADS = (PUPPY, YOUNG, BIG, GUARD, ROYAL)
+# The hound's heads, each its own all its life, and never seen from behind: it has three to turn. This one keeps watch.
+WATCH = faced('''
+........45554............
+......ee45554443.........
+.....eeeE45554443........
+....eeEEEf4544kkk3.......
+...eeEEEEf444kyy4433.....
+..eeEEEEff4444444444433nn
+..eEEEEff44444444AAAAAnNn
+..EEEEff.4444444AAAAAaann
+..EEEEf..444444AAAAaaaaa.
+..fEEEf..344444Aaaaaaaab.
+..fEEff..34444baaaammmmm.
+...fff...334444bbmmbbbbb.
+..........33444bbbbbbbb..
+...........3333bbbbbb....''', '', (9, 11),
+              shut=[(14, 3, '444'), (13, 4, 'kkk4')],
+              glad=[(14, 10, 'baaakkkkkk'), (14, 11, '4bbrrrrbbb')],
+              snarl=[(13, 3, '4kkkk'), (17, 8, 'aakakak'), (14, 9, '4bbkwkwwkw'), (14, 10, '4bkkkkkkk '), (14, 11, '4bbkwkkwb ')],
+              bite=[(13, 3, '4kkkk'), (15, 9, 'bkwRRwRRw'), (14, 10, '4bkRRRRR  '), (14, 11, '4bkRRrr   '), (14, 12, '4bkkRrrrw '), (12, 13, '333bbkwrrwb'), (16, 14, 'bbbbbb')])
+# This one looks at you, whichever way it goes, and wears what it was given the first day.
+YOU = faced('''
+.......45554.......
+.....444555444.....
+..ee444455544433e..
+.eeE444455444433Ee.
+eeEE4kkk4q4kkk33EEe
+eEEf4kyk4q4kyk33EEf
+eEEf44k44q44k433fEf
+eEEf4444qqq44333EEf
+EEEf.44AAAAA433.fEf
+EEff.4AAnnnAAa3.fEf
+fEf..AAanNnaaa..ff.
+.ff..AaaanaaAb.....
+.....aaabmbaab.....
+.....baabmbaab.....
+......bbbbbbb......
+.......bbbbb.......''', '', (9, 11),
+            shut=[(5, 4, '444'), (11, 4, '443'), (5, 5, 'kkk'), (11, 5, 'kkk'), (6, 6, '4'), (12, 6, '4')],
+            meek=[(5, 4, '44k'), (11, 4, 'k44'), (7, 3, '4'), (5, 5, 'kky'), (11, 5, 'ykk'), (6, 6, '4'), (12, 6, '4')],
+            glad=[(5, 4, '4kk'), (11, 4, 'kk3'), (5, 5, 'k44k'), (10, 5, '4k44k'), (6, 6, '4'), (12, 6, '4'), (7, 13, 'krrrk'), (6, 14, 'bbrrrbb'), (8, 15, 'rrb')],
+            snarl=[(5, 3, 'kk4'), (11, 3, '4kk'), (4, 4, '4kkk4'), (10, 4, '4kkk'), (5, 12, 'akwkwkwka'), (5, 13, 'bbkkkkkbb')],
+            bite=[(5, 3, 'kk4'), (11, 3, '4kk'), (4, 4, '4kkk4'), (10, 4, '4kkk'), (5, 12, 'bkwRRRwkb'), (5, 13, 'bkRRRRRkb'), (5, 14, 'bbwrrrwbb'), (6, 15, 'bbbbbbb')])
+# And this one sleeps, whatever happens. Its ear doesn't.
+ASLEEP = '''
+....45554...........
+..4455544444........
+.445555444444.......
+44555444444444k.....
+44544444444kkk43....
+4444444444444444A...
+.44444444444444AAA..
+.344444444444AAAAA..
+..4444444444AAAAaaa.
+..3444444444AAAaaaaan
+...34444443.aaaaaannn
+....333333..baaaannNn
+............bbaaaannn
+............bbaaabn..
+.............bbmmbb..
+...............bbbb..''', (5, 5)
+EARS = ('''
+..ee....
+.eeeEe..
+.eeEEE..
+eeEEEEf.
+eEEEEEf.
+eEEEEEf.
+fEEEEff.
+fEEEEf..
+.fEEff..
+.fffff..
+..fff...''', (2, 4)), ('''
+........ee..
+......eeeeE.
+....eeeEEEE.
+..eeeEEEEEf.
+.eeEEEEEff..
+.eEEEEff....
+.fEEff......
+..fff.......''', (-3, 4)), ('''
+..eee.......
+.eeeEe......
+.eeEEEe.....
+.fEEEEEe....
+..fEEEEEe...
+...fEEEEEe..
+....fEEEEEe.
+.....ffEEEE.
+.......fff..''', (-4, -4))  # hanging, swinging, thrown up: a row, and where in its head's
+HEADS = (PUPPY, YOUNG, BIG)
 
 
 # ---------------------------------------------------------------- what it wears
@@ -234,36 +255,100 @@ def scarf(d, on, head):
 
 
 def bell(d, on, head):
-    """A broad red collar and a brass bell."""
-    m = ring(d, on, head, 2, 'madder', (3, 2, 1))
-    if m.any() and not d.away:
+    """A red collar with a brass bell, tight at the nape and slack at the throat: there is room in it for somebody else, and one of his ears is through already."""
+    s, c = d.s, d.s.c
+    snug, slack = band(d, on, head, 2), band(d, on, head, 4)
+    if not snug.any():
+        return
+    y, x = min(map(tuple, np.argwhere(snug)), key=lambda p: (p[1], p[0]))
+    m = (snug & (s.x < x + 4)) | (slack & ~snug & (s.x >= x + 3))
+    c.shade(grow(m) & ~m & on, -1)
+    c.fill(m, 'madder', 2)
+    c.fill(m & ~move(m, 1, 1), 'madder', 3)
+    c.fill(m & ~move(m, -1, -1), 'madder', 1)
+    s.hand |= m
+    flick = d.act == 'idle' and d.i == 2
+    s.map(x - 6, y - 7, EAR[flick], dict(dress(d.coat), i=C('skin' if d.coat != 'black' else 'wine', 1)), 1)
+    if not d.away:
         y, x = max(map(tuple, np.argwhere(m)), key=lambda p: (p[0], p[1]))
-        d.s.map(x - 1, y, ('gG', 'og'), {'g': C('amber', 3), 'G': C('amber', 4), 'o': C('amber', 2)}, 1)
+        s.map(x - 1, y, ('gG', 'og'), {'g': C('amber', 3), 'G': C('amber', 4), 'o': C('amber', 2)}, 1)
 
 
-def studs(d, on, head):
-    """Thick leather, iron studs in it: the wolves' teeth are what it is for."""
-    m = ring(d, on, head, 3, 'oxblood', (3, 2, 1))
-    for y, x in around(d, on, head)[1::4]:
-        for dx, dy, tone in ((0, 0, 4), (1, 0, 3), (0, 1, 2), (1, 1, 1)):
-            if m[min(y + dy, d.s.n - 1), min(x + dx, d.s.n - 1)]:
-                d.s.c.dot(x + dx, y + dy, C('silver', tone))
+EAR = ('ee.....', 'eEee...', 'eEiEe..', 'fEiiEe.', '.fEiiEe', '..fEiEE', '...fEEE', '....fEE'), ('...ee..', '..eEe..', '..eiEe.', '..eiEe.', '.feiiEe', '.feiiEe', '..feiEE', '...fEEE')  # laid back; up, at a noise
 
 
-def gold(d, on, head):
-    """The crown's gold round its neck."""
-    ring(d, on, head, 3, 'amber', (3, 3, 2))
-    s = d.s
-    for n, (y, x) in enumerate(around(d, on, head)):
-        s.c.dot(x, y, C('amber', 4 if n % 3 else 1))
+def kerchief(d, on, head):
+    """The scarf of its first day round the neck of the one that remembers it, a knot too short by now, and the old gate's key on it."""
+    s, c = d.s, d.s.c
+    m = band(d, on, head, 3) & ~band(d, on, head, 1) if d.away else band(d, on, head, 3)
+    if not m.any():
+        return
+    c.shade(grow(m) & ~m & on, -1)
+    c.fill(m, 'red', 2)
+    c.fill(m & ~move(m, 1, 1), 'red', 3)
+    c.fill(m & ~move(m, -1, -1), 'red', 1)
+    s.hand |= m
+    if not d.away and 'asleep' in d.k.heads:
+        y, x = max(map(tuple, np.argwhere(m)), key=lambda p: (p[0], -abs(p[1] - head.any(0).nonzero()[0].mean())))
+        s.map(x - 2, y, KEY, {'y': C('gilt', 3), 'Y': C('gilt', 4), 'o': C('gilt', 2), 'k': INK})
 
 
-def around(d, on, head):
-    """The middle of a broad collar, from its back to its throat, a pixel a step."""
-    ys, xs = np.nonzero(head)
-    cy, cx = ys.mean(), xs.mean()
-    mid = np.argwhere(band(d, on, head, 2) & ~band(d, on, head, 1))
-    return sorted(map(tuple, mid), key=lambda p: -np.arctan2(p[0] - cy, p[1] - cx) % (2 * np.pi), reverse=True)
+KEY = '.kkk.\nkyYyk\nkykyk\nkyyok\n.kYk.\n.kykk\n.kyyk\n.kykk\n.kyok\n..kk.'
+COALS = ((1.6, 2), (6.2, 1), (10, 2), (15, 2), (19.4, 1), (23.4, 2), (28, 1))  # those one sees: how far from its nape, how wide
+FLAMES = ((3.4, 3), (12, 4), (21.4, 3))  # where a flame stands over them: how far, how high it burns on a quiet evening
+
+
+def hearth(d):
+    """What is banked along its back: ash on top, in tufts, the coals under it, and the soot they leave on its coat. The flames over them are `lights`'."""
+    s, c, k, pts = d.s, d.s.c, d.k, d.back[::-1]  # from its nape to its tail
+    far = [0., *np.cumsum([np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])])]
+    on = lambda t: np.array([np.interp(t, far, [p[j] for p in pts]) for j in range(3)])
+
+    def up(t, off):
+        """A point `off` pixels off its back, `t` along it, and which way that is."""
+        (ux, uy, _), (x, y, r) = on(t + 2) - on(t - 2), on(t)
+        long = max(.1, np.hypot(ux, uy))
+        return x - uy / long * (r + off), y + ux / long * (r + off), -uy / long, ux / long
+
+    long, big = far[-1] + 1.5, k.hearth
+    thin = lambda t: min(1, .3 + (long - t) / 5) * big
+    soot = s.limb(*[(*up(t, -2 * big)[:2], 1.9 * thin(t)) for t in np.linspace(0, long, 14)]) & d.body
+    for t in np.arange(3, long - 2, 5.5):
+        x, y, nx, ny = up(t, -3 * big)
+        soot |= s.limb((x, y, 1.2 * big), (x - nx * 3.4 * big, y - ny * 3.4 * big, .5)) & d.body
+    c.shade(soot, -1)
+    ash = s.limb(*[(*up(t, .1)[:2], 1.5 * thin(t)) for t in np.linspace(0, long, 14)])
+    for t in np.arange(.5, long - 1, 3.8) if big == 1 else ():
+        x, y, nx, ny = up(t, .8)
+        ash |= s.limb((x, y, .9), (x + nx * 2 + ny * 1.8, y + ny * 2 - nx * 1.8, .5))
+    c.fill(ash, 'ash', 2)
+    c.fill(ash & ~move(ash, 1, 1), 'ash', 3)
+    c.fill(ash & ~move(ash, 0, -1), 'ash', 1)
+    s.hand |= ash | soot
+    for n, (t, wide) in enumerate(COALS):
+        if t > long - 1:
+            continue
+        (x, y, *_), (x1, y1, *_) = up(t, -big), up(t + wide, -big)
+        coal, beat = s.limb((x, y, .8 * big), (x1, y1, .8 * big)), (d.i + n) % 4 // 2
+        rim = grow(coal) & (ash | soot) & ~coal
+        for m, code in ((rim, C('ember', 2)), (coal, C('flame', beat + (d.act != 'fallen')))):
+            c.c, c.glow = np.where(m, code, c.c), np.where(m, code, c.glow)
+    d.flames = [(*up(t, .6)[:2], high, n) for n, (t, high) in enumerate(FLAMES) if big == 1 and t < long - 1]
+
+
+def lights(d):
+    """The flames on its back, over the line round it: they are light, not a thing. Low while it is at rest, out once it sleeps, up in a fight."""
+    more = {'sleep': -9, 'fallen': -9, 'sit': -.5, 'windup': 2, 'attack': 3, 'joy': 1}.get(d.act, 0)
+    c, back = d.s.c, {'walk': .5, 'attack': .6}.get(d.act, .2)
+    for x, y, high, n in d.flames:
+        beat = (d.i + n * 2) % 4
+        high = high + more + (0, 1, 2, 1)[beat]
+        for j in range(int(high)):
+            k = j / high
+            for dx in (-1, 0, 1) if k < .3 else (0, 1 - 2 * (beat > 1)) if k < .6 else (0,):
+                px, py = round(x + dx - back * j), round(y) - j
+                if 0 < px < d.s.n - 1 and py > 0 and not d.heads[py, px]:
+                    c.c[py, px] = c.glow[py, px] = C('flame', (3 if k < .3 else 2 if k < .6 else 1) - (dx != 0))
 
 
 BOSS = ('..Y..', '.YYy.', 'YYyyo', '.yyo.', '..o..')
@@ -297,9 +382,10 @@ def cloth(s, pts, boss):
 class Age:
     """A dog's measures. hip, sho, head: where they are; `round`: how thick at the hip, the waist, the chest; `neck`: at its root, at the head;
     `leg`: at its top, its joint, its foot; `paw`: its length; `reach`: how far it steps; `deep`: how much higher on the picture its far end stands;
-    `side`: its far legs, across and up; `z`: its size, the big dog's being 1; `spring`: how high it leaps for joy; `tail`: root to tip; `collar`,
-    `mantle`: what it wears."""
-    mantle = False
+    `side`: its far legs, across and up; `z`: its size, the big dog's being 1; `spring`: how high it leaps for joy; `tail`: root to tip; `collar`: what
+    it wears; `heads`: once it has more than one, {whose: where it is from the shoulder, where its neck starts from there, how thick it is at both ends};
+    `hearth`: how big a fire is banked along its back, 1 with flames over it."""
+    heads, hearth = {}, 0
 
     def __init__(self, **k):
         self.__dict__.update(k)
@@ -315,14 +401,14 @@ AGES = (
     Age(hip=(-7.6, 10.6), sho=(3, 10.6), head=(6.4, 14.6), round=(3.6, 3.2, 4.4), neck=(3.6, 3.1),
         leg=(1.9, 1.35, 1.2), paw=1.4, reach=1.15, deep=2, side=(2.2, 2), z=1., spring=3.4, collar=bell,
         tail=((-10.2, 12.6, 1.3), (-12.8, 11.2, 1.5), (-15.2, 11, 1.3), (-17, 12.8, .8))),
-    Age(hip=(-9.6, 12.4), sho=(3.8, 13), head=(9, 15.6), round=(3.9, 3.8, 5.8), neck=(5, 4.5),
-        leg=(2.4, 1.7, 1.45), paw=1.6, reach=1.25, deep=2, side=(2.6, 2), z=1.1, spring=2.4, collar=studs,
-        tail=((-12.8, 14.2, 1.4), (-15.8, 13.4, 1.6), (-18.6, 12, 1.3))),
-    Age(hip=(-11.6, 12.7), sho=(3.8, 12.4), head=(8.8, 17.6), round=(4.7, 4.2, 5.8), neck=(5.2, 4.6),
-        leg=(2.8, 1.95, 1.7), paw=1.9, reach=1.5, deep=2.4, side=(3, 2.2), z=1.25, spring=2, collar=gold, mantle=True,
-        tail=((-15.6, 14.6, 1.7), (-19, 13.6, 1.9), (-22, 11, 1.6), (-24, 9.8, .9))),
+    Age(hip=(-12.4, 16.4), sho=(4, 17.2), head=(16, 31), round=(4.7, 4, 6.6), leg=(2.8, 2, 1.7), paw=1.9, reach=1.25, deep=2.2, side=(3, 2.1), z=1.3, spring=2.4,
+        tail=((-16, 18.6, 1.7), (-20, 21, 2), (-22.6, 25.8, 1.7), (-22.8, 30.6, .9)), hearth=.55,
+        heads={'watch': ((12.4, 15), (2, 2), (5.4, 4.2)), 'you': ((-3, 12.6), (-1, 2), (5.8, 4.6))}),
+    Age(hip=(-16, 20), sho=(5, 21), head=(17, 40), round=(5.4, 4.6, 8), leg=(3.3, 2.3, 1.9), paw=2.2, reach=1.5, deep=2.6, side=(3.4, 2.4), z=1.5, spring=2,
+        tail=((-20, 22.6, 2), (-24.4, 27, 2.3), (-25.6, 33.4, 2), (-22.6, 39, 1)), hearth=1,
+        heads={'watch': ((15, 19.4), (2, 2), (6.4, 4.4)), 'you': ((-3.4, 16.4), (-1, 2), (6.6, 4.8)), 'asleep': ((13.4, 3), (4, 1), (6.4, 5))}),
 )
-STRIDES = (4.75, 5, 5, 5.25, 6)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
+STRIDES = (4.75, 5, 5, 5.5, 6.5)  # none under 4.75: at the hero's own pace its feet would slide (Gait.MAX_FPS)
 
 
 def by(at, dx=0., dy=0.):
@@ -385,6 +471,28 @@ def pose(k, age, act, i):
     return p
 
 
+def tipped(rows, by):
+    """A head tipped to one side: what is right of its middle up by `by` pixels at its end, what is left of it down."""
+    if not by:
+        return rows
+    art = [r for r in rows.split('\n') if r.strip()]
+    wide, deep = max(map(len, art)), abs(by)
+    art = ['.' * wide] * deep + [r.ljust(wide, '.') for r in art] + ['.' * wide] * deep
+    off = [round((x - (wide - 1) / 2) / (wide / 2) * by) for x in range(wide)]
+    return '\n'.join(''.join(art[y + off[x]][x] if 0 <= y + off[x] < len(art) else '.' for x in range(wide)) for y in range(len(art)))
+
+
+def mood(whose, act, i, face):
+    """What one of its heads is at: its face, its tilt (or how its ear flies, for the one asleep), how far it is moved, and how much of the pose it follows."""
+    if whose == 'asleep':
+        ear = (0, 1, 2, 0, 1, 2)[i] if act == 'walk' else (2, 2, 1)[i] if act == 'attack' else (0, 2, 2, 1)[i] if act == 'joy' else 0
+        sinks = (0, -1, -2, -1)[i] if act == 'sit' else (0, 0, 1, 1)[i] if act == 'idle' else (1, 0, -1, 1, 0, -1)[i] if act == 'walk' else 0
+        return face, ear, (0, sinks), .5
+    if whose == 'watch':
+        return face, (0, 0, 2, 2)[i] if act == 'sit' else 0, (0, (0, 0, 1, 1)[i] if act in ('sit', 'idle') else 0), 1
+    return face, (0, 2, 2, 0)[i] if act == 'sit' else 0, (0, (0, 1, 1, 0)[i] if act in ('sit', 'idle') else 0), .8
+
+
 class Dog:
     """One frame of it: its stage, its matter, and where a point of the pose falls."""
 
@@ -392,7 +500,7 @@ class Dog:
         self.s, self.k, self.p, self.coat, self.away = s, k, p, coat, row == 1
         self.ramp, self.tone = HAIR[coat]
         self.fore, self.hind = (k.deep + .6, 0) if self.away else (0, k.deep)
-        self.body = np.zeros((s.n, s.n), bool)
+        self.body = self.heads = np.zeros((s.n, s.n), bool)
 
     def x(self, x):
         return self.s.mid + x + self.p.dx
@@ -436,10 +544,12 @@ class Dog:
         self.form(self.body)
 
     def dressed(self):
-        if self.k.mantle:
-            cloth(self.s, self.back, self.act not in ('sit', 'sleep', 'fallen'))
+        if self.k.hearth:
+            hearth(self)
 
     def head(self):
+        if self.k.heads:
+            return self.pack()
         s, k, z = self.s, self.k, self.k.z
         nx, ny = self.x(self.p.head[0]), self.y(self.p.head[1] + self.fore * .8)
         sx, sy = self.x(self.p.sho[0]), self.y(self.p.sho[1] + self.fore * .6)
@@ -458,7 +568,47 @@ class Dog:
         s.map(nx - ax, ny - ay, rows, dress(self.coat), 1)
 
     def collar(self):
-        self.k.collar(self, self.neck | self.body, self.skull)
+        if not self.k.heads:
+            self.k.collar(self, self.neck | self.body, self.skull)
+
+    def pack(self):
+        """Its heads, the farthest from us first, each on a neck of its own out of the one chest and at its own business (`mood`)."""
+        k, p = self.k, self.p
+        sx, sy = self.x(p.sho[0]), self.y(p.sho[1] + self.fore * .6)
+        gone = [p.head[j] - k.head[j] - p.sho[j] + k.sho[j] for j in (0, 1)]
+        for whose in ('asleep', 'watch', 'you') if self.away else ('watch', 'you', 'asleep'):
+            if whose in k.heads:
+                (x, y), root, (thick, thin) = k.heads[whose]
+                if self.away and whose != 'asleep':
+                    x, y = x - 3, y - 2.4  # their necks go from us
+                face, turn, (dx, dy), follows = mood(whose, self.act, self.i, p.face)
+                self.one(whose, (sx + root[0], sy - root[1], thick), (sx + x + dx + gone[0] * follows, sy - y - dy - gone[1] * follows), thin, face, turn)
+
+    def one(self, whose, root, at, thin, face='calm', turn=0):
+        """One of its heads, where its neck ends, and that neck. `turn`: how far it is tipped, or how the ear of the one asleep flies."""
+        s, (a, b, c), (nx, ny) = self.s, self.tone[1:], at
+        bend = (((root[0] + nx) / 2 + 1, min(root[1], ny) - 1.5, thin),) if whose == 'asleep' else ()
+        n = s.limb(root, *bend, (nx, ny, thin))
+        s.c.shade(grow(n) & ~n & ~self.body, -1)
+        s.form(n, self.ramp, (a, a, b, c), (.25, .55, .85), 0)
+        if whose == 'you' and not self.away and self.coat in CHEST:
+            across, down, wide, high = (q * self.k.round[2] for q in CHEST[self.coat])
+            self.white((self.body | n) & s.blob(root[0] + across, root[1] + down, wide, high))
+        if whose == 'asleep':
+            rows, (ax, ay) = ASLEEP
+            parts = [(rows.replace('k', '4') if self.away else rows, 0, 0), *((lobe, *off) for lobe, off in EARS[turn:turn + 1])]
+        else:
+            heads = WATCH if whose == 'watch' else YOU
+            rows, (ax, ay) = heads[face if face in heads else 'calm']
+            parts = [(tipped(rows, turn), 0, -turn)]
+        for rows, dx, dy in parts:
+            x, y, rows = round(nx - ax) + dx, round(ny - ay) + dy, [r for r in rows.split('\n') if r.strip()]
+            own = Cel(s.n, s.n)
+            own.map(x, y, rows, dress(self.coat))
+            if whose == 'you':
+                kerchief(self, n, own.a)
+            s.map(x, y, rows, dress(self.coat), 1)
+            self.heads = self.heads | own.a | n
 
 
 # ---------------------------------------------------------------- what it does
@@ -548,6 +698,19 @@ def curled(d, i):
         d.dressed()
         d.form(s.blob(X(-w * .9), Y(rh * .95), rh * 1.1, rh * .95), (.14, .6, .88))
 
+    if k.heads:  # all of it but one: that one watches over the others
+        chest = X(w * .7), Y(rc * 1.1 + up)
+        at = {'watch': (X(w * .9 + 3 * z), Y(rc * 2 + 7 * z + up * .5)), 'you': (X(w * .34), Y(5.4 if not d.away else rc * 2)), 'asleep': (X(w * 1.06), Y(10))}
+        order = [(one, at[one], 'calm' if one == 'watch' else 'shut') for one in ('watch', 'asleep', 'you') if one in k.heads]
+        if d.away:
+            [d.one(one, (*chest, rc * .6), to, k.heads[one][2][1], face) for one, to, face in order]
+            ring_(), d.tail([(-w - rh * .9, 1.6 * z, .9 * k.tail[0][2]), (-w * .7, .7, k.tail[1][2]), (-w * .1, .6, k.tail[1][2] * .8)])
+        else:
+            d.one('watch', (*chest, rc * .7), at['watch'], k.heads['watch'][2][1])
+            ring_()
+            d.tail([(-w - rh * .8, 1.4 * z, .9 * k.tail[0][2]), (-w * .6, .6, k.tail[1][2]), (-w * .1, .6, k.tail[1][2] * .8)])
+            [d.one(one, (*chest, 4 * z), to, 3 * z, face) for one, to, face in order[1:]]
+        return
     rows, (ax, ay) = HEADS[AGES.index(k)]['back' if d.away else 'shut']
     below = len([r for r in rows.split('\n') if r.strip()]) - 1 - ay
     if d.away:
@@ -569,8 +732,10 @@ def fallen(d):
     rh, rw, rc = k.round
     X, Y = d.x, d.y
     hx, sx = k.hip[0] + .6 * z, k.sho[0] - .4 * z
-    rows, (ax, ay) = HEADS[AGES.index(k)]['back' if d.away else 'meek']
-    below = len([r for r in rows.split('\n') if r.strip()]) - 1 - ay
+    below = 0
+    if not k.heads:
+        rows, (_, ay) = HEADS[AGES.index(k)]['back' if d.away else 'meek']
+        below = len([r for r in rows.split('\n') if r.strip()]) - 1 - ay
     e = k.leg[2]
     d.p.sho, d.p.head = (sx, rc * .8), (k.head[0] + 1.2 * z, below + (0 if not d.away else 1.4 * z))
 
@@ -589,10 +754,22 @@ def fallen(d):
         t = k.tail[1][2]
         d.tail([(hx - rh * .8, 1.6 * z + d.hind * .4, t * .8), (hx - rh * 1.6, .8 + d.hind * .4, t), (hx - rh * 1.6 - 2.6 * z, .6 + d.hind * .4, t * .8)])
 
+    def heads():
+        """The one that watches has its chin on the one that sleeps, which has noticed nothing; the one that looks at you still does."""
+        if not k.heads:
+            return d.head()
+        high = d.fore * .8
+        three = 'asleep' in k.heads
+        at = {'watch': (sx + 8 * z, (17 if three else 4) + high), 'asleep': (sx + 7 * z, 10 + high), 'you': (sx - 1 * z, 5 + high + (5 * z if d.away else 0))}
+        for one in ('watch', 'asleep', 'you'):
+            if one in k.heads:
+                x, y = at[one]
+                d.one(one, (X(sx + 1), Y(rc * .9 + high), 4 * z), (X(x), Y(y)), k.heads[one][2][1], 'meek')
+
     if d.away:
-        d.head(), paws(True), paws(False), trunk(), d.collar(), d.dressed(), haunch(), tail()
+        heads(), paws(True), paws(False), trunk(), d.collar(), d.dressed(), haunch(), tail()
     else:
-        tail(), paws(True), trunk(), d.dressed(), haunch(), paws(False), d.head()
+        tail(), paws(True), trunk(), d.dressed(), haunch(), paws(False), heads()
 
 
 def beside(m):
@@ -602,9 +779,9 @@ def beside(m):
 
 def draw(row, act, i, age, coat):
     n, k = CELLS[age], AGES[age]
-    s = Stage(n, {32: 27, 48: 39, 72: 61}[n])
+    s = Stage(n, FLOOR[n])
     d = Dog(s, row, k, pose(k, age, act, i) if act not in ('sit', 'sleep', 'fallen') else Pose(k), coat)
-    d.act, d.i = act, i
+    d.act, d.i, d.flames = act, i, ()
     if act == 'sit':
         seated(d, i)
     elif act == 'sleep':
@@ -618,6 +795,7 @@ def draw(row, act, i, age, coat):
     if coat == 'black':  # a line of light on whatever of it looks up: it must be seen by night too
         c.c = np.where(c.a & ~move(c.a, 0, 1) & (c.c // 8 == RAMP['jet']) & (c.c % 8 > 0), C('jet', 4), c.c)
     c = s.done()
+    lights(d)
     for _ in range(2):  # nor a bright one between a leg and the tail, nor a nick in the line of its back
         c.c = np.where(~c.a & (beside(c.a) > 2), INK, c.c)
     return c

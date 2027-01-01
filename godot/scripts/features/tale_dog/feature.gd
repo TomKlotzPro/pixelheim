@@ -57,7 +57,8 @@ func every_second(world: World) -> void:
 	if told or _stands() in ["den", "coats", "tell"]:
 		_make_den(world)
 	var dog := _dog(world)
-	if dog == null or is_instance_valid(_run):
+	# (Unmarked, somebody else has him: Bram's flock.)
+	if dog == null or dog.unmarked or is_instance_valid(_run):
 		return
 	if _stands() == "home" and not is_instance_valid(_heel):
 		# Out of a house he was left before, he is by the door.

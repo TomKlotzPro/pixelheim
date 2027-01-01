@@ -5,6 +5,13 @@ extends "res://test/pet_case.gd"
 ## each of its tricks. A kind's own are in test_pet_<kind>.gd.
 
 
+class HeardFx extends QuietFx:
+	var said: Array[String] = []
+
+	func float_text(text: String, _at: Vector2, _color: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
+		said.append(text)
+
+
 func test_it_fights_as_its_age_says_and_never_worse_as_it_grows() -> void:
 	for row: Dictionary in Pets.data()["kinds"]:
 		var was := {"health": 0.0, "blow": 0.0, "draws": 0}
@@ -138,6 +145,25 @@ func test_it_keeps_its_place_when_the_hero_leans_on_a_wall() -> void:
 	assert_gt(leant, 5)
 
 
+## Nowhere about the hero is there room for one so large: it comes right behind
+## them and stands there, never walking on the spot.
+func test_one_too_large_for_the_place_still_comes_to_a_stand() -> void:
+	var pet := _beside("dog", Pets.AGES - 1)
+	(_world.foes as SomeFoes).fighting = false
+	var map := MapData.load_by_id("overworld")
+	_world.map = map
+	for at in map.size.x * map.size.y:
+		var cell := Vector2i(at % map.size.x, at / map.size.x)
+		_hero.global_position = Packs.middle(cell)
+		if map.is_walkable(cell) and is_equal_approx(pet._place(_hero.global_position).distance_to(_hero.global_position), Pet.TOES):
+			break
+	pet.global_position = _hero.global_position + Vector2(-Pet.TOES, 0)
+	for step in 120:
+		pet._follow(TICK)
+	assert_almost_eq(pet.global_position.distance_to(_hero.global_position), Pet.TOES, 2.5)
+	assert_string_starts_with(pet.sprite.animation, "idle")
+
+
 ## A person a step off, or a board at hand, has E before a pat.
 func test_e_is_for_somebody_near_before_their_animal() -> void:
 	var pet := _beside("cat", 0)
@@ -157,3 +183,73 @@ func test_e_is_for_somebody_near_before_their_animal() -> void:
 	_hero.add_sibling(by)
 	by.position = _hero.position + Vector2(0, 2.0 * MapView.TILE)
 	assert_false(e.for_pet(), "somebody two steps off")
+
+
+func _open_ground() -> void:
+	_world.map = MapData.new()
+	for y in 20:
+		for x in 20:
+			_world.map.grid[Vector2i(x, y)] = "grass"
+	_hero.global_position = Packs.middle(Vector2i(10, 10))
+
+
+## What is asked of it on its page (AnimalScreen). To keep back: it is at nobody
+## and nobody is at it, and it holds itself behind the hero.
+func test_asked_to_keep_back_it_is_out_of_the_fight() -> void:
+	var pet := _beside("dog", 4)
+	_open_ground()
+	var foe := _foe(Vector2(20, 0))
+	pet.hero_fights(1, foe)
+	assert_eq(pet._pick_foe(), foe, "its nature")
+	Pets.ask(GameState.settlement, "dog", Pets.BACK)
+	assert_null(pet._pick_foe())
+	assert_false(Fought.up(pet), "nobody's to strike")
+	assert_false(pet.minded())
+	GameState.hero.hp = 1
+	assert_false(pet.steps_in(50), "not even then")
+	var post := pet._asked_to(_hero.global_position)
+	assert_lt(post.x, _hero.global_position.x, "behind them")
+	assert_gt(post.distance_to(_hero.global_position), pet.near)
+	pet._bristle()
+	assert_eq(pet.doing(), "sit")
+
+
+## To stay close: only those about the hero, and between the two.
+func test_asked_to_stay_close_it_fights_who_comes_near() -> void:
+	var pet := _beside("cat", 2)
+	_open_ground()
+	Pets.ask(GameState.settlement, "cat", Pets.CLOSE)
+	var foe := _foe(Vector2(Pet.RING + 20.0, 0))
+	pet.hero_fights(1, foe)
+	assert_null(pet._pick_foe(), "too far off for it")
+	assert_between(pet._asked_to(_hero.global_position).x, _hero.global_position.x + 1.0, foe.global_position.x - 1.0, "in between")
+	foe.global_position = _hero.global_position + Vector2(20, 0)
+	assert_eq(pet._pick_foe(), foe)
+
+
+## A treat given on its page is in the one that walks: as hale as it was.
+func test_what_it_is_given_it_has_at_once() -> void:
+	var pet := _beside("dog", 2)
+	var most := pet.most()
+	pet.hp = most / 2
+	for nth in Pets.MOST:
+		Pets.give(GameState.settlement, "dog", "coat")
+	pet.heed()
+	assert_almost_eq(float(pet.most()), most * 1.24, 1.0)
+	assert_almost_eq(pet.share(), 0.5, 0.05)
+
+
+## Said over its head; the one it grows with has a scene to itself.
+func test_a_level_it_gains_is_said_once() -> void:
+	var pet := _beside("dog")
+	var heard: HeardFx = autofree(HeardFx.new())
+	_world.fx = heard
+	pet._tell_level()
+	assert_eq(heard.said.size(), 0)
+	Pets.earn(GameState.settlement, HeroState.xp_to_next_for(1))
+	pet._tell_level()
+	pet._tell_level()
+	assert_eq(heard.said, ["Biscuit, level 2"] as Array[String])
+	Pets.earn(GameState.settlement, _xp_of(1))
+	pet._tell_level()
+	assert_eq(heard.said.size(), 1)

@@ -333,11 +333,9 @@ func craft(grade: int) -> void:
 
 ## A superb one may have a name, and is as good without.
 func _ask_name() -> void:
-	field = PetsScreen.writing("", UiStyle.LAMP)
+	field = PetsScreen.name_field("", Rect2(Vector2(113, 161) * PX, Vector2(200, 13) * PX))
 	field.placeholder_text = Text.t("Does it have a name?")
 	field.add_theme_color_override("font_placeholder_color", Color(UiStyle.FADED, 0.8))
-	field.position = Vector2(113, 161) * PX
-	field.size = Vector2(200, 13) * PX
 	field.text_submitted.connect(func(_text: String) -> void: _named())
 	words.add_child(field)
 	field.grab_focus()

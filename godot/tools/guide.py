@@ -17,8 +17,8 @@ REPO = Path(__file__).resolve().parent.parent.parent
 PAGES = REPO / ".claude/skills/pixelheim-godot"
 CAPS = {
     "SKILL.md": 1720, "art.md": 3600, "land.md": 2700, "ui.md": 4500, "world.md": 4500, "story.md": 2500, "verify.md": 2300,
-    "perf.md": 2500, "realm.md": 1100, "pets.md": 760, "skills.md": 700, "saves.md": 1100, "playtest.md": 1300, "hand.md": 900, "release.md": 800, "town.md": 850,
-    "chapters.md": 900, "year.md": 500, "homes.md": 500, "tales.md": 800, "rise.md": 420,
+    "perf.md": 2500, "realm.md": 1100, "pets.md": 900, "skills.md": 700, "saves.md": 1100, "playtest.md": 1300, "hand.md": 900, "release.md": 800, "town.md": 900,
+    "chapters.md": 900, "year.md": 500, "homes.md": 500, "tales.md": 800, "rise.md": 680,
 }
 LINE = 70
 # Where a name may live, and what is read there.

@@ -23,6 +23,10 @@ const SMALL := 2
 ## No animal grown up is drawn taller than the room over the straw.
 const ROOM := 78.0
 const AGES_WIDE := 178.0
+## Its name's middle: over the little ones, the grown ones rise as high as it.
+const NAME_AT := 59.0
+## A head in its row, in the animal's own pixels.
+const HEAD := Vector2(24, 22)
 const BASKET := "basket"
 
 var step := KIND
@@ -237,9 +241,7 @@ func _take(id: String) -> String:
 ## The name over the straw turned into a field, the letters it had chosen, so
 ## the first typed takes their place. Enter keeps what is written.
 func _write() -> String:
-	field = writing(called, UiStyle.LAMP)
-	field.position = Vector2(20, 116) * Book.PX
-	field.size = Vector2(182, 14) * Book.PX
+	field = name_field(called, Rect2(Vector2(NAME_AT - 55, 116) * Book.PX, Vector2(110, 14) * Book.PX))
 	field.text_submitted.connect(func(_text: String) -> void: _written())
 	field.focus_exited.connect(_written)
 	book.add_child(field)
@@ -248,22 +250,30 @@ func _write() -> String:
 	return ""
 
 
-## A line of the page to write a name on, in `ink`.
-static func writing(text: String, ink: Color) -> LineEdit:
-	var line := LineEdit.new()
-	line.max_length = Pets.NAME_MOST
-	line.text = text
-	line.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.context_menu_enabled = false
+## An animal's name as it is written, in the box `room` (AnimalScreen's too).
+static func name_field(called_now: String, room: Rect2) -> LineEdit:
+	var out := LineEdit.new()
+	out.max_length = Pets.NAME_MOST
+	out.text = called_now
+	out.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	out.context_menu_enabled = false
 	for state: String in ["normal", "focus", "read_only"]:
-		line.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	line.add_theme_font_override("font", UiStyle.bold_font(true))
-	line.add_theme_font_size_override("font_size", 26)
-	line.add_theme_color_override("font_color", ink)
-	line.add_theme_color_override("font_selected_color", ink)
-	line.add_theme_color_override("caret_color", ink)
-	line.add_theme_color_override("selection_color", Color(ink, 0.18))
-	return line
+		out.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	out.add_theme_font_override("font", UiStyle.bold_font(true))
+	out.add_theme_font_size_override("font_size", 26)
+	for color: String in ["font_color", "font_selected_color", "caret_color"]:
+		out.add_theme_color_override(color, UiStyle.LAMP)
+	out.add_theme_color_override("selection_color", Color(UiStyle.LAMP, 0.18))
+	out.position = room.position
+	out.size = room.size
+	# A LineEdit keeps Esc to itself and only stops writing, and the next E then
+	# wrote what was left in it: here Esc gives back the name it had.
+	out.gui_input.connect(func(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_cancel"):
+			out.accept_event()
+			out.text = called_now
+			out.release_focus())
+	return out
 
 
 ## What was written is its name; nothing at all leaves it the one it had.
@@ -284,7 +294,7 @@ func _written() -> void:
 
 func _command(event: InputEvent) -> Callable:
 	if field != null:
-		# The keys write; what reaches here (a pad's E, Esc) keeps the name.
+		# The keys write; what reaches here (a pad's E) keeps the name.
 		return _written if event.is_action_pressed("interact") or _closes_on(event) else Callable()
 	if step != KIND and _closes_on(event):
 		return _back
@@ -334,15 +344,16 @@ func _show_view() -> void:
 		return
 	var art := Pets.sheet(one["id"], one["age"], one["coat"])
 	var said := FigureArt.about(art["sheet"])
-	_live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", minf(ALIVE, floorf(ROOM * Book.PX / float(said["body"][3]))))
+	var alive := _live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", ALIVE if tab == LITTLE else close_on(one["id"], one["coat"]))
+	Pet.script_of(one["id"]).adorn(alive, one["age"], one["coat"])
 	if one["name"] != "" and field == null:
-		on.add_child(Book.line(one["name"], Vector2(AGES_AT.x, 122), 26, UiStyle.INK, true, "center"))
+		on.add_child(Book.line(one["name"], Vector2(NAME_AT, 122), 26, UiStyle.INK, true, "center"))
 	_ages(on, one)
 
 
 ## `frames` playing on the straw, its foot on `ON_STRAW`; still with Reduce
 ## motion.
-func _live(on: Control, frames: SpriteFrames, foot: Vector2, does: String, large := ALIVE) -> void:
+func _live(on: Control, frames: SpriteFrames, foot: Vector2, does: String, large := ALIVE) -> AnimatedSprite2D:
 	var alive := AnimatedSprite2D.new()
 	alive.name = "alive"
 	alive.sprite_frames = frames
@@ -355,6 +366,7 @@ func _live(on: Control, frames: SpriteFrames, foot: Vector2, does: String, large
 	if not GameState.settings.reduce_motion:
 		alive.play()
 	on.add_child(alive)
+	return alive
 
 
 ## Its five ages in a row, closer together where they are wide: what it is and
@@ -363,7 +375,7 @@ func _ages(on: Control, one: Dictionary) -> void:
 	var pictures: Array[Texture2D] = []
 	var wide := 0.0
 	for age in Pets.AGES:
-		pictures.append(_body(one["id"], age, one["coat"]))
+		pictures.append(body_of(one["id"], age, one["coat"]))
 		wide += pictures[-1].get_width()
 	var gap := minf(8.0, (AGES_WIDE * Book.PX / SMALL - wide) / (Pets.AGES - 1.0))
 	var x := AGES_AT.x * Book.PX - (wide + gap * (Pets.AGES - 1)) * SMALL / 2.0
@@ -376,16 +388,29 @@ func _ages(on: Control, one: Dictionary) -> void:
 		x += (picture.get_width() + gap) * SMALL
 
 
-## `id` at `age` standing, cut to what is drawn of it.
-static func _body(id: String, age: int, coat_id: String) -> Texture2D:
+## How close `id` is drawn on its straw, its five ages alike, so that it grows
+## there as it does out in the world: as close as the whole of its last one has
+## room for under the rafters.
+static func close_on(id: String, coat_id: String) -> float:
+	var art := Pets.sheet(id, Pets.AGES - 1, coat_id)
+	var frames := Figures.frames(art)
+	var tall := FigureArt.GROUND - Ink.crown(frames, [Figures.pick(frames, "idle", "down")], Vector2(0, Figures.lift(art)))
+	return clampf(floorf(ROOM * Book.PX / tall), 1.0, ALIVE)
+
+
+## `id` at `age` standing, cut to what is drawn of it; `faced`, to its face,
+## where its sheet knows something that stands over it (a bear's boughs).
+static func body_of(id: String, age: int, coat_id: String, faced := false) -> Texture2D:
 	var art := Pets.sheet(id, age, coat_id)
 	var frames := Figures.frames(art)
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
-	return Ink.part(whole, Rect2(Ink.used(whole)))
+	var face: Array = FigureArt.about(art["sheet"]).get("face", [])
+	return Ink.part(whole, Rect2(Vector2(face[0], face[1]), HEAD) if faced and not face.is_empty() else Rect2(Ink.used(whole)))
 
 
-## Its head, for its row: whole while it is little.
+## Its head, for its row: whole while it is little. From its ears down: a tail
+## may rise higher behind.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
-	var body := _body(id, age, coat_id)
-	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
-	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, 0), size))
+	var body := body_of(id, age, coat_id, true)
+	var size := Vector2(minf(HEAD.x, body.get_width()), minf(HEAD.y, body.get_height()))
+	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, minf(Pet.ears(body, int(size.x)), body.get_height() - size.y)), size))

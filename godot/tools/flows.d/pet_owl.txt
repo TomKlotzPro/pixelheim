@@ -1,5 +1,7 @@
 # The owl's flows (scripts/features/pet/kinds/owl.gd), a line each as in
 # flows.txt: it flies after the hero and settles on the fence they stop by, and
-# falls on foes and is up again through a whole fight.
+# falls on foes and is up again through a whole fight; and it grows into its last
+# age on the page that shows it.
 pet-owl-perches | --map town --at 75,19 --pet owl:2:brown:Hazel --walk l,r --wait 5 | map=town pet=owl:2:up:100%:[12]\.\d:sit | town
 pet-owl-dives | --map overworld --at 83,50 --role warrior --level 17 --pet owl:3:snowy:Flurry fight kill hurt pack --foe boneknight | map=overworld pet=owl:3:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
+pet-owl-grows | --map town --at 40,27 --pet owl:3:brown:Hazel petgrows --wait 6 | pet=owl:4:up:100%:\d\.\d:\w+ | town

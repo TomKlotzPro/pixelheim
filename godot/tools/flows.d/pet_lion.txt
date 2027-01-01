@@ -1,8 +1,8 @@
 # The hero's lion's flows (scripts/features/pet/kinds/lion.gd), a line each as
 # in pet.txt. It stands at the foe the hero strikes, and what its pride and
-# the hunt together add to their blows counts as its own (pethelped=); the
-# lion of the throne, the hero at rest in their castle's hall, sits up at the
-# foot of it, where a young one falls asleep.
+# the hunt together add to their blows counts as its own (pethelped=); a grown
+# one, the hero at rest in their castle's hall, sits up at the foot of the
+# throne, where a young one falls asleep.
 pet-lion-fights | --map overworld --at 70,40 --role warrior --level 8 --pet lion:1:sand:Barley fight kill hurt pack --foe orc | map=overworld pet=lion:1:up:\d+%:\d\.\d:\w+ pethelped=[123]\d%:falls0 | combat
 pet-lion-roars | --map overworld --at 83,50 --role warrior --level 21 --pet lion:4:dark:Molasses fight hurt pack --foe troll --wait 2 | map=overworld pet=lion:4:up:\d+%:\d\.\d:\w+ | combat
 pet-lion-throne | --map town_house --improved all --house-tier 4 --town-tier 4 --level 21 --at 24,8 --pet lion:4:sand:Barley --wait 12 | map=town_house pet=lion:4:up:100%:\d\.\d:sit | rooms town

@@ -169,6 +169,13 @@ func test_nothing_is_lost_in_a_save() -> void:
 	assert_eq(PostState.from_dict({}).loads, {}, "a save from before")
 
 
+## A load a later version has no more: its save still loads, without it.
+func test_a_load_nobody_knows_any_more_is_forgotten() -> void:
+	var post := PostState.from_dict({"loads": {"out": {"a_moon": {"hurt": 0, "since": 1}, "cake": {"hurt": 0, "since": 1}}, "gone": {"a_moon": 2}, "stands": {"a_moon": {"day": 1, "hurt": 0, "at": {"mapId": "town", "x": 1, "y": 1}}}}})
+	assert_eq(Loads.out(post).keys(), ["cake"])
+	assert_true(post.loads["gone"].is_empty() and post.loads["stands"].is_empty())
+
+
 ## At every age the day's three stand on open ground one can walk up to, in nobody's place.
 func test_the_three_have_their_places_by_the_box() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
@@ -181,3 +188,5 @@ func test_the_three_have_their_places_by_the_box() -> void:
 			assert_true(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.is_walkable(at + side)), "age %d: %s, from beside it" % [age, at])
 			assert_ne(at, Post.box_cell())
 			assert_false(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.portals.has(at + side)), "age %d: %s is no doorstep" % [age, at])
+			# The post house opens with the post's own roads, whatever the age: out of it, one stands here.
+			assert_ne(at, Vector2i(45, 21), "%s is the post house's doorstep" % at)

@@ -31,7 +31,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	_took = Share.take(GameState)
 	PurseThings.lay(world.view)
 	Sound.play("coin_gain")
-	world.fx.float_text(Text.t("+%d gold") % _took, world.player.global_position + Player.OVER, UiStyle.GOLD, true, world.player)
+	world.fx.show_gains({"gold": _took}, world.player.global_position + WorldFx.OVER_HERO)
 	world.messages.flash(Share.label(GameState))
 	return true
 

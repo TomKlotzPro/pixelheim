@@ -228,10 +228,12 @@ func _look(delta: float) -> void:
 
 
 ## The hero's corner thins while the hero stands behind it, at the foot of a
-## map's west side.
+## map's west side, and their animal's medallion with it.
 func _stand_aside(delta: float) -> void:
-	var behind: bool = dock.world.player != null and dock.world.hud != null and dock.world.hud.root != null and get_rect().intersects(dock.world.hud.hero_on_screen())
+	var takes := get_rect().merge(dock.animal.get_rect()) if dock.animal.visible else get_rect()
+	var behind: bool = dock.world.player != null and dock.world.hud != null and dock.world.hud.root != null and takes.intersects(dock.world.hud.hero_on_screen())
 	modulate.a = move_toward(modulate.a, SEEN_THROUGH if behind else 1.0, delta / 0.15)
+	dock.animal.modulate.a = modulate.a
 
 
 ## What wears on the hero that the health's tube shows, or "".

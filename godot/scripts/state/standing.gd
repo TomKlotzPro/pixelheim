@@ -50,6 +50,50 @@ static func may(power: String, progression: ProgressionState, settlement: Settle
 	return rank(progression, settlement) >= int(Catalog.one(powers(), power)["rank"])
 
 
+## Every name there is to climb to, the courier's first: the village's, then the
+## crown's and the country's, as they will be while nobody has said them.
+static func names(state: GameStateScript) -> Array[String]:
+	var crown := Crowning.answer(state.progression.story_seen)
+	var out: Array[String] = []
+	out.assign(all().map(func(name: Dictionary) -> String: return name["name"]))
+	out.append(crown.get("name", Text.t("king, or queen")))
+	out.append(Country.born(state.settlement).get(crown.get("id", ""), Text.t("and of a whole country")))
+	return out
+
+
+## What hangs on the rung at `step` once it is climbed, in a line.
+static func kept(step: int, state: GameStateScript) -> String:
+	if step > all().size():
+		return String(Country.born(state.settlement).get("line", ""))
+	return String(Town.crowning()["made"]["line"]) if step == all().size() else String(all()[step].get("thing", ""))
+
+
+## What the name at `step` asks, each {what, left}: what is missing, in a few words,
+## "" for nothing.
+static func asks(step: int, state: GameStateScript) -> Array[Dictionary]:
+	var settlement := state.settlement
+	var out: Array[Dictionary] = []
+	if step > all().size():
+		var joined := Realm.joined(settlement).size()
+		out.append({"what": Text.t("Places that join you"), "left": "" if joined >= Realm.places().size() else "%d/%d" % [joined, Realm.places().size()]})
+		return out
+	var crown := step == all().size()
+	var age := 0 if crown else int(all()[step]["town"])
+	if age > 0:
+		var left := ""
+		if settlement.town_tier < age:
+			var missing := Town.still_missing(age, state.progression, settlement)
+			left = missing[0] if not missing.is_empty() else Text.t("%d/%d built") % Town.built_of(age, settlement)
+		out.append({"what": Text.t("Pixelheim: %s") % Town.tier(age)["name"], "left": left})
+	var size := Crowning.CASTLE if crown else int(all()[step]["house"])
+	if size > 0:
+		var lives := Town.house_tier(settlement.house.get("owned", false), int(settlement.house.get("tier", 1))) >= size
+		out.append({"what": Text.t("Your house: %s") % Town.house_tier_name(size), "left": "" if lives else Text.coins(Town.deed_cost() if size == 1 else int(Town.house_size(size)["cost"]))})
+	if crown:
+		out.append({"what": Text.t("One night in it"), "left": "" if state.has_seen(Crowning.NIGHT) else Text.t("still to come")})
+	return out
+
+
 ## What the hero's names lay in a room (interiors.json's `improved`): in the town's
 ## hall their desk and, while the council has no castle to put it in, the great map;
 ## at home, on a nail each, what the mayor handed over with them.

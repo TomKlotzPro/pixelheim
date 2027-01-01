@@ -902,6 +902,310 @@ def big_mark(img, place, struck=True):
     wash(img, AND(m, OR(over(noise(2.6, sum(map(ord, place))), 34), disc(x, y, 8))), ink, 0.88)
 
 
+# --- who needs the courier -------------------------------------------------------
+
+# The sky behind a face on its stamp, by where they live: the sky, its edge, the sun.
+SKIES = {"town": ("ecd6a0", "c39a58", "fbe3a4"), "saltmere": ("a9c6cc", "5f88a0", "d8e6dc"), "overworld": ("cbd3a0", "93a462", "eaebc0"), "mirefen": ("b9b6c6", "7d7496", "dcd6dc"),
+         "deepwood": ("a9ba92", "688258", "d6dcb4"), "blackiron": ("d2b494", "96704a", "efd6b0"), "greyhold": ("c2bcc0", "857d8c", "e4dcd4"), "frostgate": ("c6d9dd", "87a7b4", "eef2e6"), "morvax_forge": ("dfae86", "a5603c", "f7d29c")}
+
+
+def face_stamp(img, place):
+    """Somebody who needs the courier, on a stamp of their place's: its window at 42, 42, 32 by 32, is the game's to put their face in."""
+    sky, edge, sun = (hx(c) for c in SKIES[place])
+    m = poly([(40, 40), (75, 40), (75, 75), (40, 75)])
+    px = m.load()
+    for i in range(1, 35, 3):  # its teeth, all round
+        for x, y in ((40 + i, 40), (40 + i, 75), (40, 40 + i), (75, 40 + i)):
+            px[x, y] = 0
+    put(img, shift(m, 1, 1), hx("b99a62"))
+    put(img, m, hx("fffdf2"))
+    pane = poly([(42, 42), (73, 42), (73, 73), (42, 73)])
+    put(img, pane, sky)
+    put(img, AND(disc(57, 58, 14.5), pane), sun)
+    put(img, SUB(pane, shrink(pane)), edge)
+
+
+NOTE = """
+.KKKKKKKKKK
+KWWWWWWWWPK
+KWWWWWWWPPK
+KwwwRRRwwwK
+KWWWRRqWPPK
+KWPPqqqPPwK
+KPPPPPPPwwK
+KKKKKKKKKK.
+"""
+
+
+def thank(img, n):
+    """`n` notes of thanks, each folded in three and shut with a dot of wax."""
+    for k in range(n):
+        lay(img, sprite(NOTE), 40 + 5 * k, 42 - 2 * k)
+
+
+
+# --- the ladder --------------------------------------------------------------------
+
+# What goes with each name on its rung, the lowest first: the satchel they came with, what the mayor hands over (tools/hand/named.py), a crown, a flag.
+HUNG = ["""
+....TTTTT....
+...T.....T...
+..T.......T..
+.tTTTTTTTTTt.
+tTTTTTTTTTTTt
+tTTTTTTTTTTtu
+tTtttttttttTu
+ttuTTyyyTTutu
+ttTuuyyyuuttu
+ttttttytttttu
+tttttttttttuu
+tttttttttttuu
+.uuuuuuuuuuu.
+""", """
+WWWWWWWWWw.
+WWWWWWWWWww
+WWkkWkkkWPw
+WWWWWWWWWPw
+WRRRRRRRRRw
+WWkkkkWkWPw
+WRRRRRRRRRw
+WWWWWWWWWPw
+WWkWkkWkkPw
+WWkkkkWkWPw
+WWWWWWWWPPw
+wwwwwwwwwww
+""", """
+...YYy...
+..Yy.yy..
+..Y...z..
+..Yy..z..
+.R.yyzz..
+RR..yz...
+R...yz...
+Rq..yz...
+RR..yz...
+.q..yzzz.
+....yz...
+....yzzz.
+....zz.z.
+""", """
+...RRRRR...
+..R.....R..
+..R.....R..
+...R...R...
+....R.q....
+.....Y.....
+..YYYyyyzzz
+.YyyyyyyyzT
+.YyKKz.zzzz
+.YyKz......
+.yyzzz.....
+..zzz......
+""", """
+..WWWWWWWWWWWw..
+..WWkWWWWWkWWw..
+..WkkkWkWkkkWw..
+..WkkkkkkkkkWw..
+qRRRRRRRRRRRRyy.
+RrRRRRttuRRRRyyq
+RrRRRRttuRRRRRRq
+RrRRRyYyzRRRRRRq
+RrRRRyyzzRRRRRRq
+RrRRRRttuRRRRRRq
+RrRRRRttuRRRRyyq
+RrRRRRttuRRRRyzq
+RWPPPPPPPPPPPPw.
+.wwwwwwwwwwwwwq.
+""", """
+......Y......
+.Y...YRy...y.
+.yY...y...yy.
+.yyY.Yyy.yyz.
+.yyyYyyyyyyz.
+.yyyyyyyyyyz.
+.YYYYYYYYYyy.
+.yRRyyBByyRq.
+.yyyyyyyyyyz.
+..zzzzzzzzz..
+""", """
+yy............
+TTRRR.....RRR.
+TtRrrRRRRRRRRq
+TtRrRRRRRRRRRq
+TtRrRyRyRyRRRq
+TtRRRyyyyyRRqq
+TtRRRyyyyyRRq.
+TtRRRRRRRRRqq.
+TtRqqqRRRqqq..
+Tt...qqqq.....
+Tt............
+Tt............
+Tt............
+Tt............
+"""]
+# What each name lets them do, in the order of town.json's `powers`.
+MAY = {"house": """
+......RR.tt
+....RRrrRtt
+..RRrrrrrRR
+RRrrrrrrrrR
+RRRRRRRRRRR
+.WWWWWWWWw.
+.WttWWyyWw.
+.WttWWyyWw.
+.WttWWWWPw.
+.WttWWPPPw.
+""", "hands": """
+.mmmmmmm...
+mMMMMMMMm..
+MMMMMMMMmD.
+mMMMTTMm.D.
+.DDDTtDD...
+....Ttu....
+....Ttu....
+....Ttu....
+....Ttu....
+....Ttu....
+....uuu....
+""", "share": """
+...T..T....
+....tTt....
+...yyyyy...
+...TTTTt...
+..TTTTTtt..
+.TTTTTTTtt.
+TTTyYyTTTtu
+TTTyyzTTttu
+TTTTTTTtttu
+.tttttttuu.
+..uuuuuuu..
+""", "quarrels": """
+.....y.....
+.yyyyYyyyy.
+yy...y...yy
+y.y..y..y.y
+yyy..y..y.y
+.z...y..yyy
+.....y...z.
+.....y.....
+....yyy....
+..zzzzzzz..
+""", "guard": """
+MMMMMMMMMMM
+MBBBBBBByYD
+MBBBBBByYyD
+MBBBBByYybD
+MBBBByYybbD
+MBBByYybbbD
+MBByYybbbbD
+.MyYybbbbD.
+.MYybbbbbD.
+..MMbbbDD..
+....MMD....
+""", "camps": """
+......t....
+......tRRR.
+......tRR..
+.....WPt...
+....WWPPw..
+....WPkPw..
+...WWPkkPw.
+...WPkkkPw.
+..WWPkkkPPw
+..WPPkkkkPw
+.WWPPkkkkPP
+""", "company": """
+MM.......MM
+MMM.....MMM
+.MMM...MMm.
+..MMM.MMm..
+...MMMMm...
+....MMm....
+.y.mMMMm.z.
+.yyMm.mMzz.
+..yy...zz..
+.tt.y.z.uu.
+tt.......uu
+""", "works": """
+......mmM..
+.....mMM...
+....TMM....
+...Tt......
+..Tt.......
+RRrqRRrqRRr
+RRRqRRRqRRR
+rqRRrqRRrqR
+RqRRRqRRRqR
+RRrqRRrqRRr
+qqqqqqqqqqq
+""", "castle": """
+.RR.....RR.
+.RRR....RRR
+.t......t..
+M.M.M.M.M.M
+MMMmMMMmMMm
+MnMmMMMmMnD
+MMMmMMMmMMD
+MMMmMtMmMMD
+MMMmttumMMD
+MMMmttumMMD
+""", "court": """
+..Y.....y..
+..yYYYYyz..
+..yRrRRqz..
+..yRrRRqz..
+..yRRRRqz..
+..yRRRqqz..
+YYyRRRRqzyy
+y.rrrRRRq.z
+yyRRRRRRqzz
+.yyyyyyyyz.
+.y.......z.
+""", "places": """
+....t......
+....tGGG...
+....tGG....
+..RR....BB.
+.RrRR..BcBB
+RRrRRRBBcBB
+.WWWWw.WWWw
+.WttWw.WttP
+.WttWw.WttP
+.WttWw.WttP
+""", "army": """
+M....M....M
+t....t....t
+tRRR.tRRR.t
+tRRq.tRRq.t
+tRRRqtRRRqt
+tRq..tRq..t
+t.q..t.q..t
+t....t....t
+t....t....t
+u....u....u
+"""}
+
+
+def ladder(img):
+    """Up the page's side, the ground under it: a rung bound in red for every name, and a plain one between."""
+    put(img, shift(OR(disc(35, 208, 15, 2), disc(30, 208, 8, 2)), 1, 0), hx("d8c48e"))
+    for x in (17, 22, 48, 52):
+        stroke(img, [(x, 208), (x - 1, 205)], GRASS[2])
+        stroke(img, [(x + 2, 208), (x + 3, 206)], GRASS[1])
+    for n in range(14):
+        rung = limb([(25, 200.4 - 13 * n, 1.5), (35, 200.8 - 13 * n, 1.5), (45, 200.4 - 13 * n, 1.5)])
+        part(img, rung, WOOD, 2)
+    for x, lean in ((25, 1), (45, -1)):
+        part(img, limb([(x, 208, 2.2), (x + 0.5 * lean, 150, 2), (x, 90, 1.9), (x + 0.6 * lean, 29, 1.7)]), WOOD, 2)
+        for y in (190, 161, 131, 99, 73, 41):
+            stroke(img, [(x, y), (x, y + 6)], WOOD[2])
+    for n in range(7):
+        y = 200 - 26 * n
+        for x in (25, 45):
+            for k, tone in ((-2, hx("d8623e")), (0, LAMP), (2, hx("7c2414"))):
+                stroke(img, [(x - 2, y + k + 1), (x + 2, y + k - 1)], tone)
+
+
 def journal(out):
     page = Layers(out, "journal")
     shared(page)
@@ -959,6 +1263,19 @@ def journal(out):
         page.stamp("journal/reign_" + name, lambda i: postmark(i, 60, 60, rows.replace("#", "K"), ink, 8.4, 0.92, 9 + len(name)), (60, 60))
     page.stamp("journal/album_empty", lambda i: big_mark(i, "", False), (60, 60))
     page.stamp("journal/album_chosen", lambda i: stroke(i, [(60 + (20.5 + a / 200) * math.cos(math.radians(a - 100)), 60 + (19.5 + a / 200) * math.sin(math.radians(a - 100))) for a in range(0, 396, 6)], LAMP, n=3), (60, 60))
+    for place in SKIES:
+        page.stamp("journal/face_" + place, lambda i: face_stamp(i, place), (42, 42))
+    page.stamp("journal/person_lit", lambda i: wash(i, AND(poly([(41, 40), (226, 40), (228, 42), (228, 74), (226, 76), (41, 76), (39, 74), (39, 42)]), over(noise(5, 88), 30)), hx("fff8e2"), 0.95), (40, 40), [6, 6, 6, 6])
+    page.stamp("journal/over_leaf", lambda i: dots(i, [(40, 57), (41, 58), (42, 59), (43, 60), (42, 61), (41, 62), (40, 63)], FADED), (43, 60))
+    page.stamp("journal/back_leaf", lambda i: dots(i, [(43, 57), (42, 58), (41, 59), (40, 60), (41, 61), (42, 62), (43, 63)], FADED), (40, 60))
+    page.strip("journal/thanks", [lambda i, n=n: thank(i, n) for n in (1, 2, 3)], (40, 46))
+    page.stamp("journal/coin", lambda i: coin(i, 44, 44), (40, 44))
+    page.lay("journal/ladder", ladder)
+    page.lay("journal/ladder_pencil", lambda i: sketch(i, _alone(ladder), 0, 0, PENCIL, PENCIL_LT))
+    page.strip("journal/hung", [lambda i, art=art: stamp(i, sprite(art, INK), 60, 60) for art in HUNG], (60, 60))
+    page.strip("journal/hung_pencil", [lambda i, art=art: stamp(i, pencilled(sprite(art, INK)), 60, 60) for art in HUNG], (60, 60))
+    page.strip("journal/may", [lambda i, art=art: stamp(i, sprite(art, INK), 60, 60) for art in MAY.values()], (60, 60))
+    page.strip("journal/may_pencil", [lambda i, art=art: stamp(i, pencilled(sprite(art, INK)), 60, 60) for art in MAY.values()], (60, 60))
     page.save(JOURNAL)
 
 
@@ -1013,6 +1330,11 @@ JOURNAL = {
     "postmarks": {"count": [80, 14, 126, 8], "grid": [19, 28], "cell": [62, 60], "columns": 3, "rows": 3, "mark": [27, 22], "ring": [27, 22], "name": [0, 43, 60, 16],
                   "mark_at": [246, 52], "place": [290, 36, 118, 12], "dated": [290, 50, 118, 16], "post_for": [222, 82, 186, 16], "kept": [222, 102, 186, 34], "delivered": [222, 140, 186, 66]},
     "feats": {"columns": [[19, 30], [219, 28]], "size": [187, 36], "rows": 5, "medal": [1, 3], "name": [32, 3, 118, 9], "count": [154, 3, 32, 9], "line": [32, 12, 154, 14], "brings": [32, 26, 154, 8], "large": {"rows": 4, "size": [187, 45], "name": [32, 1, 114, 10], "count": [146, 1, 40, 10], "line": [32, 12, 154, 18]}},
+    "people": {"columns": [[19, 27], [222, 27]], "foot": 199, "heading": 11, "gap": 2, "row": 37, "face": [11, 13, 32, 32], "hats": {"keeper": 19, "alchemist": 19, "hermit": 19, "mayor": 18, "snikt": 18}, "pane": [2, 2], "bow": [3, 2], "pays": 7, "name": [44, 7], "says": [44, 15], "ring": [37, 7],
+               "over": [407, 205], "back": [19, 205], "skies": {"town": "town", "saltmere": "saltmere", "overworld": "overworld", "mirefen": "mirefen", "deepwood": "deepwood", "blackiron": "blackiron", "greyhold": "greyhold", "frostgate": "frostgate", "mountain_road": "morvax_forge"},
+               "empty": {"satchel": [96, 90], "words": [30, 136, 164, 30]}, "large": {"heading": 14, "row": 45, "pays": 8, "name": [44, 8], "says": [44, 17], "ring": [37, 8]}},
+    "ladder": {"rung": [35, 200], "row": 26, "hung": [63, -5], "name": [78, -11.5], "may": 1, "under": 4, "card": [222, 31], "line": 10, "thanks": [222, 144], "notes": 5,
+               "large": {"line": 12, "thanks": [222, 152], "notes": 3}},
     "reign": {"columns": [[19, 30], [219, 28]], "size": [187, 20], "rows": 9, "stamp": [10, 9], "name": [23, 1.5, 128, 9], "day": [152, 1.5, 34, 9], "line": [23, 9.5, 163, 8], "large": {"rows": 6, "size": [187, 30], "stamp": [10, 12], "name": [23, 2, 118, 10], "day": [140, 3, 46, 10], "line": [23, 13, 163, 10]}},
 }
 

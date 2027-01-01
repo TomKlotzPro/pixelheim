@@ -28,8 +28,8 @@ var festival := {}
 ## crowned and first answered at court (crowned, court: no such day in a save
 ## from before the Reign's page); saved only once there is any of it.
 var realm := {}
-## The hero's animals (Pets): {own: {kind: {name, coat, xp}}, with: kind};
-## saved only once there is one.
+## The hero's animals (Pets): {own: {kind: {name, coat, xp, given?, asked?}},
+## with: kind}; saved only once there is one.
 var pets := {}
 ## The banquets of the castle's hall (Banquet): the one signed for ({menu, day}),
 ## how many were `held`, and the `last` ({menu, day, plate: the hero never
@@ -41,6 +41,9 @@ var tales := {}
 ## The day's small work people thanked the hero for (Thanks.KEPT), by kind: how
 ## many of each; saved only once there is one.
 var thanks := {}
+## The last few thanks, the newest first, each "kind:whose" (Thanks.last); saved only
+## once there is one.
+var notes: Array[String] = []
 ## The last day a hand was lent, by job (Hands); saved only once one was.
 var hands := {}
 ## What the hero knows each place lacks and what each had of it today (Wants); saved
@@ -70,6 +73,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.banquet = data.get("banquet", {}).duplicate(true)
 	town.tales = data.get("tales", {}).duplicate(true)
 	town.thanks = data.get("thanks", {}).duplicate()
+	town.notes.assign(data.get("notes", []))
 	town.hands = data.get("hands", {}).duplicate()
 	town.wants = data.get("wants", {}).duplicate()
 	town.share = data.get("share", {}).duplicate()
@@ -101,6 +105,8 @@ func write_into(state: Dictionary) -> void:
 		state["tales"] = tales.duplicate(true)
 	if not thanks.is_empty():
 		state["thanks"] = thanks.duplicate()
+	if not notes.is_empty():
+		state["notes"] = notes.duplicate()
 	if not hands.is_empty():
 		state["hands"] = hands.duplicate()
 	if not wants.is_empty():

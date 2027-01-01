@@ -47,6 +47,17 @@ func field_pethelped(report: HarnessReport) -> String:
 	return "%d%%:falls%d" % [roundi(100.0 * pet.dealt / (pet.dealt + pet.hero_dealt)), pet.falls]
 
 
+## What its page keeps: its level, the treats that wait, how many its bite, its
+## coat and its breath were given, and what is asked of it: 10:6:210:close.
+func field_petkept(report: HarnessReport) -> String:
+	var town := GameState.settlement
+	var id := Pets.beside(town)
+	if id == "":
+		return ""
+	var given := "".join(Pets.QUALITIES.map(func(quality: String) -> String: return str(Pets.given(town, id, quality))))
+	return "%d:%d:%s:%s" % [Pets.level(town, id), Pets.treats(town, id), given, Pets.asked(town, id)]
+
+
 ## `petdown`: it has been struck once too often, however thick its coat.
 func step_petdown(h: Harness) -> void:
 	Pet.keep(h.world)

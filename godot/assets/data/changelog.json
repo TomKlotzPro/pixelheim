@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "0.534.0",
+      "date": "2027-01-01",
+      "codename": "At Your Side",
+      "notes": [
+        "Your animal has a page of its own: V, or its medallion beside yours. Its level, what is left before the next, its blow, its coat, its breath and its tricks are there, and its name can be changed",
+        "Each level it gains is a treat to give it, for a harder blow, a thicker coat or a quicker breath. And it can be asked to stay close or to keep back",
+        "The nine animals grow into what legends are made of: a fox with seven living flames, a bear with a forest on its back, a lion that wears the sun, an owl that carries the moon",
+        "Odo sells a jewel case for your house: each ring, pendant and charm has its own place in the velvet, and their colours fall on the floor as a stained glass's do"
+      ]
+    },
+    {
+      "version": "0.533.1",
+      "date": "2027-01-01",
+      "codename": "A Softer Light",
+      "notes": [
+        "The light falls softly on you, your friends and your foes: on the hair, the cloak, the edge of a shield. The pixel line that ran round everybody is gone, and behind a tree or a roof too",
+        "A staff throws nothing but arcane: its third bolt is a comet of violet that opens into a ring of blades, and no more fire",
+        "The story no longer skips a place you left: with Tam's ladle still in the sea cave, it is the next thing to do, whatever letter you have carried since"
+      ]
+    },
+    {
       "version": "0.533.0",
       "date": "2027-01-01",
       "codename": "Thirteen Stories",

@@ -7,14 +7,14 @@
     {"tier": 4, "name": "City", "blurb": "A city, with full houses and flowers nobody asked for.", "brings": "flowers, and 20% more for all you sell"}
   ],
   "standings": {
-    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. Then he hands over the `thing` (`art`, things' named_...; it hangs at their home ever after, interiors.json), and one sentence says what it `lets` them do. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it (`gives`); whoever has the power asks Standing.may.",
+    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. Then he hands over the `thing` (`art`, things' named_...; it hangs at their home ever after, interiors.json), and one sentence says what it `lets` them do. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it, in a `word` on the ladder and in a line beside it (`gives`); whoever has the power asks Standing.may.",
     "square": {
       "mayor": [40, 26],
       "hero": [40, 28],
       "crowd": [[38, 27], [42, 27], [37, 28], [43, 28], [38, 29], [42, 29], [39, 30], [41, 30], [36, 27], [44, 27]]
     },
     "list": [
-      {"town": 0, "house": 0, "name": "courier"},
+      {"town": 0, "house": 0, "name": "Courier"},
       {
         "town": 1,
         "house": 0,
@@ -58,18 +58,18 @@
       }
     ],
     "powers": [
-      {"id": "house", "rank": 1, "gives": "A house of your own, the day you can pay Odo for it."},
-      {"id": "hands", "rank": 1, "gives": "People ask you for a hand, and pay for it."},
-      {"id": "share", "rank": 2, "gives": "A share of the village's purse, the morning after any day you were of use."},
-      {"id": "quarrels", "rank": 2, "gives": "The small quarrels come to your desk first."},
-      {"id": "guard", "rank": 3, "gives": "A captain, and whoever he can find to command."},
-      {"id": "camps", "rank": 3, "gives": "The small camps: you point, they go."},
-      {"id": "company", "rank": 4, "gives": "The whole company, and the great camps, fought side by side."},
-      {"id": "works", "rank": 4, "gives": "The great works: roads, walls, a garden nobody asked for."},
-      {"id": "castle", "rank": 4, "gives": "Odo's plan. The one with the towers on it."},
-      {"id": "court", "rank": 5, "gives": "A throne, a court, and everybody's goose."},
-      {"id": "places", "rank": 5, "gives": "Places that ask to join you."},
-      {"id": "army", "rank": 6, "gives": "A flag, a name, and everybody under it."}
+      {"id": "house", "rank": 1, "word": "House", "gives": "A house of your own, the day you can pay Odo for it."},
+      {"id": "hands", "rank": 1, "word": "Odd jobs", "gives": "People ask you for a hand, and pay for it."},
+      {"id": "share", "rank": 2, "word": "Share", "gives": "A share of the village's purse, the morning after any day you were of use."},
+      {"id": "quarrels", "rank": 2, "word": "Quarrels", "gives": "The small quarrels come to your desk first."},
+      {"id": "guard", "rank": 3, "word": "Guard", "gives": "A captain, and whoever he can find to command."},
+      {"id": "camps", "rank": 3, "word": "Camps", "gives": "The small camps: you point, they go."},
+      {"id": "company", "rank": 4, "word": "Company", "gives": "The whole company, and the great camps, fought side by side."},
+      {"id": "works", "rank": 4, "word": "Works", "gives": "The great works: roads, walls, a garden nobody asked for."},
+      {"id": "castle", "rank": 4, "word": "Castle", "gives": "Odo's plan. The one with the towers on it."},
+      {"id": "court", "rank": 5, "word": "Court", "gives": "A throne, a court, and everybody's goose."},
+      {"id": "places", "rank": 5, "word": "Places", "gives": "Places that ask to join you."},
+      {"id": "army", "rank": 6, "word": "Army", "gives": "A flag, a name, and everybody under it."}
     ]
   },
   "ages": [
@@ -598,6 +598,36 @@
           "tier": 4,
           "changes": "Eight figures in the armoury, in two rows, like a guard of honour that never blinks.",
           "gives": "Eight outfits kept ready at home.",
+          "buff": {}
+        }
+      ]
+    },
+    {
+      "id": "jewels",
+      "name": "The jewel case",
+      "steps": [
+        {
+          "name": "Jewel Table",
+          "cost": 300,
+          "tier": 1,
+          "changes": "A small table, and on it an old casket lined with green velvet. It was made for somebody with more jewels than you.",
+          "gives": "Your rings and necklaces kept safe at home, each in a place of its own, and put on in one go. Nobody can sell them by mistake. Not even you.",
+          "buff": {}
+        },
+        {
+          "name": "Dressing Table",
+          "cost": 1200,
+          "tier": 3,
+          "changes": "A mirror between two velvet wings, and a candle on either side of it.",
+          "gives": "The same jewels, seen in better light. So are you.",
+          "buff": {}
+        },
+        {
+          "name": "Glass Case",
+          "cost": 3500,
+          "tier": 4,
+          "changes": "A case of glass on carved feet, in the middle of the armoury. The armour pretends not to look.",
+          "gives": "The same jewels, behind glass, with a lamp of their own.",
           "buff": {}
         }
       ]

@@ -188,6 +188,22 @@ static func chapter_at(progression: ProgressionState, settlement: SettlementStat
 	return int(next["chapter_number"]) if not next.is_empty() else chapters().size() + 1
 
 
+## The number a chapter is told by. Maren's letters go out in any order, so their
+## chapters are counted as they were begun (their pages lie in the ledger in that
+## order; one begun before there were pages goes by its place): nobody reads
+## « Chapter 3 » before a 2.
+static func told_as(number: int, progression: ProgressionState, settlement: SettlementState) -> int:
+	var roads := range(1, chapters().size() + 1).filter(func(at: int) -> bool: return chapters()[at - 1].get("anyOrder", false))
+	if number not in roads:
+		return number
+	var reach := _reach(steps(), progression, settlement)
+	var own := progression.story_seen.find(card_id(number))
+	var before := roads.filter(func(at: int) -> bool:
+		var page := progression.story_seen.find(card_id(at))
+		return at != number and (page < own or own < 0 if page >= 0 else at < number and reach.has(at)))
+	return int(roads[0]) + before.size()
+
+
 ## How far the story has gone: the place of the last step met that is no errand
 ## (`optional`), of them all (0), of those told in the story's order (-1), and of
 ## each chapter by its number.

@@ -243,8 +243,8 @@ func test_every_improvement_says_what_it_changes_and_gives() -> void:
 			assert_true(String(step["changes"]) != "" and String(step["gives"]) != "" and int(step["cost"]) > 0, "%s: %s" % [entry["id"], step["name"]])
 		assert_eq(int(entry["steps"][0]["tier"]), 1, "%s: its first step fits the hut" % entry["id"])
 		assert_not_null(ItemIcons.texture("home_" + String(entry["id"])), "%s has its icon at the counter" % entry["id"])
-	assert_eq(Town.improvements_for(1), {"bed": 1, "hearth": 1, "study": 1, "rack": 1, "herbs": 1, "strongbox": 1, "barrel": 1, "stands": 1})
-	assert_eq(Town.improvements_for(3), {"bed": 3, "hearth": 2, "study": 2, "rack": 2, "herbs": 3, "strongbox": 2, "barrel": 1, "stands": 3})
+	assert_eq(Town.improvements_for(1), {"bed": 1, "hearth": 1, "study": 1, "rack": 1, "herbs": 1, "strongbox": 1, "barrel": 1, "stands": 1, "jewels": 1})
+	assert_eq(Town.improvements_for(3), {"bed": 3, "hearth": 2, "study": 2, "rack": 2, "herbs": 3, "strongbox": 2, "barrel": 1, "stands": 3, "jewels": 2})
 
 
 ## PIX-179, PIX-628: a home worth having, each improvement its step's bonus,

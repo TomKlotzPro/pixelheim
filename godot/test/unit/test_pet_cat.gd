@@ -1,6 +1,7 @@
 extends "res://test/pet_case.gd"
 ## The cat's tricks (scripts/features/pet/kinds/cat.gd): its claws, its first blow,
-## the life it lends and the chest it smells.
+## the life it lends and the chest it smells; and what shows of them, its late
+## shadow and its nine lights.
 
 
 func test_its_claws_leave_a_foe_bleeding_and_its_first_blow_counts_double() -> void:
@@ -29,6 +30,32 @@ func test_a_grown_cat_lends_a_life_a_day() -> void:
 	GameState.hero.hp = 3
 	GameState.world.steps += 1440
 	assert_false(GameState.upkeep.hurt(50), "another day, another life")
+
+
+func test_the_light_of_the_life_it_lent_is_out_till_the_next_day() -> void:
+	var pet := _beside("cat", 4)
+	var lives: Node2D = pet.sprite.get_children().filter(func(one: Node) -> bool: return one.has_method("lit"))[0]
+	lives._physics_process(0.1)
+	assert_eq(lives.lit(), 9)
+	GameState.hero.hp = 3
+	GameState.upkeep.hurt(50)
+	lives._physics_process(0.1)
+	assert_eq(lives.lit(), 8)
+	GameState.world.steps += 1440
+	lives._physics_process(0.1)
+	assert_eq(lives.lit(), 9)
+
+
+func test_its_shadow_comes_a_step_behind_it() -> void:
+	var pet := _beside("cat", 2)
+	var under := pet._shadow.position
+	pet._trail(0.016)
+	pet.global_position.x += 6.0
+	pet._trail(0.016)
+	assert_lt(pet._shadow.position.x, under.x - 4.0)
+	for step in 120:
+		pet._trail(0.016)
+	assert_almost_eq(pet._shadow.position, under, Vector2(0.1, 0.1))
 
 
 func test_it_points_at_a_chest_still_shut() -> void:

@@ -50,7 +50,9 @@
   "journal/first_lamp_pencil.png": [82, 185],
   "journal/vault_door.png": [163, 74],
   "journal/card.png": [219, 140],
-  "journal/card_large.png": [219, 120]
+  "journal/card_large.png": [219, 120],
+  "journal/ladder.png": [16, 26],
+  "journal/ladder_pencil.png": [16, 26]
  },
  "stamps": {
   "shared/ribbon_tab.png": [1, 1],
@@ -100,14 +102,37 @@
   "journal/reign_greyhold.png": [9, 9],
   "journal/reign_frostgate.png": [9, 9],
   "journal/album_empty.png": [17, 17],
-  "journal/album_chosen.png": [22, 21]
+  "journal/album_chosen.png": [22, 21],
+  "journal/face_town.png": [2, 2],
+  "journal/face_saltmere.png": [2, 2],
+  "journal/face_overworld.png": [2, 2],
+  "journal/face_mirefen.png": [2, 2],
+  "journal/face_deepwood.png": [2, 2],
+  "journal/face_blackiron.png": [2, 2],
+  "journal/face_greyhold.png": [2, 2],
+  "journal/face_frostgate.png": [2, 2],
+  "journal/face_morvax_forge.png": [2, 2],
+  "journal/person_lit.png": [1, 0],
+  "journal/over_leaf.png": [3, 3],
+  "journal/back_leaf.png": [0, 3],
+  "journal/thanks.png": [-1, 7],
+  "journal/coin.png": [-1, 3],
+  "journal/hung.png": [9, 8],
+  "journal/hung_pencil.png": [9, 8],
+  "journal/may.png": [6, 6],
+  "journal/may_pencil.png": [6, 6]
  },
  "strips": {
   "journal/zzz.png": [11, 12, 3],
   "journal/satchel.png": [41, 47, 5],
   "journal/tally_ink.png": [4, 8, 5],
   "journal/tally_pencil.png": [3, 8, 5],
-  "journal/post_box.png": [44, 54, 2]
+  "journal/post_box.png": [44, 54, 2],
+  "journal/thanks.png": [21, 12, 3],
+  "journal/hung.png": [18, 16, 7],
+  "journal/hung_pencil.png": [18, 16, 7],
+  "journal/may.png": [13, 13, 12],
+  "journal/may_pencil.png": [13, 13, 12]
  },
  "slices": {
   "shared/ribbon_tab.png": [10, 0, 12, 0],
@@ -116,7 +141,8 @@
   "shared/pen_ring.png": [27, 0, 27, 0],
   "shared/heading_rule.png": [1, 0, 1, 0],
   "journal/thread_fall.png": [0, 1, 0, 1],
-  "journal/envelope.png": [4, 4, 6, 6]
+  "journal/envelope.png": [4, 4, 6, 6],
+  "journal/person_lit.png": [6, 6, 6, 6]
  },
  "marks": {
   "title": [19, 11, 40, 14],
@@ -427,6 +453,72 @@
     "name": [32, 1, 114, 10],
     "count": [146, 1, 40, 10],
     "line": [32, 12, 154, 18]
+   }
+  },
+  "people": {
+   "columns": [
+    [19, 27],
+    [222, 27]
+   ],
+   "foot": 199,
+   "heading": 11,
+   "gap": 2,
+   "row": 37,
+   "face": [11, 13, 32, 32],
+   "hats": {
+    "keeper": 19,
+    "alchemist": 19,
+    "hermit": 19,
+    "mayor": 18,
+    "snikt": 18
+   },
+   "pane": [2, 2],
+   "bow": [3, 2],
+   "pays": 7,
+   "name": [44, 7],
+   "says": [44, 15],
+   "ring": [37, 7],
+   "over": [407, 205],
+   "back": [19, 205],
+   "skies": {
+    "town": "town",
+    "saltmere": "saltmere",
+    "overworld": "overworld",
+    "mirefen": "mirefen",
+    "deepwood": "deepwood",
+    "blackiron": "blackiron",
+    "greyhold": "greyhold",
+    "frostgate": "frostgate",
+    "mountain_road": "morvax_forge"
+   },
+   "empty": {
+    "satchel": [96, 90],
+    "words": [30, 136, 164, 30]
+   },
+   "large": {
+    "heading": 14,
+    "row": 45,
+    "pays": 8,
+    "name": [44, 8],
+    "says": [44, 17],
+    "ring": [37, 8]
+   }
+  },
+  "ladder": {
+   "rung": [35, 200],
+   "row": 26,
+   "hung": [63, -5],
+   "name": [78, -11.5],
+   "may": 1,
+   "under": 4,
+   "card": [222, 31],
+   "line": 10,
+   "thanks": [222, 144],
+   "notes": 5,
+   "large": {
+    "line": 12,
+    "thanks": [222, 152],
+    "notes": 3
    }
   },
   "reign": {

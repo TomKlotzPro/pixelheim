@@ -103,7 +103,7 @@ static func had(place_id: String, item_id: String, count: int, state: GameStateS
 	kept[key] = maxi(0, int(kept.get(key, 0)) + count)
 	if count > 0 and int(kept.get(THANKED + place_id, -1)) != day:
 		kept[THANKED + place_id] = day
-		Thanks.give("want", state)
+		Thanks.give("want", state, 1, place_id + ":" + item_id)
 	hear(place_id, item_id, state)
 
 

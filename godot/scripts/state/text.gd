@@ -25,7 +25,7 @@ const NOT_WORDS := [
 	"family", "anim", "dir", "questId", "who", "icon", "facing", "then", "ending", "sceneId", "region", "shop",
 	"projectId", "settles", "upgrades", "hunted", "items", "prizeItem", "requiresSettler", "about",
 	"rewardItemIds", "gearIds", "stackIds", "foes", "catches", "cures", "beds", "stingers",
-	"bossIds", "resource", "rugs", "tile", "unlock", "inflicts", "effect",
+	"bossIds", "resource", "rugs", "tile", "unlock", "inflicts", "effect", "bars",
 ]
 
 
