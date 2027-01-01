@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.532.0",
+      "date": "2027-01-01",
+      "codename": "Happy New Year",
+      "notes": [
+        "On the real New Year's Eve and New Year's Day, small fireworks rise over the title's village and over your own every evening, and five villagers have a wish for you",
+        "The last five homes are furnished: the round playhouse with its stage, the blue house and its geraniums, Dagny's house in Blackiron, and Greyhold's two watch rooms, where time stopped",
+        "At a counter, a second of the same gear, or one worse than what you wear, is never sold without asking, and what you just bought is taken back at its price; left and right turn the tabs at once; the forge lists what you wear first",
+        "Your dragon's fire burns the foes your troops are fighting",
+        "The Seam Warden no longer stands still over a hero who doesn't move, and the way out is the wall it has just brought down",
+        "Every animal in Hortense's shop has an answer, and those said to be asleep are asleep",
+        "A refusal in a fight is said once, a quest's count is never late, and the plants to gather have their arrow"
+      ]
+    },
+    {
       "version": "0.531.0",
       "date": "2026-12-31",
       "codename": "Well Seated",

@@ -2,7 +2,7 @@ class_name FireworkNight
 ## areas: town night story +fireworks*
 ## When rockets go up over the village and which: once a festival's evening is
 ## dark, the one the country was born on too (Country.sit_down lays out a
-## feast), every evening its own. A few alone with the dark between them, some
+## feast) and the new year's (NewYear), every evening its own. A few alone with the dark between them, some
 ## by two, all together, and one great willow over everybody. Pure: it is
 ## played by FireworkShow. How far the village has got with it is the
 ## festival's to remember (SettlementState.festival's `rockets`, in seconds).
@@ -10,6 +10,8 @@ class_name FireworkNight
 const MAP := "town"
 ## Until when they may begin, in minutes of the day.
 const LATE := 2 * 60
+## How long the new year's midnight strikes, in minutes: who stands about in it.
+const MIDNIGHT := 10
 ## The first, once the night has gone down for them.
 const FIRST := 2.5
 ## Between two, from one going up to the next.
@@ -27,8 +29,13 @@ const LAST := 3.4
 
 ## Whether they may go up now over `world`.
 static func due(world: World) -> bool:
-	return world.map != null and world.map.id == MAP and GameState.holdings.festival_on() and dark(GameState.world.steps) \
-			and not Weather.shut(GameState.world.steps) and GameState.progression.bells == Bells.NONE
+	return world.map != null and world.map.id == MAP and (GameState.holdings.festival_on() or NewYear.now()) and dark(GameState.world.steps) \
+			and not Weather.shut(GameState.world.steps) and GameState.progression.bells == Bells.NONE and GameState.progression.prologue == Prologue.DONE
+
+
+## Whether the new year's midnight strikes now and `evening` hasn't had it yet.
+static func strikes(evening: Dictionary) -> bool:
+	return NewYear.now() and DayNight.minute_of(GameState.world.steps) < MIDNIGHT and not evening.has("struck")
 
 
 static func dark(steps: float) -> bool:

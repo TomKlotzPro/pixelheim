@@ -573,8 +573,13 @@ static func way_out_toward(map: MapData, to_map: String, from: Vector2i) -> Vect
 	var upstairs := String(floor_of(to_map).get("dungeon", "")) == String(floor_of(map.id)["dungeon"])
 	if upstairs and to_map != String(door["to"]["mapId"]):
 		return NOWHERE
+	var ways := exits(map)
+	# Out on foot under the sky, where the boss itself went out (the Seam
+	# Warden's wall), before the cage nobody saw come down.
+	var open := map.portals.keys().filter(func(cell: Vector2i) -> bool:
+		return not ways.has(cell) and map.portals[cell].get("mapId", "") == door["to"]["mapId"] and floor_of(door["to"]["mapId"]).is_empty())
 	var best := NOWHERE
-	for cell: Vector2i in exits(map):
+	for cell: Vector2i in (open if not open.is_empty() and not ways.is_empty() else ways):
 		if best == NOWHERE or from.distance_squared_to(cell) < from.distance_squared_to(best):
 			best = cell
 	return best

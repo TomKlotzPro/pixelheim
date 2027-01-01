@@ -228,9 +228,24 @@ func _apart(where: String) -> void:
 					fail_test("%s: \"%s\" over \"%s\"" % [where, said[one], said[other]])
 
 
-## The arrows reach every good on the shelves, whatever number there are,
+## Down goes past every good on the shelves once and comes round, whatever
+## number there are, and up is the same way back.
+func test_up_and_down_reach_every_good() -> void:
+	for shelves: Vector2i in [Vector2i(10, 4), Vector2i(8, 3)]:
+		for count in range(1, 26):
+			var reached := {}
+			var at := 0
+			for step in count:
+				reached[at] = true
+				var to := ShopScreen.along(at, 1, count, shelves.x, shelves.y)
+				assert_eq(ShopScreen.along(to, -1, count, shelves.x, shelves.y), at, "and back")
+				at = to
+			assert_eq([reached.size(), at], [count, 0], "%d goods, %s to a page and a board" % [count, shelves])
+
+
+## The arrows reach every poster on the board, whatever number there are,
 ## and leave them only past their first and last column.
-func test_the_arrows_reach_every_good() -> void:
+func test_the_arrows_reach_every_poster() -> void:
 	var ways: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 	for shelves: Vector2i in [Vector2i(10, 4), Vector2i(8, 3)]:
 		for count in range(1, 26):
@@ -239,34 +254,34 @@ func test_the_arrows_reach_every_good() -> void:
 			while not next.is_empty():
 				var from: int = next.pop_back()
 				for way in ways:
-					var to := ShopScreen.toward(from, way, count, shelves.x, shelves.y)
+					var to := BountyScreen.toward(from, way, count, shelves.x, shelves.y)
 					if to < 0:
 						assert_true(way.x != 0, "up and down never leave them")
 					elif not reached.has(to):
 						assert_lt(to, count)
 						reached[to] = true
 						next.append(to)
-			assert_eq(reached.size(), count, "%d goods, %s to a page and a board" % [count, shelves])
+			assert_eq(reached.size(), count, "%d posters, %s to a page and a row" % [count, shelves])
 
 
-## Over the fold Buy becomes Sell and back, each with its own choice kept.
-func test_crossing_the_fold_turns_buy_into_sell() -> void:
+## Left and right turn a counter's tabs at once, as on every page: two players
+## bought two bows on their way to the forge. Each tab keeps its own choice.
+func test_left_and_right_turn_a_counters_tabs_at_once() -> void:
 	_sixty()
 	var counter := _counter("town_smith")
 	counter._command(_action(&"move_right")).call()
-	assert_eq([counter.tabs[counter.tab], counter.selected, counter.resting], ["Buy", 0, false], "the first arrow only chooses")
-	counter.switch(1)
+	assert_eq(counter.tabs[counter.tab], "Sell")
 	counter._command(_action(&"move_down")).call()
 	counter._command(_action(&"move_left")).call()
 	assert_eq(counter.tabs[counter.tab], "Buy")
 	for step in 3:
-		counter._command(_action(&"move_right")).call()
-	assert_eq(counter.selected, 3, "along the board")
+		counter._command(_action(&"move_down")).call()
+	var chosen := counter.selected
+	assert_eq(chosen, 1, "down the first column, then the next from its top")
 	counter._command(_action(&"move_right")).call()
-	assert_eq(counter.tabs[counter.tab], "Sell", "past its last column")
-	assert_eq(counter.selected, 1, "on the row left there")
+	assert_eq([counter.tabs[counter.tab], counter.selected], ["Sell", 1], "on the row left there")
 	counter._command(_action(&"move_left")).call()
-	assert_eq([counter.tabs[counter.tab], counter.selected], ["Buy", 3], "and back to the good left")
+	assert_eq([counter.tabs[counter.tab], counter.selected], ["Buy", chosen], "and on the good left")
 
 
 ## A tap on a good chooses it and another buys it; one on the pack's side

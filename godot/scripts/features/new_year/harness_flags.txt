@@ -1,0 +1,3 @@
+# The new year's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--new-year |  | as on the real night of 31 December (NewYear), whatever the player's calendar says: rockets over the title's town and its word under the version, the village's own once it is dark there (with --fireworks wait), and five villagers' wishes, once each

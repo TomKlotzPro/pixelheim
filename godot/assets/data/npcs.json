@@ -34,6 +34,7 @@
         "rain": "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
         "night": "I count the lights before I sleep. Candles, lamps, whatever there is. It's a good number tonight."
       },
+      "newYear": "Happy new year. At my age you don't make wishes, you count heads. I counted yours twice.",
       "deedLines": {
         "wayside:lost_courier": "A courier came over the hills for the mayor. Aldric hid in the hall. Some things the ash never changed.",
         "house": "A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?",
@@ -290,6 +291,7 @@
         "rain": "I'd go in, but the wall's dry on this side. ...It was dry on this side.",
         "night": "Night shift. Somebody has to lean on things in the dark, too."
       },
+      "newYear": "Happy new year! I'm keeping last year's resolution. It's hardly been used.",
       "knows": {"supper_sword": "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemaker in the valley. The suppers were better there."},
       "deedLines": {
         "country:goatland": "Goatland. I voted for it. So did the goat.",
@@ -691,6 +693,7 @@
         "rain": "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In that order.",
         "night": "It's late, courier. There's always one bowl left. I make sure there is."
       },
+      "newYear": "Happy new year! Same stew as last year. Nobody complained, and I was listening.",
       "stall": {"x": 46, "y": 27, "project": "the_inn"},
       "prologue": {
         "x": 46,
@@ -754,6 +757,7 @@
         "rain": "Rain, and not one drip in the hall. I've been round with a bucket. Twice. I was rather hoping.",
         "night": "Still up? So am I. The ledger's asleep. I'm only keeping it company."
       },
+      "newYear": "Happy new year. The rockets are in the ledger, under 'repairs'. Morale was leaking.",
       "deedLines": {
         "country": "I'm the mayor of a capital now. It's the same chair. I sit in it differently.",
         "court:tax:none": "No tax, so people leave things at your door. I'd call that a tax, but with ribbons on.",
@@ -1007,6 +1011,7 @@
         "rain": "Rain counts as a bath! Nell says it doesn't. Don't ask my mum. Definitely don't ask my mum.",
         "night": "I'm not up late. I'm on guard. If the goose comes at night, somebody has to shout."
       },
+      "newYear": "Happy new year! I saved you a rocket. The goose sat on it. I think it still works.",
       "deedLines": {
         "court:robe:mantle": "Is it warm? Is it heavy? Can I hide under it? Can the GOOSE hide under it?",
         "court:robe:gown": "It's so long you could be standing on a box and nobody would know. Are you? Standing on a box?",

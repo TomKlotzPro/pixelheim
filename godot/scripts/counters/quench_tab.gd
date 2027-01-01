@@ -24,7 +24,7 @@ func look() -> Array[String]:
 func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var gem := String(Economy.forge_rules("quench")["gem"])
-	for instance in GameState.pack.gear.filter(_from_the_deep):
+	for instance in worn_first().filter(_from_the_deep):
 		var uid: String = instance["uid"]
 		var cost := Economy.quench_cost(instance)
 		out.append({

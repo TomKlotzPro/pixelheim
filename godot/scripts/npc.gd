@@ -815,13 +815,14 @@ var fete := false:
 
 ## How they stand still: a quiet face, glad at a fête and of the hero come up
 ## for a word, the head bowed while the village burns and at its dawn. The cat
-## and the dog sleep at night, until the hero comes up to them.
+## and the dog sleep at night, until the hero comes up to them; one whose words
+## say it is asleep (`pose`) sleeps on, at any hour.
 func _resting(dir: String) -> String:
 	# At what one of the crowd is there for, till the hero is beside them.
 	var pose := String(data.get("pose", ""))
 	if pose == "feast" and not data.get("up", false):
 		return FeastArt.at_table(sprite.sprite_frames, data["sprite"], data.get("does", "rest"), dir)
-	if pose == "sit" or (pose in ["task", "grave"] and not prompted):
+	if pose in ["sit", "sleep"] or (pose in ["task", "grave"] and not prompted):
 		return Figures.pick(sprite.sprite_frames, pose, dir)
 	var mood := "idle"
 	if GameState.progression.prologue != Prologue.DONE:

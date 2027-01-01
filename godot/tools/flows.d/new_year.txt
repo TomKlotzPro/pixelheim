@@ -1,0 +1,14 @@
+# The real night of the new year (NewYear, scripts/features/new_year/), a line
+# each as in flows.txt. No run has it by itself, whatever the day it is run on:
+# --new-year puts it on.
+# The title: rockets over the town, in the evening whoever the hero is, and
+# none in the loading picture's first second, where Reduce motion holds it.
+newyear-title | title --new-year --title-clock 41 | open=title_screen titlescene=.* rockets [1-9] | title
+newyear-title-told | title told --new-year --title-clock 41 | open=title_screen titlescene=dusk .* rockets [1-9] | title
+newyear-title-still | title still --new-year | open=title_screen titlescene=golden 0.00 lamps 0/\d+ rockets 0 | title
+fit-newyear-title | title --new-year overflow --lang fr | open=title_screen overflow=0 | screen lang title
+# The village: once it is dark they go up there with no festival, never on the
+# night of the fire; and a wish, remembered as said.
+newyear-village | --map town --town-tier 2 --at 40,28 --hour 21:00 --new-year --fireworks wait --wait 5 | fireworks=[0-9]+ [a-z]+:[a-z]+.* | town night story
+newyear-ash | --prologue 3 --at 63,11 --new-year --fireworks wait --wait 4 | night=3 fireworks= | town night story
+newyear-wish | --map town --town-tier 2 --at 40,28 --hour 11:00 --new-year --talk-to villager_bram --lang en | open=dialogue_box remembers=said:new_year_[0-9]+_villager_bram said=Happy new year! .* | town story

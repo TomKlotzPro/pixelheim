@@ -303,6 +303,9 @@ func _blow_down() -> void:
 func _fly(delta: float) -> void:
 	var asked := world.player.heading() if Screen.holds() == 0 else Vector2.ZERO
 	var wanted := Vector2(_leaves) * SPEED if _leaves != Vector2i.ZERO else _kept_in(asked * SPEED)
+	# A tap as it hovers turns it, too short to go anywhere: its fire is aimed so.
+	if asked != Vector2.ZERO and velocity.length() <= HOVERS and _leaves == Vector2i.ZERO:
+		way = Gait.steer_eight(way, asked)
 	var was := velocity
 	velocity = velocity.move_toward(wanted, (GAINS if wanted != Vector2.ZERO else COASTS) * delta)
 	position = (position + velocity * delta).clamp(Vector2.ONE * MapView.TILE, Vector2((world.map.size - Vector2i.ONE) * MapView.TILE))

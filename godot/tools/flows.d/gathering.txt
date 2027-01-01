@@ -51,3 +51,5 @@ road-glint | --map overworld --at 40,59 --walk u --wait 0.5 | cell=\(40, 58\) go
 # its four reeds out of sight of every camp, in its east by the gate's road (day 1's
 # second grew at 15,58, six cells from the wolves' camp), and the line leads to one.
 reed-day-one | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 1 --lang en | day=1 patches=22,59;24,52;29,14;30,45;33,37;71,19;77,54;84,57;86,34 gather=.*@patch | gathering quest hud field
+# The bog's own reeds are scenery, and E on them says where the good ones grow.
+reed-bog | --map overworld --town-tier 1 --day 3 --hour 11:00 --at 10,37 alone --keys w,e --wait 0.3 --lang en | cell=\(10, 37\) plate=Rotten at the foot.* | gathering field lang

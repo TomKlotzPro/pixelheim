@@ -15,7 +15,7 @@ shop-sell-junk | --map town_shop --wear iron_sword shop --tab 1 --keys e,e | map
 shop-buy-back | --map town_shop shop --tab 1 --keys s,s,s,s,z,e,a,e | map=town_shop open=shop_screen gold=500 | rooms trade screen
 # A cap bought at Hilda's stall goes on with the next E, and only the one after
 # would buy another: a newcomer paid for a hat and never wore it.
-shop-put-on | --map town --at 46,23 --town-tier 0 --role mage --level 3 --day 2 --hour 09:00 --purse 500 --seen maren_tin --delivered slime_trouble --keys s,e,wait,s,s,d,d,e,wait,e | open=shop_screen gold=482 | town trade screen
+shop-put-on | --map town --at 46,23 --town-tier 0 --role mage --level 3 --day 2 --hour 09:00 --purse 500 --seen maren_tin --delivered slime_trouble --keys s,e,wait,s,s,s,s,s,s,s,s,e,wait,e | open=shop_screen gold=482 | town trade screen
 # A night at the inn: paid for, and woken at six (PIX-246).
 # The night's dream plays on a place of its own (PIX-577): passed, the hero is
 # back by the bed, the inn drawn again round them, the world running.

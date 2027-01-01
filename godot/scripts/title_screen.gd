@@ -99,7 +99,8 @@ func _open() -> void:
 	GameState.take_up()
 	picture = TitlePicture.new()
 	var flags := HarnessFlags.given()
-	picture.told = flags.has("told") or (not GameState.standing_in and MainQuest.next_step(GameState.progression, GameState.settlement).is_empty())
+	# The new year's rockets want the evening, whoever the hero is.
+	picture.told = not NewYear.now() and (flags.has("told") or (not GameState.standing_in and MainQuest.next_step(GameState.progression, GameState.settlement).is_empty()))
 	# `--title-clock s`: the painting as it is s seconds in, for a flow or a
 	# picture that can't wait two minutes for the night.
 	picture.seconds = float(flags.value("--title-clock", "0"))
@@ -256,6 +257,9 @@ func _card() -> void:
 		_say("private", "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open.")
 	# The version, which opens What's new too.
 	footer = written(UiStyle.label("v" + version, 13, UiStyle.CREAM, Vector2(MENU_AT.x, FOOT_Y)))
+	if NewYear.now():
+		footer.text += "\n" + Text.t("Happy New Year")
+		footer.position.y -= footer.get_line_height()
 	footer.mouse_filter = Control.MOUSE_FILTER_STOP
 	footer.mouse_entered.connect(func() -> void: footer.add_theme_color_override("font_color", UiStyle.GOLD))
 	footer.mouse_exited.connect(func() -> void: footer.add_theme_color_override("font_color", UiStyle.CREAM))

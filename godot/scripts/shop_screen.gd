@@ -8,9 +8,8 @@ extends GoodsPage
 ## (`counters`): Buy and Sell lie open together, the shelves and the pack; at
 ## a trade's tab the shelves are the bench. This is the page they share: the
 ## list, the card, what the keeper says, the keys and the mouse.
-## The arrows walk the shelves, and over the fold from the last column into
-## the pack, where Buy becomes Sell; elsewhere A/D switch tabs and W/S
-## choose. E acts, Z sells a stack (how many asked), Esc closes; everything
+## A/D turn the tabs, as on every page, and W/S choose: on the shelves down a
+## column, then the next. E acts, Z sells a stack (how many asked), Esc closes; everything
 ## takes the mouse or a finger. Pauses the world while open.
 
 ## The tabs that lie open together: Buy the shelves, Sell the pack.
@@ -76,8 +75,10 @@ func _open() -> void:
 			tabs.append(called)
 	tab = maxi(0, tabs.find(start_tab))
 	_kept["Craft"] = (counters["Craft"] as CraftTab).wanted()
-	# The buyback shelf is this visit's: leaving the counter empties it.
-	tree_exiting.connect(func() -> void: GameState.trade.sold_here.clear())
+	# This visit's deals can be undone: leaving the counter settles them.
+	tree_exiting.connect(func() -> void:
+		GameState.trade.sold_here.clear()
+		GameState.trade.bought_here.clear())
 	if greeting == "":
 		greeting = shop["greeting"]
 
@@ -133,13 +134,14 @@ func _command(event: InputEvent) -> Callable:
 		command = selling.command(event)
 		return _act if not command.is_valid() and event.is_action_pressed("interact") else command
 	if resting:
-		# On the shelves every arrow first only chooses, as the footer says.
-		for action: String in ["move_up", "move_down", "interact"] + (["move_left", "move_right"] if tabs[tab] == "Buy" else []):
+		for action: String in ["move_up", "move_down", "interact"]:
 			if event.is_action_pressed(action):
 				return _select.bind(selected)
-	for way: Array in [["move_left", Vector2i.LEFT], ["move_right", Vector2i.RIGHT], ["move_up", Vector2i.UP], ["move_down", Vector2i.DOWN]]:
-		if event.is_action_pressed(way[0], true):
-			return _walk.bind(way[1])
+	for by: int in [-1, 1]:
+		if event.is_action_pressed("move_left" if by < 0 else "move_right", true):
+			return switch.bind(tab + by)
+		if event.is_action_pressed("move_up" if by < 0 else "move_down", true):
+			return _walk.bind(by)
 	if event.is_action_pressed("interact"):
 		command = _act
 	elif event.is_action_pressed("drop_all") and not rows.is_empty() and rows[selected].has("stack"):
@@ -147,43 +149,34 @@ func _command(event: InputEvent) -> Callable:
 	return command
 
 
-## A step `way`: over the shelves to the thing that lies that way, off their
-## last column across the fold (Buy becomes Sell), off their first to the
-## tab before; down past the last board, the shelves' next page. In a list,
-## up and down its rows, and the tabs either side.
-func _walk(way: Vector2i) -> void:
-	if tabs[tab] != "Buy" or rows.is_empty() or resting:
-		if way.x != 0:
-			switch(tab + way.x)
-		else:
-			_select(selected + way.y)
-		return
-	var to := toward(selected, way, rows.size(), int(marks["shelves"]["goods"]), (marks["shelves"]["columns"] as Array).size())
-	if to < 0:
-		switch(tab + way.x)
+## A step `by` through what the open tab holds: down the shelves, or its rows.
+func _walk(by: int) -> void:
+	if tabs[tab] == "Buy" and not rows.is_empty() and not resting:
+		_select(along(selected, by, rows.size(), int(marks["shelves"]["goods"]), (marks["shelves"]["columns"] as Array).size()))
 	else:
-		_select(to)
+		_select(selected + by)
 
 
-## The place `way` of `from` on shelves of `goods` things to a page, `wide`
-## to a board, `count` in all; -1 where the step leaves them sideways. A
-## shorter board is met at its last thing, and past the last page, or before
-## the first, is the other.
-static func toward(from: int, way: Vector2i, count: int, goods: int, wide: int) -> int:
+## The place `by` after `from` on shelves of `goods` things to a page, `wide`
+## to a board, `count` in all: down a column, then the next one from its top,
+## then the next page, and past the last the first.
+static func along(from: int, by: int, count: int, goods: int, wide: int) -> int:
 	var page := from / goods
-	var place := from % goods
-	var column := place % wide
-	var here := mini(goods, count - page * goods)
-	if way.x != 0:
-		var to := place + way.x
-		return page * goods + to if column + way.x >= 0 and column + way.x < wide and to < here else -1
-	var board := place / wide + way.y
-	if board >= 0 and board * wide < here:
-		return page * goods + mini(board * wide + column, here - 1)
-	page = posmod(page + way.y, ceili(float(count) / goods))
-	here = mini(goods, count - page * goods)
-	board = 0 if way.y > 0 else (here - 1) / wide
-	return page * goods + mini(board * wide + column, here - 1)
+	var order := _columns(mini(goods, count - page * goods), wide)
+	var at := order.find(from % goods) + by
+	if at < 0 or at >= order.size():
+		page = posmod(page + by, ceili(float(count) / goods))
+		order = _columns(mini(goods, count - page * goods), wide)
+		at = 0 if by > 0 else order.size() - 1
+	return page * goods + order[at]
+
+
+## The places of a page of `here` things, column after column.
+static func _columns(here: int, wide: int) -> Array[int]:
+	var out: Array[int] = []
+	for column in wide:
+		out.append_array(range(column, here, wide))
+	return out
 
 
 func switch(index: int) -> void:
@@ -222,10 +215,7 @@ func _set_footer() -> void:
 		# On the shelves the row's own verb: buy, buy back, put it on.
 		var verb := "" if resting or rows.is_empty() else String(rows[selected]["verb"]).to_lower() if tabs[tab] == "Buy" else _open_tab().verb()
 		var acts := "" if verb == "" else "{key:interact}  " + verb + "      "
-		if tabs[tab] == "Buy" and not rows.is_empty():
-			line = "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose      " + acts + "{key:move_left}/{key:move_right}  tabs, at a row's end      Esc  close"
-		else:
-			line = ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + acts + ("Z  sell a stack      " if stack else "") + "{key:move_left}/{key:move_right}  tabs      Esc  close"
+		line = ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + acts + ("Z  sell a stack      " if stack else "") + "{key:move_left}/{key:move_right}  tabs      Esc  close"
 	say_keys(Layout.footer_for(reader, line))
 
 

@@ -233,7 +233,7 @@
         "y": 4,
         "look": "cage",
         "to": {"kind": "map", "mapId": "blackiron", "x": 27, "y": 5},
-        "opened": "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air.",
+        "opened": "Out through the wall it opened: grass, daylight, and the hill down to Blackiron. The ore cage runs again too.",
         "sign": "Up to the pithead"
       }
     },

@@ -42,7 +42,7 @@ const LATE_TAP_S := 0.5
 const STOPS := ["trade", "looks", "night"]
 const WAYS := {"move_up": Vector2i.UP, "move_down": Vector2i.DOWN, "move_left": Vector2i.LEFT, "move_right": Vector2i.RIGHT}
 const LEAVES := {"trade": "Trade", "looks": "Looks"}
-const LEADS := {"trade": "courier, and a…", "looks": "to be known by…"}
+const LEADS := {"trade": "Choose a trade:", "looks": "Choose your looks:"}
 ## The lines of the looks, from the top, and what HeroArt.CHOICES are called;
 ## those with a word beside them.
 const PANS := {"hair": "Hair", "skin": "Skin"}

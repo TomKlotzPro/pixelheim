@@ -91,7 +91,7 @@ func say_barred(boss: Node) -> void:
 	if GameClock.played() - _barred_at < BARRED_S:
 		return
 	_barred_at = GameClock.played()
-	world.messages.flash(Text.t("%s bars your way: no leaving until the fight is over.") % boss.fighter["name"])
+	world.messages.flash(Text.t("%s is after you: no leaving until the fight is over.") % boss.fighter["name"])
 
 
 ## Back off a gate to the cell the hero came from.
