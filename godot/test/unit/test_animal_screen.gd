@@ -1,0 +1,131 @@
+extends GutTest
+## The page of the hero's animal (AnimalScreen): every kind's fits its page in
+## both languages and both sizes of text, and what E does there is so.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
+var _kept := {}
+var _still := false
+var _lent: Node
+var town: SettlementState
+
+
+func before_each() -> void:
+	_kept = {"hero": GameState.hero, "pack": GameState.pack, "settlement": GameState.settlement, "dirty": GameState.dirty}
+	_still = GameState.settings.reduce_motion
+	# Laid out where it settles, not as it comes in.
+	GameState.settings.reduce_motion = true
+	_lent = GameStateScript.new()
+	_lent.new_game("Aldegonde-Marie", "necromancer")
+	for key: String in ["hero", "pack", "settlement"]:
+		GameState.set(key, _lent.get(key))
+	town = GameState.settlement
+
+
+func after_each() -> void:
+	for key: String in _kept:
+		GameState.set(key, _kept[key])
+	GameState.settings.reduce_motion = _still
+	_lent.free()
+	Text.apply("en")
+	await get_tree().process_frame
+	get_tree().paused = false
+
+
+## All nine theirs, each at `level` and with the longest name there is, `of`
+## beside them.
+func _with(of: String, level: int) -> void:
+	for row: Dictionary in Pets.data()["kinds"]:
+		Pets.adopt(town, row["id"], "Barnabé-Maxime X", row["coats"][0]["id"])
+		for at in range(1, level):
+			Pets.kept(town, row["id"])["xp"] += HeroState.xp_to_next_for(at)
+	Pets.take(town, of)
+
+
+func _page() -> AnimalScreen:
+	var page := AnimalScreen.new()
+	add_child(page)
+	return page
+
+
+func _on(page: AnimalScreen, part: String, of: String) -> void:
+	page._select(page.rows.find_custom(func(row: Dictionary) -> bool: return row["part"] == part and row["of"] == of))
+
+
+func test_every_kinds_page_fits_whatever_is_chosen() -> void:
+	var large: bool = GameState.settings.large_text
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for big: bool in [false, true]:
+			GameState.settings.large_text = big
+			for row: Dictionary in Pets.data()["kinds"]:
+				_with(row["id"], 18)
+				var page := _page()
+				for index in page.rows.size():
+					page._select(index)
+					await wait_process_frames(1)
+					assert_eq(Layout.overflows(get_tree().root, Vector2(1280, 720)), [] as Array[String], "%s %s %s" % [language, row["id"], page.rows[index]["name"]])
+				page.close()
+				await get_tree().process_frame
+	GameState.settings.large_text = large
+
+
+func test_a_treat_goes_to_the_quality_chosen() -> void:
+	_with("dog", 4)
+	var page := _page()
+	assert_eq([page.rows[page.selected]["part"], page.rows[page.selected]["of"]], ["quality", "bite"], "it opens on the treat that waits")
+	_on(page, "quality", "coat")
+	page._act()
+	page._act()
+	assert_eq([Pets.given(town, "dog", "coat"), Pets.treats(town, "dog")], [2, 1])
+	assert_true(GameState.dirty)
+	page._act()
+	page._act()
+	assert_eq([Pets.given(town, "dog", "coat"), Pets.treats(town, "dog")], [3, 0], "no more than there are")
+	page.close()
+
+
+func test_an_order_another_name_and_another_beside_them() -> void:
+	_with("dog", 4)
+	var page := _page()
+	_on(page, "order", Pets.BACK)
+	page._act()
+	assert_eq(Pets.asked(town, "dog"), Pets.BACK)
+	_on(page, "name", "dog")
+	page._act()
+	page.field.text = "  Noisette "
+	page._written()
+	assert_eq(Pets.kept(town, "dog")["name"], "Noisette")
+	page._act()
+	page.field.text = " "
+	page._written()
+	assert_eq(Pets.kept(town, "dog")["name"], "Noisette", "never nothing")
+	_on(page, "other", "owl")
+	page._act()
+	assert_eq([Pets.beside(town), page.id, Pets.asked(town, "owl")], ["owl", "owl", ""], "each has its own")
+	page.close()
+
+
+## Every one of them is within a few arrows, whichever one starts from.
+func test_the_arrows_go_everywhere() -> void:
+	_with("fox", 12)
+	var page := _page()
+	var seen := [page.selected]
+	for from: int in seen:
+		for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+			var to := page.toward(from, way)
+			if to not in seen:
+				seen.append(to)
+	assert_eq(seen.size(), page.rows.size())
+	page.close()
+
+
+func test_nobody_yet_says_where_to_find_one() -> void:
+	var page := _page()
+	assert_eq([page.id, page.rows.size()], ["", 0])
+	page._act()
+	page.close()
+	town.projects.append("pet_shop")
+	page = _page()
+	assert_eq((page.told.get_node(^"named") as Label).text, "Hortense")
+	page.close()

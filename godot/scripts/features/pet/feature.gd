@@ -38,6 +38,17 @@ func field_pet(report: HarnessReport) -> String:
 			pet.global_position.distance_to(report.world.player.global_position) / MapView.TILE, pet.doing()]
 
 
+## What its page keeps: its level, the treats that wait, how many its bite, its
+## coat and its breath were given, and what is asked of it: 10:6:210:close.
+func field_petkept(report: HarnessReport) -> String:
+	var town := GameState.settlement
+	if report.world.pet == null:
+		return ""
+	var id := Pets.beside(town)
+	var given := "".join(Pets.QUALITIES.map(func(quality: String) -> String: return str(Pets.given(town, id, quality))))
+	return "%d:%d:%s:%s" % [Pets.level(town, id), Pets.treats(town, id), given, Pets.asked(town, id)]
+
+
 ## Its share of what it and the hero took off foes, as the companion's helped=
 ## has his, and its falls: 22%:falls1.
 func field_pethelped(report: HarnessReport) -> String:

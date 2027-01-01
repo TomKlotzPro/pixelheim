@@ -9,7 +9,7 @@ extends GutTest
 ## its letterbox (PIX-388).
 const SEQUENCES := ["dawn_screen.gd", "reveal_screen.gd", "rankup_screen.gd"]
 const FULL_SCREENS := [
-	"codex_screen.gd", "create_screen.gd", "inventory_screen.gd", "journal_screen.gd",
+	"animal_screen.gd", "codex_screen.gd", "create_screen.gd", "inventory_screen.gd", "journal_screen.gd",
 	"ledger_screen.gd", "map_screen.gd", "options_screen.gd", "skills_screen.gd", "shop_screen.gd", "postcards_screen.gd",
 	"stand_screen.gd",
 ]

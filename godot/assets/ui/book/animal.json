@@ -1,0 +1,422 @@
+{
+ "places": {
+  "animal/home_dog.png": [
+   17,
+   14
+  ],
+  "animal/home_cat.png": [
+   16,
+   16
+  ],
+  "animal/home_ram.png": [
+   14,
+   14
+  ],
+  "animal/home_dragonet.png": [
+   16,
+   15
+  ],
+  "animal/home_bear.png": [
+   16,
+   14
+  ],
+  "animal/home_griffin.png": [
+   15,
+   15
+  ],
+  "animal/home_owl.png": [
+   16,
+   16
+  ],
+  "animal/home_fox.png": [
+   16,
+   14
+  ],
+  "animal/home_lion.png": [
+   15,
+   11
+  ],
+  "animal/home_nobody.png": [
+   17,
+   19
+  ],
+  "animal/path_way.png": [
+   218,
+   19
+  ],
+  "animal/path_paw_pencil.png": [
+   223,
+   20
+  ],
+  "animal/path_paw_ink.png": [
+   223,
+   20
+  ],
+  "animal/path_paw_fill.png": [
+   223,
+   20
+  ],
+  "animal/path_talon_pencil.png": [
+   223,
+   20
+  ],
+  "animal/path_talon_ink.png": [
+   223,
+   20
+  ],
+  "animal/path_talon_fill.png": [
+   223,
+   20
+  ],
+  "animal/path_hoof_pencil.png": [
+   223,
+   20
+  ],
+  "animal/path_hoof_ink.png": [
+   223,
+   20
+  ],
+  "animal/path_hoof_fill.png": [
+   223,
+   20
+  ],
+  "animal/card.png": [
+   221,
+   158
+  ],
+  "animal/card_rule.png": [
+   237,
+   193
+  ]
+ },
+ "stamps": {
+  "animal/bite.png": [
+   8,
+   6
+  ],
+  "animal/bite_horn.png": [
+   8,
+   7
+  ],
+  "animal/bite_claw.png": [
+   7,
+   7
+  ],
+  "animal/bite_fire.png": [
+   6,
+   7
+  ],
+  "animal/coat.png": [
+   9,
+   8
+  ],
+  "animal/coat_feather.png": [
+   7,
+   7
+  ],
+  "animal/coat_scale.png": [
+   10,
+   8
+  ],
+  "animal/breath.png": [
+   8,
+   8
+  ],
+  "animal/cord.png": [
+   18,
+   18
+  ],
+  "animal/bead_empty.png": [
+   2,
+   2
+  ],
+  "animal/bead_next.png": [
+   2,
+   2
+  ],
+  "animal/bead.png": [
+   3,
+   3
+  ],
+  "animal/treat.png": [
+   6,
+   3
+  ],
+  "animal/treat_empty.png": [
+   6,
+   3
+  ],
+  "animal/trick_paw_known.png": [
+   4,
+   3
+  ],
+  "animal/trick_paw_to_come.png": [
+   4,
+   3
+  ],
+  "animal/trick_talon_known.png": [
+   4,
+   4
+  ],
+  "animal/trick_talon_to_come.png": [
+   4,
+   4
+  ],
+  "animal/trick_hoof_known.png": [
+   4,
+   4
+  ],
+  "animal/trick_hoof_to_come.png": [
+   4,
+   4
+  ],
+  "animal/order_free.png": [
+   9,
+   6
+  ],
+  "animal/order_close.png": [
+   9,
+   6
+  ],
+  "animal/order_back.png": [
+   9,
+   6
+  ],
+  "animal/home_seat.png": [
+   9,
+   9
+  ],
+  "animal/round_small.png": [
+   37,
+   6
+  ],
+  "animal/round_large.png": [
+   60,
+   8
+  ]
+ },
+ "strips": {},
+ "marks": {
+  "title": [
+   19,
+   11,
+   100,
+   14
+  ],
+  "stand": [
+   112,
+   118
+  ],
+  "ribbon_at": [
+   34,
+   119
+  ],
+  "ribbon": [
+   56,
+   121,
+   112,
+   13
+  ],
+  "age": [
+   28,
+   139,
+   168,
+   8
+  ],
+  "treats": {
+   "words": [
+    130,
+    12,
+    76,
+    8
+   ],
+   "last": [
+    200,
+    26
+   ],
+   "step": -13,
+   "most": 4
+  },
+  "ages": {
+   "middle": 112,
+   "foot": 184,
+   "alone": 196,
+   "wide": 180
+  },
+  "others": {
+   "middle": 112,
+   "y": 197,
+   "step": 27,
+   "wide": 160
+  },
+  "level": [
+   222,
+   11,
+   84,
+   12
+  ],
+  "xp": [
+   272,
+   13,
+   98,
+   9
+  ],
+  "prints": [
+   [
+    224,
+    20,
+    23,
+    27
+   ],
+   [
+    252,
+    20,
+    23,
+    27
+   ],
+   [
+    280,
+    20,
+    23,
+    27
+   ],
+   [
+    308,
+    20,
+    23,
+    27
+   ],
+   [
+    336,
+    20,
+    23,
+    27
+   ]
+  ],
+  "numbers": [
+   [
+    235,
+    47
+   ],
+   [
+    263,
+    47
+   ],
+   [
+    291,
+    47
+   ],
+   [
+    319,
+    47
+   ],
+   [
+    347,
+    47
+   ]
+  ],
+  "next": [
+   389,
+   32
+  ],
+  "next_number": [
+   389,
+   50
+  ],
+  "comes": [
+   222,
+   53,
+   188,
+   8
+  ],
+  "seats": {
+   "bite": [
+    251,
+    79
+   ],
+   "coat": [
+    316,
+    79
+   ],
+   "breath": [
+    381,
+    79
+   ]
+  },
+  "beads": 18,
+  "tricks": {
+   "at": [
+    227,
+    121
+   ],
+   "step": 8,
+   "words": [
+    234,
+    62
+   ],
+   "level": [
+    298,
+    26
+   ],
+   "head": [
+    222,
+    109,
+    100,
+    7
+   ]
+  },
+  "orders": {
+   "at": [
+    339,
+    122
+   ],
+   "step": 14,
+   "words": [
+    351,
+    59
+   ],
+   "head": [
+    330,
+    109,
+    80,
+    7
+   ]
+  },
+  "nine": {
+   "at": [
+    252,
+    46
+   ],
+   "step": [
+    64,
+    46
+   ]
+  },
+  "card": {
+   "name": [
+    237,
+    165,
+    92,
+    11
+   ],
+   "button": [
+    322,
+    165,
+    74,
+    11
+   ],
+   "words": [
+    237,
+    177,
+    160,
+    15
+   ],
+   "foot": [
+    237,
+    195,
+    160,
+    9
+   ]
+  }
+ }
+}

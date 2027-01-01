@@ -15,7 +15,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var hero := GameState.hero
 	var ways := SkillsScreen.ways_of(hero.role_id)
-	var folders: Array = ["", "shared/", "pack/", "journal/", "climb/%d/" % ways.size(), "tree/%s/" % hero.role_id, "letters/", "ledger/", "shop/", "codex/", "map/"]
+	var folders: Array = ["", "shared/", "pack/", "journal/", "climb/%d/" % ways.size(), "tree/%s/" % hero.role_id, "letters/", "ledger/", "shop/", "codex/", "map/", "animal/"]
 	# The path walked, or all of them for a hero who has still to choose.
 	for way in ways:
 		if Skills.path_of(hero) in ["", way]:
