@@ -1,17 +1,18 @@
 {
-  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone) and what they say to that (`line`). Of a side, too: what the counters ask of what they sell (`price`, a share of it), what whoever keeps one says of that, once a day (`counter`), what people say to the hero going by (`greets`, %s their name) and what those say who aren't afraid of them whatever they do (`friends`). `step`: what is left on the hero's doorstep now and then (Doorstep), by those who love them, in turn (`art`, the `item` in it, or else it does them good), or by those who fear them (`gold`, and more a `level`).",
+  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone) and what they say to that (`line`). Of a side, too: what the counters ask of what they sell (`price`, a share of it), what whoever keeps one says of that, once a day (`counter`), what people say to the hero going by (`greets`, %s their name) and what those say who have a word of their own for it, the children on every side, and whoever isn't afraid of them whatever they do (`friends`). `step`: what is left on the hero's doorstep now and then (Doorstep), by those who love them, in turn (`art`, the `item` in it, or else it does them good), or by those who fear them (`gold`, and more a `level`).",
   "sides": [
     {
       "id": "feared",
       "name": "People fear you",
-      "brings": ["The talk stops when you come in. So do the prices.", "Nobody leaves a pie on your step. Somebody left an envelope."],
+      "brings": ["The talk stops when you come in. The prices come down.", "Nobody leaves a pie on your step. Somebody left an envelope."],
       "price": 0.8,
       "counter": ["Not a word. The price came down by itself.", "Not a word. The change is already on the counter."],
       "greets": ["I wasn't looking.", "After you. Please.", "Nice day. Sorry.", "Take the whole path. Really."],
       "friends": {
         "elder": "I've known worse. I taught him to read.",
         "kid_pip": "I'm not scared of you. See? Not scared.",
-        "innkeeper": "I'm not afraid of you. Wipe your feet."
+        "innkeeper": "I'm not afraid of you. Wipe your feet.",
+        "kid_nell": "I'm not scared. I've got it all written down."
       }
     },
     {
@@ -20,11 +21,12 @@
       "brings": ["They smile, and they count the spoons after you.", "Everything costs a little more. It's for the spoons."],
       "price": 1.05,
       "counter": ["It's gone up. It's on account of the spoons.", "That's the price today. For some."],
-      "greets": ["I saw that. Whatever it was.", "Evening. I've counted them.", "Oh. It's you.", "Hands where Nan can see them."],
+      "greets": ["I saw that. Whatever it was.", "Good day. I've counted them.", "Oh. It's you.", "Hands where Nan can see them."],
       "friends": {
         "elder": "They'll come round. Give them a reason.",
         "kid_pip": "I told them it wasn't you. Was it you?",
-        "innkeeper": "Sit down and eat. Let them stare."
+        "innkeeper": "Sit down and eat. Let them stare.",
+        "kid_nell": "I only write down what I see."
       }
     },
     {
@@ -32,14 +34,16 @@
       "name": "People wonder",
       "brings": ["Nobody has made up their mind. Nell has started a page for you."],
       "price": 1.0,
-      "greets": ["Hm.", "One never knows, with you.", "Which one are you today?"]
+      "greets": ["Hm.", "One never knows, with you.", "And what is it today?"],
+      "friends": {"kid_pip": "Are you doing something nice today?", "kid_nell": "I've ruled you a page. It's mostly margin."}
     },
     {
       "id": "liked",
       "name": "People like you",
       "brings": ["They wave before you do.", "Somebody always moves up on the bench."],
       "price": 1.0,
-      "greets": ["Good to see you!", "Hello, you!", "There's room on the bench!"]
+      "greets": ["Good to see you!", "Hello, you!", "There's room on the bench!"],
+      "friends": {"kid_pip": "Race you to the fountain!", "kid_nell": "Your name's with the nice ones. In ink."}
     },
     {
       "id": "loved",
@@ -47,7 +51,8 @@
       "brings": ["Everything costs a little less, \"for you\".", "Now and then there's something on your step. It's best not to ask who."],
       "price": 0.95,
       "counter": ["For you, a little less. Don't tell the others.", "That's your price. It isn't the price."],
-      "greets": ["%s! Good day to you!", "There you are, %s!", "Look, it's %s!", "%s! You're too thin!"]
+      "greets": ["%s! Good day to you!", "There you are, %s!", "Look, it's %s!", "%s! You're too thin!"],
+      "friends": {"kid_pip": "%s! Watch! I can stand on one leg!", "kid_nell": "You've a whole page, now. Both sides."}
     }
   ],
   "deeds": {

@@ -54,7 +54,7 @@ func stepped(world: World) -> void:
 		near.step_out(feet - near.position, bows, afraid)
 	else:
 		near.greet(feet - near.position, bows)
-	_last = {"who": id, "how": "draws back" if afraid else "%s%s" % ["comes and " if side == 2 else "", "bows" if bows else "nods"], "said": ""}
+	_last = {"who": id, "how": "shrinks" if afraid else "%s%s" % ["comes." if side == 2 else "", "bows" if bows else "nods"], "said": ""}
 	if GameClock.since(_said) < Regard.WORD_S:
 		return
 	for words in Regard.words(id, GameState):

@@ -99,10 +99,8 @@ static func greeting(who: String, state: GameStateScript) -> String:
 	if all(state).is_empty():
 		return ""
 	var row := side_row(state)
-	if row.get("friends", {}).has(who):
-		return row["friends"][who]
 	var greets: Array = row["greets"]
-	var line: String = greets[(Gathering.day_of(state.world.steps) + Npcs.id_hash(who)) % greets.size()]
+	var line: String = row["friends"].get(who, greets[(Gathering.day_of(state.world.steps) + Npcs.id_hash(who)) % greets.size()])
 	return line % state.hero.hero_name if "%s" in line else line
 
 
@@ -120,7 +118,7 @@ static func counter(who: String, state: GameStateScript) -> Dictionary:
 	if not row.has("counter") or int(state.sky_told.get(key, -1)) == today:
 		return {}
 	var said: Array = row["counter"]
-	return {"line": row.get("friends", {}).get(who, said[Npcs.id_hash(who) % said.size()]), "heard": func() -> void: state.sky_told[key] = today}
+	return {"line": row["friends"].get(who, said[Npcs.id_hash(who) % said.size()]), "heard": func() -> void: state.sky_told[key] = today}
 
 
 # --- Putting one right ---------------------------------------------------------------

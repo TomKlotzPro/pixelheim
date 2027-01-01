@@ -118,7 +118,7 @@ func step_lay(h: Harness) -> void:
 func field_pebblejar(report: HarnessReport) -> String:
 	var said: PackedStringArray = []
 	if JarLayer.on(report.world.view) != null:
-		said.append("on the counter")
+		said.append("stands")
 	if is_instance_valid(_flight):
 		said.append("\"%s\"" % _flight.words)
 	return " ".join(said)
