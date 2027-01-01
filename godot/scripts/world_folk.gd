@@ -51,6 +51,8 @@ func _living(map_id: String) -> Array:
 	folk.append_array(out_to_see)
 	# Those a banquet has in the castle's kitchen today.
 	folk = BanquetDay.placed(folk, map_id, GameState)
+	# The bakery's sisters at their table, or at the market.
+	folk = BakeryTable.placed(folk, map_id)
 	# Someone by the road today (PIX-625), away from home while they wait,
 	# those at the crown's court this morning, by the Frostgate's fires, at the
 	# evening of the four gifts and at the castle's banquet.

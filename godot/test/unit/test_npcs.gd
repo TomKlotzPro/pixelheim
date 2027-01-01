@@ -15,7 +15,7 @@ func test_town_folk_follow_the_town_tier() -> void:
 		[
 			"elder", "shrine_keeper", "villager_ana", "villager_bram", "settler_mira", "settler_tomas",
 			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell", "hortense",
-			"perrine", "auberon", "gudrun", "tilly", "osmund", "prudence",
+			"odette", "perrine", "auberon", "gudrun", "tilly", "osmund", "prudence",
 			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick", "recruit_spear", "recruit_shield", "recruit_bow",
 		]
 	)

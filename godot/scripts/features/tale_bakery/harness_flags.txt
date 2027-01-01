@@ -1,0 +1,3 @@
+# One Night Off's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--bake | <knead,shapes,ovens,late,pale,gold,coal> | the bakery's ovens: held at the kneading, at the shapes, with three loaves in or burning; or the whole night baked that way, and its morning; the report adds ovens= | bake | 406

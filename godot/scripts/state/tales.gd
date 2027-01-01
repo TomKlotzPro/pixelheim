@@ -207,6 +207,9 @@ static func word(npc_id: String, state: GameStateScript) -> Dictionary:
 			return {"tale": tale["id"], "kind": "talk", "lines": lines}
 	var after: Array = []
 	for tale: Dictionary in all():
+		# What its own feature had them think of today (`said`: who -> a key of theirs).
+		if int(kept(tale["id"], "said_day", state, -1)) == _today(state) and kept(tale["id"], "said", state, {}).has(npc_id):
+			return {"tale": "", "kind": "after", "lines": [tale["said"][npc_id][kept(tale["id"], "said", state)[npc_id]]]}
 		if told(tale["id"], state):
 			after.append_array(tale.get("after", {}).get(npc_id, []))
 	return {} if after.is_empty() else {"tale": "", "kind": "after", "lines": [after[_today(state) % after.size()]]}

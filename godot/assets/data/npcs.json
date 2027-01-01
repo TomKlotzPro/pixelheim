@@ -1154,6 +1154,19 @@
       }
     },
     {
+      "id": "odette",
+      "mapId": "town",
+      "x": 92,
+      "y": 31,
+      "sprite": "odette",
+      "name": "Odette the Baker",
+      "about": "Perrine's sister, who has the mornings (City). On market day she is at her stall instead (market_odette, BakeryTable.placed); their tale is tale_bakery.json.",
+      "wander": false,
+      "minTownTier": 4,
+      "hours": [7, 19],
+      "lines": ["The bread's hers. The mornings are mine. We share the oven, and a drawer of little notes."]
+    },
+    {
       "id": "auberon",
       "mapId": "town",
       "x": 105,
