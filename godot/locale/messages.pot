@@ -1400,6 +1400,62 @@ msgstr ""
 msgid "Winter"
 msgstr ""
 
+#: assets/data/army.json
+msgid "Blackiron's crew"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Bucket chain!"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Chains!"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Greyhold's wall"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Hold the line!"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Nets!"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Pixelheim's guard"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Saltmere's boats"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Shields!"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Smoke!"
+msgstr ""
+
+#: assets/data/army.json
+msgid "Snow!"
+msgstr ""
+
+#: assets/data/army.json
+msgid "The Frostgate's sledges"
+msgstr ""
+
+#: assets/data/army.json
+msgid "The Mirefen's people"
+msgstr ""
+
+#: assets/data/army.json
+msgid "The recruits"
+msgstr ""
+
 #: assets/data/banquet.json
 msgid "+15% XP from every fight"
 msgstr ""
@@ -19508,6 +19564,166 @@ msgstr ""
 msgid "Ulla's sentry, kindly: \"Greyhold's shut, courier. Sorry. Sort out whatever's down Pell's mine and he'll vouch for you.\""
 msgstr ""
 
+#: assets/data/hands.json
+msgid "All ashore. Half of it's even the right way up."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "All in. I counted twice. I fell asleep the first time."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "All of them, and not one ran. They've never respected me like that."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "All sorted. I only helped a bit. Tell them I helped a lot."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Another boat. They come in with the water. I've complained."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Bram's sheep won't go in for him"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Brin has a boat to unload before the tide"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Each to its own pigeonhole."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Empty! Look. You can see the bottom. There's a sweet."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Everybody ate. Nobody ate what they asked for. They were polite."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Fed, the lot of them. Sit down a minute."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Hilda could use a second hammer"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "I'd sign that. I don't sign things."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "It's a shape. I'll find somebody who needs that shape."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Let go of the rope when the crate hangs over the cart."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "More iron. There's always more iron."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Nine tables, two hands, and they all want it hot. Apron's on the peg."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Not one wrong! I'm going to say it was me. Is that all right?"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "People don't write names! They write things like \"the one who shouts\". That's EVERYBODY."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Quay's clear. First time since spring. Don't breathe on it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Sela is two hands short at the inn"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Sheep walk away from you. So does everybody, but sheep you can aim."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Somebody left a tip. In THIS village. I'm framing it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Stacked like books. I can read, you know. I just don't say so."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That'll hold. Here."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That's most of them. The others will come when they're bored."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "That's the iron done for today. Tomorrow there's more. There's always more."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The post wants sorting, and Pip can't read it"
+msgstr ""
+
+#: assets/data/hands.json
+msgid "The tide leaves in a minute, with or without the crates. I'd like it without."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "There's more. People keep writing. I don't know what they find to say."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "They got out. I think they've made a friend on the inside."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "They know me. That's the trouble. They know I don't mean it."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "They're back. They were fed yesterday, and they're BACK."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "They're fed. Go on, before they're hungry again."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "They're in, and they're staying in. I'm sitting on the gate."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Two are swimming. They'll be back with the tide, they always are."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Two plates at a time. Don't run."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Watch the iron's colour."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "Well, they've all got a letter. It's somebody's."
+msgstr ""
+
+#: assets/data/hands.json
+msgid "You've got arms. I've got iron. Iron won't wait, arms can."
+msgstr ""
+
 #: assets/data/hints.json
 msgid "A business you own pays rent daily, and you pay a tenth less there."
 msgstr ""
@@ -37576,8 +37792,76 @@ msgstr ""
 msgid "You, on a stage. How many steps? How many goblins? ...Five hundred exactly? May I check?"
 msgstr ""
 
+#: assets/data/thanks.json
+msgid "Beasts nobody has to fear"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Camps freed"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Dragons set free"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Favours done"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Hands lent"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Keepsakes won back"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Lamps lit along the roads"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Letters carried"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Loads carried"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Maren's letters delivered"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "People brought home"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Places that joined"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Quarrels settled"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Stories lived together"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Things found for somebody"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Wishes granted"
+msgstr ""
+
 #: assets/data/town.json
 msgid "\"Found it in the mountain. Still warm.\" Nobody else is allowed to push."
+msgstr ""
+
+#: assets/data/town.json
+msgid "%d more thanks"
 msgstr ""
 
 #: assets/data/town.json
@@ -37677,6 +37961,10 @@ msgid "A bookshelf. Mostly adventure stories, a few of them true."
 msgstr ""
 
 #: assets/data/town.json
+msgid "A captain, and whoever he can find to command."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A cauldron among the herbs and the jars, where two brews become one better."
 msgstr ""
 
@@ -37705,6 +37993,10 @@ msgid "A feather mattress, and a nightstand with a candle on it."
 msgstr ""
 
 #: assets/data/town.json
+msgid "A flag, a name, and everybody under it."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A fountain on the square, Fafnyr's scale set in its basin."
 msgstr ""
 
@@ -37718,6 +38010,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "A heavy iron coffer, and a chest that glints when it's opened."
+msgstr ""
+
+#: assets/data/town.json
+msgid "A house of your own, the day you can pay Odo for it."
 msgstr ""
 
 #: assets/data/town.json
@@ -37777,6 +38073,10 @@ msgid "A second figure. Neither of them says much."
 msgstr ""
 
 #: assets/data/town.json
+msgid "A share of the village's purse, the morning after any day you were of use."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A shelf of bread by the fire, and the pot always on."
 msgstr ""
 
@@ -37802,6 +38102,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "A third window under the roof, and roses. Nobody planted the roses."
+msgstr ""
+
+#: assets/data/town.json
+msgid "A throne, a court, and everybody's goose."
 msgstr ""
 
 #: assets/data/town.json
@@ -38081,6 +38385,10 @@ msgid "Forty recruits, nine helmets. They take turns. The lawn by the kitchen ga
 msgstr ""
 
 #: assets/data/town.json
+msgid "Forty-five thanks make a Town - and the fountain will want Fafnyr's scale"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Four walls around the cauldron, and the smell kept mostly inside."
 msgstr ""
 
@@ -38194,10 +38502,6 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Hire the goose as a guard"
-msgstr ""
-
-#: assets/data/town.json
-msgid "Hope comes home - bring two of the relics back to Pixelheim"
 msgstr ""
 
 #: assets/data/town.json
@@ -38529,6 +38833,10 @@ msgid "Odo's Emporium"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Odo's plan. The one with the towers on it."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Odo's shop out of the cinders, and his stall back indoors."
 msgstr ""
 
@@ -38613,6 +38921,10 @@ msgid "Pair of Stands"
 msgstr ""
 
 #: assets/data/town.json
+msgid "People ask you for a hand, and pay for it."
+msgstr ""
+
+#: assets/data/town.json
 msgid "People come up to the shrine to put down what weighs on them. Grudges. Debts. A marriage, once."
 msgstr ""
 
@@ -38634,6 +38946,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Pip: \"It's a bit big. You'll grow!\""
+msgstr ""
+
+#: assets/data/town.json
+msgid "Places that ask to join you."
 msgstr ""
 
 #: assets/data/town.json
@@ -38713,6 +39029,10 @@ msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane'
 msgstr ""
 
 #: assets/data/town.json
+msgid "Seventy thanks make a City - at some point nobody can be thanked by name any more"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back."
 msgstr ""
 
@@ -38730,10 +39050,6 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Somebody is knocking."
-msgstr ""
-
-#: assets/data/town.json
-msgid "Someone has chosen to live here - bring one settler home"
 msgstr ""
 
 #: assets/data/town.json
@@ -38909,10 +39225,6 @@ msgid "The dog's kennel goes up tonight on the green. Ana has told the dog. The 
 msgstr ""
 
 #: assets/data/town.json
-msgid "The dragon comes back - hold the square till dawn and set him free"
-msgstr ""
-
-#: assets/data/town.json
 msgid "The eggs in her flowers are hers"
 msgstr ""
 
@@ -38922,10 +39234,6 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The five climbers in bronze on the square. Heroes walk taller past it: +5% XP from every kill."
-msgstr ""
-
-#: assets/data/town.json
-msgid "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
 msgstr ""
 
 #: assets/data/town.json
@@ -38942,6 +39250,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The grand avenue and the flower beds wait on the board."
+msgstr ""
+
+#: assets/data/town.json
+msgid "The great works: roads, walls, a garden nobody asked for."
 msgstr ""
 
 #: assets/data/town.json
@@ -39009,6 +39321,14 @@ msgid "The slate hall"
 msgstr ""
 
 #: assets/data/town.json
+msgid "The small camps: you point, they go."
+msgstr ""
+
+#: assets/data/town.json
+msgid "The small quarrels come to your desk first."
+msgstr ""
+
+#: assets/data/town.json
 msgid "The square is full and nobody is working. Tonight Pixelheim drinks to the hero who went all the way down."
 msgstr ""
 
@@ -39042,6 +39362,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The weapon rack"
+msgstr ""
+
+#: assets/data/town.json
+msgid "The whole company, and the great camps, fought side by side."
 msgstr ""
 
 #: assets/data/town.json
@@ -39158,6 +39482,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Town"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Twenty thanks make a Village - carry, mend, deliver, fight, it all counts"
 msgstr ""
 
 #: assets/data/town.json
@@ -39329,10 +39657,6 @@ msgid "Your word. Right. I'll tell the drivers. We'll stand round it."
 msgstr ""
 
 #: assets/data/town.json
-msgid "a dragon, free"
-msgstr ""
-
-#: assets/data/town.json
 msgid "a fountain, and the inn at half price"
 msgstr ""
 
@@ -39350,14 +39674,6 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "a night at the inn leaves you rested for a while"
-msgstr ""
-
-#: assets/data/town.json
-msgid "a settler"
-msgstr ""
-
-#: assets/data/town.json
-msgid "all four relics"
 msgstr ""
 
 #: assets/data/town.json
@@ -39492,8 +39808,104 @@ msgstr ""
 msgid "the thatched cottage"
 msgstr ""
 
-#: assets/data/town.json
-msgid "two relics"
+#: assets/data/trades.json
+msgid "A hammer of your own"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A hammer that was Hilda's"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A hammer with your grip"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A hammer with your mark"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A length of Gudrun's own string"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A plane set to your hand"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Alchemy"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "An axe Bertil asks to borrow"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "An axe with your name burnt in"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Bertil's spare axe"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Companion"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Cooking"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Fields"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Fishing"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Garrick's second hammer"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Gudrun's old plane"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Herbs"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Joinery"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Master"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Mining"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Not taught yet"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Sewing"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Smithing"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The hammer that found the heart"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Woodcutting"
 msgstr ""
 
 #: assets/data/wayside.json
@@ -41560,6 +41972,18 @@ msgstr ""
 msgid "Under the order book lay the captain's register: seven names, all of them down in the cellars. Open it with {key:register}."
 msgstr ""
 
+#: scripts/features/hands/feature.gd
+msgid "+%d gold"
+msgstr ""
+
+#: scripts/features/hands/feature.gd
+msgid "Lend a hand"
+msgstr ""
+
+#: scripts/features/hands/feature.gd
+msgid "Not now"
+msgstr ""
+
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
 msgstr ""
@@ -42146,6 +42570,14 @@ msgstr ""
 
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."
+msgstr ""
+
+#: scripts/features/thanks/feature.gd
+msgid "+%d thanks"
+msgstr ""
+
+#: scripts/features/thanks/feature.gd
+msgid "+1 thanks"
 msgstr ""
 
 #: scripts/features/throne/feature.gd
@@ -44437,10 +44869,6 @@ msgid "Jingle"
 msgstr ""
 
 #: scripts/sound.gd
-msgid "Master"
-msgstr ""
-
-#: scripts/sound.gd
 msgid "Music"
 msgstr ""
 
@@ -44869,19 +45297,7 @@ msgid "%s's reward for %s"
 msgstr ""
 
 #: scripts/state/economy.gd
-msgid "Alchemy"
-msgstr ""
-
-#: scripts/state/economy.gd
-msgid "Fishing"
-msgstr ""
-
-#: scripts/state/economy.gd
 msgid "Foraging"
-msgstr ""
-
-#: scripts/state/economy.gd
-msgid "Smithing"
 msgstr ""
 
 #: scripts/state/economy.gd
@@ -44930,10 +45346,6 @@ msgstr ""
 
 #: scripts/state/gains.gd
 msgid "+%d XP"
-msgstr ""
-
-#: scripts/state/gains.gd
-msgid "+%d gold"
 msgstr ""
 
 #: scripts/state/game_state.gd

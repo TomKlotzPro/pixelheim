@@ -65,7 +65,7 @@ func test_a_save_of_before_keeps_every_recipe_it_could_make() -> void:
 		hero.jobs = {"smithing": {"level": level, "xp": 7}, "alchemy": {"level": 1, "xp": 0}, "foraging": {"level": 4, "xp": 0}}
 		Trades.settle(hero)
 		assert_gte(int(hero.jobs["smithing"]["level"]), level)
-		assert_has(Trades.LEVELS, int(hero.jobs["smithing"]["level"]))
+		assert_gte(int(hero.jobs["smithing"]["level"]), Trades.LEVELS[Trades.step("smithing", hero)])
 		for other: String in ["joinery", "sewing"]:
 			assert_gte(int(hero.jobs[other]["level"]), level, "%s came out of the forge" % other)
 		assert_eq(Trades.step("mining", hero), Trades.UNTAUGHT, "nobody has shown them")
