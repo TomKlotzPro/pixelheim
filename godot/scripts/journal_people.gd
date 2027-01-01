@@ -29,7 +29,9 @@ func fill() -> void:
 	journal.pages = lying
 	journal.count_line(Text.t("Who could use you today"), journal.art.marks["postmarks"]["count"])
 	if lying.is_empty():
-		BookSheet.write(journal.content, Text.t("Nobody needs anything today. Enjoy it. It never lasts."), journal.art.marks["people"]["empty"], journal.sizes([20, 19, 18]), UiStyle.FADED, false, "center", 4)
+		var empty: Dictionary = journal.art.marks["people"]["empty"]
+		journal.art.stamp(journal.content, "journal/satchel", empty["satchel"], 0)
+		BookSheet.write(journal.content, Text.t("Nobody needs anything today. Enjoy it. It never lasts."), empty["words"], journal.sizes([20, 19, 18]), UiStyle.FADED, false, "center", 4)
 		return
 	journal.selected = maxi(0, lying.find_custom(func(need: Dictionary) -> bool: return Needs.KEY + need["id"] == GameState.progression.tracked))
 	show_leaf()
@@ -66,6 +68,9 @@ static func _leaf(those: Array[Dictionary], mark: Dictionary) -> Array:
 	for head: String in heads:
 		for need: Dictionary in groups[head]:
 			var first: bool = need == groups[head][0]
+			# A breath under the stamps above it.
+			if first and y > float(mark["columns"][side][1]):
+				y += float(mark["gap"])
 			if y + (float(mark["heading"]) if first else 0.0) + float(mark["row"]) > float(mark["foot"]) + 1.0:
 				side += 1
 				if side > 1:
@@ -94,7 +99,7 @@ func show_leaf() -> void:
 	var mark := journal.ruled("people")
 	for spot: Dictionary in leaves[journal.leaf]:
 		if spot.has("head"):
-			journal.heading(journal.listed, spot["head"], Vector2(spot["x"] + 1, spot["y"] + float(mark["heading"]) * 0.42))
+			journal.heading(journal.listed, spot["head"], Vector2(spot["x"] + 1, spot["y"] + float(mark["heading"]) * 0.48))
 		else:
 			_person(spot, mark)
 	for by: int in [-1, 1]:

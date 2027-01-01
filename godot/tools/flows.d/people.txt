@@ -8,3 +8,5 @@ ladder-large | --map town --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --le
 ladder-top | --map town --town-tier 4 --house-tier 4 --day 12 --hour 11:00 --seen standing:1,standing:2,standing:3,standing:4,castle_night,crowned,crown:queen,court:goose:guard --freed goblins,bones,orcs --joined saltmere:owed,blackiron,mirefen,greyhold,frostgate --country highlantern:green:feather journal --tab ladder --keys e,e,s overflow --lang fr | open=journal_screen overflow=0 | quest screen town lang
 # A favour done: its two thanks rise with what it paid, and the book keeps whose they were.
 thanks-noted | --map town --ready slime_trouble --talk-to innkeeper --keys e,wait --wait 1.2 --lang en | open=none thanks=\d+ last errand:slime_trouble .* floats=.*\+2 thanks | town quest
+# Somebody's errand followed, and taken from them: the Next line goes on with it.
+need-taken | --map town --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --level 12 --seen standing:1,standing:2,standing:3,maren_tin --follow need:tomas_golems --talk-to settler_tomas --keys e,wait,e,wait,e --lang en | open=none tracked=tomas_golems nextsays=(?!Show).+ | quest town

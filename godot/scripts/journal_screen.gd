@@ -394,10 +394,12 @@ func over_page(said: String, by: int, does: Callable) -> void:
 ## Somebody's face on a stamp of `place` (Pixelheim's unless said), its corner on `at`.
 func face_on(on: Control, npc_id: String, at: Array, place := "town") -> void:
 	art.stamp(on, "journal/face_" + place, at)
-	var face := Faces.of(String(Npcs.by_id(npc_id, GameState.settlement.settlers).get("sprite", "")))
+	var sprite := String(Npcs.by_id(npc_id, GameState.settlement.settlers).get("sprite", ""))
+	var face := Faces.of(sprite)
 	if face != null:
 		var room: Array = art.marks["people"]["face"]
-		on.add_child(Book.drawn(Ink.part(face, Rect2(room[0], room[1], room[2], room[3])), Vector2(at[0], at[1])))
+		# Lower down for a tall hat, which hid its wearer's eyes.
+		on.add_child(Book.drawn(Ink.part(face, Rect2(room[0], art.marks["people"]["hats"].get(sprite, room[1]), room[2], room[3])), Vector2(at[0], at[1])))
 
 
 ## A page of rows' marks, with Large reading text its own.

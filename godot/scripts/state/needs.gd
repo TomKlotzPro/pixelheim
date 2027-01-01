@@ -15,14 +15,16 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const KEY := "need:"
 
 
-static func today(state: GameStateScript) -> Array[Dictionary]:
+## `only`: of the errands that one alone, whose givers take ten milliseconds to look up
+## (the Next line asks after the one followed twice a second).
+static func today(state: GameStateScript, only := "") -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return out
 	for feature in Features.all():
 		out.append_array(feature.needs(state))
 	for quest: Dictionary in Quests.all():
-		if _waits(quest, state):
+		if only in ["", quest["id"]] and _waits(quest, state):
 			out.append({"id": quest["id"], "kind": "errand", "who": quest["giver"], "says": quest["brief"], "pays": int(quest["reward"].get("gold", 0)), "worth": worth("errand"), "taken": false})
 	var tale := Tales.by_id(Tales.offered(state))
 	if not tale.is_empty():
@@ -31,7 +33,7 @@ static func today(state: GameStateScript) -> Array[Dictionary]:
 
 
 static func by_id(id: String, state: GameStateScript) -> Dictionary:
-	return Catalog.one(today(state), id)
+	return Catalog.one(today(state, id), id)
 
 
 static func worth(kind: String) -> int:
@@ -77,8 +79,10 @@ static func _before(one: Dictionary, other: Dictionary, by: Array[String], most:
 	return one["id"] < other["id"]
 
 
-## An errand still to be taken from somebody the hero can reach.
+## An errand still to be taken from somebody the hero can reach, and the one they
+## would give: theirs come one at a time (Questing.resolve_quests).
 static func _waits(quest: Dictionary, state: GameStateScript) -> bool:
 	var giver := String(quest.get("giver", ""))
 	return not state.progression.quests.has(quest["id"]) and not Journal.is_main_line(quest) and not quest.has("found") and state.questing.quest_open(quest) \
-		and Post.reachable(giver, state.progression, state.settlement, state.world.discovered)
+		and Post.reachable(giver, state.progression, state.settlement, state.world.discovered) \
+		and Quests.for_giver(giver).filter(func(one: Dictionary) -> bool: return not state.progression.quests.get(one["id"], {}).get("done", false))[0] == quest

@@ -177,7 +177,7 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 		tale["begun"] = _today(state)
 		state.mark_seen(KEY + id + ":begun")
 		# Said yes to, the Next line leads there: a quest the hero follows keeps it.
-		if state.progression.tracked == "" or state.progression.tracked.begins_with(KEY):
+		if state.progression.tracked in ["", Needs.KEY + KEY + id] or state.progression.tracked.begins_with(KEY):
 			state.progression.tracked = KEY + id
 	tale.erase("asked")
 	tale["day"] = _today(state)

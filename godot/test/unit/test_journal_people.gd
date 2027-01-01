@@ -106,6 +106,22 @@ func test_one_is_followed_and_the_next_line_leads_there() -> void:
 	assert_eq(_open().selected, 1, "the page opens on them")
 
 
+## Somebody's errand followed from the page: once it is taken, the Next line goes on
+## with it, and a tale begun goes on the same way.
+func test_an_errand_followed_goes_on_once_taken() -> void:
+	_town()
+	var errands := Needs.today(GameState).filter(func(need: Dictionary) -> bool: return need["kind"] == "errand")
+	assert_gt(errands.size(), 4)
+	for errand: Dictionary in errands:
+		GameState.progression.tracked = Needs.KEY + errand["id"]
+		GameState.questing.resolve_quests(errand["who"])
+		assert_eq(GameState.progression.tracked, errand["id"], "%s gives what the page says they want" % errand["who"])
+	var tale := Tales.offered(GameState)
+	GameState.progression.tracked = Needs.KEY + Tales.KEY + tale
+	Tales.go_on(tale, GameState)
+	assert_eq(GameState.progression.tracked, Tales.KEY + tale)
+
+
 ## Down the last of a page turns it, and so does a click on its foot.
 func test_the_keys_run_over_the_page() -> void:
 	_town()

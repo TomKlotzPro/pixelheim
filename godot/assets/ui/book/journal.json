@@ -462,8 +462,16 @@
    ],
    "foot": 199,
    "heading": 11,
+   "gap": 2,
    "row": 37,
-   "face": [11, 9, 32, 32],
+   "face": [11, 13, 32, 32],
+   "hats": {
+    "keeper": 19,
+    "alchemist": 19,
+    "hermit": 19,
+    "mayor": 18,
+    "snikt": 18
+   },
    "pane": [2, 2],
    "bow": [3, 2],
    "pays": 7,
@@ -483,7 +491,10 @@
     "frostgate": "frostgate",
     "mountain_road": "morvax_forge"
    },
-   "empty": [40, 84, 142, 60],
+   "empty": {
+    "satchel": [96, 90],
+    "words": [30, 136, 164, 30]
+   },
    "large": {
     "heading": 14,
     "row": 45,
