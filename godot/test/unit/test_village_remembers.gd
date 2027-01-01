@@ -359,7 +359,7 @@ func test_at_the_inn_they_come_in_by_the_door() -> void:
 	GameState.world.steps = NOON
 	var guests: Array[Npc] = []
 	for id: String in ["villager_bram", "settler_loras"]:
-		guests.append(world.folk._stand(Evenings.moved(Npcs.by_id(id, ["settler_loras"])).merged({"guest": true})))
+		guests.append(world.folk.stand_one(Evenings.moved(Npcs.by_id(id, ["settler_loras"])).merged({"guest": true})))
 	world.folk.keep_hours(true)
 	await wait_physics_frames(3)
 	GameState.world.steps = NIGHT

@@ -266,7 +266,7 @@ class Swallow extends Node2D:
 		queue_redraw()
 
 	func _draw() -> void:
-		var up := int(Time.get_ticks_msec() / 90.0 + get_index()) % 2 == 0
+		var up := int(GameClock.msec() / 90.0 + get_index()) % 2 == 0
 		for row: Array in [[-1, 0, 3, 1], [0, 1, 1, 1]] + ([[-3, -2, 1, 1], [-2, -1, 1, 1], [2, -1, 1, 1], [3, -2, 1, 1]] if up else [[-3, 1, 2, 1], [2, 1, 2, 1]]):
 			draw_rect(Rect2(row[0], row[1], row[2], row[3]), Color("2e2036"))
 
