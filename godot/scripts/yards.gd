@@ -90,7 +90,7 @@ const TALL_BLUE := Vector2i(88, 38)
 ## (PIX-524).
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
-	{"art": "crate", "cell": Vector2i(35, 9), "shift": Vector2i(4, 0), "by": ODO, "age": 1},
+	{"art": "crate", "cell": Vector2i(35, 9), "shift": Vector2i(4, 0), "by": ODO, "age": 1, "till": Guard.HOUSE},
 	# Over a spot of the lawn whose two dark tufts looked back at you.
 	{"grows": "bush_2", "wall": true, "cell": Vector2i(34, 5), "by": ODO, "age": 1},
 	{"art": "chopping_block", "cell": Vector2i(66, 8), "by": UPPER, "age": 1, "clearing": true},
@@ -112,7 +112,7 @@ const PIECES := [
 	{"art": "kitchen_garden_3", "cell": Vector2i(21, 4), "flat": true, "by": MAREN, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(22, 4), "flat": true, "by": MAREN, "age": 2},
 	{"art": "flowerbed_red", "cell": Vector2i(18, 8), "shift": Vector2i(-4, 0), "by": MAREN, "age": 2},
-	{"art": "sacks", "cell": Vector2i(36, 9), "shift": Vector2i(8, 0), "by": ODO, "age": 2},
+	{"art": "sacks", "cell": Vector2i(36, 9), "shift": Vector2i(8, 0), "by": ODO, "age": 2, "till": Guard.HOUSE},
 	{"art": "crate", "cell": Vector2i(64, 9), "by": UPPER, "age": 2},
 	{"art": "barrel", "cell": Vector2i(29, 17), "by": VEX, "age": 2},
 	{"art": "woodpile", "cell": Vector2i(65, 14), "by": FORGE, "age": 2},
@@ -131,7 +131,7 @@ const PIECES := [
 	{"art": "kitchen_garden_3", "cell": Vector2i(15, 28), "flat": true, "by": MOSS, "age": 3},
 	{"art": "kitchen_garden_1", "cell": Vector2i(16, 28), "flat": true, "by": MOSS, "age": 3},
 	{"art": "woodpile", "cell": Vector2i(12, 31), "shift": Vector2i(-3, 0), "by": MOSS, "age": 3},
-	{"art": "basket", "cell": Vector2i(36, 7), "by": ODO, "age": 3},
+	{"art": "basket", "cell": Vector2i(36, 7), "by": ODO, "age": 3, "till": Guard.HOUSE},
 	{"art": "cart", "cell": Vector2i(64, 16), "by": FORGE, "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(71, 28), "age": 3},
@@ -170,7 +170,11 @@ const PIECES := [
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
 	# Old Tomas's last bucket, by where he sits of an evening.
-	{"art": "planter_3", "cell": Vector2i(36, 5), "age": 1, "needs": "tale:last_bucket"},
+	{"art": "planter_3", "cell": Vector2i(42, 6), "age": 1, "needs": "tale:last_bucket"},
+	# The shed by the north street that the mayor calls a barracks, from the day there
+	# is a captain to sleep in it: what Odo kept there goes back into his shop.
+	# (`hedge`: the lawn behind it is come at from the street, past the City's lamps.)
+	{"art": "guard_town", "cell": Vector2i(35, 9), "shift": Vector2i(7, 0), "hedge": true, "age": 3, "needs": Guard.HOUSE},
 ]
 ## What a festival sets out on the square (no market comes that day,
 ## MarketDay.open): the table everybody brought something to,
@@ -298,6 +302,23 @@ const RULINGS := [
 	{"art": "tea_table", "cell": Vector2i(143, 18), "ruling": "court:mother:tea"},
 	{"art": "coins_drying", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:lend"},
 	{"art": "wish_chair", "cell": Vector2i(37, 25), "paved": true, "ruling": "court:wishes:leave"},
+	# And what was settled at the right hand's desk (Desk): a bucket at the forge, or
+	# a warm trough by the well; the children's on the river's bank; the wool there too,
+	# or green on Mira's line; the shrine's yard, or Ana's own wall; where everybody cut
+	# the corner to Odo's; and along the inn's front.
+	{"art": "bucket_forge", "cell": Vector2i(64, 18), "ruling": "desk:bucket:own"},
+	{"art": "trough", "cell": Vector2i(34, 33), "paved": true, "smokes": "steam", "ruling": "desk:bucket:fill"},
+	{"art": "school_slate", "cell": Vector2i(45, 35), "ruling": "desk:kite:turns"},
+	{"art": "kites_two", "cell": Vector2i(45, 35), "ruling": "desk:kite:two"},
+	{"art": "washing_1", "line": 3, "cell": Vector2i(51, 35), "ruling": "desk:steam:river"},
+	{"art": "washing_green", "line": 3, "cell": Vector2i(15, 16), "ruling": "desk:steam:green"},
+	{"art": "beehive", "cell": Vector2i(14, 9), "paved": true, "ruling": "desk:bees:stay"},
+	{"art": "flowerbed_yellow", "cell": Vector2i(12, 32), "ruling": "desk:bees:home"},
+	{"art": "flowerbed_yellow_2", "cell": Vector2i(3, 32), "ruling": "desk:bees:home"},
+	{"art": "signpost", "cell": Vector2i(30, 14), "ruling": "desk:grass:sign"},
+	{"art": "scarecrow", "cell": Vector2i(30, 14), "ruling": "desk:grass:scarecrow"},
+	{"art": "woodpile", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:wood"},
+	{"art": "bench_wide", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:bench"},
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard round the kitchen garden, a dummy two cells from whoever hits it and

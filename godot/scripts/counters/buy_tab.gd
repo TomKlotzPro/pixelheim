@@ -65,8 +65,9 @@ func _goods() -> Array[Dictionary]:
 			# What the card measures and draws: the piece as the shop sells it.
 			"piece": {"itemId": item_id, "rarity": "common", "bonus": 0} if Catalog.item(item_id).has("slot") else {},
 			"tag": "Pixelheim's own" if signature else ("Owner's pick" if picked_here and item_id not in stock else ""),
-			"words": words, "verb": verb(), "enabled": GameState.pack.gold >= price,
+			"words": words, "verb": verb(), "enabled": GameState.pack.gold >= price and Wants.room(item_id, GameState) > 0,
 			"action": _buy.bind(item_id),
+			"why_of": func() -> String: return Text.t("No more of those will fit: %d is a load.") % Wants.fits(GameState) if Wants.room(item_id, GameState) <= 0 else "",
 		})
 	return out
 
@@ -133,6 +134,9 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 	var numbers: Array[Dictionary] = []
 	if piece.is_empty():
 		line = joined(line, InventoryScreen.stat_line(item, 0))
+		if Wants.is_bulky(row.get("item_id", "")):
+			var room := Wants.room(row["item_id"], GameState)
+			line = Text.t("You can carry %d more") % room if room > 0 else Text.t("That's all of these you can carry")
 	else:
 		var worn := GameState.trade.worn_against(row["item_id"])
 		line = joined(line, worn_line(worn))

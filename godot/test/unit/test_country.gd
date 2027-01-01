@@ -16,6 +16,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	state.free()
+	GameState.new_game("Robin", "warrior")
 
 
 func _join(places: Array, day: int) -> void:
@@ -36,6 +37,7 @@ func test_it_waits_for_the_morning_after_the_fifth() -> void:
 
 
 func test_its_name_and_its_flag_are_kept_and_said() -> void:
+	GameState.mark_seen(Crowning.CROWNED)
 	assert_eq([Realm.flag(state.settlement), Realm.on_walls(state.settlement), Country.over("town", state.settlement)], ["red_crown", "", ""], "the crown's, and none on the walls")
 	state.mark_seen("crown:queen")
 	Country.found(state, "postmark", "blue", "tower")

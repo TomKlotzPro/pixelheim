@@ -80,6 +80,7 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 		var still := stand_thing(root, art, Vector2(HamletArt.cells_wide(art) * TILE / 2.0, sort_y - rise) - Vector2(0, sort_y))
 		if kind == "fountain":
 			_light_fountain(view, root, still, prop["cell"])
+			_sink_scale(view, root, still)
 		elif WorldArt.about(HamletArt.family(art), art).has("flame"):
 			burn(view, root, still, art)
 		# A run of fence's posts would lay a dark band, so it casts none.
@@ -181,6 +182,29 @@ static func _light_fountain(view: MapView, root: Node2D, basin: Node2D, cell: Ve
 	view.props.add_child(light)
 	lit.set_meta("light", light)
 	lit.tree_exiting.connect(light.queue_free)
+
+
+## Fafnyr's scale on the basin's floor, from the dawn he is free: under the water
+## by day, its warmth over the dark by night. In the fountain's own pixels, so
+## laid on the fountain's foot (`under`, tools/hand/story.py).
+static func _sink_scale(view: MapView, root: Node2D, basin: Node2D) -> void:
+	if not Bells.over(GameState.progression):
+		return
+	var under: Array = WorldArt.about("story", "scale_sunk")["under"]
+	for lit: bool in [false, true]:
+		var sunk := AnimatedSprite2D.new()
+		sunk.name = "scale_lit" if lit else "scale"
+		sunk.sprite_frames = WorldArt.frames("story", "scale_sunk", THING_FPS, lit)
+		sunk.centered = false
+		sunk.offset = -Vector2(under[0], under[1])
+		sunk.position = basin.position
+		if not GameState.settings.reduce_motion:
+			sunk.play()
+		if lit:
+			sunk.material = Lights.unshaded()
+			sunk.visible = false
+			view.night_glows.append(sunk)
+		root.add_child(sunk)
 
 
 ## A thing's small flames (a shrine's candle, a garland's paper lanterns): what

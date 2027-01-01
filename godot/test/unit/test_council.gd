@@ -11,6 +11,7 @@ func before_each() -> void:
 	Controls.apply({})
 	GameState.new_game("Tester", "warrior")
 	GameState.settlement.town_tier = 4
+	GameState.settlement.house = {"owned": true, "tier": Crowning.CASTLE, "storage": {}}
 	GameState.mark_seen(Crowning.CROWNED)
 
 

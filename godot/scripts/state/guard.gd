@@ -1,12 +1,14 @@
 class_name Guard
 extends RefCounted
 ## areas: town story rooms +town_house*
-## The crown's own guard (Tom: "that I can hire guards, like a king"),
-## town.json's `guard`: signed for at the council table in the castle's hall,
-## the captain first. Each is a villager at a post of their own from then on
-## (npcs.json). Each morning the captain tells what the night's round found,
-## and hands it over. The story ledger keeps who serves (`guard:<id>`), the
-## house the day of the last report.
+## The hero's own guard (Tom: "that I can hire guards, like a king"),
+## town.json's `guard`: the head of the council signs for the captain first, at
+## the council table, then for two more; whoever `needs` the company waits for a
+## boss (Standing.may). Each is a villager at a post of their own from then on
+## (npcs.json), about the village until there is a castle to stand before. Each
+## morning the captain tells what the night's round found, and hands it over. The
+## story ledger keeps who serves (`guard:<id>`), the house the day of the last
+## report.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const CAPTAIN := "captain"
@@ -15,12 +17,32 @@ const TOLD := "report"
 const MORNING := 6
 
 
+## The guardhouse, a yard's piece that stands from the captain on.
+const HOUSE := "guard:captain"
+
+
 static func key(id: String) -> String:
 	return "guard:" + id
 
 
 static func one(id: String) -> Dictionary:
 	return Catalog.one(Town.guard()["hires"], id)
+
+
+## Where `hire` stands: about the village until there is a castle to guard.
+static func post(hire: Dictionary, settlement: SettlementState) -> String:
+	return hire["post"] if Crowning.lives_in_castle(settlement) else hire.get("village", hire["post"])
+
+
+## What the guard adds to the village's yards (Yards): its house.
+static func laid(seen: Array[String]) -> Array[String]:
+	return seen.filter(func(entry: String) -> bool: return entry == HOUSE)
+
+
+## Whether `id` is one of the guard at the castle, up all night at their post: in
+## the village they go in at dark as anybody, to the guardhouse.
+static func stays_up(id: String, settlement: SettlementState) -> bool:
+	return Crowning.lives_in_castle(settlement) and Town.guard()["hires"].any(func(hire: Dictionary) -> bool: return id in hire["who"])
 
 
 ## Those who serve, as `hires` has them.
@@ -34,6 +56,8 @@ static func blocker(hire: Dictionary, state: GameStateScript) -> String:
 		return Text.t("Already serving.")
 	if hire["id"] != CAPTAIN and not state.has_seen(key(CAPTAIN)):
 		return Text.t("The captain first: somebody has to give the orders.")
+	if not Standing.may(hire.get("needs", "guard"), state.progression, state.settlement):
+		return Text.t("The village can only feed three of them. The boss of Pixelheim could feed them all.")
 	return "" if state.pack.gold >= int(hire["cost"]) else Text.t("Not enough gold.")
 
 

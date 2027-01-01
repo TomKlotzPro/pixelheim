@@ -1,6 +1,6 @@
 """The great map's own picture (scripts/realm_screen.gd): the realm as it lies, seen from high up by whoever wears the crown.
 Every place stands where the game's maps have it (LAY), so a camp's mark (`facts`) lies on the camp. `python realm.py` paints
-realm.png and the marks laid over it (realm_foe, realm_free, realm_company, realm_ring) into the ledger's folder."""
+realm.png, realm_village.png (the same before there is a castle) and the marks laid over them (realm_foe, realm_free, realm_company, realm_ring) into the ledger's folder."""
 import json, os
 from ink import *
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = os.path.join(ROOT, 'assets/ui/book/ledger')
@@ -123,6 +123,17 @@ def river(p):
     return grow(m, 1)
 
 
+def village(p):
+    """Before its walls and its castle: the roofs about the town hall, and the clock that is a little fast."""
+    ground = oval(105, 93, 20, 8); p.put(ground, 'e4cc94'); p.put({q for q in ground if noise(4, 31)(*q) > .6}, 'cbb880')
+    for x, foot, roof in ((92, 90, SLATE), (112, 89, RED), (86, 95, RED), (118, 94, THATCH)): home(p, x, foot, roof)
+    wall = box(99, 88, 111, 96); p.put(near(wall), K); p.put(wall, 'e8e4e6'); p.put(box(109, 88, 111, 96), 'a8a2b4')
+    roof = poly((97, 89), (100, 82), (110, 82), (113, 89)); p.put(near(roof), K); p.put(roof, SLATE[1]); p.put(rim(roof, 0, -1), SLATE[0]); p.put({q for q in roof if q[0] > 108}, SLATE[2])
+    bell = box(103, 75, 107, 83); p.put(near(bell), K); p.put(bell, 'fff2d6'); p.put(box(106, 75, 107, 83), 'd9bd98'); p.put({(104, 78), (105, 78), (104, 79)}, K)
+    cap = poly((102, 75), (105, 70), (108, 75)); p.put(near(cap), K); p.put(cap, SLATE[1]); p.put(box(104, 91, 107, 96), RED[1]); p.put({(101, 91), (101, 92), (109, 91), (109, 92)}, '5cacc0')
+    for x, foot, roof in ((93, 101, THATCH), (101, 104, RED), (110, 102, SLATE)): home(p, x, foot, roof)
+
+
 def town(p):
     """The village that became a city, its castle and its walls."""
     x0, x1, back, front = 86, 124, 84, 100
@@ -168,7 +179,7 @@ def mountain(p):
     for i, (x, y, r) in enumerate(((95, 9, 1.6), (97, 6, 2.1), (101, 4, 2.6))): m = oval(x, y, r * 1.3, r); p.put(m, 'e4d6d4'); p.put(rim(m, 1, 1), 'b8a8b4')
 
 
-def realm():
+def realm(town=town):
     p = Plate(WIDE, TALL); land = coast(); whose = lands(p, land); sea(p, land)
     for i, (x, f, h, w, t, s) in enumerate(((14, 24, 14, 22, CRAG, 0), (32, 20, 13, 20, CRAG, .3), (50, 24, 17, 26, CRAG, .3), (24, 33, 13, 22, CRAG, 0), (43, 34, 11, 20, CRAG, 0), (62, 34, 12, 20, CRAG, 0), (8, 38, 10, 16, RUST, 0), (38, 43, 8, 16, RUST, 0),
                                                (150, 22, 14, 22, CRAG, .4), (168, 19, 12, 20, CRAG, .4), (181, 25, 13, 20, CRAG, .2), (156, 31, 9, 17, CRAG, 0), (139, 38, 9, 17, CRAG, .3), (104, 17, 9, 13, CRAG, .6), (135, 13, 9, 15, CRAG, .7))): peak(p, x, f, h, w, t, i + 60, s)
@@ -204,4 +215,4 @@ def ring():
 
 
 if __name__ == '__main__':
-    for name, plate in (('realm', realm()), ('realm_foe', mark(FOE)), ('realm_free', mark(FREE)), ('realm_company', mark(COMPANY)), ('realm_ring', ring())): plate.image().save(os.path.join(OUT, name + '.png'))
+    for name, plate in (('realm', realm()), ('realm_village', realm(village)), ('realm_foe', mark(FOE)), ('realm_free', mark(FREE)), ('realm_company', mark(COMPANY)), ('realm_ring', ring())): plate.image().save(os.path.join(OUT, name + '.png'))

@@ -13,6 +13,7 @@ import things_market as market
 import things_promised as promised
 import things_village as village
 import things_yard as yard
+import named
 from things_shapes import *
 
 # ------------------------------------------------------------------ light
@@ -313,7 +314,7 @@ WINTER = dict({name + out: -1 for name in LAMPS for out in ('', '_off')}, signpo
 
 if __name__ == '__main__':
     folder = sys.argv[1] if len(sys.argv) > 1 else WORLD
-    p = {**pieces(), **market.pieces(), **yard.pieces(), **harbour.pieces(), **village.pieces(), **finds.pieces(), **court.pieces(), **crown.pieces(), **promised.pieces(), **gardens.pieces(), **egg.pieces()}
+    p = {**pieces(), **market.pieces(), **yard.pieces(), **harbour.pieces(), **village.pieces(), **finds.pieces(), **court.pieces(), **crown.pieces(), **promised.pieces(), **gardens.pieces(), **egg.pieces(), **named.given()}
     p.update({name + '_snow': snowed(p[name], sink) for name, sink in WINTER.items()})
     pack('things', p, folder)
     print(len(p), 'pieces')

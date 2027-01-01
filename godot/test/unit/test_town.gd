@@ -120,7 +120,7 @@ func test_a_project_waits_for_its_age_then_for_its_price() -> void:
 	assert_eq(blocker.call(), "It takes 3\u00a0×\u00a0Marsh Reed.")
 	state.pack.items["marsh_reed"] = 3
 	assert_eq(blocker.call(), "")
-	assert_string_contains(Town.project_blocker("fountain", state.progression, state.settlement, 99999, {"dragon_scale": 9}), "Finish the Village")
+	assert_string_contains(Town.project_blocker("fountain", state.progression, state.settlement, 99999, {"sea_glass": 9}), "Finish the Village")
 
 
 func test_the_last_project_of_an_age_raises_the_town() -> void:

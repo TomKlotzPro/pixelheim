@@ -80,12 +80,13 @@ func test_the_recruits_ask_what_their_quests_ask() -> void:
 			assert_false(RegEx.create_from_string("\\d+ gold").search(line) != null, "%s asks no price: %s" % [recruit["id"], line])
 
 
-func test_the_fountains_age_says_it_wants_the_scale() -> void:
+## A hero who lets Fafnyr sleep sees a City all the same: nothing any age is
+## built of comes from him, and none says it does.
+func test_no_age_waits_for_the_dragon() -> void:
 	for age: Dictionary in Town.ages():
 		for project: Dictionary in age["projects"]:
-			if project["cost"].get("items", {}).has("dragon_scale"):
-				var line: String = age["requires"][0]["line"]
-				assert_string_contains(line, "scale", "age %d tells of the scale" % age["tier"])
+			assert_false(project["cost"].get("items", {}).has("dragon_scale"), project["id"])
+		assert_false("scale" in JSON.stringify(age["requires"]), "age %d" % age["tier"])
 
 
 var _decks := {}

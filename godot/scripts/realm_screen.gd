@@ -1,7 +1,7 @@
 class_name RealmScreen
 extends LedgerScreen
 ## areas: town rooms travel +town_house*
-## The great map in the castle's hall, for whoever wears the crown (Realm):
+## The great map by the council's table, for whoever has a guard to send (Realm):
 ## on the left the realm as it lies, a rag on a stick at each foes' camp, the
 ## crown's pennon where one is free and its tent where the company is; on the
 ## right the camps, whom to send to each and their pay. The company is called
@@ -32,7 +32,7 @@ func _open() -> void:
 
 
 func _title() -> String:
-	return "The realm"
+	return "The realm" if GameState.has_seen(Crowning.CROWNED) else "The country round"
 
 
 func _intro() -> String:
@@ -40,7 +40,7 @@ func _intro() -> String:
 
 
 func _view() -> String:
-	return "realm"
+	return "realm" if Crowning.lives_in_castle(GameState.settlement) else "realm_village"
 
 
 func _words_at() -> String:
@@ -95,7 +95,7 @@ func _card(row: Dictionary) -> Dictionary:
 	return super(row).merged({
 		"line": led % Guard.one(entry["lead"])["name"], "picture": null,
 		"face": Ink.part(art("beasts/" + String(entry["foe"])), Rect2(FACES[entry["foe"]], Vector2(50, 56))),
-		"words": entry["report"] if row["done"] else entry["sent"] if row["camp"] == _away() else entry["words"],
+		"words": Standing.addressed(entry["report"]) if row["done"] else entry["sent"] if row["camp"] == _away() else entry["words"],
 	}, true)
 
 

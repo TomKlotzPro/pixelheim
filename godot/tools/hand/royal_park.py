@@ -3,7 +3,7 @@ balustrades, clipped yews, orange trees in their boxes, urns, long beds, benches
 import masonry as M
 from places_fort import coals, fire
 from places_walls import CLOTHS
-from things_crown import BORNE, GOLD
+from things_crown import BORNE, GOLD, LETTER
 from things_village import *
 
 G, B, H = 'gilt', 'blackiron', 'pine'
@@ -93,11 +93,12 @@ def pole(cloth, device):
         c.rect(x - 1 + i, 9, x - 1 + i, g - 6, C('oak', t))
     for y in (g - 9, g - 22):
         c.rect(x - 1, y, x + 1, y, C(G, 3)); c.dot(x - 1, y, C(G, 4)); c.dot(x + 1, y, C(G, 1))
-    c.map(x - 3, 3, ['y..y..g', 'yy.y.gg', 'yyyyggg', 'YYyyygg', '.ggggG.'], {'y': C(G, 3), 'Y': C(G, 4), 'g': C(G, 2), 'G': C(G, 1)})
+    # a crown on the mast, a plain knob while there is none
+    c.map(x - 3, 3, ['..yyg..', '.YYyyg.', '.Yyygg.', '.yygGG.', '..gGG..'] if device == 'letter' else ['y..y..g', 'yy.y.gg', 'yyyyggg', 'YYyyygg', '.ggggG.'], {'y': C(G, 3), 'Y': C(G, 4), 'g': C(G, 2), 'G': C(G, 1)})
     c.rect(x - 10, y0 - 3, x + 10, y0 - 2, C(G, 3)); c.rect(x - 10, y0 - 3, x + 3, y0 - 3, C(G, 4)); c.rect(x - 10, y0 - 1, x + 10, y0 - 1, C(G, 1))
     for ex in (x - 11, x + 11):
         c.rect(ex, y0 - 4, ex, y0 - 1, C(G, 4 if ex < x else 2))
-    ramp, borne = CLOTHS[cloth], BORNE[device]
+    ramp, borne = CLOTHS[cloth], LETTER if device == 'letter' else BORNE[device]
 
     def hung(n):
         for i in range(19):                                   # three folds, wide and narrow
@@ -333,5 +334,5 @@ def barrow():
 def pieces():
     p = dict(lamp=(lamp(), 1), brazier=(brazier(False), 1), brazier_lit=(brazier(True), 1), balustrade=(balustrade(), 3), balustrade_gap=(balustrade(True), 3), yew_cone=(yew('cone'), 1), yew_rounds=(yew('rounds'), 1),
              orange_1=(orange_tree(1), 1), orange_2=(orange_tree(2), 1), urn_1=(urn(1), 1), urn_2=(urn(2), 1), bed_1=(bed(5, 1), 5), bed_2=(bed(5, 2), 5), bench=(bench(), 2), sentry_box=(sentry_box(), 1), barrow=(barrow(), 2))
-    p.update({'pole_%s_%s' % (cloth, device): (pole(cloth, device), 1) for cloth in CLOTHS for device in BORNE})
+    p.update({'pole_%s_%s' % (cloth, device): (pole(cloth, device), 1) for cloth in CLOTHS for device in BORNE} | {'pole_red_letter': (pole('red', 'letter'), 1)})
     return {name: (cel, dict(cells=[wide, 1], **facts)) for name, ((cel, facts), wide) in p.items()}

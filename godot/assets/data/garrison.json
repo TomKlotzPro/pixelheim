@@ -1,11 +1,15 @@
 {
-  "about": "Greyhold's garrison (chapter 4): seven soldiers fifty years dead and still at their posts in the cellars, and Captain Hale's register, which says who they are. Each `remark` is all the hero has to know one by, so it names one thing (`thing`, tools/hand/garrison.py) and nobody else's. `says`: at his post. `present`: his own last line, once called by his name. `other`: how he shrugs off a name that isn't his. `of`: what the others say when his is called at them. `left`: his thing, tidy at the post. `found`: where a hero who has read the captain's order book is handed the register. `lights`: at the knights' feet in the hall, one a man. `silence` and `listens`: the captain's call once nobody is left to answer it. `signs`: as he stands down. `hall`: said once, coming into his hall. Rule: scripts/state/garrison.gd.",
+  "about": "Greyhold's garrison (chapter 4): seven soldiers fifty years dead and still at their posts in the cellars, and Captain Hale's register, which says who they are. Each `remark` is all the hero has to know one by, so it names one thing (`thing`, tools/hand/garrison.py) and nobody else's. `says`: at his post. `present`: his own last line, once called by his name. `other`: how he shrugs off a name that isn't his. `of`: what the others say when his is called at them. `left`: his thing, tidy at the post. `found`: where a hero who has read the captain's order book is handed the register. `lights`: at the knights' feet in the hall, one a man. `silence` and `listens`: the captain's call once nobody is left to answer it. `signs`: as he stands down. `unwritten`: his second and third words as he does, to a hero who came before Maren's letter to him. `hall`: said once, coming into his hall. Rule: scripts/state/garrison.gd.",
   "item": "greyhold_register",
   "sceneId": "hale_order_book",
   "named": "hollow_captain",
   "stranger": "A hollow guard",
   "silence": "The Hollow Captain calls his watch. Nobody comes.",
   "listens": "...Dunn? ...Hask?",
+  "unwritten": [
+    "(Nobody gave you a line for him. You find one.) \"Oskar isn't coming home. Stand down, Captain.\"",
+    "(A breath fifty years long.) ...Then my watch is over. (He holds out Oskar's shield.) Take it to Maren. Tell her I kept it."
+  ],
   "signs": "(You hand him the register. He reads it to the end, and signs under the seventh name.) All seven. Then I was the last one up.",
   "hall": "Seven small lights stand at the knights' feet.",
   "found": ["keep", "cellars", "cellars_crypt"],

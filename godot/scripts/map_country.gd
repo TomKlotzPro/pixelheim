@@ -196,4 +196,5 @@ static func company_on(on: CanvasItem, center: Vector2) -> void:
 ## Its standard, the top left corner on `corner`.
 static func standard_on(on: CanvasItem, corner: Vector2) -> void:
 	var shape: Array = MapGround.STAMPS["standard"]
-	stamp(on, "standard", colours()[0] * DEVICES.size() + colours()[1], Rect2(corner, Vector2(shape[1], shape[2])))
+	# The village's own letter, before the crown, is the strip's last.
+	stamp(on, "standard", colours()[0] * DEVICES.size() + colours()[1] if colours()[1] >= 0 else int(shape[3]) - 1, Rect2(corner, Vector2(shape[1], shape[2])))

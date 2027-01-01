@@ -118,3 +118,21 @@ func test_the_night_ends_one_way_and_nobody_kills_him() -> void:
 	state.mark_seen(Finale.LEASH)
 	assert_eq(Finale.way(state.progression), Finale.MARCH)
 	assert_false(Finale.is_free(state.progression))
+
+
+## The village's next age is told once: whoever comes home after, and whatever
+## they are thanked for.
+func test_an_age_opens_once() -> void:
+	state.settlement.projects.assign(Town.projects_through(1))
+	state.settlement.town_tier = 1
+	state.settlement.thanks["load"] = 19
+	state.holdings.note_age_open()
+	assert_eq(state.reveals.size(), 0, "one short")
+	state.settlement.thanks["load"] = 20
+	state.holdings.note_age_open()
+	state.holdings.note_age_open()
+	assert_eq(state.reveals, ["opens:2"] as Array[String])
+	state.reveals.clear()
+	state.mark_seen("opens:2")
+	state.holdings.note_age_open()
+	assert_eq(state.reveals.size(), 0, "told (Stage.play_reveals)")
