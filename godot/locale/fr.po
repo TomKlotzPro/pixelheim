@@ -19978,7 +19978,7 @@ msgstr "(Il écoute le chapeau.) Il y a des boutons, là‑dedans. L'intention y
 
 #: assets/data/hands.json
 msgid "(He listens. To the square, to the river, to nothing at all.) ...It's out. One coin short. Leave it. Somebody'll find it."
-msgstr "(Il écoute. La place, la rivière, et puis rien du tout.) … Elle est sortie. Il manque une pièce. Laissez. Quelqu'un la trouvera."
+msgstr "(Il écoute. La place, la rivière, et puis rien du tout.) …Elle est sortie. Il manque une pièce. Laissez. Quelqu'un la trouvera."
 
 #: assets/data/hands.json
 msgid "(It has been licked. That's a no.)"
