@@ -2,7 +2,7 @@
 # By day there is nobody: the ring of posts and the bird.
 lanterns-day | --map offing --at 40,115 --day 3 --hour 11:00 | lanterns=0/35 sellers0.* | travel
 # A story with teeth told to the carver buys the heron, by keys.
-lanterns-story | --map offing --at 34,103 --day 3 --hour 21:00 --hunted tidecaller --wait 2 --keys e,wait,e,wait,e,wait,e,wait,e | lanterns=35/35 sellers12 met:carver,told:carver:tidecaller,got:head_heron | travel,trade
+lanterns-story | --map offing --at 34,103 --day 3 --hour 21:00 --hunted tidecaller --wait 2 --keys e,wait,e,wait,e,wait,e,wait,e | lanterns=35/35 sellers12 met:carver,told:carver:tidecaller,got:head_heron | travel trade
 # A word said of nothing beside the old man is worth a moon.
 lanterns-silence | --map offing --at 32,112 --day 3 --hour 21:00 --wait 13 | lanterns=35/35 sellers12 got:head_moon | travel
 # Moon tea at the market: it is morning, and they let go.
