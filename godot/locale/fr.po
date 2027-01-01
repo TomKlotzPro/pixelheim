@@ -21452,6 +21452,298 @@ msgstr "Vous aviez une heure d'avance sur moi. J'ai pris une soupe en route, et 
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr "C'est vous, la poste ? Je marche dans vos pas depuis ce matin. Vous prenez les flaques bien droit."
 
+#: assets/data/isle_pirates.json
+msgid "A cheese would have gone straight."
+msgstr "Un fromage serait allé droit."
+
+#: assets/data/isle_pirates.json
+msgid "A civic ball."
+msgstr "Une boule citoyenne."
+
+#: assets/data/isle_pirates.json
+msgid "A cough? I've been mid-sentence since Tuesday."
+msgstr "Une toux ? Je suis au milieu d'une phrase depuis mardi."
+
+#: assets/data/isle_pirates.json
+msgid "A victory for everyone. Chiefly me."
+msgstr "Une victoire pour tous. Surtout pour moi."
+
+#: assets/data/isle_pirates.json
+msgid "ALL HANDS ON DUCK!"
+msgstr "TOUS SUR LE PONEY !"
+
+#: assets/data/isle_pirates.json
+msgid "At my age a foot goes where it likes."
+msgstr "À mon âge, un pied va où il veut."
+
+#: assets/data/isle_pirates.json
+msgid "BOOT! BOOT!"
+msgstr "BOTTE ! BOTTE !"
+
+#: assets/data/isle_pirates.json
+msgid "Beaten by the post. Again."
+msgstr "Battue par la poste. Encore."
+
+#: assets/data/isle_pirates.json
+msgid "Best of three. Best of nine."
+msgstr "En trois manches. En neuf."
+
+#: assets/data/isle_pirates.json
+msgid "COFFEE! COFFEE!"
+msgstr "TOUX CHAUD ! TOUX CHAUD !"
+
+#: assets/data/isle_pirates.json
+msgid "DINNER! DINNER!"
+msgstr "DÎNER ! DÎNER !"
+
+#: assets/data/isle_pirates.json
+msgid "DON'T WAKE THE FIG!"
+msgstr "NE RÉVEILLEZ PAS LE THON !"
+
+#: assets/data/isle_pirates.json
+msgid "Did you see? Did ANYBODY see?"
+msgstr "Vous avez vu ? QUELQU'UN a vu ?"
+
+#: assets/data/isle_pirates.json
+msgid "Downhill. All my life."
+msgstr "En descente. Toute ma vie."
+
+#: assets/data/isle_pirates.json
+msgid "Eighty-one. Write that down."
+msgstr "Quatre-vingt-un ans. Notez-le."
+
+#: assets/data/isle_pirates.json
+msgid "GOOD MOANING!"
+msgstr "BON CHOUR !"
+
+#: assets/data/isle_pirates.json
+msgid "Ha. Guessed."
+msgstr "Ha. Deviné."
+
+#: assets/data/isle_pirates.json
+msgid "I aimed at the noise."
+msgstr "J'ai visé le bruit."
+
+#: assets/data/isle_pirates.json
+msgid "I declare this match open. I also declare I'm winning."
+msgstr "Je déclare ce match ouvert. Je déclare aussi que je gagne."
+
+#: assets/data/isle_pirates.json
+msgid "I didn't like to insist."
+msgstr "Je n'ai pas voulu insister."
+
+#: assets/data/isle_pirates.json
+msgid "I dispute that."
+msgstr "Je conteste."
+
+#: assets/data/isle_pirates.json
+msgid "I have brought my ruler."
+msgstr "J'ai apporté ma règle."
+
+#: assets/data/isle_pirates.json
+msgid "I have measured it nine times. You won."
+msgstr "J'ai mesuré neuf fois. Vous avez gagné."
+
+#: assets/data/isle_pirates.json
+msgid "I meant that. I regret it."
+msgstr "C'était voulu. Je le regrette."
+
+#: assets/data/isle_pirates.json
+msgid "I shall appoint a committee."
+msgstr "Je nommerai une commission."
+
+#: assets/data/isle_pirates.json
+msgid "I shan't say a word."
+msgstr "Je ne dirai pas un mot."
+
+#: assets/data/isle_pirates.json
+msgid "I was distracted by me."
+msgstr "Je me suis distrait tout seul."
+
+#: assets/data/isle_pirates.json
+msgid "I won? Oh no. Are you all right?"
+msgstr "J'ai gagné ? Oh non. Ça va aller ?"
+
+#: assets/data/isle_pirates.json
+msgid "I'll be brief about it. In nine parts."
+msgstr "Je serai bref. En neuf parties."
+
+#: assets/data/isle_pirates.json
+msgid "I'll carry it gently."
+msgstr "Je la porterai doucement."
+
+#: assets/data/isle_pirates.json
+msgid "I'll throw it gently. Stand back."
+msgstr "Je la lance doucement. Reculez."
+
+#: assets/data/isle_pirates.json
+msgid "I'm very calm. I'm so calm."
+msgstr "Je suis très calme. Je suis tellement calme."
+
+#: assets/data/isle_pirates.json
+msgid "I've nothing to add. But."
+msgstr "Je n'ai rien à ajouter. Mais."
+
+#: assets/data/isle_pirates.json
+msgid "I've one eye, and it's guessing."
+msgstr "J'ai un œil, et il devine."
+
+#: assets/data/isle_pirates.json
+msgid "It didn't want to go."
+msgstr "Elle n'avait pas envie d'y aller."
+
+#: assets/data/isle_pirates.json
+msgid "It is a perfectly good ruler. It is merely young."
+msgstr "C'est une très bonne règle. Elle est seulement jeune."
+
+#: assets/data/isle_pirates.json
+msgid "It was nearer in my day."
+msgstr "C'était plus près, de mon temps."
+
+#: assets/data/isle_pirates.json
+msgid "It's always been there."
+msgstr "Il a toujours été là."
+
+#: assets/data/isle_pirates.json
+msgid "It's for the cheese, that string."
+msgstr "C'est pour le fromage, cette ficelle."
+
+#: assets/data/isle_pirates.json
+msgid "It's in no hurry. Nor am I."
+msgstr "Elle n'est pas pressée. Moi non plus."
+
+#: assets/data/isle_pirates.json
+msgid "It's only a game. I've been up since four."
+msgstr "Ce n'est qu'un jeu. Je suis debout depuis quatre heures."
+
+#: assets/data/isle_pirates.json
+msgid "It's the OFFICIAL ruler. It was cheaper."
+msgstr "C'est la règle OFFICIELLE. Elle était moins chère."
+
+#: assets/data/isle_pirates.json
+msgid "LAND OH NO!"
+msgstr "ERRE EN VUE !"
+
+#: assets/data/isle_pirates.json
+msgid "Let the record show it!"
+msgstr "Que ce soit consigné !"
+
+#: assets/data/isle_pirates.json
+msgid "Lighter than a bucket."
+msgstr "Plus léger qu'un seau."
+
+#: assets/data/isle_pirates.json
+msgid "Like rolling a cheese."
+msgstr "Comme faire rouler un fromage."
+
+#: assets/data/isle_pirates.json
+msgid "Mathematically, this was inevitable."
+msgstr "Mathématiquement, c'était inévitable."
+
+#: assets/data/isle_pirates.json
+msgid "My knees have asked to be left out of this."
+msgstr "Mes genoux ont demandé à rester en dehors de ça."
+
+#: assets/data/isle_pirates.json
+msgid "My knees voted."
+msgstr "Mes genoux ont voté."
+
+#: assets/data/isle_pirates.json
+msgid "Nobody saw that."
+msgstr "Personne n'a vu."
+
+#: assets/data/isle_pirates.json
+msgid "Note that."
+msgstr "Notez-le."
+
+#: assets/data/isle_pirates.json
+msgid "Now, the wrist. The wrist is a story."
+msgstr "Alors, le poignet. Le poignet, c'est toute une histoire."
+
+#: assets/data/isle_pirates.json
+msgid "Oh, well done. Have my egg cup."
+msgstr "Oh, bien joué. Prenez mon coquetier."
+
+#: assets/data/isle_pirates.json
+msgid "PIECES OF CAKE! PIECES OF CAKE!"
+msgstr "DES PIÈCES DE HUIT‑RES !"
+
+#: assets/data/isle_pirates.json
+msgid "SPRING! SPRING!"
+msgstr "PISTACHE ! PISTACHE !"
+
+#: assets/data/isle_pirates.json
+msgid "Say nothing."
+msgstr "Ne dites rien."
+
+#: assets/data/isle_pirates.json
+msgid "Sorry. Sorry, ball."
+msgstr "Pardon. Pardon, la boule."
+
+#: assets/data/isle_pirates.json
+msgid "Strike that from the record."
+msgstr "Rayez ça du registre."
+
+#: assets/data/isle_pirates.json
+msgid "Ten fingers, all useful."
+msgstr "Dix doigts, tous utiles."
+
+#: assets/data/isle_pirates.json
+msgid "That reminds me of a whale."
+msgstr "Ça me rappelle une baleine."
+
+#: assets/data/isle_pirates.json
+msgid "That string was there when I got here."
+msgstr "Cette ficelle était là quand je suis arrivé."
+
+#: assets/data/isle_pirates.json
+msgid "That's the one."
+msgstr "Et voilà."
+
+#: assets/data/isle_pirates.json
+msgid "The ground is four degrees out."
+msgstr "Le terrain penche de quatre degrés."
+
+#: assets/data/isle_pirates.json
+msgid "The office congratulates you. I don't."
+msgstr "La mairie vous félicite. Moi, non."
+
+#: assets/data/isle_pirates.json
+msgid "The sun. And the other sun."
+msgstr "Le soleil. Et l'autre soleil."
+
+#: assets/data/isle_pirates.json
+msgid "To the inch. My inch."
+msgstr "Au pouce près. Mon pouce."
+
+#: assets/data/isle_pirates.json
+msgid "Two for you, the last for me."
+msgstr "Deux pour vous, la dernière pour moi."
+
+#: assets/data/isle_pirates.json
+msgid "WHO WANTS SHOES?"
+msgstr "QUI VEUT DES CHAUSSURES ?"
+
+#: assets/data/isle_pirates.json
+msgid "Was that too hard?"
+msgstr "C'était trop fort ?"
+
+#: assets/data/isle_pirates.json
+msgid "Well. One of us had to."
+msgstr "Ma foi. Il en fallait un."
+
+#: assets/data/isle_pirates.json
+msgid "What foot? That's a shoe."
+msgstr "Quel pied ? C'est une chaussure."
+
+#: assets/data/isle_pirates.json
+msgid "Who moved the island?"
+msgstr "Qui a bougé l'île ?"
+
+#: assets/data/isle_pirates.json
+msgid "Words fail me. Briefly."
+msgstr "Les mots me manquent. Brièvement."
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr "« Elle sonne un peu faux. La garnison aussi chantait faux. Ils se seraient plu ici. »"
@@ -21847,6 +22139,10 @@ msgstr "Bertil. Bûcheron. J'ai abattu tous les arbres de ce bois sauf un, et c'
 #: assets/data/npcs.json
 msgid "Bess"
 msgstr "Bess"
+
+#: assets/data/npcs.json
+msgid "Black Agatha"
+msgstr "Agatha la Noire"
 
 #: assets/data/npcs.json
 msgid "Blackiron Plate, head to toe. That's our iron. Don't dent it. ...Dent it a bit. Shows it works."
@@ -22257,6 +22553,10 @@ msgid "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
 msgstr "Les lys de givre ne s'ouvrent que dans la neige. Vex, à Pixelheim, ne jure que par eux."
 
 #: assets/data/npcs.json
+msgid "Gentle Hugh"
+msgstr "Hugh le Doux"
+
+#: assets/data/npcs.json
 msgid "Give me a vault worth guarding, and I will make Pixelheim's money WORK."
 msgstr "Donnez-moi une chambre forte digne d'être gardée, et je ferai TRAVAILLER l'argent de Pixelheim."
 
@@ -22489,8 +22789,16 @@ msgid "I declared the spring open. It had already started. That's in the minutes
 msgstr "J'ai déclaré le printemps ouvert. Il avait déjà commencé. C'est aussi dans le procès-verbal."
 
 #: assets/data/npcs.json
+msgid "I did the boarding. I always knocked."
+msgstr "Je faisais les abordages. Je frappais toujours avant d'entrer."
+
+#: assets/data/npcs.json
 msgid "I did the moon in the play! It's a lamp. You only have to stand very still and not wave."
 msgstr "J'ai fait la lune dans la pièce ! C'est une lampe. Il faut juste ne pas bouger et ne pas faire coucou."
+
+#: assets/data/npcs.json
+msgid "I don't like to go on. Anyway, where was I? The whale. The FIRST whale."
+msgstr "Je n'aime pas m'étendre. Bref, j'en étais où ? La baleine. La PREMIÈRE baleine."
 
 #: assets/data/npcs.json
 msgid "I don't read them. I weigh them. This one's an apology."
@@ -22519,6 +22827,10 @@ msgstr "J'ai pris le thé avec la mère de Serra. Elle m'a dit de me tenir droit
 #: assets/data/npcs.json
 msgid "I hid in the leaves for an hour. Nobody was looking for me. I won, though."
 msgstr "Je me suis caché une heure dans les feuilles. Personne ne me cherchait. Mais j'ai gagné."
+
+#: assets/data/npcs.json
+msgid "I keep the score. I keep it somewhere. It'll turn up."
+msgstr "Je tiens le score. Je le tiens quelque part. Il finira par se montrer."
 
 #: assets/data/npcs.json
 msgid "I keep the shrine. Or it keeps me. I sweep, it hums, and folk come up here to put things down."
@@ -22677,6 +22989,10 @@ msgid "I was one coin short before you were crowned, Majesty. I've written it do
 msgstr "Il me manquait déjà une pièce avant votre couronnement, Majesté. Je l'ai noté, pour que personne ne vous soupçonne."
 
 #: assets/data/npcs.json
+msgid "I was the navigator. We were going to the Spice Islands. ...I don't wish to discuss it."
+msgstr "J'étais à la navigation. Nous allions aux îles aux Épices. …Je ne souhaite pas en parler."
+
+#: assets/data/npcs.json
 msgid "I waved them off. Somebody had to. I'm told it was very good waving."
 msgstr "Je leur ai fait signe au départ. Il fallait bien quelqu'un. Il paraît que c'était très réussi."
 
@@ -22703,6 +23019,10 @@ msgstr "Je rentrerais bien, mais de ce côté-ci, c'est sec. …C'était sec."
 #: assets/data/npcs.json
 msgid "I'd have gone with them. I had my coat on. Then somebody mentioned cheese."
 msgstr "Je serais bien parti avec eux. J'avais mis mon manteau. Et puis quelqu'un a parlé de fromage."
+
+#: assets/data/npcs.json
+msgid "I'd play with you. I've nothing on until I die."
+msgstr "Je jouerais bien avec vous. Je n'ai rien de prévu jusqu'à ma mort."
 
 #: assets/data/npcs.json
 msgid "I'd wished for a cheese. I've had a letter from the bank. I can have it in the spring, less three per cent."
@@ -23325,6 +23645,10 @@ msgid "Odette the Baker"
 msgstr "Odette la boulangère"
 
 #: assets/data/npcs.json
+msgid "Odile the Exact"
+msgstr "Odile l'Exacte"
+
+#: assets/data/npcs.json
 msgid "Odile the Goose-girl"
 msgstr "Odile la gardeuse d'oies"
 
@@ -23359,6 +23683,10 @@ msgstr "La vieille Hessa"
 #: assets/data/npcs.json
 msgid "Old Jory's ring! He told us the flask was bottomless. We told him he was. We owe him an apology."
 msgstr "L'anneau du vieux Jory ! Il disait que la gourde était sans fond. On lui répondait que c'était lui. On lui doit des excuses."
+
+#: assets/data/npcs.json
+msgid "Old Noll"
+msgstr "Le vieux Noll"
 
 #: assets/data/npcs.json
 msgid "Old Pell"
@@ -23403,6 +23731,14 @@ msgstr "Une cloche, quand vous aurez un moment. Rien ne presse. Ce n'est que du 
 #: assets/data/npcs.json
 msgid "One coin short. Since the first day. (She looks at the one in your hand.) Not that one."
 msgstr "Il manque une pièce. Depuis le premier jour. (Elle regarde celle que vous avez en main.) Pas celle-là."
+
+#: assets/data/npcs.json
+msgid "One eye. And that one's guessing."
+msgstr "Un œil. Et encore, il devine."
+
+#: assets/data/npcs.json
+msgid "One eye. And that one's guessing. It guessed your size."
+msgstr "Un œil. Et encore, il devine. Il a deviné votre pointure."
 
 #: assets/data/npcs.json
 msgid "One lamp, fifty years. Forty lamps can't be harder."
@@ -23661,6 +23997,14 @@ msgid "Seven folds is the most any steel will take. After that it is the arm, no
 msgstr "Sept replis, c'est le maximum que l'acier supporte. Au-delà, c'est le bras qui compte, pas le fer."
 
 #: assets/data/npcs.json
+msgid "Seven paces by three. I did say roughly."
+msgstr "Sept pas sur trois. J'ai bien dit : environ."
+
+#: assets/data/npcs.json
+msgid "Seven to... Hm? Who's winning? What year?"
+msgstr "Sept à… Hein ? Qui gagne ? En quelle année ?"
+
+#: assets/data/npcs.json
 msgid "She brought me a cake. With my own eggs in it. ...It's a good cake."
 msgstr "Elle m'a apporté un gâteau. Avec mes œufs dedans. …Il est bon, ce gâteau."
 
@@ -23691,6 +24035,10 @@ msgstr "Il brille. Tous les bateaux de la baie sont rentrés cette nuit, et deux
 #: assets/data/npcs.json
 msgid "Ships ask me what's flying about up north. I say it's a dragon, he's all right, he's with the courier. They pay their dues faster now."
 msgstr "Les bateaux me demandent ce qui vole, là‑haut, au nord. Je réponds : un dragon, il est gentil, il est avec la poste. Depuis, ils paient le port plus vite."
+
+#: assets/data/npcs.json
+msgid "Silent Bastien"
+msgstr "Bastien le Muet"
 
 #: assets/data/npcs.json
 msgid "Since your letter Old Pell tells the one about the flat cage to anyone with ears. It gets flatter."
@@ -23821,6 +24169,10 @@ msgid "Somebody took my comb off the south-west point. The seals miss me, I'll h
 msgstr "Quelqu'un a pris mon peigne sur la pointe du sud-ouest. Les phoques me regrettent, sachez-le."
 
 #: assets/data/npcs.json
+msgid "Somebody's been trying on slippers. Did they fit? I'm asking for six people."
+msgstr "Quelqu'un a essayé des pantoufles. Elles allaient bien ? Je demande pour six personnes."
+
+#: assets/data/npcs.json
 msgid "Something worse below, I said. It only wanted the door. It sleeps on the hill now, and nobody's asked for the picks back."
 msgstr "Quelque chose de pire en bas, je disais. Il cherchait juste la porte. Il dort sur la colline, maintenant, et personne n'a réclamé les pioches."
 
@@ -23875,6 +24227,14 @@ msgstr "Le ragoût de Tam, comme il le faisait : trop de poivre et une chanson
 #: assets/data/npcs.json
 msgid "Ten gold for a bed and no questions. The bards say my stew brought a man back from the brink."
 msgstr "Dix pièces d'or pour un lit, et pas de questions. Les bardes disent que mon ragoût a ramené un homme du seuil de la mort."
+
+#: assets/data/npcs.json
+msgid "Ten of them. Count. \"Two fingers\" was what I ordered, at the bar. Names stick."
+msgstr "J'en ai dix. Comptez. « Deux doigts », c'était ma commande, au bar. Les noms, ça colle."
+
+#: assets/data/npcs.json
+msgid "Terror of the southern seas, retired. Mind the geraniums."
+msgstr "La terreur des mers du Sud, à la retraite. Attention aux géraniums."
 
 #: assets/data/npcs.json
 msgid "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
@@ -24533,6 +24893,10 @@ msgid "There's snow on every fence. I have to wipe them first. It's very nearly 
 msgstr "Il y a de la neige sur toutes les clôtures. Il faut que je les essuie d'abord. C'est presque du travail."
 
 #: assets/data/npcs.json
+msgid "They call me Silent Bastien. I was asleep when they chose it. I've been explaining ever since. So, my uncle..."
+msgstr "On m'appelle Bastien le Muet. Je dormais quand ils ont choisi. Depuis, j'explique. Donc, mon oncle…"
+
+#: assets/data/npcs.json
 msgid "They call you {title} now! I'm going to be {title} too. Tomorrow, probably."
 msgstr "On t'appelle {title}, maintenant ! Moi aussi, je serai {title}. Demain, sûrement."
 
@@ -24685,6 +25049,10 @@ msgid "Two wolf pelts for the saddles, and the stable is Pixelheim's."
 msgstr "Deux peaux de loup pour les selles, et l'écurie est à Pixelheim."
 
 #: assets/data/npcs.json
+msgid "Two-Fingers"
+msgstr "Deux-Doigts"
+
+#: assets/data/npcs.json
 msgid "Ulla let me stay. I fetch the water. It's a living."
 msgstr "Ulla m'a laissé rester. Je vais chercher l'eau. Faut bien vivre."
 
@@ -24763,6 +25131,10 @@ msgstr "Avec la neige, une lampe éclaire toute la rue. Je songe à lui verser u
 #: assets/data/npcs.json
 msgid "Wood moves in spring. I've measured every door in this street twice. They've all moved."
 msgstr "Le bois travaille, au printemps. J'ai mesuré deux fois chaque porte de cette rue. Elles ont toutes bougé."
+
+#: assets/data/npcs.json
+msgid "Would you like some soup? It's only loud when it boils."
+msgstr "Un peu de soupe ? Elle ne fait du bruit que quand elle bout."
 
 #: assets/data/npcs.json
 msgid "Wren the Stablemaster"
@@ -37756,6 +38128,174 @@ msgstr "Il y a une source sur la route de la montagne, avant la vieille forge. J
 msgid "Up the mountain road, short of the old smithy. You'll hear it first. I expect it talks. I would."
 msgstr "Sur la route de la montagne, avant la vieille forge. On l'entend d'abord. Elle doit causer. Moi, je causerais."
 
+#: assets/data/tale_pirates.json
+msgid "(She looks at the sea for a while. It's the wind.) That's seven of us that know, then. Budge up, everyone."
+msgstr "(Elle regarde la mer un moment. C'est le vent.) Ça fait sept à savoir, alors. Poussez-vous, tout le monde."
+
+#: assets/data/tale_pirates.json
+msgid "Ask the other five pirates what they remember of the map"
+msgstr "Demander aux cinq autres pirates ce qu'ils se rappellent de la carte"
+
+#: assets/data/tale_pirates.json
+msgid "Bowls. You throw it, and then somebody else bends down. I've waited all my life for this game."
+msgstr "Les boules. On lance, et c'est un autre qui se baisse. J'ai attendu ce jeu toute ma vie."
+
+#: assets/data/tale_pirates.json
+msgid "D'you know what was in it, under the gold? Our old boots. Thirty years guarding BOOTS. Hugh cried. They still pinch."
+msgstr "Vous savez ce qu'il y avait, sous l'or ? Nos vieilles bottes. Trente ans à garder des BOTTES. Hugh a pleuré. Elles serrent encore."
+
+#: assets/data/tale_pirates.json
+msgid "Dig it up, then put the ground back"
+msgstr "Le déterrer, puis remettre le terrain"
+
+#: assets/data/tale_pirates.json
+msgid "Don't wake it. Please. It was up all night being looked at."
+msgstr "Ne le réveillez pas. S'il vous plaît. On l'a regardé toute la nuit."
+
+#: assets/data/tale_pirates.json
+msgid "Each of them knows one piece, and will tell you how wrong the others are. It goes up on the slate."
+msgstr "Chacun en connaît un morceau, et vous dira combien les autres se trompent. Tout finit sur l'ardoise."
+
+#: assets/data/tale_pirates.json
+msgid "Flat ground. Dead flat. \"You could play bowls on that\", I said. Bastien said nothing. So I must have dreamt it."
+msgstr "Du plat. Tout plat. « On pourrait y jouer aux boules », j'ai dit. Bastien n'a rien dit. Donc j'ai dû rêver."
+
+#: assets/data/tale_pirates.json
+msgid "Flat, shady, north of the cannon. Could be anywhere. Don't look at the pig."
+msgstr "Plat, à l'ombre, au nord du canon. Ça peut être n'importe où. Ne regardez pas le cochon."
+
+#: assets/data/tale_pirates.json
+msgid "Forty paces from the water. Noll will tell you about the moon. The moon is not a unit."
+msgstr "À quarante pas de l'eau. Noll vous parlera de la lune. La lune n'est pas une unité."
+
+#: assets/data/tale_pirates.json
+msgid "HUGH! The soup spoons! (It takes an hour. The pig supervises.) Same ground. One bump. We'll say it was always there."
+msgstr "HUGH ! Les cuillères à soupe ! (Une heure. Le cochon surveille.) Même terrain. Une bosse. On dira qu'elle a toujours été là."
+
+#: assets/data/tale_pirates.json
+msgid "Here: a set of balls. Three-pounders. Lay a ground at home, by your pond, and come back and tell us who cheated."
+msgstr "Tenez : un jeu de boules. Faites un terrain chez vous, près de votre étang, et revenez nous dire qui a triché."
+
+#: assets/data/tale_pirates.json
+msgid "How's the ground at home? Who cheats? Somebody must. Otherwise it's only throwing."
+msgstr "Et le terrain, chez vous ? Qui triche ? Il faut que quelqu'un triche. Sinon, c'est juste lancer."
+
+#: assets/data/tale_pirates.json
+msgid "I dug the hole. I can't be expected to know where it was as well."
+msgstr "J'ai creusé le trou. On ne peut pas me demander en plus de savoir où."
+
+#: assets/data/tale_pirates.json
+msgid "I make it eleven places. Ten, if one doesn't count the pig. One doesn't."
+msgstr "Je compte onze endroits. Dix, sans le cochon. On ne compte pas le cochon."
+
+#: assets/data/tale_pirates.json
+msgid "I've been practising. With cheeses. The village smells of it and I regret nothing."
+msgstr "Je m'entraîne. Avec des fromages. Le village sent le fromage et je ne regrette rien."
+
+#: assets/data/tale_pirates.json
+msgid "I've drafted rules for the bowls. Forty pages. Rule one: the mayor was nearest."
+msgstr "J'ai rédigé un règlement pour les boules. Quarante pages. Article un : le maire était plus près."
+
+#: assets/data/tale_pirates.json
+msgid "If we dig it up, where do we play? ...But you found it, and a finder gets a say. Well?"
+msgstr "Si on creuse, on joue où ? …Mais c'est vous qui avez trouvé, et ça donne une voix. Alors ?"
+
+#: assets/data/tale_pirates.json
+msgid "In the shade. Agatha said \"mind your head\" to a tree. Odile will say forty paces. She was on my shoulders."
+msgstr "À l'ombre. Agatha a dit « attention à la tête » à un arbre. Odile dira quarante pas. Elle était sur mes épaules."
+
+#: assets/data/tale_pirates.json
+msgid "It's been down there thirty years. It's learnt patience. I haven't."
+msgstr "Il est là‑dessous depuis trente ans. Il a appris la patience. Moi, non."
+
+#: assets/data/tale_pirates.json
+msgid "Lay a ground at home, by your pond. Play badly. Come back and tell us who cheated."
+msgstr "Faites un terrain chez vous, près de votre étang. Jouez mal. Revenez nous dire qui a triché."
+
+#: assets/data/tale_pirates.json
+msgid "Leave it where it is"
+msgstr "Le laisser où il est"
+
+#: assets/data/tale_pirates.json
+msgid "Let's find it"
+msgstr "Allons le trouver"
+
+#: assets/data/tale_pirates.json
+msgid "Mind the pig. Mind the geraniums. That's the whole of the law here."
+msgstr "Attention au cochon. Attention aux géraniums. C'est toute la loi, ici."
+
+#: assets/data/tale_pirates.json
+msgid "Nobody looks under the pig. It's a rule. It's the only rule we've never broken."
+msgstr "On ne regarde pas sous le cochon. C'est une règle. La seule qu'on n'ait jamais enfreinte."
+
+#: assets/data/tale_pirates.json
+msgid "North of the cannon, in the shade, under the moon, where nobody ever looks: under the pig."
+msgstr "Au nord du canon, à l'ombre, sous la lune, là où personne ne regarde jamais : sous le cochon."
+
+#: assets/data/tale_pirates.json
+msgid "Port Slippers, the morning after. Somebody has sewn the pig a cushion."
+msgstr "Port-Pantoufle, le lendemain matin. Quelqu'un a cousu un coussin au cochon."
+
+#: assets/data/tale_pirates.json
+msgid "Port Slippers, the morning after. The chest stands open in the sun, and somebody has already sat in it."
+msgstr "Port-Pantoufle, le lendemain matin. Le coffre est ouvert au soleil, et quelqu'un s'est déjà assis dedans."
+
+#: assets/data/tale_pirates.json
+msgid "See Black Agatha, who has something for you"
+msgstr "Voir Agatha la Noire, qui a quelque chose pour vous"
+
+#: assets/data/tale_pirates.json
+msgid "See what lies where the map says"
+msgstr "Voir ce qu'il y a là où la carte le dit"
+
+#: assets/data/tale_pirates.json
+msgid "Somewhere with Sand"
+msgstr "Quelque part avec du sable"
+
+#: assets/data/tale_pirates.json
+msgid "Tell Black Agatha where her treasure is"
+msgstr "Dire à Agatha la Noire où est son trésor"
+
+#: assets/data/tale_pirates.json
+msgid "The map? NORTH of the cannon. Hugh will say a tree. There was no tree. There was a whale. Let me start with the whale."
+msgstr "La carte ? Au NORD du canon. Hugh dira un arbre. Il n'y avait pas d'arbre. Il y avait une baleine. Commençons par la baleine."
+
+#: assets/data/tale_pirates.json
+msgid "The treasure of Port Slippers was under the pig. Everybody knew. Somebody had to ask."
+msgstr "Le trésor de Port-Pantoufle était sous le cochon. Tout le monde le savait. Il fallait que quelqu'un demande."
+
+#: assets/data/tale_pirates.json
+msgid "There is a cross under the pig, in the middle of the bowls ground. She may not be surprised."
+msgstr "Il y a une croix sous le cochon, au milieu du terrain de boules. Elle n'en sera peut-être pas surprise."
+
+#: assets/data/tale_pirates.json
+msgid "There was a map. Each of them learnt a piece by heart. They've each forgotten a different one. Ask."
+msgstr "Il y avait une carte. Ils en ont appris un morceau chacun. Ils ont tous oublié quelque chose de différent. Demandez."
+
+#: assets/data/tale_pirates.json
+msgid "Under the moon... all three of them. The night of the battle. It was ONE moon, and Fingers had the bottle... zzz."
+msgstr "Sous la lune… les trois. Le soir de la bataille. Il y en avait UNE, et c'est Deux-Doigts qui avait la bouteille… zzz."
+
+#: assets/data/tale_pirates.json
+msgid "Under the pig. Yes. We know, dear. We've known since the second summer. Why d'you think nobody moves the pig?"
+msgstr "Sous le cochon. Oui. On le sait. Depuis le deuxième été. Pourquoi croyez-vous que personne ne déplace le cochon ?"
+
+#: assets/data/tale_pirates.json
+msgid "We had a vote. Six for, and the parrot said \"plumage\". Here: your own balls. Three-pounders. They'd like a quiet life."
+msgstr "On a voté. Six pour, et le perroquet a dit « plumage ». Tenez : vos boules à vous. Elles aimeraient une vie tranquille."
+
+#: assets/data/tale_pirates.json
+msgid "Where? Ah. Somewhere with sand."
+msgstr "Où ça ? Ah. Quelque part avec du sable."
+
+#: assets/data/tale_pirates.json
+msgid "You looked. Oh dear. Well. I'll put the soup on."
+msgstr "Vous avez regardé. Oh là là. Bon. Je mets la soupe à chauffer."
+
+#: assets/data/tale_pirates.json
+msgid "You throw like somebody who can keep a secret. I buried a treasure once. Ours. All of it."
+msgstr "Vous lancez comme quelqu'un qui sait garder un secret. J'ai enterré un trésor, autrefois. Le nôtre. En entier."
+
 #: assets/data/tale_play.json
 msgid "(She writes it down.) \"Courier: one.\" I shan't act. I'll just make sure it's correct."
 msgstr "(Elle le note.) « Messager : un. » Je ne jouerai pas. Je veillerai à ce que ce soit exact."
@@ -41996,6 +42536,86 @@ msgstr "La mer en reprend une"
 msgid "Your arms are full. Constance has a scale."
 msgstr "Vous avez les bras pleins. Constance a une balance."
 
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "%s wins, and has your doubloon."
+msgstr "%s gagne, et garde votre doublon."
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "%s, beaten: %d gold, and their cup goes on the shelf."
+msgstr "Victoire contre %s : %d pièces d'or, et sa coupe va sur l'étagère."
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "%s, beaten: %d gold."
+msgstr "Victoire contre %s : %d pièces d'or."
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "AHEM!"
+msgstr "HUM HUM !"
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Ah... ah..."
+msgstr "Ah… ah…"
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Closer. I'll measure. Nobody look."
+msgstr "La mienne est plus près. Je mesure. Que personne ne regarde."
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Coming! Coming!"
+msgstr "J'arrive ! J'arrive !"
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Move the mark, hold {key:interact}, let go: early it rolls, late it drops."
+msgstr "Déplacez la marque, tenez {key:interact}, lâchez : tôt, ça roule ; tard, ça tombe."
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Once more to leave the game as it stands."
+msgstr "Encore une fois pour quitter la partie en l'état."
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "A short one, to seven"
+msgstr "Une courte, en sept"
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The chest: %d gold for the finder, nine spoons, and seven pairs of very old boots."
+msgstr "Le coffre : %d pièces d'or pour la trouvaille, neuf cuillères et sept paires de très vieilles bottes."
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The map is whole, on the slate. It doesn't point at the sea. It points at the pig."
+msgstr "La carte est complète, sur l'ardoise. Elle ne montre pas la mer. Elle montre le cochon."
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The pig is the jack. Nobody moves the pig."
+msgstr "Le cochon fait le cochonnet. Personne ne déplace le cochon."
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The proper length, to thirteen"
+msgstr "La vraie, en treize"
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "Under the pig, scratched in the shell: a cross. The pig opens one eye. It has always known."
+msgstr "Sous le cochon, tracée dans le sable : une croix. Le cochon ouvre un œil. Il l'a toujours su."
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "A seventh pair, new, in their box. Exactly your size."
+msgstr "Une septième paire, neuve, dans sa boîte. Exactement votre pointure."
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "Black Agatha's. \"NO BOARDING. Wipe your feet.\""
+msgstr "Chez Agatha la Noire. « ABORDAGE INTERDIT. Essuyez vos pieds. »"
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "Odile's. The door is four degrees out. There is a note to that effect."
+msgstr "Chez Odile. La porte penche de quatre degrés. Un mot le signale."
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "She hasn't been fired since the wren moved in. They take it in turns to apologise for the noise."
+msgstr "Il n'a pas tiré depuis que le troglodyte s'y est installé. Ils s'excusent du bruit à tour de rôle."
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "The boys'. Somebody inside is telling somebody about a whale."
+msgstr "Chez les garçons. Dedans, quelqu'un parle d'une baleine à quelqu'un."
+
 #: scripts/features/keepsakes/feature.gd
 msgid "+%d max HP"
 msgstr "+%d PV max"
@@ -45633,12 +46253,12 @@ msgid "Next: %s"
 msgstr "Objectif : %s"
 
 #: scripts/state/offing.gd
-msgid "Cutlass Cay"
-msgstr "L'îlot du Sabre"
-
-#: scripts/state/offing.gd
 msgid "Gull Rock"
 msgstr "Le rocher aux Mouettes"
+
+#: scripts/state/offing.gd
+msgid "Port Slippers"
+msgstr "Port-Pantoufle"
 
 #: scripts/state/offing.gd
 msgid "The Drowned Isle"
