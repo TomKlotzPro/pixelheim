@@ -343,6 +343,8 @@ def outline(it, done, n=64):
     """The iron's edge after so many blows, lying from left to right round its middle: the near side of its line, then back along the far one."""
     go = moved(it['blows'], done) if done < len(it['blows']) else lambda s: 1
     line, half, top, foot = it['line'], it['half'], [], []
+    fresh = it['blows'][max(0, done - 2):done] if done < len(it['blows']) else []
+    swell = lambda s: sum((1.4, 3)[i + 2 - len(fresh)] * math.exp(-((s - (.2, .5, .8)[k]) / .085) ** 2) for i, k in enumerate(fresh))     # the metal spreads under the last two blows
     if it.get('bend'):                                                     # bent where it is struck, and drawn wide there
         pts = bent(go, n)
         for i, (x, y) in enumerate(pts):
@@ -352,7 +354,7 @@ def outline(it, done, n=64):
     for i in range(n + 1):
         s = i / n; g = go(s); (x, y), (u, v) = line(s), line(min(1, s + .01)); (p, q) = line(max(0, s - .01)); k = math.hypot(u - p, v - q) or 1
         nx, ny = (0, -1) if it.get('upright') else ((v - q) / k, -(u - p) / k)
-        h = BAR[1] * (1 - g) + half(s) * g; x, y = (-BAR[0] + 2 * BAR[0] * s) * (1 - g) + x * g, y * g; nx, ny = nx * g, -(1 - g) + ny * g
+        h = BAR[1] * (1 - g) + half(s) * g + swell(s); x, y = (-BAR[0] + 2 * BAR[0] * s) * (1 - g) + x * g, y * g; nx, ny = nx * g, -(1 - g) + ny * g
         top.append((x + nx * h, y + ny * h)); foot.append((x - nx * h, y - ny * h))
     return top + foot[::-1]
 

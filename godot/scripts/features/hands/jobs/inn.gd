@@ -7,30 +7,33 @@ extends HandJob
 
 const ART := "hands_inn"
 const PEG := Vector2i(15, 1)
-## The chairs: where one sits (Crowd's own numbers) and looks, where a plate goes, on which side
-## the slip is held, and the way round to it for the harness. The fire's first (Serving.FUSSY).
+## The chairs: where one sits (Crowd's own numbers) and looks, where a plate goes and the line it
+## is sorted `on` (the table's), on which side the slip is held, and the way round to it for the
+## harness. The fire's first (Serving.FUSSY).
 const SEATS: Array[Dictionary] = [
-	{"seat": [360, 80], "cell": [22, 4], "face": "left", "plate": Vector2(349, 73), "slip": "down", "by": [Vector2(338, 72)]},
-	{"seat": [222, 114], "cell": [13, 7], "face": "down", "plate": Vector2(222, 126), "slip": "down", "by": [Vector2(212, 90)]},
-	{"seat": [323, 130], "cell": [20, 8], "face": "left", "plate": Vector2(307, 134), "slip": "down", "by": [Vector2(330, 102)]},
-	{"seat": [254, 149], "cell": [15, 9], "face": "up", "plate": Vector2(267, 135), "slip": "left", "by": [Vector2(283, 92), Vector2(283, 150), Vector2(275, 152)]},
-	{"seat": [93, 114], "cell": [5, 7], "face": "right", "plate": Vector2(110, 113), "slip": "down", "by": [Vector2(104, 92)]},
-	{"seat": [250, 114], "cell": [15, 7], "face": "down", "plate": Vector2(250, 126), "slip": "down", "by": [Vector2(260, 90)]},
-	{"seat": [278, 48], "cell": [17, 2], "face": "down", "plate": Vector2(278, 43), "slip": "down", "by": [Vector2(278, 66)]},
-	{"seat": [228, 149], "cell": [14, 9], "face": "up", "plate": Vector2(215, 135), "slip": "right", "by": [Vector2(184, 92), Vector2(184, 152), Vector2(204, 152)]}]
+	{"seat": [360, 80], "cell": [22, 4], "face": "left", "plate": Vector2(350, 73), "on": 82.0, "slip": "down", "by": [Vector2(338, 72)]},
+	{"seat": [222, 114], "cell": [13, 7], "face": "down", "plate": Vector2(211, 127), "on": 149.0, "slip": "down", "by": [Vector2(212, 90)]},
+	{"seat": [323, 130], "cell": [20, 8], "face": "left", "plate": Vector2(307, 134), "on": 152.0, "slip": "down", "by": [Vector2(330, 102)]},
+	{"seat": [254, 149], "cell": [15, 9], "face": "up", "plate": Vector2(268, 136), "on": 149.0, "slip": "left", "by": [Vector2(283, 92), Vector2(283, 150), Vector2(275, 152)]},
+	{"seat": [93, 114], "cell": [5, 7], "face": "right", "plate": Vector2(110, 114), "on": 132.0, "slip": "down", "by": [Vector2(104, 92)]},
+	{"seat": [250, 114], "cell": [15, 7], "face": "down", "plate": Vector2(241, 127), "on": 149.0, "slip": "down", "by": [Vector2(260, 90)]},
+	{"seat": [278, 48], "cell": [17, 2], "face": "down", "plate": Vector2(278, 43), "on": 50.0, "slip": "down", "by": [Vector2(278, 66)]},
+	{"seat": [228, 149], "cell": [14, 9], "face": "up", "plate": Vector2(214, 138), "on": 149.0, "slip": "right", "by": [Vector2(184, 92), Vector2(184, 152), Vector2(204, 152)]}]
 ## Nobody of the village sits with their back to the room but in the crowd's own drawings.
 const REGULARS: Array[String] = ["crowd_grocer", "crowd_fisher", "crowd_draper", "crowd_grey", "crowd_carrier", "crowd_shawl", "crowd_baker", "crowd_reader"]
 const DOZER := "crowd_elder"
 const TOMAS := "settler_tomas"
 ## How much lower than the crowd's figures those drawn for a banquet sit.
 const LOWER := -3
-## On the counters' edge, and how near one stands to each.
-const STOCK := {"mug": Vector2(119, 56), "bowl": Vector2(151, 57), "cheese": Vector2(169, 57), "pie": Vector2(187, 57)}
+## On the counters' edge (both sorted on one line), and how near one stands to each.
+const STOCK := {"mug": Vector2(112, 54), "bowl": Vector2(150, 54), "cheese": Vector2(168, 54), "pie": Vector2(187, 54)}
+const COUNTERS := 65.5
+const WIDE := 416.0
 const AT_COUNTER := 21.0
 const AT_TABLE := 31.0
-## How the tray takes a change of pace, how soon it is still again, and what it forgives: a roll is
-## past it, a walk never.
-const PACE := 270.0
+## How the tray takes a change of pace, how soon it is still again, and what it forgives: stopping
+## and starting, not zigzags. A roll empties it.
+const PACE := 330.0
 const STILL := 1.7
 const SWAY := 1.0
 const HEAD := Vector2(0, -23)
@@ -99,7 +102,6 @@ func _hands(full: bool) -> void:
 	if full:
 		tray = Node2D.new()
 		tray.position = HEAD
-		tray.z_index = 20
 		world.player.add_child(tray)
 		world.player.carrying = tray
 		_lay_tray()
@@ -117,7 +119,13 @@ func _fill_the_room() -> void:
 	var village: Array = words.keys().filter(func(id: String) -> bool: return not id.begins_with("crowd_") and id != TOMAS and id not in here and Post.present(id, GameState.progression, GameState.settlement))
 	if not village.is_empty():
 		village = village.slice(day % village.size()) + village.slice(0, day % village.size())
-	_all_sit_down()
+	# Who stood about for the evening, or would come in by now, sits like everybody else.
+	for who: Npc in get_tree().get_nodes_in_group("npcs"):
+		if who.data.get("guest", false):
+			who.data = who.data.merged({"guest": false}, true)
+			if not who.away:
+				who.set_away(true)
+				village.push_front(who.data["id"])
 	var regulars := REGULARS.filter(func(look: String) -> bool: return not folk().any(func(who: Npc) -> bool: return who.data["sprite"] == look))
 	for i in SEATS.size():
 		var chair: Dictionary = SEATS[i]
@@ -130,23 +138,17 @@ func _fill_the_room() -> void:
 				id = village.pop_front() if chair["face"] != "up" and not village.is_empty() else regulars.pop_front()
 			who = _sit(id, chair)
 		guests.append(who)
+	for dish: String in STOCK:
+		_lay(dish, STOCK[dish], COUNTERS)
 	seated = true
 
 
-## Whoever stood about the counter sits like everybody else, on a regular's chair if it must be.
-func _all_sit_down() -> void:
-	var chairs := SEATS.slice(1).filter(func(chair: Dictionary) -> bool: return chair["face"] != "up")
-	for who: Npc in folk():
-		if who.seated() or who.data["id"] == "innkeeper" or chairs.is_empty():
-			continue
-		var chair: Dictionary = chairs.pop_front()
-		var there := _on(chair)
-		if there != null:
-			there.set_away(true)
-		who.data = who.data.duplicate()
-		who.take_seat({"x": chair["cell"][0], "y": chair["cell"][1], "seat": chair["seat"], "rise": LOWER, "face": chair["face"], "pose": "feast", "wander": false})
-		who.sprite.position.y -= Npc.SEATED_RISE + LOWER
-		who.at_table("rest")
+## A dish on a table or a counter, sorted on that one's own line.
+func _lay(dish: String, where: Vector2, on: float) -> Node2D:
+	var plate := thing(dish, Vector2(where.x, on), ART)
+	plate.get_node("sprite").position.y = where.y - on
+	Relief.dress(plate, false)
+	return plate
 
 
 func _on(chair: Dictionary) -> Npc:
@@ -168,10 +170,6 @@ func _tick(delta: float) -> void:
 	_carry(delta)
 	if not seated:
 		return
-	# Whoever comes in by now finds no chair, and the counter is for the hands at work.
-	for who: Npc in folk():
-		if not who.seated() and who.data["id"] != "innkeeper":
-			who.set_away(true)
 	if toast != null:
 		_round()
 		return
@@ -183,6 +181,8 @@ func _tick(delta: float) -> void:
 		if not slips.has(i):
 			_ask(i, order["dish"])
 		_wait(i, serving.mood(order), delta)
+		# Out of the way of whoever has come to it.
+		slips[i].modulate.a = move_toward(slips[i].modulate.a, 0.3 if hero().distance_to(slips[i].position + Vector2(0, 4)) < 22.0 else 1.0, delta * 6.0)
 	if serving.all_served():
 		_quiet += delta
 		if _quiet > 1.6:
@@ -230,7 +230,7 @@ func _wait(i: int, mood: int, delta: float) -> void:
 	shown[i] = 0.0
 	var who := guests[i]
 	var chair: Dictionary = SEATS[i]
-	slips[i].modulate = PAPER[mood]
+	slips[i].modulate = Color(PAPER[mood], slips[i].modulate.a)
 	match mood:
 		1:
 			_puff("sigh", 3, _over(who) + Vector2(10, 12))
@@ -275,7 +275,9 @@ func _dish() -> String:
 	for dish: String in STOCK:
 		if toast != null and dish != "mug":
 			continue
-		var off := hero().distance_to(STOCK[dish] + Vector2(0, 14))
+		# From a step back too: one sees the counter over the tray.
+		var far: Vector2 = (hero() - STOCK[dish] - Vector2(0, 14)).abs()
+		var off := far.x + maxf(0.0, far.y - 12.0)
 		if off < least:
 			least = off
 			out = dish
@@ -331,7 +333,10 @@ func _serve(i: int) -> void:
 
 
 func _word(who: Npc, words: String) -> void:
-	say(words, _over(who) - Vector2(0, 8))
+	# Whole on the screen, by the fire too.
+	var half := words.length() * 2.0
+	var over_it := _over(who) - Vector2(0, 8)
+	say(words, Vector2(clampf(over_it.x, half, maxf(half, WIDE - half)), over_it.y))
 
 
 ## Before them on the table for as long as it lasts, and they turn back to it.
@@ -347,8 +352,7 @@ func _lay_down(i: int, dish: String) -> void:
 		who._idle(chair["face"])
 	hop(who)
 	Sound.play("cheese_thud", true, 1.3, -12.0)
-	var plate := thing(dish, chair["plate"], ART)
-	plate.z_index = 1
+	var plate := _lay(dish, chair["plate"], chair["on"])
 	var eaten := plate.create_tween()
 	eaten.tween_interval(7.0)
 	eaten.tween_callback(func() -> void:
@@ -368,9 +372,10 @@ func _lay_tray() -> void:
 	for i in on.size():
 		var dish := WorldArt.sprite(ART, on[i])
 		dish.position = Vector2((i % 4) * 9 - 15 + (i / 4) * 4, -3 - 3 * int(i < 4)) if big else Vector2(-7 + 14 * i if on.size() > 1 else 0, -4)
-		if big and i >= 4:
-			dish.z_index = 1
 		tray.add_child(dish)
+	# Lit as the room's things are: a candle's light leaves it black otherwise.
+	for part: Node2D in tray.get_children():
+		part.material = Relief.material(Relief.PLAIN, false)
 
 
 func _carry(delta: float) -> void:
@@ -379,7 +384,7 @@ func _carry(delta: float) -> void:
 	sway = maxf(0.0, sway - STILL * delta) + (now - _was).length() / PACE
 	_was = now
 	tray.position = HEAD + Vector2(0 if GameState.settings.reduce_motion else roundf(sin(clock * 12.0) * minf(sway, 1.0) * 3.0), 0)
-	if sway > SWAY and toast == null and not serving.tray.is_empty():
+	if (sway > SWAY or world.player.dodging) and toast == null and not serving.tray.is_empty():
 		sway = 0.3
 		_spill(serving.spill())
 
@@ -390,6 +395,7 @@ func _spill(dish: String) -> void:
 	var where := hero() + Vector2(6 if _was.x >= 0.0 else -6, 7)
 	var mess := WorldArt.sprite(ART, "spilt_" + dish)
 	mess.position = where
+	Relief.dress(mess, false)
 	world.view.ground.add_child(mess)
 	tree_exiting.connect(mess.queue_free)
 	Sound.play("douse" if dish in ["bowl", "mug"] else "cheese_thud", true, 1.3, -8.0)

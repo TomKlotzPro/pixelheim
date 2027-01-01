@@ -45,8 +45,8 @@ func _at(world: World, cell: Vector2i) -> String:
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var job := playing(world)
-	if job != null and not job.over:
-		var target := job.target()
+	if job != null:
+		var target := job.target() if not job.over else Rect2()
 		return target if target.has_area() else null
 	var id := _at(world, cell)
 	return Rect2(Vector2(cell) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE)) if id != "" else null
@@ -54,8 +54,9 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 func interact(world: World, cell: Vector2i) -> bool:
 	var job := playing(world)
-	if job != null and not job.over:
-		return job.press()
+	if job != null:
+		# Done, and not yet paid: it isn't asked for twice.
+		return job.over or job.press()
 	var id := _at(world, cell)
 	if id == "":
 		return false

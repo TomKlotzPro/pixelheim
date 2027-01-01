@@ -31,7 +31,7 @@ enum { LOW, CALM, ASIDE, WINCE, PLEASED }
 enum { HEATING, STRIKING, BREATH, DROWNING, DROWNED }
 ## How often she taps where the blow goes, and how long her hammer is down.
 const TAP_S := 0.95
-const DOWN_S := 0.13
+const DOWN_S := 0.24
 ## The second hammer: drawn back, down, and up again.
 const BACK_S := 0.07
 const LAND_S := 0.12
@@ -575,7 +575,8 @@ class Over:
 			ForgeScreen.put(self, "sledge", 2, on)
 		else:
 			var up := clampf((swung - 0.19) / 0.12, 0.0, 1.0)
-			ForgeScreen.put(self, "sledge", 0, on + Vector2(3.0 + 6.0 * up, -6.0 - 15.0 * up))
+			# To the side meanwhile: her small hammer is what one reads.
+			ForgeScreen.put(self, "sledge", 0, on + Vector2(3.0 + 27.0 * up, -6.0 - 13.0 * up))
 
 
 	## What came out of the water, held to its drawing, then hung.
