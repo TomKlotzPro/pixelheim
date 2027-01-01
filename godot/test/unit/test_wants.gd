@@ -74,6 +74,9 @@ func test_nothing_is_worth_selling_back_where_it_was_bought() -> void:
 		state.settlement.projects.append("odos_store")
 		state.settlement.properties.append("town_shop")
 		state.settlement.house["trophies"] = ["gem"]
+		var signet := InventoryState.create_gear("kings_signet")
+		state.pack.gear.append(signet)
+		state.pack.equipped["ring1"] = signet["uid"]
 		for at: Dictionary in Wants.places():
 			state.trade.stall_shop = at["counter"]
 			for item_id in Wants.makes(at["counter"], state):
@@ -179,8 +182,9 @@ func test_somebody_says_it_once_and_the_carters_say_when_it_changes() -> void:
 	assert_eq(Wants.word("saltmere_ola", state), {})
 	assert_eq(Wants.known("saltmere", state).map(func(row: Dictionary) -> String: return row["itemId"]), ["trade_cheese"])
 	assert_eq(Wants.news(state), {})
-	state.pack.add_item("marsh_reed", 9)
-	assert_has(state.trade.junk()["items"], "marsh_reed") if Trade.junk_count("marsh_reed", 9) > 0 else pass_test("reeds are kept for the brews")
+	state.trade.stall_shop = "odo"
+	state.pack.add_item("marsh_reed", 90)
+	assert_has(state.trade.junk()["items"], "marsh_reed", "more than any brew asks")
 	Wants.hear("saltmere", "marsh_reed", state)
 	assert_false("marsh_reed" in state.trade.junk()["items"], "somebody needs them")
 	Seasons.held = "winter"
@@ -189,6 +193,28 @@ func test_somebody_says_it_once_and_the_carters_say_when_it_changes() -> void:
 	assert_eq(Wants.news(state), {}, "told once a winter")
 	state.world.steps += DayNight.DAY_CYCLE_STEPS * Seasons.DAYS * 4
 	assert_eq(Wants.news(state)["itemId"], "trade_honey", "and again the next")
+
+
+func test_who_lacks_what_is_listed_once_the_hero_has_been_there() -> void:
+	var state := _state()
+	for at: Dictionary in Wants.places():
+		for row in Wants.lacks(at["id"], state):
+			Wants.hear(at["id"], row["itemId"], state)
+	var listed := func() -> Array:
+		return Needs.today(state).filter(func(need: Dictionary) -> bool: return need["kind"] == "want")
+	assert_eq(listed.call().map(func(need: Dictionary) -> String: return need["who"]), ["shopkeeper"], "nobody the hero could not walk to")
+	state.world.discovered["saltmere"] = {"1,1": true}
+	state.pack.add_item("marsh_reed", 1)
+	var theirs := Needs.by_id("want:saltmere", state)
+	assert_true(theirs["taken"], "the hero has some on them")
+	assert_string_contains(theirs["says"], Catalog.item_name("marsh_reed"))
+	Wants.had("saltmere", "marsh_reed", Wants.left("saltmere", "marsh_reed", state), state)
+	assert_string_contains(Needs.by_id("want:saltmere", state)["says"], Catalog.item_name("trade_cheese"), "enough reeds for today, still no cheese")
+	for map_id in ["blackiron", "mirefen", "greyhold", "frostgate"]:
+		state.world.discovered[map_id] = {"1,1": true}
+	assert_between(listed.call().size(), 1, 3)
+	for need: Dictionary in listed.call():
+		assert_ne(Needs.lead(need["id"], state).get("map_id", ""), "", need["id"])
 
 
 func test_it_is_kept_and_an_old_save_has_heard_of_nothing() -> void:

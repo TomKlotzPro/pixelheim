@@ -4,22 +4,22 @@ from icons_food import across, rows
 from things_shapes import *
 
 
-# ------------------------------------------------------------------ Bram's cheese, whole, his thumb in the rind
+# ------------------------------------------------------------------ Bram's cheese, less the slice he checked it by
 
 CHEESE = rows('''
 ....444444....
-..4455554444..
-.445555544444.
-34555554224433
-34455542334332
-33444444444332
-23334444433323
-22333333333222
-33322222222221
-33333332222221
-23333332222211
-.222222222211.
-..1111111111..''', tile='.12345')
+..4455554443..
+.455555554443.
+44522555444433
+4452234yyyyyyY
+344444dyyyoyyY
+233444dyoyyyyY
+222333dyyyyoyY
+322222dyyyyyyY
+332222dYYYYYYd
+.33222d.......
+..2222d.......
+....11........''', tile='.12345', crown='..odYy')
 
 
 def cheese(c):
@@ -27,18 +27,23 @@ def cheese(c):
     rx, half = 12.4, np.sqrt(np.clip(1 - ((xx - 13.5) / 12.4) ** 2, 0, 1))
     side = (np.abs(xx - 13.5) <= rx) & (yy >= 9) & (yy <= 17.5 + 6 * half)
     q = (xx - 13.5) / rx
-    c.fill(side, 'tile', np.select([q < -.72, q < -.1, q < .55], [2, 3, 2], 1))
-    c.fill(side & (yy >= 15.5 + 6 * half), 'tile', np.select([q < .1, q < .75], [2, 1], 1))
-    top = ellipse(28, 28, 13.5, 9, rx, 6.2)
-    c.fill(top, 'tile', 3)
+    c.fill(side, 'tile', np.select([q < -.72, q < -.3], [2, 3], 2))
+    c.fill(side & (yy >= 15.5 + 6 * half), 'tile', 1)
+    c.fill(ellipse(28, 28, 13.5, 9, rx, 6.2), 'tile', 3)
     c.fill(ellipse(28, 28, 13.2, 8.6, 11, 5), 'tile', 4)
-    c.fill(ellipse(28, 28, 10.5, 7.4, 6.4, 2.8), 'tile', 5)
+    c.fill(ellipse(28, 28, 10.5, 7, 6.4, 2.4), 'tile', 5)
     # His thumb: pressed in, its lines going round.
-    thumb = ellipse(28, 28, 16.6, 9.3, 4, 2.7)
-    c.fill(thumb, 'tile', 2)
-    c.fill(ellipse(28, 28, 16.9, 9.7, 3.1, 1.9), 'tile', 3)
-    c.fill(ellipse(28, 28, 17, 9.8, 1.9, 1), 'tile', 2)
-    c.dot(17, 10, C('tile', 3))
+    c.fill(ellipse(28, 28, 8, 9.6, 3.4, 2.2), 'tile', 2)
+    c.fill(ellipse(28, 28, 8.3, 9.9, 2.4, 1.4), 'tile', 3)
+    # The slice gone: the paste pale where the light comes in, and the wheel's own shade on the other side of the cut.
+    c.c[(yy > 9) & (xx >= 14)] = -1
+    c.fill(poly(28, 28, [(13.5, 9), (26, 10), (26, 19), (13.5, 18)]), 'crown', 5)
+    c.fill(poly(28, 28, [(13.5, 16.4), (26, 17.4), (26, 19.4), (13.5, 18.4)]), 'crown', 4)
+    c.fill(poly(28, 28, [(12, 9), (14.4, 9), (14.4, 23.6), (12, 24)]), 'crown', 3)
+    c.c[(yy > 9) & (xx > 24)] = c.c[(yy > 18) & (xx > 14)] = -1
+    c.rect(14, 9, 25, 9, C('tile', 2)); c.rect(24, 10, 24, 18, C('crown', 4))
+    for x, y, w in ((17, 12, 2), (21, 14, 1), (22, 11, 1), (18, 15, 1)):
+        c.rect(x, y, x + w, y + (w > 1), C('crown', 3)); c.dot(x, y, C('crown', 2))
 
 
 # ------------------------------------------------------------------ Mira's wool, a bale tied twice
@@ -229,20 +234,20 @@ def honey(c):
 # ------------------------------------------------------------------ Greyhold's cider, a keg on its side
 
 CIDER = rows('''
-..44444444....
-.4433333333...
-.J433333J332..
-4J333333J3433.
-4J333333J4nn43
-3J333333J4n.nN
-3J222222J4nnNN
-3J222222J44n43
-2J222222J2433.
-.j111111j111..
-..1111111.....
-.bB...bB..rR..
-.b.....b.rRPR.
-.........rRRr.''', oak='.1234', stone='..jJ', timber='.bB', amber='..nN', ember='..rRP')
+..JJ4444JJ5...
+.4Jj4444Jj45..
+.4Jj4444Jj455.
+4JJj3333JJj55.
+4Jjj3333Jjjn54
+3Jj33333Jjnnn4
+3Jj22222Jj4nNN
+3Jj22222Jj44nN
+2jj22222jj455.
+.1jj1111jj44..
+..1jj111jj1...
+.bBBBBBBBBrR..
+.bb.....brRPR.
+.........rRRr.''', oak='.12345', stone='...jJ', timber='.bB', amber='..nN', ember='..rRP')
 
 
 def cider(c):

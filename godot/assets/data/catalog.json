@@ -969,7 +969,7 @@
       "weight": 3,
       "value": 8,
       "trade": true,
-      "description": "A whole wheel, with Bram's thumb pressed in the rind. He says it's a signature."
+      "description": "A whole wheel, less one slice. Bram says that's how he checks it."
     },
     "trade_wool": {
       "name": "Mira's Wool",
@@ -987,7 +987,7 @@
       "weight": 4,
       "value": 8,
       "trade": true,
-      "description": "A barrel from Saltmere. The lid's nailed down twice: once for the fish, once for the smell."
+      "description": "A barrel from Saltmere. One lid for the fish, one for the smell."
     },
     "trade_lemons": {
       "name": "Lemons",
@@ -996,7 +996,7 @@
       "weight": 3,
       "value": 24,
       "trade": true,
-      "description": "A crate from over the sea. Marta sold them as yellow onions until somebody bit one."
+      "description": "From over the sea. Marta sold them as yellow onions until somebody bit one."
     },
     "trade_oil": {
       "name": "Lamp Oil",
@@ -1005,7 +1005,7 @@
       "weight": 3,
       "value": 12,
       "trade": true,
-      "description": "A cask from Blackiron, pressed out of black shale. Keep it away from whatever you lit to read this."
+      "description": "Out of Blackiron's black shale. Keep it away from whatever you lit to read this."
     },
     "trade_honey": {
       "name": "Mirefen Honey",
@@ -1014,7 +1014,7 @@
       "weight": 2,
       "value": 10,
       "trade": true,
-      "description": "Dark, from bees that have only ever met bog flowers. Old Pike says they've never stung a customer. He has had two."
+      "description": "Old Pike says his bees have never stung a customer. He has had two."
     },
     "trade_cider": {
       "name": "Greyhold Cider",
@@ -1023,7 +1023,7 @@
       "weight": 4,
       "value": 14,
       "trade": true,
-      "description": "A keg from the fort's own orchard. The trees stood through the siege, and the apples came out sharper."
+      "description": "From the fort's own orchard. It stood through the siege, and it tastes like it."
     },
     "trade_furs": {
       "name": "Frostgate Furs",
@@ -1032,7 +1032,7 @@
       "weight": 3,
       "value": 20,
       "trade": true,
-      "description": "A bundle off Gunnar's wagon, combed and tied. Nothing in it was ever a yeti. He checks."
+      "description": "Off Gunnar's wagon. Nothing in it was ever a yeti. He checks."
     },
     "sea_glass": {
       "name": "Sea Glass",
