@@ -5,9 +5,10 @@ extends Node
 ## at the hero's heel, over the ground they walked, for he means to see it done. He
 ## looks elsewhere as each is handed back.
 
-## Pixels a second, and how far behind he keeps.
+## Pixels a second, and how far behind he keeps: out of the hand's reach, or E was
+## his all the way.
 const PACE := 104.0
-const BEHIND := 28.0
+const BEHIND := 40.0
 
 var world: World
 var dog: Npc

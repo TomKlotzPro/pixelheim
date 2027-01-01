@@ -29,14 +29,6 @@ func flags_after() -> String:
 	return "--tale"
 
 
-## Out of a house he was left before, he is by the door.
-func placed(folk: Array, map_id: String) -> Array:
-	if map_id != "town" or _stands() != "home":
-		return folk
-	return folk.map(func(one: Dictionary) -> Dictionary:
-		return one.merged({"x": GameState.world.cell.x + 1, "y": GameState.world.cell.y}, true) if one["id"] == "town_dog" else one)
-
-
 ## While they are carried home: to whom next, over whose heads the « ? » is, and how
 ## many are back.
 static func _step(now: Dictionary, state: GameStateScript) -> Dictionary:
@@ -62,12 +54,15 @@ func every_second(world: World) -> void:
 	# Filled in again once it is told.
 	for i in 0 if told else _up():
 		_lay(world, "hole", _cell(_tale()["things"][i]["cell"]))
-	if told or _stands() in ["den", "tell"]:
+	if told or _stands() in ["den", "coats", "tell"]:
 		_make_den(world)
 	var dog := _dog(world)
 	if dog == null or is_instance_valid(_run):
 		return
 	if _stands() == "home" and not is_instance_valid(_heel):
+		# Out of a house he was left before, he is by the door.
+		if come:
+			dog.place_at(world.player_cell + (Vector2i.RIGHT if world.map.is_walkable(world.player_cell + Vector2i.RIGHT) else Vector2i.DOWN))
 		_heel = DogHeel.new()
 		_heel.world = world
 		_heel.dog = dog

@@ -38,13 +38,17 @@
       "id": "den",
       "do": "look",
       "hours": [6, 19],
-      "at": {"mapId": "town", "cell": [57, 32]},
+      "at": {"mapId": "town", "cell": [57, 32], "cells": [[56, 32], [58, 32]]},
       "text": "See what the dog is standing over",
       "hint": "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day.",
-      "lines": [
-        "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days.",
-        "In the middle, asleep, somebody very small who isn't a dog."
-      ]
+      "lines": []
+    },
+    {
+      "id": "coats",
+      "do": "scene",
+      "scene": "dog_den",
+      "text": "See what the dog is standing over",
+      "hint": "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day."
     },
     {
       "id": "tell",

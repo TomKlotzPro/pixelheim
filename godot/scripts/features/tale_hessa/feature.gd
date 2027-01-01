@@ -69,10 +69,11 @@ func _dress(world: World) -> void:
 	HessaLayer.refresh(world.view)
 
 
-## Over the head of `who`, at the highest it goes, so it never bobs with them.
+## Over the head of `who`, at the highest it goes, so it never bobs with them; sky
+## between the two, or it was a wig.
 static func _over(who: Node2D) -> Vector2:
 	var drawn: AnimatedSprite2D = who.get("sprite")
-	return Vector2(0, floorf(Ink.crown(drawn.sprite_frames, [Figures.pick(drawn.sprite_frames, "walk", "down")], drawn.position, drawn.scale)) - 1.0)
+	return Vector2(0, floorf(Ink.crown(drawn.sprite_frames, [Figures.pick(drawn.sprite_frames, "walk", "down")], drawn.position, drawn.scale)) - 7.0)
 
 
 static func _wear(who: Node2D, grey: bool) -> void:
