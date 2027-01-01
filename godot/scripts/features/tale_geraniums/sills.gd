@@ -85,7 +85,7 @@ static func cell_of(door: Dictionary) -> Vector2i:
 
 
 ## The house on `view` whose front door is at `cell`: its rect, without area for none.
-static func _rect(view: MapView, cell: Vector2i) -> Rect2i:
+static func ground_of(view: MapView, cell: Vector2i) -> Rect2i:
 	for rect: Rect2i in view.houses:
 		if rect.has_point(cell):
 			return rect
@@ -93,13 +93,13 @@ static func _rect(view: MapView, cell: Vector2i) -> Rect2i:
 
 
 static func _foot_line(view: MapView, door: String) -> float:
-	return HouseArt.foot_of(_rect(view, cell_of(Catalog.one(Geraniums.data()["doors"], door)))).y
+	return HouseArt.foot_of(ground_of(view, cell_of(Catalog.one(Geraniums.data()["doors"], door)))).y
 
 
 ## Where a pot stands at house `door`, in the map's pixels; INF while it isn't built.
 static func sill(view: MapView, door: String) -> Vector2:
 	var house := Catalog.one(Geraniums.data()["doors"], door)
-	var rect := _rect(view, cell_of(house))
+	var rect := ground_of(view, cell_of(house))
 	return HouseArt.point(house["piece"], HouseArt.foot_of(rect), house["sill"]) if rect.has_area() else Vector2.INF
 
 
@@ -111,4 +111,4 @@ static func tilt(view: MapView, lean: float) -> void:
 
 
 static func blue(view: MapView) -> Node2D:
-	return view.houses.get(_rect(view, Geraniums.DOOR))
+	return view.houses.get(ground_of(view, Geraniums.DOOR))

@@ -128,7 +128,7 @@ class CountingFolk extends Folk:
 			seven.append({"wander": true})
 		return seven
 
-	func _stand(_npc: Dictionary) -> Npc:
+	func stand_one(_npc: Dictionary) -> Npc:
 		stood += 1
 		return null
 

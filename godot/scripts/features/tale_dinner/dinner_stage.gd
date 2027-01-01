@@ -113,7 +113,7 @@ func _special(does: String) -> void:
 
 
 func _raps(i: int) -> void:
-	Sound.play("shield_block", false, 1.5 + 0.06 * (i % 2), -9.0)
+	Sound.play("hit_blocked", false, 1.5 + 0.06 * (i % 2), -9.0)
 	_him().sprite.position.x = 1.0 if i % 2 == 0 else 0.0
 
 

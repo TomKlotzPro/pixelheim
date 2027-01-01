@@ -92,7 +92,7 @@ static func _pot(world: World) -> CarriedPot:
 ## game loaded, and back on its cart once out of the village or fallen.
 func _carry(world: World) -> void:
 	var id := Geraniums.hand(GameState)
-	if id != "" and (world.player.dead or not (Regards._in_the_village(world) or RoomArt.at_home(world.map.id))):
+	if id != "" and (world.player.dead or not (Regards.in_the_village(world) or RoomArt.at_home(world.map.id))):
 		if not world.player.dead:
 			world.messages.flash(Geraniums.data()["travels"] % Geraniums.pot(id)["name"])
 		if not Geraniums.pot(id).has("cart"):
@@ -119,7 +119,7 @@ func _greet(world: World) -> void:
 			continue
 		var all: Array = Geraniums.data()["greets"]
 		var words: String = all[_greets % all.size()] % Geraniums.pot(pot)["name"]
-		var at := Regards._over(world, villager, words)
+		var at := Regards.over(world, villager, words)
 		if at == Vector2.INF:
 			continue
 		_greets += 1
@@ -164,7 +164,7 @@ static func _cart(cell: Vector2i) -> String:
 
 
 static func _at_the_blue_house(world: World, cell: Vector2i) -> bool:
-	return Sills._rect(world.view, Geraniums.DOOR).has_point(cell) and (Tales.at(ID, "push", GameState) or Tales.at(ID, "string", GameState) and _string(world) == null)
+	return Sills.ground_of(world.view, Geraniums.DOOR).has_point(cell) and (Tales.at(ID, "push", GameState) or Tales.at(ID, "string", GameState) and _string(world) == null)
 
 
 func interact(world: World, cell: Vector2i) -> bool:

@@ -327,9 +327,9 @@ func _show_choice() -> void:
 		var falls := seal.create_tween().set_parallel()
 		falls.tween_property(seal, "scale", Vector2.ONE, PRESSED_S).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		falls.tween_property(seal, "modulate:a", 1.0, PRESSED_S / 2.0)
-		falls.chain().tween_callback(Sound.play.bind("stamp"))
+		falls.chain().tween_callback(Sound.play.bind("postmark"))
 	elif _presses:
-		Sound.play("stamp")
+		Sound.play("postmark")
 	_presses = false
 
 

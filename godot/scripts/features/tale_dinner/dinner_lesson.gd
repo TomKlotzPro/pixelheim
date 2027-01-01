@@ -90,7 +90,7 @@ func _try() -> void:
 	var way := SniktDinner.way(_lesson, GameState)
 	_tour.tween_callback(func() -> void:
 		_write()
-		Sound.play("quill_write", false, 1.3, -10.0))
+		Sound.play("letter_read", false, 1.3, -10.0))
 	_tour.tween_interval(0.5)
 	_tell(way["tries"])
 	var more := SniktDinner.asks(GameState)

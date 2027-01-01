@@ -66,7 +66,7 @@ func meet(beside: Dictionary) -> void:
 		world.hud.hint("bank")
 	else:
 		var towards := -(beside["side"] as Vector2i)
-		if _changes_hands(id):
+		if changes_hands(id):
 			world.player.drawing.hold_out()
 			(beside["who"] as Npc).hold_out(towards)
 		else:
@@ -76,7 +76,7 @@ func meet(beside: Dictionary) -> void:
 
 ## Whether the next word with `id` hands something over: a letter, a piece of
 ## the Post's or what a quest, or a tale, asked for.
-static func _changes_hands(id: String) -> bool:
+static func changes_hands(id: String) -> bool:
 	return Tales.word(id, GameState).has("item") or not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
 
 

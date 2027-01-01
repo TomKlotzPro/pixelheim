@@ -15,7 +15,7 @@ func spawn_for(data: MapData) -> void:
 	var folk := folk_of(data)
 	_keep_off = still(folk)
 	for npc: Dictionary in folk:
-		_stand(npc)
+		stand_one(npc)
 
 
 ## Where those of `folk` (folk_of) who stand put all day stand, cell ->
@@ -143,14 +143,14 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 ## The villager `npc` in by the map's door, or out by one `at` a cell of it, for
 ## the place they have here.
 func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
-	var villager := _stand(npc)
+	var villager := stand_one(npc)
 	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
 	return villager
 
 
 ## The villager `npc` (folk_of) made and stood at home.
-func _stand(npc: Dictionary) -> Npc:
+func stand_one(npc: Dictionary) -> Npc:
 	var villager: Npc = preload("res://scripts/npc.gd").new()
 	villager.world = world
 	villager.data = npc
@@ -226,7 +226,7 @@ func _process(delta: float) -> void:
 		return
 	var came: Array[Npc] = []
 	for i in mini(COME_A_FRAME, _arriving.size()):
-		came.append(_stand(_arriving.pop_front()))
+		came.append(stand_one(_arriving.pop_front()))
 	keep_hours(true)
 	for villager: Npc in came:
 		_come.call(villager)

@@ -195,7 +195,8 @@ func _until(at: float) -> void:
 func _give_way() -> void:
 	_lean_to(1.0 - straight)
 	_string.stir()
-	Sound.play("rumble", true, 1.2 if last == "good" else 0.9, 0.0 if last == "good" else -5.0)
+	var good := last == "good"
+	Sound.play("rumble", true, 1.2 if good else 0.9, 0.0 if good else -5.0)
 	Sound.play("cart_tips", true, 0.9, -6.0)
 	var foot := Sills.blue(world.view).position
 	for x: int in [-46, -20, 8, 30, 48]:

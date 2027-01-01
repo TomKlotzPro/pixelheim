@@ -58,7 +58,7 @@ func _wait_in_town(world: World) -> void:
 		return
 	if him == null:
 		if not world.camera_rig.in_view(MapView.center(at), world.TILE):
-			world.folk._stand(Npcs.by_id(SniktDinner.WHO, []).merged({"mapId": "town", "x": at.x, "y": at.y, "face": "down", "wander": false}, true))
+			world.folk.stand_one(Npcs.by_id(SniktDinner.WHO, []).merged({"mapId": "town", "x": at.x, "y": at.y, "face": "down", "wander": false}, true))
 	elif Tales.at(SniktDinner.ID, "road", GameState) and DinnerWalk.of(world) == null:
 		world.add_child(DinnerWalk.new(world, him))
 
@@ -126,7 +126,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return true
 	# He has a question, and nothing else to hand over.
 	var beside := world.folk.beside()
-	if beside.is_empty() or (beside["who"] as Npc).data["id"] != SniktDinner.WHO or world.map.id == "town" or SniktDinner.asks(GameState).is_empty() or Talks._changes_hands(SniktDinner.WHO):
+	if beside.is_empty() or (beside["who"] as Npc).data["id"] != SniktDinner.WHO or world.map.id == "town" or SniktDinner.asks(GameState).is_empty() or Talks.changes_hands(SniktDinner.WHO):
 		return false
 	_teach(world)
 	return true
