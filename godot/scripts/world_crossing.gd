@@ -315,15 +315,15 @@ func hushed_build(must := false) -> bool:
 ## morning (SleepScene). `night` lets it pass in the game and gives the line it
 ## is told by; `dream` tells what comes in it. Where it can't be seen the screen
 ## goes dark and fades in again; with no fades (reduced motion, a harness run)
-## it simply happens.
-func sleep_through(night: Callable, cell: Vector2i, dream := Callable()) -> void:
+## it simply happens. They wake at `until` (Upkeep.WAKES).
+func sleep_through(night: Callable, cell: Vector2i, dream := Callable(), until := 0) -> void:
 	# What was said before the night is yesterday's (« Quest accepted », set
 	# back to wait by the tent's question, stood on the plate again on
 	# waking, ahead of the night's own line).
 	world.messages.clear()
 	if passing:
 		return
-	if (_fades() or HarnessFlags.given().has("--sleep-at")) and SleepScene.of(world, cell, night, dream) != null:
+	if (_fades() or HarnessFlags.given().has("--sleep-at")) and SleepScene.of(world, cell, night, dream, until) != null:
 		return
 	_through_dark(func() -> void:
 		world.messages.flash(night.call())

@@ -310,6 +310,12 @@ func step_loading() -> void:
 	await h.get_tree().create_timer(0.3).timeout
 
 
+## The lantern of a long wait over the world, as it stands.
+func step_waiting() -> void:
+	Loading.touch(world).name = "waiting"
+	await h.get_tree().create_timer(Loading.AFTER_S + Loading.RISE_S + 0.1).timeout
+
+
 ## `--keys` at whatever screen the run opened (talk, --talk-to and title
 ## press theirs earlier; --talk-to's were pressed twice until PIX-253):
 ## `inventory --keys esc` checks it closes and lets the world go.

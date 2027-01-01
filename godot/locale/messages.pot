@@ -8545,6 +8545,10 @@ msgid "In Saves from the title, E plays the hero at once, and the last one playe
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In Skills, the number of the key a skill is on takes it off that key: press it again, and the key is free"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In Their Moment"
 msgstr ""
 
@@ -8906,6 +8910,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Less text at once in a fight: the battle log shows a few lines at a time and folds repeats (+3 gold four times reads +12 gold), a fight's gold, XP and loot rise once when it's over, on one line, blows on one foe add up into one number, and the log no longer repeats what the screen already shows (Tom's playtest)"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Less to lug about: foes leave a third of the materials they used to, ore and furs weigh less, and what somebody has asked you for falls every time"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12249,6 +12257,10 @@ msgid "The arrow leads round foes that are a match for you, wherever there is an
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The arrow through the Airy Hat reads as an arrow: on a snowy night it passed for a pair of ears"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The arrow toward your goal keeps clear of the line over the dock"
 msgstr ""
 
@@ -12270,6 +12282,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The bar at the bottom is new: the portrait framed with its rank in gold, framed health and energy bars, the XP as a notched strip along its top, the skills in wooden slots with their keys on little tabs and a veil that draws back as they recharge; and Menu opens a real game menu, each screen with its icon, its name and its key"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The barrel gives everything back in one go, as it takes it: « Take it all back », and your gear on a line of its own"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12370,6 +12386,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The controls moved into a legend at the side - every key at a glance, rebindable in Options"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The cooking pot hangs in the hearth, where it belongs: nobody will take it for a second armchair any more"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12734,6 +12754,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The lantern hint waits until the street lamps are lit"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The lantern that says wait hangs clear of your skills and of your animal"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14085,6 +14109,10 @@ msgid "When a boss falls, the level-up rises once and its plate waits until the 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "When a new rank has only one way on, it waits in the middle of the page, under your new title"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "When a scene plays at the inn's door, you stand beside those who speak, no longer in front of them."
 msgstr ""
 
@@ -14409,6 +14437,10 @@ msgid "Your animal has a page of its own: V, or its medallion beside yours. Its 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Your bed asks when to wake you: in the morning, at noon, in the evening or at nightfall. So do the inn's"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Your blows count again on a foe your cat has made bleed"
 msgstr ""
 
@@ -14473,6 +14505,10 @@ msgid "Your hero, the villagers and every foe now stand on a soft shadow at thei
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Your home makes sense, in every size: a corner to sleep and dress in, with the jewel case and the armour stands, the fire, the table, the larder, the workbench; and nothing by the door but the mat and your boots"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Your house announces itself: a FOR SALE sign hangs over the door, and turns to HOME once the deed is yours"
 msgstr ""
 
@@ -14498,6 +14534,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warrior', you are a Champion"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your trophy cabinet has four bays of the same size, and each trophy stands in the middle of its own"
 msgstr ""
 
 #: assets/data/combat.json
@@ -43325,6 +43365,10 @@ msgid "All my spare gear"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "All the gear in the barrel"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "Armour %d"
 msgstr ""
 
@@ -43349,7 +43393,15 @@ msgid "Display %s"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Done: %d back in the pack."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "Done: %d more in the barrel."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Every weapon and piece of armour the barrel keeps."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -43358,6 +43410,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Everything but your potions, your food and what a quest is waiting for."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Everything the barrel keeps but the gear."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -43445,6 +43501,10 @@ msgid "Take down %s"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Take it all back"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "Taken."
 msgstr ""
 
@@ -43462,6 +43522,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Workbench"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "You would carry %d, and can carry %d."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -45389,7 +45453,7 @@ msgid "Not on the dock - press 1-6 to put it on that key."
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "On key %d - press 1-6 to move it."
+msgid "On key %d: 1-6 moves it, %d takes it off."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -46105,6 +46169,10 @@ msgid "For sale: this house. The deed costs %d gold."
 msgstr ""
 
 #: scripts/state/household.gd
+msgid "Fully restored, and well rested: +%d%% XP for your next %d fights."
+msgstr ""
+
+#: scripts/state/household.gd
 msgid "Somebody is knocking, in the hall. Somebody small."
 msgstr ""
 
@@ -46153,7 +46221,19 @@ msgid "You need a house to improve first."
 msgstr ""
 
 #: scripts/state/household.gd
-msgid "You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights."
+msgid "You sleep in your own bed till dawn."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "You sleep in your own bed till evening."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "You sleep in your own bed till nightfall."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "You sleep in your own bed till noon."
 msgstr ""
 
 #: scripts/state/household.gd
@@ -47361,7 +47441,31 @@ msgid "Sleep"
 msgstr ""
 
 #: scripts/world_things.gd
+msgid "Sleep till evening"
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Sleep till morning"
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Sleep till nightfall"
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Sleep till noon"
+msgstr ""
+
+#: scripts/world_things.gd
 msgid "The deed costs %d gold. Press {key:interact} again to sign it."
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "When would you like to wake?"
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Your bed"
 msgstr ""
 
 #: tools/i18n.py

@@ -152,7 +152,8 @@ func test_fixtures_answer_to_e() -> void:
 	state.hero.hp = 1
 	state.world.steps = 0.8 * DayNight.DAY_CYCLE_STEPS
 	var slept: Dictionary = state.household.house_interact(Vector2i.ZERO, "bed")
-	assert_eq(slept["text"], "You sleep in your own bed till dawn. Fully restored, and well rested: +10% XP for your next 30 fights.")
+	assert_string_starts_with(slept["text"], "You sleep in your own bed till dawn. ")
+	assert_string_ends_with(slept["text"], "+10% XP for your next 30 fights.")
 	assert_true(slept["slept"])
 	assert_eq(state.world.steps, float(DayNight.DAY_CYCLE_STEPS), "till the next morning (PIX-246)")
 	assert_eq(state.hero.hp, state.hero.stats["maxHp"])
@@ -171,6 +172,48 @@ func test_fixtures_answer_to_e() -> void:
 			assert_eq(not state.household.house_interact(Vector2i.ZERO, tile).is_empty(), tile in Household.FIXTURES, tile)
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "wall"), {})
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "floor"), {}, "the floor is only floor: nothing to place (PIX-628)")
+
+
+## The bed wakes the hero when they ask it to. Through a night it does what a
+## night does; a nap between two meals rests them and brings nothing else.
+func test_the_bed_wakes_the_hero_when_they_ask() -> void:
+	state.new_game("Robin", "warrior")
+	_own_house()
+	state.world.map_id = "town_house"
+	state.settlement.house["improvements"] = {"hearth": 2}
+	state.pack.add_item("everflask_empty")
+	state.world.steps = 4.0 * 60.0
+	state.hero.hp = 1
+	assert_eq(state.household.house_interact(Vector2i.ZERO, "bed", 360)["text"], "You sleep in your own bed till noon. Fully restored, and well rested: +10% XP for your next 30 fights.")
+	assert_eq(state.world.steps, 360.0, "the same day's noon")
+	assert_eq(state.hero.hp, state.hero.stats["maxHp"])
+	assert_false(state.pack.items.has("hunters_stew"), "no breakfast at noon")
+	assert_true(state.pack.items.has("everflask_empty"), "and the flask waits for the night")
+	assert_string_starts_with(state.household.house_interact(Vector2i.ZERO, "bed", 960)["text"], "You sleep in your own bed till nightfall.")
+	assert_eq(state.world.steps, 960.0)
+	assert_string_starts_with(state.household.house_interact(Vector2i.ZERO, "bed", 720)["text"], "You sleep in your own bed till evening.")
+	assert_eq(state.world.steps, 1440.0 + 720.0, "the night through, and the day after it")
+	assert_eq(int(state.pack.items.get("hunters_stew", 0)), 1)
+	assert_true(state.pack.items.has("everflask"))
+
+
+## What went into the barrel in one go comes back in one go: the stacks, and the
+## gear on a line of its own.
+func test_take_it_all_back_empties_the_barrel() -> void:
+	_own_house()
+	state.pack.items = {"wolf_pelt": 4, "gem": 1}
+	state.household.put_away()
+	state.pack.add_item("wolf_pelt", 2)
+	assert_eq(state.household.take_it_all(), 5)
+	assert_eq(state.pack.items, {"wolf_pelt": 6, "gem": 1})
+	assert_eq(state.settlement.house["storage"], {})
+	assert_eq(state.household.take_it_all(), 0, "nothing left in it")
+	for id: String in ["iron_sword", "leather_cap"]:
+		state.pack.gear.append(InventoryState.create_gear(id))
+	var away: int = state.household.put_gear_away()
+	assert_gt(away, 1)
+	assert_eq(state.household.take_all_gear(), away)
+	assert_eq(state.household.stored_gear(), [])
 
 
 func test_the_shelf_sells_then_hosts_the_workbench() -> void:
@@ -361,9 +404,17 @@ func test_the_trophy_wall_hangs_what_is_shelved() -> void:
 	assert_eq(hung.call(), ["lich_crown", "last_biscuit"].map(ItemIcons.texture), "the two shelved")
 	var at: Array = wall.get_children().map(func(piece: Sprite2D) -> float: return piece.position.x)
 	assert_lt(at[0], at[1], "from the left")
-	GameState.settlement.house["trophies"] = ["lich_crown", "last_biscuit", "gem", "medal_slayer"]
+	GameState.settlement.house["trophies"] = ["dragon_scale", "lich_crown", "last_biscuit", "gem", "medal_slayer"]
 	RoomsLayer.hang_trophies(wall)
-	assert_eq(hung.call(), ["last_biscuit", "gem", "medal_slayer"].map(ItemIcons.texture), "the last three shelved")
+	assert_eq(hung.call(), ["lich_crown", "last_biscuit", "gem", "medal_slayer"].map(ItemIcons.texture), "the last four shelved")
+	# Tom's emerald leant on the post and floated over its board.
+	var places: Array = wall.get_meta(&"places")
 	for trophy: String in Town.trophy_buffs():
 		assert_not_null(ItemIcons.texture(trophy), "%s has an icon to hang" % trophy)
+		RoomsLayer._show(wall, [trophy])
+		var shown: Sprite2D = wall.get_child(0)
+		var seen := Rect2(shown.texture.get_image().get_used_rect())
+		seen.position += shown.position
+		assert_eq(seen.end.y, places[0].y, "%s stands on its board" % trophy)
+		assert_almost_eq(seen.get_center().x, places[0].x, 0.5, "%s in the middle of its bay" % trophy)
 	GameState.settlement.house["trophies"] = kept

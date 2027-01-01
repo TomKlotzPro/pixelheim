@@ -76,6 +76,22 @@ func test_the_hours_go_forward_from_any_bedtime_to_the_morning() -> void:
 		assert_eq(SleepScene.shown(0.0, bedtime, morning), bedtime, "from the hour they lay down")
 
 
+## Woken later than the morning, or by day, the hours go forward all the same and
+## end on the hour asked for; only a sleep that goes through the night is dark.
+func test_the_hours_go_forward_to_any_hour_they_asked_for() -> void:
+	for bedtime: float in [4.0 * 60.0, 8.0 * 60.0, 13.0 * 60.0, 17.0 * 60.0, 21.0 * 60.0]:
+		for asked: int in Upkeep.WAKES:
+			var until := DayNight.next_at(bedtime, asked)
+			var last := bedtime
+			for i in 100:
+				var hour := SleepScene.shown(SleepScene.ENDS * i / 99.0, bedtime, until)
+				assert_true(hour >= last, "never back: %.0f after %.0f" % [hour, last])
+				last = hour
+			assert_eq(last, until)
+			if until >= DayNight.next_morning(bedtime):
+				assert_true(DayNight.is_night(SleepScene.shown(SleepScene.LAMPS.y + 0.1, bedtime, until)), "the night between")
+
+
 func test_every_bed_has_its_covers() -> void:
 	var beds := WorldArt.named("furniture").filter(func(name: String) -> bool: return name.begins_with("bed_"))
 	assert_gt(beds.size(), 3)

@@ -146,9 +146,13 @@ func choose_path(node_id: String) -> bool:
 	return true
 
 
-## A known skill onto dock key `index` (0-5), from the skill tree (PIX-190).
+## A known skill onto dock key `index` (0-5), or off it if it was there
+## already, from the skill tree (PIX-190).
 func dock_skill(key: String, index: int) -> bool:
-	if not Skills.bind(owner.hero, key, index):
+	if Skills.dock_keys(owner.hero).find(key) == index:
+		Skills.pin_dock(owner.hero)
+		owner.hero.skill_dock[index] = ""
+	elif not Skills.bind(owner.hero, key, index):
 		return false
 	owner.save_now()
 	return true

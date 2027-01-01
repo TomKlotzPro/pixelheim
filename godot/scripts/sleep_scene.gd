@@ -89,7 +89,10 @@ var _bed := {}
 var _tent := NO_TENT
 var _view: MapView
 var _from := 0.0
-var _morning := 0.0
+## When they wake, and whether that is at dawn: the gold of the first sun is its own,
+## and the moon stays a whole night in the room.
+var _until := 0.0
+var _at_dawn := true
 ## Where they stand to go to bed, and where they get up; and where their head
 ## lies, which the picture leans in to.
 var _stood := Vector2.ZERO
@@ -188,8 +191,10 @@ class Lying extends Node2D:
 
 ## The night slept in the bed on `cell`, or in Sela's tent there, or null where
 ## it can't be seen.
-static func of(on: World, cell: Vector2i, passing: Callable, dreaming: Callable) -> SleepScene:
+static func of(on: World, cell: Vector2i, passing: Callable, dreaming: Callable, until := 0) -> SleepScene:
 	var scene := SleepScene.new()
+	scene._at_dawn = until == 0
+	scene._until = DayNight.next_at(GameState.world.steps, until)
 	for piece: Dictionary in on.view.room.get("pieces", []):
 		if String(piece["name"]).begins_with("bed_") and (piece["cells"] as Rect2i).has_point(cell):
 			scene._bed = piece
@@ -206,14 +211,19 @@ static func of(on: World, cell: Vector2i, passing: Callable, dreaming: Callable)
 
 
 ## The hour shown at a second of it, in steps: dark by the time the lamps are
-## out, whatever the hour they lay down, then the night in one go, and six as
-## they open their eyes.
-static func shown(second: float, from: float, morning: float) -> float:
-	var turns: Array[Vector2] = [Vector2(0.2, from), Vector2(LAMPS.y, maxf(from, morning - LATE)), Vector2(PALES, maxf(from, morning - DARK)), Vector2(UP, morning)]
+## out, whatever the hour they lay down, then the night in one go, and six, or
+## the hour they asked for, as they open their eyes. A nap by day goes straight
+## to its own.
+static func shown(second: float, from: float, until: float) -> float:
+	var turns: Array[Vector2] = [Vector2(0.2, from), Vector2(UP, until)]
+	var morning := DayNight.next_morning(from)
+	if until >= morning:
+		turns.insert(1, Vector2(PALES, maxf(from, morning - DARK)))
+		turns.insert(1, Vector2(LAMPS.y, maxf(from, morning - LATE)))
 	for i in range(1, turns.size()):
 		if second < turns[i].x:
 			return lerpf(turns[i - 1].y, turns[i].y, clampf(inverse_lerp(turns[i - 1].x, turns[i].x, second), 0.0, 1.0))
-	return morning
+	return until
 
 
 func _ready() -> void:
@@ -221,7 +231,6 @@ func _ready() -> void:
 	if not stops.is_empty():
 		hold_at = stops[0]
 	_from = GameState.world.steps
-	_morning = DayNight.next_morning(_from)
 	var hero := world.player
 	_stood = hero.position + Vector2(0, hero.sprite.position.y)
 	_rises_at = _beside() if _tent == NO_TENT else _tent + Vector2i.ONE
@@ -486,7 +495,7 @@ func _input(event: InputEvent) -> void:
 func _show() -> void:
 	var dusk := smoothstep(0.2, LAMPS.y, at)
 	var morning := smoothstep(DAWN, UP, at)
-	var hour := shown(at, _from, _morning)
+	var hour := shown(at, _from, _until)
 	world.lights.hour = hour
 	world.lights.hush = 1.1 * smoothstep(LAMPS.x, CHANGE, at) * (1.0 - smoothstep(DAWN - 0.3, WAKES, at))
 	world.hud.update_clock(hour)
@@ -508,19 +517,20 @@ func _show() -> void:
 			glow.visible = true
 	# The moon goes over: its light turns about the window's foot, and pales.
 	var over := clampf((at - LAMPS.y) / (WAKES - LAMPS.y), 0.0, 1.0)
-	var moon := smoothstep(LAMPS.y - 0.4, CHANGE, at) * (1.0 - morning)
+	var moon := smoothstep(LAMPS.y - 0.4, CHANGE, at) * (1.0 - morning) * (1.0 if _at_dawn else 1.0 - day)
+	var sun := 1.0 if _at_dawn else 0.0
 	for beam in _moons:
 		beam.rotation = lerpf(0.55, -0.6, over)
 		beam.set_meta("tint", MOONLIGHT.lerp(GREY, smoothstep(0.5, 1.0, over)))
 		beam.set_meta("energy", 1.15 * moon)
 	for beam in _suns:
-		beam.set_meta("energy", 1.0 * smoothstep(DAWN, WAKES, at) * (1.0 - smoothstep(UP, ENDS, at)))
+		beam.set_meta("energy", sun * smoothstep(DAWN, WAKES, at) * (1.0 - smoothstep(UP, ENDS, at)))
 	_pillow.set_meta("energy", 0.55 * moon if _tent == NO_TENT else 0.0)
 	if _tent != NO_TENT:
 		_sheen.position = _heart + Vector2(lerpf(-280.0, 280.0, over), 20.0)
 		_sheen.modulate = Color(SHEEN, SHEEN.a * moon * (1.0 - smoothstep(DREAMS, DAWN, at)))
 		_flaps[0].self_modulate = Color.WHITE.lerp(MOONLIT, moon * (1.0 - day))
-	_ray.set_meta("energy", 0.6 * smoothstep(DAWN + 0.1, WAKES, at) * (1.0 - smoothstep(RISES, ENDS, at)))
+	_ray.set_meta("energy", 0.6 * sun * smoothstep(DAWN + 0.1, WAKES, at) * (1.0 - smoothstep(RISES, ENDS, at)))
 	var home := (1.0 - dusk) if not changed else smoothstep(DAWN + 0.2, UP, at)
 	for one: Node2D in _folk:
 		if is_instance_valid(one):

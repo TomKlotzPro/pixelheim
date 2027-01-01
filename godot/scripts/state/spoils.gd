@@ -156,10 +156,9 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	if spawn_id != "":
 		clear_pack(spawn_id)
 	var material: String = Bestiary.region_materials().get(region_id, "")
-	if material != "" and owner.roll.call() < Bestiary.forage_chance(owner.hero.jobs["foraging"]["level"]):
-		var count := 1 + (1 if owner.roll.call() < Bestiary.double_forage_chance(owner.hero.jobs["foraging"]["level"]) else 0)
-		owner.pack.add_item(material, count)
-		Gains.add_item(gains, material, count)
+	if material != "" and (owner.roll.call() < Bestiary.forage_chance(owner.hero.jobs["foraging"]["level"]) or owner.questing.still_asked(material)):
+		owner.pack.add_item(material)
+		Gains.add_item(gains, material)
 		if Economy.grant_job_xp(owner.hero.jobs, "foraging", 5) > 0:
 			log.append(Text.t("Foraging reached %d!") % owner.hero.jobs["foraging"]["level"])
 	owner.settlement.bard_song = false
