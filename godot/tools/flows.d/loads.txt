@@ -31,11 +31,11 @@ loads-aloft | --map overworld --at 60,36 --pet dragonet:4:ember:Braise charted r
 # Opened already, a third thing can be done with it: kept, and the arrow leads to Rook.
 loads-kept | --map town --town-tier 2 --day 3 --hour 11:00 --at 41,23 --loads bet:carried:hurt --keys d,e,wait,e,s,s,e,wait --wait 0.4 --lang en | open=none loads=carried bet \d+ kept.* plate=.*buys a box and never asks.* | town story
 # Rook buys it, at twice the carriage, and it is a black pebble.
-loads-fence | --map saltmere --town-tier 2 --day 3 --hour 11:00 --at 13,20 --loads keys:kept --keys w,e,1,wait --wait 0.5 --lang en | open=none gold=316 loads=paid keys \+286 pebbles=.*last parcel:keys:black | travel story
+loads-fence | --map saltmere --town-tier 2 --day 3 --hour 11:00 --at 13,20 --loads keys:kept --keys w,e,1,wait --wait 0.5 --lang en | open=none gold=602 loads=paid keys \+572 pebbles=.*last parcel:keys:black | travel story
 # And whoever it was for is waiting for it.
 loads-waited | --map mirefen --town-tier 2 --day 3 --hour 11:00 --at 27,27 --pebbles parcel:fares --keys w,e,wait --wait 0.5 --lang en | open=dialogue_box said=Sela says there's a box coming for me\..* | travel story
 # The map takes nobody anywhere with one on their back: it goes by the road.
 loads-by-road | --map town --routes saltmere:6 --built waystation_saltmere --day 3 --hour 11:00 --loads cake:carried waypoints worldmap --choose waystation_saltmere --keys e --wait 0.6 --lang en | map=town open=none plate=Not with this on your back.* | town travel
 # Hessa, with less than the hero, may be told to keep it: she says no, then yes; and not before they are the richer.
 loads-keep-it | --map town --town-tier 2 --day 3 --hour 11:00 --at 8,7 --purse 200 --loads madam:carried --walk u --keys e,wait,down,down,e,wait,e,wait --wait 0.6 --lang en | open=none gold=200 loads=brought madam.* pebbles=0:1/1.last.keep:shrine_keeper:white | town
-loads-too-poor | --map town --town-tier 2 --day 3 --hour 11:00 --at 8,7 --purse 5 --loads madam:carried --walk u --keys e,wait,e,wait --wait 0.6 --lang en | open=none gold=38 loads=brought madam.* | town
+loads-too-poor | --map town --town-tier 2 --day 3 --hour 11:00 --at 8,7 --purse 5 --loads madam:carried --walk u --keys e,wait,e,wait --wait 0.6 --lang en | open=none gold=71 loads=brought madam.* | town
