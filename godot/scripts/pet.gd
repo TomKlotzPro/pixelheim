@@ -366,7 +366,12 @@ func _place(hero: Vector2) -> Vector2:
 				return spot
 		if global_position.distance_to(hero) < WAITS_NEAR and _has_room(global_position, hero):
 			return global_position
-	return hero + Vector2(0, -1) if open.is_empty() else open[0]
+	if not open.is_empty():
+		return open[0]
+	# No room for it anywhere: right behind them, as near as their toes let it
+	# (a place inside them it walked at on the spot for as long as they stood).
+	var behind := hero + Vector2(0, -TOES)
+	return behind if Packs.walks_straight(world.map, hero, behind) else hero + Vector2(0, -1)
 
 
 ## Whether one so large stands at `spot` with its flanks off the furniture, and

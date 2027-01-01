@@ -138,6 +138,25 @@ func test_it_keeps_its_place_when_the_hero_leans_on_a_wall() -> void:
 	assert_gt(leant, 5)
 
 
+## Nowhere about the hero is there room for one so large: it comes right behind
+## them and stands there, never walking on the spot.
+func test_one_too_large_for_the_place_still_comes_to_a_stand() -> void:
+	var pet := _beside("dog", Pets.AGES - 1)
+	(_world.foes as SomeFoes).fighting = false
+	var map := MapData.load_by_id("overworld")
+	_world.map = map
+	for at in map.size.x * map.size.y:
+		var cell := Vector2i(at % map.size.x, at / map.size.x)
+		_hero.global_position = Packs.middle(cell)
+		if map.is_walkable(cell) and is_equal_approx(pet._place(_hero.global_position).distance_to(_hero.global_position), Pet.TOES):
+			break
+	pet.global_position = _hero.global_position + Vector2(-Pet.TOES, 0)
+	for step in 120:
+		pet._follow(TICK)
+	assert_almost_eq(pet.global_position.distance_to(_hero.global_position), Pet.TOES, 2.5)
+	assert_string_starts_with(pet.sprite.animation, "idle")
+
+
 ## A person a step off, or a board at hand, has E before a pat.
 func test_e_is_for_somebody_near_before_their_animal() -> void:
 	var pet := _beside("cat", 0)
