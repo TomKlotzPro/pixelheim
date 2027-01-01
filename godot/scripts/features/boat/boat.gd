@@ -121,7 +121,8 @@ static func under_way() -> bool:
 ## Saltmere's jetty unless she was left at a shore of the Offing by a hero still
 ## there: gone home any other way, they find her back.
 static func keep(world: World) -> void:
-	if under_way() or world.crossing.passing:
+	# Patience has her along (IsleTurtle.carry).
+	if under_way() or IsleTurtle.under_way() or world.crossing.passing:
 		return
 	if ReachPlane.holds(world.map.id) and world.map.id != Offing.MAP and not GameState.settlement.boat.is_empty():
 		GameState.settlement.boat = {}
@@ -597,16 +598,27 @@ func _pose() -> void:
 ## The foam at her bow, or moored, the rope from it to the shore.
 func _draw_spray() -> void:
 	if phase != MOORED:
+		_draw_scale()
 		BoatWake.curl(_spray, heading, clampf(velocity.length() / SPEED, 0.0, 1.0) * float(not GameState.settings.reduce_motion), int(GameClock.played() * 6.0))
 		return
 	var shore := Offing.JETTY if world.map.id == Offing.BAY else Offing.ashore(world.map, Packs.cell_of(position))
 	if shore == Offing.NOWHERE:
 		return
+	_draw_scale()
 	var from := on_water(heading, 29.0) - Vector2(0, 9)
 	var to := Packs.middle(shore) - position
 	for k in 33:
 		var by := k / 32.0
 		_spray.draw_rect(Rect2((from.lerp(to, by) + Vector2(0, 7.0 * sin(PI * by))).round(), Vector2(2, 1)), ROPE[k % 2])
+
+
+## A scale of Patience's on her prow, once they are friends (Turtle).
+func _draw_scale() -> void:
+	if GameState.has_seen(Turtle.MAP_GIVEN):
+		var at := (on_water(heading, 32.0) - Vector2(1, 14) + _swell.position).round()
+		_spray.draw_rect(Rect2(at - Vector2.ONE, Vector2(4, 5)), Color("182c42"))
+		_spray.draw_rect(Rect2(at, Vector2(2, 3)), Color("46a5a4"))
+		_spray.draw_rect(Rect2(at, Vector2(1, 1)), Color("c6efd0"))
 
 
 const ROPE: Array[Color] = [Color("c8b2b0"), Color("9a86a0")]

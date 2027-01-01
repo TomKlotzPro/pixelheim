@@ -286,6 +286,9 @@ static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[D
 		for id: String in Offing.ISLES:
 			if Offing.is_charted(id, seen):
 				out.append({"text": Offing.name_of(id), "at": Vector2(Offing.box(id).get_center()) + Vector2(0.5, 0.5), "way": false, "within": Offing.box(id)})
+		var last: Dictionary = GameState.settlement.turtle
+		if last.has("sx"):
+			out.append({"text": Text.t("%s?") % Offing.name_of(Turtle.ID), "at": Vector2(int(last["sx"]), int(last["sy"])), "way": false})
 	if not names_regions(map):
 		return out
 	var sums := {}

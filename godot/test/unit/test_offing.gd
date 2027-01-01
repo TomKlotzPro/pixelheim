@@ -27,7 +27,7 @@ func test_the_isles_lie_where_the_sketch_lays_them() -> void:
 		if line.begins_with("isle "):
 			var said := line.split(" ")
 			laid[said[1]] = Vector2i(int(said[2]), int(said[3]))
-	assert_eq(laid.size(), 8)
+	assert_eq(laid.size(), 7)
 	for id: String in Offing.ISLES:
 		assert_eq(Offing.ISLES[id]["at"], laid.get(id), id)
 		var rows := FileAccess.get_file_as_string("res://maps-src/isle_%s.txt" % id).split("\nmap\n")[1].strip_edges(false, true).split("\n")

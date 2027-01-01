@@ -1,0 +1,17 @@
+# The isle that won't hold still (features/isle_turtle): its flows, as in tools/flows.txt.
+# Ashore on her, on no map of anybody's, and the save with the hero.
+turtle-ashore | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:36,38,sail:u:1,rest:2,land | turtle=37,26:7:meet0:lies boat=offing:\d+,\d+:moored:.* save=offing\(3\d, 3\d\) | travel
+# Anselm's word: heard out, the oar is the hero's.
+turtle-meet | --map offing --at 33,25 --day 3 --hour 11:00 --keys e,wait,e,e,wait,e,e,wait,e,e,wait,wait --wait 1 | turtle=37,26:7:itch0:lies open=none | travel
+# Warm isn't there; there is, and the next itch is another.
+turtle-scratch | --map offing --at 42,28 --day 3 --hour 11:00 --turtle itch,scratch:4,3,scratch:7,3,scratch:-8,-1 | turtle=37,26:7:itch2:lies | travel
+# Twice round the capstan, the chain parts, she looks, and they are friends.
+turtle-wakes | --map offing --at 34,28 --day 3 --hour 11:00 --turtle chain,wind,wakes:17 | turtle=37,26:7:map3:lies save=offing.* | travel
+# She carries them, over the reefs too, and is ground again where she rests; the save wakes there.
+turtle-carries | --map offing --at 34,28 --day 3 --hour 11:00 --turtle friend,ride:r:3.6,rest | turtle=5\d,\d+:0:3:lies save=offing\([67]\d, \d+\) | travel
+# Off her brow onto another isle.
+turtle-shore | --map offing --at 34,28 --day 3 --hour 11:00 --turtle friend,ride:r:6,rest | turtle=\d+,\d+:0:3:lies save=offing\(8\d, \d+\) | travel
+# Her map on the wall at home.
+turtle-map | --map town_house --house-tier 1 --at 6,3 --day 3 --hour 11:00 --seen isle:turtle:map | map=town_house | rooms
+# What nobody points out: a ruler, behind the great oak.
+turtle-ruler | --map offing --at 43,22 --day 3 --hour 11:00 --turtle friend --keys s,wait,e --wait 0.5 | plate=A ruler hangs.* | travel
