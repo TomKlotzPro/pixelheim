@@ -13577,6 +13577,10 @@ msgid "The wyverns keep to the far end of the Ash Fields, the journal only point
 msgstr "Les wyvernes restent au bout des Champs de Cendres, le journal ne désigne les étages qu'une fois la porte de la montagne ouverte, et une meute dispersée vous dit quand une autre reviendra"
 
 #: assets/data/changelog.json
+msgid "The « +1 » on the Menu is counted again as you leave a page, and a click on it takes you where something waits"
+msgstr "Le « +1 » sur le Menu est recompté dès qu'on quitte une page, et un clic dessus mène là où quelque chose attend"
+
+#: assets/data/changelog.json
 msgid "Their rocks and ridges are scorched with dead trees instead of green mesas with pines, and grey ash drifts on the wind over the Ash, the mines and the mountain road"
 msgstr "Leurs rochers et leurs crêtes sont calcinés, avec des arbres morts au lieu de plateaux verts à pins, et une cendre grise flotte au vent sur la Cendre, les mines et la route de la montagne"
 

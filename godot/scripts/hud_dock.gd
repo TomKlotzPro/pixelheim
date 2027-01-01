@@ -131,6 +131,9 @@ func _book() -> Button:
 	menu_button.add_child(name)
 	menu_button.add_child(HudArt.piece("envelope", Vector2(26, 40)))
 	points = HudArt.piece("seal", Vector2(50, -14))
+	# It hangs past the book, where a click did nothing (Tom).
+	points.mouse_filter = Control.MOUSE_FILTER_STOP
+	UiStyle.clicks(points, func() -> void: menu.open_waiting())
 	points_label = HudArt.figure(Rect2(0, -1, 40, 40), HudArt.ON_BRASS, Color("5a180e"))
 	points.add_child(points_label)
 	menu_button.add_child(points)

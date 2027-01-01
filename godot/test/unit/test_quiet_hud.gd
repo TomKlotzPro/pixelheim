@@ -8,6 +8,14 @@ const HudDockScript := preload("res://scripts/hud_dock.gd")
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const CANVAS := Rect2(0, 0, 1280, 720)
 
+
+class SpyScreens extends WorldScreens:
+	var opened: Array[String] = []
+
+	func open_screen(screen: String) -> void:
+		opened.append(screen)
+
+
 var dock: HudDock
 var _kept: Array = []
 var _was := {}
@@ -70,6 +78,30 @@ func test_the_skills_rest_in_calm_play_and_the_hero_stays_read() -> void:
 	assert_false(dock.pieces().any(func(piece: Rect2) -> bool: return piece.intersects(dock.skills_row.get_global_rect())), "and leaves its place to the world")
 	dock.modulate.a = 0.0
 	assert_eq(dock.pieces(), [] as Array[Rect2], "a talk puts the rest aside")
+
+
+## The wax on the Menu hangs past its book, and a click there did nothing (Tom):
+## it opens the page that waits, or the menu where several do.
+func test_a_click_on_the_wax_goes_where_something_waits() -> void:
+	await _lend()
+	var screens: SpyScreens = autofree(SpyScreens.new())
+	dock.world.screens = screens
+	GameState.hero.stat_points = 1
+	GameState.hero.skill_points = 0
+	dock.refresh()
+	assert_eq([dock.points.visible, dock.points_label.text], [true, "+1"])
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	dock.points.gui_input.emit(click)
+	assert_eq(screens.opened, ["stats"] as Array[String])
+	assert_false(dock.menu.visible)
+	assert_false(dock.menu_button.get_global_rect().encloses(dock.points.get_global_rect()), "it hangs past the book")
+	assert_eq(dock.points.mouse_filter, Control.MOUSE_FILTER_STOP)
+	GameState.pack.gear.append(InventoryState.create_gear("leather_cap", "epic"))
+	dock.points.gui_input.emit(click)
+	assert_eq(screens.opened.size(), 1, "two pages wait")
+	assert_true(dock.menu.visible, "the menu says which")
 
 
 func test_what_matters_brings_them_back_at_once() -> void:

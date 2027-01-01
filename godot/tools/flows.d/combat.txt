@@ -112,12 +112,10 @@ shadowstep | --role rogue --path assassin --level 10 cast --skill shadowstep --w
 # reaches two cells, so the health fought= notes lost is their shots'.
 shooter-ball | --role ranger --level 4 fight kill hurt --foe pirate_gunner | fought=\d+\.\ds -[1-9]\d* | combat
 shooter-arrow | --role ranger --level 8 fight kill hurt --foe turncoat_bowman | fought=\d+\.\ds -[1-9]\d* | combat
-# A kill takes the map's region (PIX-379: every harness kill was the Ash
-# Fields', an Ember Shard): on the Mirefen, its Grave Moss. A pack of three
-# (PIX-415): the moss is a 60% roll each kill, and one orc's fell short once
-# the birds stopped rolling the game's dice. At level 5, as the sword's chain
-# (PIX-693) moved the dice again and all three fell short (one time in 16).
-loot-mirefen | --map mirefen --level 5 fight pack kill --wait 1 --lang en | map=mirefen floats=.*Grave Moss.* | combat field
+# A kill out on the Mirefen, its gold and its XP said as they're won. What the
+# land itself gives, its moss, is a roll in five since Tom's pack filled too
+# fast: test_combat has it, sure while a quest waits for it.
+loot-mirefen | --map mirefen --level 5 fight pack kill --wait 1 --lang en | map=mirefen floats=\+[0-9]+ gold . \+[0-9]+ XP.* | combat field
 # The mire's mimic chest shudders, then ambushes (PIX-129).
 mimic | --map mirefen mimic --wait 0.75 | map=mirefen cell=\(42, 13\) hp=42 | combat field
 # A dodge roll with Shift (PIX-129).
