@@ -23,6 +23,7 @@ func test_the_prices_come_down_for_the_day() -> void:
 	var price := state.trade.price_of("iron_sword")
 	assert_true(Pebbles.did("lean:shopkeeper", state))
 	assert_between(float(state.trade.price_of("iron_sword")) / price, 0.6, 0.7)
+	assert_eq(state.trade.price_of("bread"), 3, "everything, he says: bread, 4 gold, too")
 	state.trade.stall_shop = "sutler"
 	assert_eq(Leaning.price("sutler", 100, state), 100, "nobody leaned on her")
 	_days_on(1)

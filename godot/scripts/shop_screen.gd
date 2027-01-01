@@ -80,8 +80,11 @@ func _open() -> void:
 	tree_exiting.connect(func() -> void:
 		GameState.trade.sold_here.clear()
 		GameState.trade.bought_here.clear())
-	if Leaning.stands(shop_id, GameState) == "after":
-		greeting = Leaning.of(shop_id)["after"]
+	match Leaning.stands(shop_id, GameState):
+		"down":
+			greeting = Leaning.of(shop_id)["says"]
+		"after":
+			greeting = Leaning.of(shop_id)["after"]
 	if greeting == "":
 		greeting = shop["greeting"]
 
