@@ -198,6 +198,12 @@ func test_what_people_say_is_beside_their_class_and_opens_the_jar() -> void:
 		assert_lte(line.get_combined_minimum_size().x, (line as Control).size.x, "on the page")
 		page._command(_press("journal")).call()
 		assert_eq((page.get_child(-1) as JournalScreen).tab, "jar")
+	# On a pad the journal has no button of its own: Y, and not Back, which closes the page.
+	Controls.pad = true
+	var padded := _page("mage")
+	assert_true(padded._command(_press("inventory")).is_valid())
+	assert_false(padded._command(_press("dock_menu")).is_valid())
+	Controls.pad = false
 	GameState.progression.pebbles = was
 
 

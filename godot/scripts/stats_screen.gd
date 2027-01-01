@@ -688,7 +688,7 @@ func _set_keys() -> void:
 	# for it twice.
 	if rows[selected]["enabled"] and not _told_of():
 		verb = (Text.t("spend a stat point (%d left)") if selected < Skills.STATS.size() else Text.t("spend a skill point (%d left)")) % _left()
-	var jar := "{key:journal}  what they say of you      " if _told_of() else ""
+	var jar := "{key:%s}  what they say of you      " % _jar_key() if _told_of() else ""
 	say_keys(Layout.footer_for(info_scroll, "Arrows  choose      " + ("{key:interact}  " + verb + "      " if verb != "" else "") + jar + "{key:stats} / Esc  close"))
 
 
@@ -706,10 +706,15 @@ func _command(event: InputEvent) -> Callable:
 			return _select.bind(toward(selected, way[1]))
 	if event.is_action_pressed("interact"):
 		return _act
-	# The pad's own for the journal is the dock's.
-	if _told_of() and (event.is_action_pressed("journal") or event.is_action_pressed("dock_menu")):
+	if _told_of() and event.is_action_pressed(_jar_key()):
 		return _open_jar
 	return Callable()
+
+
+## The key that opens the jar: the journal's, or Y on a pad, which opens the journal by
+## the dock's menu alone.
+static func _jar_key() -> String:
+	return "inventory" if Controls.pad else "journal"
 
 
 ## The place an arrow goes to from `from`: the nearest that lies that way,
