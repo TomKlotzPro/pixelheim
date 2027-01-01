@@ -286,8 +286,8 @@ func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	box.on_choice = func(index: int) -> void:
 		GameState.dialogue_closed.connect(func(_who: String) -> void:
 			Tales.choose(said["tale"], said["id"], options[index]["id"], GameState)
-			# A guess that missed is asked again there and then.
-			if options[index].get("to", "") == said["id"]:
+			# A guess that missed is asked again there and then, « let me think » another time.
+			if said.has("again") and options[index].get("to", "") == said["id"]:
 				talk.call_deferred(npc), CONNECT_ONE_SHOT)
 	_open(box, _saying(npc, said["lines"]).merged({"id": "tale"}, true))
 	return true
