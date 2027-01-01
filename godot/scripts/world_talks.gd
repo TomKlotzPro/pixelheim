@@ -31,9 +31,10 @@ func meet(beside: Dictionary) -> void:
 		(beside["who"] as Npc).look_to(-(beside["side"] as Vector2i))
 		world.messages.flash(String(npc["line"]))
 		return
-	var quest_word := Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
+	var quest_word: bool = Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
 			or not GameState.posting.carried_for(id).is_empty() \
-			or not GameState.questing.letter_for(id).is_empty()
+			or not GameState.questing.letter_for(id).is_empty() \
+			or Tales.word(id, GameState).get("kind", "") == "beat"
 	var at_stall: bool = world.map.id == "town" and npc.has("stall") and npc["mapId"] == "town"
 	# A trader out in the Reach sells from their own pack.
 	var trader: String = npc.get("shop", "")
@@ -74,9 +75,9 @@ func meet(beside: Dictionary) -> void:
 
 
 ## Whether the next word with `id` hands something over: a letter, a piece of
-## the Post's or what a quest asked for.
+## the Post's or what a quest, or a tale, asked for.
 static func _changes_hands(id: String) -> bool:
-	return not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
+	return Tales.word(id, GameState).has("item") or not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
 
 
 ## The keeper's counter, on `tab` when named (a station opens "Craft"), their
@@ -109,14 +110,6 @@ func talk(npc: Dictionary) -> void:
 	npc = _since_the_letters(npc)
 	if _relic_talk(npc, box):
 		return
-	# The shrine's keeper: what to forget, asked as a question,
-	# after her word on the hero's latest deed (a fall, put down).
-	if npc["id"] == Skills.FORGETTER:
-		var heard := counter_word(npc)
-		if heard != "":
-			npc = _saying(npc, [heard] + npc["lines"])
-		_ask_forgetting(npc, box)
-		return
 	# Bram's goodbye, when the hero came home before he could say it on the
 	# road, and his first word on coming along; asked again, it waits behind
 	# whatever else he has for them (_own_talk).
@@ -127,6 +120,16 @@ func talk(npc: Dictionary) -> void:
 			return
 		if _ask_along(npc, box, true):
 			return
+	if _tale_talk(npc, box):
+		return
+	# The shrine's keeper: what to forget, asked as a question,
+	# after her word on the hero's latest deed (a fall, put down).
+	if npc["id"] == Skills.FORGETTER:
+		var heard := counter_word(npc)
+		if heard != "":
+			npc = _saying(npc, [heard] + npc["lines"])
+		_ask_forgetting(npc, box)
+		return
 	if not _ask_evening(npc, box) and not _ask_choice(npc, box):
 		_own_talk(npc, box)
 
@@ -262,6 +265,27 @@ func _relic_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	return true
 
 
+## The beat of a tale that waits on them (Tales.word): its lines, and its answers
+## when it asks; heard out, the tale goes on. An errand they take back comes first.
+## Not under their own id: a talk with them takes the quest they offer as it closes
+## (Questing), and this one never said it.
+func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
+	var said := Tales.word(npc["id"], GameState)
+	if said.get("kind", "") != "beat" or not GameState.questing.quest_to_hand_in(npc["id"]).is_empty() \
+			or not Quests.pending_choice(npc["id"], GameState.progression.quests, GameState.pack.items).is_empty():
+		return false
+	var options: Array = said.get("choices", [])
+	if options.is_empty():
+		once_heard(Tales.go_on.bind(said["tale"], GameState))
+	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
+	# As their reply closes, not over it.
+	box.on_choice = func(index: int) -> void:
+		GameState.dialogue_closed.connect(func(_who: String) -> void: Tales.choose(said["tale"], said["id"], options[index]["id"], GameState), CONNECT_ONE_SHOT)
+	_open(box, _saying(npc, said["lines"]).merged({"id": "tale"}, true))
+	return true
+
+
 ## A quest that ends in a choice asks it now: its question, an
 ## answer for each key; leaving without one keeps it waiting. False when
 ## there is none to make.
@@ -284,6 +308,10 @@ func _ask_choice(npc: Dictionary, box: DialogueBox) -> bool:
 ## them out leads to: a screen of theirs, a quest taken or handed in.
 func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 	npc = _todays(npc)
+	# What they say of a tale under way takes their own lines' place.
+	var tale := Tales.word(npc["id"], GameState)
+	if tale.get("kind", "") == "talk":
+		npc = _saying(npc, tale["lines"])
 	# Folk talk about what the hero carries, did, or the sky first, each once:
 	# then their own lines again. Before any news, as it is
 	# told once and counts as heard when the talk opens.
@@ -361,7 +389,7 @@ func _todays(npc: Dictionary) -> Dictionary:
 ## What `npc` says before their own lines, the first of: a wish on the new
 ## year's real night (NewYear), whose the piece in
 ## the hero's pack was, what they say once (Npcs.once_line), the name the
-## crown has been given (Epithet), a word on the
+## crown has been given (Epithet), a tale of theirs that is told, a word on the
 ## hero's latest deed, the rain
 ## or the night, the season (Almanac). {"line", "heard"}: `heard` marks it said, called only once
 ## it is; {} for none, nor on the two nights whose lines are the story's.
@@ -378,6 +406,10 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"]))}
+	# Of a tale told, the first word of the day.
+	var tale := Tales.word(id, GameState)
+	if tale.get("kind", "") == "after" and int(GameState.sky_told.get(Tales.KEY + id, -1)) != Gathering.day_of(GameState.world.steps):
+		return {"line": tale["lines"][0], "heard": func() -> void: GameState.sky_told[Tales.KEY + id] = Gathering.day_of(GameState.world.steps)}
 	# The name people have for the crown, new or changed (the first one asked says).
 	var named := Epithet.word(npc, GameState)
 	if not named.is_empty():
@@ -404,7 +436,8 @@ func _word_of(npc: Dictionary) -> Dictionary:
 func counter_word(npc: Dictionary) -> String:
 	var word := _word_of(npc)
 	if word.is_empty():
-		return ""
+		var tale := Tales.word(npc["id"], GameState)
+		return tale["lines"][0] if tale.get("kind", "") == "talk" else ""
 	word["heard"].call()
 	return word["line"]
 

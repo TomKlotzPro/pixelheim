@@ -61,7 +61,7 @@ static func givers(on: Node2D) -> Array[Npc]:
 	if not GameState.settings.quest_marks:
 		return out
 	for villager: Npc in on.get_tree().get_nodes_in_group("npcs"):
-		if not villager.away and Quests.awaits_word(villager.data["id"], GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open):
+		if not villager.away and (Quests.awaits_word(villager.data["id"], GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) or Tales.mark_for(villager.data["id"], GameState) != ""):
 			out.append(villager)
 	return out
 

@@ -1,0 +1,3 @@
+# The tales' harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--tale | <id>[:<beat>|:told|:<beat>=<answer>,...] | that villager's tale before the first map, its conditions taken as met: offered now; at that beat, its mornings gone by; told; or with those answers given (and a beat after them: ask=yes,spring); without it a run offers none; the report adds tale=

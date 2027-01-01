@@ -451,6 +451,11 @@ func _refresh_mark() -> void:
 		var id := String(data.get("id", ""))
 		kind = Quests.mark_for(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open)
 		story = Quests.mark_tells_story(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open)
+		# A tale's (Tales), where no errand has more to say.
+		var tale := Tales.mark_for(id, GameState) if kind in ["", "waiting"] else ""
+		if tale != "":
+			kind = tale
+			story = false
 		# Maren with the whole story to tell and the fifth letter to give
 		# (PIX-253 step 8): the main story's gold "!".
 		if id == "elder" and Letters.fifth_due(GameState.progression, GameState.settlement):

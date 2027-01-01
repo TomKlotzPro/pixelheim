@@ -420,6 +420,26 @@ func choose(quest_id: String, option_id: String) -> String:
 	return done + ("\n" + level_line if level_line != "" else "")
 
 
+## What a tale pays as it ends (Tales.go_on): `reward`'s gold, XP and `item`, and
+## the plate's line, what was paid after `line`.
+func pay(reward: Dictionary, line: String) -> String:
+	var paid: Array[String] = []
+	var gold := owner.pack.earn(int(reward.get("gold", 0)))
+	if gold > 0:
+		paid.append("+" + Text.t("%d gold") % gold)
+	var level_line := owner.spoils.earn_xp(int(reward.get("xp", 0)))
+	if int(reward.get("xp", 0)) > 0:
+		paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
+	if reward.get("item", "") != "":
+		_give(reward["item"])
+		paid.append(Catalog.item_name(reward["item"]))
+	owner.pack_changed()
+	owner.save_now()
+	if not paid.is_empty():
+		line += " " + ", ".join(paid) + "."
+	return line + ("\n" + level_line if level_line != "" else "")
+
+
 ## A reward's thing into the pack: gear a piece of its own, anything else on
 ## its stack. One of a kind is shown as it comes (LootPop.keepsake).
 func _give(item_id: String) -> void:

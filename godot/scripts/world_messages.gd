@@ -46,7 +46,7 @@ const HINT_SECONDS := 5.0
 ## comes in, the potion's key as they stand half dead.
 const AT_ONCE := ["tide", "cart", "heal"]
 ## Tags a message may open with, set on the ribbon at its head.
-const MESSAGE_TAGS := ["Quest accepted", "Quest complete", "Level up", "Mastery"]
+const MESSAGE_TAGS := ["Quest accepted", "Quest complete", "Level up", "Mastery", "Story told"]
 ## A plain message gives way to the next after this long; a tagged one
 ## (a quest, a level) is always read to its end (PIX-211).
 const PLAIN_MESSAGE_S := 1.2

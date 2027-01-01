@@ -1,0 +1,4 @@
+# The tales' report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_tale(report)` in feature.gd.
+tale | the villagers' tales: the one offered today, and each one begun with the beat it stands at, due or waiting (for its morning, its hours, what it takes), or told: last_bucket:spring due
