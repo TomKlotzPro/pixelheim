@@ -104,11 +104,12 @@ func _arrive() -> void:
 	cake.add_child(Lights.make(Vector2(0, -20), 40.0, Lights.FIRE, Lights.FIRE_ENERGY, true))
 	world.view.actors.add_child(cake)
 	Sound.play("cheese_thud")
-	var party: Array[Npc] = [brin]
+	var party: Array[Npc] = []
 	for guest: String in ["saltmere_marta", "saltmere_ola"]:
-		var cell := STEP + Vector2i(2 + party.size(), 0)
+		var cell := STEP + Vector2i(3 + party.size(), 0)
 		party.append(_here(guest, cell))
 		_walk(party[-1], cell, PACE * 2.0)
+	party.append(brin)
 	await _wait(1.4)
 	await _walk(bunt, STEP + Vector2i(-2, 0), PACE * 1.6)
 	bunt.look_to(Vector2i.RIGHT)
