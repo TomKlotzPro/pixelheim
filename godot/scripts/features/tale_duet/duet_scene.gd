@@ -9,19 +9,19 @@ const PACE := 84.0
 ## On the avenue: where the two meet, where they come from when nobody has seen
 ## them today, and who has come out on either side.
 const STREET := Vector2(1544, 332)
-const MEET := {"gudrun": Vector2(-26, 0), "auberon": Vector2(26, 0)}
+const MEET := {"gudrun": Vector2(-17, 0), "auberon": Vector2(17, 0)}
 const FROM := {"gudrun": Vector2(-120, -8), "auberon": Vector2(116, -8)}
 const SIDES: Array[Vector2] = [Vector2(-62, -8), Vector2(62, -8), Vector2(-70, 20), Vector2(70, 20)]
 ## At the baths: the pool seen whole, and Osmund with his eyes on it.
 const POOL := Vector2(184, 104)
-const KEEPER := Vector2i(17, 8)
+const KEEPER := Vector2i(16, 9)
 ## His shut eyes, from the middle of his feet: open, they are these.
-const EYES: Array[Vector2] = [Vector2(-4, -13), Vector2(0, -13)]
+const EYES: Array[Vector2] = [Vector2(-4, -18), Vector2(0, -18)]
 ## The stage: its middle, where the two stand on it and before it, its left foot.
 const BOARDS := Vector2(192, 104)
 const WEEPS := Vector2(220, 90)
 const ROLLS := 58.0
-const KNEELS := Vector2(184, 122)
+const KNEELS := Vector2(184, 120)
 const FOOT := Vector2(168, 116)
 
 var _scene := ""
@@ -206,6 +206,7 @@ func _open_eyes() -> void:
 		var eye := Node2D.new()
 		eye.position = at
 		eye.z_index = 1
+		eye.material = Lights.unshaded()
 		eye.draw.connect(func() -> void:
 			eye.draw_rect(Rect2(-1, 0, 3, 2), Color("f3ead6"))
 			eye.draw_rect(Rect2(0, 0, 1, 2), Color("2b2135")))
@@ -256,6 +257,7 @@ func _hold(piece: String, at: Vector2) -> void:
 	if _thing == null:
 		_thing = Sprite2D.new()
 		_thing.z_index = 6
+		_thing.material = Lights.unshaded()
 		add_child(_thing)
 	_thing.texture = WorldArt.texture(DuetLayer.FAMILY, piece)
 	_thing.position = at
@@ -267,7 +269,7 @@ func _pull() -> void:
 	_cast["auberon"].look_to(Vector2i.DOWN)
 	_hold("coin_flat", FOOT)
 	world.fx.dust(FOOT, true)
-	_now.tween_property(_thing, "position", world.player.position + Vector2(0, -24), seconds(0.5)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_now.tween_property(_thing, "position", world.player.position + Vector2(0, -31), seconds(0.5)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _set_wedge() -> void:
@@ -294,7 +296,11 @@ func finish() -> void:
 		who.process_mode = Node.PROCESS_MODE_INHERIT
 		who.set_process(true)
 		who.set_physics_process(true)
-		who.place_at(who.cell)
+		# Back to their door on foot, under the avenue's eyes.
+		if _scene == "street":
+			who.head_back()
+		else:
+			who.place_at(who.cell)
 		who.force_update_transform()
 		who.sync_to_physics = true
 	if _scene == "bath":

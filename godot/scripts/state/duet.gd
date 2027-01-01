@@ -19,6 +19,11 @@ const BEFORE := {
 	"gudrun": {"mapId": "town", "x": 102, "y": 20, "face": "right"},
 	"auberon": {"mapId": "town", "x": 104, "y": 20, "face": "left"},
 }
+## Where they wait for the hero at the playhouse, the morning of the wedge.
+const AT_WORK := {
+	"gudrun": {"mapId": "town_playhouse", "x": 11, "y": 7, "face": "left", "wander": false},
+	"auberon": {"mapId": "town_playhouse", "x": 13, "y": 5, "face": "down", "wander": false},
+}
 ## Who stands under the baths' windows on a Thursday.
 const UNDER := [["crowd_shawl", 100, 11, "right"], ["crowd_reader", 106, 11, "left"]]
 
@@ -169,6 +174,8 @@ static func sides(count: int) -> Array:
 ## The same in somebody's home (Homes.folk): on a Thursday the two are in neither of
 ## theirs, and the baths are theirs and Osmund's, and of whoever keeps still.
 static func at_home(folk: Array, map_id: String, state: GameStateScript) -> Array:
+	if map_id == "town_playhouse" and Tales.at(ID, "wedge", state):
+		return folk + TWO.map(func(id: String) -> Dictionary: return Npcs.by_id(id, []).merged(AT_WORK[id], true))
 	if not singing(state):
 		return folk
 	return folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in TWO and (map_id != BATHS or npc["id"] != "home_baths_shawl"))

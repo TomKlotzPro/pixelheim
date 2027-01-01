@@ -149,6 +149,16 @@ static func _abed(map_id: String, cell: Vector2i) -> Dictionary:
 	return {}
 
 
+## What E reads on the piece `name` of the home `map_id`: its row's `reads`, or the
+## line it has `since` something the story ledger has `seen`.
+static func read(map_id: String, name: String, seen: Array[String]) -> String:
+	var home := of(map_id)
+	for what: String in home.get("since", {}):
+		if what in seen and home["since"][what].has(name):
+			return home["since"][what][name]
+	return home["reads"][name]
+
+
 ## The cells where E meets `piece` of a room's plan: a hung one's on the wall's foot.
 static func met(piece: Dictionary) -> Rect2i:
 	var cells: Rect2i = piece["cells"]
