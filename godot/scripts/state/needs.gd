@@ -47,8 +47,12 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 
 
 static func _leads(need: Dictionary, state: GameStateScript) -> Dictionary:
-	return Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"]) if need.has("cell") \
-		else Bearing.at_person(need["says"], need["says"], need["who"], state.progression, state.settlement)
+	if need.has("cell"):
+		return Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"])
+	# What an errand or a tale is about is theirs to say, once one is there.
+	var called := String(Npcs.by_id(need["who"], state.settlement.settlers).get("name", ""))
+	var step: String = Text.t("Go and see %s") % Text.mid(called) if need["kind"] in ["errand", "tale"] and called != "" else need["says"]
+	return Bearing.at_person(need["says"], step, need["who"], state.progression, state.settlement)
 
 
 ## The day's as the journal shows them, each with the map it is on (`at`) and how many
