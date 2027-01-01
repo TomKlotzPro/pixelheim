@@ -27,6 +27,7 @@ var side := 0
 var down := false
 var _art: Sprite2D
 var _wait := 0.0
+var _dice := RandomNumberGenerator.new()
 var _still := 0.0
 var _was := Vector2.ZERO
 var _flies: Tween
@@ -74,7 +75,7 @@ func _process(delta: float) -> void:
 			return
 		_wait -= delta
 		if _wait <= 0.0:
-			_wait = randf_range(LOOKS.x, LOOKS.y)
+			_wait = _dice.randf_range(LOOKS.x, LOOKS.y)
 			_show(0 if _frame() != 0 else 1)
 			_art.flip_h = hero.x > position.x
 	elif _still > kind["after"] and not DayNight.is_night(GameState.world.steps) and not world.foes.in_fight() and Screen.holds() == 0:

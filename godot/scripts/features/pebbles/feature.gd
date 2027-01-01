@@ -140,4 +140,4 @@ func field_taken(report: HarnessReport) -> String:
 		return ""
 	var left := Doorstep.waits(GameState) if report.world.map.id == "town" else {}
 	var bird := report.world.view.actors.get_node_or_null(HeroBird.NAME) as HeroBird
-	return "step:%s bird:%s" % [_picked + ":picked" if _picked != "" else left.get("art", "none"), "none" if bird == null else HeroBird.KINDS[bird.side]["art"] + ("" if bird.down else ":away")]
+	return "talk:%s step:%s bird:%s" % ["stops" if report.world.soundscape.hushed else "goes", _picked + ":picked" if _picked != "" else left.get("art", "none"), "none" if bird == null else HeroBird.KINDS[bird.side]["art"] + ("" if bird.down else ":away")]
