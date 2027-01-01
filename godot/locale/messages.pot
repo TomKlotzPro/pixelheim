@@ -24705,6 +24705,10 @@ msgid "Ships ask me what's flying about up north. I say it's a dragon, he's all 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Signe"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Silent Bastien"
 msgstr ""
 
@@ -24898,6 +24902,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Ten of them. Count. \"Two fingers\" was what I ordered, at the bar. Names stick."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Ten thousand and six. ...Ten thousand and five. No. He's behind you."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -38596,6 +38604,174 @@ msgstr ""
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr ""
 
+#: assets/data/tale_isle_gulls.json
+msgid "%d in the box. They'll bite. It's only opinion."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(At the end of the queue there is a puffin. He gives you a pearl, and calls the next.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(He has never once queued. It has kept him young.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(He looks at you. He looks at the queue. He looks at the sea.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(It is a herring today. You thank him. Behind you, somebody coughs.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(You bow. He thinks it over.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "...Ten thousand and six. I had it right. He's behind you again."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "After dark, gather the lost pufflings on the Puffin Stacks"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "All gone. It's very quiet, after. I give the lesson anyway."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "And light them a lamp. They come to it like aunts to a wedding."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Feel the wind. When it lifts, let go. They all fall first."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Go and see Signe: she's chalking it up"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Good. They hide in anything with a hole in it. Bring me ten and I'll show you something."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "He'll say he meant that."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I had a speech for this. It was for the pupils."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I'll help"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I'll write when one of yours lands. There'll be a slate by your door. Keep it dry."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I've taken them off the slate. In three mornings or so they start coming back. Not all at once. They queue."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Is it true you threw ten birds off a cliff? ...Can I come next time?"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Last one. He's been thinking about it all night."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Little black bird went over this morning, very low, very pleased with himself. One of yours?"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Mind the queue, going out."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "No. He's been, he's seen it, he's come back. He's yours."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Not now"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "One in the wheelbarrow, I expect. There's always one in the wheelbarrow."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Signe. I keep the school. Two pupils, on the mainland at present. So I keep the count."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Sit. He's in your chair. Sit next to him."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Stay for supper"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten Thousand and Six"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten thousand and %d, this morning. I'd like that checked."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten went off the cliff with the sun. Every one of them fell first."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten. Up to the flat stone with you, and wait for the sun."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "That one's heavy. That one's found the herring."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "There. ...There."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They bow when you stop. It's only polite to bow back."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They go every night this season. They're not organised."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They take any lamp for the moon. Ten to a box, then the flat stone on the cliff, to wait for the sun."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They'll go after dark. Stay for supper. It's herring. It was herring yesterday."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Thirty years I've counted them. I never get this part right."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Tonight the young ones leave home. They steer by the moon. I have lamps. You see the difficulty."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Wait for the sun"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Wait for the sun, with %d in the box?"
+msgstr ""
+
 #: assets/data/tale_isle_letters.json
 msgid "\"Did we do it?\" ...(She folds it very small.) Not yet, you little fool. Nearly."
 msgstr ""
@@ -43681,10 +43857,6 @@ msgid "It's about to go out. It waits till there's somebody looking. It was alwa
 msgstr ""
 
 #: scripts/features/isle_drowned/feature.gd
-msgid "Not now"
-msgstr ""
-
-#: scripts/features/isle_drowned/feature.gd
 msgid "Take the baker's board. She'd want it out in the air. Hang it where there's boats."
 msgstr ""
 
@@ -43722,6 +43894,34 @@ msgstr ""
 
 #: scripts/features/isle_drowned/undertow_tide.gd
 msgid "Two strokes: it is over your boots."
+msgstr ""
+
+#: scripts/features/isle_gulls/feature.gd
+msgid "(%s, and %d of yours among them.)"
+msgstr ""
+
+#: scripts/features/isle_gulls/feature.gd
+msgid "He follows you down to the boat. He has chosen the prow."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "Five. They have begun to queue in there."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "In the box. It bites you, out of principle."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "Nobody. Somebody has been sitting in it."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "Ten. The box grumbles. The flat stone on the cliff is for the morning."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "peep"
 msgstr ""
 
 #: scripts/features/isle_lanterns/story_cards.gd
@@ -47613,10 +47813,6 @@ msgid "Anselm's Isle"
 msgstr ""
 
 #: scripts/state/offing.gd
-msgid "Gull Rock"
-msgstr ""
-
-#: scripts/state/offing.gd
 msgid "Patience"
 msgstr ""
 
@@ -47634,6 +47830,10 @@ msgstr ""
 
 #: scripts/state/offing.gd
 msgid "The Isle of Lost Letters"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Puffin Stacks"
 msgstr ""
 
 #: scripts/state/offing.gd
