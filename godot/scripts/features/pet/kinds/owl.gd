@@ -5,7 +5,9 @@ extends Winged
 ## on a post, a fence or a barrel near them, or beside them, and looks round at
 ## them. In a fight it is up at their side; it comes over the foe they struck,
 ## draws its wings back, falls on it claws first, goes through and is up again on
-## the other side. What it alone does is its tricks (pets.json), one an age.
+## the other side. What it alone does is its tricks (pets.json), one an age. From
+## the third there is a moon in its tail, which shines on it, and the last one's
+## feathers come off as sparks.
 
 ## How high it flies from place to place, and in a fight, at each age; how fast it
 ## climbs and comes down, and how high its claws are when they strike.
@@ -69,6 +71,16 @@ var _pass: Tween
 var _perch := {}
 var _sees: PointLight2D
 var _next_hush := 0.0
+
+
+static func adorn(drawn: AnimatedSprite2D, at_age: int, _at_coat: String) -> Node2D:
+	if at_age < Pets.AGES - 2:
+		return null
+	var moon := Moonlit.new()
+	moon.sheds = at_age == Pets.AGES - 1
+	drawn.add_child(moon)
+	Lights.unshade(moon)
+	return moon
 
 
 func _draw_as(art: Dictionary) -> void:
@@ -361,3 +373,65 @@ class Beak extends Sprite2D:
 			top = minf(top, words.position.y - foe.global_position.y)
 		var bob := 0.0 if GameState.settings.reduce_motion else float(int(GameClock.played() * BOBS) % 2)
 		position = Vector2(0, roundf(top - CLEAR - bob))
+
+
+## The light of the moon in its tail, out while it is down; and what the last one
+## sheds (`sheds`): a small feather now and then, a spark on its way down and out
+## before it is there. With Reduce motion it sheds none.
+class Moonlit extends Node2D:
+	const MOON := Vector2(-22, -37)
+	const SHINES := 30.0
+	const TONE := Color("ffe2a0")
+	const EVERY := 0.55
+	const LASTS := 2.4
+	const FALLS := 15.0
+	const SWAYS := 4.0
+	const COLD := Color("4e63ae")
+	const FEATHER := ["...d", "..dc", ".cdc", ".cc.", "b..."]
+	const INKS := {"b": Color("b8742f"), "c": Color("f5cd4e"), "d": Color("fdee94")}
+	static var _feather: Texture2D
+
+	var sheds := false
+	## Each that is on its way: where from its feet, and how long it has been.
+	var _loose: Array[Vector3] = []
+	var _was := Vector2.INF
+	var _next := 0.0
+	var _nth := 0
+
+	func _init() -> void:
+		show_behind_parent = true
+		if _feather == null:
+			_feather = ImageTexture.create_from_image(Marks.lettered(FEATHER, INKS))
+
+	func _down() -> bool:
+		return (get_parent() as AnimatedSprite2D).animation.begins_with("fallen")
+
+	func _physics_process(delta: float) -> void:
+		var went := (global_position - _was) / global_scale if _was != Vector2.INF else Vector2.ZERO
+		_was = global_position
+		queue_redraw()
+		if not sheds or GameState.settings.reduce_motion:
+			_loose.clear()
+			return
+		for nth in _loose.size():
+			_loose[nth] += Vector3(-went.x, FALLS * delta - went.y, delta)
+		while not _loose.is_empty() and _loose[0].z > LASTS:
+			_loose.pop_front()
+		_next -= delta
+		if _next <= 0.0 and not _down():
+			_next = EVERY
+			_nth += 1
+			_loose.append(Vector3((10.0 + 6.0 * (_nth * 7 % 3)) * (1.0 if _nth % 2 == 0 else -1.0), -20.0 - 7.0 * (_nth * 5 % 4), 0.0))
+
+	func _draw() -> void:
+		if not _down():
+			var left := (get_parent() as AnimatedSprite2D).animation.ends_with("left")
+			_halo(MOON * (Vector2(-1, 1) if left else Vector2.ONE), SHINES, 0.3)
+		for one in _loose:
+			var gone := one.z / LASTS
+			var at := Vector2(one.x + SWAYS * sin(one.z * 3.0 + one.x), one.y).round()
+			_halo(at, 7.0, 0.5 * (1.0 - gone))
+			draw_texture(_feather, at - Vector2(2, 2), Color(Color.WHITE.lerp(COLD, gone), 1.0 - gone * gone))
+
+	func _halo(at: Vector2, far: float, much: float) -> void:
+		draw_texture_rect(Lights.soft(), Rect2(at - Vector2.ONE * far, Vector2.ONE * far * 2.0), false, Color(TONE, much))
