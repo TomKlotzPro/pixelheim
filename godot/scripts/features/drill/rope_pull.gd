@@ -88,7 +88,8 @@ func _pet_x() -> float:
 
 
 func cap() -> Variant:
-	return pet.figure() if state == BREATHES and not _held else null
+	# Shown twice; then it is her ears that say when.
+	return pet.figure() if state == BREATHES and not _held and done < 2 else null
 
 
 func press() -> void:
@@ -146,7 +147,6 @@ func _breathe() -> void:
 	_hauled = 0.0
 	_lasts = BREATH_S * pow(QUICKER, done)
 	_mule.act = "breath"
-	Sound.play("animal_cow", true, 1.5, -14.0)
 
 
 func _pull(delta: float) -> void:
@@ -202,14 +202,14 @@ func _sit() -> void:
 	state = SITS
 	_t = 0.0
 	_mule.act = "sit"
-	Sound.play("animal_cow", true, 1.3, -9.0)
+	Sound.play("hit_blunt", true, 0.6, -8.0)
 	world.fx.dust(_mule.position)
 	_urge(false)
 	pet.play("joy")
 
 
 func _draw() -> void:
-	if state == GATHER:
+	if state == GATHER or pet != world.pet:
 		return
 	var from := _mule.mouth() - position
 	var mouth := _mouth()

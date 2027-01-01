@@ -20,7 +20,7 @@ func layers() -> Dictionary[String, MapLayer]:
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var on := Exercise.of(world)
 	if on != null:
-		return on.cap()
+		return on.cap() if on.pet == world.pet else null
 	var what := DrillLayer.at(world.map.id, cell)
 	return DrillLayer.box(what) if what != "" and _by(world) else null
 
@@ -61,10 +61,12 @@ static func _refuses(world: World) -> String:
 
 ## Done: whether it has had enough, or has just learnt the last of it there.
 func _over(how: String, world: World, why: String) -> void:
+	if how != "done":
+		return
 	var now := _refuses(world)
-	if how == "done" and now == Drill.TIRED:
+	if now == Drill.TIRED:
 		_had_enough(world)
-	elif how == "done" and now != why:
+	elif now == Drill.KNOWS and why == "":
 		_say(world, now)
 
 
@@ -91,13 +93,18 @@ func _say(world: World, what: String) -> void:
 
 # --- The harness -----------------------------------------------------------------
 
-## `--drill stick[:well|badly|far|aim|runs|catch|back]`, `--drill
+## `--drill stick[:well|badly|far|grows|aim|runs|catch|back]`, `--drill
 ## straw_man[:well|badly|strikes|ducks|flour|burns]`, `--drill
 ## rope[:well|badly|leans|hauls|sits]`: the exercise played through from
-## where the hero stands, or held at a moment for a picture.
+## where the hero stands, or held at a moment for a picture; `grows`, by one a
+## hair short of its next age.
 func step_drill(h: Harness) -> void:
 	var asked := String(h.flags.value("--drill")).split(":")
 	await h.get_tree().create_timer(0.6).timeout
+	if asked[-1] == "grows":
+		var kept := Pets.kept(GameState.settlement, h.world.pet.id)
+		while Pets.level_at(int(kept["xp"]) + 1) < (h.world.pet.age + 1) * int(Pets.data()["every"]):
+			kept["xp"] += 1
 	interact(h.world, DrillLayer.THINGS[asked[0]])
 	var on := Exercise.of(h.world)
 	if on == null:

@@ -115,7 +115,7 @@ func played(how: String) -> bool:
 		press()
 	elif state == SWINGS and how not in ["badly", "flour"] and _ducked < 0.0 and _t > _comes() - DUCKS * 0.5:
 		press()
-	if done == 0:
+	if done < 2:
 		return false
 	return (how == "strikes" and state == SWINGS and _t > 0.12) or (how == "ducks" and state == SWINGS and _t >= _comes() - 0.02) or (how == "flour" and _white > 0.0 and _puffed > 0.16) or (how == "burns" and state == BURNS and _t > 1.0)
 

@@ -17,7 +17,7 @@ const STRIDE := 5.0
 const LOOKS := Vector2(1.6, 5.0)
 
 ## What she is put to (drill.py's `mule_` acts), "" for nothing: then she goes
-## goes the way she has been given (`go`), and stands at its end.
+## the way she has been given (`go`), and stands at its end.
 var act := ""
 var _way: Array[Vector2] = []
 var _drawn: Sprite2D

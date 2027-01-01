@@ -43,11 +43,16 @@ var _mouths := {}
 ## The view on the meadow for so many seconds more, then back on the hero.
 static func look_on(world: World, seconds: float) -> void:
 	var move := 0.0 if GameState.settings.reduce_motion else 0.7
+	var on := VIEW - world.player.position if seconds > 0.0 else world.camera_rig.ahead
+	var look := func(ahead: Vector2) -> void:
+		# In the air it is the flight's (Ride).
+		if not world.player.aloft:
+			world.camera_rig.ahead = ahead
 	_look = world.create_tween().set_trans(Tween.TRANS_SINE)
 	if seconds > 0.0:
-		_look.tween_property(world.camera_rig, "ahead", VIEW - world.player.position, move)
+		_look.tween_method(look, world.camera_rig.ahead, on, move)
 		_look.tween_interval(seconds)
-	_look.tween_property(world.camera_rig, "ahead", Vector2.ZERO, move)
+	_look.tween_method(look, on, Vector2.ZERO, move)
 
 
 static func of(world: World) -> Exercise:
@@ -108,6 +113,10 @@ func cap() -> Variant:
 
 
 func _physics_process(delta: float) -> void:
+	# Another taken along instead, on its page, or none.
+	if not is_instance_valid(pet) or pet != world.pet:
+		end("left")
+		return
 	var rig: CameraRig = world.camera_rig
 	rig.ahead = rig.ahead.lerp(VIEW - world.player.position, 1.0 if still else 1.0 - exp(-VIEW_EASE * delta))
 	if world.player.dead or pet.down() or world.foes.in_fight(Foes.CALM_S) or world.player.global_position.distance_to(_began_at) > LEFT:
