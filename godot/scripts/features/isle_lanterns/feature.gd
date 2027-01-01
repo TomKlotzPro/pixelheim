@@ -14,7 +14,26 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"isle_lanterns": MarketLayer.new()}
 
 
+func flags_after() -> String:
+	return "--follow"
+
+
+## `--lanterns sail_amber,open:jar`.
+func before_first_map(flags: HarnessFlags) -> void:
+	for good in flags.list("--lanterns"):
+		if good.begins_with("open:"):
+			NightGoods.opened = good.trim_prefix("open:")
+		else:
+			NightMarket.give(good, GameState)
+
+
 func every_second(world: World) -> void:
+	MothLight.keep(world)
+	NightGoods.play(world)
+	if world.pet != null:
+		PetHat.put_on(world.pet.sprite)
+	if is_instance_valid(Boat.here):
+		PetHat.put_on(Boat.here._beast)
 	var boats := MarketLayer.of(world.view) if world.map.id == Offing.MAP else null
 	if boats == null:
 		return

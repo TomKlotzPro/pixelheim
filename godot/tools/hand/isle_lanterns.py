@@ -346,6 +346,15 @@ def pieces():
         c = Cel(26, 18); folded(c, 3, 11, ramp, 3, 19); folded(c, 4, 7, ramp, 2, 17)
         c.rect(12, 5, 13, 15, C('thatch', 4)); ink(c)
         out['sail_' + name] = done(c, 12)
+    for name, ramp, t in (('cloud', P, 4), ('cloud_dark', 'slate', 2)):  # what was in the jar
+        c = Cel(56, 28); yy, xx = np.mgrid[0:28, 0:56]
+        puffs = ((14, 17, 9, 6), (25, 12, 10, 8), (37, 14, 9, 7), (44, 18, 7, 5), (28, 18, 20, 5))
+        m = np.any([ellipse(28, 56, *p) for p in puffs], axis=0) & (yy < 23)
+        c.fill(m, ramp, t)
+        c.fill(m & (yy > 19), ramp, t - 2); c.fill(m & ~move(m, 0, 2) & (xx < 40), ramp, t + 1)
+        for x0, y0, x1, y1 in ((17, 15, 23, 16), (31, 16, 39, 17)):
+            c.rect(x0, y0, x1, y1, C(ramp, t - 1))
+        ink(c); out[name] = done(c, 28)
     out['carpet'] = carpet()
     return out
 

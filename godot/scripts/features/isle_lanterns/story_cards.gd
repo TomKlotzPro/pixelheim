@@ -7,9 +7,9 @@ extends Screen
 ## deed, and two paper lamps by their name say how far it paid. The market
 ## stays in sight behind, and a great one brings listeners.
 
-const CARD := Vector2(226, 232)
-const STEP := 176.0
-const HELD := Vector2(640, 424)
+const CARD := Vector2(240, 262)
+const STEP := 190.0
+const HELD := Vector2(640, 398)
 const LIFT := 30.0
 const WINDOW := Rect2(150, 36, 980, 176)
 const PX := 4
@@ -20,7 +20,7 @@ var cards: Array[Dictionary] = []
 var at := 0
 ## "choose", then "said" while an answer stands, then "given" with the thing.
 var beat := "choose"
-var _rows: Array[PanelContainer] = []
+var _rows: Array[Panel] = []
 var _words: Label
 var _lamps: Array[TextureRect] = []
 var _hand := Control.new()
@@ -117,30 +117,32 @@ func _deal() -> void:
 	_foot()
 
 
-func _card(deed: Dictionary) -> PanelContainer:
-	var card := PanelContainer.new()
-	card.custom_minimum_size = CARD
+func _card(deed: Dictionary) -> Panel:
+	var card := Panel.new()
 	card.size = CARD
 	card.add_theme_stylebox_override("panel", UiStyle.window(14))
-	var column := VBoxContainer.new()
-	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override("separation", 8)
-	card.add_child(column)
-	var picture := TextureRect.new()
-	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	picture.texture = _ware_art(deed["id"]) if deed.has("ware") else ItemIcons.texture(deed["icon"])
-	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.custom_minimum_size = Vector2(0, 64)
-	column.add_child(picture)
-	var line := UiStyle.label(deed["card"], UiStyle.reading(16), UiStyle.INK)
+	card.add_child(_picture(_ware_art(deed["id"]) if deed.has("ware") else ItemIcons.texture(deed["icon"]), Rect2(20, 24, CARD.x - 40, 64)))
+	var line := UiStyle.label(deed["card"], UiStyle.reading(18), UiStyle.INK)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	column.add_child(line)
+	line.position = Vector2(20, 92)
+	card.add_child(line)
+	# Once it knows it wraps: before, it is as wide as its whole line.
+	line.set_deferred("size", Vector2(CARD.x - 40, CARD.y - 110))
 	return card
+
+
+static func _picture(art: Texture2D, box: Rect2) -> TextureRect:
+	var out := TextureRect.new()
+	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	out.texture = art
+	out.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	var px := maxf(1.0, floorf(minf(box.size.x / art.get_width(), box.size.y / art.get_height())))
+	out.size = art.get_size() * px
+	out.position = (box.get_center() - out.size / 2.0).round()
+	return out
 
 
 static func _ware_art(good: String) -> Texture2D:
@@ -177,7 +179,8 @@ func _say(words: String) -> void:
 func _foot() -> void:
 	if _keys != null:
 		_keys.queue_free()
-	_keys = UiStyle.plated_footer("{key:move_left}/{key:move_right}  choose      {key:interact}  tell it      Esc  leave" if beat == "choose" and not cards.is_empty() else "{key:interact}  go on", Vector2(1256, 676))
+	_keys = UiStyle.plated_footer("{key:move_left}/{key:move_right}  choose      {key:interact}  tell it      Esc  leave" if beat == "choose" and not cards.is_empty() else "{key:interact}  go on", Vector2(1256, 674))
+	_keys.z_index = 40
 	add_child(_keys)
 
 
@@ -271,13 +274,12 @@ func _go_on() -> void:
 	var said: Dictionary = NightMarket.data()["goods"][good]
 	_say("%s\n%s" % [said["name"], NightMarket.rumour(GameState) if good == "rumour" else said["line"]])
 	_hand.hide()
-	_ware = TextureRect.new()
-	var art := _ware_art(good)
-	(_ware as TextureRect).texture = art
-	(_ware as TextureRect).expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_ware.size = art.get_size() * (5 if art.get_width() > 40 else 9)
-	_ware.position = (Vector2(640, 420) - _ware.size / 2.0).round()
+	_ware = Panel.new()
+	_ware.size = Vector2(300, 240)
+	_ware.position = Vector2(490, 380)
+	_ware.add_theme_stylebox_override("panel", UiStyle.window(14))
 	_ware.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ware.add_child(_picture(_ware_art(good), Rect2(30, 34, 240, 172)))
 	add_child(_ware)
 	Sound.play("quest_done")
 	_burn(NightMarket.COSTS)

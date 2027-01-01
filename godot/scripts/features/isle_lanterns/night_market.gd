@@ -49,6 +49,12 @@ static func open(steps: float) -> bool:
 	return DayNight.minute_of(steps) >= OPENS
 
 
+## Whether the hours go by there as they do at sea: an evening at the market is
+## longer than a walk round it.
+static func lingers(map_id: String, cell: Vector2i) -> bool:
+	return map_id == Offing.MAP and Offing.box(ISLE).has_point(cell) and open(GameState.world.steps)
+
+
 static func origin() -> Vector2i:
 	return Offing.ISLES[ISLE]["at"]
 
