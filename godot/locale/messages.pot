@@ -32632,6 +32632,390 @@ msgstr ""
 msgid "This evening, on the square. I've told it you're coming."
 msgstr ""
 
+#: assets/data/tale_dance.json
+msgid "(He has written eleven verses on his sleeve. He has sung none of them.)"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "(He puts it down. He has to think about what to do with his hands.)"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "(Loras opens his mouth. She looks at him. He closes it.)"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "(She is looking at the lamp, not at you.) I need training. Discreetly. It isn't a weapon."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "...And round."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "A sergeant asked me for a tune with no words in it. I've never been so insulted. Or so curious."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "ABOUT TURN!"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "About turn."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "All those mornings. The water."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "And back."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "And back..."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Another time"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "At ease, then. There's pie."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Both feet reported back. Good. Again."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Closer..."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Danced: %d steps in %d, %d of them sharp. %s"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Eight steps now. She has been practising on the wall, between two patrols."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Eight steps tonight. I practised on the wall. Left. Left. And so on."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Every feast now they ask for the Sergeant's tune. It has words. I'm keeping them to myself."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Every morning, that bucket. Rain, snow. I said \"dismissed\". Every morning. ...Dismissed."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Everybody's feet are still attached."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "FALL BACK!"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "FORWARD!"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Fenwick. Put the bucket down."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Forward."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Friendly fire. Hold the line. Again."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "God help you. Left is the hand he eats with."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "He still brings the water. He just doesn't leave."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "He'll be at the feast, with the water. You'll lead. If I stop halfway across, don't help."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "He's quick. It's all those stairs, with a bucket."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Heels together. ...I mean: with pleasure."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I apologise to the left one. The right one knew the risks."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I carried that bucket every morning so I'd have a reason. Now I've a reason and I still carry the bucket."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I did the box forty times on the wall last night. Nan challenged me twice."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I forgot to count. It went on without me."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I lit the whole square for that dance, and nobody looked at the lamps. Best night of my career."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I was never thirsty."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I've chalked the positions. Step on them as the ring closes. That's all I know. Loras! Quietly!"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "I've the tune ready for the feast. She's asked me to play it at ease."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Is that an order, Sergeant?"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "It's drill. It's only drill, with somebody opposite. ...Tomorrow. Same post."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "It's forty paces. I've crossed worse. ...Name one, somebody."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "LEFT!"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Lead the dance at the village's next feast"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Left, Right, About Turn"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Left, forward, right, back. ...Is that it? That's just guarding a very small house."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Left, left, about turn! Nell does it backwards. She says it's me that's backwards."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Left."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Left..."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Meet Ulla on the square after dark"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "My fault. I was guarding that foot. Poorly."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "No."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Nobody fell. I'll put that in the log."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Not one foot out of place. Ulla saluted."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Not tonight"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Oh. You turn round, and they're still there."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "On the fourth evening of the season, on the square. Ulla will be there early. She has been early since yesterday."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "One more lesson. Then it's the real thing. I'd rather have the Hollow Captain."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "RIGHT!"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Right."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Right..."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "She salutes me when I stop playing. I've started saluting back."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "She'll be standing by the fountain as if it might attack. Loras has the tune. He has promised not to have any words."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Somebody has passed a hat round: %d gold."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Somebody ought to help them."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "That was your foot. I take full responsibility for your foot."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "That's the best part of it. The coming back."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "The Sergeant's been humming. I thought it was the pump."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "The about turn. She says it's the only part she came in knowing."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "The next feast opens with a dance. Thirty years I've held a barricade. Nobody ever asked me to hold a hand."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "The next feast. I'm ready. I've been ready twice and then I wasn't."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "The square counted along."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "The square. After dark. If anybody asks, it's a patrol."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "There's a bucket of water at my post every morning. Nobody ordered it. ...The square. After dark."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "There's a choice? (She writes that down.) The square. After dark. Bring both."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "There's a dance at the feast, I hear. I'll bring the water. Dancing's thirsty work, for them that do it."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "They're GOOD. Budge up."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "They're asking for it. I've explained that it's a drill. Will you lead?"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Thirty years on a barricade. Nobody told me you could go round it."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Tonight, the about turn. I know this one. I'm told one comes back afterwards."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Ulla asked somebody to dance. It wasn't an order. The square still has the chalk on it."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Ulla's last lesson: the square, after dark"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Ulla's second lesson: the square, after dark"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Understood. I said nothing. You were never here."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "We have lost a toe. We do not stop for toes."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Well, I'm not standing here holding a pie."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Which foot do you start on?"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Who would you dance with?"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "With Fenwick, at the double"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "With Pip, who only likes the turns"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "With you, Sergeant"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Wrong foot! Everybody! Wrong foot, same as them!"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "Wrong way. It's a fine view of the inn, mind."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "You retreated. I covered you. It's what I do."
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "You went forward and I went forward and we didn't collide. Is that usual?"
+msgstr ""
+
+#: assets/data/tale_dance.json
+msgid "You were always thirsty, Sergeant."
+msgstr ""
+
 #: assets/data/tale_den.json
 msgid "\"Goose\""
 msgstr ""
@@ -32874,10 +33258,6 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "Not this way! Not THIS way!"
-msgstr ""
-
-#: assets/data/tale_den.json
-msgid "Not tonight"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -40238,6 +40618,18 @@ msgstr ""
 
 #: scripts/features/tale_cheese/feature.gd
 msgid "Catch that cheese!"
+msgstr ""
+
+#: scripts/features/tale_dance/dance_screen.gd
+msgid "Step on the chalk as the ring closes"
+msgstr ""
+
+#: scripts/features/tale_dance/dance_screen.gd
+msgid "about turn"
+msgstr ""
+
+#: scripts/features/tale_dance/dance_screen.gd
+msgid "{key:interact}  next      Esc  leave"
 msgstr ""
 
 #: scripts/features/tale_duet/duet_scene.gd

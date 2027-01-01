@@ -32632,6 +32632,390 @@ msgstr "Il y en a un nouveau, couché près du sanctuaire. Vous m'aidez à le me
 msgid "This evening, on the square. I've told it you're coming."
 msgstr "Ce soir, sur la place. Je lui ai dit que vous veniez."
 
+#: assets/data/tale_dance.json
+msgid "(He has written eleven verses on his sleeve. He has sung none of them.)"
+msgstr "(Il a écrit onze couplets sur sa manche. Il n'en a chanté aucun.)"
+
+#: assets/data/tale_dance.json
+msgid "(He puts it down. He has to think about what to do with his hands.)"
+msgstr "(Il le pose. Il se demande quoi faire de ses mains.)"
+
+#: assets/data/tale_dance.json
+msgid "(Loras opens his mouth. She looks at him. He closes it.)"
+msgstr "(Loras ouvre la bouche. Elle le regarde. Il la referme.)"
+
+#: assets/data/tale_dance.json
+msgid "(She is looking at the lamp, not at you.) I need training. Discreetly. It isn't a weapon."
+msgstr "(Elle regarde la lanterne, pas vous.) Il me faut un entraînement. Discret. Ce n'est pas pour une arme."
+
+#: assets/data/tale_dance.json
+msgid "...And round."
+msgstr "…Et on tourne."
+
+#: assets/data/tale_dance.json
+msgid "A sergeant asked me for a tune with no words in it. I've never been so insulted. Or so curious."
+msgstr "Une sergente m'a demandé un air sans paroles. On ne m'a jamais autant vexé. Ni autant intrigué."
+
+#: assets/data/tale_dance.json
+msgid "ABOUT TURN!"
+msgstr "DEMI‑TOUR !"
+
+#: assets/data/tale_dance.json
+msgid "About turn."
+msgstr "Demi-tour."
+
+#: assets/data/tale_dance.json
+msgid "All those mornings. The water."
+msgstr "Tous ces matins. L'eau."
+
+#: assets/data/tale_dance.json
+msgid "And back."
+msgstr "Et retour."
+
+#: assets/data/tale_dance.json
+msgid "And back..."
+msgstr "Et retour…"
+
+#: assets/data/tale_dance.json
+msgid "Another time"
+msgstr "Une autre fois"
+
+#: assets/data/tale_dance.json
+msgid "At ease, then. There's pie."
+msgstr "Repos, alors. Il y a de la tourte."
+
+#: assets/data/tale_dance.json
+msgid "Both feet reported back. Good. Again."
+msgstr "Les deux pieds sont rentrés au rapport. Bien. Encore."
+
+#: assets/data/tale_dance.json
+msgid "Closer..."
+msgstr "Plus près…"
+
+#: assets/data/tale_dance.json
+msgid "Danced: %d steps in %d, %d of them sharp. %s"
+msgstr "Dansé : %d pas sur %d, dont %d pile en mesure. %s"
+
+#: assets/data/tale_dance.json
+msgid "Eight steps now. She has been practising on the wall, between two patrols."
+msgstr "Huit pas, maintenant. Elle s'est exercée sur le rempart, entre deux rondes."
+
+#: assets/data/tale_dance.json
+msgid "Eight steps tonight. I practised on the wall. Left. Left. And so on."
+msgstr "Huit pas ce soir. Je me suis exercée sur le rempart. Gauche. Gauche. Et ainsi de suite."
+
+#: assets/data/tale_dance.json
+msgid "Every feast now they ask for the Sergeant's tune. It has words. I'm keeping them to myself."
+msgstr "À chaque fête, maintenant, on réclame l'air de la sergente. Il a des paroles. Je les garde pour moi."
+
+#: assets/data/tale_dance.json
+msgid "Every morning, that bucket. Rain, snow. I said \"dismissed\". Every morning. ...Dismissed."
+msgstr "Chaque matin, ce seau. Pluie, neige. Je disais « rompez ». Chaque matin. …Rompez."
+
+#: assets/data/tale_dance.json
+msgid "Everybody's feet are still attached."
+msgstr "Tous les pieds sont encore attachés."
+
+#: assets/data/tale_dance.json
+msgid "FALL BACK!"
+msgstr "REPLI !"
+
+#: assets/data/tale_dance.json
+msgid "FORWARD!"
+msgstr "EN AVANT !"
+
+#: assets/data/tale_dance.json
+msgid "Fenwick. Put the bucket down."
+msgstr "Fenwick. Posez ce seau."
+
+#: assets/data/tale_dance.json
+msgid "Forward."
+msgstr "En avant."
+
+#: assets/data/tale_dance.json
+msgid "Friendly fire. Hold the line. Again."
+msgstr "Tir ami. On tient la ligne. Encore."
+
+#: assets/data/tale_dance.json
+msgid "God help you. Left is the hand he eats with."
+msgstr "Bon courage. Pour lui, la gauche, c'est la main avec laquelle il mange."
+
+#: assets/data/tale_dance.json
+msgid "He still brings the water. He just doesn't leave."
+msgstr "Il apporte toujours l'eau. C'est juste qu'il ne repart plus."
+
+#: assets/data/tale_dance.json
+msgid "He'll be at the feast, with the water. You'll lead. If I stop halfway across, don't help."
+msgstr "Il sera à la fête, avec l'eau. Vous mènerez. Si je m'arrête au milieu de la place, ne m'aidez pas."
+
+#: assets/data/tale_dance.json
+msgid "He's quick. It's all those stairs, with a bucket."
+msgstr "Il est vif. Ce sont tous ces escaliers, avec un seau."
+
+#: assets/data/tale_dance.json
+msgid "Heels together. ...I mean: with pleasure."
+msgstr "Talons joints. …Je veux dire : avec plaisir."
+
+#: assets/data/tale_dance.json
+msgid "I apologise to the left one. The right one knew the risks."
+msgstr "Je présente mes excuses au gauche. Le droit connaissait les risques."
+
+#: assets/data/tale_dance.json
+msgid "I carried that bucket every morning so I'd have a reason. Now I've a reason and I still carry the bucket."
+msgstr "Je portais ce seau chaque matin pour avoir une raison. Maintenant j'ai la raison, et je porte toujours le seau."
+
+#: assets/data/tale_dance.json
+msgid "I did the box forty times on the wall last night. Nan challenged me twice."
+msgstr "J'ai refait le carré quarante fois sur le rempart, cette nuit. Nan m'a fait les sommations deux fois."
+
+#: assets/data/tale_dance.json
+msgid "I forgot to count. It went on without me."
+msgstr "J'ai oublié de compter. Ça a continué sans moi."
+
+#: assets/data/tale_dance.json
+msgid "I lit the whole square for that dance, and nobody looked at the lamps. Best night of my career."
+msgstr "J'ai allumé toute la place pour cette danse, et personne n'a regardé les lanternes. La plus belle nuit de ma carrière."
+
+#: assets/data/tale_dance.json
+msgid "I was never thirsty."
+msgstr "Je n'ai jamais eu soif."
+
+#: assets/data/tale_dance.json
+msgid "I've chalked the positions. Step on them as the ring closes. That's all I know. Loras! Quietly!"
+msgstr "J'ai tracé les positions à la craie. Un pas dessus quand le cercle se ferme. Je n'en sais pas plus. Loras ! Doucement !"
+
+#: assets/data/tale_dance.json
+msgid "I've the tune ready for the feast. She's asked me to play it at ease."
+msgstr "L'air est prêt pour la fête. Elle m'a demandé de le jouer au repos."
+
+#: assets/data/tale_dance.json
+msgid "Is that an order, Sergeant?"
+msgstr "C'est un ordre, sergente ?"
+
+#: assets/data/tale_dance.json
+msgid "It's drill. It's only drill, with somebody opposite. ...Tomorrow. Same post."
+msgstr "C'est de l'exercice. Rien que de l'exercice, avec quelqu'un en face. …Demain. Même poste."
+
+#: assets/data/tale_dance.json
+msgid "It's forty paces. I've crossed worse. ...Name one, somebody."
+msgstr "Quarante pas. J'ai traversé pire. …Que quelqu'un me dise où."
+
+#: assets/data/tale_dance.json
+msgid "LEFT!"
+msgstr "GAUCHE !"
+
+#: assets/data/tale_dance.json
+msgid "Lead the dance at the village's next feast"
+msgstr "Mener la danse à la prochaine fête du village"
+
+#: assets/data/tale_dance.json
+msgid "Left, Right, About Turn"
+msgstr "Gauche, droite, demi-tour"
+
+#: assets/data/tale_dance.json
+msgid "Left, forward, right, back. ...Is that it? That's just guarding a very small house."
+msgstr "Gauche, devant, droite, derrière. …C'est tout ? C'est monter la garde autour d'une toute petite maison."
+
+#: assets/data/tale_dance.json
+msgid "Left, left, about turn! Nell does it backwards. She says it's me that's backwards."
+msgstr "Gauche, gauche, demi‑tour ! Nell le fait à l'envers. Elle dit que c'est moi qui suis à l'envers."
+
+#: assets/data/tale_dance.json
+msgid "Left."
+msgstr "Gauche."
+
+#: assets/data/tale_dance.json
+msgid "Left..."
+msgstr "Gauche…"
+
+#: assets/data/tale_dance.json
+msgid "Meet Ulla on the square after dark"
+msgstr "Retrouver Ulla sur la place à la nuit tombée"
+
+#: assets/data/tale_dance.json
+msgid "My fault. I was guarding that foot. Poorly."
+msgstr "Ma faute. Je montais la garde sur ce pied. Mal."
+
+#: assets/data/tale_dance.json
+msgid "No."
+msgstr "Non."
+
+#: assets/data/tale_dance.json
+msgid "Nobody fell. I'll put that in the log."
+msgstr "Personne n'est tombé. Je le mettrai au registre."
+
+#: assets/data/tale_dance.json
+msgid "Not one foot out of place. Ulla saluted."
+msgstr "Pas un pied de travers. Ulla a salué."
+
+#: assets/data/tale_dance.json
+msgid "Not tonight"
+msgstr "Pas ce soir"
+
+#: assets/data/tale_dance.json
+msgid "Oh. You turn round, and they're still there."
+msgstr "Oh. On se retourne, et l'autre est toujours là."
+
+#: assets/data/tale_dance.json
+msgid "On the fourth evening of the season, on the square. Ulla will be there early. She has been early since yesterday."
+msgstr "Le quatrième soir de la saison, sur la place. Ulla sera en avance. Elle est en avance depuis hier."
+
+#: assets/data/tale_dance.json
+msgid "One more lesson. Then it's the real thing. I'd rather have the Hollow Captain."
+msgstr "Encore une leçon. Après, c'est pour de vrai. Je préférerais le Capitaine Creux."
+
+#: assets/data/tale_dance.json
+msgid "RIGHT!"
+msgstr "DROITE !"
+
+#: assets/data/tale_dance.json
+msgid "Right."
+msgstr "Droite."
+
+#: assets/data/tale_dance.json
+msgid "Right..."
+msgstr "Droite…"
+
+#: assets/data/tale_dance.json
+msgid "She salutes me when I stop playing. I've started saluting back."
+msgstr "Elle me salue quand j'arrête de jouer. Je me suis mis à lui rendre son salut."
+
+#: assets/data/tale_dance.json
+msgid "She'll be standing by the fountain as if it might attack. Loras has the tune. He has promised not to have any words."
+msgstr "Elle se tiendra près de la fontaine comme si celle-ci allait attaquer. Loras a l'air. Il a promis de ne pas avoir de paroles."
+
+#: assets/data/tale_dance.json
+msgid "Somebody has passed a hat round: %d gold."
+msgstr "Quelqu'un a fait passer un chapeau : %d pièces d'or."
+
+#: assets/data/tale_dance.json
+msgid "Somebody ought to help them."
+msgstr "Il faudrait que quelqu'un les aide."
+
+#: assets/data/tale_dance.json
+msgid "That was your foot. I take full responsibility for your foot."
+msgstr "C'était votre pied. J'assume l'entière responsabilité de votre pied."
+
+#: assets/data/tale_dance.json
+msgid "That's the best part of it. The coming back."
+msgstr "C'est le meilleur moment. Celui où on revient."
+
+#: assets/data/tale_dance.json
+msgid "The Sergeant's been humming. I thought it was the pump."
+msgstr "La sergente fredonne. J'ai cru que c'était la pompe."
+
+#: assets/data/tale_dance.json
+msgid "The about turn. She says it's the only part she came in knowing."
+msgstr "Le demi-tour. Elle dit que c'est la seule partie qu'elle savait déjà."
+
+#: assets/data/tale_dance.json
+msgid "The next feast opens with a dance. Thirty years I've held a barricade. Nobody ever asked me to hold a hand."
+msgstr "La prochaine fête s'ouvre par une danse. Trente ans que je tiens une barricade. On ne m'a jamais demandé de tenir une main."
+
+#: assets/data/tale_dance.json
+msgid "The next feast. I'm ready. I've been ready twice and then I wasn't."
+msgstr "La prochaine fête. Je suis prête. Je l'ai été deux fois, et puis je ne l'étais plus."
+
+#: assets/data/tale_dance.json
+msgid "The square counted along."
+msgstr "Toute la place comptait avec vous."
+
+#: assets/data/tale_dance.json
+msgid "The square. After dark. If anybody asks, it's a patrol."
+msgstr "La place. À la nuit tombée. Si on vous demande, c'est une ronde."
+
+#: assets/data/tale_dance.json
+msgid "There's a bucket of water at my post every morning. Nobody ordered it. ...The square. After dark."
+msgstr "Il y a un seau d'eau à mon poste chaque matin. Personne n'en a donné l'ordre. …La place. À la nuit tombée."
+
+#: assets/data/tale_dance.json
+msgid "There's a choice? (She writes that down.) The square. After dark. Bring both."
+msgstr "On a le choix ? (Elle le note.) La place. À la nuit tombée. Apportez les deux."
+
+#: assets/data/tale_dance.json
+msgid "There's a dance at the feast, I hear. I'll bring the water. Dancing's thirsty work, for them that do it."
+msgstr "Il y a une danse à la fête, paraît-il. J'apporterai l'eau. Ça donne soif, de danser, à ceux qui dansent."
+
+#: assets/data/tale_dance.json
+msgid "They're GOOD. Budge up."
+msgstr "Mais c'est qu'ils dansent BIEN. Poussez-vous."
+
+#: assets/data/tale_dance.json
+msgid "They're asking for it. I've explained that it's a drill. Will you lead?"
+msgstr "On la réclame. J'ai expliqué que c'était un exercice. Vous menez ?"
+
+#: assets/data/tale_dance.json
+msgid "Thirty years on a barricade. Nobody told me you could go round it."
+msgstr "Trente ans sur une barricade. Personne ne m'avait dit qu'on pouvait en faire le tour."
+
+#: assets/data/tale_dance.json
+msgid "Tonight, the about turn. I know this one. I'm told one comes back afterwards."
+msgstr "Ce soir, le demi-tour. Celui-là, je le connais. Il paraît qu'on revient, après."
+
+#: assets/data/tale_dance.json
+msgid "Ulla asked somebody to dance. It wasn't an order. The square still has the chalk on it."
+msgstr "Ulla a invité quelqu'un à danser. Ce n'était pas un ordre. La craie est encore sur la place."
+
+#: assets/data/tale_dance.json
+msgid "Ulla's last lesson: the square, after dark"
+msgstr "Dernière leçon d'Ulla : la place, à la nuit tombée"
+
+#: assets/data/tale_dance.json
+msgid "Ulla's second lesson: the square, after dark"
+msgstr "Deuxième leçon d'Ulla : la place, à la nuit tombée"
+
+#: assets/data/tale_dance.json
+msgid "Understood. I said nothing. You were never here."
+msgstr "Compris. Je n'ai rien dit. Cette conversation n'a pas eu lieu."
+
+#: assets/data/tale_dance.json
+msgid "We have lost a toe. We do not stop for toes."
+msgstr "Nous avons perdu un orteil. On ne s'arrête pas pour un orteil."
+
+#: assets/data/tale_dance.json
+msgid "Well, I'm not standing here holding a pie."
+msgstr "Ah non, je ne reste pas plantée là avec ma tourte."
+
+#: assets/data/tale_dance.json
+msgid "Which foot do you start on?"
+msgstr "Vous partez de quel pied ?"
+
+#: assets/data/tale_dance.json
+msgid "Who would you dance with?"
+msgstr "Avec qui danseriez‑vous ?"
+
+#: assets/data/tale_dance.json
+msgid "With Fenwick, at the double"
+msgstr "Avec Fenwick, au pas de course"
+
+#: assets/data/tale_dance.json
+msgid "With Pip, who only likes the turns"
+msgstr "Avec Pip, qui n'aime que les demi-tours"
+
+#: assets/data/tale_dance.json
+msgid "With you, Sergeant"
+msgstr "Avec vous, sergente"
+
+#: assets/data/tale_dance.json
+msgid "Wrong foot! Everybody! Wrong foot, same as them!"
+msgstr "Mauvais pied ! Tout le monde ! Mauvais pied, comme eux !"
+
+#: assets/data/tale_dance.json
+msgid "Wrong way. It's a fine view of the inn, mind."
+msgstr "Mauvais côté. Belle vue sur l'auberge, cela dit."
+
+#: assets/data/tale_dance.json
+msgid "You retreated. I covered you. It's what I do."
+msgstr "Vous avez battu en retraite. Je vous ai couvert la marche. C'est mon métier."
+
+#: assets/data/tale_dance.json
+msgid "You went forward and I went forward and we didn't collide. Is that usual?"
+msgstr "Vous avez avancé, j'ai avancé, et pas de collision. C'est normal ?"
+
+#: assets/data/tale_dance.json
+msgid "You were always thirsty, Sergeant."
+msgstr "Vous aviez toujours soif, sergente."
+
 #: assets/data/tale_den.json
 msgid "\"Goose\""
 msgstr "« Oie »"
@@ -32875,10 +33259,6 @@ msgstr "Pas là. Bien cherché, quand même."
 #: assets/data/tale_den.json
 msgid "Not this way! Not THIS way!"
 msgstr "Pas par ici ! Pas par ICI !"
-
-#: assets/data/tale_den.json
-msgid "Not tonight"
-msgstr "Pas ce soir"
 
 #: assets/data/tale_den.json
 msgid "Oh, BOTHER."
@@ -39554,7 +39934,7 @@ msgstr "répondre"
 
 #: scripts/dialogue_box.gd
 msgid "leave"
-msgstr "Échap  partir"
+msgstr "quitter"
 
 #: scripts/dialogue_box.gd
 msgid "not yet"
@@ -40239,6 +40619,18 @@ msgstr "L'oie. Elle a couru."
 #: scripts/features/tale_cheese/feature.gd
 msgid "Catch that cheese!"
 msgstr "Attrapez ce fromage !"
+
+#: scripts/features/tale_dance/dance_screen.gd
+msgid "Step on the chalk as the ring closes"
+msgstr "Un pas sur la craie quand le cercle se ferme"
+
+#: scripts/features/tale_dance/dance_screen.gd
+msgid "about turn"
+msgstr "demi-tour"
+
+#: scripts/features/tale_dance/dance_screen.gd
+msgid "{key:interact}  next      Esc  leave"
+msgstr "{key:interact}  suite      Échap  quitter"
 
 #: scripts/features/tale_duet/duet_scene.gd
 msgid "Auberon: %s"
