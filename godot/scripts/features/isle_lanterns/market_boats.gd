@@ -120,7 +120,7 @@ func _moored(at: Vector2i, from: Vector2) -> Moored:
 	return one
 
 
-## `piece` and what shines of it, its foot at `at`, sorted `up` pixels behind it.
+## `piece` and its lit picture, its foot at `at`, sorted `up` pixels behind it.
 func _piece(one: Moored, piece: String, at: Vector2, up: float) -> Array[Node2D]:
 	var out: Array[Node2D] = []
 	for lit: bool in [false, true]:
@@ -131,7 +131,6 @@ func _piece(one: Moored, piece: String, at: Vector2, up: float) -> Array[Node2D]
 		sprite.offset.y += up
 		if lit:
 			sprite.material = Lights.unshaded()
-			one.shines.append(sprite)
 		add_child(sprite)
 		one.nodes.append(sprite)
 		out.append(sprite)
